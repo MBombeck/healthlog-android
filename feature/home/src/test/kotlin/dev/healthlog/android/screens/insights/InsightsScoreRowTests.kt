@@ -8,12 +8,9 @@ import dev.healthlog.android.models.HealthScore
 import dev.healthlog.android.models.MetricKind
 import dev.healthlog.android.models.cycle.CycleVerdictDTO
 import dev.healthlog.android.screens.RuleTest
-import dev.healthlog.android.screens.insights.sub.InsightsDerivedCopy
-import dev.healthlog.android.screens.insights.sub.InsightsScoreCardDetail
 import dev.healthlog.android.screens.insights.sub.InsightsScoreHead
 import dev.healthlog.android.screens.insights.sub.InsightsScoreTileModel
 import dev.healthlog.android.screens.insights.sub.ScoreDetailModel
-import dev.healthlog.android.screens.insights.sub.ScoreOrigin
 import dev.healthlog.android.util.decodeJSON
 import dev.healthlog.android.util.localized
 import org.junit.Assert.assertEquals

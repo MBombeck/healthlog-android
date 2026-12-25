@@ -1,52 +1,196 @@
 # englishDark
-16 74 92 41	role=staticText label=Home heading=True
-98 453 206 20	role=staticText label=Not in the Android app yet heading=True
-41 486 320 48	id=webArea.open role=button label=Open in browser actionable=True
+0 0 402 874	id=dashboard.page role=other
+16 74 33 41	id=dashboard.greeting role=staticText label=Hi heading=True
+16 117 112 18	role=staticText label=Monday, Nov 30
+342 74 44 44	id=dashboard.profile.avatar role=button label=Open account actionable=True
+16 151 370 357	id=dashboard.todayHero.skeleton role=other
+16 524 370 568	id=dashboard.skeleton role=other
+32 540 92 92	id=skeleton.circle role=other label=Loading
+140 551 140 14	id=skeleton.capsule role=other label=Loading
+140 573 100 28	id=skeleton.capsule role=other label=Loading
+140 609 180 12	id=skeleton.capsule role=other label=Loading
+32 688 28 28	id=skeleton.circle role=other label=Loading
+72 680 90 12	id=skeleton.capsule role=other label=Loading
+72 700 130 24	id=skeleton.capsule role=other label=Loading
+326 696 44 12	id=skeleton.capsule role=other label=Loading
+32 776 28 28	id=skeleton.circle role=other label=Loading
+72 768 90 12	id=skeleton.capsule role=other label=Loading
+72 788 130 24	id=skeleton.capsule role=other label=Loading
+326 784 44 12	id=skeleton.capsule role=other label=Loading
+32 864 28 28	id=skeleton.circle role=other label=Loading
+72 856 90 12	id=skeleton.capsule role=other label=Loading
+72 876 130 24	id=skeleton.capsule role=other label=Loading
+326 872 44 12	id=skeleton.capsule role=other label=Loading
+32 952 28 28	id=skeleton.circle role=other label=Loading
+72 944 90 12	id=skeleton.capsule role=other label=Loading
+72 964 130 24	id=skeleton.capsule role=other label=Loading
+326 960 44 12	id=skeleton.capsule role=other label=Loading
+32 1040 28 28	id=skeleton.circle role=other label=Loading
+72 1032 90 12	id=skeleton.capsule role=other label=Loading
+72 1052 130 24	id=skeleton.capsule role=other label=Loading
+326 1048 44 12	id=skeleton.capsule role=other label=Loading
 25 795 77 53	id=house role=button label=Home actionable=True selected=True
 94 795 77 53	id=pills role=button label=Meds actionable=True
 163 795 77 53	id=plus.circle role=button label=Add measurement actionable=True
 231 795 77 53	id=sparkles role=button label=Insights actionable=True
 300 795 77 53	id=ellipsis role=button label=More actionable=True
-16 74 92 41	text=Home
-16 74 92 41	text=Home lines=1
-98 453 206 20	text=Not in the Android app yet lines=1
-148 500 130 20	text=Open in browser lines=1
+16 74 33 41	text=Hi lines=1
+16 117 112 18	text=Monday, Nov 30 lines=1
+359 85 11 22	text=? lines=1
+32 167 338 58	text=Placeholder lead of the day that runs long enough to wrap over three full lines of the card, like the sentence the server sends on most mornings. lines=3
+32 237 65 14	text=Placeholder lines=1
+32 253 129 18	text=Placeholder value lines=1
+32 283 65 14	text=Placeholder lines=1
+32 299 129 18	text=Placeholder value lines=1
+32 329 65 14	text=Placeholder lines=1
+32 346 129 18	text=Placeholder value lines=1
+16 404 370 20	text=Worth a look lines=1
+70 453 114 18	text=Placeholder title lines=1
+70 473 154 14	text=Placeholder text of one line lines=1
 # germanLargestFont
-16 74 207 49	role=staticText label=Dashboard heading=True
-16 430 370 72	role=staticText label=In der Android-App noch nicht dabei heading=True
-41 514 320 48	id=webArea.open role=button label=Im Browser öffnen actionable=True
+0 0 402 874	id=dashboard.page role=other
+16 74 40 50	id=dashboard.greeting role=staticText label=Hi heading=True
+16 126 197 32	role=staticText label=Montag, 30. Nov.
+320 166 66 66	id=dashboard.profile.avatar role=button label=Konto öffnen actionable=True
+16 248 370 675	id=dashboard.todayHero.skeleton role=other
+16 939 370 568	id=dashboard.skeleton role=other
+32 955 92 92	id=skeleton.circle role=other label=Wird geladen
+140 966 140 14	id=skeleton.capsule role=other label=Wird geladen
+140 988 100 28	id=skeleton.capsule role=other label=Wird geladen
+140 1024 180 12	id=skeleton.capsule role=other label=Wird geladen
+32 1103 28 28	id=skeleton.circle role=other label=Wird geladen
+72 1095 90 12	id=skeleton.capsule role=other label=Wird geladen
+72 1115 130 24	id=skeleton.capsule role=other label=Wird geladen
+326 1111 44 12	id=skeleton.capsule role=other label=Wird geladen
+32 1191 28 28	id=skeleton.circle role=other label=Wird geladen
+72 1183 90 12	id=skeleton.capsule role=other label=Wird geladen
+72 1203 130 24	id=skeleton.capsule role=other label=Wird geladen
+326 1199 44 12	id=skeleton.capsule role=other label=Wird geladen
+32 1279 28 28	id=skeleton.circle role=other label=Wird geladen
+72 1271 90 12	id=skeleton.capsule role=other label=Wird geladen
+72 1291 130 24	id=skeleton.capsule role=other label=Wird geladen
+326 1287 44 12	id=skeleton.capsule role=other label=Wird geladen
+32 1367 28 28	id=skeleton.circle role=other label=Wird geladen
+72 1359 90 12	id=skeleton.capsule role=other label=Wird geladen
+72 1379 130 24	id=skeleton.capsule role=other label=Wird geladen
+326 1375 44 12	id=skeleton.capsule role=other label=Wird geladen
+32 1455 28 28	id=skeleton.circle role=other label=Wird geladen
+72 1447 90 12	id=skeleton.capsule role=other label=Wird geladen
+72 1467 130 24	id=skeleton.capsule role=other label=Wird geladen
+326 1463 44 12	id=skeleton.capsule role=other label=Wird geladen
 25 795 77 53	id=house role=button label=Dashboard actionable=True selected=True
 94 795 77 53	id=pills role=button label=Medikamente actionable=True
 163 795 77 53	id=plus.circle role=button label=Messwert erfassen actionable=True
 231 795 77 53	id=sparkles role=button label=Insights actionable=True
 300 795 77 53	id=ellipsis role=button label=Mehr actionable=True
-16 74 207 49	text=Dashboard
-16 74 207 49	text=Dashboard lines=1
-16 430 370 72	text=In der Android-App noch nicht dabei lines=2
-100 521 239 35	text=Im Browser öffnen lines=1
+16 74 40 50	text=Hi lines=1
+16 126 197 32	text=Montag, 30. Nov. lines=1
+345 183 15 33	text=? lines=1
+32 264 338 104	text=Placeholder lead of the day that runs long enough to wrap over three full lines of the card, like the sentence the server sends on most mornings. lines=3
+32 380 122 29	text=Placeholder lines=1
+32 411 217 32	text=Placeholder value lines=1
+32 455 122 29	text=Placeholder lines=1
+32 486 217 32	text=Placeholder value lines=1
+32 530 122 29	text=Placeholder lines=1
+32 561 217 32	text=Placeholder value lines=1
+16 745 370 35	text=Einen Blick wert lines=1
+32 844 193 32	text=Placeholder title lines=1
+32 878 280 29	text=Placeholder text of one line lines=1
 # germanLight
-16 74 171 41	role=staticText label=Dashboard heading=True
-58 453 287 20	role=staticText label=In der Android-App noch nicht dabei heading=True
-41 486 320 48	id=webArea.open role=button label=Im Browser öffnen actionable=True
+0 0 402 874	id=dashboard.page role=other
+16 74 33 41	id=dashboard.greeting role=staticText label=Hi heading=True
+16 117 117 18	role=staticText label=Montag, 30. Nov.
+342 74 44 44	id=dashboard.profile.avatar role=button label=Konto öffnen actionable=True
+16 151 370 357	id=dashboard.todayHero.skeleton role=other
+16 524 370 568	id=dashboard.skeleton role=other
+32 540 92 92	id=skeleton.circle role=other label=Wird geladen
+140 551 140 14	id=skeleton.capsule role=other label=Wird geladen
+140 573 100 28	id=skeleton.capsule role=other label=Wird geladen
+140 609 180 12	id=skeleton.capsule role=other label=Wird geladen
+32 688 28 28	id=skeleton.circle role=other label=Wird geladen
+72 680 90 12	id=skeleton.capsule role=other label=Wird geladen
+72 700 130 24	id=skeleton.capsule role=other label=Wird geladen
+326 696 44 12	id=skeleton.capsule role=other label=Wird geladen
+32 776 28 28	id=skeleton.circle role=other label=Wird geladen
+72 768 90 12	id=skeleton.capsule role=other label=Wird geladen
+72 788 130 24	id=skeleton.capsule role=other label=Wird geladen
+326 784 44 12	id=skeleton.capsule role=other label=Wird geladen
+32 864 28 28	id=skeleton.circle role=other label=Wird geladen
+72 856 90 12	id=skeleton.capsule role=other label=Wird geladen
+72 876 130 24	id=skeleton.capsule role=other label=Wird geladen
+326 872 44 12	id=skeleton.capsule role=other label=Wird geladen
+32 952 28 28	id=skeleton.circle role=other label=Wird geladen
+72 944 90 12	id=skeleton.capsule role=other label=Wird geladen
+72 964 130 24	id=skeleton.capsule role=other label=Wird geladen
+326 960 44 12	id=skeleton.capsule role=other label=Wird geladen
+32 1040 28 28	id=skeleton.circle role=other label=Wird geladen
+72 1032 90 12	id=skeleton.capsule role=other label=Wird geladen
+72 1052 130 24	id=skeleton.capsule role=other label=Wird geladen
+326 1048 44 12	id=skeleton.capsule role=other label=Wird geladen
 25 795 77 53	id=house role=button label=Dashboard actionable=True selected=True
 94 795 77 53	id=pills role=button label=Medikamente actionable=True
 163 795 77 53	id=plus.circle role=button label=Messwert erfassen actionable=True
 231 795 77 53	id=sparkles role=button label=Insights actionable=True
 300 795 77 53	id=ellipsis role=button label=Mehr actionable=True
-16 74 171 41	text=Dashboard
-16 74 171 41	text=Dashboard lines=1
-58 453 287 20	text=In der Android-App noch nicht dabei lines=1
-141 500 145 20	text=Im Browser öffnen lines=1
+16 74 33 41	text=Hi lines=1
+16 117 117 18	text=Montag, 30. Nov. lines=1
+359 85 11 22	text=? lines=1
+32 167 338 58	text=Placeholder lead of the day that runs long enough to wrap over three full lines of the card, like the sentence the server sends on most mornings. lines=3
+32 237 65 14	text=Placeholder lines=1
+32 253 129 18	text=Placeholder value lines=1
+32 283 65 14	text=Placeholder lines=1
+32 299 129 18	text=Placeholder value lines=1
+32 329 65 14	text=Placeholder lines=1
+32 346 129 18	text=Placeholder value lines=1
+16 404 370 20	text=Einen Blick wert lines=1
+70 453 114 18	text=Placeholder title lines=1
+70 473 154 14	text=Placeholder text of one line lines=1
 # koreanLight
-16 74 31 50	role=staticText label=홈 heading=True
-93 454 216 25	role=staticText label=Android 앱에는 아직 없습니다 heading=True
-41 491 320 48	id=webArea.open role=button label=브라우저에서 열기 actionable=True
+0 0 402 874	id=dashboard.page role=other
+16 74 159 50	id=dashboard.greeting role=staticText label=안녕하세요 heading=True
+16 126 106 22	role=staticText label=11월 30일 월요일
+342 74 44 44	id=dashboard.profile.avatar role=button label=계정 열기 actionable=True
+16 164 370 362	id=dashboard.todayHero.skeleton role=other
+16 542 370 568	id=dashboard.skeleton role=other
+32 558 92 92	id=skeleton.circle role=other label=불러오는 중
+140 569 140 14	id=skeleton.capsule role=other label=불러오는 중
+140 591 100 28	id=skeleton.capsule role=other label=불러오는 중
+140 627 180 12	id=skeleton.capsule role=other label=불러오는 중
+32 706 28 28	id=skeleton.circle role=other label=불러오는 중
+72 698 90 12	id=skeleton.capsule role=other label=불러오는 중
+72 718 130 24	id=skeleton.capsule role=other label=불러오는 중
+326 714 44 12	id=skeleton.capsule role=other label=불러오는 중
+32 794 28 28	id=skeleton.circle role=other label=불러오는 중
+72 786 90 12	id=skeleton.capsule role=other label=불러오는 중
+72 806 130 24	id=skeleton.capsule role=other label=불러오는 중
+326 802 44 12	id=skeleton.capsule role=other label=불러오는 중
+32 882 28 28	id=skeleton.circle role=other label=불러오는 중
+72 874 90 12	id=skeleton.capsule role=other label=불러오는 중
+72 894 130 24	id=skeleton.capsule role=other label=불러오는 중
+326 890 44 12	id=skeleton.capsule role=other label=불러오는 중
+32 970 28 28	id=skeleton.circle role=other label=불러오는 중
+72 962 90 12	id=skeleton.capsule role=other label=불러오는 중
+72 982 130 24	id=skeleton.capsule role=other label=불러오는 중
+326 978 44 12	id=skeleton.capsule role=other label=불러오는 중
+32 1058 28 28	id=skeleton.circle role=other label=불러오는 중
+72 1050 90 12	id=skeleton.capsule role=other label=불러오는 중
+72 1070 130 24	id=skeleton.capsule role=other label=불러오는 중
+326 1066 44 12	id=skeleton.capsule role=other label=불러오는 중
 25 795 77 53	id=house role=button label=홈 actionable=True selected=True
 94 795 77 53	id=pills role=button label=약 actionable=True
 163 795 77 53	id=plus.circle role=button label=측정값 추가 actionable=True
 231 795 77 53	id=sparkles role=button label=인사이트 actionable=True
 300 795 77 53	id=ellipsis role=button label=더 보기 actionable=True
-16 74 31 50	text=홈
-16 74 31 50	text=홈 lines=1
-93 454 216 25	text=Android 앱에는 아직 없습니다 lines=1
-149 503 130 25	text=브라우저에서 열기 lines=1
+16 74 159 50	text=안녕하세요 lines=1
+16 126 106 22	text=11월 30일 월요일 lines=1
+359 85 11 22	text=? lines=1
+32 180 338 58	text=Placeholder lead of the day that runs long enough to wrap over three full lines of the card, like the sentence the server sends on most mornings. lines=3
+32 250 65 14	text=Placeholder lines=1
+32 267 129 18	text=Placeholder value lines=1
+32 297 65 14	text=Placeholder lines=1
+32 313 129 18	text=Placeholder value lines=1
+32 343 65 14	text=Placeholder lines=1
+32 359 129 18	text=Placeholder value lines=1
+16 417 370 25	text=살펴볼 만한 것 lines=1
+70 471 114 18	text=Placeholder title lines=1
+70 491 154 14	text=Placeholder text of one line lines=1

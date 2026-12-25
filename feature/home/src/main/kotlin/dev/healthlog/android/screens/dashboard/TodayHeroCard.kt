@@ -49,7 +49,7 @@ import dev.healthlog.android.stores.todayState
 import dev.healthlog.android.util.HLClock
 import dev.healthlog.android.util.Task
 import dev.healthlog.android.util.localized
-import kotlin.math.roundToInt
+import dev.healthlog.android.util.rounded
 
 /**
  * The read of the day at the top of the start page, on a server without the
@@ -231,7 +231,7 @@ object TodayHeroScoreRing {
         HLScoreRingLockup.spokenLabel(ringAccessibilityBase(score), tone = ringTone(score), isLoad = false, detail = ringAccessibilityDetail(score, digest))
 
     fun ringAccessibilityBase(score: DailyDigest.Score): String =
-        localized("%@ %@ of 100", TodayHeroCopy.scoreLabel, score.value.roundToInt().toString())
+        localized("%@ %@ of 100", TodayHeroCopy.scoreLabel, score.value.rounded().toInt().toString())
 
     /** What follows the band: "provisional", the footnotes that are not drawn under the ring, and the choice of the person. */
     fun ringAccessibilityDetail(score: DailyDigest.Score, digest: DailyDigest): String? = buildList {
@@ -261,7 +261,7 @@ fun TodayHeroScoreRing(digest: DailyDigest, onTap: () -> Unit, modifier: Modifie
         Column(verticalArrangement = Arrangement.spacedBy(HLSpace.sm), horizontalAlignment = Alignment.CenterHorizontally) {
             HLScoreRingLockup(
                 fraction = (score.value / 100).coerceIn(0.0, 1.0),
-                value = score.value.roundToInt().toString(),
+                value = score.value.rounded().toInt().toString(),
                 tone = TodayHeroScoreRing.ringTone(score),
                 diameter = TodayHeroCard.ringDiameter,
                 accessibilityLabel = TodayHeroScoreRing.ringAccessibilityBase(score),
@@ -274,3 +274,4 @@ fun TodayHeroScoreRing(digest: DailyDigest, onTap: () -> Unit, modifier: Modifie
 // inlined: ringLockup, ringGraphic: inside TodayHeroScoreRing
 // inlined: morningBlock, handleAction, handleToDo, performToDo, openMorningTarget, openScore: inside TodayHeroHost
 // omitted: isShortWindow: the folded iPhone Duo and the windows of the iPad
+// inlined: onOpenVorsorge, sheet, InsightsScoreDetailRoute: openCheckups and openScore of the doors

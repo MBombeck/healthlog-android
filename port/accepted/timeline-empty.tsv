@@ -1,0 +1,109 @@
+# englishDark
+0 0 402 874	id=timeline.screen role=other
+16 128 135 41	role=staticText label=Timeline heading=True
+95 247 211 20	role=staticText label=Nothing on the timeline yet heading=True
+32 275 338 38	role=staticText label=Dated entries and values appear here as soon as there are some.
+41 325 320 48	role=button label=Show everything actionable=True
+16 405 370 44	id=timeline.gaps role=button label=What is still missing value=Collapsed actionable=True
+45 788 312 44	id=hl.periodBar role=other label=Select time range
+45 788 52 44	role=button label=1 week actionable=True
+97 788 52 44	role=button label=1 month actionable=True
+149 788 52 44	role=button label=3 months actionable=True selected=True
+201 788 52 44	role=button label=6 months actionable=True
+253 788 52 44	role=button label=12 months actionable=True
+305 788 52 44	role=button label=Everything actionable=True
+16 62 44 44	id=BackButton role=button label=Back actionable=True
+254 62 44 44	id=timeline.choices role=button label=Show actionable=True
+298 62 44 44	id=timeline.fullChart.open role=button label=Full Screen actionable=True
+342 62 44 44	id=timeline.addLifeEvent role=button label=Add life event actionable=True
+16 128 135 41	text=Timeline
+16 128 135 41	text=Timeline lines=1
+95 247 211 20	text=Nothing on the timeline yet lines=1
+32 275 338 38	text=Dated entries and values appear here as soon as there are some. lines=2
+134 339 134 20	text=Show everything lines=1
+121 418 141 18	text=What is still missing lines=1
+64 801 15 18	text=W lines=1
+116 801 14 18	text=M lines=1
+163 801 23 18	text=3M lines=1
+215 801 23 18	text=6M lines=1
+274 801 10 18	text=Y lines=1
+322 801 18 18	text=All lines=1
+# germanLargestFont
+0 0 402 874	id=timeline.screen role=other
+16 128 177 49	role=staticText label=Zeitleiste heading=True
+32 252 338 72	role=staticText label=Noch nichts auf der Zeitleiste heading=True
+32 332 338 104	role=staticText label=Sobald es Einträge mit Datum oder Werte gibt, erscheinen sie hier.
+41 449 320 48	role=button label=Alles zeigen actionable=True
+16 529 370 44	id=timeline.gaps role=button label=Was hier noch fehlt value=Eingeklappt actionable=True
+128 789 147 35	role=button label=Zeitraum value=3 Monate actionable=True
+16 62 44 44	id=BackButton role=button label=Zurück actionable=True
+254 62 44 44	id=timeline.choices role=button label=Anzeigen actionable=True
+298 62 44 44	id=timeline.fullChart.open role=button label=Vollbild actionable=True
+342 62 44 44	id=timeline.addLifeEvent role=button label=Lebensereignis eintragen actionable=True
+16 128 177 49	text=Zeitleiste
+16 128 177 49	text=Zeitleiste lines=1
+32 252 338 72	text=Noch nichts auf der Zeitleiste lines=2
+32 332 338 104	text=Sobald es Einträge mit Datum oder Werte gibt, erscheinen sie hier. lines=3
+122 455 157 35	text=Alles zeigen lines=1
+68 535 235 32	text=Was hier noch fehlt lines=1
+128 789 119 35	text=3 Monate lines=1
+# germanLight
+0 0 402 874	id=timeline.screen role=other
+16 128 147 41	role=staticText label=Zeitleiste heading=True
+85 247 232 20	role=staticText label=Noch nichts auf der Zeitleiste heading=True
+32 275 338 38	role=staticText label=Sobald es Einträge mit Datum oder Werte gibt, erscheinen sie hier.
+41 325 320 48	role=button label=Alles zeigen actionable=True
+16 405 370 44	id=timeline.gaps role=button label=Was hier noch fehlt value=Eingeklappt actionable=True
+45 788 312 44	id=hl.periodBar role=other label=Zeitraum auswählen
+45 788 52 44	role=button label=1 Woche actionable=True
+97 788 52 44	role=button label=1 Monat actionable=True
+149 788 52 44	role=button label=3 Monate actionable=True selected=True
+201 788 52 44	role=button label=6 Monate actionable=True
+253 788 52 44	role=button label=12 Monate actionable=True
+305 788 52 44	role=button label=Alles actionable=True
+16 62 44 44	id=BackButton role=button label=Zurück actionable=True
+254 62 44 44	id=timeline.choices role=button label=Anzeigen actionable=True
+298 62 44 44	id=timeline.fullChart.open role=button label=Vollbild actionable=True
+342 62 44 44	id=timeline.addLifeEvent role=button label=Lebensereignis eintragen actionable=True
+16 128 147 41	text=Zeitleiste
+16 128 147 41	text=Zeitleiste lines=1
+85 247 232 20	text=Noch nichts auf der Zeitleiste lines=1
+32 275 338 38	text=Sobald es Einträge mit Datum oder Werte gibt, erscheinen sie hier. lines=2
+153 339 96 20	text=Alles zeigen lines=1
+123 418 138 18	text=Was hier noch fehlt lines=1
+64 801 15 18	text=W lines=1
+116 801 14 18	text=M lines=1
+163 801 23 18	text=3M lines=1
+215 801 23 18	text=6M lines=1
+275 801 9 18	text=J lines=1
+318 801 27 18	text=Alle lines=1
+# koreanLight
+0 0 402 874	id=timeline.screen role=other
+16 128 126 50	role=staticText label=타임라인 heading=True
+85 252 231 25	role=staticText label=아직 타임라인에 항목이 없습니다 heading=True
+37 285 328 22	role=staticText label=날짜가 있는 기록과 수치가 생기면 여기에 표시됩니다.
+41 319 320 48	role=button label=전체 보기 actionable=True
+16 399 370 44	id=timeline.gaps role=button label=아직 비어 있는 것 value=접힘 actionable=True
+45 788 312 44	id=hl.periodBar role=other label=기간 선택
+45 788 52 44	role=button label=1주 actionable=True
+97 788 52 44	role=button label=1개월 actionable=True
+149 788 52 44	role=button label=3개월 actionable=True selected=True
+201 788 52 44	role=button label=6개월 actionable=True
+253 788 52 44	role=button label=12개월 actionable=True
+305 788 52 44	role=button label=전체 actionable=True
+16 62 44 44	id=BackButton role=button label=뒤로 actionable=True
+254 62 44 44	id=timeline.choices role=button label=표시 actionable=True
+298 62 44 44	id=timeline.fullChart.open role=button label=전체 화면 actionable=True
+342 62 44 44	id=timeline.addLifeEvent role=button label=삶의 사건 추가 actionable=True
+16 128 126 50	text=타임라인
+16 128 126 50	text=타임라인 lines=1
+85 252 231 25	text=아직 타임라인에 항목이 없습니다 lines=1
+37 285 328 22	text=날짜가 있는 기록과 수치가 생기면 여기에 표시됩니다. lines=1
+168 331 67 25	text=전체 보기 lines=1
+138 410 108 22	text=아직 비어 있는 것 lines=1
+59 799 24 22	text=1주 lines=1
+104 799 37 22	text=1개월 lines=1
+156 799 38 22	text=3개월 lines=1
+208 799 37 22	text=6개월 lines=1
+267 799 24 22	text=1년 lines=1
+317 799 28 22	text=전체 lines=1

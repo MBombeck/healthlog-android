@@ -230,3 +230,7 @@ internal fun TileCourse(values: List<Double>, tint: Color = HLText.tertiary) = H
 // omitted: wide: no caller on either side
 // omitted: matchedNamespace: the number does not fly into the page here
 // inlined: headerRow, valueRow, wrappingValueRow, valueText, unitText, metaLines, contextText, deviationLineIfAny, deviationLine, averagesRow, averagesAttributed, sparklineRow: HLDashboardTile
+// inlined: formattedValueText: MetricDisplay.valueText
+// inlined: snappy 0.25, hlAnimation: HlNumericChange rolls the digits
+// omitted: t_double_tap_to_open_detail_view_a4b0: TalkBack says by itself that a tap opens something
+// inlined: t_trend_rising_d27a, t_trend_falling_ef7d, t_trend_stable_5b69: TrendIndicator.spokenDirection

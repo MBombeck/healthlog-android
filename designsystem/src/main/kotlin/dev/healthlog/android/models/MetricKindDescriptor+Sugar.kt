@@ -56,3 +56,4 @@ fun DashboardMetric.unitSuffix(units: UnitPreferences): String = units.transform
 
 // omitted: descriptor: `metric.kind.descriptor`
 // UnitFamily and unitFamily are in :core, see MetricKind+UnitFamily.kt
+// inlined: detailFractionDigits: MetricValueFormatter.kt

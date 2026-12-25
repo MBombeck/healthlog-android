@@ -23,7 +23,6 @@ enum class WebArea(internal val path: String) {
     shareWithDoctor("/settings/sharing"),
     injectionSites("/settings/modules/medications"),
     settingsNotifications("/settings/notifications"),
-    settingsLayout("/settings/layout"),
     settingsCoach("/settings/ai"),
     ;
 

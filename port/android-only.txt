@@ -124,3 +124,7 @@ platform/src/main/**/services/HealthSyncNotification.kt: what the sync says outs
 core/src/main/**/util/LocalizedStandardCompare.kt: String.localizedStandardCompare
 feature/charts/src/main/**/screens/measure/EntryTimeZone.kt: a reading is entered in the zone of the account, which iOS does not do yet
 feature/charts/src/main/**/screens/measurements/MeasurementsDestinations.kt: on iOS each row pushes its page itself
+feature/home/src/main/**/dashboard/DashboardDoors.kt: the pages of other modules the start page opens; the app joins them
+feature/home/src/main/**/dashboard/Redacted.kt: .redacted(reason:)
+feature/home/src/main/**/dashboard/TapHint.kt: .accessibilityHint of a button
+feature/home/src/main/**/insights/InsightsScoreCardDetail.kt: the route of a score, declared beside a page that is not here yet

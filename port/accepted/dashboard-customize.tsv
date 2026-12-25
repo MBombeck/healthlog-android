@@ -1,0 +1,132 @@
+# englishDark
+0 0 402 874	id=dashboard.customize.list role=other
+16 136 370 15	role=staticText label=Pinned heading=True
+32 167 282 44	id=dashboard.customize.bp role=staticText label=Blood pressure
+253 175 61 28	role=switch label=Blood pressure value=1 actionable=True
+32 227 282 44	id=dashboard.customize.weight role=staticText label=Weight
+253 235 61 28	role=switch label=Weight value=1 actionable=True
+32 287 282 44	id=dashboard.customize.medications role=staticText label=Medications, Intake and adherence
+253 295 61 28	role=switch label=Medications value=1 actionable=True
+32 347 282 44	id=dashboard.customize.sleep role=staticText label=Sleep
+253 355 61 28	role=switch label=Sleep value=1 actionable=True
+32 407 282 44	id=dashboard.customize.steps role=staticText label=Steps
+253 415 61 28	role=switch label=Steps value=1 actionable=True
+16 483 370 15	role=staticText label=Hidden heading=True
+32 515 338 44	id=dashboard.customize.pulse role=staticText label=Pulse
+309 523 61 28	role=switch label=Pulse value=0 actionable=True
+32 575 338 44	id=dashboard.customize.bodyFat role=staticText label=Body fat
+309 583 61 28	role=switch label=Body fat value=0 actionable=True
+32 651 338 44	id=dashboard.customize.reset role=button label=Reset to default actionable=True
+182 74 39 20	role=staticText label=Tiles heading=True
+16 62 44 44	id=BackButton role=button label=Back actionable=True
+16 136 370 15	text=Pinned lines=1
+70 180 106 18	text=Blood pressure lines=1
+70 240 50 18	text=Weight lines=1
+70 292 86 18	text=Medications lines=1
+70 312 122 14	text=Intake and adherence lines=1
+70 360 40 18	text=Sleep lines=1
+70 420 40 18	text=Steps lines=1
+16 483 370 15	text=Hidden lines=1
+70 528 39 18	text=Pulse lines=1
+70 588 59 18	text=Body fat lines=1
+32 664 111 18	text=Reset to default lines=1
+182 74 39 20	text=Tiles lines=1
+# germanLargestFont
+0 0 402 874	id=dashboard.customize.list role=other
+16 136 370 30	role=staticText label=Festgepinnt heading=True
+32 182 282 101	id=dashboard.customize.bp role=staticText label=Blutdruck
+32 255 61 28	role=switch label=Blutdruck value=1 actionable=True
+32 299 282 102	id=dashboard.customize.weight role=staticText label=Gewicht
+32 373 61 28	role=switch label=Gewicht value=1 actionable=True
+32 417 282 164	id=dashboard.customize.medications role=staticText label=Medikamente, Einnahme und Therapietreue
+32 553 61 28	role=switch label=Medikamente value=1 actionable=True
+32 597 282 104	id=dashboard.customize.sleep role=staticText label=Schlaf
+32 673 61 28	role=switch label=Schlaf value=1 actionable=True
+32 717 282 105	id=dashboard.customize.steps role=staticText label=Schritte
+32 794 61 28	role=switch label=Schritte value=1 actionable=True
+16 854 370 30	role=staticText label=Ausgeblendet heading=True
+32 900 338 98	id=dashboard.customize.pulse role=staticText label=Puls
+32 970 61 28	role=switch label=Puls value=0 actionable=True
+32 1014 338 103	id=dashboard.customize.bodyFat role=staticText label=Körperfett
+32 1089 61 28	role=switch label=Körperfett value=0 actionable=True
+32 1149 338 44	id=dashboard.customize.reset role=button label=Auf Standard zurücksetzen actionable=True
+168 74 65 20	role=staticText label=Kacheln heading=True
+16 62 44 44	id=BackButton role=button label=Zurück actionable=True
+16 136 370 30	text=Festgepinnt lines=1
+32 219 116 32	text=Blutdruck lines=1
+32 337 99 32	text=Gewicht lines=1
+32 454 163 32	text=Medikamente lines=1
+32 488 282 61	text=Einnahme und Therapietreue lines=2
+32 637 76 32	text=Schlaf lines=1
+32 758 93 32	text=Schritte lines=1
+16 854 370 30	text=Ausgeblendet lines=1
+32 934 51 32	text=Puls lines=1
+32 1053 121 32	text=Körperfett lines=1
+32 1155 325 32	text=Auf Standard zurücksetzen lines=1
+168 74 65 20	text=Kacheln lines=1
+# germanLight
+0 0 402 874	id=dashboard.customize.list role=other
+16 136 370 15	role=staticText label=Festgepinnt heading=True
+32 167 282 44	id=dashboard.customize.bp role=staticText label=Blutdruck
+253 175 61 28	role=switch label=Blutdruck value=1 actionable=True
+32 227 282 44	id=dashboard.customize.weight role=staticText label=Gewicht
+253 235 61 28	role=switch label=Gewicht value=1 actionable=True
+32 287 282 44	id=dashboard.customize.medications role=staticText label=Medikamente, Einnahme und Therapietreue
+253 295 61 28	role=switch label=Medikamente value=1 actionable=True
+32 347 282 44	id=dashboard.customize.sleep role=staticText label=Schlaf
+253 355 61 28	role=switch label=Schlaf value=1 actionable=True
+32 407 282 44	id=dashboard.customize.steps role=staticText label=Schritte
+253 415 61 28	role=switch label=Schritte value=1 actionable=True
+16 483 370 15	role=staticText label=Ausgeblendet heading=True
+32 515 338 44	id=dashboard.customize.pulse role=staticText label=Puls
+309 523 61 28	role=switch label=Puls value=0 actionable=True
+32 575 338 44	id=dashboard.customize.bodyFat role=staticText label=Körperfett
+309 583 61 28	role=switch label=Körperfett value=0 actionable=True
+32 651 338 44	id=dashboard.customize.reset role=button label=Auf Standard zurücksetzen actionable=True
+168 74 65 20	role=staticText label=Kacheln heading=True
+16 62 44 44	id=BackButton role=button label=Zurück actionable=True
+16 136 370 15	text=Festgepinnt lines=1
+70 180 68 18	text=Blutdruck lines=1
+70 240 58 18	text=Gewicht lines=1
+70 292 96 18	text=Medikamente lines=1
+70 312 163 14	text=Einnahme und Therapietreue lines=1
+70 360 45 18	text=Schlaf lines=1
+70 420 55 18	text=Schritte lines=1
+16 483 370 15	text=Ausgeblendet lines=1
+70 528 30 18	text=Puls lines=1
+70 588 72 18	text=Körperfett lines=1
+32 664 192 18	text=Auf Standard zurücksetzen lines=1
+168 74 65 20	text=Kacheln lines=1
+# koreanLight
+0 0 402 874	id=dashboard.customize.list role=other
+16 136 370 19	role=staticText label=고정됨 heading=True
+32 171 282 44	id=dashboard.customize.bp role=staticText label=혈압
+253 179 61 28	role=switch label=혈압 value=1 actionable=True
+32 231 282 44	id=dashboard.customize.weight role=staticText label=체중
+253 239 61 28	role=switch label=체중 value=1 actionable=True
+32 291 282 44	id=dashboard.customize.medications role=staticText label=복약, 오늘의 복약 순응도
+253 299 61 28	role=switch label=복약 value=1 actionable=True
+32 351 282 44	id=dashboard.customize.sleep role=staticText label=수면
+253 359 61 28	role=switch label=수면 value=1 actionable=True
+32 411 282 44	id=dashboard.customize.steps role=staticText label=걸음 수
+253 419 61 28	role=switch label=걸음 수 value=1 actionable=True
+16 487 370 19	role=staticText label=숨김 heading=True
+32 521 338 44	id=dashboard.customize.pulse role=staticText label=맥박
+309 529 61 28	role=switch label=맥박 value=0 actionable=True
+32 581 338 44	id=dashboard.customize.bodyFat role=staticText label=체지방
+309 589 61 28	role=switch label=체지방 value=0 actionable=True
+32 657 338 44	id=dashboard.customize.reset role=button label=기본값으로 되돌리기 actionable=True
+185 71 32 25	role=staticText label=타일 heading=True
+16 62 44 44	id=BackButton role=button label=뒤로 actionable=True
+16 136 370 19	text=고정됨 lines=1
+70 182 28 22	text=혈압 lines=1
+70 242 28 22	text=체중 lines=1
+70 292 28 22	text=복약 lines=1
+70 316 97 18	text=오늘의 복약 순응도 lines=1
+70 362 28 22	text=수면 lines=1
+70 422 46 22	text=걸음 수 lines=1
+16 487 370 19	text=숨김 lines=1
+70 532 28 22	text=맥박 lines=1
+70 592 42 22	text=체지방 lines=1
+32 668 128 22	text=기본값으로 되돌리기 lines=1
+185 71 32 25	text=타일 lines=1

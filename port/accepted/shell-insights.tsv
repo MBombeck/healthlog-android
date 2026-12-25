@@ -1,9 +1,10 @@
 # englishDark
 16 74 125 41	role=staticText label=Insights heading=True
-32 142 338 44	id=insights.bloodPressure role=button label=Blood pressure actionable=True
-32 202 338 44	id=insights.mood role=button label=Mood actionable=True
-98 523 206 20	role=staticText label=Not in the Android app yet heading=True
-41 555 320 48	id=webArea.open role=button label=Open in browser actionable=True
+16 134 370 82	id=insights.timeline.entry role=button label=Timeline, Conditions, medications and values on one time axis actionable=True
+32 240 338 44	id=insights.bloodPressure role=button label=Blood pressure actionable=True
+32 300 338 44	id=insights.mood role=button label=Mood actionable=True
+98 572 206 20	role=staticText label=Not in the Android app yet heading=True
+41 604 320 48	id=webArea.open role=button label=Open in browser actionable=True
 25 795 77 53	id=house role=button label=Home actionable=True
 94 795 77 53	id=pills role=button label=Meds actionable=True
 163 795 77 53	id=plus.circle role=button label=Add measurement actionable=True
@@ -11,16 +12,19 @@
 300 795 77 53	id=ellipsis role=button label=More actionable=True
 16 74 125 41	text=Insights
 16 74 125 41	text=Insights lines=1
-32 155 106 18	text=Blood pressure lines=1
-32 215 40 18	text=Mood lines=1
-98 523 206 20	text=Not in the Android app yet lines=1
-148 569 130 20	text=Open in browser lines=1
+70 150 60 18	text=Timeline lines=1
+70 170 277 30	text=Conditions, medications and values on one time axis lines=2
+32 253 106 18	text=Blood pressure lines=1
+32 313 40 18	text=Mood lines=1
+98 572 206 20	text=Not in the Android app yet lines=1
+148 618 130 20	text=Open in browser lines=1
 # germanLargestFont
 16 74 151 49	role=staticText label=Insights heading=True
-32 147 338 44	id=insights.bloodPressure role=button label=Blutdruck actionable=True
-32 207 338 44	id=insights.mood role=button label=Stimmung actionable=True
-16 499 370 72	role=staticText label=In der Android-App noch nicht dabei heading=True
-41 584 320 48	id=webArea.open role=button label=Im Browser öffnen actionable=True
+16 139 370 210	id=insights.timeline.entry role=button label=Zeitleiste, Erkrankungen, Medikamente und Werte auf einer Zeitachse actionable=True
+32 373 338 44	id=insights.bloodPressure role=button label=Blutdruck actionable=True
+32 433 338 44	id=insights.mood role=button label=Stimmung actionable=True
+16 612 370 72	role=staticText label=In der Android-App noch nicht dabei heading=True
+41 696 320 48	id=webArea.open role=button label=Im Browser öffnen actionable=True
 25 795 77 53	id=house role=button label=Dashboard actionable=True
 94 795 77 53	id=pills role=button label=Medikamente actionable=True
 163 795 77 53	id=plus.circle role=button label=Messwert erfassen actionable=True
@@ -28,16 +32,19 @@
 300 795 77 53	id=ellipsis role=button label=Mehr actionable=True
 16 74 151 49	text=Insights
 16 74 151 49	text=Insights lines=1
-32 153 116 32	text=Blutdruck lines=1
-32 213 124 32	text=Stimmung lines=1
-16 499 370 72	text=In der Android-App noch nicht dabei lines=2
-100 590 239 35	text=Im Browser öffnen lines=1
+32 206 110 32	text=Zeitleiste lines=1
+32 240 307 93	text=Erkrankungen, Medikamente und Werte auf einer Zeitachse lines=3
+32 379 116 32	text=Blutdruck lines=1
+32 439 124 32	text=Stimmung lines=1
+16 612 370 72	text=In der Android-App noch nicht dabei lines=2
+100 703 239 35	text=Im Browser öffnen lines=1
 # germanLight
 16 74 125 41	role=staticText label=Insights heading=True
-32 142 338 44	id=insights.bloodPressure role=button label=Blutdruck actionable=True
-32 202 338 44	id=insights.mood role=button label=Stimmung actionable=True
-58 523 287 20	role=staticText label=In der Android-App noch nicht dabei heading=True
-41 555 320 48	id=webArea.open role=button label=Im Browser öffnen actionable=True
+16 134 370 82	id=insights.timeline.entry role=button label=Zeitleiste, Erkrankungen, Medikamente und Werte auf einer Zeitachse actionable=True
+32 240 338 44	id=insights.bloodPressure role=button label=Blutdruck actionable=True
+32 300 338 44	id=insights.mood role=button label=Stimmung actionable=True
+58 572 287 20	role=staticText label=In der Android-App noch nicht dabei heading=True
+41 604 320 48	id=webArea.open role=button label=Im Browser öffnen actionable=True
 25 795 77 53	id=house role=button label=Dashboard actionable=True
 94 795 77 53	id=pills role=button label=Medikamente actionable=True
 163 795 77 53	id=plus.circle role=button label=Messwert erfassen actionable=True
@@ -45,16 +52,19 @@
 300 795 77 53	id=ellipsis role=button label=Mehr actionable=True
 16 74 125 41	text=Insights
 16 74 125 41	text=Insights lines=1
-32 155 68 18	text=Blutdruck lines=1
-32 215 71 18	text=Stimmung lines=1
-58 523 287 20	text=In der Android-App noch nicht dabei lines=1
-141 569 145 20	text=Im Browser öffnen lines=1
+70 150 65 18	text=Zeitleiste lines=1
+70 170 277 30	text=Erkrankungen, Medikamente und Werte auf einer Zeitachse lines=2
+32 253 68 18	text=Blutdruck lines=1
+32 313 71 18	text=Stimmung lines=1
+58 572 287 20	text=In der Android-App noch nicht dabei lines=1
+141 618 145 20	text=Im Browser öffnen lines=1
 # koreanLight
 16 74 126 50	role=staticText label=인사이트 heading=True
-32 148 338 44	id=insights.bloodPressure role=button label=혈압 actionable=True
-32 208 338 44	id=insights.mood role=button label=기분 actionable=True
-93 523 216 25	role=staticText label=Android 앱에는 아직 없습니다 heading=True
-41 560 320 48	id=webArea.open role=button label=브라우저에서 열기 actionable=True
+16 140 370 76	id=insights.timeline.entry role=button label=타임라인, 질환, 약, 수치를 하나의 시간 축에 actionable=True
+32 240 338 44	id=insights.bloodPressure role=button label=혈압 actionable=True
+32 300 338 44	id=insights.mood role=button label=기분 actionable=True
+93 569 216 25	role=staticText label=Android 앱에는 아직 없습니다 heading=True
+41 606 320 48	id=webArea.open role=button label=브라우저에서 열기 actionable=True
 25 795 77 53	id=house role=button label=홈 actionable=True
 94 795 77 53	id=pills role=button label=약 actionable=True
 163 795 77 53	id=plus.circle role=button label=측정값 추가 actionable=True
@@ -62,7 +72,9 @@
 300 795 77 53	id=ellipsis role=button label=더 보기 actionable=True
 16 74 126 50	text=인사이트
 16 74 126 50	text=인사이트 lines=1
-32 159 28 22	text=혈압 lines=1
-32 219 28 22	text=기분 lines=1
-93 523 216 25	text=Android 앱에는 아직 없습니다 lines=1
-149 572 130 25	text=브라우저에서 열기 lines=1
+70 157 55 22	text=타임라인 lines=1
+70 181 170 18	text=질환, 약, 수치를 하나의 시간 축에 lines=1
+32 251 28 22	text=혈압 lines=1
+32 311 28 22	text=기분 lines=1
+93 569 216 25	text=Android 앱에는 아직 없습니다 lines=1
+149 618 130 25	text=브라우저에서 열기 lines=1

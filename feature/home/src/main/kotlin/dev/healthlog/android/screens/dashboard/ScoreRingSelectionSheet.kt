@@ -1,6 +1,7 @@
 package dev.healthlog.android.screens.dashboard
 
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.runtime.Composable
@@ -135,7 +136,9 @@ private fun HeroRingsEditor(edit: HeroRingsEdit) {
         isDirty = chosen != edit.chosen,
     ) {
         HLForm(Modifier.testTag("settings.dashboard.heroRings.list"), scroll) {
-            Section(header = { HLSectionHeader(localizedString("settings.dashboard.heroRings.onHome")) }) {
+            // The rows bring the surface of a section themselves.
+            Column {
+                HLSectionHeader(localizedString("settings.dashboard.heroRings.onHome"))
                 HLReorderableRows(chosen, key = { it }, onMove = { chosen = it }, scroll = scroll) { _, ring, handle ->
                     Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(HLRowMetrics.gap)) {
                         row(ring, Modifier.weight(1f))
@@ -153,3 +156,4 @@ private fun HeroRingsEditor(edit: HeroRingsEdit) {
     }
 }
 // inlined: capped, row, toggle, isAtCap, leftOut, maximum, title: inside the sheet and HeroRingsEditor; the names are HeroRingID.label
+// inlined: t_health_score_cda9, t_sleep_score_42b6, t_readiness_d53d, t_recovery_48f6, t_medication_00c9, t_cycle_5186: HeroRingID.label and ScoreRingID.label

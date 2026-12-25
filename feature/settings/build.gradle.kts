@@ -13,6 +13,8 @@ android {
 dependencies {
     implementation(project(":data"))
     implementation(project(":designsystem"))
+    // The sheet of the score rings is one sheet, on the start page and here.
+    implementation(project(":feature:home"))
     implementation(libs.activity.compose)
     implementation(libs.lifecycle.runtime.compose)
 

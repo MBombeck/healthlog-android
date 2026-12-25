@@ -58,7 +58,7 @@ class MoreCapture(private val variant: CaptureVariant) : ScreenCapture(variant) 
     private fun More(container: AppContainer) = NavigationStack(
         container.appRouter.morePath,
         root = { MoreScreen(container) },
-        // The pages of the health record and of the wellbeing are in modules of their own; the shell knows them.
+        // The pages of the health record, of the wellbeing and the timeline are in modules of their own; the shell knows them.
         destination = { if (it in elsewhere) HLNavigationPage(onBack = { container.appRouter.morePath.pop() }, title = "$it") {} else HlMoreDestinations(it, container) },
     )
 
@@ -68,6 +68,7 @@ class MoreCapture(private val variant: CaptureVariant) : ScreenCapture(variant) 
         MoreScreen.Layout.vaccinationsRow.id to MoreRoute.vaccinations, MoreScreen.Layout.environmentRow.id to MoreRoute.environment,
         MoreScreen.Layout.cycleRow.id to WellbeingRoute.cycle, MoreScreen.Layout.mentalWellbeingRow.id to WellbeingRoute.mentalWellbeing,
         MoreScreen.Layout.measurementsRow.id to MeasurementsRoute.picker,
+        MoreScreen.Layout.timelineRow.id to MoreRoute.timeline,
     )
     private val elsewhere: Set<Any> = pushes.values.toSet()
 

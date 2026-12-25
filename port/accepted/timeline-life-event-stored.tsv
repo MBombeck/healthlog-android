@@ -1,0 +1,395 @@
+# englishDark
+0 0 402 874	id=timeline.screen role=other
+16 128 135 41	role=staticText label=Timeline heading=True
+16 188 370 594	id=timeline.board role=other
+0 212 402 56	role=other label=Life value=Weniger Stunden, Nov 10, 2026
+0 268 402 86	role=other label=Illness value=Bluthochdruck, since Feb 1, 2024; Bronchitis, Oct 12, 2026 to Oct 30, 2026
+0 354 402 56	role=other label=Allergies value=Birkenpollen, since Feb 1, 2024
+0 410 402 56	role=other label=Medications value=Lisinopril 10 mg, since May 4, 2026
+0 466 402 56	role=other label=Vaccinations value=Influenza, Oct 2, 2026
+0 522 402 56	role=other label=Doctor and procedures value=Kardiologie, Sep 17, 2026
+0 578 402 56	role=other label=Lab results value=Lab results, 9 values, Nov 3, 2026
+0 642 402 70	role=other label=Weight value=78.6 kg, steady
+0 712 402 70	role=other label=Resting heart rate value=65 bpm, falling
+16 798 370 109	id=timeline.summary role=other
+16 798 196 18	id=timeline.summary.title role=staticText label=Week of November 9, 2026 heading=True actions=['Next', 'Previous']
+16 824 246 27	id=timeline.summary.lifeEvent role=button label=Weniger Stunden, Nov 10, 2026 actionable=True
+16 862 370 20	role=staticText label=Weight, avg of 4, 79.4 kg
+16 886 370 20	role=staticText label=Resting heart rate, avg of 4, 67 bpm
+16 924 370 44	id=timeline.gaps role=button label=What is still missing value=Collapsed actionable=True
+45 788 312 44	id=hl.periodBar role=other label=Select time range
+45 788 52 44	role=button label=1 week actionable=True
+97 788 52 44	role=button label=1 month actionable=True
+149 788 52 44	role=button label=3 months actionable=True selected=True
+201 788 52 44	role=button label=6 months actionable=True
+253 788 52 44	role=button label=12 months actionable=True
+305 788 52 44	role=button label=Everything actionable=True
+16 62 44 44	id=BackButton role=button label=Back actionable=True
+254 62 44 44	id=timeline.choices role=button label=Show actionable=True
+298 62 44 44	id=timeline.fullChart.open role=button label=Full Screen actionable=True
+342 62 44 44	id=timeline.addLifeEvent role=button label=Add life event actionable=True
+0 62 402 812	id=lifeEvents.sheet role=other
+32 172 338 20	id=lifeEvents.field.title role=textField label=Move, birth, new job value=Weniger Stunden actionable=True
+32 212 338 44	id=lifeEvents.field.category role=other
+32 225 32 18	role=staticText label=Kind
+313 224 57 20	role=button label=Kind value=Work actionable=True
+32 294 338 32	role=other label=Precision
+32 294 113 32	role=button label=Day actionable=True selected=True
+145 294 113 32	role=button label=Month actionable=True
+257 294 113 32	role=button label=Year actionable=True
+32 361 41 18	role=staticText label=When
+245 353 125 34	role=button label=Nov 10, 2026 actionable=True
+32 408 338 44	id=lifeEvents.field.isPeriod role=switch label=It was a period value=0 actionable=True
+32 500 338 42	id=lifeEvents.field.note role=textField label=Optional actionable=True
+32 559 192 15	role=staticText label=No AI reads the title or the note.
+32 598 338 44	id=lifeEvents.delete role=button label=Delete life event actionable=True
+148 90 107 20	role=staticText label=Edit life event heading=True
+16 78 44 44	id=hl.sheet.close role=button label=Cancel actionable=True
+342 78 44 44	id=hl.sheet.confirm role=button label=Save actionable=True
+16 128 135 41	text=Timeline
+16 128 135 41	text=Timeline lines=1
+106 188 53 14	text=Oct 2026 lines=1
+243 188 23 14	text=Nov lines=1
+355 188 33 13	text=Today lines=1
+40 216 27 18	text=Life lines=1
+278 241 93 13	text=Weniger Stunden lines=1
+34 272 45 18	text=Illness lines=1
+16 300 78 13	text=Bluthochdruck lines=1
+150 330 54 13	text=Bronchitis lines=1
+41 358 62 18	text=Allergies lines=1
+16 386 67 13	text=Birkenpollen lines=1
+41 414 86 18	text=Medications lines=1
+16 442 84 13	text=Lisinopril 10 mg lines=1
+41 470 90 18	text=Vaccinations lines=1
+105 495 50 13	text=Influenza lines=1
+42 526 162 18	text=Doctor and procedures lines=1
+39 551 61 13	text=Kardiologie lines=1
+40 582 78 18	text=Lab results lines=1
+247 607 111 13	text=Lab results, 9 values lines=1
+160 646 50 18	text=Weight lines=1
+218 649 42 14	text=79.4 kg lines=1
+122 716 126 18	text=Resting heart rate lines=1
+255 719 43 14	text=67 bpm lines=1
+16 798 196 18	text=Week of November 9, 2026 lines=1
+40 830 191 15	text=Weniger Stunden, Nov 10, 2026 lines=1
+34 862 48 18	text=Weight lines=1
+90 865 233 14	text=avg of 4 lines=1
+331 862 55 18	text=79.4 kg lines=1
+34 886 121 18	text=Resting heart rate lines=1
+163 889 161 14	text=avg of 4 lines=1
+331 886 55 18	text=67 bpm lines=1
+121 937 141 18	text=What is still missing lines=1
+64 801 15 18	text=W lines=1
+116 801 14 18	text=M lines=1
+163 801 23 18	text=3M lines=1
+215 801 23 18	text=6M lines=1
+274 801 10 18	text=Y lines=1
+322 801 18 18	text=All lines=1
+32 172 338 20	text=Weniger Stunden lines=1
+32 225 32 18	text=Kind lines=1
+313 224 41 20	text=Work lines=1
+76 302 24 15	text=Day lines=1
+182 302 39 15	text=Month lines=1
+300 302 28 15	text=Year lines=1
+32 361 41 18	text=When lines=1
+257 360 101 20	text=Nov 10, 2026 lines=1
+32 421 104 18	text=It was a period lines=1
+32 500 338 42	lines=1
+32 511 338 20	text=Optional lines=1
+32 559 192 15	text=No AI reads the title or the note. lines=1
+32 611 114 18	text=Delete life event lines=1
+148 90 107 20	text=Edit life event lines=1
+# germanLargestFont
+0 0 402 874	id=timeline.screen role=other
+16 -169 177 49	role=staticText label=Zeitleiste heading=True
+16 -104 370 809	id=timeline.board role=other
+0 -80 402 80	role=other label=Leben value=Weniger Stunden, 10. Nov. 2026
+0 1 402 120	role=other label=Krankheit value=Bluthochdruck, seit 1. Feb. 2024; Bronchitis, 12. Okt. 2026 bis 30. Okt. 2026
+0 121 402 83	role=other label=Allergien value=Birkenpollen, seit 1. Feb. 2024
+0 204 402 80	role=other label=Medikamente value=Lisinopril 10 mg, seit 4. Mai 2026
+0 284 402 80	role=other label=Impfungen value=Influenza, 2. Okt. 2026
+0 364 402 80	role=other label=Arzt und Eingriffe value=Kardiologie, 17. Sept. 2026
+0 445 402 80	role=other label=Laborwerte value=Labor, 9 Werte, 3. Nov. 2026
+0 533 402 86	role=other label=Gewicht value=78,6 kg, gleichbleibend
+0 619 402 86	role=other label=Ruhepuls value=65 bpm, fallend
+16 721 370 241	id=timeline.summary role=other
+16 721 370 68	id=timeline.summary.title role=staticText label=Woche vom 9. November 2026 heading=True actions=['Weiter', 'Zurück']
+16 798 370 76	id=timeline.summary.lifeEvent role=button label=Weniger Stunden, 10. Nov. 2026 actionable=True
+16 884 370 36	role=staticText label=Gewicht, Ø aus 4, 79,4 kg
+16 924 370 36	role=staticText label=Ruhepuls, Ø aus 4, 67 bpm
+16 978 370 44	id=timeline.gaps role=button label=Was hier noch fehlt value=Eingeklappt actionable=True
+128 789 147 35	role=button label=Zeitraum value=3 Monate actionable=True
+125 67 121 35	role=staticText label=Zeitleiste heading=True
+16 62 44 44	id=BackButton role=button label=Zurück actionable=True
+254 62 44 44	id=timeline.choices role=button label=Anzeigen actionable=True
+298 62 44 44	id=timeline.fullChart.open role=button label=Vollbild actionable=True
+342 62 44 44	id=timeline.addLifeEvent role=button label=Lebensereignis eintragen actionable=True
+0 62 402 812	id=lifeEvents.sheet role=other
+32 183 338 35	id=lifeEvents.field.title role=textField label=Umzug, Geburt, neue Stelle value=Weniger Stunden actionable=True
+32 233 338 69	id=lifeEvents.field.category role=other
+32 233 37 32	role=staticText label=Art
+32 270 103 32	role=button label=Art value=Arbeit actionable=True
+32 340 338 32	role=other label=Genauigkeit
+32 340 113 32	role=button label=Tag actionable=True selected=True
+145 340 113 32	role=button label=Monat actionable=True
+257 340 113 32	role=button label=Jahr actionable=True
+32 394 69 32	role=staticText label=Wann
+32 430 194 43	role=button label=10. Nov. 2026 actionable=True
+32 489 338 44	id=lifeEvents.field.isPeriod role=switch label=Es war ein Zeitraum value=0 actionable=True
+32 596 338 72	id=lifeEvents.field.note role=textField label=Optional actionable=True
+32 684 304 30	role=staticText label=Titel und Notiz liest keine KI.
+32 738 338 44	id=lifeEvents.delete role=button label=Lebensereignis löschen actionable=True
+95 90 211 20	role=staticText label=Lebensereignis bearbeiten heading=True
+16 78 44 44	id=hl.sheet.close role=button label=Abbrechen actionable=True
+342 78 44 44	id=hl.sheet.confirm role=button label=Speichern actionable=True
+16 -169 177 49	text=Zeitleiste
+16 -169 177 49	text=Zeitleiste lines=1
+106 -104 103 24	text=Okt. 2026 lines=1
+243 -104 42 24	text=Nov lines=1
+342 -104 59 24	text=Heute lines=1
+55 -76 74 32	text=Leben lines=1
+116 -40 167 26	text=Weniger Stunden lines=1
+43 5 115 32	text=Krankheit lines=1
+16 44 142 26	text=Bluthochdruck lines=1
+150 84 97 26	text=Bronchitis lines=1
+59 126 105 32	text=Allergien lines=1
+16 166 120 26	text=Birkenpollen lines=1
+59 208 163 32	text=Medikamente lines=1
+16 247 150 26	text=Lisinopril 10 mg lines=1
+58 288 130 32	text=Impfungen lines=1
+105 324 89 26	text=Influenza lines=1
+61 368 207 32	text=Arzt und Eingriffe lines=1
+39 404 109 26	text=Kardiologie lines=1
+56 449 137 32	text=Laborwerte lines=1
+247 485 142 26	text=Labor, 9 Werte lines=1
+119 537 98 32	text=Gewicht lines=1
+225 540 77 29	text=79,4 kg lines=1
+111 623 111 32	text=Ruhepuls lines=1
+230 626 79 29	text=67 bpm lines=1
+16 721 370 68	text=Woche vom 9. November 2026 lines=2
+40 804 303 64	text=Weniger Stunden, 10. Nov. 2026 lines=2
+34 884 96 32	text=Gewicht lines=1
+138 887 145 29	text=Ø aus 4 lines=1
+291 884 95 32	text=79,4 kg lines=1
+34 924 109 32	text=Ruhepuls lines=1
+151 927 132 29	text=Ø aus 4 lines=1
+290 924 96 32	text=67 bpm lines=1
+68 984 235 32	text=Was hier noch fehlt lines=1
+128 789 119 35	text=3 Monate lines=1
+125 67 121 35	text=Zeitleiste lines=1
+32 183 338 35	text=Weniger Stunden lines=1
+32 233 37 32	text=Art lines=1
+32 270 75 32	text=Arbeit lines=1
+77 349 22 15	text=Tag lines=1
+182 349 38 15	text=Monat lines=1
+300 349 27 15	text=Jahr lines=1
+32 394 69 32	text=Wann lines=1
+44 434 170 35	text=10. Nov. 2026 lines=1
+32 495 235 32	text=Es war ein Zeitraum lines=1
+32 596 338 72	lines=1
+32 615 338 35	text=Optional lines=1
+32 684 304 30	text=Titel und Notiz liest keine KI. lines=1
+32 744 282 32	text=Lebensereignis löschen lines=1
+95 90 211 20	text=Lebensereignis bearbeiten lines=1
+# germanLight
+0 0 402 874	id=timeline.screen role=other
+16 128 147 41	role=staticText label=Zeitleiste heading=True
+16 188 370 594	id=timeline.board role=other
+0 212 402 56	role=other label=Leben value=Weniger Stunden, 10. Nov. 2026
+0 268 402 86	role=other label=Krankheit value=Bluthochdruck, seit 1. Feb. 2024; Bronchitis, 12. Okt. 2026 bis 30. Okt. 2026
+0 354 402 56	role=other label=Allergien value=Birkenpollen, seit 1. Feb. 2024
+0 410 402 56	role=other label=Medikamente value=Lisinopril 10 mg, seit 4. Mai 2026
+0 466 402 56	role=other label=Impfungen value=Influenza, 2. Okt. 2026
+0 522 402 56	role=other label=Arzt und Eingriffe value=Kardiologie, 17. Sept. 2026
+0 578 402 56	role=other label=Laborwerte value=Labor, 9 Werte, 3. Nov. 2026
+0 642 402 70	role=other label=Gewicht value=78,6 kg, gleichbleibend
+0 712 402 70	role=other label=Ruhepuls value=65 bpm, fallend
+16 798 370 109	id=timeline.summary role=other
+16 798 221 18	id=timeline.summary.title role=staticText label=Woche vom 9. November 2026 heading=True actions=['Weiter', 'Zurück']
+16 824 249 27	id=timeline.summary.lifeEvent role=button label=Weniger Stunden, 10. Nov. 2026 actionable=True
+16 862 370 20	role=staticText label=Gewicht, Ø aus 4, 79,4 kg
+16 886 370 20	role=staticText label=Ruhepuls, Ø aus 4, 67 bpm
+16 924 370 44	id=timeline.gaps role=button label=Was hier noch fehlt value=Eingeklappt actionable=True
+45 788 312 44	id=hl.periodBar role=other label=Zeitraum auswählen
+45 788 52 44	role=button label=1 Woche actionable=True
+97 788 52 44	role=button label=1 Monat actionable=True
+149 788 52 44	role=button label=3 Monate actionable=True selected=True
+201 788 52 44	role=button label=6 Monate actionable=True
+253 788 52 44	role=button label=12 Monate actionable=True
+305 788 52 44	role=button label=Alles actionable=True
+16 62 44 44	id=BackButton role=button label=Zurück actionable=True
+254 62 44 44	id=timeline.choices role=button label=Anzeigen actionable=True
+298 62 44 44	id=timeline.fullChart.open role=button label=Vollbild actionable=True
+342 62 44 44	id=timeline.addLifeEvent role=button label=Lebensereignis eintragen actionable=True
+0 62 402 812	id=lifeEvents.sheet role=other
+32 172 338 20	id=lifeEvents.field.title role=textField label=Umzug, Geburt, neue Stelle value=Weniger Stunden actionable=True
+32 212 338 44	id=lifeEvents.field.category role=other
+32 225 22 18	role=staticText label=Art
+307 224 63 20	role=button label=Art value=Arbeit actionable=True
+32 294 338 32	role=other label=Genauigkeit
+32 294 113 32	role=button label=Tag actionable=True selected=True
+145 294 113 32	role=button label=Monat actionable=True
+257 294 113 32	role=button label=Jahr actionable=True
+32 361 40 18	role=staticText label=Wann
+241 353 129 34	role=button label=10. Nov. 2026 actionable=True
+32 408 338 44	id=lifeEvents.field.isPeriod role=switch label=Es war ein Zeitraum value=0 actionable=True
+32 500 338 42	id=lifeEvents.field.note role=textField label=Optional actionable=True
+32 559 171 15	role=staticText label=Titel und Notiz liest keine KI.
+32 598 338 44	id=lifeEvents.delete role=button label=Lebensereignis löschen actionable=True
+95 90 211 20	role=staticText label=Lebensereignis bearbeiten heading=True
+16 78 44 44	id=hl.sheet.close role=button label=Abbrechen actionable=True
+342 78 44 44	id=hl.sheet.confirm role=button label=Speichern actionable=True
+16 128 147 41	text=Zeitleiste
+16 128 147 41	text=Zeitleiste lines=1
+106 188 56 14	text=Okt. 2026 lines=1
+243 188 23 14	text=Nov lines=1
+355 188 32 13	text=Heute lines=1
+40 216 44 18	text=Leben lines=1
+278 241 93 13	text=Weniger Stunden lines=1
+34 272 68 18	text=Krankheit lines=1
+16 300 78 13	text=Bluthochdruck lines=1
+150 330 54 13	text=Bronchitis lines=1
+41 358 63 18	text=Allergien lines=1
+16 386 67 13	text=Birkenpollen lines=1
+41 414 96 18	text=Medikamente lines=1
+16 442 84 13	text=Lisinopril 10 mg lines=1
+41 470 76 18	text=Impfungen lines=1
+105 495 50 13	text=Influenza lines=1
+42 526 123 18	text=Arzt und Eingriffe lines=1
+39 551 61 13	text=Kardiologie lines=1
+40 582 81 18	text=Laborwerte lines=1
+247 607 79 13	text=Labor, 9 Werte lines=1
+156 646 58 18	text=Gewicht lines=1
+222 649 42 14	text=79,4 kg lines=1
+152 716 65 18	text=Ruhepuls lines=1
+225 719 43 14	text=67 bpm lines=1
+16 798 221 18	text=Woche vom 9. November 2026 lines=1
+40 830 194 15	text=Weniger Stunden, 10. Nov. 2026 lines=1
+34 862 57 18	text=Gewicht lines=1
+99 865 224 14	text=Ø aus 4 lines=1
+331 862 55 18	text=79,4 kg lines=1
+34 886 64 18	text=Ruhepuls lines=1
+106 889 217 14	text=Ø aus 4 lines=1
+331 886 55 18	text=67 bpm lines=1
+123 937 138 18	text=Was hier noch fehlt lines=1
+64 801 15 18	text=W lines=1
+116 801 14 18	text=M lines=1
+163 801 23 18	text=3M lines=1
+215 801 23 18	text=6M lines=1
+275 801 9 18	text=J lines=1
+318 801 27 18	text=Alle lines=1
+32 172 338 20	text=Weniger Stunden lines=1
+32 225 22 18	text=Art lines=1
+307 224 46 20	text=Arbeit lines=1
+77 302 23 15	text=Tag lines=1
+182 302 39 15	text=Monat lines=1
+300 302 27 15	text=Jahr lines=1
+32 361 40 18	text=Wann lines=1
+253 360 105 20	text=10. Nov. 2026 lines=1
+32 421 139 18	text=Es war ein Zeitraum lines=1
+32 500 338 42	lines=1
+32 511 338 20	text=Optional lines=1
+32 559 171 15	text=Titel und Notiz liest keine KI. lines=1
+32 611 167 18	text=Lebensereignis löschen lines=1
+95 90 211 20	text=Lebensereignis bearbeiten lines=1
+# koreanLight
+0 0 402 874	id=timeline.screen role=other
+16 105 126 50	role=staticText label=타임라인 heading=True
+16 171 370 626	id=timeline.board role=other
+0 195 402 60	role=other label=생활 value=Weniger Stunden, 2026년 11월 10일
+0 255 402 90	role=other label=아픈 날 value=Bluthochdruck, 2024년 2월 1일부터; Bronchitis, 2026년 10월 12일~2026년 10월 30일
+0 345 402 60	role=other label=알레르기 value=Birkenpollen, 2024년 2월 1일부터
+0 405 402 60	role=other label=복약 value=Lisinopril 10 mg, 2026년 5월 4일부터
+0 465 402 60	role=other label=예방접종 value=Influenza, 2026년 10월 2일
+0 525 402 60	role=other label=진료 및 시술 value=Kardiologie, 2026년 9월 17일
+0 585 402 60	role=other label=검사 결과 value=검사, 9개 수치, 2026년 11월 3일
+0 653 402 72	role=other label=체중 value=78.6 kg, 유지
+0 725 402 72	role=other label=안정 시 심박수 value=65 bpm, 하락
+16 813 370 121	id=timeline.summary role=other
+16 813 126 22	id=timeline.summary.title role=staticText label=2026년 11월 9일 주 heading=True actions=['다음', '이전']
+16 843 265 31	id=timeline.summary.lifeEvent role=button label=Weniger Stunden, 2026년 11월 10일 actionable=True
+16 884 370 22	role=staticText label=체중, 4회 평균, 79.4 kg
+16 910 370 22	role=staticText label=안정 시 심박수, 4회 평균, 67 bpm
+16 950 370 44	id=timeline.gaps role=button label=아직 비어 있는 것 value=접힘 actionable=True
+45 788 312 44	id=hl.periodBar role=other label=기간 선택
+45 788 52 44	role=button label=1주 actionable=True
+97 788 52 44	role=button label=1개월 actionable=True
+149 788 52 44	role=button label=3개월 actionable=True selected=True
+201 788 52 44	role=button label=6개월 actionable=True
+253 788 52 44	role=button label=12개월 actionable=True
+305 788 52 44	role=button label=전체 actionable=True
+16 62 44 44	id=BackButton role=button label=뒤로 actionable=True
+254 62 44 44	id=timeline.choices role=button label=표시 actionable=True
+298 62 44 44	id=timeline.fullChart.open role=button label=전체 화면 actionable=True
+342 62 44 44	id=timeline.addLifeEvent role=button label=삶의 사건 추가 actionable=True
+0 62 402 812	id=lifeEvents.sheet role=other
+32 174 338 20	id=lifeEvents.field.title role=textField label=이사, 출산, 새 직장 value=Weniger Stunden actionable=True
+32 212 338 44	id=lifeEvents.field.category role=other
+32 223 28 22	role=staticText label=종류
+338 222 32 25	role=button label=종류 value=일 actionable=True
+32 294 338 32	role=other label=정확도
+32 294 113 32	role=button label=일 actionable=True selected=True
+145 294 113 32	role=button label=월 actionable=True
+257 294 113 32	role=button label=연 actionable=True
+32 359 28 22	role=staticText label=언제
+221 353 149 34	role=button label=2026년 11월 10일 actionable=True
+32 408 338 44	id=lifeEvents.field.isPeriod role=switch label=기간이 있었어요 value=0 actionable=True
+32 504 338 42	id=lifeEvents.field.note role=textField label=선택 사항 actionable=True
+32 562 204 19	role=staticText label=제목과 메모는 어떤 AI도 읽지 않아요.
+32 605 338 44	id=lifeEvents.delete role=button label=삶의 사건 삭제 actionable=True
+150 87 102 25	role=staticText label=삶의 사건 편집 heading=True
+16 78 44 44	id=hl.sheet.close role=button label=취소 actionable=True
+342 78 44 44	id=hl.sheet.confirm role=button label=저장 actionable=True
+16 105 126 50	text=타임라인
+16 105 126 50	text=타임라인 lines=1
+106 171 68 18	text=2026년 10월 lines=1
+243 171 21 18	text=11월 lines=1
+361 171 21 16	text=오늘 lines=1
+40 199 28 22	text=생활 lines=1
+278 228 93 13	text=Weniger Stunden lines=1
+34 259 46 22	text=아픈 날 lines=1
+16 291 78 13	text=Bluthochdruck lines=1
+150 321 54 13	text=Bronchitis lines=1
+41 349 55 22	text=알레르기 lines=1
+16 381 67 13	text=Birkenpollen lines=1
+41 409 28 22	text=복약 lines=1
+16 441 84 13	text=Lisinopril 10 mg lines=1
+41 469 55 22	text=예방접종 lines=1
+105 498 50 13	text=Influenza lines=1
+42 529 77 22	text=진료 및 시술 lines=1
+39 558 61 13	text=Kardiologie lines=1
+40 589 59 22	text=검사 결과 lines=1
+247 614 68 16	text=검사, 9개 수치 lines=1
+171 657 28 22	text=체중 lines=1
+207 663 42 14	text=79.4 kg lines=1
+139 729 91 22	text=안정 시 심박수 lines=1
+238 735 43 14	text=67 bpm lines=1
+16 813 126 22	text=2026년 11월 9일 주 lines=1
+40 849 210 19	text=Weniger Stunden, 2026년 11월 10일 lines=1
+34 884 28 22	text=체중 lines=1
+70 887 253 18	text=4회 평균 lines=1
+331 884 55 18	text=79.4 kg lines=1
+34 910 90 22	text=안정 시 심박수 lines=1
+132 913 191 18	text=4회 평균 lines=1
+331 910 55 18	text=67 bpm lines=1
+138 961 108 22	text=아직 비어 있는 것 lines=1
+59 799 24 22	text=1주 lines=1
+104 799 37 22	text=1개월 lines=1
+156 799 38 22	text=3개월 lines=1
+208 799 37 22	text=6개월 lines=1
+267 799 24 22	text=1년 lines=1
+317 799 28 22	text=전체 lines=1
+32 174 338 20	text=Weniger Stunden lines=1
+32 223 28 22	text=종류 lines=1
+338 222 16 25	text=일 lines=1
+82 301 12 19	text=일 lines=1
+195 301 12 19	text=월 lines=1
+308 301 12 19	text=연 lines=1
+32 359 28 22	text=언제 lines=1
+233 358 125 25	text=2026년 11월 10일 lines=1
+32 419 101 22	text=기간이 있었어요 lines=1
+32 504 338 42	lines=1
+32 513 338 25	text=선택 사항 lines=1
+32 562 204 19	text=제목과 메모는 어떤 AI도 읽지 않아요. lines=1
+32 616 91 22	text=삶의 사건 삭제 lines=1
+150 87 102 25	text=삶의 사건 편집 lines=1

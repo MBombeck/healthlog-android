@@ -4,6 +4,7 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.testTag
+import dev.healthlog.android.designsystem.PinToHomeContextMenu
 import dev.healthlog.android.designsystem.HLCard
 import dev.healthlog.android.designsystem.HLCardLayout
 import dev.healthlog.android.designsystem.HLColor
@@ -139,7 +140,9 @@ internal fun InsightsMetricScreenState.targetEditor() {
 @Composable
 internal fun InsightsMetricScreenState.statusBlock() {
     val descriptor = statusDescriptor
-    if (descriptor.hasAnyContent) InsightsMetricStatusCard(descriptor)
+    if (!descriptor.hasAnyContent) return
+    val container = services.container ?: return InsightsMetricStatusCard(descriptor)
+    PinToHomeContextMenu(kind, container.overview.dashboardLayoutStore, container.undoCoordinator) { InsightsMetricStatusCard(descriptor) }
 }
 
 internal val InsightsMetricScreenState.hasStatusCard: Boolean
@@ -163,7 +166,7 @@ private val InsightsMetricScreenState.sleepNights30: List<Double>?
         val since = HLClock.now().addingTimeInterval(-30.0 * 86_400)
         return store.series?.points.orEmpty().filter { it.at >= since }.map { it.value }
     }
-// omitted: pinToHomeContextMenu: a long press that hides a way nobody sees; the start page chooses its tiles in its own settings
+// inlined: pinToHomeContextMenu: PinToHomeContextMenu around the card
 // inlined: statusTargetItem: statusDescriptor above
 
 // MARK: - Blood pressure stats

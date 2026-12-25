@@ -169,3 +169,4 @@ fun MetricsGrid(
 }
 // omitted: zoomNamespace, matchedNamespace, transitionPrefix, transitionID, allowsMotion: a tile opens on the tab of the insights, so nothing zooms between the two, and the tiles stand still while the page scrolls
 // omitted: liveTodayStepsOverride: Health Connect hands its steps to the server; the page reads them there
+// omitted: hlSignpostFirstPaint: a mark for Instruments

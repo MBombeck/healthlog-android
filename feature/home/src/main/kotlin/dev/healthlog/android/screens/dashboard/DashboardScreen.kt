@@ -197,3 +197,9 @@ object DashboardScreen {
 // omitted: RetiredCuffNoticeCard: no version of this app ever paired a monitor
 // omitted: FeatureTipCard: the tips are a framework of Apple
 // omitted: TodayScoreLink: opens a ring of the iOS widget
+// omitted: layoutStore, TodayStack: the slots take them from the container
+// omitted: DashboardCustomizationScreen, MeasurementRemindersScreen, SymptomQuickEntryPage: the shell opens them, see DashboardDoors
+// omitted: HealthKitConnectBanner: the setup card asks for the health data, see SetupCardHost
+// inlined: hlKeepsScrollPlace: rememberScrollState on the stack of the tab
+// omitted: hlSignpostFirstPaint: a mark for Instruments
+// inlined: hlShellCaptureItem: openCapture of the doors

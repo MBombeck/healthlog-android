@@ -30,12 +30,12 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.PathEffect
 import androidx.compose.ui.graphics.drawscope.DrawScope
 import androidx.compose.ui.graphics.drawscope.Stroke
+import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalDensity
@@ -77,13 +77,13 @@ import dev.healthlog.android.models.TimelineDay
 import dev.healthlog.android.models.TimelineRead
 import dev.healthlog.android.models.UnitPreferences
 import dev.healthlog.android.screens.charts.FullscreenChartOrientation
+import dev.healthlog.android.services.HLLog
 import dev.healthlog.android.stores.AppContainer
 import dev.healthlog.android.stores.AuthStore
 import dev.healthlog.android.stores.TimelineLifeEvents
 import dev.healthlog.android.stores.TimelineSession
 import dev.healthlog.android.stores.TimelineStore
 import dev.healthlog.android.stores.TimelineTurns
-import dev.healthlog.android.services.HLLog
 import dev.healthlog.android.util.HlFreshTask
 import dev.healthlog.android.util.Task
 import kotlin.math.ceil
@@ -319,7 +319,7 @@ private fun Loaded(
     }
     val isUpright = LocalConfiguration.current.orientation != Configuration.ORIENTATION_LANDSCAPE
     if (showsRotateHint && isUpright) TimelineRotateHint()
-    TimelineBoardView(content, store, wording, Modifier.testTag("timeline.board").alpha(refreshOpacity(store)), density = density)
+    TimelineBoardView(content, store, wording, Modifier.testTag("timeline.board").refreshOpacity(store), density = density)
     TimelineSummaryCard(
         store, read, wording,
         openLifeEvent = if (services.editsLifeEvents(store)) { { services.editing.value = LifeEventEditTarget.Edit(it) } } else null,
@@ -342,8 +342,11 @@ private fun Gaps(services: TimelineServices, store: TimelineStore, openGap: (Tim
 
 /** While a new period is on its way the old one stays, a little paler. */
 @Composable
-internal fun refreshOpacity(store: TimelineStore): Float =
-    animateFloatAsState(if (store.isRefreshing) 0.7f else 1f, hlAnimation(tween(200, easing = EaseOut)), label = "refresh").value
+internal fun Modifier.refreshOpacity(store: TimelineStore): Modifier {
+    val opacity = animateFloatAsState(if (store.isRefreshing) 0.7f else 1f, hlAnimation(tween(200, easing = EaseOut)), label = "refresh")
+    // Read while it is drawn, so the board is not put together again for every step of it.
+    return graphicsLayer { alpha = opacity.value }
+}
 
 /**
  * The phone's turned full screen: upright there is too little room for a chart
@@ -493,3 +496,4 @@ object TimelinePeriodBarWidth {
 // inlined: resolvedStore, switchOn, loadKey, LoadKey, moduleOn: TimelineScreen and TimelineServices
 // inlined: periodBinding, wording: at their one call
 // inlined: gapsSection: Gaps
+// inlined: SectionRootHeader: the title of HLNavigationPage

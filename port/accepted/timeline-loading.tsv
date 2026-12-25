@@ -1,0 +1,28 @@
+# englishDark
+0 0 402 874	id=timeline.screen role=other
+16 128 135 41	role=staticText label=Timeline heading=True
+16 188 370 334	role=other label=Loading timeline
+16 62 44 44	id=BackButton role=button label=Back actionable=True
+16 128 135 41	text=Timeline
+16 128 135 41	text=Timeline lines=1
+# germanLargestFont
+0 0 402 874	id=timeline.screen role=other
+16 128 177 49	role=staticText label=Zeitleiste heading=True
+16 193 370 334	role=other label=Zeitleiste wird geladen
+16 62 44 44	id=BackButton role=button label=Zurück actionable=True
+16 128 177 49	text=Zeitleiste
+16 128 177 49	text=Zeitleiste lines=1
+# germanLight
+0 0 402 874	id=timeline.screen role=other
+16 128 147 41	role=staticText label=Zeitleiste heading=True
+16 188 370 334	role=other label=Zeitleiste wird geladen
+16 62 44 44	id=BackButton role=button label=Zurück actionable=True
+16 128 147 41	text=Zeitleiste
+16 128 147 41	text=Zeitleiste lines=1
+# koreanLight
+0 0 402 874	id=timeline.screen role=other
+16 128 126 50	role=staticText label=타임라인 heading=True
+16 194 370 334	role=other label=타임라인을 불러오는 중
+16 62 44 44	id=BackButton role=button label=뒤로 actionable=True
+16 128 126 50	text=타임라인
+16 128 126 50	text=타임라인 lines=1

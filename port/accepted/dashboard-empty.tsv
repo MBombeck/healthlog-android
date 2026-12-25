@@ -1,0 +1,52 @@
+# englishDark
+0 0 402 874	id=dashboard.page role=other
+16 74 80 41	id=dashboard.greeting role=staticText label=Hallo heading=True
+16 117 112 18	role=staticText label=Monday, Nov 30
+342 74 44 44	id=dashboard.profile.avatar role=button label=Open account actionable=True
+16 151 370 155	id=dashboard.noDataEmptyState role=other
+156 209 90 20	role=staticText label=No data yet heading=True
+41 241 320 48	role=button label=Capture first value actionable=True
+16 74 80 41	text=Hallo lines=1
+16 117 112 18	text=Monday, Nov 30 lines=1
+359 85 11 22	text=? lines=1
+156 209 90 20	text=No data yet lines=1
+141 255 146 20	text=Capture first value lines=1
+# germanLargestFont
+0 0 402 874	id=dashboard.page role=other
+16 74 97 50	id=dashboard.greeting role=staticText label=Hallo heading=True
+16 126 197 32	role=staticText label=Montag, 30. Nov.
+320 166 66 66	id=dashboard.profile.avatar role=button label=Konto öffnen actionable=True
+16 248 370 169	id=dashboard.noDataEmptyState role=other
+85 306 231 35	role=staticText label=Noch keine Daten heading=True
+41 353 320 48	role=button label=Ersten Wert erfassen actionable=True
+16 74 97 50	text=Hallo lines=1
+16 126 197 32	text=Montag, 30. Nov. lines=1
+345 183 15 33	text=? lines=1
+85 306 231 35	text=Noch keine Daten lines=1
+63 360 276 35	text=Ersten Wert erfassen lines=1
+# germanLight
+0 0 402 874	id=dashboard.page role=other
+16 74 80 41	id=dashboard.greeting role=staticText label=Hallo heading=True
+16 117 117 18	role=staticText label=Montag, 30. Nov.
+342 74 44 44	id=dashboard.profile.avatar role=button label=Konto öffnen actionable=True
+16 151 370 155	id=dashboard.noDataEmptyState role=other
+131 209 139 20	role=staticText label=Noch keine Daten heading=True
+41 241 320 48	role=button label=Ersten Wert erfassen actionable=True
+16 74 80 41	text=Hallo lines=1
+16 117 117 18	text=Montag, 30. Nov. lines=1
+359 85 11 22	text=? lines=1
+131 209 139 20	text=Noch keine Daten lines=1
+131 255 166 20	text=Ersten Wert erfassen lines=1
+# koreanLight
+0 0 402 874	id=dashboard.page role=other
+16 74 80 41	id=dashboard.greeting role=staticText label=Hallo heading=True
+16 117 106 22	role=staticText label=11월 30일 월요일
+342 74 44 44	id=dashboard.profile.avatar role=button label=계정 열기 actionable=True
+16 155 370 159	id=dashboard.noDataEmptyState role=other
+127 213 149 25	role=staticText label=아직 데이터가 없어요 heading=True
+41 250 320 48	role=button label=첫 값 기록 actionable=True
+16 74 80 41	text=Hallo lines=1
+16 117 106 22	text=11월 30일 월요일 lines=1
+359 85 11 22	text=? lines=1
+127 213 149 25	text=아직 데이터가 없어요 lines=1
+179 262 71 25	text=첫 값 기록 lines=1

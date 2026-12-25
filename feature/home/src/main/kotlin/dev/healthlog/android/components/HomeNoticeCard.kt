@@ -14,7 +14,6 @@ fun HomeNoticeCard(
     ask: DailyAsk,
     modifier: Modifier = Modifier,
     isPending: Boolean = false,
-    onSecondary: () -> Unit = {},
     onHide: (() -> Unit)? = null,
     onAction: () -> Unit = {},
 ) = HlSwipeToDismiss(
@@ -23,14 +22,13 @@ fun HomeNoticeCard(
 ) { card ->
     TodayAsksCard(
         listOf(ask),
-        onAction = { _, action -> if (action.intent == noticeSecondaryIntent) onSecondary() else onAction() },
+        onAction = { _, _ -> onAction() },
         modifier = modifier.then(card),
         pendingKeys = if (isPending) setOf(ask.itemKey) else emptySet(),
         group = TodayAsksGroup.notice,
     )
 }
 
-const val noticeSecondaryIntent = "notice.secondary"
 const val noticeTier = "notice"
 
 /** One that goes only when what it says is settled. */
@@ -45,7 +43,6 @@ fun notice(
     title: String,
     line: String?,
     actionKey: String? = "daily.action.ok",
-    secondaryKey: String? = null,
     stays: Boolean = false,
 ): DailyAsk = DailyAsk(
     kind = kind,
@@ -55,6 +52,6 @@ fun notice(
     body = line,
     actions = listOfNotNull(
         actionKey?.let { DailyPriorityItem.Action(labelKey = it, intent = "notice.action", href = null) },
-        secondaryKey?.let { DailyPriorityItem.Action(labelKey = it, intent = noticeSecondaryIntent, href = null) },
     ),
 )
+// omitted: onSecondary, secondaryKey, noticeSecondaryIntent: the second answer belongs to the question about the push relay, which this app does not have

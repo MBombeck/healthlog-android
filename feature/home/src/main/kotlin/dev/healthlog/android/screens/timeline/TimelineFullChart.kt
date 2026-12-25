@@ -31,7 +31,6 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.geometry.Rect
 import androidx.compose.ui.layout.boundsInRoot
 import androidx.compose.ui.layout.onGloballyPositioned
@@ -43,6 +42,7 @@ import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.IntOffset
 import androidx.compose.ui.unit.dp
 import dev.healthlog.android.designsystem.Capsule
+import dev.healthlog.android.designsystem.Font
 import dev.healthlog.android.designsystem.HLControlWord
 import dev.healthlog.android.designsystem.HLDismissButton
 import dev.healthlog.android.designsystem.HLEmptyState
@@ -65,6 +65,7 @@ import dev.healthlog.android.designsystem.Text
 import dev.healthlog.android.designsystem.hlAnimation
 import dev.healthlog.android.designsystem.hlGlassSource
 import dev.healthlog.android.designsystem.localizedString
+import dev.healthlog.android.designsystem.scaledMetric
 import dev.healthlog.android.designsystem.swiftUISnappy
 import dev.healthlog.android.models.ModuleKey
 import dev.healthlog.android.models.TimelineDay
@@ -72,7 +73,7 @@ import dev.healthlog.android.models.TimelineRead
 import dev.healthlog.android.models.UnitPreferences
 import dev.healthlog.android.stores.TimelineSession
 import dev.healthlog.android.stores.TimelineStore
-import kotlin.math.roundToInt
+import dev.healthlog.android.util.rounded
 import kotlinx.coroutines.launch
 
 object TimelineFullChart {
@@ -175,10 +176,12 @@ fun TimelineFullChart(session: TimelineSession, store: TimelineStore?, units: Un
 
 @Composable
 private fun Chart(store: TimelineStore?, units: UnitPreferences, width: Dp, height: Dp, onClose: () -> Unit) {
+    // The cross grows with the text, and the room above the chart with it.
+    val topReserve = TimelineFullChart.topReserve + HLIconButton.side(scaledMetric(HLLayout.iconButton, relativeTo = Font.TextStyle.title3)) - HLLayout.iconButton
     val read = store?.read
     if (read == null) {
         val isLoading = store != null && (store.phase == TimelineStore.Phase.Idle || store.phase == TimelineStore.Phase.Loading)
-        Box(Modifier.fillMaxSize().padding(horizontal = HLLayout.pageMargin).padding(top = TimelineFullChart.controlsClearance), if (isLoading) Alignment.TopCenter else Alignment.Center) {
+        Box(Modifier.fillMaxSize().padding(horizontal = HLLayout.pageMargin).padding(top = topReserve), if (isLoading) Alignment.TopCenter else Alignment.Center) {
             if (isLoading) TimelineSkeleton() else HLEmptyState("exclamationmark.triangle", localizedString("timeline.failed.title"))
         }
         return
@@ -198,7 +201,7 @@ private fun Chart(store: TimelineStore?, units: UnitPreferences, width: Dp, heig
     val typeSize = LocalDynamicTypeSize.current
     // The board lays itself out from the width it is given, so the same width decides here how the names stand.
     val layout = TimelineFullChartLayout.fit(
-        height = height - TimelineFullChart.topReserve,
+        height = height - topReserve,
         style = TimelineLayoutStyle.style(width = (width - HLLayout.pageMargin * 2).value.toDouble(), isAccessibilitySize = typeSize.isAccessibilitySize),
         lanes = content.lanes.map { it.rows.size },
         values = content.values.size,
@@ -228,11 +231,11 @@ private fun Chart(store: TimelineStore?, units: UnitPreferences, width: Dp, heig
         Modifier
             .fillMaxSize()
             .then(moves)
-            .offset { IntOffset(0, if (reduceMotion) 0 else TimelineFullChart.pullOffset(pull.value).roundToInt()) }
+            .offset { IntOffset(0, if (reduceMotion) 0 else TimelineFullChart.pullOffset(pull.value).toDouble().rounded().toInt()) }
             .padding(horizontal = HLLayout.pageMargin)
-            .padding(top = TimelineFullChart.topReserve),
+            .padding(top = topReserve),
     ) {
-        TimelineBoardView(content, store, wording, Modifier.testTag("timeline.fullChart.board").alpha(refreshOpacity(store)), density = layout.density)
+        TimelineBoardView(content, store, wording, Modifier.testTag("timeline.fullChart.board").refreshOpacity(store), density = layout.density)
     }
 }
 
@@ -268,3 +271,6 @@ fun TimelineFullChartCover(session: TimelineSession, store: TimelineStore?, from
 // omitted: shortcut, keyCommands: the keyboard of an iPad; back closes it
 // omitted: statusBarHidden: Android shows the bars of the system over an app that draws from edge to edge
 // inlined: chart, board, layout, topControls, bottomControls, periodControl, chosenPeriod, frame, TimelineFrameReader, close: one composable each, or in place
+// inlined: snappy 0.2: HlNumericChange
+// inlined: easeOut 0.2: refreshingOpacity of TimelineScreen
+// omitted: timeline_selection_accessibilityhint: TalkBack reads the names of the actions

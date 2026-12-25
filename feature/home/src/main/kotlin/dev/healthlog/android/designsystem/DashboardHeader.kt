@@ -111,3 +111,6 @@ fun DashboardHeaderLine(greeting: @Composable (Modifier) -> Unit, trailing: @Com
 // inlined: greetingRow, greeting, syncAvatar, avatarReloadToken, salutation, formattedDate, avatarInitials: inside DashboardHeader
 // omitted: avatarPlacement, barAvatarSide, barAvatarBase: the avatar in the bar belongs to the wide window of the iPad
 // omitted: avatarEmail: the avatar here is a picture or initials
+// omitted: parallax: the page draws the shift itself, see DashboardParallax
+// inlined: showProfile: openAccount of the doors
+// inlined: title: localizedString in the row

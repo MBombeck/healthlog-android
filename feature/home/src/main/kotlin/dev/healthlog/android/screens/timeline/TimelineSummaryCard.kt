@@ -205,3 +205,6 @@ fun TimelineSummaryValueRow(title: String, value: String?, detail: String?, colo
     }
 // omitted: contentTransition, accessibilityHint, lifeEvents_edit, timeline_selection_accessibilityHint: TalkBack reads the names of the actions
 // inlined: heading, content, chip, layoutPriority: in the card and in the row
+// inlined: snappy 0.2, numericText: HlNumericChange
+// inlined: size 10, size 3: the dots of the legend in one pass
+// omitted: lifeevents_edit, timeline_selection_accessibilityhint: TalkBack reads the names of the actions

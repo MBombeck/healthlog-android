@@ -15,6 +15,7 @@ import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.onClick
 import androidx.compose.ui.semantics.role
+import dev.healthlog.android.designsystem.PinToHomeContextMenu
 import dev.healthlog.android.designsystem.Button
 import dev.healthlog.android.designsystem.HLAdaptiveGrid
 import dev.healthlog.android.designsystem.HLAdaptiveStack
@@ -54,16 +55,19 @@ import dev.healthlog.android.repositories.series
 import dev.healthlog.android.screens.dashboard.tiles.TileTrendVerdicts
 import dev.healthlog.android.screens.dashboard.tiles.spokenTrendWithVerdict
 import dev.healthlog.android.screens.timeline.symbol
+import dev.healthlog.android.stores.AppContainer
 import dev.healthlog.android.stores.trend
 
 /** The vital signs at a glance: each one's newest value, its trend and its course. */
 @Composable
-fun InsightsVitalsDashboard(tiles: List<InsightsVitalsDashboard.VitalTile>, onSelect: (MetricKind) -> Unit) {
+fun InsightsVitalsDashboard(tiles: List<InsightsVitalsDashboard.VitalTile>, container: AppContainer, onSelect: (MetricKind) -> Unit) {
     if (tiles.isEmpty()) return
     HlContainerGap(HLLayout.cardGap) {
         Column(Modifier.fillMaxWidth().testTag("insights.vitals"), Arrangement.spacedBy(HLLayout.cardGap)) {
             HLSectionHeader(localizedString("Vitals"), rank = HLSectionRank.area)
-            HLAdaptiveGrid(HLTileRole.history) { for (tile in tiles) VitalCard(tile) { onSelect(tile.kind) } }
+            HLAdaptiveGrid(HLTileRole.history) { 
+                for (tile in tiles) PinToHomeContextMenu(tile.kind, container.overview.dashboardLayoutStore, container.undoCoordinator) { VitalCard(tile) { onSelect(tile.kind) } }
+            }
         }
     }
 }
@@ -153,4 +157,4 @@ object InsightsVitalsDashboard {
 
 // inlined: grid, card: VitalCard
 // omitted: excludedKinds: no other section of the overview shows a vital sign
-// omitted: pinToHomeContextMenu: a widget for one metric is of the widgets of this app, with them
+// inlined: pinToHomeContextMenu: PinToHomeContextMenu around the tile

@@ -12,3 +12,4 @@ object DashboardParallaxMath {
 }
 // omitted: DashboardParallaxModel: the scroll state of the page is read while drawing
 // omitted: DashboardMatchedGeometryID, matchedTileGeometry: a tile opens on another tab, so nothing flies between the two
+// inlined: value: read from the scroll state while drawing

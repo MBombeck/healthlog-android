@@ -39,6 +39,9 @@ enum class SettingsRoute {
     serverAccessHeaders,
     sourcePriorityEditor,
 
+    /** The tiles of the start page. Swift pushes the page itself. */
+    dashboardCustomization,
+
     /** Health Connect. The shell opens it: only a page of the app can put the questions to the phone. */
     appleHealthDetail,
     importData,

@@ -62,3 +62,5 @@ fun PinToHomeContextMenu(
 }
 // inlined: PinToHomeButton, RowPinToggle, pin: entries of the menu
 // omitted: pinToHomeContextMenu: the composable wraps its content
+// inlined: container: layoutStore and undoCoordinator are handed over
+// inlined: haptic 1 of 3: one answer for both entries, yes or no

@@ -1,0 +1,244 @@
+# englishDark
+0 0 402 874	id=dashboard.page role=other
+16 -431 80 41	id=dashboard.greeting role=staticText label=Hallo heading=True
+16 -388 112 18	role=staticText label=Monday, Nov 30
+342 -431 44 44	id=dashboard.profile.avatar role=button label=Open account actionable=True
+32 -338 338 20	role=staticText label=Health score heading=True
+32 -306 194 78	id=dashboard.morning.lead role=button label=Heute liegt die Sauerstoffsättigung im Mittel bei 91 %, unter deinem üblichen Bereich. actionable=True
+258 -306 96 96	id=dashboard.todayHero.scoreRing role=button label=Health score 78 of 100, good actionable=True
+16 -178 370 278	id=dashboard.morning.cards role=other
+16 -178 370 160	id=dashboard.morning.card.night role=button label=Letzte Nacht. Sleep score 64 of 100, fair. Kürzer als sonst: 6 Std. 5 Min., 41 Min. weniger actionable=True
+16 -2 370 102	id=dashboard.morning.card.today_different role=button label=Heute anders. Tagesmittel Sauerstoffsättigung 91 %, üblich 93 bis 97 % actionable=True
+16 116 370 242	id=dashboard.morning.toDo role=other
+32 132 338 20	role=staticText label=Heute zu tun heading=True
+32 164 338 35	id=dashboard.morning.toDo.row role=button label=Medikamente, 1 of 3 taken actionable=True actions=['Later']
+32 211 338 35	id=dashboard.morning.toDo.row role=button label=Check-up fällig, Stimmung und Sorgen einmal durchgehen actionable=True actions=['Open Care', 'Later']
+32 259 338 35	id=dashboard.morning.toDo.row role=button label=Check-up fällig, Schlafrhythmus ansehen actionable=True actions=['Open Care', 'Later']
+16 314 370 44	id=dashboard.morning.toDo.more role=button label=Show more value=Collapsed actionable=True
+16 374 370 75	id=dashboard.rhythmEvents.tile role=button label=Device notifications, Your watch sent 2 notifications. actionable=True
+16 465 370 180	id=dashboard.highlight role=other
+32 481 338 20	role=staticText label=Insight heading=True
+32 513 252 18	role=staticText label=Dein Blutdruck ist ruhiger geworden
+32 539 338 38	role=staticText label=Der Durchschnitt der letzten sieben Tage liegt unter dem des Monats.
+32 585 338 44	id=dashboard.highlight.toggle role=button label=Show more value=Collapsed actionable=True
+16 661 370 153	id=dashboard.tiles role=other
+16 661 179 153	id=dashboard.tile.bloodPressure role=button label=Blood pressure: 128/82 mmHg. Trend stable. actionable=True
+207 661 179 153	id=dashboard.tile.weight role=button label=Weight: 78.4 kg. Trend falling, a good direction for you. actionable=True
+16 830 370 44	id=dashboard.tiles.allValues role=button label=All values value=Collapsed actionable=True
+32 898 338 44	id=dashboard.quickAction.customize role=button label=Customize dashboard actionable=True
+16 -431 80 41	text=Hallo lines=1
+16 -388 112 18	text=Monday, Nov 30 lines=1
+359 -419 11 22	text=? lines=1
+32 -338 338 20	text=Health score lines=1
+32 -306 194 78	text=Heute liegt die Sauerstoffsättigung im Mittel bei 91 %, unter deinem üblichen Bereich. lines=4
+292 -270 28 25	text=78 lines=1
+32 -162 338 20	text=Letzte Nacht lines=1
+32 -130 194 38	text=Kürzer als sonst: 6 Std. 5 Min., 41 Min. weniger lines=2
+292 -94 28 25	text=64 lines=1
+32 14 338 20	text=Heute anders lines=1
+32 46 338 38	text=Tagesmittel Sauerstoffsättigung 91 %, üblich 93 bis 97 % lines=2
+32 132 338 20	text=Heute zu tun lines=1
+32 164 96 18	text=Medikamente lines=1
+32 184 70 15	text=1 of 3 taken lines=1
+32 211 107 18	text=Check-up fällig lines=1
+32 231 252 15	text=Stimmung und Sorgen einmal durchgehen lines=1
+32 259 107 18	text=Check-up fällig lines=1
+32 279 149 15	text=Schlafrhythmus ansehen lines=1
+151 327 81 18	text=Show more lines=1
+53 391 317 14	text=Device notifications lines=1
+32 415 222 18	text=Your watch sent 2 notifications. lines=1
+32 481 338 20	text=Insight lines=1
+32 513 252 18	text=Dein Blutdruck ist ruhiger geworden lines=1
+32 539 338 38	text=Der Durchschnitt der letzten sieben Tage liegt unter dem des Monats. lines=2
+32 598 81 18	text=Show more lines=1
+53 678 118 14	text=Blood pressure lines=1
+32 702 103 33	text=128/82 lines=1
+32 735 45 18	text=mmHg lines=1
+245 679 102 14	text=Weight lines=1
+223 703 63 33	text=78.4 lines=1
+223 736 17 18	text=kg lines=1
+157 843 69 18	text=All values lines=1
+70 911 153 18	text=Customize dashboard lines=1
+# germanLargestFont
+0 0 402 874	id=dashboard.page role=other
+16 -1244 97 50	id=dashboard.greeting role=staticText label=Hallo heading=True
+16 -1192 197 32	role=staticText label=Montag, 30. Nov.
+320 -1152 66 66	id=dashboard.profile.avatar role=button label=Konto öffnen actionable=True
+32 -1054 338 35	role=staticText label=Gesundheitsscore heading=True
+32 -1007 338 140	id=dashboard.morning.lead role=button label=Heute liegt die Sauerstoffsättigung im Mittel bei 91 %, unter deinem üblichen Bereich. actionable=True
+153 -851 96 96	id=dashboard.todayHero.scoreRing role=button label=Gesundheitsscore 78 von 100, gut actionable=True
+16 -723 370 458	id=dashboard.morning.cards role=other
+16 -723 370 259	id=dashboard.morning.card.night role=button label=Letzte Nacht. Schlafscore 64 von 100, mittel. Kürzer als sonst: 6 Std. 5 Min., 41 Min. weniger actionable=True
+16 -448 370 183	id=dashboard.morning.card.today_different role=button label=Heute anders. Tagesmittel Sauerstoffsättigung 91 %, üblich 93 bis 97 % actionable=True
+16 -249 370 377	id=dashboard.morning.toDo role=other
+32 -233 338 35	role=staticText label=Heute zu tun heading=True
+32 -186 338 64	id=dashboard.morning.toDo.row role=button label=Medikamente, 1 von 3 eingenommen actionable=True actions=['Später']
+32 -110 338 99	id=dashboard.morning.toDo.row role=button label=Check-up fällig, Stimmung und Sorgen einmal durchgehen actionable=True actions=['Vorsorge ansehen', 'Später']
+32 0 338 64	id=dashboard.morning.toDo.row role=button label=Check-up fällig, Schlafrhythmus ansehen actionable=True actions=['Vorsorge ansehen', 'Später']
+16 84 370 44	id=dashboard.morning.toDo.more role=button label=Mehr anzeigen value=Eingeklappt actionable=True
+16 144 370 137	id=dashboard.rhythmEvents.tile role=button label=Gerätehinweise, Deine Uhr hat 2 Hinweise gesendet. actionable=True
+16 297 370 311	id=dashboard.highlight role=other
+32 313 338 35	role=staticText label=Hinweis heading=True
+32 360 338 68	role=staticText label=Dein Blutdruck ist ruhiger geworden
+32 436 338 104	role=staticText label=Der Durchschnitt der letzten sieben Tage liegt unter dem des Monats.
+32 548 338 44	id=dashboard.highlight.toggle role=button label=Mehr anzeigen value=Eingeklappt actionable=True
+16 624 370 190	id=dashboard.tiles role=other
+16 624 179 190	id=dashboard.tile.bloodPressure role=button label=Blutdruck: 128/82 mmHg. Trend stabil. actionable=True
+207 624 179 190	id=dashboard.tile.weight role=button label=Gewicht: 78,4 kg. Trend fallend, gute Richtung für dich. actionable=True
+16 830 370 44	id=dashboard.tiles.allValues role=button label=Alle Werte value=Eingeklappt actionable=True
+32 898 338 65	id=dashboard.quickAction.customize role=button label=Dashboard anpassen actionable=True
+16 -1244 97 50	text=Hallo lines=1
+16 -1192 197 32	text=Montag, 30. Nov. lines=1
+345 -1135 15 33	text=? lines=1
+32 -1054 338 35	text=Gesundheitsscore lines=1
+32 -1007 338 140	text=Heute liegt die Sauerstoffsättigung im Mittel bei 91 %, unter deinem üblichen Bereich. lines=4
+182 -820 39 35	text=78 lines=1
+32 -707 338 35	text=Letzte Nacht lines=1
+32 -660 338 68	text=Kürzer als sonst: 6 Std. 5 Min., 41 Min. weniger lines=2
+182 -545 39 35	text=64 lines=1
+32 -432 338 35	text=Heute anders lines=1
+32 -385 338 104	text=Tagesmittel Sauerstoffsättigung 91 %, üblich 93 bis 97 % lines=3
+32 -233 338 35	text=Heute zu tun lines=1
+32 -186 163 32	text=Medikamente lines=1
+32 -152 237 30	text=1 von 3 eingenommen lines=1
+32 -110 182 32	text=Check-up fällig lines=1
+32 -76 338 64	text=Stimmung und Sorgen einmal durchgehen lines=2
+32 0 182 32	text=Check-up fällig lines=1
+32 35 266 30	text=Schlafrhythmus ansehen lines=1
+94 90 181 32	text=Mehr anzeigen lines=1
+60 160 310 28	text=Gerätehinweise lines=1
+32 197 338 68	text=Deine Uhr hat 2 Hinweise gesendet. lines=2
+32 313 338 35	text=Hinweis lines=1
+32 360 338 68	text=Dein Blutdruck ist ruhiger geworden lines=2
+32 436 338 104	text=Der Durchschnitt der letzten sieben Tage liegt unter dem des Monats. lines=3
+32 554 181 32	text=Mehr anzeigen lines=1
+60 640 111 28	text=Blutdruck lines=1
+32 677 137 44	text=128/82 lines=1
+32 721 78 32	text=mmHg lines=1
+252 640 95 28	text=Gewicht lines=1
+223 677 84 44	text=78,4 lines=1
+223 721 29 32	text=kg lines=1
+122 836 127 32	text=Alle Werte lines=1
+32 930 252 32	text=Dashboard anpassen lines=1
+# germanLight
+0 0 402 874	id=dashboard.page role=other
+16 -431 80 41	id=dashboard.greeting role=staticText label=Hallo heading=True
+16 -388 117 18	role=staticText label=Montag, 30. Nov.
+342 -431 44 44	id=dashboard.profile.avatar role=button label=Konto öffnen actionable=True
+32 -338 338 20	role=staticText label=Gesundheitsscore heading=True
+32 -306 194 78	id=dashboard.morning.lead role=button label=Heute liegt die Sauerstoffsättigung im Mittel bei 91 %, unter deinem üblichen Bereich. actionable=True
+258 -306 96 96	id=dashboard.todayHero.scoreRing role=button label=Gesundheitsscore 78 von 100, gut actionable=True
+16 -178 370 278	id=dashboard.morning.cards role=other
+16 -178 370 160	id=dashboard.morning.card.night role=button label=Letzte Nacht. Schlafscore 64 von 100, mittel. Kürzer als sonst: 6 Std. 5 Min., 41 Min. weniger actionable=True
+16 -2 370 102	id=dashboard.morning.card.today_different role=button label=Heute anders. Tagesmittel Sauerstoffsättigung 91 %, üblich 93 bis 97 % actionable=True
+16 116 370 242	id=dashboard.morning.toDo role=other
+32 132 338 20	role=staticText label=Heute zu tun heading=True
+32 164 338 35	id=dashboard.morning.toDo.row role=button label=Medikamente, 1 von 3 eingenommen actionable=True actions=['Später']
+32 211 338 35	id=dashboard.morning.toDo.row role=button label=Check-up fällig, Stimmung und Sorgen einmal durchgehen actionable=True actions=['Vorsorge ansehen', 'Später']
+32 259 338 35	id=dashboard.morning.toDo.row role=button label=Check-up fällig, Schlafrhythmus ansehen actionable=True actions=['Vorsorge ansehen', 'Später']
+16 314 370 44	id=dashboard.morning.toDo.more role=button label=Mehr anzeigen value=Eingeklappt actionable=True
+16 374 370 75	id=dashboard.rhythmEvents.tile role=button label=Gerätehinweise, Deine Uhr hat 2 Hinweise gesendet. actionable=True
+16 465 370 180	id=dashboard.highlight role=other
+32 481 338 20	role=staticText label=Hinweis heading=True
+32 513 252 18	role=staticText label=Dein Blutdruck ist ruhiger geworden
+32 539 338 38	role=staticText label=Der Durchschnitt der letzten sieben Tage liegt unter dem des Monats.
+32 585 338 44	id=dashboard.highlight.toggle role=button label=Mehr anzeigen value=Eingeklappt actionable=True
+16 661 370 153	id=dashboard.tiles role=other
+16 661 179 153	id=dashboard.tile.bloodPressure role=button label=Blutdruck: 128/82 mmHg. Trend stabil. actionable=True
+207 661 179 153	id=dashboard.tile.weight role=button label=Gewicht: 78,4 kg. Trend fallend, gute Richtung für dich. actionable=True
+16 830 370 44	id=dashboard.tiles.allValues role=button label=Alle Werte value=Eingeklappt actionable=True
+32 898 338 44	id=dashboard.quickAction.customize role=button label=Dashboard anpassen actionable=True
+16 -431 80 41	text=Hallo lines=1
+16 -388 117 18	text=Montag, 30. Nov. lines=1
+359 -419 11 22	text=? lines=1
+32 -338 338 20	text=Gesundheitsscore lines=1
+32 -306 194 78	text=Heute liegt die Sauerstoffsättigung im Mittel bei 91 %, unter deinem üblichen Bereich. lines=4
+292 -270 28 25	text=78 lines=1
+32 -162 338 20	text=Letzte Nacht lines=1
+32 -130 194 38	text=Kürzer als sonst: 6 Std. 5 Min., 41 Min. weniger lines=2
+292 -94 28 25	text=64 lines=1
+32 14 338 20	text=Heute anders lines=1
+32 46 338 38	text=Tagesmittel Sauerstoffsättigung 91 %, üblich 93 bis 97 % lines=2
+32 132 338 20	text=Heute zu tun lines=1
+32 164 96 18	text=Medikamente lines=1
+32 184 132 15	text=1 von 3 eingenommen lines=1
+32 211 107 18	text=Check-up fällig lines=1
+32 231 252 15	text=Stimmung und Sorgen einmal durchgehen lines=1
+32 259 107 18	text=Check-up fällig lines=1
+32 279 149 15	text=Schlafrhythmus ansehen lines=1
+138 327 107 18	text=Mehr anzeigen lines=1
+53 391 317 14	text=Gerätehinweise lines=1
+32 415 252 18	text=Deine Uhr hat 2 Hinweise gesendet. lines=1
+32 481 338 20	text=Hinweis lines=1
+32 513 252 18	text=Dein Blutdruck ist ruhiger geworden lines=1
+32 539 338 38	text=Der Durchschnitt der letzten sieben Tage liegt unter dem des Monats. lines=2
+32 598 107 18	text=Mehr anzeigen lines=1
+53 678 118 14	text=Blutdruck lines=1
+32 702 103 33	text=128/82 lines=1
+32 735 45 18	text=mmHg lines=1
+245 679 102 14	text=Gewicht lines=1
+223 703 63 33	text=78,4 lines=1
+223 736 17 18	text=kg lines=1
+155 843 74 18	text=Alle Werte lines=1
+70 911 148 18	text=Dashboard anpassen lines=1
+# koreanLight
+0 0 402 874	id=dashboard.page role=other
+16 -452 80 41	id=dashboard.greeting role=staticText label=Hallo heading=True
+16 -410 106 22	role=staticText label=11월 30일 월요일
+342 -452 44 44	id=dashboard.profile.avatar role=button label=계정 열기 actionable=True
+32 -356 338 25	role=staticText label=건강 점수 heading=True
+32 -319 194 78	id=dashboard.morning.lead role=button label=Heute liegt die Sauerstoffsättigung im Mittel bei 91 %, unter deinem üblichen Bereich. actionable=True
+258 -319 96 96	id=dashboard.todayHero.scoreRing role=button label=건강 점수 78 / 100, 좋음 actionable=True
+16 -191 370 278	id=dashboard.morning.cards role=other
+16 -191 370 160	id=dashboard.morning.card.night role=button label=Letzte Nacht. 수면 점수 64 / 100, 보통. Kürzer als sonst: 6 Std. 5 Min., 41 Min. weniger actionable=True
+16 -15 370 102	id=dashboard.morning.card.today_different role=button label=Heute anders. Tagesmittel Sauerstoffsättigung 91 %, üblich 93 bis 97 % actionable=True
+16 103 370 246	id=dashboard.morning.toDo role=other
+32 119 338 20	role=staticText label=Heute zu tun heading=True
+32 151 338 39	id=dashboard.morning.toDo.row role=button label=Medikamente, 3회 중 1회 복용 actionable=True actions=['나중에']
+32 202 338 35	id=dashboard.morning.toDo.row role=button label=Check-up fällig, Stimmung und Sorgen einmal durchgehen actionable=True actions=['건강검진 보기', '나중에']
+32 249 338 35	id=dashboard.morning.toDo.row role=button label=Check-up fällig, Schlafrhythmus ansehen actionable=True actions=['건강검진 보기', '나중에']
+16 305 370 44	id=dashboard.morning.toDo.more role=button label=더 보기 value=접힘 actionable=True
+16 365 370 79	id=dashboard.rhythmEvents.tile role=button label=기기 알림, 워치가 알림 2건을 보냈어요. actionable=True
+16 460 370 185	id=dashboard.highlight role=other
+32 476 338 25	role=staticText label=인사이트 heading=True
+32 513 252 18	role=staticText label=Dein Blutdruck ist ruhiger geworden
+32 539 338 38	role=staticText label=Der Durchschnitt der letzten sieben Tage liegt unter dem des Monats.
+32 585 338 44	id=dashboard.highlight.toggle role=button label=더 보기 value=접힘 actionable=True
+16 661 370 153	id=dashboard.tiles role=other
+16 661 179 153	id=dashboard.tile.bloodPressure role=button label=혈압: 128/82 mmHg. 추이 유지. actionable=True
+207 661 179 153	id=dashboard.tile.weight role=button label=체중: 78.4 kg. 추이 하락, 나에게 좋은 방향. actionable=True
+16 830 370 44	id=dashboard.tiles.allValues role=button label=모든 값 value=접힘 actionable=True
+32 898 338 44	id=dashboard.quickAction.customize role=button label=대시보드 맞춤 설정 actionable=True
+16 -452 80 41	text=Hallo lines=1
+16 -410 106 22	text=11월 30일 월요일 lines=1
+359 -441 11 22	text=? lines=1
+32 -356 338 25	text=건강 점수 lines=1
+32 -319 194 78	text=Heute liegt die Sauerstoffsättigung im Mittel bei 91 %, unter deinem üblichen Bereich. lines=4
+292 -283 28 25	text=78 lines=1
+32 -175 338 20	text=Letzte Nacht lines=1
+32 -143 194 38	text=Kürzer als sonst: 6 Std. 5 Min., 41 Min. weniger lines=2
+292 -107 28 25	text=64 lines=1
+32 1 338 20	text=Heute anders lines=1
+32 33 338 38	text=Tagesmittel Sauerstoffsättigung 91 %, üblich 93 bis 97 % lines=2
+32 119 338 20	text=Heute zu tun lines=1
+32 151 96 18	text=Medikamente lines=1
+32 171 85 19	text=3회 중 1회 복용 lines=1
+32 202 107 18	text=Check-up fällig lines=1
+32 222 252 15	text=Stimmung und Sorgen einmal durchgehen lines=1
+32 249 107 18	text=Check-up fällig lines=1
+32 269 149 15	text=Schlafrhythmus ansehen lines=1
+169 316 46 22	text=더 보기 lines=1
+53 381 317 17	text=기기 알림 lines=1
+32 406 177 22	text=워치가 알림 2건을 보냈어요. lines=1
+32 476 338 25	text=인사이트 lines=1
+32 513 252 18	text=Dein Blutdruck ist ruhiger geworden lines=1
+32 539 338 38	text=Der Durchschnitt der letzten sieben Tage liegt unter dem des Monats. lines=2
+32 596 46 22	text=더 보기 lines=1
+53 677 118 17	text=혈압 lines=1
+32 702 103 33	text=128/82 lines=1
+32 735 45 18	text=mmHg lines=1
+245 677 102 17	text=체중 lines=1
+223 702 63 33	text=78.4 lines=1
+223 736 17 18	text=kg lines=1
+169 841 46 22	text=모든 값 lines=1
+70 909 118 22	text=대시보드 맞춤 설정 lines=1

@@ -3,6 +3,8 @@ package dev.healthlog.android.screens.dashboard
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -26,6 +28,7 @@ import dev.healthlog.android.designsystem.HLSleepRatingFaces
 import dev.healthlog.android.designsystem.HLSpace
 import dev.healthlog.android.designsystem.HLTextRole
 import dev.healthlog.android.designsystem.LocalDismiss
+import dev.healthlog.android.designsystem.LocalSafeAreaInsets
 import dev.healthlog.android.designsystem.Text
 import dev.healthlog.android.designsystem.localizedString
 import dev.healthlog.android.designsystem.pageInsets
@@ -50,8 +53,12 @@ fun SleepRatingAskSheet(
         size = HLSheetSize.Fitted(SleepRatingAskSheet.sheetHeight(contentHeight)),
         isBusy = pending != null,
     ) {
+        val insets = LocalSafeAreaInsets.current
         Column(
-            Modifier.onSizeChanged { contentHeight = with(density) { it.height.toDp() } }.padding(HLLayout.pageInsets),
+            // It scrolls, so the sheet cannot limit the height it is made from. The bar here is taller than the allowance.
+            Modifier.verticalScroll(rememberScrollState()).padding(insets)
+                .onSizeChanged { contentHeight = with(density) { it.height.toDp() } + insets.calculateTopPadding() - HLSheet.barAllowance }
+                .padding(HLLayout.pageInsets),
             verticalArrangement = Arrangement.spacedBy(HLSpace.md),
         ) {
             HLSleepRatingFaces(pending, isEnabled = pending == null) { level ->

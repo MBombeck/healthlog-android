@@ -1,0 +1,296 @@
+# englishDark
+0 0 402 874	id=dashboard.page role=other
+16 74 80 41	id=dashboard.greeting role=staticText label=Hallo heading=True
+16 117 112 18	role=staticText label=Monday, Nov 30
+342 74 44 44	id=dashboard.profile.avatar role=button label=Open account actionable=True
+32 167 338 20	role=staticText label=Health score heading=True
+32 199 194 78	id=dashboard.morning.lead role=button label=Heute liegt die Sauerstoffsättigung im Mittel bei 91 %, unter deinem üblichen Bereich. actionable=True
+258 199 96 96	id=dashboard.todayHero.scoreRing role=button label=Health score 78 of 100, good actionable=True
+16 327 370 278	id=dashboard.morning.cards role=other
+16 327 370 160	id=dashboard.morning.card.night role=button label=Letzte Nacht. Sleep score 64 of 100, fair. Kürzer als sonst: 6 Std. 5 Min., 41 Min. weniger actionable=True
+16 503 370 102	id=dashboard.morning.card.today_different role=button label=Heute anders. Tagesmittel Sauerstoffsättigung 91 %, üblich 93 bis 97 % actionable=True
+16 621 370 147	id=dashboard.morning.toDo role=other
+32 637 338 20	role=staticText label=Heute zu tun heading=True
+32 669 338 35	id=dashboard.morning.toDo.row role=button label=Medikamente, 1 of 3 taken actionable=True actions=['Later']
+32 716 338 35	id=dashboard.morning.toDo.row role=button label=Check-up fällig, Stimmung und Sorgen einmal durchgehen actionable=True actions=['Open Care', 'Later']
+16 783 370 1370	id=dashboard.tiles role=other
+16 783 370 157	id=dashboard.tile.bloodPressure role=button label=Blood pressure: 128/82 mmHg. Trend stable. actionable=True
+16 956 370 157	id=dashboard.tile.weight role=button label=Weight: 78.4 kg. Trend falling, a good direction for you. actionable=True
+16 1129 370 155	id=dashboard.tile.pulse role=button label=Pulse: 64 bpm. Trend stable. actionable=True
+16 1300 370 158	id=dashboard.tile.sleep role=button label=Sleep: 6h 6m Trend falling actionable=True
+16 1475 370 159	id=dashboard.tile.steps role=button label=Steps: 4,210 Steps. Trend rising. actionable=True
+16 1649 370 156	id=dashboard.tile.mood role=button label=Mood: 4.0 . Trend rising. actionable=True
+16 1822 370 158	id=dashboard.tile.bodyMassIndex role=button label=Body mass index: 24.2 kg/m². Trend stable. actionable=True
+16 1995 370 158	id=dashboard.tile.bodyFat role=button label=Body fat: 19.4 %. Trend stable. actionable=True
+32 2177 338 44	id=dashboard.quickAction.customize role=button label=Customize dashboard actionable=True
+16 74 80 41	text=Hallo lines=1
+16 117 112 18	text=Monday, Nov 30 lines=1
+359 85 11 22	text=? lines=1
+32 167 338 20	text=Health score lines=1
+32 199 194 78	text=Heute liegt die Sauerstoffsättigung im Mittel bei 91 %, unter deinem üblichen Bereich. lines=4
+292 234 28 25	text=78 lines=1
+32 343 338 20	text=Letzte Nacht lines=1
+32 375 194 38	text=Kürzer als sonst: 6 Std. 5 Min., 41 Min. weniger lines=2
+292 410 28 25	text=64 lines=1
+32 519 338 20	text=Heute anders lines=1
+32 551 338 38	text=Tagesmittel Sauerstoffsättigung 91 %, üblich 93 bis 97 % lines=2
+32 637 338 20	text=Heute zu tun lines=1
+32 669 96 18	text=Medikamente lines=1
+32 689 70 15	text=1 of 3 taken lines=1
+32 716 107 18	text=Check-up fällig lines=1
+32 736 252 15	text=Stimmung und Sorgen einmal durchgehen lines=1
+53 801 309 14	text=Blood pressure lines=1
+32 824 103 33	text=128/82 lines=1
+139 837 45 18	text=mmHg lines=1
+32 910 4 14	text=  lines=1
+54 974 293 14	text=Weight lines=1
+32 998 63 33	text=78.4 lines=1
+99 1010 17 18	text=kg lines=1
+32 1083 4 14	text=  lines=1
+54 1146 308 14	text=Pulse lines=1
+32 1169 37 33	text=64 lines=1
+73 1181 31 18	text=bpm lines=1
+32 1254 4 14	text=  lines=1
+52 1319 294 14	text=Sleep lines=1
+32 1343 45 33	text=6.1 lines=1
+81 1355 9 18	text=h lines=1
+32 1428 4 14	text=  lines=1
+50 1493 297 14	text=Steps lines=1
+32 1518 82 33	text=4,210 lines=1
+118 1530 39 18	text=Steps lines=1
+32 1603 4 14	text=  lines=1
+53 1667 294 14	text=Mood lines=1
+32 1690 45 33	text=4.0 lines=1
+81 1702 0 18	lines=1
+32 1775 4 14	text=  lines=1
+49 1840 313 14	text=Body mass index lines=1
+32 1864 63 33	text=24.2 lines=1
+99 1876 41 18	text=kg/m² lines=1
+32 1949 4 14	text=  lines=1
+46 2013 316 14	text=Body fat lines=1
+32 2037 63 33	text=19.4 lines=1
+99 2050 15 18	text=% lines=1
+32 2123 4 14	text=  lines=1
+70 2190 153 18	text=Customize dashboard lines=1
+# germanLargestFont
+0 0 402 874	id=dashboard.page role=other
+16 74 97 50	id=dashboard.greeting role=staticText label=Hallo heading=True
+16 126 197 32	role=staticText label=Montag, 30. Nov.
+320 166 66 66	id=dashboard.profile.avatar role=button label=Konto öffnen actionable=True
+32 264 338 35	role=staticText label=Gesundheitsscore heading=True
+32 311 338 140	id=dashboard.morning.lead role=button label=Heute liegt die Sauerstoffsättigung im Mittel bei 91 %, unter deinem üblichen Bereich. actionable=True
+153 467 96 96	id=dashboard.todayHero.scoreRing role=button label=Gesundheitsscore 78 von 100, gut actionable=True
+16 595 370 458	id=dashboard.morning.cards role=other
+16 595 370 259	id=dashboard.morning.card.night role=button label=Letzte Nacht. Schlafscore 64 von 100, mittel. Kürzer als sonst: 6 Std. 5 Min., 41 Min. weniger actionable=True
+16 870 370 183	id=dashboard.morning.card.today_different role=button label=Heute anders. Tagesmittel Sauerstoffsättigung 91 %, üblich 93 bis 97 % actionable=True
+16 1069 370 253	id=dashboard.morning.toDo role=other
+32 1085 338 35	role=staticText label=Heute zu tun heading=True
+32 1132 338 64	id=dashboard.morning.toDo.row role=button label=Medikamente, 1 von 3 eingenommen actionable=True actions=['Später']
+32 1208 338 99	id=dashboard.morning.toDo.row role=button label=Check-up fällig, Stimmung und Sorgen einmal durchgehen actionable=True actions=['Vorsorge ansehen', 'Später']
+16 1338 370 1659	id=dashboard.tiles role=other
+16 1338 370 193	id=dashboard.tile.bloodPressure role=button label=Blutdruck: 128/82 mmHg. Trend stabil. actionable=True
+16 1548 370 193	id=dashboard.tile.weight role=button label=Gewicht: 78,4 kg. Trend fallend, gute Richtung für dich. actionable=True
+16 1757 370 193	id=dashboard.tile.pulse role=button label=Puls: 64 bpm. Trend stabil. actionable=True
+16 1966 370 193	id=dashboard.tile.sleep role=button label=Schlaf: 6 Std. 6 Min. Trend fallend actionable=True
+16 2176 370 193	id=dashboard.tile.steps role=button label=Schritte: 4.210 Schritte. Trend steigend. actionable=True
+16 2385 370 193	id=dashboard.tile.mood role=button label=Stimmung: 4,0 . Trend steigend. actionable=True
+16 2594 370 193	id=dashboard.tile.bodyMassIndex role=button label=Body-Mass-Index: 24,2 kg/m². Trend stabil. actionable=True
+16 2804 370 193	id=dashboard.tile.bodyFat role=button label=Körperfett: 19,4 %. Trend stabil. actionable=True
+32 3021 338 65	id=dashboard.quickAction.customize role=button label=Dashboard anpassen actionable=True
+16 74 97 50	text=Hallo lines=1
+16 126 197 32	text=Montag, 30. Nov. lines=1
+345 183 15 33	text=? lines=1
+32 264 338 35	text=Gesundheitsscore lines=1
+32 311 338 140	text=Heute liegt die Sauerstoffsättigung im Mittel bei 91 %, unter deinem üblichen Bereich. lines=4
+182 498 39 35	text=78 lines=1
+32 611 338 35	text=Letzte Nacht lines=1
+32 658 338 68	text=Kürzer als sonst: 6 Std. 5 Min., 41 Min. weniger lines=2
+182 773 39 35	text=64 lines=1
+32 886 338 35	text=Heute anders lines=1
+32 933 338 104	text=Tagesmittel Sauerstoffsättigung 91 %, üblich 93 bis 97 % lines=3
+32 1085 338 35	text=Heute zu tun lines=1
+32 1132 163 32	text=Medikamente lines=1
+32 1166 237 30	text=1 von 3 eingenommen lines=1
+32 1208 182 32	text=Check-up fällig lines=1
+32 1242 338 64	text=Stimmung und Sorgen einmal durchgehen lines=2
+60 1354 302 28	text=Blutdruck lines=1
+32 1391 137 44	text=128/82 lines=1
+173 1400 78 32	text=mmHg lines=1
+32 1487 6 29	text=  lines=1
+61 1564 286 28	text=Gewicht lines=1
+32 1600 84 44	text=78,4 lines=1
+120 1610 29 32	text=kg lines=1
+32 1696 6 29	text=  lines=1
+61 1773 301 28	text=Puls lines=1
+32 1809 49 44	text=64 lines=1
+85 1819 52 32	text=bpm lines=1
+32 1906 6 29	text=  lines=1
+59 1982 287 28	text=Schlaf lines=1
+32 2019 60 44	text=6,1 lines=1
+96 2028 15 32	text=h lines=1
+32 2115 6 29	text=  lines=1
+55 2192 291 28	text=Schritte lines=1
+32 2228 108 44	text=4.210 lines=1
+144 2238 90 32	text=Schritte lines=1
+32 2324 6 29	text=  lines=1
+60 2401 287 28	text=Stimmung lines=1
+32 2437 60 44	text=4,0 lines=1
+96 2447 0 32	lines=1
+32 2534 6 29	text=  lines=1
+55 2610 307 28	text=Body-Mass-Index lines=1
+32 2647 84 44	text=24,2 lines=1
+120 2656 70 32	text=kg/m² lines=1
+32 2743 6 29	text=  lines=1
+51 2820 311 28	text=Körperfett lines=1
+32 2856 84 44	text=19,4 lines=1
+120 2866 23 32	text=% lines=1
+32 2952 6 29	text=  lines=1
+32 3053 252 32	text=Dashboard anpassen lines=1
+# germanLight
+0 0 402 874	id=dashboard.page role=other
+16 74 80 41	id=dashboard.greeting role=staticText label=Hallo heading=True
+16 117 117 18	role=staticText label=Montag, 30. Nov.
+342 74 44 44	id=dashboard.profile.avatar role=button label=Konto öffnen actionable=True
+32 167 338 20	role=staticText label=Gesundheitsscore heading=True
+32 199 194 78	id=dashboard.morning.lead role=button label=Heute liegt die Sauerstoffsättigung im Mittel bei 91 %, unter deinem üblichen Bereich. actionable=True
+258 199 96 96	id=dashboard.todayHero.scoreRing role=button label=Gesundheitsscore 78 von 100, gut actionable=True
+16 327 370 278	id=dashboard.morning.cards role=other
+16 327 370 160	id=dashboard.morning.card.night role=button label=Letzte Nacht. Schlafscore 64 von 100, mittel. Kürzer als sonst: 6 Std. 5 Min., 41 Min. weniger actionable=True
+16 503 370 102	id=dashboard.morning.card.today_different role=button label=Heute anders. Tagesmittel Sauerstoffsättigung 91 %, üblich 93 bis 97 % actionable=True
+16 621 370 147	id=dashboard.morning.toDo role=other
+32 637 338 20	role=staticText label=Heute zu tun heading=True
+32 669 338 35	id=dashboard.morning.toDo.row role=button label=Medikamente, 1 von 3 eingenommen actionable=True actions=['Später']
+32 716 338 35	id=dashboard.morning.toDo.row role=button label=Check-up fällig, Stimmung und Sorgen einmal durchgehen actionable=True actions=['Vorsorge ansehen', 'Später']
+16 783 370 1370	id=dashboard.tiles role=other
+16 783 370 157	id=dashboard.tile.bloodPressure role=button label=Blutdruck: 128/82 mmHg. Trend stabil. actionable=True
+16 956 370 157	id=dashboard.tile.weight role=button label=Gewicht: 78,4 kg. Trend fallend, gute Richtung für dich. actionable=True
+16 1129 370 155	id=dashboard.tile.pulse role=button label=Puls: 64 bpm. Trend stabil. actionable=True
+16 1300 370 158	id=dashboard.tile.sleep role=button label=Schlaf: 6 Std. 6 Min. Trend fallend actionable=True
+16 1475 370 159	id=dashboard.tile.steps role=button label=Schritte: 4.210 Schritte. Trend steigend. actionable=True
+16 1649 370 156	id=dashboard.tile.mood role=button label=Stimmung: 4,0 . Trend steigend. actionable=True
+16 1822 370 158	id=dashboard.tile.bodyMassIndex role=button label=Body-Mass-Index: 24,2 kg/m². Trend stabil. actionable=True
+16 1995 370 158	id=dashboard.tile.bodyFat role=button label=Körperfett: 19,4 %. Trend stabil. actionable=True
+32 2177 338 44	id=dashboard.quickAction.customize role=button label=Dashboard anpassen actionable=True
+16 74 80 41	text=Hallo lines=1
+16 117 117 18	text=Montag, 30. Nov. lines=1
+359 85 11 22	text=? lines=1
+32 167 338 20	text=Gesundheitsscore lines=1
+32 199 194 78	text=Heute liegt die Sauerstoffsättigung im Mittel bei 91 %, unter deinem üblichen Bereich. lines=4
+292 234 28 25	text=78 lines=1
+32 343 338 20	text=Letzte Nacht lines=1
+32 375 194 38	text=Kürzer als sonst: 6 Std. 5 Min., 41 Min. weniger lines=2
+292 410 28 25	text=64 lines=1
+32 519 338 20	text=Heute anders lines=1
+32 551 338 38	text=Tagesmittel Sauerstoffsättigung 91 %, üblich 93 bis 97 % lines=2
+32 637 338 20	text=Heute zu tun lines=1
+32 669 96 18	text=Medikamente lines=1
+32 689 132 15	text=1 von 3 eingenommen lines=1
+32 716 107 18	text=Check-up fällig lines=1
+32 736 252 15	text=Stimmung und Sorgen einmal durchgehen lines=1
+53 801 309 14	text=Blutdruck lines=1
+32 824 103 33	text=128/82 lines=1
+139 837 45 18	text=mmHg lines=1
+32 910 4 14	text=  lines=1
+54 974 293 14	text=Gewicht lines=1
+32 998 63 33	text=78,4 lines=1
+99 1010 17 18	text=kg lines=1
+32 1083 4 14	text=  lines=1
+54 1146 308 14	text=Puls lines=1
+32 1169 37 33	text=64 lines=1
+73 1181 31 18	text=bpm lines=1
+32 1254 4 14	text=  lines=1
+52 1319 294 14	text=Schlaf lines=1
+32 1343 45 33	text=6,1 lines=1
+81 1355 9 18	text=h lines=1
+32 1428 4 14	text=  lines=1
+50 1493 297 14	text=Schritte lines=1
+32 1518 82 33	text=4.210 lines=1
+118 1530 53 18	text=Schritte lines=1
+32 1603 4 14	text=  lines=1
+53 1667 294 14	text=Stimmung lines=1
+32 1690 45 33	text=4,0 lines=1
+81 1702 0 18	lines=1
+32 1775 4 14	text=  lines=1
+49 1840 313 14	text=Body-Mass-Index lines=1
+32 1864 63 33	text=24,2 lines=1
+99 1876 41 18	text=kg/m² lines=1
+32 1949 4 14	text=  lines=1
+46 2013 316 14	text=Körperfett lines=1
+32 2037 63 33	text=19,4 lines=1
+99 2050 15 18	text=% lines=1
+32 2123 4 14	text=  lines=1
+70 2190 148 18	text=Dashboard anpassen lines=1
+# koreanLight
+0 0 402 874	id=dashboard.page role=other
+16 74 80 41	id=dashboard.greeting role=staticText label=Hallo heading=True
+16 117 106 22	role=staticText label=11월 30일 월요일
+342 74 44 44	id=dashboard.profile.avatar role=button label=계정 열기 actionable=True
+32 171 338 25	role=staticText label=건강 점수 heading=True
+32 207 194 78	id=dashboard.morning.lead role=button label=Heute liegt die Sauerstoffsättigung im Mittel bei 91 %, unter deinem üblichen Bereich. actionable=True
+258 207 96 96	id=dashboard.todayHero.scoreRing role=button label=건강 점수 78 / 100, 좋음 actionable=True
+16 335 370 278	id=dashboard.morning.cards role=other
+16 335 370 160	id=dashboard.morning.card.night role=button label=Letzte Nacht. 수면 점수 64 / 100, 보통. Kürzer als sonst: 6 Std. 5 Min., 41 Min. weniger actionable=True
+16 511 370 102	id=dashboard.morning.card.today_different role=button label=Heute anders. Tagesmittel Sauerstoffsättigung 91 %, üblich 93 bis 97 % actionable=True
+16 629 370 150	id=dashboard.morning.toDo role=other
+32 645 338 20	role=staticText label=Heute zu tun heading=True
+32 677 338 39	id=dashboard.morning.toDo.row role=button label=Medikamente, 3회 중 1회 복용 actionable=True actions=['나중에']
+32 728 338 35	id=dashboard.morning.toDo.row role=button label=Check-up fällig, Stimmung und Sorgen einmal durchgehen actionable=True actions=['건강검진 보기', '나중에']
+16 796 370 1373	id=dashboard.tiles role=other
+16 796 370 157	id=dashboard.tile.bloodPressure role=button label=혈압: 128/82 mmHg. 추이 유지. actionable=True
+16 969 370 157	id=dashboard.tile.weight role=button label=체중: 78.4 kg. 추이 하락, 나에게 좋은 방향. actionable=True
+16 1142 370 157	id=dashboard.tile.pulse role=button label=맥박: 64 bpm. 추이 유지. actionable=True
+16 1315 370 158	id=dashboard.tile.sleep role=button label=수면: 6시간 6분 추이 하락 actionable=True
+16 1489 370 159	id=dashboard.tile.steps role=button label=걸음 수: 4,210 걸음 수. 추이 상승. actionable=True
+16 1664 370 157	id=dashboard.tile.mood role=button label=기분: 4.0 . 추이 상승. actionable=True
+16 1837 370 158	id=dashboard.tile.bodyMassIndex role=button label=체질량지수: 24.2 kg/m². 추이 유지. actionable=True
+16 2011 370 158	id=dashboard.tile.bodyFat role=button label=체지방: 19.4 %. 추이 유지. actionable=True
+32 2192 338 44	id=dashboard.quickAction.customize role=button label=대시보드 맞춤 설정 actionable=True
+16 74 80 41	text=Hallo lines=1
+16 117 106 22	text=11월 30일 월요일 lines=1
+359 85 11 22	text=? lines=1
+32 171 338 25	text=건강 점수 lines=1
+32 207 194 78	text=Heute liegt die Sauerstoffsättigung im Mittel bei 91 %, unter deinem üblichen Bereich. lines=4
+292 243 28 25	text=78 lines=1
+32 351 338 20	text=Letzte Nacht lines=1
+32 383 194 38	text=Kürzer als sonst: 6 Std. 5 Min., 41 Min. weniger lines=2
+292 419 28 25	text=64 lines=1
+32 527 338 20	text=Heute anders lines=1
+32 559 338 38	text=Tagesmittel Sauerstoffsättigung 91 %, üblich 93 bis 97 % lines=2
+32 645 338 20	text=Heute zu tun lines=1
+32 677 96 18	text=Medikamente lines=1
+32 697 85 19	text=3회 중 1회 복용 lines=1
+32 728 107 18	text=Check-up fällig lines=1
+32 748 252 15	text=Stimmung und Sorgen einmal durchgehen lines=1
+53 812 309 17	text=혈압 lines=1
+32 837 103 33	text=128/82 lines=1
+139 849 45 18	text=mmHg lines=1
+32 922 4 14	text=  lines=1
+54 985 293 17	text=체중 lines=1
+32 1010 63 33	text=78.4 lines=1
+99 1023 17 18	text=kg lines=1
+32 1096 4 14	text=  lines=1
+54 1158 308 17	text=맥박 lines=1
+32 1183 37 33	text=64 lines=1
+73 1196 31 18	text=bpm lines=1
+32 1269 4 14	text=  lines=1
+52 1332 294 17	text=수면 lines=1
+32 1358 45 33	text=6.1 lines=1
+81 1370 9 18	text=h lines=1
+32 1443 4 14	text=  lines=1
+50 1506 297 17	text=걸음 수 lines=1
+32 1532 82 33	text=4,210 lines=1
+118 1542 45 22	text=걸음 수 lines=1
+32 1618 4 14	text=  lines=1
+53 1680 294 17	text=기분 lines=1
+32 1705 45 33	text=4.0 lines=1
+81 1718 0 18	lines=1
+32 1791 4 14	text=  lines=1
+49 1853 313 17	text=체질량지수 lines=1
+32 1879 63 33	text=24.2 lines=1
+99 1891 41 18	text=kg/m² lines=1
+32 1964 4 14	text=  lines=1
+46 2027 316 17	text=체지방 lines=1
+32 2053 63 33	text=19.4 lines=1
+99 2065 15 18	text=% lines=1
+32 2138 4 14	text=  lines=1
+70 2203 118 22	text=대시보드 맞춤 설정 lines=1

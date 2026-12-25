@@ -211,8 +211,6 @@ HealthLog/WidgetShared/ExternalTakeLog.swift
 # version, "area" goes with the area that needs the file. The first line that
 # matches a file names its package.
 later S0 101: HealthLog/App/*.swift
-later S2 55: HealthLog/Screens/Dashboard/*.swift
-later S2 21: HealthLog/Screens/Timeline/*.swift
 later S3 1: HealthLog/Screens/Capture/*.swift
 later S4 31: HealthLog/Screens/Notifications/*.swift
 later S4 15: HealthLog/LiveActivity/*.swift
@@ -868,3 +866,20 @@ HealthLog/Stores/ChartsStore.swift
 HealthLog/Stores/LabScanRow+MarkerUnits.swift
 HealthLog/Stores/SettingsStore+ProfileHeight.swift
 HealthLog/Stores/WellnessCardVisibilityStore.swift
+
+# The start page and the timeline, with what they take from the insights
+HealthLog/Screens/Dashboard/*.swift
+HealthLog/Screens/Timeline/*.swift
+HealthLog/Components/AccountNoticeCards.swift
+HealthLog/Components/HomeNoticeCard.swift
+HealthLog/DesignSystem/DashboardHeader.swift
+HealthLog/DesignSystem/PinToHomeContextMenu.swift
+HealthLog/DesignSystem/Reorder/TileGridEmptyState.swift
+HealthLog/Models/DeclaredNewNames.swift
+HealthLog/Models/TodayTimeOfDay.swift
+HealthLog/Screens/Insights/BloodPressureWeek/BloodPressureWeekModel.swift
+HealthLog/Screens/Insights/BloodPressureWeek/BloodPressureWeekStartSheet.swift
+HealthLog/Screens/Insights/BloodPressureWeek/BloodPressureWeekWording.swift
+HealthLog/Screens/Insights/Sub/InsightsDerivedCopy.swift
+HealthLog/Screens/Insights/Sub/InsightsTargetRangeBand.swift
+HealthLog/Screens/Insights/Sub/WellnessScorePresentation.swift

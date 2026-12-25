@@ -1,6 +1,5 @@
 package dev.healthlog.android.screens.dashboard
 
-import android.icu.text.NumberFormat
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -45,6 +44,7 @@ import dev.healthlog.android.stores.MedicationDigestFilter
 import dev.healthlog.android.stores.MedicationTodayState
 import dev.healthlog.android.util.AppLanguage
 import dev.healthlog.android.util.Calendar
+import dev.healthlog.android.util.LocaleFormats
 import dev.healthlog.android.util.localized
 import kotlinx.coroutines.flow.takeWhile
 
@@ -163,8 +163,8 @@ object TodayMorningPresentation {
 
     /** The score of a device on its own scale, "84 of 100" or "4 of 6". Without a colour: its limits are not ours. */
     fun sourceValueText(value: DailyMorning.SourceValue, language: AppLanguage = AppLanguage.current): String {
-        val format = NumberFormat.getNumberInstance(language.formattingLocale).apply { maximumFractionDigits = 1 }
-        return localized("daily.morning.sourceValue %@ %@", format.format(value.value), format.format(value.scaleMax))
+        val number = { it: Double -> LocaleFormats.current.number(it, 0, 1, language.formattingLocale) }
+        return localized("daily.morning.sourceValue %@ %@", number(value.value), number(value.scaleMax))
     }
 
     /** The name of the score with its number, or the name alone. */
@@ -334,3 +334,4 @@ private fun MorningCardRead(card: DailyMorning.Card, onOpen: (TodayMorningTarget
 // inlined: accessibilityHint(for card): accessibilityHint(for:) of its target
 // inlined: grid: TodayMorningCards
 // inlined: face, readRow, column, lineView, ring, linkedLines, sentence: inside the cards
+// omitted: isShortWindow: the folded iPhone Duo and the windows of the iPad

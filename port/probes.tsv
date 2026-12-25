@@ -209,3 +209,21 @@ unshown	*	customMetric.detail.gear	an entry of the menu behind customMetric.deta
 unshown	*	measure-sheet.last-value	both lines are read as one element; its words stand in measure-weight-far
 unshown	*	measure-sheet.last-value.deviates	both lines are read as one element; its words stand in measure-weight-far
 unshown	*	SleepNightSplit+Presentation	a line of a sleep day with naps; MeasurementListScreenFilterTests holds its words, no picture of it was looked at yet
+silent	timeline-full-chart*	Button timeline.fullChart.open	the chart it opens is open already
+silent	settings-asks	Button settings.dashboard.heroItemsRow	the sheet it opens is open already
+unseen	timeline-summary	the rest of the screen	a touched control changes the period, which the page keeps, and the chosen stretch is no longer in it
+unshown	*	tile.\(metric.kind.rawValue).averages	a tile is one element that says its whole sentence, so its parts have no identifier; tile.*.withChart stands in the captures
+unshown	*	tile.\(metric.kind.rawValue).deviation	a tile is one element that says its whole sentence, so its parts have no identifier; tile.*.withChart stands in the captures
+unshown	*	tile.\(metric.kind.rawValue).context	a tile is one element that says its whole sentence, so its parts have no identifier; tile.*.withChart stands in the captures
+unshown	*	tile.\(metric.kind.rawValue).value	a tile is one element that says its whole sentence, so its parts have no identifier; tile.*.withChart stands in the captures
+unshown	*	tile.\(metric.kind.rawValue).\(sparklineValues.count >= 2 ? "withChart" : "noChart")	the name is put together from two values; tile.weight.withChart stands in the captures
+unshown	*	DashboardScreen	its words belong to the views it is made of, which the captures show
+unshown	*	DashboardSkeleton	an outline without words; dashboard-loading shows it
+unshown	*	DashboardTileRouter	it chooses the tile and has no words of its own; dashboard-tiles shows both kinds
+unshown	*	TodayHomeDHost	its words belong to the views it is made of, which the captures show
+unshown	*	TodayLeadSentence	the sentence comes from the server; its own words are a hint, which no tree carries
+unshown	*	TodayTimedScoreRow	it only decides when the row is read again; dashboard shows the row
+silent	dashboard*	Button dashboard.scores.*	it reads the score first and then opens its page, or the overview without one; TodayScoreDetailTest asks where it leads
+silent	dashboard*	Button dashboard.morning.card.night	it reads the score first and then opens its page, or the overview without one
+unseen	dashboard-tile-row	the rest of the screen	the page of a score that was asked for comes over the page when it is shown again
+unshown	*	dashboard.compliance.nextDoses	the card is one button and says its line as part of it; dashboard-cards shows the next dose

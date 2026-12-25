@@ -57,3 +57,5 @@ class TodayHeroActionPerformer(private val container: AppContainer, private val 
 }
 // inlined: openIntegrations: inside perform
 // inlined: VorsorgeCard.primaryAction: openVorsorge
+// inlined: onOpenVorsorge, remindersStore: openCheckups of the doors and the store of the container
+// inlined: retryCard, HLCard, HLButton, hlText, HLSpace.sm 0 of 1, role rowTitle 0 of 1: TodayHeroCard.RetryCard

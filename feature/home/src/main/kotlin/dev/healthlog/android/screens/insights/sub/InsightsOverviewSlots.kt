@@ -257,6 +257,7 @@ fun InsightsVitalsSlot(container: AppContainer, doors: InsightsDoors) {
                 family = container.overview.recoveryInsightsStore.family, rmssdState = store.metricStates[MetricKind.hrvRMSSD], blocked = blocked,
             ),
         ),
+        container,
         onSelect = doors.openMetric,
     )
 }

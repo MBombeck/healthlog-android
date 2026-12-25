@@ -49,8 +49,8 @@ import dev.healthlog.android.models.ServerFeatureKeys
 import dev.healthlog.android.screens.insights.InsightsDerivedCopy
 import dev.healthlog.android.util.RawRepresentable
 import dev.healthlog.android.util.localized
+import dev.healthlog.android.util.rounded
 import kotlin.math.floor
-import kotlin.math.roundToInt
 
 /** One score of the row, resolved for display. The number and the band are the server's. */
 data class TodayScoreTile(
@@ -164,7 +164,7 @@ object TodayScoreRowPresentation {
         id = TodayScoreTile.Score.health,
         name = name(of = TodayScoreTile.Score.health),
         shortName = score.shortLabel.takeIf { shortLabels } ?: name(of = TodayScoreTile.Score.health),
-        value = score.value.roundToInt().toString(),
+        value = score.value.rounded().toInt().toString(),
         fraction = (score.value / 100).coerceIn(0.0, 1.0),
         tone = TodayHeroScoreRing.ringTone(score),
         isStale = false,
@@ -355,3 +355,5 @@ fun TodayScoreRowSkeleton(modifier: Modifier = Modifier) = HLCard(modifier = mod
     }
 }
 // inlined: content, face, ring, staleNote, shortLine: inside TodayScoreRow and TodayScoreFace
+// omitted: insights_scores_regionlabel: a group has no name of its own for TalkBack, every ring says its score
+// omitted: dashboard.scores.notFromToday, dashboard.scores.line: tags of lines that are read with their ring

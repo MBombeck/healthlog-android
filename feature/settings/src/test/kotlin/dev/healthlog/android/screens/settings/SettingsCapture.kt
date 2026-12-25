@@ -5,6 +5,7 @@ import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.remember
 import androidx.compose.ui.test.hasTestTag
 import androidx.compose.ui.test.junit4.ComposeContentTestRule
+import androidx.compose.ui.test.onAllNodesWithText
 import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performScrollTo
@@ -12,9 +13,11 @@ import androidx.compose.ui.test.performTextInput
 import dev.healthlog.android.designsystem.HLPage
 import dev.healthlog.android.designsystem.Sheet
 import dev.healthlog.android.models.IntegrationOverview
+import dev.healthlog.android.models.ServerFeatureKeys
 import dev.healthlog.android.screens.personalsettings.EditProfileSheet
 import dev.healthlog.android.screens.settings.sub.AppleHealthCards
 import dev.healthlog.android.screens.settings.sub.AppleHealthIntegrationDetailScreen
+import dev.healthlog.android.screens.settings.sub.HeroItemKindSelectionSheet
 import dev.healthlog.android.screens.settings.sub.IntegrationOverviewList
 import dev.healthlog.android.services.HealthSync
 import dev.healthlog.android.services.HealthSyncProgress
@@ -34,7 +37,12 @@ import org.junit.Test
 
 /** The settings of an account that has something on every page. */
 class SettingsCapture(private val variant: CaptureVariant) : ScreenCapture(variant) {
-    private val world by lazy { SettingsWorld() }
+    /** What the server of the account can do. */
+    private var features: List<String> = emptyList()
+    private val world by lazy {
+        val version = """{"version":"1.51.0","buildSha":"d06ce36","builtAt":"2026-12-19T09:00:00Z","features":[${features.joinToString(",") { "\"$it\"" }}]}"""
+        SettingsWorld(SettingsWorld.account + ("GET /api/version" to version)).also { ServerFeatureKeys.record(features) }
+    }
 
     /** The stores answer on the main thread, which only runs while the test lets it. */
     private fun ComposeContentTestRule.waitForTag(tag: String) = waitUntil(TIMEOUT) {
@@ -127,6 +135,50 @@ class SettingsCapture(private val variant: CaptureVariant) : ScreenCapture(varia
     @Test
     fun appearance() {
         page("settings-dashboard", SettingsRoute.dashboard, "settings.dashboard.appearancePicker")
+    }
+
+    /** A sheet of the page above, on a server of today or on one from before the asks. */
+    private fun appearanceSheet(name: String, row: String, tag: String, vararg keys: String) {
+        features = keys.toList()
+        page(name, SettingsRoute.dashboard, row) {
+            onNodeWithTag(row).performScrollTo().performClick()
+            waitForTag(tag)
+        }
+    }
+
+    @Test
+    fun scoreRings() {
+        appearanceSheet("settings-score-rings", "settings.dashboard.heroRingsRow", "settings.dashboard.heroRings.list", "daily.asks", "dashboard.hero-rings")
+    }
+
+    @Test
+    fun asks() {
+        appearanceSheet("settings-asks", "settings.dashboard.heroItemsRow", "settings.heroItems.alwaysShownNote", "daily.asks", "daily.ask-emergency-wallet")
+    }
+
+    @Test
+    fun highlights() {
+        appearanceSheet("settings-highlights", "settings.dashboard.heroItemsRow", "settings.heroItems.milestone")
+    }
+
+    /** An account that switched every highlight off. */
+    @Test
+    fun noHighlights() {
+        capture("settings-highlights-none", before = {
+            waitForIdle()
+            onNodeWithTag("settings.heroItems.emptyNote").performScrollTo()
+        }) { Sheet(true, {}) { HeroItemKindSelectionSheet(emptyList()) {} } }
+    }
+
+    @Test
+    fun dashboardTiles() {
+        page("dashboard-customize", SettingsRoute.dashboardCustomization, "dashboard.customize.medications") {
+            // The saved choice hides some; the one from before the answer does not.
+            waitUntil(10_000L) {
+                waitForIdle()
+                onAllNodesWithText(localized("Hidden")).fetchSemanticsNodes().isNotEmpty()
+            }
+        }
     }
 
     @Test

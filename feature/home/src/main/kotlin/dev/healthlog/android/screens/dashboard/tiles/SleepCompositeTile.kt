@@ -133,3 +133,5 @@ private fun StagesLegend() = Row(horizontalArrangement = Arrangement.spacedBy(HL
 
 // omitted: matchedNamespace: the number does not fly into the page here
 // inlined: header, value, rowValue, composite, segment: SleepCompositeTile
+// inlined: HLTileSparkline, role tileValue 0 of 2, role valueUnit 0 of 2: TileCourse, TileValue and TileUnit of HLDashboardTile
+// inlined: t_trend_rising_d27a, t_trend_falling_ef7d, t_trend_stable_5b69: TrendIndicator.spokenDirection

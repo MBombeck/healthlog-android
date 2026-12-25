@@ -110,6 +110,65 @@
 0 2221 44 44	role=button label=Löschen actionable=True
 0 2265 338 44	id=size.deleteRow role=other
 0 2265 338 44	role=button label=Löschen actionable=True
+0 2309 338 146	id=size.statGrid.words role=other
+0 2317 165 37	role=other label=Zeit im Bett 7 Std. 48 Min.
+173 2317 165 37	role=other label=Schlafenszeit 23:12
+0 2378 165 69	role=other label=Wach 24 Min.
+173 2378 165 69	role=other label=Üblich 4.200 Schritte 3.100 bis 5.200
+0 2455 338 67	id=size.homeCard role=other
+0 2455 338 20	role=staticText label=Heute zu tun heading=True
+0 2487 96 18	role=staticText label=Ramipril 5 mg
+0 2507 96 15	role=staticText label=Fällig seit 08:00
+0 2522 160 44	id=size.compactPair role=other
+0 2522 76 44	id=hl.compactAction.secondary role=button label=Später actionable=True
+84 2522 76 44	id=hl.compactAction.primary role=button label=Nehmen actionable=True
+0 2566 338 44	id=size.compactPair.shared role=other
+173 2566 165 44	id=hl.compactAction.primary role=button label=Nehmen actionable=True
+0 2610 338 44	id=size.buttonRow.small role=other
+0 2610 107 44	role=button label=+250 ml actionable=True
+115 2610 107 44	role=button label=+500 ml actionable=True
+231 2610 107 44	role=button label=+750 ml actionable=True
+0 2654 96 96	id=size.scoreRing role=other
+0 2654 96 96	role=other label=84, gut value=84
+0 2750 370 95	id=size.readingHero role=other
+16 2766 175 41	role=other label=128/82 mmHg
+276 2766 78 22	role=other label=Im Bereich
+16 2815 132 14	role=staticText label=Montag, 30. Nov., 10:41
+0 2845 370 95	id=size.readingHero.empty role=other
+16 2861 30 41	role=other label=Keine Daten
+16 2910 87 14	role=staticText label=Noch kein Wert
+0 2940 110 18	id=size.menuLabel role=other
+0 2940 94 18	role=staticText label=Weihnachten
+0 2958 165 38	id=size.menuLabel.wraps role=other
+0 2958 149 38	role=staticText label=Wirkung: Anfall abgeschwächt
+0 2996 338 36	id=size.legend role=other
+0 2996 266 36	role=staticText label=Verlauf, Dosis geändert, Tiefschlaf, Neuester Wert
+0 3032 338 40	id=size.legend.columns role=other
+0 3032 338 40	role=staticText label=Periode, Fruchtbar, Eisprung
+0 3072 338 44	id=size.legend.rows role=other
+0 3072 338 18	role=staticText label=Tief, 1 Std. 12 Min.
+0 3098 338 18	role=staticText label=Kern, 4 Std. 3 Min.
+0 3116 161 16	id=size.legend.scale role=other
+0 3116 161 16	role=staticText label=Schlecht, Sehr gut
+0 3132 338 82	id=size.heatmap.quarter role=other
+0 3214 338 42	id=size.heatmap.year role=other
+0 3256 338 69	id=size.accessRow role=other
+0 3256 302 69	role=staticText label=Darf auch schreiben actions=['Löschen']
+306 3269 44 44	id=x role=button label=Löschen value=Kalender actionable=True
+0 3325 338 44	id=size.accessRow.ended role=other
+0 3325 338 44	role=staticText label=Alter Schlüssel, erstellt 03.02.2026
+0 3369 338 92	id=size.blockLoading.rows role=other
+0 3369 338 92	role=other label=Wird geladen
+0 3461 338 70	id=size.blockFailure role=other
+0 3461 338 18	role=staticText label=Konnte nicht laden
+0 3487 338 44	id=hl.block.retry role=button label=Erneut versuchen actionable=True
+0 3531 338 44	id=size.sleepFaces role=other
+0 3531 338 44	id=sleep.rating.faces role=other label=Schlafqualität
+0 3531 61 44	id=sleep.rating.face.5 role=button label=Sehr gut actionable=True
+69 3531 61 44	id=sleep.rating.face.4 role=button label=Gut actionable=True
+138 3531 61 44	id=sleep.rating.face.3 role=button label=Mittelmäßig actionable=True
+207 3531 61 44	id=sleep.rating.face.2 role=button label=Schlecht actionable=True
+277 3531 61 44	id=sleep.rating.face.1 role=button label=Sehr schlecht actionable=True
 144 14 83 20	text=Verbinden lines=1
 114 62 172 20	text=Jetzt synchronisieren lines=1
 16 100 338 42	text=Verbindung trennen und alle Daten auf diesem Gerät löschen lines=2
@@ -216,3 +275,51 @@
 246 2089 104 14	text=Erneut versuchen lines=1
 0 2206 45 15	text=Verlauf lines=1
 0 2278 60 18	text=Löschen lines=1
+50 2317 66 14	text=Zeit im Bett lines=1
+26 2333 114 20	text=7 Std. 48 Min. lines=1
+217 2317 78 14	text=Schlafenszeit lines=1
+230 2333 51 20	text=23:12 lines=1
+66 2378 32 14	text=Wach lines=1
+51 2394 63 20	text=24 Min. lines=1
+237 2378 37 14	text=Üblich lines=1
+230 2394 51 20	text=4.200 lines=1
+234 2416 43 14	text=Schritte lines=1
+214 2432 83 14	text=3.100 bis 5.200 lines=1
+0 2455 338 20	text=Heute zu tun lines=1
+0 2487 96 18	text=Ramipril 5 mg lines=1
+0 2507 96 15	text=Fällig seit 08:00 lines=1
+20 2537 37 14	text=Später lines=1
+98 2537 49 14	text=Nehmen lines=1
+231 2581 49 14	text=Nehmen lines=1
+26 2623 56 18	text=+250 ml lines=1
+141 2623 57 18	text=+500 ml lines=1
+257 2623 56 18	text=+750 ml lines=1
+34 2690 28 25	text=84 lines=1
+16 2766 125 41	text=128/82 lines=1
+145 2784 45 18	text=mmHg lines=1
+284 2770 62 14	text=Im Bereich lines=1
+16 2815 132 14	text=Montag, 30. Nov., 10:41 lines=1
+16 2861 30 41	text=— lines=1
+16 2910 87 14	text=Noch kein Wert lines=1
+0 2940 94 18	text=Weihnachten lines=1
+0 2958 149 38	text=Wirkung: Anfall abgeschwächt lines=2
+20 2997 41 14	text=Verlauf lines=1
+93 2997 85 14	text=Dosis geändert lines=1
+210 2997 56 14	text=Tiefschlaf lines=1
+20 3017 81 14	text=Neuester Wert lines=1
+20 3033 43 14	text=Periode lines=1
+193 3033 55 14	text=Fruchtbar lines=1
+20 3057 50 14	text=Eisprung lines=1
+24 3072 206 18	text=Tief lines=1
+238 3072 100 18	text=1 Std. 12 Min. lines=1
+24 3098 215 18	text=Kern lines=1
+247 3098 91 18	text=4 Std. 3 Min. lines=1
+0 3117 49 14	text=Schlecht lines=1
+113 3117 48 14	text=Sehr gut lines=1
+0 3256 64 18	text=Kalender lines=1
+0 3276 302 30	text=health:read, erstellt 12.11.2026, zuletzt benutzt 20.12.2026 lines=2
+18 3311 117 14	text=Darf auch schreiben lines=1
+0 3330 105 18	text=Alter Schlüssel lines=1
+0 3350 107 14	text=erstellt 03.02.2026 lines=1
+0 3461 338 18	text=Konnte nicht laden lines=1
+18 3500 127 18	text=Erneut versuchen lines=1

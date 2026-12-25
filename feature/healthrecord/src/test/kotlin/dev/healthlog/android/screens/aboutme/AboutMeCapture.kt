@@ -92,6 +92,8 @@ class AboutMeCapture(variant: CaptureVariant) : HealthRecordCapture(variant) {
             assertEquals(listOf("profile", "injectionSites"), world.opened)
             tap("aboutMe.row.lifeCircumstances")
             waitForTag("life.screen")
+            // The page stands before its answers have come.
+            waitForTag("life.section.tobacco.header")
         }
     }
 }

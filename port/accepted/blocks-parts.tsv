@@ -1,0 +1,212 @@
+# englishDark
+0 0 402 874	id=blocks.ready role=other
+16 136 370 15	role=staticText label=Feld auf Platte, Fläche in der Karte heading=True
+44 187 314 20	role=textField label=myserver.example.com actionable=True
+44 244 314 20	role=textField label=Notiz value=Kontrolle beim Hausarzt actionable=True
+44 300 314 18	role=staticText label=Punkte, 120
+16 370 370 15	role=staticText label=Kennzahlen mit Wort und Dauer heading=True
+16 401 181 37	role=other label=Zeit im Bett 7 Std. 48 Min.
+205 401 181 37	role=other label=Schlafenszeit 23:12
+16 462 181 69	role=other label=Wach 24 Min.
+205 462 181 69	role=other label=Üblich 4.200 Schritte 3.100 bis 5.200
+16 563 370 15	role=staticText label=Beschriftung eines Menüs heading=True
+32 603 110 18	role=button label=Weihnachten actionable=True
+32 633 224 18	role=button label=Wirkung: noch nicht beurteilt actionable=True
+16 691 370 15	role=staticText label=Lädt, kam nicht an heading=True
+32 730 338 18	role=staticText label=Überblick heading=True
+32 772 338 92	role=other label=Loading
+32 912 338 18	role=staticText label=Verlauf heading=True
+32 955 338 120	role=other label=Loading
+32 1123 338 18	role=staticText label=Verlauf heading=True
+32 1165 338 18	role=staticText label=Couldn’t load
+32 1191 338 44	id=hl.block.retry role=button label=Try again actionable=True
+16 1267 129 14	id=blocks.end role=staticText label=Ende der Bausteinseite
+164 74 74 20	role=staticText label=Kleinteile heading=True
+16 62 44 44	id=BackButton role=button label=Back actionable=True
+16 136 370 15	text=Feld auf Platte, Fläche in der Karte lines=1
+44 187 314 20	lines=1
+44 187 314 20	text=myserver.example.com lines=1
+44 244 314 20	text=Kontrolle beim Hausarzt lines=1
+44 300 49 18	text=Punkte lines=1
+329 300 29 18	text=120 lines=1
+16 370 370 15	text=Kennzahlen mit Wort und Dauer lines=1
+74 401 66 14	text=Zeit im Bett lines=1
+50 418 114 20	text=7 Std. 48 Min. lines=1
+257 401 78 14	text=Schlafenszeit lines=1
+270 418 51 20	text=23:12 lines=1
+90 462 32 14	text=Wach lines=1
+75 478 63 20	text=24 Min. lines=1
+277 462 37 14	text=Üblich lines=1
+270 478 51 20	text=4.200 lines=1
+274 500 43 14	text=Schritte lines=1
+254 517 83 14	text=3.100 bis 5.200 lines=1
+16 563 370 15	text=Beschriftung eines Menüs lines=1
+32 603 94 18	text=Weihnachten lines=1
+32 633 208 18	text=Wirkung: noch nicht beurteilt lines=1
+16 691 370 15	text=Lädt, kam nicht an lines=1
+32 730 338 18	text=Überblick lines=1
+32 912 338 18	text=Verlauf lines=1
+32 1123 338 18	text=Verlauf lines=1
+32 1165 338 18	text=Couldn’t load lines=1
+50 1204 67 18	text=Try again lines=1
+16 1267 129 14	text=Ende der Bausteinseite lines=1
+164 74 74 20	text=Kleinteile lines=1
+# germanLargestFont
+0 0 402 874	id=blocks.ready role=other
+16 136 370 64	role=staticText label=Feld auf Platte, Fläche in der Karte heading=True
+44 236 314 35	role=textField label=myserver.example.com actionable=True
+44 307 314 35	role=textField label=Notiz value=Kontrolle beim Hausarzt actionable=True
+44 378 314 67	role=staticText label=Punkte, 120
+16 496 370 30	role=staticText label=Kennzahlen mit Wort und Dauer heading=True
+16 542 181 103	role=other label=Zeit im Bett 7 Std. 48 Min.
+205 542 181 103	role=other label=Schlafenszeit 23:12
+16 669 181 127	role=other label=Wach 24 Min.
+205 669 181 127	role=other label=Üblich 4.200 Schritte 3.100 bis 5.200
+16 828 370 30	role=staticText label=Beschriftung eines Menüs heading=True
+32 881 187 32	role=button label=Weihnachten actionable=True
+32 925 273 68	role=button label=Wirkung: noch nicht beurteilt actionable=True
+16 1034 370 30	role=staticText label=Lädt, kam nicht an heading=True
+32 1087 118 32	role=staticText label=Überblick heading=True
+32 1144 338 92	role=other label=Wird geladen
+32 1284 88 32	role=staticText label=Verlauf heading=True
+32 1341 338 120	role=other label=Wird geladen
+32 1509 88 32	role=staticText label=Verlauf heading=True
+32 1565 338 32	role=staticText label=Konnte nicht laden
+32 1606 338 44	id=hl.block.retry role=button label=Erneut versuchen actionable=True
+16 1682 238 29	id=blocks.end role=staticText label=Ende der Bausteinseite
+164 74 74 20	role=staticText label=Kleinteile heading=True
+16 62 44 44	id=BackButton role=button label=Zurück actionable=True
+16 136 370 64	text=Feld auf Platte, Fläche in der Karte lines=2
+44 236 314 35	lines=1
+44 236 314 35	text=myserver.example.com lines=1
+44 307 314 35	text=Kontrolle beim Hausarzt lines=1
+44 378 84 32	text=Punkte lines=1
+44 412 52 32	text=120 lines=1
+16 496 370 30	text=Kennzahlen mit Wort und Dauer lines=1
+45 542 123 28	text=Zeit im Bett lines=1
+16 572 181 72	text=7 Std. 48 Min. lines=2
+223 542 145 28	text=Schlafenszeit lines=1
+253 572 85 35	text=23:12 lines=1
+76 669 61 28	text=Wach lines=1
+53 699 106 35	text=24 Min. lines=1
+262 669 68 28	text=Üblich lines=1
+253 699 85 35	text=4.200 lines=1
+256 736 80 29	text=Schritte lines=1
+217 767 157 29	text=3.100 bis 5.200 lines=1
+16 828 370 30	text=Beschriftung eines Menüs lines=1
+32 881 159 32	text=Weihnachten lines=1
+32 925 310 68	text=Wirkung: noch nicht beurteilt lines=2
+16 1034 370 30	text=Lädt, kam nicht an lines=1
+32 1087 118 32	text=Überblick lines=1
+32 1284 88 32	text=Verlauf lines=1
+32 1509 88 32	text=Verlauf lines=1
+32 1565 338 32	text=Konnte nicht laden lines=1
+62 1612 216 32	text=Erneut versuchen lines=1
+16 1682 238 29	text=Ende der Bausteinseite lines=1
+164 74 74 20	text=Kleinteile lines=1
+# germanLight
+0 0 402 874	id=blocks.ready role=other
+16 136 370 15	role=staticText label=Feld auf Platte, Fläche in der Karte heading=True
+44 187 314 20	role=textField label=myserver.example.com actionable=True
+44 244 314 20	role=textField label=Notiz value=Kontrolle beim Hausarzt actionable=True
+44 300 314 18	role=staticText label=Punkte, 120
+16 370 370 15	role=staticText label=Kennzahlen mit Wort und Dauer heading=True
+16 401 181 37	role=other label=Zeit im Bett 7 Std. 48 Min.
+205 401 181 37	role=other label=Schlafenszeit 23:12
+16 462 181 69	role=other label=Wach 24 Min.
+205 462 181 69	role=other label=Üblich 4.200 Schritte 3.100 bis 5.200
+16 563 370 15	role=staticText label=Beschriftung eines Menüs heading=True
+32 603 110 18	role=button label=Weihnachten actionable=True
+32 633 224 18	role=button label=Wirkung: noch nicht beurteilt actionable=True
+16 691 370 15	role=staticText label=Lädt, kam nicht an heading=True
+32 730 338 18	role=staticText label=Überblick heading=True
+32 772 338 92	role=other label=Wird geladen
+32 912 338 18	role=staticText label=Verlauf heading=True
+32 955 338 120	role=other label=Wird geladen
+32 1123 338 18	role=staticText label=Verlauf heading=True
+32 1165 338 18	role=staticText label=Konnte nicht laden
+32 1191 338 44	id=hl.block.retry role=button label=Erneut versuchen actionable=True
+16 1267 129 14	id=blocks.end role=staticText label=Ende der Bausteinseite
+164 74 74 20	role=staticText label=Kleinteile heading=True
+16 62 44 44	id=BackButton role=button label=Zurück actionable=True
+16 136 370 15	text=Feld auf Platte, Fläche in der Karte lines=1
+44 187 314 20	lines=1
+44 187 314 20	text=myserver.example.com lines=1
+44 244 314 20	text=Kontrolle beim Hausarzt lines=1
+44 300 49 18	text=Punkte lines=1
+329 300 29 18	text=120 lines=1
+16 370 370 15	text=Kennzahlen mit Wort und Dauer lines=1
+74 401 66 14	text=Zeit im Bett lines=1
+50 418 114 20	text=7 Std. 48 Min. lines=1
+257 401 78 14	text=Schlafenszeit lines=1
+270 418 51 20	text=23:12 lines=1
+90 462 32 14	text=Wach lines=1
+75 478 63 20	text=24 Min. lines=1
+277 462 37 14	text=Üblich lines=1
+270 478 51 20	text=4.200 lines=1
+274 500 43 14	text=Schritte lines=1
+254 517 83 14	text=3.100 bis 5.200 lines=1
+16 563 370 15	text=Beschriftung eines Menüs lines=1
+32 603 94 18	text=Weihnachten lines=1
+32 633 208 18	text=Wirkung: noch nicht beurteilt lines=1
+16 691 370 15	text=Lädt, kam nicht an lines=1
+32 730 338 18	text=Überblick lines=1
+32 912 338 18	text=Verlauf lines=1
+32 1123 338 18	text=Verlauf lines=1
+32 1165 338 18	text=Konnte nicht laden lines=1
+50 1204 127 18	text=Erneut versuchen lines=1
+16 1267 129 14	text=Ende der Bausteinseite lines=1
+164 74 74 20	text=Kleinteile lines=1
+# koreanLight
+0 0 402 874	id=blocks.ready role=other
+16 136 370 15	role=staticText label=Feld auf Platte, Fläche in der Karte heading=True
+44 187 314 20	role=textField label=myserver.example.com actionable=True
+44 244 314 20	role=textField label=Notiz value=Kontrolle beim Hausarzt actionable=True
+44 300 314 18	role=staticText label=Punkte, 120
+16 370 370 15	role=staticText label=Kennzahlen mit Wort und Dauer heading=True
+16 401 181 37	role=other label=Zeit im Bett 7 Std. 48 Min.
+205 401 181 37	role=other label=Schlafenszeit 23:12
+16 462 181 69	role=other label=Wach 24 Min.
+205 462 181 69	role=other label=Üblich 4.200 Schritte 3.100 bis 5.200
+16 563 370 15	role=staticText label=Beschriftung eines Menüs heading=True
+32 603 110 18	role=button label=Weihnachten actionable=True
+32 633 224 18	role=button label=Wirkung: noch nicht beurteilt actionable=True
+16 691 370 15	role=staticText label=Lädt, kam nicht an heading=True
+32 730 338 18	role=staticText label=Überblick heading=True
+32 772 338 92	role=other label=불러오는 중
+32 912 338 18	role=staticText label=Verlauf heading=True
+32 955 338 120	role=other label=불러오는 중
+32 1123 338 18	role=staticText label=Verlauf heading=True
+32 1165 338 22	role=staticText label=불러오지 못함
+32 1195 338 44	id=hl.block.retry role=button label=다시 시도 actionable=True
+16 1271 129 14	id=blocks.end role=staticText label=Ende der Bausteinseite
+164 74 74 20	role=staticText label=Kleinteile heading=True
+16 62 44 44	id=BackButton role=button label=뒤로 actionable=True
+16 136 370 15	text=Feld auf Platte, Fläche in der Karte lines=1
+44 187 314 20	lines=1
+44 187 314 20	text=myserver.example.com lines=1
+44 244 314 20	text=Kontrolle beim Hausarzt lines=1
+44 300 49 18	text=Punkte lines=1
+329 300 29 18	text=120 lines=1
+16 370 370 15	text=Kennzahlen mit Wort und Dauer lines=1
+74 401 66 14	text=Zeit im Bett lines=1
+50 418 114 20	text=7 Std. 48 Min. lines=1
+257 401 78 14	text=Schlafenszeit lines=1
+270 418 51 20	text=23:12 lines=1
+90 462 32 14	text=Wach lines=1
+75 478 63 20	text=24 Min. lines=1
+277 462 37 14	text=Üblich lines=1
+270 478 51 20	text=4.200 lines=1
+274 500 43 14	text=Schritte lines=1
+254 517 83 14	text=3.100 bis 5.200 lines=1
+16 563 370 15	text=Beschriftung eines Menüs lines=1
+32 603 94 18	text=Weihnachten lines=1
+32 633 208 18	text=Wirkung: noch nicht beurteilt lines=1
+16 691 370 15	text=Lädt, kam nicht an lines=1
+32 730 338 18	text=Überblick lines=1
+32 912 338 18	text=Verlauf lines=1
+32 1123 338 18	text=Verlauf lines=1
+32 1165 338 22	text=불러오지 못함 lines=1
+50 1206 59 22	text=다시 시도 lines=1
+16 1271 129 14	text=Ende der Bausteinseite lines=1
+164 74 74 20	text=Kleinteile lines=1

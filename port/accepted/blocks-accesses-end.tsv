@@ -1,0 +1,136 @@
+# englishDark
+0 0 402 874	id=blocks.ready role=other
+16 136 370 15	role=staticText label=Zugriffe: laufend, wird beendet, beendet, geladen, leer heading=True
+32 167 302 69	role=staticText label=Darf auch schreiben actions=['Delete', 'Umbenennen']
+338 180 44 44	id=blocks.access.revoke role=button label=Delete value=Kalender actionable=True
+32 252 302 44	role=staticText label=Safari auf dem Mac, Berlin, vor 2 Stunden
+353 267 14 14	role=other label=Loading
+32 312 338 53	role=staticText label=Widerrufen
+32 397 338 92	role=other label=Loading
+32 521 338 44	id=blocks.access.empty role=other
+32 534 338 18	role=staticText label=No active API tokens.
+16 597 370 15	role=staticText label=Zeile mit Wischen und Menü heading=True
+32 628 338 44	role=staticText label=Tetanus, 12.11.2026 actions=['Delete', 'Edit', 'Share']
+32 688 338 44	role=staticText label=Ramipril 5 mg, Fällig um 08:00 actions=['Später', 'Genommen']
+16 756 129 14	id=blocks.end role=staticText label=Ende der Bausteinseite
+169 74 64 20	role=staticText label=Zugriffe heading=True
+16 62 44 44	id=BackButton role=button label=Back actionable=True
+16 136 370 15	text=Zugriffe: laufend, wird beendet, beendet, geladen, leer lines=1
+32 167 64 18	text=Kalender lines=1
+32 187 302 30	text=health:read, erstellt 12.11.2026, zuletzt benutzt 20.12.2026 lines=2
+50 222 117 14	text=Darf auch schreiben lines=1
+32 257 138 18	text=Safari auf dem Mac lines=1
+32 277 119 14	text=Berlin, vor 2 Stunden lines=1
+32 312 105 18	text=Alter Schlüssel lines=1
+32 332 107 14	text=erstellt 03.02.2026 lines=1
+32 351 65 14	text=Widerrufen lines=1
+32 534 338 18	text=No active API tokens. lines=1
+16 597 370 15	text=Zeile mit Wischen und Menü lines=1
+32 633 56 18	text=Tetanus lines=1
+32 653 57 14	text=12.11.2026 lines=1
+32 693 96 18	text=Ramipril 5 mg lines=1
+32 713 88 14	text=Fällig um 08:00 lines=1
+16 756 129 14	text=Ende der Bausteinseite lines=1
+169 74 64 20	text=Zugriffe lines=1
+# germanLargestFont
+0 0 402 874	id=blocks.ready role=other
+16 -29 370 64	role=staticText label=Zugriffe: laufend, wird beendet, beendet, geladen, leer heading=True
+32 51 302 160	role=staticText label=Darf auch schreiben actions=['Löschen', 'Umbenennen']
+338 109 44 44	id=blocks.access.revoke role=button label=Löschen value=Kalender actionable=True
+32 227 302 63	role=staticText label=Safari auf dem Mac, Berlin, vor 2 Stunden
+353 252 14 14	role=other label=Wird geladen
+32 306 338 96	role=staticText label=Widerrufen
+32 434 338 92	role=other label=Wird geladen
+32 558 338 44	id=blocks.access.empty role=other
+32 564 338 32	role=staticText label=Keine aktiven API-Tokens.
+16 634 370 30	role=staticText label=Zeile mit Wischen und Menü heading=True
+32 679 338 63	role=staticText label=Tetanus, 12.11.2026 actions=['Löschen', 'Bearbeiten', 'Teilen']
+32 758 338 63	role=staticText label=Ramipril 5 mg, Fällig um 08:00 actions=['Später', 'Genommen']
+16 845 238 29	id=blocks.end role=staticText label=Ende der Bausteinseite
+169 74 64 20	role=staticText label=Zugriffe heading=True
+16 62 44 44	id=BackButton role=button label=Zurück actionable=True
+16 -29 370 64	text=Zugriffe: laufend, wird beendet, beendet, geladen, leer lines=2
+32 51 107 32	text=Kalender lines=1
+32 86 302 93	text=health:read, erstellt 12.11.2026, zuletzt benutzt 20.12.2026 lines=3
+63 182 216 29	text=Darf auch schreiben lines=1
+32 227 232 32	text=Safari auf dem Mac lines=1
+32 261 215 29	text=Berlin, vor 2 Stunden lines=1
+32 306 178 32	text=Alter Schlüssel lines=1
+32 340 196 29	text=erstellt 03.02.2026 lines=1
+32 373 120 29	text=Widerrufen lines=1
+32 564 338 32	text=Keine aktiven API-Tokens. lines=1
+16 634 370 30	text=Zeile mit Wischen und Menü lines=1
+32 679 95 32	text=Tetanus lines=1
+32 714 103 29	text=12.11.2026 lines=1
+32 758 164 32	text=Ramipril 5 mg lines=1
+32 793 161 29	text=Fällig um 08:00 lines=1
+16 845 238 29	text=Ende der Bausteinseite lines=1
+169 74 64 20	text=Zugriffe lines=1
+# germanLight
+0 0 402 874	id=blocks.ready role=other
+16 136 370 15	role=staticText label=Zugriffe: laufend, wird beendet, beendet, geladen, leer heading=True
+32 167 302 69	role=staticText label=Darf auch schreiben actions=['Löschen', 'Umbenennen']
+338 180 44 44	id=blocks.access.revoke role=button label=Löschen value=Kalender actionable=True
+32 252 302 44	role=staticText label=Safari auf dem Mac, Berlin, vor 2 Stunden
+353 267 14 14	role=other label=Wird geladen
+32 312 338 53	role=staticText label=Widerrufen
+32 397 338 92	role=other label=Wird geladen
+32 521 338 44	id=blocks.access.empty role=other
+32 534 338 18	role=staticText label=Keine aktiven API-Tokens.
+16 597 370 15	role=staticText label=Zeile mit Wischen und Menü heading=True
+32 628 338 44	role=staticText label=Tetanus, 12.11.2026 actions=['Löschen', 'Bearbeiten', 'Teilen']
+32 688 338 44	role=staticText label=Ramipril 5 mg, Fällig um 08:00 actions=['Später', 'Genommen']
+16 756 129 14	id=blocks.end role=staticText label=Ende der Bausteinseite
+169 74 64 20	role=staticText label=Zugriffe heading=True
+16 62 44 44	id=BackButton role=button label=Zurück actionable=True
+16 136 370 15	text=Zugriffe: laufend, wird beendet, beendet, geladen, leer lines=1
+32 167 64 18	text=Kalender lines=1
+32 187 302 30	text=health:read, erstellt 12.11.2026, zuletzt benutzt 20.12.2026 lines=2
+50 222 117 14	text=Darf auch schreiben lines=1
+32 257 138 18	text=Safari auf dem Mac lines=1
+32 277 119 14	text=Berlin, vor 2 Stunden lines=1
+32 312 105 18	text=Alter Schlüssel lines=1
+32 332 107 14	text=erstellt 03.02.2026 lines=1
+32 351 65 14	text=Widerrufen lines=1
+32 534 338 18	text=Keine aktiven API-Tokens. lines=1
+16 597 370 15	text=Zeile mit Wischen und Menü lines=1
+32 633 56 18	text=Tetanus lines=1
+32 653 57 14	text=12.11.2026 lines=1
+32 693 96 18	text=Ramipril 5 mg lines=1
+32 713 88 14	text=Fällig um 08:00 lines=1
+16 756 129 14	text=Ende der Bausteinseite lines=1
+169 74 64 20	text=Zugriffe lines=1
+# koreanLight
+0 0 402 874	id=blocks.ready role=other
+16 136 370 15	role=staticText label=Zugriffe: laufend, wird beendet, beendet, geladen, leer heading=True
+32 167 302 69	role=staticText label=Darf auch schreiben actions=['삭제', 'Umbenennen']
+338 180 44 44	id=blocks.access.revoke role=button label=삭제 value=Kalender actionable=True
+32 252 302 44	role=staticText label=Safari auf dem Mac, Berlin, vor 2 Stunden
+353 267 14 14	role=other label=불러오는 중
+32 312 338 53	role=staticText label=Widerrufen
+32 397 338 92	role=other label=불러오는 중
+32 521 338 44	id=blocks.access.empty role=other
+32 532 338 22	role=staticText label=활성 API 토큰이 없어요.
+16 597 370 15	role=staticText label=Zeile mit Wischen und Menü heading=True
+32 628 338 44	role=staticText label=Tetanus, 12.11.2026 actions=['삭제', '편집', '공유']
+32 688 338 44	role=staticText label=Ramipril 5 mg, Fällig um 08:00 actions=['Später', 'Genommen']
+16 756 129 14	id=blocks.end role=staticText label=Ende der Bausteinseite
+169 74 64 20	role=staticText label=Zugriffe heading=True
+16 62 44 44	id=BackButton role=button label=뒤로 actionable=True
+16 136 370 15	text=Zugriffe: laufend, wird beendet, beendet, geladen, leer lines=1
+32 167 64 18	text=Kalender lines=1
+32 187 302 30	text=health:read, erstellt 12.11.2026, zuletzt benutzt 20.12.2026 lines=2
+50 222 117 14	text=Darf auch schreiben lines=1
+32 257 138 18	text=Safari auf dem Mac lines=1
+32 277 119 14	text=Berlin, vor 2 Stunden lines=1
+32 312 105 18	text=Alter Schlüssel lines=1
+32 332 107 14	text=erstellt 03.02.2026 lines=1
+32 351 65 14	text=Widerrufen lines=1
+32 532 338 22	text=활성 API 토큰이 없어요. lines=1
+16 597 370 15	text=Zeile mit Wischen und Menü lines=1
+32 633 56 18	text=Tetanus lines=1
+32 653 57 14	text=12.11.2026 lines=1
+32 693 96 18	text=Ramipril 5 mg lines=1
+32 713 88 14	text=Fällig um 08:00 lines=1
+16 756 129 14	text=Ende der Bausteinseite lines=1
+169 74 64 20	text=Zugriffe lines=1

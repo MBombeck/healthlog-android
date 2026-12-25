@@ -20,8 +20,11 @@
 252 401 118 20	role=button label=Dose no. value=Not specified actionable=True
 32 469 338 20	id=vaccinations.field.lot role=textField actionable=True
 32 509 338 44	id=vaccinations.field.hasLotExpiry role=switch label=Lot expiry date value=0 actionable=True
-32 602 338 64	id=vaccinations.field.note role=textField actionable=True
-16 690 370 44	id=vaccinations.advanced role=button label=Advanced value=Collapsed actionable=True
+32 569 338 44	id=vaccinations.field.practitioner role=other
+32 582 126 18	role=staticText label=Practice or doctor
+252 581 118 20	role=button label=Practice or doctor value=Not specified actionable=True
+32 662 338 64	id=vaccinations.field.note role=textField actionable=True
+16 750 370 44	id=vaccinations.advanced role=button label=Advanced value=Collapsed actionable=True
 132 90 139 20	role=staticText label=Log a vaccination heading=True
 16 78 44 44	id=hl.sheet.close role=button label=Cancel actionable=True
 342 78 44 44	id=hl.sheet.confirm role=button label=Add actionable=True
@@ -45,8 +48,10 @@
 252 401 102 20	text=Not specified lines=1
 32 469 338 20	lines=1
 32 522 105 18	text=Lot expiry date lines=1
-32 602 338 64	lines=1
-155 703 73 18	text=Advanced lines=1
+32 582 126 18	text=Practice or doctor lines=1
+252 581 102 20	text=Not specified lines=1
+32 662 338 64	lines=1
+155 763 73 18	text=Advanced lines=1
 132 90 139 20	text=Log a vaccination lines=1
 # germanLargestFont
 0 0 402 874	id=vaccinations.screen role=other
@@ -70,8 +75,11 @@
 32 572 198 32	role=button label=Dosis-Nr. value=Keine Angabe actionable=True
 32 651 338 35	id=vaccinations.field.lot role=textField actionable=True
 32 702 338 68	id=vaccinations.field.hasLotExpiry role=switch label=Ablaufdatum der Charge value=0 actionable=True
-32 833 338 110	id=vaccinations.field.note role=textField actionable=True
-16 967 370 44	id=vaccinations.advanced role=button label=Erweitert value=Eingeklappt actionable=True
+32 786 338 69	id=vaccinations.field.practitioner role=other
+32 786 189 32	role=staticText label=Praxis oder Arzt
+32 823 198 32	role=button label=Praxis oder Arzt value=Keine Angabe actionable=True
+32 918 338 110	id=vaccinations.field.note role=textField actionable=True
+16 1052 370 44	id=vaccinations.advanced role=button label=Erweitert value=Eingeklappt actionable=True
 131 90 140 20	role=staticText label=Impfung erfassen heading=True
 16 78 44 44	id=hl.sheet.close role=button label=Abbrechen actionable=True
 342 78 44 44	id=hl.sheet.confirm role=button label=Hinzufügen actionable=True
@@ -95,8 +103,10 @@
 32 572 170 32	text=Keine Angabe lines=1
 32 651 338 35	lines=1
 32 702 265 68	text=Ablaufdatum der Charge lines=2
-32 833 338 110	lines=1
-129 973 112 32	text=Erweitert lines=1
+32 786 189 32	text=Praxis oder Arzt lines=1
+32 823 170 32	text=Keine Angabe lines=1
+32 918 338 110	lines=1
+129 1058 112 32	text=Erweitert lines=1
 131 90 140 20	text=Impfung erfassen lines=1
 # germanLight
 0 0 402 874	id=vaccinations.screen role=other
@@ -120,8 +130,11 @@
 247 401 123 20	role=button label=Dosis-Nr. value=Keine Angabe actionable=True
 32 469 338 20	id=vaccinations.field.lot role=textField actionable=True
 32 509 338 44	id=vaccinations.field.hasLotExpiry role=switch label=Ablaufdatum der Charge value=0 actionable=True
-32 602 338 64	id=vaccinations.field.note role=textField actionable=True
-16 690 370 44	id=vaccinations.advanced role=button label=Erweitert value=Eingeklappt actionable=True
+32 569 338 44	id=vaccinations.field.practitioner role=other
+32 582 113 18	role=staticText label=Praxis oder Arzt
+247 581 123 20	role=button label=Praxis oder Arzt value=Keine Angabe actionable=True
+32 662 338 64	id=vaccinations.field.note role=textField actionable=True
+16 750 370 44	id=vaccinations.advanced role=button label=Erweitert value=Eingeklappt actionable=True
 131 90 140 20	role=staticText label=Impfung erfassen heading=True
 16 78 44 44	id=hl.sheet.close role=button label=Abbrechen actionable=True
 342 78 44 44	id=hl.sheet.confirm role=button label=Hinzufügen actionable=True
@@ -145,8 +158,10 @@
 247 401 106 20	text=Keine Angabe lines=1
 32 469 338 20	lines=1
 32 522 173 18	text=Ablaufdatum der Charge lines=1
-32 602 338 64	lines=1
-159 703 65 18	text=Erweitert lines=1
+32 582 113 18	text=Praxis oder Arzt lines=1
+247 581 106 20	text=Keine Angabe lines=1
+32 662 338 64	lines=1
+159 763 65 18	text=Erweitert lines=1
 131 90 140 20	text=Impfung erfassen lines=1
 # koreanLight
 0 0 402 874	id=vaccinations.screen role=other
@@ -170,8 +185,11 @@
 282 404 88 25	role=button label=접종 차수 value=지정 안 함 actionable=True
 32 476 338 20	id=vaccinations.field.lot role=textField actionable=True
 32 514 338 44	id=vaccinations.field.hasLotExpiry role=switch label=로트 유효기간 value=0 actionable=True
-32 610 338 64	id=vaccinations.field.note role=textField actionable=True
-16 698 370 44	id=vaccinations.advanced role=button label=고급 value=접힘 actionable=True
+32 574 338 44	id=vaccinations.field.practitioner role=other
+32 585 118 22	role=staticText label=의료기관 또는 의사
+282 584 88 25	role=button label=의료기관 또는 의사 value=지정 안 함 actionable=True
+32 670 338 64	id=vaccinations.field.note role=textField actionable=True
+16 758 370 44	id=vaccinations.advanced role=button label=고급 value=접힘 actionable=True
 134 87 134 25	role=staticText label=예방접종 기록 추가 heading=True
 16 78 44 44	id=hl.sheet.close role=button label=취소 actionable=True
 342 78 44 44	id=hl.sheet.confirm role=button label=추가 actionable=True
@@ -195,6 +213,8 @@
 282 404 71 25	text=지정 안 함 lines=1
 32 476 338 20	lines=1
 32 525 87 22	text=로트 유효기간 lines=1
-32 610 338 64	lines=1
-178 709 28 22	text=고급 lines=1
+32 585 118 22	text=의료기관 또는 의사 lines=1
+282 584 71 25	text=지정 안 함 lines=1
+32 670 338 64	lines=1
+178 769 28 22	text=고급 lines=1
 134 87 134 25	text=예방접종 기록 추가 lines=1

@@ -1,0 +1,100 @@
+# englishDark
+0 0 402 874	id=blocks.ready role=other
+16 85 370 15	role=staticText label=Kalender in Punkten: 5, 12, 26, 53 Wochen heading=True
+16 596 370 15	role=staticText label=Legenden heading=True
+32 636 266 36	role=staticText label=Verlauf, Dosis geändert, Tiefschlaf, Neuester Wert
+32 720 161 16	role=staticText label=Schlecht, Sehr gut
+32 784 338 18	role=staticText label=Tief, 1 Std. 12 Min.
+32 810 338 18	role=staticText label=Kern, 4 Std. 3 Min.
+16 860 129 14	id=blocks.end role=staticText label=Ende der Bausteinseite
+107 74 189 20	role=staticText label=Kalender und Legenden heading=True
+16 62 44 44	id=BackButton role=button label=Back actionable=True
+16 85 370 15	text=Kalender in Punkten: 5, 12, 26, 53 Wochen lines=1
+16 596 370 15	text=Legenden lines=1
+52 637 41 14	text=Verlauf lines=1
+125 637 85 14	text=Dosis geändert lines=1
+242 637 56 14	text=Tiefschlaf lines=1
+52 657 81 14	text=Neuester Wert lines=1
+32 721 49 14	text=Schlecht lines=1
+145 721 48 14	text=Sehr gut lines=1
+56 784 206 18	text=Tief lines=1
+270 784 100 18	text=1 Std. 12 Min. lines=1
+56 810 215 18	text=Kern lines=1
+279 810 91 18	text=4 Std. 3 Min. lines=1
+16 860 129 14	text=Ende der Bausteinseite lines=1
+107 74 189 20	text=Kalender und Legenden lines=1
+# germanLargestFont
+0 0 402 874	id=blocks.ready role=other
+16 -71 370 64	role=staticText label=Kalender in Punkten: 5, 12, 26, 53 Wochen heading=True
+16 491 370 30	role=staticText label=Legenden heading=True
+32 545 335 68	role=staticText label=Verlauf, Dosis geändert, Tiefschlaf, Neuester Wert
+32 661 291 32	role=staticText label=Schlecht, Sehr gut
+32 741 338 32	role=staticText label=Tief, 1 Std. 12 Min.
+32 781 338 32	role=staticText label=Kern, 4 Std. 3 Min.
+16 845 238 29	id=blocks.end role=staticText label=Ende der Bausteinseite
+107 74 189 20	role=staticText label=Kalender und Legenden heading=True
+16 62 44 44	id=BackButton role=button label=Zurück actionable=True
+16 -71 370 64	text=Kalender in Punkten: 5, 12, 26, 53 Wochen lines=2
+16 491 370 30	text=Legenden lines=1
+68 546 72 29	text=Verlauf lines=1
+188 546 157 29	text=Dosis geändert lines=1
+68 582 101 29	text=Tiefschlaf lines=1
+217 582 150 29	text=Neuester Wert lines=1
+32 662 91 29	text=Schlecht lines=1
+235 662 88 29	text=Sehr gut lines=1
+72 741 119 32	text=Tief lines=1
+199 741 171 32	text=1 Std. 12 Min. lines=1
+72 781 136 32	text=Kern lines=1
+216 781 154 32	text=4 Std. 3 Min. lines=1
+16 845 238 29	text=Ende der Bausteinseite lines=1
+107 74 189 20	text=Kalender und Legenden lines=1
+# germanLight
+0 0 402 874	id=blocks.ready role=other
+16 85 370 15	role=staticText label=Kalender in Punkten: 5, 12, 26, 53 Wochen heading=True
+16 596 370 15	role=staticText label=Legenden heading=True
+32 636 266 36	role=staticText label=Verlauf, Dosis geändert, Tiefschlaf, Neuester Wert
+32 720 161 16	role=staticText label=Schlecht, Sehr gut
+32 784 338 18	role=staticText label=Tief, 1 Std. 12 Min.
+32 810 338 18	role=staticText label=Kern, 4 Std. 3 Min.
+16 860 129 14	id=blocks.end role=staticText label=Ende der Bausteinseite
+107 74 189 20	role=staticText label=Kalender und Legenden heading=True
+16 62 44 44	id=BackButton role=button label=Zurück actionable=True
+16 85 370 15	text=Kalender in Punkten: 5, 12, 26, 53 Wochen lines=1
+16 596 370 15	text=Legenden lines=1
+52 637 41 14	text=Verlauf lines=1
+125 637 85 14	text=Dosis geändert lines=1
+242 637 56 14	text=Tiefschlaf lines=1
+52 657 81 14	text=Neuester Wert lines=1
+32 721 49 14	text=Schlecht lines=1
+145 721 48 14	text=Sehr gut lines=1
+56 784 206 18	text=Tief lines=1
+270 784 100 18	text=1 Std. 12 Min. lines=1
+56 810 215 18	text=Kern lines=1
+279 810 91 18	text=4 Std. 3 Min. lines=1
+16 860 129 14	text=Ende der Bausteinseite lines=1
+107 74 189 20	text=Kalender und Legenden lines=1
+# koreanLight
+0 0 402 874	id=blocks.ready role=other
+16 85 370 15	role=staticText label=Kalender in Punkten: 5, 12, 26, 53 Wochen heading=True
+16 596 370 15	role=staticText label=Legenden heading=True
+32 636 266 36	role=staticText label=Verlauf, Dosis geändert, Tiefschlaf, Neuester Wert
+32 720 161 16	role=staticText label=Schlecht, Sehr gut
+32 784 338 18	role=staticText label=Tief, 1 Std. 12 Min.
+32 810 338 18	role=staticText label=Kern, 4 Std. 3 Min.
+16 860 129 14	id=blocks.end role=staticText label=Ende der Bausteinseite
+107 74 189 20	role=staticText label=Kalender und Legenden heading=True
+16 62 44 44	id=BackButton role=button label=뒤로 actionable=True
+16 85 370 15	text=Kalender in Punkten: 5, 12, 26, 53 Wochen lines=1
+16 596 370 15	text=Legenden lines=1
+52 637 41 14	text=Verlauf lines=1
+125 637 85 14	text=Dosis geändert lines=1
+242 637 56 14	text=Tiefschlaf lines=1
+52 657 81 14	text=Neuester Wert lines=1
+32 721 49 14	text=Schlecht lines=1
+145 721 48 14	text=Sehr gut lines=1
+56 784 206 18	text=Tief lines=1
+270 784 100 18	text=1 Std. 12 Min. lines=1
+56 810 215 18	text=Kern lines=1
+279 810 91 18	text=4 Std. 3 Min. lines=1
+16 860 129 14	text=Ende der Bausteinseite lines=1
+107 74 189 20	text=Kalender und Legenden lines=1

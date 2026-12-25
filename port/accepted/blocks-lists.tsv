@@ -4,7 +4,7 @@
 32 167 338 50	role=button label=Befund Hausarztpraxis Dr. Mustermann, Blutbild und Urin, 12.11.2026, PDF, 240 KB, Hausarzt, verknüpft mit Besuch actionable=True
 32 234 338 44	role=staticText label=Über Bereich
 32 294 338 44	role=staticText label=Magnesium, Heute, Ziel 350 mg, 212 mg
-32 354 338 44	role=staticText label=iPhone von Alex, Diese Sitzung, Bochum
+32 354 338 44	role=staticText label=iPhone von Alex, Diese Sitzung, Berlin
 32 414 338 44	role=staticText label=Benachrichtigungen, Medikamente, Messungen, Wochenbericht
 32 474 338 44	role=staticText label=Wochenbericht, Montags, 08:00
 309 482 61 28	role=switch label=Wochenbericht value=1 actionable=True
@@ -22,7 +22,7 @@
 32 319 107 14	text=Heute, Ziel 350 mg lines=1
 292 307 55 18	text=212 mg lines=1
 70 359 113 18	text=iPhone von Alex lines=1
-70 379 131 14	text=Diese Sitzung, Bochum lines=1
+70 379 116 14	text=Diese Sitzung, Berlin lines=1
 70 419 142 18	text=Benachrichtigungen lines=1
 70 439 240 14	text=Medikamente, Messungen, Wochenbericht lines=1
 32 479 107 18	text=Wochenbericht lines=1
@@ -35,7 +35,7 @@
 32 216 338 204	role=button label=Befund Hausarztpraxis Dr. Mustermann, Blutbild und Urin, 12.11.2026, PDF, 240 KB, Hausarzt, verknüpft mit Besuch actionable=True
 32 437 338 130	role=staticText label=Über Bereich
 32 583 338 99	role=staticText label=Magnesium, Heute, Ziel 350 mg, 212 mg
-32 698 338 101	role=staticText label=iPhone von Alex, Diese Sitzung, Bochum
+32 698 338 101	role=staticText label=iPhone von Alex, Diese Sitzung, Berlin
 32 815 338 146	role=staticText label=Benachrichtigungen, Medikamente, Messungen, Wochenbericht
 32 977 338 95	role=staticText label=Wochenbericht, Montags, 08:00
 32 1044 61 28	role=switch label=Wochenbericht value=1 actionable=True
@@ -53,7 +53,7 @@
 32 617 198 29	text=Heute, Ziel 350 mg lines=1
 32 650 97 32	text=212 mg lines=1
 32 736 191 32	text=iPhone von Alex lines=1
-32 770 240 29	text=Diese Sitzung, Bochum lines=1
+32 770 212 29	text=Diese Sitzung, Berlin lines=1
 32 866 242 32	text=Benachrichtigungen lines=1
 32 900 307 61	text=Medikamente, Messungen, Wochenbericht lines=2
 32 977 183 32	text=Wochenbericht lines=1
@@ -66,7 +66,7 @@
 32 167 338 50	role=button label=Befund Hausarztpraxis Dr. Mustermann, Blutbild und Urin, 12.11.2026, PDF, 240 KB, Hausarzt, verknüpft mit Besuch actionable=True
 32 234 338 44	role=staticText label=Über Bereich
 32 294 338 44	role=staticText label=Magnesium, Heute, Ziel 350 mg, 212 mg
-32 354 338 44	role=staticText label=iPhone von Alex, Diese Sitzung, Bochum
+32 354 338 44	role=staticText label=iPhone von Alex, Diese Sitzung, Berlin
 32 414 338 44	role=staticText label=Benachrichtigungen, Medikamente, Messungen, Wochenbericht
 32 474 338 44	role=staticText label=Wochenbericht, Montags, 08:00
 309 482 61 28	role=switch label=Wochenbericht value=1 actionable=True
@@ -84,7 +84,7 @@
 32 319 107 14	text=Heute, Ziel 350 mg lines=1
 292 307 55 18	text=212 mg lines=1
 70 359 113 18	text=iPhone von Alex lines=1
-70 379 131 14	text=Diese Sitzung, Bochum lines=1
+70 379 116 14	text=Diese Sitzung, Berlin lines=1
 70 419 142 18	text=Benachrichtigungen lines=1
 70 439 240 14	text=Medikamente, Messungen, Wochenbericht lines=1
 32 479 107 18	text=Wochenbericht lines=1
@@ -97,7 +97,7 @@
 32 167 338 50	role=button label=Befund Hausarztpraxis Dr. Mustermann, Blutbild und Urin, 12.11.2026, PDF, 240 KB, Hausarzt, verknüpft mit Besuch actionable=True
 32 234 338 44	role=staticText label=Über Bereich
 32 294 338 44	role=staticText label=Magnesium, Heute, Ziel 350 mg, 212 mg
-32 354 338 44	role=staticText label=iPhone von Alex, Diese Sitzung, Bochum
+32 354 338 44	role=staticText label=iPhone von Alex, Diese Sitzung, Berlin
 32 414 338 44	role=staticText label=Benachrichtigungen, Medikamente, Messungen, Wochenbericht
 32 474 338 44	role=staticText label=Wochenbericht, Montags, 08:00
 309 482 61 28	role=switch label=Wochenbericht value=1 actionable=True
@@ -115,7 +115,7 @@
 32 319 107 14	text=Heute, Ziel 350 mg lines=1
 292 307 55 18	text=212 mg lines=1
 70 359 113 18	text=iPhone von Alex lines=1
-70 379 131 14	text=Diese Sitzung, Bochum lines=1
+70 379 116 14	text=Diese Sitzung, Berlin lines=1
 70 419 142 18	text=Benachrichtigungen lines=1
 70 439 240 14	text=Medikamente, Messungen, Wochenbericht lines=1
 32 479 107 18	text=Wochenbericht lines=1

@@ -4,6 +4,9 @@ import android.app.Application
 import android.content.ComponentName
 import android.content.pm.ActivityInfo
 import androidx.activity.ComponentActivity
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.semantics.SemanticsActions
 import androidx.compose.ui.semantics.SemanticsProperties
 import androidx.compose.ui.semantics.getOrNull
@@ -33,6 +36,7 @@ import dev.healthlog.android.designsystem.ResourceCatalogue
 import dev.healthlog.android.models.IntakeStatus
 import dev.healthlog.android.models.Medication
 import dev.healthlog.android.models.MedicationSchedule
+import dev.healthlog.android.models.MedicationSettledDose
 import dev.healthlog.android.models.TimeOfDay
 import dev.healthlog.android.stores.MedicationDetailRoute
 import dev.healthlog.android.stores.openMedicationsList
@@ -194,6 +198,31 @@ class MedicationsFlowTest {
             }
         }
         compose.onNode(hasTestTag("medications.card.ram").and(hasContentDescription("As of 18:12", substring = true))).assertExists()
+    }
+
+    /** 11:41 for 12:00, and the server has not heard of it: its next dose is still the one of today. */
+    @Test
+    fun `a dose taken early is not the next one any more`() {
+        val noon = Instant.parse("2026-11-30T11:00:00Z")
+        val medication = Medication(
+            id = "mag", name = "Magnesium", dose = "400 mg", schedule = MedicationSchedule(listOf(TimeOfDay(12, 0))), active = true, nextDueAt = noon,
+        )
+        var isTaken by mutableStateOf(false)
+        compose.setContent {
+            HLEnvironment {
+                MedicationCard(
+                    medication, ActiveMedicationDisplayState.aktiv, scheduleSummary = "Daily", compliance = null, lastTakenAt = null, onOpen = {}, onHistory = {},
+                    onComplianceTap = {}, onMarkTaken = {}, onMarkSkipped = {}, onArchive = {}, takenToday = isTaken,
+                    settledDoses = if (isTaken) listOf(MedicationSettledDose("mag", noon)) else emptyList(),
+                )
+            }
+        }
+        val today = MedicationCard.relativeDateTime(noon, HLClock.now())
+        compose.onNode(hasText(today, substring = true), useUnmergedTree = true).assertExists()
+        compose.runOnIdle { isTaken = true }
+        compose.waitForIdle()
+        compose.onNode(hasText(today, substring = true), useUnmergedTree = true).assertDoesNotExist()
+        compose.onNode(hasText(MedicationCard.relativeDateTime(noon.plusSeconds(86_400), HLClock.now()), substring = true), useUnmergedTree = true).assertExists()
     }
 
     /** Six cards with "Take" on each are six different buttons for somebody who hears them. */

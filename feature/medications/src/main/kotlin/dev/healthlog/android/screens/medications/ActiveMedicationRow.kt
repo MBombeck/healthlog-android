@@ -56,6 +56,8 @@ import dev.healthlog.android.designsystem.hlPressable
 import dev.healthlog.android.designsystem.localizedString
 import dev.healthlog.android.models.ComplianceNotApplicableReason
 import dev.healthlog.android.models.Medication
+import dev.healthlog.android.models.MedicationNextDose
+import dev.healthlog.android.models.MedicationSettledDose
 import dev.healthlog.android.models.MedicationWindowStatus
 import dev.healthlog.android.models.allowsManualDoseLogging
 import dev.healthlog.android.models.countsAsActive
@@ -112,6 +114,8 @@ fun MedicationCard(
     doseStateUnconfirmed: Boolean = false,
     /** "As of 18:12", when no answer came: no pill either, the buttons work. */
     doseStateAsOfLabel: String? = null,
+    /** What is known to be taken or skipped, see [MedicationNextDose]. */
+    settledDoses: List<MedicationSettledDose> = emptyList(),
     profileTimeZone: ZoneId = HLClock.zone(),
     now: Instant = HLClock.now(),
 ) {
@@ -122,7 +126,7 @@ fun MedicationCard(
         serverWindowStatus != null -> serverWindowStatus.status
         else -> MedicationCard.resolveWindowStatus(medication, profileTimeZone, now)
     }
-    val nextDose = MedicationCard.computeNextDose(medication, profileTimeZone, now)
+    val nextDose = MedicationNextDose.next(medication, compliance?.currentDose, settledDoses, profileTimeZone, now)
     val cardActions = MedicationCardActions.resolve(medication, now)
     val categoryLabel = MedicationCard.categoryPillLabel(medication.category, medication.categoryLabel)
     val isActionable = medication.countsAsActive && medication.allowsManualDoseLogging

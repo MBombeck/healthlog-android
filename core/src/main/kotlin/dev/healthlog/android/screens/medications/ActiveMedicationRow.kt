@@ -1,7 +1,6 @@
 package dev.healthlog.android.screens.medications
 
 import dev.healthlog.android.models.Medication
-import dev.healthlog.android.models.MedicationRecurrenceEngine
 import dev.healthlog.android.models.MedicationWindowStatus
 import dev.healthlog.android.models.allowsManualDoseLogging
 import dev.healthlog.android.models.countsAsActive
@@ -26,22 +25,6 @@ object MedicationCard {
     fun resolveWindowStatus(medication: Medication, timeZone: ZoneId, now: Instant): MedicationWindowStatus? =
         MedicationWindowStatus.reduce(medication, now = now, timeZone = timeZone)
             ?: MedicationWindowStatus.serverOverdueFallback(medication, now)
-
-    /**
-     * The next dose after [now] over every row of the plan. Null as needed and
-     * after the end; the card then shows the times of the plan.
-     */
-    fun computeNextDose(medication: Medication, timeZone: ZoneId, now: Instant): Instant? {
-        // The server calls a dose open past its time: that one, not the next.
-        val due = medication.nextDueAt
-        if (medication.hasOpenOverdueDose && due != null && due <= now) return due
-        val context = MedicationRecurrenceEngine.Context(medication, timeZone, now)
-        val soonest = medication.schedule.entries
-            .mapNotNull { MedicationRecurrenceEngine.nextOccurrence(after = now, entry = it, context = context)?.at }
-            .minOrNull()
-        // Nothing projected: the server's own instant, if it lies ahead.
-        return soonest ?: due?.takeIf { it > now }
-    }
 
     /** Only a dose with a time can be skipped. */
     fun offersSkip(medication: Medication): Boolean = !medication.asNeeded

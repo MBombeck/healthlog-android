@@ -60,6 +60,8 @@ designsystem/src/main/**/Stepper.kt: Stepper
 designsystem/src/main/**/Text.kt: Text
 designsystem/src/main/**/TextField.kt: TextField and SecureField
 designsystem/src/main/**/ViewThatFits.kt: ViewThatFits
+core/src/main/**/models/MedicationNextDose.kt: MedicationNextDose.swift, which iOS has since its commit d727f6da1 and 1.8.0 does not
+data/src/main/**/stores/MedicationsStore+NextDose.kt: the same for MedicationsStore+NextDose.swift
 core/src/main/**/models/DoseAlarmPlan.kt: which alarms have to stand; iOS leaves that to Spezi and AlarmKit
 core/src/main/**/models/ReminderAccess.kt: what the phone allows the reminders, which on Android is more than one switch
 data/src/main/**/cache/DoseReminderStore.kt: what an alarm needs when nothing else runs

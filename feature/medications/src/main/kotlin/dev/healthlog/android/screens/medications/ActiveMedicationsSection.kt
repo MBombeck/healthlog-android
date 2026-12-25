@@ -37,6 +37,8 @@ import dev.healthlog.android.stores.MedicationsStore
 import dev.healthlog.android.stores.cardComplianceSnapshot
 import dev.healthlog.android.stores.doseStateAsOfLabel
 import dev.healthlog.android.stores.isDoseStateUnconfirmed
+import dev.healthlog.android.stores.settledDoses
+import dev.healthlog.android.stores.settlingNextDose
 import dev.healthlog.android.util.HLClock
 
 /** One card per active medication, with what the store knows about each handed to it. */
@@ -76,7 +78,8 @@ fun ActiveMedicationsSection(
             } else {
                 MedicationReminderLanding.markedIDs(landing.medicationId, landing.slot, todayIntakes, medications.map { it.id }, now)
             }
-            CardStack(medications) { medication ->
+            val settled = remember(todayIntakes, store.doseConfirmation) { store.settledDoses() }
+            CardStack(store.settlingNextDose(medications, settled, now)) { medication ->
                 MedicationCard(
                     medication = medication,
                     displayState = ActiveMedicationDisplayState.from(medication),
@@ -99,6 +102,7 @@ fun ActiveMedicationsSection(
                     serverWindowStatus = ActiveMedicationsSection.serverWindowStatus(medication.id, todayIntakes, now),
                     doseStateUnconfirmed = store.isDoseStateUnconfirmed,
                     doseStateAsOfLabel = store.doseStateAsOfLabel,
+                    settledDoses = settled,
                     profileTimeZone = store.profileTimeZone,
                     now = now,
                 )

@@ -6,14 +6,10 @@ import dev.healthlog.android.models.MedicationDoseHistoryRow
 import dev.healthlog.android.models.MedicationDoseHistoryStatus
 import dev.healthlog.android.models.PaginatedIntakeEvent
 import dev.healthlog.android.models.saysNoReminders
-import dev.healthlog.android.util.UserDefaults
 import dev.healthlog.android.util.localized
 import dev.healthlog.android.util.timeIntervalSince
-import dev.healthlog.android.widgetshared.MedicationCapabilities
-import dev.healthlog.android.widgetshared.MedicationCapability
 import dev.healthlog.android.widgetshared.MedicationDosePhase
 import java.time.Instant
-import java.time.ZoneId
 import kotlin.math.abs
 
 /** The rules of the head of a medication's page. What it draws stands in the feature module, under the same name. */
@@ -40,28 +36,6 @@ object MedicationHeroSection {
         if (!medication.saysNoReminders) return medication.dose
         val dose = medication.dose.trim()
         return if (dose.isEmpty()) localized("med.hero.noReminders") else localized("med.hero.dose.noReminders %@", dose)
-    }
-
-    /**
-     * The next dose is the server's where it sends one:
-     *
-     * 1. `nextDueAt` while it lies ahead, or behind with `nextDueOverdue`.
-     * 2. Behind without the flag it is the open slot inside its window. The
-     *    `currentDose` of the compliance block names the same one and is the
-     *    fresher read once the dose was settled, so it goes first.
-     * 3. Else the plan as this device reads it.
-     */
-    fun nextDose(
-        medication: Medication,
-        currentDose: ComplianceCurrentDose?,
-        timeZone: ZoneId,
-        now: Instant,
-        serverNamesDose: Boolean = MedicationCapabilities.isOpen(MedicationCapability.currentDoseOpenSlot, UserDefaults.standard),
-    ): Instant? {
-        val due = medication.nextDueAt
-        if (due != null && (due > now || medication.hasOpenOverdueDose)) return due
-        if (serverNamesDose) (currentDose?.targetAt ?: due)?.let { return it }
-        return MedicationCard.computeNextDose(medication, timeZone, now)
     }
 
     // MARK: MedicationHeroNextDose.swift

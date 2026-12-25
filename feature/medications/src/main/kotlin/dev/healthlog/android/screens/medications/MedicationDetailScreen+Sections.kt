@@ -61,6 +61,8 @@ import dev.healthlog.android.models.ComplianceCurrentDose
 import dev.healthlog.android.models.Glp1InventoryDTO
 import dev.healthlog.android.models.InventorySanity
 import dev.healthlog.android.models.Medication
+import dev.healthlog.android.models.MedicationNextDose
+import dev.healthlog.android.models.MedicationSettledDose
 import dev.healthlog.android.models.PaginatedIntakeEvent
 import dev.healthlog.android.models.countsAsActive
 import dev.healthlog.android.models.displaySchedule
@@ -90,6 +92,8 @@ fun MedicationHeroSection(
     profileTimeZone: ZoneId = HLClock.zone(),
     /** The newest dose the history on this page shows. The medication's own can lag behind it. */
     latestHistoryTake: Instant? = null,
+    /** What is known to be taken or skipped, see [MedicationNextDose]. */
+    settledDoses: List<MedicationSettledDose> = emptyList(),
     currentDose: ComplianceCurrentDose? = null,
     /** Opens the editor at the plan. Null shows the note without the way. */
     onSetUpSchedule: (() -> Unit)? = null,
@@ -117,7 +121,7 @@ fun MedicationHeroSection(
             val last = MedicationHeroSection.lastTaken(medication.lastTakenAt, latestHistoryTake)
             HLFactRow(localizedString("med.card.schedule.daily.last.label"), last?.let { MedicationCard.relativeDateTime(it, now) } ?: unset)
             if (medication.tracksIntake) {
-                val next = MedicationHeroSection.nextDose(medication, currentDose, profileTimeZone, now)
+                val next = MedicationNextDose.next(medication, currentDose, settledDoses, profileTimeZone, now)
                 val line = next?.let {
                     MedicationHeroSection.nextLine(it, MedicationHeroSection.nextWording(it, medication, currentDose, now), now)
                 }

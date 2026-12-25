@@ -61,10 +61,10 @@ object MedicationDetailDoseActions {
     ): MedicationIntake? {
         if (!serverNamesDose || complianceDisplay == null) return openDose(medicationId, todayIntakes, now)
         val target = complianceDisplay.currentDose?.targetAt ?: return null
-        return todayIntakes.firstOrNull {
-            it.medicationId == medicationId && (it.status == IntakeStatus.pending || it.status == IntakeStatus.snoozed) &&
-                abs(slot(it).timeIntervalSince(target)) < 60
-        }
+        val named = todayIntakes.filter { it.medicationId == medicationId && abs(slot(it).timeIntervalSince(target)) < 60 }
+        // Taken or skipped since the block was read: the next open one.
+        if (named.any { it.status == IntakeStatus.taken || it.status == IntakeStatus.skipped }) return openDose(medicationId, todayIntakes, now)
+        return named.firstOrNull { it.status == IntakeStatus.pending || it.status == IntakeStatus.snoozed }
     }
 
     /** The latest open dose of today that is due already, else the next one. A snoozed one is open: only its reminder moved. */

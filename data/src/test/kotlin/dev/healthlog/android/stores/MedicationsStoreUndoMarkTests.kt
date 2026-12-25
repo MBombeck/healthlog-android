@@ -13,6 +13,8 @@ import dev.healthlog.android.util.InMemoryUserDefaults
 import dev.healthlog.android.util.LocaleFormats
 import dev.healthlog.android.widgetshared.MedicationCapabilities
 import dev.healthlog.android.widgetshared.MedicationCapability
+import dev.healthlog.android.widgetshared.ResolvedDose
+import dev.healthlog.android.widgetshared.ResolvedDoseLedger
 import java.time.Instant
 import java.time.ZoneId
 import java.util.concurrent.Executors
@@ -31,6 +33,7 @@ import org.junit.Assert.assertTrue
 import org.junit.Before
 import org.junit.Rule
 import org.junit.Test
+import org.junit.rules.TemporaryFolder
 import org.junit.runner.RunWith
 import org.robolectric.RobolectricTestRunner
 import org.robolectric.annotation.Config
@@ -43,12 +46,16 @@ class MedicationsStoreUndoMarkTests {
     @get:Rule
     val server = TestServer()
 
+    @get:Rule
+    val folder = TemporaryFolder()
+
     private val main = Executors.newSingleThreadExecutor().asCoroutineDispatcher()
     private val scheduled: Instant = Instant.parse("2026-12-23T07:00:00Z")
     private val now: Instant = scheduled.plusSeconds(3600)
     private val defaults = InMemoryUserDefaults()
     private var reachable = true
     private var taken = false
+    private var dueMedication = false
 
     @Before
     fun prepare() {
@@ -60,7 +67,7 @@ class MedicationsStoreUndoMarkTests {
             val path = request.url.encodedPath
             when {
                 request.method == "GET" && path == "/api/medications" ->
-                    Answer.data("""[{"id":"med-1","name":"Lisinopril","dose":"10 mg","active":true,"schedules":[]}]""")
+                    Answer.data("""[{"id":"med-1","name":"Lisinopril","dose":"10 mg","active":true,"schedules":[${if (dueMedication) DAILY else ""}]${if (dueMedication) ""","nextDueAt":"$scheduled"""" else ""}}]""")
                 request.method == "GET" && request.url.queryParameter("scope") == "today" -> Answer.data(
                     """[{"id":"intake-1","medicationId":"med-1","scheduledAt":"2026-12-23T07:00:00.000Z","status":"${if (taken) "taken" else "pending"}"}]""",
                 )
@@ -88,8 +95,9 @@ class MedicationsStoreUndoMarkTests {
 
     private val world by lazy { World(server) }
 
-    private suspend fun store() = MedicationsStore(
-        MedicationsRepository(world.api, world.outbox, capabilityDefaults = defaults), capabilityDefaults = defaults,
+    private suspend fun store(ledger: ResolvedDoseLedger = ResolvedDoseLedger(url = null)) = MedicationsStore(
+        MedicationsRepository(world.api, world.outbox, ownDoseLedger = ledger, capabilityDefaults = defaults),
+        resolvedDoseLedger = ledger, capabilityDefaults = defaults,
     ).apply { load() }
 
     private fun sent(method: String) = server.requests.filter { it.method == method }
@@ -129,6 +137,40 @@ class MedicationsStoreUndoMarkTests {
         assertEquals(0, sent("DELETE").size)
     }
 
+    /** The list keeps what the server said last: the slot is the next dose there until it answers again. */
+    @Test
+    fun `a dose settled without a connection is not the next one, and is again after the undo`() = onMain {
+        dueMedication = true
+        for (status in listOf(IntakeStatus.taken, IntakeStatus.skipped)) {
+            reachable = true
+            val store = store()
+            fun next() = store.dueMedications.single().nextDueAt
+            assertEquals(scheduled, next())
+            reachable = false
+            val undo = store.markIntakeQuickReturningUndo("intake-1", status, now).second
+            assertEquals("the list itself is as it was read", scheduled, store.medications.single().nextDueAt)
+            assertEquals("$status", scheduled.plusSeconds(86_400), next())
+            store.undoIntakeMark(checkNotNull(undo))
+            assertEquals("$status taken back", scheduled, next())
+        }
+    }
+
+    @Test
+    fun `a dose the ledger alone knows is not the next one either`() = onMain {
+        dueMedication = true
+        val store = store(ResolvedDoseLedger(folder.root.resolve("ledger.json")))
+        val tomorrow = scheduled.plusSeconds(86_400)
+        store.resolvedDoseLedger.record(ResolvedDose(medicationId = "med-1", slotAt = scheduled, takenAt = now, recordedAt = now.plusSeconds(1)))
+        assertEquals("taken on another device", tomorrow, store.dueMedications.single().nextDueAt)
+        store.resolvedDoseLedger.record(
+            ResolvedDose(
+                medicationId = "med-1", slotAt = tomorrow, takenAt = now, origin = ResolvedDose.ownWriteOrigin, writeKey = "k", awaitsUpload = true,
+            ),
+        )
+        store.load(force = true)
+        assertEquals("one of another day that waits stays settled under a newer list", 1, store.settledDoses().count { it.slotAt == tomorrow })
+    }
+
     @Test
     fun `a mark that failed cannot be undone`() = onMain {
         val store = store()
@@ -166,6 +208,8 @@ class MedicationsStoreUndoMarkTests {
     }
 
     private companion object {
+        const val DAILY = """{"scheduleType":"SCHEDULED","rrule":"FREQ=DAILY","timesOfDay":["08:00"],"windowStart":"08:00"}"""
+
         /** The row of the dose in the history. */
         const val TAKEN =
             """{"id":"intake-1","medicationId":"med-1","scheduledFor":"2026-12-23T07:00:00.000Z","takenAt":"2026-12-23T07:00:00.000Z","skipped":false,"syncVersion":2}"""

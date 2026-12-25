@@ -54,6 +54,8 @@ import dev.healthlog.android.stores.MedicationDetailRoute
 import dev.healthlog.android.stores.MedicationDetailStore
 import dev.healthlog.android.stores.MedicationsStore
 import dev.healthlog.android.stores.complianceKPIState
+import dev.healthlog.android.stores.settledDoses
+import dev.healthlog.android.stores.settlingNextDose
 import dev.healthlog.android.stores.verlaufGlyphs
 import dev.healthlog.android.util.HLError
 import dev.healthlog.android.util.Task
@@ -168,10 +170,14 @@ private fun Sections(state: MedicationDetailScreenState, isHistoryExpanded: Bool
     // The stack this page stands in: the one of the medications, or the one of the metric whose chart led here.
     val path = LocalNavigationPath.current
     val display = store.compliance?.complianceDisplay
+    val medications = state.medicationsStore
+    // A dose that waits for the network stands in the store and not yet in the history of this page.
+    val settled = remember(medications.todayIntakes, medications.doseConfirmation) { medications.settledDoses() }
     MedicationHeroSection(
-        store.medication,
-        profileTimeZone = state.medicationsStore.profileTimeZone,
+        medications.settlingNextDose(listOf(store.medication), settled).single(),
+        profileTimeZone = medications.profileTimeZone,
         latestHistoryTake = MedicationHeroSection.latestTake(store.doseHistory?.rows, store.intakes),
+        settledDoses = settled,
         currentDose = display?.currentDose,
         // omitted: onSetUpSchedule, setUpSchedule: the way to the plan comes with the editor
     )

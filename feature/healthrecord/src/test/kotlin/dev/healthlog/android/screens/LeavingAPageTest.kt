@@ -5,6 +5,7 @@ import androidx.compose.ui.test.onLast
 import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performTextInput
+import dev.healthlog.android.designsystem.HLSheetBar
 import dev.healthlog.android.designsystem.PushedPage
 import dev.healthlog.android.designsystem.pop
 import dev.healthlog.android.models.RelatedLink
@@ -41,6 +42,36 @@ class LeavingAPageTest(private val variant: CaptureVariant) : HealthRecordCaptur
         }
         assertTrue(screen.elements.single { it.id == "symptoms.chip.headache" }.selected)
         assertTrue(screen.texts.any { it.text == "Nach dem Essen" })
+    }
+
+    @Test
+    fun `without a symptom the first one is added right there, and picked`() {
+        val world = HealthRecordWorld()
+        var made: String? = null
+        world.handler = { method, path, body ->
+            when {
+                path != "/api/symptoms/definitions" -> null
+                method == "POST" -> {
+                    made = body
+                    200 to """{"data":$AURA,"error":null}"""
+                }
+                else -> 200 to """{"data":{"definitions":[${if (made == null) "" else AURA}],"limit":30},"error":null}"""
+            }
+        }
+        val screen = page("harness-first-symptom", MoreRoute.illness, world) {
+            push(world, PushedPage { SymptomQuickEntryPage(world.container, onBack = {}) })
+            press("symptoms.quick.none.add")
+            waitForTag("symptoms.manage.name")
+            onNodeWithTag("symptoms.manage.name").performTextInput("Aura")
+            press(HLSheetBar.confirmIdentifier)
+            waitForTag("symptoms.chip.aura")
+        }
+        assertEquals("""{"label":"Aura","icon":"Tag"}""", made)
+        assertTrue(screen.elements.single { it.id == "symptoms.chip.aura" }.selected)
+    }
+
+    private companion object {
+        const val AURA = """{"id":"aura","label":"Aura","icon":"Tag","isActive":true,"sortOrder":0}"""
     }
 
     @Test

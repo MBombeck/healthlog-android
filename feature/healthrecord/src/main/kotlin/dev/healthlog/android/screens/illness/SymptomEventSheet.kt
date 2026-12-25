@@ -268,10 +268,14 @@ fun SymptomEventSheet(
     episodes: List<IllnessEpisodeDTO>,
     repository: SymptomEventsRepository?,
     onBack: () -> Unit,
+    /** The symptom that is picked when a new entry opens. */
+    picked: String? = null,
     onDone: suspend () -> Unit,
 ) {
     // As long as the page: what was picked and typed stays while another tab is in front, and so does a save that is running.
-    val state = rememberPageStore("symptoms.event") { SymptomEventSheetState(mode, episode, episodes, repository, onDone) }
+    val state = rememberPageStore("symptoms.event") {
+        SymptomEventSheetState(mode, episode, episodes, repository, onDone).also { if (picked != null) it.toggle(picked) }
+    }
     // The entry may be gone after the page is. What came in its place stays then.
     val dismiss = LocalDismiss.current
     LaunchedEffect(Unit) { state.loadLastIntensities() }

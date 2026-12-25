@@ -58,6 +58,7 @@ designsystem/src/main/**/Shapes.kt: RoundedRectangle, Capsule and Circle
 designsystem/src/main/**/Sheet.kt: .sheet and .fullScreenCover
 designsystem/src/main/**/Stepper.kt: Stepper
 designsystem/src/main/**/Text.kt: Text
+designsystem/src/main/**/TextMeasure.kt: the width and the line height of a text, which UIKit answers
 designsystem/src/main/**/TextField.kt: TextField and SecureField
 designsystem/src/main/**/ViewThatFits.kt: ViewThatFits
 core/src/main/**/models/DoseAlarmPlan.kt: which alarms have to stand; iOS leaves that to Spezi and AlarmKit

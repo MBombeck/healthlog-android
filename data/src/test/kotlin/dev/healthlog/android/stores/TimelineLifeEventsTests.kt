@@ -6,7 +6,7 @@ import dev.healthlog.android.models.records.RecordPatchField
 import dev.healthlog.android.repositories.LifeEventsRepository
 import dev.healthlog.android.screens.timeline.TimelineGap
 import dev.healthlog.android.services.APIClient
-import dev.healthlog.android.services.IdempotencyKey
+import dev.healthlog.android.services.CreateAttempt
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
@@ -22,7 +22,7 @@ class TimelineLifeEventsTests : StoreTest() {
         server.answer = { Answer.data(if (it.method == "GET") """{"events":[$event]}""" else event) }
         assertEquals("New job", events.event("e1")?.title)
         assertNull(events.event("e2"))
-        assertEquals(TimelineLifeEvents.Outcome.Done, events.create(LifeEventWrite(title = "x"), IdempotencyKey()))
+        assertEquals(TimelineLifeEvents.Outcome.Done, events.create(LifeEventWrite(title = "x"), CreateAttempt()))
         assertEquals(TimelineLifeEvents.Outcome.Done, events.update("e1", LifeEventWrite(note = RecordPatchField.Clear)))
         assertEquals("nothing changed, nothing sent", TimelineLifeEvents.Outcome.Done, events.update("e1", LifeEventWrite()))
         assertEquals(TimelineLifeEvents.Outcome.Done, events.delete("e1"))
@@ -32,7 +32,7 @@ class TimelineLifeEventsTests : StoreTest() {
     @Test
     fun `a refusal says so, and one that is gone already counts as deleted`() = onMain {
         server.answer = { Answer(422, """{"data":null,"error":"no"}""") }
-        assertTrue(events.create(LifeEventWrite(title = "x"), IdempotencyKey()) is TimelineLifeEvents.Outcome.Failed)
+        assertTrue(events.create(LifeEventWrite(title = "x"), CreateAttempt()) is TimelineLifeEvents.Outcome.Failed)
         assertTrue(events.delete("e1") is TimelineLifeEvents.Outcome.Failed)
         server.answer = { Answer(404, """{"data":null,"error":"gone"}""") }
         assertEquals(TimelineLifeEvents.Outcome.Done, events.delete("e1"))

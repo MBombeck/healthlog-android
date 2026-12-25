@@ -14,6 +14,12 @@ data class DashboardWidgetLayout(
     /** Raw ids, so the ring of a newer server survives a save. Null: this server does not know the field, or the save leaves it out. */
     val selectedScoreRings: List<String>? = null,
     val heroRingOrder: List<String>? = null,
+    /**
+     * 2 once a save under 1.51 carried the order of the rings. Null does not
+     * mean "never saved": an order saved under 1.50 has no mark either. The
+     * server sets it, [wireBody] never sends it.
+     */
+    val heroRingsVersion: Int? = null,
     /** Null: the server filters nothing. Empty: every kind is off. */
     val enabledHeroItemKinds: List<String>? = null,
     /** Whether the top card of Today stands. */
@@ -64,6 +70,7 @@ data class DashboardWidgetLayout(
             widgets = c.decode<List<DashboardWidgetConfig>>("widgets"),
             selectedScoreRings = c.decodeIfPresent<List<String>>("selectedScoreRings"),
             heroRingOrder = c.decodeIfPresent<List<String>>("heroRingOrder"),
+            heroRingsVersion = c.tryDecode<Int>("heroRingsVersion"),
             enabledHeroItemKinds = c.decodeIfPresent<List<String>>("enabledHeroItemKinds"),
             todayCardVisible = c.tryDecode<Boolean>("todayCardVisible"),
             tilesExpanded = c.tryDecode<Boolean>("tilesExpanded"),
@@ -76,6 +83,7 @@ data class DashboardWidgetLayout(
             c.encode(value.widgets, "widgets")
             c.encodeIfPresent(value.selectedScoreRings, "selectedScoreRings")
             c.encodeIfPresent(value.heroRingOrder, "heroRingOrder")
+            c.encodeIfPresent(value.heroRingsVersion, "heroRingsVersion")
             c.encodeIfPresent(value.enabledHeroItemKinds, "enabledHeroItemKinds")
             c.encodeIfPresent(value.todayCardVisible, "todayCardVisible")
             c.encodeIfPresent(value.tilesExpanded, "tilesExpanded")

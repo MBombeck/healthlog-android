@@ -1,6 +1,12 @@
 package dev.healthlog.android.designsystem
 
+import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.core.Animatable
+import androidx.compose.animation.core.EaseInOut
+import androidx.compose.animation.core.animateDpAsState
+import androidx.compose.animation.core.tween
+import androidx.compose.animation.fadeIn
+import androidx.compose.animation.fadeOut
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.size
@@ -184,6 +190,8 @@ fun HLSheetScaffold(
     detent: PresentationDetent? = null,
     /** What stands in the place of the confirm on a sheet without one, `ToolbarItem`. */
     trailing: (@Composable () -> Unit)? = null,
+    /** `.toolbarVisibility(_:for: .navigationBar)`: without its bar the content takes the room. */
+    showsBar: Boolean = true,
     content: @Composable () -> Unit,
 ) {
     val dismiss = LocalDismiss.current
@@ -231,19 +239,23 @@ fun HLSheetScaffold(
     val barHeight = if (isCover) NavigationBarMetrics.pageHeight else NavigationBarMetrics.sheetHeight
     CompositionLocalProvider(LocalHlSheetStack provides stack) {
         Box(modifier.fillMaxSize().hlScreenBackground()) {
-            HLGlassContent { SafeArea(top = topInset + barHeight, content = content) }
+            val fade = hlAnimation(tween<Float>(350, easing = EaseInOut))
+            val barRoom by animateDpAsState(if (showsBar) barHeight else 0.dp, hlAnimation(tween(350, easing = EaseInOut)), label = "bar")
+            HLGlassContent { SafeArea(top = topInset + barRoom, content = content) }
             val spoken = action.confirmLabel
-            NavigationBar(
-                title = title,
-                rowTop = rowTop,
-                topInset = topInset,
-                leading = if (!showsCloseButton || !HLSheetBar.showsClose(action.kind)) {
-                    null
-                } else {
-                    { BarButton("xmark", HLSheetBar.closeLabel(action.kind, closeWord), identifier = closeIdentifier, enabled = !isWorking, action = close) }
-                },
-                trailing = if (spoken == null) trailing else { { ConfirmItem(spoken, confirmIdentifier, action.isEnabled && !isBusy, runner.isRunning, confirm) } },
-            )
+            AnimatedVisibility(showsBar, enter = fadeIn(fade), exit = fadeOut(fade)) {
+                NavigationBar(
+                    title = title,
+                    rowTop = rowTop,
+                    topInset = topInset,
+                    leading = if (!showsCloseButton || !HLSheetBar.showsClose(action.kind)) {
+                        null
+                    } else {
+                        { BarButton("xmark", HLSheetBar.closeLabel(action.kind, closeWord), identifier = closeIdentifier, enabled = !isWorking, action = close) }
+                    },
+                    trailing = if (spoken == null) trailing else { { ConfirmItem(spoken, confirmIdentifier, action.isEnabled && !isBusy, runner.isRunning, confirm) } },
+                )
+            }
             SheetPages(stack, topInset, rowTop, barHeight)
         }
     }

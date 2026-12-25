@@ -2,8 +2,8 @@ package dev.healthlog.android.repositories
 
 import dev.healthlog.android.models.DailyDigest
 import dev.healthlog.android.models.DailyMorning
+import dev.healthlog.android.models.DeclaredNewNames
 import dev.healthlog.android.models.HeroItemKind
-import dev.healthlog.android.models.ServerFeatureKey
 import dev.healthlog.android.models.ServerFeatureKeys
 import dev.healthlog.android.services.APIClientProtocol
 import dev.healthlog.android.services.APIRequest
@@ -62,12 +62,8 @@ class DailyDigestRepository(private val api: APIClientProtocol, private val feat
         /** `COACH_CHECKIN_REVIEW_DAYS` of the server. */
         private const val coachCheckinReviewDays = 7L
 
-        /** The server asks for a rating of the night only where the app names it. */
+        /** The server asks for a rating of the night and offers the week of blood pressure only where the app names them. The line is the one every read carries. */
         fun digestHeaders(featureKeys: String?): Map<String, String> =
-            if (ServerFeatureKeys.isOpen(ServerFeatureKey.sleepNightRating, stored = featureKeys)) {
-                mapOf(HeroItemKind.declaredHeader to HeroItemKind.declaredHeaderValue(featureKeys))
-            } else {
-                emptyMap()
-            }
+            DeclaredNewNames.readValue(featureKeys)?.let { mapOf(HeroItemKind.declaredHeader to it) } ?: emptyMap()
     }
 }

@@ -119,7 +119,7 @@ private fun UnitText(text: String, size: HLValueSize, modifier: Modifier = Modif
  * animation to run in. iOS rolls digit by digit; here the number rolls as a whole.
  */
 @Composable
-internal fun HlNumericChange(
+fun HlNumericChange(
     text: String,
     modifier: Modifier = Modifier,
     countsDown: Boolean = false,

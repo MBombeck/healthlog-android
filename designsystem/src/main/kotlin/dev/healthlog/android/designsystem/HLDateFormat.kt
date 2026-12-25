@@ -105,7 +105,7 @@ enum class HLDateFormat(override val rawValue: String) : RawRepresentable {
             appendingYearIfNeeded(date, "MMMd", relativeTo, locale, calendar)
 
         /** The shortest day: German writes the month as a number. */
-        internal fun shortDayMonth(date: Instant, language: AppLanguage = AppLanguage.current, calendar: Calendar = Calendar.current): String =
+        fun shortDayMonth(date: Instant, language: AppLanguage = AppLanguage.current, calendar: Calendar = Calendar.current): String =
             LocaleFormats.current.date(date, language.shortDayMonthTemplate, language.formattingLocale, calendar.timeZone)
 
         /** [base] is a skeleton without a year. */

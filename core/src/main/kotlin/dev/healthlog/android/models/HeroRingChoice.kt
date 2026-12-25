@@ -10,6 +10,9 @@ object HeroRingChoice {
     /** What the row held before server 1.51 for the same people. The server fills it up to three. */
     val legacyDefault: List<HeroRingID> = listOf(HeroRingID.healthScore, HeroRingID.medCompliance)
 
+    /** Both defaults as the server resolves them, the one of 1.50 filled to three: what an account holds that never chose a ring. */
+    val neverChosen: List<List<HeroRingID>> by lazy { listOf(defaultChosen, chosen(resolved = null, storedOrder = legacyDefault.map { it.rawValue })) }
+
     val catalogue: List<HeroRingID> = listOf(
         HeroRingID.healthScore, HeroRingID.sleepScore, HeroRingID.readiness, HeroRingID.recovery, HeroRingID.medCompliance, HeroRingID.cycle,
     )

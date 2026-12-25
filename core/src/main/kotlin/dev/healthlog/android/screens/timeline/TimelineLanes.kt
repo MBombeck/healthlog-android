@@ -1,5 +1,6 @@
 package dev.healthlog.android.screens.timeline
 
+import dev.healthlog.android.models.MedicationDoseText
 import dev.healthlog.android.models.TimelineDay
 import dev.healthlog.android.models.TimelineItem
 import dev.healthlog.android.models.TimelineItemKind
@@ -70,7 +71,8 @@ data class TimelineLaneTrack(val key: TimelineLaneKey, val rows: List<TimelineLa
                     group.segments(of = period).forEachIndexed { index, segment ->
                         val end = (segment.end ?: today) + 1
                         if (segment.start > window.to || end <= window.from) return@forEachIndexed
-                        val label = if (named) segment.dose else listOfNotNull(group.label, segment.dose).joinToString(" ")
+                        val dose = segment.dose?.let { MedicationDoseText.shown(it) }
+                        val label = if (named) dose else listOfNotNull(group.label, dose).joinToString(" ")
                         named = true
                         bars += TimelineBar(
                             id = "${period.id}#$index",
@@ -88,7 +90,7 @@ data class TimelineLaneTrack(val key: TimelineLaneKey, val rows: List<TimelineLa
                 }
                 val marks = (group.points + group.strayDoses).mapNotNull { item ->
                     val day = TimelineDay.number(item.start)?.takeIf { window.contains(it) } ?: return@mapNotNull null
-                    val text = if (item.kind == TimelineItemKind.doseChange) item.sub else listOfNotNull(group.label, item.sub).joinToString(" ")
+                    val text = if (item.kind == TimelineItemKind.doseChange) item.shownDose else listOfNotNull(group.label, item.shownDose).joinToString(" ")
                     TimelineMark(id = item.id, day = day, label = text)
                 }
                 if (bars.none { !it.isPause } && marks.isEmpty()) null

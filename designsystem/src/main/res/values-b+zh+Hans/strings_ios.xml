@@ -333,7 +333,6 @@
     <string name="t_connect_garmin_to_see_your_body_battery_f614">连接 Garmin 以查看身体电量</string>
     <string name="t_connect_garmin_to_see_your_stress_level_aeaf">连接 Garmin 以查看压力水平</string>
     <string name="t_connect_whoop_04ce">连接 WHOOP</string>
-    <string name="t_connect_withings_53fc">连接 Withings</string>
     <string name="t_connect_a_wearable_to_see_your_rmssd_cd0c">连接可穿戴设备以查看 RMSSD</string>
     <string name="t_connect_a_wearable_to_see_your_day_strai_b9b9">连接可穿戴设备以查看日负荷</string>
     <string name="t_connect_a_wearable_to_see_your_energy_ex_65f1">连接可穿戴设备以查看能量消耗</string>
@@ -1466,7 +1465,7 @@
     <string name="t_this_action_cannot_be_undone_3d6a">此操作无法撤销。</string>
     <string name="t_this_address_has_no_host_part_56ce">该地址缺少主机部分。</string>
     <string name="t_this_app_version_doesn_t_know_this_measu_38b1">本应用版本还不认识这种测量</string>
-    <string name="t_this_clears_the_transcript_on_this_iphon_919f">这会清除这台 iPhone 上的对话记录。保存在服务器上的对话会保留，可在“过往对话”中删除。</string>
+    <string name="t_this_clears_the_transcript_on_this_iphon_919f">这会清除这部手机 上的对话记录。保存在服务器上的对话会保留，可在“过往对话”中删除。</string>
     <string name="t_this_device_needs_to_connect_to_the_rela_a1fa">此设备需要重新连接，例如在恢复之后。</string>
     <string name="t_this_dose_is_already_recorded_84aa">该剂量已记录。</string>
     <string name="t_this_is_still_being_processed_we_ll_retr_44cf">仍在处理中，我们会自动重试。</string>
@@ -1684,8 +1683,8 @@
     <string name="t_your_doses_are_out_of_date_open_healthlo_9d1f">你的剂量已过期。请打开 HealthLog 后再试。</string>
     <string name="t_your_health_scores_ea44">你的健康评分</string>
     <string name="t_your_iphone_can_answer_privately_on_devi_2776">你的 iPhone 可在端侧私密作答，或由服务器的 AI 给出更丰富的回答；走服务器路径时数值会离开设备。由你选择。</string>
-    <string name="t_your_iphone_has_no_on_device_coach_and_n_8408">你的 iPhone 没有端侧教练，也尚未配置服务器 AI 提供方。请配置提供方（或你自己的密钥）后使用教练。</string>
-    <string name="t_your_iphone_has_no_on_device_coach_your_a161">你的 iPhone 没有端侧教练。已配置的服务器提供方可以代答，为此数值会离开设备。同意一次即可使用教练。</string>
+    <string name="t_your_iphone_has_no_on_device_coach_and_n_8408">尚未配置服务器 AI 提供方。请先配置一个，然后使用教练。</string>
+    <string name="t_your_iphone_has_no_on_device_coach_your_a161">由服务器上已配置的提供方回答，为此数值会离开设备。同意一次即可使用教练。</string>
     <string name="t_your_key_was_rejected_check_it_in_settin_6959">你的密钥被拒绝。请在“设置 &gt; 助手”中检查。</string>
     <string name="t_your_name_email_and_device_id_are_never_ea3b">你的姓名、邮箱与设备 ID 永远不会被发送。</string>
     <string name="t_your_new_token_b3fa">你的新令牌</string>
@@ -2653,13 +2652,13 @@
     <string name="demo_more_title">演示</string>
     <string name="demo_unavailable_message">连接你自己的 HealthLog 即可使用。</string>
     <string name="demo_unavailable_title">演示中不可用</string>
-    <string name="devices_vendorapp_brands">例如 OMRON connect、Withings 或 Beurer HealthManager Pro。任何会把血压写入 Apple Health 的 App 都可以。</string>
+    <string name="devices_vendorapp_brands">例如 OMRON connect、Withings 或 Beurer HealthManager Pro。任何会把血压写入 Health Connect 的 App 都可以。</string>
     <string name="devices_vendorapp_healthlink">Health Connect 访问权限</string>
-    <string name="devices_vendorapp_row_subtitle">Omron、Withings、Beurer 等，通过 Apple Health</string>
+    <string name="devices_vendorapp_row_subtitle">Omron、Withings、Beurer 等，通过 Health Connect</string>
     <string name="devices_vendorapp_row_title">血压计</string>
     <string name="devices_vendorapp_step_measure">用你的血压计及其自带的 App 测量。</string>
-    <string name="devices_vendorapp_step_pickup">HealthLog 会从 Apple Health 读取这些读数。</string>
-    <string name="devices_vendorapp_step_write">在该 App 中允许将血压写入 Apple Health。</string>
+    <string name="devices_vendorapp_step_pickup">HealthLog 会从 Health Connect 读取这些读数。</string>
+    <string name="devices_vendorapp_step_write">在该 App 中允许将血压写入 Health Connect。</string>
     <string name="devices_vendorapp_steps_title">读数如何来到这里</string>
     <string name="devices_vendorapp_title">厂商 App</string>
     <string name="disclaimer_ack_consult_title">有疑问时，请问医生</string>
@@ -3950,7 +3949,6 @@
     <string name="integration_byo_remove">移除凭据</string>
     <string name="integration_byo_save">保存凭据</string>
     <string name="integration_byo_set">已设置你自己的凭据</string>
-    <string name="integration_byo_subtitle">保存你自己的 OAuth 客户端 ID 与密钥，以便在你的实例上连接。</string>
     <string name="integration_byo_title">你自己的凭据</string>
     <string name="integration_connectprovider">连接 %1$s</string>
     <string name="integration_dawarich_webonly">在网页上连接</string>
@@ -3987,7 +3985,6 @@
     <string name="t_integration_health_since_724f">自 %1$s 起</string>
     <string name="t_integration_health_unavailable_c35d">不可用：%1$s</string>
     <string name="t_integration_oauth_alreadylinked_d954">该 %1$s 账户已连接到另一个 HealthLog 资料。请用属于本资料的账户登录，或先从另一个资料中断开。</string>
-    <string name="integration_oauth_howitworks">你在浏览器中向提供方登录，HealthLog 始终看不到你的密码。</string>
     <string name="integration_overview_add">添加</string>
     <string name="integration_overview_applehealth_devicecannotconnect">这台设备无法连接 Apple Health。</string>
     <string name="integration_overview_brings_apns">iPhone 上的通知</string>
@@ -4045,7 +4042,6 @@
     <string name="integration_sync_alreadyrunning">正在获取你的数据。</string>
     <string name="integration_sync_button">立即同步</string>
     <string name="integration_sync_empty">完成，那边没有新内容。</string>
-    <string name="integration_sync_failed">同步未成功，请稍后再试。</string>
     <string name="integration_sync_nothinglanded">没有导入任何内容。从那边获取数据时出了问题。</string>
     <plurals name="t_integration_sync_partial_0d22"><item quantity="other">已导入 %1$s 条新记录，其余未能传过去。</item></plurals>
     <string name="integration_sync_queued">稍后将获取你的数据。</string>
@@ -4056,7 +4052,6 @@
     <string name="integration_test_button">测试连接</string>
     <string name="integration_test_failed">测试失败</string>
     <string name="integration_test_ok">连接正常</string>
-    <string name="integration_test_ok_latency">已连接（%1$s 毫秒）</string>
     <string name="intents_bp_loggedwithpulse">已记录 %4$s 的血压 %1$s/%2$s mmHg 和脉搏 %3$s bpm。</string>
     <string name="intents_bp_pulsenotsaved">已记录血压 %1$s/%2$s mmHg。脉搏未能保存，请在 App 中补充。</string>
     <string name="intents_diditake_nonescheduled">%1$s 今天没有排期。</string>
@@ -5546,10 +5541,6 @@
     <string name="more_nutrients_subtitle">维生素、矿物质与水分</string>
     <string name="t_ms_f785">毫秒</string>
     <string name="t_near_peak_d875">接近峰值</string>
-    <string name="nightscout_allowprivatehost">允许私有 / 局域网主机</string>
-    <string name="nightscout_formintro">输入你的 Nightscout 地址，如有需要再输入 API 令牌。它们会加密保存在你的服务器上，绝不会保存在这部手机上。</string>
-    <string name="nightscout_tokenplaceholder">API 令牌（可选）</string>
-    <string name="nightscout_urlplaceholder">实例 URL（https://…）</string>
     <string name="notif_lockscreen_hidename_footer">提醒中将显示通用文字，而不是药物名称。</string>
     <string name="notif_lockscreen_hidename_label">隐藏药品名称</string>
     <string name="notif_lockscreen_privacy_title">锁屏隐私</string>

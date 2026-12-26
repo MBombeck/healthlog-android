@@ -440,6 +440,76 @@
       "nl": "Dit duurt langer dan normaal. Je kunt wachten of stoppen.",
       "ru": "Это занимает дольше обычного. Можно подождать или отменить.",
       "zh-Hans": "比平常耗时更久。你可以继续等待，或取消。"
+    },
+    "devices.vendorApp.brands": {
+      "ios": "For example OMRON connect, Withings or Beurer HealthManager Pro. Any app that writes blood pressure to Apple Health works.",
+      "en": "For example OMRON connect, Withings or Beurer HealthManager Pro. Any app that writes blood pressure to Health Connect works.",
+      "de": "Zum Beispiel OMRON connect, Withings oder Beurer HealthManager Pro. Jede App, die Blutdruck in Health Connect schreibt, funktioniert.",
+      "es": "Por ejemplo OMRON connect, Withings o Beurer HealthManager Pro. Funciona cualquier app que escriba la presión arterial en Health Connect.",
+      "ko": "예: OMRON connect, Withings, Beurer HealthManager Pro. Health Connect에 혈압을 기록하는 앱이라면 모두 돼요.",
+      "nl": "Bijvoorbeeld OMRON connect, Withings of Beurer HealthManager Pro. Elke app die bloeddruk naar Health Connect schrijft, werkt.",
+      "ru": "Например, OMRON connect, Withings или Beurer HealthManager Pro. Подойдёт любое приложение, которое записывает давление в Health Connect.",
+      "zh-Hans": "例如 OMRON connect、Withings 或 Beurer HealthManager Pro。任何会把血压写入 Health Connect 的 App 都可以。"
+    },
+    "devices.vendorApp.row.subtitle": {
+      "ios": "Omron, Withings, Beurer and others, through Apple Health",
+      "en": "Omron, Withings, Beurer and others, through Health Connect",
+      "de": "Omron, Withings, Beurer und andere, über Health Connect",
+      "es": "Omron, Withings, Beurer y otros, a través de Health Connect",
+      "ko": "Omron, Withings, Beurer 등, Health Connect를 통해",
+      "nl": "Omron, Withings, Beurer en andere, via Health Connect",
+      "ru": "Omron, Withings, Beurer и другие, через Health Connect",
+      "zh-Hans": "Omron、Withings、Beurer 等，通过 Health Connect"
+    },
+    "devices.vendorApp.step.pickUp": {
+      "ios": "HealthLog picks the readings up from Apple Health.",
+      "en": "HealthLog picks the readings up from Health Connect.",
+      "de": "HealthLog holt die Messungen aus Health Connect.",
+      "es": "HealthLog recoge las mediciones de Health Connect.",
+      "ko": "HealthLog가 Health Connect에서 측정값을 가져와요.",
+      "nl": "HealthLog haalt de metingen op uit Health Connect.",
+      "ru": "HealthLog забирает измерения из Health Connect.",
+      "zh-Hans": "HealthLog 会从 Health Connect 读取这些读数。"
+    },
+    "devices.vendorApp.step.write": {
+      "ios": "In that app, allow writing blood pressure to Apple Health.",
+      "en": "In that app, allow writing blood pressure to Health Connect.",
+      "de": "Erlaube in dieser App, Blutdruck in Health Connect zu schreiben.",
+      "es": "En esa app, permite escribir la presión arterial en Health Connect.",
+      "ko": "그 앱에서 Health Connect에 혈압 쓰기를 허용하세요.",
+      "nl": "Sta in die app toe dat bloeddruk naar Health Connect wordt geschreven.",
+      "ru": "В этом приложении разрешите запись давления в Health Connect.",
+      "zh-Hans": "在该 App 中允许将血压写入 Health Connect。"
+    },
+    "This clears the transcript on this iPhone. Conversations kept on your server stay — delete them under “Past conversations”.": {
+      "ios": "This clears the transcript on this iPhone. Conversations kept on your server stay. Delete them under “Past conversations”.",
+      "en": "This clears the transcript on this phone. Conversations kept on your server stay. Delete them under “Past conversations”.",
+      "de": "Das löscht den Verlauf auf diesem Telefon. Unterhaltungen, die auf deinem Server liegen, bleiben erhalten. Die löschst du unter „Frühere Unterhaltungen“.",
+      "es": "Esto borra la conversación en este teléfono. Las conversaciones guardadas en tu servidor se mantienen. Elimínalas en “Conversaciones anteriores”.",
+      "ko": "이 휴대폰의 대화 기록이 지워져요. 서버에 저장된 대화는 그대로 남아요. 서버의 대화는 “이전 대화”에서 삭제하세요.",
+      "nl": "Hiermee wis je het gesprek op deze telefoon. Gesprekken op je server blijven bewaard. Die verwijder je onder “Eerdere gesprekken”.",
+      "ru": "Это очистит переписку на этом телефоне. Разговоры, сохранённые на вашем сервере, останутся: удалите их в разделе «Прошлые разговоры».",
+      "zh-Hans": "这会清除这部手机 上的对话记录。保存在服务器上的对话会保留，可在“过往对话”中删除。"
+    },
+    "Your iPhone has no on-device Coach, and no server AI provider is configured yet. Set up a provider (or your own key) to use the Coach.": {
+      "ios": "Your iPhone has no on-device Coach, and no server AI provider is configured yet. Set up a provider (or your own key) to use the Coach.",
+      "en": "No AI provider is configured on your server yet. Set one up to use the Coach.",
+      "de": "Auf deinem Server ist noch kein KI-Anbieter konfiguriert. Richte einen ein, um den Coach zu nutzen.",
+      "es": "Todavía no hay ningún proveedor de IA configurado en el servidor. Configura uno para usar el Coach.",
+      "ko": "아직 설정된 서버 AI 제공자가 없어요. 코치를 사용하려면 제공자를 설정해 주세요.",
+      "nl": "Er is nog geen AI-aanbieder op de server ingesteld. Stel er een in om de Coach te gebruiken.",
+      "ru": "Поставщик ИИ на сервере ещё не настроен. Настройте его, чтобы пользоваться Тренером.",
+      "zh-Hans": "尚未配置服务器 AI 提供方。请先配置一个，然后使用教练。"
+    },
+    "Your iPhone has no on-device Coach. Your configured server provider can answer instead — your values leave the device for this. Consent once to use the Coach.": {
+      "ios": "Your iPhone has no on-device Coach. Your configured server provider can answer instead. For that, your values leave the device. Consent once to use the Coach.",
+      "en": "The provider configured on your server answers. For that, your values leave the device. Consent once to use the Coach.",
+      "de": "Der auf deinem Server konfigurierte Anbieter antwortet. Dafür verlassen deine Werte das Gerät. Stimme einmalig zu, um den Coach zu nutzen.",
+      "es": "Responde el proveedor configurado en tu servidor. Para ello, tus valores salen del dispositivo. Da tu consentimiento una vez para usar el Coach.",
+      "ko": "서버에 설정된 제공자가 답해요. 이 경우 내 수치가 기기 밖으로 전송돼요. 코치를 사용하려면 한 번 동의해 주세요.",
+      "nl": "De aanbieder die op je server is ingesteld, antwoordt. Daarvoor verlaten je waarden het apparaat. Geef eenmalig toestemming om de Coach te gebruiken.",
+      "ru": "Отвечает поставщик, настроенный на сервере. Для этого ваши значения покидают устройство. Дайте согласие один раз, чтобы пользоваться Тренером.",
+      "zh-Hans": "由服务器上已配置的提供方回答，为此数值会离开设备。同意一次即可使用教练。"
     }
   },
   "corrected": {
@@ -902,24 +972,6 @@
       "ru": "Удалить эту вакцинацию?",
       "zh-Hans": "删除这条接种记录？"
     },
-    "nightscout.formIntro": {
-      "en": "Enter your Nightscout instance URL and, if it requires one, an API token. They are stored encrypted on your server and never on this phone.",
-      "de": "Gib die URL deiner Nightscout-Instanz und, falls erforderlich, einen API-Token ein. Sie werden verschlüsselt auf deinem Server gespeichert, nie auf diesem Telefon.",
-      "es": "Introduce la URL de tu instancia de Nightscout y, si la requiere, un token de API. Se guardan cifrados en tu servidor y nunca en este teléfono.",
-      "ko": "Nightscout 인스턴스 URL과, 필요하다면 API 토큰을 입력하세요. 이 정보는 서버에 암호화되어 저장되며 이 휴대전화에는 저장되지 않아요.",
-      "nl": "Voer de URL van je Nightscout-instantie in en, als die erom vraagt, een API-token. Ze worden versleuteld op je server bewaard en nooit op deze telefoon.",
-      "ru": "Введите адрес вашего Nightscout и, если он нужен, токен API. Они хранятся в зашифрованном виде на вашем сервере и никогда на этом телефоне.",
-      "zh-Hans": "输入你的 Nightscout 地址，如有需要再输入 API 令牌。它们会加密保存在你的服务器上，绝不会保存在这部手机上。"
-    },
-    "Connect Withings": {
-      "en": "Connect Withings",
-      "de": "Mit Withings verbinden",
-      "es": "Conectar Withings",
-      "ko": "Withings 연결",
-      "nl": "Verbinden met Withings",
-      "ru": "Подключить Withings",
-      "zh-Hans": "连接 Withings"
-    },
     "Required": {
       "en": "Required",
       "de": "Pflichtfeld",
@@ -937,69 +989,6 @@
       "nl": "%1$@ tot %2$@",
       "ru": "с %1$@ по %2$@",
       "zh-Hans": "%1$@ 至 %2$@"
-    },
-    "integration.byo.subtitle": {
-      "en": "Store your own OAuth client ID and secret to connect on your own instance.",
-      "de": "Hinterlege deine eigene OAuth-Client-ID und dein Secret, um auf deiner eigenen Instanz zu verbinden.",
-      "es": "Guarda tu propio ID y secreto de cliente OAuth para conectarte en tu propia instancia.",
-      "ko": "내 OAuth 클라이언트 ID와 시크릿을 저장해 내 인스턴스에서 연결해요.",
-      "nl": "Bewaar je eigen OAuth-client-ID en -geheim om verbinding te maken met je eigen instantie.",
-      "ru": "Сохраните свой OAuth client ID и секрет, чтобы подключаться на своём экземпляре.",
-      "zh-Hans": "保存你自己的 OAuth 客户端 ID 与密钥，以便在你的实例上连接。"
-    },
-    "integration.oauth.howItWorks": {
-      "en": "You sign in with the provider in your browser, HealthLog never sees your password.",
-      "de": "Du meldest dich im Browser beim Anbieter an, dein Passwort sieht HealthLog nie.",
-      "es": "Inicias sesión con el proveedor en tu navegador; HealthLog nunca ve tu contraseña.",
-      "ko": "브라우저에서 서비스 제공자에 로그인해요. HealthLog는 내 비밀번호를 절대 볼 수 없어요.",
-      "nl": "Je logt in de browser in bij de aanbieder, je wachtwoord ziet HealthLog nooit.",
-      "ru": "Вы входите у провайдера в браузере, HealthLog никогда не видит ваш пароль.",
-      "zh-Hans": "你在浏览器中向提供方登录，HealthLog 始终看不到你的密码。"
-    },
-    "integration.sync.failed": {
-      "en": "The sync didn't work. Please try again later.",
-      "de": "Die Synchronisierung hat nicht geklappt. Versuch es später noch einmal.",
-      "es": "La sincronización no ha funcionado. Inténtalo de nuevo más tarde.",
-      "ko": "동기화하지 못했어요. 잠시 후 다시 시도해 주세요.",
-      "nl": "De synchronisatie is niet gelukt. Probeer het later opnieuw.",
-      "ru": "Синхронизация не удалась. Попробуйте позже.",
-      "zh-Hans": "同步未成功，请稍后再试。"
-    },
-    "integration.test.ok_latency": {
-      "en": "Connected (%d ms)",
-      "de": "Verbindung ok (%d ms)",
-      "es": "Conectado (%d ms)",
-      "ko": "연결됨 (%d ms)",
-      "nl": "Verbonden (%d ms)",
-      "ru": "Подключено (%d мс)",
-      "zh-Hans": "已连接（%d 毫秒）"
-    },
-    "nightscout.allowPrivateHost": {
-      "en": "Allow a private / LAN host",
-      "de": "Privaten / LAN-Host zulassen",
-      "es": "Permitir un host privado o de red local",
-      "ko": "사설/LAN 호스트 허용",
-      "nl": "Privéhost / LAN-host toestaan",
-      "ru": "Разрешить частный или локальный хост",
-      "zh-Hans": "允许私有 / 局域网主机"
-    },
-    "nightscout.tokenPlaceholder": {
-      "en": "API token (optional)",
-      "de": "API-Token (optional)",
-      "es": "Token de API (opcional)",
-      "ko": "API 토큰 (선택)",
-      "nl": "API-token (optioneel)",
-      "ru": "API-токен (необязательно)",
-      "zh-Hans": "API 令牌（可选）"
-    },
-    "nightscout.urlPlaceholder": {
-      "en": "Instance URL (https://…)",
-      "de": "Instanz-URL (https://…)",
-      "es": "URL de la instancia (https://…)",
-      "ko": "인스턴스 URL (https://…)",
-      "nl": "Instantie-URL (https://…)",
-      "ru": "URL экземпляра (https://…)",
-      "zh-Hans": "实例 URL（https://…）"
     }
   },
   "kept": {

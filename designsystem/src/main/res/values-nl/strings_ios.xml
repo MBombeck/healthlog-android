@@ -333,7 +333,6 @@
     <string name="t_connect_garmin_to_see_your_body_battery_f614">Koppel Garmin om je Body Battery te zien</string>
     <string name="t_connect_garmin_to_see_your_stress_level_aeaf">Koppel Garmin om je stressniveau te zien</string>
     <string name="t_connect_whoop_04ce">Verbinden met WHOOP</string>
-    <string name="t_connect_withings_53fc">Verbinden met Withings</string>
     <string name="t_connect_a_wearable_to_see_your_rmssd_cd0c">Verbind een wearable om je RMSSD te zien</string>
     <string name="t_connect_a_wearable_to_see_your_day_strai_b9b9">Verbind een wearable om je dagbelasting te zien</string>
     <string name="t_connect_a_wearable_to_see_your_energy_ex_65f1">Verbind een wearable om je energieverbruik te zien</string>
@@ -1466,7 +1465,7 @@
     <string name="t_this_action_cannot_be_undone_3d6a">Dit kan niet ongedaan worden gemaakt.</string>
     <string name="t_this_address_has_no_host_part_56ce">Dit adres heeft geen hostgedeelte.</string>
     <string name="t_this_app_version_doesn_t_know_this_measu_38b1">Deze versie van de app kent deze meting nog niet</string>
-    <string name="t_this_clears_the_transcript_on_this_iphon_919f">Hiermee wis je het gesprek op deze iPhone. Gesprekken op je server blijven bewaard. Die verwijder je onder “Eerdere gesprekken”.</string>
+    <string name="t_this_clears_the_transcript_on_this_iphon_919f">Hiermee wis je het gesprek op deze telefoon. Gesprekken op je server blijven bewaard. Die verwijder je onder “Eerdere gesprekken”.</string>
     <string name="t_this_device_needs_to_connect_to_the_rela_a1fa">Dit apparaat moet opnieuw worden verbonden, bijvoorbeeld na een herstel.</string>
     <string name="t_this_dose_is_already_recorded_84aa">Deze dosis is al vastgelegd.</string>
     <string name="t_this_is_still_being_processed_we_ll_retr_44cf">Dit wordt nog verwerkt. We proberen het automatisch opnieuw.</string>
@@ -1684,8 +1683,8 @@
     <string name="t_your_doses_are_out_of_date_open_healthlo_9d1f">Je doses zijn niet actueel. Open HealthLog en probeer het dan opnieuw.</string>
     <string name="t_your_health_scores_ea44">Je gezondheidsscores</string>
     <string name="t_your_iphone_can_answer_privately_on_devi_2776">Je iPhone kan privé op het apparaat antwoorden, of de AI van je server kan uitgebreidere antwoorden geven. Via de server verlaten je waarden het apparaat. Jij kiest.</string>
-    <string name="t_your_iphone_has_no_on_device_coach_and_n_8408">Je iPhone heeft geen Coach op het apparaat en er is nog geen AI-aanbieder op de server ingesteld. Stel een aanbieder (of je eigen sleutel) in om de Coach te gebruiken.</string>
-    <string name="t_your_iphone_has_no_on_device_coach_your_a161">Je iPhone heeft geen Coach op het apparaat. De ingestelde aanbieder op je server kan in plaats daarvan antwoorden. Daarvoor verlaten je waarden het apparaat. Geef eenmalig toestemming om de Coach te gebruiken.</string>
+    <string name="t_your_iphone_has_no_on_device_coach_and_n_8408">Er is nog geen AI-aanbieder op de server ingesteld. Stel er een in om de Coach te gebruiken.</string>
+    <string name="t_your_iphone_has_no_on_device_coach_your_a161">De aanbieder die op je server is ingesteld, antwoordt. Daarvoor verlaten je waarden het apparaat. Geef eenmalig toestemming om de Coach te gebruiken.</string>
     <string name="t_your_key_was_rejected_check_it_in_settin_6959">Je sleutel is geweigerd. Controleer hem in Instellingen &gt; Assistent.</string>
     <string name="t_your_name_email_and_device_id_are_never_ea3b">Je naam, e-mailadres en apparaat-ID worden nooit verstuurd.</string>
     <string name="t_your_new_token_b3fa">Je nieuwe token</string>
@@ -2653,13 +2652,13 @@
     <string name="demo_more_title">Demo</string>
     <string name="demo_unavailable_message">Verbind je eigen HealthLog om dit te gebruiken.</string>
     <string name="demo_unavailable_title">Niet beschikbaar in de demo</string>
-    <string name="devices_vendorapp_brands">Bijvoorbeeld OMRON connect, Withings of Beurer HealthManager Pro. Elke app die bloeddruk naar Apple Health schrijft, werkt.</string>
+    <string name="devices_vendorapp_brands">Bijvoorbeeld OMRON connect, Withings of Beurer HealthManager Pro. Elke app die bloeddruk naar Health Connect schrijft, werkt.</string>
     <string name="devices_vendorapp_healthlink">Toegang tot Health Connect</string>
-    <string name="devices_vendorapp_row_subtitle">Omron, Withings, Beurer en andere, via Apple Health</string>
+    <string name="devices_vendorapp_row_subtitle">Omron, Withings, Beurer en andere, via Health Connect</string>
     <string name="devices_vendorapp_row_title">Bloeddrukmeters</string>
     <string name="devices_vendorapp_step_measure">Meet met je meter en de bijbehorende app.</string>
-    <string name="devices_vendorapp_step_pickup">HealthLog haalt de metingen op uit Apple Health.</string>
-    <string name="devices_vendorapp_step_write">Sta in die app toe dat bloeddruk naar Apple Health wordt geschreven.</string>
+    <string name="devices_vendorapp_step_pickup">HealthLog haalt de metingen op uit Health Connect.</string>
+    <string name="devices_vendorapp_step_write">Sta in die app toe dat bloeddruk naar Health Connect wordt geschreven.</string>
     <string name="devices_vendorapp_steps_title">Zo komen je metingen binnen</string>
     <string name="devices_vendorapp_title">App van de fabrikant</string>
     <string name="disclaimer_ack_consult_title">Bij twijfel: vraag het een arts</string>
@@ -3950,7 +3949,6 @@
     <string name="integration_byo_remove">Inloggegevens verwijderen</string>
     <string name="integration_byo_save">Inloggegevens opslaan</string>
     <string name="integration_byo_set">Je eigen inloggegevens zijn ingesteld</string>
-    <string name="integration_byo_subtitle">Bewaar je eigen OAuth-client-ID en -geheim om verbinding te maken met je eigen instantie.</string>
     <string name="integration_byo_title">Je eigen inloggegevens</string>
     <string name="integration_connectprovider">%1$s verbinden</string>
     <string name="integration_dawarich_webonly">Koppelen via het web</string>
@@ -3987,7 +3985,6 @@
     <string name="t_integration_health_since_724f">Sinds %1$s</string>
     <string name="t_integration_health_unavailable_c35d">Niet beschikbaar: %1$s</string>
     <string name="t_integration_oauth_alreadylinked_d954">Dit %1$s-account is al gekoppeld aan een ander HealthLog-profiel. Log in met het account dat bij dit profiel hoort, of ontkoppel het eerst van het andere profiel.</string>
-    <string name="integration_oauth_howitworks">Je logt in de browser in bij de aanbieder, je wachtwoord ziet HealthLog nooit.</string>
     <string name="integration_overview_add">Toevoegen</string>
     <string name="integration_overview_applehealth_devicecannotconnect">Dit apparaat kan Apple Health niet koppelen.</string>
     <string name="integration_overview_brings_apns">Meldingen op de iPhone</string>
@@ -4045,7 +4042,6 @@
     <string name="integration_sync_alreadyrunning">Je gegevens worden al opgehaald.</string>
     <string name="integration_sync_button">Nu synchroniseren</string>
     <string name="integration_sync_empty">Klaar. Er was daar niets nieuws.</string>
-    <string name="integration_sync_failed">De synchronisatie is niet gelukt. Probeer het later opnieuw.</string>
     <string name="integration_sync_nothinglanded">Niets geïmporteerd. Er ging daar iets mis bij het ophalen.</string>
     <plurals name="t_integration_sync_partial_0d22"><item quantity="one">%1$s nieuwe registratie geïmporteerd. De rest is daar niet goed doorgekomen.</item><item quantity="other">%1$s nieuwe registraties geïmporteerd. De rest is daar niet goed doorgekomen.</item></plurals>
     <string name="integration_sync_queued">Je gegevens worden zo opgehaald.</string>
@@ -4056,7 +4052,6 @@
     <string name="integration_test_button">Verbinding testen</string>
     <string name="integration_test_failed">Test mislukt</string>
     <string name="integration_test_ok">Verbinding OK</string>
-    <string name="integration_test_ok_latency">Verbonden (%1$s ms)</string>
     <string name="intents_bp_loggedwithpulse">Bloeddruk %1$s/%2$s mmHg en hartslag %3$s bpm om %4$s vastgelegd.</string>
     <string name="intents_bp_pulsenotsaved">Bloeddruk %1$s/%2$s mmHg vastgelegd. De hartslag kon niet worden opgeslagen, voeg hem toe in de app.</string>
     <string name="intents_diditake_nonescheduled">%1$s staat vandaag niet op het schema.</string>
@@ -5546,10 +5541,6 @@
     <string name="more_nutrients_subtitle">Vitaminen, mineralen, water</string>
     <string name="t_ms_f785">ms</string>
     <string name="t_near_peak_d875">bijna maximaal</string>
-    <string name="nightscout_allowprivatehost">Privéhost / LAN-host toestaan</string>
-    <string name="nightscout_formintro">Voer de URL van je Nightscout-instantie in en, als die erom vraagt, een API-token. Ze worden versleuteld op je server bewaard en nooit op deze telefoon.</string>
-    <string name="nightscout_tokenplaceholder">API-token (optioneel)</string>
-    <string name="nightscout_urlplaceholder">Instantie-URL (https://…)</string>
     <string name="notif_lockscreen_hidename_footer">Herinneringen tonen dan een algemene aanduiding in plaats van de naam van het medicijn.</string>
     <string name="notif_lockscreen_hidename_label">Naam van medicijn verbergen</string>
     <string name="notif_lockscreen_privacy_title">Privacy op toegangsscherm</string>

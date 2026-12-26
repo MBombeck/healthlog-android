@@ -11,6 +11,7 @@ import androidx.compose.animation.scaleOut
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.heightIn
@@ -21,6 +22,8 @@ import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.focus.FocusRequester
+import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.semantics.isTraversalGroup
 import androidx.compose.ui.semantics.semantics
@@ -77,6 +80,9 @@ fun HLComposerBar(
     isBusy: Boolean = false,
     identifier: String = "hl.composer",
     onSend: () -> Unit,
+    /** A line about the input itself, inside the container above the field. */
+    note: (@Composable () -> Unit)? = null,
+    focusRequester: FocusRequester? = null,
     accessory: (@Composable () -> Unit)? = null,
 ) {
     val send = { if (HLComposerRules.canSend(text, isBusy)) onSend() }
@@ -84,32 +90,37 @@ fun HLComposerBar(
     val reduceMotion = LocalAccessibilityReduceMotion.current
     val beat: FiniteAnimationSpec<Float> = if (reduceMotion) tween(150, easing = EaseOut) else swiftUISnappy(duration = 0.22, visibilityThreshold = 0.0005f)
     val shape = RoundedRectangle(HLRadius.md)
-    Row(
+    Column(
         modifier
             .fillMaxWidth()
             .testTag(identifier)
             .semantics { isTraversalGroup = true }
             .background(HLSurface.secondary, shape)
-            .strokeBorder(HLColor.separator, HLCardSurface.hairlineWidth, shape)
-            .padding(start = HLSpace.lg, top = HLSpace.sm - HLSpace.xs, end = HLSpace.sm - HLSpace.xs, bottom = HLSpace.sm - HLSpace.xs),
-        Arrangement.spacedBy(HLSpace.xs),
-        Alignment.Bottom,
+            .strokeBorder(HLColor.separator, HLCardSurface.hairlineWidth, shape),
     ) {
-        Box(Modifier.weight(1f).heightIn(min = HLHitTarget.minimum).padding(vertical = HLSpace.md - HLSpace.xs), Alignment.CenterStart) {
-            TextField(
-                prompt, text, onChange, Modifier.testTag("$identifier.field"), Font.hlBody, HLText.primary,
-                growsVertically = true, minLines = lines.first, maxLines = lines.last, enabled = !isBusy,
-                keyboardOptions = KeyboardOptions(imeAction = ImeAction.Send), keyboardActions = KeyboardActions(onSend = { send() }),
-            )
-        }
-        accessory?.invoke()
-        AnimatedVisibility(
-            HLComposerRules.showsSend(text, isBusy),
-            enter = if (reduceMotion) fadeIn(beat) else fadeIn(beat) + scaleIn(beat, initialScale = 0.6f),
-            exit = if (reduceMotion) fadeOut(beat) else fadeOut(beat) + scaleOut(beat, targetScale = 0.6f),
+        note?.invoke()
+        Row(
+            Modifier.padding(start = HLSpace.lg, top = HLSpace.sm - HLSpace.xs, end = HLSpace.sm - HLSpace.xs, bottom = HLSpace.sm - HLSpace.xs),
+            Arrangement.spacedBy(HLSpace.xs),
+            Alignment.Bottom,
         ) {
-            Button(send, Modifier.testTag("$identifier.send").spoken(localizedString("hl.composer.send"), isSelected = false), HLComposerRules.canSend(text, isBusy)) {
-                HLComposerDisc("arrow.up", HLComposerDisc.Style.accent)
+            Box(Modifier.weight(1f).heightIn(min = HLHitTarget.minimum).padding(vertical = HLSpace.md - HLSpace.xs), Alignment.CenterStart) {
+                TextField(
+                    prompt, text, onChange, Modifier.testTag("$identifier.field").then(if (focusRequester != null) Modifier.focusRequester(focusRequester) else Modifier),
+                    Font.hlBody, HLText.primary,
+                    growsVertically = true, minLines = lines.first, maxLines = lines.last, enabled = !isBusy,
+                    keyboardOptions = KeyboardOptions(imeAction = ImeAction.Send), keyboardActions = KeyboardActions(onSend = { send() }),
+                )
+            }
+            accessory?.invoke()
+            AnimatedVisibility(
+                HLComposerRules.showsSend(text, isBusy),
+                enter = if (reduceMotion) fadeIn(beat) else fadeIn(beat) + scaleIn(beat, initialScale = 0.6f),
+                exit = if (reduceMotion) fadeOut(beat) else fadeOut(beat) + scaleOut(beat, targetScale = 0.6f),
+            ) {
+                Button(send, Modifier.testTag("$identifier.send").spoken(localizedString("hl.composer.send"), isSelected = false), HLComposerRules.canSend(text, isBusy)) {
+                    HLComposerDisc("arrow.up", HLComposerDisc.Style.accent)
+                }
             }
         }
     }

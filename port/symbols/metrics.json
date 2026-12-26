@@ -1,4 +1,142 @@
 {
+ "1.circle": {
+  "bold": {
+   "baseline": 25,
+   "height": 120.5,
+   "ink": [
+    9,
+    8,
+    113,
+    112
+   ],
+   "width": 120.5
+  },
+  "medium": {
+   "baseline": 23.5,
+   "height": 118,
+   "ink": [
+    9,
+    8,
+    110,
+    109
+   ],
+   "width": 118
+  },
+  "regular": {
+   "baseline": 23,
+   "height": 117,
+   "ink": [
+    9,
+    8,
+    109,
+    108
+   ],
+   "width": 117
+  },
+  "semibold": {
+   "baseline": 24,
+   "height": 119,
+   "ink": [
+    9,
+    8,
+    111,
+    110
+   ],
+   "width": 119
+  }
+ },
+ "2.circle": {
+  "bold": {
+   "baseline": 25,
+   "height": 120.5,
+   "ink": [
+    9,
+    8,
+    113,
+    112
+   ],
+   "width": 120.5
+  },
+  "medium": {
+   "baseline": 23.5,
+   "height": 118,
+   "ink": [
+    9,
+    8,
+    110,
+    109
+   ],
+   "width": 118
+  },
+  "regular": {
+   "baseline": 23,
+   "height": 117,
+   "ink": [
+    9,
+    8,
+    109,
+    108
+   ],
+   "width": 117
+  },
+  "semibold": {
+   "baseline": 24,
+   "height": 119,
+   "ink": [
+    9,
+    8,
+    111,
+    110
+   ],
+   "width": 119
+  }
+ },
+ "3.circle": {
+  "bold": {
+   "baseline": 25,
+   "height": 120.5,
+   "ink": [
+    9,
+    8,
+    113,
+    112
+   ],
+   "width": 120.5
+  },
+  "medium": {
+   "baseline": 23.5,
+   "height": 118,
+   "ink": [
+    9,
+    8,
+    110,
+    109
+   ],
+   "width": 118
+  },
+  "regular": {
+   "baseline": 23,
+   "height": 117,
+   "ink": [
+    9,
+    8,
+    109,
+    108
+   ],
+   "width": 117
+  },
+  "semibold": {
+   "baseline": 24,
+   "height": 119,
+   "ink": [
+    9,
+    8,
+    111,
+    110
+   ],
+   "width": 119
+  }
+ },
  "airplane": {
   "bold": {
    "baseline": 24,
@@ -12233,6 +12371,52 @@
     108
    ],
    "width": 135
+  }
+ },
+ "mic": {
+  "bold": {
+   "baseline": 27,
+   "height": 129.5,
+   "ink": [
+    14,
+    8,
+    96,
+    121
+   ],
+   "width": 110
+  },
+  "medium": {
+   "baseline": 24,
+   "height": 124.5,
+   "ink": [
+    15,
+    8,
+    90,
+    116
+   ],
+   "width": 103.5
+  },
+  "regular": {
+   "baseline": 22,
+   "height": 121.5,
+   "ink": [
+    15,
+    8,
+    85,
+    113
+   ],
+   "width": 100
+  },
+  "semibold": {
+   "baseline": 25,
+   "height": 127,
+   "ink": [
+    15,
+    8,
+    93,
+    118
+   ],
+   "width": 106.5
   }
  },
  "mic.fill": {

@@ -12,20 +12,27 @@ object ShareLink {
         context.startActivity(Intent.createChooser(Intent(Intent.ACTION_SEND).setType("text/plain").putExtra(Intent.EXTRA_TEXT, text), null))
 
     /** The other app gets the right to read this one file and nothing else. */
-    fun file(context: Context, file: File) {
-        val uri = FileProvider.getUriForFile(context, "${context.packageName}.files", file)
-        val send = Intent(Intent.ACTION_SEND)
-            .setType(mimeType(file.name))
-            .putExtra(Intent.EXTRA_STREAM, uri)
-            .addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)
-        // The preview of the chooser reads the file too, and it takes the right from the clip.
-        send.clipData = ClipData.newRawUri(file.name, uri)
+    fun file(context: Context, file: File) = files(context, listOf(file))
+
+    /** Several go out in one message. */
+    fun files(context: Context, files: List<File>) {
+        val uris = files.map { FileProvider.getUriForFile(context, "${context.packageName}.files", it) }
+        val send = if (uris.size == 1) {
+            Intent(Intent.ACTION_SEND).setType(mimeType(files[0].name)).putExtra(Intent.EXTRA_STREAM, uris[0])
+        } else {
+            Intent(Intent.ACTION_SEND_MULTIPLE).setType("*/*").putParcelableArrayListExtra(Intent.EXTRA_STREAM, ArrayList(uris))
+        }
+        send.addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)
+        // The preview of the chooser reads the files too, and it takes the right from the clip.
+        send.clipData = ClipData.newRawUri(files.firstOrNull()?.name, uris.first()).apply { uris.drop(1).forEach { addItem(ClipData.Item(it)) } }
         context.startActivity(Intent.createChooser(send, null))
     }
 
     internal fun mimeType(name: String): String = when (name.substringAfterLast('.', "").lowercase()) {
         "json" -> "application/json"
         "csv" -> "text/csv"
+        "pdf" -> "application/pdf"
+        "zip" -> "application/zip"
         else -> "application/octet-stream"
     }
 }

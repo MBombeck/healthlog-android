@@ -333,7 +333,6 @@
     <string name="t_connect_garmin_to_see_your_body_battery_f614">Garmin을 연결하면 바디 배터리를 볼 수 있어요</string>
     <string name="t_connect_garmin_to_see_your_stress_level_aeaf">Garmin을 연결하면 스트레스 수준을 볼 수 있어요</string>
     <string name="t_connect_whoop_04ce">WHOOP 연결</string>
-    <string name="t_connect_withings_53fc">Withings 연결</string>
     <string name="t_connect_a_wearable_to_see_your_rmssd_cd0c">웨어러블을 연결하면 RMSSD를 볼 수 있어요</string>
     <string name="t_connect_a_wearable_to_see_your_day_strai_b9b9">웨어러블을 연결하면 하루 부하를 볼 수 있어요</string>
     <string name="t_connect_a_wearable_to_see_your_energy_ex_65f1">웨어러블을 연결하면 에너지 소비량을 볼 수 있어요</string>
@@ -1466,7 +1465,7 @@
     <string name="t_this_action_cannot_be_undone_3d6a">이 작업은 되돌릴 수 없어요.</string>
     <string name="t_this_address_has_no_host_part_56ce">이 주소에는 호스트 부분이 없어요.</string>
     <string name="t_this_app_version_doesn_t_know_this_measu_38b1">이 앱 버전에서 아직 지원하지 않는 측정값이에요</string>
-    <string name="t_this_clears_the_transcript_on_this_iphon_919f">이 iPhone의 대화 기록이 지워져요. 서버에 저장된 대화는 그대로 남아요. 서버의 대화는 “이전 대화”에서 삭제하세요.</string>
+    <string name="t_this_clears_the_transcript_on_this_iphon_919f">이 휴대폰의 대화 기록이 지워져요. 서버에 저장된 대화는 그대로 남아요. 서버의 대화는 “이전 대화”에서 삭제하세요.</string>
     <string name="t_this_device_needs_to_connect_to_the_rela_a1fa">이 기기를 다시 연결해야 해요. 예를 들어 복원한 뒤에 그래요.</string>
     <string name="t_this_dose_is_already_recorded_84aa">이 복용은 이미 기록되어 있어요.</string>
     <string name="t_this_is_still_being_processed_we_ll_retr_44cf">아직 처리 중이에요. 자동으로 다시 시도할게요.</string>
@@ -1684,8 +1683,8 @@
     <string name="t_your_doses_are_out_of_date_open_healthlo_9d1f">복용 정보가 최신이 아니에요. HealthLog를 연 다음 다시 시도해 주세요.</string>
     <string name="t_your_health_scores_ea44">내 건강 점수</string>
     <string name="t_your_iphone_can_answer_privately_on_devi_2776">iPhone에서 기기 내 처리로 비공개로 답하거나, 서버의 AI로 더 풍부한 답을 받을 수 있어요. 서버를 사용하면 내 수치가 기기 밖으로 전송돼요. 직접 선택하세요.</string>
-    <string name="t_your_iphone_has_no_on_device_coach_and_n_8408">이 iPhone에는 기기 내 코치가 없고, 아직 설정된 서버 AI 제공자도 없어요. 코치를 사용하려면 제공자(또는 내 키)를 설정해 주세요.</string>
-    <string name="t_your_iphone_has_no_on_device_coach_your_a161">이 iPhone에는 기기 내 코치가 없어요. 대신 설정된 서버 제공자가 답할 수 있어요. 이 경우 내 수치가 기기 밖으로 전송돼요. 코치를 사용하려면 한 번 동의해 주세요.</string>
+    <string name="t_your_iphone_has_no_on_device_coach_and_n_8408">아직 설정된 서버 AI 제공자가 없어요. 코치를 사용하려면 제공자를 설정해 주세요.</string>
+    <string name="t_your_iphone_has_no_on_device_coach_your_a161">서버에 설정된 제공자가 답해요. 이 경우 내 수치가 기기 밖으로 전송돼요. 코치를 사용하려면 한 번 동의해 주세요.</string>
     <string name="t_your_key_was_rejected_check_it_in_settin_6959">키가 거부됐어요. 설정 &gt; 어시스턴트에서 확인해 주세요.</string>
     <string name="t_your_name_email_and_device_id_are_never_ea3b">이름, 이메일, 기기 ID는 절대 전송되지 않아요.</string>
     <string name="t_your_new_token_b3fa">새 토큰</string>
@@ -2653,13 +2652,13 @@
     <string name="demo_more_title">데모</string>
     <string name="demo_unavailable_message">이 기능을 쓰려면 내 HealthLog를 연결하세요.</string>
     <string name="demo_unavailable_title">데모에서는 사용할 수 없어요</string>
-    <string name="devices_vendorapp_brands">예: OMRON connect, Withings, Beurer HealthManager Pro. Apple Health에 혈압을 기록하는 앱이라면 모두 돼요.</string>
+    <string name="devices_vendorapp_brands">예: OMRON connect, Withings, Beurer HealthManager Pro. Health Connect에 혈압을 기록하는 앱이라면 모두 돼요.</string>
     <string name="devices_vendorapp_healthlink">Health Connect 접근</string>
-    <string name="devices_vendorapp_row_subtitle">Omron, Withings, Beurer 등, Apple Health를 통해</string>
+    <string name="devices_vendorapp_row_subtitle">Omron, Withings, Beurer 등, Health Connect를 통해</string>
     <string name="devices_vendorapp_row_title">혈압계</string>
     <string name="devices_vendorapp_step_measure">혈압계와 전용 앱으로 측정하세요.</string>
-    <string name="devices_vendorapp_step_pickup">HealthLog가 Apple Health에서 측정값을 가져와요.</string>
-    <string name="devices_vendorapp_step_write">그 앱에서 Apple Health에 혈압 쓰기를 허용하세요.</string>
+    <string name="devices_vendorapp_step_pickup">HealthLog가 Health Connect에서 측정값을 가져와요.</string>
+    <string name="devices_vendorapp_step_write">그 앱에서 Health Connect에 혈압 쓰기를 허용하세요.</string>
     <string name="devices_vendorapp_steps_title">측정값이 들어오는 방법</string>
     <string name="devices_vendorapp_title">제조사 앱</string>
     <string name="disclaimer_ack_consult_title">확실하지 않으면 의사에게 물어보세요</string>
@@ -3950,7 +3949,6 @@
     <string name="integration_byo_remove">자격 증명 삭제</string>
     <string name="integration_byo_save">자격 증명 저장</string>
     <string name="integration_byo_set">내 자격 증명이 설정되어 있어요</string>
-    <string name="integration_byo_subtitle">내 OAuth 클라이언트 ID와 시크릿을 저장해 내 인스턴스에서 연결해요.</string>
     <string name="integration_byo_title">내 자격 증명</string>
     <string name="integration_connectprovider">%1$s 연결</string>
     <string name="integration_dawarich_webonly">웹에서 연결</string>
@@ -3987,7 +3985,6 @@
     <string name="t_integration_health_since_724f">%1$s부터</string>
     <string name="t_integration_health_unavailable_c35d">사용할 수 없음: %1$s</string>
     <string name="t_integration_oauth_alreadylinked_d954">이 %1$s 계정은 이미 다른 HealthLog 프로필에 연결되어 있어요. 이 프로필의 계정으로 로그인하거나, 먼저 다른 프로필에서 연결을 해제해 주세요.</string>
-    <string name="integration_oauth_howitworks">브라우저에서 서비스 제공자에 로그인해요. HealthLog는 내 비밀번호를 절대 볼 수 없어요.</string>
     <string name="integration_overview_add">추가</string>
     <string name="integration_overview_applehealth_devicecannotconnect">이 기기에서는 Apple Health를 연결할 수 없습니다.</string>
     <string name="integration_overview_brings_apns">iPhone 알림</string>
@@ -4045,7 +4042,6 @@
     <string name="integration_sync_alreadyrunning">이미 데이터를 가져오는 중이에요.</string>
     <string name="integration_sync_button">지금 동기화</string>
     <string name="integration_sync_empty">완료했어요. 새로 가져올 항목이 없었어요.</string>
-    <string name="integration_sync_failed">동기화하지 못했어요. 잠시 후 다시 시도해 주세요.</string>
     <string name="integration_sync_nothinglanded">가져온 항목이 없어요. 상대 서비스에서 데이터를 받아오는 중에 문제가 생겼어요.</string>
     <plurals name="t_integration_sync_partial_0d22"><item quantity="other">새 항목 %1$s개를 가져왔어요. 나머지는 상대 서비스에서 넘어오지 못했어요.</item></plurals>
     <string name="integration_sync_queued">데이터를 곧 가져와요.</string>
@@ -4056,7 +4052,6 @@
     <string name="integration_test_button">연결 테스트</string>
     <string name="integration_test_failed">테스트에 실패했어요</string>
     <string name="integration_test_ok">연결 정상</string>
-    <string name="integration_test_ok_latency">연결됨 (%1$s ms)</string>
     <string name="intents_bp_loggedwithpulse">%4$s에 혈압 %1$s/%2$s mmHg와 맥박 %3$s bpm을 기록했어요.</string>
     <string name="intents_bp_pulsenotsaved">혈압 %1$s/%2$s mmHg를 기록했어요. 맥박은 저장하지 못했어요. 앱에서 추가해 주세요.</string>
     <string name="intents_diditake_nonescheduled">%1$s은(는) 오늘 일정에 없어요.</string>
@@ -5546,10 +5541,6 @@
     <string name="more_nutrients_subtitle">비타민, 미네랄, 수분</string>
     <string name="t_ms_f785">ms</string>
     <string name="t_near_peak_d875">최고점 근처</string>
-    <string name="nightscout_allowprivatehost">사설/LAN 호스트 허용</string>
-    <string name="nightscout_formintro">Nightscout 인스턴스 URL과, 필요하다면 API 토큰을 입력하세요. 이 정보는 서버에 암호화되어 저장되며 이 휴대전화에는 저장되지 않아요.</string>
-    <string name="nightscout_tokenplaceholder">API 토큰 (선택)</string>
-    <string name="nightscout_urlplaceholder">인스턴스 URL (https://…)</string>
     <string name="notif_lockscreen_hidename_footer">그러면 알림에 약 이름 대신 일반적인 문구가 표시돼요.</string>
     <string name="notif_lockscreen_hidename_label">약 이름 숨기기</string>
     <string name="notif_lockscreen_privacy_title">잠금 화면 개인정보 보호</string>

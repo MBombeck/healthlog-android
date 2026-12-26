@@ -333,7 +333,6 @@
     <string name="t_connect_garmin_to_see_your_body_battery_f614">Connect Garmin to see your Body Battery</string>
     <string name="t_connect_garmin_to_see_your_stress_level_aeaf">Connect Garmin to see your stress level</string>
     <string name="t_connect_whoop_04ce">Connect WHOOP</string>
-    <string name="t_connect_withings_53fc">Connect Withings</string>
     <string name="t_connect_a_wearable_to_see_your_rmssd_cd0c">Connect a wearable to see your RMSSD</string>
     <string name="t_connect_a_wearable_to_see_your_day_strai_b9b9">Connect a wearable to see your day strain</string>
     <string name="t_connect_a_wearable_to_see_your_energy_ex_65f1">Connect a wearable to see your energy expenditure</string>
@@ -1466,7 +1465,7 @@
     <string name="t_this_action_cannot_be_undone_3d6a">This action cannot be undone.</string>
     <string name="t_this_address_has_no_host_part_56ce">This address has no host part.</string>
     <string name="t_this_app_version_doesn_t_know_this_measu_38b1">This app version doesn\'t know this measurement yet</string>
-    <string name="t_this_clears_the_transcript_on_this_iphon_919f">This clears the transcript on this iPhone. Conversations kept on your server stay. Delete them under “Past conversations”.</string>
+    <string name="t_this_clears_the_transcript_on_this_iphon_919f">This clears the transcript on this phone. Conversations kept on your server stay. Delete them under “Past conversations”.</string>
     <string name="t_this_device_needs_to_connect_to_the_rela_a1fa">This device needs to be connected again, for example after a restore.</string>
     <string name="t_this_dose_is_already_recorded_84aa">This dose is already recorded.</string>
     <string name="t_this_is_still_being_processed_we_ll_retr_44cf">This is still being processed. We\'ll retry automatically.</string>
@@ -1684,8 +1683,8 @@
     <string name="t_your_doses_are_out_of_date_open_healthlo_9d1f">Your doses are out of date. Open HealthLog, then try again.</string>
     <string name="t_your_health_scores_ea44">Your health scores</string>
     <string name="t_your_iphone_can_answer_privately_on_devi_2776">Your iPhone can answer privately on-device, or your server\'s AI can give richer answers. For the server path, your values leave the device. Your choice.</string>
-    <string name="t_your_iphone_has_no_on_device_coach_and_n_8408">Your iPhone has no on-device Coach, and no server AI provider is configured yet. Set up a provider (or your own key) to use the Coach.</string>
-    <string name="t_your_iphone_has_no_on_device_coach_your_a161">Your iPhone has no on-device Coach. Your configured server provider can answer instead. For that, your values leave the device. Consent once to use the Coach.</string>
+    <string name="t_your_iphone_has_no_on_device_coach_and_n_8408">No AI provider is configured on your server yet. Set one up to use the Coach.</string>
+    <string name="t_your_iphone_has_no_on_device_coach_your_a161">The provider configured on your server answers. For that, your values leave the device. Consent once to use the Coach.</string>
     <string name="t_your_key_was_rejected_check_it_in_settin_6959">Your key was rejected. Check it in Settings &gt; Assistant.</string>
     <string name="t_your_name_email_and_device_id_are_never_ea3b">Your name, email, and device ID are never sent.</string>
     <string name="t_your_new_token_b3fa">Your new token</string>
@@ -2653,13 +2652,13 @@
     <string name="demo_more_title">Demo</string>
     <string name="demo_unavailable_message">Connect your own HealthLog to use this.</string>
     <string name="demo_unavailable_title">Not available in the demo</string>
-    <string name="devices_vendorapp_brands">For example OMRON connect, Withings or Beurer HealthManager Pro. Any app that writes blood pressure to Apple Health works.</string>
+    <string name="devices_vendorapp_brands">For example OMRON connect, Withings or Beurer HealthManager Pro. Any app that writes blood pressure to Health Connect works.</string>
     <string name="devices_vendorapp_healthlink">Health Connect access</string>
-    <string name="devices_vendorapp_row_subtitle">Omron, Withings, Beurer and others, through Apple Health</string>
+    <string name="devices_vendorapp_row_subtitle">Omron, Withings, Beurer and others, through Health Connect</string>
     <string name="devices_vendorapp_row_title">Blood pressure monitors</string>
     <string name="devices_vendorapp_step_measure">Measure with your monitor and its own app.</string>
-    <string name="devices_vendorapp_step_pickup">HealthLog picks the readings up from Apple Health.</string>
-    <string name="devices_vendorapp_step_write">In that app, allow writing blood pressure to Apple Health.</string>
+    <string name="devices_vendorapp_step_pickup">HealthLog picks the readings up from Health Connect.</string>
+    <string name="devices_vendorapp_step_write">In that app, allow writing blood pressure to Health Connect.</string>
     <string name="devices_vendorapp_steps_title">How your readings get here</string>
     <string name="devices_vendorapp_title">Vendor app</string>
     <string name="disclaimer_ack_consult_title">When in doubt, ask a doctor</string>
@@ -3950,7 +3949,6 @@
     <string name="integration_byo_remove">Remove credentials</string>
     <string name="integration_byo_save">Save credentials</string>
     <string name="integration_byo_set">Your own credentials are set</string>
-    <string name="integration_byo_subtitle">Store your own OAuth client ID and secret to connect on your own instance.</string>
     <string name="integration_byo_title">Your own credentials</string>
     <string name="integration_connectprovider">Connect %1$s</string>
     <string name="integration_dawarich_webonly">Connect on the web</string>
@@ -3987,7 +3985,6 @@
     <string name="t_integration_health_since_724f">Since %1$s</string>
     <string name="t_integration_health_unavailable_c35d">Not available: %1$s</string>
     <string name="t_integration_oauth_alreadylinked_d954">This %1$s account is already connected to another HealthLog profile. Sign in with the account that belongs to this profile, or disconnect it from the other profile first.</string>
-    <string name="integration_oauth_howitworks">You sign in with the provider in your browser, HealthLog never sees your password.</string>
     <string name="integration_overview_add">Add</string>
     <string name="integration_overview_applehealth_devicecannotconnect">This device cannot connect Apple Health.</string>
     <string name="integration_overview_brings_apns">Notifications on the iPhone</string>
@@ -4045,7 +4042,6 @@
     <string name="integration_sync_alreadyrunning">Your data is already being fetched.</string>
     <string name="integration_sync_button">Sync now</string>
     <string name="integration_sync_empty">Done. There was nothing new over there.</string>
-    <string name="integration_sync_failed">The sync didn\'t work. Please try again later.</string>
     <string name="integration_sync_nothinglanded">Nothing imported. Something went wrong fetching it over there.</string>
     <plurals name="t_integration_sync_partial_0d22"><item quantity="one">Imported %1$s new entry. The rest didn\'t make it through over there.</item><item quantity="other">Imported %1$s new entries. The rest didn\'t make it through over there.</item></plurals>
     <string name="integration_sync_queued">Your data will be fetched in a moment.</string>
@@ -4056,7 +4052,6 @@
     <string name="integration_test_button">Test connection</string>
     <string name="integration_test_failed">Test failed</string>
     <string name="integration_test_ok">Connection OK</string>
-    <string name="integration_test_ok_latency">Connected (%1$s ms)</string>
     <string name="intents_bp_loggedwithpulse">Logged %1$s/%2$s mmHg blood pressure and a pulse of %3$s bpm at %4$s.</string>
     <string name="intents_bp_pulsenotsaved">Logged %1$s/%2$s mmHg blood pressure. The pulse couldn\'t be saved, please add it in the app.</string>
     <string name="intents_diditake_nonescheduled">%1$s isn\'t scheduled for today.</string>
@@ -5546,10 +5541,6 @@
     <string name="more_nutrients_subtitle">Vitamins, minerals, water</string>
     <string name="t_ms_f785">ms</string>
     <string name="t_near_peak_d875">near peak</string>
-    <string name="nightscout_allowprivatehost">Allow a private / LAN host</string>
-    <string name="nightscout_formintro">Enter your Nightscout instance URL and, if it requires one, an API token. They are stored encrypted on your server and never on this phone.</string>
-    <string name="nightscout_tokenplaceholder">API token (optional)</string>
-    <string name="nightscout_urlplaceholder">Instance URL (https://…)</string>
     <string name="notif_lockscreen_hidename_footer">Reminders then show a generic label instead of the medication name.</string>
     <string name="notif_lockscreen_hidename_label">Hide medication name</string>
     <string name="notif_lockscreen_privacy_title">Lock screen privacy</string>

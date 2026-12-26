@@ -33,6 +33,7 @@ import androidx.compose.ui.layout.Placeable
 import androidx.compose.ui.layout.layout
 import androidx.compose.ui.layout.layoutId
 import androidx.compose.ui.semantics.clearAndSetSemantics
+import androidx.compose.ui.text.AnnotatedString
 import androidx.compose.ui.unit.Constraints
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
@@ -201,6 +202,18 @@ fun HLRowLayout(
     configuration: HLRowConfiguration = HLRowConfiguration.standard,
     leading: (@Composable () -> Unit)? = null,
     trailing: (@Composable () -> Unit)? = null,
+) = HLRowLayout(spoken(title, LocalSpokenLanguage.current), modifier, subtitle?.let { spoken(it, LocalSpokenLanguage.current) }, indicator, configuration, leading, trailing)
+
+/** The same with words set off inside the labels, as the search does with what it found. */
+@Composable
+fun HLRowLayout(
+    title: AnnotatedString,
+    modifier: Modifier = Modifier,
+    subtitle: AnnotatedString? = null,
+    indicator: HLRowIndicator = HLRowIndicator.Hidden,
+    configuration: HLRowConfiguration = HLRowConfiguration.standard,
+    leading: (@Composable () -> Unit)? = null,
+    trailing: (@Composable () -> Unit)? = null,
 ) {
     val typeSize = LocalDynamicTypeSize.current
     LocalHlRowGroup.current?.Announce(indicator)
@@ -229,8 +242,8 @@ fun HLRowLayout(
 
 /** What a row is made of. Its private subviews are the extensions below, in the Swift order. */
 private class HLRowParts(
-    val title: String,
-    val subtitle: String?,
+    val title: AnnotatedString,
+    val subtitle: AnnotatedString?,
     val indicator: HLRowIndicator,
     val configuration: HLRowConfiguration,
     val leading: (@Composable () -> Unit)?,
@@ -296,7 +309,7 @@ private fun HLRowParts.labels() {
             lineLimit = HLRowLineLimits.title(configuration.limitsLines, typeSize),
         )
         if (subtitle != null) {
-            Text(subtitle, HLTextRole.rowSubtitle, lineLimit = HLRowLineLimits.subtitle(configuration.limitsLines, typeSize))
+            Text(subtitle, font = HLTextRole.rowSubtitle.font, foregroundStyle = HLTextRole.rowSubtitle.color, lineLimit = HLRowLineLimits.subtitle(configuration.limitsLines, typeSize))
         }
     }
 }

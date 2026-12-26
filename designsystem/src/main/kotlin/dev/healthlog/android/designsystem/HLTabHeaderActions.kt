@@ -14,9 +14,6 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.testTag
-import androidx.compose.ui.semantics.contentDescription
-import androidx.compose.ui.semantics.selected
-import androidx.compose.ui.semantics.semantics
 
 /** One action in a tab header or in the bar of a pushed page. Its role fixes its place, so every page puts the same symbol in the same spot. */
 class HLTabHeaderAction private constructor(
@@ -44,6 +41,9 @@ class HLTabHeaderAction private constructor(
 
         /** Choosing several entries. */
         select,
+
+        /** Searching the record. */
+        search,
 
         /** Sharing the page's object. */
         share,
@@ -76,6 +76,7 @@ class HLTabHeaderAction private constructor(
     companion object {
         const val fullScreenSymbol = "arrow.up.left.and.arrow.down.right"
         const val shareSymbol = "square.and.arrow.up"
+        const val searchSymbol = "magnifyingglass"
 
         /** The (i) of the page. Draws nothing when the content has nothing to say. */
         fun info(content: HLInfoContent, identifier: String) =
@@ -104,6 +105,10 @@ class HLTabHeaderAction private constructor(
 
         fun select(isOn: Boolean, onChange: (Boolean) -> Unit, identifier: String? = null) =
             HLTabHeaderAction(Role.select, "checklist", { localizedString("Select") }, identifier, isOn, Kind.Button { onChange(!isOn) })
+
+        /** The way into the search over the whole record. */
+        fun search(label: String, identifier: String? = null, action: () -> Unit) =
+            HLTabHeaderAction(Role.search, searchSymbol, { label }, identifier, false, Kind.Button(action))
 
         /** Sharing a text or a link. A file goes through the page that made it. */
         fun share(text: String, label: String? = null, identifier: String? = null) =

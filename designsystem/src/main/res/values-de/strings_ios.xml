@@ -333,7 +333,6 @@
     <string name="t_connect_garmin_to_see_your_body_battery_f614">Verbinde Garmin, um deine Body Battery zu sehen</string>
     <string name="t_connect_garmin_to_see_your_stress_level_aeaf">Verbinde Garmin, um dein Stresslevel zu sehen</string>
     <string name="t_connect_whoop_04ce">Mit WHOOP verbinden</string>
-    <string name="t_connect_withings_53fc">Mit Withings verbinden</string>
     <string name="t_connect_a_wearable_to_see_your_rmssd_cd0c">Verbinde ein Wearable, um deinen RMSSD zu sehen</string>
     <string name="t_connect_a_wearable_to_see_your_day_strai_b9b9">Verbinde ein Wearable, um deine Tagesbelastung zu sehen</string>
     <string name="t_connect_a_wearable_to_see_your_energy_ex_65f1">Verbinde ein Wearable, um deinen Energieumsatz zu sehen</string>
@@ -1466,7 +1465,7 @@
     <string name="t_this_action_cannot_be_undone_3d6a">Diese Aktion kann nicht rückgängig gemacht werden.</string>
     <string name="t_this_address_has_no_host_part_56ce">Diese Adresse hat keinen Host-Anteil.</string>
     <string name="t_this_app_version_doesn_t_know_this_measu_38b1">Diese App-Version kennt diesen Messwert noch nicht</string>
-    <string name="t_this_clears_the_transcript_on_this_iphon_919f">Das löscht den Verlauf auf diesem iPhone. Unterhaltungen, die auf deinem Server liegen, bleiben erhalten. Die löschst du unter „Frühere Unterhaltungen“.</string>
+    <string name="t_this_clears_the_transcript_on_this_iphon_919f">Das löscht den Verlauf auf diesem Telefon. Unterhaltungen, die auf deinem Server liegen, bleiben erhalten. Die löschst du unter „Frühere Unterhaltungen“.</string>
     <string name="t_this_device_needs_to_connect_to_the_rela_a1fa">Dieses Gerät muss neu verbunden werden, etwa nach einer Wiederherstellung.</string>
     <string name="t_this_dose_is_already_recorded_84aa">Diese Dosis ist schon erfasst.</string>
     <string name="t_this_is_still_being_processed_we_ll_retr_44cf">Wird noch verarbeitet. Wird automatisch erneut versucht.</string>
@@ -1684,8 +1683,8 @@
     <string name="t_your_doses_are_out_of_date_open_healthlo_9d1f">Deine Dosen sind nicht aktuell. Öffne HealthLog und versuch es dann noch einmal.</string>
     <string name="t_your_health_scores_ea44">Deine Gesundheitswerte</string>
     <string name="t_your_iphone_can_answer_privately_on_devi_2776">Dein iPhone kann privat auf dem Gerät antworten, oder die KI deines Servers gibt ausführlichere Antworten. Für den Server-Weg verlassen deine Werte das Gerät. Deine Wahl.</string>
-    <string name="t_your_iphone_has_no_on_device_coach_and_n_8408">Dein iPhone hat keinen On-Device-Coach, und es ist noch kein Server-KI-Anbieter konfiguriert. Richte einen Anbieter (oder deinen eigenen Schlüssel) ein, um den Coach zu nutzen.</string>
-    <string name="t_your_iphone_has_no_on_device_coach_your_a161">Dein iPhone hat keinen On-Device-Coach. Stattdessen kann dein konfigurierter Server-Anbieter antworten. Dafür verlassen deine Werte das Gerät. Stimme einmalig zu, um den Coach zu nutzen.</string>
+    <string name="t_your_iphone_has_no_on_device_coach_and_n_8408">Auf deinem Server ist noch kein KI-Anbieter konfiguriert. Richte einen ein, um den Coach zu nutzen.</string>
+    <string name="t_your_iphone_has_no_on_device_coach_your_a161">Der auf deinem Server konfigurierte Anbieter antwortet. Dafür verlassen deine Werte das Gerät. Stimme einmalig zu, um den Coach zu nutzen.</string>
     <string name="t_your_key_was_rejected_check_it_in_settin_6959">Dein Schlüssel wurde abgelehnt. Prüfe ihn in Einstellungen &gt; Assistent.</string>
     <string name="t_your_name_email_and_device_id_are_never_ea3b">Dein Name, deine E-Mail und deine Geräte-ID werden nie gesendet.</string>
     <string name="t_your_new_token_b3fa">Dein neues Token</string>
@@ -2653,13 +2652,13 @@
     <string name="demo_more_title">Demo</string>
     <string name="demo_unavailable_message">Verbinde dein eigenes HealthLog, um das zu nutzen.</string>
     <string name="demo_unavailable_title">In der Demo nicht verfügbar</string>
-    <string name="devices_vendorapp_brands">Zum Beispiel OMRON connect, Withings oder Beurer HealthManager Pro. Jede App, die Blutdruck in Apple Health schreibt, funktioniert.</string>
+    <string name="devices_vendorapp_brands">Zum Beispiel OMRON connect, Withings oder Beurer HealthManager Pro. Jede App, die Blutdruck in Health Connect schreibt, funktioniert.</string>
     <string name="devices_vendorapp_healthlink">Zugriff auf Health Connect</string>
-    <string name="devices_vendorapp_row_subtitle">Omron, Withings, Beurer und andere, über Apple Health</string>
+    <string name="devices_vendorapp_row_subtitle">Omron, Withings, Beurer und andere, über Health Connect</string>
     <string name="devices_vendorapp_row_title">Blutdruckmessgeräte</string>
     <string name="devices_vendorapp_step_measure">Miss mit deinem Gerät und seiner eigenen App.</string>
-    <string name="devices_vendorapp_step_pickup">HealthLog holt die Messungen aus Apple Health.</string>
-    <string name="devices_vendorapp_step_write">Erlaube in dieser App, Blutdruck in Apple Health zu schreiben.</string>
+    <string name="devices_vendorapp_step_pickup">HealthLog holt die Messungen aus Health Connect.</string>
+    <string name="devices_vendorapp_step_write">Erlaube in dieser App, Blutdruck in Health Connect zu schreiben.</string>
     <string name="devices_vendorapp_steps_title">So kommen deine Messungen an</string>
     <string name="devices_vendorapp_title">Hersteller-App</string>
     <string name="disclaimer_ack_consult_title">Im Zweifel zum Arzt</string>
@@ -3950,7 +3949,6 @@
     <string name="integration_byo_remove">Zugangsdaten entfernen</string>
     <string name="integration_byo_save">Zugangsdaten speichern</string>
     <string name="integration_byo_set">Eigene Zugangsdaten hinterlegt</string>
-    <string name="integration_byo_subtitle">Hinterlege deine eigene OAuth-Client-ID und dein Secret, um auf deiner eigenen Instanz zu verbinden.</string>
     <string name="integration_byo_title">Eigene Zugangsdaten</string>
     <string name="integration_connectprovider">%1$s verbinden</string>
     <string name="integration_dawarich_webonly">Verbinden im Web</string>
@@ -3987,7 +3985,6 @@
     <string name="t_integration_health_since_724f">Seit %1$s</string>
     <string name="t_integration_health_unavailable_c35d">Nicht verfügbar: %1$s</string>
     <string name="t_integration_oauth_alreadylinked_d954">Dieses %1$s-Konto ist schon mit einem anderen HealthLog-Profil verbunden. Melde dich mit dem Konto an, das zu diesem Profil gehört, oder trenne es zuerst vom anderen Profil.</string>
-    <string name="integration_oauth_howitworks">Du meldest dich im Browser beim Anbieter an, dein Passwort sieht HealthLog nie.</string>
     <string name="integration_overview_add">Hinzufügen</string>
     <string name="integration_overview_applehealth_devicecannotconnect">Dieses Gerät kann Apple Health nicht verbinden.</string>
     <string name="integration_overview_brings_apns">Mitteilungen auf dem iPhone</string>
@@ -4045,7 +4042,6 @@
     <string name="integration_sync_alreadyrunning">Deine Daten werden bereits abgeholt.</string>
     <string name="integration_sync_button">Jetzt synchronisieren</string>
     <string name="integration_sync_empty">Fertig. Drüben gab es nichts Neues.</string>
-    <string name="integration_sync_failed">Die Synchronisierung hat nicht geklappt. Versuch es später noch einmal.</string>
     <string name="integration_sync_nothinglanded">Nichts übernommen. Drüben ist beim Abholen etwas schiefgegangen.</string>
     <plurals name="t_integration_sync_partial_0d22"><item quantity="one">%1$s neuer Eintrag übernommen. Der Rest ist drüben nicht durchgelaufen.</item><item quantity="other">%1$s neue Einträge übernommen. Der Rest ist drüben nicht durchgelaufen.</item></plurals>
     <string name="integration_sync_queued">Deine Daten werden gleich abgeholt.</string>
@@ -4056,7 +4052,6 @@
     <string name="integration_test_button">Verbindung testen</string>
     <string name="integration_test_failed">Test fehlgeschlagen</string>
     <string name="integration_test_ok">Verbindung ok</string>
-    <string name="integration_test_ok_latency">Verbindung ok (%1$s ms)</string>
     <string name="intents_bp_loggedwithpulse">Blutdruck %1$s/%2$s mmHg und Puls %3$s bpm um %4$s eingetragen.</string>
     <string name="intents_bp_pulsenotsaved">Blutdruck %1$s/%2$s mmHg eingetragen. Der Puls ließ sich nicht sichern, bitte trag ihn in der App nach.</string>
     <string name="intents_diditake_nonescheduled">%1$s ist für heute nicht geplant.</string>
@@ -5546,10 +5541,6 @@
     <string name="more_nutrients_subtitle">Vitamine, Mineralstoffe, Wasser</string>
     <string name="t_ms_f785">ms</string>
     <string name="t_near_peak_d875">nahe Maximum</string>
-    <string name="nightscout_allowprivatehost">Privaten / LAN-Host zulassen</string>
-    <string name="nightscout_formintro">Gib die URL deiner Nightscout-Instanz und, falls erforderlich, einen API-Token ein. Sie werden verschlüsselt auf deinem Server gespeichert, nie auf diesem Telefon.</string>
-    <string name="nightscout_tokenplaceholder">API-Token (optional)</string>
-    <string name="nightscout_urlplaceholder">Instanz-URL (https://…)</string>
     <string name="notif_lockscreen_hidename_footer">Erinnerungen zeigen dann eine allgemeine Bezeichnung statt des Medikamentennamens.</string>
     <string name="notif_lockscreen_hidename_label">Medikamentenname verbergen</string>
     <string name="notif_lockscreen_privacy_title">Sperrbildschirm-Privatsphäre</string>

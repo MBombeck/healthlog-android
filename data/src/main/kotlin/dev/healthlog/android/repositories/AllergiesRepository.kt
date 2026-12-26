@@ -63,13 +63,14 @@ class AllergiesRepository(
         val key = IdempotencyKey()
         return writeAhead(OutboxKind.deleteAllergy, RecordsPayloads.DeleteAllergy(id), key, clientEntityId = id, hold = hold) {
             val deleted = api.send(APIRequest.delete<DeleteRecordResult>("/api/allergies/$id", idempotencyKey = key)).deleted
-            invalidate(listOf(CacheKey.Allergies))
+            swr?.dropEntries(listOf(id), from = listOf(CacheKey.Allergies))
             deleted
         }
     }
 
     suspend fun replayDelete(id: String, idempotencyKey: String) {
         api.send(APIRequest.delete<DeleteRecordResult>("/api/allergies/$id", idempotencyKey = IdempotencyKey(idempotencyKey)))
+        swr?.dropEntries(listOf(id), from = listOf(CacheKey.Allergies))
     }
 
     private suspend fun invalidate(keys: List<CacheKey>) {

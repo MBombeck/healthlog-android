@@ -131,6 +131,7 @@ class DailyBriefingStore(private val repo: InsightsRepository, private val swr: 
                             adopt(it, day)
                             isShowingStaleCache = true
                         }
+                        if (!state.error.isUnanswered) dropVisibleRead()
                         isLoading = false
                         error = state.error
                     }

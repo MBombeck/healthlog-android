@@ -78,7 +78,7 @@ suspend fun MeasurementsRepository.delete(id: String) {
     )
     writes.writeAhead(op) {
         deleteRequest(id, key)
-        invalidateAfterWriteAllKinds()
+        forgetDeleted(listOf(id))
     }
 }
 
@@ -91,7 +91,7 @@ internal fun MeasurementsRepository.Companion.refuseSyntheticRowID(id: String) {
 
 suspend fun MeasurementsRepository.replayDelete(id: String, idempotencyKey: String) {
     deleteRequest(id, IdempotencyKey(idempotencyKey))
-    invalidateAfterWriteAllKinds()
+    forgetDeleted(listOf(id))
 }
 
 /** [diastolicId] is the other half of a blood pressure. With it both rows are written. */
@@ -171,7 +171,7 @@ private suspend fun MeasurementsRepository.patchRequest(
 suspend fun MeasurementsRepository.deleteByExternalIDs(ids: List<String>) {
     if (ids.isEmpty()) return
     api.sendVoid(APIRequest.deleteWithBody<EmptyPayload, _>("/api/measurements/by-external-ids", ExternalIDBatch(ids)))
-    invalidateAfterWriteAllKinds()
+    swr?.dropEntries(ids, from = keysOfAllKinds(), idField = "externalUUID")
 }
 
 /** Everything that shows a reading of this kind: every list, every window, the start page and whether there are any at all. */
@@ -181,9 +181,16 @@ internal suspend fun MeasurementsRepository.invalidateAfterWrite(kind: MetricKin
 
 /** For a write that names only ids. */
 internal suspend fun MeasurementsRepository.invalidateAfterWriteAllKinds() {
-    val kinds = MetricKind.entries.flatMap { MeasurementSeriesWindows.keys(it) + MeasurementRecentLimits.kindScopedKeys(`for` = it) }
-    swr?.invalidate(commonKeys() + kinds)
+    swr?.invalidate(keysOfAllKinds())
 }
+
+/** Out of every stored list and chart. The figures counted from them are old. */
+internal suspend fun MeasurementsRepository.forgetDeleted(ids: List<String>) {
+    swr?.dropEntries(ids, from = keysOfAllKinds())
+}
+
+private fun MeasurementsRepository.keysOfAllKinds(): List<CacheKey> =
+    commonKeys() + MetricKind.entries.flatMap { MeasurementSeriesWindows.keys(it) + MeasurementRecentLimits.kindScopedKeys(`for` = it) }
 
 /** The day is that of the account, or the row would be another one than the start page reads. */
 private fun MeasurementsRepository.commonKeys(): List<CacheKey> = MeasurementRecentLimits.recentPageKeys + listOf(

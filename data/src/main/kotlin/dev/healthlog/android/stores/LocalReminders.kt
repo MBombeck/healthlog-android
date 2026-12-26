@@ -175,14 +175,16 @@ class LocalReminderFeed internal constructor(private val container: AppContainer
         val store = container.medicationsStore
         // A store that was just emptied says nothing about the reminders; `clear` does.
         val owner = container.ownerIDProvider()
-        if (!store.hasLoadedMedications || owner.isNullOrEmpty()) return
-        // Only the server can say that there is nothing to remind of any more.
-        if (store.isEmptyUnconfirmed) return
+        if (owner.isNullOrEmpty()) return
+        val isSwitchedOff = !container.moduleGate.isEnabled(ModuleKey.medications)
+        // Only the server can say that there is nothing to remind of any more. Without a list of its own what is planned stays.
+        val hasList = store.hasLoadedMedications && !(store.isEmptyUnconfirmed && store.medications.isEmpty())
+        if (!hasList && !isSwitchedOff) return
         val knowsToday = store.lastFreshTodayIntakesAt != null || store.todayIntakes.isNotEmpty()
         offered.value = ReminderSnapshot(
             ownerID = owner,
             accountTimeZone = store.profileTimeZone,
-            medications = if (container.moduleGate.isEnabled(ModuleKey.medications)) store.medications else emptyList(),
+            medications = if (isSwitchedOff) emptyList() else store.medications,
             resolved = if (knowsToday) MedicationReminderCompletion.resolvedSlots(store.todayIntakes) else null,
             resolvedAt = store.doseConfirmation.asOf,
             resolvedBeyondToday = beyondToday,

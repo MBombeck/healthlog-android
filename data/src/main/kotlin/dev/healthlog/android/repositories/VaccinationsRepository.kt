@@ -42,7 +42,7 @@ class VaccinationsRepository(private val api: APIClientProtocol, private val swr
 
     suspend fun delete(id: String) {
         api.sendVoid(APIRequest.delete<EmptyPayload>(path(id)))
-        swr?.invalidate(dependentKeys)
+        swr?.dropEntries(listOf(id), from = dependentKeys)
     }
 
     /** Brings a deleted dose back with its documents. Restoring one that is there changes nothing. */

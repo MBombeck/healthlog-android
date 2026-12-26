@@ -131,6 +131,10 @@ class DashboardLayoutStore(
                             layout = it
                             isShowingStaleCache = true
                         }
+                        if (state.error.deniesData) {
+                            layout = DashboardWidgetLayout.default
+                            isShowingStaleCache = false
+                        }
                         isLoading = false
                         error = state.error
                     }

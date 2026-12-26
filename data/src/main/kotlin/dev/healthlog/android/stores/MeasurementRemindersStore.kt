@@ -71,6 +71,7 @@ class MeasurementRemindersStore(private val repo: MeasurementReminderRepository,
                     }
                     is SWRState.Failed -> {
                         state.lastKnown?.let { reminders = it }
+                        if (!state.error.isUnanswered) reminders = emptyList()
                         error = state.error
                     }
                 }

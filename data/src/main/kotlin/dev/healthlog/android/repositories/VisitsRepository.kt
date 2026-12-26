@@ -47,7 +47,7 @@ class VisitsRepository(private val api: APIClientProtocol, private val swr: SWRC
     /** The server keeps it for a while, see [restore]; the reminder of a booked visit goes with it. */
     suspend fun delete(id: String) {
         api.sendVoid(APIRequest.delete<EmptyPayload>(path(id)))
-        swr?.invalidate(dependentKeys)
+        swr?.dropEntries(listOf(id), from = dependentKeys)
     }
 
     /** Brings a deleted visit back with everything filed against it. */

@@ -1,5 +1,6 @@
 package dev.healthlog.android.repositories
 
+import dev.healthlog.android.cache.CacheKey
 import dev.healthlog.android.cache.MutationKind
 import dev.healthlog.android.cache.SWRCoordinator
 import dev.healthlog.android.models.ComplianceDay
@@ -76,6 +77,10 @@ class MedicationsRepository(
 
     /** When [refreshReminderThresholds] last asked. */
     internal var reminderThresholdsAskedAt: Instant? = null
+
+    /** Alone among the keys of a dose it has rows with ids. The others only count. */
+    private val storedTodayIntakes: List<CacheKey>
+        get() = MutationKind.MedicationIntakeChange.affectedKeys.filterIsInstance<CacheKey.MedicationsTodayIntakes>()
 
     private suspend fun invalidateAfterIntakeReplay() {
         swr?.invalidate(MutationKind.MedicationIntakeChange.affectedKeys)
@@ -285,7 +290,10 @@ class MedicationsRepository(
             OutboxQueue.Payloads.DeleteIntake(medicationId, eventId, condition?.syncVersion, condition?.idempotencyKey, seen),
         )
         val op = OutboxQueue.Operation(kind = OutboxKind.deleteIntake, payload = payload, idempotencyKey = idempotencyKey.raw)
-        outbox.writeAhead(op) { deleteAsSeen(medicationId, eventId, condition, seen, late = !seen.isRecent(), idempotencyKey) }
+        outbox.writeAhead(op) {
+            deleteAsSeen(medicationId, eventId, condition, seen, late = !seen.isRecent(), idempotencyKey)
+            swr?.dropEntries(listOf(eventId), from = storedTodayIntakes)
+        }
     }
 
     /** Without the id of a row it is the undo of a dose whose answer was lost, see [takeBackOwnDose]. */
@@ -303,6 +311,7 @@ class MedicationsRepository(
             deleteByKey(medicationId, writeKey, seen, IdempotencyKey(idempotencyKey))
         } else {
             deleteAsSeen(medicationId, eventId, expected, seen, late = true, IdempotencyKey(idempotencyKey))
+            swr?.dropEntries(listOf(eventId), from = storedTodayIntakes)
         }
         invalidateAfterIntakeReplay()
     }

@@ -170,6 +170,10 @@ class MeasurementsStore(
                         recent = lastKnown
                         isShowingStaleCache = true
                     }
+                    if (!state.error.isUnanswered && mutationGeneration == loadGeneration) {
+                        recent = emptyList()
+                        isShowingStaleCache = false
+                    }
                     isLoading = false
                     error = state.error
                 }

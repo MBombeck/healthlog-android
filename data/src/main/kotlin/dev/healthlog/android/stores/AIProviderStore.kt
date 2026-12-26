@@ -53,6 +53,8 @@ class AIProviderStore(private val repo: AIProviderRepository, private val swr: S
                     }
                     is SWRState.Failed -> {
                         state.lastKnown?.let { adopt(it, isStale = true) }
+                        if (state.error.deniesData) config = null
+                        isShowingStaleCache = config != null
                         isLoading = false
                         error = state.error
                     }

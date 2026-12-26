@@ -150,7 +150,7 @@ class MoodRepository(
 
     private suspend fun deleteRequest(id: String, idempotencyKey: IdempotencyKey) {
         api.send(APIRequest.delete<EmptyResponse>("/api/mood-entries/$id", idempotencyKey = idempotencyKey))
-        invalidateMoodCaches()
+        swr?.dropEntries(listOf(id), from = MutationKind.MoodEntryChange.affectedKeys)
     }
 
     /** `PUT`: the route knows no `PATCH`. */

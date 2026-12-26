@@ -155,6 +155,8 @@ class SettingsStore(
                         }
                         is SWRState.Failed -> {
                             state.lastKnown?.let { adopt(it, isStale = true, sessionLease) }
+                            if (state.error.deniesData && sessionLease.isCurrent()) profile = null
+                            isShowingStaleCache = profile != null
                             if (sessionLease.isCurrent()) error = state.error
                         }
                     }

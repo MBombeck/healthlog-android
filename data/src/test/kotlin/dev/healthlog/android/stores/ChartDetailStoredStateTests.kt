@@ -133,6 +133,28 @@ class ChartDetailStoredStateTests : StoreTest() {
         assertNotNull(store.pageAgeCaption())
     }
 
+    /** Not this account's any more, or gone: with its age it would still be shown to the wrong person. */
+    @Test
+    fun `what the server denies does not stay, on any kind of page`() = onMain {
+        wire.countDown()
+        for (status in listOf(403, 404)) for (kind in listOf(MetricKind.weight, MetricKind.activeEnergy, MetricKind.bmi)) {
+            cache.invalidateAll()
+            val writtenAt = seed(age = 3600.0)
+            val rows = listOf(Measurement(id = "e", kind = MetricKind.activeEnergy, recordedAt = writtenAt.addingTimeInterval(-3600.0), value = MeasurementValue.Scalar(400.0)))
+            cache.write(CacheKey.MeasurementsRecentKind(type = "ACTIVE_ENERGY_BURNED:day", limit = 400), encodeJSON(rows), at = writtenAt)
+            val store = store(kind = kind, status = status)
+            store.showStoredStateIfEmpty(range = ChartDetailRange.month, limit = 400)
+            store.load()
+            val what = "$kind after $status"
+            assertNotNull(what, store.error)
+            assertEquals(what, emptyList<Double>(), store.drawn)
+            assertEquals(what, 0, store.recentInRange.size)
+            assertNull(what, store.latestPoint)
+            assertNull(what, store.pageAgeCaption())
+            assertFalse(what, store.dataState.hasValue)
+        }
+    }
+
     @Test
     fun `too old or only half there, the page waits for the server`() = onMain {
         for ((age, page) in listOf(2 * 86_400.0 to true, 3600.0 to false)) {

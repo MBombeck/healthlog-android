@@ -149,6 +149,9 @@ class LocalRemindersTest {
 
     @After
     fun stop() {
+        // They outlive the container, and wait for a main thread that is gone: a dose of the next test would never return.
+        OwnDoseWrite.onRecorded = null
+        OwnDoseWrite.onGivenUp = null
         HLClock.release()
         letGoOfMain()
         main.close()
@@ -165,9 +168,12 @@ class LocalRemindersTest {
         "/api/medications/med-1/intake" -> if (isDown) Answer(503) else Answer.data("""{"events":[],"meta":{"total":0,"limit":25,"offset":0}}""")
         "/api/medications" -> if (request.method == "POST") {
             Answer.data("""{"id":"med-2","name":"Magnesium","dose":"300 mg","active":true,"schedules":[]}""")
-        } else if (listIsDown) {
-            Answer(503)
-        } else Answer.data("""[{"id":"med-1","name":"Lisinopril","dose":"10 mg","active":true,"schedules":[{"windowStart":"08:00","windowEnd":"09:00","timesOfDay":["08:00"],"rrule":"FREQ=DAILY"}]}]""")
+        } else if (listIsDown || listStatus != 503) {
+            Answer(listStatus)
+        } else {
+            listGate?.await(5, TimeUnit.SECONDS)
+            Answer.data("""[{"id":"med-1","name":"Lisinopril","dose":"10 mg","active":true,"schedules":[{"windowStart":"08:00","windowEnd":"09:00","timesOfDay":["08:00"],"rrule":"FREQ=DAILY"}]}]""")
+        }
         "/api/medications/intake" -> if (request.method == "POST") {
             Answer.data("""{"id":"intake-1","medicationId":"med-1","scheduledFor":"${iso8601(eight)}","takenAt":"${iso8601(eight)}","status":"taken"}""")
         } else {
@@ -238,6 +244,74 @@ class LocalRemindersTest {
         container.localReminders?.settle()
         assertEquals(listOf("med-1"), phone.last?.medications?.map { it.id })
     }
+
+    /** An old empty list, and the server fails while a medication is entered: what stands there now is the person's own. */
+    @Test
+    fun `a medication entered beside a stored empty list gets its reminder`() = onMain {
+        val shelf = SWRCache.makeInMemory(context)
+        shelf.write(CacheKey.MedicationsList, "[]".encodeToByteArray())
+        listIsDown = true
+        val container = container(shelf = shelf)
+        container.medicationsStore.load(force = true)
+        assertEquals(MedicationsStore.WriteOutcome.Success, container.medicationsStore.create(MedicationsRepository.MedicationCreate(name = "Magnesium", dose = "300 mg")))
+        container.localReminders?.settle()
+        assertEquals(listOf("med-2"), phone.last?.medications?.map { it.id })
+    }
+
+    /** Holds the answer to the list of medications. */
+    @Volatile
+    private var listGate: CountDownLatch? = null
+
+    /** What the reminders keep on their own is touched only by a list that was read: every order in which it can be missing. */
+    @Test
+    fun `as long as no list is read no alarm is touched, whatever else arrives`() = onMain {
+        val files = folder.newFolder()
+        val shelf = SWRCache.makeInMemory(context)
+        val first = container(files, shelf)
+        first.refreshForReminders()
+        // The dose makes the stored list old, and the row may be gone altogether by the next start.
+        first.medicationsStore.markIntakeQuick(first.medicationsStore.derivedTodayIntakes.single().id, IntakeStatus.taken)
+        first.localReminders?.settle()
+        shelf.remove(listOf(CacheKey.MedicationsList))
+
+        for ((what, gate) in listOf("the list fails" to null, "the list is slow" to CountDownLatch(1))) {
+            phone.told.clear()
+            listIsDown = gate == null
+            listGate = gate
+            val restarted = container(files, shelf)
+            val load = launch { restarted.refreshForReminders() }
+            val store = restarted.medicationsStore
+            repeat(500) { if (store.lastFreshTodayIntakesAt == null) delay(5) }
+            assertTrue("$what: the doses are there", store.todayIntakes.isNotEmpty())
+            if (gate == null) load.join()
+            restarted.localReminders?.settle()
+            assertEquals(what, emptyList<String>(), phone.told.filter { it == "update" || it == "clear" })
+            listGate = null
+            gate?.countDown()
+            load.join()
+            restarted.localReminders?.settle()
+            if (gate != null) assertEquals("$what: with the list the plan follows", listOf("med-1"), phone.last?.medications?.map { it.id })
+        }
+    }
+
+    /** The one refusal that takes the list from the page: the alarms of the phone stand until somebody says what is to be taken. */
+    @Test
+    fun `a list the server denies takes no alarm`() = onMain {
+        val container = container()
+        container.refreshForReminders()
+        phone.told.clear()
+        listStatus = 403
+        container.refreshForReminders()
+        assertEquals(emptyList<String>(), phone.told.filter { it == "clear" })
+        assertTrue("an empty plan reached them", phone.last?.medications?.isNotEmpty() != false)
+        // Switched off is such a word, with or without a list.
+        container.moduleGate.applyDisabled(wireKey = "medications")
+        container.localReminders?.settle()
+        assertEquals(emptyList<Any>(), phone.last?.medications)
+    }
+
+    @Volatile
+    private var listStatus = 503
 
     /** The list could not be read, a new medication was entered, and the next start has no connection. */
     @Test

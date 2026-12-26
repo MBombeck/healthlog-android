@@ -79,6 +79,14 @@ sealed class HLError : Exception(null, null, false, false) {
             else -> false
         }
 
+    /** Nobody answered, so what the phone still has is the best there is. */
+    val isUnanswered: Boolean
+        get() = this is Network || this == Offline || this == Canceled || this == ServerNotConfigured
+
+    /** Not this account's (any more), or gone. What the phone still has of it must not be shown again. */
+    val deniesData: Boolean
+        get() = this is Server && status in listOf(403, 404, 410) || this is ModuleDisabled || this is AiUnavailable
+
     val isModuleDisabled: Boolean
         get() = this is ModuleDisabled
 

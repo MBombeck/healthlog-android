@@ -92,6 +92,7 @@ private suspend fun ChartDetailStore.runFanOut(currentRange: ChartDetailRange) {
     } catch (cancellation: CancellationException) {
         throw cancellation
     } catch (failure: Exception) {
+        dropDenied(after = failure)
         error = failure.asHLError()
     } finally {
         // On every way out, or the page waits for ever.
@@ -167,6 +168,7 @@ private suspend fun ChartDetailStore.runBMIFanOut(currentRange: ChartDetailRange
     } catch (failure: Exception) {
         HLLog.api.warning("ChartDetail: BMI weight-series fetch failed")
         latestRawMeasurement = null
+        dropDenied(after = failure)
         recordLoadFailure(failure)
     }
 }

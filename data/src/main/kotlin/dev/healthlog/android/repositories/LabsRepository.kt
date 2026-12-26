@@ -117,12 +117,13 @@ class LabsRepository(
         val key = IdempotencyKey()
         writeAhead(OutboxKind.deleteLab, LabsOutboxPayloads.DeleteLab(id), key, clientEntityId = id) {
             api.send(APIRequest.delete<DeletedFlagResponse>("/api/labs/$id", idempotencyKey = key))
-            invalidate(listOf(CacheKey.LabsResults))
+            swr?.dropEntries(listOf(id), from = listOf(CacheKey.LabsResults))
         }
     }
 
     suspend fun replayDeleteLab(id: String, idempotencyKey: String) {
         api.send(APIRequest.delete<DeletedFlagResponse>("/api/labs/$id", idempotencyKey = IdempotencyKey(idempotencyKey)))
+        swr?.dropEntries(listOf(id), from = listOf(CacheKey.LabsResults))
     }
 
     /** Takes deletions back. Answers how many. */
@@ -176,12 +177,13 @@ class LabsRepository(
         val key = IdempotencyKey()
         writeAhead(OutboxKind.deleteBiomarker, LabsOutboxPayloads.DeleteBiomarker(id), key, clientEntityId = id) {
             api.send(APIRequest.delete<DeletedFlagResponse>("/api/biomarkers/$id", idempotencyKey = key))
-            invalidate(listOf(CacheKey.Biomarkers, CacheKey.LabsResults))
+            swr?.dropEntries(listOf(id), from = listOf(CacheKey.Biomarkers, CacheKey.LabsResults))
         }
     }
 
     suspend fun replayDeleteBiomarker(id: String, idempotencyKey: String) {
         api.send(APIRequest.delete<DeletedFlagResponse>("/api/biomarkers/$id", idempotencyKey = IdempotencyKey(idempotencyKey)))
+        swr?.dropEntries(listOf(id), from = listOf(CacheKey.Biomarkers, CacheKey.LabsResults))
     }
 
     internal suspend fun invalidate(keys: List<CacheKey>) {

@@ -140,6 +140,46 @@ class SWRCoordinatorTest {
     }
 
     @Test
+    fun `only where nobody answered the last answer still stands`() = runBlocking {
+        for (error in listOf(HLError.Offline, HLError.Network(HLError.Underlying.Timeout), HLError.Network(HLError.Underlying.ConnectionLost))) {
+            read("a")
+            assertEquals(SWRState.Failed(error, lastKnown = listOf("a")), swr.observe<List<String>>(key, forceRevalidate = true) { throw error }.toList().last())
+        }
+        val broken = HLError.Server(500, null, "boom")
+        assertEquals("nobody would know how old it is", SWRState.Failed(broken, lastKnown = null), swr.observe<List<String>>(key, forceRevalidate = true) { throw broken }.toList().last())
+        connection.online = false
+        assertEquals("a server that is broken today says nothing about the row", SWRState.Cached(listOf("a"), age = 0.0), restarted().sees(key).first())
+    }
+
+    /** Not this account's any more, or gone: a start without a connection must not show it either. */
+    @Test
+    fun `what the server denies leaves the phone`() = runBlocking {
+        val denials = listOf(
+            HLError.Server(403, "auth.forbidden", "no"), HLError.Server(404, null, "gone"), HLError.Server(410, null, "gone"), HLError.ModuleDisabled("medications"),
+        )
+        val ways: List<suspend (HLError) -> Any?> = listOf(
+            { error -> swr.observe<List<String>>(key, forceRevalidate = true) { throw error }.toList().last().also { assertEquals(SWRState.Failed(error, lastKnown = null), it) } },
+            { error -> runCatching { swr.fetchCachingFirst<List<String>>(key, forceRevalidate = true) { throw error } }.exceptionOrNull().also { assertEquals(error, it) } },
+        )
+        for (error in denials) for (way in ways) {
+            read("a")
+            way(error)
+            assertNull("$error", shelf.readPayload(key))
+        }
+    }
+
+    /** The page wrote what it knows better while the question was on its way. */
+    @Test
+    fun `a denial from before a change takes nothing`() = runBlocking {
+        read("a")
+        swr.observe<List<String>>(key, forceRevalidate = true) {
+            swr.writeThrough(key, listOf("b"))
+            throw HLError.Server(404, null, "gone")
+        }.toList()
+        assertEquals(listOf("b"), swr.peek<List<String>>(key)?.value)
+    }
+
+    @Test
     fun `two readers at once are one request`() = runBlocking {
         val asked = AtomicInteger()
         val gate = CompletableDeferred<Unit>()

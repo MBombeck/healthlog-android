@@ -91,7 +91,7 @@ class SWRCoordinator(
      * Those of them that were changed since. The pages know better than their
      * row, which would bring back a deleted entry. It is for the next process.
      */
-    private val outdatedHere = mutableSetOf<String>()
+    internal val outdatedHere = mutableSetOf<String>()
 
     /** When the request behind the last value of a key left, see [askedAt]. Only the moment; the first answer of the next account replaces it. */
     internal val requestedAt = mutableMapOf<String, Instant>()
@@ -148,7 +148,9 @@ class SWRCoordinator(
         } catch (error: Exception) {
             // After a sign-out neither the failure nor the last known value of the account before goes into a cleared store.
             if (sessionEpoch != epoch) return@flow
-            SWRState.Failed(error as? HLError ?: HLError.Unknown(error.toString()), lastKnown = cached?.value)
+            val failure = error as? HLError ?: HLError.Unknown(error.toString())
+            // An answer that is a refusal or a breakdown is not "no connection": only then the last value still stands.
+            SWRState.Failed(failure, lastKnown = cached?.value.takeIf { failure.isUnanswered })
         }
         emit(state)
     }
@@ -288,6 +290,24 @@ class SWRCoordinator(
     suspend fun remove(keys: List<CacheKey>) {
         invalidate(keys)
         withContext(isolation) { tryOrNull { cache().remove(keys) } ?: HLLog.cache.warning("Cache remove failed") }
+    }
+
+    /**
+     * What was deleted on the server leaves the stored lists at once: they are
+     * all that a start without a connection shows. Then as after any change.
+     */
+    suspend fun dropEntries(ids: Collection<String>, from: List<CacheKey>, idField: String = "id") {
+        withContext(isolation) {
+            // What is on its way still has the entry.
+            from.forEach(::bumpWriteGeneration)
+            settlePendingWrites(from)
+            for (key in from) {
+                val row = tryOrNull { cache().readPayload(key) } ?: continue
+                val left = withContext(Dispatchers.Default) { StoredEntries.without(ids, row.value, idField) } ?: continue
+                tryOrNull { cache().write(key, left, at = row.updatedAt) } ?: remove(listOf(key))
+            }
+        }
+        invalidate(from)
     }
 
     /** After a change: the next read asks the server. The rows stay for a start without a connection. */

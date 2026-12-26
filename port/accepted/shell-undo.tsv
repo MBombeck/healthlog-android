@@ -16,9 +16,10 @@
 32 773 338 44	id=more.row.medical_sources role=button label=Medical sources, Guidelines, reference ranges, methods actionable=True
 16 849 370 15	role=staticText label=Records & achievements heading=True
 32 881 338 44	id=more.row.timeline role=button label=Timeline, Conditions, medications and values over time actionable=True
-32 941 338 44	id=more.row.achievements role=button label=Achievements, Badges, milestones actionable=True
-32 1001 338 44	id=more.row.workouts role=button label=Workouts, Workouts from Health Connect actionable=True
-32 1061 338 44	id=more.row.measurements role=button label=Measurements, Every reading, newest first actionable=True
+32 941 338 44	id=more.row.personal_records role=button label=Personal records, Best values, streaks, milestones actionable=True
+32 1001 338 44	id=more.row.achievements role=button label=Achievements, Badges, milestones actionable=True
+32 1061 338 44	id=more.row.workouts role=button label=Workouts, Workouts from Health Connect actionable=True
+32 1121 338 44	id=more.row.measurements role=button label=Measurements, Every reading, newest first actionable=True
 84 727 234 52	id=hl.undoToast role=button label=Lisinopril 10 mg. Undo available for 600 seconds. actionable=True actions=['Undo']
 247 740 63 26	id=hl.undoToast.undo role=button label=Undo actionable=True
 25 795 77 53	id=house role=button label=Home actionable=True
@@ -54,12 +55,14 @@
 16 849 370 15	text=Records & achievements lines=1
 70 886 60 18	text=Timeline lines=1
 70 906 256 14	text=Conditions, medications and values over time lines=1
-70 946 100 18	text=Achievements lines=1
-70 966 109 14	text=Badges, milestones lines=1
-70 1006 67 18	text=Workouts lines=1
-70 1026 174 14	text=Workouts from Health Connect lines=1
-70 1066 105 18	text=Measurements lines=1
-70 1086 151 14	text=Every reading, newest first lines=1
+70 946 119 18	text=Personal records lines=1
+70 966 180 14	text=Best values, streaks, milestones lines=1
+70 1006 100 18	text=Achievements lines=1
+70 1026 109 14	text=Badges, milestones lines=1
+70 1066 67 18	text=Workouts lines=1
+70 1086 174 14	text=Workouts from Health Connect lines=1
+70 1126 105 18	text=Measurements lines=1
+70 1146 151 14	text=Every reading, newest first lines=1
 128 744 111 18	text=Lisinopril 10 mg lines=1
 259 744 39 18	text=Undo lines=1
 # germanLargestFont
@@ -80,9 +83,10 @@
 32 1722 338 146	id=more.row.medical_sources role=button label=Medizinische Quellen, Leitlinien, Referenzbereiche, Methoden actionable=True
 16 1899 370 30	role=staticText label=Rekorde & Erfolge heading=True
 32 1945 338 146	id=more.row.timeline role=button label=Zeitleiste, Erkrankungen, Medikamente und Werte im Verlauf actionable=True
-32 2107 338 114	id=more.row.achievements role=button label=Erfolge, Abzeichen, Meilensteine actionable=True
-32 2236 338 146	id=more.row.workouts role=button label=Trainings, Trainings aus Health Connect actionable=True
-32 2398 338 146	id=more.row.measurements role=button label=Messungen, Alle Messwerte, neueste zuerst actionable=True
+32 2107 338 146	id=more.row.personal_records role=button label=Persönliche Rekorde, Bestwerte, Serien, Meilensteine actionable=True
+32 2268 338 114	id=more.row.achievements role=button label=Erfolge, Abzeichen, Meilensteine actionable=True
+32 2398 338 114	id=more.row.workouts role=button label=Trainings, Trainings aus Health Connect actionable=True
+32 2528 338 146	id=more.row.measurements role=button label=Messungen, Alle Messwerte, neueste zuerst actionable=True
 16 723 370 56	id=hl.undoToast role=button label=Lisinopril 10 mg. Rückgängig verfügbar für 600 Sekunden. actionable=True actions=['Rückgängig']
 208 731 170 40	id=hl.undoToast.undo role=button label=Rückgängig actionable=True
 25 795 77 53	id=house role=button label=Dashboard actionable=True
@@ -106,7 +110,7 @@
 32 1060 139 32	text=Dokumente lines=1
 32 1094 275 29	text=Arztbriefe, Befunde, Scans lines=1
 32 1190 124 32	text=Ernährung lines=1
-32 1224 301 61	text=Vitamine, Mineralstoffe, Wasser lines=2
+32 1224 307 61	text=Vitamine, Mineralstoffe, Wasser lines=2
 32 1351 92 32	text=Umwelt lines=1
 32 1386 244 29	text=Wetter, Standortkontext lines=1
 32 1481 301 32	text=Seelisches Wohlbefinden lines=1
@@ -118,12 +122,14 @@
 16 1899 370 30	text=Rekorde & Erfolge lines=1
 32 1996 110 32	text=Zeitleiste lines=1
 32 2030 301 61	text=Erkrankungen, Medikamente und Werte im Verlauf lines=2
-32 2157 85 32	text=Erfolge lines=1
-32 2192 251 29	text=Abzeichen, Meilensteine lines=1
-32 2287 109 32	text=Trainings lines=1
-32 2321 301 61	text=Trainings aus Health Connect lines=2
-32 2449 140 32	text=Messungen lines=1
-32 2483 307 61	text=Alle Messwerte, neueste zuerst lines=2
+32 2157 244 32	text=Persönliche Rekorde lines=1
+32 2192 307 61	text=Bestwerte, Serien, Meilensteine lines=2
+32 2319 85 32	text=Erfolge lines=1
+32 2353 251 29	text=Abzeichen, Meilensteine lines=1
+32 2449 109 32	text=Trainings lines=1
+32 2483 304 29	text=Trainings aus Health Connect lines=1
+32 2578 140 32	text=Messungen lines=1
+32 2613 307 61	text=Alle Messwerte, neueste zuerst lines=2
 74 735 126 32	text=Lisinopril 10 mg lines=1
 220 735 146 32	text=Rückgängig lines=1
 # germanLight
@@ -144,9 +150,10 @@
 32 773 338 44	id=more.row.medical_sources role=button label=Medizinische Quellen, Leitlinien, Referenzbereiche, Methoden actionable=True
 16 849 370 15	role=staticText label=Rekorde & Erfolge heading=True
 32 881 338 50	id=more.row.timeline role=button label=Zeitleiste, Erkrankungen, Medikamente und Werte im Verlauf actionable=True
-32 947 338 44	id=more.row.achievements role=button label=Erfolge, Abzeichen, Meilensteine actionable=True
-32 1007 338 44	id=more.row.workouts role=button label=Trainings, Trainings aus Health Connect actionable=True
-32 1067 338 44	id=more.row.measurements role=button label=Messungen, Alle Messwerte, neueste zuerst actionable=True
+32 947 338 44	id=more.row.personal_records role=button label=Persönliche Rekorde, Bestwerte, Serien, Meilensteine actionable=True
+32 1007 338 44	id=more.row.achievements role=button label=Erfolge, Abzeichen, Meilensteine actionable=True
+32 1067 338 44	id=more.row.workouts role=button label=Trainings, Trainings aus Health Connect actionable=True
+32 1127 338 44	id=more.row.measurements role=button label=Messungen, Alle Messwerte, neueste zuerst actionable=True
 61 727 279 52	id=hl.undoToast role=button label=Lisinopril 10 mg. Rückgängig verfügbar für 600 Sekunden. actionable=True actions=['Rückgängig']
 224 740 108 26	id=hl.undoToast.undo role=button label=Rückgängig actionable=True
 25 795 77 53	id=house role=button label=Dashboard actionable=True
@@ -182,12 +189,14 @@
 16 849 370 15	text=Rekorde & Erfolge lines=1
 70 881 65 18	text=Zeitleiste lines=1
 70 901 277 30	text=Erkrankungen, Medikamente und Werte im Verlauf lines=2
-70 952 51 18	text=Erfolge lines=1
-70 972 137 14	text=Abzeichen, Meilensteine lines=1
-70 1012 65 18	text=Trainings lines=1
-70 1032 167 14	text=Trainings aus Health Connect lines=1
-70 1072 82 18	text=Messungen lines=1
-70 1092 176 14	text=Alle Messwerte, neueste zuerst lines=1
+70 952 144 18	text=Persönliche Rekorde lines=1
+70 972 177 14	text=Bestwerte, Serien, Meilensteine lines=1
+70 1012 51 18	text=Erfolge lines=1
+70 1032 137 14	text=Abzeichen, Meilensteine lines=1
+70 1072 65 18	text=Trainings lines=1
+70 1092 167 14	text=Trainings aus Health Connect lines=1
+70 1132 82 18	text=Messungen lines=1
+70 1152 176 14	text=Alle Messwerte, neueste zuerst lines=1
 105 744 111 18	text=Lisinopril 10 mg lines=1
 236 744 84 18	text=Rückgängig lines=1
 # koreanLight
@@ -208,9 +217,10 @@
 32 782 338 44	id=more.row.medical_sources role=button label=의학 출처, 가이드라인, 참고 범위, 방법 actionable=True
 16 858 370 19	role=staticText label=기록 및 업적 heading=True
 32 893 338 44	id=more.row.timeline role=button label=타임라인, 질환, 약, 수치의 흐름 actionable=True
-32 953 338 44	id=more.row.achievements role=button label=업적, 배지, 마일스톤 actionable=True
-32 1013 338 44	id=more.row.workouts role=button label=운동, Health Connect의 운동 actionable=True
-32 1073 338 44	id=more.row.measurements role=button label=측정, 모든 측정값, 최신순 actionable=True
+32 953 338 44	id=more.row.personal_records role=button label=개인 기록, 최고 기록, 연속 기록, 마일스톤 actionable=True
+32 1013 338 44	id=more.row.achievements role=button label=업적, 배지, 마일스톤 actionable=True
+32 1073 338 44	id=more.row.workouts role=button label=운동, Health Connect의 운동 actionable=True
+32 1133 338 44	id=more.row.measurements role=button label=측정, 모든 측정값, 최신순 actionable=True
 74 727 254 52	id=hl.undoToast role=button label=Lisinopril 10 mg. 600초 동안 실행 취소할 수 있어요. actionable=True actions=['실행 취소']
 237 738 83 30	id=hl.undoToast.undo role=button label=실행 취소 actionable=True
 25 795 77 53	id=house role=button label=홈 actionable=True
@@ -246,11 +256,13 @@
 16 858 370 19	text=기록 및 업적 lines=1
 70 894 55 22	text=타임라인 lines=1
 70 918 107 18	text=질환, 약, 수치의 흐름 lines=1
-70 954 28 22	text=업적 lines=1
-70 978 74 18	text=배지, 마일스톤 lines=1
-70 1014 28 22	text=운동 lines=1
-70 1038 125 18	text=Health Connect의 운동 lines=1
-70 1074 28 22	text=측정 lines=1
-70 1098 100 18	text=모든 측정값, 최신순 lines=1
+70 954 59 22	text=개인 기록 lines=1
+70 978 155 18	text=최고 기록, 연속 기록, 마일스톤 lines=1
+70 1014 28 22	text=업적 lines=1
+70 1038 74 18	text=배지, 마일스톤 lines=1
+70 1074 28 22	text=운동 lines=1
+70 1098 125 18	text=Health Connect의 운동 lines=1
+70 1134 28 22	text=측정 lines=1
+70 1158 100 18	text=모든 측정값, 최신순 lines=1
 118 744 111 18	text=Lisinopril 10 mg lines=1
 249 742 59 22	text=실행 취소 lines=1

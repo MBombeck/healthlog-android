@@ -1,7 +1,6 @@
 package dev.healthlog.android.screens.dashboard
 
 import dev.healthlog.android.screens.dashboard.tiles.VorsorgeNextDue
-import dev.healthlog.android.screens.insights.InsightsSpecialPage
 import dev.healthlog.android.stores.AppContainer
 import dev.healthlog.android.stores.SettingsIntegrationRoute
 import dev.healthlog.android.stores.SettingsRoute
@@ -31,9 +30,7 @@ class TodayHeroActionPerformer(private val container: AppContainer, private val 
             TodayHeroActionRoute.CheckupsList -> doors.openCheckups(null)
             is TodayHeroActionRoute.Visit -> doors.openCheckups(route.id)
             TodayHeroActionRoute.InsightsOverview -> router.requestInsightsOverview()
-            is TodayHeroActionRoute.Insights ->
-                // The browser still has the workouts.
-                if (route.slug == InsightsSpecialPage.workouts.slug) doors.openWeb("/insights/${route.slug}") else router.openInsights(route.slug)
+            is TodayHeroActionRoute.Insights -> router.openInsights(route.slug)
             TodayHeroActionRoute.None -> Unit
         }
     }

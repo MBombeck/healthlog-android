@@ -1385,7 +1385,7 @@
     <string name="t_swimming_5423">Swimming</string>
     <string name="t_switch_and_sign_in_again_7908">Switch and sign in again</string>
     <string name="t_sync_from_881d">Values from</string>
-    <string name="t_sync_from_apple_health_fa70">Bring in from Apple Health</string>
+    <string name="t_sync_from_apple_health_fa70">Bring in from Health Connect</string>
     <string name="t_sync_issues_4afa">Connection problems</string>
     <string name="t_sync_now_885e">Sync now</string>
     <string name="t_synced_from_apple_watch_b7d0">Comes from Apple Watch</string>
@@ -1643,7 +1643,7 @@
     <string name="t_workout_effort_419e">Workout effort</string>
     <string name="t_workout_strain_9522">Workout strain</string>
     <string name="t_workouts_f6de">Workouts</string>
-    <string name="t_workouts_appear_here_as_soon_as_apple_wa_7583">Workouts appear here as soon as Apple Watch or Withings reports one.</string>
+    <string name="t_workouts_appear_here_as_soon_as_apple_wa_7583">Workouts appear here as soon as Health Connect or Withings reports one.</string>
     <string name="t_workouts_from_apple_health_75b0">Workouts from Health Connect</string>
     <string name="t_wrist_temp_924c">Wrist temp</string>
     <string name="t_wrist_temperature_304e">Wrist temperature</string>
@@ -5689,9 +5689,9 @@
     <string name="nutrients_energybalance_title">Energy balance</string>
     <string name="nutrients_energybalance_trendmeta">Average of the last seven days: what you ate minus resting and active energy.</string>
     <string name="nutrients_list_empty_moduleoff_action">Switch nutrients on</string>
-    <string name="nutrients_list_empty_moduleoff_message">While the nutrients module is off, HealthLog never asks Apple Health for vitamins, minerals, water or caffeine.</string>
+    <string name="nutrients_list_empty_moduleoff_message">While the nutrients module is off, HealthLog never asks Health Connect for vitamins, minerals, water or caffeine.</string>
     <string name="nutrients_list_empty_moduleoff_title">Nutrients are switched off</string>
-    <string name="nutrients_list_empty_subtitle">Once Apple Health has vitamin, mineral or water data, your daily totals appear here.</string>
+    <string name="nutrients_list_empty_subtitle">Once Health Connect has vitamin, mineral or water data, your daily totals appear here.</string>
     <string name="nutrients_list_empty_title">No nutrient data yet</string>
     <plurals name="t_nutrients_list_empty_window_9e77"><item quantity="one">The last day was checked.</item><item quantity="other">The last %1$s days were checked.</item></plurals>
     <string name="nutrients_list_section_today">Daily totals</string>

@@ -1385,7 +1385,7 @@
     <string name="t_swimming_5423">游泳</string>
     <string name="t_switch_and_sign_in_again_7908">切换并重新登录</string>
     <string name="t_sync_from_881d">起始日期</string>
-    <string name="t_sync_from_apple_health_fa70">从 Apple 健康导入</string>
+    <string name="t_sync_from_apple_health_fa70">从 Health Connect 导入</string>
     <string name="t_sync_issues_4afa">连接问题</string>
     <string name="t_sync_now_885e">立即同步</string>
     <string name="t_synced_from_apple_watch_b7d0">来自 Apple Watch</string>
@@ -1643,7 +1643,7 @@
     <string name="t_workout_effort_419e">训练努力度</string>
     <string name="t_workout_strain_9522">训练负荷</string>
     <string name="t_workouts_f6de">运动</string>
-    <string name="t_workouts_appear_here_as_soon_as_apple_wa_7583">Apple Watch 或 Withings 一上报训练，就会显示在这里。</string>
+    <string name="t_workouts_appear_here_as_soon_as_apple_wa_7583">Health Connect 或 Withings 一上报训练，就会显示在这里。</string>
     <string name="t_workouts_from_apple_health_75b0">来自 Health Connect 的训练</string>
     <string name="t_wrist_temp_924c">手腕温度</string>
     <string name="t_wrist_temperature_304e">手腕温度</string>
@@ -5689,9 +5689,9 @@
     <string name="nutrients_energybalance_title">能量平衡</string>
     <string name="nutrients_energybalance_trendmeta">最近七天的平均：摄入减去静息与活动能量。</string>
     <string name="nutrients_list_empty_moduleoff_action">开启营养素</string>
-    <string name="nutrients_list_empty_moduleoff_message">营养素模块关闭期间，HealthLog 不会向 Apple Health 请求维生素、矿物质、水或咖啡因数据。</string>
+    <string name="nutrients_list_empty_moduleoff_message">营养素模块关闭期间，HealthLog 不会向 Health Connect 请求维生素、矿物质、水或咖啡因数据。</string>
     <string name="nutrients_list_empty_moduleoff_title">营养素已关闭</string>
-    <string name="nutrients_list_empty_subtitle">一旦 Apple Health 有维生素、矿物质或水数据，每日合计就会显示在这里。</string>
+    <string name="nutrients_list_empty_subtitle">一旦 Health Connect 有维生素、矿物质或水数据，每日合计就会显示在这里。</string>
     <string name="nutrients_list_empty_title">还没有营养素数据</string>
     <plurals name="t_nutrients_list_empty_window_9e77"><item quantity="other">已核查最近 %1$s 天。</item></plurals>
     <string name="nutrients_list_section_today">每日合计</string>

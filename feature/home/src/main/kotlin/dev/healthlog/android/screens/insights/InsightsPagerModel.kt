@@ -143,7 +143,7 @@ class InsightsPagerModel {
         pendingCategoryTarget = null
         pendingMetricTarget = when {
             kind != null -> InsightsTabSelection.Metric(kind)
-            page != null && page in InsightsContainerScreen.specialPages -> InsightsTabSelection.Special(page)
+            page != null -> InsightsTabSelection.Special(page)
             else -> null
         }
         if (pendingMetricTarget == null) {

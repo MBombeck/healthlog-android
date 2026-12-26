@@ -1,0 +1,24 @@
+# englishDark
+16 74 151 41	id=insights.page.header.title.workouts role=staticText label=Workouts heading=True
+342 74 44 44	id=insights.workouts.info role=button label=About Workouts actionable=True
+16 134 370 120	id=skeleton.rect role=other label=Loading
+16 74 151 41	text=Workouts
+16 74 151 41	text=Workouts lines=1
+# germanLargestFont
+16 74 175 49	id=insights.page.header.title.workouts role=staticText label=Trainings heading=True
+322 131 64 64	id=insights.workouts.info role=button label=Info zu Trainings actionable=True
+16 211 370 120	id=skeleton.rect role=other label=Wird geladen
+16 74 175 49	text=Trainings
+16 74 175 49	text=Trainings lines=1
+# germanLight
+16 74 145 41	id=insights.page.header.title.workouts role=staticText label=Trainings heading=True
+342 74 44 44	id=insights.workouts.info role=button label=Info zu Trainings actionable=True
+16 134 370 120	id=skeleton.rect role=other label=Wird geladen
+16 74 145 41	text=Trainings
+16 74 145 41	text=Trainings lines=1
+# koreanLight
+16 74 63 50	id=insights.page.header.title.workouts role=staticText label=운동 heading=True
+342 74 44 44	id=insights.workouts.info role=button label=운동 정보 actionable=True
+16 140 370 120	id=skeleton.rect role=other label=불러오는 중
+16 74 63 50	text=운동
+16 74 63 50	text=운동 lines=1

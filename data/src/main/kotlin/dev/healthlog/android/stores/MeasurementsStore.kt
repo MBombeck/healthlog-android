@@ -12,6 +12,9 @@ import dev.healthlog.android.models.Measurement
 import dev.healthlog.android.models.MeasurementPatch
 import dev.healthlog.android.models.MeasurementValue
 import dev.healthlog.android.models.MetricKind
+import dev.healthlog.android.models.PersonalRecord
+import dev.healthlog.android.models.PersonalRecordDTO
+import dev.healthlog.android.models.TimeBucket
 import dev.healthlog.android.repositories.MeasurementsRepository
 import dev.healthlog.android.repositories.completed
 import dev.healthlog.android.repositories.fetchRecentDirect
@@ -75,7 +78,7 @@ class MeasurementsStore(
     /** For the widget. */
     var onRecentDidChange: ((List<Measurement>) -> Unit)? = null
 
-    /** A reading that was saved just now, before it counts for a record. The page of the records may celebrate it. */
+    /** A reading that was saved just now. `AppContainer` celebrates it when it beats a record. */
     var onCaptured: ((Measurement) -> Unit)? = null
 
     /** Steps by day. In [recent] they push each other out. */
@@ -263,9 +266,58 @@ class MeasurementsStore(
         isShowingStaleCache = false
         lastUpdatedAt = null
     }
+
+    // MARK: - Personal-record detection
+
+    companion object {
+        /**
+         * The record to celebrate for a reading that was just saved, null when it
+         * beats none. The direction of the kept records says what is better. The
+         * first reading of a kind is none, nor is one as good as the best, nor
+         * blood pressure, whose two values the server compares.
+         */
+        fun makeCelebrationEvent(`for`: Measurement, snapshot: List<PersonalRecord>, now: Instant): PersonalRecord? {
+            val value = (`for`.value as? MeasurementValue.Scalar)?.value ?: return null
+            val metricType = personalRecordMetricType(`for`.kind) ?: return null
+            val priorRecords = snapshot.filter { it.base.metricType.uppercase() == metricType }
+            val direction = priorRecords.map { it.base.direction }.distinct().singleOrNull() ?: return null
+            val leader = when (direction) {
+                PersonalRecordDTO.Direction.min -> priorRecords.minBy { it.base.value }.takeIf { value < it.base.value }
+                PersonalRecordDTO.Direction.max -> priorRecords.maxBy { it.base.value }.takeIf { value > it.base.value }
+                PersonalRecordDTO.Direction.unknown -> null
+            } ?: return null
+            val dto = leader.base.copy(
+                id = "celebrate.${`for`.id}", metricType = metricType, metricSlot = null, value = value, achievedAt = `for`.recordedAt,
+                sourceMeasurementId = `for`.id, source = "HEALTHLOG_CLIENT", externalId = null, createdAt = now,
+            )
+            val buckets = TimeBucket.buckets(achievedAt = dto.achievedAt, now = now)
+            return PersonalRecord(
+                id = dto.id, base = dto, kind = `for`.kind, sparklineValues = leader.sparklineValues, peakIndex = leader.peakIndex,
+                previousValue = leader.base.value, buckets = buckets,
+                impressiveness = PersonalRecordsStore.impressivenessScore(dto, TimeBucket.narrowest(of = buckets), now),
+            )
+        }
+
+        /** The word of the server for a kind it keeps records of. */
+        fun personalRecordMetricType(`for`: MetricKind): String? = celebrationMetricTypeByKind[`for`]
+
+        private val celebrationMetricTypeByKind = mapOf(
+            MetricKind.weight to "WEIGHT",
+            MetricKind.bodyFat to "BODY_FAT",
+            MetricKind.pulse to "PULSE",
+            MetricKind.restingHeartRate to "RESTING_HEART_RATE",
+            MetricKind.hrv to "HEART_RATE_VARIABILITY",
+            MetricKind.vo2Max to "VO2_MAX",
+            MetricKind.spo2 to "OXYGEN_SATURATION",
+            MetricKind.bodyTemperature to "BODY_TEMPERATURE",
+            MetricKind.steps to "ACTIVITY_STEPS",
+            MetricKind.sleep to "SLEEP_DURATION",
+            MetricKind.glucose to "BLOOD_GLUCOSE",
+        )
+    }
 }
 
-// omitted: detectAndPublishPersonalRecord, makeCelebrationEvent, personalRecordMetricType, celebrationMetricTypeByKind, celebrationCoordinator, personalRecordsSnapshot: `onCaptured` hands the reading to the page of the records, which knows the old ones
+// inlined: detectAndPublishPersonalRecord, celebrationCoordinator, personalRecordsSnapshot: AppContainer sets `onCaptured`; the records and the celebration are made after this store
 // omitted: historicalBackfillTask, historicalBackfillTaskID, runHistoricalHealthKitBackfillIfNeeded, backfillDefaults: the walk through the history comes with the sync module
 // omitted: userIDProvider: `bindAuthenticatedSessionRegistry` brings the account along
 // inlined: captureLeaseOrRecordRefusal, admitsPublication, settleLoad: stand in `load`

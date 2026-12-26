@@ -1,0 +1,20 @@
+# englishDark
+16 128 370 356	role=other label=Loading achievements
+144 74 113 20	role=staticText label=Achievements heading=True
+16 62 44 44	id=BackButton role=button label=Back actionable=True
+144 74 113 20	text=Achievements lines=1
+# germanLargestFont
+16 128 370 560	role=other label=Erfolge werden geladen
+172 74 58 20	role=staticText label=Erfolge heading=True
+16 62 44 44	id=BackButton role=button label=Zurück actionable=True
+172 74 58 20	text=Erfolge lines=1
+# germanLight
+16 128 370 356	role=other label=Erfolge werden geladen
+172 74 58 20	role=staticText label=Erfolge heading=True
+16 62 44 44	id=BackButton role=button label=Zurück actionable=True
+172 74 58 20	text=Erfolge lines=1
+# koreanLight
+16 128 370 356	role=other label=업적 불러오는 중
+185 71 32 25	role=staticText label=업적 heading=True
+16 62 44 44	id=BackButton role=button label=뒤로 actionable=True
+185 71 32 25	text=업적 lines=1

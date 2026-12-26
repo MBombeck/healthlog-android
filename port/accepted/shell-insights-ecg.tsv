@@ -69,7 +69,7 @@
 94 219 168 32	text=Medikamente lines=1
 294 219 52 32	text=EKG lines=1
 # germanLight
--402 0 402 874	id=insights.page.mood role=other
+-402 0 402 874	id=insights.page.medications role=other
 0 0 402 874	id=insights.page.ecg role=other
 16 74 66 41	id=insights.page.header.title.ecg role=staticText label=EKG heading=True
 342 74 44 44	id=insights.ecg.info role=button label=Info zu EKG actionable=True
@@ -78,10 +78,11 @@
 32 264 338 46	id=insights.ecg.disclaimer role=staticText label=Dies ist das Ergebnis, das dein Aufzeichnungsgerät erstellt hat. HealthLog liest oder interpretiert EKG-Aufzeichnungen nicht.
 32 310 57 22	id=sources.ecgRhythm role=button label=Quellen und Methode actionable=True
 0 126 402 50	id=insights.tabStrip role=other
-16 134 93 34	id=insights.tabStrip.pill.overview role=button label=Überblick actionable=True
-117 134 96 34	id=insights.tabStrip.pill.mood role=button label=Stimmung actionable=True
-221 134 54 34	id=insights.tabStrip.pill.ecg role=button label=EKG actionable=True selected=True
-283 135 43 32	id=insights.tabStrip.customize role=button label=Tab-Leiste anpassen actionable=True
+-31 134 93 34	id=insights.tabStrip.pill.overview role=button label=Überblick actionable=True
+70 134 96 34	id=insights.tabStrip.pill.mood role=button label=Stimmung actionable=True
+174 134 121 34	id=insights.tabStrip.pill.medications role=button label=Medikamente actionable=True
+304 134 54 34	id=insights.tabStrip.pill.ecg role=button label=EKG actionable=True selected=True
+366 135 43 32	id=insights.tabStrip.customize role=button label=Tab-Leiste anpassen actionable=True
 25 795 77 53	id=house role=button label=Dashboard actionable=True
 94 795 77 53	id=pills role=button label=Medikamente actionable=True
 163 795 77 53	id=plus.circle role=button label=Messwert erfassen actionable=True
@@ -94,14 +95,16 @@
 292 209 55 18	text=61 bpm lines=1
 32 264 338 46	text=Dies ist das Ergebnis, das dein Aufzeichnungsgerät erstellt hat. HealthLog liest oder interpretiert EKG-Aufzeichnungen nicht. lines=3
 46 314 43 14	text=Quellen lines=1
-28 142 69 18	text=Überblick lines=1
-129 142 72 18	text=Stimmung lines=1
-233 142 30 18	text=EKG lines=1
-28 142 69 18	text=Überblick lines=1
-129 142 72 18	text=Stimmung lines=1
-233 142 30 18	text=EKG lines=1
+-19 142 69 18	text=Überblick lines=1
+82 142 72 18	text=Stimmung lines=1
+186 142 97 18	text=Medikamente lines=1
+316 142 30 18	text=EKG lines=1
+-19 142 69 18	text=Überblick lines=1
+82 142 72 18	text=Stimmung lines=1
+186 142 97 18	text=Medikamente lines=1
+316 142 30 18	text=EKG lines=1
 # koreanLight
--402 0 402 874	id=insights.page.mood role=other
+-402 0 402 874	id=insights.page.medications role=other
 0 0 402 874	id=insights.page.ecg role=other
 16 74 94 50	id=insights.page.header.title.ecg role=staticText label=심전도 heading=True
 342 74 44 44	id=insights.ecg.info role=button label=심전도 정보 actionable=True
@@ -112,8 +115,9 @@
 0 132 402 54	id=insights.tabStrip role=other
 16 140 52 38	id=insights.tabStrip.pill.overview role=button label=개요 actionable=True
 76 140 52 38	id=insights.tabStrip.pill.mood role=button label=기분 actionable=True
-136 140 66 38	id=insights.tabStrip.pill.ecg role=button label=심전도 actionable=True selected=True
-210 143 43 32	id=insights.tabStrip.customize role=button label=탭 막대 맞춤 설정 actionable=True
+136 140 52 38	id=insights.tabStrip.pill.medications role=button label=복약 actionable=True
+196 140 66 38	id=insights.tabStrip.pill.ecg role=button label=심전도 actionable=True selected=True
+270 143 43 32	id=insights.tabStrip.customize role=button label=탭 막대 맞춤 설정 actionable=True
 25 795 77 53	id=house role=button label=홈 actionable=True
 94 795 77 53	id=pills role=button label=약 actionable=True
 163 795 77 53	id=plus.circle role=button label=측정값 추가 actionable=True
@@ -128,7 +132,9 @@
 46 312 23 18	text=출처 lines=1
 28 148 28 22	text=개요 lines=1
 88 148 28 22	text=기분 lines=1
-148 148 42 22	text=심전도 lines=1
+148 148 28 22	text=복약 lines=1
+208 148 42 22	text=심전도 lines=1
 28 148 28 22	text=개요 lines=1
 88 148 28 22	text=기분 lines=1
-148 148 42 22	text=심전도 lines=1
+148 148 28 22	text=복약 lines=1
+208 148 42 22	text=심전도 lines=1

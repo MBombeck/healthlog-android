@@ -1,0 +1,144 @@
+# englishDark
+16 128 370 47	id=workouts.count role=other label=8 workouts
+16 152 370 15	role=staticText label=8 workouts heading=True
+32 183 338 44	id=workouts.row.run role=button label=Running, Nov 29, 8.2 km, 612 kcal, 45:00 actionable=True
+32 243 338 44	id=workouts.row.strength role=button label=Strength training, Nov 28, 318 kcal, 52:00 actionable=True
+32 303 338 44	id=workouts.row.ride role=button label=Cycling, Nov 26, 26.4 km, 540 kcal, 1:14:00 actionable=True
+32 363 338 44	id=workouts.row.yoga role=button label=Yoga, Nov 24, 30:00 actionable=True
+32 423 338 44	id=workouts.row.walk role=button label=Walking, Nov 23, 3.2 km, 164 kcal, 38:00 actionable=True
+32 483 338 44	id=workouts.row.run-2 role=button label=Running, Nov 21, 6.0 km, 430 kcal, 33:00 actionable=True
+32 543 338 44	id=workouts.row.swim role=button label=Swimming, Nov 19, 1.5 km, 380 kcal, 40:00 actionable=True
+32 603 338 44	id=workouts.row.hike role=button label=Hiking, Nov 15, 11.8 km, 1240 kcal, 3:05:00 actionable=True
+163 74 77 20	role=staticText label=Workouts heading=True
+16 62 44 44	id=BackButton role=button label=Back actionable=True
+16 152 370 15	text=8 workouts lines=1
+70 188 58 18	text=Running lines=1
+70 208 139 14	text=Nov 29, 8.2 km, 612 kcal lines=1
+327 196 43 18	text=45:00 lines=1
+70 248 118 18	text=Strength training lines=1
+70 268 94 14	text=Nov 28, 318 kcal lines=1
+327 256 43 18	text=52:00 lines=1
+70 308 53 18	text=Cycling lines=1
+70 328 149 14	text=Nov 26, 26.4 km, 540 kcal lines=1
+312 316 58 18	text=1:14:00 lines=1
+70 368 35 18	text=Yoga lines=1
+70 388 41 14	text=Nov 24 lines=1
+327 376 43 18	text=30:00 lines=1
+70 428 56 18	text=Walking lines=1
+70 448 140 14	text=Nov 23, 3.2 km, 164 kcal lines=1
+327 436 43 18	text=38:00 lines=1
+70 488 58 18	text=Running lines=1
+70 508 140 14	text=Nov 21, 6.0 km, 430 kcal lines=1
+327 496 43 18	text=33:00 lines=1
+70 548 73 18	text=Swimming lines=1
+70 568 137 14	text=Nov 19, 1.5 km, 380 kcal lines=1
+327 556 43 18	text=40:00 lines=1
+70 608 44 18	text=Hiking lines=1
+70 628 146 14	text=Nov 15, 11.8 km, 1240 kcal lines=1
+312 616 58 18	text=3:05:00 lines=1
+163 74 77 20	text=Workouts lines=1
+# germanLargestFont
+16 128 370 62	id=workouts.count role=other label=8 Trainings
+16 152 370 30	role=staticText label=8 Trainings heading=True
+32 198 338 138	id=workouts.row.run role=button label=Laufen, 29. Nov., 8,2 km, 612 kcal, 45:00 actionable=True
+32 352 338 141	id=workouts.row.strength role=button label=Krafttraining, 28. Nov., 318 kcal, 52:00 actionable=True
+32 509 338 134	id=workouts.row.ride role=button label=Radfahren, 26. Nov., 26,4 km, 540 kcal, 1:14:00 actionable=True
+32 659 338 138	id=workouts.row.yoga role=button label=Yoga, 24. Nov., 30:00 actionable=True
+32 813 338 140	id=workouts.row.walk role=button label=Gehen, 23. Nov., 3,2 km, 164 kcal, 38:00 actionable=True
+164 74 74 20	role=staticText label=Trainings heading=True
+16 62 44 44	id=BackButton role=button label=Zurück actionable=True
+16 152 370 30	text=8 Trainings lines=1
+32 236 83 32	text=Laufen lines=1
+32 271 259 29	text=29. Nov., 8,2 km, 612 kcal lines=1
+32 303 76 32	text=45:00 lines=1
+32 393 147 32	text=Krafttraining lines=1
+32 428 179 29	text=28. Nov., 318 kcal lines=1
+32 460 76 32	text=52:00 lines=1
+32 544 123 32	text=Radfahren lines=1
+32 578 280 29	text=26. Nov., 26,4 km, 540 kcal lines=1
+32 611 100 32	text=1:14:00 lines=1
+32 698 60 32	text=Yoga lines=1
+32 732 84 29	text=24. Nov. lines=1
+32 765 76 32	text=30:00 lines=1
+32 854 79 32	text=Gehen lines=1
+32 888 261 29	text=23. Nov., 3,2 km, 164 kcal lines=1
+32 921 76 32	text=38:00 lines=1
+164 74 74 20	text=Trainings lines=1
+# germanLight
+16 128 370 47	id=workouts.count role=other label=8 Trainings
+16 152 370 15	role=staticText label=8 Trainings heading=True
+32 183 338 44	id=workouts.row.run role=button label=Laufen, 29. Nov., 8,2 km, 612 kcal, 45:00 actionable=True
+32 243 338 44	id=workouts.row.strength role=button label=Krafttraining, 28. Nov., 318 kcal, 52:00 actionable=True
+32 303 338 44	id=workouts.row.ride role=button label=Radfahren, 26. Nov., 26,4 km, 540 kcal, 1:14:00 actionable=True
+32 363 338 44	id=workouts.row.yoga role=button label=Yoga, 24. Nov., 30:00 actionable=True
+32 423 338 44	id=workouts.row.walk role=button label=Gehen, 23. Nov., 3,2 km, 164 kcal, 38:00 actionable=True
+32 483 338 44	id=workouts.row.run-2 role=button label=Laufen, 21. Nov., 6,0 km, 430 kcal, 33:00 actionable=True
+32 543 338 44	id=workouts.row.swim role=button label=Schwimmen, 19. Nov., 1,5 km, 380 kcal, 40:00 actionable=True
+32 603 338 44	id=workouts.row.hike role=button label=Wandern, 15. Nov., 11,8 km, 1240 kcal, 3:05:00 actionable=True
+164 74 74 20	role=staticText label=Trainings heading=True
+16 62 44 44	id=BackButton role=button label=Zurück actionable=True
+16 152 370 15	text=8 Trainings lines=1
+70 188 49 18	text=Laufen lines=1
+70 208 145 14	text=29. Nov., 8,2 km, 612 kcal lines=1
+327 196 43 18	text=45:00 lines=1
+70 248 88 18	text=Krafttraining lines=1
+70 268 100 14	text=28. Nov., 318 kcal lines=1
+327 256 43 18	text=52:00 lines=1
+70 308 73 18	text=Radfahren lines=1
+70 328 156 14	text=26. Nov., 26,4 km, 540 kcal lines=1
+312 316 58 18	text=1:14:00 lines=1
+70 368 35 18	text=Yoga lines=1
+70 388 47 14	text=24. Nov. lines=1
+327 376 43 18	text=30:00 lines=1
+70 428 46 18	text=Gehen lines=1
+70 448 146 14	text=23. Nov., 3,2 km, 164 kcal lines=1
+327 436 43 18	text=38:00 lines=1
+70 488 49 18	text=Laufen lines=1
+70 508 146 14	text=21. Nov., 6,0 km, 430 kcal lines=1
+327 496 43 18	text=33:00 lines=1
+70 548 86 18	text=Schwimmen lines=1
+70 568 143 14	text=19. Nov., 1,5 km, 380 kcal lines=1
+327 556 43 18	text=40:00 lines=1
+70 608 64 18	text=Wandern lines=1
+70 628 153 14	text=15. Nov., 11,8 km, 1240 kcal lines=1
+312 616 58 18	text=3:05:00 lines=1
+164 74 74 20	text=Trainings lines=1
+# koreanLight
+16 128 370 51	id=workouts.count role=other label=운동 8회
+16 152 370 19	role=staticText label=운동 8회 heading=True
+32 187 338 44	id=workouts.row.run role=button label=달리기, 11월 29일, 8.2 km, 612 kcal, 45:00 actionable=True
+32 247 338 44	id=workouts.row.strength role=button label=근력 운동, 11월 28일, 318 kcal, 52:00 actionable=True
+32 307 338 44	id=workouts.row.ride role=button label=자전거, 11월 26일, 26.4 km, 540 kcal, 1:14:00 actionable=True
+32 367 338 44	id=workouts.row.yoga role=button label=요가, 11월 24일, 30:00 actionable=True
+32 427 338 44	id=workouts.row.walk role=button label=걷기, 11월 23일, 3.2 km, 164 kcal, 38:00 actionable=True
+32 487 338 44	id=workouts.row.run-2 role=button label=달리기, 11월 21일, 6.0 km, 430 kcal, 33:00 actionable=True
+32 547 338 44	id=workouts.row.swim role=button label=수영, 11월 19일, 1.5 km, 380 kcal, 40:00 actionable=True
+32 607 338 44	id=workouts.row.hike role=button label=등산, 11월 15일, 11.8 km, 1240 kcal, 3:05:00 actionable=True
+185 71 32 25	role=staticText label=운동 heading=True
+16 62 44 44	id=BackButton role=button label=뒤로 actionable=True
+16 152 370 19	text=운동 8회 lines=1
+70 188 42 22	text=달리기 lines=1
+70 212 149 18	text=11월 29일, 8.2 km, 612 kcal lines=1
+327 200 43 18	text=45:00 lines=1
+70 248 59 22	text=근력 운동 lines=1
+70 272 104 18	text=11월 28일, 318 kcal lines=1
+327 260 43 18	text=52:00 lines=1
+70 308 42 22	text=자전거 lines=1
+70 332 159 18	text=11월 26일, 26.4 km, 540 kcal lines=1
+312 320 58 18	text=1:14:00 lines=1
+70 368 28 22	text=요가 lines=1
+70 392 51 18	text=11월 24일 lines=1
+327 380 43 18	text=30:00 lines=1
+70 428 28 22	text=걷기 lines=1
+70 452 149 18	text=11월 23일, 3.2 km, 164 kcal lines=1
+327 440 43 18	text=38:00 lines=1
+70 488 42 22	text=달리기 lines=1
+70 512 149 18	text=11월 21일, 6.0 km, 430 kcal lines=1
+327 500 43 18	text=33:00 lines=1
+70 548 28 22	text=수영 lines=1
+70 572 147 18	text=11월 19일, 1.5 km, 380 kcal lines=1
+327 560 43 18	text=40:00 lines=1
+70 608 28 22	text=등산 lines=1
+70 632 156 18	text=11월 15일, 11.8 km, 1240 kcal lines=1
+312 620 58 18	text=3:05:00 lines=1
+185 71 32 25	text=운동 lines=1

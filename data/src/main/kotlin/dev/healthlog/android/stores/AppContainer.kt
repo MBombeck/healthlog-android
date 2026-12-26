@@ -93,6 +93,7 @@ import dev.healthlog.android.services.probeHealth
 import dev.healthlog.android.services.setMfaEnrollmentHandler
 import dev.healthlog.android.util.AppEnvironment
 import dev.healthlog.android.util.Bundle
+import dev.healthlog.android.util.HLClock
 import dev.healthlog.android.util.ProfileTimeZoneBox
 import dev.healthlog.android.util.UserDefaults
 import dev.healthlog.android.widgetshared.ExternalTakeLog
@@ -374,6 +375,9 @@ class AppContainer(
 
     init {
         appRouter.isModuleEnabled = moduleGate::isEnabled
+        measurementsStore.onCaptured = { saved ->
+            MeasurementsStore.makeCelebrationEvent(saved, snapshot = overview.personalRecordsStore.enrichedRecords, now = HLClock.now())?.let(overview.celebrationCoordinator::celebrate)
+        }
         authStore.oidcAuthenticator = webAuthenticationDriver
         medicationsStore.bindAuthenticatedSessionRegistry(authenticatedSessionRegistry, ownerIDProvider = ownerIDProvider)
         medicationsStore.derivedIntakeSynthesisEnabledProvider = { medicationSlotGate.synthesisEnabled }

@@ -94,7 +94,7 @@ private fun ScoreCards(container: AppContainer) {
 
 object SettingsInsightsCustomizationScreen {
     /** Whether the slug has a page in this app. */
-    private fun hasPage(id: String): Boolean = InsightsTabSlug.metricKind(forSlug = id) != null || InsightsSpecialPage.page(forSlug = id)?.let { it in InsightsContainerScreen.specialPages } == true
+    private fun hasPage(id: String): Boolean = InsightsTabSlug.metricKind(forSlug = id) != null || InsightsSpecialPage.page(forSlug = id) != null
 
     fun orderedTiles(store: InsightsLayoutStore): List<String> = store.layout.stripCustomizableTiles.map { it.id }.filter(::hasPage)
 

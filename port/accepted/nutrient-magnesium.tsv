@@ -1,0 +1,588 @@
+# englishDark
+16 128 183 41	id=insights.page.header.title.nutrient role=staticText label=Magnesium heading=True
+254 128 44 44	id=nutrients.detail.info role=button label=About Magnesium actionable=True
+298 128 44 44	id=nutrients.detail.personalTarget.edit role=button label=Change target actionable=True
+342 128 44 44	id=nutrients.detail.fullscreen role=button label=Full Screen actionable=True
+16 196 370 20	role=staticText label=Last day heading=True
+32 240 94 41	id=nutrients.detail.lastDay role=other label=512 mg
+32 289 90 14	role=staticText label=Sunday, Nov 29
+32 311 338 18	id=nutrients.detail.source.APPLE_HEALTH role=staticText label=Apple Health, 212 mg
+32 331 338 18	id=nutrients.detail.source.SUPPLEMENT role=staticText label=Supplements, 300 mg
+32 353 338 62	id=nutrients.detail.upperLimit role=staticText label=The supplement share is above the tolerable upper intake level for adults of 250 mg a day for supplements (EFSA 2006). The level covers readily dissociable magnesium salts in supplements, not the magnesium in food.
+16 455 370 20	role=staticText label=Reference value heading=True
+32 499 338 18	role=staticText label=Target intake (AI), 350 mg
+32 525 338 6	id=nutrients.detail.progress role=progressIndicator value=1.0
+32 539 74 22	id=sources.nutrition role=button label=Sources and method actionable=True
+16 602 370 20	role=staticText label=Your target heading=True
+32 646 338 18	role=staticText label=Target, 380 mg
+32 672 338 6	id=nutrients.detail.personalTarget.progress role=progressIndicator value=1.0
+16 718 370 20	role=staticText label=Last 30 days heading=True
+16 754 86 53	role=other label=Min 331 mg
+110 754 86 53	role=other label=Mean 379 mg
+205 754 86 53	role=other label=Max 512 mg
+299 754 86 53	role=other label=Median 374 mg
+16 831 370 252	id=chart.card role=other
+32 847 338 220	role=button label=Daily amounts actionable=True
+32 847 18 14	role=staticText label=mg
+366 922 4 13	role=other label=Lower reference line value=380 mg
+51 1041 8 14	role=staticText label=0
+37 983 22 14	role=staticText label=200
+36 924 23 14	role=staticText label=400
+36 866 23 14	role=staticText label=600
+141 1052 34 14	role=staticText label=Nov 8
+215 1052 38 14	role=staticText label=Nov 15
+289 1052 41 14	role=staticText label=Nov 22
+16 1107 370 20	role=staticText label=History heading=True
+32 1143 338 44	role=staticText label=Nov 29, 2026, 512 mg
+32 1203 338 44	role=staticText label=Nov 28, 2026, 404 mg
+32 1263 338 44	role=staticText label=Nov 27, 2026, 331 mg
+32 1323 338 44	role=staticText label=Nov 25, 2026, 405 mg
+32 1383 338 44	role=staticText label=Nov 24, 2026, 332 mg
+32 1443 338 44	role=staticText label=Nov 23, 2026, 369 mg
+32 1503 338 44	role=staticText label=Nov 22, 2026, 406 mg
+32 1563 338 44	role=staticText label=Nov 21, 2026, 333 mg
+32 1623 338 44	role=staticText label=Nov 19, 2026, 407 mg
+32 1683 338 44	role=staticText label=Nov 18, 2026, 334 mg
+32 1743 338 44	role=staticText label=Nov 17, 2026, 371 mg
+32 1803 338 44	role=staticText label=Nov 16, 2026, 408 mg
+32 1863 338 44	role=staticText label=Nov 15, 2026, 335 mg
+32 1923 338 44	role=staticText label=Nov 13, 2026, 409 mg
+32 1983 338 44	role=staticText label=Nov 12, 2026, 336 mg
+32 2043 338 44	role=staticText label=Nov 11, 2026, 373 mg
+32 2103 338 44	role=staticText label=Nov 10, 2026, 410 mg
+32 2163 338 44	role=staticText label=Nov 9, 2026, 337 mg
+32 2223 338 44	role=staticText label=Nov 7, 2026, 411 mg
+32 2283 338 44	role=staticText label=Nov 6, 2026, 338 mg
+32 2343 338 44	role=staticText label=Nov 5, 2026, 375 mg
+32 2403 338 44	role=staticText label=Nov 4, 2026, 412 mg
+32 2463 338 44	role=staticText label=Nov 3, 2026, 339 mg
+32 2523 338 44	role=staticText label=Nov 1, 2026, 413 mg
+16 62 44 44	id=BackButton role=button label=Back actionable=True
+16 128 183 41	text=Magnesium
+16 128 183 41	text=Magnesium lines=1
+16 196 370 20	text=Last day lines=1
+32 240 68 41	text=512 lines=1
+104 258 22 18	text=mg lines=1
+32 289 90 14	text=Sunday, Nov 29 lines=1
+32 311 91 18	text=Apple Health lines=1
+315 311 55 18	text=212 mg lines=1
+32 331 92 18	text=Supplements lines=1
+315 331 55 18	text=300 mg lines=1
+32 353 338 62	text=The supplement share is above the tolerable upper intake level for adults of 250 mg a day for supplements (EFSA 2006). The level covers readily dissociable magnesium salts in supplements, not the magnesium in food. lines=4
+16 455 370 20	text=Reference value lines=1
+32 499 121 18	text=Target intake (AI) lines=1
+315 499 55 18	text=350 mg lines=1
+32 543 60 14	text=EFSA 2015 lines=1
+16 602 370 20	text=Your target lines=1
+32 646 45 18	text=Target lines=1
+315 646 55 18	text=380 mg lines=1
+16 718 370 20	text=Last 30 days lines=1
+49 754 21 14	text=Min lines=1
+42 770 35 20	text=331 lines=1
+50 792 18 14	text=mg lines=1
+138 754 32 14	text=Mean lines=1
+136 770 35 20	text=379 lines=1
+145 792 18 14	text=mg lines=1
+236 754 24 14	text=Max lines=1
+231 770 35 20	text=512 lines=1
+239 792 18 14	text=mg lines=1
+321 754 42 14	text=Median lines=1
+325 770 35 20	text=374 lines=1
+333 792 18 14	text=mg lines=1
+32 847 18 14	text=mg lines=1
+51 1041 8 14	text=0 lines=1
+37 983 22 14	text=200 lines=1
+36 924 23 14	text=400 lines=1
+36 866 23 14	text=600 lines=1
+141 1052 34 14	text=Nov 8 lines=1
+215 1052 38 14	text=Nov 15 lines=1
+289 1052 41 14	text=Nov 22 lines=1
+16 1107 370 20	text=History lines=1
+32 1156 95 18	text=Nov 29, 2026 lines=1
+315 1156 55 18	text=512 mg lines=1
+32 1216 95 18	text=Nov 28, 2026 lines=1
+315 1216 55 18	text=404 mg lines=1
+32 1276 93 18	text=Nov 27, 2026 lines=1
+315 1276 55 18	text=331 mg lines=1
+32 1336 95 18	text=Nov 25, 2026 lines=1
+315 1336 55 18	text=405 mg lines=1
+32 1396 96 18	text=Nov 24, 2026 lines=1
+315 1396 55 18	text=332 mg lines=1
+32 1456 95 18	text=Nov 23, 2026 lines=1
+315 1456 55 18	text=369 mg lines=1
+32 1516 96 18	text=Nov 22, 2026 lines=1
+315 1516 55 18	text=406 mg lines=1
+32 1576 93 18	text=Nov 21, 2026 lines=1
+315 1576 55 18	text=333 mg lines=1
+32 1636 92 18	text=Nov 19, 2026 lines=1
+315 1636 55 18	text=407 mg lines=1
+32 1696 92 18	text=Nov 18, 2026 lines=1
+315 1696 55 18	text=334 mg lines=1
+32 1756 90 18	text=Nov 17, 2026 lines=1
+315 1756 55 18	text=371 mg lines=1
+32 1816 92 18	text=Nov 16, 2026 lines=1
+315 1816 55 18	text=408 mg lines=1
+32 1876 92 18	text=Nov 15, 2026 lines=1
+315 1876 55 18	text=335 mg lines=1
+32 1936 92 18	text=Nov 13, 2026 lines=1
+315 1936 55 18	text=409 mg lines=1
+32 1996 93 18	text=Nov 12, 2026 lines=1
+315 1996 55 18	text=336 mg lines=1
+32 2056 90 18	text=Nov 11, 2026 lines=1
+315 2056 55 18	text=373 mg lines=1
+32 2116 93 18	text=Nov 10, 2026 lines=1
+315 2116 55 18	text=410 mg lines=1
+32 2176 86 18	text=Nov 9, 2026 lines=1
+315 2176 55 18	text=337 mg lines=1
+32 2236 84 18	text=Nov 7, 2026 lines=1
+315 2236 55 18	text=411 mg lines=1
+32 2296 86 18	text=Nov 6, 2026 lines=1
+315 2296 55 18	text=338 mg lines=1
+32 2356 86 18	text=Nov 5, 2026 lines=1
+315 2356 55 18	text=375 mg lines=1
+32 2416 87 18	text=Nov 4, 2026 lines=1
+315 2416 55 18	text=412 mg lines=1
+32 2476 86 18	text=Nov 3, 2026 lines=1
+315 2476 55 18	text=339 mg lines=1
+32 2536 84 18	text=Nov 1, 2026 lines=1
+315 2536 55 18	text=413 mg lines=1
+# germanLargestFont
+16 128 222 49	id=insights.page.header.title.nutrient role=staticText label=Magnesium heading=True
+194 185 64 64	id=nutrients.detail.info role=button label=Info zu Magnesium actionable=True
+258 185 64 64	id=nutrients.detail.personalTarget.edit role=button label=Ziel ändern actionable=True
+322 185 64 64	id=nutrients.detail.fullscreen role=button label=Vollbild actionable=True
+16 273 370 35	role=staticText label=Letzter Tag heading=True
+32 332 123 49	id=nutrients.detail.lastDay role=other label=512 mg
+32 389 182 29	role=staticText label=Sonntag, 29. Nov.
+32 426 338 67	id=nutrients.detail.source.APPLE_HEALTH role=staticText label=Apple Health, 212 mg
+32 495 338 67	id=nutrients.detail.source.SUPPLEMENT role=staticText label=Nahrungsergänzung, 300 mg
+32 565 338 285	id=nutrients.detail.upperLimit role=staticText label=Der Anteil aus Präparaten liegt über der tolerierbaren Höchstmenge für Erwachsene von 250 mg pro Tag für Präparate (EFSA 2006). Die Höchstmenge gilt für leicht lösliche Magnesiumsalze in Präparaten, nicht für das Magnesium aus der Nahrung.
+16 890 370 35	role=staticText label=Referenzwert heading=True
+32 949 338 67	role=staticText label=Zufuhrziel (AI), 350 mg
+32 1023 338 6	id=nutrients.detail.progress role=progressIndicator value=1.0
+32 1037 138 37	id=sources.nutrition role=button label=Quellen und Methode actionable=True
+16 1114 370 35	role=staticText label=Dein Ziel heading=True
+32 1173 338 67	role=staticText label=Ziel, 380 mg
+32 1247 338 6	id=nutrients.detail.personalTarget.progress role=progressIndicator value=1.0
+16 1293 370 35	role=staticText label=Letzte 30 Tage heading=True
+16 1344 181 96	role=other label=Min 331 mg
+205 1344 181 96	role=other label=Ø 379 mg
+16 1464 181 96	role=other label=Max 512 mg
+205 1464 181 96	role=other label=Median 374 mg
+16 1584 370 252	id=chart.card role=other
+32 1600 338 220	role=button label=Tagesmengen actionable=True
+32 1600 35 29	role=staticText label=mg
+366 1666 4 26	role=other label=Untere Referenzlinie value=380 mg
+64 1773 15 29	role=staticText label=0
+37 1712 42 29	role=staticText label=250
+36 1651 43 29	role=staticText label=500
+166 1791 70 29	role=staticText label=9. Nov.
+286 1791 84 29	role=staticText label=23. Nov.
+16 1860 370 35	role=staticText label=Verlauf heading=True
+32 1911 338 69	role=staticText label=29. Nov. 2026, 512 mg
+32 1995 338 69	role=staticText label=28. Nov. 2026, 404 mg
+32 2080 338 69	role=staticText label=27. Nov. 2026, 331 mg
+32 2165 338 69	role=staticText label=25. Nov. 2026, 405 mg
+32 2249 338 69	role=staticText label=24. Nov. 2026, 332 mg
+32 2334 338 69	role=staticText label=23. Nov. 2026, 369 mg
+32 2419 338 69	role=staticText label=22. Nov. 2026, 406 mg
+32 2503 338 69	role=staticText label=21. Nov. 2026, 333 mg
+32 2588 338 69	role=staticText label=19. Nov. 2026, 407 mg
+32 2673 338 69	role=staticText label=18. Nov. 2026, 334 mg
+32 2757 338 69	role=staticText label=17. Nov. 2026, 371 mg
+32 2842 338 69	role=staticText label=16. Nov. 2026, 408 mg
+32 2927 338 69	role=staticText label=15. Nov. 2026, 335 mg
+32 3011 338 69	role=staticText label=13. Nov. 2026, 409 mg
+32 3096 338 69	role=staticText label=12. Nov. 2026, 336 mg
+32 3181 338 69	role=staticText label=11. Nov. 2026, 373 mg
+32 3265 338 69	role=staticText label=10. Nov. 2026, 410 mg
+32 3350 338 69	role=staticText label=9. Nov. 2026, 337 mg
+32 3435 338 69	role=staticText label=7. Nov. 2026, 411 mg
+32 3519 338 69	role=staticText label=6. Nov. 2026, 338 mg
+32 3604 338 69	role=staticText label=5. Nov. 2026, 375 mg
+32 3689 338 69	role=staticText label=4. Nov. 2026, 412 mg
+32 3773 338 69	role=staticText label=3. Nov. 2026, 339 mg
+32 3858 338 69	role=staticText label=1. Nov. 2026, 413 mg
+16 62 44 44	id=BackButton role=button label=Zurück actionable=True
+16 128 222 49	text=Magnesium
+16 128 222 49	text=Magnesium lines=1
+16 273 370 35	text=Letzter Tag lines=1
+32 332 81 49	text=512 lines=1
+117 346 37 32	text=mg lines=1
+32 389 182 29	text=Sonntag, 29. Nov. lines=1
+32 426 154 32	text=Apple Health lines=1
+32 460 97 32	text=212 mg lines=1
+32 495 244 32	text=Nahrungsergänzung lines=1
+32 529 97 32	text=300 mg lines=1
+32 565 338 285	text=Der Anteil aus Präparaten liegt über der tolerierbaren Höchstmenge für Erwachsene von 250 mg pro Tag für Präparate (EFSA 2006). Die Höchstmenge gilt für leicht lösliche Magnesiumsalze in Präparaten, nicht für das Magnesium aus der Nahrung. lines=9
+16 890 370 35	text=Referenzwert lines=1
+32 949 169 32	text=Zufuhrziel (AI) lines=1
+32 983 97 32	text=350 mg lines=1
+32 1041 113 29	text=EFSA 2015 lines=1
+16 1114 370 35	text=Dein Ziel lines=1
+32 1173 44 32	text=Ziel lines=1
+32 1207 97 32	text=380 mg lines=1
+16 1293 370 35	text=Letzte 30 Tage lines=1
+87 1344 40 28	text=Min lines=1
+78 1374 58 35	text=331 lines=1
+90 1411 34 29	text=mg lines=1
+287 1344 18 28	text=Ø lines=1
+267 1374 58 35	text=379 lines=1
+279 1411 34 29	text=mg lines=1
+83 1464 46 28	text=Max lines=1
+78 1494 58 35	text=512 lines=1
+90 1531 34 29	text=mg lines=1
+256 1464 80 28	text=Median lines=1
+267 1494 58 35	text=374 lines=1
+279 1531 34 29	text=mg lines=1
+32 1600 35 29	text=mg lines=1
+64 1773 15 29	text=0 lines=1
+37 1712 42 29	text=250 lines=1
+36 1651 43 29	text=500 lines=1
+166 1791 70 29	text=9. Nov. lines=1
+286 1791 84 29	text=23. Nov. lines=1
+16 1860 370 35	text=Verlauf lines=1
+32 1911 166 32	text=29. Nov. 2026 lines=1
+32 1947 97 32	text=512 mg lines=1
+32 1995 167 32	text=28. Nov. 2026 lines=1
+32 2032 97 32	text=404 mg lines=1
+32 2080 162 32	text=27. Nov. 2026 lines=1
+32 2116 97 32	text=331 mg lines=1
+32 2165 166 32	text=25. Nov. 2026 lines=1
+32 2201 97 32	text=405 mg lines=1
+32 2249 167 32	text=24. Nov. 2026 lines=1
+32 2286 97 32	text=332 mg lines=1
+32 2334 167 32	text=23. Nov. 2026 lines=1
+32 2370 97 32	text=369 mg lines=1
+32 2419 167 32	text=22. Nov. 2026 lines=1
+32 2455 97 32	text=406 mg lines=1
+32 2503 162 32	text=21. Nov. 2026 lines=1
+32 2540 97 32	text=333 mg lines=1
+32 2588 161 32	text=19. Nov. 2026 lines=1
+32 2624 97 32	text=407 mg lines=1
+32 2673 161 32	text=18. Nov. 2026 lines=1
+32 2709 97 32	text=334 mg lines=1
+32 2757 157 32	text=17. Nov. 2026 lines=1
+32 2794 97 32	text=371 mg lines=1
+32 2842 161 32	text=16. Nov. 2026 lines=1
+32 2878 97 32	text=408 mg lines=1
+32 2927 161 32	text=15. Nov. 2026 lines=1
+32 2963 97 32	text=335 mg lines=1
+32 3011 162 32	text=13. Nov. 2026 lines=1
+32 3048 97 32	text=409 mg lines=1
+32 3096 162 32	text=12. Nov. 2026 lines=1
+32 3132 97 32	text=336 mg lines=1
+32 3181 156 32	text=11. Nov. 2026 lines=1
+32 3217 97 32	text=373 mg lines=1
+32 3265 162 32	text=10. Nov. 2026 lines=1
+32 3302 97 32	text=410 mg lines=1
+32 3350 151 32	text=9. Nov. 2026 lines=1
+32 3386 97 32	text=337 mg lines=1
+32 3435 147 32	text=7. Nov. 2026 lines=1
+32 3471 97 32	text=411 mg lines=1
+32 3519 151 32	text=6. Nov. 2026 lines=1
+32 3556 97 32	text=338 mg lines=1
+32 3604 151 32	text=5. Nov. 2026 lines=1
+32 3640 97 32	text=375 mg lines=1
+32 3689 152 32	text=4. Nov. 2026 lines=1
+32 3725 97 32	text=412 mg lines=1
+32 3773 151 32	text=3. Nov. 2026 lines=1
+32 3810 97 32	text=339 mg lines=1
+32 3858 146 32	text=1. Nov. 2026 lines=1
+32 3894 97 32	text=413 mg lines=1
+# germanLight
+16 128 183 41	id=insights.page.header.title.nutrient role=staticText label=Magnesium heading=True
+254 128 44 44	id=nutrients.detail.info role=button label=Info zu Magnesium actionable=True
+298 128 44 44	id=nutrients.detail.personalTarget.edit role=button label=Ziel ändern actionable=True
+342 128 44 44	id=nutrients.detail.fullscreen role=button label=Vollbild actionable=True
+16 196 370 20	role=staticText label=Letzter Tag heading=True
+32 240 94 41	id=nutrients.detail.lastDay role=other label=512 mg
+32 289 101 14	role=staticText label=Sonntag, 29. Nov.
+32 311 338 18	id=nutrients.detail.source.APPLE_HEALTH role=staticText label=Apple Health, 212 mg
+32 331 338 18	id=nutrients.detail.source.SUPPLEMENT role=staticText label=Nahrungsergänzung, 300 mg
+32 353 338 78	id=nutrients.detail.upperLimit role=staticText label=Der Anteil aus Präparaten liegt über der tolerierbaren Höchstmenge für Erwachsene von 250 mg pro Tag für Präparate (EFSA 2006). Die Höchstmenge gilt für leicht lösliche Magnesiumsalze in Präparaten, nicht für das Magnesium aus der Nahrung.
+16 471 370 20	role=staticText label=Referenzwert heading=True
+32 515 338 18	role=staticText label=Zufuhrziel (AI), 350 mg
+32 541 338 6	id=nutrients.detail.progress role=progressIndicator value=1.0
+32 555 74 22	id=sources.nutrition role=button label=Quellen und Methode actionable=True
+16 618 370 20	role=staticText label=Dein Ziel heading=True
+32 662 338 18	role=staticText label=Ziel, 380 mg
+32 688 338 6	id=nutrients.detail.personalTarget.progress role=progressIndicator value=1.0
+16 734 370 20	role=staticText label=Letzte 30 Tage heading=True
+16 770 86 53	role=other label=Min 331 mg
+110 770 86 53	role=other label=Ø 379 mg
+205 770 86 53	role=other label=Max 512 mg
+299 770 86 53	role=other label=Median 374 mg
+16 847 370 252	id=chart.card role=other
+32 863 338 220	role=button label=Tagesmengen actionable=True
+32 863 18 14	role=staticText label=mg
+366 938 4 13	role=other label=Untere Referenzlinie value=380 mg
+51 1057 8 14	role=staticText label=0
+37 999 22 14	role=staticText label=200
+36 940 23 14	role=staticText label=400
+36 882 23 14	role=staticText label=600
+152 1068 40 14	role=staticText label=9. Nov.
+226 1068 45 14	role=staticText label=16. Nov.
+300 1068 47 14	role=staticText label=23. Nov.
+16 1123 370 20	role=staticText label=Verlauf heading=True
+32 1159 338 44	role=staticText label=29. Nov. 2026, 512 mg
+32 1219 338 44	role=staticText label=28. Nov. 2026, 404 mg
+32 1279 338 44	role=staticText label=27. Nov. 2026, 331 mg
+32 1339 338 44	role=staticText label=25. Nov. 2026, 405 mg
+32 1399 338 44	role=staticText label=24. Nov. 2026, 332 mg
+32 1459 338 44	role=staticText label=23. Nov. 2026, 369 mg
+32 1519 338 44	role=staticText label=22. Nov. 2026, 406 mg
+32 1579 338 44	role=staticText label=21. Nov. 2026, 333 mg
+32 1639 338 44	role=staticText label=19. Nov. 2026, 407 mg
+32 1699 338 44	role=staticText label=18. Nov. 2026, 334 mg
+32 1759 338 44	role=staticText label=17. Nov. 2026, 371 mg
+32 1819 338 44	role=staticText label=16. Nov. 2026, 408 mg
+32 1879 338 44	role=staticText label=15. Nov. 2026, 335 mg
+32 1939 338 44	role=staticText label=13. Nov. 2026, 409 mg
+32 1999 338 44	role=staticText label=12. Nov. 2026, 336 mg
+32 2059 338 44	role=staticText label=11. Nov. 2026, 373 mg
+32 2119 338 44	role=staticText label=10. Nov. 2026, 410 mg
+32 2179 338 44	role=staticText label=9. Nov. 2026, 337 mg
+32 2239 338 44	role=staticText label=7. Nov. 2026, 411 mg
+32 2299 338 44	role=staticText label=6. Nov. 2026, 338 mg
+32 2359 338 44	role=staticText label=5. Nov. 2026, 375 mg
+32 2419 338 44	role=staticText label=4. Nov. 2026, 412 mg
+32 2479 338 44	role=staticText label=3. Nov. 2026, 339 mg
+32 2539 338 44	role=staticText label=1. Nov. 2026, 413 mg
+16 62 44 44	id=BackButton role=button label=Zurück actionable=True
+16 128 183 41	text=Magnesium
+16 128 183 41	text=Magnesium lines=1
+16 196 370 20	text=Letzter Tag lines=1
+32 240 68 41	text=512 lines=1
+104 258 22 18	text=mg lines=1
+32 289 101 14	text=Sonntag, 29. Nov. lines=1
+32 311 91 18	text=Apple Health lines=1
+315 311 55 18	text=212 mg lines=1
+32 331 144 18	text=Nahrungsergänzung lines=1
+315 331 55 18	text=300 mg lines=1
+32 353 338 78	text=Der Anteil aus Präparaten liegt über der tolerierbaren Höchstmenge für Erwachsene von 250 mg pro Tag für Präparate (EFSA 2006). Die Höchstmenge gilt für leicht lösliche Magnesiumsalze in Präparaten, nicht für das Magnesium aus der Nahrung. lines=5
+16 471 370 20	text=Referenzwert lines=1
+32 515 101 18	text=Zufuhrziel (AI) lines=1
+315 515 55 18	text=350 mg lines=1
+32 559 60 14	text=EFSA 2015 lines=1
+16 618 370 20	text=Dein Ziel lines=1
+32 662 26 18	text=Ziel lines=1
+315 662 55 18	text=380 mg lines=1
+16 734 370 20	text=Letzte 30 Tage lines=1
+49 770 21 14	text=Min lines=1
+42 786 35 20	text=331 lines=1
+50 808 18 14	text=mg lines=1
+149 770 9 14	text=Ø lines=1
+136 786 35 20	text=379 lines=1
+145 808 18 14	text=mg lines=1
+236 770 24 14	text=Max lines=1
+231 786 35 20	text=512 lines=1
+239 808 18 14	text=mg lines=1
+321 770 42 14	text=Median lines=1
+325 786 35 20	text=374 lines=1
+333 808 18 14	text=mg lines=1
+32 863 18 14	text=mg lines=1
+51 1057 8 14	text=0 lines=1
+37 999 22 14	text=200 lines=1
+36 940 23 14	text=400 lines=1
+36 882 23 14	text=600 lines=1
+152 1068 40 14	text=9. Nov. lines=1
+226 1068 45 14	text=16. Nov. lines=1
+300 1068 47 14	text=23. Nov. lines=1
+16 1123 370 20	text=Verlauf lines=1
+32 1172 99 18	text=29. Nov. 2026 lines=1
+315 1172 55 18	text=512 mg lines=1
+32 1232 99 18	text=28. Nov. 2026 lines=1
+315 1232 55 18	text=404 mg lines=1
+32 1292 97 18	text=27. Nov. 2026 lines=1
+315 1292 55 18	text=331 mg lines=1
+32 1352 99 18	text=25. Nov. 2026 lines=1
+315 1352 55 18	text=405 mg lines=1
+32 1412 99 18	text=24. Nov. 2026 lines=1
+315 1412 55 18	text=332 mg lines=1
+32 1472 99 18	text=23. Nov. 2026 lines=1
+315 1472 55 18	text=369 mg lines=1
+32 1532 99 18	text=22. Nov. 2026 lines=1
+315 1532 55 18	text=406 mg lines=1
+32 1592 96 18	text=21. Nov. 2026 lines=1
+315 1592 55 18	text=333 mg lines=1
+32 1652 96 18	text=19. Nov. 2026 lines=1
+315 1652 55 18	text=407 mg lines=1
+32 1712 96 18	text=18. Nov. 2026 lines=1
+315 1712 55 18	text=334 mg lines=1
+32 1772 94 18	text=17. Nov. 2026 lines=1
+315 1772 55 18	text=371 mg lines=1
+32 1832 96 18	text=16. Nov. 2026 lines=1
+315 1832 55 18	text=408 mg lines=1
+32 1892 96 18	text=15. Nov. 2026 lines=1
+315 1892 55 18	text=335 mg lines=1
+32 1952 96 18	text=13. Nov. 2026 lines=1
+315 1952 55 18	text=409 mg lines=1
+32 2012 96 18	text=12. Nov. 2026 lines=1
+315 2012 55 18	text=336 mg lines=1
+32 2072 93 18	text=11. Nov. 2026 lines=1
+315 2072 55 18	text=373 mg lines=1
+32 2132 96 18	text=10. Nov. 2026 lines=1
+315 2132 55 18	text=410 mg lines=1
+32 2192 90 18	text=9. Nov. 2026 lines=1
+315 2192 55 18	text=337 mg lines=1
+32 2252 88 18	text=7. Nov. 2026 lines=1
+315 2252 55 18	text=411 mg lines=1
+32 2312 90 18	text=6. Nov. 2026 lines=1
+315 2312 55 18	text=338 mg lines=1
+32 2372 90 18	text=5. Nov. 2026 lines=1
+315 2372 55 18	text=375 mg lines=1
+32 2432 90 18	text=4. Nov. 2026 lines=1
+315 2432 55 18	text=412 mg lines=1
+32 2492 90 18	text=3. Nov. 2026 lines=1
+315 2492 55 18	text=339 mg lines=1
+32 2552 87 18	text=1. Nov. 2026 lines=1
+315 2552 55 18	text=413 mg lines=1
+# koreanLight
+16 128 126 50	id=insights.page.header.title.nutrient role=staticText label=마그네슘 heading=True
+254 128 44 44	id=nutrients.detail.info role=button label=마그네슘 정보 actionable=True
+298 128 44 44	id=nutrients.detail.personalTarget.edit role=button label=목표 변경 actionable=True
+342 128 44 44	id=nutrients.detail.fullscreen role=button label=전체 화면 actionable=True
+16 202 370 25	role=staticText label=마지막 날 heading=True
+32 250 94 41	id=nutrients.detail.lastDay role=other label=512 mg
+32 299 87 18	role=staticText label=11월 29일 일요일
+32 325 338 18	id=nutrients.detail.source.APPLE_HEALTH role=staticText label=Apple Health, 212 mg
+32 345 338 22	id=nutrients.detail.source.SUPPLEMENT role=staticText label=보충제, 300 mg
+32 371 338 50	id=nutrients.detail.upperLimit role=staticText label=보충제로 섭취한 양이 성인 보충제 기준 하루 상한 섭취량(250 mg)을 넘었어요 (EFSA 2006). 이 상한은 보충제의 쉽게 해리되는 마그네슘염에 적용되며, 음식의 마그네슘에는 적용되지 않아요.
+16 461 370 25	role=staticText label=기준값 heading=True
+32 510 338 22	role=staticText label=목표 섭취량 (AI), 350 mg
+32 540 338 6	id=nutrients.detail.progress role=progressIndicator value=1.0
+32 554 74 22	id=sources.nutrition role=button label=출처 및 방법 actionable=True
+16 616 370 25	role=staticText label=나의 목표 heading=True
+32 665 338 22	role=staticText label=목표, 380 mg
+32 695 338 6	id=nutrients.detail.personalTarget.progress role=progressIndicator value=1.0
+16 741 370 25	role=staticText label=최근 30일 heading=True
+16 781 86 57	role=other label=최소 331 mg
+110 781 86 57	role=other label=평균 379 mg
+205 781 86 57	role=other label=최대 512 mg
+299 781 86 57	role=other label=중앙값 374 mg
+16 862 370 252	id=chart.card role=other
+32 878 338 220	role=button label=일일 섭취량 actionable=True
+32 878 18 14	role=staticText label=mg
+366 952 4 13	role=other label=하한 기준선 value=380 mg
+51 1069 8 14	role=staticText label=0
+37 1012 22 14	role=staticText label=200
+36 954 23 14	role=staticText label=400
+36 897 23 14	role=staticText label=600
+141 1080 43 18	role=staticText label=11월 8일
+215 1080 48 18	role=staticText label=11월 15일
+289 1080 50 18	role=staticText label=11월 22일
+16 1138 370 25	role=staticText label=기록 heading=True
+32 1179 338 44	role=staticText label=2026년 11월 29일, 512 mg
+32 1239 338 44	role=staticText label=2026년 11월 28일, 404 mg
+32 1299 338 44	role=staticText label=2026년 11월 27일, 331 mg
+32 1359 338 44	role=staticText label=2026년 11월 25일, 405 mg
+32 1419 338 44	role=staticText label=2026년 11월 24일, 332 mg
+32 1479 338 44	role=staticText label=2026년 11월 23일, 369 mg
+32 1539 338 44	role=staticText label=2026년 11월 22일, 406 mg
+32 1599 338 44	role=staticText label=2026년 11월 21일, 333 mg
+32 1659 338 44	role=staticText label=2026년 11월 19일, 407 mg
+32 1719 338 44	role=staticText label=2026년 11월 18일, 334 mg
+32 1779 338 44	role=staticText label=2026년 11월 17일, 371 mg
+32 1839 338 44	role=staticText label=2026년 11월 16일, 408 mg
+32 1899 338 44	role=staticText label=2026년 11월 15일, 335 mg
+32 1959 338 44	role=staticText label=2026년 11월 13일, 409 mg
+32 2019 338 44	role=staticText label=2026년 11월 12일, 336 mg
+32 2079 338 44	role=staticText label=2026년 11월 11일, 373 mg
+32 2139 338 44	role=staticText label=2026년 11월 10일, 410 mg
+32 2199 338 44	role=staticText label=2026년 11월 9일, 337 mg
+32 2259 338 44	role=staticText label=2026년 11월 7일, 411 mg
+32 2319 338 44	role=staticText label=2026년 11월 6일, 338 mg
+32 2379 338 44	role=staticText label=2026년 11월 5일, 375 mg
+32 2439 338 44	role=staticText label=2026년 11월 4일, 412 mg
+32 2499 338 44	role=staticText label=2026년 11월 3일, 339 mg
+32 2559 338 44	role=staticText label=2026년 11월 1일, 413 mg
+16 62 44 44	id=BackButton role=button label=뒤로 actionable=True
+16 128 126 50	text=마그네슘
+16 128 126 50	text=마그네슘 lines=1
+16 202 370 25	text=마지막 날 lines=1
+32 250 68 41	text=512 lines=1
+104 268 22 18	text=mg lines=1
+32 299 87 18	text=11월 29일 일요일 lines=1
+32 325 91 18	text=Apple Health lines=1
+315 325 55 18	text=212 mg lines=1
+32 345 42 22	text=보충제 lines=1
+315 348 55 18	text=300 mg lines=1
+32 371 338 50	text=보충제로 섭취한 양이 성인 보충제 기준 하루 상한 섭취량(250 mg)을 넘었어요 (EFSA 2006). 이 상한은 보충제의 쉽게 해리되는 마그네슘염에 적용되며, 음식의 마그네슘에는 적용되지 않아요. lines=3
+16 461 370 25	text=기준값 lines=1
+32 510 103 22	text=목표 섭취량 (AI) lines=1
+315 513 55 18	text=350 mg lines=1
+32 558 60 14	text=EFSA 2015 lines=1
+16 616 370 25	text=나의 목표 lines=1
+32 665 28 22	text=목표 lines=1
+315 668 55 18	text=380 mg lines=1
+16 741 370 25	text=최근 30일 lines=1
+48 781 22 17	text=최소 lines=1
+42 801 35 20	text=331 lines=1
+50 823 18 14	text=mg lines=1
+143 781 22 17	text=평균 lines=1
+136 801 35 20	text=379 lines=1
+145 823 18 14	text=mg lines=1
+237 781 22 17	text=최대 lines=1
+231 801 35 20	text=512 lines=1
+239 823 18 14	text=mg lines=1
+326 781 33 17	text=중앙값 lines=1
+325 801 35 20	text=374 lines=1
+333 823 18 14	text=mg lines=1
+32 878 18 14	text=mg lines=1
+51 1069 8 14	text=0 lines=1
+37 1012 22 14	text=200 lines=1
+36 954 23 14	text=400 lines=1
+36 897 23 14	text=600 lines=1
+141 1080 43 18	text=11월 8일 lines=1
+215 1080 48 18	text=11월 15일 lines=1
+289 1080 50 18	text=11월 22일 lines=1
+16 1138 370 25	text=기록 lines=1
+32 1190 117 22	text=2026년 11월 29일 lines=1
+315 1192 55 18	text=512 mg lines=1
+32 1250 117 22	text=2026년 11월 28일 lines=1
+315 1252 55 18	text=404 mg lines=1
+32 1310 116 22	text=2026년 11월 27일 lines=1
+315 1312 55 18	text=331 mg lines=1
+32 1370 116 22	text=2026년 11월 25일 lines=1
+315 1372 55 18	text=405 mg lines=1
+32 1430 117 22	text=2026년 11월 24일 lines=1
+315 1432 55 18	text=332 mg lines=1
+32 1490 117 22	text=2026년 11월 23일 lines=1
+315 1492 55 18	text=369 mg lines=1
+32 1550 117 22	text=2026년 11월 22일 lines=1
+315 1552 55 18	text=406 mg lines=1
+32 1610 114 22	text=2026년 11월 21일 lines=1
+315 1612 55 18	text=333 mg lines=1
+32 1670 114 22	text=2026년 11월 19일 lines=1
+315 1672 55 18	text=407 mg lines=1
+32 1730 114 22	text=2026년 11월 18일 lines=1
+315 1732 55 18	text=334 mg lines=1
+32 1790 113 22	text=2026년 11월 17일 lines=1
+315 1792 55 18	text=371 mg lines=1
+32 1850 114 22	text=2026년 11월 16일 lines=1
+315 1852 55 18	text=408 mg lines=1
+32 1910 113 22	text=2026년 11월 15일 lines=1
+315 1912 55 18	text=335 mg lines=1
+32 1970 114 22	text=2026년 11월 13일 lines=1
+315 1972 55 18	text=409 mg lines=1
+32 2030 114 22	text=2026년 11월 12일 lines=1
+315 2032 55 18	text=336 mg lines=1
+32 2090 111 22	text=2026년 11월 11일 lines=1
+315 2092 55 18	text=373 mg lines=1
+32 2150 114 22	text=2026년 11월 10일 lines=1
+315 2152 55 18	text=410 mg lines=1
+32 2210 108 22	text=2026년 11월 9일 lines=1
+315 2212 55 18	text=337 mg lines=1
+32 2270 107 22	text=2026년 11월 7일 lines=1
+315 2272 55 18	text=411 mg lines=1
+32 2330 108 22	text=2026년 11월 6일 lines=1
+315 2332 55 18	text=338 mg lines=1
+32 2390 107 22	text=2026년 11월 5일 lines=1
+315 2392 55 18	text=375 mg lines=1
+32 2450 108 22	text=2026년 11월 4일 lines=1
+315 2452 55 18	text=412 mg lines=1
+32 2510 108 22	text=2026년 11월 3일 lines=1
+315 2512 55 18	text=339 mg lines=1
+32 2570 105 22	text=2026년 11월 1일 lines=1
+315 2572 55 18	text=413 mg lines=1

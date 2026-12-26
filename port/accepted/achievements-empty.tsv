@@ -1,0 +1,36 @@
+# englishDark
+16 327 370 146	id=achievements.empty role=other
+118 390 166 20	role=staticText label=No achievements yet heading=True
+32 418 338 38	role=staticText label=Log values or take your medications, and the first achievements follow.
+144 74 113 20	role=staticText label=Achievements heading=True
+16 62 44 44	id=BackButton role=button label=Back actionable=True
+118 390 166 20	text=No achievements yet lines=1
+32 418 338 38	text=Log values or take your medications, and the first achievements follow. lines=2
+144 74 113 20	text=Achievements lines=1
+# germanLargestFont
+16 268 370 262	id=achievements.empty role=other
+77 332 248 35	role=staticText label=Noch keine Erfolge heading=True
+32 374 338 140	role=staticText label=Erfasse Werte oder nimm deine Medikamente ein, dann kommen die ersten Erfolge.
+172 74 58 20	role=staticText label=Erfolge heading=True
+16 62 44 44	id=BackButton role=button label=Zurück actionable=True
+77 332 248 35	text=Noch keine Erfolge lines=1
+32 374 338 140	text=Erfasse Werte oder nimm deine Medikamente ein, dann kommen die ersten Erfolge. lines=4
+172 74 58 20	text=Erfolge lines=1
+# germanLight
+16 327 370 146	id=achievements.empty role=other
+126 390 150 20	role=staticText label=Noch keine Erfolge heading=True
+32 418 338 38	role=staticText label=Erfasse Werte oder nimm deine Medikamente ein, dann kommen die ersten Erfolge.
+172 74 58 20	role=staticText label=Erfolge heading=True
+16 62 44 44	id=BackButton role=button label=Zurück actionable=True
+126 390 150 20	text=Noch keine Erfolge lines=1
+32 418 338 38	text=Erfasse Werte oder nimm deine Medikamente ein, dann kommen die ersten Erfolge. lines=2
+172 74 58 20	text=Erfolge lines=1
+# koreanLight
+16 332 370 134	id=achievements.empty role=other
+134 396 134 25	role=staticText label=아직 업적이 없어요 heading=True
+44 429 315 22	role=staticText label=값을 기록하거나 약을 복용하면 첫 업적이 따라와요.
+185 71 32 25	role=staticText label=업적 heading=True
+16 62 44 44	id=BackButton role=button label=뒤로 actionable=True
+134 396 134 25	text=아직 업적이 없어요 lines=1
+44 429 315 22	text=값을 기록하거나 약을 복용하면 첫 업적이 따라와요. lines=1
+185 71 32 25	text=업적 lines=1

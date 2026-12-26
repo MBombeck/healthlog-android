@@ -421,3 +421,14 @@ thermometer.variable | thermometer
 tray.and.arrow.down.fill | inbox | fill
 wallet.pass | wallet
 waveform | graphic_eq
+# The badges of the server.
+ladybug.fill | bug_report | fill
+calendar.badge.checkmark | event_available
+checklist.checked | checklist
+doc.text.fill | description | fill
+character.bubble.fill | translate
+arrow.right.circle.fill | arrow_circle_right | fill
+forward.fill | fast_forward | fill
+face.smiling.fill | mood | fill
+person.crop.circle.badge.checkmark | how_to_reg | fill
+questionmark.circle.fill | help | fill

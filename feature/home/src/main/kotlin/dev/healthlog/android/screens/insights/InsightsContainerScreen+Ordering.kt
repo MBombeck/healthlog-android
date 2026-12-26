@@ -47,7 +47,7 @@ internal class InsightsOrdering(
         }
 
     private val availableSpecials: Set<InsightsSpecialPage>
-        get() = (pager.seenSpecials + liveAvailableSpecials).filterTo(mutableSetOf()) { page -> page in InsightsContainerScreen.specialPages && page.moduleKey?.let(container.moduleGate::isEnabled) != false }
+        get() = (pager.seenSpecials + liveAvailableSpecials).filterTo(mutableSetOf()) { it.moduleKey?.let(container.moduleGate::isEnabled) != false }
 }
 
 // inlined: orderedSelections, pagerPages, pageForSelection: in InsightsContainerScreen

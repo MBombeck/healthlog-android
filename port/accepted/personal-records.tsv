@@ -1,0 +1,248 @@
+# englishDark
+16 128 370 280	role=other label=Personal record Resting heart rate: 52 bpm, reached on November 27, 2026 heading=True
+16 424 370 32	role=other label=Time range
+16 424 123 32	role=button label=This month actionable=True selected=True
+139 424 123 32	role=button label=This year actionable=True
+263 424 123 32	role=button label=All time actionable=True
+16 472 179 200	role=button label=Resting heart rate: 52 bpm, reached on Nov 27, 2026. Change: -5% vs. previous. actionable=True actions=['Share record']
+207 472 179 200	role=button label=Weight: 72.4 kg, reached on Nov 24, 2026. Change: -2% vs. previous. actionable=True actions=['Share record']
+16 684 179 200	role=button label=VO₂ max: 44.6 mL/(kg·min), reached on Nov 12, 2026. New record. actionable=True actions=['Share record']
+207 684 179 200	role=button label=Best day: 16,331 steps, reached on Nov 23, 2026. New record. actionable=True actions=['Share record']
+16 908 370 20	role=staticText label=Streaks heading=True
+16 938 117 44	role=button label=Steps: 14 days actionable=True
+16 1008 370 20	role=staticText label=Milestones heading=True
+16 1036 96 86	role=other label=Milestone: First personal best
+124 1036 96 70	role=other label=Milestone: Week streak
+16 1146 370 20	role=staticText label=Comparison heading=True
+16 1174 370 116	id=records.comparison.rhr role=button label=Resting heart rate comparison. Your value: 52 bpm. Typical range: 55 to 72 bpm. Your best is below the typical range. actionable=True
+16 1307 370 116	id=records.comparison.vo2 role=button label=VO₂ max comparison. Your value: 44.6 mL/(kg·min). Typical range: 34 to 42 mL/(kg·min). Your best is above the typical range. actionable=True
+134 74 135 20	role=staticText label=Personal records heading=True
+16 62 44 44	id=BackButton role=button label=Back actionable=True
+342 62 44 44	id=records.hero.share role=button label=Share record actionable=True
+36 227 45 41	text=52 lines=1
+36 269 31 18	text=bpm lines=1
+36 374 153 14	text=Personal best since Nov 27 lines=1
+43 432 69 15	text=This month lines=1
+173 432 56 15	text=This year lines=1
+302 432 45 15	text=All time lines=1
+60 492 110 15	text=Resting heart rate lines=1
+32 520 37 33	text=52 lines=1
+69 532 34 18	text= bpm lines=1
+32 605 63 14	text=3 days ago lines=1
+55 627 100 14	text=-5% vs. previous lines=1
+252 493 44 15	text=Weight lines=1
+223 521 63 33	text=72.4 lines=1
+286 533 20 18	text= kg lines=1
+223 606 63 14	text=6 days ago lines=1
+246 629 100 14	text=-2% vs. previous lines=1
+68 704 53 15	text=VO₂ max lines=1
+32 731 63 33	text=44.6 lines=1
+94 743 86 18	text= mL/(kg·min) lines=1
+32 816 55 14	text=2 wk. ago lines=1
+56 838 72 14	text=New record! lines=1
+246 706 53 15	text=Best day lines=1
+223 735 100 33	text=16,331 lines=1
+323 747 40 18	text= steps lines=1
+223 820 43 14	text=last wk. lines=1
+247 843 72 14	text=New record! lines=1
+16 908 370 20	text=Streaks lines=1
+39 953 86 14	text=Steps, 14 days lines=1
+16 1008 370 20	text=Milestones lines=1
+16 1092 96 30	text=First personal best lines=2
+124 1092 96 14	text=Week streak lines=1
+16 1146 370 20	text=Comparison lines=1
+57 1190 127 18	text=Resting heart rate lines=1
+32 1240 248 18	text=Your best is below the typical range. lines=1
+32 1260 161 14	text=Typical range: 55 to 72 bpm lines=1
+250 1260 106 14	text=Beispielnorm 2020 lines=1
+57 1323 62 18	text=VO₂ max lines=1
+32 1373 248 18	text=Your best is above the typical range. lines=1
+32 1393 205 14	text=Typical range: 34 to 42 mL/(kg·min) lines=1
+253 1393 103 14	text=Beispielnorm 2021 lines=1
+134 74 135 20	text=Personal records lines=1
+# germanLargestFont
+16 128 370 280	role=other label=Persönlicher Rekord Ruhepuls: 52 bpm, erreicht am 27. November 2026 heading=True
+16 424 370 32	role=other label=Zeitraum
+16 424 123 32	role=button label=Dieser Monat actionable=True selected=True
+139 424 123 32	role=button label=Dieses Jahr actionable=True
+263 424 123 32	role=button label=Allzeit actionable=True
+16 472 370 236	role=button label=Ruhepuls: 52 bpm, erreicht am 27. Nov. 2026. Veränderung: -5 % vs. zuvor. actionable=True actions=['Rekord teilen']
+16 720 370 236	role=button label=Gewicht: 72,4 kg, erreicht am 24. Nov. 2026. Veränderung: -2 % vs. zuvor. actionable=True actions=['Rekord teilen']
+16 967 370 236	role=button label=VO₂ max: 44,6 mL/(kg·min), erreicht am 12. Nov. 2026. Neuer Rekord. actionable=True actions=['Rekord teilen']
+16 1215 370 236	role=button label=Bester Tag: 16.331 Schritte, erreicht am 23. Nov. 2026. Neuer Rekord. actionable=True actions=['Rekord teilen']
+16 1475 370 35	role=staticText label=Serien heading=True
+16 1519 222 44	role=button label=Schritte: 14 Tage actionable=True
+16 1589 370 35	role=staticText label=Meilensteine heading=True
+16 1632 192 117	role=other label=Meilenstein: Erste Bestleistung
+220 1632 192 85	role=other label=Meilenstein: Wochen-Serie
+16 1773 370 35	role=staticText label=Vergleich heading=True
+16 1815 370 257	id=records.comparison.rhr role=button label=Ruhepuls Vergleich. Dein Wert: 52 bpm. Typischer Bereich: 55 bis 72 bpm. Dein Bestwert liegt unterhalb des typischen Bereichs. actionable=True
+16 2089 370 257	id=records.comparison.vo2 role=button label=VO₂max Vergleich. Dein Wert: 44,6 mL/(kg·min). Typischer Bereich: 34 bis 42 mL/(kg·min). Dein Bestwert liegt oberhalb des typischen Bereichs. actionable=True
+119 74 163 20	role=staticText label=Persönliche Rekorde heading=True
+16 62 44 44	id=BackButton role=button label=Zurück actionable=True
+342 62 44 44	id=records.hero.share role=button label=Rekord teilen actionable=True
+36 227 54 49	text=52 lines=1
+36 278 52 32	text=bpm lines=1
+36 359 256 29	text=Bestleistung seit 27. Nov. lines=1
+38 433 80 15	text=Dieser Monat lines=1
+166 433 70 15	text=Dieses Jahr lines=1
+306 433 36 15	text=Allzeit lines=1
+60 488 105 30	text=Ruhepuls lines=1
+32 526 50 45	text=52 lines=1
+82 536 56 32	text= bpm lines=1
+32 622 122 29	text=vor 3 Tagen lines=1
+66 659 153 29	text=-5 % vs. zuvor lines=1
+61 736 94 30	text=Gewicht lines=1
+32 773 85 45	text=72,4 lines=1
+117 783 33 32	text= kg lines=1
+32 870 122 29	text=vor 6 Tagen lines=1
+66 907 152 29	text=-2 % vs. zuvor lines=1
+68 983 98 30	text=VO₂ max lines=1
+32 1021 85 45	text=44,6 lines=1
+117 1031 143 32	text= mL/(kg·min) lines=1
+32 1118 144 29	text=vor 2 Wochen lines=1
+69 1154 154 29	text=Neuer Rekord! lines=1
+55 1231 121 30	text=Bester Tag lines=1
+32 1269 134 45	text=16.331 lines=1
+166 1279 94 32	text= Schritte lines=1
+32 1365 135 29	text=letzte Woche lines=1
+69 1402 154 29	text=Neuer Rekord! lines=1
+16 1475 370 35	text=Serien lines=1
+50 1527 180 29	text=Schritte, 14 Tage lines=1
+16 1589 370 35	text=Meilensteine lines=1
+16 1688 192 61	text=Erste Bestleistung lines=2
+220 1688 192 29	text=Wochen-Serie lines=1
+16 1773 370 35	text=Vergleich lines=1
+57 1831 111 32	text=Ruhepuls lines=1
+32 1895 338 68	text=Dein Bestwert liegt unterhalb des typischen Bereichs. lines=2
+32 1965 338 61	text=Typischer Bereich: 55 bis 72 bpm lines=2
+32 2028 196 29	text=Beispielnorm 2020 lines=1
+57 2105 97 32	text=VO₂max lines=1
+32 2168 338 68	text=Dein Bestwert liegt oberhalb des typischen Bereichs. lines=2
+32 2239 338 61	text=Typischer Bereich: 34 bis 42 mL/(kg·min) lines=2
+32 2301 190 29	text=Beispielnorm 2021 lines=1
+119 74 163 20	text=Persönliche Rekorde lines=1
+# germanLight
+16 128 370 280	role=other label=Persönlicher Rekord Ruhepuls: 52 bpm, erreicht am 27. November 2026 heading=True
+16 424 370 32	role=other label=Zeitraum
+16 424 123 32	role=button label=Dieser Monat actionable=True selected=True
+139 424 123 32	role=button label=Dieses Jahr actionable=True
+263 424 123 32	role=button label=Allzeit actionable=True
+16 472 179 200	role=button label=Ruhepuls: 52 bpm, erreicht am 27. Nov. 2026. Veränderung: -5 % vs. zuvor. actionable=True actions=['Rekord teilen']
+207 472 179 200	role=button label=Gewicht: 72,4 kg, erreicht am 24. Nov. 2026. Veränderung: -2 % vs. zuvor. actionable=True actions=['Rekord teilen']
+16 684 179 200	role=button label=VO₂ max: 44,6 mL/(kg·min), erreicht am 12. Nov. 2026. Neuer Rekord. actionable=True actions=['Rekord teilen']
+207 684 179 200	role=button label=Bester Tag: 16.331 Schritte, erreicht am 23. Nov. 2026. Neuer Rekord. actionable=True actions=['Rekord teilen']
+16 908 370 20	role=staticText label=Serien heading=True
+16 938 130 44	role=button label=Schritte: 14 Tage actionable=True
+16 1008 370 20	role=staticText label=Meilensteine heading=True
+16 1036 96 86	role=other label=Meilenstein: Erste Bestleistung
+124 1036 96 70	role=other label=Meilenstein: Wochen-Serie
+16 1146 370 20	role=staticText label=Vergleich heading=True
+16 1174 370 136	id=records.comparison.rhr role=button label=Ruhepuls Vergleich. Dein Wert: 52 bpm. Typischer Bereich: 55 bis 72 bpm. Dein Bestwert liegt unterhalb des typischen Bereichs. actionable=True
+16 1327 370 153	id=records.comparison.vo2 role=button label=VO₂max Vergleich. Dein Wert: 44,6 mL/(kg·min). Typischer Bereich: 34 bis 42 mL/(kg·min). Dein Bestwert liegt oberhalb des typischen Bereichs. actionable=True
+119 74 163 20	role=staticText label=Persönliche Rekorde heading=True
+16 62 44 44	id=BackButton role=button label=Zurück actionable=True
+342 62 44 44	id=records.hero.share role=button label=Rekord teilen actionable=True
+36 227 45 41	text=52 lines=1
+36 269 31 18	text=bpm lines=1
+36 374 141 14	text=Bestleistung seit 27. Nov. lines=1
+37 432 82 15	text=Dieser Monat lines=1
+165 432 72 15	text=Dieses Jahr lines=1
+306 432 38 15	text=Allzeit lines=1
+60 492 58 15	text=Ruhepuls lines=1
+32 520 37 33	text=52 lines=1
+69 532 34 18	text= bpm lines=1
+32 605 68 14	text=vor 3 Tagen lines=1
+55 627 85 14	text=-5 % vs. zuvor lines=1
+252 493 51 15	text=Gewicht lines=1
+223 521 63 33	text=72,4 lines=1
+286 533 20 18	text= kg lines=1
+223 606 68 14	text=vor 6 Tagen lines=1
+246 629 85 14	text=-2 % vs. zuvor lines=1
+68 704 53 15	text=VO₂ max lines=1
+32 731 63 33	text=44,6 lines=1
+94 743 86 18	text= mL/(kg·min) lines=1
+32 816 79 14	text=vor 2 Wochen lines=1
+56 838 85 14	text=Neuer Rekord! lines=1
+246 706 66 15	text=Bester Tag lines=1
+223 735 100 33	text=16.331 lines=1
+317 747 56 18	text= Schritte lines=1
+223 818 73 14	text=letzte Woche lines=1
+247 841 85 14	text=Neuer Rekord! lines=1
+16 908 370 20	text=Serien lines=1
+39 953 99 14	text=Schritte, 14 Tage lines=1
+16 1008 370 20	text=Meilensteine lines=1
+16 1092 96 30	text=Erste Bestleistung lines=2
+124 1092 96 14	text=Wochen-Serie lines=1
+16 1146 370 20	text=Vergleich lines=1
+57 1190 67 18	text=Ruhepuls lines=1
+32 1240 338 38	text=Dein Bestwert liegt unterhalb des typischen Bereichs. lines=2
+32 1280 191 14	text=Typischer Bereich: 55 bis 72 bpm lines=1
+250 1280 106 14	text=Beispielnorm 2020 lines=1
+57 1343 58 18	text=VO₂max lines=1
+32 1393 338 38	text=Dein Bestwert liegt oberhalb des typischen Bereichs. lines=2
+32 1433 235 14	text=Typischer Bereich: 34 bis 42 mL/(kg·min) lines=1
+32 1449 103 14	text=Beispielnorm 2021 lines=1
+119 74 163 20	text=Persönliche Rekorde lines=1
+# koreanLight
+16 128 370 280	role=other label=개인 기록 안정 시 심박수: 52 bpm, 2026년 11월 27일 달성 heading=True
+16 424 370 32	role=other label=기간
+16 424 123 32	role=button label=이번 달 actionable=True selected=True
+139 424 123 32	role=button label=올해 actionable=True
+263 424 123 32	role=button label=전체 기간 actionable=True
+16 472 179 200	role=button label=안정 시 심박수: 52 bpm, 2026년 11월 27일에 달성. 변화: 이전 대비 -5%. actionable=True actions=['기록 공유']
+207 472 179 200	role=button label=체중: 72.4 kg, 2026년 11월 24일에 달성. 변화: 이전 대비 -2%. actionable=True actions=['기록 공유']
+16 684 179 200	role=button label=최대산소섭취량: 44.6 mL/(kg·min), 2026년 11월 12일에 달성. 새 기록. actionable=True actions=['기록 공유']
+207 684 179 200	role=button label=최고의 날: 16,331 걸음, 2026년 11월 23일에 달성. 새 기록. actionable=True actions=['기록 공유']
+16 908 370 25	role=staticText label=연속 기록 heading=True
+16 943 103 44	role=button label=걸음 수: 14 일 actionable=True
+16 1013 370 25	role=staticText label=마일스톤 heading=True
+16 1046 96 74	role=other label=마일스톤: 첫 개인 최고 기록
+124 1046 96 74	role=other label=마일스톤: 1주 연속
+16 1144 370 25	role=staticText label=비교 heading=True
+16 1176 370 128	id=records.comparison.rhr role=button label=안정 시 심박수 비교. 내 값: 52 bpm. 일반적인 범위: 55~72 bpm. 최고 기록이 일반적인 범위보다 낮아요. actionable=True
+16 1320 370 124	id=records.comparison.vo2 role=button label=VO₂ max 비교. 내 값: 44.6 mL/(kg·min). 일반적인 범위: 34~42 mL/(kg·min). 최고 기록이 일반적인 범위보다 높아요. actionable=True
+167 71 67 25	role=staticText label=개인 기록 heading=True
+16 62 44 44	id=BackButton role=button label=뒤로 actionable=True
+342 62 44 44	id=records.hero.share role=button label=기록 공유 actionable=True
+36 227 45 41	text=52 lines=1
+36 269 31 18	text=bpm lines=1
+36 370 153 18	text=11월 27일 이후 개인 최고 기록 lines=1
+58 431 39 19	text=이번 달 lines=1
+189 431 24 19	text=올해 lines=1
+299 431 51 19	text=전체 기간 lines=1
+60 491 78 19	text=안정 시 심박수 lines=1
+32 520 37 33	text=52 lines=1
+69 532 34 18	text= bpm lines=1
+32 605 34 18	text=3일 전 lines=1
+55 631 77 18	text=이전 대비 -5% lines=1
+252 491 24 19	text=체중 lines=1
+223 521 63 33	text=72.4 lines=1
+286 533 20 18	text= kg lines=1
+223 606 34 18	text=6일 전 lines=1
+246 632 77 18	text=이전 대비 -2% lines=1
+68 702 83 19	text=최대산소섭취량 lines=1
+32 731 63 33	text=44.6 lines=1
+94 743 86 18	text= mL/(kg·min) lines=1
+32 816 33 18	text=2주 전 lines=1
+56 842 67 18	text=새 기록 달성! lines=1
+246 704 51 19	text=최고의 날 lines=1
+223 735 100 33	text=16,331 lines=1
+323 744 30 22	text= 걸음 lines=1
+223 820 34 18	text=지난주 lines=1
+247 846 67 18	text=새 기록 달성! lines=1
+16 908 370 25	text=연속 기록 lines=1
+39 956 72 18	text=걸음 수, 14 일 lines=1
+16 1013 370 25	text=마일스톤 lines=1
+16 1102 96 18	text=첫 개인 최고 기록 lines=1
+124 1102 96 18	text=1주 연속 lines=1
+16 1144 370 25	text=비교 lines=1
+57 1192 91 22	text=안정 시 심박수 lines=1
+32 1246 239 22	text=최고 기록이 일반적인 범위보다 낮아요. lines=1
+32 1270 145 18	text=일반적인 범위: 55~72 bpm lines=1
+250 1270 106 14	text=Beispielnorm 2020 lines=1
+57 1336 62 18	text=VO₂ max lines=1
+32 1386 239 22	text=최고 기록이 일반적인 범위보다 높아요. lines=1
+32 1410 189 18	text=일반적인 범위: 34~42 mL/(kg·min) lines=1
+253 1410 103 14	text=Beispielnorm 2021 lines=1
+167 71 67 25	text=개인 기록 lines=1

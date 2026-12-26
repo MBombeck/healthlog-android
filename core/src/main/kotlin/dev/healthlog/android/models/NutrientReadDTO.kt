@@ -30,7 +30,13 @@ data class NutrientOverviewRowDTO(
     val latestBySource: NutrientAmountBySource? = null,
     val upperLimit: NutrientUpperLimit? = null,
     val latestAboveUpperLimit: Boolean? = null,
+    /** The name in the language of the answer (server 1.51), for a code this app cannot name. */
+    val label: String? = null,
 ) {
+    /** The app's own name, else the server's, else the code as words. The row is what the person ate or took, so it always stays. */
+    val displayName: String
+        get() = NutrientDisplay.name(nutrient, label = label) ?: ServerName.readable(rawNutrient)
+
     val id: String
         get() = rawNutrient
 
@@ -47,6 +53,7 @@ data class NutrientOverviewRowDTO(
                 latestBySource = tryOrNull { c.decodeIfPresent<NutrientAmountBySource>("latestBySource") },
                 upperLimit = tryOrNull { c.decodeIfPresent<NutrientUpperLimit>("upperLimit") },
                 latestAboveUpperLimit = tryOrNull { c.decodeIfPresent<Boolean>("latestAboveUpperLimit") },
+                label = tryOrNull { c.decodeIfPresent<String>("label") },
             )
         }
 
@@ -60,6 +67,7 @@ data class NutrientOverviewRowDTO(
             c.encodeIfPresent(value.latestBySource, "latestBySource")
             c.encodeIfPresent(value.upperLimit, "upperLimit")
             c.encodeIfPresent(value.latestAboveUpperLimit, "latestAboveUpperLimit")
+            c.encodeIfPresent(value.label, "label")
         }
     }
 }

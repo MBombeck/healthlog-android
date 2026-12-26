@@ -33,10 +33,13 @@
 201 739 52 44	role=button label=6 months actionable=True
 253 739 52 44	role=button label=Year actionable=True
 305 739 52 44	role=button label=All data actionable=True
+402 0 402 874	id=insights.page.medications role=other
 0 126 402 50	id=insights.tabStrip role=other
 16 134 92 34	id=insights.tabStrip.pill.overview role=button label=Overview actionable=True
 116 134 65 34	id=insights.tabStrip.pill.mood role=button label=Mood actionable=True selected=True
-190 135 43 32	id=insights.tabStrip.customize role=button label=Customize tab strip actionable=True
+190 134 112 34	id=insights.tabStrip.pill.medications role=button label=Medications actionable=True
+309 134 55 34	id=insights.tabStrip.pill.ecg role=button label=ECG actionable=True
+372 135 43 32	id=insights.tabStrip.customize role=button label=Customize tab strip actionable=True
 25 795 77 53	id=house role=button label=Home actionable=True
 94 795 77 53	id=pills role=button label=Meds actionable=True
 163 795 77 53	id=plus.circle role=button label=Add measurement actionable=True
@@ -75,8 +78,12 @@
 322 752 18 18	text=All lines=1
 28 142 68 18	text=Overview lines=1
 128 142 41 18	text=Mood lines=1
+202 142 88 18	text=Medications lines=1
+321 142 31 18	text=ECG lines=1
 28 142 68 18	text=Overview lines=1
 128 142 41 18	text=Mood lines=1
+202 142 88 18	text=Medications lines=1
+321 142 31 18	text=ECG lines=1
 # germanLargestFont
 -402 0 402 874	id=insights.page.overview role=other
 -386 74 151 49	id=insights.page.header.title.overview role=staticText label=Insights heading=True
@@ -105,10 +112,13 @@
 16 1209 370 79	id=insights.mood.showAll role=other
 32 1217 338 63	role=button label=Alle Einträge anzeigen, 4 Einträge im Zeitraum actionable=True
 147 740 107 35	role=button label=Zeitraum value=Monat actionable=True
+402 0 402 874	id=insights.page.medications role=other
 0 203 402 64	id=insights.tabStrip role=other
 16 211 142 48	id=insights.tabStrip.pill.overview role=button label=Überblick actionable=True
 166 211 150 48	id=insights.tabStrip.pill.mood role=button label=Stimmung actionable=True selected=True
-324 213 58 44	id=insights.tabStrip.customize role=button label=Tab-Leiste anpassen actionable=True
+324 211 192 48	id=insights.tabStrip.pill.medications role=button label=Medikamente actionable=True
+524 211 76 48	id=insights.tabStrip.pill.ecg role=button label=EKG actionable=True
+608 213 58 44	id=insights.tabStrip.customize role=button label=Tab-Leiste anpassen actionable=True
 25 795 77 53	id=house role=button label=Dashboard actionable=True
 94 795 77 53	id=pills role=button label=Medikamente actionable=True
 163 795 77 53	id=plus.circle role=button label=Messwert erfassen actionable=True
@@ -141,8 +151,12 @@
 147 740 79 35	text=Monat lines=1
 28 219 118 32	text=Überblick lines=1
 178 219 126 32	text=Stimmung lines=1
+336 219 168 32	text=Medikamente lines=1
+536 219 52 32	text=EKG lines=1
 28 219 118 32	text=Überblick lines=1
 178 219 126 32	text=Stimmung lines=1
+336 219 168 32	text=Medikamente lines=1
+536 219 52 32	text=EKG lines=1
 # germanLight
 -402 0 402 874	id=insights.page.overview role=other
 -386 74 125 41	id=insights.page.header.title.overview role=staticText label=Insights heading=True
@@ -264,10 +278,13 @@
 201 739 52 44	role=button label=6개월 actionable=True
 253 739 52 44	role=button label=연도 actionable=True
 305 739 52 44	role=button label=전체 데이터 actionable=True
+402 0 402 874	id=insights.page.medications role=other
 0 132 402 54	id=insights.tabStrip role=other
 16 140 52 38	id=insights.tabStrip.pill.overview role=button label=개요 actionable=True
 76 140 52 38	id=insights.tabStrip.pill.mood role=button label=기분 actionable=True selected=True
-136 143 43 32	id=insights.tabStrip.customize role=button label=탭 막대 맞춤 설정 actionable=True
+136 140 52 38	id=insights.tabStrip.pill.medications role=button label=복약 actionable=True
+196 140 66 38	id=insights.tabStrip.pill.ecg role=button label=심전도 actionable=True
+270 143 43 32	id=insights.tabStrip.customize role=button label=탭 막대 맞춤 설정 actionable=True
 25 795 77 53	id=house role=button label=홈 actionable=True
 94 795 77 53	id=pills role=button label=약 actionable=True
 163 795 77 53	id=plus.circle role=button label=측정값 추가 actionable=True
@@ -306,5 +323,9 @@
 317 750 28 22	text=전체 lines=1
 28 148 28 22	text=개요 lines=1
 88 148 28 22	text=기분 lines=1
+148 148 28 22	text=복약 lines=1
+208 148 42 22	text=심전도 lines=1
 28 148 28 22	text=개요 lines=1
 88 148 28 22	text=기분 lines=1
+148 148 28 22	text=복약 lines=1
+208 148 42 22	text=심전도 lines=1

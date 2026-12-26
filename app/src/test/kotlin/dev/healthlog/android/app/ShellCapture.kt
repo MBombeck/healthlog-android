@@ -146,7 +146,10 @@ class ShellCapture(variant: CaptureVariant) : ScreenCapture(variant) {
     private fun special(page: InsightsSpecialPage) {
         capture("shell-insights-${page.name}", before = {
             val pill = hasTestTag("insights.tabStrip.pill.${page.name}")
-            waitUntil(20_000) { waitForIdle(); onAllNodes(pill).fetchSemanticsNodes().isNotEmpty() }
+            // Each page comes with a read of its own, and one that comes late moves the others.
+            for (each in listOf(InsightsSpecialPage.mood, InsightsSpecialPage.medications, InsightsSpecialPage.ecg)) {
+                waitUntil(20_000) { waitForIdle(); onAllNodes(hasTestTag("insights.tabStrip.pill.${each.name}")).fetchSemanticsNodes().isNotEmpty() }
+            }
             onNode(pill).performScrollTo().performClick()
             waitUntil(20_000) { waitForIdle(); onAllNodes(hasTestTag("insights.page.header.title.${page.name}"), useUnmergedTree = true).fetchSemanticsNodes().isNotEmpty() }
             waitForIdle()

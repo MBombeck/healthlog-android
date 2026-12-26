@@ -1,0 +1,260 @@
+# englishDark
+16 26 370 15	role=staticText label=Water heading=True
+32 61 101 33	id=nutrients.water.total role=other label=1,850 ml
+32 103 107 44	id=nutrients.water.add.200 role=button label=+200 ml actionable=True
+147 103 107 44	id=nutrients.water.add.300 role=button label=+300 ml actionable=True
+263 103 107 44	id=nutrients.water.add.500 role=button label=+500 ml actionable=True
+32 183 338 44	id=nutrients.energyBalance.row role=button label=Energy balance, A day, last seven days, -46 kcal actionable=True
+16 259 370 15	role=staticText label=Daily totals heading=True
+32 290 338 44	id=nutrients.row.water role=button label=Water, 28 days with data, 1,850 ml actionable=True
+32 350 338 44	id=nutrients.row.energy role=button label=Energy, 26 days with data, 2,140 kcal actionable=True
+32 410 338 44	id=nutrients.row.protein role=button label=Protein, 26 days with data, 96 g actionable=True
+32 470 338 44	id=nutrients.row.carbohydrates role=button label=Carbohydrates, 26 days with data, 238 g actionable=True
+32 530 338 44	id=nutrients.row.fat role=button label=Fat, 26 days with data, 74 g actionable=True
+32 590 338 44	id=nutrients.row.vitamin_c role=button label=Vitamin C, 20 days with data, 112 mg actionable=True
+32 650 338 44	id=nutrients.row.vitamin_b12 role=button label=Vitamin B12, 18 days with data, 4.25 µg actionable=True
+32 710 338 44	id=nutrients.row.magnesium role=button label=Magnesium, 24 days with data, 512 mg actionable=True
+32 770 338 44	id=nutrients.row.iron role=button label=Iron, 19 days with data, 11 mg actionable=True
+32 830 338 44	id=nutrients.row.caffeine role=button label=Caffeine, 27 days with data, 180 mg actionable=True
+32 890 338 44	id=nutrients.row.green_tea_extract role=staticText label=Grüntee-Extrakt, 3 days with data, 40 mg
+166 74 70 20	role=staticText label=Nutrition heading=True
+16 62 44 44	id=BackButton role=button label=Back actionable=True
+16 26 370 15	text=Water lines=1
+32 61 82 33	text=1,850 lines=1
+114 74 19 18	text= ml lines=1
+57 116 57 18	text=+200 ml lines=1
+173 116 57 18	text=+300 ml lines=1
+288 116 57 18	text=+500 ml lines=1
+32 188 109 18	text=Energy balance lines=1
+32 208 126 14	text=A day, last seven days lines=1
+311 196 59 18	text=-46 kcal lines=1
+16 259 370 15	text=Daily totals lines=1
+32 295 42 18	text=Water lines=1
+32 315 101 14	text=28 days with data lines=1
+306 303 64 18	text=1,850 ml lines=1
+32 355 50 18	text=Energy lines=1
+32 375 101 14	text=26 days with data lines=1
+294 363 76 18	text=2,140 kcal lines=1
+32 415 50 18	text=Protein lines=1
+32 435 101 14	text=26 days with data lines=1
+338 423 32 18	text=96 g lines=1
+32 475 104 18	text=Carbohydrates lines=1
+32 495 101 14	text=26 days with data lines=1
+328 483 42 18	text=238 g lines=1
+32 535 22 18	text=Fat lines=1
+32 555 101 14	text=26 days with data lines=1
+338 543 32 18	text=74 g lines=1
+32 595 68 18	text=Vitamin C lines=1
+32 615 101 14	text=20 days with data lines=1
+315 603 55 18	text=112 mg lines=1
+32 655 83 18	text=Vitamin B12 lines=1
+32 675 98 14	text=18 days with data lines=1
+314 663 56 18	text=4.25 µg lines=1
+32 715 82 18	text=Magnesium lines=1
+32 735 101 14	text=24 days with data lines=1
+315 723 55 18	text=512 mg lines=1
+32 775 27 18	text=Iron lines=1
+32 795 98 14	text=19 days with data lines=1
+324 783 46 18	text=11 mg lines=1
+32 835 60 18	text=Caffeine lines=1
+32 855 100 14	text=27 days with data lines=1
+315 843 55 18	text=180 mg lines=1
+32 895 113 18	text=Grüntee-Extrakt lines=1
+32 915 93 14	text=3 days with data lines=1
+324 903 46 18	text=40 mg lines=1
+166 74 70 20	text=Nutrition lines=1
+# germanLargestFont
+16 -727 370 30	role=staticText label=Wasser heading=True
+32 -677 142 45	id=nutrients.water.total role=other label=1.850 ml
+32 -624 338 44	id=nutrients.water.add.200 role=button label=+200 ml actionable=True
+32 -572 338 44	id=nutrients.water.add.300 role=button label=+300 ml actionable=True
+32 -520 338 44	id=nutrients.water.add.500 role=button label=+500 ml actionable=True
+32 -440 338 99	id=nutrients.energyBalance.row role=button label=Energiebilanz, Pro Tag, letzte sieben Tage, -46 kcal actionable=True
+16 -309 370 30	role=staticText label=Tageswerte heading=True
+32 -263 338 99	id=nutrients.row.water role=button label=Wasser, 28 Tage mit Daten, 1.850 ml actionable=True
+32 -148 338 99	id=nutrients.row.energy role=button label=Energie, 26 Tage mit Daten, 2.140 kcal actionable=True
+32 -33 338 99	id=nutrients.row.protein role=button label=Eiweiß, 26 Tage mit Daten, 96 g actionable=True
+32 83 338 99	id=nutrients.row.carbohydrates role=button label=Kohlenhydrate, 26 Tage mit Daten, 238 g actionable=True
+32 198 338 99	id=nutrients.row.fat role=button label=Fett, 26 Tage mit Daten, 74 g actionable=True
+32 313 338 99	id=nutrients.row.vitamin_c role=button label=Vitamin C, 20 Tage mit Daten, 112 mg actionable=True
+32 429 338 99	id=nutrients.row.vitamin_b12 role=button label=Vitamin B12, 18 Tage mit Daten, 4,25 µg actionable=True
+32 544 338 99	id=nutrients.row.magnesium role=button label=Magnesium, 24 Tage mit Daten, 512 mg actionable=True
+32 659 338 99	id=nutrients.row.iron role=button label=Eisen, 19 Tage mit Daten, 11 mg actionable=True
+32 775 338 99	id=nutrients.row.caffeine role=button label=Koffein, 27 Tage mit Daten, 180 mg actionable=True
+32 890 338 99	id=nutrients.row.green_tea_extract role=staticText label=Grüntee-Extrakt, 3 Tage mit Daten, 40 mg
+159 74 83 20	role=staticText label=Ernährung heading=True
+16 62 44 44	id=BackButton role=button label=Zurück actionable=True
+16 -727 370 30	text=Wasser lines=1
+32 -677 110 45	text=1.850 lines=1
+142 -667 32 32	text= ml lines=1
+152 -618 98 32	text=+200 ml lines=1
+152 -566 99 32	text=+300 ml lines=1
+152 -514 99 32	text=+500 ml lines=1
+32 -440 161 32	text=Energiebilanz lines=1
+32 -406 277 29	text=Pro Tag, letzte sieben Tage lines=1
+32 -373 102 32	text=-46 kcal lines=1
+16 -309 370 30	text=Tageswerte lines=1
+32 -263 89 32	text=Wasser lines=1
+32 -229 190 29	text=28 Tage mit Daten lines=1
+32 -196 112 32	text=1.850 ml lines=1
+32 -148 90 32	text=Energie lines=1
+32 -114 190 29	text=26 Tage mit Daten lines=1
+32 -81 132 32	text=2.140 kcal lines=1
+32 -33 79 32	text=Eiweiß lines=1
+32 2 190 29	text=26 Tage mit Daten lines=1
+32 34 57 32	text=96 g lines=1
+32 83 173 32	text=Kohlenhydrate lines=1
+32 117 190 29	text=26 Tage mit Daten lines=1
+32 150 74 32	text=238 g lines=1
+32 198 46 32	text=Fett lines=1
+32 232 190 29	text=26 Tage mit Daten lines=1
+32 265 57 32	text=74 g lines=1
+32 313 117 32	text=Vitamin C lines=1
+32 348 191 29	text=20 Tage mit Daten lines=1
+32 380 97 32	text=112 mg lines=1
+32 429 141 32	text=Vitamin B12 lines=1
+32 463 185 29	text=18 Tage mit Daten lines=1
+32 496 96 32	text=4,25 µg lines=1
+32 544 140 32	text=Magnesium lines=1
+32 578 190 29	text=24 Tage mit Daten lines=1
+32 611 97 32	text=512 mg lines=1
+32 659 65 32	text=Eisen lines=1
+32 694 185 29	text=19 Tage mit Daten lines=1
+32 726 80 32	text=11 mg lines=1
+32 775 85 32	text=Koffein lines=1
+32 809 189 29	text=27 Tage mit Daten lines=1
+32 842 97 32	text=180 mg lines=1
+32 890 193 32	text=Grüntee-Extrakt lines=1
+32 924 177 29	text=3 Tage mit Daten lines=1
+32 957 80 32	text=40 mg lines=1
+159 74 83 20	text=Ernährung lines=1
+# germanLight
+16 26 370 15	role=staticText label=Wasser heading=True
+32 61 101 33	id=nutrients.water.total role=other label=1.850 ml
+32 103 107 44	id=nutrients.water.add.200 role=button label=+200 ml actionable=True
+147 103 107 44	id=nutrients.water.add.300 role=button label=+300 ml actionable=True
+263 103 107 44	id=nutrients.water.add.500 role=button label=+500 ml actionable=True
+32 183 338 44	id=nutrients.energyBalance.row role=button label=Energiebilanz, Pro Tag, letzte sieben Tage, -46 kcal actionable=True
+16 259 370 15	role=staticText label=Tageswerte heading=True
+32 290 338 44	id=nutrients.row.water role=button label=Wasser, 28 Tage mit Daten, 1.850 ml actionable=True
+32 350 338 44	id=nutrients.row.energy role=button label=Energie, 26 Tage mit Daten, 2.140 kcal actionable=True
+32 410 338 44	id=nutrients.row.protein role=button label=Eiweiß, 26 Tage mit Daten, 96 g actionable=True
+32 470 338 44	id=nutrients.row.carbohydrates role=button label=Kohlenhydrate, 26 Tage mit Daten, 238 g actionable=True
+32 530 338 44	id=nutrients.row.fat role=button label=Fett, 26 Tage mit Daten, 74 g actionable=True
+32 590 338 44	id=nutrients.row.vitamin_c role=button label=Vitamin C, 20 Tage mit Daten, 112 mg actionable=True
+32 650 338 44	id=nutrients.row.vitamin_b12 role=button label=Vitamin B12, 18 Tage mit Daten, 4,25 µg actionable=True
+32 710 338 44	id=nutrients.row.magnesium role=button label=Magnesium, 24 Tage mit Daten, 512 mg actionable=True
+32 770 338 44	id=nutrients.row.iron role=button label=Eisen, 19 Tage mit Daten, 11 mg actionable=True
+32 830 338 44	id=nutrients.row.caffeine role=button label=Koffein, 27 Tage mit Daten, 180 mg actionable=True
+32 890 338 44	id=nutrients.row.green_tea_extract role=staticText label=Grüntee-Extrakt, 3 Tage mit Daten, 40 mg
+159 74 83 20	role=staticText label=Ernährung heading=True
+16 62 44 44	id=BackButton role=button label=Zurück actionable=True
+16 26 370 15	text=Wasser lines=1
+32 61 82 33	text=1.850 lines=1
+114 74 19 18	text= ml lines=1
+57 116 57 18	text=+200 ml lines=1
+173 116 57 18	text=+300 ml lines=1
+288 116 57 18	text=+500 ml lines=1
+32 188 95 18	text=Energiebilanz lines=1
+32 208 153 14	text=Pro Tag, letzte sieben Tage lines=1
+311 196 59 18	text=-46 kcal lines=1
+16 259 370 15	text=Tageswerte lines=1
+32 295 53 18	text=Wasser lines=1
+32 315 103 14	text=28 Tage mit Daten lines=1
+306 303 64 18	text=1.850 ml lines=1
+32 355 54 18	text=Energie lines=1
+32 375 103 14	text=26 Tage mit Daten lines=1
+294 363 76 18	text=2.140 kcal lines=1
+32 415 46 18	text=Eiweiß lines=1
+32 435 103 14	text=26 Tage mit Daten lines=1
+338 423 32 18	text=96 g lines=1
+32 475 102 18	text=Kohlenhydrate lines=1
+32 495 103 14	text=26 Tage mit Daten lines=1
+328 483 42 18	text=238 g lines=1
+32 535 27 18	text=Fett lines=1
+32 555 103 14	text=26 Tage mit Daten lines=1
+338 543 32 18	text=74 g lines=1
+32 595 68 18	text=Vitamin C lines=1
+32 615 103 14	text=20 Tage mit Daten lines=1
+315 603 55 18	text=112 mg lines=1
+32 655 83 18	text=Vitamin B12 lines=1
+32 675 101 14	text=18 Tage mit Daten lines=1
+314 663 56 18	text=4,25 µg lines=1
+32 715 82 18	text=Magnesium lines=1
+32 735 104 14	text=24 Tage mit Daten lines=1
+315 723 55 18	text=512 mg lines=1
+32 775 38 18	text=Eisen lines=1
+32 795 101 14	text=19 Tage mit Daten lines=1
+324 783 46 18	text=11 mg lines=1
+32 835 50 18	text=Koffein lines=1
+32 855 103 14	text=27 Tage mit Daten lines=1
+315 843 55 18	text=180 mg lines=1
+32 895 113 18	text=Grüntee-Extrakt lines=1
+32 915 96 14	text=3 Tage mit Daten lines=1
+324 903 46 18	text=40 mg lines=1
+159 74 83 20	text=Ernährung lines=1
+# koreanLight
+16 19 370 19	role=staticText label=수분 heading=True
+32 58 101 33	id=nutrients.water.total role=other label=1,850 ml
+32 99 107 44	id=nutrients.water.add.200 role=button label=+200 ml actionable=True
+147 99 107 44	id=nutrients.water.add.300 role=button label=+300 ml actionable=True
+263 99 107 44	id=nutrients.water.add.500 role=button label=+500 ml actionable=True
+32 179 338 44	id=nutrients.energyBalance.row role=button label=에너지 균형, 하루 기준, 최근 7일, -46 kcal actionable=True
+16 255 370 19	role=staticText label=하루 합계 heading=True
+32 290 338 44	id=nutrients.row.water role=button label=수분, 데이터가 있는 날 28일, 1,850 ml actionable=True
+32 350 338 44	id=nutrients.row.energy role=button label=에너지, 데이터가 있는 날 26일, 2,140 kcal actionable=True
+32 410 338 44	id=nutrients.row.protein role=button label=단백질, 데이터가 있는 날 26일, 96 g actionable=True
+32 470 338 44	id=nutrients.row.carbohydrates role=button label=탄수화물, 데이터가 있는 날 26일, 238 g actionable=True
+32 530 338 44	id=nutrients.row.fat role=button label=지방, 데이터가 있는 날 26일, 74 g actionable=True
+32 590 338 44	id=nutrients.row.vitamin_c role=button label=비타민 C, 데이터가 있는 날 20일, 112 mg actionable=True
+32 650 338 44	id=nutrients.row.vitamin_b12 role=button label=비타민 B12, 데이터가 있는 날 18일, 4.25 µg actionable=True
+32 710 338 44	id=nutrients.row.magnesium role=button label=마그네슘, 데이터가 있는 날 24일, 512 mg actionable=True
+32 770 338 44	id=nutrients.row.iron role=button label=철, 데이터가 있는 날 19일, 11 mg actionable=True
+32 830 338 44	id=nutrients.row.caffeine role=button label=카페인, 데이터가 있는 날 27일, 180 mg actionable=True
+32 890 338 44	id=nutrients.row.green_tea_extract role=staticText label=Grüntee-Extrakt, 데이터가 있는 날 3일, 40 mg
+185 71 32 25	role=staticText label=영양 heading=True
+16 62 44 44	id=BackButton role=button label=뒤로 actionable=True
+16 19 370 19	text=수분 lines=1
+32 58 82 33	text=1,850 lines=1
+114 70 19 18	text= ml lines=1
+57 112 57 18	text=+200 ml lines=1
+173 112 57 18	text=+300 ml lines=1
+288 112 57 18	text=+500 ml lines=1
+32 180 73 22	text=에너지 균형 lines=1
+32 204 99 18	text=하루 기준, 최근 7일 lines=1
+311 192 59 18	text=-46 kcal lines=1
+16 255 370 19	text=하루 합계 lines=1
+32 291 28 22	text=수분 lines=1
+32 315 115 18	text=데이터가 있는 날 28일 lines=1
+306 303 64 18	text=1,850 ml lines=1
+32 351 42 22	text=에너지 lines=1
+32 375 115 18	text=데이터가 있는 날 26일 lines=1
+294 363 76 18	text=2,140 kcal lines=1
+32 411 42 22	text=단백질 lines=1
+32 435 115 18	text=데이터가 있는 날 26일 lines=1
+338 423 32 18	text=96 g lines=1
+32 471 55 22	text=탄수화물 lines=1
+32 495 115 18	text=데이터가 있는 날 26일 lines=1
+328 483 42 18	text=238 g lines=1
+32 531 28 22	text=지방 lines=1
+32 555 115 18	text=데이터가 있는 날 26일 lines=1
+338 543 32 18	text=74 g lines=1
+32 591 56 22	text=비타민 C lines=1
+32 615 115 18	text=데이터가 있는 날 20일 lines=1
+315 603 55 18	text=112 mg lines=1
+32 651 71 22	text=비타민 B12 lines=1
+32 675 112 18	text=데이터가 있는 날 18일 lines=1
+314 663 56 18	text=4.25 µg lines=1
+32 711 55 22	text=마그네슘 lines=1
+32 735 115 18	text=데이터가 있는 날 24일 lines=1
+315 723 55 18	text=512 mg lines=1
+32 771 14 22	text=철 lines=1
+32 795 112 18	text=데이터가 있는 날 19일 lines=1
+324 783 46 18	text=11 mg lines=1
+32 831 42 22	text=카페인 lines=1
+32 855 114 18	text=데이터가 있는 날 27일 lines=1
+315 843 55 18	text=180 mg lines=1
+32 893 113 18	text=Grüntee-Extrakt lines=1
+32 913 108 18	text=데이터가 있는 날 3일 lines=1
+324 903 46 18	text=40 mg lines=1
+185 71 32 25	text=영양 lines=1

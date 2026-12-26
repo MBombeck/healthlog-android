@@ -14,13 +14,8 @@ import dev.healthlog.android.models.Medication
 import dev.healthlog.android.models.shownDose
 import dev.healthlog.android.platform.R
 import dev.healthlog.android.repositories.MedicationAlreadyTaken
-<<<<<<< HEAD
-||||||| 9cdd1d73
-import dev.healthlog.android.repositories.MedicationSnooze
-=======
 import dev.healthlog.android.repositories.MedicationSnooze
 import dev.healthlog.android.services.thresholdnudge.ThresholdNudgeContent
->>>>>>> port/365-labor
 import dev.healthlog.android.util.localized
 import java.time.Instant
 import java.util.UUID

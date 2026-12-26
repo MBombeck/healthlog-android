@@ -1,0 +1,208 @@
+# englishDark
+16 128 241 41	id=insights.page.header.title.energyBalance role=staticText label=Energy balance heading=True
+16 196 370 20	role=staticText label=Daily average heading=True
+32 240 89 41	id=nutrients.energyBalance.headline role=other label=-46 kcal
+32 289 338 33	role=staticText label=Average of the last seven days: what you ate minus resting and active energy.
+32 330 338 33	role=staticText label=Over 12 days, on average 2,190 kcal eaten and 2,130 kcal used.
+16 403 370 20	role=staticText label=Recent days heading=True
+32 439 338 50	id=nutrients.energyBalance.day.2026-11-30 role=staticText label=Still running, not in the trend
+32 506 338 44	id=nutrients.energyBalance.day.2026-11-29 role=staticText label=Yesterday, 2,131 kcal eaten, 2,057 kcal used, +74 kcal
+32 566 338 50	id=nutrients.energyBalance.day.2026-11-28 role=staticText label=Resting energy estimated
+32 632 338 44	id=nutrients.energyBalance.day.2026-11-27 role=staticText label=Nov 27, 2026, 2,393 kcal eaten, 2,171 kcal used, +222 kcal
+32 692 338 44	id=nutrients.energyBalance.day.2026-11-25 role=staticText label=Nov 25, 2026, 2,235 kcal eaten, 2,025 kcal used, +210 kcal
+32 752 338 44	id=nutrients.energyBalance.day.2026-11-24 role=staticText label=Nov 24, 2026, 2,366 kcal eaten, 2,082 kcal used, +284 kcal
+32 812 338 44	id=nutrients.energyBalance.day.2026-11-23 role=staticText label=Nov 23, 2026, 2,077 kcal eaten, 2,139 kcal used, -62 kcal
+32 872 338 44	id=nutrients.energyBalance.day.2026-11-22 role=staticText label=Nov 22, 2026, 2,208 kcal eaten, 2,196 kcal used, +12 kcal
+16 940 370 46	id=nutrients.energyBalance.estimated role=staticText label=On one of these days resting energy is an estimate from your weight, height, age and sex (Mifflin-St Jeor), because no reading arrived.
+16 62 44 44	id=BackButton role=button label=Back actionable=True
+16 128 241 41	text=Energy balance
+16 128 241 41	text=Energy balance lines=1
+16 196 370 20	text=Daily average lines=1
+32 240 56 41	text=-46 lines=1
+92 258 28 18	text=kcal lines=1
+32 289 338 33	text=Average of the last seven days: what you ate minus resting and active energy. lines=2
+32 330 338 33	text=Over 12 days, on average 2,190 kcal eaten and 2,130 kcal used. lines=2
+16 403 370 20	text=Recent days lines=1
+32 439 43 18	text=Today lines=1
+32 459 153 30	text=620 kcal eaten, 1,740 kcal used lines=2
+287 439 83 18	text=-1,120 kcal lines=1
+217 459 153 30	text=Still running, not in the trend lines=2
+32 511 70 18	text=Yesterday lines=1
+32 531 184 14	text=2,131 kcal eaten, 2,057 kcal used lines=1
+308 519 62 18	text=+74 kcal lines=1
+32 566 95 18	text=Nov 28, 2026 lines=1
+32 586 159 30	text=2,262 kcal eaten, 2,114 kcal used lines=2
+298 574 72 18	text=+148 kcal lines=1
+223 594 147 14	text=Resting energy estimated lines=1
+32 637 93 18	text=Nov 27, 2026 lines=1
+32 657 185 14	text=2,393 kcal eaten, 2,171 kcal used lines=1
+298 645 72 18	text=+222 kcal lines=1
+32 697 95 18	text=Nov 25, 2026 lines=1
+32 717 190 14	text=2,235 kcal eaten, 2,025 kcal used lines=1
+298 705 72 18	text=+210 kcal lines=1
+32 757 96 18	text=Nov 24, 2026 lines=1
+32 777 191 14	text=2,366 kcal eaten, 2,082 kcal used lines=1
+298 765 72 18	text=+284 kcal lines=1
+32 817 95 18	text=Nov 23, 2026 lines=1
+32 837 187 14	text=2,077 kcal eaten, 2,139 kcal used lines=1
+311 825 59 18	text=-62 kcal lines=1
+32 877 96 18	text=Nov 22, 2026 lines=1
+32 897 188 14	text=2,208 kcal eaten, 2,196 kcal used lines=1
+308 885 62 18	text=+12 kcal lines=1
+16 940 370 46	text=On one of these days resting energy is an estimate from your weight, height, age and sex (Mifflin-St Jeor), because no reading arrived. lines=3
+# germanLargestFont
+16 128 258 49	id=insights.page.header.title.energyBalance role=staticText label=Energiebilanz heading=True
+16 201 370 35	role=staticText label=Durchschnitt pro Tag heading=True
+32 260 119 49	id=nutrients.energyBalance.headline role=other label=-46 kcal
+32 317 338 99	role=staticText label=Mittel der letzten sieben Tage: Gegessenes minus Ruhe- und Aktivenergie.
+32 424 338 99	role=staticText label=Über 12 Tage im Mittel 2.190 kcal gegessen und 2.130 kcal verbraucht.
+16 563 370 35	role=staticText label=Letzte Tage heading=True
+32 614 338 162	id=nutrients.energyBalance.day.2026-11-30 role=staticText label=Läuft noch, nicht im Trend
+32 792 338 131	id=nutrients.energyBalance.day.2026-11-29 role=staticText label=Gestern, 2.131 kcal gegessen, 2.057 kcal verbraucht, +74 kcal
+32 939 338 162	id=nutrients.energyBalance.day.2026-11-28 role=staticText label=Ruheenergie geschätzt
+32 1117 338 131	id=nutrients.energyBalance.day.2026-11-27 role=staticText label=27. Nov. 2026, 2.393 kcal gegessen, 2.171 kcal verbraucht, +222 kcal
+32 1265 338 131	id=nutrients.energyBalance.day.2026-11-25 role=staticText label=25. Nov. 2026, 2.235 kcal gegessen, 2.025 kcal verbraucht, +210 kcal
+32 1412 338 131	id=nutrients.energyBalance.day.2026-11-24 role=staticText label=24. Nov. 2026, 2.366 kcal gegessen, 2.082 kcal verbraucht, +284 kcal
+32 1559 338 131	id=nutrients.energyBalance.day.2026-11-23 role=staticText label=23. Nov. 2026, 2.077 kcal gegessen, 2.139 kcal verbraucht, -62 kcal
+32 1707 338 131	id=nutrients.energyBalance.day.2026-11-22 role=staticText label=22. Nov. 2026, 2.208 kcal gegessen, 2.196 kcal verbraucht, +12 kcal
+16 1862 370 157	id=nutrients.energyBalance.estimated role=staticText label=An einem dieser Tage ist die Ruheenergie eine Schätzung aus Gewicht, Größe, Alter und Geschlecht (Mifflin-St Jeor), weil kein Messwert ankam.
+16 62 44 44	id=BackButton role=button label=Zurück actionable=True
+16 128 258 49	text=Energiebilanz
+16 128 258 49	text=Energiebilanz lines=1
+16 201 370 35	text=Durchschnitt pro Tag lines=1
+32 260 68 49	text=-46 lines=1
+104 274 47 32	text=kcal lines=1
+32 317 338 99	text=Mittel der letzten sieben Tage: Gegessenes minus Ruhe- und Aktivenergie. lines=3
+32 424 338 99	text=Über 12 Tage im Mittel 2.190 kcal gegessen und 2.130 kcal verbraucht. lines=3
+16 563 370 35	text=Letzte Tage lines=1
+32 614 72 32	text=Heute lines=1
+32 648 338 61	text=620 kcal gegessen, 1.740 kcal verbraucht lines=2
+32 713 144 32	text=-1.120 kcal lines=1
+32 747 277 29	text=Läuft noch, nicht im Trend lines=1
+32 792 95 32	text=Gestern lines=1
+32 826 338 61	text=2.131 kcal gegessen, 2.057 kcal verbraucht lines=2
+32 891 108 32	text=+74 kcal lines=1
+32 939 167 32	text=28. Nov. 2026 lines=1
+32 974 338 61	text=2.262 kcal gegessen, 2.114 kcal verbraucht lines=2
+32 1038 125 32	text=+148 kcal lines=1
+32 1073 247 29	text=Ruheenergie geschätzt lines=1
+32 1117 162 32	text=27. Nov. 2026 lines=1
+32 1152 338 61	text=2.393 kcal gegessen, 2.171 kcal verbraucht lines=2
+32 1216 125 32	text=+222 kcal lines=1
+32 1265 166 32	text=25. Nov. 2026 lines=1
+32 1299 338 61	text=2.235 kcal gegessen, 2.025 kcal verbraucht lines=2
+32 1364 125 32	text=+210 kcal lines=1
+32 1412 167 32	text=24. Nov. 2026 lines=1
+32 1446 338 61	text=2.366 kcal gegessen, 2.082 kcal verbraucht lines=2
+32 1511 125 32	text=+284 kcal lines=1
+32 1559 167 32	text=23. Nov. 2026 lines=1
+32 1594 338 61	text=2.077 kcal gegessen, 2.139 kcal verbraucht lines=2
+32 1658 102 32	text=-62 kcal lines=1
+32 1707 167 32	text=22. Nov. 2026 lines=1
+32 1741 338 61	text=2.208 kcal gegessen, 2.196 kcal verbraucht lines=2
+32 1806 108 32	text=+12 kcal lines=1
+16 1862 370 157	text=An einem dieser Tage ist die Ruheenergie eine Schätzung aus Gewicht, Größe, Alter und Geschlecht (Mifflin-St Jeor), weil kein Messwert ankam. lines=5
+# germanLight
+16 128 212 41	id=insights.page.header.title.energyBalance role=staticText label=Energiebilanz heading=True
+16 196 370 20	role=staticText label=Durchschnitt pro Tag heading=True
+32 240 89 41	id=nutrients.energyBalance.headline role=other label=-46 kcal
+32 289 338 33	role=staticText label=Mittel der letzten sieben Tage: Gegessenes minus Ruhe- und Aktivenergie.
+32 330 338 33	role=staticText label=Über 12 Tage im Mittel 2.190 kcal gegessen und 2.130 kcal verbraucht.
+16 403 370 20	role=staticText label=Letzte Tage heading=True
+32 439 338 50	id=nutrients.energyBalance.day.2026-11-30 role=staticText label=Läuft noch, nicht im Trend
+32 506 338 44	id=nutrients.energyBalance.day.2026-11-29 role=staticText label=Gestern, 2.131 kcal gegessen, 2.057 kcal verbraucht, +74 kcal
+32 566 338 50	id=nutrients.energyBalance.day.2026-11-28 role=staticText label=Ruheenergie geschätzt
+32 632 338 50	id=nutrients.energyBalance.day.2026-11-27 role=staticText label=27. Nov. 2026, 2.393 kcal gegessen, 2.171 kcal verbraucht, +222 kcal
+32 698 338 50	id=nutrients.energyBalance.day.2026-11-25 role=staticText label=25. Nov. 2026, 2.235 kcal gegessen, 2.025 kcal verbraucht, +210 kcal
+32 765 338 50	id=nutrients.energyBalance.day.2026-11-24 role=staticText label=24. Nov. 2026, 2.366 kcal gegessen, 2.082 kcal verbraucht, +284 kcal
+32 831 338 44	id=nutrients.energyBalance.day.2026-11-23 role=staticText label=23. Nov. 2026, 2.077 kcal gegessen, 2.139 kcal verbraucht, -62 kcal
+32 891 338 50	id=nutrients.energyBalance.day.2026-11-22 role=staticText label=22. Nov. 2026, 2.208 kcal gegessen, 2.196 kcal verbraucht, +12 kcal
+16 965 370 46	id=nutrients.energyBalance.estimated role=staticText label=An einem dieser Tage ist die Ruheenergie eine Schätzung aus Gewicht, Größe, Alter und Geschlecht (Mifflin-St Jeor), weil kein Messwert ankam.
+16 62 44 44	id=BackButton role=button label=Zurück actionable=True
+16 128 212 41	text=Energiebilanz
+16 128 212 41	text=Energiebilanz lines=1
+16 196 370 20	text=Durchschnitt pro Tag lines=1
+32 240 56 41	text=-46 lines=1
+92 258 28 18	text=kcal lines=1
+32 289 338 33	text=Mittel der letzten sieben Tage: Gegessenes minus Ruhe- und Aktivenergie. lines=2
+32 330 338 33	text=Über 12 Tage im Mittel 2.190 kcal gegessen und 2.130 kcal verbraucht. lines=2
+16 403 370 20	text=Letzte Tage lines=1
+32 439 42 18	text=Heute lines=1
+32 459 155 30	text=620 kcal gegessen, 1.740 kcal verbraucht lines=2
+287 447 83 18	text=-1.120 kcal lines=1
+219 467 151 14	text=Läuft noch, nicht im Trend lines=1
+32 511 56 18	text=Gestern lines=1
+32 531 241 14	text=2.131 kcal gegessen, 2.057 kcal verbraucht lines=1
+308 519 62 18	text=+74 kcal lines=1
+32 566 99 18	text=28. Nov. 2026 lines=1
+32 586 173 30	text=2.262 kcal gegessen, 2.114 kcal verbraucht lines=2
+298 574 72 18	text=+148 kcal lines=1
+237 594 133 14	text=Ruheenergie geschätzt lines=1
+32 632 97 18	text=27. Nov. 2026 lines=1
+32 652 234 30	text=2.393 kcal gegessen, 2.171 kcal verbraucht lines=2
+298 648 72 18	text=+222 kcal lines=1
+32 698 99 18	text=25. Nov. 2026 lines=1
+32 718 234 30	text=2.235 kcal gegessen, 2.025 kcal verbraucht lines=2
+298 714 72 18	text=+210 kcal lines=1
+32 765 99 18	text=24. Nov. 2026 lines=1
+32 785 234 30	text=2.366 kcal gegessen, 2.082 kcal verbraucht lines=2
+298 781 72 18	text=+284 kcal lines=1
+32 836 99 18	text=23. Nov. 2026 lines=1
+32 856 244 14	text=2.077 kcal gegessen, 2.139 kcal verbraucht lines=1
+311 844 59 18	text=-62 kcal lines=1
+32 891 99 18	text=22. Nov. 2026 lines=1
+32 911 244 30	text=2.208 kcal gegessen, 2.196 kcal verbraucht lines=2
+308 907 62 18	text=+12 kcal lines=1
+16 965 370 46	text=An einem dieser Tage ist die Ruheenergie eine Schätzung aus Gewicht, Größe, Alter und Geschlecht (Mifflin-St Jeor), weil kein Messwert ankam. lines=3
+# koreanLight
+16 128 164 50	id=insights.page.header.title.energyBalance role=staticText label=에너지 균형 heading=True
+16 202 370 25	role=staticText label=하루 평균 heading=True
+32 250 89 41	id=nutrients.energyBalance.headline role=other label=-46 kcal
+32 299 338 37	role=staticText label=최근 7일 평균: 섭취량에서 휴식 및 활동 에너지를 뺀 값이에요.
+32 344 272 19	role=staticText label=12일 동안 평균 2,190 kcal 섭취, 2,130 kcal 소모.
+16 403 370 25	role=staticText label=최근 며칠 heading=True
+32 444 338 58	id=nutrients.energyBalance.day.2026-11-30 role=staticText label=진행 중, 추세에 포함되지 않음
+32 518 338 44	id=nutrients.energyBalance.day.2026-11-29 role=staticText label=어제, 2,131 kcal 섭취, 2,057 kcal 소모, +74 kcal
+32 578 338 44	id=nutrients.energyBalance.day.2026-11-28 role=staticText label=휴식 에너지 추정
+32 638 338 44	id=nutrients.energyBalance.day.2026-11-27 role=staticText label=2026년 11월 27일, 2,393 kcal 섭취, 2,171 kcal 소모, +222 kcal
+32 698 338 44	id=nutrients.energyBalance.day.2026-11-25 role=staticText label=2026년 11월 25일, 2,235 kcal 섭취, 2,025 kcal 소모, +210 kcal
+32 758 338 44	id=nutrients.energyBalance.day.2026-11-24 role=staticText label=2026년 11월 24일, 2,366 kcal 섭취, 2,082 kcal 소모, +284 kcal
+32 818 338 44	id=nutrients.energyBalance.day.2026-11-23 role=staticText label=2026년 11월 23일, 2,077 kcal 섭취, 2,139 kcal 소모, -62 kcal
+32 878 338 44	id=nutrients.energyBalance.day.2026-11-22 role=staticText label=2026년 11월 22일, 2,208 kcal 섭취, 2,196 kcal 소모, +12 kcal
+16 946 370 34	id=nutrients.energyBalance.estimated role=staticText label=이 중 하루는 측정값이 없어 휴식 에너지를 체중, 키, 나이, 성별로 추정했어요(Mifflin-St Jeor).
+16 62 44 44	id=BackButton role=button label=뒤로 actionable=True
+16 128 164 50	text=에너지 균형
+16 128 164 50	text=에너지 균형 lines=1
+16 202 370 25	text=하루 평균 lines=1
+32 250 56 41	text=-46 lines=1
+92 268 28 18	text=kcal lines=1
+32 299 338 37	text=최근 7일 평균: 섭취량에서 휴식 및 활동 에너지를 뺀 값이에요. lines=2
+32 344 272 19	text=12일 동안 평균 2,190 kcal 섭취, 2,130 kcal 소모. lines=1
+16 403 370 25	text=최근 며칠 lines=1
+32 444 28 22	text=오늘 lines=1
+32 468 154 34	text=620 kcal 섭취, 1,740 kcal 소모 lines=2
+287 454 83 18	text=-1,120 kcal lines=1
+218 474 152 18	text=진행 중, 추세에 포함되지 않음 lines=1
+32 519 28 22	text=어제 lines=1
+32 543 170 18	text=2,131 kcal 섭취, 2,057 kcal 소모 lines=1
+308 531 62 18	text=+74 kcal lines=1
+32 579 117 22	text=2026년 11월 28일 lines=1
+32 603 171 18	text=2,262 kcal 섭취, 2,114 kcal 소모 lines=1
+298 581 72 18	text=+148 kcal lines=1
+285 601 85 18	text=휴식 에너지 추정 lines=1
+32 639 116 22	text=2026년 11월 27일 lines=1
+32 663 170 18	text=2,393 kcal 섭취, 2,171 kcal 소모 lines=1
+298 651 72 18	text=+222 kcal lines=1
+32 699 116 22	text=2026년 11월 25일 lines=1
+32 723 176 18	text=2,235 kcal 섭취, 2,025 kcal 소모 lines=1
+298 711 72 18	text=+210 kcal lines=1
+32 759 117 22	text=2026년 11월 24일 lines=1
+32 783 177 18	text=2,366 kcal 섭취, 2,082 kcal 소모 lines=1
+298 771 72 18	text=+284 kcal lines=1
+32 819 117 22	text=2026년 11월 23일 lines=1
+32 843 172 18	text=2,077 kcal 섭취, 2,139 kcal 소모 lines=1
+311 831 59 18	text=-62 kcal lines=1
+32 879 117 22	text=2026년 11월 22일 lines=1
+32 903 174 18	text=2,208 kcal 섭취, 2,196 kcal 소모 lines=1
+308 891 62 18	text=+12 kcal lines=1
+16 946 370 34	text=이 중 하루는 측정값이 없어 휴식 에너지를 체중, 키, 나이, 성별로 추정했어요(Mifflin-St Jeor). lines=2

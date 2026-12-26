@@ -1,0 +1,36 @@
+# englishDark
+16 128 370 146	id=personalRecords.empty role=other
+106 192 190 20	role=staticText label=No personal records yet heading=True
+32 220 338 38	role=staticText label=Personal bests per metric unlock once you have enough data.
+134 74 135 20	role=staticText label=Personal records heading=True
+16 62 44 44	id=BackButton role=button label=Back actionable=True
+106 192 190 20	text=No personal records yet lines=1
+32 220 338 38	text=Personal bests per metric unlock once you have enough data. lines=2
+134 74 135 20	text=Personal records lines=1
+# germanLargestFont
+16 128 370 263	id=personalRecords.empty role=other
+70 192 261 35	role=staticText label=Noch keine Rekorde heading=True
+32 235 338 140	role=staticText label=Sobald genug Daten vorliegen, schalten wir hier deine Bestleistungen pro Metrik frei.
+119 74 163 20	role=staticText label=Persönliche Rekorde heading=True
+16 62 44 44	id=BackButton role=button label=Zurück actionable=True
+70 192 261 35	text=Noch keine Rekorde lines=1
+32 235 338 140	text=Sobald genug Daten vorliegen, schalten wir hier deine Bestleistungen pro Metrik frei. lines=4
+119 74 163 20	text=Persönliche Rekorde lines=1
+# germanLight
+16 128 370 146	id=personalRecords.empty role=other
+122 192 158 20	role=staticText label=Noch keine Rekorde heading=True
+32 220 338 38	role=staticText label=Sobald genug Daten vorliegen, schalten wir hier deine Bestleistungen pro Metrik frei.
+119 74 163 20	role=staticText label=Persönliche Rekorde heading=True
+16 62 44 44	id=BackButton role=button label=Zurück actionable=True
+122 192 158 20	text=Noch keine Rekorde lines=1
+32 220 338 38	text=Sobald genug Daten vorliegen, schalten wir hier deine Bestleistungen pro Metrik frei. lines=2
+119 74 163 20	text=Persönliche Rekorde lines=1
+# koreanLight
+16 128 370 155	id=personalRecords.empty role=other
+117 192 169 25	role=staticText label=아직 개인 기록이 없어요 heading=True
+32 225 338 42	role=staticText label=데이터가 충분히 쌓이면 항목별 개인 최고 기록이 열려요.
+167 71 67 25	role=staticText label=개인 기록 heading=True
+16 62 44 44	id=BackButton role=button label=뒤로 actionable=True
+117 192 169 25	text=아직 개인 기록이 없어요 lines=1
+32 225 338 42	text=데이터가 충분히 쌓이면 항목별 개인 최고 기록이 열려요. lines=2
+167 71 67 25	text=개인 기록 lines=1

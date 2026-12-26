@@ -72,6 +72,9 @@ class MoreCapture(private val variant: CaptureVariant) : ScreenCapture(variant) 
         MoreScreen.Layout.visitsRow.id to MoreRoute.visits, MoreScreen.Layout.documentsRow.id to MoreRoute.documents,
         MoreScreen.Layout.labsRow.id to MoreRoute.labs, MoreScreen.Layout.imagingRow.id to MoreRoute.imaging,
         MoreScreen.Layout.vorsorgeRow.id to SettingsRoute.checkups,
+        MoreScreen.Layout.nutritionRow.id to MoreRoute.nutrients,
+        MoreScreen.Layout.personalRecordsRow.id to MoreRoute.personalRecords, MoreScreen.Layout.achievementsRow.id to MoreRoute.achievements,
+        MoreScreen.Layout.workoutsRow.id to MoreRoute.workouts,
     )
     private val elsewhere: Set<Any> = pushes.values.toSet()
 

@@ -17,6 +17,7 @@ object MoreScreen {
                 get() = "more.row.$id"
         }
 
+        val personalRecordsRow = Row("personal_records", "rosette", "Personal records", "Best values, streaks, milestones")
         val achievementsRow = Row("achievements", "trophy.fill", "Achievements", "Badges, milestones")
         val cycleRow = Row("cycle", "drop.fill", "Cycle", "Calendar, predictions, phases")
         val workoutsRow = Row("workouts", "figure.run", "Workouts", "Workouts from Apple Health")
@@ -40,19 +41,18 @@ object MoreScreen {
         val signOutRow = Row("sign_out", "rectangle.portrait.and.arrow.right", "Sign out", "Your data on the server is preserved")
         val deleteAccountRow = Row("delete_account", "trash.fill", "Delete account", "more.deleteAccount.subtitle")
 
-        val recordsRows: List<Row> = listOf(timelineRow, achievementsRow, workoutsRow, measurementsRow)
+        val recordsRows: List<Row> = listOf(timelineRow, personalRecordsRow, achievementsRow, workoutsRow, measurementsRow)
         val clinicalRows: List<Row> = listOf(
             aboutMeRow, vorsorgeRow, medicalSourcesRow, labsRow, imagingRow, visitsRow, illnessRow, seizuresRow, vaccinationsRow, documentsRow,
             mentalWellbeingRow, cycleRow,
         )
         val renderedRows: List<Row> = listOf(
             aboutMeRow, vorsorgeRow, medicalSourcesRow, labsRow, imagingRow, visitsRow, illnessRow, seizuresRow, vaccinationsRow, documentsRow,
-            mentalWellbeingRow, cycleRow, nutritionRow, environmentRow, timelineRow, achievementsRow, workoutsRow, measurementsRow, signOutRow, deleteAccountRow,
+            mentalWellbeingRow, cycleRow, nutritionRow, environmentRow, timelineRow, personalRecordsRow, achievementsRow, workoutsRow, measurementsRow, signOutRow, deleteAccountRow,
         )
     }
 }
 
 // omitted: cycleSectionTitle: nothing reads it on iOS
 // omitted: cycleSettingsRow, more_cyclesettings_title, t_turn_tracking_on_or_off_apple_health_syn_5306: the page of Apple Health, where iOS has the switch of the cycle; here it is a module of the account
-// omitted: personalRecordsRow, t_personal_records_506e, t_best_values_streaks_milestones_bffa: the browser has no page for it, so the row comes with its screen
 // omitted: allergiesRow, familyHistoryRow, allergies_list_title, more_allergies_subtitle, familyhistory_list_title: rows of the page "About me"

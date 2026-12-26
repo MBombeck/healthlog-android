@@ -1,0 +1,56 @@
+# englishDark
+16 198 370 20	role=staticText label=Progress heading=True
+16 222 48 33	role=other label=0/0
+332 228 54 22	role=other label=0%
+16 264 370 6	role=progressIndicator label=0 of 0 points earned value=0.0
+16 132 370 38	id=hl.errorBanner role=other label=Error value=That didn't work just now. Try again later. actions=['Try again']
+144 74 113 20	role=staticText label=Achievements heading=True
+16 62 44 44	id=BackButton role=button label=Back actionable=True
+16 198 370 20	text=Progress lines=1
+16 222 48 33	text=0/0 lines=1
+358 232 20 14	text=0% lines=1
+57 140 233 14	text=That didn't work just now. Try again later. lines=1
+311 144 55 14	text=Try again lines=1
+144 74 113 20	text=Achievements lines=1
+# germanLargestFont
+16 321 370 35	role=staticText label=Fortschritt heading=True
+16 359 64 45	role=other label=0/0
+298 363 88 37	role=other label=0 %
+16 412 370 6	role=progressIndicator label=0 von 0 Punkten erreicht value=0.0
+16 132 370 161	id=hl.errorBanner role=other label=Fehler value=Das hat gerade nicht geklappt. Versuch es später noch einmal. actions=['Erneut versuchen']
+172 74 58 20	role=staticText label=Erfolge heading=True
+16 62 44 44	id=BackButton role=button label=Zurück actionable=True
+16 321 370 35	text=Fortschritt lines=1
+16 359 64 45	text=0/0 lines=1
+337 367 41 29	text=0 % lines=1
+72 140 302 93	text=Das hat gerade nicht geklappt. Versuch es später noch einmal. lines=3
+105 248 192 29	text=Erneut versuchen lines=1
+172 74 58 20	text=Erfolge lines=1
+# germanLight
+16 206 370 20	role=staticText label=Fortschritt heading=True
+16 230 48 33	role=other label=0/0
+330 236 56 22	role=other label=0 %
+16 272 370 6	role=progressIndicator label=0 von 0 Punkten erreicht value=0.0
+16 132 370 46	id=hl.errorBanner role=other label=Fehler value=Das hat gerade nicht geklappt. Versuch es später noch einmal. actions=['Erneut versuchen']
+172 74 58 20	role=staticText label=Erfolge heading=True
+16 62 44 44	id=BackButton role=button label=Zurück actionable=True
+16 206 370 20	text=Fortschritt lines=1
+16 230 48 33	text=0/0 lines=1
+356 240 22 14	text=0 % lines=1
+57 140 190 30	text=Das hat gerade nicht geklappt. Versuch es später noch einmal. lines=2
+262 144 104 14	text=Erneut versuchen lines=1
+172 74 58 20	text=Erfolge lines=1
+# koreanLight
+16 210 370 25	role=staticText label=진행 상황 heading=True
+16 239 48 33	role=other label=0/0
+332 244 54 22	role=other label=0%
+16 280 370 6	role=progressIndicator label=0 포인트 중 0 포인트 획득 value=0.0
+16 132 370 50	id=hl.errorBanner role=other label=오류 value=지금은 되지 않았어요. 나중에 다시 시도해 주세요. actions=['다시 시도']
+185 71 32 25	role=staticText label=업적 heading=True
+16 62 44 44	id=BackButton role=button label=뒤로 actionable=True
+16 210 370 25	text=진행 상황 lines=1
+16 239 48 33	text=0/0 lines=1
+358 248 20 14	text=0% lines=1
+57 140 245 34	text=지금은 되지 않았어요. 나중에 다시 시도해 주세요. lines=2
+317 144 49 18	text=다시 시도 lines=1
+185 71 32 25	text=업적 lines=1

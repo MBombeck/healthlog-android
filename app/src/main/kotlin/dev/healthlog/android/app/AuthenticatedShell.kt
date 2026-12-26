@@ -64,6 +64,7 @@ import dev.healthlog.android.repositories.MedicationAlreadyTaken
 import dev.healthlog.android.screens.HealthRecordDestinations
 import dev.healthlog.android.screens.HealthRecordDoor
 import dev.healthlog.android.screens.HealthRecordRoutes
+import dev.healthlog.android.screens.MovementDestinations
 import dev.healthlog.android.screens.WellbeingDestinations
 import dev.healthlog.android.screens.capture.CapturePickerSheet
 import dev.healthlog.android.screens.cycle.CycleCaptureSheet
@@ -81,6 +82,7 @@ import dev.healthlog.android.screens.imaging.isImagingRoute
 import dev.healthlog.android.screens.insights.InsightsPageRoute
 import dev.healthlog.android.screens.insights.InsightsScoreCardDetail
 import dev.healthlog.android.screens.isHealthRecordRoute
+import dev.healthlog.android.screens.isMovementRoute
 import dev.healthlog.android.screens.isWellbeingRoute
 import dev.healthlog.android.screens.labs.LabResultDetailScreen
 import dev.healthlog.android.screens.labs.LabsDestinations
@@ -372,6 +374,7 @@ private fun TabContent(tab: TabIdentifier, container: AppContainer, permissions:
                         isMeasurementsRoute(it) -> MeasurementsDestinations(it, container, router.insightsPath, logMeasurement)
                         isWellbeingRoute(it) -> WellbeingPage(it, container, router.insightsPath)
                         isFiledRecordRoute(it) -> FiledRecordPage(it, container, router.insightsPath)
+                        isMovementRoute(it) -> MovementPage(it, container, router.insightsPath, logMeasurement)
                         else -> MedicationsDestinations(it, container, router.insightsPath)
                     }
                 },
@@ -454,6 +457,8 @@ private fun MorePage(route: Any, container: AppContainer, permissions: PhoneOnbo
         isFiledRecordRoute(route) -> FiledRecordPage(route, container, path)
         route is MedicationDetailRoute -> MedicationsDestinations(route, container, path)
         isWellbeingRoute(route) -> WellbeingPage(route, container, path)
+        isMovementRoute(route) -> MovementPage(route, container, path, logMeasurement)
+        route is MetricRoute -> MetricPage(route.kind, container, path, healthRecordRoutes(container), logMeasurement)
         route == MoreRoute.timeline -> TimelinePage(container, path)
         route is InsightsPageRoute -> InsightsDestinations(route, container, path, healthRecordRoutes(container, path), logMeasurement)
         route == SettingsRoute.insightsCustomization -> SettingsInsightsCustomizationScreen(container, LocalDismiss.current)
@@ -462,6 +467,13 @@ private fun MorePage(route: Any, container: AppContainer, permissions: PhoneOnbo
         else -> HlMoreDestinations(route, container)
     }
 }
+
+/** The page of a metric behind a record. */
+private data class MetricRoute(val kind: MetricKind)
+
+@Composable
+private fun MovementPage(route: Any, container: AppContainer, path: SnapshotStateList<Any>, logMeasurement: (MetricKind?) -> Unit) =
+    MovementDestinations(route, container, path, openMetric = { path += MetricRoute(it) })
 
 private fun isFiledRecordRoute(route: Any): Boolean = isLabsRoute(route) || isImagingRoute(route) || isDocumentsRoute(route) || isVisitsRoute(route)
 

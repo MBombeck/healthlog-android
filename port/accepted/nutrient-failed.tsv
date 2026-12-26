@@ -1,0 +1,32 @@
+# englishDark
+16 128 183 41	id=insights.page.header.title.nutrient role=staticText label=Magnesium heading=True
+342 128 44 44	id=nutrients.detail.info role=button label=About Magnesium actionable=True
+170 247 62 20	role=staticText label=No data heading=True
+16 62 44 44	id=BackButton role=button label=Back actionable=True
+16 128 183 41	text=Magnesium
+16 128 183 41	text=Magnesium lines=1
+170 247 62 20	text=No data lines=1
+# germanLargestFont
+16 128 222 49	id=insights.page.header.title.nutrient role=staticText label=Magnesium heading=True
+322 185 64 64	id=nutrients.detail.info role=button label=Info zu Magnesium actionable=True
+122 324 158 35	role=staticText label=Keine Daten heading=True
+16 62 44 44	id=BackButton role=button label=Zurück actionable=True
+16 128 222 49	text=Magnesium
+16 128 222 49	text=Magnesium lines=1
+122 324 158 35	text=Keine Daten lines=1
+# germanLight
+16 128 183 41	id=insights.page.header.title.nutrient role=staticText label=Magnesium heading=True
+342 128 44 44	id=nutrients.detail.info role=button label=Info zu Magnesium actionable=True
+153 247 95 20	role=staticText label=Keine Daten heading=True
+16 62 44 44	id=BackButton role=button label=Zurück actionable=True
+16 128 183 41	text=Magnesium
+16 128 183 41	text=Magnesium lines=1
+153 247 95 20	text=Keine Daten lines=1
+# koreanLight
+16 128 126 50	id=insights.page.header.title.nutrient role=staticText label=마그네슘 heading=True
+342 128 44 44	id=nutrients.detail.info role=button label=마그네슘 정보 actionable=True
+160 253 83 25	role=staticText label=데이터 없음 heading=True
+16 62 44 44	id=BackButton role=button label=뒤로 actionable=True
+16 128 126 50	text=마그네슘
+16 128 126 50	text=마그네슘 lines=1
+160 253 83 25	text=데이터 없음 lines=1

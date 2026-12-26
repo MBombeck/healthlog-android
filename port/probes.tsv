@@ -245,3 +245,6 @@ silent	sharing-selection*	Button export.disclaimer.sourcesLink	the capture shows
 unseen	documents-no-match	the rest of the screen	the store of the test keeps the search that found nothing
 unseen	documents-selection	the rest of the screen	the store of the test keeps the selection, a second touch of the row takes it back
 unseen	documents-upload-scan	the rest of the screen	the two pages of the scan are still there, so the sheet starts with them
+unshown	*	workouts.settings.measure	a menu here holds the choices themselves and each has its own name, workouts.settings.measure.*; workouts-settings shows them
+unshown	*	insights.page.workouts	the page is in feature/movement; the insights-workouts captures show it without the pager around it
+unshown	*	WorkoutDetailHRZones	its only words are spoken and count the zones, which the search does not match; workout-run-zones shows it

@@ -85,6 +85,9 @@ enum class ServerFeatureKey(override val rawValue: String) : RawRepresentable {
 
     /** The nutrients a meal brings, held back like [readinessNightParts]. */
     nutrientMealCodes("nutrients.meal-codes"),
+
+    /** Deleting a workout of any source, for good. Without the key only those entered by hand go, and the page offers nothing. */
+    workoutsDeleteAnySource("workouts.delete-any-source"),
 }
 
 /** The keys of the last answer, as one text with a line for each. */

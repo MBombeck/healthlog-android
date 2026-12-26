@@ -1,0 +1,20 @@
+# englishDark
+163 74 77 20	role=staticText label=Workouts heading=True
+16 62 44 44	id=BackButton role=button label=Back actionable=True
+342 62 44 44	id=workouts.settings role=button label=Customize page actionable=True
+163 74 77 20	text=Workouts lines=1
+# germanLargestFont
+164 74 74 20	role=staticText label=Trainings heading=True
+16 62 44 44	id=BackButton role=button label=Zurück actionable=True
+342 62 44 44	id=workouts.settings role=button label=Seite anpassen actionable=True
+164 74 74 20	text=Trainings lines=1
+# germanLight
+164 74 74 20	role=staticText label=Trainings heading=True
+16 62 44 44	id=BackButton role=button label=Zurück actionable=True
+342 62 44 44	id=workouts.settings role=button label=Seite anpassen actionable=True
+164 74 74 20	text=Trainings lines=1
+# koreanLight
+185 71 32 25	role=staticText label=운동 heading=True
+16 62 44 44	id=BackButton role=button label=뒤로 actionable=True
+342 62 44 44	id=workouts.settings role=button label=페이지 맞춤 설정 actionable=True
+185 71 32 25	text=운동 lines=1

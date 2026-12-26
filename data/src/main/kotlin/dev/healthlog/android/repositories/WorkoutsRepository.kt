@@ -138,5 +138,5 @@ class WorkoutsRepository(
     }
 }
 
-// omitted: WorkoutBatchUploading, uploadBatch, replayUploadBatch, postBatch, enqueue, deleteAppleHealthWorkouts, encoder, outbox, routeUploadAllowed: a batch of the health store holds on to one session (AuthLease) and comes with the sync module, which has WorkoutIngestDTO and WorkoutRouteOptIn ready
+// omitted: WorkoutBatchUploading, uploadBatch, replayUploadBatch, postBatch, sendBatch, enqueue, deleteAppleHealthWorkouts, encoder, outbox, routeUploadAllowed: a batch of the health store holds on to one session (AuthLease) and comes with the sync module, which has WorkoutIngestDTO and WorkoutRouteOptIn ready
 // inlined: cacheKey: stands in `list`

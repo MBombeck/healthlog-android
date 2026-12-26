@@ -1,6 +1,7 @@
 package dev.healthlog.android.app
 
 import androidx.compose.animation.AnimatedContent
+import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.ContentTransform
 import androidx.compose.animation.core.EaseInOut
 import androidx.compose.animation.core.FiniteAnimationSpec
@@ -21,8 +22,11 @@ import androidx.compose.foundation.layout.systemBars
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateListOf
+import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.ExperimentalComposeUiApi
 import androidx.compose.ui.Modifier
@@ -54,6 +58,7 @@ import dev.healthlog.android.screens.onboarding.MfaEnrollmentDestination
 import dev.healthlog.android.screens.onboarding.MfaEnrollmentGateSheet
 import dev.healthlog.android.screens.onboarding.OnboardingFlow
 import dev.healthlog.android.screens.onboarding.ServerURLStep
+import dev.healthlog.android.screens.personalrecords.CelebrationOverlay
 import dev.healthlog.android.screens.settings.sub.MedicalSourcesScreen
 import dev.healthlog.android.stores.AppContainer
 import dev.healthlog.android.stores.AuthStore
@@ -137,7 +142,12 @@ fun RootView(container: AppContainer, intake: DocumentIntake = rememberIntake(co
         foreground.begin()
         onPauseOrDispose {}
     }
-    CompositionLocalProvider(LocalDocumentIntake provides intake) { LockedContent(container, lock) { RootContent(container, permissions) } }
+    CompositionLocalProvider(LocalDocumentIntake provides intake) {
+        LockedContent(container, lock) {
+            RootContent(container, permissions)
+            Celebration(container)
+        }
+    }
 }
 
 @OptIn(ExperimentalComposeUiApi::class)
@@ -173,6 +183,18 @@ private fun RootContent(container: AppContainer, permissions: PhoneOnboardingPer
 private fun rememberIntake(container: AppContainer): DocumentIntake {
     val context = LocalContext.current.applicationContext
     return remember(container) { DocumentIntake(container, context) }
+}
+
+/** A new record, over every page. Behind the lock with everything else: it names a value. */
+@Composable
+private fun Celebration(container: AppContainer) {
+    val coordinator = container.overview.celebrationCoordinator
+    // What it says stays while it fades.
+    var last by remember { mutableStateOf(coordinator.current) }
+    if (coordinator.current != null) last = coordinator.current
+    AnimatedVisibility(coordinator.current != null, enter = fadeIn(tween(200)), exit = fadeOut(tween(200))) {
+        last?.let { CelebrationOverlay(it, container.settingsStore.unitPreferences, coordinator::dismiss) }
+    }
 }
 
 /** Both share one read of the account. */

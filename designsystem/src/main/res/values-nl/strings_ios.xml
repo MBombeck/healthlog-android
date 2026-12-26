@@ -1385,7 +1385,7 @@
     <string name="t_swimming_5423">Zwemmen</string>
     <string name="t_switch_and_sign_in_again_7908">Wisselen en opnieuw inloggen</string>
     <string name="t_sync_from_881d">Waarden vanaf</string>
-    <string name="t_sync_from_apple_health_fa70">Overnemen uit Apple Gezondheid</string>
+    <string name="t_sync_from_apple_health_fa70">Overnemen uit Health Connect</string>
     <string name="t_sync_issues_4afa">Verbindingsproblemen</string>
     <string name="t_sync_now_885e">Nu synchroniseren</string>
     <string name="t_synced_from_apple_watch_b7d0">Komt van de Apple Watch</string>
@@ -1643,7 +1643,7 @@
     <string name="t_workout_effort_419e">Trainingsinspanning</string>
     <string name="t_workout_strain_9522">Trainingsbelasting</string>
     <string name="t_workouts_f6de">Trainingen</string>
-    <string name="t_workouts_appear_here_as_soon_as_apple_wa_7583">Trainingen verschijnen hier zodra Apple Watch of Withings er een doorgeeft.</string>
+    <string name="t_workouts_appear_here_as_soon_as_apple_wa_7583">Trainingen verschijnen hier zodra Health Connect of Withings er een doorgeeft.</string>
     <string name="t_workouts_from_apple_health_75b0">Trainingen uit Health Connect</string>
     <string name="t_wrist_temp_924c">Polstemp.</string>
     <string name="t_wrist_temperature_304e">Polstemperatuur</string>
@@ -5689,9 +5689,9 @@
     <string name="nutrients_energybalance_title">Energiebalans</string>
     <string name="nutrients_energybalance_trendmeta">Gemiddelde van de laatste zeven dagen: wat je at min rust- en actieve energie.</string>
     <string name="nutrients_list_empty_moduleoff_action">Voedingsstoffen inschakelen</string>
-    <string name="nutrients_list_empty_moduleoff_message">Zolang de module voedingsstoffen uit staat, vraagt HealthLog Apple Health niet om vitaminen, mineralen, water of cafeïne.</string>
+    <string name="nutrients_list_empty_moduleoff_message">Zolang de module voedingsstoffen uit staat, vraagt HealthLog Health Connect niet om vitaminen, mineralen, water of cafeïne.</string>
     <string name="nutrients_list_empty_moduleoff_title">Voedingsstoffen zijn uitgeschakeld</string>
-    <string name="nutrients_list_empty_subtitle">Zodra Apple Health gegevens over vitaminen, mineralen of water heeft, verschijnen je dagtotalen hier.</string>
+    <string name="nutrients_list_empty_subtitle">Zodra Health Connect gegevens over vitaminen, mineralen of water heeft, verschijnen je dagtotalen hier.</string>
     <string name="nutrients_list_empty_title">Nog geen gegevens over voedingsstoffen</string>
     <plurals name="t_nutrients_list_empty_window_9e77"><item quantity="one">De laatste dag is gecontroleerd.</item><item quantity="other">De laatste %1$s dagen zijn gecontroleerd.</item></plurals>
     <string name="nutrients_list_section_today">Dagtotalen</string>

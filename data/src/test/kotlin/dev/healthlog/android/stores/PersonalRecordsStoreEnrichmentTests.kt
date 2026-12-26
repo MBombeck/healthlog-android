@@ -19,7 +19,6 @@ import dev.healthlog.android.util.UserDefaults
 import dev.healthlog.android.util.addingTimeInterval
 import java.time.Instant
 import java.time.ZoneOffset
-import java.util.Locale
 import kotlinx.coroutines.runBlocking
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNull
@@ -127,20 +126,19 @@ class PersonalRecordsStoreEnrichmentTests {
         assertEquals(1, slice.peakIndex)
     }
 
-    /** A week begins where the account begins it, whatever the phone says. */
+    /** The week begins where the account begins it, whatever the phone says. */
     @Test
     fun `the week of a record is the week of the account`() = runBlocking {
-        val locale = Locale.getDefault()
         val defaults = UserDefaults.standard
         try {
-            Locale.setDefault(Locale.GERMANY)
             UserDefaults.standard = InMemoryUserDefaults()
             HLWeekStart.record(HLWeekStart.saturday)
-            // A Sunday, and today is the Tuesday after. The account cuts on the Saturday before both, the phone on the Monday between them.
+            // A Sunday, and today is the Tuesday after.
             val sunday = record("sunday", "WEIGHT", 78.0, daysAgo(2))
             assertEquals(TimeBucket.week, enrich(sunday, previous = null).bucket)
+            val monday = PersonalRecordsStore.enrich(sunday, previousValue = null, provider = null, now = now, calendar = calendar, firstWeekday = 2)
+            assertEquals(TimeBucket.month, monday.bucket)
         } finally {
-            Locale.setDefault(locale)
             UserDefaults.standard = defaults
         }
     }
@@ -158,23 +156,6 @@ class PersonalRecordsStoreEnrichmentTests {
             store.load()
             assertEquals(slot, listOf("row"), store.streakRecords.map { it.id })
         }
-    }
-
-    /** The Friday after New Year: Monday is of this week, and of the old year. */
-    @Test
-    fun `a week that began in december does not take it into the new year`() {
-        val friday = Instant.parse("2027-01-01T12:00:00Z")
-        val monday = Instant.parse("2026-12-28T12:00:00Z")
-        val shown = TimeBucket.entries.filter { it.includes(achievedAt = monday, now = friday, calendar = calendar, firstWeekday = 2) }
-        assertEquals(listOf(TimeBucket.week, TimeBucket.allTime), shown)
-    }
-
-    @Test
-    fun timeBucketClassify() {
-        fun bucket(days: Int) = TimeBucket.classify(achievedAt = daysAgo(days), now = now, calendar = calendar, firstWeekday = 2)
-        assertEquals(
-            listOf(TimeBucket.week, TimeBucket.week, TimeBucket.month, TimeBucket.year, TimeBucket.allTime), listOf(0, 1, 2, 40, 4 * 365).map(::bucket),
-        )
     }
 
     @Test

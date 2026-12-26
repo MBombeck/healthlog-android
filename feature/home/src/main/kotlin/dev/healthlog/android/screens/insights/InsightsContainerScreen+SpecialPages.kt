@@ -19,6 +19,5 @@ private fun InsightsPagerModel.applyAdmittedSpecialTarget(ordering: InsightsOrde
 }
 
 // inlined: specialPage: the shell brings these pages, they live in other modules
-// inlined: InsightsMoodPage, InsightsMedicationsPage, InsightsEcgPage: InsightsDestinations.kt, each page comes from its own module
-// inlined: insights.page.mood, insights.page.medications, insights.page.ecg: the tag of PagerPage in InsightsContainerScreen.kt
-// omitted: InsightsWorkoutsPage, insights.page.workouts: the page comes with the area of the workouts
+// inlined: InsightsMoodPage, InsightsMedicationsPage, InsightsWorkoutsPage, InsightsEcgPage: InsightsDestinations.kt, each page comes from its own module
+// inlined: insights.page.mood, insights.page.medications, insights.page.workouts, insights.page.ecg: the tag of PagerPage in InsightsContainerScreen.kt

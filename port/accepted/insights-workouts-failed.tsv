@@ -1,0 +1,44 @@
+# englishDark
+16 74 151 41	id=insights.page.header.title.workouts role=staticText label=Workouts heading=True
+342 74 44 44	id=insights.workouts.info role=button label=About Workouts actionable=True
+148 384 105 20	role=staticText label=Couldn’t load heading=True
+32 413 338 38	role=staticText label=Something went wrong while loading. Check your connection and try again.
+41 463 320 48	id=async.list.error.retry role=button label=Try again actionable=True
+16 74 151 41	text=Workouts
+16 74 151 41	text=Workouts lines=1
+148 384 105 20	text=Couldn’t load lines=1
+32 413 338 38	text=Something went wrong while loading. Check your connection and try again. lines=2
+177 477 74 20	text=Try again lines=1
+# germanLargestFont
+16 74 175 49	id=insights.page.header.title.workouts role=staticText label=Trainings heading=True
+322 131 64 64	id=insights.workouts.info role=button label=Info zu Trainings actionable=True
+79 403 245 35	role=staticText label=Konnte nicht laden heading=True
+32 446 338 140	role=staticText label=Beim Laden ist etwas schiefgelaufen. Prüfe deine Verbindung und versuche es erneut.
+41 598 320 48	id=async.list.error.retry role=button label=Erneut versuchen actionable=True
+16 74 175 49	text=Trainings
+16 74 175 49	text=Trainings lines=1
+79 403 245 35	text=Konnte nicht laden lines=1
+32 446 338 140	text=Beim Laden ist etwas schiefgelaufen. Prüfe deine Verbindung und versuche es erneut. lines=4
+105 605 231 35	text=Erneut versuchen lines=1
+# germanLight
+16 74 145 41	id=insights.page.header.title.workouts role=staticText label=Trainings heading=True
+342 74 44 44	id=insights.workouts.info role=button label=Info zu Trainings actionable=True
+127 384 147 20	role=staticText label=Konnte nicht laden heading=True
+32 413 338 38	role=staticText label=Beim Laden ist etwas schiefgelaufen. Prüfe deine Verbindung und versuche es erneut.
+41 463 320 48	id=async.list.error.retry role=button label=Erneut versuchen actionable=True
+16 74 145 41	text=Trainings
+16 74 145 41	text=Trainings lines=1
+127 384 147 20	text=Konnte nicht laden lines=1
+32 413 338 38	text=Beim Laden ist etwas schiefgelaufen. Prüfe deine Verbindung und versuche es erneut. lines=2
+144 477 140 20	text=Erneut versuchen lines=1
+# koreanLight
+16 74 63 50	id=insights.page.header.title.workouts role=staticText label=운동 heading=True
+342 74 44 44	id=insights.workouts.info role=button label=운동 정보 actionable=True
+152 386 98 25	role=staticText label=불러오지 못함 heading=True
+32 419 338 42	role=staticText label=불러오는 중에 문제가 발생했어요. 연결을 확인하고 다시 시도해 주세요.
+41 473 320 48	id=async.list.error.retry role=button label=다시 시도 actionable=True
+16 74 63 50	text=운동
+16 74 63 50	text=운동 lines=1
+152 386 98 25	text=불러오지 못함 lines=1
+32 419 338 42	text=불러오는 중에 문제가 발생했어요. 연결을 확인하고 다시 시도해 주세요. lines=2
+181 484 67 25	text=다시 시도 lines=1

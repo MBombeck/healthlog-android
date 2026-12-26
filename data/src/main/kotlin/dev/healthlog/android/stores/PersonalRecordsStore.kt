@@ -12,6 +12,7 @@ import dev.healthlog.android.repositories.PersonalRecordsRepository
 import dev.healthlog.android.util.Calendar
 import dev.healthlog.android.util.HLClock
 import dev.healthlog.android.util.HLError
+import dev.healthlog.android.util.HLWeekStart
 import dev.healthlog.android.util.timeIntervalSince
 import dev.healthlog.android.util.trimmingWhitespaces
 import java.time.Instant
@@ -88,11 +89,11 @@ class PersonalRecordsStore(
         get() = enrichedRecords.maxByOrNull { it.impressiveness }
 
     val visibleRecords: List<PersonalRecord>
-        get() = clock().let { now -> enrichedRecords.filter { selectedBucket.includes(achievedAt = it.base.achievedAt, now = now) } }
+        get() = enrichedRecords.filter { selectedBucket in it.buckets }
 
     /** Told by the word in their name, which every language keeps. */
     val streakRecords: List<PersonalRecord>
-        get() = enrichedRecords.filter { record -> streakWords.any { it in record.base.metricSlot.orEmpty().lowercase() } }
+        get() = enrichedRecords.filter(::isStreak)
 
     suspend fun enrich() {
         val now = clock()
@@ -108,6 +109,8 @@ class PersonalRecordsStore(
         derivedSource?.derivedRecords(metricTypeFilter = filteredBy, excluding = serverRecords.map { it.metricType }.toSet()).orEmpty()
 
     companion object {
+        fun isStreak(record: PersonalRecord): Boolean = streakWords.any { it in record.base.metricSlot.orEmpty().lowercase() }
+
         private val streakWords = listOf("serie", "streak", "연속", "reeks", "racha", "серия", "连续")
 
         fun merge(serverRecords: List<PersonalRecordDTO>, derived: List<PersonalRecordDTO>): List<PersonalRecordDTO> = serverRecords + derived
@@ -126,9 +129,10 @@ class PersonalRecordsStore(
             provider: PersonalRecordsSparklineProvider?,
             now: Instant,
             calendar: Calendar = Calendar.current,
+            firstWeekday: Int = HLWeekStart.bucketFirstWeekday() ?: TimeBucket.deviceFirstWeekday,
         ): PersonalRecord {
             val kind = MetricTypeKindResolver.kind(forMetricType = record.metricType)
-            val bucket = TimeBucket.classify(achievedAt = record.achievedAt, now = now, calendar = calendar)
+            val buckets = TimeBucket.buckets(achievedAt = record.achievedAt, now = now, calendar = calendar, firstWeekday = firstWeekday)
             val sparkline = kind?.let { provider?.sparkline(`for` = it, endingAt = record.achievedAt) } ?: PersonalRecordsSparklineSnapshot.empty
             return PersonalRecord(
                 id = record.id,
@@ -137,8 +141,8 @@ class PersonalRecordsStore(
                 sparklineValues = sparkline.values,
                 peakIndex = sparkline.peakIndex,
                 previousValue = previousValue,
-                bucket = bucket,
-                impressiveness = impressivenessScore(record, bucket, now),
+                buckets = buckets,
+                impressiveness = impressivenessScore(record, TimeBucket.narrowest(of = buckets), now),
             )
         }
 

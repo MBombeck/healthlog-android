@@ -1,0 +1,52 @@
+# englishDark
+32 144 99 41	id=workout.duration role=staticText label=Duration 30:00
+32 187 277 18	role=staticText label=Tuesday, November 24, 2026 at 7:00 PM
+32 253 338 18	role=staticText label=Source heading=True
+32 295 338 18	role=staticText label=Data source, Manual
+181 74 40 20	role=staticText label=Yoga heading=True
+16 62 44 44	id=BackButton role=button label=Back actionable=True
+32 144 99 41	text=30:00 lines=1
+32 187 277 18	text=Tuesday, November 24, 2026 at 7:00 PM lines=1
+32 253 338 18	text=Source lines=1
+32 295 85 18	text=Data source lines=1
+317 295 53 18	text=Manual lines=1
+181 74 40 20	text=Yoga lines=1
+# germanLargestFont
+32 144 121 50	id=workout.duration role=staticText label=Dauer 30:00
+32 196 338 68	role=staticText label=Dienstag, 24. November 2026 um 19:00
+32 312 78 32	role=staticText label=Quelle heading=True
+32 369 338 67	role=staticText label=Datenquelle, Manuell
+181 74 40 20	role=staticText label=Yoga heading=True
+16 62 44 44	id=BackButton role=button label=Zurück actionable=True
+32 144 121 50	text=30:00 lines=1
+32 196 338 68	text=Dienstag, 24. November 2026 um 19:00 lines=2
+32 312 78 32	text=Quelle lines=1
+32 369 143 32	text=Datenquelle lines=1
+32 403 97 32	text=Manuell lines=1
+181 74 40 20	text=Yoga lines=1
+# germanLight
+32 144 99 41	id=workout.duration role=staticText label=Dauer 30:00
+32 187 271 18	role=staticText label=Dienstag, 24. November 2026 um 19:00
+32 253 338 18	role=staticText label=Quelle heading=True
+32 295 338 18	role=staticText label=Datenquelle, Manuell
+181 74 40 20	role=staticText label=Yoga heading=True
+16 62 44 44	id=BackButton role=button label=Zurück actionable=True
+32 144 99 41	text=30:00 lines=1
+32 187 271 18	text=Dienstag, 24. November 2026 um 19:00 lines=1
+32 253 338 18	text=Quelle lines=1
+32 295 84 18	text=Datenquelle lines=1
+313 295 57 18	text=Manuell lines=1
+181 74 40 20	text=Yoga lines=1
+# koreanLight
+32 144 99 41	id=workout.duration role=staticText label=지속 시간 30:00
+32 187 225 22	role=staticText label=2026년 11월 24일 화요일 오후 7:00
+32 257 338 22	role=staticText label=출처 heading=True
+32 303 338 22	role=staticText label=데이터 소스, 직접 입력
+185 71 32 25	role=staticText label=요가 heading=True
+16 62 44 44	id=BackButton role=button label=뒤로 actionable=True
+32 144 99 41	text=30:00 lines=1
+32 187 225 22	text=2026년 11월 24일 화요일 오후 7:00 lines=1
+32 257 338 22	text=출처 lines=1
+32 303 73 22	text=데이터 소스 lines=1
+310 303 60 22	text=직접 입력 lines=1
+185 71 32 25	text=요가 lines=1

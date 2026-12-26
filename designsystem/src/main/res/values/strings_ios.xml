@@ -4689,6 +4689,8 @@
     <string name="med_dose_action_snooze">Remind me later (%1$s min)</string>
     <string name="med_dose_action_take">Take</string>
     <string name="med_dose_action_undo">Undo</string>
+    <string name="med_dose_amount_byplan">amount: see plan</string>
+    <string name="med_dose_amount_other">different amount, see plan</string>
     <string name="med_dose_form_title">Log intake</string>
     <string name="med_dose_state_due">Due</string>
     <string name="med_dose_state_missed">Missed</string>

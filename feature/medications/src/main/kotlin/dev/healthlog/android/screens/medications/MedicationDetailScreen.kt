@@ -214,7 +214,6 @@ private fun Sections(state: MedicationDetailScreenState, isHistoryExpanded: Bool
                     onPin = state::ledgerPin,
                     onUnpin = state::ledgerUnpin,
                 ),
-                scheduledDose = store.medication.dose,
             )
         } else {
             IntakeHistorySection(
@@ -229,7 +228,6 @@ private fun Sections(state: MedicationDetailScreenState, isHistoryExpanded: Bool
                     onDelete = state::deleteIntake,
                     onEditTime = state::editIntakeTime,
                 ),
-                dose = store.medication.dose,
             )
         }
     }

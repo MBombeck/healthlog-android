@@ -4689,6 +4689,8 @@
     <string name="med_dose_action_snooze">나중에 알림 (%1$s분)</string>
     <string name="med_dose_action_take">복용</string>
     <string name="med_dose_action_undo">실행 취소</string>
+    <string name="med_dose_amount_byplan">용량은 계획 참고</string>
+    <string name="med_dose_amount_other">다른 용량, 계획 참고</string>
     <string name="med_dose_form_title">복용 기록</string>
     <string name="med_dose_state_due">복용 시간</string>
     <string name="med_dose_state_missed">놓침</string>

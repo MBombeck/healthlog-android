@@ -4689,6 +4689,8 @@
     <string name="med_dose_action_snooze">Later herinneren (%1$s min)</string>
     <string name="med_dose_action_take">Innemen</string>
     <string name="med_dose_action_undo">Ongedaan maken</string>
+    <string name="med_dose_amount_byplan">hoeveelheid: zie schema</string>
+    <string name="med_dose_amount_other">andere hoeveelheid, zie schema</string>
     <string name="med_dose_form_title">Inname vastleggen</string>
     <string name="med_dose_state_due">Aan de beurt</string>
     <string name="med_dose_state_missed">Gemist</string>

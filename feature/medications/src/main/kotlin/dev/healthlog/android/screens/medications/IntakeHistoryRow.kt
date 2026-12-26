@@ -13,6 +13,7 @@ import dev.healthlog.android.designsystem.HLTimeFormat
 import dev.healthlog.android.designsystem.localizedString
 import dev.healthlog.android.designsystem.rememberDeleteMenuEntry
 import dev.healthlog.android.models.InjectionSite
+import dev.healthlog.android.models.MedicationDoseText
 import dev.healthlog.android.models.PaginatedIntakeEvent
 import dev.healthlog.android.models.isAutoRecordedTake
 import dev.healthlog.android.util.HLClock
@@ -24,9 +25,9 @@ object IntakeHistoryRow {
     /** Seconds after which an open dose reads as skipped. */
     const val autoSkipGrace = 24 * 60 * 60L
 
-    /** What a dose taken reports. A skipped, planned or open one took nothing. */
-    fun shownDose(event: PaginatedIntakeEvent, dose: String): String? =
-        if (event.takenAt == null || event.skipped) null else dose.trim().ifEmpty { null }
+    /** What was logged for a dose taken, see [LedgerHistoryRow.shownDose]. A skipped, planned or open one took nothing. */
+    fun shownDose(event: PaginatedIntakeEvent): String? =
+        if (event.takenAt == null || event.skipped) null else event.doseTaken?.trim()?.ifEmpty { null }?.let { MedicationDoseText.shown(it) }
 
     /** A site this app cannot name reads "unknown site", never the raw code. */
     fun injectionSiteLabel(raw: String): String = (InjectionSite.parse(raw) ?: InjectionSite.unknown).localizedLabel
@@ -45,7 +46,6 @@ fun IntakeHistoryRow(
     onDelete: () -> Unit,
     now: Instant = HLClock.now(),
     onEditTime: (() -> Unit)? = null,
-    dose: String = "",
 ) {
     val date = event.takenAt ?: event.scheduledFor
     val timestamp = "${HLDateFormat.dayMonth(date)}, ${HLTimeFormat.time(date, UserDefaults.standard)}"
@@ -75,7 +75,7 @@ fun IntakeHistoryRow(
         }
         HLDeleteMenuItem(delete)
     }) {
-        val shown = IntakeHistoryRow.shownDose(event, dose)
+        val shown = IntakeHistoryRow.shownDose(event)
         val status = HLRowStatus(phase.title)
         if (shown != null) HLHistoryRow(timestamp, shown, detail = detail, status = status) else HLRow(timestamp, detail = detail, status = status)
     }

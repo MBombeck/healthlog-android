@@ -221,6 +221,18 @@ class DoseRemindersTest {
     }
 
     @Test
+    fun `a dose rings with the amount of its own plan`() {
+        fun plan(hour: Int, dose: String) = world.daily(TimeOfDay(hour, 0)).entries.single().copy(dose = dose)
+        world.load(world.process(), world.medication { it.copy(schedule = MedicationSchedule(entries = listOf(plan(8, "5 mg"), plan(20, "20 mg")))) })
+        world.now("2026-12-23T08:00")
+        world.process().rearm(Cause.alarm)
+        assertEquals("5 mg", world.shown.single().extras.getString(Notification.EXTRA_TEXT))
+        world.now("2026-12-23T20:00")
+        world.process().rearm(Cause.alarm)
+        assertTrue(world.shown.any { it.extras.getString(Notification.EXTRA_TEXT) == "20 mg" })
+    }
+
+    @Test
     fun `a dose rings once, with name, dose and three buttons`() {
         world.load(world.process(), world.medication())
         world.now("2026-12-23T08:00")

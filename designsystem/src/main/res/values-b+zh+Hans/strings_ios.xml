@@ -4689,6 +4689,8 @@
     <string name="med_dose_action_snooze">稍后提醒（%1$s 分钟）</string>
     <string name="med_dose_action_take">服用</string>
     <string name="med_dose_action_undo">撤销</string>
+    <string name="med_dose_amount_byplan">用量见计划</string>
+    <string name="med_dose_amount_other">用量不同，见计划</string>
     <string name="med_dose_form_title">记录服药</string>
     <string name="med_dose_state_due">到期</string>
     <string name="med_dose_state_missed">已错过</string>

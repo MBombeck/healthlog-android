@@ -41,6 +41,7 @@ import dev.healthlog.android.designsystem.localizedString
 import dev.healthlog.android.models.IntakeFormWrite
 import dev.healthlog.android.models.IntakeSlotAttribution
 import dev.healthlog.android.models.Medication
+import dev.healthlog.android.models.PlannedDose
 import dev.healthlog.android.models.TimeOfDay
 import dev.healthlog.android.models.countsAsActive
 import dev.healthlog.android.models.offersIntakeActions
@@ -169,7 +170,8 @@ internal class IntakeFormState(val store: MedicationsStore, val preselectedMedic
     val canSave: Boolean
         get() = medication != null && !isSaving && daySlots != IntakeSlotAttribution.DaySlots.Loading &&
             (!isSkipped || attribution is IntakeSlotAttribution.Skip)
-    val configuredDose: String get() = medication?.let { IntakeSlotAttribution.configuredDose(it, attribution) }.orEmpty()
+    val plannedDose: PlannedDose? get() = medication?.let { IntakeSlotAttribution.configuredDose(it, attribution, store.profileTimeZone) }
+    val configuredDose: String get() = plannedDose?.stored.orEmpty()
     val isDirty: Boolean get() = outcome != firstOutcome || doseOverride != null || !countNear
     val emptyState: MedicationLoggingEmptyState?
         get() = if (candidates.isNotEmpty()) null else MedicationLoggingEmptyState.resolve(store.hasLoadedMedications, hasActiveMedications = false)
@@ -343,7 +345,7 @@ private fun IntakeFormState.DoseSection() = Section(footer = {
 }) {
     HLFormField(localizedString("med.intake_form.dose")) {
         TextField(
-            configuredDose,
+            configuredDose.ifEmpty { plannedDose?.text.orEmpty() },
             doseOverride ?: configuredDose,
             { doseOverride = MedicationIntakeForm.capped(it) },
             Modifier.fillMaxWidth().testTag("med.intake_form.dose"),

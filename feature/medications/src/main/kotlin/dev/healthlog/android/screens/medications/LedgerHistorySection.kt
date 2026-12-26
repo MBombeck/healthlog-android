@@ -37,6 +37,7 @@ import dev.healthlog.android.designsystem.pop
 import dev.healthlog.android.designsystem.rememberDeleteMenuEntry
 import dev.healthlog.android.models.MedicationDoseHistoryRow
 import dev.healthlog.android.models.MedicationDoseHistoryStatus
+import dev.healthlog.android.models.MedicationDoseText
 import dev.healthlog.android.models.isAutoRecordedTake
 import dev.healthlog.android.screens.shared.ClockTimeText
 import dev.healthlog.android.util.HLClock
@@ -99,12 +100,11 @@ fun LedgerHistorySection(
     /** Where a dose was injected: the ledger does not say, the pages of intakes do. */
     siteFor: (String) -> String?,
     actions: LedgerActions,
-    scheduledDose: String = "",
     now: Instant = HLClock.now(),
 ) {
     val path = LocalNavigationPath.current
-    LedgerRows(rows(), LedgerHistorySection.Mode.preview, LedgerFilter.alle, scheduledDose, now, siteFor, actions) {
-        path?.add(PushedPage { FullPage(rows, siteFor, actions, scheduledDose) })
+    LedgerRows(rows(), LedgerHistorySection.Mode.preview, LedgerFilter.alle, now, siteFor, actions) {
+        path?.add(PushedPage { FullPage(rows, siteFor, actions) })
     }
 }
 
@@ -113,7 +113,6 @@ private fun LedgerRows(
     rows: List<MedicationDoseHistoryRow>,
     mode: LedgerHistorySection.Mode,
     filter: LedgerFilter,
-    scheduledDose: String,
     now: Instant,
     siteFor: (String) -> String?,
     actions: LedgerActions,
@@ -126,7 +125,7 @@ private fun LedgerRows(
         return
     }
     HLCard(layout = HLCardLayout.rows) {
-        for (row in shown) key(row.id) { LedgerHistoryRow(row, actions, scheduledDose, now, site = row.intake?.id?.let(siteFor)) }
+        for (row in shown) key(row.id) { LedgerHistoryRow(row, actions, now, site = row.intake?.id?.let(siteFor)) }
         if (mode == LedgerHistorySection.Mode.preview && LedgerHistorySection.showsFullListRow(rows)) {
             HlRowLink(onShowAll, Modifier.testTag("med.history.showAll")) { HLDrillRow(localizedString("med.history.show_all"), count = rows.size) }
         }
@@ -134,10 +133,10 @@ private fun LedgerRows(
 }
 
 @Composable
-private fun FullPage(rows: () -> List<MedicationDoseHistoryRow>, siteFor: (String) -> String?, actions: LedgerActions, scheduledDose: String) {
+private fun FullPage(rows: () -> List<MedicationDoseHistoryRow>, siteFor: (String) -> String?, actions: LedgerActions) {
     var filter by rememberSaveable { mutableStateOf(LedgerFilter.alle) }
     HistoryPage(filter, { filter = it }) {
-        LedgerRows(rows(), LedgerHistorySection.Mode.full, filter, scheduledDose, HLClock.now(), siteFor, actions, onShowAll = {})
+        LedgerRows(rows(), LedgerHistorySection.Mode.full, filter, HLClock.now(), siteFor, actions, onShowAll = {})
     }
 }
 
@@ -166,10 +165,13 @@ internal fun historyEmptyLabel(filter: LedgerFilter): String = when (filter) {
 }
 
 object LedgerHistoryRow {
-    /** What a dose taken reports: what was logged for it, else the dose of the medication. Nothing for one that was not taken. */
-    fun shownDose(row: MedicationDoseHistoryRow, scheduledDose: String): String? = when (row.status) {
+    /**
+     * What was logged for a dose taken, and nothing where the log is silent: then it was the dose of the plan of that
+     * day, and the server keeps no trace of a change that touches the amount alone. The one of today may be wrong.
+     */
+    fun shownDose(row: MedicationDoseHistoryRow): String? = when (row.status) {
         MedicationDoseHistoryStatus.takenOnTime, MedicationDoseHistoryStatus.takenLate, MedicationDoseHistoryStatus.adHoc ->
-            row.intake?.doseTaken?.trim().orEmpty().ifEmpty { scheduledDose.trim() }.ifEmpty { null }
+            row.intake?.doseTaken?.trim()?.ifEmpty { null }?.let { MedicationDoseText.shown(it) }
         else -> null
     }
 
@@ -228,7 +230,7 @@ object LedgerHistoryRow {
 
 /** One entry: when, the facts beside it on one line, the dose, and the server's word under it. */
 @Composable
-fun LedgerHistoryRow(row: MedicationDoseHistoryRow, actions: LedgerActions, scheduledDose: String = "", now: Instant = HLClock.now(), site: String? = null) {
+fun LedgerHistoryRow(row: MedicationDoseHistoryRow, actions: LedgerActions, now: Instant = HLClock.now(), site: String? = null) {
     val date = row.intake?.takenAt ?: row.at
     val timestamp = "${HLDateFormat.dayMonth(date)}, ${HLTimeFormat.time(date, UserDefaults.standard)}"
     val detail = HLRowDetail.text(
@@ -258,7 +260,7 @@ fun LedgerHistoryRow(row: MedicationDoseHistoryRow, actions: LedgerActions, sche
         },
         isEnabled = offers.any,
     ) {
-        val dose = LedgerHistoryRow.shownDose(row, scheduledDose)
+        val dose = LedgerHistoryRow.shownDose(row)
         if (dose != null) HLHistoryRow(timestamp, dose, detail = detail, status = status) else HLRow(timestamp, detail = detail, status = status)
     }
 }

@@ -2,8 +2,12 @@ package dev.healthlog.android.screens.medications
 
 import android.icu.text.DateFormatSymbols
 import dev.healthlog.android.designsystem.HLRowDetail
+import dev.healthlog.android.models.Medication
 import dev.healthlog.android.models.MedicationSchedule
+import dev.healthlog.android.models.MedicationSlotDose
+import dev.healthlog.android.models.MedicationUnitsPerDose
 import dev.healthlog.android.models.Weekday
+import dev.healthlog.android.models.displaySchedule
 import dev.healthlog.android.screens.shared.ClockTimeText
 import dev.healthlog.android.util.localized
 import java.util.Locale
@@ -24,6 +28,19 @@ object MedicationPlanText {
             weekdayLabel(days).takeIf { days.isNotEmpty() },
             ClockTimeText.list(schedule.times).takeIf { schedule.times.isNotEmpty() },
         ).joinToString(" ")
+    }
+
+    /** Plans that take different amounts stand on a line each, with how much it is. */
+    fun line(medication: Medication): String? {
+        val plans = MedicationSlotDose.plans(medication)
+        val amounts = plans.map { MedicationSlotDose.of(it, medication) }
+        if (amounts.all { it.isNamed } && amounts.distinct().size < 2) return line(medication.displaySchedule)
+        return plans.zip(amounts).mapNotNull { (entry, amount) ->
+            // Where the unit is not known the number still is.
+            val units = MedicationUnitsPerDose.from(MedicationSlotDose.units(entry, medication)).label
+            val text = if (amount.isNamed) amount.text else "${localized("med.form.unitsPerDose.label")} $units"
+            line(MedicationSchedule(entries = listOf(entry)))?.let { if (text.isEmpty()) it else "$it: $text" }
+        }.joinToString("\n").ifEmpty { null }
     }
 
     /** One per time of day, on one line. */

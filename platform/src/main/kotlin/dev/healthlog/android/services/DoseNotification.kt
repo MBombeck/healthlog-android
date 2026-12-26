@@ -11,9 +11,12 @@ import android.provider.Settings
 import android.service.notification.StatusBarNotification
 import dev.healthlog.android.models.DoseAlarm
 import dev.healthlog.android.models.Medication
+import dev.healthlog.android.models.plannedDose
 import dev.healthlog.android.platform.R
 import dev.healthlog.android.repositories.MedicationAlreadyTaken
 import dev.healthlog.android.repositories.MedicationSnooze
+import dev.healthlog.android.util.HLClock
+import dev.healthlog.android.util.ProfileTimeZoneBox
 import dev.healthlog.android.util.localized
 import java.time.Instant
 import java.util.UUID
@@ -75,11 +78,13 @@ class DoseNotification(private val context: Context) {
     /** Name and dose. An alarm says it in one line, as on iOS. */
     private fun named(alarm: DoseAlarm, medication: Medication): NotificationContentPrivacy.Text {
         val hidesName = LockScreenPrivacy.hideMedicationName()
-        if (!alarm.isCritical) return if (hidesName) neutral else NotificationContentPrivacy.Text(medication.name, medication.dose)
+        // A time of the plan stands on the clock of this phone, one of the server on that of the account.
+        val dose = medication.plannedDose(alarm.occurrence, if (alarm.isServerSlot) ProfileTimeZoneBox.shared.current else HLClock.zone()).text
+        if (!alarm.isCritical) return if (hidesName) neutral else NotificationContentPrivacy.Text(medication.name, dose)
         val title = when {
             hidesName || medication.name.isBlank() -> localized("alarm.med.title")
-            medication.dose.isBlank() -> localized("%@ due", medication.name.trim())
-            else -> localized("%@ (%@) due", medication.name.trim(), medication.dose.trim())
+            dose.isEmpty() -> localized("%@ due", medication.name.trim())
+            else -> localized("%@ (%@) due", medication.name.trim(), dose)
         }
         return NotificationContentPrivacy.Text(title, "")
     }

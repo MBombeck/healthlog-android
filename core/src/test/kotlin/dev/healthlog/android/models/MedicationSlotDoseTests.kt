@@ -1,0 +1,104 @@
+package dev.healthlog.android.models
+
+import dev.healthlog.android.util.localized
+import java.time.Instant
+import java.time.ZoneId
+import java.time.ZonedDateTime
+import org.junit.Assert.assertEquals
+import org.junit.Assert.assertFalse
+import org.junit.Assert.assertTrue
+import org.junit.Test
+
+/** Which plan a dose belongs to, and how much of the medication that is. */
+class MedicationSlotDoseTests {
+    private val berlin = ZoneId.of("Europe/Berlin")
+    private val eight = TimeOfDay(8, 0)
+    private val seePlan get() = localized("med.dose.amount.byPlan")
+    private val other get() = localized("med.dose.amount.other")
+
+    /** December 2026 on Berlin's clock. The 21st is a Monday. */
+    private fun at(day: Int, hour: Int = 8, minute: Int = 0): Instant = ZonedDateTime.of(2026, 12, day, hour, minute, 0, 0, berlin).toInstant()
+
+    private fun plan(vararg times: TimeOfDay = arrayOf(eight), cadence: Cadence = Cadence.Daily, dose: String? = null, units: Double? = null, unreadRule: String? = null) =
+        ScheduleEntry(cadence = cadence, timesOfDay = times.toList(), windowStart = times.first(), dose = dose, resolvedUnitsPerDose = units, unreadRule = unreadRule)
+
+    private fun on(vararg days: Int) = Cadence.Weekdays(days.map { checkNotNull(Weekday.fromRawValue(it)) }.toSet())
+
+    private fun medication(vararg plans: ScheduleEntry, dose: String = "10 mg") =
+        Medication(id = "m1", name = "Ramipril", dose = dose, schedule = MedicationSchedule(entries = plans.toList()), startsOn = at(1, 0), createdAt = at(1, 0))
+
+    private fun Medication.at(slot: Instant?) = plannedDose(slot, berlin).text
+
+    @Test
+    fun `the plan names its own amount`() {
+        val two = medication(plan(dose = " 5 mg "), plan(TimeOfDay(20, 0)))
+        assertEquals("5 mg", two.at(at(22)))
+        assertEquals("the one without takes that of the medication", "10 mg", two.at(at(22, 20)))
+        assertEquals("the medication as a whole", seePlan, two.at(null))
+        assertEquals(seePlan, two.shownDose)
+        assertEquals("one plan speaks for all of it", "5 mg", medication(plan(dose = "5 mg")).shownDose)
+        assertEquals("10 mg", medication().shownDose)
+    }
+
+    @Test
+    fun `two plans at the same time of day are told apart by the day`() {
+        // Monday to Friday, and the weekend.
+        val split = medication(plan(cadence = on(1, 2, 3, 4, 5), dose = "5 mg"), plan(cadence = on(0, 6), dose = "20 mg"))
+        assertEquals(List(5) { "5 mg" } + List(2) { "20 mg" }, (21..27).map { split.at(at(it)) })
+    }
+
+    @Test
+    fun `where only the units differ the number is named, if the unit is known`() {
+        val tablets = medication(plan(), plan(TimeOfDay(20, 0), units = 2.0), dose = "1 tablets")
+        assertEquals(MedicationDoseText.shown("1 tablets"), tablets.at(at(22)))
+        assertEquals("2\u00A0${MedicationDoseUnit.tablets.label(isOne = false)}", tablets.at(at(22, 20)))
+        // Strength is never worked out: two tablets of 10 mg are not written as 20 mg.
+        val strength = medication(plan(), plan(TimeOfDay(20, 0), units = 2.0))
+        assertEquals("the number of the medication is often only the default", other, strength.at(at(22)))
+        assertEquals(other, strength.at(at(22, 20)))
+        assertFalse(strength.plannedDose(at(22, 20), berlin).isNamed)
+        assertEquals("nothing for a form to fill in", "", strength.plannedDose(at(22, 20), berlin).stored)
+        // "2 tablets" of a medication that takes one unit: what a unit is, nobody knows.
+        assertEquals(other, medication(plan(units = 3.0), plan(TimeOfDay(20, 0)), dose = "2 tablets").at(at(22)))
+    }
+
+    @Test
+    fun `plans that all take the same number take what the medication says`() {
+        // 10 mg are two tablets of 5 mg here; the medication still says one unit.
+        val same = medication(plan(units = 2.0), plan(TimeOfDay(20, 0), units = 2.0))
+        assertEquals(listOf("10 mg", "10 mg", "10 mg"), listOf(at(22), at(22, 20), null).map { same.at(it) })
+        assertEquals("a unit that is sure is counted first", "2\u00A0${MedicationDoseUnit.tablets.label(isOne = false)}", medication(plan(units = 2.0), dose = "1 tablets").at(at(22)))
+    }
+
+    @Test
+    fun `two plans that meet name no amount unless they agree`() {
+        val both = medication(plan(dose = "5 mg"), plan(cadence = Cadence.Weekdays(Weekday.entries.toSet()), dose = "20 mg"))
+        assertEquals(seePlan, both.at(at(22)))
+        assertFalse(both.plannedDose(at(22), berlin).isNamed)
+        assertEquals("two hints are two amounts", seePlan, medication(plan(units = 2.0), plan(units = 3.0)).at(at(22)))
+        assertEquals("5 mg", medication(plan(dose = "5 mg"), plan(dose = "5 mg")).at(at(22)))
+    }
+
+    @Test
+    fun `a rhythm this phone cannot be sure of is not left out`() {
+        val rolling = medication(plan(dose = "5 mg"), plan(cadence = Cadence.Rolling(3), dose = "20 mg"))
+        assertEquals(seePlan, rolling.at(at(22)))
+        val unread = medication(plan(dose = "5 mg"), plan(cadence = Cadence.Monthly(1), dose = "20 mg", unreadRule = "FREQ=MONTHLY;BYMONTHDAY=1,15"))
+        assertEquals(seePlan, unread.at(at(15)))
+        assertEquals("at another time it plays no part", "7 mg", medication(plan(TimeOfDay(20, 0), dose = "7 mg"), plan(cadence = Cadence.Rolling(3), dose = "20 mg")).at(at(22, 20)))
+    }
+
+    @Test
+    fun `a time that is in no plan gets no amount guessed`() {
+        assertEquals(seePlan, medication(plan(dose = "5 mg"), plan(TimeOfDay(20, 0), dose = "20 mg")).at(at(22, 13)))
+    }
+
+    @Test
+    fun `an amount stands behind the name, a hint after a comma`() {
+        val planned = medication(plan(dose = "5 mg")).plannedDose(at(22), berlin)
+        assertTrue(planned.isNamed)
+        assertEquals("Ramipril 5 mg", planned.behind("Ramipril"))
+        assertEquals("Ramipril, hint", PlannedDose("hint", stored = "").behind("Ramipril"))
+        assertEquals("Ramipril", PlannedDose("", stored = "").behind("Ramipril"))
+    }
+}

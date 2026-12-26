@@ -36,6 +36,7 @@ import dev.healthlog.android.models.IntakeStatus
 import dev.healthlog.android.models.Medication
 import dev.healthlog.android.models.MedicationIntake
 import dev.healthlog.android.models.MedicationTapDose
+import dev.healthlog.android.models.plannedDose
 import dev.healthlog.android.models.slotAt
 import dev.healthlog.android.repositories.MedicationSnooze
 import dev.healthlog.android.stores.MedicationsStore
@@ -86,6 +87,9 @@ fun MedicationDetailDoseActions(
     // Last evening's dose stands here while it can be taken.
     val today = earlier + store.derivedTodayIntakes
     val rows = MedicationDetailDoseActions.todayDoses(medication.id, today)
+    // The head of the page names it when it is the same for all.
+    val varies = !medication.plannedDose(slot = null).isNamed
+    val amounts = { row: MedicationIntake -> if (varies) medication.plannedDose(MedicationDetailDoseActions.slot(row), zone).text else null }
     val dose = MedicationDetailDoseActions.currentOpenDose(medication.id, today, complianceDisplay, now, tap)
     // Not confirmed yet: the times alone, and the buttons rest.
     val unconfirmed = store.isDoseStateUnconfirmed
@@ -105,7 +109,7 @@ fun MedicationDetailDoseActions(
 
     HLCard(localizedString("med.detail.today.title"), Modifier.testTag("MedicationDetail.today")) {
         Column(Modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(HLSpace.md)) {
-            if (rows.isNotEmpty()) HLFactGroup { for (row in rows) key(row.id) { DoseRow(row, unconfirmed, asOf, zone) } }
+            if (rows.isNotEmpty()) HLFactGroup { for (row in rows) key(row.id) { DoseRow(row, amounts(row), unconfirmed, asOf, zone) } }
             if ((dose == null || tap is MedicationTapDose.Ask) && !unconfirmed) {
                 MedicationDetailDoseActions.restingSentence(rows, now)?.let {
                     Text(it, HLTextRole.note, Modifier.testTag("MedicationDetail.today.sentence"))
@@ -145,11 +149,11 @@ fun MedicationDetailDoseActions(
 }
 
 @Composable
-private fun DoseRow(dose: MedicationIntake, unconfirmed: Boolean, asOf: String?, zone: ZoneId) {
+private fun DoseRow(dose: MedicationIntake, amount: String?, unconfirmed: Boolean, asOf: String?, zone: ZoneId) {
     val look = MedicationDetailDoseActions.look(dose, HLClock.now())
     val aged = asOf.takeIf { look.phase.isOpen }
     HLFactRow(
-        MedicationDetailDoseActions.slotLabel(dose, HLClock.now(), zone),
+        listOfNotNull(MedicationDetailDoseActions.slotLabel(dose, HLClock.now(), zone), amount).joinToString(", "),
         if (unconfirmed) "" else aged ?: MedicationDetailDoseActions.stateText(dose, look, zone),
         Modifier.testTag("MedicationDetail.dose.state"),
         valueTint = if (aged != null) HLText.secondary else MedicationDetailDoseActions.color(look.tone),

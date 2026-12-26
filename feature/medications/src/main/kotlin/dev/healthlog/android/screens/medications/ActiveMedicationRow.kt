@@ -64,6 +64,7 @@ import dev.healthlog.android.models.allowsManualDoseLogging
 import dev.healthlog.android.models.countsAsActive
 import dev.healthlog.android.models.isAppleHealthMirrored
 import dev.healthlog.android.models.needsScheduleFromAppleHealth
+import dev.healthlog.android.models.plannedDose
 import dev.healthlog.android.models.tracksIntake
 import dev.healthlog.android.stores.MedicationsStore
 import dev.healthlog.android.util.Calendar
@@ -133,10 +134,11 @@ fun MedicationCard(
         else -> MedicationCard.resolveWindowStatus(medication, profileTimeZone, now)
     }
     val nextDose = MedicationNextDose.next(medication, compliance?.currentDose, settledDoses, profileTimeZone, now)
+    val title = MedicationCard.titleLine(medication, slot = named ?: nextDose, zone = profileTimeZone)
     val cardActions = MedicationCardActions.resolve(medication, now)
     val categoryLabel = MedicationCard.categoryPillLabel(medication.category, medication.categoryLabel)
     val isActionable = medication.countsAsActive && medication.allowsManualDoseLogging
-    val spoken = MedicationCard.accessibilityCardLabel(medication, displayState, scheduleSummary, compliance, categoryLabel, status, doseStateAsOfLabel)
+    val spoken = MedicationCard.accessibilityCardLabel(title, medication, displayState, scheduleSummary, compliance, categoryLabel, status, doseStateAsOfLabel)
     val hint = localizedString("medications.row.detail_hint")
     val menu = cardMenu(cardActions.contextMenu, onHistory, onEdit, onHide, onArchive)
 
@@ -157,7 +159,7 @@ fun MedicationCard(
             containsChildren = true,
         ) {
             HLObjectCard(
-                MedicationCard.titleLine(medication),
+                title,
                 Modifier
                     .alpha(if (medication.countsAsActive) 1f else 0.6f)
                     // One sweep of light around the card: silver for taken, dark orange for skipped.
@@ -179,7 +181,7 @@ fun MedicationCard(
                         ActionButtons(
                             state,
                             medication,
-                            subject = listOfNotNull(MedicationCard.titleLine(medication), named?.let { MedicationTapDose.words(it, now, profileTimeZone) }).joinToString(", "),
+                            subject = listOfNotNull(title, named?.let { MedicationTapDose.words(it, now, profileTimeZone) }).joinToString(", "),
                             records = tapRecords,
                             isResting = isMarking || doseStateUnconfirmed,
                             deviatingDose = cardActions.deviatingDose,
@@ -244,11 +246,9 @@ private fun Marks(medication: Medication) {
     }
 }
 
-/** Name and dose as one title. */
-internal fun MedicationCard.titleLine(medication: Medication): String {
-    val dose = medication.dose.trim()
-    return if (dose.isEmpty()) medication.name else "${medication.name} $dose"
-}
+/** Name and dose as one title: that of [slot], the dose the card is about, else that of the medication. */
+internal fun MedicationCard.titleLine(medication: Medication, slot: Instant? = null, zone: ZoneId = HLClock.zone()): String =
+    medication.plannedDose(slot, zone).behind(medication.name)
 
 // MARK: - Schedule block
 
@@ -369,6 +369,7 @@ private fun ActionButtons(
 // MARK: - Accessibility
 
 private fun MedicationCard.accessibilityCardLabel(
+    title: String,
     medication: Medication,
     displayState: ActiveMedicationDisplayState,
     scheduleSummary: String,
@@ -377,7 +378,7 @@ private fun MedicationCard.accessibilityCardLabel(
     windowStatus: MedicationWindowStatus?,
     asOfLabel: String?,
 ): String = buildList {
-    add(titleLine(medication))
+    add(title)
     add(accessibilityCategoryStatusLabel(categoryLabel, windowStatus, asOfLabel))
     if (!medication.tracksIntake) add(localized("medications.recordOnly.badge"))
     MedicationCourseBadge.resolve(medication)?.let { add(it.title) }

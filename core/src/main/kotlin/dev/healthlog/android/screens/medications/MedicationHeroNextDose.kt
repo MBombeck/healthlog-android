@@ -6,6 +6,7 @@ import dev.healthlog.android.models.MedicationDoseHistoryRow
 import dev.healthlog.android.models.MedicationDoseHistoryStatus
 import dev.healthlog.android.models.PaginatedIntakeEvent
 import dev.healthlog.android.models.saysNoReminders
+import dev.healthlog.android.models.shownDose
 import dev.healthlog.android.util.localized
 import dev.healthlog.android.util.timeIntervalSince
 import dev.healthlog.android.widgetshared.MedicationDosePhase
@@ -33,8 +34,8 @@ object MedicationHeroSection {
 
     /** The dose, and in the same line that it does not remind, where the server sends no reminders for it. */
     fun subtitle(medication: Medication): String {
-        if (!medication.saysNoReminders) return medication.dose
-        val dose = medication.dose.trim()
+        if (!medication.saysNoReminders) return medication.shownDose
+        val dose = medication.shownDose
         return if (dose.isEmpty()) localized("med.hero.noReminders") else localized("med.hero.dose.noReminders %@", dose)
     }
 

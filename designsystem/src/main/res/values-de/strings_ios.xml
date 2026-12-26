@@ -4689,6 +4689,8 @@
     <string name="med_dose_action_snooze">Später erinnern (%1$s Min.)</string>
     <string name="med_dose_action_take">Einnehmen</string>
     <string name="med_dose_action_undo">Rückgängig</string>
+    <string name="med_dose_amount_byplan">Menge siehe Plan</string>
+    <string name="med_dose_amount_other">andere Menge, siehe Plan</string>
     <string name="med_dose_form_title">Einnahme erfassen</string>
     <string name="med_dose_state_due">Fällig</string>
     <string name="med_dose_state_missed">Verpasst</string>

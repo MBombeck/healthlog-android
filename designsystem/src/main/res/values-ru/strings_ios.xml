@@ -4689,6 +4689,8 @@
     <string name="med_dose_action_snooze">Напомнить позже (%1$s мин)</string>
     <string name="med_dose_action_take">Принять</string>
     <string name="med_dose_action_undo">Отменить</string>
+    <string name="med_dose_amount_byplan">количество: см. план</string>
+    <string name="med_dose_amount_other">другое количество, см. план</string>
     <string name="med_dose_form_title">Записать приём</string>
     <string name="med_dose_state_due">Срок</string>
     <string name="med_dose_state_missed">Не принято</string>

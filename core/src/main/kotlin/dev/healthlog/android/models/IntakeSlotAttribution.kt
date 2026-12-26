@@ -1,6 +1,7 @@
 package dev.healthlog.android.models
 
 import dev.healthlog.android.util.Calendar
+import dev.healthlog.android.util.HLClock
 import dev.healthlog.android.util.addingTimeInterval
 import dev.healthlog.android.util.splitOmittingEmpty
 import dev.healthlog.android.util.swiftInt
@@ -250,11 +251,10 @@ sealed interface IntakeSlotAttribution {
             else -> Unresolved
         }
 
-        /** The dose of the row it counts for, when that names one of its own; else the medication's. */
-        fun configuredDose(medication: Medication, attribution: IntakeSlotAttribution): String {
-            val slot = attribution.countedSlot ?: return medication.dose
-            val entry = medication.schedule.entries.firstOrNull { it.cadence != Cadence.AsNeeded && slot.time in it.effectiveTimes }
-            return entry?.dose?.trimmingWhitespacesAndNewlines()?.ifEmpty { null } ?: medication.dose
+        /** The dose of the plan it counts for, else the medication's. The hint of one that names no amount is no text to fill in. */
+        fun configuredDose(medication: Medication, attribution: IntakeSlotAttribution, zone: ZoneId = HLClock.zone()): PlannedDose {
+            val slot = attribution.countedSlot ?: return PlannedDose(medication.dose, stored = medication.dose)
+            return medication.plannedDose(slot.instant, zone)
         }
     }
 }

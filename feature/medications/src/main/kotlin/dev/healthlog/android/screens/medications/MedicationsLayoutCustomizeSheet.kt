@@ -61,6 +61,7 @@ import dev.healthlog.android.designsystem.hlAnimation
 import dev.healthlog.android.designsystem.localizedString
 import dev.healthlog.android.designsystem.swiftUISmooth
 import dev.healthlog.android.models.Medication
+import dev.healthlog.android.models.shownDose
 import dev.healthlog.android.stores.MedicationVisibilityOrder
 import dev.healthlog.android.stores.MedicationVisibilityStore
 import dev.healthlog.android.stores.MedicationsStore
@@ -177,7 +178,7 @@ private fun ReorderableRows(medications: List<Medication>, scrollState: ScrollSt
                                 }
                             }
                         },
-                        detail = HLRowDetail.text(medication.dose),
+                        detail = HLRowDetail.text(medication.shownDose),
                         leading = { HLRowGlyph("pills.fill") },
                     )
                     Box(

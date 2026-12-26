@@ -1621,6 +1621,24 @@
       "nl": "Wachtende gegevens bewaren",
       "ru": "Сохранить ожидающие записи",
       "zh-Hans": "保留等待中的记录"
+    },
+    "med.dose.amount.byPlan": {
+      "en": "amount: see plan",
+      "de": "Menge siehe Plan",
+      "es": "cantidad: ver el plan",
+      "ko": "용량은 계획 참고",
+      "nl": "hoeveelheid: zie schema",
+      "ru": "количество: см. план",
+      "zh-Hans": "用量见计划"
+    },
+    "med.dose.amount.other": {
+      "en": "different amount, see plan",
+      "de": "andere Menge, siehe Plan",
+      "es": "otra cantidad, ver el plan",
+      "ko": "다른 용량, 계획 참고",
+      "nl": "andere hoeveelheid, zie schema",
+      "ru": "другое количество, см. план",
+      "zh-Hans": "用量不同，见计划"
     }
   },
   "leaving": {

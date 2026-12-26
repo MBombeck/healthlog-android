@@ -24,6 +24,7 @@ core/src/main/**/util/UserDefaults.kt: UserDefaults
 platform/src/main/**/services/AccessibilityReadingTime.kt: what the system recommends for something that goes by itself
 platform/src/main/**/util/SharedPreferencesUserDefaults.kt: UserDefaults on the phone
 data/src/main/**/stores/AlreadyTakenNoticeStore.kt: says in the app what iOS says with a notification, one after the other and only while somebody can see it, where the phone shows no notification
+data/src/main/**/repositories/MedicationsRepository+LateDose.kt: a dose that waited long is looked for on the server before it is sent; iOS holds it back for good
 data/src/main/**/repositories/MedicationsRepository+SeenIntakes.kt: a late correction or delete goes out only while the row is what the page showed; iOS sends it either way
 data/src/main/**/repositories/MedicationsRepository+SkippedSlot.kt: a dose taken onto a slot that is skipped, on a server before 1.51
 data/src/main/**/services/CreateAttempt.kt: from iOS 1.8; its line in map.tsv comes when port/ios-ref moves there
@@ -129,3 +130,4 @@ platform/src/main/**/services/HealthConnectSync.kt: Health Connect behind Health
 platform/src/main/**/services/HealthPrivacyActivity.kt: Health Connect asks for a page about privacy
 platform/src/main/**/services/HealthSyncNotification.kt: what the sync says outside of the app
 core/src/main/**/util/LocalizedStandardCompare.kt: String.localizedStandardCompare
+core/src/main/**/models/MedicationSlotDose.kt: which plan a dose belongs to and how much it is; iOS reads the dose of the medication

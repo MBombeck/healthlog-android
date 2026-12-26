@@ -4689,6 +4689,8 @@
     <string name="med_dose_action_snooze">Recordar más tarde (%1$s min)</string>
     <string name="med_dose_action_take">Tomar</string>
     <string name="med_dose_action_undo">Deshacer</string>
+    <string name="med_dose_amount_byplan">cantidad: ver el plan</string>
+    <string name="med_dose_amount_other">otra cantidad, ver el plan</string>
     <string name="med_dose_form_title">Registrar toma</string>
     <string name="med_dose_state_due">Es la hora</string>
     <string name="med_dose_state_missed">Perdida</string>

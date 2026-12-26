@@ -32,7 +32,7 @@ sealed interface OutboxHoldReason {
 
 data class OutboxHeldGroup(val reason: OutboxHoldReason, val count: Int)
 
-/** Null when the replay will send it, perhaps a little later. */
+/** Null when the replay sends it soon. One that used up its attempts goes out less often, and later writes do not wait for it. */
 internal fun OutboxQueue.Operation.holdReason(maxAttempts: Int): OutboxHoldReason? =
     OutboxHoldReason.of(parkedMarker = lastError) ?: OutboxHoldReason.RetryBudgetExhausted.takeIf { attempts >= maxAttempts }
 
@@ -50,10 +50,10 @@ internal fun OutboxQueue.Operation.quarantineReason(currentUserID: String?): Out
     else -> null
 }
 
-/** "N entries wait for a connection". */
-internal fun OutboxQueue.waitingCount(ops: List<OutboxQueue.Operation>, maxAttempts: Int = OutboxReplayService.defaultMaxAttempts): Int {
+/** "N entries wait for a connection". Also those that are held: the server does not have them, and the page must not say it has. */
+internal fun OutboxQueue.waitingCount(ops: List<OutboxQueue.Operation>): Int {
     val user = currentOwnerProvider()
-    return ops.count { it.id !in liveSendIDs && it.belongs(to = user) && it.holdReason(maxAttempts) == null }
+    return ops.count { it.id !in liveSendIDs && it.belongs(to = user) }
 }
 
 /** The held rows of the account by reason, the largest group first. */
@@ -62,16 +62,6 @@ internal suspend fun OutboxQueue.heldGroups(maxAttempts: Int = OutboxReplayServi
     return snapshot().filter { it.belongs(to = user) }.mapNotNull { it.holdReason(maxAttempts) }
         .groupingBy { it }.eachCount().map { OutboxHeldGroup(it.key, it.value) }
         .sortedWith(compareByDescending<OutboxHeldGroup> { it.count }.thenBy { it.reason.toString() })
-}
-
-/** "Send again": what the server still refuses is held again with its reason. */
-internal suspend fun OutboxQueue.rearmHeld(maxAttempts: Int = OutboxReplayService.defaultMaxAttempts): Int {
-    val user = currentOwnerProvider()
-    val held = snapshot().filter { it.belongs(to = user) && it.holdReason(maxAttempts) != null }
-    if (held.isEmpty()) return 0
-    return kotlinx.coroutines.withContext(isolation) {
-        held.count { resolvedStore().rearm(it.id) }.also { broadcast() }
-    }
 }
 
 internal suspend fun OutboxQueue.takeUnreadableDiscards(ownedBy: String): List<OutboxUnreadableDiscard> =
@@ -83,3 +73,4 @@ internal suspend fun OutboxQueue.resetAttempts(ownedBy: String): Int = kotlinx.c
 }
 
 // omitted: requeueRetriableRowsOverBudget: see OutboxStore+Held.kt
+// omitted: rearmHeld: the replay goes on by itself, see OutboxReplayService.pauseAfterAnAttempt

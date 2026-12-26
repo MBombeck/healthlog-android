@@ -127,6 +127,6 @@ class SymptomEventsRepository(
         /** No further symptom of one's own can be shown. */
         fun isDefinitionLimit(error: Throwable): Boolean = error is HLError.Server && error.code == "symptoms.definition.limitReached"
 
-        fun isGone(error: Throwable): Boolean = error is HLError.Server && error.status == 404
+        fun isGone(error: Throwable): Boolean = error is HLError.Server && error.refuses(404)
     }
 }

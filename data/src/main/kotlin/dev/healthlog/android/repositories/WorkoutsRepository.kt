@@ -98,7 +98,7 @@ class WorkoutsRepository(
     suspend fun workoutsSummaryLayout(): WorkoutsSummaryLayout? = try {
         api.send(APIRequest.get<WorkoutsListLayoutResponse>(layoutPath)).workouts
     } catch (error: HLError.Server) {
-        if (error.status !in setOf(400, 404, 405)) throw error
+        if (!error.hasNoRoute && !error.refuses(400)) throw error
         null
     }
 
@@ -115,7 +115,7 @@ class WorkoutsRepository(
         try {
             api.sendVoid(APIRequest.delete<EmptyPayload>("/api/workouts/$id"))
         } catch (error: HLError.Server) {
-            if (error.status != 404) throw error
+            if (!error.refuses(404)) throw error
         }
         listCache.clear()
         detailCache.remove(id)

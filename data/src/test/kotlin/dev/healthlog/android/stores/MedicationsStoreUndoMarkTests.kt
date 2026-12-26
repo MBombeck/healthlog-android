@@ -76,7 +76,7 @@ class MedicationsStoreUndoMarkTests {
                 !reachable -> Answer(503)
                 request.method == "DELETE" -> Answer.data("null").also { taken = false }
                 // The server writes taken, skipped and snoozed. An open row posted back is refused.
-                ++posted > 1 -> Answer(422, """{"error":"Invalid enum value"}""")
+                ++posted > 1 -> Answer(422, """{"data":null,"error":"Invalid enum value"}""")
                 else -> Answer.data(
                     """{"entries":[{"index":0,"status":"updated","id":"intake-1","syncVersion":2}]}""",
                 ).also { taken = true }

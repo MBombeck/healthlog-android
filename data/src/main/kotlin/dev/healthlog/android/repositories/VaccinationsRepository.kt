@@ -90,10 +90,10 @@ class VaccinationsRepository(private val api: APIClientProtocol, private val swr
 
         /** This server has no such route, or the grant to this record does not reach it. */
         fun isRouteMissing(error: Throwable): Boolean =
-            error is HLError.ModuleDisabled || error is HLError.Server && (error.status == 404 || error.status == 403)
+            error is HLError.ModuleDisabled || error is HLError.Server && (error.hasNoRoute || error.refuses(403))
 
         /** Somebody deleted the dose elsewhere. */
         fun isDoseNotFound(error: Throwable): Boolean =
-            error is HLError.Server && error.status == 404 && (error.code == null || error.code == "vaccination.not-found")
+            error is HLError.Server && error.refuses(404) && (error.code == null || error.code == "vaccination.not-found")
     }
 }

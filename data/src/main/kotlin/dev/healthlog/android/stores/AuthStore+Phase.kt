@@ -55,7 +55,7 @@ internal fun AuthStore.acceptBenignCancellation(@Suppress("UNUSED_PARAMETER") `f
     HLLog.auth.debug("Auth flow cancelled by the user")
 
 internal fun AuthStore.Companion.indicatesDeadMfaTicket(err: HLError): Boolean {
-    if (err !is HLError.Server || err.status != 401) return false
+    if (err !is HLError.Server || err.status != 401 || err.fromElsewhere) return false
     val normalized = err.message.lowercase()
     return "expired" in normalized || "challenge" in normalized
 }

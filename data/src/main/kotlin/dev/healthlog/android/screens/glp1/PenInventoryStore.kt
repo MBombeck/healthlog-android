@@ -208,7 +208,7 @@ class PenInventoryStore(
         private const val defaultDosesPerPen = 4.0
 
         /** The server read what was entered and refused it for good. */
-        fun isFinalRejection(error: Throwable): Boolean = error is HLError.Server && (error.status == 400 || error.status == 422)
+        fun isFinalRejection(error: Throwable): Boolean = error is HLError.Server && error.refuses(400, 422)
 
         /** The server keeps whole seconds. */
         private fun isSamePen(own: PenInventoryEntrySnapshot, row: MedicationInventoryItemDTO): Boolean =

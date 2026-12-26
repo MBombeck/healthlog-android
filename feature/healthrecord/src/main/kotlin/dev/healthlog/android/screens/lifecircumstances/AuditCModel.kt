@@ -94,7 +94,7 @@ class AuditCModel {
             throw cancellation
         } catch (error: Exception) {
             submitError = submitMessage(error)
-            if (error is HLError.Server && error.status == 422) {
+            if (error is HLError.Server && error.refuses(422)) {
                 // Not stored, so the next try is a new entry. When the page now offers another wording, the answers were given to one that is gone.
                 pending = null
                 store.load()
@@ -129,7 +129,7 @@ class AuditCModel {
             throw cancellation
         } catch (error: Exception) {
             // Gone already, by another device. The page was read again and shows it.
-            if (error is HLError.Server && error.status == 404) confirmingRemovalID = null else removeError = localized("life.auditC.removeError")
+            if (error is HLError.Server && error.refuses(404)) confirmingRemovalID = null else removeError = localized("life.auditC.removeError")
         } finally {
             removingID = null
         }
@@ -166,7 +166,7 @@ class AuditCModel {
 
     companion object {
         fun submitMessage(`for`: Exception): String = when {
-            `for` is HLError.Server && `for`.status == 422 -> localized("life.auditC.error.invalid")
+            `for` is HLError.Server && `for`.refuses(422) -> localized("life.auditC.error.invalid")
             `for` is HLError.RateLimited || `for` is HLError.Server && `for`.status == 429 -> localized("life.auditC.error.rateLimited")
             `for` is HLError && (`for` is HLError.Network || `for` is HLError.Offline) -> `for`.userFacingDescription
             else -> localized("life.auditC.saveError")

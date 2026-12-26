@@ -242,7 +242,7 @@ class TimelineStore(
 
         internal fun phase(`for`: Exception): Phase = when {
             `for` is HLError.ModuleDisabled -> Phase.ModuleOff
-            `for` is HLError.Server && (`for`.status == 403 || `for`.status == 404) -> Phase.Refused
+            `for` is HLError.Server && (`for`.hasNoRoute || `for`.refuses(403)) -> Phase.Refused
             else -> Phase.Failed
         }
     }

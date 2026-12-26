@@ -138,14 +138,14 @@ class IllnessRepository(private val api: APIClientProtocol, private val outbox: 
         /** The module is off, for the person or for everybody. */
         fun isIllnessDisabled(error: Throwable): Boolean = when (error) {
             is HLError.ModuleDisabled -> error.module == "illness"
-            is HLError.Server -> error.status == 403 && (error.code == null || error.code == "illness.disabled")
+            is HLError.Server -> error.refuses(403) && (error.code == null || error.code == "illness.disabled")
             else -> false
         }
 
         /** An ongoing chronic condition has no end. */
-        fun isChronicNoResolve(error: Throwable): Boolean = error is HLError.Server && error.status == 422 &&
+        fun isChronicNoResolve(error: Throwable): Boolean = error is HLError.Server && error.refuses(422) &&
             (error.code == "illness.episode.chronic-no-resolve" || "chronic-no-resolve" in error.message)
 
-        fun isNotFound(error: Throwable): Boolean = error is HLError.Server && error.status == 404
+        fun isNotFound(error: Throwable): Boolean = error is HLError.Server && error.refuses(404)
     }
 }

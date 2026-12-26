@@ -284,8 +284,8 @@ class OutboxQueue(
         broadcast()
     }
 
-    suspend fun markDeadLetters(maxAttempts: Int, minAge: Double, now: Instant = HLClock.now()): List<Operation> = withContext(isolation) {
-        val dropped = resolvedStore().markDeadLetters(maxAttempts, minAge, now)
+    suspend fun markDeadLetters(among: Set<UUID>, maxAttempts: Int, minAge: Double, now: Instant = HLClock.now()): List<Operation> = withContext(isolation) {
+        val dropped = resolvedStore().markDeadLetters(among, maxAttempts, minAge, now)
         if (dropped.isNotEmpty()) broadcast()
         dropped.map(::Operation)
     }

@@ -65,14 +65,14 @@ class LabsRepository(
     suspend fun labsOverview(): LabOverviewResponse? = try {
         api.send(APIRequest.get<LabOverviewResponse>("/api/labs/overview"))
     } catch (error: HLError.Server) {
-        if (error.status in setOf(400, 404, 405, 422)) null else throw error
+        if (error.hasNoRoute || error.refuses(400, 422)) null else throw error
     }
 
     /** Null on a server without the route. */
     suspend fun labsListLayout(): LabsListLayout? = try {
         api.send(APIRequest.get<ModuleListLayoutResponse>("/api/settings/module-list-layout")).labs
     } catch (error: HLError.Server) {
-        if (error.status in setOf(400, 404, 405)) null else throw error
+        if (error.hasNoRoute || error.refuses(400)) null else throw error
     }
 
     suspend fun biomarkers(): ListBiomarkersResponse {

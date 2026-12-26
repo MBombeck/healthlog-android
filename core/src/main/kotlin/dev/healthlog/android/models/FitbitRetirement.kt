@@ -54,7 +54,7 @@ data class FitbitRetirement(val endsOn: String?, val ended: Boolean, val success
         const val googleHealthGuideURL = "https://docs.healthlog.dev/guides/connect-google-health/"
 
         fun isRetiredRefusal(error: Throwable): Boolean = error is HLError.Server &&
-            (error.code == providerRetiredCode || (error.status == 410 && (error.code == null || error.code == routeRetiredCode)))
+            (error.code == providerRetiredCode || (error.refuses(410) && (error.code == null || error.code == routeRetiredCode)))
     }
 }
 

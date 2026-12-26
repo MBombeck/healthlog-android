@@ -148,7 +148,7 @@ class DocumentsTrashStore(private val vault: DocumentsStore) : LogoutClearable {
     companion object {
         internal fun phase(`for`: Throwable): Phase = when {
             DocumentsRepository.isModuleDisabled(`for`) -> Phase.moduleOff
-            (`for` as? HLError.Server)?.status == 403 -> Phase.notOffered
+            (`for` as? HLError.Server)?.refuses(403) == true -> Phase.notOffered
             else -> Phase.failed
         }
 

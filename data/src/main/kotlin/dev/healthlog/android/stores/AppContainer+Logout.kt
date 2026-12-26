@@ -35,6 +35,15 @@ enum class LogoutReason {
     val clearsOutbox: Boolean
         get() = this == accountDeleted || this == switchServer
 
+    /**
+     * Whether the medication reminders leave this device. The one place that decides it: today they do, whatever
+     * the reason.
+     */
+    val clearsReminders: Boolean
+        get() = when (this) {
+            userInitiated, tokenExpired, accountDeleted, switchServer -> true
+        }
+
     /** The person did nothing and has to hear that the reminders pause. */
     val announcesSessionEnd: Boolean
         get() = this == tokenExpired
@@ -92,7 +101,7 @@ private suspend fun AppContainer.wipeEverything(reason: LogoutReason) {
     resolvedDoseLedger.clear()
     externalTakeLog.clear()
     LowStockRunwayPrefStore.clearOnLogout()
-    localReminders?.clear()
+    if (reason.clearsReminders) localReminders?.clear()
     if (reason.announcesSessionEnd) localReminders?.sayThatTheSessionEnded()
     SharedAccountPrefs.live.clear()
     appRouter.resetNavigationForSignOut()

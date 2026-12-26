@@ -248,8 +248,17 @@ suspend fun MedicationsRepository.settleOwnDose(writeKey: String, landed: Boolea
  * connection has perhaps taken a second dose, and whoever skipped it should know
  * that it counts as taken: the pass hands it to the notifier.
  */
-suspend fun MedicationsRepository.replayReminderIntake(entry: MedicationsRepository.BulkIntakeEntry, idempotencyKey: String) {
+suspend fun MedicationsRepository.replayReminderIntake(
+    entry: MedicationsRepository.BulkIntakeEntry,
+    idempotencyKey: String,
+    /** See [lookAfterTheWait]. */
+    looksFirst: Boolean = false,
+) {
     try {
+        val slot = entry.forceSlotInstant ?: entry.scheduledFor
+        if (looksFirst && lookAfterTheWait(entry.medicationId, slot, entry.takenAt, entry.skipped, writeKey = idempotencyKey) != null) {
+            return noteOwnDose(entry, answered = IntakeAnsweredSlot.Unstated, writeKey = idempotencyKey, awaitsUpload = false)
+        }
         val receipt = postBulkIntakeInternal(listOf(entry), IdempotencyKey(idempotencyKey))
         // It was noted on the slot it named. The answer has the last word.
         noteOwnDose(entry, answered = receipt?.slot ?: IntakeAnsweredSlot.Unstated, writeKey = idempotencyKey, awaitsUpload = false)
@@ -311,7 +320,7 @@ internal suspend fun MedicationsRepository.lookBeforeWriting(
 }
 
 /** Seconds. The widest reach of a slot on the server is half its window. */
-private const val halfADay = 12.0 * 60 * 60
+internal const val halfADay = 12.0 * 60 * 60
 
 /** Empty for a medication taken as needed. */
 private suspend fun MedicationsRepository.plannedTimes(medicationId: String): Set<TimeOfDay> =

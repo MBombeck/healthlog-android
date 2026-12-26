@@ -50,7 +50,7 @@ sealed class HealthRecordExportError : Exception() {
 
         /** Any other error comes back as it is. */
         fun mapped(error: Throwable): Throwable {
-            if (error !is HLError.Server || error.status != 422) return error
+            if (error !is HLError.Server || !error.refuses(422)) return error
             val says = error.code == wireCode || error.message == wireCode || error.message.startsWith("Unknown selection leaf")
             return if (says) UnknownLeaf else error
         }

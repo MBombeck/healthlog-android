@@ -28,7 +28,7 @@ class MedicationPhaseConfigRepository(private val api: APIClientProtocol) : Medi
         api.send(APIRequest.put<MedicationPhaseConfig, _>(path(medicationID), config, idempotencyKey = IdempotencyKey()))
     } catch (error: HLError.Server) {
         // The client hands the body over as a refusal of its own; without one the bounds of the form are named.
-        throw if (error.status == 422) MedicationPhaseConfigRefusal(issues = emptyList()) else error
+        throw if (error.refuses(422)) MedicationPhaseConfigRefusal(issues = emptyList()) else error
     }
 
     override suspend fun resetPhaseConfig(medicationID: String) {

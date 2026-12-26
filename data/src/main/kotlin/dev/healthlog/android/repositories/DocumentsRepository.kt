@@ -234,7 +234,9 @@ class DocumentsRepository(
         } catch (error: Exception) {
             throw when {
                 error is HLError.RateLimited -> DocumentUploadError.RateLimited
-                error is HLError.Server -> mapServerUploadError(status = error.status, draft = draft, usage = usage)
+                // A proxy has not read the file, so it waits. That it is too large for the proxy is worth saying.
+                error is HLError.Server ->
+                    mapServerUploadError(status = if (error.fromElsewhere && error.status != 413) 503 else error.status, draft = draft, usage = usage)
                 // The store has its own answer to these two.
                 isModuleDisabled(error) || error == HLError.Unauthorized -> error
                 else -> DocumentUploadError.Generic(LogSanitizer.redact(error.toString()), status = answered)
@@ -270,7 +272,7 @@ class DocumentsRepository(
         /** The area is switched off, by the person or by the operator. */
         fun isModuleDisabled(error: Throwable): Boolean = when (error) {
             is HLError.ModuleDisabled -> error.module == ModuleKey.inboundDocuments.wireKey
-            is HLError.Server -> error.status == 403 && (error.code == null || error.code == "module.disabled")
+            is HLError.Server -> error.refuses(403) && (error.code == null || error.code == "module.disabled")
             else -> false
         }
 
@@ -278,7 +280,7 @@ class DocumentsRepository(
         fun isRestoreConflict(error: Throwable): Boolean = (error as? HLError.Server)?.status == 409
 
         /** Nobody can read documents. The document itself is untouched. */
-        fun isProviderUnsupported(error: Throwable): Boolean = error is HLError.Server && error.status == 422 &&
+        fun isProviderUnsupported(error: Throwable): Boolean = error is HLError.Server && error.refuses(422) &&
             (error.code == "documents.inbound.providerUnsupported" || "providerUnsupported" in error.message)
 
         /** Null for every other error. */

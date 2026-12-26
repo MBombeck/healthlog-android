@@ -92,6 +92,6 @@ class AllergiesRepository(
 
     companion object {
         /** Gone already, or somebody else's. */
-        fun isNotFound(error: Throwable): Boolean = error is HLError.Server && error.status == 404
+        fun isNotFound(error: Throwable): Boolean = error is HLError.Server && error.refuses(404)
     }
 }

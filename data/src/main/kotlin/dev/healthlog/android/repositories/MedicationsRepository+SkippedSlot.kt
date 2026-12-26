@@ -58,6 +58,6 @@ private suspend fun MedicationsRepository.makeRoom(medicationId: String, slot: I
     try {
         deleteAsSeen(medicationId, holder.id, IntakeUndoPrecondition.of(holder.syncVersion, idempotencyKey = null), seen, late = false, IdempotencyKey())
     } catch (gone: HLError.Server) {
-        if (gone.status != 404) throw gone
+        if (!gone.refuses(404)) throw gone
     }
 }

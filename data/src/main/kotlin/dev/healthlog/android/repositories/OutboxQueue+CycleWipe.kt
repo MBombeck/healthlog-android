@@ -84,7 +84,7 @@ private fun OutboxQueue.Operation.isFrom(upTo: Instant): Boolean = createdAt.toE
 /** The server answered no, or the request never left the phone. */
 private val HLError.saysNothingWasWiped: Boolean
     get() = when (this) {
-        is HLError.Server -> status in 400..499 && status != 408
+        is HLError.Server -> !fromElsewhere && status in 400..499 && status != 408
         is HLError.Network -> underlying == HLError.Underlying.DnsFailure || underlying == HLError.Underlying.SslPinning
         is HLError.ModuleDisabled, is HLError.RateLimited, is HLError.RefusedWithReason, is HLError.AccountDeletionPending,
         HLError.Unauthorized, HLError.Offline, HLError.ServerNotConfigured, HLError.MfaEnrollmentRequired,

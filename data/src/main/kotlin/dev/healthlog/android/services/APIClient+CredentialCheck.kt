@@ -27,10 +27,6 @@ internal val APIClient.Companion.sessionRefusalCodes: Set<String>
         "auth.token.invalid",
     )
 
-/** Final: without a refresh token nothing renews the bearer. */
-internal fun APIClient.Companion.isUnrenewableSessionRefusal(refusalCode: String?, hasRefreshToken: Boolean): Boolean =
-    !hasRefreshToken && refusalCode in sessionRefusalCodes
-
 /** `meta.errorCode`, else the older one at the top. */
 internal fun APIClient.Companion.errorCode(body: ByteArray): String? {
     if (body.isEmpty()) return null

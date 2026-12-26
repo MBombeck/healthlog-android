@@ -327,11 +327,11 @@ class MedicationCoursesModel {
         /** Null keeps what is there: a read that was cancelled changes nothing. */
         fun stateAfter(error: Exception, offReason: String?): State? = when {
             error is HLError.Canceled -> null
-            error is HLError.ModuleDisabled || error is HLError.Server && error.status == 403 -> State.Disabled(offReason)
+            error is HLError.ModuleDisabled || error is HLError.Server && error.refuses(403) -> State.Disabled(offReason)
             else -> State.Failed
         }
 
-        fun isGone(error: Exception): Boolean = error is HLError.Server && error.status == 404
+        fun isGone(error: Exception): Boolean = error is HLError.Server && error.refuses(404)
 
         /** What a refused write says, by the code of the server. */
         fun message(`for`: Exception): String? {
@@ -344,8 +344,8 @@ class MedicationCoursesModel {
             }
             return localized(
                 when {
-                    `for` is HLError.ModuleDisabled || `for` is HLError.Server && `for`.status == 403 -> "med.courses.error.notAllowed"
-                    `for` is HLError.Server && `for`.status == 404 -> "med.courses.error.gone"
+                    `for` is HLError.ModuleDisabled || `for` is HLError.Server && `for`.refuses(403) -> "med.courses.error.notAllowed"
+                    `for` is HLError.Server && `for`.refuses(404) -> "med.courses.error.gone"
                     else -> "med.courses.error.generic"
                 },
             )

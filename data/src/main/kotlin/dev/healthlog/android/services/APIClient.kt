@@ -258,10 +258,9 @@ class APIClient(
             try {
                 val (data, http) = bulkGated(gatesBulk) { transport.data(urlRequest, connectivityGrace) }
                 if (http.statusCode == 401) {
-                    // A wrong code or a wrong password also answers 401. That
-                    // says nothing about the session and reaches the caller.
-                    if (surfaces401(request.path, body = data)) return data to http
-                    budget.refusalCode = errorCode(data)
+                    // A proxy's 401, a wrong code, a wrong password: none of
+                    // them speaks about the session. They reach the caller.
+                    if (HLError.isFromElsewhere(401, body = data) || surfaces401(request.path, body = data)) return data to http
                     urlRequest = retryAfterUnauthorized(request, urlRequest, budget)
                         ?: throw if (isMfaEnrollmentHeldNow()) HLError.MfaEnrollmentRequired else HLError.Unauthorized
                     attempt = 0
@@ -347,9 +346,6 @@ class APIClient(
     ) {
         var attemptedRefresh = false
         var retriedAfterRotation = false
-
-        /** `meta.errorCode` of the 401, when it had one. */
-        var refusalCode: String? = null
     }
 
     /** The request to send again, or null to give up. */
@@ -377,24 +373,17 @@ class APIClient(
     private suspend fun shouldRetryAfterUnauthorized(request: APIRequest<*>, budget: UnauthorizedBudget): Boolean =
         request.allowsAuthenticationRecovery && handleUnauthorizedAndShouldRetry(request, budget)
 
-    /** At most one refresh. Only a verdict of the server on the session ends it; a refresh that did not get through does not. */
+    /**
+     * At most one refresh, and only the verdict it brings ends the session. A route that says 401 to a bearer just
+     * renewed fails alone, as does one that takes part in the sign-in.
+     */
     private suspend fun handleUnauthorizedAndShouldRetry(request: APIRequest<*>, budget: UnauthorizedBudget): Boolean {
         HLLog.api.warning("401 Unauthorized")
         val refreshHandler = refreshHandler
-        if (!budget.attemptedRefresh && !isAuthExempt(request.path) && refreshHandler != null) {
-            budget.attemptedRefresh = true
-            when (refreshHandler()) {
-                RefreshOutcome.refreshed -> return true
-                RefreshOutcome.transient -> {
-                    // Without a refresh token nothing can renew a bearer the server calls dead.
-                    val isFinal = isUnrenewableSessionRefusal(
-                        refusalCode = budget.refusalCode, hasRefreshToken = keychain.getString(KeychainKey.refreshToken) != null,
-                    )
-                    if (!isFinal) return false
-                }
-                RefreshOutcome.authFailure -> Unit
-            }
-        }
+        if (budget.attemptedRefresh || isAuthExempt(request.path) || refreshHandler == null) return false
+        budget.attemptedRefresh = true
+        val outcome = refreshHandler()
+        if (!outcome.shouldLogout) return outcome.didRefresh
         // Only set going, never waited for. The sign-out stops every request under way, this one too: waited for here,
         // it stopped itself half way, and the app stayed signed in with a session nobody accepts. iOS 1.7 waits.
         onUnauthorized?.let { ended -> tasks.launch { ended() } }
@@ -426,6 +415,7 @@ class APIClient(
         val finalURL = if (request.query.isEmpty()) joined else joined.withQueryItems(request.query)
         val req = URLRequest(finalURL)
         req.httpMethod = request.method.rawValue
+        req.isOneShot = request.onlyOnce
         applySessionHeaders(to = req)
         req.setValue("application/json", forHTTPHeaderField = "Accept")
         req.setValue(AppLanguage.current.acceptLanguageHeader, forHTTPHeaderField = "Accept-Language")
@@ -536,6 +526,7 @@ class APIClient(
             status = response.statusCode,
             code = refusalCode(response.statusCode, meta, fallback = envelope?.errorCode),
             message = APIValidationBounds.message(response.statusCode, serverMessage = envelope?.error, body = data) ?: msg,
+            reason = meta?.reason?.takeIf { response.statusCode == 401 },
         )
     }
 
@@ -592,8 +583,9 @@ class APIClient(
             "/api/auth/mfa", "/api/auth/oidc",
         ).any { path.startsWith(it) }
 
-        /** Here a 401 speaks about what was entered, and reaches the page as it is. */
+        /** Here a 401 speaks about what was sent, and reaches the caller as it is. */
         internal fun preserves401Body(path: String): Boolean =
+            path == AuthService.refreshPath ||
             path.startsWith("/api/auth/mfa/verify") ||
                 path == "/api/auth/passkey/login-verify" ||
                 path == "/api/settings/account" ||

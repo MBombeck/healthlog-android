@@ -238,6 +238,18 @@ class IllnessRepositoryTests : RecordRepositoryTest() {
         assertTrue("$refused", IllnessRepository.isIllnessDisabled(refused))
     }
 
+    /** Every area asks the same way, see `RefusalGuardTests`. */
+    @Test
+    fun `a page of a proxy switches no area off`() = runBlocking<Unit> {
+        server.answer = { Answer(403, "<html>Forbidden</html>") }
+        val page = checkNotNull(failure { repository.episodes() })
+        val checks = listOf(IllnessRepository::isIllnessDisabled, DocumentsRepository::isModuleDisabled, NutrientReadRepository::isNutrientsDisabled, EnvironmentRepository::isEnvironmentDisabled)
+        assertEquals(List(checks.size) { false }, checks.map { it(page) })
+        server.answer = { Answer(403, """{"data":null,"error":"off"}""") }
+        val refused = checkNotNull(failure { repository.episodes() })
+        assertEquals("an older server names no code", List(checks.size) { true }, checks.map { it(refused) })
+    }
+
     @Test
     fun `no evaluation for an episode is not the area being off`() = runBlocking<Unit> {
         server.answer = { Answer(404, """{"data":null,"error":"Not found"}""") }

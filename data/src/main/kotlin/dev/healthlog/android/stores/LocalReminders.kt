@@ -11,12 +11,10 @@ import dev.healthlog.android.models.ModuleKey
 import dev.healthlog.android.models.ReminderAccess
 import dev.healthlog.android.models.ScheduleEntry
 import dev.healthlog.android.repositories.MedicationAlreadyTaken
-import dev.healthlog.android.repositories.OutboxReplayService
+import dev.healthlog.android.repositories.OutboxHoldReason
 import dev.healthlog.android.repositories.OwnDoseWrite
 import dev.healthlog.android.repositories.ResolvedSlotsRoute
 import dev.healthlog.android.repositories.belongs
-import dev.healthlog.android.repositories.defaultMaxAttempts
-import dev.healthlog.android.repositories.holdReason
 import dev.healthlog.android.repositories.resolvedSlots
 import dev.healthlog.android.repositories.runOnce
 import dev.healthlog.android.services.MedicationReminderCompletion
@@ -308,5 +306,5 @@ suspend fun AppContainer.refreshForReminders(): Boolean = withContext(Dispatcher
 /** Not the rows of another account, and none that is held back: nobody here can send them. One under way still waits. */
 private suspend fun AppContainer.somethingWaitsToBeSent(): Boolean {
     val account = ownerIDProvider()
-    return outbox.snapshot().any { it.belongs(to = account) && it.holdReason(OutboxReplayService.defaultMaxAttempts) == null }
+    return outbox.snapshot().any { it.belongs(to = account) && OutboxHoldReason.of(parkedMarker = it.lastError) == null }
 }

@@ -157,7 +157,7 @@ class DismissedHintsStore(
 
         /** However often it is sent. */
         fun isRefusedForGood(error: HLError): Boolean =
-            error is HLError.RefusedWithReason || (error is HLError.Server && error.status in setOf(400, 413, 415, 422))
+            error is HLError.RefusedWithReason || (error is HLError.Server && error.refuses(400, 413, 415, 422))
     }
 }
 

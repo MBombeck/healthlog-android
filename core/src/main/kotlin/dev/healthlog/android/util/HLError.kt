@@ -8,8 +8,25 @@ import kotlinx.serialization.json.JsonNull
 /** Everything that can go wrong between the app and the server. Two errors with the same content are equal. */
 sealed class HLError : Exception(null, null, false, false) {
     data class Network(val underlying: Underlying) : HLError()
-    /** [fromElsewhere]: a 403, 404 or 410 that is not in the form of HealthLog, see [isRefusal]. */
-    data class Server(val status: Int, val code: String?, override val message: String, val fromElsewhere: Boolean = false) : HLError()
+
+    /**
+     * [fromElsewhere]: a 400, 401, 403, 404, 410, 413 or 422 that is not in the form of HealthLog, see [isRefusal].
+     * [reason]: `meta.reason` of a 401, from server 1.51 on.
+     */
+    data class Server(
+        val status: Int, val code: String?, override val message: String, val fromElsewhere: Boolean = false, val reason: String? = null,
+    ) : HLError() {
+        /** HealthLog itself answered with one of [statuses]. What a status means is asked here and nowhere else. */
+        fun refuses(vararg statuses: Int): Boolean = !fromElsewhere && status in statuses
+
+        /**
+         * There is no such address. A server without the route answers with a page and not in its form, so a proxy cannot
+         * be told apart. Only for a part of a page that may be missing: it stays away, and nothing is lost by it.
+         */
+        val hasNoRoute: Boolean
+            get() = status == 404 || status == 405
+    }
+
     data class Decoding(val detail: String) : HLError()
     data object Unauthorized : HLError() { private fun readResolve(): Any = Unauthorized }
 
@@ -59,7 +76,7 @@ sealed class HLError : Exception(null, null, false, false) {
 
     /** A `403` on the register call. */
     val isInvalidInviteError: Boolean
-        get() = this is Server && status == 403
+        get() = this is Server && refuses(403)
 
     val isMfaStepUpRequired: Boolean
         get() = this is Server && status == 401 && code == "auth.stepup.required"
@@ -112,7 +129,7 @@ sealed class HLError : Exception(null, null, false, false) {
         get() = when (this) {
             is Network -> localized("error.detail.network %@", underlying)
             // A 5xx may carry an internal message, which never reaches a screen.
-            is Server -> if (status in 500..599) userFacingDescription else message
+            is Server -> if (status in 500..599 || fromElsewhere) userFacingDescription else message
             is Decoding -> localized("error.detail.decoding %@", detail)
             is Unauthorized -> localized("error.detail.unauthorized")
             is RateLimited -> localized("error.detail.rateLimited")
@@ -146,8 +163,8 @@ sealed class HLError : Exception(null, null, false, false) {
             is Server -> when {
                 isServerKeyMismatch -> localized("error.server.keyMismatch")
                 isMedicationIntakeNotTracked -> localized("med.intake.error.notTracked")
-                // The server words a 4xx for the person.
-                status in 400..499 -> message
+                // The server words a 4xx for the person. A proxy does not.
+                status in 400..499 && !fromElsewhere -> message
                 else -> localized("Server error. We're looking into it.")
             }
             is Decoding -> localized("Couldn't read the data. Please try again.")
@@ -194,13 +211,19 @@ sealed class HLError : Exception(null, null, false, false) {
         private val refusals = listOf(403, 404, 410)
 
         /**
+         * What counts only in the form of HealthLog. A 401 denies no data, it asks for the session to be renewed. The
+         * others say what is wrong with a write, and a proxy has not read it.
+         */
+        private val formBound = refusals + listOf(400, 401, 413, 422)
+
+        /**
          * Whether HealthLog itself gave this answer: an object with `data`, which is null, and `error`, a text. Every
          * server has this form, a code in it only from 1.43.7 on. The one place that decides it for reading, writing and
          * deleting.
          */
         fun isRefusal(body: ByteArray): Boolean = jsonObject(with = body)?.let { it["data"] is JsonNull && it["error"].stringValue != null } == true
 
-        fun isFromElsewhere(status: Int, body: ByteArray): Boolean = status in refusals && !isRefusal(body)
+        fun isFromElsewhere(status: Int, body: ByteArray): Boolean = status in formBound && !isRefusal(body)
 
         const val encryptionKeyMismatchCode = "encryption.key_mismatch"
 

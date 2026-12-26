@@ -22,6 +22,6 @@ class EmergencyProfileRepository(private val api: APIClientProtocol) {
         const val path = "/api/anamnesis/emergency"
 
         /** Not there for this person: a server without the route, or somebody else's record. The page then shows no card at all. */
-        fun isUnavailable(error: Throwable): Boolean = error is HLError.Server && (error.status == 403 || error.status == 404)
+        fun isUnavailable(error: Throwable): Boolean = error is HLError.Server && (error.hasNoRoute || error.refuses(403))
     }
 }

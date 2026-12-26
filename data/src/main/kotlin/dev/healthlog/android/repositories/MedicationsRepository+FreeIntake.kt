@@ -119,8 +119,15 @@ suspend fun MedicationsRepository.replayLogIntake(
     medicationId: String,
     body: MedicationsRepository.MedicationIdIntakeBody,
     idempotencyKey: String,
+    /** See [lookAfterTheWait]. */
+    looksFirst: Boolean = false,
 ): MedicationIntake {
     try {
+        val landed = if (looksFirst) lookAfterTheWait(medicationId, body.namedSlot, body.takenAt, body.skipped, writeKey = idempotencyKey) else null
+        if (landed != null) {
+            noteOwnWrite(medicationId, body.namedSlot, landed.takenAt, landed.skipped, idempotencyKey, awaitsUpload = false, intakeId = landed.id)
+            return SeenIntake(landed.scheduledFor, landed.takenAt, landed.skipped).asIntake(landed.id, medicationId)
+        }
         val written = postIdIntake(medicationId, body, IdempotencyKey(idempotencyKey))
         noteOwnSingleRouteDose(written, body, writeKey = idempotencyKey)
         return written.intake

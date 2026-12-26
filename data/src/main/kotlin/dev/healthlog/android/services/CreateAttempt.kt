@@ -58,11 +58,11 @@ class CreateAttempt<Body : Any> {
     companion object {
         /**
          * The server looked at this very body and did not take it. A sign-in, a
-         * rate limit, a fault of the server or a request still in flight says
+         * rate limit, a fault of the server, a proxy or a request still in flight says
          * nothing about an earlier try of it.
          */
         fun isRefusal(error: HLError): Boolean = when (error) {
-            is HLError.Server -> error.status in setOf(400, 404, 413, 422)
+            is HLError.Server -> error.refuses(400, 404, 413, 422)
             is HLError.RefusedWithReason -> true
             else -> false
         }

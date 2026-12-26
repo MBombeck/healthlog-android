@@ -57,11 +57,14 @@ internal fun wipeDeletedAccountKeychain(using: KeychainStoring) {
     }
 }
 
-/** Whether the account behind the stored session still exists. */
+/**
+ * Whether the account behind the stored session still exists. No server says that it is gone: a 401 is the same one as
+ * after "sign out everywhere", and a device without a session cannot ask.
+ */
 enum class AccountProbeOutcome { exists, gone, inconclusive }
 
 suspend fun AuthService.probeAccountStatus(): AccountProbeOutcome {
-    if (!isAuthenticated) return AccountProbeOutcome.gone
+    if (!isAuthenticated) return AccountProbeOutcome.inconclusive
     val req = APIRequest<EmptyPayload>(HTTPMethod.get, "/api/auth/me", maxRetries = 0, failFast = true)
     return try {
         api.sendVoid(req)
@@ -69,6 +72,7 @@ suspend fun AuthService.probeAccountStatus(): AccountProbeOutcome {
     } catch (cancellation: CancellationException) {
         throw cancellation
     } catch (error: Exception) {
-        if (error == HLError.Unauthorized || (error as? HLError.Server)?.status == 401) AccountProbeOutcome.gone else AccountProbeOutcome.inconclusive
+        HLLog.auth.info("Account probe without a verdict: ${(error as? HLError)?.logLabel}")
+        AccountProbeOutcome.inconclusive
     }
 }

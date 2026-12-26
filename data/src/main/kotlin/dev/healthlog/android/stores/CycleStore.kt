@@ -384,7 +384,7 @@ class CycleStore(
             throw cancellation
         } catch (error: Exception) {
             note(error)
-            val isRefusal = error is HLError.Server && error.status in 400..499 || error is HLError.ModuleDisabled
+            val isRefusal = error is HLError.Server && !error.fromElsewhere && error.status in 400..499 || error is HLError.ModuleDisabled
             outcome = CyclePurgeState.Failed(if (isRefusal) HLError.userFacingText(error) else localized("settings.cycle.purge.failed"))
         } finally {
             isPurgeUnsettled = repository.isPurgeUnsettled

@@ -62,7 +62,7 @@ class TimelineLifeEvents(private val repository: LifeEventsRepository) {
         try {
             repository.delete(id = id)
         } catch (error: HLError.Server) {
-            if (error.status != 404) throw error
+            if (!error.refuses(404)) throw error
         }
     }
 
@@ -74,7 +74,7 @@ class TimelineLifeEvents(private val repository: LifeEventsRepository) {
     } catch (error: Exception) {
         // Neither the title nor the note may stand in a log, and neither is in what the server says.
         HLLog.ui.error("Life event write failed: ${error::class.simpleName}")
-        Outcome.Failed(if (error is HLError.Server && error.status in 400..499) localized(fallback) else HLError.userFacingText(error))
+        Outcome.Failed(if (error is HLError.Server && !error.fromElsewhere && error.status in 400..499) localized(fallback) else HLError.userFacingText(error))
     }
 }
 

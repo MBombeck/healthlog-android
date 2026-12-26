@@ -217,7 +217,7 @@ class MeasurementRemindersStore(private val repo: MeasurementReminderRepository,
     }
 
     private companion object {
-        fun isCapabilityRefusal(error: HLError): Boolean = error is HLError.Server && error.status == 404
+        fun isCapabilityRefusal(error: HLError): Boolean = error is HLError.Server && error.refuses(404)
     }
 }
 

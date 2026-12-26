@@ -86,10 +86,10 @@ class VisitsRepository(private val api: APIClientProtocol, private val swr: SWRC
 
         /** 404 without a code of its own: the visit is gone. One that names the doctor or the series is a refusal of the body. */
         fun isVisitNotFound(error: Throwable): Boolean =
-            error is HLError.Server && error.status == 404 && error.code?.startsWith("encounter.") != true
+            error is HLError.Server && error.refuses(404) && error.code?.startsWith("encounter.") != true
 
         /** An older server, or a record whose visits are not shared. There is nothing to show then, and nothing went wrong. */
         fun isRouteMissing(error: Throwable): Boolean =
-            error is HLError.ModuleDisabled || error is HLError.Server && (error.status == 404 || error.status == 403)
+            error is HLError.ModuleDisabled || error is HLError.Server && (error.hasNoRoute || error.refuses(403))
     }
 }

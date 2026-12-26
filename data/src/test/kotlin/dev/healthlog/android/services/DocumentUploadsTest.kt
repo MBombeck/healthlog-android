@@ -142,7 +142,7 @@ class DocumentUploadsTest : StoreTest() {
 
     @Test
     fun `what the server refuses for good is not sent again, and the person hears of it`() = onMain {
-        for (answer in listOf(Answer.refusal(422, "documents.inbound.invalid"), Answer(400), Answer(404), Answer(415), Answer.refusal(403, "module.disabled"))) {
+        for (answer in listOf(Answer.refusal(422, "documents.inbound.invalid"), Answer.refusal(400, "http.invalid"), Answer.refusal(404, "http.not_found"), Answer.refusal(415, "http.unsupported"), Answer.refusal(403, "module.disabled"))) {
             leaveBehind()
             server.answer = { answer }
             server.requests.clear()
@@ -167,7 +167,8 @@ class DocumentUploadsTest : StoreTest() {
     @Test
     fun `what passes is tried again`() = onMain {
         leaveBehind()
-        for (status in listOf(503, 429, 408, 500)) {
+        // A 404 or 422 without the form of the server is a page of a proxy.
+        for (status in listOf(503, 429, 408, 500, 404, 422)) {
             server.answer = { Answer(status) }
             assertFalse("$status", uploads().resume())
             assertEquals("$status", 1, kept.list().orEmpty().size)

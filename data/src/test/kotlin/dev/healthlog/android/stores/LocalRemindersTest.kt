@@ -531,6 +531,45 @@ class LocalRemindersTest {
         assertEquals(emptyList<Any>(), phone.last?.medications)
     }
 
+    /** What answers a 401 for every route, and what answers the refresh. */
+    private suspend fun afterA401(route: Answer, refresh: Answer, check: suspend (AppContainer) -> Unit) {
+        phone.told.clear()
+        val container = container()
+        container.refreshForReminders()
+        container.outbox.enqueue(OutboxQueue.Operation(kind = OutboxKind.takeMedication, payload = "{}".encodeUtf8(), ownerUserID = "user-a"))
+        val key = container.outbox.snapshot().single().idempotencyKey
+        server.answer = { if (it.url.encodedPath == "/api/auth/refresh") refresh else route }
+        container.medicationsStore.load(force = true)
+        check(container)
+        assertEquals("the entry waits under its own key", listOf(key), container.outbox.snapshot().map { it.idempotencyKey })
+        server.answer = ::answer
+    }
+
+    private val expired = Answer.refusal(401, "auth.token.expired")
+    private val proxy = Answer(401, "<html>sign in to the proxy</html>")
+
+    @Test
+    fun `a 401 that is no verdict on the session takes no reminder and nothing that waits`() = onMain {
+        val renewed = Answer.data(listOf("token" to "bearer-b", "refreshToken" to "refresh-b").joinToString(",", "{", "}") { (key, value) -> "\"$key\":\"$value\"" })
+        for ((route, refresh) in listOf(proxy to proxy, expired to proxy, expired to renewed, expired to Answer.refusal(401, "http.unauthenticated"))) {
+            afterA401(route, refresh) { container ->
+                delay(300)
+                assertTrue("$route $refresh", container.authStore.phase is AuthStore.Phase.Authenticated)
+                assertEquals("$route $refresh", emptyList<String>(), phone.told.filter { it == "clear" || it == "ended" })
+                assertEquals(listOf("med-1"), phone.last?.medications?.map { it.id })
+            }
+        }
+    }
+
+    /** Whether the reminders go is decided in [LogoutReason.clearsReminders]. */
+    @Test
+    fun `a session the server ended says so and keeps what waits`() = onMain {
+        afterA401(expired, Answer.refusal(401, "auth.refresh.revoked")) { container ->
+            withTimeout(5_000) { while (container.authStore.phase !is AuthStore.Phase.Unauthenticated) delay(10) }
+            assertEquals(listOf("clear", "ended"), phone.told.takeLast(2))
+        }
+    }
+
     @Test
     fun `a sign-out takes them all, and only an ended session says so`() = onMain {
         val container = container()

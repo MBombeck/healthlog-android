@@ -124,7 +124,7 @@ class RelatedRecordsModel {
         fun stateAfter(error: Exception): State? = when {
             error is HLError.Canceled -> null
             error is HLError.Offline || error is HLError.Unauthorized || error is HLError.ModuleDisabled -> State.Loaded(emptyList())
-            error is HLError.Server && (error.status == 403 || error.status == 404) -> State.Loaded(emptyList())
+            error is HLError.Server && (error.hasNoRoute || error.refuses(403)) -> State.Loaded(emptyList())
             else -> State.Failed
         }
     }

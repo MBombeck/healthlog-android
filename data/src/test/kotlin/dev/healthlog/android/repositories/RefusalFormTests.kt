@@ -29,7 +29,7 @@ import org.robolectric.annotation.Config
 
 /**
  * A 403, 404 or 410 is a refusal when HealthLog gave it, and that shows in its form: `data` is there and null, `error` is
- * a text. The code came with 1.43.7 and says nothing about it. Anything else is a proxy's, and counts as a 5xx.
+ * a text. The code came with 1.43.7 and says nothing about it. Anything else is a proxy's, and counts as a 5xx, a 401 too.
  */
 @RunWith(RobolectricTestRunner::class)
 @Config(sdk = [36])
@@ -60,7 +60,7 @@ class RefusalFormTests {
     fun letGo() = HLClock.release()
 
     private fun each(bodies: List<String>, check: suspend (Answer) -> Unit) = runBlocking {
-        for (status in statuses) for (body in bodies) check(Answer(status, body))
+        for (status in if (bodies === foreign) statuses + 401 else statuses) for (body in bodies) check(Answer(status, body))
     }
 
     // MARK: - Reading

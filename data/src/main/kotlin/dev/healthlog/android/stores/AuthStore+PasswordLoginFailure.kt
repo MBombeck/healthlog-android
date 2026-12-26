@@ -17,8 +17,8 @@ internal fun AuthStore.failPasswordLogin(error: HLError, attempt: AuthStore.Auth
 internal fun AuthStore.Companion.passwordLoginFailure(error: HLError): HLError = when {
     error is HLError.Unauthorized -> invalidCredentials(code = null)
     error is HLError.RateLimited -> rateLimitedSignIn(error.retryAfter)
-    error !is HLError.Server -> error
-    error.status == 401 || error.status == 422 -> invalidCredentials(error.code)
+    error !is HLError.Server || error.fromElsewhere -> error
+    error.refuses(401, 422) -> invalidCredentials(error.code)
     error.status == 429 -> rateLimitedSignIn(retryAfter = null)
     error.status == 403 && error.code == "oidc_only" ->
         HLError.Server(403, "oidc_only", localized("onboarding.auth.error.passwordLoginDisabled"))

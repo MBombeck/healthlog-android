@@ -57,7 +57,7 @@ class DerivedMetricsRepository(private val api: APIClientProtocol, private val s
         } catch (error: Exception) {
             // One unknown name refuses the whole batch: then one by one.
             when {
-                error is HLError.Server && (error.status == 404 || error.status == 422) -> fetchAll(metrics)
+                error is HLError.Server && (error.hasNoRoute || error.refuses(422)) -> fetchAll(metrics)
                 error is HLError && error.isUnanswered -> cachedBatch(metrics)
                 else -> emptyList()
             }

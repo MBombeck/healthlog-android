@@ -130,7 +130,7 @@ class ChartLabOverlayModel(
     companion object {
         /** The record is closed here: the area is off, no right, no route. */
         fun isRefusal(error: Exception): Boolean =
-            error is HLError.ModuleDisabled || error is HLError.Server && (error.status == 403 || error.status == 404)
+            error is HLError.ModuleDisabled || error is HLError.Server && (error.hasNoRoute || error.refuses(403))
 
         /** By panel, the panels by name and those without one last. */
         fun groups(markers: List<TimelineLabMarker>): List<MarkerGroup> {

@@ -41,7 +41,7 @@ class SeizuresRepository(private val api: APIClientProtocol) {
     suspend fun event(id: String): SeizureEventDTO? = try {
         api.send(APIRequest.get<SeizureEventRead>("/api/seizures/events/${escaped(id)}")).event
     } catch (error: HLError.Server) {
-        if (error.status == 404) null else throw error
+        if (error.refuses(404)) null else throw error
     }
 
     /** The seizure, bare or below `event`. */

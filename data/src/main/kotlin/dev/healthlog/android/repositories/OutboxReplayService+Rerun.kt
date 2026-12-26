@@ -3,6 +3,7 @@ package dev.healthlog.android.repositories
 import dev.healthlog.android.util.addingTimeInterval
 import dev.healthlog.android.util.timeIntervalSince
 import java.time.Instant
+import java.util.UUID
 import kotlin.math.pow
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.launch
@@ -14,6 +15,9 @@ class OutboxRerunState {
     /** Passes of its own in a row. */
     internal var streak = 0
     internal var failedThisPass = false
+
+    /** The rows whose attempt was counted in this pass. Only they can be given up at its end. */
+    internal val countedThisPass = mutableSetOf<UUID>()
     internal var triggerTurnedAway = false
 }
 
@@ -50,8 +54,8 @@ private fun OutboxReplayService.nextSendInstant(
     now: Instant,
 ): Instant? {
     val hold = rateLimit.holdUntil?.takeIf { it > now }
-    val candidates = snapshot.filter { it.belongs(to = currentUser) && it.holdReason(maxAttempts) == null }
-        .mapNotNull { it.lastAttemptAt?.addingTimeInterval(attemptBackoff)?.takeIf { free -> free > now } }
+    val candidates = snapshot.filter { it.belongs(to = currentUser) && OutboxHoldReason.of(parkedMarker = it.lastError) == null }
+        .mapNotNull { it.lastAttemptAt?.addingTimeInterval(pauseAfterAnAttempt(it))?.takeIf { free -> free > now } }
         .toMutableList()
     if (failedThisPass) candidates += now.addingTimeInterval(attemptBackoff)
     val earliest = candidates.minOrNull() ?: return hold

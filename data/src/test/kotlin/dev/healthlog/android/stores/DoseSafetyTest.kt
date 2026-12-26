@@ -20,6 +20,7 @@ import dev.healthlog.android.repositories.OutboxQueue
 import dev.healthlog.android.repositories.OutboxReplayService
 import dev.healthlog.android.repositories.SeenIntake
 import dev.healthlog.android.repositories.attachDiscardSink
+import dev.healthlog.android.repositories.logIntakeReturningSlot
 import dev.healthlog.android.repositories.reconcileOwnDoseNotes
 import dev.healthlog.android.repositories.recordFromReminder
 import dev.healthlog.android.repositories.recordFromReminderReturningReceipt
@@ -1224,7 +1225,7 @@ class DoseSafetyTest {
                 isDown = false
             }
             doses.skippedElsewhere(evening)
-            instead = { if (it.method == "POST" && doses.at(evening)?.skipped != true) Answer(400) else null }
+            instead = { if (it.method == "POST" && doses.at(evening)?.skipped != true) Answer(400, """{"data":null,"error":"no"}""") else null }
             if (waits) {
                 phone.sendWhatWaits()
                 assertEquals("$what: told", 1, phone.givenUp.size)
@@ -1324,7 +1325,7 @@ class DoseSafetyTest {
     @Test
     fun `a server that means the second of two times has the same one dose`() = onMain {
         val (first, second) = listOf("2027-10-31T00:30:00Z", "2027-10-31T01:30:00Z").map(Instant::parse)
-        for (status in listOf(IntakeStatus.taken, IntakeStatus.skipped)) for (at in listOf(first.minusSeconds(4 * 3600), first, second.plusSeconds(300), first.plusSeconds(7 * 3600))) {
+        for (status in listOf(IntakeStatus.taken, IntakeStatus.skipped)) for (at in listOf(first.minusSeconds(4 * 3600), first.minusSeconds(59 * 60), first.minusSeconds(30 * 60), first.minusSeconds(60), first, second.plusSeconds(300), first.plusSeconds(7 * 3600))) {
             begin(slots = listOf(second))
             instead = { if (it.url.encodedPath == "/api/medications") Answer.data("""[{"id":"med-1","name":"Lisinopril","dose":"10 mg","active":true,"nextDueAt":"$second","schedules":[{"windowStart":"02:30","timesOfDay":["02:30"]}]}]""") else null }
             now = maxOf(first.minusSeconds(3600), at)
@@ -1346,6 +1347,28 @@ class DoseSafetyTest {
             val settled = MedicationReminderCompletion.resolvedSlots(phone.store.todayIntakes)
             val rings = DoseAlarmPlan.plan(phone.store.medications, first.minusSeconds(60), deviceTimeZone = berlin, accountTimeZone = berlin, resolved = settled)
             assertEquals("$what: nothing rings for it, at neither of the two", emptyList<Instant>(), rings.map { it.ringsAt }.filter { it <= second })
+        }
+    }
+
+    /** The hour before the first is more than one before the second, and then the name alone files an extra dose. */
+    @Test
+    fun `the form names the dose of the second time as well, at once and from the queue`() = onMain {
+        val (first, second) = listOf("2027-10-31T00:30:00Z", "2027-10-31T01:30:00Z").map(Instant::parse)
+        for (waits in listOf(false, true)) for (minutes in listOf(1L, 30L, 59L, 60L)) {
+            begin(slots = listOf(second))
+            val at = first.minusSeconds(minutes * 60)
+            now = at
+            val phone = Phone().open()
+            KnownServerVersion.record(ServerVersionInfo("1.50.2"), phone.defaults)
+            isDown = waits
+            try {
+                phone.repo.logIntakeReturningSlot("med-1", scheduledFor = first, takenAt = at, skipped = false)
+            } catch (error: HLError) {
+                assertTrue("$error", waits && error.shouldPersistToOutbox)
+            }
+            isDown = false
+            phone.sendWhatWaits()
+            assertEquals("$minutes minutes before, waited $waits", listOf(second to at), doses.live.map { it.scheduledFor to it.takenAt })
         }
     }
 

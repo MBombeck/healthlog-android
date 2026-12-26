@@ -147,7 +147,7 @@ class IllnessStore(private val repository: IllnessRepository, private val undo: 
             when {
                 IllnessRepository.isIllnessDisabled(error) -> applyError(error)
                 // A server without the route has nothing to show, which is no failure.
-                error is HLError.Server && error.status == 404 -> {
+                error is HLError.Server && error.hasNoRoute -> {
                     insights = null
                     insightsError = null
                 }

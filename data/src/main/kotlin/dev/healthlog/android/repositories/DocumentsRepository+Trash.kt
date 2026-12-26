@@ -31,7 +31,7 @@ suspend fun DocumentsRepository.purge(id: String): Boolean =
 internal fun DocumentsRepository.Companion.trashRefusal(error: Throwable, purging: Boolean): DocumentTrashRefusal? {
     if (error !is HLError.Server) return null
     return when {
-        error.status == 404 -> DocumentTrashRefusal.notFound
+        error.refuses(404) -> DocumentTrashRefusal.notFound
         error.status != 409 -> null
         error.code == "documents.inbound.restoreDuplicate" -> DocumentTrashRefusal.duplicateExists
         error.code == "documents.inbound.restoreGone" -> DocumentTrashRefusal.gone

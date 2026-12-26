@@ -212,7 +212,7 @@ class EpisodeSymptomsModel {
         /** Null keeps what is there. */
         fun stateAfter(error: Exception, offReason: String?): State? = when {
             error is HLError.Canceled -> null
-            error is HLError.ModuleDisabled || error is HLError.Server && error.status == 403 -> State.Disabled(offReason)
+            error is HLError.ModuleDisabled || error is HLError.Server && error.refuses(403) -> State.Disabled(offReason)
             else -> State.Failed
         }
 

@@ -95,8 +95,8 @@ class NextVisitModel(
         fun phase(after: Throwable, holding: Phase): Phase? = when {
             after is HLError.Canceled -> null
             after is HLError.ModuleDisabled -> Phase.Disabled(after.module)
-            after is HLError.Server && after.status == 403 -> Phase.Disabled(null)
-            after is HLError.Server && after.status == 404 -> Phase.Hidden
+            after is HLError.Server && after.refuses(403) -> Phase.Disabled(null)
+            after is HLError.Server && after.hasNoRoute -> Phase.Hidden
             holding is Phase.Loaded -> holding
             after == HLError.Offline || after == HLError.Unauthorized || after == HLError.ServerNotConfigured -> Phase.Hidden
             else -> Phase.Failed

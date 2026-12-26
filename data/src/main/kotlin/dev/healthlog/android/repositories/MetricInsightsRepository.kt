@@ -77,7 +77,7 @@ class MetricInsightsRepository(
             return api.send(req)
         } catch (error: HLError.Server) {
             // 404: an older server. 422: it does not know the metric. Both mean that there is none.
-            if (error.status == 404 || error.status == 422) return null
+            if (error.hasNoRoute || error.refuses(422)) return null
             throw error
         }
     }

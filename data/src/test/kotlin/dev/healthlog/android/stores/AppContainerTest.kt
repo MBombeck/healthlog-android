@@ -305,7 +305,7 @@ class AppContainerTest {
         survivors.copyRecursively(File(files, "uploads"), overwrite = true)
 
         val answers = server.answer
-        server.answer = { if (it.url.encodedPath.startsWith("/api/documents")) Answer(422) else answers(it) }
+        server.answer = { if (it.url.encodedPath.startsWith("/api/documents")) Answer.refusal(422, "documents.inbound.invalid") else answers(it) }
         // A process the system started for the job. No page is ever there.
         assertTrue(container(keychain, files = files).bodyData.documentUploads.resume())
         assertEquals(1, server.asked.count { it == "POST /api/documents/inbound" })
@@ -389,7 +389,7 @@ class AppContainerTest {
         val container = container(keychain)
         container.signIn("a")
         container.loadEverything()
-        server.answer = { Answer.refusal(401, "auth.token.expired") }
+        server.answer = { Answer.refusal(401, if (it.url.encodedPath == "/api/auth/refresh") "auth.refresh.revoked" else "auth.token.expired") }
         container.medicationsStore.load(force = true)
         waitUntil("the sign-in page") { container.authStore.phase is AuthStore.Phase.Unauthenticated }
         assertTrue(container.medicationsStore.medications.isEmpty())
@@ -400,9 +400,9 @@ class AppContainerTest {
 
     /**
      * The list of medications comes through the cache, and the sign-out stops
-     * what is fetched for it. Without a refresh token nothing is asked before
-     * the end, so the request for the list itself is the one that reports it:
-     * it must not be stopped half way through the sign-out it started.
+     * what is fetched for it. The request for the list itself is the one that
+     * reports the end: it must not be stopped half way through the sign-out it
+     * started.
      */
     @Test
     fun `a session that ends under a stored list is taken down as well`() = onMain {
@@ -413,8 +413,13 @@ class AppContainerTest {
             server.answer = answers
             container.signIn(who)
             container.loadEverything()
-            keychain.remove(KeychainKey.refreshToken)
-            server.answer = { if (it.url.encodedPath == "/api/medications") Answer.refusal(401, "auth.token.expired") else answers(it) }
+            server.answer = {
+                when (it.url.encodedPath) {
+                    "/api/medications" -> Answer.refusal(401, "auth.token.expired")
+                    "/api/auth/refresh" -> Answer.refusal(401, "auth.refresh.revoked")
+                    else -> answers(it)
+                }
+            }
             container.medicationsStore.load(force = true)
             waitUntil("the sign-in page after $who") { container.authStore.phase is AuthStore.Phase.Unauthenticated }
             assertNull(keychain.getString(KeychainKey.authToken))
@@ -614,6 +619,14 @@ class AppContainerTest {
         assertEquals(401, error.status)
         assertEquals("onboarding.auth.error.invalidCredentials", error.message)
         assertEquals(1, server.requests.size)
+    }
+
+    @Test
+    fun `a proxy's 401 is no wrong password`() = onMain {
+        server.answer = { Answer(401, "<html>sign in to the proxy</html>") }
+        val container = container(keychain(server, signedIn = false))
+        container.authStore.login("a@example.org", "correct horse")
+        assertEquals("Server error. We're looking into it.", container.authStore.lastError?.userFacingDescription)
     }
 
     @Test

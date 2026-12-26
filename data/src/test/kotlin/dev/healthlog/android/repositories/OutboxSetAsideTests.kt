@@ -217,10 +217,19 @@ class OutboxSetAsideTests {
                 idempotencyKey = "k-1", createdAt = start, lastError = marker,
             ),
         )
-        server.answer = { Answer.data("""{"entries":[{"index":0,"status":"inserted","id":"i-1"}]}""") }
+        server.answer = { request ->
+            when {
+                request.method == "GET" && request.url.encodedPath.endsWith("/dose-history") ->
+                    Answer.data("""{"from":"2026-12-22T00:00:00Z","to":"2026-12-23T00:00:00Z","rows":[]}""")
+                request.method == "GET" ->
+                    Answer.data("""{"events":[],"meta":{"total":0,"limit":50,"offset":0,"hasMore":false}}""")
+                else ->
+                    Answer.data("""{"entries":[{"index":0,"status":"inserted","id":"i-1"}]}""")
+            }
+        }
         clock = start.plusSeconds(72 * 3600)
         passes(1)
-        assertEquals(listOf("POST /api/medications/intake/bulk"), server.asked)
+        assertEquals(listOf("GET /api/medications/med-1/intake", "GET /api/medications/med-1/dose-history", "POST /api/medications/intake/bulk"), server.asked)
         assertEquals(0, world.outbox.pendingCount() + world.outbox.deadLetterCount())
         assertTrue(told.isEmpty())
     }

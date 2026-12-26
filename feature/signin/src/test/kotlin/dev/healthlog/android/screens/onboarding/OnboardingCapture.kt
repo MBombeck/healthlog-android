@@ -229,7 +229,7 @@ class OnboardingCapture(variant: CaptureVariant) : ScreenCapture(variant) {
     @Test
     fun serverLink() {
         val context = ApplicationProvider.getApplicationContext<Context>()
-        shadowOf(context.packageManager).setSystemFeature(PackageManager.FEATURE_CAMERA, true)
+        shadowOf(context.packageManager).setSystemFeature(PackageManager.FEATURE_CAMERA_ANY, true)
         val screen = capture("onboarding-server-link", before = {
             onNodeWithTag(ServerLinkIntake.toggleIdentifier).performScrollTo().performClick()
             waitForIdle()

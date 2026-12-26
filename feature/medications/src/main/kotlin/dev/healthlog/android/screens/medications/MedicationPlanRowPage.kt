@@ -44,7 +44,8 @@ private class PlanRowPageState(val target: MedicationPlanRowPage.Target, val mod
     var kind by mutableStateOf(start.kind)
         private set
     var sub by mutableStateOf(start.sub)
-    var times by mutableStateOf(ScheduleTimeRow.rows(start.times))
+    private val openedTimes = ScheduleTimeRow.rows(start.times)
+    var times by mutableStateOf(openedTimes)
     val opened: MedicationPlanRowEdit = start
     var errorText: String? by mutableStateOf(null)
     var isStored by mutableStateOf(false)
@@ -64,8 +65,19 @@ private class PlanRowPageState(val target: MedicationPlanRowPage.Target, val mod
     /** The rhythm in words where only the times can be changed here. */
     val fixedRhythm: String? = openedRow?.let { MedicationPlanRowEdit.fixedRhythm(it) }
 
+    private val moves: Map<TimeOfDay, TimeOfDay>
+        get() {
+            val byId = openedTimes.associate { it.id to it.time }
+            return buildMap {
+                for (row in times) {
+                    val stored = byId[row.id] ?: continue
+                    put(stored, row.time)
+                }
+            }
+        }
+
     val current: MedicationPlanRowEdit
-        get() = MedicationPlanRowEdit(kind = kind, sub = sub, times = ScheduleTimeRow.times(times))
+        get() = MedicationPlanRowEdit(kind = kind, sub = sub, times = ScheduleTimeRow.times(times), moves = moves)
 
     private val change: MedicationPlanChange
         get() = when (target) {
@@ -127,7 +139,7 @@ fun MedicationPlanRowPage(target: MedicationPlanRowPage.Target, model: Medicatio
     HlConfirmBar(
         HLSheetAction.save(isEnabled = state.canSave) { state.save(onChanged) },
         identifier = "med.plan.save",
-        isDirty = !state.isStored && state.current != state.opened,
+        isDirty = !state.isStored && state.current.changes(state.opened),
         isBusy = model.isWorking,
     )
     HlDeleteConfirmation {

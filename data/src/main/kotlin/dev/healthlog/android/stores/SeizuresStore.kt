@@ -322,7 +322,7 @@ class SeizuresStore internal constructor(
             repository.deleteRescueDose(dose.eventId, dose.id)
         } catch (failure: HLError.Server) {
             // Gone already: an earlier delete whose answer was lost.
-            if (failure.status != 404) throw failure
+            if (!failure.refuses(404)) throw failure
         }
     } != null
 

@@ -16,7 +16,12 @@ import java.time.Instant
  * leaves the rest of it alone: its name, its dose, its units, its grace, and the
  * rule itself while only a time moved.
  */
-data class MedicationPlanRowEdit(val kind: CadenceKind, val sub: CadenceSubControls, val times: List<TimeOfDay>) {
+data class MedicationPlanRowEdit(
+    val kind: CadenceKind,
+    val sub: CadenceSubControls,
+    val times: List<TimeOfDay>,
+    val moves: Map<TimeOfDay, TimeOfDay> = emptyMap(),
+) {
     private val rhythm: CadenceValue
         get() = MedicationCadenceLogic.encode(kind, sub)
 
@@ -38,16 +43,15 @@ data class MedicationPlanRowEdit(val kind: CadenceKind, val sub: CadenceSubContr
         // New counts of a cycle keep the rule inside it (a cycle of weekdays).
         val keepsRule = keepsRhythm || (kind == CadenceKind.cyclic && opened.kind == CadenceKind.cyclic)
         val value = rhythm
-        // The window stays: the server pulls it to the times once one lies outside.
-        return to.copy(
-            daysOfWeek = if (keepsRule) to.daysOfWeek else null,
-            timesOfDay = if (keepsTimes) to.timesOfDay else timeKeys,
-            rrule = if (keepsRule) to.rrule else value.rrule,
-            rollingIntervalDays = if (keepsRule) to.rollingIntervalDays else value.rollingIntervalDays,
-            cyclicOnWeeks = if (keepsRhythm) to.cyclicOnWeeks else value.cyclicOnWeeks,
-            cyclicOffWeeks = if (keepsRhythm) to.cyclicOffWeeks else value.cyclicOffWeeks,
-            scheduleType = if (keepsRhythm) to.scheduleType else scheduleType,
-            doseWindows = if (keepsTimes) to.doseWindows else MedicationCadenceLogic.echoDoseWindows(to.doseWindows, surviving = timeKeys),
+        // Move windows and span along when times changed; the server pulls multi-time windows to them.
+        val base = if (keepsTimes) to else MedicationScheduleRows.moved(to, moves, timeKeys)
+        return base.copy(
+            daysOfWeek = if (keepsRule) base.daysOfWeek else null,
+            rrule = if (keepsRule) base.rrule else value.rrule,
+            rollingIntervalDays = if (keepsRule) base.rollingIntervalDays else value.rollingIntervalDays,
+            cyclicOnWeeks = if (keepsRhythm) base.cyclicOnWeeks else value.cyclicOnWeeks,
+            cyclicOffWeeks = if (keepsRhythm) base.cyclicOffWeeks else value.cyclicOffWeeks,
+            scheduleType = if (keepsRhythm) base.scheduleType else scheduleType,
         )
     }
 

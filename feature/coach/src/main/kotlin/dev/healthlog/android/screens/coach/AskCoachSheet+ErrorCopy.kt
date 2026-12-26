@@ -36,7 +36,7 @@ private fun AskCoachSheet.hlErrorCopy(error: HLError, gate: AICapabilityGate): S
     error is HLError.ModuleDisabled -> coachRefusalCopy(AIRefusal.implied(by = gate.state(AICapabilityKey.coach), capability = AICapabilityKey.coach))
     error is HLError.RateLimited -> localized("The Coach is busy right now. Try again in a moment.")
     error == HLError.Offline || error is HLError.Network && error.underlying in unreachable -> localized("You're offline — the server Coach needs a connection.")
-    error is HLError.Server && error.status == 403 && (error.code == null || error.code == AIRefusal.consentRequiredCode) ->
+    error is HLError.Server && error.refuses(403) && (error.code == null || error.code == AIRefusal.consentRequiredCode) ->
         localized("The Coach needs your consent to use external AI. Grant it in Settings → Assistant.")
     else -> localized("Response failed. Please try again.")
 }

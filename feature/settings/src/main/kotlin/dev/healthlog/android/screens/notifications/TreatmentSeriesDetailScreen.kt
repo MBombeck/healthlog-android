@@ -14,6 +14,7 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalLocale
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.unit.dp
 import dev.healthlog.android.designsystem.Button
@@ -60,7 +61,6 @@ import dev.healthlog.android.util.LocaleFormats
 import dev.healthlog.android.util.Task
 import dev.healthlog.android.util.localized
 import dev.healthlog.android.util.trimmingWhitespacesAndNewlines
-import java.util.Locale
 import kotlinx.coroutines.CancellationException
 
 object TreatmentSeriesDetailScreen {
@@ -83,7 +83,7 @@ class TreatmentSeriesDetailState(private val id: String, private val repository:
         } catch (cancellation: CancellationException) {
             throw cancellation
         } catch (error: Exception) {
-            if (error is HLError.Server && error.status == 404) {
+            if (error is HLError.Server && error.refuses(404)) {
                 series = null
                 phase = HLLoadPhase.Empty
             } else if (series == null) {
@@ -188,7 +188,7 @@ private fun SummaryCard(series: TreatmentSeriesDTO) = HLCard(modifier = Modifier
             }
             series.prescriber?.displayName?.let { HLFactRow(localizedString("series.prescriber"), it) }
             val labels = series.conditions.mapNotNull { it.visibleLabel }
-            if (labels.isNotEmpty()) HLFactRow(localizedString(if (labels.size == 1) "series.condition" else "Conditions"), LocaleFormats.current.list(labels, Locale.getDefault()))
+            if (labels.isNotEmpty()) HLFactRow(localizedString(if (labels.size == 1) "series.condition" else "Conditions"), LocaleFormats.current.list(labels, LocalLocale.current.platformLocale))
         }
         series.note?.trimmingWhitespacesAndNewlines()?.ifEmpty { null }?.let { Text(it, HLTextRole.prose) }
     }

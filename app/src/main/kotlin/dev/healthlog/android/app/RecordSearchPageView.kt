@@ -20,13 +20,12 @@ import dev.healthlog.android.models.RelatedLink
 import dev.healthlog.android.screens.HealthRecordRoutes
 import dev.healthlog.android.screens.imaging.ImagingExamRoute
 import dev.healthlog.android.screens.labs.BiomarkerDetailScreen
-import dev.healthlog.android.screens.settings.WebArea
-import dev.healthlog.android.screens.settings.open
 import dev.healthlog.android.stores.AppContainer
 import dev.healthlog.android.stores.LabsStore
 import dev.healthlog.android.stores.MeasurementsRoute
 import dev.healthlog.android.stores.MoreRoute
 import dev.healthlog.android.stores.RecordSearchPage
+import dev.healthlog.android.stores.SettingsRoute
 import dev.healthlog.android.stores.WellbeingRoute
 import dev.healthlog.android.stores.labsStore
 import dev.healthlog.android.stores.markerIndex
@@ -40,10 +39,10 @@ internal class RecordSearchPageView(
 ) {
     fun open(page: RecordSearchPage) {
         when (page) {
-            is RecordSearchPage.Record -> related.openRelated(page.link, container, path)?.invoke() ?: open(fallback(page.link.kind))
+            is RecordSearchPage.Record -> related.openRelated(page.link, container, path).invoke()
             is RecordSearchPage.LabMarker -> path += PushedPage { RecordSearchMarkerPage(container.labsStore, page.id, page.name, onBack = { path.pop() }, open = { path += it }) }
             is RecordSearchPage.ImagingExam -> path += ImagingExamRoute(page.id)
-            is RecordSearchPage.Workout -> openURL.open(WebArea.workouts, container.configuredServer)
+            is RecordSearchPage.Workout -> path += MoreRoute.workouts
             RecordSearchPage.MoodHistory -> path += WellbeingRoute.moodHistory
             is RecordSearchPage.Area -> open(page.place)
         }
@@ -51,9 +50,9 @@ internal class RecordSearchPageView(
 
     private fun open(place: RecordSearchPage.Place) {
         path += when (place) {
-            RecordSearchPage.Place.checkups -> return openURL.open(WebArea.checkups, container.configuredServer)
-            RecordSearchPage.Place.visits -> return openURL.open(WebArea.visits, container.configuredServer)
-            RecordSearchPage.Place.documents -> return openURL.open(WebArea.documents, container.configuredServer)
+            RecordSearchPage.Place.checkups -> SettingsRoute.checkups
+            RecordSearchPage.Place.visits -> MoreRoute.visits
+            RecordSearchPage.Place.documents -> MoreRoute.documents
             RecordSearchPage.Place.illness -> MoreRoute.illness
             RecordSearchPage.Place.vaccinations -> MoreRoute.vaccinations
             RecordSearchPage.Place.labs -> MoreRoute.labs

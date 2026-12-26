@@ -148,8 +148,8 @@ class SameTimeBaselineTests {
 
     @Test
     fun `a server without the route shows nothing`() {
-        for (status in listOf(404, 422)) {
-            server.answer = { Answer(status) }
+        for (answer in listOf(Answer(404), Answer(422, """{"data":null,"error":"unsupported"}"""))) {
+            server.answer = { answer }
             assertNull(runBlocking { repo.fetchSameTimeBaseline() })
         }
     }
@@ -213,7 +213,7 @@ class SameTimeBaselineTests {
             server.answer = { Answer.data(ok(day = today)) }
             assertTrue(store.loadSameTimeBaseline())
             assertNotNull(store.sameTimeBaselines[SameTimeBaselineType.activitySteps]?.sameTimeBaseline)
-            server.answer = { Answer(status) }
+            server.answer = { if (status == 422) Answer(422, """{"data":null,"error":"refused"}""") else Answer(status) }
             store.loadSameTimeBaseline()
             assertEquals("$status", kept, SameTimeBaselineType.activitySteps in store.sameTimeBaselines)
         }

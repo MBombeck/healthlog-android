@@ -22,7 +22,7 @@ class CustomMetricsStoreTests : StoreTest() {
     private fun store(): CustomMetricsStore {
         server.answer = { request ->
             when {
-                request.method != "GET" -> if (writeStatus == 200) Answer.data("""{"id":"new","customMetricId":"m","value":3,"unit":"kg","measuredAt":"2026-11-22T08:00:00Z","deleted":true}""") else Answer(writeStatus)
+                request.method != "GET" -> if (writeStatus == 200) Answer.data("""{"id":"new","customMetricId":"m","value":3,"unit":"kg","measuredAt":"2026-11-22T08:00:00Z","deleted":true}""") else Answer(writeStatus, """{"data":null,"error":"refused"}""")
                 request.url.encodedPath.endsWith("/entries") -> Answer.data(
                     """{"entries":[{"id":"e3","customMetricId":"m","value":3,"unit":"kg","measuredAt":"2026-11-21T08:00:00Z"},{"id":"e2","customMetricId":"m","value":2,"unit":"kg","measuredAt":"2026-11-20T08:00:00Z"}],"meta":{"total":2,"limit":500,"offset":0}}""",
                 )

@@ -68,7 +68,7 @@ class EmailChannelStore(private val repo: EmailChannelRepository) : LogoutCleara
         } catch (failure: Exception) {
             error = failure.asHLError()
             // The operator may have taken the sending away since: the card goes with it.
-            if ((failure as? HLError.Server)?.status == 400) load()
+            if ((failure as? HLError.Server)?.refuses(400) == true) load()
         } finally {
             isWorking = false
         }

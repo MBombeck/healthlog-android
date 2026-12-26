@@ -31,20 +31,28 @@ import dev.healthlog.android.designsystem.font
 import dev.healthlog.android.designsystem.localizedString
 import dev.healthlog.android.models.InjectionSite
 import dev.healthlog.android.models.Medication
-import dev.healthlog.android.models.shownDose
+import dev.healthlog.android.models.MedicationSlotDose
+import dev.healthlog.android.models.plannedDose
 import dev.healthlog.android.screens.glp1.InjectionBodyMap
 import dev.healthlog.android.screens.glp1.InjectionSiteRotation
 import dev.healthlog.android.screens.settings.sub.SettingsInjectionSites
 import dev.healthlog.android.stores.InjectionSitePrefsStore
 import dev.healthlog.android.stores.MedicationsStore
 import dev.healthlog.android.stores.recentInjectionSites
+import java.time.Instant
 
 /**
  * Asks for the site before a dose of an injection is written. Without an answer
  * nothing is written; "Skip" writes it without a site.
  */
 @Composable
-fun IntakeSiteCaptureSheet(store: MedicationsStore, injectionPrefs: InjectionSitePrefsStore, medication: Medication, onConfirm: (InjectionSite?) -> Unit) {
+fun IntakeSiteCaptureSheet(
+    store: MedicationsStore,
+    injectionPrefs: InjectionSitePrefsStore,
+    medication: Medication,
+    slot: Instant? = null,
+    onConfirm: (InjectionSite?) -> Unit,
+) {
     var selectedSite: InjectionSite? by remember { mutableStateOf(null) }
     var recentSites by remember { mutableStateOf(emptyList<InjectionSite>()) }
     val allowed = injectionPrefs.offeredSites(medication)
@@ -67,7 +75,8 @@ fun IntakeSiteCaptureSheet(store: MedicationsStore, injectionPrefs: InjectionSit
         HLPage {
             Row(Modifier.fillMaxWidth(), Arrangement.spacedBy(HLSpace.xs), Alignment.CenterVertically) {
                 Image("pills.fill", font = HLTextRole.footnote.font, foregroundStyle = HLTextRole.footnote.color)
-                Text(if (medication.dose.isEmpty()) medication.name else "${medication.name}, ${medication.shownDose}", HLTextRole.factLabel)
+                val doseText = (slot?.let { medication.plannedDose(it, store.profileTimeZone) } ?: MedicationSlotDose.unplanned(medication)).text
+                Text(if (doseText.isEmpty()) medication.name else "${medication.name}, $doseText", HLTextRole.factLabel)
             }
             HLCard {
                 Column(Modifier.fillMaxWidth(), Arrangement.spacedBy(HLSpace.md)) {

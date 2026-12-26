@@ -53,6 +53,7 @@ import dev.healthlog.android.models.InjectionSite
 import dev.healthlog.android.models.IntakeStatus
 import dev.healthlog.android.models.Medication
 import dev.healthlog.android.models.countsAsActive
+import dev.healthlog.android.models.plannedDose
 import dev.healthlog.android.models.shownDose
 import dev.healthlog.android.stores.BatchIntakeOutcome
 import dev.healthlog.android.stores.InjectionSitePrefsStore
@@ -159,8 +160,9 @@ private fun Chooser(
                     for (option in due) key(option.id) {
                         Column(Modifier.fillMaxWidth(), Arrangement.spacedBy(HLSpace.xxs)) {
                             HLRowButton({ onOpen(option) }, Modifier.testTag("meds.quick.chooser.row.${option.medication.id}")) {
+                                val doseText = option.intake.slotDose.or { option.medication.plannedDose(option.intake.scheduledAt, store.profileTimeZone) }.text
                                 HLRowLayout(
-                                    option.medication.name, subtitle = HLRowDetail.text(option.medication.shownDose, option.scheduledTimeString),
+                                    option.medication.name, subtitle = HLRowDetail.text(doseText, option.scheduledTimeString),
                                     leading = { HLSettingsIconChip("pills.fill", HLText.secondary) },
                                 )
                             }
@@ -175,9 +177,10 @@ private fun Chooser(
             HLSectionHeader(localizedString("meds.quick.later.header"))
             HLCard(layout = HLCardLayout.rows) {
                 for (option in options.later) key(option.id) {
+                    val doseText = option.intake.slotDose.or { option.medication.plannedDose(option.intake.scheduledAt, store.profileTimeZone) }.text
                     HLRow(
                         option.medication.name, Modifier.testTag("meds.quick.later.row.${option.medication.id}"),
-                        detail = HLRowDetail.text(option.medication.shownDose), value = option.scheduledTimeString,
+                        detail = HLRowDetail.text(doseText), value = option.scheduledTimeString,
                     )
                 }
             }
@@ -276,7 +279,8 @@ fun MedicationQuickIntakeConfirm(
                         HLSettingsIconChip("pills.fill", HLText.secondary)
                         Column(Modifier.weight(1f), Arrangement.spacedBy(HLSpace.xxs)) {
                             Text(medication.name, HLTextRole.objectName)
-                            Text(medication.shownDose, HLTextRole.factLabel)
+                            val doseText = option.intake.slotDose.or { medication.plannedDose(option.intake.scheduledAt, store.profileTimeZone) }.text
+                            if (doseText.isNotEmpty()) Text(doseText, HLTextRole.factLabel)
                         }
                     }
                     medication.note?.let { MedicationNoteLine(it) }

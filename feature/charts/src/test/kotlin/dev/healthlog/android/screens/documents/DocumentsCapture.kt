@@ -171,7 +171,8 @@ class DocumentsCapture(variant: CaptureVariant) : FiledRecordsCapture(variant) {
     @Test fun episodeLink() {
         val world = vault()
         capture("documents-episode-link", before = {
-            tap("documents.episodeCard.link")
+            waitFor("documents.episodeCard.link")
+            onNodeWithTag("documents.episodeCard.link").performScrollTo().performClick()
             waitFor("documents.linkPicker.row")
         }) { HLPage { EpisodeDocumentsCard(world.container, "c1") {} } }
     }

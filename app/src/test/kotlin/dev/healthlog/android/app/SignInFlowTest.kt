@@ -13,6 +13,7 @@ import androidx.compose.ui.test.hasTestTag
 import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.junit4.v2.createAndroidComposeRule
 import androidx.compose.ui.test.onAllNodesWithTag
+import androidx.compose.ui.test.onAllNodesWithText
 import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performScrollTo
@@ -23,6 +24,7 @@ import androidx.lifecycle.Lifecycle
 import androidx.test.core.app.ApplicationProvider
 import dev.healthlog.android.cache.SWRCache
 import dev.healthlog.android.designsystem.HLEnvironment
+import dev.healthlog.android.designsystem.HLSheetBar
 import dev.healthlog.android.designsystem.IcuFormats
 import dev.healthlog.android.repositories.OutboxStore
 import dev.healthlog.android.repositories.PlainOutboxPayloads
@@ -38,6 +40,7 @@ import dev.healthlog.android.util.Bundle
 import dev.healthlog.android.util.HLClock
 import dev.healthlog.android.util.InMemoryUserDefaults
 import dev.healthlog.android.util.LocaleFormats
+import dev.healthlog.android.util.localized
 import java.util.concurrent.CopyOnWriteArrayList
 import java.util.concurrent.TimeUnit
 import mockwebserver3.Dispatcher
@@ -142,9 +145,6 @@ class SignInFlowTest {
         )
         "/api/user/profile" -> data("""{"username":"anna","displayName":"Anna"}""")
         "/api/medications", "/api/medications/intake" -> data("[]")
-        "/api/dashboard/summary" -> data(
-            """{"greeting":{"salutation":"Hello","date":"2026-11-30T09:41:00.000Z"},"compliance":{"scheduledToday":0,"takenToday":0},"metrics":[]}""",
-        )
         else -> MockResponse.Builder().code(404).build()
     }
 
@@ -324,21 +324,23 @@ class SignInFlowTest {
         storeSession()
         val container = open(lockByDefault = false)
         waitFor("house")
-        val application = shadowOf(ApplicationProvider.getApplicationContext<Application>())
-        assertNull(application.nextStartedActivity)
+        val coachTitle = localized("Ask the coach")
+        assertTrue(compose.onAllNodesWithText(coachTitle).fetchSemanticsNodes().isEmpty())
         compose.runOnUiThread { container.appRouter.requestCoach() }
-        var page: String? = null
         compose.waitUntil("the coach", 20_000) {
             compose.waitForIdle()
-            page = page ?: application.nextStartedActivity?.dataString
-            page != null
+            compose.onAllNodesWithText(coachTitle).fetchSemanticsNodes().isNotEmpty()
         }
-        assertEquals("http://${server.hostName}:${server.port}/coach", page)
         assertEquals(AppRouter.TabIdentifier.insights, container.appRouter.selectedTab)
+        tap(HLSheetBar.closeIdentifier)
+        compose.waitUntil("coach closed", 10_000) {
+            compose.waitForIdle()
+            compose.onAllNodesWithText(coachTitle).fetchSemanticsNodes().isEmpty()
+        }
         tap("house")
         tap("sparkles")
         compose.waitForIdle()
-        assertNull("once is enough", application.nextStartedActivity)
+        assertTrue("once is enough", compose.onAllNodesWithText(coachTitle).fetchSemanticsNodes().isEmpty())
     }
 
     /** Until somebody pulled a page down it stood there for good: nothing else ended the wait. */

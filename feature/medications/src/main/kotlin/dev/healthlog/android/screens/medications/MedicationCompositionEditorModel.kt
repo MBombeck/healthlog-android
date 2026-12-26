@@ -181,8 +181,8 @@ class MedicationCompositionEditorModel(
                     "unitMismatch"
                 }
                 afterSaveError.status == 422 && afterSaveError.code == "medications.ingredients.invalid" -> "invalid"
-                afterSaveError.status == 403 -> "notAllowed"
-                afterSaveError.status == 404 -> "gone"
+                afterSaveError.refuses(403) -> "notAllowed"
+                afterSaveError.refuses(404) -> "gone"
                 else -> "generic"
             }
             else -> "generic"
@@ -260,7 +260,7 @@ class MedicationCompositionEditorModel(
         /** Null keeps the state. A server without the route cannot edit: it reads as a failed catalogue. */
         fun catalogState(after: Exception, offReason: String?): CatalogState? = when {
             after is HLError.Canceled -> null
-            after is HLError.ModuleDisabled || (after is HLError.Server && after.status == 403) -> CatalogState.Disabled(offReason)
+            after is HLError.ModuleDisabled || (after is HLError.Server && after.refuses(403)) -> CatalogState.Disabled(offReason)
             else -> CatalogState.Failed
         }
 

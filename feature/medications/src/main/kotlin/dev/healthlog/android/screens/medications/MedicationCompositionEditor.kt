@@ -14,6 +14,7 @@ import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.key
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalLocale
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
@@ -51,7 +52,6 @@ import dev.healthlog.android.models.displayName
 import dev.healthlog.android.models.ingredientUnitGlyph
 import dev.healthlog.android.util.LocaleFormats
 import dev.healthlog.android.util.Task
-import java.util.Locale
 
 /**
  * What one tablet or capsule contains: one row per nutrient, saved as a whole.
@@ -162,7 +162,7 @@ fun MedicationCompositionRowEditor(
         if (isLarge) RemoveButton(model, row, name, HLDeleteButton.Form.row)
         if (row.needsCheck) Text(localizedString("medications.composition.label.lowConfidence"), HLTextRole.rowStatus, status = HLColor.statusWarn)
         row.allowedUnits?.let { allowed ->
-            val units = LocaleFormats.current.orList(allowed.map { NutrientDisplay.ingredientUnitGlyph(it) }, Locale.getDefault())
+            val units = LocaleFormats.current.orList(allowed.map { NutrientDisplay.ingredientUnitGlyph(it) }, LocalLocale.current.platformLocale)
             HLFormErrorText(localizedString("medications.composition.edit.allowedUnits %@", units), font = Font.hlCaption)
         }
     }

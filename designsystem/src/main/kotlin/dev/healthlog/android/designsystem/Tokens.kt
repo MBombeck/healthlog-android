@@ -45,6 +45,8 @@ object HLColor {
     val statusOK: Color get() = HLColorAssets.StatusOK.color
     val statusWarn: Color get() = HLColorAssets.StatusWarn.color
     val statusBad: Color get() = HLColorAssets.StatusBad.color
+    val statusBadFill: Color get() = HLColorAssets.StatusBadFill.color
+    val statusBadFillControl: Color get() = Color.Black.opacity(0.18)
     val skipBeam: Color get() = Color(red = 0.71f, green = 0.40f, blue = 0.11f)
     val sleepStageAwake: Color get() = HLColorAssets.SleepStageAwake.color
     val sleepStageREM: Color get() = HLColorAssets.SleepStageREM.color

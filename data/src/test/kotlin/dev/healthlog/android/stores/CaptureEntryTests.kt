@@ -14,7 +14,7 @@ import org.junit.Test
 /** What became of one captured reading, and that its row is the one the list shows. */
 class CaptureEntryTests : StoreTest() {
     private fun store(status: Int): MeasurementsStore {
-        server.answer = { if (status == 200) Answer.data("""{"id":"server-1","type":"WEIGHT","value":80,"unit":"kg","measuredAt":"2026-11-14T22:13:20Z","source":"MANUAL"}""") else Answer(status) }
+        server.answer = { if (status == 200) Answer.data("""{"id":"server-1","type":"WEIGHT","value":80,"unit":"kg","measuredAt":"2026-11-14T22:13:20Z","source":"MANUAL"}""") else Answer(status, """{"data":null,"error":"refused"}""") }
         return MeasurementsStore(MeasurementsRepository(world.api, outbox = world.outbox), undoCoordinator = UndoCoordinator())
     }
 

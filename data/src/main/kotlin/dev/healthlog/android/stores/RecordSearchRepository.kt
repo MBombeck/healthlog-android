@@ -56,7 +56,7 @@ object RecordSearchAvailability {
 
     /** A server without the route, or a share that does not reach the whole record. Neither is an error to show. */
     fun isRefusal(error: Throwable): Boolean = when (error) {
-        is HLError.Server -> error.status in setOf(403, 404, 405)
+        is HLError.Server -> error.refuses(403, 404, 405)
         is HLError.ModuleDisabled -> true
         else -> false
     }

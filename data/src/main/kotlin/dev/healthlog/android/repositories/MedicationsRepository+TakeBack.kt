@@ -272,7 +272,7 @@ internal suspend fun MedicationsRepository.replayTakeBack(mark: UnansweredIntake
     } catch (error: HLError) {
         when {
             // Gone meanwhile.
-            error is HLError.Server && error.status == 404 -> Unit
+            error is HLError.Server && error.refuses(404) -> Unit
             // Changed between the read and the write: the next pass looks again and leaves it alone if it is someone else's now.
             IntakeUndoPrecondition.isChangedSinceSeen(error) -> throw HLError.Network(HLError.Underlying.Timeout)
             else -> throw error
@@ -286,7 +286,7 @@ private suspend fun MedicationsRepository.recordedIntake(mark: UnansweredIntake)
     currentRow(mark.medicationId, around = mark.sent.scheduledFor, matches = mark::wrote)
 } catch (error: HLError.Server) {
     // The medication is gone, and its intakes with it.
-    if (error.status == 404) null else throw error
+    if (error.refuses(404)) null else throw error
 }
 
 /** The key of a queued take or skip of this dose, the newest one. */

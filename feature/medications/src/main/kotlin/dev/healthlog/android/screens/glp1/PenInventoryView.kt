@@ -12,6 +12,7 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalLocale
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.semantics.onClick
 import androidx.compose.ui.semantics.semantics
@@ -58,7 +59,6 @@ import dev.healthlog.android.util.Task
 import dev.healthlog.android.util.localized
 import dev.healthlog.android.util.trimmingWhitespacesAndNewlines
 import java.time.Instant
-import java.util.Locale
 import kotlinx.coroutines.isActive
 
 object PenInventoryView {
@@ -82,9 +82,10 @@ fun PenInventoryView(store: PenInventoryStore, onAdd: () -> Unit) = HlDeleteConf
         Column(Modifier.fillMaxWidth(), Arrangement.spacedBy(HLSpace.md)) {
             store.activePen?.let { ActivePenCard(it) { Task { store.markFinished(it.id) } } }
             HLCard {
+                val locale = LocalLocale.current.platformLocale
                 HLFactGroup {
-                    HLFactRow(localizedString("In stock"), LocaleFormats.current.number(store.unopenedCount.toDouble(), 0, 0, Locale.getDefault()))
-                    HLFactRow(localizedString("Used up"), LocaleFormats.current.number(store.finishedPens.size.toDouble(), 0, 0, Locale.getDefault()))
+                    HLFactRow(localizedString("In stock"), LocaleFormats.current.number(store.unopenedCount.toDouble(), 0, 0, locale))
+                    HLFactRow(localizedString("Used up"), LocaleFormats.current.number(store.finishedPens.size.toDouble(), 0, 0, locale))
                 }
             }
             val title = localizedString("glp1.pen.delete.confirm.title")

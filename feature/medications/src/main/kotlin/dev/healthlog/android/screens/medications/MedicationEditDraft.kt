@@ -56,6 +56,8 @@ data class MedicationEditDraft(
     /** Null leaves the server's value. */
     val liveActivityEnabled: Boolean? = null,
     val criticalAlarmEnabled: Boolean? = null,
+    /** Stored time to current time, for times moved by the editor so label, dose, units and windows follow along. */
+    val moves: Map<TimeOfDay, TimeOfDay> = emptyMap(),
 ) {
     /** `init(prefill:)`: a draft exactly as the editor opens, every baseline equal to its value. */
     constructor(prefill: EditMedicationFormState) : this(
@@ -63,7 +65,7 @@ data class MedicationEditDraft(
         dose = prefill.dose,
         note = prefill.note,
         noteBaseline = prefill.note,
-        times = prefill.times,
+        times = prefill.editorTimes,
         category = prefill.category,
         categoryBaseline = prefill.category,
         treatmentClass = prefill.treatmentClass,
@@ -80,7 +82,7 @@ data class MedicationEditDraft(
         cadenceSub = prefill.cadenceSub,
         startsOn = prefill.startsOn,
         endsOn = prefill.endsOn,
-        graceMinutes = prefill.graceMinutes,
+        graceMinutes = prefill.graceMinutes.takeIf { prefill.editorGraceEnabled },
         slotUnitsPerDose = prefill.slotUnitsPerDose,
         intake = MedicationTrackIntakeFormValue(tracked = prefill.trackIntake, server = prefill.serverTrackIntake),
         autoMarkTaken = prefill.autoMarkTaken,
@@ -118,20 +120,23 @@ data class MedicationEditDraft(
     fun patch(`for`: Medication): MedicationsRepository.MedicationPatch {
         val value = MedicationCadenceLogic.encode(cadenceKind, cadenceSub)
         // Rows the editor cannot hold as one rhythm are never rebuilt; a change
-        // of the course still travels.
+        // of the course still travels. A PRN medication that stays PRN never
+        // rebuilds its rows either (a stored PRN row with its own dose survives).
         val entries = `for`.displaySchedule.entries
         val courseChanged = scheduleDidChange
-        val scheduleChanged = courseChanged && MedicationScheduleRows.isEditableAsOne(entries)
+        val keepsAsNeeded = cadenceKind == CadenceKind.asNeeded && scheduleBaseline?.cadenceKind == CadenceKind.asNeeded
+        val scheduleChanged = courseChanged && !keepsAsNeeded && MedicationScheduleRows.isEditableAsOne(entries)
         // A rebuild carries the windows, the raw doses and the words of every
         // time that is still there: a replace resets what it does not name.
+        val movedEntries = if (moves.isEmpty()) entries else MedicationScheduleRows.moved(entries, moves)
         val write = if (scheduleChanged) {
             MedicationCadenceLogic.scheduleWrite(
                 value = value,
                 times = scheduleTimes,
                 graceMinutes = graceMinutes,
-                existingDoseWindows = entries.flatMap { it.doseWindows.orEmpty() },
+                existingDoseWindows = movedEntries.flatMap { it.doseWindows.orEmpty() },
                 slotUnitsPerDose = slotUnitsPerDose,
-                slotEchoes = MedicationScheduleRows.slotEchoes(entries),
+                slotEchoes = MedicationScheduleRows.slotEchoes(movedEntries),
             )
         } else {
             null
@@ -171,11 +176,11 @@ data class MedicationEditDraft(
         fun snapshot(of: EditMedicationFormState) = MedicationCadenceLogic.ScheduleSnapshot(
             cadenceKind = of.cadenceKind,
             cadenceSub = of.cadenceSub,
-            times = of.times,
+            times = of.editorTimes,
             startsOn = of.startsOn,
             endsOn = of.endsOn,
             isOneShot = of.cadenceKind == CadenceKind.oneShot,
-            graceMinutes = of.graceMinutes,
+            graceMinutes = of.graceMinutes.takeIf { of.editorGraceEnabled },
             slotUnitsPerDose = of.slotUnitsPerDose,
         )
     }

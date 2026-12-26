@@ -54,6 +54,8 @@ import dev.healthlog.android.designsystem.scrollAnchor
 import dev.healthlog.android.designsystem.scrollDismissesKeyboard
 import dev.healthlog.android.designsystem.simultaneousTap
 import dev.healthlog.android.models.Medication
+import dev.healthlog.android.models.MedicationNextDose
+import dev.healthlog.android.models.TimeOfDay
 import dev.healthlog.android.models.canManageMedications
 import dev.healthlog.android.models.displayName
 import dev.healthlog.android.models.displaySchedule
@@ -63,7 +65,9 @@ import dev.healthlog.android.stores.AppContainer
 import dev.healthlog.android.stores.AuthStore
 import dev.healthlog.android.stores.MedicationsStore
 import dev.healthlog.android.stores.readTodayAfterDelete
+import dev.healthlog.android.stores.settledDoses
 import dev.healthlog.android.stores.update
+import dev.healthlog.android.util.HLClock
 import dev.healthlog.android.util.HLError
 import java.time.Instant
 import kotlinx.coroutines.CancellationException
@@ -107,7 +111,8 @@ class EditMedicationSheetState(
     var name by mutableStateOf(prefill.name)
     var dose by mutableStateOf(prefill.dose)
     var note by mutableStateOf(prefill.note)
-    var times by mutableStateOf(ScheduleTimeRow.rows(prefill.editorTimes))
+    private val openedTimes = ScheduleTimeRow.rows(prefill.editorTimes)
+    var times by mutableStateOf(openedTimes)
     var category by mutableStateOf(MedicationCategoryPick.of(prefill, stored = medication.category))
     val categories = MedicationCategoriesModel()
     var treatmentClass by mutableStateOf(prefill.treatmentClass)
@@ -170,12 +175,36 @@ class EditMedicationSheetState(
     val isDirty: Boolean
         get() = formFingerprint != baseline
 
+    /** Stored time to current time, matched by row identity so label, dose, units and windows move with a changed time. */
+    internal val moves: Map<TimeOfDay, TimeOfDay>
+        get() {
+            val byId = openedTimes.associate { it.id to it.time }
+            return buildMap {
+                for (row in times) {
+                    val stored = byId[row.id] ?: continue
+                    put(stored, row.time)
+                }
+            }
+        }
+
+    internal fun onTimesChanged(updated: List<ScheduleTimeRow>) {
+        val before = times.associate { it.id to it.time }
+        val stepMoves = buildMap {
+            for (row in updated) {
+                val prev = before[row.id] ?: continue
+                if (prev != row.time) put(prev, row.time)
+            }
+        }
+        if (stepMoves.isNotEmpty()) slotDoseIntents = MedicationScheduleRows.movedSlots(slotDoseIntents, stepMoves)
+        times = updated
+    }
+
     internal val medicationDoseChanged: Boolean
         get() = unitsPerDose != prefill.unitsPerDose
     internal val slotDoseBaseline: Map<String, Double>
-        get() = prefill.slotUnitsPerDose
+        get() = MedicationScheduleRows.movedSlots(prefill.slotUnitsPerDose, moves)
     internal val serverEffectiveDose: Map<String, Double>
-        get() = prefill.serverEffectiveUnitsPerDose
+        get() = MedicationScheduleRows.movedSlots(prefill.serverEffectiveUnitsPerDose, moves)
 
     /** The record in use lets the caller change medications. Signed out or unknown reads as the own one; the server refuses otherwise. */
     internal val canManageMedications: Boolean
@@ -251,6 +280,7 @@ class EditMedicationSheetState(
             autoMarkTaken = autoMarkTaken,
             // Only a change is named: a server that does not know the field is never sent one.
             criticalAlarmEnabled = criticalAlarmEnabled.takeIf { it != (medication.criticalAlarmEnabled == true) },
+            moves = moves,
         )
 
     // MARK: Save
@@ -378,7 +408,13 @@ private fun EditMedicationSheetState.cadenceSection(modifier: Modifier) =
     Section(modifier, header = { HLSectionHeader(localizedString("med.schedule.cadence.section")) }) {
         CadencePicker(cadenceKind, { onCadenceKind(it) }, cadenceSub, { cadenceSub = it })
         // What the server counted. It is shown and never sent.
-        medication.nextDueAt?.let { nextDue ->
+        MedicationNextDose.next(
+            medication,
+            currentDose = store.complianceCardSnapshots[medication.id]?.currentDose,
+            settled = store.settledDoses(),
+            timeZone = store.profileTimeZone,
+            now = HLClock.now(),
+        )?.let { nextDue ->
             LabeledContent({ HLRowTitle(localizedString("med.schedule.nextDose.label")) }) {
                 RelativeDate(nextDue)
             }
@@ -394,7 +430,7 @@ internal fun RelativeDate(date: Instant) = Text(
 
 @Composable
 private fun EditMedicationSheetState.timesSection(modifier: Modifier) =
-    MedicationTimesSection(times, { times = it }, MedicationCadenceLogic.maxTimes(cadenceKind), modifier) { time, index ->
+    MedicationTimesSection(times, ::onTimesChanged, MedicationCadenceLogic.maxTimes(cadenceKind), modifier) { time, index ->
         SlotDosePicker(
             timeKey = MedicationFormLogic.formatTime(time),
             index = index,

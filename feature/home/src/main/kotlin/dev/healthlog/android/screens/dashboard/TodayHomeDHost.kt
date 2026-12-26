@@ -24,6 +24,7 @@ import dev.healthlog.android.screens.medications.MedicationDetailDoseActions
 import dev.healthlog.android.stores.AppContainer
 import dev.healthlog.android.stores.MedicationsStore
 import dev.healthlog.android.stores.markIntakeQuick
+import dev.healthlog.android.stores.tapDose
 import dev.healthlog.android.stores.openAboutMe
 import dev.healthlog.android.util.HLClock
 import dev.healthlog.android.util.Task
@@ -98,7 +99,8 @@ fun TodayAsksHost(container: AppContainer, doors: DashboardDoors, onShowIntakes:
 
 /** The open dose of the medication waits. False when there is none any more. */
 private suspend fun snooze(medicationId: String, store: MedicationsStore): Boolean {
-    val dose = MedicationDetailDoseActions.openDose(medicationId = medicationId, todayIntakes = store.todayIntakes, now = HLClock.now()) ?: return false
+    val medication = store.medications.firstOrNull { it.id == medicationId } ?: return false
+    val dose = store.tapDose(medication, now = HLClock.now()).recorded?.takeIf { it.id.isNotEmpty() } ?: return false
     return store.markIntakeQuick(intakeId = dose.id, status = IntakeStatus.snoozed).didLand
 }
 

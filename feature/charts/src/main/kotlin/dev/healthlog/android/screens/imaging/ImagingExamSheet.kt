@@ -49,6 +49,7 @@ import dev.healthlog.android.models.documents.DocumentImportOutcome
 import dev.healthlog.android.models.documents.DocumentKind
 import dev.healthlog.android.models.documents.DocumentOperationError
 import dev.healthlog.android.models.documents.DocumentUploadDraft
+import dev.healthlog.android.models.documents.DocumentUploadError
 import dev.healthlog.android.models.documents.DocumentUploadPreset
 import dev.healthlog.android.models.imaging.ImagingExam
 import dev.healthlog.android.models.imaging.ImagingExamCreate

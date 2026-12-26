@@ -8,7 +8,7 @@ import dev.healthlog.android.designsystem.HLPage
 import dev.healthlog.android.repositories.ReportSelectionRepository
 import dev.healthlog.android.repositories.ServerCapabilitiesRepository
 import dev.healthlog.android.screens.doctorreport.HealthExportDisclaimerCard
-import dev.healthlog.android.screens.settings.SettingsWorld
+import dev.healthlog.android.screens.CoachWorld
 import dev.healthlog.android.stores.AppContainer
 import dev.healthlog.android.stores.ReportSelectionStore
 import dev.healthlog.android.stores.UnifiedSharingStore
@@ -28,8 +28,8 @@ class SharingSelectionCapture(variant: CaptureVariant) : ScreenCapture(variant) 
     private val saved = """{"profile":{"v":2,"leaves":["WEIGHT","LAB_RESULTS","OLD_PART"],"format":"pdf","rangeDays":90,"includeCharts":true}}"""
 
     private fun store(capabilities: String?, profile: String = """{"profile":null}""", load: Boolean = true): UnifiedSharingStore {
-        val answers = SettingsWorld.account + listOfNotNull(capabilities?.let { "GET /api/meta/capabilities" to it }, "GET /api/auth/me/report-selection" to profile)
-        return UnifiedSharingStore(SharingSelection.profile(SettingsWorld(answers).container), UnifiedSharingStore.OutputForm.pdf).also { if (load) runBlocking { it.load() } }
+        val answers = CoachWorld.account + listOfNotNull(capabilities?.let { "GET /api/meta/capabilities" to it }, "GET /api/auth/me/report-selection" to profile)
+        return UnifiedSharingStore(SharingSelection.profile(CoachWorld(answers).container), UnifiedSharingStore.OutputForm.pdf).also { if (load) runBlocking { it.load() } }
     }
 
     private fun section(name: String, store: UnifiedSharingStore, before: ComposeContentTestRule.() -> Unit = {}) = capture(name, before = before) {

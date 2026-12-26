@@ -8,6 +8,7 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.runtime.snapshots.SnapshotStateList
 import androidx.compose.runtime.staticCompositionLocalOf
+import androidx.compose.ui.platform.LocalUriHandler
 import dev.healthlog.android.designsystem.HLNavigationPage
 import dev.healthlog.android.designsystem.HLPage
 import dev.healthlog.android.designsystem.HLSkeleton
@@ -21,6 +22,7 @@ import dev.healthlog.android.models.MetricKind
 import dev.healthlog.android.models.ModuleKey
 import dev.healthlog.android.models.RelatedLink
 import dev.healthlog.android.screens.HealthRecordRoutes
+import dev.healthlog.android.screens.WellbeingDestinations
 import dev.healthlog.android.screens.coach.CoachLaunch
 import dev.healthlog.android.screens.insights.CorrelationPair
 import dev.healthlog.android.screens.insights.CorrelationsPanel
@@ -43,6 +45,7 @@ import dev.healthlog.android.screens.insights.sub.InsightsWorkoutsPage
 import dev.healthlog.android.screens.insights.sub.SleepHypnogramScreen
 import dev.healthlog.android.screens.insights.sub.SleepHypnogramServices
 import dev.healthlog.android.screens.insights.sub.SleepNightSource
+import dev.healthlog.android.screens.settings.WebArea
 import dev.healthlog.android.screens.settings.open
 import dev.healthlog.android.screens.settings.sub.SettingsHealthScoreScreen
 import dev.healthlog.android.screens.workouts.WorkoutRoute

@@ -64,7 +64,7 @@ class HLContrastClampTests {
             HLAppearance.colorScheme = scheme
             val fill = HLColor.statusBadFill
             assertTrue("$scheme", HLContrastClamp.contrastRatio(Color.White, fill) >= HLContrastClamp.wcagAATextRatio)
-            val button = BannerRetryFill.compositeOver(fill)
+            val button = HLColor.statusBadFillControl.compositeOver(fill)
             assertTrue("button on $scheme", HLContrastClamp.contrastRatio(Color.White, button) >= HLContrastClamp.wcagAATextRatio)
         }
     }

@@ -111,7 +111,7 @@ fun ErrorBanner(error: HLError?, modifier: Modifier = Modifier, failureLog: Rece
                 Button(retry) {
                     // As wide as the banner and rounded, so it grows with its words.
                     Box(
-                        Modifier.fillMaxWidth().background(BannerRetryFill, RoundedRectangle(HLRadius.sm)).heightIn(min = HLHitTarget.minimum)
+                        Modifier.fillMaxWidth().background(HLColor.statusBadFillControl, RoundedRectangle(HLRadius.sm)).heightIn(min = HLHitTarget.minimum)
                             .padding(horizontal = HLSpace.sm, vertical = HLSpace.xs),
                         contentAlignment = Alignment.Center,
                     ) { Text(tryAgain, font = Font.hlCaption.weight(Font.Weight.semibold), foregroundStyle = Color.White, multilineTextAlignment = TextAlign.Center) }

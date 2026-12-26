@@ -260,7 +260,7 @@ fun VaccinationSheet(
             offer?.let { VaccinationBoosterSection(it, boosterMonths) { months -> boosterMonths = months } }
             if (showsDocuments) {
                 VaccinationDocumentsSection(
-                    linkedFiles, selected = { draft.documentIds.toSet() }, permissions, container.bodyData.documentsRepo, unlink = { draft = draft.unlink(it) }, toggle = ::toggle,
+                    linkedFiles, selected = { draft.documentIds.toSet() }, permissions, container.bodyData.documentsRepo, container.documentsStore, unlink = { draft = draft.unlink(it) }, toggle = ::toggle,
                     upload = { showUpload = true },
                 )
             }

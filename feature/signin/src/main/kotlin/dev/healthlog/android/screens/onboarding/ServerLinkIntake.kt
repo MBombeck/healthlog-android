@@ -104,7 +104,7 @@ fun ServerLinkIntake(onText: (String) -> Unit) = Column(Modifier.fillMaxWidth(),
             HLButton(stringResource(android.R.string.paste), Modifier.testTag(ServerLinkIntake.pasteIdentifier), systemImage = "doc.on.clipboard", variant = HLButton.Variant.secondary) {
                 ServerLinkIntake.clipboardText(context)?.let(onText)
             }
-            if (remember { context.packageManager.hasSystemFeature(PackageManager.FEATURE_CAMERA) }) {
+            if (remember { context.packageManager.hasSystemFeature(PackageManager.FEATURE_CAMERA_ANY) }) {
                 HLButton(
                     localizedString("onboarding.serverurl.link.scan"), Modifier.testTag(ServerLinkIntake.scanIdentifier), systemImage = "qrcode.viewfinder",
                     variant = HLButton.Variant.secondary,

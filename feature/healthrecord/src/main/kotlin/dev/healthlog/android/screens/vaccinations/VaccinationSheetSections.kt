@@ -24,6 +24,7 @@ import dev.healthlog.android.models.VaccinationBoosterOffer
 import dev.healthlog.android.models.VaccinationPermissions
 import dev.healthlog.android.models.documents.DocumentKind
 import dev.healthlog.android.repositories.DocumentsRepository
+import dev.healthlog.android.stores.DocumentsStore
 import dev.healthlog.android.screens.imaging.ImagingDocumentPickerScreen
 import dev.healthlog.android.screens.imaging.ImagingFileRow
 import dev.healthlog.android.screens.imaging.ImagingLinkedFile
@@ -52,6 +53,7 @@ fun VaccinationDocumentsSection(
     selected: () -> Set<String>,
     permissions: VaccinationPermissions,
     documents: DocumentsRepository,
+    vault: DocumentsStore,
     unlink: (String) -> Unit,
     toggle: (ImagingLinkedFile, Boolean) -> Unit,
     upload: () -> Unit,
@@ -71,7 +73,7 @@ fun VaccinationDocumentsSection(
     if (permissions.canPickDocuments) {
         val title = localizedString("imaging.form.pick")
         HLSettingsActionRow(title, HLSettingsActionRow.Presents.push, Modifier.testTag("vaccinations.documents.pick")) {
-            stack?.push(title) { ImagingDocumentPickerScreen(documents, selected(), preferred = DocumentKind.vaccination, onToggle = toggle) }
+            stack?.push(title) { ImagingDocumentPickerScreen(documents, vault, selected(), preferred = DocumentKind.vaccination, onToggle = toggle) }
         }
     }
     if (permissions.canUploadDocuments) {

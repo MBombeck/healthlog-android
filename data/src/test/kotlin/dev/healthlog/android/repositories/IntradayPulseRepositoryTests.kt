@@ -90,7 +90,7 @@ class IntradayPulseRepositoryTests {
     @Test
     fun `a closed module, a missing route and a refused day are no card and no error`() {
         val closed = Answer.refusal(403, "MODULE_DISABLED")
-        for (refused in listOf(closed, Answer(404), Answer(422))) {
+        for (refused in listOf(closed, Answer(404), Answer(422, """{"data":null,"error":"invalid day"}"""))) {
             server.answer = { refused }
             repo.invalidateCache()
             assertNull("${refused.status}", fetch("nonsense"))

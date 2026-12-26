@@ -4,7 +4,7 @@ import dev.healthlog.android.models.MetricKind
 import dev.healthlog.android.models.ReportLeafDisplay
 import dev.healthlog.android.models.ServerCapabilities
 import dev.healthlog.android.models.displayName
-import dev.healthlog.android.screens.settings.SettingsWorld
+import dev.healthlog.android.screens.CoachWorld
 import dev.healthlog.android.stores.ReportSelectionStore
 import dev.healthlog.android.util.decodeJSON
 import kotlinx.coroutines.runBlocking
@@ -62,8 +62,8 @@ class ReportPartNamesTests {
     }
 
     private fun store(profile: String): ReportSelectionStore = runBlocking {
-        val container = SettingsWorld(
-            SettingsWorld.account + mapOf(
+        val container = CoachWorld(
+            CoachWorld.account + mapOf(
                 "GET /api/meta/capabilities" to """{"share":{"selectionVersion":2,"groups":[],"leaves":["WEIGHT","NEW_PART"],"labels":{"NEW_PART":"Neuer Teil"}}}""",
                 "GET /api/auth/me/report-selection" to """{"profile":$profile}""",
             ),

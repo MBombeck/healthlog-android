@@ -150,7 +150,7 @@ class MedicationsScreenCapture(variant: CaptureVariant) : ScreenCapture(variant)
     @Test
     fun intakeFormUnresolved() = list("med-intake-form-unresolved") { world ->
         world.historyIsDown = true
-        onNode(hasContentDescription(localized("med.dose.action.take"), substring = true).and(hasClickAction()).and(hasAnyAncestor(hasTestTag("medications.card.nap"))))
+        onNode(hasContentDescription("${localized("med.dose.action.take")},", substring = true).and(hasClickAction()).and(hasAnyAncestor(hasTestTag("medications.card.nap"))))
             .performScrollTo().performTouchInput { longClick() }
         onNode(hasText(localized("med.card.action.deviating_dose"))).performClick()
         waitFor { onAllNodes(hasText(localized("med.intake_form.unresolved"))).fetchSemanticsNodes().isNotEmpty() }

@@ -17,6 +17,7 @@ internal object HLColorAssets {
     val SleepStageInBed = HLColorAsset(light = Color(hex = 0xCFCFDA), dark = Color(hex = 0x525562))
     val SleepStageREM = HLColorAsset(light = Color(hex = 0xB09ADC), dark = Color(hex = 0xBEACE6))
     val StatusBad = HLColorAsset(light = Color(hex = 0xB23E3B), dark = Color(hex = 0xFF5555), lightContrast = Color(hex = 0x7D2B29), darkContrast = Color(hex = 0xFF9999))
+    val StatusBadFill = HLColorAsset(light = Color(hex = 0xB23E3B), dark = Color(hex = 0xB23E3B), lightContrast = Color(hex = 0x7D2B29), darkContrast = Color(hex = 0x7D2B29))
     val StatusOK = HLColorAsset(light = Color(hex = 0x14720A), dark = Color(hex = 0x50FA7B), lightContrast = Color(hex = 0x0E5207), darkContrast = Color(hex = 0x50FA7B))
     val StatusWarn = HLColorAsset(light = Color(hex = 0x96460F), dark = Color(hex = 0xFFB86C), lightContrast = Color(hex = 0x72350B), darkContrast = Color(hex = 0xFFB86C))
     val Surface = HLColorAsset(light = Color(hex = 0xFAF8F5), dark = Color(hex = 0x2E3140))

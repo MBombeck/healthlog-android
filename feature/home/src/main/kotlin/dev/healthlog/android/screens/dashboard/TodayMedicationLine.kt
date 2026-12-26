@@ -3,10 +3,13 @@ package dev.healthlog.android.screens.dashboard
 import dev.healthlog.android.designsystem.HLTimeFormat
 import dev.healthlog.android.models.ComplianceCurrentDose
 import dev.healthlog.android.models.MedicationIntake
+import dev.healthlog.android.models.MedicationNextDose
 import dev.healthlog.android.screens.medications.MedicationDetailDoseActions
 import dev.healthlog.android.screens.medications.MedicationHeroSection
 import dev.healthlog.android.stores.MedicationTodayState
 import dev.healthlog.android.stores.MedicationsStore
+import dev.healthlog.android.stores.settledDoses
+import dev.healthlog.android.stores.tapDose
 import dev.healthlog.android.stores.todayState
 import dev.healthlog.android.util.HLClock
 import dev.healthlog.android.util.UserDefaults
@@ -92,11 +95,14 @@ sealed interface TodayMedicationLine {
 val MedicationsStore.todayMedicationCandidates: List<TodayMedicationLine.Candidate>
     get() {
         val count = (todayState as? MedicationTodayState.Confirmed)?.count ?: return emptyList()
+        val settled = settledDoses()
+        val now = HLClock.now()
         return medications.filter { it.id in count.openMedicationIds }.map { medication ->
+            val currentDose = complianceCardSnapshots[medication.id]?.currentDose
             TodayMedicationLine.Candidate(
                 name = medication.name,
-                currentDose = complianceCardSnapshots[medication.id]?.currentDose,
-                nextDueAt = medication.nextDueAt,
+                currentDose = currentDose,
+                nextDueAt = MedicationNextDose.next(medication, currentDose = currentDose, settled = settled, timeZone = profileTimeZone, now = now),
                 nextDueOverdue = medication.hasOpenOverdueDose,
                 medicationId = medication.id,
             )
@@ -111,5 +117,5 @@ fun MedicationsStore.nextTakeableDose(now: Instant = HLClock.now()): MedicationI
     val id = TodayMedicationLine.medicationId(todayMedicationCandidates, todayState, now) ?: return null
     val medication = medications.firstOrNull { it.id == id } ?: return null
     if (!MedicationDetailDoseActions.offersActions(medication) || medication.injectionSiteCaptureEnabled) return null
-    return MedicationDetailDoseActions.openDose(medicationId = id, todayIntakes = todayIntakes, now = now)
+    return tapDose(medication, now = now).recorded?.takeIf { it.id.isNotEmpty() }
 }

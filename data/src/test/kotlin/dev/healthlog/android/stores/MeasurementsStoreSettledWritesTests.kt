@@ -53,7 +53,7 @@ class MeasurementsStoreSettledWritesTests : StoreTest() {
     @Test
     fun `a deletion that waits stays, a refused one comes back, and neither settles`() = onMain {
         for ((status, left) in listOf(503 to 0, 404 to 1)) {
-            val store = store(Answer(status))
+            val store = store(if (status == 404) Answer(404, """{"data":null,"error":"not found"}""") else Answer(status))
             val before = store.settledWrites
             assertFalse(store.delete(row))
             assertEquals("status $status", left, store.recent.size)

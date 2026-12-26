@@ -10,6 +10,7 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.runtime.snapshots.SnapshotStateList
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalLocale
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.contentDescription
@@ -47,7 +48,6 @@ import dev.healthlog.android.stores.ImagingStore
 import dev.healthlog.android.stores.MoreRoute
 import dev.healthlog.android.stores.imagingStore
 import dev.healthlog.android.util.LocaleFormats
-import java.util.Locale
 
 /** What the signed-in person may do in the record that is open. */
 internal val AppContainer.imagingPermissions: ImagingPermissions
@@ -122,7 +122,7 @@ fun ImagingExamRow(exam: ImagingExam) {
     val spoken = listOfNotNull(exam.title, detail, ImagingPresentation.fileCount(exam)).joinToString(", ")
     HLRow(
         exam.title, Modifier.clearAndSetSemantics { contentDescription = spoken }, detail = detail,
-        value = if (count > 0) LocaleFormats.current.number(count.toDouble(), 0, 0, Locale.getDefault()) else null,
+        value = if (count > 0) LocaleFormats.current.number(count.toDouble(), 0, 0, LocalLocale.current.platformLocale) else null,
         leading = { HLRowGlyph(ImagingSymbols.module) },
     )
 }

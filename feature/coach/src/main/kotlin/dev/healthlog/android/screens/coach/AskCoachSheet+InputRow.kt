@@ -118,17 +118,17 @@ private fun MicButton(dictation: CoachDictationModel, enabled: Boolean, draft: (
         }
         Unit
     }
-    Button(tap, Modifier.testTag("coach.composer.mic").semantics { contentDescription = spoken }.then(coachMicPulse(dictation.isActive)), enabled) {
+    Button(tap, Modifier.testTag("coach.composer.mic").semantics { contentDescription = spoken }.coachMicPulse(dictation.isActive), enabled) {
         HLComposerDisc(CoachDictationModel.glyph(dictation), if (dictation.isActive) HLComposerDisc.Style.accent else HLComposerDisc.Style.quiet)
     }
 }
 
 /** An open microphone breathes. Only its strength changes, the circle keeps its size next to send. */
 @Composable
-private fun coachMicPulse(isOn: Boolean): Modifier {
-    if (!isOn || LocalAccessibilityReduceMotion.current) return Modifier
+private fun Modifier.coachMicPulse(isOn: Boolean): Modifier {
+    if (!isOn || LocalAccessibilityReduceMotion.current) return this
     val alpha by rememberInfiniteTransition(label = "mic").animateFloat(1f, 0.8f, infiniteRepeatable(tween(900), RepeatMode.Reverse), label = "mic")
-    return Modifier.graphicsLayer { this.alpha = alpha }
+    return graphicsLayer { this.alpha = alpha }
 }
 
 /** The conversation fades out above the field instead of ending on a hard edge. */

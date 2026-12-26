@@ -217,11 +217,11 @@ class ShellCapture(variant: CaptureVariant) : ScreenCapture(variant) {
     @Test
     fun offlinePage() {
         val screen = capture("shell-offline-page", before = {
-            onNodeWithTag("insights.bloodPressure").performClick()
+            onNodeWithTag("more.toolbar.gear").performClick()
             waitForIdle()
         }) {
             AuthenticatedShell(
-                remember { container(online = false, tab = AppRouter.TabIdentifier.insights).apply { backendAvailability.start(reachability) } },
+                remember { container(online = false, tab = AppRouter.TabIdentifier.more).apply { backendAvailability.start(reachability) } },
             )
         }
         val offline = screen.elements.first { it.label == localized("Offline. Showing cached values.") }.frame

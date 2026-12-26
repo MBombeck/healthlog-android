@@ -1069,6 +1069,7 @@ class DoseSafetyTest {
     @Test
     fun `a dose whose undo waits is not sent again, not after a restart and not after days`() = onMain {
         for (hasLanded in listOf(true, false)) {
+            now = start
             begin()
             val phone = Phone().open()
             if (hasLanded) losesAnswers = true else isDown = true

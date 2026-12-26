@@ -14,6 +14,8 @@ import androidx.activity.result.ActivityResultRegistryOwner
 import androidx.activity.result.contract.ActivityResultContract
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.ui.semantics.SemanticsActions
+import androidx.compose.ui.test.assertIsDisplayed
+import androidx.compose.ui.test.assertIsEnabled
 import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.junit4.v2.createAndroidComposeRule
 import androidx.compose.ui.test.onAllNodesWithTag
@@ -172,7 +174,14 @@ class HealthConnectionTest {
     /** On the button itself, not on the place where it stood: the other answers of the start page move it away from under the finger. */
     private fun tap(tag: String) {
         waitForTag(tag)
-        compose.onNodeWithTag(tag).performScrollTo().performSemanticsAction(SemanticsActions.OnClick)
+        // The action itself would also work below another page or on a button that is off.
+        compose.onNodeWithTag(tag).performScrollTo().assertIsDisplayed().assertIsEnabled().performSemanticsAction(SemanticsActions.OnClick)
+    }
+
+    /** With a finger, on the place where it stands: for a page whose answers have all come. */
+    private fun touch(tag: String) {
+        waitForTag(tag)
+        compose.onNodeWithTag(tag).performScrollTo().assertIsDisplayed().assertIsEnabled().performClick()
     }
 
     private fun leaveAndComeBack(seconds: Long) {
@@ -213,7 +222,7 @@ class HealthConnectionTest {
         tap(HealthKitConnectBanner.connectButtonIdentifier)
         waitFor("the word") { compose.onAllNodes(hasText("couldn't be connected", substring = true)).fetchSemanticsNodes().isNotEmpty() }
         phone.connection = HealthSync.Connection.connected
-        tap(HealthKitConnectBanner.connectButtonIdentifier)
+        touch(HealthKitConnectBanner.connectButtonIdentifier)
         waitFor("the first run") { "begin" in phone.calls }
     }
 

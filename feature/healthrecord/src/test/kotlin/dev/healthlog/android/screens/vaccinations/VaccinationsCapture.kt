@@ -5,6 +5,7 @@ import dev.healthlog.android.screens.HealthRecordWorld
 import dev.healthlog.android.screens.press
 import dev.healthlog.android.screens.show
 import dev.healthlog.android.screens.tap
+import dev.healthlog.android.screens.touch
 import dev.healthlog.android.screens.waitFor
 import dev.healthlog.android.screens.waitForTag
 import dev.healthlog.android.screens.waitForText
@@ -67,7 +68,7 @@ class VaccinationsCapture(variant: CaptureVariant) : HealthRecordCapture(variant
             tap("vaccinations.list.row")
             press("vaccinations.detail.menu")
             press("vaccinations.detail.edit")
-            tap("vaccinations.field.practitioner")
+            touch("vaccinations.field.practitioner")
         }
     }
 

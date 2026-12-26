@@ -5,6 +5,7 @@ import dev.healthlog.android.screens.HealthRecordWorld
 import dev.healthlog.android.screens.scrollToText
 import dev.healthlog.android.screens.show
 import dev.healthlog.android.screens.tap
+import dev.healthlog.android.screens.touch
 import dev.healthlog.android.screens.waitFor
 import dev.healthlog.android.screens.waitForTag
 import dev.healthlog.android.stores.MoreRoute
@@ -88,7 +89,7 @@ class AboutMeCapture(variant: CaptureVariant) : HealthRecordCapture(variant) {
         page("about-me-doors", route, world) {
             waitForTag("aboutMe.injectionSitesRow")
             tap("aboutMe.body.editInProfile")
-            tap("aboutMe.injectionSitesRow")
+            touch("aboutMe.injectionSitesRow")
             assertEquals(listOf("profile", "injectionSites"), world.opened)
             tap("aboutMe.row.lifeCircumstances")
             waitForTag("life.screen")

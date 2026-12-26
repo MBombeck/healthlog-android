@@ -104,3 +104,4 @@ class CoachSpeechRecognizer(private val context: Context, private val askForPerm
 // inlined: requestRecordPermission, requestSpeechAuthorization, makeRecordPermissionHandler, makeSpeechAuthorizationHandler: one permission here, asked for by the page
 // inlined: makeResultHandler, CoachSpeechStartError: Listener, CoachSpeechError
 // omitted: audioEngine, makeTapBlock, configureAudioSession, deactivateAudioSession: the recognizer of Android opens and closes the microphone itself
+// inlined: invalidInputFormat, recognizerNotReady: the error codes of SpeechRecognizer

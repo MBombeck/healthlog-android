@@ -142,3 +142,4 @@ core/src/main/kotlin/dev/healthlog/android/services/ai/MDRSafetyFilter+Reading.k
 core/src/main/kotlin/dev/healthlog/android/services/ai/MDRSafetyFilter+Referral.kt: MDRSafetyFilter+Referral.swift of build 365, which the pinned reference does not have yet
 core/src/main/kotlin/dev/healthlog/android/services/ai/safetyvocabulary/*.kt: SafetyVocabulary of build 365, which the pinned reference does not have yet
 feature/charts/src/main/kotlin/dev/healthlog/android/screens/insights/sub/IntradayDayLoad.kt: IntradayDayLoad.swift of build 365, which the pinned reference does not have yet
+data/src/main/**/stores/SharingRoute.kt: what a way to the sharing page brings along; iOS hands it to the view

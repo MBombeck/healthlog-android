@@ -33,6 +33,8 @@ import androidx.compose.runtime.withFrameNanos
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.focus.FocusRequester
+import androidx.compose.ui.layout.onGloballyPositioned
+import androidx.compose.ui.layout.positionInParent
 import androidx.compose.ui.semantics.LiveRegionMode
 import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.contentDescription
@@ -74,6 +76,7 @@ import dev.healthlog.android.services.ai.CoachServerService
 import dev.healthlog.android.services.ai.loadTrail
 import dev.healthlog.android.stores.AppContainer
 import dev.healthlog.android.util.Task
+import dev.healthlog.android.util.rounded
 import dev.healthlog.android.util.trimmingWhitespacesAndNewlines
 import java.util.UUID
 import kotlinx.coroutines.delay
@@ -96,7 +99,8 @@ internal fun CoachTranscriptView(container: AppContainer, store: CoachConversati
         isAlreadyOpen = true
         if (store.composer.text.isNotEmpty() && store.composer.text != before.text) focus.requestFocus()
     }
-    FollowsTheTail(scroll, store)
+    var crisisTop by remember { mutableIntStateOf(0) }
+    FollowsTheTail(scroll, store) { crisisTop }
 
     fun rememberStatement(statement: String) {
         scope.launch {
@@ -124,7 +128,7 @@ internal fun CoachTranscriptView(container: AppContainer, store: CoachConversati
                 } else if (store.lastSuggestionAction == CoachServerService.SuggestionAction.accept) {
                     QuietNote(localizedString("coach.reminderSuggestion.accepted"), "checkmark.circle")
                 }
-                store.crisisNotice?.let { CoachCrisisCard(it) }
+                store.crisisNotice?.let { Box(Modifier.onGloballyPositioned { card -> crisisTop = card.positionInParent().y.toDouble().rounded().toInt() }) { CoachCrisisCard(it) } }
                 if (store.isResponding) CoachTypingBubble()
                 store.live.statusLine?.let { CoachLiveStatusLine(it) }
             }
@@ -142,15 +146,21 @@ internal fun CoachTranscriptView(container: AppContainer, store: CoachConversati
 
 private data class RememberNote(val isKept: Boolean, val id: UUID = UUID.randomUUID())
 
-/** Every change of the conversation brings its foot into view: a turn, a word that arrives, a card below the answer. */
+/**
+ * Every change of the conversation brings its foot into view: a turn, a word
+ * that arrives, a card below the answer. The card for an emergency shows its
+ * head instead: at a large text size its foot is the last of the addresses, and
+ * the number to call was gone above it.
+ */
 @Composable
-private fun FollowsTheTail(scroll: ScrollState, store: CoachConversationStore) {
+private fun FollowsTheTail(scroll: ScrollState, store: CoachConversationStore, crisisTop: () -> Int) {
     val reduceMotion = LocalAccessibilityReduceMotion.current
     LaunchedEffect(store, scroll) {
         snapshotFlow { listOf(store.chat, store.isResponding, store.live.settledRevision, store.crisisNotice, store.pendingSuggestion) }.drop(1).collectLatest {
             // What is new has to be measured first.
             repeat(2) { withFrameNanos {} }
-            if (reduceMotion) scroll.scrollTo(scroll.maxValue) else scroll.animateScrollTo(scroll.maxValue, tween(200, easing = EaseOut))
+            val target = if (store.crisisNotice != null) minOf(crisisTop(), scroll.maxValue) else scroll.maxValue
+            if (reduceMotion) scroll.scrollTo(target) else scroll.animateScrollTo(target, tween(200, easing = EaseOut))
         }
     }
 }
@@ -290,3 +300,4 @@ internal fun coachTopInset(): Dp = LocalSafeAreaInsets.current.calculateTopPaddi
 // inlined: visibleEntries, isAssistant, canRemember, submit, offerSeed, rememberToast, accessibilityPrefix, dotOpacity, disclosure, loadTrailIfNeeded, cadenceLabel, CoachSuggestionAcceptedNote: the parts above
 // inlined: markdownAttributed: HLInsightProse.attributed
 // omitted: CoachGuardrailNotice, isShowingGuardrailNotice, canOfferExternalArm: the refusal of a model on the phone
+// inlined: HLMaterialBackground: HLSheetScaffold draws the glass of its bar, and the field stands in HlBottomBar

@@ -12,6 +12,7 @@ import dev.healthlog.android.services.InMemoryKeychain
 import dev.healthlog.android.services.KeychainKey
 import dev.healthlog.android.services.NetworkPath
 import dev.healthlog.android.stores.AppContainer
+import dev.healthlog.android.testing.server.testClient
 import dev.healthlog.android.util.AppEnvironment
 import dev.healthlog.android.util.InMemoryUserDefaults
 import dev.healthlog.android.util.KnownServerVersion
@@ -23,7 +24,6 @@ import java.util.concurrent.TimeUnit
 import kotlinx.coroutines.runBlocking
 import okhttp3.Interceptor
 import okhttp3.MediaType.Companion.toMediaType
-import okhttp3.OkHttpClient
 import okhttp3.Protocol
 import okhttp3.Response
 import okhttp3.ResponseBody.Companion.toResponseBody
@@ -103,7 +103,7 @@ class RecordsWorld(state: State = State.many, private val modules: String = """"
             openOutboxStore = { rows },
             openCache = { shelf },
             webAuthenticationDriver = null,
-            httpClient = OkHttpClient.Builder().addInterceptor(::answer).build(),
+            httpClient = testClient().addInterceptor(::answer).build(),
         )
     }
 

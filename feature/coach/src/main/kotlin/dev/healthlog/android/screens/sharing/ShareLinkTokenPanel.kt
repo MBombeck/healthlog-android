@@ -121,3 +121,5 @@ private fun CopyButton(word: String, done: String, identifier: String, secret: S
 }
 
 // inlined: header, urlBox, warning, passphraseSection, copy, copyPassphrase: the parts above
+// inlined: haptic 1 of 2, role note 2 of 3: one button copies both, one text role less because the caption of the code is centred
+// inlined: HLButtonLabel, hlPressable: HLButton, a share sheet is opened by an action here

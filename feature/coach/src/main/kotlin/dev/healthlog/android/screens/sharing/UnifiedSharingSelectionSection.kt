@@ -103,3 +103,5 @@ private fun SelectionBody(store: UnifiedSharingStore) {
 internal fun Caption(text: String, modifier: Modifier = Modifier) = Text(text, modifier, Font.hlCaption, HLText.secondary)
 
 // inlined: loadingRow, bulkControls, leafRow: the parts above
+// inlined: HLSpace.sm 0 of 1, role note 3 of 4: HLInlineProgress draws the row that loads
+// inlined: font hlCaption 2 of 3: Caption draws both

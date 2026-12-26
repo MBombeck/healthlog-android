@@ -115,3 +115,6 @@ internal object PDFInlinePreview {
 
 // inlined: outcomeBody, artifactResult, columnWidth: the parts above
 // omitted: previewHeight, regularPreviewMinimum, maximumPreviewHeight: a wide window, the phone has the one height
+// inlined: compactPreviewHeight: PDFInlinePreview.height
+// inlined: HLButtonLabel, hlPressable: HLButton
+// inlined: font hlCaption 0 of 2: Caption and the text role footnote, which is that font

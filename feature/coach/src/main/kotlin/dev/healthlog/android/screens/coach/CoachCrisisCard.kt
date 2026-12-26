@@ -60,3 +60,5 @@ private fun ResourceRow(resource: CrisisResource) = Column(Modifier.fillMaxWidth
 // inlined: titleKey, callButton, resourceRow, contactView: CrisisGateNotice.title and the parts above
 // omitted: ReviewPromptCoordinator, noteHardMoment: Android does not ask for a review yet
 // omitted: CoachGuardrailNotice, coach.guardrail.askExternal, coach.guardrail.notice, coach.crisis.guardrail.body: the refusal of a model on the phone
+// omitted: canAskExternal, onAskExternal: with CoachGuardrailNotice
+// inlined: coach_crisis_emergency_title, coach_crisis_suicidality_title: CrisisGateNotice.title

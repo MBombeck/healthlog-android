@@ -186,7 +186,13 @@ internal class AskCoachSuggestion(val text: String, val icon: String) {
 // inlined: metricSeed, moodSeed: the pages that ask
 // inlined: content, chatView, suggestionChipsSection, emptyStateHeader, welcomeLockupReadOnly, isTranscriptEmpty, dismissCoachSheet, overflowMenu, showPastConversations, showCoachConsentSheet, showCoachProviderNeeded: the parts above
 // omitted: besideName, closeBeside, besideMenu, HLBesideMenu, standsInColumn, stillShows: a column beside the page, on an iPad only
-// omitted: prewarm, seedIntendedArm, privateNote, showsOnDevicePrivacyNote, onDeviceUnavailableSurface, coach.noAssistant.title: no assistant answers on the phone itself
+// omitted: prewarm, seedIntendedArm, privateNote, showsOnDevicePrivacyNote, onDeviceUnavailableSurface, coach_noassistant_title: no assistant answers on the phone itself
 // omitted: shouldUseBYO: a key of one's own, see CoachConversationStore
 // omitted: previewFallback: there is a container
 // omitted: lineLimit 2 on the error: at large text sizes the reason was cut off
+// inlined: hlPageActions, t_past_conversations_93b8: OverflowMenu, whose row and page have the same words
+// inlined: sheet 1 of 3: the past conversations are a page of the same sheet
+// inlined: HLMaterialBackground, font hlHeadline 0 of 1, HLSpace.xl 1 of 2, HLSpace.lg 2 of 3, HLSpace.md 1 of 2: HLPage, HLCard and HlBottomBar
+// inlined: appRouter: openAssistantSettings, the shell goes there
+// omitted: ai_ondeviceretired_note, t_answered_privately_on_your_iphone_your_d_203d, t_coach_requires_apple_intelligence_232a: no assistant answers on the phone itself
+// inlined: t_what_does_my_trend_tell_me_a9b8, t_what_does_my_mood_pattern_tell_me_043f: the pages that ask

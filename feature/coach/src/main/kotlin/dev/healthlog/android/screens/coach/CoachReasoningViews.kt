@@ -144,3 +144,5 @@ internal fun CoachTrailSteps(state: CoachLiveTrail.TrailState?, onRetry: () -> U
 }
 
 // inlined: card, cardContent, isSending: ProposalCard
+// inlined: entityID, onExpand: the parameters entry and onToggle
+// inlined: easeInOut 0.2, easeInOut 0.25, hlAnimation, HLSpace.md 1 of 2, font hlCaption 5 of 6: the transcript moves what opens; QuietNote is drawn with the transcript

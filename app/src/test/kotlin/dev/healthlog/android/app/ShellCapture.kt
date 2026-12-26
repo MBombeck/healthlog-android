@@ -23,6 +23,7 @@ import dev.healthlog.android.stores.AppContainer
 import dev.healthlog.android.stores.AppRouter
 import dev.healthlog.android.testing.capture.CaptureVariant
 import dev.healthlog.android.testing.capture.ScreenCapture
+import dev.healthlog.android.testing.server.testClient
 import dev.healthlog.android.util.AppEnvironment
 import dev.healthlog.android.util.InMemoryUserDefaults
 import dev.healthlog.android.util.localized
@@ -97,7 +98,7 @@ class ShellCapture(variant: CaptureVariant) : ScreenCapture(variant) {
     private val signedIn = mapOf(KeychainKey.deviceID to "device-1", KeychainKey.authToken to "bearer-1", KeychainKey.refreshToken to "refresh-1", KeychainKey.userID to "user-1")
 
     /** An account whose one kind of value is the blood pressure. */
-    private fun oneReading() = OkHttpClient.Builder().addInterceptor { chain ->
+    private fun oneReading() = testClient().addInterceptor { chain ->
         val isSummary = chain.request().url.encodedPath == "/api/analytics"
         val value = """{"count":3,"latest":128,"min":120,"max":130,"mean":126,"lastSeenAt":"2026-11-30T06:30:00.000Z"}"""
         val answer = if (isSummary) """{"data":{"summaries":{"BLOOD_PRESSURE_SYS":$value,"BLOOD_PRESSURE_DIA":$value}},"error":null}""" else """{"data":null,"error":"not found"}"""

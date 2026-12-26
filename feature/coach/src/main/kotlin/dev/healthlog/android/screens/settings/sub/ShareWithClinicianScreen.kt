@@ -52,7 +52,8 @@ fun ShareWithClinicianScreen(container: AppContainer, onBack: () -> Unit) {
                 }
             }
             if (store.retiredLinks.isNotEmpty()) RetiredCard(store.retiredLinks, create)
-            HLCard(localizedString("Active links"), layout = HLCardLayout.rows) {
+            // Without an answer nobody can say that no link is open.
+            if (store.error == null || store.links.isNotEmpty()) HLCard(localizedString("Active links"), layout = HLCardLayout.rows) {
                 HLAccessList(
                     store.activeLinks, { it.id }, isLoading = store.isLoading && store.links.isEmpty(), empty = localizedString("No active share links."),
                     emptyIdentifier = "settings.shareLinks.empty",
@@ -102,3 +103,5 @@ object ShareLinkRow {
 }
 
 // inlined: connectedBody, createCard, retiredCard, linksCard, ShareLinkDateFormat: the parts above and `iso8601WithFractional`
+// inlined: parse: iso8601WithFractional
+// inlined: UnifiedSharingScreen: SharingRoute with the form of a link

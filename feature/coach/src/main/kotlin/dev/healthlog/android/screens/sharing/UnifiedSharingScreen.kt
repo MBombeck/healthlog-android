@@ -238,3 +238,7 @@ private fun HealthExportDisclaimerCard() {
 
 // inlined: loadVisits, whatCard, formRow, formDetailCard, practiceCard, chartsCard, expiryCard, linkDetailCard, produce: the parts above
 // omitted: makeSnapshot, appVersion: the server makes every form; the report made on the phone needs what only iOS keeps there
+// inlined: preselectedForm: the route
+// omitted: HLBlockLoading: the store is there before the page
+// inlined: ShareWithClinicianScreen: SettingsRoute
+// inlined: font hlFootnote 0 of 1, font hlCaption 0 of 2: Caption and HLTextRole.note

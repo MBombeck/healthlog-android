@@ -42,6 +42,7 @@ import dev.healthlog.android.designsystem.TextField
 import dev.healthlog.android.designsystem.color
 import dev.healthlog.android.designsystem.font
 import dev.healthlog.android.designsystem.localizedString
+import dev.healthlog.android.designsystem.rememberAskingBack
 import dev.healthlog.android.screens.settings.CenteredProgress
 import dev.healthlog.android.stores.AppContainer
 import dev.healthlog.android.stores.CoachAboutMeStore
@@ -53,9 +54,10 @@ fun SettingsAboutMeScreen(container: AppContainer, onBack: () -> Unit) {
     val store = container.coachAboutMeStore
     // Read anew each time, unless something typed still waits to be saved.
     LaunchedEffect(store) { if (!store.didLoad || !store.hasChanges) store.load() }
+    val save = SettingsAboutMeScreen.saveAction(store)
     HLNavigationPage(
-        onBack, title = localizedString("coachContext.title"),
-        trailing = { HlConfirmBar(SettingsAboutMeScreen.saveAction(store), "settings.aboutMe.save", hidesUntilChanged = true) },
+        rememberAskingBack(save, onBack), title = localizedString("coachContext.title"),
+        trailing = { HlConfirmBar(save, "settings.aboutMe.save", hidesUntilChanged = true) },
     ) {
         HLPage {
             when {
@@ -196,3 +198,6 @@ private fun AnswerSheet(question: String, store: CoachAboutMeStore) {
 }
 
 // inlined: connectedBody, loadFailedState, answerField, answerDraft, AnsweringQuestion, answeringQuestion, ProgressView: the parts above
+// inlined: hlConfirmBarOnceChanged: HlConfirmBar with hidesUntilChanged and rememberAskingBack
+// inlined: HLLayout.pageMargin 0 of 1: HLPage
+// inlined: HLSpace.xxs 1 of 2, font hlBody 1 of 2, font hlCaption2 1 of 2: CountedField draws both fields

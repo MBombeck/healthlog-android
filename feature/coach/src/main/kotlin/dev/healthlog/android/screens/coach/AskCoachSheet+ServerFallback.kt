@@ -96,4 +96,6 @@ private fun Lockup(icon: String, title: String) = HLEmptyState(icon, title, Modi
 private fun Explanation(text: String) = Text(text, Modifier.fillMaxWidth(), Font.hlBody, HLText.secondary)
 
 // inlined: serverConsentSurface, heroLockup, heroTitle, primaryTitle, explanation, serverConsentExplanation, providerNeededExplanation, commitSelection: CoachSourceChoiceView
-// omitted: onDeviceUnavailableSurface, onDeviceCapable, choiceOptions, serverChoiceExplanation, AISourceChoicePicker, Choose your coach, Start the coach: no assistant answers on the phone itself, so there is no choice
+// omitted: onDeviceUnavailableSurface, onDeviceCapable, choiceOptions, serverChoiceExplanation, AISourceChoicePicker, t_choose_your_coach_9562, t_start_the_coach_5c21: no assistant answers on the phone itself, so there is no choice
+// inlined: HLEmptyState 1 of 2, font hlBody 1 of 2: Lockup and Explanation draw both sheets
+// inlined: HLLayout.cardGap 0 of 2, HLLayout.pageMargin 0 of 1: HLPage has both

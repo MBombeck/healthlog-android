@@ -71,3 +71,4 @@ fun AskCoachSheet.coachEntryRefusal(gate: AICapabilityGate): AIRefusal? {
 // inlined: serverErrorCopy: errorCopy
 // omitted: byoErrorCopy: a key of one's own, see CoachConversationStore
 // omitted: onDeviceGuardrail, foundationModelsUnavailable: no assistant answers on the phone itself
+// omitted: t_the_coach_is_currently_unavailable_3aaf, coach_crisis_guardrail_body: what the model on the phone says when it is missing or refuses

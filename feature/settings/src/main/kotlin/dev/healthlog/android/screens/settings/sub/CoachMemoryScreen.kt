@@ -98,3 +98,4 @@ private fun FactRow(fact: CoachFactDTO, onForget: suspend () -> Unit) =
     }
 
 // inlined: connectedBody, emptyRows: the page
+// inlined: HLAsyncListSkeletonRows: HLAsyncListScreen

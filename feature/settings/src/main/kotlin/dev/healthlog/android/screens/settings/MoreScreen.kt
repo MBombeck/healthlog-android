@@ -41,7 +41,7 @@ fun MoreScreen(container: AppContainer) = HLNavigationPage(onBack = null) {
         Section(header = { HLSectionHeader(localizedString(MoreScreen.Layout.clinicalSectionTitle)) }) { ClinicalSectionRows(container) }
         Section(header = { HLSectionHeader(localizedString(MoreScreen.Layout.recordsSectionTitle)) }) {
             if (MoreScreen.isTimelineAvailable(serverVersion = KnownServerVersion.observed.value)) {
-                MoreRow(MoreScreen.Layout.timelineRow) { container.appRouter.openTimelineFromMore() }
+                MoreRow(MoreScreen.Layout.timelineRow, HLSettingsActionRow.Presents.push) { container.appRouter.openTimelineFromMore() }
             }
             if (container.moduleGate.isEnabled(ModuleKey.achievements)) {
                 MoreRow(MoreScreen.Layout.achievementsRow) { openURL.open(WebArea.achievements, server) }

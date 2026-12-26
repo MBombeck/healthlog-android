@@ -12,7 +12,6 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.testTag
-import dev.healthlog.android.designsystem.Font
 import dev.healthlog.android.designsystem.HLButton
 import dev.healthlog.android.designsystem.HLCard
 import dev.healthlog.android.designsystem.HLLayout
@@ -23,6 +22,7 @@ import dev.healthlog.android.designsystem.HLSpace
 import dev.healthlog.android.designsystem.HLTextRole
 import dev.healthlog.android.designsystem.Sheet
 import dev.healthlog.android.designsystem.Text
+import dev.healthlog.android.designsystem.font
 import dev.healthlog.android.designsystem.localizedString
 import dev.healthlog.android.models.auth.MfaManagementOperation
 import dev.healthlog.android.models.auth.MfaStatus
@@ -54,7 +54,7 @@ fun TwoFactorManagementScreen(container: AppContainer, onBack: () -> Unit) {
                 is AccountSecurityStore.TwoFactorState.Unavailable ->
                     HLCard(localizedString("settings.security.twoFactor.title")) { WebSecurityRow(container, "settings.security.twoFactor.webLink") }
                 is AccountSecurityStore.TwoFactorState.Failed -> HLCard(localizedString("settings.security.twoFactor.title")) {
-                    RedLine(state.message, font = Font.hlSubhead)
+                    RedLine(state.message, font = HLTextRole.prose.font)
                     HLButton(localizedString("settings.security.twoFactor.retry"), variant = HLButton.Variant.secondary) { Task { store.loadTwoFactor() } }
                 }
                 is AccountSecurityStore.TwoFactorState.Loaded -> {

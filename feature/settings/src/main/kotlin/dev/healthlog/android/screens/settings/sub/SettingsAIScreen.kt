@@ -19,6 +19,7 @@ import dev.healthlog.android.designsystem.choiceSubtitle
 import dev.healthlog.android.designsystem.choiceSymbol
 import dev.healthlog.android.designsystem.choiceTitle
 import dev.healthlog.android.designsystem.localizedString
+import dev.healthlog.android.designsystem.rememberAskingBack
 import dev.healthlog.android.designsystem.rememberPageStore
 import dev.healthlog.android.models.AIProvider
 import dev.healthlog.android.repositories.AICoachSettingsRepository
@@ -42,9 +43,10 @@ fun SettingsAIScreen(container: AppContainer, onBack: () -> Unit) {
     LaunchedEffect(Unit) { if (reasoning.state == null) reasoning.load() }
     // The choice of the setup waited for a provider. There is one now, so the sheet asks once.
     LaunchedEffect(Unit) { carryThroughOnlineIntent(container) }
+    val save = AIProviderSection.saveAction(providers)
     HLNavigationPage(
-        onBack, title = localizedString("Assistant"),
-        trailing = { HlConfirmBar(AIProviderSection.saveAction(providers), identifier = AIProviderSection.saveButtonIdentifier, hidesUntilChanged = true) },
+        rememberAskingBack(save, onBack), title = localizedString("Assistant"),
+        trailing = { HlConfirmBar(save, identifier = AIProviderSection.saveButtonIdentifier, hidesUntilChanged = true) },
     ) {
         SettingsRefresh({ providers.load() }) {
             HLPage {

@@ -32,6 +32,7 @@ import dev.healthlog.android.designsystem.Image
 import dev.healthlog.android.designsystem.Text
 import dev.healthlog.android.designsystem.localizedString
 import dev.healthlog.android.designsystem.relativeTime
+import dev.healthlog.android.designsystem.rememberAskingBack
 import dev.healthlog.android.designsystem.rememberPageStore
 import dev.healthlog.android.stores.AppContainer
 import dev.healthlog.android.stores.WhoopIntegrationStore
@@ -66,7 +67,9 @@ fun WhoopIntegrationScreen(container: AppContainer, onBack: () -> Unit) {
             false
         }
     }
-    HLNavigationPage(onBack, title = "WHOOP", trailing = { HlConfirmBar(save, identifier = "settings.whoop.saveCredentialsButton") }) {
+    // Typed keys nobody saved yet.
+    val back = rememberAskingBack(store.stage == WhoopStage.needsCredentials && (draft.name.isNotBlank() || draft.secret.isNotBlank()), onBack)
+    HLNavigationPage(back, title = "WHOOP", trailing = { HlConfirmBar(save, identifier = "settings.whoop.saveCredentialsButton") }) {
         SettingsRefresh({ store.loadStatus() }) {
             HLPage {
                 HLCard(localizedString("Status"), trailing = { StatusPill(store) }) {

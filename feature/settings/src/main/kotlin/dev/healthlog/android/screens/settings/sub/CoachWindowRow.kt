@@ -38,3 +38,4 @@ fun CoachWindowRow(store: AICoachSettingsStore, onWriteFinished: (stuck: Boolean
 
 // inlined: HLAdaptiveStack, HLRowTitle: HLFormPicker stacks at the large text sizes
 // omitted: ProgressView: the picker is dimmed while the change is on its way
+// inlined: HLSpace.md 0 of 1: HLFormPicker

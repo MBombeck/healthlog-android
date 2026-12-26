@@ -149,3 +149,6 @@ private fun info(container: AppContainer): HLInfoContent {
 // inlined: ProgressView, HLAdaptiveStack, HLRowTitle: HLFormPicker
 // omitted: miniCoachEnabled, miniCoachBinding, presentMiniCoachOnboarding, MiniCoachOnboardingSheet, isOnDeviceMode, coachToggleRow, killSwitchText, settings.coach.killswitch, settings.coach.enableToggle: no assistant answers on the phone itself
 // omitted: coachHeroDismissed: nothing sets it any more, not on iOS either
+// omitted: sheet, hlSheetPresentation, HLLayout.rowSpacing 1 of 2, role factLabel 0 of 1: the switch of the model on the phone
+// inlined: SettingsAboutMeScreen, CoachMemoryScreen, CoachConversationsScreen: SettingsRoute, the rows push
+// inlined: HLSpace.md 0 of 1: HLFormPicker

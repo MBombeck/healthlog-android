@@ -220,8 +220,8 @@ later S0 101: HealthLog/App/*.swift
 later S3 1: HealthLog/Screens/Capture/*.swift
 later S4 31: HealthLog/Screens/Notifications/*.swift
 later S4 15: HealthLog/LiveActivity/*.swift
-later S5 9: HealthLog/Screens/PersonalSettings/*.swift
-later S5 111: HealthLog/Screens/Settings/*.swift
+later S5 10: HealthLog/Screens/PersonalSettings/*.swift
+later S5 112: HealthLog/Screens/Settings/*.swift
 later S7 23: HealthLog/Screens/Documents/*.swift
 later S7 6: HealthLog/Services/Vision/*.swift
 later S8 4: HealthLog/Screens/AboutMe/*.swift
@@ -643,7 +643,6 @@ HealthLog/Models/InsuranceNumberCountry.swift
 HealthLog/Models/IntegrationOverview.swift
 HealthLog/Models/ManualSyncResult.swift
 HealthLog/Models/MovementIntegrationStatus.swift
-HealthLog/Models/OAuthIntegrationStatus.swift
 HealthLog/Models/ProfilePatchResult.swift
 HealthLog/Models/SourcePriorityDTO+Passthrough.swift
 HealthLog/Models/SourcePriorityDTO.swift
@@ -652,14 +651,11 @@ HealthLog/Repositories/AccountSecurityRepository.swift
 HealthLog/Repositories/AvatarRepository.swift
 HealthLog/Repositories/IntegrationOverviewRepository.swift
 HealthLog/Repositories/McpRepository.swift
-HealthLog/Repositories/NightscoutRepository.swift
-HealthLog/Repositories/OAuthIntegrationRepository.swift
 HealthLog/Repositories/PasskeyRepository.swift
 HealthLog/Repositories/SessionsRepository.swift
 HealthLog/Repositories/SettingsRepository+AIUsage.swift
 HealthLog/Repositories/SourcePriorityRepository.swift
 HealthLog/Repositories/WhoopRepository.swift
-HealthLog/Repositories/WithingsRepository.swift
 HealthLog/Screens/PersonalSettings/EditProfileFormValidator.swift
 HealthLog/Screens/PersonalSettings/EditProfileScreen+InsuranceNumber.swift
 HealthLog/Screens/PersonalSettings/EditProfileScreen+PatientIdentity.swift
@@ -680,8 +676,6 @@ HealthLog/Screens/Settings/FitbitRetirementNotice.swift
 HealthLog/Screens/Settings/IntegrationDisconnectButton.swift
 HealthLog/Screens/Settings/IntegrationOverviewPresentation.swift
 HealthLog/Screens/Settings/ManualSyncStatusRow.swift
-HealthLog/Screens/Settings/NightscoutIntegrationScreen.swift
-HealthLog/Screens/Settings/OAuthIntegrationScreen.swift
 HealthLog/Screens/Settings/PasskeyManagementScreen.swift
 HealthLog/Screens/Settings/ResetDataScreen.swift
 HealthLog/Screens/Settings/SessionsScreen.swift
@@ -722,7 +716,6 @@ HealthLog/Screens/Settings/Sub/SettingsApiTokensScreen.swift
 HealthLog/Screens/Settings/Sub/SettingsAppleHealthImportScreen.swift
 HealthLog/Screens/Settings/Sub/SettingsCoachScreen.swift
 HealthLog/Screens/Settings/Sub/SettingsDashboardScreen.swift
-HealthLog/Screens/Settings/Sub/SettingsDevicesScreen.swift
 HealthLog/Screens/Settings/Sub/SettingsExportScreen.swift
 HealthLog/Screens/Settings/Sub/SettingsHKSyncDiagnosticsScreen+Backfill.swift
 HealthLog/Screens/Settings/Sub/SettingsHKSyncDiagnosticsScreen+HeartRateBuckets.swift
@@ -762,7 +755,6 @@ HealthLog/Screens/Settings/Sub/ThirdPartyLicenseCatalog.swift
 HealthLog/Screens/Settings/TwoFactorFlowSheets.swift
 HealthLog/Screens/Settings/TwoFactorManagementScreen.swift
 HealthLog/Screens/Settings/WhoopIntegrationScreen.swift
-HealthLog/Screens/Settings/WithingsIntegrationScreen.swift
 HealthLog/Services/AvatarCache.swift
 HealthLog/Services/AvatarImageProcessor.swift
 HealthLog/Services/BiometricGate.swift
@@ -784,14 +776,11 @@ HealthLog/Stores/ExportStore.swift
 HealthLog/Stores/ImportStore.swift
 HealthLog/Stores/IntegrationOverviewModel.swift
 HealthLog/Stores/McpStore.swift
-HealthLog/Stores/NightscoutIntegrationStore.swift
-HealthLog/Stores/OAuthIntegrationStore.swift
 HealthLog/Stores/PasskeyManagementStore.swift
 HealthLog/Stores/SessionsStore.swift
 HealthLog/Stores/SourcePriorityStore.swift
 HealthLog/Stores/StepUpArms.swift
 HealthLog/Stores/WhoopIntegrationStore.swift
-HealthLog/Stores/WithingsIntegrationStore.swift
 
 # The settings of the account and the app
 HealthLog/Screens/Dashboard/HealthScorePresentation.swift
@@ -885,3 +874,47 @@ HealthLog/Screens/Insights/Sub/WellnessScorePresentation.swift
 # The insights: the overview, the scores, the metric pages and the pages beside them
 HealthLog/Screens/Insights/*.swift
 HealthLog/Screens/Labs/LabsChangesCard.swift
+
+# The coach, sharing, the search of the record and the one page of a connection, from build 365
+HealthLog/App/HermeticFixtures+Search.swift
+HealthLog/Models/ConnectionDetails.swift
+HealthLog/Models/ConnectionProvider.swift
+HealthLog/Models/ConnectionStatus.swift
+HealthLog/Models/ListedConnections.swift
+HealthLog/Repositories/ConnectionRepository.swift
+HealthLog/Screens/Coach/AskCoachSheet+ErrorCopy.swift
+HealthLog/Screens/Coach/AskCoachSheet+InputRow.swift
+HealthLog/Screens/Coach/AskCoachSheet+Provenance.swift
+HealthLog/Screens/Coach/AskCoachSheet+ServerFallback.swift
+HealthLog/Screens/Coach/AskCoachSheet+Transcript.swift
+HealthLog/Screens/Coach/AskCoachSheet.swift
+HealthLog/Screens/Coach/AskCoachSuggestionChip.swift
+HealthLog/Screens/Coach/CoachBubble.swift
+HealthLog/Screens/Coach/CoachCadenceSuggestionsSection.swift
+HealthLog/Screens/Coach/CoachCrisisCard.swift
+HealthLog/Screens/Coach/CoachDictationModel.swift
+HealthLog/Screens/Coach/CoachDictationUITestRecognizer.swift
+HealthLog/Screens/Coach/CoachLaunch.swift
+HealthLog/Screens/Coach/CoachReasoningViews.swift
+HealthLog/Screens/Coach/CoachReengageCard.swift
+HealthLog/Screens/Coach/CoachSpeechRecognizer.swift
+HealthLog/Screens/Coach/CoachUnavailableCard.swift
+HealthLog/Screens/Coach/MiniCoachOnboardingSheet.swift
+HealthLog/Screens/Search/RecordSearchPageView.swift
+HealthLog/Screens/Search/RecordSearchScreen.swift
+HealthLog/Screens/Search/RecordSearchSections.swift
+HealthLog/Screens/Settings/ConnectionErrorText.swift
+HealthLog/Screens/Settings/ConnectionForms.swift
+HealthLog/Screens/Settings/ConnectionScreen.swift
+HealthLog/Screens/Settings/Sub/SettingsVendorMonitorScreen.swift
+HealthLog/Screens/Sharing/ShareLinkTokenPanel.swift
+HealthLog/Screens/Sharing/UnifiedSharingCopy.swift
+HealthLog/Screens/Sharing/UnifiedSharingReportLanguageSection.swift
+HealthLog/Screens/Sharing/UnifiedSharingResultSection.swift
+HealthLog/Screens/Sharing/UnifiedSharingScreen.swift
+HealthLog/Screens/Sharing/UnifiedSharingSelectionSection.swift
+HealthLog/Stores/ConnectionStore.swift
+HealthLog/Stores/RecordSearch.swift
+HealthLog/Stores/RecordSearchPage.swift
+HealthLog/Stores/RecordSearchRepository.swift
+HealthLog/Stores/RecordSearchStore.swift

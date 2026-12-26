@@ -96,3 +96,4 @@ private fun RecordSearchMarkerPage(store: LabsStore, markerID: String?, name: St
 }
 
 // omitted: RecordSearchWorkoutPage, load: the workouts of this app are on the web until their pages are here
+// inlined: RelatedRecordDestination, ImagingExamDetailScreen, MoodHistoryScreen, SidebarDestinationScreen: the destinations of the shell, reached by their routes

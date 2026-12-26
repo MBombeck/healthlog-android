@@ -270,3 +270,4 @@ internal fun ConnectionTestRow(result: ConnectionTestResult) = Row(
 
 // inlined: statusCard, failure, stageContent, signInButton, retired, connected, advanced, storedApp, hasAdvanced, isAdvancedOpen, healthAction, perform, signedInUser, finishedBelow: the parts above
 // inlined: refreshTick, hlRefresh, sensoryFeedback: SettingsRefresh and rememberTick
+// inlined: refresh: SettingsRefresh

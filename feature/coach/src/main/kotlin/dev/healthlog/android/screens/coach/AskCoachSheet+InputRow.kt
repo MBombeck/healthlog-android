@@ -174,3 +174,5 @@ private class PendingAnswer {
 // inlined: container, buttons, field, fieldPrompt, sendButton, showsSend, CoachComposerRules, CoachComposerDisc, CoachComposerMetrics, composerLine, coach.composer.field, coach.composer.send, Send question: HLComposerBar, which the chat about a document has as well
 // inlined: micGlyph: CoachDictationModel.glyph
 // inlined: CoachMicPulse, CoachTranscriptFade: coachMicPulse, coachTranscriptFade
+// inlined: Line, ascender, descender, canSend, diameter, discInset, focused, isEmpty, lastLineCentre, lineCentreAboveBaseline, lineHeight, micStyle, sendStyle, systemImage, snappy 0.22, smooth 0.2, easeOut 0.15, hlIcon, HLRadius.md 0 of 1, HLHitTarget.minimum 0 of 3, HLIconSize.lg 0 of 1, role fieldText 0 of 1, t_send_question_ec07, HLSpace.xs 1 of 4, HLSpace.sm 1 of 2: HLComposerBar
+// inlined: easeInOut 0.9: tween of the microphone

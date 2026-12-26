@@ -271,3 +271,10 @@ restless	lab-marker*	designsystem.hlChartScrub*	a line glides to its new points 
 restless	lab-marker*	designsystem.Text (*	a line glides to its new points by composing the chart with those of each frame, as on the metric pages, and goes with them
 silent	lab-scan*	Button labs.scan.capture	the photo is written through the file provider of the app, which a test of this module does not have
 silent	labs-menu	Button labs.toolbar.more	the capture has opened the menu already; labs touches the button closed
+silent	search-hits	Button search.hit.*	the capture shows the page without the app around it; RecordSearchCapture taps a hit and names the page it opens
+silent	search-hits	Button hl.loadMore	the server of the capture gives the same hits again; RecordSearchTests asks for more
+silent	coach-suggestion	Button *	the server of the capture keeps no reminder; coach-suggestion-accepted takes the same button to its end
+unseen	coach-seeded	the rest of the screen	its question is offered once, and the second walk waits for it; coach-empty touches the same controls
+unseen	coach-answered*	the rest of the screen	its steps open the trail below an answer, which is open the second time; ServerAuthoritativeParityTests and CoachReasoning in :data hold what stands in it
+unseen	coach-trail-refused	the rest of the screen	its steps open the trail below an answer, which is open the second time
+unseen	settings-server-held-info	the rest of the screen	the first walk sends the entries that wait, and the (i) its steps open goes with them; settings-server-held touches the same controls

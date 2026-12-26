@@ -488,7 +488,7 @@ class SettingsStatesCapture(private val variant: CaptureVariant) : ScreenCapture
 
     @Test
     fun withingsRefused() =
-        page("integration-withings-refused", SettingsIntegrationRoute(IntegrationRoute.withings), worldWithout("GET /api/withings/status")) { waitForTag("settings.withings.error") }
+        page("connection-withings-refused", SettingsIntegrationRoute(IntegrationRoute.withings), worldWithout("GET /api/withings/status")) { waitForTag("connection.error") }
 
     @Test
     fun whoopConnected() {
@@ -502,11 +502,56 @@ class SettingsStatesCapture(private val variant: CaptureVariant) : ScreenCapture
         page("integration-whoop-expired", SettingsIntegrationRoute(IntegrationRoute.whoop), world) { waitForTag("settings.whoop.reconnectButton") }
     }
 
+    /** The server took the test and said no; the reason stands once, in the words of the app. */
     @Test
-    fun nightscoutConnected() {
+    fun connectionTestRefused() {
         val world = world("GET /api/nightscout/status" to """{"connected":true,"lastSyncedAt":"2026-11-30T08:30:00.000Z"}""")
-        page("integration-nightscout-connected", SettingsIntegrationRoute(IntegrationRoute.nightscout), world) { waitForTag("settings.nightscout.testButton") }
+        page("connection-nightscout-test-refused", SettingsIntegrationRoute(IntegrationRoute.nightscout), world) {
+            tapTag("integration.test.button")
+            waitForTag("connection.error")
+        }
     }
+
+    @Test
+    fun connectionTested() {
+        val world = world(
+            "GET /api/strava/status" to """{"connected":true,"available":true,"lastSyncedAt":"2026-11-30T08:30:00.000Z","health":{"state":"ok","reason":"data_arriving"}}""",
+            "POST /api/strava/sync" to """{"imported":3,"failed":false,"outcome":"success"}""", "POST /api/strava/test" to """{"ok":true,"latencyMs":12}""",
+        )
+        page("connection-strava", SettingsIntegrationRoute(IntegrationRoute.strava), world) {
+            tapTag("integration.sync.button")
+            waitForTag("integration.sync.status")
+            tapTag("integration.test.button")
+            waitForTag("connection.testResult")
+        }
+    }
+
+    // MARK: - Coach
+
+    @Test
+    fun coachConversation() = page("settings-coach-conversation", SettingsRoute.coachConversations, world()) {
+        tapTag("coachConversations.row.v1")
+        waitFor(hasText(localized("Earlier in this conversation")))
+    }
+
+    @Test
+    fun aboutMeRefused() = page("settings-about-me-refused", SettingsRoute.aboutMe, worldWithout("GET /api/coach/about-me")) { waitFor(button("Try again")) }
+
+    @Test
+    fun coachMemoryEmpty() =
+        page("settings-coach-memory-empty", SettingsRoute.coachMemory, world("GET /api/insights/coach/facts" to """{"facts":[]}""")) { waitFor(hasText(localized("Nothing learned yet"))) }
+
+    @Test
+    fun coachMemoryRefused() =
+        page("settings-coach-memory-refused", SettingsRoute.coachMemory, worldWithout("GET /api/insights/coach/facts")) { waitFor(button("Try again")) }
+
+    @Test
+    fun coachConversationsEmpty() =
+        page("settings-coach-conversations-empty", SettingsRoute.coachConversations, world("GET /api/insights/chat" to """{"conversations":[]}""")) { waitFor(hasText(localized("No conversations yet"))) }
+
+    @Test
+    fun coachConversationsRefused() =
+        page("settings-coach-conversations-refused", SettingsRoute.coachConversations, worldWithout("GET /api/insights/chat")) { waitFor(button("Try again")) }
 
     private companion object {
         const val TIMEOUT = 10_000L

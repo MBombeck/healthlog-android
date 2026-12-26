@@ -130,3 +130,5 @@ private fun MessageBubble(message: CoachConversationMessageDTO) {
 
 // inlined: connectedBody, content, loading, emptyState, conversationsList, summaryCard: the parts above
 // inlined: ProgressView: CenteredProgress
+// inlined: HLAsyncListSkeletonRows, hlRowLink, HLLayout.pageMargin 0 of 1: HLAsyncListScreen and HLRowLink
+// inlined: t_past_conversations_93b8: the title of the page, coach.toolbar.pastConversations

@@ -136,3 +136,4 @@ internal val RecordSearchText.emphasised: AnnotatedString
 
 // omitted: Opening, action, isNamed: the rows always push; the sidebar of the iPad picks instead
 // inlined: note, row: the parts above
+// inlined: opening, push, HLRowButton, HLRow: RecordSearchRow

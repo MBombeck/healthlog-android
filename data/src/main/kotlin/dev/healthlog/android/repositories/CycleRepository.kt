@@ -146,7 +146,7 @@ class CycleRepository(
     suspend fun purgeAll(): CyclePurgeResponse {
         val response = api.send(APIRequest.delete<CyclePurgeResponse>("/api/cycle/all"))
         val windows = withContext(isolation) { (fetchedCalendarWindows + CycleCalendarWindow.default).also { fetchedCalendarWindows.clear() } }
-        swr?.invalidate(
+        swr?.remove(
             windows.map { CacheKey.CycleCalendar(from = it.from, to = it.to, day = it.dayAnchor) } + listOf(
                 CacheKey.CycleCycles(limit = 24),
                 CacheKey.CycleProfile,

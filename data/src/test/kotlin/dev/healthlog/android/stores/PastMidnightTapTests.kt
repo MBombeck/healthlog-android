@@ -81,7 +81,8 @@ class PastMidnightTapTests {
 
     private val world by lazy { World(server) }
     private val ledger by lazy { ResolvedDoseLedger(folder.root.resolve("ledger.json")) }
-    private val swr by lazy { SWRCoordinator(SWRCache.makeInMemory(context), Online) }
+    private val shelf by lazy { SWRCache.makeInMemory(context) }
+    private val swr by lazy { SWRCoordinator(shelf, Online) }
     private val defaults = InMemoryUserDefaults().also { MedicationCapabilities.record(MedicationCapabilities.flags(DoseServer.ALL.toList()), it) }
 
     @Before
@@ -121,7 +122,7 @@ class PastMidnightTapTests {
 
     private fun onMain(body: suspend CoroutineScope.() -> Unit) = runBlocking { withContext(Dispatchers.Main, body) }
 
-    private fun store(ledger: ResolvedDoseLedger = this.ledger) = MedicationsStore(
+    private fun store(ledger: ResolvedDoseLedger = this.ledger, swr: SWRCoordinator = this.swr) = MedicationsStore(
         MedicationsRepository(world.api, world.outbox, swr, ledger, defaults), swr, resolvedDoseLedger = ledger, capabilityDefaults = defaults,
     ).also { it.profileTimeZoneProvider = { berlin } }
 
@@ -474,7 +475,7 @@ class PastMidnightTapTests {
         isDown = true
         store.undoIntakeMark(checkNotNull(undo))
         swr.drainPendingWrites()
-        val restarted = store().also { it.load(force = true) }
+        val restarted = store(swr = SWRCoordinator(shelf, Online)).also { it.load(force = true) }
         assertEquals(IntakeStatus.pending, restarted.todayIntakes.single { it.scheduledAt == late }.status)
         assertEquals("the medications are still there", listOf("med-1"), restarted.medications.map { it.id })
     }

@@ -176,6 +176,8 @@ class LocalReminderFeed internal constructor(private val container: AppContainer
         // A store that was just emptied says nothing about the reminders; `clear` does.
         val owner = container.ownerIDProvider()
         if (!store.hasLoadedMedications || owner.isNullOrEmpty()) return
+        // Only the server can say that there is nothing to remind of any more.
+        if (store.isEmptyUnconfirmed) return
         val knowsToday = store.lastFreshTodayIntakesAt != null || store.todayIntakes.isNotEmpty()
         offered.value = ReminderSnapshot(
             ownerID = owner,

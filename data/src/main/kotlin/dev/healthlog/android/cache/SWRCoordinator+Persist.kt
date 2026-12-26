@@ -89,6 +89,7 @@ internal suspend fun <T : Any> SWRCoordinator.fetchAndWriteThrough(
     }
     requireSession(epoch, key)
     requestedAt[key.persistentHash] = askedAt
+    handedOut(key)
     // Someone wrote the key meanwhile. The caller gets the value, the shelf keeps the newer one.
     if (generation != writeGeneration(key)) {
         HLLog.cache.notice("SWR persist skipped for ${key.canonicalString}: key written during revalidation")
@@ -99,6 +100,7 @@ internal suspend fun <T : Any> SWRCoordinator.fetchAndWriteThrough(
         HLLog.cache.warning("Cache encode failed for ${key.canonicalString}")
         return fresh
     }
+    noteCurrent(key)
     landed[key.persistentHash] = LandedValue(schedulePersist(key, payload, epoch), fresh, HLClock.now())
     fetchedAt[key.persistentHash] = HLClock.now()
     return fresh

@@ -33,15 +33,17 @@ class SWRCache internal constructor(private val database: CacheDatabase) {
     suspend fun write(key: CacheKey, payload: ByteArray, at: Instant = HLClock.now()) =
         snapshots.write(CachedSnapshot(key.persistentHash, payload, at.toEpochMilli()))
 
-    /** Deletes the rows, but for those that outlive a change: they are old from now on, and the next read asks the server. */
-    suspend fun invalidate(keys: List<CacheKey>, now: Instant = HLClock.now()) {
-        val (kept, dropped) = keys.partition { it.outlivesChange }
-        snapshots.delete(dropped.map { it.persistentHash })
-        for (key in kept) {
-            val row = readPayload(key) ?: continue
-            write(key, row.value, at = minOf(row.updatedAt, now.addingTimeInterval(-key.staleAfter - 1)))
-        }
+    /**
+     * After a change the rows are old, not gone: the next read asks the server,
+     * and without a connection they are still there after a restart. Deleted
+     * they made a page say that there is nothing.
+     */
+    suspend fun invalidate(keys: List<CacheKey>, now: Instant = HLClock.now()) = database.withTransaction {
+        for (key in keys) snapshots.age(key.persistentHash, now.addingTimeInterval(-maxOf(key.staleAfter, key.staleAfterWhenEmpty) - 1).toEpochMilli())
     }
+
+    /** For what the person deleted for good. */
+    suspend fun remove(keys: List<CacheKey>) = snapshots.delete(keys.map { it.persistentHash })
 
     /** On sign-out: the next account must never see a row of this one. */
     suspend fun invalidateAll() = snapshots.deleteAll()

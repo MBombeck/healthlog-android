@@ -4,6 +4,7 @@ import android.content.Intent
 import dev.healthlog.android.Answer
 import dev.healthlog.android.TestServer
 import dev.healthlog.android.cache.ReminderLog
+import dev.healthlog.android.cache.CacheKey
 import dev.healthlog.android.cache.SWRCache
 import dev.healthlog.android.context
 import dev.healthlog.android.environment
@@ -11,6 +12,7 @@ import dev.healthlog.android.models.DoseAlarm
 import dev.healthlog.android.models.IntakeStatus
 import dev.healthlog.android.models.ReminderAccess
 import dev.healthlog.android.repositories.MedicationAlreadyTaken
+import dev.healthlog.android.repositories.MedicationsRepository
 import dev.healthlog.android.repositories.OutboxKind
 import dev.healthlog.android.repositories.OutboxQueue
 import dev.healthlog.android.repositories.OutboxStore
@@ -147,9 +149,13 @@ class LocalRemindersTest {
 
     @After
     fun stop() {
+        HLClock.release()
         letGoOfMain()
         main.close()
     }
+
+    @Volatile
+    private var listIsDown = false
 
     /** Taking a dose by hand does not reach the server. */
     @Volatile
@@ -157,7 +163,11 @@ class LocalRemindersTest {
 
     private fun answer(request: RecordedRequest): Answer = when (request.url.encodedPath) {
         "/api/medications/med-1/intake" -> if (isDown) Answer(503) else Answer.data("""{"events":[],"meta":{"total":0,"limit":25,"offset":0}}""")
-        "/api/medications" -> Answer.data("""[{"id":"med-1","name":"Lisinopril","dose":"10 mg","active":true,"schedules":[{"windowStart":"08:00","windowEnd":"09:00","timesOfDay":["08:00"],"rrule":"FREQ=DAILY"}]}]""")
+        "/api/medications" -> if (request.method == "POST") {
+            Answer.data("""{"id":"med-2","name":"Magnesium","dose":"300 mg","active":true,"schedules":[]}""")
+        } else if (listIsDown) {
+            Answer(503)
+        } else Answer.data("""[{"id":"med-1","name":"Lisinopril","dose":"10 mg","active":true,"schedules":[{"windowStart":"08:00","windowEnd":"09:00","timesOfDay":["08:00"],"rrule":"FREQ=DAILY"}]}]""")
         "/api/medications/intake" -> if (request.method == "POST") {
             Answer.data("""{"id":"intake-1","medicationId":"med-1","scheduledFor":"${iso8601(eight)}","takenAt":"${iso8601(eight)}","status":"taken"}""")
         } else {
@@ -174,12 +184,12 @@ class LocalRemindersTest {
     }
 
     /** [files]: where a container keeps what this phone noted. */
-    private fun container(files: File? = null) = InMemoryKeychain(
+    private fun container(files: File? = null, shelf: SWRCache = SWRCache.makeInMemory(context)) = InMemoryKeychain(
         mapOf(KeychainKey.serverURL to server.baseURL.toString(), KeychainKey.authToken to "bearer-a", KeychainKey.refreshToken to "refresh-a", KeychainKey.userID to "user-a"),
     ).let { keychain ->
         AppContainer(
             environment = environment(server), keychain = keychain, defaults = defaults, networkPathMonitor = { it(NetworkPath(true)) },
-            openOutboxStore = { OutboxStore.makeInMemory(context, PlainOutboxPayloads()) }, openCache = { SWRCache.makeInMemory(context) }, webAuthenticationDriver = null,
+            openOutboxStore = { OutboxStore.makeInMemory(context, PlainOutboxPayloads()) }, openCache = { shelf }, webAuthenticationDriver = null,
             filesDirectory = files,
         ).also {
             it.connectLocalReminders(phone)
@@ -204,11 +214,43 @@ class LocalRemindersTest {
 
     @Test
     fun `a dose marked in the app reaches them at once`() = onMain {
+        // Right after midnight eight o'clock is so far ahead that the dose would be an extra one.
+        HLClock.hold(eight.plusSeconds(300), ZoneId.of("UTC"))
         val container = container()
         container.refreshForReminders()
         container.medicationsStore.markIntakeQuick(container.medicationsStore.derivedTodayIntakes.single().id, IntakeStatus.taken)
         container.localReminders?.settle()
         assertEquals(1, phone.last?.resolved?.size)
+    }
+
+    /** The phone still has the plan of the last answer. An empty list nobody confirmed must not take its alarms. */
+    @Test
+    fun `a stored list without a medication silences nothing until the server says so`() = onMain {
+        val shelf = SWRCache.makeInMemory(context)
+        shelf.write(CacheKey.MedicationsList, "[]".encodeToByteArray())
+        listIsDown = true
+        val container = container(shelf = shelf)
+        container.medicationsStore.load(force = true)
+        container.localReminders?.settle()
+        assertEquals(emptyList<String>(), phone.told.toList())
+        listIsDown = false
+        container.medicationsStore.load(force = true)
+        container.localReminders?.settle()
+        assertEquals(listOf("med-1"), phone.last?.medications?.map { it.id })
+    }
+
+    /** The list could not be read, a new medication was entered, and the next start has no connection. */
+    @Test
+    fun `a medication entered beside a list nobody read does not pass for the whole list`() = onMain {
+        val shelf = SWRCache.makeInMemory(context)
+        listIsDown = true
+        val first = container(shelf = shelf)
+        first.medicationsStore.load(force = true)
+        assertEquals(MedicationsStore.WriteOutcome.Success, first.medicationsStore.create(MedicationsRepository.MedicationCreate(name = "Magnesium", dose = "300 mg")))
+        val restarted = container(shelf = shelf)
+        restarted.medicationsStore.load(force = true)
+        restarted.localReminders?.settle()
+        assertEquals(emptyList<String>(), phone.told.toList())
     }
 
     /** The server files it as an extra dose, so the planned one is still to come and rings. Named by the app it is that dose. */

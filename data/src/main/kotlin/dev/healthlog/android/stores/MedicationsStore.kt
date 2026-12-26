@@ -67,6 +67,9 @@ class MedicationsStore(
     /** Until then an empty list means nothing. */
     var hasLoadedMedications by mutableStateOf(false)
         internal set
+
+    /** The list is empty by what is stored alone. The server has not said so in this process. */
+    internal var isEmptyUnconfirmed = false
     var todayIntakes: List<MedicationIntake> by mutableStateOf(emptyList())
         internal set
     var compliance: List<ComplianceDay> by mutableStateOf(emptyList())
@@ -339,6 +342,7 @@ class MedicationsStore(
         dropAnsweredReopenings()
         hasLoadedMedications = true
         isShowingStaleCache = isStale
+        isEmptyUnconfirmed = isStale && rows.isEmpty()
     }
 
     /**
@@ -445,6 +449,7 @@ class MedicationsStore(
         resetDoseConfirmation()
         medications = emptyList()
         hasLoadedMedications = false
+        isEmptyUnconfirmed = false
         todayIntakes = emptyList()
         compliance = emptyList()
         // iOS keeps these two for the next account.

@@ -1,6 +1,7 @@
 package dev.healthlog.android.cache
 
 import dev.healthlog.android.context
+import dev.healthlog.android.models.MetricKind
 import dev.healthlog.android.services.ReachabilityProviding
 import dev.healthlog.android.util.HLClock
 import dev.healthlog.android.util.HLError
@@ -18,6 +19,7 @@ import kotlinx.coroutines.yield
 import org.junit.After
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNull
+import org.junit.Assert.assertTrue
 import org.junit.Before
 import org.junit.Test
 import org.junit.runner.RunWith
@@ -64,15 +66,69 @@ class SWRCoordinatorTest {
         assertEquals(listOf(SWRState.Cached(listOf("a"), age = 3600.0)), read("b"))
     }
 
-    /** The medications: a list that is gone reads as "none" to somebody without a connection. */
+    private fun restarted() = SWRCoordinator(shelf, connection)
+
+    private suspend fun SWRCoordinator.sees(key: CacheKey) = observe<List<String>>(key) { throw HLError.Offline }.toList()
+
+    /** Gone, a list reads as "none" to somebody who starts the app without a connection. In no area does a change delete it. */
     @Test
-    fun `after a change the list is old but still there`() = runBlocking {
+    fun `after a change every list is old, and still there after a restart without a connection`() = runBlocking {
+        val changes = MetricKind.entries.map { MutationKind.MeasurementChange(it) } + listOf(
+            MutationKind.MoodEntryChange, MutationKind.MedicationChange, MutationKind.MedicationIntakeChange, MutationKind.SettingsChange,
+        )
+        val records = listOf(CacheKey.MedicationsList, CacheKey.Allergies, CacheKey.LabsResults, CacheKey.Biomarkers, CacheKey.FamilyHistory, CacheKey.CycleProfile)
+        val keys = (changes.flatMap { it.affectedKeys } + records).distinct()
+        for (key in keys) swr.writeThrough(key, listOf(key.canonicalString))
+        swr.invalidate(keys)
+        connection.online = false
+        val next = restarted()
+        for (key in keys) {
+            assertEquals(listOf(SWRState.Cached(listOf(key.canonicalString), age = maxOf(key.staleAfter, key.staleAfterWhenEmpty) + 1)), next.sees(key))
+        }
+        connection.online = true
+        assertEquals("the server is asked", SWRState.Fresh(listOf("new")), restarted().observe<List<String>>(key) { listOf("new") }.toList().last())
+    }
+
+    /** The page took the entry away. The row still has it, and must not bring it back while the page is there. */
+    @Test
+    fun `whoever has the value does not get the old row back`() = runBlocking {
         read("a")
-        swr.invalidate(listOf(key, CacheKey.HealthScore))
-        assertEquals(SWRState.Fresh(listOf("b")), read("b").last())
         swr.invalidate(listOf(key))
         connection.online = false
-        assertEquals(listOf(SWRState.Cached(listOf("b"), age = 61.0)), read("c"))
+        assertEquals(listOf(SWRState.Empty, SWRState.Failed(HLError.Offline, lastKnown = null)), swr.sees(key))
+        connection.online = true
+        read("b")
+        connection.online = false
+        assertEquals(listOf(SWRState.Cached(listOf("b"), age = 0.0)), swr.sees(key))
+    }
+
+    @Test
+    fun `a page that was not open yet falls back on the old row`() = runBlocking {
+        read("a")
+        val next = restarted()
+        next.invalidate(listOf(key))
+        connection.online = false
+        assertEquals(listOf(SWRState.Cached(listOf("a"), age = 61.0)), next.sees(key))
+    }
+
+    /** An empty answer counts as new for longer. The first reading ends that too. */
+    @Test
+    fun `an empty list is old after a change as well`() = runBlocking {
+        val series = CacheKey.MeasurementSeries(MetricKind.weight, 30)
+        shelf.write(series, "[]".encodeToByteArray())
+        restarted().invalidate(listOf(series))
+        val age = HLClock.now().epochSecond - checkNotNull(shelf.readPayload(series)).updatedAt.epochSecond
+        assertTrue("$age", age > series.staleAfterWhenEmpty)
+    }
+
+    @Test
+    fun `what was deleted for good leaves nothing behind`() = runBlocking {
+        read("a")
+        swr.remove(listOf(key))
+        assertEquals(0, shelf.rowCount())
+        read("b")
+        swr.invalidateAll()
+        assertEquals("nor does the end of the account", 0, shelf.rowCount())
     }
 
     @Test

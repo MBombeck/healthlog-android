@@ -71,9 +71,15 @@ internal suspend fun MedicationsStore.adoptUpdated(updated: Medication, sessionL
     writeListThrough(sessionLease)
 }
 
+/** A list that was never read holds no more than what was changed here. Stored it would pass for the whole one, and the reminders of the others would go. */
+private suspend fun MedicationsStore.storeList() {
+    val swr = swr ?: return
+    if (hasLoadedMedications) swr.writeThrough(CacheKey.MedicationsList, medications) else swr.invalidate(listOf(CacheKey.MedicationsList))
+}
+
 private suspend fun MedicationsStore.writeListThrough(sessionLease: AuthenticatedSessionLease) {
     swr?.let {
-        it.writeThrough(CacheKey.MedicationsList, medications)
+        storeList()
         sessionLease.requireCurrent()
         it.invalidate(planSiblingKeys)
         sessionLease.requireCurrent()
@@ -104,7 +110,7 @@ suspend fun MedicationsStore.archive(id: String, now: Instant = HLClock.now()): 
     bumpMutationGeneration()
     medications = medications.map { if (it.id == id) archiving(original, at = now) else it }
     swr?.let {
-        it.writeThrough(CacheKey.MedicationsList, medications)
+        storeList()
         if (!authenticatedEffectIsCurrent(sessionLease)) return canceled
         it.invalidate(planSiblingKeys)
         if (!authenticatedEffectIsCurrent(sessionLease)) return canceled
@@ -141,7 +147,7 @@ suspend fun MedicationsStore.archive(id: String, now: Instant = HLClock.now()): 
 private suspend fun MedicationsStore.putBack(original: Medication, sessionLease: AuthenticatedSessionLease) {
     bumpMutationGeneration()
     medications = medications.map { if (it.id == original.id) original else it }
-    swr?.writeThrough(CacheKey.MedicationsList, medications)
+    storeList()
     if (authenticatedEffectIsCurrent(sessionLease)) reconcileSpeziSchedulerIfAvailable()
 }
 
@@ -186,7 +192,7 @@ suspend fun MedicationsStore.endMedication(id: String, on: Instant = HLClock.now
     medications = medications.map { if (it.id == id) it.endingCourse(result, now = on) else it }
     reconcileSpeziSchedulerIfAvailable()
     val swr = swr ?: return WriteOutcome.Success
-    swr.writeThrough(CacheKey.MedicationsList, medications)
+    storeList()
     if (!authenticatedEffectIsCurrent(sessionLease)) return canceled
     swr.invalidate(listOf(todayIntakesKey) + planSiblingKeys)
     return if (authenticatedEffectIsCurrent(sessionLease)) WriteOutcome.Success else canceled

@@ -7,6 +7,7 @@ import mockwebserver3.Dispatcher
 import mockwebserver3.MockResponse
 import mockwebserver3.MockWebServer
 import mockwebserver3.RecordedRequest
+import okio.Buffer
 import org.junit.rules.ExternalResource
 
 /** What a test server answers. */
@@ -29,6 +30,10 @@ class TestServer : ExternalResource() {
     @Volatile
     var answer: (RecordedRequest) -> Answer = { Answer(404) }
 
+    /** The bytes of a picture, in place of the text of an [answer] that is a 200. */
+    @Volatile
+    var picture: ByteArray? = null
+
     val baseURL: URL
         get() = checkNotNull(url("http://${server.hostName}:${server.port}"))
 
@@ -40,7 +45,9 @@ class TestServer : ExternalResource() {
         server.dispatcher = object : Dispatcher() {
             override fun dispatch(request: RecordedRequest): MockResponse {
                 requests += request
+                val picture = picture
                 val answer = answer(request)
+                if (picture != null) return MockResponse.Builder().setHeader("Content-Type", "image/jpeg").body(Buffer().write(picture)).build()
                 return MockResponse.Builder().code(answer.status).setHeader("Content-Type", "application/json").body(answer.body)
                     .apply { answer.headers.forEach { (name, value) -> setHeader(name, value) } }
                     .build()

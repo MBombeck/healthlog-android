@@ -1,5 +1,7 @@
 package dev.healthlog.android.repositories
 
+import dev.healthlog.android.models.IntakeSlotAttribution
+import dev.healthlog.android.models.MedicationIntake
 import dev.healthlog.android.util.KeyedDecodingContainer
 import dev.healthlog.android.util.iso8601WithFractional
 import dev.healthlog.android.util.timeIntervalSince
@@ -45,8 +47,8 @@ sealed interface IntakeAnsweredSlot {
  * `forceSlotInstant`. Further ahead it is an extra dose and the slot stays open.
  */
 object DoseTakeRule {
-    /** Seconds. */
-    const val pinReach = 6.0 * 60 * 60
+    /** How far ahead of a take a pin reaches, in seconds. */
+    const val pinReach = IntakeSlotAttribution.nearSlotCeilingMinutes * 60
 
     /** How long before its time a dose is due by default, in seconds. */
     const val dueLead = 60.0 * 60
@@ -134,11 +136,15 @@ object OwnDoseWrite {
 
     /**
      * A dose announced as recorded was given up by the outbox: it was never
-     * saved and is open again. iOS also says whether the write was to change a
-     * take into a skip; here such a change never waits, so it cannot be given up.
+     * saved and is open again. The second says which take stands there as before
+     * when the write was to change that one into a skip.
      */
     @Volatile
-    var onGivenUp: (suspend (Dose) -> Unit)? = null
+    var onGivenUp: (suspend (Dose, MedicationAlreadyTaken?) -> Unit)? = null
+
+    /** A corrected time or a released pin that had waited has landed: the row, what it says now, and the dose it was on. */
+    @Volatile
+    var onEdited: (suspend (String, MedicationIntake, Instant?) -> Unit)? = null
 
     /** Null for an extra dose: the planned one is still open. */
     fun dose(medicationId: String, sent: Instant?, pin: Instant?, answered: IntakeAnsweredSlot, skipped: Boolean): Dose? {

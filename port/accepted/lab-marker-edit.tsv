@@ -1,0 +1,132 @@
+# englishDark
+16 152 370 15	role=staticText label=Identity heading=True
+32 203 338 20	id=biomarker.editor.name role=textField label=Name value=LDL-Cholesterin actionable=True
+32 263 338 20	id=biomarker.editor.unit role=textField label=e.g. mg/L value=mg/dl actionable=True
+32 303 338 44	id=labs.unit.none role=switch label=No unit value=0 actionable=True
+32 363 338 51	id=biomarker.editor.unit.lockedHint role=staticText label=Once this marker holds numeric readings, its unit stays as it is. The stored values would otherwise be shown in a new unit without being converted.
+32 451 338 20	id=biomarker.editor.panel role=textField label=Panel (optional) value=Lipids actionable=True
+16 507 370 15	role=staticText label=Reference range heading=True
+32 558 338 20	id=biomarker.editor.lowerBound role=textField label=Reference low actionable=True
+32 618 338 20	id=biomarker.editor.upperBound role=textField label=Reference high value=116 actionable=True
+16 674 370 15	role=staticText label=Context heading=True
+32 706 338 42	id=biomarker.editor.context role=textField label=Notes about this biomarker (optional) actionable=True
+32 789 338 28	id=biomarker.editor.hidden role=switch label=Hidden value=0 actionable=True
+32 841 338 33	role=staticText label=A hidden marker is no longer offered when logging a value. Its existing results are kept.
+143 90 115 20	role=staticText label=Edit biomarker heading=True
+16 78 44 44	id=hl.sheet.close role=button label=Cancel actionable=True
+342 78 44 44	id=hl.sheet.confirm role=button label=Save actionable=True
+16 152 370 15	text=Identity lines=1
+32 203 338 20	text=LDL-Cholesterin lines=1
+32 263 338 20	text=mg/dl lines=1
+32 316 51 18	text=No unit lines=1
+32 363 338 51	text=Once this marker holds numeric readings, its unit stays as it is. The stored values would otherwise be shown in a new unit without being converted. lines=3
+32 451 338 20	text=Lipids lines=1
+16 507 370 15	text=Reference range lines=1
+32 558 338 20	lines=1
+32 558 338 20	text=Reference low lines=1
+32 618 338 20	text=116 lines=1
+16 674 370 15	text=Context lines=1
+32 706 338 42	lines=1
+32 717 338 20	text=Notes about this biomarker (optional) lines=1
+32 794 50 18	text=Hidden lines=1
+32 841 338 33	text=A hidden marker is no longer offered when logging a value. Its existing results are kept. lines=2
+143 90 115 20	text=Edit biomarker lines=1
+# germanLargestFont
+16 152 370 30	role=staticText label=Bezeichnung heading=True
+32 228 338 35	id=biomarker.editor.name role=textField label=Name value=LDL-Cholesterin actionable=True
+32 310 338 35	id=biomarker.editor.unit role=textField label=z. B. mg/L value=mg/dl actionable=True
+32 360 338 44	id=labs.unit.none role=switch label=Keine Einheit value=0 actionable=True
+32 420 338 203	id=biomarker.editor.unit.lockedHint role=staticText label=Sobald dieser Marker Werte hat, bleibt seine Einheit, wie sie ist. Sonst würden die gespeicherten Werte in einer neuen Einheit angezeigt, ohne umgerechnet zu werden.
+32 670 338 35	id=biomarker.editor.panel role=textField label=Panel (optional) value=Lipide actionable=True
+16 737 370 30	role=staticText label=Referenzbereich heading=True
+32 813 338 35	id=biomarker.editor.lowerBound role=textField label=Referenz unten actionable=True
+32 894 338 35	id=biomarker.editor.upperBound role=textField label=Referenz oben value=116 actionable=True
+16 961 370 30	role=staticText label=Kontext heading=True
+32 1007 338 72	id=biomarker.editor.context role=textField label=Notizen zu diesem Biomarker (optional) actionable=True
+32 1117 338 32	id=biomarker.editor.hidden role=switch label=Ausgeblendet value=0 actionable=True
+32 1171 338 134	role=staticText label=Ein ausgeblendeter Marker wird beim Erfassen nicht mehr angeboten. Seine bisherigen Werte bleiben erhalten.
+160 90 82 20	role=staticText label=Biomarker heading=True
+16 78 44 44	id=hl.sheet.close role=button label=Abbrechen actionable=True
+342 78 44 44	id=hl.sheet.confirm role=button label=Speichern actionable=True
+16 152 370 30	text=Bezeichnung lines=1
+32 228 338 35	text=LDL-Cholesterin lines=1
+32 310 338 35	text=mg/dl lines=1
+32 366 155 32	text=Keine Einheit lines=1
+32 420 338 203	text=Sobald dieser Marker Werte hat, bleibt seine Einheit, wie sie ist. Sonst würden die gespeicherten Werte in einer neuen Einheit angezeigt, ohne umgerechnet zu werden. lines=6
+32 670 338 35	text=Lipide lines=1
+16 737 370 30	text=Referenzbereich lines=1
+32 813 338 35	lines=1
+32 813 338 35	text=Referenz unten lines=1
+32 894 338 35	text=116 lines=1
+16 961 370 30	text=Kontext lines=1
+32 1007 338 72	lines=1
+32 1007 338 72	text=Notizen zu diesem Biomarker (optional) lines=2
+32 1117 166 32	text=Ausgeblendet lines=1
+32 1171 338 134	text=Ein ausgeblendeter Marker wird beim Erfassen nicht mehr angeboten. Seine bisherigen Werte bleiben erhalten. lines=4
+160 90 82 20	text=Biomarker lines=1
+# germanLight
+16 152 370 15	role=staticText label=Bezeichnung heading=True
+32 203 338 20	id=biomarker.editor.name role=textField label=Name value=LDL-Cholesterin actionable=True
+32 263 338 20	id=biomarker.editor.unit role=textField label=z. B. mg/L value=mg/dl actionable=True
+32 303 338 44	id=labs.unit.none role=switch label=Keine Einheit value=0 actionable=True
+32 363 338 69	id=biomarker.editor.unit.lockedHint role=staticText label=Sobald dieser Marker Werte hat, bleibt seine Einheit, wie sie ist. Sonst würden die gespeicherten Werte in einer neuen Einheit angezeigt, ohne umgerechnet zu werden.
+32 469 338 20	id=biomarker.editor.panel role=textField label=Panel (optional) value=Lipide actionable=True
+16 525 370 15	role=staticText label=Referenzbereich heading=True
+32 576 338 20	id=biomarker.editor.lowerBound role=textField label=Referenz unten actionable=True
+32 636 338 20	id=biomarker.editor.upperBound role=textField label=Referenz oben value=116 actionable=True
+16 692 370 15	role=staticText label=Kontext heading=True
+32 724 338 42	id=biomarker.editor.context role=textField label=Notizen zu diesem Biomarker (optional) actionable=True
+32 807 338 28	id=biomarker.editor.hidden role=switch label=Ausgeblendet value=0 actionable=True
+32 859 338 51	role=staticText label=Ein ausgeblendeter Marker wird beim Erfassen nicht mehr angeboten. Seine bisherigen Werte bleiben erhalten.
+160 90 82 20	role=staticText label=Biomarker heading=True
+16 78 44 44	id=hl.sheet.close role=button label=Abbrechen actionable=True
+342 78 44 44	id=hl.sheet.confirm role=button label=Speichern actionable=True
+16 152 370 15	text=Bezeichnung lines=1
+32 203 338 20	text=LDL-Cholesterin lines=1
+32 263 338 20	text=mg/dl lines=1
+32 316 91 18	text=Keine Einheit lines=1
+32 363 338 69	text=Sobald dieser Marker Werte hat, bleibt seine Einheit, wie sie ist. Sonst würden die gespeicherten Werte in einer neuen Einheit angezeigt, ohne umgerechnet zu werden. lines=4
+32 469 338 20	text=Lipide lines=1
+16 525 370 15	text=Referenzbereich lines=1
+32 576 338 20	lines=1
+32 576 338 20	text=Referenz unten lines=1
+32 636 338 20	text=116 lines=1
+16 692 370 15	text=Kontext lines=1
+32 724 338 42	lines=1
+32 735 338 20	text=Notizen zu diesem Biomarker (optional) lines=1
+32 812 98 18	text=Ausgeblendet lines=1
+32 859 338 51	text=Ein ausgeblendeter Marker wird beim Erfassen nicht mehr angeboten. Seine bisherigen Werte bleiben erhalten. lines=3
+160 90 82 20	text=Biomarker lines=1
+# koreanLight
+16 152 370 19	role=staticText label=기본 정보 heading=True
+32 208 338 20	id=biomarker.editor.name role=textField label=이름 value=LDL-Cholesterin actionable=True
+32 268 338 20	id=biomarker.editor.unit role=textField label=예: mg/L value=mg/dl actionable=True
+32 307 338 44	id=labs.unit.none role=switch label=단위 없음 value=0 actionable=True
+32 370 338 37	id=biomarker.editor.unit.lockedHint role=staticText label=이 지표에 기록된 값이 있으면 단위는 그대로 유지돼요. 그렇지 않으면 저장된 값이 변환되지 않은 채 새 단위로 표시돼요.
+32 447 338 25	id=biomarker.editor.panel role=textField label=패널 (선택) value=지질 actionable=True
+16 504 370 19	role=staticText label=참고 범위 heading=True
+32 558 338 25	id=biomarker.editor.lowerBound role=textField label=참고 하한 actionable=True
+32 621 338 20	id=biomarker.editor.upperBound role=textField label=참고 상한 value=116 actionable=True
+16 675 370 19	role=staticText label=맥락 heading=True
+32 711 338 42	id=biomarker.editor.context role=textField label=이 바이오마커에 대한 메모 (선택) actionable=True
+32 794 338 28	id=biomarker.editor.hidden role=switch label=숨김 value=0 actionable=True
+32 846 338 37	role=staticText label=숨긴 항목은 값을 기록할 때 더 이상 표시되지 않아요. 기존 결과는 유지돼요.
+144 87 114 25	role=staticText label=바이오마커 편집 heading=True
+16 78 44 44	id=hl.sheet.close role=button label=취소 actionable=True
+342 78 44 44	id=hl.sheet.confirm role=button label=저장 actionable=True
+16 152 370 19	text=기본 정보 lines=1
+32 208 338 20	text=LDL-Cholesterin lines=1
+32 268 338 20	text=mg/dl lines=1
+32 318 59 22	text=단위 없음 lines=1
+32 370 338 37	text=이 지표에 기록된 값이 있으면 단위는 그대로 유지돼요. 그렇지 않으면 저장된 값이 변환되지 않은 채 새 단위로 표시돼요. lines=2
+32 447 338 25	text=지질 lines=1
+16 504 370 19	text=참고 범위 lines=1
+32 558 338 25	lines=1
+32 558 338 25	text=참고 하한 lines=1
+32 621 338 20	text=116 lines=1
+16 675 370 19	text=맥락 lines=1
+32 711 338 42	lines=1
+32 719 338 25	text=이 바이오마커에 대한 메모 (선택) lines=1
+32 797 28 22	text=숨김 lines=1
+32 846 338 37	text=숨긴 항목은 값을 기록할 때 더 이상 표시되지 않아요. 기존 결과는 유지돼요. lines=2
+144 87 114 25	text=바이오마커 편집 lines=1

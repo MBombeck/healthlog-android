@@ -87,6 +87,8 @@ data class CreateShareLinkBody(
     /** Ahead of now, 90 days at most. */
     val expiresAt: String,
     val selection: ReportSelection,
+    /** The visit whose open questions the link shows, fixed when it is made. Not sent at all when there is none. */
+    val encounterId: String? = null,
 ) {
     internal object Serializer : HandWrittenCodable<CreateShareLinkBody>("CreateShareLinkBody") {
         override fun init(c: KeyedDecodingContainer): CreateShareLinkBody = throw SerializationException("CreateShareLinkBody is only written")
@@ -97,6 +99,7 @@ data class CreateShareLinkBody(
             if (value.rangeEnd == null) c.encodeNil("rangeEnd") else c.encode(value.rangeEnd, "rangeEnd")
             c.encode(value.expiresAt, "expiresAt")
             c.encode(value.selection, "selection")
+            c.encodeIfPresent(value.encounterId, "encounterId")
         }
     }
 }

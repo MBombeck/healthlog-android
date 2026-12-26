@@ -3,6 +3,7 @@ package dev.healthlog.android.models
 import dev.healthlog.android.util.HandWrittenCodable
 import dev.healthlog.android.util.KeyedDecodingContainer
 import dev.healthlog.android.util.stringValue
+import dev.healthlog.android.util.trimmingWhitespacesAndNewlines
 import dev.healthlog.android.util.tryDecode
 import kotlinx.serialization.KSerializer
 import kotlinx.serialization.Serializable
@@ -99,6 +100,8 @@ data class ServerCapabilities(
         /** In the order in which they are shown. */
         val groupDescriptors: List<Group> = emptyList(),
         val leaves: List<String> = emptyList(),
+        /** The server's name of each part, by its id, in the language of the app. Only shown: what is kept and sent is the id. Empty from an older server. */
+        val labels: Map<String, String> = emptyMap(),
     ) {
         /** The ids alone. */
         val groups: List<String> = groupDescriptors.map { it.id }
@@ -112,7 +115,13 @@ data class ServerCapabilities(
 
         /** An older server sends its id alone. */
         @Serializable(with = Group.Serializer::class)
-        data class Group(val id: String, val leaves: List<String> = emptyList(), val declaredSensitive: Boolean? = null) {
+        data class Group(
+            val id: String,
+            val leaves: List<String> = emptyList(),
+            val declaredSensitive: Boolean? = null,
+            /** Its name in the language of the app. */
+            val label: String? = null,
+        ) {
             /** Unless the server says that it is not. */
             val isSensitive: Boolean
                 get() = declaredSensitive != false
@@ -125,7 +134,12 @@ data class ServerCapabilities(
                     val element = input.decodeJsonElement()
                     element.stringValue?.let { return Group(id = it) }
                     val c = KeyedDecodingContainer(element as? JsonObject ?: throw SerializationException("a group is a word or an object"), input.json)
-                    return Group(id = c.decode<String>("id"), leaves = c.words("leaves"), declaredSensitive = c.tryDecode<Boolean>("sensitive"))
+                    return Group(
+                        id = c.decode<String>("id"),
+                        leaves = c.words("leaves"),
+                        declaredSensitive = c.tryDecode<Boolean>("sensitive"),
+                        label = c.tryDecode<String>("label").shown(),
+                    )
                 }
 
                 override fun serialize(encoder: Encoder, value: Group) = throw SerializationException("only read")
@@ -140,10 +154,18 @@ data class ServerCapabilities(
                 selectionVersion = c.tryDecode<Int>("selectionVersion") ?: 0,
                 groupDescriptors = c.lossy<Group>("groups"),
                 leaves = c.words("leaves"),
+                labels = c.names("labels"),
             )
         }
     }
 }
+
+/** One without words is none. */
+private fun String?.shown(): String? = this?.trimmingWhitespacesAndNewlines()?.ifEmpty { null }
+
+/** A broken name costs itself and never the others. */
+private fun KeyedDecodingContainer.names(forKey: String): Map<String, String> =
+    (values[forKey] as? JsonObject).orEmpty().mapNotNull { (id, name) -> name.stringValue.shown()?.let { id to it } }.toMap()
 
 private fun KeyedDecodingContainer.words(forKey: String): List<String> = tryDecode<List<String>>(forKey).orEmpty()
 

@@ -206,13 +206,27 @@ internal fun MedicationsRepository.noteTakenElsewhere(medicationId: String, sent
     )
 }
 
+/** A correction met another dose: the slot is done, so no surface goes on offering it. */
+internal suspend fun MedicationsRepository.noteTakeHeld(already: MedicationAlreadyTaken, medicationId: String, slotAt: Instant) {
+    ownDoseLedger.record(
+        ResolvedDose(
+            medicationId = medicationId, slotAt = slotAt, takenAt = already.takenAt, source = already.source, outcome = MedicationIntakeOutcome.taken,
+        ),
+    )
+    OwnDoseWrite.announce(OwnDoseWrite.Dose(medicationId = medicationId, slots = listOf(slotAt), taken = true))
+}
+
 /**
  * The doses that wait and the notes about them belong together. The process may
  * have ended between the two: then a dose that waits would show as open, and
  * one that landed as waiting for ever. Asked once, before anything is sent.
  */
 suspend fun MedicationsRepository.reconcileOwnDoseNotes(owner: String?) {
-    val waiting = outbox.snapshot().filter { it.kind in takeKinds && !it.delivered && it.ownerUserID == owner }
+    val rows = outbox.snapshot()
+    val takes = rows.filter { it.kind in takeKinds && !it.delivered && it.ownerUserID == owner }
+    val waiting = rows.leavingOutTakenBack().filter { it in takes }
+    // One that is taken back must not stand as taken until its undo is through.
+    (takes - waiting.toSet()).forEach { ownDoseLedger.settleOwnWrite(writeKey = it.idempotencyKey, landed = false) }
     val noted = ownDoseLedger.read().mapNotNull { it.writeKey }.toSet()
     for (op in waiting.filter { it.idempotencyKey !in noted }) {
         tryOrNull { OutboxQueue.Payloads.decode<OutboxQueue.Payloads.ReminderIntake>(op.payload).entry }
@@ -227,11 +241,17 @@ suspend fun MedicationsRepository.reconcileOwnDoseNotes(owner: String?) {
 }
 
 /** The outbox is done with a dose: landed it stays resolved, given up it is open again. A key without a note changes nothing. */
-suspend fun MedicationsRepository.settleOwnDose(writeKey: String, landed: Boolean) {
+suspend fun MedicationsRepository.settleOwnDose(
+    writeKey: String,
+    landed: Boolean,
+    /** The take the write was to change into a skip. */
+    replacedTake: SeenIntake? = null,
+) {
     val noted = ownDoseLedger.read().firstOrNull { it.writeKey == writeKey }
     ownDoseLedger.settleOwnWrite(writeKey = writeKey, landed = landed)
     if (noted == null || landed) return
-    OwnDoseWrite.onGivenUp?.invoke(OwnDoseWrite.Dose(medicationId = noted.medicationId, slots = listOf(noted.slotAt), taken = noted.wasTaken))
+    val standing = replacedTake?.let { MedicationAlreadyTaken(takenAt = it.takenAt, source = null) }
+    OwnDoseWrite.onGivenUp?.invoke(OwnDoseWrite.Dose(medicationId = noted.medicationId, slots = listOf(noted.slotAt), taken = noted.wasTaken), standing)
 }
 
 /**
@@ -383,8 +403,12 @@ private suspend fun MedicationsRepository.postBulkIntakeInternal(
             throw MedicationAlreadyTaken(takenAt = takenAt, source = first.takenVia, slot = first.slot)
         }
         // The server refused the entry. Sending it again would get the same answer.
-        val notTracked = first.reason == HLError.medicationIntakeNotTrackedReason
-        throw HLError.Server(422, if (notTracked) HLError.medicationIntakeNotTrackedCode else null, first.reason ?: "intake_rejected")
+        val code = when (first.reason) {
+            HLError.medicationIntakeNotTrackedReason -> HLError.medicationIntakeNotTrackedCode
+            HLError.intakeKeyReusedReason -> HLError.intakeKeyReusedCode
+            else -> null
+        }
+        throw HLError.Server(422, code, first.reason ?: "intake_rejected")
     }
     val receipt = ReminderIntakeReceipt(rowID = first.rowID, syncVersion = first.rowSyncVersion, slot = first.slot)
     if (entry.skipped) refuseStraySkip(entry.medicationId, named = entry.scheduledFor, receipt, writeKey = idempotencyKey.raw)
@@ -456,7 +480,7 @@ data class ReminderIntakeReceipt(
     val slot: IntakeAnsweredSlot = IntakeAnsweredSlot.Unstated,
 )
 
-// inlined: cancelQueuedReminderIntake: takeBackOwnDose, which also finds a dose that was sent after all
+// inlined: cancelQueuedReminderIntake: takeBack, which also finds a dose that was sent after all
 // inlined: correctQueuedOwnDose: noteOwnWrite, a write has one note and the answer replaces it
 // omitted: appleHealth: doses of Apple Health's own medication list; Health Connect has none
 // omitted: externalId: read by the sync of Apple Health's doses

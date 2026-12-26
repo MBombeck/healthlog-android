@@ -4,6 +4,7 @@ import dev.healthlog.android.CoreVectors.compare
 import dev.healthlog.android.services.MedicationReminderCompletion
 import dev.healthlog.android.services.MedicationReminderCompletion.ResolvedSlot
 import dev.healthlog.android.services.MedicationReminderSlot
+import dev.healthlog.android.widgetshared.MedicationReminderClock
 import org.junit.Test
 
 /** When the phone rings and which slot an answer names, against the iOS code: seven pairs of zones, both nights on which the clocks change. */
@@ -19,7 +20,7 @@ class ReminderVectorTest {
             "pin" to booking.pin,
             "takenAt" to booking.takenAt(now = at.plusSeconds(90 * 60)),
             "takenEarly" to booking.takenAt(now = at.minusSeconds(90 * 60)),
-            "accountSlot" to MedicationReminderSlot.accountSlot(at, deviceTimeZone = device, accountTimeZone = account),
+            "rings" to MedicationReminderClock(account = account, device = device).rings(slot = at),
         )
     }
 
@@ -29,16 +30,23 @@ class ReminderVectorTest {
         mapOf("resolved" to MedicationReminderCompletion.occurrenceIsResolved("m1", row.instant("at"), slots, row.zone("device"), row.zone("account")))
     }
 
+    /** Living in the zone of the phone, and landed there an hour ago. */
     @Test
-    fun `what rings in the next two days`() = compare("reminders", "alarms", "plan") { row ->
+    fun `what rings in the next two days, and for which slot`() = compare("reminders", "alarms", "plan") { row ->
         val medication = row.medication()
+        val account = row.zone("account")
         val alarms = DoseAlarmPlan.plan(
             listOf(medication),
             now = row.instant("now"),
             deviceTimeZone = row.zone("device"),
-            accountTimeZone = row.zone("account"),
+            accountTimeZone = account,
+            travels = listOfNotNull(row.instantOrNull("landed")?.let { MedicationReminderClock.Travel(at = it, from = account.id) }),
             resolved = listOf(ResolvedSlot(medicationId = "m1", scheduledAt = row.instant("slot"))),
         )
-        mapOf("reminds" to MedicationReminderDeliveryPolicy.plansLocalReminder(medication), "rings" to alarms.map { it.occurrence })
+        mapOf(
+            "reminds" to MedicationReminderDeliveryPolicy.plansLocalReminder(medication),
+            "rings" to alarms.map { it.occurrence },
+            "slots" to alarms.map { it.slot },
+        )
     }
 }

@@ -2,10 +2,13 @@ package dev.healthlog.android.stores
 
 import dev.healthlog.android.Answer
 import dev.healthlog.android.models.labs.BiomarkerCreate
+import dev.healthlog.android.models.labs.BiomarkerPatch
 import dev.healthlog.android.models.labs.LabRangeStatus
 import dev.healthlog.android.models.labs.LabResultCreate
+import dev.healthlog.android.models.records.RecordPatchField
 import dev.healthlog.android.repositories.LabsRepository
 import dev.healthlog.android.repositories.OutboxKind
+import dev.healthlog.android.screens.labs.LabsChangesDismissStore
 import kotlinx.coroutines.CoroutineScope
 import mockwebserver3.RecordedRequest
 import org.junit.Assert.assertEquals
@@ -133,6 +136,28 @@ class LabsStoreTests : StoreTest() {
         assertEquals(listOf(OutboxKind.createLab, OutboxKind.createBiomarker), world.outbox.snapshot().map { it.kind })
     }
 
+    @Test
+    fun `without the server a deleted value comes back, a marker takes its change and goes with its values`() = onMain {
+        serve(
+            values(row("new", "Glucose", day = "2026-06-12", marker = "bm"), row("mid", "Iron", day = "2026-06-11"), row("old", "Glucose", marker = "bm")),
+            markers = catalogue(marker("bm", "Glucose")),
+        )
+        store.load()
+        server.answer = { Answer(503) }
+        store.deleteLab("mid", undoMessage = "removed")
+        undo.performUndo()
+        assertEquals(listOf("new", "mid", "old"), store.labs.map { it.id })
+        assertEquals(3, store.total)
+        assertEquals(emptyList<String>(), store.pendingRestoreIDs)
+        assertTrue(store.updateBiomarker("bm", BiomarkerPatch(name = "Fasting glucose", lowerBound = RecordPatchField.Set(70.0), context = RecordPatchField.Clear)))
+        assertEquals("Fasting glucose" to 70.0, store.biomarkers.single().let { it.name to it.lowerBound })
+        assertTrue(store.deleteBiomarker("bm"))
+        assertEquals(emptyList<String>(), store.biomarkers.map { it.id })
+        assertEquals("the server deletes them with it", listOf("mid"), store.labs.map { it.id })
+        assertEquals(1, store.total)
+        assertNull(store.lastError)
+    }
+
     // MARK: - The page
 
     @Test
@@ -165,6 +190,13 @@ class LabsStoreTests : StoreTest() {
         assertEquals("Iron status", store.markerSections.first().title)
         assertEquals(LabRangeStatus.below, store.markerSections.first().status)
         assertEquals(listOf("Zinc"), store.markerSections.last().entries.map { it.name })
+    }
+
+    @Test
+    fun `a closed notice about the last report goes with the account`() {
+        LabsChangesDismissStore.setDismissedPanelDate("2026-11-18")
+        store.clearOnLogout()
+        assertEquals(null, LabsChangesDismissStore.dismissedPanelDate())
     }
 
     // MARK: - Markers that became one

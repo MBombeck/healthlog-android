@@ -33,6 +33,7 @@ import dev.healthlog.android.designsystem.hlAnimation
 import dev.healthlog.android.designsystem.localizedString
 import dev.healthlog.android.designsystem.swiftUISmooth
 import dev.healthlog.android.models.Medication
+import dev.healthlog.android.models.shownDose
 
 object CollapsedMedicationsSection {
     /** The one control of a row. */
@@ -107,7 +108,7 @@ fun HiddenMedicationsSection(medications: List<Medication>, isExpanded: Boolean,
         countAccessibilityLabel = localizedString("medications.section.hidden.count_a11y %@", "${medications.size}"),
         isExpanded = isExpanded,
         onExpandedChange = onExpandedChange,
-        detail = { it.dose },
+        detail = { it.shownDose },
         action = {
             CollapsedMedicationsSection.RowAction(
                 systemImage = "eye",

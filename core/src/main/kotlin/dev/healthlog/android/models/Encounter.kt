@@ -31,7 +31,13 @@ data class EncounterDTO(
     val preparation: EncounterPreparation? = null,
     /** The series it is a session of. */
     val series: EncounterSeriesRef? = null,
+    /** See [VisitQuestionsContract]. Null from a server without them. */
+    val questions: List<VisitQuestion>? = null,
 ) {
+    /** From `UnifiedSharingStore+VisitWindow.swift`. */
+    val hasOpenQuestions: Boolean
+        get() = questions?.any { !it.done } == true
+
     @Serializable
     data class Practitioner(val name: String? = null, val specialty: String? = null, val practice: String? = null)
 
@@ -44,6 +50,7 @@ data class EncounterDTO(
             practitioner = tryOrNull { c.decodeIfPresent<Practitioner>("practitioner") },
             preparation = tryOrNull { c.decodeIfPresent<EncounterPreparation>("preparation") },
             series = tryOrNull { c.decodeIfPresent<EncounterSeriesRef>("series") },
+            questions = tryOrNull { c.decodeIfPresent<List<VisitQuestion>>(VisitQuestionsContract.field) },
         )
     }
 }

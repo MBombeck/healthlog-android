@@ -182,7 +182,9 @@ HealthLogTests/Intents/MarkMedicationTakenOfflineTests.swift	HealthLog/DesignSys
 HealthLogTests/Konto/AccountDeletionGraceTests.swift	HealthLog/Models/AccountDeletion.swift	12	open
 HealthLogTests/Konto/FitbitRemovalTests.swift	HealthLog/Models/MedicationEfficacy+Segmented.swift	10	open
 HealthLogTests/Konto/SsoSecondFactorDecodeTests.swift	HealthLog/Models/Auth/AccountSecurityBodies.swift	4	open
-HealthLogTests/Labs/BiomarkerExplainerTests.swift	HealthLog/Screens/Labs/BiomarkerExplainer.swift	7	open
+HealthLogTests/Labs/BiomarkerExplainerTests.swift	HealthLog/Screens/Labs/BiomarkerExplainer.swift	7	transferred
+HealthLogTests/Labs/BiomarkerSeriesTests.swift	HealthLog/Screens/Labs/BiomarkerSeries.swift	13	transferred
+HealthLogTests/Labs/LabRangeScaleTests.swift	HealthLog/Screens/Labs/LabRangeBar.swift	14	transferred
 HealthLogTests/Labs/LabReadingMarkersTests.swift	HealthLog/Stores/LabsStore+MarkerIndex.swift	4	open
 HealthLogTests/Labs/LabReportParserTests.swift	HealthLog/Services/Vision/LabReportParser.swift	19	open
 HealthLogTests/Labs/LabSectionTests.swift	HealthLog/Services/Vision/LabSpecimen.swift	8	open

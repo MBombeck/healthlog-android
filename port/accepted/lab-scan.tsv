@@ -1,0 +1,64 @@
+# englishDark
+16 144 155 24	role=staticText label=Scan a lab report
+16 172 370 58	role=staticText label=Photograph a lab report to record several readings at once. You check every reading before anything is saved.
+16 234 370 58	role=staticText label=The photo or PDF goes to your HealthLog and the AI set up there to be read, and is deleted afterwards. Only what you check and confirm is saved.
+16 308 370 48	id=labs.scan.capture role=button label=Scan with camera actionable=True
+16 364 370 48	id=labs.scan.library role=button label=Choose from library actionable=True
+16 420 370 48	id=labs.ocr.choose.pdf role=button label=Choose PDF actionable=True
+141 90 121 20	role=staticText label=Scan lab report heading=True
+16 78 44 44	id=hl.sheet.close role=button label=Close actionable=True
+16 144 155 24	text=Scan a lab report lines=1
+16 172 370 58	text=Photograph a lab report to record several readings at once. You check every reading before anything is saved. lines=3
+16 234 370 58	text=The photo or PDF goes to your HealthLog and the AI set up there to be read, and is deleted afterwards. Only what you check and confirm is saved. lines=3
+145 322 141 20	text=Scan with camera lines=1
+139 378 157 20	text=Choose from library lines=1
+166 434 97 20	text=Choose PDF lines=1
+141 90 121 20	text=Scan lab report lines=1
+# germanLargestFont
+16 144 334 41	role=staticText label=Laborbericht scannen
+16 189 370 176	role=staticText label=Fotografiere einen Laborbericht, um mehrere Werte auf einmal zu erfassen. Du prüfst jeden Wert, bevor etwas gespeichert wird.
+16 369 370 212	role=staticText label=Das Foto oder PDF geht zum Lesen an dein HealthLog und die dort eingestellte KI und wird danach gelöscht. Gespeichert wird nur, was du prüfst und bestätigst.
+16 597 370 48	id=labs.scan.capture role=button label=Mit Kamera scannen actionable=True
+16 653 370 48	id=labs.scan.library role=button label=Aus Mediathek wählen actionable=True
+16 709 370 48	id=labs.ocr.choose.pdf role=button label=PDF wählen actionable=True
+114 90 174 20	role=staticText label=Laborbericht scannen heading=True
+16 78 44 44	id=hl.sheet.close role=button label=Schließen actionable=True
+16 144 334 41	text=Laborbericht scannen lines=1
+16 189 370 176	text=Fotografiere einen Laborbericht, um mehrere Werte auf einmal zu erfassen. Du prüfst jeden Wert, bevor etwas gespeichert wird. lines=5
+16 369 370 212	text=Das Foto oder PDF geht zum Lesen an dein HealthLog und die dort eingestellte KI und wird danach gelöscht. Gespeichert wird nur, was du prüfst und bestätigst. lines=6
+88 604 269 35	text=Mit Kamera scannen lines=1
+52 660 297 35	text=Aus Mediathek wählen lines=1
+143 716 155 35	text=PDF wählen lines=1
+114 90 174 20	text=Laborbericht scannen lines=1
+# germanLight
+16 144 201 24	role=staticText label=Laborbericht scannen
+16 172 370 58	role=staticText label=Fotografiere einen Laborbericht, um mehrere Werte auf einmal zu erfassen. Du prüfst jeden Wert, bevor etwas gespeichert wird.
+16 234 370 58	role=staticText label=Das Foto oder PDF geht zum Lesen an dein HealthLog und die dort eingestellte KI und wird danach gelöscht. Gespeichert wird nur, was du prüfst und bestätigst.
+16 308 370 48	id=labs.scan.capture role=button label=Mit Kamera scannen actionable=True
+16 364 370 48	id=labs.scan.library role=button label=Aus Mediathek wählen actionable=True
+16 420 370 48	id=labs.ocr.choose.pdf role=button label=PDF wählen actionable=True
+114 90 174 20	role=staticText label=Laborbericht scannen heading=True
+16 78 44 44	id=hl.sheet.close role=button label=Schließen actionable=True
+16 144 201 24	text=Laborbericht scannen lines=1
+16 172 370 58	text=Fotografiere einen Laborbericht, um mehrere Werte auf einmal zu erfassen. Du prüfst jeden Wert, bevor etwas gespeichert wird. lines=3
+16 234 370 58	text=Das Foto oder PDF geht zum Lesen an dein HealthLog und die dort eingestellte KI und wird danach gelöscht. Gespeichert wird nur, was du prüfst und bestätigst. lines=3
+134 322 162 20	text=Mit Kamera scannen lines=1
+128 378 179 20	text=Aus Mediathek wählen lines=1
+168 434 93 20	text=PDF wählen lines=1
+114 90 174 20	text=Laborbericht scannen lines=1
+# koreanLight
+16 144 140 30	role=staticText label=검사 결과지 스캔
+16 178 370 42	role=staticText label=검사 결과지를 촬영해 여러 측정값을 한 번에 기록하세요. 저장하기 전에 모든 측정값을 직접 확인해요.
+16 224 370 62	role=staticText label=사진이나 PDF는 읽기를 위해 내 HealthLog와 거기에 설정된 AI로 전송되고, 그 후 삭제돼요. 내가 확인하고 승인한 내용만 저장돼요.
+16 302 370 48	id=labs.scan.capture role=button label=카메라로 스캔 actionable=True
+16 358 370 48	id=labs.scan.library role=button label=보관함에서 선택 actionable=True
+16 414 370 48	id=labs.ocr.choose.pdf role=button label=PDF 선택 actionable=True
+142 87 118 25	role=staticText label=검사 결과지 스캔 heading=True
+16 78 44 44	id=hl.sheet.close role=button label=닫기 actionable=True
+16 144 140 30	text=검사 결과지 스캔 lines=1
+16 178 370 42	text=검사 결과지를 촬영해 여러 측정값을 한 번에 기록하세요. 저장하기 전에 모든 측정값을 직접 확인해요. lines=2
+16 224 370 62	text=사진이나 PDF는 읽기를 위해 내 HealthLog와 거기에 설정된 AI로 전송되고, 그 후 삭제돼요. 내가 확인하고 승인한 내용만 저장돼요. lines=3
+166 313 98 25	text=카메라로 스캔 lines=1
+161 369 114 25	text=보관함에서 선택 lines=1
+180 425 68 25	text=PDF 선택 lines=1
+142 87 118 25	text=검사 결과지 스캔 lines=1

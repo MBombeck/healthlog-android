@@ -1,0 +1,182 @@
+# englishDark
+16 132 370 222	id=labs.clinicalSignals.changes role=other
+32 163 270 18	role=staticText label=What changed since your last panel heading=True
+326 148 44 44	id=labs.clinicalSignals.dismiss role=button label=Dismiss actionable=True
+32 204 249 18	role=staticText label=Latest Nov 18, 2026 vs Oct 28, 2026
+32 242 338 44	role=staticText label=LDL-Cholesterin. 131 mg/dl. ↑ +7, before 124. Above range, Above range
+32 302 338 44	role=staticText label=TSH. 0.034 mIU/l. ↓ -0.005, before 0.039. Below range, Below range
+16 374 370 201	id=labs.biomarkerCatalogErrorState role=other
+148 433 105 20	role=staticText label=Couldn’t load heading=True
+32 462 338 38	role=staticText label=Your lab results are current, only new readings can't be linked to a biomarker right now.
+41 512 320 48	id=async.list.error.retry role=button label=Try again actionable=True
+16 596 370 32	id=labs.screen.sortModeSwitch role=other
+16 596 370 32	role=other label=Sort labs
+16 596 185 32	role=button label=By type actionable=True selected=True
+201 596 185 32	role=button label=Chronological actionable=True
+16 656 370 15	role=staticText label=Fettstoffwechsel heading=True
+32 687 338 44	id=labs.byType.item role=button label=LDL-Cholesterin, 131 mg/dl, Above range, Above range actionable=True
+16 763 370 15	role=staticText label=Niere heading=True
+32 794 338 44	id=labs.byType.item role=button label=Kreatinin, 0.93 mg/dl, In range, In range actionable=True
+16 870 370 15	role=staticText label=Schilddrüse heading=True
+157 74 87 20	role=staticText label=Lab results heading=True
+16 62 44 44	id=BackButton role=button label=Back actionable=True
+298 62 44 44	id=labs.toolbar.more role=button label=More actionable=True
+342 62 44 44	id=labs.toolbar.add role=button label=Add result actionable=True
+32 163 270 18	text=What changed since your last panel lines=1
+32 204 249 18	text=Latest Nov 18, 2026 vs Oct 28, 2026 lines=1
+32 247 114 18	text=LDL-Cholesterin lines=1
+32 267 93 14	text=↑ +7, before 124 lines=1
+296 247 74 18	text=131 mg/dl lines=1
+297 267 73 14	text=Above range lines=1
+32 307 30 18	text=TSH lines=1
+32 327 131 14	text=↓ -0.005, before 0.039 lines=1
+286 307 84 18	text=0.034 mIU/l lines=1
+298 327 72 14	text=Below range lines=1
+148 433 105 20	text=Couldn’t load lines=1
+32 462 338 38	text=Your lab results are current, only new readings can't be linked to a biomarker right now. lines=2
+177 526 74 20	text=Try again lines=1
+85 604 47 15	text=By type lines=1
+252 604 84 15	text=Chronological lines=1
+16 656 370 15	text=Fettstoffwechsel lines=1
+32 692 114 18	text=LDL-Cholesterin lines=1
+32 712 129 14	text=6 values, Nov 18, 2026 lines=1
+296 692 74 18	text=131 mg/dl lines=1
+297 712 73 14	text=Above range lines=1
+16 763 370 15	text=Niere lines=1
+32 799 63 18	text=Kreatinin lines=1
+32 819 120 14	text=1 value, Nov 18, 2026 lines=1
+291 799 79 18	text=0.93 mg/dl lines=1
+323 819 47 14	text=In range lines=1
+16 870 370 15	text=Schilddrüse lines=1
+157 74 87 20	text=Lab results lines=1
+# germanLargestFont
+16 132 370 577	id=labs.clinicalSignals.changes role=other
+32 148 338 104	role=staticText label=Was sich seit deinem letzten Befund geändert hat heading=True
+32 260 64 64	id=labs.clinicalSignals.dismiss role=button label=Ausblenden actionable=True
+32 336 338 68	role=staticText label=Aktuell 18. Nov. 2026 vs. 28. Okt. 2026
+32 425 338 130	role=staticText label=LDL-Cholesterin. 131 mg/dl. ↑ +7, vorher 124. Über Bereich, Über Bereich
+32 571 338 130	role=staticText label=TSH. 0,034 mIU/l. ↓ -0,005, vorher 0,039. Unter Bereich, Unter Bereich
+16 729 370 354	id=labs.biomarkerCatalogErrorState role=other
+79 788 245 35	role=staticText label=Konnte nicht laden heading=True
+32 831 338 176	role=staticText label=Deine Laborwerte sind aktuell, nur neue Werte lassen sich gerade nicht mit einem Biomarker verknüpfen.
+41 1019 320 48	id=async.list.error.retry role=button label=Erneut versuchen actionable=True
+155 74 91 20	role=staticText label=Laborwerte heading=True
+16 62 44 44	id=BackButton role=button label=Zurück actionable=True
+298 62 44 44	id=labs.toolbar.more role=button label=Mehr actionable=True
+342 62 44 44	id=labs.toolbar.add role=button label=Wert hinzufügen actionable=True
+32 148 338 104	text=Was sich seit deinem letzten Befund geändert hat lines=3
+32 336 338 68	text=Aktuell 18. Nov. 2026 vs. 28. Okt. 2026 lines=2
+32 425 195 32	text=LDL-Cholesterin lines=1
+32 459 168 29	text=↑ +7, vorher 124 lines=1
+32 492 129 32	text=131 mg/dl lines=1
+58 526 139 29	text=Über Bereich lines=1
+32 571 52 32	text=TSH lines=1
+32 605 239 29	text=↓ -0,005, vorher 0,039 lines=1
+32 638 146 32	text=0,034 mIU/l lines=1
+58 672 147 29	text=Unter Bereich lines=1
+79 788 245 35	text=Konnte nicht laden lines=1
+32 831 338 176	text=Deine Laborwerte sind aktuell, nur neue Werte lassen sich gerade nicht mit einem Biomarker verknüpfen. lines=5
+105 1026 231 35	text=Erneut versuchen lines=1
+155 74 91 20	text=Laborwerte lines=1
+# germanLight
+16 132 370 222	id=labs.clinicalSignals.changes role=other
+32 165 270 15	role=staticText label=Was sich seit deinem letzten Befund geändert hat heading=True
+326 148 44 44	id=labs.clinicalSignals.dismiss role=button label=Ausblenden actionable=True
+32 204 266 18	role=staticText label=Aktuell 18. Nov. 2026 vs. 28. Okt. 2026
+32 242 338 44	role=staticText label=LDL-Cholesterin. 131 mg/dl. ↑ +7, vorher 124. Über Bereich, Über Bereich
+32 302 338 44	role=staticText label=TSH. 0,034 mIU/l. ↓ -0,005, vorher 0,039. Unter Bereich, Unter Bereich
+16 374 370 221	id=labs.biomarkerCatalogErrorState role=other
+127 433 147 20	role=staticText label=Konnte nicht laden heading=True
+32 462 338 58	role=staticText label=Deine Laborwerte sind aktuell, nur neue Werte lassen sich gerade nicht mit einem Biomarker verknüpfen.
+41 532 320 48	id=async.list.error.retry role=button label=Erneut versuchen actionable=True
+16 616 370 32	id=labs.screen.sortModeSwitch role=other
+16 616 370 32	role=other label=Laborwerte sortieren
+16 616 185 32	role=button label=Nach Typ actionable=True selected=True
+201 616 185 32	role=button label=Chronologisch actionable=True
+16 676 370 15	role=staticText label=Fettstoffwechsel heading=True
+32 707 338 44	id=labs.byType.item role=button label=LDL-Cholesterin, 131 mg/dl, Über Bereich, Über Bereich actionable=True
+16 783 370 15	role=staticText label=Niere heading=True
+32 814 338 44	id=labs.byType.item role=button label=Kreatinin, 0,93 mg/dl, Im Bereich, Im Bereich actionable=True
+16 890 370 15	role=staticText label=Schilddrüse heading=True
+155 74 91 20	role=staticText label=Laborwerte heading=True
+16 62 44 44	id=BackButton role=button label=Zurück actionable=True
+298 62 44 44	id=labs.toolbar.more role=button label=Mehr actionable=True
+342 62 44 44	id=labs.toolbar.add role=button label=Wert hinzufügen actionable=True
+32 165 270 15	text=Was sich seit deinem letzten Befund geändert hat lines=1
+32 204 266 18	text=Aktuell 18. Nov. 2026 vs. 28. Okt. 2026 lines=1
+32 247 114 18	text=LDL-Cholesterin lines=1
+32 267 94 14	text=↑ +7, vorher 124 lines=1
+296 247 74 18	text=131 mg/dl lines=1
+295 267 75 14	text=Über Bereich lines=1
+32 307 30 18	text=TSH lines=1
+32 327 132 14	text=↓ -0,005, vorher 0,039 lines=1
+286 307 84 18	text=0,034 mIU/l lines=1
+291 327 79 14	text=Unter Bereich lines=1
+127 433 147 20	text=Konnte nicht laden lines=1
+32 462 338 58	text=Deine Laborwerte sind aktuell, nur neue Werte lassen sich gerade nicht mit einem Biomarker verknüpfen. lines=3
+144 546 140 20	text=Erneut versuchen lines=1
+79 624 58 15	text=Nach Typ lines=1
+250 624 87 15	text=Chronologisch lines=1
+16 676 370 15	text=Fettstoffwechsel lines=1
+32 712 114 18	text=LDL-Cholesterin lines=1
+32 732 129 14	text=6 Werte, 18. Nov. 2026 lines=1
+296 712 74 18	text=131 mg/dl lines=1
+295 732 75 14	text=Über Bereich lines=1
+16 783 370 15	text=Niere lines=1
+32 819 63 18	text=Kreatinin lines=1
+32 839 119 14	text=1 Wert, 18. Nov. 2026 lines=1
+291 819 79 18	text=0,93 mg/dl lines=1
+309 839 61 14	text=Im Bereich lines=1
+16 890 370 15	text=Schilddrüse lines=1
+155 74 91 20	text=Laborwerte lines=1
+# koreanLight
+16 132 370 226	id=labs.clinicalSignals.changes role=other
+32 160 270 22	role=staticText label=지난 검사 이후 달라진 점 heading=True
+326 148 44 44	id=labs.clinicalSignals.dismiss role=button label=닫기 actionable=True
+32 204 284 22	role=staticText label=최근 2026년 11월 18일 vs 2026년 10월 28일
+32 246 338 44	role=staticText label=LDL-Cholesterin. 131 mg/dl. ↑ +7, 이전 124. 범위 위, 범위 위
+32 306 338 44	role=staticText label=TSH. 0.034 mIU/l. ↓ -0.005, 이전 0.039. 범위 아래, 범위 아래
+16 378 370 210	id=labs.biomarkerCatalogErrorState role=other
+152 437 98 25	role=staticText label=불러오지 못함 heading=True
+32 470 338 42	role=staticText label=검사 결과는 최신 상태예요. 다만 지금은 새 측정값을 바이오마커에 연결할 수 없어요.
+41 524 320 48	id=async.list.error.retry role=button label=다시 시도 actionable=True
+16 608 370 32	id=labs.screen.sortModeSwitch role=other
+16 608 370 32	role=other label=검사 정렬
+16 608 185 32	role=button label=유형별 actionable=True selected=True
+201 608 185 32	role=button label=시간순 actionable=True
+16 668 370 15	role=staticText label=Fettstoffwechsel heading=True
+32 700 338 44	id=labs.byType.item role=button label=LDL-Cholesterin, 131 mg/dl, 범위 위, 범위 위 actionable=True
+16 776 370 15	role=staticText label=Niere heading=True
+32 807 338 44	id=labs.byType.item role=button label=Kreatinin, 0.93 mg/dl, 범위 내, 범위 내 actionable=True
+16 883 370 15	role=staticText label=Schilddrüse heading=True
+167 71 67 25	role=staticText label=검사 결과 heading=True
+16 62 44 44	id=BackButton role=button label=뒤로 actionable=True
+298 62 44 44	id=labs.toolbar.more role=button label=더 보기 actionable=True
+342 62 44 44	id=labs.toolbar.add role=button label=결과 추가 actionable=True
+32 160 270 22	text=지난 검사 이후 달라진 점 lines=1
+32 204 284 22	text=최근 2026년 11월 18일 vs 2026년 10월 28일 lines=1
+32 249 114 18	text=LDL-Cholesterin lines=1
+32 269 79 18	text=↑ +7, 이전 124 lines=1
+296 249 74 18	text=131 mg/dl lines=1
+333 269 37 18	text=범위 위 lines=1
+32 309 30 18	text=TSH lines=1
+32 329 117 18	text=↓ -0.005, 이전 0.039 lines=1
+286 309 84 18	text=0.034 mIU/l lines=1
+322 329 48 18	text=범위 아래 lines=1
+152 437 98 25	text=불러오지 못함 lines=1
+32 470 338 42	text=검사 결과는 최신 상태예요. 다만 지금은 새 측정값을 바이오마커에 연결할 수 없어요. lines=2
+181 536 67 25	text=다시 시도 lines=1
+91 615 36 19	text=유형별 lines=1
+276 615 36 19	text=시간순 lines=1
+16 668 370 15	text=Fettstoffwechsel lines=1
+32 703 114 18	text=LDL-Cholesterin lines=1
+32 723 132 18	text=값 6개, 2026년 11월 18일 lines=1
+296 703 74 18	text=131 mg/dl lines=1
+333 723 37 18	text=범위 위 lines=1
+16 776 370 15	text=Niere lines=1
+32 810 63 18	text=Kreatinin lines=1
+32 830 130 18	text=값 1개, 2026년 11월 18일 lines=1
+291 810 79 18	text=0.93 mg/dl lines=1
+333 830 37 18	text=범위 내 lines=1
+16 883 370 15	text=Schilddrüse lines=1
+167 71 67 25	text=검사 결과 lines=1

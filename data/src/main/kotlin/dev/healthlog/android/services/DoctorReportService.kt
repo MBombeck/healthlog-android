@@ -15,6 +15,7 @@ class DoctorReportService(private val api: APIClientProtocol) {
         selection: ReportSelection,
         practiceName: String? = null,
         range: HealthRecordExportRequest.Range? = null,
+        encounterID: String? = null,
     ): ByteArray {
         val body = HealthRecordExportRequest(
             format = ReportFormat.pdf,
@@ -22,6 +23,7 @@ class DoctorReportService(private val api: APIClientProtocol) {
             range = range ?: HealthRecordExportRequest.Range(days = days),
             locale = locale,
             practiceName = practiceName,
+            encounterId = encounterID,
         )
         val request = APIRequest<ByteArray>(
             method = HTTPMethod.post,

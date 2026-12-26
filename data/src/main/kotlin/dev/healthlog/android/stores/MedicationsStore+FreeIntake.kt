@@ -11,7 +11,6 @@ import dev.healthlog.android.stores.MedicationsStore.WriteOutcome
 import dev.healthlog.android.util.Calendar
 import dev.healthlog.android.util.HLClock
 import dev.healthlog.android.util.HLError
-import dev.healthlog.android.util.addingTimeInterval
 import dev.healthlog.android.util.tryOrNull
 import java.time.Instant
 import kotlin.time.Duration.Companion.seconds
@@ -56,13 +55,11 @@ suspend fun MedicationsStore.logIntakeFree(
     }
 }
 
-/** The open slots of a day. Null when the server could not be asked: that says nothing about the day. */
+/** The open slots of a day and of the hours beside it. Null when the server could not be asked: that says nothing about the day. */
 suspend fun MedicationsStore.daySlots(medicationId: String, day: Instant): List<IntakeSlotAttribution.DaySlot>? {
-    val calendar = Calendar(profileTimeZone)
-    val start = calendar.startOfDay(day)
-    val end = calendar.dateByAddingDays(1, to = start)
-    val ledger = tryOrNull { repo.doseHistory(medicationID = medicationId, from = start, to = end.addingTimeInterval(-1.0)) } ?: return null
-    return IntakeSlotAttribution.openDaySlots(ledger.rows)
+    val (from, to) = IntakeSlotAttribution.window(day, Calendar(profileTimeZone))
+    val ledger = tryOrNull { repo.doseHistory(medicationID = medicationId, from = from, to = to, withEarlierSlots = true) } ?: return null
+    return IntakeSlotAttribution.openDaySlots(ledger)
 }
 
 /** The same for the form, which has to tell "none" from "not known". Nobody waits for it longer than two seconds. */
@@ -73,12 +70,13 @@ suspend fun MedicationsStore.formDaySlots(`for`: Medication, day: Instant): Inta
 }
 
 /**
- * Today's open slots for a tap on Taken without an open row. Null for one taken
+ * The open slots a tap on Taken without an open row may be for. Null for one taken
  * as needed, and when the read fails or takes longer than two seconds.
  */
 suspend fun MedicationsStore.adHocDaySlots(`for`: Medication, now: Instant = HLClock.now()): List<IntakeSlotAttribution.DaySlot>? {
     if (!IntakeSlotAttribution.hasPlan(`for`)) return null
     return withTimeoutOrNull(2.seconds) { daySlots(medicationId = `for`.id, day = now) }
+        ?.let { IntakeSlotAttribution.inReach(it, takenAt = now, Calendar(profileTimeZone)) }
 }
 
 fun MedicationsStore.Companion.resolvedSlot(answered: IntakeAnsweredSlot, namedSlot: Boolean, rowScheduledAt: Instant): Instant? =
@@ -86,3 +84,4 @@ fun MedicationsStore.Companion.resolvedSlot(answered: IntakeAnsweredSlot, namedS
 
 // omitted: noteResolvedSlot, noteAnsweredSlot, refreshResolvedSlotsAfterWrite, refreshResolvedBeyondToday: silence reminders of other days, which LocalReminderFeed does
 // omitted: refreshResolvedSlotsBeyondToday: silences the reminders of other days, in LocalReminderFeed; port/request-differences.tsv names its request
+// inlined: dayRead: formDaySlots

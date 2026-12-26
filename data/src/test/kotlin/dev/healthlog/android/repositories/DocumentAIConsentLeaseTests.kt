@@ -1,6 +1,8 @@
 package dev.healthlog.android.repositories
 
 import dev.healthlog.android.Answer
+import dev.healthlog.android.models.AIProvider
+import dev.healthlog.android.models.AIProviderConfig
 import dev.healthlog.android.models.EmptyPayload
 import dev.healthlog.android.models.documents.DocumentAIConsentError
 import dev.healthlog.android.models.documents.DocumentChatError
@@ -9,6 +11,7 @@ import dev.healthlog.android.services.APIClientProtocol
 import dev.healthlog.android.services.APIRequest
 import dev.healthlog.android.services.KeychainKey
 import dev.healthlog.android.stores.StoreTest
+import dev.healthlog.android.stores.resolveDocumentAIConsentScope
 import dev.healthlog.android.thrownBy
 import dev.healthlog.android.util.HTTPURLResponse
 import java.util.concurrent.atomic.AtomicReference
@@ -19,6 +22,7 @@ import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.consumeAsFlow
 import kotlinx.coroutines.flow.toList
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
 import org.junit.Test
 
@@ -40,6 +44,21 @@ class DocumentAIConsentLeaseTests : StoreTest() {
         """data: {"type":"done","conversationId":"c1","messageId":"m1"}""",
     )
     private val chat = Answer(200, chatLines.joinToString("") { "$it\n\n" }, headers = mapOf("Content-Type" to "text/event-stream"))
+
+    @Test
+    fun `the consent for the server and the one for a provider do not stand in for each other`() {
+        fun scope(config: AIProviderConfig, managed: Boolean = false, provider: Boolean = false) =
+            resolveDocumentAIConsentScope(config, hasServerManagedConsent = managed, hasConfiguredProviderConsent = provider)
+        val managed = AIProviderConfig(aiAvailable = true, managedBy = "server")
+        assertEquals(DocumentAIConsentLease.Scope.ServerManaged, scope(managed, managed = true))
+        assertNull(scope(managed, provider = true))
+        val unknown = AIProviderConfig(provider = "FUTURE_OAUTH", aiAvailable = true, managedBy = "user")
+        assertEquals(DocumentAIConsentLease.Scope.ServerManaged, scope(unknown, managed = true))
+        val own = AIProviderConfig(provider = "ANTHROPIC", hasAnthropicKey = true)
+        assertEquals(DocumentAIConsentLease.Scope.ServerProvider(AIProvider.anthropic.rawValue), scope(own, provider = true))
+        assertNull(scope(own, managed = true))
+        for (nothing in listOf(own.copy(aiAvailable = false, managedBy = "user"), AIProviderConfig())) assertNull(scope(nothing, managed = true, provider = true))
+    }
 
     @Test
     fun `without a consent nothing that reads a document reaches the wire`() = onMain {

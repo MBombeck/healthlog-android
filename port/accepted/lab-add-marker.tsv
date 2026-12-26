@@ -1,0 +1,216 @@
+# englishDark
+16 152 370 15	role=staticText label=Biomarker heading=True
+32 183 338 44	id=labs.add.biomarker role=other
+32 196 130 18	role=staticText label=Catalog biomarker
+230 195 140 20	role=button label=Catalog biomarker value=LDL-Cholesterin actionable=True
+32 256 29 18	role=staticText label=Unit
+69 255 44 20	role=staticText label=mg/dl
+32 315 338 20	id=labs.add.printedUnit role=textField label=Unit as printed, if different value=mmol/l actionable=True
+32 369 71 32	role=other label=Other units
+32 369 71 32	id=labs.add.markerUnit role=button label=mmol/l actionable=True selected=True
+32 438 138 15	role=staticText label=1 mmol/l = 38.67 mg/dl
+32 496 107 18	role=staticText label=Reference high
+147 495 24 20	role=staticText label=116
+16 559 370 15	role=staticText label=Measurement heading=True
+32 597 338 32	id=labs.form.resultType.picker role=other
+32 597 338 32	role=other label=Result type
+32 597 169 32	role=button label=Numeric actionable=True selected=True
+201 597 169 32	role=button label=Qualitative actionable=True
+32 662 278 20	id=labs.add.value role=textField label=Value value=3 actionable=True
+318 662 52 20	role=staticText label=mmol/l
+32 716 338 34	id=labs.add.takenAt role=other
+32 724 60 18	role=staticText label=Taken at
+147 716 128 34	role=button label=Nov 30, 2026 actionable=True
+279 716 91 34	role=button label=10:41 AM actionable=True
+16 787 370 15	role=staticText label=Note heading=True
+32 819 338 42	id=labs.add.note role=textField label=Note (optional) actionable=True
+32 894 338 44	id=labs.add.saveAndNext role=button label=Save & next value, The sample date stays. actionable=True
+160 90 82 20	role=staticText label=Add result heading=True
+16 78 44 44	id=hl.sheet.close role=button label=Cancel actionable=True
+342 78 44 44	id=hl.sheet.confirm role=button label=Add actionable=True
+16 152 370 15	text=Biomarker lines=1
+32 196 130 18	text=Catalog biomarker lines=1
+230 195 124 20	text=LDL-Cholesterin lines=1
+32 256 29 18	text=Unit lines=1
+69 255 44 20	text=mg/dl lines=1
+32 315 338 20	text=mmol/l lines=1
+44 376 47 18	text=mmol/l lines=1
+32 438 138 15	text=1 mmol/l = 38.67 mg/dl lines=1
+32 496 107 18	text=Reference high lines=1
+147 495 24 20	text=116 lines=1
+16 559 370 15	text=Measurement lines=1
+90 605 53 15	text=Numeric lines=1
+253 605 65 15	text=Qualitative lines=1
+32 662 278 20	text=3 lines=1
+318 662 52 20	text=mmol/l lines=1
+32 724 60 18	text=Taken at lines=1
+159 723 104 20	text=Nov 30, 2026 lines=1
+291 723 67 20	text=10:41 AM lines=1
+16 787 370 15	text=Note lines=1
+32 819 338 42	lines=1
+32 830 338 20	text=Note (optional) lines=1
+70 899 125 18	text=Save & next value lines=1
+70 919 131 14	text=The sample date stays. lines=1
+160 90 82 20	text=Add result lines=1
+# germanLargestFont
+16 152 370 30	role=staticText label=Biomarker heading=True
+32 198 338 69	id=labs.add.biomarker role=other
+32 198 226 32	role=staticText label=Katalog-Biomarker
+32 234 227 32	role=button label=Katalog-Biomarker value=LDL-Cholesterin actionable=True
+32 282 82 32	role=staticText label=Einheit
+32 319 72 35	role=staticText label=mg/dl
+32 374 338 35	id=labs.add.printedUnit role=textField label=Einheit laut Befund, falls anders value=mmol/l actionable=True
+32 431 103 40	role=other label=Weitere Einheiten
+32 431 103 40	id=labs.add.markerUnit role=button label=mmol/l actionable=True selected=True
+32 496 247 30	role=staticText label=1 mmol/l = 38,67 mg/dl
+32 549 173 32	role=staticText label=Referenz oben
+32 586 38 35	role=staticText label=116
+16 652 370 30	role=staticText label=Messwert heading=True
+32 704 338 32	id=labs.form.resultType.picker role=other
+32 704 338 32	role=other label=Ergebnistyp
+32 704 169 32	role=button label=Numerisch actionable=True selected=True
+201 704 169 32	role=button label=Qualitativ actionable=True
+32 763 245 35	id=labs.add.value role=textField label=Wert value=3 actionable=True
+285 763 85 35	role=staticText label=mmol/l
+32 818 338 79	id=labs.add.takenAt role=other
+32 818 144 32	role=staticText label=Erhoben am
+32 854 200 43	role=button label=30. Nov. 2026 actionable=True
+236 854 86 43	role=button label=10:41 actionable=True
+16 929 370 30	role=staticText label=Notiz heading=True
+32 975 338 72	id=labs.add.note role=textField label=Notiz (optional) actionable=True
+32 1079 338 114	id=labs.add.saveAndNext role=button label=Speichern & nächster Wert, Das Probendatum bleibt stehen. actionable=True
+155 90 91 20	role=staticText label=Neuer Wert heading=True
+16 78 44 44	id=hl.sheet.close role=button label=Abbrechen actionable=True
+342 78 44 44	id=hl.sheet.confirm role=button label=Hinzufügen actionable=True
+16 152 370 30	text=Biomarker lines=1
+32 198 226 32	text=Katalog-Biomarker lines=1
+32 234 199 32	text=LDL-Cholesterin lines=1
+32 282 82 32	text=Einheit lines=1
+32 319 72 35	text=mg/dl lines=1
+32 374 338 35	text=mmol/l lines=1
+44 435 79 32	text=mmol/l lines=1
+32 496 247 30	text=1 mmol/l = 38,67 mg/dl lines=1
+32 549 173 32	text=Referenz oben lines=1
+32 586 38 35	text=116 lines=1
+16 652 370 30	text=Messwert lines=1
+84 713 65 15	text=Numerisch lines=1
+258 713 56 15	text=Qualitativ lines=1
+32 763 245 35	text=3 lines=1
+285 763 85 35	text=mmol/l lines=1
+32 818 144 32	text=Erhoben am lines=1
+44 858 176 35	text=30. Nov. 2026 lines=1
+248 858 62 35	text=10:41 lines=1
+16 929 370 30	text=Notiz lines=1
+32 975 338 72	lines=1
+32 994 338 35	text=Notiz (optional) lines=1
+32 1130 319 32	text=Speichern & nächster Wert lines=1
+32 1164 331 29	text=Das Probendatum bleibt stehen. lines=1
+155 90 91 20	text=Neuer Wert lines=1
+# germanLight
+16 152 370 15	role=staticText label=Biomarker heading=True
+32 183 338 44	id=labs.add.biomarker role=other
+32 196 132 18	role=staticText label=Katalog-Biomarker
+230 195 140 20	role=button label=Katalog-Biomarker value=LDL-Cholesterin actionable=True
+32 256 48 18	role=staticText label=Einheit
+88 255 44 20	role=staticText label=mg/dl
+32 315 338 20	id=labs.add.printedUnit role=textField label=Einheit laut Befund, falls anders value=mmol/l actionable=True
+32 369 71 32	role=other label=Weitere Einheiten
+32 369 71 32	id=labs.add.markerUnit role=button label=mmol/l actionable=True selected=True
+32 438 138 15	role=staticText label=1 mmol/l = 38,67 mg/dl
+32 496 103 18	role=staticText label=Referenz oben
+143 495 24 20	role=staticText label=116
+16 559 370 15	role=staticText label=Messwert heading=True
+32 597 338 32	id=labs.form.resultType.picker role=other
+32 597 338 32	role=other label=Ergebnistyp
+32 597 169 32	role=button label=Numerisch actionable=True selected=True
+201 597 169 32	role=button label=Qualitativ actionable=True
+32 662 278 20	id=labs.add.value role=textField label=Wert value=3 actionable=True
+318 662 52 20	role=staticText label=mmol/l
+32 716 338 34	id=labs.add.takenAt role=other
+32 724 85 18	role=staticText label=Erhoben am
+171 716 132 34	role=button label=30. Nov. 2026 actionable=True
+308 716 62 34	role=button label=10:41 actionable=True
+16 787 370 15	role=staticText label=Notiz heading=True
+32 819 338 42	id=labs.add.note role=textField label=Notiz (optional) actionable=True
+32 894 338 44	id=labs.add.saveAndNext role=button label=Speichern & nächster Wert, Das Probendatum bleibt stehen. actionable=True
+155 90 91 20	role=staticText label=Neuer Wert heading=True
+16 78 44 44	id=hl.sheet.close role=button label=Abbrechen actionable=True
+342 78 44 44	id=hl.sheet.confirm role=button label=Hinzufügen actionable=True
+16 152 370 15	text=Biomarker lines=1
+32 196 132 18	text=Katalog-Biomarker lines=1
+230 195 124 20	text=LDL-Cholesterin lines=1
+32 256 48 18	text=Einheit lines=1
+88 255 44 20	text=mg/dl lines=1
+32 315 338 20	text=mmol/l lines=1
+44 376 47 18	text=mmol/l lines=1
+32 438 138 15	text=1 mmol/l = 38,67 mg/dl lines=1
+32 496 103 18	text=Referenz oben lines=1
+143 495 24 20	text=116 lines=1
+16 559 370 15	text=Messwert lines=1
+83 605 67 15	text=Numerisch lines=1
+257 605 57 15	text=Qualitativ lines=1
+32 662 278 20	text=3 lines=1
+318 662 52 20	text=mmol/l lines=1
+32 724 85 18	text=Erhoben am lines=1
+183 723 108 20	text=30. Nov. 2026 lines=1
+320 723 38 20	text=10:41 lines=1
+16 787 370 15	text=Notiz lines=1
+32 819 338 42	lines=1
+32 830 338 20	text=Notiz (optional) lines=1
+70 899 189 18	text=Speichern & nächster Wert lines=1
+70 919 180 14	text=Das Probendatum bleibt stehen. lines=1
+155 90 91 20	text=Neuer Wert lines=1
+# koreanLight
+16 152 370 19	role=staticText label=바이오마커 heading=True
+32 187 338 44	id=labs.add.biomarker role=other
+32 198 128 22	role=staticText label=카탈로그 바이오마커
+230 199 140 20	role=button label=카탈로그 바이오마커 value=LDL-Cholesterin actionable=True
+32 258 28 22	role=staticText label=단위
+68 259 44 20	role=staticText label=mg/dl
+32 318 338 20	id=labs.add.printedUnit role=textField label=보고서에 표기된 단위 (다른 경우) value=mmol/l actionable=True
+32 373 71 32	role=other label=다른 단위
+32 373 71 32	id=labs.add.markerUnit role=button label=mmol/l actionable=True selected=True
+32 441 138 15	role=staticText label=1 mmol/l = 38.67 mg/dl
+32 498 59 22	role=staticText label=참고 상한
+99 499 24 20	role=staticText label=116
+16 563 370 19	role=staticText label=측정값 heading=True
+32 603 338 32	id=labs.form.resultType.picker role=other
+32 603 338 32	role=other label=결과 유형
+32 603 169 32	role=button label=수치 actionable=True selected=True
+201 603 169 32	role=button label=정성 actionable=True
+32 669 278 20	id=labs.add.value role=textField label=값 value=3 actionable=True
+318 669 52 20	role=staticText label=mmol/l
+32 722 338 34	id=labs.add.takenAt role=other
+32 728 59 22	role=staticText label=채취 시각
+115 722 153 34	role=button label=2026년 11월 30일 actionable=True
+272 722 98 34	role=button label=오전 10:41 actionable=True
+16 793 370 19	role=staticText label=메모 heading=True
+32 829 338 42	id=labs.add.note role=textField label=메모 (선택) actionable=True
+32 904 338 44	id=labs.add.saveAndNext role=button label=저장 후 다음 값, 채취 날짜는 그대로 유지돼요. actionable=True
+167 87 67 25	role=staticText label=결과 추가 heading=True
+16 78 44 44	id=hl.sheet.close role=button label=취소 actionable=True
+342 78 44 44	id=hl.sheet.confirm role=button label=추가 actionable=True
+16 152 370 19	text=바이오마커 lines=1
+32 198 128 22	text=카탈로그 바이오마커 lines=1
+230 199 124 20	text=LDL-Cholesterin lines=1
+32 258 28 22	text=단위 lines=1
+68 259 44 20	text=mg/dl lines=1
+32 318 338 20	text=mmol/l lines=1
+44 380 47 18	text=mmol/l lines=1
+32 441 138 15	text=1 mmol/l = 38.67 mg/dl lines=1
+32 498 59 22	text=참고 상한 lines=1
+99 499 24 20	text=116 lines=1
+16 563 370 19	text=측정값 lines=1
+105 610 24 19	text=수치 lines=1
+274 610 24 19	text=정성 lines=1
+32 669 278 20	text=3 lines=1
+318 669 52 20	text=mmol/l lines=1
+32 728 59 22	text=채취 시각 lines=1
+127 727 129 25	text=2026년 11월 30일 lines=1
+284 727 74 25	text=오전 10:41 lines=1
+16 793 370 19	text=메모 lines=1
+32 829 338 42	lines=1
+32 837 338 25	text=메모 (선택) lines=1
+70 905 95 22	text=저장 후 다음 값 lines=1
+70 929 148 18	text=채취 날짜는 그대로 유지돼요. lines=1
+167 87 67 25	text=결과 추가 lines=1

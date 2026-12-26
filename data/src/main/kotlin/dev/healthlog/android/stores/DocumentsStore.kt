@@ -73,6 +73,13 @@ class DocumentsStore(
     var highlightedDocumentId: String? by mutableStateOf(null)
         internal set
 
+    /** Moves with every review that was confirmed, so the open page of the document reads itself again. */
+    var factsRevision by mutableIntStateOf(0)
+        internal set
+
+    /** The preview pictures of the rows. */
+    val thumbnails = DocumentThumbnails()
+
     // @ObservationIgnored
     private var authenticatedSessionRegistry = AuthenticatedSessionLeaseRegistry()
     private var authenticatedSessionOwnerProvider: () -> String? = { "_anonymous" }
@@ -269,6 +276,7 @@ class DocumentsStore(
         // First of all: a request under way holds a lease that may still count.
         invalidateQueries()
         standDown()
+        thumbnails.wipe()
         isDisabled = false
         isLoading = false
         isLoadingMore = false
@@ -294,6 +302,7 @@ class DocumentsStore(
         if (DocumentsRepository.isModuleDisabled(error)) {
             isDisabled = true
             standDown()
+            thumbnails.wipe()
             invalidateQueries()
             isLoading = false
             isLoadingMore = false

@@ -38,7 +38,7 @@
     <plurals name="t_messages_b8bd"><item quantity="many">%1$s mensajes</item><item quantity="one">1 mensaje</item><item quantity="other">%1$s mensajes</item></plurals>
     <string name="t_of_points_earned_5de5">%1$s de %2$s puntos obtenidos</string>
     <string name="t_of_5_97e9">%1$s de 5</string>
-    <plurals name="t_of_your_vitals_are_outside_their_usual_r_1a5a"><item quantity="one">%1$s de tus constantes vitales están hoy fuera de su rango habitual.</item><item quantity="many">%1$s de tus constantes vitales están hoy fuera de su rango habitual.</item><item quantity="other">%1$s de tus constantes vitales están hoy fuera de su rango habitual.</item></plurals>
+    <plurals name="t_of_your_vitals_are_outside_their_usual_r_1a5a"><item quantity="one">%1$s de tus constantes vitales está hoy fuera de su rango habitual.</item><item quantity="many">%1$s de tus constantes vitales están hoy fuera de su rango habitual.</item><item quantity="other">%1$s de tus constantes vitales están hoy fuera de su rango habitual.</item></plurals>
     <string name="t_over_1609">%1$s sobre %2$s</string>
     <plurals name="t_percent_aa3a"><item quantity="one">%1$s por ciento</item><item quantity="many">%1$s por ciento</item><item quantity="other">%1$s por ciento</item></plurals>
     <plurals name="t_percent_of_measurements_in_range_cac0"><item quantity="one">%1$s por ciento de las mediciones en el rango</item><item quantity="many">%1$s por ciento de las mediciones en el rango</item><item quantity="other">%1$s por ciento de las mediciones en el rango</item></plurals>
@@ -49,8 +49,8 @@
     <plurals name="t_values_c7f6"><item quantity="many">%1$s valores</item><item quantity="one">%1$s valor</item><item quantity="other">%1$s valores</item></plurals>
     <string name="t_visible_silent_77bf">%1$s visibles, %2$s silenciosos</string>
     <plurals name="t_weeks_62b4"><item quantity="many">%1$s semanas</item><item quantity="one">%1$s semana</item><item quantity="other">%1$s semanas</item></plurals>
-    <plurals name="t_yr_above_your_age_e9e8"><item quantity="one">%1$s años por encima de tu edad</item><item quantity="many">%1$s años por encima de tu edad</item><item quantity="other">%1$s años por encima de tu edad</item></plurals>
-    <plurals name="t_yr_below_your_age_55c7"><item quantity="one">%1$s años por debajo de tu edad</item><item quantity="many">%1$s años por debajo de tu edad</item><item quantity="other">%1$s años por debajo de tu edad</item></plurals>
+    <plurals name="t_yr_above_your_age_e9e8"><item quantity="one">%1$s año por encima de tu edad</item><item quantity="many">%1$s años por encima de tu edad</item><item quantity="other">%1$s años por encima de tu edad</item></plurals>
+    <plurals name="t_yr_below_your_age_55c7"><item quantity="one">%1$s año por debajo de tu edad</item><item quantity="many">%1$s años por debajo de tu edad</item><item quantity="other">%1$s años por debajo de tu edad</item></plurals>
     <string name="t_day_streak_b115">Racha de %1$s días</string>
     <string name="t_cca5">%1$s h %2$s min</string>
     <string name="t_ce04">+%1$s</string>
@@ -115,7 +115,6 @@
     <string name="t_account_7e1b">Cuenta</string>
     <string name="t_achievement_2935">Logro</string>
     <string name="t_achievements_74cf">Logros</string>
-    <string name="t_activate_pairing_mode_on_the_device_3dd9">Activa el modo de emparejamiento en el dispositivo.</string>
     <string name="t_active_9234">Activo</string>
     <string name="t_active_energy_a30f">Energía activa</string>
     <string name="t_active_links_19c3">Enlaces activos</string>
@@ -124,7 +123,6 @@
     <string name="t_activity_38da">Actividad</string>
     <string name="t_acute_training_load_f590">Carga de entrenamiento aguda</string>
     <string name="t_add_custom_tag_eed1">Añadir etiqueta propia</string>
-    <string name="t_add_device_419d">Añadir dispositivo</string>
     <string name="t_add_measurement_cab0">Añadir medición</string>
     <string name="t_add_medication_50f2">Añadir medicamento</string>
     <string name="t_add_new_passkey_e40a">Añadir nueva llave de acceso</string>
@@ -271,9 +269,9 @@
     <string name="t_cardio_d671">Cardio</string>
     <string name="t_cardio_fitness_2026">Condición física</string>
     <string name="t_cardio_fitness_needs_an_outdoor_workout_d119">La condición física necesita un entrenamiento al aire libre</string>
-    <plurals name="t_cardio_fitness_of_someone_yr_younger_8e17"><item quantity="one">Forma cardiovascular de alguien ~%1$s años más joven</item><item quantity="many">Forma cardiovascular de alguien ~%1$s años más joven</item><item quantity="other">Forma cardiovascular de alguien ~%1$s años más joven</item></plurals>
+    <plurals name="t_cardio_fitness_of_someone_yr_younger_8e17"><item quantity="one">Forma cardiovascular de alguien ~%1$s año más joven</item><item quantity="many">Forma cardiovascular de alguien ~%1$s años más joven</item><item quantity="other">Forma cardiovascular de alguien ~%1$s años más joven</item></plurals>
     <string name="t_cardio_fitness_typical_for_your_age_0709">Forma cardiovascular típica para tu edad</string>
-    <plurals name="t_cardio_fitness_yr_above_your_age_8cdb"><item quantity="one">Forma cardiovascular ~%1$s años por encima de tu edad</item><item quantity="many">Forma cardiovascular ~%1$s años por encima de tu edad</item><item quantity="other">Forma cardiovascular ~%1$s años por encima de tu edad</item></plurals>
+    <plurals name="t_cardio_fitness_yr_above_your_age_8cdb"><item quantity="one">Forma cardiovascular ~%1$s año por encima de tu edad</item><item quantity="many">Forma cardiovascular ~%1$s años por encima de tu edad</item><item quantity="other">Forma cardiovascular ~%1$s años por encima de tu edad</item></plurals>
     <string name="t_cardio_load_b89f">Carga cardio</string>
     <string name="t_cardio_recovery_6ae4">Recuperación cardiaca</string>
     <string name="t_category_292c">Categoría</string>
@@ -450,7 +448,6 @@
     <string name="t_dashboard_67b6">Panel</string>
     <string name="t_data_devices_f571">Datos y dispositivos</string>
     <string name="t_data_source_548c">Fuente de datos</string>
-    <string name="t_data_sources_a22b">Fuentes de datos</string>
     <string name="t_date_99c4">Fecha</string>
     <string name="t_date_time_2459">Fecha y hora</string>
     <string name="t_date_of_birth_eb4c">Fecha de nacimiento</string>
@@ -489,7 +486,6 @@
     <string name="t_device_health_notifications_a488">Notificaciones de salud del dispositivo</string>
     <string name="t_device_permission_7254">Permiso del dispositivo</string>
     <string name="t_device_unknown_reinstall_the_app_or_regi_8c4e">Este dispositivo no se reconoce. Vuelve a instalar HealthLog en él.</string>
-    <string name="t_devices_4ba5">Dispositivos</string>
     <string name="t_diagnostics_268f">Diagnóstico</string>
     <string name="t_diarrhea_bc1b">Diarrea</string>
     <string name="t_diastolic_5901">Diastólica</string>
@@ -519,9 +515,7 @@
     <string name="t_double_support_272b">Doble apoyo</string>
     <string name="t_double_tap_for_details_and_to_share_d442">Toca dos veces para ver detalles y compartir.</string>
     <string name="t_double_tap_for_the_breakdown_f11c">Toca dos veces para ver el desglose</string>
-    <string name="t_double_tap_to_clear_the_filter_41fb">Toca dos veces para quitar el filtro</string>
     <string name="t_double_tap_to_edit_ab2c">Toca dos veces para editar</string>
-    <string name="t_double_tap_to_filter_by_this_source_5adb">Toca dos veces para filtrar por esta fuente</string>
     <string name="t_double_tap_to_hide_the_entries_bde6">Toca dos veces para ocultar los registros</string>
     <string name="t_double_tap_to_open_8177">Toca dos veces para abrir</string>
     <string name="t_double_tap_to_open_detail_view_a4b0">Toca dos veces para abrir la vista de detalle</string>
@@ -620,7 +614,7 @@
     <string name="t_format_2f34">Formato</string>
     <string name="t_four_pillars_blood_pressure_on_target_we_e42b">Cuatro pilares: presión arterial en el objetivo, tendencia del peso, estabilidad del estado de ánimo y adherencia a la medicación. Los pilares que faltan se redistribuyen proporcionalmente entre los presentes, para que la puntuación nunca falsee lo que se ha medido de verdad.</string>
     <string name="t_from_2181">Desde</string>
-    <plurals name="t_from_relationships_checked_these_are_ass_a7ee"><item quantity="one">De %1$s relaciones comprobadas. Son asociaciones, no causas.</item><item quantity="many">De %1$s relaciones comprobadas. Son asociaciones, no causas.</item><item quantity="other">De %1$s relaciones comprobadas. Son asociaciones, no causas.</item></plurals>
+    <plurals name="t_from_relationships_checked_these_are_ass_a7ee"><item quantity="one">De %1$s relación comprobada. Son asociaciones, no causas.</item><item quantity="many">De %1$s relaciones comprobadas. Son asociaciones, no causas.</item><item quantity="other">De %1$s relaciones comprobadas. Son asociaciones, no causas.</item></plurals>
     <string name="t_from_the_server_today_e239">Cargado para hoy</string>
     <string name="t_from_your_whoop_recovery_descriptive_not_98a9">A partir de tu recuperación de WHOOP. Descriptivo, no es una medida clínica de recuperación.</string>
     <string name="t_full_backup_json_csv_b178">Copia completa (JSON / CSV)</string>
@@ -904,7 +898,7 @@
     <string name="t_modules_76c8">Módulos</string>
     <string name="t_month_310c">Mes</string>
     <string name="t_mood_780f">Estado de ánimo</string>
-    <plurals name="t_mood_on_days_with_without_difference_bas_5066"><item quantity="one">Estado de ánimo %1$s los días con %2$s, %3$s sin. Diferencia de %4$s, basada en %5$s días por cada lado. Confianza %6$s.</item><item quantity="many">Estado de ánimo %1$s los días con %2$s, %3$s sin. Diferencia de %4$s, basada en %5$s días por cada lado. Confianza %6$s.</item><item quantity="other">Estado de ánimo %1$s los días con %2$s, %3$s sin. Diferencia de %4$s, basada en %5$s días por cada lado. Confianza %6$s.</item></plurals>
+    <plurals name="t_mood_on_days_with_without_difference_bas_5066"><item quantity="one">Estado de ánimo %1$s los días con %2$s, %3$s sin. Diferencia de %4$s, basada en %5$s día por cada lado. Confianza %6$s.</item><item quantity="many">Estado de ánimo %1$s los días con %2$s, %3$s sin. Diferencia de %4$s, basada en %5$s días por cada lado. Confianza %6$s.</item><item quantity="other">Estado de ánimo %1$s los días con %2$s, %3$s sin. Diferencia de %4$s, basada en %5$s días por cada lado. Confianza %6$s.</item></plurals>
     <string name="t_mood_achievements_8cfd">Estado de ánimo y logros</string>
     <string name="t_mood_1_5_e953">Estado de ánimo (1 a 5)</string>
     <string name="t_mood_csv_f9c9">Estado de ánimo (CSV)</string>
@@ -968,7 +962,6 @@
     <string name="t_no_data_3b41">Sin datos</string>
     <string name="t_no_data_yet_e2e1">Aún no hay datos</string>
     <string name="t_no_delivery_yet_1266">Aún no hay entregas</string>
-    <string name="t_no_devices_paired_yet_8177">Aún no hay dispositivos enlazados.</string>
     <string name="t_no_dose_is_due_right_now_ce3d">Ahora mismo no toca ninguna dosis.</string>
     <string name="t_no_entries_02ee">Sin registros</string>
     <string name="t_no_entries_yet_84c6">Aún no hay registros</string>
@@ -1045,7 +1038,7 @@
     <string name="t_older_0328">Anteriores</string>
     <string name="t_on_1300">Activado</string>
     <string name="t_on_device_no_cloud_no_recording_of_the_c_2b49">En el dispositivo: sin nube y sin guardar la conversación más allá de la sesión actual.</string>
-    <plurals name="t_on_worse_days_your_averaged_on_better_da_036d"><item quantity="one">En los días con peor %1$s, tu %2$s fue de %3$s de media; en los mejores, %4$s. Basado en %5$s días por cada lado. Confianza %6$s.</item><item quantity="many">En los días con peor %1$s, tu %2$s fue de %3$s de media; en los mejores, %4$s. Basado en %5$s días por cada lado. Confianza %6$s.</item><item quantity="other">En los días con peor %1$s, tu %2$s fue de %3$s de media; en los mejores, %4$s. Basado en %5$s días por cada lado. Confianza %6$s.</item></plurals>
+    <plurals name="t_on_worse_days_your_averaged_on_better_da_036d"><item quantity="one">En los días con peor %1$s, tu %2$s fue de %3$s de media; en los mejores, %4$s. Basado en %5$s día por cada lado. Confianza %6$s.</item><item quantity="many">En los días con peor %1$s, tu %2$s fue de %3$s de media; en los mejores, %4$s. Basado en %5$s días por cada lado. Confianza %6$s.</item><item quantity="other">En los días con peor %1$s, tu %2$s fue de %3$s de media; en los mejores, %4$s. Basado en %5$s días por cada lado. Confianza %6$s.</item></plurals>
     <string name="t_on_your_worse_days_your_tended_to_run_hi_e94f">En tus días con peor %1$s, tu %2$s tendió a ser más alto.</string>
     <string name="t_on_your_worse_days_your_tended_to_run_lo_843d">En tus días con peor %1$s, tu %2$s tendió a ser más bajo.</string>
     <string name="t_on_device_e624">En el dispositivo</string>
@@ -1092,8 +1085,6 @@
     <string name="t_pwv_250c">VOP</string>
     <string name="t_pain_b94d">Dolor (0-10)</string>
     <string name="t_pain_level_d831">Nivel de dolor</string>
-    <string name="t_paired_devices_f72c">Dispositivos enlazados</string>
-    <string name="t_paired_devices_add_new_feaa">Dispositivos enlazados, añadir nuevo</string>
     <string name="t_pangolin_b05d">Pangolin</string>
     <string name="t_partially_connected_type_s_missing_d1f7">Conectado en parte, faltan %1$s tipo(s)</string>
     <string name="t_passkey_904c">Llave de acceso</string>
@@ -1127,7 +1118,6 @@
     <string name="t_pinned_f20c">Fijado</string>
     <string name="t_plan_fa8e">Plan</string>
     <string name="t_please_check_the_insurance_number_0cc7">Revisa el número de asegurado.</string>
-    <string name="t_please_enter_a_display_name_8540">Introduce un nombre visible.</string>
     <string name="t_please_enter_a_number_3d1c">Introduce un número.</string>
     <string name="t_please_enter_a_server_address_ae4c">Introduce una dirección de servidor.</string>
     <string name="t_please_enter_a_whole_number_bef3">Introduce un número entero.</string>
@@ -1722,13 +1712,15 @@
     <plurals name="t_you_ve_taken_of_doses_today_cae5"><item quantity="one">Hoy has tomado %1$s de %2$s dosis.</item><item quantity="other">Hoy has tomado %1$s de %2$s dosis.</item><item quantity="many">Hoy has tomado %1$s de %2$s dosis.</item></plurals>
     <plurals name="t_you_ve_taken_all_of_today_s_doses_43f4"><item quantity="one">Has tomado la %1$s dosis de hoy.</item><item quantity="other">Has tomado las %1$s dosis de hoy.</item><item quantity="many">Has tomado las %1$s dosis de hoy.</item></plurals>
     <string name="aboutme_body_age">Edad</string>
-    <plurals name="aboutme_body_agevalue"><item quantity="one">%1$s años</item><item quantity="many">%1$s años</item><item quantity="other">%1$s años</item></plurals>
+    <plurals name="aboutme_body_agevalue"><item quantity="one">%1$s año</item><item quantity="many">%1$s años</item><item quantity="other">%1$s años</item></plurals>
     <string name="aboutme_body_dateofbirth">Fecha de nacimiento</string>
     <string name="aboutme_body_editinprofile">Editar en el perfil</string>
     <string name="aboutme_body_footer">El peso procede de tus mediciones.</string>
     <string name="aboutme_body_height">Altura</string>
     <string name="aboutme_body_heightvalue">%1$s cm</string>
     <string name="t_aboutme_body_heightvalue_imperial_f69c">%1$s ft %2$s in</string>
+    <plurals name="t_aboutme_body_heightvalue_imperial_f69c_1"><item quantity="one">%1$s</item><item quantity="many">%1$s</item><item quantity="other">%1$s</item></plurals>
+    <plurals name="t_aboutme_body_heightvalue_imperial_f69c_2"><item quantity="one">%2$s</item><item quantity="many">%2$s</item><item quantity="other">%2$s</item></plurals>
     <string name="aboutme_body_sex">Sexo biológico</string>
     <string name="aboutme_body_title">Datos corporales</string>
     <string name="aboutme_body_weight">Peso</string>
@@ -1745,7 +1737,7 @@
     <string name="account_deletionpending_signin_nodate">Esta cuenta está programada para eliminarse y está bloqueada. Un administrador puede deshacer la eliminación hasta que se complete.</string>
     <string name="achievement_a11y_prefix">Logro</string>
     <string name="t_achievement_share_nopoints_b814">🏆 HealthLog: he desbloqueado “%1$s”.</string>
-    <plurals name="t_achievement_share_withpoints_d647"><item quantity="one">🏆 HealthLog: he desbloqueado “%1$s” (+%2$s puntos).</item><item quantity="many">🏆 HealthLog: he desbloqueado “%1$s” (+%2$s puntos).</item><item quantity="other">🏆 HealthLog: he desbloqueado “%1$s” (+%2$s puntos).</item></plurals>
+    <plurals name="t_achievement_share_withpoints_d647"><item quantity="one">🏆 HealthLog: he desbloqueado “%1$s” (+%2$s punto).</item><item quantity="many">🏆 HealthLog: he desbloqueado “%1$s” (+%2$s puntos).</item><item quantity="other">🏆 HealthLog: he desbloqueado “%1$s” (+%2$s puntos).</item></plurals>
     <string name="achievements_title">Logros</string>
     <string name="t_active_energy_4320">energía activa</string>
     <string name="admin_pushrelay_enable">Activar</string>
@@ -2189,6 +2181,38 @@
     <string name="compact_relative_minutes">hace %1$s min</string>
     <string name="compact_relative_now">ahora</string>
     <string name="compact_relative_weeks">hace %1$s sem</string>
+    <string name="t_connection_error_address_381d">Esta dirección no funciona. Usa la que utilizas para abrir %1$s en el navegador.</string>
+    <string name="t_connection_error_checkentries_1fcd">No se pudo conectar %1$s con estos datos. Comprueba lo que has introducido.</string>
+    <string name="t_connection_error_privateaddress_d860">%1$s está en una red privada. Quien administra tu HealthLog tiene que autorizarla antes.</string>
+    <string name="t_connection_error_refused_5af9">%1$s no aceptó los datos. Comprueba que se copiaron enteros y siguen siendo válidos.</string>
+    <string name="connection_error_toosoon">Demasiados intentos. Inténtalo de nuevo en unos minutos.</string>
+    <string name="t_connection_error_unreachable_3524">Ahora no se puede contactar con %1$s. Inténtalo de nuevo en unos minutos.</string>
+    <string name="connection_field_address">Dirección</string>
+    <string name="connection_field_key">Clave</string>
+    <string name="connection_field_key_prompt">Pega la clave</string>
+    <string name="connection_field_keyoptional">Clave (opcional)</string>
+    <string name="connection_field_region">Servicio de Garmin</string>
+    <string name="connection_field_region_china">Garmin Connect China</string>
+    <string name="connection_field_region_global">Garmin Connect (global)</string>
+    <string name="connection_field_validity">Validez de la clave</string>
+    <string name="connection_field_validity_unknown">No lo sé</string>
+    <string name="connection_form_footer">Lo que introduces se guarda cifrado y no se vuelve a mostrar.</string>
+    <string name="connection_guide">Guía de configuración</string>
+    <string name="connection_home_footer">Desde aquí se mide tu tiempo fuera de casa.</string>
+    <string name="connection_home_place">Lugar</string>
+    <string name="connection_home_set">Elegido</string>
+    <string name="connection_home_title">Hogar</string>
+    <string name="connection_home_unset">Sin elegir</string>
+    <string name="t_connection_key_expired_3f6a">La clave caducó el %1$s. Crea una nueva e introdúcela abajo.</string>
+    <string name="t_connection_key_expiring_25c7">La clave caduca el %1$s. Crea una nueva antes de esa fecha e introdúcela abajo.</string>
+    <string name="t_connection_key_validuntil_00b1">Clave válida hasta el %1$s</string>
+    <string name="connection_keypage">Abrir Garmin Connect</string>
+    <string name="t_connection_ownapp_intro_39fd">Registra tu propia app en %1$s e introduce lo que te da.</string>
+    <string name="connection_ownapp_returnaddress">Dirección de redirección que debes indicar allí</string>
+    <string name="connection_replace_title">Sustituir los datos</string>
+    <string name="t_connection_signin_footer_2a47">HealthLog se abre en el navegador. Inicia sesión allí con la misma cuenta que aquí y conecta %1$s.</string>
+    <string name="t_connection_signin_footer_account_65df">HealthLog se abre en el navegador. Asegúrate de haber iniciado sesión allí como %2$s y conecta %1$s.</string>
+    <string name="t_connection_signin_nothing_6ff1">Aquí aún no ha llegado ninguna conexión. Si conectaste %1$s en el navegador, quizá tenías iniciada allí otra cuenta.</string>
     <string name="consent_documentprocessing_server">Cuando usas la IA para documentos, los documentos guardados, las páginas escaneadas y el texto OCR reconocido en ellos pueden enviarse a tu servidor y a su proveedor de IA configurado.</string>
     <string name="consent_documentprocessing_userchosen">Cuando usas la IA para documentos, los documentos guardados, las páginas escaneadas y el texto OCR reconocido en ellos pueden enviarse directamente al proveedor que elijas.</string>
     <string name="consent_legal_article9">Al tocar Aceptar das tu consentimiento explícito conforme al art. 9(2)(a) del RGPD para tratar estos datos de categoría especial (salud). Puedes retirarlo en cualquier momento.</string>
@@ -2245,6 +2269,8 @@
     <string name="t_custommetric_entry_target_hint_3aaf">Rango objetivo: %1$s</string>
     <string name="custommetric_entry_value">Valor</string>
     <string name="custommetric_entry_value_section">Valor</string>
+    <string name="custommetric_link_gone">Esta métrica ya no existe</string>
+    <string name="custommetric_link_gone_message">Elige otra en los ajustes del widget.</string>
     <string name="custommetric_list_footer">Las mediciones personalizadas no se sincronizan con Health Connect. Solo se incluyen en el análisis de correlación si lo activas para la medición.</string>
     <string name="custommetric_list_subtitle">Sigue valores que defines tú</string>
     <string name="custommetric_list_title">Métricas personalizadas</string>
@@ -2528,6 +2554,7 @@
     <string name="daily_action_checkinadjust">Ajustar</string>
     <string name="daily_action_checkinkeep">Conservar</string>
     <string name="daily_action_checkinletgo">Dejarlo ir</string>
+    <string name="daily_action_discard">Descartar</string>
     <string name="daily_action_later">Más tarde</string>
     <string name="daily_action_learnmore">Más</string>
     <string name="daily_action_logdose">Tomar</string>
@@ -2537,6 +2564,7 @@
     <string name="daily_action_rate">Valorar</string>
     <string name="daily_action_reconnect">Reconectar</string>
     <string name="daily_action_reconnectshort">Conectar</string>
+    <string name="daily_action_save">Guardar</string>
     <string name="daily_action_setup">Configurar</string>
     <string name="daily_action_signin">Entrar</string>
     <string name="daily_action_viewappointment">Ver cita</string>
@@ -2625,13 +2653,10 @@
     <string name="demo_more_title">Demo</string>
     <string name="demo_unavailable_message">Conecta tu propio HealthLog para usar esto.</string>
     <string name="demo_unavailable_title">No disponible en la demo</string>
-    <string name="devices_add_supported_title">Compatible con:</string>
-    <string name="devices_dualwrite_footnote">Las mediciones de los dispositivos vinculados llegan automáticamente a tu cuenta y a Apple Health. Cualquier otro tensiómetro llega a HealthLog a través de su propia app y Apple Health.</string>
-    <string name="devices_supported_omron">Tensiómetros Omron</string>
     <string name="devices_vendorapp_brands">Por ejemplo OMRON connect, Withings o Beurer HealthManager Pro. Funciona cualquier app que escriba la presión arterial en Apple Health.</string>
     <string name="devices_vendorapp_healthlink">Acceso a Health Connect</string>
     <string name="devices_vendorapp_row_subtitle">Omron, Withings, Beurer y otros, a través de Apple Health</string>
-    <string name="devices_vendorapp_row_title">Cualquier tensiómetro con app del fabricante</string>
+    <string name="devices_vendorapp_row_title">Tensiómetros</string>
     <string name="devices_vendorapp_step_measure">Mide con tu tensiómetro y su propia app.</string>
     <string name="devices_vendorapp_step_pickup">HealthLog recoge las mediciones de Apple Health.</string>
     <string name="devices_vendorapp_step_write">En esa app, permite escribir la presión arterial en Apple Health.</string>
@@ -2769,6 +2794,23 @@
     <string name="documents_read_outputlimit">La lectura se detuvo antes de completar un solo valor. Prueba con un documento con menos páginas.</string>
     <string name="documents_read_readerbusy">La lectura de documentos está ocupada en este momento. Inténtalo de nuevo en un minuto.</string>
     <string name="documents_read_toolarge">Este documento es demasiado grande o complejo para leerlo. El archivo en sí está bien y se sigue abriendo.</string>
+    <string name="documents_review_approve">Añadir</string>
+    <string name="documents_review_confirmfailed">No se pudo guardar tu revisión. Inténtalo de nuevo.</string>
+    <string name="documents_review_decision">Decisión</string>
+    <string name="documents_review_empty">No queda nada por revisar</string>
+    <string name="documents_review_failgeneric">No se pudo guardar este dato. Inténtalo de nuevo.</string>
+    <string name="documents_review_failunitmismatch">La unidad no corresponde a este biomarcador. Cambia la unidad o elige otro biomarcador.</string>
+    <string name="documents_review_failunitrequired">Un valor numérico necesita una unidad.</string>
+    <string name="documents_review_failunknownmarker">Este biomarcador ya no existe. Elige otro.</string>
+    <string name="documents_review_hint">No se añade nada hasta que lo confirmes aquí. Lo que dejes pendiente se queda para revisarlo después.</string>
+    <string name="documents_review_later">Dejar pendiente</string>
+    <string name="documents_review_medicationnote">Se añade como medicamento a demanda, sin recordatorios.</string>
+    <string name="documents_review_missing">Indica un nombre y un resultado.</string>
+    <string name="documents_review_needscheck">Compáralo con el documento antes de añadirlo.</string>
+    <plurals name="t_documents_review_open_9460"><item quantity="one">Revisar %1$s dato leído</item><item quantity="many">Revisar %1$s datos leídos</item><item quantity="other">Revisar %1$s datos leídos</item></plurals>
+    <string name="documents_review_reject">Descartar</string>
+    <string name="t_documents_review_statedrange_e582">Rango según el documento: %1$s</string>
+    <string name="documents_review_title">Revisar los datos</string>
     <string name="documents_selection_clear">Borrar selección</string>
     <string name="documents_selection_count">%1$s seleccionados</string>
     <string name="documents_selection_done">Listo</string>
@@ -2874,13 +2916,14 @@
     <string name="environment_coverage_section">Datos meteorológicos</string>
     <string name="environment_empty_subtitle">Establece una ubicación principal en los ajustes web para que se registren los datos meteorológicos.</string>
     <string name="environment_empty_title">Aún no hay datos del entorno</string>
-    <plurals name="t_environment_fetchfailed_many_8bc3"><item quantity="one">Las últimas %1$s actualizaciones meteorológicas en segundo plano fallaron, la más reciente %2$s.</item><item quantity="many">Las últimas %1$s actualizaciones meteorológicas en segundo plano fallaron, la más reciente %2$s.</item><item quantity="other">Las últimas %1$s actualizaciones meteorológicas en segundo plano fallaron, la más reciente %2$s.</item></plurals>
+    <string name="t_environment_fetchfailed_many_8bc3">Las últimas %1$s actualizaciones meteorológicas en segundo plano fallaron, la más reciente %2$s.</string>
     <string name="t_environment_fetchfailed_one_5b7a">La última actualización meteorológica en segundo plano falló (%1$s).</string>
     <string name="environment_home_section">Ubicación principal</string>
     <string name="t_environment_home_since_597b">Activa desde el %1$s</string>
     <string name="environment_home_unnamed">Ubicación sin nombre</string>
     <string name="environment_list_title">Entorno</string>
     <string name="environment_movement_away">Tiempo fuera de casa</string>
+    <string name="environment_movement_connect">Conectar Dawarich</string>
     <string name="environment_movement_dayempty">No hay valores para este día.</string>
     <string name="environment_movement_distance_driving">De ella, en coche</string>
     <string name="environment_movement_distance_total">Distancia</string>
@@ -2888,7 +2931,7 @@
     <string name="environment_movement_error">No se han podido cargar los datos de movimiento.</string>
     <string name="environment_movement_nextday">Día siguiente</string>
     <string name="environment_movement_nodata">Aún no hay datos de movimiento.</string>
-    <string name="environment_movement_notconnected">Dawarich se puede conectar en la web.</string>
+    <string name="environment_movement_notconnected">Con Dawarich ves aquí tus recorridos y lugares.</string>
     <string name="environment_movement_places">Lugares visitados</string>
     <string name="environment_movement_previousday">Día anterior</string>
     <string name="environment_movement_section">En movimiento</string>
@@ -3034,8 +3077,13 @@
     <string name="glp1_sideeffect_entry_lowenergy">Falta de energía</string>
     <string name="glp1_sideeffect_entry_lowmood">Estado de ánimo bajo</string>
     <string name="glp1_sideeffect_entry_nausea">Náuseas</string>
+    <string name="glp1_sideeffect_entry_other">Otro</string>
+    <string name="glp1_sideeffect_entry_skinreaction">Reacción en la piel</string>
     <string name="glp1_sideeffect_entry_vomiting">Vómito</string>
+    <string name="glp1_sideeffect_error_noterequired">Esta entrada necesita una nota breve.</string>
     <string name="glp1_sideeffect_kind_unknown">Sin identificar</string>
+    <string name="glp1_sideeffect_note_required">Describe brevemente lo que has notado</string>
+    <string name="glp1_sideeffect_note_unreadable">Nota no legible</string>
     <string name="glp1_sideeffect_severity_mild">Leve</string>
     <string name="glp1_sideeffect_severity_moderate">Moderado</string>
     <string name="glp1_sideeffect_severity_severe">Grave</string>
@@ -3052,6 +3100,7 @@
     <string name="glp1_site_offers_footer">Estas zonas solo se guardaron en este dispositivo. Toca una para añadirla a su dosis.</string>
     <string name="glp1_site_setonlastinjection">Asignar a la última inyección</string>
     <string name="glp1_titration_date_label">Fecha</string>
+    <string name="t_glp1_titration_dose_header_bd4e">Dosis (%1$s)</string>
     <string name="glp1_titration_dose_placeholder">p. ej., 7.5</string>
     <string name="glp1_titration_section_label">Titulación</string>
     <string name="glucose_context_random">Aleatorio</string>
@@ -3589,14 +3638,14 @@
     <string name="insights_ecg_crosslink_title">Registros de ECG</string>
     <string name="insights_ecg_disclaimer">Este es el resultado que generó tu dispositivo de registro. HealthLog no lee ni interpreta registros de ECG.</string>
     <string name="insights_ecg_empty_body">Aún no hay nada aquí porque ningún registro de ECG ha llegado a HealthLog, no porque no exista ninguno.</string>
-    <string name="insights_ecg_empty_cta">Ir a la importación de Apple Health</string>
+    <string name="insights_ecg_empty_cta">Importar un archivo</string>
     <string name="insights_ecg_empty_pathstep1">En la app Salud, exporta tu archivo completo (export.zip).</string>
     <string name="insights_ecg_empty_pathstep2">Sube ese archivo en HealthLog en Ajustes &gt; Integraciones &gt; Importación de Apple Health.</string>
     <string name="insights_ecg_empty_pathstep3">HealthLog lee los archivos de ECG del archivo. Lo que ha llegado lo ves directamente en la importación.</string>
     <string name="insights_ecg_empty_pathtitle">ECG del archivo de Apple Health</string>
     <string name="insights_ecg_empty_title">Aún no se ha subido ningún ECG</string>
     <string name="insights_ecg_empty_uploadoff">La importación de nuevos ECG desde Apple Health está desactivada.</string>
-    <string name="insights_ecg_empty_uploadoffcta">Ir a Apple Health</string>
+    <string name="insights_ecg_empty_uploadoffcta">Ir al interruptor</string>
     <string name="insights_ecg_info_about">Los registros de ECG de tu dispositivo, con el resultado que generó el propio dispositivo. HealthLog solo muestra el registro y su resultado, y no los evalúa. Toca un registro para ver su trazado.</string>
     <string name="insights_ecg_loaderror">No se pudieron cargar tus registros de ECG.</string>
     <string name="insights_ecg_meta_averageheartrate">Frecuencia cardíaca media</string>
@@ -3632,7 +3681,7 @@
     <string name="t_insights_intraday_a11y_withbaseline_b4ad">%1$s lecturas entre %2$s. Referencia en reposo: %3$s bpm.</string>
     <string name="insights_intraday_baseline">Reposo</string>
     <string name="insights_intraday_caption">Tu frecuencia cardíaca a lo largo del día, promediada en intervalos de 10 minutos.</string>
-    <plurals name="t_insights_intraday_coverage_many_8a60"><item quantity="one">Basado en %1$s lecturas a lo largo de %2$s h.</item><item quantity="many">Basado en %1$s lecturas a lo largo de %2$s h.</item><item quantity="other">Basado en %1$s lecturas a lo largo de %2$s h.</item></plurals>
+    <string name="t_insights_intraday_coverage_many_8a60">Basado en %1$s lecturas a lo largo de %2$s h.</string>
     <string name="t_insights_intraday_coverage_one_cc25">Basado en 1 lectura a lo largo de %1$s h.</string>
     <string name="insights_intraday_empty">Aún no hay suficientes lecturas para este día para mostrar su forma.</string>
     <string name="insights_intraday_hourlynote">Se muestra la media por hora de este día. Los días recientes muestran el detalle completo de 10 minutos.</string>
@@ -3652,7 +3701,7 @@
     <string name="insights_laboverlay_choose">Mostrar resultado de laboratorio</string>
     <string name="t_insights_laboverlay_empty_876a">No hay ninguna medición de %1$s en este periodo.</string>
     <string name="insights_laboverlay_error">No se pudo cargar el resultado de laboratorio.</string>
-    <plurals name="t_insights_laboverlay_excluded_310c"><item quantity="one">%1$s mediciones en otra unidad no se muestran.</item><item quantity="many">%1$s mediciones en otra unidad no se muestran.</item><item quantity="other">%1$s mediciones en otra unidad no se muestran.</item></plurals>
+    <string name="t_insights_laboverlay_excluded_310c">%1$s mediciones en otra unidad no se muestran.</string>
     <string name="insights_laboverlay_excluded_one">1 medición en otra unidad no se muestra.</string>
     <string name="insights_laboverlay_nomarkers">Aún no hay resultados de laboratorio numéricos</string>
     <string name="insights_laboverlay_none">Ninguno</string>
@@ -3720,7 +3769,7 @@
     <string name="insights_overview_review_month">Este mes</string>
     <string name="insights_overview_review_title">Resumen</string>
     <string name="insights_overview_review_week">Esta semana</string>
-    <plurals name="t_insights_provenance_1b1c"><item quantity="one">De %1$s de los últimos %2$s días</item><item quantity="many">De %1$s de los últimos %2$s días</item><item quantity="other">De %1$s de los últimos %2$s días</item></plurals>
+    <plurals name="t_insights_provenance_1b1c"><item quantity="one">De %1$s del último día</item><item quantity="many">De %1$s de los últimos %2$s días</item><item quantity="other">De %1$s de los últimos %2$s días</item></plurals>
     <string name="t_insights_provenance_recovery_device_188e">tomado de %1$s</string>
     <string name="insights_provenance_recovery_hrv">estimado a partir de tu variabilidad de la frecuencia cardíaca</string>
     <string name="insights_provenance_recovery_whoop">tomado de tu recuperación de WHOOP</string>
@@ -3758,7 +3807,7 @@
     <string name="insights_score_onlylowers">Solo puede bajar la puntuación</string>
     <string name="insights_score_rest">Otros valores</string>
     <string name="t_insights_score_valuesfrom_444e">Valores del %1$s</string>
-    <plurals name="t_insights_scoredetail_bars_summary_c1c2"><item quantity="one">%1$s valores diarios, el día elegido resaltado</item><item quantity="many">%1$s valores diarios, el día elegido resaltado</item><item quantity="other">%1$s valores diarios, el día elegido resaltado</item></plurals>
+    <string name="t_insights_scoredetail_bars_summary_c1c2">%1$s valores diarios, el día elegido resaltado</string>
     <string name="t_insights_scoredetail_coverage_bf03">%1$s de %2$s valores</string>
     <string name="t_insights_scoredetail_fastingglucose_56ef">Glucosa en ayunas: %1$s %2$s</string>
     <string name="insights_scoredetail_method">Cálculo</string>
@@ -3908,7 +3957,7 @@
     <string name="integration_disconnect_confirm_action">Desconectar</string>
     <string name="integration_disconnect_confirm_message">Las sincronizaciones futuras se detienen. Las lecturas ya importadas permanecen en tu historial.</string>
     <string name="t_integration_disconnect_confirm_title_8e8b">¿Desconectar %1$s?</string>
-    <string name="integration_fitbit_retired_datastays">Todo lo ya importado se conserva. Google Health lee los mismos dispositivos Fitbit y Pixel y se puede conectar en la web.</string>
+    <string name="integration_fitbit_retired_datastays">Todo lo ya importado se conserva. Google Health lee los mismos dispositivos Fitbit y Pixel y se puede conectar en Integraciones.</string>
     <string name="t_integration_fitbit_retired_ended_aba2">Google desactivó la conexión con Fitbit el %1$s. Esta conexión ya no se sincroniza.</string>
     <string name="integration_fitbit_retired_endednodate">Google desactivó la conexión con Fitbit. Esta conexión ya no se sincroniza.</string>
     <string name="t_integration_fitbit_retired_ending_f5ed">Google desactivará la conexión con Fitbit el %1$s. A partir de entonces, esta conexión dejará de sincronizarse.</string>
@@ -3993,11 +4042,13 @@
     <string name="t_integration_overview_when_date_c69f">%1$s, %2$s</string>
     <string name="t_integration_overview_when_today_73c1">hoy, %1$s</string>
     <string name="t_integration_overview_when_yesterday_85cf">ayer, %1$s</string>
+    <string name="integration_sync_alreadyrunning">Tus datos ya se están obteniendo.</string>
     <string name="integration_sync_button">Sincronizar ahora</string>
     <string name="integration_sync_empty">Listo. No había nada nuevo allí.</string>
     <string name="integration_sync_failed">La sincronización no ha funcionado. Inténtalo de nuevo más tarde.</string>
     <string name="integration_sync_nothinglanded">No se ha importado nada. Algo ha fallado al obtener los datos allí.</string>
     <plurals name="t_integration_sync_partial_0d22"><item quantity="many">Se han importado %1$s registros nuevos. El resto no ha llegado desde allí.</item><item quantity="one">Se ha importado %1$s registro nuevo. El resto no ha llegado desde allí.</item><item quantity="other">Se han importado %1$s registros nuevos. El resto no ha llegado desde allí.</item></plurals>
+    <string name="integration_sync_queued">Tus datos se obtendrán en un momento.</string>
     <string name="integration_sync_ratelimited">Acabas de hacerlo. Volverá a funcionar en un minuto aproximadamente.</string>
     <plurals name="integration_sync_ratelimited_seconds"><item quantity="many">Acabas de hacerlo. Volverá a funcionar en %1$s segundos.</item><item quantity="one">Acabas de hacerlo. Volverá a funcionar en %1$s segundo.</item><item quantity="other">Acabas de hacerlo. Volverá a funcionar en %1$s segundos.</item></plurals>
     <plurals name="t_integration_sync_success_2ac8"><item quantity="many">Listo. Se han importado %1$s registros nuevos.</item><item quantity="one">Listo. Se ha importado %1$s registro nuevo.</item><item quantity="other">Listo. Se han importado %1$s registros nuevos.</item></plurals>
@@ -4038,6 +4089,7 @@
     <string name="intents_moduleoff_glucose">La glucosa está desactivada en HealthLog. Puedes activarla en Ajustes, Módulos.</string>
     <string name="intents_moduleoff_medications">Los medicamentos están desactivados en HealthLog. Puedes activarlos en Ajustes, Módulos.</string>
     <string name="intents_moduleoff_mood">El estado de ánimo está desactivado en HealthLog. Puedes activarlo en Ajustes, Módulos.</string>
+    <string name="intents_nextdose_earlieropen">Una dosis anterior sigue pendiente. Puedes registrarla en HealthLog.</string>
     <string name="intents_queued_ratelimited">Guardado. Se enviará solo en un momento.</string>
     <string name="intents_unit_celsius">grados Celsius</string>
     <string name="intents_unit_fahrenheit">grados Fahrenheit</string>
@@ -4158,6 +4210,7 @@
     <string name="labs_detail_source">Fuente</string>
     <string name="labs_edit_action">Editar</string>
     <string name="labs_edit_linked_section">Biomarcador vinculado</string>
+    <string name="labs_edit_note_loadfailed">No se pudo cargar tu nota anterior. Lo que escribas aquí la sustituirá.</string>
     <string name="labs_edit_title">Editar resultado</string>
     <string name="labs_empty_subtitle">Registra un resultado para seguirlo frente a su rango de referencia.</string>
     <string name="labs_empty_title">Aún no hay resultados de laboratorio</string>
@@ -4204,15 +4257,15 @@
     <string name="labs_ocr_choose_togglehint">La foto o el PDF se envía a tu HealthLog y a la IA configurada allí para leerlo, y después se elimina. Solo se guarda lo que revisas y confirmas.</string>
     <string name="labs_ocr_choose_toggletexthint">Tu iPhone reconoce el texto, y solo ese texto se envía a tu HealthLog y a la IA configurada allí para leerlo. La foto se queda en tu iPhone.</string>
     <string name="labs_ocr_error_backgroundended">La subida se detuvo porque HealthLog estuvo demasiado tiempo en segundo plano. Mantén la app abierta hasta que se suba el informe y vuelve a intentarlo.</string>
-    <string name="labs_ocr_error_budgetexceeded">Se ha agotado el límite de lectura de hoy. Volverá a funcionar mañana; hasta entonces, tu iPhone puede leer el informe.</string>
-    <string name="labs_ocr_error_consentrequired">Para leer con más precisión necesitas dar tu consentimiento para la IA. Puedes darlo en Ajustes.</string>
-    <string name="labs_ocr_error_failed">No se ha podido leer el informe ahora. Inténtalo más tarde o deja que lo lea tu iPhone.</string>
+    <string name="labs_ocr_error_budgetexceeded">Se ha agotado el límite de lectura de hoy. Volverá a funcionar mañana.</string>
+    <string name="labs_ocr_error_consentrequired">Para leer un informe necesitas dar tu consentimiento para la IA. Puedes darlo en Ajustes.</string>
+    <string name="labs_ocr_error_failed">No se ha podido leer el informe ahora. Inténtalo más tarde.</string>
     <string name="labs_ocr_error_filetype">Este archivo no se puede leer. Elige una foto o un PDF.</string>
     <string name="labs_ocr_error_offline">Sin conexión. Inténtalo de nuevo cuando estés en línea.</string>
     <string name="labs_ocr_error_ratelimited">Acabas de leer varios informes. Inténtalo de nuevo un poco más tarde.</string>
     <string name="labs_ocr_error_timedout">La lectura tardó demasiado y se ha cancelado. Inténtalo más tarde.</string>
     <string name="labs_ocr_error_toolarge">Este informe es demasiado grande para leerlo. Prueba con menos páginas o una sola foto.</string>
-    <string name="labs_ocr_error_unavailable">La lectura más precisa no está disponible en este momento. Tu iPhone puede seguir leyendo el informe por sí mismo.</string>
+    <string name="labs_ocr_error_unavailable">La lectura de informes no está disponible en este momento.</string>
     <string name="t_labs_ocr_limit_pagecoverage_523b">Se leyeron las primeras %1$s de %2$s páginas.</string>
     <string name="t_labs_ocr_limit_rowscapped_5ec1">El informe contiene %1$s valores. Se han tomado los primeros %2$s.</string>
     <string name="labs_ocr_limit_stoppedbudget">La lectura se detuvo antes de tiempo porque se ha agotado el límite de hoy.</string>
@@ -4224,7 +4277,7 @@
     <string name="t_labs_ocr_limit_unreadpage_f909">La página %1$s no se leyó.</string>
     <string name="t_labs_ocr_limit_unreadpages_2aab">Las páginas %1$s no se leyeron.</string>
     <string name="labs_ocr_processing">Leyendo el informe. Puede tardar un minuto.</string>
-    <string name="labs_ocr_processing_slow">Está tardando más de lo habitual. Puedes esperar, o cancelar y dejar que tu iPhone lea el informe.</string>
+    <string name="labs_ocr_processing_slow">Está tardando más de lo habitual. Puedes esperar o cancelar.</string>
     <string name="t_labs_ocr_review_printedrange_712f">Referencia en el informe: %1$s</string>
     <string name="labs_ocr_savefailed">No se han podido guardar los valores. Siguen en la lista para que puedas volver a intentarlo.</string>
     <string name="t_labs_ocr_savedskipped_7bce">%1$s. %2$s</string>
@@ -4367,7 +4420,7 @@
     <string name="life_auditc_saved">Respuestas guardadas</string>
     <string name="life_auditc_start">Responder las preguntas</string>
     <string name="life_auditc_submit">Guardar respuestas</string>
-    <plurals name="t_life_derived_activityminutes_8290"><item quantity="one">%1$s minutos a la semana.</item><item quantity="many">%1$s minutos a la semana.</item><item quantity="other">%1$s minutos a la semana.</item></plurals>
+    <plurals name="t_life_derived_activityminutes_8290"><item quantity="one">%1$s minuto a la semana.</item><item quantity="many">%1$s minutos a la semana.</item><item quantity="other">%1$s minutos a la semana.</item></plurals>
     <string name="life_derived_belowwho">Está por debajo de la recomendación de la OMS de 150 minutos semanales.</string>
     <string name="life_derived_freedaysdefault">Sin respuesta, el sábado y el domingo cuentan como días libres.</string>
     <string name="life_derived_measuredsteps">Tus pasos medidos tienen prioridad; esta respuesta aporta contexto.</string>
@@ -4530,11 +4583,13 @@
     <string name="t_m_62c6">m</string>
     <string name="t_m_s_cf54">m/s</string>
     <string name="t_ml_kg_min_badb">mL/kg/min</string>
+    <string name="measure_error_timetaken">Ya hay una medición a esta hora. Elige otra hora.</string>
     <string name="t_measure_lastvalue_e526">Último: %1$s, %2$s</string>
     <string name="measure_lastvaluedeviates">Muy distinto de tu última medición. ¿Es correcto?</string>
     <string name="t_measure_receipt_saved_4592">%1$s %2$s guardado</string>
     <string name="measure_saveandnext">Guardar y siguiente</string>
     <string name="t_measure_saveandnext_then_1b1f">Siguiente: %1$s</string>
+    <string name="measurement_background_hint">Toca dos veces para saber más sobre esta medición</string>
     <string name="measurement_error_notserializable">%1$s no se puede introducir manualmente. Este dato solo se registra a través de Apple Health.</string>
     <string name="measurement_form_recordedat_label">Registrado a las</string>
     <string name="measurement_form_recordedat_section">Hora</string>
@@ -4568,6 +4623,7 @@
     <string name="measurements_shorttypeaudioexposureevent">Evento de escucha alta</string>
     <string name="measurements_shorttypeaudioexposureheadphone">Exposición al ruido (auriculares)</string>
     <string name="measurements_shorttypeaverageheartrate">Pulso medio</string>
+    <string name="measurements_shorttypebloodpressure">Presión</string>
     <string name="measurements_shorttypebodymassindex">IMC</string>
     <string name="measurements_shorttypebodytemperaturedeviation">Desviación de temp.</string>
     <string name="measurements_shorttypebreathingdisturbanceevent">Alteración resp.</string>
@@ -4593,10 +4649,12 @@
     <string name="measurements_shorttyperunningstridelength">Zancada al correr</string>
     <string name="measurements_shorttyperunningverticaloscillation">Oscilación vertical</string>
     <string name="measurements_shorttypesciscore">Puntuación SCI</string>
-    <string name="measurements_shorttypesixminutewalkdistance">Distancia marcha 6 min</string>
+    <string name="measurements_shorttypesixminutewalkdistance">Distancia marcha 6 min</string>
     <string name="measurements_shorttypeskintemperature">Temp. de la piel</string>
     <string name="measurements_shorttypesleepneed">Sueño necesario</string>
     <string name="measurements_shorttypestairascentspeed">Velocidad subiendo escaleras</string>
+    <string name="measurements_shorttypestrainscore">Esfuerzo</string>
+    <string name="measurements_shorttypestressscore">Estrés</string>
     <string name="measurements_shorttypetimeindaylight">Luz del día</string>
     <string name="measurements_shorttypetotalbodywater">Agua corporal total</string>
     <string name="measurements_shorttypewaistcircumference">Cintura</string>
@@ -4624,6 +4682,8 @@
     <string name="measurements_unit_insulinunits">UI</string>
     <string name="measurements_unit_puffs">inhalaciones</string>
     <string name="t_measurements_weekheader_2f08">Semana %1$s</string>
+    <string name="med_action_not_saved_body">No se pudo guardar tu respuesta al recordatorio. Abre HealthLog y regístrala allí.</string>
+    <string name="med_action_not_saved_title">No se guardó</string>
     <string name="med_add_title">Añadir medicamento</string>
     <string name="med_already_taken">Ya tomada</string>
     <string name="med_already_taken_source_apple_health">Apple Health</string>
@@ -4759,6 +4819,7 @@
     <string name="med_injection_site_thigh_right">Muslo derecho</string>
     <string name="med_injection_site_unknown">Sitio desconocido</string>
     <string name="med_injection_track_toggle">Registrar sitios de inyección</string>
+    <string name="med_intake_error_notsaved">Esta toma no se ha guardado. Vuelve a registrarla.</string>
     <string name="med_intake_error_nottracked">La toma de este medicamento no se registra, así que la dosis no se ha guardado. Puedes activar el registro en los ajustes del medicamento.</string>
     <string name="med_intake_force_slot_invalid">Ese día no hay ninguna dosis a esta hora. Guárdala como dosis extra.</string>
     <string name="med_intake_force_slot_occupied">Esta dosis ya tiene una toma. Edítala o elimínala primero.</string>
@@ -4772,8 +4833,10 @@
     <string name="med_intake_form_extra_dose_not_for">Cuenta como dosis extra, no para la dosis de las %1$s.</string>
     <string name="med_intake_form_medication">Medicamento</string>
     <string name="med_intake_form_outcome">Qué pasó</string>
+    <string name="med_intake_form_skip_unknown">Ahora no se pueden cargar las tomas de este día, así que aquí no puedes omitir ninguna.</string>
     <string name="med_intake_form_skips">Omite la dosis de las %1$s.</string>
     <string name="med_intake_form_time">Hora</string>
+    <string name="med_intake_form_unresolved">Contará para la toma correspondiente en cuanto se envíe el registro.</string>
     <string name="med_inventory_container_ampoule">Ampolla</string>
     <string name="med_inventory_container_blister">Blíster</string>
     <string name="med_inventory_container_bottle">Frasco</string>
@@ -4880,6 +4943,7 @@
     <string name="t_med_plan_rhythm_monthly_a7cf">Cada mes el día %1$s</string>
     <string name="t_med_plan_rhythm_monthlydays_2c31">Cada mes los días %1$s</string>
     <plurals name="t_med_plan_rhythm_rolling_3f3a"><item quantity="one">%1$s día después de cada toma</item><item quantity="many">%1$s días después de cada toma</item><item quantity="other">%1$s días después de cada toma</item></plurals>
+    <string name="med_plan_rhythm_unreadable">Ritmo no legible</string>
     <string name="t_med_plan_rhythm_until_0d86">%1$s hasta el %2$s</string>
     <plurals name="t_med_plan_rhythm_weeksoff_a1da"><item quantity="one">%1$s semana de descanso</item><item quantity="many">%1$s semanas de descanso</item><item quantity="other">%1$s semanas de descanso</item></plurals>
     <plurals name="t_med_plan_rhythm_weekson_c254"><item quantity="one">%1$s semana de toma</item><item quantity="many">%1$s semanas de toma</item><item quantity="other">%1$s semanas de toma</item></plurals>
@@ -4970,7 +5034,7 @@
     <string name="med_wirkung_adherence_title">Adherencia</string>
     <string name="med_wirkung_autocorrelationcaveat">Los valores diarios se arrastran mucho de un día a otro, así que la comparación es menos segura de lo que parece.</string>
     <string name="med_wirkung_axis_date">Fecha</string>
-    <plurals name="med_wirkung_beforeafter_counts"><item quantity="one">Basado en %1$s lecturas antes y %2$s desde entonces.</item><item quantity="many">Basado en %1$s lecturas antes y %2$s desde entonces.</item><item quantity="other">Basado en %1$s lecturas antes y %2$s desde entonces.</item></plurals>
+    <string name="med_wirkung_beforeafter_counts">Basado en %1$s lecturas antes y %2$s desde entonces.</string>
     <string name="med_wirkung_beforeafter_meanafter">Ø desde entonces</string>
     <string name="med_wirkung_beforeafter_meanbefore">Ø antes</string>
     <string name="med_wirkung_beforeafter_needafter">Aún no hay suficientes lecturas desde el inicio: se necesitan unas %1$s semanas antes y después para comparar.</string>
@@ -5284,7 +5348,7 @@
     <string name="mood_list_showfewer">Mostrar menos</string>
     <string name="mood_list_showmore">Mostrar más</string>
     <string name="t_mood_patterns_bestweekday_3015">%1$s suele ser tu mejor día (%2$s frente a %3$s el resto de días).</string>
-    <plurals name="t_mood_patterns_days_f5b9"><item quantity="one">%1$s y %2$s días</item><item quantity="many">%1$s y %2$s días</item><item quantity="other">%1$s y %2$s días</item></plurals>
+    <string name="t_mood_patterns_days_f5b9">%1$s y %2$s días</string>
     <string name="t_mood_patterns_delayedtaghigher_e646">El día después de «%1$s», tu estado de ánimo suele ser mejor (%2$s frente a %3$s en otros casos).</string>
     <string name="t_mood_patterns_delayedtaglower_fad8">El día después de «%1$s», tu estado de ánimo suele ser peor (%2$s frente a %3$s en otros casos).</string>
     <string name="t_mood_patterns_multipleentrieshigher_a7bb">Los días que registras más de una vez, tu estado de ánimo suele ser mejor (%1$s frente a %2$s con un solo registro).</string>
@@ -5311,7 +5375,7 @@
     <string name="mood_source_notification">Notificación</string>
     <string name="mood_stability_band_unknown">Sin clasificar</string>
     <string name="mood_stability_band_veryvariable">Muy variable</string>
-    <plurals name="mood_stability_caption"><item quantity="one">%1$s durante %2$s días</item><item quantity="many">%1$s durante %2$s días</item><item quantity="other">%1$s durante %2$s días</item></plurals>
+    <plurals name="mood_stability_caption"><item quantity="one">%1$s durante %2$s día</item><item quantity="many">%1$s durante %2$s días</item><item quantity="other">%1$s durante %2$s días</item></plurals>
     <string name="mood_tag_alcohol">alcohol</string>
     <string name="mood_tag_alone">solo</string>
     <string name="mood_tag_angry">enfadado</string>
@@ -5549,7 +5613,7 @@
     <string name="notifications_event_backuphealth">Estado de las copias de seguridad</string>
     <string name="notifications_event_backuphealth_hint">Cuando una copia de seguridad se detiene, se retrasa o se recupera. Solo para administradores.</string>
     <string name="notifications_event_cyclefertilesoon">Ventana fértil próxima</string>
-    <string name="notifications_event_cycleperiodsoon">Período próximo</string>
+    <string name="notifications_event_cycleperiodsoon">Regla próxima</string>
     <string name="notifications_event_measurementanomaly_hint">Cuando un valor cambia y se mantiene. Como mucho una vez por semana.</string>
     <string name="notifications_event_medicationlowstock">Existencias de medicación bajas</string>
     <string name="notifications_event_securityalert">Nuevo inicio de sesión</string>
@@ -5883,6 +5947,7 @@
     <string name="profile_formats_header">Fecha y hora</string>
     <string name="profile_rejected_field_email">Correo electrónico</string>
     <string name="profile_rejected_field_locale">Idioma</string>
+    <string name="profile_rejected_field_other">un dato</string>
     <string name="profile_rejected_field_timezone">Zona horaria</string>
     <string name="t_profile_rejected_line_d4e1">No se guardó %1$s: %2$s</string>
     <string name="profile_rejected_reason_dateofbirth">Elige una fecha válida que no esté en el futuro.</string>
@@ -6077,8 +6142,10 @@
     <string name="report_leaf_medication_administrations">Cada dosis registrada</string>
     <string name="report_leaf_medication_compliance">Tasa de adherencia</string>
     <string name="report_leaf_medication_list">Lista de medicamentos</string>
+    <string name="report_leaf_medication_side_effects">Efectos secundarios por medicamento</string>
     <string name="report_leaf_mood">Estado de ánimo</string>
     <string name="report_leaf_patient_identity">Nombre, fecha de nacimiento, sexo, altura</string>
+    <string name="report_leaf_visit_questions">Preguntas para la cita</string>
     <string name="report_selection_count">%1$s de %2$s seleccionados</string>
     <string name="report_selection_loading">Cargando la lista de selección…</string>
     <string name="report_selection_novocabulary">Tu servidor no envió ninguna lista de selección, así que aquí no hay nada que elegir.</string>
@@ -6108,7 +6175,20 @@
     <string name="resetdata_title">Restablecer datos de salud</string>
     <string name="t_respiratory_rate_d55f">frecuencia respiratoria</string>
     <string name="t_resting_heart_rate_149e">la frecuencia cardíaca en reposo</string>
+    <string name="retiredcuff_notice_body">HealthLog ya no se conecta por sí mismo a tu tensiómetro. Permite que la app de tu tensiómetro, por ejemplo OMRON connect, escriba la presión arterial en Apple Health y las mediciones nuevas seguirán llegando aquí.</string>
+    <string name="retiredcuff_notice_handedover">Las mediciones que estaban pendientes se han guardado. Las nuevas llegarán en cuanto la app de tu tensiómetro, por ejemplo OMRON connect, pueda escribir la presión arterial en Apple Health.</string>
+    <string name="retiredcuff_notice_title">La presión arterial llega ahora por Apple Health</string>
+    <string name="t_retiredcuff_question_body_2838">Tu tensiómetro envió estas mediciones, pero no están guardadas: %1$s. Guárdalas solo si son tuyas.</string>
+    <string name="retiredcuff_question_title">¿Guardar las mediciones de presión arterial?</string>
+    <string name="retiredcuff_whose_body">Este iPhone guarda mediciones de un tensiómetro que estuvo vinculado. Ábrelas solo si son tuyas.</string>
+    <string name="retiredcuff_whose_title">¿Era tu tensiómetro?</string>
     <string name="t_rising_824d">en aumento</string>
+    <string name="search_narrow">Puede que haya más. Con una palabra más precisa lo encontrarás.</string>
+    <string name="search_other">Otras entradas</string>
+    <string name="search_scope">Citas, documentos, enfermedades, vacunas y más</string>
+    <string name="search_title">Buscar</string>
+    <string name="search_unavailable">Aquí no puedes buscar.</string>
+    <string name="search_waiting">La búsqueda sigue en un momento</string>
     <string name="seizures_answer_no">No</string>
     <string name="seizures_answer_yes">Sí</string>
     <string name="seizures_certainty_confirmed">Crisis</string>
@@ -6299,7 +6379,7 @@
     <string name="t_seizures_summary_recorded_7c1e">Crisis registradas desde el %1$s</string>
     <string name="seizures_summary_seizuredays">Días con crisis</string>
     <string name="seizures_summary_sincelast">Días desde la última crisis registrada</string>
-    <plurals name="t_seizures_summary_suspected_abb8"><item quantity="many">%1$s crisis sospechosas aparecen en la lista pero no se cuentan.</item><item quantity="one">%1$s crisis sospechosa aparece en la lista pero no se cuenta.</item><item quantity="other">%1$s crisis sospechosas aparecen en la lista pero no se cuentan.</item></plurals>
+    <plurals name="t_seizures_summary_suspected_abb8"><item quantity="one">%1$s crisis sospechosa aparece en la lista pero no se cuenta.</item><item quantity="many">%1$s crisis sospechosas aparecen en la lista pero no se cuentan.</item><item quantity="other">%1$s crisis sospechosas aparecen en la lista pero no se cuentan.</item></plurals>
     <string name="seizures_summary_title">Registrado</string>
     <string name="seizures_summary_undercount">Crisis registradas, probablemente menos de las reales, sobre todo las que ocurren durante el sueño.</string>
     <string name="seizures_title">Diario de crisis</string>
@@ -6634,6 +6714,7 @@
     <string name="t_settings_hkdiag_held_reason_module_d92a">Módulo desactivado en el servidor: %1$s</string>
     <string name="settings_hkdiag_held_reason_not_recorded">No se ha podido guardar el rechazo en este dispositivo</string>
     <string name="t_settings_hkdiag_held_reason_refused_4698">Rechazado por el servidor (estado %1$s)</string>
+    <string name="settings_hkdiag_held_reason_unconfirmed">Demasiado tiempo sin conexión</string>
     <string name="settings_hkdiag_held_reason_unmappable">El servidor aún no conoce este tipo</string>
     <string name="settings_hkdiag_held_resend">Volver a enviar</string>
     <string name="t_settings_hkdiag_held_resend_result_2f2d">En cola de nuevo: %1$s</string>
@@ -6986,6 +7067,26 @@
     <string name="settings_week_start_saturday">Sábado</string>
     <string name="settings_week_start_sunday">Domingo</string>
     <string name="settings_week_start_title">Primer día de la semana</string>
+    <string name="settings_widgets_action_detail">En el Apple Watch Ultra, una pulsación abre tu entrada. Elige HealthLog para el botón de acción en los ajustes del reloj.</string>
+    <string name="settings_widgets_action_title">Botón de acción</string>
+    <string name="settings_widgets_choose_detail">Mantén pulsado un widget y edítalo. Ahí eliges los valores que muestra.</string>
+    <string name="settings_widgets_choose_title">Elegir qué muestra</string>
+    <string name="settings_widgets_control_detail">Pulsa el botón lateral, edita el centro de control y añade «Registrar». Tú eliges qué entrada se abre, por ejemplo la presión arterial.</string>
+    <string name="settings_widgets_control_title">Centro de control</string>
+    <string name="settings_widgets_doubletap_detail">En los relojes más recientes, junta dos veces el pulgar y el índice para continuar o guardar el valor que has ajustado. En una dosis solo se abre la elección.</string>
+    <string name="settings_widgets_doubletap_title">Doble toque</string>
+    <string name="settings_widgets_face_detail">Mantén pulsada la esfera, edítala y elige HealthLog como complicación.</string>
+    <string name="settings_widgets_face_title">Esfera</string>
+    <string name="settings_widgets_home_detail">Mantén pulsado un espacio vacío y añade un widget de HealthLog.</string>
+    <string name="settings_widgets_home_title">Pantalla de inicio</string>
+    <string name="settings_widgets_lock_detail">Mantén pulsada la pantalla de bloqueo, personalízala y añade HealthLog debajo de la hora.</string>
+    <string name="settings_widgets_lock_title">Pantalla de bloqueo</string>
+    <string name="settings_widgets_phone">iPhone y iPad</string>
+    <string name="settings_widgets_rings">Mis anillos</string>
+    <string name="settings_widgets_rings_subtitle">Así se ve el widget con tus valores.</string>
+    <string name="settings_widgets_subtitle">Configurar, elegir, registrar antes</string>
+    <string name="settings_widgets_title">Widgets y reloj</string>
+    <string name="settings_widgets_watch_requirement">El centro de control y el botón de acción necesitan watchOS 26.</string>
     <string name="setup_areas_activity">Actividad y entrenamientos</string>
     <string name="setup_areas_bloodpressure">Presión arterial</string>
     <string name="setup_areas_body">Elige tantas como quieras; deciden qué módulos están activados.</string>
@@ -7105,7 +7206,7 @@
     <string name="sidebar_section_findings">Resultados</string>
     <string name="t_sleep_duration_3aa8">la duración del sueño</string>
     <string name="t_sleep_efficiency_5a1c">la eficiencia del sueño</string>
-    <plurals name="t_sleep_average_caption_7282"><item quantity="one">Sueño medio en %1$s noches</item><item quantity="many">Sueño medio en %1$s noches</item><item quantity="other">Sueño medio en %1$s noches</item></plurals>
+    <plurals name="t_sleep_average_caption_7282"><item quantity="one">Sueño medio en %1$s noche</item><item quantity="many">Sueño medio en %1$s noches</item><item quantity="other">Sueño medio en %1$s noches</item></plurals>
     <plurals name="t_sleep_average_learning_1ff6"><item quantity="many">Aún estamos aprendiendo tu sueño: %1$s noches hasta ahora, %2$s más para una media fiable.</item><item quantity="one">Aún estamos aprendiendo tu sueño: %1$s noche hasta ahora, %2$s más para una media fiable.</item><item quantity="other">Aún estamos aprendiendo tu sueño: %1$s noches hasta ahora, %2$s más para una media fiable.</item></plurals>
     <string name="sleep_average_title">Media por noche</string>
     <string name="sleep_chronotype_band_early">Matutino</string>
@@ -7142,7 +7243,7 @@
     <string name="sleep_hypnogram_a11y_axis_time">Hora</string>
     <string name="t_sleep_hypnogram_a11y_segment_a0d1">%1$s, de %2$s a %3$s</string>
     <string name="sleep_hypnogram_a11y_series">Fases del sueño</string>
-    <plurals name="t_sleep_hypnogram_a11y_summary_8654"><item quantity="one">%1$s fases del sueño de %2$s a %3$s</item><item quantity="many">%1$s fases del sueño de %2$s a %3$s</item><item quantity="other">%1$s fases del sueño de %2$s a %3$s</item></plurals>
+    <plurals name="t_sleep_hypnogram_a11y_summary_8654"><item quantity="one">%1$s fase del sueño de %2$s a %3$s</item><item quantity="many">%1$s fases del sueño de %2$s a %3$s</item><item quantity="other">%1$s fases del sueño de %2$s a %3$s</item></plurals>
     <string name="sleep_hypnogram_empty">No hay datos de sueño para esta noche.</string>
     <string name="sleep_hypnogram_entry_subtitle">Hipnograma de anoche</string>
     <string name="sleep_hypnogram_entry_title">Ver fases del sueño</string>
@@ -7779,6 +7880,10 @@
     <string name="visits_procedures_empty">Aún no hay ningún procedimiento registrado</string>
     <string name="visits_procedures_title">Procedimientos</string>
     <string name="visits_questions_add">Añadir una pregunta</string>
+    <string name="visits_questions_deleted">Pregunta eliminada</string>
+    <string name="visits_questions_full">En una cita caben 50 preguntas como máximo.</string>
+    <string name="visits_questions_gone">Esta pregunta se eliminó en otro dispositivo.</string>
+    <string name="visits_questions_locked">Esta cita ya no está prevista. Sus preguntas se quedan como están.</string>
     <string name="visits_questions_savefailed">No se pudieron guardar tus preguntas.</string>
     <string name="visits_questions_title">Preguntas para la cita</string>
     <string name="visits_restorefailed">No se pudo restaurar la cita.</string>
@@ -7839,10 +7944,14 @@
     <string name="t_weak_481b">débil</string>
     <string name="t_weight_0844">peso</string>
     <string name="whoop_status_credentialssaved">Credenciales guardadas.</string>
+    <string name="widget_health_score_configured">Tu selección</string>
     <string name="widget_latest_measurement_empty">Aún no hay mediciones</string>
     <string name="widget_latest_measurement_header">Medición</string>
     <string name="t_widget_metric_empty_2329">Aún no hay mediciones de %1$s</string>
-    <plurals name="t_widget_metric_trend_a11y_7513"><item quantity="one">Tendencia en %1$s días con mediciones</item><item quantity="many">Tendencia en %1$s días con mediciones</item><item quantity="other">Tendencia en %1$s días con mediciones</item></plurals>
+    <plurals name="t_widget_metric_trend_a11y_7513"><item quantity="one">Tendencia en %1$s día con mediciones</item><item quantity="many">Tendencia en %1$s días con mediciones</item><item quantity="other">Tendencia en %1$s días con mediciones</item></plurals>
+    <string name="widget_ring_last_night">anoche</string>
+    <string name="widget_ring_name_health">Salud</string>
+    <string name="widget_ring_no_value">aún sin valor</string>
     <string name="t_workout_hr_a11y_summary_0fed">Frecuencia cardíaca, %1$s puntos de datos, de %2$s a %3$s bpm.</string>
     <string name="workout_hr_a11y_unavailable">Frecuencia cardíaca no disponible</string>
     <string name="t_workout_hr_chart_summary_1ea4">%1$s valores de frecuencia cardíaca, media %2$s bpm</string>

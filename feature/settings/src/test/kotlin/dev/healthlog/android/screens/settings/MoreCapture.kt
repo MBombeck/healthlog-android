@@ -69,6 +69,7 @@ class MoreCapture(private val variant: CaptureVariant) : ScreenCapture(variant) 
         MoreScreen.Layout.cycleRow.id to WellbeingRoute.cycle, MoreScreen.Layout.mentalWellbeingRow.id to WellbeingRoute.mentalWellbeing,
         MoreScreen.Layout.measurementsRow.id to MeasurementsRoute.picker,
         MoreScreen.Layout.timelineRow.id to MoreRoute.timeline,
+        MoreScreen.Layout.labsRow.id to MoreRoute.labs, MoreScreen.Layout.imagingRow.id to MoreRoute.imaging,
     )
     private val elsewhere: Set<Any> = pushes.values.toSet()
 

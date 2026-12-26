@@ -93,6 +93,7 @@ class ReminderTestWorld(private val zone: ZoneId = ZoneId.of("Europe/Berlin")) :
 
     override fun after() {
         HLClock.release()
+        ProfileTimeZoneBox.shared = ProfileTimeZoneBox(InMemoryUserDefaults())
         folder.delete()
     }
 

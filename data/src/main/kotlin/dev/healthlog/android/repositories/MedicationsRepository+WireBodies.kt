@@ -2,22 +2,15 @@ package dev.healthlog.android.repositories
 
 import dev.healthlog.android.models.IntakeStatus
 import dev.healthlog.android.util.HLError
+import dev.healthlog.android.util.SlotDateSerializer
 import dev.healthlog.android.util.UserDefaults
-import dev.healthlog.android.util.WireDateSerializer
-import dev.healthlog.android.util.iso8601
 import dev.healthlog.android.util.jsonObject
 import dev.healthlog.android.util.localized
 import dev.healthlog.android.util.stringValue
 import dev.healthlog.android.widgetshared.MedicationCapabilities
 import dev.healthlog.android.widgetshared.MedicationCapability
 import java.time.Instant
-import java.time.temporal.ChronoUnit
-import kotlinx.serialization.KSerializer
 import kotlinx.serialization.Serializable
-import kotlinx.serialization.descriptors.PrimitiveKind
-import kotlinx.serialization.descriptors.PrimitiveSerialDescriptor
-import kotlinx.serialization.encoding.Decoder
-import kotlinx.serialization.encoding.Encoder
 import kotlinx.serialization.json.JsonObject
 
 /** A missed dose is the server's to say. */
@@ -115,13 +108,6 @@ class IntakeUndoPrecondition private constructor(val syncVersion: Int?, val idem
  * by nothing less. A planned one is a whole minute and goes out as on iOS.
  */
 typealias SlotDate = @Serializable(with = SlotDateSerializer::class) Instant
-
-object SlotDateSerializer : KSerializer<Instant> {
-    override val descriptor = PrimitiveSerialDescriptor("dev.healthlog.SlotDate", PrimitiveKind.STRING)
-    override fun deserialize(decoder: Decoder): Instant = WireDateSerializer.deserialize(decoder)
-    override fun serialize(encoder: Encoder, value: Instant) =
-        encoder.encodeString(if (value.nano == 0) iso8601(value) else value.truncatedTo(ChronoUnit.MILLIS).toString())
-}
 
 /** Refusals of an intake in plain words. */
 object IntakeWriteRefusal {

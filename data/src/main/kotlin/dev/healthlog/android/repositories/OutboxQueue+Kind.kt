@@ -18,6 +18,9 @@ enum class OutboxKind(override val rawValue: String) : RawRepresentable {
     updateIntake("updateIntake"),
     deleteIntake("deleteIntake"),
     logMedicationIntake("logMedicationIntake"),
+
+    /** The undo of a take or skip that got no answer. Finds the one this device wrote and takes it back, if there is one. */
+    undoUnansweredIntake("undoUnansweredIntake"),
     updateThresholds("updateThresholds"),
     updateInsightsLayout("updateInsightsLayout"),
     createMedicationSideEffect("createMedicationSideEffect"),
@@ -61,6 +64,8 @@ enum class OutboxKind(override val rawValue: String) : RawRepresentable {
     updateCustomMetricEntry("updateCustomMetricEntry"),
     deleteCustomMetricEntry("deleteCustomMetricEntry"),
     logNutrientWater("logNutrientWater"),
+    addVisitQuestion("addVisitQuestion"),
+    tickVisitQuestion("tickVisitQuestion"),
     deleteHealthKitSamples("deleteHealthKitSamples"),
     uploadAppleHealthSymptoms("uploadAppleHealthSymptoms"),
     deleteAppleHealthRecords("deleteAppleHealthRecords"),

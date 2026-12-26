@@ -1,6 +1,7 @@
 package dev.healthlog.android.widgetshared
 
 import dev.healthlog.android.util.HLClock
+import dev.healthlog.android.util.SlotDateSerializer
 import dev.healthlog.android.util.UserDefaults
 import dev.healthlog.android.util.WireDate
 import dev.healthlog.android.util.fromRawValue
@@ -21,7 +22,8 @@ data class ResolvedDose(
     val slotId: String? = null,
     val takenAt: WireDate? = null,
     val source: String? = null,
-    val recordedAt: WireDate = HLClock.now(),
+    /** To the millisecond: in whole seconds it lost against a list read a moment earlier in the same second, and a dose just taken stayed open. */
+    @Serializable(with = SlotDateSerializer::class) val recordedAt: Instant = HLClock.now(),
     val intakeId: String? = null,
     /** Null reads as taken. */
     val outcome: MedicationIntakeOutcome? = null,
@@ -31,7 +33,7 @@ data class ResolvedDose(
     val writeKey: String? = null,
     /** The write is still in the outbox: no answer of the server can know the dose. */
     val awaitsUpload: Boolean? = null,
-    /** [asOf] in milliseconds. The file keeps whole seconds, too coarse for an order on the server's clock. */
+    /** [asOf] in milliseconds. */
     internal val asOfMs: Long? = null,
 ) {
     /** The moment the server recorded it. Held against the list's own, it orders push and list on one clock. */

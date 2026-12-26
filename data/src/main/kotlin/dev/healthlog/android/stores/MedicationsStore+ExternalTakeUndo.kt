@@ -5,8 +5,10 @@ import dev.healthlog.android.models.IntakeStatus
 import dev.healthlog.android.models.MedicationIntake
 import dev.healthlog.android.models.PaginatedIntakeEvent
 import dev.healthlog.android.repositories.SeenIntake
+import dev.healthlog.android.repositories.currentRow
 import dev.healthlog.android.util.HLClock
 import dev.healthlog.android.util.localized
+import dev.healthlog.android.util.tryOrNull
 import dev.healthlog.android.widgetshared.ExternalTakeLog
 import java.time.Instant
 
@@ -23,28 +25,32 @@ fun MedicationsStore.offerUndoForExternalTake(now: Instant = HLClock.now()) {
     val sessionLease = captureAuthenticatedSessionLease() ?: return
     undoCoordinator.enqueue(message = localized("undo.medication.taken.elsewhere"), ttl = 8.0) {
         if (!sessionLease.isCurrent()) return@enqueue
-        // The slot and the key go along: the dose is noted on this phone under both.
-        val writeKey = entry.idempotencyKey ?: intake.idempotencyKey
-        deleteIntake(
-            medicationId = intake.medicationId,
-            eventId = intake.id,
-            // Only while the row still says what the list shows: somebody may have corrected it since.
-            shown = SeenIntake.shown(intake),
-            expected = undoPrecondition(syncVersion = intake.syncVersion, idempotencyKey = writeKey),
-            slotAt = intake.doseState?.slotInstant ?: intake.scheduledAt,
-            writeKey = writeKey,
-        )
+        // Only what this device wrote, by its own key. The row of the list gives nothing but the place on the page.
+        undoOwnMark(entry.ownMark ?: return@enqueue, intake.copy(takenAt = null, takenVia = null, status = IntakeStatus.pending), sessionLease)
     }
 }
 
-/** The row this device wrote and no other one: by its id, else by the key of the write. */
+/**
+ * The row this device wrote and no other one, while it still says what was sent.
+ * A list that names no key shows it by the row it was written to, and the server
+ * then checks the key.
+ */
 internal fun MedicationsStore.Companion.intakeToUndo(`for`: ExternalTakeLog.Entry, `in`: List<MedicationIntake>): MedicationIntake? {
-    val binding = `for`.binding
-    if (binding.isEmpty) return null
+    val mark = `for`.ownMark ?: return null
     return `in`.firstOrNull { intake ->
-        intake.medicationId == `for`.medicationId && intake.status == IntakeStatus.taken && !intake.isSynthesizedPlaceholder &&
-            if (binding.rowID != null) intake.id == binding.rowID else binding.idempotencyKey != null && intake.idempotencyKey == binding.idempotencyKey
+        intake.medicationId == mark.medicationId && intake.status == IntakeStatus.taken && !intake.isSynthesizedPlaceholder &&
+            SeenIntake.isSameMoment(mark.takenAt, intake.takenAt) &&
+            if (intake.idempotencyKey != null) intake.idempotencyKey == mark.writeKey else mark.rowId == intake.id
     }
+}
+
+/** The dose history names no injection site. The entry with it, asked for only where the person records sites and nobody knows this one. */
+suspend fun MedicationsStore.completedForUndo(event: PaginatedIntakeEvent, known: PaginatedIntakeEvent?, medicationId: String): PaginatedIntakeEvent {
+    if (known?.injectionSite != null) return known
+    val asks = event.takenAt != null && event.injectionSite == null && undoCoordinator != null &&
+        medications.firstOrNull { it.id == medicationId }?.trackInjectionSites == true
+    if (!asks) return event
+    return tryOrNull { repo.currentRow(medicationId, around = event.scheduledFor) { it.id == event.id } } ?: event
 }
 
 /** A deleted entry can be brought back: it is recorded again at its time. [afterRestore] reads the page again. */

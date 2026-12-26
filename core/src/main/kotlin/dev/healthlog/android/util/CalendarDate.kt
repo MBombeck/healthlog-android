@@ -25,6 +25,9 @@ object CalendarDate {
 
     fun localDay(ofStored: Instant, calendar: Calendar = Calendar.current): Instant = localDay(components(ofStored), calendar)
 
+    /** The first day the server takes for a birthday, a dose or an exam: noon of 1 January 1900. */
+    fun earliestAccepted(calendar: Calendar = Calendar.current): Instant = localDay(LocalDate.of(1900, 1, 1), calendar)
+
     /** `YYYY-MM-DD` of a day the person picked. */
     fun key(forPicked: Instant, calendar: Calendar = Calendar.current): String {
         val day = calendar.day(forPicked)
@@ -43,3 +46,7 @@ object CalendarDate {
 
     private fun localDay(parts: LocalDate, calendar: Calendar): Instant = parts.atTime(LocalTime.NOON).atZone(calendar.timeZone).toInstant()
 }
+
+// omitted: localMidnight: the start of a day stands in MeasurementSeries+DeviceDays
+// inlined: pickedParts: key(forPicked)
+// omitted: wireDays: LocalDate counts Gregorian years on every phone

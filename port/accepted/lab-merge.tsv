@@ -1,0 +1,128 @@
+# englishDark
+16 152 370 15	role=staticText label=Merge into LDL-Cholesterin heading=True
+32 183 338 44	id=labs.merge.candidate.ldl2 role=button label=LDL direkt, mg/dl actionable=True selected=True
+32 243 338 44	id=labs.merge.candidate.tsh role=button label=TSH, mIU/l actionable=True
+32 303 338 44	id=labs.merge.candidate.crea role=button label=Kreatinin, mg/dl actionable=True
+32 363 338 44	id=labs.merge.candidate.visus role=button label=Visus, rechtes Auge actionable=True
+32 423 338 33	role=staticText label=Pick the markers whose readings should move here. Their names become spellings of this marker.
+16 473 370 211	id=labs.merge.preview role=other
+16 481 370 15	role=staticText label=What the server would do heading=True
+32 524 250 20	role=staticText label=LDL direkt: 3 readings, same unit
+32 587 248 14	role=staticText label=3 readings move here, 0 of them converted.
+32 647 249 14	role=staticText label=The marker takes over the panel “Hausarzt”.
+32 708 338 44	id=labs.merge.confirm role=button label=Merge now actionable=True
+32 768 168 15	role=staticText label=A merge cannot be undone.
+128 90 145 20	role=staticText label=Merge biomarkers heading=True
+16 78 44 44	id=hl.sheet.close role=button label=Close actionable=True
+16 152 370 15	text=Merge into LDL-Cholesterin lines=1
+68 188 72 18	text=LDL direkt lines=1
+68 208 32 14	text=mg/dl lines=1
+68 248 30 18	text=TSH lines=1
+68 268 29 14	text=mIU/l lines=1
+68 308 63 18	text=Kreatinin lines=1
+68 328 32 14	text=mg/dl lines=1
+68 376 141 18	text=Visus, rechtes Auge lines=1
+32 423 338 33	text=Pick the markers whose readings should move here. Their names become spellings of this marker. lines=2
+16 481 370 15	text=What the server would do lines=1
+32 524 250 20	text=LDL direkt: 3 readings, same unit lines=1
+32 587 248 14	text=3 readings move here, 0 of them converted. lines=1
+32 647 249 14	text=The marker takes over the panel “Hausarzt”. lines=1
+32 721 79 18	text=Merge now lines=1
+32 768 168 15	text=A merge cannot be undone. lines=1
+128 90 145 20	text=Merge biomarkers lines=1
+# germanLargestFont
+16 152 370 64	role=staticText label=Zusammenlegen in LDL-Cholesterin heading=True
+32 232 338 63	id=labs.merge.candidate.ldl2 role=button label=LDL direkt, mg/dl actionable=True selected=True
+32 311 338 63	id=labs.merge.candidate.tsh role=button label=TSH, mIU/l actionable=True
+32 390 338 63	id=labs.merge.candidate.crea role=button label=Kreatinin, mg/dl actionable=True
+32 469 338 44	id=labs.merge.candidate.visus role=button label=Visus, rechtes Auge actionable=True
+32 529 338 134	role=staticText label=Wähle die Marker, deren Messungen hierher wandern. Ihre Namen werden Schreibweisen dieses Markers.
+16 679 370 287	id=labs.merge.preview role=other
+16 687 370 30	role=staticText label=Was der Server tun würde heading=True
+32 733 338 72	role=staticText label=LDL direkt: 3 Messungen, gleiche Einheit
+32 821 338 61	role=staticText label=3 Messungen wandern hierher, davon 0 umgerechnet.
+32 898 338 61	role=staticText label=Der Marker übernimmt das Panel „Hausarzt“.
+32 990 338 44	id=labs.merge.confirm role=button label=Jetzt zusammenführen actionable=True
+32 1050 338 64	role=staticText label=Das Zusammenführen lässt sich nicht rückgängig machen.
+89 90 224 20	role=staticText label=Biomarker zusammenführen heading=True
+16 78 44 44	id=hl.sheet.close role=button label=Schließen actionable=True
+16 152 370 64	text=Zusammenlegen in LDL-Cholesterin lines=2
+84 232 122 32	text=LDL direkt lines=1
+84 267 60 29	text=mg/dl lines=1
+84 311 52 32	text=TSH lines=1
+84 346 54 29	text=mIU/l lines=1
+84 390 107 32	text=Kreatinin lines=1
+84 425 60 29	text=mg/dl lines=1
+84 475 237 32	text=Visus, rechtes Auge lines=1
+32 529 338 134	text=Wähle die Marker, deren Messungen hierher wandern. Ihre Namen werden Schreibweisen dieses Markers. lines=4
+16 687 370 30	text=Was der Server tun würde lines=1
+32 733 338 72	text=LDL direkt: 3 Messungen, gleiche Einheit lines=2
+32 821 338 61	text=3 Messungen wandern hierher, davon 0 umgerechnet. lines=2
+32 898 338 61	text=Der Marker übernimmt das Panel „Hausarzt“. lines=2
+32 996 276 32	text=Jetzt zusammenführen lines=1
+32 1050 338 64	text=Das Zusammenführen lässt sich nicht rückgängig machen. lines=2
+89 90 224 20	text=Biomarker zusammenführen lines=1
+# germanLight
+16 152 370 15	role=staticText label=Zusammenlegen in LDL-Cholesterin heading=True
+32 183 338 44	id=labs.merge.candidate.ldl2 role=button label=LDL direkt, mg/dl actionable=True selected=True
+32 243 338 44	id=labs.merge.candidate.tsh role=button label=TSH, mIU/l actionable=True
+32 303 338 44	id=labs.merge.candidate.crea role=button label=Kreatinin, mg/dl actionable=True
+32 363 338 44	id=labs.merge.candidate.visus role=button label=Visus, rechtes Auge actionable=True
+32 423 338 33	role=staticText label=Wähle die Marker, deren Messungen hierher wandern. Ihre Namen werden Schreibweisen dieses Markers.
+16 473 370 211	id=labs.merge.preview role=other
+16 481 370 15	role=staticText label=Was der Server tun würde heading=True
+32 524 309 20	role=staticText label=LDL direkt: 3 Messungen, gleiche Einheit
+32 587 306 14	role=staticText label=3 Messungen wandern hierher, davon 0 umgerechnet.
+32 647 252 14	role=staticText label=Der Marker übernimmt das Panel „Hausarzt“.
+32 708 338 44	id=labs.merge.confirm role=button label=Jetzt zusammenführen actionable=True
+32 768 338 33	role=staticText label=Das Zusammenführen lässt sich nicht rückgängig machen.
+89 90 224 20	role=staticText label=Biomarker zusammenführen heading=True
+16 78 44 44	id=hl.sheet.close role=button label=Schließen actionable=True
+16 152 370 15	text=Zusammenlegen in LDL-Cholesterin lines=1
+68 188 72 18	text=LDL direkt lines=1
+68 208 32 14	text=mg/dl lines=1
+68 248 30 18	text=TSH lines=1
+68 268 29 14	text=mIU/l lines=1
+68 308 63 18	text=Kreatinin lines=1
+68 328 32 14	text=mg/dl lines=1
+68 376 141 18	text=Visus, rechtes Auge lines=1
+32 423 338 33	text=Wähle die Marker, deren Messungen hierher wandern. Ihre Namen werden Schreibweisen dieses Markers. lines=2
+16 481 370 15	text=Was der Server tun würde lines=1
+32 524 309 20	text=LDL direkt: 3 Messungen, gleiche Einheit lines=1
+32 587 306 14	text=3 Messungen wandern hierher, davon 0 umgerechnet. lines=1
+32 647 252 14	text=Der Marker übernimmt das Panel „Hausarzt“. lines=1
+32 721 162 18	text=Jetzt zusammenführen lines=1
+32 768 338 33	text=Das Zusammenführen lässt sich nicht rückgängig machen. lines=2
+89 90 224 20	text=Biomarker zusammenführen lines=1
+# koreanLight
+16 152 370 19	role=staticText label=LDL-Cholesterin(으)로 병합 heading=True
+32 187 338 44	id=labs.merge.candidate.ldl2 role=button label=LDL direkt, mg/dl actionable=True selected=True
+32 247 338 44	id=labs.merge.candidate.tsh role=button label=TSH, mIU/l actionable=True
+32 307 338 44	id=labs.merge.candidate.crea role=button label=Kreatinin, mg/dl actionable=True
+32 367 338 44	id=labs.merge.candidate.visus role=button label=Visus, rechtes Auge actionable=True
+32 427 338 37	role=staticText label=측정값을 이곳으로 옮길 검사 항목을 선택하세요. 선택한 항목의 이름은 이 검사 항목의 표기가 돼요.
+16 480 370 215	id=labs.merge.preview role=other
+16 488 370 19	role=staticText label=서버가 수행할 작업 heading=True
+32 532 239 25	role=staticText label=LDL direkt: 측정값 3개, 같은 단위
+32 595 278 18	role=staticText label=측정값 3개가 이곳으로 옮겨지고, 그중 0개는 변환돼요.
+32 655 259 18	role=staticText label=이 검사 항목은 패널 “Hausarzt”을(를) 이어받아요.
+32 718 338 44	id=labs.merge.confirm role=button label=지금 병합 actionable=True
+32 778 136 19	role=staticText label=병합은 되돌릴 수 없어요.
+136 87 130 25	role=staticText label=바이오마커 합치기 heading=True
+16 78 44 44	id=hl.sheet.close role=button label=닫기 actionable=True
+16 152 370 19	text=LDL-Cholesterin(으)로 병합 lines=1
+68 192 72 18	text=LDL direkt lines=1
+68 212 32 14	text=mg/dl lines=1
+68 252 30 18	text=TSH lines=1
+68 272 29 14	text=mIU/l lines=1
+68 312 63 18	text=Kreatinin lines=1
+68 332 32 14	text=mg/dl lines=1
+68 380 141 18	text=Visus, rechtes Auge lines=1
+32 427 338 37	text=측정값을 이곳으로 옮길 검사 항목을 선택하세요. 선택한 항목의 이름은 이 검사 항목의 표기가 돼요. lines=2
+16 488 370 19	text=서버가 수행할 작업 lines=1
+32 532 239 25	text=LDL direkt: 측정값 3개, 같은 단위 lines=1
+32 595 278 18	text=측정값 3개가 이곳으로 옮겨지고, 그중 0개는 변환돼요. lines=1
+32 655 259 18	text=이 검사 항목은 패널 “Hausarzt”을(를) 이어받아요. lines=1
+32 729 59 22	text=지금 병합 lines=1
+32 778 136 19	text=병합은 되돌릴 수 없어요. lines=1
+136 87 130 25	text=바이오마커 합치기 lines=1

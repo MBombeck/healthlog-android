@@ -2,21 +2,23 @@ package dev.healthlog.android.stores
 
 import dev.healthlog.android.models.labs.BiomarkerCreate
 import dev.healthlog.android.models.labs.BiomarkerDTO
+import dev.healthlog.android.models.labs.BiomarkerPatch
 import dev.healthlog.android.models.labs.LabRangeStatus
 import dev.healthlog.android.models.labs.LabResultCreate
 import dev.healthlog.android.models.labs.LabResultDTO
 import dev.healthlog.android.models.labs.LabResultPatch
+import dev.healthlog.android.models.records.RecordPatchField
 import dev.healthlog.android.models.records.over
+import dev.healthlog.android.repositories.OutboxQueue
+import dev.healthlog.android.repositories.makeProvisionalEntityID
 import dev.healthlog.android.util.HLClock
 import dev.healthlog.android.util.iso8601
-import java.util.Locale
-import java.util.UUID
 
 // Rows for what waits in the outbox. Their id is the app's, and nothing judges
 // the value: only the server does. The next load puts the real ones in their place.
 
 /** Made before the write and sent along with the waiting row: that is how a later change of the record finds the real one. */
-internal fun optimisticID(): String = "optimistic-${UUID.randomUUID().toString().uppercase(Locale.ROOT)}"
+internal fun optimisticID(): String = OutboxQueue.makeProvisionalEntityID()
 
 internal fun LabsStore.optimisticLab(from: LabResultCreate, id: String): LabResultDTO {
     val now = iso8601(HLClock.now())
@@ -67,3 +69,21 @@ internal fun LabResultDTO.applying(patch: LabResultPatch): LabResultDTO = copy(
     takenAt = patch.takenAt ?: takenAt,
     rangeStatus = LabRangeStatus.unknown,
 )
+
+/** A marker as it will be. Its readings take the new name, unit and range from the server. */
+internal fun BiomarkerDTO.applying(patch: BiomarkerPatch): BiomarkerDTO {
+    val note = patch.context.over(context)
+    return copy(
+        name = patch.name ?: name,
+        unit = patch.unit ?: unit,
+        lowerBound = patch.lowerBound.over(lowerBound),
+        upperBound = patch.upperBound.over(upperBound),
+        panel = patch.panel.over(panel),
+        // Only a list that was read without its note knows of one it does not hold.
+        hasContext = if (patch.context == RecordPatchField.Unchanged) hasContext else !note.isNullOrEmpty(),
+        context = note,
+        hidden = patch.hidden ?: hidden,
+        aliases = patch.aliases ?: aliases,
+        units = patch.units ?: units,
+    )
+}

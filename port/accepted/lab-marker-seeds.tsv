@@ -1,0 +1,680 @@
+# englishDark
+16 152 370 15	role=staticText label=Template heading=True
+32 183 338 44	id=biomarker.editor.seed role=button label=Common marker, Define it myself actionable=True
+32 243 338 33	role=staticText label=Everything stays editable, because reference ranges differ by lab, sex and age.
+32 281 60 22	id=sources.labReferenceRanges role=button label=Sources and method actionable=True
+16 327 370 15	role=staticText label=Identity heading=True
+32 378 338 20	id=biomarker.editor.name role=textField label=Name actionable=True
+32 438 338 20	id=biomarker.editor.unit role=textField label=e.g. mg/L actionable=True
+32 478 338 44	id=labs.unit.none role=switch label=No unit value=0 actionable=True
+32 558 338 20	id=biomarker.editor.panel role=textField label=Panel (optional) actionable=True
+32 604 209 32	role=other label=Your panels
+32 604 115 32	id=biomarker.editor.panelSuggestion role=button label=Sportmedizin actionable=True
+155 604 85 32	id=biomarker.editor.panelSuggestion role=button label=Hausarzt actionable=True
+16 674 370 15	role=staticText label=Reference range heading=True
+32 726 338 20	id=biomarker.editor.lowerBound role=textField label=Reference low actionable=True
+32 786 338 20	id=biomarker.editor.upperBound role=textField label=Reference high actionable=True
+16 842 370 15	role=staticText label=Context heading=True
+32 874 338 42	id=biomarker.editor.context role=textField label=Notes about this biomarker (optional) actionable=True
+142 90 117 20	role=staticText label=Add biomarker heading=True
+16 78 44 44	id=hl.sheet.close role=button label=Cancel actionable=True
+342 78 44 44	id=hl.sheet.confirm role=button label=Add actionable=True
+32 152 338 44	role=button label=Define it myself actionable=True selected=True
+16 228 370 15	role=staticText label=Lipids heading=True
+32 259 338 44	id=biomarker.editor.seed.total-cholesterol role=button label=Total cholesterol actionable=True
+32 319 338 44	id=biomarker.editor.seed.ldl role=button label=LDL cholesterol actionable=True
+32 379 338 44	id=biomarker.editor.seed.hdl role=button label=HDL cholesterol actionable=True
+32 439 338 44	id=biomarker.editor.seed.triglycerides role=button label=Triglycerides actionable=True
+32 499 338 44	id=biomarker.editor.seed.apob role=button label=Apolipoprotein B (ApoB) actionable=True
+32 559 338 44	id=biomarker.editor.seed.lp-a role=button label=Lipoprotein(a) actionable=True
+32 619 338 44	id=biomarker.editor.seed.omega-3-index role=button label=Omega-3 index actionable=True
+16 695 370 15	role=staticText label=Glucose metabolism heading=True
+32 727 338 44	id=biomarker.editor.seed.fasting-glucose role=button label=Fasting glucose actionable=True
+32 787 338 44	id=biomarker.editor.seed.hba1c role=button label=HbA1c actionable=True
+32 847 338 44	id=biomarker.editor.seed.fasting-insulin role=button label=Fasting insulin actionable=True
+16 923 370 15	role=staticText label=Thyroid heading=True
+32 954 338 44	id=biomarker.editor.seed.tsh role=button label=TSH actionable=True
+32 1014 338 44	id=biomarker.editor.seed.ft3 role=button label=Free T3 actionable=True
+32 1074 338 44	id=biomarker.editor.seed.ft4 role=button label=Free T4 actionable=True
+16 1150 370 15	role=staticText label=Iron heading=True
+32 1181 338 44	id=biomarker.editor.seed.ferritin role=button label=Ferritin actionable=True
+32 1241 338 44	id=biomarker.editor.seed.transferrin-saturation role=button label=Transferrin saturation actionable=True
+16 1317 370 15	role=staticText label=Vitamins heading=True
+32 1349 338 44	id=biomarker.editor.seed.vitamin-d role=button label=Vitamin D (25-OH) actionable=True
+32 1409 338 44	id=biomarker.editor.seed.vitamin-b12 role=button label=Vitamin B12 actionable=True
+32 1469 338 44	id=biomarker.editor.seed.folate role=button label=Folate actionable=True
+16 1545 370 15	role=staticText label=Inflammation heading=True
+32 1576 338 44	id=biomarker.editor.seed.hs-crp role=button label=hs-CRP actionable=True
+16 1652 370 15	role=staticText label=Kidney heading=True
+32 1683 338 44	id=biomarker.editor.seed.creatinine role=button label=Creatinine actionable=True
+32 1743 338 44	id=biomarker.editor.seed.egfr role=button label=eGFR actionable=True
+16 1819 370 15	role=staticText label=Liver heading=True
+32 1851 338 44	id=biomarker.editor.seed.alt role=button label=ALT (GPT) actionable=True
+32 1911 338 44	id=biomarker.editor.seed.ast role=button label=AST (GOT) actionable=True
+32 1971 338 44	id=biomarker.editor.seed.ggt role=button label=GGT actionable=True
+16 2047 370 15	role=staticText label=Electrolytes heading=True
+32 2078 338 44	id=biomarker.editor.seed.sodium role=button label=Sodium actionable=True
+32 2138 338 44	id=biomarker.editor.seed.potassium role=button label=Potassium actionable=True
+16 2214 370 15	role=staticText label=Blood count heading=True
+32 2245 338 44	id=biomarker.editor.seed.hemoglobin role=button label=Hemoglobin actionable=True
+32 2305 338 44	id=biomarker.editor.seed.hematocrit role=button label=Hematocrit actionable=True
+32 2365 338 44	id=biomarker.editor.seed.wbc role=button label=White blood cells actionable=True
+32 2425 338 44	id=biomarker.editor.seed.platelets role=button label=Platelets actionable=True
+16 2501 370 15	role=staticText label=Eye test heading=True
+32 2533 338 44	id=biomarker.editor.seed.visual-acuity-right role=button label=Visual acuity, right eye actionable=True
+32 2593 338 44	id=biomarker.editor.seed.visual-acuity-left role=button label=Visual acuity, left eye actionable=True
+32 2653 338 44	id=biomarker.editor.seed.sphere-right role=button label=Sphere, right eye actionable=True
+32 2713 338 44	id=biomarker.editor.seed.sphere-left role=button label=Sphere, left eye actionable=True
+32 2773 338 44	id=biomarker.editor.seed.cylinder-right role=button label=Cylinder, right eye actionable=True
+32 2833 338 44	id=biomarker.editor.seed.cylinder-left role=button label=Cylinder, left eye actionable=True
+16 2909 370 15	role=staticText label=Hearing test heading=True
+32 2940 338 44	id=biomarker.editor.seed.hearing-250-right role=button label=Hearing threshold 250 Hz, right ear actionable=True
+32 3000 338 44	id=biomarker.editor.seed.hearing-250-left role=button label=Hearing threshold 250 Hz, left ear actionable=True
+32 3060 338 44	id=biomarker.editor.seed.hearing-500-right role=button label=Hearing threshold 500 Hz, right ear actionable=True
+32 3120 338 44	id=biomarker.editor.seed.hearing-500-left role=button label=Hearing threshold 500 Hz, left ear actionable=True
+32 3180 338 44	id=biomarker.editor.seed.hearing-1000-right role=button label=Hearing threshold 1000 Hz, right ear actionable=True
+32 3240 338 44	id=biomarker.editor.seed.hearing-1000-left role=button label=Hearing threshold 1000 Hz, left ear actionable=True
+32 3300 338 44	id=biomarker.editor.seed.hearing-2000-right role=button label=Hearing threshold 2000 Hz, right ear actionable=True
+32 3360 338 44	id=biomarker.editor.seed.hearing-2000-left role=button label=Hearing threshold 2000 Hz, left ear actionable=True
+32 3420 338 44	id=biomarker.editor.seed.hearing-4000-right role=button label=Hearing threshold 4000 Hz, right ear actionable=True
+32 3480 338 44	id=biomarker.editor.seed.hearing-4000-left role=button label=Hearing threshold 4000 Hz, left ear actionable=True
+32 3540 338 44	id=biomarker.editor.seed.hearing-8000-right role=button label=Hearing threshold 8000 Hz, right ear actionable=True
+32 3600 338 44	id=biomarker.editor.seed.hearing-8000-left role=button label=Hearing threshold 8000 Hz, left ear actionable=True
+135 90 132 20	role=staticText label=Common marker heading=True
+16 78 44 44	id=BackButton role=button label=Back actionable=True
+16 152 370 15	text=Template lines=1
+32 196 117 18	text=Common marker lines=1
+235 196 112 18	text=Define it myself lines=1
+32 243 338 33	text=Everything stays editable, because reference ranges differ by lab, sex and age. lines=2
+46 285 46 14	text=Sources lines=1
+16 327 370 15	text=Identity lines=1
+32 378 338 20	lines=1
+32 378 338 20	text=Name lines=1
+32 438 338 20	lines=1
+32 438 338 20	text=e.g. mg/L lines=1
+32 491 51 18	text=No unit lines=1
+32 558 338 20	lines=1
+32 558 338 20	text=Panel (optional) lines=1
+44 611 91 18	text=Sportmedizin lines=1
+167 611 61 18	text=Hausarzt lines=1
+16 674 370 15	text=Reference range lines=1
+32 726 338 20	lines=1
+32 726 338 20	text=Reference low lines=1
+32 786 338 20	lines=1
+32 786 338 20	text=Reference high lines=1
+16 842 370 15	text=Context lines=1
+32 874 338 42	lines=1
+32 885 338 20	text=Notes about this biomarker (optional) lines=1
+142 90 117 20	text=Add biomarker lines=1
+32 165 111 18	text=Define it myself lines=1
+16 228 370 15	text=Lipids lines=1
+32 272 116 18	text=Total cholesterol lines=1
+32 332 109 18	text=LDL cholesterol lines=1
+32 392 112 18	text=HDL cholesterol lines=1
+32 452 92 18	text=Triglycerides lines=1
+32 512 170 18	text=Apolipoprotein B (ApoB) lines=1
+32 572 99 18	text=Lipoprotein(a) lines=1
+32 632 108 18	text=Omega-3 index lines=1
+16 695 370 15	text=Glucose metabolism lines=1
+32 740 111 18	text=Fasting glucose lines=1
+32 800 44 18	text=HbA1c lines=1
+32 860 101 18	text=Fasting insulin lines=1
+16 923 370 15	text=Thyroid lines=1
+32 967 30 18	text=TSH lines=1
+32 1027 54 18	text=Free T3 lines=1
+32 1087 54 18	text=Free T4 lines=1
+16 1150 370 15	text=Iron lines=1
+32 1194 50 18	text=Ferritin lines=1
+32 1254 152 18	text=Transferrin saturation lines=1
+16 1317 370 15	text=Vitamins lines=1
+32 1362 129 18	text=Vitamin D (25-OH) lines=1
+32 1422 83 18	text=Vitamin B12 lines=1
+32 1482 43 18	text=Folate lines=1
+16 1545 370 15	text=Inflammation lines=1
+32 1589 53 18	text=hs-CRP lines=1
+16 1652 370 15	text=Kidney lines=1
+32 1696 73 18	text=Creatinine lines=1
+32 1756 38 18	text=eGFR lines=1
+16 1819 370 15	text=Liver lines=1
+32 1864 72 18	text=ALT (GPT) lines=1
+32 1924 75 18	text=AST (GOT) lines=1
+32 1984 32 18	text=GGT lines=1
+16 2047 370 15	text=Electrolytes lines=1
+32 2091 53 18	text=Sodium lines=1
+32 2151 73 18	text=Potassium lines=1
+16 2214 370 15	text=Blood count lines=1
+32 2258 85 18	text=Hemoglobin lines=1
+32 2318 78 18	text=Hematocrit lines=1
+32 2378 121 18	text=White blood cells lines=1
+32 2438 61 18	text=Platelets lines=1
+16 2501 370 15	text=Eye test lines=1
+32 2546 160 18	text=Visual acuity, right eye lines=1
+32 2606 150 18	text=Visual acuity, left eye lines=1
+32 2666 121 18	text=Sphere, right eye lines=1
+32 2726 111 18	text=Sphere, left eye lines=1
+32 2786 129 18	text=Cylinder, right eye lines=1
+32 2846 119 18	text=Cylinder, left eye lines=1
+16 2909 370 15	text=Hearing test lines=1
+32 2953 248 18	text=Hearing threshold 250 Hz, right ear lines=1
+32 3013 238 18	text=Hearing threshold 250 Hz, left ear lines=1
+32 3073 248 18	text=Hearing threshold 500 Hz, right ear lines=1
+32 3133 239 18	text=Hearing threshold 500 Hz, left ear lines=1
+32 3193 255 18	text=Hearing threshold 1000 Hz, right ear lines=1
+32 3253 245 18	text=Hearing threshold 1000 Hz, left ear lines=1
+32 3313 258 18	text=Hearing threshold 2000 Hz, right ear lines=1
+32 3373 248 18	text=Hearing threshold 2000 Hz, left ear lines=1
+32 3433 259 18	text=Hearing threshold 4000 Hz, right ear lines=1
+32 3493 249 18	text=Hearing threshold 4000 Hz, left ear lines=1
+32 3553 258 18	text=Hearing threshold 8000 Hz, right ear lines=1
+32 3613 248 18	text=Hearing threshold 8000 Hz, left ear lines=1
+135 90 132 20	text=Common marker lines=1
+# germanLargestFont
+16 152 370 30	role=staticText label=Vorlage heading=True
+32 198 338 69	id=biomarker.editor.seed role=button label=Häufiger Marker, Selbst definieren actionable=True
+32 282 338 134	role=staticText label=Alles bleibt änderbar, denn Referenzbereiche unterscheiden sich je nach Labor, Geschlecht und Alter.
+32 420 105 37	id=sources.labReferenceRanges role=button label=Quellen und Methode actionable=True
+16 481 370 30	role=staticText label=Bezeichnung heading=True
+32 557 338 35	id=biomarker.editor.name role=textField label=Name actionable=True
+32 638 338 35	id=biomarker.editor.unit role=textField label=z. B. mg/L actionable=True
+32 689 338 44	id=labs.unit.none role=switch label=Keine Einheit value=0 actionable=True
+32 780 338 35	id=biomarker.editor.panel role=textField label=Panel (optional) actionable=True
+32 832 314 40	role=other label=Deine Panels
+32 832 178 40	id=biomarker.editor.panelSuggestion role=button label=Sportmedizin actionable=True
+218 832 128 40	id=biomarker.editor.panelSuggestion role=button label=Hausarzt actionable=True
+16 906 370 30	role=staticText label=Referenzbereich heading=True
+32 983 338 35	id=biomarker.editor.lowerBound role=textField label=Referenz unten actionable=True
+32 1064 338 35	id=biomarker.editor.upperBound role=textField label=Referenz oben actionable=True
+16 1131 370 30	role=staticText label=Kontext heading=True
+32 1176 338 72	id=biomarker.editor.context role=textField label=Notizen zu diesem Biomarker (optional) actionable=True
+160 90 82 20	role=staticText label=Biomarker heading=True
+16 78 44 44	id=hl.sheet.close role=button label=Abbrechen actionable=True
+342 78 44 44	id=hl.sheet.confirm role=button label=Hinzufügen actionable=True
+32 152 338 44	role=button label=Selbst definieren actionable=True selected=True
+16 228 370 30	role=staticText label=Lipide heading=True
+32 274 338 44	id=biomarker.editor.seed.total-cholesterol role=button label=Gesamtcholesterin actionable=True
+32 334 338 44	id=biomarker.editor.seed.ldl role=button label=LDL-Cholesterin actionable=True
+32 394 338 44	id=biomarker.editor.seed.hdl role=button label=HDL-Cholesterin actionable=True
+32 454 338 44	id=biomarker.editor.seed.triglycerides role=button label=Triglyceride actionable=True
+32 514 338 68	id=biomarker.editor.seed.apob role=button label=Apolipoprotein B (ApoB) actionable=True
+32 598 338 44	id=biomarker.editor.seed.lp-a role=button label=Lipoprotein(a) actionable=True
+32 658 338 44	id=biomarker.editor.seed.omega-3-index role=button label=Omega-3-Index actionable=True
+16 734 370 30	role=staticText label=Glukosestoffwechsel heading=True
+32 780 338 44	id=biomarker.editor.seed.fasting-glucose role=button label=Nüchternglukose actionable=True
+32 840 338 44	id=biomarker.editor.seed.hba1c role=button label=HbA1c actionable=True
+32 900 338 44	id=biomarker.editor.seed.fasting-insulin role=button label=Nüchtern-Insulin actionable=True
+16 976 370 30	role=staticText label=Schilddrüse heading=True
+32 1021 338 44	id=biomarker.editor.seed.tsh role=button label=TSH actionable=True
+32 1081 338 44	id=biomarker.editor.seed.ft3 role=button label=Freies T3 actionable=True
+32 1141 338 44	id=biomarker.editor.seed.ft4 role=button label=Freies T4 actionable=True
+16 1217 370 30	role=staticText label=Eisen heading=True
+32 1263 338 44	id=biomarker.editor.seed.ferritin role=button label=Ferritin actionable=True
+32 1323 338 44	id=biomarker.editor.seed.transferrin-saturation role=button label=Transferrinsättigung actionable=True
+16 1399 370 30	role=staticText label=Vitamine heading=True
+32 1445 338 44	id=biomarker.editor.seed.vitamin-d role=button label=Vitamin D (25-OH) actionable=True
+32 1505 338 44	id=biomarker.editor.seed.vitamin-b12 role=button label=Vitamin B12 actionable=True
+32 1565 338 44	id=biomarker.editor.seed.folate role=button label=Folsäure actionable=True
+16 1641 370 30	role=staticText label=Entzündung heading=True
+32 1686 338 44	id=biomarker.editor.seed.hs-crp role=button label=hs-CRP actionable=True
+16 1762 370 30	role=staticText label=Niere heading=True
+32 1808 338 44	id=biomarker.editor.seed.creatinine role=button label=Kreatinin actionable=True
+32 1868 338 44	id=biomarker.editor.seed.egfr role=button label=eGFR actionable=True
+16 1944 370 30	role=staticText label=Leber heading=True
+32 1990 338 44	id=biomarker.editor.seed.alt role=button label=ALT (GPT) actionable=True
+32 2050 338 44	id=biomarker.editor.seed.ast role=button label=AST (GOT) actionable=True
+32 2110 338 44	id=biomarker.editor.seed.ggt role=button label=GGT actionable=True
+16 2186 370 30	role=staticText label=Elektrolyte heading=True
+32 2231 338 44	id=biomarker.editor.seed.sodium role=button label=Natrium actionable=True
+32 2291 338 44	id=biomarker.editor.seed.potassium role=button label=Kalium actionable=True
+16 2367 370 30	role=staticText label=Blutbild heading=True
+32 2413 338 44	id=biomarker.editor.seed.hemoglobin role=button label=Hämoglobin actionable=True
+32 2473 338 44	id=biomarker.editor.seed.hematocrit role=button label=Hämatokrit actionable=True
+32 2533 338 44	id=biomarker.editor.seed.wbc role=button label=Leukozyten actionable=True
+32 2593 338 44	id=biomarker.editor.seed.platelets role=button label=Thrombozyten actionable=True
+16 2669 370 30	role=staticText label=Sehtest heading=True
+32 2715 338 44	id=biomarker.editor.seed.visual-acuity-right role=button label=Visus, rechtes Auge actionable=True
+32 2775 338 44	id=biomarker.editor.seed.visual-acuity-left role=button label=Visus, linkes Auge actionable=True
+32 2835 338 44	id=biomarker.editor.seed.sphere-right role=button label=Sphäre, rechtes Auge actionable=True
+32 2895 338 44	id=biomarker.editor.seed.sphere-left role=button label=Sphäre, linkes Auge actionable=True
+32 2955 338 44	id=biomarker.editor.seed.cylinder-right role=button label=Zylinder, rechtes Auge actionable=True
+32 3015 338 44	id=biomarker.editor.seed.cylinder-left role=button label=Zylinder, linkes Auge actionable=True
+16 3091 370 30	role=staticText label=Hörtest heading=True
+32 3136 338 68	id=biomarker.editor.seed.hearing-250-right role=button label=Hörschwelle 250 Hz, rechtes Ohr actionable=True
+32 3221 338 68	id=biomarker.editor.seed.hearing-250-left role=button label=Hörschwelle 250 Hz, linkes Ohr actionable=True
+32 3305 338 68	id=biomarker.editor.seed.hearing-500-right role=button label=Hörschwelle 500 Hz, rechtes Ohr actionable=True
+32 3389 338 68	id=biomarker.editor.seed.hearing-500-left role=button label=Hörschwelle 500 Hz, linkes Ohr actionable=True
+32 3474 338 68	id=biomarker.editor.seed.hearing-1000-right role=button label=Hörschwelle 1000 Hz, rechtes Ohr actionable=True
+32 3558 338 68	id=biomarker.editor.seed.hearing-1000-left role=button label=Hörschwelle 1000 Hz, linkes Ohr actionable=True
+32 3642 338 68	id=biomarker.editor.seed.hearing-2000-right role=button label=Hörschwelle 2000 Hz, rechtes Ohr actionable=True
+32 3727 338 68	id=biomarker.editor.seed.hearing-2000-left role=button label=Hörschwelle 2000 Hz, linkes Ohr actionable=True
+32 3811 338 68	id=biomarker.editor.seed.hearing-4000-right role=button label=Hörschwelle 4000 Hz, rechtes Ohr actionable=True
+32 3895 338 68	id=biomarker.editor.seed.hearing-4000-left role=button label=Hörschwelle 4000 Hz, linkes Ohr actionable=True
+32 3980 338 68	id=biomarker.editor.seed.hearing-8000-right role=button label=Hörschwelle 8000 Hz, rechtes Ohr actionable=True
+32 4064 338 68	id=biomarker.editor.seed.hearing-8000-left role=button label=Hörschwelle 8000 Hz, linkes Ohr actionable=True
+136 90 130 20	role=staticText label=Häufiger Marker heading=True
+16 78 44 44	id=BackButton role=button label=Zurück actionable=True
+16 152 370 30	text=Vorlage lines=1
+32 198 193 32	text=Häufiger Marker lines=1
+32 234 207 32	text=Selbst definieren lines=1
+32 282 338 134	text=Alles bleibt änderbar, denn Referenzbereiche unterscheiden sich je nach Labor, Geschlecht und Alter. lines=4
+58 424 79 29	text=Quellen lines=1
+16 481 370 30	text=Bezeichnung lines=1
+32 557 338 35	lines=1
+32 557 338 35	text=Name lines=1
+32 638 338 35	lines=1
+32 638 338 35	text=z. B. mg/L lines=1
+32 695 155 32	text=Keine Einheit lines=1
+32 780 338 35	lines=1
+32 780 338 35	text=Panel (optional) lines=1
+44 836 154 32	text=Sportmedizin lines=1
+230 836 104 32	text=Hausarzt lines=1
+16 906 370 30	text=Referenzbereich lines=1
+32 983 338 35	lines=1
+32 983 338 35	text=Referenz unten lines=1
+32 1064 338 35	lines=1
+32 1064 338 35	text=Referenz oben lines=1
+16 1131 370 30	text=Kontext lines=1
+32 1176 338 72	lines=1
+32 1176 338 72	text=Notizen zu diesem Biomarker (optional) lines=2
+160 90 82 20	text=Biomarker lines=1
+32 158 201 32	text=Selbst definieren lines=1
+16 228 370 30	text=Lipide lines=1
+32 280 225 32	text=Gesamtcholesterin lines=1
+32 340 195 32	text=LDL-Cholesterin lines=1
+32 400 200 32	text=HDL-Cholesterin lines=1
+32 460 140 32	text=Triglyceride lines=1
+32 514 273 68	text=Apolipoprotein B (ApoB) lines=2
+32 604 167 32	text=Lipoprotein(a) lines=1
+32 664 191 32	text=Omega-3-Index lines=1
+16 734 370 30	text=Glukosestoffwechsel lines=1
+32 786 205 32	text=Nüchternglukose lines=1
+32 846 75 32	text=HbA1c lines=1
+32 906 201 32	text=Nüchtern-Insulin lines=1
+16 976 370 30	text=Schilddrüse lines=1
+32 1027 52 32	text=TSH lines=1
+32 1087 111 32	text=Freies T3 lines=1
+32 1147 110 32	text=Freies T4 lines=1
+16 1217 370 30	text=Eisen lines=1
+32 1269 85 32	text=Ferritin lines=1
+32 1329 241 32	text=Transferrinsättigung lines=1
+16 1399 370 30	text=Vitamine lines=1
+32 1451 222 32	text=Vitamin D (25-OH) lines=1
+32 1511 141 32	text=Vitamin B12 lines=1
+32 1571 102 32	text=Folsäure lines=1
+16 1641 370 30	text=Entzündung lines=1
+32 1692 93 32	text=hs-CRP lines=1
+16 1762 370 30	text=Niere lines=1
+32 1814 107 32	text=Kreatinin lines=1
+32 1874 66 32	text=eGFR lines=1
+16 1944 370 30	text=Leber lines=1
+32 1996 122 32	text=ALT (GPT) lines=1
+32 2056 129 32	text=AST (GOT) lines=1
+32 2116 55 32	text=GGT lines=1
+16 2186 370 30	text=Elektrolyte lines=1
+32 2237 96 32	text=Natrium lines=1
+32 2297 82 32	text=Kalium lines=1
+16 2367 370 30	text=Blutbild lines=1
+32 2419 145 32	text=Hämoglobin lines=1
+32 2479 133 32	text=Hämatokrit lines=1
+32 2539 139 32	text=Leukozyten lines=1
+32 2599 175 32	text=Thrombozyten lines=1
+16 2669 370 30	text=Sehtest lines=1
+32 2721 237 32	text=Visus, rechtes Auge lines=1
+32 2781 217 32	text=Visus, linkes Auge lines=1
+32 2841 257 32	text=Sphäre, rechtes Auge lines=1
+32 2901 236 32	text=Sphäre, linkes Auge lines=1
+32 2961 268 32	text=Zylinder, rechtes Auge lines=1
+32 3021 247 32	text=Zylinder, linkes Auge lines=1
+16 3091 370 30	text=Hörtest lines=1
+32 3136 273 68	text=Hörschwelle 250 Hz, rechtes Ohr lines=2
+32 3221 273 68	text=Hörschwelle 250 Hz, linkes Ohr lines=2
+32 3305 273 68	text=Hörschwelle 500 Hz, rechtes Ohr lines=2
+32 3389 273 68	text=Hörschwelle 500 Hz, linkes Ohr lines=2
+32 3474 273 68	text=Hörschwelle 1000 Hz, rechtes Ohr lines=2
+32 3558 273 68	text=Hörschwelle 1000 Hz, linkes Ohr lines=2
+32 3642 273 68	text=Hörschwelle 2000 Hz, rechtes Ohr lines=2
+32 3727 273 68	text=Hörschwelle 2000 Hz, linkes Ohr lines=2
+32 3811 273 68	text=Hörschwelle 4000 Hz, rechtes Ohr lines=2
+32 3895 273 68	text=Hörschwelle 4000 Hz, linkes Ohr lines=2
+32 3980 273 68	text=Hörschwelle 8000 Hz, rechtes Ohr lines=2
+32 4064 273 68	text=Hörschwelle 8000 Hz, linkes Ohr lines=2
+136 90 130 20	text=Häufiger Marker lines=1
+# germanLight
+16 152 370 15	role=staticText label=Vorlage heading=True
+32 183 338 44	id=biomarker.editor.seed role=button label=Häufiger Marker, Selbst definieren actionable=True
+32 243 338 33	role=staticText label=Alles bleibt änderbar, denn Referenzbereiche unterscheiden sich je nach Labor, Geschlecht und Alter.
+32 281 57 22	id=sources.labReferenceRanges role=button label=Quellen und Methode actionable=True
+16 327 370 15	role=staticText label=Bezeichnung heading=True
+32 378 338 20	id=biomarker.editor.name role=textField label=Name actionable=True
+32 438 338 20	id=biomarker.editor.unit role=textField label=z. B. mg/L actionable=True
+32 478 338 44	id=labs.unit.none role=switch label=Keine Einheit value=0 actionable=True
+32 558 338 20	id=biomarker.editor.panel role=textField label=Panel (optional) actionable=True
+32 604 209 32	role=other label=Deine Panels
+32 604 115 32	id=biomarker.editor.panelSuggestion role=button label=Sportmedizin actionable=True
+155 604 85 32	id=biomarker.editor.panelSuggestion role=button label=Hausarzt actionable=True
+16 674 370 15	role=staticText label=Referenzbereich heading=True
+32 726 338 20	id=biomarker.editor.lowerBound role=textField label=Referenz unten actionable=True
+32 786 338 20	id=biomarker.editor.upperBound role=textField label=Referenz oben actionable=True
+16 842 370 15	role=staticText label=Kontext heading=True
+32 874 338 42	id=biomarker.editor.context role=textField label=Notizen zu diesem Biomarker (optional) actionable=True
+160 90 82 20	role=staticText label=Biomarker heading=True
+16 78 44 44	id=hl.sheet.close role=button label=Abbrechen actionable=True
+342 78 44 44	id=hl.sheet.confirm role=button label=Hinzufügen actionable=True
+32 152 338 44	role=button label=Selbst definieren actionable=True selected=True
+16 228 370 15	role=staticText label=Lipide heading=True
+32 259 338 44	id=biomarker.editor.seed.total-cholesterol role=button label=Gesamtcholesterin actionable=True
+32 319 338 44	id=biomarker.editor.seed.ldl role=button label=LDL-Cholesterin actionable=True
+32 379 338 44	id=biomarker.editor.seed.hdl role=button label=HDL-Cholesterin actionable=True
+32 439 338 44	id=biomarker.editor.seed.triglycerides role=button label=Triglyceride actionable=True
+32 499 338 44	id=biomarker.editor.seed.apob role=button label=Apolipoprotein B (ApoB) actionable=True
+32 559 338 44	id=biomarker.editor.seed.lp-a role=button label=Lipoprotein(a) actionable=True
+32 619 338 44	id=biomarker.editor.seed.omega-3-index role=button label=Omega-3-Index actionable=True
+16 695 370 15	role=staticText label=Glukosestoffwechsel heading=True
+32 727 338 44	id=biomarker.editor.seed.fasting-glucose role=button label=Nüchternglukose actionable=True
+32 787 338 44	id=biomarker.editor.seed.hba1c role=button label=HbA1c actionable=True
+32 847 338 44	id=biomarker.editor.seed.fasting-insulin role=button label=Nüchtern-Insulin actionable=True
+16 923 370 15	role=staticText label=Schilddrüse heading=True
+32 954 338 44	id=biomarker.editor.seed.tsh role=button label=TSH actionable=True
+32 1014 338 44	id=biomarker.editor.seed.ft3 role=button label=Freies T3 actionable=True
+32 1074 338 44	id=biomarker.editor.seed.ft4 role=button label=Freies T4 actionable=True
+16 1150 370 15	role=staticText label=Eisen heading=True
+32 1181 338 44	id=biomarker.editor.seed.ferritin role=button label=Ferritin actionable=True
+32 1241 338 44	id=biomarker.editor.seed.transferrin-saturation role=button label=Transferrinsättigung actionable=True
+16 1317 370 15	role=staticText label=Vitamine heading=True
+32 1349 338 44	id=biomarker.editor.seed.vitamin-d role=button label=Vitamin D (25-OH) actionable=True
+32 1409 338 44	id=biomarker.editor.seed.vitamin-b12 role=button label=Vitamin B12 actionable=True
+32 1469 338 44	id=biomarker.editor.seed.folate role=button label=Folsäure actionable=True
+16 1545 370 15	role=staticText label=Entzündung heading=True
+32 1576 338 44	id=biomarker.editor.seed.hs-crp role=button label=hs-CRP actionable=True
+16 1652 370 15	role=staticText label=Niere heading=True
+32 1683 338 44	id=biomarker.editor.seed.creatinine role=button label=Kreatinin actionable=True
+32 1743 338 44	id=biomarker.editor.seed.egfr role=button label=eGFR actionable=True
+16 1819 370 15	role=staticText label=Leber heading=True
+32 1851 338 44	id=biomarker.editor.seed.alt role=button label=ALT (GPT) actionable=True
+32 1911 338 44	id=biomarker.editor.seed.ast role=button label=AST (GOT) actionable=True
+32 1971 338 44	id=biomarker.editor.seed.ggt role=button label=GGT actionable=True
+16 2047 370 15	role=staticText label=Elektrolyte heading=True
+32 2078 338 44	id=biomarker.editor.seed.sodium role=button label=Natrium actionable=True
+32 2138 338 44	id=biomarker.editor.seed.potassium role=button label=Kalium actionable=True
+16 2214 370 15	role=staticText label=Blutbild heading=True
+32 2245 338 44	id=biomarker.editor.seed.hemoglobin role=button label=Hämoglobin actionable=True
+32 2305 338 44	id=biomarker.editor.seed.hematocrit role=button label=Hämatokrit actionable=True
+32 2365 338 44	id=biomarker.editor.seed.wbc role=button label=Leukozyten actionable=True
+32 2425 338 44	id=biomarker.editor.seed.platelets role=button label=Thrombozyten actionable=True
+16 2501 370 15	role=staticText label=Sehtest heading=True
+32 2533 338 44	id=biomarker.editor.seed.visual-acuity-right role=button label=Visus, rechtes Auge actionable=True
+32 2593 338 44	id=biomarker.editor.seed.visual-acuity-left role=button label=Visus, linkes Auge actionable=True
+32 2653 338 44	id=biomarker.editor.seed.sphere-right role=button label=Sphäre, rechtes Auge actionable=True
+32 2713 338 44	id=biomarker.editor.seed.sphere-left role=button label=Sphäre, linkes Auge actionable=True
+32 2773 338 44	id=biomarker.editor.seed.cylinder-right role=button label=Zylinder, rechtes Auge actionable=True
+32 2833 338 44	id=biomarker.editor.seed.cylinder-left role=button label=Zylinder, linkes Auge actionable=True
+16 2909 370 15	role=staticText label=Hörtest heading=True
+32 2940 338 44	id=biomarker.editor.seed.hearing-250-right role=button label=Hörschwelle 250 Hz, rechtes Ohr actionable=True
+32 3000 338 44	id=biomarker.editor.seed.hearing-250-left role=button label=Hörschwelle 250 Hz, linkes Ohr actionable=True
+32 3060 338 44	id=biomarker.editor.seed.hearing-500-right role=button label=Hörschwelle 500 Hz, rechtes Ohr actionable=True
+32 3120 338 44	id=biomarker.editor.seed.hearing-500-left role=button label=Hörschwelle 500 Hz, linkes Ohr actionable=True
+32 3180 338 44	id=biomarker.editor.seed.hearing-1000-right role=button label=Hörschwelle 1000 Hz, rechtes Ohr actionable=True
+32 3240 338 44	id=biomarker.editor.seed.hearing-1000-left role=button label=Hörschwelle 1000 Hz, linkes Ohr actionable=True
+32 3300 338 44	id=biomarker.editor.seed.hearing-2000-right role=button label=Hörschwelle 2000 Hz, rechtes Ohr actionable=True
+32 3360 338 44	id=biomarker.editor.seed.hearing-2000-left role=button label=Hörschwelle 2000 Hz, linkes Ohr actionable=True
+32 3420 338 44	id=biomarker.editor.seed.hearing-4000-right role=button label=Hörschwelle 4000 Hz, rechtes Ohr actionable=True
+32 3480 338 44	id=biomarker.editor.seed.hearing-4000-left role=button label=Hörschwelle 4000 Hz, linkes Ohr actionable=True
+32 3540 338 44	id=biomarker.editor.seed.hearing-8000-right role=button label=Hörschwelle 8000 Hz, rechtes Ohr actionable=True
+32 3600 338 44	id=biomarker.editor.seed.hearing-8000-left role=button label=Hörschwelle 8000 Hz, linkes Ohr actionable=True
+136 90 130 20	role=staticText label=Häufiger Marker heading=True
+16 78 44 44	id=BackButton role=button label=Zurück actionable=True
+16 152 370 15	text=Vorlage lines=1
+32 196 115 18	text=Häufiger Marker lines=1
+226 196 121 18	text=Selbst definieren lines=1
+32 243 338 33	text=Alles bleibt änderbar, denn Referenzbereiche unterscheiden sich je nach Labor, Geschlecht und Alter. lines=2
+46 285 43 14	text=Quellen lines=1
+16 327 370 15	text=Bezeichnung lines=1
+32 378 338 20	lines=1
+32 378 338 20	text=Name lines=1
+32 438 338 20	lines=1
+32 438 338 20	text=z. B. mg/L lines=1
+32 491 91 18	text=Keine Einheit lines=1
+32 558 338 20	lines=1
+32 558 338 20	text=Panel (optional) lines=1
+44 611 91 18	text=Sportmedizin lines=1
+167 611 61 18	text=Hausarzt lines=1
+16 674 370 15	text=Referenzbereich lines=1
+32 726 338 20	lines=1
+32 726 338 20	text=Referenz unten lines=1
+32 786 338 20	lines=1
+32 786 338 20	text=Referenz oben lines=1
+16 842 370 15	text=Kontext lines=1
+32 874 338 42	lines=1
+32 885 338 20	text=Notizen zu diesem Biomarker (optional) lines=1
+160 90 82 20	text=Biomarker lines=1
+32 165 120 18	text=Selbst definieren lines=1
+16 228 370 15	text=Lipide lines=1
+32 272 132 18	text=Gesamtcholesterin lines=1
+32 332 114 18	text=LDL-Cholesterin lines=1
+32 392 116 18	text=HDL-Cholesterin lines=1
+32 452 84 18	text=Triglyceride lines=1
+32 512 170 18	text=Apolipoprotein B (ApoB) lines=1
+32 572 99 18	text=Lipoprotein(a) lines=1
+32 632 111 18	text=Omega-3-Index lines=1
+16 695 370 15	text=Glukosestoffwechsel lines=1
+32 740 120 18	text=Nüchternglukose lines=1
+32 800 44 18	text=HbA1c lines=1
+32 860 118 18	text=Nüchtern-Insulin lines=1
+16 923 370 15	text=Schilddrüse lines=1
+32 967 30 18	text=TSH lines=1
+32 1027 66 18	text=Freies T3 lines=1
+32 1087 65 18	text=Freies T4 lines=1
+16 1150 370 15	text=Eisen lines=1
+32 1194 50 18	text=Ferritin lines=1
+32 1254 143 18	text=Transferrinsättigung lines=1
+16 1317 370 15	text=Vitamine lines=1
+32 1362 129 18	text=Vitamin D (25-OH) lines=1
+32 1422 83 18	text=Vitamin B12 lines=1
+32 1482 60 18	text=Folsäure lines=1
+16 1545 370 15	text=Entzündung lines=1
+32 1589 53 18	text=hs-CRP lines=1
+16 1652 370 15	text=Niere lines=1
+32 1696 63 18	text=Kreatinin lines=1
+32 1756 38 18	text=eGFR lines=1
+16 1819 370 15	text=Leber lines=1
+32 1864 72 18	text=ALT (GPT) lines=1
+32 1924 75 18	text=AST (GOT) lines=1
+32 1984 32 18	text=GGT lines=1
+16 2047 370 15	text=Elektrolyte lines=1
+32 2091 56 18	text=Natrium lines=1
+32 2151 48 18	text=Kalium lines=1
+16 2214 370 15	text=Blutbild lines=1
+32 2258 84 18	text=Hämoglobin lines=1
+32 2318 77 18	text=Hämatokrit lines=1
+32 2378 82 18	text=Leukozyten lines=1
+32 2438 102 18	text=Thrombozyten lines=1
+16 2501 370 15	text=Sehtest lines=1
+32 2546 141 18	text=Visus, rechtes Auge lines=1
+32 2606 129 18	text=Visus, linkes Auge lines=1
+32 2666 152 18	text=Sphäre, rechtes Auge lines=1
+32 2726 140 18	text=Sphäre, linkes Auge lines=1
+32 2786 159 18	text=Zylinder, rechtes Auge lines=1
+32 2846 147 18	text=Zylinder, linkes Auge lines=1
+16 2909 370 15	text=Hörtest lines=1
+32 2953 232 18	text=Hörschwelle 250 Hz, rechtes Ohr lines=1
+32 3013 220 18	text=Hörschwelle 250 Hz, linkes Ohr lines=1
+32 3073 232 18	text=Hörschwelle 500 Hz, rechtes Ohr lines=1
+32 3133 220 18	text=Hörschwelle 500 Hz, linkes Ohr lines=1
+32 3193 239 18	text=Hörschwelle 1000 Hz, rechtes Ohr lines=1
+32 3253 227 18	text=Hörschwelle 1000 Hz, linkes Ohr lines=1
+32 3313 242 18	text=Hörschwelle 2000 Hz, rechtes Ohr lines=1
+32 3373 230 18	text=Hörschwelle 2000 Hz, linkes Ohr lines=1
+32 3433 243 18	text=Hörschwelle 4000 Hz, rechtes Ohr lines=1
+32 3493 230 18	text=Hörschwelle 4000 Hz, linkes Ohr lines=1
+32 3553 242 18	text=Hörschwelle 8000 Hz, rechtes Ohr lines=1
+32 3613 230 18	text=Hörschwelle 8000 Hz, linkes Ohr lines=1
+136 90 130 20	text=Häufiger Marker lines=1
+# koreanLight
+16 152 370 19	role=staticText label=템플릿 heading=True
+32 187 338 44	id=biomarker.editor.seed role=button label=일반 항목, 직접 정의 actionable=True
+32 247 338 37	role=staticText label=참고 범위는 검사기관, 성별, 나이에 따라 다르므로 모든 항목을 편집할 수 있어요.
+32 288 36 26	id=sources.labReferenceRanges role=button label=출처 및 방법 actionable=True
+16 338 370 19	role=staticText label=기본 정보 heading=True
+32 392 338 25	id=biomarker.editor.name role=textField label=이름 actionable=True
+32 453 338 25	id=biomarker.editor.unit role=textField label=예: mg/L actionable=True
+32 494 338 44	id=labs.unit.none role=switch label=단위 없음 value=0 actionable=True
+32 574 338 25	id=biomarker.editor.panel role=textField label=패널 (선택) actionable=True
+32 621 209 32	role=other label=내 패널
+32 621 115 32	id=biomarker.editor.panelSuggestion role=button label=Sportmedizin actionable=True
+155 621 85 32	id=biomarker.editor.panelSuggestion role=button label=Hausarzt actionable=True
+16 691 370 19	role=staticText label=참고 범위 heading=True
+32 746 338 25	id=biomarker.editor.lowerBound role=textField label=참고 하한 actionable=True
+32 807 338 25	id=biomarker.editor.upperBound role=textField label=참고 상한 actionable=True
+16 864 370 19	role=staticText label=맥락 heading=True
+32 899 338 42	id=biomarker.editor.context role=textField label=이 바이오마커에 대한 메모 (선택) actionable=True
+144 87 114 25	role=staticText label=바이오마커 추가 heading=True
+16 78 44 44	id=hl.sheet.close role=button label=취소 actionable=True
+342 78 44 44	id=hl.sheet.confirm role=button label=추가 actionable=True
+32 152 338 44	role=button label=직접 정의 actionable=True selected=True
+16 228 370 19	role=staticText label=지질 heading=True
+32 263 338 44	id=biomarker.editor.seed.total-cholesterol role=button label=총콜레스테롤 actionable=True
+32 323 338 44	id=biomarker.editor.seed.ldl role=button label=LDL 콜레스테롤 actionable=True
+32 383 338 44	id=biomarker.editor.seed.hdl role=button label=HDL 콜레스테롤 actionable=True
+32 443 338 44	id=biomarker.editor.seed.triglycerides role=button label=중성지방 actionable=True
+32 503 338 44	id=biomarker.editor.seed.apob role=button label=아포지단백 B (ApoB) actionable=True
+32 563 338 44	id=biomarker.editor.seed.lp-a role=button label=지단백(a) actionable=True
+32 623 338 44	id=biomarker.editor.seed.omega-3-index role=button label=오메가3 지수 actionable=True
+16 699 370 19	role=staticText label=당대사 heading=True
+32 733 338 44	id=biomarker.editor.seed.fasting-glucose role=button label=공복혈당 actionable=True
+32 793 338 44	id=biomarker.editor.seed.hba1c role=button label=HbA1c actionable=True
+32 853 338 44	id=biomarker.editor.seed.fasting-insulin role=button label=공복 인슐린 actionable=True
+16 929 370 19	role=staticText label=갑상선 heading=True
+32 964 338 44	id=biomarker.editor.seed.tsh role=button label=TSH actionable=True
+32 1024 338 44	id=biomarker.editor.seed.ft3 role=button label=유리 T3 actionable=True
+32 1084 338 44	id=biomarker.editor.seed.ft4 role=button label=유리 T4 actionable=True
+16 1160 370 19	role=staticText label=철분 heading=True
+32 1195 338 44	id=biomarker.editor.seed.ferritin role=button label=페리틴 actionable=True
+32 1255 338 44	id=biomarker.editor.seed.transferrin-saturation role=button label=트랜스페린 포화도 actionable=True
+16 1331 370 19	role=staticText label=비타민 heading=True
+32 1365 338 44	id=biomarker.editor.seed.vitamin-d role=button label=비타민 D (25-OH) actionable=True
+32 1425 338 44	id=biomarker.editor.seed.vitamin-b12 role=button label=비타민 B12 actionable=True
+32 1485 338 44	id=biomarker.editor.seed.folate role=button label=엽산 actionable=True
+16 1561 370 19	role=staticText label=염증 heading=True
+32 1596 338 44	id=biomarker.editor.seed.hs-crp role=button label=hs-CRP actionable=True
+16 1672 370 19	role=staticText label=신장 heading=True
+32 1707 338 44	id=biomarker.editor.seed.creatinine role=button label=크레아티닌 actionable=True
+32 1767 338 44	id=biomarker.editor.seed.egfr role=button label=eGFR actionable=True
+16 1843 370 19	role=staticText label=간 heading=True
+32 1877 338 44	id=biomarker.editor.seed.alt role=button label=ALT (GPT) actionable=True
+32 1937 338 44	id=biomarker.editor.seed.ast role=button label=AST (GOT) actionable=True
+32 1997 338 44	id=biomarker.editor.seed.ggt role=button label=GGT actionable=True
+16 2073 370 19	role=staticText label=전해질 heading=True
+32 2108 338 44	id=biomarker.editor.seed.sodium role=button label=나트륨 actionable=True
+32 2168 338 44	id=biomarker.editor.seed.potassium role=button label=칼륨 actionable=True
+16 2244 370 19	role=staticText label=혈구 수치 heading=True
+32 2279 338 44	id=biomarker.editor.seed.hemoglobin role=button label=헤모글로빈 actionable=True
+32 2339 338 44	id=biomarker.editor.seed.hematocrit role=button label=헤마토크릿 actionable=True
+32 2399 338 44	id=biomarker.editor.seed.wbc role=button label=백혈구 actionable=True
+32 2459 338 44	id=biomarker.editor.seed.platelets role=button label=혈소판 actionable=True
+16 2535 370 19	role=staticText label=시력 검사 heading=True
+32 2569 338 44	id=biomarker.editor.seed.visual-acuity-right role=button label=시력, 오른쪽 눈 actionable=True
+32 2629 338 44	id=biomarker.editor.seed.visual-acuity-left role=button label=시력, 왼쪽 눈 actionable=True
+32 2689 338 44	id=biomarker.editor.seed.sphere-right role=button label=구면 도수, 오른쪽 눈 actionable=True
+32 2749 338 44	id=biomarker.editor.seed.sphere-left role=button label=구면 도수, 왼쪽 눈 actionable=True
+32 2809 338 44	id=biomarker.editor.seed.cylinder-right role=button label=원주 도수, 오른쪽 눈 actionable=True
+32 2869 338 44	id=biomarker.editor.seed.cylinder-left role=button label=원주 도수, 왼쪽 눈 actionable=True
+16 2945 370 19	role=staticText label=청력 검사 heading=True
+32 2980 338 44	id=biomarker.editor.seed.hearing-250-right role=button label=청력 역치 250 Hz, 오른쪽 귀 actionable=True
+32 3040 338 44	id=biomarker.editor.seed.hearing-250-left role=button label=청력 역치 250 Hz, 왼쪽 귀 actionable=True
+32 3100 338 44	id=biomarker.editor.seed.hearing-500-right role=button label=청력 역치 500 Hz, 오른쪽 귀 actionable=True
+32 3160 338 44	id=biomarker.editor.seed.hearing-500-left role=button label=청력 역치 500 Hz, 왼쪽 귀 actionable=True
+32 3220 338 44	id=biomarker.editor.seed.hearing-1000-right role=button label=청력 역치 1000 Hz, 오른쪽 귀 actionable=True
+32 3280 338 44	id=biomarker.editor.seed.hearing-1000-left role=button label=청력 역치 1000 Hz, 왼쪽 귀 actionable=True
+32 3340 338 44	id=biomarker.editor.seed.hearing-2000-right role=button label=청력 역치 2000 Hz, 오른쪽 귀 actionable=True
+32 3400 338 44	id=biomarker.editor.seed.hearing-2000-left role=button label=청력 역치 2000 Hz, 왼쪽 귀 actionable=True
+32 3460 338 44	id=biomarker.editor.seed.hearing-4000-right role=button label=청력 역치 4000 Hz, 오른쪽 귀 actionable=True
+32 3520 338 44	id=biomarker.editor.seed.hearing-4000-left role=button label=청력 역치 4000 Hz, 왼쪽 귀 actionable=True
+32 3580 338 44	id=biomarker.editor.seed.hearing-8000-right role=button label=청력 역치 8000 Hz, 오른쪽 귀 actionable=True
+32 3640 338 44	id=biomarker.editor.seed.hearing-8000-left role=button label=청력 역치 8000 Hz, 왼쪽 귀 actionable=True
+167 87 67 25	role=staticText label=일반 항목 heading=True
+16 78 44 44	id=BackButton role=button label=뒤로 actionable=True
+16 152 370 19	text=템플릿 lines=1
+32 198 59 22	text=일반 항목 lines=1
+288 198 59 22	text=직접 정의 lines=1
+32 247 338 37	text=참고 범위는 검사기관, 성별, 나이에 따라 다르므로 모든 항목을 편집할 수 있어요. lines=2
+46 292 23 18	text=출처 lines=1
+16 338 370 19	text=기본 정보 lines=1
+32 392 338 25	lines=1
+32 392 338 25	text=이름 lines=1
+32 453 338 25	lines=1
+32 453 338 25	text=예: mg/L lines=1
+32 505 59 22	text=단위 없음 lines=1
+32 574 338 25	lines=1
+32 574 338 25	text=패널 (선택) lines=1
+44 628 91 18	text=Sportmedizin lines=1
+167 628 61 18	text=Hausarzt lines=1
+16 691 370 19	text=참고 범위 lines=1
+32 746 338 25	lines=1
+32 746 338 25	text=참고 하한 lines=1
+32 807 338 25	lines=1
+32 807 338 25	text=참고 상한 lines=1
+16 864 370 19	text=맥락 lines=1
+32 899 338 42	lines=1
+32 908 338 25	text=이 바이오마커에 대한 메모 (선택) lines=1
+144 87 114 25	text=바이오마커 추가 lines=1
+32 163 59 22	text=직접 정의 lines=1
+16 228 370 19	text=지질 lines=1
+32 274 83 22	text=총콜레스테롤 lines=1
+32 334 100 22	text=LDL 콜레스테롤 lines=1
+32 394 103 22	text=HDL 콜레스테롤 lines=1
+32 454 55 22	text=중성지방 lines=1
+32 514 136 22	text=아포지단백 B (ApoB) lines=1
+32 574 61 22	text=지단백(a) lines=1
+32 634 82 22	text=오메가3 지수 lines=1
+16 699 370 19	text=당대사 lines=1
+32 744 55 22	text=공복혈당 lines=1
+32 806 44 18	text=HbA1c lines=1
+32 864 73 22	text=공복 인슐린 lines=1
+16 929 370 19	text=갑상선 lines=1
+32 977 30 18	text=TSH lines=1
+32 1035 50 22	text=유리 T3 lines=1
+32 1095 50 22	text=유리 T4 lines=1
+16 1160 370 19	text=철분 lines=1
+32 1206 42 22	text=페리틴 lines=1
+32 1266 114 22	text=트랜스페린 포화도 lines=1
+16 1331 370 19	text=비타민 lines=1
+32 1376 117 22	text=비타민 D (25-OH) lines=1
+32 1436 71 22	text=비타민 B12 lines=1
+32 1496 28 22	text=엽산 lines=1
+16 1561 370 19	text=염증 lines=1
+32 1609 53 18	text=hs-CRP lines=1
+16 1672 370 19	text=신장 lines=1
+32 1718 69 22	text=크레아티닌 lines=1
+32 1780 38 18	text=eGFR lines=1
+16 1843 370 19	text=간 lines=1
+32 1890 72 18	text=ALT (GPT) lines=1
+32 1950 75 18	text=AST (GOT) lines=1
+32 2010 32 18	text=GGT lines=1
+16 2073 370 19	text=전해질 lines=1
+32 2119 42 22	text=나트륨 lines=1
+32 2179 28 22	text=칼륨 lines=1
+16 2244 370 19	text=혈구 수치 lines=1
+32 2290 69 22	text=헤모글로빈 lines=1
+32 2350 69 22	text=헤마토크릿 lines=1
+32 2410 42 22	text=백혈구 lines=1
+32 2470 42 22	text=혈소판 lines=1
+16 2535 370 19	text=시력 검사 lines=1
+32 2580 95 22	text=시력, 오른쪽 눈 lines=1
+32 2640 82 22	text=시력, 왼쪽 눈 lines=1
+32 2700 127 22	text=구면 도수, 오른쪽 눈 lines=1
+32 2760 113 22	text=구면 도수, 왼쪽 눈 lines=1
+32 2820 127 22	text=원주 도수, 오른쪽 눈 lines=1
+32 2880 113 22	text=원주 도수, 왼쪽 눈 lines=1
+16 2945 370 19	text=청력 검사 lines=1
+32 2991 181 22	text=청력 역치 250 Hz, 오른쪽 귀 lines=1
+32 3051 167 22	text=청력 역치 250 Hz, 왼쪽 귀 lines=1
+32 3111 181 22	text=청력 역치 500 Hz, 오른쪽 귀 lines=1
+32 3171 168 22	text=청력 역치 500 Hz, 왼쪽 귀 lines=1
+32 3231 188 22	text=청력 역치 1000 Hz, 오른쪽 귀 lines=1
+32 3291 174 22	text=청력 역치 1000 Hz, 왼쪽 귀 lines=1
+32 3351 191 22	text=청력 역치 2000 Hz, 오른쪽 귀 lines=1
+32 3411 177 22	text=청력 역치 2000 Hz, 왼쪽 귀 lines=1
+32 3471 192 22	text=청력 역치 4000 Hz, 오른쪽 귀 lines=1
+32 3531 178 22	text=청력 역치 4000 Hz, 왼쪽 귀 lines=1
+32 3591 191 22	text=청력 역치 8000 Hz, 오른쪽 귀 lines=1
+32 3651 177 22	text=청력 역치 8000 Hz, 왼쪽 귀 lines=1
+167 87 67 25	text=일반 항목 lines=1

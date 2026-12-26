@@ -13,6 +13,8 @@ android {
 dependencies {
     implementation(project(":data"))
     implementation(project(":designsystem"))
+    // The rows of "related" are the same everywhere.
+    implementation(project(":feature:medications"))
     implementation(libs.lifecycle.runtime.compose)
     implementation(libs.navigation3.runtime)
 

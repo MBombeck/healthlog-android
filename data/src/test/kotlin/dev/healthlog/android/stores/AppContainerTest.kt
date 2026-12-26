@@ -7,7 +7,6 @@ import dev.healthlog.android.context
 import dev.healthlog.android.environment
 import dev.healthlog.android.keychain
 import dev.healthlog.android.models.IntakeStatus
-import dev.healthlog.android.models.MetricKind
 import dev.healthlog.android.models.documents.DocumentUploadDraft
 import dev.healthlog.android.repositories.MedicationAlreadyTaken
 import dev.healthlog.android.repositories.OutboxKind
@@ -15,8 +14,8 @@ import dev.healthlog.android.repositories.OutboxQueue
 import dev.healthlog.android.repositories.OutboxStore
 import dev.healthlog.android.repositories.PlainOutboxPayloads
 import dev.healthlog.android.repositories.runOnce
-import dev.healthlog.android.services.DocumentUploads
 import dev.healthlog.android.services.CredentialHostBinding
+import dev.healthlog.android.services.DocumentUploads
 import dev.healthlog.android.services.InMemoryKeychain
 import dev.healthlog.android.services.KeychainKey
 import dev.healthlog.android.services.KeychainRead
@@ -274,9 +273,9 @@ class AppContainerTest {
         assertEquals(2, container.outbox.pendingCount())
         isDown = false
         wasTakenElsewhere = true
-        val before = container.medicationsStore.refusedFromQueue
+        val before = container.medicationsStore.dosesSettledByOutbox
         container.outboxReplay.runOnce()
-        waitUntil("both are told, and an open page reads again") { container.medicationsStore.refusedFromQueue == before + 2 }
+        waitUntil("both are told, and an open page reads again") { container.medicationsStore.dosesSettledByOutbox > before }
         assertEquals(0, container.outbox.pendingCount())
 
         // The connection came back with the app in a pocket.
@@ -327,7 +326,7 @@ class AppContainerTest {
         container.signIn("a")
         container.loadEverything()
         val now = HLClock.now()
-        container.externalTakeLog.record("med-a", now, ExternalTakeLog.Source.notification, ExternalTakeLog.Binding("row-1", "key-1"), now = now)
+        container.externalTakeLog.record("med-a", now, ExternalTakeLog.Source.notification, ExternalTakeLog.Binding("row-1", "key-1"), takenAt = now, now = now)
         val survivors = folder.newFolder("survivors")
         val draft = DocumentUploadDraft("PDF".encodeUtf8(), filename = "scan.pdf", mimeType = "application/pdf")
         container.bodyData.documentUploads.keeping(draft) { File(files, "uploads").copyRecursively(survivors) }

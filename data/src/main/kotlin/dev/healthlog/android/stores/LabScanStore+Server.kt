@@ -53,7 +53,7 @@ internal fun LabScanStore.Companion.landing(ofName: String, `in`: List<Biomarker
     return `in`.firstOrNull { BiomarkerExplainer.slug(forName = it.name) == slug }
 }
 
-internal fun LabScanStore.landing(of: LabScanRow): BiomarkerDTO? = if (of.isLinked) null else LabScanStore.landing(ofName = of.analyte, `in` = labs.biomarkers)
+fun LabScanStore.landing(of: LabScanRow): BiomarkerDTO? = if (of.isLinked) null else LabScanStore.landing(ofName = of.analyte, `in` = labs.biomarkers)
 
 /** Flags a row whose sample needs a look: saving would put it under a marker of another sample. */
 internal fun LabScanStore.flaggedAcrossSamples(row: LabScanRow, printed: PrintedAnalyte): LabScanRow {

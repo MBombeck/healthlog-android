@@ -20,6 +20,7 @@ fun UnifiedSharingStore.pdfArguments(locale: String): UnifiedSharingStore.PDFArg
         selection = selection,
         practiceName = practiceName.trimmingWhitespacesAndNewlines().ifEmpty { null },
         window = window,
+        encounterID = visitQuestionsEncounterID,
     )
 }
 
@@ -27,7 +28,13 @@ fun UnifiedSharingStore.pdfArguments(locale: String): UnifiedSharingStore.PDFArg
 fun UnifiedSharingStore.packageRequest(): HealthRecordExportRequest? {
     val selection = resolvedSelection
     if (outputForm != UnifiedSharingStore.OutputForm.zip || selection == null || selection.leaves.isEmpty()) return null
-    return HealthRecordExportRequest(format = ReportFormat.`package`, selection = selection, range = exportRange, includeCharts = includeCharts)
+    return HealthRecordExportRequest(
+        format = ReportFormat.`package`,
+        selection = selection,
+        range = exportRange,
+        includeCharts = includeCharts,
+        encounterId = visitQuestionsEncounterID,
+    )
 }
 
 /** The period becomes the first day, and the last one stays open: such a window goes along with today. */
@@ -45,6 +52,7 @@ fun UnifiedSharingStore.shareLinkBody(): CreateShareLinkBody? {
         rangeEnd = null,
         expiresAt = iso8601(expiresAt),
         selection = selection,
+        encounterId = visitQuestionsEncounterID,
     )
 }
 

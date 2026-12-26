@@ -30,15 +30,15 @@
     <string name="t_no_data_yet_186c">%1$s: данных пока нет</string>
     <string name="t_no_entry_f200">%1$s: нет записи</string>
     <plurals name="t_pens_b19b"><item quantity="one">%1$s ручка</item><item quantity="few">%1$s ручки</item><item quantity="many">%1$s ручек</item><item quantity="other">%1$s ручки</item></plurals>
-    <string name="t_points_b414">%1$s / %2$s баллов</string>
+    <string name="t_points_b414">Баллы: %1$s / %2$s</string>
     <plurals name="t_entries_35ec"><item quantity="one">%1$s запись</item><item quantity="few">%1$s записи</item><item quantity="many">%1$s записей</item><item quantity="other">%1$s записи</item></plurals>
     <plurals name="t_entries_in_the_period_1be6"><item quantity="one">%1$s запись за период</item><item quantity="few">%1$s записи за период</item><item quantity="many">%1$s записей за период</item><item quantity="other">%1$s записи за период</item></plurals>
     <plurals name="t_heart_rate_values_a835"><item quantity="one">%1$s значение ЧСС</item><item quantity="few">%1$s значения ЧСС</item><item quantity="many">%1$s значений ЧСС</item><item quantity="other">%1$s значения ЧСС</item></plurals>
     <plurals name="t_measurements_this_minute_d24a"><item quantity="one">%1$s измерение за эту минуту</item><item quantity="few">%1$s измерения за эту минуту</item><item quantity="many">%1$s измерений за эту минуту</item><item quantity="other">%1$s измерения за эту минуту</item></plurals>
     <plurals name="t_messages_b8bd"><item quantity="one">%1$s сообщение</item><item quantity="few">%1$s сообщения</item><item quantity="many">%1$s сообщений</item><item quantity="other">%1$s сообщения</item></plurals>
-    <string name="t_of_points_earned_5de5">Набрано %1$s из %2$s баллов</string>
+    <string name="t_of_points_earned_5de5">Набрано баллов: %1$s из %2$s</string>
     <string name="t_of_5_97e9">%1$s из 5</string>
-    <plurals name="t_of_your_vitals_are_outside_their_usual_r_1a5a"><item quantity="one">Сегодня %1$s показатель вне вашего обычного диапазона.</item><item quantity="few">Сегодня %1$s показателя вне вашего обычного диапазона.</item><item quantity="many">Сегодня %1$s показателей вне вашего обычного диапазона.</item><item quantity="other">Сегодня %1$s показателя вне вашего обычного диапазона.</item></plurals>
+    <plurals name="t_of_your_vitals_are_outside_their_usual_r_1a5a"><item quantity="one">Сегодня показателей вне вашего обычного диапазона: %1$s.</item><item quantity="few">Сегодня показателей вне вашего обычного диапазона: %1$s.</item><item quantity="many">Сегодня показателей вне вашего обычного диапазона: %1$s.</item><item quantity="other">Сегодня показателей вне вашего обычного диапазона: %1$s.</item></plurals>
     <string name="t_over_1609">%1$s из %2$s</string>
     <plurals name="t_percent_aa3a"><item quantity="one">%1$s процент</item><item quantity="few">%1$s процента</item><item quantity="many">%1$s процентов</item><item quantity="other">%1$s процента</item></plurals>
     <plurals name="t_percent_of_measurements_in_range_cac0"><item quantity="one">%1$s процент измерений в пределах нормы</item><item quantity="few">%1$s процента измерений в пределах нормы</item><item quantity="many">%1$s процентов измерений в пределах нормы</item><item quantity="other">%1$s процента измерений в пределах нормы</item></plurals>
@@ -47,7 +47,7 @@
     <plurals name="t_points_3d31"><item quantity="one">%1$s балл</item><item quantity="few">%1$s балла</item><item quantity="many">%1$s баллов</item><item quantity="other">%1$s балла</item></plurals>
     <string name="t_still_open_fff6">Открыто: %1$s</string>
     <plurals name="t_values_c7f6"><item quantity="one">%1$s значение</item><item quantity="few">%1$s значения</item><item quantity="many">%1$s значений</item><item quantity="other">%1$s значения</item></plurals>
-    <string name="t_visible_silent_77bf">%1$s видимых, %2$s тихих</string>
+    <string name="t_visible_silent_77bf">Видимых: %1$s, тихих: %2$s</string>
     <plurals name="t_weeks_62b4"><item quantity="one">%1$s неделя</item><item quantity="few">%1$s недели</item><item quantity="many">%1$s недель</item><item quantity="other">%1$s недели</item></plurals>
     <plurals name="t_yr_above_your_age_e9e8"><item quantity="one">На %1$s год выше вашего возраста</item><item quantity="few">На %1$s года выше вашего возраста</item><item quantity="many">На %1$s лет выше вашего возраста</item><item quantity="other">На %1$s года выше вашего возраста</item></plurals>
     <plurals name="t_yr_below_your_age_55c7"><item quantity="one">На %1$s год ниже вашего возраста</item><item quantity="few">На %1$s года ниже вашего возраста</item><item quantity="many">На %1$s лет ниже вашего возраста</item><item quantity="other">На %1$s года ниже вашего возраста</item></plurals>
@@ -115,7 +115,6 @@
     <string name="t_account_7e1b">Аккаунт</string>
     <string name="t_achievement_2935">Достижение</string>
     <string name="t_achievements_74cf">Достижения</string>
-    <string name="t_activate_pairing_mode_on_the_device_3dd9">Включите на устройстве режим сопряжения.</string>
     <string name="t_active_9234">Активно</string>
     <string name="t_active_energy_a30f">Активная энергия</string>
     <string name="t_active_links_19c3">Активные ссылки</string>
@@ -124,7 +123,6 @@
     <string name="t_activity_38da">Активность</string>
     <string name="t_acute_training_load_f590">Острая тренировочная нагрузка</string>
     <string name="t_add_custom_tag_eed1">Добавить свой тег</string>
-    <string name="t_add_device_419d">Добавить устройство</string>
     <string name="t_add_measurement_cab0">Добавить измерение</string>
     <string name="t_add_medication_50f2">Добавить лекарство</string>
     <string name="t_add_new_passkey_e40a">Добавить новый ключ доступа</string>
@@ -140,7 +138,7 @@
     <string name="t_address_56ef">Адрес</string>
     <string name="t_adjust_target_range_bb45">Изменить целевой диапазон</string>
     <string name="t_advanced_9f08">Дополнительно</string>
-    <string name="t_advanced_diagnostics_6a0c">Расширенная диагностика</string>
+    <string name="t_advanced_diagnostics_6a0c">Полная диагностика</string>
     <string name="t_after_meal_e308">После еды</string>
     <string name="t_all_a52a">Все</string>
     <string name="t_all_data_ab7b">Все данные</string>
@@ -198,7 +196,7 @@
     <string name="t_bmi_c164">ИМТ</string>
     <string name="t_back_7690">Назад</string>
     <string name="t_back_on_the_next_push_will_be_retried_cad9">Снова включено. Следующее уведомление будет доставлено.</string>
-    <string name="t_backdate_entry_143f">Запись задним числом</string>
+    <string name="t_backdate_entry_143f">Задним числом</string>
     <string name="t_bad_6fe7">Плохое</string>
     <string name="t_badges_milestones_aece">Значки, этапы</string>
     <string name="t_badminton_e29e">Бадминтон</string>
@@ -329,7 +327,7 @@
     <string name="t_computed_7a15">Вычислено</string>
     <string name="t_conditions_97d4">Состояния</string>
     <string name="t_confidence_unknown_822e">Достоверность неизвестна</string>
-    <string name="t_confirm_period_33a6">Подтвердить период</string>
+    <string name="t_confirm_period_33a6">Подтвердить менструацию</string>
     <string name="t_confirming_this_device_7113">Подтверждение этого устройства</string>
     <string name="t_connect_1a23">Подключить</string>
     <string name="t_connect_garmin_to_see_your_body_battery_f614">Подключите Garmin, чтобы видеть Body Battery</string>
@@ -433,7 +431,7 @@
     <string name="t_custom_metric_5ec0">Свой показатель</string>
     <string name="t_customise_insights_c792">Настроить аналитику</string>
     <string name="t_customize_dashboard_a87e">Настроить сводку</string>
-    <string name="t_customize_tab_strip_1250">Настроить панель вкладок</string>
+    <string name="t_customize_tab_strip_1250">Настройка вкладок</string>
     <string name="t_cycle_5186">Цикл</string>
     <string name="t_cycle_summary_7df8">Сводка цикла</string>
     <string name="t_cycle_tracking_6629">Отслеживание цикла</string>
@@ -450,7 +448,6 @@
     <string name="t_dashboard_67b6">Сводка</string>
     <string name="t_data_devices_f571">Данные и устройства</string>
     <string name="t_data_source_548c">Источник данных</string>
-    <string name="t_data_sources_a22b">Источники данных</string>
     <string name="t_date_99c4">Дата</string>
     <string name="t_date_time_2459">Дата и время</string>
     <string name="t_date_of_birth_eb4c">Дата рождения</string>
@@ -486,10 +483,9 @@
     <string name="t_detected_automatically_by_apple_watch_85dd">Определяется автоматически Apple Watch</string>
     <string name="t_detected_medication_5f5e">Распознанное лекарство</string>
     <string name="t_deviation_from_baseline_4896">Отклонение от исходного уровня</string>
-    <string name="t_device_health_notifications_a488">Уведомления о здоровье с устройства</string>
+    <string name="t_device_health_notifications_a488">Уведомления устройства</string>
     <string name="t_device_permission_7254">Разрешение устройства</string>
     <string name="t_device_unknown_reinstall_the_app_or_regi_8c4e">Это устройство неизвестно. Переустановите на нём HealthLog.</string>
-    <string name="t_devices_4ba5">Устройства</string>
     <string name="t_diagnostics_268f">Диагностика</string>
     <string name="t_diarrhea_bc1b">диарея</string>
     <string name="t_diastolic_5901">Диастолическое</string>
@@ -519,9 +515,7 @@
     <string name="t_double_support_272b">Двойная опора</string>
     <string name="t_double_tap_for_details_and_to_share_d442">Дважды коснитесь для подробностей и отправки.</string>
     <string name="t_double_tap_for_the_breakdown_f11c">Дважды коснитесь для разбивки</string>
-    <string name="t_double_tap_to_clear_the_filter_41fb">Дважды коснитесь, чтобы сбросить фильтр</string>
     <string name="t_double_tap_to_edit_ab2c">Дважды коснитесь, чтобы изменить</string>
-    <string name="t_double_tap_to_filter_by_this_source_5adb">Дважды коснитесь, чтобы отфильтровать по этому источнику</string>
     <string name="t_double_tap_to_hide_the_entries_bde6">Дважды коснитесь, чтобы скрыть записи</string>
     <string name="t_double_tap_to_open_8177">Дважды коснитесь, чтобы открыть</string>
     <string name="t_double_tap_to_open_detail_view_a4b0">Дважды коснитесь, чтобы открыть подробности</string>
@@ -547,7 +541,7 @@
     <string name="t_enable_mcp_connector_ea0e">Включить коннектор MCP</string>
     <string name="t_enable_steps_in_the_health_app_2129">Включите «Шаги» в приложении «Здоровье»</string>
     <string name="t_enable_assistant_insight_7492">Включить аналитику ассистента</string>
-    <string name="t_enable_assistant_insights_102d">Аналитика ассистента</string>
+    <string name="t_enable_assistant_insights_102d">Анализ ассистента</string>
     <string name="t_enable_coach_14dd">Включить Тренера</string>
     <string name="t_enable_in_settings_3890">Включить в настройках</string>
     <string name="t_enable_notifications_682b">Включить уведомления</string>
@@ -567,7 +561,7 @@
     <string name="t_environmental_sound_level_d585">Воздействие звука (окружение)</string>
     <string name="t_error_54a0">Ошибка</string>
     <string name="t_error_1100">Ошибка: %1$s</string>
-    <string name="t_estimated_drug_level_5343">Расчётная концентрация препарата (относительная)</string>
+    <string name="t_estimated_drug_level_5343">Расчётный уровень (относит.)</string>
     <string name="t_estimated_drug_level_5b75">Расчётная концентрация препарата: %1$s</string>
     <string name="t_estimated_from_your_daily_walks_9a5a">Оценка по вашим ежедневным прогулкам</string>
     <string name="t_estimated_level_relative_8aa6">Расчётный уровень (относительный)</string>
@@ -929,7 +923,7 @@
     <string name="t_mysterious_achievement_discover_it_acca">Таинственное достижение. Откройте его</string>
     <string name="t_name_dcd1">Название</string>
     <string name="t_nausea_d6be">Тошнота</string>
-    <string name="t_nerve_response_score_6048">Nerve response score</string>
+    <string name="t_nerve_response_score_6048">Нервный отклик</string>
     <string name="t_network_error_connecting_to_apple_push_d64c">Не удалось связаться с Apple.</string>
     <string name="t_neutral_1c6a">Нейтральное</string>
     <string name="t_never_used_24d3">Никогда не использовался</string>
@@ -968,7 +962,6 @@
     <string name="t_no_data_3b41">Нет данных</string>
     <string name="t_no_data_yet_e2e1">Данных пока нет</string>
     <string name="t_no_delivery_yet_1266">Доставки пока нет</string>
-    <string name="t_no_devices_paired_yet_8177">Устройства ещё не сопряжены</string>
     <string name="t_no_dose_is_due_right_now_ce3d">Сейчас нет дозы к приёму.</string>
     <string name="t_no_entries_02ee">Нет записей</string>
     <string name="t_no_entries_yet_84c6">Записей пока нет</string>
@@ -1017,7 +1010,7 @@
     <string name="t_not_now_a0e6">Не сейчас</string>
     <string name="t_not_relevant_for_me_9272">Не относится ко мне</string>
     <string name="t_not_synced_yet_c105">Пока не синхронизировано</string>
-    <string name="t_not_taken_4b55">Не принято</string>
+    <string name="t_not_taken_4b55">Без приёма</string>
     <string name="t_not_unlocked_yet_20e7">Пока не открыто</string>
     <string name="t_not_unlocked_yet_double_tap_to_view_prog_e8ee">Пока не открыто. Дважды коснитесь, чтобы увидеть прогресс.</string>
     <string name="t_notable_value_fc3c">Примечательное значение</string>
@@ -1092,8 +1085,6 @@
     <string name="t_pwv_250c">СПВ</string>
     <string name="t_pain_b94d">Боль (0-10)</string>
     <string name="t_pain_level_d831">Уровень боли</string>
-    <string name="t_paired_devices_f72c">Сопряжённые устройства</string>
-    <string name="t_paired_devices_add_new_feaa">Сопряжённые устройства, добавить новое</string>
     <string name="t_pangolin_b05d">Pangolin</string>
     <string name="t_partially_connected_type_s_missing_d1f7">Подключено частично, не хватает типов: %1$s</string>
     <string name="t_passkey_904c">Ключ доступа</string>
@@ -1127,7 +1118,6 @@
     <string name="t_pinned_f20c">Закреплено</string>
     <string name="t_plan_fa8e">тариф</string>
     <string name="t_please_check_the_insurance_number_0cc7">Проверьте номер страховки.</string>
-    <string name="t_please_enter_a_display_name_8540">Введите отображаемое имя.</string>
     <string name="t_please_enter_a_number_3d1c">Введите число.</string>
     <string name="t_please_enter_a_server_address_ae4c">Введите адрес сервера.</string>
     <string name="t_please_enter_a_whole_number_bef3">Введите целое число.</string>
@@ -1298,7 +1288,7 @@
     <string name="t_share_2988">Доля</string>
     <string name="t_share_file_c886">Поделиться файлом</string>
     <string name="t_share_link_712a">Ссылка общего доступа</string>
-    <string name="t_share_link_ready_bbcc">Ссылка общего доступа готова</string>
+    <string name="t_share_link_ready_bbcc">Ссылка готова</string>
     <string name="t_share_record_2523">Поделиться картой</string>
     <string name="t_share_with_clinician_ed5f">Поделиться с врачом</string>
     <string name="t_share_with_your_doctor_ff6d">Поделиться с врачом</string>
@@ -1340,7 +1330,7 @@
     <string name="t_something_went_wrong_ab82">Что-то пошло не так</string>
     <string name="t_something_went_wrong_please_try_again_3ccd">Что-то пошло не так. Попробуйте ещё раз.</string>
     <string name="t_source_0e57">Источник</string>
-    <string name="t_source_priority_c3e1">Приоритет источников</string>
+    <string name="t_source_priority_c3e1">Порядок источников</string>
     <string name="t_sources_without_values_are_still_shown_s_8f2c">Источники без значений всё равно показаны, чтобы вы задали порядок до первой синхронизации датчика.</string>
     <string name="t_spo2_fb0a">SpO2</string>
     <string name="t_spo_cd24">SpO₂</string>
@@ -1530,7 +1520,7 @@
     <string name="t_unknown_assistant_4340">Неизвестный ассистент</string>
     <string name="t_unknown_error_27c2">Неизвестная ошибка</string>
     <string name="t_unknown_error_during_probe_315c">Неизвестная ошибка при проверке.</string>
-    <string name="t_unknown_metric_5818">Неизвестный показатель</string>
+    <string name="t_unknown_metric_5818">Неизвестно</string>
     <string name="t_unknown_scope_6246">Неизвестная область</string>
     <string name="t_unnamed_token_ed96">Токен без названия</string>
     <string name="t_unspecified_5b8a">Не указано</string>
@@ -1538,7 +1528,7 @@
     <string name="t_upper_ada6">Верхняя граница</string>
     <string name="t_upstream_rejected_the_channel_permanentl_9ae1">Вышестоящая служба окончательно отклонила канал.</string>
     <string name="t_use_c36d">Использовать</string>
-    <string name="t_use_your_own_ai_key_66eb">Использовать свой ключ ИИ</string>
+    <string name="t_use_your_own_ai_key_66eb">Свой ключ ИИ</string>
     <string name="t_use_your_own_ai_provider_key_requests_go_9a4e">Используйте свой ключ провайдера ИИ. Запросы идут напрямую с этого устройства к вашему провайдеру.</string>
     <string name="t_used_for_age_based_reference_ranges_e_g_0bd2">Используется для возрастных референсных диапазонов, например пульсовых зон.</string>
     <string name="t_used_up_cc2a">Израсходовано</string>
@@ -1624,7 +1614,7 @@
     <string name="t_what_does_my_blood_pressure_mean_b75e">О чём говорит моё АД?</string>
     <string name="t_what_does_my_mood_pattern_tell_me_043f">О чём говорит динамика моего настроения?</string>
     <string name="t_what_is_6587">Что такое %1$s?</string>
-    <string name="t_what_shapes_your_mood_9ccf">Что влияет на ваше настроение</string>
+    <string name="t_what_shapes_your_mood_9ccf">Что влияет на настроение</string>
     <string name="t_what_the_assistant_knows_cead">Память ассистента</string>
     <string name="t_what_the_coach_is_made_for_02fa">Для чего нужен Тренер</string>
     <string name="t_what_the_coach_should_focus_on_4be7">Например, лучше спать</string>
@@ -1728,7 +1718,9 @@
     <string name="aboutme_body_footer">Вес берётся из ваших измерений.</string>
     <string name="aboutme_body_height">Рост</string>
     <string name="aboutme_body_heightvalue">%1$s см</string>
-    <string name="t_aboutme_body_heightvalue_imperial_f69c">%1$s фут %2$s дюйм</string>
+    <string name="t_aboutme_body_heightvalue_imperial_f69c">%1$s %2$s</string>
+    <plurals name="t_aboutme_body_heightvalue_imperial_f69c_1"><item quantity="one">%1$s фут</item><item quantity="few">%1$s фута</item><item quantity="many">%1$s футов</item><item quantity="other">%1$s фута</item></plurals>
+    <plurals name="t_aboutme_body_heightvalue_imperial_f69c_2"><item quantity="one">%2$s дюйм</item><item quantity="few">%2$s дюйма</item><item quantity="many">%2$s дюймов</item><item quantity="other">%2$s дюйма</item></plurals>
     <string name="aboutme_body_sex">Биологический пол</string>
     <string name="aboutme_body_title">Данные тела</string>
     <string name="aboutme_body_weight">Вес</string>
@@ -1972,7 +1964,7 @@
     <string name="biomarker_explainer_hematocrit">Гематокрит это доля эритроцитов в крови. Его оценивают вместе с гемоглобином.</string>
     <string name="biomarker_explainer_hemoglobin">Гемоглобин переносит кислород в эритроцитах. Низкие значения могут указывать на анемию, высокие встречаются при обезвоживании и других факторах.</string>
     <string name="t_biomarker_explainer_homa_ir_6b5e">HOMA-IR это индекс, рассчитываемый по глюкозе и инсулину натощак. Более высокие значения обычно связаны с большей инсулинорезистентностью.</string>
-    <string name="t_biomarker_explainer_hs_crp_3c90">hs-СРБ это чувствительный маркер воспаления в организме. Повышенные значения могут указывать на текущую воспалительную активность.</string>
+    <string name="t_biomarker_explainer_hs_crp_3c90">вч-СРБ это чувствительный маркер воспаления в организме. Повышенные значения могут указывать на текущую воспалительную активность.</string>
     <string name="biomarker_explainer_ldl">Холестерин ЛПНП переносит холестерин к тканям. Более высокие значения обычно связаны с повышенным сердечно-сосудистым риском.</string>
     <string name="t_biomarker_explainer_lp_a_4365">Липопротеин(а), Lp(a), это во многом наследственный пожизненный фактор риска, который обычно измеряют один раз. Как правило, его указывают в молярных единицах (нмоль/л).</string>
     <string name="t_biomarker_explainer_omega_3_index_1311" formatted="false">Омега-3 индекс это доля EPA+DHA в эритроцитах. Диапазон от 8 до 12% часто называют кардиопротективным.</string>
@@ -2018,14 +2010,14 @@
     <string name="bpweek_slot_upcoming">ещё впереди</string>
     <string name="bpweek_start">Начать</string>
     <string name="t_bpweek_startson_3451">Начало: %1$s</string>
-    <string name="bpweek_title">Неделя измерения давления</string>
+    <string name="bpweek_title">Неделя давления</string>
     <string name="bpweek_tomorrow">Завтра</string>
     <string name="t_bpweek_toofew_255b">Для среднего нужно измерений не меньше %1$s.</string>
     <string name="t_bpweek_toofew_parts_fda0">Для среднего нужны измерения и утром, и вечером, каждый раз не меньше %1$s.</string>
     <string name="t_bpm_1072">уд/мин</string>
     <string name="t_br_min_65d0">вдох/мин</string>
     <string name="t_caffeine_9251">кофеин</string>
-    <string name="capture_picker_cycle_subtitle">Период, симптомы и другое</string>
+    <string name="capture_picker_cycle_subtitle">Менструация, симптомы и другое</string>
     <string name="capture_picker_cycle_title">Записать цикл</string>
     <string name="capture_picker_measurement_subtitle">Вес, АД, пульс и другое</string>
     <string name="capture_picker_measurement_title">Записать измерение</string>
@@ -2189,6 +2181,38 @@
     <string name="compact_relative_minutes">%1$s мин назад</string>
     <string name="compact_relative_now">сейчас</string>
     <string name="compact_relative_weeks">%1$s нед. назад</string>
+    <string name="t_connection_error_address_381d">Этот адрес не работает. Укажите тот, по которому вы открываете %1$s в браузере.</string>
+    <string name="t_connection_error_checkentries_1fcd">Не удалось подключить %1$s с этими данными. Проверьте введённое.</string>
+    <string name="t_connection_error_privateaddress_d860">%1$s находится в частной сети. Сначала это должен разрешить тот, кто управляет вашим HealthLog.</string>
+    <string name="t_connection_error_refused_5af9">%1$s не принял данные. Проверьте, что они скопированы целиком и ещё действительны.</string>
+    <string name="connection_error_toosoon">Слишком много попыток. Попробуйте снова через несколько минут.</string>
+    <string name="t_connection_error_unreachable_3524">%1$s сейчас недоступен. Попробуйте снова через несколько минут.</string>
+    <string name="connection_field_address">Адрес</string>
+    <string name="connection_field_key">Ключ</string>
+    <string name="connection_field_key_prompt">Вставьте ключ</string>
+    <string name="connection_field_keyoptional">Ключ (необязательно)</string>
+    <string name="connection_field_region">Сервис Garmin</string>
+    <string name="connection_field_region_china">Garmin Connect Китай</string>
+    <string name="connection_field_region_global">Garmin Connect (глобальный)</string>
+    <string name="connection_field_validity">Срок действия ключа</string>
+    <string name="connection_field_validity_unknown">Не знаю</string>
+    <string name="connection_form_footer">Введённые данные хранятся в зашифрованном виде и больше не показываются.</string>
+    <string name="connection_guide">Инструкция по настройке</string>
+    <string name="connection_home_footer">Отсюда измеряется ваше время вне дома.</string>
+    <string name="connection_home_place">Место</string>
+    <string name="connection_home_set">Выбрано</string>
+    <string name="connection_home_title">Дом</string>
+    <string name="connection_home_unset">Не выбрано</string>
+    <string name="t_connection_key_expired_3f6a">Срок действия ключа истёк %1$s. Создайте новый и введите его ниже.</string>
+    <string name="t_connection_key_expiring_25c7">Срок действия ключа истекает %1$s. До этого создайте новый и введите его ниже.</string>
+    <string name="t_connection_key_validuntil_00b1">Ключ действует до %1$s</string>
+    <string name="connection_keypage">Открыть Garmin Connect</string>
+    <string name="t_connection_ownapp_intro_39fd">Зарегистрируйте своё приложение в %1$s и введите полученные данные.</string>
+    <string name="connection_ownapp_returnaddress">Адрес перенаправления, который нужно указать там</string>
+    <string name="connection_replace_title">Заменить данные</string>
+    <string name="t_connection_signin_footer_2a47">HealthLog откроется в браузере. Войдите там в ту же учётную запись, что и здесь, и подключите %1$s.</string>
+    <string name="t_connection_signin_footer_account_65df">HealthLog откроется в браузере. Убедитесь, что вы вошли там как %2$s, и подключите %1$s.</string>
+    <string name="t_connection_signin_nothing_6ff1">Подключение здесь пока не появилось. Если вы подключили %1$s в браузере, возможно, там был выполнен вход в другую учётную запись.</string>
     <string name="consent_documentprocessing_server">Когда вы используете ИИ для документов, сохранённые документы, отсканированные страницы и распознанный с них текст могут отправляться на ваш сервер и его настроенному поставщику ИИ.</string>
     <string name="consent_documentprocessing_userchosen">Когда вы используете ИИ для документов, сохранённые документы, отсканированные страницы и распознанный с них текст могут отправляться напрямую выбранному вами поставщику.</string>
     <string name="consent_legal_article9">Нажимая «Принять», вы даёте явное согласие по ст. 9(2)(a) GDPR на обработку этих особых категорий данных (о здоровье). Вы можете отозвать его в любой момент.</string>
@@ -2215,7 +2239,7 @@
     <string name="custommetric_delete_confirm_title">Удалить показатель?</string>
     <string name="custommetric_delete_undo">Показатель удалён</string>
     <string name="custommetric_detail_editdefinition">Изменить показатель</string>
-    <string name="t_custommetric_detail_inbandcount_2ca2">%1$s из %2$s значений в диапазоне</string>
+    <string name="t_custommetric_detail_inbandcount_2ca2">Значений в диапазоне: %1$s из %2$s</string>
     <string name="custommetric_detail_logvalue">Записать значение</string>
     <string name="custommetric_detail_range_a11y">Период</string>
     <string name="custommetric_detail_recentvalues">Последние значения</string>
@@ -2245,6 +2269,8 @@
     <string name="t_custommetric_entry_target_hint_3aaf">Целевой диапазон: %1$s</string>
     <string name="custommetric_entry_value">Значение</string>
     <string name="custommetric_entry_value_section">Значение</string>
+    <string name="custommetric_link_gone">Этого показателя больше нет</string>
+    <string name="custommetric_link_gone_message">Выберите другой в настройках виджета.</string>
     <string name="custommetric_list_footer">Свои показатели не синхронизируются с Health Connect. Они попадают в корреляционный анализ, только если вы включите это для показателя.</string>
     <string name="custommetric_list_subtitle">Отслеживайте значения, которые задаёте сами</string>
     <string name="custommetric_list_title">Свои показатели</string>
@@ -2394,7 +2420,7 @@
     <string name="cycle_info_patterns">Разница между фазами цикла появляется, только если она статистически подтверждена, в том числе с поправкой на множество проверенных показателей. Дни показывают, сколько дней второй и сколько дней первой половины цикла в неё вошло.</string>
     <string name="cycle_insights_comparison">Лютеиновая фаза %1$s, фолликулярная фаза %2$s</string>
     <string name="cycle_insights_error">Не удалось загрузить закономерности цикла.</string>
-    <string name="cycle_insights_evidence">%1$s / %2$s дней</string>
+    <string name="cycle_insights_evidence">Дней: %1$s / %2$s</string>
     <string name="cycle_insights_headline_title">Главная закономерность</string>
     <string name="cycle_insights_loading">Загрузка закономерностей цикла…</string>
     <string name="cycle_insights_metric_basalbodytemp">Базальная температура тела</string>
@@ -2490,7 +2516,7 @@
     <string name="t_cycle_startnotice_restoredmany_f213">Начала %1$s восстановлены.</string>
     <string name="t_cycle_startnotice_restoredone_956d">Начало %1$s восстановлено.</string>
     <string name="cycle_stats_cell_avglength">Ср. длина</string>
-    <string name="cycle_stats_cell_avgperiod">Ср. период</string>
+    <string name="cycle_stats_cell_avgperiod">Ø менструация</string>
     <string name="cycle_stats_cell_unit_day">День</string>
     <string name="cycle_stats_cell_unit_days">дней</string>
     <string name="cycle_stats_regularity">Регулярность</string>
@@ -2528,6 +2554,7 @@
     <string name="daily_action_checkinadjust">Скорректировать</string>
     <string name="daily_action_checkinkeep">Оставить</string>
     <string name="daily_action_checkinletgo">Отпустить</string>
+    <string name="daily_action_discard">Удалить</string>
     <string name="daily_action_later">Позже</string>
     <string name="daily_action_learnmore">Ещё</string>
     <string name="daily_action_logdose">Принять</string>
@@ -2537,6 +2564,7 @@
     <string name="daily_action_rate">Оценить</string>
     <string name="daily_action_reconnect">Переподключить</string>
     <string name="daily_action_reconnectshort">Связать</string>
+    <string name="daily_action_save">Сохранить</string>
     <string name="daily_action_setup">Настроить</string>
     <string name="daily_action_signin">Войти</string>
     <string name="daily_action_viewappointment">Открыть визит</string>
@@ -2575,7 +2603,7 @@
     <string name="dashboard_intakessheet_row_hint">Двойное касание отмечает приём как выполненный.</string>
     <string name="dashboard_intakessheet_status_unknown">Пока неизвестно</string>
     <string name="dashboard_intakessheet_subtitle_count">Сегодня открыто %1$s из %2$s</string>
-    <string name="dashboard_intakessheet_title">Предстоящие приёмы</string>
+    <string name="dashboard_intakessheet_title">Ближайшие приёмы</string>
     <string name="dashboard_lead_opensbriefing">Открывает ежедневную сводку.</string>
     <string name="dashboard_metric_title_bloodpressure">АД</string>
     <string name="dashboard_metric_title_bmi">ИМТ</string>
@@ -2625,18 +2653,15 @@
     <string name="demo_more_title">Demo</string>
     <string name="demo_unavailable_message">Подключите свой HealthLog, чтобы пользоваться этим.</string>
     <string name="demo_unavailable_title">Not available in the demo</string>
-    <string name="devices_add_supported_title">Поддерживается:</string>
-    <string name="devices_dualwrite_footnote">Показания с подключённых устройств автоматически попадают в ваш аккаунт и в Apple Health. Любой другой тонометр попадает в HealthLog через своё приложение и Apple Health.</string>
-    <string name="devices_supported_omron">Тонометры Omron</string>
     <string name="devices_vendorapp_brands">Например, OMRON connect, Withings или Beurer HealthManager Pro. Подойдёт любое приложение, которое записывает давление в Apple Health.</string>
     <string name="devices_vendorapp_healthlink">Доступ к Health Connect</string>
     <string name="devices_vendorapp_row_subtitle">Omron, Withings, Beurer и другие, через Apple Health</string>
-    <string name="devices_vendorapp_row_title">Любой тонометр с приложением производителя</string>
+    <string name="devices_vendorapp_row_title">Тонометры</string>
     <string name="devices_vendorapp_step_measure">Измерьте давление тонометром и его приложением.</string>
     <string name="devices_vendorapp_step_pickup">HealthLog забирает измерения из Apple Health.</string>
     <string name="devices_vendorapp_step_write">В этом приложении разрешите запись давления в Apple Health.</string>
     <string name="devices_vendorapp_steps_title">Как сюда попадают измерения</string>
-    <string name="devices_vendorapp_title">Приложение производителя</string>
+    <string name="devices_vendorapp_title">Приложение бренда</string>
     <string name="disclaimer_ack_consult_title">Сомневаетесь? Спросите врача</string>
     <string name="disclaimer_ack_cta">Понятно</string>
     <string name="disclaimer_ack_intro_body">HealthLog: личный инструмент для отслеживания, а не клиническая оценка или диагноз. Если что-то беспокоит, обратитесь к врачу, а не к приложению. Прочитайте это один раз, текст всегда доступен в разделе «Настройки» &gt; «О приложении».</string>
@@ -2690,7 +2715,7 @@
     <string name="documents_chat_retry">Попробовать ещё раз</string>
     <string name="documents_chat_typing">Готовит ответ</string>
     <string name="documents_detail_conditionslabel">Связанные заболевания</string>
-    <string name="documents_detail_conditionssheettitle">Связанные заболевания</string>
+    <string name="documents_detail_conditionssheettitle">Заболевания</string>
     <string name="documents_detail_datelabel">Дата документа</string>
     <string name="documents_detail_deleteconfirm_title">Удалить документ?</string>
     <string name="documents_detail_download">Скачать</string>
@@ -2769,6 +2794,23 @@
     <string name="documents_read_outputlimit">Чтение остановилось, не дойдя до первого полного значения. Попробуйте документ с меньшим числом страниц.</string>
     <string name="documents_read_readerbusy">Чтение документов сейчас занято. Повторите попытку через минуту.</string>
     <string name="documents_read_toolarge">Этот документ слишком большой или сложный для чтения. Сам файл в порядке и по-прежнему открывается.</string>
+    <string name="documents_review_approve">Добавить</string>
+    <string name="documents_review_confirmfailed">Не удалось сохранить проверку. Попробуйте ещё раз.</string>
+    <string name="documents_review_decision">Решение</string>
+    <string name="documents_review_empty">Проверять больше нечего</string>
+    <string name="documents_review_failgeneric">Не удалось сохранить эти данные. Попробуйте ещё раз.</string>
+    <string name="documents_review_failunitmismatch">Единица не подходит к этому показателю. Измените единицу или выберите другой показатель.</string>
+    <string name="documents_review_failunitrequired">Числовому значению нужна единица измерения.</string>
+    <string name="documents_review_failunknownmarker">Этого показателя больше нет. Выберите другой.</string>
+    <string name="documents_review_hint">Ничего не добавится, пока вы не подтвердите это здесь. Всё, что вы оставите открытым, можно проверить позже.</string>
+    <string name="documents_review_later">Оставить открытым</string>
+    <string name="documents_review_medicationnote">Будет добавлено как препарат по необходимости, без напоминаний.</string>
+    <string name="documents_review_missing">Введите название и результат.</string>
+    <string name="documents_review_needscheck">Сверьте это с документом, прежде чем добавить.</string>
+    <plurals name="t_documents_review_open_9460"><item quantity="one">Проверить %1$s запись</item><item quantity="few">Проверить %1$s записи</item><item quantity="many">Проверить %1$s записей</item><item quantity="other">Проверить %1$s записи</item></plurals>
+    <string name="documents_review_reject">Отклонить</string>
+    <string name="t_documents_review_statedrange_e582">Диапазон в документе: %1$s</string>
+    <string name="documents_review_title">Проверка данных</string>
     <string name="documents_selection_clear">Снять выделение</string>
     <string name="documents_selection_count">Выбрано: %1$s</string>
     <string name="documents_selection_done">Готово</string>
@@ -2862,7 +2904,7 @@
     <string name="emergencyprofile_note_placeholder">Что врач должен знать в экстренной ситуации</string>
     <string name="emergencyprofile_organdonor">Донор органов</string>
     <string name="emergencyprofile_saveerror">Не удалось сохранить экстренную информацию.</string>
-    <string name="emergencyprofile_title">Экстренная информация</string>
+    <string name="emergencyprofile_title">Экстренные данные</string>
     <string name="emergencyprofile_unreadable_hint">Здесь сохранено то, что не удаётся прочитать. Новый текст заменит старую запись.</string>
     <string name="emergencyprofile_usage">Эти данные видны на вашей экстренной карте и в отчёте для врача.</string>
     <string name="emergencyprofile_value_none">Не заполнено</string>
@@ -2874,13 +2916,14 @@
     <string name="environment_coverage_section">Данные о погоде</string>
     <string name="environment_empty_subtitle">Укажите домашнее местоположение в настройках веб-интерфейса, чтобы данные о погоде записывались.</string>
     <string name="environment_empty_title">Данных об окружающей среде пока нет</string>
-    <plurals name="t_environment_fetchfailed_many_8bc3"><item quantity="one">Последнее %1$s фоновое обновление погоды не удалось, последнее: %2$s.</item><item quantity="few">Последние %1$s фоновых обновления погоды не удались, последнее: %2$s.</item><item quantity="many">Последние %1$s фоновых обновлений погоды не удались, последнее: %2$s.</item><item quantity="other">Последние %1$s фоновых обновления погоды не удались, последнее: %2$s.</item></plurals>
+    <string name="t_environment_fetchfailed_many_8bc3">Не удалось фоновых обновлений погоды подряд: %1$s, последнее: %2$s.</string>
     <string name="t_environment_fetchfailed_one_5b7a">Последнее фоновое обновление погоды не удалось (%1$s).</string>
     <string name="environment_home_section">Домашнее местоположение</string>
     <string name="t_environment_home_since_597b">Активно с %1$s</string>
     <string name="environment_home_unnamed">Местоположение без названия</string>
     <string name="environment_list_title">Окружение</string>
     <string name="environment_movement_away">Время вне дома</string>
+    <string name="environment_movement_connect">Подключить Dawarich</string>
     <string name="environment_movement_dayempty">За этот день значений нет.</string>
     <string name="environment_movement_distance_driving">Из них на машине</string>
     <string name="environment_movement_distance_total">Расстояние</string>
@@ -2888,7 +2931,7 @@
     <string name="environment_movement_error">Не удалось загрузить данные о перемещениях.</string>
     <string name="environment_movement_nextday">Следующий день</string>
     <string name="environment_movement_nodata">Данных о перемещениях пока нет.</string>
-    <string name="environment_movement_notconnected">Dawarich можно подключить в веб-версии.</string>
+    <string name="environment_movement_notconnected">С Dawarich здесь видны ваши маршруты и места.</string>
     <string name="environment_movement_places">Посещённые места</string>
     <string name="environment_movement_previousday">Предыдущий день</string>
     <string name="environment_movement_section">В движении</string>
@@ -3034,14 +3077,19 @@
     <string name="glp1_sideeffect_entry_lowenergy">Упадок сил</string>
     <string name="glp1_sideeffect_entry_lowmood">Подавленное настроение</string>
     <string name="glp1_sideeffect_entry_nausea">Тошнота</string>
+    <string name="glp1_sideeffect_entry_other">Другое</string>
+    <string name="glp1_sideeffect_entry_skinreaction">Кожная реакция</string>
     <string name="glp1_sideeffect_entry_vomiting">Рвота</string>
+    <string name="glp1_sideeffect_error_noterequired">К этой записи нужна короткая заметка.</string>
     <string name="glp1_sideeffect_kind_unknown">Не определено</string>
+    <string name="glp1_sideeffect_note_required">Коротко опишите, что вы заметили</string>
+    <string name="glp1_sideeffect_note_unreadable">Заметка не читается</string>
     <string name="glp1_sideeffect_severity_mild">Лёгкая</string>
     <string name="glp1_sideeffect_severity_moderate">Умеренная</string>
     <string name="glp1_sideeffect_severity_severe">Тяжёлая</string>
     <string name="glp1_sideeffect_severity_significant">Значительная</string>
     <string name="glp1_sideeffect_severity_verysevere">Очень тяжёлая</string>
-    <string name="glp1_sideeffect_sheet_title">Записать побочный эффект</string>
+    <string name="glp1_sideeffect_sheet_title">Побочный эффект</string>
     <string name="glp1_site_clearonlastinjection">Убрать место у последней инъекции</string>
     <string name="glp1_site_disallowed">Это лекарство не допускает такое место, поэтому не сохранено.</string>
     <string name="glp1_site_lastinjection_nosite">Последняя инъекция %1$s: место не указано</string>
@@ -3052,6 +3100,7 @@
     <string name="glp1_site_offers_footer">Эти места сохранены только на этом устройстве. Нажмите на место, чтобы добавить его к дозе.</string>
     <string name="glp1_site_setonlastinjection">Указать для последней инъекции</string>
     <string name="glp1_titration_date_label">Дата</string>
+    <string name="t_glp1_titration_dose_header_bd4e">Доза (%1$s)</string>
     <string name="glp1_titration_dose_placeholder">e.g. 7.5</string>
     <string name="glp1_titration_section_label">Титрация</string>
     <string name="glucose_context_random">Случайно</string>
@@ -3198,7 +3247,7 @@
     <string name="health_permissions_write_empty">Apple Health недоступен на этом устройстве.</string>
     <string name="health_permissions_write_subtitle">HealthLog записывает эти значения в Apple Health, когда вы их вносите.</string>
     <string name="health_permissions_write_title">Доступ на запись</string>
-    <string name="t_healthscore_basis_baa5">На основе %1$s из %2$s областей</string>
+    <string name="t_healthscore_basis_baa5">Учтено областей: %1$s из %2$s</string>
     <string name="healthscore_basis_nophysiological">Рассчитан только по активности и благополучию. Ни одно физиологическое измерение в него не входит.</string>
     <string name="t_healthscore_notice_joined_e9b6">Теперь входит в ваш балл: %1$s</string>
     <string name="t_healthscore_notice_left_5492">Больше не входит в ваш балл: %1$s</string>
@@ -3397,7 +3446,7 @@
     <string name="imaging_side_both">С обеих сторон</string>
     <string name="imaging_side_left">Слева</string>
     <string name="imaging_side_right">Справа</string>
-    <string name="imaging_title">Снимки</string>
+    <string name="imaging_title">Визуализация</string>
     <string name="import_action_subtitle">Строки с типом, значением, единицей и временем, до 10 000 за один импорт.</string>
     <string name="import_action_title">Выберите файл</string>
     <string name="import_another_button">Импортировать другой файл</string>
@@ -3589,14 +3638,14 @@
     <string name="insights_ecg_crosslink_title">Записи ЭКГ</string>
     <string name="insights_ecg_disclaimer">Это результат, который выдало ваше записывающее устройство. HealthLog не читает и не интерпретирует записи ЭКГ.</string>
     <string name="insights_ecg_empty_body">Здесь пока ничего нет, потому что ни одна запись ЭКГ ещё не поступила в HealthLog, а не потому, что их нет.</string>
-    <string name="insights_ecg_empty_cta">Перейти к импорту из Apple Health</string>
+    <string name="insights_ecg_empty_cta">Импортировать архив</string>
     <string name="insights_ecg_empty_pathstep1">В приложении Apple Health экспортируйте полный архив (export.zip).</string>
-    <string name="insights_ecg_empty_pathstep2">Загрузите этот архив в HealthLog в разделе «Настройки» &gt; «Интеграции» &gt; «Импорт из Apple Health».</string>
+    <string name="insights_ecg_empty_pathstep2">Загрузите этот архив в HealthLog в разделе «Настройки» &gt; «Интеграции» &gt; «Импорт Apple Health».</string>
     <string name="insights_ecg_empty_pathstep3">HealthLog читает файлы ЭКГ из архива. Что поступило, видно прямо при импорте.</string>
     <string name="insights_ecg_empty_pathtitle">ЭКГ из архива Apple Health</string>
     <string name="insights_ecg_empty_title">ЭКГ пока не загружена</string>
     <string name="insights_ecg_empty_uploadoff">Приём новых ЭКГ из Apple Health выключен.</string>
-    <string name="insights_ecg_empty_uploadoffcta">Перейти в Apple Health</string>
+    <string name="insights_ecg_empty_uploadoffcta">К переключателю</string>
     <string name="insights_ecg_info_about">Записи ЭКГ с вашего устройства с результатом, который устройство выдало само. HealthLog только показывает запись и её результат и не оценивает их. Нажмите на запись, чтобы увидеть её кривую.</string>
     <string name="insights_ecg_loaderror">Не удалось загрузить записи ЭКГ.</string>
     <string name="insights_ecg_meta_averageheartrate">Средняя ЧСС</string>
@@ -3632,7 +3681,7 @@
     <string name="t_insights_intraday_a11y_withbaseline_b4ad">Измерений: %1$s, период: %2$s. Референс в покое: %3$s уд/мин.</string>
     <string name="insights_intraday_baseline">В покое</string>
     <string name="insights_intraday_caption">Ваша ЧСС в течение дня, усреднённая по 10-минутным интервалам.</string>
-    <plurals name="t_insights_intraday_coverage_many_8a60"><item quantity="one">На основе %1$s измерения за %2$s ч.</item><item quantity="few">На основе %1$s измерений за %2$s ч.</item><item quantity="many">На основе %1$s измерений за %2$s ч.</item><item quantity="other">На основе %1$s измерений за %2$s ч.</item></plurals>
+    <string name="t_insights_intraday_coverage_many_8a60">Измерений: %1$s за %2$s ч.</string>
     <string name="t_insights_intraday_coverage_one_cc25">На основе 1 измерения за %1$s ч.</string>
     <string name="insights_intraday_empty">Пока недостаточно измерений ЧСС за этот день, чтобы показать его форму.</string>
     <string name="insights_intraday_hourlynote">Показано среднее по часам за этот день. Для недавних дней доступна полная детализация по 10 минутам.</string>
@@ -3652,7 +3701,7 @@
     <string name="insights_laboverlay_choose">Показать результат анализа</string>
     <string name="t_insights_laboverlay_empty_876a">Нет значений %1$s за этот период.</string>
     <string name="insights_laboverlay_error">Не удалось загрузить результат анализа.</string>
-    <plurals name="t_insights_laboverlay_excluded_310c"><item quantity="one">В другой единице, не на графике: %1$s значение.</item><item quantity="few">В другой единице, не на графике: %1$s значения.</item><item quantity="many">В другой единице, не на графике: %1$s значений.</item><item quantity="other">В другой единице, не на графике: %1$s значения.</item></plurals>
+    <string name="t_insights_laboverlay_excluded_310c">Значений в другой единице, не на графике: %1$s.</string>
     <string name="insights_laboverlay_excluded_one">1 значение в другой единице не отображается.</string>
     <string name="insights_laboverlay_nomarkers">Числовых результатов анализов пока нет</string>
     <string name="insights_laboverlay_none">Нет</string>
@@ -3720,7 +3769,7 @@
     <string name="insights_overview_review_month">В этом месяце</string>
     <string name="insights_overview_review_title">На рассмотрении</string>
     <string name="insights_overview_review_week">На этой неделе</string>
-    <plurals name="t_insights_provenance_1b1c"><item quantity="one">Из %1$s за последний %2$s день</item><item quantity="few">Из %1$s за последние %2$s дня</item><item quantity="many">Из %1$s за последние %2$s дней</item><item quantity="other">Из %1$s за последние %2$s дня</item></plurals>
+    <plurals name="t_insights_provenance_1b1c"><item quantity="one">%1$s за %2$s день</item><item quantity="few">%1$s за %2$s дня</item><item quantity="many">%1$s за %2$s дней</item><item quantity="other">%1$s за %2$s дня</item></plurals>
     <string name="t_insights_provenance_recovery_device_188e">взято из %1$s</string>
     <string name="insights_provenance_recovery_hrv">оценено по вариабельности сердечного ритма</string>
     <string name="insights_provenance_recovery_whoop">взято из вашего WHOOP Recovery</string>
@@ -3746,7 +3795,7 @@
     <string name="t_insights_sametimebaseline_daily_updatedo_8327">Обновлено %1$s</string>
     <string name="t_insights_sametimebaseline_daily_updatedt_970e">Обновлено сегодня, %1$s</string>
     <string name="insights_sametimebaseline_daily_updatedyesterday">Обновлено вчера</string>
-    <string name="t_insights_sametimebaseline_gate_learningd_d500">Изучаем ваш обычный день: %1$s из %2$s дней</string>
+    <string name="t_insights_sametimebaseline_gate_learningd_d500">Изучаем ваш обычный день. Дней: %1$s из %2$s</string>
     <string name="insights_sametimebaseline_info_dailytotal">Карточка сравнивает ваш итог до последнего полного часа с вашим обычным итогом в тот же час. Сплошная линия это сегодня, пунктирная ваш обычный ход: для каждого часа медиана ваших последних недель, а не один реальный день. Если источник передаёт только суточные итоги, карточка показывает сегодняшний итог против вашего обычного полного дня: полоса это средняя половина ваших последних 14 полных дней, отметка их медиана.</string>
     <string name="insights_sametimebaseline_legend">Сплошная: сегодня. Пунктир: обычно.</string>
     <string name="t_insights_sametimebaseline_percent_331b">Это %1$s от вашего обычного уровня.</string>
@@ -3758,8 +3807,8 @@
     <string name="insights_score_onlylowers">Может только снизить оценку</string>
     <string name="insights_score_rest">Другие значения</string>
     <string name="t_insights_score_valuesfrom_444e">Значения за %1$s</string>
-    <plurals name="t_insights_scoredetail_bars_summary_c1c2"><item quantity="one">%1$s значение по дням, выбранный день выделен</item><item quantity="few">%1$s значения по дням, выбранный день выделен</item><item quantity="many">%1$s значений по дням, выбранный день выделен</item><item quantity="other">%1$s значения по дням, выбранный день выделен</item></plurals>
-    <string name="t_insights_scoredetail_coverage_bf03">%1$s из %2$s значений</string>
+    <string name="t_insights_scoredetail_bars_summary_c1c2">Значений по дням: %1$s, выбранный день выделен</string>
+    <string name="t_insights_scoredetail_coverage_bf03">Значений: %1$s из %2$s</string>
     <string name="t_insights_scoredetail_fastingglucose_56ef">Глюкоза натощак: %1$s %2$s</string>
     <string name="insights_scoredetail_method">Расчёт</string>
     <string name="insights_scoredetail_method_computed">Рассчитано HealthLog</string>
@@ -3908,7 +3957,7 @@
     <string name="integration_disconnect_confirm_action">Отключить</string>
     <string name="integration_disconnect_confirm_message">Будущие синхронизации прекратятся. Уже импортированные измерения останутся в истории.</string>
     <string name="t_integration_disconnect_confirm_title_8e8b">Отключить %1$s?</string>
-    <string name="integration_fitbit_retired_datastays">Всё уже импортированное сохраняется. Google Health читает те же устройства Fitbit и Pixel, и его можно подключить в веб-интерфейсе.</string>
+    <string name="integration_fitbit_retired_datastays">Всё уже импортированное сохраняется. Google Health читает те же устройства Fitbit и Pixel, и его можно подключить в разделе «Интеграции».</string>
     <string name="t_integration_fitbit_retired_ended_aba2">Google отключил подключение Fitbit %1$s. Это подключение больше не синхронизируется.</string>
     <string name="integration_fitbit_retired_endednodate">Google отключил подключение Fitbit. Это подключение больше не синхронизируется.</string>
     <string name="t_integration_fitbit_retired_ending_f5ed">Google отключит подключение Fitbit %1$s. С этого момента это подключение перестанет синхронизироваться.</string>
@@ -3993,11 +4042,13 @@
     <string name="t_integration_overview_when_date_c69f">%1$s, %2$s</string>
     <string name="t_integration_overview_when_today_73c1">сегодня, %1$s</string>
     <string name="t_integration_overview_when_yesterday_85cf">вчера, %1$s</string>
+    <string name="integration_sync_alreadyrunning">Ваши данные уже загружаются.</string>
     <string name="integration_sync_button">Синхронизировать сейчас</string>
     <string name="integration_sync_empty">Готово. Там не было ничего нового.</string>
     <string name="integration_sync_failed">Синхронизация не удалась. Попробуйте позже.</string>
     <string name="integration_sync_nothinglanded">Ничего не импортировано. Что-то пошло не так при получении данных оттуда.</string>
     <plurals name="t_integration_sync_partial_0d22"><item quantity="one">Импортирована %1$s новая запись. Остальное не прошло оттуда.</item><item quantity="few">Импортированы %1$s новые записи. Остальное не прошло оттуда.</item><item quantity="many">Импортировано %1$s новых записей. Остальное не прошло оттуда.</item><item quantity="other">Импортированы %1$s новые записи. Остальное не прошло оттуда.</item></plurals>
+    <string name="integration_sync_queued">Ваши данные скоро загрузятся.</string>
     <string name="integration_sync_ratelimited">Вы только что это сделали. Снова сработает примерно через минуту.</string>
     <plurals name="integration_sync_ratelimited_seconds"><item quantity="one">Вы только что это сделали. Снова сработает через %1$s секунду.</item><item quantity="few">Вы только что это сделали. Снова сработает через %1$s секунды.</item><item quantity="many">Вы только что это сделали. Снова сработает через %1$s секунд.</item><item quantity="other">Вы только что это сделали. Снова сработает через %1$s секунды.</item></plurals>
     <plurals name="t_integration_sync_success_2ac8"><item quantity="one">Готово. Импортирована %1$s новая запись.</item><item quantity="few">Готово. Импортировано %1$s новые записи.</item><item quantity="many">Готово. Импортировано %1$s новых записей.</item><item quantity="other">Готово. Импортировано %1$s новые записи.</item></plurals>
@@ -4038,6 +4089,7 @@
     <string name="intents_moduleoff_glucose">Глюкоза крови отключена в HealthLog. Её можно включить в разделе «Настройки, Модули».</string>
     <string name="intents_moduleoff_medications">Лекарства отключены в HealthLog. Их можно включить в разделе «Настройки, Модули».</string>
     <string name="intents_moduleoff_mood">Настроение отключено в HealthLog. Его можно включить в разделе «Настройки, Модули».</string>
+    <string name="intents_nextdose_earlieropen">Более ранняя доза ещё не отмечена. Её можно отметить в HealthLog.</string>
     <string name="intents_queued_ratelimited">Сохранено. Запись скоро отправится автоматически.</string>
     <string name="intents_unit_celsius">градусы Цельсия</string>
     <string name="intents_unit_fahrenheit">градусы Фаренгейта</string>
@@ -4112,7 +4164,7 @@
     <string name="t_labs_catalog_hearing_8000_right_3d05">Hearing threshold 8000 Hz, right ear</string>
     <string name="labs_catalog_hematocrit">Гематокрит</string>
     <string name="labs_catalog_hemoglobin">Гемоглобин</string>
-    <string name="t_labs_catalog_hs_crp_656f">вч-СРБ (высокочувствительный)</string>
+    <string name="t_labs_catalog_hs_crp_656f">вч-СРБ</string>
     <string name="labs_catalog_ldl">Холестерин ЛПНП</string>
     <string name="t_labs_catalog_lp_a_b189">Липопротеин (а)</string>
     <string name="t_labs_catalog_omega_3_index_184a">Индекс омега-3</string>
@@ -4158,6 +4210,7 @@
     <string name="labs_detail_source">Источник</string>
     <string name="labs_edit_action">Изменить</string>
     <string name="labs_edit_linked_section">Привязанный биомаркер</string>
+    <string name="labs_edit_note_loadfailed">Не удалось загрузить прежнюю заметку. То, что вы напишете здесь, заменит её.</string>
     <string name="labs_edit_title">Изменить результат</string>
     <string name="labs_empty_subtitle">Запишите результат, чтобы отслеживать его относительно референсного диапазона.</string>
     <string name="labs_empty_title">Результатов анализов пока нет</string>
@@ -4196,7 +4249,7 @@
     <string name="labs_merge_source_converted">преобразуется сервером</string>
     <string name="labs_merge_source_refused">не может быть преобразован</string>
     <string name="labs_merge_source_same">та же единица</string>
-    <string name="labs_merge_title">Объединить показатели</string>
+    <string name="labs_merge_title">Объединить</string>
     <string name="labs_ocr_cancel">Остановить чтение</string>
     <string name="labs_ocr_choose_body">Сфотографируйте результат анализа, чтобы внести несколько показателей сразу. Вы проверяете каждый показатель, прежде чем что-либо сохранится.</string>
     <string name="labs_ocr_choose_pdf">Выбрать PDF</string>
@@ -4204,17 +4257,17 @@
     <string name="labs_ocr_choose_togglehint">Фото или PDF отправляется в ваш HealthLog и настроенный там ИИ для распознавания, после чего удаляется. Сохраняется только то, что вы проверите и подтвердите.</string>
     <string name="labs_ocr_choose_toggletexthint">Ваш iPhone распознаёт текст, и в ваш HealthLog и настроенный там ИИ отправляется только этот текст. Фото остаётся на вашем iPhone.</string>
     <string name="labs_ocr_error_backgroundended">Загрузка прервалась, потому что HealthLog слишком долго был в фоне. Держите приложение открытым, пока отчёт не загрузится, затем попробуйте ещё раз.</string>
-    <string name="labs_ocr_error_budgetexceeded">Дневной лимит распознавания исчерпан. Завтра он снова доступен; до тех пор результат может распознать ваш iPhone.</string>
-    <string name="labs_ocr_error_consentrequired">Для точного распознавания нужно ваше согласие на ИИ. Его можно дать в настройках.</string>
-    <string name="labs_ocr_error_failed">Сейчас не удалось распознать результат. Попробуйте позже или распознайте его на iPhone.</string>
+    <string name="labs_ocr_error_budgetexceeded">Дневной лимит распознавания исчерпан. Завтра он снова доступен.</string>
+    <string name="labs_ocr_error_consentrequired">Для распознавания результата нужно ваше согласие на ИИ. Его можно дать в настройках.</string>
+    <string name="labs_ocr_error_failed">Сейчас не удалось распознать результат. Попробуйте позже.</string>
     <string name="labs_ocr_error_filetype">Этот файл нельзя распознать. Выберите фото или PDF.</string>
     <string name="labs_ocr_error_offline">Нет соединения. Попробуйте, когда будете онлайн.</string>
     <string name="labs_ocr_error_ratelimited">Вы только что распознали несколько результатов. Попробуйте чуть позже.</string>
     <string name="labs_ocr_error_timedout">Распознавание заняло слишком много времени и было прервано. Попробуйте позже.</string>
     <string name="labs_ocr_error_toolarge">Этот результат слишком большой для распознавания. Попробуйте меньше страниц или одно фото.</string>
-    <string name="labs_ocr_error_unavailable">Точное распознавание сейчас недоступно. Ваш iPhone по-прежнему может распознать результат сам.</string>
-    <string name="t_labs_ocr_limit_pagecoverage_523b">Распознаны первые %1$s из %2$s страниц.</string>
-    <string name="t_labs_ocr_limit_rowscapped_5ec1">В результате %1$s показателей. Перенесены первые %2$s.</string>
+    <string name="labs_ocr_error_unavailable">Распознавание результата сейчас недоступно.</string>
+    <string name="t_labs_ocr_limit_pagecoverage_523b">Распознано страниц: первые %1$s из %2$s.</string>
+    <string name="t_labs_ocr_limit_rowscapped_5ec1">Показателей в результате: %1$s. Перенесены первые %2$s.</string>
     <string name="labs_ocr_limit_stoppedbudget">Распознавание остановлено досрочно: дневной лимит исчерпан.</string>
     <string name="labs_ocr_limit_stoppederror">Распознавание остановлено досрочно: одна из проверок по ходу не сработала.</string>
     <string name="labs_ocr_limit_stoppedunavailable">Распознавание остановлено досрочно: распознавание документов было отключено.</string>
@@ -4224,7 +4277,7 @@
     <string name="t_labs_ocr_limit_unreadpage_f909">Страница %1$s не распознана.</string>
     <string name="t_labs_ocr_limit_unreadpages_2aab">Страницы %1$s не распознаны.</string>
     <string name="labs_ocr_processing">Распознаём результат. Это может занять минуту.</string>
-    <string name="labs_ocr_processing_slow">Это занимает дольше обычного. Можно подождать или отменить и распознать результат на iPhone.</string>
+    <string name="labs_ocr_processing_slow">Это занимает дольше обычного. Можно подождать или отменить.</string>
     <string name="t_labs_ocr_review_printedrange_712f">Референс в результате: %1$s</string>
     <string name="labs_ocr_savefailed">Не удалось сохранить показатели. Они остаются в списке, чтобы вы могли попробовать снова.</string>
     <string name="t_labs_ocr_savedskipped_7bce">Сохранено %1$s. %2$s</string>
@@ -4276,12 +4329,12 @@
     <string name="labs_scan_review_include">Сохранить этот показатель</string>
     <string name="t_labs_scan_review_landsat_3987">Значение попадёт в «%1$s», потому что название подходит. С другим названием оно останется отдельно.</string>
     <string name="labs_scan_review_qualitative">Качественный результат</string>
-    <string name="t_labs_scan_review_selected_34dc">Выбрано %1$s из %2$s показателей</string>
+    <string name="t_labs_scan_review_selected_34dc">Выбрано показателей: %1$s из %2$s</string>
     <string name="t_labs_scan_review_storedas_3682">Сохранится как %1$s</string>
     <string name="labs_scan_reviewtitle">Проверить значения</string>
     <string name="labs_scan_save">Сохранить</string>
     <plurals name="t_labs_scan_saved_613a"><item quantity="one">Сохранён %1$s показатель</item><item quantity="few">Сохранено %1$s показателя</item><item quantity="many">Сохранено %1$s показателей</item><item quantity="other">Сохранено %1$s показателя</item></plurals>
-    <string name="t_labs_scan_savedpartial_53bf">Сохранено %1$s из %2$s показателей. Остальные не удалось сохранить, они остались в списке, чтобы вы могли повторить попытку.</string>
+    <string name="t_labs_scan_savedpartial_53bf">Сохранено показателей: %1$s из %2$s. Остальные не удалось сохранить, они остались в списке, чтобы вы могли повторить попытку.</string>
     <string name="labs_scan_title">Сканировать бланк анализов</string>
     <string name="labs_sort_bytype">По типу</string>
     <string name="labs_sort_chronological">По времени</string>
@@ -4441,7 +4494,7 @@
     <string name="life_section_work">Работа и ритм</string>
     <string name="t_life_source_d279">Источник: %1$s</string>
     <string name="life_stale">Сейчас не удаётся обновить. Показано то, что загружено в прошлый раз.</string>
-    <string name="life_title">Жизненные обстоятельства</string>
+    <string name="life_title">Условия жизни</string>
     <string name="life_unreadable">Этот ответ нельзя прочитать на этом сервере.</string>
     <string name="life_unsupported">Эта версия приложения пока не знает один ответ в этом разделе. Он остаётся как есть.</string>
     <string name="life_validsince">Действует с</string>
@@ -4530,11 +4583,13 @@
     <string name="t_m_62c6">m</string>
     <string name="t_m_s_cf54">m/s</string>
     <string name="t_ml_kg_min_badb">мл/кг/мин</string>
+    <string name="measure_error_timetaken">На это время уже есть измерение. Выберите другое время.</string>
     <string name="t_measure_lastvalue_e526">Предыдущее: %1$s, %2$s</string>
     <string name="measure_lastvaluedeviates">Заметно отличается от прошлого измерения. Всё верно?</string>
     <string name="t_measure_receipt_saved_4592">%1$s %2$s сохранено</string>
     <string name="measure_saveandnext">Сохранить и далее</string>
     <string name="t_measure_saveandnext_then_1b1f">Далее: %1$s</string>
+    <string name="measurement_background_hint">Дважды коснитесь, чтобы узнать больше об этом измерении</string>
     <string name="measurement_error_notserializable">%1$s нельзя ввести вручную. Этот показатель записывается только через Apple Health.</string>
     <string name="measurement_form_recordedat_label">Записано</string>
     <string name="measurement_form_recordedat_section">Время</string>
@@ -4568,6 +4623,7 @@
     <string name="measurements_shorttypeaudioexposureevent">Событие громкого прослушивания</string>
     <string name="measurements_shorttypeaudioexposureheadphone">Воздействие звука (наушники)</string>
     <string name="measurements_shorttypeaverageheartrate">Средняя ЧСС</string>
+    <string name="measurements_shorttypebloodpressure">АД</string>
     <string name="measurements_shorttypebodymassindex">ИМТ</string>
     <string name="measurements_shorttypebodytemperaturedeviation">Отклонение температуры тела</string>
     <string name="measurements_shorttypebreathingdisturbanceevent">Нарушение дыхания</string>
@@ -4597,6 +4653,8 @@
     <string name="measurements_shorttypeskintemperature">Температура кожи</string>
     <string name="measurements_shorttypesleepneed">Потребность во сне</string>
     <string name="measurements_shorttypestairascentspeed">Скорость подъёма по лестнице</string>
+    <string name="measurements_shorttypestrainscore">Напряжение</string>
+    <string name="measurements_shorttypestressscore">Стресс</string>
     <string name="measurements_shorttypetimeindaylight">Время на дневном свете</string>
     <string name="measurements_shorttypetotalbodywater">Общая вода в организме</string>
     <string name="measurements_shorttypewaistcircumference">Окружность талии</string>
@@ -4624,6 +4682,8 @@
     <string name="measurements_unit_insulinunits">МЕ</string>
     <string name="measurements_unit_puffs">вдохи</string>
     <string name="t_measurements_weekheader_2f08">Неделя %1$s</string>
+    <string name="med_action_not_saved_body">Не удалось сохранить ваш ответ на напоминание. Откройте HealthLog и внесите его там.</string>
+    <string name="med_action_not_saved_title">Не сохранено</string>
     <string name="med_add_title">Добавить лекарство</string>
     <string name="med_already_taken">Уже принято</string>
     <string name="med_already_taken_source_apple_health">Apple Health</string>
@@ -4649,7 +4709,7 @@
     <string name="med_card_schedule_daily_next_label">Следующий приём</string>
     <string name="med_card_schedule_last_none">пока нет записей</string>
     <string name="med_card_schedule_value_unset">—</string>
-    <plurals name="med_compliance_a11y_taken"><item quantity="one">Приверженность %1$s процент: принято %2$s из %3$s доз.</item><item quantity="few">Приверженность %1$s процента: принято %2$s из %3$s доз.</item><item quantity="many">Приверженность %1$s процентов: принято %2$s из %3$s доз.</item><item quantity="other">Приверженность %1$s процента: принято %2$s из %3$s доз.</item></plurals>
+    <plurals name="med_compliance_a11y_taken"><item quantity="one">Приверженность %1$s процент: принято доз %2$s из %3$s.</item><item quantity="few">Приверженность %1$s процента: принято доз %2$s из %3$s.</item><item quantity="many">Приверженность %1$s процентов: принято доз %2$s из %3$s.</item><item quantity="other">Приверженность %1$s процента: принято доз %2$s из %3$s.</item></plurals>
     <string name="med_compliance_caption_taken">%1$s из %2$s принято</string>
     <string name="med_compliance_history_hint">Двойное касание, чтобы показать или скрыть историю приёма</string>
     <string name="med_compliance_loading">Загрузка приёма …</string>
@@ -4684,7 +4744,7 @@
     <string name="med_criticalalarm_failed_retry_hint">Повторяет попытку установить критический сигнал.</string>
     <string name="med_criticalalarm_failed_title">Критический сигнал не установлен</string>
     <string name="med_detail_today_nonetoday">На сегодня дозы не запланированы.</string>
-    <string name="med_detail_today_nothingopen">На сегодня не осталось непринятых доз.</string>
+    <string name="med_detail_today_nothingopen">На сегодня открытых доз больше нет.</string>
     <string name="med_detail_today_title">Сегодня</string>
     <string name="med_dose_action_skip">Пропустить</string>
     <string name="med_dose_action_snooze">Напомнить позже (%1$s мин)</string>
@@ -4759,6 +4819,7 @@
     <string name="med_injection_site_thigh_right">Правое бедро</string>
     <string name="med_injection_site_unknown">Неизвестное место</string>
     <string name="med_injection_track_toggle">Отслеживать места инъекций</string>
+    <string name="med_intake_error_notsaved">Этот приём не сохранён. Внесите его ещё раз.</string>
     <string name="med_intake_error_nottracked">Для этого лекарства приём не отслеживается, поэтому доза не сохранена. Отслеживание можно включить в настройках лекарства.</string>
     <string name="med_intake_force_slot_invalid">В этот день в это время дозы нет. Сохраните её как дополнительную дозу.</string>
     <string name="med_intake_force_slot_occupied">У этой дозы уже есть приём. Сначала измените или удалите его.</string>
@@ -4772,8 +4833,10 @@
     <string name="med_intake_form_extra_dose_not_for">Считается дополнительной дозой, не вместо дозы в %1$s.</string>
     <string name="med_intake_form_medication">Лекарство</string>
     <string name="med_intake_form_outcome">Что произошло</string>
+    <string name="med_intake_form_skip_unknown">Сейчас не удаётся загрузить приёмы за этот день, поэтому здесь нельзя пропустить ни один.</string>
     <string name="med_intake_form_skips">Пропускает дозу в %1$s.</string>
     <string name="med_intake_form_time">Время</string>
+    <string name="med_intake_form_unresolved">Будет засчитано за нужный приём, как только запись отправится.</string>
     <string name="med_inventory_container_ampoule">Ампула</string>
     <string name="med_inventory_container_blister">Блистер</string>
     <string name="med_inventory_container_bottle">Флакон</string>
@@ -4880,13 +4943,14 @@
     <string name="t_med_plan_rhythm_monthly_a7cf">Ежемесячно, %1$s-го числа</string>
     <string name="t_med_plan_rhythm_monthlydays_2c31">Ежемесячно, %1$s числа</string>
     <plurals name="t_med_plan_rhythm_rolling_3f3a"><item quantity="one">Через %1$s день после каждого приёма</item><item quantity="few">Через %1$s дня после каждого приёма</item><item quantity="many">Через %1$s дней после каждого приёма</item><item quantity="other">Через %1$s дня после каждого приёма</item></plurals>
+    <string name="med_plan_rhythm_unreadable">График не читается</string>
     <string name="t_med_plan_rhythm_until_0d86">%1$s до %2$s</string>
     <plurals name="t_med_plan_rhythm_weeksoff_a1da"><item quantity="one">%1$s неделя перерыва</item><item quantity="few">%1$s недели перерыва</item><item quantity="many">%1$s недель перерыва</item><item quantity="other">%1$s недели перерыва</item></plurals>
     <plurals name="t_med_plan_rhythm_weekson_c254"><item quantity="one">%1$s неделя приёма</item><item quantity="few">%1$s недели приёма</item><item quantity="many">%1$s недель приёма</item><item quantity="other">%1$s недели приёма</item></plurals>
     <string name="t_med_plan_rhythm_yearly_be24">Ежегодно, %1$s</string>
     <string name="med_reminders_adjust">Скорректировать</string>
     <string name="med_reminders_autorecorded">Дозы записываются автоматически, поэтому напоминания не отправляются.</string>
-    <string name="med_reminders_current">Текущая доза %1$s: приём с %2$s, просрочена с %3$s, считается непринятой с %4$s.</string>
+    <string name="med_reminders_current">Текущая доза %1$s: приём с %2$s, просрочена с %3$s, не принята с %4$s.</string>
     <string name="med_reminders_off">Напоминания для этого лекарства выключены.</string>
     <string name="med_reminders_times_many">Напоминания о дозах в %1$s.</string>
     <string name="med_reminders_times_one">Напоминание о дозе в %1$s.</string>
@@ -4970,7 +5034,7 @@
     <string name="med_wirkung_adherence_title">Приверженность</string>
     <string name="med_wirkung_autocorrelationcaveat">Дневные значения сильно переносятся со дня на день, поэтому сравнение менее надёжно, чем кажется.</string>
     <string name="med_wirkung_axis_date">Дата</string>
-    <plurals name="med_wirkung_beforeafter_counts"><item quantity="one">На основе %1$s измерения до и %2$s после.</item><item quantity="few">На основе %1$s измерений до и %2$s после.</item><item quantity="many">На основе %1$s измерений до и %2$s после.</item><item quantity="other">На основе %1$s измерений до и %2$s после.</item></plurals>
+    <string name="med_wirkung_beforeafter_counts">Измерений до: %1$s, после: %2$s.</string>
     <string name="med_wirkung_beforeafter_meanafter">Среднее с</string>
     <string name="med_wirkung_beforeafter_meanbefore">Среднее до</string>
     <string name="med_wirkung_beforeafter_needafter">Пока недостаточно измерений после начала. Для сравнения нужно около %1$s недель до и после.</string>
@@ -5284,7 +5348,7 @@
     <string name="mood_list_showfewer">Показать меньше</string>
     <string name="mood_list_showmore">Показать больше</string>
     <string name="t_mood_patterns_bestweekday_3015">%1$s обычно ваш лучший день (%2$s против %3$s в остальные дни).</string>
-    <plurals name="t_mood_patterns_days_f5b9"><item quantity="one">%1$s и %2$s день</item><item quantity="few">%1$s и %2$s дня</item><item quantity="many">%1$s и %2$s дней</item><item quantity="other">%1$s и %2$s дня</item></plurals>
+    <string name="t_mood_patterns_days_f5b9">Дней: %1$s и %2$s</string>
     <string name="t_mood_patterns_delayedtaghigher_e646">На следующий день после «%1$s» ваше настроение обычно выше (%2$s против %3$s в остальные дни).</string>
     <string name="t_mood_patterns_delayedtaglower_fad8">На следующий день после «%1$s» ваше настроение обычно ниже (%2$s против %3$s в остальные дни).</string>
     <string name="t_mood_patterns_multipleentrieshigher_a7bb">В дни, когда вы записываете больше одного раза, ваше настроение обычно выше (%1$s против %2$s в дни с одной записью).</string>
@@ -5296,7 +5360,7 @@
     <string name="mood_patterns_strength_moderate">Умеренная</string>
     <string name="mood_patterns_strength_strong">Сильная</string>
     <string name="mood_patterns_strength_weak">Слабая</string>
-    <string name="mood_patterns_title">Закономерности в вашем настроении</string>
+    <string name="mood_patterns_title">Закономерности настроения</string>
     <string name="t_mood_patterns_weekendhigher_9faf">Ваше настроение обычно выше на выходных (%1$s против %2$s в будни).</string>
     <string name="t_mood_patterns_weekendlower_b559">Ваше настроение обычно ниже на выходных (%1$s против %2$s в будни).</string>
     <string name="mood_ratedfactor_bad">Плохое</string>
@@ -5462,7 +5526,7 @@
     <string name="mood_tags_manage_purge_confirm">Удалить навсегда</string>
     <string name="mood_tags_manage_purge_title">Удалить тег навсегда?</string>
     <string name="mood_tags_manage_tags_title">Теги и порядок</string>
-    <string name="mood_tags_manage_title">Управление тегами настроения</string>
+    <string name="mood_tags_manage_title">Теги настроения</string>
     <plurals name="mood_tags_manage_usage"><item quantity="one">Используется в %1$s записи</item><item quantity="few">Используется в %1$s записях</item><item quantity="many">Используется в %1$s записях</item><item quantity="other">Используется в %1$s записи</item></plurals>
     <string name="mood_window_sixmonths">за 6 месяцев</string>
     <string name="mood_window_week">за 7 дней</string>
@@ -5623,7 +5687,7 @@
     <string name="nutrients_energybalance_running">Ещё идёт, не в тренде</string>
     <string name="nutrients_energybalance_section_average">В среднем за день</string>
     <string name="nutrients_energybalance_section_days">Последние дни</string>
-    <string name="nutrients_energybalance_title">Энергетический баланс</string>
+    <string name="nutrients_energybalance_title">Баланс энергии</string>
     <string name="nutrients_energybalance_trendmeta">Среднее за последние семь дней: съеденное минус энергия в покое и активная энергия.</string>
     <string name="nutrients_list_empty_moduleoff_action">Включить нутриенты</string>
     <string name="nutrients_list_empty_moduleoff_message">Пока модуль нутриентов выключен, HealthLog не запрашивает в Apple Health витамины, минералы, воду и кофеин.</string>
@@ -5714,7 +5778,7 @@
     <string name="onboarding_anamnesis_footer">Отправляется на ваш сервер HealthLog, хранится в зашифрованном виде и доступно ассистенту.</string>
     <string name="onboarding_anamnesis_goals_prompt">Что вы хотите отслеживать? (например, АД, сон, вес)</string>
     <string name="onboarding_anamnesis_goals_title">Ваши цели</string>
-    <string name="onboarding_anamnesis_partialsave">Не удалось сохранить %1$s из %2$s записей. Они остались в поле. Попробуйте ещё раз или выберите «Позже».</string>
+    <string name="onboarding_anamnesis_partialsave">Не удалось сохранить записей: %1$s из %2$s. Они остались в поле. Попробуйте ещё раз или выберите «Позже».</string>
     <string name="onboarding_anamnesis_subtitle">Необязательно. Это помогает ассистенту понимать ваш контекст. Изменить или пропустить можно в любой момент в настройках.</string>
     <string name="onboarding_anamnesis_title">Расскажите о себе</string>
     <string name="onboarding_auth_changeserver">Изменить адрес сервера</string>
@@ -5751,7 +5815,7 @@
     <string name="onboarding_mfa_expired">Сеанс входа истёк. Войдите снова.</string>
     <string name="onboarding_mfa_field_code">Код подтверждения</string>
     <string name="onboarding_mfa_field_recovery">Код восстановления</string>
-    <string name="onboarding_mfa_navtitle">Подтвердите, что это вы</string>
+    <string name="onboarding_mfa_navtitle">Подтвердите вход</string>
     <string name="onboarding_mfa_recovery_subtitle">Введите один из кодов восстановления, сохранённых при настройке двухфакторной аутентификации.</string>
     <string name="onboarding_mfa_rememberdevice">Доверять этому устройству</string>
     <string name="onboarding_mfa_rememberdevice_caption">В течение 30 дней это устройство не будет запрашивать второй фактор. Включайте только для своих устройств.</string>
@@ -5883,6 +5947,7 @@
     <string name="profile_formats_header">Дата и время</string>
     <string name="profile_rejected_field_email">Адрес электронной почты</string>
     <string name="profile_rejected_field_locale">Язык</string>
+    <string name="profile_rejected_field_other">Одно из полей</string>
     <string name="profile_rejected_field_timezone">Часовой пояс</string>
     <string name="t_profile_rejected_line_d4e1">%1$s не сохранено: %2$s</string>
     <string name="profile_rejected_reason_dateofbirth">Укажите реальную дату, не в будущем.</string>
@@ -6077,8 +6142,10 @@
     <string name="report_leaf_medication_administrations">Каждая записанная доза</string>
     <string name="report_leaf_medication_compliance">Приверженность</string>
     <string name="report_leaf_medication_list">Список лекарств</string>
+    <string name="report_leaf_medication_side_effects">Побочные эффекты по каждому лекарству</string>
     <string name="report_leaf_mood">Настроение</string>
     <string name="report_leaf_patient_identity">Имя, дата рождения, пол, рост</string>
+    <string name="report_leaf_visit_questions">Вопросы к визиту</string>
     <string name="report_selection_count">Выбрано %1$s из %2$s</string>
     <string name="report_selection_loading">Загрузка списка выбора…</string>
     <string name="report_selection_novocabulary">Сервер не прислал список выбора, поэтому здесь нечего выбирать.</string>
@@ -6108,7 +6175,20 @@
     <string name="resetdata_title">Сброс данных о здоровье</string>
     <string name="t_respiratory_rate_d55f">Частота дыхания</string>
     <string name="t_resting_heart_rate_149e">ЧСС в покое</string>
+    <string name="retiredcuff_notice_body">HealthLog больше не подключается к вашему тонометру сам. Разрешите приложению тонометра, например OMRON connect, записывать давление в Apple Health, и новые измерения будут приходить сюда, как прежде.</string>
+    <string name="retiredcuff_notice_handedover">Ожидавшие измерения сохранены. Новые начнут приходить, как только приложение тонометра, например OMRON connect, сможет записывать давление в Apple Health.</string>
+    <string name="retiredcuff_notice_title">Давление теперь приходит через Apple Health</string>
+    <string name="t_retiredcuff_question_body_2838">Тонометр прислал эти измерения, но они не сохранены: %1$s. Сохраните их, только если они ваши.</string>
+    <string name="retiredcuff_question_title">Сохранить измерения давления?</string>
+    <string name="retiredcuff_whose_body">На этом iPhone остались измерения тонометра, который был с ним сопряжён. Откройте их, только если они ваши.</string>
+    <string name="retiredcuff_whose_title">Это был ваш тонометр?</string>
     <string name="t_rising_824d">рост</string>
+    <string name="search_narrow">Возможно, есть ещё записи. Их поможет найти более точное слово.</string>
+    <string name="search_other">Другие записи</string>
+    <string name="search_scope">Визиты, документы, заболевания, вакцинации и другое</string>
+    <string name="search_title">Поиск</string>
+    <string name="search_unavailable">Здесь нельзя искать.</string>
+    <string name="search_waiting">Поиск скоро продолжится</string>
     <string name="seizures_answer_no">Нет</string>
     <string name="seizures_answer_yes">Да</string>
     <string name="seizures_certainty_confirmed">Приступ</string>
@@ -6218,7 +6298,7 @@
     <string name="seizures_quick_title">Быстрая запись</string>
     <string name="seizures_quick_typegroup">Тип приступа</string>
     <string name="t_seizures_report_ruletext_c2f6">%1$s или больше за %2$s ч</string>
-    <string name="seizures_rescue_add">Добавить экстренную дозу</string>
+    <string name="seizures_rescue_add">Экстренная доза</string>
     <string name="seizures_rescue_dose">Доза</string>
     <string name="seizures_rescue_effect">Эффект</string>
     <string name="seizures_rescue_fromplan">Взято из экстренного плана</string>
@@ -6299,7 +6379,7 @@
     <string name="t_seizures_summary_recorded_7c1e">Записанные приступы с %1$s</string>
     <string name="seizures_summary_seizuredays">Дни с приступом</string>
     <string name="seizures_summary_sincelast">Дней с последнего записанного приступа</string>
-    <plurals name="t_seizures_summary_suspected_abb8"><item quantity="one">Указан %1$s предполагаемый приступ, но он не учтён.</item><item quantity="few">Указано %1$s предполагаемых приступа, но они не учтены.</item><item quantity="many">Указано %1$s предполагаемых приступов, но они не учтены.</item><item quantity="other">Указано %1$s предполагаемых приступа, но они не учтены.</item></plurals>
+    <plurals name="t_seizures_summary_suspected_abb8"><item quantity="one">Указан %1$s предполагаемый приступ, но он не учтён.</item><item quantity="few">Указаны %1$s предполагаемых приступа, но они не учтены.</item><item quantity="many">Указано %1$s предполагаемых приступов, но они не учтены.</item><item quantity="other">Указаны %1$s предполагаемых приступа, но они не учтены.</item></plurals>
     <string name="seizures_summary_title">Записано</string>
     <string name="seizures_summary_undercount">Записанные приступы, вероятно, неполны, особенно приступы во сне.</string>
     <string name="seizures_title">Дневник приступов</string>
@@ -6478,12 +6558,12 @@
     <string name="settings_applehealth_history_note">Более старая история загрузится сама, даже когда приложение закрыто.</string>
     <string name="t_settings_applehealth_history_open_7646">Ещё не готово: %1$s</string>
     <string name="t_settings_applehealth_history_open_more_9089">ещё %1$s</string>
-    <string name="t_settings_applehealth_history_progress_a97a">%1$s из %2$s типов данных готовы</string>
+    <string name="t_settings_applehealth_history_progress_a97a">Готово типов данных: %1$s из %2$s</string>
     <string name="settings_applehealth_history_running">Выполняется. Приложение можно закрыть.</string>
     <string name="settings_applehealth_history_stalled">Приостановлено, потому что сейчас ничего не проходит. Попробуйте позже.</string>
     <string name="settings_applehealth_history_stalled_busy">Приостановлено: ещё идёт другая передача. Попробуйте снова через несколько минут.</string>
     <string name="settings_applehealth_history_stalled_offline">Приостановлено: нет соединения. Проверьте интернет и запустите снова.</string>
-    <string name="settings_applehealth_history_stalled_rejected">Приостановлено: некоторые значения не приняты. Какие именно, видно в разделе «Диагностика синхронизации».</string>
+    <string name="settings_applehealth_history_stalled_rejected">Приостановлено: некоторые значения не приняты. Какие именно, видно в разделе «Диагностика обмена».</string>
     <string name="settings_applehealth_history_stalled_timeout">Приостановлено: ответ пришлось ждать слишком долго. Попробуйте позже.</string>
     <string name="settings_applehealth_history_stop">Остановить</string>
     <string name="settings_applehealth_history_sync_all">Синхронизировать всё сейчас</string>
@@ -6555,7 +6635,7 @@
     <string name="settings_applehealth_import_summary_by_type">По типу данных</string>
     <string name="settings_applehealth_import_summary_records">Записей прочитано</string>
     <string name="settings_applehealth_import_summary_upserted">Значений сохранено</string>
-    <string name="settings_applehealth_import_title">Импорт из Apple Health</string>
+    <string name="settings_applehealth_import_title">Импорт Apple Health</string>
     <string name="settings_coach_cadencesuggestions_description">Ни одно напоминание не создаётся без вашего нажатия.</string>
     <string name="settings_coach_docsautoai_description">Ваш внешний ИИ читает каждый загруженный документ и извлекает результаты анализов и краткую сводку. Включение этого пункта означает ваше постоянное согласие, отключить его можно в любой момент.</string>
     <string name="settings_coach_docsautoai_toggle">Читать новые документы автоматически</string>
@@ -6634,6 +6714,7 @@
     <string name="t_settings_hkdiag_held_reason_module_d92a">Модуль отключён на сервере: %1$s</string>
     <string name="settings_hkdiag_held_reason_not_recorded">Отказ не удалось сохранить на этом устройстве</string>
     <string name="t_settings_hkdiag_held_reason_refused_4698">Отклонено сервером (статус %1$s)</string>
+    <string name="settings_hkdiag_held_reason_unconfirmed">Слишком долго без соединения</string>
     <string name="settings_hkdiag_held_reason_unmappable">Сервер ещё не знает этот тип</string>
     <string name="settings_hkdiag_held_resend">Отправить снова</string>
     <string name="t_settings_hkdiag_held_resend_result_2f2d">Снова в очереди: %1$s</string>
@@ -6642,7 +6723,7 @@
     <string name="settings_hkdiag_history_alltypes">Все типы</string>
     <string name="settings_hkdiag_history_complete">Дополните</string>
     <string name="settings_hkdiag_history_finishing">Догружается старая часть</string>
-    <string name="t_settings_hkdiag_history_hourly_days_e871">%1$s из %2$s дней</string>
+    <string name="t_settings_hkdiag_history_hourly_days_e871">Дней: %1$s из %2$s</string>
     <string name="settings_hkdiag_history_hourly_title">Почасовые значения</string>
     <string name="settings_hkdiag_history_pending">Начнётся со следующей синхронизации</string>
     <string name="t_settings_hkdiag_history_reached_b75f">Назад к %1$s</string>
@@ -6726,7 +6807,7 @@
     <string name="settings_hkdiag_server_verdict">Вердикт сервера</string>
     <string name="settings_hkdiag_skipped_count">Отклонённые измерения</string>
     <string name="settings_hkdiag_skipped_list_footer">Измерение в любом случае остаётся в Apple Health.</string>
-    <string name="settings_hkdiag_skipped_list_title">Отклонённые измерения</string>
+    <string name="settings_hkdiag_skipped_list_title">Отклонённые данные</string>
     <string name="settings_hkdiag_skipped_none">Сервер не отклонил ни одного измерения.</string>
     <string name="settings_hkdiag_skipped_overflow">Более старые, больше не в списке</string>
     <string name="settings_hkdiag_skipped_reason_invalid">Отклонено сервером как недопустимое</string>
@@ -6761,7 +6842,7 @@
     <string name="settings_hkdiag_summary_samples_read">Прочитано из Apple Health</string>
     <string name="settings_hkdiag_summary_samples_uploaded">Загружено на сервер</string>
     <string name="settings_hkdiag_summary_title">Текущий сеанс</string>
-    <string name="settings_hkdiag_title">Диагностика синхронизации</string>
+    <string name="settings_hkdiag_title">Диагностика обмена</string>
     <string name="settings_hkdiag_trigger_background">В фоне</string>
     <string name="settings_hkdiag_trigger_foreground">На экране</string>
     <string name="settings_hkdiag_trigger_push">Push</string>
@@ -6885,10 +6966,10 @@
     <string name="settings_security_twofactor_disable_method">Тип кода</string>
     <string name="settings_security_twofactor_disable_methodrecovery">Код восстановления</string>
     <string name="settings_security_twofactor_disable_methodtotp">Код из приложения</string>
-    <string name="settings_security_twofactor_disable_sheettitle">Отключить двухфакторную защиту</string>
+    <string name="settings_security_twofactor_disable_sheettitle">Отключить защиту</string>
     <string name="settings_security_twofactor_done">Готово</string>
     <string name="settings_security_twofactor_enable">Настроить двухфакторную аутентификацию</string>
-    <string name="settings_security_twofactor_enable_sheettitle">Настроить двухфакторную защиту</string>
+    <string name="settings_security_twofactor_enable_sheettitle">Настроить защиту</string>
     <string name="settings_security_twofactor_enrol_codelabel">Введите 6-значный код из приложения:</string>
     <string name="settings_security_twofactor_enrol_continue">Продолжить</string>
     <string name="settings_security_twofactor_enrol_manuallabel">Или введите этот ключ вручную:</string>
@@ -6925,11 +7006,11 @@
     <string name="settings_security_twofactor_stepup_passkey">Подтвердить ключом доступа</string>
     <string name="settings_security_twofactor_stepup_passwordlabel">Пароль</string>
     <string name="settings_security_twofactor_stepup_passwordsubmit">Подтвердить паролем</string>
-    <string name="settings_security_twofactor_stepup_prompt">Подтвердите свою личность</string>
+    <string name="settings_security_twofactor_stepup_prompt">Подтвердите вход</string>
     <string name="settings_security_twofactor_stepup_retryheld">Повторить с текущим подтверждением</string>
     <string name="settings_security_twofactor_stepup_totplabel">6-значный код из приложения</string>
     <string name="settings_security_twofactor_stepup_totpsubmit">Подтвердить кодом из приложения</string>
-    <string name="settings_security_twofactor_title">Двухфакторная аутентификация</string>
+    <string name="settings_security_twofactor_title">Двухфакторный вход</string>
     <string name="settings_security_twofactor_totp_subtitle">Одноразовые коды из приложения вроде 1Password или Google Authenticator.</string>
     <string name="settings_security_twofactor_totp_title">Приложение-аутентификатор</string>
     <string name="settings_security_web_manage">Открыть безопасность в браузере</string>
@@ -6967,7 +7048,7 @@
     <string name="settings_support_nav_row">Открыть данные для поддержки</string>
     <string name="settings_support_pending_empty">Сейчас в iOS нет запланированных локальных уведомлений.</string>
     <string name="settings_support_pending_title">Идентификаторы запланированных уведомлений</string>
-    <string name="settings_support_title">Данные для поддержки</string>
+    <string name="settings_support_title">Для поддержки</string>
     <string name="settings_timezone_follow_accept">Перевести</string>
     <string name="settings_timezone_follow_decline">Оставить</string>
     <string name="t_settings_timezone_follow_prompt_95e8">Ваше устройство сейчас в часовом поясе %1$s. Перевести аккаунт на него, чтобы напоминания приходили по местному времени?</string>
@@ -6986,6 +7067,26 @@
     <string name="settings_week_start_saturday">Суббота</string>
     <string name="settings_week_start_sunday">Воскресенье</string>
     <string name="settings_week_start_title">Первый день недели</string>
+    <string name="settings_widgets_action_detail">На Apple Watch Ultra одно нажатие открывает ввод. Выберите HealthLog для кнопки действия в настройках часов.</string>
+    <string name="settings_widgets_action_title">Кнопка действия</string>
+    <string name="settings_widgets_choose_detail">Коснитесь виджета, удерживайте и измените его. Там вы выбираете, какие значения он показывает.</string>
+    <string name="settings_widgets_choose_title">Выбрать содержимое</string>
+    <string name="settings_widgets_control_detail">Нажмите боковую кнопку, измените Пункт управления и добавьте «Записать». Вы выбираете, какой ввод откроется, например АД.</string>
+    <string name="settings_widgets_control_title">Пункт управления</string>
+    <string name="settings_widgets_doubletap_detail">На новых часах дважды соедините большой и указательный пальцы, чтобы перейти дальше или сохранить заданное значение. Для дозы откроется только выбор.</string>
+    <string name="settings_widgets_doubletap_title">Двойное касание</string>
+    <string name="settings_widgets_face_detail">Коснитесь циферблата и удерживайте, измените его и выберите HealthLog как расширение.</string>
+    <string name="settings_widgets_face_title">Циферблат</string>
+    <string name="settings_widgets_home_detail">Коснитесь пустого места и удерживайте, затем добавьте виджет HealthLog.</string>
+    <string name="settings_widgets_home_title">Экран «Домой»</string>
+    <string name="settings_widgets_lock_detail">Коснитесь экрана блокировки и удерживайте, настройте его и добавьте HealthLog под временем.</string>
+    <string name="settings_widgets_lock_title">Экран блокировки</string>
+    <string name="settings_widgets_phone">iPhone и iPad</string>
+    <string name="settings_widgets_rings">Мои кольца</string>
+    <string name="settings_widgets_rings_subtitle">Так виджет выглядит с вашими значениями.</string>
+    <string name="settings_widgets_subtitle">Настройка, выбор, быстрая запись</string>
+    <string name="settings_widgets_title">Виджеты и часы</string>
+    <string name="settings_widgets_watch_requirement">Для Пункта управления и кнопки действия нужна watchOS 26.</string>
     <string name="setup_areas_activity">Активность и тренировки</string>
     <string name="setup_areas_bloodpressure">АД</string>
     <string name="setup_areas_body">Выберите сколько угодно: от этого зависит, какие модули включены.</string>
@@ -7005,7 +7106,7 @@
     <string name="setup_card_showagain">Снова показывать карточку настройки</string>
     <string name="setup_card_showagain_detail">Она показывается на главной странице, пока что-то не завершено.</string>
     <string name="setup_card_showagain_failed">Не сработало. Попробуйте снова.</string>
-    <plurals name="t_setup_card_showdone_243d"><item quantity="one">Показать %1$s выполненное</item><item quantity="few">Показать %1$s выполненных</item><item quantity="many">Показать %1$s выполненных</item><item quantity="other">Показать %1$s выполненных</item></plurals>
+    <plurals name="t_setup_card_showdone_243d"><item quantity="one">Показать выполненные: %1$s</item><item quantity="few">Показать выполненные: %1$s</item><item quantity="many">Показать выполненные: %1$s</item><item quantity="other">Показать выполненные: %1$s</item></plurals>
     <string name="setup_card_title">Завершите настройку</string>
     <string name="setup_flow_failed">Не удалось сохранить. Попробуйте ещё раз.</string>
     <string name="setup_flow_later">Завершить позже</string>
@@ -7114,7 +7215,7 @@
     <string name="sleep_chronotype_band_intermediate">Промежуточный тип</string>
     <string name="sleep_chronotype_band_late">Вечерний тип</string>
     <string name="sleep_chronotype_info">Социальный джетлаг это разница между сном в рабочие и в свободные дни, как небольшой еженедельный сдвиг часового пояса. Скорректированная середина сна не учитывает сон, который вы добираете на выходных. Выходные считаются свободными днями.</string>
-    <string name="t_sleep_chronotype_learning_8101">Ещё изучаем ваш ритм: %1$s из %2$s свободных ночей. Хронотипу нужно несколько утр без будильника, прежде чем он что-то значит.</string>
+    <string name="t_sleep_chronotype_learning_8101">Ещё изучаем ваш ритм. Свободных ночей: %1$s из %2$s. Хронотипу нужно несколько утр без будильника, прежде чем он что-то значит.</string>
     <string name="t_sleep_chronotype_midpointheadline_a93a">Середина вашего естественного сна: около %1$s.</string>
     <string name="t_sleep_chronotype_msfscvalue_d5da">Скорректированная середина сна %1$s</string>
     <string name="t_sleep_chronotype_socialjetlagvalue_affa">Социальный джетлаг: %1$s</string>
@@ -7240,7 +7341,7 @@
     <string name="t_sources_caveat_nes_2011_fitness_age_d20a">Модель VO₂peak без нагрузки по норвежской когорте; оценка VO₂max с носимого устройства добавляет свою погрешность.</string>
     <string name="t_sources_caveat_nice_ng115_copd_f4a2">Ориентировано на ХОБЛ; полезно только как порог «звоните врачу».</string>
     <string name="t_sources_caveat_nice_ng217_epilepsies_a29d">Британское руководство; обычная длительность плюс 2 минуты относится к судорожным приступам.</string>
-    <string name="t_sources_caveat_pearson_2003_crp_7310">hs-СРБ &lt; 1 низкий, 1 до 3 средний, &gt; 3 мг/л повышенный сердечно-сосудистый риск (только вне острой инфекции).</string>
+    <string name="t_sources_caveat_pearson_2003_crp_7310">вч-СРБ &lt; 1 низкий, 1 до 3 средний, &gt; 3 мг/л повышенный сердечно-сосудистый риск (только вне острой инфекции).</string>
     <string name="t_sources_caveat_phillips_2017_sri_1b67">Показатель регулярности сна; универсального порога «хорошо/плохо» нет. Читайте его как личную тенденцию.</string>
     <string name="t_sources_caveat_rcp_2017_news2_fe3a">Больничная шкала ухудшения; порог ≥ 25/мин это клинический контекст, а не тревога для самоконтроля.</string>
     <string name="t_sources_caveat_roenneberg_2003_mctq_bc3d">Хронотип по опроснику; HealthLog применяет ту же формулу середины сна к отслеживаемому сну.</string>
@@ -7777,8 +7878,12 @@
     <string name="visits_notfound">Этого визита больше нет.</string>
     <string name="visits_past">Прошедшие</string>
     <string name="visits_procedures_empty">Пока нет ни одной процедуры</string>
-    <string name="visits_procedures_title">Процедуры и операции</string>
+    <string name="visits_procedures_title">Процедуры</string>
     <string name="visits_questions_add">Добавить вопрос</string>
+    <string name="visits_questions_deleted">Вопрос удалён</string>
+    <string name="visits_questions_full">К одному визиту можно добавить не больше 50 вопросов.</string>
+    <string name="visits_questions_gone">Этот вопрос удалён на другом устройстве.</string>
+    <string name="visits_questions_locked">Этот визит больше не запланирован. Вопросы остаются как есть.</string>
     <string name="visits_questions_savefailed">Не удалось сохранить ваши вопросы.</string>
     <string name="visits_questions_title">Вопросы к визиту</string>
     <string name="visits_restorefailed">Визит не удалось восстановить.</string>
@@ -7839,10 +7944,14 @@
     <string name="t_weak_481b">Слабая</string>
     <string name="t_weight_0844">Вес</string>
     <string name="whoop_status_credentialssaved">Данные для входа сохранены.</string>
+    <string name="widget_health_score_configured">Ваш выбор</string>
     <string name="widget_latest_measurement_empty">Измерений пока нет</string>
     <string name="widget_latest_measurement_header">Измерение</string>
     <string name="t_widget_metric_empty_2329">Измерений пока нет: %1$s</string>
     <plurals name="t_widget_metric_trend_a11y_7513"><item quantity="one">Тренд за %1$s день с измерениями</item><item quantity="few">Тренд за %1$s дня с измерениями</item><item quantity="many">Тренд за %1$s дней с измерениями</item><item quantity="other">Тренд за %1$s дня с измерениями</item></plurals>
+    <string name="widget_ring_last_night">прошлой ночью</string>
+    <string name="widget_ring_name_health">Здоровье</string>
+    <string name="widget_ring_no_value">пока нет значения</string>
     <string name="t_workout_hr_a11y_summary_0fed">ЧСС, точек данных: %1$s, от %2$s до %3$s уд/мин.</string>
     <string name="workout_hr_a11y_unavailable">ЧСС недоступна</string>
     <string name="t_workout_hr_chart_summary_1ea4">Значений ЧСС: %1$s, средняя %2$s уд/мин</string>
@@ -7869,8 +7978,8 @@
     <string name="workout_zones_origin_app">Из Apple Health, по границам приложения для тренировок.</string>
     <string name="workout_zones_origin_system">Рассчитано в Apple Health.</string>
     <string name="workout_zones_origin_user">Из Apple Health, по вашим собственным границам.</string>
-    <string name="t_workouts_count_partial_6dca">%1$s из %2$s тренировок</string>
-    <string name="t_workouts_count_partial_a11y_9716">Загружено %1$s из %2$s тренировок</string>
+    <string name="t_workouts_count_partial_6dca">Тренировок: %1$s из %2$s</string>
+    <string name="t_workouts_count_partial_a11y_9716">Загружено тренировок: %1$s из %2$s</string>
     <string name="workouts_delete_message">Тренировка будет удалена навсегда и позже не вернётся.</string>
     <string name="workouts_delete_message_applehealth">Тренировка будет удалена навсегда и позже не вернётся. В Apple Здоровье она останется.</string>
     <string name="workouts_delete_title">Удалить эту тренировку?</string>

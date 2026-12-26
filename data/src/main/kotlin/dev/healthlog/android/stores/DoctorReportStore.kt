@@ -32,7 +32,7 @@ class DoctorReportStore(private val service: DoctorReportService, private val di
     /**
      * An empty [selection] is a report without health data. [practiceName] is
      * null when the field was left empty. [range] is a fixed window and takes
-     * the place of [days].
+     * the place of [days]. [encounterID] is the visit whose open questions are printed.
      */
     suspend fun generate(
         days: Int,
@@ -40,12 +40,13 @@ class DoctorReportStore(private val service: DoctorReportService, private val di
         selection: ReportSelection,
         practiceName: String? = null,
         range: HealthRecordExportRequest.Range? = null,
+        encounterID: String? = null,
     ) {
         isWorking = true
         error = null
         failure = null
         try {
-            val data = service.downloadPDF(days = days, locale = locale, selection = selection, practiceName = practiceName, range = range)
+            val data = service.downloadPDF(days, locale, selection, practiceName = practiceName, range = range, encounterID = encounterID)
             previousURL?.delete()
             val url = persist(data)
             previousURL = url

@@ -19,12 +19,14 @@ import dev.healthlog.android.designsystem.HlStateFreeArea
 import dev.healthlog.android.designsystem.ProgressView
 import dev.healthlog.android.designsystem.localizedString
 import dev.healthlog.android.designsystem.rememberPageStore
+import dev.healthlog.android.models.labs.LabResultDTO
 import dev.healthlog.android.models.ModuleKey
 import dev.healthlog.android.models.RelatedLink
 import dev.healthlog.android.models.illness.IllnessEpisodeDTO
 import dev.healthlog.android.screens.HealthRecordRoutes
 import dev.healthlog.android.screens.illness.IllnessEpisodeDetailScreen
 import dev.healthlog.android.stores.AppContainer
+import dev.healthlog.android.stores.labsStore
 import dev.healthlog.android.util.HLError
 import kotlinx.coroutines.CancellationException
 
@@ -32,6 +34,7 @@ import kotlinx.coroutines.CancellationException
 sealed interface RelatedRecordPhase {
     data object Loading : RelatedRecordPhase
     data class Episode(val episode: IllnessEpisodeDTO) : RelatedRecordPhase
+    data class Lab(val reading: LabResultDTO) : RelatedRecordPhase
     data class Disabled(val reason: String?) : RelatedRecordPhase
     data object NotFound : RelatedRecordPhase
     data object Failed : RelatedRecordPhase
@@ -61,18 +64,26 @@ object RelatedRecordResolver {
     suspend fun resolve(link: RelatedLink, `in`: AppContainer): RelatedRecordPhase = when (link.kind) {
         RelatedLink.Kind.conditionEpisode ->
             RelatedRecordPhase.Episode(`in`.illnessStore.episodes.firstOrNull { it.id == link.recordID } ?: `in`.illnessRepo.episode(link.recordID))
+        RelatedLink.Kind.labResult ->
+            RelatedRecordPhase.Lab(`in`.labsStore.labs.firstOrNull { it.id == link.recordID } ?: LabResultDTO(`in`.labsStore.fetchDetail(link.recordID)))
         else -> RelatedRecordPhase.NotFound
     }
 }
 
 /** The record behind a row of "related". The link has no more than its id, so it is read first. */
 @Composable
-fun RelatedRecordDestination(link: RelatedLink, container: AppContainer, routes: HealthRecordRoutes, onBack: () -> Unit) {
+fun RelatedRecordDestination(
+    link: RelatedLink,
+    container: AppContainer,
+    routes: HealthRecordRoutes,
+    openRelated: (RelatedLink) -> (() -> Unit)?,
+    onBack: () -> Unit,
+) {
     // Both stay while another page lies over this one: an episode that was found is not looked for again, which without a network would lose it.
     var phase by rememberPageStore("related.phase") { mutableStateOf<RelatedRecordPhase>(RelatedRecordPhase.Loading) }
     var attempt by rememberSaveable { mutableIntStateOf(0) }
     LaunchedEffect(attempt) {
-        if (phase is RelatedRecordPhase.Episode) return@LaunchedEffect
+        if (phase is RelatedRecordPhase.Episode || phase is RelatedRecordPhase.Lab) return@LaunchedEffect
         if (attempt > 0) phase = RelatedRecordPhase.Loading
         phase = try {
             RelatedRecordResolver.resolve(link, `in` = container)
@@ -84,10 +95,11 @@ fun RelatedRecordDestination(link: RelatedLink, container: AppContainer, routes:
     }
     val current = phase
     if (current is RelatedRecordPhase.Episode) return IllnessEpisodeDetailScreen(container, container.illnessStore, current.episode, routes, onBack)
+    if (current is RelatedRecordPhase.Lab) return routes.labResult(current.reading, openRelated, onBack)
     HLNavigationPage(onBack, title = link.label) {
         HLPage {
             when (current) {
-                RelatedRecordPhase.Loading, is RelatedRecordPhase.Episode -> HlStateFreeArea { ProgressView() }
+                RelatedRecordPhase.Loading, is RelatedRecordPhase.Episode, is RelatedRecordPhase.Lab -> HlStateFreeArea { ProgressView() }
                 is RelatedRecordPhase.Disabled -> FeatureDisabledCard(variant = FeatureDisabledCard.Variant.hero, reason = current.reason)
                 RelatedRecordPhase.NotFound -> HlStateFreeArea {
                     HLEmptyState("questionmark.folder", localizedString("related.open.notFound.title"), Modifier.testTag("related.open.notFound"))
@@ -101,6 +113,7 @@ fun RelatedRecordDestination(link: RelatedLink, container: AppContainer, routes:
         }
     }
 }
-// omitted: lab, document, LabResultDTO, LabResultDetailScreen, DocumentDetailScreen: with the lab values and the documents
+// omitted: document, DocumentDetailScreen: with the documents
+// inlined: LabResultDetailScreen: HealthRecordRoutes.labResult, its page stands in another module
 // inlined: medication, MedicationDetailScreen: HealthRecordRoutes opens its page by the id, and that page reads it
 // omitted: HLSpace.lg 0 of 1: the page has a margin of its own

@@ -57,7 +57,7 @@ suspend fun MeasurementsRepository.create(measurement: Measurement, idempotencyK
     }
     // What was queued meanwhile about this reading follows it.
     if (entity != null) {
-        writes.diastolicLanded(entity, serverID = saved.bloodPressureDiastolicId)
+        writes.diastolicLanded(entity, upperID = saved.id, serverID = saved.bloodPressureDiastolicId)
         tryOrNull { writes.applyEntityRemap(from = entity, to = saved.id) }
     }
     return saved

@@ -61,6 +61,7 @@ private suspend fun UnifiedSharingStore.produceLink(context: OutputContext) {
         outcome = UnifiedSharingStore.Outcome.Produced
         return
     }
+    if (body != null) context.linkStore.failure?.let { dropsReportVisit(after = it) }
     val said = if (body == null) null else context.linkStore.error
     outcome = UnifiedSharingStore.Outcome.Failed(said ?: localized("sharing.unified.error.link"))
 }
@@ -79,6 +80,7 @@ private suspend fun UnifiedSharingStore.producePDF(context: OutputContext) {
         selection = arguments.selection,
         practiceName = arguments.practiceName,
         range = if (arguments.window == null) null else exportRange,
+        encounterID = arguments.encounterID,
     )
     val url = context.reportStore.pdfURL
     if (url != null && context.reportStore.error == null) {
@@ -91,6 +93,7 @@ private suspend fun UnifiedSharingStore.producePDF(context: OutputContext) {
         outcome = UnifiedSharingStore.Outcome.Idle
         return
     }
+    if (failure != null) dropsReportVisit(after = failure)
     HLLog.api.info("Unified sharing: server PDF render failed")
     outcome = UnifiedSharingStore.Outcome.Failed((failure as? HLError)?.userFacingDescription ?: localized("sharing.unified.error.pdf"))
 }
@@ -107,7 +110,9 @@ private suspend fun UnifiedSharingStore.produceZIP(context: OutputContext) {
     } catch (cancellation: CancellationException) {
         throw cancellation
     } catch (failure: Exception) {
-        if (profile.handleExportFailure(failure)) UnifiedSharingStore.Outcome.Idle
+        val isHandled = profile.handleExportFailure(failure)
+        if (!isHandled) dropsReportVisit(after = failure)
+        if (isHandled) UnifiedSharingStore.Outcome.Idle
         else UnifiedSharingStore.Outcome.Failed((failure as? HLError)?.userFacingDescription ?: localized("sharing.unified.error.zip"))
     }
 }

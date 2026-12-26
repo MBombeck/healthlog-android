@@ -1,0 +1,433 @@
+# englishDark
+16 132 370 222	id=labs.clinicalSignals.changes role=other
+32 163 270 18	role=staticText label=What changed since your last panel heading=True
+326 148 44 44	id=labs.clinicalSignals.dismiss role=button label=Dismiss actionable=True
+32 204 249 18	role=staticText label=Latest Nov 18, 2026 vs Oct 28, 2026
+32 242 338 44	role=staticText label=LDL-Cholesterin. 131 mg/dl. ↑ +7, before 124. Above range, Above range
+32 302 338 44	role=staticText label=TSH. 0.034 mIU/l. ↓ -0.005, before 0.039. Below range, Below range
+16 378 370 32	id=labs.screen.sortModeSwitch role=other
+16 378 370 32	role=other label=Sort labs
+16 378 185 32	role=button label=By type actionable=True selected=True
+201 378 185 32	role=button label=Chronological actionable=True
+16 438 370 15	role=staticText label=Fettstoffwechsel heading=True
+32 470 338 44	id=labs.byType.item role=button label=LDL-Cholesterin, 131 mg/dl, Above range, Above range actionable=True
+16 546 370 15	role=staticText label=Niere heading=True
+32 577 338 44	id=labs.byType.item role=button label=Kreatinin, 0.93 mg/dl, In range, In range actionable=True
+16 653 370 15	role=staticText label=Schilddrüse heading=True
+32 684 338 44	id=labs.byType.item role=button label=TSH, 0.034 mIU/l, Below range, Below range actionable=True
+32 760 338 44	id=labs.byType.item role=button label=INR, 1.02, In range, In range actionable=True
+32 820 338 44	id=labs.byType.item role=button label=Nitrit im Urin, negativ, No range actionable=True
+16 896 370 15	role=staticText label=Other heading=True
+157 74 87 20	role=staticText label=Lab results heading=True
+16 62 44 44	id=BackButton role=button label=Back actionable=True
+298 62 44 44	id=labs.toolbar.more role=button label=More actionable=True
+342 62 44 44	id=labs.toolbar.add role=button label=Add result actionable=True
+16 152 370 15	role=staticText label=Biomarker heading=True
+32 183 338 44	id=labs.add.biomarker role=other
+32 196 130 18	role=staticText label=Catalog biomarker
+233 195 137 20	role=button label=Catalog biomarker value=None (free text) actionable=True
+16 259 370 15	role=staticText label=Details heading=True
+32 311 338 20	id=labs.add.analyte role=textField label=Analyte actionable=True
+32 371 338 20	id=labs.add.unit role=textField label=e.g. mg/L actionable=True
+32 411 338 44	id=labs.unit.none role=switch label=No unit value=0 actionable=True
+32 491 338 20	id=labs.add.panel role=textField label=Panel actionable=True
+32 551 338 20	id=labs.add.referenceLow role=textField label=Reference low actionable=True
+32 611 338 20	id=labs.add.referenceHigh role=textField label=Reference high actionable=True
+16 667 370 15	role=staticText label=Measurement heading=True
+32 704 338 32	id=labs.form.resultType.picker role=other
+32 704 338 32	role=other label=Result type
+32 704 169 32	role=button label=Numeric actionable=True selected=True
+201 704 169 32	role=button label=Qualitative actionable=True
+32 770 338 20	id=labs.add.value role=textField label=Value value=4,2 actionable=True
+32 823 338 34	id=labs.add.takenAt role=other
+32 831 60 18	role=staticText label=Taken at
+147 823 128 34	role=button label=Nov 30, 2026 actionable=True
+279 823 91 34	role=button label=10:41 AM actionable=True
+16 894 370 15	role=staticText label=Note heading=True
+32 926 338 42	id=labs.add.note role=textField label=Note (optional) actionable=True
+32 1001 338 44	id=labs.add.saveAndNext role=button label=Save & next value, The sample date stays. actionable=True
+160 90 82 20	role=staticText label=Add result heading=True
+16 78 44 44	id=hl.sheet.close role=button label=Cancel actionable=True
+342 78 44 44	id=hl.sheet.confirm role=button label=Add actionable=True
+32 163 270 18	text=What changed since your last panel lines=1
+32 204 249 18	text=Latest Nov 18, 2026 vs Oct 28, 2026 lines=1
+32 247 114 18	text=LDL-Cholesterin lines=1
+32 267 93 14	text=↑ +7, before 124 lines=1
+296 247 74 18	text=131 mg/dl lines=1
+297 267 73 14	text=Above range lines=1
+32 307 30 18	text=TSH lines=1
+32 327 131 14	text=↓ -0.005, before 0.039 lines=1
+286 307 84 18	text=0.034 mIU/l lines=1
+298 327 72 14	text=Below range lines=1
+85 387 47 15	text=By type lines=1
+252 387 84 15	text=Chronological lines=1
+16 438 370 15	text=Fettstoffwechsel lines=1
+32 475 114 18	text=LDL-Cholesterin lines=1
+32 495 129 14	text=6 values, Nov 18, 2026 lines=1
+296 475 74 18	text=131 mg/dl lines=1
+297 495 73 14	text=Above range lines=1
+16 546 370 15	text=Niere lines=1
+32 582 63 18	text=Kreatinin lines=1
+32 602 120 14	text=1 value, Nov 18, 2026 lines=1
+291 582 79 18	text=0.93 mg/dl lines=1
+323 602 47 14	text=In range lines=1
+16 653 370 15	text=Schilddrüse lines=1
+32 689 30 18	text=TSH lines=1
+32 709 120 14	text=1 value, Nov 18, 2026 lines=1
+286 689 84 18	text=0.034 mIU/l lines=1
+298 709 72 14	text=Below range lines=1
+32 765 25 18	text=INR lines=1
+32 785 120 14	text=1 value, Nov 18, 2026 lines=1
+336 765 34 18	text=1.02 lines=1
+323 785 47 14	text=In range lines=1
+32 825 89 18	text=Nitrit im Urin lines=1
+32 845 120 14	text=1 value, Nov 18, 2026 lines=1
+316 833 54 18	text=negativ lines=1
+16 896 370 15	text=Other lines=1
+157 74 87 20	text=Lab results lines=1
+16 152 370 15	text=Biomarker lines=1
+32 196 130 18	text=Catalog biomarker lines=1
+233 195 121 20	text=None (free text) lines=1
+16 259 370 15	text=Details lines=1
+32 311 338 20	lines=1
+32 311 338 20	text=Analyte lines=1
+32 371 338 20	lines=1
+32 371 338 20	text=e.g. mg/L lines=1
+32 424 51 18	text=No unit lines=1
+32 491 338 20	lines=1
+32 491 338 20	text=Panel lines=1
+32 551 338 20	lines=1
+32 551 338 20	text=Reference low lines=1
+32 611 338 20	lines=1
+32 611 338 20	text=Reference high lines=1
+16 667 370 15	text=Measurement lines=1
+90 712 53 15	text=Numeric lines=1
+253 712 65 15	text=Qualitative lines=1
+32 770 338 20	text=4,2 lines=1
+32 831 60 18	text=Taken at lines=1
+159 830 104 20	text=Nov 30, 2026 lines=1
+291 830 67 20	text=10:41 AM lines=1
+16 894 370 15	text=Note lines=1
+32 926 338 42	lines=1
+32 937 338 20	text=Note (optional) lines=1
+70 1006 125 18	text=Save & next value lines=1
+70 1026 131 14	text=The sample date stays. lines=1
+160 90 82 20	text=Add result lines=1
+# germanLargestFont
+16 132 370 577	id=labs.clinicalSignals.changes role=other
+32 148 338 104	role=staticText label=Was sich seit deinem letzten Befund geändert hat heading=True
+32 260 64 64	id=labs.clinicalSignals.dismiss role=button label=Ausblenden actionable=True
+32 336 338 68	role=staticText label=Aktuell 18. Nov. 2026 vs. 28. Okt. 2026
+32 425 338 130	role=staticText label=LDL-Cholesterin. 131 mg/dl. ↑ +7, vorher 124. Über Bereich, Über Bereich
+32 571 338 130	role=staticText label=TSH. 0,034 mIU/l. ↓ -0,005, vorher 0,039. Unter Bereich, Unter Bereich
+16 733 370 32	id=labs.screen.sortModeSwitch role=other
+16 733 370 32	role=other label=Laborwerte sortieren
+16 733 185 32	role=button label=Nach Typ actionable=True selected=True
+201 733 185 32	role=button label=Chronologisch actionable=True
+16 793 370 30	role=staticText label=Fettstoffwechsel heading=True
+32 839 338 130	id=labs.byType.item role=button label=LDL-Cholesterin, 131 mg/dl, Über Bereich, Über Bereich actionable=True
+155 74 91 20	role=staticText label=Laborwerte heading=True
+16 62 44 44	id=BackButton role=button label=Zurück actionable=True
+298 62 44 44	id=labs.toolbar.more role=button label=Mehr actionable=True
+342 62 44 44	id=labs.toolbar.add role=button label=Wert hinzufügen actionable=True
+16 54 370 30	role=staticText label=Biomarker heading=True
+32 100 338 69	id=labs.add.biomarker role=other
+32 100 226 32	role=staticText label=Katalog-Biomarker
+32 136 224 32	role=button label=Katalog-Biomarker value=Keiner (Freitext) actionable=True
+16 201 370 30	role=staticText label=Details heading=True
+32 277 338 35	id=labs.add.analyte role=textField label=Analyt actionable=True
+32 358 338 35	id=labs.add.unit role=textField label=z. B. mg/L actionable=True
+32 409 338 44	id=labs.unit.none role=switch label=Keine Einheit value=0 actionable=True
+32 500 338 35	id=labs.add.panel role=textField label=Panel actionable=True
+32 581 338 35	id=labs.add.referenceLow role=textField label=Referenz unten actionable=True
+32 662 338 35	id=labs.add.referenceHigh role=textField label=Referenz oben actionable=True
+16 729 370 30	role=staticText label=Messwert heading=True
+32 781 338 32	id=labs.form.resultType.picker role=other
+32 781 338 32	role=other label=Ergebnistyp
+32 781 169 32	role=button label=Numerisch actionable=True selected=True
+201 781 169 32	role=button label=Qualitativ actionable=True
+32 839 338 35	id=labs.add.value role=textField label=Wert value=4,2 actionable=True
+32 895 338 79	id=labs.add.takenAt role=other
+32 895 144 32	role=staticText label=Erhoben am
+32 931 200 43	role=button label=30. Nov. 2026 actionable=True
+236 931 86 43	role=button label=10:41 actionable=True
+16 1006 370 30	role=staticText label=Notiz heading=True
+32 1051 338 72	id=labs.add.note role=textField label=Notiz (optional) actionable=True
+32 1156 338 114	id=labs.add.saveAndNext role=button label=Speichern & nächster Wert, Das Probendatum bleibt stehen. actionable=True
+155 90 91 20	role=staticText label=Neuer Wert heading=True
+16 78 44 44	id=hl.sheet.close role=button label=Abbrechen actionable=True
+342 78 44 44	id=hl.sheet.confirm role=button label=Hinzufügen actionable=True
+32 148 338 104	text=Was sich seit deinem letzten Befund geändert hat lines=3
+32 336 338 68	text=Aktuell 18. Nov. 2026 vs. 28. Okt. 2026 lines=2
+32 425 195 32	text=LDL-Cholesterin lines=1
+32 459 168 29	text=↑ +7, vorher 124 lines=1
+32 492 129 32	text=131 mg/dl lines=1
+58 526 139 29	text=Über Bereich lines=1
+32 571 52 32	text=TSH lines=1
+32 605 239 29	text=↓ -0,005, vorher 0,039 lines=1
+32 638 146 32	text=0,034 mIU/l lines=1
+58 672 147 29	text=Unter Bereich lines=1
+80 742 57 15	text=Nach Typ lines=1
+250 742 86 15	text=Chronologisch lines=1
+16 793 370 30	text=Fettstoffwechsel lines=1
+32 839 195 32	text=LDL-Cholesterin lines=1
+32 873 233 29	text=6 Werte, 18. Nov. 2026 lines=1
+32 906 129 32	text=131 mg/dl lines=1
+58 940 139 29	text=Über Bereich lines=1
+155 74 91 20	text=Laborwerte lines=1
+16 54 370 30	text=Biomarker lines=1
+32 100 226 32	text=Katalog-Biomarker lines=1
+32 136 196 32	text=Keiner (Freitext) lines=1
+16 201 370 30	text=Details lines=1
+32 277 338 35	lines=1
+32 277 338 35	text=Analyt lines=1
+32 358 338 35	lines=1
+32 358 338 35	text=z. B. mg/L lines=1
+32 415 155 32	text=Keine Einheit lines=1
+32 500 338 35	lines=1
+32 500 338 35	text=Panel lines=1
+32 581 338 35	lines=1
+32 581 338 35	text=Referenz unten lines=1
+32 662 338 35	lines=1
+32 662 338 35	text=Referenz oben lines=1
+16 729 370 30	text=Messwert lines=1
+84 789 65 15	text=Numerisch lines=1
+258 789 56 15	text=Qualitativ lines=1
+32 839 338 35	text=4,2 lines=1
+32 895 144 32	text=Erhoben am lines=1
+44 935 176 35	text=30. Nov. 2026 lines=1
+248 935 62 35	text=10:41 lines=1
+16 1006 370 30	text=Notiz lines=1
+32 1051 338 72	lines=1
+32 1070 338 35	text=Notiz (optional) lines=1
+32 1206 319 32	text=Speichern & nächster Wert lines=1
+32 1241 331 29	text=Das Probendatum bleibt stehen. lines=1
+155 90 91 20	text=Neuer Wert lines=1
+# germanLight
+16 132 370 222	id=labs.clinicalSignals.changes role=other
+32 165 270 15	role=staticText label=Was sich seit deinem letzten Befund geändert hat heading=True
+326 148 44 44	id=labs.clinicalSignals.dismiss role=button label=Ausblenden actionable=True
+32 204 266 18	role=staticText label=Aktuell 18. Nov. 2026 vs. 28. Okt. 2026
+32 242 338 44	role=staticText label=LDL-Cholesterin. 131 mg/dl. ↑ +7, vorher 124. Über Bereich, Über Bereich
+32 302 338 44	role=staticText label=TSH. 0,034 mIU/l. ↓ -0,005, vorher 0,039. Unter Bereich, Unter Bereich
+16 378 370 32	id=labs.screen.sortModeSwitch role=other
+16 378 370 32	role=other label=Laborwerte sortieren
+16 378 185 32	role=button label=Nach Typ actionable=True selected=True
+201 378 185 32	role=button label=Chronologisch actionable=True
+16 438 370 15	role=staticText label=Fettstoffwechsel heading=True
+32 470 338 44	id=labs.byType.item role=button label=LDL-Cholesterin, 131 mg/dl, Über Bereich, Über Bereich actionable=True
+16 546 370 15	role=staticText label=Niere heading=True
+32 577 338 44	id=labs.byType.item role=button label=Kreatinin, 0,93 mg/dl, Im Bereich, Im Bereich actionable=True
+16 653 370 15	role=staticText label=Schilddrüse heading=True
+32 684 338 44	id=labs.byType.item role=button label=TSH, 0,034 mIU/l, Unter Bereich, Unter Bereich actionable=True
+32 760 338 44	id=labs.byType.item role=button label=INR, 1,02, Im Bereich, Im Bereich actionable=True
+32 820 338 44	id=labs.byType.item role=button label=Nitrit im Urin, negativ, Kein Bereich actionable=True
+16 896 370 15	role=staticText label=Sonstige heading=True
+155 74 91 20	role=staticText label=Laborwerte heading=True
+16 62 44 44	id=BackButton role=button label=Zurück actionable=True
+298 62 44 44	id=labs.toolbar.more role=button label=Mehr actionable=True
+342 62 44 44	id=labs.toolbar.add role=button label=Wert hinzufügen actionable=True
+16 152 370 15	role=staticText label=Biomarker heading=True
+32 183 338 44	id=labs.add.biomarker role=other
+32 196 132 18	role=staticText label=Katalog-Biomarker
+232 195 138 20	role=button label=Katalog-Biomarker value=Keiner (Freitext) actionable=True
+16 259 370 15	role=staticText label=Details heading=True
+32 311 338 20	id=labs.add.analyte role=textField label=Analyt actionable=True
+32 371 338 20	id=labs.add.unit role=textField label=z. B. mg/L actionable=True
+32 411 338 44	id=labs.unit.none role=switch label=Keine Einheit value=0 actionable=True
+32 491 338 20	id=labs.add.panel role=textField label=Panel actionable=True
+32 551 338 20	id=labs.add.referenceLow role=textField label=Referenz unten actionable=True
+32 611 338 20	id=labs.add.referenceHigh role=textField label=Referenz oben actionable=True
+16 667 370 15	role=staticText label=Messwert heading=True
+32 704 338 32	id=labs.form.resultType.picker role=other
+32 704 338 32	role=other label=Ergebnistyp
+32 704 169 32	role=button label=Numerisch actionable=True selected=True
+201 704 169 32	role=button label=Qualitativ actionable=True
+32 770 338 20	id=labs.add.value role=textField label=Wert value=4,2 actionable=True
+32 823 338 34	id=labs.add.takenAt role=other
+32 831 85 18	role=staticText label=Erhoben am
+171 823 132 34	role=button label=30. Nov. 2026 actionable=True
+308 823 62 34	role=button label=10:41 actionable=True
+16 894 370 15	role=staticText label=Notiz heading=True
+32 926 338 42	id=labs.add.note role=textField label=Notiz (optional) actionable=True
+32 1001 338 44	id=labs.add.saveAndNext role=button label=Speichern & nächster Wert, Das Probendatum bleibt stehen. actionable=True
+155 90 91 20	role=staticText label=Neuer Wert heading=True
+16 78 44 44	id=hl.sheet.close role=button label=Abbrechen actionable=True
+342 78 44 44	id=hl.sheet.confirm role=button label=Hinzufügen actionable=True
+32 165 270 15	text=Was sich seit deinem letzten Befund geändert hat lines=1
+32 204 266 18	text=Aktuell 18. Nov. 2026 vs. 28. Okt. 2026 lines=1
+32 247 114 18	text=LDL-Cholesterin lines=1
+32 267 94 14	text=↑ +7, vorher 124 lines=1
+296 247 74 18	text=131 mg/dl lines=1
+295 267 75 14	text=Über Bereich lines=1
+32 307 30 18	text=TSH lines=1
+32 327 132 14	text=↓ -0,005, vorher 0,039 lines=1
+286 307 84 18	text=0,034 mIU/l lines=1
+291 327 79 14	text=Unter Bereich lines=1
+79 387 58 15	text=Nach Typ lines=1
+250 387 87 15	text=Chronologisch lines=1
+16 438 370 15	text=Fettstoffwechsel lines=1
+32 475 114 18	text=LDL-Cholesterin lines=1
+32 495 129 14	text=6 Werte, 18. Nov. 2026 lines=1
+296 475 74 18	text=131 mg/dl lines=1
+295 495 75 14	text=Über Bereich lines=1
+16 546 370 15	text=Niere lines=1
+32 582 63 18	text=Kreatinin lines=1
+32 602 119 14	text=1 Wert, 18. Nov. 2026 lines=1
+291 582 79 18	text=0,93 mg/dl lines=1
+309 602 61 14	text=Im Bereich lines=1
+16 653 370 15	text=Schilddrüse lines=1
+32 689 30 18	text=TSH lines=1
+32 709 119 14	text=1 Wert, 18. Nov. 2026 lines=1
+286 689 84 18	text=0,034 mIU/l lines=1
+291 709 79 14	text=Unter Bereich lines=1
+32 765 25 18	text=INR lines=1
+32 785 119 14	text=1 Wert, 18. Nov. 2026 lines=1
+336 765 34 18	text=1,02 lines=1
+309 785 61 14	text=Im Bereich lines=1
+32 825 89 18	text=Nitrit im Urin lines=1
+32 845 119 14	text=1 Wert, 18. Nov. 2026 lines=1
+316 833 54 18	text=negativ lines=1
+16 896 370 15	text=Sonstige lines=1
+155 74 91 20	text=Laborwerte lines=1
+16 152 370 15	text=Biomarker lines=1
+32 196 132 18	text=Katalog-Biomarker lines=1
+232 195 122 20	text=Keiner (Freitext) lines=1
+16 259 370 15	text=Details lines=1
+32 311 338 20	lines=1
+32 311 338 20	text=Analyt lines=1
+32 371 338 20	lines=1
+32 371 338 20	text=z. B. mg/L lines=1
+32 424 91 18	text=Keine Einheit lines=1
+32 491 338 20	lines=1
+32 491 338 20	text=Panel lines=1
+32 551 338 20	lines=1
+32 551 338 20	text=Referenz unten lines=1
+32 611 338 20	lines=1
+32 611 338 20	text=Referenz oben lines=1
+16 667 370 15	text=Messwert lines=1
+83 712 67 15	text=Numerisch lines=1
+257 712 57 15	text=Qualitativ lines=1
+32 770 338 20	text=4,2 lines=1
+32 831 85 18	text=Erhoben am lines=1
+183 830 108 20	text=30. Nov. 2026 lines=1
+320 830 38 20	text=10:41 lines=1
+16 894 370 15	text=Notiz lines=1
+32 926 338 42	lines=1
+32 937 338 20	text=Notiz (optional) lines=1
+70 1006 189 18	text=Speichern & nächster Wert lines=1
+70 1026 180 14	text=Das Probendatum bleibt stehen. lines=1
+155 90 91 20	text=Neuer Wert lines=1
+# koreanLight
+16 132 370 226	id=labs.clinicalSignals.changes role=other
+32 160 270 22	role=staticText label=지난 검사 이후 달라진 점 heading=True
+326 148 44 44	id=labs.clinicalSignals.dismiss role=button label=닫기 actionable=True
+32 204 284 22	role=staticText label=최근 2026년 11월 18일 vs 2026년 10월 28일
+32 246 338 44	role=staticText label=LDL-Cholesterin. 131 mg/dl. ↑ +7, 이전 124. 범위 위, 범위 위
+32 306 338 44	role=staticText label=TSH. 0.034 mIU/l. ↓ -0.005, 이전 0.039. 범위 아래, 범위 아래
+16 382 370 32	id=labs.screen.sortModeSwitch role=other
+16 382 370 32	role=other label=검사 정렬
+16 382 185 32	role=button label=유형별 actionable=True selected=True
+201 382 185 32	role=button label=시간순 actionable=True
+16 442 370 15	role=staticText label=Fettstoffwechsel heading=True
+32 474 338 44	id=labs.byType.item role=button label=LDL-Cholesterin, 131 mg/dl, 범위 위, 범위 위 actionable=True
+16 550 370 15	role=staticText label=Niere heading=True
+32 581 338 44	id=labs.byType.item role=button label=Kreatinin, 0.93 mg/dl, 범위 내, 범위 내 actionable=True
+16 657 370 15	role=staticText label=Schilddrüse heading=True
+32 688 338 44	id=labs.byType.item role=button label=TSH, 0.034 mIU/l, 범위 아래, 범위 아래 actionable=True
+32 764 338 44	id=labs.byType.item role=button label=INR, 1.02, 범위 내, 범위 내 actionable=True
+32 824 338 44	id=labs.byType.item role=button label=Nitrit im Urin, negativ, 범위 없음 actionable=True
+167 71 67 25	role=staticText label=검사 결과 heading=True
+16 62 44 44	id=BackButton role=button label=뒤로 actionable=True
+298 62 44 44	id=labs.toolbar.more role=button label=더 보기 actionable=True
+342 62 44 44	id=labs.toolbar.add role=button label=결과 추가 actionable=True
+16 152 370 19	role=staticText label=바이오마커 heading=True
+32 187 338 44	id=labs.add.biomarker role=other
+32 198 128 22	role=staticText label=카탈로그 바이오마커
+240 196 130 25	role=button label=카탈로그 바이오마커 value=없음 (직접 입력) actionable=True
+16 263 370 19	role=staticText label=상세 heading=True
+32 317 338 25	id=labs.add.analyte role=textField label=검사 항목 actionable=True
+32 378 338 25	id=labs.add.unit role=textField label=예: mg/L actionable=True
+32 419 338 44	id=labs.unit.none role=switch label=단위 없음 value=0 actionable=True
+32 499 338 25	id=labs.add.panel role=textField label=패널 actionable=True
+32 560 338 25	id=labs.add.referenceLow role=textField label=참고 하한 actionable=True
+32 621 338 25	id=labs.add.referenceHigh role=textField label=참고 상한 actionable=True
+16 678 370 19	role=staticText label=측정값 heading=True
+32 719 338 32	id=labs.form.resultType.picker role=other
+32 719 338 32	role=other label=결과 유형
+32 719 169 32	role=button label=수치 actionable=True selected=True
+201 719 169 32	role=button label=정성 actionable=True
+32 785 338 20	id=labs.add.value role=textField label=값 value=4,2 actionable=True
+32 838 338 34	id=labs.add.takenAt role=other
+32 844 59 22	role=staticText label=채취 시각
+115 838 153 34	role=button label=2026년 11월 30일 actionable=True
+272 838 98 34	role=button label=오전 10:41 actionable=True
+16 909 370 19	role=staticText label=메모 heading=True
+32 944 338 42	id=labs.add.note role=textField label=메모 (선택) actionable=True
+32 1020 338 44	id=labs.add.saveAndNext role=button label=저장 후 다음 값, 채취 날짜는 그대로 유지돼요. actionable=True
+167 87 67 25	role=staticText label=결과 추가 heading=True
+16 78 44 44	id=hl.sheet.close role=button label=취소 actionable=True
+342 78 44 44	id=hl.sheet.confirm role=button label=추가 actionable=True
+32 160 270 22	text=지난 검사 이후 달라진 점 lines=1
+32 204 284 22	text=최근 2026년 11월 18일 vs 2026년 10월 28일 lines=1
+32 249 114 18	text=LDL-Cholesterin lines=1
+32 269 79 18	text=↑ +7, 이전 124 lines=1
+296 249 74 18	text=131 mg/dl lines=1
+333 269 37 18	text=범위 위 lines=1
+32 309 30 18	text=TSH lines=1
+32 329 117 18	text=↓ -0.005, 이전 0.039 lines=1
+286 309 84 18	text=0.034 mIU/l lines=1
+322 329 48 18	text=범위 아래 lines=1
+91 389 36 19	text=유형별 lines=1
+276 389 36 19	text=시간순 lines=1
+16 442 370 15	text=Fettstoffwechsel lines=1
+32 477 114 18	text=LDL-Cholesterin lines=1
+32 497 132 18	text=값 6개, 2026년 11월 18일 lines=1
+296 477 74 18	text=131 mg/dl lines=1
+333 497 37 18	text=범위 위 lines=1
+16 550 370 15	text=Niere lines=1
+32 584 63 18	text=Kreatinin lines=1
+32 604 130 18	text=값 1개, 2026년 11월 18일 lines=1
+291 584 79 18	text=0.93 mg/dl lines=1
+333 604 37 18	text=범위 내 lines=1
+16 657 370 15	text=Schilddrüse lines=1
+32 691 30 18	text=TSH lines=1
+32 711 130 18	text=값 1개, 2026년 11월 18일 lines=1
+286 691 84 18	text=0.034 mIU/l lines=1
+322 711 48 18	text=범위 아래 lines=1
+32 767 25 18	text=INR lines=1
+32 787 130 18	text=값 1개, 2026년 11월 18일 lines=1
+336 767 34 18	text=1.02 lines=1
+333 787 37 18	text=범위 내 lines=1
+32 827 89 18	text=Nitrit im Urin lines=1
+32 847 130 18	text=값 1개, 2026년 11월 18일 lines=1
+316 837 54 18	text=negativ lines=1
+167 71 67 25	text=검사 결과 lines=1
+16 152 370 19	text=바이오마커 lines=1
+32 198 128 22	text=카탈로그 바이오마커 lines=1
+240 196 114 25	text=없음 (직접 입력) lines=1
+16 263 370 19	text=상세 lines=1
+32 317 338 25	lines=1
+32 317 338 25	text=검사 항목 lines=1
+32 378 338 25	lines=1
+32 378 338 25	text=예: mg/L lines=1
+32 430 59 22	text=단위 없음 lines=1
+32 499 338 25	lines=1
+32 499 338 25	text=패널 lines=1
+32 560 338 25	lines=1
+32 560 338 25	text=참고 하한 lines=1
+32 621 338 25	lines=1
+32 621 338 25	text=참고 상한 lines=1
+16 678 370 19	text=측정값 lines=1
+105 726 24 19	text=수치 lines=1
+274 726 24 19	text=정성 lines=1
+32 785 338 20	text=4,2 lines=1
+32 844 59 22	text=채취 시각 lines=1
+127 843 129 25	text=2026년 11월 30일 lines=1
+284 843 74 25	text=오전 10:41 lines=1
+16 909 370 19	text=메모 lines=1
+32 944 338 42	lines=1
+32 953 338 25	text=메모 (선택) lines=1
+70 1021 95 22	text=저장 후 다음 값 lines=1
+70 1045 148 18	text=채취 날짜는 그대로 유지돼요. lines=1
+167 87 67 25	text=결과 추가 lines=1

@@ -12,6 +12,7 @@ import dev.healthlog.android.util.timeIntervalSince
 import dev.healthlog.android.widgetshared.MedicationCapabilities
 import dev.healthlog.android.widgetshared.MedicationCapability
 import java.io.File
+import java.time.Duration
 import java.time.Instant
 import java.time.ZoneId
 import java.time.temporal.ChronoUnit
@@ -79,6 +80,7 @@ abstract class ReplayTest {
 
     /**
      * @param without paths that are left out on purpose, see [leftOut]
+     * @param replaced requests a later iOS sends another way, named in port/request-differences.tsv
      * @param bySlot a dose goes out by its slot where iOS names its row, see [bySlot]
      * @param looksAt the rows of the history this app reads before it changes one, see port/request-differences.tsv; iOS does not
      * @param said what the recording says, put right where [bySlot] makes a difference
@@ -87,6 +89,7 @@ abstract class ReplayTest {
         name: String,
         signedIn: Boolean = true,
         without: Map<String, String> = emptyMap(),
+        replaced: (JsonObject) -> Boolean = { false },
         bySlot: Boolean = false,
         looksAt: (() -> String)? = null,
         said: (List<String>) -> List<String> = { it },
@@ -95,7 +98,7 @@ abstract class ReplayTest {
     ) = runBlocking {
         val text = checkNotNull(javaClass.getResource("/$folder/$name.json")).readText()
         val recording = Json.parseToJsonElement(text).jsonObject
-        val exchanges = recording.getValue("exchanges").jsonArray.map { archived(it.jsonObject) }.let(::withoutLooks).let { if (bySlot) bySlot(it) else it }
+        val exchanges = recording.getValue("exchanges").jsonArray.map { withHoursBeside(archived(it.jsonObject)) }.let(::withoutLooks).let { if (bySlot) bySlot(it) else it }
         moment = Instant.parse(recording.getValue("moment").jsonPrimitive.content)
         HLClock.hold(moment, zone)
         val left = exchanges.toMutableList()
@@ -115,7 +118,8 @@ abstract class ReplayTest {
         val world = World(server, signedIn)
         withContext(Dispatchers.Main) { run(world, exchanges) }
         world.auth.revokeTask?.join()
-        val wanted = exchanges.filter { exchange -> without.keys.none { exchange.getValue("path").jsonPrimitive.content.endsWith(it) } }
+        assertEquals("nothing is replaced for nothing", exchanges.any(replaced), exchanges.any(replaced) && left.any(replaced))
+        val wanted = exchanges.filterNot(replaced).filter { exchange -> without.keys.none { exchange.getValue("path").jsonPrimitive.content.endsWith(it) } }
         val saidThere = said(recording.getValue("said").jsonArray.map { it.jsonPrimitive.content })
         val told = saidThere.joinToString("\n").replace(OutboxKind.deleteMedication.rawValue, OutboxKind.updateMedication.rawValue)
         assertEquals(told, this@ReplayTest.said.joinToString("\n"))
@@ -220,6 +224,17 @@ abstract class ReplayTest {
             }
         }
         return JsonObject(exchange + change)
+    }
+
+    /** iOS 1.8.0 reads the doses of one day for the form, this app six hours more at both ends, see port/request-differences.tsv. */
+    private fun withHoursBeside(exchange: JsonObject): JsonObject {
+        if (!exchange.getValue("path").jsonPrimitive.content.endsWith("/dose-history")) return exchange
+        val query = exchange.getValue("query").jsonArray.map { it.jsonArray.map { part -> part.jsonPrimitive.content } }
+        val (from, to) = listOf("from", "to").map { name -> Instant.parse(query.firstOrNull { it[0] == name }?.get(1) ?: return exchange) }
+        if (Duration.between(from, to).toHours() > 25) return exchange
+        val wider = listOf("from" to from.minusSeconds(6 * 3600), "to" to to.plusSeconds(6 * 3600))
+            .map { (name, at) -> JsonArray(listOf(JsonPrimitive(name), JsonPrimitive(iso8601(at)))) }
+        return JsonObject(exchange + ("query" to JsonArray(wider)))
     }
 
     protected fun JsonObject.body(name: String): String = getValue("body").jsonObject.getValue(name).jsonPrimitive.content

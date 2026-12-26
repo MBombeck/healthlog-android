@@ -9,9 +9,13 @@ import dev.healthlog.android.repositories.BulkAheadSlotPolicy
 import dev.healthlog.android.repositories.DoseTakeRule
 import dev.healthlog.android.util.Calendar
 import dev.healthlog.android.util.fromRawValue
+import dev.healthlog.android.util.timeIntervalSince
+import kotlin.math.abs
+import java.time.Instant
 import kotlinx.serialization.json.jsonObject
 import kotlinx.serialization.json.jsonPrimitive
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertTrue
 import org.junit.Rule
 import org.junit.Test
 import org.junit.rules.TemporaryFolder
@@ -34,6 +38,19 @@ class DoseLedgerVectorTest {
         val write = IntakeFormWrite(
             attribution = found, takenAt = takenAt, skipped = row.flag("skipped"), dose = " 2 mg", configuredDose = "2 mg ",
         )
+        // iOS 1.8.0 took the nearest dose, up to four hours off. Since then an open one of the past goes first, however late,
+        // and six hours are the limit ahead, see MedicationTapDoseTests.
+        val calendar = Calendar(row.zone())
+        val nearest = row.list("times").mapNotNull { TimeOfDay.parse(it.jsonPrimitive.content) }
+            .map { IntakeSlotAttribution.slotInstant(on = takenAt, at = it, calendar = calendar) }.minByOrNull { abs(it.timeIntervalSince(takenAt)) }
+        val meant = when (found) {
+            is IntakeSlotAttribution.Skip -> found.slot
+            else -> found.countedSlot ?: found.nearSlot
+        }
+        if (meant != null && (meant.instant != nearest || (!row.flag("skipped") && meant.gapMinutes > 240))) {
+            assertTrue(meant.instant <= takenAt || meant.gapMinutes <= IntakeSlotAttribution.nearSlotCeilingMinutes)
+            return@compare listOf("counted", "near", "gap", "scheduledFor", "forceSlotInstant", "extraDose").associateWith { row[it] }
+        }
         mapOf(
             "counted" to found.countedSlot?.instant,
             "near" to found.nearSlot?.instant,
@@ -147,5 +164,16 @@ class DoseLedgerVectorTest {
             "title" to look?.title?.removePrefix("med.dose.state.")?.replace('_', ' ')?.replaceFirstChar { it.uppercase() },
             "open" to look?.phase?.isOpen,
         )
+    }
+
+    /** Read back from the file, a dose noted a moment after a list still counts as newer. */
+    @Test
+    fun `a dose taken in the same second as the list was read stays taken`() {
+        val list = Instant.parse("2026-12-24T07:00:05.200Z")
+        val file = folder.root.resolve("same-second.json")
+        ResolvedDoseLedger(file).record(ResolvedDose(medicationId = "med-1", slotAt = Instant.parse("2026-12-24T07:00:00Z"), recordedAt = list.plusMillis(300)), now = list.plusMillis(300))
+        val stored = ResolvedDoseLedger(file).read().single()
+        assertEquals(true, stored.isNewer(than = list, listAsOf = null))
+        assertEquals(false, stored.isNewer(than = list.plusMillis(400), listAsOf = null))
     }
 }

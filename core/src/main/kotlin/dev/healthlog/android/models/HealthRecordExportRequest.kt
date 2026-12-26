@@ -19,6 +19,8 @@ data class HealthRecordExportRequest(
     val includeCharts: Boolean? = null,
     /** Only for FHIR. Without it the region of the language decides. */
     val germanAtc: Boolean? = null,
+    /** The visit whose open questions are printed, whatever the period is. */
+    val encounterId: String? = null,
 ) {
     @Serializable
     data class Range(val startDate: String? = null, val endDate: String? = null, val days: Int? = null)
@@ -35,6 +37,7 @@ data class HealthRecordExportRequest(
             c.encodeIfPresent(value.practiceName, "practiceName")
             c.encodeIfPresent(value.includeCharts, "includeCharts")
             c.encodeIfPresent(value.germanAtc, "germanAtc")
+            c.encodeIfPresent(value.encounterId, "encounterId")
         }
     }
 }

@@ -2,6 +2,8 @@ package dev.healthlog.android.repositories
 
 import dev.healthlog.android.models.IntakeStatus
 import dev.healthlog.android.models.MoodEntry
+import dev.healthlog.android.models.ServerFeatureKey
+import dev.healthlog.android.models.ServerFeatureKeys
 import dev.healthlog.android.services.APIClientProtocol
 import dev.healthlog.android.util.HLClock
 import dev.healthlog.android.util.HLError
@@ -50,6 +52,9 @@ class OutboxReplayService(
     internal val labsRepo: LabsRepository? = null,
     internal val customMetricsRepo: CustomMetricsRepository? = null,
     internal val nutrientReadRepo: NutrientReadRepository? = null,
+    internal val visitsRepo: VisitsRepository? = null,
+    /** Whether the server lists a feature now, see [isOnHoldThisPass]. */
+    internal val isFeatureOpen: (ServerFeatureKey) -> Boolean = { ServerFeatureKeys.isOpen(it) },
 ) {
     /** The repositories of the areas whose writes wait here. `AppContainer` hands them in. */
     internal var insightsLayoutRepo: InsightsLayoutRepository? = null
@@ -68,6 +73,11 @@ class OutboxReplayService(
 
     @Volatile
     internal var alreadyTakenNotifier: (suspend (MedicationAlreadyTaken) -> Unit)? = null
+
+    /** Told once after a pass in which a write that changes a dose has left the queue, however it ended. */
+    @Volatile
+    internal var dosesSettledNotifier: (suspend () -> Unit)? = null
+    internal var hasSettledDoses = false
 
     /** What the server took in this process, should the mark in the store have failed. */
     internal val deliveredIDs = mutableSetOf<UUID>()
@@ -105,7 +115,7 @@ class OutboxReplayService(
         when (op.kind) {
             OutboxKind.takeMedication -> dispatchCreatePath(op)
             OutboxKind.createMedication, OutboxKind.updateMedication, OutboxKind.deleteMedication, OutboxKind.updateIntake,
-            OutboxKind.deleteIntake, OutboxKind.logMedicationIntake,
+            OutboxKind.deleteIntake, OutboxKind.logMedicationIntake, OutboxKind.undoUnansweredIntake,
             -> dispatchMedications(op)
             OutboxKind.createMeasurement, OutboxKind.updateMeasurement, OutboxKind.deleteMeasurement, OutboxKind.bulkDeleteMeasurements,
             -> return dispatchMeasurements(op)
@@ -130,6 +140,7 @@ class OutboxReplayService(
             OutboxKind.logMood, OutboxKind.updateMood, OutboxKind.deleteMood -> return dispatchMood(op)
             OutboxKind.logCycleDayLog, OutboxKind.updateCycleDayLog, OutboxKind.deleteCycleDayLog, OutboxKind.cyclePeriod -> dispatchCycle(op)
             OutboxKind.createMentalHealthAssessment -> dispatchMentalHealth(op)
+            OutboxKind.addVisitQuestion, OutboxKind.tickVisitQuestion -> dispatchVisitQuestion(op)
             else -> throw HLError.Unknown("Op-Kind ${op.kind.rawValue} is not replayed by this version")
         }
         return null
@@ -206,6 +217,8 @@ class OutboxReplayService(
                 val p = decode<OutboxQueue.Payloads.LogMedicationIntake>(op)
                 medicationsRepo.replayLogIntake(p.medicationId, p.body, idempotencyKey = op.idempotencyKey)
             }
+            OutboxKind.undoUnansweredIntake ->
+                medicationsRepo.replayTakeBack(decode<UnansweredIntake>(op), queuedAt = op.createdAt, idempotencyKey = op.idempotencyKey, now = clock())
             else -> throw HLError.Unknown("dispatchMedications received unexpected kind ${op.kind.rawValue}")
         }
     }

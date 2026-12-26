@@ -132,7 +132,7 @@
       "zh-Hans": "在这部手机上演示提醒的样子，不会发送任何内容。"
     },
     "notif.lockscreen.hideName.footer": {
-      "ios": "Reminders and the Live Activity then show a generic label instead of the medication name.",
+      "ios": "Reminders, widgets and the Live Activity then show a generic label instead of the medication name.",
       "en": "Reminders then show a generic label instead of the medication name.",
       "de": "Erinnerungen zeigen dann eine allgemeine Bezeichnung statt des Medikamentennamens.",
       "es": "Los recordatorios muestran entonces una etiqueta genérica en lugar del nombre del medicamento.",
@@ -200,16 +200,6 @@
       "nl": "Vitaminen, mineralen, water en cafeïne uit Health Connect.",
       "ru": "Витамины, минералы, вода и кофеин из Health Connect.",
       "zh-Hans": "来自 Health Connect 的维生素、矿物质、水和咖啡因。"
-    },
-    "nightscout.formIntro": {
-      "ios": "Enter your Nightscout instance URL and, if it requires one, an API token. They are stored encrypted on your server and never on this iPhone.",
-      "en": "Enter your Nightscout instance URL and, if it requires one, an API token. They are stored encrypted on your server and never on this phone.",
-      "de": "Gib die URL deiner Nightscout-Instanz und, falls erforderlich, einen API-Token ein. Sie werden verschlüsselt auf deinem Server gespeichert, nie auf diesem Telefon.",
-      "es": "Introduce la URL de tu instancia de Nightscout y, si la requiere, un token de API. Se guardan cifrados en tu servidor y nunca en este teléfono.",
-      "ko": "Nightscout 인스턴스 URL과, 필요하다면 API 토큰을 입력하세요. 이 정보는 서버에 암호화되어 저장되며 이 휴대전화에는 저장되지 않아요.",
-      "nl": "Voer de URL van je Nightscout-instantie in en, als die erom vraagt, een API-token. Ze worden versleuteld op je server bewaard en nooit op deze telefoon.",
-      "ru": "Введите адрес вашего Nightscout и, если он нужен, токен API. Они хранятся в зашифрованном виде на вашем сервере и никогда на этом телефоне.",
-      "zh-Hans": "输入你的 Nightscout 地址，如有需要再输入 API 令牌。它们会加密保存在你的服务器上，绝不会保存在这部手机上。"
     },
     "settings.about.support.footer": {
       "ios": "Copies app and iOS version, the server version and the IDs of the last errors, for a support request. No name, email, server address or health values.",
@@ -400,144 +390,59 @@
       "nl": "Toegang tot Health Connect",
       "ru": "Доступ к Health Connect",
       "zh-Hans": "Health Connect 访问权限"
+    },
+    "labs.ocr.error.budgetExceeded": {
+      "ios": "Today's allowance for reading is used up. It works again tomorrow; until then your iPhone can read the report.",
+      "en": "Today's allowance for reading is used up. It works again tomorrow.",
+      "de": "Für heute ist das Kontingent zum Lesen aufgebraucht. Morgen geht es wieder.",
+      "es": "Se ha agotado el límite de lectura de hoy. Volverá a funcionar mañana.",
+      "ko": "오늘 읽기 사용량을 다 썼어요. 내일 다시 사용할 수 있어요.",
+      "nl": "Het tegoed om te lezen is voor vandaag op. Morgen werkt het weer.",
+      "ru": "Дневной лимит распознавания исчерпан. Завтра он снова доступен.",
+      "zh-Hans": "今天的识别额度已用完。明天恢复。"
+    },
+    "labs.ocr.error.failed": {
+      "ios": "The report could not be read just now. Try again later or have your iPhone read it.",
+      "en": "The report could not be read just now. Try again later.",
+      "de": "Der Bericht konnte gerade nicht gelesen werden. Versuch es später noch einmal.",
+      "es": "No se ha podido leer el informe ahora. Inténtalo más tarde.",
+      "ko": "지금은 결과지를 읽지 못했어요. 나중에 다시 시도하세요.",
+      "nl": "Het rapport kon nu niet worden gelezen. Probeer het later opnieuw.",
+      "ru": "Сейчас не удалось распознать результат. Попробуйте позже.",
+      "zh-Hans": "报告暂时无法识别。请稍后再试。"
+    },
+    "labs.ocr.error.unavailable": {
+      "ios": "Reading more accurately is not available right now. Your iPhone can still read the report itself.",
+      "en": "Reading a report is not available right now.",
+      "de": "Das Lesen eines Berichts ist gerade nicht verfügbar.",
+      "es": "La lectura de informes no está disponible en este momento.",
+      "ko": "지금은 결과지 읽기를 사용할 수 없어요.",
+      "nl": "Een rapport lezen is nu niet beschikbaar.",
+      "ru": "Распознавание результата сейчас недоступно.",
+      "zh-Hans": "目前无法识别报告。"
+    },
+    "labs.ocr.error.consentRequired": {
+      "ios": "Reading more accurately needs your consent to AI. You can give it in Settings.",
+      "en": "Reading a report needs your consent to AI. You can give it in Settings.",
+      "de": "Zum Lesen eines Berichts fehlt deine Einwilligung zur KI. Du kannst sie in den Einstellungen geben.",
+      "es": "Para leer un informe necesitas dar tu consentimiento para la IA. Puedes darlo en Ajustes.",
+      "ko": "결과지를 읽으려면 AI 처리 동의가 필요해요. 설정에서 동의할 수 있어요.",
+      "nl": "Voor het lezen van een rapport is je toestemming voor AI nodig. Die kun je geven in Instellingen.",
+      "ru": "Для распознавания результата нужно ваше согласие на ИИ. Его можно дать в настройках.",
+      "zh-Hans": "识别报告需要你同意使用 AI。你可以在“设置”中同意。"
+    },
+    "labs.ocr.processing.slow": {
+      "ios": "This is taking longer than usual. You can wait, or cancel and have your iPhone read the report.",
+      "en": "This is taking longer than usual. You can wait or cancel.",
+      "de": "Das dauert gerade länger als üblich. Du kannst warten oder abbrechen.",
+      "es": "Está tardando más de lo habitual. Puedes esperar o cancelar.",
+      "ko": "평소보다 오래 걸리고 있어요. 기다리거나 취소할 수 있어요.",
+      "nl": "Dit duurt langer dan normaal. Je kunt wachten of stoppen.",
+      "ru": "Это занимает дольше обычного. Можно подождать или отменить.",
+      "zh-Hans": "比平常耗时更久。你可以继续等待，或取消。"
     }
   },
   "corrected": {
-    "%lld of your vitals are outside their usual range today.": {
-      "why": "the noun does not follow the number",
-      "ru": {
-        "ios": "Сегодня %lld показателей вне вашего обычного диапазона.",
-        "text": "Сегодня %lld {показатель|показателя|показателей} вне вашего обычного диапазона."
-      }
-    },
-    "%lld percent": {
-      "why": "the noun does not follow the number",
-      "ru": {
-        "ios": "%lld процентов",
-        "text": "%lld {процент|процента|процентов}"
-      }
-    },
-    "%lld percent of measurements in range": {
-      "why": "the noun does not follow the number",
-      "ru": {
-        "ios": "%lld процентов измерений в пределах нормы",
-        "text": "%lld {процент|процента|процентов} измерений в пределах нормы"
-      }
-    },
-    "%lld percent of measurements in range over %@": {
-      "why": "the noun does not follow the number",
-      "ru": {
-        "ios": "%1$lld процентов измерений в пределах нормы за %2$@",
-        "text": "%1$lld {процент|процента|процентов} измерений в пределах нормы за %2$@"
-      }
-    },
-    "%lld percent progress": {
-      "why": "the noun does not follow the number",
-      "ru": {
-        "ios": "Прогресс: %lld процентов",
-        "text": "Прогресс: %lld {процент|процента|процентов}"
-      }
-    },
-    "%lld yr above your age": {
-      "why": "the noun does not follow the number",
-      "ru": {
-        "ios": "На %lld лет выше вашего возраста",
-        "text": "На %lld {год|года|лет} выше вашего возраста"
-      }
-    },
-    "%lld yr below your age": {
-      "why": "the noun does not follow the number",
-      "ru": {
-        "ios": "На %lld лет ниже вашего возраста",
-        "text": "На %lld {год|года|лет} ниже вашего возраста"
-      }
-    },
-    "Based on %lld days · r = %@ (%@)": {
-      "why": "the noun does not follow the number",
-      "ru": {
-        "ios": "На основе %1$lld дней, r = %2$@ (%3$@)",
-        "text": "На основе %1$lld {дня|дней|дней}, r = %2$@ (%3$@)"
-      }
-    },
-    "Cardio fitness of someone ~%lld yr younger": {
-      "why": "the noun does not follow the number",
-      "ru": {
-        "ios": "Кардиоформа человека примерно на %lld лет моложе",
-        "text": "Кардиоформа человека примерно на %lld {год|года|лет} моложе"
-      }
-    },
-    "Cardio fitness ~%lld yr above your age": {
-      "why": "the noun does not follow the number",
-      "ru": {
-        "ios": "Кардиоформа примерно на %lld лет выше вашего возраста",
-        "text": "Кардиоформа примерно на %lld {год|года|лет} выше вашего возраста"
-      }
-    },
-    "Delete %lld measurements?": {
-      "why": "the form for one also stands for 21 and 31, so it needs the number",
-      "ru": {
-        "ios": {
-          "variations": {
-            "plural": {
-              "one": "Удалить это измерение?",
-              "few": "Удалить %lld измерения?",
-              "many": "Удалить %lld измерений?",
-              "other": "Удалить %lld измерения?"
-            }
-          }
-        },
-        "text": "Удалить %lld {измерение|измерения|измерений}?"
-      }
-    },
-    "Every %d weeks": {
-      "why": "the noun does not follow the number",
-      "ru": {
-        "ios": "Каждые %d недель",
-        "text": "{Каждую|Каждые|Каждые} %d {неделю|недели|недель}"
-      }
-    },
-    "From %lld relationships checked. These are associations, not causes.": {
-      "why": "the noun does not follow the number",
-      "ru": {
-        "ios": "По %lld проверенным связям. Это ассоциации, а не причины.",
-        "text": "По %lld {проверенной связи|проверенным связям|проверенным связям}. Это ассоциации, а не причины."
-      }
-    },
-    "Mood %@ on days with %@, %@ without. %@ difference, based on %lld days each side. %@ confidence.": {
-      "why": "the noun does not follow the number",
-      "ru": {
-        "ios": "Настроение %1$@ в дни с %2$@, %3$@ без. Разница %4$@, по %5$lld дней с каждой стороны. Уверенность: %6$@.",
-        "text": "Настроение %1$@ в дни с %2$@, %3$@ без. Разница %4$@, по %5$lld {дню|дня|дней} с каждой стороны. Уверенность: %6$@."
-      }
-    },
-    "No missed intakes in your history.": {
-      "why": "the same word as for a dose skipped on purpose; the server says it this way",
-      "ru": {
-        "ios": "В вашей истории нет пропущенных приёмов.",
-        "text": "В вашей истории нет непринятых доз."
-      }
-    },
-    "On worse %@ days your %@ averaged %@; on better days %@. Based on %lld days each side. %@ confidence.": {
-      "why": "the noun does not follow the number",
-      "ru": {
-        "ios": "В худшие дни (%1$@) ваш показатель %2$@ в среднем составлял %3$@; в лучшие дни %4$@. На основе %5$lld дней с каждой стороны. Уверенность: %6$@.",
-        "text": "В худшие дни (%1$@) ваш показатель %2$@ в среднем составлял %3$@; в лучшие дни %4$@. На основе %5$lld {дня|дней|дней} с каждой стороны. Уверенность: %6$@."
-      }
-    },
-    "aboutMe.body.ageValue": {
-      "why": "the noun does not follow the number",
-      "ru": {
-        "ios": "%lld лет",
-        "text": "%lld {год|года|лет}"
-      }
-    },
-    "achievement.share.withPoints %@ %lld": {
-      "why": "the noun does not follow the number",
-      "ru": {
-        "ios": "🏆 HealthLog: я открыл достижение «%1$@» (+%2$lld баллов).",
-        "text": "🏆 HealthLog: я открыл достижение «%1$@» (+%2$lld {балл|балла|баллов})."
-      }
-    },
     "chart.card.rawCapped %lld": {
       "why": "the noun does not follow the number",
       "ru": {
@@ -545,741 +450,11 @@
         "text": "{Показано последнее|Показаны последние|Показаны последние} %lld {измерение|измерения|измерений}, более старые в этом диапазоне не отрисованы."
       }
     },
-    "cycle.capture.period.header": {
-      "why": "says a span of time, not a menstruation",
-      "ru": {
-        "ios": "Период",
-        "text": "Менструация"
-      },
-      "zh-Hans": {
-        "ios": "周期",
-        "text": "经期"
-      }
-    },
-    "cycle.history.period": {
-      "why": "says a span of time, not a menstruation",
-      "ru": {
-        "ios": "Период",
-        "text": "Менструация"
-      },
-      "zh-Hans": {
-        "ios": "周期",
-        "text": "经期"
-      }
-    },
-    "cycle.legend.period": {
-      "why": "says a span of time, not a menstruation",
-      "ru": {
-        "ios": "Период",
-        "text": "Менструация"
-      },
-      "zh-Hans": {
-        "ios": "周期",
-        "text": "经期"
-      }
-    },
-    "documents.trash.subtitle": {
-      "why": "the noun does not follow the number",
-      "ru": {
-        "ios": "Удалённые документы остаются здесь %lld дней, затем удаляются навсегда.",
-        "text": "Удалённые документы остаются здесь %lld {день|дня|дней}, затем удаляются навсегда."
-      }
-    },
     "documents.trash.truncated": {
       "why": "the noun does not follow the number",
       "ru": {
         "ios": "Показаны %lld последних удалённых документов, более старые не перечислены.",
         "text": "{Показан последний удалённый|Показаны последние удалённые|Показаны последние удалённые} %lld {документ|документа|документов}, более старые не перечислены."
-      }
-    },
-    "environment.fetchFailed.many %lld %@": {
-      "why": "the noun does not follow the number",
-      "ru": {
-        "ios": "Последние %1$lld фоновых обновления погоды не удались, последнее: %2$@.",
-        "text": "{Последнее|Последние|Последние} %1$lld {фоновое обновление|фоновых обновления|фоновых обновлений} погоды {не удалось|не удались|не удались}, последнее: %2$@."
-      }
-    },
-    "insights.correlation.statLine.noTier %lld %@": {
-      "why": "the noun does not follow the number",
-      "ru": {
-        "ios": "На основе %1$lld дней, r = %2$@",
-        "text": "На основе %1$lld {дня|дней|дней}, r = %2$@"
-      }
-    },
-    "insights.intraday.coverage.many %lld %lld": {
-      "why": "the noun does not follow the number",
-      "ru": {
-        "ios": "На основе %1$lld измерений за %2$lld ч.",
-        "text": "На основе %1$lld {измерения|измерений|измерений} за %2$lld ч."
-      }
-    },
-    "insights.labOverlay.excluded %lld": {
-      "why": "the noun does not follow the number",
-      "ru": {
-        "ios": "В другой единице, не на графике: %lld значений.",
-        "text": "В другой единице, не на графике: %lld {значение|значения|значений}."
-      }
-    },
-    "insights.provenance %@ %lld": {
-      "why": "the noun does not follow the number",
-      "ru": {
-        "ios": "Из %1$@ за последние %2$lld дней",
-        "text": "Из %1$@ за {последний|последние|последние} %2$lld {день|дня|дней}"
-      }
-    },
-    "insights.provenance.window %lld": {
-      "why": "the form for one also stands for 21 and 31, so it needs the number",
-      "ru": {
-        "ios": {
-          "variations": {
-            "plural": {
-              "one": "За последний день",
-              "few": "За последние %lld дня",
-              "many": "За последние %lld дней",
-              "other": "За последние %lld дней"
-            }
-          }
-        },
-        "text": "За {последний|последние|последние} %lld {день|дня|дней}"
-      }
-    },
-    "insights.scoreDetail.bars.summary %lld": {
-      "why": "the noun does not follow the number",
-      "ru": {
-        "ios": "%lld значений по дням, выбранный день выделен",
-        "text": "%lld {значение|значения|значений} по дням, выбранный день выделен"
-      }
-    },
-    "insights.scoreDetail.window.lastDayAgainst %lld": {
-      "why": "the noun does not follow the number",
-      "ru": {
-        "ios": "Последний день против %lld дней",
-        "text": "Последний день против %lld {дня|дней|дней}"
-      }
-    },
-    "insights.scoreDetail.window.lastNightAgainst %lld": {
-      "why": "the noun does not follow the number",
-      "ru": {
-        "ios": "Прошлая ночь против %lld ночей",
-        "text": "Прошлая ночь против %lld {ночи|ночей|ночей}"
-      }
-    },
-    "insights.scoreDetail.window.nights %lld": {
-      "why": "the noun does not follow the number",
-      "ru": {
-        "ios": "%lld ночей",
-        "text": "%lld {ночь|ночи|ночей}"
-      }
-    },
-    "labs.catalog.fasting-glucose": {
-      "why": "without \"fasting\" the range beside it is wrong",
-      "ru": {
-        "ios": "Глюкоза",
-        "text": "Глюкоза натощак"
-      }
-    },
-    "labs.catalog.fasting-insulin": {
-      "why": "without \"fasting\" the range beside it is wrong",
-      "ru": {
-        "ios": "Инсулин",
-        "text": "Инсулин натощак"
-      }
-    },
-    "labs.catalog.hs-crp": {
-      "why": "a CRP that is not the sensitive one has another range",
-      "ru": {
-        "ios": "СРБ (С-реактивный белок)",
-        "text": "вч-СРБ (высокочувствительный)"
-      }
-    },
-    "life.derived.activityMinutes %lld": {
-      "why": "the noun does not follow the number",
-      "ru": {
-        "ios": "%lld минут в неделю.",
-        "text": "%lld {минута|минуты|минут} в неделю."
-      }
-    },
-    "med.card.compliance.a11y": {
-      "why": "the noun does not follow the number",
-      "ru": {
-        "ios": "%1$@: %2$lld процентов",
-        "text": "%1$@: %2$lld {процент|процента|процентов}"
-      }
-    },
-    "med.card.compliance.window.label": {
-      "why": "the noun does not follow the number",
-      "ru": {
-        "ios": "Приём за %lld дней",
-        "text": "Приём за %lld {день|дня|дней}"
-      }
-    },
-    "med.compliance.a11y.taken": {
-      "why": "the noun does not follow the number",
-      "ru": {
-        "ios": "Приверженность %1$lld процентов: принято %2$lld из %3$lld доз.",
-        "text": "Приверженность %1$lld {процент|процента|процентов}: принято %2$lld из %3$lld доз."
-      }
-    },
-    "med.compliance.missed.none %lld": {
-      "why": "the same word as for a dose skipped on purpose; the server says it this way",
-      "ru": {
-        "ios": {
-          "stringUnit": "За %#@days@ вы не пропустили ни одной дозы.",
-          "substitutions": {
-            "days": {
-              "variations": {
-                "plural": {
-                  "one": "%arg день",
-                  "few": "%arg дня",
-                  "many": "%arg дней",
-                  "other": "%arg дня"
-                }
-              },
-              "argNum": 1,
-              "formatSpecifier": "lld"
-            }
-          }
-        },
-        "unit": {
-          "stringUnit": {
-            "value": "За %#@days@ нет ни одной непринятой дозы."
-          },
-          "substitutions": {
-            "days": {
-              "argNum": 1,
-              "variations": {
-                "plural": {
-                  "one": {
-                    "stringUnit": {
-                      "value": "%arg день"
-                    }
-                  },
-                  "few": {
-                    "stringUnit": {
-                      "value": "%arg дня"
-                    }
-                  },
-                  "many": {
-                    "stringUnit": {
-                      "value": "%arg дней"
-                    }
-                  },
-                  "other": {
-                    "stringUnit": {
-                      "value": "%arg дня"
-                    }
-                  }
-                }
-              }
-            }
-          }
-        }
-      }
-    },
-    "med.compliance.missed.some %lld %lld": {
-      "why": "the same word as for a dose skipped on purpose; the server says it this way",
-      "ru": {
-        "ios": {
-          "stringUnit": "За %#@days@ вы пропустили %#@count@.",
-          "substitutions": {
-            "count": {
-              "variations": {
-                "plural": {
-                  "one": "одна доза",
-                  "few": "%arg дозы",
-                  "many": "%arg доз",
-                  "other": "%arg дозы"
-                }
-              },
-              "argNum": 2,
-              "formatSpecifier": "lld"
-            },
-            "days": {
-              "variations": {
-                "plural": {
-                  "one": "%arg день",
-                  "few": "%arg дня",
-                  "many": "%arg дней",
-                  "other": "%arg дня"
-                }
-              },
-              "argNum": 1,
-              "formatSpecifier": "lld"
-            }
-          }
-        },
-        "unit": {
-          "stringUnit": {
-            "value": "За %#@days@ %#@count@."
-          },
-          "substitutions": {
-            "days": {
-              "argNum": 1,
-              "variations": {
-                "plural": {
-                  "one": {
-                    "stringUnit": {
-                      "value": "%arg день"
-                    }
-                  },
-                  "few": {
-                    "stringUnit": {
-                      "value": "%arg дня"
-                    }
-                  },
-                  "many": {
-                    "stringUnit": {
-                      "value": "%arg дней"
-                    }
-                  },
-                  "other": {
-                    "stringUnit": {
-                      "value": "%arg дня"
-                    }
-                  }
-                }
-              }
-            },
-            "count": {
-              "argNum": 2,
-              "variations": {
-                "plural": {
-                  "one": {
-                    "stringUnit": {
-                      "value": "не принята %arg доза"
-                    }
-                  },
-                  "few": {
-                    "stringUnit": {
-                      "value": "не приняты %arg дозы"
-                    }
-                  },
-                  "many": {
-                    "stringUnit": {
-                      "value": "не принято %arg доз"
-                    }
-                  },
-                  "other": {
-                    "stringUnit": {
-                      "value": "не принято %arg дозы"
-                    }
-                  }
-                }
-              }
-            }
-          }
-        }
-      }
-    },
-    "med.dose.state.missed": {
-      "why": "the same word as for a dose skipped on purpose; the server says it this way",
-      "ru": {
-        "ios": "Пропущено",
-        "text": "Не принято"
-      }
-    },
-    "med.heatmap.a11y.cell %@ %lld %@": {
-      "why": "the noun does not follow the number",
-      "ru": {
-        "ios": "%1$@: %2$lld процентов, %3$@",
-        "text": "%1$@: %2$lld {процент|процента|процентов}, %3$@"
-      }
-    },
-    "med.heatmap.status.missed": {
-      "why": "the same word as for a dose skipped on purpose; the server says it this way",
-      "ru": {
-        "ios": "Пропущено",
-        "text": "Не принято"
-      }
-    },
-    "med.lifecycle.footer.active": {
-      "why": "the same word as for a dose skipped on purpose; the server says it this way",
-      "ru": {
-        "ios": "Пропущенные из-за паузы дозы не считаются пропущенными.",
-        "text": "Дозы во время паузы не считаются непринятыми."
-      }
-    },
-    "med.phases.description": {
-      "why": "the same word as for a dose skipped on purpose; the server says it this way",
-      "ru": {
-        "ios": "Когда приходит каждое напоминание и когда доза считается пропущенной.",
-        "text": "Когда приходит каждое напоминание и когда доза считается непринятой."
-      }
-    },
-    "med.phases.missed": {
-      "why": "the same word as for a dose skipped on purpose; the server says it this way",
-      "ru": {
-        "ios": "Пропущено",
-        "text": "Не принято"
-      }
-    },
-    "med.phases.missed.hint": {
-      "why": "the same word as for a dose skipped on purpose; the server says it this way",
-      "ru": {
-        "ios": "Через столько после конца окна доза считается пропущенной.",
-        "text": "Через столько после конца окна доза считается непринятой."
-      }
-    },
-    "med.reminders.current": {
-      "why": "the same word as for a dose skipped on purpose; the server says it this way",
-      "ru": {
-        "ios": "Текущая доза %1$@: приём с %2$@, просрочена с %3$@, пропущена с %4$@.",
-        "text": "Текущая доза %1$@: приём с %2$@, просрочена с %3$@, считается непринятой с %4$@."
-      }
-    },
-    "med.verlauf.a11y": {
-      "why": "the noun does not follow the number",
-      "ru": {
-        "ios": "История приёмов за последние %lld дней.",
-        "text": "История приёмов за {последний|последние|последние} %lld {день|дня|дней}."
-      }
-    },
-    "med.verlauf.legend.missed": {
-      "why": "the same word as for a dose skipped on purpose; the server says it this way",
-      "ru": {
-        "ios": "Пропущено",
-        "text": "Не принято"
-      }
-    },
-    "med.wirkung.beforeAfter.counts": {
-      "why": "the noun does not follow the number",
-      "ru": {
-        "ios": "На основе %1$lld измерений до и %2$lld после.",
-        "text": "На основе %1$lld {измерения|измерений|измерений} до и %2$lld после."
-      }
-    },
-    "mentalHealth.trend.verdict.improved %lld": {
-      "why": "the noun does not follow the number",
-      "ru": {
-        "ios": "Это достигает изменения в %lld баллов, которое исследования считают значимым, в лучшую сторону.",
-        "text": "Это достигает изменения в %lld {балл|балла|баллов}, которое исследования считают значимым, в лучшую сторону."
-      }
-    },
-    "mentalHealth.trend.verdict.withinThreshold %lld": {
-      "why": "the noun does not follow the number",
-      "ru": {
-        "ios": "Это меньше изменения в %lld баллов, которое исследования считают значимым.",
-        "text": "Это меньше изменения в %lld {балл|балла|баллов}, которое исследования считают значимым."
-      }
-    },
-    "mentalHealth.trend.verdict.worsened %lld": {
-      "why": "the noun does not follow the number",
-      "ru": {
-        "ios": "Это достигает изменения в %lld баллов, которое исследования считают значимым, в менее хорошую сторону.",
-        "text": "Это достигает изменения в %lld {балл|балла|баллов}, которое исследования считают значимым, в менее хорошую сторону."
-      }
-    },
-    "mood.patterns.days %lld %lld": {
-      "why": "the noun does not follow the number",
-      "ru": {
-        "ios": "%1$lld и %2$lld дней",
-        "text": "%1$lld и %2$lld {день|дня|дней}"
-      }
-    },
-    "mood.stability.caption": {
-      "why": "the noun does not follow the number",
-      "ru": {
-        "ios": "%1$@ за %2$lld дней",
-        "text": "%1$@ за %2$lld {день|дня|дней}"
-      }
-    },
-    "nutrients.detail.section.window %lld": {
-      "why": "the noun does not follow the number",
-      "ru": {
-        "ios": "Последние %lld дней",
-        "text": "{Последний|Последние|Последние} %lld {день|дня|дней}"
-      }
-    },
-    "nutrients.energyBalance.meanMeta %lld": {
-      "why": "the noun does not follow the number",
-      "ru": {
-        "ios": "Среднее за %lld дней: съеденное минус энергия в покое и активная энергия.",
-        "text": "Среднее за %lld {день|дня|дней}: съеденное минус энергия в покое и активная энергия."
-      }
-    },
-    "nutrients.energyBalance.means %lld %@ %@": {
-      "why": "the noun does not follow the number",
-      "ru": {
-        "ios": "За %1$lld дней в среднем съедено %2$@ ккал и израсходовано %3$@ ккал.",
-        "text": "За %1$lld {день|дня|дней} в среднем съедено %2$@ ккал и израсходовано %3$@ ккал."
-      }
-    },
-    "nutrients.energyBalance.row.mean %lld": {
-      "why": "the noun does not follow the number",
-      "ru": {
-        "ios": "День, среднее за %lld дней",
-        "text": "День, среднее за %lld {день|дня|дней}"
-      }
-    },
-    "nutrients.list.empty.window %lld": {
-      "why": "the form for one also stands for 21 and 31, so it needs the number",
-      "ru": {
-        "ios": {
-          "variations": {
-            "plural": {
-              "one": "Проверен последний день.",
-              "few": "Проверены последние %lld дня.",
-              "many": "Проверены последние %lld дней.",
-              "other": "Проверены последние %lld дня."
-            }
-          }
-        },
-        "text": "{Проверен последний|Проверены последние|Проверены последние} %lld {день|дня|дней}."
-      }
-    },
-    "rangeBand.share30Days %lld": {
-      "why": "the noun does not follow the number",
-      "ru": {
-        "ios": "В целевом диапазоне %lld процентов последних 30 дней",
-        "text": "В целевом диапазоне %lld {процент|процента|процентов} последних 30 дней"
-      }
-    },
-    "reminders.schedule.everyNDays": {
-      "why": "the form for one also stands for 21 and 31, so it needs the number",
-      "ru": {
-        "ios": {
-          "variations": {
-            "plural": {
-              "one": "Каждый день",
-              "few": "Каждые %d дня",
-              "many": "Каждые %d дней",
-              "other": "Каждые %d дня"
-            }
-          }
-        },
-        "text": "{Каждый|Каждые|Каждые} %d {день|дня|дней}"
-      }
-    },
-    "seizures.summary.suspected %lld": {
-      "why": "the noun does not follow the number",
-      "ru": {
-        "ios": "Указано %lld предполагаемых приступов, но они не учтены.",
-        "text": "{Указан|Указано|Указано} %lld {предполагаемый приступ|предполагаемых приступа|предполагаемых приступов}, но {он не учтён|они не учтены|они не учтены}."
-      },
-      "en": {
-        "ios": "%lld suspected seizures are listed but not counted.",
-        "text": "%lld suspected {seizure is|seizures are} listed but not counted."
-      },
-      "de": {
-        "ios": "%lld Verdachtsfälle sind aufgeführt, aber nicht mitgezählt.",
-        "text": "%lld {Verdachtsfall ist|Verdachtsfälle sind} aufgeführt, aber nicht mitgezählt."
-      },
-      "es": {
-        "ios": "%lld crisis sospechosas aparecen en la lista pero no se cuentan.",
-        "text": "%lld crisis {sospechosa aparece|sospechosas aparecen} en la lista pero no se {cuenta|cuentan}."
-      },
-      "nl": {
-        "ios": "%lld vermoedelijke aanvallen staan in de lijst maar worden niet meegeteld.",
-        "text": "%lld vermoedelijke {aanval staat|aanvallen staan} in de lijst maar {wordt|worden} niet meegeteld."
-      }
-    },
-    "seizures.trigger.MENSTRUATION": {
-      "why": "says a span of time, not a menstruation",
-      "ru": {
-        "ios": "Период",
-        "text": "Менструация"
-      }
-    },
-    "seizures.trigger.MISSED_DOSE": {
-      "why": "the same word as for a dose skipped on purpose; the server says it this way",
-      "ru": {
-        "ios": "Пропущенная доза",
-        "text": "Непринятая доза"
-      }
-    },
-    "setup.card.showDone %lld": {
-      "why": "the form for one also stands for 21 and 31, so it needs the number",
-      "ru": {
-        "ios": {
-          "stringUnit": "%#@count@",
-          "substitutions": {
-            "count": {
-              "variations": {
-                "plural": {
-                  "one": "Показать выполненное",
-                  "few": "Показать %arg выполненных",
-                  "many": "Показать %arg выполненных",
-                  "other": "Показать %arg выполненных"
-                }
-              },
-              "argNum": 1,
-              "formatSpecifier": "lld"
-            }
-          }
-        },
-        "text": "Показать %lld {выполненное|выполненных|выполненных}"
-      }
-    },
-    "sleep.average.caption %lld": {
-      "why": "the noun does not follow the number",
-      "ru": {
-        "ios": "Средний сон за %lld ночей",
-        "text": "Средний сон за %lld {ночь|ночи|ночей}"
-      }
-    },
-    "sleep.debt.caption %lld": {
-      "why": "the noun does not follow the number",
-      "ru": {
-        "ios": "Непогашенный баланс за последние %lld ночей",
-        "text": "Непогашенный баланс за {последнюю|последние|последние} %lld {ночь|ночи|ночей}"
-      }
-    },
-    "sleep.debt.clearCaption %lld": {
-      "why": "the noun does not follow the number",
-      "ru": {
-        "ios": "За последние %lld ночей недосыпа нет",
-        "text": "За {последнюю|последние|последние} %lld {ночь|ночи|ночей} недосыпа нет"
-      }
-    },
-    "sleep.hypnogram.a11y.summary %lld %@ %@": {
-      "why": "the noun does not follow the number",
-      "ru": {
-        "ios": "%1$lld фаз сна с %2$@ до %3$@",
-        "text": "%1$lld {фаза|фазы|фаз} сна с %2$@ до %3$@"
-      }
-    },
-    "timeline.symptoms.days %lld": {
-      "why": "the noun does not follow the number",
-      "ru": {
-        "ios": "среднее по %lld дням",
-        "text": "среднее по %lld {дню|дням|дням}"
-      }
-    },
-    "undo.toast.a11y.label": {
-      "why": "the noun does not follow the number",
-      "ru": {
-        "ios": "%1$@. Отмена доступна %2$d секунд.",
-        "text": "%1$@. Отмена доступна %2$d {секунду|секунды|секунд}."
-      }
-    },
-    "vorsorge.card.cadence.everyNDays": {
-      "why": "the form for one also stands for 21 and 31, so it needs the number",
-      "ru": {
-        "ios": {
-          "variations": {
-            "plural": {
-              "one": "Каждый день",
-              "few": "Каждые %d дня",
-              "many": "Каждые %d дней",
-              "other": "Каждые %d дня"
-            }
-          }
-        },
-        "text": "{Каждый|Каждые|Каждые} %d {день|дня|дней}"
-      }
-    },
-    "vorsorge.card.due.inDays": {
-      "why": "the noun does not follow the number",
-      "ru": {
-        "ios": "через %d дней",
-        "text": "через %d {день|дня|дней}"
-      }
-    },
-    "vorsorge.card.due.overdue": {
-      "why": "the noun does not follow the number",
-      "ru": {
-        "ios": "Просрочено на %d дней",
-        "text": "Просрочено на %d {день|дня|дней}"
-      }
-    },
-    "widget.metric.trend.a11y %lld": {
-      "why": "the noun does not follow the number",
-      "ru": {
-        "ios": "Тренд за %lld дней с измерениями",
-        "text": "Тренд за %lld {день|дня|дней} с измерениями"
-      }
-    },
-    "bpWeek.slot.missed": {
-      "why": "the wording of build 365, whose week this page is",
-      "en": {
-        "ios": "skipped",
-        "text": "not both readings"
-      },
-      "de": {
-        "ios": "ohne Messung",
-        "text": "nicht beide Messungen"
-      },
-      "es": {
-        "ios": "sin medir",
-        "text": "sin las dos mediciones"
-      },
-      "ko": {
-        "ios": "건너뜀",
-        "text": "2회를 채우지 않음"
-      },
-      "nl": {
-        "ios": "overgeslagen",
-        "text": "niet beide metingen"
-      },
-      "ru": {
-        "ios": "пропущено",
-        "text": "нет обоих измерений"
-      },
-      "zh-Hans": {
-        "ios": "已跳过",
-        "text": "未完成两次测量"
-      }
-    },
-    "bpWeek.reason.outsidePair": {
-      "why": "the wording of build 365, whose week this page is",
-      "en": {
-        "ios": "Too far apart, not counted",
-        "text": "No matching second reading, not counted"
-      },
-      "de": {
-        "ios": "Zu großer Abstand, zählt nicht",
-        "text": "Ohne passende zweite Messung, zählt nicht"
-      },
-      "es": {
-        "ios": "Demasiado separada, no cuenta",
-        "text": "Sin segunda medición correspondiente, no cuenta"
-      },
-      "ko": {
-        "ios": "간격이 너무 김, 집계 제외",
-        "text": "맞는 두 번째 측정이 없음, 집계 제외"
-      },
-      "nl": {
-        "ios": "Te ver uit elkaar, telt niet mee",
-        "text": "Zonder passende tweede meting, telt niet mee"
-      },
-      "ru": {
-        "ios": "Слишком большой перерыв, не учитывается",
-        "text": "Нет подходящего второго измерения, не учитывается"
-      },
-      "zh-Hans": {
-        "ios": "间隔太长，不计入",
-        "text": "没有对应的第二次测量，不计入"
-      }
-    },
-    "bpWeek.reason.duplicate": {
-      "why": "the wording of build 365, whose week this page is",
-      "en": {
-        "ios": "Duplicate, not counted",
-        "text": "Another source counts here"
-      },
-      "de": {
-        "ios": "Doppelt vorhanden, zählt nicht",
-        "text": "Hier zählt eine andere Quelle"
-      },
-      "es": {
-        "ios": "Duplicada, no cuenta",
-        "text": "Aquí cuenta otra fuente"
-      },
-      "ko": {
-        "ios": "중복, 집계 제외",
-        "text": "여기서는 다른 출처의 측정이 집계돼요"
-      },
-      "nl": {
-        "ios": "Dubbel aanwezig, telt niet mee",
-        "text": "Hier telt een andere bron"
-      },
-      "ru": {
-        "ios": "Повтор, не учитывается",
-        "text": "Здесь учитывается другой источник"
-      },
-      "zh-Hans": {
-        "ios": "重复记录，不计入",
-        "text": "此处计入的是其他来源"
       }
     }
   },
@@ -1652,69 +827,6 @@
       "nl": "Health Connect deelt alleen de laatste 30 dagen met HealthLog. Oudere waarden in HealthLog blijven behouden.",
       "ru": "Health Connect передаёт HealthLog только последние 30 дней. Более старые значения в HealthLog сохраняются.",
       "zh-Hans": "Health Connect 只向 HealthLog 提供最近 30 天的数据。HealthLog 中更早的数值会保留。"
-    },
-    "measurement.recording.active": {
-      "en": "recorded during an activity",
-      "de": "während einer Aktivität aufgezeichnet",
-      "es": "registrado durante una actividad",
-      "ko": "활동 중 기록됨",
-      "nl": "opgenomen tijdens een activiteit",
-      "ru": "записано во время активности",
-      "zh-Hans": "活动期间记录"
-    },
-    "measurement.recording.automatic": {
-      "en": "recorded automatically",
-      "de": "automatisch aufgezeichnet",
-      "es": "registrado automáticamente",
-      "ko": "자동으로 기록됨",
-      "nl": "automatisch opgenomen",
-      "ru": "записано автоматически",
-      "zh-Hans": "自动记录"
-    },
-    "measurement.recording.manual": {
-      "en": "entered by hand",
-      "de": "von Hand eingetragen",
-      "es": "introducido a mano",
-      "ko": "직접 입력함",
-      "nl": "handmatig ingevoerd",
-      "ru": "введено вручную",
-      "zh-Hans": "手动输入"
-    },
-    "bpWeek.reason.waiting": {
-      "en": "Waiting for the second reading",
-      "de": "Wartet auf die zweite Messung",
-      "es": "A la espera de la segunda medición",
-      "ko": "두 번째 측정을 기다리는 중",
-      "nl": "Wacht op de tweede meting",
-      "ru": "Ждёт второго измерения",
-      "zh-Hans": "等待第二次测量"
-    },
-    "bpWeek.tooFew.parts %lld": {
-      "en": "An average needs at least %lld readings in the mornings and as many in the evenings.",
-      "de": "Für einen Durchschnitt sind morgens und abends jeweils mindestens %lld Messungen nötig.",
-      "es": "Para un promedio se necesitan al menos %lld mediciones por la mañana y otras tantas por la noche.",
-      "ko": "평균을 내려면 아침과 저녁에 각각 %lld회 이상 측정해야 해요.",
-      "nl": "Voor een gemiddelde zijn 's ochtends en 's avonds elk minstens %lld metingen nodig.",
-      "ru": "Для среднего нужны измерения и утром, и вечером, каждый раз не меньше %lld.",
-      "zh-Hans": "早晚各至少需要 %lld 次测量才能得出平均值。"
-    },
-    "insights.score.onlyLowers": {
-      "en": "Can only lower the score",
-      "de": "Kann den Wert nur senken",
-      "es": "Solo puede bajar la puntuación",
-      "ko": "점수를 낮추기만 해요",
-      "nl": "Kan de score alleen verlagen",
-      "ru": "Может только снизить оценку",
-      "zh-Hans": "只会降低评分"
-    },
-    "insights.score.rest": {
-      "en": "Other values",
-      "de": "Weitere Werte",
-      "es": "Otros valores",
-      "ko": "기타 값",
-      "nl": "Overige waarden",
-      "ru": "Другие значения",
-      "zh-Hans": "其他数值"
     }
   },
   "leaving": {
@@ -1789,6 +901,105 @@
       "es": "¿Eliminar esta vacuna?",
       "ru": "Удалить эту вакцинацию?",
       "zh-Hans": "删除这条接种记录？"
+    },
+    "nightscout.formIntro": {
+      "en": "Enter your Nightscout instance URL and, if it requires one, an API token. They are stored encrypted on your server and never on this phone.",
+      "de": "Gib die URL deiner Nightscout-Instanz und, falls erforderlich, einen API-Token ein. Sie werden verschlüsselt auf deinem Server gespeichert, nie auf diesem Telefon.",
+      "es": "Introduce la URL de tu instancia de Nightscout y, si la requiere, un token de API. Se guardan cifrados en tu servidor y nunca en este teléfono.",
+      "ko": "Nightscout 인스턴스 URL과, 필요하다면 API 토큰을 입력하세요. 이 정보는 서버에 암호화되어 저장되며 이 휴대전화에는 저장되지 않아요.",
+      "nl": "Voer de URL van je Nightscout-instantie in en, als die erom vraagt, een API-token. Ze worden versleuteld op je server bewaard en nooit op deze telefoon.",
+      "ru": "Введите адрес вашего Nightscout и, если он нужен, токен API. Они хранятся в зашифрованном виде на вашем сервере и никогда на этом телефоне.",
+      "zh-Hans": "输入你的 Nightscout 地址，如有需要再输入 API 令牌。它们会加密保存在你的服务器上，绝不会保存在这部手机上。"
+    },
+    "Connect Withings": {
+      "en": "Connect Withings",
+      "de": "Mit Withings verbinden",
+      "es": "Conectar Withings",
+      "ko": "Withings 연결",
+      "nl": "Verbinden met Withings",
+      "ru": "Подключить Withings",
+      "zh-Hans": "连接 Withings"
+    },
+    "Required": {
+      "en": "Required",
+      "de": "Pflichtfeld",
+      "es": "Obligatorio",
+      "ko": "필수",
+      "nl": "Verplicht",
+      "ru": "Обязательно",
+      "zh-Hans": "必填"
+    },
+    "cycle.prediction.rangeFormat": {
+      "en": "%1$@ to %2$@",
+      "de": "%1$@ bis %2$@",
+      "es": "Del %1$@ al %2$@",
+      "ko": "%1$@~%2$@",
+      "nl": "%1$@ tot %2$@",
+      "ru": "с %1$@ по %2$@",
+      "zh-Hans": "%1$@ 至 %2$@"
+    },
+    "integration.byo.subtitle": {
+      "en": "Store your own OAuth client ID and secret to connect on your own instance.",
+      "de": "Hinterlege deine eigene OAuth-Client-ID und dein Secret, um auf deiner eigenen Instanz zu verbinden.",
+      "es": "Guarda tu propio ID y secreto de cliente OAuth para conectarte en tu propia instancia.",
+      "ko": "내 OAuth 클라이언트 ID와 시크릿을 저장해 내 인스턴스에서 연결해요.",
+      "nl": "Bewaar je eigen OAuth-client-ID en -geheim om verbinding te maken met je eigen instantie.",
+      "ru": "Сохраните свой OAuth client ID и секрет, чтобы подключаться на своём экземпляре.",
+      "zh-Hans": "保存你自己的 OAuth 客户端 ID 与密钥，以便在你的实例上连接。"
+    },
+    "integration.oauth.howItWorks": {
+      "en": "You sign in with the provider in your browser, HealthLog never sees your password.",
+      "de": "Du meldest dich im Browser beim Anbieter an, dein Passwort sieht HealthLog nie.",
+      "es": "Inicias sesión con el proveedor en tu navegador; HealthLog nunca ve tu contraseña.",
+      "ko": "브라우저에서 서비스 제공자에 로그인해요. HealthLog는 내 비밀번호를 절대 볼 수 없어요.",
+      "nl": "Je logt in de browser in bij de aanbieder, je wachtwoord ziet HealthLog nooit.",
+      "ru": "Вы входите у провайдера в браузере, HealthLog никогда не видит ваш пароль.",
+      "zh-Hans": "你在浏览器中向提供方登录，HealthLog 始终看不到你的密码。"
+    },
+    "integration.sync.failed": {
+      "en": "The sync didn't work. Please try again later.",
+      "de": "Die Synchronisierung hat nicht geklappt. Versuch es später noch einmal.",
+      "es": "La sincronización no ha funcionado. Inténtalo de nuevo más tarde.",
+      "ko": "동기화하지 못했어요. 잠시 후 다시 시도해 주세요.",
+      "nl": "De synchronisatie is niet gelukt. Probeer het later opnieuw.",
+      "ru": "Синхронизация не удалась. Попробуйте позже.",
+      "zh-Hans": "同步未成功，请稍后再试。"
+    },
+    "integration.test.ok_latency": {
+      "en": "Connected (%d ms)",
+      "de": "Verbindung ok (%d ms)",
+      "es": "Conectado (%d ms)",
+      "ko": "연결됨 (%d ms)",
+      "nl": "Verbonden (%d ms)",
+      "ru": "Подключено (%d мс)",
+      "zh-Hans": "已连接（%d 毫秒）"
+    },
+    "nightscout.allowPrivateHost": {
+      "en": "Allow a private / LAN host",
+      "de": "Privaten / LAN-Host zulassen",
+      "es": "Permitir un host privado o de red local",
+      "ko": "사설/LAN 호스트 허용",
+      "nl": "Privéhost / LAN-host toestaan",
+      "ru": "Разрешить частный или локальный хост",
+      "zh-Hans": "允许私有 / 局域网主机"
+    },
+    "nightscout.tokenPlaceholder": {
+      "en": "API token (optional)",
+      "de": "API-Token (optional)",
+      "es": "Token de API (opcional)",
+      "ko": "API 토큰 (선택)",
+      "nl": "API-token (optioneel)",
+      "ru": "API-токен (необязательно)",
+      "zh-Hans": "API 令牌（可选）"
+    },
+    "nightscout.urlPlaceholder": {
+      "en": "Instance URL (https://…)",
+      "de": "Instanz-URL (https://…)",
+      "es": "URL de la instancia (https://…)",
+      "ko": "인스턴스 URL (https://…)",
+      "nl": "Instantie-URL (https://…)",
+      "ru": "URL экземпляра (https://…)",
+      "zh-Hans": "实例 URL（https://…）"
     }
   },
   "kept": {

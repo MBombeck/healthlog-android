@@ -1,5 +1,6 @@
 package dev.healthlog.android.screens
 
+import androidx.compose.runtime.SideEffect
 import android.app.Application
 import android.telephony.TelephonyManager
 import androidx.compose.foundation.layout.Box
@@ -113,8 +114,8 @@ class HealthRecordWorld(
     val routes = HealthRecordRoutes(
         editProfile = HealthRecordDoor(leavesApp = true) { opened += "profile" },
         injectionSites = HealthRecordDoor(leavesApp = true) { opened += "injectionSites" },
-        labs = HealthRecordDoor(leavesApp = true) { opened += "labs" },
         documents = HealthRecordDoor(leavesApp = true) { opened += "documents" },
+        labResult = { reading, _, _ -> SideEffect { opened += "lab ${reading.id}" } },
     )
 
     /** Lets the requests of [Mode.silent] go. */

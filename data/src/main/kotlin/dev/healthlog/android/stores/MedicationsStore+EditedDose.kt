@@ -5,6 +5,7 @@ import dev.healthlog.android.models.MedicationIntake
 import dev.healthlog.android.repositories.MedicationAlreadyTaken
 import dev.healthlog.android.repositories.MedicationsRepository
 import dev.healthlog.android.repositories.OwnDoseWrite
+import dev.healthlog.android.repositories.noteTakeHeld
 import dev.healthlog.android.stores.MedicationsStore.IntakeTakenBack
 import dev.healthlog.android.util.HLClock
 import dev.healthlog.android.util.timeIntervalSince
@@ -46,6 +47,25 @@ internal fun MedicationsStore.settleEdited(dose: EditedDose, writeKey: String, a
     onIntakesDidChange?.invoke()
 }
 
+/** The mark was refused. With a dose there ([already]) the slot is done, so no surface goes on offering it. */
+internal suspend fun MedicationsStore.settleRefusedEdit(dose: EditedDose?, original: MedicationIntake?, already: MedicationAlreadyTaken?) {
+    if (already == null) return restoreIntakeSnapshot(original)
+    if (original != null) settleRefusedMark(original.id, original, already) else readTodayAfterRefusal()
+    if (dose == null || HLClock.now().timeIntervalSince(dose.slotAt) > ResolvedDoseLedger.maxAge) return
+    repo.noteTakeHeld(already, medicationId = dose.medicationId, slotAt = dose.slotAt)
+}
+
+/** The same as [settleMoved] for an edit that waited in the outbox: what the server answers then counts like an answer that came at once. */
+internal fun MedicationsStore.settleReplayedEdit(eventId: String, updated: MedicationIntake, slotBefore: Instant?) {
+    val known = todayIntakes.firstOrNull { it.id == eventId }
+    if (known != null) {
+        // An answer read before does not know it.
+        bumpMutationGeneration()
+        todayIntakes = todayIntakes.map { if (it.id == eventId) updated else it }
+    }
+    settleMoved(updated, from = slotBefore ?: known?.slot ?: return)
+}
+
 /**
  * **A corrected time or a released pin moved the dose to another slot.** The
  * server says so with the row it answers. The slot it left is open again, so
@@ -75,15 +95,20 @@ internal fun MedicationsStore.showHeldTake(dose: OwnDoseWrite.Dose) {
 
 /**
  * The outbox gave a mark up: it was never saved, and its row must not go on
- * saying so until a reload that may fail. An open dose is open again.
+ * saying so until a reload that may fail. An open dose is open again. One whose
+ * take was to become a skip shows that take again.
  */
-internal fun MedicationsStore.reopenGivenUp(dose: OwnDoseWrite.Dose) {
+internal fun MedicationsStore.reopenGivenUp(dose: OwnDoseWrite.Dose, replacedTake: MedicationAlreadyTaken? = null) {
     val given = if (dose.taken) IntakeStatus.taken else IntakeStatus.skipped
     showRestored { row ->
         val isThisWrite = row.status == given && dose.slots.any { row.isDose(of = dose.medicationId, at = it) } &&
             // A dose the server named from elsewhere is not this write's.
             (!dose.taken || row.takenVia == null || row.takenVia == "ANDROID")
-        if (isThisWrite) MedicationsStore.reopenedRow(row, now = HLClock.now()) else row
+        when {
+            !isThisWrite -> row
+            replacedTake != null -> MedicationsStore.alreadyTakenRow(row, replacedTake)
+            else -> MedicationsStore.reopenedRow(row, now = HLClock.now())
+        }
     }
 }
 
@@ -96,4 +121,4 @@ private fun MedicationsStore.showRestored(shown: (MedicationIntake) -> Medicatio
     onIntakesDidChange?.invoke()
 }
 
-// omitted: hasWaitingTake: `shown` says what the person sees, and a skip by a row never waits, see `MedicationsRepository.updateIntake`
+// omitted: waitingTake: `shown` says what the person sees, see `MedicationsRepository.updateIntake`

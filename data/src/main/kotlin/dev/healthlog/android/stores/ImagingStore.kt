@@ -7,6 +7,7 @@ import dev.healthlog.android.models.imaging.ImagingExam
 import dev.healthlog.android.models.imaging.ImagingExamCreate
 import dev.healthlog.android.models.imaging.ImagingExamPatch
 import dev.healthlog.android.repositories.ImagingRepository
+import dev.healthlog.android.services.CreateAttempt
 import dev.healthlog.android.services.HLLog
 import dev.healthlog.android.services.IdempotencyKey
 import dev.healthlog.android.util.HLError
@@ -27,7 +28,10 @@ class ImagingStore(private val repository: ImagingRepository) : LogoutClearable 
     /** An answer for the record that was left must not land in the next one. */
     private var generation = 0
 
-    fun exam(id: String): ImagingExam? = exams.firstOrNull { it.id == id }
+    /** Read one by one: an exam the list does not hold stands on its page from this. */
+    private var opened: Map<String, ImagingExam> by mutableStateOf(emptyMap())
+
+    fun exam(id: String): ImagingExam? = exams.firstOrNull { it.id == id } ?: opened[id]
 
     // MARK: - Read
 
@@ -50,42 +54,53 @@ class ImagingStore(private val repository: ImagingRepository) : LogoutClearable 
         }
     }
 
-    /** One exam again. One that is gone leaves the list. */
-    suspend fun refresh(id: String) {
+    /**
+     * One exam again. One that is gone leaves the list. The list takes it only
+     * once it was read itself: one row alone would pass for the whole of it.
+     */
+    suspend fun refresh(id: String): RecordRefreshResult {
         val started = generation
-        try {
+        return try {
             val fresh = repository.exam(id)
-            if (started == generation) upsert(fresh)
+            if (started != generation) return RecordRefreshResult.failed
+            keep(fresh)
+            lastError = null
+            RecordRefreshResult.read
         } catch (cancellation: CancellationException) {
             throw cancellation
         } catch (error: Exception) {
-            if (started != generation) return
-            if (ImagingRepository.isNotFound(error)) exams = exams.filter { it.id != id } else note(error)
+            if (started != generation) return RecordRefreshResult.failed
+            if (ImagingRepository.isNotFound(error)) {
+                remove(id)
+                return RecordRefreshResult.gone
+            }
+            note(error)
+            RecordRefreshResult.failed
         }
     }
 
     // MARK: - Writes
 
-    /** The sheet keeps the key until this works, so a second try writes nothing twice. */
-    suspend fun create(body: ImagingExamCreate, idempotencyKey: IdempotencyKey): ImagingExam? = write {
-        repository.create(body, idempotencyKey = idempotencyKey)
+    /** The sheet keeps the [attempt], so a second try writes nothing twice. */
+    suspend fun create(body: ImagingExamCreate, attempt: CreateAttempt<ImagingExamCreate>): ImagingExam? = write(land = ::upsert) {
+        attempt.send(body) { wanted, key -> repository.create(wanted, idempotencyKey = key) }
     }
 
     /** Nothing changed is no request. */
     suspend fun update(exam: ImagingExam, patch: ImagingExamPatch): ImagingExam? {
         if (patch.isEmpty) return exam
-        return write(onFailure = { if (ImagingRepository.isNotFound(it)) exams = exams.filter { row -> row.id != exam.id } }) {
+        return write(onFailure = { if (ImagingRepository.isNotFound(it)) remove(exam.id) }, land = ::keep) {
             repository.update(id = exam.id, patch)
         }
     }
 
-    private suspend fun write(onFailure: (Exception) -> Unit = {}, send: suspend () -> ImagingExam): ImagingExam? {
+    private suspend fun write(onFailure: (Exception) -> Unit = {}, land: (ImagingExam) -> Unit, send: suspend () -> ImagingExam): ImagingExam? {
         val started = generation
         lastError = null
         return try {
             val written = send()
             if (started != generation) return null
-            upsert(written)
+            land(written)
             written
         } catch (cancellation: CancellationException) {
             throw cancellation
@@ -114,7 +129,7 @@ class ImagingStore(private val repository: ImagingRepository) : LogoutClearable 
             }
         }
         if (started != generation) return false
-        exams = exams.filter { it.id != exam.id }
+        remove(exam.id)
         return true
     }
 
@@ -125,6 +140,7 @@ class ImagingStore(private val repository: ImagingRepository) : LogoutClearable 
     override fun clearOnLogout() {
         generation += 1
         exams = emptyList()
+        opened = emptyMap()
         isLoading = false
         hasLoaded = false
         lastError = null
@@ -132,6 +148,16 @@ class ImagingStore(private val repository: ImagingRepository) : LogoutClearable 
 
     private fun upsert(exam: ImagingExam) {
         exams = sorted(exams.filter { it.id != exam.id } + exam)
+    }
+
+    private fun keep(exam: ImagingExam) {
+        opened = opened + (exam.id to exam)
+        if (hasLoaded) upsert(exam)
+    }
+
+    private fun remove(id: String) {
+        exams = exams.filter { it.id != id }
+        opened = opened - id
     }
 
     private fun note(error: Exception, fallback: String? = null) {

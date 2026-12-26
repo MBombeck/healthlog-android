@@ -265,3 +265,9 @@ unshown	*	SleepInsightsBlock	its words belong to the sections it holds; insights
 unshown	*	SleepNightNavigationHeader	its words are said as the names of its arrows; insights-sleep-night shows it
 unshown	*	SleepSourceDiscrepancyNote	a state of the insights without a picture so far; still to be taken
 unshown	*	WellnessScoreDetailSheet	its words belong to the page it opens; insights-score-detail shows it
+restless	lab-marker*	screens.labs.Chart*	a line glides to its new points by composing the chart with those of each frame, as on the metric pages, and goes with them
+restless	lab-marker*	designsystem.HLChart*	a line glides to its new points by composing the chart with those of each frame, as on the metric pages, and goes with them
+restless	lab-marker*	designsystem.hlChartScrub*	a line glides to its new points by composing the chart with those of each frame, as on the metric pages, and goes with them
+restless	lab-marker*	designsystem.Text (*	a line glides to its new points by composing the chart with those of each frame, as on the metric pages, and goes with them
+silent	lab-scan*	Button labs.scan.capture	the photo is written through the file provider of the app, which a test of this module does not have
+silent	labs-menu	Button labs.toolbar.more	the capture has opened the menu already; labs touches the button closed

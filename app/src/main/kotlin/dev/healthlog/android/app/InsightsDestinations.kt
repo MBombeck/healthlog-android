@@ -49,6 +49,7 @@ import dev.healthlog.android.stores.EcgStore
 import dev.healthlog.android.stores.InsightsRoute
 import dev.healthlog.android.stores.MeasurementListRoute
 import dev.healthlog.android.stores.MedicationDetailRoute
+import dev.healthlog.android.stores.MoreRoute
 import dev.healthlog.android.stores.SettingsRoute
 import dev.healthlog.android.stores.WellbeingRoute
 import dev.healthlog.android.stores.load
@@ -161,7 +162,6 @@ private fun correlation(container: AppContainer, pair: CorrelationPair): Correla
 
 @Composable
 internal fun insightsDoors(container: AppContainer): InsightsDoors {
-    val openURL = LocalUriHandler.current
     val router = container.appRouter
     // From the page of a score on the start page too: the pages behind it stand on the stack of the insights.
     val push = { route: Any ->
@@ -176,7 +176,11 @@ internal fun insightsDoors(container: AppContainer): InsightsDoors {
         openMentalWellbeing = { push(WellbeingRoute.mentalWellbeing) },
         openHealthScoreSettings = { router.openSettings(SettingsRoute.healthScore) },
         openCustomization = { push(SettingsRoute.insightsCustomization) },
-        openLabs = { openURL.open(WebArea.labs, container.configuredServer) },
+        openLabs = {
+            router.selectedTab = AppRouter.TabIdentifier.more
+            router.morePath.clear()
+            router.morePath += MoreRoute.labs
+        },
     )
 }
 

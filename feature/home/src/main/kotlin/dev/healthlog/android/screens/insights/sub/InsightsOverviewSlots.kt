@@ -240,6 +240,7 @@ fun InsightsLabsChangesSlot(container: AppContainer) {
     val changes = container.overview.clinicalSignalsStore.labsChanges
     val latestDate = changes?.latestDate
     if (!InsightsOverviewGate.isVisible(InsightsOverviewDataSlot.labsChanges, container.moduleGate) || LabsChangesAccountHint.isClosed(latestDate, `in` = hints)) return
+    if (changes == null) return
     LabsChangesCard(changes, onDismiss = if (LabsChangesAccountHint.closesOnAccount(latestDate, `in` = hints)) ({ Task { LabsChangesAccountHint.close(latestDate, `in` = hints) } }) else null)
 }
 

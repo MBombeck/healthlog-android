@@ -7,12 +7,13 @@ import dev.healthlog.android.models.records.FamilyHistoryCreate
 import dev.healthlog.android.models.records.FamilyHistoryEntryDTO
 import dev.healthlog.android.models.records.FamilyHistoryPatch
 import dev.healthlog.android.repositories.FamilyHistoryRepository
+import dev.healthlog.android.repositories.OutboxQueue
+import dev.healthlog.android.repositories.makeProvisionalEntityID
 import dev.healthlog.android.services.HLLog
 import dev.healthlog.android.util.HLClock
 import dev.healthlog.android.util.HLError
 import dev.healthlog.android.util.Task
 import dev.healthlog.android.util.iso8601
-import java.util.UUID
 import kotlin.time.Duration.Companion.seconds
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Dispatchers
@@ -52,7 +53,7 @@ class FamilyHistoryStore(private val repository: FamilyHistoryRepository, privat
 
     suspend fun create(body: FamilyHistoryCreate): FamilyHistoryEntryDTO? {
         lastError = null
-        val clientEntityId = "optimistic-${UUID.randomUUID().toString().uppercase()}"
+        val clientEntityId = OutboxQueue.makeProvisionalEntityID()
         return try {
             val created = repository.create(body, clientEntityId = clientEntityId)
             load()

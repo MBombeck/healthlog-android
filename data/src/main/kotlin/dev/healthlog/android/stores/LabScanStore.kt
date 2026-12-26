@@ -3,6 +3,8 @@ package dev.healthlog.android.stores
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
+import dev.healthlog.android.models.RecordedNumber
+import dev.healthlog.android.models.entryText
 import dev.healthlog.android.models.labs.BiomarkerDTO
 import dev.healthlog.android.models.labs.BiomarkerUnitFactor
 import dev.healthlog.android.models.labs.LabUnit
@@ -12,16 +14,15 @@ import dev.healthlog.android.models.labs.LabsOCRExtractResult
 import dev.healthlog.android.models.labs.LabsOCRFailure
 import dev.healthlog.android.models.labs.LabsOCRLimitLine
 import dev.healthlog.android.models.labs.LabsRefusal
-import dev.healthlog.android.models.labs.selectable
 import dev.healthlog.android.repositories.LabsOCRRepository
 import dev.healthlog.android.screens.labs.BiomarkerExplainer
-import dev.healthlog.android.screens.labs.LabPanelName
 import dev.healthlog.android.screens.labs.LabResultType
+import dev.healthlog.android.screens.labs.matching
 import dev.healthlog.android.services.IdempotencyKey
 import dev.healthlog.android.services.vision.LabSpecimen
+import dev.healthlog.android.util.CalendarDate
 import dev.healthlog.android.util.HLClock
 import dev.healthlog.android.util.LocaleDecimalParser
-import dev.healthlog.android.util.LocaleFormats
 import dev.healthlog.android.util.localized
 import dev.healthlog.android.util.trimmingWhitespaces
 import java.time.Instant
@@ -102,8 +103,8 @@ data class LabScanRow(
         }
 
     companion object {
-        /** "7,4" on a German phone and "7.4" on an English one: the field is read back the same way. */
-        fun editableNumber(value: Double, locale: Locale = Locale.getDefault()): String = LocaleFormats.current.ungroupedNumber(value, 0, 4, locale)
+        /** "7,4" on a German phone and "7.4" on an English one, with every digit that was read: the field is what gets saved. */
+        fun editableNumber(value: Double, locale: Locale = Locale.getDefault()): String = RecordedNumber.entryText(value, locale)
     }
 }
 
@@ -220,13 +221,7 @@ class LabScanStore(
     fun marker(id: String): BiomarkerDTO? = labs.biomarkers.firstOrNull { it.id == id }
 
     /** The markers a row can be linked to by hand: all the person keeps, by name, other spelling or panel. */
-    fun markers(matching: String): List<BiomarkerDTO> {
-        val needle = LabSpecimen.fold(matching.trimmingWhitespaces())
-        if (needle.isEmpty()) return labs.biomarkers.selectable
-        return labs.biomarkers.selectable.filter { marker ->
-            (listOf(marker.name) + marker.aliases + listOfNotNull(LabPanelName.display(marker.panel))).any { needle in LabSpecimen.fold(it) }
-        }
-    }
+    fun markers(matching: String): List<BiomarkerDTO> = labs.biomarkers.matching(matching)
 
     /** After the sheet of the units saved: every row of a marker takes its units as they are now, so one just added converts. */
     fun refreshMarkerUnits() {
@@ -300,18 +295,22 @@ class LabScanStore(
 
     /** Only a flag, the person decides: a value may well stand twice on a report. */
     private fun flaggingDuplicates(rows: List<LabScanRow>): List<LabScanRow> {
-        val day = takenAtWire(takenAt).take(10)
-        val existing = labs.labs.filter { it.takenAt.startsWith(day) }.map { normalize(it.analyte) }.toSet()
-        val seen = mutableSetOf<String>()
+        val day = CalendarDate.key(forPicked = takenAt)
+        val known = labs.labs.mapNotNull { LabReadingKey.of(it) }.filter { it.day == day }.toMutableList()
         return rows.map { row ->
-            val key = normalize(row.analyte)
-            val repeats = !seen.add(key)
-            row.copy(isDuplicate = row.isDuplicate || key in existing || repeats)
+            val key = LabReadingKey(markerId = row.biomarkerId, name = row.analyte, day = day)
+            val repeats = known.any { key.isSameReading(`as` = it) }
+            known += key
+            row.copy(isDuplicate = row.isDuplicate || repeats)
         }
     }
 
     companion object {
         fun normalize(raw: String): String = BiomarkerExplainer.normalize(raw)
+
+        /** The name as it was read, where neither the name shown nor the words quoted from the paper say it: "CRP hs" filed under "CRP". */
+        fun printedName(printed: String, shown: String, quote: String): String? =
+            printed.takeIf { it.isNotEmpty() && it != shown && it !in quote }
     }
 }
 

@@ -68,10 +68,15 @@ import dev.healthlog.android.screens.dashboard.DashboardDoors
 import dev.healthlog.android.screens.dashboard.DashboardScreen
 import dev.healthlog.android.screens.dashboard.TodayAsksPresentation
 import dev.healthlog.android.screens.illness.SymptomQuickEntryPage
+import dev.healthlog.android.screens.imaging.ImagingDestinations
+import dev.healthlog.android.screens.imaging.isImagingRoute
 import dev.healthlog.android.screens.insights.InsightsPageRoute
 import dev.healthlog.android.screens.insights.InsightsScoreCardDetail
 import dev.healthlog.android.screens.isHealthRecordRoute
 import dev.healthlog.android.screens.isWellbeingRoute
+import dev.healthlog.android.screens.labs.LabResultDetailScreen
+import dev.healthlog.android.screens.labs.LabsDestinations
+import dev.healthlog.android.screens.labs.isLabsRoute
 import dev.healthlog.android.screens.measure.MeasureSheetState
 import dev.healthlog.android.screens.measure.MeasureSheetView
 import dev.healthlog.android.screens.measurements.MeasurementsDestinations
@@ -113,6 +118,7 @@ import dev.healthlog.android.stores.WellbeingRoute
 import dev.healthlog.android.stores.consumeShellRequests
 import dev.healthlog.android.stores.dismissHealthConnectBanner
 import dev.healthlog.android.stores.hasDeclinedHealthData
+import dev.healthlog.android.stores.labsStore
 import dev.healthlog.android.stores.openAboutMe
 import dev.healthlog.android.stores.openSettings
 import dev.healthlog.android.stores.showsHealthConnectBanner
@@ -392,6 +398,7 @@ private fun TimelinePage(container: AppContainer, path: SnapshotStateList<Any>) 
                         TimelineLaneKey.illness -> MoreRoute.illness
                         TimelineLaneKey.seizures -> MoreRoute.seizures
                         TimelineLaneKey.vaccinations -> MoreRoute.vaccinations
+                        TimelineLaneKey.labs -> MoreRoute.labs
                         else -> null
                     }
                     if (page != null) {
@@ -399,7 +406,7 @@ private fun TimelinePage(container: AppContainer, path: SnapshotStateList<Any>) 
                         router.morePath.clear()
                         router.morePath += page
                     } else {
-                        openURL.open(if (target.lane == TimelineLaneKey.labs) WebArea.labs else WebArea.visits, container.configuredServer)
+                        openURL.open(WebArea.visits, container.configuredServer)
                     }
                 }
             }
@@ -415,6 +422,11 @@ private fun MorePage(route: Any, container: AppContainer, permissions: PhoneOnbo
     when {
         isHealthRecordRoute(route) -> HealthRecordDestinations(route, container, healthRecordRoutes(container), onBack = { path.pop() })
         isMeasurementsRoute(route) -> MeasurementsDestinations(route, container, path, logMeasurement)
+        isLabsRoute(route) || isImagingRoute(route) -> {
+            val related = healthRecordRoutes(container)
+            val openRelated = { link: RelatedLink -> related.openRelated(link, container, path) }
+            if (isLabsRoute(route)) LabsDestinations(route, container, path, openRelated) else ImagingDestinations(route, container, path, openRelated)
+        }
         route is MedicationDetailRoute -> MedicationsDestinations(route, container, path)
         isWellbeingRoute(route) -> WellbeingPage(route, container, path)
         route == MoreRoute.timeline -> TimelinePage(container, path)
@@ -434,7 +446,8 @@ private fun healthRecordRoutes(container: AppContainer): HealthRecordRoutes {
     Sheet(editsProfile, { editsProfile = false }) { EditProfileSheet(container) }
     fun web(area: WebArea) = HealthRecordDoor(leavesApp = true) { openURL.open(area, container.configuredServer) }
     return HealthRecordRoutes(
-        editProfile = HealthRecordDoor(leavesApp = false) { editsProfile = true }, injectionSites = web(WebArea.injectionSites), labs = web(WebArea.labs), documents = web(WebArea.documents),
+        editProfile = HealthRecordDoor(leavesApp = false) { editsProfile = true }, injectionSites = web(WebArea.injectionSites), documents = web(WebArea.documents),
+        labResult = { reading, openRelated, onBack -> LabResultDetailScreen(container.labsStore, reading, openRelated, onBack) },
     )
 }
 

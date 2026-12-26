@@ -10,10 +10,12 @@ import dev.healthlog.android.repositories.IntakeWriteRefusal
 import dev.healthlog.android.repositories.MedicationAlreadyTaken
 import dev.healthlog.android.repositories.MedicationsRepository
 import dev.healthlog.android.repositories.SeenIntake
+import dev.healthlog.android.repositories.TakeBack
+import dev.healthlog.android.repositories.UnansweredIntake
 import dev.healthlog.android.repositories.historyPage
 import dev.healthlog.android.repositories.recordFromReminderReturningReceipt
 import dev.healthlog.android.repositories.remember
-import dev.healthlog.android.repositories.takeBackOwnDose
+import dev.healthlog.android.repositories.undo
 import dev.healthlog.android.services.AuthenticatedSessionLease
 import dev.healthlog.android.services.IdempotencyKey
 import dev.healthlog.android.stores.MedicationsStore.IntakeMarkUndo
@@ -43,6 +45,7 @@ suspend fun MedicationsStore.updateIntake(
     val sessionLease = captureAuthenticatedSessionLease() ?: return canceled
     val optimisticSnapshot = optimisticallyApply(patch, toIntake = eventId)
     val slotBefore = optimisticSnapshot?.slot ?: shown.scheduledFor
+    val edit = EditedDose.of(medicationId, eventId, slotAt = slotBefore, patch = patch)
     val writeKey = IdempotencyKey()
     return try {
         val updated = repo.updateIntake(medicationId, eventId, patch, shown, idempotencyKey = writeKey)
@@ -55,7 +58,6 @@ suspend fun MedicationsStore.updateIntake(
                 sessionLease.requireCurrent()
             }
         }
-        val edit = EditedDose.of(medicationId, eventId, slotAt = slotBefore, patch = patch)
         if (edit != null) settleEdited(edit, writeKey = writeKey.raw, awaitsUpload = false) else settleMoved(updated, from = slotBefore)
         swr?.let {
             it.invalidate(intakeSiblingKeys)
@@ -70,11 +72,16 @@ suspend fun MedicationsStore.updateIntake(
             restoreIntakeSnapshot(optimisticSnapshot)
             return canceled
         }
-        val err = IntakeWriteRefusal.explained(failure.asHLError())
+        // A skip of a dose that is another one by now.
+        val already = failure as? MedicationAlreadyTaken
+        val err = already?.notice ?: IntakeWriteRefusal.explained(failure.asHLError())
         error = err
-        // The outbox sends the same patch.
-        if (err.shouldPersistToOutbox) return WriteOutcome.Queued
-        restoreIntakeSnapshot(optimisticSnapshot)
+        if (err.shouldPersistToOutbox) {
+            // The outbox sends the same patch.
+            if (edit != null) settleEdited(edit, writeKey = writeKey.raw, awaitsUpload = true)
+            return WriteOutcome.Queued
+        }
+        settleRefusedEdit(edit, optimisticSnapshot, already)
         // The row holds something else than the page shows.
         if (err is HLError.WriteConflictUnresolved) readTodayAfterRefusal()
         WriteOutcome.Failed(err)
@@ -297,36 +304,15 @@ suspend fun MedicationsStore.markIntakeQuickReturningUndo(
     if (synthParsed != null) {
         val result = markSynthesizedPlaceholderReturningReceipt(intakeId, status, now, injectionSite)
         if (!authenticatedEffectIsCurrent(sessionLease)) return canceled to null
-        val sent = result.sent
-        if (!result.outcome.didLand || sent == null || (result.serverEventID == null && result.queuedOperationID == null)) return result.outcome to null
-        return result.outcome to IntakeMarkUndo(
-            kind = IntakeMarkUndo.Kind.Synthesized(
-                medicationId = synthParsed.medicationId,
-                scheduledAt = synthParsed.scheduledAt,
-                intakeId = intakeId,
-                serverEventID = result.serverEventID,
-                queuedOperationID = result.queuedOperationID,
-            ),
-            medicationId = synthParsed.medicationId,
-            idempotencyKey = result.idempotencyKey,
-            syncVersion = result.syncVersion,
-            mayHaveLanded = result.mayHaveLanded,
-            sent = sent,
-        )
+        val mark = result.mark?.takeIf { result.outcome.didLand } ?: return result.outcome to null
+        return result.outcome to IntakeMarkUndo(IntakeMarkUndo.Kind.Synthesized(synthParsed.scheduledAt, intakeId, prior = preSnapshot), mark)
     }
     val receipt = markRealIntake(intakeId, status, now, injectionSite)
     if (!authenticatedEffectIsCurrent(sessionLease)) return canceled to null
     // "Later" has no undo either: it recorded nothing.
-    if (!receipt.outcome.didLand || preSnapshot == null || receipt.writeKey == null || receipt.sent == null) return receipt.outcome to null
-    return receipt.outcome to IntakeMarkUndo(
-        kind = IntakeMarkUndo.Kind.RealIntake(preSnapshot),
-        medicationId = preSnapshot.medicationId,
-        idempotencyKey = receipt.writeKey,
-        syncVersion = receipt.saved?.syncVersion,
-        serverRowID = receipt.saved?.rowID,
-        mayHaveLanded = receipt.mayHaveLanded,
-        sent = receipt.sent,
-    )
+    val mark = receipt.mark?.takeIf { receipt.outcome.didLand }
+    if (mark == null || preSnapshot == null) return receipt.outcome to null
+    return receipt.outcome to IntakeMarkUndo(IntakeMarkUndo.Kind.RealIntake(preSnapshot), mark)
 }
 
 suspend fun MedicationsStore.undoIntakeMark(token: IntakeMarkUndo) {
@@ -335,37 +321,38 @@ suspend fun MedicationsStore.undoIntakeMark(token: IntakeMarkUndo) {
     // The next tap is a new one, however soon it comes.
     contract.lastQuickMark = null
     when (val kind = token.kind) {
-        is IntakeMarkUndo.Kind.RealIntake -> undoMarkOnOpenRow(kind.snapshot, token, sessionLease)
-        is IntakeMarkUndo.Kind.Synthesized -> {
-            val takenBack = IntakeTakenBack(
-                medicationId = kind.medicationId, slotAt = kind.scheduledAt, eventId = kind.serverEventID,
-                optimisticRowId = kind.intakeId, writeKey = token.idempotencyKey,
-            )
-            try {
-                val reachedTheServer = repo.takeBackOwnDose(
-                    kind.medicationId, kind.serverEventID, token.syncVersion, writeKey = token.idempotencyKey, sent = token.sent,
-                    mayHaveLanded = token.mayHaveLanded,
-                )
-                sessionLease.requireCurrent()
-                finishIntakeTakenBack(takenBack, landed = reachedTheServer, sessionLease = sessionLease)
-                sessionLease.requireCurrent()
-                error = null
-            } catch (cancellation: CancellationException) {
-                throw cancellation
-            } catch (failure: Exception) {
-                if (!authenticatedEffectIsCurrent(sessionLease)) return
-                val err = failure.asHLError()
-                error = err
-                if (err.shouldPersistToOutbox) {
-                    // The delete waits, and the dose leaves every surface now, as in deleteIntake.
-                    finishIntakeTakenBack(takenBack, landed = false, sessionLease = sessionLease)
-                } else {
-                    explainIfChangedSinceSeen(err)
-                }
-            }
-            refreshCardComplianceSnapshot(kind.medicationId, sessionLease)
-        }
+        is IntakeMarkUndo.Kind.RealIntake -> undoOwnMark(token.mark, kind.snapshot, sessionLease)
+        is IntakeMarkUndo.Kind.Synthesized -> undoPlaceholderMark(token.mark, kind, sessionLease)
     }
+}
+
+/** A dose that had no row of the server: it goes, and what the page showed there before comes back. */
+private suspend fun MedicationsStore.undoPlaceholderMark(mark: UnansweredIntake, kind: IntakeMarkUndo.Kind.Synthesized, sessionLease: AuthenticatedSessionLease) {
+    val takenBack = IntakeTakenBack(
+        medicationId = mark.medicationId, slotAt = kind.scheduledAt, eventId = mark.rowId, optimisticRowId = kind.intakeId, writeKey = mark.writeKey,
+    )
+    val landed = try {
+        // One that never left the phone changed nothing on the server, so there is nothing to read either.
+        (repo.undo(mark) == TakeBack.done).also {
+            sessionLease.requireCurrent()
+            error = null
+        }
+    } catch (cancellation: CancellationException) {
+        throw cancellation
+    } catch (failure: Exception) {
+        if (!authenticatedEffectIsCurrent(sessionLease)) return
+        val err = failure.asHLError()
+        error = err
+        if (!err.shouldPersistToOutbox) {
+            explainIfChangedSinceSeen(err)
+            return refreshCardComplianceSnapshot(mark.medicationId, sessionLease)
+        }
+        // The undo waits, and the dose leaves every surface now, as in deleteIntake.
+        false
+    }
+    finishIntakeTakenBack(takenBack, landed = landed, sessionLease = sessionLease)
+    if (kind.prior != null && authenticatedEffectIsCurrent(sessionLease)) showAgain(kind.prior, sessionLease)
+    if (authenticatedEffectIsCurrent(sessionLease)) refreshCardComplianceSnapshot(mark.medicationId, sessionLease)
 }
 
 // MARK: - MEDS-QUICK-MARK-TAKEN

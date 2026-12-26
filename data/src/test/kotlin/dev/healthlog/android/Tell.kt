@@ -61,10 +61,10 @@ private fun tellFields(value: Any, path: String, told: MutableMap<String, String
     }
 }
 
-/** Fields of build 365, which the recordings are older than. They may be empty here, never filled. */
-private val newerThanTheRecording = setOf("heroRingsVersion", "label")
+/** Fields iOS has since the recording was made (365). An answer from then leaves them empty. */
+private val newerThanTheRecording = Regex("""(share\.(labels|groupDescriptors\[\d+]\.label)|heroRingsVersion|\.label)$""")
 
 /** What differs, one line each. */
 internal fun differences(ios: Map<String, String>, here: Map<String, String>): List<String> = (ios.keys + here.keys).sorted()
-    .filter { ios[it] != here[it] }
-    .filterNot { ios[it] == null && here[it] == "nil" && it.substringAfterLast('.') in newerThanTheRecording }.map { "$it: iOS ${ios[it] ?: "has none"}, here ${here[it] ?: "none"}" }
+    .filter { ios[it] != here[it] }.filterNot { it !in ios && here[it] in setOf("nil", "[]") && newerThanTheRecording.containsMatchIn(it) }
+    .map { "$it: iOS ${ios[it] ?: "has none"}, here ${here[it] ?: "none"}" }

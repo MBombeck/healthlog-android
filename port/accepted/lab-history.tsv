@@ -1,0 +1,64 @@
+# englishDark
+32 136 338 44	role=button label=Above range actionable=True
+32 196 338 44	role=button label=Above range actionable=True
+32 256 338 44	role=button label=In range actionable=True
+137 74 129 20	role=staticText label=LDL-Cholesterin heading=True
+16 62 44 44	id=BackButton role=button label=Back actionable=True
+32 149 92 18	text=Nov 18, 2026 lines=1
+296 141 74 18	text=131 mg/dl lines=1
+297 161 73 14	text=Above range lines=1
+32 209 92 18	text=Oct 28, 2026 lines=1
+296 201 74 18	text=124 mg/dl lines=1
+297 221 73 14	text=Above range lines=1
+32 269 93 18	text=Aug 12, 2026 lines=1
+296 261 74 18	text=112 mg/dl lines=1
+323 281 47 14	text=In range lines=1
+137 74 129 20	text=LDL-Cholesterin lines=1
+# germanLargestFont
+32 136 338 99	role=button label=Über Bereich actionable=True
+32 251 338 99	role=button label=Über Bereich actionable=True
+32 367 338 99	role=button label=Im Bereich actionable=True
+137 74 129 20	role=staticText label=LDL-Cholesterin heading=True
+16 62 44 44	id=BackButton role=button label=Zurück actionable=True
+32 136 161 32	text=18. Nov. 2026 lines=1
+32 172 129 32	text=131 mg/dl lines=1
+58 207 139 29	text=Über Bereich lines=1
+32 251 163 32	text=28. Okt. 2026 lines=1
+32 288 129 32	text=124 mg/dl lines=1
+58 322 139 29	text=Über Bereich lines=1
+32 367 164 32	text=12. Aug. 2026 lines=1
+32 403 129 32	text=112 mg/dl lines=1
+61 437 113 29	text=Im Bereich lines=1
+137 74 129 20	text=LDL-Cholesterin lines=1
+# germanLight
+32 136 338 44	role=button label=Über Bereich actionable=True
+32 196 338 44	role=button label=Über Bereich actionable=True
+32 256 338 44	role=button label=Im Bereich actionable=True
+137 74 129 20	role=staticText label=LDL-Cholesterin heading=True
+16 62 44 44	id=BackButton role=button label=Zurück actionable=True
+32 149 96 18	text=18. Nov. 2026 lines=1
+296 141 74 18	text=131 mg/dl lines=1
+295 161 75 14	text=Über Bereich lines=1
+32 209 96 18	text=28. Okt. 2026 lines=1
+296 201 74 18	text=124 mg/dl lines=1
+295 221 75 14	text=Über Bereich lines=1
+32 269 97 18	text=12. Aug. 2026 lines=1
+296 261 74 18	text=112 mg/dl lines=1
+309 281 61 14	text=Im Bereich lines=1
+137 74 129 20	text=LDL-Cholesterin lines=1
+# koreanLight
+32 136 338 44	role=button label=범위 위 actionable=True
+32 196 338 44	role=button label=범위 위 actionable=True
+32 256 338 44	role=button label=범위 내 actionable=True
+137 74 129 20	role=staticText label=LDL-Cholesterin heading=True
+16 62 44 44	id=BackButton role=button label=뒤로 actionable=True
+32 147 114 22	text=2026년 11월 18일 lines=1
+296 139 74 18	text=131 mg/dl lines=1
+333 159 37 18	text=범위 위 lines=1
+32 207 120 22	text=2026년 10월 28일 lines=1
+296 199 74 18	text=124 mg/dl lines=1
+333 219 37 18	text=범위 위 lines=1
+32 267 111 22	text=2026년 8월 12일 lines=1
+296 259 74 18	text=112 mg/dl lines=1
+333 279 37 18	text=범위 내 lines=1
+137 74 129 20	text=LDL-Cholesterin lines=1

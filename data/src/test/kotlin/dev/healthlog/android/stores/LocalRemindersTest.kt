@@ -28,6 +28,7 @@ import dev.healthlog.android.util.iso8601
 import java.io.File
 import java.time.Instant
 import java.time.ZoneId
+import java.time.temporal.ChronoUnit
 import java.util.concurrent.CopyOnWriteArrayList
 import java.util.concurrent.CountDownLatch
 import java.util.concurrent.Executors
@@ -200,6 +201,18 @@ class LocalRemindersTest {
         status = "taken"
         container.refreshForReminders()
         assertEquals(listOf(eight), phone.last?.resolved?.map { it.scheduledAt })
+    }
+
+    @Test
+    fun `later is handed on with the dose it is about, and only while it lies ahead`() = onMain {
+        val container = container()
+        val until = HLClock.now().plusSeconds(1800).truncatedTo(ChronoUnit.SECONDS)
+        status = "snoozed\",\"snoozedUntil\":\"${iso8601(until)}"
+        container.refreshForReminders()
+        assertEquals(listOf("med-1" to eight to until), phone.last?.snoozes?.map { it.alarm.medicationId to it.alarm.slot to it.until })
+        status = "snoozed\",\"snoozedUntil\":\"${iso8601(HLClock.now().minusSeconds(60))}"
+        container.refreshForReminders()
+        assertEquals(emptyList<Any>(), phone.last?.snoozes)
     }
 
     @Test

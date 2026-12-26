@@ -1,0 +1,231 @@
+# englishDark
+16 132 370 32	id=labs.screen.sortModeSwitch role=other
+16 132 370 32	role=other label=Sort labs
+16 132 185 32	role=button label=By type actionable=True
+201 132 185 32	role=button label=Chronological actionable=True selected=True
+32 192 338 44	id=labs.chronological.item role=button label=Nitrit im Urin, negativ, No range actionable=True actions=['Delete', 'Edit']
+32 252 338 44	id=labs.chronological.item role=button label=LDL-Cholesterin, 131 mg/dl, Above range, Above range actionable=True actions=['Delete', 'Edit']
+32 312 338 44	id=labs.chronological.item role=button label=TSH, 0.034 mIU/l, Below range, Below range actionable=True actions=['Delete', 'Edit']
+32 372 338 44	id=labs.chronological.item role=button label=Kreatinin, 0.93 mg/dl, In range, In range actionable=True actions=['Delete', 'Edit']
+32 432 338 44	id=labs.chronological.item role=button label=INR, 1.02, In range, In range actionable=True actions=['Delete', 'Edit']
+32 492 338 44	id=labs.chronological.item role=button label=LDL-Cholesterin, 124 mg/dl, Above range, Above range actionable=True actions=['Delete', 'Edit']
+32 552 338 44	id=labs.chronological.item role=button label=LDL-Cholesterin, 112 mg/dl, In range, In range actionable=True actions=['Delete', 'Edit']
+32 612 338 44	id=labs.chronological.item role=button label=LDL-Cholesterin, 118 mg/dl, Above range, Above range actionable=True actions=['Delete', 'Edit']
+32 672 338 44	id=labs.chronological.item role=button label=LDL-Cholesterin, 109 mg/dl, In range, In range actionable=True actions=['Delete', 'Edit']
+32 732 338 44	id=labs.chronological.item role=button label=LDL-Cholesterin, 104 mg/dl, In range, In range actionable=True actions=['Delete', 'Edit']
+32 792 338 44	id=labs.chronological.item role=button label=, 4.1 mmol/l, No range actionable=True actions=['Delete', 'Edit']
+157 74 87 20	role=staticText label=Lab results heading=True
+16 62 44 44	id=BackButton role=button label=Back actionable=True
+298 62 44 44	id=labs.toolbar.more role=button label=More actionable=True
+342 62 44 44	id=labs.toolbar.add role=button label=Add result actionable=True
+85 140 46 15	text=By type lines=1
+251 140 86 15	text=Chronological lines=1
+32 197 89 18	text=Nitrit im Urin lines=1
+32 217 75 14	text=Nov 18, 2026 lines=1
+316 205 54 18	text=negativ lines=1
+32 257 114 18	text=LDL-Cholesterin lines=1
+32 277 75 14	text=Nov 18, 2026 lines=1
+296 257 74 18	text=131 mg/dl lines=1
+297 277 73 14	text=Above range lines=1
+32 317 30 18	text=TSH lines=1
+32 337 75 14	text=Nov 18, 2026 lines=1
+286 317 84 18	text=0.034 mIU/l lines=1
+298 337 72 14	text=Below range lines=1
+32 377 63 18	text=Kreatinin lines=1
+32 397 226 14	text=Nov 18, 2026, Converted from 82 µmol/l lines=1
+291 377 79 18	text=0.93 mg/dl lines=1
+323 397 47 14	text=In range lines=1
+32 437 25 18	text=INR lines=1
+32 457 75 14	text=Nov 18, 2026 lines=1
+336 437 34 18	text=1.02 lines=1
+323 457 47 14	text=In range lines=1
+32 497 114 18	text=LDL-Cholesterin lines=1
+32 517 74 14	text=Oct 28, 2026 lines=1
+296 497 74 18	text=124 mg/dl lines=1
+297 517 73 14	text=Above range lines=1
+32 557 114 18	text=LDL-Cholesterin lines=1
+32 577 75 14	text=Aug 12, 2026 lines=1
+296 557 74 18	text=112 mg/dl lines=1
+323 577 47 14	text=In range lines=1
+32 617 114 18	text=LDL-Cholesterin lines=1
+32 637 72 14	text=May 4, 2026 lines=1
+296 617 74 18	text=118 mg/dl lines=1
+297 637 73 14	text=Above range lines=1
+32 677 114 18	text=LDL-Cholesterin lines=1
+32 697 75 14	text=Jan 20, 2026 lines=1
+296 677 74 18	text=109 mg/dl lines=1
+323 697 47 14	text=In range lines=1
+32 737 114 18	text=LDL-Cholesterin lines=1
+32 757 75 14	text=Jun 20, 2025 lines=1
+296 737 74 18	text=104 mg/dl lines=1
+323 757 47 14	text=In range lines=1
+32 797 0 18	lines=1
+32 817 75 14	text=Jun 20, 2025 lines=1
+293 805 77 18	text=4.1 mmol/l lines=1
+157 74 87 20	text=Lab results lines=1
+# germanLargestFont
+16 132 370 32	id=labs.screen.sortModeSwitch role=other
+16 132 370 32	role=other label=Laborwerte sortieren
+16 132 185 32	role=button label=Nach Typ actionable=True
+201 132 185 32	role=button label=Chronologisch actionable=True selected=True
+32 192 338 99	id=labs.chronological.item role=button label=Nitrit im Urin, negativ, Kein Bereich actionable=True actions=['Löschen', 'Bearbeiten']
+32 307 338 130	id=labs.chronological.item role=button label=LDL-Cholesterin, 131 mg/dl, Über Bereich, Über Bereich actionable=True actions=['Löschen', 'Bearbeiten']
+32 453 338 130	id=labs.chronological.item role=button label=TSH, 0,034 mIU/l, Unter Bereich, Unter Bereich actionable=True actions=['Löschen', 'Bearbeiten']
+32 599 338 162	id=labs.chronological.item role=button label=Kreatinin, 0,93 mg/dl, Im Bereich, Im Bereich actionable=True actions=['Löschen', 'Bearbeiten']
+32 777 338 130	id=labs.chronological.item role=button label=INR, 1,02, Im Bereich, Im Bereich actionable=True actions=['Löschen', 'Bearbeiten']
+155 74 91 20	role=staticText label=Laborwerte heading=True
+16 62 44 44	id=BackButton role=button label=Zurück actionable=True
+298 62 44 44	id=labs.toolbar.more role=button label=Mehr actionable=True
+342 62 44 44	id=labs.toolbar.add role=button label=Wert hinzufügen actionable=True
+80 141 56 15	text=Nach Typ lines=1
+250 141 87 15	text=Chronologisch lines=1
+32 192 150 32	text=Nitrit im Urin lines=1
+32 226 140 29	text=18. Nov. 2026 lines=1
+32 259 91 32	text=negativ lines=1
+32 307 195 32	text=LDL-Cholesterin lines=1
+32 342 140 29	text=18. Nov. 2026 lines=1
+32 374 129 32	text=131 mg/dl lines=1
+58 409 139 29	text=Über Bereich lines=1
+32 453 52 32	text=TSH lines=1
+32 488 140 29	text=18. Nov. 2026 lines=1
+32 520 146 32	text=0,034 mIU/l lines=1
+58 555 147 29	text=Unter Bereich lines=1
+32 599 107 32	text=Kreatinin lines=1
+32 634 338 61	text=18. Nov. 2026, Umgerechnet aus 82 µmol/l lines=2
+32 698 136 32	text=0,93 mg/dl lines=1
+61 733 113 29	text=Im Bereich lines=1
+32 777 43 32	text=INR lines=1
+32 812 140 29	text=18. Nov. 2026 lines=1
+32 844 59 32	text=1,02 lines=1
+61 879 113 29	text=Im Bereich lines=1
+155 74 91 20	text=Laborwerte lines=1
+# germanLight
+16 132 370 32	id=labs.screen.sortModeSwitch role=other
+16 132 370 32	role=other label=Laborwerte sortieren
+16 132 185 32	role=button label=Nach Typ actionable=True
+201 132 185 32	role=button label=Chronologisch actionable=True selected=True
+32 192 338 44	id=labs.chronological.item role=button label=Nitrit im Urin, negativ, Kein Bereich actionable=True actions=['Löschen', 'Bearbeiten']
+32 252 338 44	id=labs.chronological.item role=button label=LDL-Cholesterin, 131 mg/dl, Über Bereich, Über Bereich actionable=True actions=['Löschen', 'Bearbeiten']
+32 312 338 44	id=labs.chronological.item role=button label=TSH, 0,034 mIU/l, Unter Bereich, Unter Bereich actionable=True actions=['Löschen', 'Bearbeiten']
+32 372 338 50	id=labs.chronological.item role=button label=Kreatinin, 0,93 mg/dl, Im Bereich, Im Bereich actionable=True actions=['Löschen', 'Bearbeiten']
+32 438 338 44	id=labs.chronological.item role=button label=INR, 1,02, Im Bereich, Im Bereich actionable=True actions=['Löschen', 'Bearbeiten']
+32 498 338 44	id=labs.chronological.item role=button label=LDL-Cholesterin, 124 mg/dl, Über Bereich, Über Bereich actionable=True actions=['Löschen', 'Bearbeiten']
+32 558 338 44	id=labs.chronological.item role=button label=LDL-Cholesterin, 112 mg/dl, Im Bereich, Im Bereich actionable=True actions=['Löschen', 'Bearbeiten']
+32 618 338 44	id=labs.chronological.item role=button label=LDL-Cholesterin, 118 mg/dl, Über Bereich, Über Bereich actionable=True actions=['Löschen', 'Bearbeiten']
+32 678 338 44	id=labs.chronological.item role=button label=LDL-Cholesterin, 109 mg/dl, Im Bereich, Im Bereich actionable=True actions=['Löschen', 'Bearbeiten']
+32 738 338 44	id=labs.chronological.item role=button label=LDL-Cholesterin, 104 mg/dl, Im Bereich, Im Bereich actionable=True actions=['Löschen', 'Bearbeiten']
+32 798 338 44	id=labs.chronological.item role=button label=, 4,1 mmol/l, Kein Bereich actionable=True actions=['Löschen', 'Bearbeiten']
+155 74 91 20	role=staticText label=Laborwerte heading=True
+16 62 44 44	id=BackButton role=button label=Zurück actionable=True
+298 62 44 44	id=labs.toolbar.more role=button label=Mehr actionable=True
+342 62 44 44	id=labs.toolbar.add role=button label=Wert hinzufügen actionable=True
+80 140 58 15	text=Nach Typ lines=1
+249 140 90 15	text=Chronologisch lines=1
+32 197 89 18	text=Nitrit im Urin lines=1
+32 217 78 14	text=18. Nov. 2026 lines=1
+316 205 54 18	text=negativ lines=1
+32 257 114 18	text=LDL-Cholesterin lines=1
+32 277 78 14	text=18. Nov. 2026 lines=1
+296 257 74 18	text=131 mg/dl lines=1
+295 277 75 14	text=Über Bereich lines=1
+32 317 30 18	text=TSH lines=1
+32 337 78 14	text=18. Nov. 2026 lines=1
+286 317 84 18	text=0,034 mIU/l lines=1
+291 337 79 14	text=Unter Bereich lines=1
+32 372 63 18	text=Kreatinin lines=1
+32 392 227 30	text=18. Nov. 2026, Umgerechnet aus 82 µmol/l lines=2
+291 380 79 18	text=0,93 mg/dl lines=1
+309 400 61 14	text=Im Bereich lines=1
+32 443 25 18	text=INR lines=1
+32 463 78 14	text=18. Nov. 2026 lines=1
+336 443 34 18	text=1,02 lines=1
+309 463 61 14	text=Im Bereich lines=1
+32 503 114 18	text=LDL-Cholesterin lines=1
+32 523 77 14	text=28. Okt. 2026 lines=1
+296 503 74 18	text=124 mg/dl lines=1
+295 523 75 14	text=Über Bereich lines=1
+32 563 114 18	text=LDL-Cholesterin lines=1
+32 583 78 14	text=12. Aug. 2026 lines=1
+296 563 74 18	text=112 mg/dl lines=1
+309 583 61 14	text=Im Bereich lines=1
+32 623 114 18	text=LDL-Cholesterin lines=1
+32 643 68 14	text=4. Mai 2026 lines=1
+296 623 74 18	text=118 mg/dl lines=1
+295 643 75 14	text=Über Bereich lines=1
+32 683 114 18	text=LDL-Cholesterin lines=1
+32 703 79 14	text=20. Jan. 2026 lines=1
+296 683 74 18	text=109 mg/dl lines=1
+309 703 61 14	text=Im Bereich lines=1
+32 743 114 18	text=LDL-Cholesterin lines=1
+32 763 78 14	text=20. Juni 2025 lines=1
+296 743 74 18	text=104 mg/dl lines=1
+309 763 61 14	text=Im Bereich lines=1
+32 803 0 18	lines=1
+32 823 78 14	text=20. Juni 2025 lines=1
+293 811 77 18	text=4,1 mmol/l lines=1
+155 74 91 20	text=Laborwerte lines=1
+# koreanLight
+16 132 370 32	id=labs.screen.sortModeSwitch role=other
+16 132 370 32	role=other label=검사 정렬
+16 132 185 32	role=button label=유형별 actionable=True
+201 132 185 32	role=button label=시간순 actionable=True selected=True
+32 192 338 44	id=labs.chronological.item role=button label=Nitrit im Urin, negativ, 범위 없음 actionable=True actions=['삭제', '편집']
+32 252 338 44	id=labs.chronological.item role=button label=LDL-Cholesterin, 131 mg/dl, 범위 위, 범위 위 actionable=True actions=['삭제', '편집']
+32 312 338 44	id=labs.chronological.item role=button label=TSH, 0.034 mIU/l, 범위 아래, 범위 아래 actionable=True actions=['삭제', '편집']
+32 372 338 44	id=labs.chronological.item role=button label=Kreatinin, 0.93 mg/dl, 범위 내, 범위 내 actionable=True actions=['삭제', '편집']
+32 432 338 44	id=labs.chronological.item role=button label=INR, 1.02, 범위 내, 범위 내 actionable=True actions=['삭제', '편집']
+32 492 338 44	id=labs.chronological.item role=button label=LDL-Cholesterin, 124 mg/dl, 범위 위, 범위 위 actionable=True actions=['삭제', '편집']
+32 552 338 44	id=labs.chronological.item role=button label=LDL-Cholesterin, 112 mg/dl, 범위 내, 범위 내 actionable=True actions=['삭제', '편집']
+32 612 338 44	id=labs.chronological.item role=button label=LDL-Cholesterin, 118 mg/dl, 범위 위, 범위 위 actionable=True actions=['삭제', '편집']
+32 672 338 44	id=labs.chronological.item role=button label=LDL-Cholesterin, 109 mg/dl, 범위 내, 범위 내 actionable=True actions=['삭제', '편집']
+32 732 338 44	id=labs.chronological.item role=button label=LDL-Cholesterin, 104 mg/dl, 범위 내, 범위 내 actionable=True actions=['삭제', '편집']
+32 792 338 44	id=labs.chronological.item role=button label=, 4.1 mmol/l, 범위 없음 actionable=True actions=['삭제', '편집']
+167 71 67 25	role=staticText label=검사 결과 heading=True
+16 62 44 44	id=BackButton role=button label=뒤로 actionable=True
+298 62 44 44	id=labs.toolbar.more role=button label=더 보기 actionable=True
+342 62 44 44	id=labs.toolbar.add role=button label=결과 추가 actionable=True
+91 139 36 19	text=유형별 lines=1
+276 139 36 19	text=시간순 lines=1
+32 195 89 18	text=Nitrit im Urin lines=1
+32 215 92 18	text=2026년 11월 18일 lines=1
+316 205 54 18	text=negativ lines=1
+32 255 114 18	text=LDL-Cholesterin lines=1
+32 275 92 18	text=2026년 11월 18일 lines=1
+296 255 74 18	text=131 mg/dl lines=1
+333 275 37 18	text=범위 위 lines=1
+32 315 30 18	text=TSH lines=1
+32 335 92 18	text=2026년 11월 18일 lines=1
+286 315 84 18	text=0.034 mIU/l lines=1
+322 335 48 18	text=범위 아래 lines=1
+32 375 63 18	text=Kreatinin lines=1
+32 395 211 18	text=2026년 11월 18일, 82 µmol/l에서 변환됨 lines=1
+291 375 79 18	text=0.93 mg/dl lines=1
+333 395 37 18	text=범위 내 lines=1
+32 435 25 18	text=INR lines=1
+32 455 92 18	text=2026년 11월 18일 lines=1
+336 435 34 18	text=1.02 lines=1
+333 455 37 18	text=범위 내 lines=1
+32 495 114 18	text=LDL-Cholesterin lines=1
+32 515 97 18	text=2026년 10월 28일 lines=1
+296 495 74 18	text=124 mg/dl lines=1
+333 515 37 18	text=범위 위 lines=1
+32 555 114 18	text=LDL-Cholesterin lines=1
+32 575 90 18	text=2026년 8월 12일 lines=1
+296 555 74 18	text=112 mg/dl lines=1
+333 575 37 18	text=범위 내 lines=1
+32 615 114 18	text=LDL-Cholesterin lines=1
+32 635 85 18	text=2026년 5월 4일 lines=1
+296 615 74 18	text=118 mg/dl lines=1
+333 635 37 18	text=범위 위 lines=1
+32 675 114 18	text=LDL-Cholesterin lines=1
+32 695 90 18	text=2026년 1월 20일 lines=1
+296 675 74 18	text=109 mg/dl lines=1
+333 695 37 18	text=범위 내 lines=1
+32 735 114 18	text=LDL-Cholesterin lines=1
+32 755 92 18	text=2025년 6월 20일 lines=1
+296 735 74 18	text=104 mg/dl lines=1
+333 755 37 18	text=범위 내 lines=1
+32 795 0 18	lines=1
+32 815 92 18	text=2025년 6월 20일 lines=1
+293 805 77 18	text=4.1 mmol/l lines=1
+167 71 67 25	text=검사 결과 lines=1

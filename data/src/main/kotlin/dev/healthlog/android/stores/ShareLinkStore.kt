@@ -26,6 +26,10 @@ class ShareLinkStore(private val repo: ShareLinkRepository, private val capabili
     var error: String? by mutableStateOf(null)
         private set
 
+    /** The refusal behind [error] of the last new link. */
+    var failure: HLError? by mutableStateOf(null)
+        private set
+
     /** The new link with its token, its words and its picture. Shown once. */
     private var fresh: ShareLinkDTO? by mutableStateOf(null)
 
@@ -90,6 +94,7 @@ class ShareLinkStore(private val repo: ShareLinkRepository, private val capabili
     suspend fun create(body: CreateShareLinkBody): Boolean {
         isCreating = true
         error = null
+        this.failure = null
         try {
             fresh = repo.create(body, elevation = stepUp.take())
             load()
@@ -97,6 +102,7 @@ class ShareLinkStore(private val repo: ShareLinkRepository, private val capabili
         } catch (cancellation: CancellationException) {
             throw cancellation
         } catch (failure: Exception) {
+            this.failure = failure as? HLError
             error = when {
                 failure is ShareLinkError -> failure.userFacingDescription
                 failure is HLError && stepUp.requestIfProofRefusal(failure) -> StepUpRetry.requiredMessage
@@ -138,6 +144,7 @@ class ShareLinkStore(private val repo: ShareLinkRepository, private val capabili
         isLoading = false
         isCreating = false
         error = null
+        failure = null
         stepUp.cancel()
     }
 

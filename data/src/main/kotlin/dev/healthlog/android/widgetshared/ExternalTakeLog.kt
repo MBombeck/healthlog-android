@@ -3,6 +3,7 @@ package dev.healthlog.android.widgetshared
 import dev.healthlog.android.cache.writeWhole
 import dev.healthlog.android.repositories.MedicationAlreadyTaken
 import dev.healthlog.android.repositories.ReminderIntakeReceipt
+import dev.healthlog.android.repositories.UnansweredIntake
 import dev.healthlog.android.util.HLClock
 import dev.healthlog.android.util.HLError
 import dev.healthlog.android.util.WireDate
@@ -31,14 +32,19 @@ class ExternalTakeLog(private val url: File?) {
     }
 
     /** What finds the row again: its id, or the key of a write that still waits. */
-    data class Binding(val rowID: String?, val idempotencyKey: String?) {
+    data class Binding(
+        val rowID: String?,
+        val idempotencyKey: String?,
+        /** The version the answer to the write named. An edit since then keeps the key. */
+        val syncVersion: Int? = null,
+    ) {
         val isEmpty: Boolean
             get() = rowID.isNullOrEmpty() && idempotencyKey.isNullOrEmpty()
 
         companion object {
             /** Null when nothing was written, or the dose is somebody else's. */
             fun forCommit(error: Throwable?, receipt: ReminderIntakeReceipt?, idempotencyKey: String): Binding? = when {
-                error == null -> Binding(rowID = receipt?.rowID, idempotencyKey = idempotencyKey)
+                error == null -> Binding(rowID = receipt?.rowID, idempotencyKey = idempotencyKey, syncVersion = receipt?.syncVersion)
                 error is MedicationAlreadyTaken -> null
                 error is HLError && error.shouldPersistToOutbox -> Binding(rowID = null, idempotencyKey = idempotencyKey)
                 else -> null
@@ -54,17 +60,35 @@ class ExternalTakeLog(private val url: File?) {
         val at: WireDate,
         val rowID: String? = null,
         val idempotencyKey: String? = null,
+        val syncVersion: Int? = null,
+        /** When the dose was taken, as it was sent. */
+        val takenAt: WireDate? = null,
     ) {
-        val binding: Binding
-            get() = Binding(rowID = rowID, idempotencyKey = idempotencyKey)
+        /** What the undo has to prove. Null for an entry that says less: such a dose is never offered. */
+        internal val ownMark: UnansweredIntake?
+            get() = if (idempotencyKey == null || takenAt == null) {
+                null
+            } else {
+                UnansweredIntake(
+                    medicationId, idempotencyKey, rowId = rowID, slotAt = scheduledFor, takenAt = takenAt, isAnswered = rowID != null, syncVersion = syncVersion,
+                )
+            }
     }
 
     /** Without a binding nothing is noted. */
-    fun record(medicationId: String, scheduledFor: Instant, source: String, binding: Binding?, now: Instant = HLClock.now()) {
+    fun record(
+        medicationId: String,
+        scheduledFor: Instant,
+        source: String,
+        binding: Binding?,
+        takenAt: Instant,
+        now: Instant = HLClock.now(),
+    ) {
         if (binding == null || binding.isEmpty) return
         synchronized(lock) {
             val others = read().filterNot { it.medicationId == medicationId && abs(it.scheduledFor.timeIntervalSince(scheduledFor)) < 1 }
-            write((others + Entry(medicationId, scheduledFor, source, now, binding.rowID, binding.idempotencyKey)).takeLast(capacity))
+            val entry = Entry(medicationId, scheduledFor, source, now, binding.rowID, binding.idempotencyKey, binding.syncVersion, takenAt)
+            write((others + entry).takeLast(capacity))
         }
     }
 

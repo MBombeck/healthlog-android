@@ -36,7 +36,8 @@
 279 309 91 34	role=button label=10:41 AM actionable=True
 32 400 338 20	id=med.intake_form.dose role=textField label=250 mg value=250 mg actionable=True
 32 440 338 33	role=staticText label=Pre-filled with the planned dose. Change it only if you took a different amount.
-32 477 299 15	id=med.intake_form.counts_for role=staticText label=Recorded as an extra dose, outside the schedule.
+32 497 338 44	id=med.intake_form.count_near role=switch label=Count it for the 8:00 AM dose value=1 actionable=True
+32 557 225 15	id=med.intake_form.counts_for role=staticText label=Counts for the 8:00 AM dose, as late.
 160 90 82 20	role=staticText label=Log intake heading=True
 16 78 44 44	id=hl.sheet.close role=button label=Cancel actionable=True
 342 78 44 44	id=med.intake_form.save role=button label=Take actionable=True
@@ -98,7 +99,8 @@
 291 316 67 20	text=10:41 AM lines=1
 32 400 338 20	text=250 mg lines=1
 32 440 338 33	text=Pre-filled with the planned dose. Change it only if you took a different amount. lines=2
-32 477 299 15	text=Recorded as an extra dose, outside the schedule. lines=1
+32 510 207 18	text=Count it for the 8:00 AM dose lines=1
+32 557 225 15	text=Counts for the 8:00 AM dose, as late. lines=1
 160 90 82 20	text=Log intake lines=1
 # germanLargestFont
 16 -276 259 49	role=staticText label=Medikamente heading=True
@@ -138,7 +140,8 @@
 236 361 86 43	role=button label=10:41 actionable=True
 32 467 338 35	id=med.intake_form.dose role=textField label=250 mg value=250 mg actionable=True
 32 517 338 134	role=staticText label=Vorbelegt mit der geplanten Dosis. Ändere sie nur, wenn du eine andere Menge genommen hast.
-32 655 338 64	id=med.intake_form.counts_for role=staticText label=Wird als zusätzliche Dosis außerhalb des Plans erfasst.
+32 675 338 68	id=med.intake_form.count_near role=switch label=Für die Dosis um 08:00 zählen value=1 actionable=True
+32 759 338 64	id=med.intake_form.counts_for role=staticText label=Zählt für die Dosis um 08:00, als verspätet.
 125 90 152 20	role=staticText label=Einnahme erfassen heading=True
 16 78 44 44	id=hl.sheet.close role=button label=Abbrechen actionable=True
 342 78 44 44	id=med.intake_form.save role=button label=Einnehmen actionable=True
@@ -207,7 +210,8 @@
 248 365 62 35	text=10:41 lines=1
 32 467 338 35	text=250 mg lines=1
 32 517 338 134	text=Vorbelegt mit der geplanten Dosis. Ändere sie nur, wenn du eine andere Menge genommen hast. lines=4
-32 655 338 64	text=Wird als zusätzliche Dosis außerhalb des Plans erfasst. lines=2
+32 675 265 68	text=Für die Dosis um 08:00 zählen lines=2
+32 759 338 64	text=Zählt für die Dosis um 08:00, als verspätet. lines=2
 125 90 152 20	text=Einnahme erfassen lines=1
 # germanLight
 16 74 214 41	role=staticText label=Medikamente heading=True
@@ -247,7 +251,8 @@
 308 309 62 34	role=button label=10:41 actionable=True
 32 400 338 20	id=med.intake_form.dose role=textField label=250 mg value=250 mg actionable=True
 32 440 338 33	role=staticText label=Vorbelegt mit der geplanten Dosis. Ändere sie nur, wenn du eine andere Menge genommen hast.
-32 477 333 15	id=med.intake_form.counts_for role=staticText label=Wird als zusätzliche Dosis außerhalb des Plans erfasst.
+32 497 338 44	id=med.intake_form.count_near role=switch label=Für die Dosis um 08:00 zählen value=1 actionable=True
+32 557 260 15	id=med.intake_form.counts_for role=staticText label=Zählt für die Dosis um 08:00, als verspätet.
 125 90 152 20	role=staticText label=Einnahme erfassen heading=True
 16 78 44 44	id=hl.sheet.close role=button label=Abbrechen actionable=True
 342 78 44 44	id=med.intake_form.save role=button label=Einnehmen actionable=True
@@ -309,7 +314,8 @@
 320 316 38 20	text=10:41 lines=1
 32 400 338 20	text=250 mg lines=1
 32 440 338 33	text=Vorbelegt mit der geplanten Dosis. Ändere sie nur, wenn du eine andere Menge genommen hast. lines=2
-32 477 333 15	text=Wird als zusätzliche Dosis außerhalb des Plans erfasst. lines=1
+32 510 213 18	text=Für die Dosis um 08:00 zählen lines=1
+32 557 260 15	text=Zählt für die Dosis um 08:00, als verspätet. lines=1
 125 90 152 20	text=Einnahme erfassen lines=1
 # koreanLight
 16 74 63 50	role=staticText label=복약 heading=True
@@ -349,7 +355,8 @@
 272 309 98 34	role=button label=오전 10:41 actionable=True
 32 402 338 20	id=med.intake_form.dose role=textField label=250 mg value=250 mg actionable=True
 32 440 338 37	role=staticText label=계획된 용량이 채워져 있어요. 다른 양을 복용했을 때만 바꾸세요.
-32 481 176 19	id=med.intake_form.counts_for role=staticText label=일정 외 추가 복용으로 기록돼요.
+32 501 338 44	id=med.intake_form.count_near role=switch label=오전 8:00 복용분으로 기록 value=1 actionable=True
+32 561 288 19	id=med.intake_form.counts_for role=staticText label=오전 8:00 복용분으로, 늦게 복용한 것으로 기록돼요.
 167 87 67 25	role=staticText label=복용 기록 heading=True
 16 78 44 44	id=hl.sheet.close role=button label=취소 actionable=True
 342 78 44 44	id=med.intake_form.save role=button label=복용 actionable=True
@@ -411,5 +418,6 @@
 284 314 74 25	text=오전 10:41 lines=1
 32 402 338 20	text=250 mg lines=1
 32 440 338 37	text=계획된 용량이 채워져 있어요. 다른 양을 복용했을 때만 바꾸세요. lines=2
-32 481 176 19	text=일정 외 추가 복용으로 기록돼요. lines=1
+32 512 168 22	text=오전 8:00 복용분으로 기록 lines=1
+32 561 288 19	text=오전 8:00 복용분으로, 늦게 복용한 것으로 기록돼요. lines=1
 167 87 67 25	text=복용 기록 lines=1

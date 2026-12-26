@@ -1,7 +1,9 @@
 package dev.healthlog.android.screens.medications
 
+import dev.healthlog.android.models.MedicationDoseWindowDTO
 import dev.healthlog.android.models.MedicationScheduleDTO
 import dev.healthlog.android.models.ScheduleEntry
+import dev.healthlog.android.models.TimeOfDay
 
 /**
  * The web keeps several rows per medication, the editor here one cadence over
@@ -22,6 +24,43 @@ object MedicationScheduleRows {
         }
         return map
     }
+
+    /**
+     * The rows once times of the form were moved ([moves]: the stored time to the one it stands at now, for every time
+     * that is still there). Everything a write reads by the time then goes along: label, dose, units and window. A time
+     * that was taken out makes room for one moved onto it, and keeps what it had should it be set again.
+     */
+    fun moved(entries: List<ScheduleEntry>, moves: Map<TimeOfDay, TimeOfDay>): List<ScheduleEntry> {
+        val taken = moves.values.toSet()
+        return entries.mapNotNull { entry ->
+            val times = entry.effectiveTimes.mapNotNull { moves[it] ?: it.takeIf { own -> own !in taken } }
+            if (times.isEmpty()) null else entry.copy(timesOfDay = times, doseWindows = movedWindows(entry.doseWindows, moves))
+        }
+    }
+
+    /** The windows of the times, each moved by as many minutes as its time. One ends with the day: the server takes none across midnight. */
+    fun movedWindows(windows: List<MedicationDoseWindowDTO>?, moves: Map<TimeOfDay, TimeOfDay>): List<MedicationDoseWindowDTO>? {
+        val taken = moves.values.toSet()
+        return windows?.mapNotNull { window ->
+            val from = TimeOfDay.parse(window.timeOfDay) ?: return@mapNotNull window
+            val to = moves[from] ?: return@mapNotNull window.takeIf { from !in taken }
+            val by = to.minutes - from.minutes
+            fun shifted(time: String) = TimeOfDay.parse(time)?.let { clock((it.minutes + by).coerceIn(0, LAST_MINUTE)) } ?: time
+            if (by == 0) window else MedicationDoseWindowDTO(timeOfDay = clock(to.minutes), start = shifted(window.start), end = shifted(window.end))
+        }?.ifEmpty { null }
+    }
+
+    /** The same for what the form holds by `HH:mm`, such as a choice of units not saved yet. */
+    fun <Value> movedSlots(slots: Map<String, Value>, moves: Map<TimeOfDay, TimeOfDay>): Map<String, Value> {
+        val keys = moves.entries.associate { (from, to) -> clock(from.minutes) to clock(to.minutes) }
+        val left = slots.filterKeys { it !in keys && it !in keys.values }
+        return left + slots.filterKeys { it in keys }.mapKeys { keys.getValue(it.key) }
+    }
+
+    private const val LAST_MINUTE = 24 * 60 - 1
+    private val TimeOfDay.minutes: Int get() = hour * 60 + minute
+
+    private fun clock(minutes: Int): String = MedicationFormLogic.formatTime(TimeOfDay(hour = minutes / 60, minute = minutes % 60))
 
     /**
      * One cadence, and no time in two rows. A rule read only in part is no

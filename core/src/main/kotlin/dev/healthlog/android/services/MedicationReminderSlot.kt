@@ -27,8 +27,8 @@ object MedicationReminderSlot {
      */
     fun accountSlot(
         deliveredAt: Instant,
-        deviceTimeZone: ZoneId = HLClock.zone(),
-        accountTimeZone: ZoneId = ProfileTimeZoneBox.shared.current,
+        deviceTimeZone: ZoneId = HLClock.deviceZone(),
+        accountTimeZone: ZoneId = ProfileTimeZoneBox.shared.account,
     ): Instant {
         if (sameOffset(deliveredAt, deviceTimeZone, accountTimeZone)) return deliveredAt
         val clock = deliveredAt.atZone(deviceTimeZone)
@@ -63,8 +63,8 @@ object MedicationReminderSlot {
      */
     fun booking(
         deliveredAt: Instant,
-        deviceTimeZone: ZoneId = HLClock.zone(),
-        accountTimeZone: ZoneId = ProfileTimeZoneBox.shared.current,
+        deviceTimeZone: ZoneId = HLClock.deviceZone(),
+        accountTimeZone: ZoneId = ProfileTimeZoneBox.shared.account,
     ): Booking {
         val pin = foreignZonePin(deliveredAt, deviceTimeZone, accountTimeZone) ?: return Booking(scheduledFor = deliveredAt, pin = null)
         return Booking(scheduledFor = pin, pin = pin)

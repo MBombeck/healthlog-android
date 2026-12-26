@@ -23,6 +23,8 @@ import dev.healthlog.android.designsystem.HLRowStatus
 import dev.healthlog.android.designsystem.HLTimeFormat
 import dev.healthlog.android.designsystem.localizedString
 import dev.healthlog.android.stores.AppContainer
+import dev.healthlog.android.util.Calendar
+import dev.healthlog.android.util.HLClock
 import dev.healthlog.android.util.Task
 import dev.healthlog.android.util.UserDefaults
 import dev.healthlog.android.util.rounded
@@ -62,7 +64,11 @@ fun ReminderLogScreen(container: AppContainer, onBack: () -> Unit) = HLNavigatio
     }
 }
 
-private fun moment(at: Instant): String = "${HLDateFormat.dayMonth(at)}, ${HLTimeFormat.time(at, UserDefaults.standard)}"
+/** On the clock of this phone: that is the one it rings by. */
+private fun moment(at: Instant): String {
+    val zone = HLClock.deviceZone()
+    return "${HLDateFormat.dayMonth(at, calendar = Calendar(zone))}, ${HLTimeFormat.shortTime(at, HLTimeFormat.current(UserDefaults.standard).formattingLocale, zone)}"
+}
 
 /** "+3 s", "+12 min". */
 @Composable

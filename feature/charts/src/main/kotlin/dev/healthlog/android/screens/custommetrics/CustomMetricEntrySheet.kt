@@ -11,8 +11,10 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.platform.testTag
+import dev.healthlog.android.designsystem.DatePicker
 import dev.healthlog.android.designsystem.HLForm
 import dev.healthlog.android.designsystem.HLFormErrorText
+import dev.healthlog.android.designsystem.HLRowTitle
 import dev.healthlog.android.designsystem.HLSectionHeader
 import dev.healthlog.android.designsystem.HLSheetAction
 import dev.healthlog.android.designsystem.HLSheetScaffold
@@ -33,14 +35,15 @@ import dev.healthlog.android.models.custommetrics.CustomMetricValidation
 import dev.healthlog.android.models.custommetrics.targetBandDescription
 import dev.healthlog.android.models.entryValue
 import dev.healthlog.android.screens.labs.LabsDateFormat
-import dev.healthlog.android.screens.measure.EntryDatePicker
 import dev.healthlog.android.stores.CustomMetricsStore
 import dev.healthlog.android.util.HLClock
 import dev.healthlog.android.util.LocaleDecimalParser
+import dev.healthlog.android.util.ProfileDay
 import dev.healthlog.android.util.characterCount
 import dev.healthlog.android.util.iso8601Fractional
 import dev.healthlog.android.util.localized
 import java.time.Instant
+import java.time.ZoneId
 
 /** The `@State` of the form. */
 internal class CustomMetricEntryState(private val store: CustomMetricsStore, val metric: CustomMetricDTO, private val existing: CustomMetricEntryDTO?) {
@@ -56,6 +59,12 @@ internal class CustomMetricEntryState(private val store: CustomMetricsStore, val
 
     /** Nothing is measured in the future; a value that says so already keeps its time. */
     val measuredAtBound: Instant = maxOf(now, initialMeasuredAt)
+
+    /** The zone of the account when the form opened. One that changes meanwhile moves neither its text nor its time. */
+    val timeZone: ZoneId = ProfileDay.timeZone
+
+    /** The moment that is being corrected, null for a new value. */
+    val storedMeasuredAt: Instant? = initialMeasuredAt.takeIf { existing != null }
 
     val isEditing: Boolean get() = existing != null
 
@@ -91,7 +100,11 @@ internal class CustomMetricEntryState(private val store: CustomMetricsStore, val
 /** Logs a value of an own metric, or corrects the one in [existing]. The unit is shown and not asked: the server writes it to the value. */
 @Composable
 fun CustomMetricEntrySheet(store: CustomMetricsStore, metric: CustomMetricDTO, existing: CustomMetricEntryDTO? = null) {
-    val state = remember(metric.id, existing?.id) { CustomMetricEntryState(store, metric, existing) }
+    CustomMetricEntrySheet(remember(metric.id, existing?.id) { CustomMetricEntryState(store, metric, existing) })
+}
+
+@Composable
+internal fun CustomMetricEntrySheet(state: CustomMetricEntryState) {
     HLSheetScaffold(
         localizedString(if (state.isEditing) "customMetric.entry.edit.title" else "customMetric.entry.add.title"),
         action = if (state.isEditing) HLSheetAction.save(state.canSave) { state.save() } else HLSheetAction.add(state.canSave) { state.save() },
@@ -115,7 +128,9 @@ private fun CustomMetricEntryState.Content() = HLForm {
         }
     }
     Section(header = { HLSectionHeader(localizedString("customMetric.entry.measuredAt.section")) }) {
-        EntryDatePicker(localizedString("customMetric.entry.measuredAt.label"), measuredAt, { measuredAt = it }, measuredAtBound, "customMetric.entry.measuredAt.picker")
+        DatePicker(
+            measuredAt, { measuredAt = it }, Modifier.testTag("customMetric.entry.measuredAt.picker"), latest = measuredAtBound, zone = timeZone, stored = storedMeasuredAt,
+        ) { HLRowTitle(localizedString("customMetric.entry.measuredAt.label")) }
     }
     Section(header = { HLSectionHeader(localizedString("customMetric.entry.note.section")) }) {
         TextField(localizedString("customMetric.entry.note"), note, { note = it }, Modifier.testTag("customMetric.entry.note"), growsVertically = true, minLines = 2, maxLines = 5)
@@ -127,4 +142,3 @@ private fun CustomMetricEntryState.Content() = HLForm {
 // inlined: initialValueText, parsedValue, unitForDisplay: initialValueText, value and unit of the state
 // inlined: isSaving: HLSheetActionRunner runs one save at a time
 // inlined: focusedField, Field: HlFocusOnSettle
-// inlined: HLRowTitle: DatePicker writes the title of its row

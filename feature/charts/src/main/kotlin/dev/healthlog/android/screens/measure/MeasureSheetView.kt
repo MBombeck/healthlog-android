@@ -33,6 +33,7 @@ import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.unit.dp
 import dev.healthlog.android.designsystem.Circle
+import dev.healthlog.android.designsystem.DatePicker
 import dev.healthlog.android.designsystem.Font
 import dev.healthlog.android.designsystem.HLAdaptiveStack
 import dev.healthlog.android.designsystem.HLColor
@@ -41,6 +42,7 @@ import dev.healthlog.android.designsystem.HLForm
 import dev.healthlog.android.designsystem.HLFormErrorText
 import dev.healthlog.android.designsystem.HLFormPicker
 import dev.healthlog.android.designsystem.HLIconSize
+import dev.healthlog.android.designsystem.HLRowTitle
 import dev.healthlog.android.designsystem.HLSectionHeader
 import dev.healthlog.android.designsystem.HLSheetAction
 import dev.healthlog.android.designsystem.HLSheetScaffold
@@ -80,10 +82,12 @@ import dev.healthlog.android.stores.measurementsStore
 import dev.healthlog.android.util.observed
 import dev.healthlog.android.util.HLClock
 import dev.healthlog.android.util.HLError
+import dev.healthlog.android.util.ProfileDay
 import dev.healthlog.android.util.Task
 import dev.healthlog.android.util.UserDefaults
 import dev.healthlog.android.util.fromRawValue
 import java.time.Instant
+import java.time.ZoneId
 
 object MeasureSheetView {
     /** Every kind here has an arm in the body of the create; one without would be an invitation the app cannot keep. */
@@ -103,11 +107,10 @@ object MeasureSheetView {
         val example = MeasurePlaceholder.examples[kind]
         return if (transform.rescales && example != null) transform.formatted(example.value) ?: MeasurePlaceholder.text(kind) else MeasurePlaceholder.text(kind)
     }
-
-    /** One of two fields beside each other. */
-    @Composable
-    internal fun half(row: RowScope?): Modifier = if (row == null) Modifier else with(row) { Modifier.weight(1f) }
 }
+
+/** One of two fields beside each other. */
+internal fun Modifier.half(row: RowScope?): Modifier = if (row == null) this else with(row) { this@half.weight(1f) }
 
 /** The `@State` of the sheet. What it does with it lies in the two files beside this one, as in Swift. */
 class MeasureSheetState(
@@ -128,6 +131,9 @@ class MeasureSheetState(
     var painScore by mutableIntStateOf(0)
     var note by mutableStateOf("")
     var recordedAt: Instant by mutableStateOf(HLClock.now())
+
+    /** The zone of the account when the form opened. One that changes meanwhile moves neither its text nor its time. */
+    internal val timeZone: ZoneId = ProfileDay.timeZone
 
     /** Nothing is measured in the future. */
     internal var recordedAtBound: Instant by mutableStateOf(recordedAt)
@@ -250,7 +256,9 @@ private fun MeasureSheetState.Fields(modifier: Modifier) = HLForm(modifier) {
         }
     }
     Section(header = { HLSectionHeader(localizedString("measurement.form.recordedAt.section")) }) {
-        EntryDatePicker(localizedString("measurement.form.recordedAt.label"), recordedAt, { recordedAt = it }, recordedAtBound, "measure-sheet.recordedAt.picker")
+        DatePicker(recordedAt, { recordedAt = it }, Modifier.testTag("measure-sheet.recordedAt.picker"), latest = recordedAtBound, zone = timeZone) {
+            HLRowTitle(localizedString("measurement.form.recordedAt.label"))
+        }
     }
     Section(header = { HLSectionHeader(localizedString("Note")) }) {
         TextField(localizedString("Optional"), note, { note = it }, Modifier.testTag("measure-sheet.note"), growsVertically = true, minLines = 2, maxLines = 4)
@@ -268,11 +276,11 @@ private fun MeasureSheetState.BloodPressureFields(focus: FocusRequester) {
     val unit = units.bloodPressure.unitSuffix
     HLAdaptiveStack { row ->
         HLNumericField(
-            localizedString("Systolic"), placeholders.systolic, systolic, { systolic = it }, "measure-sheet.systolic.field", MeasureSheetView.half(row),
+            localizedString("Systolic"), placeholders.systolic, systolic, { systolic = it }, "measure-sheet.systolic.field", Modifier.half(row),
             spokenUnit = unit, focus = focus, hasNext = true,
         )
         if (row != null) Text("/", foregroundStyle = HLText.secondary)
-        HLNumericField(localizedString("Diastolic"), placeholders.diastolic, diastolic, { diastolic = it }, "measure-sheet.diastolic.field", MeasureSheetView.half(row), unit = unit)
+        HLNumericField(localizedString("Diastolic"), placeholders.diastolic, diastolic, { diastolic = it }, "measure-sheet.diastolic.field", Modifier.half(row), unit = unit)
     }
     systolicErrorMessage?.let { InlineRangeError(it, "measure-sheet.systolic.error") }
     diastolicErrorMessage?.let { InlineRangeError(it, "measure-sheet.diastolic.error") }

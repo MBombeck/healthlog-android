@@ -38,7 +38,7 @@ data class DoseAlarm(
         get() = "$medicationId@${occurrence.epochSecond}"
 
     /** Which slot an answer to it names. The server's own time stands as it is, one from the plan moves into the zone of the account. */
-    fun booking(deviceTimeZone: ZoneId = HLClock.zone(), accountTimeZone: ZoneId = ProfileTimeZoneBox.shared.current): MedicationReminderSlot.Booking =
+    fun booking(deviceTimeZone: ZoneId = HLClock.deviceZone(), accountTimeZone: ZoneId = ProfileTimeZoneBox.shared.account): MedicationReminderSlot.Booking =
         if (isServerSlot) {
             MedicationReminderSlot.Booking(scheduledFor = occurrence, pin = null)
         } else {

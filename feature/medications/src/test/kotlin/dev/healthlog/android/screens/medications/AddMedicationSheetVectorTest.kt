@@ -143,7 +143,13 @@ class AddMedicationSheetVectorTest {
             )
             val names = setOf("name", "steps", "device", "account", "served", "now")
             assertEquals("a key of the row is compared with nothing", names + here.keys, row.keys)
-            here.filter { (key, value) -> canonical(value) != canonical(row.getValue(key)) }
+            // The day of the year is read in the zone it was picked in, the one of the account. iOS reads it on the clock of the phone.
+            val isAway = row.text("device") != row.text("account")
+            val day = state.cadenceSub.yearlyDate.atZone(ZoneId.of(row.text("account")))
+            val yearly = "BYMONTH=${day.monthValue};BYMONTHDAY=${day.dayOfMonth}"
+            check(yearlyDay.findAll(canonical(here.getValue("bodies"))).all { it.value == yearly }) { "${row.text("name")}: picked $yearly" }
+            fun compared(value: JsonElement) = canonical(value).let { if (isAway) yearlyDay.replace(it, "") else it }
+            here.filter { (key, value) -> compared(value) != compared(row.getValue(key)) }
                 .map { (key, value) -> "${row.text("name")}, $key: iOS ${canonical(row.getValue(key))}, here ${canonical(value)}   after ${row["steps"]}" }
         }
         assertEquals("${differences.size} differ", "", differences.take(8).joinToString("\n"))
@@ -164,6 +170,8 @@ class AddMedicationSheetVectorTest {
     }
 
     /** One text for equal contents: keys in order, 1 and 1.0 the same, and a key with null as a missing one. */
+    private val yearlyDay = Regex("BYMONTH=\\d+;BYMONTHDAY=\\d+")
+
     private fun canonical(element: JsonElement): String = when (element) {
         is JsonObject -> element.filterValues { it !is JsonNull }.toSortedMap().entries.joinToString(",", "{", "}") { "${it.key}:${canonical(it.value)}" }
         is JsonArray -> element.joinToString(",", "[", "]") { canonical(it) }

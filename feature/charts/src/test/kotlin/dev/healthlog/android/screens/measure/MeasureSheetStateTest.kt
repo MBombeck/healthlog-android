@@ -100,6 +100,14 @@ class MeasureSheetStateTest : ScreensTest() {
         assertEquals(GlucoseContext.bedtime, sheet.glucoseContext)
     }
 
+    @Test
+    fun `the usual context goes by the zone the form opened in`() {
+        val sheet = MeasurementsWorld().sheet(MetricKind.glucose)
+        sheet.recordedAt = Instant.parse("2026-11-30T12:00:00Z")
+        clocks(account = java.time.ZoneId.of("America/New_York"), phone = berlin)
+        assertEquals("13:00 in Berlin, not 07:00 in New York", GlucoseContext.afterMeal, sheet.glucoseContext)
+    }
+
     // MARK: - The second reading of the week
 
     private fun week(status: String, step: String?) = """{"week":{"id":"w1","status":"$status","plannedDays":7,"dayIndexToday":2,"timeZone":"Europe/Berlin","days":[],

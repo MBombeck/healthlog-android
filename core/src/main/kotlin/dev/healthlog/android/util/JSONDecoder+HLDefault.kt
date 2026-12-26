@@ -42,6 +42,14 @@ object WireDateSerializer : KSerializer<Instant> {
     override fun serialize(encoder: Encoder, value: Instant) = encoder.encodeString(iso8601(value))
 }
 
+/** An instant to the millisecond where it has parts of a second. Whole seconds look as [WireDateSerializer] writes them. */
+object SlotDateSerializer : KSerializer<Instant> {
+    override val descriptor = PrimitiveSerialDescriptor("dev.healthlog.SlotDate", PrimitiveKind.STRING)
+    override fun deserialize(decoder: Decoder): Instant = WireDateSerializer.deserialize(decoder)
+    override fun serialize(encoder: Encoder, value: Instant) = encoder.encodeString(text(value))
+    fun text(value: Instant): String = if (value.nano == 0) iso8601(value) else value.truncatedTo(ChronoUnit.MILLIS).toString()
+}
+
 /** `ISO8601DateFormatter.plain.string(from:)`. `Instant.toString()` would add the fraction. */
 fun iso8601(date: Instant): String = date.truncatedTo(ChronoUnit.SECONDS).toString()
 

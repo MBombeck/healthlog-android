@@ -56,6 +56,14 @@ class MeasurementsWorld(
     /** The status of every write. */
     var writeStatus = 200
 
+    /** The values of the own metric by id and time, the newest first, given out in pages. Null: the usual forty. */
+    @Volatile
+    var ownValues: List<Pair<String, Instant>>? = null
+
+    /** Nights as the server gives them out: one with a nap, a day of naps alone, and one without. */
+    @Volatile
+    var hasNights = false
+
     /** The answer of the blood pressure week. */
     var week = """{"week":null}"""
 
@@ -106,7 +114,7 @@ class MeasurementsWorld(
         path.startsWith("measurements/blood-pressure/home-week") -> week
         path == "auth/me" -> """{"id":"user","ai":{"capabilities":{}}}"""
         path == "custom-metrics" -> metrics()
-        path == "custom-metrics/grip/entries" -> entries()
+        path == "custom-metrics/grip/entries" -> ownValues?.let { page(it, url) } ?: entries()
         path.startsWith("custom-metrics/") && path.endsWith("/entries") -> """{"entries":[],"meta":{"total":0,"limit":500,"offset":0}}"""
         "SUMMARIES" in url.toString().uppercase() || path.startsWith("analytics") || path.startsWith("insights") -> availability()
         else -> null
@@ -156,7 +164,14 @@ class MeasurementsWorld(
         }.sortedByDescending { it.at }
     }
 
+    private val nights = listOf(
+        Row("n1", "SLEEP_DURATION", 470.0, ago(0, 5, 40), "APPLE_HEALTH", ""","mainAsleepMinutes":430,"napCount":1,"napAsleepMinutes":40"""),
+        Row("n2", "SLEEP_DURATION", 50.0, ago(1, 13, 10), "APPLE_HEALTH", ""","mainAsleepMinutes":null,"napCount":1,"napAsleepMinutes":50"""),
+        Row("n3", "SLEEP_DURATION", 425.0, ago(2, 5, 30), "APPLE_HEALTH", ""","mainAsleepMinutes":425,"napCount":0,"napAsleepMinutes":0"""),
+    )
+
     private fun list(type: String?, source: String?): String {
+        val rows = if (hasNights) nights else rows
         val shown = rows.filter { (type == null || it.type == type) && (source == null || it.source == source) }
         return """{"measurements":[${shown.joinToString(",") { """{"id":"${it.id}","type":"${it.type}","value":${it.value},"measuredAt":"${it.at}","source":"${it.source}"${it.more}}""" }}],
             "meta":{"total":${shown.size},"limit":400,"offset":0}}"""
@@ -184,6 +199,13 @@ class MeasurementsWorld(
              "latest":{"value":47.5,"unit":"kg","measuredAt":"${ago(1, 17)}"},"entryCount":40},
             {"id":"ferritin","name":"Trinkmenge","unit":"l","targetLow":2,"latest":{"value":1.4,"unit":"l","measuredAt":"${ago(0, 7)}"},"entryCount":1},
             {"id":"empty","name":"Schulterbeweglichkeit","unit":"°","targetLow":120}],"meta":{"total":3}}"""
+    }
+
+    private fun page(values: List<Pair<String, Instant>>, url: HttpUrl): String {
+        val offset = url.queryParameter("offset")!!.toInt()
+        val limit = url.queryParameter("limit")!!.toInt()
+        val rows = values.drop(offset).take(limit).joinToString(",") { (id, at) -> """{"id":"$id","customMetricId":"grip","value":47,"unit":"kg","measuredAt":"$at"}""" }
+        return """{"entries":[$rows],"meta":{"total":${values.size},"limit":$limit,"offset":$offset}}"""
     }
 
     private fun entries(): String {

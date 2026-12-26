@@ -122,7 +122,7 @@ platform/src/main/**/services/HealthConnectSync.kt: Health Connect behind Health
 platform/src/main/**/services/HealthPrivacyActivity.kt: Health Connect asks for a page about privacy
 platform/src/main/**/services/HealthSyncNotification.kt: what the sync says outside of the app
 core/src/main/**/util/LocalizedStandardCompare.kt: String.localizedStandardCompare
-feature/charts/src/main/**/screens/measure/EntryTimeZone.kt: a reading is entered in the zone of the account, which iOS does not do yet
+core/src/main/kotlin/dev/healthlog/android/util/WallTime.kt: the times of a day the clocks change, as agreed between server, web and apps; the picker of iOS does it itself
 feature/charts/src/main/**/screens/measurements/MeasurementsDestinations.kt: on iOS each row pushes its page itself
 feature/home/src/main/**/dashboard/DashboardDoors.kt: the pages of other modules the start page opens; the app joins them
 feature/home/src/main/**/dashboard/Redacted.kt: .redacted(reason:)

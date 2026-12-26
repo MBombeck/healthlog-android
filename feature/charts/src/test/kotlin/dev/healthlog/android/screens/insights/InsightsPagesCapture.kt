@@ -153,10 +153,11 @@ class InsightsPagesCapture(variant: CaptureVariant) : ScreenCapture(variant) {
             """{"targets":[{"type":"WEIGHT","label":"Gewicht","current":78.4,"average30":79.1,"trend":"down","unit":"kg","range":{"min":70,"max":80},"classification":{"category":"Im Zielbereich","color":"var(--success)"},"source":"x",
                 "daysInRange7d":7,"daysLogged7d":7,"daysInRange30d":27,"daysLogged30d":30,"lastMetGoalAt":null,"streakDays":9,"insufficientData":false,"consistency7d":[]}],"pageSummary":{"targetsMetThisWeek":1,"totalTargets":1}}"""
                 .takeIf { path == "insights/targets" }
+                ?: """{"effective":{"WEIGHT":{"range":{"greenMin":70,"greenMax":80},"default":{"greenMin":62,"greenMax":81}}},"overrides":{"WEIGHT":{"min":70,"max":80}}}""".takeIf { path == "user/thresholds" }
         },
     ) {
         onNodeWithTag("insights.metric.targetEdit.weight").performClick()
-        show("target-editor.WEIGHT.bounds")
+        show("target-editor.WEIGHT.save")
     }
 
     private fun world(first: (String) -> String? = { null }) =
@@ -180,8 +181,8 @@ class InsightsPagesCapture(variant: CaptureVariant) : ScreenCapture(variant) {
         }
         "analytics/range" -> if (query("type") == "PULSE") """{"delta":-1.2,"deltaPct":-1.9,"range":"30d","trend":"down","unit":"bpm","windowDays":30}""" else null
         "insights/pulse/intraday" -> query("date")?.takeIf { it != "2026-11-30" }?.let {
-            """{"dateKey":"$it","timezone":"Europe/Berlin","bucketMinutes":10,"baseline":null,"baselineSource":null,"resolution":"10min","series":[],"tension":null}"""
-        } ?: """{"dateKey":"2026-11-30","timezone":"Europe/Berlin","bucketMinutes":10,"baseline":58.5,"baselineSource":"resting","resolution":"10min","series":[${
+            """{"dateKey":"$it","timezone":"Europe/Berlin","bucketMinutes":10,"baseline":null,"baselineSource":"none","resolution":"tenMin","series":[],"tension":null}"""
+        } ?: """{"dateKey":"2026-11-30","timezone":"Europe/Berlin","bucketMinutes":10,"baseline":58.5,"baselineSource":"resting","resolution":"tenMin","series":[${
             (0 until 64).filter { it !in 40..44 }.joinToString(",") { val mean = 55 + 14 * exp(-((it - 58) / 9.0) * ((it - 58) / 9.0)) + it % 3; """{"startMinute":${it * 10},"count":6,"mean":$mean,"min":${mean - 4},"max":${mean + 8}}""" }
         }],"tension":null}"""
         "sleep/night" -> """{"data":$NIGHT}"""

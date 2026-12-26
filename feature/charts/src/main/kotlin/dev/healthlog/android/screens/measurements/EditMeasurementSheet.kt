@@ -8,10 +8,12 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.platform.testTag
+import dev.healthlog.android.designsystem.DatePicker
 import dev.healthlog.android.designsystem.HLAdaptiveStack
 import dev.healthlog.android.designsystem.HLForm
 import dev.healthlog.android.designsystem.HLFormErrorText
 import dev.healthlog.android.designsystem.HLFormPicker
+import dev.healthlog.android.designsystem.HLRowTitle
 import dev.healthlog.android.designsystem.HLSectionHeader
 import dev.healthlog.android.designsystem.HLSheetAction
 import dev.healthlog.android.designsystem.HLSheetScaffold
@@ -35,18 +37,20 @@ import dev.healthlog.android.repositories.MeasurementsRepository
 import dev.healthlog.android.repositories.applyingCreatePatch
 import dev.healthlog.android.repositories.completed
 import dev.healthlog.android.repositories.update
-import dev.healthlog.android.screens.measure.EntryDatePicker
 import dev.healthlog.android.screens.measure.HLNumericField
 import dev.healthlog.android.screens.measure.InlineRangeError
 import dev.healthlog.android.screens.measure.MeasureEditPrefill
 import dev.healthlog.android.screens.measure.MeasureEntryConversion
 import dev.healthlog.android.screens.measure.MeasureEntryValidation
 import dev.healthlog.android.screens.measure.MeasureSheetView
+import dev.healthlog.android.screens.measure.half
 import dev.healthlog.android.screens.measure.canonicalBloodPressure
 import dev.healthlog.android.util.HLClock
 import dev.healthlog.android.util.HLError
 import dev.healthlog.android.util.LocaleDecimalParser
+import dev.healthlog.android.util.ProfileDay
 import java.time.Instant
+import java.time.ZoneId
 import kotlinx.coroutines.CancellationException
 
 /** The `@State` of the form, filled from the reading in the unit and with the places its row shows. */
@@ -66,6 +70,9 @@ internal class EditMeasurementSheetState(val measurement: Measurement, private v
     var glucoseContext: GlucoseContext? by mutableStateOf(measurement.glucoseContext)
     var error: HLError? by mutableStateOf(null)
         private set
+
+    /** The zone of the account when the form opened. One that changes meanwhile moves neither its text nor its time. */
+    val timeZone: ZoneId = ProfileDay.timeZone
 
     /** Nothing is measured in the future; a row that says so already keeps its time. */
     val recordedAtBound: Instant = maxOf(HLClock.now(), measurement.recordedAt)
@@ -154,7 +161,11 @@ fun EditMeasurementSheet(
     onSettled: () -> Unit = {},
     onSaved: (Measurement) -> Unit,
 ) {
-    val state = remember(measurement.id) { EditMeasurementSheetState(measurement, units) }
+    EditMeasurementSheet(remember(measurement.id) { EditMeasurementSheetState(measurement, units) }, repo, units, onSettled, onSaved)
+}
+
+@Composable
+internal fun EditMeasurementSheet(state: EditMeasurementSheetState, repo: MeasurementsRepository, units: UnitPreferences, onSettled: () -> Unit = {}, onSaved: (Measurement) -> Unit) {
     HLSheetScaffold(localizedString("Edit"), action = HLSheetAction.save(isEnabled = state.isValid) { state.save(repo, onSettled, onSaved) }, isDirty = state.isDirty) { state.Content(units) }
 }
 
@@ -171,7 +182,9 @@ private fun EditMeasurementSheetState.Content(units: UnitPreferences) = HLForm {
         }
     }
     Section(header = { HLSectionHeader(localizedString("measurement.form.recordedAt.section")) }) {
-        EntryDatePicker(localizedString("measurement.form.recordedAt.label"), recordedAt, { recordedAt = it }, recordedAtBound, "edit-measurement.recordedAt.picker")
+        DatePicker(
+            recordedAt, { recordedAt = it }, Modifier.testTag("edit-measurement.recordedAt.picker"), latest = recordedAtBound, zone = timeZone, stored = measurement.recordedAt,
+        ) { HLRowTitle(localizedString("measurement.form.recordedAt.label")) }
     }
     Section(header = { HLSectionHeader(localizedString("Note")) }) {
         TextField(localizedString("Optional"), note, { note = it }, Modifier.testTag("edit-measurement.note"), growsVertically = true, minLines = 2, maxLines = 4)
@@ -188,11 +201,11 @@ private fun EditMeasurementSheetState.ValueFields(units: UnitPreferences, focus:
         val unit = units.bloodPressure.unitSuffix
         HLAdaptiveStack { row ->
             HLNumericField(
-                localizedString("Systolic"), placeholders.systolic, systolicText, { systolicText = it }, "edit-measurement.systolic.field", MeasureSheetView.half(row),
+                localizedString("Systolic"), placeholders.systolic, systolicText, { systolicText = it }, "edit-measurement.systolic.field", Modifier.half(row),
                 spokenUnit = unit, focus = focus, hasNext = true,
             )
             if (row != null) Text("/", foregroundStyle = HLText.secondary)
-            HLNumericField(localizedString("Diastolic"), placeholders.diastolic, diastolicText, { diastolicText = it }, "edit-measurement.diastolic.field", MeasureSheetView.half(row), unit = unit)
+            HLNumericField(localizedString("Diastolic"), placeholders.diastolic, diastolicText, { diastolicText = it }, "edit-measurement.diastolic.field", Modifier.half(row), unit = unit)
         }
         systolicErrorMessage?.let { InlineRangeError(it, "edit-measurement.systolic.error") }
         diastolicErrorMessage?.let { InlineRangeError(it, "edit-measurement.diastolic.error") }
@@ -210,5 +223,4 @@ private fun EditMeasurementSheetState.ValueFields(units: UnitPreferences, focus:
 // inlined: isSaving: HLSheetActionRunner runs one save at a time
 // inlined: focusedField, Field: HlFocusOnSettle; the keyboard itself leads from the upper to the lower value
 // inlined: parsed, inlineRangeError: in newValue, and InlineRangeError
-// inlined: HLRowTitle: HLFormPicker and DatePicker
 // inlined: hlText, role rowStatus 0 of 1: InlineRangeError

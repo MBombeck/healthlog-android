@@ -8,7 +8,7 @@ import java.time.ZoneId
  * again. iOS listens for `NSSystemTimeZoneDidChange`; the app calls the
  * function this answers when Android sends `ACTION_TIMEZONE_CHANGED`.
  */
-fun MedicationsStore.startObservingSystemTimeZoneChanges(currentTimeZone: () -> ZoneId = { HLClock.zone() }): () -> Unit {
+fun MedicationsStore.startObservingSystemTimeZoneChanges(currentTimeZone: () -> ZoneId = { HLClock.deviceZone() }): () -> Unit {
     val memo = SystemTimeZoneMemo(currentTimeZone())
     return { if (memo.isChange(to = currentTimeZone())) reconcileSpeziSchedulerIfAvailable() }
 }

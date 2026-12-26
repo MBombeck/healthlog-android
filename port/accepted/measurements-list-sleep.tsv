@@ -1,0 +1,128 @@
+# englishDark
+56 140 318 20	id=measurements.list.search role=textField label=Search measurement actionable=True
+16 180 44 32	role=button label=All actionable=True selected=True
+68 180 112 32	role=button label=Apple Health actionable=True
+32 228 338 44	id=measurements.list.valueRange.toggle role=button label=Value range actionable=True
+32 288 338 44	id=measurements.list.dateRange.toggle role=button label=Date range actionable=True
+16 364 370 15	role=staticText label=This week heading=True
+32 395 338 50	role=staticText label=Today, 6:40 AM, Apple Health, Night 7 h 10 min, naps 40 min, 7 hr 50 min actions=['Delete', 'Edit']
+32 462 338 44	role=staticText label=Yesterday, 2:10 PM, Apple Health, Naps only, 50 min actions=['Delete', 'Edit']
+16 538 370 15	role=staticText label=Last week heading=True
+32 569 338 44	role=staticText label=Saturday, 6:30 AM, Apple Health, 7 hr 5 min actions=['Delete', 'Edit']
+178 74 45 20	role=staticText label=Sleep heading=True
+16 62 44 44	id=BackButton role=button label=Back actionable=True
+342 62 44 44	id=measurements.list.select role=button label=Select actionable=True
+56 140 318 20	lines=1
+56 140 318 20	text=Search measurement lines=1
+29 187 18 18	text=All lines=1
+80 187 88 18	text=Apple Health lines=1
+70 241 84 18	text=Value range lines=1
+70 301 78 18	text=Date range lines=1
+16 364 370 15	text=This week lines=1
+32 395 110 18	text=Today, 6:40 AM lines=1
+32 415 224 30	text=Apple Health, Night 7 h 10 min, naps 40 min lines=2
+288 411 82 18	text=7 hr 50 min lines=1
+32 467 133 18	text=Yesterday, 2:10 PM lines=1
+32 487 136 14	text=Apple Health, Naps only lines=1
+321 475 49 18	text=50 min lines=1
+16 538 370 15	text=Last week lines=1
+32 574 129 18	text=Saturday, 6:30 AM lines=1
+32 594 73 14	text=Apple Health lines=1
+298 582 72 18	text=7 hr 5 min lines=1
+178 74 45 20	text=Sleep lines=1
+# germanLargestFont
+70 133 304 35	id=measurements.list.search role=textField label=Suche Messung actionable=True
+16 180 67 40	role=button label=Alle actionable=True selected=True
+91 180 174 40	role=button label=Apple Health actionable=True
+32 236 338 65	id=measurements.list.valueRange.toggle role=button label=Wertebereich actionable=True
+32 317 338 66	id=measurements.list.dateRange.toggle role=button label=Zeitraum actionable=True
+16 415 370 30	role=staticText label=Diese Woche heading=True
+32 461 338 131	role=staticText label=Heute, 06:40, Apple Health, Nacht 7 Std. 10 Min., Nickerchen 40 Min., 7 Std. 50 Min. actions=['Löschen', 'Bearbeiten']
+16 624 370 30	role=staticText label=Letzte Woche heading=True
+32 670 338 99	role=staticText label=Gestern, 14:10, Apple Health, Nur Nickerchen, 50 Min. actions=['Löschen', 'Bearbeiten']
+32 785 338 99	role=staticText label=Samstag, 06:30, Apple Health, 7 Std. 5 Min. actions=['Löschen', 'Bearbeiten']
+176 74 51 20	role=staticText label=Schlaf heading=True
+16 62 44 44	id=BackButton role=button label=Zurück actionable=True
+342 62 44 44	id=measurements.list.select role=button label=Auswählen actionable=True
+70 133 304 35	lines=1
+70 133 304 35	text=Suche Messung lines=1
+28 184 43 32	text=Alle lines=1
+103 184 150 32	text=Apple Health lines=1
+32 269 161 32	text=Wertebereich lines=1
+32 351 107 32	text=Zeitraum lines=1
+16 415 370 30	text=Diese Woche lines=1
+32 461 157 32	text=Heute, 06:40 lines=1
+32 495 338 61	text=Apple Health, Nacht 7 Std. 10 Min., Nickerchen 40 Min. lines=2
+32 560 171 32	text=7 Std. 50 Min. lines=1
+16 624 370 30	text=Letzte Woche lines=1
+32 670 168 32	text=Gestern, 14:10 lines=1
+32 704 305 29	text=Apple Health, Nur Nickerchen lines=1
+32 737 93 32	text=50 Min. lines=1
+32 785 191 32	text=Samstag, 06:30 lines=1
+32 819 134 29	text=Apple Health lines=1
+32 852 154 32	text=7 Std. 5 Min. lines=1
+176 74 51 20	text=Schlaf lines=1
+# germanLight
+56 140 318 20	id=measurements.list.search role=textField label=Suche Messung actionable=True
+16 180 50 32	role=button label=Alle actionable=True selected=True
+74 180 112 32	role=button label=Apple Health actionable=True
+32 228 338 44	id=measurements.list.valueRange.toggle role=button label=Wertebereich actionable=True
+32 288 338 44	id=measurements.list.dateRange.toggle role=button label=Zeitraum actionable=True
+16 364 370 15	role=staticText label=Diese Woche heading=True
+32 395 338 50	role=staticText label=Heute, 06:40, Apple Health, Nacht 7 Std. 10 Min., Nickerchen 40 Min., 7 Std. 50 Min. actions=['Löschen', 'Bearbeiten']
+16 478 370 15	role=staticText label=Letzte Woche heading=True
+32 509 338 44	role=staticText label=Gestern, 14:10, Apple Health, Nur Nickerchen, 50 Min. actions=['Löschen', 'Bearbeiten']
+32 569 338 44	role=staticText label=Samstag, 06:30, Apple Health, 7 Std. 5 Min. actions=['Löschen', 'Bearbeiten']
+176 74 51 20	role=staticText label=Schlaf heading=True
+16 62 44 44	id=BackButton role=button label=Zurück actionable=True
+342 62 44 44	id=measurements.list.select role=button label=Auswählen actionable=True
+56 140 318 20	lines=1
+56 140 318 20	text=Suche Messung lines=1
+28 187 26 18	text=Alle lines=1
+86 187 88 18	text=Apple Health lines=1
+70 241 96 18	text=Wertebereich lines=1
+70 301 63 18	text=Zeitraum lines=1
+16 364 370 15	text=Diese Woche lines=1
+32 395 93 18	text=Heute, 06:40 lines=1
+32 415 206 30	text=Apple Health, Nacht 7 Std. 10 Min., Nickerchen 40 Min. lines=2
+270 411 100 18	text=7 Std. 50 Min. lines=1
+16 478 370 15	text=Letzte Woche lines=1
+32 514 100 18	text=Gestern, 14:10 lines=1
+32 534 167 14	text=Apple Health, Nur Nickerchen lines=1
+315 522 55 18	text=50 Min. lines=1
+32 574 111 18	text=Samstag, 06:30 lines=1
+32 594 73 14	text=Apple Health lines=1
+279 582 91 18	text=7 Std. 5 Min. lines=1
+176 74 51 20	text=Schlaf lines=1
+# koreanLight
+56 138 318 25	id=measurements.list.search role=textField label=측정값 검색 actionable=True
+16 180 52 32	role=button label=전체 actionable=True selected=True
+76 180 112 32	role=button label=Apple Health actionable=True
+32 228 338 44	id=measurements.list.valueRange.toggle role=button label=값 범위 actionable=True
+32 288 338 44	id=measurements.list.dateRange.toggle role=button label=기간 actionable=True
+16 364 370 19	role=staticText label=이번 주 heading=True
+32 399 338 44	role=staticText label=오늘, 오전 6:40, Apple Health, 밤 7시간 10분, 낮잠 40분, 7시간 50분 actions=['삭제', '편집']
+32 459 338 44	role=staticText label=어제, 오후 2:10, Apple Health, 낮잠만, 50분 actions=['삭제', '편집']
+16 535 370 19	role=staticText label=지난주 heading=True
+32 569 338 44	role=staticText label=토요일, 오전 6:30, Apple Health, 7시간 5분 actions=['삭제', '편집']
+185 71 32 25	role=staticText label=수면 heading=True
+16 62 44 44	id=BackButton role=button label=뒤로 actionable=True
+342 62 44 44	id=measurements.list.select role=button label=선택 actionable=True
+56 138 318 25	lines=1
+56 138 318 25	text=측정값 검색 lines=1
+28 185 28 22	text=전체 lines=1
+88 187 88 18	text=Apple Health lines=1
+70 239 46 22	text=값 범위 lines=1
+70 299 28 22	text=기간 lines=1
+16 364 370 19	text=이번 주 lines=1
+32 400 100 22	text=오늘, 오전 6:40 lines=1
+32 424 209 18	text=Apple Health, 밤 7시간 10분, 낮잠 40분 lines=1
+296 410 74 22	text=7시간 50분 lines=1
+32 460 97 22	text=어제, 오후 2:10 lines=1
+32 484 113 18	text=Apple Health, 낮잠만 lines=1
+337 470 33 22	text=50분 lines=1
+16 535 370 19	text=지난주 lines=1
+32 572 114 22	text=토요일, 오전 6:30 lines=1
+32 596 73 14	text=Apple Health lines=1
+305 580 65 22	text=7시간 5분 lines=1
+185 71 32 25	text=수면 lines=1

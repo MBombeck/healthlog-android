@@ -204,11 +204,9 @@ unseen	*-new	the rest of the screen	its steps open a sheet and fill it, which st
 unshown	*	editProfile.saveProgress	stands there for a moment only; no picture of it was looked at yet
 unshown	*	measurement.readOnly.explain	the button that opened the note reads it; MeasurementListRowsTests and ReadingBackgroundTests hold its words
 unshown	*	insights.metric.bp.derived	the card is one button with a reading behind it; its words stand in the name of measurement.background
-unshown	*	chart.fullscreen.empty	the frame opens from a chart with points; empty only when a reload in it finds none, no picture of it was looked at yet
 unshown	*	customMetric.detail.gear	an entry of the menu behind customMetric.detail.more, which opens in a window of its own
 unshown	*	measure-sheet.last-value	both lines are read as one element; its words stand in measure-weight-far
 unshown	*	measure-sheet.last-value.deviates	both lines are read as one element; its words stand in measure-weight-far
-unshown	*	SleepNightSplit+Presentation	a line of a sleep day with naps; MeasurementListScreenFilterTests holds its words, no picture of it was looked at yet
 silent	timeline-full-chart*	Button timeline.fullChart.open	the chart it opens is open already
 silent	settings-asks	Button settings.dashboard.heroItemsRow	the sheet it opens is open already
 unseen	timeline-summary	the rest of the screen	a touched control changes the period, which the page keeps, and the chosen stretch is no longer in it
@@ -222,8 +220,8 @@ unshown	*	DashboardSkeleton	an outline without words; dashboard-loading shows it
 unshown	*	DashboardTileRouter	it chooses the tile and has no words of its own; dashboard-tiles shows both kinds
 unshown	*	TodayHomeDHost	its words belong to the views it is made of, which the captures show
 unshown	*	TodayLeadSentence	the sentence comes from the server; its own words are a hint, which no tree carries
-unshown	*	TodayTimedScoreRow	it only decides when the row is read again; dashboard shows the row
 silent	dashboard*	Button dashboard.scores.*	it reads the score first and then opens its page, or the overview without one; TodayScoreDetailTest asks where it leads
 silent	dashboard*	Button dashboard.morning.card.night	it reads the score first and then opens its page, or the overview without one
 unseen	dashboard-tile-row	the rest of the screen	the page of a score that was asked for comes over the page when it is shown again
 unshown	*	dashboard.compliance.nextDoses	the card is one button and says its line as part of it; dashboard-cards shows the next dose
+unshown	*	SleepNightSplit+Presentation	its words come with a value; measurements-list-sleep shows them

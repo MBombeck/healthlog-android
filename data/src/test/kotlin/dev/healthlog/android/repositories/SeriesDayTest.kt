@@ -21,7 +21,7 @@ import org.junit.runner.RunWith
 import org.robolectric.RobolectricTestRunner
 import org.robolectric.annotation.Config
 
-/** A value of a day stays on its day, wherever the phone is. The account is in Berlin. */
+/** A value of a day stays on its day, wherever the phone is: the pages show the days of the account, which is in Berlin. */
 @RunWith(RobolectricTestRunner::class)
 @Config(sdk = [36])
 class SeriesDayTest {
@@ -53,14 +53,14 @@ class SeriesDayTest {
         MeasurementsRepository(World(server).api).series(kind, days = 30)
     }
 
-    private fun MeasurementSeries.days(device: String) = points.map { it.at.atZone(ZoneId.of(device)).toLocalDate().toString() }
+    private fun MeasurementSeries.days() = points.map { it.at.atZone(HLClock.zone()).toLocalDate().toString() }
     private val places = listOf("Atlantic/Canary", "America/New_York", "Asia/Tokyo", "Europe/Berlin", "Pacific/Kiritimati")
 
     @Test
     fun `the steps of a day stay on that day`() {
         for (device in places) {
             val series = read(MetricKind.steps, device, "a" to midnight("2026-12-23"), "b" to midnight("2026-12-24"))
-            assertEquals(device, listOf("2026-12-23", "2026-12-24"), series.days(device))
+            assertEquals(device, listOf("2026-12-23", "2026-12-24"), series.days())
         }
     }
 
@@ -68,7 +68,7 @@ class SeriesDayTest {
     fun `a day the server names keeps its name`() {
         for (device in places) {
             val series = read(MetricKind.pulse, device, "day:2026-12-23" to midnight("2026-12-23"), "day:2026-12-24" to midnight("2026-12-24"))
-            assertEquals(device, listOf("2026-12-23", "2026-12-24"), series.days(device))
+            assertEquals(device, listOf("2026-12-23", "2026-12-24"), series.days())
         }
     }
 
@@ -76,7 +76,7 @@ class SeriesDayTest {
     fun `the days the clocks change are days like any other`() {
         for (day in listOf("2026-03-29", "2026-10-25")) {
             val series = read(MetricKind.steps, "Atlantic/Canary", "a" to midnight(day))
-            assertEquals(listOf(day), series.days("Atlantic/Canary"))
+            assertEquals(listOf(day), series.days())
         }
     }
 

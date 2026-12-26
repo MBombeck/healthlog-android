@@ -9,6 +9,7 @@ import dev.healthlog.android.models.custommetrics.CustomMetricEntryCreate
 import dev.healthlog.android.models.custommetrics.CustomMetricEntryDTO
 import dev.healthlog.android.models.custommetrics.CustomMetricEntryPatch
 import dev.healthlog.android.models.custommetrics.CustomMetricPatch
+import dev.healthlog.android.models.custommetrics.ListCustomMetricEntriesResponse
 import dev.healthlog.android.models.records.over
 import dev.healthlog.android.repositories.CustomMetricsRepository
 import dev.healthlog.android.repositories.OutboxQueue
@@ -138,14 +139,33 @@ class CustomMetricsStore(private val repository: CustomMetricsRepository, privat
         }
     }
 
+    /**
+     * The server counts a page from its newest value. One that came in or went
+     * elsewhere since moves them all: the next page repeats a row, which stops
+     * a lazy list, or leaves one out. iOS adds the page as it is; here the
+     * values are then read again from the first.
+     */
     suspend fun loadMoreEntries(metricID: String) {
-        val loaded = entries(`for` = metricID).size
         if (!hasMoreEntries(`for` = metricID) || isLoadingEntries) return
         isLoadingEntries = true
+        val generation = accountGeneration
         try {
-            val response = repository.entries(metricID = metricID, limit = entriesPageSize, offset = loaded, sortDir = "desc")
-            entriesByMetric = entriesByMetric + (metricID to entries(`for` = metricID) + response.entries)
-            entryTotalByMetric = entryTotalByMetric + (metricID to response.meta.total)
+            val held = entries(`for` = metricID)
+            // The server does not count what still waits for it.
+            val waiting = held.filter { OutboxQueue.isProvisionalEntityID(it.id) }
+            val loaded = held.size - waiting.size
+            var page = repository.entries(metricID = metricID, limit = entriesPageSize, offset = loaded, sortDir = "desc")
+            val ids = held.mapTo(mutableSetOf()) { it.id }
+            val moved = page.meta.total != entryTotalByMetric[metricID]?.minus(waiting.size) || page.entries.any { it.id in ids }
+            val rows = if (moved) {
+                page = readFromStart(metricID, count = loaded + page.entries.size)
+                (waiting + page.entries).sortedByDescending { it.measuredAt }
+            } else {
+                held + page.entries
+            }
+            if (generation != accountGeneration) return
+            entriesByMetric = entriesByMetric + (metricID to rows)
+            entryTotalByMetric = entryTotalByMetric + (metricID to page.meta.total + waiting.size)
             lastError = null
         } catch (cancellation: CancellationException) {
             throw cancellation
@@ -153,6 +173,17 @@ class CustomMetricsStore(private val repository: CustomMetricsRepository, privat
             applyError(error)
         } finally {
             isLoadingEntries = false
+        }
+    }
+
+    /** At least [count] values, each once, or all there are. */
+    private suspend fun readFromStart(metricID: String, count: Int): ListCustomMetricEntriesResponse {
+        var rows = emptyList<CustomMetricEntryDTO>()
+        while (true) {
+            val page = repository.entries(metricID = metricID, limit = entriesPageSize, offset = rows.size, sortDir = "desc")
+            val more = (rows + page.entries).distinctBy { it.id }
+            if (more.size == rows.size || more.size >= minOf(count, page.meta.total)) return page.copy(entries = more)
+            rows = more
         }
     }
 

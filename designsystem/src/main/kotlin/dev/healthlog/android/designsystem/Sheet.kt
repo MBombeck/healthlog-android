@@ -25,6 +25,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.SideEffect
+import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.compositionLocalOf
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableFloatStateOf
@@ -58,6 +59,7 @@ import androidx.compose.ui.unit.Velocity
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.window.DialogProperties
 import androidx.compose.ui.window.DialogWindowProvider
+import dev.healthlog.android.util.ProfileTimeZoneBox
 import kotlin.math.abs
 import kotlin.math.roundToInt
 import kotlinx.coroutines.Job
@@ -108,9 +110,12 @@ fun Sheet(isPresented: Boolean, onDismiss: () -> Unit, content: @Composable () -
 @Composable
 fun <Item : Any> Sheet(item: Item?, onDismiss: () -> Unit, content: @Composable (Item) -> Unit) {
     // The item outlasts its state until the sheet has slid away.
-    var shown by remember { mutableStateOf(item) }
-    if (item != null) shown = item
+    var shown by remember { mutableStateOf<Item?>(null) }
+    // A form has to know whose time it asks for. Only an account that never had a zone waits here, once and for five seconds at most.
+    val isZoneBeingNamed by ProfileTimeZoneBox.shared.isBeingNamed.collectAsState()
+    if (item != null && (shown != null || !isZoneBeingNamed)) shown = item
     val current = shown ?: return
+    KeepsProfileTimeZone()
     SheetWindow(isClosing = item == null, onClosed = {
         shown = null
         if (item != null) onDismiss()

@@ -49,6 +49,22 @@ class MeasurementRecentLimitsTests {
 
     private suspend fun survivors(keys: List<CacheKey>): List<String> = keys.filter { shelf.readPayload(it) != null }.map { it.canonicalString }
 
+    /** The server gives out two at a time, and a reading comes in between two pages. */
+    @Test
+    fun `a list read in pages holds each reading once`() = runBlocking {
+        val ids = mutableListOf("w5", "w4", "w3", "w2", "w1")
+        server.answer = { request ->
+            val offset = request.url.queryParameter("offset")?.toInt() ?: 0
+            val rows = ids.drop(offset).take(2).joinToString(",") { """{"id":"$it","type":"WEIGHT","value":72,"measuredAt":"2026-11-2${it.drop(1)}T08:00:00Z","source":"MANUAL"}""" }
+            val total = ids.size
+            if (offset == 0) ids.add(0, "w6")
+            Answer.data("""{"measurements":[$rows],"meta":{"total":$total,"limit":2,"offset":$offset}}""")
+        }
+        val rows = MeasurementsRepository.fetchListRows(World(server).api, listOf("limit" to "5"), limit = 5)
+        assertEquals(listOf("w5", "w4", "w3", "w2"), rows.map { it.id }.take(4))
+        assertEquals(rows.map { it.id }.distinct(), rows.map { it.id })
+    }
+
     @Test
     fun `every stored list of a kind goes with a write of that kind`() = runBlocking {
         for (kind in listOf(MetricKind.bloodPressure, MetricKind.weight, MetricKind.glucose, MetricKind.activeEnergy)) {

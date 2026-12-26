@@ -57,6 +57,13 @@ class RecordsWorld(state: State = State.many, private val modules: String = """"
     /** An answer of its own for a path, as status and body. */
     val instead = mutableMapOf<String, Pair<Int, String>>()
 
+    /** Holds the answer to every upload until it is let go. */
+    @Volatile
+    var heldUpload: CountDownLatch? = null
+
+    /** How the uploads are answered, one after the other. After the last one all go through. */
+    val uploads = ArrayDeque<Int>()
+
     @Volatile
     var hasCatalogue = true
 
@@ -114,9 +121,11 @@ class RecordsWorld(state: State = State.many, private val modules: String = """"
         if (state == State.silent && path != "auth/me") never.await(20, TimeUnit.SECONDS)
         val write = request.method != "GET"
         if (write) synchronized(writes) { writes += "${request.method} $path ${Buffer().also { request.body?.writeTo(it) }.readUtf8()}".trim() }
-        val own = instead[path]
+        val isUpload = write && path == "documents/inbound"
+        if (isUpload) heldUpload?.await(20, TimeUnit.SECONDS)
+        val own = instead[path] ?: if (isUpload) synchronized(uploads) { uploads.removeFirstOrNull() }?.takeIf { it != 201 }?.let { it to "{}" } else null
         val body = own?.second ?: if (write) written(request.method, path) else read(path)
-        val code = own?.first ?: if (path != "auth/me" && state == State.refused) 503 else if (body == null) 404 else 200
+        val code = own?.first ?: if (path != "auth/me" && state == State.refused) 503 else if (body == null) 404 else if (isUpload) 201 else 200
         val json = if (code in 200..299) """{"data":$body,"error":null}""" else own?.second ?: """{"data":null,"error":"refused"}"""
         return Response.Builder().request(request).protocol(Protocol.HTTP_1_1).code(code).message("").body(json.toResponseBody("application/json".toMediaType())).build()
     }

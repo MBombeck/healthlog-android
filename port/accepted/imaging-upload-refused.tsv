@@ -1,0 +1,176 @@
+# englishDark
+0 62 402 812	id=imaging.sheet role=other
+32 88 338 44	id=imaging.field.modality role=other
+32 101 35 18	role=staticText label=Type
+294 100 76 20	role=button label=Type value=Choose actionable=True
+32 153 338 34	id=imaging.field.date role=other
+32 161 33 18	role=staticText label=Date
+242 153 128 34	role=button label=Nov 30, 2026 actionable=True
+32 228 338 20	id=imaging.field.bodyPart role=textField actionable=True
+32 268 338 44	id=imaging.field.side role=other
+32 281 31 18	role=staticText label=Side
+244 280 126 20	role=button label=Side value=Not applicable actionable=True
+32 364 338 20	id=imaging.field.facility role=textField actionable=True
+32 424 338 20	id=imaging.field.requestingDoctor role=textField actionable=True
+32 480 338 42	id=imaging.field.conclusion role=textField label=Optional actionable=True
+16 555 370 15	role=staticText label=Report and images heading=True
+32 586 286 44	id=imaging.document.row role=staticText label=Befund 1.pdf, Nov 30, 2026
+326 586 44 44	role=button label=Remove actionable=True
+32 646 338 44	id=imaging.documents.pick role=button label=Pick documents actionable=True
+32 706 338 44	id=imaging.documents.upload role=button label=Upload actionable=True
+32 778 163 20	id=documents.upload.error role=other label=Error: 1 of 3 files added.
+32 826 338 48	id=documents.upload.retry role=button label=Try again actionable=True
+160 90 83 20	role=staticText label=New exam heading=True
+16 78 44 44	id=hl.sheet.close role=button label=Cancel actionable=True
+342 78 44 44	id=hl.sheet.confirm role=button label=Add actionable=True
+32 101 35 18	text=Type lines=1
+294 100 59 20	text=Choose lines=1
+32 161 33 18	text=Date lines=1
+254 160 104 20	text=Nov 30, 2026 lines=1
+32 228 338 20	lines=1
+32 281 31 18	text=Side lines=1
+244 280 110 20	text=Not applicable lines=1
+32 364 338 20	lines=1
+32 424 338 20	lines=1
+32 480 338 42	lines=1
+32 491 338 20	text=Optional lines=1
+16 555 370 15	text=Report and images lines=1
+70 591 90 18	text=Befund 1.pdf lines=1
+70 611 77 14	text=Nov 30, 2026 lines=1
+32 659 112 18	text=Pick documents lines=1
+32 719 50 18	text=Upload lines=1
+61 778 134 20	text=1 of 3 files added. lines=1
+177 840 74 20	text=Try again lines=1
+160 90 83 20	text=New exam lines=1
+# germanLargestFont
+0 62 402 812	id=imaging.sheet role=other
+32 -203 338 69	id=imaging.field.modality role=other
+32 -203 37 32	role=staticText label=Art
+32 -167 164 32	role=button label=Art value=Auswählen actionable=True
+32 -118 338 79	id=imaging.field.date role=other
+32 -118 80 32	role=staticText label=Datum
+32 -82 200 43	role=button label=30. Nov. 2026 actionable=True
+32 7 338 35	id=imaging.field.bodyPart role=textField actionable=True
+32 58 338 69	id=imaging.field.side role=other
+32 58 61 32	role=staticText label=Seite
+32 94 198 32	role=button label=Seite value=Keine Angabe actionable=True
+32 189 338 35	id=imaging.field.facility role=textField actionable=True
+32 271 338 35	id=imaging.field.requestingDoctor role=textField actionable=True
+32 352 338 72	id=imaging.field.conclusion role=textField label=Optional actionable=True
+16 456 370 30	role=staticText label=Befund und Bilder heading=True
+32 502 286 100	id=imaging.document.row role=staticText label=Befund 1.pdf, 30. Nov. 2026
+326 530 44 44	role=button label=Entfernen actionable=True
+32 618 338 44	id=imaging.documents.pick role=button label=Dokumente wählen actionable=True
+32 678 338 44	id=imaging.documents.upload role=button label=Hochladen actionable=True
+32 738 338 72	id=documents.upload.error role=other label=Fehler: 1 von 3 Dateien hinzugefügt.
+32 826 338 48	id=documents.upload.retry role=button label=Erneut versuchen actionable=True
+122 90 159 20	role=staticText label=Neue Untersuchung heading=True
+16 78 44 44	id=hl.sheet.close role=button label=Abbrechen actionable=True
+342 78 44 44	id=hl.sheet.confirm role=button label=Hinzufügen actionable=True
+32 -203 37 32	text=Art lines=1
+32 -167 136 32	text=Auswählen lines=1
+32 -118 80 32	text=Datum lines=1
+44 -78 176 35	text=30. Nov. 2026 lines=1
+32 7 338 35	lines=1
+32 58 61 32	text=Seite lines=1
+32 94 170 32	text=Keine Angabe lines=1
+32 189 338 35	lines=1
+32 271 338 35	lines=1
+32 352 338 72	lines=1
+32 371 338 35	text=Optional lines=1
+16 456 370 30	text=Befund und Bilder lines=1
+32 539 150 32	text=Befund 1.pdf lines=1
+32 573 146 29	text=30. Nov. 2026 lines=1
+32 624 231 32	text=Dokumente wählen lines=1
+32 684 129 32	text=Hochladen lines=1
+76 738 294 72	text=1 von 3 Dateien hinzugefügt. lines=2
+105 833 231 35	text=Erneut versuchen lines=1
+122 90 159 20	text=Neue Untersuchung lines=1
+# germanLight
+0 62 402 812	id=imaging.sheet role=other
+32 88 338 44	id=imaging.field.modality role=other
+32 101 22 18	role=staticText label=Art
+269 100 101 20	role=button label=Art value=Auswählen actionable=True
+32 153 338 34	id=imaging.field.date role=other
+32 161 46 18	role=staticText label=Datum
+238 153 132 34	role=button label=30. Nov. 2026 actionable=True
+32 228 338 20	id=imaging.field.bodyPart role=textField actionable=True
+32 268 338 44	id=imaging.field.side role=other
+32 281 36 18	role=staticText label=Seite
+247 280 123 20	role=button label=Seite value=Keine Angabe actionable=True
+32 364 338 20	id=imaging.field.facility role=textField actionable=True
+32 424 338 20	id=imaging.field.requestingDoctor role=textField actionable=True
+32 480 338 42	id=imaging.field.conclusion role=textField label=Optional actionable=True
+16 555 370 15	role=staticText label=Befund und Bilder heading=True
+32 586 286 44	id=imaging.document.row role=staticText label=Befund 1.pdf, 30. Nov. 2026
+326 586 44 44	role=button label=Entfernen actionable=True
+32 646 338 44	id=imaging.documents.pick role=button label=Dokumente wählen actionable=True
+32 706 338 44	id=imaging.documents.upload role=button label=Hochladen actionable=True
+32 778 245 20	id=documents.upload.error role=other label=Fehler: 1 von 3 Dateien hinzugefügt.
+32 826 338 48	id=documents.upload.retry role=button label=Erneut versuchen actionable=True
+122 90 159 20	role=staticText label=Neue Untersuchung heading=True
+16 78 44 44	id=hl.sheet.close role=button label=Abbrechen actionable=True
+342 78 44 44	id=hl.sheet.confirm role=button label=Hinzufügen actionable=True
+32 101 22 18	text=Art lines=1
+269 100 84 20	text=Auswählen lines=1
+32 161 46 18	text=Datum lines=1
+250 160 108 20	text=30. Nov. 2026 lines=1
+32 228 338 20	lines=1
+32 281 36 18	text=Seite lines=1
+247 280 106 20	text=Keine Angabe lines=1
+32 364 338 20	lines=1
+32 424 338 20	lines=1
+32 480 338 42	lines=1
+32 491 338 20	text=Optional lines=1
+16 555 370 15	text=Befund und Bilder lines=1
+70 591 90 18	text=Befund 1.pdf lines=1
+70 611 80 14	text=30. Nov. 2026 lines=1
+32 659 135 18	text=Dokumente wählen lines=1
+32 719 76 18	text=Hochladen lines=1
+61 778 216 20	text=1 von 3 Dateien hinzugefügt. lines=1
+144 840 140 20	text=Erneut versuchen lines=1
+122 90 159 20	text=Neue Untersuchung lines=1
+# koreanLight
+0 62 402 812	id=imaging.sheet role=other
+32 81 338 44	id=imaging.field.modality role=other
+32 92 28 22	role=staticText label=종류
+322 91 48 25	role=button label=종류 value=선택 actionable=True
+32 146 338 34	id=imaging.field.date role=other
+32 152 28 22	role=staticText label=날짜
+217 146 153 34	role=button label=2026년 11월 30일 actionable=True
+32 223 338 20	id=imaging.field.bodyPart role=textField actionable=True
+32 261 338 44	id=imaging.field.side role=other
+32 272 28 22	role=staticText label=방향
+287 271 83 25	role=button label=방향 value=해당 없음 actionable=True
+32 359 338 20	id=imaging.field.facility role=textField actionable=True
+32 419 338 20	id=imaging.field.requestingDoctor role=textField actionable=True
+32 477 338 42	id=imaging.field.conclusion role=textField label=선택 사항 actionable=True
+16 551 370 19	role=staticText label=판독지와 영상 heading=True
+32 586 286 44	id=imaging.document.row role=staticText label=Befund 1.pdf, 2026년 11월 30일
+326 586 44 44	role=button label=삭제 actionable=True
+32 646 338 44	id=imaging.documents.pick role=button label=문서에서 선택 actionable=True
+32 706 338 44	id=imaging.documents.upload role=button label=올리기 actionable=True
+32 775 238 25	id=documents.upload.error role=other label=오류: 파일 3개 중 1개를 추가했어요.
+32 826 338 48	id=documents.upload.retry role=button label=다시 시도 actionable=True
+175 87 51 25	role=staticText label=새 검사 heading=True
+16 78 44 44	id=hl.sheet.close role=button label=취소 actionable=True
+342 78 44 44	id=hl.sheet.confirm role=button label=추가 actionable=True
+32 92 28 22	text=종류 lines=1
+322 91 32 25	text=선택 lines=1
+32 152 28 22	text=날짜 lines=1
+229 151 129 25	text=2026년 11월 30일 lines=1
+32 223 338 20	lines=1
+32 272 28 22	text=방향 lines=1
+287 271 67 25	text=해당 없음 lines=1
+32 359 338 20	lines=1
+32 419 338 20	lines=1
+32 477 338 42	lines=1
+32 486 338 25	text=선택 사항 lines=1
+16 551 370 19	text=판독지와 영상 lines=1
+70 589 90 18	text=Befund 1.pdf lines=1
+70 609 95 18	text=2026년 11월 30일 lines=1
+32 657 87 22	text=문서에서 선택 lines=1
+32 717 42 22	text=올리기 lines=1
+61 775 210 25	text=파일 3개 중 1개를 추가했어요. lines=1
+181 838 67 25	text=다시 시도 lines=1
+175 87 51 25	text=새 검사 lines=1

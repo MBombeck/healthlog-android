@@ -9,11 +9,16 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.semantics.selected
+import androidx.compose.ui.semantics.semantics
 import dev.healthlog.android.designsystem.HLAsyncListErrorRow
 import dev.healthlog.android.designsystem.HLAsyncListSkeletonRows
-import dev.healthlog.android.designsystem.HLChoiceRow
 import dev.healthlog.android.designsystem.HLEmptyState
 import dev.healthlog.android.designsystem.HLForm
+import dev.healthlog.android.designsystem.HLRow
+import dev.healthlog.android.designsystem.HLRowAccessory
+import dev.healthlog.android.designsystem.HLRowButton
+import dev.healthlog.android.designsystem.HLRowGlyph
 import dev.healthlog.android.designsystem.HLSearchField
 import dev.healthlog.android.designsystem.HlStateFreeArea
 import dev.healthlog.android.designsystem.Section
@@ -73,12 +78,17 @@ fun ImagingDocumentPickerScreen(repo: DocumentsRepository, selected: Set<String>
                 for (document in ImagingDocumentPickerScreen.ordered(state.documents, preferred)) {
                     key(document.id) {
                         val isOn = document.id in chosen
-                        HLChoiceRow(
-                            document.resolvedTitle ?: localizedString("documents.card.untitled"), DocumentFormat.mediumDate(document.displayDate), Modifier.testTag("imaging.picker.row"),
-                            symbol = DocumentKindMeta.icon(document.kind), isSelected = isOn, mode = HLChoiceRow.Mode.multiple,
+                        HLRowButton(
+                            {
+                                chosen = if (isOn) chosen - document.id else chosen + document.id
+                                onToggle(ImagingLinkedFile(document.id, document.resolvedTitle, document.documentDate), !isOn)
+                            },
+                            Modifier.testTag("imaging.picker.row").semantics { if (isOn) this.selected = true },
                         ) {
-                            chosen = if (isOn) chosen - document.id else chosen + document.id
-                            onToggle(ImagingLinkedFile(document.id, document.resolvedTitle, document.documentDate), !isOn)
+                            HLRow(
+                                document.resolvedTitle ?: localizedString("documents.card.untitled"), detail = DocumentFormat.mediumDate(document.displayDate),
+                                accessory = if (isOn) HLRowAccessory.Symbol("checkmark") else HLRowAccessory.None, leading = { HLRowGlyph(DocumentKindMeta.icon(document.kind)) },
+                            )
                         }
                     }
                 }
@@ -96,5 +106,5 @@ object ImagingDocumentPickerScreen {
 
 // omitted: DocumentRowSymbol: the small picture of a document comes with the documents; its kind stands as a symbol
 // inlined: debounce, searchDebounce: the LaunchedEffect on the search
-// inlined: HLAsyncListErrorRow, HLRowButton, HLRow: HLErrorState and HLChoiceRow
+// inlined: HLAsyncListErrorRow: HLErrorState
 // inlined: imaging_form_pick: the head of the page in the sheet, named where it is pushed

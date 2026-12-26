@@ -1,0 +1,56 @@
+# englishDark
+16 152 370 15	role=staticText label=This month heading=True
+32 183 338 44	id=workouts.summary role=staticText label=Steps, 12% above your usual, 214,380
+32 259 338 44	id=workouts.filter.noMatches role=button label=No matches, Reset filter actionable=True
+163 74 77 20	role=staticText label=Workouts heading=True
+16 62 44 44	id=BackButton role=button label=Back actionable=True
+342 62 44 44	id=workouts.settings role=button label=Customize page actionable=True
+16 152 370 15	text=This month lines=1
+32 188 40 18	text=Steps lines=1
+32 208 124 14	text=12% above your usual lines=1
+308 196 62 18	text=214,380 lines=1
+32 272 84 18	text=No matches lines=1
+292 272 78 18	text=Reset filter lines=1
+163 74 77 20	text=Workouts lines=1
+# germanLargestFont
+16 152 370 30	role=staticText label=Dieser Monat heading=True
+32 198 338 99	id=workouts.summary role=staticText label=Schritte, 12 % über deinem Üblichen, 214.380
+32 329 338 69	id=workouts.filter.noMatches role=button label=Keine Treffer, Filter zurücksetzen actionable=True
+164 74 74 20	role=staticText label=Trainings heading=True
+16 62 44 44	id=BackButton role=button label=Zurück actionable=True
+342 62 44 44	id=workouts.settings role=button label=Seite anpassen actionable=True
+16 152 370 30	text=Dieser Monat lines=1
+32 198 93 32	text=Schritte lines=1
+32 232 279 29	text=12 % über deinem Üblichen lines=1
+32 265 110 32	text=214.380 lines=1
+32 329 152 32	text=Keine Treffer lines=1
+32 365 234 32	text=Filter zurücksetzen lines=1
+164 74 74 20	text=Trainings lines=1
+# germanLight
+16 152 370 15	role=staticText label=Dieser Monat heading=True
+32 183 338 44	id=workouts.summary role=staticText label=Schritte, 12 % über deinem Üblichen, 214.380
+32 259 338 44	id=workouts.filter.noMatches role=button label=Keine Treffer, Filter zurücksetzen actionable=True
+164 74 74 20	role=staticText label=Trainings heading=True
+16 62 44 44	id=BackButton role=button label=Zurück actionable=True
+342 62 44 44	id=workouts.settings role=button label=Seite anpassen actionable=True
+16 152 370 15	text=Dieser Monat lines=1
+32 188 55 18	text=Schritte lines=1
+32 208 153 14	text=12 % über deinem Üblichen lines=1
+308 196 62 18	text=214.380 lines=1
+32 272 92 18	text=Keine Treffer lines=1
+231 272 139 18	text=Filter zurücksetzen lines=1
+164 74 74 20	text=Trainings lines=1
+# koreanLight
+16 152 370 19	role=staticText label=이번 달 heading=True
+32 187 338 44	id=workouts.summary role=staticText label=걸음 수, 평소보다 12% 높음, 214,380
+32 263 338 44	id=workouts.filter.noMatches role=button label=일치하는 항목 없음, 필터 초기화 actionable=True
+185 71 32 25	role=staticText label=운동 heading=True
+16 62 44 44	id=BackButton role=button label=뒤로 actionable=True
+342 62 44 44	id=workouts.settings role=button label=페이지 맞춤 설정 actionable=True
+16 152 370 19	text=이번 달 lines=1
+32 188 46 22	text=걸음 수 lines=1
+32 212 98 18	text=평소보다 12% 높음 lines=1
+308 200 62 18	text=214,380 lines=1
+32 274 118 22	text=일치하는 항목 없음 lines=1
+297 274 73 22	text=필터 초기화 lines=1
+185 71 32 25	text=운동 lines=1

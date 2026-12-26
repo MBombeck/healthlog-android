@@ -25,6 +25,8 @@ class InsightsScreenCapture(variant: CaptureVariant) : HomeCapture(variant) {
             if (shown.mode != HomeWorld.Mode.silent) {
                 val area = shown.container.overview
                 waitFor { area.derivedInsightsStore.let { !it.isLoading } && area.clinicalSignalsStore.hasSettledOnce && !area.dashboardStore.isLoading && !area.correlationsDiscoveryStore.isLoading }
+                // Their page is in the strip once they are there.
+                shown.container.medicationsStore.let { store -> waitFor { store.medications.isNotEmpty() || store.error != null || shown.mode == HomeWorld.Mode.empty } }
                 settle()
             }
             before(shown)

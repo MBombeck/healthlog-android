@@ -1,0 +1,32 @@
+# englishDark
+16 132 370 38	id=hl.errorBanner role=other label=Error value=That didn't work just now. Try again later. actions=['Try again']
+163 74 77 20	role=staticText label=Workouts heading=True
+16 62 44 44	id=BackButton role=button label=Back actionable=True
+342 62 44 44	id=workouts.settings role=button label=Customize page actionable=True
+57 140 233 14	text=That didn't work just now. Try again later. lines=1
+311 144 55 14	text=Try again lines=1
+163 74 77 20	text=Workouts lines=1
+# germanLargestFont
+16 132 370 161	id=hl.errorBanner role=other label=Fehler value=Das hat gerade nicht geklappt. Versuch es später noch einmal. actions=['Erneut versuchen']
+164 74 74 20	role=staticText label=Trainings heading=True
+16 62 44 44	id=BackButton role=button label=Zurück actionable=True
+342 62 44 44	id=workouts.settings role=button label=Seite anpassen actionable=True
+72 140 302 93	text=Das hat gerade nicht geklappt. Versuch es später noch einmal. lines=3
+105 248 192 29	text=Erneut versuchen lines=1
+164 74 74 20	text=Trainings lines=1
+# germanLight
+16 132 370 46	id=hl.errorBanner role=other label=Fehler value=Das hat gerade nicht geklappt. Versuch es später noch einmal. actions=['Erneut versuchen']
+164 74 74 20	role=staticText label=Trainings heading=True
+16 62 44 44	id=BackButton role=button label=Zurück actionable=True
+342 62 44 44	id=workouts.settings role=button label=Seite anpassen actionable=True
+57 140 190 30	text=Das hat gerade nicht geklappt. Versuch es später noch einmal. lines=2
+262 144 104 14	text=Erneut versuchen lines=1
+164 74 74 20	text=Trainings lines=1
+# koreanLight
+16 132 370 50	id=hl.errorBanner role=other label=오류 value=지금은 되지 않았어요. 나중에 다시 시도해 주세요. actions=['다시 시도']
+185 71 32 25	role=staticText label=운동 heading=True
+16 62 44 44	id=BackButton role=button label=뒤로 actionable=True
+342 62 44 44	id=workouts.settings role=button label=페이지 맞춤 설정 actionable=True
+57 140 245 34	text=지금은 되지 않았어요. 나중에 다시 시도해 주세요. lines=2
+317 144 49 18	text=다시 시도 lines=1
+185 71 32 25	text=운동 lines=1

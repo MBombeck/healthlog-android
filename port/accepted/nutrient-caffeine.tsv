@@ -1,0 +1,556 @@
+# englishDark
+16 128 133 41	id=insights.page.header.title.nutrient role=staticText label=Caffeine heading=True
+254 128 44 44	id=nutrients.detail.info role=button label=About Caffeine actionable=True
+298 128 44 44	id=nutrients.detail.personalTarget.edit role=button label=Set target actionable=True
+342 128 44 44	id=nutrients.detail.fullscreen role=button label=Full Screen actionable=True
+16 196 370 20	role=staticText label=Last day heading=True
+32 240 94 41	id=nutrients.detail.lastDay role=other label=512 mg
+32 289 90 14	role=staticText label=Sunday, Nov 29
+32 311 338 18	id=nutrients.detail.source.APPLE_HEALTH role=staticText label=Apple Health, 212 mg
+32 331 338 18	id=nutrients.detail.source.SUPPLEMENT role=staticText label=Supplements, 300 mg
+16 389 370 20	role=staticText label=Reference value heading=True
+32 433 338 18	role=staticText label=Upper guidance (Safe level), 400 mg
+32 459 338 6	id=nutrients.detail.progress role=progressIndicator value=1.0
+32 473 74 22	id=sources.nutrition role=button label=Sources and method actionable=True
+16 535 370 20	role=staticText label=Last 30 days heading=True
+16 571 86 53	role=other label=Min 331 mg
+110 571 86 53	role=other label=Mean 379 mg
+205 571 86 53	role=other label=Max 512 mg
+299 571 86 53	role=other label=Median 374 mg
+16 648 370 252	id=chart.card role=other
+32 664 338 220	role=button label=Daily amounts actionable=True
+32 664 18 14	role=staticText label=mg
+366 734 4 13	role=other label=Upper reference line value=400 mg
+51 859 8 14	role=staticText label=0
+37 800 22 14	role=staticText label=200
+36 742 23 14	role=staticText label=400
+36 684 23 14	role=staticText label=600
+141 870 34 14	role=staticText label=Nov 8
+215 870 38 14	role=staticText label=Nov 15
+289 870 41 14	role=staticText label=Nov 22
+16 924 370 20	role=staticText label=History heading=True
+32 960 338 44	role=staticText label=Nov 29, 2026, 512 mg
+32 1020 338 44	role=staticText label=Nov 28, 2026, 404 mg
+32 1080 338 44	role=staticText label=Nov 27, 2026, 331 mg
+32 1140 338 44	role=staticText label=Nov 25, 2026, 405 mg
+32 1200 338 44	role=staticText label=Nov 24, 2026, 332 mg
+32 1260 338 44	role=staticText label=Nov 23, 2026, 369 mg
+32 1320 338 44	role=staticText label=Nov 22, 2026, 406 mg
+32 1380 338 44	role=staticText label=Nov 21, 2026, 333 mg
+32 1440 338 44	role=staticText label=Nov 19, 2026, 407 mg
+32 1500 338 44	role=staticText label=Nov 18, 2026, 334 mg
+32 1560 338 44	role=staticText label=Nov 17, 2026, 371 mg
+32 1620 338 44	role=staticText label=Nov 16, 2026, 408 mg
+32 1680 338 44	role=staticText label=Nov 15, 2026, 335 mg
+32 1740 338 44	role=staticText label=Nov 13, 2026, 409 mg
+32 1800 338 44	role=staticText label=Nov 12, 2026, 336 mg
+32 1860 338 44	role=staticText label=Nov 11, 2026, 373 mg
+32 1920 338 44	role=staticText label=Nov 10, 2026, 410 mg
+32 1980 338 44	role=staticText label=Nov 9, 2026, 337 mg
+32 2040 338 44	role=staticText label=Nov 7, 2026, 411 mg
+32 2100 338 44	role=staticText label=Nov 6, 2026, 338 mg
+32 2160 338 44	role=staticText label=Nov 5, 2026, 375 mg
+32 2220 338 44	role=staticText label=Nov 4, 2026, 412 mg
+32 2280 338 44	role=staticText label=Nov 3, 2026, 339 mg
+32 2340 338 44	role=staticText label=Nov 1, 2026, 413 mg
+16 62 44 44	id=BackButton role=button label=Back actionable=True
+16 128 133 41	text=Caffeine
+16 128 133 41	text=Caffeine lines=1
+16 196 370 20	text=Last day lines=1
+32 240 68 41	text=512 lines=1
+104 258 22 18	text=mg lines=1
+32 289 90 14	text=Sunday, Nov 29 lines=1
+32 311 91 18	text=Apple Health lines=1
+315 311 55 18	text=212 mg lines=1
+32 331 92 18	text=Supplements lines=1
+315 331 55 18	text=300 mg lines=1
+16 389 370 20	text=Reference value lines=1
+32 433 196 18	text=Upper guidance (Safe level) lines=1
+315 433 55 18	text=400 mg lines=1
+32 477 60 14	text=EFSA 2015 lines=1
+16 535 370 20	text=Last 30 days lines=1
+49 571 21 14	text=Min lines=1
+42 588 35 20	text=331 lines=1
+50 610 18 14	text=mg lines=1
+138 571 32 14	text=Mean lines=1
+136 588 35 20	text=379 lines=1
+145 610 18 14	text=mg lines=1
+236 571 24 14	text=Max lines=1
+231 588 35 20	text=512 lines=1
+239 610 18 14	text=mg lines=1
+321 571 42 14	text=Median lines=1
+325 588 35 20	text=374 lines=1
+333 610 18 14	text=mg lines=1
+32 664 18 14	text=mg lines=1
+51 859 8 14	text=0 lines=1
+37 800 22 14	text=200 lines=1
+36 742 23 14	text=400 lines=1
+36 684 23 14	text=600 lines=1
+141 870 34 14	text=Nov 8 lines=1
+215 870 38 14	text=Nov 15 lines=1
+289 870 41 14	text=Nov 22 lines=1
+16 924 370 20	text=History lines=1
+32 973 95 18	text=Nov 29, 2026 lines=1
+315 973 55 18	text=512 mg lines=1
+32 1033 95 18	text=Nov 28, 2026 lines=1
+315 1033 55 18	text=404 mg lines=1
+32 1093 93 18	text=Nov 27, 2026 lines=1
+315 1093 55 18	text=331 mg lines=1
+32 1153 95 18	text=Nov 25, 2026 lines=1
+315 1153 55 18	text=405 mg lines=1
+32 1213 96 18	text=Nov 24, 2026 lines=1
+315 1213 55 18	text=332 mg lines=1
+32 1273 95 18	text=Nov 23, 2026 lines=1
+315 1273 55 18	text=369 mg lines=1
+32 1333 96 18	text=Nov 22, 2026 lines=1
+315 1333 55 18	text=406 mg lines=1
+32 1393 93 18	text=Nov 21, 2026 lines=1
+315 1393 55 18	text=333 mg lines=1
+32 1453 92 18	text=Nov 19, 2026 lines=1
+315 1453 55 18	text=407 mg lines=1
+32 1513 92 18	text=Nov 18, 2026 lines=1
+315 1513 55 18	text=334 mg lines=1
+32 1573 90 18	text=Nov 17, 2026 lines=1
+315 1573 55 18	text=371 mg lines=1
+32 1633 92 18	text=Nov 16, 2026 lines=1
+315 1633 55 18	text=408 mg lines=1
+32 1693 92 18	text=Nov 15, 2026 lines=1
+315 1693 55 18	text=335 mg lines=1
+32 1753 92 18	text=Nov 13, 2026 lines=1
+315 1753 55 18	text=409 mg lines=1
+32 1813 93 18	text=Nov 12, 2026 lines=1
+315 1813 55 18	text=336 mg lines=1
+32 1873 90 18	text=Nov 11, 2026 lines=1
+315 1873 55 18	text=373 mg lines=1
+32 1933 93 18	text=Nov 10, 2026 lines=1
+315 1933 55 18	text=410 mg lines=1
+32 1993 86 18	text=Nov 9, 2026 lines=1
+315 1993 55 18	text=337 mg lines=1
+32 2053 84 18	text=Nov 7, 2026 lines=1
+315 2053 55 18	text=411 mg lines=1
+32 2113 86 18	text=Nov 6, 2026 lines=1
+315 2113 55 18	text=338 mg lines=1
+32 2173 86 18	text=Nov 5, 2026 lines=1
+315 2173 55 18	text=375 mg lines=1
+32 2233 87 18	text=Nov 4, 2026 lines=1
+315 2233 55 18	text=412 mg lines=1
+32 2293 86 18	text=Nov 3, 2026 lines=1
+315 2293 55 18	text=339 mg lines=1
+32 2353 84 18	text=Nov 1, 2026 lines=1
+315 2353 55 18	text=413 mg lines=1
+# germanLargestFont
+16 128 136 49	id=insights.page.header.title.nutrient role=staticText label=Koffein heading=True
+194 185 64 64	id=nutrients.detail.info role=button label=Info zu Koffein actionable=True
+258 185 64 64	id=nutrients.detail.personalTarget.edit role=button label=Ziel festlegen actionable=True
+322 185 64 64	id=nutrients.detail.fullscreen role=button label=Vollbild actionable=True
+16 273 370 35	role=staticText label=Letzter Tag heading=True
+32 332 123 49	id=nutrients.detail.lastDay role=other label=512 mg
+32 389 182 29	role=staticText label=Sonntag, 29. Nov.
+32 426 338 67	id=nutrients.detail.source.APPLE_HEALTH role=staticText label=Apple Health, 212 mg
+32 495 338 67	id=nutrients.detail.source.SUPPLEMENT role=staticText label=Nahrungsergänzung, 300 mg
+16 601 370 35	role=staticText label=Referenzwert heading=True
+32 660 338 103	role=staticText label=Obergrenze (Sicherheitswert), 400 mg
+32 771 338 6	id=nutrients.detail.progress role=progressIndicator value=1.0
+32 785 138 37	id=sources.nutrition role=button label=Quellen und Methode actionable=True
+16 861 370 35	role=staticText label=Letzte 30 Tage heading=True
+16 912 181 96	role=other label=Min 331 mg
+205 912 181 96	role=other label=Ø 379 mg
+16 1032 181 96	role=other label=Max 512 mg
+205 1032 181 96	role=other label=Median 374 mg
+16 1152 370 252	id=chart.card role=other
+32 1168 338 220	role=button label=Tagesmengen actionable=True
+32 1168 35 29	role=staticText label=mg
+366 1229 4 26	role=other label=Obere Referenzlinie value=400 mg
+64 1341 15 29	role=staticText label=0
+37 1280 42 29	role=staticText label=250
+36 1219 43 29	role=staticText label=500
+166 1359 70 29	role=staticText label=9. Nov.
+286 1359 84 29	role=staticText label=23. Nov.
+16 1428 370 35	role=staticText label=Verlauf heading=True
+32 1479 338 69	role=staticText label=29. Nov. 2026, 512 mg
+32 1563 338 69	role=staticText label=28. Nov. 2026, 404 mg
+32 1648 338 69	role=staticText label=27. Nov. 2026, 331 mg
+32 1733 338 69	role=staticText label=25. Nov. 2026, 405 mg
+32 1817 338 69	role=staticText label=24. Nov. 2026, 332 mg
+32 1902 338 69	role=staticText label=23. Nov. 2026, 369 mg
+32 1987 338 69	role=staticText label=22. Nov. 2026, 406 mg
+32 2071 338 69	role=staticText label=21. Nov. 2026, 333 mg
+32 2156 338 69	role=staticText label=19. Nov. 2026, 407 mg
+32 2241 338 69	role=staticText label=18. Nov. 2026, 334 mg
+32 2325 338 69	role=staticText label=17. Nov. 2026, 371 mg
+32 2410 338 69	role=staticText label=16. Nov. 2026, 408 mg
+32 2495 338 69	role=staticText label=15. Nov. 2026, 335 mg
+32 2579 338 69	role=staticText label=13. Nov. 2026, 409 mg
+32 2664 338 69	role=staticText label=12. Nov. 2026, 336 mg
+32 2749 338 69	role=staticText label=11. Nov. 2026, 373 mg
+32 2833 338 69	role=staticText label=10. Nov. 2026, 410 mg
+32 2918 338 69	role=staticText label=9. Nov. 2026, 337 mg
+32 3003 338 69	role=staticText label=7. Nov. 2026, 411 mg
+32 3087 338 69	role=staticText label=6. Nov. 2026, 338 mg
+32 3172 338 69	role=staticText label=5. Nov. 2026, 375 mg
+32 3257 338 69	role=staticText label=4. Nov. 2026, 412 mg
+32 3341 338 69	role=staticText label=3. Nov. 2026, 339 mg
+32 3426 338 69	role=staticText label=1. Nov. 2026, 413 mg
+16 62 44 44	id=BackButton role=button label=Zurück actionable=True
+16 128 136 49	text=Koffein
+16 128 136 49	text=Koffein lines=1
+16 273 370 35	text=Letzter Tag lines=1
+32 332 81 49	text=512 lines=1
+117 346 37 32	text=mg lines=1
+32 389 182 29	text=Sonntag, 29. Nov. lines=1
+32 426 154 32	text=Apple Health lines=1
+32 460 97 32	text=212 mg lines=1
+32 495 244 32	text=Nahrungsergänzung lines=1
+32 529 97 32	text=300 mg lines=1
+16 601 370 35	text=Referenzwert lines=1
+32 660 338 68	text=Obergrenze (Sicherheitswert) lines=2
+32 730 97 32	text=400 mg lines=1
+32 789 113 29	text=EFSA 2015 lines=1
+16 861 370 35	text=Letzte 30 Tage lines=1
+87 912 40 28	text=Min lines=1
+78 942 58 35	text=331 lines=1
+90 979 34 29	text=mg lines=1
+287 912 18 28	text=Ø lines=1
+267 942 58 35	text=379 lines=1
+279 979 34 29	text=mg lines=1
+83 1032 46 28	text=Max lines=1
+78 1062 58 35	text=512 lines=1
+90 1099 34 29	text=mg lines=1
+256 1032 80 28	text=Median lines=1
+267 1062 58 35	text=374 lines=1
+279 1099 34 29	text=mg lines=1
+32 1168 35 29	text=mg lines=1
+64 1341 15 29	text=0 lines=1
+37 1280 42 29	text=250 lines=1
+36 1219 43 29	text=500 lines=1
+166 1359 70 29	text=9. Nov. lines=1
+286 1359 84 29	text=23. Nov. lines=1
+16 1428 370 35	text=Verlauf lines=1
+32 1479 166 32	text=29. Nov. 2026 lines=1
+32 1515 97 32	text=512 mg lines=1
+32 1563 167 32	text=28. Nov. 2026 lines=1
+32 1600 97 32	text=404 mg lines=1
+32 1648 162 32	text=27. Nov. 2026 lines=1
+32 1684 97 32	text=331 mg lines=1
+32 1733 166 32	text=25. Nov. 2026 lines=1
+32 1769 97 32	text=405 mg lines=1
+32 1817 167 32	text=24. Nov. 2026 lines=1
+32 1854 97 32	text=332 mg lines=1
+32 1902 167 32	text=23. Nov. 2026 lines=1
+32 1938 97 32	text=369 mg lines=1
+32 1987 167 32	text=22. Nov. 2026 lines=1
+32 2023 97 32	text=406 mg lines=1
+32 2071 162 32	text=21. Nov. 2026 lines=1
+32 2108 97 32	text=333 mg lines=1
+32 2156 161 32	text=19. Nov. 2026 lines=1
+32 2192 97 32	text=407 mg lines=1
+32 2241 161 32	text=18. Nov. 2026 lines=1
+32 2277 97 32	text=334 mg lines=1
+32 2325 157 32	text=17. Nov. 2026 lines=1
+32 2362 97 32	text=371 mg lines=1
+32 2410 161 32	text=16. Nov. 2026 lines=1
+32 2446 97 32	text=408 mg lines=1
+32 2495 161 32	text=15. Nov. 2026 lines=1
+32 2531 97 32	text=335 mg lines=1
+32 2579 162 32	text=13. Nov. 2026 lines=1
+32 2616 97 32	text=409 mg lines=1
+32 2664 162 32	text=12. Nov. 2026 lines=1
+32 2700 97 32	text=336 mg lines=1
+32 2749 156 32	text=11. Nov. 2026 lines=1
+32 2785 97 32	text=373 mg lines=1
+32 2833 162 32	text=10. Nov. 2026 lines=1
+32 2870 97 32	text=410 mg lines=1
+32 2918 151 32	text=9. Nov. 2026 lines=1
+32 2954 97 32	text=337 mg lines=1
+32 3003 147 32	text=7. Nov. 2026 lines=1
+32 3039 97 32	text=411 mg lines=1
+32 3087 151 32	text=6. Nov. 2026 lines=1
+32 3124 97 32	text=338 mg lines=1
+32 3172 151 32	text=5. Nov. 2026 lines=1
+32 3208 97 32	text=375 mg lines=1
+32 3257 152 32	text=4. Nov. 2026 lines=1
+32 3293 97 32	text=412 mg lines=1
+32 3341 151 32	text=3. Nov. 2026 lines=1
+32 3378 97 32	text=339 mg lines=1
+32 3426 146 32	text=1. Nov. 2026 lines=1
+32 3462 97 32	text=413 mg lines=1
+# germanLight
+16 128 112 41	id=insights.page.header.title.nutrient role=staticText label=Koffein heading=True
+254 128 44 44	id=nutrients.detail.info role=button label=Info zu Koffein actionable=True
+298 128 44 44	id=nutrients.detail.personalTarget.edit role=button label=Ziel festlegen actionable=True
+342 128 44 44	id=nutrients.detail.fullscreen role=button label=Vollbild actionable=True
+16 196 370 20	role=staticText label=Letzter Tag heading=True
+32 240 94 41	id=nutrients.detail.lastDay role=other label=512 mg
+32 289 101 14	role=staticText label=Sonntag, 29. Nov.
+32 311 338 18	id=nutrients.detail.source.APPLE_HEALTH role=staticText label=Apple Health, 212 mg
+32 331 338 18	id=nutrients.detail.source.SUPPLEMENT role=staticText label=Nahrungsergänzung, 300 mg
+16 389 370 20	role=staticText label=Referenzwert heading=True
+32 433 338 18	role=staticText label=Obergrenze (Sicherheitswert), 400 mg
+32 459 338 6	id=nutrients.detail.progress role=progressIndicator value=1.0
+32 473 74 22	id=sources.nutrition role=button label=Quellen und Methode actionable=True
+16 535 370 20	role=staticText label=Letzte 30 Tage heading=True
+16 571 86 53	role=other label=Min 331 mg
+110 571 86 53	role=other label=Ø 379 mg
+205 571 86 53	role=other label=Max 512 mg
+299 571 86 53	role=other label=Median 374 mg
+16 648 370 252	id=chart.card role=other
+32 664 338 220	role=button label=Tagesmengen actionable=True
+32 664 18 14	role=staticText label=mg
+366 734 4 13	role=other label=Obere Referenzlinie value=400 mg
+51 859 8 14	role=staticText label=0
+37 800 22 14	role=staticText label=200
+36 742 23 14	role=staticText label=400
+36 684 23 14	role=staticText label=600
+152 870 40 14	role=staticText label=9. Nov.
+226 870 45 14	role=staticText label=16. Nov.
+300 870 47 14	role=staticText label=23. Nov.
+16 924 370 20	role=staticText label=Verlauf heading=True
+32 960 338 44	role=staticText label=29. Nov. 2026, 512 mg
+32 1020 338 44	role=staticText label=28. Nov. 2026, 404 mg
+32 1080 338 44	role=staticText label=27. Nov. 2026, 331 mg
+32 1140 338 44	role=staticText label=25. Nov. 2026, 405 mg
+32 1200 338 44	role=staticText label=24. Nov. 2026, 332 mg
+32 1260 338 44	role=staticText label=23. Nov. 2026, 369 mg
+32 1320 338 44	role=staticText label=22. Nov. 2026, 406 mg
+32 1380 338 44	role=staticText label=21. Nov. 2026, 333 mg
+32 1440 338 44	role=staticText label=19. Nov. 2026, 407 mg
+32 1500 338 44	role=staticText label=18. Nov. 2026, 334 mg
+32 1560 338 44	role=staticText label=17. Nov. 2026, 371 mg
+32 1620 338 44	role=staticText label=16. Nov. 2026, 408 mg
+32 1680 338 44	role=staticText label=15. Nov. 2026, 335 mg
+32 1740 338 44	role=staticText label=13. Nov. 2026, 409 mg
+32 1800 338 44	role=staticText label=12. Nov. 2026, 336 mg
+32 1860 338 44	role=staticText label=11. Nov. 2026, 373 mg
+32 1920 338 44	role=staticText label=10. Nov. 2026, 410 mg
+32 1980 338 44	role=staticText label=9. Nov. 2026, 337 mg
+32 2040 338 44	role=staticText label=7. Nov. 2026, 411 mg
+32 2100 338 44	role=staticText label=6. Nov. 2026, 338 mg
+32 2160 338 44	role=staticText label=5. Nov. 2026, 375 mg
+32 2220 338 44	role=staticText label=4. Nov. 2026, 412 mg
+32 2280 338 44	role=staticText label=3. Nov. 2026, 339 mg
+32 2340 338 44	role=staticText label=1. Nov. 2026, 413 mg
+16 62 44 44	id=BackButton role=button label=Zurück actionable=True
+16 128 112 41	text=Koffein
+16 128 112 41	text=Koffein lines=1
+16 196 370 20	text=Letzter Tag lines=1
+32 240 68 41	text=512 lines=1
+104 258 22 18	text=mg lines=1
+32 289 101 14	text=Sonntag, 29. Nov. lines=1
+32 311 91 18	text=Apple Health lines=1
+315 311 55 18	text=212 mg lines=1
+32 331 144 18	text=Nahrungsergänzung lines=1
+315 331 55 18	text=300 mg lines=1
+16 389 370 20	text=Referenzwert lines=1
+32 433 209 18	text=Obergrenze (Sicherheitswert) lines=1
+315 433 55 18	text=400 mg lines=1
+32 477 60 14	text=EFSA 2015 lines=1
+16 535 370 20	text=Letzte 30 Tage lines=1
+49 571 21 14	text=Min lines=1
+42 588 35 20	text=331 lines=1
+50 610 18 14	text=mg lines=1
+149 571 9 14	text=Ø lines=1
+136 588 35 20	text=379 lines=1
+145 610 18 14	text=mg lines=1
+236 571 24 14	text=Max lines=1
+231 588 35 20	text=512 lines=1
+239 610 18 14	text=mg lines=1
+321 571 42 14	text=Median lines=1
+325 588 35 20	text=374 lines=1
+333 610 18 14	text=mg lines=1
+32 664 18 14	text=mg lines=1
+51 859 8 14	text=0 lines=1
+37 800 22 14	text=200 lines=1
+36 742 23 14	text=400 lines=1
+36 684 23 14	text=600 lines=1
+152 870 40 14	text=9. Nov. lines=1
+226 870 45 14	text=16. Nov. lines=1
+300 870 47 14	text=23. Nov. lines=1
+16 924 370 20	text=Verlauf lines=1
+32 973 99 18	text=29. Nov. 2026 lines=1
+315 973 55 18	text=512 mg lines=1
+32 1033 99 18	text=28. Nov. 2026 lines=1
+315 1033 55 18	text=404 mg lines=1
+32 1093 97 18	text=27. Nov. 2026 lines=1
+315 1093 55 18	text=331 mg lines=1
+32 1153 99 18	text=25. Nov. 2026 lines=1
+315 1153 55 18	text=405 mg lines=1
+32 1213 99 18	text=24. Nov. 2026 lines=1
+315 1213 55 18	text=332 mg lines=1
+32 1273 99 18	text=23. Nov. 2026 lines=1
+315 1273 55 18	text=369 mg lines=1
+32 1333 99 18	text=22. Nov. 2026 lines=1
+315 1333 55 18	text=406 mg lines=1
+32 1393 96 18	text=21. Nov. 2026 lines=1
+315 1393 55 18	text=333 mg lines=1
+32 1453 96 18	text=19. Nov. 2026 lines=1
+315 1453 55 18	text=407 mg lines=1
+32 1513 96 18	text=18. Nov. 2026 lines=1
+315 1513 55 18	text=334 mg lines=1
+32 1573 94 18	text=17. Nov. 2026 lines=1
+315 1573 55 18	text=371 mg lines=1
+32 1633 96 18	text=16. Nov. 2026 lines=1
+315 1633 55 18	text=408 mg lines=1
+32 1693 96 18	text=15. Nov. 2026 lines=1
+315 1693 55 18	text=335 mg lines=1
+32 1753 96 18	text=13. Nov. 2026 lines=1
+315 1753 55 18	text=409 mg lines=1
+32 1813 96 18	text=12. Nov. 2026 lines=1
+315 1813 55 18	text=336 mg lines=1
+32 1873 93 18	text=11. Nov. 2026 lines=1
+315 1873 55 18	text=373 mg lines=1
+32 1933 96 18	text=10. Nov. 2026 lines=1
+315 1933 55 18	text=410 mg lines=1
+32 1993 90 18	text=9. Nov. 2026 lines=1
+315 1993 55 18	text=337 mg lines=1
+32 2053 88 18	text=7. Nov. 2026 lines=1
+315 2053 55 18	text=411 mg lines=1
+32 2113 90 18	text=6. Nov. 2026 lines=1
+315 2113 55 18	text=338 mg lines=1
+32 2173 90 18	text=5. Nov. 2026 lines=1
+315 2173 55 18	text=375 mg lines=1
+32 2233 90 18	text=4. Nov. 2026 lines=1
+315 2233 55 18	text=412 mg lines=1
+32 2293 90 18	text=3. Nov. 2026 lines=1
+315 2293 55 18	text=339 mg lines=1
+32 2353 87 18	text=1. Nov. 2026 lines=1
+315 2353 55 18	text=413 mg lines=1
+# koreanLight
+16 128 94 50	id=insights.page.header.title.nutrient role=staticText label=카페인 heading=True
+254 128 44 44	id=nutrients.detail.info role=button label=카페인 정보 actionable=True
+298 128 44 44	id=nutrients.detail.personalTarget.edit role=button label=목표 설정 actionable=True
+342 128 44 44	id=nutrients.detail.fullscreen role=button label=전체 화면 actionable=True
+16 202 370 25	role=staticText label=마지막 날 heading=True
+32 250 94 41	id=nutrients.detail.lastDay role=other label=512 mg
+32 299 87 18	role=staticText label=11월 29일 일요일
+32 325 338 18	id=nutrients.detail.source.APPLE_HEALTH role=staticText label=Apple Health, 212 mg
+32 345 338 22	id=nutrients.detail.source.SUPPLEMENT role=staticText label=보충제, 300 mg
+16 407 370 25	role=staticText label=기준값 heading=True
+32 456 338 22	role=staticText label=상한 권고량 (안전 수준), 400 mg
+32 486 338 6	id=nutrients.detail.progress role=progressIndicator value=1.0
+32 500 74 22	id=sources.nutrition role=button label=출처 및 방법 actionable=True
+16 562 370 25	role=staticText label=최근 30일 heading=True
+16 603 86 57	role=other label=최소 331 mg
+110 603 86 57	role=other label=평균 379 mg
+205 603 86 57	role=other label=최대 512 mg
+299 603 86 57	role=other label=중앙값 374 mg
+16 683 370 252	id=chart.card role=other
+32 699 338 220	role=button label=일일 섭취량 actionable=True
+32 699 18 14	role=staticText label=mg
+366 768 4 13	role=other label=상한 기준선 value=400 mg
+51 890 8 14	role=staticText label=0
+37 833 22 14	role=staticText label=200
+36 776 23 14	role=staticText label=400
+36 719 23 14	role=staticText label=600
+141 901 43 18	role=staticText label=11월 8일
+215 901 48 18	role=staticText label=11월 15일
+289 901 50 18	role=staticText label=11월 22일
+16 959 370 25	role=staticText label=기록 heading=True
+32 1000 338 44	role=staticText label=2026년 11월 29일, 512 mg
+32 1060 338 44	role=staticText label=2026년 11월 28일, 404 mg
+32 1120 338 44	role=staticText label=2026년 11월 27일, 331 mg
+32 1180 338 44	role=staticText label=2026년 11월 25일, 405 mg
+32 1240 338 44	role=staticText label=2026년 11월 24일, 332 mg
+32 1300 338 44	role=staticText label=2026년 11월 23일, 369 mg
+32 1360 338 44	role=staticText label=2026년 11월 22일, 406 mg
+32 1420 338 44	role=staticText label=2026년 11월 21일, 333 mg
+32 1480 338 44	role=staticText label=2026년 11월 19일, 407 mg
+32 1540 338 44	role=staticText label=2026년 11월 18일, 334 mg
+32 1600 338 44	role=staticText label=2026년 11월 17일, 371 mg
+32 1660 338 44	role=staticText label=2026년 11월 16일, 408 mg
+32 1720 338 44	role=staticText label=2026년 11월 15일, 335 mg
+32 1780 338 44	role=staticText label=2026년 11월 13일, 409 mg
+32 1840 338 44	role=staticText label=2026년 11월 12일, 336 mg
+32 1900 338 44	role=staticText label=2026년 11월 11일, 373 mg
+32 1960 338 44	role=staticText label=2026년 11월 10일, 410 mg
+32 2020 338 44	role=staticText label=2026년 11월 9일, 337 mg
+32 2080 338 44	role=staticText label=2026년 11월 7일, 411 mg
+32 2140 338 44	role=staticText label=2026년 11월 6일, 338 mg
+32 2200 338 44	role=staticText label=2026년 11월 5일, 375 mg
+32 2260 338 44	role=staticText label=2026년 11월 4일, 412 mg
+32 2320 338 44	role=staticText label=2026년 11월 3일, 339 mg
+32 2380 338 44	role=staticText label=2026년 11월 1일, 413 mg
+16 62 44 44	id=BackButton role=button label=뒤로 actionable=True
+16 128 94 50	text=카페인
+16 128 94 50	text=카페인 lines=1
+16 202 370 25	text=마지막 날 lines=1
+32 250 68 41	text=512 lines=1
+104 268 22 18	text=mg lines=1
+32 299 87 18	text=11월 29일 일요일 lines=1
+32 325 91 18	text=Apple Health lines=1
+315 325 55 18	text=212 mg lines=1
+32 345 42 22	text=보충제 lines=1
+315 348 55 18	text=300 mg lines=1
+16 407 370 25	text=기준값 lines=1
+32 456 147 22	text=상한 권고량 (안전 수준) lines=1
+315 459 55 18	text=400 mg lines=1
+32 504 60 14	text=EFSA 2015 lines=1
+16 562 370 25	text=최근 30일 lines=1
+48 603 22 17	text=최소 lines=1
+42 622 35 20	text=331 lines=1
+50 644 18 14	text=mg lines=1
+143 603 22 17	text=평균 lines=1
+136 622 35 20	text=379 lines=1
+145 644 18 14	text=mg lines=1
+237 603 22 17	text=최대 lines=1
+231 622 35 20	text=512 lines=1
+239 644 18 14	text=mg lines=1
+326 603 33 17	text=중앙값 lines=1
+325 622 35 20	text=374 lines=1
+333 644 18 14	text=mg lines=1
+32 699 18 14	text=mg lines=1
+51 890 8 14	text=0 lines=1
+37 833 22 14	text=200 lines=1
+36 776 23 14	text=400 lines=1
+36 719 23 14	text=600 lines=1
+141 901 43 18	text=11월 8일 lines=1
+215 901 48 18	text=11월 15일 lines=1
+289 901 50 18	text=11월 22일 lines=1
+16 959 370 25	text=기록 lines=1
+32 1011 117 22	text=2026년 11월 29일 lines=1
+315 1013 55 18	text=512 mg lines=1
+32 1071 117 22	text=2026년 11월 28일 lines=1
+315 1073 55 18	text=404 mg lines=1
+32 1131 116 22	text=2026년 11월 27일 lines=1
+315 1133 55 18	text=331 mg lines=1
+32 1191 116 22	text=2026년 11월 25일 lines=1
+315 1193 55 18	text=405 mg lines=1
+32 1251 117 22	text=2026년 11월 24일 lines=1
+315 1253 55 18	text=332 mg lines=1
+32 1311 117 22	text=2026년 11월 23일 lines=1
+315 1313 55 18	text=369 mg lines=1
+32 1371 117 22	text=2026년 11월 22일 lines=1
+315 1373 55 18	text=406 mg lines=1
+32 1431 114 22	text=2026년 11월 21일 lines=1
+315 1433 55 18	text=333 mg lines=1
+32 1491 114 22	text=2026년 11월 19일 lines=1
+315 1493 55 18	text=407 mg lines=1
+32 1551 114 22	text=2026년 11월 18일 lines=1
+315 1553 55 18	text=334 mg lines=1
+32 1611 113 22	text=2026년 11월 17일 lines=1
+315 1613 55 18	text=371 mg lines=1
+32 1671 114 22	text=2026년 11월 16일 lines=1
+315 1673 55 18	text=408 mg lines=1
+32 1731 113 22	text=2026년 11월 15일 lines=1
+315 1733 55 18	text=335 mg lines=1
+32 1791 114 22	text=2026년 11월 13일 lines=1
+315 1793 55 18	text=409 mg lines=1
+32 1851 114 22	text=2026년 11월 12일 lines=1
+315 1853 55 18	text=336 mg lines=1
+32 1911 111 22	text=2026년 11월 11일 lines=1
+315 1913 55 18	text=373 mg lines=1
+32 1971 114 22	text=2026년 11월 10일 lines=1
+315 1973 55 18	text=410 mg lines=1
+32 2031 108 22	text=2026년 11월 9일 lines=1
+315 2033 55 18	text=337 mg lines=1
+32 2091 107 22	text=2026년 11월 7일 lines=1
+315 2093 55 18	text=411 mg lines=1
+32 2151 108 22	text=2026년 11월 6일 lines=1
+315 2153 55 18	text=338 mg lines=1
+32 2211 107 22	text=2026년 11월 5일 lines=1
+315 2213 55 18	text=375 mg lines=1
+32 2271 108 22	text=2026년 11월 4일 lines=1
+315 2273 55 18	text=412 mg lines=1
+32 2331 108 22	text=2026년 11월 3일 lines=1
+315 2333 55 18	text=339 mg lines=1
+32 2391 105 22	text=2026년 11월 1일 lines=1
+315 2393 55 18	text=413 mg lines=1

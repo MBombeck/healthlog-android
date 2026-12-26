@@ -76,3 +76,6 @@ object SystemColor {
     private fun scheme(light: Int, lightAlpha: Double, dark: Int, darkAlpha: Double): Color =
         if (HLAppearance.colorScheme == ColorScheme.dark) Color(hex = dark, alpha = darkAlpha) else Color(hex = light, alpha = lightAlpha)
 }
+
+/** The light tone in either appearance, for a picture that leaves the app: `ImageRenderer` draws one in the light appearance. */
+val HLText.primaryOnExport: Color get() = HLColorAssets.TextPrimaryMono.resolve(ColorScheme.light)

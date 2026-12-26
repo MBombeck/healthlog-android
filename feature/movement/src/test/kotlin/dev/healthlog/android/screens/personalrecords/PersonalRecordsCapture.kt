@@ -2,6 +2,10 @@ package dev.healthlog.android.screens.personalrecords
 
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.scale
@@ -73,6 +77,9 @@ class PersonalRecordsCapture(variant: CaptureVariant) : MovementCapture(variant)
 
     @Test
     fun celebration() {
-        capture("records-celebration", before = { waitForTag("records.celebration") }) { CelebrationOverlay(best, UnitPreferences.standard) {} }
+        capture("records-celebration", before = { waitForTag("records.celebration") }) {
+            var isShown by remember { mutableStateOf(true) }
+            if (isShown) CelebrationOverlay(best, UnitPreferences.standard) { isShown = false }
+        }
     }
 }

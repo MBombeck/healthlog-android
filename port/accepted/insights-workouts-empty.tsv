@@ -1,0 +1,52 @@
+# englishDark
+16 74 151 41	id=insights.page.header.title.workouts role=staticText label=Workouts heading=True
+342 74 44 44	id=insights.workouts.info role=button label=About Workouts actionable=True
+16 323 370 206	id=insights.workouts.empty role=other
+136 386 129 20	role=staticText label=No workouts yet heading=True
+32 415 338 38	role=staticText label=Workouts appear here as soon as Health Connect or Withings reports one.
+41 465 320 48	id=insights.workouts.empty.sync role=button label=Bring in from Health Connect actionable=True
+16 74 151 41	text=Workouts
+16 74 151 41	text=Workouts lines=1
+136 386 129 20	text=No workouts yet lines=1
+32 415 338 38	text=Workouts appear here as soon as Health Connect or Withings reports one. lines=2
+101 479 228 20	text=Bring in from Health Connect lines=1
+# germanLargestFont
+16 74 175 49	id=insights.page.header.title.workouts role=staticText label=Trainings heading=True
+322 131 64 64	id=insights.workouts.info role=button label=Info zu Trainings actionable=True
+16 345 370 316	id=insights.workouts.empty role=other
+65 409 273 35	role=staticText label=Noch keine Trainings heading=True
+32 451 338 104	role=staticText label=Sobald Health Connect oder Withings ein Training überträgt, taucht es hier auf.
+41 568 320 77	id=insights.workouts.empty.sync role=button label=Aus Health Connect übernehmen actionable=True
+16 74 175 49	text=Trainings
+16 74 175 49	text=Trainings lines=1
+65 409 273 35	text=Noch keine Trainings lines=1
+32 451 338 104	text=Sobald Health Connect oder Withings ein Training überträgt, taucht es hier auf. lines=3
+57 572 288 69	text=Aus Health Connect übernehmen
+69 572 51 35	text=Aus lines=1
+127 572 86 35	text=Health lines=1
+221 572 112 35	text=Connect lines=1
+118 606 166 35	text=übernehmen lines=1
+# germanLight
+16 74 145 41	id=insights.page.header.title.workouts role=staticText label=Trainings heading=True
+342 74 44 44	id=insights.workouts.info role=button label=Info zu Trainings actionable=True
+16 323 370 206	id=insights.workouts.empty role=other
+118 386 167 20	role=staticText label=Noch keine Trainings heading=True
+32 415 338 38	role=staticText label=Sobald Health Connect oder Withings ein Training überträgt, taucht es hier auf.
+41 465 320 48	id=insights.workouts.empty.sync role=button label=Aus Health Connect übernehmen actionable=True
+16 74 145 41	text=Trainings
+16 74 145 41	text=Trainings lines=1
+118 386 167 20	text=Noch keine Trainings lines=1
+32 415 338 38	text=Sobald Health Connect oder Withings ein Training überträgt, taucht es hier auf. lines=2
+70 479 262 20	text=Aus Health Connect übernehmen lines=1
+# koreanLight
+16 74 63 50	id=insights.page.header.title.workouts role=staticText label=운동 heading=True
+342 74 44 44	id=insights.workouts.info role=button label=운동 정보 actionable=True
+16 324 370 214	id=insights.workouts.empty role=other
+117 388 169 25	role=staticText label=아직 운동 기록이 없어요 heading=True
+32 421 338 42	role=staticText label=Health Connect나 Withings에서 운동을 보내면 여기에 바로 표시돼요.
+41 475 320 48	id=insights.workouts.empty.sync role=button label=Health Connect에서 가져오기 actionable=True
+16 74 63 50	text=운동
+16 74 63 50	text=운동 lines=1
+117 388 169 25	text=아직 운동 기록이 없어요 lines=1
+32 421 338 42	text=Health Connect나 Withings에서 운동을 보내면 여기에 바로 표시돼요. lines=2
+105 486 221 25	text=Health Connect에서 가져오기 lines=1

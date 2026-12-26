@@ -5,6 +5,7 @@ import androidx.compose.runtime.Composable
 import androidx.test.core.app.ApplicationProvider
 import dev.healthlog.android.cache.SWRCache
 import dev.healthlog.android.designsystem.NavigationStack
+import dev.healthlog.android.designsystem.Text
 import dev.healthlog.android.models.MetricKind
 import dev.healthlog.android.models.ServerFeatureKey
 import dev.healthlog.android.models.ServerFeatureKeys
@@ -40,12 +41,22 @@ import okio.Buffer
 
 /** The page behind [route] on the stack of the More tab, as the shell puts it together. */
 @Composable
-fun MovementStack(world: MovementWorld, route: Any) = Box {
+fun MovementStack(world: MovementWorld, route: Any, root: (@Composable (MutableList<Any>) -> Unit)? = null) = Box {
     val path = world.container.appRouter.morePath
+    val openMetric: (MetricKind) -> Unit = {
+        world.openedMetrics += it
+        path += it
+    }
     NavigationStack(
         path,
-        root = { MovementDestinations(route, world.container, path) { world.openedMetrics += it } },
-        destination = { if (isMovementRoute(it)) MovementDestinations(it, world.container, path) { kind -> world.openedMetrics += kind } },
+        root = { if (root == null) MovementDestinations(route, world.container, path, openMetric) else root(path) },
+        destination = {
+            when {
+                // The page of a measure belongs to another module.
+                it is MetricKind -> Text(it.rawValue)
+                isMovementRoute(it) -> MovementDestinations(it, world.container, path, openMetric)
+            }
+        },
     )
 }
 

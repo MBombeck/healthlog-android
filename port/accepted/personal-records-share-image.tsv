@@ -1,0 +1,44 @@
+# englishDark
+74 297 51 11	role=staticText label=HealthLog
+58 399 35 10	role=staticText label=WEIGHT
+58 415 105 56	role=staticText label=72.4
+58 472 14 13	role=staticText label=kg
+58 572 117 9	role=staticText label=Personal record: November 14, 2026
+74 297 51 11	text=HealthLog lines=1
+58 399 35 10	text=WEIGHT lines=1
+58 415 105 56	text=72.4 lines=1
+58 472 14 13	text=kg lines=1
+58 572 117 9	text=Personal record: November 14, 2026 lines=1
+# germanLargestFont
+74 297 51 11	role=staticText label=HealthLog
+58 399 41 10	role=staticText label=GEWICHT
+58 415 105 56	role=staticText label=72,4
+58 472 14 13	role=staticText label=kg
+58 572 131 9	role=staticText label=Persönlicher Rekord: 14. November 2026
+74 297 51 11	text=HealthLog lines=1
+58 399 41 10	text=GEWICHT lines=1
+58 415 105 56	text=72,4 lines=1
+58 472 14 13	text=kg lines=1
+58 572 131 9	text=Persönlicher Rekord: 14. November 2026 lines=1
+# germanLight
+74 297 51 11	role=staticText label=HealthLog
+58 399 41 10	role=staticText label=GEWICHT
+58 415 105 56	role=staticText label=72,4
+58 472 14 13	role=staticText label=kg
+58 572 131 9	role=staticText label=Persönlicher Rekord: 14. November 2026
+74 297 51 11	text=HealthLog lines=1
+58 399 41 10	text=GEWICHT lines=1
+58 415 105 56	text=72,4 lines=1
+58 472 14 13	text=kg lines=1
+58 572 131 9	text=Persönlicher Rekord: 14. November 2026 lines=1
+# koreanLight
+74 297 51 11	role=staticText label=HealthLog
+58 397 16 12	role=staticText label=체중
+58 415 105 56	role=staticText label=72.4
+58 472 14 13	role=staticText label=kg
+58 570 86 11	role=staticText label=개인 기록: 2026년 11월 14일
+74 297 51 11	text=HealthLog lines=1
+58 397 16 12	text=체중 lines=1
+58 415 105 56	text=72.4 lines=1
+58 472 14 13	text=kg lines=1
+58 570 86 11	text=개인 기록: 2026년 11월 14일 lines=1

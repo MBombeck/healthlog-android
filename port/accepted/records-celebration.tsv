@@ -1,0 +1,20 @@
+# englishDark
+0 0 402 874	id=records.celebration role=button label=New personal record: Weight, 72.4 kg actionable=True
+122 438 158 33	text=New record! lines=1
+176 479 50 18	text=Weight lines=1
+166 505 70 24	text=72.4 kg lines=1
+# germanLargestFont
+0 0 402 874	id=records.celebration role=button label=Neuer persönlicher Rekord: Gewicht, 72,4 kg actionable=True
+79 416 245 45	text=Neuer Rekord! lines=1
+150 469 101 32	text=Gewicht lines=1
+142 509 118 41	text=72,4 kg lines=1
+# germanLight
+0 0 402 874	id=records.celebration role=button label=Neuer persönlicher Rekord: Gewicht, 72,4 kg actionable=True
+109 438 184 33	text=Neuer Rekord! lines=1
+172 479 59 18	text=Gewicht lines=1
+166 505 70 24	text=72,4 kg lines=1
+# koreanLight
+0 0 402 874	id=records.celebration role=button label=새 개인 기록: 체중, 72.4 kg actionable=True
+125 432 152 41	text=새 기록 달성! lines=1
+187 481 28 22	text=체중 lines=1
+166 511 70 24	text=72.4 kg lines=1

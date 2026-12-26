@@ -171,13 +171,11 @@ class InsightsPagerModelTests {
 
     @Test
     fun `an address this app has no page for opens the overview`() {
-        for (slug in listOf("unknown", InsightsSpecialPage.workouts.slug)) {
-            val model = InsightsPagerModel()
-            model.select(weight)
-            asked(slug, model)
-            assertEquals(slug, overview, model.selection)
-            assertNull(model.pendingMetricTarget)
-        }
+        val model = InsightsPagerModel()
+        model.select(weight)
+        asked("unknown", model)
+        assertEquals(overview, model.selection)
+        assertNull(model.pendingMetricTarget)
     }
 
     @Test

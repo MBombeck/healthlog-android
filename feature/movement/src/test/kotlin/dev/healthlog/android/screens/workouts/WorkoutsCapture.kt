@@ -4,6 +4,7 @@ import androidx.compose.ui.test.isPopup
 import androidx.compose.ui.test.junit4.ComposeContentTestRule
 import dev.healthlog.android.models.ServerFeatureKey
 import dev.healthlog.android.screens.MovementCapture
+import dev.healthlog.android.screens.MovementStack
 import dev.healthlog.android.screens.MovementWorld
 import dev.healthlog.android.screens.insights.sub.InsightsWorkoutsPage
 import dev.healthlog.android.screens.press
@@ -81,9 +82,12 @@ class WorkoutsCapture(variant: CaptureVariant) : MovementCapture(variant) {
     @Test
     fun noMatches() {
         list("workouts-no-matches") { world ->
-            waitForTag("workouts.row.run")
-            world.mode = MovementWorld.Mode.empty
-            runOnUiThread { MainScope().launch { world.container.workoutsStore.setSportType("running") } }
+            // The page may be shown a second time with the sport still chosen.
+            if (world.mode != MovementWorld.Mode.empty) {
+                waitForTag("workouts.row.run")
+                world.mode = MovementWorld.Mode.empty
+                runOnUiThread { MainScope().launch { world.container.workoutsStore.setSportType("running") } }
+            }
             waitForTag("workouts.filter.noMatches")
         }
     }
@@ -159,7 +163,7 @@ class WorkoutsCapture(variant: CaptureVariant) : MovementCapture(variant) {
     }
 
     private fun insights(name: String, world: MovementWorld = MovementWorld(), before: ComposeContentTestRule.(MovementWorld) -> Unit) =
-        shown(name, world, { InsightsWorkoutsPage(world.container.workoutsStore, openWorkout = {}, syncHealthData = {}) }, before)
+        shown(name, world, { MovementStack(world, Unit) { path -> InsightsWorkoutsPage(world.container.workoutsStore, openWorkout = { path += WorkoutRoute(it) }, syncHealthData = {}) } }, before)
 
     /** Its one entry has the word of the language and no name of its own. */
     private fun ComposeContentTestRule.waitForMenu() = waitFor { onAllNodes(isPopup()).fetchSemanticsNodes().isNotEmpty() }

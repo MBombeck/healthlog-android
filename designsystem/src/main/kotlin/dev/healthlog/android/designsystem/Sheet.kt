@@ -196,14 +196,15 @@ private fun SheetWindow(isClosing: Boolean, onClosed: () -> Unit, content: @Comp
             }
             Box(
                 Modifier
-                    .offset { IntOffset(0, travel.offset.roundToInt()) }
+                    .offset { IntOffset(0, (if (isCover) travel.offset.coerceAtLeast(0f) else travel.offset).roundToInt()) }
                     .widthIn(max = HLLayout.readableWidth)
                     .fillMaxWidth()
                     // Read in the layout: while the sheet moves nothing in it is composed again.
                     .layout { measurable, constraints ->
                         // A sheet that is not at its full height floats with a gap around it, as since iOS 26.
                         val gap = if (isCover) 0 else (SheetMetrics.floatingGap.toPx() * travel.floating(top)).roundToInt()
-                        val height = (total - travel.offset.coerceAtMost(travel.lowest)).coerceAtLeast(0f).roundToInt()
+                        // A cover has one height; the end of its spring would measure the page anew.
+                        val height = if (isCover) total.roundToInt() else (total - travel.offset.coerceAtMost(travel.lowest)).coerceAtLeast(0f).roundToInt()
                         val sheet = measurable.measure(Constraints.fixed((constraints.maxWidth - 2 * gap).coerceAtLeast(0), (height - gap).coerceAtLeast(0)))
                         layout(constraints.maxWidth, height) { sheet.place(gap, 0) }
                     }

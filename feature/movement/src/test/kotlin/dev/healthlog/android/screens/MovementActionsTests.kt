@@ -1,7 +1,10 @@
 package dev.healthlog.android.screens
 
+import android.graphics.Bitmap
+import android.graphics.Color
 import androidx.compose.ui.semantics.SemanticsActions
 import androidx.compose.ui.test.SemanticsMatcher
+import androidx.compose.ui.test.captureToImage
 import androidx.compose.ui.test.hasAnyAncestor
 import androidx.compose.ui.test.hasClickAction
 import androidx.compose.ui.test.hasText
@@ -12,11 +15,16 @@ import androidx.compose.ui.test.onAllNodesWithContentDescription
 import androidx.compose.ui.test.onAllNodesWithTag
 import androidx.compose.ui.test.onFirst
 import androidx.compose.ui.test.onNodeWithTag
+import androidx.compose.ui.test.onRoot
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performScrollTo
 import androidx.compose.ui.test.performTextReplacement
 import dev.healthlog.android.models.MetricKind
 import dev.healthlog.android.models.NutrientCode
+import dev.healthlog.android.models.UnitPreferences
+import dev.healthlog.android.screens.personalrecords.RecordPicture
+import dev.healthlog.android.screens.personalrecords.enriched
+import dev.healthlog.android.screens.personalrecords.recordOf
 import dev.healthlog.android.stores.MoreRoute
 import dev.healthlog.android.stores.nutrientStore
 import dev.healthlog.android.stores.workoutsStore
@@ -108,6 +116,21 @@ class MovementActionsTests(private val variant: CaptureVariant) : MovementCaptur
         waitFor { onAllNodesWithContentDescription("Gewicht", substring = true).fetchSemanticsNodes().isNotEmpty() }
         onAllNodesWithContentDescription("Gewicht:", substring = true).onFirst().performScrollTo().performClick()
         waitFor { world.openedMetrics == listOf(MetricKind.weight) }
+    }
+
+    /** Before the drawing the layer is empty, and an empty layer has no picture. */
+    @Test
+    fun `the shared picture is the drawn square and not an empty one`() {
+        var picture: Bitmap? = null
+        drive({ RecordPicture(enriched(recordOf(value = 72.4), MetricKind.weight), UnitPreferences.standard) { picture = it } }) {
+            waitForIdle()
+            onRoot().captureToImage()
+            waitFor { picture != null }
+        }
+        val drawn = checkNotNull(picture).copy(Bitmap.Config.ARGB_8888, false)
+        assertEquals(1080 to 1080, drawn.width to drawn.height)
+        // The run of colour lets some of what is behind through, as on iOS.
+        assertTrue(Color.alpha(drawn.getPixel(540, 540)) > 0)
     }
 
     @Test

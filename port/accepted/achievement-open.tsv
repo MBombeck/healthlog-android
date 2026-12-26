@@ -1,0 +1,184 @@
+# englishDark
+16 136 370 20	role=staticText label=Progress heading=True
+16 160 48 33	role=other label=3/7
+325 166 61 22	role=other label=26%
+16 201 112 15	role=other label=190 of 730 points earned
+16 225 370 6	role=progressIndicator label=190 of 730 points earned value=0.26027396
+16 243 113 106	id=achievements.badge.intake-total-50 role=button label=Achievement, Fester Rhythmus, earned, 60 points actionable=True
+145 243 113 106	id=achievements.badge.login-streak-7 role=button label=Achievement, Eine Woche dabei, earned, 90 points actionable=True
+273 243 113 106	id=achievements.badge.passkey-created-1 role=button label=Achievement, Schlüssel statt Passwort, earned, 40 points actionable=True
+16 365 113 90	id=achievements.badge.bp-green-30 role=button label=Achievement, Ruhiger Druck, 60 percent progress actionable=True
+145 365 113 90	id=achievements.badge.compliance-80-30 role=button label=Achievement, Zuverlässig, 42 percent progress actionable=True
+273 365 113 90	id=achievements.badge.intake-total-150 role=button label=Achievement, Einhundertfünfzig, 50 percent progress actionable=True
+16 471 113 90	id=achievements.badge.hidden-night-owl role=button label=Secret achievement actionable=True
+144 74 113 20	role=staticText label=Achievements heading=True
+16 62 44 44	id=BackButton role=button label=Back actionable=True
+0 62 402 812	role=other label=Achievement. Ruhiger Druck. Not unlocked yet. 160 points
+16 300 370 18	role=staticText label=Not unlocked yet
+16 334 370 20	role=staticText label=30 Tage im Zielbereich.
+28 382 53 14	role=staticText label=Progress
+346 382 28 14	role=staticText label=60%
+28 401 346 6	role=progressIndicator value=0.6
+28 411 73 14	role=staticText label=18 / 30 days
+60 465 36 14	role=staticText label=Points
+60 481 35 20	role=other label=160
+144 90 113 20	role=staticText label=Ruhiger Druck heading=True
+16 78 44 44	id=hl.sheet.close role=button label=Close actionable=True
+16 136 370 20	text=Progress lines=1
+16 160 48 33	text=3/7 lines=1
+351 170 27 14	text=26% lines=1
+35 202 93 14	text=190 / 730 points lines=1
+25 319 95 14	text=Fester Rhythmus lines=1
+151 319 100 14	text=Eine Woche dabei lines=1
+273 319 113 30	text=Schlüssel statt Passwort lines=2
+32 441 80 14	text=Ruhiger Druck lines=1
+168 441 65 14	text=Zuverlässig lines=1
+279 441 101 14	text=Einhundertfünfzig lines=1
+54 547 37 14	text=Secret lines=1
+144 74 113 20	text=Achievements lines=1
+16 300 370 18	text=Not unlocked yet lines=1
+16 334 370 20	text=30 Tage im Zielbereich. lines=1
+28 382 53 14	text=Progress lines=1
+346 382 28 14	text=60% lines=1
+28 411 73 14	text=18 / 30 days lines=1
+60 465 36 14	text=Points lines=1
+60 481 35 20	text=160 lines=1
+144 90 113 20	text=Ruhiger Druck lines=1
+# germanLargestFont
+16 136 370 35	role=staticText label=Fortschritt heading=True
+16 175 64 45	role=other label=3/7
+285 179 101 37	role=other label=26 %
+16 227 199 29	role=other label=190 von 730 Punkten erreicht
+16 264 370 6	role=progressIndicator label=190 von 730 Punkten erreicht value=0.26027396
+16 282 177 179	id=achievements.badge.intake-total-50 role=button label=Erfolg, Fester Rhythmus, erreicht, 60 Punkte actionable=True
+209 282 177 179	id=achievements.badge.login-streak-7 role=button label=Erfolg, Eine Woche dabei, erreicht, 90 Punkte actionable=True
+16 477 177 179	id=achievements.badge.passkey-created-1 role=button label=Erfolg, Schlüssel statt Passwort, erreicht, 40 Punkte actionable=True
+209 477 177 179	id=achievements.badge.bp-green-30 role=button label=Erfolg, Ruhiger Druck, 60 Prozent Fortschritt actionable=True
+16 673 177 179	id=achievements.badge.compliance-80-30 role=button label=Erfolg, Zuverlässig, 42 Prozent Fortschritt actionable=True
+209 673 177 179	id=achievements.badge.intake-total-150 role=button label=Erfolg, Einhundertfünfzig, 50 Prozent Fortschritt actionable=True
+16 868 177 147	id=achievements.badge.hidden-night-owl role=button label=Geheimer Erfolg actionable=True
+172 74 58 20	role=staticText label=Erfolge heading=True
+16 62 44 44	id=BackButton role=button label=Zurück actionable=True
+0 62 402 812	role=other label=Erfolg. Ruhiger Druck. Noch nicht freigeschaltet. 160 Punkte
+16 331 370 32	role=staticText label=Noch nicht freigeschaltet
+16 379 370 35	role=staticText label=30 Tage im Zielbereich.
+28 442 113 29	role=staticText label=Fortschritt
+319 442 55 29	role=staticText label=60 %
+28 475 346 6	role=progressIndicator value=0.6
+28 485 137 29	role=staticText label=18 / 30 Tage
+60 553 77 29	role=staticText label=Punkte
+60 584 58 35	role=other label=160
+144 90 113 20	role=staticText label=Ruhiger Druck heading=True
+16 78 44 44	id=hl.sheet.close role=button label=Schließen actionable=True
+16 136 370 35	text=Fortschritt lines=1
+16 175 64 45	text=3/7 lines=1
+324 183 54 29	text=26 % lines=1
+35 227 180 29	text=190 / 730 Punkte lines=1
+16 401 177 60	text=Fester Rhythmus lines=2
+209 401 177 60	text=Eine Woche dabei lines=2
+16 596 177 60	text=Schlüssel statt Passwort lines=2
+223 596 149 28	text=Ruhiger Druck lines=1
+44 791 121 28	text=Zuverlässig lines=1
+209 791 177 27	text=Einhundertfünfzig lines=1
+64 987 82 28	text=Geheim lines=1
+172 74 58 20	text=Erfolge lines=1
+16 331 370 32	text=Noch nicht freigeschaltet lines=1
+16 379 370 35	text=30 Tage im Zielbereich. lines=1
+28 442 113 29	text=Fortschritt lines=1
+319 442 55 29	text=60 % lines=1
+28 485 137 29	text=18 / 30 Tage lines=1
+60 553 77 29	text=Punkte lines=1
+60 584 58 35	text=160 lines=1
+144 90 113 20	text=Ruhiger Druck lines=1
+# germanLight
+16 136 370 20	role=staticText label=Fortschritt heading=True
+16 160 48 33	role=other label=3/7
+323 166 63 22	role=other label=26 %
+16 201 116 15	role=other label=190 von 730 Punkten erreicht
+16 225 370 6	role=progressIndicator label=190 von 730 Punkten erreicht value=0.26027396
+16 243 113 106	id=achievements.badge.intake-total-50 role=button label=Erfolg, Fester Rhythmus, erreicht, 60 Punkte actionable=True
+145 243 113 106	id=achievements.badge.login-streak-7 role=button label=Erfolg, Eine Woche dabei, erreicht, 90 Punkte actionable=True
+273 243 113 106	id=achievements.badge.passkey-created-1 role=button label=Erfolg, Schlüssel statt Passwort, erreicht, 40 Punkte actionable=True
+16 365 113 90	id=achievements.badge.bp-green-30 role=button label=Erfolg, Ruhiger Druck, 60 Prozent Fortschritt actionable=True
+145 365 113 90	id=achievements.badge.compliance-80-30 role=button label=Erfolg, Zuverlässig, 42 Prozent Fortschritt actionable=True
+273 365 113 90	id=achievements.badge.intake-total-150 role=button label=Erfolg, Einhundertfünfzig, 50 Prozent Fortschritt actionable=True
+16 471 113 90	id=achievements.badge.hidden-night-owl role=button label=Geheimer Erfolg actionable=True
+172 74 58 20	role=staticText label=Erfolge heading=True
+16 62 44 44	id=BackButton role=button label=Zurück actionable=True
+0 62 402 812	role=other label=Erfolg. Ruhiger Druck. Noch nicht freigeschaltet. 160 Punkte
+16 300 370 18	role=staticText label=Noch nicht freigeschaltet
+16 334 370 20	role=staticText label=30 Tage im Zielbereich.
+28 382 61 14	role=staticText label=Fortschritt
+344 382 30 14	role=staticText label=60 %
+28 401 346 6	role=progressIndicator value=0.6
+28 411 74 14	role=staticText label=18 / 30 Tage
+60 465 41 14	role=staticText label=Punkte
+60 481 35 20	role=other label=160
+144 90 113 20	role=staticText label=Ruhiger Druck heading=True
+16 78 44 44	id=hl.sheet.close role=button label=Schließen actionable=True
+16 136 370 20	text=Fortschritt lines=1
+16 160 48 33	text=3/7 lines=1
+348 170 30 14	text=26 % lines=1
+35 202 97 14	text=190 / 730 Punkte lines=1
+25 319 95 14	text=Fester Rhythmus lines=1
+151 319 100 14	text=Eine Woche dabei lines=1
+273 319 113 30	text=Schlüssel statt Passwort lines=2
+32 441 80 14	text=Ruhiger Druck lines=1
+168 441 65 14	text=Zuverlässig lines=1
+279 441 101 14	text=Einhundertfünfzig lines=1
+51 547 43 14	text=Geheim lines=1
+172 74 58 20	text=Erfolge lines=1
+16 300 370 18	text=Noch nicht freigeschaltet lines=1
+16 334 370 20	text=30 Tage im Zielbereich. lines=1
+28 382 61 14	text=Fortschritt lines=1
+344 382 30 14	text=60 % lines=1
+28 411 74 14	text=18 / 30 Tage lines=1
+60 465 41 14	text=Punkte lines=1
+60 481 35 20	text=160 lines=1
+144 90 113 20	text=Ruhiger Druck lines=1
+# koreanLight
+16 136 370 25	role=staticText label=진행 상황 heading=True
+16 165 48 33	role=other label=3/7
+325 170 61 22	role=other label=26%
+16 206 110 18	role=other label=730 포인트 중 190 포인트 획득
+16 232 370 6	role=progressIndicator label=730 포인트 중 190 포인트 획득 value=0.26027396
+16 250 113 106	id=achievements.badge.intake-total-50 role=button label=업적, Fester Rhythmus, 달성, 60 포인트 actionable=True
+145 250 113 106	id=achievements.badge.login-streak-7 role=button label=업적, Eine Woche dabei, 달성, 90 포인트 actionable=True
+273 250 113 106	id=achievements.badge.passkey-created-1 role=button label=업적, Schlüssel statt Passwort, 달성, 40 포인트 actionable=True
+16 372 113 90	id=achievements.badge.bp-green-30 role=button label=업적, Ruhiger Druck, 진행률 60퍼센트 actionable=True
+145 372 113 90	id=achievements.badge.compliance-80-30 role=button label=업적, Zuverlässig, 진행률 42퍼센트 actionable=True
+273 372 113 90	id=achievements.badge.intake-total-150 role=button label=업적, Einhundertfünfzig, 진행률 50퍼센트 actionable=True
+16 479 113 94	id=achievements.badge.hidden-night-owl role=button label=비밀 업적 actionable=True
+185 71 32 25	role=staticText label=업적 heading=True
+16 62 44 44	id=BackButton role=button label=뒤로 actionable=True
+0 62 402 812	role=other label=업적. Ruhiger Druck. 아직 잠금 해제 안 됨. 160 포인트
+16 300 370 22	role=staticText label=아직 잠금 해제 안 됨
+16 338 370 20	role=staticText label=30 Tage im Zielbereich.
+28 386 49 18	role=staticText label=진행 상황
+346 386 28 14	role=staticText label=60%
+28 408 346 6	role=progressIndicator value=0.6
+28 418 54 18	role=staticText label=18 / 30일
+60 476 34 18	role=staticText label=포인트
+60 496 35 20	role=other label=160
+144 90 113 20	role=staticText label=Ruhiger Druck heading=True
+16 78 44 44	id=hl.sheet.close role=button label=닫기 actionable=True
+16 136 370 25	text=진행 상황 lines=1
+16 165 48 33	text=3/7 lines=1
+351 174 27 14	text=26% lines=1
+35 206 91 18	text=190 / 730 포인트 lines=1
+25 326 95 14	text=Fester Rhythmus lines=1
+151 326 100 14	text=Eine Woche dabei lines=1
+273 326 113 30	text=Schlüssel statt Passwort lines=2
+32 448 80 14	text=Ruhiger Druck lines=1
+168 448 65 14	text=Zuverlässig lines=1
+279 448 101 14	text=Einhundertfünfzig lines=1
+61 555 22 17	text=비밀 lines=1
+185 71 32 25	text=업적 lines=1
+16 300 370 22	text=아직 잠금 해제 안 됨 lines=1
+16 338 370 20	text=30 Tage im Zielbereich. lines=1
+28 386 49 18	text=진행 상황 lines=1
+346 386 28 14	text=60% lines=1
+28 418 54 18	text=18 / 30일 lines=1
+60 476 34 18	text=포인트 lines=1
+60 496 35 20	text=160 lines=1
+144 90 113 20	text=Ruhiger Druck lines=1

@@ -1,0 +1,40 @@
+# englishDark
+16 327 370 146	id=workouts.empty role=other
+136 390 129 20	role=staticText label=No workouts yet heading=True
+32 418 338 38	role=staticText label=Workouts appear here as soon as Health Connect or Withings reports one.
+163 74 77 20	role=staticText label=Workouts heading=True
+16 62 44 44	id=BackButton role=button label=Back actionable=True
+342 62 44 44	id=workouts.settings role=button label=Customize page actionable=True
+136 390 129 20	text=No workouts yet lines=1
+32 418 338 38	text=Workouts appear here as soon as Health Connect or Withings reports one. lines=2
+163 74 77 20	text=Workouts lines=1
+# germanLargestFont
+16 286 370 226	id=workouts.empty role=other
+65 350 273 35	role=staticText label=Noch keine Trainings heading=True
+32 392 338 104	role=staticText label=Sobald Health Connect oder Withings ein Training überträgt, taucht es hier auf.
+164 74 74 20	role=staticText label=Trainings heading=True
+16 62 44 44	id=BackButton role=button label=Zurück actionable=True
+342 62 44 44	id=workouts.settings role=button label=Seite anpassen actionable=True
+65 350 273 35	text=Noch keine Trainings lines=1
+32 392 338 104	text=Sobald Health Connect oder Withings ein Training überträgt, taucht es hier auf. lines=3
+164 74 74 20	text=Trainings lines=1
+# germanLight
+16 327 370 146	id=workouts.empty role=other
+118 390 167 20	role=staticText label=Noch keine Trainings heading=True
+32 418 338 38	role=staticText label=Sobald Health Connect oder Withings ein Training überträgt, taucht es hier auf.
+164 74 74 20	role=staticText label=Trainings heading=True
+16 62 44 44	id=BackButton role=button label=Zurück actionable=True
+342 62 44 44	id=workouts.settings role=button label=Seite anpassen actionable=True
+118 390 167 20	text=Noch keine Trainings lines=1
+32 418 338 38	text=Sobald Health Connect oder Withings ein Training überträgt, taucht es hier auf. lines=2
+164 74 74 20	text=Trainings lines=1
+# koreanLight
+16 322 370 154	id=workouts.empty role=other
+117 386 169 25	role=staticText label=아직 운동 기록이 없어요 heading=True
+32 419 338 42	role=staticText label=Health Connect나 Withings에서 운동을 보내면 여기에 바로 표시돼요.
+185 71 32 25	role=staticText label=운동 heading=True
+16 62 44 44	id=BackButton role=button label=뒤로 actionable=True
+342 62 44 44	id=workouts.settings role=button label=페이지 맞춤 설정 actionable=True
+117 386 169 25	text=아직 운동 기록이 없어요 lines=1
+32 419 338 42	text=Health Connect나 Withings에서 운동을 보내면 여기에 바로 표시돼요. lines=2
+185 71 32 25	text=운동 lines=1

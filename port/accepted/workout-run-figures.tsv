@@ -1,0 +1,594 @@
+# englishDark
+32 -105 99 41	id=workout.duration role=staticText label=Duration 45:00
+32 -62 270 18	role=staticText label=Sunday, November 29, 2026 at 9:10 AM
+16 -4 181 53	role=other label=Distance 8.2 km
+205 -4 181 53	role=other label=Calories 612 kcal
+16 73 181 53	role=other label=Avg heart rate 148 bpm
+205 73 181 53	role=other label=Max heart rate 176 bpm
+16 150 181 53	role=other label=Steps 7,420
+205 150 181 53	role=other label=Elevation 64 m
+16 227 181 37	role=other label=Strain 12.4
+16 288 370 586	id=workout.performance role=other
+32 304 338 18	role=staticText label=Watch figures heading=True
+32 342 338 44	id=workout.performance.aerobic role=staticText label=Aerobic training effect, 3.2
+32 402 338 44	id=workout.performance.anaerobic role=staticText label=Anaerobic training effect, 1.4
+32 462 338 44	id=workout.performance.load role=staticText label=Training load, 142
+32 522 338 44	id=workout.performance.recovery role=staticText label=Recovery time, 18 hr
+32 582 338 44	id=workout.performance.sweat role=staticText label=Sweat loss, 650 ml
+32 642 338 44	id=workout.performance.power role=staticText label=Average power, 278 W
+32 702 338 44	id=workout.performance.oscillation role=staticText label=Vertical oscillation, 8.4 cm
+32 762 338 44	id=workout.performance.groundContact role=staticText label=Ground contact time, 246 ms
+32 822 338 44	id=workout.performance.balance role=staticText label=Ground contact balance, 49.5 % L, 50.5 % R
+32 906 338 18	role=staticText label=Heart-rate zones heading=True
+32 948 338 14	role=other label=Heart rate zones, 5 zones
+32 970 338 14	role=staticText label=Z1, 3 min
+32 989 338 14	role=staticText label=Z2, 11 min
+32 1007 338 14	role=staticText label=Z3, 18 min
+32 1025 338 14	role=staticText label=Z4, 10 min
+32 1044 338 14	role=staticText label=Z5, 3 min
+16 1090 370 294	id=workout.hr role=other
+32 1106 338 18	role=staticText label=Heart rate heading=True
+32 1148 338 220	role=other label=Heart rate, 91 data points, from 112 to 162 bpm. value=91 heart rate values, avg 148 bpm
+32 1148 26 14	role=staticText label=bpm
+51 1343 8 14	role=staticText label=0
+43 1299 15 14	role=staticText label=50
+38 1255 20 14	role=staticText label=100
+39 1211 20 14	role=staticText label=150
+36 1168 22 14	role=staticText label=200
+135 1354 47 14	role=staticText label=9:20 AM
+203 1354 47 14	role=staticText label=9:30 AM
+271 1354 47 14	role=staticText label=9:40 AM
+32 1416 338 18	role=staticText label=Splits heading=True
+32 1455 338 44	role=staticText label=km 1, 5:38 /km, 5:38
+32 1515 338 44	role=staticText label=km 2, 5:31 /km, 5:31
+32 1575 338 44	role=staticText label=km 3, 5:27 /km, 5:27
+32 1635 338 44	role=staticText label=km 4, 5:34 /km, 5:34
+32 1695 338 44	role=staticText label=km 5, 5:19 /km, 5:19
+32 1779 338 18	role=staticText label=Avg of your last 24 sessions heading=True
+32 1821 51 37	role=staticText label=Duration, 42:00
+91 1821 58 37	role=staticText label=Distance, 7.6 km
+157 1821 80 37	role=staticText label=Avg heart rate, 146 bpm
+16 1890 370 318	id=workout.route role=other
+32 1906 338 18	role=staticText label=Distance heading=True
+32 1948 338 220	role=other label=Route map, 61 GPS points.
+32 2176 113 16	role=staticText label=Start, Finish
+32 2240 338 18	role=staticText label=Source heading=True
+32 2282 338 18	role=staticText label=Data source, Apple Health
+168 74 66 20	role=staticText label=Running heading=True
+16 62 44 44	id=BackButton role=button label=Back actionable=True
+342 62 44 44	id=workouts.detail.menu role=button label=More actionable=True
+32 -105 99 41	text=45:00 lines=1
+32 -62 270 18	text=Sunday, November 29, 2026 at 9:10 AM lines=1
+81 -4 50 14	text=Distance lines=1
+93 12 28 20	text=8.2 lines=1
+98 34 17 14	text=km lines=1
+272 -4 47 14	text=Calories lines=1
+278 12 35 20	text=612 lines=1
+284 34 22 14	text=kcal lines=1
+66 73 81 14	text=Avg heart rate lines=1
+89 89 35 20	text=148 lines=1
+94 111 25 14	text=bpm lines=1
+254 73 83 14	text=Max heart rate lines=1
+278 89 35 20	text=176 lines=1
+283 111 25 14	text=bpm lines=1
+90 150 33 14	text=Steps lines=1
+81 166 51 20	text=7,420 lines=1
+269 150 53 14	text=Elevation lines=1
+284 166 23 20	text=64 lines=1
+290 188 10 14	text=m lines=1
+90 227 34 14	text=Strain lines=1
+87 243 39 20	text=12.4 lines=1
+32 304 338 18	text=Watch figures lines=1
+32 355 157 18	text=Aerobic training effect lines=1
+346 355 24 18	text=3.2 lines=1
+32 415 175 18	text=Anaerobic training effect lines=1
+346 415 24 18	text=1.4 lines=1
+32 475 91 18	text=Training load lines=1
+341 475 29 18	text=142 lines=1
+32 535 101 18	text=Recovery time lines=1
+332 535 38 18	text=18 hr lines=1
+32 595 76 18	text=Sweat loss lines=1
+322 595 48 18	text=650 ml lines=1
+32 655 106 18	text=Average power lines=1
+324 655 46 18	text=278 W lines=1
+32 715 129 18	text=Vertical oscillation lines=1
+322 715 48 18	text=8.4 cm lines=1
+32 775 144 18	text=Ground contact time lines=1
+317 775 53 18	text=246 ms lines=1
+32 835 167 18	text=Ground contact balance lines=1
+231 835 139 18	text=49.5 % L, 50.5 % R lines=1
+32 906 338 18	text=Heart-rate zones lines=1
+44 970 290 14	text=Z1 lines=1
+338 970 32 14	text=3 min lines=1
+44 989 282 14	text=Z2 lines=1
+330 989 40 14	text=11 min lines=1
+44 1007 282 14	text=Z3 lines=1
+330 1007 40 14	text=18 min lines=1
+44 1025 282 14	text=Z4 lines=1
+330 1025 40 14	text=10 min lines=1
+44 1044 290 14	text=Z5 lines=1
+338 1044 32 14	text=3 min lines=1
+32 1106 338 18	text=Heart rate lines=1
+32 1148 26 14	text=bpm lines=1
+51 1343 8 14	text=0 lines=1
+43 1299 15 14	text=50 lines=1
+38 1255 20 14	text=100 lines=1
+39 1211 20 14	text=150 lines=1
+36 1168 22 14	text=200 lines=1
+135 1354 47 14	text=9:20 AM lines=1
+203 1354 47 14	text=9:30 AM lines=1
+271 1354 47 14	text=9:40 AM lines=1
+32 1416 338 18	text=Splits lines=1
+32 1460 32 18	text=km 1 lines=1
+32 1480 51 14	text=5:38 /km lines=1
+336 1468 34 18	text=5:38 lines=1
+32 1520 35 18	text=km 2 lines=1
+32 1540 48 14	text=5:31 /km lines=1
+336 1528 34 18	text=5:31 lines=1
+32 1580 35 18	text=km 3 lines=1
+32 1600 50 14	text=5:27 /km lines=1
+336 1588 34 18	text=5:27 lines=1
+32 1640 35 18	text=km 4 lines=1
+32 1660 51 14	text=5:34 /km lines=1
+336 1648 34 18	text=5:34 lines=1
+32 1700 34 18	text=km 5 lines=1
+32 1720 48 14	text=5:19 /km lines=1
+336 1708 34 18	text=5:19 lines=1
+32 1779 338 18	text=Avg of your last 24 sessions lines=1
+32 1821 48 14	text=Duration lines=1
+32 1837 51 20	text=42:00 lines=1
+91 1821 49 14	text=Distance lines=1
+91 1837 58 20	text=7.6 km lines=1
+157 1821 80 14	text=Avg heart rate lines=1
+157 1837 77 20	text=146 bpm lines=1
+32 1906 338 18	text=Distance lines=1
+52 2177 27 14	text=Start lines=1
+111 2177 34 14	text=Finish lines=1
+32 2240 338 18	text=Source lines=1
+32 2282 85 18	text=Data source lines=1
+277 2282 93 18	text=Apple Health lines=1
+168 74 66 20	text=Running lines=1
+# germanLargestFont
+32 -558 121 50	id=workout.duration role=staticText label=Dauer 45:00
+32 -506 338 68	role=staticText label=Sonntag, 29. November 2026 um 9:10
+16 -398 181 96	role=other label=Strecke 8,2 km
+205 -398 181 96	role=other label=Kalorien 612 kcal
+16 -278 181 96	role=other label=Ø Puls 148 bpm
+205 -278 181 96	role=other label=Max Puls 176 bpm
+16 -158 181 96	role=other label=Schritte 7.420
+205 -158 181 96	role=other label=Höhenmeter 64 m
+16 -38 181 65	role=other label=Belastung 12,4
+16 51 370 823	id=workout.performance role=other
+32 67 171 32	role=staticText label=Werte der Uhr heading=True
+32 120 338 69	id=workout.performance.aerobic role=staticText label=Aerober Trainingseffekt, 3,2
+32 205 338 69	id=workout.performance.anaerobic role=staticText label=Anaerober Trainingseffekt, 1,4
+32 289 338 69	id=workout.performance.load role=staticText label=Trainingsbelastung, 142
+32 374 338 69	id=workout.performance.recovery role=staticText label=Erholungszeit, 18 Std.
+32 459 338 69	id=workout.performance.sweat role=staticText label=Schweißverlust, 650 ml
+32 543 338 69	id=workout.performance.power role=staticText label=Durchschnittsleistung, 278 W
+32 628 338 69	id=workout.performance.oscillation role=staticText label=Vertikale Bewegung, 8,4 cm
+32 713 338 69	id=workout.performance.groundContact role=staticText label=Bodenkontaktzeit, 246 ms
+32 797 338 69	id=workout.performance.balance role=staticText label=Bodenkontaktzeit-Balance, 49,5 % L, 50,5 % R
+32 906 258 32	role=staticText label=Herzfrequenz-Zonen heading=True
+32 963 338 14	role=other label=Herzfrequenz-Zonen, 5 Zonen
+32 985 338 29	role=staticText label=Z1, 3 min
+32 1017 338 29	role=staticText label=Z2, 11 min
+32 1050 338 29	role=staticText label=Z3, 18 min
+32 1083 338 29	role=staticText label=Z4, 10 min
+32 1115 338 29	role=staticText label=Z5, 3 min
+16 1176 370 309	id=workout.hr role=other
+32 1192 168 32	role=staticText label=Herzfrequenz heading=True
+32 1249 338 220	role=other label=Herzfrequenz, 91 Messpunkte, von 112 bis 162 bpm. value=91 Herzfrequenz-Werte, Ø 148 bpm
+32 1249 49 29	role=staticText label=bpm
+64 1422 15 29	role=staticText label=0
+41 1348 38 29	role=staticText label=100
+36 1275 43 29	role=staticText label=200
+151 1440 62 29	role=staticText label=09:20
+278 1440 63 29	role=staticText label=09:40
+32 1517 69 32	role=staticText label=Splits heading=True
+32 1569 338 99	role=staticText label=km 1, 5:38 /km, 5:38
+32 1685 338 99	role=staticText label=km 2, 5:31 /km, 5:31
+32 1800 338 99	role=staticText label=km 3, 5:27 /km, 5:27
+32 1915 338 99	role=staticText label=km 4, 5:34 /km, 5:34
+32 2031 338 99	role=staticText label=km 5, 5:19 /km, 5:19
+32 2170 338 68	role=staticText label=Ø deiner letzten 24 Einheiten heading=True
+32 2263 85 65	role=staticText label=Dauer, 42:00
+125 2263 98 65	role=staticText label=Strecke, 7,6 km
+231 2263 129 65	role=staticText label=Ø Puls, 146 bpm
+16 2360 370 349	id=workout.route role=other
+32 2376 94 32	role=staticText label=Strecke heading=True
+32 2433 338 220	role=other label=Streckenkarte, 61 GPS-Punkte.
+32 2661 172 32	role=staticText label=Start, Ziel
+32 2741 78 32	role=staticText label=Quelle heading=True
+32 2797 338 67	role=staticText label=Datenquelle, Apple Health
+174 74 55 20	role=staticText label=Laufen heading=True
+16 62 44 44	id=BackButton role=button label=Zurück actionable=True
+342 62 44 44	id=workouts.detail.menu role=button label=Mehr actionable=True
+32 -558 121 50	text=45:00 lines=1
+32 -506 338 68	text=Sonntag, 29. November 2026 um 9:10 lines=2
+65 -398 83 28	text=Strecke lines=1
+83 -368 47 35	text=8,2 lines=1
+90 -331 32 29	text=km lines=1
+251 -398 89 28	text=Kalorien lines=1
+267 -368 58 35	text=612 lines=1
+275 -331 42 29	text=kcal lines=1
+72 -278 69 28	text=Ø Puls lines=1
+78 -248 58 35	text=148 lines=1
+83 -211 47 29	text=bpm lines=1
+247 -278 97 28	text=Max Puls lines=1
+267 -248 58 35	text=176 lines=1
+272 -211 47 29	text=bpm lines=1
+64 -158 84 28	text=Schritte lines=1
+64 -128 85 35	text=7.420 lines=1
+229 -158 134 28	text=Höhenmeter lines=1
+276 -128 39 35	text=64 lines=1
+286 -91 20 29	text=m lines=1
+53 -38 108 28	text=Belastung lines=1
+74 -8 66 35	text=12,4 lines=1
+32 67 171 32	text=Werte der Uhr lines=1
+32 120 279 32	text=Aerober Trainingseffekt lines=1
+32 156 42 32	text=3,2 lines=1
+32 205 309 32	text=Anaerober Trainingseffekt lines=1
+32 241 42 32	text=1,4 lines=1
+32 289 227 32	text=Trainingsbelastung lines=1
+32 326 52 32	text=142 lines=1
+32 374 163 32	text=Erholungszeit lines=1
+32 410 89 32	text=18 Std. lines=1
+32 459 184 32	text=Schweißverlust lines=1
+32 495 85 32	text=650 ml lines=1
+32 543 261 32	text=Durchschnittsleistung lines=1
+32 580 82 32	text=278 W lines=1
+32 628 238 32	text=Vertikale Bewegung lines=1
+32 664 83 32	text=8,4 cm lines=1
+32 713 210 32	text=Bodenkontaktzeit lines=1
+32 749 92 32	text=246 ms lines=1
+32 797 318 32	text=Bodenkontaktzeit-Balance lines=1
+32 834 236 32	text=49,5 % L, 50,5 % R lines=1
+32 906 258 32	text=Herzfrequenz-Zonen lines=1
+44 985 263 29	text=Z1 lines=1
+311 985 59 29	text=3 min lines=1
+44 1017 248 29	text=Z2 lines=1
+296 1017 74 29	text=11 min lines=1
+44 1050 248 29	text=Z3 lines=1
+296 1050 74 29	text=18 min lines=1
+44 1083 248 29	text=Z4 lines=1
+296 1083 74 29	text=10 min lines=1
+44 1115 263 29	text=Z5 lines=1
+311 1115 59 29	text=3 min lines=1
+32 1192 168 32	text=Herzfrequenz lines=1
+32 1249 49 29	text=bpm lines=1
+64 1422 15 29	text=0 lines=1
+41 1348 38 29	text=100 lines=1
+36 1275 43 29	text=200 lines=1
+151 1440 62 29	text=09:20 lines=1
+278 1440 63 29	text=09:40 lines=1
+32 1517 69 32	text=Splits lines=1
+32 1569 54 32	text=km 1 lines=1
+32 1604 92 29	text=5:38 /km lines=1
+32 1636 59 32	text=5:38 lines=1
+32 1685 59 32	text=km 2 lines=1
+32 1719 87 29	text=5:31 /km lines=1
+32 1752 59 32	text=5:31 lines=1
+32 1800 60 32	text=km 3 lines=1
+32 1834 90 29	text=5:27 /km lines=1
+32 1867 59 32	text=5:27 lines=1
+32 1915 61 32	text=km 4 lines=1
+32 1950 93 29	text=5:34 /km lines=1
+32 1982 59 32	text=5:34 lines=1
+32 2031 59 32	text=km 5 lines=1
+32 2065 87 29	text=5:19 /km lines=1
+32 2098 59 32	text=5:19 lines=1
+32 2170 338 68	text=Ø deiner letzten 24 Einheiten lines=2
+32 2263 63 29	text=Dauer lines=1
+32 2293 85 35	text=42:00 lines=1
+125 2263 79 29	text=Strecke lines=1
+125 2293 98 35	text=7,6 km lines=1
+231 2263 68 29	text=Ø Puls lines=1
+231 2293 129 35	text=146 bpm lines=1
+32 2376 94 32	text=Strecke lines=1
+68 2662 50 29	text=Start lines=1
+166 2662 38 29	text=Ziel lines=1
+32 2741 78 32	text=Quelle lines=1
+32 2797 143 32	text=Datenquelle lines=1
+32 2832 158 32	text=Apple Health lines=1
+174 74 55 20	text=Laufen lines=1
+# germanLight
+32 -105 99 41	id=workout.duration role=staticText label=Dauer 45:00
+32 -62 259 18	role=staticText label=Sonntag, 29. November 2026 um 9:10
+16 -4 181 53	role=other label=Strecke 8,2 km
+205 -4 181 53	role=other label=Kalorien 612 kcal
+16 73 181 53	role=other label=Ø Puls 148 bpm
+205 73 181 53	role=other label=Max Puls 176 bpm
+16 150 181 53	role=other label=Schritte 7.420
+205 150 181 53	role=other label=Höhenmeter 64 m
+16 227 181 37	role=other label=Belastung 12,4
+16 288 370 586	id=workout.performance role=other
+32 304 338 18	role=staticText label=Werte der Uhr heading=True
+32 342 338 44	id=workout.performance.aerobic role=staticText label=Aerober Trainingseffekt, 3,2
+32 402 338 44	id=workout.performance.anaerobic role=staticText label=Anaerober Trainingseffekt, 1,4
+32 462 338 44	id=workout.performance.load role=staticText label=Trainingsbelastung, 142
+32 522 338 44	id=workout.performance.recovery role=staticText label=Erholungszeit, 18 Std.
+32 582 338 44	id=workout.performance.sweat role=staticText label=Schweißverlust, 650 ml
+32 642 338 44	id=workout.performance.power role=staticText label=Durchschnittsleistung, 278 W
+32 702 338 44	id=workout.performance.oscillation role=staticText label=Vertikale Bewegung, 8,4 cm
+32 762 338 44	id=workout.performance.groundContact role=staticText label=Bodenkontaktzeit, 246 ms
+32 822 338 44	id=workout.performance.balance role=staticText label=Bodenkontaktzeit-Balance, 49,5 % L, 50,5 % R
+32 906 338 18	role=staticText label=Herzfrequenz-Zonen heading=True
+32 948 338 14	role=other label=Herzfrequenz-Zonen, 5 Zonen
+32 970 338 14	role=staticText label=Z1, 3 min
+32 989 338 14	role=staticText label=Z2, 11 min
+32 1007 338 14	role=staticText label=Z3, 18 min
+32 1025 338 14	role=staticText label=Z4, 10 min
+32 1044 338 14	role=staticText label=Z5, 3 min
+16 1090 370 294	id=workout.hr role=other
+32 1106 338 18	role=staticText label=Herzfrequenz heading=True
+32 1148 338 220	role=other label=Herzfrequenz, 91 Messpunkte, von 112 bis 162 bpm. value=91 Herzfrequenz-Werte, Ø 148 bpm
+32 1148 26 14	role=staticText label=bpm
+51 1343 8 14	role=staticText label=0
+43 1299 15 14	role=staticText label=50
+38 1255 20 14	role=staticText label=100
+39 1211 20 14	role=staticText label=150
+36 1168 22 14	role=staticText label=200
+135 1354 33 14	role=staticText label=09:20
+203 1354 34 14	role=staticText label=09:30
+271 1354 34 14	role=staticText label=09:40
+32 1416 338 18	role=staticText label=Splits heading=True
+32 1455 338 44	role=staticText label=km 1, 5:38 /km, 5:38
+32 1515 338 44	role=staticText label=km 2, 5:31 /km, 5:31
+32 1575 338 44	role=staticText label=km 3, 5:27 /km, 5:27
+32 1635 338 44	role=staticText label=km 4, 5:34 /km, 5:34
+32 1695 338 44	role=staticText label=km 5, 5:19 /km, 5:19
+32 1779 338 18	role=staticText label=Ø deiner letzten 24 Einheiten heading=True
+32 1821 51 37	role=staticText label=Dauer, 42:00
+91 1821 58 37	role=staticText label=Strecke, 7,6 km
+157 1821 77 37	role=staticText label=Ø Puls, 146 bpm
+16 1890 370 318	id=workout.route role=other
+32 1906 338 18	role=staticText label=Strecke heading=True
+32 1948 338 220	role=other label=Streckenkarte, 61 GPS-Punkte.
+32 2176 99 16	role=staticText label=Start, Ziel
+32 2240 338 18	role=staticText label=Quelle heading=True
+32 2282 338 18	role=staticText label=Datenquelle, Apple Health
+174 74 55 20	role=staticText label=Laufen heading=True
+16 62 44 44	id=BackButton role=button label=Zurück actionable=True
+342 62 44 44	id=workouts.detail.menu role=button label=Mehr actionable=True
+32 -105 99 41	text=45:00 lines=1
+32 -62 259 18	text=Sonntag, 29. November 2026 um 9:10 lines=1
+85 -4 44 14	text=Strecke lines=1
+93 12 28 20	text=8,2 lines=1
+98 34 17 14	text=km lines=1
+272 -4 48 14	text=Kalorien lines=1
+278 12 35 20	text=612 lines=1
+284 34 22 14	text=kcal lines=1
+88 73 37 14	text=Ø Puls lines=1
+89 89 35 20	text=148 lines=1
+94 111 25 14	text=bpm lines=1
+270 73 52 14	text=Max Puls lines=1
+278 89 35 20	text=176 lines=1
+283 111 25 14	text=bpm lines=1
+84 150 45 14	text=Schritte lines=1
+81 166 51 20	text=7.420 lines=1
+260 150 71 14	text=Höhenmeter lines=1
+284 166 23 20	text=64 lines=1
+290 188 10 14	text=m lines=1
+78 227 57 14	text=Belastung lines=1
+87 243 39 20	text=12,4 lines=1
+32 304 338 18	text=Werte der Uhr lines=1
+32 355 167 18	text=Aerober Trainingseffekt lines=1
+346 355 24 18	text=3,2 lines=1
+32 415 184 18	text=Anaerober Trainingseffekt lines=1
+346 415 24 18	text=1,4 lines=1
+32 475 134 18	text=Trainingsbelastung lines=1
+341 475 29 18	text=142 lines=1
+32 535 96 18	text=Erholungszeit lines=1
+318 535 52 18	text=18 Std. lines=1
+32 595 108 18	text=Schweißverlust lines=1
+322 595 48 18	text=650 ml lines=1
+32 655 153 18	text=Durchschnittsleistung lines=1
+324 655 46 18	text=278 W lines=1
+32 715 141 18	text=Vertikale Bewegung lines=1
+322 715 48 18	text=8,4 cm lines=1
+32 775 123 18	text=Bodenkontaktzeit lines=1
+317 775 53 18	text=246 ms lines=1
+32 835 167 18	text=Bodenkontaktzeit-Balance lines=1
+231 835 139 18	text=49,5 % L, 50,5 % R lines=1
+32 906 338 18	text=Herzfrequenz-Zonen lines=1
+44 970 290 14	text=Z1 lines=1
+338 970 32 14	text=3 min lines=1
+44 989 282 14	text=Z2 lines=1
+330 989 40 14	text=11 min lines=1
+44 1007 282 14	text=Z3 lines=1
+330 1007 40 14	text=18 min lines=1
+44 1025 282 14	text=Z4 lines=1
+330 1025 40 14	text=10 min lines=1
+44 1044 290 14	text=Z5 lines=1
+338 1044 32 14	text=3 min lines=1
+32 1106 338 18	text=Herzfrequenz lines=1
+32 1148 26 14	text=bpm lines=1
+51 1343 8 14	text=0 lines=1
+43 1299 15 14	text=50 lines=1
+38 1255 20 14	text=100 lines=1
+39 1211 20 14	text=150 lines=1
+36 1168 22 14	text=200 lines=1
+135 1354 33 14	text=09:20 lines=1
+203 1354 34 14	text=09:30 lines=1
+271 1354 34 14	text=09:40 lines=1
+32 1416 338 18	text=Splits lines=1
+32 1460 32 18	text=km 1 lines=1
+32 1480 51 14	text=5:38 /km lines=1
+336 1468 34 18	text=5:38 lines=1
+32 1520 35 18	text=km 2 lines=1
+32 1540 48 14	text=5:31 /km lines=1
+336 1528 34 18	text=5:31 lines=1
+32 1580 35 18	text=km 3 lines=1
+32 1600 50 14	text=5:27 /km lines=1
+336 1588 34 18	text=5:27 lines=1
+32 1640 35 18	text=km 4 lines=1
+32 1660 51 14	text=5:34 /km lines=1
+336 1648 34 18	text=5:34 lines=1
+32 1700 34 18	text=km 5 lines=1
+32 1720 48 14	text=5:19 /km lines=1
+336 1708 34 18	text=5:19 lines=1
+32 1779 338 18	text=Ø deiner letzten 24 Einheiten lines=1
+32 1821 34 14	text=Dauer lines=1
+32 1837 51 20	text=42:00 lines=1
+91 1821 43 14	text=Strecke lines=1
+91 1837 58 20	text=7,6 km lines=1
+157 1821 37 14	text=Ø Puls lines=1
+157 1837 77 20	text=146 bpm lines=1
+32 1906 338 18	text=Strecke lines=1
+52 2177 27 14	text=Start lines=1
+111 2177 20 14	text=Ziel lines=1
+32 2240 338 18	text=Quelle lines=1
+32 2282 84 18	text=Datenquelle lines=1
+277 2282 93 18	text=Apple Health lines=1
+174 74 55 20	text=Laufen lines=1
+# koreanLight
+32 -127 99 41	id=workout.duration role=staticText label=지속 시간 45:00
+32 -85 223 22	role=staticText label=2026년 11월 29일 일요일 오전 9:10
+16 -23 181 57	role=other label=거리 8.2 km
+205 -23 181 57	role=other label=칼로리 612 kcal
+16 58 181 57	role=other label=평균 심박수 148 bpm
+205 58 181 57	role=other label=최대 심박수 176 bpm
+16 139 181 57	role=other label=걸음 수 7,420
+205 139 181 57	role=other label=상승 고도 64 m
+16 219 181 40	role=other label=부하 12.4
+16 284 370 590	id=workout.performance role=other
+32 300 338 22	role=staticText label=시계 측정값 heading=True
+32 342 338 44	id=workout.performance.aerobic role=staticText label=유산소 트레이닝 효과, 3.2
+32 402 338 44	id=workout.performance.anaerobic role=staticText label=무산소 트레이닝 효과, 1.4
+32 462 338 44	id=workout.performance.load role=staticText label=트레이닝 부하, 142
+32 522 338 44	id=workout.performance.recovery role=staticText label=회복 시간, 18시간
+32 582 338 44	id=workout.performance.sweat role=staticText label=땀 손실, 650 ml
+32 642 338 44	id=workout.performance.power role=staticText label=평균 파워, 278 W
+32 702 338 44	id=workout.performance.oscillation role=staticText label=수직 진폭, 8.4 cm
+32 762 338 44	id=workout.performance.groundContact role=staticText label=지면 접촉 시간, 246 ms
+32 822 338 44	id=workout.performance.balance role=staticText label=지면 접촉 균형, 왼쪽 49.5 %, 오른쪽 50.5 %
+32 906 338 22	role=staticText label=심박수 구간 heading=True
+32 952 338 14	role=other label=심박수 구간, 5개 구간
+32 974 338 14	role=staticText label=Z1, 3 min
+32 993 338 14	role=staticText label=Z2, 11 min
+32 1011 338 14	role=staticText label=Z3, 18 min
+32 1029 338 14	role=staticText label=Z4, 10 min
+32 1048 338 14	role=staticText label=Z5, 3 min
+16 1094 370 298	id=workout.hr role=other
+32 1110 338 22	role=staticText label=심박수 heading=True
+32 1156 338 220	role=other label=심박수, 데이터 91개, 112~162 bpm. value=심박수 값 91개, 평균 148 bpm
+32 1156 26 14	role=staticText label=bpm
+51 1347 8 14	role=staticText label=0
+43 1304 15 14	role=staticText label=50
+38 1261 20 14	role=staticText label=100
+39 1218 20 14	role=staticText label=150
+36 1176 22 14	role=staticText label=200
+135 1358 52 18	role=staticText label=오전 9:20
+203 1358 52 18	role=staticText label=오전 9:30
+271 1358 52 18	role=staticText label=오전 9:40
+32 1424 338 22	role=staticText label=구간 기록 heading=True
+32 1467 338 44	role=staticText label=1 km, 5:38 /km, 5:38
+32 1527 338 44	role=staticText label=2 km, 5:31 /km, 5:31
+32 1587 338 44	role=staticText label=3 km, 5:27 /km, 5:27
+32 1647 338 44	role=staticText label=4 km, 5:34 /km, 5:34
+32 1707 338 44	role=staticText label=5 km, 5:19 /km, 5:19
+32 1791 338 22	role=staticText label=최근 24회 평균 heading=True
+32 1837 51 40	role=staticText label=지속 시간, 42:00
+91 1837 58 40	role=staticText label=거리, 7.6 km
+157 1837 77 40	role=staticText label=평균 심박수, 146 bpm
+16 1909 370 324	id=workout.route role=other
+32 1925 338 22	role=staticText label=거리 heading=True
+32 1972 338 220	role=other label=경로 지도, GPS 지점 61개.
+32 2200 97 18	role=staticText label=시작, 종료
+32 2266 338 22	role=staticText label=출처 heading=True
+32 2312 338 22	role=staticText label=데이터 소스, Apple Health
+177 71 47 25	role=staticText label=달리기 heading=True
+16 62 44 44	id=BackButton role=button label=뒤로 actionable=True
+342 62 44 44	id=workouts.detail.menu role=button label=더 보기 actionable=True
+32 -127 99 41	text=45:00 lines=1
+32 -85 223 22	text=2026년 11월 29일 일요일 오전 9:10 lines=1
+96 -23 22 17	text=거리 lines=1
+93 -3 28 20	text=8.2 lines=1
+98 19 17 14	text=km lines=1
+279 -23 33 17	text=칼로리 lines=1
+278 -3 35 20	text=612 lines=1
+284 19 22 14	text=kcal lines=1
+77 58 58 17	text=평균 심박수 lines=1
+89 77 35 20	text=148 lines=1
+94 99 25 14	text=bpm lines=1
+266 58 58 17	text=최대 심박수 lines=1
+278 77 35 20	text=176 lines=1
+283 99 25 14	text=bpm lines=1
+88 139 36 17	text=걸음 수 lines=1
+81 158 51 20	text=7,420 lines=1
+272 139 47 17	text=상승 고도 lines=1
+284 158 23 20	text=64 lines=1
+290 180 10 14	text=m lines=1
+96 219 22 17	text=부하 lines=1
+87 239 39 20	text=12.4 lines=1
+32 300 338 22	text=시계 측정값 lines=1
+32 353 132 22	text=유산소 트레이닝 효과 lines=1
+346 355 24 18	text=3.2 lines=1
+32 413 132 22	text=무산소 트레이닝 효과 lines=1
+346 415 24 18	text=1.4 lines=1
+32 473 87 22	text=트레이닝 부하 lines=1
+341 475 29 18	text=142 lines=1
+32 533 59 22	text=회복 시간 lines=1
+323 533 47 22	text=18시간 lines=1
+32 593 46 22	text=땀 손실 lines=1
+322 595 48 18	text=650 ml lines=1
+32 653 59 22	text=평균 파워 lines=1
+324 655 46 18	text=278 W lines=1
+32 713 59 22	text=수직 진폭 lines=1
+322 715 48 18	text=8.4 cm lines=1
+32 773 91 22	text=지면 접촉 시간 lines=1
+317 775 53 18	text=246 ms lines=1
+32 833 91 22	text=지면 접촉 균형 lines=1
+180 833 190 22	text=왼쪽 49.5 %, 오른쪽 50.5 % lines=1
+32 906 338 22	text=심박수 구간 lines=1
+44 974 290 14	text=Z1 lines=1
+338 974 32 14	text=3 min lines=1
+44 993 282 14	text=Z2 lines=1
+330 993 40 14	text=11 min lines=1
+44 1011 282 14	text=Z3 lines=1
+330 1011 40 14	text=18 min lines=1
+44 1029 282 14	text=Z4 lines=1
+330 1029 40 14	text=10 min lines=1
+44 1048 290 14	text=Z5 lines=1
+338 1048 32 14	text=3 min lines=1
+32 1110 338 22	text=심박수 lines=1
+32 1156 26 14	text=bpm lines=1
+51 1347 8 14	text=0 lines=1
+43 1304 15 14	text=50 lines=1
+38 1261 20 14	text=100 lines=1
+39 1218 20 14	text=150 lines=1
+36 1176 22 14	text=200 lines=1
+135 1358 52 18	text=오전 9:20 lines=1
+203 1358 52 18	text=오전 9:30 lines=1
+271 1358 52 18	text=오전 9:40 lines=1
+32 1424 338 22	text=구간 기록 lines=1
+32 1472 32 18	text=1 km lines=1
+32 1492 51 14	text=5:38 /km lines=1
+336 1480 34 18	text=5:38 lines=1
+32 1532 35 18	text=2 km lines=1
+32 1552 48 14	text=5:31 /km lines=1
+336 1540 34 18	text=5:31 lines=1
+32 1592 35 18	text=3 km lines=1
+32 1612 50 14	text=5:27 /km lines=1
+336 1600 34 18	text=5:27 lines=1
+32 1652 35 18	text=4 km lines=1
+32 1672 51 14	text=5:34 /km lines=1
+336 1660 34 18	text=5:34 lines=1
+32 1712 34 18	text=5 km lines=1
+32 1732 48 14	text=5:19 /km lines=1
+336 1720 34 18	text=5:19 lines=1
+32 1791 338 22	text=최근 24회 평균 lines=1
+32 1837 48 18	text=지속 시간 lines=1
+32 1857 51 20	text=42:00 lines=1
+91 1837 23 18	text=거리 lines=1
+91 1857 58 20	text=7.6 km lines=1
+157 1837 60 18	text=평균 심박수 lines=1
+157 1857 77 20	text=146 bpm lines=1
+32 1925 338 22	text=거리 lines=1
+52 2200 23 18	text=시작 lines=1
+107 2200 23 18	text=종료 lines=1
+32 2266 338 22	text=출처 lines=1
+32 2312 73 22	text=데이터 소스 lines=1
+277 2315 93 18	text=Apple Health lines=1
+177 71 47 25	text=달리기 lines=1

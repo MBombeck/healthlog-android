@@ -53,7 +53,7 @@ class HLTileActionItem(val title: String, val icon: String? = null, val identifi
  */
 @Composable
 fun HLTileActions(items: List<HLTileActionItem>, subject: String?, modifier: Modifier = Modifier, spacing: Dp = HLSpace.sm) = HLTileActionRow(
-    modifier, spacing, HLLayout.actionWidthLimit(LocalHlPageContentWidth.current, LocalDynamicTypeSize.current),
+    modifier, spacing, HLLayout.actionWidthLimit(LocalHlPageContentWidth.current.value, LocalDynamicTypeSize.current),
 ) {
     for (item in items) {
         val tagged = if (item.identifier != null) Modifier.testTag(item.identifier) else Modifier

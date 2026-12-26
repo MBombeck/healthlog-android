@@ -13,7 +13,7 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.LaunchedEffect
-import androidx.compose.runtime.withFrameNanos
+import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -41,6 +41,7 @@ import dev.healthlog.android.designsystem.ShareLink
 import dev.healthlog.android.designsystem.Text
 import dev.healthlog.android.designsystem.localizedString
 import dev.healthlog.android.designsystem.opacity
+import dev.healthlog.android.designsystem.primaryOnExport
 import dev.healthlog.android.models.PersonalRecord
 import dev.healthlog.android.models.UnitPreferences
 import dev.healthlog.android.models.displayValue
@@ -48,6 +49,7 @@ import dev.healthlog.android.services.ReportFiles
 import dev.healthlog.android.util.rounded
 import java.io.ByteArrayOutputStream
 import java.io.File
+import kotlinx.coroutines.CompletableDeferred
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 
@@ -66,13 +68,21 @@ object RecordShareImage {
 @Composable
 internal fun RecordShareSheet(record: PersonalRecord, units: UnitPreferences, onComplete: () -> Unit) {
     val context = LocalContext.current
-    val layer = rememberGraphicsLayer()
-    LaunchedEffect(record) {
-        // The first frame lays it out and draws it.
-        repeat(2) { withFrameNanos {} }
-        val file = RecordShareImage.write(layer.toImageBitmap().asAndroidBitmap())
-        ShareLink.file(context, file)
+    RecordPicture(record, units) { picture ->
+        ShareLink.file(context, RecordShareImage.write(picture))
         onComplete()
+    }
+}
+
+/** Takes no room on the page, and hands the picture on once it is drawn. */
+@Composable
+internal fun RecordPicture(record: PersonalRecord, units: UnitPreferences, use: suspend (Bitmap) -> Unit) {
+    val layer = rememberGraphicsLayer()
+    // An empty layer has no picture to give, so it waits for the drawing and not for a number of frames.
+    val drawn = remember(record) { CompletableDeferred<Unit>() }
+    LaunchedEffect(record) {
+        drawn.await()
+        use(layer.toImageBitmap().asAndroidBitmap())
     }
     val side = IntSize(RecordShareImage.side, RecordShareImage.side)
     Box(
@@ -82,14 +92,17 @@ internal fun RecordShareSheet(record: PersonalRecord, units: UnitPreferences, on
                 val picture = measurable.measure(Constraints.fixed(side.width, side.height))
                 layout(0, 0) { picture.place(0, 0) }
             }
-            .drawWithContent { layer.record(size = side) { this@drawWithContent.drawContent() } },
+            .drawWithContent {
+                layer.record(size = side) { this@drawWithContent.drawContent() }
+                drawn.complete(Unit)
+            },
     ) { RecordShareSurface(record, units) }
 }
 
 /** A square with fixed sizes: a picture has no text size of its own. */
 @Composable
 internal fun RecordShareSurface(record: PersonalRecord, units: UnitPreferences) = CompositionLocalProvider(LocalDensity provides Density(1f, 1f)) {
-    val tint = HLText.primary
+    val tint = HLText.primaryOnExport
     val ink = HLColor.recordHeroInk
     val scrim = HLColor.recordHeroScrim
     val faded = ink.opacity(0.85)

@@ -1,52 +1,55 @@
 # englishDark
-16 -157 81 41	role=staticText label=More heading=True
-298 -157 44 44	id=more.toolbar.share role=button label=Share with your doctor actionable=True
-342 -157 44 44	id=more.toolbar.gear role=button label=Open Settings actionable=True
-16 -89 370 15	role=staticText label=Health & care heading=True
-32 -57 338 44	id=more.row.about_me role=button label=About me, Profile, conditions, allergies, family actionable=True
-32 3 338 44	id=more.row.labs role=button label=Lab results, Blood panels, biomarkers actionable=True
-32 63 338 44	id=more.row.visits role=button label=Visits, Doctor visits, upcoming and past actionable=True
-32 123 338 44	id=more.row.illness role=button label=Illness, Illnesses, injuries, symptoms actionable=True
-32 183 338 44	id=more.row.vaccinations role=button label=Vaccinations, Vaccine, date and lot actionable=True
-32 243 338 44	id=more.row.documents role=button label=Documents, Doctor's letters, reports, scans actionable=True
-32 303 338 44	id=more.row.nutrition role=button label=Nutrition, Vitamins, minerals, water actionable=True
-32 363 338 44	id=more.row.environment role=button label=Environment, Weather, location context actionable=True
-32 423 338 44	id=more.row.mental_wellbeing role=button label=Mental wellbeing, PHQ-9, GAD-7, WHO-5, SCI actionable=True
-32 483 338 44	id=more.row.vorsorge role=button label=Care, Check-up reminders, visits actionable=True
-32 543 338 44	id=more.row.medical_sources role=button label=Medical sources, Guidelines, reference ranges, methods actionable=True
-16 619 370 15	role=staticText label=Records & achievements heading=True
-32 650 338 44	id=more.row.timeline role=button label=Timeline, Conditions, medications and values over time actionable=True
+16 -217 81 41	role=staticText label=More heading=True
+298 -217 44 44	id=more.toolbar.share role=button label=Share with your doctor actionable=True
+342 -217 44 44	id=more.toolbar.gear role=button label=Open Settings actionable=True
+16 -149 370 15	role=staticText label=Health & care heading=True
+32 -117 338 44	id=more.row.about_me role=button label=About me, Profile, conditions, allergies, family actionable=True
+32 -57 338 44	id=more.row.labs role=button label=Lab results, Blood panels, biomarkers actionable=True
+32 3 338 44	id=more.row.visits role=button label=Visits, Doctor visits, upcoming and past actionable=True
+32 63 338 44	id=more.row.illness role=button label=Illness, Illnesses, injuries, symptoms actionable=True
+32 123 338 44	id=more.row.vaccinations role=button label=Vaccinations, Vaccine, date and lot actionable=True
+32 183 338 44	id=more.row.documents role=button label=Documents, Doctor's letters, reports, scans actionable=True
+32 243 338 44	id=more.row.nutrition role=button label=Nutrition, Vitamins, minerals, water actionable=True
+32 303 338 44	id=more.row.environment role=button label=Environment, Weather, location context actionable=True
+32 363 338 44	id=more.row.mental_wellbeing role=button label=Mental wellbeing, PHQ-9, GAD-7, WHO-5, SCI actionable=True
+32 423 338 44	id=more.row.vorsorge role=button label=Care, Check-up reminders, visits actionable=True
+32 483 338 44	id=more.row.medical_sources role=button label=Medical sources, Guidelines, reference ranges, methods actionable=True
+16 559 370 15	role=staticText label=Records & achievements heading=True
+32 590 338 44	id=more.row.timeline role=button label=Timeline, Conditions, medications and values over time actionable=True
+32 650 338 44	id=more.row.personal_records role=button label=Personal records, Best values, streaks, milestones actionable=True
 32 710 338 44	id=more.row.achievements role=button label=Achievements, Badges, milestones actionable=True
 32 770 338 44	id=more.row.workouts role=button label=Workouts, Workouts from Health Connect actionable=True
 32 830 338 44	id=more.row.measurements role=button label=Measurements, Every reading, newest first actionable=True
-16 -157 81 41	text=More
-16 -157 81 41	text=More lines=1
-16 -89 370 15	text=Health & care lines=1
-70 -52 68 18	text=About me lines=1
-70 -32 196 14	text=Profile, conditions, allergies, family lines=1
-70 8 78 18	text=Lab results lines=1
-70 28 143 14	text=Blood panels, biomarkers lines=1
-70 68 39 18	text=Visits lines=1
-70 88 185 14	text=Doctor visits, upcoming and past lines=1
-70 128 45 18	text=Illness lines=1
-70 148 161 14	text=Illnesses, injuries, symptoms lines=1
-70 188 90 18	text=Vaccinations lines=1
-70 208 119 14	text=Vaccine, date and lot lines=1
-70 248 80 18	text=Documents lines=1
-70 268 173 14	text=Doctor's letters, reports, scans lines=1
-70 308 61 18	text=Nutrition lines=1
-70 328 142 14	text=Vitamins, minerals, water lines=1
-70 368 88 18	text=Environment lines=1
-70 388 144 14	text=Weather, location context lines=1
-70 428 120 18	text=Mental wellbeing lines=1
-70 448 156 14	text=PHQ-9, GAD-7, WHO-5, SCI lines=1
-70 488 34 18	text=Care lines=1
-70 508 151 14	text=Check-up reminders, visits lines=1
-70 548 116 18	text=Medical sources lines=1
-70 568 218 14	text=Guidelines, reference ranges, methods lines=1
-16 619 370 15	text=Records & achievements lines=1
-70 655 60 18	text=Timeline lines=1
-70 675 256 14	text=Conditions, medications and values over time lines=1
+16 -217 81 41	text=More
+16 -217 81 41	text=More lines=1
+16 -149 370 15	text=Health & care lines=1
+70 -112 68 18	text=About me lines=1
+70 -92 196 14	text=Profile, conditions, allergies, family lines=1
+70 -52 78 18	text=Lab results lines=1
+70 -32 143 14	text=Blood panels, biomarkers lines=1
+70 8 39 18	text=Visits lines=1
+70 28 185 14	text=Doctor visits, upcoming and past lines=1
+70 68 45 18	text=Illness lines=1
+70 88 161 14	text=Illnesses, injuries, symptoms lines=1
+70 128 90 18	text=Vaccinations lines=1
+70 148 119 14	text=Vaccine, date and lot lines=1
+70 188 80 18	text=Documents lines=1
+70 208 173 14	text=Doctor's letters, reports, scans lines=1
+70 248 61 18	text=Nutrition lines=1
+70 268 142 14	text=Vitamins, minerals, water lines=1
+70 308 88 18	text=Environment lines=1
+70 328 144 14	text=Weather, location context lines=1
+70 368 120 18	text=Mental wellbeing lines=1
+70 388 156 14	text=PHQ-9, GAD-7, WHO-5, SCI lines=1
+70 428 34 18	text=Care lines=1
+70 448 151 14	text=Check-up reminders, visits lines=1
+70 488 116 18	text=Medical sources lines=1
+70 508 218 14	text=Guidelines, reference ranges, methods lines=1
+16 559 370 15	text=Records & achievements lines=1
+70 595 60 18	text=Timeline lines=1
+70 615 256 14	text=Conditions, medications and values over time lines=1
+70 655 119 18	text=Personal records lines=1
+70 675 180 14	text=Best values, streaks, milestones lines=1
 70 715 100 18	text=Achievements lines=1
 70 735 109 14	text=Badges, milestones lines=1
 70 775 67 18	text=Workouts lines=1
@@ -54,109 +57,115 @@
 70 835 105 18	text=Measurements lines=1
 70 855 151 14	text=Every reading, newest first lines=1
 # germanLargestFont
-16 -1596 99 49	role=staticText label=Mehr heading=True
-258 -1538 64 64	id=more.toolbar.share role=button label=Mit dem Arzt teilen actionable=True
-322 -1538 64 64	id=more.toolbar.gear role=button label=Einstellungen öffnen actionable=True
-16 -1450 370 30	role=staticText label=Gesundheit & Vorsorge heading=True
-32 -1405 338 146	id=more.row.about_me role=button label=Über mich, Profil, Vorerkrankungen, Allergien, Familie actionable=True
-32 -1243 338 114	id=more.row.labs role=button label=Laborwerte, Blutbilder, Biomarker actionable=True
-32 -1113 338 146	id=more.row.visits role=button label=Termine, Anstehende und vergangene Termine actionable=True
-32 -952 338 146	id=more.row.illness role=button label=Krankheit, Erkrankungen, Verletzungen, Symptome actionable=True
-32 -790 338 114	id=more.row.vaccinations role=button label=Impfungen, Impfstoff, Datum und Charge actionable=True
-32 -660 338 114	id=more.row.documents role=button label=Dokumente, Arztbriefe, Befunde, Scans actionable=True
-32 -531 338 146	id=more.row.nutrition role=button label=Ernährung, Vitamine, Mineralstoffe, Wasser actionable=True
-32 -369 338 114	id=more.row.environment role=button label=Umwelt, Wetter, Standortkontext actionable=True
-32 -239 338 114	id=more.row.mental_wellbeing role=button label=Seelisches Wohlbefinden, PHQ-9, GAD-7, WHO-5, SCI actionable=True
-32 -110 338 146	id=more.row.vorsorge role=button label=Vorsorge, Vorsorge-Erinnerungen, Termine actionable=True
-32 52 338 146	id=more.row.medical_sources role=button label=Medizinische Quellen, Leitlinien, Referenzbereiche, Methoden actionable=True
-16 230 370 30	role=staticText label=Rekorde & Erfolge heading=True
-32 275 338 146	id=more.row.timeline role=button label=Zeitleiste, Erkrankungen, Medikamente und Werte im Verlauf actionable=True
-32 437 338 114	id=more.row.achievements role=button label=Erfolge, Abzeichen, Meilensteine actionable=True
-32 567 338 146	id=more.row.workouts role=button label=Trainings, Trainings aus Health Connect actionable=True
+16 -1725 99 49	role=staticText label=Mehr heading=True
+258 -1668 64 64	id=more.toolbar.share role=button label=Mit dem Arzt teilen actionable=True
+322 -1668 64 64	id=more.toolbar.gear role=button label=Einstellungen öffnen actionable=True
+16 -1580 370 30	role=staticText label=Gesundheit & Vorsorge heading=True
+32 -1534 338 146	id=more.row.about_me role=button label=Über mich, Profil, Vorerkrankungen, Allergien, Familie actionable=True
+32 -1373 338 114	id=more.row.labs role=button label=Laborwerte, Blutbilder, Biomarker actionable=True
+32 -1243 338 146	id=more.row.visits role=button label=Termine, Anstehende und vergangene Termine actionable=True
+32 -1081 338 146	id=more.row.illness role=button label=Krankheit, Erkrankungen, Verletzungen, Symptome actionable=True
+32 -920 338 114	id=more.row.vaccinations role=button label=Impfungen, Impfstoff, Datum und Charge actionable=True
+32 -790 338 114	id=more.row.documents role=button label=Dokumente, Arztbriefe, Befunde, Scans actionable=True
+32 -660 338 146	id=more.row.nutrition role=button label=Ernährung, Vitamine, Mineralstoffe, Wasser actionable=True
+32 -499 338 114	id=more.row.environment role=button label=Umwelt, Wetter, Standortkontext actionable=True
+32 -369 338 114	id=more.row.mental_wellbeing role=button label=Seelisches Wohlbefinden, PHQ-9, GAD-7, WHO-5, SCI actionable=True
+32 -239 338 146	id=more.row.vorsorge role=button label=Vorsorge, Vorsorge-Erinnerungen, Termine actionable=True
+32 -78 338 146	id=more.row.medical_sources role=button label=Medizinische Quellen, Leitlinien, Referenzbereiche, Methoden actionable=True
+16 100 370 30	role=staticText label=Rekorde & Erfolge heading=True
+32 146 338 146	id=more.row.timeline role=button label=Zeitleiste, Erkrankungen, Medikamente und Werte im Verlauf actionable=True
+32 307 338 146	id=more.row.personal_records role=button label=Persönliche Rekorde, Bestwerte, Serien, Meilensteine actionable=True
+32 469 338 114	id=more.row.achievements role=button label=Erfolge, Abzeichen, Meilensteine actionable=True
+32 599 338 114	id=more.row.workouts role=button label=Trainings, Trainings aus Health Connect actionable=True
 32 728 338 146	id=more.row.measurements role=button label=Messungen, Alle Messwerte, neueste zuerst actionable=True
-16 -1596 99 49	text=Mehr
-16 -1596 99 49	text=Mehr lines=1
-16 -1450 370 30	text=Gesundheit & Vorsorge lines=1
-32 -1354 123 32	text=Über mich lines=1
-32 -1320 307 61	text=Profil, Vorerkrankungen, Allergien, Familie lines=2
-32 -1192 137 32	text=Laborwerte lines=1
-32 -1158 213 29	text=Blutbilder, Biomarker lines=1
-32 -1063 96 32	text=Termine lines=1
-32 -1028 301 61	text=Anstehende und vergangene Termine lines=2
-32 -901 115 32	text=Krankheit lines=1
-32 -867 307 61	text=Erkrankungen, Verletzungen, Symptome lines=2
-32 -739 130 32	text=Impfungen lines=1
-32 -705 298 29	text=Impfstoff, Datum und Charge lines=1
-32 -610 139 32	text=Dokumente lines=1
-32 -575 275 29	text=Arztbriefe, Befunde, Scans lines=1
-32 -480 124 32	text=Ernährung lines=1
-32 -446 301 61	text=Vitamine, Mineralstoffe, Wasser lines=2
-32 -318 92 32	text=Umwelt lines=1
-32 -284 244 29	text=Wetter, Standortkontext lines=1
-32 -189 301 32	text=Seelisches Wohlbefinden lines=1
-32 -154 289 29	text=PHQ-9, GAD-7, WHO-5, SCI lines=1
-32 -59 108 32	text=Vorsorge lines=1
-32 -25 301 61	text=Vorsorge-Erinnerungen, Termine lines=2
-32 103 256 32	text=Medizinische Quellen lines=1
-32 137 307 61	text=Leitlinien, Referenzbereiche, Methoden lines=2
-16 230 370 30	text=Rekorde & Erfolge lines=1
-32 326 110 32	text=Zeitleiste lines=1
-32 360 301 61	text=Erkrankungen, Medikamente und Werte im Verlauf lines=2
-32 488 85 32	text=Erfolge lines=1
-32 522 251 29	text=Abzeichen, Meilensteine lines=1
-32 617 109 32	text=Trainings lines=1
-32 652 301 61	text=Trainings aus Health Connect lines=2
+16 -1725 99 49	text=Mehr
+16 -1725 99 49	text=Mehr lines=1
+16 -1580 370 30	text=Gesundheit & Vorsorge lines=1
+32 -1484 123 32	text=Über mich lines=1
+32 -1449 307 61	text=Profil, Vorerkrankungen, Allergien, Familie lines=2
+32 -1322 137 32	text=Laborwerte lines=1
+32 -1288 213 29	text=Blutbilder, Biomarker lines=1
+32 -1192 96 32	text=Termine lines=1
+32 -1158 301 61	text=Anstehende und vergangene Termine lines=2
+32 -1031 115 32	text=Krankheit lines=1
+32 -996 307 61	text=Erkrankungen, Verletzungen, Symptome lines=2
+32 -869 130 32	text=Impfungen lines=1
+32 -835 298 29	text=Impfstoff, Datum und Charge lines=1
+32 -739 139 32	text=Dokumente lines=1
+32 -705 275 29	text=Arztbriefe, Befunde, Scans lines=1
+32 -610 124 32	text=Ernährung lines=1
+32 -575 307 61	text=Vitamine, Mineralstoffe, Wasser lines=2
+32 -448 92 32	text=Umwelt lines=1
+32 -414 244 29	text=Wetter, Standortkontext lines=1
+32 -318 301 32	text=Seelisches Wohlbefinden lines=1
+32 -284 289 29	text=PHQ-9, GAD-7, WHO-5, SCI lines=1
+32 -189 108 32	text=Vorsorge lines=1
+32 -154 301 61	text=Vorsorge-Erinnerungen, Termine lines=2
+32 -27 256 32	text=Medizinische Quellen lines=1
+32 7 307 61	text=Leitlinien, Referenzbereiche, Methoden lines=2
+16 100 370 30	text=Rekorde & Erfolge lines=1
+32 196 110 32	text=Zeitleiste lines=1
+32 231 301 61	text=Erkrankungen, Medikamente und Werte im Verlauf lines=2
+32 358 244 32	text=Persönliche Rekorde lines=1
+32 392 307 61	text=Bestwerte, Serien, Meilensteine lines=2
+32 520 85 32	text=Erfolge lines=1
+32 554 251 29	text=Abzeichen, Meilensteine lines=1
+32 649 109 32	text=Trainings lines=1
+32 684 304 29	text=Trainings aus Health Connect lines=1
 32 779 140 32	text=Messungen lines=1
 32 813 307 61	text=Alle Messwerte, neueste zuerst lines=2
 # germanLight
-16 -163 81 41	role=staticText label=Mehr heading=True
-298 -163 44 44	id=more.toolbar.share role=button label=Mit dem Arzt teilen actionable=True
-342 -163 44 44	id=more.toolbar.gear role=button label=Einstellungen öffnen actionable=True
-16 -95 370 15	role=staticText label=Gesundheit & Vorsorge heading=True
-32 -64 338 44	id=more.row.about_me role=button label=Über mich, Profil, Vorerkrankungen, Allergien, Familie actionable=True
-32 -4 338 44	id=more.row.labs role=button label=Laborwerte, Blutbilder, Biomarker actionable=True
-32 56 338 44	id=more.row.visits role=button label=Termine, Anstehende und vergangene Termine actionable=True
-32 116 338 44	id=more.row.illness role=button label=Krankheit, Erkrankungen, Verletzungen, Symptome actionable=True
-32 176 338 44	id=more.row.vaccinations role=button label=Impfungen, Impfstoff, Datum und Charge actionable=True
-32 236 338 44	id=more.row.documents role=button label=Dokumente, Arztbriefe, Befunde, Scans actionable=True
-32 296 338 44	id=more.row.nutrition role=button label=Ernährung, Vitamine, Mineralstoffe, Wasser actionable=True
-32 356 338 44	id=more.row.environment role=button label=Umwelt, Wetter, Standortkontext actionable=True
-32 416 338 44	id=more.row.mental_wellbeing role=button label=Seelisches Wohlbefinden, PHQ-9, GAD-7, WHO-5, SCI actionable=True
-32 476 338 44	id=more.row.vorsorge role=button label=Vorsorge, Vorsorge-Erinnerungen, Termine actionable=True
-32 536 338 44	id=more.row.medical_sources role=button label=Medizinische Quellen, Leitlinien, Referenzbereiche, Methoden actionable=True
-16 612 370 15	role=staticText label=Rekorde & Erfolge heading=True
-32 644 338 50	id=more.row.timeline role=button label=Zeitleiste, Erkrankungen, Medikamente und Werte im Verlauf actionable=True
+16 -223 81 41	role=staticText label=Mehr heading=True
+298 -223 44 44	id=more.toolbar.share role=button label=Mit dem Arzt teilen actionable=True
+342 -223 44 44	id=more.toolbar.gear role=button label=Einstellungen öffnen actionable=True
+16 -155 370 15	role=staticText label=Gesundheit & Vorsorge heading=True
+32 -124 338 44	id=more.row.about_me role=button label=Über mich, Profil, Vorerkrankungen, Allergien, Familie actionable=True
+32 -64 338 44	id=more.row.labs role=button label=Laborwerte, Blutbilder, Biomarker actionable=True
+32 -4 338 44	id=more.row.visits role=button label=Termine, Anstehende und vergangene Termine actionable=True
+32 56 338 44	id=more.row.illness role=button label=Krankheit, Erkrankungen, Verletzungen, Symptome actionable=True
+32 116 338 44	id=more.row.vaccinations role=button label=Impfungen, Impfstoff, Datum und Charge actionable=True
+32 176 338 44	id=more.row.documents role=button label=Dokumente, Arztbriefe, Befunde, Scans actionable=True
+32 236 338 44	id=more.row.nutrition role=button label=Ernährung, Vitamine, Mineralstoffe, Wasser actionable=True
+32 296 338 44	id=more.row.environment role=button label=Umwelt, Wetter, Standortkontext actionable=True
+32 356 338 44	id=more.row.mental_wellbeing role=button label=Seelisches Wohlbefinden, PHQ-9, GAD-7, WHO-5, SCI actionable=True
+32 416 338 44	id=more.row.vorsorge role=button label=Vorsorge, Vorsorge-Erinnerungen, Termine actionable=True
+32 476 338 44	id=more.row.medical_sources role=button label=Medizinische Quellen, Leitlinien, Referenzbereiche, Methoden actionable=True
+16 552 370 15	role=staticText label=Rekorde & Erfolge heading=True
+32 584 338 50	id=more.row.timeline role=button label=Zeitleiste, Erkrankungen, Medikamente und Werte im Verlauf actionable=True
+32 650 338 44	id=more.row.personal_records role=button label=Persönliche Rekorde, Bestwerte, Serien, Meilensteine actionable=True
 32 710 338 44	id=more.row.achievements role=button label=Erfolge, Abzeichen, Meilensteine actionable=True
 32 770 338 44	id=more.row.workouts role=button label=Trainings, Trainings aus Health Connect actionable=True
 32 830 338 44	id=more.row.measurements role=button label=Messungen, Alle Messwerte, neueste zuerst actionable=True
-16 -163 81 41	text=Mehr
-16 -163 81 41	text=Mehr lines=1
-16 -95 370 15	text=Gesundheit & Vorsorge lines=1
-70 -59 73 18	text=Über mich lines=1
-70 -39 236 14	text=Profil, Vorerkrankungen, Allergien, Familie lines=1
-70 1 81 18	text=Laborwerte lines=1
-70 21 117 14	text=Blutbilder, Biomarker lines=1
-70 61 58 18	text=Termine lines=1
-70 81 212 14	text=Anstehende und vergangene Termine lines=1
-70 121 68 18	text=Krankheit lines=1
-70 141 228 14	text=Erkrankungen, Verletzungen, Symptome lines=1
-70 181 76 18	text=Impfungen lines=1
-70 201 163 14	text=Impfstoff, Datum und Charge lines=1
-70 241 81 18	text=Dokumente lines=1
-70 261 152 14	text=Arztbriefe, Befunde, Scans lines=1
-70 301 73 18	text=Ernährung lines=1
-70 321 178 14	text=Vitamine, Mineralstoffe, Wasser lines=1
-70 361 54 18	text=Umwelt lines=1
-70 381 133 14	text=Wetter, Standortkontext lines=1
-70 421 178 18	text=Seelisches Wohlbefinden lines=1
-70 441 156 14	text=PHQ-9, GAD-7, WHO-5, SCI lines=1
-70 481 64 18	text=Vorsorge lines=1
-70 501 185 14	text=Vorsorge-Erinnerungen, Termine lines=1
-70 541 151 18	text=Medizinische Quellen lines=1
-70 561 219 14	text=Leitlinien, Referenzbereiche, Methoden lines=1
-16 612 370 15	text=Rekorde & Erfolge lines=1
-70 644 65 18	text=Zeitleiste lines=1
-70 664 277 30	text=Erkrankungen, Medikamente und Werte im Verlauf lines=2
+16 -223 81 41	text=Mehr
+16 -223 81 41	text=Mehr lines=1
+16 -155 370 15	text=Gesundheit & Vorsorge lines=1
+70 -119 73 18	text=Über mich lines=1
+70 -99 236 14	text=Profil, Vorerkrankungen, Allergien, Familie lines=1
+70 -59 81 18	text=Laborwerte lines=1
+70 -39 117 14	text=Blutbilder, Biomarker lines=1
+70 1 58 18	text=Termine lines=1
+70 21 212 14	text=Anstehende und vergangene Termine lines=1
+70 61 68 18	text=Krankheit lines=1
+70 81 228 14	text=Erkrankungen, Verletzungen, Symptome lines=1
+70 121 76 18	text=Impfungen lines=1
+70 141 163 14	text=Impfstoff, Datum und Charge lines=1
+70 181 81 18	text=Dokumente lines=1
+70 201 152 14	text=Arztbriefe, Befunde, Scans lines=1
+70 241 73 18	text=Ernährung lines=1
+70 261 178 14	text=Vitamine, Mineralstoffe, Wasser lines=1
+70 301 54 18	text=Umwelt lines=1
+70 321 133 14	text=Wetter, Standortkontext lines=1
+70 361 178 18	text=Seelisches Wohlbefinden lines=1
+70 381 156 14	text=PHQ-9, GAD-7, WHO-5, SCI lines=1
+70 421 64 18	text=Vorsorge lines=1
+70 441 185 14	text=Vorsorge-Erinnerungen, Termine lines=1
+70 481 151 18	text=Medizinische Quellen lines=1
+70 501 219 14	text=Leitlinien, Referenzbereiche, Methoden lines=1
+16 552 370 15	text=Rekorde & Erfolge lines=1
+70 584 65 18	text=Zeitleiste lines=1
+70 604 277 30	text=Erkrankungen, Medikamente und Werte im Verlauf lines=2
+70 655 144 18	text=Persönliche Rekorde lines=1
+70 675 177 14	text=Bestwerte, Serien, Meilensteine lines=1
 70 715 51 18	text=Erfolge lines=1
 70 735 137 14	text=Abzeichen, Meilensteine lines=1
 70 775 65 18	text=Trainings lines=1
@@ -164,54 +173,57 @@
 70 835 82 18	text=Messungen lines=1
 70 855 176 14	text=Alle Messwerte, neueste zuerst lines=1
 # koreanLight
-16 -169 102 50	role=staticText label=더 보기 heading=True
-298 -169 44 44	id=more.toolbar.share role=button label=의사와 공유 actionable=True
-342 -169 44 44	id=more.toolbar.gear role=button label=설정 열기 actionable=True
-16 -95 370 19	role=staticText label=건강 및 관리 heading=True
-32 -61 338 44	id=more.row.about_me role=button label=나에 대해, 프로필, 질환, 알레르기, 가족력 actionable=True
-32 -1 338 44	id=more.row.labs role=button label=검사 결과, 혈액 검사, 바이오마커 actionable=True
-32 59 338 44	id=more.row.visits role=button label=진료, 예정된 진료와 지난 진료 actionable=True
-32 119 338 44	id=more.row.illness role=button label=아픈 날, 질병, 부상, 증상 actionable=True
-32 179 338 44	id=more.row.vaccinations role=button label=예방접종, 백신, 날짜, 로트 actionable=True
-32 239 338 44	id=more.row.documents role=button label=문서, 진료 소견서, 보고서, 영상 자료 actionable=True
-32 299 338 44	id=more.row.nutrition role=button label=영양, 비타민, 미네랄, 수분 actionable=True
-32 359 338 44	id=more.row.environment role=button label=환경, 날씨, 위치 정보 actionable=True
-32 419 338 44	id=more.row.mental_wellbeing role=button label=정신 건강, PHQ-9, GAD-7, WHO-5, SCI actionable=True
-32 479 338 44	id=more.row.vorsorge role=button label=건강검진, 건강검진 알림, 진료 actionable=True
-32 539 338 44	id=more.row.medical_sources role=button label=의학 출처, 가이드라인, 참고 범위, 방법 actionable=True
-16 615 370 19	role=staticText label=기록 및 업적 heading=True
-32 650 338 44	id=more.row.timeline role=button label=타임라인, 질환, 약, 수치의 흐름 actionable=True
+16 -229 102 50	role=staticText label=더 보기 heading=True
+298 -229 44 44	id=more.toolbar.share role=button label=의사와 공유 actionable=True
+342 -229 44 44	id=more.toolbar.gear role=button label=설정 열기 actionable=True
+16 -155 370 19	role=staticText label=건강 및 관리 heading=True
+32 -121 338 44	id=more.row.about_me role=button label=나에 대해, 프로필, 질환, 알레르기, 가족력 actionable=True
+32 -61 338 44	id=more.row.labs role=button label=검사 결과, 혈액 검사, 바이오마커 actionable=True
+32 -1 338 44	id=more.row.visits role=button label=진료, 예정된 진료와 지난 진료 actionable=True
+32 59 338 44	id=more.row.illness role=button label=아픈 날, 질병, 부상, 증상 actionable=True
+32 119 338 44	id=more.row.vaccinations role=button label=예방접종, 백신, 날짜, 로트 actionable=True
+32 179 338 44	id=more.row.documents role=button label=문서, 진료 소견서, 보고서, 영상 자료 actionable=True
+32 239 338 44	id=more.row.nutrition role=button label=영양, 비타민, 미네랄, 수분 actionable=True
+32 299 338 44	id=more.row.environment role=button label=환경, 날씨, 위치 정보 actionable=True
+32 359 338 44	id=more.row.mental_wellbeing role=button label=정신 건강, PHQ-9, GAD-7, WHO-5, SCI actionable=True
+32 419 338 44	id=more.row.vorsorge role=button label=건강검진, 건강검진 알림, 진료 actionable=True
+32 479 338 44	id=more.row.medical_sources role=button label=의학 출처, 가이드라인, 참고 범위, 방법 actionable=True
+16 555 370 19	role=staticText label=기록 및 업적 heading=True
+32 590 338 44	id=more.row.timeline role=button label=타임라인, 질환, 약, 수치의 흐름 actionable=True
+32 650 338 44	id=more.row.personal_records role=button label=개인 기록, 최고 기록, 연속 기록, 마일스톤 actionable=True
 32 710 338 44	id=more.row.achievements role=button label=업적, 배지, 마일스톤 actionable=True
 32 770 338 44	id=more.row.workouts role=button label=운동, Health Connect의 운동 actionable=True
 32 830 338 44	id=more.row.measurements role=button label=측정, 모든 측정값, 최신순 actionable=True
-16 -169 102 50	text=더 보기
-16 -169 102 50	text=더 보기 lines=1
-16 -95 370 19	text=건강 및 관리 lines=1
-70 -60 59 22	text=나에 대해 lines=1
-70 -36 155 18	text=프로필, 질환, 알레르기, 가족력 lines=1
-70 0 59 22	text=검사 결과 lines=1
-70 24 111 18	text=혈액 검사, 바이오마커 lines=1
-70 60 28 22	text=진료 lines=1
-70 84 122 18	text=예정된 진료와 지난 진료 lines=1
-70 120 46 22	text=아픈 날 lines=1
-70 144 81 18	text=질병, 부상, 증상 lines=1
-70 180 55 22	text=예방접종 lines=1
-70 204 81 18	text=백신, 날짜, 로트 lines=1
-70 240 28 22	text=문서 lines=1
-70 264 155 18	text=진료 소견서, 보고서, 영상 자료 lines=1
-70 300 28 22	text=영양 lines=1
-70 324 104 18	text=비타민, 미네랄, 수분 lines=1
-70 360 28 22	text=환경 lines=1
-70 384 78 18	text=날씨, 위치 정보 lines=1
-70 422 59 22	text=정신 건강 lines=1
-70 446 156 14	text=PHQ-9, GAD-7, WHO-5, SCI lines=1
-70 480 55 22	text=건강검진 lines=1
-70 504 100 18	text=건강검진 알림, 진료 lines=1
-70 540 59 22	text=의학 출처 lines=1
-70 564 141 18	text=가이드라인, 참고 범위, 방법 lines=1
-16 615 370 19	text=기록 및 업적 lines=1
-70 651 55 22	text=타임라인 lines=1
-70 675 107 18	text=질환, 약, 수치의 흐름 lines=1
+16 -229 102 50	text=더 보기
+16 -229 102 50	text=더 보기 lines=1
+16 -155 370 19	text=건강 및 관리 lines=1
+70 -120 59 22	text=나에 대해 lines=1
+70 -96 155 18	text=프로필, 질환, 알레르기, 가족력 lines=1
+70 -60 59 22	text=검사 결과 lines=1
+70 -36 111 18	text=혈액 검사, 바이오마커 lines=1
+70 0 28 22	text=진료 lines=1
+70 24 122 18	text=예정된 진료와 지난 진료 lines=1
+70 60 46 22	text=아픈 날 lines=1
+70 84 81 18	text=질병, 부상, 증상 lines=1
+70 120 55 22	text=예방접종 lines=1
+70 144 81 18	text=백신, 날짜, 로트 lines=1
+70 180 28 22	text=문서 lines=1
+70 204 155 18	text=진료 소견서, 보고서, 영상 자료 lines=1
+70 240 28 22	text=영양 lines=1
+70 264 104 18	text=비타민, 미네랄, 수분 lines=1
+70 300 28 22	text=환경 lines=1
+70 324 78 18	text=날씨, 위치 정보 lines=1
+70 362 59 22	text=정신 건강 lines=1
+70 386 156 14	text=PHQ-9, GAD-7, WHO-5, SCI lines=1
+70 420 55 22	text=건강검진 lines=1
+70 444 100 18	text=건강검진 알림, 진료 lines=1
+70 480 59 22	text=의학 출처 lines=1
+70 504 141 18	text=가이드라인, 참고 범위, 방법 lines=1
+16 555 370 19	text=기록 및 업적 lines=1
+70 591 55 22	text=타임라인 lines=1
+70 615 107 18	text=질환, 약, 수치의 흐름 lines=1
+70 651 59 22	text=개인 기록 lines=1
+70 675 155 18	text=최고 기록, 연속 기록, 마일스톤 lines=1
 70 711 28 22	text=업적 lines=1
 70 735 74 18	text=배지, 마일스톤 lines=1
 70 771 28 22	text=운동 lines=1

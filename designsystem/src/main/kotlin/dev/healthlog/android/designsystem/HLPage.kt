@@ -15,11 +15,11 @@ import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.runtime.State
 import androidx.compose.runtime.compositionLocalOf
-import androidx.compose.runtime.getValue
+import androidx.compose.runtime.derivedStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
-import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.layout.Layout
@@ -147,7 +147,7 @@ object HLPage {
 }
 
 /** The width the content of the surrounding [HLPage] gets, null outside a page and before the page measured itself (`hlPageContentWidth`). */
-val LocalHlPageContentWidth = compositionLocalOf<Dp?> { null }
+val LocalHlPageContentWidth = compositionLocalOf<State<Dp?>> { mutableStateOf(null) }
 
 /**
  * The room bars take over a page: the status bar or a bar at the top, the tab
@@ -170,15 +170,16 @@ val LocalSafeAreaInsets = compositionLocalOf { PaddingValues(0.dp) }
 fun HLPage(modifier: Modifier = Modifier, width: HLPageWidth = HLPageWidth.readable, scrollState: ScrollState = rememberPageScrollState(), content: @Composable ColumnScope.() -> Unit) {
     val safeArea = LocalSafeAreaInsets.current
     val density = LocalDensity.current
-    // The content width worked out from it never changes it.
-    var containerWidth by remember { mutableStateOf<Dp?>(null) }
+    // Handed on as a state: a sheet that opens grows in width with every frame, and only what asks for the width follows.
+    val containerWidth = remember { mutableStateOf<Dp?>(null) }
+    val contentWidth = remember(width) { derivedStateOf { containerWidth.value?.let { HLPage.contentWidth(it, width) } } }
     ScrollsToTop(scrollState)
     LocalHLPushedPageHead.current?.Follows(scrollState)
-    Box(modifier.fillMaxSize().onSizeChanged { containerWidth = with(density) { it.width.toDp() } }.hlGlassSource().hlScreenBackground()) {
+    Box(modifier.fillMaxSize().onSizeChanged { containerWidth.value = with(density) { it.width.toDp() } }.hlGlassSource().hlScreenBackground()) {
         // Glass inside the page has only the page's colour behind it.
         CompositionLocalProvider(
             LocalHLGlassState provides null,
-            LocalHlPageContentWidth provides containerWidth?.let { HLPage.contentWidth(it, width) },
+            LocalHlPageContentWidth provides contentWidth,
         ) {
             Box(Modifier.imePadding().fillMaxSize().verticalScroll(scrollState).alwaysBounces().padding(safeArea), contentAlignment = Alignment.TopCenter) {
                 HlContainerGap(HLPage.spacing) {

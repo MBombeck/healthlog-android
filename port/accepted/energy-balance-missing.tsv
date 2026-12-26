@@ -1,0 +1,28 @@
+# englishDark
+16 128 241 41	id=insights.page.header.title.energyBalance role=staticText label=Energy balance heading=True
+32 204 338 78	id=nutrients.energyBalance.missing role=staticText label=Your intake is here, but no resting energy arrived. Add your height, date of birth and sex to your profile, with a weight reading, and the balance is estimated.
+16 62 44 44	id=BackButton role=button label=Back actionable=True
+16 128 241 41	text=Energy balance
+16 128 241 41	text=Energy balance lines=1
+32 204 338 78	text=Your intake is here, but no resting energy arrived. Add your height, date of birth and sex to your profile, with a weight reading, and the balance is estimated. lines=4
+# germanLargestFont
+16 128 258 49	id=insights.page.header.title.energyBalance role=staticText label=Energiebilanz heading=True
+32 209 338 248	id=nutrients.energyBalance.missing role=staticText label=Deine Aufnahme ist da, aber keine Ruheenergie kam an. Trag Größe, Geburtsdatum und Geschlecht im Profil ein und erfasse ein Gewicht, dann wird die Bilanz geschätzt.
+16 62 44 44	id=BackButton role=button label=Zurück actionable=True
+16 128 258 49	text=Energiebilanz
+16 128 258 49	text=Energiebilanz lines=1
+32 209 338 248	text=Deine Aufnahme ist da, aber keine Ruheenergie kam an. Trag Größe, Geburtsdatum und Geschlecht im Profil ein und erfasse ein Gewicht, dann wird die Bilanz geschätzt. lines=7
+# germanLight
+16 128 212 41	id=insights.page.header.title.energyBalance role=staticText label=Energiebilanz heading=True
+32 204 338 78	id=nutrients.energyBalance.missing role=staticText label=Deine Aufnahme ist da, aber keine Ruheenergie kam an. Trag Größe, Geburtsdatum und Geschlecht im Profil ein und erfasse ein Gewicht, dann wird die Bilanz geschätzt.
+16 62 44 44	id=BackButton role=button label=Zurück actionable=True
+16 128 212 41	text=Energiebilanz
+16 128 212 41	text=Energiebilanz lines=1
+32 204 338 78	text=Deine Aufnahme ist da, aber keine Ruheenergie kam an. Trag Größe, Geburtsdatum und Geschlecht im Profil ein und erfasse ein Gewicht, dann wird die Bilanz geschätzt. lines=4
+# koreanLight
+16 128 164 50	id=insights.page.header.title.energyBalance role=staticText label=에너지 균형 heading=True
+32 210 338 62	id=nutrients.energyBalance.missing role=staticText label=섭취량은 있지만 휴식 에너지가 들어오지 않았어요. 프로필에 키, 생년월일, 성별을 추가하고 체중을 기록하면 균형이 추정돼요.
+16 62 44 44	id=BackButton role=button label=뒤로 actionable=True
+16 128 164 50	text=에너지 균형
+16 128 164 50	text=에너지 균형 lines=1
+32 210 338 62	text=섭취량은 있지만 휴식 에너지가 들어오지 않았어요. 프로필에 키, 생년월일, 성별을 추가하고 체중을 기록하면 균형이 추정돼요. lines=3

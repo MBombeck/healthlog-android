@@ -265,3 +265,6 @@ unshown	*	SleepInsightsBlock	its words belong to the sections it holds; insights
 unshown	*	SleepNightNavigationHeader	its words are said as the names of its arrows; insights-sleep-night shows it
 unshown	*	SleepSourceDiscrepancyNote	a state of the insights without a picture so far; still to be taken
 unshown	*	WellnessScoreDetailSheet	its words belong to the page it opens; insights-score-detail shows it
+unshown	*	workouts.settings.measure	a menu here holds the choices themselves and each has its own name, workouts.settings.measure.*; workouts-settings shows them
+unshown	*	insights.page.workouts	the page is in feature/movement; the insights-workouts captures show it without the pager around it
+unshown	*	WorkoutDetailHRZones	its only words are spoken and count the zones, which the search does not match; workout-run-zones shows it

@@ -57,7 +57,7 @@ fun HLButtonLabel(
     // A button in a small row is the compact form whatever it was given.
     val size = if (rowSize == HLButtonRowSize.small) HLButton.Size.compact else size
     // Null keeps the whole width: a full button always, a fitted one on the phone.
-    val widthLimit = if (width == HLButton.Width.fitted) HLLayout.actionWidthLimit(LocalHlPageContentWidth.current, LocalDynamicTypeSize.current) else null
+    val widthLimit = if (width == HLButton.Width.fitted) HLLayout.actionWidthLimit(LocalHlPageContentWidth.current.value, LocalDynamicTypeSize.current) else null
     val isEnabled = LocalIsEnabled.current
     val onboardingSize = LocalHlButtonOnboardingSize.current && rowSize != HLButtonRowSize.small
     val shape = RoundedRectangle(HLRadius.md)

@@ -56,9 +56,11 @@ import dev.healthlog.android.screens.settings.SettingsRefresh
 import dev.healthlog.android.stores.AppContainer
 import dev.healthlog.android.stores.update
 import dev.healthlog.android.util.HLError
+import dev.healthlog.android.util.LocaleFormats
 import dev.healthlog.android.util.Task
 import dev.healthlog.android.util.localized
 import dev.healthlog.android.util.trimmingWhitespacesAndNewlines
+import java.util.Locale
 import kotlinx.coroutines.CancellationException
 
 object TreatmentSeriesDetailScreen {
@@ -186,7 +188,7 @@ private fun SummaryCard(series: TreatmentSeriesDTO) = HLCard(modifier = Modifier
             }
             series.prescriber?.displayName?.let { HLFactRow(localizedString("series.prescriber"), it) }
             val labels = series.conditions.mapNotNull { it.visibleLabel }
-            if (labels.isNotEmpty()) HLFactRow(localizedString(if (labels.size == 1) "series.condition" else "Conditions"), labels.joinToString(", "))
+            if (labels.isNotEmpty()) HLFactRow(localizedString(if (labels.size == 1) "series.condition" else "Conditions"), LocaleFormats.current.list(labels, Locale.getDefault()))
         }
         series.note?.trimmingWhitespacesAndNewlines()?.ifEmpty { null }?.let { Text(it, HLTextRole.prose) }
     }

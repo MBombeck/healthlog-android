@@ -53,6 +53,7 @@ import dev.healthlog.android.models.InjectionSite
 import dev.healthlog.android.models.IntakeStatus
 import dev.healthlog.android.models.Medication
 import dev.healthlog.android.models.countsAsActive
+import dev.healthlog.android.models.shownDose
 import dev.healthlog.android.stores.BatchIntakeOutcome
 import dev.healthlog.android.stores.InjectionSitePrefsStore
 import dev.healthlog.android.stores.MedicationsStore
@@ -159,7 +160,7 @@ private fun Chooser(
                         Column(Modifier.fillMaxWidth(), Arrangement.spacedBy(HLSpace.xxs)) {
                             HLRowButton({ onOpen(option) }, Modifier.testTag("meds.quick.chooser.row.${option.medication.id}")) {
                                 HLRowLayout(
-                                    option.medication.name, subtitle = HLRowDetail.text(option.medication.dose, option.scheduledTimeString),
+                                    option.medication.name, subtitle = HLRowDetail.text(option.medication.shownDose, option.scheduledTimeString),
                                     leading = { HLSettingsIconChip("pills.fill", HLText.secondary) },
                                 )
                             }
@@ -176,7 +177,7 @@ private fun Chooser(
                 for (option in options.later) key(option.id) {
                     HLRow(
                         option.medication.name, Modifier.testTag("meds.quick.later.row.${option.medication.id}"),
-                        detail = HLRowDetail.text(option.medication.dose), value = option.scheduledTimeString,
+                        detail = HLRowDetail.text(option.medication.shownDose), value = option.scheduledTimeString,
                     )
                 }
             }
@@ -212,7 +213,7 @@ private fun AsNeededSection(store: MedicationsStore, medications: List<Medicatio
                     enabled = recordingID == null,
                 ) {
                     HLRowLayout(
-                        medication.name, subtitle = HLRowDetail.text(medication.dose),
+                        medication.name, subtitle = HLRowDetail.text(medication.shownDose),
                         leading = { HLSettingsIconChip("hand.tap", HLText.secondary) },
                         trailing = {
                             if (recordingID == medication.id) {
@@ -275,7 +276,7 @@ fun MedicationQuickIntakeConfirm(
                         HLSettingsIconChip("pills.fill", HLText.secondary)
                         Column(Modifier.weight(1f), Arrangement.spacedBy(HLSpace.xxs)) {
                             Text(medication.name, HLTextRole.objectName)
-                            Text(medication.dose, HLTextRole.factLabel)
+                            Text(medication.shownDose, HLTextRole.factLabel)
                         }
                     }
                     medication.note?.let { MedicationNoteLine(it) }

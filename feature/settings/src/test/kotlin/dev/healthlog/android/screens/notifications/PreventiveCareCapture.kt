@@ -1,5 +1,6 @@
 package dev.healthlog.android.screens.notifications
 
+import androidx.compose.ui.semantics.SemanticsProperties
 import androidx.compose.ui.test.junit4.ComposeContentTestRule
 import androidx.compose.ui.test.onAllNodesWithTag
 import androidx.compose.ui.test.onAllNodesWithText
@@ -13,23 +14,29 @@ import dev.healthlog.android.screens.settings.SettingsWorld
 import dev.healthlog.android.stores.SettingsRoute
 import dev.healthlog.android.testing.capture.CaptureVariant
 import dev.healthlog.android.testing.capture.ScreenCapture
+import dev.healthlog.android.util.InMemoryUserDefaults
+import dev.healthlog.android.util.ProfileTimeZoneBox
 import dev.healthlog.android.util.localized
+import java.time.Instant
+import java.time.ZoneId
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue
+import org.junit.Assume.assumeTrue
 import org.junit.Test
 
 /** Preventive care: the list with the next visit and the series, one check-up, its form, and one series. */
-class PreventiveCareCapture(variant: CaptureVariant) : ScreenCapture(variant) {
+class PreventiveCareCapture(private val variant: CaptureVariant) : ScreenCapture(variant) {
     private fun page(
         name: String,
         answers: Map<String, String> = answered,
         silent: Set<String> = emptySet(),
         awaits: String = "vorsorge.card.openDetail.weight",
+        moment: Instant = MOMENT,
         before: ComposeContentTestRule.(SettingsWorld) -> Unit = {},
     ): Pair<Set<String?>, SettingsWorld> {
         val world = SettingsWorld(SettingsWorld.account + answers, silent)
         ServerFeatureKeys.record(listOf(ServerFeatureKey.treatmentSeriesConditions.rawValue))
-        val screen = capture(name, before = {
+        val screen = capture(name, moment, before = {
             waitForTag(awaits)
             before(world)
         }) { world.Stack(SettingsRoute.checkups) }
@@ -127,12 +134,38 @@ class PreventiveCareCapture(variant: CaptureVariant) : ScreenCapture(variant) {
         assertTrue(writes.single().path.startsWith("/api/measurement-reminders/teeth/"))
     }
 
+    /** Nine in the evening on the 29th in New York, the 30th already in Berlin where the phone is. */
+    @Test
+    fun `a check-up is postponed to the day of the profile`() {
+        assumeTrue(variant == CaptureVariant.germanLight)
+        val inNewYork = SettingsWorld.account.filterValues { "Europe/Berlin" in it }.mapValues { it.value.replace("Europe/Berlin", "America/New_York") }
+        check(inNewYork.size == 2)
+        val before = ProfileTimeZoneBox.shared
+        // Its own box: the container takes the shared one, and the other captures live in the zone that stands there.
+        ProfileTimeZoneBox.shared = ProfileTimeZoneBox(InMemoryUserDefaults())
+        try {
+            val (_, world) = page("checkups-postpone", answers = answered + inNewYork, moment = Instant.parse("2026-11-30T02:00:00Z")) { world ->
+                world.container.profileTimeZoneBox.update(ZoneId.of("America/New_York"))
+                tap("vorsorge.card.openDetail.teeth")
+                waitForTag("vorsorge.detail.snooze")
+                tap("vorsorge.detail.snooze")
+                tap("vorsorge.detail.snooze.confirm")
+                waitUntil(10_000) { world.asked.any { it.path.endsWith("/teeth/snooze") } }
+            }
+            assertEquals("""{"until":"2026-11-30"}""", world.asked.single { it.path.endsWith("/teeth/snooze") }.body)
+        } finally {
+            ProfileTimeZoneBox.shared = before
+        }
+    }
+
     @Test
     fun series() {
         val (seen, _) = page("series-detail") {
             waitForTag("series.card.series-1")
             tap("series.card.series-1")
             waitForTag("series.detail.sessions")
+            val shown = onAllNodesWithText("Migräne", substring = true, useUnmergedTree = true).fetchSemanticsNodes().flatMap { it.config[SemanticsProperties.Text] }.map { it.text }
+            if (variant.name.startsWith("german")) assertEquals(listOf("Rückenschmerzen und Migräne"), shown) else assertTrue("$shown", shown.none { ", " in it })
         }
         assertTrue("series.detail.summary" in seen)
     }
@@ -158,7 +191,7 @@ class PreventiveCareCapture(variant: CaptureVariant) : ScreenCapture(variant) {
         val treatments = listOf(
             """{"id":"series-1","title":"Rücken","kind":"THERAPY","plannedSessions":6,"startsOn":"2026-11-02","validUntil":"2027-02-28","status":"ACTIVE",
             "sessions":{"done":2,"booked":1,"cancelled":1,"remaining":3},"nextSessionAt":"2026-12-02T09:30:00.000Z","prescriber":{"id":"a","name":"Dr. A"},"performer":{"id":"b","practice":"Praxis B"},
-            "conditions":[{"id":"ep-1","label":"Rückenschmerzen","date":"2026-10-01","redacted":false}],"note":"Morgens",
+            "conditions":[{"id":"ep-1","label":"Rückenschmerzen","date":"2026-10-01","redacted":false},{"id":"ep-2","label":"Migräne","date":"2026-09-01","redacted":false}],"note":"Morgens",
             "visits":[{"id":"v1","kind":"THERAPY","occurredAt":"2026-11-09T09:30:00.000Z","status":"DONE","series":{"id":"series-1","title":"Rücken","sessionNumber":1,"plannedSessions":6}},{"id":"v2","kind":"THERAPY","occurredAt":"2026-11-16T09:30:00.000Z","status":"CANCELLED"},
             {"id":"v3","kind":"THERAPY","occurredAt":"2026-11-23T09:30:00.000Z","status":"DONE","series":{"id":"series-1","title":"Rücken","sessionNumber":2,"plannedSessions":6}},{"id":"v4","kind":"THERAPY","occurredAt":"2026-12-02T09:30:00.000Z","status":"PLANNED","series":{"id":"series-1","title":"Rücken","sessionNumber":3,"plannedSessions":6}}]}""",
             """{"id":"series-2","title":"Lymphdrainage","kind":"THERAPY","plannedSessions":null,"startsOn":"2026-05-04","endedOn":"2026-09-01","status":"COMPLETED","sessions":{"done":12,"booked":0,"cancelled":0,"remaining":null}}""",
@@ -180,6 +213,7 @@ class PreventiveCareCapture(variant: CaptureVariant) : ScreenCapture(variant) {
             "GET /api/day/notable" to """{"from":"2026-08-01","to":"2026-11-30","anchor":"nextVisit","observations":[{"date":"2026-11-12","kind":"extremeHigh","type":"BLOOD_PRESSURE_SYS","params":{"since":"2026-08-14","value":152}}],
                 "changes":[{"id":"m1","date":"2026-11-02","kind":"doseChange","section":"medications","title":"Lisinopril","count":1}]}""",
             "POST /api/measurement-reminders/teeth/satisfy" to CHECKED,
+            "POST /api/measurement-reminders/teeth/snooze" to """{"reminder":$CHECKED}""",
             "POST /api/measurement-reminders/teeth/complete" to """{"completed":true,"reminder":$CHECKED}""",
         )
     }

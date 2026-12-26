@@ -162,7 +162,7 @@ fun MedicationCompositionRowEditor(
         if (isLarge) RemoveButton(model, row, name, HLDeleteButton.Form.row)
         if (row.needsCheck) Text(localizedString("medications.composition.label.lowConfidence"), HLTextRole.rowStatus, status = HLColor.statusWarn)
         row.allowedUnits?.let { allowed ->
-            val units = LocaleFormats.current.list(allowed.map { NutrientDisplay.ingredientUnitGlyph(it) }, Locale.getDefault())
+            val units = LocaleFormats.current.orList(allowed.map { NutrientDisplay.ingredientUnitGlyph(it) }, Locale.getDefault())
             HLFormErrorText(localizedString("medications.composition.edit.allowedUnits %@", units), font = Font.hlCaption)
         }
     }

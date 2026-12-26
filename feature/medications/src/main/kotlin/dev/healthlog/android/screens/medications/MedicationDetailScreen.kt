@@ -50,6 +50,7 @@ import dev.healthlog.android.models.IntakeStatus
 import dev.healthlog.android.models.Medication
 import dev.healthlog.android.models.RelatedLink
 import dev.healthlog.android.models.canManageMedications
+import dev.healthlog.android.models.shownDose
 import dev.healthlog.android.repositories.glp1Plateau
 import dev.healthlog.android.repositories.setEfficacyTarget
 import dev.healthlog.android.screens.glp1.GLP1DetailStack
@@ -297,7 +298,7 @@ private fun Sections(state: MedicationDetailScreenState, isHistoryExpanded: Bool
                     onPin = state::ledgerPin,
                     onUnpin = state::ledgerUnpin,
                 ),
-                scheduledDose = store.medication.dose,
+                scheduledDose = store.medication.shownDose,
             )
         } else {
             IntakeHistorySection(
@@ -312,7 +313,7 @@ private fun Sections(state: MedicationDetailScreenState, isHistoryExpanded: Bool
                     onDelete = state::deleteIntake,
                     onEditTime = state::editIntakeTime,
                 ),
-                dose = store.medication.dose,
+                dose = store.medication.shownDose,
             )
         }
     }

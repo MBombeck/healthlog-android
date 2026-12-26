@@ -8,9 +8,9 @@ import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
 import androidx.compose.animation.shrinkVertically
 import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.padding
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
@@ -35,6 +35,7 @@ import dev.healthlog.android.designsystem.HLCardLabel
 import dev.healthlog.android.designsystem.HLDateFormat
 import dev.healthlog.android.designsystem.HLEmptyNote
 import dev.healthlog.android.designsystem.HLFormErrorText
+import dev.healthlog.android.designsystem.HLLayout
 import dev.healthlog.android.designsystem.HLLinkButton
 import dev.healthlog.android.designsystem.HLRowLayout
 import dev.healthlog.android.designsystem.HLSpace
@@ -112,9 +113,8 @@ fun MedicationCoursesSection(
             LaunchedEffect(medication.id, medication.displaySchedule) {
                 planHistory = tryOrNull { container.medicationsRepo.planHistory(medication.id) } ?: planHistory
             }
-            Column(Modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(HLSpace.sm)) {
-                // The gap of the stack around it on iOS, unfolded with the card.
-                Box {}
+            // The gap of the stack around it on iOS, unfolded with the card.
+            Column(Modifier.fillMaxWidth().padding(top = HLSpace.sm), verticalArrangement = Arrangement.spacedBy(HLLayout.cardGap)) {
                 Content(medication, model, MedicationChangeDose.action(access = container.accountAccess, open = onChangeDose))
                 planHistory?.takeIf { model.state is MedicationCoursesModel.State.Loaded }?.let { MedicationPlanHistoryCard(it, oneShot = medication.oneShot) }
             }

@@ -33,6 +33,21 @@ class IcuFormatsTest {
         LocaleFormats.current = before
     }
 
+    /** `.list(type: .or)`: from the system on Android 13 and later, from the words written here before it, and the same either way. */
+    @Test
+    @Config(sdk = [28, 36])
+    fun `a choice is joined with the word for or`() {
+        val expected = mapOf(
+            "en-US" to listOf("1", "1 or 2", "1, 2, or 3"), "de-DE" to listOf("1", "1 oder 2", "1, 2 oder 3"), "es-ES" to listOf("1", "1 o 2", "1, 2 o 3"),
+            "nl-NL" to listOf("1", "1 of 2", "1, 2 of 3"), "ru-RU" to listOf("1", "1 или 2", "1, 2 или 3"),
+            "ko-KR" to listOf("1", "1 또는 2", "1, 2 또는 3"), "zh-Hans-CN" to listOf("1", "1或2", "1、2或3"),
+        )
+        for ((tag, texts) in expected) {
+            assertEquals(tag, texts, (1..3).map { count -> LocaleFormats.current.orList((1..count).map(Int::toString), Locale.forLanguageTag(tag)) })
+        }
+        assertEquals("", LocaleFormats.current.orList(emptyList(), Locale.GERMANY))
+    }
+
     /** What the Swift code answered for the same number and language, see port/vectors. */
     @Test
     fun `numbers match iOS`() {

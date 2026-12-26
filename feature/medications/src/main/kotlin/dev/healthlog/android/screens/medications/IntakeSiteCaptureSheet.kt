@@ -31,6 +31,7 @@ import dev.healthlog.android.designsystem.font
 import dev.healthlog.android.designsystem.localizedString
 import dev.healthlog.android.models.InjectionSite
 import dev.healthlog.android.models.Medication
+import dev.healthlog.android.models.shownDose
 import dev.healthlog.android.screens.glp1.InjectionBodyMap
 import dev.healthlog.android.screens.glp1.InjectionSiteRotation
 import dev.healthlog.android.screens.settings.sub.SettingsInjectionSites
@@ -66,7 +67,7 @@ fun IntakeSiteCaptureSheet(store: MedicationsStore, injectionPrefs: InjectionSit
         HLPage {
             Row(Modifier.fillMaxWidth(), Arrangement.spacedBy(HLSpace.xs), Alignment.CenterVertically) {
                 Image("pills.fill", font = HLTextRole.footnote.font, foregroundStyle = HLTextRole.footnote.color)
-                Text(if (medication.dose.isEmpty()) medication.name else "${medication.name}, ${medication.dose}", HLTextRole.factLabel)
+                Text(if (medication.dose.isEmpty()) medication.name else "${medication.name}, ${medication.shownDose}", HLTextRole.factLabel)
             }
             HLCard {
                 Column(Modifier.fillMaxWidth(), Arrangement.spacedBy(HLSpace.md)) {

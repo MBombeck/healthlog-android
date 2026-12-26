@@ -61,6 +61,7 @@ import dev.healthlog.android.models.allowsManualDoseLogging
 import dev.healthlog.android.models.countsAsActive
 import dev.healthlog.android.models.isAppleHealthMirrored
 import dev.healthlog.android.models.needsScheduleFromAppleHealth
+import dev.healthlog.android.models.shownDose
 import dev.healthlog.android.models.tracksIntake
 import dev.healthlog.android.stores.MedicationsStore
 import dev.healthlog.android.util.Calendar
@@ -229,7 +230,7 @@ private fun Marks(medication: Medication) {
 
 /** Name and dose as one title. */
 internal fun MedicationCard.titleLine(medication: Medication): String {
-    val dose = medication.dose.trim()
+    val dose = medication.shownDose.trim()
     return if (dose.isEmpty()) medication.name else "${medication.name} $dose"
 }
 

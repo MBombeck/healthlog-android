@@ -1,6 +1,7 @@
 package dev.healthlog.android.screens.medications
 
 import androidx.compose.runtime.Composable
+import androidx.compose.ui.test.getUnclippedBoundsInRoot
 import androidx.compose.ui.test.junit4.ComposeContentTestRule
 import androidx.compose.ui.test.onAllNodesWithTag
 import androidx.compose.ui.test.onFirst
@@ -8,6 +9,7 @@ import androidx.compose.ui.test.onLast
 import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performScrollTo
+import dev.healthlog.android.designsystem.HLLayout
 import dev.healthlog.android.designsystem.HLSheetScaffold
 import dev.healthlog.android.designsystem.Sheet
 import dev.healthlog.android.models.Medication
@@ -22,6 +24,7 @@ import dev.healthlog.android.stores.injectionSitePrefsStore
 import dev.healthlog.android.testing.capture.CaptureVariant
 import dev.healthlog.android.testing.capture.ScreenCapture
 import org.junit.After
+import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue
 import org.junit.Test
 
@@ -131,6 +134,14 @@ class MedicationEditorsCapture(variant: CaptureVariant) : ScreenCapture(variant)
         tap("med.courses.advanced")
         tap("med.courses.row.c1")
         waitForTag("med.courses.edit.delete")
+    }
+
+    /** The earlier plans are a card of their own under the courses, with the gap between two cards. */
+    @Test fun earlierPlans() = page("med-plan-history", "lis") {
+        tap("med.courses.advanced")
+        show("med.plan.history")
+        val gap = onNodeWithTag("med.plan.history").getUnclippedBoundsInRoot().top - onNodeWithTag("med.courses.section").getUnclippedBoundsInRoot().bottom
+        assertEquals(HLLayout.cardGap.value, gap.value, 0.5f)
     }
 
     @Test fun composition() = page("med-composition", "vit") { show("medications.composition") }

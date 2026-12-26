@@ -11,6 +11,7 @@ import android.provider.Settings
 import android.service.notification.StatusBarNotification
 import dev.healthlog.android.models.DoseAlarm
 import dev.healthlog.android.models.Medication
+import dev.healthlog.android.models.shownDose
 import dev.healthlog.android.platform.R
 import dev.healthlog.android.repositories.MedicationAlreadyTaken
 import dev.healthlog.android.util.localized
@@ -76,11 +77,11 @@ class DoseNotification(private val context: Context) {
     /** Name and dose. An alarm says it in one line, as on iOS. */
     private fun named(alarm: DoseAlarm, medication: Medication): NotificationContentPrivacy.Text {
         val hidesName = LockScreenPrivacy.hideMedicationName()
-        if (!alarm.isCritical) return if (hidesName) neutral else NotificationContentPrivacy.Text(medication.name, medication.dose)
+        if (!alarm.isCritical) return if (hidesName) neutral else NotificationContentPrivacy.Text(medication.name, medication.shownDose)
         val title = when {
             hidesName || medication.name.isBlank() -> localized("alarm.med.title")
             medication.dose.isBlank() -> localized("%@ due", medication.name.trim())
-            else -> localized("%@ (%@) due", medication.name.trim(), medication.dose.trim())
+            else -> localized("%@ (%@) due", medication.name.trim(), medication.shownDose.trim())
         }
         return NotificationContentPrivacy.Text(title, "")
     }

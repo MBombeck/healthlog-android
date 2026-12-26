@@ -133,7 +133,7 @@ internal val HLError.isTransientConnectivity: Boolean
         this == HLError.Network(HLError.Underlying.ConnectionLost) || this == HLError.Network(HLError.Underlying.DnsFailure)
 
 internal val HLError.is5xxOrRateLimited: Boolean
-    get() = (this is HLError.Server && status in 500..599) || this is HLError.RateLimited
+    get() = (this is HLError.Server && (status in 500..599 || fromElsewhere)) || this is HLError.RateLimited
 
 /** The days go through the bulk route, where the same day is the same row. */
 internal suspend fun OutboxReplayService.dispatchCycle(op: OutboxQueue.Operation) {

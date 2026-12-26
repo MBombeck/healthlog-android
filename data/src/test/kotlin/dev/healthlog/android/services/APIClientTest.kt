@@ -202,7 +202,7 @@ class APIClientTest {
         assertEquals(HLError.Server(422, "medications.dose", "The dose is too long"), refused)
         assertEquals("The dose is too long", refused.userFacingDescription)
 
-        server.answer = { Answer(403, """{"error":"off","meta":{"errorCode":"module.disabled","module":"labs"}}""") }
+        server.answer = { Answer(403, """{"data":null,"error":"off","meta":{"errorCode":"module.disabled","module":"labs"}}""") }
         assertEquals(HLError.ModuleDisabled("labs"), failure { world.api.send(profile) })
 
         server.answer = { Answer(200, "<html>hotel</html>") }

@@ -501,6 +501,11 @@ class APIClient(
     internal fun ensureSuccess(response: HTTPURLResponse, data: ByteArray, method: HTTPMethod = HTTPMethod.get) {
         if (response.statusCode in 200..299) return
         if (response.statusCode == 409 && reportsIdempotentReplayInFlight(response)) throw HLError.IdempotencyReplayInFlight
+        if (HLError.isFromElsewhere(response.statusCode, body = data)) {
+            // Whoever deletes takes a 404 for done. A proxy says nothing about the entry.
+            val status = if (method == HTTPMethod.delete) 503 else response.statusCode
+            throw HLError.Server(status, code = null, message = "HTTP ${response.statusCode}", fromElsewhere = true)
+        }
         val envelope = envelope(data)
         val meta = envelope?.meta
         if (response.statusCode == 409 && isBatchConflictInFlight(response, code = meta?.errorCode ?: envelope?.errorCode)) {
@@ -527,13 +532,9 @@ class APIClient(
         MedicationPhaseConfigRefusal.from(path, response.statusCode, body = data)?.let { throw it }
         ProfileWriteRefusal.from(path, response.statusCode, body = data)?.let { throw it }
         APIRefusalDetail.detail(path, response.statusCode, meta, message = msg)?.let { throw it }
-        val code = refusalCode(response.statusCode, meta, fallback = envelope?.errorCode)
-        // Gone is what a deletion wants, but only the server itself can say it, see [HLError.deniesData]. A proxy in front of
-        // one that starts anew says nothing about the entry: the deletion is as open as after a 503, and waits or is told.
-        if (method == HTTPMethod.delete && code == null && response.statusCode in HLError.refusals) throw HLError.Server(503, code = null, message = msg)
         throw HLError.Server(
             status = response.statusCode,
-            code = code,
+            code = refusalCode(response.statusCode, meta, fallback = envelope?.errorCode),
             message = APIValidationBounds.message(response.statusCode, serverMessage = envelope?.error, body = data) ?: msg,
         )
     }

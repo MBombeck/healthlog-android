@@ -3,11 +3,13 @@ package dev.healthlog.android.util
 import dev.healthlog.android.models.AIRefusal
 import dev.healthlog.android.models.AccountDeletionCopy
 import java.time.Instant
+import kotlinx.serialization.json.JsonNull
 
 /** Everything that can go wrong between the app and the server. Two errors with the same content are equal. */
 sealed class HLError : Exception(null, null, false, false) {
     data class Network(val underlying: Underlying) : HLError()
-    data class Server(val status: Int, val code: String?, override val message: String) : HLError()
+    /** [fromElsewhere]: a 403, 404 or 410 that is not in the form of HealthLog, see [isRefusal]. */
+    data class Server(val status: Int, val code: String?, override val message: String, val fromElsewhere: Boolean = false) : HLError()
     data class Decoding(val detail: String) : HLError()
     data object Unauthorized : HLError() { private fun readResolve(): Any = Unauthorized }
 
@@ -84,12 +86,12 @@ sealed class HLError : Exception(null, null, false, false) {
         get() = this is Network || this == Offline || this == Canceled || this == ServerNotConfigured
 
     /**
-     * Not this account's (any more), or gone. What the phone still has of it must not be shown again. Only the server
-     * itself says so, with a code: since 1.43.7 on every refusal. One without is a proxy's, while the server starts anew,
-     * or an older server's, and nobody can tell the two apart. Then what is stored stays, as after a 500.
+     * Not this account's (any more), or gone. What the phone still has of it must not be shown again. Only HealthLog
+     * itself says so, see [isRefusal]. From a proxy, while the server starts anew, it counts as a 5xx: what is stored
+     * stays, and a write waits.
      */
     val deniesData: Boolean
-        get() = this is Server && status in refusals && code != null || this is ModuleDisabled || this is AiUnavailable
+        get() = this is Server && status in refusals && !fromElsewhere || this is ModuleDisabled || this is AiUnavailable
 
     val isModuleDisabled: Boolean
         get() = this is ModuleDisabled
@@ -97,6 +99,7 @@ sealed class HLError : Exception(null, null, false, false) {
     /** Whether a failed optimistic write is kept for later. Not the same as [isRetriable], which rules the loop inside one request. */
     val shouldPersistToOutbox: Boolean
         get() = isRetriable || this == Unauthorized || this == Network(Underlying.WriteCancelled) || isServerKeyMismatch ||
+            this is Server && fromElsewhere ||
             // The write waits until the second factor exists.
             this == MfaEnrollmentRequired
 
@@ -188,7 +191,16 @@ sealed class HLError : Exception(null, null, false, false) {
 
     companion object {
         /** The answers that say "not yours" or "gone". */
-        val refusals = listOf(403, 404, 410)
+        private val refusals = listOf(403, 404, 410)
+
+        /**
+         * Whether HealthLog itself gave this answer: an object with `data`, which is null, and `error`, a text. Every
+         * server has this form, a code in it only from 1.43.7 on. The one place that decides it for reading, writing and
+         * deleting.
+         */
+        fun isRefusal(body: ByteArray): Boolean = jsonObject(with = body)?.let { it["data"] is JsonNull && it["error"].stringValue != null } == true
+
+        fun isFromElsewhere(status: Int, body: ByteArray): Boolean = status in refusals && !isRefusal(body)
 
         const val encryptionKeyMismatchCode = "encryption.key_mismatch"
 

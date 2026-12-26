@@ -169,11 +169,11 @@ class SWRCoordinatorTest {
     }
 
     @Test
-    fun `a refusal without a code of the server leaves the row`() = runBlocking {
+    fun `a refusal from elsewhere leaves the row`() = runBlocking {
         for (status in listOf(403, 404, 410, 502)) {
             read("a")
-            swr.observe<List<String>>(key, forceRevalidate = true) { throw HLError.Server(status, null, "HTTP $status") }.toList()
-            runCatching { swr.fetchCachingFirst<List<String>>(key, forceRevalidate = true) { throw HLError.Server(status, null, "HTTP $status") } }
+            swr.observe<List<String>>(key, forceRevalidate = true) { throw HLError.Server(status, null, "HTTP $status", fromElsewhere = status != 502) }.toList()
+            runCatching { swr.fetchCachingFirst<List<String>>(key, forceRevalidate = true) { throw HLError.Server(status, null, "HTTP $status", fromElsewhere = status != 502) } }
             assertEquals("$status", listOf("a"), swr.peek<List<String>>(key)?.value)
         }
     }

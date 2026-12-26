@@ -122,7 +122,8 @@ class StoredAnswerStoreTests : StoreTest() {
     fun `what the server denies goes from the page and from the phone`() = onMain {
         val wrong = mutableListOf<String>()
         for (status in listOf(403, 404)) {
-            server.answer = { Answer.refusal(status, "http.refused") }
+            // Before 1.43.7 the server gave no code.
+            server.answer = { if (status == 404) Answer(404, """{"data":null,"error":"no"}""") else Answer.refusal(status, "http.refused") }
             for (page in pages) {
                 val shelf = shelf(page)
                 if (shows(page, shelf)) wrong += "${page.name}: shown after $status"
@@ -135,8 +136,8 @@ class StoredAnswerStoreTests : StoreTest() {
     @Test
     fun `a broken server leaves old values only where the page says that they are old`() = onMain {
         val wrong = mutableListOf<String>()
-        // Without a code of ours a refusal comes from a proxy, while the server starts anew, or from one before 1.43.7.
-        for (answer in listOf(Answer(500, """{"data":null,"error":"boom"}"""), Answer(502, html), Answer(404, html), Answer(403, html), Answer(404, """{"data":null,"error":"no"}"""))) {
+        // A refusal in another form is a proxy's, while the server starts anew.
+        for (answer in listOf(Answer(500, """{"data":null,"error":"boom"}"""), Answer(502, html), Answer(404, html), Answer(403, html), Answer(404), Answer(404, """{"error":"no"}"""))) {
             server.answer = { answer }
             for (page in pages) {
                 val shelf = shelf(page)

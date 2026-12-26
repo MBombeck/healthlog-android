@@ -866,42 +866,6 @@
       "ru": "Вы отклонили доступ к Health Connect. Коснитесь, чтобы разрешить его в настройках.",
       "zh-Hans": "你拒绝了 Health Connect。轻点以在设置中允许。"
     },
-    "seizures.plan.webHint": {
-      "de": "Den Notfallplan und das Notfallmedikament legst du im Web fest.",
-      "en": "You set the emergency plan and the rescue medication on the web.",
-      "nl": "Het noodplan en de noodmedicatie stel je in op het web in.",
-      "ko": "응급 계획과 응급약은 웹에서 설정해요.",
-      "es": "El plan de emergencia y la medicación de rescate se configuran en la web.",
-      "ru": "Экстренный план и экстренное лекарство вы задаёте в веб-версии.",
-      "zh-Hans": "急救预案与急救用药在网页上设置。"
-    },
-    "seizures.types.noPlan": {
-      "de": "Kein Notfallplan gespeichert.",
-      "en": "No emergency plan saved.",
-      "nl": "Geen noodplan opgeslagen.",
-      "ko": "저장된 응급 계획이 없어요.",
-      "es": "No hay plan de emergencia guardado.",
-      "ru": "Экстренный план не сохранён.",
-      "zh-Hans": "未保存急救预案。"
-    },
-    "vaccinations.deleteDescription": {
-      "de": "Der Eintrag wird aus deinem Impfpass entfernt. Ein geplanter Auffrischungs-Reminder bleibt bestehen.",
-      "en": "The entry is removed from your record. A planned booster reminder stays.",
-      "nl": "De registratie wordt uit je dossier verwijderd. Een geplande boosterherinnering blijft staan.",
-      "ko": "기록에서 항목이 사라져요. 예정된 추가 접종 알림은 그대로 남아요.",
-      "es": "La entrada se elimina de tu registro. Un recordatorio de refuerzo programado se mantiene.",
-      "ru": "Запись будет удалена из вашей истории. Запланированное напоминание о ревакцинации останется.",
-      "zh-Hans": "该条目将从记录中移除。已安排的加强针提醒会保留。"
-    },
-    "vaccinations.deleteTitle": {
-      "de": "Impfung löschen?",
-      "en": "Delete this vaccination?",
-      "nl": "Deze vaccinatie verwijderen?",
-      "ko": "이 예방접종 기록을 삭제할까요?",
-      "es": "¿Eliminar esta vacuna?",
-      "ru": "Удалить эту вакцинацию?",
-      "zh-Hans": "删除这条接种记录？"
-    },
     "nightscout.formIntro": {
       "en": "Enter your Nightscout instance URL and, if it requires one, an API token. They are stored encrypted on your server and never on this phone.",
       "de": "Gib die URL deiner Nightscout-Instanz und, falls erforderlich, einen API-Token ein. Sie werden verschlüsselt auf deinem Server gespeichert, nie auf diesem Telefon.",
@@ -928,15 +892,6 @@
       "nl": "Verplicht",
       "ru": "Обязательно",
       "zh-Hans": "必填"
-    },
-    "cycle.prediction.rangeFormat": {
-      "en": "%1$@ to %2$@",
-      "de": "%1$@ bis %2$@",
-      "es": "Del %1$@ al %2$@",
-      "ko": "%1$@~%2$@",
-      "nl": "%1$@ tot %2$@",
-      "ru": "с %1$@ по %2$@",
-      "zh-Hans": "%1$@ 至 %2$@"
     },
     "integration.byo.subtitle": {
       "en": "Store your own OAuth client ID and secret to connect on your own instance.",

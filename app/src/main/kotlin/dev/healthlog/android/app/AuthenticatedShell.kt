@@ -57,6 +57,7 @@ import dev.healthlog.android.designsystem.pop
 import dev.healthlog.android.designsystem.swiftUISmooth
 import dev.healthlog.android.models.MetricKind
 import dev.healthlog.android.models.ModuleKey
+import dev.healthlog.android.models.RelatedLink
 import dev.healthlog.android.models.ServerFeatureKeys
 import dev.healthlog.android.models.TimelineLaneKey
 import dev.healthlog.android.repositories.MedicationAlreadyTaken

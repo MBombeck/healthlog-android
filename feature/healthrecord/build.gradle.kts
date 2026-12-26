@@ -14,6 +14,7 @@ dependencies {
     implementation(project(":data"))
     implementation(project(":designsystem"))
     // The rows of related records live there.
+    implementation(project(":feature:charts"))
     implementation(project(":feature:medications"))
     implementation(libs.activity.compose)
     implementation(libs.lifecycle.runtime.compose)

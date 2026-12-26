@@ -117,3 +117,11 @@ internal fun ComposeContentTestRule.tapSpoken(sentence: String) {
 
 internal fun ComposeContentTestRule.waitForSpoken(sentence: String) =
     waitFor { onAllNodesWithContentDescription(sentence, substring = true).fetchSemanticsNodes().isNotEmpty() }
+
+/** An answer of a menu or of a list. */
+internal fun ComposeContentTestRule.tapText(text: String) {
+    waitForText(text)
+    settle()
+    onAllNodesWithText(text).onFirst().performScrollTo().performClick()
+    waitForIdle()
+}

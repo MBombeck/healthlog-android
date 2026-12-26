@@ -39,8 +39,8 @@ class SymptomEventSheetTests : HealthRecordTest() {
     fun `leaving asks only when something would be lost`() {
         val initial = SymptomEventSheet.Draft(definitionId = null, intensity = null, occurredAt = at, episodeId = null, note = "")
         val changed = initial.copy(note = "x")
-        assertFalse(SymptomEventSheet.holdsBack(initial, initial, isWorking = false))
-        assertEquals(HLSheetBar.CloseStep.asksFirst, SymptomEventSheet.backStep(initial, changed, isWorking = false))
-        assertEquals(HLSheetBar.CloseStep.locked, SymptomEventSheet.backStep(initial, changed, isWorking = true))
+        assertEquals(HLSheetBar.CloseStep.leaves, HLSheetBar.closeStep(isDirty = initial != initial.copy(), isBusy = false))
+        assertEquals(HLSheetBar.CloseStep.asksFirst, HLSheetBar.closeStep(isDirty = initial != changed, isBusy = false))
+        assertEquals(HLSheetBar.CloseStep.locked, HLSheetBar.closeStep(isDirty = initial != changed, isBusy = true))
     }
 }

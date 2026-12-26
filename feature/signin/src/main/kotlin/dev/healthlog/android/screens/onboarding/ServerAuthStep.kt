@@ -7,6 +7,7 @@ import androidx.compose.animation.fadeOut
 import androidx.compose.animation.shrinkVertically
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
@@ -28,10 +29,12 @@ import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.focus.onFocusChanged
 import androidx.compose.ui.platform.LocalUriHandler
 import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.IntSize
 import dev.healthlog.android.designsystem.Font
+import dev.healthlog.android.designsystem.HLBadge
 import dev.healthlog.android.designsystem.HLButton
 import dev.healthlog.android.designsystem.HLCard
 import dev.healthlog.android.designsystem.HLColor
@@ -47,6 +50,7 @@ import dev.healthlog.android.designsystem.HLText
 import dev.healthlog.android.designsystem.HLTextField
 import dev.healthlog.android.designsystem.HLTextLink
 import dev.healthlog.android.designsystem.HlFocusOnSettle
+import dev.healthlog.android.designsystem.Image
 import dev.healthlog.android.designsystem.LocalDismiss
 import dev.healthlog.android.designsystem.OnChange
 import dev.healthlog.android.designsystem.ScrollView
@@ -65,6 +69,7 @@ import dev.healthlog.android.util.HLError
 import dev.healthlog.android.util.Task
 import dev.healthlog.android.util.URL
 import dev.healthlog.android.util.absoluteString
+import dev.healthlog.android.util.localized
 import dev.healthlog.android.util.trimmingWhitespacesAndNewlines
 import kotlinx.coroutines.delay
 
@@ -109,6 +114,7 @@ fun ServerAuthStep(
     authStore: AuthStore,
     server: ConfiguredServerSnapshot,
     registrationEnabled: Boolean,
+    prefilledInviteToken: String? = null,
     setupRequired: Boolean = false,
     oidcStatus: OidcStatus = OidcStatus.unknown,
     webLoginAvailability: WebLoginAvailability = WebLoginAvailability.probing,
@@ -127,12 +133,20 @@ fun ServerAuthStep(
     OnChange(state.email) { _, _ -> authStore.clearErrorOnEdit() }
     OnChange(state.password) { _, _ -> authStore.clearErrorOnEdit() }
 
+    // Who comes with an invite wants a new account. A server that only knows its identity provider takes no form.
+    var offeredRegistration by rememberSaveable { mutableStateOf(false) }
+    LaunchedEffect(Unit) {
+        if (prefilledInviteToken != null && !offeredRegistration && !oidcStatus.hidesPasswordAffordances) showRegistration = true
+        offeredRegistration = true
+    }
+
     HLOnboardingPage {
         Column(Modifier.fillMaxWidth(), Arrangement.spacedBy(HLSpace.lg), Alignment.CenterHorizontally) {
             Column(Modifier.fillMaxWidth().padding(start = HLSpace.xl, top = HLSpace.xxl, end = HLSpace.xl), Arrangement.spacedBy(HLSpace.sm)) {
                 HLOnboardingTitle(localizedString("Sign in"))
                 Text(localizedString("Sign in to your HealthLog account."), font = Font.hlBody, foregroundStyle = HLText.secondary)
             }
+            if (prefilledInviteToken != null) InviteBanner()
             if (visibility.showsWebHandoffCTA) {
                 WebHandoffSection(authStore, oidcStatus, onFallback = { state.revealEmailSection(isShowing = visibility.showsEmailSection) })
             }
@@ -187,8 +201,20 @@ fun ServerAuthStep(
             }
         }
     }
-    Sheet(showRegistration, onDismiss = { showRegistration = false }) { RegistrationSheet(authStore, setupRequired) }
+    Sheet(showRegistration, onDismiss = { showRegistration = false }) { RegistrationSheet(authStore, prefilledInviteToken, setupRequired) }
     Sheet(authStore.mfaChallenge, onDismiss = { ServerAuthStep.mfaSheetClosed(authStore) }) { MfaChallengeSheet(it, authStore) }
+}
+
+/** That an invite came with the address. The invite itself is a secret and never shown. */
+@Composable
+private fun InviteBanner() = HLCard(modifier = Modifier.padding(horizontal = HLSpace.xl).testTag("onboarding.inviteBanner").semantics(mergeDescendants = true) {}) {
+    Row(Modifier.fillMaxWidth(), Arrangement.spacedBy(HLSpace.sm), Alignment.CenterVertically) {
+        Image("envelope.badge.person.crop.fill", Font.hlHeadline, HLText.primary)
+        Column(Modifier.weight(1f), Arrangement.spacedBy(HLSpace.xxs)) {
+            Text(localizedString("onboarding.invite.banner.title"), font = Font.hlHeadline, foregroundStyle = HLText.primary)
+            Text(localizedString("onboarding.invite.banner.subtitle"), font = Font.hlCaption, foregroundStyle = HLText.secondary)
+        }
+    }
 }
 
 @Composable
@@ -266,7 +292,7 @@ private fun ServerAuthStepState.EmailSection(authStore: AuthStore) {
 /** Milliseconds until the keyboard stands and the view has its new height. */
 private const val keyboardRises = 300L
 
-// omitted: prefilledInviteToken, inviteBanner, inviteAppliedChip, onboarding_registration_invite_invalid: an invite arrives over a link of the web, and Android opens an app only for addresses that stand in its manifest; every server is somebody's own
+// inlined: inviteBanner: InviteBanner
 // omitted: passkeyPrimaryCTA, passkeySupportedForHost: passkeys are used in the browser, on the server's own page
 // inlined: showsWebHandoff, formVisibility, scrollContent, mfaSheetBinding, login: parts of the composables above
 // omitted: onboarding_passkey_divideror, size 1: the line between the passkey and the password, with the passkey
@@ -281,7 +307,7 @@ private class RegistrationSheetState {
     var setupToken by mutableStateOf("")
     var localError: String? by mutableStateOf(null)
 
-    suspend fun register(authStore: AuthStore, setupRequired: Boolean, dismiss: () -> Unit) {
+    suspend fun register(authStore: AuthStore, inviteToken: String?, setupRequired: Boolean, dismiss: () -> Unit) {
         localError = null
         val issue = RegistrationFormRules.firstIssue(email, username, password, setupRequired, setupToken)
         if (issue != null) {
@@ -293,6 +319,7 @@ private class RegistrationSheetState {
             email = email,
             username = RegistrationFormRules.normalizedUsername(username),
             password = password,
+            inviteToken = inviteToken,
             setupToken = if (setupRequired && token.isNotEmpty()) token else null,
         )
         when (authStore.phase) {
@@ -300,6 +327,8 @@ private class RegistrationSheetState {
             is AuthStore.Phase.Unknown, is AuthStore.Phase.Unauthenticated ->
                 if (RegistrationFormRules.isSetupRequiredRefusal(authStore.lastError)) {
                     localError = RegistrationFormRules.message(RegistrationFormRules.Issue.setupToken)
+                } else if (inviteToken != null && authStore.lastError?.isInvalidInviteError == true) {
+                    localError = localized("onboarding.registration.invite.invalid")
                 }
         }
     }
@@ -307,7 +336,7 @@ private class RegistrationSheetState {
 
 /** A new account on the chosen server. The form checks first what the server would refuse. */
 @Composable
-private fun RegistrationSheet(authStore: AuthStore, setupRequired: Boolean) {
+private fun RegistrationSheet(authStore: AuthStore, prefilledInviteToken: String?, setupRequired: Boolean) {
     val state = remember { RegistrationSheetState() }
     val dismiss = LocalDismiss.current
     val focused = remember { FocusRequester() }
@@ -318,6 +347,12 @@ private fun RegistrationSheet(authStore: AuthStore, setupRequired: Boolean) {
                     localizedString("Create your HealthLog account on the selected server. You can then sign in with passkey, email, or both."),
                     Modifier.padding(start = HLSpace.xl, top = HLSpace.md, end = HLSpace.xl), Font.hlBody, HLText.secondary,
                 )
+                if (prefilledInviteToken != null) {
+                    HLBadge(
+                        localizedString("onboarding.registration.invite.applied"), Modifier.padding(horizontal = HLSpace.xl).testTag("onboarding.inviteAppliedChip"),
+                        icon = "checkmark.seal.fill", tone = HLBadge.Tone.success,
+                    )
+                }
                 HLCard(modifier = Modifier.padding(horizontal = HLSpace.lg)) {
                     Column(verticalArrangement = Arrangement.spacedBy(HLSpace.md)) {
                         HLTextField(
@@ -342,7 +377,7 @@ private fun RegistrationSheet(authStore: AuthStore, setupRequired: Boolean) {
                     // The edges of the card, not a margin of its own.
                     Modifier.padding(horizontal = HLLayout.pageMargin).testTag("onboarding.registrationSubmit"),
                     size = HLButton.Size.large, isLoading = authStore.isWorking,
-                ) { Task { state.register(authStore, setupRequired, dismiss) } }
+                ) { Task { state.register(authStore, prefilledInviteToken, setupRequired, dismiss) } }
                 Spacer(Modifier.height(HLSpace.xxl))
             }
         }
@@ -357,5 +392,6 @@ object RegistrationEmailValidator {
     fun isValid(email: String): Boolean = pattern.matches(email.trimmingWhitespacesAndNewlines())
 }
 
-// omitted: HLSpace.xl 12 of 13, font hlCaption 3 of 4, font hlSubhead 3 of 4: the invite and the passkey
-// inlined: HLSpace.sm 4 of 5: the column around the form and its button is one
+// omitted: HLSpace.xl 12 of 13, font hlCaption 4 of 5, font hlSubhead 3 of 4: the passkey
+// inlined: inviteAppliedChip: in the sheet
+// inlined: HLSpace.sm 5 of 6: the column around the form and its button is one

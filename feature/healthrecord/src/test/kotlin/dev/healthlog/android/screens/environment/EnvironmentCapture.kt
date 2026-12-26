@@ -50,4 +50,11 @@ class EnvironmentCapture(variant: CaptureVariant) : HealthRecordCapture(variant)
     fun failed() {
         page("environment-failed", route, HealthRecordWorld(HealthRecordWorld.Mode.broken)) { world -> waitFor { world.container.environmentStore.lastError != null } }
     }
+
+    /** Without a day of movement the weather has a section of its own. */
+    @Test
+    fun weatherAlone() {
+        val world = HealthRecordWorld().apply { overrides["GET /api/dawarich/status"] = 200 to """{"data":{"connected":false},"error":null}""" }
+        page("environment-weather", route, world) { show("environment.weather.day") }
+    }
 }

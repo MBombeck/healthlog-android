@@ -310,7 +310,7 @@ class WellbeingFlowTest : WellbeingTest() {
     fun `a day of the calendar opens with what is noted, and saves the whole of it`() {
         openCycle()
         val day = checkNotNull(world.container.cycleStore.calendar).days.first { it.date == "2026-11-30" }
-        compose.onNode(hasContentDescription(CycleCalendarGrid.accessibilityLabel(CycleCalendarGrid.spokenDay(day.date, isToday = true), dto = day))).performScrollTo().performClick()
+        compose.onNode(hasContentDescription(CycleCalendarGrid.accessibilityLabel(day.date, isToday = true, dto = day))).performScrollTo().performClick()
         compose.waitFor { world.asked.any { it.path == "/api/cycle/day-logs?date=2026-11-30" } && world.container.cycleStore.customSymptoms.isNotEmpty() }
         compose.onNodeWithTag("hl.sheet.confirm").performClick()
         compose.waitFor { writes().isNotEmpty() }

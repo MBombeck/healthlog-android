@@ -132,13 +132,20 @@ private fun ServerQRScanSheet(onCode: (String) -> Unit) {
         Box(Modifier.fillMaxSize(), Alignment.Center) {
             when (cameraAllowed) {
                 true -> QRCodeScannerView(onCode, onError = { cameraAllowed = false })
-                false -> HLEmptyState("camera", localizedString("onboarding.serverurl.link.camera.title"), message = localizedString("onboarding.serverurl.link.camera.body")) {
-                    HLButton(localizedString("onboarding.permission.openSettings"), variant = HLButton.Variant.secondary) {
-                        context.startActivity(Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS, Uri.fromParts("package", context.packageName, null)))
-                    }
-                }
+                false -> CameraRefused()
                 null -> ProgressView()
             }
+        }
+    }
+}
+
+/** No camera without the word of the person. The address can still be typed or pasted. */
+@Composable
+internal fun CameraRefused() {
+    val context = LocalContext.current
+    HLEmptyState("camera", localizedString("onboarding.serverurl.link.camera.title"), message = localizedString("onboarding.serverurl.link.camera.body")) {
+        HLButton(localizedString("onboarding.permission.openSettings"), variant = HLButton.Variant.secondary) {
+            context.startActivity(Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS, Uri.fromParts("package", context.packageName, null)))
         }
     }
 }
@@ -181,3 +188,5 @@ private fun ByteBuffer.bytes(): ByteArray = ByteArray(remaining()).also { get(it
 // inlined: pasteAction: ServerLinkIntake.clipboardText
 // inlined: isSupported: FEATURE_CAMERA of the package manager
 // inlined: Coordinator, fail, dismantleUIViewController: the effect of the scanner
+// omitted: dataScanner, isFinished, makeCoordinator, makeUIViewController, updateUIViewController: the wrapper UIKit asks for around its scanner
+// inlined: HLHitTarget.minimum 0 of 1: HLButton

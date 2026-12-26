@@ -4,6 +4,7 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.padding
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.setValue
@@ -23,6 +24,7 @@ import dev.healthlog.android.designsystem.Image
 import dev.healthlog.android.designsystem.Text
 import dev.healthlog.android.designsystem.font
 import dev.healthlog.android.designsystem.localizedString
+import dev.healthlog.android.designsystem.pageInsets
 
 /** The frame every native setup screen shares: symbol, question, one line under it, the answers, and the actions pinned at the lower edge. */
 @Composable
@@ -57,3 +59,5 @@ internal fun SetupStepScaffold(
         content?.invoke()
     }
 }
+
+// omitted: hlContainerGap, HLLayout.cardGap 1 of 2: the gap between glass surfaces that melt together

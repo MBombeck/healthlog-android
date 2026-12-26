@@ -26,6 +26,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.runtime.staticCompositionLocalOf
 import androidx.compose.ui.platform.LocalContext
 import androidx.core.content.FileProvider
+import dev.healthlog.android.models.documents.DocumentStoredFile
 import dev.healthlog.android.models.documents.DocumentUploadDraft
 import dev.healthlog.android.models.documents.DocumentUploadPreset
 import dev.healthlog.android.models.documents.InboundDocument
@@ -71,7 +72,12 @@ interface DocumentIntakePhone {
 /** Files on their way into the vault: chosen, photographed, or shared by another app. */
 class DocumentIntake(private val container: AppContainer, private val context: Context) {
     /** Where a file is filed. */
-    data class Target(val episodeId: String? = null, val preset: DocumentUploadPreset = DocumentUploadPreset.vault)
+    data class Target(
+        val episodeId: String? = null,
+        val preset: DocumentUploadPreset = DocumentUploadPreset.vault,
+        /** Told each stored document, also one that was there before, so a form can link it and later throw away only its own. */
+        val onStored: (DocumentStoredFile) -> Unit = {},
+    )
 
     /** Who is signed in and whose record is open. A file is only stored for the ones it was taken for. */
     private data class Owner(val session: PostAuthenticationRouteInput.Owner, val record: String?)
@@ -239,12 +245,14 @@ class DocumentIntake(private val container: AppContainer, private val context: C
         if (isUploading || !isOurs()) return
         forget()
         isUploading = true
+        // The form that asked, whatever opens the sheet meanwhile.
+        val onStored = target.onStored
         Task {
             try {
                 val (drafts, unreadable) = read()
                 // Reading takes a moment, and another record may be open after it.
                 if (!isOurs() || drafts.isEmpty() && unreadable == 0) return@Task
-                show(store.importAll(drafts, unreadable))
+                show(store.importAll(drafts, unreadable, onStored))
             } finally {
                 isUploading = false
             }

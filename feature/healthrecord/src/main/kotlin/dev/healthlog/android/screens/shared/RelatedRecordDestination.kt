@@ -117,7 +117,7 @@ fun RelatedRecordDestination(
         is RelatedRecordPhase.Lab -> return routes.labResult(current.reading, openRelated, onBack)
         is RelatedRecordPhase.Document -> return routes.document(current.document, openRelated, onBack)
         is RelatedRecordPhase.Visit -> return routes.visit(current.id, openRelated, onBack)
-        is RelatedRecordPhase.Vaccination -> return VaccinationDetailScreen(container.vaccinationsStore, container.practitionersStore, current.id, VaccinationPermissions.owner, onBack)
+        is RelatedRecordPhase.Vaccination -> return VaccinationDetailScreen(container, current.id, VaccinationPermissions.owner, openRelated, onBack)
         else -> Unit
     }
     HLNavigationPage(onBack, title = link.label) {

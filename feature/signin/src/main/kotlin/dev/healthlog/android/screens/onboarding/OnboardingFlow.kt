@@ -258,7 +258,7 @@ private fun OnboardingFlowModel.Step(shown: OnboardingStep, container: AppContai
     OnboardingStep.auth -> {
         LaunchedEffect(Unit) { probeIfNeeded() }
         ServerAuthStep(
-            authStore, container.configuredServer, registrationEnabled, setupRequired, oidcStatus, webLoginAvailability,
+            authStore, container.configuredServer, registrationEnabled, draft.inviteToken, setupRequired, oidcStatus, webLoginAvailability,
             onChangeServer = this::goToServerURL,
         )
     }
@@ -324,7 +324,7 @@ private fun LoadingHandoffView() = Column(
     Text(localizedString("Preparing HealthLog…"), font = Font.hlSubhead, foregroundStyle = HLText.secondary)
 }
 
-// omitted: consumeInviteTokenIfPresent: no link can bring an invite into this app, see ServerAuthStep.kt
+// omitted: consumeInviteTokenIfPresent: every server is somebody's own, so no address of an invite opens this app; a pasted or scanned one goes through ServerURLStep
 // omitted: askRelayQuestionInFlow: the app has no push from the server, so there is nothing to ask
 // omitted: fallbackDraft: there is always a container
 // inlined: resumePostAuthenticationRouteIfNeeded: onAppear

@@ -42,7 +42,7 @@ class CycleCaptureSheetTests : WellbeingTest() {
         assertEquals(listOf("cramps" to 3, "headache" to null), write.symptoms?.map { it.key to it.severity })
     }
 
-    /** iOS 1.7 empties the form without a word when the day is changed. */
+    /** Changes are never lost to another day without a question. */
     @Test
     fun anotherDayAsksBeforeItTakesThePlaceOfWhatWasTyped() {
         val world = WellbeingWorld()
@@ -50,13 +50,13 @@ class CycleCaptureSheetTests : WellbeingTest() {
         runBlocking { state.loadDay() }
         val nextDay = date.plusSeconds(86_400)
         state.onDate(nextDay)
-        assertNull("nothing typed, nothing asked", state.askedDate)
+        assertNull("nothing typed, nothing asked", state.dayLoad.pendingDay)
         assertEquals(nextDay, state.date)
         runBlocking { state.loadDay() }
 
         state.note = "Tired"
         state.onDate(date)
-        assertEquals(date, state.askedDate)
+        assertEquals(date, state.dayLoad.pendingDay)
         assertEquals("the form keeps its day until somebody answers", nextDay to "Tired", state.date to state.note)
         state.show(date)
         runBlocking { state.loadDay() }

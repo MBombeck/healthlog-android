@@ -1,20 +1,25 @@
 package dev.healthlog.android.screens.onboarding
 
 import android.content.Context
+import android.content.pm.PackageManager
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.remember
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.performClick
+import androidx.compose.ui.test.performScrollTo
 import androidx.compose.ui.test.performTextInput
 import androidx.test.core.app.ApplicationProvider
 import dev.healthlog.android.cache.SWRCache
 import dev.healthlog.android.designsystem.HLColor
+import dev.healthlog.android.designsystem.HLSheetScaffold
 import dev.healthlog.android.designsystem.Sheet
+import dev.healthlog.android.designsystem.localizedString
 import dev.healthlog.android.models.AccountDeletionReceipt
 import dev.healthlog.android.repositories.OutboxStore
 import dev.healthlog.android.repositories.PlainOutboxPayloads
@@ -37,6 +42,7 @@ import dev.healthlog.android.util.url
 import java.time.Instant
 import org.junit.Assert.assertTrue
 import org.junit.Test
+import org.robolectric.Shadows.shadowOf
 
 /** The setup and the pages before the app. No request leaves the machine: nobody taps a button that sends one. */
 class OnboardingCapture(variant: CaptureVariant) : ScreenCapture(variant) {
@@ -217,5 +223,51 @@ class OnboardingCapture(variant: CaptureVariant) : ScreenCapture(variant) {
                 recheckFoundNoFactor = true, onRecheck = {}, onSignOut = {},
             )
         }
+    }
+
+    /** A link instead of typing. The scanner is offered where there is a camera. */
+    @Test
+    fun serverLink() {
+        val context = ApplicationProvider.getApplicationContext<Context>()
+        shadowOf(context.packageManager).setSystemFeature(PackageManager.FEATURE_CAMERA, true)
+        val screen = capture("onboarding-server-link", before = {
+            onNodeWithTag(ServerLinkIntake.toggleIdentifier).performScrollTo().performClick()
+            waitForIdle()
+            onNodeWithTag(ServerLinkIntake.scanIdentifier).performScrollTo()
+        }) { OnboardingFlow(remember { container(address = null).apply { onboardingDraft.step = OnboardingStep.serverURL } }, FakeOnboardingPermissions()) }
+        assertTrue(screen.elements.any { it.id == ServerLinkIntake.pasteIdentifier })
+    }
+
+    @Test
+    fun cameraRefused() {
+        capture("onboarding-server-scan-refused") {
+            Step {}
+            Sheet(true, onDismiss = {}) { HLSheetScaffold(localizedString("onboarding.serverurl.link.scan")) { Box(Modifier.fillMaxSize(), Alignment.Center) { CameraRefused() } } }
+        }
+    }
+
+    @Composable
+    private fun InvitedStep() = Step {
+        ServerAuthStep(
+            remember { container().authStore }, server, registrationEnabled = false, prefilledInviteToken = "hlv_invented", oidcStatus = OidcStatus(enabled = false),
+            webLoginAvailability = WebLoginAvailability.unavailable, onChangeServer = {},
+        )
+    }
+
+    /** An invite opens the new account at once. Its words are a secret and stand nowhere. */
+    @Test
+    fun invited() {
+        val screen = capture("onboarding-registration-invite") { InvitedStep() }
+        assertTrue(screen.elements.any { it.id == "onboarding.inviteAppliedChip" })
+        assertTrue(screen.texts.none { "hlv_" in it.text })
+    }
+
+    @Test
+    fun invitedAfterTheSheet() {
+        val screen = capture("onboarding-auth-invite", before = {
+            onNodeWithTag("hl.sheet.close").performClick()
+            waitForIdle()
+        }) { InvitedStep() }
+        assertTrue(screen.elements.any { it.id == "onboarding.inviteBanner" })
     }
 }

@@ -1,5 +1,6 @@
 package dev.healthlog.android.screens
 
+import dev.healthlog.android.models.VaccinationPermissions
 import dev.healthlog.android.screens.seizures.SeizureEventSheetState
 import dev.healthlog.android.screens.seizures.SeizureRescueDoseSheetState
 import dev.healthlog.android.screens.vaccinations.VaccinationDraft
@@ -40,7 +41,7 @@ class LostAnswerTests : HealthRecordTest() {
     @Test
     fun `a vaccination is filed once, and what was added goes onto it`() = onMain {
         files("/api/vaccinations") { """{"id":"$it","occurredAt":"2026-11-28T12:00:00.000Z","antigenSlug":"tdap"}""" }
-        val state = VaccinationSheetState(world.container.vaccinationsStore, world.container.practitionersStore, dose = null)
+        val state = VaccinationSheetState(world.container, dose = null, VaccinationPermissions.owner)
         state.draft = state.draft.copy(choice = VaccinationDraft.Choice.Catalog("tdap"))
         assertFalse(state.save())
         losesAnswers = false
@@ -54,7 +55,7 @@ class LostAnswerTests : HealthRecordTest() {
     @Test
     fun `saved again without a change it is one request over and over`() = onMain {
         files("/api/vaccinations") { """{"id":"$it","occurredAt":"2026-11-28T12:00:00.000Z","antigenSlug":"tdap"}""" }
-        val state = VaccinationSheetState(world.container.vaccinationsStore, world.container.practitionersStore, dose = null)
+        val state = VaccinationSheetState(world.container, dose = null, VaccinationPermissions.owner)
         state.draft = state.draft.copy(choice = VaccinationDraft.Choice.Catalog("tdap"))
         assertFalse(state.save())
         losesAnswers = false

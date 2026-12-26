@@ -105,3 +105,7 @@ object SymptomIconName {
 
     val own = setOf("Snowflake", "Droplet", "CircleDot", "BatteryLow", "PersonStanding", "Drama", "Cookie", "Soup")
 }
+
+// inlined: id: the sheet is told apart by its target itself
+// inlined: HLRowTitle: HLFormPicker
+// inlined: symptoms_icon_name_snowflake, symptoms_icon_name_droplet, symptoms_icon_name_circledot, symptoms_icon_name_batterylow, symptoms_icon_name_personstanding, symptoms_icon_name_drama, symptoms_icon_name_cookie, symptoms_icon_name_soup: SymptomIconName.own

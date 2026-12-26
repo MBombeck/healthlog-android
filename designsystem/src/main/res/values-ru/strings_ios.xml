@@ -2479,7 +2479,6 @@
     <string name="cycle_prediction_fertilewindow">Фертильное окно</string>
     <string name="cycle_prediction_nextperiod">Следующая менструация</string>
     <string name="cycle_prediction_ovulation">Овуляция</string>
-    <string name="cycle_prediction_rangeformat">с %1$s по %2$s</string>
     <string name="cycle_prediction_stilllearning">Ритм ещё изучается.</string>
     <string name="cycle_prediction_title">Прогноз</string>
     <string name="cycle_settings_calendar_hint">Это настраивается в браузере.</string>
@@ -6268,7 +6267,6 @@
     <string name="seizures_onsetprecision_approx">Примерно в это время</string>
     <string name="seizures_onsetprecision_exact">Точное время</string>
     <string name="seizures_onsetprecision_unknown_time">Время неизвестно</string>
-    <string name="seizures_plan_webhint">Экстренный план и экстренное лекарство вы задаёте в веб-версии.</string>
     <string name="seizures_postictal_agitation">Возбуждение</string>
     <string name="seizures_postictal_confusion">Спутанность сознания</string>
     <string name="seizures_postictal_headache">головная боль</string>
@@ -6411,7 +6409,6 @@
     <string name="seizures_types_newtitle">Добавить тип приступа</string>
     <string name="seizures_types_noasneeded">Сначала добавьте препарат для купирования приступа как лекарство по потребности.</string>
     <string name="seizures_types_nomedication">Нет</string>
-    <string name="seizures_types_noplan">Экстренный план не сохранён.</string>
     <string name="t_seizures_types_notsure_b488">Не уверен: %1$s</string>
     <string name="seizures_types_plan">Экстренный план</string>
     <string name="seizures_types_planhint">Шаги, согласованные с лечащей командой; показываются, когда таймер превышает порог.</string>
@@ -7775,9 +7772,7 @@
     <string name="vaccinations_custom_nametaken">У вас уже есть вакцина с таким названием.</string>
     <string name="vaccinations_custom_savefailed">Не удалось сохранить вакцину.</string>
     <string name="vaccinations_custom_title">Свои вакцины</string>
-    <string name="vaccinations_deletedescription">Запись будет удалена из вашей истории. Запланированное напоминание о ревакцинации останется.</string>
     <string name="vaccinations_deletefailed">Не удалось удалить вакцинацию.</string>
-    <string name="vaccinations_deletetitle">Удалить эту вакцинацию?</string>
     <string name="vaccinations_deleted">Вакцинация удалена</string>
     <string name="vaccinations_edittitle">Изменить вакцинацию</string>
     <string name="vaccinations_empty_description">Перенесите свой прививочный сертификат строка за строкой. Достаточно даты и вакцины.</string>

@@ -47,3 +47,5 @@ private enum class CyclePeriodChoice(val action: CyclePeriodAction?, val title: 
     start(CyclePeriodAction.start, "cycle.capture.period.start"),
     end(CyclePeriodAction.end, "cycle.capture.period.end"),
 }
+
+// inlined: isLocked: Disabled around the picker

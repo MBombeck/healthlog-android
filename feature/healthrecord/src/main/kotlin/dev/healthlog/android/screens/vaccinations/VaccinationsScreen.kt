@@ -35,14 +35,16 @@ import dev.healthlog.android.designsystem.Section
 import dev.healthlog.android.designsystem.Sheet
 import dev.healthlog.android.designsystem.localizedString
 import dev.healthlog.android.designsystem.pop
+import dev.healthlog.android.models.RelatedLink
 import dev.healthlog.android.models.Vaccination
 import dev.healthlog.android.models.VaccinationPermissions
-import dev.healthlog.android.stores.PractitionersStore
+import dev.healthlog.android.stores.AppContainer
 import dev.healthlog.android.stores.VaccinationsStore
 
 /** The doses by year. [permissions] are those of the record that is open. */
 @Composable
-fun VaccinationsScreen(store: VaccinationsStore, addressBook: PractitionersStore, permissions: VaccinationPermissions, onBack: () -> Unit) {
+fun VaccinationsScreen(container: AppContainer, permissions: VaccinationPermissions, openRelated: (RelatedLink) -> (() -> Unit)?, onBack: () -> Unit) {
+    val store = container.vaccinationsStore
     val path = LocalNavigationPath.current
     var showAdd by rememberSaveable { mutableStateOf(false) }
     var editing by remember { mutableStateOf<Vaccination?>(null) }
@@ -73,7 +75,7 @@ fun VaccinationsScreen(store: VaccinationsStore, addressBook: PractitionersStore
                             key(dose.id) {
                                 DoseRow(
                                     dose, store, canManage = permissions.canManage,
-                                    open = { path?.add(PushedPage { VaccinationDetailScreen(store, addressBook, dose.id, permissions, onBack = { path.pop() }) }) },
+                                    open = { path?.add(PushedPage { VaccinationDetailScreen(container, dose.id, permissions, openRelated, onBack = { path.pop() }) }) },
                                     edit = { editing = dose },
                                 )
                             }
@@ -84,8 +86,8 @@ fun VaccinationsScreen(store: VaccinationsStore, addressBook: PractitionersStore
             Section(footer = { HLSyncStatusFooter(screenLoading = store.isLoading) }) {}
         }
     }
-    Sheet(showAdd, { showAdd = false }) { VaccinationSheet(store, addressBook, dose = null) }
-    Sheet(editing, { editing = null }) { VaccinationSheet(store, addressBook, it) }
+    Sheet(showAdd, { showAdd = false }) { VaccinationSheet(container, dose = null, permissions) }
+    Sheet(editing, { editing = null }) { VaccinationSheet(container, it, permissions) }
 }
 
 private fun phase(store: VaccinationsStore): HLAsyncListPhase = when {
@@ -114,7 +116,7 @@ private fun DoseRow(dose: Vaccination, store: VaccinationsStore, canManage: Bool
     val row = @Composable { modifier: Modifier -> HlRowLink(open, modifier.testTag("vaccinations.list.row")) { VaccinationRow(dose) } }
     if (!canManage) return row(Modifier)
     HlSwipeDelete(
-        HLDeleteAction.confirmed(title = localizedString("vaccinations.deleteTitle"), message = localizedString("vaccinations.deleteDescription")) { store.delete(dose) },
+        HLDeleteAction.undoable { store.delete(dose) },
         also = listOf(HLSwipeAction(localizedString("vaccinations.editTitle"), "pencil", action = edit)),
         content = row,
     )
@@ -133,4 +135,6 @@ fun VaccinationRow(dose: Vaccination, modifier: Modifier = Modifier) = HLRow(
 // inlined: hlSectionRootTitle, VaccinationRoute: the title of the page, and the page itself on the stack
 // inlined: ErrorState: HLAsyncListScreen draws the failed state
 // omitted: HLRowButton: chooses the dose beside its list, on a window wide enough for two
-// inlined: hlDeleteConfirmation: HLDeleteAction.confirmed asks at the row
+// omitted: hlDeleteConfirmation: no row here asks, a deletion can be taken back
+// omitted: hlHoldsPane, hlPaneRow: the dose beside its list
+// inlined: hlRowActions: HlRowActions

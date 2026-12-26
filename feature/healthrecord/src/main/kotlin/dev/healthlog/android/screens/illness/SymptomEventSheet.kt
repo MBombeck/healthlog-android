@@ -375,3 +375,4 @@ private fun IntensityPicker(title: String, selection: Int?, onSelect: (Int?) -> 
     title, selection, onSelect, (if (allowsNone) listOf<Int?>(null) else emptyList()) + SymptomEvent.intensityRange, Modifier.testTag(identifier),
 ) { value -> value?.let { HLNumberFormat.decimal(it.toDouble(), fractionDigits = 0) } ?: localizedString("symptoms.field.choose") }
 // inlined: SymptomPickerStyle: HLFormPicker puts the value under the title at the accessibility sizes, where iOS opens a page of its own
+// inlined: hlConfirmBar: the action of the page

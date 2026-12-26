@@ -36,7 +36,7 @@ interface LocaleFormats {
     /** "7 Std.", "12 min": a whole number of hours or minutes in the short words of the language. */
     fun duration(amount: Int, unit: DurationUnit, locale: Locale): String
 
-    /** "7 Stunden", "30 Sekunden": the same in full words. */
+    /** "7 Stunden", "30 Sekunden", "10 Jahre": the same in full words. */
     fun wideDuration(amount: Int, unit: DurationUnit, locale: Locale): String
 
     /** `TimeZone.localizedName(for: .generic)`: "Central European Time". Null where the device has no name. */
@@ -51,7 +51,7 @@ interface LocaleFormats {
     /** "2, 3 or 5", for what is a choice: `.list(type: .or)`. */
     fun orList(items: List<String>, locale: Locale): String
 
-    enum class DurationUnit { hours, minutes, seconds }
+    enum class DurationUnit { years, months, hours, minutes, seconds }
 
     companion object {
         @Volatile

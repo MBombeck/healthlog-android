@@ -241,3 +241,6 @@ fun SeizureRescueDoseRow(store: SeizuresStore, dose: SeizureRescueDoseDTO) = Col
         )
     }
 }
+
+// omitted: listMenu: the menu of the list beside the page, on a window wide enough for two
+// inlined: hlSubpageTitle: the title of the page

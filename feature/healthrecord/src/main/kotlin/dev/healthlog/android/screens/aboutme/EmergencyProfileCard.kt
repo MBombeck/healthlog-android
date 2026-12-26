@@ -113,6 +113,6 @@ object EmergencyProfileCopy {
     /** What a picker offers: the known values, and the stored one when this build does not know it, so opening the sheet never drops it. */
     fun <Value : Any> choices(known: List<Value>, stored: Value?): List<Value> = if (stored == null || stored in known) known else known + stored
 }
-// omitted: emergencyProfile_medicalID_footer, Open_Apple_Health, aboutMe.emergencyProfile.medicalID, heart.text.square, HKReadinessStore: Medical ID belongs to Apple's Health app
+// omitted: emergencyprofile_medicalid_footer, t_open_apple_health_eab9, aboutMe.emergencyProfile.medicalID, heart.text.square, HKReadinessStore: Medical ID belongs to Apple's Health app
 // omitted: recordID: the app shows one record only
 // omitted: DemoNotice, intercept: the public demo refuses a write itself, and the sheet says so

@@ -202,3 +202,4 @@ private fun AnamnesisCard(icon: String, title: String, prompt: String, text: Str
 // omitted: appeared, entranceOffset, cardAnimation: entrance in WelcomeStep.kt
 // inlined: header, saveThenContinue, cards: SetupQuestionPage and save above
 // inlined: onboarding.anamnesis.continue, onboarding.anamnesis.skip: SetupQuestionPage puts them together
+// inlined: hlBottomBar, HLLayout.onboardingColumnWidth 0 of 1: SetupQuestionPage

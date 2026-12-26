@@ -2,12 +2,13 @@ package dev.healthlog.android.screens
 
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.snapshots.SnapshotStateList
+import dev.healthlog.android.designsystem.LocalNavigationPath
 import dev.healthlog.android.designsystem.PushedPage
 import dev.healthlog.android.designsystem.pop
-import dev.healthlog.android.models.labs.LabResultDTO
 import dev.healthlog.android.models.RelatedLink
 import dev.healthlog.android.models.VaccinationPermissions
 import dev.healthlog.android.models.documents.InboundDocument
+import dev.healthlog.android.models.labs.LabResultDTO
 import dev.healthlog.android.screens.aboutme.AboutMeScreen
 import dev.healthlog.android.screens.environment.EnvironmentScreen
 import dev.healthlog.android.screens.illness.IllnessJournalScreen
@@ -55,7 +56,10 @@ fun HealthRecordDestinations(route: Any, container: AppContainer, routes: Health
         MoreRoute.lifeCircumstances -> LifeCircumstancesScreen(container, onBack)
         MoreRoute.illness -> IllnessJournalScreen(container, routes, onBack)
         MoreRoute.seizures -> SeizuresScreen(container.seizuresStore, container.medicationsStore, onBack)
-        MoreRoute.vaccinations -> VaccinationsScreen(container.vaccinationsStore, container.practitionersStore, VaccinationPermissions.owner, onBack)
+        MoreRoute.vaccinations -> {
+            val path = LocalNavigationPath.current
+            VaccinationsScreen(container, VaccinationPermissions.owner, openRelated = { routes.openRelated(it, container, path) }, onBack)
+        }
         MoreRoute.environment -> EnvironmentScreen(container, onBack)
         is SeizureEventRoute -> SeizureEventDetailScreen(container.seizuresStore, eventID = route.id, onBack = onBack, day = route.day)
         else -> error("no page for $route")

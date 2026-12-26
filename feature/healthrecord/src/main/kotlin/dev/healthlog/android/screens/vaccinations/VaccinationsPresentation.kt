@@ -3,15 +3,23 @@ package dev.healthlog.android.screens.vaccinations
 import dev.healthlog.android.designsystem.HLDateFormat
 import dev.healthlog.android.designsystem.HLRowDetail
 import dev.healthlog.android.designsystem.calendarDate
+import dev.healthlog.android.models.RelatedLink
 import dev.healthlog.android.models.Vaccination
+import dev.healthlog.android.models.VaccinationRenewal
+import dev.healthlog.android.models.VaccineAntigen
+import dev.healthlog.android.models.imaging.ImagingExamDocument
+import dev.healthlog.android.screens.imaging.ImagingLinkedFile
+import dev.healthlog.android.screens.shared.RelatedRecordFormat
 import dev.healthlog.android.util.Calendar
+import dev.healthlog.android.util.CalendarDate
 import dev.healthlog.android.util.HLClock
+import dev.healthlog.android.util.LocaleFormats
 import dev.healthlog.android.util.UserDefaults
 import dev.healthlog.android.util.localized
 import dev.healthlog.android.util.localizedCaseInsensitiveOrder
 import dev.healthlog.android.util.trimmingWhitespacesAndNewlines
 import java.time.Instant
-import java.time.LocalDate
+import java.util.Locale
 
 /** The vaccines the server knows by name. */
 object VaccineCatalog {
@@ -29,8 +37,13 @@ object VaccineCatalog {
     /** Null for a slug that is not in the catalogue. */
     fun name(slug: String): String? = if (isKnown(slug)) localized("vaccinations.catalog.$slug") else null
 
+    /** The single diseases the person's own vaccine can protect against. */
+    fun antigensByName(): List<Pair<String, String>> = byName(VaccineAntigen.slugs)
+
+    fun sortedByName(): List<Pair<String, String>> = byName(slugs)
+
     /** In the order of the language the app speaks. */
-    fun sortedByName(): List<Pair<String, String>> =
+    private fun byName(slugs: List<String>): List<Pair<String, String>> =
         slugs.mapNotNull { slug -> name(slug)?.let { slug to it } }.sortedWith(compareBy(localizedCaseInsensitiveOrder()) { it.second })
 }
 
@@ -70,6 +83,27 @@ object VaccinationsPresentation {
     fun lotExpiry(dose: Vaccination, calendar: Calendar = Calendar.current, defaults: UserDefaults = UserDefaults.standard): String? =
         dose.lotExpiry?.let { HLDateFormat.calendarDate(it, calendar = calendar, defaults = defaults) }
 
+    /** The planned day, a moment on the person's own calendar. */
+    fun boosterDay(renewal: VaccinationRenewal): String? = RelatedRecordFormat.date(renewal.dueAt, RelatedLink.Kind.encounter)
+
+    /** "10 years", "6 months": full years as years. */
+    fun interval(months: Int, locale: Locale = Locale.getDefault()): String =
+        if (months % 12 == 0) {
+            LocaleFormats.current.wideDuration(months / 12, LocaleFormats.DurationUnit.years, locale)
+        } else {
+            LocaleFormats.current.wideDuration(months, LocaleFormats.DurationUnit.months, locale)
+        }
+
+    /** The name of the reminder: "Tetanus booster". */
+    fun boosterLabel(dose: Vaccination): String = localized("vaccinations.booster.label %@", title(dose))
+
+    /** What the person's own vaccine protects against, by the names of the catalogue. */
+    fun protects(vaccine: Vaccination.CustomVaccineRef): String? =
+        vaccine.components.mapNotNull(VaccineCatalog::name).ifEmpty { null }?.let { LocaleFormats.current.list(it, Locale.getDefault()) }
+
+    /** The filed documents a reader may see. */
+    fun files(documents: List<ImagingExamDocument>?): List<ImagingLinkedFile> = documents.orEmpty().filter { it.isVisible }.map { ImagingLinkedFile(it) }
+
     /** By the year of the day, the newest first; the ones without a readable day at the end. */
     fun yearGroups(doses: List<Vaccination>): List<VaccinationYearGroup> = doses
         .groupBy { it.dayKey?.take(4) ?: VaccinationYearGroup.undated }
@@ -78,20 +112,15 @@ object VaccinationsPresentation {
 
     /** From 1900 to today: a dose that was given is never in the future. */
     fun pickerRange(calendar: Calendar = Calendar.current, now: Instant = HLClock.now()): ClosedRange<Instant> {
-        val earliest = earliest(calendar)
+        val earliest = CalendarDate.earliestAccepted(calendar)
         return earliest..maxOf(earliest, now)
     }
 
     /** What is printed may lie years ahead, or long past on an old card. */
     fun expiryRange(calendar: Calendar = Calendar.current, now: Instant = HLClock.now()): ClosedRange<Instant> =
-        earliest(calendar)..now.atZone(calendar.timeZone).plusYears(20).toInstant()
-
-    private fun earliest(calendar: Calendar): Instant = LocalDate.of(1900, 1, 1).atTime(12, 0).atZone(calendar.timeZone).toInstant()
+        CalendarDate.earliestAccepted(calendar)..now.atZone(calendar.timeZone).plusYears(20).toInstant()
 
     fun trimmed(text: String?): String? = text?.trimmingWhitespacesAndNewlines()?.ifEmpty { null }
-
-    /** Reason or note with every line as it was typed, whatever ended it. */
-    fun note(text: String?): String? = trimmed(text?.replace("\r\n", "\n")?.replace('\r', '\n'))
 
     /** The doctor with the practice as a second line, else the practice alone. */
     fun practitionerLines(name: String?, practice: String?): Pair<String, String?>? {
@@ -113,4 +142,3 @@ data class VaccinationYearGroup(val year: String, val doses: List<Vaccination>) 
         const val undated = ""
     }
 }
-// inlined: VisitsPresentation: its `note` stands here until the visits have pages of their own

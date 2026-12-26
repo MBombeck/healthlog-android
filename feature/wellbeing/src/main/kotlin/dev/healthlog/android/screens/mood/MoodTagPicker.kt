@@ -333,3 +333,4 @@ private fun message(result: MoodFreeTextTagRules.InsertResult?): String? = when 
 // inlined: reduceMotion: hlAnimation
 // inlined: adjust, dragIsHorizontal, slider: setProgress for a screen reader, and the slop of the gesture decides the direction
 // omitted: focused: nothing puts the focus into the field on iOS either
+// inlined: HLHitTarget.minimum 1 of 2: the row is as high as its slider

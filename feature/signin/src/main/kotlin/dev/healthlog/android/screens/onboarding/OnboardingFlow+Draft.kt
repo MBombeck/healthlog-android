@@ -57,4 +57,4 @@ internal var OnboardingFlowModel.setupScope: PostAuthenticationSetupScope
         draft.setupScope = value
     }
 
-// omitted: inviteToken: no link can bring an invite into this app, see ServerAuthStep.kt
+// inlined: inviteToken: draft.inviteToken

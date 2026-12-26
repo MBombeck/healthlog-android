@@ -2,6 +2,7 @@ package dev.healthlog.android.stores
 
 import dev.healthlog.android.Answer
 import dev.healthlog.android.models.CustomVaccineWrite
+import dev.healthlog.android.models.Vaccination
 import dev.healthlog.android.models.VaccinationBoosterPlan
 import dev.healthlog.android.models.VaccinationList
 import dev.healthlog.android.repositories.VaccinationsRepository
@@ -114,5 +115,101 @@ class VaccinationFollowUpTests : StoreTest() {
         refusal = Answer(404, """{"data":null,"error":"gone"}""")
         assertNull("gone already counts as removed", store.deleteCustomVaccine(store.customVaccines.single()))
         assertTrue(store.customVaccines.isEmpty())
+    }
+
+    // RecordRefreshTests.swift: a page reads its record itself, so a list that is older or was never read neither hides it nor calls it gone.
+
+    /** [list] and [row] are what the server answers from then on; anything else is a refusal. */
+    private var list: Answer = Answer(400, REFUSED)
+    private var row: Answer = Answer(400, REFUSED)
+
+    private fun bareStore(): VaccinationsStore {
+        server.answer = { if (it.url.encodedPath == "/api/vaccinations") list else row }
+        return VaccinationsStore(VaccinationsRepository(world.api), undo)
+    }
+
+    @Test
+    fun `a dose the loaded list does not have opens and joins the list`() = onMain {
+        list = Answer.data("""{"vaccinations":[],"renewals":[]}""")
+        row = Answer.data(dose)
+        val store = bareStore().apply { load() }
+        assertTrue(store.hasLoaded)
+        assertNull(store.vaccination(id = "v1"))
+        assertEquals(RecordRefreshResult.read, store.refresh(id = "v1"))
+        assertEquals(listOf("v1"), store.vaccinations.map { it.id })
+        store.load(forceRevalidate = true)
+        assertTrue(store.vaccinations.isEmpty())
+        assertNotNull("the page keeps it", store.vaccination(id = "v1"))
+    }
+
+    @Test
+    fun `without a list the dose opens, and one row does not pass for the whole list`() = onMain {
+        row = Answer.data(dose)
+        val store = bareStore().apply { load() }
+        assertFalse(store.hasLoaded)
+        assertEquals(RecordRefreshResult.read, store.refresh(id = "v1"))
+        assertNotNull(store.vaccination(id = "v1"))
+        assertTrue(store.isEmpty)
+        store.clearOnLogout()
+        assertNull(store.vaccination(id = "v1"))
+    }
+
+    @Test
+    fun `only the 404 of the server makes a dose gone, a failed read keeps what is known`() = onMain {
+        list = Answer.data("""{"vaccinations":[$dose],"renewals":[]}""")
+        val store = bareStore()
+        assertEquals(RecordRefreshResult.failed, store.refresh(id = "v1"))
+        store.load()
+        assertEquals(RecordRefreshResult.failed, store.refresh(id = "v1"))
+        assertNotNull(store.vaccination(id = "v1"))
+        row = Answer(404, """{"data":null,"error":"Vaccination not found"}""")
+        assertEquals(RecordRefreshResult.gone, store.refresh(id = "v1"))
+        assertNull(store.vaccination(id = "v1"))
+        assertTrue(store.isEmpty)
+    }
+
+    @Test
+    fun `a dose opened without the list can be deleted, a refusal brings it back`() = onMain {
+        row = Answer.data(dose)
+        val store = bareStore()
+        store.refresh(id = "v1")
+        val opened = checkNotNull(store.vaccination(id = "v1"))
+        row = Answer(400, REFUSED)
+        assertFalse(store.delete(opened))
+        assertEquals(opened, store.vaccination(id = "v1"))
+        row = Answer.data("""{"deleted":true}""")
+        assertTrue(store.delete(opened))
+        assertNull(store.vaccination(id = "v1"))
+    }
+
+    @Test
+    fun `an own vaccine whose answer was lost is found again and gets the new name`() = onMain {
+        val taken = Answer.refusal(409, "vaccination.custom.name-taken")
+        var post = taken
+        var known = "[]"
+        server.answer = {
+            when (it.method) {
+                "GET" -> Answer.data(known)
+                "POST" -> post
+                else -> Answer.data("""{"id":"cv","name":"Dukoral","components":["cholera"]}""")
+            }
+        }
+        val store = VaccinationsStore(VaccinationsRepository(world.api), undo)
+        val filing = RecordFiling<CustomVaccineWrite, Vaccination.CustomVaccineRef>()
+        fun write(name: String) = checkNotNull(CustomVaccineWrite.of(name = name, components = setOf("cholera"), typicalSeriesDoses = null, boosterIntervalMonths = null))
+        store.loadCustomVaccines()
+        known = """[{"id":"other","name":"Dukorall","components":["typhoid"]}]"""
+        assertEquals("someone else's vaccine of that name", localized("vaccinations.custom.nameTaken"), store.saveCustomVaccine(null, write("Dukorall"), filing))
+        post = Answer(503, "{}")
+        assertNotNull(store.saveCustomVaccine(null, write("Dukral"), filing))
+        post = taken
+        known = """[{"id":"cv","name":"Dukral","components":["cholera"]}]"""
+        assertNull(store.saveCustomVaccine(null, write("Dukoral"), filing))
+        assertEquals("PATCH /api/vaccinations/custom/cv", writes().last())
+        assertEquals(listOf("Dukoral"), store.customVaccines.map { it.name })
+    }
+
+    private companion object {
+        const val REFUSED = """{"data":null,"error":"x"}"""
     }
 }

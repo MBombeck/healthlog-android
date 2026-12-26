@@ -4,6 +4,7 @@ import dev.healthlog.android.screens.HealthRecordTest
 import dev.healthlog.android.util.localized
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
+import org.junit.Assert.assertNull
 import org.junit.Test
 
 /** `IllnessGapDriverLabelTests.swift`: the name of the sign that took longest to come back. */
@@ -17,12 +18,12 @@ class IllnessGapDriverLabelTests : HealthRecordTest() {
     @Test
     fun `every sign the server compares has its name`() {
         for ((type, name) in names) {
-            val label = IllnessVitalLabel.label(type)
+            val label = checkNotNull(IllnessVitalLabel.label(type)) { type }
             assertEquals(type, localized("illness.vital.$name"), label)
             assertFalse("$type has no text", label.startsWith("illness.vital."))
         }
     }
 
     @Test
-    fun `a sign from a newer server is written out`() = assertEquals("Some Future Metric", IllnessVitalLabel.label("SOME_FUTURE_METRIC"))
+    fun `a sign from a newer server has no name, so its row is left out`() = assertNull(IllnessVitalLabel.label("SOME_FUTURE_METRIC"))
 }

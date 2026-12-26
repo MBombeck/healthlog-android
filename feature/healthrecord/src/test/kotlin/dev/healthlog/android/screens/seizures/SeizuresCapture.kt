@@ -163,4 +163,15 @@ class SeizuresCapture(variant: CaptureVariant) : HealthRecordCapture(variant) {
             waitForTag("seizures.rule.count")
         }
     }
+
+    @Test
+    fun typePlan() {
+        page("seizure-type-plan", route) {
+            waitForTag("seizures.list.row")
+            press("seizures.toolbar.more")
+            press("seizures.toolbar.types")
+            tap("seizures.types.row")
+            show("seizures.types.rescueDose")
+        }
+    }
 }

@@ -79,3 +79,4 @@ fun DayLogLoadFailedSection(retry: () -> Unit) = Section {
     HLBlockFailure(message = localizedString("daylog.loadFailed"), retryIdentifier = "daylog.loadFailed.retry") { retry() }
 }
 // inlined: row: `Found`, a case beside a value of the same name
+// inlined: form_discard_confirm_title, form_discard_confirm_message, form_discard_confirm_discard, form_discard_confirm_keep: HlDiscardQuestion

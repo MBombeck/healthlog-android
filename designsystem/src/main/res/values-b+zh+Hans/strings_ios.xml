@@ -2479,7 +2479,6 @@
     <string name="cycle_prediction_fertilewindow">易孕窗口</string>
     <string name="cycle_prediction_nextperiod">下次月经</string>
     <string name="cycle_prediction_ovulation">排卵</string>
-    <string name="cycle_prediction_rangeformat">%1$s 至 %2$s</string>
     <string name="cycle_prediction_stilllearning">还在了解你的节律。</string>
     <string name="cycle_prediction_title">预测</string>
     <string name="cycle_settings_calendar_hint">请在浏览器中设置。</string>
@@ -6268,7 +6267,6 @@
     <string name="seizures_onsetprecision_approx">大约这个时间</string>
     <string name="seizures_onsetprecision_exact">准确时间</string>
     <string name="seizures_onsetprecision_unknown_time">时间未知</string>
-    <string name="seizures_plan_webhint">急救预案与急救用药在网页上设置。</string>
     <string name="seizures_postictal_agitation">躁动</string>
     <string name="seizures_postictal_confusion">意识模糊</string>
     <string name="seizures_postictal_headache">头痛</string>
@@ -6411,7 +6409,6 @@
     <string name="seizures_types_newtitle">添加发作类型</string>
     <string name="seizures_types_noasneeded">请先把应急用药添加为按需用药。</string>
     <string name="seizures_types_nomedication">无</string>
-    <string name="seizures_types_noplan">未保存急救预案。</string>
     <string name="t_seizures_types_notsure_b488">不确定：%1$s</string>
     <string name="seizures_types_plan">急救预案</string>
     <string name="seizures_types_planhint">与照护团队约定好的步骤，在计时器超过阈值时显示。</string>
@@ -7775,9 +7772,7 @@
     <string name="vaccinations_custom_nametaken">你已有同名疫苗。</string>
     <string name="vaccinations_custom_savefailed">无法保存疫苗。</string>
     <string name="vaccinations_custom_title">自建疫苗</string>
-    <string name="vaccinations_deletedescription">该条目将从记录中移除。已安排的加强针提醒会保留。</string>
     <string name="vaccinations_deletefailed">无法删除接种记录。</string>
-    <string name="vaccinations_deletetitle">删除这条接种记录？</string>
     <string name="vaccinations_deleted">接种记录已删除</string>
     <string name="vaccinations_edittitle">编辑接种记录</string>
     <string name="vaccinations_empty_description">逐行抄录你的接种卡。日期和疫苗就够了。</string>

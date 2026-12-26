@@ -92,8 +92,6 @@ class LeavingAPageTest(private val variant: CaptureVariant) : HealthRecordCaptur
             tap("vaccinations.list.row")
             press("vaccinations.detail.menu")
             onAllNodesWithText(localized("Delete")).onLast().performClick()
-            waitForText(localized("vaccinations.deleteTitle"))
-            onAllNodesWithText(localized("Delete")).onLast().performClick()
             waitFor { world.asked.any { it.method == "DELETE" } }
             press("BackButton")
             tap("vaccinations.list.row")

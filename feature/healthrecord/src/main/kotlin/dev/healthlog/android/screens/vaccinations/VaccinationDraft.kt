@@ -29,7 +29,16 @@ data class VaccinationDraft(
     val site: VaccinationSite?,
     val practitionerId: String?,
     val note: String,
+    /** The documents of the vault filed against the dose, in the order they were linked. */
+    val documentIds: List<String> = emptyList(),
 ) {
+    /** Takes over those of the dose once they are read. */
+    fun adoptDocuments(ids: List<String>): VaccinationDraft = copy(documentIds = ids)
+
+    fun link(id: String): VaccinationDraft = if (id in documentIds || documentIds.size >= documentLimit) this else copy(documentIds = documentIds + id)
+
+    fun unlink(id: String): VaccinationDraft = copy(documentIds = documentIds - id)
+
     /** The vaccine picked from a list. */
     sealed interface Choice {
         data object None : Choice
@@ -42,8 +51,8 @@ data class VaccinationDraft(
 
     fun dayKey(calendar: Calendar = Calendar.current): String = CalendarDate.key(forPicked = day, calendar = calendar)
 
-    private val slug: String? get() = (choice as? Choice.Catalog)?.slug
-    private val customId: String? get() = (choice as? Choice.Custom)?.id
+    val slug: String? get() = (choice as? Choice.Catalog)?.slug
+    val customId: String? get() = (choice as? Choice.Custom)?.id
 
     fun createBody(expiryKey: String?, calendar: Calendar = Calendar.current, dateOnly: Boolean = DateOnlyInput.isOpen()): VaccinationCreate? {
         if (!canSave) return null
@@ -58,12 +67,23 @@ data class VaccinationDraft(
             site = site,
             practitionerId = practitionerId,
             note = cleaned(note),
+            documentIds = documentIds.ifEmpty { null },
             lotExpiry = if (expiryKey == null || lotExpiry == null) null else expiryKey to CalendarDate.key(forPicked = lotExpiry, calendar = calendar),
         )
     }
 
-    /** What changed. Null when the draft cannot be saved. */
-    fun patch(`for`: Vaccination, expiryKey: String?, calendar: Calendar = Calendar.current, dateOnly: Boolean = DateOnlyInput.isOpen()): VaccinationPatch? {
+    /**
+     * What changed. Null when the draft cannot be saved. [documents] are those
+     * filed so far, null while they are not known: then the links are left
+     * alone, whatever the draft holds.
+     */
+    fun patch(
+        `for`: Vaccination,
+        expiryKey: String?,
+        documents: List<String>? = null,
+        calendar: Calendar = Calendar.current,
+        dateOnly: Boolean = DateOnlyInput.isOpen(),
+    ): VaccinationPatch? {
         if (!canSave) return null
         val original = of(`for`, calendar = calendar)
         val key = dayKey(calendar)
@@ -82,6 +102,7 @@ data class VaccinationDraft(
             site = VaccinationPatch.field(site?.rawValue, original.site?.rawValue),
             practitionerId = VaccinationPatch.field(practitionerId, original.practitionerId),
             note = VaccinationPatch.field(cleaned(note), cleaned(original.note)),
+            documentIds = documentIds.takeIf { documents != null && documents != it },
             lotExpiryKey = expiryKey.takeIf { expiry != RecordPatchField.Unchanged },
             lotExpiry = expiry,
         )
@@ -119,6 +140,9 @@ data class VaccinationDraft(
     }
 
     companion object {
+        /** What the server takes. */
+        const val documentLimit = 100
+
         fun of(dose: Vaccination?, calendar: Calendar = Calendar.current, now: Instant = HLClock.now()) = VaccinationDraft(
             choice = dose?.antigenSlug?.let { Choice.Catalog(it) } ?: dose?.customVaccineId?.let { Choice.Custom(it) } ?: Choice.None,
             vaccineName = dose?.vaccineName ?: "",

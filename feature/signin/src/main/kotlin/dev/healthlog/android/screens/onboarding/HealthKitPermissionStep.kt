@@ -190,3 +190,4 @@ private fun Modifier.glides(animation: FiniteAnimationSpec<Float>): Modifier {
 // omitted: adoptFirstSheetSyncs, writer: Health Connect knows neither an ECG nor a state of mind, and what it knows goes one way through one sync
 // omitted: appeared, entranceOffset, entranceAnimation: entrance in WelcomeStep.kt
 // inlined: request, setHealthKitBackfillWindow, activateHealthKitBackground, markAuthorizationRequested: HealthAccessRequest
+// inlined: hlBottomBar, HLLayout.onboardingColumnWidth 0 of 1: HLOnboardingPage

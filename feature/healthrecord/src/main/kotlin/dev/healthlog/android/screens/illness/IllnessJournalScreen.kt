@@ -198,3 +198,4 @@ fun IllnessEpisodeRow(episode: IllnessEpisodeDTO, childCount: Int = 0, modifier:
 // inlined: hlSectionRootTitle: the title of the page
 // inlined: hlFreeAreaListRow: HLAsyncListScreen places the empty state
 // inlined: ErrorState: HLAsyncListScreen draws the failed state
+// omitted: HLRowButton, hlHoldsPane: choose the episode beside its list

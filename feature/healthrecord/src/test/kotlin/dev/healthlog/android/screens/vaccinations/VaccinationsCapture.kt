@@ -1,10 +1,16 @@
 package dev.healthlog.android.screens.vaccinations
 
+import androidx.compose.ui.test.junit4.ComposeContentTestRule
+import dev.healthlog.android.designsystem.HLNavigationPage
+import dev.healthlog.android.designsystem.PushedPage
+import dev.healthlog.android.designsystem.localizedString
 import dev.healthlog.android.screens.HealthRecordCapture
 import dev.healthlog.android.screens.HealthRecordWorld
 import dev.healthlog.android.screens.press
+import dev.healthlog.android.screens.push
 import dev.healthlog.android.screens.show
 import dev.healthlog.android.screens.tap
+import dev.healthlog.android.screens.tapText
 import dev.healthlog.android.screens.waitFor
 import dev.healthlog.android.screens.waitForTag
 import dev.healthlog.android.screens.waitForText
@@ -79,5 +85,46 @@ class VaccinationsCapture(variant: CaptureVariant) : HealthRecordCapture(variant
             tap("vaccinations.field.vaccine")
             waitForText("Reiseimpfung")
         }
+    }
+
+    /** A planned booster, and the pages of the vault filed with the dose. */
+    @Test
+    fun doseFollowUp() {
+        page("vaccination-follow-up", route) {
+            tap("vaccinations.list.row")
+            show("vaccinations.detail.documents")
+        }
+    }
+
+    @Test
+    fun doseDocumentsAndBooster() {
+        page("vaccination-edit-end", route) {
+            waitForTag("vaccinations.list.row")
+            press("vaccinations.toolbar.add")
+            tap("vaccinations.field.vaccine")
+            tapText(checkNotNull(VaccineCatalog.name("fsme")))
+            tap("vaccinations.field.booster")
+            show("vaccinations.documents.upload")
+        }
+    }
+
+    private fun ownVaccines(name: String, world: HealthRecordWorld, before: ComposeContentTestRule.() -> Unit) {
+        page(name, route, world) {
+            val store = world.container.vaccinationsStore
+            push(world, PushedPage { HLNavigationPage(onBack = {}, title = localizedString("vaccinations.custom.title")) { CustomVaccinesScreen(store, VaccinationPermissions.owner) } })
+            before()
+        }
+    }
+
+    @Test
+    fun ownVaccines() = ownVaccines("vaccination-own", HealthRecordWorld()) { waitForTag("vaccinations.custom.row") }
+
+    @Test
+    fun ownVaccinesEmpty() = ownVaccines("vaccination-own-empty", HealthRecordWorld(HealthRecordWorld.Mode.empty)) { waitForTag("vaccinations.custom.empty.add") }
+
+    @Test
+    fun ownVaccineEdit() = ownVaccines("vaccination-own-edit", HealthRecordWorld()) {
+        tap("vaccinations.custom.row")
+        waitForTag("vaccinations.custom.sheet")
     }
 }

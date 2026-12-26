@@ -1,10 +1,10 @@
 package dev.healthlog.android.screens
 
-import androidx.compose.runtime.SideEffect
 import android.app.Application
 import android.telephony.TelephonyManager
 import androidx.compose.foundation.layout.Box
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.SideEffect
 import androidx.test.core.app.ApplicationProvider
 import dev.healthlog.android.cache.SWRCache
 import dev.healthlog.android.designsystem.HLUndoToastSlot
@@ -164,7 +164,8 @@ class HealthRecordWorld(
         "/api/illness/insights" to """{"windowDays":365,"episodeCount":0,"resolvedCount":0,"typicalRecoveryGapDays":null,"gapSampleSize":0,"byMonth":{},"byType":{}}""",
         "/api/symptoms/events" to """{"events":[],"hasMore":false}""",
         "/api/symptoms/definitions" to """{"definitions":[],"limit":30}""",
-        "/api/vaccinations" to """{"vaccinations":[]}""",
+        "/api/vaccinations" to """{"vaccinations":[],"renewals":[]}""",
+        "/api/anamnesis/emergency" to "{}",
         "/api/vaccinations/custom" to "[]",
         "/api/practitioners" to "[]",
         "/api/seizures" to """{"types":[],"settings":{"rule":{"count":2,"windowHours":24},"niceRule":{"count":3,"windowHours":24}},"events":[],"summary":null,"truncated":false}""",
@@ -192,7 +193,12 @@ class HealthRecordWorld(
         "/api/symptoms/events" -> """{"events":[$headache,$coughing],"hasMore":false}"""
         "/api/symptoms/definitions" -> definitions
         "/api/vaccinations" -> vaccinations
-        "/api/vaccinations/custom" -> """[{"id":"own-1","name":"Reiseimpfung"}]"""
+        "/api/vaccinations/dose-1" -> tetanus.dropLast(1) + ""","documents":[{"id":"doc-1","label":"Impfpass Seite 3","date":"2026-09-14","mimeType":"image/jpeg"}]}"""
+        "/api/vaccinations/dose-2" -> travel
+        "/api/vaccinations/dose-3" -> influenza
+        "/api/anamnesis/emergency" ->
+            """{"bloodType":"A_POS","organDonor":"YES","advanceDirective":null,"contacts":"Alex, 0151 000000","contactsUnreadable":false,"implants":null,"implantsUnreadable":false,"note":null,"noteUnreadable":true}"""
+        "/api/vaccinations/custom" -> """[{"id":"own-1","name":"Reiseimpfung","components":["typhoid","cholera"],"typicalSeriesDoses":2,"boosterIntervalMonths":36}]"""
         "/api/practitioners" -> """[{"id":"p1","name":"Dr. Beispiel","specialty":"GENERAL","practice":"Praxis am Markt"}]"""
         "/api/seizures" -> diary
         "/api/seizures/types" -> """{"types":[$seizureType]}"""
@@ -289,13 +295,17 @@ class HealthRecordWorld(
         {"id":"coughing","label":"Husten","sortOrder":1,"isActive":true,"recent":{"count30d":2,"lastOccurredAt":"2026-11-28T21:30:00.000Z"}},
         {"id":"nausea","label":"Übelkeit","sortOrder":2,"isActive":true},
         {"id":"tired","label":"Müdigkeit","sortOrder":3,"isActive":true},
+        {"id":"aura","label":"Aura","icon":"Zap","sortOrder":5,"isActive":true},
         {"id":"old","label":"Nicht mehr","sortOrder":4,"isActive":false}],"limit":30}"""
 
     private val tetanus =
         """{"id":"dose-1","occurredAt":"2026-09-14","antigenSlug":"tetanus","vaccineName":"Boostrix","doseNumber":2,"seriesDoses":3,"lotNumber":"AC52B123","site":"LEFT_ARM","catalogEntry":{"slug":"tetanus"},"series":[{"antigen":"tetanus","position":2,"total":3,"booster":false}],"practitioner":{"id":"p1","name":"Dr. Beispiel","practice":"Praxis am Markt"},"note":"Arm war zwei Tage schwer","lotExpiresOn":"2027-03-31"}"""
+    private val travel = """{"id":"dose-2","occurredAt":"2026-01-20","customVaccine":{"id":"own-1","name":"Reiseimpfung"},"customVaccineId":"own-1","series":[],"lotExpiresOn":null}"""
+    private val influenza =
+        """{"id":"dose-3","occurredAt":"2025-10-02","antigenSlug":"influenza","vaccineName":null,"site":"RIGHT_ARM","series":[{"antigen":"influenza","position":1,"total":null,"booster":true}],"lotExpiresOn":null}"""
     private val vaccinations = """{"vaccinations":[$tetanus,
-        {"id":"dose-2","occurredAt":"2026-01-20","customVaccine":{"id":"own-1","name":"Reiseimpfung"},"customVaccineId":"own-1","series":[],"lotExpiresOn":null},
-        {"id":"dose-3","occurredAt":"2025-10-02","antigenSlug":"influenza","vaccineName":null,"site":"RIGHT_ARM","series":[{"antigen":"influenza","position":1,"total":null,"booster":true}],"lotExpiresOn":null}]}"""
+        $travel,
+        $influenza],"renewals":[{"antigen":"tetanus","dueAt":"2036-09-14T07:00:00.000Z"}]}"""
 
     private val seizureType =
         """{"id":"type-1","label":"Starren","ilaeType":"FOCAL_IMPAIRED","usualDurationSec":90,"rescuePlan":"Nach fünf Minuten Midazolam in die Wangentasche.","rescueMedicationId":"med-9","rescueMedicationName":"Midazolam","rescueDoseAmount":7.5,"rescueDoseUnit":"mg","rescueRoute":"BUCCAL","sortOrder":0,"archived":false,"alert":{"seconds":300,"source":"t1"}}"""
@@ -341,7 +351,7 @@ class HealthRecordWorld(
 
         /** Whatever else the server does, it says what the account may see. */
         const val account =
-            """{"unitPreference":"metric","locale":"de","modules":{"illness":true,"seizures":true,"vaccinations":true,"environment":true,"profile":true},"features":{"lifeCircumstances":true}}"""
+            """{"unitPreference":"metric","locale":"de","modules":{"illness":true,"seizures":true,"vaccinations":true,"environment":true,"inboundDocuments":true,"profile":true},"features":{"lifeCircumstances":true}}"""
         val instrument = (1..3).joinToString(",", """{"items":[""", """],"locale":"de","validatedLocale":true,"standardDrink":"Ein kleines Bier hat 0,3 Liter.","attribution":"Weltgesundheitsorganisation"}""") { index ->
             """{"stem":"Erfundene Frage $index?","options":[{"value":0,"label":"Nie"},{"value":1,"label":"Selten"},{"value":2,"label":"Manchmal"},{"value":3,"label":"Oft"},{"value":4,"label":"Täglich"}]}"""
         }

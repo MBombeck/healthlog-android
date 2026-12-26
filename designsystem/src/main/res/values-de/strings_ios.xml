@@ -2479,7 +2479,6 @@
     <string name="cycle_prediction_fertilewindow">Fruchtbares Fenster</string>
     <string name="cycle_prediction_nextperiod">Nächste Periode</string>
     <string name="cycle_prediction_ovulation">Eisprung</string>
-    <string name="cycle_prediction_rangeformat">%1$s bis %2$s</string>
     <string name="cycle_prediction_stilllearning">Noch am Lernen deines Rhythmus.</string>
     <string name="cycle_prediction_title">Vorhersage</string>
     <string name="cycle_settings_calendar_hint">Das richtest du im Browser ein.</string>
@@ -6268,7 +6267,6 @@
     <string name="seizures_onsetprecision_approx">Ungefähr um diese Zeit</string>
     <string name="seizures_onsetprecision_exact">Genaue Uhrzeit</string>
     <string name="seizures_onsetprecision_unknown_time">Uhrzeit nicht bekannt</string>
-    <string name="seizures_plan_webhint">Den Notfallplan und das Notfallmedikament legst du im Web fest.</string>
     <string name="seizures_postictal_agitation">Unruhe</string>
     <string name="seizures_postictal_confusion">Verwirrtheit</string>
     <string name="seizures_postictal_headache">Kopfschmerzen</string>
@@ -6411,7 +6409,6 @@
     <string name="seizures_types_newtitle">Anfallsart hinzufügen</string>
     <string name="seizures_types_noasneeded">Lege das Notfallmedikament zuerst als Bedarfsmedikament an.</string>
     <string name="seizures_types_nomedication">Keins</string>
-    <string name="seizures_types_noplan">Kein Notfallplan gespeichert.</string>
     <string name="t_seizures_types_notsure_b488">Nicht sicher: %1$s</string>
     <string name="seizures_types_plan">Notfallplan</string>
     <string name="seizures_types_planhint">Die mit dem Behandlungsteam vereinbarten Schritte, angezeigt, sobald der Timer die Schwelle überschreitet.</string>
@@ -7775,9 +7772,7 @@
     <string name="vaccinations_custom_nametaken">Du hast schon einen Impfstoff mit diesem Namen.</string>
     <string name="vaccinations_custom_savefailed">Der Impfstoff konnte nicht gespeichert werden.</string>
     <string name="vaccinations_custom_title">Eigene Impfstoffe</string>
-    <string name="vaccinations_deletedescription">Der Eintrag wird aus deinem Impfpass entfernt. Ein geplanter Auffrischungs-Reminder bleibt bestehen.</string>
     <string name="vaccinations_deletefailed">Impfung konnte nicht gelöscht werden.</string>
-    <string name="vaccinations_deletetitle">Impfung löschen?</string>
     <string name="vaccinations_deleted">Impfung gelöscht</string>
     <string name="vaccinations_edittitle">Impfung bearbeiten</string>
     <string name="vaccinations_empty_description">Übertrage deinen Impfpass Zeile für Zeile. Datum und Impfstoff genügen.</string>

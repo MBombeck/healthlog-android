@@ -76,7 +76,7 @@ class LogDaySheetStateTests : HealthRecordTest() {
         val yesterday = today.minus(Duration.ofDays(1))
         state.note = "Slept all day"
         state.onDate(yesterday)
-        assertEquals(yesterday, state.askedDate)
+        assertEquals(yesterday, state.dayLoad.pendingDay)
         assertEquals(today, state.date)
         assertEquals("Slept all day", state.note)
 
@@ -93,7 +93,7 @@ class LogDaySheetStateTests : HealthRecordTest() {
         val state = open()
         val yesterday = state.date.minus(Duration.ofDays(1))
         state.onDate(yesterday)
-        assertNull(state.askedDate)
+        assertNull(state.dayLoad.pendingDay)
         assertEquals(yesterday, state.date)
     }
 }

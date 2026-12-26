@@ -170,3 +170,4 @@ private fun FailedRow(store: MovementStore, afterRetry: suspend () -> Unit) = Co
 @Composable
 private fun Note(text: String, identifier: String) = HLEmptyNote(text, Modifier.padding(vertical = HLSpace.xxs).testTag(identifier))
 // inlined: weatherSection, header, switcher, dayContent, failedRow, note: the parts of the section
+// inlined: ConnectionScreen: HealthRecordRoutes opens the page of the integrations, where Dawarich is connected

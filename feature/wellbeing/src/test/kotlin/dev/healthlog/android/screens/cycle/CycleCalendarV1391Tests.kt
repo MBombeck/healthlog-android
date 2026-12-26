@@ -5,6 +5,7 @@ import dev.healthlog.android.models.cycle.CycleProjectedCycle
 import dev.healthlog.android.screens.WellbeingTest
 import dev.healthlog.android.util.hlJson
 import dev.healthlog.android.util.localized
+import java.util.Locale
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNull
@@ -15,7 +16,7 @@ import org.junit.Test
 class CycleCalendarV1391Tests : WellbeingTest() {
     private fun day(fields: String = ""): CalendarDayDTO = hlJson.decodeFromString("""{"date":"2026-09-20","phase":"FOLLICULAR","cycleDay":4,"periodEndable":true$fields}""")
 
-    private fun spoken(day: CalendarDayDTO) = CycleCalendarGrid.accessibilityLabel(day = "20", dto = day)
+    private fun spoken(day: CalendarDayDTO) = CycleCalendarGrid.accessibilityLabel("2026-09-20", isToday = false, dto = day, locale = Locale.ENGLISH)
 
     @Test
     fun intercourse() {
@@ -41,7 +42,7 @@ class CycleCalendarV1391Tests : WellbeingTest() {
     fun olderServer() {
         val day = day()
         assertFalse(day.sexualActivity || day.hasNote)
-        assertEquals("20", spoken(day))
+        assertEquals("Sunday, Sep 20", spoken(day))
     }
 
     @Test
@@ -59,13 +60,13 @@ class CycleCalendarV1391Tests : WellbeingTest() {
         val band = CycleUpcomingCard.window(CycleProjectedCycle(k = 2, start = "2026-12-29", bandStart = "2026-12-25", bandEnd = "2027-01-02"))
         fun day(key: String) = checkNotNull(CyclePredictionSummary.formatted(key))
         assertEquals(day("2026-12-29"), single)
-        assertEquals(localized("cycle.prediction.rangeFormat", day("2026-12-25"), day("2027-01-02")), band)
+        assertEquals(CyclePredictionSummary.span("2026-12-25", "2027-01-02"), band)
     }
 
-    /** iOS 1.7 reads a month as thirty numbers. */
+    /** The year stands in the head of the month. */
     @Test
     fun aDayIsReadWithItsWeekdayAndMonth() {
-        assertEquals("Thursday, December 24", CycleCalendarGrid.spokenDay("2026-12-24", isToday = false))
-        assertEquals("Today, Thursday, December 24", CycleCalendarGrid.spokenDay("2026-12-24", isToday = true))
+        assertEquals("Thursday, Dec 24", CycleCalendarGrid.accessibilityLabel("2026-12-24", isToday = false, dto = null, locale = Locale.ENGLISH))
+        assertEquals("Thursday, Dec 24, ${localized("cycle.legend.today")}", CycleCalendarGrid.accessibilityLabel("2026-12-24", isToday = true, dto = null, locale = Locale.ENGLISH))
     }
 }

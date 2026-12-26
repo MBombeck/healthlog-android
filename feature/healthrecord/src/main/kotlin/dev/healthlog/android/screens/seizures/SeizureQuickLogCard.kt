@@ -235,4 +235,4 @@ fun SeizureThresholdPanel(type: SeizureTypeDTO?) = Column(
 }
 // omitted: numericText: a second passes without an animation around it, so nothing rolls on iOS either
 // inlined: HLButtonLabel: the look of HLButton
-// inlined: HLSpace.md 2 of 3: the clock and its buttons stand in the column of the card, which has the same gap
+// inlined: HLSpace.md 1 of 2: the clock and its buttons stand in the column of the card, which has the same gap

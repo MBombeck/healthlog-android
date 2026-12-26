@@ -2479,7 +2479,6 @@
     <string name="cycle_prediction_fertilewindow">가임기</string>
     <string name="cycle_prediction_nextperiod">다음 생리</string>
     <string name="cycle_prediction_ovulation">배란</string>
-    <string name="cycle_prediction_rangeformat">%1$s~%2$s</string>
     <string name="cycle_prediction_stilllearning">아직 주기 리듬을 익히는 중이에요.</string>
     <string name="cycle_prediction_title">예측</string>
     <string name="cycle_settings_calendar_hint">브라우저에서 설정해요.</string>
@@ -6268,7 +6267,6 @@
     <string name="seizures_onsetprecision_approx">대략 이 시각</string>
     <string name="seizures_onsetprecision_exact">정확한 시각</string>
     <string name="seizures_onsetprecision_unknown_time">시각 모름</string>
-    <string name="seizures_plan_webhint">응급 계획과 응급약은 웹에서 설정해요.</string>
     <string name="seizures_postictal_agitation">초조함</string>
     <string name="seizures_postictal_confusion">혼돈</string>
     <string name="seizures_postictal_headache">두통</string>
@@ -6411,7 +6409,6 @@
     <string name="seizures_types_newtitle">발작 유형 추가</string>
     <string name="seizures_types_noasneeded">먼저 응급약을 필요시 약으로 추가하세요.</string>
     <string name="seizures_types_nomedication">없음</string>
-    <string name="seizures_types_noplan">저장된 응급 계획이 없어요.</string>
     <string name="t_seizures_types_notsure_b488">잘 모르겠음: %1$s</string>
     <string name="seizures_types_plan">응급 계획</string>
     <string name="seizures_types_planhint">의료진과 정한 단계로, 타이머가 기준을 넘으면 표시돼요.</string>
@@ -7775,9 +7772,7 @@
     <string name="vaccinations_custom_nametaken">같은 이름의 백신이 이미 있습니다.</string>
     <string name="vaccinations_custom_savefailed">백신을 저장하지 못했습니다.</string>
     <string name="vaccinations_custom_title">직접 추가한 백신</string>
-    <string name="vaccinations_deletedescription">기록에서 항목이 사라져요. 예정된 추가 접종 알림은 그대로 남아요.</string>
     <string name="vaccinations_deletefailed">예방접종 기록을 삭제하지 못했어요.</string>
-    <string name="vaccinations_deletetitle">이 예방접종 기록을 삭제할까요?</string>
     <string name="vaccinations_deleted">예방접종 기록을 삭제했어요</string>
     <string name="vaccinations_edittitle">예방접종 기록 편집</string>
     <string name="vaccinations_empty_description">예방접종 수첩을 한 줄씩 옮겨 적어 보세요. 날짜와 백신만 있으면 충분해요.</string>

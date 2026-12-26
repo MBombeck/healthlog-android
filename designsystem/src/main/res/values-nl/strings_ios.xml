@@ -2479,7 +2479,6 @@
     <string name="cycle_prediction_fertilewindow">Vruchtbare periode</string>
     <string name="cycle_prediction_nextperiod">Volgende menstruatie</string>
     <string name="cycle_prediction_ovulation">Ovulatie</string>
-    <string name="cycle_prediction_rangeformat">%1$s tot %2$s</string>
     <string name="cycle_prediction_stilllearning">Je ritme wordt nog geleerd.</string>
     <string name="cycle_prediction_title">Voorspelling</string>
     <string name="cycle_settings_calendar_hint">Dat stel je in de browser in.</string>
@@ -6268,7 +6267,6 @@
     <string name="seizures_onsetprecision_approx">Rond deze tijd</string>
     <string name="seizures_onsetprecision_exact">Exacte tijd</string>
     <string name="seizures_onsetprecision_unknown_time">Tijd onbekend</string>
-    <string name="seizures_plan_webhint">Het noodplan en de noodmedicatie stel je in op het web in.</string>
     <string name="seizures_postictal_agitation">Onrust</string>
     <string name="seizures_postictal_confusion">Verwardheid</string>
     <string name="seizures_postictal_headache">Hoofdpijn</string>
@@ -6411,7 +6409,6 @@
     <string name="seizures_types_newtitle">Aanvalstype toevoegen</string>
     <string name="seizures_types_noasneeded">Voeg de noodmedicatie eerst toe als zo-nodig-medicijn.</string>
     <string name="seizures_types_nomedication">Geen</string>
-    <string name="seizures_types_noplan">Geen noodplan opgeslagen.</string>
     <string name="t_seizures_types_notsure_b488">Niet zeker: %1$s</string>
     <string name="seizures_types_plan">Noodplan</string>
     <string name="seizures_types_planhint">De stappen die met het behandelteam zijn afgesproken, getoond zodra de timer de drempel passeert.</string>
@@ -7775,9 +7772,7 @@
     <string name="vaccinations_custom_nametaken">Je hebt al een vaccin met deze naam.</string>
     <string name="vaccinations_custom_savefailed">Het vaccin kon niet worden opgeslagen.</string>
     <string name="vaccinations_custom_title">Eigen vaccins</string>
-    <string name="vaccinations_deletedescription">De registratie wordt uit je dossier verwijderd. Een geplande boosterherinnering blijft staan.</string>
     <string name="vaccinations_deletefailed">De vaccinatie kon niet worden verwijderd.</string>
-    <string name="vaccinations_deletetitle">Deze vaccinatie verwijderen?</string>
     <string name="vaccinations_deleted">Vaccinatie verwijderd</string>
     <string name="vaccinations_edittitle">Vaccinatie bewerken</string>
     <string name="vaccinations_empty_description">Neem je vaccinatiebewijs regel voor regel over. Een datum en het vaccin zijn genoeg.</string>

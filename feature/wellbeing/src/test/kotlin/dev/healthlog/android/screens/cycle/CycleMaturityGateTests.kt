@@ -6,9 +6,13 @@ import dev.healthlog.android.models.cycle.CyclePredictionDTO
 import dev.healthlog.android.screens.WellbeingTest
 import dev.healthlog.android.util.hlJson
 import dev.healthlog.android.util.localized
+import dev.healthlog.android.util.HLClock
+import dev.healthlog.android.util.ProfileDay
+import java.util.Locale
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNotNull
+import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
 import org.junit.Test
 
@@ -57,10 +61,20 @@ class CycleMaturityGateTests : WellbeingTest() {
 
     @Test
     fun a11yFollowsTheGate() {
-        val suppressed = CycleCalendarGrid.accessibilityLabel(day = "14", dto = fertileDay, suppressFertility = true)
+        val suppressed = CycleCalendarGrid.accessibilityLabel("2026-09-14", isToday = false, dto = fertileDay, suppressFertility = true)
         assertFalse(localized("cycle.calendar.a11y.ovulation") in suppressed)
         assertFalse(localized("cycle.calendar.a11y.fertile") in suppressed)
         assertTrue(localized("cycle.calendar.a11y.symptoms") in suppressed)
-        assertTrue(localized("cycle.calendar.a11y.ovulation") in CycleCalendarGrid.accessibilityLabel(day = "14", dto = fertileDay, suppressFertility = false))
+        assertTrue(localized("cycle.calendar.a11y.ovulation") in CycleCalendarGrid.accessibilityLabel("2026-09-14", isToday = false, dto = fertileDay, suppressFertility = false))
+    }
+
+    @Test
+    fun aSpanSaysWhatItsEndsShareOnce() {
+        val now = checkNotNull(ProfileDay.startOfDay(forKey = "2026-12-24", timeZone = HLClock.zone()))
+        val span = checkNotNull(CyclePredictionSummary.span("2027-01-09", "2027-01-13", now, Locale.GERMANY))
+        assertEquals(span, 2, span.split("2027").size)
+        assertEquals(span, 2, span.split("Jan").size)
+        assertTrue(span, span.startsWith("9."))
+        assertNull(CyclePredictionSummary.span("2027-01-09", null))
     }
 }

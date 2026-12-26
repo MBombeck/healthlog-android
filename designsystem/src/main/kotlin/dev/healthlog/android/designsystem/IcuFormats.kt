@@ -136,7 +136,7 @@ object IcuFormats : LocaleFormats {
     }
 
     override fun duration(amount: Int, unit: LocaleFormats.DurationUnit, locale: Locale): String {
-        if (unit != LocaleFormats.DurationUnit.seconds) {
+        if (unit == LocaleFormats.DurationUnit.hours || unit == LocaleFormats.DurationUnit.minutes) {
             AppleRegions.duration(amount, isHours = unit == LocaleFormats.DurationUnit.hours, locale)?.let { return it }
         }
         return measure(amount, unit, locale, MeasureFormat.FormatWidth.SHORT)
@@ -152,6 +152,8 @@ object IcuFormats : LocaleFormats {
 
     private fun measure(amount: Int, unit: LocaleFormats.DurationUnit, locale: Locale, width: MeasureFormat.FormatWidth): String {
         val measure = when (unit) {
+            LocaleFormats.DurationUnit.years -> MeasureUnit.YEAR
+            LocaleFormats.DurationUnit.months -> MeasureUnit.MONTH
             LocaleFormats.DurationUnit.hours -> MeasureUnit.HOUR
             LocaleFormats.DurationUnit.minutes -> MeasureUnit.MINUTE
             LocaleFormats.DurationUnit.seconds -> MeasureUnit.SECOND

@@ -1,5 +1,6 @@
 package dev.healthlog.android.screens.illness
 
+import androidx.compose.ui.test.junit4.ComposeContentTestRule
 import dev.healthlog.android.designsystem.PushedPage
 import dev.healthlog.android.designsystem.pop
 import dev.healthlog.android.screens.HealthRecordCapture
@@ -16,6 +17,7 @@ import dev.healthlog.android.screens.waitForTag
 import dev.healthlog.android.screens.waitForText
 import dev.healthlog.android.stores.MoreRoute
 import dev.healthlog.android.testing.capture.CaptureVariant
+import dev.healthlog.android.util.localized
 import org.junit.Test
 
 /** The journal of illnesses in every state, one episode, its days and its symptoms. */
@@ -130,5 +132,27 @@ class IllnessCapture(variant: CaptureVariant) : HealthRecordCapture(variant) {
             tap("symptoms.row.event-1")
             waitForTag("symptoms.edit.note")
         }
+    }
+
+    private fun manage(name: String, world: HealthRecordWorld = HealthRecordWorld(), before: ComposeContentTestRule.() -> Unit) {
+        page(name, route, world) {
+            push(world, PushedPage { SymptomManagementScreen(world.container, onBack = { world.container.appRouter.morePath.pop() }) })
+            before()
+        }
+    }
+
+    @Test
+    fun ownSymptoms() = manage("symptoms-manage") { waitForTag("symptoms.manage.row.aura") }
+
+    @Test
+    fun ownSymptomsHidden() = manage("symptoms-manage-end") { show("symptoms.manage.row.old") }
+
+    @Test
+    fun ownSymptomsFailed() = manage("symptoms-manage-failed", HealthRecordWorld(HealthRecordWorld.Mode.broken)) { waitForText(localized("symptoms.loadFailed")) }
+
+    @Test
+    fun ownSymptomNew() = manage("symptom-define") {
+        tap("symptoms.manage.add")
+        waitForTag("symptoms.manage.name")
     }
 }

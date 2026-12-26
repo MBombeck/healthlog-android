@@ -2479,7 +2479,6 @@
     <string name="cycle_prediction_fertilewindow">Ventana fértil</string>
     <string name="cycle_prediction_nextperiod">Próxima regla</string>
     <string name="cycle_prediction_ovulation">Ovulación</string>
-    <string name="cycle_prediction_rangeformat">Del %1$s al %2$s</string>
     <string name="cycle_prediction_stilllearning">Aún aprendiendo tu ritmo.</string>
     <string name="cycle_prediction_title">Predicción</string>
     <string name="cycle_settings_calendar_hint">Esto se configura en el navegador.</string>
@@ -6268,7 +6267,6 @@
     <string name="seizures_onsetprecision_approx">Hacia esta hora</string>
     <string name="seizures_onsetprecision_exact">Hora exacta</string>
     <string name="seizures_onsetprecision_unknown_time">Hora desconocida</string>
-    <string name="seizures_plan_webhint">El plan de emergencia y la medicación de rescate se configuran en la web.</string>
     <string name="seizures_postictal_agitation">Agitación</string>
     <string name="seizures_postictal_confusion">Confusión</string>
     <string name="seizures_postictal_headache">Dolor de cabeza</string>
@@ -6411,7 +6409,6 @@
     <string name="seizures_types_newtitle">Añadir un tipo de crisis</string>
     <string name="seizures_types_noasneeded">Añade primero la medicación de rescate como medicamento a demanda.</string>
     <string name="seizures_types_nomedication">Ninguno</string>
-    <string name="seizures_types_noplan">No hay plan de emergencia guardado.</string>
     <string name="t_seizures_types_notsure_b488">No estoy seguro: %1$s</string>
     <string name="seizures_types_plan">Plan de emergencia</string>
     <string name="seizures_types_planhint">Los pasos acordados con el equipo médico, que se muestran cuando el cronómetro supera el umbral.</string>
@@ -7775,9 +7772,7 @@
     <string name="vaccinations_custom_nametaken">Ya tienes una vacuna con este nombre.</string>
     <string name="vaccinations_custom_savefailed">No se pudo guardar la vacuna.</string>
     <string name="vaccinations_custom_title">Vacunas propias</string>
-    <string name="vaccinations_deletedescription">La entrada se elimina de tu registro. Un recordatorio de refuerzo programado se mantiene.</string>
     <string name="vaccinations_deletefailed">No se pudo eliminar la vacuna.</string>
-    <string name="vaccinations_deletetitle">¿Eliminar esta vacuna?</string>
     <string name="vaccinations_deleted">Vacuna eliminada</string>
     <string name="vaccinations_edittitle">Editar vacuna</string>
     <string name="vaccinations_empty_description">Transcribe tu cartilla de vacunación línea por línea: bastan una fecha y la vacuna.</string>

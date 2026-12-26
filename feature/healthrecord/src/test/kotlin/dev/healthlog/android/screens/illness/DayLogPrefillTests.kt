@@ -1,10 +1,13 @@
 package dev.healthlog.android.screens.illness
 
 import dev.healthlog.android.screens.HealthRecordTest
+import dev.healthlog.android.util.HLError
+import java.time.Instant
 import kotlinx.coroutines.CompletableDeferred
 import kotlinx.coroutines.async
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
+import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
 import org.junit.Test
 
@@ -54,5 +57,29 @@ class DayLogPrefillTests : HealthRecordTest() {
         assertTrue(canSave(true, "38.5"))
         assertTrue(canSave(true, "38,5"))
         assertTrue(canSave(false, ""))
+    }
+
+    /** `FormInputKeptTests.swift`: what was typed is not replaced by a late answer or another day. */
+    @Test
+    fun `another day over changes waits for the answer, without changes it is taken`() {
+        val prefill = DayLogPrefill()
+        val yesterday = Instant.ofEpochSecond(1_800_000_000)
+        assertEquals(yesterday, prefill.pick(yesterday, isDirty = false))
+        assertNull(prefill.pendingDay)
+        assertNull(prefill.pick(yesterday, isDirty = true))
+        assertEquals(yesterday, prefill.pendingDay)
+    }
+
+    @Test
+    fun `the fields open with the day and stay shut when it could not be read`() = onMain {
+        val prefill = DayLogPrefill()
+        assertFalse(prefill.canEdit)
+        prefill.load(key = "2026-12-24") {
+            assertFalse("nothing typed before the answer", prefill.canEdit)
+            1
+        }
+        assertTrue(prefill.canEdit)
+        prefill.load<Int>(key = "2026-12-23") { throw HLError.Offline }
+        assertFalse(prefill.canEdit)
     }
 }

@@ -190,3 +190,7 @@ private fun NoteCard(note: String) = HLCard {
         Text(note, HLTextRole.prose)
     }
 }
+
+// omitted: listMenu: the menu of the list beside the page, on a window wide enough for two
+// inlined: EpisodeDocumentsCard: HealthRecordRoutes.episodeDocuments, the card stands in another module
+// inlined: hlSubpageTitle: the title of the page

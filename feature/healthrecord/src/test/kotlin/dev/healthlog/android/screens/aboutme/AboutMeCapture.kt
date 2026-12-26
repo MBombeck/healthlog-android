@@ -96,4 +96,28 @@ class AboutMeCapture(variant: CaptureVariant) : HealthRecordCapture(variant) {
             waitForTag("life.section.tobacco.header")
         }
     }
+
+    @Test
+    fun emergencyProfile() {
+        page("about-me-emergency", route) { show("aboutMe.emergencyProfile.edit") }
+    }
+
+    @Test
+    fun emergencyProfileEmpty() {
+        page("about-me-emergency-empty", route, HealthRecordWorld(HealthRecordWorld.Mode.empty)) { show("aboutMe.emergencyProfile.edit") }
+    }
+
+    @Test
+    fun emergencyProfileFailed() {
+        val world = HealthRecordWorld().apply { overrides["GET /api/anamnesis/emergency"] = 500 to """{"data":null,"error":"down"}""" }
+        page("about-me-emergency-failed", route, world) { show("aboutMe.emergencyProfile") }
+    }
+
+    @Test
+    fun emergencyProfileEdit() {
+        page("emergency-profile-edit", route) {
+            tap("aboutMe.emergencyProfile.edit")
+            waitForTag("hl.sheet.confirm")
+        }
+    }
 }

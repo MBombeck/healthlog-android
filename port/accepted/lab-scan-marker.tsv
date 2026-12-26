@@ -1,0 +1,540 @@
+# englishDark
+16 152 370 15	role=staticText label=Report heading=True
+32 188 338 34	id=labs.scan.review.batchDate role=other
+32 196 82 18	role=staticText label=Report date
+242 188 128 34	role=button label=Nov 24, 2026 actionable=True
+32 243 338 48	id=labs.scan.retake role=button label=Take a new photo actionable=True
+32 307 338 33	id=labs.ocr.limit role=staticText label=Page 2 was only partly read. Readings there may be missing.
+32 345 338 51	role=staticText label=Check each reading before saving, since text recognition can misread values. Turn off any row you don't want to save.
+32 400 147 15	role=staticText label=3 of 4 readings selected
+32 447 338 28	id=labs.scan.review.include role=switch label=Save this reading value=1 actionable=True
+32 499 338 44	id=labs.scan.review.marker role=button label=Biomarker, LDL-Cholesterin actionable=True
+32 565 338 32	id=labs.form.resultType.picker role=other
+32 565 338 32	role=other label=Result type
+32 565 169 32	role=button label=Numeric actionable=True selected=True
+201 565 169 32	role=button label=Qualitative actionable=True
+32 639 338 20	id=labs.scan.review.value role=textField label=Value value=128 actionable=True
+32 679 169 14	role=staticText label=Reference on the report: < 116
+16 718 94 22	role=other label=Please check
+32 764 338 28	id=labs.scan.review.include role=switch label=Save this reading value=1 actionable=True
+32 816 338 44	id=labs.scan.review.marker role=button label=Biomarker, Kreatinin actionable=True
+32 882 338 32	id=labs.form.resultType.picker role=other
+32 882 338 32	role=other label=Result type
+32 882 169 32	role=button label=Numeric actionable=True selected=True
+201 882 169 32	role=button label=Qualitative actionable=True
+32 956 338 20	id=labs.scan.review.value role=textField label=Value value=84 actionable=True
+32 996 338 44	id=labs.scan.review.addUnit role=button label=Add µmol/l to Kreatinin actionable=True
+32 1056 188 14	role=staticText label=Reference on the report: 62 - 106
+32 1102 338 28	id=labs.scan.review.include role=switch label=Save this reading value=1 actionable=True
+32 1174 338 20	id=labs.scan.review.analyte role=textField label=Lab result name value=Nitrit actionable=True
+32 1214 338 44	id=labs.scan.review.marker role=button label=Biomarker, None (free text) actionable=True
+32 1280 338 32	id=labs.form.resultType.picker role=other
+32 1280 338 32	role=other label=Result type
+32 1280 169 32	role=button label=Numeric actionable=True
+201 1280 169 32	role=button label=Qualitative actionable=True selected=True
+32 1346 338 20	id=labs.scan.review.qualitative role=textField label=e.g. negative value=negativ actionable=True
+32 1400 83 32	id=labs.form.qualSuggestion.negative role=button label=negative actionable=True
+123 1400 78 32	id=labs.form.qualSuggestion.positive role=button label=positive actionable=True
+208 1400 94 32	id=labs.form.qualSuggestion.borderline role=button label=borderline actionable=True
+32 1474 338 20	id=labs.scan.review.unit role=textField label=Unit actionable=True
+32 1514 338 44	id=labs.unit.none role=switch label=No unit value=0 actionable=True
+32 1594 338 20	id=labs.scan.review.referenceLow role=textField label=Reference low actionable=True
+32 1654 338 20	id=labs.scan.review.referenceHigh role=textField label=Reference high actionable=True
+32 1694 182 14	role=staticText label=Reference on the report: negativ
+16 1733 94 22	role=other label=Please check
+32 1779 338 28	id=labs.scan.review.include role=switch label=Save this reading value=1 actionable=True
+32 1851 338 20	id=labs.scan.review.analyte role=textField label=Lab result name value=INR actionable=True
+32 1891 338 44	id=labs.scan.review.marker role=button label=Biomarker, None (free text) actionable=True
+32 1957 338 32	id=labs.form.resultType.picker role=other
+32 1957 338 32	role=other label=Result type
+32 1957 169 32	role=button label=Numeric actionable=True selected=True
+201 1957 169 32	role=button label=Qualitative actionable=True
+32 2031 338 20	id=labs.scan.review.value role=textField label=Value value=1.02 actionable=True
+32 2091 338 20	id=labs.scan.review.unit role=textField label=Unit actionable=True
+32 2131 338 44	id=labs.unit.none role=switch label=No unit value=0 actionable=True
+32 2211 338 20	id=labs.scan.review.referenceLow role=textField label=Reference low value=0.85 actionable=True
+32 2271 338 20	id=labs.scan.review.referenceHigh role=textField label=Reference high value=1.15 actionable=True
+148 90 107 20	role=staticText label=Check values heading=True
+16 78 44 44	id=hl.sheet.close role=button label=Cancel actionable=True
+342 78 44 44	id=hl.sheet.confirm role=button label=Save actionable=True
+0 62 402 812	id=labs.scan.marker.picker role=other
+56 156 318 20	role=textField label=Search biomarkers actionable=True
+32 212 338 44	id=labs.scan.marker.none role=button label=None (free text) actionable=True
+32 272 338 44	id=labs.scan.marker.row role=button label=LDL-Cholesterin, Lipids, mg/dl actionable=True selected=True
+32 332 338 44	id=labs.scan.marker.row role=button label=LDL direkt, Lipids, mg/dl actionable=True
+32 392 338 44	id=labs.scan.marker.row role=button label=TSH, Lipids, mIU/l actionable=True
+32 452 338 44	id=labs.scan.marker.row role=button label=Kreatinin, Lipids, mg/dl actionable=True
+160 90 82 20	role=staticText label=Biomarker heading=True
+16 78 44 44	id=BackButton role=button label=Back actionable=True
+16 152 370 15	text=Report lines=1
+32 196 82 18	text=Report date lines=1
+254 195 104 20	text=Nov 24, 2026 lines=1
+149 257 138 20	text=Take a new photo lines=1
+32 307 338 33	text=Page 2 was only partly read. Readings there may be missing. lines=2
+32 345 338 51	text=Check each reading before saving, since text recognition can misread values. Turn off any row you don't want to save. lines=3
+32 400 147 15	text=3 of 4 readings selected lines=1
+32 452 122 18	text=Save this reading lines=1
+32 512 72 18	text=Biomarker lines=1
+231 512 116 18	text=LDL-Cholesterin lines=1
+90 574 53 15	text=Numeric lines=1
+253 574 65 15	text=Qualitative lines=1
+32 639 338 20	text=128 lines=1
+32 679 169 14	text=Reference on the report: < 116 lines=1
+24 722 78 14	text=Please check lines=1
+32 769 122 18	text=Save this reading lines=1
+32 829 72 18	text=Biomarker lines=1
+282 829 65 18	text=Kreatinin lines=1
+90 890 53 15	text=Numeric lines=1
+253 890 65 15	text=Qualitative lines=1
+32 956 338 20	text=84 lines=1
+50 1009 164 18	text=Add µmol/l to Kreatinin lines=1
+32 1056 188 14	text=Reference on the report: 62 - 106 lines=1
+32 1107 122 18	text=Save this reading lines=1
+32 1174 338 20	text=Nitrit lines=1
+32 1227 72 18	text=Biomarker lines=1
+234 1227 113 18	text=None (free text) lines=1
+91 1289 51 15	text=Numeric lines=1
+252 1289 67 15	text=Qualitative lines=1
+32 1346 338 20	text=negativ lines=1
+44 1407 59 18	text=negative lines=1
+135 1407 54 18	text=positive lines=1
+220 1407 70 18	text=borderline lines=1
+32 1474 338 20	lines=1
+32 1474 338 20	text=Unit lines=1
+32 1527 51 18	text=No unit lines=1
+32 1594 338 20	lines=1
+32 1594 338 20	text=Reference low lines=1
+32 1654 338 20	lines=1
+32 1654 338 20	text=Reference high lines=1
+32 1694 182 14	text=Reference on the report: negativ lines=1
+24 1737 78 14	text=Please check lines=1
+32 1784 122 18	text=Save this reading lines=1
+32 1851 338 20	text=INR lines=1
+32 1904 72 18	text=Biomarker lines=1
+234 1904 113 18	text=None (free text) lines=1
+90 1965 53 15	text=Numeric lines=1
+253 1965 65 15	text=Qualitative lines=1
+32 2031 338 20	text=1.02 lines=1
+32 2091 338 20	lines=1
+32 2091 338 20	text=Unit lines=1
+32 2144 51 18	text=No unit lines=1
+32 2211 338 20	text=0.85 lines=1
+32 2271 338 20	text=1.15 lines=1
+148 90 107 20	text=Check values lines=1
+56 156 318 20	lines=1
+56 156 318 20	text=Search biomarkers lines=1
+32 225 112 18	text=None (free text) lines=1
+32 277 114 18	text=LDL-Cholesterin lines=1
+32 297 72 14	text=Lipids, mg/dl lines=1
+32 337 72 18	text=LDL direkt lines=1
+32 357 72 14	text=Lipids, mg/dl lines=1
+32 397 30 18	text=TSH lines=1
+32 417 69 14	text=Lipids, mIU/l lines=1
+32 457 63 18	text=Kreatinin lines=1
+32 477 72 14	text=Lipids, mg/dl lines=1
+160 90 82 20	text=Biomarker lines=1
+# germanLargestFont
+16 152 370 30	role=staticText label=Bericht heading=True
+32 198 338 79	id=labs.scan.review.batchDate role=other
+32 198 175 32	role=staticText label=Berichtsdatum
+32 234 199 43	role=button label=24. Nov. 2026 actionable=True
+32 293 338 48	id=labs.scan.retake role=button label=Neu fotografieren actionable=True
+32 357 338 99	id=labs.ocr.limit role=staticText label=Seite 2 wurde nur zum Teil gelesen. Dort können Werte fehlen.
+32 460 338 203	role=staticText label=Prüfe jeden Wert vor dem Speichern, denn die Texterkennung kann Werte falsch lesen. Schalte Zeilen aus, die du nicht speichern willst.
+32 667 295 30	role=staticText label=3 von 4 Werten ausgewählt
+32 720 338 68	id=labs.scan.review.include role=switch label=Diesen Wert speichern value=1 actionable=True
+32 805 338 69	id=labs.scan.review.marker role=button label=Biomarker, LDL-Cholesterin actionable=True
+32 895 338 32	id=labs.form.resultType.picker role=other
+32 895 338 32	role=other label=Ergebnistyp
+32 895 169 32	role=button label=Numerisch actionable=True selected=True
+201 895 169 32	role=button label=Qualitativ actionable=True
+32 980 338 35	id=labs.scan.review.value role=textField label=Wert value=128 actionable=True
+32 1031 278 29	role=staticText label=Referenz laut Bericht: < 116
+16 1083 143 37	role=other label=Bitte prüfen
+32 1136 338 68	id=labs.scan.review.include role=switch label=Diesen Wert speichern value=1 actionable=True
+32 1220 338 69	id=labs.scan.review.marker role=button label=Biomarker, Kreatinin actionable=True
+32 1311 338 32	id=labs.form.resultType.picker role=other
+32 1311 338 32	role=other label=Ergebnistyp
+32 1311 169 32	role=button label=Numerisch actionable=True selected=True
+201 1311 169 32	role=button label=Qualitativ actionable=True
+32 1396 338 35	id=labs.scan.review.value role=textField label=Wert value=84 actionable=True
+32 1446 338 68	id=labs.scan.review.addUnit role=button label=µmol/l zu Kreatinin hinzufügen actionable=True
+32 1531 312 29	role=staticText label=Referenz laut Bericht: 62 - 106
+32 1583 338 68	id=labs.scan.review.include role=switch label=Diesen Wert speichern value=1 actionable=True
+32 1698 338 35	id=labs.scan.review.analyte role=textField label=Name des Laborwerts value=Nitrit actionable=True
+32 1749 338 69	id=labs.scan.review.marker role=button label=Biomarker, Keiner (Freitext) actionable=True
+32 1840 338 32	id=labs.form.resultType.picker role=other
+32 1840 338 32	role=other label=Ergebnistyp
+32 1840 169 32	role=button label=Numerisch actionable=True
+201 1840 169 32	role=button label=Qualitativ actionable=True selected=True
+32 1898 338 35	id=labs.scan.review.qualitative role=textField label=z. B. negativ value=negativ actionable=True
+32 1954 110 40	id=labs.form.qualSuggestion.negative role=button label=negativ actionable=True selected=True
+150 1954 100 40	id=labs.form.qualSuggestion.positive role=button label=positiv actionable=True
+32 2002 162 40	id=labs.form.qualSuggestion.borderline role=button label=grenzwertig actionable=True
+32 2089 338 35	id=labs.scan.review.unit role=textField label=Einheit actionable=True
+32 2140 338 44	id=labs.unit.none role=switch label=Keine Einheit value=0 actionable=True
+32 2230 338 35	id=labs.scan.review.referenceLow role=textField label=Referenz unten actionable=True
+32 2312 338 35	id=labs.scan.review.referenceHigh role=textField label=Referenz oben actionable=True
+32 2362 302 29	role=staticText label=Referenz laut Bericht: negativ
+16 2415 143 37	role=other label=Bitte prüfen
+32 2468 338 68	id=labs.scan.review.include role=switch label=Diesen Wert speichern value=1 actionable=True
+32 2583 338 35	id=labs.scan.review.analyte role=textField label=Name des Laborwerts value=INR actionable=True
+32 2633 338 69	id=labs.scan.review.marker role=button label=Biomarker, Keiner (Freitext) actionable=True
+32 2724 338 32	id=labs.form.resultType.picker role=other
+32 2724 338 32	role=other label=Ergebnistyp
+32 2724 169 32	role=button label=Numerisch actionable=True selected=True
+201 2724 169 32	role=button label=Qualitativ actionable=True
+32 2809 338 35	id=labs.scan.review.value role=textField label=Wert value=1,02 actionable=True
+32 2890 338 35	id=labs.scan.review.unit role=textField label=Einheit actionable=True
+32 2941 338 44	id=labs.unit.none role=switch label=Keine Einheit value=0 actionable=True
+32 3031 338 35	id=labs.scan.review.referenceLow role=textField label=Referenz unten value=0,85 actionable=True
+32 3113 338 35	id=labs.scan.review.referenceHigh role=textField label=Referenz oben value=1,15 actionable=True
+149 90 104 20	role=staticText label=Werte prüfen heading=True
+16 78 44 44	id=hl.sheet.close role=button label=Abbrechen actionable=True
+342 78 44 44	id=hl.sheet.confirm role=button label=Speichern actionable=True
+0 62 402 812	id=labs.scan.marker.picker role=other
+70 149 304 35	role=textField label=Biomarker suchen actionable=True
+32 212 338 44	id=labs.scan.marker.none role=button label=Keiner (Freitext) actionable=True
+32 272 338 63	id=labs.scan.marker.row role=button label=LDL-Cholesterin, Lipide, mg/dl actionable=True selected=True
+32 351 338 63	id=labs.scan.marker.row role=button label=LDL direkt, Lipide, mg/dl actionable=True
+32 430 338 63	id=labs.scan.marker.row role=button label=TSH, Lipide, mIU/l actionable=True
+32 509 338 63	id=labs.scan.marker.row role=button label=Kreatinin, Lipide, mg/dl actionable=True
+160 90 82 20	role=staticText label=Biomarker heading=True
+16 78 44 44	id=BackButton role=button label=Zurück actionable=True
+16 152 370 30	text=Bericht lines=1
+32 198 175 32	text=Berichtsdatum lines=1
+44 238 175 35	text=24. Nov. 2026 lines=1
+111 299 231 35	text=Neu fotografieren lines=1
+32 357 338 99	text=Seite 2 wurde nur zum Teil gelesen. Dort können Werte fehlen. lines=3
+32 460 338 203	text=Prüfe jeden Wert vor dem Speichern, denn die Texterkennung kann Werte falsch lesen. Schalte Zeilen aus, die du nicht speichern willst. lines=6
+32 667 295 30	text=3 von 4 Werten ausgewählt lines=1
+32 720 269 68	text=Diesen Wert speichern lines=2
+32 805 122 32	text=Biomarker lines=1
+32 841 199 32	text=LDL-Cholesterin lines=1
+84 904 65 15	text=Numerisch lines=1
+258 904 56 15	text=Qualitativ lines=1
+32 980 338 35	text=128 lines=1
+32 1031 278 29	text=Referenz laut Bericht: < 116 lines=1
+24 1087 127 29	text=Bitte prüfen lines=1
+32 1136 269 68	text=Diesen Wert speichern lines=2
+32 1220 122 32	text=Biomarker lines=1
+32 1257 111 32	text=Kreatinin lines=1
+84 1320 65 15	text=Numerisch lines=1
+258 1320 56 15	text=Qualitativ lines=1
+32 1396 338 35	text=84 lines=1
+63 1446 307 68	text=µmol/l zu Kreatinin hinzufügen lines=2
+32 1531 312 29	text=Referenz laut Bericht: 62 - 106 lines=1
+32 1583 269 68	text=Diesen Wert speichern lines=2
+32 1698 338 35	text=Nitrit lines=1
+32 1749 122 32	text=Biomarker lines=1
+32 1785 196 32	text=Keiner (Freitext) lines=1
+84 1848 64 15	text=Numerisch lines=1
+257 1848 58 15	text=Qualitativ lines=1
+32 1898 338 35	text=negativ lines=1
+44 1958 86 32	text=negativ lines=1
+162 1958 76 32	text=positiv lines=1
+44 2006 138 32	text=grenzwertig lines=1
+32 2089 338 35	lines=1
+32 2089 338 35	text=Einheit lines=1
+32 2146 155 32	text=Keine Einheit lines=1
+32 2230 338 35	lines=1
+32 2230 338 35	text=Referenz unten lines=1
+32 2312 338 35	lines=1
+32 2312 338 35	text=Referenz oben lines=1
+32 2362 302 29	text=Referenz laut Bericht: negativ lines=1
+24 2419 127 29	text=Bitte prüfen lines=1
+32 2468 269 68	text=Diesen Wert speichern lines=2
+32 2583 338 35	text=INR lines=1
+32 2633 122 32	text=Biomarker lines=1
+32 2670 196 32	text=Keiner (Freitext) lines=1
+84 2733 65 15	text=Numerisch lines=1
+258 2733 56 15	text=Qualitativ lines=1
+32 2809 338 35	text=1,02 lines=1
+32 2890 338 35	lines=1
+32 2890 338 35	text=Einheit lines=1
+32 2947 155 32	text=Keine Einheit lines=1
+32 3031 338 35	text=0,85 lines=1
+32 3113 338 35	text=1,15 lines=1
+149 90 104 20	text=Werte prüfen lines=1
+70 149 304 35	lines=1
+70 149 304 35	text=Biomarker suchen lines=1
+32 218 189 32	text=Keiner (Freitext) lines=1
+32 272 195 32	text=LDL-Cholesterin lines=1
+32 306 133 29	text=Lipide, mg/dl lines=1
+32 351 122 32	text=LDL direkt lines=1
+32 385 133 29	text=Lipide, mg/dl lines=1
+32 430 52 32	text=TSH lines=1
+32 464 128 29	text=Lipide, mIU/l lines=1
+32 509 107 32	text=Kreatinin lines=1
+32 543 133 29	text=Lipide, mg/dl lines=1
+160 90 82 20	text=Biomarker lines=1
+# germanLight
+16 152 370 15	role=staticText label=Bericht heading=True
+32 188 338 34	id=labs.scan.review.batchDate role=other
+32 196 103 18	role=staticText label=Berichtsdatum
+238 188 132 34	role=button label=24. Nov. 2026 actionable=True
+32 243 338 48	id=labs.scan.retake role=button label=Neu fotografieren actionable=True
+32 307 338 33	id=labs.ocr.limit role=staticText label=Seite 2 wurde nur zum Teil gelesen. Dort können Werte fehlen.
+32 345 338 51	role=staticText label=Prüfe jeden Wert vor dem Speichern, denn die Texterkennung kann Werte falsch lesen. Schalte Zeilen aus, die du nicht speichern willst.
+32 400 165 15	role=staticText label=3 von 4 Werten ausgewählt
+32 447 338 28	id=labs.scan.review.include role=switch label=Diesen Wert speichern value=1 actionable=True
+32 499 338 44	id=labs.scan.review.marker role=button label=Biomarker, LDL-Cholesterin actionable=True
+32 565 338 32	id=labs.form.resultType.picker role=other
+32 565 338 32	role=other label=Ergebnistyp
+32 565 169 32	role=button label=Numerisch actionable=True selected=True
+201 565 169 32	role=button label=Qualitativ actionable=True
+32 639 338 20	id=labs.scan.review.value role=textField label=Wert value=128 actionable=True
+32 679 153 14	role=staticText label=Referenz laut Bericht: < 116
+16 718 85 22	role=other label=Bitte prüfen
+32 764 338 28	id=labs.scan.review.include role=switch label=Diesen Wert speichern value=1 actionable=True
+32 816 338 44	id=labs.scan.review.marker role=button label=Biomarker, Kreatinin actionable=True
+32 882 338 32	id=labs.form.resultType.picker role=other
+32 882 338 32	role=other label=Ergebnistyp
+32 882 169 32	role=button label=Numerisch actionable=True selected=True
+201 882 169 32	role=button label=Qualitativ actionable=True
+32 956 338 20	id=labs.scan.review.value role=textField label=Wert value=84 actionable=True
+32 996 338 44	id=labs.scan.review.addUnit role=button label=µmol/l zu Kreatinin hinzufügen actionable=True
+32 1056 172 14	role=staticText label=Referenz laut Bericht: 62 - 106
+32 1102 338 28	id=labs.scan.review.include role=switch label=Diesen Wert speichern value=1 actionable=True
+32 1174 338 20	id=labs.scan.review.analyte role=textField label=Name des Laborwerts value=Nitrit actionable=True
+32 1214 338 44	id=labs.scan.review.marker role=button label=Biomarker, Keiner (Freitext) actionable=True
+32 1280 338 32	id=labs.form.resultType.picker role=other
+32 1280 338 32	role=other label=Ergebnistyp
+32 1280 169 32	role=button label=Numerisch actionable=True
+201 1280 169 32	role=button label=Qualitativ actionable=True selected=True
+32 1346 338 20	id=labs.scan.review.qualitative role=textField label=z. B. negativ value=negativ actionable=True
+32 1400 75 32	id=labs.form.qualSuggestion.negative role=button label=negativ actionable=True selected=True
+115 1400 70 32	id=labs.form.qualSuggestion.positive role=button label=positiv actionable=True
+192 1400 106 32	id=labs.form.qualSuggestion.borderline role=button label=grenzwertig actionable=True
+32 1474 338 20	id=labs.scan.review.unit role=textField label=Einheit actionable=True
+32 1514 338 44	id=labs.unit.none role=switch label=Keine Einheit value=0 actionable=True
+32 1594 338 20	id=labs.scan.review.referenceLow role=textField label=Referenz unten actionable=True
+32 1654 338 20	id=labs.scan.review.referenceHigh role=textField label=Referenz oben actionable=True
+32 1694 166 14	role=staticText label=Referenz laut Bericht: negativ
+16 1733 85 22	role=other label=Bitte prüfen
+32 1779 338 28	id=labs.scan.review.include role=switch label=Diesen Wert speichern value=1 actionable=True
+32 1851 338 20	id=labs.scan.review.analyte role=textField label=Name des Laborwerts value=INR actionable=True
+32 1891 338 44	id=labs.scan.review.marker role=button label=Biomarker, Keiner (Freitext) actionable=True
+32 1957 338 32	id=labs.form.resultType.picker role=other
+32 1957 338 32	role=other label=Ergebnistyp
+32 1957 169 32	role=button label=Numerisch actionable=True selected=True
+201 1957 169 32	role=button label=Qualitativ actionable=True
+32 2031 338 20	id=labs.scan.review.value role=textField label=Wert value=1,02 actionable=True
+32 2091 338 20	id=labs.scan.review.unit role=textField label=Einheit actionable=True
+32 2131 338 44	id=labs.unit.none role=switch label=Keine Einheit value=0 actionable=True
+32 2211 338 20	id=labs.scan.review.referenceLow role=textField label=Referenz unten value=0,85 actionable=True
+32 2271 338 20	id=labs.scan.review.referenceHigh role=textField label=Referenz oben value=1,15 actionable=True
+149 90 104 20	role=staticText label=Werte prüfen heading=True
+16 78 44 44	id=hl.sheet.close role=button label=Abbrechen actionable=True
+342 78 44 44	id=hl.sheet.confirm role=button label=Speichern actionable=True
+0 62 402 812	id=labs.scan.marker.picker role=other
+56 156 318 20	role=textField label=Biomarker suchen actionable=True
+32 212 338 44	id=labs.scan.marker.none role=button label=Keiner (Freitext) actionable=True
+32 272 338 44	id=labs.scan.marker.row role=button label=LDL-Cholesterin, Lipide, mg/dl actionable=True selected=True
+32 332 338 44	id=labs.scan.marker.row role=button label=LDL direkt, Lipide, mg/dl actionable=True
+32 392 338 44	id=labs.scan.marker.row role=button label=TSH, Lipide, mIU/l actionable=True
+32 452 338 44	id=labs.scan.marker.row role=button label=Kreatinin, Lipide, mg/dl actionable=True
+160 90 82 20	role=staticText label=Biomarker heading=True
+16 78 44 44	id=BackButton role=button label=Zurück actionable=True
+16 152 370 15	text=Bericht lines=1
+32 196 103 18	text=Berichtsdatum lines=1
+250 195 108 20	text=24. Nov. 2026 lines=1
+147 257 140 20	text=Neu fotografieren lines=1
+32 307 338 33	text=Seite 2 wurde nur zum Teil gelesen. Dort können Werte fehlen. lines=2
+32 345 338 51	text=Prüfe jeden Wert vor dem Speichern, denn die Texterkennung kann Werte falsch lesen. Schalte Zeilen aus, die du nicht speichern willst. lines=3
+32 400 165 15	text=3 von 4 Werten ausgewählt lines=1
+32 452 160 18	text=Diesen Wert speichern lines=1
+32 512 72 18	text=Biomarker lines=1
+231 512 116 18	text=LDL-Cholesterin lines=1
+83 574 67 15	text=Numerisch lines=1
+257 574 57 15	text=Qualitativ lines=1
+32 639 338 20	text=128 lines=1
+32 679 153 14	text=Referenz laut Bericht: < 116 lines=1
+24 722 69 14	text=Bitte prüfen lines=1
+32 769 160 18	text=Diesen Wert speichern lines=1
+32 829 72 18	text=Biomarker lines=1
+282 829 65 18	text=Kreatinin lines=1
+83 890 67 15	text=Numerisch lines=1
+257 890 57 15	text=Qualitativ lines=1
+32 956 338 20	text=84 lines=1
+50 1009 220 18	text=µmol/l zu Kreatinin hinzufügen lines=1
+32 1056 172 14	text=Referenz laut Bericht: 62 - 106 lines=1
+32 1107 160 18	text=Diesen Wert speichern lines=1
+32 1174 338 20	text=Nitrit lines=1
+32 1227 72 18	text=Biomarker lines=1
+232 1227 115 18	text=Keiner (Freitext) lines=1
+84 1289 66 15	text=Numerisch lines=1
+256 1289 60 15	text=Qualitativ lines=1
+32 1346 338 20	text=negativ lines=1
+44 1407 51 18	text=negativ lines=1
+127 1407 46 18	text=positiv lines=1
+204 1407 82 18	text=grenzwertig lines=1
+32 1474 338 20	lines=1
+32 1474 338 20	text=Einheit lines=1
+32 1527 91 18	text=Keine Einheit lines=1
+32 1594 338 20	lines=1
+32 1594 338 20	text=Referenz unten lines=1
+32 1654 338 20	lines=1
+32 1654 338 20	text=Referenz oben lines=1
+32 1694 166 14	text=Referenz laut Bericht: negativ lines=1
+24 1737 69 14	text=Bitte prüfen lines=1
+32 1784 160 18	text=Diesen Wert speichern lines=1
+32 1851 338 20	text=INR lines=1
+32 1904 72 18	text=Biomarker lines=1
+232 1904 115 18	text=Keiner (Freitext) lines=1
+83 1965 67 15	text=Numerisch lines=1
+257 1965 57 15	text=Qualitativ lines=1
+32 2031 338 20	text=1,02 lines=1
+32 2091 338 20	lines=1
+32 2091 338 20	text=Einheit lines=1
+32 2144 91 18	text=Keine Einheit lines=1
+32 2211 338 20	text=0,85 lines=1
+32 2271 338 20	text=1,15 lines=1
+149 90 104 20	text=Werte prüfen lines=1
+56 156 318 20	lines=1
+56 156 318 20	text=Biomarker suchen lines=1
+32 225 114 18	text=Keiner (Freitext) lines=1
+32 277 114 18	text=LDL-Cholesterin lines=1
+32 297 73 14	text=Lipide, mg/dl lines=1
+32 337 72 18	text=LDL direkt lines=1
+32 357 73 14	text=Lipide, mg/dl lines=1
+32 397 30 18	text=TSH lines=1
+32 417 70 14	text=Lipide, mIU/l lines=1
+32 457 63 18	text=Kreatinin lines=1
+32 477 73 14	text=Lipide, mg/dl lines=1
+160 90 82 20	text=Biomarker lines=1
+# koreanLight
+16 152 370 19	role=staticText label=검사 결과지 heading=True
+32 192 338 34	id=labs.scan.review.batchDate role=other
+32 198 73 22	role=staticText label=결과지 날짜
+217 192 153 34	role=button label=2026년 11월 24일 actionable=True
+32 247 338 48	id=labs.scan.retake role=button label=다시 촬영 actionable=True
+32 311 338 37	id=labs.ocr.limit role=staticText label=2 페이지를 일부만 읽었어요. 이 페이지의 측정값이 빠졌을 수 있어요.
+32 352 338 37	role=staticText label=텍스트 인식이 값을 잘못 읽을 수 있으니 저장하기 전에 측정값을 하나씩 확인하세요. 저장하지 않을 행은 끄세요.
+32 393 140 19	role=staticText label=측정값 4개 중 3개 선택됨
+32 444 338 28	id=labs.scan.review.include role=switch label=이 측정값 저장 value=1 actionable=True
+32 496 338 44	id=labs.scan.review.marker role=button label=바이오마커, LDL-Cholesterin actionable=True
+32 562 338 32	id=labs.form.resultType.picker role=other
+32 562 338 32	role=other label=결과 유형
+32 562 169 32	role=button label=수치 actionable=True selected=True
+201 562 169 32	role=button label=정성 actionable=True
+32 637 338 20	id=labs.scan.review.value role=textField label=값 value=128 actionable=True
+32 676 132 18	role=staticText label=결과지의 참고 범위: < 116
+16 718 65 26	role=other label=확인 필요
+32 768 338 28	id=labs.scan.review.include role=switch label=이 측정값 저장 value=1 actionable=True
+32 820 338 44	id=labs.scan.review.marker role=button label=바이오마커, Kreatinin actionable=True
+32 886 338 32	id=labs.form.resultType.picker role=other
+32 886 338 32	role=other label=결과 유형
+32 886 169 32	role=button label=수치 actionable=True selected=True
+201 886 169 32	role=button label=정성 actionable=True
+32 961 338 20	id=labs.scan.review.value role=textField label=값 value=84 actionable=True
+32 1000 338 44	id=labs.scan.review.addUnit role=button label=Kreatinin에 µmol/l 추가 actionable=True
+32 1060 150 18	role=staticText label=결과지의 참고 범위: 62 - 106
+32 1110 338 28	id=labs.scan.review.include role=switch label=이 측정값 저장 value=1 actionable=True
+32 1183 338 20	id=labs.scan.review.analyte role=textField label=검사 항목 이름 value=Nitrit actionable=True
+32 1222 338 44	id=labs.scan.review.marker role=button label=바이오마커, 없음 (직접 입력) actionable=True
+32 1288 338 32	id=labs.form.resultType.picker role=other
+32 1288 338 32	role=other label=결과 유형
+32 1288 169 32	role=button label=수치 actionable=True
+201 1288 169 32	role=button label=정성 actionable=True selected=True
+32 1353 338 20	id=labs.scan.review.qualitative role=textField label=예: 음성 value=negativ actionable=True
+32 1408 52 32	id=labs.form.qualSuggestion.negative role=button label=음성 actionable=True
+92 1408 52 32	id=labs.form.qualSuggestion.positive role=button label=양성 actionable=True
+151 1408 52 32	id=labs.form.qualSuggestion.borderline role=button label=경계 actionable=True
+32 1482 338 25	id=labs.scan.review.unit role=textField label=단위 actionable=True
+32 1523 338 44	id=labs.unit.none role=switch label=단위 없음 value=0 actionable=True
+32 1603 338 25	id=labs.scan.review.referenceLow role=textField label=참고 하한 actionable=True
+32 1664 338 25	id=labs.scan.review.referenceHigh role=textField label=참고 상한 actionable=True
+32 1705 145 18	role=staticText label=결과지의 참고 범위: negativ
+16 1747 65 26	role=other label=확인 필요
+32 1797 338 28	id=labs.scan.review.include role=switch label=이 측정값 저장 value=1 actionable=True
+32 1870 338 20	id=labs.scan.review.analyte role=textField label=검사 항목 이름 value=INR actionable=True
+32 1909 338 44	id=labs.scan.review.marker role=button label=바이오마커, 없음 (직접 입력) actionable=True
+32 1975 338 32	id=labs.form.resultType.picker role=other
+32 1975 338 32	role=other label=결과 유형
+32 1975 169 32	role=button label=수치 actionable=True selected=True
+201 1975 169 32	role=button label=정성 actionable=True
+32 2050 338 20	id=labs.scan.review.value role=textField label=값 value=1.02 actionable=True
+32 2109 338 25	id=labs.scan.review.unit role=textField label=단위 actionable=True
+32 2150 338 44	id=labs.unit.none role=switch label=단위 없음 value=0 actionable=True
+32 2231 338 20	id=labs.scan.review.referenceLow role=textField label=참고 하한 value=0.85 actionable=True
+32 2291 338 20	id=labs.scan.review.referenceHigh role=textField label=참고 상한 value=1.15 actionable=True
+175 87 51 25	role=staticText label=값 확인 heading=True
+16 78 44 44	id=hl.sheet.close role=button label=취소 actionable=True
+342 78 44 44	id=hl.sheet.confirm role=button label=저장 actionable=True
+0 62 402 812	id=labs.scan.marker.picker role=other
+56 154 318 25	role=textField label=바이오마커 검색 actionable=True
+32 212 338 44	id=labs.scan.marker.none role=button label=없음 (직접 입력) actionable=True
+32 272 338 44	id=labs.scan.marker.row role=button label=LDL-Cholesterin, 지질, mg/dl actionable=True selected=True
+32 332 338 44	id=labs.scan.marker.row role=button label=LDL direkt, 지질, mg/dl actionable=True
+32 392 338 44	id=labs.scan.marker.row role=button label=TSH, 지질, mIU/l actionable=True
+32 452 338 44	id=labs.scan.marker.row role=button label=Kreatinin, 지질, mg/dl actionable=True
+162 87 79 25	role=staticText label=바이오마커 heading=True
+16 78 44 44	id=BackButton role=button label=뒤로 actionable=True
+16 152 370 19	text=검사 결과지 lines=1
+32 198 73 22	text=결과지 날짜 lines=1
+229 196 129 25	text=2026년 11월 24일 lines=1
+184 258 67 25	text=다시 촬영 lines=1
+32 311 338 37	text=2 페이지를 일부만 읽었어요. 이 페이지의 측정값이 빠졌을 수 있어요. lines=2
+32 352 338 37	text=텍스트 인식이 값을 잘못 읽을 수 있으니 저장하기 전에 측정값을 하나씩 확인하세요. 저장하지 않을 행은 끄세요. lines=2
+32 393 140 19	text=측정값 4개 중 3개 선택됨 lines=1
+32 447 91 22	text=이 측정값 저장 lines=1
+32 507 69 22	text=바이오마커 lines=1
+231 509 116 18	text=LDL-Cholesterin lines=1
+105 568 24 19	text=수치 lines=1
+274 568 24 19	text=정성 lines=1
+32 637 338 20	text=128 lines=1
+32 676 132 18	text=결과지의 참고 범위: < 116 lines=1
+24 722 49 18	text=확인 필요 lines=1
+32 771 91 22	text=이 측정값 저장 lines=1
+32 831 69 22	text=바이오마커 lines=1
+282 833 65 18	text=Kreatinin lines=1
+105 892 24 19	text=수치 lines=1
+274 892 24 19	text=정성 lines=1
+32 961 338 20	text=84 lines=1
+50 1011 158 22	text=Kreatinin에 µmol/l 추가 lines=1
+32 1060 150 18	text=결과지의 참고 범위: 62 - 106 lines=1
+32 1113 91 22	text=이 측정값 저장 lines=1
+32 1183 338 20	text=Nitrit lines=1
+32 1233 69 22	text=바이오마커 lines=1
+245 1233 102 22	text=없음 (직접 입력) lines=1
+105 1294 24 19	text=수치 lines=1
+274 1294 24 19	text=정성 lines=1
+32 1353 338 20	text=negativ lines=1
+44 1413 28 22	text=음성 lines=1
+104 1413 28 22	text=양성 lines=1
+163 1413 28 22	text=경계 lines=1
+32 1482 338 25	lines=1
+32 1482 338 25	text=단위 lines=1
+32 1534 59 22	text=단위 없음 lines=1
+32 1603 338 25	lines=1
+32 1603 338 25	text=참고 하한 lines=1
+32 1664 338 25	lines=1
+32 1664 338 25	text=참고 상한 lines=1
+32 1705 145 18	text=결과지의 참고 범위: negativ lines=1
+24 1751 49 18	text=확인 필요 lines=1
+32 1800 91 22	text=이 측정값 저장 lines=1
+32 1870 338 20	text=INR lines=1
+32 1920 69 22	text=바이오마커 lines=1
+245 1920 102 22	text=없음 (직접 입력) lines=1
+105 1981 24 19	text=수치 lines=1
+274 1981 24 19	text=정성 lines=1
+32 2050 338 20	text=1.02 lines=1
+32 2109 338 25	lines=1
+32 2109 338 25	text=단위 lines=1
+32 2161 59 22	text=단위 없음 lines=1
+32 2231 338 20	text=0.85 lines=1
+32 2291 338 20	text=1.15 lines=1
+175 87 51 25	text=값 확인 lines=1
+56 154 318 25	lines=1
+56 154 318 25	text=바이오마커 검색 lines=1
+32 223 102 22	text=없음 (직접 입력) lines=1
+32 275 114 18	text=LDL-Cholesterin lines=1
+32 295 62 18	text=지질, mg/dl lines=1
+32 335 72 18	text=LDL direkt lines=1
+32 355 62 18	text=지질, mg/dl lines=1
+32 395 30 18	text=TSH lines=1
+32 415 59 18	text=지질, mIU/l lines=1
+32 455 63 18	text=Kreatinin lines=1
+32 475 62 18	text=지질, mg/dl lines=1
+162 87 79 25	text=바이오마커 lines=1

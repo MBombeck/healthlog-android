@@ -1,0 +1,68 @@
+# englishDark
+32 152 338 33	role=staticText label=Lab reports that write this marker differently are filed under it. heading=True
+32 213 286 20	role=staticText label=LDL
+326 201 44 44	role=button label=Remove actionable=True
+32 273 286 20	role=staticText label=LDL-C
+326 261 44 44	role=button label=Remove actionable=True
+32 333 286 20	id=labs.aliases.field role=textField label=Another spelling actionable=True
+326 321 44 44	id=labs.aliases.add role=button label=Add actionable=True
+137 90 129 20	role=staticText label=LDL-Cholesterin heading=True
+16 78 44 44	id=hl.sheet.close role=button label=Cancel actionable=True
+342 78 44 44	id=hl.sheet.confirm role=button label=Save actionable=True
+32 152 338 33	text=Lab reports that write this marker differently are filed under it. lines=2
+32 213 286 20	text=LDL lines=1
+32 273 286 20	text=LDL-C lines=1
+32 333 286 20	lines=1
+32 333 286 20	text=Another spelling lines=1
+137 90 129 20	text=LDL-Cholesterin lines=1
+# germanLargestFont
+32 152 338 64	role=staticText label=Befunde, die diesen Marker anders schreiben, landen hier. heading=True
+32 237 286 35	role=staticText label=LDL
+326 232 44 44	role=button label=Entfernen actionable=True
+32 297 286 35	role=staticText label=LDL-C
+326 292 44 44	role=button label=Entfernen actionable=True
+32 357 286 35	id=labs.aliases.field role=textField label=Weitere Schreibweise actionable=True
+326 352 44 44	id=labs.aliases.add role=button label=Hinzufügen actionable=True
+137 90 129 20	role=staticText label=LDL-Cholesterin heading=True
+16 78 44 44	id=hl.sheet.close role=button label=Abbrechen actionable=True
+342 78 44 44	id=hl.sheet.confirm role=button label=Speichern actionable=True
+32 152 338 64	text=Befunde, die diesen Marker anders schreiben, landen hier. lines=2
+32 237 286 35	text=LDL lines=1
+32 297 286 35	text=LDL-C lines=1
+32 357 286 35	lines=1
+32 357 286 35	text=Weitere Schreibweise lines=1
+137 90 129 20	text=LDL-Cholesterin lines=1
+# germanLight
+32 152 338 33	role=staticText label=Befunde, die diesen Marker anders schreiben, landen hier. heading=True
+32 213 286 20	role=staticText label=LDL
+326 201 44 44	role=button label=Entfernen actionable=True
+32 273 286 20	role=staticText label=LDL-C
+326 261 44 44	role=button label=Entfernen actionable=True
+32 333 286 20	id=labs.aliases.field role=textField label=Weitere Schreibweise actionable=True
+326 321 44 44	id=labs.aliases.add role=button label=Hinzufügen actionable=True
+137 90 129 20	role=staticText label=LDL-Cholesterin heading=True
+16 78 44 44	id=hl.sheet.close role=button label=Abbrechen actionable=True
+342 78 44 44	id=hl.sheet.confirm role=button label=Speichern actionable=True
+32 152 338 33	text=Befunde, die diesen Marker anders schreiben, landen hier. lines=2
+32 213 286 20	text=LDL lines=1
+32 273 286 20	text=LDL-C lines=1
+32 333 286 20	lines=1
+32 333 286 20	text=Weitere Schreibweise lines=1
+137 90 129 20	text=LDL-Cholesterin lines=1
+# koreanLight
+32 152 338 37	role=staticText label=이 검사 항목을 다르게 표기한 검사 보고서도 이 항목으로 분류돼요. heading=True
+32 217 286 20	role=staticText label=LDL
+326 205 44 44	role=button label=삭제 actionable=True
+32 277 286 20	role=staticText label=LDL-C
+326 265 44 44	role=button label=삭제 actionable=True
+32 335 286 25	id=labs.aliases.field role=textField label=다른 표기 actionable=True
+326 325 44 44	id=labs.aliases.add role=button label=추가 actionable=True
+137 90 129 20	role=staticText label=LDL-Cholesterin heading=True
+16 78 44 44	id=hl.sheet.close role=button label=취소 actionable=True
+342 78 44 44	id=hl.sheet.confirm role=button label=저장 actionable=True
+32 152 338 37	text=이 검사 항목을 다르게 표기한 검사 보고서도 이 항목으로 분류돼요. lines=2
+32 217 286 20	text=LDL lines=1
+32 277 286 20	text=LDL-C lines=1
+32 335 286 25	lines=1
+32 335 286 25	text=다른 표기 lines=1
+137 90 129 20	text=LDL-Cholesterin lines=1

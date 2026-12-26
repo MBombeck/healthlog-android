@@ -1,0 +1,48 @@
+# englishDark
+132 359 137 20	role=staticText label=No lab results yet heading=True
+32 388 338 38	role=staticText label=Record a result to see it tracked against its reference range.
+41 438 320 48	id=labs.empty.add role=button label=Add result actionable=True
+157 74 87 20	role=staticText label=Lab results heading=True
+16 62 44 44	id=BackButton role=button label=Back actionable=True
+298 62 44 44	id=labs.toolbar.more role=button label=More actionable=True
+342 62 44 44	id=labs.toolbar.add role=button label=Add result actionable=True
+132 359 137 20	text=No lab results yet lines=1
+32 388 338 38	text=Record a result to see it tracked against its reference range. lines=2
+173 452 82 20	text=Add result lines=1
+157 74 87 20	text=Lab results lines=1
+# germanLargestFont
+49 301 304 35	role=staticText label=Noch keine Laborwerte heading=True
+32 344 338 140	role=staticText label=Erfasse einen Wert, um ihn im Vergleich zum Referenzbereich zu verfolgen.
+41 496 320 48	id=labs.empty.add role=button label=Wert hinzufügen actionable=True
+155 74 91 20	role=staticText label=Laborwerte heading=True
+16 62 44 44	id=BackButton role=button label=Zurück actionable=True
+298 62 44 44	id=labs.toolbar.more role=button label=Mehr actionable=True
+342 62 44 44	id=labs.toolbar.add role=button label=Wert hinzufügen actionable=True
+49 301 304 35	text=Noch keine Laborwerte lines=1
+32 344 338 140	text=Erfasse einen Wert, um ihn im Vergleich zum Referenzbereich zu verfolgen. lines=4
+112 503 218 35	text=Wert hinzufügen lines=1
+155 74 91 20	text=Laborwerte lines=1
+# germanLight
+109 359 184 20	role=staticText label=Noch keine Laborwerte heading=True
+32 388 338 38	role=staticText label=Erfasse einen Wert, um ihn im Vergleich zum Referenzbereich zu verfolgen.
+41 438 320 48	id=labs.empty.add role=button label=Wert hinzufügen actionable=True
+155 74 91 20	role=staticText label=Laborwerte heading=True
+16 62 44 44	id=BackButton role=button label=Zurück actionable=True
+298 62 44 44	id=labs.toolbar.more role=button label=Mehr actionable=True
+342 62 44 44	id=labs.toolbar.add role=button label=Wert hinzufügen actionable=True
+109 359 184 20	text=Noch keine Laborwerte lines=1
+32 388 338 38	text=Erfasse einen Wert, um ihn im Vergleich zum Referenzbereich zu verfolgen. lines=2
+148 452 132 20	text=Wert hinzufügen lines=1
+155 74 91 20	text=Laborwerte lines=1
+# koreanLight
+117 365 169 25	role=staticText label=아직 검사 결과가 없어요 heading=True
+35 398 332 22	role=staticText label=결과를 기록하면 참고 범위와 비교해 추적할 수 있어요.
+41 432 320 48	id=labs.empty.add role=button label=결과 추가 actionable=True
+167 71 67 25	role=staticText label=검사 결과 heading=True
+16 62 44 44	id=BackButton role=button label=뒤로 actionable=True
+298 62 44 44	id=labs.toolbar.more role=button label=더 보기 actionable=True
+342 62 44 44	id=labs.toolbar.add role=button label=결과 추가 actionable=True
+117 365 169 25	text=아직 검사 결과가 없어요 lines=1
+35 398 332 22	text=결과를 기록하면 참고 범위와 비교해 추적할 수 있어요. lines=1
+181 444 67 25	text=결과 추가 lines=1
+167 71 67 25	text=검사 결과 lines=1

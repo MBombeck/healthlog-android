@@ -1,0 +1,236 @@
+# englishDark
+0 62 402 812	id=imaging.sheet role=other
+32 152 338 44	id=imaging.field.modality role=other
+32 165 35 18	role=staticText label=Type
+294 164 76 20	role=button label=Type value=Choose actionable=True
+32 217 338 34	id=imaging.field.date role=other
+32 225 33 18	role=staticText label=Date
+242 217 128 34	role=button label=Nov 30, 2026 actionable=True
+32 292 338 20	id=imaging.field.bodyPart role=textField actionable=True
+32 332 338 44	id=imaging.field.side role=other
+32 345 31 18	role=staticText label=Side
+244 344 126 20	role=button label=Side value=Not applicable actionable=True
+32 428 338 20	id=imaging.field.facility role=textField actionable=True
+32 488 338 20	id=imaging.field.requestingDoctor role=textField actionable=True
+32 544 338 42	id=imaging.field.conclusion role=textField label=Optional actionable=True
+16 619 370 15	role=staticText label=Report and images heading=True
+32 650 286 44	id=imaging.document.row role=staticText label=Befund Knie, Nov 12, 2026
+326 650 44 44	role=button label=Remove actionable=True
+32 710 338 44	id=imaging.documents.pick role=button label=Pick documents actionable=True
+32 770 338 44	id=imaging.documents.upload role=button label=Upload actionable=True
+160 90 83 20	role=staticText label=New exam heading=True
+16 78 44 44	id=hl.sheet.close role=button label=Cancel actionable=True
+342 78 44 44	id=hl.sheet.confirm role=button label=Add actionable=True
+0 62 402 812	id=imaging.picker role=other
+56 156 318 20	role=textField label=Search by title or filename actionable=True
+32 212 338 44	id=imaging.picker.row role=button label=Befund Knie, Nov 12, 2026 actionable=True selected=True
+32 272 338 44	id=imaging.picker.row role=button label=Mammografie, Vorbefund aus einer anderen Praxis mit langem Namen, Jun 2, 2024 actionable=True
+32 332 338 44	id=imaging.picker.row role=button label=Laborbericht, Nov 18, 2026 actionable=True
+32 392 338 44	id=imaging.picker.row role=button label=Entlassbrief, May 1, 2024 actionable=True
+137 90 127 20	role=staticText label=Pick documents heading=True
+16 78 44 44	id=BackButton role=button label=Back actionable=True
+32 165 35 18	text=Type lines=1
+294 164 59 20	text=Choose lines=1
+32 225 33 18	text=Date lines=1
+254 224 104 20	text=Nov 30, 2026 lines=1
+32 292 338 20	lines=1
+32 345 31 18	text=Side lines=1
+244 344 110 20	text=Not applicable lines=1
+32 428 338 20	lines=1
+32 488 338 20	lines=1
+32 544 338 42	lines=1
+32 555 338 20	text=Optional lines=1
+16 619 370 15	text=Report and images lines=1
+70 655 86 18	text=Befund Knie lines=1
+70 675 75 14	text=Nov 12, 2026 lines=1
+32 723 112 18	text=Pick documents lines=1
+32 783 50 18	text=Upload lines=1
+160 90 83 20	text=New exam lines=1
+56 156 318 20	lines=1
+56 156 318 20	text=Search by title or filename lines=1
+68 217 86 18	text=Befund Knie lines=1
+68 237 75 14	text=Nov 12, 2026 lines=1
+68 277 302 18	text=Mammografie, Vorbefund aus einer anderen Praxis mit langem Namen lines=1
+68 297 69 14	text=Jun 2, 2024 lines=1
+68 337 91 18	text=Laborbericht lines=1
+68 357 75 14	text=Nov 18, 2026 lines=1
+68 397 84 18	text=Entlassbrief lines=1
+68 417 69 14	text=May 1, 2024 lines=1
+137 90 127 20	text=Pick documents lines=1
+# germanLargestFont
+0 62 402 812	id=imaging.sheet role=other
+32 125 338 69	id=imaging.field.modality role=other
+32 125 37 32	role=staticText label=Art
+32 161 164 32	role=button label=Art value=Auswählen actionable=True
+32 210 338 79	id=imaging.field.date role=other
+32 210 80 32	role=staticText label=Datum
+32 246 200 43	role=button label=30. Nov. 2026 actionable=True
+32 335 338 35	id=imaging.field.bodyPart role=textField actionable=True
+32 386 338 69	id=imaging.field.side role=other
+32 386 61 32	role=staticText label=Seite
+32 422 198 32	role=button label=Seite value=Keine Angabe actionable=True
+32 517 338 35	id=imaging.field.facility role=textField actionable=True
+32 599 338 35	id=imaging.field.requestingDoctor role=textField actionable=True
+32 680 338 72	id=imaging.field.conclusion role=textField label=Optional actionable=True
+16 784 370 30	role=staticText label=Befund und Bilder heading=True
+32 830 286 100	id=imaging.document.row role=staticText label=Befund Knie, 12. Nov. 2026
+326 858 44 44	role=button label=Entfernen actionable=True
+32 946 338 44	id=imaging.documents.pick role=button label=Dokumente wählen actionable=True
+32 1006 338 44	id=imaging.documents.upload role=button label=Hochladen actionable=True
+122 90 159 20	role=staticText label=Neue Untersuchung heading=True
+16 78 44 44	id=hl.sheet.close role=button label=Abbrechen actionable=True
+342 78 44 44	id=hl.sheet.confirm role=button label=Hinzufügen actionable=True
+0 62 402 812	id=imaging.picker role=other
+70 149 304 35	role=textField label=Nach Titel oder Dateiname suchen actionable=True
+32 212 338 63	id=imaging.picker.row role=button label=Befund Knie, 12. Nov. 2026 actionable=True selected=True
+32 291 338 171	id=imaging.picker.row role=button label=Mammografie, Vorbefund aus einer anderen Praxis mit langem Namen, 2. Juni 2024 actionable=True
+32 478 338 63	id=imaging.picker.row role=button label=Laborbericht, 18. Nov. 2026 actionable=True
+32 557 338 63	id=imaging.picker.row role=button label=Entlassbrief, 1. Mai 2024 actionable=True
+125 90 152 20	role=staticText label=Dokumente wählen heading=True
+16 78 44 44	id=BackButton role=button label=Zurück actionable=True
+32 125 37 32	text=Art lines=1
+32 161 136 32	text=Auswählen lines=1
+32 210 80 32	text=Datum lines=1
+44 250 176 35	text=30. Nov. 2026 lines=1
+32 335 338 35	lines=1
+32 386 61 32	text=Seite lines=1
+32 422 170 32	text=Keine Angabe lines=1
+32 517 338 35	lines=1
+32 599 338 35	lines=1
+32 680 338 72	lines=1
+32 699 338 35	text=Optional lines=1
+16 784 370 30	text=Befund und Bilder lines=1
+32 867 147 32	text=Befund Knie lines=1
+32 901 140 29	text=12. Nov. 2026 lines=1
+32 952 231 32	text=Dokumente wählen lines=1
+32 1012 129 32	text=Hochladen lines=1
+122 90 159 20	text=Neue Untersuchung lines=1
+70 149 304 35	lines=1
+70 149 304 35	text=Nach Titel oder Dateiname suchen lines=1
+84 212 147 32	text=Befund Knie lines=1
+84 246 140 29	text=12. Nov. 2026 lines=1
+84 291 286 140	text=Mammografie, Vorbefund aus einer anderen Praxis mit langem Namen lines=4
+84 433 130 29	text=2. Juni 2024 lines=1
+84 478 152 32	text=Laborbericht lines=1
+84 512 140 29	text=18. Nov. 2026 lines=1
+84 557 141 32	text=Entlassbrief lines=1
+84 591 120 29	text=1. Mai 2024 lines=1
+125 90 152 20	text=Dokumente wählen lines=1
+# germanLight
+0 62 402 812	id=imaging.sheet role=other
+32 152 338 44	id=imaging.field.modality role=other
+32 165 22 18	role=staticText label=Art
+269 164 101 20	role=button label=Art value=Auswählen actionable=True
+32 217 338 34	id=imaging.field.date role=other
+32 225 46 18	role=staticText label=Datum
+238 217 132 34	role=button label=30. Nov. 2026 actionable=True
+32 292 338 20	id=imaging.field.bodyPart role=textField actionable=True
+32 332 338 44	id=imaging.field.side role=other
+32 345 36 18	role=staticText label=Seite
+247 344 123 20	role=button label=Seite value=Keine Angabe actionable=True
+32 428 338 20	id=imaging.field.facility role=textField actionable=True
+32 488 338 20	id=imaging.field.requestingDoctor role=textField actionable=True
+32 544 338 42	id=imaging.field.conclusion role=textField label=Optional actionable=True
+16 619 370 15	role=staticText label=Befund und Bilder heading=True
+32 650 286 44	id=imaging.document.row role=staticText label=Befund Knie, 12. Nov. 2026
+326 650 44 44	role=button label=Entfernen actionable=True
+32 710 338 44	id=imaging.documents.pick role=button label=Dokumente wählen actionable=True
+32 770 338 44	id=imaging.documents.upload role=button label=Hochladen actionable=True
+122 90 159 20	role=staticText label=Neue Untersuchung heading=True
+16 78 44 44	id=hl.sheet.close role=button label=Abbrechen actionable=True
+342 78 44 44	id=hl.sheet.confirm role=button label=Hinzufügen actionable=True
+0 62 402 812	id=imaging.picker role=other
+56 156 318 20	role=textField label=Nach Titel oder Dateiname suchen actionable=True
+32 212 338 44	id=imaging.picker.row role=button label=Befund Knie, 12. Nov. 2026 actionable=True selected=True
+32 272 338 44	id=imaging.picker.row role=button label=Mammografie, Vorbefund aus einer anderen Praxis mit langem Namen, 2. Juni 2024 actionable=True
+32 332 338 44	id=imaging.picker.row role=button label=Laborbericht, 18. Nov. 2026 actionable=True
+32 392 338 44	id=imaging.picker.row role=button label=Entlassbrief, 1. Mai 2024 actionable=True
+125 90 152 20	role=staticText label=Dokumente wählen heading=True
+16 78 44 44	id=BackButton role=button label=Zurück actionable=True
+32 165 22 18	text=Art lines=1
+269 164 84 20	text=Auswählen lines=1
+32 225 46 18	text=Datum lines=1
+250 224 108 20	text=30. Nov. 2026 lines=1
+32 292 338 20	lines=1
+32 345 36 18	text=Seite lines=1
+247 344 106 20	text=Keine Angabe lines=1
+32 428 338 20	lines=1
+32 488 338 20	lines=1
+32 544 338 42	lines=1
+32 555 338 20	text=Optional lines=1
+16 619 370 15	text=Befund und Bilder lines=1
+70 655 86 18	text=Befund Knie lines=1
+70 675 78 14	text=12. Nov. 2026 lines=1
+32 723 135 18	text=Dokumente wählen lines=1
+32 783 76 18	text=Hochladen lines=1
+122 90 159 20	text=Neue Untersuchung lines=1
+56 156 318 20	lines=1
+56 156 318 20	text=Nach Titel oder Dateiname suchen lines=1
+68 217 86 18	text=Befund Knie lines=1
+68 237 78 14	text=12. Nov. 2026 lines=1
+68 277 302 18	text=Mammografie, Vorbefund aus einer anderen Praxis mit langem Namen lines=1
+68 297 71 14	text=2. Juni 2024 lines=1
+68 337 91 18	text=Laborbericht lines=1
+68 357 78 14	text=18. Nov. 2026 lines=1
+68 397 84 18	text=Entlassbrief lines=1
+68 417 65 14	text=1. Mai 2024 lines=1
+125 90 152 20	text=Dokumente wählen lines=1
+# koreanLight
+0 62 402 812	id=imaging.sheet role=other
+32 152 338 44	id=imaging.field.modality role=other
+32 163 28 22	role=staticText label=종류
+322 162 48 25	role=button label=종류 value=선택 actionable=True
+32 217 338 34	id=imaging.field.date role=other
+32 223 28 22	role=staticText label=날짜
+217 217 153 34	role=button label=2026년 11월 30일 actionable=True
+32 294 338 20	id=imaging.field.bodyPart role=textField actionable=True
+32 332 338 44	id=imaging.field.side role=other
+32 343 28 22	role=staticText label=방향
+287 342 83 25	role=button label=방향 value=해당 없음 actionable=True
+32 430 338 20	id=imaging.field.facility role=textField actionable=True
+32 490 338 20	id=imaging.field.requestingDoctor role=textField actionable=True
+32 548 338 42	id=imaging.field.conclusion role=textField label=선택 사항 actionable=True
+16 622 370 19	role=staticText label=판독지와 영상 heading=True
+32 657 286 44	id=imaging.document.row role=staticText label=Befund Knie, 2026년 11월 12일
+326 657 44 44	role=button label=삭제 actionable=True
+32 717 338 44	id=imaging.documents.pick role=button label=문서에서 선택 actionable=True
+32 777 338 44	id=imaging.documents.upload role=button label=올리기 actionable=True
+175 87 51 25	role=staticText label=새 검사 heading=True
+16 78 44 44	id=hl.sheet.close role=button label=취소 actionable=True
+342 78 44 44	id=hl.sheet.confirm role=button label=추가 actionable=True
+0 62 402 812	id=imaging.picker role=other
+56 154 318 25	role=textField label=제목 또는 파일 이름으로 검색 actionable=True
+32 212 338 44	id=imaging.picker.row role=button label=Befund Knie, 2026년 11월 12일 actionable=True selected=True
+32 272 338 44	id=imaging.picker.row role=button label=Mammografie, Vorbefund aus einer anderen Praxis mit langem Namen, 2024년 6월 2일 actionable=True
+32 332 338 44	id=imaging.picker.row role=button label=Laborbericht, 2026년 11월 18일 actionable=True
+32 392 338 44	id=imaging.picker.row role=button label=Entlassbrief, 2024년 5월 1일 actionable=True
+152 87 98 25	role=staticText label=문서에서 선택 heading=True
+16 78 44 44	id=BackButton role=button label=뒤로 actionable=True
+32 163 28 22	text=종류 lines=1
+322 162 32 25	text=선택 lines=1
+32 223 28 22	text=날짜 lines=1
+229 222 129 25	text=2026년 11월 30일 lines=1
+32 294 338 20	lines=1
+32 343 28 22	text=방향 lines=1
+287 342 67 25	text=해당 없음 lines=1
+32 430 338 20	lines=1
+32 490 338 20	lines=1
+32 548 338 42	lines=1
+32 557 338 25	text=선택 사항 lines=1
+16 622 370 19	text=판독지와 영상 lines=1
+70 660 86 18	text=Befund Knie lines=1
+70 680 92 18	text=2026년 11월 12일 lines=1
+32 728 87 22	text=문서에서 선택 lines=1
+32 788 42 22	text=올리기 lines=1
+175 87 51 25	text=새 검사 lines=1
+56 154 318 25	lines=1
+56 154 318 25	text=제목 또는 파일 이름으로 검색 lines=1
+68 215 86 18	text=Befund Knie lines=1
+68 235 92 18	text=2026년 11월 12일 lines=1
+68 275 302 18	text=Mammografie, Vorbefund aus einer anderen Praxis mit langem Namen lines=1
+68 295 85 18	text=2024년 6월 2일 lines=1
+68 335 91 18	text=Laborbericht lines=1
+68 355 92 18	text=2026년 11월 18일 lines=1
+68 395 84 18	text=Entlassbrief lines=1
+68 415 82 18	text=2024년 5월 1일 lines=1
+152 87 98 25	text=문서에서 선택 lines=1

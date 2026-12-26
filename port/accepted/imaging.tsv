@@ -1,0 +1,96 @@
+# englishDark
+0 0 402 874	id=imaging.screen role=other
+16 152 370 15	role=staticText label=2026 heading=True
+32 183 338 44	id=imaging.list.row role=button label=MRI, Knie right, Nov 12, 2026, Radiologie am Park, 2 files actionable=True actions=['Delete', 'Edit exam']
+32 243 338 44	id=imaging.list.row role=button label=Ultrasound, Schilddrüse, Mar 3, 2026, Hausarztpraxis actionable=True actions=['Delete', 'Edit exam']
+16 319 370 15	role=staticText label=2025 heading=True
+32 351 338 44	id=imaging.list.row role=button label=X-ray, Handgelenk left, Sep 21, 2025, 1 file actionable=True actions=['Delete', 'Edit exam']
+32 411 338 44	id=imaging.list.row role=button label=Other imaging, Feb 10, 2025 actionable=True actions=['Delete', 'Edit exam']
+169 74 64 20	role=staticText label=Imaging heading=True
+16 62 44 44	id=BackButton role=button label=Back actionable=True
+342 62 44 44	id=imaging.toolbar.add role=button label=New exam actionable=True
+16 152 370 15	text=2026 lines=1
+70 188 103 18	text=MRI, Knie right lines=1
+70 208 189 14	text=Nov 12, 2026, Radiologie am Park lines=1
+360 196 10 18	text=2 lines=1
+70 248 169 18	text=Ultrasound, Schilddrüse lines=1
+70 268 160 14	text=Mar 3, 2026, Hausarztpraxis lines=1
+16 319 370 15	text=2025 lines=1
+70 356 158 18	text=X-ray, Handgelenk left lines=1
+70 376 73 14	text=Sep 21, 2025 lines=1
+360 364 10 18	text=1 lines=1
+70 416 100 18	text=Other imaging lines=1
+70 436 72 14	text=Feb 10, 2025 lines=1
+169 74 64 20	text=Imaging lines=1
+# germanLargestFont
+0 0 402 874	id=imaging.screen role=other
+16 152 370 30	role=staticText label=2026 heading=True
+32 198 338 166	id=imaging.list.row role=button label=MRT, Knie rechts, 12. Nov. 2026, Radiologie am Park, 2 Dateien actionable=True actions=['Löschen', 'Untersuchung bearbeiten']
+32 380 338 98	id=imaging.list.row role=button label=Ultraschall, Schilddrüse, 3. März 2026, Hausarztpraxis actionable=True actions=['Löschen', 'Untersuchung bearbeiten']
+16 510 370 30	role=staticText label=2025 heading=True
+32 556 338 134	id=imaging.list.row role=button label=Röntgen, Handgelenk links, 21. Sept. 2025, 1 Datei actionable=True actions=['Löschen', 'Untersuchung bearbeiten']
+32 706 338 98	id=imaging.list.row role=button label=Sonstige Bildgebung, 10. Feb. 2025 actionable=True actions=['Löschen', 'Untersuchung bearbeiten']
+155 74 91 20	role=staticText label=Bildgebung heading=True
+16 62 44 44	id=BackButton role=button label=Zurück actionable=True
+342 62 44 44	id=imaging.toolbar.add role=button label=Neue Untersuchung actionable=True
+16 152 370 30	text=2026 lines=1
+32 233 203 32	text=MRT, Knie rechts lines=1
+32 267 338 61	text=12. Nov. 2026, Radiologie am Park lines=2
+32 332 17 32	text=2 lines=1
+32 415 281 32	text=Ultraschall, Schilddrüse lines=1
+32 449 303 29	text=3. März 2026, Hausarztpraxis lines=1
+16 510 370 30	text=2025 lines=1
+32 591 318 32	text=Röntgen, Handgelenk links lines=1
+32 625 148 29	text=21. Sept. 2025 lines=1
+32 658 17 32	text=1 lines=1
+32 741 248 32	text=Sonstige Bildgebung lines=1
+32 775 139 29	text=10. Feb. 2025 lines=1
+155 74 91 20	text=Bildgebung lines=1
+# germanLight
+0 0 402 874	id=imaging.screen role=other
+16 152 370 15	role=staticText label=2026 heading=True
+32 183 338 44	id=imaging.list.row role=button label=MRT, Knie rechts, 12. Nov. 2026, Radiologie am Park, 2 Dateien actionable=True actions=['Löschen', 'Untersuchung bearbeiten']
+32 243 338 44	id=imaging.list.row role=button label=Ultraschall, Schilddrüse, 3. März 2026, Hausarztpraxis actionable=True actions=['Löschen', 'Untersuchung bearbeiten']
+16 319 370 15	role=staticText label=2025 heading=True
+32 351 338 44	id=imaging.list.row role=button label=Röntgen, Handgelenk links, 21. Sept. 2025, 1 Datei actionable=True actions=['Löschen', 'Untersuchung bearbeiten']
+32 411 338 44	id=imaging.list.row role=button label=Sonstige Bildgebung, 10. Feb. 2025 actionable=True actions=['Löschen', 'Untersuchung bearbeiten']
+155 74 91 20	role=staticText label=Bildgebung heading=True
+16 62 44 44	id=BackButton role=button label=Zurück actionable=True
+342 62 44 44	id=imaging.toolbar.add role=button label=Neue Untersuchung actionable=True
+16 152 370 15	text=2026 lines=1
+70 188 120 18	text=MRT, Knie rechts lines=1
+70 208 192 14	text=12. Nov. 2026, Radiologie am Park lines=1
+360 196 10 18	text=2 lines=1
+70 248 166 18	text=Ultraschall, Schilddrüse lines=1
+70 268 167 14	text=3. März 2026, Hausarztpraxis lines=1
+16 319 370 15	text=2025 lines=1
+70 356 187 18	text=Röntgen, Handgelenk links lines=1
+70 376 81 14	text=21. Sept. 2025 lines=1
+360 364 10 18	text=1 lines=1
+70 416 145 18	text=Sonstige Bildgebung lines=1
+70 436 76 14	text=10. Feb. 2025 lines=1
+155 74 91 20	text=Bildgebung lines=1
+# koreanLight
+0 0 402 874	id=imaging.screen role=other
+16 152 370 15	role=staticText label=2026 heading=True
+32 183 338 44	id=imaging.list.row role=button label=MRI, Knie 오른쪽, 2026년 11월 12일, Radiologie am Park, 파일 2개 actionable=True actions=['삭제', '검사 편집']
+32 243 338 44	id=imaging.list.row role=button label=초음파, Schilddrüse, 2026년 3월 3일, Hausarztpraxis actionable=True actions=['삭제', '검사 편집']
+16 319 370 15	role=staticText label=2025 heading=True
+32 351 338 44	id=imaging.list.row role=button label=엑스레이, Handgelenk 왼쪽, 2025년 9월 21일, 파일 1개 actionable=True actions=['삭제', '검사 편집']
+32 411 338 44	id=imaging.list.row role=button label=기타 영상 검사, 2025년 2월 10일 actionable=True actions=['삭제', '검사 편집']
+167 71 67 25	role=staticText label=영상 검사 heading=True
+16 62 44 44	id=BackButton role=button label=뒤로 actionable=True
+342 62 44 44	id=imaging.toolbar.add role=button label=새 검사 actionable=True
+16 152 370 15	text=2026 lines=1
+70 184 112 22	text=MRI, Knie 오른쪽 lines=1
+70 208 207 18	text=2026년 11월 12일, Radiologie am Park lines=1
+360 196 10 18	text=2 lines=1
+70 244 133 22	text=초음파, Schilddrüse lines=1
+70 268 177 18	text=2026년 3월 3일, Hausarztpraxis lines=1
+16 319 370 15	text=2025 lines=1
+70 352 179 22	text=엑스레이, Handgelenk 왼쪽 lines=1
+70 376 89 18	text=2025년 9월 21일 lines=1
+360 364 10 18	text=1 lines=1
+70 412 91 22	text=기타 영상 검사 lines=1
+70 436 89 18	text=2025년 2월 10일 lines=1
+167 71 67 25	text=영상 검사 lines=1

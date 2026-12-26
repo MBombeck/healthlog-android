@@ -1,0 +1,84 @@
+# englishDark
+16 152 370 15	role=staticText label=Merge into LDL-Cholesterin heading=True
+32 183 338 44	id=labs.merge.candidate.ldl2 role=button label=LDL direkt, mg/dl actionable=True
+32 243 338 44	id=labs.merge.candidate.tsh role=button label=TSH, mIU/l actionable=True
+32 303 338 44	id=labs.merge.candidate.crea role=button label=Kreatinin, mg/dl actionable=True
+32 363 338 44	id=labs.merge.candidate.visus role=button label=Visus, rechtes Auge actionable=True
+32 423 338 33	role=staticText label=Pick the markers whose readings should move here. Their names become spellings of this marker.
+32 481 338 44	id=labs.merge.check role=button label=Check merge actionable=True
+128 90 145 20	role=staticText label=Merge biomarkers heading=True
+16 78 44 44	id=hl.sheet.close role=button label=Close actionable=True
+16 152 370 15	text=Merge into LDL-Cholesterin lines=1
+68 188 72 18	text=LDL direkt lines=1
+68 208 32 14	text=mg/dl lines=1
+68 248 30 18	text=TSH lines=1
+68 268 29 14	text=mIU/l lines=1
+68 308 63 18	text=Kreatinin lines=1
+68 328 32 14	text=mg/dl lines=1
+68 376 141 18	text=Visus, rechtes Auge lines=1
+32 423 338 33	text=Pick the markers whose readings should move here. Their names become spellings of this marker. lines=2
+70 494 94 18	text=Check merge lines=1
+128 90 145 20	text=Merge biomarkers lines=1
+# germanLargestFont
+16 152 370 64	role=staticText label=Zusammenlegen in LDL-Cholesterin heading=True
+32 232 338 63	id=labs.merge.candidate.ldl2 role=button label=LDL direkt, mg/dl actionable=True
+32 311 338 63	id=labs.merge.candidate.tsh role=button label=TSH, mIU/l actionable=True
+32 390 338 63	id=labs.merge.candidate.crea role=button label=Kreatinin, mg/dl actionable=True
+32 469 338 44	id=labs.merge.candidate.visus role=button label=Visus, rechtes Auge actionable=True
+32 529 338 134	role=staticText label=Wähle die Marker, deren Messungen hierher wandern. Ihre Namen werden Schreibweisen dieses Markers.
+32 687 338 83	id=labs.merge.check role=button label=Zusammenlegung prüfen actionable=True
+89 90 224 20	role=staticText label=Biomarker zusammenführen heading=True
+16 78 44 44	id=hl.sheet.close role=button label=Schließen actionable=True
+16 152 370 64	text=Zusammenlegen in LDL-Cholesterin lines=2
+84 232 122 32	text=LDL direkt lines=1
+84 267 60 29	text=mg/dl lines=1
+84 311 52 32	text=TSH lines=1
+84 346 54 29	text=mIU/l lines=1
+84 390 107 32	text=Kreatinin lines=1
+84 425 60 29	text=mg/dl lines=1
+84 475 237 32	text=Visus, rechtes Auge lines=1
+32 529 338 134	text=Wähle die Marker, deren Messungen hierher wandern. Ihre Namen werden Schreibweisen dieses Markers. lines=4
+32 738 301 32	text=Zusammenlegung prüfen lines=1
+89 90 224 20	text=Biomarker zusammenführen lines=1
+# germanLight
+16 152 370 15	role=staticText label=Zusammenlegen in LDL-Cholesterin heading=True
+32 183 338 44	id=labs.merge.candidate.ldl2 role=button label=LDL direkt, mg/dl actionable=True
+32 243 338 44	id=labs.merge.candidate.tsh role=button label=TSH, mIU/l actionable=True
+32 303 338 44	id=labs.merge.candidate.crea role=button label=Kreatinin, mg/dl actionable=True
+32 363 338 44	id=labs.merge.candidate.visus role=button label=Visus, rechtes Auge actionable=True
+32 423 338 33	role=staticText label=Wähle die Marker, deren Messungen hierher wandern. Ihre Namen werden Schreibweisen dieses Markers.
+32 481 338 44	id=labs.merge.check role=button label=Zusammenlegung prüfen actionable=True
+89 90 224 20	role=staticText label=Biomarker zusammenführen heading=True
+16 78 44 44	id=hl.sheet.close role=button label=Schließen actionable=True
+16 152 370 15	text=Zusammenlegen in LDL-Cholesterin lines=1
+68 188 72 18	text=LDL direkt lines=1
+68 208 32 14	text=mg/dl lines=1
+68 248 30 18	text=TSH lines=1
+68 268 29 14	text=mIU/l lines=1
+68 308 63 18	text=Kreatinin lines=1
+68 328 32 14	text=mg/dl lines=1
+68 376 141 18	text=Visus, rechtes Auge lines=1
+32 423 338 33	text=Wähle die Marker, deren Messungen hierher wandern. Ihre Namen werden Schreibweisen dieses Markers. lines=2
+70 494 177 18	text=Zusammenlegung prüfen lines=1
+89 90 224 20	text=Biomarker zusammenführen lines=1
+# koreanLight
+16 152 370 19	role=staticText label=LDL-Cholesterin(으)로 병합 heading=True
+32 187 338 44	id=labs.merge.candidate.ldl2 role=button label=LDL direkt, mg/dl actionable=True
+32 247 338 44	id=labs.merge.candidate.tsh role=button label=TSH, mIU/l actionable=True
+32 307 338 44	id=labs.merge.candidate.crea role=button label=Kreatinin, mg/dl actionable=True
+32 367 338 44	id=labs.merge.candidate.visus role=button label=Visus, rechtes Auge actionable=True
+32 427 338 37	role=staticText label=측정값을 이곳으로 옮길 검사 항목을 선택하세요. 선택한 항목의 이름은 이 검사 항목의 표기가 돼요.
+32 488 338 44	id=labs.merge.check role=button label=병합 확인 actionable=True
+136 87 130 25	role=staticText label=바이오마커 합치기 heading=True
+16 78 44 44	id=hl.sheet.close role=button label=닫기 actionable=True
+16 152 370 19	text=LDL-Cholesterin(으)로 병합 lines=1
+68 192 72 18	text=LDL direkt lines=1
+68 212 32 14	text=mg/dl lines=1
+68 252 30 18	text=TSH lines=1
+68 272 29 14	text=mIU/l lines=1
+68 312 63 18	text=Kreatinin lines=1
+68 332 32 14	text=mg/dl lines=1
+68 380 141 18	text=Visus, rechtes Auge lines=1
+32 427 338 37	text=측정값을 이곳으로 옮길 검사 항목을 선택하세요. 선택한 항목의 이름은 이 검사 항목의 표기가 돼요. lines=2
+70 499 59 22	text=병합 확인 lines=1
+136 87 130 25	text=바이오마커 합치기 lines=1

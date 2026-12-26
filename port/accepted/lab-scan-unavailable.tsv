@@ -1,0 +1,36 @@
+# englishDark
+0 62 402 812	id=labs.scan.refusal role=other
+134 461 134 20	role=staticText label=Scan a lab report heading=True
+56 489 289 18	role=staticText label=Reading a report is not available right now.
+141 90 121 20	role=staticText label=Scan lab report heading=True
+16 78 44 44	id=hl.sheet.close role=button label=Close actionable=True
+134 461 134 20	text=Scan a lab report lines=1
+56 489 289 18	text=Reading a report is not available right now. lines=1
+141 90 121 20	text=Scan lab report lines=1
+# germanLargestFont
+0 62 402 812	id=labs.scan.refusal role=other
+58 429 287 35	role=staticText label=Laborbericht scannen heading=True
+16 471 370 68	role=staticText label=Das Lesen eines Berichts ist gerade nicht verfügbar.
+114 90 174 20	role=staticText label=Laborbericht scannen heading=True
+16 78 44 44	id=hl.sheet.close role=button label=Schließen actionable=True
+58 429 287 35	text=Laborbericht scannen lines=1
+16 471 370 68	text=Das Lesen eines Berichts ist gerade nicht verfügbar. lines=2
+114 90 174 20	text=Laborbericht scannen lines=1
+# germanLight
+0 62 402 812	id=labs.scan.refusal role=other
+114 461 174 20	role=staticText label=Laborbericht scannen heading=True
+23 489 355 18	role=staticText label=Das Lesen eines Berichts ist gerade nicht verfügbar.
+114 90 174 20	role=staticText label=Laborbericht scannen heading=True
+16 78 44 44	id=hl.sheet.close role=button label=Schließen actionable=True
+114 461 174 20	text=Laborbericht scannen lines=1
+23 489 355 18	text=Das Lesen eines Berichts ist gerade nicht verfügbar. lines=1
+114 90 174 20	text=Laborbericht scannen lines=1
+# koreanLight
+0 62 402 812	id=labs.scan.refusal role=other
+142 457 118 25	role=staticText label=검사 결과지 스캔 heading=True
+80 490 243 22	role=staticText label=지금은 결과지 읽기를 사용할 수 없어요.
+142 87 118 25	role=staticText label=검사 결과지 스캔 heading=True
+16 78 44 44	id=hl.sheet.close role=button label=닫기 actionable=True
+142 457 118 25	text=검사 결과지 스캔 lines=1
+80 490 243 22	text=지금은 결과지 읽기를 사용할 수 없어요. lines=1
+142 87 118 25	text=검사 결과지 스캔 lines=1

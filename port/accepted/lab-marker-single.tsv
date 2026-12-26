@@ -1,0 +1,144 @@
+# englishDark
+16 128 55 41	id=insights.page.header.title.biomarker role=staticText label=INR heading=True
+342 128 44 44	id=biomarker.detail.info role=button label=About INR actionable=True
+16 196 370 20	role=staticText label=Latest measurement heading=True
+16 224 370 132	role=other label=1.02, In range, Taken last week, Nov 18, 2026, Reference range 0.85 to 1.15
+16 380 370 20	role=staticText label=Assessment heading=True
+32 424 338 18	role=staticText label=Reference range, 0.85 to 1.15
+32 446 338 18	role=staticText label=In range, 1 of 1
+32 476 270 14	role=staticText label=Reference range as printed on your lab report.
+310 472 60 22	id=sources.labReferenceRanges role=button label=Sources and method actionable=True
+16 534 370 20	role=staticText label=Latest values heading=True
+16 562 370 120	id=biomarker.detail.latestValues role=other
+32 570 338 44	id=biomarker.detail.latest.i1 role=button label=In range actionable=True
+32 630 338 44	id=biomarker.detail.showAll role=button label=Show all measurements, 1 entry in the period actionable=True
+16 62 44 44	id=BackButton role=button label=Back actionable=True
+16 128 55 41	text=INR
+16 128 55 41	text=INR lines=1
+16 196 370 20	text=Latest measurement lines=1
+32 240 77 41	text=1.02 lines=1
+323 240 47 14	text=In range lines=1
+32 289 172 14	text=Taken last week, Nov 18, 2026 lines=1
+107 327 24 13	text=0.85 lines=1
+274 327 19 13	text=1.15 lines=1
+16 380 370 20	text=Assessment lines=1
+32 424 117 18	text=Reference range lines=1
+281 424 89 18	text=0.85 to 1.15 lines=1
+32 446 58 18	text=In range lines=1
+328 446 42 18	text=1 of 1 lines=1
+32 476 270 14	text=Reference range as printed on your lab report. lines=1
+324 476 46 14	text=Sources lines=1
+16 534 370 20	text=Latest values lines=1
+32 583 92 18	text=Nov 18, 2026 lines=1
+313 575 34 18	text=1.02 lines=1
+300 595 47 14	text=In range lines=1
+32 635 167 18	text=Show all measurements lines=1
+32 655 112 14	text=1 entry in the period lines=1
+# germanLargestFont
+16 128 67 49	id=insights.page.header.title.biomarker role=staticText label=INR heading=True
+322 185 64 64	id=biomarker.detail.info role=button label=Info zu INR actionable=True
+16 273 370 35	role=staticText label=Letzte Messung heading=True
+16 316 370 233	role=other label=1,02, Im Bereich, Erhoben letzte Woche, 18. Nov. 2026, Referenzbereich 0,85 bis 1,15
+16 573 370 35	role=staticText label=Einordnung heading=True
+32 632 338 67	role=staticText label=Referenzbereich, 0,85 bis 1,15
+32 702 338 67	role=staticText label=Im Bereich, 1 von 1
+32 777 298 29	role=staticText label=Referenzbereich laut Befund.
+32 810 105 37	id=sources.labReferenceRanges role=button label=Quellen und Methode actionable=True
+16 886 370 35	role=staticText label=Letzte Werte heading=True
+16 929 370 194	id=biomarker.detail.latestValues role=other
+32 937 338 99	id=biomarker.detail.latest.i1 role=button label=Im Bereich actionable=True
+32 1052 338 63	id=biomarker.detail.showAll role=button label=Alle Messungen anzeigen, 1 Eintrag im Zeitraum actionable=True
+16 62 44 44	id=BackButton role=button label=Zurück actionable=True
+16 128 67 49	text=INR
+16 128 67 49	text=INR lines=1
+16 273 370 35	text=Letzte Messung lines=1
+32 332 93 49	text=1,02 lines=1
+61 385 113 29	text=Im Bereich lines=1
+32 422 338 61	text=Erhoben letzte Woche, 18. Nov. 2026 lines=2
+97 507 44 26	text=0,85 lines=1
+267 507 33 26	text=1,15 lines=1
+16 573 370 35	text=Einordnung lines=1
+32 632 195 32	text=Referenzbereich lines=1
+32 666 165 32	text=0,85 bis 1,15 lines=1
+32 702 127 32	text=Im Bereich lines=1
+32 737 92 32	text=1 von 1 lines=1
+32 777 298 29	text=Referenzbereich laut Befund. lines=1
+58 814 79 29	text=Quellen lines=1
+16 886 370 35	text=Letzte Werte lines=1
+32 937 161 32	text=18. Nov. 2026 lines=1
+32 973 59 32	text=1,02 lines=1
+61 1008 113 29	text=Im Bereich lines=1
+32 1052 305 32	text=Alle Messungen anzeigen lines=1
+32 1087 216 29	text=1 Eintrag im Zeitraum lines=1
+# germanLight
+16 128 55 41	id=insights.page.header.title.biomarker role=staticText label=INR heading=True
+342 128 44 44	id=biomarker.detail.info role=button label=Info zu INR actionable=True
+16 196 370 20	role=staticText label=Letzte Messung heading=True
+16 224 370 132	role=other label=1,02, Im Bereich, Erhoben letzte Woche, 18. Nov. 2026, Referenzbereich 0,85 bis 1,15
+16 380 370 20	role=staticText label=Einordnung heading=True
+32 424 338 18	role=staticText label=Referenzbereich, 0,85 bis 1,15
+32 446 338 18	role=staticText label=Im Bereich, 1 von 1
+32 476 273 14	role=staticText label=Referenzbereich laut Befund.
+313 472 57 22	id=sources.labReferenceRanges role=button label=Quellen und Methode actionable=True
+16 534 370 20	role=staticText label=Letzte Werte heading=True
+16 562 370 120	id=biomarker.detail.latestValues role=other
+32 570 338 44	id=biomarker.detail.latest.i1 role=button label=Im Bereich actionable=True
+32 630 338 44	id=biomarker.detail.showAll role=button label=Alle Messungen anzeigen, 1 Eintrag im Zeitraum actionable=True
+16 62 44 44	id=BackButton role=button label=Zurück actionable=True
+16 128 55 41	text=INR
+16 128 55 41	text=INR lines=1
+16 196 370 20	text=Letzte Messung lines=1
+32 240 77 41	text=1,02 lines=1
+309 240 61 14	text=Im Bereich lines=1
+32 289 208 14	text=Erhoben letzte Woche, 18. Nov. 2026 lines=1
+107 327 24 13	text=0,85 lines=1
+274 327 19 13	text=1,15 lines=1
+16 380 370 20	text=Einordnung lines=1
+32 424 116 18	text=Referenzbereich lines=1
+274 424 96 18	text=0,85 bis 1,15 lines=1
+32 446 75 18	text=Im Bereich lines=1
+316 446 54 18	text=1 von 1 lines=1
+32 476 273 14	text=Referenzbereich laut Befund. lines=1
+327 476 43 14	text=Quellen lines=1
+16 534 370 20	text=Letzte Werte lines=1
+32 583 96 18	text=18. Nov. 2026 lines=1
+313 575 34 18	text=1,02 lines=1
+286 595 61 14	text=Im Bereich lines=1
+32 635 181 18	text=Alle Messungen anzeigen lines=1
+32 655 118 14	text=1 Eintrag im Zeitraum lines=1
+# koreanLight
+16 128 55 41	id=insights.page.header.title.biomarker role=staticText label=INR heading=True
+342 128 44 44	id=biomarker.detail.info role=button label=INR 정보 actionable=True
+16 196 370 25	role=staticText label=최근 측정값 heading=True
+16 229 370 136	role=other label=1.02, 범위 내, 지난주, 2026년 11월 18일 측정, 참고 범위 0.85~1.15
+16 388 370 25	role=staticText label=평가 heading=True
+32 437 338 22	role=staticText label=참고 범위, 0.85~1.15
+32 463 338 22	role=staticText label=범위 내, 1개 중 1개
+32 497 294 18	role=staticText label=검사 결과지에 인쇄된 참고 범위예요.
+334 493 36 26	id=sources.labReferenceRanges role=button label=출처 및 방법 actionable=True
+16 559 370 25	role=staticText label=최근 값 heading=True
+16 592 370 120	id=biomarker.detail.latestValues role=other
+32 600 338 44	id=biomarker.detail.latest.i1 role=button label=범위 내 actionable=True
+32 660 338 44	id=biomarker.detail.showAll role=button label=모든 측정값 보기, 기간 내 기록 1개 actionable=True
+16 62 44 44	id=BackButton role=button label=뒤로 actionable=True
+16 128 55 41	text=INR
+16 128 55 41	text=INR lines=1
+16 196 370 25	text=최근 측정값 lines=1
+32 245 77 41	text=1.02 lines=1
+333 245 37 18	text=범위 내 lines=1
+32 293 158 18	text=지난주, 2026년 11월 18일 측정 lines=1
+107 335 24 13	text=0.85 lines=1
+274 335 19 13	text=1.15 lines=1
+16 388 370 25	text=평가 lines=1
+32 437 59 22	text=참고 범위 lines=1
+293 440 77 18	text=0.85~1.15 lines=1
+32 463 46 22	text=범위 내 lines=1
+301 463 69 22	text=1개 중 1개 lines=1
+32 497 294 18	text=검사 결과지에 인쇄된 참고 범위예요. lines=1
+347 497 23 18	text=출처 lines=1
+16 559 370 25	text=최근 값 lines=1
+32 611 114 22	text=2026년 11월 18일 lines=1
+313 603 34 18	text=1.02 lines=1
+310 623 37 18	text=범위 내 lines=1
+32 661 105 22	text=모든 측정값 보기 lines=1
+32 685 83 18	text=기간 내 기록 1개 lines=1

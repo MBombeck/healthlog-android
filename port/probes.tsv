@@ -209,3 +209,9 @@ unshown	*	customMetric.detail.gear	an entry of the menu behind customMetric.deta
 unshown	*	measure-sheet.last-value	both lines are read as one element; its words stand in measure-weight-far
 unshown	*	measure-sheet.last-value.deviates	both lines are read as one element; its words stand in measure-weight-far
 unshown	*	SleepNightSplit+Presentation	its words come with a value; measurements-list-sleep shows them
+restless	lab-marker*	screens.labs.Chart*	a line glides to its new points by composing the chart with those of each frame, as on the metric pages, and goes with them
+restless	lab-marker*	designsystem.HLChart*	a line glides to its new points by composing the chart with those of each frame, as on the metric pages, and goes with them
+restless	lab-marker*	designsystem.hlChartScrub*	a line glides to its new points by composing the chart with those of each frame, as on the metric pages, and goes with them
+restless	lab-marker*	designsystem.Text (*	a line glides to its new points by composing the chart with those of each frame, as on the metric pages, and goes with them
+silent	lab-scan*	Button labs.scan.capture	the photo is written through the file provider of the app, which a test of this module does not have
+silent	labs-menu	Button labs.toolbar.more	the capture has opened the menu already; labs touches the button closed

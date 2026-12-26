@@ -1,0 +1,116 @@
+# englishDark
+16 136 370 20	role=staticText label=Measurement heading=True
+16 164 370 95	role=other label=negativ, No range, Nov 18, 2026
+16 283 370 20	role=staticText label=Details heading=True
+32 327 338 18	role=staticText label=Panel, Lipids
+32 349 338 18	role=staticText label=Source, Entered by you
+32 415 338 18	role=staticText label=Note heading=True
+32 457 317 18	role=staticText label=Nüchtern abgenommen, am Vortag kein Sport.
+32 523 338 18	role=staticText label=Related heading=True
+32 562 338 44	id=related.row.medication role=button label=Medication, Vitamin D3 actionable=True
+32 622 338 44	id=related.row.document role=button label=Document, Laborbericht, Nov 18, 2026 actionable=True
+151 74 100 20	role=staticText label=Nitrit im Urin heading=True
+16 62 44 44	id=BackButton role=button label=Back actionable=True
+342 62 44 44	id=labs.detail.menu role=button label=More actionable=True
+16 136 370 20	text=Measurement lines=1
+32 180 125 41	text=negativ lines=1
+32 229 75 14	text=Nov 18, 2026 lines=1
+16 283 370 20	text=Details lines=1
+32 327 39 18	text=Panel lines=1
+327 327 43 18	text=Lipids lines=1
+32 349 50 18	text=Source lines=1
+262 349 108 18	text=Entered by you lines=1
+32 415 338 18	text=Note lines=1
+32 457 317 18	text=Nüchtern abgenommen, am Vortag kein Sport. lines=1
+32 523 338 18	text=Related lines=1
+70 575 77 18	text=Vitamin D3 lines=1
+70 627 91 18	text=Laborbericht lines=1
+70 647 75 14	text=Nov 18, 2026 lines=1
+151 74 100 20	text=Nitrit im Urin lines=1
+# germanLargestFont
+16 136 370 35	role=staticText label=Messwert heading=True
+16 179 370 118	role=other label=negativ, Kein Bereich, 18. Nov. 2026
+16 321 370 35	role=staticText label=Details heading=True
+32 379 338 67	role=staticText label=Panel, Lipide
+32 450 338 67	role=staticText label=Quelle, Von dir eingetragen
+32 565 64 32	role=staticText label=Notiz heading=True
+32 621 338 68	role=staticText label=Nüchtern abgenommen, am Vortag kein Sport.
+32 738 121 32	role=staticText label=Verknüpft heading=True
+32 790 338 70	id=related.row.medication role=button label=Medikament, Vitamin D3 actionable=True
+32 877 338 100	id=related.row.document role=button label=Dokument, Laborbericht, 18. Nov. 2026 actionable=True
+151 74 100 20	role=staticText label=Nitrit im Urin heading=True
+16 62 44 44	id=BackButton role=button label=Zurück actionable=True
+342 62 44 44	id=labs.detail.menu role=button label=Mehr actionable=True
+16 136 370 35	text=Messwert lines=1
+32 195 150 49	text=negativ lines=1
+32 252 140 29	text=18. Nov. 2026 lines=1
+16 321 370 35	text=Details lines=1
+32 379 66 32	text=Panel lines=1
+32 414 74 32	text=Lipide lines=1
+32 450 77 32	text=Quelle lines=1
+32 484 240 32	text=Von dir eingetragen lines=1
+32 565 64 32	text=Notiz lines=1
+32 621 338 68	text=Nüchtern abgenommen, am Vortag kein Sport. lines=2
+32 738 121 32	text=Verknüpft lines=1
+32 828 133 32	text=Vitamin D3 lines=1
+32 914 152 32	text=Laborbericht lines=1
+32 948 140 29	text=18. Nov. 2026 lines=1
+151 74 100 20	text=Nitrit im Urin lines=1
+# germanLight
+16 136 370 20	role=staticText label=Messwert heading=True
+16 164 370 95	role=other label=negativ, Kein Bereich, 18. Nov. 2026
+16 283 370 20	role=staticText label=Details heading=True
+32 327 338 18	role=staticText label=Panel, Lipide
+32 349 338 18	role=staticText label=Quelle, Von dir eingetragen
+32 415 338 18	role=staticText label=Notiz heading=True
+32 457 317 18	role=staticText label=Nüchtern abgenommen, am Vortag kein Sport.
+32 523 338 18	role=staticText label=Verknüpft heading=True
+32 562 338 44	id=related.row.medication role=button label=Medikament, Vitamin D3 actionable=True
+32 622 338 44	id=related.row.document role=button label=Dokument, Laborbericht, 18. Nov. 2026 actionable=True
+151 74 100 20	role=staticText label=Nitrit im Urin heading=True
+16 62 44 44	id=BackButton role=button label=Zurück actionable=True
+342 62 44 44	id=labs.detail.menu role=button label=Mehr actionable=True
+16 136 370 20	text=Messwert lines=1
+32 180 125 41	text=negativ lines=1
+32 229 78 14	text=18. Nov. 2026 lines=1
+16 283 370 20	text=Details lines=1
+32 327 39 18	text=Panel lines=1
+326 327 44 18	text=Lipide lines=1
+32 349 45 18	text=Quelle lines=1
+228 349 142 18	text=Von dir eingetragen lines=1
+32 415 338 18	text=Notiz lines=1
+32 457 317 18	text=Nüchtern abgenommen, am Vortag kein Sport. lines=1
+32 523 338 18	text=Verknüpft lines=1
+70 575 77 18	text=Vitamin D3 lines=1
+70 627 91 18	text=Laborbericht lines=1
+70 647 78 14	text=18. Nov. 2026 lines=1
+151 74 100 20	text=Nitrit im Urin lines=1
+# koreanLight
+16 136 370 25	role=staticText label=측정 heading=True
+16 169 370 99	role=other label=negativ, 범위 없음, 2026년 11월 18일
+16 291 370 25	role=staticText label=세부 정보 heading=True
+32 340 338 22	role=staticText label=패널, 지질
+32 366 338 22	role=staticText label=출처, 직접 입력함
+32 436 338 22	role=staticText label=메모 heading=True
+32 482 317 18	role=staticText label=Nüchtern abgenommen, am Vortag kein Sport.
+32 548 338 22	role=staticText label=관련 항목 heading=True
+32 591 338 44	id=related.row.medication role=button label=약, Vitamin D3 actionable=True
+32 651 338 44	id=related.row.document role=button label=문서, Laborbericht, 2026년 11월 18일 actionable=True
+151 74 100 20	role=staticText label=Nitrit im Urin heading=True
+16 62 44 44	id=BackButton role=button label=뒤로 actionable=True
+342 62 44 44	id=labs.detail.menu role=button label=더 보기 actionable=True
+16 136 370 25	text=측정 lines=1
+32 185 125 41	text=negativ lines=1
+32 233 92 18	text=2026년 11월 18일 lines=1
+16 291 370 25	text=세부 정보 lines=1
+32 340 28 22	text=패널 lines=1
+342 340 28 22	text=지질 lines=1
+32 366 28 22	text=출처 lines=1
+297 366 73 22	text=직접 입력함 lines=1
+32 436 338 22	text=메모 lines=1
+32 482 317 18	text=Nüchtern abgenommen, am Vortag kein Sport. lines=1
+32 548 338 22	text=관련 항목 lines=1
+70 604 77 18	text=Vitamin D3 lines=1
+70 654 91 18	text=Laborbericht lines=1
+70 674 92 18	text=2026년 11월 18일 lines=1
+151 74 100 20	text=Nitrit im Urin lines=1

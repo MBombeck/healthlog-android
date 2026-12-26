@@ -1,0 +1,72 @@
+# englishDark
+32 152 338 33	role=staticText label=Values entered in one of these units are saved converted into mg/dl. heading=True
+32 213 286 20	role=staticText label=1 mmol/l = 38.67 mg/dl
+326 201 44 44	role=button label=Remove actionable=True
+32 297 338 20	id=labs.units.unitField role=textField label=e.g. mil/mm3 actionable=True
+32 357 338 20	id=labs.units.factorField role=textField label=Factor actionable=True
+32 397 338 44	id=labs.units.add role=button label=Add unit actionable=True
+137 90 129 20	role=staticText label=LDL-Cholesterin heading=True
+16 78 44 44	id=hl.sheet.close role=button label=Cancel actionable=True
+342 78 44 44	id=hl.sheet.confirm role=button label=Save actionable=True
+32 152 338 33	text=Values entered in one of these units are saved converted into mg/dl. lines=2
+32 213 286 20	text=1 mmol/l = 38.67 mg/dl lines=1
+32 297 338 20	lines=1
+32 297 338 20	text=e.g. mil/mm3 lines=1
+32 357 338 20	lines=1
+32 357 338 20	text=Factor lines=1
+70 410 59 18	text=Add unit lines=1
+137 90 129 20	text=LDL-Cholesterin lines=1
+# germanLargestFont
+32 152 338 99	role=staticText label=Werte in einer dieser Einheiten werden in mg/dl umgerechnet gespeichert. heading=True
+32 272 286 35	role=staticText label=1 mmol/l = 38,67 mg/dl
+326 267 44 44	role=button label=Entfernen actionable=True
+32 374 338 35	id=labs.units.unitField role=textField label=z. B. mil/mm3 actionable=True
+32 455 338 35	id=labs.units.factorField role=textField label=Faktor actionable=True
+32 506 338 83	id=labs.units.add role=button label=Einheit hinzufügen actionable=True
+137 90 129 20	role=staticText label=LDL-Cholesterin heading=True
+16 78 44 44	id=hl.sheet.close role=button label=Abbrechen actionable=True
+342 78 44 44	id=hl.sheet.confirm role=button label=Speichern actionable=True
+32 152 338 99	text=Werte in einer dieser Einheiten werden in mg/dl umgerechnet gespeichert. lines=3
+32 272 286 35	text=1 mmol/l = 38,67 mg/dl lines=1
+32 374 338 35	lines=1
+32 374 338 35	text=z. B. mil/mm3 lines=1
+32 455 338 35	lines=1
+32 455 338 35	text=Faktor lines=1
+32 556 223 32	text=Einheit hinzufügen lines=1
+137 90 129 20	text=LDL-Cholesterin lines=1
+# germanLight
+32 152 338 33	role=staticText label=Werte in einer dieser Einheiten werden in mg/dl umgerechnet gespeichert. heading=True
+32 213 286 20	role=staticText label=1 mmol/l = 38,67 mg/dl
+326 201 44 44	role=button label=Entfernen actionable=True
+32 297 338 20	id=labs.units.unitField role=textField label=z. B. mil/mm3 actionable=True
+32 357 338 20	id=labs.units.factorField role=textField label=Faktor actionable=True
+32 397 338 44	id=labs.units.add role=button label=Einheit hinzufügen actionable=True
+137 90 129 20	role=staticText label=LDL-Cholesterin heading=True
+16 78 44 44	id=hl.sheet.close role=button label=Abbrechen actionable=True
+342 78 44 44	id=hl.sheet.confirm role=button label=Speichern actionable=True
+32 152 338 33	text=Werte in einer dieser Einheiten werden in mg/dl umgerechnet gespeichert. lines=2
+32 213 286 20	text=1 mmol/l = 38,67 mg/dl lines=1
+32 297 338 20	lines=1
+32 297 338 20	text=z. B. mil/mm3 lines=1
+32 357 338 20	lines=1
+32 357 338 20	text=Faktor lines=1
+70 410 131 18	text=Einheit hinzufügen lines=1
+137 90 129 20	text=LDL-Cholesterin lines=1
+# koreanLight
+32 152 301 19	role=staticText label=이 단위로 입력한 값은 mg/dl(으)로 환산되어 저장돼요. heading=True
+32 199 286 20	role=staticText label=1 mmol/l = 38.67 mg/dl
+326 187 44 44	role=button label=삭제 actionable=True
+32 283 338 25	id=labs.units.unitField role=textField label=예: mil/mm3 actionable=True
+32 344 338 25	id=labs.units.factorField role=textField label=계수 actionable=True
+32 385 338 44	id=labs.units.add role=button label=단위 추가 actionable=True
+137 90 129 20	role=staticText label=LDL-Cholesterin heading=True
+16 78 44 44	id=hl.sheet.close role=button label=취소 actionable=True
+342 78 44 44	id=hl.sheet.confirm role=button label=저장 actionable=True
+32 152 301 19	text=이 단위로 입력한 값은 mg/dl(으)로 환산되어 저장돼요. lines=1
+32 199 286 20	text=1 mmol/l = 38.67 mg/dl lines=1
+32 283 338 25	lines=1
+32 283 338 25	text=예: mil/mm3 lines=1
+32 344 338 25	lines=1
+32 344 338 25	text=계수 lines=1
+70 396 59 22	text=단위 추가 lines=1
+137 90 129 20	text=LDL-Cholesterin lines=1

@@ -1,0 +1,60 @@
+# englishDark
+16 144 370 271	id=labs.merge.done role=other
+16 152 370 15	role=staticText label=Merged heading=True
+32 184 338 42	role=staticText label=3 readings moved here, 0 of them converted.
+32 255 302 20	role=staticText label=New spellings of this marker: LDL direkt
+32 315 329 20	role=staticText label=The marker took over the panel “Hausarzt”.
+32 363 338 44	id=labs.merge.done.close role=button label=Done actionable=True
+128 90 145 20	role=staticText label=Merge biomarkers heading=True
+16 78 44 44	id=hl.sheet.close role=button label=Close actionable=True
+16 152 370 15	text=Merged lines=1
+32 184 338 42	text=3 readings moved here, 0 of them converted. lines=2
+32 255 302 20	text=New spellings of this marker: LDL direkt lines=1
+32 315 329 20	text=The marker took over the panel “Hausarzt”. lines=1
+70 376 37 18	text=Done lines=1
+128 90 145 20	text=Merge biomarkers lines=1
+# germanLargestFont
+16 144 370 447	id=labs.merge.done role=other
+16 152 370 30	role=staticText label=Zusammengelegt heading=True
+32 197 338 110	role=staticText label=3 Messungen sind hierher gewandert, davon 0 umgerechnet.
+32 323 338 72	role=staticText label=Neue Schreibweisen dieses Markers: LDL direkt
+32 412 338 72	role=staticText label=Der Marker hat das Panel „Hausarzt“ übernommen.
+32 500 338 83	id=labs.merge.done.close role=button label=Fertig actionable=True
+89 90 224 20	role=staticText label=Biomarker zusammenführen heading=True
+16 78 44 44	id=hl.sheet.close role=button label=Schließen actionable=True
+16 152 370 30	text=Zusammengelegt lines=1
+32 197 338 110	text=3 Messungen sind hierher gewandert, davon 0 umgerechnet. lines=3
+32 323 338 72	text=Neue Schreibweisen dieses Markers: LDL direkt lines=2
+32 412 338 72	text=Der Marker hat das Panel „Hausarzt“ übernommen. lines=2
+32 551 70 32	text=Fertig lines=1
+89 90 224 20	text=Biomarker zusammenführen lines=1
+# germanLight
+16 144 370 271	id=labs.merge.done role=other
+16 152 370 15	role=staticText label=Zusammengelegt heading=True
+32 184 338 42	role=staticText label=3 Messungen sind hierher gewandert, davon 0 umgerechnet.
+32 244 338 42	role=staticText label=Neue Schreibweisen dieses Markers: LDL direkt
+32 304 338 42	role=staticText label=Der Marker hat das Panel „Hausarzt“ übernommen.
+32 363 338 44	id=labs.merge.done.close role=button label=Fertig actionable=True
+89 90 224 20	role=staticText label=Biomarker zusammenführen heading=True
+16 78 44 44	id=hl.sheet.close role=button label=Schließen actionable=True
+16 152 370 15	text=Zusammengelegt lines=1
+32 184 338 42	text=3 Messungen sind hierher gewandert, davon 0 umgerechnet. lines=2
+32 244 338 42	text=Neue Schreibweisen dieses Markers: LDL direkt lines=2
+32 304 338 42	text=Der Marker hat das Panel „Hausarzt“ übernommen. lines=2
+70 376 41 18	text=Fertig lines=1
+89 90 224 20	text=Biomarker zusammenführen lines=1
+# koreanLight
+16 144 370 281	id=labs.merge.done role=other
+16 152 370 19	role=staticText label=병합됨 heading=True
+32 187 338 47	role=staticText label=측정값 3개가 이곳으로 옮겨졌고, 그중 0개는 변환됐어요.
+32 259 244 25	role=staticText label=이 검사 항목의 새 표기: LDL direkt
+32 310 338 47	role=staticText label=이 검사 항목이 패널 “Hausarzt”을(를) 이어받았어요.
+32 373 338 44	id=labs.merge.done.close role=button label=완료 actionable=True
+136 87 130 25	role=staticText label=바이오마커 합치기 heading=True
+16 78 44 44	id=hl.sheet.close role=button label=닫기 actionable=True
+16 152 370 19	text=병합됨 lines=1
+32 187 338 47	text=측정값 3개가 이곳으로 옮겨졌고, 그중 0개는 변환됐어요. lines=2
+32 259 244 25	text=이 검사 항목의 새 표기: LDL direkt lines=1
+32 310 338 47	text=이 검사 항목이 패널 “Hausarzt”을(를) 이어받았어요. lines=2
+70 384 28 22	text=완료 lines=1
+136 87 130 25	text=바이오마커 합치기 lines=1

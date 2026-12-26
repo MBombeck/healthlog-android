@@ -400,6 +400,56 @@
       "nl": "Toegang tot Health Connect",
       "ru": "Доступ к Health Connect",
       "zh-Hans": "Health Connect 访问权限"
+    },
+    "labs.ocr.error.budgetExceeded": {
+      "ios": "Today's allowance for reading is used up. It works again tomorrow; until then your iPhone can read the report.",
+      "en": "Today's allowance for reading is used up. It works again tomorrow.",
+      "de": "Für heute ist das Kontingent zum Lesen aufgebraucht. Morgen geht es wieder.",
+      "es": "Se ha agotado el límite de lectura de hoy. Volverá a funcionar mañana.",
+      "ko": "오늘 읽기 사용량을 다 썼어요. 내일 다시 사용할 수 있어요.",
+      "nl": "Het tegoed om te lezen is voor vandaag op. Morgen werkt het weer.",
+      "ru": "Дневной лимит распознавания исчерпан. Завтра он снова доступен.",
+      "zh-Hans": "今天的识别额度已用完。明天恢复。"
+    },
+    "labs.ocr.error.failed": {
+      "ios": "The report could not be read just now. Try again later or have your iPhone read it.",
+      "en": "The report could not be read just now. Try again later.",
+      "de": "Der Bericht konnte gerade nicht gelesen werden. Versuch es später noch einmal.",
+      "es": "No se ha podido leer el informe ahora. Inténtalo más tarde.",
+      "ko": "지금은 결과지를 읽지 못했어요. 나중에 다시 시도하세요.",
+      "nl": "Het rapport kon nu niet worden gelezen. Probeer het later opnieuw.",
+      "ru": "Сейчас не удалось распознать результат. Попробуйте позже.",
+      "zh-Hans": "报告暂时无法识别。请稍后再试。"
+    },
+    "labs.ocr.error.unavailable": {
+      "ios": "Reading more accurately is not available right now. Your iPhone can still read the report itself.",
+      "en": "Reading a report is not available right now.",
+      "de": "Das Lesen eines Berichts ist gerade nicht verfügbar.",
+      "es": "La lectura de informes no está disponible en este momento.",
+      "ko": "지금은 결과지 읽기를 사용할 수 없어요.",
+      "nl": "Een rapport lezen is nu niet beschikbaar.",
+      "ru": "Распознавание результата сейчас недоступно.",
+      "zh-Hans": "目前无法识别报告。"
+    },
+    "labs.ocr.error.consentRequired": {
+      "ios": "Reading more accurately needs your consent to AI. You can give it in Settings.",
+      "en": "Reading a report needs your consent to AI. You can give it in Settings.",
+      "de": "Zum Lesen eines Berichts fehlt deine Einwilligung zur KI. Du kannst sie in den Einstellungen geben.",
+      "es": "Para leer un informe necesitas dar tu consentimiento para la IA. Puedes darlo en Ajustes.",
+      "ko": "결과지를 읽으려면 AI 처리 동의가 필요해요. 설정에서 동의할 수 있어요.",
+      "nl": "Voor het lezen van een rapport is je toestemming voor AI nodig. Die kun je geven in Instellingen.",
+      "ru": "Для распознавания результата нужно ваше согласие на ИИ. Его можно дать в настройках.",
+      "zh-Hans": "识别报告需要你同意使用 AI。你可以在“设置”中同意。"
+    },
+    "labs.ocr.processing.slow": {
+      "ios": "This is taking longer than usual. You can wait, or cancel and have your iPhone read the report.",
+      "en": "This is taking longer than usual. You can wait or cancel.",
+      "de": "Das dauert gerade länger als üblich. Du kannst warten oder abbrechen.",
+      "es": "Está tardando más de lo habitual. Puedes esperar o cancelar.",
+      "ko": "평소보다 오래 걸리고 있어요. 기다리거나 취소할 수 있어요.",
+      "nl": "Dit duurt langer dan normaal. Je kunt wachten of stoppen.",
+      "ru": "Это занимает дольше обычного. Можно подождать или отменить.",
+      "zh-Hans": "比平常耗时更久。你可以继续等待，或取消。"
     }
   },
   "corrected": {
@@ -1595,6 +1645,15 @@
       "nl": "handmatig ingevoerd",
       "ru": "введено вручную",
       "zh-Hans": "手动输入"
+    },
+    "labs.edit.note.loadFailed": {
+      "en": "Your earlier note couldn't be loaded. What you write here replaces it.",
+      "de": "Deine bisherige Notiz konnte nicht geladen werden. Was du hier schreibst, ersetzt sie.",
+      "es": "No se pudo cargar tu nota anterior. Lo que escribas aquí la sustituirá.",
+      "ko": "이전 메모를 불러오지 못했어요. 여기에 쓰면 이전 메모가 바뀝니다.",
+      "nl": "Je eerdere notitie kon niet worden geladen. Wat je hier schrijft, vervangt die.",
+      "ru": "Не удалось загрузить прежнюю заметку. То, что вы напишете здесь, заменит её.",
+      "zh-Hans": "无法加载你之前的备注。在这里填写的内容会替换它。"
     }
   },
   "leaving": {

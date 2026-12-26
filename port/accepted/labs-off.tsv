@@ -1,0 +1,48 @@
+# englishDark
+131 359 140 20	role=staticText label=Enable lab results heading=True
+32 388 338 38	role=staticText label=Track your lab results and biomarkers in one structured place.
+41 438 320 48	id=labs.optIn.enable role=button label=Enable actionable=True
+157 74 87 20	role=staticText label=Lab results heading=True
+16 62 44 44	id=BackButton role=button label=Back actionable=True
+298 62 44 44	id=labs.toolbar.more role=button label=More actionable=True
+342 62 44 44	id=labs.toolbar.add role=button label=Add result actionable=True
+131 359 140 20	text=Enable lab results lines=1
+32 388 338 38	text=Track your lab results and biomarkers in one structured place. lines=2
+188 452 54 20	text=Enable lines=1
+157 74 87 20	text=Lab results lines=1
+# germanLargestFont
+58 319 287 35	role=staticText label=Laborwerte aktivieren heading=True
+32 362 338 104	role=staticText label=Erfasse deine Laborwerte und Biomarker strukturiert an einem Ort.
+41 478 320 48	id=labs.optIn.enable role=button label=Aktivieren actionable=True
+155 74 91 20	role=staticText label=Laborwerte heading=True
+16 62 44 44	id=BackButton role=button label=Zurück actionable=True
+298 62 44 44	id=labs.toolbar.more role=button label=Mehr actionable=True
+342 62 44 44	id=labs.toolbar.add role=button label=Wert hinzufügen actionable=True
+58 319 287 35	text=Laborwerte aktivieren lines=1
+32 362 338 104	text=Erfasse deine Laborwerte und Biomarker strukturiert an einem Ort. lines=3
+156 485 134 35	text=Aktivieren lines=1
+155 74 91 20	text=Laborwerte lines=1
+# germanLight
+115 359 173 20	role=staticText label=Laborwerte aktivieren heading=True
+32 388 338 38	role=staticText label=Erfasse deine Laborwerte und Biomarker strukturiert an einem Ort.
+41 438 320 48	id=labs.optIn.enable role=button label=Aktivieren actionable=True
+155 74 91 20	role=staticText label=Laborwerte heading=True
+16 62 44 44	id=BackButton role=button label=Zurück actionable=True
+298 62 44 44	id=labs.toolbar.more role=button label=Mehr actionable=True
+342 62 44 44	id=labs.toolbar.add role=button label=Wert hinzufügen actionable=True
+115 359 173 20	text=Laborwerte aktivieren lines=1
+32 388 338 38	text=Erfasse deine Laborwerte und Biomarker strukturiert an einem Ort. lines=2
+175 452 81 20	text=Aktivieren lines=1
+155 74 91 20	text=Laborwerte lines=1
+# koreanLight
+150 355 102 25	role=staticText label=검사 결과 켜기 heading=True
+32 388 338 42	role=staticText label=검사 결과와 바이오마커를 한곳에서 체계적으로 기록해요.
+41 442 320 48	id=labs.optIn.enable role=button label=켜기 actionable=True
+167 71 67 25	role=staticText label=검사 결과 heading=True
+16 62 44 44	id=BackButton role=button label=뒤로 actionable=True
+298 62 44 44	id=labs.toolbar.more role=button label=더 보기 actionable=True
+342 62 44 44	id=labs.toolbar.add role=button label=결과 추가 actionable=True
+150 355 102 25	text=검사 결과 켜기 lines=1
+32 388 338 42	text=검사 결과와 바이오마커를 한곳에서 체계적으로 기록해요. lines=2
+199 454 32 25	text=켜기 lines=1
+167 71 67 25	text=검사 결과 lines=1

@@ -1,0 +1,152 @@
+# englishDark
+16 152 370 15	role=staticText label=Report heading=True
+32 188 338 34	id=labs.scan.review.batchDate role=other
+32 196 82 18	role=staticText label=Report date
+242 188 128 34	role=button label=Nov 24, 2026 actionable=True
+32 243 338 48	id=labs.scan.retake role=button label=Take a new photo actionable=True
+32 307 338 51	role=staticText label=Check each reading before saving, since text recognition can misread values. Turn off any row you don't want to save.
+32 363 141 15	role=staticText label=1 of 1 readings selected
+16 402 94 22	role=other label=Please check
+32 448 338 28	id=labs.scan.review.include role=switch label=Save this reading value=1 actionable=True
+32 500 338 44	id=labs.scan.review.marker role=button label=Biomarker, LDL-Cholesterin actionable=True
+32 566 338 32	id=labs.form.resultType.picker role=other
+32 566 338 32	role=other label=Result type
+32 566 169 32	role=button label=Numeric actionable=True selected=True
+201 566 169 32	role=button label=Qualitative actionable=True
+32 640 338 20	id=labs.scan.review.value role=textField label=Value value=3.2 actionable=True
+32 687 135 31	id=labs.scan.review.unitConverts role=staticText label=1 mmol/l = 38.67 mg/dl, Saved as 123.744 mg/dl
+32 740 170 14	role=staticText label=Reference on the report: < 3,0
+148 90 107 20	role=staticText label=Check values heading=True
+16 78 44 44	id=hl.sheet.close role=button label=Cancel actionable=True
+342 78 44 44	id=hl.sheet.confirm role=button label=Save actionable=True
+16 152 370 15	text=Report lines=1
+32 196 82 18	text=Report date lines=1
+254 195 104 20	text=Nov 24, 2026 lines=1
+149 257 138 20	text=Take a new photo lines=1
+32 307 338 51	text=Check each reading before saving, since text recognition can misread values. Turn off any row you don't want to save. lines=3
+32 363 141 15	text=1 of 1 readings selected lines=1
+24 406 78 14	text=Please check lines=1
+32 453 122 18	text=Save this reading lines=1
+32 513 72 18	text=Biomarker lines=1
+231 513 116 18	text=LDL-Cholesterin lines=1
+90 575 53 15	text=Numeric lines=1
+253 575 65 15	text=Qualitative lines=1
+32 640 338 20	text=3.2 lines=1
+32 687 130 14	text=1 mmol/l = 38.67 mg/dl lines=1
+32 703 135 14	text=Saved as 123.744 mg/dl lines=1
+32 740 170 14	text=Reference on the report: < 3,0 lines=1
+148 90 107 20	text=Check values lines=1
+# germanLargestFont
+16 -14 370 30	role=staticText label=Bericht heading=True
+32 32 338 79	id=labs.scan.review.batchDate role=other
+32 32 175 32	role=staticText label=Berichtsdatum
+32 68 199 43	role=button label=24. Nov. 2026 actionable=True
+32 127 338 48	id=labs.scan.retake role=button label=Neu fotografieren actionable=True
+32 191 338 203	role=staticText label=Prüfe jeden Wert vor dem Speichern, denn die Texterkennung kann Werte falsch lesen. Schalte Zeilen aus, die du nicht speichern willst.
+32 398 284 30	role=staticText label=1 von 1 Werten ausgewählt
+16 452 143 37	role=other label=Bitte prüfen
+32 504 338 68	id=labs.scan.review.include role=switch label=Diesen Wert speichern value=1 actionable=True
+32 589 338 69	id=labs.scan.review.marker role=button label=Biomarker, LDL-Cholesterin actionable=True
+32 679 338 32	id=labs.form.resultType.picker role=other
+32 679 338 32	role=other label=Ergebnistyp
+32 679 169 32	role=button label=Numerisch actionable=True selected=True
+201 679 169 32	role=button label=Qualitativ actionable=True
+32 764 338 35	id=labs.scan.review.value role=textField label=Wert value=3,2 actionable=True
+32 815 313 59	id=labs.scan.review.unitConverts role=staticText label=1 mmol/l = 38,67 mg/dl, Gespeichert als 123,744 mg/dl
+32 890 280 29	role=staticText label=Referenz laut Bericht: < 3,0
+149 90 104 20	role=staticText label=Werte prüfen heading=True
+16 78 44 44	id=hl.sheet.close role=button label=Abbrechen actionable=True
+342 78 44 44	id=hl.sheet.confirm role=button label=Speichern actionable=True
+16 -14 370 30	text=Bericht lines=1
+32 32 175 32	text=Berichtsdatum lines=1
+44 72 175 35	text=24. Nov. 2026 lines=1
+111 134 231 35	text=Neu fotografieren lines=1
+32 191 338 203	text=Prüfe jeden Wert vor dem Speichern, denn die Texterkennung kann Werte falsch lesen. Schalte Zeilen aus, die du nicht speichern willst. lines=6
+32 398 284 30	text=1 von 1 Werten ausgewählt lines=1
+24 456 127 29	text=Bitte prüfen lines=1
+32 504 269 68	text=Diesen Wert speichern lines=2
+32 589 122 32	text=Biomarker lines=1
+32 625 199 32	text=LDL-Cholesterin lines=1
+84 688 65 15	text=Numerisch lines=1
+258 688 56 15	text=Qualitativ lines=1
+32 764 338 35	text=3,2 lines=1
+32 815 235 29	text=1 mmol/l = 38,67 mg/dl lines=1
+32 845 313 29	text=Gespeichert als 123,744 mg/dl lines=1
+32 890 280 29	text=Referenz laut Bericht: < 3,0 lines=1
+149 90 104 20	text=Werte prüfen lines=1
+# germanLight
+16 152 370 15	role=staticText label=Bericht heading=True
+32 188 338 34	id=labs.scan.review.batchDate role=other
+32 196 103 18	role=staticText label=Berichtsdatum
+238 188 132 34	role=button label=24. Nov. 2026 actionable=True
+32 243 338 48	id=labs.scan.retake role=button label=Neu fotografieren actionable=True
+32 307 338 51	role=staticText label=Prüfe jeden Wert vor dem Speichern, denn die Texterkennung kann Werte falsch lesen. Schalte Zeilen aus, die du nicht speichern willst.
+32 363 159 15	role=staticText label=1 von 1 Werten ausgewählt
+16 402 85 22	role=other label=Bitte prüfen
+32 448 338 28	id=labs.scan.review.include role=switch label=Diesen Wert speichern value=1 actionable=True
+32 500 338 44	id=labs.scan.review.marker role=button label=Biomarker, LDL-Cholesterin actionable=True
+32 566 338 32	id=labs.form.resultType.picker role=other
+32 566 338 32	role=other label=Ergebnistyp
+32 566 169 32	role=button label=Numerisch actionable=True selected=True
+201 566 169 32	role=button label=Qualitativ actionable=True
+32 640 338 20	id=labs.scan.review.value role=textField label=Wert value=3,2 actionable=True
+32 687 171 31	id=labs.scan.review.unitConverts role=staticText label=1 mmol/l = 38,67 mg/dl, Gespeichert als 123,744 mg/dl
+32 740 154 14	role=staticText label=Referenz laut Bericht: < 3,0
+149 90 104 20	role=staticText label=Werte prüfen heading=True
+16 78 44 44	id=hl.sheet.close role=button label=Abbrechen actionable=True
+342 78 44 44	id=hl.sheet.confirm role=button label=Speichern actionable=True
+16 152 370 15	text=Bericht lines=1
+32 196 103 18	text=Berichtsdatum lines=1
+250 195 108 20	text=24. Nov. 2026 lines=1
+147 257 140 20	text=Neu fotografieren lines=1
+32 307 338 51	text=Prüfe jeden Wert vor dem Speichern, denn die Texterkennung kann Werte falsch lesen. Schalte Zeilen aus, die du nicht speichern willst. lines=3
+32 363 159 15	text=1 von 1 Werten ausgewählt lines=1
+24 406 69 14	text=Bitte prüfen lines=1
+32 453 160 18	text=Diesen Wert speichern lines=1
+32 513 72 18	text=Biomarker lines=1
+231 513 116 18	text=LDL-Cholesterin lines=1
+83 575 67 15	text=Numerisch lines=1
+257 575 57 15	text=Qualitativ lines=1
+32 640 338 20	text=3,2 lines=1
+32 687 130 14	text=1 mmol/l = 38,67 mg/dl lines=1
+32 703 171 14	text=Gespeichert als 123,744 mg/dl lines=1
+32 740 154 14	text=Referenz laut Bericht: < 3,0 lines=1
+149 90 104 20	text=Werte prüfen lines=1
+# koreanLight
+16 152 370 19	role=staticText label=검사 결과지 heading=True
+32 192 338 34	id=labs.scan.review.batchDate role=other
+32 198 73 22	role=staticText label=결과지 날짜
+217 192 153 34	role=button label=2026년 11월 24일 actionable=True
+32 247 338 48	id=labs.scan.retake role=button label=다시 촬영 actionable=True
+32 311 338 37	role=staticText label=텍스트 인식이 값을 잘못 읽을 수 있으니 저장하기 전에 측정값을 하나씩 확인하세요. 저장하지 않을 행은 끄세요.
+32 352 134 19	role=staticText label=측정값 1개 중 1개 선택됨
+16 395 65 26	role=other label=확인 필요
+32 445 338 28	id=labs.scan.review.include role=switch label=이 측정값 저장 value=1 actionable=True
+32 497 338 44	id=labs.scan.review.marker role=button label=바이오마커, LDL-Cholesterin actionable=True
+32 563 338 32	id=labs.form.resultType.picker role=other
+32 563 338 32	role=other label=결과 유형
+32 563 169 32	role=button label=수치 actionable=True selected=True
+201 563 169 32	role=button label=정성 actionable=True
+32 638 338 20	id=labs.scan.review.value role=textField label=값 value=3.2 actionable=True
+32 681 160 34	id=labs.scan.review.unitConverts role=staticText label=1 mmol/l = 38.67 mg/dl, 123.744 mg/dl(으)로 저장돼요
+32 737 133 18	role=staticText label=결과지의 참고 범위: < 3,0
+175 87 51 25	role=staticText label=값 확인 heading=True
+16 78 44 44	id=hl.sheet.close role=button label=취소 actionable=True
+342 78 44 44	id=hl.sheet.confirm role=button label=저장 actionable=True
+16 152 370 19	text=검사 결과지 lines=1
+32 198 73 22	text=결과지 날짜 lines=1
+229 196 129 25	text=2026년 11월 24일 lines=1
+184 258 67 25	text=다시 촬영 lines=1
+32 311 338 37	text=텍스트 인식이 값을 잘못 읽을 수 있으니 저장하기 전에 측정값을 하나씩 확인하세요. 저장하지 않을 행은 끄세요. lines=2
+32 352 134 19	text=측정값 1개 중 1개 선택됨 lines=1
+24 399 49 18	text=확인 필요 lines=1
+32 448 91 22	text=이 측정값 저장 lines=1
+32 508 69 22	text=바이오마커 lines=1
+231 510 116 18	text=LDL-Cholesterin lines=1
+105 569 24 19	text=수치 lines=1
+274 569 24 19	text=정성 lines=1
+32 638 338 20	text=3.2 lines=1
+32 681 130 14	text=1 mmol/l = 38.67 mg/dl lines=1
+32 698 160 18	text=123.744 mg/dl(으)로 저장돼요 lines=1
+32 737 133 18	text=결과지의 참고 범위: < 3,0 lines=1
+175 87 51 25	text=값 확인 lines=1

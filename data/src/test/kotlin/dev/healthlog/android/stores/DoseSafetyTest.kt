@@ -119,6 +119,9 @@ class DoseSafetyTest {
     /** Every request arrives, and no answer comes back. */
     private var losesAnswers = false
     private var whenAsked: (RecordedRequest) -> Unit = {}
+
+    /** Said in the place of the server. */
+    private var instead: (RecordedRequest) -> Answer? = { null }
     private val answered = ConcurrentHashMap<List<String>, DoseServer.Reply>()
 
     /** The history cannot be read, everything else can. */
@@ -151,6 +154,7 @@ class DoseSafetyTest {
         hidesHistory = false
         times = emptyList()
         whenAsked = {}
+        instead = { null }
         answered.clear()
         server.requests.clear()
     }
@@ -158,6 +162,7 @@ class DoseSafetyTest {
     private fun answer(request: RecordedRequest): Answer {
         whenAsked(request)
         if (isDown) return Answer(503)
+        instead(request)?.let { return it }
         val url = request.url
         if (hidesHistory && request.method == "GET" && url.encodedPath == "/api/medications/med-1/intake") return Answer(500)
         val query = url.queryParameterNames.associateWith { url.queryParameter(it) }
@@ -1195,6 +1200,31 @@ class DoseSafetyTest {
             assertEquals(name, earlier, doses.at(evening)?.takenAt)
             assertEquals(name, 1, doses.live.count { it.takenAt != null })
             assertEquals(name, listOf(earlier), phone.told.map { it.takenAt })
+        }
+    }
+
+    /** The way is free, and the server says no for another reason. Sent again and again nobody would hear of it for a week. */
+    @Test
+    fun `a final no after the skip is gone is told at once`() = onMain {
+        for (waits in listOf(false, true)) for ((name, way) in pinned) {
+            val what = "$name, waited $waits"
+            begin()
+            val phone = Phone().open()
+            now = evening.minus(Duration.ofHours(3))
+            if (waits) {
+                isDown = true
+                assertNull(what, phone.way(evening))
+                isDown = false
+            }
+            doses.skippedElsewhere(evening)
+            instead = { if (it.method == "POST" && doses.at(evening)?.skipped != true) Answer(400) else null }
+            if (waits) {
+                phone.sendWhatWaits()
+                assertEquals("$what: told", 1, phone.givenUp.size)
+            } else {
+                assertEquals("$what: told", 400, (phone.way(evening) as? HLError.Server)?.status)
+            }
+            assertEquals("$what: nothing waits", emptyList<OutboxKind>(), phone.waiting())
         }
     }
 

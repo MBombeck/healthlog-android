@@ -34,12 +34,16 @@ internal suspend fun <T> MedicationsRepository.sendingOverSkip(
         return send(IdempotencyKey())
     } catch (error: HLError) {
         // Not refused, not yet possible: the row moved on, or somebody skipped it once more. The next pass looks again.
-        throw if (error.shouldPersistToOutbox || error == HLError.Canceled) error else HLError.IdempotencyReplayInFlight
+        // Any other no is final, and the person hears of it now.
+        throw if (error.isSlotHeldBySkip || error.saysRowMovedOn) HLError.IdempotencyReplayInFlight else error
     }
 }
 
 private val HLError.isSlotHeldBySkip: Boolean
     get() = this is HLError.Server && status == 422 && code == IntakeWriteRefusal.forceSlotOccupiedCode
+
+private val HLError.saysRowMovedOn: Boolean
+    get() = this is HLError.WriteConflictUnresolved || IntakeUndoPrecondition.isChangedSinceSeen(this)
 
 private suspend fun MedicationsRepository.makeRoom(medicationId: String, slot: Instant, writeKey: String) {
     val holder = currentRow(medicationId, around = slot) {

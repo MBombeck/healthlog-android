@@ -217,6 +217,7 @@ class MedicationsStore(
         val day = accountDayKey
         beginDoseHoldIfUnknown()
         adoptDayBefore(swr)
+        noteWaitingExtraTakes()
         coroutineScope {
             launch {
                 consumeMeds(
@@ -329,12 +330,26 @@ class MedicationsStore(
                 }
                 is SWRState.Failed -> {
                     val lastKnown = state.lastKnown
-                    if (lastKnown != null && !superseded) show(lastKnown, isStale = true)
+                    when {
+                        superseded -> Unit
+                        lastKnown != null -> show(lastKnown, isStale = true)
+                        state.error.deniesData -> dropDeniedList()
+                        // The server is broken. What the page has stays, and it says that it is old.
+                        else -> isShowingStaleCache = hasLoadedMedications
+                    }
                     isLoading = false
                     error = state.error
                 }
             }
         }
+    }
+
+    /** No list is loaded any more, which is not an empty list: the reminders of this phone stay as they are. */
+    private fun dropDeniedList() {
+        medications = emptyList()
+        hasLoadedMedications = false
+        isShowingStaleCache = false
+        isEmptyUnconfirmed = false
     }
 
     private fun show(rows: List<Medication>, isStale: Boolean) {
@@ -360,10 +375,12 @@ class MedicationsStore(
         loadGeneration: Long,
         sessionLease: AuthenticatedSessionLease,
     ) {
+        var stored: List<MedicationIntake>? = null
         stream.takeWhile { authenticatedEffectIsCurrent(sessionLease) }.collect { state ->
             when (state) {
                 is SWRState.Empty -> Unit
                 is SWRState.Cached -> {
+                    stored = state.value
                     val cachedAt = HLClock.now().addingTimeInterval(-state.age)
                     val listAsOf = repo.todayListAsOf(matching = state.value)
                     if (!authenticatedEffectIsCurrent(sessionLease) || !acceptsCachedTodayIntakes(cachedAt)) return@collect
@@ -383,7 +400,13 @@ class MedicationsStore(
                         contract.droppedTodayAnswer = true
                     }
                 }
-                is SWRState.Failed -> state.lastKnown?.let { applyTodayIntakes(it, loadGeneration, asOf = doseConfirmation.asOf, notify = true, day = day) }
+                is SWRState.Failed -> if (state.error.deniesData) {
+                    todayIntakes = emptyList()
+                    lastFreshTodayIntakesAt = null
+                } else {
+                    // The page says since when the doses are known, so a broken server takes none of them away.
+                    stored?.let { applyTodayIntakes(it, loadGeneration, asOf = doseConfirmation.asOf, notify = true, day = day) }
+                }
             }
         }
         noteTodayIntakesStreamEnded()
@@ -395,7 +418,10 @@ class MedicationsStore(
                 is SWRState.Empty -> Unit
                 is SWRState.Cached -> compliance = state.value
                 is SWRState.Fresh -> compliance = state.value
-                is SWRState.Failed -> state.lastKnown?.let { compliance = it }
+                is SWRState.Failed -> {
+                    state.lastKnown?.let { compliance = it }
+                    if (state.error.deniesData) compliance = emptyList()
+                }
             }
         }
     }

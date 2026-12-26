@@ -7,6 +7,8 @@ import androidx.test.core.app.ApplicationProvider
 import dev.healthlog.android.cache.ReminderLog.Cause
 import dev.healthlog.android.cache.SWRCache
 import dev.healthlog.android.models.DoseAlarm
+import dev.healthlog.android.models.MedicationDoseWindowDTO
+import dev.healthlog.android.models.MedicationSchedule
 import dev.healthlog.android.models.TimeOfDay
 import dev.healthlog.android.repositories.OutboxKind
 import dev.healthlog.android.repositories.OutboxQueue
@@ -200,6 +202,24 @@ class DoseActionsTest {
         assertEquals(1, sent.size)
     }
 
+    /** The clock was put right after the ring. Before the window of the person opens the server needs the pin. */
+    @Test
+    fun `half an hour before a narrow window the dose is pinned, inside of it named`() = runBlocking {
+        val window = MedicationDoseWindowDTO(timeOfDay = "08:00", start = "07:45", end = "08:30")
+        world.load(
+            reminders,
+            world.medication(times = intArrayOf(8)) { medication ->
+                medication.copy(schedule = MedicationSchedule(entries = medication.schedule.entries.map { it.copy(doseWindows = listOf(window)) }))
+            },
+        )
+        for ((time, isPinned) in listOf("2026-12-23T07:30" to true, "2026-12-23T07:50" to false)) {
+            world.now(time)
+            actions().perform(DoseNotification.Button.take, doseKey, UUID.randomUUID().toString())
+            assertEquals("$time: ${sent.last()}", isPinned, "\"forceSlotInstant\":\"2026-12-23T07:00:00Z\"" in sent.last())
+        }
+        assertEquals(2, sent.size)
+    }
+
     @Test
     fun `a server that would file a late dose outside the plan is told the planned time`() = runBlocking {
         capabilities = capabilities - MedicationCapability.alreadyTaken
@@ -288,6 +308,22 @@ class DoseActionsTest {
         world.restart()
         ReminderRestoreReceiver().onReceive(world.context, Intent(Intent.ACTION_BOOT_COMPLETED))
         until("both again") { world.shown.size == 2 && world.set.isNotEmpty() }
+    }
+
+    /** Nobody has a list of the medications here: the phone goes by what it keeps for the reminders alone. */
+    @Test
+    fun `a dose booked with the app closed takes no other alarm, nor do a restart and the hourly look after it`() = runBlocking {
+        world.load(reminders, world.medication { it.copy(criticalAlarmEnabled = true) })
+        val ahead = world.set.filter { it > "2026-12-23T08:07" }
+        assertTrue("$ahead", "2026-12-23T20:00" in ahead && "2026-12-24T08:00" in ahead)
+        actions().perform(DoseNotification.Button.take, doseKey, UUID.randomUUID().toString())
+        assertEquals(ahead, world.set)
+        for (cause in listOf(Cause.boot, Cause.refresh, Cause.update, Cause.launch)) {
+            if (cause == Cause.refresh || cause == Cause.launch) world.loseAlarms() else world.restart()
+            world.process().rearm(cause)
+            assertEquals("$cause", ahead, world.set)
+            assertEquals("$cause", 0, world.shown.size)
+        }
     }
 
     /** The notification names its slot, so midnight changes nothing about it. */

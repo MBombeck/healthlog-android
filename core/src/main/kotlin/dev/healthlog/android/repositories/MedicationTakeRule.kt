@@ -67,6 +67,13 @@ object DoseTakeRule {
      */
     fun isOnTheMinute(slot: Instant, takenAt: Instant?): Boolean = takenAt != null && abs(takenAt.timeIntervalSince(slot)) < 60
 
+    /**
+     * The pin of a dose taken before its own window [opens]. The plan may open it later than an hour ahead, and a
+     * dose before that would count as extra and leave the slot open. Null when it is open, unknown or too far ahead.
+     */
+    fun pinBeforeTheWindow(slot: Instant, takenAt: Instant, opens: Instant?): Instant? =
+        slot.takeIf { opens != null && takenAt < opens && slot.timeIntervalSince(takenAt) <= pinReach }
+
     data class SingleRouteFields(val scheduledFor: Instant?, val forceSlotInstant: Instant?, val extraDose: Boolean)
 
     /** What the single route is sent. A skip and a pin go out as they are; "extra" never travels with a slot. */

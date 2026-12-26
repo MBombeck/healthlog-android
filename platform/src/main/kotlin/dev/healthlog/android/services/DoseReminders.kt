@@ -15,6 +15,8 @@ import dev.healthlog.android.models.DoseSnooze
 import dev.healthlog.android.models.Medication
 import dev.healthlog.android.models.MedicationReminderDeliveryPolicy
 import dev.healthlog.android.models.ReminderAccess
+import dev.healthlog.android.models.windowOpens
+import dev.healthlog.android.repositories.DoseTakeRule
 import dev.healthlog.android.repositories.MedicationAlreadyTaken
 import dev.healthlog.android.repositories.MedicationSnooze
 import dev.healthlog.android.services.MedicationReminderCompletion.ResolvedSlot
@@ -240,6 +242,12 @@ class DoseReminders(
 
     /** The dose of a notification, or null when the account has changed since. */
     fun rung(doseKey: String): DoseAlarm? = synchronized(lock) { store.read().rung.lastOrNull { it.alarm.doseKey == doseKey }?.alarm }
+
+    /** The pin of a dose taken before its own window opens, by the plan this phone reminds of. */
+    fun pinBeforeTheWindow(alarm: DoseAlarm, slot: Instant, takenAt: Instant): Instant? = synchronized(lock) {
+        val known = Known(store.read())
+        DoseTakeRule.pinBeforeTheWindow(slot, takenAt, opens = known.medication(alarm)?.windowOpens(slot, known.accountTimeZone))
+    }
 
     fun withdraw(alarm: DoseAlarm) = notification.withdraw(alarm)
 

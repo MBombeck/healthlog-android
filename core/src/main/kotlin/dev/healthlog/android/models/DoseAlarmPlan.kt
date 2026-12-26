@@ -104,23 +104,31 @@ object DoseAlarmPlan {
         isSettled: (DoseAlarm) -> Boolean,
     ): List<DoseAlarm> {
         val context = MedicationRecurrenceEngine.Context(medication = medication, timeZone = deviceTimeZone, now = now)
+        fun alarm(at: Instant, closesAt: Instant, isServerSlot: Boolean) = DoseAlarm(
+            medicationId = medication.id, occurrence = at, ringsAt = at, closesAt = closesAt, isCritical = isCritical, isServerSlot = isServerSlot,
+        )
+        if (entry.unreadRule != null) {
+            // The app reads "every third day" as "daily". Only the server knows the days: its next dose rings, and no other.
+            val named = context.serverNextDueAt?.takeIf { it > now } ?: return emptyList()
+            val grace = MedicationRecurrenceEngine.graceSeconds(entry)
+            return listOf(alarm(named, closesAt = named.plusSeconds(grace), isServerSlot = true)).filterNot(isSettled)
+        }
         val end = now.addingTimeInterval(horizon)
+        var serverSlot: Instant? = null
         val found = mutableListOf<DoseAlarm>()
         var after = now
         repeat(stepsPerEntry) {
             val next = MedicationRecurrenceEngine.nextOccurrence(after = after, entry = entry, context = context) ?: return found
             if (next.at > end && found.isNotEmpty()) return found
-            val alarm = DoseAlarm(
-                medicationId = medication.id,
-                occurrence = next.at,
-                ringsAt = next.at,
-                closesAt = next.graceUntil,
-                isCritical = isCritical,
-                // Only where the engine takes the server's time. A daily dose may happen to fall on it: 14:00 in Berlin is 08:00 in New York.
-                isServerSlot = next.at == context.serverNextDueAt && MedicationRecurrenceEngine.isSingleSlotCadence(entry.cadence, oneShot = context.oneShot),
-            )
-            if (!isSettled(alarm)) found += alarm
-            after = if (alarm.isServerSlot) endOfItsDay(next.at, accountTimeZone, deviceTimeZone) else next.at
+            // Only where the engine takes the server's time. A daily dose may happen to fall on it: 14:00 in Berlin is 08:00 in New York.
+            val isServerSlot = next.at == context.serverNextDueAt && MedicationRecurrenceEngine.isSingleSlotCadence(entry.cadence, oneShot = context.oneShot)
+            val alarm = alarm(next.at, closesAt = next.graceUntil, isServerSlot = isServerSlot)
+            // The same dose once more, by the clock of the phone.
+            val isRepeated = !isServerSlot && serverSlot != null && alarm.booking(deviceTimeZone, accountTimeZone).scheduledFor == serverSlot
+            if (!isRepeated && !isSettled(alarm)) found += alarm
+            if (isServerSlot) serverSlot = next.at
+            // With one dose a day the day is over with it. With several the later ones still come.
+            after = if (isServerSlot && entry.timesOfDay.size <= 1) endOfItsDay(next.at, accountTimeZone, deviceTimeZone) else next.at
         }
         return found
     }

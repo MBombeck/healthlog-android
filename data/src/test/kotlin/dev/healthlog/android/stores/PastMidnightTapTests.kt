@@ -517,6 +517,23 @@ class PastMidnightTapTests {
         }
     }
 
+    @Test
+    fun `an extra dose that still waits counts after a restart too`() = onMain {
+        val noon = Instant.parse("2026-12-24T11:00:00Z")
+        times = listOf("12:00")
+        now = noon.minusSeconds(3 * 3600)
+        doses = DoseServer(slots = listOf(noon), now = { now })
+        store().also { it.load(force = true) }.let {
+            isDown = true
+            assertEquals(WriteOutcome.Queued, it.logIntakeFree("med-1", takenAt = now, skipped = false, scheduledFor = null, extraDose = true))
+        }
+        now = now.plusSeconds(60)
+        val restarted = store().also { it.load(force = true) }
+        assertTrue(restarted.tapDose(restarted.lisinopril) is MedicationTapDose.Ask)
+        now = now.plusSeconds(900)
+        assertEquals(noon, restarted.tapDose(restarted.lisinopril).recorded?.scheduledAt)
+    }
+
     /** The stored list still had the dose as taken, and the next look showed that one first. */
     @Test
     fun `after an undo the stored list has the dose as open too`() = onMain {

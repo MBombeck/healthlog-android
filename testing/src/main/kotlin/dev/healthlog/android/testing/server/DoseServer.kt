@@ -228,8 +228,8 @@ class DoseServer(
         }
         if (slot != null) return onto(slot, write)
         rows.firstOrNull { key != null && it.key == key }?.let { return Outcome("duplicate", it, null) }
-        // `ad-hoc-intake.ts`: a row that lies on exactly this moment is the one that is meant.
-        val existing = live.firstOrNull { it.scheduledFor == named }
+        // `mayConvergeOntoSuppliedSlot`: a row on exactly this moment is meant, unless it still lies ahead of the dose.
+        val existing = live.firstOrNull { it.scheduledFor == named && (takenAt == null || it.scheduledFor <= takenAt + Duration.ofMinutes(5)) }
         if (existing != null) return onto(existing.scheduledFor, write)
         return Outcome("inserted", insert(takenAt ?: named ?: now(), write), null)
     }

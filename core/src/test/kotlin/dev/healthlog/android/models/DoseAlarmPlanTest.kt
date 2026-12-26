@@ -67,6 +67,45 @@ class DoseAlarmPlanTest {
         assertEquals(listOf("2026-10-25T02:30", "2026-10-26T02:30"), alarms.map { clock(it.occurrence) })
     }
 
+    /** "Every third day" reads as daily here. Only the server knows the days, so only its next dose rings. */
+    @Test
+    fun `a rhythm the app does not know rings for the server's next dose alone`() {
+        fun unread(cadence: Cadence, next: String?) = medication("a", cadence, morning) { of ->
+            of.copy(
+                nextDueAt = next?.let(::at),
+                schedule = MedicationSchedule(entries = of.schedule.entries.map { it.copy(unreadRule = "FREQ=DAILY;INTERVAL=3") }),
+            )
+        }
+        val now = at("2026-12-23T07:00")
+        for (cadence in listOf(Cadence.Daily, Cadence.Weekdays(setOf(Weekday.wed)))) {
+            val alarm = plan(listOf(unread(cadence, "2026-12-24T08:00")), now).single()
+            assertEquals("2026-12-24T08:00", clock(alarm.occurrence))
+            assertTrue("it is the server's own time", alarm.isServerSlot)
+            assertTrue(alarm.closesAt > alarm.occurrence)
+            assertEquals("also far ahead", listOf("2026-12-30T08:00"), plan(listOf(unread(cadence, "2026-12-30T08:00")), now).map { clock(it.occurrence) })
+            assertEquals("nobody knows when", emptyList<DoseAlarm>(), plan(listOf(unread(cadence, null)), now))
+            assertEquals("it lies behind", emptyList<DoseAlarm>(), plan(listOf(unread(cadence, "2026-12-22T08:00")), now))
+            val taken = plan(listOf(unread(cadence, "2026-12-24T08:00")), now, resolved = listOf(ResolvedSlot("a", at("2026-12-24T08:00"))))
+            assertEquals("taken early", emptyList<DoseAlarm>(), taken)
+        }
+    }
+
+    /** Twice a day in the weeks on: the server's next one is the morning, and the evening is still to come. */
+    @Test
+    fun `the server's morning does not swallow the evening of the same day`() {
+        val twice = medication("a", Cadence.Cyclic(weeksOn = 1, weeksOff = 3), morning, evening) {
+            it.copy(startsOn = Instant.parse("2026-12-18T00:00:00Z"), nextDueAt = at("2026-12-24T08:00"))
+        }
+        // The first week ends with the 24th.
+        val now = at("2026-12-23T21:00")
+        assertEquals(listOf("2026-12-24T08:00", "2026-12-24T20:00"), plan(listOf(twice), now).map { clock(it.occurrence) })
+        val early = plan(listOf(twice), at("2026-12-24T07:31"), resolved = listOf(ResolvedSlot("a", at("2026-12-24T08:00"))))
+        assertEquals("the morning was taken early", listOf("2026-12-24T20:00"), early.map { clock(it.occurrence) })
+        val newYork = DoseAlarmPlan.plan(listOf(twice), now, deviceTimeZone = ZoneId.of("America/New_York"), accountTimeZone = berlin)
+        assertEquals("one ring for each of the two", 2, newYork.map { it.booking(ZoneId.of("America/New_York"), berlin).scheduledFor }.distinct().size)
+        assertEquals(2, newYork.size)
+    }
+
     @Test
     fun `two entries that mean the same minute ring once`() {
         val entry = ScheduleEntry(cadence = Cadence.Daily, timesOfDay = listOf(morning), windowStart = morning)

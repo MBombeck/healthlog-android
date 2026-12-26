@@ -288,8 +288,9 @@ private suspend fun MedicationsStore.writeSynthesizedPlaceholder(
     sessionLease: AuthenticatedSessionLease,
 ): SynthesizedMarkReceipt {
     val resolvedTakenAt = if (status == IntakeStatus.taken) takeInstant(slot = parsed.scheduledAt, now = now) else null
+    val pin = pinBeforeTheWindow(parsed.medicationId, parsed.scheduledAt, status, takenAt = resolvedTakenAt ?: now)
     // So far ahead the dose is an extra one. Its slot stays open and must not look taken for a moment.
-    val leavesSlotOpen = resolvedTakenAt != null && MedicationsStore.isExtraDose(parsed.scheduledAt, resolvedTakenAt)
+    val leavesSlotOpen = resolvedTakenAt != null && pin == null && MedicationsStore.isExtraDose(parsed.scheduledAt, resolvedTakenAt)
     val optimistic = MedicationIntake(
         id = intakeId,
         medicationId = parsed.medicationId,
@@ -308,6 +309,7 @@ private suspend fun MedicationsStore.writeSynthesizedPlaceholder(
             status = status,
             takenAt = resolvedTakenAt ?: now,
             injectionSite = injectionSite,
+            forceSlotInstant = pin,
             operationID = operationID,
             idempotencyKey = idempotencyKey,
         )

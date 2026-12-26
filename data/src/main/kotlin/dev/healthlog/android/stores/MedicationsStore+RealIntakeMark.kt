@@ -3,6 +3,7 @@ package dev.healthlog.android.stores
 import dev.healthlog.android.models.InjectionSite
 import dev.healthlog.android.models.IntakeStatus
 import dev.healthlog.android.models.MedicationIntake
+import dev.healthlog.android.models.windowOpens
 import dev.healthlog.android.repositories.DoseTakeRule
 import dev.healthlog.android.repositories.IntakeAnsweredSlot
 import dev.healthlog.android.repositories.IntakeWriteRefusal
@@ -99,7 +100,7 @@ private suspend fun MedicationsStore.answer(
 ): RealIntakeMarkReceipt {
     val slot = original.slot
     val takenAt = MedicationsStore.quickMarkTakenAt(original, status, now, contract.capabilityDefaults)
-    val pin = MedicationsStore.pinBeforeTheWindow(original, status, takenAt)
+    val pin = pinBeforeTheWindow(original.medicationId, slot, status, takenAt, opens = original.doseState?.dueAt)
     // So far ahead the dose is an extra one. Its slot stays open and must not look taken for a moment.
     val leavesSlotOpen = status == IntakeStatus.taken && pin == null && MedicationsStore.isExtraDose(slot, takenAt)
     val marked = if (leavesSlotOpen) original else MedicationsStore.optimisticMarkRow(original, status, takenAt)
@@ -199,12 +200,13 @@ internal fun MedicationsStore.Companion.quickMarkTakenAt(original: MedicationInt
  * A tap on a dose is meant for that dose. Before its window opens the server
  * counts it for the plan only when it is told so, else it files an extra dose
  * and this one is asked for again. Null once the window is open, and where the
- * distance alone decides, see [DoseTakeRule].
+ * distance alone decides, see [DoseTakeRule]. [opens] is the word of the server,
+ * without one the plan says it.
  */
-internal fun MedicationsStore.Companion.pinBeforeTheWindow(row: MedicationIntake, status: IntakeStatus, takenAt: Instant): Instant? {
-    val opens = row.doseState?.dueAt ?: return null
-    val isWithinReach = row.slot.timeIntervalSince(takenAt) <= DoseTakeRule.pinReach
-    return row.slot.takeIf { status == IntakeStatus.taken && takenAt < opens && isWithinReach }
+internal fun MedicationsStore.pinBeforeTheWindow(medicationId: String, slot: Instant, status: IntakeStatus, takenAt: Instant, opens: Instant? = null): Instant? {
+    if (status != IntakeStatus.taken) return null
+    val start = opens ?: medications.firstOrNull { it.id == medicationId }?.windowOpens(slot, profileTimeZone)
+    return DoseTakeRule.pinBeforeTheWindow(slot, takenAt, start)
 }
 
 internal fun MedicationsStore.Companion.isExtraDose(slot: Instant, takenAt: Instant): Boolean =

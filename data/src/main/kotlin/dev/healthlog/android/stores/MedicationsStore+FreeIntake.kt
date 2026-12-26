@@ -2,11 +2,13 @@ package dev.healthlog.android.stores
 
 import dev.healthlog.android.models.InjectionSite
 import dev.healthlog.android.models.IntakeSlotAttribution
+import dev.healthlog.android.models.IntakeStatus
 import dev.healthlog.android.models.Medication
 import dev.healthlog.android.repositories.IntakeAnsweredSlot
 import dev.healthlog.android.repositories.IntakeWriteRefusal
 import dev.healthlog.android.repositories.MedicationAlreadyTaken
 import dev.healthlog.android.repositories.logIntakeReturningSlot
+import dev.healthlog.android.repositories.waitingExtraTakes
 import dev.healthlog.android.stores.MedicationsStore.WriteOutcome
 import dev.healthlog.android.util.Calendar
 import dev.healthlog.android.util.HLClock
@@ -29,9 +31,11 @@ suspend fun MedicationsStore.logIntakeFree(
     extraDose: Boolean = false,
 ): WriteOutcome {
     val sessionLease = captureAuthenticatedSessionLease() ?: return WriteOutcome.Failed(HLError.Canceled)
+    val pin = scheduledFor?.takeIf { forceSlotInstant == null && !extraDose }
+        ?.let { pinBeforeTheWindow(medicationId, it, if (skipped) IntakeStatus.skipped else IntakeStatus.taken, takenAt) }
     return try {
         repo.logIntakeReturningSlot(
-            medicationId, scheduledFor, takenAt, skipped, doseTaken, injectionSite, forceSlotInstant, extraDose,
+            medicationId, scheduledFor.takeIf { pin == null }, takenAt, skipped, doseTaken, injectionSite, forceSlotInstant ?: pin, extraDose,
         )
         sessionLease.requireCurrent()
         // It may belong to another day, so the lists are read again and not patched.
@@ -52,9 +56,15 @@ suspend fun MedicationsStore.logIntakeFree(
         // The lists still show the slot as open.
         if (already != null) readTodayAfterRefusal()
         if (!err.shouldPersistToOutbox) return WriteOutcome.Failed(err)
-        if (extraDose && !skipped) contract.waitingExtraTakes += medicationId to takenAt
+        noteWaitingExtraTakes()
         WriteOutcome.Queued
     }
+}
+
+/** From the outbox itself, so an app that was closed meanwhile knows them too. One that was sent since still counts. */
+internal suspend fun MedicationsStore.noteWaitingExtraTakes() {
+    val waiting = repo.waitingExtraTakes()
+    contract.waitingExtraTakes = (contract.waitingExtraTakes + waiting).distinct()
 }
 
 /** The open slots of a day and of the hours beside it. Null when the server could not be asked: that says nothing about the day. */

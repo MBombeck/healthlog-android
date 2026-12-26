@@ -206,6 +206,15 @@ internal fun MedicationsRepository.noteTakenElsewhere(medicationId: String, sent
     )
 }
 
+/** The extra doses that wait to be sent, by medication, with the time they were taken. */
+internal suspend fun MedicationsRepository.waitingExtraTakes(): List<Pair<String, Instant>> {
+    val owner = outbox.currentOwnerProvider()
+    return outbox.snapshot().filter { it.kind == OutboxKind.logMedicationIntake && !it.delivered && it.ownerUserID == owner }
+        .mapNotNull { op -> tryOrNull { OutboxQueue.Payloads.decode<OutboxQueue.Payloads.LogMedicationIntake>(op.payload) } }
+        .filter { it.body.extraDose == true && !it.body.skipped }
+        .mapNotNull { waiting -> waiting.body.takenAt?.let { waiting.medicationId to it } }
+}
+
 /**
  * The doses that wait and the notes about them belong together. The process may
  * have ended between the two: then a dose that waits would show as open, and

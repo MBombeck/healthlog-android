@@ -58,7 +58,10 @@ enum class MedicationWindowStatus {
             val entries = medication.schedule.entries
             if (entries.isEmpty()) return null
 
-            val passedDoseCount = countPassedSchedules(entries = entries, now = now, calendar = calendar)
+            val yesterday = calendar.dateByAddingDays(-1, to = now)
+            fun isDoseDay(entry: ScheduleEntry, day: Instant) =
+                firesToday(entry, now = day, calendar = calendar) && hasDose(on = day, entry, medication, calendar, timeZone, now)
+            val passedDoseCount = countPassedSchedules(entries = entries.filter { isDoseDay(it, now) }, now = now, calendar = calendar)
             val todayEventCount = medication.todayEventCount ?: 0
             val hasUncoveredOverdue = todayEventCount < passedDoseCount
 
@@ -70,8 +73,8 @@ enum class MedicationWindowStatus {
             for (entry in entries) {
                 // After midnight yesterday's window may still be open, so the
                 // weekday is asked for both days.
-                val entryFiresToday = firesToday(entry, now = now, calendar = calendar)
-                val entryFiredYesterday = firesToday(entry, now = calendar.dateByAddingDays(-1, to = now), calendar = calendar)
+                val entryFiresToday = isDoseDay(entry, now)
+                val entryFiredYesterday = isDoseDay(entry, yesterday)
                 if (!entryFiresToday && !entryFiredYesterday) continue
                 val resolved = resolvedWindowStatus(
                     entry = entry,
@@ -282,6 +285,14 @@ enum class MedicationWindowStatus {
             }
         }
 
+        /** A week off has no dose. Of a rule the app does not know only the server can say which day has one. */
+        private fun hasDose(on: Instant, entry: ScheduleEntry, medication: Medication, calendar: Calendar, timeZone: ZoneId, now: Instant): Boolean = when {
+            entry.unreadRule != null -> medication.nextDueAt?.let { calendar.isDate(it, inSameDayAs = on) } ?: false
+            entry.cadence is Cadence.Cyclic ->
+                MedicationRecurrenceEngine.firesOn(on, entry, MedicationRecurrenceEngine.Context(medication, timeZone, now).copy(serverNextDueAt = null))
+            else -> true
+        }
+
         // MARK: Minute helpers
 
         private fun minutes(time: TimeOfDay): Int = time.hour * 60 + time.minute
@@ -294,4 +305,18 @@ enum class MedicationWindowStatus {
             veryLate -> 1
         }
     }
+}
+
+/**
+ * When the window of the dose at [slot] opens, where the plan has one of its own for it. Null where the usual hour
+ * applies. [timeZone] is the one of the account.
+ */
+fun Medication.windowOpens(slot: Instant, timeZone: ZoneId): Instant? {
+    val local = slot.atZone(timeZone).toLocalTime()
+    val time = TimeOfDay(local.hour, local.minute)
+    val window = schedule.entries.flatMap { it.doseWindows.orEmpty() }.firstOrNull { TimeOfDay.parse(it.timeOfDay) == time } ?: return null
+    val start = TimeOfDay.parse(window.start) ?: return null
+    // A window that starts after its dose starts on the evening before.
+    val ahead = Math.floorMod((time.hour - start.hour) * 60 + time.minute - start.minute, 24 * 60)
+    return slot.minusSeconds(ahead * 60L)
 }

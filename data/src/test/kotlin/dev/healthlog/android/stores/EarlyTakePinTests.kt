@@ -26,6 +26,7 @@ import dev.healthlog.android.util.InMemoryUserDefaults
 import dev.healthlog.android.util.LocaleFormats
 import dev.healthlog.android.widgetshared.MedicationCapabilities
 import dev.healthlog.android.widgetshared.ResolvedDoseLedger
+import java.time.Duration
 import java.time.Instant
 import java.time.ZoneId
 import java.util.concurrent.CopyOnWriteArrayList
@@ -110,11 +111,15 @@ class EarlyTakePinTests {
         return when {
             reply != null -> Answer(reply.status, reply.body)
             url.encodedPath == "/api/medications" -> Answer.data(
-                """[{"id":"med-1","name":"Lisinopril","dose":"10 mg","active":true,"createdAt":"2026-01-01T00:00:00Z","schedules":[{"windowStart":"14:00","timesOfDay":["14:00"]}]}]""",
+                """[{"id":"med-1","name":"Lisinopril","dose":"10 mg","active":true,"createdAt":"2026-01-01T00:00:00Z","schedules":[{"windowStart":"14:00","timesOfDay":["14:00"]$window}]}]""",
             )
             else -> Answer.data("[]")
         }
     }
+
+    /** The person's own window for the dose, as the list of medications names it. */
+    private var window = ""
+    private var opens: Duration = Duration.ofHours(1)
 
     private class Way(val name: String, val isSingleRoute: Boolean = false, val take: suspend (MedicationsStore, MedicationsRepository) -> Unit)
 
@@ -143,7 +148,7 @@ class EarlyTakePinTests {
     /** Takes the dose [minutes] before its time and answers what was sent. */
     private suspend fun send(way: Way, minutes: Long, offline: Boolean): Pair<String, String> {
         now = slot.minusSeconds(minutes * 60)
-        doses = DoseServer(slots = listOf(slot), now = { now })
+        doses = DoseServer(slots = listOf(slot), opens = opens, now = { now })
         val ledger = ResolvedDoseLedger(folder.newFolder().resolve("ledger.json"))
         val repo = MedicationsRepository(world.api, world.outbox, swr, ledger, defaults)
         val store = MedicationsStore(repo, swr, resolvedDoseLedger = ledger, capabilityDefaults = defaults).also { it.profileTimeZoneProvider = { berlin } }
@@ -186,6 +191,23 @@ class EarlyTakePinTests {
             val (path, far) = send(way, minutes = 361, offline)
             assertEquals(what, "/api/medications/med-1/intake", path)
             assertTrue("$what: $far", """"extraDose":true""" in far && "scheduledFor" !in far && "forceSlotInstant" !in far)
+        }
+    }
+
+    /**
+     * A quarter of an hour before the dose: half an hour ahead the name alone would file an extra dose. Only whoever
+     * has the list knows the window, so the notification is in `DoseActionsTest`.
+     */
+    @Test
+    fun `with a window of its own every way pins the dose before it opens, and names it from then on`() = onMain {
+        window = ""","doseWindows":[{"timeOfDay":"14:00","start":"13:45","end":"14:30"}]"""
+        opens = Duration.ofMinutes(15)
+        for (way in ways.filter { it.name != "a reminder" }) for (offline in listOf(false, true)) for (minutes in listOf(30L, 16L, 15L, 5L)) {
+            val what = "${way.name}, $minutes minutes ahead, offline $offline"
+            val (_, body) = send(way, minutes, offline)
+            assertEquals("$what: $body", minutes > 15, "forceSlotInstant" in body)
+            assertEquals(what, slot.minusSeconds(minutes * 60), doses.at(slot)?.takenAt)
+            assertEquals("$what: one dose", 1, doses.live.size)
         }
     }
 

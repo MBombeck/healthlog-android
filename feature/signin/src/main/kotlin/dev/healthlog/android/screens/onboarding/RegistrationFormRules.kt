@@ -71,7 +71,7 @@ internal fun RegistrationSetupTokenField(token: String, onChange: (String) -> Un
         Text(localizedString("onboarding.registration.setup.tokenLabel"), font = Font.hlCaption, foregroundStyle = HLText.secondary)
         SecureField(
             localizedString("onboarding.registration.setup.tokenLabel"), token, onChange,
-            Modifier.hlFieldPlate().testTag("onboarding.registration.setupToken"), Font.hlHeadline, keyboardOptions = hlSecretEntry,
+            Modifier.hlFieldPlate().testTag("onboarding.registration.setupToken"), keyboardOptions = hlSecretEntry,
         )
     }
 }

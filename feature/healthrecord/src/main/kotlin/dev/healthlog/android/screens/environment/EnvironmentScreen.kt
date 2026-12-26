@@ -34,8 +34,11 @@ import dev.healthlog.android.models.environment.EnvironmentFetchFailureDTO
 import dev.healthlog.android.models.environment.EnvironmentOverviewDTO
 import dev.healthlog.android.repositories.MovementRepository
 import dev.healthlog.android.stores.AppContainer
+import dev.healthlog.android.stores.DayWeatherStore
 import dev.healthlog.android.stores.EnvironmentStore
 import dev.healthlog.android.stores.MovementStore
+import dev.healthlog.android.stores.SettingsRoute
+import dev.healthlog.android.stores.openSettings
 import dev.healthlog.android.util.HLClock
 import dev.healthlog.android.util.HLNumberFormat
 import dev.healthlog.android.util.iso8601WithFractional
@@ -70,10 +73,16 @@ object EnvironmentScreen {
 fun EnvironmentScreen(container: AppContainer, onBack: () -> Unit) {
     val store = container.environmentStore
     val movement = rememberPageStore("movement") { MovementStore(MovementRepository(container.api)) }
+    // The weather of a day while "Out and about" has no day of its own.
+    val dayWeather = rememberPageStore("dayWeather") { DayWeatherStore(MovementRepository(container.api)) }
+    val loadDayWeather: suspend () -> Unit = { dayWeather.follow(movement.phase, store.context) }
     val reload: suspend () -> Unit = {
         store.load()
         // With the module off the places are not asked for at all.
-        if (!store.isDisabled) movement.load()
+        if (!store.isDisabled) {
+            movement.load()
+            loadDayWeather()
+        }
     }
     LaunchedEffect(Unit) { reload() }
     HLNavigationPage(onBack, title = localizedString("environment.list.title")) {
@@ -88,7 +97,8 @@ fun EnvironmentScreen(container: AppContainer, onBack: () -> Unit) {
                 } else {
                     HLEmptyState("cloud.sun", localizedString("environment.empty.title"), message = localizedString("environment.empty.subtitle"))
                 }
-                EnvironmentMovementSection(movement)
+                EnvironmentMovementSection(movement, connect = { container.appRouter.openSettings(SettingsRoute.integrations) }, afterRetry = loadDayWeather)
+                EnvironmentWeatherSection(dayWeather)
             }
             // Under an empty state in the middle the credit stands in the middle too.
             EnvironmentAttributionView(store.attribution, Modifier.testTag("environment.attribution"), centered = !store.hasContent)

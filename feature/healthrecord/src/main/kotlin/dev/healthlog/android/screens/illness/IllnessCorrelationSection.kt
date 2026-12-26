@@ -130,9 +130,10 @@ private fun RedFlagsCard(flags: List<IllnessRedFlag>, units: UnitPreferences) = 
 @Composable
 private fun DeviationsCard(title: String, deviations: List<IllnessVitalDeviation>) = HLCard(title, layout = HLCardLayout.rows) {
     for (dev in deviations) {
+        val label = IllnessVitalLabel.label(dev.type) ?: continue
         key(dev.id) {
             HLRow(
-                IllnessVitalLabel.label(dev.type),
+                label,
                 detail = HLRowDetail.text(IllnessDateFormat.mediumDate(dev.day), localizedString("illness.correlation.deviation.unit")),
                 value = IllnessCorrelationSection.deviationValue(dev),
             )
@@ -143,9 +144,10 @@ private fun DeviationsCard(title: String, deviations: List<IllnessVitalDeviation
 @Composable
 private fun ReturnsCard(returns: List<IllnessVitalReturn>) = HLCard(localizedString("illness.correlation.returns.title"), layout = HLCardLayout.rows) {
     for (ret in returns) {
+        val label = IllnessVitalLabel.label(ret.type) ?: continue
         key(ret.id) {
             HLRow(
-                IllnessVitalLabel.label(ret.type),
+                label,
                 detail = IllnessCorrelationSection.returnDetail(ret).ifEmpty { null },
                 value = IllnessCorrelationSection.returnDay(ret),
             )
@@ -158,7 +160,7 @@ private fun ReturnsCard(returns: List<IllnessVitalReturn>) = HLCard(localizedStr
 private fun gapDriverText(type: String?): String? = when {
     type.isNullOrEmpty() -> null
     type.uppercase() == "FUNCTIONAL_IMPACT" -> localizedString("illness.correlation.recoveryGap.driver.symptom")
-    else -> localizedString("illness.correlation.recoveryGap.driver", IllnessVitalLabel.label(type))
+    else -> IllnessVitalLabel.label(type)?.let { localizedString("illness.correlation.recoveryGap.driver", it) }
 }
 
 @Composable

@@ -189,10 +189,10 @@ private fun TemperatureChart(model: CycleBBTChartModel, rawMode: Boolean, units:
         for (point in model.points) {
             val phase = point.phase
             if (point.excluded) {
-                drawCross(HLText.tertiary, place(point), symbolRadius(70f))
+                drawCross(HLText.tertiary, place(point), symbolRadius(HLChartStyle.latestPointSymbolSize))
             } else {
                 val tint = if (rawMode || phase == null) HLChartTints.seriesMid else CyclePhasePalette.tint(CycleScreenModel.palettephase(phase), scheme)
-                drawCircle(tint, symbolRadius(42f), place(point))
+                drawCircle(tint, symbolRadius(HLChartStyle.scatterSymbolSize), place(point))
             }
         }
         if (ovulation != null) {

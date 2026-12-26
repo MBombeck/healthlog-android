@@ -44,6 +44,8 @@ import dev.healthlog.android.designsystem.HLControlWord
 import dev.healthlog.android.designsystem.HLFormErrorText
 import dev.healthlog.android.designsystem.HLIconSize
 import dev.healthlog.android.designsystem.HLLinkButton
+import dev.healthlog.android.designsystem.HLOnboardingPage
+import dev.healthlog.android.designsystem.HLOnboardingTitle
 import dev.healthlog.android.designsystem.HLRadius
 import dev.healthlog.android.designsystem.HLSheetSize
 import dev.healthlog.android.designsystem.HLSpace
@@ -52,13 +54,13 @@ import dev.healthlog.android.designsystem.HlSheetPresentation
 import dev.healthlog.android.designsystem.Image
 import dev.healthlog.android.designsystem.InteractiveDismissDisabled
 import dev.healthlog.android.designsystem.RoundedRectangle
-import dev.healthlog.android.designsystem.ScrollView
 import dev.healthlog.android.designsystem.Sheet
 import dev.healthlog.android.designsystem.Text
 import dev.healthlog.android.designsystem.TextField
 import dev.healthlog.android.designsystem.hlAnimation
 import dev.healthlog.android.designsystem.hlScreenBackground
 import dev.healthlog.android.designsystem.localizedString
+import dev.healthlog.android.services.ServerLink
 import dev.healthlog.android.services.ServerReachabilityProbe
 import dev.healthlog.android.stores.AppContainer
 import dev.healthlog.android.stores.OnboardingDraftStore
@@ -126,6 +128,26 @@ class ServerURLStepState(private val container: AppContainer, private val onCont
         lastValidatedURL = null
     }
 
+    /**
+     * A pasted or scanned link: its server goes into the field and through the
+     * same check and confirmation as a typed one. An invite in it waits in the
+     * draft until the person confirms that server.
+     */
+    internal suspend fun adopt(linkText: String) {
+        if (probeState == ProbeState.Probing) return
+        validationError = null
+        lastValidatedURL = null
+        probeState = ProbeState.Idle
+        val link = try {
+            ServerLink.parsing(linkText)
+        } catch (error: AppEnvironment.URLValidationError) {
+            validationError = error
+            return
+        }
+        draft.server = draft.server.copy(address = link.address, link = link)
+        commit()
+    }
+
     internal fun headersChanged() {
         accessHeadersError = null
         // An answer without these headers says nothing about the server with them.
@@ -185,6 +207,7 @@ class ServerURLStepState(private val container: AppContainer, private val onCont
             trustBoundaryURL = null
             return
         }
+        draft.applyLinkedInvite(confirmed = url)
         trustBoundaryURL = null
         onContinue()
     }
@@ -242,10 +265,10 @@ fun ServerURLStep(container: AppContainer, onContinue: () -> Unit, modifier: Mod
         delay(200)
         urlFocused.requestFocus()
     }
-    ScrollView(modifier) {
+    HLOnboardingPage(modifier) {
         Column(Modifier.fillMaxWidth(), Arrangement.spacedBy(HLSpace.lg)) {
             Column(Modifier.padding(start = HLSpace.xl, top = HLSpace.xxl, end = HLSpace.xl), Arrangement.spacedBy(HLSpace.sm)) {
-                Text(localizedString("onboarding.serverurl.title"), font = Font.hlTitle1, foregroundStyle = HLText.primary)
+                HLOnboardingTitle(localizedString("onboarding.serverurl.title"))
                 Text(localizedString("onboarding.serverurl.subtitle"), font = Font.hlBody, foregroundStyle = HLText.secondary)
             }
             if (notice != null) {
@@ -253,6 +276,11 @@ fun ServerURLStep(container: AppContainer, onContinue: () -> Unit, modifier: Mod
             }
             Column(Modifier.padding(horizontal = HLSpace.lg), horizontalAlignment = Alignment.CenterHorizontally) {
                 state.customURLEditor(urlFocused)
+                Spacer(Modifier.height(HLSpace.md))
+                ServerLinkIntake { text ->
+                    focusManager.clearFocus()
+                    Task { state.adopt(linkText = text) }
+                }
                 Spacer(Modifier.height(HLSpace.md))
                 state.advancedToggle(focusManager)
                 state.advanced()

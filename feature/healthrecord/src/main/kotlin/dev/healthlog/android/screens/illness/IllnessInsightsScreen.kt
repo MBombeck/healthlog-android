@@ -28,6 +28,7 @@ import dev.healthlog.android.designsystem.Text
 import dev.healthlog.android.designsystem.localizedString
 import dev.healthlog.android.designsystem.monthYear
 import dev.healthlog.android.medicalsources.MedicalSourceTopic
+import dev.healthlog.android.models.ServerName
 import dev.healthlog.android.models.illness.IllnessInsightsDTO
 import dev.healthlog.android.models.illness.IllnessType
 import dev.healthlog.android.stores.IllnessStore
@@ -136,14 +137,15 @@ private fun ByMonthCard(insights: IllnessInsightsDTO) = HLCard(localizedString("
     }
 }
 
-private fun typeLabel(key: String): String = IllnessType.entries.fromRawValue(key)?.localizedLabel ?: key.capitalized()
+/** The type is the person's choice; the count keeps its row. */
+private fun typeLabel(key: String): String = IllnessType.entries.fromRawValue(key)?.localizedLabel ?: ServerName.readable(key)
 
 /** The name stands inside a sentence. English writes it small there, German keeps the noun large. */
 @Composable
 private fun typicalGapDriverText(type: String?): String? {
     if (type.isNullOrEmpty()) return null
     if (type.uppercase() == "FUNCTIONAL_IMPACT") return localizedString("illness.insights.typicalGap.driver.symptom")
-    val label = IllnessVitalLabel.label(type)
+    val label = IllnessVitalLabel.label(type) ?: return null
     return localizedString("illness.insights.typicalGap.driver", if (AppLanguage.current == AppLanguage.de) label else IllnessInsightsScreen.midSentence(label))
 }
 

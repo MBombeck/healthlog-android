@@ -51,6 +51,7 @@ import dev.healthlog.android.designsystem.OnChange
 import dev.healthlog.android.designsystem.ProgressView
 import dev.healthlog.android.designsystem.Text
 import dev.healthlog.android.designsystem.hlAnimation
+import dev.healthlog.android.designsystem.hlOnboardingColumn
 import dev.healthlog.android.designsystem.localizedString
 import dev.healthlog.android.designsystem.swiftUISpring
 import dev.healthlog.android.stores.AppContainer
@@ -281,7 +282,7 @@ internal fun CompletionUnavailableStep(onRetry: () -> Unit) = HLEmptyState(
 
 /** The way back and the progress. The row keeps its height without a button, so nothing jumps. */
 @Composable
-private fun OnboardingFlowModel.RouteChrome() = Column(Modifier.statusBarsPadding()) {
+private fun OnboardingFlowModel.RouteChrome() = Column(Modifier.statusBarsPadding().hlOnboardingColumn()) {
     Box(Modifier.padding(start = HLSpace.lg, top = HLSpace.lg, end = HLSpace.lg).fillMaxWidth().height(44.dp), Alignment.CenterStart) {
         if (canGoBack) HLIconButton("chevron.left", localizedString("onboarding.back"), Modifier.testTag("onboarding.backButton"), action = { goBack() })
     }

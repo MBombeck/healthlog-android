@@ -51,7 +51,7 @@ fun HealthRecordDestinations(route: Any, container: AppContainer, routes: Health
         MoreRoute.aboutMe -> AboutMeScreen(container, routes, onBack)
         MoreRoute.lifeCircumstances -> LifeCircumstancesScreen(container, onBack)
         MoreRoute.illness -> IllnessJournalScreen(container, routes, onBack)
-        MoreRoute.seizures -> SeizuresScreen(container.seizuresStore, onBack)
+        MoreRoute.seizures -> SeizuresScreen(container.seizuresStore, container.medicationsStore, onBack)
         MoreRoute.vaccinations -> VaccinationsScreen(container.vaccinationsStore, container.practitionersStore, VaccinationPermissions.owner, onBack)
         MoreRoute.environment -> EnvironmentScreen(container, onBack)
         is SeizureEventRoute -> SeizureEventDetailScreen(container.seizuresStore, eventID = route.id, onBack = onBack, day = route.day)

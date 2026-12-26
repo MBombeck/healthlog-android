@@ -88,7 +88,7 @@ fun MoodTagManagementScreen(store: MoodTagManagementStore) {
             }
         } else {
             store.mutationError?.let {
-                HLCard(localizedString("Error")) { Text(it.userFacingDescription, font = Font.hlSubhead, foregroundStyle = HLColor.statusBad) }
+                HLCard(localizedString("Error")) { Text(it.userFacingDescription, HLTextRole.prose, status = HLColor.statusBad) }
             }
             GroupsCard(store, onAdd = { store.clearMutationError(); showCreateGroup = true }, onEdit = { store.clearMutationError(); editingGroup = it })
             TagsCard(store, onAdd = { store.clearMutationError(); showCreateTag = true }, onEdit = { store.clearMutationError(); editingTag = it })

@@ -33,7 +33,6 @@ import dev.healthlog.android.designsystem.HLSheetScaffold
 import dev.healthlog.android.designsystem.HLSpace
 import dev.healthlog.android.designsystem.HLText
 import dev.healthlog.android.designsystem.HLValueFormat
-import dev.healthlog.android.designsystem.HlDiscardQuestion
 import dev.healthlog.android.designsystem.Image
 import dev.healthlog.android.designsystem.Section
 import dev.healthlog.android.designsystem.Text
@@ -41,8 +40,10 @@ import dev.healthlog.android.designsystem.TextField
 import dev.healthlog.android.designsystem.Toggle
 import dev.healthlog.android.designsystem.localizedString
 import dev.healthlog.android.models.MetricKind
+import dev.healthlog.android.models.RecordedNumber
 import dev.healthlog.android.models.UnitPreferences
 import dev.healthlog.android.models.displayValue
+import dev.healthlog.android.models.entryValue
 import dev.healthlog.android.models.illness.IllnessDayLogDTO
 import dev.healthlog.android.models.illness.IllnessDayLogUpsert
 import dev.healthlog.android.models.illness.IllnessSymptom
@@ -73,6 +74,12 @@ object LogDaySheet {
         return if (transform.rescales) (transform.canonical(fromDisplayed = typed) * 100).rounded() / 100 else typed
     }
 
+    /** The °C the save sends for what the field holds. The field rounds, so an untouched one saves the stored value. */
+    fun feverToSave(typed: String, stored: Pair<Double, String>?, units: UnitPreferences): Double? = RecordedNumber.entryValue(
+        typed = typed, prefilled = stored?.second.orEmpty(), stored = stored?.first,
+        parsed = LocaleDecimalParser.parse(typed)?.let { canonicalFeverC(it, units) },
+    )
+
     /** The day in the zone of the account, from which the server counts. */
     fun dayKey(`for`: Instant, timeZone: ZoneId = ProfileDay.timeZone): String = ProfileDay.key(`for`, timeZone)
 }
@@ -95,11 +102,8 @@ class LogDaySheetState(private val store: IllnessStore, private val episodeId: S
         private set
     private var baseline: List<Any?>? by mutableStateOf(null)
 
-    /** Another day was chosen while this one holds unsaved input. iOS 1.7 empties the form without a word. */
-    var askedDate: Instant? by mutableStateOf(null)
-
-    /** The fever as it is stored, beside the text the form opened with. */
-    private var storedFever: Pair<String, Double>? = null
+    /** The stored °C and the text it opened as. */
+    private var storedFever: Pair<Double, String>? = null
 
     private val formFingerprint: List<Any?>
         get() = listOf(functionalImpact, hasFever, feverText, symptomSeverity, note)
@@ -110,7 +114,7 @@ class LogDaySheetState(private val store: IllnessStore, private val episodeId: S
 
     /** What is typed belongs to a day. Before the form shows another one it asks. */
     fun onDate(newValue: Instant) {
-        if (isDirty && LogDaySheet.dayKey(newValue) != LogDaySheet.dayKey(date)) askedDate = newValue else show(newValue)
+        dayLoad.pick(newValue, isDirty = isDirty && LogDaySheet.dayKey(newValue) != LogDaySheet.dayKey(date))?.let(::show)
     }
 
     fun show(newDate: Instant) {
@@ -135,8 +139,8 @@ class LogDaySheetState(private val store: IllnessStore, private val episodeId: S
         functionalImpact = log.functionalImpact
         val fever = log.feverC
         hasFever = fever != null
-        feverText = fever?.let { HLValueFormat.number(units.displayValue(it, MetricKind.bodyTemperature), fractionDigits = 0..2) } ?: ""
-        storedFever = fever?.let { feverText to it }
+        feverText = fever?.let { HLValueFormat.number(units.displayValue(it, MetricKind.bodyTemperature), fractionDigits = 0..1) } ?: ""
+        storedFever = fever?.let { it to feverText }
         symptomSeverity = log.symptoms.associate { it.key to (it.severity ?: 1) }
         note = log.note ?: ""
     }
@@ -150,17 +154,13 @@ class LogDaySheetState(private val store: IllnessStore, private val episodeId: S
         note = ""
     }
 
-    /** Left as it was, it is the stored value and not the rounded one of the field. */
-    private fun feverC(): Double? =
-        storedFever?.takeIf { it.first == feverText }?.second ?: LocaleDecimalParser.parse(feverText)?.let { LogDaySheet.canonicalFeverC(it, units) }
-
     /** True when the sheet may close. */
     suspend fun save(onSaved: (() -> Unit)?): Boolean {
         saveError = null
         val body = IllnessDayLogUpsert(
             date = LogDaySheet.dayKey(date),
             functionalImpact = functionalImpact,
-            feverC = if (hasFever) feverC() else null,
+            feverC = if (hasFever) LogDaySheet.feverToSave(typed = feverText, stored = storedFever, units = units) else null,
             symptoms = symptomSeverity.entries.sortedBy { it.key }.map { IllnessSymptom(it.key, it.value) },
             note = note.trimmingWhitespaces().ifEmpty { null },
             loggedAt = iso8601(HLClock.now()),
@@ -193,7 +193,7 @@ fun LogDaySheet(
                 }
             }
             // Until the day is read there is nothing to change: the answer would write over it.
-            Disabled(dayLoad.state == DayLogPrefill.State.loading) {
+            Disabled(!dayLoad.canEdit) {
                 Section {
                     HLFormPicker(localizedString("illness.daylog.impact"), functionalImpact, { functionalImpact = it }, listOf<Int?>(null) + (0..3)) { level ->
                         level?.let { IllnessPresentation.impactLabel(it) ?: "$it" } ?: localizedString("illness.daylog.impact.none")
@@ -210,7 +210,7 @@ fun LogDaySheet(
             if (dayLoad.state == DayLogPrefill.State.failed) DayLogLoadFailedSection { Task { prefill() } }
             saveError?.let { Section { HLFormErrorText(it) } }
         }
-        HlDiscardQuestion(askedDate, onDismiss = { askedDate = null }, onDiscard = { show(it) })
+        DayLogChangeGuard(dayLoad) { show(it) }
     }
 }
 

@@ -13,6 +13,7 @@ import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 
@@ -54,6 +55,7 @@ fun Modifier.hlOnboardingColumn(): Modifier = fillMaxWidth().wrapContentWidth().
 
 /** `.hlOnboardingTitle()`: the one title of a step. It wraps rather than being cut: a step's title is a short sentence that has to be read whole. */
 @Composable
-fun HLOnboardingTitle(title: String, modifier: Modifier = Modifier) = Text(title, modifier.semantics { heading() }, Font.hlLargeTitle, HLText.primary)
+fun HLOnboardingTitle(title: String, modifier: Modifier = Modifier, multilineTextAlignment: TextAlign = TextAlign.Start) =
+    Text(title, modifier.semantics { heading() }, Font.hlLargeTitle, HLText.primary, multilineTextAlignment = multilineTextAlignment)
 
 // inlined: hlOnboardingTitle: HLOnboardingTitle

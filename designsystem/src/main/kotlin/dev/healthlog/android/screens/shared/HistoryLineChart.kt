@@ -10,7 +10,6 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.geometry.Offset
-import androidx.compose.ui.graphics.Path
 import androidx.compose.ui.graphics.StrokeJoin
 import androidx.compose.ui.graphics.drawscope.DrawScope
 import androidx.compose.ui.graphics.drawscope.Stroke
@@ -34,6 +33,7 @@ import dev.healthlog.android.designsystem.Text
 import dev.healthlog.android.designsystem.accessibilityChartDescriptor
 import dev.healthlog.android.designsystem.chartTicks
 import dev.healthlog.android.designsystem.hlChartScrub
+import dev.healthlog.android.designsystem.monotonePath
 import dev.healthlog.android.util.rounded
 import java.time.Instant
 import kotlin.math.PI
@@ -101,9 +101,8 @@ fun HistoryLineChart(
             },
         ) { proxy ->
             val places = ordered.map { Offset(proxy.x(it.date), proxy.y(it.value)) }
-            val line = Path().apply { places.forEachIndexed { index, place -> if (index == 0) moveTo(place.x, place.y) else lineTo(place.x, place.y) } }
-            drawPath(line, HLChartTints.series, style = Stroke(HLChartStyle.lineWidth.toPx(), join = StrokeJoin.Round))
-            places.forEachIndexed { index, place -> drawCircle(HLChartTints.series, symbolRadius(if (index == places.lastIndex) 55f else 35f), place) }
+            drawPath(monotonePath(places), HLChartTints.series, style = Stroke(HLChartStyle.lineWidth.toPx(), join = StrokeJoin.Round))
+            places.forEachIndexed { index, place -> drawCircle(HLChartTints.series, symbolRadius(if (index == places.lastIndex) HLChartStyle.latestPointSymbolSize else HLChartStyle.pointSymbolSize), place) }
             if (selected != null) with(HLChartScrubber) { drawSelection(proxy, selected.date, selected.value) }
         }
     }

@@ -1,6 +1,5 @@
 package dev.healthlog.android.screens.seizures
 
-import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -34,16 +33,14 @@ import dev.healthlog.android.designsystem.HLDeleteButton
 import dev.healthlog.android.designsystem.HLFlowLayout
 import dev.healthlog.android.designsystem.HLFormErrorText
 import dev.healthlog.android.designsystem.HLLinkButton
-import dev.healthlog.android.designsystem.HLRadius
 import dev.healthlog.android.designsystem.HLSourcesLink
 import dev.healthlog.android.designsystem.HLSpace
-import dev.healthlog.android.designsystem.HLSurface
 import dev.healthlog.android.designsystem.HLTextRole
 import dev.healthlog.android.designsystem.HLTimeFormat
 import dev.healthlog.android.designsystem.Image
-import dev.healthlog.android.designsystem.RoundedRectangle
 import dev.healthlog.android.designsystem.Text
 import dev.healthlog.android.designsystem.fixedWidth
+import dev.healthlog.android.designsystem.hlInsetPanel
 import dev.healthlog.android.designsystem.localizedString
 import dev.healthlog.android.designsystem.rememberPageStore
 import dev.healthlog.android.medicalsources.MedicalSourceTopic
@@ -206,7 +203,7 @@ private fun FooterActions(store: SeizuresStore, onLogPast: () -> Unit) {
 /** Past the threshold: why it stands here, the plan in its own words, and the number to call. */
 @Composable
 fun SeizureThresholdPanel(type: SeizureTypeDTO?) = Column(
-    Modifier.fillMaxWidth().background(HLSurface.tertiary, RoundedRectangle(HLRadius.card)).padding(HLSpace.md).testTag("seizures.quick.threshold"),
+    Modifier.fillMaxWidth().hlInsetPanel().testTag("seizures.quick.threshold"),
     Arrangement.spacedBy(HLSpace.sm),
 ) {
     val uriHandler = LocalUriHandler.current
@@ -234,7 +231,6 @@ fun SeizureThresholdPanel(type: SeizureTypeDTO?) = Column(
     } else {
         Text(localizedString("seizures.quick.callLocal"), HLTextRole.rowTitle, Modifier.testTag("seizures.quick.callLocal"))
     }
-    Text(localizedString("seizures.plan.webHint"), HLTextRole.footnote)
     HLSourcesLink(MedicalSourceTopic.Seizures)
 }
 // omitted: numericText: a second passes without an animation around it, so nothing rolls on iOS either

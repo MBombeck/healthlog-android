@@ -6,29 +6,40 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.testTag
 import dev.healthlog.android.designsystem.FeatureDisabledCard
+import dev.healthlog.android.designsystem.HLButton
 import dev.healthlog.android.designsystem.HLEmptyState
 import dev.healthlog.android.designsystem.HLInlineProgress
 import dev.healthlog.android.designsystem.HLLoadPhase
 import dev.healthlog.android.designsystem.HLNavigationPage
 import dev.healthlog.android.designsystem.HLPage
 import dev.healthlog.android.designsystem.HLStateContainer
+import dev.healthlog.android.designsystem.Sheet
 import dev.healthlog.android.designsystem.localizedString
 import dev.healthlog.android.designsystem.rememberPageStore
 import dev.healthlog.android.models.ModuleKey
 import dev.healthlog.android.models.SymptomDefinition
+import dev.healthlog.android.models.SymptomDefinitionCreate
 import dev.healthlog.android.models.illness.IllnessEpisodeDTO
 import dev.healthlog.android.repositories.SymptomEventsRepository
 import dev.healthlog.android.stores.AppContainer
+import dev.healthlog.android.stores.SymptomDefinitionsStore
+import dev.healthlog.android.stores.canManageSymptoms
+import dev.healthlog.android.util.Task
 import kotlinx.coroutines.CancellationException
 
 /** "Note a symptom" from outside of an episode: the same page, without one it was opened from. */
 @Composable
 fun SymptomQuickEntryPage(container: AppContainer, onBack: () -> Unit) {
+    var showAddSymptom by rememberSaveable { mutableStateOf(false) }
+
+    // The symptom added from the empty page, picked when the form opens.
+    var created by rememberSaveable { mutableStateOf<String?>(null) }
     var state by rememberPageStore("symptoms.quick") { mutableStateOf<SymptomQuickEntryState>(SymptomQuickEntryState.Loading) }
 
     suspend fun load() {
@@ -49,14 +60,28 @@ fun SymptomQuickEntryPage(container: AppContainer, onBack: () -> Unit) {
     when (val now = state) {
         is SymptomQuickEntryState.Ready -> SymptomEventSheet(
             mode = SymptomEventSheet.Mode.Create(now.definitions), episode = null, episodes = now.episodes,
-            repository = SymptomEventsRepository(api = container.api, outbox = container.outbox), onBack = onBack, onDone = {},
+            repository = SymptomEventsRepository(api = container.api, outbox = container.outbox), 
+            canAddSymptoms = container.canManageSymptoms, picked = created, onDone = {},
         )
-        else -> HLNavigationPage(onBack, title = localizedString("symptoms.add")) { HLPage { Status(now) { load() } } }
+        else -> HLNavigationPage(onBack, title = localizedString("symptoms.add")) { HLPage { Status(now, onAdd = { showAddSymptom = true }.takeIf { container.canManageSymptoms }) { load() } } }
+    }
+    // Once the sheet is gone the form opens with the new symptom picked.
+    Sheet(showAddSymptom, { showAddSymptom = false; if (created != null) Task { load() } }) {
+        SymptomDefinitionSheet(SymptomDefinitionSheet.Target.Create) { label, icon ->
+            try {
+                created = SymptomEventsRepository(api = container.api).createDefinition(SymptomDefinitionCreate(label = label, icon = icon)).id
+                null
+            } catch (cancellation: CancellationException) {
+                throw cancellation
+            } catch (error: Exception) {
+                SymptomDefinitionsStore.sentence(error)
+            }
+        }
     }
 }
 
 @Composable
-private fun Status(state: SymptomQuickEntryState, retry: suspend () -> Unit) {
+private fun Status(state: SymptomQuickEntryState, onAdd: (() -> Unit)?, retry: suspend () -> Unit) {
     if (state is SymptomQuickEntryState.Disabled) {
         FeatureDisabledCard(Modifier.testTag("symptoms.quick.disabled"), variant = FeatureDisabledCard.Variant.inline, reason = state.reason)
         return
@@ -68,7 +93,14 @@ private fun Status(state: SymptomQuickEntryState, retry: suspend () -> Unit) {
             HLEmptyState(
                 "heart.text.square", localizedString("symptoms.quick.none.title"), Modifier.testTag("symptoms.quick.none"),
                 message = localizedString("symptoms.quick.none.message"),
-            )
+            ) {
+                if (onAdd != null) {
+                    HLButton(
+                        localizedString("symptoms.manage.new"), Modifier.testTag("symptoms.quick.none.add"),
+                        systemImage = "plus", variant = HLButton.Variant.secondary, action = onAdd,
+                    )
+                }
+            }
         },
     ) {}
 }
@@ -78,7 +110,7 @@ sealed interface SymptomQuickEntryState {
     data object Loading : SymptomQuickEntryState
     data class Ready(val definitions: List<SymptomDefinition>, val episodes: List<IllnessEpisodeDTO>) : SymptomQuickEntryState
 
-    /** There is no symptom to note; they are defined on the web. */
+    /** There is no symptom to note: the first one is added from the page. */
     data object NoSymptoms : SymptomQuickEntryState
     data class Disabled(val reason: String?) : SymptomQuickEntryState
     data object Failed : SymptomQuickEntryState

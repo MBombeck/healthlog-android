@@ -5,7 +5,6 @@ import dev.healthlog.android.util.KeyedDecodingContainer
 import dev.healthlog.android.util.KeyedEncodingContainer
 import dev.healthlog.android.util.RawRepresentable
 import dev.healthlog.android.util.localized
-import dev.healthlog.android.util.splitOmittingEmpty
 import java.util.Locale
 import kotlinx.serialization.Serializable
 
@@ -194,14 +193,13 @@ data class MoodTagDTO(
 
 /** The word of a key the server names. */
 object MoodTagCatalogL10n {
-    fun resolve(key: String): String {
-        // A tag of one's own is no text of the app.
-        if (key.startsWith("custom:")) return localized("mood.tag.customFallback")
-        val resolved = localized(key)
-        if (resolved != key) return resolved
-        // Not in the catalogue yet: "mood.tag.slept_well" reads "Slept well".
-        return key.splitOmittingEmpty('.').lastOrNull()?.replace("_", " ")?.replaceFirstChar { it.uppercase(Locale.ROOT) } ?: key
-    }
+    /** The words behind a key, null where this build has none. */
+    fun known(key: String): String? =
+        // A tag of one's own is no text of the app; this one is gone from the catalogue.
+        if (key.startsWith("custom:")) localized("mood.tag.customFallback") else ServerName.catalog(key)
+
+    /** The words behind the key of a tag or factor the person uses, readable where this build has none. */
+    fun resolve(key: String): String = known(key) ?: ServerName.readable(key)
 }
 
 /** The symbol for each icon name of the server. */

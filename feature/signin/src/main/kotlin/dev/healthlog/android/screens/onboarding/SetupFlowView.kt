@@ -28,6 +28,7 @@ import dev.healthlog.android.designsystem.HLTextRole
 import dev.healthlog.android.designsystem.LocalSafeAreaInsets
 import dev.healthlog.android.designsystem.OnChange
 import dev.healthlog.android.designsystem.Text
+import dev.healthlog.android.designsystem.hlOnboardingColumn
 import dev.healthlog.android.designsystem.localizedString
 import dev.healthlog.android.models.ProfilePatch
 import dev.healthlog.android.models.SetupAnswer
@@ -58,7 +59,7 @@ fun SetupFlowView(
     val top = WindowInsets.statusBars.union(WindowInsets(top = LocalSafeAreaInsets.current.calculateTopPadding()))
     Column(Modifier.testTag("setup.flow").fillMaxSize().background(HLColor.background).windowInsetsPadding(top)) {
         Row(
-            Modifier.fillMaxWidth().heightIn(min = HLLayout.rowMinHeight).padding(horizontal = HLLayout.pageMargin),
+            Modifier.hlOnboardingColumn().heightIn(min = HLLayout.rowMinHeight).padding(horizontal = HLLayout.pageMargin),
             verticalAlignment = Alignment.CenterVertically,
         ) {
             if (model.canGoBack) HLIconButton("chevron.left", localizedString("onboarding.back"), Modifier.testTag("setup.flow.back"), action = model::goBack)
@@ -71,14 +72,14 @@ fun SetupFlowView(
             SetupSegmentBar(
                 segments = model.progress,
                 position = SetupFlowPlan.position(person = person, current = screen).position,
-                modifier = Modifier.padding(horizontal = HLLayout.pageMargin),
+                modifier = Modifier.hlOnboardingColumn().padding(horizontal = HLLayout.pageMargin),
             )
         }
         if (model.error != null) {
             // The answer did not arrive: the screen stays and says so.
             Text(
                 localizedString("setup.flow.failed"), HLTextRole.note,
-                Modifier.fillMaxWidth().padding(start = HLLayout.pageMargin, top = HLLayout.rowGap, end = HLLayout.pageMargin).testTag("setup.flow.failed"),
+                Modifier.hlOnboardingColumn().padding(start = HLLayout.pageMargin, top = HLLayout.rowGap, end = HLLayout.pageMargin).testTag("setup.flow.failed"),
                 status = HLColor.statusBad, multilineTextAlignment = TextAlign.Center,
             )
         }

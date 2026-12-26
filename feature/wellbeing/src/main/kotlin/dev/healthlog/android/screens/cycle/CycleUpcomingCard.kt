@@ -24,12 +24,9 @@ internal object CycleUpcomingCard {
     /** "Around 12 Dec" */
     fun around(cycle: CycleProjectedCycle): String = localized("cycle.upcoming.around %@", CyclePredictionSummary.formatted(cycle.start) ?: cycle.start)
 
-    fun window(cycle: CycleProjectedCycle): String {
-        val low = CyclePredictionSummary.formatted(cycle.bandStart)
-        val high = CyclePredictionSummary.formatted(cycle.bandEnd)
-        if (low == null || high == null) return low ?: high ?: "—"
-        return if (low == high) low else localized("cycle.prediction.rangeFormat", low, high)
-    }
+    /** "10 to 15 Dec": the band, as the prediction card writes one. */
+    fun window(cycle: CycleProjectedCycle): String = CyclePredictionSummary.span(cycle.bandStart, cycle.bandEnd)
+        ?: CyclePredictionSummary.formatted(cycle.bandStart) ?: CyclePredictionSummary.formatted(cycle.bandEnd) ?: "—"
 }
 
 /** The periods after the next one. While the next one is late there are none, and the card says why. */

@@ -14,6 +14,7 @@ import dev.healthlog.android.designsystem.Font
 import dev.healthlog.android.designsystem.HLButton
 import dev.healthlog.android.designsystem.HLControlWord
 import dev.healthlog.android.designsystem.HLEmptyNote
+import dev.healthlog.android.designsystem.HLLinkButton
 import dev.healthlog.android.designsystem.HLSectionHeader
 import dev.healthlog.android.designsystem.HLSettingsStatRow
 import dev.healthlog.android.designsystem.HLSpace
@@ -66,16 +67,12 @@ object EnvironmentMovementSection {
     /** What the server marks, in the order of the web. */
     fun weatherFlags(weather: DayWeather): List<String> = listOfNotNull(
         if (weather.flags.hotNight) localized("environment.weather.flag.hotNight") else null,
-        if (weather.flags.highPollen.isEmpty()) {
-            null
-        } else {
-            localized("environment.weather.flag.highPollen %@", weather.flags.highPollen.joinToString(", ") { pollenName(it) })
-        },
+        weather.flags.highPollen.mapNotNull(::pollenName).takeIf { it.isNotEmpty() }?.let { localized("environment.weather.flag.highPollen %@", it.joinToString(", ")) },
         if (weather.flags.veryPoorAir) localized("environment.weather.flag.veryPoorAir") else null,
     )
 
-    /** A kind this app has no name for is written as it came. */
-    fun pollenName(kind: String): String = if (kind in pollenKinds) localized("environment.weather.pollen.$kind") else kind
+    /** Null for a kind this build has no name for, which is left out. */
+    fun pollenName(kind: String): String? = if (kind in pollenKinds) localized("environment.weather.pollen.$kind") else null
 
     private val pollenKinds = setOf("alder", "birch", "grass", "mugwort", "olive", "ragweed")
 
@@ -99,17 +96,23 @@ object EnvironmentMovementSection {
         MovementDay.date(key)?.let { LocaleFormats.current.date(it, "yMMMMEEEEd", locale, ZoneOffset.UTC) } ?: key
 }
 
-/** "Out and about": one day of where the person was, with the way to the days before it, and the weather of that day. */
+/** "Out and about": one day of where the person was, with the way to the days before it, and the weather of that day. [afterRetry] settles whether the weather stands on its own. */
 @Composable
-fun EnvironmentMovementSection(store: MovementStore) {
+fun EnvironmentMovementSection(store: MovementStore, connect: () -> Unit, afterRetry: suspend () -> Unit) {
     if (store.phase == MovementStore.Phase.hidden) return
     Section(header = { HLSectionHeader(localizedString("environment.movement.section")) }) {
         when (store.phase) {
             MovementStore.Phase.hidden -> Unit
             MovementStore.Phase.loading -> CenteredProgress("environment.movement.loading")
-            MovementStore.Phase.notConnected -> Note(localizedString("environment.movement.notConnected"), "environment.movement.notConnected")
+            MovementStore.Phase.notConnected -> {
+                Note(localizedString("environment.movement.notConnected"), "environment.movement.notConnected")
+                HLLinkButton(
+                    localizedString("environment.movement.connect"), Modifier.testTag("environment.movement.connect"),
+                    alignment = HLLinkButton.Alignment.leading, action = connect,
+                )
+            }
             MovementStore.Phase.noData -> Note(localizedString("environment.movement.noData"), "environment.movement.noData")
-            MovementStore.Phase.failed -> FailedRow(store)
+            MovementStore.Phase.failed -> FailedRow(store, afterRetry)
             MovementStore.Phase.ready -> {
                 HLStepperHeader(
                     store.selectedDay?.let { EnvironmentMovementSection.dayTitle(it) } ?: "",
@@ -122,25 +125,21 @@ fun EnvironmentMovementSection(store: MovementStore) {
                     previous = { Task { store.step(by = -1) } },
                     next = { Task { store.step(by = 1) } },
                 )
-                DayContent(store)
+                DayContent(store, afterRetry)
             }
         }
     }
     val weather = store.weather?.takeIf { store.phase == MovementStore.Phase.ready && it.hasContent } ?: return
     Section(header = { HLSectionHeader(localizedString("environment.weather.section")) }) {
-        for (row in EnvironmentMovementSection.weatherRows(weather)) {
-            key(row.id) { HLSettingsStatRow(localizedString(row.label), row.value, Modifier.testTag("environment.weather.row.${row.id}")) }
-        }
-        val flags = EnvironmentMovementSection.weatherFlags(weather)
-        if (flags.isNotEmpty()) HLEmptyNote(flags.joinToString("\n"), Modifier.testTag("environment.weather.flags"))
+        EnvironmentWeatherRows(weather)
     }
 }
 
 @Composable
-private fun DayContent(store: MovementStore) {
+private fun DayContent(store: MovementStore, afterRetry: suspend () -> Unit) {
     when (val day = store.dayPhase) {
         MovementStore.DayPhase.Loading -> CenteredProgress("environment.movement.dayLoading")
-        MovementStore.DayPhase.Failed -> FailedRow(store)
+        MovementStore.DayPhase.Failed -> FailedRow(store, afterRetry)
         is MovementStore.DayPhase.Loaded -> {
             val movement = day.movement
             if (movement == null || !movement.hasValues) return Note(localizedString("environment.movement.dayEmpty"), "environment.movement.dayEmpty")
@@ -155,12 +154,17 @@ private fun DayContent(store: MovementStore) {
 private fun CenteredProgress(identifier: String) = Box(Modifier.fillMaxWidth().testTag(identifier), Alignment.Center) { ProgressView() }
 
 @Composable
-private fun FailedRow(store: MovementStore) = Column(
+private fun FailedRow(store: MovementStore, afterRetry: suspend () -> Unit) = Column(
     Modifier.padding(vertical = HLSpace.xxs).testTag("environment.movement.failed"),
     Arrangement.spacedBy(HLSpace.sm),
 ) {
     Text(localizedString("environment.movement.error"), font = Font.hlSubhead, foregroundStyle = HLText.secondary)
-    HLButton(HLControlWord.retry.text, Modifier.testTag("environment.movement.retry"), variant = HLButton.Variant.secondary) { Task { store.retry() } }
+    HLButton(HLControlWord.retry.text, Modifier.testTag("environment.movement.retry"), variant = HLButton.Variant.secondary) {
+        Task {
+            store.retry()
+            afterRetry()
+        }
+    }
 }
 
 @Composable

@@ -4,12 +4,10 @@ import androidx.compose.animation.core.FiniteAnimationSpec
 import androidx.compose.animation.core.animate
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
@@ -29,19 +27,17 @@ import androidx.compose.ui.platform.testTag
 import dev.healthlog.android.designsystem.Font
 import dev.healthlog.android.designsystem.HLButton
 import dev.healthlog.android.designsystem.HLCard
-import dev.healthlog.android.designsystem.HLColor
 import dev.healthlog.android.designsystem.HLControlWord
 import dev.healthlog.android.designsystem.HLIconSize
 import dev.healthlog.android.designsystem.HLLinkButton
+import dev.healthlog.android.designsystem.HLOnboardingPage
+import dev.healthlog.android.designsystem.HLOnboardingTitle
 import dev.healthlog.android.designsystem.HLRow
 import dev.healthlog.android.designsystem.HLRowGlyph
 import dev.healthlog.android.designsystem.HLSpace
 import dev.healthlog.android.designsystem.HLText
-import dev.healthlog.android.designsystem.HlBottomBar
 import dev.healthlog.android.designsystem.Image
-import dev.healthlog.android.designsystem.LocalSafeAreaInsets
 import dev.healthlog.android.designsystem.MenuPicker
-import dev.healthlog.android.designsystem.ScrollView
 import dev.healthlog.android.designsystem.Text
 import dev.healthlog.android.designsystem.hlAnimation
 import dev.healthlog.android.designsystem.localizedString
@@ -78,7 +74,8 @@ internal fun HealthKitPermissionStep(container: AppContainer, permissions: Onboa
             if (permission.settle(outcome, token) && permission.advancesWithoutTheUser) onNext()
         }
     }
-    HlBottomBar(
+    HLOnboardingPage(
+        Modifier.fillMaxSize(),
         bar = {
             Column(verticalArrangement = Arrangement.spacedBy(HLSpace.sm), horizontalAlignment = Alignment.CenterHorizontally) {
                 val failed = localizedString("onboarding.permission.healthKit.failed")
@@ -97,41 +94,35 @@ internal fun HealthKitPermissionStep(container: AppContainer, permissions: Onboa
                 HLLinkButton(localizedString("Later"), Modifier.testTag("onboarding.healthKit.skip"), action = onSkip)
             }
         },
-        modifier = Modifier.fillMaxSize(),
-        page = HLColor.background,
-    ) { barHeight ->
-        val known = detours ?: return@HlBottomBar
-        CompositionLocalProvider(LocalSafeAreaInsets provides PaddingValues(bottom = barHeight)) {
-            ScrollView {
-                Column(Modifier.fillMaxWidth().padding(top = HLSpace.lg), Arrangement.spacedBy(HLSpace.lg)) {
-                    Column(Modifier.entrance(0).padding(horizontal = HLSpace.xl), Arrangement.spacedBy(HLSpace.md)) {
-                        Image("heart.fill", font = Font.hlIcon(HLIconSize.display), foregroundStyle = HLText.primary)
-                        Text(localizedString("Connect to Apple Health"), font = Font.hlTitle1, foregroundStyle = HLText.primary)
-                        Text(
-                            localizedString("HealthLog reads values from Apple Health and writes your entries back. You stay in control per data type."),
-                            font = Font.hlBody, foregroundStyle = HLText.secondary,
-                        )
-                    }
-                    // Decided once: a detour that is behind the person moves no other part in anew.
-                    val first = remember { if (known.isEmpty()) 1 else 2 }
-                    if (known.isNotEmpty()) Detours(known, Modifier.entrance(1).padding(horizontal = HLSpace.lg))
-                    val orderedGroups = categoryMap?.let { HealthKitPermissionGroup.ordered(by = it) } ?: HealthKitPermissionGroup.onboardingDefaults
-                    HLCard(modifier = Modifier.entrance(first).padding(horizontal = HLSpace.lg)) {
-                        Column(verticalArrangement = Arrangement.spacedBy(HLSpace.md)) {
-                            for (group in orderedGroups) {
-                                key(group.id) {
-                                    PermissionItem(
-                                        group.symbolName, group.title, group.directionLabel,
-                                        // The order of the server comes after the page.
-                                        Modifier.glides(hlAnimation(swiftUISpring(response = 0.3, dampingFraction = 0.85, visibilityThreshold = 0.5f))),
-                                    )
-                                }
-                            }
+    ) {
+        val known = detours ?: return@HLOnboardingPage
+        Column(Modifier.fillMaxWidth().padding(top = HLSpace.lg), Arrangement.spacedBy(HLSpace.lg)) {
+            Column(Modifier.entrance(0).padding(horizontal = HLSpace.xl), Arrangement.spacedBy(HLSpace.md)) {
+                Image("heart.fill", font = Font.hlIcon(HLIconSize.display), foregroundStyle = HLText.primary)
+                HLOnboardingTitle(localizedString("Connect to Apple Health"))
+                Text(
+                    localizedString("HealthLog reads values from Apple Health and writes your entries back. You stay in control per data type."),
+                    font = Font.hlBody, foregroundStyle = HLText.secondary,
+                )
+            }
+            // Decided once: a detour that is behind the person moves no other part in anew.
+            val first = remember { if (known.isEmpty()) 1 else 2 }
+            if (known.isNotEmpty()) Detours(known, Modifier.entrance(1).padding(horizontal = HLSpace.lg))
+            val orderedGroups = categoryMap?.let { HealthKitPermissionGroup.ordered(by = it) } ?: HealthKitPermissionGroup.onboardingDefaults
+            HLCard(modifier = Modifier.entrance(first).padding(horizontal = HLSpace.lg)) {
+                Column(verticalArrangement = Arrangement.spacedBy(HLSpace.md)) {
+                    for (group in orderedGroups) {
+                        key(group.id) {
+                            PermissionItem(
+                                group.symbolName, group.title, group.directionLabel,
+                                // The order of the server comes after the page.
+                                Modifier.glides(hlAnimation(swiftUISpring(response = 0.3, dampingFraction = 0.85, visibilityThreshold = 0.5f))),
+                            )
                         }
                     }
-                    BackfillWindowPicker(backfillWindow, { backfillWindow = it }, Modifier.entrance(first + 1).padding(horizontal = HLSpace.lg))
                 }
             }
+            BackfillWindowPicker(backfillWindow, { backfillWindow = it }, Modifier.entrance(first + 1).padding(horizontal = HLSpace.lg))
         }
     }
 }

@@ -1,8 +1,5 @@
 package dev.healthlog.android.screens.mentalhealth
 
-import androidx.compose.foundation.layout.Box
-import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.heightIn
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
@@ -10,18 +7,17 @@ import androidx.compose.runtime.key
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
-import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.testTag
-import androidx.compose.ui.semantics.contentDescription
-import androidx.compose.ui.semantics.semantics
-import androidx.compose.ui.unit.dp
-import dev.healthlog.android.designsystem.ControlSize
+import dev.healthlog.android.designsystem.HLBlockLoading
 import dev.healthlog.android.designsystem.HLCard
 import dev.healthlog.android.designsystem.HLCardLayout
+import dev.healthlog.android.designsystem.HLChartRole
+import dev.healthlog.android.designsystem.HLChartStyle
 import dev.healthlog.android.designsystem.HLDateFormat
 import dev.healthlog.android.designsystem.HLErrorState
 import dev.healthlog.android.designsystem.HLHistoryRow
+import dev.healthlog.android.designsystem.HLInlineProgress
 import dev.healthlog.android.designsystem.HLNavigationPage
 import dev.healthlog.android.designsystem.HLPage
 import dev.healthlog.android.designsystem.HLRowButton
@@ -30,8 +26,8 @@ import dev.healthlog.android.designsystem.HLRowStatus
 import dev.healthlog.android.designsystem.HLSheetSize
 import dev.healthlog.android.designsystem.HLValueFormat
 import dev.healthlog.android.designsystem.HlSheetPresentation
-import dev.healthlog.android.designsystem.ProgressView
 import dev.healthlog.android.designsystem.Sheet
+import dev.healthlog.android.designsystem.height
 import dev.healthlog.android.designsystem.localizedString
 import dev.healthlog.android.models.mentalhealth.AssessmentWording
 import dev.healthlog.android.models.mentalhealth.MentalHealthAssessmentDTO
@@ -90,16 +86,15 @@ internal object MentalHealthInstrumentHistoryPage {
 fun MentalHealthInstrumentHistoryPage(instrument: MentalHealthInstrument, store: MentalHealthStore, onBack: () -> Unit) {
     LaunchedEffect(instrument) { store.loadDetail(instrument) }
     val rows = MentalHealthInstrumentHistoryPage.newestFirst(store.detailHistory)
-    val chartTitle = localizedString("mentalHealth.history.chartTitle")
     HLNavigationPage(onBack, title = localizedString("mentalHealth.card.history")) {
         HLPage(Modifier.testTag("mentalHealth.history.page")) {
             if (rows.isEmpty() && store.isDetailLoading) {
-                Box(Modifier.fillMaxWidth().heightIn(min = 180.dp), Alignment.Center) { ProgressView(Modifier.semantics { contentDescription = chartTitle }) }
+                HLCard { HLBlockLoading(height = HLChartStyle.height(HLChartRole.side)) }
             } else if (rows.isEmpty() && store.detailError != null) {
                 LoadError(store, instrument)
             } else {
                 if (store.isDetailLoading) {
-                    ProgressView(Modifier.semantics { contentDescription = chartTitle }, controlSize = ControlSize.small)
+                    HLInlineProgress()
                 } else if (store.detailError != null) {
                     LoadError(store, instrument)
                 }

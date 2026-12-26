@@ -12,6 +12,7 @@ import dev.healthlog.android.designsystem.Font
 import dev.healthlog.android.designsystem.HLCard
 import dev.healthlog.android.designsystem.HLSpace
 import dev.healthlog.android.designsystem.HLText
+import dev.healthlog.android.designsystem.HLTextRole
 import dev.healthlog.android.designsystem.Text
 import dev.healthlog.android.designsystem.localizedString
 import dev.healthlog.android.models.lifecircumstances.LifeDerived
@@ -31,7 +32,7 @@ private fun HintRow(hint: LifeDerived.ScreeningHint) = Column(
 ) {
     Text(LifeCopy.screeningTitle(hint.id), font = Font.hlSubhead.weight(Font.Weight.semibold), foregroundStyle = HLText.primary)
     Text(LifeCopy.screeningStatus(hint.status), font = Font.hlSubhead, foregroundStyle = HLText.secondary)
-    for (reason in hint.reasonKeys.mapNotNull(LifeCopy::screeningReason)) Text(reason, font = Font.hlCaption, foregroundStyle = HLText.secondary)
+    for (reason in hint.reasonKeys.mapNotNull(LifeCopy::screeningReason)) Text(reason, HLTextRole.rowSubtitle)
     LifeSourceLink(hint.sourceLabel, hint.sourceURL)
 }
 // inlined: HLWholeWordText: Text here breaks a line between words only

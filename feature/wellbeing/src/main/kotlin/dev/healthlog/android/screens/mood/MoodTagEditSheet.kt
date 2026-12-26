@@ -29,6 +29,7 @@ import dev.healthlog.android.designsystem.HLAccent
 import dev.healthlog.android.designsystem.HLCard
 import dev.healthlog.android.designsystem.HLColor
 import dev.healthlog.android.designsystem.HLFormPicker
+import dev.healthlog.android.designsystem.HLIconSize
 import dev.healthlog.android.designsystem.HLPage
 import dev.healthlog.android.designsystem.HLPressableButtonStyle
 import dev.healthlog.android.designsystem.HLSheetAction
@@ -152,7 +153,7 @@ private fun MoodTagEditSheetState.IconCard() = HLCard(localizedString("mood.tags
                     style = HLPressableButtonStyle.hlRow,
                 ) {
                     Box(Modifier.fillMaxWidth().height(48.dp).selectableTile(isSelected), Alignment.Center) {
-                        Image(MoodTagSFSymbol.symbolForAllowListIcon(icon), font = Font.system(20.dp), foregroundStyle = if (isSelected) HLAccent.userBrandTint else HLText.primary)
+                        Image(MoodTagSFSymbol.symbolForAllowListIcon(icon), font = Font.hlIcon(HLIconSize.lg, Font.Weight.regular), foregroundStyle = if (isSelected) HLAccent.userBrandTint else HLText.primary)
                     }
                 }
             }
@@ -163,5 +164,4 @@ private fun MoodTagEditSheetState.IconCard() = HLCard(localizedString("mood.tags
 // inlined: HLRowTitle: HLFormPicker
 // inlined: seed, seeded, isLabelValid, confirmAction, iconTile, labelFocused: the state is made from the tag
 // inlined: HLSpace.sm 1 of 2: LazyVGrid sets both gaps with one number
-// inlined: HLSpace.md 1 of 2, HLRadius.sm 0 of 1: hlFieldPlate
 // inlined: HLRadius.md 0 of 1: selectableTile in MoodTagPicker.kt

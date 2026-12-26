@@ -13,9 +13,10 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.platform.LocalWindowInfo
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.text.style.TextAlign
-import androidx.compose.ui.unit.dp
 import dev.healthlog.android.designsystem.CyclePhasePalette
 import dev.healthlog.android.designsystem.HLCard
 import dev.healthlog.android.designsystem.HLCycleRing
@@ -37,6 +38,7 @@ import dev.healthlog.android.designsystem.HlPullToRefresh
 import dev.healthlog.android.designsystem.HlStateFreeArea
 import dev.healthlog.android.designsystem.Sheet
 import dev.healthlog.android.designsystem.Text
+import dev.healthlog.android.designsystem.heroSide
 import dev.healthlog.android.designsystem.localizedString
 import dev.healthlog.android.designsystem.monthYear
 import dev.healthlog.android.designsystem.relative
@@ -85,7 +87,13 @@ internal object CycleScreen {
  * found. What it says about today is the server's word.
  */
 @Composable
-fun CycleScreen(store: CycleStore, units: UnitPreferences, onBack: () -> Unit) {
+fun CycleScreen(
+    store: CycleStore,
+    units: UnitPreferences,
+    onBack: () -> Unit,
+    /** The cycle settings of the person's own server, see [CycleCalendarPage]. */
+    calendarPage: String?,
+) {
     var visibleMonth by rememberSaveable { mutableStateOf(HLClock.now()) }
     var captureDate by rememberSaveable { mutableStateOf<Instant?>(null) }
     var showCapture by rememberSaveable { mutableStateOf(false) }
@@ -132,7 +140,7 @@ fun CycleScreen(store: CycleStore, units: UnitPreferences, onBack: () -> Unit) {
         showCapture = false
         Task { store.load() }
     }) { CycleCaptureSheet(store, units, initialDate = captureDate) }
-    Sheet(showAdvancedSettings, onDismiss = { showAdvancedSettings = false }) { CycleAdvancedSettingsSheet(store) }
+    Sheet(showAdvancedSettings, onDismiss = { showAdvancedSettings = false }) { CycleAdvancedSettingsSheet(store, calendarPage) }
 }
 
 @Composable
@@ -184,8 +192,8 @@ private fun HeroSection(store: CycleStore) {
             model,
             accessibilityLabel = localizedString("cycle.home.title"),
             accessibilityValue = "${model.centerTitle}, ${model.centerSubtitle}",
-            // A fifth of it on each side is room for the light around the marker.
-            modifier = Modifier.size(360.dp),
+            // A fifth of it on each side is room for the light around the marker. In a low window the whole box is smaller.
+            modifier = Modifier.size(HLLayout.heroSide(windowHeight = with(LocalDensity.current) { LocalWindowInfo.current.containerSize.height.toDp() })),
         )
         if (store.verdictIsRestored) HeroNote(CycleScreen.asOfText(snapshot.asOf), "cycle.home.verdictAsOf")
         if (store.predictionProvenance == CyclePredictionProvenance.onDevice) HeroNote(localizedString("cycle.home.prediction.onDevice"), "cycle.home.predictionProvenance")
@@ -216,6 +224,6 @@ private fun CalendarSection(store: CycleStore, days: List<CalendarDayDTO>, month
 }
 
 // inlined: hlRefresh, CycleSyncFooter, monthTitle: HlPullToRefresh, HLSyncStatusFooter and HLDateFormat.monthYear
-// inlined: heroSection, verdictAsOfCaption, provenanceCaption, pageActions, info, calendarSection, upcomingContent, monthHeader, ringModel, currentPhase, shiftMonth, captureSheet, advancedSettingsSheet, reloadAfterCapture, section, content: in the page and its parts
+// inlined: heroSection, verdictAsOfCaption, provenanceCaption, pageActions, info, calendarSection, upcomingContent, monthHeader, ringModel, currentPhase, shiftMonth, captureSheet, advancedSettingsSheet, reloadAfterCapture, section, content, windowHeight: in the page and its parts
 // omitted: SectionRootHeader, hlSectionRootTitle: the sidebar of a wide window; the first version has one column everywhere
 // inlined: role footnote 1 of 2: HeroNote draws both lines

@@ -145,7 +145,7 @@ class HealthRecordLogoutTest {
             fill = {
                 main.run {
                     it.load()
-                    it.loadDocuments("dose-1")
+                    it.refresh("dose-1")
                     it.loadCustomVaccines()
                     it.create(VaccinationCreate(occurredAt = "2026-11-01"), preview = Vaccination(id = "pending", occurredAt = "2026-11-01"), attempt = CreateAttempt())
                 }

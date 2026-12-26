@@ -37,6 +37,8 @@ import dev.healthlog.android.designsystem.HLCard
 import dev.healthlog.android.designsystem.HLColor
 import dev.healthlog.android.designsystem.HLLayout
 import dev.healthlog.android.designsystem.HLLinkButton
+import dev.healthlog.android.designsystem.HLOnboardingPage
+import dev.healthlog.android.designsystem.HLOnboardingTitle
 import dev.healthlog.android.designsystem.HLRowIndicator
 import dev.healthlog.android.designsystem.HLSheet
 import dev.healthlog.android.designsystem.HLSheetScaffold
@@ -125,10 +127,10 @@ fun ServerAuthStep(
     OnChange(state.email) { _, _ -> authStore.clearErrorOnEdit() }
     OnChange(state.password) { _, _ -> authStore.clearErrorOnEdit() }
 
-    ScrollView(dismissesKeyboard = true) {
+    HLOnboardingPage {
         Column(Modifier.fillMaxWidth(), Arrangement.spacedBy(HLSpace.lg), Alignment.CenterHorizontally) {
             Column(Modifier.fillMaxWidth().padding(start = HLSpace.xl, top = HLSpace.xxl, end = HLSpace.xl), Arrangement.spacedBy(HLSpace.sm)) {
-                Text(localizedString("Sign in"), font = Font.hlTitle1, foregroundStyle = HLText.primary)
+                HLOnboardingTitle(localizedString("Sign in"))
                 Text(localizedString("Sign in to your HealthLog account."), font = Font.hlBody, foregroundStyle = HLText.secondary)
             }
             if (visibility.showsWebHandoffCTA) {

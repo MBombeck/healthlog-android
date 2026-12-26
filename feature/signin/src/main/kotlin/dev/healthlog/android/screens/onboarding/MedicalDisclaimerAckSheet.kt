@@ -38,6 +38,7 @@ import dev.healthlog.android.designsystem.LocalSafeAreaInsets
 import dev.healthlog.android.designsystem.RoundedRectangle
 import dev.healthlog.android.designsystem.ScrollView
 import dev.healthlog.android.designsystem.Text
+import dev.healthlog.android.designsystem.hlAnnounces
 import dev.healthlog.android.designsystem.hlScreenBackground
 import dev.healthlog.android.designsystem.localizedString
 import dev.healthlog.android.designsystem.opacity
@@ -112,12 +113,12 @@ private fun ErrorBanner(message: String) = Row(
         .fillMaxWidth()
         .background(HLColor.statusBad.opacity(HLOpacity.surfaceTintWeak), RoundedRectangle(HLRadius.button))
         .padding(HLSpace.md)
-        .semantics(mergeDescendants = true) {},
+        .hlAnnounces(localizedString("Error: %@", message), urgent = true),
     Arrangement.spacedBy(HLSpace.sm),
     Alignment.Top,
 ) {
     Image("exclamationmark.triangle.fill", foregroundStyle = HLColor.statusBad)
-    Text(message, font = Font.hlSubhead, foregroundStyle = HLColor.statusBad)
+    Text(message, Modifier.clearAndSetSemantics {}, Font.hlSubhead, HLColor.statusBad)
 }
 // inlined: MedicalSourcesScreen: the gate around the notice pushes it, onOpenSources
 // inlined: hlHeadingLine: lineLimit and scale of HLHeadingLine in Section

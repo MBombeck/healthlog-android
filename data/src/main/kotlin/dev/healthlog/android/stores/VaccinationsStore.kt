@@ -16,6 +16,7 @@ import dev.healthlog.android.repositories.VaccinationsRepository
 import dev.healthlog.android.services.CreateAttempt
 import dev.healthlog.android.services.HLLog
 import dev.healthlog.android.services.IdempotencyKey
+import dev.healthlog.android.services.RecordFiling
 import dev.healthlog.android.services.ServerVersionInfo
 import dev.healthlog.android.services.isAtLeast
 import dev.healthlog.android.util.HLError
@@ -54,12 +55,15 @@ class VaccinationsStore(private val repository: VaccinationsRepository, private 
     var isRouteMissing by mutableStateOf(false)
         private set
 
+    /** The doses read one by one or written here. A dose the list does not have (yet) stands on its page from this. */
+    private var opened: Map<String, Vaccination> by mutableStateOf(emptyMap())
+
     /** Counts the sign-outs: an answer of the last account changes nothing. */
     private var generation = 0
 
     val isEmpty: Boolean get() = vaccinations.isEmpty()
 
-    fun vaccination(id: String): Vaccination? = vaccinations.firstOrNull { it.id == id }
+    fun vaccination(id: String): Vaccination? = vaccinations.firstOrNull { it.id == id } ?: opened[id]
 
     fun lotExpiryWriteKey(serverVersion: String? = UserDefaults.standard.string(forKey = KnownServerVersion.defaultsKey)): String? =
         VaccinationLotExpiry.writeKey(observed = vaccinations, serverVersion = serverVersion)
@@ -94,11 +98,22 @@ class VaccinationsStore(private val repository: VaccinationsRepository, private 
         }
     }
 
-    /** Reads the documents of a dose. A failure leaves what is known: the page then shows none and a change does not touch them. */
-    suspend fun loadDocuments(id: String) {
+    /** Reads one dose with its documents; the list leaves those out. A failure leaves what is known: the page then shows none and a change does not touch them. */
+    suspend fun refresh(id: String): RecordRefreshResult {
         val started = generation
-        val detail = tryOrNull { repository.detail(id = id) }
-        if (detail != null && started == generation) adopt(detail)
+        try {
+            val detail = repository.detail(id = id)
+            if (started != generation) return RecordRefreshResult.failed
+            adopt(detail)
+            upsert(detail.dose)
+            return RecordRefreshResult.read
+        } catch (cancellation: CancellationException) {
+            throw cancellation
+        } catch (error: Exception) {
+            if (started != generation || !VaccinationsRepository.isDoseNotFound(error)) return RecordRefreshResult.failed
+            remove(id)
+            return RecordRefreshResult.gone
+        }
     }
 
     /** Reads the own vaccines; a server without them, or a failed read, keeps the last list. */
@@ -157,7 +172,7 @@ class VaccinationsStore(private val repository: VaccinationsRepository, private 
     suspend fun delete(dose: Vaccination): Boolean {
         val started = generation
         lastError = null
-        val before = vaccinations
+        val before = vaccinations to opened
         remove(dose.id)
         try {
             repository.delete(dose.id)
@@ -166,7 +181,8 @@ class VaccinationsStore(private val repository: VaccinationsRepository, private 
         } catch (error: Exception) {
             if (started != generation) return false
             if (!VaccinationsRepository.isDoseNotFound(error)) {
-                vaccinations = before
+                vaccinations = before.first
+                opened = before.second
                 note(error, fallback = "vaccinations.deleteFailed")
                 return false
             }
@@ -223,10 +239,26 @@ class VaccinationsStore(private val repository: VaccinationsRepository, private 
     // MARK: - Own vaccines
 
     /** Adds one (without an [id]) or changes one. Null when it is saved, else what the form says. */
-    suspend fun saveCustomVaccine(id: String?, body: CustomVaccineWrite, idempotencyKey: IdempotencyKey): String? {
+    suspend fun saveCustomVaccine(id: String?, body: CustomVaccineWrite, filing: RecordFiling<CustomVaccineWrite, Vaccination.CustomVaccineRef>): String? {
         val started = generation
+        var failure: Exception? = null
+        suspend fun attempted(write: suspend () -> Vaccination.CustomVaccineRef): Vaccination.CustomVaccineRef? = try {
+            write()
+        } catch (cancellation: CancellationException) {
+            throw cancellation
+        } catch (error: Exception) {
+            failure = error
+            null
+        }
+        suspend fun change(id: String) = attempted { repository.saveCustomVaccine(id = id, body = body, idempotencyKey = IdempotencyKey()) }
         return try {
-            val saved = repository.saveCustomVaccine(id = id, body = body, idempotencyKey = idempotencyKey)
+            val saved = (
+                if (id != null) {
+                    change(id)
+                } else {
+                    filing.save(body, create = { sent, attempt -> attempted { attempt.send(sent, ::add) } }, amend = { change(it.id) })
+                }
+                ) ?: throw failure ?: HLError.Unknown("")
             if (started != generation) return ""
             customVaccines = (customVaccines.filter { it.id != saved.id } + saved).sortedWith { one, other -> localizedStandardCompare(one.name, other.name) }
             if (id != null) load(forceRevalidate = true)
@@ -235,6 +267,22 @@ class VaccinationsStore(private val repository: VaccinationsRepository, private 
             throw cancellation
         } catch (error: Exception) {
             customError(error, fallback = "vaccinations.custom.saveFailed")
+        }
+    }
+
+    /**
+     * This route remembers no answer by key, it only refuses a second vaccine of
+     * a name. One the list did not know and that says exactly this is the one an
+     * earlier try filed. Any other is a refusal, so the next name is not held up
+     * by this one.
+     */
+    private suspend fun add(body: CustomVaccineWrite, key: IdempotencyKey): Vaccination.CustomVaccineRef {
+        val known = customVaccines.map { it.id }.toSet()
+        try {
+            return repository.saveCustomVaccine(id = null, body = body, idempotencyKey = key)
+        } catch (error: HLError.Server) {
+            if (error.status != 409) throw error
+            return repository.customVaccines().firstOrNull { it.id !in known && body.describes(it) } ?: throw HLError.Server(422, error.code, error.message)
         }
     }
 
@@ -268,6 +316,7 @@ class VaccinationsStore(private val repository: VaccinationsRepository, private 
         vaccinations = emptyList()
         renewals = null
         documents = emptyMap()
+        opened = emptyMap()
         customVaccines = emptyList()
         isLoading = false
         hasLoaded = false
@@ -277,6 +326,7 @@ class VaccinationsStore(private val repository: VaccinationsRepository, private 
 
     private fun remove(id: String) {
         vaccinations = vaccinations.filter { it.id != id }
+        opened = opened - id
     }
 
     /** Keeps the documents an answer carries. */
@@ -284,7 +334,10 @@ class VaccinationsStore(private val repository: VaccinationsRepository, private 
         detail.documents?.let { documents = documents + (detail.dose.id to it) }
     }
 
+    /** The dose as it is now. The list takes it only once it has been read; one row alone would pass for the whole of it. */
     private fun upsert(dose: Vaccination) {
+        opened = opened + (dose.id to dose)
+        if (!hasLoaded) return
         vaccinations = sorted(vaccinations.filter { it.id != dose.id } + dose)
     }
 

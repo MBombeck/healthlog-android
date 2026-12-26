@@ -1,7 +1,7 @@
 package dev.healthlog.android.designsystem
 
-import androidx.compose.animation.AnimatedVisibility
 import androidx.activity.compose.BackHandler
+import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.core.Animatable
 import androidx.compose.animation.core.EaseInOut
 import androidx.compose.animation.core.animateDpAsState
@@ -414,6 +414,7 @@ fun HLConfirmPage(
     identifier: String,
     isDirty: Boolean,
     modifier: Modifier = Modifier,
+    backIdentifier: String = HLSheetBar.closeIdentifier,
     isBusy: Boolean = false,
     content: @Composable () -> Unit,
 ) {
@@ -427,7 +428,7 @@ fun HLConfirmPage(
         onBack = dismiss,
         modifier = modifier,
         title = title,
-        close = if (holdsBack) HLPageClose(HLControlWord.cancel.text, HLSheetBar.closeIdentifier, isEnabled = !isBusy, action = leave) else null,
+        close = if (holdsBack) HLPageClose(HLControlWord.cancel.text, backIdentifier, isEnabled = !isBusy, action = leave) else null,
         trailing = { HlConfirmBar(action, identifier = identifier) },
         content = content,
     )

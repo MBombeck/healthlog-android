@@ -34,6 +34,7 @@ import dev.healthlog.android.models.MoodCustomTagLabel
 import dev.healthlog.android.models.MoodTagCatalog
 import dev.healthlog.android.models.MoodTagCatalogL10n
 import dev.healthlog.android.models.MoodTagSFSymbol
+import dev.healthlog.android.models.ServerName
 import dev.healthlog.android.models.TagInfluenceRow
 import dev.healthlog.android.util.localized
 
@@ -77,9 +78,11 @@ internal fun <Item> RelationsCard(
 internal object MoodInfluenceRowView {
     /** A tag of the person's own keeps the name it was given. */
     fun label(row: TagInfluenceRow, catalog: MoodTagCatalog): String = MoodCustomTagLabel.resolve(row.label)
-        ?: row.labelKey?.let(MoodTagCatalogL10n::resolve)
-        ?: catalog.label(forTagKey = row.tag)
-        ?: row.tag
+        ?: tagLabel(row.labelKey, row.tag, catalog)
+
+    /** Without a label key it is a tag the person typed. */
+    fun tagLabel(labelKey: String?, tag: String, catalog: MoodTagCatalog): String =
+        labelKey?.let(MoodTagCatalogL10n::known) ?: catalog.label(forTagKey = tag) ?: labelKey?.let(ServerName::readable) ?: tag
 
     fun deltaString(delta: Double): String = MoodTagInsightSection.deltaString(delta)
 

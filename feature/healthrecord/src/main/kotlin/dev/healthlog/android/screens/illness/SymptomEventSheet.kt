@@ -1,6 +1,5 @@
 package dev.healthlog.android.screens.illness
 
-import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.runtime.Composable
@@ -8,34 +7,32 @@ import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.key
 import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.testTag
 import dev.healthlog.android.designsystem.DatePicker
-import dev.healthlog.android.designsystem.HLControlWord
+import dev.healthlog.android.designsystem.HLConfirmPage
 import dev.healthlog.android.designsystem.HLDeleteAction
 import dev.healthlog.android.designsystem.HLDeleteButton
 import dev.healthlog.android.designsystem.HLForm
 import dev.healthlog.android.designsystem.HLFormErrorText
 import dev.healthlog.android.designsystem.HLFormPicker
-import dev.healthlog.android.designsystem.HLNavigationPage
-import dev.healthlog.android.designsystem.HLPageClose
 import dev.healthlog.android.designsystem.HLRowTitle
 import dev.healthlog.android.designsystem.HLSectionHeader
 import dev.healthlog.android.designsystem.HLSectionRank
 import dev.healthlog.android.designsystem.HLSheetAction
-import dev.healthlog.android.designsystem.HLSheetBar
 import dev.healthlog.android.designsystem.HLSpace
-import dev.healthlog.android.designsystem.HlConfirmBar
-import dev.healthlog.android.designsystem.HlDiscardGuard
 import dev.healthlog.android.designsystem.LabeledContent
 import dev.healthlog.android.designsystem.LocalDismiss
 import dev.healthlog.android.designsystem.Section
+import dev.healthlog.android.designsystem.Sheet
 import dev.healthlog.android.designsystem.Text
 import dev.healthlog.android.designsystem.TextField
 import dev.healthlog.android.designsystem.localizedString
 import dev.healthlog.android.designsystem.rememberPageStore
 import dev.healthlog.android.models.SymptomDefinition
+import dev.healthlog.android.models.SymptomDefinitionCreate
 import dev.healthlog.android.models.SymptomEpisodeLink
 import dev.healthlog.android.models.SymptomEvent
 import dev.healthlog.android.models.SymptomEventCreate
@@ -45,6 +42,7 @@ import dev.healthlog.android.models.SymptomUsage
 import dev.healthlog.android.models.illness.IllnessEpisodeDTO
 import dev.healthlog.android.repositories.SymptomEventsRepository
 import dev.healthlog.android.services.HLLog
+import dev.healthlog.android.stores.SymptomDefinitionsStore
 import dev.healthlog.android.util.HLClock
 import dev.healthlog.android.util.HLError
 import dev.healthlog.android.util.HLNumberFormat
@@ -76,12 +74,9 @@ object SymptomEventSheet {
         val picks: SymptomPicks = SymptomPicks(),
     )
 
-    /** What going back does: the rule of every form. */
-    fun backStep(initial: Draft, current: Draft, isWorking: Boolean): HLSheetBar.CloseStep =
-        HLSheetBar.closeStep(isDirty = initial != current, isBusy = isWorking)
-
-    /** Whether the back button gives way to the one that asks. */
-    fun holdsBack(initial: Draft, current: Draft, isWorking: Boolean): Boolean = backStep(initial, current, isWorking) != HLSheetBar.CloseStep.leaves
+    /** The symptoms to pick from: the page's own and the ones added since, each once. */
+    fun offered(definitions: List<SymptomDefinition>, added: List<SymptomDefinition>): List<SymptomDefinition> =
+        definitions + added.filter { new -> definitions.none { it.id == new.id } }
 
     /** The list, with the episode the page was opened from in front when the list does not have it. */
     fun episodeSource(opening: IllnessEpisodeDTO?, episodes: List<IllnessEpisodeDTO>): List<IllnessEpisodeDTO> =
@@ -115,12 +110,14 @@ class SymptomEventSheetState(
     private val episode: IllnessEpisodeDTO?,
     private val episodes: List<IllnessEpisodeDTO>,
     private val repository: SymptomEventsRepository?,
+    /** Picked from the start: the symptom somebody has just added. */
+    picked: String? = null,
     private val onDone: suspend () -> Unit,
 ) {
     val editedEvent: SymptomEvent? = (mode as? SymptomEventSheet.Mode.Edit)?.event
     private val initialDraft = editedEvent?.let {
         SymptomEventSheet.Draft(it.definitionId, it.intensity, it.occurredDate ?: HLClock.now(), it.episodeId, it.note ?: "")
-    } ?: SymptomEventSheet.Draft(null, null, HLClock.now(), episode?.id, "")
+    } ?: SymptomEventSheet.Draft(null, null, HLClock.now(), episode?.id, "", SymptomPicks(picked = listOfNotNull(picked)))
     private val definitionId = initialDraft.definitionId
     var intensity: Int? by mutableStateOf(initialDraft.intensity)
     var occurredAt by mutableStateOf(initialDraft.occurredAt)
@@ -131,19 +128,20 @@ class SymptomEventSheetState(
         private set
     var errorText: String? by mutableStateOf(null)
         private set
-    var showDiscardConfirm by mutableStateOf(false)
     private var lastIntensities: Map<String, Int> = emptyMap()
 
     /** What is picked, each symptom with its intensity. */
-    var picks by mutableStateOf(SymptomPicks())
+    var picks by mutableStateOf(initialDraft.picks)
         private set
+
+    /** Own symptoms added from here, offered after the ones the page came with. */
+    private var added: List<SymptomDefinition> by mutableStateOf(emptyList())
+    val offered: List<SymptomDefinition> get() = (mode as? SymptomEventSheet.Mode.Create)?.let { SymptomEventSheet.offered(it.definitions, added) }.orEmpty()
 
     private val currentDraft: SymptomEventSheet.Draft
         get() = SymptomEventSheet.Draft(definitionId, intensity, occurredAt, chosenEpisodeId, note, picks)
 
     val isDirty: Boolean get() = initialDraft != currentDraft
-
-    val holdsBack: Boolean get() = SymptomEventSheet.holdsBack(initial = initialDraft, current = currentDraft, isWorking = isWorking)
 
     val episodeOptions: List<IllnessEpisodeDTO>
         get() = SymptomEpisodeLink.options(
@@ -159,7 +157,7 @@ class SymptomEventSheetState(
         }
 
     /** The page says that several can be picked. */
-    val offersSeveral: Boolean get() = (mode as? SymptomEventSheet.Mode.Create)?.let { it.definitions.size > 1 } ?: false
+    val offersSeveral: Boolean get() = offered.size > 1
 
     fun onNote(newValue: String) {
         note = if (newValue.characterCount > SymptomEventSheet.noteLimit) newValue.prefixCharacters(SymptomEventSheet.noteLimit) else newValue
@@ -188,13 +186,21 @@ class SymptomEventSheetState(
         picks = if (id == null) picks.copy(draft = value) else picks.setIntensity(id, value)
     }
 
-    fun label(of: String): String =
-        SymptomEventFormat.label((mode as? SymptomEventSheet.Mode.Create)?.definitions?.firstOrNull { it.id == of }?.label)
+    fun label(of: String): String = SymptomEventFormat.label(offered.firstOrNull { it.id == of }?.label)
 
-    fun goBack(dismiss: () -> Unit) = when (SymptomEventSheet.backStep(initial = initialDraft, current = currentDraft, isWorking = isWorking)) {
-        HLSheetBar.CloseStep.locked -> Unit
-        HLSheetBar.CloseStep.asksFirst -> showDiscardConfirm = true
-        HLSheetBar.CloseStep.leaves -> dismiss()
+    /** Creates the symptom and picks it: adding one here is almost always followed by logging it. The sentence of a refusal, null once saved. */
+    suspend fun addSymptom(label: String, icon: String): String? {
+        val repository = repository ?: return null
+        return try {
+            val created = repository.createDefinition(SymptomDefinitionCreate(label = label, icon = icon))
+            added = added + created
+            picks = picks.toggle(created.id, last = null)
+            null
+        } catch (cancellation: CancellationException) {
+            throw cancellation
+        } catch (error: Exception) {
+            SymptomDefinitionsStore.sentence(error)
+        }
     }
 
     /** True once the entry is kept and the list knows it. */
@@ -267,35 +273,35 @@ fun SymptomEventSheet(
     episode: IllnessEpisodeDTO?,
     episodes: List<IllnessEpisodeDTO>,
     repository: SymptomEventsRepository?,
-    onBack: () -> Unit,
+    /** Whether the person may add a symptom of their own to the record on screen. */
+    canAddSymptoms: Boolean,
+    picked: String? = null,
     onDone: suspend () -> Unit,
 ) {
     // As long as the page: what was picked and typed stays while another tab is in front, and so does a save that is running.
-    val state = rememberPageStore("symptoms.event") { SymptomEventSheetState(mode, episode, episodes, repository, onDone) }
+    val state = rememberPageStore("symptoms.event") { SymptomEventSheetState(mode, episode, episodes, repository, picked, onDone) }
     // The entry may be gone after the page is. What came in its place stays then.
     val dismiss = LocalDismiss.current
     LaunchedEffect(Unit) { state.loadLastIntensities() }
-    BackHandler(enabled = state.holdsBack) { state.goBack(dismiss) }
-    HLNavigationPage(
-        onBack,
+    var showAddSymptom by rememberSaveable { mutableStateOf(false) }
+    HLConfirmPage(
         title = when (mode) {
             is SymptomEventSheet.Mode.Create -> localizedString("symptoms.add")
             is SymptomEventSheet.Mode.Edit -> SymptomEventFormat.label(mode.label)
         },
-        close = if (state.holdsBack) {
-            HLPageClose(HLControlWord.cancel.text, "symptoms.edit.back", isEnabled = !state.isWorking) { state.goBack(dismiss) }
-        } else {
-            null
-        },
-        trailing = { HlConfirmBar(SymptomEventSheet.confirmAction(isEnabled = state.canSave) { state.save() }, identifier = SymptomEventSheet.saveIdentifier) },
-    ) { Form(state, mode, dismiss) }
-    HlDiscardGuard(state.isDirty, state.showDiscardConfirm, { state.showDiscardConfirm = false }, isSaving = state.isWorking, onDiscard = dismiss)
+        action = SymptomEventSheet.confirmAction(isEnabled = state.canSave) { state.save() },
+        identifier = SymptomEventSheet.saveIdentifier,
+        isDirty = state.isDirty,
+        backIdentifier = "symptoms.edit.back",
+        isBusy = state.isWorking,
+    ) { Form(state, mode, dismiss, onAdd = { showAddSymptom = true }.takeIf { canAddSymptoms && repository != null }) }
+    Sheet(showAddSymptom, { showAddSymptom = false }) { SymptomDefinitionSheet(SymptomDefinitionSheet.Target.Create) { label, icon -> state.addSymptom(label, icon) } }
 }
 
 @Composable
-private fun Form(state: SymptomEventSheetState, mode: SymptomEventSheet.Mode, dismiss: () -> Unit) = HLForm {
+private fun Form(state: SymptomEventSheetState, mode: SymptomEventSheet.Mode, dismiss: () -> Unit, onAdd: (() -> Unit)?) = HLForm {
     Section(footer = { ScaleFooter(state) }) {
-        SymptomField(state, mode)
+        SymptomField(state, mode, onAdd)
         IntensityRows(state)
     }
     Section {
@@ -336,8 +342,8 @@ private fun ScaleFooter(state: SymptomEventSheetState) = Column(verticalArrangem
 
 /** Chips to pick from, the ones felt most lately first, or the name of the one that is changed. */
 @Composable
-private fun SymptomField(state: SymptomEventSheetState, mode: SymptomEventSheet.Mode) = when (mode) {
-    is SymptomEventSheet.Mode.Create -> SymptomChipPicker(SymptomUsage.orderedByUse(mode.definitions), picked = state.picks.picked) { state.toggle(it) }
+private fun SymptomField(state: SymptomEventSheetState, mode: SymptomEventSheet.Mode, onAdd: (() -> Unit)?) = when (mode) {
+    is SymptomEventSheet.Mode.Create -> SymptomChipPicker(SymptomUsage.orderedByUse(state.offered), picked = state.picks.picked, onToggle = { state.toggle(it) }, onAdd = onAdd)
     is SymptomEventSheet.Mode.Edit -> LabeledContent({ HLRowTitle(localizedString("symptoms.field.symptom")) }) { Text(SymptomEventFormat.label(mode.label)) }
 }
 

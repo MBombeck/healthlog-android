@@ -20,6 +20,7 @@ import dev.healthlog.android.designsystem.HLDeleteButton
 import dev.healthlog.android.designsystem.HLFormErrorText
 import dev.healthlog.android.designsystem.HLSpace
 import dev.healthlog.android.designsystem.HLText
+import dev.healthlog.android.designsystem.HLTextRole
 import dev.healthlog.android.designsystem.Text
 import dev.healthlog.android.designsystem.localizedString
 import dev.healthlog.android.models.lifecircumstances.AuditCHistoryEntry
@@ -76,7 +77,7 @@ internal fun AuditCResultBlock(result: AuditCResult) = Column(
     Arrangement.spacedBy(HLSpace.xxs),
 ) {
     Text(localizedString("life.auditC.result.score %lld", result.totalScore), font = Font.hlSubhead.weight(Font.Weight.semibold), foregroundStyle = HLText.primary)
-    Text(HLDateFormat.date(result.takenAt, HLDateFormat.Style.long), font = Font.hlCaption, foregroundStyle = HLText.secondary)
+    Text(HLDateFormat.date(result.takenAt, HLDateFormat.Style.long), HLTextRole.rowSubtitle)
     AuditCResultBlock.verdict(result)?.let { LifeDerivedLine(it) }
     (result.cutoff as? AuditCResult.Cutoff.Known)?.let { LifeSourceLink(it.cutoff.sourceLabel, it.cutoff.sourceURL) }
 }

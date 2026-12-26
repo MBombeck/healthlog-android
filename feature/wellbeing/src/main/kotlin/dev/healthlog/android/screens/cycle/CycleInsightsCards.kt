@@ -41,6 +41,7 @@ import dev.healthlog.android.designsystem.SystemColor
 import dev.healthlog.android.designsystem.Text
 import dev.healthlog.android.designsystem.localizedString
 import dev.healthlog.android.models.MetricKind
+import dev.healthlog.android.models.ServerName
 import dev.healthlog.android.models.UnitPreferences
 import dev.healthlog.android.models.cycle.CycleCustomSymptomDTO
 import dev.healthlog.android.models.cycle.CycleInsightDisplay
@@ -54,7 +55,6 @@ import dev.healthlog.android.models.transform
 import dev.healthlog.android.stores.CycleStore
 import dev.healthlog.android.util.Task
 import dev.healthlog.android.util.localized
-import java.util.Locale
 
 /** What the server found in the cycles: values and symptoms by phase. While it found nothing there is no card. */
 @Composable
@@ -79,14 +79,16 @@ internal fun CycleInsightsSection(store: CycleStore, units: UnitPreferences) {
         }
     } else if (insights != null && !insights.isLearning) {
         CycleInsightsSection.standaloneHeadline(insights)?.let { CycleInsightHeadlineCard(it, units) }
-        if (insights.rows.isNotEmpty()) CyclePhaseVitalRows(insights.rows, units)
+        val rows = insights.rows.filter { CycleInsightFormatting.metricLabel(it.metricKey) != null }
+        if (rows.isNotEmpty()) CyclePhaseVitalRows(rows, units)
         if (insights.symptomPatterns.isNotEmpty()) CycleSymptomPatternCard(insights.symptomPatterns, store.customSymptoms)
     }
 }
 
 internal object CycleInsightsSection {
     /** The most notable one, unless it stands in the rows anyway. */
-    fun standaloneHeadline(insights: CycleInsightsDTO): CyclePhaseMetricRow? = insights.headline?.takeIf { headline -> insights.rows.none { it.id == headline.id } }
+    fun standaloneHeadline(insights: CycleInsightsDTO): CyclePhaseMetricRow? =
+        insights.headline?.takeIf { headline -> CycleInsightFormatting.metricLabel(headline.metricKey) != null && insights.rows.none { it.id == headline.id } }
 }
 
 @Composable
@@ -94,7 +96,7 @@ private fun CycleInsightHeadlineCard(row: CyclePhaseMetricRow, units: UnitPrefer
     HLSectionHeader(localizedString("cycle.insights.headline.title"), rank = HLSectionRank.area)
     HLCard {
         Column(Modifier.fillMaxWidth().semantics(mergeDescendants = true) {}, Arrangement.spacedBy(HLSpace.sm)) {
-            HLRowTitle(CycleInsightFormatting.metricLabel(row.metricKey))
+            HLRowTitle(CycleInsightFormatting.metricLabel(row.metricKey).orEmpty())
             Text(CycleInsightFormatting.comparison(row, units), font = Font.hlSubhead, foregroundStyle = HLText.secondary)
             Text(CycleInsightFormatting.evidence(row), HLTextRole.footnote)
         }
@@ -106,7 +108,7 @@ private fun CyclePhaseVitalRows(rows: List<CyclePhaseMetricRow>, units: UnitPref
     HLSectionHeader(localizedString("cycle.insights.vitals.title"), rank = HLSectionRank.area)
     HLCard(layout = HLCardLayout.rows) {
         for (row in rows) {
-            key(row.id) { HLRow(CycleInsightFormatting.metricLabel(row.metricKey), detail = CycleInsightFormatting.rowDetail(row, units), value = CycleInsightFormatting.delta(row, units)) }
+            key(row.id) { HLRow(CycleInsightFormatting.metricLabel(row.metricKey).orEmpty(), detail = CycleInsightFormatting.rowDetail(row, units), value = CycleInsightFormatting.delta(row, units)) }
         }
     }
 }
@@ -147,13 +149,8 @@ private fun CycleSymptomPatternCard(patterns: List<CycleSymptomPhasePattern>, cu
 }
 
 internal object CycleInsightFormatting {
-    /** A name this app does not know is spelled out from its key. */
-    fun metricLabel(key: String): String {
-        val name = "cycle.insights.metric.$key"
-        val value = localized(name)
-        if (value != name) return value
-        return key.replace(Regex("([a-z])([A-Z])"), "$1 $2").split(' ').joinToString(" ") { word -> word.lowercase(Locale.ROOT).replaceFirstChar { it.titlecase(Locale.ROOT) } }
-    }
+    /** Null for a metric this build cannot name; its worked-out row is left out. */
+    fun metricLabel(key: String): String? = ServerName.catalog("cycle.insights.metric.$key")
 
     fun comparison(row: CyclePhaseMetricRow, units: UnitPreferences): String = localized(
         "cycle.insights.comparison",

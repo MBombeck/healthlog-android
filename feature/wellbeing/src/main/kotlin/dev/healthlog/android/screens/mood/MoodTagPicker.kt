@@ -71,6 +71,7 @@ import dev.healthlog.android.designsystem.HLFlowLayout
 import dev.healthlog.android.designsystem.HLHitTarget
 import dev.healthlog.android.designsystem.HLIconButton
 import dev.healthlog.android.designsystem.HLIconButtonSize
+import dev.healthlog.android.designsystem.HLIconSize
 import dev.healthlog.android.designsystem.HLLayout
 import dev.healthlog.android.designsystem.HLPressableButtonStyle
 import dev.healthlog.android.designsystem.HLRadius
@@ -174,7 +175,7 @@ fun MoodTagTile(tag: MoodTagDTO, categoryLabel: String, selected: Boolean, modif
             Arrangement.spacedBy(HLSpace.xs, Alignment.Top), Alignment.CenterHorizontally,
         ) {
             Box(Modifier.height(26.dp), Alignment.Center) {
-                Image(MoodTagSFSymbol.symbolForTag(tag), font = Font.system(22.dp), foregroundStyle = if (selected) HLAccent.userBrandTint else HLText.primary)
+                Image(MoodTagSFSymbol.symbolForTag(tag), font = Font.hlIcon(HLIconSize.lg, Font.Weight.regular), foregroundStyle = if (selected) HLAccent.userBrandTint else HLText.primary)
             }
             Text(
                 tag.localizedLabel, font = Font.hlCaption, foregroundStyle = if (selected) HLAccent.userBrandTint else HLText.secondary,
@@ -222,7 +223,7 @@ fun MoodRatedFactorRow(factor: MoodTagDTO, rating: Int?, onChange: (Int) -> Unit
         Arrangement.spacedBy(HLSpace.xs),
     ) {
         Row(Modifier.fillMaxWidth(), Arrangement.spacedBy(HLSpace.xs), Alignment.CenterVertically) {
-            Image(MoodTagSFSymbol.symbolForTag(factor), font = Font.system(15.dp), foregroundStyle = if (rating == null) HLText.tertiary else HLText.secondary)
+            Image(MoodTagSFSymbol.symbolForTag(factor), font = Font.hlIcon(HLIconSize.md, Font.Weight.regular), foregroundStyle = if (rating == null) HLText.tertiary else HLText.secondary)
             Text(factor.localizedLabel, Modifier.weight(1f), Font.hlSubhead, if (rating == null) HLText.secondary else HLText.primary)
             if (rating == null) Text(localizedString("mood.ratedFactor.notRated"), font = Font.hlCaption2, foregroundStyle = HLText.tertiary)
         }
@@ -329,7 +330,6 @@ private fun message(result: MoodFreeTextTagRules.InsertResult?): String? = when 
     MoodFreeTextTagRules.InsertResult.inserted, MoodFreeTextTagRules.InsertResult.empty, null -> null
 }
 
-// inlined: reduceMotion, size 44: hlAnimation and HLHitTarget.minimum
+// inlined: reduceMotion: hlAnimation
 // inlined: adjust, dragIsHorizontal, slider: setProgress for a screen reader, and the slop of the gesture decides the direction
 // omitted: focused: nothing puts the focus into the field on iOS either
-// inlined: HLSpace.md 0 of 1, HLRadius.sm 0 of 1: hlFieldPlate is the plate under the field

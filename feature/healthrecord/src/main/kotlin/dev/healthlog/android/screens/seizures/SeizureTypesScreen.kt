@@ -32,7 +32,6 @@ import dev.healthlog.android.designsystem.HLSpace
 import dev.healthlog.android.designsystem.HLSwipeAction
 import dev.healthlog.android.designsystem.HLTabHeaderAction
 import dev.healthlog.android.designsystem.HLTabHeaderActions
-import dev.healthlog.android.designsystem.HLTextRole
 import dev.healthlog.android.designsystem.HlSwipeDelete
 import dev.healthlog.android.designsystem.Section
 import dev.healthlog.android.designsystem.Sheet
@@ -46,6 +45,7 @@ import dev.healthlog.android.models.seizures.SeizureIlaeClass
 import dev.healthlog.android.models.seizures.SeizureIlaeType
 import dev.healthlog.android.models.seizures.SeizureTypeDTO
 import dev.healthlog.android.models.seizures.SeizureTypeWrite
+import dev.healthlog.android.stores.MedicationsStore
 import dev.healthlog.android.stores.SeizuresStore
 import dev.healthlog.android.util.Task
 import dev.healthlog.android.util.characterCount
@@ -54,7 +54,7 @@ import dev.healthlog.android.util.trimmingWhitespaces
 
 /** The types of seizure of this person: set up once, then picked with one tap. */
 @Composable
-fun SeizureTypesScreen(store: SeizuresStore, onBack: () -> Unit) {
+fun SeizureTypesScreen(store: SeizuresStore, medications: MedicationsStore, onBack: () -> Unit) {
     var editing by remember { mutableStateOf<SeizureTypeEditTarget?>(null) }
     val types = store.diary?.types.orEmpty()
     val add = { editing = SeizureTypeEditTarget.New }
@@ -89,7 +89,7 @@ fun SeizureTypesScreen(store: SeizuresStore, onBack: () -> Unit) {
             store.lastError?.let { Section { HLFormErrorText(it) } }
         }
     }
-    Sheet(editing, { editing = null }) { SeizureTypeSheet(store, it.type) }
+    Sheet(editing, { editing = null }) { SeizureTypeSheet(store, medications, it.type) }
 }
 
 @Composable
@@ -142,6 +142,7 @@ class SeizureTypeSheetState(private val store: SeizuresStore, val editing: Seizu
         private set
     var minutes by mutableStateOf(SeizurePresentation.split(editing?.usualDurationSec).first)
     var seconds by mutableStateOf(SeizurePresentation.split(editing?.usualDurationSec).second)
+    var rescue by mutableStateOf(SeizureRescuePlanDraft.of(editing))
     var saveError: String? by mutableStateOf(null)
         private set
 
@@ -150,7 +151,7 @@ class SeizureTypeSheetState(private val store: SeizuresStore, val editing: Seizu
     val canSave: Boolean
         get() {
             val typedDuration = minutes.isNotEmpty() || seconds.isNotEmpty()
-            return label.trimmingWhitespaces().characterCount in 1..SeizureTypeWrite.labelMax && (!typedDuration || (usualSeconds ?: 0) > 0)
+            return label.trimmingWhitespaces().characterCount in 1..SeizureTypeWrite.labelMax && (!typedDuration || (usualSeconds ?: 0) > 0) && rescue.isValid
         }
 
     /** Another class begins with "not sure" within it. */
@@ -161,12 +162,13 @@ class SeizureTypeSheetState(private val store: SeizuresStore, val editing: Seizu
 
     suspend fun save(): Boolean {
         saveError = null
-        val write = SeizureTypeWrite(
+        val changed = SeizureTypeWrite(
             label = label,
             ilaeType = ilaeType,
             usualDurationSec = usualSeconds?.let { RecordPatchField.Set(it) }
                 ?: if (editing?.usualDurationSec == null) RecordPatchField.Unchanged else RecordPatchField.Clear,
         )
+        val write = rescue.apply(to = changed, from = editing)
         val saved = if (editing != null) store.updateType(editing.id, write) else store.createType(write)
         if (saved == null) saveError = store.lastError ?: localized("seizures.saveError")
         return saved != null
@@ -175,7 +177,12 @@ class SeizureTypeSheetState(private val store: SeizuresStore, val editing: Seizu
 
 /** A new type, or one that is there. */
 @Composable
-fun SeizureTypeSheet(store: SeizuresStore, editing: SeizureTypeDTO?, state: SeizureTypeSheetState = remember { SeizureTypeSheetState(store, editing) }) = with(state) {
+fun SeizureTypeSheet(
+    store: SeizuresStore,
+    medications: MedicationsStore,
+    editing: SeizureTypeDTO?,
+    state: SeizureTypeSheetState = remember { SeizureTypeSheetState(store, editing) },
+) = with(state) {
     HLSheetScaffold(
         localizedString(if (editing == null) "seizures.types.newTitle" else "seizures.types.editTitle"),
         action = if (editing == null) HLSheetAction.add(isEnabled = canSave) { save() } else HLSheetAction.save(isEnabled = canSave) { save() },
@@ -192,25 +199,10 @@ fun SeizureTypeSheet(store: SeizuresStore, editing: SeizureTypeDTO?, state: Seiz
             DurationSection(
                 localizedString("seizures.types.usualDuration"), localizedString("seizures.types.usualHint"), minutes, seconds, { minutes = it }, { seconds = it },
             )
-            if (editing != null) PlanSection(editing)
+            SeizureRescuePlanSection(rescue, { rescue = it }, editing, medications)
             saveError?.let { Section { HLFormErrorText(it) } }
         }
     }
-}
-
-/** The plan and its medication, to read: both are set on the web. */
-@Composable
-private fun PlanSection(type: SeizureTypeDTO) = Section(
-    header = { HLSectionHeader(localizedString("seizures.types.plan")) },
-    footer = { Text(localizedString("seizures.plan.webHint")) },
-) {
-    val plan = type.plan
-    if (plan != null) {
-        Text(plan, HLTextRole.prose, Modifier.testTag("seizures.types.plan"))
-    } else {
-        Text(localizedString("seizures.types.noPlan"), HLTextRole.note)
-    }
-    SeizurePresentation.rescueName(type)?.let { Text(localizedString("seizures.types.rescueLine %@", it), HLTextRole.rowSubtitle) }
 }
 
 /** The `@State` of [SeizureRuleSheet] and its save. */

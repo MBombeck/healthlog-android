@@ -48,6 +48,7 @@ import dev.healthlog.android.screens.HealthRecordRoutes
 import dev.healthlog.android.stores.AppContainer
 import dev.healthlog.android.stores.IllnessStore
 import dev.healthlog.android.stores.ModuleOptInPresentation
+import dev.healthlog.android.stores.canManageSymptoms
 import dev.healthlog.android.stores.optInPresentation
 import dev.healthlog.android.util.Task
 import dev.healthlog.android.util.localized
@@ -90,7 +91,10 @@ fun IllnessJournalScreen(container: AppContainer, routes: HealthRecordRoutes, on
             onBack,
             // The short name keeps the title in the middle beside the two actions.
             title = localizedString("illness.journal.navTitle"),
-            actions = actions(showInsights = { path?.add(PushedPage { IllnessInsightsScreen(store, onBack = { path.pop() }) }) }) { showAddSheet = true },
+            actions = actions(
+                showInsights = { path?.add(PushedPage { IllnessInsightsScreen(store, onBack = { path.pop() }) }) },
+                showSymptoms = { path?.add(PushedPage { SymptomManagementScreen(container, onBack = { path.pop() }) }); Unit }.takeIf { container.canManageSymptoms },
+            ) { showAddSheet = true },
         ) {
             HLAsyncListScreen(
                 phase = phase(store, didAppear, reload),
@@ -121,11 +125,13 @@ fun IllnessJournalScreen(container: AppContainer, routes: HealthRecordRoutes, on
 
 /** One group: the look back waits in "More", adding stands at the edge. */
 @Composable
-private fun actions(showInsights: () -> Unit, add: () -> Unit): HLTabHeaderActions {
+private fun actions(showInsights: () -> Unit, showSymptoms: (() -> Unit)?, add: () -> Unit): HLTabHeaderActions {
     val insights = localizedString("illness.insights.title")
+    val symptoms = localizedString("symptoms.manage.entry")
     return HLTabHeaderActions(
         HLTabHeaderAction.more(identifier = "illness.toolbar.more") {
             Button(insights, systemImage = "chart.bar.xaxis", identifier = "illness.toolbar.insights", action = showInsights)
+            if (showSymptoms != null) Button(symptoms, systemImage = "slider.horizontal.3", identifier = "illness.toolbar.symptoms", action = showSymptoms)
         },
         HLTabHeaderAction.add(localizedString("illness.add.title"), "illness.toolbar.add", add),
     )
@@ -186,6 +192,8 @@ fun IllnessEpisodeRow(episode: IllnessEpisodeDTO, childCount: Int = 0, modifier:
         leading = { HLRowGlyph(content.symbol) },
     )
 }
+// omitted: HLListDetail, HLPaneSelection, selection, showsDetailBeside, shownEpisodes, episodeIDs, paneEpisode, detailPane, hlPaneRow, listMenu, isDetailColumn: the episode beside the list on an iPad
+// inlined: IllnessEpisodeRoute, listRoot, menuItems: the page is pushed as a PushedPage; list and menu are in the screen
 // omitted: SectionRootHeader, headsItself, illness_journal_title: the heading of a page that is a tab of a side bar; there is none here
 // inlined: hlSectionRootTitle: the title of the page
 // inlined: hlFreeAreaListRow: HLAsyncListScreen places the empty state

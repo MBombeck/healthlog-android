@@ -1,15 +1,10 @@
 package dev.healthlog.android.screens.onboarding
 
 import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.heightIn
-import androidx.compose.foundation.layout.navigationBars
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.windowInsetsPadding
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.runtime.Composable
@@ -27,6 +22,8 @@ import dev.healthlog.android.designsystem.HLButton
 import dev.healthlog.android.designsystem.HLCard
 import dev.healthlog.android.designsystem.HLIconSize
 import dev.healthlog.android.designsystem.HLLinkButton
+import dev.healthlog.android.designsystem.HLOnboardingPage
+import dev.healthlog.android.designsystem.HLOnboardingTitle
 import dev.healthlog.android.designsystem.HLSheetSize
 import dev.healthlog.android.designsystem.HLSpace
 import dev.healthlog.android.designsystem.HLText
@@ -132,29 +129,21 @@ internal fun NotificationsPermissionStep(permissions: OnboardingPermissions, onN
     }
 }
 
-/** `Spacer` above and below: the words stand in the middle of the page, the answers at its end. In large type the words scroll and the answers stay. */
+/** The words scroll like every other step; the answers stay in the bar. */
 @Composable
-private fun SetupPermissionPage(icon: String, title: String, text: String, explain: (@Composable () -> Unit)? = null, answers: @Composable () -> Unit) =
-    Column(Modifier.fillMaxSize().windowInsetsPadding(WindowInsets.navigationBars)) {
-        BoxWithConstraints(Modifier.weight(1f).fillMaxWidth()) {
-            val height = maxHeight
-            Column(
-                Modifier.verticalScroll(rememberScrollState()).heightIn(min = height).fillMaxWidth(),
-                Arrangement.spacedBy(HLSpace.lg, Alignment.CenterVertically),
-            ) {
-                Column(Modifier.entrance(0).padding(horizontal = HLSpace.xl), Arrangement.spacedBy(HLSpace.md)) {
-                    Image(icon, font = Font.hlIcon(HLIconSize.display), foregroundStyle = HLText.primary)
-                    Text(title, font = Font.hlTitle1, foregroundStyle = HLText.primary)
-                    Text(text, font = Font.hlBody, foregroundStyle = HLText.secondary)
-                }
-                if (explain != null) HLCard(modifier = Modifier.entrance(1).padding(horizontal = HLSpace.lg)) { explain() }
-            }
+private fun SetupPermissionPage(icon: String, title: String, text: String, explain: (@Composable () -> Unit)? = null, answers: @Composable () -> Unit) = HLOnboardingPage(
+    Modifier.fillMaxSize(),
+    bar = { Column(verticalArrangement = Arrangement.spacedBy(HLSpace.sm), horizontalAlignment = Alignment.CenterHorizontally) { answers() } },
+) {
+    Column(Modifier.fillMaxWidth().padding(top = HLSpace.xxl), Arrangement.spacedBy(HLSpace.lg)) {
+        Column(Modifier.entrance(0).padding(horizontal = HLSpace.xl), Arrangement.spacedBy(HLSpace.md)) {
+            Image(icon, font = Font.hlIcon(HLIconSize.display), foregroundStyle = HLText.primary)
+            HLOnboardingTitle(title)
+            Text(text, font = Font.hlBody, foregroundStyle = HLText.secondary)
         }
-        Column(
-            Modifier.fillMaxWidth().padding(start = HLSpace.xl, top = HLSpace.lg, end = HLSpace.xl, bottom = HLSpace.xxxl),
-            Arrangement.spacedBy(HLSpace.sm), Alignment.CenterHorizontally,
-        ) { answers() }
+        if (explain != null) HLCard(modifier = Modifier.entrance(1).padding(horizontal = HLSpace.lg)) { explain() }
     }
+}
 
 /** Why a reminder needs a second right on Android. Has no counterpart on iOS, where every notification may be on time. */
 @Composable

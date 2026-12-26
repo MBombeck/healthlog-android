@@ -21,8 +21,8 @@ import dev.healthlog.android.designsystem.LocalNavigationPath
 import dev.healthlog.android.designsystem.PushedPage
 import dev.healthlog.android.designsystem.instantDate
 import dev.healthlog.android.designsystem.localizedString
-import dev.healthlog.android.designsystem.rememberPageStore
 import dev.healthlog.android.designsystem.pop
+import dev.healthlog.android.designsystem.rememberPageStore
 import dev.healthlog.android.medicalsources.MedicalSourceTopic
 import dev.healthlog.android.models.HLUnitPreference
 import dev.healthlog.android.models.Medication
@@ -98,6 +98,8 @@ fun AboutMeScreen(container: AppContainer, routes: HealthRecordRoutes, onBack: (
                 allergies = { path?.add(PushedPage { AllergiesListScreen(container.allergiesStore, onBack = { path.pop() }) }) },
                 familyHistory = { path?.add(PushedPage { FamilyHistoryListScreen(container.familyHistoryStore, onBack = { path.pop() }) }) },
             )
+            // The facts the emergency card is made of.
+            EmergencyProfileCard(container.emergencyProfileRepo)
             HLCard {
                 HLSettingsActionRow(
                     localizedString("anamnesis.title"), HLSettingsActionRow.Presents.push, Modifier.testTag("aboutMe.row.anamnesis"), icon = "smoke.fill",
@@ -192,6 +194,6 @@ private val String?.nonBlank: String?
     get() = this?.trimmingWhitespacesAndNewlines()?.ifEmpty { null }
 // omitted: latestWeightDisplay, aboutme_body_footer, aboutme_body_weight: read from the store of the home page, which comes with that page
 // omitted: sheet, EditProfileSheet, SettingsInjectionSitesScreen: pages of the account and of the medication settings; HealthRecordRoutes leads there
-// omitted: EmergencyWalletCard: a pass for Apple Wallet
+// omitted: EmergencyWalletCard, EmergencyWalletLoad: a pass for Apple Wallet
 // inlined: hostedHistoryRows, historyRow, destination: HistoryCard
 // inlined: displayName, heightDisplay, sexDisplay, dateOfBirthDisplay, ageDisplay, profileCard, bodyDataCard, injectionSitesCard, historyCard, anamnesisCard, glucoseTargetsCard, insuranceCard, editInProfileRow, infoRow, onDiabetesToggle: the parts of the page

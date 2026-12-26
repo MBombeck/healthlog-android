@@ -36,9 +36,9 @@ object SymptomChipPicker {
     }
 }
 
-/** The symptoms as chips, one tap each, with a filter from thirteen on. */
+/** The symptoms as chips, one tap each, with a filter from thirteen on. The last chip adds an own symptom; null where the person may only pick. */
 @Composable
-fun SymptomChipPicker(definitions: List<SymptomDefinition>, picked: List<String>, onToggle: (String) -> Unit) {
+fun SymptomChipPicker(definitions: List<SymptomDefinition>, picked: List<String>, onToggle: (String) -> Unit, onAdd: (() -> Unit)? = null) {
     var filter by rememberSaveable { mutableStateOf("") }
     Column(Modifier.testTag("symptoms.edit.symptom"), Arrangement.spacedBy(HLSpace.sm)) {
         HLRowTitle(localizedString("symptoms.field.symptom"))
@@ -49,9 +49,8 @@ fun SymptomChipPicker(definitions: List<SymptomDefinition>, picked: List<String>
             )
         }
         val shown = SymptomChipPicker.filtered(definitions, filter = filter, picked = picked)
-        if (shown.isEmpty()) {
-            HLEmptyNote(localizedString("symptoms.filter.empty"))
-        } else {
+        if (shown.isEmpty()) HLEmptyNote(localizedString("symptoms.filter.empty"))
+        if (shown.isNotEmpty() || onAdd != null) {
             HLFlowLayout {
                 for (definition in shown) {
                     key(definition.id) {
@@ -60,6 +59,7 @@ fun SymptomChipPicker(definitions: List<SymptomDefinition>, picked: List<String>
                         }
                     }
                 }
+                if (onAdd != null) HLChip(localizedString("symptoms.manage.own"), isSelected = false, Modifier.testTag("symptoms.chip.add"), systemImage = "plus", action = onAdd)
             }
         }
     }

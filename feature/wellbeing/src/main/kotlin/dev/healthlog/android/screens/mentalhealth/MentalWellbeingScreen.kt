@@ -13,7 +13,6 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.heightIn
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
@@ -22,15 +21,13 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
-import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.testTag
-import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.onClick
 import androidx.compose.ui.semantics.semantics
-import androidx.compose.ui.unit.dp
 import dev.healthlog.android.designsystem.Button
+import dev.healthlog.android.designsystem.HLBlockLoading
 import dev.healthlog.android.designsystem.HLCard
 import dev.healthlog.android.designsystem.HLControlWord
 import dev.healthlog.android.designsystem.HLDateFormat
@@ -51,7 +48,6 @@ import dev.healthlog.android.designsystem.HLTileActionItem
 import dev.healthlog.android.designsystem.HLTileActions
 import dev.healthlog.android.designsystem.HlConfirmDestructive
 import dev.healthlog.android.designsystem.HlPullToRefresh
-import dev.healthlog.android.designsystem.ProgressView
 import dev.healthlog.android.designsystem.Text
 import dev.healthlog.android.designsystem.hlAnimation
 import dev.healthlog.android.designsystem.localizedString
@@ -174,8 +170,7 @@ private fun WithWording(store: MentalHealthStore, content: @Composable () -> Uni
             failed = !store.loadWording()
         })
     } else {
-        val loading = localizedString("Loading")
-        Box(Modifier.fillMaxWidth().heightIn(min = 160.dp), Alignment.Center) { ProgressView(Modifier.semantics { contentDescription = loading }) }
+        HLCard { HLBlockLoading(rows = 3) }
     }
 }
 
@@ -185,8 +180,7 @@ private fun ChooseSection(store: MentalHealthStore, onOpenHistory: (MentalHealth
     Column(Modifier.fillMaxWidth(), Arrangement.spacedBy(HLSpace.md)) {
         HLSectionHeader(localizedString("mentalHealth.choosePrompt"), rank = HLSectionRank.area)
         if (store.history.isEmpty() && store.isLoading) {
-            val spoken = localizedString("mentalHealth.history.chartTitle")
-            Box(Modifier.fillMaxWidth().heightIn(min = 160.dp), Alignment.Center) { ProgressView(Modifier.semantics { contentDescription = spoken }) }
+            HLCard { HLBlockLoading(rows = 3) }
         } else if (store.history.isEmpty() && store.lastError != null) {
             HLErrorState(retry = { store.load() }, message = localizedString("mentalHealth.historyLoadErrorHint"))
         } else {

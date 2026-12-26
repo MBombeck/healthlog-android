@@ -13,6 +13,7 @@ import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.semantics.clearAndSetSemantics
 import dev.healthlog.android.designsystem.FeatureDisabledCard
 import dev.healthlog.android.designsystem.Font
+import dev.healthlog.android.designsystem.HLBlockLoading
 import dev.healthlog.android.designsystem.HLButton
 import dev.healthlog.android.designsystem.HLCard
 import dev.healthlog.android.designsystem.HLCardLayout
@@ -33,7 +34,6 @@ import dev.healthlog.android.designsystem.localizedString
 import dev.healthlog.android.designsystem.rememberPageStore
 import dev.healthlog.android.models.lifecircumstances.LifeCircumstances
 import dev.healthlog.android.repositories.LifeCircumstancesRepository
-import dev.healthlog.android.screens.settings.sub.LoadingPage
 import dev.healthlog.android.stores.AppContainer
 import dev.healthlog.android.stores.LifeCircumstancesStore
 import dev.healthlog.android.util.Task
@@ -51,7 +51,7 @@ fun LifeCircumstancesScreen(container: AppContainer, onBack: () -> Unit) {
     HLNavigationPage(onBack, Modifier.testTag("life.screen"), title = localizedString("life.title")) {
         val payload = store.payload
         when (val phase = store.phase) {
-            LifeCircumstancesStore.Phase.Loading -> LoadingPage()
+            LifeCircumstancesStore.Phase.Loading -> HLPage { HLCard { HLBlockLoading(rows = 4) } }
             is LifeCircumstancesStore.Phase.Failed -> FailedState(phase.message, store)
             is LifeCircumstancesStore.Phase.Disabled -> HLPage {
                 FeatureDisabledCard(Modifier.testTag("life.disabled"), FeatureDisabledCard.Variant.hero, reason = phase.reason)

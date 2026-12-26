@@ -28,6 +28,7 @@ import dev.healthlog.android.designsystem.HLFactRow
 import dev.healthlog.android.designsystem.HLFlowLayout
 import dev.healthlog.android.designsystem.HLFormErrorText
 import dev.healthlog.android.designsystem.HLInlineProgress
+import dev.healthlog.android.designsystem.HLMenuLabel
 import dev.healthlog.android.designsystem.HLNavigationPage
 import dev.healthlog.android.designsystem.HLPage
 import dev.healthlog.android.designsystem.HLSectionHeader
@@ -40,13 +41,10 @@ import dev.healthlog.android.designsystem.HLTextRole
 import dev.healthlog.android.designsystem.HLTimeFormat
 import dev.healthlog.android.designsystem.HlDeleteConfirmation
 import dev.healthlog.android.designsystem.HlStateFreeArea
-import dev.healthlog.android.designsystem.Image
 import dev.healthlog.android.designsystem.LocalDismiss
 import dev.healthlog.android.designsystem.Menu
 import dev.healthlog.android.designsystem.Sheet
 import dev.healthlog.android.designsystem.Text
-import dev.healthlog.android.designsystem.color
-import dev.healthlog.android.designsystem.font
 import dev.healthlog.android.designsystem.localizedString
 import dev.healthlog.android.designsystem.rememberDeleteMenuEntry
 import dev.healthlog.android.medicalsources.MedicalSourceTopic
@@ -230,10 +228,7 @@ fun SeizureRescueDoseRow(store: SeizuresStore, dose: SeizureRescueDoseDTO) = Col
                 },
                 Modifier.testTag("seizures.rescue.effect"),
             ) {
-                Row(horizontalArrangement = Arrangement.spacedBy(HLSpace.xs), verticalAlignment = Alignment.CenterVertically) {
-                    Image("chevron.up.chevron.down", font = HLTextRole.rowSubtitle.font, foregroundStyle = HLTextRole.rowSubtitle.color)
-                    Text("${localizedString("seizures.rescue.effect")}: ${dose.effect.label}", HLTextRole.rowSubtitle)
-                }
+                HLMenuLabel("${localizedString("seizures.rescue.effect")}: ${dose.effect.label}")
             }
         }
         HLDeleteButton(

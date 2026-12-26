@@ -2,6 +2,7 @@ package dev.healthlog.android.screens.seizures
 
 import dev.healthlog.android.designsystem.HLDateFormat
 import dev.healthlog.android.designsystem.HLRowDetail
+import dev.healthlog.android.models.RecordedNumber
 import dev.healthlog.android.models.seizures.SeizureAlertThreshold
 import dev.healthlog.android.models.seizures.SeizureCertainty
 import dev.healthlog.android.models.seizures.SeizureClusterRule
@@ -13,7 +14,6 @@ import dev.healthlog.android.models.seizures.SeizureIlaeType
 import dev.healthlog.android.models.seizures.SeizureOnsetPrecision
 import dev.healthlog.android.models.seizures.SeizureRescueDoseDTO
 import dev.healthlog.android.models.seizures.SeizureTypeDTO
-import dev.healthlog.android.util.HLNumberFormat
 import dev.healthlog.android.util.localized
 import dev.healthlog.android.util.swiftInt
 import dev.healthlog.android.util.trimmingWhitespaces
@@ -93,7 +93,7 @@ object SeizurePresentation {
 
     /** "10 mg, buccal" */
     fun doseLine(dose: SeizureRescueDoseDTO): String? {
-        val amount = dose.doseAmount?.let { HLNumberFormat.decimalMaximumFractionDigits(it, maximumFractionDigits = 4) }
+        val amount = dose.doseAmount?.let { RecordedNumber.text(it) }
         return HLRowDetail.joined(listOf(listOfNotNull(amount, dose.doseUnit).filter { it.isNotEmpty() }.joinToString(" "), dose.route?.label))
     }
 

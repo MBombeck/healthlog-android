@@ -72,6 +72,10 @@ data class CustomVaccineWrite private constructor(
     val typicalSeriesDoses: Int?,
     val boosterIntervalMonths: Int?,
 ) {
+    /** Whether [stored] says exactly this. */
+    fun describes(stored: Vaccination.CustomVaccineRef): Boolean = stored.name == name && stored.components.toSet() == components.toSet() &&
+        stored.typicalSeriesDoses == typicalSeriesDoses && stored.boosterIntervalMonths == boosterIntervalMonths
+
     companion object {
         const val nameLimit = 100
 

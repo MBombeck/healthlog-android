@@ -15,6 +15,7 @@ import dev.healthlog.android.designsystem.HLDeleteButton
 import dev.healthlog.android.designsystem.HLFormErrorText
 import dev.healthlog.android.designsystem.HLSpace
 import dev.healthlog.android.designsystem.HLText
+import dev.healthlog.android.designsystem.HLTextRole
 import dev.healthlog.android.designsystem.Text
 import dev.healthlog.android.designsystem.localizedString
 import dev.healthlog.android.models.AnamnesisFactKind
@@ -37,7 +38,7 @@ internal fun AuditCLegacyRow(revision: AnamnesisFactRevision, store: LifeCircums
     Row(horizontalArrangement = Arrangement.spacedBy(HLSpace.sm), verticalAlignment = Alignment.Top) {
         Column(Modifier.weight(1f).semantics(mergeDescendants = true) {}.testTag("life.auditC.legacy"), Arrangement.spacedBy(HLSpace.xxs)) {
             Text(localizedString("life.auditC.legacy.label %@", AuditCLegacyRow.valueLabel(revision)), font = Font.hlSubhead, foregroundStyle = HLText.primary)
-            Text(localizedString("life.auditC.legacy.hint"), font = Font.hlCaption, foregroundStyle = HLText.secondary)
+            Text(localizedString("life.auditC.legacy.hint"), HLTextRole.rowSubtitle)
         }
         HLDeleteButton(
             HLDeleteButton.Form.icon,

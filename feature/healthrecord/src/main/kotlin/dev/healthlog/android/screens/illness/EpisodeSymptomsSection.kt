@@ -14,10 +14,9 @@ import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.contentDescription
 import dev.healthlog.android.designsystem.FeatureDisabledCard
-import dev.healthlog.android.designsystem.HLButton
+import dev.healthlog.android.designsystem.HLBlockFailure
 import dev.healthlog.android.designsystem.HLCard
 import dev.healthlog.android.designsystem.HLCardLayout
-import dev.healthlog.android.designsystem.HLControlWord
 import dev.healthlog.android.designsystem.HLEmptyNote
 import dev.healthlog.android.designsystem.HLLinkButton
 import dev.healthlog.android.designsystem.HLRow
@@ -29,7 +28,6 @@ import dev.healthlog.android.designsystem.LocalNavigationPath
 import dev.healthlog.android.designsystem.PushedPage
 import dev.healthlog.android.designsystem.Text
 import dev.healthlog.android.designsystem.localizedString
-import dev.healthlog.android.designsystem.pop
 import dev.healthlog.android.designsystem.rememberPageStore
 import dev.healthlog.android.models.DayDoseOffset
 import dev.healthlog.android.models.ModuleKey
@@ -45,9 +43,9 @@ import dev.healthlog.android.services.ServerVersionInfo
 import dev.healthlog.android.services.isAtLeast
 import dev.healthlog.android.stores.AppContainer
 import dev.healthlog.android.stores.IllnessStore
+import dev.healthlog.android.stores.canManageSymptoms
 import dev.healthlog.android.util.HLError
 import dev.healthlog.android.util.KnownServerVersion
-import dev.healthlog.android.util.Task
 import dev.healthlog.android.util.localized
 import dev.healthlog.android.util.observed
 import kotlinx.coroutines.CancellationException
@@ -80,24 +78,25 @@ fun EpisodeSymptomsSection(container: AppContainer, store: IllnessStore, episode
                 SymptomEventSheet(
                     mode = mode, episode = episode, episodes = store.linkableEpisodes,
                     repository = SymptomEventsRepository(api = container.api, outbox = container.outbox),
-                    onBack = { path.pop() },
+                    canAddSymptoms = container.canManageSymptoms,
                 ) { model.reload() }
             },
         )
         Unit
     }
-    Content(model, episode, openEditor)
+    // Something to log, or the right to add the first symptom there.
+    Content(model, episode, canLog = model.canLog || container.canManageSymptoms, openEditor)
 }
 
 @Composable
-private fun Content(model: EpisodeSymptomsModel, episode: IllnessEpisodeDTO, openEditor: (SymptomEventSheet.Mode) -> Unit) {
+private fun Content(model: EpisodeSymptomsModel, episode: IllnessEpisodeDTO, canLog: Boolean, openEditor: (SymptomEventSheet.Mode) -> Unit) {
     when (val state = model.state) {
         EpisodeSymptomsModel.State.Idle -> Unit
         is EpisodeSymptomsModel.State.Loaded ->
-            if (EpisodeSymptomsModel.isVisible(rows = state.rows, episodeIsActive = episode.isActive, canLog = model.canLog)) {
+            if (EpisodeSymptomsModel.isVisible(rows = state.rows, episodeIsActive = episode.isActive, canLog = canLog)) {
                 Column(verticalArrangement = Arrangement.spacedBy(HLSpace.sm), horizontalAlignment = Alignment.CenterHorizontally) {
                     SymptomsCard(state.rows, openEditor)
-                    if (episode.isActive && model.canLog) {
+                    if (episode.isActive && canLog) {
                         HLLinkButton(localizedString("symptoms.add"), Modifier.testTag("symptoms.add"), systemImage = "plus") {
                             openEditor(SymptomEventSheet.Mode.Create(model.activeDefinitions))
                         }
@@ -107,8 +106,7 @@ private fun Content(model: EpisodeSymptomsModel, episode: IllnessEpisodeDTO, ope
         is EpisodeSymptomsModel.State.Disabled ->
             FeatureDisabledCard(Modifier.testTag("symptoms.disabled"), variant = FeatureDisabledCard.Variant.inline, reason = state.reason)
         EpisodeSymptomsModel.State.Failed -> HLCard(localizedString("symptoms.episode.title")) {
-            HLEmptyNote(localizedString("symptoms.loadFailed"))
-            HLButton(HLControlWord.retry.text, Modifier.testTag("symptoms.retry"), variant = HLButton.Variant.secondary) { Task { model.reload() } }
+            HLBlockFailure(message = localizedString("symptoms.loadFailed"), retryIdentifier = "symptoms.retry") { model.reload() }
         }
     }
 }

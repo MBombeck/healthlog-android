@@ -14,6 +14,7 @@ import dev.healthlog.android.designsystem.HLLayout
 import dev.healthlog.android.designsystem.HLSpace
 import dev.healthlog.android.designsystem.HLText
 import dev.healthlog.android.designsystem.Text
+import dev.healthlog.android.designsystem.hlOnboardingColumn
 import dev.healthlog.android.models.AccountDeletionCopy
 import dev.healthlog.android.stores.AuthStore
 
@@ -21,7 +22,7 @@ import dev.healthlog.android.stores.AuthStore
 @Composable
 fun AccountDeletionReceiptNote(authStore: AuthStore, modifier: Modifier = Modifier) {
     val receipt = authStore.deletionReceipt ?: return
-    HLCard(modifier = modifier.padding(horizontal = HLLayout.pageMargin)) {
+    HLCard(modifier = modifier.hlOnboardingColumn().padding(horizontal = HLLayout.pageMargin)) {
         Row(horizontalArrangement = Arrangement.spacedBy(HLSpace.sm), verticalAlignment = Alignment.CenterVertically) {
             Text(AccountDeletionCopy.receiptMessage(receipt), Modifier.weight(1f).testTag("account.deleted.receipt"), Font.hlCaption, HLText.secondary)
             HLDismissButton(Modifier.testTag("account.deleted.receipt.ok")) { authStore.deletionReceipt = null }

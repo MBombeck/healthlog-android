@@ -6,9 +6,8 @@ import dev.healthlog.android.models.ScoredMood
 import dev.healthlog.android.models.TrendDirection
 import dev.healthlog.android.models.scored
 import dev.healthlog.android.util.Calendar
+import dev.healthlog.android.util.CalendarDate
 import dev.healthlog.android.util.HLClock
-import dev.healthlog.android.util.splitOmittingEmpty
-import dev.healthlog.android.util.swiftInt
 import java.time.Instant
 import kotlin.math.abs
 
@@ -129,9 +128,8 @@ fun MoodAnalyticsEnrichment.dailyAverages(calendar: Calendar, windowDays: Int?, 
     if (days.isEmpty()) return null
     val cutoff = windowDays?.let { calendar.dateByAddingDays(-it, to = calendar.startOfDay(now)) }
     return days.mapNotNull { day ->
-        val parts = day.date.splitOmittingEmpty('-').mapNotNull { it.swiftInt() }
-        if (parts.size != 3 || !day.score.isFinite()) return@mapNotNull null
-        val date = calendar.date(year = parts[0], month = parts[1], day = parts[2])
+        val date = CalendarDate.localMidnight(day.date, calendar)
+        if (date == null || !day.score.isFinite()) return@mapNotNull null
         if (cutoff != null && date < cutoff) null else MoodDailyAverage(date, average = day.score, sampleCount = day.samples)
     }.sortedBy { it.day }
 }

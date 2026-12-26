@@ -2,18 +2,13 @@ package dev.healthlog.android.screens.cycle
 
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.size
 import androidx.compose.runtime.Composable
-import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.testTag
-import androidx.compose.ui.semantics.semantics
-import androidx.compose.ui.unit.dp
 import dev.healthlog.android.designsystem.HLCard
+import dev.healthlog.android.designsystem.HLChartLegend
 import dev.healthlog.android.designsystem.HLDateFormat
 import dev.healthlog.android.designsystem.HLFactGroup
 import dev.healthlog.android.designsystem.HLFactRow
@@ -26,6 +21,7 @@ import dev.healthlog.android.designsystem.HLStatGrid
 import dev.healthlog.android.designsystem.HLTextRole
 import dev.healthlog.android.designsystem.Text
 import dev.healthlog.android.designsystem.localizedString
+import dev.healthlog.android.designsystem.range
 import dev.healthlog.android.medicalsources.MedicalSourceTopic
 import dev.healthlog.android.models.cycle.CycleMaturity
 import dev.healthlog.android.models.cycle.CyclePredictionDTO
@@ -36,6 +32,8 @@ import dev.healthlog.android.util.ProfileDay
 import dev.healthlog.android.util.localized
 import dev.healthlog.android.util.rounded
 import dev.healthlog.android.util.trimmingWhitespacesAndNewlines
+import java.time.Instant
+import java.util.Locale
 
 internal object CyclePredictionSummary {
     sealed interface DisclaimerSource {
@@ -49,19 +47,17 @@ internal object CyclePredictionSummary {
 
     fun showsFertility(prediction: CyclePredictionDTO, cyclesObserved: Int): Boolean = CycleMaturity.showsFertility(cyclesObserved, stillLearning = prediction.stillLearning)
 
-    /** "10 Dec to 14 Dec", or the one day. */
-    fun range(p: CyclePredictionDTO): String {
-        val low = formatted(p.nextPeriodStartLow)
-        val high = formatted(p.nextPeriodStartHigh)
-        if (low != null && high != null && low != high) return localized("cycle.prediction.rangeFormat", low, high)
-        return formatted(p.nextPeriodStart) ?: "—"
-    }
+    fun range(p: CyclePredictionDTO): String = span(p.nextPeriodStartLow, p.nextPeriodStartHigh) ?: formatted(p.nextPeriodStart) ?: "—"
 
-    fun fertile(p: CyclePredictionDTO): String? {
-        return localized("cycle.prediction.rangeFormat", formatted(p.fertileWindowStart) ?: return null, formatted(p.fertileWindowEnd) ?: return null)
-    }
+    fun fertile(p: CyclePredictionDTO): String? = span(p.fertileWindowStart, p.fertileWindowEnd)
 
-    fun formatted(key: String?): String? = key?.let { ProfileDay.startOfDay(forKey = it, timeZone = HLClock.zone()) }?.let { HLDateFormat.dayMonth(it) }
+    /** Two day keys as one span: the month and the year they share stand once. Null where one of them is missing. */
+    fun span(low: String?, high: String?, now: Instant = HLClock.now(), locale: Locale = Locale.getDefault()): String? =
+        HLDateFormat.range(date(low) ?: return null, date(high) ?: return null, now, locale)
+
+    fun formatted(key: String?): String? = date(key)?.let { HLDateFormat.dayMonth(it) }
+
+    private fun date(key: String?): Instant? = key?.let { ProfileDay.startOfDay(forKey = it, timeZone = HLClock.zone()) }
 }
 
 /** The next period as a span, and the fertile days once enough cycles are known. Always with what it is not. */
@@ -158,23 +154,15 @@ internal fun CycleCalendarLegend(suppressFertility: Boolean = false) {
         CycleMarkerSwatch.Kind.otherEntries to "cycle.legend.otherEntries",
         CycleMarkerSwatch.Kind.today to "cycle.legend.today",
     ).filter { (kind, _) -> !suppressFertility || kind != CycleMarkerSwatch.Kind.fertile && kind != CycleMarkerSwatch.Kind.ovulation }
-    Column(Modifier.fillMaxWidth().padding(top = HLSpace.xs).semantics(mergeDescendants = true) {}, Arrangement.spacedBy(HLSpace.sm)) {
-        for (row in entries.chunked(legendColumns)) {
-            Row(Modifier.fillMaxWidth(), Arrangement.spacedBy(HLSpace.sm)) {
-                for ((kind, key) in row) {
-                    Row(Modifier.weight(1f), Arrangement.spacedBy(HLSpace.xs), Alignment.CenterVertically) {
-                        CycleMarkerSwatch(kind, Modifier.size(16.dp))
-                        Text(localizedString(key), HLTextRole.chartAxis)
-                    }
-                }
-                repeat(legendColumns - row.size) { Spacer(Modifier.weight(1f)) }
-            }
-        }
-    }
+    HLChartLegend(
+        entries.map { (kind, key) -> HLChartLegend.Item(HLChartLegend.Mark.Custom { CycleMarkerSwatch(kind) }, localizedString(key)) },
+        Modifier.padding(top = HLSpace.xs),
+        HLChartLegend.Arrangement.Columns(legendColumns),
+    )
 }
 
 private const val legendColumns = 2
 
 // omitted: today: nothing in the card reads it
-// inlined: disclaimerCaption, legendItem, columnCount: in the cards
+// inlined: disclaimerCaption, columnCount: in the cards
 // inlined: role emptyMessage 1 of 3: MessageCard is all three cards

@@ -10,26 +10,29 @@ import dev.healthlog.android.models.MoodCustomTagLabel
 import dev.healthlog.android.models.MoodTagCatalog
 import dev.healthlog.android.models.MoodTagCatalogL10n
 import dev.healthlog.android.models.MoodTagSFSymbol
+import dev.healthlog.android.models.ServerName
+import dev.healthlog.android.models.displayName
 import dev.healthlog.android.util.localized
-import java.util.Locale
 
 /** What goes along with the better days, in the order of the server. */
 @Composable
 fun MoodBetterDaysCard(factors: List<BetterDayFactor>, catalog: MoodTagCatalog) = RelationsCard(
-    rows = factors,
+    // The factors that have a name; the others have no row.
+    rows = factors.filter { MoodBetterDayRowView.label(it, catalog) != null },
     collapsedCap = 5,
     title = localizedString("mood.betterDays.title"),
     identifier = "insights.mood.betterDays",
     id = { it.id },
-) { MoodBetterDayRowView(it, resolvedLabel = MoodBetterDayRowView.label(it, catalog), resolvedSymbol = MoodBetterDayRowView.symbol(it)) }
+) { MoodBetterDayRowView(it, resolvedLabel = MoodBetterDayRowView.label(it, catalog).orEmpty(), resolvedSymbol = MoodBetterDayRowView.symbol(it)) }
 
 internal object MoodBetterDayRowView {
-    fun label(factor: BetterDayFactor, catalog: MoodTagCatalog): String {
+    /** Null for what this build cannot name: nothing is guessed about it. A tag is the person's own and always has words. */
+    fun label(factor: BetterDayFactor, catalog: MoodTagCatalog): String? {
         MoodCustomTagLabel.resolve(factor.label)?.let { return it }
         return when (factor.source) {
-            BetterDayFactor.Source.tag -> factor.labelKey?.let(MoodTagCatalogL10n::resolve) ?: catalog.label(forTagKey = factor.key) ?: factor.key
+            BetterDayFactor.Source.tag -> MoodInfluenceRowView.tagLabel(factor.labelKey, factor.key, catalog)
             BetterDayFactor.Source.metric -> metricLabel(factor.key)
-            BetterDayFactor.Source.unknown -> factor.labelKey?.let(MoodTagCatalogL10n::resolve) ?: factor.key
+            BetterDayFactor.Source.unknown -> factor.labelKey?.let(MoodTagCatalogL10n::known)
         }
     }
 
@@ -54,17 +57,14 @@ internal object MoodBetterDayRowView {
     fun accessibilityValue(factor: BetterDayFactor): String =
         localized("%@, based on %lld days. %@ confidence.", directionCaption(factor), factor.n, MoodConfidencePill.label(factor.confidence))
 
-    fun metricLabel(`for`: String): String = when (`for`) {
+    fun metricLabel(`for`: String): String? = when (`for`) {
         "sleep" -> localized("Sleep")
         "steps" -> localized("Steps")
         "pulse" -> localized("Resting pulse")
         "weight" -> localized("Weight")
         "bloodPressureSystolic" -> localized("Blood pressure")
-        else -> spelledOut(`for`)
+        else -> ServerName.kind(`for`)?.displayName
     }
-
-    /** "FUTURE_CHANNEL" becomes "future channel". */
-    fun spelledOut(key: String): String = key.lowercase(Locale.ROOT).split('_').filter { it.isNotEmpty() }.joinToString(" ")
 
     fun metricSymbol(`for`: String): String = when (`for`) {
         "sleep" -> "bed.double"
@@ -85,7 +85,7 @@ internal fun MoodBetterDayRowView(factor: BetterDayFactor, resolvedLabel: String
             foregroundStyle = if (factor.isPositive) HLText.primary else HLText.secondary,
         )
     }
-// inlined: visibleFactors, expanded, HLCard, HLRowGlyph, MoodShowMoreLink, hlText, insights.mood.betterDays.toggle: RelationsCard and RelationRow in MoodInfluenceCard.kt
+// inlined: named, visibleFactors, expanded, HLCard, HLRowGlyph, MoodShowMoreLink, hlText, insights.mood.betterDays.toggle: RelationsCard and RelationRow in MoodInfluenceCard.kt
 // omitted: size 22: gone in iOS 1.7.3, the symbol stands in the column of HLRowGlyph
 // inlined: HLSpace.md 0 of 1, HLSpace.sm 0 of 2, role prose 0 of 1: RelationsCard and RelationRow in MoodInfluenceCard.kt
 // omitted: role factLabel 0 of 1: gone in iOS 1.7.3

@@ -23,6 +23,7 @@ import dev.healthlog.android.designsystem.HLChart
 import dev.healthlog.android.designsystem.HLChartAX
 import dev.healthlog.android.designsystem.HLChartGrid
 import dev.healthlog.android.designsystem.HLChartScrubber
+import dev.healthlog.android.designsystem.HLChartStyle
 import dev.healthlog.android.designsystem.HLChartTints
 import dev.healthlog.android.designsystem.HLDateFormat
 import dev.healthlog.android.designsystem.HLScrubCallout
@@ -164,7 +165,7 @@ private fun LengthChart(model: CycleHistoryChartModel) {
             drawRect(HLChartTints.series, Offset(x - width / 2, period), Size(width, size.height - period))
             drawRect(HLChartTints.seriesLow, Offset(x - width / 2, top), Size(width, period - top))
             cycle.confirmedOvulationDay?.let { day ->
-                val radius = symbolRadius(55f) * 1.1f
+                val radius = symbolRadius(HLChartStyle.latestPointSymbolSize) * 1.1f
                 val y = proxy.y(day.toDouble())
                 drawPath(
                     Path().apply {

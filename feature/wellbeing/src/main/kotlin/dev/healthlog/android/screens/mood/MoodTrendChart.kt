@@ -15,13 +15,13 @@ import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.StrokeCap
 import androidx.compose.ui.graphics.StrokeJoin
 import androidx.compose.ui.graphics.drawscope.Stroke
-import androidx.compose.ui.unit.dp
 import dev.healthlog.android.designsystem.AXChartDescriptor
 import dev.healthlog.android.designsystem.AXDataPoint
 import dev.healthlog.android.designsystem.AXDataSeriesDescriptor
 import dev.healthlog.android.designsystem.AXNumericDataAxisDescriptor
 import dev.healthlog.android.designsystem.HLChart
 import dev.healthlog.android.designsystem.HLChartReferenceLines
+import dev.healthlog.android.designsystem.HLChartRole
 import dev.healthlog.android.designsystem.HLChartScrubber
 import dev.healthlog.android.designsystem.HLChartStyle
 import dev.healthlog.android.designsystem.HLChartTints
@@ -30,6 +30,7 @@ import dev.healthlog.android.designsystem.HLEmptyState
 import dev.healthlog.android.designsystem.HLScrubCallout
 import dev.healthlog.android.designsystem.HLValueFormat
 import dev.healthlog.android.designsystem.accessibilityChartDescriptor
+import dev.healthlog.android.designsystem.height
 import dev.healthlog.android.designsystem.hlChartScrub
 import dev.healthlog.android.designsystem.localizedString
 import dev.healthlog.android.designsystem.monotonePath
@@ -43,7 +44,7 @@ import java.time.Instant
 fun MoodTrendChart(series: MoodTrendSeries, modifier: Modifier = Modifier) {
     val daily = series.daily
     if (daily.size < 2) {
-        Box(modifier.fillMaxWidth().height(HLChartStyle.heightRegular), Alignment.Center) {
+        Box(modifier.fillMaxWidth().height(HLChartStyle.height(HLChartRole.side)), Alignment.Center) {
             HLEmptyState("chart.line.uptrend.xyaxis", localizedString("Not enough entries for a trend"))
         }
         return
@@ -76,8 +77,8 @@ fun MoodTrendChart(series: MoodTrendSeries, modifier: Modifier = Modifier) {
         },
     ) { proxy ->
         fun line(points: List<MoodTrendSeries.Point>) = monotonePath(points.map { Offset(proxy.x(it.date), proxy.y(it.score)) })
-        drawPath(line(daily), HLChartTints.seriesLow, style = Stroke(1.dp.toPx()))
-        drawPath(line(series.movingAverage), HLChartTints.series, style = Stroke(2.dp.toPx(), cap = StrokeCap.Round, join = StrokeJoin.Round))
+        drawPath(line(daily), HLChartTints.seriesLow, style = Stroke(HLChartStyle.secondaryLineWidth.toPx()))
+        drawPath(line(series.movingAverage), HLChartTints.series, style = Stroke(HLChartStyle.lineWidth.toPx(), cap = StrokeCap.Round, join = StrokeJoin.Round))
         with(mean) { draw(proxy) }
         if (selected != null) with(HLChartScrubber) { drawSelection(proxy, selected.date, selected.score) }
     }

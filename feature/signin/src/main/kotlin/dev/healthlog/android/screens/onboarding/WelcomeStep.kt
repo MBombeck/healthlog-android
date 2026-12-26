@@ -5,7 +5,6 @@ import androidx.compose.animation.core.tween
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
@@ -14,7 +13,6 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
@@ -28,76 +26,69 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import dev.healthlog.android.designsystem.Font
 import dev.healthlog.android.designsystem.HLButton
-import dev.healthlog.android.designsystem.HLColor
+import dev.healthlog.android.designsystem.HLOnboardingPage
+import dev.healthlog.android.designsystem.HLOnboardingTitle
 import dev.healthlog.android.designsystem.HLRadius
 import dev.healthlog.android.designsystem.HLRowGlyph
 import dev.healthlog.android.designsystem.HLRowMetrics
 import dev.healthlog.android.designsystem.HLRowTitle
 import dev.healthlog.android.designsystem.HLSpace
 import dev.healthlog.android.designsystem.HLText
-import dev.healthlog.android.designsystem.HlBottomBar
 import dev.healthlog.android.designsystem.LocalAccessibilityReduceMotion
-import dev.healthlog.android.designsystem.LocalSafeAreaInsets
 import dev.healthlog.android.designsystem.R
 import dev.healthlog.android.designsystem.RoundedRectangle
-import dev.healthlog.android.designsystem.ScrollView
 import dev.healthlog.android.designsystem.Text
 import dev.healthlog.android.designsystem.localizedString
 import dev.healthlog.android.designsystem.swiftUISpring
 
 /** What the app is, on one screen. The button stands under the scrolling part, so it is always in reach. */
 @Composable
-fun WelcomeStep(onNext: () -> Unit) = HlBottomBar(
+fun WelcomeStep(onNext: () -> Unit) = HLOnboardingPage(
+    Modifier.fillMaxSize(),
     bar = {
         HLButton(
             localizedString("Get started"), Modifier.testTag("onboarding.welcome.cta"), systemImage = "arrow.right",
             size = HLButton.Size.large, action = onNext,
         )
     },
-    modifier = Modifier.fillMaxSize(),
-    page = HLColor.background,
-) { barHeight ->
-    CompositionLocalProvider(LocalSafeAreaInsets provides PaddingValues(bottom = barHeight)) {
-        ScrollView {
-            Column(Modifier.fillMaxWidth(), Arrangement.spacedBy(HLSpace.lg), Alignment.CenterHorizontally) {
-                Spacer(Modifier.height(HLSpace.lg))
-                Image(
-                    painterResource(R.drawable.brand_mark), contentDescription = null,
-                    // The rounded mask of the app icon.
-                    Modifier.entrance(0).size(96.dp).clip(RoundedRectangle(HLRadius.lg)),
-                )
-                Column(
-                    Modifier.entrance(1).padding(horizontal = HLSpace.xl),
-                    Arrangement.spacedBy(HLSpace.md),
-                    Alignment.CenterHorizontally,
-                ) {
-                    Text(localizedString("onboarding.welcome.headline"), font = Font.hlLargeTitle, foregroundStyle = HLText.primary, multilineTextAlignment = TextAlign.Center)
-                    Text(
-                        localizedString("Values, medications, mood — in one place, at your pace."),
-                        font = Font.hlBody, foregroundStyle = HLText.secondary, multilineTextAlignment = TextAlign.Center,
-                    )
-                    Text(
-                        localizedString("onboarding.welcome.serverRequired"),
-                        Modifier.padding(top = HLSpace.xs).testTag("onboarding.welcome.serverRequired"),
-                        Font.hlSubhead, HLText.secondary, multilineTextAlignment = TextAlign.Center,
-                    )
-                }
-                Column(Modifier.entrance(2).padding(horizontal = HLSpace.xl), Arrangement.spacedBy(HLSpace.md)) {
-                    OnboardingExplainRow(
-                        "waveform.path.ecg", localizedString("onboarding.welcome.feature.vitals.title"), localizedString("onboarding.welcome.feature.vitals.subtitle"),
-                    )
-                    OnboardingExplainRow(
-                        "pills.fill", localizedString("onboarding.welcome.feature.meds.title"), localizedString("onboarding.welcome.feature.meds.subtitle"),
-                    )
-                    OnboardingExplainRow(
-                        "lock.shield.fill",
-                        localizedString("onboarding.welcome.feature.selfhosted.title"),
-                        localizedString("onboarding.welcome.feature.selfhosted.subtitle"),
-                    )
-                }
-                Spacer(Modifier.height(HLSpace.md))
-            }
+) {
+    Column(Modifier.fillMaxWidth(), Arrangement.spacedBy(HLSpace.lg), Alignment.CenterHorizontally) {
+        Spacer(Modifier.height(HLSpace.lg))
+        Image(
+            painterResource(R.drawable.brand_mark), contentDescription = null,
+            // The rounded mask of the app icon.
+            Modifier.entrance(0).size(96.dp).clip(RoundedRectangle(HLRadius.lg)),
+        )
+        Column(
+            Modifier.entrance(1).padding(horizontal = HLSpace.xl),
+            Arrangement.spacedBy(HLSpace.md),
+            Alignment.CenterHorizontally,
+        ) {
+            HLOnboardingTitle(localizedString("onboarding.welcome.headline"), multilineTextAlignment = TextAlign.Center)
+            Text(
+                localizedString("Values, medications, mood — in one place, at your pace."),
+                font = Font.hlBody, foregroundStyle = HLText.secondary, multilineTextAlignment = TextAlign.Center,
+            )
+            Text(
+                localizedString("onboarding.welcome.serverRequired"),
+                Modifier.padding(top = HLSpace.xs).testTag("onboarding.welcome.serverRequired"),
+                Font.hlSubhead, HLText.secondary, multilineTextAlignment = TextAlign.Center,
+            )
         }
+        Column(Modifier.entrance(2).padding(horizontal = HLSpace.xl), Arrangement.spacedBy(HLSpace.md)) {
+            OnboardingExplainRow(
+                "waveform.path.ecg", localizedString("onboarding.welcome.feature.vitals.title"), localizedString("onboarding.welcome.feature.vitals.subtitle"),
+            )
+            OnboardingExplainRow(
+                "pills.fill", localizedString("onboarding.welcome.feature.meds.title"), localizedString("onboarding.welcome.feature.meds.subtitle"),
+            )
+            OnboardingExplainRow(
+                "lock.shield.fill",
+                localizedString("onboarding.welcome.feature.selfhosted.title"),
+                localizedString("onboarding.welcome.feature.selfhosted.subtitle"),
+            )
+        }
+        Spacer(Modifier.height(HLSpace.md))
     }
 }
 

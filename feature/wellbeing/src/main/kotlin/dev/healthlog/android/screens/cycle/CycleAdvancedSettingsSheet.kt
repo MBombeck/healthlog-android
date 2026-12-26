@@ -7,6 +7,8 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalUriHandler
+import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.semantics.stateDescription
@@ -18,6 +20,7 @@ import dev.healthlog.android.designsystem.HLFormErrorText
 import dev.healthlog.android.designsystem.HLFormPicker
 import dev.healthlog.android.designsystem.HLRowTitle
 import dev.healthlog.android.designsystem.HLSectionHeader
+import dev.healthlog.android.designsystem.HLSettingsActionRow
 import dev.healthlog.android.designsystem.HLSheetAction
 import dev.healthlog.android.designsystem.HLSheetScaffold
 import dev.healthlog.android.designsystem.LabeledContent
@@ -108,7 +111,8 @@ private class CycleAdvancedSettingsState(private val store: CycleStore) {
  * its messages without a word about the cycle.
  */
 @Composable
-internal fun CycleAdvancedSettingsSheet(store: CycleStore) {
+internal fun CycleAdvancedSettingsSheet(store: CycleStore, calendarPage: String?) {
+    val openURL = LocalUriHandler.current
     val state = remember { CycleAdvancedSettingsState(store) }
     HLSheetScaffold(localizedString("cycle.settings.title"), action = HLSheetAction.save { state.save() }) {
         HLForm {
@@ -135,6 +139,14 @@ internal fun CycleAdvancedSettingsSheet(store: CycleStore) {
                 Toggle(state.sensitiveCategoryEncryption, { state.sensitiveCategoryEncryption = it }) { HLRowTitle(localizedString("cycle.settings.sensitiveEncryption.label")) }
                 Toggle(state.discreetNotifications, { state.discreetNotifications = it }) { HLRowTitle(localizedString("cycle.settings.discreetNotifications.label")) }
             }
+            if (calendarPage != null) {
+                Section {
+                    HLSettingsActionRow(
+                        localizedString("cycle.settings.calendar.title"), HLSettingsActionRow.Presents.external, Modifier.testTag("cycle.settings.calendar"),
+                        icon = "calendar", subtitle = localizedString("cycle.settings.calendar.hint"),
+                    ) { openURL.openUri(calendarPage) }
+                }
+            }
             state.error?.let { Section { HLFormErrorText(it) } }
         }
     }
@@ -159,6 +171,7 @@ private fun NumberField(title: String, text: String, onChange: (String) -> Unit,
     }
 }
 
-// omitted: AppleHealthIntegrationDetailScreen, HLSettingsActionRow, heart.text.square, t_apple_health_a2ea, cycle.settings.appleHealth: the way to the health data of the phone, with the sync module
+// omitted: AppleHealthIntegrationDetailScreen, heart.text.square, t_apple_health_a2ea, cycle.settings.appleHealth: the way to the health data of the phone, with the sync module
 // omitted: size 120: the number takes what its label leaves over
 // inlined: loadProfile, numberField: the state is made from the profile
+// inlined: CycleCalendarPage, authStore: WellbeingDestinations.kt hands the address in

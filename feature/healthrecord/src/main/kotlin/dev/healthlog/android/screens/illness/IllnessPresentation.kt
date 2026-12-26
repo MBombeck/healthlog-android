@@ -7,6 +7,8 @@ import dev.healthlog.android.designsystem.HLDateFormat
 import dev.healthlog.android.designsystem.HLRowDetail
 import dev.healthlog.android.designsystem.calendarDate
 import dev.healthlog.android.designsystem.instantDate
+import dev.healthlog.android.models.ServerName
+import dev.healthlog.android.models.displayName
 import dev.healthlog.android.models.illness.IllnessCorrelationValue
 import dev.healthlog.android.models.illness.IllnessDayLogDTO
 import dev.healthlog.android.models.illness.IllnessEpisodeDTO
@@ -97,9 +99,9 @@ data class IllnessDayLogRowContent(val title: String, val detail: String?, val i
             impact = log.functionalImpact?.let { IllnessPresentation.impactLabel(it) ?: "$it" },
         )
 
-        /** The name from the catalogue, with the grade where one was given. */
+        /** The name from the catalogue, with the grade where one was given. The person logged it, so one this build cannot name stays readable. */
         fun symptomLabel(symptom: IllnessSymptom): String {
-            val base = IllnessSymptomCatalog.entry(symptom.key)?.let { localized(it.labelKey) } ?: symptom.key.replace('_', ' ').capitalized()
+            val base = IllnessSymptomCatalog.entry(symptom.key)?.let { localized(it.labelKey) } ?: ServerName.readable(symptom.key)
             return symptom.severity?.let { "$base ($it)" } ?: base
         }
     }
@@ -148,8 +150,8 @@ fun IllnessLifecycle.parentForPatch(chosen: String?, stored: String?): String? =
     if (allowsParent) chosen else stored.takeIf { this == IllnessLifecycle.unknown }
 
 object IllnessVitalLabel {
-    /** The name of a value of the server. One this app does not know is written out as it came. */
-    fun label(`for`: String): String = keys[`for`.uppercase()]?.let { localized(it) } ?: `for`.replace('_', ' ').capitalized()
+    /** The name of a value of the server. Null for one this build cannot name, whose row is left out. */
+    fun label(`for`: String): String? = keys[`for`.uppercase()]?.let { localized(it) } ?: ServerName.kind(`for`)?.displayName
 
     private val keys = mapOf(
         "RESTING_HEART_RATE" to "illness.vital.restingHeartRate", "RHR" to "illness.vital.restingHeartRate",
@@ -166,10 +168,6 @@ object IllnessVitalLabel {
         "WEIGHT" to "illness.vital.weight",
     )
 }
-
-/** `capitalized`: every word begins large and goes on small. */
-internal fun String.capitalized(): String =
-    split(' ').joinToString(" ") { word -> word.lowercase().replaceFirstChar { it.titlecase() } }
 
 val IllnessRedFlag.localizedHeadline: String
     get() = when (reason) {
@@ -192,4 +190,5 @@ object IllnessDateFormat {
 
     fun mediumDateTime(raw: String): String = iso8601WithFractionalOrDayKey(raw)?.let { HLDateFormat.dateTime(it, HLDateFormat.Style.abbreviated) } ?: raw
 }
+// omitted: shownEpisodes: the order of the list beside its page on an iPad
 // omitted: IllnessDeleteConfirmation, candidate, request, cancel, confirm: HLDeleteAction asks; nothing on iOS uses this type any more

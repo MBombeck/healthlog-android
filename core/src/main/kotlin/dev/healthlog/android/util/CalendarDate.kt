@@ -25,6 +25,9 @@ object CalendarDate {
 
     fun localDay(ofStored: Instant, calendar: Calendar = Calendar.current): Instant = localDay(components(ofStored), calendar)
 
+    /** Midnight of the stated day, for a day whose start matters (a window, a heatmap cell); [localDay] is noon. */
+    fun localMidnight(raw: String, calendar: Calendar = Calendar.current): Instant? = components(raw)?.atStartOfDay(calendar.timeZone)?.toInstant()
+
     /** The first day the server takes for a birthday, a dose or an exam: noon of 1 January 1900. */
     fun earliestAccepted(calendar: Calendar = Calendar.current): Instant = localDay(LocalDate.of(1900, 1, 1), calendar)
 

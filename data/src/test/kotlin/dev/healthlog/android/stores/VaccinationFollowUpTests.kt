@@ -5,7 +5,7 @@ import dev.healthlog.android.models.CustomVaccineWrite
 import dev.healthlog.android.models.VaccinationBoosterPlan
 import dev.healthlog.android.models.VaccinationList
 import dev.healthlog.android.repositories.VaccinationsRepository
-import dev.healthlog.android.services.IdempotencyKey
+import dev.healthlog.android.services.RecordFiling
 import dev.healthlog.android.util.hlJson
 import dev.healthlog.android.util.localized
 import org.junit.Assert.assertEquals
@@ -104,11 +104,11 @@ class VaccinationFollowUpTests : StoreTest() {
         store.loadCustomVaccines()
         assertEquals(listOf("own-1"), store.customVaccines.map { it.id })
         val body = checkNotNull(CustomVaccineWrite.of(name = "Travel", components = setOf("typhoid"), typicalSeriesDoses = 2, boosterIntervalMonths = null))
-        assertNull(store.saveCustomVaccine(null, body, IdempotencyKey()))
-        assertNull(store.saveCustomVaccine("own-1", body, IdempotencyKey()))
+        assertNull(store.saveCustomVaccine(null, body, RecordFiling()))
+        assertNull(store.saveCustomVaccine("own-1", body, RecordFiling()))
         assertEquals("once in the list", listOf("own-1"), store.customVaccines.map { it.id })
         refusal = Answer.refusal(409, "vaccination.custom.name-taken")
-        assertEquals(localized("vaccinations.custom.nameTaken"), store.saveCustomVaccine(null, body, IdempotencyKey()))
+        assertEquals(localized("vaccinations.custom.nameTaken"), store.saveCustomVaccine(null, body, RecordFiling()))
         assertNotNull(store.deleteCustomVaccine(store.customVaccines.single()))
         assertEquals("a refusal keeps it", 1, store.customVaccines.size)
         refusal = Answer(404, """{"data":null,"error":"gone"}""")

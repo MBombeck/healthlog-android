@@ -41,6 +41,7 @@ import dev.healthlog.android.models.seizures.SeizureDateFormat
 import dev.healthlog.android.models.seizures.SeizureDiaryDTO
 import dev.healthlog.android.models.seizures.SeizureDiarySummaryDTO
 import dev.healthlog.android.models.seizures.SeizureEventDTO
+import dev.healthlog.android.stores.MedicationsStore
 import dev.healthlog.android.stores.SeizuresStore
 import dev.healthlog.android.util.HLNumberFormat
 import dev.healthlog.android.util.Task
@@ -58,10 +59,10 @@ sealed interface SeizureSheet {
 
 /** The diary of seizures: the timer first, then what the server says about the period, then every seizure. */
 @Composable
-fun SeizuresScreen(store: SeizuresStore, onBack: () -> Unit) {
+fun SeizuresScreen(store: SeizuresStore, medications: MedicationsStore, onBack: () -> Unit) {
     val path = LocalNavigationPath.current
     var sheet by remember { mutableStateOf<SeizureSheet?>(null) }
-    val showTypes: () -> Unit = { path?.add(PushedPage { SeizureTypesScreen(store, onBack = { path.pop() }) }) }
+    val showTypes: () -> Unit = { path?.add(PushedPage { SeizureTypesScreen(store, medications, onBack = { path.pop() }) }) }
     LaunchedEffect(Unit) { store.load() }
     HLNavigationPage(
         onBack,

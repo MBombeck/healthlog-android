@@ -22,12 +22,12 @@ import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
-import dev.healthlog.android.designsystem.Font
 import dev.healthlog.android.designsystem.HLChoiceRow
 import dev.healthlog.android.designsystem.HLRowTitle
 import dev.healthlog.android.designsystem.HLRowValue
 import dev.healthlog.android.designsystem.HLSpace
 import dev.healthlog.android.designsystem.HLText
+import dev.healthlog.android.designsystem.HLTextRole
 import dev.healthlog.android.designsystem.HLValueFormat
 import dev.healthlog.android.designsystem.LocalDynamicTypeSize
 import dev.healthlog.android.designsystem.LocalIsEnabled
@@ -97,7 +97,7 @@ internal fun <Value : Any> LifeMultiChoiceRows(
     limit: Int? = null,
 ) = Column(Modifier.fillMaxWidth(), Arrangement.spacedBy(HLSpace.xs)) {
     HLRowTitle(label)
-    if (hint != null) Text(hint, font = Font.hlCaption, foregroundStyle = HLText.secondary)
+    if (hint != null) Text(hint, HLTextRole.rowSubtitle)
     options.forEachIndexed { index, option ->
         key(option) {
             val isOn = option in selection

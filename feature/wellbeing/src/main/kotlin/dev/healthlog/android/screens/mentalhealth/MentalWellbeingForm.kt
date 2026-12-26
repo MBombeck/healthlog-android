@@ -41,7 +41,7 @@ import dev.healthlog.android.designsystem.HLButton
 import dev.healthlog.android.designsystem.HLCard
 import dev.healthlog.android.designsystem.HLCardLayout
 import dev.healthlog.android.designsystem.HLChoiceRow
-import dev.healthlog.android.designsystem.HLColor
+import dev.healthlog.android.designsystem.HLFormErrorText
 import dev.healthlog.android.designsystem.HLLayout
 import dev.healthlog.android.designsystem.HLSpace
 import dev.healthlog.android.designsystem.HLStepperHeader
@@ -207,7 +207,7 @@ private fun Question(text: AnnotatedString, modifier: Modifier = Modifier) =
 
 @Composable
 private fun SubmitSection(store: MentalHealthStore) = Column(Modifier.fillMaxWidth(), Arrangement.spacedBy(HLSpace.sm)) {
-    if (store.lastError != null) Text(localizedString("mentalHealth.error"), HLTextRole.emptyMessage, Modifier.testTag("mentalHealth.error"), status = HLColor.statusBad)
+    if (store.lastError != null) HLFormErrorText(localizedString("mentalHealth.error"), Modifier.testTag("mentalHealth.error"))
     HLButton(
         localizedString("mentalHealth.submit"), Modifier.testTag("mentalHealth.submit"), variant = HLButton.Variant.primary,
         isLoading = store.isSubmitting, enabled = store.isComplete && !store.isSubmitting,

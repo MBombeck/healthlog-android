@@ -92,7 +92,7 @@ internal class BaselineProfileStepState(private val store: SettingsStore) {
     var invalidHeight by mutableStateOf(false)
         private set
 
-    val minBirthDate: Instant = Calendar(HLClock.zone()).date(year = 1900, month = 1, day = 1)
+    val minBirthDate: Instant = CalendarDate.earliestAccepted(Calendar(HLClock.zone()))
 
     /** Sends the fields that hold something, the same way as the profile page does. True when the setup may go on. */
     suspend fun save(): Boolean {
@@ -133,7 +133,6 @@ internal fun BaselineProfileStep(container: AppContainer, onNext: () -> Unit, on
         name = "onboarding.baselineProfile",
         isLoading = state.isSaving,
         // The keyboard for the height has no return key.
-        dismissesKeyboard = true,
         notices = {
             if (state.invalidHeight) SetupProblemLine(localizedString("onboarding.baselineProfile.invalidHeight"), "onboarding.baselineProfile.invalidHeight")
             val rejected = store.rejectedProfileFields

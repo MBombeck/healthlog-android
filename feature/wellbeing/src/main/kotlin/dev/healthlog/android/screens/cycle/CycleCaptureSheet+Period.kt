@@ -29,7 +29,7 @@ internal fun CycleCapturePeriodSection(state: CycleCaptureSheetState) {
     Section(header = { HLSectionHeader(localizedString("cycle.capture.period.header")) }) {
         DatePicker(state.date, { state.onDate(it) }, displayedComponents = setOf(DatePickerComponent.date), zone = ProfileDay.timeZone) { HLRowTitle(localizedString("cycle.capture.date")) }
         context.cycleDay?.let { Text(localizedString("cycle.home.center.cycleDay", it), HLTextRole.factLabel) }
-        Disabled(state.isSaving || state.dayLoad.state == DayLogPrefill.State.loading) {
+        Disabled(state.isSaving || !state.dayLoad.canEdit) {
             HLAdaptiveSegmentedPicker(
                 localizedString("cycle.capture.period.header"),
                 listOfNotNull(CyclePeriodChoice.none, CyclePeriodChoice.start, CyclePeriodChoice.end.takeIf { context.offersPeriodEnd }),

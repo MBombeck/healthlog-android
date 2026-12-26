@@ -1,5 +1,9 @@
 <p align="center">
-  <img src="docs/assets/logo-readme.svg" alt="HealthLog logo" width="120" height="120" />
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="docs/assets/logo-readme-dark.svg" />
+    <source media="(prefers-color-scheme: light)" srcset="docs/assets/logo-readme.svg" />
+    <img src="docs/assets/logo-readme.png" alt="HealthLog logo" width="120" height="120" />
+  </picture>
 </p>
 
 <h1 align="center">HealthLog for Android</h1>

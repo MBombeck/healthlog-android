@@ -1,5 +1,6 @@
 package dev.healthlog.android.stores
 
+import dev.healthlog.android.repositories.OwnDoseWrite
 import dev.healthlog.android.util.InMemoryUserDefaults
 import dev.healthlog.android.util.ProfileTimeZoneBox
 import dev.healthlog.android.util.Task
@@ -29,6 +30,10 @@ fun letGoOfMain() {
     runBlocking { withTimeoutOrNull(1.seconds) { running.joinAll() } }
     lost += running.filterNot { it.isCompleted }
     Dispatchers.resetMain()
+    // They lead to the container of this test, and the next one would wait there for a main thread it holds itself.
+    OwnDoseWrite.onRecorded = null
+    OwnDoseWrite.onGivenUp = null
+    OwnDoseWrite.onEdited = null
     // Every page asks the clock for this zone.
     ProfileTimeZoneBox.shared = ProfileTimeZoneBox(InMemoryUserDefaults())
 }

@@ -75,6 +75,11 @@ class LocalRemindersTest {
 
     @Volatile
     private var status = "pending"
+    init {
+        // At midday, whenever the tests run: before six in the morning the dose of eight is far too early to count.
+        HLClock.hold(Instant.parse("2026-12-23T12:00:00Z"), ZoneId.of("UTC"))
+    }
+
     private val eight: Instant = HLClock.now().atZone(ZoneId.of("UTC")).toLocalDate().atTime(8, 0).toInstant(java.time.ZoneOffset.UTC)
 
     private val lastNight: Instant = eight.minusSeconds(10 * 60 * 60)
@@ -162,6 +167,7 @@ class LocalRemindersTest {
 
     @After
     fun stop() {
+        HLClock.release()
         letGoOfMain()
         main.close()
     }

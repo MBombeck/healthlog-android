@@ -6,7 +6,9 @@ import dev.healthlog.android.models.MedicationScheduleDTO
 import dev.healthlog.android.models.ScheduleEntry
 import dev.healthlog.android.models.TimeOfDay
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNull
+import org.junit.Assert.assertTrue
 import org.junit.Test
 
 /** The time of a plan is moved in the form: what the form does not show goes along. */
@@ -22,12 +24,17 @@ class MovedPlanTimeTests {
     )
 
     /** What a save of the form sends. */
-    private fun written(moves: Map<TimeOfDay, TimeOfDay>, times: List<TimeOfDay> = moves.values.toList()): Map<String, MedicationScheduleDTO> {
-        val rows = MedicationScheduleRows.moved(stored, moves)
+    private fun written(
+        moves: Map<TimeOfDay, TimeOfDay>,
+        times: List<TimeOfDay> = moves.values.toList(),
+        of: List<ScheduleEntry> = stored,
+        graceMinutes: Int? = 45,
+    ): Map<String, MedicationScheduleDTO> {
+        val rows = MedicationScheduleRows.moved(of, moves)
         return MedicationCadenceLogic.scheduleWrite(
             value = MedicationCadenceLogic.encode(CadenceKind.daily, CadenceSubControls.makeDefault()),
             times = times,
-            graceMinutes = 45,
+            graceMinutes = graceMinutes,
             existingDoseWindows = rows.flatMap { it.doseWindows.orEmpty() },
             slotUnitsPerDose = MedicationCadenceLogic.rawSlotUnitsPerDose(rows),
             slotEchoes = MedicationScheduleRows.slotEchoes(rows),
@@ -65,6 +72,51 @@ class MovedPlanTimeTests {
         assertEquals(listOf(null, "5 mg", 1.0), rows["08:00"].said())
         assertEquals(listOf(null, null, null), rows["20:00"].said())
         assertEquals(listOf("Evening", "10 mg", 2.0), rows["21:00"].said())
+    }
+
+    /** No minutes set: the dose at eight is on time until nine. */
+    private val span = ScheduleEntry(cadence = Cadence.Daily, timesOfDay = listOf(eight), windowStart = eight, windowEnd = TimeOfDay(9, 0))
+
+    private fun Map<String, MedicationScheduleDTO>.windows() = values.map { listOf(it.windowStart, it.windowEnd, it.timesOfDay?.joinToString()) }
+
+    @Test
+    fun `a window that stands for the grace is kept and moves along`() {
+        fun windows(to: TimeOfDay, of: ScheduleEntry = span) = written(mapOf(of.effectiveTimes.single() to to), of = listOf(of), graceMinutes = null).windows().single()
+        assertEquals(listOf("08:00", "09:00", "08:00"), windows(to = eight))
+        assertEquals(listOf("10:30", "11:30", "10:30"), windows(to = TimeOfDay(10, 30)))
+        assertEquals("past midnight", listOf("23:30", "00:30", "23:30"), windows(to = TimeOfDay(23, 30)))
+        val night = span.copy(timesOfDay = listOf(TimeOfDay(1, 15)), windowStart = TimeOfDay(22, 0), windowEnd = TimeOfDay(2, 0))
+        assertEquals("its start need not be the time", listOf("22:30", "02:30", "01:45"), windows(to = TimeOfDay(1, 45), of = night))
+        assertEquals("minutes set now take its place", listOf("08:00", "08:00", "08:00"), written(mapOf(eight to eight), of = listOf(span)).windows().single())
+    }
+
+    @Test
+    fun `two plans with such a window stay two rows`() {
+        // In one row the server would pull the window to both times, from morning to evening.
+        val late = span.copy(timesOfDay = listOf(evening), windowStart = evening, windowEnd = TimeOfDay(21, 0))
+        val rows = written(mapOf(eight to eight, evening to evening), of = listOf(span, late), graceMinutes = null)
+        assertEquals(listOf(listOf("08:00", "09:00", "08:00"), listOf("20:00", "21:00", "20:00")), rows.windows())
+    }
+
+    @Test
+    fun `plans with different grace are edited one by one`() {
+        val plans = listOf(span.copy(reminderGraceMinutes = 30), stored[1].copy(reminderGraceMinutes = 30))
+        assertTrue(MedicationScheduleRows.isEditableAsOne(plans))
+        assertFalse(MedicationScheduleRows.isEditableAsOne(listOf(plans[0], plans[1].copy(reminderGraceMinutes = 90))))
+        assertFalse(MedicationScheduleRows.isEditableAsOne(listOf(plans[0], plans[1].copy(reminderGraceMinutes = null))))
+    }
+
+    @Test
+    fun `a single row takes its windows along`() {
+        val window = MedicationDoseWindowDTO(timeOfDay = "08:00", start = "07:45", end = "08:30")
+        val row = MedicationScheduleDTO(windowStart = "08:00", windowEnd = "09:00", dose = "5 mg", unitsPerDose = 2.0, timesOfDay = listOf("08:00"), doseWindows = listOf(window))
+        val nine = MedicationDoseWindowDTO(timeOfDay = "09:00", start = "08:45", end = "09:30")
+        assertEquals(
+            row.copy(windowStart = "09:00", windowEnd = "10:00", timesOfDay = listOf("09:00"), doseWindows = listOf(nine)),
+            MedicationScheduleRows.moved(row, mapOf(eight to TimeOfDay(9, 0)), times = listOf("09:00")),
+        )
+        val gone = MedicationScheduleRows.moved(row, emptyMap(), times = listOf("12:00"))
+        assertNull("the server refuses the window of a time that is gone", gone.doseWindows)
     }
 
     @Test

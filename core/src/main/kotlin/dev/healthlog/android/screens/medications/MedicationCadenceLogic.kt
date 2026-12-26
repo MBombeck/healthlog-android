@@ -274,14 +274,22 @@ object MedicationCadenceLogic {
         existingDoseWindows: List<MedicationDoseWindowDTO>? = null,
         slotUnitsPerDose: Map<String, Double> = emptyMap(),
         slotEchoes: Map<String, MedicationScheduleRows.SlotEcho> = emptyMap(),
-    ): List<MedicationScheduleDTO> = buildRows(
-        value = value,
-        times = times,
-        graceMinutes = graceMinutes,
-        existingDoseWindows = existingDoseWindows,
-        slotUnitsPerDose = slotUnitsPerDose,
-        slotEchoes = slotEchoes,
-    ).map { it.echoing(slotEchoes[it.windowStart]) }
+    ): List<MedicationScheduleDTO> {
+        // Minutes that are set take the place of the window that said it so far.
+        val echoes = if (graceMinutes == null) {
+            slotEchoes
+        } else {
+            slotEchoes.mapValues { it.value.copy(window = null) }.filterValues { it.label != null || it.dose != null }
+        }
+        return buildRows(
+            value = value,
+            times = times,
+            graceMinutes = graceMinutes,
+            existingDoseWindows = existingDoseWindows,
+            slotUnitsPerDose = slotUnitsPerDose,
+            slotEchoes = echoes,
+        ).map { it.echoing(echoes[it.windowStart]) }
+    }
 
     /** The choices the server sent. A slot without one is absent: "as the medication" is not zero. */
     fun rawSlotUnitsPerDose(from: List<ScheduleEntry>): Map<String, Double> = unitsBySlot(from) { it.unitsPerDose }
@@ -312,7 +320,7 @@ object MedicationCadenceLogic {
 
     data class SlotGroup(val times: List<String>, val unitsPerDose: Double?)
 
-    /** One row for all times as long as they agree on units, label and dose; else one row each. */
+    /** One row for all times as long as they agree on units, label and dose; else one row each. A window that counts belongs to one time. */
     fun slotGroups(
         times: List<String>,
         slotUnitsPerDose: Map<String, Double>,
@@ -321,7 +329,8 @@ object MedicationCadenceLogic {
         val first = times.firstOrNull() ?: return listOf(SlotGroup(times = emptyList(), unitsPerDose = null))
         val shared = slotUnitsPerDose[first]
         val sharedEcho = slotEchoes[first]
-        if (times.all { slotUnitsPerDose[it] == shared && slotEchoes[it] == sharedEcho }) {
+        val isAlone = times.size == 1 || sharedEcho?.window == null
+        if (isAlone && times.all { slotUnitsPerDose[it] == shared && slotEchoes[it] == sharedEcho }) {
             return listOf(SlotGroup(times = times, unitsPerDose = shared))
         }
         return times.map { SlotGroup(times = listOf(it), unitsPerDose = slotUnitsPerDose[it]) }

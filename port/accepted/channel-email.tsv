@@ -1,0 +1,416 @@
+# englishDark
+32 -542 338 18	role=staticText label=Channels heading=True
+32 -500 338 44	id=notifications.channel.c1.state role=staticText label=Active
+16 -424 370 418	id=notifications.ntfy.card role=other
+32 -408 338 18	role=staticText label=ntfy heading=True
+32 -366 338 44	id=notifications.ntfy.enableToggle role=switch label=Enable ntfy value=1 actionable=True
+32 -306 64 14	role=staticText label=Server URL
+44 -275 314 20	id=notifications.ntfy.serverField role=textField label=Server URL value=https://ntfy.example.org actionable=True
+32 -227 31 14	role=staticText label=Topic
+44 -197 314 20	id=notifications.ntfy.topicField role=textField label=Topic value=healthlog actionable=True
+32 -148 133 14	role=staticText label=Access token (optional)
+44 -118 314 20	id=notifications.ntfy.tokenField role=secureTextField label=Access token (optional) actionable=True
+32 -70 165 48	id=notifications.ntfy.testButton role=button label=Send test actionable=True
+205 -70 165 48	id=notifications.ntfy.saveButton role=button label=Save actionable=True
+16 10 370 356	id=notifications.telegram.card role=other
+32 26 338 18	role=staticText label=Telegram heading=True
+32 69 338 60	id=notifications.telegram.enableToggle role=switch label=Enable Telegram, Send only: replies need a public address value=1 actionable=True
+32 145 54 14	role=staticText label=Bot token
+44 175 314 20	id=notifications.telegram.tokenField role=secureTextField label=Bot token actionable=True
+32 224 42 14	role=staticText label=Chat ID
+44 254 314 20	id=notifications.telegram.chatIdField role=textField label=Chat ID value=1001 actionable=True
+32 302 165 48	id=notifications.telegram.testButton role=button label=Send test actionable=True
+205 302 165 48	id=notifications.telegram.saveButton role=button label=Save actionable=True
+16 382 370 215	id=notifications.webhook.card role=other
+32 398 338 18	role=staticText label=Webhook heading=True
+32 441 338 76	id=notifications.webhook.enableToggle role=switch label=Enable webhook, To your own URL, such as Gotify, Discord, Slack or Home Assistant. value=0 actionable=True
+32 533 338 48	id=notifications.webhook.saveButton role=button label=Save actionable=True
+16 613 370 261	id=notifications.email.card role=other
+32 629 338 18	role=staticText label=Email heading=True
+32 671 338 44	id=notifications.email.enableToggle role=switch label=Enable email value=1 actionable=True
+32 731 79 14	role=staticText label=Email address
+44 762 314 20	id=notifications.email.recipientField role=textField label=Email address value=robin@example.org actionable=True
+32 810 165 48	id=notifications.email.testButton role=button label=Send test actionable=True
+205 810 165 48	id=notifications.email.saveButton role=button label=Save actionable=True
+32 906 338 18	role=staticText label=Mood reminder heading=True
+32 948 338 44	id=NotificationsScreen.moodReminderToggle role=switch label=Daily reminder value=0 actionable=True
+32 1040 338 18	role=staticText label=Low-supply alert heading=True
+32 1083 338 44	id=NotificationsScreen.lowStockToggle role=switch label=Low-supply alert value=1 actionable=True
+32 1143 338 44	id=NotificationsScreen.lowStockThreshold role=other
+32 1156 182 18	role=staticText label=Warn at
+222 1156 46 18	role=staticText label=7 days
+276 1149 47 32	role=button label=Decrement actionable=True
+323 1149 47 32	role=button label=Increment actionable=True
+32 1235 338 18	role=staticText label=Check-up reminder heading=True
+32 1273 338 44	id=NotificationsScreen.manageReminders role=button label=Manage reminders actionable=True
+32 1357 338 18	role=staticText label=Events heading=True
+32 1399 338 44	id=notifications.event.c1.MEDICATION_REMINDER role=switch label=Medication reminder value=1 actionable=True
+32 1491 338 18	role=staticText label=Lock screen privacy heading=True
+32 1534 338 44	id=NotificationsScreen.hideMedicationNameToggle role=switch label=Hide medication name value=0 actionable=True
+32 1594 338 76	id=NotificationsScreen.hideNotificationContentToggle role=switch label=Hide content in notifications, Notifications show a neutral text only. No medication names or readings end up in the phone's notification history. value=0 actionable=True
+32 1686 338 30	role=staticText label=Reminders then show a generic label instead of the medication name.
+150 74 102 20	role=staticText label=Notifications heading=True
+16 62 44 44	id=BackButton role=button label=Back actionable=True
+342 62 44 44	id=notifications.info role=button label=About Notifications actionable=True
+32 -542 338 18	text=Channels lines=1
+32 -487 28 18	text=ntfy lines=1
+333 -485 37 14	text=Active lines=1
+32 -408 338 18	text=ntfy lines=1
+32 -353 79 18	text=Enable ntfy lines=1
+32 -306 64 14	text=Server URL lines=1
+44 -275 314 20	text=https://ntfy.example.org lines=1
+32 -227 31 14	text=Topic lines=1
+44 -197 314 20	text=healthlog lines=1
+32 -148 133 14	text=Access token (optional) lines=1
+44 -118 314 20	lines=1
+44 -118 314 20	text=•••••••• (saved) lines=1
+92 -56 75 20	text=Send test lines=1
+268 -56 39 20	text=Save lines=1
+32 26 338 18	text=Telegram lines=1
+32 82 118 18	text=Enable Telegram lines=1
+32 115 338 14	text=Send only: replies need a public address lines=1
+32 145 54 14	text=Bot token lines=1
+44 175 314 20	lines=1
+44 175 314 20	text=•••••••• (saved) lines=1
+32 224 42 14	text=Chat ID lines=1
+44 254 314 20	text=1001 lines=1
+92 316 75 20	text=Send test lines=1
+268 316 39 20	text=Save lines=1
+32 398 338 18	text=Webhook lines=1
+32 454 116 18	text=Enable webhook lines=1
+32 487 338 30	text=To your own URL, such as Gotify, Discord, Slack or Home Assistant. lines=2
+182 547 39 20	text=Save lines=1
+32 629 338 18	text=Email lines=1
+32 684 90 18	text=Enable email lines=1
+32 731 79 14	text=Email address lines=1
+44 762 314 20	text=robin@example.org lines=1
+92 824 75 20	text=Send test lines=1
+268 824 39 20	text=Save lines=1
+32 906 338 18	text=Mood reminder lines=1
+32 961 102 18	text=Daily reminder lines=1
+32 1040 338 18	text=Low-supply alert lines=1
+32 1096 119 18	text=Low-supply alert lines=1
+32 1156 182 18	text=Warn at lines=1
+222 1156 46 18	text=7 days lines=1
+32 1235 338 18	text=Check-up reminder lines=1
+70 1286 132 18	text=Manage reminders lines=1
+32 1357 338 18	text=Events lines=1
+32 1412 146 18	text=Medication reminder lines=1
+32 1491 338 18	text=Lock screen privacy lines=1
+32 1547 158 18	text=Hide medication name lines=1
+32 1607 197 18	text=Hide content in notifications lines=1
+32 1640 338 30	text=Notifications show a neutral text only. No medication names or readings end up in the phone's notification history. lines=2
+32 1686 338 30	text=Reminders then show a generic label instead of the medication name. lines=2
+150 74 102 20	text=Notifications lines=1
+# germanLargestFont
+32 -1116 84 32	role=staticText label=Kanäle heading=True
+32 -1059 338 65	id=notifications.channel.c1.state role=staticText label=Aktiv
+16 -962 370 575	id=notifications.ntfy.card role=other
+32 -946 48 32	role=staticText label=ntfy heading=True
+32 -889 338 44	id=notifications.ntfy.enableToggle role=switch label=ntfy aktivieren value=1 actionable=True
+32 -829 121 29	role=staticText label=Server-URL
+44 -785 314 35	id=notifications.ntfy.serverField role=textField label=Server-URL value=https://ntfy.example.org actionable=True
+32 -722 56 29	role=staticText label=Topic
+44 -677 314 35	id=notifications.ntfy.topicField role=textField label=Topic value=healthlog actionable=True
+32 -615 239 29	role=staticText label=Zugriffstoken (optional)
+44 -570 314 35	id=notifications.ntfy.tokenField role=secureTextField label=Zugriffstoken (optional) actionable=True
+32 -507 338 48	id=notifications.ntfy.saveButton role=button label=Speichern actionable=True
+32 -451 338 48	id=notifications.ntfy.testButton role=button label=Test senden actionable=True
+16 -371 370 562	id=notifications.telegram.card role=other
+32 -355 114 32	role=staticText label=Telegram heading=True
+32 -299 338 139	id=notifications.telegram.enableToggle role=switch label=Telegram aktivieren, Nur Senden: Antworten brauchen eine öffentliche Adresse value=1 actionable=True
+32 -144 106 29	role=staticText label=Bot-Token
+44 -99 314 35	id=notifications.telegram.tokenField role=secureTextField label=Bot-Token actionable=True
+32 -37 82 29	role=staticText label=Chat-ID
+44 8 314 35	id=notifications.telegram.chatIdField role=textField label=Chat-ID value=1001 actionable=True
+32 71 338 48	id=notifications.telegram.saveButton role=button label=Speichern actionable=True
+32 127 338 48	id=notifications.telegram.testButton role=button label=Test senden actionable=True
+16 207 370 291	id=notifications.webhook.card role=other
+32 223 116 32	role=staticText label=Webhook heading=True
+32 279 338 139	id=notifications.webhook.enableToggle role=switch label=Webhook aktivieren, An eine eigene URL, etwa Gotify, Discord, Slack oder Home Assistant. value=0 actionable=True
+32 434 338 48	id=notifications.webhook.saveButton role=button label=Speichern actionable=True
+16 514 370 360	id=notifications.email.card role=other
+32 530 79 32	role=staticText label=E-Mail heading=True
+32 587 338 44	id=notifications.email.enableToggle role=switch label=E-Mail aktivieren value=1 actionable=True
+32 647 160 29	role=staticText label=E-Mail-Adresse
+44 691 314 35	id=notifications.email.recipientField role=textField label=E-Mail-Adresse value=robin@example.org actionable=True
+32 754 338 48	id=notifications.email.saveButton role=button label=Speichern actionable=True
+32 810 338 48	id=notifications.email.testButton role=button label=Test senden actionable=True
+32 906 287 32	role=staticText label=Stimmungs-Erinnerung heading=True
+32 963 338 44	id=NotificationsScreen.moodReminderToggle role=switch label=Tägliche Erinnerung value=0 actionable=True
+32 1055 223 32	role=staticText label=Bestandswarnung heading=True
+32 1111 338 44	id=NotificationsScreen.lowStockToggle role=switch label=Bestandswarnung value=1 actionable=True
+32 1171 338 44	id=NotificationsScreen.lowStockThreshold role=other
+32 1177 147 32	role=staticText label=Warnen ab
+187 1177 80 32	role=staticText label=7 Tage
+276 1177 47 32	role=button label=Verringern actionable=True
+323 1177 47 32	role=button label=Erhöhen actionable=True
+32 1263 258 32	role=staticText label=Vorsorge-Erinnerung heading=True
+32 1316 338 83	id=NotificationsScreen.manageReminders role=button label=Erinnerungen verwalten actionable=True
+32 1439 127 32	role=staticText label=Ereignisse heading=True
+32 1496 338 68	id=notifications.event.c1.MEDICATION_REMINDER role=switch label=Medikamenten-Erinnerung value=1 actionable=True
+32 1612 338 68	role=staticText label=Sperrbildschirm-Privatsphäre heading=True
+32 1705 338 68	id=NotificationsScreen.hideMedicationNameToggle role=switch label=Medikamentenname verbergen value=0 actionable=True
+32 1789 338 259	id=NotificationsScreen.hideNotificationContentToggle role=switch label=Inhalt in Mitteilungen ausblenden, Mitteilungen zeigen nur einen neutralen Text. Weder Medikamente noch Werte landen im Benachrichtigungsverlauf des Telefons. value=0 actionable=True
+32 2064 338 93	role=staticText label=Erinnerungen zeigen dann eine allgemeine Bezeichnung statt des Medikamentennamens.
+151 74 99 20	role=staticText label=Mitteilungen heading=True
+16 62 44 44	id=BackButton role=button label=Zurück actionable=True
+342 62 44 44	id=notifications.info role=button label=Info zu Mitteilungen actionable=True
+32 -1116 84 32	text=Kanäle lines=1
+32 -1059 47 32	text=ntfy lines=1
+62 -1023 54 29	text=Aktiv lines=1
+32 -946 48 32	text=ntfy lines=1
+32 -883 170 32	text=ntfy aktivieren lines=1
+32 -829 121 29	text=Server-URL lines=1
+44 -785 314 35	text=https://ntfy.example.org lines=1
+32 -722 56 29	text=Topic lines=1
+44 -677 314 35	text=healthlog lines=1
+32 -615 239 29	text=Zugriffstoken (optional) lines=1
+44 -570 314 35	lines=1
+44 -570 314 35	text=•••••••• (gespeichert) lines=1
+134 -501 134 35	text=Speichern lines=1
+144 -445 159 35	text=Test senden lines=1
+32 -355 114 32	text=Telegram lines=1
+32 -293 233 32	text=Telegram aktivieren lines=1
+32 -253 338 93	text=Nur Senden: Antworten brauchen eine öffentliche Adresse lines=3
+32 -144 106 29	text=Bot-Token lines=1
+44 -99 314 35	lines=1
+44 -99 314 35	text=•••••••• (gespeichert) lines=1
+32 -37 82 29	text=Chat-ID lines=1
+44 8 314 35	text=1001 lines=1
+134 77 134 35	text=Speichern lines=1
+144 133 159 35	text=Test senden lines=1
+32 223 116 32	text=Webhook lines=1
+32 285 237 32	text=Webhook aktivieren lines=1
+32 325 338 93	text=An eine eigene URL, etwa Gotify, Discord, Slack oder Home Assistant. lines=3
+134 441 134 35	text=Speichern lines=1
+32 530 79 32	text=E-Mail lines=1
+32 593 200 32	text=E-Mail aktivieren lines=1
+32 647 160 29	text=E-Mail-Adresse lines=1
+44 691 314 35	text=robin@example.org lines=1
+134 761 134 35	text=Speichern lines=1
+144 817 159 35	text=Test senden lines=1
+32 906 287 32	text=Stimmungs-Erinnerung lines=1
+32 969 239 32	text=Tägliche Erinnerung lines=1
+32 1055 223 32	text=Bestandswarnung lines=1
+32 1117 217 32	text=Bestandswarnung lines=1
+32 1177 147 32	text=Warnen ab lines=1
+187 1177 80 32	text=7 Tage lines=1
+32 1263 258 32	text=Vorsorge-Erinnerung lines=1
+32 1367 284 32	text=Erinnerungen verwalten lines=1
+32 1439 127 32	text=Ereignisse lines=1
+32 1496 269 68	text=Medikamenten-Erinnerung lines=2
+32 1612 338 68	text=Sperrbildschirm-Privatsphäre lines=2
+32 1705 265 68	text=Medikamentenname verbergen lines=2
+32 1789 265 68	text=Inhalt in Mitteilungen ausblenden lines=2
+32 1859 338 189	text=Mitteilungen zeigen nur einen neutralen Text. Weder Medikamente noch Werte landen im Benachrichtigungsverlauf des Telefons. lines=6
+32 2064 338 93	text=Erinnerungen zeigen dann eine allgemeine Bezeichnung statt des Medikamentennamens. lines=3
+151 74 99 20	text=Mitteilungen lines=1
+# germanLight
+32 -542 338 18	role=staticText label=Kanäle heading=True
+32 -500 338 44	id=notifications.channel.c1.state role=staticText label=Aktiv
+16 -424 370 418	id=notifications.ntfy.card role=other
+32 -408 338 18	role=staticText label=ntfy heading=True
+32 -366 338 44	id=notifications.ntfy.enableToggle role=switch label=ntfy aktivieren value=1 actionable=True
+32 -306 65 14	role=staticText label=Server-URL
+44 -275 314 20	id=notifications.ntfy.serverField role=textField label=Server-URL value=https://ntfy.example.org actionable=True
+32 -227 31 14	role=staticText label=Topic
+44 -197 314 20	id=notifications.ntfy.topicField role=textField label=Topic value=healthlog actionable=True
+32 -148 132 14	role=staticText label=Zugriffstoken (optional)
+44 -118 314 20	id=notifications.ntfy.tokenField role=secureTextField label=Zugriffstoken (optional) actionable=True
+32 -70 165 48	id=notifications.ntfy.testButton role=button label=Test senden actionable=True
+205 -70 165 48	id=notifications.ntfy.saveButton role=button label=Speichern actionable=True
+16 10 370 356	id=notifications.telegram.card role=other
+32 26 338 18	role=staticText label=Telegram heading=True
+32 69 338 60	id=notifications.telegram.enableToggle role=switch label=Telegram aktivieren, Nur Senden: Antworten brauchen eine öffentliche Adresse value=1 actionable=True
+32 145 58 14	role=staticText label=Bot-Token
+44 175 314 20	id=notifications.telegram.tokenField role=secureTextField label=Bot-Token actionable=True
+32 224 44 14	role=staticText label=Chat-ID
+44 254 314 20	id=notifications.telegram.chatIdField role=textField label=Chat-ID value=1001 actionable=True
+32 302 165 48	id=notifications.telegram.testButton role=button label=Test senden actionable=True
+205 302 165 48	id=notifications.telegram.saveButton role=button label=Speichern actionable=True
+16 382 370 215	id=notifications.webhook.card role=other
+32 398 338 18	role=staticText label=Webhook heading=True
+32 441 338 76	id=notifications.webhook.enableToggle role=switch label=Webhook aktivieren, An eine eigene URL, etwa Gotify, Discord, Slack oder Home Assistant. value=0 actionable=True
+32 533 338 48	id=notifications.webhook.saveButton role=button label=Speichern actionable=True
+16 613 370 261	id=notifications.email.card role=other
+32 629 338 18	role=staticText label=E-Mail heading=True
+32 671 338 44	id=notifications.email.enableToggle role=switch label=E-Mail aktivieren value=1 actionable=True
+32 731 87 14	role=staticText label=E-Mail-Adresse
+44 762 314 20	id=notifications.email.recipientField role=textField label=E-Mail-Adresse value=robin@example.org actionable=True
+32 810 165 48	id=notifications.email.testButton role=button label=Test senden actionable=True
+205 810 165 48	id=notifications.email.saveButton role=button label=Speichern actionable=True
+32 906 338 18	role=staticText label=Stimmungs-Erinnerung heading=True
+32 948 338 44	id=NotificationsScreen.moodReminderToggle role=switch label=Tägliche Erinnerung value=0 actionable=True
+32 1040 338 18	role=staticText label=Bestandswarnung heading=True
+32 1083 338 44	id=NotificationsScreen.lowStockToggle role=switch label=Bestandswarnung value=1 actionable=True
+32 1143 338 44	id=NotificationsScreen.lowStockThreshold role=other
+32 1156 181 18	role=staticText label=Warnen ab
+221 1156 47 18	role=staticText label=7 Tage
+276 1149 47 32	role=button label=Verringern actionable=True
+323 1149 47 32	role=button label=Erhöhen actionable=True
+32 1235 338 18	role=staticText label=Vorsorge-Erinnerung heading=True
+32 1273 338 44	id=NotificationsScreen.manageReminders role=button label=Erinnerungen verwalten actionable=True
+32 1357 338 18	role=staticText label=Ereignisse heading=True
+32 1399 338 44	id=notifications.event.c1.MEDICATION_REMINDER role=switch label=Medikamenten-Erinnerung value=1 actionable=True
+32 1491 338 18	role=staticText label=Sperrbildschirm-Privatsphäre heading=True
+32 1534 338 44	id=NotificationsScreen.hideMedicationNameToggle role=switch label=Medikamentenname verbergen value=0 actionable=True
+32 1594 338 92	id=NotificationsScreen.hideNotificationContentToggle role=switch label=Inhalt in Mitteilungen ausblenden, Mitteilungen zeigen nur einen neutralen Text. Weder Medikamente noch Werte landen im Benachrichtigungsverlauf des Telefons. value=0 actionable=True
+32 1702 338 30	role=staticText label=Erinnerungen zeigen dann eine allgemeine Bezeichnung statt des Medikamentennamens.
+151 74 99 20	role=staticText label=Mitteilungen heading=True
+16 62 44 44	id=BackButton role=button label=Zurück actionable=True
+342 62 44 44	id=notifications.info role=button label=Info zu Mitteilungen actionable=True
+32 -542 338 18	text=Kanäle lines=1
+32 -487 28 18	text=ntfy lines=1
+340 -485 30 14	text=Aktiv lines=1
+32 -408 338 18	text=ntfy lines=1
+32 -353 101 18	text=ntfy aktivieren lines=1
+32 -306 65 14	text=Server-URL lines=1
+44 -275 314 20	text=https://ntfy.example.org lines=1
+32 -227 31 14	text=Topic lines=1
+44 -197 314 20	text=healthlog lines=1
+32 -148 132 14	text=Zugriffstoken (optional) lines=1
+44 -118 314 20	lines=1
+44 -118 314 20	text=•••••••• (gespeichert) lines=1
+81 -56 97 20	text=Test senden lines=1
+247 -56 81 20	text=Speichern lines=1
+32 26 338 18	text=Telegram lines=1
+32 82 139 18	text=Telegram aktivieren lines=1
+32 115 338 14	text=Nur Senden: Antworten brauchen eine öffentliche Adresse lines=1
+32 145 58 14	text=Bot-Token lines=1
+44 175 314 20	lines=1
+44 175 314 20	text=•••••••• (gespeichert) lines=1
+32 224 44 14	text=Chat-ID lines=1
+44 254 314 20	text=1001 lines=1
+81 316 97 20	text=Test senden lines=1
+247 316 81 20	text=Speichern lines=1
+32 398 338 18	text=Webhook lines=1
+32 454 140 18	text=Webhook aktivieren lines=1
+32 487 338 30	text=An eine eigene URL, etwa Gotify, Discord, Slack oder Home Assistant. lines=2
+160 547 81 20	text=Speichern lines=1
+32 629 338 18	text=E-Mail lines=1
+32 684 118 18	text=E-Mail aktivieren lines=1
+32 731 87 14	text=E-Mail-Adresse lines=1
+44 762 314 20	text=robin@example.org lines=1
+81 824 97 20	text=Test senden lines=1
+247 824 81 20	text=Speichern lines=1
+32 906 338 18	text=Stimmungs-Erinnerung lines=1
+32 961 141 18	text=Tägliche Erinnerung lines=1
+32 1040 338 18	text=Bestandswarnung lines=1
+32 1096 127 18	text=Bestandswarnung lines=1
+32 1156 181 18	text=Warnen ab lines=1
+221 1156 47 18	text=7 Tage lines=1
+32 1235 338 18	text=Vorsorge-Erinnerung lines=1
+70 1286 168 18	text=Erinnerungen verwalten lines=1
+32 1357 338 18	text=Ereignisse lines=1
+32 1412 188 18	text=Medikamenten-Erinnerung lines=1
+32 1491 338 18	text=Sperrbildschirm-Privatsphäre lines=1
+32 1547 220 18	text=Medikamentenname verbergen lines=1
+32 1607 233 18	text=Inhalt in Mitteilungen ausblenden lines=1
+32 1640 338 46	text=Mitteilungen zeigen nur einen neutralen Text. Weder Medikamente noch Werte landen im Benachrichtigungsverlauf des Telefons. lines=3
+32 1702 338 30	text=Erinnerungen zeigen dann eine allgemeine Bezeichnung statt des Medikamentennamens. lines=2
+151 74 99 20	text=Mitteilungen lines=1
+# koreanLight
+32 -577 338 22	role=staticText label=채널 heading=True
+32 -531 338 44	id=notifications.channel.c1.state role=staticText label=활성
+16 -455 370 434	id=notifications.ntfy.card role=other
+32 -439 338 18	role=staticText label=ntfy heading=True
+32 -396 338 44	id=notifications.ntfy.enableToggle role=switch label=ntfy 사용 value=1 actionable=True
+32 -336 49 18	role=staticText label=서버 URL
+44 -302 314 20	id=notifications.ntfy.serverField role=textField label=서버 URL value=https://ntfy.example.org actionable=True
+32 -254 23 18	role=staticText label=토픽
+44 -220 314 20	id=notifications.ntfy.topicField role=textField label=토픽 value=healthlog actionable=True
+32 -172 94 18	role=staticText label=액세스 토큰 (선택)
+44 -138 314 25	id=notifications.ntfy.tokenField role=secureTextField label=액세스 토큰 (선택) actionable=True
+32 -85 165 48	id=notifications.ntfy.testButton role=button label=테스트 보내기 actionable=True
+205 -85 165 48	id=notifications.ntfy.saveButton role=button label=저장 actionable=True
+16 -5 370 372	id=notifications.telegram.card role=other
+32 11 338 18	role=staticText label=Telegram heading=True
+32 54 338 64	id=notifications.telegram.enableToggle role=switch label=Telegram 사용, 보내기 전용: 답장을 받으려면 공개 주소가 필요합니다 value=1 actionable=True
+32 134 37 18	role=staticText label=봇 토큰
+44 168 314 25	id=notifications.telegram.tokenField role=secureTextField label=봇 토큰 actionable=True
+32 221 38 18	role=staticText label=채팅 ID
+44 255 314 20	id=notifications.telegram.chatIdField role=textField label=채팅 ID value=1001 actionable=True
+32 303 165 48	id=notifications.telegram.testButton role=button label=테스트 보내기 actionable=True
+205 303 165 48	id=notifications.telegram.saveButton role=button label=저장 actionable=True
+16 383 370 206	id=notifications.webhook.card role=other
+32 399 338 22	role=staticText label=웹훅 heading=True
+32 445 338 64	id=notifications.webhook.enableToggle role=switch label=웹훅 사용, Gotify, Discord, Slack, Home Assistant 같은 내 URL로 보내요. value=0 actionable=True
+32 525 338 48	id=notifications.webhook.saveButton role=button label=저장 actionable=True
+16 605 370 269	id=notifications.email.card role=other
+32 621 338 22	role=staticText label=이메일 heading=True
+32 668 338 44	id=notifications.email.enableToggle role=switch label=이메일 사용 value=1 actionable=True
+32 728 60 18	role=staticText label=이메일 주소
+44 762 314 20	id=notifications.email.recipientField role=textField label=이메일 주소 value=robin@example.org actionable=True
+32 810 165 48	id=notifications.email.testButton role=button label=테스트 보내기 actionable=True
+205 810 165 48	id=notifications.email.saveButton role=button label=저장 actionable=True
+32 906 338 22	role=staticText label=기분 알림 heading=True
+32 952 338 44	id=NotificationsScreen.moodReminderToggle role=switch label=매일 알림 value=0 actionable=True
+32 1044 338 22	role=staticText label=재고 부족 알림 heading=True
+32 1091 338 44	id=NotificationsScreen.lowStockToggle role=switch label=재고 부족 알림 value=1 actionable=True
+32 1151 338 44	id=NotificationsScreen.lowStockThreshold role=other
+32 1162 204 22	role=staticText label=알림 기준
+244 1162 23 22	role=staticText label=7일
+276 1157 47 32	role=button label=감소 actionable=True
+323 1157 47 32	role=button label=증가 actionable=True
+32 1243 338 22	role=staticText label=건강검진 알림 heading=True
+32 1285 338 44	id=NotificationsScreen.manageReminders role=button label=알림 관리 actionable=True
+32 1369 338 22	role=staticText label=이벤트 heading=True
+32 1415 338 44	id=notifications.event.c1.MEDICATION_REMINDER role=switch label=복약 알림 value=1 actionable=True
+32 1507 338 22	role=staticText label=잠금 화면 개인정보 보호 heading=True
+32 1554 338 44	id=NotificationsScreen.hideMedicationNameToggle role=switch label=약 이름 숨기기 value=0 actionable=True
+32 1614 338 80	id=NotificationsScreen.hideNotificationContentToggle role=switch label=알림 내용 숨기기, 알림에는 중립적인 문구만 표시돼요. 약 이름이나 측정값이 휴대폰의 알림 기록에 남지 않아요. value=0 actionable=True
+32 1710 274 18	role=staticText label=그러면 알림에 약 이름 대신 일반적인 문구가 표시돼요.
+185 71 32 25	role=staticText label=알림 heading=True
+16 62 44 44	id=BackButton role=button label=뒤로 actionable=True
+342 62 44 44	id=notifications.info role=button label=알림 정보 actionable=True
+32 -577 338 22	text=채널 lines=1
+32 -518 28 18	text=ntfy lines=1
+347 -518 23 18	text=활성 lines=1
+32 -439 338 18	text=ntfy lines=1
+32 -385 59 22	text=ntfy 사용 lines=1
+32 -336 49 18	text=서버 URL lines=1
+44 -302 314 20	text=https://ntfy.example.org lines=1
+32 -254 23 18	text=토픽 lines=1
+44 -220 314 20	text=healthlog lines=1
+32 -172 94 18	text=액세스 토큰 (선택) lines=1
+44 -138 314 25	lines=1
+44 -138 314 25	text=•••••••• (저장됨) lines=1
+80 -73 98 25	text=테스트 보내기 lines=1
+272 -73 32 25	text=저장 lines=1
+32 11 338 18	text=Telegram lines=1
+32 65 98 22	text=Telegram 사용 lines=1
+32 100 338 18	text=보내기 전용: 답장을 받으려면 공개 주소가 필요합니다 lines=1
+32 134 37 18	text=봇 토큰 lines=1
+44 168 314 25	lines=1
+44 168 314 25	text=•••••••• (저장됨) lines=1
+32 221 38 18	text=채팅 ID lines=1
+44 255 314 20	text=1001 lines=1
+80 315 98 25	text=테스트 보내기 lines=1
+272 315 32 25	text=저장 lines=1
+32 399 338 22	text=웹훅 lines=1
+32 456 59 22	text=웹훅 사용 lines=1
+32 491 338 18	text=Gotify, Discord, Slack, Home Assistant 같은 내 URL로 보내요. lines=1
+185 537 32 25	text=저장 lines=1
+32 621 338 22	text=이메일 lines=1
+32 679 73 22	text=이메일 사용 lines=1
+32 728 60 18	text=이메일 주소 lines=1
+44 762 314 20	text=robin@example.org lines=1
+80 822 98 25	text=테스트 보내기 lines=1
+272 822 32 25	text=저장 lines=1
+32 906 338 22	text=기분 알림 lines=1
+32 963 59 22	text=매일 알림 lines=1
+32 1044 338 22	text=재고 부족 알림 lines=1
+32 1102 91 22	text=재고 부족 알림 lines=1
+32 1162 204 22	text=알림 기준 lines=1
+244 1162 23 22	text=7일 lines=1
+32 1243 338 22	text=건강검진 알림 lines=1
+70 1296 59 22	text=알림 관리 lines=1
+32 1369 338 22	text=이벤트 lines=1
+32 1426 59 22	text=복약 알림 lines=1
+32 1507 338 22	text=잠금 화면 개인정보 보호 lines=1
+32 1565 91 22	text=약 이름 숨기기 lines=1
+32 1625 105 22	text=알림 내용 숨기기 lines=1
+32 1660 338 34	text=알림에는 중립적인 문구만 표시돼요. 약 이름이나 측정값이 휴대폰의 알림 기록에 남지 않아요. lines=2
+32 1710 274 18	text=그러면 알림에 약 이름 대신 일반적인 문구가 표시돼요. lines=1
+185 71 32 25	text=알림 lines=1

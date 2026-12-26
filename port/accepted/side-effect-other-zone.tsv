@@ -1,0 +1,124 @@
+# englishDark
+16 152 370 15	role=staticText label=When heading=True
+32 191 33 18	role=staticText label=Date
+153 183 128 34	role=button label=Nov 30, 2026 actionable=True
+285 183 85 34	role=button label=4:41 AM actionable=True
+264 221 106 14	id=datePicker.zone role=staticText label=New York, 4:41 AM
+16 268 370 15	role=staticText label=What heading=True
+32 312 35 18	role=staticText label=Type
+299 312 71 18	id=glp1.sideEffect.entry role=button label=Type value=Nausea actionable=True
+16 375 370 15	role=staticText label=Severity heading=True
+32 406 338 44	id=glp1.sideEffect.severity role=slider label=Severity value=Mild actionable=True
+32 454 24 14	role=staticText label=Mild
+16 501 370 15	role=staticText label=Note heading=True
+32 532 338 64	id=glp1.sideEffect.note role=textField label=Optional actionable=True
+142 90 117 20	role=staticText label=Log side effect heading=True
+16 78 44 44	id=hl.sheet.close role=button label=Cancel actionable=True
+342 78 44 44	id=glp1.sheet.save role=button label=Add actionable=True
+16 152 370 15	text=When lines=1
+32 191 33 18	text=Date lines=1
+165 190 104 20	text=Nov 30, 2026 lines=1
+297 190 61 20	text=4:41 AM lines=1
+264 221 106 14	text=New York, 4:41 AM lines=1
+16 268 370 15	text=What lines=1
+32 312 35 18	text=Type lines=1
+299 312 55 18	text=Nausea lines=1
+16 375 370 15	text=Severity lines=1
+32 454 24 14	text=Mild lines=1
+16 501 370 15	text=Note lines=1
+32 532 338 64	lines=1
+32 554 338 20	text=Optional lines=1
+142 90 117 20	text=Log side effect lines=1
+# germanLargestFont
+16 152 370 30	role=staticText label=Wann heading=True
+32 198 80 32	role=staticText label=Datum
+32 234 200 43	role=button label=30. Nov. 2026 actionable=True
+236 234 93 43	role=button label=04:41 actionable=True
+32 281 167 29	id=datePicker.zone role=staticText label=New York, 04:41
+16 341 370 30	role=staticText label=Was heading=True
+32 393 37 32	role=staticText label=Art
+241 393 129 32	id=glp1.sideEffect.entry role=button label=Art value=Übelkeit actionable=True
+16 463 370 30	role=staticText label=Stärke heading=True
+32 509 338 44	id=glp1.sideEffect.severity role=slider label=Stärke value=Leicht actionable=True
+32 557 64 29	role=staticText label=Leicht
+16 617 370 30	role=staticText label=Notiz heading=True
+32 663 338 110	id=glp1.sideEffect.note role=textField label=Optional actionable=True
+146 90 109 20	role=staticText label=Neuer Eintrag heading=True
+16 78 44 44	id=hl.sheet.close role=button label=Abbrechen actionable=True
+342 78 44 44	id=glp1.sheet.save role=button label=Hinzufügen actionable=True
+16 152 370 30	text=Wann lines=1
+32 198 80 32	text=Datum lines=1
+44 238 176 35	text=30. Nov. 2026 lines=1
+248 238 69 35	text=04:41 lines=1
+32 281 167 29	text=New York, 04:41 lines=1
+16 341 370 30	text=Was lines=1
+32 393 37 32	text=Art lines=1
+241 393 101 32	text=Übelkeit lines=1
+16 463 370 30	text=Stärke lines=1
+32 557 64 29	text=Leicht lines=1
+16 617 370 30	text=Notiz lines=1
+32 663 338 110	lines=1
+32 701 338 35	text=Optional lines=1
+146 90 109 20	text=Neuer Eintrag lines=1
+# germanLight
+16 152 370 15	role=staticText label=Wann heading=True
+32 191 46 18	role=staticText label=Datum
+167 183 132 34	role=button label=30. Nov. 2026 actionable=True
+304 183 66 34	role=button label=04:41 actionable=True
+277 221 93 14	id=datePicker.zone role=staticText label=New York, 04:41
+16 268 370 15	role=staticText label=Was heading=True
+32 312 22 18	role=staticText label=Art
+295 312 75 18	id=glp1.sideEffect.entry role=button label=Art value=Übelkeit actionable=True
+16 375 370 15	role=staticText label=Stärke heading=True
+32 406 338 44	id=glp1.sideEffect.severity role=slider label=Stärke value=Leicht actionable=True
+32 454 35 14	role=staticText label=Leicht
+16 501 370 15	role=staticText label=Notiz heading=True
+32 532 338 64	id=glp1.sideEffect.note role=textField label=Optional actionable=True
+146 90 109 20	role=staticText label=Neuer Eintrag heading=True
+16 78 44 44	id=hl.sheet.close role=button label=Abbrechen actionable=True
+342 78 44 44	id=glp1.sheet.save role=button label=Hinzufügen actionable=True
+16 152 370 15	text=Wann lines=1
+32 191 46 18	text=Datum lines=1
+179 190 108 20	text=30. Nov. 2026 lines=1
+316 190 42 20	text=04:41 lines=1
+277 221 93 14	text=New York, 04:41 lines=1
+16 268 370 15	text=Was lines=1
+32 312 22 18	text=Art lines=1
+295 312 59 18	text=Übelkeit lines=1
+16 375 370 15	text=Stärke lines=1
+32 454 35 14	text=Leicht lines=1
+16 501 370 15	text=Notiz lines=1
+32 532 338 64	lines=1
+32 554 338 20	text=Optional lines=1
+146 90 109 20	text=Neuer Eintrag lines=1
+# koreanLight
+16 152 370 19	role=staticText label=언제 heading=True
+32 193 28 22	role=staticText label=날짜
+121 187 153 34	role=button label=2026년 11월 30일 actionable=True
+278 187 92 34	role=button label=오전 4:41 actionable=True
+259 225 111 18	id=datePicker.zone role=staticText label=New York, 오전 4:41
+16 275 370 19	role=staticText label=무엇 heading=True
+32 320 28 22	role=staticText label=유형
+298 320 72 22	id=glp1.sideEffect.entry role=button label=유형 value=메스꺼움 actionable=True
+16 385 370 19	role=staticText label=심각도 heading=True
+32 420 338 44	id=glp1.sideEffect.severity role=slider label=심각도 value=가벼움 actionable=True
+32 468 34 18	role=staticText label=가벼움
+16 518 370 19	role=staticText label=메모 heading=True
+32 553 338 64	id=glp1.sideEffect.note role=textField label=선택 사항 actionable=True
+160 87 83 25	role=staticText label=부작용 기록 heading=True
+16 78 44 44	id=hl.sheet.close role=button label=취소 actionable=True
+342 78 44 44	id=glp1.sheet.save role=button label=추가 actionable=True
+16 152 370 19	text=언제 lines=1
+32 193 28 22	text=날짜 lines=1
+133 191 129 25	text=2026년 11월 30일 lines=1
+290 191 68 25	text=오전 4:41 lines=1
+259 225 111 18	text=New York, 오전 4:41 lines=1
+16 275 370 19	text=무엇 lines=1
+32 320 28 22	text=유형 lines=1
+298 320 56 22	text=메스꺼움 lines=1
+16 385 370 19	text=심각도 lines=1
+32 468 34 18	text=가벼움 lines=1
+16 518 370 19	text=메모 lines=1
+32 553 338 64	lines=1
+32 572 338 25	text=선택 사항 lines=1
+160 87 83 25	text=부작용 기록 lines=1

@@ -1,0 +1,735 @@
+# englishDark
+88 -87 65 20	role=staticText label=Trulicity
+88 -65 45 18	role=staticText label=1,5 mg
+32 -33 68 22	role=other label=Diabetes
+32 1 338 18	role=staticText label=Plan, Weekly Monday 10:00 AM
+32 23 338 18	role=staticText label=Last intake, Mon, Nov 23, 9:05 AM
+32 45 338 18	role=staticText label=Next intake, tomorrow, 8:00 AM
+32 75 83 22	role=other label=Dulaglutide
+123 75 60 22	role=other label=Weekly
+191 75 70 22	role=other label=Active
+16 129 370 92	id=MedicationDetail.today role=other
+32 145 338 18	role=staticText label=Today heading=True
+32 188 338 18	id=MedicationDetail.dose.state role=staticText label=10:00 AM, Due
+16 238 370 188	id=med.reminders.section role=other
+32 254 338 18	role=staticText label=Reminders heading=True
+32 296 338 58	id=med.reminders.words role=staticText label=Reminder for the dose at 10:00 AM. Current dose 8:00 AM: due from 7:00 AM, overdue from 9:00 AM, missed from 3:00 PM.
+32 362 338 48	id=med.reminders.adjust role=button label=Adjust actionable=True
+16 450 370 20	role=staticText label=Compliance over 30 days heading=True
+32 494 338 50	role=button label=100%, You have not missed a dose in 30 days. actionable=True
+32 548 60 22	id=sources.medicationCompliance role=button label=Sources and method actionable=True
+16 610 370 20	role=staticText label=Estimated drug level (relative) heading=True
+32 654 338 220	id=medication.drugLevel.chart role=other label=Estimated drug level: Dulaglutide value=Qualitative trend. Y axis without unit. Educational estimate.
+131 860 38 14	role=staticText label=Nov 15
+241 860 41 14	role=staticText label=Nov 22
+32 886 338 30	role=staticText label=Educational estimate from EMA-published population pharmacokinetics. Not a measurement.
+32 918 60 22	id=sources.glp1.pk.dulaglutide role=button label=Sources and method actionable=True
+16 981 370 20	role=staticText label=Weight on the current dose heading=True
+16 1009 370 86	id=med.glp1Weight role=other
+32 1025 338 32	role=staticText label=Last 21 days, -0.2 kg, From 8 readings
+32 1061 338 18	role=staticText label=1.5 mg since, Oct 20, 2026
+16 1119 370 20	role=staticText label=Titration heading=True
+32 1163 90 15	role=staticText label=Titration so far heading=True
+32 1186 338 26	role=other label=0.75 mg, completed
+32 1212 338 26	role=other label=1.5 mg, current dose
+32 1246 338 30	role=staticText label=Per the manufacturer's guide. Discuss any change with your doctor.
+32 1285 60 22	id=sources.glp1.titration.dulaglutide role=button label=Sources and method actionable=True
+32 1347 338 44	role=staticText label=Aug 3, 2026, 0.75 mg
+32 1407 338 44	role=staticText label=Oct 20, 2026, Erster Schritt, 1.5 mg
+32 1467 338 44	id=glp1.titration.add role=button label=Add titration step actionable=True
+16 1543 370 20	role=staticText label=Side effects heading=True
+17 1571 80 22	role=other label=Nausea, 1x
+32 1613 338 44	id=glp1.sideEffect.add role=button label=Log side effect actionable=True
+16 1689 370 15	role=staticText label=Nov 28, 2026 heading=True
+32 1721 338 44	role=staticText label=Significant
+16 1797 370 15	role=staticText label=Nov 20, 2026 heading=True
+32 1828 338 44	role=staticText label=Mild
+16 1904 370 20	role=staticText label=Pen stock heading=True
+72 1948 90 14	role=staticText label=Currently in use
+72 1964 94 20	role=staticText label=Hersteller A
+72 1987 45 18	role=staticText label=1,5 mg
+32 2013 139 14	role=staticText label=Started on Nov 23, 2026
+32 2035 338 44	id=glp1.pen.markUsedUp role=button label=Mark as used up actionable=True
+32 2123 338 18	role=staticText label=In stock, 0
+32 2145 338 18	role=staticText label=Used up, 0
+32 2199 338 44	id=glp1.pen.add role=button label=Add pen actionable=True
+16 2275 370 20	role=staticText label=Injection site heading=True
+32 2321 244 18	role=staticText label=Rotation suggestion: Left upper arm
+284 2319 60 22	id=sources.injectionRotation role=button label=Sources and method actionable=True
+32 2353 289 14	role=staticText label=Last injection Nov 23, 9:05 AM: Abdomen lower left
+114 2380 173 340	role=other label=Body overview
+168 2495 44 44	id=glp1.site.abdomen_left_upper role=button label=Abdomen upper left actionable=True
+190 2495 44 44	id=glp1.site.abdomen_right_upper role=button label=Abdomen upper right actionable=True
+168 2519 44 44	id=glp1.site.abdomen_left_lower role=button label=Abdomen lower left, Last used site actionable=True
+190 2519 44 44	id=glp1.site.abdomen_right_lower role=button label=Abdomen lower right actionable=True
+163 2564 44 44	id=glp1.site.thigh_left role=button label=Left thigh actionable=True
+196 2564 44 44	id=glp1.site.thigh_right role=button label=Right thigh actionable=True
+138 2480 44 44	id=glp1.site.arm_left role=button label=Left upper arm, Recommended site per rotation plan actionable=True
+105 2728 191 16	role=staticText label=Recommended, Last used
+32 2756 338 48	id=glp1.site.clearOnLastInjection role=button label=Remove site from last injection actionable=True
+32 2844 338 44	role=staticText label=Abdomen lower left, Nov 23, 9:05 AM
+32 2904 338 44	role=staticText label=Right thigh, Nov 16, 9:05 AM
+32 2964 338 44	role=staticText label=Abdomen lower right, Nov 9, 9:05 AM
+32 3024 338 44	role=staticText label=Left thigh, Nov 2, 9:05 AM
+16 3100 370 20	role=staticText label=History heading=True
+32 3144 338 18	role=staticText label=No intakes logged yet.
+16 3202 315 20	role=staticText label=Supply heading=True
+339 3190 47 44	id=medications.detail.inventory.register role=button label=Add actionable=True
+16 3230 370 60	id=medications.detail.inventory role=other
+32 3238 338 44	id=medications.detail.inventory.item.pen-1 role=button label=In use actionable=True
+16 3314 370 20	role=staticText label=Supply heading=True
+72 3358 45 20	role=staticText label=1 Pen
+72 3380 137 18	role=staticText label=≈ 3 weeks of supply
+16 3438 370 20	role=staticText label=Notes heading=True
+32 3482 89 18	role=staticText label=Erster Schritt
+168 74 65 20	role=staticText label=Trulicity heading=True
+16 62 44 44	id=BackButton role=button label=Back actionable=True
+342 62 44 44	id=MedicationDetail.menu role=button label=More actionable=True
+88 -87 65 20	text=Trulicity lines=1
+88 -65 45 18	text=1,5 mg lines=1
+40 -29 52 14	text=Diabetes lines=1
+32 1 31 18	text=Plan lines=1
+181 1 189 18	text=Weekly Monday 10:00 AM lines=1
+32 23 77 18	text=Last intake lines=1
+208 23 162 18	text=Mon, Nov 23, 9:05 AM lines=1
+32 45 80 18	text=Next intake lines=1
+232 45 138 18	text=tomorrow, 8:00 AM lines=1
+40 79 67 14	text=Dulaglutide lines=1
+131 79 44 14	text=Weekly lines=1
+215 79 37 14	text=Active lines=1
+32 145 338 18	text=Today lines=1
+32 188 66 18	text=10:00 AM lines=1
+341 188 29 18	text=Due lines=1
+32 254 338 18	text=Reminders lines=1
+32 296 338 58	text=Reminder for the dose at 10:00 AM. Current dose 8:00 AM: due from 7:00 AM, overdue from 9:00 AM, missed from 3:00 PM. lines=3
+175 376 51 20	text=Adjust lines=1
+16 450 370 20	text=Compliance over 30 days lines=1
+32 494 80 33	text=100% lines=1
+32 529 225 14	text=You have not missed a dose in 30 days. lines=1
+46 552 46 14	text=Sources lines=1
+16 610 370 20	text=Estimated drug level (relative) lines=1
+340 654 26 14	text=Now lines=1
+131 860 38 14	text=Nov 15 lines=1
+241 860 41 14	text=Nov 22 lines=1
+32 886 338 30	text=Educational estimate from EMA-published population pharmacokinetics. Not a measurement. lines=2
+46 922 46 14	text=Sources lines=1
+16 981 370 20	text=Weight on the current dose lines=1
+32 1025 87 18	text=Last 21 days lines=1
+319 1025 51 18	text=-0.2 kg lines=1
+278 1043 92 14	text=From 8 readings lines=1
+32 1061 87 18	text=1.5 mg since lines=1
+275 1061 95 18	text=Oct 20, 2026 lines=1
+16 1119 370 20	text=Titration lines=1
+32 1163 90 15	text=Titration so far lines=1
+64 1190 56 18	text=0.75 mg lines=1
+64 1216 48 18	text=1.5 mg lines=1
+32 1246 338 30	text=Per the manufacturer's guide. Discuss any change with your doctor. lines=2
+46 1289 46 14	text=Sources lines=1
+32 1360 86 18	text=Aug 3, 2026 lines=1
+311 1360 59 18	text=0.75 mg lines=1
+32 1412 92 18	text=Oct 20, 2026 lines=1
+32 1432 73 14	text=Erster Schritt lines=1
+321 1420 49 18	text=1.5 mg lines=1
+70 1480 122 18	text=Add titration step lines=1
+16 1543 370 20	text=Side effects lines=1
+25 1575 64 14	text=Nausea, 1x lines=1
+70 1626 105 18	text=Log side effect lines=1
+16 1689 370 15	text=Nov 28, 2026 lines=1
+32 1726 54 18	text=Nausea lines=1
+32 1746 183 14	text=7:00 PM, Nach dem Abendessen lines=1
+307 1736 63 14	text=Significant lines=1
+16 1797 370 15	text=Nov 20, 2026 lines=1
+32 1833 70 18	text=Müdigkeit lines=1
+32 1853 52 14	text=10:00 AM lines=1
+345 1843 25 14	text=Mild lines=1
+16 1904 370 20	text=Pen stock lines=1
+72 1948 90 14	text=Currently in use lines=1
+72 1964 94 20	text=Hersteller A lines=1
+72 1987 45 18	text=1,5 mg lines=1
+32 2013 139 14	text=Started on Nov 23, 2026 lines=1
+51 2048 118 18	text=Mark as used up lines=1
+32 2123 55 18	text=In stock lines=1
+360 2123 10 18	text=0 lines=1
+32 2145 59 18	text=Used up lines=1
+360 2145 10 18	text=0 lines=1
+70 2212 59 18	text=Add pen lines=1
+16 2275 370 20	text=Injection site lines=1
+32 2321 244 18	text=Rotation suggestion: Left upper arm lines=1
+298 2323 46 14	text=Sources lines=1
+32 2353 289 14	text=Last injection Nov 23, 9:05 AM: Abdomen lower left lines=1
+125 2729 85 14	text=Recommended lines=1
+242 2729 55 14	text=Last used lines=1
+81 2770 241 20	text=Remove site from last injection lines=1
+32 2849 138 18	text=Abdomen lower left lines=1
+32 2869 94 14	text=Nov 23, 9:05 AM lines=1
+32 2909 76 18	text=Right thigh lines=1
+32 2929 92 14	text=Nov 16, 9:05 AM lines=1
+32 2969 147 18	text=Abdomen lower right lines=1
+32 2989 87 14	text=Nov 9, 9:05 AM lines=1
+32 3029 67 18	text=Left thigh lines=1
+32 3049 87 14	text=Nov 2, 9:05 AM lines=1
+16 3100 370 20	text=History lines=1
+32 3144 338 18	text=No intakes logged yet. lines=1
+16 3202 315 20	text=Supply lines=1
+357 3203 29 18	text=Add lines=1
+70 3243 71 18	text=3/4 doses lines=1
+70 3263 75 14	text=Jun 30, 2027 lines=1
+335 3253 35 14	text=In use lines=1
+16 3314 370 20	text=Supply lines=1
+72 3358 45 20	text=1 Pen lines=1
+72 3380 137 18	text=≈ 3 weeks of supply lines=1
+16 3438 370 20	text=Notes lines=1
+32 3482 89 18	text=Erster Schritt lines=1
+168 74 65 20	text=Trulicity lines=1
+# germanLargestFont
+32 -632 106 35	role=staticText label=Trulicity
+32 -596 75 32	role=staticText label=1,5 mg
+32 -551 112 37	role=other label=Diabetes
+32 -503 338 67	role=staticText label=Plan, Wöchentlich Montag 10:00
+32 -432 338 67	role=staticText label=Letzte Einnahme, Mo., 23. Nov., 09:05
+32 -361 338 67	role=staticText label=Nächste Einnahme, morgen, 08:00
+32 -283 127 37	role=other label=Dulaglutid
+167 -283 153 37	role=other label=Wöchentlich
+32 -238 102 37	role=other label=Aktiv
+16 -169 370 155	id=MedicationDetail.today role=other
+32 -153 74 32	role=staticText label=Heute heading=True
+32 -97 338 67	id=MedicationDetail.dose.state role=staticText label=10:00, Fällig
+16 2 370 285	id=med.reminders.section role=other
+32 18 166 32	role=staticText label=Erinnerungen heading=True
+32 75 338 140	id=med.reminders.words role=staticText label=Erinnerung für die Dosis um 10:00. Aktuelle Dosis 08:00: fällig ab 07:00, überfällig ab 09:00, verpasst ab 15:00.
+32 223 338 48	id=med.reminders.adjust role=button label=Anpassen actionable=True
+16 311 370 35	role=staticText label=Therapietreue über 30 Tage heading=True
+32 370 338 107	role=button label=100 %, In 30 Tagen hast du keine Dosis verpasst. actionable=True
+32 481 105 37	id=sources.medicationCompliance role=button label=Quellen und Methode actionable=True
+16 558 370 72	role=staticText label=Geschätzter Spiegel (relativ) heading=True
+32 654 338 220	id=medication.drugLevel.chart role=other label=Geschätzter Wirkstoffspiegel: Dulaglutide value=Qualitativer Verlauf. Y-Achse ohne Einheit. Edukative Schätzung.
+147 845 79 29	role=staticText label=16. Nov.
+32 886 338 125	role=staticText label=Edukative Schätzung aus EMA-publizierter Populations-Pharmakokinetik. Keine Messung.
+32 1013 105 37	id=sources.glp1.pk.dulaglutide role=button label=Quellen und Methode actionable=True
+16 1089 370 35	role=staticText label=Gewicht bei dieser Dosis heading=True
+16 1132 370 198	id=med.glp1Weight role=other
+32 1148 338 95	role=staticText label=Letzte 21 Tage, -0,2 kg, Aus 8 Messungen
+32 1247 338 67	role=staticText label=1,5 mg seit, 20. Okt. 2026
+16 1354 370 35	role=staticText label=Titration heading=True
+32 1413 207 30	role=staticText label=Bisherige Titration heading=True
+32 1450 338 40	role=other label=0,75 mg, abgeschlossen
+32 1491 338 40	role=other label=1,5 mg, aktuelle Dosis
+32 1539 338 93	role=staticText label=Laut Hersteller-Leitfaden. Bespreche jeden Wechsel mit deinem Arzt.
+32 1640 105 37	id=sources.glp1.titration.dulaglutide role=button label=Quellen und Methode actionable=True
+32 1716 338 69	role=staticText label=3. Aug. 2026, 0,75 mg
+32 1801 338 99	role=staticText label=20. Okt. 2026, Erster Schritt, 1,5 mg
+32 1916 338 83	id=glp1.titration.add role=button label=Titrationsschritt hinzufügen actionable=True
+16 2031 370 35	role=staticText label=Nebenwirkungen heading=True
+17 2074 142 37	role=other label=Übelkeit, 1×
+32 2131 338 83	id=glp1.sideEffect.add role=button label=Nebenwirkung erfassen actionable=True
+16 2246 370 30	role=staticText label=28. Nov. 2026 heading=True
+32 2291 338 96	role=staticText label=Deutlich
+16 2419 370 30	role=staticText label=20. Nov. 2026 heading=True
+32 2465 338 96	role=staticText label=Leicht
+16 2592 370 35	role=staticText label=Pen-Bestand heading=True
+72 2651 202 29	role=staticText label=Aktuell in Gebrauch
+72 2682 155 35	role=staticText label=Hersteller A
+72 2718 75 32	role=staticText label=1,5 mg
+32 2759 295 29	role=staticText label=Begonnen am 23. Nov. 2026
+32 2795 338 68	id=glp1.pen.markUsedUp role=button label=Als verbraucht markieren actionable=True
+32 2908 338 67	role=staticText label=Im Lager, 0
+32 2978 338 67	role=staticText label=Verbraucht, 0
+32 3081 338 83	id=glp1.pen.add role=button label=Pen hinzufügen actionable=True
+16 3196 370 35	role=staticText label=Injektionsstelle heading=True
+32 3255 338 68	role=staticText label=Vorschlag laut Rotationsplan: Oberarm links
+32 3323 105 37	id=sources.injectionRotation role=button label=Quellen und Methode actionable=True
+32 3372 338 61	role=staticText label=Letzte Injektion 23. Nov., 09:05: Bauch links unten
+114 3444 173 340	role=other label=Körper-Übersicht
+168 3560 44 44	id=glp1.site.abdomen_left_upper role=button label=Bauch links oben actionable=True
+190 3560 44 44	id=glp1.site.abdomen_right_upper role=button label=Bauch rechts oben actionable=True
+168 3584 44 44	id=glp1.site.abdomen_left_lower role=button label=Bauch links unten, Zuletzt genutzte Stelle actionable=True
+190 3584 44 44	id=glp1.site.abdomen_right_lower role=button label=Bauch rechts unten actionable=True
+163 3629 44 44	id=glp1.site.thigh_left role=button label=Oberschenkel links actionable=True
+196 3629 44 44	id=glp1.site.thigh_right role=button label=Oberschenkel rechts actionable=True
+138 3545 44 44	id=glp1.site.arm_left role=button label=Oberarm links, Empfohlene Stelle laut Rotationsplan actionable=True
+90 3792 223 68	role=staticText label=Empfohlen, Zuletzt verwendet
+32 3872 338 77	id=glp1.site.clearOnLastInjection role=button label=Stelle der letzten Injektion entfernen actionable=True
+32 3990 338 63	role=staticText label=Bauch links unten, 23. Nov., 09:05
+32 4069 338 63	role=staticText label=Oberschenkel rechts, 16. Nov., 09:05
+32 4148 338 63	role=staticText label=Bauch rechts unten, 9. Nov., 09:05
+32 4227 338 63	role=staticText label=Oberschenkel links, 2. Nov., 09:05
+16 4322 370 35	role=staticText label=Verlauf heading=True
+32 4380 338 68	role=staticText label=Noch keine Einnahmen erfasst.
+16 4489 370 35	role=staticText label=Bestand heading=True
+16 4527 370 44	id=medications.detail.inventory.register role=button label=Hinzufügen actionable=True
+16 4579 370 146	id=medications.detail.inventory role=other
+32 4587 338 130	id=medications.detail.inventory.item.pen-1 role=button label=In Gebrauch actionable=True
+16 4749 370 35	role=staticText label=Vorrat heading=True
+72 4808 75 35	role=staticText label=1 Pen
+72 4844 220 32	role=staticText label=≈ 3 Wochen Vorrat
+16 4917 370 35	role=staticText label=Notizen heading=True
+32 4975 151 32	role=staticText label=Erster Schritt
+168 74 65 20	role=staticText label=Trulicity heading=True
+16 62 44 44	id=BackButton role=button label=Zurück actionable=True
+342 62 44 44	id=MedicationDetail.menu role=button label=Mehr actionable=True
+32 -632 106 35	text=Trulicity lines=1
+32 -596 75 32	text=1,5 mg lines=1
+40 -547 96 29	text=Diabetes lines=1
+32 -503 52 32	text=Plan lines=1
+32 -468 335 32	text=Wöchentlich Montag 10:00 lines=1
+32 -432 200 32	text=Letzte Einnahme lines=1
+32 -398 249 32	text=Mo., 23. Nov., 09:05 lines=1
+32 -361 225 32	text=Nächste Einnahme lines=1
+32 -327 183 32	text=morgen, 08:00 lines=1
+40 -279 111 29	text=Dulaglutid lines=1
+175 -279 137 29	text=Wöchentlich lines=1
+69 -234 57 29	text=Aktiv lines=1
+32 -153 74 32	text=Heute lines=1
+32 -97 66 32	text=10:00 lines=1
+32 -62 65 32	text=Fällig lines=1
+32 18 166 32	text=Erinnerungen lines=1
+32 75 338 140	text=Erinnerung für die Dosis um 10:00. Aktuelle Dosis 08:00: fällig ab 07:00, überfällig ab 09:00, verpasst ab 15:00. lines=4
+136 230 131 35	text=Anpassen lines=1
+16 311 370 35	text=Therapietreue über 30 Tage lines=1
+32 370 111 45	text=100 % lines=1
+32 416 307 61	text=In 30 Tagen hast du keine Dosis verpasst. lines=2
+58 485 79 29	text=Quellen lines=1
+16 558 370 72	text=Geschätzter Spiegel (relativ) lines=2
+314 654 52 29	text=Jetzt lines=1
+147 845 79 29	text=16. Nov. lines=1
+32 886 338 125	text=Edukative Schätzung aus EMA-publizierter Populations-Pharmakokinetik. Keine Messung. lines=4
+58 1017 79 29	text=Quellen lines=1
+16 1089 370 35	text=Gewicht bei dieser Dosis lines=1
+32 1148 171 32	text=Letzte 21 Tage lines=1
+32 1182 87 32	text=-0,2 kg lines=1
+32 1215 187 29	text=Aus 8 Messungen lines=1
+32 1247 126 32	text=1,5 mg seit lines=1
+32 1282 173 32	text=20. Okt. 2026 lines=1
+16 1354 370 35	text=Titration lines=1
+32 1413 207 30	text=Bisherige Titration lines=1
+64 1454 98 32	text=0,75 mg lines=1
+64 1495 84 32	text=1,5 mg lines=1
+32 1539 338 93	text=Laut Hersteller-Leitfaden. Bespreche jeden Wechsel mit deinem Arzt. lines=3
+58 1644 79 29	text=Quellen lines=1
+32 1716 154 32	text=3. Aug. 2026 lines=1
+32 1753 102 32	text=0,75 mg lines=1
+32 1801 164 32	text=20. Okt. 2026 lines=1
+32 1835 134 29	text=Erster Schritt lines=1
+32 1868 84 32	text=1,5 mg lines=1
+32 1967 330 32	text=Titrationsschritt hinzufügen lines=1
+16 2031 370 35	text=Nebenwirkungen lines=1
+25 2078 126 29	text=Übelkeit, 1× lines=1
+32 2181 284 32	text=Nebenwirkung erfassen lines=1
+16 2246 370 30	text=28. Nov. 2026 lines=1
+32 2291 98 32	text=Übelkeit lines=1
+32 2326 309 29	text=19:00, Nach dem Abendessen lines=1
+32 2358 89 29	text=Deutlich lines=1
+16 2419 370 30	text=20. Nov. 2026 lines=1
+32 2465 119 32	text=Müdigkeit lines=1
+32 2499 58 29	text=10:00 lines=1
+32 2532 66 29	text=Leicht lines=1
+16 2592 370 35	text=Pen-Bestand lines=1
+72 2651 202 29	text=Aktuell in Gebrauch lines=1
+72 2682 155 35	text=Hersteller A lines=1
+72 2718 75 32	text=1,5 mg lines=1
+32 2759 295 29	text=Begonnen am 23. Nov. 2026 lines=1
+66 2795 304 68	text=Als verbraucht markieren lines=2
+32 2908 104 32	text=Im Lager lines=1
+32 2942 17 32	text=0 lines=1
+32 2978 132 32	text=Verbraucht lines=1
+32 3013 17 32	text=0 lines=1
+32 3132 187 32	text=Pen hinzufügen lines=1
+16 3196 370 35	text=Injektionsstelle lines=1
+32 3255 338 68	text=Vorschlag laut Rotationsplan: Oberarm links lines=2
+58 3327 79 29	text=Quellen lines=1
+32 3372 338 61	text=Letzte Injektion 23. Nov., 09:05: Bauch links unten lines=2
+126 3794 111 29	text=Empfohlen lines=1
+126 3830 187 29	text=Zuletzt verwendet lines=1
+48 3876 306 69	text=Stelle der letzten Injektion entfernen
+90 3876 74 35	text=Stelle lines=1
+171 3876 44 35	text=der lines=1
+222 3876 90 35	text=letzten lines=1
+78 3911 113 35	text=Injektion lines=1
+197 3911 127 35	text=entfernen lines=1
+32 3990 213 32	text=Bauch links unten lines=1
+32 4024 157 29	text=23. Nov., 09:05 lines=1
+32 4069 247 32	text=Oberschenkel rechts lines=1
+32 4103 151 29	text=16. Nov., 09:05 lines=1
+32 4148 233 32	text=Bauch rechts unten lines=1
+32 4182 143 29	text=9. Nov., 09:05 lines=1
+32 4227 227 32	text=Oberschenkel links lines=1
+32 4261 143 29	text=2. Nov., 09:05 lines=1
+16 4322 370 35	text=Verlauf lines=1
+32 4380 338 68	text=Noch keine Einnahmen erfasst. lines=2
+16 4489 370 35	text=Bestand lines=1
+145 4533 142 32	text=Hinzufügen lines=1
+32 4621 125 32	text=3/4 Dosen lines=1
+32 4656 143 29	text=30. Juni 2027 lines=1
+32 4688 130 29	text=In Gebrauch lines=1
+16 4749 370 35	text=Vorrat lines=1
+72 4808 75 35	text=1 Pen lines=1
+72 4844 220 32	text=≈ 3 Wochen Vorrat lines=1
+16 4917 370 35	text=Notizen lines=1
+32 4975 151 32	text=Erster Schritt lines=1
+168 74 65 20	text=Trulicity lines=1
+# germanLight
+88 -87 65 20	role=staticText label=Trulicity
+88 -65 45 18	role=staticText label=1,5 mg
+32 -33 68 22	role=other label=Diabetes
+32 1 338 18	role=staticText label=Plan, Wöchentlich Montag 10:00
+32 23 338 18	role=staticText label=Letzte Einnahme, Mo., 23. Nov., 09:05
+32 45 338 18	role=staticText label=Nächste Einnahme, morgen, 08:00
+32 75 76 22	role=other label=Dulaglutid
+116 75 89 22	role=other label=Wöchentlich
+213 75 63 22	role=other label=Aktiv
+16 129 370 92	id=MedicationDetail.today role=other
+32 145 338 18	role=staticText label=Heute heading=True
+32 188 338 18	id=MedicationDetail.dose.state role=staticText label=10:00, Fällig
+16 238 370 188	id=med.reminders.section role=other
+32 254 338 18	role=staticText label=Erinnerungen heading=True
+32 296 338 58	id=med.reminders.words role=staticText label=Erinnerung für die Dosis um 10:00. Aktuelle Dosis 08:00: fällig ab 07:00, überfällig ab 09:00, verpasst ab 15:00.
+32 362 338 48	id=med.reminders.adjust role=button label=Anpassen actionable=True
+16 450 370 20	role=staticText label=Therapietreue über 30 Tage heading=True
+32 494 338 50	role=button label=100 %, In 30 Tagen hast du keine Dosis verpasst. actionable=True
+32 548 57 22	id=sources.medicationCompliance role=button label=Quellen und Methode actionable=True
+16 610 370 20	role=staticText label=Geschätzter Spiegel (relativ) heading=True
+32 654 338 220	id=medication.drugLevel.chart role=other label=Geschätzter Wirkstoffspiegel: Dulaglutide value=Qualitativer Verlauf. Y-Achse ohne Einheit. Edukative Schätzung.
+147 860 45 14	role=staticText label=16. Nov.
+257 860 47 14	role=staticText label=23. Nov.
+32 886 338 30	role=staticText label=Edukative Schätzung aus EMA-publizierter Populations-Pharmakokinetik. Keine Messung.
+32 918 57 22	id=sources.glp1.pk.dulaglutide role=button label=Quellen und Methode actionable=True
+16 981 370 20	role=staticText label=Gewicht bei dieser Dosis heading=True
+16 1009 370 86	id=med.glp1Weight role=other
+32 1025 338 32	role=staticText label=Letzte 21 Tage, -0,2 kg, Aus 8 Messungen
+32 1061 338 18	role=staticText label=1,5 mg seit, 20. Okt. 2026
+16 1119 370 20	role=staticText label=Titration heading=True
+32 1163 114 15	role=staticText label=Bisherige Titration heading=True
+32 1186 338 26	role=other label=0,75 mg, abgeschlossen
+32 1212 338 26	role=other label=1,5 mg, aktuelle Dosis
+32 1246 338 30	role=staticText label=Laut Hersteller-Leitfaden. Bespreche jeden Wechsel mit deinem Arzt.
+32 1285 57 22	id=sources.glp1.titration.dulaglutide role=button label=Quellen und Methode actionable=True
+32 1347 338 44	role=staticText label=3. Aug. 2026, 0,75 mg
+32 1407 338 44	role=staticText label=20. Okt. 2026, Erster Schritt, 1,5 mg
+32 1467 338 44	id=glp1.titration.add role=button label=Titrationsschritt hinzufügen actionable=True
+16 1543 370 20	role=staticText label=Nebenwirkungen heading=True
+17 1571 85 22	role=other label=Übelkeit, 1×
+32 1613 338 44	id=glp1.sideEffect.add role=button label=Nebenwirkung erfassen actionable=True
+16 1689 370 15	role=staticText label=28. Nov. 2026 heading=True
+32 1721 338 44	role=staticText label=Deutlich
+16 1797 370 15	role=staticText label=20. Nov. 2026 heading=True
+32 1828 338 44	role=staticText label=Leicht
+16 1904 370 20	role=staticText label=Pen-Bestand heading=True
+72 1948 111 14	role=staticText label=Aktuell in Gebrauch
+72 1964 94 20	role=staticText label=Hersteller A
+72 1987 45 18	role=staticText label=1,5 mg
+32 2013 162 14	role=staticText label=Begonnen am 23. Nov. 2026
+32 2035 338 44	id=glp1.pen.markUsedUp role=button label=Als verbraucht markieren actionable=True
+32 2123 338 18	role=staticText label=Im Lager, 0
+32 2145 338 18	role=staticText label=Verbraucht, 0
+32 2199 338 44	id=glp1.pen.add role=button label=Pen hinzufügen actionable=True
+16 2275 370 20	role=staticText label=Injektionsstelle heading=True
+32 2319 298 18	role=staticText label=Vorschlag laut Rotationsplan: Oberarm links
+32 2337 57 22	id=sources.injectionRotation role=button label=Quellen und Methode actionable=True
+32 2371 283 14	role=staticText label=Letzte Injektion 23. Nov., 09:05: Bauch links unten
+114 2398 173 340	role=other label=Körper-Übersicht
+168 2513 44 44	id=glp1.site.abdomen_left_upper role=button label=Bauch links oben actionable=True
+190 2513 44 44	id=glp1.site.abdomen_right_upper role=button label=Bauch rechts oben actionable=True
+168 2537 44 44	id=glp1.site.abdomen_left_lower role=button label=Bauch links unten, Zuletzt genutzte Stelle actionable=True
+190 2537 44 44	id=glp1.site.abdomen_right_lower role=button label=Bauch rechts unten actionable=True
+163 2582 44 44	id=glp1.site.thigh_left role=button label=Oberschenkel links actionable=True
+196 2582 44 44	id=glp1.site.thigh_right role=button label=Oberschenkel rechts actionable=True
+138 2498 44 44	id=glp1.site.arm_left role=button label=Oberarm links, Empfohlene Stelle laut Rotationsplan actionable=True
+94 2746 214 16	role=staticText label=Empfohlen, Zuletzt verwendet
+32 2774 338 48	id=glp1.site.clearOnLastInjection role=button label=Stelle der letzten Injektion entfernen actionable=True
+32 2862 338 44	role=staticText label=Bauch links unten, 23. Nov., 09:05
+32 2922 338 44	role=staticText label=Oberschenkel rechts, 16. Nov., 09:05
+32 2982 338 44	role=staticText label=Bauch rechts unten, 9. Nov., 09:05
+32 3042 338 44	role=staticText label=Oberschenkel links, 2. Nov., 09:05
+16 3118 370 20	role=staticText label=Verlauf heading=True
+32 3162 338 18	role=staticText label=Noch keine Einnahmen erfasst.
+16 3220 260 20	role=staticText label=Bestand heading=True
+284 3208 102 44	id=medications.detail.inventory.register role=button label=Hinzufügen actionable=True
+16 3248 370 60	id=medications.detail.inventory role=other
+32 3256 338 44	id=medications.detail.inventory.item.pen-1 role=button label=In Gebrauch actionable=True
+16 3332 370 20	role=staticText label=Vorrat heading=True
+72 3376 45 20	role=staticText label=1 Pen
+72 3398 127 18	role=staticText label=≈ 3 Wochen Vorrat
+16 3456 370 20	role=staticText label=Notizen heading=True
+32 3500 89 18	role=staticText label=Erster Schritt
+168 74 65 20	role=staticText label=Trulicity heading=True
+16 62 44 44	id=BackButton role=button label=Zurück actionable=True
+342 62 44 44	id=MedicationDetail.menu role=button label=Mehr actionable=True
+88 -87 65 20	text=Trulicity lines=1
+88 -65 45 18	text=1,5 mg lines=1
+40 -29 52 14	text=Diabetes lines=1
+32 1 31 18	text=Plan lines=1
+175 1 195 18	text=Wöchentlich Montag 10:00 lines=1
+32 23 117 18	text=Letzte Einnahme lines=1
+221 23 149 18	text=Mo., 23. Nov., 09:05 lines=1
+32 45 131 18	text=Nächste Einnahme lines=1
+263 45 107 18	text=morgen, 08:00 lines=1
+40 79 60 14	text=Dulaglutid lines=1
+124 79 73 14	text=Wöchentlich lines=1
+237 79 30 14	text=Aktiv lines=1
+32 145 338 18	text=Heute lines=1
+32 188 39 18	text=10:00 lines=1
+332 188 38 18	text=Fällig lines=1
+32 254 338 18	text=Erinnerungen lines=1
+32 296 338 58	text=Erinnerung für die Dosis um 10:00. Aktuelle Dosis 08:00: fällig ab 07:00, überfällig ab 09:00, verpasst ab 15:00. lines=3
+161 376 80 20	text=Anpassen lines=1
+16 450 370 20	text=Therapietreue über 30 Tage lines=1
+32 494 83 33	text=100 % lines=1
+32 529 236 14	text=In 30 Tagen hast du keine Dosis verpasst. lines=1
+46 552 43 14	text=Quellen lines=1
+16 610 370 20	text=Geschätzter Spiegel (relativ) lines=1
+338 654 28 14	text=Jetzt lines=1
+147 860 45 14	text=16. Nov. lines=1
+257 860 47 14	text=23. Nov. lines=1
+32 886 338 30	text=Edukative Schätzung aus EMA-publizierter Populations-Pharmakokinetik. Keine Messung. lines=2
+46 922 43 14	text=Quellen lines=1
+16 981 370 20	text=Gewicht bei dieser Dosis lines=1
+32 1025 102 18	text=Letzte 21 Tage lines=1
+319 1025 51 18	text=-0,2 kg lines=1
+269 1043 101 14	text=Aus 8 Messungen lines=1
+32 1061 75 18	text=1,5 mg seit lines=1
+270 1061 100 18	text=20. Okt. 2026 lines=1
+16 1119 370 20	text=Titration lines=1
+32 1163 114 15	text=Bisherige Titration lines=1
+64 1190 56 18	text=0,75 mg lines=1
+64 1216 48 18	text=1,5 mg lines=1
+32 1246 338 30	text=Laut Hersteller-Leitfaden. Bespreche jeden Wechsel mit deinem Arzt. lines=2
+46 1289 43 14	text=Quellen lines=1
+32 1360 91 18	text=3. Aug. 2026 lines=1
+311 1360 59 18	text=0,75 mg lines=1
+32 1412 96 18	text=20. Okt. 2026 lines=1
+32 1432 73 14	text=Erster Schritt lines=1
+321 1420 49 18	text=1,5 mg lines=1
+70 1480 194 18	text=Titrationsschritt hinzufügen lines=1
+16 1543 370 20	text=Nebenwirkungen lines=1
+25 1575 69 14	text=Übelkeit, 1× lines=1
+70 1626 169 18	text=Nebenwirkung erfassen lines=1
+16 1689 370 15	text=28. Nov. 2026 lines=1
+32 1726 58 18	text=Übelkeit lines=1
+32 1746 168 14	text=19:00, Nach dem Abendessen lines=1
+322 1736 48 14	text=Deutlich lines=1
+16 1797 370 15	text=20. Nov. 2026 lines=1
+32 1833 70 18	text=Müdigkeit lines=1
+32 1853 31 14	text=10:00 lines=1
+334 1843 36 14	text=Leicht lines=1
+16 1904 370 20	text=Pen-Bestand lines=1
+72 1948 111 14	text=Aktuell in Gebrauch lines=1
+72 1964 94 20	text=Hersteller A lines=1
+72 1987 45 18	text=1,5 mg lines=1
+32 2013 162 14	text=Begonnen am 23. Nov. 2026 lines=1
+51 2048 181 18	text=Als verbraucht markieren lines=1
+32 2123 62 18	text=Im Lager lines=1
+360 2123 10 18	text=0 lines=1
+32 2145 79 18	text=Verbraucht lines=1
+360 2145 10 18	text=0 lines=1
+70 2212 110 18	text=Pen hinzufügen lines=1
+16 2275 370 20	text=Injektionsstelle lines=1
+32 2319 298 18	text=Vorschlag laut Rotationsplan: Oberarm links lines=1
+46 2341 43 14	text=Quellen lines=1
+32 2371 283 14	text=Letzte Injektion 23. Nov., 09:05: Bauch links unten lines=1
+114 2747 60 14	text=Empfohlen lines=1
+206 2747 102 14	text=Zuletzt verwendet lines=1
+59 2788 285 20	text=Stelle der letzten Injektion entfernen lines=1
+32 2867 124 18	text=Bauch links unten lines=1
+32 2887 87 14	text=23. Nov., 09:05 lines=1
+32 2927 146 18	text=Oberschenkel rechts lines=1
+32 2947 85 14	text=16. Nov., 09:05 lines=1
+32 2987 136 18	text=Bauch rechts unten lines=1
+32 3007 80 14	text=9. Nov., 09:05 lines=1
+32 3047 134 18	text=Oberschenkel links lines=1
+32 3067 80 14	text=2. Nov., 09:05 lines=1
+16 3118 370 20	text=Verlauf lines=1
+32 3162 338 18	text=Noch keine Einnahmen erfasst. lines=1
+16 3220 260 20	text=Bestand lines=1
+302 3221 84 18	text=Hinzufügen lines=1
+70 3261 73 18	text=3/4 Dosen lines=1
+70 3281 78 14	text=30. Juni 2027 lines=1
+300 3271 70 14	text=In Gebrauch lines=1
+16 3332 370 20	text=Vorrat lines=1
+72 3376 45 20	text=1 Pen lines=1
+72 3398 127 18	text=≈ 3 Wochen Vorrat lines=1
+16 3456 370 20	text=Notizen lines=1
+32 3500 89 18	text=Erster Schritt lines=1
+168 74 65 20	text=Trulicity lines=1
+# koreanLight
+88 -139 65 20	role=staticText label=Trulicity
+88 -117 45 18	role=staticText label=1,5 mg
+32 -85 39 26	role=other label=당뇨
+32 -47 338 22	role=staticText label=계획, 매주 월요일 오전 10:00
+32 -21 338 22	role=staticText label=마지막 복용, 11월 23일 (월), 오전 9:05
+32 5 338 22	role=staticText label=다음 복용, 내일, 오전 8:00
+32 39 95 26	role=other label=둘라글루타이드
+135 39 39 26	role=other label=매주
+182 39 55 26	role=other label=활성
+16 97 370 100	id=MedicationDetail.today role=other
+32 113 338 22	role=staticText label=오늘 heading=True
+32 159 338 22	id=MedicationDetail.dose.state role=staticText label=오전 10:00, 복용 시간
+16 213 370 196	id=med.reminders.section role=other
+32 229 338 22	role=staticText label=알림 heading=True
+32 275 338 62	id=med.reminders.words role=staticText label=오전 10:00 복용 알림이 와요. 현재 복용 오전 8:00: 오전 7:00부터 복용 시간, 오전 9:00부터 시간 지남, 오후 3:00부터 놓침.
+32 345 338 48	id=med.reminders.adjust role=button label=조정 actionable=True
+16 433 370 25	role=staticText label=30일 복약 순응도 heading=True
+32 482 338 53	role=button label=100%, 30일 동안 놓친 용량이 없어요. actionable=True
+32 539 36 26	id=sources.medicationCompliance role=button label=출처 및 방법 actionable=True
+16 605 370 25	role=staticText label=추정 약물 농도 (상대값) heading=True
+32 654 338 220	id=medication.drugLevel.chart role=other label=추정 약물 농도: Dulaglutide value=정성적 추이예요. Y축에는 단위가 없어요. 참고용 추정치예요.
+131 856 48 18	role=staticText label=11월 15일
+241 856 50 18	role=staticText label=11월 22일
+32 886 338 34	role=staticText label=EMA가 공개한 집단 약동학 자료를 바탕으로 한 참고용 추정치예요. 측정값이 아니에요.
+32 922 36 26	id=sources.glp1.pk.dulaglutide role=button label=출처 및 방법 actionable=True
+16 988 370 25	role=staticText label=현재 용량에서의 체중 heading=True
+16 1021 370 97	id=med.glp1Weight role=other
+32 1037 338 39	role=staticText label=최근 21일, -0.2 kg, 측정 8회 기준
+32 1080 338 22	role=staticText label=1.5 mg 시작일, 2026년 10월 20일
+16 1142 370 25	role=staticText label=용량 조절 heading=True
+32 1190 114 19	role=staticText label=지금까지의 증량 단계 heading=True
+32 1217 338 26	role=other label=0.75 mg, 완료
+32 1243 338 26	role=other label=1.5 mg, 현재 용량
+32 1277 338 34	role=staticText label=제조사 안내에 따른 내용이에요. 변경할 때는 반드시 의사와 상의하세요.
+32 1319 36 26	id=sources.glp1.titration.dulaglutide role=button label=출처 및 방법 actionable=True
+32 1385 338 44	role=staticText label=2026년 8월 3일, 0.75 mg
+32 1445 338 44	role=staticText label=2026년 10월 20일, Erster Schritt, 1.5 mg
+32 1505 338 44	id=glp1.titration.add role=button label=용량 조절 단계 추가 actionable=True
+16 1581 370 25	role=staticText label=부작용 heading=True
+17 1614 85 26	role=other label=메스꺼움, 1회
+32 1660 338 44	id=glp1.sideEffect.add role=button label=부작용 기록 actionable=True
+16 1736 370 19	role=staticText label=2026년 11월 28일 heading=True
+32 1770 338 44	role=staticText label=뚜렷함
+16 1846 370 19	role=staticText label=2026년 11월 20일 heading=True
+32 1881 338 44	role=staticText label=가벼움
+16 1957 370 25	role=staticText label=펜 재고 heading=True
+72 2006 37 18	role=staticText label=사용 중
+72 2026 94 20	role=staticText label=Hersteller A
+72 2048 45 18	role=staticText label=1,5 mg
+32 2074 143 18	role=staticText label=2026년 11월 23일에 시작함
+32 2100 338 44	id=glp1.pen.markUsedUp role=button label=다 씀으로 표시 actionable=True
+32 2188 338 22	role=staticText label=재고 있음, 0
+32 2214 338 22	role=staticText label=다 씀, 0
+32 2272 338 44	id=glp1.pen.add role=button label=펜 추가 actionable=True
+16 2348 370 25	role=staticText label=주사 부위 heading=True
+32 2399 188 22	role=staticText label=주사 부위 순환 제안: 왼쪽 위팔
+228 2397 36 26	id=sources.injectionRotation role=button label=출처 및 방법 actionable=True
+32 2435 253 18	role=staticText label=마지막 주사 11월 23일, 오전 9:05: 복부 왼쪽 아래
+114 2465 173 340	role=other label=신체 개요
+168 2580 44 44	id=glp1.site.abdomen_left_upper role=button label=복부 왼쪽 위 actionable=True
+190 2580 44 44	id=glp1.site.abdomen_right_upper role=button label=복부 오른쪽 위 actionable=True
+168 2604 44 44	id=glp1.site.abdomen_left_lower role=button label=복부 왼쪽 아래, 마지막 사용 부위 actionable=True
+190 2604 44 44	id=glp1.site.abdomen_right_lower role=button label=복부 오른쪽 아래 actionable=True
+163 2649 44 44	id=glp1.site.thigh_left role=button label=왼쪽 허벅지 actionable=True
+196 2649 44 44	id=glp1.site.thigh_right role=button label=오른쪽 허벅지 actionable=True
+138 2565 44 44	id=glp1.site.arm_left role=button label=왼쪽 위팔, 순환 계획에 따른 추천 부위 actionable=True
+140 2813 123 18	role=staticText label=추천, 최근 사용
+32 2843 338 48	id=glp1.site.clearOnLastInjection role=button label=마지막 주사의 부위 삭제 actionable=True
+32 2931 338 44	role=staticText label=복부 왼쪽 아래, 11월 23일, 오전 9:05
+32 2991 338 44	role=staticText label=오른쪽 허벅지, 11월 16일, 오전 9:05
+32 3051 338 44	role=staticText label=복부 오른쪽 아래, 11월 9일, 오전 9:05
+32 3111 338 44	role=staticText label=왼쪽 허벅지, 11월 2일, 오전 9:05
+16 3187 370 25	role=staticText label=기록 heading=True
+32 3235 338 22	role=staticText label=아직 복용 기록이 없어요.
+16 3297 316 25	role=staticText label=재고 heading=True
+340 3288 46 44	id=medications.detail.inventory.register role=button label=추가 actionable=True
+16 3330 370 60	id=medications.detail.inventory role=other
+32 3338 338 44	id=medications.detail.inventory.item.pen-1 role=button label=사용 중 actionable=True
+16 3414 370 25	role=staticText label=재고 heading=True
+72 3463 46 25	role=staticText label=펜 1개
+72 3490 68 22	role=staticText label=≈ 3주 분량
+16 3552 370 25	role=staticText label=메모 heading=True
+32 3600 89 18	role=staticText label=Erster Schritt
+168 74 65 20	role=staticText label=Trulicity heading=True
+16 62 44 44	id=BackButton role=button label=뒤로 actionable=True
+342 62 44 44	id=MedicationDetail.menu role=button label=더 보기 actionable=True
+88 -139 65 20	text=Trulicity lines=1
+88 -117 45 18	text=1,5 mg lines=1
+40 -81 23 18	text=당뇨 lines=1
+32 -47 28 22	text=계획 lines=1
+218 -47 152 22	text=매주 월요일 오전 10:00 lines=1
+32 -21 73 22	text=마지막 복용 lines=1
+198 -21 172 22	text=11월 23일 (월), 오전 9:05 lines=1
+32 5 59 22	text=다음 복용 lines=1
+269 5 101 22	text=내일, 오전 8:00 lines=1
+40 43 79 18	text=둘라글루타이드 lines=1
+143 43 23 18	text=매주 lines=1
+206 43 23 18	text=활성 lines=1
+32 113 338 22	text=오늘 lines=1
+32 159 71 22	text=오전 10:00 lines=1
+310 159 60 22	text=복용 시간 lines=1
+32 229 338 22	text=알림 lines=1
+32 275 338 62	text=오전 10:00 복용 알림이 와요. 현재 복용 오전 8:00: 오전 7:00부터 복용 시간, 오전 9:00부터 시간 지남, 오후 3:00부터 놓침. lines=3
+185 357 32 25	text=조정 lines=1
+16 433 370 25	text=30일 복약 순응도 lines=1
+32 482 80 33	text=100% lines=1
+32 517 156 18	text=30일 동안 놓친 용량이 없어요. lines=1
+46 543 23 18	text=출처 lines=1
+16 605 370 25	text=추정 약물 농도 (상대값) lines=1
+343 654 23 18	text=지금 lines=1
+131 856 48 18	text=11월 15일 lines=1
+241 856 50 18	text=11월 22일 lines=1
+32 886 338 34	text=EMA가 공개한 집단 약동학 자료를 바탕으로 한 참고용 추정치예요. 측정값이 아니에요. lines=2
+46 926 23 18	text=출처 lines=1
+16 988 370 25	text=현재 용량에서의 체중 lines=1
+32 1037 61 22	text=최근 21일 lines=1
+319 1040 51 18	text=-0.2 kg lines=1
+299 1058 71 18	text=측정 8회 기준 lines=1
+32 1080 91 22	text=1.5 mg 시작일 lines=1
+244 1080 126 22	text=2026년 10월 20일 lines=1
+16 1142 370 25	text=용량 조절 lines=1
+32 1190 114 19	text=지금까지의 증량 단계 lines=1
+64 1221 56 18	text=0.75 mg lines=1
+64 1247 48 18	text=1.5 mg lines=1
+32 1277 338 34	text=제조사 안내에 따른 내용이에요. 변경할 때는 반드시 의사와 상의하세요. lines=2
+46 1323 23 18	text=출처 lines=1
+32 1396 104 22	text=2026년 8월 3일 lines=1
+311 1398 59 18	text=0.75 mg lines=1
+32 1448 120 22	text=2026년 10월 20일 lines=1
+32 1472 73 14	text=Erster Schritt lines=1
+321 1458 49 18	text=1.5 mg lines=1
+70 1516 122 22	text=용량 조절 단계 추가 lines=1
+16 1581 370 25	text=부작용 lines=1
+25 1618 69 18	text=메스꺼움, 1회 lines=1
+70 1671 73 22	text=부작용 기록 lines=1
+16 1736 370 19	text=2026년 11월 28일 lines=1
+32 1771 55 22	text=메스꺼움 lines=1
+32 1795 188 18	text=오후 7:00, Nach dem Abendessen lines=1
+336 1783 34 18	text=뚜렷함 lines=1
+16 1846 370 19	text=2026년 11월 20일 lines=1
+32 1884 70 18	text=Müdigkeit lines=1
+32 1904 57 18	text=오전 10:00 lines=1
+336 1894 34 18	text=가벼움 lines=1
+16 1957 370 25	text=펜 재고 lines=1
+72 2006 37 18	text=사용 중 lines=1
+72 2026 94 20	text=Hersteller A lines=1
+72 2048 45 18	text=1,5 mg lines=1
+32 2074 143 18	text=2026년 11월 23일에 시작함 lines=1
+51 2111 91 22	text=다 씀으로 표시 lines=1
+32 2188 59 22	text=재고 있음 lines=1
+360 2191 10 18	text=0 lines=1
+32 2214 32 22	text=다 씀 lines=1
+360 2217 10 18	text=0 lines=1
+70 2283 46 22	text=펜 추가 lines=1
+16 2348 370 25	text=주사 부위 lines=1
+32 2399 188 22	text=주사 부위 순환 제안: 왼쪽 위팔 lines=1
+242 2401 23 18	text=출처 lines=1
+32 2435 253 18	text=마지막 주사 11월 23일, 오전 9:05: 복부 왼쪽 아래 lines=1
+160 2813 23 18	text=추천 lines=1
+214 2813 48 18	text=최근 사용 lines=1
+117 2854 169 25	text=마지막 주사의 부위 삭제 lines=1
+32 2932 91 22	text=복부 왼쪽 아래 lines=1
+32 2956 109 18	text=11월 23일, 오전 9:05 lines=1
+32 2992 87 22	text=오른쪽 허벅지 lines=1
+32 3016 107 18	text=11월 16일, 오전 9:05 lines=1
+32 3052 105 22	text=복부 오른쪽 아래 lines=1
+32 3076 102 18	text=11월 9일, 오전 9:05 lines=1
+32 3112 73 22	text=왼쪽 허벅지 lines=1
+32 3136 101 18	text=11월 2일, 오전 9:05 lines=1
+16 3187 370 25	text=기록 lines=1
+32 3235 338 22	text=아직 복용 기록이 없어요. lines=1
+16 3297 316 25	text=재고 lines=1
+358 3299 28 22	text=추가 lines=1
+70 3339 52 22	text=3/4회분 lines=1
+70 3363 92 18	text=2027년 6월 30일 lines=1
+333 3351 37 18	text=사용 중 lines=1
+16 3414 370 25	text=재고 lines=1
+72 3463 46 25	text=펜 1개 lines=1
+72 3490 68 22	text=≈ 3주 분량 lines=1
+16 3552 370 25	text=메모 lines=1
+32 3600 89 18	text=Erster Schritt lines=1
+168 74 65 20	text=Trulicity lines=1

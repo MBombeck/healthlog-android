@@ -14,6 +14,7 @@
 242 -201 128 34	role=button label=Nov 30, 2026 actionable=True
 32 -138 338 28	role=switch label=No end date value=1 actionable=True
 16 -78 370 44	id=med.add.advanced role=button label=Advanced value=Expanded actionable=True
+32 -10 338 44	id=med.form.category role=other
 32 3 65 18	role=staticText label=Category
 310 2 60 20	role=button label=Category value=Other actionable=True
 32 63 39 18	role=staticText label=Class
@@ -96,6 +97,7 @@
 32 -383 200 43	role=button label=30. Nov. 2026 actionable=True
 32 -319 338 32	role=switch label=Kein Enddatum value=1 actionable=True
 16 -256 370 44	id=med.add.advanced role=button label=Erweitert value=Ausgeklappt actionable=True
+32 -188 338 69	id=med.form.category role=other
 32 -188 116 32	role=staticText label=Kategorie
 32 -152 150 32	role=button label=Kategorie value=Sonstiges actionable=True
 32 -104 79 32	role=staticText label=Klasse
@@ -178,6 +180,7 @@
 238 -201 132 34	role=button label=30. Nov. 2026 actionable=True
 32 -138 338 28	role=switch label=Kein Enddatum value=1 actionable=True
 16 -78 370 44	id=med.add.advanced role=button label=Erweitert value=Ausgeklappt actionable=True
+32 -10 338 44	id=med.form.category role=other
 32 3 69 18	role=staticText label=Kategorie
 278 2 92 20	role=button label=Kategorie value=Sonstiges actionable=True
 32 63 47 18	role=staticText label=Klasse
@@ -260,6 +263,7 @@
 217 -201 153 34	role=button label=2026년 11월 30일 actionable=True
 32 -138 338 28	role=switch label=종료일 없음 value=1 actionable=True
 16 -78 370 44	id=med.add.advanced role=button label=고급 value=펼침 actionable=True
+32 -10 338 44	id=med.form.category role=other
 32 1 28 22	role=staticText label=분류
 322 0 48 25	role=button label=분류 value=기타 actionable=True
 32 61 28 22	role=staticText label=등급

@@ -1,0 +1,96 @@
+# englishDark
+32 144 338 18	role=staticText label=Allowed sites heading=True
+32 174 338 38	role=staticText label=Sites turned off here are hidden for every injection medication.
+32 244 338 28	id=settings.injectionSites.toggle.abdomen_left_upper role=switch label=Abdomen upper left value=1 actionable=True
+32 288 338 28	id=settings.injectionSites.toggle.abdomen_right_upper role=switch label=Abdomen upper right value=1 actionable=True
+32 332 338 28	id=settings.injectionSites.toggle.abdomen_left_lower role=switch label=Abdomen lower left value=1 actionable=True
+32 376 338 28	id=settings.injectionSites.toggle.abdomen_right_lower role=switch label=Abdomen lower right value=1 actionable=True
+32 420 338 28	id=settings.injectionSites.toggle.thigh_left role=switch label=Left thigh value=1 actionable=True
+32 464 338 28	id=settings.injectionSites.toggle.thigh_right role=switch label=Right thigh value=1 actionable=True
+32 508 338 28	id=settings.injectionSites.toggle.arm_left role=switch label=Left upper arm value=1 actionable=True
+32 552 338 28	id=settings.injectionSites.toggle.arm_right role=switch label=Right upper arm value=0 actionable=True
+146 74 110 20	role=staticText label=Injection sites heading=True
+16 62 44 44	id=BackButton role=button label=Back actionable=True
+32 144 338 18	text=Allowed sites lines=1
+32 174 338 38	text=Sites turned off here are hidden for every injection medication. lines=2
+32 249 140 18	text=Abdomen upper left lines=1
+32 293 150 18	text=Abdomen upper right lines=1
+32 337 138 18	text=Abdomen lower left lines=1
+32 381 147 18	text=Abdomen lower right lines=1
+32 425 67 18	text=Left thigh lines=1
+32 469 76 18	text=Right thigh lines=1
+32 513 105 18	text=Left upper arm lines=1
+32 557 113 18	text=Right upper arm lines=1
+146 74 110 20	text=Injection sites lines=1
+# germanLargestFont
+32 144 193 32	role=staticText label=Erlaubte Stellen heading=True
+32 188 338 104	role=staticText label=Ausgeschaltete Stellen sind bei jedem Injektions-Medikament ausgeblendet.
+32 325 338 32	id=settings.injectionSites.toggle.abdomen_left_upper role=switch label=Bauch links oben value=1 actionable=True
+32 373 338 32	id=settings.injectionSites.toggle.abdomen_right_upper role=switch label=Bauch rechts oben value=1 actionable=True
+32 422 338 32	id=settings.injectionSites.toggle.abdomen_left_lower role=switch label=Bauch links unten value=1 actionable=True
+32 470 338 32	id=settings.injectionSites.toggle.abdomen_right_lower role=switch label=Bauch rechts unten value=1 actionable=True
+32 518 338 32	id=settings.injectionSites.toggle.thigh_left role=switch label=Oberschenkel links value=1 actionable=True
+32 567 338 32	id=settings.injectionSites.toggle.thigh_right role=switch label=Oberschenkel rechts value=1 actionable=True
+32 615 338 32	id=settings.injectionSites.toggle.arm_left role=switch label=Oberarm links value=1 actionable=True
+32 663 338 32	id=settings.injectionSites.toggle.arm_right role=switch label=Oberarm rechts value=0 actionable=True
+136 74 129 20	role=staticText label=Injektionsstellen heading=True
+16 62 44 44	id=BackButton role=button label=Zurück actionable=True
+32 144 193 32	text=Erlaubte Stellen lines=1
+32 188 338 104	text=Ausgeschaltete Stellen sind bei jedem Injektions-Medikament ausgeblendet. lines=3
+32 325 204 32	text=Bauch links oben lines=1
+32 373 224 32	text=Bauch rechts oben lines=1
+32 422 213 32	text=Bauch links unten lines=1
+32 470 233 32	text=Bauch rechts unten lines=1
+32 518 227 32	text=Oberschenkel links lines=1
+32 567 247 32	text=Oberschenkel rechts lines=1
+32 615 166 32	text=Oberarm links lines=1
+32 663 186 32	text=Oberarm rechts lines=1
+136 74 129 20	text=Injektionsstellen lines=1
+# germanLight
+32 144 338 18	role=staticText label=Erlaubte Stellen heading=True
+32 174 338 38	role=staticText label=Ausgeschaltete Stellen sind bei jedem Injektions-Medikament ausgeblendet.
+32 244 338 28	id=settings.injectionSites.toggle.abdomen_left_upper role=switch label=Bauch links oben value=1 actionable=True
+32 288 338 28	id=settings.injectionSites.toggle.abdomen_right_upper role=switch label=Bauch rechts oben value=1 actionable=True
+32 332 338 28	id=settings.injectionSites.toggle.abdomen_left_lower role=switch label=Bauch links unten value=1 actionable=True
+32 376 338 28	id=settings.injectionSites.toggle.abdomen_right_lower role=switch label=Bauch rechts unten value=1 actionable=True
+32 420 338 28	id=settings.injectionSites.toggle.thigh_left role=switch label=Oberschenkel links value=1 actionable=True
+32 464 338 28	id=settings.injectionSites.toggle.thigh_right role=switch label=Oberschenkel rechts value=1 actionable=True
+32 508 338 28	id=settings.injectionSites.toggle.arm_left role=switch label=Oberarm links value=1 actionable=True
+32 552 338 28	id=settings.injectionSites.toggle.arm_right role=switch label=Oberarm rechts value=0 actionable=True
+136 74 129 20	role=staticText label=Injektionsstellen heading=True
+16 62 44 44	id=BackButton role=button label=Zurück actionable=True
+32 144 338 18	text=Erlaubte Stellen lines=1
+32 174 338 38	text=Ausgeschaltete Stellen sind bei jedem Injektions-Medikament ausgeblendet. lines=2
+32 249 120 18	text=Bauch links oben lines=1
+32 293 132 18	text=Bauch rechts oben lines=1
+32 337 124 18	text=Bauch links unten lines=1
+32 381 136 18	text=Bauch rechts unten lines=1
+32 425 134 18	text=Oberschenkel links lines=1
+32 469 146 18	text=Oberschenkel rechts lines=1
+32 513 98 18	text=Oberarm links lines=1
+32 557 110 18	text=Oberarm rechts lines=1
+136 74 129 20	text=Injektionsstellen lines=1
+# koreanLight
+32 144 338 22	role=staticText label=허용 부위 heading=True
+32 178 270 22	role=staticText label=여기서 끈 부위는 모든 주사제에서 숨겨져요.
+32 232 338 28	id=settings.injectionSites.toggle.abdomen_left_upper role=switch label=복부 왼쪽 위 value=1 actionable=True
+32 276 338 28	id=settings.injectionSites.toggle.abdomen_right_upper role=switch label=복부 오른쪽 위 value=1 actionable=True
+32 320 338 28	id=settings.injectionSites.toggle.abdomen_left_lower role=switch label=복부 왼쪽 아래 value=1 actionable=True
+32 364 338 28	id=settings.injectionSites.toggle.abdomen_right_lower role=switch label=복부 오른쪽 아래 value=1 actionable=True
+32 408 338 28	id=settings.injectionSites.toggle.thigh_left role=switch label=왼쪽 허벅지 value=1 actionable=True
+32 452 338 28	id=settings.injectionSites.toggle.thigh_right role=switch label=오른쪽 허벅지 value=1 actionable=True
+32 496 338 28	id=settings.injectionSites.toggle.arm_left role=switch label=왼쪽 위팔 value=1 actionable=True
+32 540 338 28	id=settings.injectionSites.toggle.arm_right role=switch label=오른쪽 위팔 value=0 actionable=True
+167 71 67 25	role=staticText label=주사 부위 heading=True
+16 62 44 44	id=BackButton role=button label=뒤로 actionable=True
+32 144 338 22	text=허용 부위 lines=1
+32 178 270 22	text=여기서 끈 부위는 모든 주사제에서 숨겨져요. lines=1
+32 235 77 22	text=복부 왼쪽 위 lines=1
+32 279 91 22	text=복부 오른쪽 위 lines=1
+32 323 91 22	text=복부 왼쪽 아래 lines=1
+32 367 105 22	text=복부 오른쪽 아래 lines=1
+32 411 73 22	text=왼쪽 허벅지 lines=1
+32 455 87 22	text=오른쪽 허벅지 lines=1
+32 499 59 22	text=왼쪽 위팔 lines=1
+32 543 73 22	text=오른쪽 위팔 lines=1
+167 71 67 25	text=주사 부위 lines=1

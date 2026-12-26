@@ -1,0 +1,192 @@
+# englishDark
+16 128 370 251	id=series.detail.summary role=other
+32 146 42 18	role=staticText label=2 of 6
+86 152 212 6	role=progressIndicator label=2 of 6 value=0.33333334
+306 144 64 22	role=other label=Running
+32 178 185 14	role=staticText label=Praxis B, Valid until Feb 28, 2027
+32 205 338 18	role=staticText label=Attended, 2
+32 227 338 18	role=staticText label=Planned, 1
+32 249 338 18	role=staticText label=Canceled, 1
+32 271 338 18	role=staticText label=Remaining, 3
+32 293 338 18	role=staticText label=Ordered by, Dr. A
+32 315 338 18	role=staticText label=Conditions, Rückenschmerzen and Migräne
+32 345 61 18	role=staticText label=Morgens
+16 403 370 20	role=staticText label=Sessions heading=True
+16 431 370 240	id=series.detail.sessions role=other
+32 439 338 44	id=series.detail.session.v1 role=staticText label=Nov 9, 2026 at 10:30 AM, Session 1 of 6
+32 499 338 44	id=series.detail.session.v2 role=staticText label=Nov 16, 2026 at 10:30 AM, Canceled
+32 559 338 44	id=series.detail.session.v3 role=staticText label=Nov 23, 2026 at 10:30 AM, Session 2 of 6
+32 619 338 44	id=series.detail.session.v4 role=staticText label=Dec 2, 2026 at 10:30 AM, Session 3 of 6
+171 74 59 20	role=staticText label=Rücken heading=True
+16 62 44 44	id=BackButton role=button label=Back actionable=True
+342 62 44 44	id=series.detail.menu role=button label=More actionable=True
+32 146 42 18	text=2 of 6 lines=1
+314 148 48 14	text=Running lines=1
+32 178 185 14	text=Praxis B, Valid until Feb 28, 2027 lines=1
+32 205 65 18	text=Attended lines=1
+360 205 10 18	text=2 lines=1
+32 227 57 18	text=Planned lines=1
+360 227 10 18	text=1 lines=1
+32 249 67 18	text=Canceled lines=1
+360 249 10 18	text=1 lines=1
+32 271 74 18	text=Remaining lines=1
+360 271 10 18	text=3 lines=1
+32 293 79 18	text=Ordered by lines=1
+335 293 35 18	text=Dr. A lines=1
+32 315 75 18	text=Conditions lines=1
+143 315 227 18	text=Rückenschmerzen and Migräne lines=1
+32 345 61 18	text=Morgens lines=1
+16 403 370 20	text=Sessions lines=1
+32 452 173 18	text=Nov 9, 2026 at 10:30 AM lines=1
+267 452 103 18	text=Session 1 of 6 lines=1
+32 504 179 18	text=Nov 16, 2026 at 10:30 AM lines=1
+32 524 53 14	text=Canceled lines=1
+32 572 182 18	text=Nov 23, 2026 at 10:30 AM lines=1
+267 572 103 18	text=Session 2 of 6 lines=1
+32 632 173 18	text=Dec 2, 2026 at 10:30 AM lines=1
+267 632 103 18	text=Session 3 of 6 lines=1
+171 74 59 20	text=Rücken lines=1
+# germanLargestFont
+16 128 370 654	id=series.detail.summary role=other
+32 146 92 32	role=staticText label=2 von 6
+136 160 154 6	role=progressIndicator label=2 von 6 value=0.33333334
+298 144 72 37	role=other label=Läuft
+32 193 338 61	role=staticText label=Praxis B, Gültig bis 28. Feb. 2027
+32 265 338 67	role=staticText label=Stattgefunden, 2
+32 336 338 67	role=staticText label=Geplant, 1
+32 407 338 67	role=staticText label=Abgesagt, 1
+32 477 338 67	role=staticText label=Übrig, 3
+32 548 338 67	role=staticText label=Verordnet von, Dr. A
+32 619 338 103	role=staticText label=Erkrankungen, Rückenschmerzen und Migräne
+32 733 103 32	role=staticText label=Morgens
+16 806 370 35	role=staticText label=Sitzungen heading=True
+16 848 370 333	id=series.detail.sessions role=other
+32 856 338 69	id=series.detail.session.v1 role=staticText label=9. Nov. 2026, 10:30, Sitzung 1 von 6
+32 941 338 63	id=series.detail.session.v2 role=staticText label=16. Nov. 2026, 10:30, Abgesagt
+32 1020 338 69	id=series.detail.session.v3 role=staticText label=23. Nov. 2026, 10:30, Sitzung 2 von 6
+32 1105 338 69	id=series.detail.session.v4 role=staticText label=2. Dez. 2026, 10:30, Sitzung 3 von 6
+171 74 59 20	role=staticText label=Rücken heading=True
+16 62 44 44	id=BackButton role=button label=Zurück actionable=True
+342 62 44 44	id=series.detail.menu role=button label=Mehr actionable=True
+32 146 92 32	text=2 von 6 lines=1
+306 148 56 29	text=Läuft lines=1
+32 193 338 61	text=Praxis B, Gültig bis 28. Feb. 2027 lines=2
+32 265 172 32	text=Stattgefunden lines=1
+32 300 17 32	text=2 lines=1
+32 336 94 32	text=Geplant lines=1
+32 370 17 32	text=1 lines=1
+32 407 115 32	text=Abgesagt lines=1
+32 441 17 32	text=1 lines=1
+32 477 66 32	text=Übrig lines=1
+32 512 17 32	text=3 lines=1
+32 548 168 32	text=Verordnet von lines=1
+32 582 59 32	text=Dr. A lines=1
+32 619 167 32	text=Erkrankungen lines=1
+32 653 338 68	text=Rückenschmerzen und Migräne lines=2
+32 733 103 32	text=Morgens lines=1
+16 806 370 35	text=Sitzungen lines=1
+32 856 229 32	text=9. Nov. 2026, 10:30 lines=1
+32 893 192 32	text=Sitzung 1 von 6 lines=1
+32 941 239 32	text=16. Nov. 2026, 10:30 lines=1
+32 975 100 29	text=Abgesagt lines=1
+32 1020 245 32	text=23. Nov. 2026, 10:30 lines=1
+32 1056 192 32	text=Sitzung 2 von 6 lines=1
+32 1105 229 32	text=2. Dez. 2026, 10:30 lines=1
+32 1141 192 32	text=Sitzung 3 von 6 lines=1
+171 74 59 20	text=Rücken lines=1
+# germanLight
+16 128 370 251	id=series.detail.summary role=other
+32 146 54 18	role=staticText label=2 von 6
+98 152 218 6	role=progressIndicator label=2 von 6 value=0.33333334
+324 144 46 22	role=other label=Läuft
+32 178 186 14	role=staticText label=Praxis B, Gültig bis 28. Feb. 2027
+32 205 338 18	role=staticText label=Stattgefunden, 2
+32 227 338 18	role=staticText label=Geplant, 1
+32 249 338 18	role=staticText label=Abgesagt, 1
+32 271 338 18	role=staticText label=Übrig, 3
+32 293 338 18	role=staticText label=Verordnet von, Dr. A
+32 315 338 18	role=staticText label=Erkrankungen, Rückenschmerzen und Migräne
+32 345 61 18	role=staticText label=Morgens
+16 403 370 20	role=staticText label=Sitzungen heading=True
+16 431 370 240	id=series.detail.sessions role=other
+32 439 338 44	id=series.detail.session.v1 role=staticText label=9. Nov. 2026, 10:30, Sitzung 1 von 6
+32 499 338 44	id=series.detail.session.v2 role=staticText label=16. Nov. 2026, 10:30, Abgesagt
+32 559 338 44	id=series.detail.session.v3 role=staticText label=23. Nov. 2026, 10:30, Sitzung 2 von 6
+32 619 338 44	id=series.detail.session.v4 role=staticText label=2. Dez. 2026, 10:30, Sitzung 3 von 6
+171 74 59 20	role=staticText label=Rücken heading=True
+16 62 44 44	id=BackButton role=button label=Zurück actionable=True
+342 62 44 44	id=series.detail.menu role=button label=Mehr actionable=True
+32 146 54 18	text=2 von 6 lines=1
+332 148 30 14	text=Läuft lines=1
+32 178 186 14	text=Praxis B, Gültig bis 28. Feb. 2027 lines=1
+32 205 101 18	text=Stattgefunden lines=1
+360 205 10 18	text=2 lines=1
+32 227 55 18	text=Geplant lines=1
+360 227 10 18	text=1 lines=1
+32 249 68 18	text=Abgesagt lines=1
+360 249 10 18	text=1 lines=1
+32 271 39 18	text=Übrig lines=1
+360 271 10 18	text=3 lines=1
+32 293 100 18	text=Verordnet von lines=1
+335 293 35 18	text=Dr. A lines=1
+32 315 98 18	text=Erkrankungen lines=1
+142 315 228 18	text=Rückenschmerzen und Migräne lines=1
+32 345 61 18	text=Morgens lines=1
+16 403 370 20	text=Sitzungen lines=1
+32 452 136 18	text=9. Nov. 2026, 10:30 lines=1
+258 452 112 18	text=Sitzung 1 von 6 lines=1
+32 504 142 18	text=16. Nov. 2026, 10:30 lines=1
+32 524 54 14	text=Abgesagt lines=1
+32 572 145 18	text=23. Nov. 2026, 10:30 lines=1
+258 572 112 18	text=Sitzung 2 von 6 lines=1
+32 632 136 18	text=2. Dez. 2026, 10:30 lines=1
+258 632 112 18	text=Sitzung 3 von 6 lines=1
+171 74 59 20	text=Rücken lines=1
+# koreanLight
+16 128 370 282	id=series.detail.summary role=other
+32 146 69 22	role=staticText label=6회 중 2회
+113 154 196 6	role=progressIndicator label=6회 중 2회 value=0.33333334
+317 144 53 26	role=other label=진행 중
+32 182 192 18	role=staticText label=Praxis B, 2027년 2월 28일까지 유효
+32 212 338 22	role=staticText label=방문함, 2
+32 238 338 22	role=staticText label=예정, 1
+32 264 338 22	role=staticText label=취소됨, 1
+32 290 338 22	role=staticText label=남음, 3
+32 316 338 22	role=staticText label=처방, Dr. A
+32 342 338 22	role=staticText label=질환, Rückenschmerzen 및 Migräne
+32 376 61 18	role=staticText label=Morgens
+16 434 370 25	role=staticText label=회차 heading=True
+16 467 370 240	id=series.detail.sessions role=other
+32 475 338 44	id=series.detail.session.v1 role=staticText label=2026년 11월 9일 오전 10:30, 6회 중 1회차
+32 535 338 44	id=series.detail.session.v2 role=staticText label=2026년 11월 16일 오전 10:30, 취소됨
+32 595 338 44	id=series.detail.session.v3 role=staticText label=2026년 11월 23일 오전 10:30, 6회 중 2회차
+32 655 338 44	id=series.detail.session.v4 role=staticText label=2026년 12월 2일 오전 10:30, 6회 중 3회차
+171 74 59 20	role=staticText label=Rücken heading=True
+16 62 44 44	id=BackButton role=button label=뒤로 actionable=True
+342 62 44 44	id=series.detail.menu role=button label=더 보기 actionable=True
+32 146 69 22	text=6회 중 2회 lines=1
+325 148 37 18	text=진행 중 lines=1
+32 182 192 18	text=Praxis B, 2027년 2월 28일까지 유효 lines=1
+32 212 42 22	text=방문함 lines=1
+360 215 10 18	text=2 lines=1
+32 238 28 22	text=예정 lines=1
+360 241 10 18	text=1 lines=1
+32 264 42 22	text=취소됨 lines=1
+360 267 10 18	text=1 lines=1
+32 290 28 22	text=남음 lines=1
+360 293 10 18	text=3 lines=1
+32 316 28 22	text=처방 lines=1
+335 319 35 18	text=Dr. A lines=1
+32 342 28 22	text=질환 lines=1
+156 342 214 22	text=Rückenschmerzen 및 Migräne lines=1
+32 376 61 18	text=Morgens lines=1
+16 434 370 25	text=회차 lines=1
+32 486 181 22	text=2026년 11월 9일 오전 10:30 lines=1
+288 486 82 22	text=6회 중 1회차 lines=1
+32 536 187 22	text=2026년 11월 16일 오전 10:30 lines=1
+32 560 34 18	text=취소됨 lines=1
+32 606 190 22	text=2026년 11월 23일 오전 10:30 lines=1
+288 606 82 22	text=6회 중 2회차 lines=1
+32 666 184 22	text=2026년 12월 2일 오전 10:30 lines=1
+288 666 82 22	text=6회 중 3회차 lines=1
+171 74 59 20	text=Rücken lines=1

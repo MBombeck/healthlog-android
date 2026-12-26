@@ -1,0 +1,60 @@
+# englishDark
+16 128 370 159	id=MeasurementRemindersScreen.empty role=other
+133 191 136 20	role=staticText label=No reminders yet heading=True
+41 223 320 48	id=MeasurementRemindersScreen.empty.create role=button label=Create reminder actionable=True
+16 303 370 20	id=series.section role=other
+16 311 264 20	role=staticText label=Treatment series heading=True
+288 299 98 44	id=series.add role=button label=New series actionable=True
+182 74 38 20	role=staticText label=Care heading=True
+16 62 44 44	id=BackButton role=button label=Back actionable=True
+342 62 44 44	id=MeasurementRemindersScreen.create role=button label=Create reminder actionable=True
+133 191 136 20	text=No reminders yet lines=1
+150 237 128 20	text=Create reminder lines=1
+16 311 264 20	text=Treatment series lines=1
+306 312 80 18	text=New series lines=1
+182 74 38 20	text=Care lines=1
+# germanLargestFont
+16 128 370 173	id=MeasurementRemindersScreen.empty role=other
+36 191 330 35	role=staticText label=Noch keine Erinnerungen heading=True
+41 237 320 48	id=MeasurementRemindersScreen.empty.create role=button label=Erinnerung anlegen actionable=True
+16 317 370 83	id=series.section role=other
+16 325 370 35	role=staticText label=Behandlungsserien heading=True
+16 364 370 44	id=series.add role=button label=Neue Serie actionable=True
+164 74 73 20	role=staticText label=Vorsorge heading=True
+16 62 44 44	id=BackButton role=button label=Zurück actionable=True
+342 62 44 44	id=MeasurementRemindersScreen.create role=button label=Erinnerung anlegen actionable=True
+36 191 330 35	text=Noch keine Erinnerungen lines=1
+73 244 255 35	text=Erinnerung anlegen lines=1
+16 325 370 35	text=Behandlungsserien lines=1
+150 370 134 32	text=Neue Serie lines=1
+164 74 73 20	text=Vorsorge lines=1
+# germanLight
+16 128 370 159	id=MeasurementRemindersScreen.empty role=other
+101 191 200 20	role=staticText label=Noch keine Erinnerungen heading=True
+41 223 320 48	id=MeasurementRemindersScreen.empty.create role=button label=Erinnerung anlegen actionable=True
+16 303 370 20	id=series.section role=other
+16 311 265 20	role=staticText label=Behandlungsserien heading=True
+289 299 97 44	id=series.add role=button label=Neue Serie actionable=True
+164 74 73 20	role=staticText label=Vorsorge heading=True
+16 62 44 44	id=BackButton role=button label=Zurück actionable=True
+342 62 44 44	id=MeasurementRemindersScreen.create role=button label=Erinnerung anlegen actionable=True
+101 191 200 20	text=Noch keine Erinnerungen lines=1
+137 237 155 20	text=Erinnerung anlegen lines=1
+16 311 265 20	text=Behandlungsserien lines=1
+307 312 79 18	text=Neue Serie lines=1
+164 74 73 20	text=Vorsorge lines=1
+# koreanLight
+16 128 370 164	id=MeasurementRemindersScreen.empty role=other
+134 191 134 25	role=staticText label=아직 알림이 없어요 heading=True
+41 228 320 48	id=MeasurementRemindersScreen.empty.create role=button label=알림 만들기 actionable=True
+16 308 370 25	id=series.section role=other
+16 316 267 25	role=staticText label=치료 과정 heading=True
+291 306 95 44	id=series.add role=button label=새 치료 과정 actionable=True
+152 71 98 25	role=staticText label=건강검진 알림 heading=True
+16 62 44 44	id=BackButton role=button label=뒤로 actionable=True
+342 62 44 44	id=MeasurementRemindersScreen.create role=button label=알림 만들기 actionable=True
+134 191 134 25	text=아직 알림이 없어요 lines=1
+173 239 83 25	text=알림 만들기 lines=1
+16 316 267 25	text=치료 과정 lines=1
+309 317 77 22	text=새 치료 과정 lines=1
+152 71 98 25	text=건강검진 알림 lines=1

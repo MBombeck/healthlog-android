@@ -1,0 +1,112 @@
+# germanLight
+16 128 370 254	id=visit.next role=other
+32 144 338 18	role=staticText label=Nächster Termin heading=True
+32 186 338 44	id=visit.next.when role=staticText label=8. Dez. 2026, 10:30, Praxis A, Innere Medizin
+32 238 296 14	id=visit.next.since role=staticText label=Seit deinem letzten Termin bei Dr. A am 1. Aug. 2026
+32 263 338 103	id=visit.next.notable role=other
+32 271 338 15	role=staticText label=Auffälliges seither heading=True
+32 278 338 44	role=other label=2. Nov. 2026, Dosis von Lisinopril geändert
+32 322 338 44	role=other label=12. Nov. 2026, Blutdruck: höchster Tageswert seit August 2026
+32 414 338 107	id=vorsorge.card.openDetail.weight role=button label=Gewicht, Alle 7 Tage actionable=True
+32 537 338 44	id=vorsorge.card.measureNow role=button label=Jetzt messen, Weight actionable=True
+32 597 165 44	id=vorsorge.card.action.skip role=button label=Überspringen, Weight actionable=True
+205 597 165 44	id=vorsorge.card.action.snooze role=button label=Verschieben, Weight actionable=True
+32 689 338 107	id=vorsorge.card.openDetail.teeth role=button label=Alle 180 Tage actionable=True
+32 811 338 44	id=vorsorge.card.markDone role=button label=Als erledigt markieren, Zahnkontrolle actionable=True
+32 871 165 44	id=vorsorge.card.action.skip role=button label=Überspringen, Zahnkontrolle actionable=True
+205 871 165 44	id=vorsorge.card.action.snooze role=button label=Verschieben, Zahnkontrolle actionable=True
+32 963 338 133	id=vorsorge.card.openDetail.mood role=button label=PHQ-9-Screening, Eigener Rhythmus, Coach, Verschoben bis 10. Dez., Deaktiviert actionable=True
+32 1112 338 44	id=vorsorge.card.checkIn role=button label=Check-in starten, PHQ-9 actionable=True
+32 1172 165 44	id=vorsorge.card.action.skip role=button label=Überspringen, PHQ-9 actionable=True
+205 1172 165 44	id=vorsorge.card.action.snooze role=button label=Verschieben, PHQ-9 actionable=True
+16 1248 57 22	id=sources.vorsorge role=button label=Quellen und Methode actionable=True
+16 1287 370 296	id=series.section role=other
+16 1295 265 20	role=staticText label=Behandlungsserien heading=True
+289 1283 97 44	id=series.add role=button label=Neue Serie actionable=True
+16 1323 370 146	id=series.card.series-1 role=button label=Läuft actionable=True heading=True
+98 1392 272 6	role=progressIndicator label=2 von 6 value=0.33333334
+16 1485 370 98	id=series.card.series-2 role=button label=Abgeschlossen actionable=True heading=True
+164 74 73 20	role=staticText label=Vorsorge heading=True
+16 62 44 44	id=BackButton role=button label=Zurück actionable=True
+342 62 44 44	id=MeasurementRemindersScreen.create role=button label=Erinnerung anlegen actionable=True
+24 519 354 18	role=staticText label=Nächste Fälligkeit, In 181 Tagen
+24 541 354 18	role=staticText label=Zuletzt erledigt, 30. Nov. 2026
+24 575 354 48	id=vorsorge.detail.markDone role=button label=Als erledigt markieren actionable=True
+24 639 173 48	id=vorsorge.detail.skip role=button label=Überspringen actionable=True
+205 639 173 48	id=vorsorge.detail.snooze role=button label=Verschieben actionable=True
+24 703 354 18	role=staticText label=Ort, Praxis A
+24 737 354 162	id=vorsorge.detail.history role=other
+40 753 322 18	role=staticText label=Verlauf heading=True
+40 795 322 44	role=staticText label=Erledigt, Manuell erfasst, Pünktlich, 20. Mai 2026
+40 839 322 44	role=staticText label=Übersprungen, In der App übersprungen, Verspätet, 1. Mai 2026
+146 465 109 20	role=staticText label=Zahnkontrolle heading=True
+32 144 338 18	text=Nächster Termin lines=1
+32 191 136 18	text=8. Dez. 2026, 10:30 lines=1
+32 211 136 14	text=Praxis A, Innere Medizin lines=1
+32 238 296 14	text=Seit deinem letzten Termin bei Dr. A am 1. Aug. 2026 lines=1
+32 271 338 15	text=Auffälliges seither lines=1
+32 283 204 18	text=Dosis von Lisinopril geändert lines=1
+32 303 73 14	text=2. Nov. 2026 lines=1
+32 327 338 18	text=Blutdruck: höchster Tageswert seit August 2026 lines=1
+32 347 78 14	text=12. Nov. 2026 lines=1
+32 414 56 20	text=Weight lines=1
+40 450 48 14	text=Gewicht lines=1
+108 450 65 14	text=Alle 7 Tage lines=1
+32 481 125 18	text=Nächste Fälligkeit lines=1
+295 481 75 18	text=In 2 Tagen lines=1
+32 503 107 18	text=Zuletzt erledigt lines=1
+267 503 103 18	text=25. Nov. 2026 lines=1
+168 550 91 18	text=Jetzt messen lines=1
+80 610 94 18	text=Überspringen lines=1
+259 610 86 18	text=Verschieben lines=1
+32 689 109 20	text=Zahnkontrolle lines=1
+40 725 79 14	text=Alle 180 Tage lines=1
+32 755 125 18	text=Nächste Fälligkeit lines=1
+276 755 94 18	text=In 181 Tagen lines=1
+32 777 107 18	text=Zuletzt erledigt lines=1
+267 777 103 18	text=30. Nov. 2026 lines=1
+140 824 150 18	text=Als erledigt markieren lines=1
+80 884 94 18	text=Überspringen lines=1
+259 884 86 18	text=Verschieben lines=1
+32 963 54 20	text=PHQ-9 lines=1
+40 1000 104 14	text=PHQ-9-Screening lines=1
+164 1000 107 14	text=Eigener Rhythmus lines=1
+308 1000 38 14	text=Coach lines=1
+40 1026 141 14	text=Verschoben bis 10. Dez. lines=1
+201 1026 65 14	text=Deaktiviert lines=1
+32 1056 125 18	text=Nächste Fälligkeit lines=1
+285 1056 85 18	text=In 10 Tagen lines=1
+32 1078 107 18	text=Zuletzt erledigt lines=1
+355 1078 15 18	text=— lines=1
+159 1125 114 18	text=Check-in starten lines=1
+80 1185 94 18	text=Überspringen lines=1
+259 1185 86 18	text=Verschieben lines=1
+30 1252 43 14	text=Quellen lines=1
+16 1295 265 20	text=Behandlungsserien lines=1
+307 1296 79 18	text=Neue Serie lines=1
+32 1339 268 20	text=Rücken lines=1
+332 1344 30 14	text=Läuft lines=1
+32 1386 54 18	text=2 von 6 lines=1
+32 1412 57 18	text=Praxis B lines=1
+32 1438 160 14	text=Nächste 2. Dez. 2026, 10:30 lines=1
+32 1501 207 20	text=Lymphdrainage lines=1
+271 1506 91 14	text=Abgeschlossen lines=1
+32 1548 101 18	text=Sitzungen: 12 lines=1
+164 74 73 20	text=Vorsorge lines=1
+24 519 125 18	text=Nächste Fälligkeit lines=1
+284 519 94 18	text=In 181 Tagen lines=1
+24 541 107 18	text=Zuletzt erledigt lines=1
+275 541 103 18	text=30. Nov. 2026 lines=1
+127 589 175 20	text=Als erledigt markieren lines=1
+69 653 109 20	text=Überspringen lines=1
+256 653 100 20	text=Verschieben lines=1
+24 703 23 18	text=Ort lines=1
+319 703 59 18	text=Praxis A lines=1
+40 753 322 18	text=Verlauf lines=1
+40 800 55 18	text=Erledigt lines=1
+40 820 145 14	text=Manuell erfasst, Pünktlich lines=1
+266 808 96 18	text=20. Mai 2026 lines=1
+40 844 101 18	text=Übersprungen lines=1
+40 864 201 14	text=In der App übersprungen, Verspätet lines=1
+276 852 86 18	text=1. Mai 2026 lines=1
+146 465 109 20	text=Zahnkontrolle lines=1

@@ -1,0 +1,60 @@
+# englishDark
+24 519 354 18	id=dashboard.intakesSheet.subtitle role=staticText label=Today, 1 of 3 still open
+40 561 322 44	id=dashboard.intakesSheet.row.t-nap-2 role=button label=Naproxen, 250 mg, 8:00 PM, Not yet taken, tap to mark as taken actionable=True
+40 621 322 44	id=dashboard.intakesSheet.row.t-lis role=staticText label=Lisinopril, 10 mg, 8:00 AM, Taken
+40 681 322 44	id=dashboard.intakesSheet.row.t-nap-1 role=staticText label=Naproxen, 250 mg, 8:00 AM, Taken
+130 465 142 20	role=staticText label=Upcoming intakes heading=True
+24 453 44 44	id=hl.sheet.close role=button label=Close actionable=True
+24 519 354 18	text=Today, 1 of 3 still open lines=1
+78 566 68 18	text=Naproxen lines=1
+78 586 96 14	text=250 mg, 8:00 PM lines=1
+78 626 64 18	text=Lisinopril lines=1
+78 646 88 14	text=10 mg, 8:00 AM lines=1
+78 686 68 18	text=Naproxen lines=1
+78 706 97 14	text=250 mg, 8:00 AM lines=1
+130 465 142 20	text=Upcoming intakes lines=1
+# germanLargestFont
+24 519 354 32	id=dashboard.intakesSheet.subtitle role=staticText label=Heute, 1 von 3 noch offen
+40 575 322 148	id=dashboard.intakesSheet.row.t-nap-2 role=button label=Naproxen, 250 mg, 20:00, Noch nicht genommen, antippen zum Markieren actionable=True
+40 739 322 148	id=dashboard.intakesSheet.row.t-lis role=staticText label=Lisinopril, 10 mg, 08:00, Genommen
+40 903 322 148	id=dashboard.intakesSheet.row.t-nap-1 role=staticText label=Naproxen, 250 mg, 08:00, Genommen
+122 465 158 20	role=staticText label=Nächste Einnahmen heading=True
+24 453 44 44	id=hl.sheet.close role=button label=Schließen actionable=True
+24 519 354 32	text=Heute, 1 von 3 noch offen lines=1
+40 612 115 32	text=Naproxen lines=1
+40 647 154 29	text=250 mg, 20:00 lines=1
+40 776 108 32	text=Lisinopril lines=1
+40 811 136 29	text=10 mg, 08:00 lines=1
+40 940 115 32	text=Naproxen lines=1
+40 975 154 29	text=250 mg, 08:00 lines=1
+122 465 158 20	text=Nächste Einnahmen lines=1
+# germanLight
+24 519 354 18	id=dashboard.intakesSheet.subtitle role=staticText label=Heute, 1 von 3 noch offen
+40 561 322 44	id=dashboard.intakesSheet.row.t-nap-2 role=button label=Naproxen, 250 mg, 20:00, Noch nicht genommen, antippen zum Markieren actionable=True
+40 621 322 44	id=dashboard.intakesSheet.row.t-lis role=staticText label=Lisinopril, 10 mg, 08:00, Genommen
+40 681 322 44	id=dashboard.intakesSheet.row.t-nap-1 role=staticText label=Naproxen, 250 mg, 08:00, Genommen
+122 465 158 20	role=staticText label=Nächste Einnahmen heading=True
+24 453 44 44	id=hl.sheet.close role=button label=Schließen actionable=True
+24 519 354 18	text=Heute, 1 von 3 noch offen lines=1
+78 566 68 18	text=Naproxen lines=1
+78 586 83 14	text=250 mg, 20:00 lines=1
+78 626 64 18	text=Lisinopril lines=1
+78 646 74 14	text=10 mg, 08:00 lines=1
+78 686 68 18	text=Naproxen lines=1
+78 706 84 14	text=250 mg, 08:00 lines=1
+122 465 158 20	text=Nächste Einnahmen lines=1
+# koreanLight
+24 519 354 22	id=dashboard.intakesSheet.subtitle role=staticText label=오늘, 3개 중 1개 남음
+40 565 322 44	id=dashboard.intakesSheet.row.t-nap-2 role=button label=Naproxen, 250 mg, 오후 8:00, 아직 복용하지 않음, 탭하면 복용함으로 표시해요 actionable=True
+40 625 322 44	id=dashboard.intakesSheet.row.t-lis role=staticText label=Lisinopril, 10 mg, 오전 8:00, 복용함
+40 685 322 44	id=dashboard.intakesSheet.row.t-nap-1 role=staticText label=Naproxen, 250 mg, 오전 8:00, 복용함
+160 462 83 25	role=staticText label=예정된 복용 heading=True
+24 453 44 44	id=hl.sheet.close role=button label=닫기 actionable=True
+24 519 354 22	text=오늘, 3개 중 1개 남음 lines=1
+78 568 68 18	text=Naproxen lines=1
+78 588 102 18	text=250 mg, 오후 8:00 lines=1
+78 628 64 18	text=Lisinopril lines=1
+78 648 93 18	text=10 mg, 오전 8:00 lines=1
+78 688 68 18	text=Naproxen lines=1
+78 708 102 18	text=250 mg, 오전 8:00 lines=1
+160 462 83 25	text=예정된 복용 lines=1

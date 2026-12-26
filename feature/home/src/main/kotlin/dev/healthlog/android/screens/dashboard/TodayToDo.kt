@@ -1,6 +1,5 @@
 package dev.healthlog.android.screens.dashboard
 
-import androidx.compose.animation.animateContentSize
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -25,6 +24,7 @@ import dev.healthlog.android.designsystem.HLSpace
 import dev.healthlog.android.designsystem.HLSwipeAction
 import dev.healthlog.android.designsystem.HlSwipeActions
 import dev.healthlog.android.designsystem.LocalDynamicTypeSize
+import dev.healthlog.android.designsystem.hlAnimatesSize
 import dev.healthlog.android.designsystem.hlAnimation
 import dev.healthlog.android.designsystem.hlPressable
 import dev.healthlog.android.designsystem.localizedString
@@ -143,7 +143,7 @@ fun TodayMorningToDoCard(
     if (entries.isEmpty()) return
     var expanded by rememberSaveable { mutableStateOf(false) }
     Column(modifier.testTag("dashboard.morning.toDo"), verticalArrangement = Arrangement.spacedBy(HLSpace.xs), horizontalAlignment = Alignment.CenterHorizontally) {
-        HLCard(modifier = Modifier.animateContentSize(hlAnimation(swiftUISmooth(0.3, visibilityThreshold = IntSize(1, 1))))) {
+        HLCard(modifier = Modifier.hlAnimatesSize(hlAnimation(swiftUISmooth(0.3, visibilityThreshold = IntSize(1, 1))))) {
             HLHomeCardStack(title) {
                 Column(verticalArrangement = Arrangement.spacedBy(HLLayout.homeRowSpacing)) {
                     for (row in TodayMorningPresentation.identifiedToDoEntries(entries, expanded)) {

@@ -1,5 +1,7 @@
 package dev.healthlog.android.screens.dashboard
 
+import androidx.compose.ui.graphics.Color
+import dev.healthlog.android.designsystem.HLColor
 import dev.healthlog.android.models.IntakeStatus
 import dev.healthlog.android.models.Medication
 import dev.healthlog.android.models.MedicationIntake
@@ -77,6 +79,19 @@ class AnstehendeEinnahmenSheetTests : RuleTest() {
         assertEquals(Triple("forward.end", HLTrailingTint.secondary, "med.dose.state.skipped"), sign(IntakeStatus.skipped))
         assertEquals(Triple("exclamationmark.triangle", HLTrailingTint.statusBad, "med.dose.state.missed"), sign(IntakeStatus.missed))
         assertEquals(Triple("questionmark.circle", HLTrailingTint.tertiary, "dashboard.intakesSheet.status.unknown"), sign(IntakeStatus.unknown))
+    }
+
+    /** From `IntakeRow.detail`: an overdue dose says so in its line and turns amber there. */
+    @Test
+    fun `what warns in the line is written in the colour that warns`() {
+        fun colored(status: IntakeStatus, late: Boolean = false, overdue: Boolean = false): List<Pair<String, Color>> {
+            val row = AnstehendeEinnahmenSheet.SheetRow(intake("a", at(8), status), medication(), "08:00", isOverdue = overdue, isFutureTaken = false)
+            val line = AnstehendeEinnahmenSheet.detail(row, TrailingPresentation.resolve(status, takenLate = late, isOverdue = overdue))
+            return line.spanStyles.map { line.text.substring(it.start, it.end) to it.item.color }
+        }
+        assertEquals(listOf("08:00" to HLColor.statusWarn, MedicationDosePhase.overdue.title to HLColor.statusWarn), colored(IntakeStatus.pending, overdue = true))
+        assertEquals(listOf(MedicationDosePhase.takenLate.title to HLColor.statusWarn), colored(IntakeStatus.taken, late = true))
+        assertEquals(emptyList<Pair<String, Color>>(), colored(IntakeStatus.pending) + colored(IntakeStatus.taken))
     }
 
     @Test

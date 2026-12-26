@@ -122,6 +122,7 @@ platform/src/main/**/services/HealthConnectSync.kt: Health Connect behind Health
 platform/src/main/**/services/HealthPrivacyActivity.kt: Health Connect asks for a page about privacy
 platform/src/main/**/services/HealthSyncNotification.kt: what the sync says outside of the app
 core/src/main/**/util/LocalizedStandardCompare.kt: String.localizedStandardCompare
+designsystem/src/main/**/AnimatesSize.kt: .animation(_:value:) around cards, without cutting off their shadow
 feature/home/src/main/**/dashboard/DashboardDoors.kt: the pages of other modules the start page opens; the app joins them
 feature/home/src/main/**/dashboard/Redacted.kt: .redacted(reason:)
 feature/home/src/main/**/dashboard/TapHint.kt: .accessibilityHint of a button

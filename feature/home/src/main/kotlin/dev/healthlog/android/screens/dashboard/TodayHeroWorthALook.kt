@@ -1,6 +1,5 @@
 package dev.healthlog.android.screens.dashboard
 
-import androidx.compose.animation.animateContentSize
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -42,6 +41,7 @@ import dev.healthlog.android.designsystem.PlainButtonStyle
 import dev.healthlog.android.designsystem.Text
 import dev.healthlog.android.designsystem.font
 import dev.healthlog.android.designsystem.foregroundStyle
+import dev.healthlog.android.designsystem.hlAnimatesSize
 import dev.healthlog.android.designsystem.hlAnimation
 import dev.healthlog.android.designsystem.hlPressable
 import dev.healthlog.android.designsystem.swiftUISmooth
@@ -92,7 +92,7 @@ fun TodayHeroWorthALookSection(
     if (!TodayHeroWorthALookSection.isShown(items)) return
     HlContainerGap(HLLayout.cardGap) {
         Column(
-            modifier.testTag("dashboard.todayHero.worthALook").animateContentSize(hlAnimation(swiftUISmooth(0.3, visibilityThreshold = IntSize(1, 1)))),
+            modifier.testTag("dashboard.todayHero.worthALook").hlAnimatesSize(hlAnimation(swiftUISmooth(0.3, visibilityThreshold = IntSize(1, 1)))),
             verticalArrangement = Arrangement.spacedBy(HLLayout.cardGap),
         ) {
             HLSectionHeader(TodayHeroCopy.worthALook, Modifier.redactable(), rank = HLSectionRank.area)

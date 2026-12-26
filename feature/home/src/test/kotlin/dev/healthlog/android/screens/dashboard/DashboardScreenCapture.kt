@@ -1,5 +1,9 @@
 package dev.healthlog.android.screens.dashboard
 
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.SemanticsActions
+import androidx.compose.ui.semantics.SemanticsProperties
 import androidx.compose.ui.test.junit4.ComposeContentTestRule
 import androidx.compose.ui.test.onAllNodesWithContentDescription
 import androidx.compose.ui.test.onAllNodesWithTag
@@ -18,12 +22,19 @@ import dev.healthlog.android.screens.insights.bloodpressureweek.BloodPressureWee
 import dev.healthlog.android.screens.tap
 import dev.healthlog.android.screens.waitFor
 import dev.healthlog.android.screens.waitForTag
+import dev.healthlog.android.screens.waitForText
 import dev.healthlog.android.stores.SyncAttention
 import dev.healthlog.android.stores.SyncSlotGlyph
 import dev.healthlog.android.testing.capture.CaptureVariant
 import dev.healthlog.android.testing.capture.settle
+import dev.healthlog.android.util.UserDefaults
 import dev.healthlog.android.util.localized
+import dev.healthlog.android.widgetshared.MedicationCapabilities
+import dev.healthlog.android.widgetshared.MedicationCapability
+import dev.healthlog.android.widgetshared.MedicationDosePhase
 import kotlinx.coroutines.runBlocking
+import org.junit.Assert.assertEquals
+import org.junit.Assert.assertTrue
 import org.junit.Test
 
 /** The start page in its states. The time is Monday, 30 November 2026, 10:41. */
@@ -123,6 +134,48 @@ class DashboardScreenCapture(variant: CaptureVariant) : HomeCapture(variant) {
     fun intakesEmpty() = screen("dashboard-intakes-empty", HomeWorld(HomeWorld.Mode.empty), content = { world ->
         Sheet(true, {}) { AnstehendeEinnahmenSheet(world.container.medicationsStore) }
     }) { waitForTag("dashboard.intakesSheet.empty") }
+
+    /** One overdue, one to come, one taken late: the words that warn stand in the colour that warns, and each open row says whose dose it records. */
+    @Test
+    fun intakesOverdue() {
+        val name = "dashboard-intakes-overdue"
+        val world = HomeWorld().apply { lisIsLate = true }
+        // The server resolves the state of a dose, as its version says.
+        MedicationCapabilities.record(MedicationCapability.entries.toSet(), UserDefaults.standard)
+        screen(name, world, content = {
+            LaunchedEffect(Unit) { it.container.medicationsStore.load() }
+            Sheet(true, {}) { AnstehendeEinnahmenSheet(it.container.medicationsStore) }
+        }) {
+            waitForTag("dashboard.intakesSheet.row.t-nap-1")
+            waitForText(localized("dashboard.intakesSheet.subtitle.count", 2, 3))
+            settle()
+            val open = onNodeWithTag("dashboard.intakesSheet.row.t-nap-1").fetchSemanticsNode().config
+            // A screen reader says the description and leaves out the texts below it.
+            val said = open[SemanticsProperties.ContentDescription].single()
+            assertTrue(said, said.startsWith("Naproxen, 250 mg, ") && MedicationDosePhase.overdue.title in said)
+            assertEquals(Role.Button to localized("Mark as taken"), open[SemanticsProperties.Role] to open[SemanticsActions.OnClick].label)
+            assertTrue(SemanticsActions.OnClick !in onNodeWithTag("dashboard.intakesSheet.row.t-lis").fetchSemanticsNode().config)
+            assertEquals("one stop for each open dose", 0, onAllNodesWithTag("dashboard.intakesSheet.action.t-nap-1").fetchSemanticsNodes().size)
+        }
+    }
+
+    /** The tap of a finger on the ring and that of a screen reader on the row are the same dose. */
+    @Test
+    fun intakesMarked() {
+        val world = HomeWorld()
+        MedicationCapabilities.record(MedicationCapability.entries.toSet(), UserDefaults.standard)
+        screen("dashboard-intakes-marked", world, content = {
+            LaunchedEffect(Unit) { it.container.medicationsStore.load() }
+            Sheet(true, {}) { AnstehendeEinnahmenSheet(it.container.medicationsStore) }
+        }) {
+            waitForText(localized("dashboard.intakesSheet.subtitle.count", 2, 3))
+            settle()
+            onNodeWithTag("dashboard.intakesSheet.action.t-nap-1", useUnmergedTree = true).performClick()
+            waitFor { world.asked.any { it.method != "GET" && it.path.startsWith("/api/medications") } }
+            waitForText(localized("dashboard.intakesSheet.subtitle.count", 1, 3))
+            settle()
+        }
+    }
 
     /** The start of a week of blood pressure, which the server refused. */
     @Test

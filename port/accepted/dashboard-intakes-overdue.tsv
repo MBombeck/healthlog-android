@@ -1,0 +1,60 @@
+# englishDark
+24 519 354 18	id=dashboard.intakesSheet.subtitle role=staticText label=Today, 2 of 3 still open
+40 561 322 44	id=dashboard.intakesSheet.row.t-nap-1 role=button label=Naproxen, 250 mg, 8:00 AM, Overdue, Not yet taken, tap to mark as taken actionable=True
+40 621 322 44	id=dashboard.intakesSheet.row.t-nap-2 role=button label=Naproxen, 250 mg, 8:00 PM, Not yet taken, tap to mark as taken actionable=True
+40 681 322 44	id=dashboard.intakesSheet.row.t-lis role=staticText label=Lisinopril, 10 mg, 8:00 AM, Taken late
+130 465 142 20	role=staticText label=Upcoming intakes heading=True
+24 453 44 44	id=hl.sheet.close role=button label=Close actionable=True
+24 519 354 18	text=Today, 2 of 3 still open lines=1
+78 566 68 18	text=Naproxen lines=1
+78 586 152 14	text=250 mg, 8:00 AM, Overdue lines=1
+78 626 68 18	text=Naproxen lines=1
+78 646 96 14	text=250 mg, 8:00 PM lines=1
+78 686 64 18	text=Lisinopril lines=1
+78 706 152 14	text=10 mg, 8:00 AM, Taken late lines=1
+130 465 142 20	text=Upcoming intakes lines=1
+# germanLargestFont
+24 519 354 32	id=dashboard.intakesSheet.subtitle role=staticText label=Heute, 2 von 3 noch offen
+40 575 322 148	id=dashboard.intakesSheet.row.t-nap-1 role=button label=Naproxen, 250 mg, 08:00, Überfällig, Noch nicht genommen, antippen zum Markieren actionable=True
+40 739 322 148	id=dashboard.intakesSheet.row.t-nap-2 role=button label=Naproxen, 250 mg, 20:00, Noch nicht genommen, antippen zum Markieren actionable=True
+40 903 322 180	id=dashboard.intakesSheet.row.t-lis role=staticText label=Lisinopril, 10 mg, 08:00, Verspätet genommen
+122 465 158 20	role=staticText label=Nächste Einnahmen heading=True
+24 453 44 44	id=hl.sheet.close role=button label=Schließen actionable=True
+24 519 354 32	text=Heute, 2 von 3 noch offen lines=1
+40 612 115 32	text=Naproxen lines=1
+40 647 264 29	text=250 mg, 08:00, Überfällig lines=1
+40 776 115 32	text=Naproxen lines=1
+40 811 154 29	text=250 mg, 20:00 lines=1
+40 940 108 32	text=Lisinopril lines=1
+40 975 322 61	text=10 mg, 08:00, Verspätet genommen lines=2
+122 465 158 20	text=Nächste Einnahmen lines=1
+# germanLight
+24 519 354 18	id=dashboard.intakesSheet.subtitle role=staticText label=Heute, 2 von 3 noch offen
+40 561 322 44	id=dashboard.intakesSheet.row.t-nap-1 role=button label=Naproxen, 250 mg, 08:00, Überfällig, Noch nicht genommen, antippen zum Markieren actionable=True
+40 621 322 44	id=dashboard.intakesSheet.row.t-nap-2 role=button label=Naproxen, 250 mg, 20:00, Noch nicht genommen, antippen zum Markieren actionable=True
+40 681 322 44	id=dashboard.intakesSheet.row.t-lis role=staticText label=Lisinopril, 10 mg, 08:00, Verspätet genommen
+122 465 158 20	role=staticText label=Nächste Einnahmen heading=True
+24 453 44 44	id=hl.sheet.close role=button label=Schließen actionable=True
+24 519 354 18	text=Heute, 2 von 3 noch offen lines=1
+78 566 68 18	text=Naproxen lines=1
+78 586 145 14	text=250 mg, 08:00, Überfällig lines=1
+78 626 68 18	text=Naproxen lines=1
+78 646 83 14	text=250 mg, 20:00 lines=1
+78 686 64 18	text=Lisinopril lines=1
+78 706 201 14	text=10 mg, 08:00, Verspätet genommen lines=1
+122 465 158 20	text=Nächste Einnahmen lines=1
+# koreanLight
+24 519 354 22	id=dashboard.intakesSheet.subtitle role=staticText label=오늘, 3개 중 2개 남음
+40 565 322 44	id=dashboard.intakesSheet.row.t-nap-1 role=button label=Naproxen, 250 mg, 오전 8:00, 시간 지남, 아직 복용하지 않음, 탭하면 복용함으로 표시해요 actionable=True
+40 625 322 44	id=dashboard.intakesSheet.row.t-nap-2 role=button label=Naproxen, 250 mg, 오후 8:00, 아직 복용하지 않음, 탭하면 복용함으로 표시해요 actionable=True
+40 685 322 44	id=dashboard.intakesSheet.row.t-lis role=staticText label=Lisinopril, 10 mg, 오전 8:00, 늦게 복용함
+160 462 83 25	role=staticText label=예정된 복용 heading=True
+24 453 44 44	id=hl.sheet.close role=button label=닫기 actionable=True
+24 519 354 22	text=오늘, 3개 중 2개 남음 lines=1
+78 568 68 18	text=Naproxen lines=1
+78 588 157 18	text=250 mg, 오전 8:00, 시간 지남 lines=1
+78 628 68 18	text=Naproxen lines=1
+78 648 102 18	text=250 mg, 오후 8:00 lines=1
+78 688 64 18	text=Lisinopril lines=1
+78 708 159 18	text=10 mg, 오전 8:00, 늦게 복용함 lines=1
+160 462 83 25	text=예정된 복용 lines=1

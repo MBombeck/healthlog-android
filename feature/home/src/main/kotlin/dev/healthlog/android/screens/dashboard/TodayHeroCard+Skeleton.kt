@@ -20,7 +20,6 @@ object TodayHeroCopy {
     val worthALook: String get() = localized("daily.today.worthALook")
     val errorTitle: String get() = localized("daily.today.error")
     val retry: String get() = localized("daily.today.retry")
-    val dismiss: String get() = localized("Dismiss")
 
     fun ringLink(metric: String): String = localized("daily.today.ringLink", metric)
 
@@ -70,4 +69,5 @@ object TodayHeroSkeleton {
 }
 // inlined: hint, heroCard: inside TodayHeroSkeleton
 // inlined: local, localFormat: localized
+// omitted: dismiss: nothing shows it, not on iOS either
 // omitted: isShortWindow: the folded iPhone Duo and the windows of the iPad

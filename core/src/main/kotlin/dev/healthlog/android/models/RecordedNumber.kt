@@ -21,6 +21,9 @@ object RecordedNumber {
     const val convertedMinSignificantDigits = 3
     const val maxFractionDigits = 20
 
+    /** The most digits a bound somebody printed carries. */
+    const val printedLimitDigits = 6
+
     data class Precision(val value: Double, val fractionDigits: Int)
 
     /** [printed] is the figure on the report when [value] was converted from it. */
@@ -31,10 +34,26 @@ object RecordedNumber {
             val integerDigits = maxOf(1, shape(value).exponent + 1)
             significant = maxOf(shape(printed).digits, convertedMinSignificantDigits, integerDigits)
         }
-        val rounded = rounding(value, significantDigits = significant)
+        return precision(value, significantDigits = significant)
+    }
+
+    internal fun precision(value: Double, significantDigits: Int): Precision {
+        val rounded = rounding(value, significantDigits = significantDigits)
         val (digits, exponent) = shape(rounded)
         return Precision(rounded, (digits - 1 - exponent).coerceIn(0, maxFractionDigits))
     }
+
+    /**
+     * A limit beside a recorded number, with every digit it was given: "≤ 0.014"
+     * next to 0.013. One the server converted has no such digits (200 mg/dL is
+     * 5.17196793 mmol/L); it reads like a computed figure.
+     */
+    fun limitText(value: Double, fractionDigits: Int = 2, locale: Locale = Locale.getDefault()): String =
+        if (!value.isFinite() || value == 0.0 || shape(rounding(value, storedSignificantDigits)).digits <= printedLimitDigits) {
+            text(value, locale = locale)
+        } else {
+            statisticText(value, fractionDigits = fractionDigits, locale = locale)
+        }
 
     fun text(value: Double, printed: Double? = null, locale: Locale = Locale.getDefault()): String {
         val (rounded, fractionDigits) = precision(value, printed)

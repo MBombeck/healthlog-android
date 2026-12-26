@@ -104,3 +104,5 @@ fun YearOverYearRow(baseline: Double, delta: Double?, unit: String, fractionDigi
         if (delta != null) Text(YearOverYearRow.signed(delta, unit, fractionDigits), Modifier.alignByBaseline(), Font.hlCaption.monospacedDigit(), HLText.secondary)
     }
 }
+
+// inlined: comparison: baseline, delta and unit of YearOverYearRow

@@ -15,6 +15,7 @@ import dev.healthlog.android.services.APIClientProtocol
 import dev.healthlog.android.services.APIRequest
 import dev.healthlog.android.services.IdempotencyKey
 import dev.healthlog.android.util.HLError
+import java.util.concurrent.atomic.AtomicBoolean
 
 /**
  * The metrics a person defines, and their values. No module switches them off.
@@ -28,9 +29,19 @@ class CustomMetricsRepository(
 ) {
     // MARK: - Reads
 
-    suspend fun customMetrics(): ListCustomMetricsResponse {
-        suspend fun networkFetch(): ListCustomMetricsResponse = api.send(APIRequest.get<ListCustomMetricsResponse>("/api/custom-metrics"))
-        return swr?.fetchCachingFirst(CacheKey.CustomMetrics) { networkFetch() } ?: networkFetch()
+    suspend fun customMetrics(): ListCustomMetricsResponse = customMetricsAnswer().list
+
+    /** [isFresh]: the server was asked for it now. A stored list, or one another reader had under way, may be older than the values the caller holds. */
+    data class CustomMetricsAnswer(val list: ListCustomMetricsResponse, val isFresh: Boolean)
+
+    suspend fun customMetricsAnswer(): CustomMetricsAnswer {
+        val asked = AtomicBoolean(false)
+        suspend fun networkFetch(): ListCustomMetricsResponse {
+            asked.set(true)
+            return api.send(APIRequest.get<ListCustomMetricsResponse>("/api/custom-metrics"))
+        }
+        val list = swr?.fetchCachingFirst(CacheKey.CustomMetrics) { networkFetch() } ?: networkFetch()
+        return CustomMetricsAnswer(list, asked.get())
     }
 
     /** What is stored, however old. Asks nobody. */

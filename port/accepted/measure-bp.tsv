@@ -1,0 +1,206 @@
+# englishDark
+0 62 402 812	id=measure-sheet.save-error.banner role=other
+32 152 338 44	id=measure-sheet.recent-row.weight role=button label=Weight, 72.4 kg actionable=True
+32 212 338 44	id=measure-sheet.recent-row.glucose role=button label=Blood glucose, 97 mg/dL actionable=True
+32 272 338 44	id=measure-sheet.recent-row.bloodPressure role=button label=Blood pressure, 118/76 mmHg actionable=True selected=True
+32 332 338 44	id=measure-sheet.kind.picker role=other
+32 345 46 18	role=staticText label=Metric
+238 344 132 20	role=button label=Metric value=Blood pressure actionable=True
+16 408 370 15	role=staticText label=Value heading=True
+44 468 134 33	id=measure-sheet.systolic.field role=textField label=Systolic, mmHg actionable=True
+198 466 6 20	role=staticText label=/
+224 468 85 33	id=measure-sheet.diastolic.field role=textField label=Diastolic, mmHg actionable=True
+32 543 338 15	role=staticText label=Last 118/76 mmHg, today
+16 605 370 15	role=staticText label=Time heading=True
+32 641 338 34	id=measure-sheet.recordedAt.picker role=other
+32 649 85 18	role=staticText label=Recorded at
+147 641 128 34	role=button label=Nov 30, 2026 actionable=True
+279 641 91 34	role=button label=10:41 AM actionable=True
+16 712 370 15	role=staticText label=Note heading=True
+32 744 338 42	id=measure-sheet.note role=textField label=Optional actionable=True
+32 820 338 44	id=measure-sheet.save-and-next role=button label=Save and next, Next: Weight actionable=True
+146 90 110 20	role=staticText label=Measurement heading=True
+16 78 44 44	id=hl.sheet.close role=button label=Cancel actionable=True
+342 78 44 44	id=hl.sheet.confirm role=button label=Save actionable=True
+70 165 50 18	text=Weight lines=1
+315 165 55 18	text=72.4 kg lines=1
+70 225 100 18	text=Blood glucose lines=1
+301 225 69 18	text=97 mg/dL lines=1
+70 285 106 18	text=Blood pressure lines=1
+243 285 104 18	text=118/76 mmHg lines=1
+32 345 46 18	text=Metric lines=1
+238 344 116 20	text=Blood pressure lines=1
+16 408 370 15	text=Value lines=1
+32 439 44 14	text=Systolic lines=1
+44 468 134 33	lines=1
+44 468 134 33	text=120 lines=1
+198 466 6 20	text=/ lines=1
+212 439 48 14	text=Diastolic lines=1
+224 468 85 33	lines=1
+224 468 85 33	text=80 lines=1
+313 475 45 18	text=mmHg lines=1
+32 543 151 15	text=Last 118/76 mmHg, today lines=1
+16 605 370 15	text=Time lines=1
+32 649 85 18	text=Recorded at lines=1
+159 648 104 20	text=Nov 30, 2026 lines=1
+291 648 67 20	text=10:41 AM lines=1
+16 712 370 15	text=Note lines=1
+32 744 338 42	lines=1
+32 755 338 20	text=Optional lines=1
+70 825 100 18	text=Save and next lines=1
+70 845 72 14	text=Next: Weight lines=1
+146 90 110 20	text=Measurement lines=1
+# germanLargestFont
+0 62 402 812	id=measure-sheet.save-error.banner role=other
+32 152 338 106	id=measure-sheet.recent-row.weight role=button label=Gewicht, 72,4 kg actionable=True
+32 274 338 105	id=measure-sheet.recent-row.glucose role=button label=Blutzucker, 97 mg/dL actionable=True
+32 395 338 106	id=measure-sheet.recent-row.bloodPressure role=button label=Blutdruck, 118/76 mmHg actionable=True selected=True
+32 517 338 69	id=measure-sheet.kind.picker role=other
+32 517 76 32	role=staticText label=Metrik
+32 553 147 32	role=button label=Metrik value=Blutdruck actionable=True
+16 617 370 30	role=staticText label=Wert heading=True
+44 706 314 53	id=measure-sheet.systolic.field role=textField label=Systolisch, mmHg actionable=True
+44 817 232 53	id=measure-sheet.diastolic.field role=textField label=Diastolisch, mmHg actionable=True
+32 905 338 30	role=staticText label=Zuletzt 118/76 mmHg, heute
+16 974 370 30	role=staticText label=Zeitpunkt heading=True
+32 1020 338 79	id=measure-sheet.recordedAt.picker role=other
+32 1020 127 32	role=staticText label=Erfasst am
+32 1056 200 43	role=button label=30. Nov. 2026 actionable=True
+236 1056 86 43	role=button label=10:41 actionable=True
+16 1131 370 30	role=staticText label=Notiz heading=True
+32 1177 338 72	id=measure-sheet.note role=textField label=Optional actionable=True
+32 1281 338 114	id=measure-sheet.save-and-next role=button label=Speichern und weiter, Weiter mit Gewicht actionable=True
+161 90 79 20	role=staticText label=Messwert heading=True
+16 78 44 44	id=hl.sheet.close role=button label=Abbrechen actionable=True
+342 78 44 44	id=hl.sheet.confirm role=button label=Speichern actionable=True
+32 190 99 32	text=Gewicht lines=1
+32 226 95 32	text=72,4 kg lines=1
+32 310 128 32	text=Blutzucker lines=1
+32 347 120 32	text=97 mg/dL lines=1
+32 432 116 32	text=Blutdruck lines=1
+32 468 183 32	text=118/76 mmHg lines=1
+32 517 76 32	text=Metrik lines=1
+32 553 119 32	text=Blutdruck lines=1
+16 617 370 30	text=Wert lines=1
+32 663 105 29	text=Systolisch lines=1
+44 706 314 53	lines=1
+44 706 314 53	text=120 lines=1
+32 775 113 29	text=Diastolisch lines=1
+44 817 232 53	lines=1
+44 817 232 53	text=80 lines=1
+280 828 78 32	text=mmHg lines=1
+32 905 300 30	text=Zuletzt 118/76 mmHg, heute lines=1
+16 974 370 30	text=Zeitpunkt lines=1
+32 1020 127 32	text=Erfasst am lines=1
+44 1060 176 35	text=30. Nov. 2026 lines=1
+248 1060 62 35	text=10:41 lines=1
+16 1131 370 30	text=Notiz lines=1
+32 1177 338 72	lines=1
+32 1196 338 35	text=Optional lines=1
+32 1332 254 32	text=Speichern und weiter lines=1
+32 1366 196 29	text=Weiter mit Gewicht lines=1
+161 90 79 20	text=Messwert lines=1
+# germanLight
+0 62 402 812	id=measure-sheet.save-error.banner role=other
+32 152 338 44	id=measure-sheet.recent-row.weight role=button label=Gewicht, 72,4 kg actionable=True
+32 212 338 44	id=measure-sheet.recent-row.glucose role=button label=Blutzucker, 97 mg/dL actionable=True
+32 272 338 44	id=measure-sheet.recent-row.bloodPressure role=button label=Blutdruck, 118/76 mmHg actionable=True selected=True
+32 332 338 44	id=measure-sheet.kind.picker role=other
+32 345 45 18	role=staticText label=Metrik
+281 344 89 20	role=button label=Metrik value=Blutdruck actionable=True
+16 408 370 15	role=staticText label=Wert heading=True
+44 468 134 33	id=measure-sheet.systolic.field role=textField label=Systolisch, mmHg actionable=True
+198 466 6 20	role=staticText label=/
+224 468 85 33	id=measure-sheet.diastolic.field role=textField label=Diastolisch, mmHg actionable=True
+32 543 338 15	role=staticText label=Zuletzt 118/76 mmHg, heute
+16 605 370 15	role=staticText label=Zeitpunkt heading=True
+32 641 338 34	id=measure-sheet.recordedAt.picker role=other
+32 649 75 18	role=staticText label=Erfasst am
+171 641 132 34	role=button label=30. Nov. 2026 actionable=True
+308 641 62 34	role=button label=10:41 actionable=True
+16 712 370 15	role=staticText label=Notiz heading=True
+32 744 338 42	id=measure-sheet.note role=textField label=Optional actionable=True
+32 820 338 44	id=measure-sheet.save-and-next role=button label=Speichern und weiter, Weiter mit Gewicht actionable=True
+161 90 79 20	role=staticText label=Messwert heading=True
+16 78 44 44	id=hl.sheet.close role=button label=Abbrechen actionable=True
+342 78 44 44	id=hl.sheet.confirm role=button label=Speichern actionable=True
+70 165 58 18	text=Gewicht lines=1
+315 165 55 18	text=72,4 kg lines=1
+70 225 75 18	text=Blutzucker lines=1
+301 225 69 18	text=97 mg/dL lines=1
+70 285 68 18	text=Blutdruck lines=1
+243 285 104 18	text=118/76 mmHg lines=1
+32 345 45 18	text=Metrik lines=1
+281 344 73 20	text=Blutdruck lines=1
+16 408 370 15	text=Wert lines=1
+32 439 57 14	text=Systolisch lines=1
+44 468 134 33	lines=1
+44 468 134 33	text=120 lines=1
+198 466 6 20	text=/ lines=1
+212 439 61 14	text=Diastolisch lines=1
+224 468 85 33	lines=1
+224 468 85 33	text=80 lines=1
+313 475 45 18	text=mmHg lines=1
+32 543 167 15	text=Zuletzt 118/76 mmHg, heute lines=1
+16 605 370 15	text=Zeitpunkt lines=1
+32 649 75 18	text=Erfasst am lines=1
+183 648 108 20	text=30. Nov. 2026 lines=1
+320 648 38 20	text=10:41 lines=1
+16 712 370 15	text=Notiz lines=1
+32 744 338 42	lines=1
+32 755 338 20	text=Optional lines=1
+70 825 150 18	text=Speichern und weiter lines=1
+70 845 106 14	text=Weiter mit Gewicht lines=1
+161 90 79 20	text=Messwert lines=1
+# koreanLight
+0 62 402 812	id=measure-sheet.save-error.banner role=other
+32 152 338 44	id=measure-sheet.recent-row.weight role=button label=체중, 72.4 kg actionable=True
+32 212 338 44	id=measure-sheet.recent-row.glucose role=button label=혈당, 97 mg/dL actionable=True
+32 272 338 44	id=measure-sheet.recent-row.bloodPressure role=button label=혈압, 118/76 mmHg actionable=True selected=True
+32 332 338 44	id=measure-sheet.kind.picker role=other
+32 343 28 22	role=staticText label=지표
+322 342 48 25	role=button label=지표 value=혈압 actionable=True
+16 408 370 19	role=staticText label=값 heading=True
+44 475 134 33	id=measure-sheet.systolic.field role=textField label=수축기, mmHg actionable=True
+198 471 6 20	role=staticText label=/
+224 475 85 33	id=measure-sheet.diastolic.field role=textField label=이완기, mmHg actionable=True
+32 548 338 19	role=staticText label=최근 118/76 mmHg, 오늘
+16 612 370 19	role=staticText label=시간 heading=True
+32 652 338 34	id=measure-sheet.recordedAt.picker role=other
+32 658 59 22	role=staticText label=기록 시각
+115 652 153 34	role=button label=2026년 11월 30일 actionable=True
+272 652 98 34	role=button label=오전 10:41 actionable=True
+16 723 370 19	role=staticText label=메모 heading=True
+32 758 338 42	id=measure-sheet.note role=textField label=선택 사항 actionable=True
+32 833 338 44	id=measure-sheet.save-and-next role=button label=저장 후 다음, 다음: 체중 actionable=True
+185 87 32 25	role=staticText label=측정 heading=True
+16 78 44 44	id=hl.sheet.close role=button label=취소 actionable=True
+342 78 44 44	id=hl.sheet.confirm role=button label=저장 actionable=True
+70 163 28 22	text=체중 lines=1
+315 165 55 18	text=72.4 kg lines=1
+70 223 28 22	text=혈당 lines=1
+301 225 69 18	text=97 mg/dL lines=1
+70 283 28 22	text=혈압 lines=1
+243 285 104 18	text=118/76 mmHg lines=1
+32 343 28 22	text=지표 lines=1
+322 342 32 25	text=혈압 lines=1
+16 408 370 19	text=값 lines=1
+32 443 34 18	text=수축기 lines=1
+44 475 134 33	lines=1
+44 475 134 33	text=120 lines=1
+198 471 6 20	text=/ lines=1
+212 443 34 18	text=이완기 lines=1
+224 475 85 33	lines=1
+224 475 85 33	text=80 lines=1
+313 482 45 18	text=mmHg lines=1
+32 548 141 19	text=최근 118/76 mmHg, 오늘 lines=1
+16 612 370 19	text=시간 lines=1
+32 658 59 22	text=기록 시각 lines=1
+127 656 129 25	text=2026년 11월 30일 lines=1
+284 656 74 25	text=오전 10:41 lines=1
+16 723 370 19	text=메모 lines=1
+32 758 338 42	lines=1
+32 767 338 25	text=선택 사항 lines=1
+70 834 77 22	text=저장 후 다음 lines=1
+70 858 52 18	text=다음: 체중 lines=1
+185 87 32 25	text=측정 lines=1

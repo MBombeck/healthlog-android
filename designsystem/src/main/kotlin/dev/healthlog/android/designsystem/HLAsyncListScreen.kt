@@ -35,7 +35,7 @@ fun HLAsyncListScreen(
 
 /** The failed state as a row, without the surface of one: distinct from a list that is empty. */
 @Composable
-internal fun HLAsyncListErrorRow(retry: (suspend () -> Unit)?) = HLErrorState(retry)
+fun HLAsyncListErrorRow(retry: (suspend () -> Unit)?) = HLErrorState(retry)
 
 /** Rows of a list that is on its way. */
 @Composable

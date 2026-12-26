@@ -266,6 +266,8 @@ data class Measurement(
     val appleHealthMirror: Boolean? = null,
     /** The zone it was taken in, null for the account's. */
     val timeZone: String? = null,
+    /** The app, the device and the way of recording behind a relayed reading, null when the server names none. */
+    val origin: ReadingOrigin? = null,
 ) {
     /** The server owns the row and refuses a new value, so the list offers none. */
     val isServerDerivedReadOnly: Boolean

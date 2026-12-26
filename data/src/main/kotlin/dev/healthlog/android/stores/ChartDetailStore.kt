@@ -7,6 +7,7 @@ import dev.healthlog.android.models.AnalyticsRangeTrend
 import dev.healthlog.android.models.EmptyReason
 import dev.healthlog.android.models.GlucoseUnit
 import dev.healthlog.android.models.Measurement
+import dev.healthlog.android.models.isSyntheticServerRow
 import dev.healthlog.android.models.MeasurementSeries
 import dev.healthlog.android.models.MeasurementSource
 import dev.healthlog.android.models.MeasurementValue
@@ -206,6 +207,12 @@ class ChartDetailStore(
             if (kind == MetricKind.bmi) bmiLatestPoint(server = serverBMIProvider?.invoke(), derived = latestRawMeasurement)?.let { return it }
             val point = latestRawMeasurement?.takeIf { kind != MetricKind.steps }?.asLatestSeriesPoint ?: return displaySeries?.points?.lastOrNull()
             return if (latestRawIsInSeriesUnit) point else inSeriesUnit(point, kind, seriesUnit = series?.unit)
+        }
+
+    /** The stored reading behind [latestPoint], for what only a stored one knows. Null for a day's total, the body mass index and a point of the curve. */
+    val headlineReading: Measurement?
+        get() = latestRawMeasurement?.takeIf {
+            kind != MetricKind.steps && kind != MetricKind.bmi && !latestRawIsInSeriesUnit && (kind == MetricKind.sleep || !it.isSyntheticServerRow)
         }
 
     /** For servers that send no change. The page reads [rangeChange]. */

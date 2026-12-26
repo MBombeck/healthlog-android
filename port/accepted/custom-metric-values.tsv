@@ -1,0 +1,196 @@
+# englishDark
+16 152 370 15	role=staticText label=40 values heading=True
+32 183 338 44	id=customMetric.values.row.e0 role=button label=In range actionable=True actions=['Delete', 'Edit']
+32 243 338 44	id=customMetric.values.row.e1 role=button label=In range actionable=True actions=['Delete', 'Edit']
+32 303 338 44	id=customMetric.values.row.e2 role=button label=In range actionable=True actions=['Delete', 'Edit']
+32 363 338 44	id=customMetric.values.row.e3 role=button label=In range actionable=True actions=['Delete', 'Edit']
+32 423 338 44	id=customMetric.values.row.e4 role=button label=In range actionable=True actions=['Delete', 'Edit']
+32 483 338 44	id=customMetric.values.row.e5 role=button label=Below target actionable=True actions=['Delete', 'Edit']
+32 543 338 44	id=customMetric.values.row.e6 role=button label=In range actionable=True actions=['Delete', 'Edit']
+32 603 338 44	id=customMetric.values.row.e7 role=button label=In range actionable=True actions=['Delete', 'Edit']
+32 663 338 44	id=customMetric.values.row.e8 role=button label=In range actionable=True actions=['Delete', 'Edit']
+32 723 338 44	id=customMetric.values.row.e9 role=button label=In range actionable=True actions=['Delete', 'Edit']
+32 783 338 44	id=customMetric.values.row.e10 role=button label=In range actionable=True actions=['Delete', 'Edit']
+32 843 338 44	id=customMetric.values.row.e11 role=button label=In range actionable=True actions=['Delete', 'Edit']
+163 74 77 20	role=staticText label=All values heading=True
+16 62 44 44	id=BackButton role=button label=Back actionable=True
+16 152 370 15	text=40 values lines=1
+32 196 175 18	text=Nov 29, 2026 at 6:00 PM lines=1
+315 188 55 18	text=47.5 kg lines=1
+323 208 47 14	text=In range lines=1
+32 248 174 18	text=Nov 26, 2026 at 6:00 PM lines=1
+32 268 124 14	text=linke Hand verbunden lines=1
+315 248 55 18	text=46.2 kg lines=1
+323 268 47 14	text=In range lines=1
+32 316 175 18	text=Nov 23, 2026 at 6:00 PM lines=1
+315 308 55 18	text=45.0 kg lines=1
+323 328 47 14	text=In range lines=1
+32 376 175 18	text=Nov 20, 2026 at 6:00 PM lines=1
+315 368 55 18	text=43.8 kg lines=1
+323 388 47 14	text=In range lines=1
+32 436 169 18	text=Nov 17, 2026 at 6:00 PM lines=1
+315 428 55 18	text=40.5 kg lines=1
+323 448 47 14	text=In range lines=1
+32 496 172 18	text=Nov 14, 2026 at 6:00 PM lines=1
+315 488 55 18	text=39.2 kg lines=1
+297 508 73 14	text=Below target lines=1
+32 556 169 18	text=Nov 11, 2026 at 6:00 PM lines=1
+315 548 55 18	text=48.5 kg lines=1
+323 568 47 14	text=In range lines=1
+32 616 166 18	text=Nov 8, 2026 at 6:00 PM lines=1
+315 608 55 18	text=47.2 kg lines=1
+323 628 47 14	text=In range lines=1
+32 676 165 18	text=Nov 5, 2026 at 6:00 PM lines=1
+315 668 55 18	text=44.0 kg lines=1
+323 688 47 14	text=In range lines=1
+32 736 166 18	text=Nov 2, 2026 at 6:00 PM lines=1
+315 728 55 18	text=42.8 kg lines=1
+323 748 47 14	text=In range lines=1
+32 796 171 18	text=Oct 30, 2026 at 6:00 PM lines=1
+315 788 55 18	text=41.5 kg lines=1
+323 808 47 14	text=In range lines=1
+32 856 169 18	text=Oct 27, 2026 at 6:00 PM lines=1
+315 848 55 18	text=40.2 kg lines=1
+323 868 47 14	text=In range lines=1
+163 74 77 20	text=All values lines=1
+# germanLargestFont
+16 152 370 30	role=staticText label=40 Werte heading=True
+32 198 338 99	id=customMetric.values.row.e0 role=button label=Im Zielbereich actionable=True actions=['Löschen', 'Bearbeiten']
+32 313 338 130	id=customMetric.values.row.e1 role=button label=Im Zielbereich actionable=True actions=['Löschen', 'Bearbeiten']
+32 459 338 99	id=customMetric.values.row.e2 role=button label=Im Zielbereich actionable=True actions=['Löschen', 'Bearbeiten']
+32 574 338 99	id=customMetric.values.row.e3 role=button label=Im Zielbereich actionable=True actions=['Löschen', 'Bearbeiten']
+32 690 338 99	id=customMetric.values.row.e4 role=button label=Im Zielbereich actionable=True actions=['Löschen', 'Bearbeiten']
+32 805 338 99	id=customMetric.values.row.e5 role=button label=Unter Ziel actionable=True actions=['Löschen', 'Bearbeiten']
+160 74 82 20	role=staticText label=Alle Werte heading=True
+16 62 44 44	id=BackButton role=button label=Zurück actionable=True
+16 152 370 30	text=40 Werte lines=1
+32 198 244 32	text=29. Nov. 2026, 18:00 lines=1
+32 234 95 32	text=47,5 kg lines=1
+32 268 151 29	text=Im Zielbereich lines=1
+32 313 244 32	text=26. Nov. 2026, 18:00 lines=1
+32 347 226 29	text=linke Hand verbunden lines=1
+32 380 95 32	text=46,2 kg lines=1
+32 414 151 29	text=Im Zielbereich lines=1
+32 459 245 32	text=23. Nov. 2026, 18:00 lines=1
+32 495 95 32	text=45,0 kg lines=1
+32 530 151 29	text=Im Zielbereich lines=1
+32 574 245 32	text=20. Nov. 2026, 18:00 lines=1
+32 611 95 32	text=43,8 kg lines=1
+32 645 151 29	text=Im Zielbereich lines=1
+32 690 235 32	text=17. Nov. 2026, 18:00 lines=1
+32 726 95 32	text=40,5 kg lines=1
+32 760 151 29	text=Im Zielbereich lines=1
+32 805 240 32	text=14. Nov. 2026, 18:00 lines=1
+32 841 95 32	text=39,2 kg lines=1
+32 876 104 29	text=Unter Ziel lines=1
+160 74 82 20	text=Alle Werte lines=1
+# germanLight
+16 152 370 15	role=staticText label=40 Werte heading=True
+32 183 338 44	id=customMetric.values.row.e0 role=button label=Im Zielbereich actionable=True actions=['Löschen', 'Bearbeiten']
+32 243 338 44	id=customMetric.values.row.e1 role=button label=Im Zielbereich actionable=True actions=['Löschen', 'Bearbeiten']
+32 303 338 44	id=customMetric.values.row.e2 role=button label=Im Zielbereich actionable=True actions=['Löschen', 'Bearbeiten']
+32 363 338 44	id=customMetric.values.row.e3 role=button label=Im Zielbereich actionable=True actions=['Löschen', 'Bearbeiten']
+32 423 338 44	id=customMetric.values.row.e4 role=button label=Im Zielbereich actionable=True actions=['Löschen', 'Bearbeiten']
+32 483 338 44	id=customMetric.values.row.e5 role=button label=Unter Ziel actionable=True actions=['Löschen', 'Bearbeiten']
+32 543 338 44	id=customMetric.values.row.e6 role=button label=Im Zielbereich actionable=True actions=['Löschen', 'Bearbeiten']
+32 603 338 44	id=customMetric.values.row.e7 role=button label=Im Zielbereich actionable=True actions=['Löschen', 'Bearbeiten']
+32 663 338 44	id=customMetric.values.row.e8 role=button label=Im Zielbereich actionable=True actions=['Löschen', 'Bearbeiten']
+32 723 338 44	id=customMetric.values.row.e9 role=button label=Im Zielbereich actionable=True actions=['Löschen', 'Bearbeiten']
+32 783 338 44	id=customMetric.values.row.e10 role=button label=Im Zielbereich actionable=True actions=['Löschen', 'Bearbeiten']
+32 843 338 44	id=customMetric.values.row.e11 role=button label=Im Zielbereich actionable=True actions=['Löschen', 'Bearbeiten']
+160 74 82 20	role=staticText label=Alle Werte heading=True
+16 62 44 44	id=BackButton role=button label=Zurück actionable=True
+16 152 370 15	text=40 Werte lines=1
+32 196 145 18	text=29. Nov. 2026, 18:00 lines=1
+315 188 55 18	text=47,5 kg lines=1
+288 208 82 14	text=Im Zielbereich lines=1
+32 248 145 18	text=26. Nov. 2026, 18:00 lines=1
+32 268 124 14	text=linke Hand verbunden lines=1
+315 248 55 18	text=46,2 kg lines=1
+288 268 82 14	text=Im Zielbereich lines=1
+32 316 145 18	text=23. Nov. 2026, 18:00 lines=1
+315 308 55 18	text=45,0 kg lines=1
+288 328 82 14	text=Im Zielbereich lines=1
+32 376 146 18	text=20. Nov. 2026, 18:00 lines=1
+315 368 55 18	text=43,8 kg lines=1
+288 388 82 14	text=Im Zielbereich lines=1
+32 436 140 18	text=17. Nov. 2026, 18:00 lines=1
+315 428 55 18	text=40,5 kg lines=1
+288 448 82 14	text=Im Zielbereich lines=1
+32 496 143 18	text=14. Nov. 2026, 18:00 lines=1
+315 488 55 18	text=39,2 kg lines=1
+314 508 56 14	text=Unter Ziel lines=1
+32 556 140 18	text=11. Nov. 2026, 18:00 lines=1
+315 548 55 18	text=48,5 kg lines=1
+288 568 82 14	text=Im Zielbereich lines=1
+32 616 136 18	text=8. Nov. 2026, 18:00 lines=1
+315 608 55 18	text=47,2 kg lines=1
+288 628 82 14	text=Im Zielbereich lines=1
+32 676 136 18	text=5. Nov. 2026, 18:00 lines=1
+315 668 55 18	text=44,0 kg lines=1
+288 688 82 14	text=Im Zielbereich lines=1
+32 736 137 18	text=2. Nov. 2026, 18:00 lines=1
+315 728 55 18	text=42,8 kg lines=1
+288 748 82 14	text=Im Zielbereich lines=1
+32 796 143 18	text=30. Okt. 2026, 18:00 lines=1
+315 788 55 18	text=41,5 kg lines=1
+288 808 82 14	text=Im Zielbereich lines=1
+32 856 140 18	text=27. Okt. 2026, 18:00 lines=1
+315 848 55 18	text=40,2 kg lines=1
+288 868 82 14	text=Im Zielbereich lines=1
+160 74 82 20	text=Alle Werte lines=1
+# koreanLight
+16 152 370 19	role=staticText label=값 40개 heading=True
+32 187 338 44	id=customMetric.values.row.e0 role=button label=범위 내 actionable=True actions=['삭제', '편집']
+32 247 338 44	id=customMetric.values.row.e1 role=button label=범위 내 actionable=True actions=['삭제', '편집']
+32 307 338 44	id=customMetric.values.row.e2 role=button label=범위 내 actionable=True actions=['삭제', '편집']
+32 367 338 44	id=customMetric.values.row.e3 role=button label=범위 내 actionable=True actions=['삭제', '편집']
+32 427 338 44	id=customMetric.values.row.e4 role=button label=범위 내 actionable=True actions=['삭제', '편집']
+32 487 338 44	id=customMetric.values.row.e5 role=button label=목표 미만 actionable=True actions=['삭제', '편집']
+32 547 338 44	id=customMetric.values.row.e6 role=button label=범위 내 actionable=True actions=['삭제', '편집']
+32 607 338 44	id=customMetric.values.row.e7 role=button label=범위 내 actionable=True actions=['삭제', '편집']
+32 667 338 44	id=customMetric.values.row.e8 role=button label=범위 내 actionable=True actions=['삭제', '편집']
+32 727 338 44	id=customMetric.values.row.e9 role=button label=범위 내 actionable=True actions=['삭제', '편집']
+32 787 338 44	id=customMetric.values.row.e10 role=button label=범위 내 actionable=True actions=['삭제', '편집']
+32 847 338 44	id=customMetric.values.row.e11 role=button label=범위 내 actionable=True actions=['삭제', '편집']
+175 71 51 25	role=staticText label=모든 값 heading=True
+16 62 44 44	id=BackButton role=button label=뒤로 actionable=True
+16 152 370 19	text=값 40개 lines=1
+32 198 184 22	text=2026년 11월 29일 오후 6:00 lines=1
+315 190 55 18	text=47.5 kg lines=1
+333 210 37 18	text=범위 내 lines=1
+32 250 184 22	text=2026년 11월 26일 오후 6:00 lines=1
+32 274 124 14	text=linke Hand verbunden lines=1
+315 250 55 18	text=46.2 kg lines=1
+333 270 37 18	text=범위 내 lines=1
+32 318 184 22	text=2026년 11월 23일 오후 6:00 lines=1
+315 310 55 18	text=45.0 kg lines=1
+333 330 37 18	text=범위 내 lines=1
+32 378 185 22	text=2026년 11월 20일 오후 6:00 lines=1
+315 370 55 18	text=43.8 kg lines=1
+333 390 37 18	text=범위 내 lines=1
+32 438 181 22	text=2026년 11월 17일 오후 6:00 lines=1
+315 430 55 18	text=40.5 kg lines=1
+333 450 37 18	text=범위 내 lines=1
+32 498 182 22	text=2026년 11월 14일 오후 6:00 lines=1
+315 490 55 18	text=39.2 kg lines=1
+322 510 48 18	text=목표 미만 lines=1
+32 558 178 22	text=2026년 11월 11일 오후 6:00 lines=1
+315 550 55 18	text=48.5 kg lines=1
+333 570 37 18	text=범위 내 lines=1
+32 618 175 22	text=2026년 11월 8일 오후 6:00 lines=1
+315 610 55 18	text=47.2 kg lines=1
+333 630 37 18	text=범위 내 lines=1
+32 678 175 22	text=2026년 11월 5일 오후 6:00 lines=1
+315 670 55 18	text=44.0 kg lines=1
+333 690 37 18	text=범위 내 lines=1
+32 738 175 22	text=2026년 11월 2일 오후 6:00 lines=1
+315 730 55 18	text=42.8 kg lines=1
+333 750 37 18	text=범위 내 lines=1
+32 798 188 22	text=2026년 10월 30일 오후 6:00 lines=1
+315 790 55 18	text=41.5 kg lines=1
+333 810 37 18	text=범위 내 lines=1
+32 858 187 22	text=2026년 10월 27일 오후 6:00 lines=1
+315 850 55 18	text=40.2 kg lines=1
+333 870 37 18	text=범위 내 lines=1
+175 71 51 25	text=모든 값 lines=1

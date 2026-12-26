@@ -118,7 +118,7 @@ fun <Element> HLScoreRingBand(
 }
 
 /** `.padding(.horizontal, -bleed)`: wider than its place by [bleed] on either side. */
-private fun Modifier.bleeding(bleed: Dp): Modifier = layout { measurable, constraints ->
+fun Modifier.bleeding(bleed: Dp): Modifier = layout { measurable, constraints ->
     val past = bleed.roundToPx()
     val placeable = measurable.measure(constraints.copy(minWidth = constraints.maxWidth + 2 * past, maxWidth = constraints.maxWidth + 2 * past))
     layout(constraints.maxWidth, placeable.height) { placeable.place(-past, 0) }

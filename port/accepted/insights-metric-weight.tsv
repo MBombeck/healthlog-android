@@ -1,0 +1,281 @@
+# englishDark
+16 128 111 41	id=insights.page.header.title.weight role=staticText label=Weight heading=True
+342 128 44 44	id=insights.metric.info.weight role=button label=About Weight actionable=True
+16 196 370 20	role=staticText label=Last measurement heading=True
+16 224 370 117	id=measurement.background role=button label=72.4, kg, Delta to the previous period: -0.3 kg, Monday, Nov 30 at 7:30 AM value=Expanded. Manual actionable=True
+16 365 86 53	role=other label=Min 72.4 kg
+110 365 86 53	role=other label=Mean 73.5 kg
+205 365 86 53	role=other label=Max 74.7 kg
+299 365 86 53	role=other label=Median 73.5 kg
+16 442 370 341	id=chart.card role=other
+32 458 338 18	role=staticText label=Trend heading=True
+32 501 338 15	id=chart.card.periodSummary role=staticText label=Nov 1 to Nov 30, Mean 73.5 kg
+32 524 338 220	role=button label=Weight trend value=Mean 73.5 kg, min 72.4, max 74.7 actionable=True
+32 524 15 14	role=staticText label=kg
+38 719 12 14	role=staticText label=71
+36 683 14 14	role=staticText label=72
+36 648 14 14	role=staticText label=73
+36 613 14 14	role=staticText label=74
+36 578 14 14	role=staticText label=75
+36 543 14 14	role=staticText label=76
+133 730 34 14	role=staticText label=Nov 8
+208 730 38 14	role=staticText label=Nov 15
+283 730 41 14	role=staticText label=Nov 22
+32 752 338 15	id=insights.metric.rangeDelta role=other label=−0.5% vs. prior month
+32 807 338 44	role=button label=Show all measurements, 30 entries in the period actionable=True
+45 788 312 44	id=hl.periodBar role=other label=Select time range
+45 788 52 44	role=button label=Day actionable=True
+97 788 52 44	role=button label=Week actionable=True
+149 788 52 44	role=button label=Month actionable=True selected=True
+201 788 52 44	role=button label=6 months actionable=True
+253 788 52 44	role=button label=Year actionable=True
+305 788 52 44	role=button label=All data actionable=True
+16 62 44 44	id=BackButton role=button label=Back actionable=True
+16 128 111 41	text=Weight
+16 128 111 41	text=Weight lines=1
+16 196 370 20	text=Last measurement lines=1
+32 240 77 41	text=72.4 lines=1
+113 258 17 18	text=kg lines=1
+325 244 37 14	text=0.3 kg lines=1
+32 289 157 14	text=Monday, Nov 30 at 7:30 AM lines=1
+32 311 42 14	text=Manual lines=1
+49 365 21 14	text=Min lines=1
+40 382 39 20	text=72.4 lines=1
+52 404 14 14	text=kg lines=1
+138 365 32 14	text=Mean lines=1
+134 382 39 20	text=73.5 lines=1
+147 404 14 14	text=kg lines=1
+236 365 24 14	text=Max lines=1
+228 382 39 20	text=74.7 lines=1
+241 404 14 14	text=kg lines=1
+321 365 42 14	text=Median lines=1
+323 382 39 20	text=73.5 lines=1
+335 404 14 14	text=kg lines=1
+32 458 338 18	text=Trend lines=1
+32 501 338 15	text=Nov 1 to Nov 30 lines=1
+32 524 15 14	text=kg lines=1
+38 719 12 14	text=71 lines=1
+36 683 14 14	text=72 lines=1
+36 648 14 14	text=73 lines=1
+36 613 14 14	text=74 lines=1
+36 578 14 14	text=75 lines=1
+36 543 14 14	text=76 lines=1
+133 730 34 14	text=Nov 8 lines=1
+208 730 38 14	text=Nov 15 lines=1
+283 730 41 14	text=Nov 22 lines=1
+47 752 41 15	text=−0.5% lines=1
+90 752 92 15	text=vs. prior month lines=1
+32 812 167 18	text=Show all measurements lines=1
+32 832 131 14	text=30 entries in the period lines=1
+66 801 11 18	text=D lines=1
+116 801 15 18	text=W lines=1
+168 801 14 18	text=M lines=1
+215 801 23 18	text=6M lines=1
+274 801 10 18	text=Y lines=1
+322 801 18 18	text=All lines=1
+# germanLargestFont
+16 128 157 49	id=insights.page.header.title.weight role=staticText label=Gewicht heading=True
+322 185 64 64	id=insights.metric.info.weight role=button label=Info zu Gewicht actionable=True
+16 273 370 35	role=staticText label=Letzte Messung heading=True
+16 316 370 195	id=measurement.background role=button label=72,4, kg, Delta zum vorherigen Zeitraum: -0,3 kg, Montag, 30. Nov., 07:30 value=Ausgeklappt. Manuell actionable=True
+16 535 181 96	role=other label=Min 72,4 kg
+205 535 181 96	role=other label=Ø 73,5 kg
+16 655 181 96	role=other label=Max 74,7 kg
+205 655 181 96	role=other label=Median 73,5 kg
+16 775 370 416	id=chart.card role=other
+32 791 88 32	role=staticText label=Verlauf heading=True
+32 848 338 30	id=chart.card.periodSummary role=staticText label=1. Nov. bis 30. Nov., Ø 73,5 kg
+32 886 338 220	role=button label=Gewicht Verlauf value=Mittel 73,5 kg, Min 72,4, Max 74,7 actionable=True
+32 886 27 29	role=staticText label=kg
+36 1029 26 29	role=staticText label=72
+36 971 26 29	role=staticText label=74
+36 912 26 29	role=staticText label=76
+153 1077 70 29	role=staticText label=9. Nov.
+286 1077 84 29	role=staticText label=23. Nov.
+32 1114 338 61	id=insights.metric.rangeDelta role=other label=−0,5 % ggü. Vormonat
+32 1215 338 63	role=button label=Alle Messungen anzeigen, 30 Einträge im Zeitraum actionable=True
+147 789 107 35	role=button label=Zeitraum value=Monat actionable=True
+16 62 44 44	id=BackButton role=button label=Zurück actionable=True
+16 128 157 49	text=Gewicht
+16 128 157 49	text=Gewicht lines=1
+16 273 370 35	text=Letzte Messung lines=1
+32 332 93 49	text=72,4 lines=1
+129 346 29 32	text=kg lines=1
+66 389 67 29	text=0,3 kg lines=1
+32 430 247 29	text=Montag, 30. Nov., 07:30 lines=1
+32 467 82 29	text=Manuell lines=1
+87 535 40 28	text=Min lines=1
+74 566 66 35	text=72,4 lines=1
+94 602 25 29	text=kg lines=1
+287 535 18 28	text=Ø lines=1
+263 566 66 35	text=73,5 lines=1
+283 602 25 29	text=kg lines=1
+83 655 46 28	text=Max lines=1
+74 686 66 35	text=74,7 lines=1
+94 722 25 29	text=kg lines=1
+256 655 80 28	text=Median lines=1
+263 686 66 35	text=73,5 lines=1
+283 722 25 29	text=kg lines=1
+32 791 88 32	text=Verlauf lines=1
+32 848 338 30	text=1. Nov. bis 30. Nov. lines=1
+32 886 27 29	text=kg lines=1
+36 1029 26 29	text=72 lines=1
+36 971 26 29	text=74 lines=1
+36 912 26 29	text=76 lines=1
+153 1077 70 29	text=9. Nov. lines=1
+286 1077 84 29	text=23. Nov. lines=1
+59 1114 78 30	text=−0,5 % lines=1
+32 1145 158 30	text=ggü. Vormonat lines=1
+32 1215 305 32	text=Alle Messungen anzeigen lines=1
+32 1249 249 29	text=30 Einträge im Zeitraum lines=1
+147 789 79 35	text=Monat lines=1
+# germanLight
+16 128 130 41	id=insights.page.header.title.weight role=staticText label=Gewicht heading=True
+342 128 44 44	id=insights.metric.info.weight role=button label=Info zu Gewicht actionable=True
+16 196 370 20	role=staticText label=Letzte Messung heading=True
+16 224 370 117	id=measurement.background role=button label=72,4, kg, Delta zum vorherigen Zeitraum: -0,3 kg, Montag, 30. Nov., 07:30 value=Ausgeklappt. Manuell actionable=True
+16 365 86 53	role=other label=Min 72,4 kg
+110 365 86 53	role=other label=Ø 73,5 kg
+205 365 86 53	role=other label=Max 74,7 kg
+299 365 86 53	role=other label=Median 73,5 kg
+16 442 370 341	id=chart.card role=other
+32 458 338 18	role=staticText label=Verlauf heading=True
+32 501 338 15	id=chart.card.periodSummary role=staticText label=1. Nov. bis 30. Nov., Ø 73,5 kg
+32 524 338 220	role=button label=Gewicht Verlauf value=Mittel 73,5 kg, Min 72,4, Max 74,7 actionable=True
+32 524 15 14	role=staticText label=kg
+38 719 12 14	role=staticText label=71
+36 683 14 14	role=staticText label=72
+36 648 14 14	role=staticText label=73
+36 613 14 14	role=staticText label=74
+36 578 14 14	role=staticText label=75
+36 543 14 14	role=staticText label=76
+144 730 40 14	role=staticText label=9. Nov.
+219 730 45 14	role=staticText label=16. Nov.
+294 730 47 14	role=staticText label=23. Nov.
+32 752 338 15	id=insights.metric.rangeDelta role=other label=−0,5 % ggü. Vormonat
+32 807 338 44	role=button label=Alle Messungen anzeigen, 30 Einträge im Zeitraum actionable=True
+45 788 312 44	id=hl.periodBar role=other label=Zeitraum auswählen
+45 788 52 44	role=button label=Tag actionable=True
+97 788 52 44	role=button label=Woche actionable=True
+149 788 52 44	role=button label=Monat actionable=True selected=True
+201 788 52 44	role=button label=6 Monate actionable=True
+253 788 52 44	role=button label=Jahr actionable=True
+305 788 52 44	role=button label=Alle Daten actionable=True
+16 62 44 44	id=BackButton role=button label=Zurück actionable=True
+16 128 130 41	text=Gewicht
+16 128 130 41	text=Gewicht lines=1
+16 196 370 20	text=Letzte Messung lines=1
+32 240 77 41	text=72,4 lines=1
+113 258 17 18	text=kg lines=1
+325 244 37 14	text=0,3 kg lines=1
+32 289 136 14	text=Montag, 30. Nov., 07:30 lines=1
+32 311 44 14	text=Manuell lines=1
+49 365 21 14	text=Min lines=1
+40 382 39 20	text=72,4 lines=1
+52 404 14 14	text=kg lines=1
+149 365 9 14	text=Ø lines=1
+134 382 39 20	text=73,5 lines=1
+147 404 14 14	text=kg lines=1
+236 365 24 14	text=Max lines=1
+228 382 39 20	text=74,7 lines=1
+241 404 14 14	text=kg lines=1
+321 365 42 14	text=Median lines=1
+323 382 39 20	text=73,5 lines=1
+335 404 14 14	text=kg lines=1
+32 458 338 18	text=Verlauf lines=1
+32 501 338 15	text=1. Nov. bis 30. Nov. lines=1
+32 524 15 14	text=kg lines=1
+38 719 12 14	text=71 lines=1
+36 683 14 14	text=72 lines=1
+36 648 14 14	text=73 lines=1
+36 613 14 14	text=74 lines=1
+36 578 14 14	text=75 lines=1
+36 543 14 14	text=76 lines=1
+144 730 40 14	text=9. Nov. lines=1
+219 730 45 14	text=16. Nov. lines=1
+294 730 47 14	text=23. Nov. lines=1
+47 752 44 15	text=−0,5 % lines=1
+93 752 89 15	text=ggü. Vormonat lines=1
+32 812 181 18	text=Alle Messungen anzeigen lines=1
+32 832 135 14	text=30 Einträge im Zeitraum lines=1
+66 801 10 18	text=T lines=1
+116 801 15 18	text=W lines=1
+168 801 14 18	text=M lines=1
+215 801 23 18	text=6M lines=1
+275 801 9 18	text=J lines=1
+318 801 27 18	text=Alle lines=1
+# koreanLight
+16 128 63 50	id=insights.page.header.title.weight role=staticText label=체중 heading=True
+342 128 44 44	id=insights.metric.info.weight role=button label=체중 정보 actionable=True
+16 202 370 25	role=staticText label=마지막 측정 heading=True
+16 234 370 125	id=measurement.background role=button label=72.4, kg, 이전 기간 대비 변화: -0.3 kg, 11월 30일 월요일 오전 7:30 value=펼침. 직접 입력 actionable=True
+16 383 86 57	role=other label=최소 72.4 kg
+110 383 86 57	role=other label=평균 73.5 kg
+205 383 86 57	role=other label=최대 74.7 kg
+299 383 86 57	role=other label=중앙값 73.5 kg
+16 464 370 352	id=chart.card role=other
+32 480 338 22	role=staticText label=추이 heading=True
+32 526 338 19	id=chart.card.periodSummary role=staticText label=11월 1일~11월 30일, 평균 73.5 kg
+32 553 338 220	role=button label=체중 추세 value=평균 73.5 kg, 최소 72.4, 최대 74.7 actionable=True
+32 553 15 14	role=staticText label=kg
+38 744 12 14	role=staticText label=71
+36 710 14 14	role=staticText label=72
+36 675 14 14	role=staticText label=73
+36 641 14 14	role=staticText label=74
+36 607 14 14	role=staticText label=75
+36 572 14 14	role=staticText label=76
+133 755 43 18	role=staticText label=11월 8일
+208 755 48 18	role=staticText label=11월 15일
+283 755 50 18	role=staticText label=11월 22일
+32 781 338 19	id=insights.metric.rangeDelta role=other label=−0.5% 전월 대비
+32 840 338 44	role=button label=모든 측정값 보기, 기간 내 기록 30개 actionable=True
+45 788 312 44	id=hl.periodBar role=other label=기간 선택
+45 788 52 44	role=button label=일 actionable=True
+97 788 52 44	role=button label=주 actionable=True
+149 788 52 44	role=button label=월 actionable=True selected=True
+201 788 52 44	role=button label=6개월 actionable=True
+253 788 52 44	role=button label=연도 actionable=True
+305 788 52 44	role=button label=전체 데이터 actionable=True
+16 62 44 44	id=BackButton role=button label=뒤로 actionable=True
+16 128 63 50	text=체중
+16 128 63 50	text=체중 lines=1
+16 202 370 25	text=마지막 측정 lines=1
+32 250 77 41	text=72.4 lines=1
+113 268 17 18	text=kg lines=1
+325 254 37 14	text=0.3 kg lines=1
+32 299 142 18	text=11월 30일 월요일 오전 7:30 lines=1
+32 325 48 18	text=직접 입력 lines=1
+48 383 22 17	text=최소 lines=1
+40 402 39 20	text=72.4 lines=1
+52 424 14 14	text=kg lines=1
+143 383 22 17	text=평균 lines=1
+134 402 39 20	text=73.5 lines=1
+147 424 14 14	text=kg lines=1
+237 383 22 17	text=최대 lines=1
+228 402 39 20	text=74.7 lines=1
+241 424 14 14	text=kg lines=1
+326 383 33 17	text=중앙값 lines=1
+323 402 39 20	text=73.5 lines=1
+335 424 14 14	text=kg lines=1
+32 480 338 22	text=추이 lines=1
+32 526 338 19	text=11월 1일~11월 30일 lines=1
+32 553 15 14	text=kg lines=1
+38 744 12 14	text=71 lines=1
+36 710 14 14	text=72 lines=1
+36 675 14 14	text=73 lines=1
+36 641 14 14	text=74 lines=1
+36 607 14 14	text=75 lines=1
+36 572 14 14	text=76 lines=1
+133 755 43 18	text=11월 8일 lines=1
+208 755 48 18	text=11월 15일 lines=1
+283 755 50 18	text=11월 22일 lines=1
+47 784 41 15	text=−0.5% lines=1
+90 781 53 19	text=전월 대비 lines=1
+32 841 105 22	text=모든 측정값 보기 lines=1
+32 865 93 18	text=기간 내 기록 30개 lines=1
+64 799 14 22	text=일 lines=1
+116 801 15 18	text=W lines=1
+168 801 14 18	text=M lines=1
+215 801 23 18	text=6M lines=1
+272 799 14 22	text=년 lines=1
+317 799 28 22	text=전체 lines=1

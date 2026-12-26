@@ -1,0 +1,92 @@
+# englishDark
+56 140 266 20	id=measurements.list.search role=textField label=Search measurement value=zzz actionable=True
+330 128 44 44	role=button label=Clear text actionable=True
+16 180 44 32	role=button label=All actionable=True selected=True
+68 180 112 32	role=button label=Apple Health actionable=True
+188 180 85 32	role=button label=Withings actionable=True
+281 180 74 32	role=button label=Manual actionable=True
+32 228 338 44	id=measurements.list.valueRange.toggle role=button label=Value range actionable=True
+32 288 338 44	id=measurements.list.dateRange.toggle role=button label=Date range actionable=True
+16 340 370 96	id=measurements.list.noMatches role=other
+154 400 95 20	role=staticText label=No matches heading=True
+173 74 56 20	role=staticText label=Weight heading=True
+16 62 44 44	id=BackButton role=button label=Back actionable=True
+342 62 44 44	id=measurements.list.select role=button label=Select actionable=True
+56 140 266 20	text=zzz lines=1
+29 187 18 18	text=All lines=1
+80 187 88 18	text=Apple Health lines=1
+200 187 61 18	text=Withings lines=1
+293 187 50 18	text=Manual lines=1
+70 241 84 18	text=Value range lines=1
+70 301 78 18	text=Date range lines=1
+154 400 95 20	text=No matches lines=1
+173 74 56 20	text=Weight lines=1
+# germanLargestFont
+70 143 232 35	id=measurements.list.search role=textField label=Suche Messung value=zzz actionable=True
+310 128 64 64	role=button label=Text löschen actionable=True
+16 200 67 40	role=button label=Alle actionable=True selected=True
+91 200 174 40	role=button label=Apple Health actionable=True
+16 248 126 40	role=button label=Withings actionable=True
+150 248 116 40	role=button label=Manuell actionable=True
+32 305 338 65	id=measurements.list.valueRange.toggle role=button label=Wertebereich actionable=True
+32 385 338 66	id=measurements.list.dateRange.toggle role=button label=Zeitraum actionable=True
+16 459 370 111	id=measurements.list.noMatches role=other
+117 519 167 35	role=staticText label=Keine Treffer heading=True
+168 74 65 20	role=staticText label=Gewicht heading=True
+16 62 44 44	id=BackButton role=button label=Zurück actionable=True
+342 62 44 44	id=measurements.list.select role=button label=Auswählen actionable=True
+70 143 232 35	text=zzz lines=1
+28 204 43 32	text=Alle lines=1
+103 204 150 32	text=Apple Health lines=1
+28 252 102 32	text=Withings lines=1
+162 252 92 32	text=Manuell lines=1
+32 337 161 32	text=Wertebereich lines=1
+32 419 107 32	text=Zeitraum lines=1
+117 519 167 35	text=Keine Treffer lines=1
+168 74 65 20	text=Gewicht lines=1
+# germanLight
+56 140 266 20	id=measurements.list.search role=textField label=Suche Messung value=zzz actionable=True
+330 128 44 44	role=button label=Text löschen actionable=True
+16 180 50 32	role=button label=Alle actionable=True selected=True
+74 180 112 32	role=button label=Apple Health actionable=True
+194 180 85 32	role=button label=Withings actionable=True
+287 180 78 32	role=button label=Manuell actionable=True
+32 228 338 44	id=measurements.list.valueRange.toggle role=button label=Wertebereich actionable=True
+32 288 338 44	id=measurements.list.dateRange.toggle role=button label=Zeitraum actionable=True
+16 340 370 96	id=measurements.list.noMatches role=other
+150 400 103 20	role=staticText label=Keine Treffer heading=True
+168 74 65 20	role=staticText label=Gewicht heading=True
+16 62 44 44	id=BackButton role=button label=Zurück actionable=True
+342 62 44 44	id=measurements.list.select role=button label=Auswählen actionable=True
+56 140 266 20	text=zzz lines=1
+28 187 26 18	text=Alle lines=1
+86 187 88 18	text=Apple Health lines=1
+206 187 61 18	text=Withings lines=1
+299 187 54 18	text=Manuell lines=1
+70 241 96 18	text=Wertebereich lines=1
+70 301 63 18	text=Zeitraum lines=1
+150 400 103 20	text=Keine Treffer lines=1
+168 74 65 20	text=Gewicht lines=1
+# koreanLight
+56 140 266 20	id=measurements.list.search role=textField label=측정값 검색 value=zzz actionable=True
+330 128 44 44	role=button label=텍스트 지우기 actionable=True
+16 180 52 32	role=button label=전체 actionable=True selected=True
+76 180 112 32	role=button label=Apple Health actionable=True
+196 180 85 32	role=button label=Withings actionable=True
+289 180 83 32	role=button label=직접 입력 actionable=True
+32 228 338 44	id=measurements.list.valueRange.toggle role=button label=값 범위 actionable=True
+32 288 338 44	id=measurements.list.dateRange.toggle role=button label=기간 actionable=True
+16 340 370 101	id=measurements.list.noMatches role=other
+134 400 134 25	role=staticText label=일치하는 항목 없음 heading=True
+185 71 32 25	role=staticText label=체중 heading=True
+16 62 44 44	id=BackButton role=button label=뒤로 actionable=True
+342 62 44 44	id=measurements.list.select role=button label=선택 actionable=True
+56 140 266 20	text=zzz lines=1
+28 185 28 22	text=전체 lines=1
+88 187 88 18	text=Apple Health lines=1
+208 187 61 18	text=Withings lines=1
+301 185 59 22	text=직접 입력 lines=1
+70 239 46 22	text=값 범위 lines=1
+70 299 28 22	text=기간 lines=1
+134 400 134 25	text=일치하는 항목 없음 lines=1
+185 71 32 25	text=체중 lines=1

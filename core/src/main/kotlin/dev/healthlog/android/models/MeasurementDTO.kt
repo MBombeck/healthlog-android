@@ -29,10 +29,12 @@ data class MeasurementWireDTO(
     val sleepSplit: SleepNightSplit? = null,
     val appleHealthMirror: Boolean? = null,
     val timeZone: String? = null,
+    val origin: ReadingOrigin? = null,
 ) {
     internal object Serializer : HandWrittenCodable<MeasurementWireDTO>("MeasurementWireDTO") {
         override fun init(c: KeyedDecodingContainer): MeasurementWireDTO {
             val type = c.decode<ServerMeasurementType>("type")
+            val source = c.decodeIfPresent<ServerMeasurementSource>("source")
             return MeasurementWireDTO(
                 id = c.decode<String>("id"),
                 userId = c.decodeIfPresent<String>("userId"),
@@ -41,7 +43,7 @@ data class MeasurementWireDTO(
                 unit = c.decodeIfPresent<String>("unit"),
                 measuredAt = c.decodeDate("measuredAt"),
                 notes = c.decodeIfPresent<String>("notes"),
-                source = c.decodeIfPresent<ServerMeasurementSource>("source"),
+                source = source,
                 glucoseContext = decodeGlucoseContext(from = c),
                 externalId = c.decodeIfPresent<String>("externalId"),
                 createdAt = c.decodeDateIfPresent("createdAt"),
@@ -49,6 +51,7 @@ data class MeasurementWireDTO(
                 sleepSplit = if (type == ServerMeasurementType.sleepDuration) SleepNightSplit.of(sleepRowFrom = c) else null,
                 appleHealthMirror = decodeAppleHealthMirror(from = c),
                 timeZone = decodeReadingZone(from = c),
+                origin = decodeOrigin(from = c, source = source),
             )
         }
 
@@ -346,6 +349,7 @@ fun MeasurementWireDTO.toDomain(): Measurement {
         sleepSplit = sleepSplit,
         appleHealthMirror = appleHealthMirror,
         timeZone = timeZone,
+        origin = origin,
     )
 }
 
@@ -408,18 +412,7 @@ object MeasurementAggregator {
             val sys = systolic[date]
             val dia = diastolic[date]
             if (sys == null || dia == null) return@mapNotNull (sys ?: dia)?.toDomain()
-            Measurement(
-                id = sys.id,
-                kind = MetricKind.bloodPressure,
-                recordedAt = sys.measuredAt,
-                value = MeasurementValue.BloodPressure(systolic = sys.value, diastolic = dia.value),
-                note = sys.notes ?: dia.notes,
-                source = sys.source?.toDomain() ?: MeasurementSource.manual,
-                externalUUID = sys.externalId,
-                bloodPressureDiastolicId = dia.id,
-                appleHealthMirror = MeasurementWireDTO.pairedAppleHealthMirror(sys, dia),
-                timeZone = sys.timeZone ?: dia.timeZone,
-            )
+            MeasurementWireDTO.pairedBloodPressure(systolic = sys, diastolic = dia)
         }
         return (others + bps).sortedByDescending { it.recordedAt }
     }

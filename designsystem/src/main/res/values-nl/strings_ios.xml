@@ -2272,7 +2272,7 @@
     <string name="custommetric_entry_value_section">Waarde</string>
     <string name="custommetric_link_gone">Deze meting bestaat niet meer</string>
     <string name="custommetric_link_gone_message">Kies een andere in de instellingen van de widget.</string>
-    <string name="custommetric_list_footer">Eigen metingen worden niet met Apple Health gesynchroniseerd. Ze tellen alleen mee in de verbandanalyse als je dat bij de meting aanzet.</string>
+    <string name="custommetric_list_footer">Eigen metingen worden niet met Health Connect gesynchroniseerd. Ze tellen alleen mee in de verbandanalyse als je dat bij de meting aanzet.</string>
     <string name="custommetric_list_subtitle">Houd waarden bij die je zelf definieert</string>
     <string name="custommetric_list_title">Eigen metingen</string>
     <string name="t_custommetric_row_a11y_b682">%1$s, laatste waarde %2$s</string>
@@ -2655,7 +2655,7 @@
     <string name="demo_unavailable_message">Verbind je eigen HealthLog om dit te gebruiken.</string>
     <string name="demo_unavailable_title">Niet beschikbaar in de demo</string>
     <string name="devices_vendorapp_brands">Bijvoorbeeld OMRON connect, Withings of Beurer HealthManager Pro. Elke app die bloeddruk naar Apple Health schrijft, werkt.</string>
-    <string name="devices_vendorapp_healthlink">Toegang tot Apple Health</string>
+    <string name="devices_vendorapp_healthlink">Toegang tot Health Connect</string>
     <string name="devices_vendorapp_row_subtitle">Omron, Withings, Beurer en andere, via Apple Health</string>
     <string name="devices_vendorapp_row_title">Bloeddrukmeters</string>
     <string name="devices_vendorapp_step_measure">Meet met je meter en de bijbehorende app.</string>
@@ -4609,7 +4609,7 @@
     <string name="measurement_source_unknown">Onbekende bron</string>
     <plurals name="t_measurements_bucket_a11y_a95b"><item quantity="one">%1$s, gemiddeld %2$s %3$s, %4$s registratie, min. %5$s, max. %6$s</item><item quantity="other">%1$s, gemiddeld %2$s %3$s, %4$s registraties, min. %5$s, max. %6$s</item></plurals>
     <string name="measurements_bulkdelete_confirm_message">De geselecteerde registraties worden uit je geschiedenis verwijderd.</string>
-    <string name="measurements_empty_bp_vendorhint">Ook elke meter waarvan de app naar Apple Health schrijft, verschijnt hier.</string>
+    <string name="measurements_empty_bp_vendorhint">Ook elke meter waarvan de app naar Health Connect schrijft, verschijnt hier.</string>
     <string name="measurements_list_daterange_clear">Periode wissen</string>
     <string name="measurements_list_daterange_clearbound">Deze datum wissen</string>
     <string name="measurements_list_daterange_from">Van</string>

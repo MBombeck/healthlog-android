@@ -2,12 +2,7 @@
 16 128 235 41	id=insights.page.header.title.bloodPressure role=staticText label=Blood pressure heading=True
 342 128 44 44	id=insights.metric.info.bloodPressure role=button label=About Blood pressure actionable=True
 16 196 370 20	role=staticText label=Last measurement heading=True
-32 240 125 41	role=staticText label=120/75
-161 258 45 18	role=staticText label=mmHg
-249 240 121 22	role=other label=Delta to the previous period: -3.4 mmHg, a good direction for you
-32 289 157 14	role=staticText label=Monday, Nov 30 at 7:30 AM
-32 311 338 30	id=insights.metric.bp.derived role=staticText label=Derived: pulse pressure 45 mmHg, mean pressure 90 mmHg
-32 351 338 14	role=other label=1 year ago: 126.4 mmHg, change -4.8 mmHg
+16 224 370 158	id=measurement.background role=button label=120/75, mmHg, Delta to the previous period: -3.4 mmHg, a good direction for you, Monday, Nov 30 at 7:30 AM, Derived: pulse pressure 45 mmHg, mean pressure 90 mmHg, 1 year ago: 126.4 mmHg, change -4.8 mmHg value=Collapsed actionable=True
 16 398 370 162	id=insights.metric.statusCard.bloodPressure role=other label=Blood pressure. ESH 2023. High-normal. Category from your home readings, not a diagnosis.. 122/78 mmHg
 32 418 89 14	role=staticText label=Blood pressure
 129 414 70 22	id=sources.bpClassification role=button label=Sources and method actionable=True
@@ -189,12 +184,7 @@
 16 128 184 49	id=insights.page.header.title.bloodPressure role=staticText label=Blutdruck heading=True
 322 185 64 64	id=insights.metric.info.bloodPressure role=button label=Info zu Blutdruck actionable=True
 16 273 370 35	role=staticText label=Letzte Messung heading=True
-32 332 151 49	role=staticText label=120/75
-187 346 78 32	role=staticText label=mmHg
-32 385 207 37	role=other label=Delta zum vorherigen Zeitraum: -3,4 mmHg, gute Richtung für dich
-32 430 247 29	role=staticText label=Montag, 30. Nov., 07:30
-32 467 338 61	id=insights.metric.bp.derived role=staticText label=Abgeleitet: Pulsdruck 45 mmHg, Mitteldruck 90 mmHg
-32 537 338 61	role=other label=Vor 1 Jahr: 126,4 mmHg, Veränderung -4,8 mmHg
+16 316 370 298	id=measurement.background role=button label=120/75, mmHg, Delta zum vorherigen Zeitraum: -3,4 mmHg, gute Richtung für dich, Montag, 30. Nov., 07:30, Abgeleitet: Pulsdruck 45 mmHg, Mitteldruck 90 mmHg, Vor 1 Jahr: 126,4 mmHg, Veränderung -4,8 mmHg value=Eingeklappt actionable=True
 16 630 370 423	id=insights.metric.statusCard.bloodPressure role=other label=Blutdruck. ESH 2023. Hoch-normal. Kategorie aus deinen Heimmessungen, keine Diagnose.. 122/78 mmHg
 32 650 106 29	role=staticText label=Blutdruck
 146 647 132 37	id=sources.bpClassification role=button label=Quellen und Methode actionable=True
@@ -256,7 +246,7 @@
 78 3358 120 26	role=staticText label=Gewicht (kg)
 16 3412 358 29	id=insights.correlations.disclaimer role=staticText label=Zusammenhänge, keine Ursachen.
 16 3441 105 37	id=sources.correlations role=button label=Quellen und Methode actionable=True
-32 3501 338 99	role=button label=Alle Messungen anzeigen, 30 Einträge im Zeitraum actionable=True
+32 3501 338 63	role=button label=Alle Messungen anzeigen, 30 Einträge im Zeitraum actionable=True
 147 789 107 35	role=button label=Zeitraum value=Monat actionable=True
 16 62 44 44	id=BackButton role=button label=Zurück actionable=True
 16 128 184 49	text=Blutdruck
@@ -352,19 +342,14 @@
 78 3358 120 26	text=Gewicht (kg) lines=1
 16 3412 358 29	text=Zusammenhänge, keine Ursachen. lines=1
 42 3445 79 29	text=Quellen lines=1
-32 3501 301 68	text=Alle Messungen anzeigen lines=2
-32 3572 249 29	text=30 Einträge im Zeitraum lines=1
+32 3501 305 32	text=Alle Messungen anzeigen lines=1
+32 3536 249 29	text=30 Einträge im Zeitraum lines=1
 147 789 79 35	text=Monat lines=1
 # germanLight
 16 128 151 41	id=insights.page.header.title.bloodPressure role=staticText label=Blutdruck heading=True
 342 128 44 44	id=insights.metric.info.bloodPressure role=button label=Info zu Blutdruck actionable=True
 16 196 370 20	role=staticText label=Letzte Messung heading=True
-32 240 125 41	role=staticText label=120/75
-161 258 45 18	role=staticText label=mmHg
-249 240 121 22	role=other label=Delta zum vorherigen Zeitraum: -3,4 mmHg, gute Richtung für dich
-32 289 136 14	role=staticText label=Montag, 30. Nov., 07:30
-32 311 307 14	id=insights.metric.bp.derived role=staticText label=Abgeleitet: Pulsdruck 45 mmHg, Mitteldruck 90 mmHg
-32 335 338 14	role=other label=Vor 1 Jahr: 126,4 mmHg, Veränderung -4,8 mmHg
+16 224 370 142	id=measurement.background role=button label=120/75, mmHg, Delta zum vorherigen Zeitraum: -3,4 mmHg, gute Richtung für dich, Montag, 30. Nov., 07:30, Abgeleitet: Pulsdruck 45 mmHg, Mitteldruck 90 mmHg, Vor 1 Jahr: 126,4 mmHg, Veränderung -4,8 mmHg value=Eingeklappt actionable=True
 16 382 370 178	id=insights.metric.statusCard.bloodPressure role=other label=Blutdruck. ESH 2023. Hoch-normal. Kategorie aus deinen Heimmessungen, keine Diagnose.. 122/78 mmHg
 32 402 57 14	role=staticText label=Blutdruck
 97 398 70 22	id=sources.bpClassification role=button label=Quellen und Methode actionable=True
@@ -546,12 +531,7 @@
 16 128 63 50	id=insights.page.header.title.bloodPressure role=staticText label=혈압 heading=True
 342 128 44 44	id=insights.metric.info.bloodPressure role=button label=혈압 정보 actionable=True
 16 202 370 25	role=staticText label=마지막 측정 heading=True
-32 250 125 41	role=staticText label=120/75
-161 268 45 18	role=staticText label=mmHg
-241 250 129 26	role=other label=이전 기간 대비 변화: -3.4 mmHg, 나에게 좋은 방향
-32 299 142 18	role=staticText label=11월 30일 월요일 오전 7:30
-32 325 247 18	id=insights.metric.bp.derived role=staticText label=계산값: 맥압 45 mmHg, 평균 동맥압 90 mmHg
-32 353 338 18	role=other label=1년 전: 126.4 mmHg, 변화 -4.8 mmHg
+16 234 370 153	id=measurement.background role=button label=120/75, mmHg, 이전 기간 대비 변화: -3.4 mmHg, 나에게 좋은 방향, 11월 30일 월요일 오전 7:30, 계산값: 맥압 45 mmHg, 평균 동맥압 90 mmHg, 1년 전: 126.4 mmHg, 변화 -4.8 mmHg value=접힘 actionable=True
 16 403 370 180	id=insights.metric.statusCard.bloodPressure role=other label=혈압. ESH 2023. 정상 상위. 가정 측정값으로 정한 분류이며, 진단이 아니에요.. 122/78 mmHg
 32 423 23 18	role=staticText label=혈압
 63 422 70 22	id=sources.bpClassification role=button label=출처 및 방법 actionable=True

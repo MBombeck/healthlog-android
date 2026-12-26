@@ -28,7 +28,7 @@
 # germanLargestFont
 16 128 184 49	id=insights.page.header.title.bloodPressure role=staticText label=Blutdruck heading=True
 322 185 64 64	id=insights.metric.info.bloodPressure role=button label=Info zu Blutdruck actionable=True
-32 541 338 99	role=button label=Alle Messungen anzeigen, Keine Einträge actionable=True
+32 541 338 63	role=button label=Alle Messungen anzeigen, Keine Einträge actionable=True
 147 740 107 35	role=button label=Zeitraum value=Monat actionable=True
 16 62 44 44	id=BackButton role=button label=Zurück actionable=True
 25 795 77 53	id=house role=button label=Dashboard actionable=True
@@ -38,8 +38,8 @@
 300 795 77 53	id=ellipsis role=button label=Mehr actionable=True
 16 128 184 49	text=Blutdruck
 16 128 184 49	text=Blutdruck lines=1
-32 541 301 68	text=Alle Messungen anzeigen lines=2
-32 612 149 29	text=Keine Einträge lines=1
+32 541 305 32	text=Alle Messungen anzeigen lines=1
+32 576 149 29	text=Keine Einträge lines=1
 147 740 79 35	text=Monat lines=1
 # germanLight
 16 128 151 41	id=insights.page.header.title.bloodPressure role=staticText label=Blutdruck heading=True

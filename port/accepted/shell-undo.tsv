@@ -123,7 +123,7 @@
 32 2287 109 32	text=Trainings lines=1
 32 2321 301 61	text=Trainings aus Health Connect lines=2
 32 2449 140 32	text=Messungen lines=1
-32 2483 301 61	text=Alle Messwerte, neueste zuerst lines=2
+32 2483 307 61	text=Alle Messwerte, neueste zuerst lines=2
 74 735 126 32	text=Lisinopril 10 mg lines=1
 220 735 146 32	text=Rückgängig lines=1
 # germanLight

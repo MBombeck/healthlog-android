@@ -2272,7 +2272,7 @@
     <string name="custommetric_entry_value_section">Value</string>
     <string name="custommetric_link_gone">This metric no longer exists</string>
     <string name="custommetric_link_gone_message">Choose another one in the widget\'s settings.</string>
-    <string name="custommetric_list_footer">Custom metrics aren\'t synced with Apple Health. They\'re only included in the correlation analysis if you turn that on for the metric.</string>
+    <string name="custommetric_list_footer">Custom metrics aren\'t synced with Health Connect. They\'re only included in the correlation analysis if you turn that on for the metric.</string>
     <string name="custommetric_list_subtitle">Track values you define yourself</string>
     <string name="custommetric_list_title">Custom metrics</string>
     <string name="t_custommetric_row_a11y_b682">%1$s, latest value %2$s</string>
@@ -2655,7 +2655,7 @@
     <string name="demo_unavailable_message">Connect your own HealthLog to use this.</string>
     <string name="demo_unavailable_title">Not available in the demo</string>
     <string name="devices_vendorapp_brands">For example OMRON connect, Withings or Beurer HealthManager Pro. Any app that writes blood pressure to Apple Health works.</string>
-    <string name="devices_vendorapp_healthlink">Apple Health access</string>
+    <string name="devices_vendorapp_healthlink">Health Connect access</string>
     <string name="devices_vendorapp_row_subtitle">Omron, Withings, Beurer and others, through Apple Health</string>
     <string name="devices_vendorapp_row_title">Blood pressure monitors</string>
     <string name="devices_vendorapp_step_measure">Measure with your monitor and its own app.</string>
@@ -4609,7 +4609,7 @@
     <string name="measurement_source_unknown">Unknown source</string>
     <plurals name="t_measurements_bucket_a11y_a95b"><item quantity="one">%1$s, average %2$s %3$s, %4$s entry, min %5$s, max %6$s</item><item quantity="other">%1$s, average %2$s %3$s, %4$s entries, min %5$s, max %6$s</item></plurals>
     <string name="measurements_bulkdelete_confirm_message">The selected entries will be removed from your history.</string>
-    <string name="measurements_empty_bp_vendorhint">Any monitor whose app writes to Apple Health shows up here too.</string>
+    <string name="measurements_empty_bp_vendorhint">Any monitor whose app writes to Health Connect shows up here too.</string>
     <string name="measurements_list_daterange_clear">Clear date range</string>
     <string name="measurements_list_daterange_clearbound">Clear this date</string>
     <string name="measurements_list_daterange_from">From</string>

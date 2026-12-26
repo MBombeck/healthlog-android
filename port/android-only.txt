@@ -123,3 +123,4 @@ platform/src/main/**/services/HealthSyncNotification.kt: what the sync says outs
 core/src/main/**/util/LocalizedStandardCompare.kt: String.localizedStandardCompare
 core/src/main/kotlin/dev/healthlog/android/util/WallTime.kt: the times of a day the clocks change, as agreed between server, web and apps; the picker of iOS does it itself
 core/src/main/**/models/MedicationTapDose.kt: MedicationTapDose.swift, which iOS has since its commit 567827c1b and 1.8.0 does not
+feature/charts/src/main/**/screens/measurements/MeasurementsDestinations.kt: on iOS each row pushes its page itself

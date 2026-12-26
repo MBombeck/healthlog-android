@@ -1,0 +1,28 @@
+# englishDark
+16 355 370 90	id=customMetric.values.empty role=other
+147 408 107 20	role=staticText label=No values yet heading=True
+163 74 77 20	role=staticText label=All values heading=True
+16 62 44 44	id=BackButton role=button label=Back actionable=True
+147 408 107 20	text=No values yet lines=1
+163 74 77 20	text=All values lines=1
+# germanLargestFont
+16 348 370 104	id=customMetric.values.empty role=other
+85 401 233 35	role=staticText label=Noch keine Werte heading=True
+160 74 82 20	role=staticText label=Alle Werte heading=True
+16 62 44 44	id=BackButton role=button label=Zurück actionable=True
+85 401 233 35	text=Noch keine Werte lines=1
+160 74 82 20	text=Alle Werte lines=1
+# germanLight
+16 355 370 90	id=customMetric.values.empty role=other
+131 408 141 20	role=staticText label=Noch keine Werte heading=True
+160 74 82 20	role=staticText label=Alle Werte heading=True
+16 62 44 44	id=BackButton role=button label=Zurück actionable=True
+131 408 141 20	text=Noch keine Werte lines=1
+160 74 82 20	text=Alle Werte lines=1
+# koreanLight
+16 352 370 94	id=customMetric.values.empty role=other
+142 406 118 25	role=staticText label=아직 값이 없어요 heading=True
+175 71 51 25	role=staticText label=모든 값 heading=True
+16 62 44 44	id=BackButton role=button label=뒤로 actionable=True
+142 406 118 25	text=아직 값이 없어요 lines=1
+175 71 51 25	text=모든 값 lines=1

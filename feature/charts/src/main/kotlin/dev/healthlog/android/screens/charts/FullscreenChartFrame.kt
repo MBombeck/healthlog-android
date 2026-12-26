@@ -1,0 +1,80 @@
+package dev.healthlog.android.screens.charts
+
+import android.app.Activity
+import android.content.Context
+import android.content.ContextWrapper
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.padding
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.DisposableEffect
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.testTag
+import dev.healthlog.android.designsystem.HLEmptyState
+import dev.healthlog.android.designsystem.HLLayout
+import dev.healthlog.android.designsystem.HLRangeOption
+import dev.healthlog.android.designsystem.HLSheetScaffold
+import dev.healthlog.android.designsystem.HLSheetSize
+import dev.healthlog.android.designsystem.HLSpace
+import dev.healthlog.android.designsystem.HlPeriodBar
+import dev.healthlog.android.designsystem.LocalSafeAreaInsets
+import dev.healthlog.android.designsystem.OrientationPolicy
+import dev.healthlog.android.designsystem.hlGlassSource
+import dev.healthlog.android.designsystem.hlScreenBackground
+import dev.healthlog.android.designsystem.localizedString
+
+/**
+ * The frame of every chart on the whole screen: the title and the cross, the
+ * chart, the period bar of the page it opened from, and the one place where
+ * the phone may turn. Where the chosen period holds no two readings it says so
+ * and keeps the bar.
+ */
+@Composable
+fun <Period : HLRangeOption> FullscreenChartFrame(
+    title: String,
+    periods: List<Period>,
+    period: Period,
+    onPeriod: (Period) -> Unit,
+    hasCourse: Boolean,
+    plot: @Composable () -> Unit,
+) {
+    val host = LocalContext.current
+    DisposableEffect(Unit) {
+        val policy = FullscreenChartOrientation.policy(FullscreenChartOrientation.activity(host))
+        policy(true)
+        onDispose { policy(false) }
+    }
+    HLSheetScaffold(title, size = HLSheetSize.Cover, closeIdentifier = "chartDetail.fullscreen.dismiss") {
+        HlPeriodBar(periods, period, onPeriod, label = localizedString("Time range")) {
+            Box(Modifier.fillMaxSize().hlGlassSource().hlScreenBackground().padding(LocalSafeAreaInsets.current).padding(top = HLSpace.sm), Alignment.Center) {
+                if (hasCourse) {
+                    Box(Modifier.fillMaxSize().padding(start = HLSpace.md, end = HLSpace.md, bottom = HLLayout.cardInset)) { plot() }
+                } else {
+                    // Only after another period was chosen in here: the page opens it over a drawn chart.
+                    HLEmptyState("chart.line.flattrend.xyaxis", localizedString("No measurements in the selected range"), Modifier.testTag("chart.fullscreen.empty"))
+                }
+            }
+        }
+    }
+}
+
+object FullscreenChartOrientation {
+    /** Lets the phone turn while the chart has the whole screen, and gives the direction back afterwards. */
+    fun policy(activity: Activity?): (allowed: Boolean) -> Unit {
+        if (activity == null) return {}
+        return { allowed -> activity.requestedOrientation = OrientationPolicy.mask(OrientationPolicy.isPad(activity.resources.configuration), allowsLandscape = allowed) }
+    }
+
+    internal fun activity(context: Context): Activity? = generateSequence(context) { (it as? ContextWrapper)?.baseContext }.filterIsInstance<Activity>().firstOrNull()
+}
+
+// inlined: apply: policy
+// omitted: age, StoredStateLine: the age of a stored state on the pages of the insights, with their package
+// omitted: init 2 of 2: a page with one fixed window: the nutrients, with their package
+// omitted: fullscreenChartCover, opensFullscreenChart, FullscreenChartPresentation, FullscreenChartCardTap, sourceID, namespace: the cover is a window of its own and rises from below
+// inlined: fullscreenChartTap, fullscreenChartTraits, FullscreenChartTraits, fullScreenChart, FullscreenChartPeriodBar: at the card of each chart, in the page's actions and in the frame
+// inlined: HLSpace.sm 1 of 2: the padding on top is the one of the bar
+// inlined: timeline_fullchart_open: the action in the header of CustomMetricDetailScreen
+// omitted: t_double_tap_to_open_the_chart_full_screen_5090: the screen reader of Android says by itself how an action is started

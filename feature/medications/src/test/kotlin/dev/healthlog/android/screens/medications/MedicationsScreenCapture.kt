@@ -164,7 +164,9 @@ class MedicationsScreenCapture(variant: CaptureVariant) : ScreenCapture(variant)
         world.takenElsewhereVia = "WEB"
         onNodeWithTag("MedicationDetail.dose.skip").performScrollTo().performClick()
         waitForTag("hl.errorBanner")
-        waitFor { !world.container.medicationsStore.isLoading }
+        // The buttons also go while the skip is on its way. The page is done when the dose says when it was taken.
+        val dose = hasTestTag("MedicationDetail.dose.state") and (hasText("10:30", substring = true) or hasContentDescription("10:30", substring = true))
+        waitFor { onAllNodes(dose).fetchSemanticsNodes().isNotEmpty() && !world.container.medicationsStore.isLoading }
     }
 
     @Test

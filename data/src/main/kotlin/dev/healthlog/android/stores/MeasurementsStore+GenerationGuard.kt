@@ -13,6 +13,12 @@ internal fun MeasurementsStore.noteWriteSettled() {
     settledWrites += 1
 }
 
+/** A form that writes past the store has corrected a reading, and the server has it. */
+fun MeasurementsStore.noteCorrectionSettled() {
+    bumpMutationGeneration()
+    noteWriteSettled()
+}
+
 /** False when a change came in between. */
 internal fun MeasurementsStore.applyCachedRecent(value: List<Measurement>, loadGeneration: Long): Boolean = apply(value, loadGeneration, isStale = true)
 

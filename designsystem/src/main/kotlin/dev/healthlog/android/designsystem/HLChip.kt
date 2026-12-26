@@ -68,7 +68,7 @@ fun HLChip(
             verticalAlignment = Alignment.CenterVertically,
         ) {
             if (systemImage != null) Image(systemImage, font = Font.hlFootnote.weight(Font.Weight.semibold), foregroundStyle = ink)
-            Text(title, Modifier.weight(1f, fill = false), Font.hlSubhead, ink, lineLimit = if (wraps) null else 1)
+            Text(title, font = Font.hlSubhead, foregroundStyle = ink, lineLimit = if (wraps) null else 1)
         }
     }
 }

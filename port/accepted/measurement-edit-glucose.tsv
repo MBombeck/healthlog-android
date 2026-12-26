@@ -1,0 +1,128 @@
+# englishDark
+16 152 370 15	role=staticText label=Value heading=True
+44 212 265 33	id=edit-measurement.scalar.field role=textField label=Blood glucose, mg/dL value=97 actionable=True
+16 289 370 15	role=staticText label=Context heading=True
+32 320 338 44	id=edit-measurement.glucose-context.picker role=other
+32 333 55 18	role=staticText label=Context
+298 332 72 20	role=button label=Context value=Fasting actionable=True
+16 396 370 15	role=staticText label=Time heading=True
+32 433 338 34	id=edit-measurement.recordedAt.picker role=other
+32 441 85 18	role=staticText label=Recorded at
+152 433 128 34	role=button label=Nov 29, 2026 actionable=True
+284 433 86 34	role=button label=7:20 AM actionable=True
+16 504 370 15	role=staticText label=Note heading=True
+32 536 338 42	id=edit-measurement.note role=textField label=Optional actionable=True
+186 90 31 20	role=staticText label=Edit heading=True
+16 78 44 44	id=hl.sheet.close role=button label=Cancel actionable=True
+342 78 44 44	id=hl.sheet.confirm role=button label=Save actionable=True
+16 152 370 15	text=Value lines=1
+32 183 80 14	text=Blood glucose lines=1
+44 212 265 33	text=97 lines=1
+313 219 45 18	text=mg/dL lines=1
+16 289 370 15	text=Context lines=1
+32 333 55 18	text=Context lines=1
+298 332 56 20	text=Fasting lines=1
+16 396 370 15	text=Time lines=1
+32 441 85 18	text=Recorded at lines=1
+164 440 104 20	text=Nov 29, 2026 lines=1
+296 440 62 20	text=7:20 AM lines=1
+16 504 370 15	text=Note lines=1
+32 536 338 42	lines=1
+32 547 338 20	text=Optional lines=1
+186 90 31 20	text=Edit lines=1
+# germanLargestFont
+16 152 370 30	role=staticText label=Wert heading=True
+44 240 235 53	id=edit-measurement.scalar.field role=textField label=Blutzucker, mg/dL value=97 actionable=True
+16 337 370 30	role=staticText label=Kontext heading=True
+32 383 338 69	id=edit-measurement.glucose-context.picker role=other
+32 383 92 32	role=staticText label=Kontext
+32 419 142 32	role=button label=Kontext value=Nüchtern actionable=True
+16 484 370 30	role=staticText label=Zeitpunkt heading=True
+32 529 338 79	id=edit-measurement.recordedAt.picker role=other
+32 529 127 32	role=staticText label=Erfasst am
+32 566 199 43	role=button label=29. Nov. 2026 actionable=True
+235 566 95 43	role=button label=07:20 actionable=True
+16 640 370 30	role=staticText label=Notiz heading=True
+32 686 338 72	id=edit-measurement.note role=textField label=Optional actionable=True
+158 90 87 20	role=staticText label=Bearbeiten heading=True
+16 78 44 44	id=hl.sheet.close role=button label=Abbrechen actionable=True
+342 78 44 44	id=hl.sheet.confirm role=button label=Speichern actionable=True
+16 152 370 30	text=Wert lines=1
+32 198 110 29	text=Blutzucker lines=1
+44 240 235 53	text=97 lines=1
+283 251 75 32	text=mg/dL lines=1
+16 337 370 30	text=Kontext lines=1
+32 383 92 32	text=Kontext lines=1
+32 419 114 32	text=Nüchtern lines=1
+16 484 370 30	text=Zeitpunkt lines=1
+32 529 127 32	text=Erfasst am lines=1
+44 570 175 35	text=29. Nov. 2026 lines=1
+247 570 71 35	text=07:20 lines=1
+16 640 370 30	text=Notiz lines=1
+32 686 338 72	lines=1
+32 705 338 35	text=Optional lines=1
+158 90 87 20	text=Bearbeiten lines=1
+# germanLight
+16 152 370 15	role=staticText label=Wert heading=True
+44 212 265 33	id=edit-measurement.scalar.field role=textField label=Blutzucker, mg/dL value=97 actionable=True
+16 289 370 15	role=staticText label=Kontext heading=True
+32 320 338 44	id=edit-measurement.glucose-context.picker role=other
+32 333 54 18	role=staticText label=Kontext
+283 332 87 20	role=button label=Kontext value=Nüchtern actionable=True
+16 396 370 15	role=staticText label=Zeitpunkt heading=True
+32 433 338 34	id=edit-measurement.recordedAt.picker role=other
+32 441 75 18	role=staticText label=Erfasst am
+167 433 132 34	role=button label=29. Nov. 2026 actionable=True
+303 433 67 34	role=button label=07:20 actionable=True
+16 504 370 15	role=staticText label=Notiz heading=True
+32 536 338 42	id=edit-measurement.note role=textField label=Optional actionable=True
+158 90 87 20	role=staticText label=Bearbeiten heading=True
+16 78 44 44	id=hl.sheet.close role=button label=Abbrechen actionable=True
+342 78 44 44	id=hl.sheet.confirm role=button label=Speichern actionable=True
+16 152 370 15	text=Wert lines=1
+32 183 60 14	text=Blutzucker lines=1
+44 212 265 33	text=97 lines=1
+313 219 45 18	text=mg/dL lines=1
+16 289 370 15	text=Kontext lines=1
+32 333 54 18	text=Kontext lines=1
+283 332 71 20	text=Nüchtern lines=1
+16 396 370 15	text=Zeitpunkt lines=1
+32 441 75 18	text=Erfasst am lines=1
+179 440 108 20	text=29. Nov. 2026 lines=1
+315 440 43 20	text=07:20 lines=1
+16 504 370 15	text=Notiz lines=1
+32 536 338 42	lines=1
+32 547 338 20	text=Optional lines=1
+158 90 87 20	text=Bearbeiten lines=1
+# koreanLight
+16 152 370 19	role=staticText label=값 heading=True
+44 219 265 33	id=edit-measurement.scalar.field role=textField label=혈당, mg/dL value=97 actionable=True
+16 296 370 19	role=staticText label=상황 heading=True
+32 331 338 44	id=edit-measurement.glucose-context.picker role=other
+32 342 28 22	role=staticText label=상황
+322 340 48 25	role=button label=상황 value=공복 actionable=True
+16 407 370 19	role=staticText label=시간 heading=True
+32 446 338 34	id=edit-measurement.recordedAt.picker role=other
+32 452 59 22	role=staticText label=기록 시각
+120 446 153 34	role=button label=2026년 11월 29일 actionable=True
+277 446 93 34	role=button label=오전 7:20 actionable=True
+16 517 370 19	role=staticText label=메모 heading=True
+32 553 338 42	id=edit-measurement.note role=textField label=선택 사항 actionable=True
+185 87 32 25	role=staticText label=편집 heading=True
+16 78 44 44	id=hl.sheet.close role=button label=취소 actionable=True
+342 78 44 44	id=hl.sheet.confirm role=button label=저장 actionable=True
+16 152 370 19	text=값 lines=1
+32 187 23 18	text=혈당 lines=1
+44 219 265 33	text=97 lines=1
+313 226 45 18	text=mg/dL lines=1
+16 296 370 19	text=상황 lines=1
+32 342 28 22	text=상황 lines=1
+322 340 32 25	text=공복 lines=1
+16 407 370 19	text=시간 lines=1
+32 452 59 22	text=기록 시각 lines=1
+132 451 129 25	text=2026년 11월 29일 lines=1
+289 451 69 25	text=오전 7:20 lines=1
+16 517 370 19	text=메모 lines=1
+32 553 338 42	lines=1
+32 561 338 25	text=선택 사항 lines=1
+185 87 32 25	text=편집 lines=1

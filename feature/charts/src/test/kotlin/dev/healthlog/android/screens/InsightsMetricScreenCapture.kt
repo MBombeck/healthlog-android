@@ -61,7 +61,7 @@ class InsightsMetricScreenCapture(private val variant: CaptureVariant) : ScreenC
             },
         ) {
             state = remember { InsightsMetricScreenState(MetricKind.bloodPressure, store, InsightsMetricServices(container)) }
-            InsightsMetricScreen(state, InsightsMetricRoutes(onBack = {}, openMeasurements = {}, openRecord = { {} }, measurementsOpenOutside = true))
+            InsightsMetricScreen(state, InsightsMetricRoutes(onBack = {}, openMeasurements = {}, openRecord = { {} }))
         }
     }
 

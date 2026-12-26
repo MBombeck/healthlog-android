@@ -154,6 +154,7 @@ class ChartDetailStoredStateTests : StoreTest() {
         store.load()
         assertEquals(91.0, store.latestPoint?.value)
         assertNull("current from the start, so there is no line", store.pageAgeLine())
+        assertEquals("the stored one behind the headline, which knows where it came from", "n2", store.headlineReading?.id)
         seed(age = 3600.0)
         store.showStoredStateIfEmpty(range = ChartDetailRange.month, limit = 400)
         assertEquals(91.0, store.latestPoint?.value)
@@ -183,6 +184,7 @@ class ChartDetailStoredStateTests : StoreTest() {
         store.load()
         assertEquals(2, store.chartPoints.size)
         assertNotNull(store.pageAgeCaption())
+        assertNull("nobody measured it", store.headlineReading)
     }
 
     @Test

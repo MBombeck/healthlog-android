@@ -20,6 +20,7 @@ import dev.healthlog.android.repositories.SeizuresModule
 import dev.healthlog.android.services.ServerVersionInfo
 import dev.healthlog.android.services.isAtLeast
 import dev.healthlog.android.stores.AppContainer
+import dev.healthlog.android.stores.MeasurementsRoute
 import dev.healthlog.android.stores.MoreRoute
 import dev.healthlog.android.stores.SettingsRoute
 import dev.healthlog.android.stores.VaccinationsAvailability
@@ -45,7 +46,7 @@ fun MoreScreen(container: AppContainer) = HLNavigationPage(onBack = null) {
             if (container.moduleGate.isEnabled(ModuleKey.workouts)) {
                 MoreRow(MoreScreen.Layout.workoutsRow) { openURL.open(WebArea.workouts, server) }
             }
-            MoreRow(MoreScreen.Layout.measurementsRow) { openURL.open(WebArea.measurements, server) }
+            MoreRow(MoreScreen.Layout.measurementsRow, HLSettingsActionRow.Presents.push) { container.appRouter.morePath += MeasurementsRoute.picker }
         }
     }
 }

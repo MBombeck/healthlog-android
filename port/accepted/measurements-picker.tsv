@@ -1,0 +1,163 @@
+# englishDark
+16 128 370 32	id=measurements.picker.modeSwitch role=other
+16 128 370 32	role=other label=Browse mode
+16 128 185 32	role=button label=By type actionable=True selected=True
+201 128 185 32	role=button label=Recent actionable=True
+16 192 370 15	role=staticText label=General heading=True
+32 223 338 44	id=measurements.picker.row.weight role=button label=Weight, kg actionable=True
+32 283 338 44	id=measurements.picker.row.bloodPressure role=button label=Blood pressure, mmHg actionable=True
+32 343 338 44	id=measurements.picker.row.sleep role=button label=Sleep, h actionable=True
+16 419 370 15	role=staticText label=Vitals heading=True
+32 451 338 44	id=measurements.picker.row.oxygenSaturation role=button label=Oxygen saturation, % actionable=True
+16 527 370 15	role=staticText label=Body heading=True
+32 558 338 44	id=measurements.picker.row.muscleMass role=button label=Muscle mass, kg actionable=True
+16 634 370 15	role=staticText label=Heart heading=True
+32 665 338 44	id=measurements.picker.row.pulse role=button label=Pulse, bpm actionable=True
+32 725 338 44	id=measurements.picker.row.heartRateVariability role=button label=Heart rate variability (SDNN), ms actionable=True
+16 801 370 15	role=staticText label=Metabolic heading=True
+32 833 338 44	id=measurements.picker.row.glucose role=button label=Blood glucose, mg/dL actionable=True
+142 74 118 20	role=staticText label=Measurements heading=True
+16 62 44 44	id=BackButton role=button label=Back actionable=True
+85 136 47 15	text=By type lines=1
+272 136 43 15	text=Recent lines=1
+16 192 370 15	text=General lines=1
+70 228 50 18	text=Weight lines=1
+70 248 14 14	text=kg lines=1
+70 288 106 18	text=Blood pressure lines=1
+70 308 37 14	text=mmHg lines=1
+70 348 40 18	text=Sleep lines=1
+70 368 7 14	text=h lines=1
+16 419 370 15	text=Vitals lines=1
+70 456 129 18	text=Oxygen saturation lines=1
+70 476 12 14	text=% lines=1
+16 527 370 15	text=Body lines=1
+70 563 92 18	text=Muscle mass lines=1
+70 583 14 14	text=kg lines=1
+16 634 370 15	text=Heart lines=1
+70 670 39 18	text=Pulse lines=1
+70 690 25 14	text=bpm lines=1
+70 730 201 18	text=Heart rate variability (SDNN) lines=1
+70 750 17 14	text=ms lines=1
+16 801 370 15	text=Metabolic lines=1
+70 838 100 18	text=Blood glucose lines=1
+70 858 36 14	text=mg/dL lines=1
+142 74 118 20	text=Measurements lines=1
+# germanLargestFont
+16 128 370 32	id=measurements.picker.modeSwitch role=other
+16 128 370 32	role=other label=Anzeigemodus
+16 128 185 32	role=button label=Nach Typ actionable=True selected=True
+201 128 185 32	role=button label=Chronologisch actionable=True
+16 192 370 30	role=staticText label=Allgemein heading=True
+32 238 338 114	id=measurements.picker.row.weight role=button label=Gewicht, kg actionable=True
+32 367 338 114	id=measurements.picker.row.bloodPressure role=button label=Blutdruck, mmHg actionable=True
+32 497 338 114	id=measurements.picker.row.sleep role=button label=Schlaf, Std. actionable=True
+16 643 370 30	role=staticText label=Vitalwerte heading=True
+32 688 338 114	id=measurements.picker.row.oxygenSaturation role=button label=Sauerstoffsättigung, % actionable=True
+16 834 370 30	role=staticText label=Körper heading=True
+32 880 338 114	id=measurements.picker.row.muscleMass role=button label=Muskelmasse, kg actionable=True
+154 74 93 20	role=staticText label=Messungen heading=True
+16 62 44 44	id=BackButton role=button label=Zurück actionable=True
+80 137 57 15	text=Nach Typ lines=1
+250 137 86 15	text=Chronologisch lines=1
+16 192 370 30	text=Allgemein lines=1
+32 288 99 32	text=Gewicht lines=1
+32 323 25 29	text=kg lines=1
+32 418 116 32	text=Blutdruck lines=1
+32 452 70 29	text=mmHg lines=1
+32 548 76 32	text=Schlaf lines=1
+32 582 41 29	text=Std. lines=1
+16 643 370 30	text=Vitalwerte lines=1
+32 739 235 32	text=Sauerstoffsättigung lines=1
+32 773 21 29	text=% lines=1
+16 834 370 30	text=Körper lines=1
+32 930 164 32	text=Muskelmasse lines=1
+32 965 25 29	text=kg lines=1
+154 74 93 20	text=Messungen lines=1
+# germanLight
+16 128 370 32	id=measurements.picker.modeSwitch role=other
+16 128 370 32	role=other label=Anzeigemodus
+16 128 185 32	role=button label=Nach Typ actionable=True selected=True
+201 128 185 32	role=button label=Chronologisch actionable=True
+16 192 370 15	role=staticText label=Allgemein heading=True
+32 223 338 44	id=measurements.picker.row.weight role=button label=Gewicht, kg actionable=True
+32 283 338 44	id=measurements.picker.row.bloodPressure role=button label=Blutdruck, mmHg actionable=True
+32 343 338 44	id=measurements.picker.row.sleep role=button label=Schlaf, Std. actionable=True
+16 419 370 15	role=staticText label=Vitalwerte heading=True
+32 451 338 44	id=measurements.picker.row.oxygenSaturation role=button label=Sauerstoffsättigung, % actionable=True
+16 527 370 15	role=staticText label=Körper heading=True
+32 558 338 44	id=measurements.picker.row.muscleMass role=button label=Muskelmasse, kg actionable=True
+16 634 370 15	role=staticText label=Herz heading=True
+32 665 338 44	id=measurements.picker.row.pulse role=button label=Puls, bpm actionable=True
+32 725 338 44	id=measurements.picker.row.heartRateVariability role=button label=Herzfrequenzvariabilität (SDNN), ms actionable=True
+16 801 370 15	role=staticText label=Stoffwechsel heading=True
+32 833 338 44	id=measurements.picker.row.glucose role=button label=Blutzucker, mg/dL actionable=True
+154 74 93 20	role=staticText label=Messungen heading=True
+16 62 44 44	id=BackButton role=button label=Zurück actionable=True
+79 136 58 15	text=Nach Typ lines=1
+250 136 87 15	text=Chronologisch lines=1
+16 192 370 15	text=Allgemein lines=1
+70 228 58 18	text=Gewicht lines=1
+70 248 14 14	text=kg lines=1
+70 288 68 18	text=Blutdruck lines=1
+70 308 37 14	text=mmHg lines=1
+70 348 45 18	text=Schlaf lines=1
+70 368 22 14	text=Std. lines=1
+16 419 370 15	text=Vitalwerte lines=1
+70 456 139 18	text=Sauerstoffsättigung lines=1
+70 476 12 14	text=% lines=1
+16 527 370 15	text=Körper lines=1
+70 563 96 18	text=Muskelmasse lines=1
+70 583 14 14	text=kg lines=1
+16 634 370 15	text=Herz lines=1
+70 670 30 18	text=Puls lines=1
+70 690 25 14	text=bpm lines=1
+70 730 227 18	text=Herzfrequenzvariabilität (SDNN) lines=1
+70 750 17 14	text=ms lines=1
+16 801 370 15	text=Stoffwechsel lines=1
+70 838 75 18	text=Blutzucker lines=1
+70 858 36 14	text=mg/dL lines=1
+154 74 93 20	text=Messungen lines=1
+# koreanLight
+16 128 370 32	id=measurements.picker.modeSwitch role=other
+16 128 370 32	role=other label=탐색 방식
+16 128 185 32	role=button label=유형별 actionable=True selected=True
+201 128 185 32	role=button label=최근 actionable=True
+16 192 370 19	role=staticText label=일반 heading=True
+32 227 338 44	id=measurements.picker.row.weight role=button label=체중, kg actionable=True
+32 287 338 44	id=measurements.picker.row.bloodPressure role=button label=혈압, mmHg actionable=True
+32 347 338 44	id=measurements.picker.row.sleep role=button label=수면, 시간 actionable=True
+16 423 370 19	role=staticText label=바이탈 heading=True
+32 457 338 44	id=measurements.picker.row.oxygenSaturation role=button label=산소포화도, % actionable=True
+16 533 370 19	role=staticText label=신체 heading=True
+32 568 338 44	id=measurements.picker.row.muscleMass role=button label=근육량, kg actionable=True
+16 644 370 19	role=staticText label=심장 heading=True
+32 679 338 44	id=measurements.picker.row.pulse role=button label=맥박, bpm actionable=True
+32 739 338 44	id=measurements.picker.row.heartRateVariability role=button label=심박변이도 (SDNN), ms actionable=True
+16 815 370 19	role=staticText label=대사 heading=True
+32 849 338 44	id=measurements.picker.row.glucose role=button label=혈당, mg/dL actionable=True
+185 71 32 25	role=staticText label=측정 heading=True
+16 62 44 44	id=BackButton role=button label=뒤로 actionable=True
+91 135 36 19	text=유형별 lines=1
+282 135 24 19	text=최근 lines=1
+16 192 370 19	text=일반 lines=1
+70 230 28 22	text=체중 lines=1
+70 254 14 14	text=kg lines=1
+70 290 28 22	text=혈압 lines=1
+70 314 37 14	text=mmHg lines=1
+70 348 28 22	text=수면 lines=1
+70 372 23 18	text=시간 lines=1
+16 423 370 19	text=바이탈 lines=1
+70 460 69 22	text=산소포화도 lines=1
+70 484 12 14	text=% lines=1
+16 533 370 19	text=신체 lines=1
+70 571 42 22	text=근육량 lines=1
+70 595 14 14	text=kg lines=1
+16 644 370 19	text=심장 lines=1
+70 682 28 22	text=맥박 lines=1
+70 706 25 14	text=bpm lines=1
+70 742 126 22	text=심박변이도 (SDNN) lines=1
+70 766 17 14	text=ms lines=1
+16 815 370 19	text=대사 lines=1
+70 852 28 22	text=혈당 lines=1
+70 876 36 14	text=mg/dL lines=1
+185 71 32 25	text=측정 lines=1

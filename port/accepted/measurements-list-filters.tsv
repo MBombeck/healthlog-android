@@ -1,0 +1,188 @@
+# englishDark
+56 140 318 20	id=measurements.list.search role=textField label=Search measurement actionable=True
+16 180 44 32	role=button label=All actionable=True selected=True
+68 180 112 32	role=button label=Apple Health actionable=True
+188 180 85 32	role=button label=Withings actionable=True
+281 180 74 32	role=button label=Manual actionable=True
+32 228 338 44	id=measurements.list.valueRange.toggle role=button label=Value range, Active actionable=True
+40 288 80 20	id=measurements.list.valueRange.min role=textField label=Min value=80 actionable=True
+136 288 15 20	role=staticText label=to
+167 288 80 20	id=measurements.list.valueRange.max role=textField label=Max value=7,, actionable=True
+263 291 14 14	role=staticText label=kg
+285 276 44 44	role=button label=Clear value range actionable=True
+32 324 161 14	id=measurements.list.valueRange.invalid role=staticText label=Invalid number, filter ignored
+32 354 338 44	id=measurements.list.dateRange.toggle role=button label=Date range, Active actionable=True
+32 402 338 44	id=measurements.list.dateRange.from role=other
+32 415 36 18	role=staticText label=From
+190 407 128 34	role=button label=Nov 30, 2026 actionable=True
+326 402 44 44	role=button label=Clear this date actionable=True
+32 450 338 44	id=measurements.list.dateRange.to role=button label=To, Not set actionable=True
+32 498 338 44	id=measurements.list.dateRange.clear role=button label=Clear date range actionable=True
+16 550 370 96	id=measurements.list.noMatches role=other
+154 610 95 20	role=staticText label=No matches heading=True
+173 74 56 20	role=staticText label=Weight heading=True
+16 62 44 44	id=BackButton role=button label=Back actionable=True
+342 62 44 44	id=measurements.list.select role=button label=Select actionable=True
+56 140 318 20	lines=1
+56 140 318 20	text=Search measurement lines=1
+29 187 18 18	text=All lines=1
+80 187 88 18	text=Apple Health lines=1
+200 187 61 18	text=Withings lines=1
+293 187 50 18	text=Manual lines=1
+70 233 84 18	text=Value range lines=1
+70 253 35 14	text=Active lines=1
+40 288 80 20	text=80 lines=1
+136 288 15 20	text=to lines=1
+167 288 80 20	text=7,, lines=1
+263 291 14 14	text=kg lines=1
+32 324 161 14	text=Invalid number, filter ignored lines=1
+70 359 78 18	text=Date range lines=1
+70 379 35 14	text=Active lines=1
+32 415 36 18	text=From lines=1
+202 414 104 20	text=Nov 30, 2026 lines=1
+32 465 290 14	text=To lines=1
+330 465 40 14	text=Not set lines=1
+50 511 118 18	text=Clear date range lines=1
+154 610 95 20	text=No matches lines=1
+173 74 56 20	text=Weight lines=1
+# germanLargestFont
+70 133 304 35	id=measurements.list.search role=textField label=Suche Messung actionable=True
+16 180 67 40	role=button label=Alle actionable=True selected=True
+91 180 174 40	role=button label=Apple Health actionable=True
+16 228 126 40	role=button label=Withings actionable=True
+150 228 116 40	role=button label=Manuell actionable=True
+32 285 338 95	id=measurements.list.valueRange.toggle role=button label=Wertebereich, Aktiv actionable=True
+40 389 80 35	id=measurements.list.valueRange.min role=textField label=Min value=80 actionable=True
+136 389 36 35	role=staticText label=bis
+188 389 80 35	id=measurements.list.valueRange.max role=textField label=Max value=7,, actionable=True
+284 392 25 29	role=staticText label=kg
+318 384 44 44	role=button label=Wertebereich löschen actionable=True
+32 432 338 61	id=measurements.list.valueRange.invalid role=staticText label=Ungültige Zahl, Filter wird ignoriert
+32 509 338 97	id=measurements.list.dateRange.toggle role=button label=Zeitraum, Aktiv actionable=True
+32 609 338 79	id=measurements.list.dateRange.from role=other
+32 609 47 32	role=staticText label=Von
+32 646 200 43	role=button label=30. Nov. 2026 actionable=True
+326 627 44 44	role=button label=Dieses Datum entfernen actionable=True
+32 692 338 44	id=measurements.list.dateRange.to role=button label=Bis, Nicht gesetzt actionable=True
+32 740 338 44	id=measurements.list.dateRange.clear role=button label=Zeitraum zurücksetzen actionable=True
+16 792 370 111	id=measurements.list.noMatches role=other
+117 852 167 35	role=staticText label=Keine Treffer heading=True
+168 74 65 20	role=staticText label=Gewicht heading=True
+16 62 44 44	id=BackButton role=button label=Zurück actionable=True
+342 62 44 44	id=measurements.list.select role=button label=Auswählen actionable=True
+70 133 304 35	lines=1
+70 133 304 35	text=Suche Messung lines=1
+28 184 43 32	text=Alle lines=1
+103 184 150 32	text=Apple Health lines=1
+28 232 102 32	text=Withings lines=1
+162 232 92 32	text=Manuell lines=1
+32 317 161 32	text=Wertebereich lines=1
+32 351 52 29	text=Aktiv lines=1
+40 389 80 35	text=80 lines=1
+136 389 36 35	text=bis lines=1
+188 389 80 35	text=7,, lines=1
+284 392 25 29	text=kg lines=1
+32 432 338 61	text=Ungültige Zahl, Filter wird ignoriert lines=2
+32 542 107 32	text=Zeitraum lines=1
+32 577 52 29	text=Aktiv lines=1
+32 609 47 32	text=Von lines=1
+44 650 176 35	text=30. Nov. 2026 lines=1
+32 700 192 29	text=Bis lines=1
+232 700 138 29	text=Nicht gesetzt lines=1
+62 746 282 32	text=Zeitraum zurücksetzen lines=1
+117 852 167 35	text=Keine Treffer lines=1
+168 74 65 20	text=Gewicht lines=1
+# germanLight
+56 140 318 20	id=measurements.list.search role=textField label=Suche Messung actionable=True
+16 180 50 32	role=button label=Alle actionable=True selected=True
+74 180 112 32	role=button label=Apple Health actionable=True
+194 180 85 32	role=button label=Withings actionable=True
+287 180 78 32	role=button label=Manuell actionable=True
+32 228 338 44	id=measurements.list.valueRange.toggle role=button label=Wertebereich, Aktiv actionable=True
+40 288 80 20	id=measurements.list.valueRange.min role=textField label=Min value=80 actionable=True
+136 288 23 20	role=staticText label=bis
+175 288 80 20	id=measurements.list.valueRange.max role=textField label=Max value=7,, actionable=True
+271 291 14 14	role=staticText label=kg
+292 276 44 44	role=button label=Wertebereich löschen actionable=True
+32 324 195 14	id=measurements.list.valueRange.invalid role=staticText label=Ungültige Zahl, Filter wird ignoriert
+32 354 338 44	id=measurements.list.dateRange.toggle role=button label=Zeitraum, Aktiv actionable=True
+32 402 338 44	id=measurements.list.dateRange.from role=other
+32 415 28 18	role=staticText label=Von
+186 407 132 34	role=button label=30. Nov. 2026 actionable=True
+326 402 44 44	role=button label=Dieses Datum entfernen actionable=True
+32 450 338 44	id=measurements.list.dateRange.to role=button label=Bis, Nicht gesetzt actionable=True
+32 498 338 44	id=measurements.list.dateRange.clear role=button label=Zeitraum zurücksetzen actionable=True
+16 550 370 96	id=measurements.list.noMatches role=other
+150 610 103 20	role=staticText label=Keine Treffer heading=True
+168 74 65 20	role=staticText label=Gewicht heading=True
+16 62 44 44	id=BackButton role=button label=Zurück actionable=True
+342 62 44 44	id=measurements.list.select role=button label=Auswählen actionable=True
+56 140 318 20	lines=1
+56 140 318 20	text=Suche Messung lines=1
+28 187 26 18	text=Alle lines=1
+86 187 88 18	text=Apple Health lines=1
+206 187 61 18	text=Withings lines=1
+299 187 54 18	text=Manuell lines=1
+70 233 96 18	text=Wertebereich lines=1
+70 253 28 14	text=Aktiv lines=1
+40 288 80 20	text=80 lines=1
+136 288 23 20	text=bis lines=1
+175 288 80 20	text=7,, lines=1
+271 291 14 14	text=kg lines=1
+32 324 195 14	text=Ungültige Zahl, Filter wird ignoriert lines=1
+70 359 63 18	text=Zeitraum lines=1
+70 379 28 14	text=Aktiv lines=1
+32 415 28 18	text=Von lines=1
+198 414 108 20	text=30. Nov. 2026 lines=1
+32 465 256 14	text=Bis lines=1
+296 465 74 14	text=Nicht gesetzt lines=1
+50 511 165 18	text=Zeitraum zurücksetzen lines=1
+150 610 103 20	text=Keine Treffer lines=1
+168 74 65 20	text=Gewicht lines=1
+# koreanLight
+56 138 318 25	id=measurements.list.search role=textField label=측정값 검색 actionable=True
+16 180 52 32	role=button label=전체 actionable=True selected=True
+76 180 112 32	role=button label=Apple Health actionable=True
+196 180 85 32	role=button label=Withings actionable=True
+289 180 83 32	role=button label=직접 입력 actionable=True
+32 228 338 44	id=measurements.list.valueRange.toggle role=button label=값 범위, 활성 actionable=True
+40 288 80 20	id=measurements.list.valueRange.min role=textField label=최소 value=80 actionable=True
+136 288 11 20	role=staticText label=~
+163 288 80 20	id=measurements.list.valueRange.max role=textField label=최대 value=7,, actionable=True
+259 291 14 14	role=staticText label=kg
+281 276 44 44	role=button label=값 범위 지우기 actionable=True
+32 324 241 18	id=measurements.list.valueRange.invalid role=staticText label=올바르지 않은 숫자라 필터를 적용하지 않았어요
+32 358 338 44	id=measurements.list.dateRange.toggle role=button label=기간, 활성 actionable=True
+32 406 338 44	id=measurements.list.dateRange.from role=other
+32 417 28 22	role=staticText label=시작
+165 411 153 34	role=button label=2026년 11월 30일 actionable=True
+326 406 44 44	role=button label=이 날짜 지우기 actionable=True
+32 454 338 44	id=measurements.list.dateRange.to role=button label=끝, 설정 안 함 actionable=True
+32 502 338 44	id=measurements.list.dateRange.clear role=button label=기간 지우기 actionable=True
+16 554 370 101	id=measurements.list.noMatches role=other
+134 614 134 25	role=staticText label=일치하는 항목 없음 heading=True
+185 71 32 25	role=staticText label=체중 heading=True
+16 62 44 44	id=BackButton role=button label=뒤로 actionable=True
+342 62 44 44	id=measurements.list.select role=button label=선택 actionable=True
+56 138 318 25	lines=1
+56 138 318 25	text=측정값 검색 lines=1
+28 185 28 22	text=전체 lines=1
+88 187 88 18	text=Apple Health lines=1
+208 187 61 18	text=Withings lines=1
+301 185 59 22	text=직접 입력 lines=1
+70 229 46 22	text=값 범위 lines=1
+70 253 23 18	text=활성 lines=1
+40 288 80 20	text=80 lines=1
+136 288 11 20	text=~ lines=1
+163 288 80 20	text=7,, lines=1
+259 291 14 14	text=kg lines=1
+32 324 241 18	text=올바르지 않은 숫자라 필터를 적용하지 않았어요 lines=1
+70 359 28 22	text=기간 lines=1
+70 383 23 18	text=활성 lines=1
+32 417 28 22	text=시작 lines=1
+177 416 129 25	text=2026년 11월 30일 lines=1
+32 467 278 18	text=끝 lines=1
+318 467 52 18	text=설정 안 함 lines=1
+50 513 73 22	text=기간 지우기 lines=1
+134 614 134 25	text=일치하는 항목 없음 lines=1
+185 71 32 25	text=체중 lines=1

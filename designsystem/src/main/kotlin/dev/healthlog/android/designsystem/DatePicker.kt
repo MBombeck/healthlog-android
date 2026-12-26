@@ -181,6 +181,11 @@ fun GraphicalDatePicker(
     ) { Text(time, Modifier.semantics { hideFromAccessibility() }, Font.hlBody, SystemColor.label) }
 }
 
+/** `Picker { }.pickerStyle(.wheel)`: a few values on one wheel over the whole width. */
+@Composable
+fun WheelPicker(title: String, options: List<String>, selection: Int, onSelect: (Int) -> Unit, identifier: String? = null) =
+    Wheels(Modifier.fillMaxWidth()) { Wheel(options, selection, name = title, identifier = identifier, onSelect = onSelect) }
+
 @Composable
 private fun DateCapsules(
     selection: Instant,

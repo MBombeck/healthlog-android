@@ -1,0 +1,188 @@
+# englishDark
+0 62 402 812	id=measure-sheet.save-error.banner role=other
+32 152 338 44	id=measure-sheet.recent-row.weight role=button label=Weight, 72.4 kg actionable=True
+32 212 338 44	id=measure-sheet.recent-row.glucose role=button label=Blood glucose, 97 mg/dL actionable=True
+32 272 338 44	id=measure-sheet.recent-row.bloodPressure role=button label=Blood pressure, 118/76 mmHg actionable=True
+32 332 338 44	id=measure-sheet.kind.picker role=other
+32 345 46 18	role=staticText label=Metric
+270 344 100 20	role=button label=Metric value=Pain (0-10) actionable=True
+16 408 370 15	role=staticText label=Value heading=True
+165 439 72 170	id=measure-sheet.pain-nrs.picker role=slider label=Pain level value=3 actionable=True
+32 617 194 14	role=staticText label=0 = no pain, 10 = worst imaginable
+16 664 370 15	role=staticText label=Time heading=True
+32 700 338 34	id=measure-sheet.recordedAt.picker role=other
+32 708 85 18	role=staticText label=Recorded at
+147 700 128 34	role=button label=Nov 30, 2026 actionable=True
+279 700 91 34	role=button label=10:41 AM actionable=True
+16 771 370 15	role=staticText label=Note heading=True
+32 803 338 42	id=measure-sheet.note role=textField label=Optional actionable=True
+32 878 338 44	id=measure-sheet.save-and-next role=button label=Save and next, Next: Weight actionable=True
+146 90 110 20	role=staticText label=Measurement heading=True
+16 78 44 44	id=hl.sheet.close role=button label=Cancel actionable=True
+342 78 44 44	id=hl.sheet.confirm role=button label=Save actionable=True
+70 165 50 18	text=Weight lines=1
+315 165 55 18	text=72.4 kg lines=1
+70 225 100 18	text=Blood glucose lines=1
+301 225 69 18	text=97 mg/dL lines=1
+70 285 106 18	text=Blood pressure lines=1
+266 285 104 18	text=118/76 mmHg lines=1
+32 345 46 18	text=Metric lines=1
+270 344 84 20	text=Pain (0-10) lines=1
+16 408 370 15	text=Value lines=1
+194 443 15 28	text=1 lines=1
+194 477 15 28	text=2 lines=1
+194 511 15 28	text=3 lines=1
+194 545 15 28	text=4 lines=1
+194 579 15 28	text=5 lines=1
+32 617 194 14	text=0 = no pain, 10 = worst imaginable lines=1
+16 664 370 15	text=Time lines=1
+32 708 85 18	text=Recorded at lines=1
+159 707 104 20	text=Nov 30, 2026 lines=1
+291 707 67 20	text=10:41 AM lines=1
+16 771 370 15	text=Note lines=1
+32 803 338 42	lines=1
+32 814 338 20	text=Optional lines=1
+70 883 100 18	text=Save and next lines=1
+70 903 72 14	text=Next: Weight lines=1
+146 90 110 20	text=Measurement lines=1
+# germanLargestFont
+0 62 402 812	id=measure-sheet.save-error.banner role=other
+32 152 338 106	id=measure-sheet.recent-row.weight role=button label=Gewicht, 72,4 kg actionable=True
+32 274 338 105	id=measure-sheet.recent-row.glucose role=button label=Blutzucker, 97 mg/dL actionable=True
+32 395 338 106	id=measure-sheet.recent-row.bloodPressure role=button label=Blutdruck, 118/76 mmHg actionable=True
+32 517 338 69	id=measure-sheet.kind.picker role=other
+32 517 76 32	role=staticText label=Metrik
+32 553 217 32	role=button label=Metrik value=Schmerz (0-10) actionable=True
+16 617 370 30	role=staticText label=Wert heading=True
+165 663 72 170	id=measure-sheet.pain-nrs.picker role=slider label=Schmerzstärke value=3 actionable=True
+32 841 338 61	role=staticText label=0 = kein Schmerz, 10 = stärkster vorstellbarer
+16 934 370 30	role=staticText label=Zeitpunkt heading=True
+32 979 338 79	id=measure-sheet.recordedAt.picker role=other
+32 979 127 32	role=staticText label=Erfasst am
+32 1016 200 43	role=button label=30. Nov. 2026 actionable=True
+236 1016 86 43	role=button label=10:41 actionable=True
+16 1090 370 30	role=staticText label=Notiz heading=True
+32 1136 338 72	id=measure-sheet.note role=textField label=Optional actionable=True
+32 1240 338 114	id=measure-sheet.save-and-next role=button label=Speichern und weiter, Weiter mit Gewicht actionable=True
+161 90 79 20	role=staticText label=Messwert heading=True
+16 78 44 44	id=hl.sheet.close role=button label=Abbrechen actionable=True
+342 78 44 44	id=hl.sheet.confirm role=button label=Speichern actionable=True
+32 190 99 32	text=Gewicht lines=1
+32 226 95 32	text=72,4 kg lines=1
+32 310 128 32	text=Blutzucker lines=1
+32 347 120 32	text=97 mg/dL lines=1
+32 432 116 32	text=Blutdruck lines=1
+32 468 183 32	text=118/76 mmHg lines=1
+32 517 76 32	text=Metrik lines=1
+32 553 189 32	text=Schmerz (0-10) lines=1
+16 617 370 30	text=Wert lines=1
+194 666 15 28	text=1 lines=1
+194 700 15 28	text=2 lines=1
+194 734 15 28	text=3 lines=1
+194 768 15 28	text=4 lines=1
+194 802 15 28	text=5 lines=1
+32 841 338 61	text=0 = kein Schmerz, 10 = stärkster vorstellbarer lines=2
+16 934 370 30	text=Zeitpunkt lines=1
+32 979 127 32	text=Erfasst am lines=1
+44 1020 176 35	text=30. Nov. 2026 lines=1
+248 1020 62 35	text=10:41 lines=1
+16 1090 370 30	text=Notiz lines=1
+32 1136 338 72	lines=1
+32 1155 338 35	text=Optional lines=1
+32 1291 254 32	text=Speichern und weiter lines=1
+32 1325 196 29	text=Weiter mit Gewicht lines=1
+161 90 79 20	text=Messwert lines=1
+# germanLight
+0 62 402 812	id=measure-sheet.save-error.banner role=other
+32 152 338 44	id=measure-sheet.recent-row.weight role=button label=Gewicht, 72,4 kg actionable=True
+32 212 338 44	id=measure-sheet.recent-row.glucose role=button label=Blutzucker, 97 mg/dL actionable=True
+32 272 338 44	id=measure-sheet.recent-row.bloodPressure role=button label=Blutdruck, 118/76 mmHg actionable=True
+32 332 338 44	id=measure-sheet.kind.picker role=other
+32 345 45 18	role=staticText label=Metrik
+235 344 135 20	role=button label=Metrik value=Schmerz (0-10) actionable=True
+16 408 370 15	role=staticText label=Wert heading=True
+165 439 72 170	id=measure-sheet.pain-nrs.picker role=slider label=Schmerzstärke value=3 actionable=True
+32 617 256 14	role=staticText label=0 = kein Schmerz, 10 = stärkster vorstellbarer
+16 664 370 15	role=staticText label=Zeitpunkt heading=True
+32 700 338 34	id=measure-sheet.recordedAt.picker role=other
+32 708 75 18	role=staticText label=Erfasst am
+171 700 132 34	role=button label=30. Nov. 2026 actionable=True
+308 700 62 34	role=button label=10:41 actionable=True
+16 771 370 15	role=staticText label=Notiz heading=True
+32 803 338 42	id=measure-sheet.note role=textField label=Optional actionable=True
+32 878 338 44	id=measure-sheet.save-and-next role=button label=Speichern und weiter, Weiter mit Gewicht actionable=True
+161 90 79 20	role=staticText label=Messwert heading=True
+16 78 44 44	id=hl.sheet.close role=button label=Abbrechen actionable=True
+342 78 44 44	id=hl.sheet.confirm role=button label=Speichern actionable=True
+70 165 58 18	text=Gewicht lines=1
+315 165 55 18	text=72,4 kg lines=1
+70 225 75 18	text=Blutzucker lines=1
+301 225 69 18	text=97 mg/dL lines=1
+70 285 68 18	text=Blutdruck lines=1
+266 285 104 18	text=118/76 mmHg lines=1
+32 345 45 18	text=Metrik lines=1
+235 344 118 20	text=Schmerz (0-10) lines=1
+16 408 370 15	text=Wert lines=1
+194 443 15 28	text=1 lines=1
+194 477 15 28	text=2 lines=1
+194 511 15 28	text=3 lines=1
+194 545 15 28	text=4 lines=1
+194 579 15 28	text=5 lines=1
+32 617 256 14	text=0 = kein Schmerz, 10 = stärkster vorstellbarer lines=1
+16 664 370 15	text=Zeitpunkt lines=1
+32 708 75 18	text=Erfasst am lines=1
+183 707 108 20	text=30. Nov. 2026 lines=1
+320 707 38 20	text=10:41 lines=1
+16 771 370 15	text=Notiz lines=1
+32 803 338 42	lines=1
+32 814 338 20	text=Optional lines=1
+70 883 150 18	text=Speichern und weiter lines=1
+70 903 106 14	text=Weiter mit Gewicht lines=1
+161 90 79 20	text=Messwert lines=1
+# koreanLight
+0 62 402 812	id=measure-sheet.save-error.banner role=other
+32 152 338 44	id=measure-sheet.recent-row.weight role=button label=체중, 72.4 kg actionable=True
+32 212 338 44	id=measure-sheet.recent-row.glucose role=button label=혈당, 97 mg/dL actionable=True
+32 272 338 44	id=measure-sheet.recent-row.bloodPressure role=button label=혈압, 118/76 mmHg actionable=True
+32 332 338 44	id=measure-sheet.kind.picker role=other
+32 343 28 22	role=staticText label=지표
+272 342 98 25	role=button label=지표 value=통증 (0-10) actionable=True
+16 408 370 19	role=staticText label=값 heading=True
+165 443 72 170	id=measure-sheet.pain-nrs.picker role=slider label=통증 강도 value=3 actionable=True
+32 621 256 18	role=staticText label=0 = 통증 없음, 10 = 상상할 수 있는 가장 심한 통증
+16 671 370 19	role=staticText label=시간 heading=True
+32 710 338 34	id=measure-sheet.recordedAt.picker role=other
+32 716 59 22	role=staticText label=기록 시각
+115 710 153 34	role=button label=2026년 11월 30일 actionable=True
+272 710 98 34	role=button label=오전 10:41 actionable=True
+16 781 370 19	role=staticText label=메모 heading=True
+32 817 338 42	id=measure-sheet.note role=textField label=선택 사항 actionable=True
+32 892 338 44	id=measure-sheet.save-and-next role=button label=저장 후 다음, 다음: 체중 actionable=True
+185 87 32 25	role=staticText label=측정 heading=True
+16 78 44 44	id=hl.sheet.close role=button label=취소 actionable=True
+342 78 44 44	id=hl.sheet.confirm role=button label=저장 actionable=True
+70 163 28 22	text=체중 lines=1
+315 165 55 18	text=72.4 kg lines=1
+70 223 28 22	text=혈당 lines=1
+301 225 69 18	text=97 mg/dL lines=1
+70 283 28 22	text=혈압 lines=1
+266 285 104 18	text=118/76 mmHg lines=1
+32 343 28 22	text=지표 lines=1
+272 342 82 25	text=통증 (0-10) lines=1
+16 408 370 19	text=값 lines=1
+194 446 15 28	text=1 lines=1
+194 480 15 28	text=2 lines=1
+194 514 15 28	text=3 lines=1
+194 548 15 28	text=4 lines=1
+194 582 15 28	text=5 lines=1
+32 621 256 18	text=0 = 통증 없음, 10 = 상상할 수 있는 가장 심한 통증 lines=1
+16 671 370 19	text=시간 lines=1
+32 716 59 22	text=기록 시각 lines=1
+127 715 129 25	text=2026년 11월 30일 lines=1
+284 715 74 25	text=오전 10:41 lines=1
+16 781 370 19	text=메모 lines=1
+32 817 338 42	lines=1
+32 825 338 25	text=선택 사항 lines=1
+70 893 77 22	text=저장 후 다음 lines=1
+70 917 52 18	text=다음: 체중 lines=1
+185 87 32 25	text=측정 lines=1

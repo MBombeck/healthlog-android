@@ -9,16 +9,21 @@ import dev.healthlog.android.models.custommetrics.CustomMetricEntryCreate
 import dev.healthlog.android.models.custommetrics.CustomMetricEntryDTO
 import dev.healthlog.android.models.custommetrics.CustomMetricEntryPatch
 import dev.healthlog.android.models.custommetrics.CustomMetricPatch
+import dev.healthlog.android.models.custommetrics.ListCustomMetricEntriesResponse
 import dev.healthlog.android.models.records.over
 import dev.healthlog.android.repositories.CustomMetricsRepository
 import dev.healthlog.android.repositories.OutboxQueue
+import dev.healthlog.android.repositories.isProvisionalEntityID
 import dev.healthlog.android.repositories.makeProvisionalEntityID
 import dev.healthlog.android.services.HLLog
 import dev.healthlog.android.util.HLClock
 import dev.healthlog.android.util.HLError
 import dev.healthlog.android.util.iso8601
+import dev.healthlog.android.util.iso8601WithFractional
 import dev.healthlog.android.util.localizedCaseInsensitiveOrder
+import java.time.Instant
 import kotlinx.coroutines.CancellationException
+import kotlinx.coroutines.CompletableDeferred
 
 /**
  * The metrics a person defines, and the values of the one that is open. A
@@ -44,39 +49,83 @@ class CustomMetricsStore(private val repository: CustomMetricsRepository, privat
     /** Said under the field and not above the page. */
     var lastErrorWasDuplicateName by mutableStateOf(false)
         private set
-    private var isReloading = false
+
+    /** The list was read since the sign-in; until then it is empty, not known to be. */
+    var hasLoaded = false
+        private set
+
+    /** Moves at a sign-out: an answer to the account that left is dropped. */
+    private var accountGeneration = 0
+
+    /** The read under way. Whoever asks meanwhile waits for its answer. */
+    private var reloading: CompletableDeferred<Unit>? = null
 
     /** The names changed, and with them what can be said or tapped outside of the app: "Log <metric> in HealthLog". */
     var onNamesDidChange: ((List<String>) -> Unit)? = null
 
     // MARK: - Reads
 
+    /** Calls that overlap are one read, and each returns once the answer is there. */
     suspend fun load() {
-        if (isReloading) return
-        isReloading = true
+        reloading?.let { return it.await() }
+        val reload = CompletableDeferred<Unit>()
+        reloading = reload
         isLoading = true
+        val generation = accountGeneration
+        val heldBefore = entriesByMetric
         try {
-            val response = repository.customMetrics()
-            val names = response.customMetrics.map { it.name }
+            val answer = repository.customMetricsAnswer()
+            if (generation != accountGeneration) return
+            val names = answer.list.customMetrics.map { it.name }
             val namesChanged = names != metrics.map { it.name }
-            metrics = response.customMetrics
+            metrics = answer.list.customMetrics
+            if (answer.isFresh) dropDeletedEntries(heldBefore)
             if (namesChanged) onNamesDidChange?.invoke(names)
             lastError = null
             lastErrorWasDuplicateName = false
+            hasLoaded = true
         } catch (cancellation: CancellationException) {
             throw cancellation
         } catch (error: Exception) {
-            applyError(error)
+            if (generation == accountGeneration) applyError(error)
         } finally {
-            isLoading = false
-            isReloading = false
+            // After a sign-out these belong to the next account's read.
+            if (reloading === reload) {
+                isLoading = false
+                reloading = null
+            }
+            reload.complete(Unit)
+        }
+    }
+
+    /**
+     * A value deleted elsewhere is still held here when its page was open
+     * before, and it is newer than the newest one the server names now. Only
+     * the values [held] when the list was asked for are judged by it, and none
+     * that still waits for the server.
+     */
+    private fun dropDeletedEntries(held: Map<String, List<CustomMetricEntryDTO>>) {
+        for (metric in metrics) {
+            val before = held[metric.id]?.toSet() ?: continue
+            val current = entriesByMetric[metric.id] ?: continue
+            val latest = metric.latest
+            val newest = if (latest != null) iso8601WithFractional(latest.measuredAt) ?: continue else if (metric.entryCount == 0) Instant.MIN else continue
+            val kept = current.filter { entry ->
+                val at = iso8601WithFractional(entry.measuredAt)
+                entry !in before || OutboxQueue.isProvisionalEntityID(entry.id) || at == null || at <= newest
+            }
+            if (kept.size == current.size) continue
+            entriesByMetric = entriesByMetric + (metric.id to kept)
+            entryTotalByMetric = entryTotalByMetric + (metric.id to maxOf(0, (entryTotalByMetric[metric.id] ?: current.size) - (current.size - kept.size)))
         }
     }
 
     suspend fun loadEntries(metricID: String) {
         isLoadingEntries = true
+        val generation = accountGeneration
         try {
             val response = repository.entries(metricID = metricID, limit = entriesPageSize, offset = 0, sortDir = "desc")
+            if (generation != accountGeneration) return
             entriesByMetric = entriesByMetric + (metricID to response.entries)
             entryTotalByMetric = entryTotalByMetric + (metricID to response.meta.total)
             lastError = null
@@ -89,14 +138,33 @@ class CustomMetricsStore(private val repository: CustomMetricsRepository, privat
         }
     }
 
+    /**
+     * The server counts a page from its newest value. One that came in or went
+     * elsewhere since moves them all: the next page repeats a row, which stops
+     * a lazy list, or leaves one out. iOS adds the page as it is; here the
+     * values are then read again from the first.
+     */
     suspend fun loadMoreEntries(metricID: String) {
-        val loaded = entries(`for` = metricID).size
         if (!hasMoreEntries(`for` = metricID) || isLoadingEntries) return
         isLoadingEntries = true
+        val generation = accountGeneration
         try {
-            val response = repository.entries(metricID = metricID, limit = entriesPageSize, offset = loaded, sortDir = "desc")
-            entriesByMetric = entriesByMetric + (metricID to entries(`for` = metricID) + response.entries)
-            entryTotalByMetric = entryTotalByMetric + (metricID to response.meta.total)
+            val held = entries(`for` = metricID)
+            // The server does not count what still waits for it.
+            val waiting = held.filter { OutboxQueue.isProvisionalEntityID(it.id) }
+            val loaded = held.size - waiting.size
+            var page = repository.entries(metricID = metricID, limit = entriesPageSize, offset = loaded, sortDir = "desc")
+            val ids = held.mapTo(mutableSetOf()) { it.id }
+            val moved = page.meta.total != entryTotalByMetric[metricID]?.minus(waiting.size) || page.entries.any { it.id in ids }
+            val rows = if (moved) {
+                page = readFromStart(metricID, count = loaded + page.entries.size)
+                (waiting + page.entries).sortedByDescending { it.measuredAt }
+            } else {
+                held + page.entries
+            }
+            if (generation != accountGeneration) return
+            entriesByMetric = entriesByMetric + (metricID to rows)
+            entryTotalByMetric = entryTotalByMetric + (metricID to page.meta.total + waiting.size)
             lastError = null
         } catch (cancellation: CancellationException) {
             throw cancellation
@@ -104,6 +172,17 @@ class CustomMetricsStore(private val repository: CustomMetricsRepository, privat
             applyError(error)
         } finally {
             isLoadingEntries = false
+        }
+    }
+
+    /** At least [count] values, each once, or all there are. */
+    private suspend fun readFromStart(metricID: String, count: Int): ListCustomMetricEntriesResponse {
+        var rows = emptyList<CustomMetricEntryDTO>()
+        while (true) {
+            val page = repository.entries(metricID = metricID, limit = entriesPageSize, offset = rows.size, sortDir = "desc")
+            val more = (rows + page.entries).distinctBy { it.id }
+            if (more.size == rows.size || more.size >= minOf(count, page.meta.total)) return page.copy(entries = more)
+            rows = more
         }
     }
 
@@ -217,7 +296,7 @@ class CustomMetricsStore(private val repository: CustomMetricsRepository, privat
         lastError = null
         return write(
             onQueued = {
-                entriesByMetric = entriesByMetric + (metricID to entries(`for` = metricID).map { if (it.id == entryID) it.applying(patch) else it })
+                entriesByMetric = entriesByMetric + (metricID to entries(`for` = metricID).map { if (it.id == entryID) it.applying(patch) else it }.sortedByDescending { it.measuredAt })
                 true
             },
         ) {
@@ -253,7 +332,10 @@ class CustomMetricsStore(private val repository: CustomMetricsRepository, privat
         entryTotalByMetric = emptyMap()
         isLoading = false
         isLoadingEntries = false
-        isReloading = false
+        hasLoaded = false
+        accountGeneration += 1
+        reloading?.complete(Unit)
+        reloading = null
         lastError = null
         lastErrorWasDuplicateName = false
     }
@@ -304,4 +386,6 @@ private fun CustomMetricEntryDTO.applying(patch: CustomMetricEntryPatch): Custom
     copy(value = patch.value ?: value, measuredAt = patch.measuredAt ?: measuredAt, note = patch.note.over(note))
 
 // inlined: HealthLogAppShortcuts, updateAppShortcutParameters: `onNamesDidChange`, for the shortcuts of the system, which come later
+// omitted: onMetricsDidChange, entryWasRecorded: the widgets of the own metrics and what Siri records past the store; neither is here
 // omitted: seedForTesting: a test fills the store over the network
+// omitted: hasLoadWaiters: a second load joins the coroutine of the first, there is no list of waiters

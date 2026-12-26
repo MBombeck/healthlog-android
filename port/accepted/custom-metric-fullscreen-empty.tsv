@@ -1,0 +1,285 @@
+# englishDark
+16 128 225 36	id=insights.page.header.title.customMetric role=staticText label=Griffkraft rechts heading=True
+254 128 44 44	id=hl.tabHeader.more role=button label=More actionable=True
+298 128 44 44	id=customMetric.detail.more role=button label=More actionable=True
+342 128 44 44	id=customMetric.detail.add role=button label=Log value actionable=True
+16 196 370 20	role=staticText label=Last measurement heading=True
+32 240 98 41	id=customMetric.detail.latest role=other label=47.5 kg
+306 240 64 22	role=other label=In range
+32 289 154 14	role=staticText label=Sunday, Nov 29 at 6:00 PM
+16 343 86 53	role=other label=Min 47.5 kg
+110 343 86 53	role=other label=Mean 47.5 kg
+205 343 86 53	role=other label=Max 47.5 kg
+299 343 86 53	role=other label=Median 47.5 kg
+32 436 338 18	role=staticText label=A trend needs at least two readings in this period.
+16 494 370 20	role=staticText label=Recent values heading=True
+32 530 338 44	id=customMetric.detail.row.e0 role=button label=In range actionable=True
+32 590 338 44	id=customMetric.detail.allValues role=button label=Show all measurements, 1 entry in the period actionable=True
+45 788 312 44	id=hl.periodBar role=other label=Select time range
+45 788 52 44	role=button label=Day actionable=True selected=True
+97 788 52 44	role=button label=Week actionable=True
+149 788 52 44	role=button label=Month actionable=True
+201 788 52 44	role=button label=6 months actionable=True
+253 788 52 44	role=button label=Year actionable=True
+305 788 52 44	role=button label=All data actionable=True
+16 62 44 44	id=BackButton role=button label=Back actionable=True
+0 124 402 690	id=chart.fullscreen.empty role=other
+45 480 313 20	role=staticText label=No measurements in the selected range heading=True
+45 822 312 44	id=hl.periodBar role=other label=Select time range
+45 822 52 44	role=button label=Day actionable=True selected=True
+97 822 52 44	role=button label=Week actionable=True
+149 822 52 44	role=button label=Month actionable=True
+201 822 52 44	role=button label=6 months actionable=True
+253 822 52 44	role=button label=Year actionable=True
+305 822 52 44	role=button label=All data actionable=True
+138 74 126 20	role=staticText label=Griffkraft rechts heading=True
+16 62 44 44	id=chartDetail.fullscreen.dismiss role=button label=Close actionable=True
+16 128 225 36	text=Griffkraft rechts
+16 128 225 36	text=Griffkraft rechts lines=1
+16 196 370 20	text=Last measurement lines=1
+32 240 77 41	text=47.5 lines=1
+113 258 17 18	text=kg lines=1
+314 244 48 14	text=In range lines=1
+32 289 154 14	text=Sunday, Nov 29 at 6:00 PM lines=1
+49 343 21 14	text=Min lines=1
+40 359 39 20	text=47.5 lines=1
+52 381 14 14	text=kg lines=1
+138 343 32 14	text=Mean lines=1
+134 359 39 20	text=47.5 lines=1
+147 381 14 14	text=kg lines=1
+236 343 24 14	text=Max lines=1
+228 359 39 20	text=47.5 lines=1
+241 381 14 14	text=kg lines=1
+321 343 42 14	text=Median lines=1
+323 359 39 20	text=47.5 lines=1
+335 381 14 14	text=kg lines=1
+32 436 338 18	text=A trend needs at least two readings in this period. lines=1
+16 494 370 20	text=Recent values lines=1
+32 543 175 18	text=Nov 29, 2026 at 6:00 PM lines=1
+292 535 55 18	text=47.5 kg lines=1
+300 555 47 14	text=In range lines=1
+32 595 167 18	text=Show all measurements lines=1
+32 615 112 14	text=1 entry in the period lines=1
+66 801 11 18	text=D lines=1
+116 801 15 18	text=W lines=1
+168 801 14 18	text=M lines=1
+215 801 23 18	text=6M lines=1
+274 801 10 18	text=Y lines=1
+322 801 18 18	text=All lines=1
+45 480 313 20	text=No measurements in the selected range lines=1
+66 835 11 18	text=D lines=1
+116 835 15 18	text=W lines=1
+168 835 14 18	text=M lines=1
+215 835 23 18	text=6M lines=1
+274 835 10 18	text=Y lines=1
+322 835 18 18	text=All lines=1
+138 74 126 20	text=Griffkraft rechts lines=1
+# germanLargestFont
+16 -65 304 49	id=insights.page.header.title.customMetric role=staticText label=Griffkraft rechts heading=True
+194 -8 64 64	id=hl.tabHeader.more role=button label=Mehr actionable=True
+258 -8 64 64	id=customMetric.detail.more role=button label=Mehr actionable=True
+322 -8 64 64	id=customMetric.detail.add role=button label=Wert erfassen actionable=True
+16 80 370 35	role=staticText label=Letzte Messung heading=True
+32 139 125 49	id=customMetric.detail.latest role=other label=47,5 kg
+32 192 170 37	role=other label=Im Zielbereich
+32 237 250 29	role=staticText label=Sonntag, 29. Nov., 18:00
+16 306 181 96	role=other label=Min 47,5 kg
+205 306 181 96	role=other label=Ø 47,5 kg
+16 426 181 96	role=other label=Max 47,5 kg
+205 426 181 96	role=other label=Median 47,5 kg
+32 562 338 104	role=staticText label=Für einen Verlauf braucht es mindestens zwei Werte in diesem Zeitraum.
+16 706 370 35	role=staticText label=Letzte Werte heading=True
+32 757 338 99	id=customMetric.detail.row.e0 role=button label=Im Zielbereich actionable=True
+32 872 338 63	id=customMetric.detail.allValues role=button label=Alle Messungen anzeigen, 1 Eintrag im Zeitraum actionable=True
+164 789 74 35	role=button label=Zeitraum value=Tag actionable=True
+97 67 208 35	role=staticText label=Griffkraft rechts heading=True
+16 62 44 44	id=BackButton role=button label=Zurück actionable=True
+0 124 402 682	id=chart.fullscreen.empty role=other
+16 450 370 72	role=staticText label=Keine Messungen im gewählten Zeitraum heading=True
+164 823 74 35	role=button label=Zeitraum value=Tag actionable=True
+138 74 126 20	role=staticText label=Griffkraft rechts heading=True
+16 62 44 44	id=chartDetail.fullscreen.dismiss role=button label=Schließen actionable=True
+16 -65 304 49	text=Griffkraft rechts
+16 -65 173 49	text=Griffkraft lines=1
+199 -65 121 49	text=rechts lines=1
+16 80 370 35	text=Letzte Messung lines=1
+32 139 93 49	text=47,5 lines=1
+129 153 29 32	text=kg lines=1
+40 196 154 29	text=Im Zielbereich lines=1
+32 237 250 29	text=Sonntag, 29. Nov., 18:00 lines=1
+87 306 40 28	text=Min lines=1
+74 336 66 35	text=47,5 lines=1
+94 373 25 29	text=kg lines=1
+287 306 18 28	text=Ø lines=1
+263 336 66 35	text=47,5 lines=1
+283 373 25 29	text=kg lines=1
+83 426 46 28	text=Max lines=1
+74 456 66 35	text=47,5 lines=1
+94 493 25 29	text=kg lines=1
+256 426 80 28	text=Median lines=1
+263 456 66 35	text=47,5 lines=1
+283 493 25 29	text=kg lines=1
+32 562 338 104	text=Für einen Verlauf braucht es mindestens zwei Werte in diesem Zeitraum. lines=3
+16 706 370 35	text=Letzte Werte lines=1
+32 757 244 32	text=29. Nov. 2026, 18:00 lines=1
+32 793 95 32	text=47,5 kg lines=1
+32 827 151 29	text=Im Zielbereich lines=1
+32 872 305 32	text=Alle Messungen anzeigen lines=1
+32 906 216 29	text=1 Eintrag im Zeitraum lines=1
+164 789 46 35	text=Tag lines=1
+97 67 208 35	text=Griffkraft rechts lines=1
+16 450 370 72	text=Keine Messungen im gewählten Zeitraum lines=2
+164 823 46 35	text=Tag lines=1
+138 74 126 20	text=Griffkraft rechts lines=1
+# germanLight
+16 128 225 36	id=insights.page.header.title.customMetric role=staticText label=Griffkraft rechts heading=True
+254 128 44 44	id=hl.tabHeader.more role=button label=Mehr actionable=True
+298 128 44 44	id=customMetric.detail.more role=button label=Mehr actionable=True
+342 128 44 44	id=customMetric.detail.add role=button label=Wert erfassen actionable=True
+16 196 370 20	role=staticText label=Letzte Messung heading=True
+32 240 98 41	id=customMetric.detail.latest role=other label=47,5 kg
+270 240 100 22	role=other label=Im Zielbereich
+32 289 139 14	role=staticText label=Sonntag, 29. Nov., 18:00
+16 343 86 53	role=other label=Min 47,5 kg
+110 343 86 53	role=other label=Ø 47,5 kg
+205 343 86 53	role=other label=Max 47,5 kg
+299 343 86 53	role=other label=Median 47,5 kg
+32 436 338 38	role=staticText label=Für einen Verlauf braucht es mindestens zwei Werte in diesem Zeitraum.
+16 514 370 20	role=staticText label=Letzte Werte heading=True
+32 550 338 44	id=customMetric.detail.row.e0 role=button label=Im Zielbereich actionable=True
+32 610 338 44	id=customMetric.detail.allValues role=button label=Alle Messungen anzeigen, 1 Eintrag im Zeitraum actionable=True
+45 788 312 44	id=hl.periodBar role=other label=Zeitraum auswählen
+45 788 52 44	role=button label=Tag actionable=True selected=True
+97 788 52 44	role=button label=Woche actionable=True
+149 788 52 44	role=button label=Monat actionable=True
+201 788 52 44	role=button label=6 Monate actionable=True
+253 788 52 44	role=button label=Jahr actionable=True
+305 788 52 44	role=button label=Alle Daten actionable=True
+16 62 44 44	id=BackButton role=button label=Zurück actionable=True
+0 124 402 690	id=chart.fullscreen.empty role=other
+38 480 325 20	role=staticText label=Keine Messungen im gewählten Zeitraum heading=True
+45 822 312 44	id=hl.periodBar role=other label=Zeitraum auswählen
+45 822 52 44	role=button label=Tag actionable=True selected=True
+97 822 52 44	role=button label=Woche actionable=True
+149 822 52 44	role=button label=Monat actionable=True
+201 822 52 44	role=button label=6 Monate actionable=True
+253 822 52 44	role=button label=Jahr actionable=True
+305 822 52 44	role=button label=Alle Daten actionable=True
+138 74 126 20	role=staticText label=Griffkraft rechts heading=True
+16 62 44 44	id=chartDetail.fullscreen.dismiss role=button label=Schließen actionable=True
+16 128 225 36	text=Griffkraft rechts
+16 128 225 36	text=Griffkraft rechts lines=1
+16 196 370 20	text=Letzte Messung lines=1
+32 240 77 41	text=47,5 lines=1
+113 258 17 18	text=kg lines=1
+278 244 84 14	text=Im Zielbereich lines=1
+32 289 139 14	text=Sonntag, 29. Nov., 18:00 lines=1
+49 343 21 14	text=Min lines=1
+40 359 39 20	text=47,5 lines=1
+52 381 14 14	text=kg lines=1
+149 343 9 14	text=Ø lines=1
+134 359 39 20	text=47,5 lines=1
+147 381 14 14	text=kg lines=1
+236 343 24 14	text=Max lines=1
+228 359 39 20	text=47,5 lines=1
+241 381 14 14	text=kg lines=1
+321 343 42 14	text=Median lines=1
+323 359 39 20	text=47,5 lines=1
+335 381 14 14	text=kg lines=1
+32 436 338 38	text=Für einen Verlauf braucht es mindestens zwei Werte in diesem Zeitraum. lines=2
+16 514 370 20	text=Letzte Werte lines=1
+32 563 145 18	text=29. Nov. 2026, 18:00 lines=1
+292 555 55 18	text=47,5 kg lines=1
+265 575 82 14	text=Im Zielbereich lines=1
+32 615 181 18	text=Alle Messungen anzeigen lines=1
+32 635 118 14	text=1 Eintrag im Zeitraum lines=1
+66 801 10 18	text=T lines=1
+116 801 15 18	text=W lines=1
+168 801 14 18	text=M lines=1
+215 801 23 18	text=6M lines=1
+275 801 9 18	text=J lines=1
+318 801 27 18	text=Alle lines=1
+38 480 325 20	text=Keine Messungen im gewählten Zeitraum lines=1
+66 835 10 18	text=T lines=1
+116 835 15 18	text=W lines=1
+168 835 14 18	text=M lines=1
+215 835 23 18	text=6M lines=1
+275 835 9 18	text=J lines=1
+318 835 27 18	text=Alle lines=1
+138 74 126 20	text=Griffkraft rechts lines=1
+# koreanLight
+16 128 225 36	id=insights.page.header.title.customMetric role=staticText label=Griffkraft rechts heading=True
+254 128 44 44	id=hl.tabHeader.more role=button label=더 보기 actionable=True
+298 128 44 44	id=customMetric.detail.more role=button label=더 보기 actionable=True
+342 128 44 44	id=customMetric.detail.add role=button label=값 기록 actionable=True
+16 196 370 25	role=staticText label=마지막 측정 heading=True
+32 245 98 41	id=customMetric.detail.latest role=other label=47.5 kg
+317 245 53 26	role=other label=범위 내
+32 293 143 18	role=staticText label=11월 29일 일요일 오후 6:00
+16 351 86 57	role=other label=최소 47.5 kg
+110 351 86 57	role=other label=평균 47.5 kg
+205 351 86 57	role=other label=최대 47.5 kg
+299 351 86 57	role=other label=중앙값 47.5 kg
+32 448 338 22	role=staticText label=추세를 보려면 이 기간에 측정값이 2개 이상 필요해요.
+16 510 370 25	role=staticText label=최근 값 heading=True
+32 551 338 44	id=customMetric.detail.row.e0 role=button label=범위 내 actionable=True
+32 611 338 44	id=customMetric.detail.allValues role=button label=모든 측정값 보기, 기간 내 기록 1개 actionable=True
+45 788 312 44	id=hl.periodBar role=other label=기간 선택
+45 788 52 44	role=button label=일 actionable=True selected=True
+97 788 52 44	role=button label=주 actionable=True
+149 788 52 44	role=button label=월 actionable=True
+201 788 52 44	role=button label=6개월 actionable=True
+253 788 52 44	role=button label=연도 actionable=True
+305 788 52 44	role=button label=전체 데이터 actionable=True
+16 62 44 44	id=BackButton role=button label=뒤로 actionable=True
+0 124 402 690	id=chart.fullscreen.empty role=other
+93 478 216 25	role=staticText label=선택한 기간에 측정값이 없어요 heading=True
+45 822 312 44	id=hl.periodBar role=other label=기간 선택
+45 822 52 44	role=button label=일 actionable=True selected=True
+97 822 52 44	role=button label=주 actionable=True
+149 822 52 44	role=button label=월 actionable=True
+201 822 52 44	role=button label=6개월 actionable=True
+253 822 52 44	role=button label=연도 actionable=True
+305 822 52 44	role=button label=전체 데이터 actionable=True
+138 74 126 20	role=staticText label=Griffkraft rechts heading=True
+16 62 44 44	id=chartDetail.fullscreen.dismiss role=button label=닫기 actionable=True
+16 128 225 36	text=Griffkraft rechts
+16 128 225 36	text=Griffkraft rechts lines=1
+16 196 370 25	text=마지막 측정 lines=1
+32 245 77 41	text=47.5 lines=1
+113 263 17 18	text=kg lines=1
+325 249 37 18	text=범위 내 lines=1
+32 293 143 18	text=11월 29일 일요일 오후 6:00 lines=1
+48 351 22 17	text=최소 lines=1
+40 371 39 20	text=47.5 lines=1
+52 393 14 14	text=kg lines=1
+143 351 22 17	text=평균 lines=1
+134 371 39 20	text=47.5 lines=1
+147 393 14 14	text=kg lines=1
+237 351 22 17	text=최대 lines=1
+228 371 39 20	text=47.5 lines=1
+241 393 14 14	text=kg lines=1
+326 351 33 17	text=중앙값 lines=1
+323 371 39 20	text=47.5 lines=1
+335 393 14 14	text=kg lines=1
+32 448 338 22	text=추세를 보려면 이 기간에 측정값이 2개 이상 필요해요. lines=1
+16 510 370 25	text=최근 값 lines=1
+32 562 184 22	text=2026년 11월 29일 오후 6:00 lines=1
+292 554 55 18	text=47.5 kg lines=1
+310 574 37 18	text=범위 내 lines=1
+32 612 105 22	text=모든 측정값 보기 lines=1
+32 636 83 18	text=기간 내 기록 1개 lines=1
+64 799 14 22	text=일 lines=1
+116 801 15 18	text=W lines=1
+168 801 14 18	text=M lines=1
+215 801 23 18	text=6M lines=1
+272 799 14 22	text=년 lines=1
+317 799 28 22	text=전체 lines=1
+93 478 216 25	text=선택한 기간에 측정값이 없어요 lines=1
+64 833 14 22	text=일 lines=1
+116 835 15 18	text=W lines=1
+168 835 14 18	text=M lines=1
+215 835 23 18	text=6M lines=1
+272 833 14 22	text=년 lines=1
+317 833 28 22	text=전체 lines=1
+138 74 126 20	text=Griffkraft rechts lines=1

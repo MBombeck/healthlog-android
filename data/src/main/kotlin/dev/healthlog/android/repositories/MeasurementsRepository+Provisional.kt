@@ -1,5 +1,6 @@
 package dev.healthlog.android.repositories
 
+import dev.healthlog.android.models.GlucoseContext
 import dev.healthlog.android.models.Measurement
 import dev.healthlog.android.models.MeasurementPatch
 import dev.healthlog.android.models.MeasurementValue
@@ -90,8 +91,8 @@ private fun isCreate(op: OutboxQueue.Operation, of: String): Boolean = op.kind =
 
 private fun waitingReading(op: OutboxQueue.Operation): Measurement? = tryOrNull { OutboxQueue.Payloads.decode<Measurement>(op.payload) }
 
-/** What the patch has wins, the rest stays. */
-internal fun Measurement.applyingCreatePatch(patch: MeasurementPatch): Measurement {
+/** The reading after an edit: what the patch has wins, the rest stays. Also what the list shows of an edit that still waits. */
+fun Measurement.applyingCreatePatch(patch: MeasurementPatch): Measurement {
     val current = value
     return copy(
         recordedAt = patch.measuredAt ?: recordedAt,
@@ -100,7 +101,20 @@ internal fun Measurement.applyingCreatePatch(patch: MeasurementPatch): Measureme
                 MeasurementValue.BloodPressure(systolic = patch.value ?: current.systolic, diastolic = patch.diastolic ?: current.diastolic)
             is MeasurementValue.Scalar -> MeasurementValue.Scalar(patch.value ?: current.value)
         },
-        note = patch.notes ?: note,
+        note = if (patch.clearsNotes) null else patch.notes ?: note,
         glucoseContext = if (kind == MetricKind.glucose) patch.glucoseContext ?: glucoseContext else glucoseContext,
     )
 }
+
+/**
+ * The server's answer to an edit, completed with what an answer may leave out:
+ * the id of the lower half, without which the next edit would change the upper
+ * row alone, and on a server before 1.48.0 the context the person just chose.
+ */
+fun Measurement.completed(after: Measurement, glucoseContext: GlucoseContext?): Measurement = copy(
+    bloodPressureDiastolicId = bloodPressureDiastolicId ?: after.bloodPressureDiastolicId,
+    glucoseContext = if (after.kind == MetricKind.glucose) glucoseContext else this.glucoseContext,
+)
+
+// omitted: diastolicRowID, /api/measurements/, /api/measurements: asked for a waiting edit of iOS 1.7.3 that never learned the id of the lower value; every edit here has carried it from the start
+// inlined: refreshed: copy, in MeasurementsRepository+Writes.kt

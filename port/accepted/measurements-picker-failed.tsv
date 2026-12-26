@@ -1,0 +1,52 @@
+# englishDark
+16 128 370 32	id=measurements.picker.modeSwitch role=other
+16 128 370 32	role=other label=Browse mode
+16 128 185 32	role=button label=By type actionable=True selected=True
+201 128 185 32	role=button label=Recent actionable=True
+32 192 338 44	id=measurements.picker.customMetrics role=button label=Custom metrics, Track values you define yourself actionable=True
+142 74 118 20	role=staticText label=Measurements heading=True
+16 62 44 44	id=BackButton role=button label=Back actionable=True
+85 136 47 15	text=By type lines=1
+272 136 43 15	text=Recent lines=1
+70 197 111 18	text=Custom metrics lines=1
+70 217 185 14	text=Track values you define yourself lines=1
+142 74 118 20	text=Measurements lines=1
+# germanLargestFont
+16 128 370 32	id=measurements.picker.modeSwitch role=other
+16 128 370 32	role=other label=Anzeigemodus
+16 128 185 32	role=button label=Nach Typ actionable=True selected=True
+201 128 185 32	role=button label=Chronologisch actionable=True
+32 192 338 146	id=measurements.picker.customMetrics role=button label=Eigene Metriken, Selbst definierte Werte erfassen actionable=True
+154 74 93 20	role=staticText label=Messungen heading=True
+16 62 44 44	id=BackButton role=button label=Zurück actionable=True
+80 137 57 15	text=Nach Typ lines=1
+250 137 86 15	text=Chronologisch lines=1
+32 243 193 32	text=Eigene Metriken lines=1
+32 277 307 61	text=Selbst definierte Werte erfassen lines=2
+154 74 93 20	text=Messungen lines=1
+# germanLight
+16 128 370 32	id=measurements.picker.modeSwitch role=other
+16 128 370 32	role=other label=Anzeigemodus
+16 128 185 32	role=button label=Nach Typ actionable=True selected=True
+201 128 185 32	role=button label=Chronologisch actionable=True
+32 192 338 44	id=measurements.picker.customMetrics role=button label=Eigene Metriken, Selbst definierte Werte erfassen actionable=True
+154 74 93 20	role=staticText label=Messungen heading=True
+16 62 44 44	id=BackButton role=button label=Zurück actionable=True
+79 136 58 15	text=Nach Typ lines=1
+250 136 87 15	text=Chronologisch lines=1
+70 197 114 18	text=Eigene Metriken lines=1
+70 217 180 14	text=Selbst definierte Werte erfassen lines=1
+154 74 93 20	text=Messungen lines=1
+# koreanLight
+16 128 370 32	id=measurements.picker.modeSwitch role=other
+16 128 370 32	role=other label=탐색 방식
+16 128 185 32	role=button label=유형별 actionable=True selected=True
+201 128 185 32	role=button label=최근 actionable=True
+32 192 338 44	id=measurements.picker.customMetrics role=button label=사용자 지표, 직접 정의한 값 추적 actionable=True
+185 71 32 25	role=staticText label=측정 heading=True
+16 62 44 44	id=BackButton role=button label=뒤로 actionable=True
+91 135 36 19	text=유형별 lines=1
+282 135 24 19	text=최근 lines=1
+70 193 73 22	text=사용자 지표 lines=1
+70 217 100 18	text=직접 정의한 값 추적 lines=1
+185 71 32 25	text=측정 lines=1

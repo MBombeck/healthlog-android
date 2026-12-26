@@ -2272,7 +2272,7 @@
     <string name="custommetric_entry_value_section">数值</string>
     <string name="custommetric_link_gone">此指标已不存在</string>
     <string name="custommetric_link_gone_message">请在小组件设置中选择其他指标。</string>
-    <string name="custommetric_list_footer">自定义指标不会与 Apple Health 同步。只有为指标开启后，才会纳入关联分析。</string>
+    <string name="custommetric_list_footer">自定义指标不会与 Health Connect 同步。只有为指标开启后，才会纳入关联分析。</string>
     <string name="custommetric_list_subtitle">记录你自己定义的数值</string>
     <string name="custommetric_list_title">自定义指标</string>
     <string name="t_custommetric_row_a11y_b682">%1$s，最新数值 %2$s</string>
@@ -2655,7 +2655,7 @@
     <string name="demo_unavailable_message">连接你自己的 HealthLog 即可使用。</string>
     <string name="demo_unavailable_title">演示中不可用</string>
     <string name="devices_vendorapp_brands">例如 OMRON connect、Withings 或 Beurer HealthManager Pro。任何会把血压写入 Apple Health 的 App 都可以。</string>
-    <string name="devices_vendorapp_healthlink">Apple Health 访问权限</string>
+    <string name="devices_vendorapp_healthlink">Health Connect 访问权限</string>
     <string name="devices_vendorapp_row_subtitle">Omron、Withings、Beurer 等，通过 Apple Health</string>
     <string name="devices_vendorapp_row_title">血压计</string>
     <string name="devices_vendorapp_step_measure">用你的血压计及其自带的 App 测量。</string>
@@ -4609,7 +4609,7 @@
     <string name="measurement_source_unknown">未知来源</string>
     <plurals name="t_measurements_bucket_a11y_a95b"><item quantity="other">%1$s，平均 %2$s %3$s，共 %4$s 条记录，最小 %5$s，最大 %6$s</item></plurals>
     <string name="measurements_bulkdelete_confirm_message">所选记录将从历史中移除。</string>
-    <string name="measurements_empty_bp_vendorhint">任何其 App 会写入 Apple Health 的血压计，读数也会显示在这里。</string>
+    <string name="measurements_empty_bp_vendorhint">任何其 App 会写入 Health Connect 的血压计，读数也会显示在这里。</string>
     <string name="measurements_list_daterange_clear">清除日期范围</string>
     <string name="measurements_list_daterange_clearbound">清除该日期</string>
     <string name="measurements_list_daterange_from">起始</string>

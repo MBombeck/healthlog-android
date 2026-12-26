@@ -360,6 +360,36 @@
       "nl": "Leestoegang tot vitale waarden",
       "ru": "Чтение показателей здоровья",
       "zh-Hans": "读取生命体征"
+    },
+    "measurements.empty.bp.vendorHint": {
+      "ios": "Any monitor whose app writes to Apple Health shows up here too.",
+      "en": "Any monitor whose app writes to Health Connect shows up here too.",
+      "de": "Auch jedes Gerät, dessen App in Health Connect schreibt, erscheint hier.",
+      "es": "También aparece aquí cualquier tensiómetro cuya app escriba en Health Connect.",
+      "ko": "Health Connect에 기록하는 앱이 있는 혈압계도 여기에 표시돼요.",
+      "nl": "Ook elke meter waarvan de app naar Health Connect schrijft, verschijnt hier.",
+      "ru": "Здесь появятся и измерения любого тонометра, чьё приложение пишет в Health Connect.",
+      "zh-Hans": "任何其 App 会写入 Health Connect 的血压计，读数也会显示在这里。"
+    },
+    "customMetric.list.footer": {
+      "ios": "Custom metrics aren't synced with Apple Health. They're only included in the correlation analysis if you turn that on for the metric.",
+      "en": "Custom metrics aren't synced with Health Connect. They're only included in the correlation analysis if you turn that on for the metric.",
+      "de": "Eigene Metriken werden nicht mit Health Connect synchronisiert. In die Zusammenhangs-Analyse fließen sie nur ein, wenn du das bei der Metrik einschaltest.",
+      "es": "Las mediciones personalizadas no se sincronizan con Health Connect. Solo se incluyen en el análisis de correlación si lo activas para la medición.",
+      "ko": "사용자 지표는 Health Connect와 동기화되지 않아요. 지표에서 상관관계 분석을 켠 경우에만 분석에 포함돼요.",
+      "nl": "Eigen metingen worden niet met Health Connect gesynchroniseerd. Ze tellen alleen mee in de verbandanalyse als je dat bij de meting aanzet.",
+      "ru": "Свои показатели не синхронизируются с Health Connect. Они попадают в корреляционный анализ, только если вы включите это для показателя.",
+      "zh-Hans": "自定义指标不会与 Health Connect 同步。只有为指标开启后，才会纳入关联分析。"
+    },
+    "devices.vendorApp.healthLink": {
+      "ios": "Apple Health access",
+      "en": "Health Connect access",
+      "de": "Zugriff auf Health Connect",
+      "es": "Acceso a Health Connect",
+      "ko": "Health Connect 접근",
+      "nl": "Toegang tot Health Connect",
+      "ru": "Доступ к Health Connect",
+      "zh-Hans": "Health Connect 访问权限"
     }
   },
   "corrected": {

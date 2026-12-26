@@ -15,6 +15,7 @@ import androidx.compose.ui.layout.layout
 import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.stateDescription
+import dev.healthlog.android.models.RecordedNumber
 import dev.healthlog.android.models.SeriesReferenceLine
 import dev.healthlog.android.util.localized
 import kotlin.math.roundToInt
@@ -114,7 +115,7 @@ data class HLReferenceLineStyle(val line: SeriesReferenceLine, val tintsEdges: B
         }
 
     fun accessibilityValue(unit: String): String {
-        val number = HLValueFormat.number(line.value, fractionDigits = 0..1)
+        val number = RecordedNumber.limitText(line.value, fractionDigits = 1)
         val value = if (unit.isEmpty()) number else "$number $unit"
         return if (line.shownLabel.isEmpty()) value else "$value, ${line.shownLabel}"
     }

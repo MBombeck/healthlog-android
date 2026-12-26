@@ -57,6 +57,8 @@ import dev.healthlog.android.designsystem.Image
 import dev.healthlog.android.designsystem.LocalAccessibilityReduceMotion
 import dev.healthlog.android.designsystem.LocalDynamicTypeSize
 import dev.healthlog.android.designsystem.ProgressView
+import dev.healthlog.android.designsystem.ReadingBackground
+import dev.healthlog.android.designsystem.ReadingBackgroundDisclosure
 import dev.healthlog.android.designsystem.Text
 import dev.healthlog.android.designsystem.chartTicks
 import dev.healthlog.android.designsystem.hlAnimation
@@ -74,6 +76,7 @@ import dev.healthlog.android.models.RelatedLink
 import dev.healthlog.android.models.SeriesPoint
 import dev.healthlog.android.models.UnitPreferences
 import dev.healthlog.android.screens.insights.MetricRangeDelta
+import dev.healthlog.android.screens.measurements.SleepSplitCaption
 import dev.healthlog.android.stores.ChartDetailStore
 import dev.healthlog.android.stores.avg30LastYear
 import dev.healthlog.android.stores.chartCardAccessibilitySeries
@@ -89,6 +92,7 @@ import dev.healthlog.android.stores.rawChartCapLimit
 import dev.healthlog.android.util.DeviceLocale
 import dev.healthlog.android.util.HLClock
 import dev.healthlog.android.util.LocaleFormats
+import dev.healthlog.android.util.ProfileDay
 import dev.healthlog.android.util.addingTimeInterval
 import dev.healthlog.android.util.timeIntervalSince
 import java.time.Instant
@@ -102,7 +106,7 @@ object HeroStrip {
     // omitted: dateFormat: date(at) writes it
 
     /** The weekday as inside a sentence: "zondag", never "Zondag". */
-    fun date(at: Instant): String = LocaleFormats.current.date(at, "EEEEMMMdjm", DeviceLocale.current, HLClock.zone())
+    fun date(at: Instant): String = LocaleFormats.current.date(at, "EEEEMMMdjm", DeviceLocale.current, ProfileDay.timeZone)
 
     /** A value of a whole day has no time to name. */
     fun date(point: SeriesPoint): String =
@@ -126,16 +130,26 @@ fun HeroStrip(store: ChartDetailStore, settingsUnits: UnitPreferences, modifier:
     val latest = store.latestPoint ?: return
     // Glucose stays in the unit the series arrived in.
     val units = store.effectiveUnits(settingsUnits)
+    val background = store.headlineReading?.let { ReadingBackground.of(it, namesSource = true, explainsLock = false) }
+    ReadingBackgroundDisclosure(background, modifier) { row, note -> HeroCard(store, latest, units, row, note) }
+}
+
+/** The card is one button, and the change on it has a name of its own. A button with a name no longer reads its plain words, so each of them is named as well. */
+private fun Modifier.spokenInCard(text: String): Modifier = semantics { contentDescription = text }
+
+@Composable
+private fun HeroCard(store: ChartDetailStore, latest: SeriesPoint, units: UnitPreferences, modifier: Modifier, note: (@Composable () -> Unit)?) {
     HLCard(modifier = modifier) {
         Column(verticalArrangement = Arrangement.spacedBy(HLSpace.sm)) {
             val unit = MetricDurationFormat.unit(store.displayUnit(units), kind = store.kind)
             val value = @Composable { valueModifier: Modifier ->
                 Row(valueModifier, horizontalArrangement = Arrangement.spacedBy(HLSpace.xs)) {
+                    val number = HeroStrip.formattedValue(latest, store.kind, units)
                     Text(
-                        HeroStrip.formattedValue(latest, store.kind, units), HLTextRole.heroValue,
-                        Modifier.weight(1f, fill = false).alignByBaseline(), lineLimit = 1, minimumScaleFactor = HeroStrip.valueMinimumScaleFactor,
+                        number, HLTextRole.heroValue,
+                        Modifier.weight(1f, fill = false).alignByBaseline().spokenInCard(number), lineLimit = 1, minimumScaleFactor = HeroStrip.valueMinimumScaleFactor,
                     )
-                    if (unit.isNotEmpty()) Text(unit, HLTextRole.valueUnit, Modifier.alignByBaseline(), lineLimit = 1)
+                    if (unit.isNotEmpty()) Text(unit, HLTextRole.valueUnit, Modifier.alignByBaseline().spokenInCard(unit), lineLimit = 1)
                 }
             }
             val chip: (@Composable () -> Unit)? = store.rangeChange?.let { change ->
@@ -163,14 +177,13 @@ fun HeroStrip(store: ChartDetailStore, settingsUnits: UnitPreferences, modifier:
                     chip?.invoke()
                 }
             }
-            Text(HeroStrip.date(latest), HLTextRole.rowSubtitle)
-            // omitted: SleepSplitCaption: night and naps of a sleep day, with the sleep page
+            val date = HeroStrip.date(latest)
+            Text(date, HLTextRole.rowSubtitle, Modifier.spokenInCard(date))
+            SleepSplitCaption(store.latestRawMeasurement?.sleepSplit)
             if (store.kind == MetricKind.bloodPressure) {
                 BPDerivedReadout.derive(systolic = latest.value, diastolic = latest.secondary)?.let {
-                    Text(
-                        localizedString("insights.bp.derived.units %lld %lld", it.pulsePressure, it.meanArterialPressure),
-                        HLTextRole.rowSubtitle, Modifier.testTag("insights.metric.bp.derived"),
-                    )
+                    val derived = localizedString("insights.bp.derived.units %lld %lld", it.pulsePressure, it.meanArterialPressure)
+                    Text(derived, HLTextRole.rowSubtitle, Modifier.testTag("insights.metric.bp.derived").spokenInCard(derived))
                 }
             }
             // Not there in the first year.
@@ -182,6 +195,7 @@ fun HeroStrip(store: ChartDetailStore, settingsUnits: UnitPreferences, modifier:
                     fractionDigits = MetricValueFormatter.deltaFractionDigits(store.kind, units),
                 )
             }
+            note?.invoke()
         }
     }
 }
@@ -468,3 +482,4 @@ private fun entry(symbol: String, tint: Color, title: String) {
 // omitted: ChartDescriptor, makeChartDescriptor, updateChartDescriptor: a wrapper UIKit asks for; the chart speaks the descriptor itself
 // omitted: zoomNamespace, zoomSourceID: the whole screen is a window of its own here, nothing can grow from the card into it
 // inlined: hlMeasurePlotSpan: HLChart hands its proxy to what lies over it
+// inlined: HLReadingHero: HeroCard

@@ -20,6 +20,8 @@ data class StatsRow(
     /** Null: the number as it is, without a conversion. */
     val kind: MetricKind? = null,
     val units: UnitPreferences = UnitPreferences.standard,
+    /** Without a [kind]: the decimals of an own metric. */
+    val fractionDigits: IntRange = 0..1,
 ) {
     /** Also for a page that stacks two rows in one grid. */
     val cells: List<HLStatCell>
@@ -36,7 +38,7 @@ data class StatsRow(
 
     /** As exact as the figure above and the callout, or the page would contradict itself. */
     private fun format(value: Double): String {
-        val kind = kind ?: return HLValueFormat.number(value, fractionDigits = 0..1)
+        val kind = kind ?: return HLValueFormat.number(value, fractionDigits = fractionDigits)
         MetricDurationFormat.cell(value, kind = kind)?.let { return it }
         return MetricValueFormatter.formatScalar(value, kind, units, MetricValueFormatter.GlucoseSourceState.seriesPreConvertedGlucose)
     }

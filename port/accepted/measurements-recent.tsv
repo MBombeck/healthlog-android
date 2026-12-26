@@ -1,0 +1,240 @@
+# englishDark
+16 128 370 32	id=measurements.picker.modeSwitch role=other
+16 128 370 32	role=other label=Browse mode
+16 128 185 32	role=button label=By type actionable=True
+201 128 185 32	role=button label=Recent actionable=True selected=True
+16 160 370 48	id=measurements.chrono.strip role=other
+16 168 44 32	id=measurements.chrono.chip.all role=button label=All actionable=True selected=True
+68 168 78 32	id=measurements.chrono.chip.core role=button label=General actionable=True
+154 168 62 32	id=measurements.chrono.chip.vitals role=button label=Vitals actionable=True
+224 168 60 32	id=measurements.chrono.chip.body role=button label=Body actionable=True
+291 168 62 32	id=measurements.chrono.chip.heart role=button label=Heart actionable=True
+361 168 92 32	id=measurements.chrono.chip.metabolic role=button label=Metabolic actionable=True
+32 216 338 50	id=measurements.chrono.row.collapsed-p3 role=button label=Pulse, Mon, Nov 30 at 9:12 AM, 4 measurements this minute, 61 to 64 bpm actionable=True
+32 282 338 44	id=measurements.chrono.row.w0 role=button label=Weight, Mon, Nov 30 at 7:30 AM, 72.4 kg actionable=True actions=['Delete', 'Edit']
+32 342 338 44	id=measurements.chrono.row.g1 role=button label=Blood glucose, Mon, Nov 30 at 7:05 AM, 97 mg/dL actionable=True actions=['Delete', 'Edit']
+32 402 338 44	id=measurements.chrono.row.sys-0 role=button label=Blood pressure, Mon, Nov 30 at 6:45 AM, 118/76 mmHg actionable=True actions=['Delete', 'Edit']
+32 462 338 44	id=measurements.chrono.row.g2 role=button label=Blood glucose, Sun, Nov 29 at 1:40 PM, 128 mg/dL actionable=True actions=['Delete', 'Edit']
+32 522 338 44	id=measurements.chrono.row.w1 role=button label=Weight, Sun, Nov 29 at 7:20 AM, 72.6 kg actionable=True actions=['Delete', 'Edit']
+32 582 338 44	id=measurements.chrono.row.sys-1 role=button label=Blood pressure, Sun, Nov 29 at 6:45 AM, 119/77 mmHg actionable=True actions=['Delete', 'Edit']
+32 642 338 50	id=measurements.chrono.row.w2 role=button label=Weight, Sat, Nov 28 at 7:10 AM, New York time 1:10 AM, 72.8 kg actionable=True actions=['Delete', 'Edit']
+32 709 338 44	id=measurements.chrono.row.sys-2 role=button label=Blood pressure, Sat, Nov 28 at 6:45 AM, 120/78 mmHg actionable=True actions=['Delete', 'Edit']
+32 769 338 44	id=measurements.chrono.row.o1 role=button label=Oxygen saturation, Fri, Nov 27 at 10:00 PM, 97 % actionable=True actions=['Delete', 'Edit']
+32 829 338 44	id=measurements.chrono.row.w3 role=button label=Weight, Fri, Nov 27 at 7:30 AM, 73.4 kg actionable=True actions=['Delete', 'Edit']
+142 74 118 20	role=staticText label=Measurements heading=True
+16 62 44 44	id=BackButton role=button label=Back actionable=True
+85 136 46 15	text=By type lines=1
+272 136 43 15	text=Recent lines=1
+29 175 18 18	text=All lines=1
+80 175 54 18	text=General lines=1
+166 175 38 18	text=Vitals lines=1
+236 175 36 18	text=Body lines=1
+303 175 38 18	text=Heart lines=1
+373 175 68 18	text=Metabolic lines=1
+70 216 39 18	text=Pulse lines=1
+70 236 172 30	text=Mon, Nov 30 at 9:12 AM, 4 measurements this minute lines=2
+274 232 96 18	text=61 to 64 bpm lines=1
+70 287 50 18	text=Weight lines=1
+70 307 137 14	text=Mon, Nov 30 at 7:30 AM lines=1
+315 295 55 18	text=72.4 kg lines=1
+70 347 100 18	text=Blood glucose lines=1
+70 367 136 14	text=Mon, Nov 30 at 7:05 AM lines=1
+301 355 69 18	text=97 mg/dL lines=1
+70 407 106 18	text=Blood pressure lines=1
+70 427 138 14	text=Mon, Nov 30 at 6:45 AM lines=1
+266 415 104 18	text=118/76 mmHg lines=1
+70 467 100 18	text=Blood glucose lines=1
+70 487 131 14	text=Sun, Nov 29 at 1:40 PM lines=1
+291 475 79 18	text=128 mg/dL lines=1
+70 527 50 18	text=Weight lines=1
+70 547 133 14	text=Sun, Nov 29 at 7:20 AM lines=1
+315 535 55 18	text=72.6 kg lines=1
+70 587 106 18	text=Blood pressure lines=1
+70 607 134 14	text=Sun, Nov 29 at 6:45 AM lines=1
+266 595 104 18	text=119/77 mmHg lines=1
+70 642 50 18	text=Weight lines=1
+70 662 213 30	text=Sat, Nov 28 at 7:10 AM, New York time 1:10 AM lines=2
+315 658 55 18	text=72.8 kg lines=1
+70 714 106 18	text=Blood pressure lines=1
+70 734 131 14	text=Sat, Nov 28 at 6:45 AM lines=1
+266 722 104 18	text=120/78 mmHg lines=1
+70 774 129 18	text=Oxygen saturation lines=1
+70 794 130 14	text=Fri, Nov 27 at 10:00 PM lines=1
+332 782 38 18	text=97 % lines=1
+70 834 50 18	text=Weight lines=1
+70 854 125 14	text=Fri, Nov 27 at 7:30 AM lines=1
+315 842 55 18	text=73.4 kg lines=1
+142 74 118 20	text=Measurements lines=1
+# germanLargestFont
+16 128 370 32	id=measurements.picker.modeSwitch role=other
+16 128 370 32	role=other label=Anzeigemodus
+16 128 185 32	role=button label=Nach Typ actionable=True
+201 128 185 32	role=button label=Chronologisch actionable=True selected=True
+16 160 370 56	id=measurements.chrono.strip role=other
+16 168 67 40	id=measurements.chrono.chip.all role=button label=Alle actionable=True selected=True
+91 168 139 40	id=measurements.chrono.chip.core role=button label=Allgemein actionable=True
+238 168 141 40	id=measurements.chrono.chip.vitals role=button label=Vitalwerte actionable=True
+387 168 102 40	id=measurements.chrono.chip.body role=button label=Körper actionable=True
+497 168 79 40	id=measurements.chrono.chip.heart role=button label=Herz actionable=True
+584 168 175 40	id=measurements.chrono.chip.metabolic role=button label=Stoffwechsel actionable=True
+32 224 338 182	id=measurements.chrono.row.collapsed-p3 role=button label=Puls, Mo., 30. Nov., 09:12, 4 Messwerte in dieser Minute, 61 bis 64 bpm actionable=True
+32 422 338 150	id=measurements.chrono.row.w0 role=button label=Gewicht, Mo., 30. Nov., 07:30, 72,4 kg actionable=True actions=['Löschen', 'Bearbeiten']
+32 588 338 150	id=measurements.chrono.row.g1 role=button label=Blutzucker, Mo., 30. Nov., 07:05, 97 mg/dL actionable=True actions=['Löschen', 'Bearbeiten']
+32 754 338 150	id=measurements.chrono.row.sys-0 role=button label=Blutdruck, Mo., 30. Nov., 06:45, 118/76 mmHg actionable=True actions=['Löschen', 'Bearbeiten']
+154 74 93 20	role=staticText label=Messungen heading=True
+16 62 44 44	id=BackButton role=button label=Zurück actionable=True
+80 137 56 15	text=Nach Typ lines=1
+250 137 87 15	text=Chronologisch lines=1
+28 172 43 32	text=Alle lines=1
+103 172 115 32	text=Allgemein lines=1
+250 172 117 32	text=Vitalwerte lines=1
+399 172 78 32	text=Körper lines=1
+509 172 55 32	text=Herz lines=1
+596 172 151 32	text=Stoffwechsel lines=1
+32 275 51 32	text=Puls lines=1
+32 309 338 61	text=Mo., 30. Nov., 09:12, 4 Messwerte in dieser Minute lines=2
+32 374 178 32	text=61 bis 64 bpm lines=1
+32 473 99 32	text=Gewicht lines=1
+32 507 206 29	text=Mo., 30. Nov., 07:30 lines=1
+32 540 95 32	text=72,4 kg lines=1
+32 639 128 32	text=Blutzucker lines=1
+32 673 205 29	text=Mo., 30. Nov., 07:05 lines=1
+32 706 120 32	text=97 mg/dL lines=1
+32 805 116 32	text=Blutdruck lines=1
+32 839 208 29	text=Mo., 30. Nov., 06:45 lines=1
+32 872 183 32	text=118/76 mmHg lines=1
+154 74 93 20	text=Messungen lines=1
+# germanLight
+16 128 370 32	id=measurements.picker.modeSwitch role=other
+16 128 370 32	role=other label=Anzeigemodus
+16 128 185 32	role=button label=Nach Typ actionable=True
+201 128 185 32	role=button label=Chronologisch actionable=True selected=True
+16 160 370 48	id=measurements.chrono.strip role=other
+16 168 50 32	id=measurements.chrono.chip.all role=button label=Alle actionable=True selected=True
+74 168 92 32	id=measurements.chrono.chip.core role=button label=Allgemein actionable=True
+174 168 93 32	id=measurements.chrono.chip.vitals role=button label=Vitalwerte actionable=True
+275 168 70 32	id=measurements.chrono.chip.body role=button label=Körper actionable=True
+353 168 57 32	id=measurements.chrono.chip.heart role=button label=Herz actionable=True
+418 168 114 32	id=measurements.chrono.chip.metabolic role=button label=Stoffwechsel actionable=True
+32 216 338 50	id=measurements.chrono.row.collapsed-p3 role=button label=Puls, Mo., 30. Nov., 09:12, 4 Messwerte in dieser Minute, 61 bis 64 bpm actionable=True
+32 282 338 44	id=measurements.chrono.row.w0 role=button label=Gewicht, Mo., 30. Nov., 07:30, 72,4 kg actionable=True actions=['Löschen', 'Bearbeiten']
+32 342 338 44	id=measurements.chrono.row.g1 role=button label=Blutzucker, Mo., 30. Nov., 07:05, 97 mg/dL actionable=True actions=['Löschen', 'Bearbeiten']
+32 402 338 44	id=measurements.chrono.row.sys-0 role=button label=Blutdruck, Mo., 30. Nov., 06:45, 118/76 mmHg actionable=True actions=['Löschen', 'Bearbeiten']
+32 462 338 44	id=measurements.chrono.row.g2 role=button label=Blutzucker, So., 29. Nov., 13:40, 128 mg/dL actionable=True actions=['Löschen', 'Bearbeiten']
+32 522 338 44	id=measurements.chrono.row.w1 role=button label=Gewicht, So., 29. Nov., 07:20, 72,6 kg actionable=True actions=['Löschen', 'Bearbeiten']
+32 582 338 44	id=measurements.chrono.row.sys-1 role=button label=Blutdruck, So., 29. Nov., 06:45, 119/77 mmHg actionable=True actions=['Löschen', 'Bearbeiten']
+32 642 338 50	id=measurements.chrono.row.w2 role=button label=Gewicht, Sa., 28. Nov., 07:10, Ortszeit New York 01:10, 72,8 kg actionable=True actions=['Löschen', 'Bearbeiten']
+32 709 338 44	id=measurements.chrono.row.sys-2 role=button label=Blutdruck, Sa., 28. Nov., 06:45, 120/78 mmHg actionable=True actions=['Löschen', 'Bearbeiten']
+32 769 338 44	id=measurements.chrono.row.o1 role=button label=Sauerstoffsättigung, Fr., 27. Nov., 22:00, 97 % actionable=True actions=['Löschen', 'Bearbeiten']
+32 829 338 44	id=measurements.chrono.row.w3 role=button label=Gewicht, Fr., 27. Nov., 07:30, 73,4 kg actionable=True actions=['Löschen', 'Bearbeiten']
+154 74 93 20	role=staticText label=Messungen heading=True
+16 62 44 44	id=BackButton role=button label=Zurück actionable=True
+80 136 58 15	text=Nach Typ lines=1
+249 136 90 15	text=Chronologisch lines=1
+28 175 26 18	text=Alle lines=1
+86 175 68 18	text=Allgemein lines=1
+186 175 69 18	text=Vitalwerte lines=1
+287 175 46 18	text=Körper lines=1
+365 175 33 18	text=Herz lines=1
+430 175 90 18	text=Stoffwechsel lines=1
+70 216 30 18	text=Puls lines=1
+70 236 165 30	text=Mo., 30. Nov., 09:12, 4 Messwerte in dieser Minute lines=2
+267 232 103 18	text=61 bis 64 bpm lines=1
+70 287 58 18	text=Gewicht lines=1
+70 307 115 14	text=Mo., 30. Nov., 07:30 lines=1
+315 295 55 18	text=72,4 kg lines=1
+70 347 75 18	text=Blutzucker lines=1
+70 367 115 14	text=Mo., 30. Nov., 07:05 lines=1
+301 355 69 18	text=97 mg/dL lines=1
+70 407 68 18	text=Blutdruck lines=1
+70 427 116 14	text=Mo., 30. Nov., 06:45 lines=1
+266 415 104 18	text=118/76 mmHg lines=1
+70 467 75 18	text=Blutzucker lines=1
+70 487 110 14	text=So., 29. Nov., 13:40 lines=1
+291 475 79 18	text=128 mg/dL lines=1
+70 527 58 18	text=Gewicht lines=1
+70 547 111 14	text=So., 29. Nov., 07:20 lines=1
+315 535 55 18	text=72,6 kg lines=1
+70 587 68 18	text=Blutdruck lines=1
+70 607 113 14	text=So., 29. Nov., 06:45 lines=1
+266 595 104 18	text=119/77 mmHg lines=1
+70 642 58 18	text=Gewicht lines=1
+70 662 213 30	text=Sa., 28. Nov., 07:10, Ortszeit New York 01:10 lines=2
+315 658 55 18	text=72,8 kg lines=1
+70 714 68 18	text=Blutdruck lines=1
+70 734 112 14	text=Sa., 28. Nov., 06:45 lines=1
+266 722 104 18	text=120/78 mmHg lines=1
+70 774 139 18	text=Sauerstoffsättigung lines=1
+70 794 106 14	text=Fr., 27. Nov., 22:00 lines=1
+332 782 38 18	text=97 % lines=1
+70 834 58 18	text=Gewicht lines=1
+70 854 106 14	text=Fr., 27. Nov., 07:30 lines=1
+315 842 55 18	text=73,4 kg lines=1
+154 74 93 20	text=Messungen lines=1
+# koreanLight
+16 128 370 32	id=measurements.picker.modeSwitch role=other
+16 128 370 32	role=other label=탐색 방식
+16 128 185 32	role=button label=유형별 actionable=True
+201 128 185 32	role=button label=최근 actionable=True selected=True
+16 160 370 48	id=measurements.chrono.strip role=other
+16 168 52 32	id=measurements.chrono.chip.all role=button label=전체 actionable=True selected=True
+76 168 52 32	id=measurements.chrono.chip.core role=button label=일반 actionable=True
+135 168 65 32	id=measurements.chrono.chip.vitals role=button label=바이탈 actionable=True
+209 168 52 32	id=measurements.chrono.chip.body role=button label=신체 actionable=True
+268 168 52 32	id=measurements.chrono.chip.heart role=button label=심장 actionable=True
+328 168 52 32	id=measurements.chrono.chip.metabolic role=button label=대사 actionable=True
+32 216 338 58	id=measurements.chrono.row.collapsed-p3 role=button label=맥박, 11월 30일 (월) 오전 9:12, 이 1분 동안 측정 4회, 61~64 bpm actionable=True
+32 290 338 44	id=measurements.chrono.row.w0 role=button label=체중, 11월 30일 (월) 오전 7:30, 72.4 kg actionable=True actions=['삭제', '편집']
+32 350 338 44	id=measurements.chrono.row.g1 role=button label=혈당, 11월 30일 (월) 오전 7:05, 97 mg/dL actionable=True actions=['삭제', '편집']
+32 410 338 44	id=measurements.chrono.row.sys-0 role=button label=혈압, 11월 30일 (월) 오전 6:45, 118/76 mmHg actionable=True actions=['삭제', '편집']
+32 470 338 44	id=measurements.chrono.row.g2 role=button label=혈당, 11월 29일 (일) 오후 1:40, 128 mg/dL actionable=True actions=['삭제', '편집']
+32 530 338 44	id=measurements.chrono.row.w1 role=button label=체중, 11월 29일 (일) 오전 7:20, 72.6 kg actionable=True actions=['삭제', '편집']
+32 590 338 44	id=measurements.chrono.row.sys-1 role=button label=혈압, 11월 29일 (일) 오전 6:45, 119/77 mmHg actionable=True actions=['삭제', '편집']
+32 650 338 58	id=measurements.chrono.row.w2 role=button label=체중, 11월 28일 (토) 오전 7:10, New York 현지 오전 1:10, 72.8 kg actionable=True actions=['삭제', '편집']
+32 724 338 44	id=measurements.chrono.row.sys-2 role=button label=혈압, 11월 28일 (토) 오전 6:45, 120/78 mmHg actionable=True actions=['삭제', '편집']
+32 784 338 44	id=measurements.chrono.row.o1 role=button label=산소포화도, 11월 27일 (금) 오후 10:00, 97 % actionable=True actions=['삭제', '편집']
+32 844 338 44	id=measurements.chrono.row.w3 role=button label=체중, 11월 27일 (금) 오전 7:30, 73.4 kg actionable=True actions=['삭제', '편집']
+185 71 32 25	role=staticText label=측정 heading=True
+16 62 44 44	id=BackButton role=button label=뒤로 actionable=True
+91 135 36 19	text=유형별 lines=1
+282 135 24 19	text=최근 lines=1
+28 173 28 22	text=전체 lines=1
+88 173 28 22	text=일반 lines=1
+147 173 41 22	text=바이탈 lines=1
+221 173 28 22	text=신체 lines=1
+280 173 28 22	text=심장 lines=1
+340 173 28 22	text=대사 lines=1
+70 216 28 22	text=맥박 lines=1
+70 240 184 34	text=11월 30일 (월) 오전 9:12, 이 1분 동안 측정 4회 lines=2
+286 236 84 18	text=61~64 bpm lines=1
+70 291 28 22	text=체중 lines=1
+70 315 129 18	text=11월 30일 (월) 오전 7:30 lines=1
+315 303 55 18	text=72.4 kg lines=1
+70 351 28 22	text=혈당 lines=1
+70 375 128 18	text=11월 30일 (월) 오전 7:05 lines=1
+301 363 69 18	text=97 mg/dL lines=1
+70 411 28 22	text=혈압 lines=1
+70 435 130 18	text=11월 30일 (월) 오전 6:45 lines=1
+266 423 104 18	text=118/76 mmHg lines=1
+70 471 28 22	text=혈당 lines=1
+70 495 127 18	text=11월 29일 (일) 오후 1:40 lines=1
+291 483 79 18	text=128 mg/dL lines=1
+70 531 28 22	text=체중 lines=1
+70 555 128 18	text=11월 29일 (일) 오전 7:20 lines=1
+315 543 55 18	text=72.6 kg lines=1
+70 591 28 22	text=혈압 lines=1
+70 615 129 18	text=11월 29일 (일) 오전 6:45 lines=1
+266 603 104 18	text=119/77 mmHg lines=1
+70 650 28 22	text=체중 lines=1
+70 674 213 34	text=11월 28일 (토) 오전 7:10, New York 현지 오전 1:10 lines=2
+315 670 55 18	text=72.8 kg lines=1
+70 725 28 22	text=혈압 lines=1
+70 749 129 18	text=11월 28일 (토) 오전 6:45 lines=1
+266 737 104 18	text=120/78 mmHg lines=1
+70 785 69 22	text=산소포화도 lines=1
+70 809 133 18	text=11월 27일 (금) 오후 10:00 lines=1
+332 797 38 18	text=97 % lines=1
+70 845 28 22	text=체중 lines=1
+70 869 128 18	text=11월 27일 (금) 오전 7:30 lines=1
+315 857 55 18	text=73.4 kg lines=1
+185 71 32 25	text=측정 lines=1

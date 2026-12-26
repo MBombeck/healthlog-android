@@ -160,6 +160,14 @@ data class BloodPressureWeek(
     val isShown: Boolean
         get() = status != Status.cancelled
 
+    /** The day the running week stands on, null before it begins. An answer without [dayIndexToday] stands on the last day that has begun. */
+    val currentDay: Int?
+        get() = if (status != Status.active) {
+            null
+        } else {
+            dayIndexToday ?: days.lastOrNull { it.morning.state != Slot.State.upcoming || it.evening.state != Slot.State.upcoming }?.dayIndex
+        }
+
     /** The step while it still helps: one whose time has passed is not asked for, even before the next read says so. */
     fun dueStep(at: Instant): NextStep? {
         if (status != Status.active || nextStep == null) return null

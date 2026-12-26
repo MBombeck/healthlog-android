@@ -69,6 +69,7 @@ class MoreCapture(private val variant: CaptureVariant) : ScreenCapture(variant) 
         MoreScreen.Layout.cycleRow.id to WellbeingRoute.cycle, MoreScreen.Layout.mentalWellbeingRow.id to WellbeingRoute.mentalWellbeing,
         MoreScreen.Layout.measurementsRow.id to MeasurementsRoute.picker,
         MoreScreen.Layout.timelineRow.id to MoreRoute.timeline,
+        MoreScreen.Layout.visitsRow.id to MoreRoute.visits, MoreScreen.Layout.documentsRow.id to MoreRoute.documents,
         MoreScreen.Layout.labsRow.id to MoreRoute.labs, MoreScreen.Layout.imagingRow.id to MoreRoute.imaging,
         MoreScreen.Layout.vorsorgeRow.id to SettingsRoute.checkups,
     )

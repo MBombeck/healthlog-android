@@ -15,6 +15,7 @@ import dev.healthlog.android.services.KeychainKey
 import dev.healthlog.android.services.NetworkPath
 import dev.healthlog.android.stores.AppContainer
 import dev.healthlog.android.stores.SettingsRoute
+import dev.healthlog.android.stores.WellbeingRoute
 import dev.healthlog.android.util.AppEnvironment
 import dev.healthlog.android.util.Bundle
 import dev.healthlog.android.util.InMemoryUserDefaults
@@ -106,7 +107,7 @@ class SettingsWorld(private val answers: Map<String, String> = account, silent: 
 
     companion object {
         /** Pages of other areas, which the shell draws. */
-        private val ofTheShell = setOf<Any>(SettingsRoute.serverAccessHeaders, SettingsRoute.appleHealthDetail, SettingsRoute.insightsCustomization)
+        private val ofTheShell = setOf<Any>(SettingsRoute.serverAccessHeaders, SettingsRoute.appleHealthDetail, SettingsRoute.insightsCustomization, WellbeingRoute.mentalWellbeing)
 
         /** What the app says about its own build, as a phone would show it. */
         val shippedBuild = Bundle("dev.healthlog.app", mapOf("CFBundleShortVersionString" to "1.0.0", "CFBundleVersion" to "100"))

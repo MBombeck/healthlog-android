@@ -1,0 +1,174 @@
+# englishDark
+32 145 217 18	role=staticText label=Status heading=True
+273 144 97 22	role=other label=Connected
+32 191 117 14	role=staticText label=Last sync 1 hour ago
+32 217 338 30	id=connection.keyExpiry role=staticText label=The key expires on Dec 4, 2026. Create a new one and enter it below before then.
+32 259 338 48	id=integration.sync.button role=button label=Sync now actionable=True
+32 319 338 48	id=integration.test.button role=button label=Test connection actionable=True
+32 379 338 48	id=integration.disconnect.button role=button label=Disconnect actionable=True
+16 459 370 44	id=connection.advanced role=button label=Advanced value=Expanded actionable=True
+32 535 338 18	role=staticText label=Replace details heading=True
+44 606 314 20	id=connection.field.key role=secureTextField label=Key actionable=True
+32 650 338 44	id=connection.field.validity role=other
+32 663 82 18	role=staticText label=Key validity
+260 662 110 20	role=button label=Key validity value=I don't know actionable=True
+32 706 338 44	id=connection.field.region role=other
+32 719 107 18	role=staticText label=Garmin service
+167 718 203 20	role=button label=Garmin service value=Garmin Connect (global) actionable=True
+32 762 141 14	id=connection.keyPage role=button label=Open Garmin Connect actionable=True
+32 789 83 14	id=connection.guide role=button label=Setup guide actionable=True
+32 815 338 48	id=connection.details.save role=button label=Save credentials actionable=True
+32 879 337 14	role=staticText label=What you enter is stored encrypted and never shown again.
+172 74 58 20	role=staticText label=Garmin heading=True
+16 62 44 44	id=BackButton role=button label=Back actionable=True
+32 145 217 18	text=Status lines=1
+298 148 64 14	text=Connected lines=1
+32 191 117 14	text=Last sync 1 hour ago lines=1
+32 217 338 30	text=The key expires on Dec 4, 2026. Create a new one and enter it below before then. lines=2
+177 273 78 20	text=Sync now lines=1
+151 333 127 20	text=Test connection lines=1
+156 393 90 20	text=Disconnect lines=1
+155 472 73 18	text=Advanced lines=1
+32 535 338 18	text=Replace details lines=1
+44 606 314 20	lines=1
+44 606 314 20	text=Paste the key lines=1
+32 663 82 18	text=Key validity lines=1
+260 662 94 20	text=I don't know lines=1
+32 719 107 18	text=Garmin service lines=1
+167 718 187 20	text=Garmin Connect (global) lines=1
+32 762 130 14	text=Open Garmin Connect lines=1
+32 789 71 14	text=Setup guide lines=1
+136 829 131 20	text=Save credentials lines=1
+32 879 337 14	text=What you enter is stored encrypted and never shown again. lines=1
+172 74 58 20	text=Garmin lines=1
+# germanLargestFont
+32 144 79 32	role=staticText label=Status heading=True
+32 184 166 37	role=other label=Verbunden
+32 245 338 61	role=staticText label=Zuletzt synchronisiert vor 1 Stunde
+32 318 338 93	id=connection.keyExpiry role=staticText label=Der Schlüssel läuft am 4. Dez. 2026 ab. Erstelle vorher einen neuen und trage ihn unten ein.
+32 423 338 48	id=integration.sync.button role=button label=Jetzt synchronisieren actionable=True
+32 483 338 48	id=integration.test.button role=button label=Verbindung testen actionable=True
+32 543 338 48	id=integration.disconnect.button role=button label=Verbindung trennen actionable=True
+16 623 370 44	id=connection.advanced role=button label=Erweitert value=Ausgeklappt actionable=True
+32 699 290 32	role=staticText label=Zugangsdaten ersetzen heading=True
+44 798 314 35	id=connection.field.key role=secureTextField label=Schlüssel actionable=True
+32 857 338 69	id=connection.field.validity role=other
+32 857 299 32	role=staticText label=Gültigkeit des Schlüssels
+32 893 201 32	role=button label=Gültigkeit des Schlüssels value=Weiß ich nicht actionable=True
+32 937 338 69	id=connection.field.region role=other
+32 937 176 32	role=staticText label=Garmin-Dienst
+32 974 326 32	role=button label=Garmin-Dienst value=Garmin Connect (global) actionable=True
+32 1018 275 29	id=connection.keyPage role=button label=Garmin Connect öffnen actionable=True
+32 1059 261 29	id=connection.guide role=button label=Einrichtungsanleitung actionable=True
+32 1099 338 77	id=connection.details.save role=button label=Zugangsdaten speichern actionable=True
+32 1193 338 93	role=staticText label=Deine Angaben werden verschlüsselt gespeichert und nie wieder angezeigt.
+172 74 58 20	role=staticText label=Garmin heading=True
+16 62 44 44	id=BackButton role=button label=Zurück actionable=True
+32 144 79 32	text=Status lines=1
+70 188 120 29	text=Verbunden lines=1
+32 245 338 61	text=Zuletzt synchronisiert vor 1 Stunde lines=2
+32 318 338 93	text=Der Schlüssel läuft am 4. Dez. 2026 ab. Erstelle vorher einen neuen und trage ihn unten ein. lines=3
+60 429 283 35	text=Jetzt synchronisieren lines=1
+100 489 241 35	text=Verbindung testen lines=1
+71 549 260 35	text=Verbindung trennen lines=1
+129 629 112 32	text=Erweitert lines=1
+32 699 290 32	text=Zugangsdaten ersetzen lines=1
+44 798 314 35	lines=1
+44 798 314 35	text=Schlüssel einfügen lines=1
+32 857 299 32	text=Gültigkeit des Schlüssels lines=1
+32 893 173 32	text=Weiß ich nicht lines=1
+32 937 176 32	text=Garmin-Dienst lines=1
+32 974 298 32	text=Garmin Connect (global) lines=1
+32 1018 254 29	text=Garmin Connect öffnen lines=1
+32 1059 240 29	text=Einrichtungsanleitung lines=1
+48 1103 306 69	text=Zugangsdaten speichern
+106 1103 190 35	text=Zugangsdaten lines=1
+136 1138 130 35	text=speichern lines=1
+32 1193 338 93	text=Deine Angaben werden verschlüsselt gespeichert und nie wieder angezeigt. lines=3
+172 74 58 20	text=Garmin lines=1
+# germanLight
+32 145 216 18	role=staticText label=Status heading=True
+272 144 98 22	role=other label=Verbunden
+32 191 195 14	role=staticText label=Zuletzt synchronisiert vor 1 Stunde
+32 217 338 30	id=connection.keyExpiry role=staticText label=Der Schlüssel läuft am 4. Dez. 2026 ab. Erstelle vorher einen neuen und trage ihn unten ein.
+32 259 338 48	id=integration.sync.button role=button label=Jetzt synchronisieren actionable=True
+32 319 338 48	id=integration.test.button role=button label=Verbindung testen actionable=True
+32 379 338 48	id=integration.disconnect.button role=button label=Verbindung trennen actionable=True
+16 459 370 44	id=connection.advanced role=button label=Erweitert value=Ausgeklappt actionable=True
+32 535 338 18	role=staticText label=Zugangsdaten ersetzen heading=True
+44 606 314 20	id=connection.field.key role=secureTextField label=Schlüssel actionable=True
+32 650 338 44	id=connection.field.validity role=other
+32 663 176 18	role=staticText label=Gültigkeit des Schlüssels
+246 662 124 20	role=button label=Gültigkeit des Schlüssels value=Weiß ich nicht actionable=True
+32 706 338 44	id=connection.field.region role=other
+32 719 102 18	role=staticText label=Garmin-Dienst
+167 718 203 20	role=button label=Garmin-Dienst value=Garmin Connect (global) actionable=True
+32 762 148 14	id=connection.keyPage role=button label=Garmin Connect öffnen actionable=True
+32 789 140 14	id=connection.guide role=button label=Einrichtungsanleitung actionable=True
+32 815 338 48	id=connection.details.save role=button label=Zugangsdaten speichern actionable=True
+32 879 338 30	role=staticText label=Deine Angaben werden verschlüsselt gespeichert und nie wieder angezeigt.
+172 74 58 20	role=staticText label=Garmin heading=True
+16 62 44 44	id=BackButton role=button label=Zurück actionable=True
+32 145 216 18	text=Status lines=1
+297 148 65 14	text=Verbunden lines=1
+32 191 195 14	text=Zuletzt synchronisiert vor 1 Stunde lines=1
+32 217 338 30	text=Der Schlüssel läuft am 4. Dez. 2026 ab. Erstelle vorher einen neuen und trage ihn unten ein. lines=2
+130 273 172 20	text=Jetzt synchronisieren lines=1
+141 333 146 20	text=Verbindung testen lines=1
+122 393 158 20	text=Verbindung trennen lines=1
+159 472 65 18	text=Erweitert lines=1
+32 535 338 18	text=Zugangsdaten ersetzen lines=1
+44 606 314 20	lines=1
+44 606 314 20	text=Schlüssel einfügen lines=1
+32 663 176 18	text=Gültigkeit des Schlüssels lines=1
+246 662 107 20	text=Weiß ich nicht lines=1
+32 719 102 18	text=Garmin-Dienst lines=1
+167 718 187 20	text=Garmin Connect (global) lines=1
+32 762 137 14	text=Garmin Connect öffnen lines=1
+32 789 128 14	text=Einrichtungsanleitung lines=1
+102 829 198 20	text=Zugangsdaten speichern lines=1
+32 879 338 30	text=Deine Angaben werden verschlüsselt gespeichert und nie wieder angezeigt. lines=2
+172 74 58 20	text=Garmin lines=1
+# koreanLight
+32 144 247 22	role=staticText label=상태 heading=True
+303 144 67 26	role=other label=연결됨
+32 195 116 18	role=staticText label=마지막 동기화 1시간 전
+32 225 338 34	id=connection.keyExpiry role=staticText label=키가 2026년 12월 4일에 만료돼요. 그 전에 새 키를 만들어 아래에 입력하세요.
+32 271 338 48	id=integration.sync.button role=button label=지금 동기화 actionable=True
+32 331 338 48	id=integration.test.button role=button label=연결 테스트 actionable=True
+32 391 338 48	id=integration.disconnect.button role=button label=연결 해제 actionable=True
+16 471 370 44	id=connection.advanced role=button label=고급 value=펼침 actionable=True
+32 547 338 22	role=staticText label=정보 바꾸기 heading=True
+44 625 314 25	id=connection.field.key role=secureTextField label=키 actionable=True
+32 674 338 44	id=connection.field.validity role=other
+32 685 77 22	role=staticText label=키 유효 기간
+291 684 79 25	role=button label=키 유효 기간 value=모르겠음 actionable=True
+32 730 338 44	id=connection.field.region role=other
+32 741 97 22	role=staticText label=Garmin 서비스
+167 740 203 25	role=button label=Garmin 서비스 value=Garmin Connect (글로벌) actionable=True
+32 786 132 18	id=connection.keyPage role=button label=Garmin Connect 열기 actionable=True
+32 816 72 18	id=connection.guide role=button label=설정 가이드 actionable=True
+32 846 338 48	id=connection.details.save role=button label=자격 증명 저장 actionable=True
+32 910 293 18	role=staticText label=입력한 내용은 암호화되어 저장되며 다시 표시되지 않아요.
+172 74 58 20	role=staticText label=Garmin heading=True
+16 62 44 44	id=BackButton role=button label=뒤로 actionable=True
+32 144 247 22	text=상태 lines=1
+328 148 34 18	text=연결됨 lines=1
+32 195 116 18	text=마지막 동기화 1시간 전 lines=1
+32 225 338 34	text=키가 2026년 12월 4일에 만료돼요. 그 전에 새 키를 만들어 아래에 입력하세요. lines=2
+174 282 83 25	text=지금 동기화 lines=1
+173 342 83 25	text=연결 테스트 lines=1
+168 402 67 25	text=연결 해제 lines=1
+178 482 28 22	text=고급 lines=1
+32 547 338 22	text=정보 바꾸기 lines=1
+44 625 314 25	lines=1
+44 625 314 25	text=키 붙여 넣기 lines=1
+32 685 77 22	text=키 유효 기간 lines=1
+291 684 63 25	text=모르겠음 lines=1
+32 741 97 22	text=Garmin 서비스 lines=1
+167 740 187 25	text=Garmin Connect (글로벌) lines=1
+32 786 121 18	text=Garmin Connect 열기 lines=1
+32 816 60 18	text=설정 가이드 lines=1
+150 858 102 25	text=자격 증명 저장 lines=1
+32 910 293 18	text=입력한 내용은 암호화되어 저장되며 다시 표시되지 않아요. lines=1
+172 74 58 20	text=Garmin lines=1

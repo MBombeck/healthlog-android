@@ -1,0 +1,32 @@
+# englishDark
+123 194 156 20	role=staticText label=Nothing learned yet heading=True
+32 222 338 58	role=staticText label=What the assistant picks up while you chat shows up here, and you can make it forget any of it.
+129 74 144 20	role=staticText label=Assistant memory heading=True
+16 62 44 44	id=BackButton role=button label=Back actionable=True
+123 194 156 20	text=Nothing learned yet lines=1
+32 222 338 58	text=What the assistant picks up while you chat shows up here, and you can make it forget any of it. lines=3
+129 74 144 20	text=Assistant memory lines=1
+# germanLargestFont
+73 194 257 35	role=staticText label=Noch nichts gelernt heading=True
+32 236 338 176	role=staticText label=Was der Assistent beim Chatten über dich aufschnappt, erscheint hier, und du kannst jeden Eintrag wieder vergessen lassen.
+115 74 172 20	role=staticText label=Assistent-Gedächtnis heading=True
+16 62 44 44	id=BackButton role=button label=Zurück actionable=True
+73 194 257 35	text=Noch nichts gelernt lines=1
+32 236 338 176	text=Was der Assistent beim Chatten über dich aufschnappt, erscheint hier, und du kannst jeden Eintrag wieder vergessen lassen. lines=5
+115 74 172 20	text=Assistent-Gedächtnis lines=1
+# germanLight
+123 194 155 20	role=staticText label=Noch nichts gelernt heading=True
+32 222 338 58	role=staticText label=Was der Assistent beim Chatten über dich aufschnappt, erscheint hier, und du kannst jeden Eintrag wieder vergessen lassen.
+115 74 172 20	role=staticText label=Assistent-Gedächtnis heading=True
+16 62 44 44	id=BackButton role=button label=Zurück actionable=True
+123 194 155 20	text=Noch nichts gelernt lines=1
+32 222 338 58	text=Was der Assistent beim Chatten über dich aufschnappt, erscheint hier, und du kannst jeden Eintrag wieder vergessen lassen. lines=3
+115 74 172 20	text=Assistent-Gedächtnis lines=1
+# koreanLight
+109 194 184 25	role=staticText label=아직 학습한 내용이 없어요 heading=True
+32 227 338 42	role=staticText label=대화하면서 어시스턴트가 알게 된 내용이 여기에 표시되고, 원하는 내용은 잊게 할 수 있어요.
+144 71 114 25	role=staticText label=어시스턴트 기억 heading=True
+16 62 44 44	id=BackButton role=button label=뒤로 actionable=True
+109 194 184 25	text=아직 학습한 내용이 없어요 lines=1
+32 227 338 42	text=대화하면서 어시스턴트가 알게 된 내용이 여기에 표시되고, 원하는 내용은 잊게 할 수 있어요. lines=2
+144 71 114 25	text=어시스턴트 기억 lines=1

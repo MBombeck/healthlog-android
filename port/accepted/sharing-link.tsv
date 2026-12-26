@@ -1,0 +1,260 @@
+# englishDark
+32 144 338 18	role=staticText label=What is included heading=True
+32 186 91 15	id=sharing.unified.summary role=staticText label=2 of 5 selected
+32 214 338 46	id=sharing.unified.dropped role=staticText label=1 entry was removed because this output form may not carry it.\nInsurer and insurance number
+32 272 338 48	id=sharing.unified.selectAll role=button label=Select everything actionable=True
+32 328 338 48	id=sharing.unified.clear role=button label=Clear selection actionable=True
+32 388 338 44	id=sharing.unified.disclose role=button label=Choose individually value=Collapsed actionable=True
+32 480 338 18	role=staticText label=Time range heading=True
+32 522 195 18	id=sharing.unified.period.window role=staticText label=Sep 1, 2026 to Nov 30, 2026
+32 548 338 32	id=sharing.unified.period role=other
+32 548 338 32	role=other label=Time range
+32 548 85 32	role=button label=30 days actionable=True
+117 548 85 32	role=button label=90 days actionable=True selected=True
+201 548 85 32	role=button label=6 months actionable=True
+286 548 85 32	role=button label=1 year actionable=True
+32 628 338 18	role=staticText label=Output form heading=True
+32 671 338 44	id=sharing.unified.form.link role=button label=Link actionable=True selected=True
+32 731 338 44	id=sharing.unified.form.pdf role=button label=Report (PDF) actionable=True
+32 791 338 44	id=sharing.unified.form.zip role=button label=Record (ZIP) actionable=True
+32 851 338 44	id=sharing.unified.form.fhir role=button label=FHIR data actionable=True
+32 903 338 33	id=sharing.unified.form.body role=staticText label=A web page to hand over, time-limited and revocable at any time.
+32 984 338 18	role=staticText label=Label heading=True
+32 1026 338 20	id=sharing.unified.link.label role=textField label=e.g. Dr. Schmidt, cardiology actionable=True
+32 1095 338 34	id=sharing.unified.expiry role=other
+32 1103 52 18	role=staticText label=Expires
+242 1095 128 34	role=button label=Dec 30, 2026 actionable=True
+32 1177 338 18	role=staticText label=Create and share heading=True
+32 1219 338 48	id=sharing.unified.produce role=button label=Create link actionable=True
+32 1307 338 44	id=sharing.unified.manageLinks role=button label=Active links actionable=True
+16 1375 370 157	id=healthExport.disclaimer role=other
+32 1391 338 18	role=staticText label=Not a medical device heading=True
+32 1433 338 30	role=staticText label=Informational export to share with your doctor. Not a certified medical document and not for diagnostic use.
+32 1472 338 44	id=export.disclaimer.sourcesLink role=button label=Medical sources & references actionable=True
+178 74 46 20	role=staticText label=Share heading=True
+16 62 44 44	id=BackButton role=button label=Back actionable=True
+32 144 338 18	text=What is included lines=1
+32 186 91 15	text=2 of 5 selected lines=1
+32 214 338 46	text=1 entry was removed because this output form may not carry it.\nInsurer and insurance number lines=3
+131 286 139 20	text=Select everything lines=1
+142 342 118 20	text=Clear selection lines=1
+32 401 137 18	text=Choose individually lines=1
+32 480 338 18	text=Time range lines=1
+32 522 195 18	text=Sep 1, 2026 to Nov 30, 2026 lines=1
+50 557 49 15	text=30 days lines=1
+134 557 49 15	text=90 days lines=1
+215 557 57 15	text=6 months lines=1
+311 557 36 15	text=1 year lines=1
+32 628 338 18	text=Output form lines=1
+70 684 29 18	text=Link lines=1
+70 744 91 18	text=Report (PDF) lines=1
+70 804 88 18	text=Record (ZIP) lines=1
+70 864 68 18	text=FHIR data lines=1
+32 903 338 33	text=A web page to hand over, time-limited and revocable at any time. lines=2
+32 984 338 18	text=Label lines=1
+32 1026 338 20	lines=1
+32 1026 338 20	text=e.g. Dr. Schmidt, cardiology lines=1
+32 1103 52 18	text=Expires lines=1
+254 1102 104 20	text=Dec 30, 2026 lines=1
+32 1177 338 18	text=Create and share lines=1
+173 1233 85 20	text=Create link lines=1
+32 1320 81 18	text=Active links lines=1
+32 1391 338 18	text=Not a medical device lines=1
+32 1433 338 30	text=Informational export to share with your doctor. Not a certified medical document and not for diagnostic use. lines=2
+32 1485 209 18	text=Medical sources & references lines=1
+178 74 46 20	text=Share lines=1
+# germanLargestFont
+32 144 154 32	role=staticText label=Was mitgeht heading=True
+32 201 209 30	id=sharing.unified.summary role=staticText label=2 von 5 ausgewählt
+32 242 338 157	id=sharing.unified.dropped role=staticText label=1 Eintrag wurde entfernt, weil diese Ausgabeform ihn nicht tragen darf.\nKrankenkasse und Versichertennummer
+32 411 338 48	id=sharing.unified.selectAll role=button label=Alles auswählen actionable=True
+32 467 338 48	id=sharing.unified.clear role=button label=Auswahl leeren actionable=True
+32 527 338 44	id=sharing.unified.disclose role=button label=Einzeln auswählen value=Eingeklappt actionable=True
+32 619 111 32	role=staticText label=Zeitraum heading=True
+32 676 338 68	id=sharing.unified.period.window role=staticText label=1. Sept. 2026 bis 30. Nov. 2026
+32 752 338 32	id=sharing.unified.period role=other
+32 752 338 32	role=other label=Zeitraum
+32 752 85 32	role=button label=30 Tage actionable=True
+117 752 85 32	role=button label=90 Tage actionable=True selected=True
+201 752 85 32	role=button label=6 Monate actionable=True
+286 752 85 32	role=button label=1 Jahr actionable=True
+32 832 167 32	role=staticText label=Ausgabeform heading=True
+32 889 338 44	id=sharing.unified.form.link role=button label=Link actionable=True selected=True
+32 949 338 44	id=sharing.unified.form.pdf role=button label=Bericht (PDF) actionable=True
+32 1009 338 44	id=sharing.unified.form.zip role=button label=Akte (ZIP) actionable=True
+32 1069 338 44	id=sharing.unified.form.fhir role=button label=FHIR-Daten actionable=True
+32 1121 338 99	id=sharing.unified.form.body role=staticText label=Eine Webseite zum Weitergeben, zeitlich begrenzt und jederzeit widerrufbar.
+32 1268 159 32	role=staticText label=Bezeichnung heading=True
+32 1324 338 35	id=sharing.unified.link.label role=textField label=z. B. Dr. Schmidt, Kardiologie actionable=True
+32 1407 338 79	id=sharing.unified.expiry role=other
+32 1407 97 32	role=staticText label=Läuft ab
+32 1443 200 43	role=button label=30. Dez. 2026 actionable=True
+32 1534 243 32	role=staticText label=Erzeugen und teilen heading=True
+32 1591 338 48	id=sharing.unified.produce role=button label=Link erstellen actionable=True
+32 1679 338 44	id=sharing.unified.manageLinks role=button label=Aktive Links actionable=True
+16 1747 370 390	id=healthExport.disclaimer role=other
+32 1763 338 68	role=staticText label=Kein medizinisches Hilfsmittel heading=True
+32 1855 338 189	role=staticText label=Informativer Export zum Teilen mit deiner Ärztin oder deinem Arzt. Kein zertifiziertes medizinisches Dokument und nicht für die Diagnosestellung bestimmt.
+32 2052 338 68	id=export.disclaimer.sourcesLink role=button label=Medizinische Quellen & Referenzen actionable=True
+177 74 48 20	role=staticText label=Teilen heading=True
+16 62 44 44	id=BackButton role=button label=Zurück actionable=True
+32 144 154 32	text=Was mitgeht lines=1
+32 201 209 30	text=2 von 5 ausgewählt lines=1
+32 242 338 157	text=1 Eintrag wurde entfernt, weil diese Ausgabeform ihn nicht tragen darf.\nKrankenkasse und Versichertennummer lines=5
+95 418 212 35	text=Alles auswählen lines=1
+101 474 201 35	text=Auswahl leeren lines=1
+32 533 221 32	text=Einzeln auswählen lines=1
+32 619 111 32	text=Zeitraum lines=1
+32 676 338 68	text=1. Sept. 2026 bis 30. Nov. 2026 lines=2
+51 761 48 15	text=30 Tage lines=1
+135 761 49 15	text=90 Tage lines=1
+216 761 56 15	text=6 Monate lines=1
+311 761 35 15	text=1 Jahr lines=1
+32 832 167 32	text=Ausgabeform lines=1
+91 895 50 32	text=Link lines=1
+91 955 159 32	text=Bericht (PDF) lines=1
+91 1015 118 32	text=Akte (ZIP) lines=1
+91 1075 140 32	text=FHIR-Daten lines=1
+32 1121 338 99	text=Eine Webseite zum Weitergeben, zeitlich begrenzt und jederzeit widerrufbar. lines=3
+32 1268 159 32	text=Bezeichnung lines=1
+32 1324 338 35	lines=1
+32 1324 338 35	text=z. B. Dr. Schmidt, Kardiologie lines=1
+32 1407 97 32	text=Läuft ab lines=1
+44 1447 176 35	text=30. Dez. 2026 lines=1
+32 1534 243 32	text=Erzeugen und teilen lines=1
+136 1597 175 35	text=Link erstellen lines=1
+32 1685 145 32	text=Aktive Links lines=1
+32 1763 338 68	text=Kein medizinisches Hilfsmittel lines=2
+32 1855 338 189	text=Informativer Export zum Teilen mit deiner Ärztin oder deinem Arzt. Kein zertifiziertes medizinisches Dokument und nicht für die Diagnosestellung bestimmt. lines=6
+32 2052 307 68	text=Medizinische Quellen & Referenzen lines=2
+177 74 48 20	text=Teilen lines=1
+# germanLight
+32 144 338 18	role=staticText label=Was mitgeht heading=True
+32 186 117 15	id=sharing.unified.summary role=staticText label=2 von 5 ausgewählt
+32 214 338 46	id=sharing.unified.dropped role=staticText label=1 Eintrag wurde entfernt, weil diese Ausgabeform ihn nicht tragen darf.\nKrankenkasse und Versichertennummer
+32 272 165 48	id=sharing.unified.clear role=button label=Auswahl leeren actionable=True
+205 272 165 48	id=sharing.unified.selectAll role=button label=Alles auswählen actionable=True
+32 332 338 44	id=sharing.unified.disclose role=button label=Einzeln auswählen value=Eingeklappt actionable=True
+32 424 338 18	role=staticText label=Zeitraum heading=True
+32 466 215 18	id=sharing.unified.period.window role=staticText label=1. Sept. 2026 bis 30. Nov. 2026
+32 492 338 32	id=sharing.unified.period role=other
+32 492 338 32	role=other label=Zeitraum
+32 492 85 32	role=button label=30 Tage actionable=True
+117 492 85 32	role=button label=90 Tage actionable=True selected=True
+201 492 85 32	role=button label=6 Monate actionable=True
+286 492 85 32	role=button label=1 Jahr actionable=True
+32 572 338 18	role=staticText label=Ausgabeform heading=True
+32 615 338 44	id=sharing.unified.form.link role=button label=Link actionable=True selected=True
+32 675 338 44	id=sharing.unified.form.pdf role=button label=Bericht (PDF) actionable=True
+32 735 338 44	id=sharing.unified.form.zip role=button label=Akte (ZIP) actionable=True
+32 795 338 44	id=sharing.unified.form.fhir role=button label=FHIR-Daten actionable=True
+32 847 338 33	id=sharing.unified.form.body role=staticText label=Eine Webseite zum Weitergeben, zeitlich begrenzt und jederzeit widerrufbar.
+32 928 338 18	role=staticText label=Bezeichnung heading=True
+32 970 338 20	id=sharing.unified.link.label role=textField label=z. B. Dr. Schmidt, Kardiologie actionable=True
+32 1039 338 34	id=sharing.unified.expiry role=other
+32 1047 58 18	role=staticText label=Läuft ab
+238 1039 132 34	role=button label=30. Dez. 2026 actionable=True
+32 1121 338 18	role=staticText label=Erzeugen und teilen heading=True
+32 1163 338 48	id=sharing.unified.produce role=button label=Link erstellen actionable=True
+32 1251 338 44	id=sharing.unified.manageLinks role=button label=Aktive Links actionable=True
+16 1319 370 173	id=healthExport.disclaimer role=other
+32 1335 338 18	role=staticText label=Kein medizinisches Hilfsmittel heading=True
+32 1377 338 46	role=staticText label=Informativer Export zum Teilen mit deiner Ärztin oder deinem Arzt. Kein zertifiziertes medizinisches Dokument und nicht für die Diagnosestellung bestimmt.
+32 1432 338 44	id=export.disclaimer.sourcesLink role=button label=Medizinische Quellen & Referenzen actionable=True
+177 74 48 20	role=staticText label=Teilen heading=True
+16 62 44 44	id=BackButton role=button label=Zurück actionable=True
+32 144 338 18	text=Was mitgeht lines=1
+32 186 117 15	text=2 von 5 ausgewählt lines=1
+32 214 338 46	text=1 Eintrag wurde entfernt, weil diese Ausgabeform ihn nicht tragen darf.\nKrankenkasse und Versichertennummer lines=3
+54 286 122 20	text=Auswahl leeren lines=1
+223 286 129 20	text=Alles auswählen lines=1
+32 345 130 18	text=Einzeln auswählen lines=1
+32 424 338 18	text=Zeitraum lines=1
+32 466 215 18	text=1. Sept. 2026 bis 30. Nov. 2026 lines=1
+50 501 50 15	text=30 Tage lines=1
+134 501 50 15	text=90 Tage lines=1
+215 501 57 15	text=6 Monate lines=1
+311 501 36 15	text=1 Jahr lines=1
+32 572 338 18	text=Ausgabeform lines=1
+70 628 29 18	text=Link lines=1
+70 688 94 18	text=Bericht (PDF) lines=1
+70 748 70 18	text=Akte (ZIP) lines=1
+70 808 81 18	text=FHIR-Daten lines=1
+32 847 338 33	text=Eine Webseite zum Weitergeben, zeitlich begrenzt und jederzeit widerrufbar. lines=2
+32 928 338 18	text=Bezeichnung lines=1
+32 970 338 20	lines=1
+32 970 338 20	text=z. B. Dr. Schmidt, Kardiologie lines=1
+32 1047 58 18	text=Läuft ab lines=1
+250 1046 108 20	text=30. Dez. 2026 lines=1
+32 1121 338 18	text=Erzeugen und teilen lines=1
+163 1177 106 20	text=Link erstellen lines=1
+32 1264 85 18	text=Aktive Links lines=1
+32 1335 338 18	text=Kein medizinisches Hilfsmittel lines=1
+32 1377 338 46	text=Informativer Export zum Teilen mit deiner Ärztin oder deinem Arzt. Kein zertifiziertes medizinisches Dokument und nicht für die Diagnosestellung bestimmt. lines=3
+32 1445 248 18	text=Medizinische Quellen & Referenzen lines=1
+177 74 48 20	text=Teilen lines=1
+# koreanLight
+32 144 338 22	role=staticText label=포함할 항목 heading=True
+32 190 99 19	id=sharing.unified.summary role=staticText label=5개 중 2개 선택됨
+32 221 271 34	id=sharing.unified.dropped role=staticText label=이 출력 형식에는 포함할 수 없어서 항목 1개를 뺐어요.\n보험사 및 보험 번호
+32 267 165 48	id=sharing.unified.clear role=button label=선택 해제 actionable=True
+205 267 165 48	id=sharing.unified.selectAll role=button label=전체 선택 actionable=True
+32 327 338 44	id=sharing.unified.disclose role=button label=개별 선택 value=접힘 actionable=True
+32 419 338 22	role=staticText label=기간 heading=True
+32 466 224 22	id=sharing.unified.period.window role=staticText label=2026년 9월 1일~2026년 11월 30일
+32 496 338 32	id=sharing.unified.period role=other
+32 496 338 32	role=other label=기간
+32 496 85 32	role=button label=30일 actionable=True
+117 496 85 32	role=button label=90일 actionable=True selected=True
+201 496 85 32	role=button label=6개월 actionable=True
+286 496 85 32	role=button label=1년 actionable=True
+32 576 338 22	role=staticText label=출력 형식 heading=True
+32 622 338 44	id=sharing.unified.form.link role=button label=링크 actionable=True selected=True
+32 682 338 44	id=sharing.unified.form.pdf role=button label=리포트(PDF) actionable=True
+32 742 338 44	id=sharing.unified.form.zip role=button label=기록(ZIP) actionable=True
+32 802 338 44	id=sharing.unified.form.fhir role=button label=FHIR 데이터 actionable=True
+32 854 338 37	id=sharing.unified.form.body role=staticText label=전달용 웹 페이지예요. 기간이 제한되고 언제든 해지할 수 있어요.
+32 939 338 22	role=staticText label=이름 heading=True
+32 985 338 25	id=sharing.unified.link.label role=textField label=예: 김 원장, 심장내과 actionable=True
+32 1058 338 34	id=sharing.unified.expiry role=other
+32 1064 28 22	role=staticText label=만료
+214 1058 156 34	role=button label=2026년 12월 30일 actionable=True
+32 1140 338 22	role=staticText label=만들고 공유하기 heading=True
+32 1187 338 48	id=sharing.unified.produce role=button label=링크 만들기 actionable=True
+32 1275 338 44	id=sharing.unified.manageLinks role=button label=활성 링크 actionable=True
+16 1343 370 164	id=healthExport.disclaimer role=other
+32 1359 338 22	role=staticText label=의료기기 아님 heading=True
+32 1405 338 34	role=staticText label=의사와 공유하기 위한 참고용 내보내기예요. 인증된 의료 문서가 아니며 진단 용도로 쓸 수 없어요.
+32 1447 338 44	id=export.disclaimer.sourcesLink role=button label=의학 출처 및 참고 문헌 actionable=True
+185 71 32 25	role=staticText label=공유 heading=True
+16 62 44 44	id=BackButton role=button label=뒤로 actionable=True
+32 144 338 22	text=포함할 항목 lines=1
+32 190 99 19	text=5개 중 2개 선택됨 lines=1
+32 221 271 34	text=이 출력 형식에는 포함할 수 없어서 항목 1개를 뺐어요.\n보험사 및 보험 번호 lines=2
+81 279 67 25	text=선택 해제 lines=1
+254 279 67 25	text=전체 선택 lines=1
+32 338 59 22	text=개별 선택 lines=1
+32 419 338 22	text=기간 lines=1
+32 466 224 22	text=2026년 9월 1일~2026년 11월 30일 lines=1
+60 502 28 19	text=30일 lines=1
+145 502 29 19	text=90일 lines=1
+228 502 32 19	text=6개월 lines=1
+320 502 17 19	text=1년 lines=1
+32 576 338 22	text=출력 형식 lines=1
+70 633 28 22	text=링크 lines=1
+70 693 81 22	text=리포트(PDF) lines=1
+70 753 62 22	text=기록(ZIP) lines=1
+70 813 79 22	text=FHIR 데이터 lines=1
+32 854 338 37	text=전달용 웹 페이지예요. 기간이 제한되고 언제든 해지할 수 있어요. lines=2
+32 939 338 22	text=이름 lines=1
+32 985 338 25	lines=1
+32 985 338 25	text=예: 김 원장, 심장내과 lines=1
+32 1064 28 22	text=만료 lines=1
+226 1063 132 25	text=2026년 12월 30일 lines=1
+32 1140 338 22	text=만들고 공유하기 lines=1
+174 1198 83 25	text=링크 만들기 lines=1
+32 1286 59 22	text=활성 링크 lines=1
+32 1359 338 22	text=의료기기 아님 lines=1
+32 1405 338 34	text=의사와 공유하기 위한 참고용 내보내기예요. 인증된 의료 문서가 아니며 진단 용도로 쓸 수 없어요. lines=2
+32 1458 140 22	text=의학 출처 및 참고 문헌 lines=1
+185 71 32 25	text=공유 lines=1

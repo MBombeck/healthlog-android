@@ -6,10 +6,10 @@
 32 274 338 48	id=integration.sync.button role=button label=Sync now actionable=True
 32 334 338 48	id=integration.test.button role=button label=Test connection actionable=True
 32 394 338 48	id=integration.disconnect.button role=button label=Disconnect actionable=True
-32 490 338 18	role=staticText label=Your own credentials heading=True
-32 520 338 38	role=staticText label=Store your own OAuth client ID and secret to connect on your own instance.
-66 585 304 18	role=staticText label=Your own credentials are set
-32 621 338 48	id=integration.byo.remove role=button label=Remove credentials actionable=True
+16 474 370 44	id=connection.advanced role=button label=Advanced value=Expanded actionable=True
+32 550 338 18	role=staticText label=Your own credentials heading=True
+32 593 194 18	role=staticText label=Your own credentials are set
+32 627 338 48	id=integration.byo.remove role=button label=Remove credentials actionable=True
 181 74 39 20	role=staticText label=Oura heading=True
 16 62 44 44	id=BackButton role=button label=Back actionable=True
 32 145 236 18	text=Status lines=1
@@ -20,10 +20,10 @@
 177 288 78 20	text=Sync now lines=1
 151 348 127 20	text=Test connection lines=1
 156 408 90 20	text=Disconnect lines=1
-32 490 338 18	text=Your own credentials lines=1
-32 520 338 38	text=Store your own OAuth client ID and secret to connect on your own instance. lines=2
-66 585 304 18	text=Your own credentials are set lines=1
-123 635 156 20	text=Remove credentials lines=1
+155 487 73 18	text=Advanced lines=1
+32 550 338 18	text=Your own credentials lines=1
+32 593 194 18	text=Your own credentials are set lines=1
+123 641 156 20	text=Remove credentials lines=1
 181 74 39 20	text=Oura lines=1
 # germanLargestFont
 32 144 79 32	role=staticText label=Status heading=True
@@ -33,10 +33,10 @@
 32 451 338 48	id=integration.sync.button role=button label=Jetzt synchronisieren actionable=True
 32 511 338 48	id=integration.test.button role=button label=Verbindung testen actionable=True
 32 571 338 48	id=integration.disconnect.button role=button label=Verbindung trennen actionable=True
-32 667 267 32	role=staticText label=Eigene Zugangsdaten heading=True
-32 711 338 176	role=staticText label=Hinterlege deine eigene OAuth-Client-ID und dein Secret, um auf deiner eigenen Instanz zu verbinden.
-81 912 289 68	role=staticText label=Eigene Zugangsdaten hinterlegt
-32 996 338 77	id=integration.byo.remove role=button label=Zugangsdaten entfernen actionable=True
+16 651 370 44	id=connection.advanced role=button label=Erweitert value=Ausgeklappt actionable=True
+32 727 267 32	role=staticText label=Eigene Zugangsdaten heading=True
+32 784 338 68	role=staticText label=Eigene Zugangsdaten hinterlegt
+32 868 338 77	id=integration.byo.remove role=button label=Zugangsdaten entfernen actionable=True
 181 74 39 20	role=staticText label=Oura heading=True
 16 62 44 44	id=BackButton role=button label=Zurück actionable=True
 32 144 79 32	text=Status lines=1
@@ -47,12 +47,12 @@
 60 458 283 35	text=Jetzt synchronisieren lines=1
 100 518 241 35	text=Verbindung testen lines=1
 71 578 260 35	text=Verbindung trennen lines=1
-32 667 267 32	text=Eigene Zugangsdaten lines=1
-32 711 338 176	text=Hinterlege deine eigene OAuth-Client-ID und dein Secret, um auf deiner eigenen Instanz zu verbinden. lines=5
-81 912 289 68	text=Eigene Zugangsdaten hinterlegt lines=2
-48 1000 306 69	text=Zugangsdaten entfernen
-106 1000 190 35	text=Zugangsdaten lines=1
-137 1035 127 35	text=entfernen lines=1
+129 657 112 32	text=Erweitert lines=1
+32 727 267 32	text=Eigene Zugangsdaten lines=1
+32 784 338 68	text=Eigene Zugangsdaten hinterlegt lines=2
+48 872 306 69	text=Zugangsdaten entfernen
+106 872 190 35	text=Zugangsdaten lines=1
+137 907 127 35	text=entfernen lines=1
 181 74 39 20	text=Oura lines=1
 # germanLight
 32 145 195 18	role=staticText label=Status heading=True
@@ -62,10 +62,10 @@
 32 274 338 48	id=integration.sync.button role=button label=Jetzt synchronisieren actionable=True
 32 334 338 48	id=integration.test.button role=button label=Verbindung testen actionable=True
 32 394 338 48	id=integration.disconnect.button role=button label=Verbindung trennen actionable=True
-32 490 338 18	role=staticText label=Eigene Zugangsdaten heading=True
-32 520 338 58	role=staticText label=Hinterlege deine eigene OAuth-Client-ID und dein Secret, um auf deiner eigenen Instanz zu verbinden.
-66 605 304 18	role=staticText label=Eigene Zugangsdaten hinterlegt
-32 641 338 48	id=integration.byo.remove role=button label=Zugangsdaten entfernen actionable=True
+16 474 370 44	id=connection.advanced role=button label=Erweitert value=Ausgeklappt actionable=True
+32 550 338 18	role=staticText label=Eigene Zugangsdaten heading=True
+32 593 218 18	role=staticText label=Eigene Zugangsdaten hinterlegt
+32 627 338 48	id=integration.byo.remove role=button label=Zugangsdaten entfernen actionable=True
 181 74 39 20	role=staticText label=Oura heading=True
 16 62 44 44	id=BackButton role=button label=Zurück actionable=True
 32 145 195 18	text=Status lines=1
@@ -76,10 +76,10 @@
 130 288 172 20	text=Jetzt synchronisieren lines=1
 141 348 146 20	text=Verbindung testen lines=1
 122 408 158 20	text=Verbindung trennen lines=1
-32 490 338 18	text=Eigene Zugangsdaten lines=1
-32 520 338 58	text=Hinterlege deine eigene OAuth-Client-ID und dein Secret, um auf deiner eigenen Instanz zu verbinden. lines=3
-66 605 304 18	text=Eigene Zugangsdaten hinterlegt lines=1
-103 655 195 20	text=Zugangsdaten entfernen lines=1
+159 487 65 18	text=Erweitert lines=1
+32 550 338 18	text=Eigene Zugangsdaten lines=1
+32 593 218 18	text=Eigene Zugangsdaten hinterlegt lines=1
+103 641 195 20	text=Zugangsdaten entfernen lines=1
 181 74 39 20	text=Oura lines=1
 # koreanLight
 32 144 245 22	role=staticText label=상태 heading=True
@@ -89,10 +89,10 @@
 32 289 338 48	id=integration.sync.button role=button label=지금 동기화 actionable=True
 32 349 338 48	id=integration.test.button role=button label=연결 테스트 actionable=True
 32 409 338 48	id=integration.disconnect.button role=button label=연결 해제 actionable=True
-32 505 338 22	role=staticText label=내 자격 증명 heading=True
-32 539 338 42	role=staticText label=내 OAuth 클라이언트 ID와 시크릿을 저장해 내 인스턴스에서 연결해요.
-66 606 304 22	role=staticText label=내 자격 증명이 설정되어 있어요
-32 644 338 48	id=integration.byo.remove role=button label=자격 증명 삭제 actionable=True
+16 489 370 44	id=connection.advanced role=button label=고급 value=펼침 actionable=True
+32 565 338 22	role=staticText label=내 자격 증명 heading=True
+32 612 194 22	role=staticText label=내 자격 증명이 설정되어 있어요
+32 650 338 48	id=integration.byo.remove role=button label=자격 증명 삭제 actionable=True
 181 74 39 20	role=staticText label=Oura heading=True
 16 62 44 44	id=BackButton role=button label=뒤로 actionable=True
 32 144 245 22	text=상태 lines=1
@@ -103,8 +103,8 @@
 174 301 83 25	text=지금 동기화 lines=1
 173 361 83 25	text=연결 테스트 lines=1
 168 421 67 25	text=연결 해제 lines=1
-32 505 338 22	text=내 자격 증명 lines=1
-32 539 338 42	text=내 OAuth 클라이언트 ID와 시크릿을 저장해 내 인스턴스에서 연결해요. lines=2
-66 606 304 22	text=내 자격 증명이 설정되어 있어요 lines=1
-150 656 102 25	text=자격 증명 삭제 lines=1
+178 500 28 22	text=고급 lines=1
+32 565 338 22	text=내 자격 증명 lines=1
+32 612 194 22	text=내 자격 증명이 설정되어 있어요 lines=1
+150 661 102 25	text=자격 증명 삭제 lines=1
 181 74 39 20	text=Oura lines=1

@@ -3,7 +3,7 @@ package dev.healthlog.android.designsystem
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.core.Animatable
 import androidx.compose.animation.core.EaseInOut
-import androidx.compose.animation.core.animateFloatAsState
+import androidx.compose.animation.core.animateDpAsState
 import androidx.compose.animation.core.tween
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
@@ -240,9 +240,8 @@ fun HLSheetScaffold(
     CompositionLocalProvider(LocalHlSheetStack provides stack) {
         Box(modifier.fillMaxSize().hlScreenBackground()) {
             val fade = hlAnimation(tween<Float>(350, easing = EaseInOut))
-            // Only what [showsBar] says moves: a sheet that turns out to cover the screen has its higher bar at once.
-            val barShare by animateFloatAsState(if (showsBar) 1f else 0f, fade, label = "bar")
-            HLGlassContent { SafeArea(top = topInset + barHeight * barShare, content = content) }
+            val barRoom by animateDpAsState(if (showsBar) barHeight else 0.dp, hlAnimation(tween(350, easing = EaseInOut)), label = "bar")
+            HLGlassContent { SafeArea(top = topInset + barRoom, content = content) }
             val spoken = action.confirmLabel
             AnimatedVisibility(showsBar, enter = fadeIn(fade), exit = fadeOut(fade)) {
                 NavigationBar(

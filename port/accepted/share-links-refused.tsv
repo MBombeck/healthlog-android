@@ -1,0 +1,36 @@
+# englishDark
+32 144 338 44	id=settings.shareLinks.create role=button label=New share link actionable=True
+32 196 47 15	id=settings.shareLinks.error role=staticText label=refused
+124 74 153 20	role=staticText label=Share with clinician heading=True
+16 62 44 44	id=BackButton role=button label=Back actionable=True
+342 62 44 44	id=settings.shareLinks.info role=button label=About Share with clinician actionable=True
+32 157 103 18	text=New share link lines=1
+32 196 47 15	text=refused lines=1
+124 74 153 20	text=Share with clinician lines=1
+# germanLargestFont
+32 144 338 44	id=settings.shareLinks.create role=button label=Neuer Freigabelink actionable=True
+32 196 82 30	id=settings.shareLinks.error role=staticText label=refused
+146 74 111 20	role=staticText label=Mit Arzt teilen heading=True
+16 62 44 44	id=BackButton role=button label=Zurück actionable=True
+342 62 44 44	id=settings.shareLinks.info role=button label=Info zu Mit Arzt teilen actionable=True
+32 150 225 32	text=Neuer Freigabelink lines=1
+32 196 82 30	text=refused lines=1
+146 74 111 20	text=Mit Arzt teilen lines=1
+# germanLight
+32 144 338 44	id=settings.shareLinks.create role=button label=Neuer Freigabelink actionable=True
+32 196 47 15	id=settings.shareLinks.error role=staticText label=refused
+146 74 111 20	role=staticText label=Mit Arzt teilen heading=True
+16 62 44 44	id=BackButton role=button label=Zurück actionable=True
+342 62 44 44	id=settings.shareLinks.info role=button label=Info zu Mit Arzt teilen actionable=True
+32 157 133 18	text=Neuer Freigabelink lines=1
+32 196 47 15	text=refused lines=1
+146 74 111 20	text=Mit Arzt teilen lines=1
+# koreanLight
+32 144 338 44	id=settings.shareLinks.create role=button label=새 공유 링크 actionable=True
+32 196 47 15	id=settings.shareLinks.error role=staticText label=refused
+152 71 98 25	role=staticText label=의료진과 공유 heading=True
+16 62 44 44	id=BackButton role=button label=뒤로 actionable=True
+342 62 44 44	id=settings.shareLinks.info role=button label=의료진과 공유 정보 actionable=True
+32 155 77 22	text=새 공유 링크 lines=1
+32 196 47 15	text=refused lines=1
+152 71 98 25	text=의료진과 공유 lines=1

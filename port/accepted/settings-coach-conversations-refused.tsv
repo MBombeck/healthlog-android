@@ -1,0 +1,40 @@
+# englishDark
+148 187 105 20	role=staticText label=Couldn’t load heading=True
+32 215 338 38	role=staticText label=Something went wrong while loading. Check your connection and try again.
+41 265 320 48	id=async.list.error.retry role=button label=Try again actionable=True
+125 74 151 20	role=staticText label=Past conversations heading=True
+16 62 44 44	id=BackButton role=button label=Back actionable=True
+148 187 105 20	text=Couldn’t load lines=1
+32 215 338 38	text=Something went wrong while loading. Check your connection and try again. lines=2
+177 279 74 20	text=Try again lines=1
+125 74 151 20	text=Past conversations lines=1
+# germanLargestFont
+79 187 245 35	role=staticText label=Konnte nicht laden heading=True
+32 230 338 140	role=staticText label=Beim Laden ist etwas schiefgelaufen. Prüfe deine Verbindung und versuche es erneut.
+41 382 320 48	id=async.list.error.retry role=button label=Erneut versuchen actionable=True
+145 74 112 20	role=staticText label=Frühere Chats heading=True
+16 62 44 44	id=BackButton role=button label=Zurück actionable=True
+79 187 245 35	text=Konnte nicht laden lines=1
+32 230 338 140	text=Beim Laden ist etwas schiefgelaufen. Prüfe deine Verbindung und versuche es erneut. lines=4
+105 389 231 35	text=Erneut versuchen lines=1
+145 74 112 20	text=Frühere Chats lines=1
+# germanLight
+127 187 147 20	role=staticText label=Konnte nicht laden heading=True
+32 215 338 38	role=staticText label=Beim Laden ist etwas schiefgelaufen. Prüfe deine Verbindung und versuche es erneut.
+41 265 320 48	id=async.list.error.retry role=button label=Erneut versuchen actionable=True
+145 74 112 20	role=staticText label=Frühere Chats heading=True
+16 62 44 44	id=BackButton role=button label=Zurück actionable=True
+127 187 147 20	text=Konnte nicht laden lines=1
+32 215 338 38	text=Beim Laden ist etwas schiefgelaufen. Prüfe deine Verbindung und versuche es erneut. lines=2
+144 279 140 20	text=Erneut versuchen lines=1
+145 74 112 20	text=Frühere Chats lines=1
+# koreanLight
+152 187 98 25	role=staticText label=불러오지 못함 heading=True
+32 220 338 42	role=staticText label=불러오는 중에 문제가 발생했어요. 연결을 확인하고 다시 시도해 주세요.
+41 274 320 48	id=async.list.error.retry role=button label=다시 시도 actionable=True
+167 71 67 25	role=staticText label=이전 대화 heading=True
+16 62 44 44	id=BackButton role=button label=뒤로 actionable=True
+152 187 98 25	text=불러오지 못함 lines=1
+32 220 338 42	text=불러오는 중에 문제가 발생했어요. 연결을 확인하고 다시 시도해 주세요. lines=2
+181 286 67 25	text=다시 시도 lines=1
+167 71 67 25	text=이전 대화 lines=1

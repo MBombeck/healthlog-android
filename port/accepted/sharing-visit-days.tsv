@@ -1,0 +1,220 @@
+# englishDark
+32 144 338 18	role=staticText label=What is included heading=True
+32 186 91 15	id=sharing.unified.summary role=staticText label=3 of 6 selected
+32 214 338 48	id=sharing.unified.selectAll role=button label=Select everything actionable=True
+32 270 338 48	id=sharing.unified.clear role=button label=Clear selection actionable=True
+32 330 338 44	id=sharing.unified.disclose role=button label=Choose individually value=Collapsed actionable=True
+32 422 338 18	role=staticText label=Time range heading=True
+32 464 204 18	id=sharing.unified.period.window role=staticText label=Sep 12, 2026 to Nov 30, 2026
+32 490 338 32	id=sharing.unified.period role=other
+32 490 338 32	role=other label=Time range
+32 490 85 32	role=button label=30 days actionable=True
+117 490 85 32	role=button label=90 days actionable=True
+201 490 85 32	role=button label=6 months actionable=True
+286 490 85 32	role=button label=1 year actionable=True
+32 570 338 18	role=staticText label=Output form heading=True
+32 612 338 44	id=sharing.unified.form.link role=button label=Link actionable=True
+32 672 338 44	id=sharing.unified.form.pdf role=button label=Report (PDF) actionable=True
+32 732 338 44	id=sharing.unified.form.zip role=button label=Record (ZIP) actionable=True selected=True
+32 792 338 44	id=sharing.unified.form.fhir role=button label=FHIR data actionable=True
+32 844 337 15	id=sharing.unified.form.body role=staticText label=One file holding the report, the FHIR data and a readme.
+32 900 338 44	id=sharing.unified.includeCharts role=switch label=Include charts value=1 actionable=True
+32 984 338 18	role=staticText label=Create and share heading=True
+32 1026 338 48	id=sharing.unified.produce role=button label=Create record file actionable=True
+32 1114 338 44	id=sharing.unified.manageLinks role=button label=Active links actionable=True
+16 1182 370 157	id=healthExport.disclaimer role=other
+32 1198 338 18	role=staticText label=Not a medical device heading=True
+32 1240 338 30	role=staticText label=Informational export to share with your doctor. Not a certified medical document and not for diagnostic use.
+32 1279 338 44	id=export.disclaimer.sourcesLink role=button label=Medical sources & references actionable=True
+178 74 46 20	role=staticText label=Share heading=True
+16 62 44 44	id=BackButton role=button label=Back actionable=True
+32 144 338 18	text=What is included lines=1
+32 186 91 15	text=3 of 6 selected lines=1
+131 228 139 20	text=Select everything lines=1
+142 284 118 20	text=Clear selection lines=1
+32 343 137 18	text=Choose individually lines=1
+32 422 338 18	text=Time range lines=1
+32 464 204 18	text=Sep 12, 2026 to Nov 30, 2026 lines=1
+50 498 49 15	text=30 days lines=1
+135 498 49 15	text=90 days lines=1
+215 498 57 15	text=6 months lines=1
+311 498 36 15	text=1 year lines=1
+32 570 338 18	text=Output form lines=1
+70 625 29 18	text=Link lines=1
+70 685 91 18	text=Report (PDF) lines=1
+70 745 88 18	text=Record (ZIP) lines=1
+70 805 68 18	text=FHIR data lines=1
+32 844 337 15	text=One file holding the report, the FHIR data and a readme. lines=1
+32 913 100 18	text=Include charts lines=1
+32 984 338 18	text=Create and share lines=1
+147 1040 138 20	text=Create record file lines=1
+32 1127 81 18	text=Active links lines=1
+32 1198 338 18	text=Not a medical device lines=1
+32 1240 338 30	text=Informational export to share with your doctor. Not a certified medical document and not for diagnostic use. lines=2
+32 1292 209 18	text=Medical sources & references lines=1
+178 74 46 20	text=Share lines=1
+# germanLargestFont
+32 144 154 32	role=staticText label=Was mitgeht heading=True
+32 201 210 30	id=sharing.unified.summary role=staticText label=3 von 6 ausgewählt
+32 242 338 48	id=sharing.unified.selectAll role=button label=Alles auswählen actionable=True
+32 298 338 48	id=sharing.unified.clear role=button label=Auswahl leeren actionable=True
+32 358 338 44	id=sharing.unified.disclose role=button label=Einzeln auswählen value=Eingeklappt actionable=True
+32 450 111 32	role=staticText label=Zeitraum heading=True
+32 507 338 68	id=sharing.unified.period.window role=staticText label=12. Sept. 2026 bis 30. Nov. 2026
+32 583 338 32	id=sharing.unified.period role=other
+32 583 338 32	role=other label=Zeitraum
+32 583 85 32	role=button label=30 Tage actionable=True
+117 583 85 32	role=button label=90 Tage actionable=True
+201 583 85 32	role=button label=6 Monate actionable=True
+286 583 85 32	role=button label=1 Jahr actionable=True
+32 663 167 32	role=staticText label=Ausgabeform heading=True
+32 720 338 44	id=sharing.unified.form.link role=button label=Link actionable=True
+32 780 338 44	id=sharing.unified.form.pdf role=button label=Bericht (PDF) actionable=True
+32 840 338 44	id=sharing.unified.form.zip role=button label=Akte (ZIP) actionable=True selected=True
+32 900 338 44	id=sharing.unified.form.fhir role=button label=FHIR-Daten actionable=True
+32 952 338 99	id=sharing.unified.form.body role=staticText label=Eine Datei mit dem Bericht, den FHIR-Daten und einer Liesmich.
+32 1091 338 68	id=sharing.unified.includeCharts role=switch label=Diagramme einschließen value=1 actionable=True
+32 1199 243 32	role=staticText label=Erzeugen und teilen heading=True
+32 1256 338 48	id=sharing.unified.produce role=button label=Akte erzeugen actionable=True
+32 1344 338 44	id=sharing.unified.manageLinks role=button label=Aktive Links actionable=True
+16 1412 370 390	id=healthExport.disclaimer role=other
+32 1428 338 68	role=staticText label=Kein medizinisches Hilfsmittel heading=True
+32 1521 338 189	role=staticText label=Informativer Export zum Teilen mit deiner Ärztin oder deinem Arzt. Kein zertifiziertes medizinisches Dokument und nicht für die Diagnosestellung bestimmt.
+32 1717 338 68	id=export.disclaimer.sourcesLink role=button label=Medizinische Quellen & Referenzen actionable=True
+177 74 48 20	role=staticText label=Teilen heading=True
+16 62 44 44	id=BackButton role=button label=Zurück actionable=True
+32 144 154 32	text=Was mitgeht lines=1
+32 201 210 30	text=3 von 6 ausgewählt lines=1
+95 249 212 35	text=Alles auswählen lines=1
+101 305 201 35	text=Auswahl leeren lines=1
+32 364 221 32	text=Einzeln auswählen lines=1
+32 450 111 32	text=Zeitraum lines=1
+32 507 338 68	text=12. Sept. 2026 bis 30. Nov. 2026 lines=2
+51 592 48 15	text=30 Tage lines=1
+135 592 48 15	text=90 Tage lines=1
+216 592 56 15	text=6 Monate lines=1
+311 592 35 15	text=1 Jahr lines=1
+32 663 167 32	text=Ausgabeform lines=1
+91 726 50 32	text=Link lines=1
+91 786 159 32	text=Bericht (PDF) lines=1
+91 846 118 32	text=Akte (ZIP) lines=1
+91 906 140 32	text=FHIR-Daten lines=1
+32 952 338 99	text=Eine Datei mit dem Bericht, den FHIR-Daten und einer Liesmich. lines=3
+32 1091 265 68	text=Diagramme einschließen lines=2
+32 1199 243 32	text=Erzeugen und teilen lines=1
+128 1263 191 35	text=Akte erzeugen lines=1
+32 1350 145 32	text=Aktive Links lines=1
+32 1428 338 68	text=Kein medizinisches Hilfsmittel lines=2
+32 1521 338 189	text=Informativer Export zum Teilen mit deiner Ärztin oder deinem Arzt. Kein zertifiziertes medizinisches Dokument und nicht für die Diagnosestellung bestimmt. lines=6
+32 1717 307 68	text=Medizinische Quellen & Referenzen lines=2
+177 74 48 20	text=Teilen lines=1
+# germanLight
+32 144 338 18	role=staticText label=Was mitgeht heading=True
+32 186 118 15	id=sharing.unified.summary role=staticText label=3 von 6 ausgewählt
+32 214 165 48	id=sharing.unified.clear role=button label=Auswahl leeren actionable=True
+205 214 165 48	id=sharing.unified.selectAll role=button label=Alles auswählen actionable=True
+32 274 338 44	id=sharing.unified.disclose role=button label=Einzeln auswählen value=Eingeklappt actionable=True
+32 366 338 18	role=staticText label=Zeitraum heading=True
+32 408 224 18	id=sharing.unified.period.window role=staticText label=12. Sept. 2026 bis 30. Nov. 2026
+32 434 338 32	id=sharing.unified.period role=other
+32 434 338 32	role=other label=Zeitraum
+32 434 85 32	role=button label=30 Tage actionable=True
+117 434 85 32	role=button label=90 Tage actionable=True
+201 434 85 32	role=button label=6 Monate actionable=True
+286 434 85 32	role=button label=1 Jahr actionable=True
+32 514 338 18	role=staticText label=Ausgabeform heading=True
+32 556 338 44	id=sharing.unified.form.link role=button label=Link actionable=True
+32 616 338 44	id=sharing.unified.form.pdf role=button label=Bericht (PDF) actionable=True
+32 676 338 44	id=sharing.unified.form.zip role=button label=Akte (ZIP) actionable=True selected=True
+32 736 338 44	id=sharing.unified.form.fhir role=button label=FHIR-Daten actionable=True
+32 788 338 33	id=sharing.unified.form.body role=staticText label=Eine Datei mit dem Bericht, den FHIR-Daten und einer Liesmich.
+32 862 338 44	id=sharing.unified.includeCharts role=switch label=Diagramme einschließen value=1 actionable=True
+32 946 338 18	role=staticText label=Erzeugen und teilen heading=True
+32 988 338 48	id=sharing.unified.produce role=button label=Akte erzeugen actionable=True
+32 1076 338 44	id=sharing.unified.manageLinks role=button label=Aktive Links actionable=True
+16 1144 370 173	id=healthExport.disclaimer role=other
+32 1160 338 18	role=staticText label=Kein medizinisches Hilfsmittel heading=True
+32 1202 338 46	role=staticText label=Informativer Export zum Teilen mit deiner Ärztin oder deinem Arzt. Kein zertifiziertes medizinisches Dokument und nicht für die Diagnosestellung bestimmt.
+32 1257 338 44	id=export.disclaimer.sourcesLink role=button label=Medizinische Quellen & Referenzen actionable=True
+177 74 48 20	role=staticText label=Teilen heading=True
+16 62 44 44	id=BackButton role=button label=Zurück actionable=True
+32 144 338 18	text=Was mitgeht lines=1
+32 186 118 15	text=3 von 6 ausgewählt lines=1
+54 228 122 20	text=Auswahl leeren lines=1
+223 228 129 20	text=Alles auswählen lines=1
+32 287 130 18	text=Einzeln auswählen lines=1
+32 366 338 18	text=Zeitraum lines=1
+32 408 224 18	text=12. Sept. 2026 bis 30. Nov. 2026 lines=1
+50 442 50 15	text=30 Tage lines=1
+134 442 50 15	text=90 Tage lines=1
+215 442 57 15	text=6 Monate lines=1
+311 442 36 15	text=1 Jahr lines=1
+32 514 338 18	text=Ausgabeform lines=1
+70 569 29 18	text=Link lines=1
+70 629 94 18	text=Bericht (PDF) lines=1
+70 689 70 18	text=Akte (ZIP) lines=1
+70 749 81 18	text=FHIR-Daten lines=1
+32 788 338 33	text=Eine Datei mit dem Bericht, den FHIR-Daten und einer Liesmich. lines=2
+32 875 174 18	text=Diagramme einschließen lines=1
+32 946 338 18	text=Erzeugen und teilen lines=1
+158 1002 116 20	text=Akte erzeugen lines=1
+32 1089 85 18	text=Aktive Links lines=1
+32 1160 338 18	text=Kein medizinisches Hilfsmittel lines=1
+32 1202 338 46	text=Informativer Export zum Teilen mit deiner Ärztin oder deinem Arzt. Kein zertifiziertes medizinisches Dokument und nicht für die Diagnosestellung bestimmt. lines=3
+32 1270 248 18	text=Medizinische Quellen & Referenzen lines=1
+177 74 48 20	text=Teilen lines=1
+# koreanLight
+32 144 338 22	role=staticText label=포함할 항목 heading=True
+32 190 100 19	id=sharing.unified.summary role=staticText label=6개 중 3개 선택됨
+32 221 165 48	id=sharing.unified.clear role=button label=선택 해제 actionable=True
+205 221 165 48	id=sharing.unified.selectAll role=button label=전체 선택 actionable=True
+32 281 338 44	id=sharing.unified.disclose role=button label=개별 선택 value=접힘 actionable=True
+32 373 338 22	role=staticText label=기간 heading=True
+32 420 233 22	id=sharing.unified.period.window role=staticText label=2026년 9월 12일~2026년 11월 30일
+32 450 338 32	id=sharing.unified.period role=other
+32 450 338 32	role=other label=기간
+32 450 85 32	role=button label=30일 actionable=True
+117 450 85 32	role=button label=90일 actionable=True
+201 450 85 32	role=button label=6개월 actionable=True
+286 450 85 32	role=button label=1년 actionable=True
+32 530 338 22	role=staticText label=출력 형식 heading=True
+32 576 338 44	id=sharing.unified.form.link role=button label=링크 actionable=True
+32 636 338 44	id=sharing.unified.form.pdf role=button label=리포트(PDF) actionable=True
+32 696 338 44	id=sharing.unified.form.zip role=button label=기록(ZIP) actionable=True selected=True
+32 756 338 44	id=sharing.unified.form.fhir role=button label=FHIR 데이터 actionable=True
+32 808 296 19	id=sharing.unified.form.body role=staticText label=리포트, FHIR 데이터, 안내 파일을 담은 파일 하나예요.
+32 867 338 44	id=sharing.unified.includeCharts role=switch label=차트 포함 value=1 actionable=True
+32 951 338 22	role=staticText label=만들고 공유하기 heading=True
+32 997 338 48	id=sharing.unified.produce role=button label=기록 파일 만들기 actionable=True
+32 1085 338 44	id=sharing.unified.manageLinks role=button label=활성 링크 actionable=True
+16 1153 370 164	id=healthExport.disclaimer role=other
+32 1169 338 22	role=staticText label=의료기기 아님 heading=True
+32 1216 338 34	role=staticText label=의사와 공유하기 위한 참고용 내보내기예요. 인증된 의료 문서가 아니며 진단 용도로 쓸 수 없어요.
+32 1258 338 44	id=export.disclaimer.sourcesLink role=button label=의학 출처 및 참고 문헌 actionable=True
+185 71 32 25	role=staticText label=공유 heading=True
+16 62 44 44	id=BackButton role=button label=뒤로 actionable=True
+32 144 338 22	text=포함할 항목 lines=1
+32 190 100 19	text=6개 중 3개 선택됨 lines=1
+81 233 67 25	text=선택 해제 lines=1
+254 233 67 25	text=전체 선택 lines=1
+32 292 59 22	text=개별 선택 lines=1
+32 373 338 22	text=기간 lines=1
+32 420 233 22	text=2026년 9월 12일~2026년 11월 30일 lines=1
+60 456 28 19	text=30일 lines=1
+145 456 28 19	text=90일 lines=1
+228 456 32 19	text=6개월 lines=1
+320 456 17 19	text=1년 lines=1
+32 530 338 22	text=출력 형식 lines=1
+70 587 28 22	text=링크 lines=1
+70 647 81 22	text=리포트(PDF) lines=1
+70 707 62 22	text=기록(ZIP) lines=1
+70 767 79 22	text=FHIR 데이터 lines=1
+32 808 296 19	text=리포트, FHIR 데이터, 안내 파일을 담은 파일 하나예요. lines=1
+32 878 59 22	text=차트 포함 lines=1
+32 951 338 22	text=만들고 공유하기 lines=1
+157 1009 118 25	text=기록 파일 만들기 lines=1
+32 1096 59 22	text=활성 링크 lines=1
+32 1169 338 22	text=의료기기 아님 lines=1
+32 1216 338 34	text=의사와 공유하기 위한 참고용 내보내기예요. 인증된 의료 문서가 아니며 진단 용도로 쓸 수 없어요. lines=2
+32 1269 140 22	text=의학 출처 및 참고 문헌 lines=1
+185 71 32 25	text=공유 lines=1

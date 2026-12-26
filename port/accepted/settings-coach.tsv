@@ -1,0 +1,168 @@
+# englishDark
+32 144 338 18	role=staticText label=Coach heading=True
+32 182 338 60	id=settings.coach.serverEnableToggle role=switch label=Enable coach, Turns the coach on or off across all your devices. value=1 actionable=True
+32 259 338 60	id=settings.coach.cadenceSuggestionsToggle role=switch label=Cadence suggestions, No reminder is ever created without your tap. value=1 actionable=True
+32 359 338 18	role=staticText label=Data for the coach heading=True
+32 401 338 44	id=settings.coach.aboutMeRow role=button label=Coach context actionable=True
+32 461 338 92	id=settings.coach.docsAutoAiToggle role=switch label=Read new documents automatically, Your external AI reads each uploaded document and pulls out lab results and a short summary. Turning this on is your standing consent, and you can turn it off anytime. value=0 actionable=True
+32 570 338 44	id=settings.coach.insightsPrivacyPicker role=other
+32 583 137 18	role=staticText label=Data shared with AI
+264 582 106 20	role=button label=Data shared with AI value=Aggregated actionable=True
+32 622 338 30	role=staticText label=Aggregated sends the AI summarized trends only. Full detail also sends individual values.
+32 668 338 44	id=settings.coach.windowPicker role=other
+32 681 89 18	role=staticText label=Coach reach
+292 680 78 20	role=button label=Coach reach value=30 days actionable=True
+32 720 338 46	role=staticText label=The Coach only uses data from this period, in every answer. Older readings stay saved, they are just out of its reach.
+32 814 338 18	role=staticText label=Memory and history heading=True
+32 853 338 44	id=settings.coach.memoryRow role=button label=Assistant memory actionable=True
+32 913 338 44	id=settings.coach.conversationsRow role=button label=Past conversations actionable=True
+32 973 338 44	id=settings.coach.clearHistoryRow role=button label=Clear history actionable=True
+175 74 52 20	role=staticText label=Coach heading=True
+16 62 44 44	id=BackButton role=button label=Back actionable=True
+342 62 44 44	id=settings.coach.info role=button label=About Coach actionable=True
+32 144 338 18	text=Coach lines=1
+32 195 95 18	text=Enable coach lines=1
+32 228 338 14	text=Turns the coach on or off across all your devices. lines=1
+32 272 152 18	text=Cadence suggestions lines=1
+32 305 338 14	text=No reminder is ever created without your tap. lines=1
+32 359 338 18	text=Data for the coach lines=1
+32 414 102 18	text=Coach context lines=1
+32 474 249 18	text=Read new documents automatically lines=1
+32 507 338 46	text=Your external AI reads each uploaded document and pulls out lab results and a short summary. Turning this on is your standing consent, and you can turn it off anytime. lines=3
+32 583 137 18	text=Data shared with AI lines=1
+264 582 90 20	text=Aggregated lines=1
+32 622 338 30	text=Aggregated sends the AI summarized trends only. Full detail also sends individual values. lines=2
+32 681 89 18	text=Coach reach lines=1
+292 680 62 20	text=30 days lines=1
+32 720 338 46	text=The Coach only uses data from this period, in every answer. Older readings stay saved, they are just out of its reach. lines=3
+32 814 338 18	text=Memory and history lines=1
+32 866 127 18	text=Assistant memory lines=1
+32 926 133 18	text=Past conversations lines=1
+32 986 90 18	text=Clear history lines=1
+175 74 52 20	text=Coach lines=1
+# germanLargestFont
+32 144 79 32	role=staticText label=Coach heading=True
+32 197 338 107	id=settings.coach.serverEnableToggle role=switch label=Coach aktivieren, Schaltet den Coach auf allen deinen Geräten ein oder aus. value=1 actionable=True
+32 319 338 107	id=settings.coach.cadenceSuggestionsToggle role=switch label=Rhythmus-Vorschläge, Ohne deine Bestätigung wird nie eine Erinnerung erstellt. value=1 actionable=True
+32 466 252 32	role=staticText label=Daten für den Coach heading=True
+32 523 338 44	id=settings.coach.aboutMeRow role=button label=Kontext für den Coach actionable=True
+32 583 338 291	id=settings.coach.docsAutoAiToggle role=switch label=Neue Dokumente automatisch lesen, Deine externe KI liest jedes hochgeladene Dokument und holt Laborwerte und eine kurze Zusammenfassung heraus. Einschalten ist deine dauerhafte Einwilligung, ausschalten geht jederzeit. value=0 actionable=True
+32 890 338 69	id=settings.coach.insightsPrivacyPicker role=other
+32 890 334 32	role=staticText label=An die KI übermittelte Daten
+32 926 159 32	role=button label=An die KI übermittelte Daten value=Aggregiert actionable=True
+32 966 338 125	role=staticText label=„Aggregiert“ schickt der KI nur zusammengefasste Trends. „Volle Details“ schickt auch einzelne Werte.
+32 1107 338 69	id=settings.coach.windowPicker role=other
+32 1107 279 32	role=staticText label=Reichweite des Coachs
+32 1143 127 32	role=button label=Reichweite des Coachs value=30 Tage actionable=True
+32 1184 338 157	role=staticText label=Der Coach nutzt in jeder Antwort nur Daten aus diesem Zeitraum. Ältere Werte bleiben gespeichert, sie liegen nur außerhalb seiner Reichweite.
+32 1388 287 32	role=staticText label=Gedächtnis und Verlauf heading=True
+32 1441 338 44	id=settings.coach.memoryRow role=button label=Assistent-Gedächtnis actionable=True
+32 1501 338 44	id=settings.coach.conversationsRow role=button label=Frühere Chats actionable=True
+32 1561 338 44	id=settings.coach.clearHistoryRow role=button label=Verlauf löschen actionable=True
+175 74 52 20	role=staticText label=Coach heading=True
+16 62 44 44	id=BackButton role=button label=Zurück actionable=True
+342 62 44 44	id=settings.coach.info role=button label=Info zu Coach actionable=True
+32 144 79 32	text=Coach lines=1
+32 203 202 32	text=Coach aktivieren lines=1
+32 243 338 61	text=Schaltet den Coach auf allen deinen Geräten ein oder aus. lines=2
+32 325 265 32	text=Rhythmus-Vorschläge lines=1
+32 365 338 61	text=Ohne deine Bestätigung wird nie eine Erinnerung erstellt. lines=2
+32 466 252 32	text=Daten für den Coach lines=1
+32 529 269 32	text=Kontext für den Coach lines=1
+32 583 265 68	text=Neue Dokumente automatisch lesen lines=2
+32 653 338 221	text=Deine externe KI liest jedes hochgeladene Dokument und holt Laborwerte und eine kurze Zusammenfassung heraus. Einschalten ist deine dauerhafte Einwilligung, ausschalten geht jederzeit. lines=7
+32 890 334 32	text=An die KI übermittelte Daten lines=1
+32 926 131 32	text=Aggregiert lines=1
+32 966 338 125	text=„Aggregiert“ schickt der KI nur zusammengefasste Trends. „Volle Details“ schickt auch einzelne Werte. lines=4
+32 1107 279 32	text=Reichweite des Coachs lines=1
+32 1143 99 32	text=30 Tage lines=1
+32 1184 338 157	text=Der Coach nutzt in jeder Antwort nur Daten aus diesem Zeitraum. Ältere Werte bleiben gespeichert, sie liegen nur außerhalb seiner Reichweite. lines=5
+32 1388 287 32	text=Gedächtnis und Verlauf lines=1
+32 1447 259 32	text=Assistent-Gedächtnis lines=1
+32 1507 169 32	text=Frühere Chats lines=1
+32 1567 185 32	text=Verlauf löschen lines=1
+175 74 52 20	text=Coach lines=1
+# germanLight
+32 144 338 18	role=staticText label=Coach heading=True
+32 182 338 60	id=settings.coach.serverEnableToggle role=switch label=Coach aktivieren, Schaltet den Coach auf allen deinen Geräten ein oder aus. value=1 actionable=True
+32 259 338 60	id=settings.coach.cadenceSuggestionsToggle role=switch label=Rhythmus-Vorschläge, Ohne deine Bestätigung wird nie eine Erinnerung erstellt. value=1 actionable=True
+32 359 338 18	role=staticText label=Daten für den Coach heading=True
+32 401 338 44	id=settings.coach.aboutMeRow role=button label=Kontext für den Coach actionable=True
+32 461 338 108	id=settings.coach.docsAutoAiToggle role=switch label=Neue Dokumente automatisch lesen, Deine externe KI liest jedes hochgeladene Dokument und holt Laborwerte und eine kurze Zusammenfassung heraus. Einschalten ist deine dauerhafte Einwilligung, ausschalten geht jederzeit. value=0 actionable=True
+32 586 338 44	id=settings.coach.insightsPrivacyPicker role=other
+32 599 198 18	role=staticText label=An die KI übermittelte Daten
+272 598 98 20	role=button label=An die KI übermittelte Daten value=Aggregiert actionable=True
+32 638 338 30	role=staticText label=„Aggregiert“ schickt der KI nur zusammengefasste Trends. „Volle Details“ schickt auch einzelne Werte.
+32 684 338 44	id=settings.coach.windowPicker role=other
+32 697 164 18	role=staticText label=Reichweite des Coachs
+291 696 79 20	role=button label=Reichweite des Coachs value=30 Tage actionable=True
+32 736 338 46	role=staticText label=Der Coach nutzt in jeder Antwort nur Daten aus diesem Zeitraum. Ältere Werte bleiben gespeichert, sie liegen nur außerhalb seiner Reichweite.
+32 830 338 18	role=staticText label=Gedächtnis und Verlauf heading=True
+32 869 338 44	id=settings.coach.memoryRow role=button label=Assistent-Gedächtnis actionable=True
+32 929 338 44	id=settings.coach.conversationsRow role=button label=Frühere Chats actionable=True
+32 989 338 44	id=settings.coach.clearHistoryRow role=button label=Verlauf löschen actionable=True
+175 74 52 20	role=staticText label=Coach heading=True
+16 62 44 44	id=BackButton role=button label=Zurück actionable=True
+342 62 44 44	id=settings.coach.info role=button label=Info zu Coach actionable=True
+32 144 338 18	text=Coach lines=1
+32 195 119 18	text=Coach aktivieren lines=1
+32 228 338 14	text=Schaltet den Coach auf allen deinen Geräten ein oder aus. lines=1
+32 272 155 18	text=Rhythmus-Vorschläge lines=1
+32 305 338 14	text=Ohne deine Bestätigung wird nie eine Erinnerung erstellt. lines=1
+32 359 338 18	text=Daten für den Coach lines=1
+32 414 158 18	text=Kontext für den Coach lines=1
+32 474 254 18	text=Neue Dokumente automatisch lesen lines=1
+32 507 338 62	text=Deine externe KI liest jedes hochgeladene Dokument und holt Laborwerte und eine kurze Zusammenfassung heraus. Einschalten ist deine dauerhafte Einwilligung, ausschalten geht jederzeit. lines=4
+32 599 198 18	text=An die KI übermittelte Daten lines=1
+272 598 81 20	text=Aggregiert lines=1
+32 638 338 30	text=„Aggregiert“ schickt der KI nur zusammengefasste Trends. „Volle Details“ schickt auch einzelne Werte. lines=2
+32 697 164 18	text=Reichweite des Coachs lines=1
+291 696 63 20	text=30 Tage lines=1
+32 736 338 46	text=Der Coach nutzt in jeder Antwort nur Daten aus diesem Zeitraum. Ältere Werte bleiben gespeichert, sie liegen nur außerhalb seiner Reichweite. lines=3
+32 830 338 18	text=Gedächtnis und Verlauf lines=1
+32 882 151 18	text=Assistent-Gedächtnis lines=1
+32 942 99 18	text=Frühere Chats lines=1
+32 1002 110 18	text=Verlauf löschen lines=1
+175 74 52 20	text=Coach lines=1
+# koreanLight
+32 144 338 22	role=staticText label=코치 heading=True
+32 186 338 64	id=settings.coach.serverEnableToggle role=switch label=코치 사용, 모든 기기에서 코치를 켜거나 꺼요. value=1 actionable=True
+32 266 338 64	id=settings.coach.cadenceSuggestionsToggle role=switch label=측정 주기 제안, 내가 탭하지 않으면 알림은 절대 만들어지지 않아요. value=1 actionable=True
+32 370 338 22	role=staticText label=코치에게 제공되는 데이터 heading=True
+32 417 338 44	id=settings.coach.aboutMeRow role=button label=코치 맥락 actionable=True
+32 477 338 96	id=settings.coach.docsAutoAiToggle role=switch label=새 문서 자동으로 읽기, 외부 AI가 업로드된 문서를 하나씩 읽고 검사 결과와 짧은 요약을 추출해요. 이 기능을 켜면 계속 적용되는 동의로 간주되며, 언제든 끌 수 있어요. value=0 actionable=True
+32 589 338 44	id=settings.coach.insightsPrivacyPicker role=other
+32 600 133 22	role=staticText label=AI와 공유하는 데이터
+322 598 48 25	role=button label=AI와 공유하는 데이터 value=집계 actionable=True
+32 641 338 34	role=staticText label=집계를 선택하면 AI에 요약된 추세만 보내요. 전체 상세를 선택하면 개별 값도 보내요.
+32 691 338 44	id=settings.coach.windowPicker role=other
+32 702 91 22	role=staticText label=코치 참조 범위
+317 700 53 25	role=button label=코치 참조 범위 value=30일 actionable=True
+32 743 338 34	role=staticText label=코치는 모든 답변에서 이 기간의 데이터만 사용해요. 이전 측정값은 그대로 저장되어 있고, 코치가 참조하지 않을 뿐이에요.
+32 825 338 22	role=staticText label=기억 및 기록 heading=True
+32 867 338 44	id=settings.coach.memoryRow role=button label=어시스턴트 기억 actionable=True
+32 927 338 44	id=settings.coach.conversationsRow role=button label=이전 대화 actionable=True
+32 987 338 44	id=settings.coach.clearHistoryRow role=button label=기록 지우기 actionable=True
+185 71 32 25	role=staticText label=코치 heading=True
+16 62 44 44	id=BackButton role=button label=뒤로 actionable=True
+342 62 44 44	id=settings.coach.info role=button label=코치 정보 actionable=True
+32 144 338 22	text=코치 lines=1
+32 197 59 22	text=코치 사용 lines=1
+32 232 338 18	text=모든 기기에서 코치를 켜거나 꺼요. lines=1
+32 277 91 22	text=측정 주기 제안 lines=1
+32 312 338 18	text=내가 탭하지 않으면 알림은 절대 만들어지지 않아요. lines=1
+32 370 338 22	text=코치에게 제공되는 데이터 lines=1
+32 428 59 22	text=코치 맥락 lines=1
+32 488 136 22	text=새 문서 자동으로 읽기 lines=1
+32 523 338 50	text=외부 AI가 업로드된 문서를 하나씩 읽고 검사 결과와 짧은 요약을 추출해요. 이 기능을 켜면 계속 적용되는 동의로 간주되며, 언제든 끌 수 있어요. lines=3
+32 600 133 22	text=AI와 공유하는 데이터 lines=1
+322 598 32 25	text=집계 lines=1
+32 641 338 34	text=집계를 선택하면 AI에 요약된 추세만 보내요. 전체 상세를 선택하면 개별 값도 보내요. lines=2
+32 702 91 22	text=코치 참조 범위 lines=1
+317 700 36 25	text=30일 lines=1
+32 743 338 34	text=코치는 모든 답변에서 이 기간의 데이터만 사용해요. 이전 측정값은 그대로 저장되어 있고, 코치가 참조하지 않을 뿐이에요. lines=2
+32 825 338 22	text=기억 및 기록 lines=1
+32 878 101 22	text=어시스턴트 기억 lines=1
+32 938 59 22	text=이전 대화 lines=1
+32 998 73 22	text=기록 지우기 lines=1
+185 71 32 25	text=코치 lines=1

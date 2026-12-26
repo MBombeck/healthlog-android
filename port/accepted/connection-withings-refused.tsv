@@ -1,0 +1,32 @@
+# englishDark
+32 144 314 18	role=staticText label=Status heading=True
+32 186 338 42	id=connection.error role=other label=Error: Withings could not be connected with this. Check what you entered.
+166 74 71 20	role=staticText label=Withings heading=True
+16 62 44 44	id=BackButton role=button label=Back actionable=True
+32 144 314 18	text=Status lines=1
+61 186 309 42	text=Withings could not be connected with this. Check what you entered. lines=2
+166 74 71 20	text=Withings lines=1
+# germanLargestFont
+32 144 79 32	role=staticText label=Status heading=True
+32 201 338 110	id=connection.error role=other label=Fehler: Withings ließ sich damit nicht verbinden. Prüfe deine Angaben.
+166 74 71 20	role=staticText label=Withings heading=True
+16 62 44 44	id=BackButton role=button label=Zurück actionable=True
+32 144 79 32	text=Status lines=1
+76 201 294 110	text=Withings ließ sich damit nicht verbinden. Prüfe deine Angaben. lines=3
+166 74 71 20	text=Withings lines=1
+# germanLight
+32 144 314 18	role=staticText label=Status heading=True
+32 186 338 42	id=connection.error role=other label=Fehler: Withings ließ sich damit nicht verbinden. Prüfe deine Angaben.
+166 74 71 20	role=staticText label=Withings heading=True
+16 62 44 44	id=BackButton role=button label=Zurück actionable=True
+32 144 314 18	text=Status lines=1
+61 186 309 42	text=Withings ließ sich damit nicht verbinden. Prüfe deine Angaben. lines=2
+166 74 71 20	text=Withings lines=1
+# koreanLight
+32 144 314 22	role=staticText label=상태 heading=True
+32 190 338 47	id=connection.error role=other label=오류: 이 정보로는 Withings을(를) 연결할 수 없었어요. 입력한 내용을 확인하세요.
+166 74 71 20	role=staticText label=Withings heading=True
+16 62 44 44	id=BackButton role=button label=뒤로 actionable=True
+32 144 314 22	text=상태 lines=1
+61 190 309 47	text=이 정보로는 Withings을(를) 연결할 수 없었어요. 입력한 내용을 확인하세요. lines=2
+166 74 71 20	text=Withings lines=1

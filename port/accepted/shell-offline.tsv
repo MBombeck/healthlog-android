@@ -1,5 +1,6 @@
 # englishDark
 16 74 81 41	role=staticText label=More heading=True
+254 74 44 44	id=more.toolbar.search role=button label=Search actionable=True
 298 74 44 44	id=more.toolbar.share role=button label=Share with your doctor actionable=True
 342 74 44 44	id=more.toolbar.gear role=button label=Open Settings actionable=True
 16 142 370 15	role=staticText label=Health & care heading=True
@@ -62,6 +63,7 @@
 140 73 153 14	text=Offline: values loaded last lines=1
 # germanLargestFont
 16 74 99 49	role=staticText label=Mehr heading=True
+194 131 64 64	id=more.toolbar.search role=button label=Suche actionable=True
 258 131 64 64	id=more.toolbar.share role=button label=Mit dem Arzt teilen actionable=True
 322 131 64 64	id=more.toolbar.gear role=button label=Einstellungen öffnen actionable=True
 16 219 370 30	role=staticText label=Gesundheit & Vorsorge heading=True
@@ -114,7 +116,7 @@
 32 1807 307 61	text=Leitlinien, Referenzbereiche, Methoden lines=2
 16 1899 370 30	text=Rekorde & Erfolge lines=1
 32 1996 110 32	text=Zeitleiste lines=1
-32 2030 301 61	text=Erkrankungen, Medikamente und Werte im Verlauf lines=2
+32 2030 307 61	text=Erkrankungen, Medikamente und Werte im Verlauf lines=2
 32 2157 85 32	text=Erfolge lines=1
 32 2192 251 29	text=Abzeichen, Meilensteine lines=1
 32 2287 109 32	text=Trainings lines=1
@@ -124,6 +126,7 @@
 58 70 332 61	text=Offline: zuletzt geladene Werte lines=2
 # germanLight
 16 74 81 41	role=staticText label=Mehr heading=True
+254 74 44 44	id=more.toolbar.search role=button label=Suche actionable=True
 298 74 44 44	id=more.toolbar.share role=button label=Mit dem Arzt teilen actionable=True
 342 74 44 44	id=more.toolbar.gear role=button label=Einstellungen öffnen actionable=True
 16 142 370 15	role=staticText label=Gesundheit & Vorsorge heading=True
@@ -186,6 +189,7 @@
 124 73 184 14	text=Offline: zuletzt geladene Werte lines=1
 # koreanLight
 16 74 102 50	role=staticText label=더 보기 heading=True
+254 74 44 44	id=more.toolbar.search role=button label=검색 actionable=True
 298 74 44 44	id=more.toolbar.share role=button label=의사와 공유 actionable=True
 342 74 44 44	id=more.toolbar.gear role=button label=설정 열기 actionable=True
 16 148 370 19	role=staticText label=건강 및 관리 heading=True

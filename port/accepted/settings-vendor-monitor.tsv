@@ -1,0 +1,64 @@
+# englishDark
+32 144 338 18	role=staticText label=How your readings get here heading=True
+32 186 338 38	role=staticText label=Measure with your monitor and its own app.
+32 240 338 38	role=staticText label=In that app, allow writing blood pressure to Health Connect.
+32 294 338 38	role=staticText label=HealthLog picks the readings up from Health Connect.
+32 380 338 44	id=settings.vendorMonitor.healthLink role=button label=Health Connect access actionable=True
+32 440 338 46	role=staticText label=For example OMRON connect, Withings or Beurer HealthManager Pro. Any app that writes blood pressure to Health Connect works.
+155 74 92 20	role=staticText label=Vendor app heading=True
+16 62 44 44	id=BackButton role=button label=Back actionable=True
+32 144 338 18	text=How your readings get here lines=1
+70 186 300 38	text=Measure with your monitor and its own app. lines=2
+70 240 300 38	text=In that app, allow writing blood pressure to Health Connect. lines=2
+70 294 300 38	text=HealthLog picks the readings up from Health Connect. lines=2
+70 393 163 18	text=Health Connect access lines=1
+32 440 338 46	text=For example OMRON connect, Withings or Beurer HealthManager Pro. Any app that writes blood pressure to Health Connect works. lines=3
+155 74 92 20	text=Vendor app lines=1
+# germanLargestFont
+32 144 338 68	role=staticText label=So kommen deine Messungen an heading=True
+32 237 338 104	role=staticText label=Miss mit deinem Gerät und seiner eigenen App.
+32 357 338 104	role=staticText label=Erlaube in dieser App, Blutdruck in Health Connect zu schreiben.
+32 477 338 104	role=staticText label=HealthLog holt die Messungen aus Health Connect.
+32 630 338 119	id=settings.vendorMonitor.healthLink role=button label=Zugriff auf Health Connect actionable=True
+32 765 338 157	role=staticText label=Zum Beispiel OMRON connect, Withings oder Beurer HealthManager Pro. Jede App, die Blutdruck in Health Connect schreibt, funktioniert.
+142 74 117 20	role=staticText label=Hersteller-App heading=True
+16 62 44 44	id=BackButton role=button label=Zurück actionable=True
+32 144 338 68	text=So kommen deine Messungen an lines=2
+91 237 279 104	text=Miss mit deinem Gerät und seiner eigenen App. lines=3
+91 357 279 104	text=Erlaube in dieser App, Blutdruck in Health Connect zu schreiben. lines=3
+91 477 279 104	text=HealthLog holt die Messungen aus Health Connect. lines=3
+32 680 307 68	text=Zugriff auf Health Connect lines=2
+32 765 338 157	text=Zum Beispiel OMRON connect, Withings oder Beurer HealthManager Pro. Jede App, die Blutdruck in Health Connect schreibt, funktioniert. lines=5
+142 74 117 20	text=Hersteller-App lines=1
+# germanLight
+32 144 338 18	role=staticText label=So kommen deine Messungen an heading=True
+32 186 338 38	role=staticText label=Miss mit deinem Gerät und seiner eigenen App.
+32 240 338 38	role=staticText label=Erlaube in dieser App, Blutdruck in Health Connect zu schreiben.
+32 294 338 38	role=staticText label=HealthLog holt die Messungen aus Health Connect.
+32 380 338 44	id=settings.vendorMonitor.healthLink role=button label=Zugriff auf Health Connect actionable=True
+32 440 338 46	role=staticText label=Zum Beispiel OMRON connect, Withings oder Beurer HealthManager Pro. Jede App, die Blutdruck in Health Connect schreibt, funktioniert.
+142 74 117 20	role=staticText label=Hersteller-App heading=True
+16 62 44 44	id=BackButton role=button label=Zurück actionable=True
+32 144 338 18	text=So kommen deine Messungen an lines=1
+70 186 300 38	text=Miss mit deinem Gerät und seiner eigenen App. lines=2
+70 240 300 38	text=Erlaube in dieser App, Blutdruck in Health Connect zu schreiben. lines=2
+70 294 300 38	text=HealthLog holt die Messungen aus Health Connect. lines=2
+70 393 188 18	text=Zugriff auf Health Connect lines=1
+32 440 338 46	text=Zum Beispiel OMRON connect, Withings oder Beurer HealthManager Pro. Jede App, die Blutdruck in Health Connect schreibt, funktioniert. lines=3
+142 74 117 20	text=Hersteller-App lines=1
+# koreanLight
+32 144 338 22	role=staticText label=측정값이 들어오는 방법 heading=True
+32 190 338 22	role=staticText label=혈압계와 전용 앱으로 측정하세요.
+32 228 338 42	role=staticText label=그 앱에서 Health Connect에 혈압 쓰기를 허용하세요.
+32 286 338 42	role=staticText label=HealthLog가 Health Connect에서 측정값을 가져와요.
+32 376 338 44	id=settings.vendorMonitor.healthLink role=button label=Health Connect 접근 actionable=True
+32 436 338 34	role=staticText label=예: OMRON connect, Withings, Beurer HealthManager Pro. Health Connect에 혈압을 기록하는 앱이라면 모두 돼요.
+167 71 67 25	role=staticText label=제조사 앱 heading=True
+16 62 44 44	id=BackButton role=button label=뒤로 actionable=True
+32 144 338 22	text=측정값이 들어오는 방법 lines=1
+70 190 300 22	text=혈압계와 전용 앱으로 측정하세요. lines=1
+70 228 300 42	text=그 앱에서 Health Connect에 혈압 쓰기를 허용하세요. lines=2
+70 286 300 42	text=HealthLog가 Health Connect에서 측정값을 가져와요. lines=2
+70 387 141 22	text=Health Connect 접근 lines=1
+32 436 338 34	text=예: OMRON connect, Withings, Beurer HealthManager Pro. Health Connect에 혈압을 기록하는 앱이라면 모두 돼요. lines=2
+167 71 67 25	text=제조사 앱 lines=1

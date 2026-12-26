@@ -4,8 +4,8 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.key
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.contentDescription
-import androidx.compose.ui.semantics.semantics
 import dev.healthlog.android.designsystem.HLCard
 import dev.healthlog.android.designsystem.HLCardLayout
 import dev.healthlog.android.designsystem.HLDismissButton
@@ -40,7 +40,7 @@ private fun ChangeRow(change: InsightsLabsChangesDTO.Change) {
     val value = LabsChangesCard.valueLabel(change)
     val delta = LabsChangesCard.deltaLine(change)
     val spoken = "${change.analyte}. $value. $delta. ${status?.localizedLabel.orEmpty()}"
-    HLRow(change.analyte, Modifier.semantics { contentDescription = spoken }, detail = delta, value = value, status = status?.rowStatus)
+    HLRow(change.analyte, Modifier.clearAndSetSemantics { contentDescription = spoken }, detail = delta, value = value, status = status?.rowStatus)
 }
 
 object LabsChangesCard {

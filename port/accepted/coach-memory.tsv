@@ -1,0 +1,100 @@
+# englishDark
+16 144 370 36	role=other label=You: How did I sleep?
+16 192 370 80	role=other label=Coach: You slept **7 h 10 min** on average over the last 30 days, a little more than in the month before.
+28 277 60 22	id=sources.aiAssistant role=button label=Sources and method actionable=True
+16 303 370 131	id=coach.proposal role=other
+32 319 191 14	role=staticText label=Should the Coach remember this?
+32 341 255 20	role=staticText label=Would like to be in bed by eleven.
+32 370 165 48	id=coach.proposal.dismiss role=button label=Dismiss actionable=True
+205 370 165 48	id=coach.proposal.accept role=button label=Accept actionable=True
+16 814 370 52	id=coach.composer role=other
+32 830 302 20	id=coach.composer.field role=textField label=Ask me something … actionable=True
+338 818 44 44	id=coach.composer.mic role=button label=Dictate your question actionable=True
+145 90 112 20	role=staticText label=Ask the coach heading=True
+16 78 44 44	id=hl.sheet.close role=button label=Close actionable=True
+342 78 44 44	role=button label=Coach options actionable=True
+249 152 125 20	text=How did I sleep? lines=1
+28 200 322 64	text=You slept 7 h 10 min on average over the last 30 days, a little more than in the month before. lines=3
+42 281 46 14	text=Sources lines=1
+32 319 191 14	text=Should the Coach remember this? lines=1
+32 341 255 20	text=Would like to be in bed by eleven. lines=1
+83 384 63 20	text=Dismiss lines=1
+259 384 57 20	text=Accept lines=1
+32 830 302 20	lines=1
+32 830 302 20	text=Ask me something … lines=1
+145 90 112 20	text=Ask the coach lines=1
+# germanLargestFont
+16 144 370 51	role=other label=Du: Wie habe ich geschlafen?
+16 207 370 164	role=other label=Coach: You slept **7 h 10 min** on average over the last 30 days, a little more than in the month before.
+28 374 105 37	id=sources.aiAssistant role=button label=Quellen und Methode actionable=True
+16 415 370 253	id=coach.proposal role=other
+32 431 338 29	role=staticText label=Soll sich der Coach das merken?
+32 468 338 72	role=staticText label=Would like to be in bed by eleven.
+32 548 338 48	id=coach.proposal.accept role=button label=Übernehmen actionable=True
+32 604 338 48	id=coach.proposal.dismiss role=button label=Verwerfen actionable=True
+16 807 370 59	id=coach.composer role=other
+32 819 302 35	id=coach.composer.field role=textField label=Frag mich etwas … actionable=True
+338 818 44 44	id=coach.composer.mic role=button label=Frage diktieren actionable=True
+139 90 125 20	role=staticText label=Frag den Coach heading=True
+16 78 44 44	id=hl.sheet.close role=button label=Schließen actionable=True
+322 78 64 44	role=button label=Coach-Optionen actionable=True
+54 152 320 35	text=Wie habe ich geschlafen? lines=1
+28 215 322 148	text=You slept 7 h 10 min on average over the last 30 days, a little more than in the month before. lines=4
+54 378 79 29	text=Quellen lines=1
+32 431 338 29	text=Soll sich der Coach das merken? lines=1
+32 468 338 72	text=Would like to be in bed by eleven. lines=2
+116 555 170 35	text=Übernehmen lines=1
+133 611 136 35	text=Verwerfen lines=1
+32 819 302 35	lines=1
+32 819 302 35	text=Frag mich etwas … lines=1
+139 90 125 20	text=Frag den Coach lines=1
+# germanLight
+16 144 370 36	role=other label=Du: Wie habe ich geschlafen?
+16 192 370 80	role=other label=Coach: You slept **7 h 10 min** on average over the last 30 days, a little more than in the month before.
+28 277 57 22	id=sources.aiAssistant role=button label=Quellen und Methode actionable=True
+16 303 370 131	id=coach.proposal role=other
+32 319 185 14	role=staticText label=Soll sich der Coach das merken?
+32 341 255 20	role=staticText label=Would like to be in bed by eleven.
+32 370 165 48	id=coach.proposal.dismiss role=button label=Verwerfen actionable=True
+205 370 165 48	id=coach.proposal.accept role=button label=Übernehmen actionable=True
+16 814 370 52	id=coach.composer role=other
+32 830 302 20	id=coach.composer.field role=textField label=Frag mich etwas … actionable=True
+338 818 44 44	id=coach.composer.mic role=button label=Frage diktieren actionable=True
+139 90 125 20	role=staticText label=Frag den Coach heading=True
+16 78 44 44	id=hl.sheet.close role=button label=Schließen actionable=True
+342 78 44 44	role=button label=Coach-Optionen actionable=True
+179 152 195 20	text=Wie habe ich geschlafen? lines=1
+28 200 322 64	text=You slept 7 h 10 min on average over the last 30 days, a little more than in the month before. lines=3
+42 281 43 14	text=Quellen lines=1
+32 319 185 14	text=Soll sich der Coach das merken? lines=1
+32 341 255 20	text=Would like to be in bed by eleven. lines=1
+73 384 83 20	text=Verwerfen lines=1
+236 384 103 20	text=Übernehmen lines=1
+32 830 302 20	lines=1
+32 830 302 20	text=Frag mich etwas … lines=1
+139 90 125 20	text=Frag den Coach lines=1
+# koreanLight
+16 144 370 36	role=other label=나: How did I sleep?
+16 192 370 80	role=other label=코치: You slept **7 h 10 min** on average over the last 30 days, a little more than in the month before.
+28 277 36 26	id=sources.aiAssistant role=button label=출처 및 방법 actionable=True
+16 307 370 134	id=coach.proposal role=other
+32 323 151 18	role=staticText label=코치가 이 내용을 기억할까요?
+32 349 255 20	role=staticText label=Would like to be in bed by eleven.
+32 377 165 48	id=coach.proposal.dismiss role=button label=닫기 actionable=True
+205 377 165 48	id=coach.proposal.accept role=button label=수락 actionable=True
+16 814 370 52	id=coach.composer role=other
+32 828 302 25	id=coach.composer.field role=textField label=무엇이든 물어보세요 … actionable=True
+338 818 44 44	id=coach.composer.mic role=button label=음성으로 질문하기 actionable=True
+152 87 98 25	role=staticText label=코치에게 묻기 heading=True
+16 78 44 44	id=hl.sheet.close role=button label=닫기 actionable=True
+342 78 44 44	role=button label=코치 옵션 actionable=True
+249 152 125 20	text=How did I sleep? lines=1
+28 200 322 64	text=You slept 7 h 10 min on average over the last 30 days, a little more than in the month before. lines=3
+42 281 23 18	text=출처 lines=1
+32 323 151 18	text=코치가 이 내용을 기억할까요? lines=1
+32 349 255 20	text=Would like to be in bed by eleven. lines=1
+99 389 32 25	text=닫기 lines=1
+272 389 32 25	text=수락 lines=1
+32 828 302 25	lines=1
+32 828 302 25	text=무엇이든 물어보세요 … lines=1
+152 87 98 25	text=코치에게 묻기 lines=1

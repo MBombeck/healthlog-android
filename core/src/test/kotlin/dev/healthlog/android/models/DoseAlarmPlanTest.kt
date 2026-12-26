@@ -133,6 +133,53 @@ class DoseAlarmPlanTest {
         assertEquals("until it names another day", listOf("2026-12-27T08:00", "2026-12-27T20:00"), rings("2026-12-27T08:00", now = "2026-12-25T07:00"))
     }
 
+    /** Every third day at eight and, as a plan of its own, at twenty. The medication names the morning alone. */
+    @Test
+    fun `the evening of a second plan rings by the server's list, and no list takes an alarm away`() {
+        fun row(time: TimeOfDay, grace: Int) =
+            ScheduleEntry(cadence = Cadence.Daily, timesOfDay = listOf(time), windowStart = time, reminderGraceMinutes = grace, unreadRule = "FREQ=DAILY;INTERVAL=3")
+        val both = medication("a", times = arrayOf(morning)) {
+            it.copy(nextDueAt = at("2026-12-24T08:00"), schedule = MedicationSchedule(entries = listOf(row(morning, 30), row(evening, 90))))
+        }
+        fun rings(vararg slots: String, of: Medication = both, plan: MedicationSchedule = both.schedule, now: String = "2026-12-24T07:00", taken: List<ResolvedSlot> = emptyList()) =
+            DoseAlarmPlan.plan(listOf(of), at(now), berlin, berlin, resolved = taken, named = listOf(NamedDoses("a", plan, slots.map(::at))))
+        fun times(alarms: List<DoseAlarm>) = alarms.map { clock(it.occurrence) }
+        val list = arrayOf("2026-12-24T08:00", "2026-12-24T20:00", "2026-12-27T08:00", "2026-12-27T20:00")
+
+        assertEquals(list.toList(), times(rings(*list)))
+        assertTrue("booked as the server named it", rings(*list).all { it.isServerSlot })
+        assertEquals("each with the time of its own plan", listOf(30L, 90L), rings(*list).take(2).map { Duration.between(it.occurrence, it.closesAt).toMinutes() })
+        assertEquals("nobody has reached the server since the morning", list.drop(1), times(rings(*list, now = "2026-12-24T09:00")))
+        assertEquals("taken early", list.filter { it != "2026-12-24T20:00" }, times(rings(*list, taken = listOf(ResolvedSlot("a", at("2026-12-24T20:00"))))))
+        assertEquals("an empty list", listOf("2026-12-24T08:00"), times(rings()))
+        assertEquals("one that ends before the next dose", listOf("2026-12-24T08:00"), times(rings("2026-12-21T08:00", "2026-12-21T20:00")))
+        assertEquals("one of another plan", listOf("2026-12-24T08:00"), times(rings(*list, plan = MedicationSchedule(entries = listOf(row(morning, 30))))))
+        assertEquals("not beyond the last day", list.take(2), times(rings(*list, of = both.copy(endsOn = Instant.parse("2026-12-26T00:00:00Z")))))
+    }
+
+    /** The plan the app can read rings by the clock of the phone, and the server's list must not ring for it once more. */
+    @Test
+    fun `beside a plan the app can read the list adds only what that one lacks`() {
+        val row = ScheduleEntry(cadence = Cadence.Daily, timesOfDay = listOf(morning), windowStart = morning, unreadRule = "FREQ=DAILY;INTERVAL=3")
+        val daily = ScheduleEntry(cadence = Cadence.Daily, timesOfDay = listOf(evening), windowStart = evening)
+        val mixed = medication("a", times = arrayOf(morning)) { it.copy(schedule = MedicationSchedule(entries = listOf(row, daily))) }
+        val alarms = DoseAlarmPlan.plan(
+            listOf(mixed), at("2026-12-24T07:00"), deviceTimeZone = ZoneId.of("America/New_York"), accountTimeZone = berlin,
+            named = listOf(NamedDoses("a", mixed.schedule, listOf(at("2026-12-24T08:00"), at("2026-12-24T20:00")))),
+        )
+        assertEquals(listOf(true), alarms.filter { it.isServerSlot }.map { it.occurrence == at("2026-12-24T08:00") })
+    }
+
+    @Test
+    fun `an answer without a dose leaves what the server named before`() {
+        val plan = medication("a", times = arrayOf(morning)).schedule
+        val before = listOf(NamedDoses("a", plan, listOf(at("2026-12-24T08:00"))), NamedDoses("b", plan, listOf(at("2026-12-25T08:00"))))
+        assertEquals(before, NamedDoses.merged(before, emptyList()))
+        assertEquals(before, NamedDoses.merged(before, listOf(NamedDoses("a", plan, emptyList()))))
+        val newer = NamedDoses("a", plan, listOf(at("2026-12-27T08:00")))
+        assertEquals(setOf(newer, before[1]), NamedDoses.merged(before, listOf(newer)).toSet())
+    }
+
     /** Twice a day in the weeks on: the server's next one is the morning, and the evening is still to come. */
     @Test
     fun `the server's morning does not swallow the evening of the same day`() {

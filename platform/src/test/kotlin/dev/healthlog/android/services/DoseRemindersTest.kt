@@ -12,6 +12,7 @@ import dev.healthlog.android.cache.ReminderLog.Way
 import dev.healthlog.android.models.Cadence
 import dev.healthlog.android.models.Medication
 import dev.healthlog.android.models.MedicationSchedule
+import dev.healthlog.android.models.NamedDoses
 import dev.healthlog.android.models.ReminderAccess
 import dev.healthlog.android.models.TimeOfDay
 import dev.healthlog.android.models.Weekday
@@ -406,6 +407,26 @@ class DoseRemindersTest {
         assertTrue("taken back it rings again, also when only the last process knew it", "2026-12-24T09:00" in world.set)
         world.load(world.process(), weekly)
         assertTrue("and stays open", "2026-12-24T09:00" in world.set)
+    }
+
+    @Test
+    fun `the doses the server named stand also after a restart, and an empty answer takes none away`() {
+        val plan = MedicationSchedule(entries = world.daily(TimeOfDay(8, 0)).entries.map { it.copy(unreadRule = "FREQ=DAILY;INTERVAL=3") })
+        val medication = world.medication { it.copy(schedule = plan, nextDueAt = world.at("2026-12-23T08:00")) }
+        fun tell(vararg slots: String) = runBlocking {
+            val named = listOf(NamedDoses("med-1", plan, slots.map(world::at)))
+            world.process().update(ReminderSnapshot("user-1", ZoneId.of("Europe/Berlin"), listOf(medication), emptyList(), HLClock.now(), named = named))
+        }
+        val both = listOf("2026-12-23T08:00", "2026-12-23T20:00")
+        tell(*both.toTypedArray())
+        assertEquals(both, world.set)
+        tell()
+        assertEquals("empty", both, world.set)
+        world.load(world.process(), medication)
+        assertEquals("not asked", both, world.set)
+        world.restart()
+        world.process().rearm(Cause.boot)
+        assertEquals("from the files alone", both, world.set)
     }
 
     @Test

@@ -15,6 +15,7 @@ import dev.healthlog.android.models.DoseSnooze
 import dev.healthlog.android.models.Medication
 import dev.healthlog.android.models.MedicationNextDose
 import dev.healthlog.android.models.MedicationReminderDeliveryPolicy
+import dev.healthlog.android.models.NamedDoses
 import dev.healthlog.android.models.ReminderAccess
 import dev.healthlog.android.models.windowOpens
 import dev.healthlog.android.repositories.DoseTakeRule
@@ -92,7 +93,7 @@ class DoseReminders(
         val snoozes = before.snoozes.filter { it.until > now && !known.isSettled(it.alarm) }
         val alreadyRang = rung.mapTo(mutableSetOf()) { it.alarm.key }
         // A clock that was set back a little must not ring for the same dose a second time.
-        val alarms = DoseAlarmPlan.plan(known.medications, now, HLClock.zone(), known.accountTimeZone, known.resolved, snoozes).filter { it.key !in alreadyRang }
+        val alarms = DoseAlarmPlan.plan(known.medications, now, HLClock.zone(), known.accountTimeZone, known.resolved, snoozes, before.named).filter { it.key !in alreadyRang }
         // Two doses at the same time are one alarm: a sleeping phone lets an app ring once in nine minutes only.
         val ids = before.armed.associate { it.alarm.ringsAt to it.id }
         val moments = alarms.groupBy { it.ringsAt }.map { (at, doses) -> Moment(at, ids[at] ?: UUID.randomUUID().toString(), doses) }
@@ -204,6 +205,7 @@ class DoseReminders(
                     resolvedAt = if (snapshot.resolved != null) snapshot.resolvedAt ?: HLClock.now() else before.resolvedAt,
                     resolvedBeyondToday = (snapshot.resolvedBeyondToday ?: before.resolvedBeyondToday)
                         .filterNot { slot -> snapshot.takenBack.any { it.isSlot(slot) } },
+                    named = NamedDoses.merged(before.named, snapshot.named).filter { named -> (others + told).any { it.id == named.medicationId } },
                     lowSupply = if (snapshot.isWholeList) LowSupplyAlert.reconcile(snapshot.medications, before.lowSupply, notification) else before.lowSupply,
                 ),
             )
@@ -218,7 +220,7 @@ class DoseReminders(
         val now = HLClock.now()
         val rang = log.read().filter { it.outcome == ReminderLog.Outcome.shownLocked && it.planned > now.addingTimeInterval(-rungKeptFor) }.mapTo(mutableSetOf()) { it.planned }
         val first = rang.minOrNull() ?: return emptyList()
-        return DoseAlarmPlan.plan(medications, first.minusSeconds(1), HLClock.zone(), snapshot.accountTimeZone, snapshot.resolved.orEmpty(), emptyList())
+        return DoseAlarmPlan.plan(medications, first.minusSeconds(1), HLClock.zone(), snapshot.accountTimeZone, snapshot.resolved.orEmpty(), emptyList(), snapshot.named)
             .filter { it.ringsAt in rang }.map { Armed(it, UUID.randomUUID().toString(), ReminderLog.Way.inexact) }
     }
 

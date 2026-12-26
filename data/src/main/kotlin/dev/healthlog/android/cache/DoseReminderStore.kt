@@ -3,6 +3,7 @@ package dev.healthlog.android.cache
 import dev.healthlog.android.models.DoseAlarm
 import dev.healthlog.android.models.DoseSnooze
 import dev.healthlog.android.models.Medication
+import dev.healthlog.android.models.NamedDoses
 import dev.healthlog.android.services.MedicationReminderCompletion.ResolvedSlot
 import dev.healthlog.android.stores.LogoutClearable
 import dev.healthlog.android.util.WireDate
@@ -30,6 +31,8 @@ class DoseReminderStore(private val url: File) : LogoutClearable {
         val resolvedAt: WireDate? = null,
         /** On the days around today, from the server's window. */
         val resolvedBeyondToday: List<ResolvedSlot> = emptyList(),
+        /** For plans whose rule the app cannot read, from the same window. */
+        val named: List<NamedDoses> = emptyList(),
         val snoozes: List<DoseSnooze> = emptyList(),
         val armed: List<Armed> = emptyList(),
         /** The doses that rang and may still stand in the shade. */

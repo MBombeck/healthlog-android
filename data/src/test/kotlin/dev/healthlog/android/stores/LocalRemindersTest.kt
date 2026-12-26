@@ -82,6 +82,10 @@ class LocalRemindersTest {
     @Volatile
     private var settledLastNight = true
 
+    /** The rule of the medication. "Every third day" is one the app cannot read. */
+    @Volatile
+    private var rule = "FREQ=DAILY"
+
     /** Holds the answers about other days. */
     @Volatile
     private var windowGate: CountDownLatch? = null
@@ -172,7 +176,7 @@ class LocalRemindersTest {
             listRefusal
         } else {
             listGate?.await(5, TimeUnit.SECONDS)
-            Answer.data("""[{"id":"med-1","name":"Lisinopril","dose":"10 mg","active":true,"schedules":[{"windowStart":"08:00","windowEnd":"09:00","timesOfDay":["08:00"],"rrule":"FREQ=DAILY"}]}]""")
+            Answer.data("""[{"id":"med-1","name":"Lisinopril","dose":"10 mg","active":true,"schedules":[{"windowStart":"08:00","windowEnd":"09:00","timesOfDay":["08:00"],"rrule":"$rule"}]}]""")
         }
         "/api/medications/intake" -> if (request.method == "POST") {
             Answer.data("""{"id":"intake-1","medicationId":"med-1","scheduledFor":"${iso8601(eight)}","takenAt":"${iso8601(eight)}","status":"taken"}""")
@@ -431,6 +435,32 @@ class LocalRemindersTest {
         val asked = windows.size
         container.refreshForReminders()
         assertTrue("not five minutes later", windows.size > asked)
+    }
+
+    @Test
+    fun `the server's window names the doses of a rule the app cannot read, and a new rule is asked for at once`() = onMain {
+        ResolvedSlotsRoute.record(listOf(ResolvedSlotsRoute.featureKey), defaults)
+        rule = "FREQ=DAILY;INTERVAL=3"
+        val container = container()
+        container.refreshForReminders()
+        val named = checkNotNull(phone.last).named.single()
+        assertEquals(listOf(lastNight), named.slots)
+        assertEquals(phone.last?.medications?.single()?.schedule, named.schedule)
+        val asked = windows.size
+        container.refreshForReminders()
+        assertEquals("within five minutes not again", asked, windows.size)
+        rule = "FREQ=DAILY;INTERVAL=5"
+        container.refreshForReminders()
+        assertEquals("a new rule", asked + 1, windows.size)
+        assertEquals(phone.last?.medications?.single()?.schedule, phone.last?.named?.single()?.schedule)
+    }
+
+    @Test
+    fun `without the route nobody names them`() = onMain {
+        rule = "FREQ=DAILY;INTERVAL=3"
+        container().refreshForReminders()
+        assertEquals(emptyList<Any>(), phone.last?.named)
+        assertEquals(0, windows.size)
     }
 
     @Test

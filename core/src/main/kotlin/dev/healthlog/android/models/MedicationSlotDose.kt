@@ -33,17 +33,32 @@ data class PlannedDose(val text: String, val stored: String) {
  *    the one of the medication or the one of every plan: "10 mg" can be two tablets of 5 mg everywhere. Never where the
  *    text itself counts another number.
  * 6. Anything else is another amount, and which one stands in the plan. Strength is never worked out.
+ *
+ * A dose without a time in the plan is [unplanned]: it never takes the amount of a fixed plan.
  */
 object MedicationSlotDose {
     /** [slot]: the time of the dose, on the clock of [zone]. Null asks for the medication as a whole. */
     fun of(medication: Medication, slot: Instant?, zone: ZoneId = HLClock.zone()): PlannedDose {
         val plans = plans(medication)
+        if (plans.isEmpty()) return unplanned(medication)
         val meant = if (slot == null || plans.size < 2) plans else meant(plans, medication, slot, zone)
         // Two that name no amount are still two amounts when the numbers differ.
         val amounts = meant.map { entry -> of(entry, medication).let { it to if (it.isNamed) null else units(entry, medication) } }.distinct()
         return when (amounts.size) {
-            0 -> named(medication.dose)
             1 -> amounts.single().first
+            else -> PlannedDose(localized("med.dose.amount.byPlan"), stored = "")
+        }
+    }
+
+    /**
+     * A dose without a time in the plan: what the rows "as needed" say, also beside fixed plans, and without any what the
+     * medication says. Rows that do not agree name nothing, and the field stays empty.
+     */
+    fun unplanned(medication: Medication): PlannedDose {
+        val rows = asNeeded(medication).distinctBy { it.dose?.trim().orEmpty() to MedicationUnitsPerDose.from(units(it, medication)) }
+        return when (rows.size) {
+            0 -> named(medication.dose)
+            1 -> of(rows.single(), medication)
             else -> PlannedDose(localized("med.dose.amount.byPlan"), stored = "")
         }
     }
@@ -56,7 +71,8 @@ object MedicationSlotDose {
             val counted = MedicationDoseText.split(entry.dose)?.first?.value
             return if (own != null && counted != null && !isSame(own, counted)) hint else named(entry.dose)
         }
-        val plans = plans(medication)
+        // A row "as needed" is weighed against every other one: 10 mg are not two tablets where the morning takes one.
+        val plans = plans(medication) + if (entry.cadence == Cadence.AsNeeded) asNeeded(medication) else emptyList()
         val silent = plans.filter { it.dose.isNullOrBlank() }
         // The raw choice, not what the server made of it: who set nothing for a time is never sent to look it up.
         if (silent.all { it.unitsPerDose == null }) return named(medication.dose)
@@ -78,6 +94,8 @@ object MedicationSlotDose {
         (entry.unitsPerDose ?: entry.resolvedUnitsPerDose)?.takeIf { it > 0 } ?: medication.effectiveUnitsPerDose
 
     fun plans(medication: Medication): List<ScheduleEntry> = medication.displaySchedule.entries.filter { it.cadence != Cadence.AsNeeded }
+
+    fun asNeeded(medication: Medication): List<ScheduleEntry> = medication.displaySchedule.entries.filter { it.cadence == Cadence.AsNeeded }
 
     /**
      * The plans that have a dose at [slot], by day and rhythm and not by the time alone. A rolling plan moves on with

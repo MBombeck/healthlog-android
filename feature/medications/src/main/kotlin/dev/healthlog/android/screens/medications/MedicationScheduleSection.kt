@@ -30,17 +30,19 @@ object MedicationPlanText {
         ).joinToString(" ")
     }
 
-    /** Plans that take different amounts stand on a line each, with how much it is. */
+    /** Plans that take different amounts stand on a line each, with how much it is, and so does what is taken as needed. */
     fun line(medication: Medication): String? {
-        val plans = MedicationSlotDose.plans(medication)
+        val asNeeded = MedicationSlotDose.asNeeded(medication)
+        val plans = MedicationSlotDose.plans(medication) + asNeeded
         val amounts = plans.map { MedicationSlotDose.of(it, medication) }
-        if (amounts.all { it.isNamed } && amounts.distinct().size < 2) return line(medication.displaySchedule)
+        if (asNeeded.isEmpty() && amounts.all { it.isNamed } && amounts.distinct().size < 2) return line(medication.displaySchedule)
         return plans.zip(amounts).mapNotNull { (entry, amount) ->
             // Where the unit is not known the number still is.
             val units = MedicationUnitsPerDose.from(MedicationSlotDose.units(entry, medication)).label
             val text = if (amount.isNamed) amount.text else "${localized("med.form.unitsPerDose.label")} $units"
-            line(MedicationSchedule(entries = listOf(entry)))?.let { if (text.isEmpty()) it else "$it: $text" }
-        }.joinToString("\n").ifEmpty { null }
+            val times = if (entry in asNeeded) localized("meds.quick.asneeded.header") else line(MedicationSchedule(entries = listOf(entry)))
+            times?.let { if (text.isEmpty()) it else "$it: $text" }
+        }.distinct().joinToString("\n").ifEmpty { null }
     }
 
     /** One per time of day, on one line. */

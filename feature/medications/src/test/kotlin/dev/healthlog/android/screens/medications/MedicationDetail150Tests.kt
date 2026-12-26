@@ -212,6 +212,8 @@ class MedicationDetail150Tests {
         assertEquals(2, unknown.lines().size)
         assertTrue(unknown, unknown.endsWith(" 2"))
         assertEquals("the same amount is not repeated", 1, line(entry(8), entry(20, units = 1.0))?.lines()?.size)
+        val asNeeded = entry(12, dose = "20 mg").copy(cadence = Cadence.AsNeeded)
+        assertEquals("Daily 8:00 AM: 10 mg\n${localized("meds.quick.asneeded.header")}: 20 mg", line(entry(8), asNeeded))
     }
 
     @Test

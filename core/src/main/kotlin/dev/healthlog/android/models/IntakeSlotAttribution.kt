@@ -3,6 +3,7 @@ package dev.healthlog.android.models
 import dev.healthlog.android.util.Calendar
 import dev.healthlog.android.util.HLClock
 import dev.healthlog.android.util.addingTimeInterval
+import dev.healthlog.android.util.localized
 import dev.healthlog.android.util.splitOmittingEmpty
 import dev.healthlog.android.util.swiftInt
 import dev.healthlog.android.util.timeIntervalSince
@@ -251,10 +252,16 @@ sealed interface IntakeSlotAttribution {
             else -> Unresolved
         }
 
-        /** The dose of the plan it counts for, else the medication's. The hint of one that names no amount is no text to fill in. */
+        /**
+         * The amount of the dose it counts for, else that of a dose without a time. The hint of one that names no amount is
+         * no text to fill in. While nobody knows which of the two it is, an amount is named only when both take it.
+         */
         fun configuredDose(medication: Medication, attribution: IntakeSlotAttribution, zone: ZoneId = HLClock.zone()): PlannedDose {
-            val slot = attribution.countedSlot ?: return PlannedDose(medication.dose, stored = medication.dose)
-            return medication.plannedDose(slot.instant, zone)
+            attribution.countedSlot?.let { return medication.plannedDose(it.instant, zone) }
+            val unplanned = MedicationSlotDose.unplanned(medication)
+            if (attribution != Unresolved) return unplanned
+            val planned = medication.plannedDose(slot = null, zone)
+            return if (planned == unplanned) planned else PlannedDose(localized("med.dose.amount.byPlan"), stored = "")
         }
     }
 }

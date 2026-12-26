@@ -6,6 +6,7 @@ import java.time.ZoneId
 import java.time.ZonedDateTime
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
+import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
 import org.junit.Test
 
@@ -112,6 +113,62 @@ class MedicationSlotDoseTests {
         assertFalse(both.plannedDose(at(22), berlin).isNamed)
         assertEquals("two hints are two amounts", seePlan, medication(plan(units = 2.0), plan(units = 3.0)).at(at(22)))
         assertEquals("5 mg", medication(plan(dose = "5 mg"), plan(dose = "5 mg")).at(at(22)))
+    }
+
+    private fun asNeeded(dose: String? = null, units: Double? = null) = plan(cadence = Cadence.AsNeeded, dose = dose, units = units)
+
+    private val Medication.unplanned get() = MedicationSlotDose.unplanned(this)
+
+    @Test
+    fun `a dose without a time takes the amount of the row as needed`() {
+        assertEquals("5 mg", medication(asNeeded(dose = "5 mg")).unplanned.stored)
+        val beside = medication(plan(dose = "20 mg"), asNeeded(dose = "5 mg", units = 2.0))
+        assertEquals("also beside a fixed plan", "5 mg", beside.unplanned.stored)
+        assertEquals("which keeps its own", "20 mg", beside.at(at(22)))
+        assertEquals("the head of a medication taken only as needed", "5 mg", medication(asNeeded(dose = "5 mg")).shownDose)
+        assertEquals("without either it is the medication's", "10 mg", medication(asNeeded()).unplanned.stored)
+        assertEquals("two that agree are one", "5 mg", medication(asNeeded(dose = "5 mg"), asNeeded(dose = " 5 mg", units = 1.0)).unplanned.stored)
+    }
+
+    @Test
+    fun `a row as needed without a text goes by its number`() {
+        val two = medication(asNeeded(units = 2.0), dose = "1 tablets").unplanned
+        assertEquals("never one tablet, as the medication says", "2\u00A0${MedicationDoseUnit.tablets.label(isOne = false)}", two.text)
+        assertEquals("10 mg are one unit in the morning", other, medication(plan(), asNeeded(units = 2.0)).unplanned.text)
+        assertEquals("1 tablets with two units", other, medication(asNeeded(dose = "1 tablets", units = 2.0)).unplanned.text)
+    }
+
+    @Test
+    fun `without a row as needed it is the medication's, never that of a fixed plan`() {
+        assertEquals("10 mg", medication(plan(dose = "5 mg")).unplanned.stored)
+        assertEquals("10 mg", medication(plan(units = 2.0)).unplanned.stored)
+        assertEquals("10 mg", medication().unplanned.stored)
+    }
+
+    @Test
+    fun `rows as needed that do not agree leave the field empty`() {
+        for (second in listOf(asNeeded(dose = "20 mg"), asNeeded(dose = "5 mg", units = 2.0), asNeeded())) {
+            val dose = medication(asNeeded(dose = "5 mg"), second).unplanned
+            assertEquals("", dose.stored)
+            assertEquals(seePlan, dose.text)
+        }
+    }
+
+    @Test
+    fun `the form fills in the dose it writes for`() {
+        val both = medication(plan(dose = "20 mg"), asNeeded(dose = "5 mg"))
+        fun filled(medication: Medication, attribution: IntakeSlotAttribution) = IntakeSlotAttribution.configuredDose(medication, attribution, berlin)
+        val slot = IntakeSlotAttribution.Slot(eight, at(22), gapMinutes = 0.0)
+        assertEquals("20 mg", filled(both, IntakeSlotAttribution.Counted(slot)).stored)
+        assertEquals("5 mg", filled(both, IntakeSlotAttribution.Extra(near = null)).stored)
+        assertEquals("not known which of the two it is", seePlan, filled(both, IntakeSlotAttribution.Unresolved).text)
+        assertEquals("both take the same", "10 mg", filled(medication(plan()), IntakeSlotAttribution.Unresolved).stored)
+        // Left as it stands nothing is sent, and the server books what its plan says.
+        for (medication in listOf(both, medication(asNeeded(dose = "5 mg"), asNeeded(dose = "20 mg")))) {
+            val dose = filled(medication, IntakeSlotAttribution.Extra(near = null)).stored
+            val write = IntakeFormWrite(IntakeSlotAttribution.Extra(near = null), at(22), skipped = false, dose = dose, configuredDose = dose)
+            assertNull(write.doseTaken)
+        }
     }
 
     @Test

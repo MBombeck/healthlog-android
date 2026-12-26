@@ -32,5 +32,13 @@ class ExportFilesTest {
     }
 
     @Test
+    fun `a shared original of the vault goes after a day under whatever name it had`() {
+        val shared = folder.newFolder(ExportStore.documentsFolder)
+        for ((name, hours) in mapOf("Befund.pdf" to 25L, "Laborbericht.pdf" to 1L)) File(shared, name).apply { writeText("x") }.setLastModified(now.minus(Duration.ofHours(hours)).toEpochMilli())
+        ExportStore.sweepOldFiles(folder.root, now)
+        assertEquals(listOf("Laborbericht.pdf"), shared.list().orEmpty().toList())
+    }
+
+    @Test
     fun `without anything exported there is nothing to do`() = ExportStore.sweepOldFiles(File(folder.root, "none"), now)
 }

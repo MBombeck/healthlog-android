@@ -25,8 +25,10 @@ import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performScrollTo
 import androidx.compose.ui.test.performTextInput
 import androidx.test.core.app.ApplicationProvider
+import dev.healthlog.android.designsystem.HLNavigationPage
 import dev.healthlog.android.designsystem.NavigationStack
 import dev.healthlog.android.designsystem.Sheet
+import dev.healthlog.android.designsystem.pop
 import dev.healthlog.android.models.RelatedLink
 import dev.healthlog.android.screens.RecordsWorld.State
 import dev.healthlog.android.screens.documents.DocumentIntake
@@ -34,6 +36,7 @@ import dev.healthlog.android.screens.documents.DocumentsDestinations
 import dev.healthlog.android.screens.documents.LocalDocumentIntake
 import dev.healthlog.android.screens.documents.isDocumentsRoute
 import dev.healthlog.android.screens.imaging.ImagingDestinations
+import dev.healthlog.android.screens.imaging.isImagingRoute
 import dev.healthlog.android.screens.visits.VisitsDestinations
 import dev.healthlog.android.screens.visits.isVisitsRoute
 import dev.healthlog.android.stores.AppContainer
@@ -57,7 +60,7 @@ abstract class FiledRecordsCapture(variant: CaptureVariant) : ScreenCapture(vari
     @After
     fun closeWorlds() = worlds.forEach { it.close() }
 
-    protected fun world(state: State = State.many, change: RecordsWorld.() -> Unit = {}): RecordsWorld = RecordsWorld(state).also {
+    protected fun world(state: State = State.many, modules: String = """"labs":true,"imaging":true,"inboundDocuments":true""", change: RecordsWorld.() -> Unit = {}): RecordsWorld = RecordsWorld(state, modules).also {
         worlds += it
         it.change()
     }
@@ -68,7 +71,9 @@ abstract class FiledRecordsCapture(variant: CaptureVariant) : ScreenCapture(vari
         when {
             isDocumentsRoute(route) -> DocumentsDestinations(route, container, path, open)
             isVisitsRoute(route) -> VisitsDestinations(route, container, path, open)
-            else -> ImagingDestinations(route, container, path, open)
+            isImagingRoute(route) -> ImagingDestinations(route, container, path, open)
+            // The way back to where a link came from, in another module or another capture.
+            else -> HLNavigationPage(onBack = { path.pop() }, title = "$route") {}
         }
     }
 

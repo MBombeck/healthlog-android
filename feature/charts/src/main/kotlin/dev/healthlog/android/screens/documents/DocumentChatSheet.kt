@@ -1,5 +1,7 @@
 package dev.healthlog.android.screens.documents
 
+import androidx.compose.animation.core.EaseOut
+import androidx.compose.animation.core.tween
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -42,6 +44,7 @@ import dev.healthlog.android.designsystem.HLText
 import dev.healthlog.android.designsystem.HLTextRole
 import dev.healthlog.android.designsystem.Image
 import dev.healthlog.android.designsystem.LocalAccessibilityReduceMotion
+import dev.healthlog.android.designsystem.LocalSafeAreaInsets
 import dev.healthlog.android.designsystem.RoundedRectangle
 import dev.healthlog.android.designsystem.Text
 import dev.healthlog.android.designsystem.color
@@ -63,7 +66,7 @@ fun DocumentChatSheet(store: DocumentChatStore, title: String) {
     LaunchedEffect(store) { store.loadHistory() }
     DisposableEffect(store) { onDispose(store::cancel) }
     HLSheetScaffold(title, Modifier.testTag("documents.chat.sheet"), size = HLSheetSize.Cover, action = HLSheetAction.done { store.cancel() }) {
-        Column(Modifier.fillMaxSize()) {
+        Column(Modifier.fillMaxSize().padding(LocalSafeAreaInsets.current)) {
             Caveat()
             Transcript(store, Modifier.weight(1f))
             store.errorState?.let { ErrorBanner(it) { Task { store.retry() } } }
@@ -96,7 +99,7 @@ private fun Caveat() = Row(
 private fun Transcript(store: DocumentChatStore, modifier: Modifier) {
     val scroll = rememberScrollState()
     val still = LocalAccessibilityReduceMotion.current
-    LaunchedEffect(store.messages, store.streamingText, store.isResponding, scroll.maxValue) { if (still) scroll.scrollTo(scroll.maxValue) else scroll.animateScrollTo(scroll.maxValue) }
+    LaunchedEffect(store.messages, store.streamingText, store.isResponding, scroll.maxValue) { if (still) scroll.scrollTo(scroll.maxValue) else scroll.animateScrollTo(scroll.maxValue, tween(200, easing = EaseOut)) }
     Column(
         modifier.fillMaxWidth().verticalScroll(scroll).padding(horizontal = HLLayout.pageMargin, vertical = HLSpace.md).testTag("documents.chat.transcript"), Arrangement.spacedBy(HLSpace.md),
     ) {
@@ -183,3 +186,4 @@ private fun DocumentChatTypingBubble() {
 
 // omitted: closeBeside, hlCloseBeside: the questions beside the document of an iPad
 // inlined: inputRow, showsInput, scrollToTail, emptyPrompt, dotOpacity, errorMessageKey, errorIcon: above
+// inlined: HLSpace.xs 2 of 3: the title of the empty page stands in the column of the examples

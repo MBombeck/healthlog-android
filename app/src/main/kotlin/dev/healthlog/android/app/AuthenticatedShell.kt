@@ -410,7 +410,7 @@ private fun FiledRecordPage(route: Any, container: AppContainer, path: SnapshotS
 
 /** The forms of visits, for the pages of the other modules. */
 private fun visitSlots(container: AppContainer) = VisitSlots(
-    practitionerRow = { title, selected, current, choose -> PractitionerPickerRow(container, title, selected, current, choose = choose) },
+    practitionerRow = { title, selected, current, onDeleted, choose -> PractitionerPickerRow(container, title, selected, current, onDeleted, choose) },
     visitSheet = { target ->
         VisitSheet(
             container,

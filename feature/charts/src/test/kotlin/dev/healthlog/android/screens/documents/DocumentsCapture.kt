@@ -3,8 +3,14 @@ package dev.healthlog.android.screens.documents
 import android.content.Context
 import android.net.Uri
 import androidx.compose.foundation.layout.size
+import androidx.compose.ui.test.hasAnyAncestor
+import androidx.compose.ui.test.hasClickAction
+import androidx.compose.ui.test.hasContentDescription
 import androidx.compose.ui.test.hasSetTextAction
+import androidx.compose.ui.test.hasTestTag
 import androidx.compose.ui.test.hasText
+import androidx.compose.ui.test.isOn
+import androidx.compose.ui.test.longClick
 import androidx.compose.ui.test.onAllNodesWithTag
 import androidx.compose.ui.test.onFirst
 import androidx.compose.ui.test.onLast
@@ -13,8 +19,13 @@ import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performImeAction
 import androidx.compose.ui.test.performScrollTo
 import androidx.compose.ui.test.performTextInput
+import androidx.compose.ui.test.performTouchInput
 import androidx.test.core.app.ApplicationProvider
+import dev.healthlog.android.designsystem.HLPage
+import dev.healthlog.android.models.ServerFeatureKey
+import dev.healthlog.android.models.ServerFeatureKeys
 import dev.healthlog.android.models.documents.InboundDocument
+import dev.healthlog.android.repositories.RecordSettingsRepository
 import dev.healthlog.android.screens.DOCUMENTS
 import dev.healthlog.android.screens.FiledRecordsCapture
 import dev.healthlog.android.screens.RecordsWorld
@@ -24,9 +35,15 @@ import dev.healthlog.android.screens.paper
 import dev.healthlog.android.screens.readsDocuments
 import dev.healthlog.android.screens.withVault
 import dev.healthlog.android.screens.withVisits
+import dev.healthlog.android.screens.withoutSummary
 import dev.healthlog.android.stores.MoreRoute
+import dev.healthlog.android.stores.delete
 import dev.healthlog.android.stores.documentsStore
 import dev.healthlog.android.testing.capture.CaptureVariant
+import dev.healthlog.android.testing.capture.ScreenCapture
+import dev.healthlog.android.util.Task
+import dev.healthlog.android.util.UserDefaults
+import dev.healthlog.android.util.localized
 import java.io.File
 import kotlin.math.max
 import kotlinx.coroutines.runBlocking
@@ -34,8 +51,10 @@ import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue
 import org.junit.Test
 import org.robolectric.Shadows.shadowOf
+import org.robolectric.annotation.Config
 
 /** The vault in every state, opened over the functions the app uses. */
+@Config(sdk = [ScreenCapture.SDK], shadows = [PaperPdfRenderer::class, PaperPdfRenderer.Page::class])
 class DocumentsCapture(variant: CaptureVariant) : FiledRecordsCapture(variant) {
     private val context get() = ApplicationProvider.getApplicationContext<Context>()
     private fun vault(assist: Boolean = false, used: Long = 41_000_000, change: RecordsWorld.() -> Unit = {}) = world { withVault(assist, used).withVisits().change() }
@@ -55,7 +74,7 @@ class DocumentsCapture(variant: CaptureVariant) : FiledRecordsCapture(variant) {
     @Test fun filters() {
         page("documents-filter", MoreRoute.documents, vault(), "documents.list.row") {
             tap("documents.toolbar.filter")
-            waitForText("documents.filter.allKinds")
+            waitForText("documents.selection.select")
         }
     }
 
@@ -108,6 +127,55 @@ class DocumentsCapture(variant: CaptureVariant) : FiledRecordsCapture(variant) {
         page("documents-deleted-empty", RecentlyDeletedDocumentsRoute, vault { instead["$DOCUMENTS/deleted"] = 200 to """{"documents":[],"graceDays":30}""" }, settled = null) { waitForText("documents.trash.emptyTitle") }
     }
 
+    /** What could not be done says so above the rows, and goes when it was read. */
+    @Test fun refused() {
+        val world = vault(used = 85_000_000) { instead["DELETE $DOCUMENTS/d5"] = 503 to "{}" }
+        page("documents-refused", MoreRoute.documents, world, "documents.list.row") {
+            runOnIdle { Task { world.container.documentsStore.delete(world.document("d5"), undoMessage = localized("documents.toast.deleted")) } }
+            waitFor("documents.outcome.banner")
+        }
+    }
+
+    /** What did not come back says so above the rows. */
+    @Test fun restoreRefused() {
+        val world = vault { instead["POST $DOCUMENTS/x1/restore"] = 503 to "{}" }
+        page("documents-restore-refused", RecentlyDeletedDocumentsRoute, world, "documents.trash.row.x1") {
+            onNodeWithTag("documents.trash.row.x1", useUnmergedTree = true).performTouchInput { longClick() }
+            tap("documents.trash.restore.x1")
+            waitFor("documents.trash.outcome")
+        }
+    }
+
+    /** The guardian of a managed profile decides here whether its documents are read by themselves. Alone: nothing here can act for another record yet. */
+    @Test fun guardian() {
+        val world = vault { instead["GET record-settings/documents"] = 200 to """{"settings":{"autoAiRead":true}}""" }
+        val repository = RecordSettingsRepository(world.container.api)
+        capture("documents-guardian", before = {
+            waitFor("documents.managed.autoRead")
+            waitUntil(TIMEOUT) { waitForIdle(); onAllNodes(isOn()).fetchSemanticsNodes().isNotEmpty() }
+        }) { HLPage { ManagedProfileDocumentSettingsSection(repository) } }
+    }
+
+    @Test fun switchedOff() {
+        val world = world(modules = """"labs":true,"inboundDocuments":false""") { withVault() }
+        runBlocking { world.container.moduleGate.load() }
+        page("documents-opt-in", MoreRoute.documents, world, "documents.optIn.enable")
+    }
+
+    /** The documents of an episode, on the page of the episode. */
+    @Test fun episode() {
+        val world = vault()
+        capture("documents-episode-card", before = { waitFor("documents.episodeCard.row") }) { HLPage { EpisodeDocumentsCard(world.container, "c1") {} } }
+    }
+
+    @Test fun episodeLink() {
+        val world = vault()
+        capture("documents-episode-link", before = {
+            tap("documents.episodeCard.link")
+            waitFor("documents.linkPicker.row")
+        }) { HLPage { EpisodeDocumentsCard(world.container, "c1") {} } }
+    }
+
     // MARK: - One document
 
     @Test fun detail() {
@@ -144,11 +212,88 @@ class DocumentsCapture(variant: CaptureVariant) : FiledRecordsCapture(variant) {
         }
     }
 
+    /** The fields of a value that is taken over, and why the server did not take it. */
+    @Test fun reviewEdit() {
+        val world = vault(assist = true) {
+            instead["$DOCUMENTS/d5/confirm"] = 200 to """{"approved":[],"rejected":[],"needsReview":[],"failed":[{"factId":"f1","reason":"observation.unitMismatch"}]}"""
+        }.readsDocuments()
+        page("document-review-edit", DocumentRoute(world.document("d5")), world, "documents.detail.summary") {
+            show("documents.detail.reviewFacts")
+            tap("documents.detail.reviewFacts")
+            waitFor("documents.review.decision")
+            val trigger = hasClickAction() and hasAnyAncestor(hasTestTag("documents.review.decision"))
+            val approve = hasText(localized("documents.review.approve")) and hasClickAction()
+            onAllNodes(trigger, useUnmergedTree = true).onFirst().performClick()
+            waitUntil(TIMEOUT) {
+                waitForIdle()
+                onAllNodes(approve).fetchSemanticsNodes().isNotEmpty()
+            }
+            onAllNodes(approve).onLast().performClick()
+            tap("documents.review.edit")
+            tap("hl.sheet.confirm")
+            show("documents.review.failure")
+        }
+    }
+
+    /** What the page says about a scan nobody could read, a letter from an archive and values nobody has looked for yet. */
+    @Test fun notes() {
+        val world = vault {
+            val key = "GET $DOCUMENTS/d1"
+            instead[key] = 200 to checkNotNull(instead[key]).second.dropLast(1) + ""","lastIndexOutcome":"ocr-failed","sourceSystem":"PAPERLESS","sourceUrl":"https://archive.example/documents/7"}"""
+        }
+        page("document-ocr-failed", DocumentRoute(world.document("d1")), world, "documents.detail.ocrFailed") { tap("documents.detail.menu") }
+    }
+
+    @Test fun labValues() {
+        val world = vault {
+            val key = "GET $DOCUMENTS/d5"
+            instead[key] = 200 to """{"id":"d5","kind":"LAB_RESULT","title":"Laborbericht","filename":"scan-d5.pdf","mimeType":"application/pdf","byteSize":184320,"status":"STORED","documentDate":"2026-11-18","servingClass":"inline","hasContentIndex":true,"contentIndexSource":"ocr","sourceSystem":"REPORT_SCHEDULE","createdAt":"2026-11-18T10:00:00.000Z","updatedAt":"2026-11-18T10:00:00.000Z","facts":[],"related":[],"extractionIncomplete":true}"""
+            instead["POST $DOCUMENTS/d5/lab-values"] = 503 to "{}"
+        }.readsDocuments()
+        UserDefaults.standard.set(UserDefaults.standard.string(ServerFeatureKeys.defaultsKey) + "\n" + ServerFeatureKey.documentLabValues.rawValue, forKey = ServerFeatureKeys.defaultsKey)
+        page("document-lab-values", DocumentRoute(world.document("d5")), world, "documents.detail.readLabValues") {
+            show("documents.detail.readLabValues")
+            tap("documents.detail.readLabValues")
+            show("documents.detail.labValuesMessage")
+        }
+    }
+
+    @Test fun conditions() {
+        val world = vault()
+        page("document-conditions", DocumentRoute(world.document("d1")), world, "documents.detail.linkCondition") {
+            show("documents.detail.linkCondition")
+            tap("documents.detail.linkCondition")
+            waitForText("documents.detail.conditionsSheetTitle")
+        }
+    }
+
+    /** What a model proposes is taken over line by line. */
+    @Test fun suggestion() {
+        val world = vault(assist = true) {
+            instead["$DOCUMENTS/d5/suggest"] = 200 to """{"suggestions":{"title":"Blutbild November","kind":"LAB_RESULT","documentDate":"2026-11-17"}}"""
+        }.withoutSummary().readsDocuments()
+        page("document-suggestion", DocumentRoute(world.document("d5")), world, "documents.assist.section") {
+            show("documents.assist.suggest")
+            tap("documents.assist.suggest")
+            show("documents.assist.review")
+        }
+    }
+
+    @Test fun printedText() {
+        val world = vault(assist = true) { instead["$DOCUMENTS/d5/summary"] = 200 to """{"text":"LDL-Cholesterin 131 mg/dl. TSH 1,2 mIU/l."}""" }.withoutSummary().readsDocuments()
+        page("document-text", DocumentRoute(world.document("d5")), world, "documents.assist.section") {
+            show("documents.summary.showText")
+            tap("documents.summary.showText")
+            show("documents.summary.panel")
+        }
+    }
+
     @Test fun chat() {
         val world = vault(assist = true).readsDocuments()
         page("document-chat", DocumentRoute(world.document("d5")), world, "documents.detail.summary") {
             tap("documents.chat.open")
             waitFor("documents.chat.transcript")
+            waitUntil(TIMEOUT) { waitForIdle(); onAllNodes(hasContentDescription("116 mg/dl", substring = true)).fetchSemanticsNodes().isNotEmpty() }
         }
     }
 
@@ -164,11 +309,18 @@ class DocumentsCapture(variant: CaptureVariant) : FiledRecordsCapture(variant) {
 
     @Test fun uploadScan() {
         val world = vault()
-        val intake = intake(world)
+        val phone = FakePhone()
+        val intake = intake(world).apply { this.phone = phone }
         page("documents-upload-scan", MoreRoute.documents, world, "documents.list.row", intake) {
             tap("documents.toolbar.upload")
             repeat(2) {
-                tap(if (it == 0) "documents.upload.scan" else "documents.upload.nextPage")
+                val row = if (it == 0) "documents.upload.scan" else "documents.upload.nextPage"
+                show(row)
+                // A sheet still on its way up is not where the finger lands.
+                waitUntil(TIMEOUT) {
+                    if (phone.photos == it) tap(row)
+                    phone.photos > it
+                }
                 runOnIdle { intake.photoArrived(true) }
                 waitUntil(TIMEOUT) { waitForIdle(); intake.pages.size == it + 1 }
             }
@@ -183,6 +335,16 @@ class DocumentsCapture(variant: CaptureVariant) : FiledRecordsCapture(variant) {
         }
     }
 
+    @Test fun uploadRefused() {
+        val world = vault { instead["POST $DOCUMENTS"] = 503 to "{}" }
+        val intake = intake(world)
+        intake.sharedArrived(sharedFiles(context, "Arztbrief.pdf"))
+        page("documents-upload-refused", MoreRoute.documents, world, "documents.upload.waiting", intake) {
+            tap("documents.upload.confirm")
+            waitFor("documents.upload.retry")
+        }
+    }
+
     @Test fun shared() {
         val world = vault()
         val intake = intake(world)
@@ -193,10 +355,12 @@ class DocumentsCapture(variant: CaptureVariant) : FiledRecordsCapture(variant) {
     /** The camera of the test writes a page where it is told to. */
     private class FakePhone : DocumentIntakePhone {
         override val hasCamera = true
+        var photos = 0
         override fun pickFiles(types: List<String>) = Unit
         override fun pickPhotos(max: Int) = Unit
         override fun takePhoto(into: File): Boolean {
             into.writeBytes(paper().jpeg())
+            photos += 1
             return true
         }
 

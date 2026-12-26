@@ -1,0 +1,48 @@
+# englishDark
+32 136 338 44	id=documents.trash.row.x1 role=staticText label=Alter Arztbrief, Deleted Nov 25, removed for good on Dec 25 actions=['Delete for good', 'Restore']
+32 196 338 44	id=documents.trash.row.x2 role=staticText label=unbenannt.pdf, Deleted Nov 20, removed for good on Dec 20 actions=['Delete for good', 'Restore']
+32 256 338 33	role=staticText label=Deleted documents stay here for 30 days, then they are removed for good.
+135 74 133 20	role=staticText label=Recently deleted heading=True
+16 62 44 44	id=BackButton role=button label=Back actionable=True
+70 141 101 18	text=Alter Arztbrief lines=1
+70 161 255 14	text=Deleted Nov 25, removed for good on Dec 25 lines=1
+70 201 104 18	text=unbenannt.pdf lines=1
+70 221 256 14	text=Deleted Nov 20, removed for good on Dec 20 lines=1
+32 256 338 33	text=Deleted documents stay here for 30 days, then they are removed for good. lines=2
+135 74 133 20	text=Recently deleted lines=1
+# germanLargestFont
+32 136 338 133	id=documents.trash.row.x1 role=staticText label=Alter Arztbrief, Gelöscht am 25. Nov., wird am 25. Dez. entfernt actions=['Endgültig löschen', 'Wiederherstellen']
+32 285 338 132	id=documents.trash.row.x2 role=staticText label=unbenannt.pdf, Gelöscht am 20. Nov., wird am 20. Dez. entfernt actions=['Endgültig löschen', 'Wiederherstellen']
+32 433 338 99	role=staticText label=Gelöschte Dokumente bleiben 30 Tage hier, danach werden sie endgültig entfernt.
+137 74 128 20	role=staticText label=Zuletzt gelöscht heading=True
+16 62 44 44	id=BackButton role=button label=Zurück actionable=True
+32 174 167 32	text=Alter Arztbrief lines=1
+32 208 338 61	text=Gelöscht am 25. Nov., wird am 25. Dez. entfernt lines=2
+32 322 176 32	text=unbenannt.pdf lines=1
+32 357 338 61	text=Gelöscht am 20. Nov., wird am 20. Dez. entfernt lines=2
+32 433 338 99	text=Gelöschte Dokumente bleiben 30 Tage hier, danach werden sie endgültig entfernt. lines=3
+137 74 128 20	text=Zuletzt gelöscht lines=1
+# germanLight
+32 136 338 44	id=documents.trash.row.x1 role=staticText label=Alter Arztbrief, Gelöscht am 25. Nov., wird am 25. Dez. entfernt actions=['Endgültig löschen', 'Wiederherstellen']
+32 196 338 44	id=documents.trash.row.x2 role=staticText label=unbenannt.pdf, Gelöscht am 20. Nov., wird am 20. Dez. entfernt actions=['Endgültig löschen', 'Wiederherstellen']
+32 256 338 33	role=staticText label=Gelöschte Dokumente bleiben 30 Tage hier, danach werden sie endgültig entfernt.
+137 74 128 20	role=staticText label=Zuletzt gelöscht heading=True
+16 62 44 44	id=BackButton role=button label=Zurück actionable=True
+70 141 101 18	text=Alter Arztbrief lines=1
+70 161 270 14	text=Gelöscht am 25. Nov., wird am 25. Dez. entfernt lines=1
+70 201 104 18	text=unbenannt.pdf lines=1
+70 221 271 14	text=Gelöscht am 20. Nov., wird am 20. Dez. entfernt lines=1
+32 256 338 33	text=Gelöschte Dokumente bleiben 30 Tage hier, danach werden sie endgültig entfernt. lines=2
+137 74 128 20	text=Zuletzt gelöscht lines=1
+# koreanLight
+32 136 338 44	id=documents.trash.row.x1 role=staticText label=Alter Arztbrief, 11월 25일에 삭제됨, 12월 25일에 영구 삭제 actions=['완전히 삭제', '복구']
+32 196 338 44	id=documents.trash.row.x2 role=staticText label=unbenannt.pdf, 11월 20일에 삭제됨, 12월 20일에 영구 삭제 actions=['완전히 삭제', '복구']
+32 256 328 19	role=staticText label=삭제한 문서는 30일 동안 여기 남아 있다가 완전히 삭제돼요.
+160 71 83 25	role=staticText label=최근 삭제됨 heading=True
+16 62 44 44	id=BackButton role=button label=뒤로 actionable=True
+70 139 101 18	text=Alter Arztbrief lines=1
+70 159 220 18	text=11월 25일에 삭제됨, 12월 25일에 영구 삭제 lines=1
+70 199 104 18	text=unbenannt.pdf lines=1
+70 219 221 18	text=11월 20일에 삭제됨, 12월 20일에 영구 삭제 lines=1
+32 256 328 19	text=삭제한 문서는 30일 동안 여기 남아 있다가 완전히 삭제돼요. lines=1
+160 71 83 25	text=최근 삭제됨 lines=1

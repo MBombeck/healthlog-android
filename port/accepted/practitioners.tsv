@@ -1,0 +1,48 @@
+# englishDark
+0 0 402 874	id=practitioners.list role=other
+32 136 338 44	id=practitioners.row role=button label=Hausarztpraxis Markt, Allgemeinmedizin actionable=True actions=['Delete', 'Edit']
+32 196 338 44	id=practitioners.row role=button label=Dr. Beispiel, Orthopädie, Praxis am Park actionable=True actions=['Delete', 'Edit']
+114 74 173 20	role=staticText label=Practices and doctors heading=True
+16 62 44 44	id=BackButton role=button label=Back actionable=True
+342 62 44 44	id=practitioners.add role=button label=Add an entry actionable=True
+70 141 151 18	text=Hausarztpraxis Markt lines=1
+70 161 99 14	text=Allgemeinmedizin lines=1
+70 201 79 18	text=Dr. Beispiel lines=1
+70 221 154 14	text=Orthopädie, Praxis am Park lines=1
+114 74 173 20	text=Practices and doctors lines=1
+# germanLargestFont
+0 0 402 874	id=practitioners.list role=other
+32 136 338 101	id=practitioners.row role=button label=Hausarztpraxis Markt, Allgemeinmedizin actionable=True actions=['Löschen', 'Bearbeiten']
+32 253 338 101	id=practitioners.row role=button label=Dr. Beispiel, Orthopädie, Praxis am Park actionable=True actions=['Löschen', 'Bearbeiten']
+133 74 137 20	role=staticText label=Praxen und Ärzte heading=True
+16 62 44 44	id=BackButton role=button label=Zurück actionable=True
+342 62 44 44	id=practitioners.add role=button label=Eintrag anlegen actionable=True
+32 174 255 32	text=Hausarztpraxis Markt lines=1
+32 208 183 29	text=Allgemeinmedizin lines=1
+32 291 132 32	text=Dr. Beispiel lines=1
+32 325 280 29	text=Orthopädie, Praxis am Park lines=1
+133 74 137 20	text=Praxen und Ärzte lines=1
+# germanLight
+0 0 402 874	id=practitioners.list role=other
+32 136 338 44	id=practitioners.row role=button label=Hausarztpraxis Markt, Allgemeinmedizin actionable=True actions=['Löschen', 'Bearbeiten']
+32 196 338 44	id=practitioners.row role=button label=Dr. Beispiel, Orthopädie, Praxis am Park actionable=True actions=['Löschen', 'Bearbeiten']
+133 74 137 20	role=staticText label=Praxen und Ärzte heading=True
+16 62 44 44	id=BackButton role=button label=Zurück actionable=True
+342 62 44 44	id=practitioners.add role=button label=Eintrag anlegen actionable=True
+70 141 151 18	text=Hausarztpraxis Markt lines=1
+70 161 99 14	text=Allgemeinmedizin lines=1
+70 201 79 18	text=Dr. Beispiel lines=1
+70 221 154 14	text=Orthopädie, Praxis am Park lines=1
+133 74 137 20	text=Praxen und Ärzte lines=1
+# koreanLight
+0 0 402 874	id=practitioners.list role=other
+32 136 338 44	id=practitioners.row role=button label=Hausarztpraxis Markt, Allgemeinmedizin actionable=True actions=['삭제', '편집']
+32 196 338 44	id=practitioners.row role=button label=Dr. Beispiel, Orthopädie, Praxis am Park actionable=True actions=['삭제', '편집']
+160 71 83 25	role=staticText label=병원과 의사 heading=True
+16 62 44 44	id=BackButton role=button label=뒤로 actionable=True
+342 62 44 44	id=practitioners.add role=button label=항목 추가 actionable=True
+70 141 151 18	text=Hausarztpraxis Markt lines=1
+70 161 99 14	text=Allgemeinmedizin lines=1
+70 201 79 18	text=Dr. Beispiel lines=1
+70 221 154 14	text=Orthopädie, Praxis am Park lines=1
+160 71 83 25	text=병원과 의사 lines=1

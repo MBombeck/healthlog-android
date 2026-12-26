@@ -162,3 +162,5 @@ private suspend fun DocumentDetailModel.runSummary(mode: DocumentSummaryMode) {
 }
 
 // inlined: applySuggestedTitle, applySuggestedKind, applySuggestedDate, assistErrorMessage: SuggestionReview and DocumentDetailScreen
+// inlined: documents_detail_saveerror: DocumentDetailScreen+Sections
+// inlined: documents_assist_erroroperatordisabled, documents_assist_errorrecordnotpermitted, documents_assist_errorprovider, documents_assist_errorratelimited, documents_assist_errorgeneric: DocumentDetailScreen

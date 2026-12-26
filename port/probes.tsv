@@ -78,7 +78,6 @@ unasked	*	/api/auth/me/notification-prefs	NotificationsStoreTest sends it; a flo
 unasked	*	/api/notifications/status	NotificationsStoreTest sends it; a flow beside iOS is still to be recorded
 unasked	*	/api/user/avatar	transferred without a recorded flow; its method, query and body are still to be compared
 unasked	*	/api/integrations/status	transferred without a recorded flow; its method, query and body are still to be compared
-unasked	*	/api/integrations/fitbit-removal-notice/dismiss	transferred without a recorded flow; its method, query and body are still to be compared
 unasked	*	/api/auth/me/timezone	transferred without a recorded flow; its method, query and body are still to be compared
 unasked	*	/api/settings/account	transferred without a recorded flow; its method, query and body are still to be compared
 unasked	*	/api/settings/privacy-summary	transferred without a recorded flow; its method, query and body are still to be compared
@@ -190,7 +189,6 @@ unshown	*	settings.whoop.testOk	the answer to an action nobody takes in a captur
 unshown	*	related.open.notFound	shows only after a request fails or finds nothing; no picture of it was looked at yet
 unshown	*	related.open.retry	shows only after a request fails or finds nothing; no picture of it was looked at yet
 unshown	*	related.open.failed	shows only after a request fails or finds nothing; no picture of it was looked at yet
-unshown	*	vaccinations.detail.notFound	shows only after a request fails or finds nothing; no picture of it was looked at yet
 unshown	*	vaccinations.detail.edit	an entry of a menu, which the capture shows closed; the probes touch it
 unshown	*	HLDashboardTile+TrendChip	its words stand in captures under another name or come with a value; no word of it alone can be found
 unshown	*	MoodRecentSection	its words stand in captures under another name or come with a value; no word of it alone can be found
@@ -215,3 +213,10 @@ restless	lab-marker*	designsystem.hlChartScrub*	a line glides to its new points 
 restless	lab-marker*	designsystem.Text (*	a line glides to its new points by composing the chart with those of each frame, as on the metric pages, and goes with them
 silent	lab-scan*	Button labs.scan.capture	the photo is written through the file provider of the app, which a test of this module does not have
 silent	labs-menu	Button labs.toolbar.more	the capture has opened the menu already; labs touches the button closed
+silent	documents-episode-card	Button documents.episodeCard.row	the capture shows the card alone, the page around it opens the document
+silent	documents-upload	Button documents.upload.*	the camera, the photos and the files are other apps, the capture has a stand-in for them; DocumentIntakeTests asks what comes back
+silent	visit-question-refused	Button visits.questions.refused	the capture has opened its menu already
+silent	sharing-selection*	Button export.disclaimer.sourcesLink	the capture shows the parts of the page alone, the page that holds them opens the sources
+unseen	documents-no-match	the rest of the screen	the store of the test keeps the search that found nothing
+unseen	documents-selection	the rest of the screen	the store of the test keeps the selection, a second touch of the row takes it back
+unseen	documents-upload-scan	the rest of the screen	the two pages of the scan are still there, so the sheet starts with them

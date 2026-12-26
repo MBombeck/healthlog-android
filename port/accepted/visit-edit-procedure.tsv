@@ -1,0 +1,192 @@
+# englishDark
+0 62 402 812	id=visits.sheet role=other
+32 157 338 34	id=visits.form.date role=other
+32 165 98 18	role=staticText label=Date and time
+153 157 125 34	role=button label=Jun 20, 2025 actionable=True
+282 157 88 34	role=button label=8:00 AM actionable=True
+32 212 338 44	id=visits.form.status role=other
+32 225 45 18	role=staticText label=Status
+284 224 86 20	role=button label=Status value=Attended actionable=True
+32 272 338 44	id=practitioners.field role=button label=Practice or doctor, Dr. Beispiel actionable=True
+32 332 338 44	id=visits.form.kind role=other
+32 345 32 18	role=staticText label=Kind
+190 344 180 20	role=button label=Kind value=Procedure or surgery actionable=True
+32 412 338 20	id=visits.form.bodySite role=textField value=Knie actionable=True
+32 452 338 44	id=visits.form.side role=other
+32 465 31 18	role=staticText label=Side
+319 464 51 20	role=button label=Side value=right actionable=True
+32 544 338 42	id=visits.form.reason role=textField label=Optional actionable=True
+32 619 338 42	id=visits.form.outcome role=textField label=Optional value=Ohne Komplikationen. actionable=True
+16 693 370 15	role=staticText label=Related heading=True
+32 725 338 44	id=visits.form.links.documents role=button label=Documents actionable=True
+32 785 338 44	id=visits.form.links.labResults role=button label=Lab results actionable=True
+32 845 338 44	id=visits.form.links.medications role=button label=Medications actionable=True
+32 905 338 44	id=visits.form.links.conditions role=button label=Conditions actionable=True
+167 90 68 20	role=staticText label=Edit visit heading=True
+16 78 44 44	id=hl.sheet.close role=button label=Cancel actionable=True
+342 78 44 44	id=hl.sheet.confirm role=button label=Save actionable=True
+32 165 98 18	text=Date and time lines=1
+165 164 101 20	text=Jun 20, 2025 lines=1
+294 164 64 20	text=8:00 AM lines=1
+32 225 45 18	text=Status lines=1
+284 224 70 20	text=Attended lines=1
+32 285 126 18	text=Practice or doctor lines=1
+267 285 80 18	text=Dr. Beispiel lines=1
+32 345 32 18	text=Kind lines=1
+190 344 163 20	text=Procedure or surgery lines=1
+32 412 338 20	text=Knie lines=1
+32 465 31 18	text=Side lines=1
+319 464 35 20	text=right lines=1
+32 544 338 42	lines=1
+32 555 338 20	text=Optional lines=1
+32 619 338 42	text=Ohne Komplikationen. lines=1
+16 693 370 15	text=Related lines=1
+32 738 80 18	text=Documents lines=1
+32 798 78 18	text=Lab results lines=1
+32 858 86 18	text=Medications lines=1
+32 918 75 18	text=Conditions lines=1
+167 90 68 20	text=Edit visit lines=1
+# germanLargestFont
+0 62 402 812	id=visits.sheet role=other
+32 121 338 79	id=visits.form.date role=other
+32 121 224 32	role=staticText label=Datum und Uhrzeit
+32 157 196 43	role=button label=20. Juni 2025 actionable=True
+232 157 100 43	role=button label=08:00 actionable=True
+32 216 338 69	id=visits.form.status role=other
+32 216 78 32	role=staticText label=Status
+32 252 204 32	role=button label=Status value=Stattgefunden actionable=True
+32 301 338 69	id=practitioners.field role=button label=Praxis oder Arzt, Dr. Beispiel actionable=True
+32 385 338 69	id=visits.form.kind role=other
+32 385 37 32	role=staticText label=Art
+32 422 306 32	role=button label=Art value=Eingriff oder Operation actionable=True
+32 501 338 35	id=visits.form.bodySite role=textField value=Knie actionable=True
+32 551 338 69	id=visits.form.side role=other
+32 551 61 32	role=staticText label=Seite
+32 588 105 32	role=button label=Seite value=rechts actionable=True
+32 683 338 72	id=visits.form.reason role=textField label=Optional actionable=True
+32 802 338 72	id=visits.form.outcome role=textField label=Optional value=Ohne Komplikationen. actionable=True
+16 906 370 30	role=staticText label=Verknüpft heading=True
+32 952 338 44	id=visits.form.links.documents role=button label=Dokumente actionable=True
+32 1012 338 44	id=visits.form.links.labResults role=button label=Laborwerte actionable=True
+32 1072 338 44	id=visits.form.links.medications role=button label=Medikamente actionable=True
+32 1132 338 44	id=visits.form.links.conditions role=button label=Erkrankungen actionable=True
+128 90 145 20	role=staticText label=Termin bearbeiten heading=True
+16 78 44 44	id=hl.sheet.close role=button label=Abbrechen actionable=True
+342 78 44 44	id=hl.sheet.confirm role=button label=Speichern actionable=True
+32 121 224 32	text=Datum und Uhrzeit lines=1
+44 161 172 35	text=20. Juni 2025 lines=1
+244 161 76 35	text=08:00 lines=1
+32 216 78 32	text=Status lines=1
+32 252 176 32	text=Stattgefunden lines=1
+32 301 189 32	text=Praxis oder Arzt lines=1
+32 337 136 32	text=Dr. Beispiel lines=1
+32 385 37 32	text=Art lines=1
+32 422 278 32	text=Eingriff oder Operation lines=1
+32 501 338 35	text=Knie lines=1
+32 551 61 32	text=Seite lines=1
+32 588 77 32	text=rechts lines=1
+32 683 338 72	lines=1
+32 702 338 35	text=Optional lines=1
+32 802 338 72	text=Ohne Komplikationen. lines=1
+16 906 370 30	text=Verknüpft lines=1
+32 958 139 32	text=Dokumente lines=1
+32 1018 137 32	text=Laborwerte lines=1
+32 1078 163 32	text=Medikamente lines=1
+32 1138 167 32	text=Erkrankungen lines=1
+128 90 145 20	text=Termin bearbeiten lines=1
+# germanLight
+0 62 402 812	id=visits.sheet role=other
+32 155 338 38	id=visits.form.date role=other
+32 155 128 38	role=staticText label=Datum und Uhrzeit
+168 157 129 34	role=button label=20. Juni 2025 actionable=True
+300 157 70 34	role=button label=08:00 actionable=True
+32 212 338 44	id=visits.form.status role=other
+32 225 45 18	role=staticText label=Status
+245 224 125 20	role=button label=Status value=Stattgefunden actionable=True
+32 272 338 44	id=practitioners.field role=button label=Praxis oder Arzt, Dr. Beispiel actionable=True
+32 332 338 44	id=visits.form.kind role=other
+32 345 22 18	role=staticText label=Art
+180 344 190 20	role=button label=Art value=Eingriff oder Operation actionable=True
+32 412 338 20	id=visits.form.bodySite role=textField value=Knie actionable=True
+32 452 338 44	id=visits.form.side role=other
+32 465 36 18	role=staticText label=Seite
+306 464 64 20	role=button label=Seite value=rechts actionable=True
+32 544 338 42	id=visits.form.reason role=textField label=Optional actionable=True
+32 619 338 42	id=visits.form.outcome role=textField label=Optional value=Ohne Komplikationen. actionable=True
+16 693 370 15	role=staticText label=Verknüpft heading=True
+32 725 338 44	id=visits.form.links.documents role=button label=Dokumente actionable=True
+32 785 338 44	id=visits.form.links.labResults role=button label=Laborwerte actionable=True
+32 845 338 44	id=visits.form.links.medications role=button label=Medikamente actionable=True
+32 905 338 44	id=visits.form.links.conditions role=button label=Erkrankungen actionable=True
+128 90 145 20	role=staticText label=Termin bearbeiten heading=True
+16 78 44 44	id=hl.sheet.close role=button label=Abbrechen actionable=True
+342 78 44 44	id=hl.sheet.confirm role=button label=Speichern actionable=True
+32 155 128 38	text=Datum und Uhrzeit lines=2
+180 164 105 20	text=20. Juni 2025 lines=1
+312 164 46 20	text=08:00 lines=1
+32 225 45 18	text=Status lines=1
+245 224 108 20	text=Stattgefunden lines=1
+32 285 113 18	text=Praxis oder Arzt lines=1
+267 285 80 18	text=Dr. Beispiel lines=1
+32 345 22 18	text=Art lines=1
+180 344 174 20	text=Eingriff oder Operation lines=1
+32 412 338 20	text=Knie lines=1
+32 465 36 18	text=Seite lines=1
+306 464 48 20	text=rechts lines=1
+32 544 338 42	lines=1
+32 555 338 20	text=Optional lines=1
+32 619 338 42	text=Ohne Komplikationen. lines=1
+16 693 370 15	text=Verknüpft lines=1
+32 738 81 18	text=Dokumente lines=1
+32 798 81 18	text=Laborwerte lines=1
+32 858 96 18	text=Medikamente lines=1
+32 918 98 18	text=Erkrankungen lines=1
+128 90 145 20	text=Termin bearbeiten lines=1
+# koreanLight
+0 62 402 812	id=visits.sheet role=other
+32 157 338 34	id=visits.form.date role=other
+32 163 73 22	role=staticText label=날짜와 시간
+122 157 149 34	role=button label=2025년 6월 20일 actionable=True
+275 157 95 34	role=button label=오전 8:00 actionable=True
+32 212 338 44	id=visits.form.status role=other
+32 223 28 22	role=staticText label=상태
+307 222 63 25	role=button label=상태 value=방문함 actionable=True
+32 272 338 44	id=practitioners.field role=button label=의료기관 또는 의사, Dr. Beispiel actionable=True
+32 332 338 44	id=visits.form.kind role=other
+32 343 28 22	role=staticText label=종류
+251 342 119 25	role=button label=종류 value=시술 또는 수술 actionable=True
+32 414 338 20	id=visits.form.bodySite role=textField value=Knie actionable=True
+32 452 338 44	id=visits.form.side role=other
+32 463 28 22	role=staticText label=방향
+307 462 63 25	role=button label=방향 value=오른쪽 actionable=True
+32 548 338 42	id=visits.form.reason role=textField label=선택 사항 actionable=True
+32 626 338 42	id=visits.form.outcome role=textField label=선택 사항 value=Ohne Komplikationen. actionable=True
+16 701 370 19	role=staticText label=관련 항목 heading=True
+32 735 338 44	id=visits.form.links.documents role=button label=문서 actionable=True
+32 795 338 44	id=visits.form.links.labResults role=button label=검사 결과 actionable=True
+32 855 338 44	id=visits.form.links.medications role=button label=복약 actionable=True
+32 915 338 44	id=visits.form.links.conditions role=button label=질환 actionable=True
+167 87 67 25	role=staticText label=진료 편집 heading=True
+16 78 44 44	id=hl.sheet.close role=button label=취소 actionable=True
+342 78 44 44	id=hl.sheet.confirm role=button label=저장 actionable=True
+32 163 73 22	text=날짜와 시간 lines=1
+134 162 125 25	text=2025년 6월 20일 lines=1
+287 162 71 25	text=오전 8:00 lines=1
+32 223 28 22	text=상태 lines=1
+307 222 47 25	text=방문함 lines=1
+32 283 118 22	text=의료기관 또는 의사 lines=1
+267 285 80 18	text=Dr. Beispiel lines=1
+32 343 28 22	text=종류 lines=1
+251 342 102 25	text=시술 또는 수술 lines=1
+32 414 338 20	text=Knie lines=1
+32 463 28 22	text=방향 lines=1
+307 462 47 25	text=오른쪽 lines=1
+32 548 338 42	lines=1
+32 557 338 25	text=선택 사항 lines=1
+32 626 338 42	text=Ohne Komplikationen. lines=1
+16 701 370 19	text=관련 항목 lines=1
+32 746 28 22	text=문서 lines=1
+32 806 59 22	text=검사 결과 lines=1
+32 866 28 22	text=복약 lines=1
+32 926 28 22	text=질환 lines=1
+167 87 67 25	text=진료 편집 lines=1

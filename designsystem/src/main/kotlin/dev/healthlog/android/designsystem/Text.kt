@@ -71,7 +71,7 @@ internal fun AnnotatedString.breakingAfterHyphens(): AnnotatedString {
     val ends = hyphenBetweenLetters.findAll(text).map { it.range.last + 1 }.toList()
     if (ends.isEmpty()) return this
     val whole = this
-    return buildAnnotatedString {
+    val broken = buildAnnotatedString {
         var start = 0
         for (end in ends) {
             append(whole.subSequence(start, end))
@@ -81,6 +81,10 @@ internal fun AnnotatedString.breakingAfterHyphens(): AnnotatedString {
         }
         append(whole.subSequence(start, whole.length))
     }
+    if (paragraphStyles.isEmpty()) return broken
+    // Cut into pieces, a paragraph would start anew behind every hyphen.
+    val paragraphs = paragraphStyles.map { it.copy(start = it.start + ends.count { end -> end <= it.start }, end = it.end + ends.count { end -> end < it.end }) }
+    return AnnotatedString(broken.text, broken.spanStyles, paragraphs)
 }
 
 /**

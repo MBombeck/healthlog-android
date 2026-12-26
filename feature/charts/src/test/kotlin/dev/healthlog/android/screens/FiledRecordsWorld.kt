@@ -63,16 +63,22 @@ internal fun RecordsWorld.withVault(assist: Boolean = false, used: Long = 41_000
     }
     instead["GET $DOCUMENTS/d5"] = 200 to labReport.dropLast(1) +
         ""","summary":"Ein Blutbild mit Fettwerten vom November. Das LDL-Cholesterin liegt über dem Bereich des Labors, die übrigen Werte sind unauffällig.","facts":$FACTS,"related":[{"kind":"medication","id":"m1","label":"Vitamin D3"}],"imagingLinks":[{"examId":"e1","modality":"MRI","bodyPart":"Knie","side":"RIGHT","performedAt":"2026-11-12T00:00:00.000Z"}]}"""
-    instead["GET $DOCUMENTS/d5/chat"] = 200 to """{"messages":[{"id":"q1","role":"user","content":"Welcher Wert liegt außerhalb?","createdAt":"2026-11-20T08:00:00Z"},{"id":"a1","role":"assistant","content":"Das LDL-Cholesterin mit 131 mg/dl. Der Bericht nennt als Grenze 116 mg/dl.","createdAt":"2026-11-20T08:00:05Z"}]}"""
+    instead["GET $DOCUMENTS/d5/chat"] = 200 to """{"conversations":[{"id":"k1","title":"Laborbericht","createdAt":"2026-11-20T08:00:00Z","updatedAt":"2026-11-20T08:00:05Z"}]}"""
+    instead["GET $DOCUMENTS/d5/chat?conversationId=k1"] = 200 to """{"id":"k1","title":"Laborbericht","createdAt":"2026-11-20T08:00:00Z","updatedAt":"2026-11-20T08:00:05Z","messages":[{"id":"q1","role":"user","content":"Welcher Wert liegt außerhalb?","createdAt":"2026-11-20T08:00:00Z"},{"id":"a1","role":"assistant","content":"Das LDL-Cholesterin mit 131 mg/dl. Der Bericht nennt als Grenze 116 mg/dl.","createdAt":"2026-11-20T08:00:05Z"}]}"""
     instead["illness/episodes"] = 200 to """[{"id":"c1","label":"Kniebeschwerden","type":"INJURY","lifecycle":"CHRONIC_ONGOING","onsetAt":"2026-03-01T00:00:00Z"},{"id":"c2","label":"Heuschnupfen","type":"ALLERGY","lifecycle":"CHRONIC_ONGOING","onsetAt":"2024-04-01T00:00:00Z"}]"""
     instead["encounters/suggest"] = 200 to """{"kind":"many","encounters":[{"id":"v2","occurredAt":"2026-11-18T07:00:00Z","kind":"SPECIALIST","practitionerName":"Dr. Beispiel"},{"id":"v3","occurredAt":"2026-11-16T10:30:00Z","kind":"ROUTINE"}]}"""
 }
 
-/** The server may read documents with a model, and the person agreed. */
+/** The person agreed that the server reads documents with a model. */
 internal fun RecordsWorld.readsDocuments(): RecordsWorld = apply {
-    moreAI = ""","documentAi":{"available":true,"reason":null,"onDeviceAllowed":false}"""
     container.aiConsentStore.grantServerManaged()
-    runBlocking { container.moduleGate.load() }
+    runBlocking { container.aiProviderStore.load() }
+}
+
+/** The laboratory report as it is before a model has read it: then the page offers to. */
+internal fun RecordsWorld.withoutSummary(): RecordsWorld = apply {
+    val key = "GET $DOCUMENTS/d5"
+    instead[key] = 200 to checkNotNull(instead[key]).second.replace(Regex(""","summary":"[^"]*""""), "")
 }
 
 private const val DOCTOR = """{"id":"p1","name":"Dr. Beispiel","specialty":"Orthopädie","practice":"Praxis am Park"}"""
@@ -97,7 +103,7 @@ internal fun RecordsWorld.withVisits(): RecordsWorld = apply {
     }
     instead["POST encounters"] = 200 to visit("new", "2026-11-30T09:00:00Z", "DONE", "OTHER")
     instead["encounters/procedures"] = 200 to """{"procedures":[$surgery,${visit("v5", "2021-02-03T07:00:00Z", "DONE", "PROCEDURE", ""","practitioner":$DOCTOR""")}]}"""
-    instead["GET practitioners"] = 200 to """[$DOCTOR,{"id":"p2","name":null,"specialty":"Allgemeinmedizin","practice":"Hausarztpraxis Markt","phone":"0201 555 010","location":"Marktplatz 1"}]"""
-    instead["practitioners/suggestions"] = 200 to """{"practices":[{"practice":"Praxis am Park","location":"Parkstraße 4","phone":"0201 555 020"},{"practice":"Praxis am Ufer"}],"specialties":["Orthopädie","Augenheilkunde"]}"""
+    instead["GET practitioners"] = 200 to """[$DOCTOR,{"id":"p2","name":null,"specialty":"Allgemeinmedizin","practice":"Hausarztpraxis Markt","phone":"0800 555 010","location":"Marktplatz 1"}]"""
+    instead["practitioners/suggestions"] = 200 to """{"practices":[{"practice":"Praxis am Park","location":"Parkstraße 4","phone":"0800 555 020"},{"practice":"Praxis am Ufer"}],"specialties":["Orthopädie","Augenheilkunde"]}"""
     instead["treatment-series"] = 200 to """{"series":[{"id":"s1","title":"Physiotherapie Knie","kind":"THERAPY","status":"active"}]}"""
 }

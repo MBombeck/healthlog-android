@@ -11,7 +11,6 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.testTag
 import dev.healthlog.android.designsystem.HLAsyncListErrorRow
 import dev.healthlog.android.designsystem.HLAsyncListSkeletonRows
-import dev.healthlog.android.designsystem.HLChoiceRow
 import dev.healthlog.android.designsystem.HLEmptyState
 import dev.healthlog.android.designsystem.HLForm
 import dev.healthlog.android.designsystem.HLSearchField
@@ -22,8 +21,8 @@ import dev.healthlog.android.models.documents.DocumentKind
 import dev.healthlog.android.models.documents.InboundDocument
 import dev.healthlog.android.repositories.DocumentListFilter
 import dev.healthlog.android.repositories.DocumentsRepository
-import dev.healthlog.android.screens.documents.DocumentFormat
-import dev.healthlog.android.screens.documents.DocumentKindMeta
+import dev.healthlog.android.screens.documents.DocumentLinkRow
+import dev.healthlog.android.stores.DocumentsStore
 import kotlin.time.Duration.Companion.milliseconds
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.delay
@@ -55,7 +54,7 @@ internal class ImagingDocumentPickerState(private val repo: DocumentsRepository)
 
 /** The documents of the vault with a search, those of the wanted kind first. A tap links or unlinks one, and the page stays. */
 @Composable
-fun ImagingDocumentPickerScreen(repo: DocumentsRepository, selected: Set<String>, preferred: DocumentKind = DocumentKind.imaging, onToggle: (ImagingLinkedFile, Boolean) -> Unit) {
+fun ImagingDocumentPickerScreen(repo: DocumentsRepository, vault: DocumentsStore, selected: Set<String>, preferred: DocumentKind = DocumentKind.imaging, onToggle: (ImagingLinkedFile, Boolean) -> Unit) {
     val state = remember(repo) { ImagingDocumentPickerState(repo) }
     var chosen by remember { mutableStateOf(selected) }
     LaunchedEffect(state.query) {
@@ -73,10 +72,7 @@ fun ImagingDocumentPickerScreen(repo: DocumentsRepository, selected: Set<String>
                 for (document in ImagingDocumentPickerScreen.ordered(state.documents, preferred)) {
                     key(document.id) {
                         val isOn = document.id in chosen
-                        HLChoiceRow(
-                            document.resolvedTitle ?: localizedString("documents.card.untitled"), DocumentFormat.mediumDate(document.displayDate), Modifier.testTag("imaging.picker.row"),
-                            symbol = DocumentKindMeta.icon(document.kind), isSelected = isOn, mode = HLChoiceRow.Mode.multiple,
-                        ) {
+                        DocumentLinkRow(document, vault, isLinked = isOn, modifier = Modifier.testTag("imaging.picker.row")) {
                             chosen = if (isOn) chosen - document.id else chosen + document.id
                             onToggle(ImagingLinkedFile(document.id, document.resolvedTitle, document.documentDate), !isOn)
                         }
@@ -94,7 +90,7 @@ object ImagingDocumentPickerScreen {
     }
 }
 
-// omitted: DocumentRowSymbol: the small picture of a document comes with the documents; its kind stands as a symbol
+// inlined: DocumentRowSymbol, documents_card_untitled: DocumentLinkRow
 // inlined: debounce, searchDebounce: the LaunchedEffect on the search
-// inlined: HLAsyncListErrorRow, HLRowButton, HLRow: HLErrorState and HLChoiceRow
+// inlined: HLAsyncListErrorRow, HLRowButton, HLRow: HLErrorState and DocumentLinkRow
 // inlined: imaging_form_pick: the head of the page in the sheet, named where it is pushed

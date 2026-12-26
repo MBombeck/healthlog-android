@@ -31,6 +31,7 @@ import dev.healthlog.android.models.shownDose
 import dev.healthlog.android.screens.imaging.ImagingDocumentPickerScreen
 import dev.healthlog.android.screens.shared.RelatedRecordFormat
 import dev.healthlog.android.stores.AppContainer
+import dev.healthlog.android.stores.documentsStore
 import dev.healthlog.android.util.LocaleFormats
 import java.text.Normalizer
 import java.util.Locale
@@ -50,7 +51,7 @@ fun VisitLinksSection(container: AppContainer, families: List<VisitLinkFamily>, 
                 stack?.push(title) {
                     val toggle: (String, Boolean) -> Unit = { id, isOn -> change(family.setting(VisitLinkFamily.toggling(id, isOn, family.ids(draft())), draft())) }
                     if (family == VisitLinkFamily.documents) {
-                        ImagingDocumentPickerScreen(container.bodyData.documentsRepo, family.ids(draft()).toSet(), DocumentKind.doctorReport) { file, isOn -> toggle(file.id, isOn) }
+                        ImagingDocumentPickerScreen(container.bodyData.documentsRepo, container.documentsStore, family.ids(draft()).toSet(), DocumentKind.doctorReport) { file, isOn -> toggle(file.id, isOn) }
                     } else {
                         VisitLinkPickerScreen(container, family, family.ids(draft()).toSet(), toggle)
                     }
@@ -132,3 +133,4 @@ data class VisitLinkOption(val id: String, val title: String, val detail: String
 }
 
 // inlined: title, symbol: VisitLinkFamily
+// inlined: documents_list_title, labs_list_title, t_medications_6b57, t_conditions_97d4: VisitLinkFamily

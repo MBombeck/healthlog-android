@@ -1,0 +1,28 @@
+# englishDark
+0 0 402 874	id=visits.procedures role=other
+94 413 214 20	role=staticText label=No procedure recorded yet heading=True
+155 74 92 20	role=staticText label=Procedures heading=True
+16 62 44 44	id=BackButton role=button label=Back actionable=True
+94 413 214 20	text=No procedure recorded yet lines=1
+155 74 92 20	text=Procedures lines=1
+# germanLargestFont
+0 0 402 874	id=visits.procedures role=other
+36 406 330 35	role=staticText label=Noch kein Eingriff erfasst heading=True
+167 74 67 20	role=staticText label=Eingriffe heading=True
+16 62 44 44	id=BackButton role=button label=Zurück actionable=True
+36 406 330 35	text=Noch kein Eingriff erfasst lines=1
+167 74 67 20	text=Eingriffe lines=1
+# germanLight
+0 0 402 874	id=visits.procedures role=other
+101 413 200 20	role=staticText label=Noch kein Eingriff erfasst heading=True
+167 74 67 20	role=staticText label=Eingriffe heading=True
+16 62 44 44	id=BackButton role=button label=Zurück actionable=True
+101 413 200 20	text=Noch kein Eingriff erfasst lines=1
+167 74 67 20	text=Eingriffe lines=1
+# koreanLight
+0 0 402 874	id=visits.procedures role=other
+109 411 184 25	role=staticText label=아직 기록한 시술이 없어요 heading=True
+158 71 87 25	role=staticText label=시술 및 수술 heading=True
+16 62 44 44	id=BackButton role=button label=뒤로 actionable=True
+109 411 184 25	text=아직 기록한 시술이 없어요 lines=1
+158 71 87 25	text=시술 및 수술 lines=1

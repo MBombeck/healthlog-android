@@ -167,3 +167,5 @@ object DocumentUploadSheet {
 // inlined: allowedContentTypes: DocumentIntake.acceptedTypes
 // omitted: DocumentScannerView: the camera of the phone takes the photo; a scanner that finds the edges comes with the Play services alone
 // omitted: failedImport, onStored: a refusal waits in DocumentIntake; the exam of an imaging uploads by itself
+// inlined: preselectedEpisodeId, preset: DocumentIntake.open
+// inlined: documents_upload_scanerror: DocumentIntake

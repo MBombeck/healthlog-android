@@ -7,13 +7,11 @@ import dev.healthlog.android.models.ServerFeatureKeys
 import dev.healthlog.android.models.ServerFeatureMirror
 import dev.healthlog.android.repositories.OutboxStore
 import dev.healthlog.android.repositories.PlainOutboxPayloads
-import dev.healthlog.android.screens.labs.LabsChangesDismissStore
 import dev.healthlog.android.services.InMemoryKeychain
 import dev.healthlog.android.services.KeychainKey
 import dev.healthlog.android.services.NetworkPath
 import dev.healthlog.android.stores.AppContainer
 import dev.healthlog.android.util.AppEnvironment
-import dev.healthlog.android.util.InMemoryUserDefaults
 import dev.healthlog.android.util.KnownServerVersion
 import dev.healthlog.android.util.UserDefaults
 import dev.healthlog.android.util.url
@@ -74,10 +72,6 @@ class RecordsWorld(state: State = State.many, private val modules: String = """"
     @Volatile
     var ocr = """{"available":true,"mode":"vision","pdfSupported":true}"""
 
-    /** Further capabilities of the models, as `,"name":{…}`. */
-    @Volatile
-    var moreAI = ""
-
     @Volatile
     var labsOcr = """{"available":true,"reason":null,"onDeviceAllowed":false}"""
 
@@ -89,10 +83,10 @@ class RecordsWorld(state: State = State.many, private val modules: String = """"
     }
 
     private fun container(): AppContainer {
-        // Closed on this phone by another test.
-        LabsChangesDismissStore.setDismissedPanelDate(null)
+        // One shelf for the pages and the stores, as on a phone, and nothing on it from another test. Emptied, not replaced: what a page watches hangs on it.
+        UserDefaults.standard.run { keys.forEach(::removeObject) }
         UserDefaults.standard.set("1.51.0", forKey = KnownServerVersion.defaultsKey)
-        UserDefaults.standard.set("records.imaging,records.date-only-input,encounters.questions,practitioners.suggestions", forKey = ServerFeatureKeys.defaultsKey)
+        UserDefaults.standard.set("records.imaging\nrecords.date-only-input\nencounters.questions\npractitioners.suggestions", forKey = ServerFeatureKeys.defaultsKey)
         val context = ApplicationProvider.getApplicationContext<Context>()
         val server = "https://server.example"
         val rows = OutboxStore.makeInMemory(context, PlainOutboxPayloads())
@@ -102,7 +96,7 @@ class RecordsWorld(state: State = State.many, private val modules: String = """"
             keychain = InMemoryKeychain(
                 mapOf(KeychainKey.serverURL to server, KeychainKey.deviceID to "device-1", KeychainKey.authToken to "token", KeychainKey.userID to "user"),
             ),
-            defaults = InMemoryUserDefaults(),
+            defaults = UserDefaults.standard,
             networkPathMonitor = { onUpdate ->
                 networkChanged = onUpdate
                 onUpdate(NetworkPath(state != State.offline))
@@ -124,7 +118,7 @@ class RecordsWorld(state: State = State.many, private val modules: String = """"
         files[path]?.let { (type, bytes) ->
             return Response.Builder().request(request).protocol(Protocol.HTTP_1_1).code(200).message("").header("Content-Type", type).body(bytes.toResponseBody(type.toMediaType())).build()
         }
-        val own = instead["${request.method} $path"] ?: instead[path]
+        val own = request.url.query?.let { instead["${request.method} $path?$it"] } ?: instead["${request.method} $path"] ?: instead[path]
         val body = own?.second ?: if (write) written(request.method, path) else read(path)
         val code = own?.first ?: if (path != "auth/me" && state == State.refused) 503 else if (body == null) 404 else 200
         val json = if (code in 200..299) """{"data":$body,"error":null}""" else own?.second ?: """{"data":null,"error":"refused"}"""
@@ -132,7 +126,7 @@ class RecordsWorld(state: State = State.many, private val modules: String = """"
     }
 
     private fun read(path: String): String? = when {
-        path == "auth/me" -> """{"id":"user","modules":{$modules},"features":{"biomarkerMerge":true},"ai":{"capabilities":{"labsOcr":$labsOcr$moreAI}}}"""
+        path == "auth/me" -> """{"id":"user","modules":{$modules},"features":{"biomarkerMerge":true},"ai":{"capabilities":{"labsOcr":$labsOcr,"documentAi":{"available":true,"reason":null,"onDeviceAllowed":false}}}}"""
         path == "user/ai-provider" -> """{"provider":null,"aiAvailable":true,"managedBy":"server"}"""
         path == "labs" -> """{"results":[${labs.joinToString(",")}],"meta":{"total":${labs.size},"limit":500,"offset":0}}"""
         path == "labs/overview" -> if (state == State.many) overview else """{"markers":[]}"""

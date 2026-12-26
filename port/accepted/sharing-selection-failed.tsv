@@ -1,0 +1,48 @@
+# englishDark
+16 12 88 20	role=other label=Error: refused
+16 44 370 48	id=sharing.unified.retry role=button label=Reload actionable=True
+16 108 370 165	id=healthExport.disclaimer role=other
+32 124 338 18	role=staticText label=Not a medical device heading=True
+32 167 338 30	role=staticText label=Informational export to share with your doctor. Not a certified medical document and not for diagnostic use.
+32 213 338 44	id=export.disclaimer.sourcesLink role=button label=Medical sources & references actionable=True
+45 12 59 20	text=refused lines=1
+174 58 55 20	text=Reload lines=1
+32 124 338 18	text=Not a medical device lines=1
+32 167 338 30	text=Informational export to share with your doctor. Not a certified medical document and not for diagnostic use. lines=2
+32 226 209 18	text=Medical sources & references lines=1
+# germanLargestFont
+16 12 138 35	role=other label=Fehler: refused
+16 59 370 48	id=sharing.unified.retry role=button label=Erneut laden actionable=True
+16 123 370 398	id=healthExport.disclaimer role=other
+32 139 338 68	role=staticText label=Kein medizinisches Hilfsmittel heading=True
+32 231 338 189	role=staticText label=Informativer Export zum Teilen mit deiner Ärztin oder deinem Arzt. Kein zertifiziertes medizinisches Dokument und nicht für die Diagnosestellung bestimmt.
+32 436 338 68	id=export.disclaimer.sourcesLink role=button label=Medizinische Quellen & Referenzen actionable=True
+60 12 95 35	text=refused lines=1
+118 65 166 35	text=Erneut laden lines=1
+32 139 338 68	text=Kein medizinisches Hilfsmittel lines=2
+32 231 338 189	text=Informativer Export zum Teilen mit deiner Ärztin oder deinem Arzt. Kein zertifiziertes medizinisches Dokument und nicht für die Diagnosestellung bestimmt. lines=6
+32 436 307 68	text=Medizinische Quellen & Referenzen lines=2
+# germanLight
+16 12 88 20	role=other label=Fehler: refused
+16 44 370 48	id=sharing.unified.retry role=button label=Erneut laden actionable=True
+16 108 370 181	id=healthExport.disclaimer role=other
+32 124 338 18	role=staticText label=Kein medizinisches Hilfsmittel heading=True
+32 167 338 46	role=staticText label=Informativer Export zum Teilen mit deiner Ärztin oder deinem Arzt. Kein zertifiziertes medizinisches Dokument und nicht für die Diagnosestellung bestimmt.
+32 229 338 44	id=export.disclaimer.sourcesLink role=button label=Medizinische Quellen & Referenzen actionable=True
+45 12 59 20	text=refused lines=1
+151 58 100 20	text=Erneut laden lines=1
+32 124 338 18	text=Kein medizinisches Hilfsmittel lines=1
+32 167 338 46	text=Informativer Export zum Teilen mit deiner Ärztin oder deinem Arzt. Kein zertifiziertes medizinisches Dokument und nicht für die Diagnosestellung bestimmt. lines=3
+32 242 248 18	text=Medizinische Quellen & Referenzen lines=1
+# koreanLight
+16 12 88 20	role=other label=오류: refused
+16 44 370 48	id=sharing.unified.retry role=button label=다시 불러오기 actionable=True
+16 108 370 172	id=healthExport.disclaimer role=other
+32 124 338 22	role=staticText label=의료기기 아님 heading=True
+32 171 338 34	role=staticText label=의사와 공유하기 위한 참고용 내보내기예요. 인증된 의료 문서가 아니며 진단 용도로 쓸 수 없어요.
+32 221 338 44	id=export.disclaimer.sourcesLink role=button label=의학 출처 및 참고 문헌 actionable=True
+45 12 59 20	text=refused lines=1
+152 56 98 25	text=다시 불러오기 lines=1
+32 124 338 22	text=의료기기 아님 lines=1
+32 171 338 34	text=의사와 공유하기 위한 참고용 내보내기예요. 인증된 의료 문서가 아니며 진단 용도로 쓸 수 없어요. lines=2
+32 232 140 22	text=의학 출처 및 참고 문헌 lines=1

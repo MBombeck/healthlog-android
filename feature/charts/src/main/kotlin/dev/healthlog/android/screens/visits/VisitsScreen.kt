@@ -143,7 +143,7 @@ data class VisitRoute(val id: String)
 
 @Composable
 fun VisitRow(visit: Visit) = HLRow(
-    VisitsPresentation.title(visit), Modifier.semantics(mergeDescendants = true) {}, detail = VisitsPresentation.detail(visit), leading = { HLRowGlyph(VisitsPresentation.symbol) },
+    VisitsPresentation.title(visit), detail = VisitsPresentation.detail(visit), leading = { HLRowGlyph(VisitsPresentation.symbol) },
 )
 
 fun isVisitsRoute(route: Any): Boolean = route == MoreRoute.visits || route is VisitRoute || route == PractitionersRoute || route == ProceduresRoute
@@ -165,3 +165,4 @@ fun VisitsDestinations(route: Any, container: AppContainer, path: SnapshotStateL
 // omitted: HLListDetail, selection, showsDetailBeside, detailPane, hlHoldsPane, hlPaneRow: the page beside the list of an iPad
 // inlined: listRoot, pageActions, VisitRowSwipe, emptyRows, row: the page and VisitListRow
 // omitted: SectionRootHeader, hlSectionRootTitle: the heading of a page that is a tab of a side bar
+// inlined: HLAsyncListScreen, HLRowButton, hlDeleteConfirmation: the phases above and VisitListRow

@@ -8,8 +8,8 @@ import dev.healthlog.android.models.SeriesPractitioner
 // the forms and pages that lead to them. The app puts both in here.
 
 class VisitSlots(
-    /** `PractitionerPickerRow`. [selected] is read where it is shown, so a choice on the page behind the row is seen at once. */
-    val practitionerRow: @Composable (title: String, selected: () -> String?, current: SeriesPractitioner?, choose: (String?) -> Unit) -> Unit,
+    /** `PractitionerPickerRow`. [selected] is read where it is shown, so a choice on the page behind the row is seen at once. [onDeleted] hears of an entry somebody deleted there, for a form that names two people. */
+    val practitionerRow: @Composable (title: String, selected: () -> String?, current: SeriesPractitioner?, onDeleted: (String) -> Unit, choose: (String?) -> Unit) -> Unit,
     /** `VisitSheet` on a visit that is there, or on a new one of a treatment series. */
     val visitSheet: @Composable (target: Target) -> Unit,
 ) {

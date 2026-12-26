@@ -5,12 +5,14 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.test.assertCountEquals
 import androidx.compose.ui.test.onAllNodesWithText
 import androidx.compose.ui.text.AnnotatedString
+import androidx.compose.ui.text.ParagraphStyle
 import androidx.compose.ui.text.SpanStyle
 import androidx.compose.ui.text.TextLayoutResult
 import androidx.compose.ui.text.buildAnnotatedString
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.withStyle
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.em
 import dev.healthlog.android.testing.capture.CaptureVariant
 import dev.healthlog.android.testing.capture.ScreenCapture
 import org.junit.Assert.assertEquals
@@ -56,5 +58,15 @@ class HyphenBreakTest(private val variant: CaptureVariant) : ScreenCapture(varia
             withStyle(SpanStyle(fontWeight = FontWeight.Bold)) { append("QR-Code") }
         }.breakingAfterHyphens()
         assertEquals(listOf("QR-", "Code"), text.spanStyles.map { text.text.substring(it.start, it.end) })
+    }
+
+    @Test
+    fun `a paragraph stays one`() {
+        assumeTrue(variant == CaptureVariant.germanLight)
+        val text = buildAnnotatedString {
+            withStyle(ParagraphStyle(lineHeight = 1.5.em)) { append("Das LDL-Cholesterin. ") }
+            withStyle(ParagraphStyle(lineHeight = 2.em)) { append("Die E-Mail") }
+        }.breakingAfterHyphens()
+        assertEquals(listOf("Das LDL-\u200BCholesterin. ", "Die E-\u200BMail"), text.paragraphStyles.map { text.text.substring(it.start, it.end) })
     }
 }

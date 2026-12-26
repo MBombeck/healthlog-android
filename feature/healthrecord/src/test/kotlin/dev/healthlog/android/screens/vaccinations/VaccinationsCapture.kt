@@ -58,17 +58,7 @@ class VaccinationsCapture(variant: CaptureVariant) : HealthRecordCapture(variant
             // The dose says where it was given, so the rest stands open.
             show("vaccinations.field.site")
         }
-        assertTrue("the closed row names the doctor and leaves the practice to the menu", screen.texts.none { "Dr. Beispiel, " in it.text })
-    }
-
-    @Test
-    fun doctorMenu() {
-        page("vaccination-doctors", route) {
-            tap("vaccinations.list.row")
-            press("vaccinations.detail.menu")
-            press("vaccinations.detail.edit")
-            tap("vaccinations.field.practitioner")
-        }
+        assertTrue("the row of the address book gets the doctor of the dose", screen.texts.any { "Dr. Beispiel" in it.text })
     }
 
     @Test

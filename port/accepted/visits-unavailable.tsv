@@ -1,0 +1,40 @@
+# englishDark
+0 0 402 874	id=visits.screen role=other
+16 337 370 125	id=visits.empty role=other
+179 400 45 20	role=staticText label=Visits heading=True
+106 428 191 18	role=staticText label=Visits are not available here.
+179 74 45 20	role=staticText label=Visits heading=True
+16 62 44 44	id=BackButton role=button label=Back actionable=True
+179 400 45 20	text=Visits lines=1
+106 428 191 18	text=Visits are not available here. lines=1
+179 74 45 20	text=Visits lines=1
+# germanLargestFont
+0 0 402 874	id=visits.screen role=other
+16 305 370 190	id=visits.empty role=other
+148 367 106 35	role=staticText label=Termine heading=True
+32 410 338 68	role=staticText label=Termine sind hier nicht verfügbar.
+168 74 65 20	role=staticText label=Termine heading=True
+16 62 44 44	id=BackButton role=button label=Zurück actionable=True
+148 367 106 35	text=Termine lines=1
+32 410 338 68	text=Termine sind hier nicht verfügbar. lines=2
+168 74 65 20	text=Termine lines=1
+# germanLight
+0 0 402 874	id=visits.screen role=other
+16 337 370 125	id=visits.empty role=other
+169 400 65 20	role=staticText label=Termine heading=True
+86 428 230 18	role=staticText label=Termine sind hier nicht verfügbar.
+168 74 65 20	role=staticText label=Termine heading=True
+16 62 44 44	id=BackButton role=button label=Zurück actionable=True
+169 400 65 20	text=Termine lines=1
+86 428 230 18	text=Termine sind hier nicht verfügbar. lines=1
+168 74 65 20	text=Termine lines=1
+# koreanLight
+0 0 402 874	id=visits.screen role=other
+16 333 370 134	id=visits.empty role=other
+185 395 32 25	role=staticText label=진료 heading=True
+93 428 215 22	role=staticText label=여기서는 진료 기록을 볼 수 없어요.
+185 71 32 25	role=staticText label=진료 heading=True
+16 62 44 44	id=BackButton role=button label=뒤로 actionable=True
+185 395 32 25	text=진료 lines=1
+93 428 215 22	text=여기서는 진료 기록을 볼 수 없어요. lines=1
+185 71 32 25	text=진료 lines=1

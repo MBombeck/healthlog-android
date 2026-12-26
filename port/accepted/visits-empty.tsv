@@ -1,0 +1,40 @@
+# englishDark
+0 0 402 874	id=visits.screen role=other
+16 320 370 159	id=visits.empty role=other
+119 383 164 20	role=staticText label=No visit recorded yet heading=True
+41 415 320 48	id=visits.empty.add role=button label=Record a visit actionable=True
+179 74 45 20	role=staticText label=Visits heading=True
+16 62 44 44	id=BackButton role=button label=Back actionable=True
+119 383 164 20	text=No visit recorded yet lines=1
+161 429 107 20	text=Record a visit lines=1
+179 74 45 20	text=Visits lines=1
+# germanLargestFont
+0 0 402 874	id=visits.screen role=other
+16 313 370 173	id=visits.empty role=other
+38 376 326 35	role=staticText label=Noch kein Termin erfasst heading=True
+41 422 320 48	id=visits.empty.add role=button label=Termin erfassen actionable=True
+168 74 65 20	role=staticText label=Termine heading=True
+16 62 44 44	id=BackButton role=button label=Zurück actionable=True
+38 376 326 35	text=Noch kein Termin erfasst lines=1
+116 429 210 35	text=Termin erfassen lines=1
+168 74 65 20	text=Termine lines=1
+# germanLight
+0 0 402 874	id=visits.screen role=other
+16 320 370 159	id=visits.empty role=other
+102 383 198 20	role=staticText label=Noch kein Termin erfasst heading=True
+41 415 320 48	id=visits.empty.add role=button label=Termin erfassen actionable=True
+168 74 65 20	role=staticText label=Termine heading=True
+16 62 44 44	id=BackButton role=button label=Zurück actionable=True
+102 383 198 20	text=Noch kein Termin erfasst lines=1
+150 429 129 20	text=Termin erfassen lines=1
+168 74 65 20	text=Termine lines=1
+# koreanLight
+0 0 402 874	id=visits.screen role=other
+16 318 370 164	id=visits.empty role=other
+109 380 184 25	role=staticText label=아직 기록한 진료가 없어요 heading=True
+41 417 320 48	id=visits.empty.add role=button label=진료 기록하기 actionable=True
+185 71 32 25	role=staticText label=진료 heading=True
+16 62 44 44	id=BackButton role=button label=뒤로 actionable=True
+109 380 184 25	text=아직 기록한 진료가 없어요 lines=1
+165 429 98 25	text=진료 기록하기 lines=1
+185 71 32 25	text=진료 lines=1

@@ -1,7 +1,9 @@
 package dev.healthlog.android.screens.visits
 
 import androidx.compose.ui.semantics.error
+import androidx.compose.ui.test.hasScrollToNodeAction
 import androidx.compose.ui.test.hasSetTextAction
+import androidx.compose.ui.test.hasTestTag
 import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.onAllNodesWithTag
 import androidx.compose.ui.test.onFirst
@@ -10,6 +12,8 @@ import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performImeAction
 import androidx.compose.ui.test.performScrollTo
+import androidx.compose.ui.test.performScrollToIndex
+import androidx.compose.ui.test.performScrollToNode
 import androidx.compose.ui.test.performTextInput
 import androidx.test.core.app.ApplicationProvider
 import dev.healthlog.android.screens.DOCUMENTS
@@ -35,7 +39,11 @@ class VisitsCapture(variant: CaptureVariant) : FiledRecordsCapture(variant) {
     private fun visits(change: RecordsWorld.() -> Unit = {}) = world { withVault().withVisits().change() }
 
     @Test fun list() {
-        val screen = page("visits", MoreRoute.visits, visits(), "visits.list.row") { waitFor("visits.openProcedures") }
+        val screen = page("visits", MoreRoute.visits, visits(), "visits.list.row") {
+            // At the largest size it stands below the edge.
+            onAllNodes(hasScrollToNodeAction()).onLast().performScrollToNode(hasTestTag("visits.openProcedures"))
+            onAllNodes(hasScrollToNodeAction()).onLast().performScrollToIndex(0)
+        }
         assertTrue("only a visit that did not take place says so", screen.texts.any { localized("visit.status.cancelled") in it.text })
     }
 
@@ -130,7 +138,8 @@ class VisitsCapture(variant: CaptureVariant) : FiledRecordsCapture(variant) {
     }
 
     @Test fun edit() {
-        sheet("visit-edit", "visits.form.status") { VisitSheet(visits().container, VisitSheetTarget.Edit("v1")) }
+        val container = visits().container
+        sheet("visit-edit", "visits.form.status") { VisitSheet(container, VisitSheetTarget.Edit("v1")) }
     }
 
     /** Below: the notes and what is filed against it, with how many. */

@@ -278,3 +278,7 @@ private val ExtractedFactType.label: String
 private val ExtractedFactType.nameLabel: String get() = if (this == ExtractedFactType.observation) "labs.scan.review.analyte" else "Name"
 
 // inlined: content, open, isKnown, refreshRecords, summary, dayText, flags, sourceLines, markerLink, result, problem: the parts above
+// inlined: store: the parts above get it as their receiver or argument
+// inlined: hlFreeAreaListRow: HlStateFreeArea
+// inlined: HLSpace.sm 1 of 2, HLSpace.xxs 0 of 1: the gaps of the fact row
+// inlined: role factLabel 0 of 1: the value of HLRow

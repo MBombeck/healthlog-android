@@ -28,9 +28,7 @@
 32 466 338 34	id=vaccinations.field.lotExpiry role=other
 32 474 73 18	role=staticText label=Expires on
 246 466 124 34	role=button label=Mar 31, 2027 actionable=True
-32 521 338 44	id=vaccinations.field.practitioner role=other
-32 534 126 18	role=staticText label=Practice or doctor
-268 533 102 20	role=button label=Practice or doctor value=Dr. Beispiel, Praxis am Markt actionable=True
+32 521 338 44	role=staticText label=Practice or doctor, Dr. Beispiel
 32 614 338 64	id=vaccinations.field.note role=textField value=Arm war zwei Tage schwer actionable=True
 16 702 370 44	id=vaccinations.advanced role=button label=Advanced value=Expanded actionable=True
 32 770 338 44	id=vaccinations.field.seriesDoses role=other
@@ -72,7 +70,7 @@
 32 474 73 18	text=Expires on lines=1
 258 473 100 20	text=Mar 31, 2027 lines=1
 32 534 126 18	text=Practice or doctor lines=1
-268 533 86 20	text=Dr. Beispiel lines=1
+289 534 81 18	text=Dr. Beispiel lines=1
 32 614 338 64	text=Arm war zwei Tage schwer lines=1
 155 715 73 18	text=Advanced lines=1
 32 783 107 18	text=Doses in series lines=1
@@ -110,9 +108,7 @@
 32 292 338 79	id=vaccinations.field.lotExpiry role=other
 32 292 141 32	role=staticText label=Läuft ab am
 32 329 199 43	role=button label=31. März 2027 actionable=True
-32 387 338 69	id=vaccinations.field.practitioner role=other
-32 387 189 32	role=staticText label=Praxis oder Arzt
-32 424 164 32	role=button label=Praxis oder Arzt value=Dr. Beispiel, Praxis am Markt actionable=True
+32 387 338 69	role=staticText label=Praxis oder Arzt, Dr. Beispiel
 32 519 338 110	id=vaccinations.field.note role=textField value=Arm war zwei Tage schwer actionable=True
 16 653 370 44	id=vaccinations.advanced role=button label=Erweitert value=Ausgeklappt actionable=True
 32 721 338 69	id=vaccinations.field.seriesDoses role=other
@@ -192,9 +188,7 @@
 32 466 338 34	id=vaccinations.field.lotExpiry role=other
 32 474 83 18	role=staticText label=Läuft ab am
 238 466 132 34	role=button label=31. März 2027 actionable=True
-32 521 338 44	id=vaccinations.field.practitioner role=other
-32 534 113 18	role=staticText label=Praxis oder Arzt
-268 533 102 20	role=button label=Praxis oder Arzt value=Dr. Beispiel, Praxis am Markt actionable=True
+32 521 338 44	role=staticText label=Praxis oder Arzt, Dr. Beispiel
 32 614 338 64	id=vaccinations.field.note role=textField value=Arm war zwei Tage schwer actionable=True
 16 702 370 44	id=vaccinations.advanced role=button label=Erweitert value=Ausgeklappt actionable=True
 32 770 338 44	id=vaccinations.field.seriesDoses role=other
@@ -236,7 +230,7 @@
 32 474 83 18	text=Läuft ab am lines=1
 250 473 108 20	text=31. März 2027 lines=1
 32 534 113 18	text=Praxis oder Arzt lines=1
-268 533 86 20	text=Dr. Beispiel lines=1
+289 534 81 18	text=Dr. Beispiel lines=1
 32 614 338 64	text=Arm war zwei Tage schwer lines=1
 159 715 65 18	text=Erweitert lines=1
 32 783 102 18	text=Dosen in Serie lines=1
@@ -274,9 +268,7 @@
 32 463 338 34	id=vaccinations.field.lotExpiry role=other
 32 469 42 22	role=staticText label=만료일
 224 463 146 34	role=button label=2027년 3월 31일 actionable=True
-32 518 338 44	id=vaccinations.field.practitioner role=other
-32 529 118 22	role=staticText label=의료기관 또는 의사
-268 530 102 20	role=button label=의료기관 또는 의사 value=Dr. Beispiel, Praxis am Markt actionable=True
+32 518 338 44	role=staticText label=의료기관 또는 의사, Dr. Beispiel
 32 614 338 64	id=vaccinations.field.note role=textField value=Arm war zwei Tage schwer actionable=True
 16 702 370 44	id=vaccinations.advanced role=button label=고급 value=펼침 actionable=True
 32 770 338 44	id=vaccinations.field.seriesDoses role=other
@@ -318,7 +310,7 @@
 32 469 42 22	text=만료일 lines=1
 236 467 122 25	text=2027년 3월 31일 lines=1
 32 529 118 22	text=의료기관 또는 의사 lines=1
-268 530 86 20	text=Dr. Beispiel lines=1
+289 531 81 18	text=Dr. Beispiel lines=1
 32 614 338 64	text=Arm war zwei Tage schwer lines=1
 178 713 28 22	text=고급 lines=1
 32 781 77 22	text=총 접종 횟수 lines=1

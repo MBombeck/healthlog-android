@@ -267,7 +267,7 @@ private fun VaccinationSheetState.DoseSection() = Section {
         }
     }
     val own = dose?.practitioner?.let { SeriesPractitioner(it.id, it.name, it.specialty, it.practice) }
-    LocalVisitSlots.current?.practitionerRow?.invoke(localizedString("vaccinations.form.practitioner"), { draft.practitionerId }, own) { draft = draft.copy(practitionerId = it) }
+    LocalVisitSlots.current?.practitionerRow?.invoke(localizedString("vaccinations.form.practitioner"), { draft.practitionerId }, own, {}) { draft = draft.copy(practitionerId = it) }
 }
 
 @Composable

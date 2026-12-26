@@ -19,3 +19,4 @@ fun HealthExportDisclaimerCard(openSources: () -> Unit) = HLCard(localizedString
 
 // inlined: accessibilityIdentifier: the tag of the card
 // inlined: MedicalSourcesScreen: openSources, the stack belongs to the page with this card
+// inlined: HLSpace.sm 0 of 1: the gap of HLCard

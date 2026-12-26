@@ -1,0 +1,156 @@
+# englishDark
+0 0 402 874	id=documents.detail role=other
+16 128 370 60	id=documents.detail.preview.none role=other
+32 136 338 44	role=staticText label=scan-d1.pdf, Preview unavailable, 180 KB
+16 212 370 20	role=staticText label=Details heading=True
+32 256 24 14	role=staticText label=Title
+44 286 314 20	id=documents.detail.title role=textField label=Title value=Befund Knie actionable=True
+32 331 338 44	id=documents.detail.kind role=other
+32 344 35 18	role=staticText label=Type
+293 343 77 20	role=button label=Type value=Imaging actionable=True
+32 387 338 34	id=documents.detail.date role=other
+32 395 107 18	role=staticText label=Document date
+245 387 125 34	role=button label=Nov 12, 2026 actionable=True
+32 433 160 14	role=staticText label=Added Nov 12, 2026, 180 KB
+32 495 338 18	role=staticText label=Linked conditions heading=True
+32 537 122 22	role=other label=Kniebeschwerden
+32 568 338 44	id=documents.detail.linkCondition role=button label=Link actionable=True
+32 652 338 44	id=visits.suggestion role=other
+32 665 107 18	role=staticText label=Belongs to visit
+312 664 58 20	role=button label=Belongs to visit value=None actionable=True
+152 74 97 20	role=staticText label=Befund Knie heading=True
+16 62 44 44	id=BackButton role=button label=Back actionable=True
+342 62 44 44	id=documents.detail.menu role=button label=More actionable=True
+70 141 84 18	text=scan-d1.pdf lines=1
+70 161 158 14	text=Preview unavailable, 180 KB lines=1
+16 212 370 20	text=Details lines=1
+32 256 24 14	text=Title lines=1
+44 286 314 20	text=Befund Knie lines=1
+32 344 35 18	text=Type lines=1
+293 343 61 20	text=Imaging lines=1
+32 395 107 18	text=Document date lines=1
+257 394 101 20	text=Nov 12, 2026 lines=1
+32 433 160 14	text=Added Nov 12, 2026, 180 KB lines=1
+32 495 338 18	text=Linked conditions lines=1
+40 541 106 14	text=Kniebeschwerden lines=1
+70 581 29 18	text=Link lines=1
+32 665 107 18	text=Belongs to visit lines=1
+312 664 42 20	text=None lines=1
+152 74 97 20	text=Befund Knie lines=1
+# germanLargestFont
+0 0 402 874	id=documents.detail role=other
+16 128 370 148	id=documents.detail.preview.none role=other
+32 136 338 132	role=staticText label=scan-d1.pdf, Vorschau nicht verfügbar, 180 KB
+16 300 370 35	role=staticText label=Details heading=True
+32 359 45 29	role=staticText label=Titel
+44 404 314 35	id=documents.detail.title role=textField label=Titel value=Befund Knie actionable=True
+32 462 338 69	id=documents.detail.kind role=other
+32 462 44 32	role=staticText label=Typ
+32 499 168 32	role=button label=Typ value=Bildgebung actionable=True
+32 543 338 79	id=documents.detail.date role=other
+32 543 201 32	role=staticText label=Dokumentdatum
+32 579 193 43	role=button label=12. Nov. 2026 actionable=True
+32 634 338 61	role=staticText label=Hinzugefügt am 12. Nov. 2026, 180 KB
+32 743 313 32	role=staticText label=Verknüpfte Erkrankungen heading=True
+32 799 213 37	role=other label=Kniebeschwerden
+32 844 338 83	id=documents.detail.linkCondition role=button label=Verknüpfen actionable=True
+32 967 338 69	id=visits.suggestion role=other
+32 967 206 32	role=staticText label=Gehört zu Termin
+32 1003 107 32	role=button label=Gehört zu Termin value=Keiner actionable=True
+152 74 97 20	role=staticText label=Befund Knie heading=True
+16 62 44 44	id=BackButton role=button label=Zurück actionable=True
+342 62 44 44	id=documents.detail.menu role=button label=Mehr actionable=True
+32 173 141 32	text=scan-d1.pdf lines=1
+32 208 338 61	text=Vorschau nicht verfügbar, 180 KB lines=2
+16 300 370 35	text=Details lines=1
+32 359 45 29	text=Titel lines=1
+44 404 314 35	text=Befund Knie lines=1
+32 462 44 32	text=Typ lines=1
+32 499 140 32	text=Bildgebung lines=1
+32 543 201 32	text=Dokumentdatum lines=1
+44 583 169 35	text=12. Nov. 2026 lines=1
+32 634 338 61	text=Hinzugefügt am 12. Nov. 2026, 180 KB lines=2
+32 743 313 32	text=Verknüpfte Erkrankungen lines=1
+40 803 197 29	text=Kniebeschwerden lines=1
+32 895 138 32	text=Verknüpfen lines=1
+32 967 206 32	text=Gehört zu Termin lines=1
+32 1003 79 32	text=Keiner lines=1
+152 74 97 20	text=Befund Knie lines=1
+# germanLight
+0 0 402 874	id=documents.detail role=other
+16 128 370 60	id=documents.detail.preview.none role=other
+32 136 338 44	role=staticText label=scan-d1.pdf, Vorschau nicht verfügbar, 180 KB
+16 212 370 20	role=staticText label=Details heading=True
+32 256 24 14	role=staticText label=Titel
+44 286 314 20	id=documents.detail.title role=textField label=Titel value=Befund Knie actionable=True
+32 331 338 44	id=documents.detail.kind role=other
+32 344 26 18	role=staticText label=Typ
+267 343 103 20	role=button label=Typ value=Bildgebung actionable=True
+32 387 338 34	id=documents.detail.date role=other
+32 395 116 18	role=staticText label=Dokumentdatum
+241 387 129 34	role=button label=12. Nov. 2026 actionable=True
+32 433 217 14	role=staticText label=Hinzugefügt am 12. Nov. 2026, 180 KB
+32 495 338 18	role=staticText label=Verknüpfte Erkrankungen heading=True
+32 537 122 22	role=other label=Kniebeschwerden
+32 568 338 44	id=documents.detail.linkCondition role=button label=Verknüpfen actionable=True
+32 652 338 44	id=visits.suggestion role=other
+32 665 122 18	role=staticText label=Gehört zu Termin
+305 664 65 20	role=button label=Gehört zu Termin value=Keiner actionable=True
+152 74 97 20	role=staticText label=Befund Knie heading=True
+16 62 44 44	id=BackButton role=button label=Zurück actionable=True
+342 62 44 44	id=documents.detail.menu role=button label=Mehr actionable=True
+70 141 84 18	text=scan-d1.pdf lines=1
+70 161 189 14	text=Vorschau nicht verfügbar, 180 KB lines=1
+16 212 370 20	text=Details lines=1
+32 256 24 14	text=Titel lines=1
+44 286 314 20	text=Befund Knie lines=1
+32 344 26 18	text=Typ lines=1
+267 343 86 20	text=Bildgebung lines=1
+32 395 116 18	text=Dokumentdatum lines=1
+253 394 105 20	text=12. Nov. 2026 lines=1
+32 433 217 14	text=Hinzugefügt am 12. Nov. 2026, 180 KB lines=1
+32 495 338 18	text=Verknüpfte Erkrankungen lines=1
+40 541 106 14	text=Kniebeschwerden lines=1
+70 581 82 18	text=Verknüpfen lines=1
+32 665 122 18	text=Gehört zu Termin lines=1
+305 664 49 20	text=Keiner lines=1
+152 74 97 20	text=Befund Knie lines=1
+# koreanLight
+0 0 402 874	id=documents.detail role=other
+16 128 370 60	id=documents.detail.preview.none role=other
+32 136 338 44	role=staticText label=scan-d1.pdf, 미리 볼 수 없음, 180 KB
+16 212 370 25	role=staticText label=세부 정보 heading=True
+32 261 23 18	role=staticText label=제목
+44 295 314 20	id=documents.detail.title role=textField label=제목 value=Befund Knie actionable=True
+32 339 338 44	id=documents.detail.kind role=other
+32 350 28 22	role=staticText label=종류
+287 349 83 25	role=button label=종류 value=영상 검사 actionable=True
+32 395 338 34	id=documents.detail.date role=other
+32 401 59 22	role=staticText label=문서 날짜
+221 395 149 34	role=button label=2026년 11월 12일 actionable=True
+32 441 167 18	role=staticText label=추가: 2026년 11월 12일, 180 KB
+32 507 338 22	role=staticText label=연결된 질환 heading=True
+32 553 122 22	role=other label=Kniebeschwerden
+32 584 338 44	id=documents.detail.linkCondition role=button label=연결 actionable=True
+32 668 338 44	id=visits.suggestion role=other
+32 679 59 22	role=staticText label=관련 진료
+322 677 48 25	role=button label=관련 진료 value=없음 actionable=True
+152 74 97 20	role=staticText label=Befund Knie heading=True
+16 62 44 44	id=BackButton role=button label=뒤로 actionable=True
+342 62 44 44	id=documents.detail.menu role=button label=더 보기 actionable=True
+70 139 84 18	text=scan-d1.pdf lines=1
+70 159 124 18	text=미리 볼 수 없음, 180 KB lines=1
+16 212 370 25	text=세부 정보 lines=1
+32 261 23 18	text=제목 lines=1
+44 295 314 20	text=Befund Knie lines=1
+32 350 28 22	text=종류 lines=1
+287 349 67 25	text=영상 검사 lines=1
+32 401 59 22	text=문서 날짜 lines=1
+233 400 125 25	text=2026년 11월 12일 lines=1
+32 441 167 18	text=추가: 2026년 11월 12일, 180 KB lines=1
+32 507 338 22	text=연결된 질환 lines=1
+40 557 106 14	text=Kniebeschwerden lines=1
+70 595 28 22	text=연결 lines=1
+32 679 59 22	text=관련 진료 lines=1
+322 677 32 25	text=없음 lines=1
+152 74 97 20	text=Befund Knie lines=1

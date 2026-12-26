@@ -1,0 +1,118 @@
+# englishDark
+0 0 402 874	id=documents.screen role=other
+0 0 402 874	id=documents.list role=other
+56 140 318 20	role=textField label=Search actionable=True
+32 196 338 44	id=documents.list.row role=button label=Laborbericht, scan-d5.pdf, Nov 18, 2026, 180 KB actionable=True selected=True
+32 256 338 44	id=documents.list.row role=button label=Befund Knie, scan-d1.pdf, Nov 12, 2026, 180 KB actionable=True
+32 316 338 44	id=documents.list.row role=button label=Bericht der Orthopädie mit Verlauf seit dem Frühjahr und Empfehlung zur Physiotherapie, scan-d4.pdf, Oct 2, 2026, 180 KB actionable=True
+32 376 338 44	id=documents.list.row role=button label=scan-d6.pdf, May 1, 2024, 180 KB actionable=True
+16 428 370 44	id=documents.trash.link role=button label=Recently deleted (2) actionable=True
+16 801 162 18	role=staticText label=1 selected
+186 788 44 44	id=documents.bulk.setKind role=button label=Change type actionable=True
+238 788 44 44	id=documents.bulk.linkCondition role=button label=Link condition actionable=True
+290 788 44 44	id=documents.bulk.delete role=button label=Delete actionable=True
+342 788 44 44	id=documents.selection.clear role=button label=Clear selection actionable=True
+156 74 91 20	role=staticText label=Documents heading=True
+16 62 44 44	id=BackButton role=button label=Back actionable=True
+342 62 44 44	id=documents.toolbar.select role=button label=Done actionable=True
+56 140 318 20	lines=1
+56 140 318 20	text=Search lines=1
+108 201 91 18	text=Laborbericht lines=1
+108 221 195 14	text=scan-d5.pdf, Nov 18, 2026, 180 KB lines=1
+108 261 86 18	text=Befund Knie lines=1
+108 281 193 14	text=scan-d1.pdf, Nov 12, 2026, 180 KB lines=1
+108 321 262 18	text=Bericht der Orthopädie mit Verlauf seit dem Frühjahr und Empfehlung zur Physiotherapie lines=1
+108 341 188 14	text=scan-d4.pdf, Oct 2, 2026, 180 KB lines=1
+108 381 86 18	text=scan-d6.pdf lines=1
+108 401 115 14	text=May 1, 2024, 180 KB lines=1
+139 441 144 18	text=Recently deleted (2) lines=1
+16 801 162 18	text=1 selected lines=1
+156 74 91 20	text=Documents lines=1
+# germanLargestFont
+0 0 402 874	id=documents.screen role=other
+0 0 402 874	id=documents.list role=other
+70 133 304 35	role=textField label=Suchen actionable=True
+32 196 338 161	id=documents.list.row role=button label=Laborbericht, scan-d5.pdf, 18. Nov. 2026, 180 KB actionable=True selected=True
+32 373 338 161	id=documents.list.row role=button label=Befund Knie, scan-d1.pdf, 12. Nov. 2026, 180 KB actionable=True
+32 551 338 241	id=documents.list.row role=button label=Bericht der Orthopädie mit Verlauf seit dem Frühjahr und Empfehlung zur Physiotherapie, scan-d4.pdf, 2. Okt. 2026, 180 KB actionable=True
+32 808 338 100	id=documents.list.row role=button label=scan-d6.pdf, 1. Mai 2024, 180 KB actionable=True
+16 736 370 32	role=staticText label=1 ausgewählt
+126 768 64 64	id=documents.bulk.setKind role=button label=Typ ändern actionable=True
+198 768 64 64	id=documents.bulk.linkCondition role=button label=Erkrankung verknüpfen actionable=True
+270 778 44 44	id=documents.bulk.delete role=button label=Löschen actionable=True
+322 768 64 64	id=documents.selection.clear role=button label=Auswahl aufheben actionable=True
+155 74 91 20	role=staticText label=Dokumente heading=True
+16 62 44 44	id=BackButton role=button label=Zurück actionable=True
+342 62 44 44	id=documents.toolbar.select role=button label=Fertig actionable=True
+70 133 304 35	lines=1
+70 133 304 35	text=Suchen lines=1
+32 262 152 32	text=Laborbericht lines=1
+32 297 338 61	text=scan-d5.pdf, 18. Nov. 2026, 180 KB lines=2
+32 440 147 32	text=Befund Knie lines=1
+32 474 338 61	text=scan-d1.pdf, 12. Nov. 2026, 180 KB lines=2
+32 589 338 140	text=Bericht der Orthopädie mit Verlauf seit dem Frühjahr und Empfehlung zur Physiotherapie lines=4
+32 731 338 61	text=scan-d4.pdf, 2. Okt. 2026, 180 KB lines=2
+32 845 146 32	text=scan-d6.pdf lines=1
+32 879 203 29	text=1. Mai 2024, 180 KB lines=1
+16 736 370 32	text=1 ausgewählt lines=1
+155 74 91 20	text=Dokumente lines=1
+# germanLight
+0 0 402 874	id=documents.screen role=other
+0 0 402 874	id=documents.list role=other
+56 140 318 20	role=textField label=Suchen actionable=True
+32 196 338 44	id=documents.list.row role=button label=Laborbericht, scan-d5.pdf, 18. Nov. 2026, 180 KB actionable=True selected=True
+32 256 338 44	id=documents.list.row role=button label=Befund Knie, scan-d1.pdf, 12. Nov. 2026, 180 KB actionable=True
+32 316 338 44	id=documents.list.row role=button label=Bericht der Orthopädie mit Verlauf seit dem Frühjahr und Empfehlung zur Physiotherapie, scan-d4.pdf, 2. Okt. 2026, 180 KB actionable=True
+32 376 338 44	id=documents.list.row role=button label=scan-d6.pdf, 1. Mai 2024, 180 KB actionable=True
+16 428 370 44	id=documents.trash.link role=button label=Zuletzt gelöscht (2) actionable=True
+16 801 162 18	role=staticText label=1 ausgewählt
+186 788 44 44	id=documents.bulk.setKind role=button label=Typ ändern actionable=True
+238 788 44 44	id=documents.bulk.linkCondition role=button label=Erkrankung verknüpfen actionable=True
+290 788 44 44	id=documents.bulk.delete role=button label=Löschen actionable=True
+342 788 44 44	id=documents.selection.clear role=button label=Auswahl aufheben actionable=True
+155 74 91 20	role=staticText label=Dokumente heading=True
+16 62 44 44	id=BackButton role=button label=Zurück actionable=True
+342 62 44 44	id=documents.toolbar.select role=button label=Fertig actionable=True
+56 140 318 20	lines=1
+56 140 318 20	text=Suchen lines=1
+108 201 91 18	text=Laborbericht lines=1
+108 221 198 14	text=scan-d5.pdf, 18. Nov. 2026, 180 KB lines=1
+108 261 86 18	text=Befund Knie lines=1
+108 281 196 14	text=scan-d1.pdf, 12. Nov. 2026, 180 KB lines=1
+108 321 262 18	text=Bericht der Orthopädie mit Verlauf seit dem Frühjahr und Empfehlung zur Physiotherapie lines=1
+108 341 192 14	text=scan-d4.pdf, 2. Okt. 2026, 180 KB lines=1
+108 381 86 18	text=scan-d6.pdf lines=1
+108 401 111 14	text=1. Mai 2024, 180 KB lines=1
+141 441 139 18	text=Zuletzt gelöscht (2) lines=1
+16 801 162 18	text=1 ausgewählt lines=1
+155 74 91 20	text=Dokumente lines=1
+# koreanLight
+0 0 402 874	id=documents.screen role=other
+0 0 402 874	id=documents.list role=other
+56 138 318 25	role=textField label=검색 actionable=True
+32 196 338 44	id=documents.list.row role=button label=Laborbericht, scan-d5.pdf, 2026년 11월 18일, 180 KB actionable=True selected=True
+32 256 338 44	id=documents.list.row role=button label=Befund Knie, scan-d1.pdf, 2026년 11월 12일, 180 KB actionable=True
+32 316 338 44	id=documents.list.row role=button label=Bericht der Orthopädie mit Verlauf seit dem Frühjahr und Empfehlung zur Physiotherapie, scan-d4.pdf, 2026년 10월 2일, 180 KB actionable=True
+32 376 338 44	id=documents.list.row role=button label=scan-d6.pdf, 2024년 5월 1일, 180 KB actionable=True
+16 428 370 44	id=documents.trash.link role=button label=최근 삭제됨 (2) actionable=True
+16 799 162 22	role=staticText label=1개 선택됨
+186 788 44 44	id=documents.bulk.setKind role=button label=종류 변경 actionable=True
+238 788 44 44	id=documents.bulk.linkCondition role=button label=질환 연결 actionable=True
+290 788 44 44	id=documents.bulk.delete role=button label=삭제 actionable=True
+342 788 44 44	id=documents.selection.clear role=button label=선택 해제 actionable=True
+185 71 32 25	role=staticText label=문서 heading=True
+16 62 44 44	id=BackButton role=button label=뒤로 actionable=True
+342 62 44 44	id=documents.toolbar.select role=button label=완료 actionable=True
+56 138 318 25	lines=1
+56 138 318 25	text=검색 lines=1
+108 199 91 18	text=Laborbericht lines=1
+108 219 213 18	text=scan-d5.pdf, 2026년 11월 18일, 180 KB lines=1
+108 259 86 18	text=Befund Knie lines=1
+108 279 211 18	text=scan-d1.pdf, 2026년 11월 12일, 180 KB lines=1
+108 319 262 18	text=Bericht der Orthopädie mit Verlauf seit dem Frühjahr und Empfehlung zur Physiotherapie lines=1
+108 339 211 18	text=scan-d4.pdf, 2026년 10월 2일, 180 KB lines=1
+108 379 86 18	text=scan-d6.pdf lines=1
+108 399 128 18	text=2024년 5월 1일, 180 KB lines=1
+162 439 97 22	text=최근 삭제됨 (2) lines=1
+16 799 162 22	text=1개 선택됨 lines=1
+185 71 32 25	text=문서 lines=1

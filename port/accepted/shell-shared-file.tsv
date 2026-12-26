@@ -1,0 +1,120 @@
+# englishDark
+0 0 402 874	id=documents.screen role=other
+0 0 402 874	id=documents.list role=other
+56 140 318 20	role=textField label=Search actionable=True
+123 188 156 15	id=documents.list.loading role=other label=Loading documents …
+16 215 370 360	role=other label=Loading
+156 74 91 20	role=staticText label=Documents heading=True
+16 62 44 44	id=BackButton role=button label=Back actionable=True
+298 62 44 44	id=documents.toolbar.filter role=button label=Filter documents actionable=True
+342 62 44 44	id=documents.toolbar.upload role=button label=Upload actionable=True
+25 795 77 53	id=house role=button label=Home actionable=True
+94 795 77 53	id=pills role=button label=Meds actionable=True
+163 795 77 53	id=plus.circle role=button label=Add measurement actionable=True
+231 795 77 53	id=sparkles role=button label=Insights actionable=True
+300 795 77 53	id=ellipsis role=button label=More actionable=True selected=True
+0 62 402 812	id=documents.upload.sheet role=other
+16 144 151 24	role=staticText label=Add a document
+32 192 286 44	id=documents.upload.waiting role=staticText label=Arztbrief.pdf
+326 192 44 44	role=button label=Remove actionable=True
+16 260 370 48	id=documents.upload.confirm role=button label=Upload actionable=True
+173 90 57 20	role=staticText label=Upload heading=True
+16 78 44 44	id=hl.sheet.close role=button label=Close actionable=True
+56 140 318 20	lines=1
+56 140 318 20	text=Search lines=1
+145 188 134 15	text=Loading documents … lines=1
+156 74 91 20	text=Documents lines=1
+16 144 151 24	text=Add a document lines=1
+70 205 90 18	text=Arztbrief.pdf lines=1
+186 274 57 20	text=Upload lines=1
+173 90 57 20	text=Upload lines=1
+# germanLargestFont
+0 0 402 874	id=documents.screen role=other
+0 0 402 874	id=documents.list role=other
+70 133 304 35	role=textField label=Suchen actionable=True
+26 188 350 30	id=documents.list.loading role=other label=Dokumente werden geladen …
+16 230 370 360	role=other label=Wird geladen
+155 74 91 20	role=staticText label=Dokumente heading=True
+16 62 44 44	id=BackButton role=button label=Zurück actionable=True
+298 62 44 44	id=documents.toolbar.filter role=button label=Dokumente filtern actionable=True
+342 62 44 44	id=documents.toolbar.upload role=button label=Hochladen actionable=True
+25 795 77 53	id=house role=button label=Dashboard actionable=True
+94 795 77 53	id=pills role=button label=Medikamente actionable=True
+163 795 77 53	id=plus.circle role=button label=Messwert erfassen actionable=True
+231 795 77 53	id=sparkles role=button label=Insights actionable=True
+300 795 77 53	id=ellipsis role=button label=Mehr actionable=True selected=True
+0 62 402 812	id=documents.upload.sheet role=other
+16 144 338 41	role=staticText label=Dokument hinzufügen
+32 209 286 70	id=documents.upload.waiting role=staticText label=Arztbrief.pdf
+326 222 44 44	role=button label=Entfernen actionable=True
+16 302 370 48	id=documents.upload.confirm role=button label=Hochladen actionable=True
+158 90 86 20	role=staticText label=Hochladen heading=True
+16 78 44 44	id=hl.sheet.close role=button label=Schließen actionable=True
+70 133 304 35	lines=1
+70 133 304 35	text=Suchen lines=1
+48 188 328 30	text=Dokumente werden geladen … lines=1
+155 74 91 20	text=Dokumente lines=1
+16 144 338 41	text=Dokument hinzufügen lines=1
+32 246 149 32	text=Arztbrief.pdf lines=1
+150 309 141 35	text=Hochladen lines=1
+158 90 86 20	text=Hochladen lines=1
+# germanLight
+0 0 402 874	id=documents.screen role=other
+0 0 402 874	id=documents.list role=other
+56 140 318 20	role=textField label=Suchen actionable=True
+98 188 206 15	id=documents.list.loading role=other label=Dokumente werden geladen …
+16 215 370 360	role=other label=Wird geladen
+155 74 91 20	role=staticText label=Dokumente heading=True
+16 62 44 44	id=BackButton role=button label=Zurück actionable=True
+298 62 44 44	id=documents.toolbar.filter role=button label=Dokumente filtern actionable=True
+342 62 44 44	id=documents.toolbar.upload role=button label=Hochladen actionable=True
+25 795 77 53	id=house role=button label=Dashboard actionable=True
+94 795 77 53	id=pills role=button label=Medikamente actionable=True
+163 795 77 53	id=plus.circle role=button label=Messwert erfassen actionable=True
+231 795 77 53	id=sparkles role=button label=Insights actionable=True
+300 795 77 53	id=ellipsis role=button label=Mehr actionable=True selected=True
+0 62 402 812	id=documents.upload.sheet role=other
+16 144 204 24	role=staticText label=Dokument hinzufügen
+32 192 286 44	id=documents.upload.waiting role=staticText label=Arztbrief.pdf
+326 192 44 44	role=button label=Entfernen actionable=True
+16 260 370 48	id=documents.upload.confirm role=button label=Hochladen actionable=True
+158 90 86 20	role=staticText label=Hochladen heading=True
+16 78 44 44	id=hl.sheet.close role=button label=Schließen actionable=True
+56 140 318 20	lines=1
+56 140 318 20	text=Suchen lines=1
+120 188 184 15	text=Dokumente werden geladen … lines=1
+155 74 91 20	text=Dokumente lines=1
+16 144 204 24	text=Dokument hinzufügen lines=1
+70 205 90 18	text=Arztbrief.pdf lines=1
+171 274 86 20	text=Hochladen lines=1
+158 90 86 20	text=Hochladen lines=1
+# koreanLight
+0 0 402 874	id=documents.screen role=other
+0 0 402 874	id=documents.list role=other
+56 138 318 25	role=textField label=검색 actionable=True
+130 188 142 19	id=documents.list.loading role=other label=문서를 불러오는 중 …
+16 219 370 360	role=other label=불러오는 중
+185 71 32 25	role=staticText label=문서 heading=True
+16 62 44 44	id=BackButton role=button label=뒤로 actionable=True
+298 62 44 44	id=documents.toolbar.filter role=button label=문서 필터 actionable=True
+342 62 44 44	id=documents.toolbar.upload role=button label=업로드 actionable=True
+25 795 77 53	id=house role=button label=홈 actionable=True
+94 795 77 53	id=pills role=button label=약 actionable=True
+163 795 77 53	id=plus.circle role=button label=측정값 추가 actionable=True
+231 795 77 53	id=sparkles role=button label=인사이트 actionable=True
+300 795 77 53	id=ellipsis role=button label=더 보기 actionable=True selected=True
+0 62 402 812	id=documents.upload.sheet role=other
+16 144 79 30	role=staticText label=문서 추가
+32 198 286 44	id=documents.upload.waiting role=staticText label=Arztbrief.pdf
+326 198 44 44	role=button label=삭제 actionable=True
+16 266 370 48	id=documents.upload.confirm role=button label=업로드 actionable=True
+177 87 47 25	role=staticText label=업로드 heading=True
+16 78 44 44	id=hl.sheet.close role=button label=닫기 actionable=True
+56 138 318 25	lines=1
+56 138 318 25	text=검색 lines=1
+152 188 120 19	text=문서를 불러오는 중 … lines=1
+185 71 32 25	text=문서 lines=1
+16 144 79 30	text=문서 추가 lines=1
+70 211 90 18	text=Arztbrief.pdf lines=1
+191 277 47 25	text=업로드 lines=1
+177 87 47 25	text=업로드 lines=1

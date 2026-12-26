@@ -1,0 +1,176 @@
+# englishDark
+0 0 402 874	id=documents.detail role=other
+16 128 370 198	id=documents.detail.preview.image role=image label=Document preview
+16 350 370 20	role=staticText label=Details heading=True
+32 394 24 14	role=staticText label=Title
+44 424 314 20	id=documents.detail.title role=textField label=Title value=Befund Knie actionable=True
+32 469 338 44	id=documents.detail.kind role=other
+32 482 35 18	role=staticText label=Type
+293 481 77 20	role=button label=Type value=Imaging actionable=True
+32 525 338 34	id=documents.detail.date role=other
+32 533 107 18	role=staticText label=Document date
+245 525 125 34	role=button label=Nov 12, 2026 actionable=True
+32 571 160 14	role=staticText label=Added Nov 12, 2026, 180 KB
+32 633 338 18	role=staticText label=Linked conditions heading=True
+32 675 122 22	role=other label=Kniebeschwerden
+32 706 338 44	id=documents.detail.linkCondition role=button label=Link actionable=True
+32 790 338 44	id=visits.suggestion role=other
+32 803 107 18	role=staticText label=Belongs to visit
+312 802 58 20	role=button label=Belongs to visit value=None actionable=True
+152 74 97 20	role=staticText label=Befund Knie heading=True
+16 62 44 44	id=BackButton role=button label=Back actionable=True
+342 62 44 44	id=documents.detail.menu role=button label=More actionable=True
+32 152 338 44	role=button label=Kniebeschwerden actionable=True selected=True
+32 212 338 44	role=button label=Heuschnupfen actionable=True
+131 90 140 20	role=staticText label=Linked conditions heading=True
+16 78 44 44	id=hl.sheet.close role=button label=Cancel actionable=True
+342 78 44 44	id=hl.sheet.confirm role=button label=Save actionable=True
+16 350 370 20	text=Details lines=1
+32 394 24 14	text=Title lines=1
+44 424 314 20	text=Befund Knie lines=1
+32 482 35 18	text=Type lines=1
+293 481 61 20	text=Imaging lines=1
+32 533 107 18	text=Document date lines=1
+257 532 101 20	text=Nov 12, 2026 lines=1
+32 571 160 14	text=Added Nov 12, 2026, 180 KB lines=1
+32 633 338 18	text=Linked conditions lines=1
+40 679 106 14	text=Kniebeschwerden lines=1
+70 719 29 18	text=Link lines=1
+32 803 107 18	text=Belongs to visit lines=1
+312 802 42 20	text=None lines=1
+152 74 97 20	text=Befund Knie lines=1
+68 165 127 18	text=Kniebeschwerden lines=1
+68 225 103 18	text=Heuschnupfen lines=1
+131 90 140 20	text=Linked conditions lines=1
+# germanLargestFont
+0 0 402 874	id=documents.detail role=other
+16 25 370 198	id=documents.detail.preview.image role=image label=Dokumentvorschau
+16 247 370 35	role=staticText label=Details heading=True
+32 306 45 29	role=staticText label=Titel
+44 351 314 35	id=documents.detail.title role=textField label=Titel value=Befund Knie actionable=True
+32 409 338 69	id=documents.detail.kind role=other
+32 409 44 32	role=staticText label=Typ
+32 446 168 32	role=button label=Typ value=Bildgebung actionable=True
+32 490 338 79	id=documents.detail.date role=other
+32 490 201 32	role=staticText label=Dokumentdatum
+32 526 193 43	role=button label=12. Nov. 2026 actionable=True
+32 581 338 61	role=staticText label=Hinzugefügt am 12. Nov. 2026, 180 KB
+32 690 313 32	role=staticText label=Verknüpfte Erkrankungen heading=True
+32 746 213 37	role=other label=Kniebeschwerden
+32 791 338 83	id=documents.detail.linkCondition role=button label=Verknüpfen actionable=True
+32 914 338 69	id=visits.suggestion role=other
+32 914 206 32	role=staticText label=Gehört zu Termin
+32 950 107 32	role=button label=Gehört zu Termin value=Keiner actionable=True
+152 74 97 20	role=staticText label=Befund Knie heading=True
+16 62 44 44	id=BackButton role=button label=Zurück actionable=True
+342 62 44 44	id=documents.detail.menu role=button label=Mehr actionable=True
+32 152 338 44	role=button label=Kniebeschwerden actionable=True selected=True
+32 212 338 44	role=button label=Heuschnupfen actionable=True
+145 90 112 20	role=staticText label=Erkrankungen heading=True
+16 78 44 44	id=hl.sheet.close role=button label=Abbrechen actionable=True
+342 78 44 44	id=hl.sheet.confirm role=button label=Speichern actionable=True
+16 247 370 35	text=Details lines=1
+32 306 45 29	text=Titel lines=1
+44 351 314 35	text=Befund Knie lines=1
+32 409 44 32	text=Typ lines=1
+32 446 140 32	text=Bildgebung lines=1
+32 490 201 32	text=Dokumentdatum lines=1
+44 530 169 35	text=12. Nov. 2026 lines=1
+32 581 338 61	text=Hinzugefügt am 12. Nov. 2026, 180 KB lines=2
+32 690 313 32	text=Verknüpfte Erkrankungen lines=1
+40 750 197 29	text=Kniebeschwerden lines=1
+32 842 138 32	text=Verknüpfen lines=1
+32 914 206 32	text=Gehört zu Termin lines=1
+32 950 79 32	text=Keiner lines=1
+152 74 97 20	text=Befund Knie lines=1
+84 158 215 32	text=Kniebeschwerden lines=1
+84 218 176 32	text=Heuschnupfen lines=1
+145 90 112 20	text=Erkrankungen lines=1
+# germanLight
+0 0 402 874	id=documents.detail role=other
+16 128 370 198	id=documents.detail.preview.image role=image label=Dokumentvorschau
+16 350 370 20	role=staticText label=Details heading=True
+32 394 24 14	role=staticText label=Titel
+44 424 314 20	id=documents.detail.title role=textField label=Titel value=Befund Knie actionable=True
+32 469 338 44	id=documents.detail.kind role=other
+32 482 26 18	role=staticText label=Typ
+267 481 103 20	role=button label=Typ value=Bildgebung actionable=True
+32 525 338 34	id=documents.detail.date role=other
+32 533 116 18	role=staticText label=Dokumentdatum
+241 525 129 34	role=button label=12. Nov. 2026 actionable=True
+32 571 217 14	role=staticText label=Hinzugefügt am 12. Nov. 2026, 180 KB
+32 633 338 18	role=staticText label=Verknüpfte Erkrankungen heading=True
+32 675 122 22	role=other label=Kniebeschwerden
+32 706 338 44	id=documents.detail.linkCondition role=button label=Verknüpfen actionable=True
+32 790 338 44	id=visits.suggestion role=other
+32 803 122 18	role=staticText label=Gehört zu Termin
+305 802 65 20	role=button label=Gehört zu Termin value=Keiner actionable=True
+152 74 97 20	role=staticText label=Befund Knie heading=True
+16 62 44 44	id=BackButton role=button label=Zurück actionable=True
+342 62 44 44	id=documents.detail.menu role=button label=Mehr actionable=True
+32 152 338 44	role=button label=Kniebeschwerden actionable=True selected=True
+32 212 338 44	role=button label=Heuschnupfen actionable=True
+145 90 112 20	role=staticText label=Erkrankungen heading=True
+16 78 44 44	id=hl.sheet.close role=button label=Abbrechen actionable=True
+342 78 44 44	id=hl.sheet.confirm role=button label=Speichern actionable=True
+16 350 370 20	text=Details lines=1
+32 394 24 14	text=Titel lines=1
+44 424 314 20	text=Befund Knie lines=1
+32 482 26 18	text=Typ lines=1
+267 481 86 20	text=Bildgebung lines=1
+32 533 116 18	text=Dokumentdatum lines=1
+253 532 105 20	text=12. Nov. 2026 lines=1
+32 571 217 14	text=Hinzugefügt am 12. Nov. 2026, 180 KB lines=1
+32 633 338 18	text=Verknüpfte Erkrankungen lines=1
+40 679 106 14	text=Kniebeschwerden lines=1
+70 719 82 18	text=Verknüpfen lines=1
+32 803 122 18	text=Gehört zu Termin lines=1
+305 802 49 20	text=Keiner lines=1
+152 74 97 20	text=Befund Knie lines=1
+68 165 127 18	text=Kniebeschwerden lines=1
+68 225 103 18	text=Heuschnupfen lines=1
+145 90 112 20	text=Erkrankungen lines=1
+# koreanLight
+0 0 402 874	id=documents.detail role=other
+16 128 370 198	id=documents.detail.preview.image role=image label=문서 미리보기
+16 350 370 25	role=staticText label=세부 정보 heading=True
+32 399 23 18	role=staticText label=제목
+44 433 314 20	id=documents.detail.title role=textField label=제목 value=Befund Knie actionable=True
+32 477 338 44	id=documents.detail.kind role=other
+32 488 28 22	role=staticText label=종류
+287 487 83 25	role=button label=종류 value=영상 검사 actionable=True
+32 533 338 34	id=documents.detail.date role=other
+32 539 59 22	role=staticText label=문서 날짜
+221 533 149 34	role=button label=2026년 11월 12일 actionable=True
+32 579 167 18	role=staticText label=추가: 2026년 11월 12일, 180 KB
+32 645 338 22	role=staticText label=연결된 질환 heading=True
+32 691 122 22	role=other label=Kniebeschwerden
+32 722 338 44	id=documents.detail.linkCondition role=button label=연결 actionable=True
+32 806 338 44	id=visits.suggestion role=other
+32 817 59 22	role=staticText label=관련 진료
+322 815 48 25	role=button label=관련 진료 value=없음 actionable=True
+152 74 97 20	role=staticText label=Befund Knie heading=True
+16 62 44 44	id=BackButton role=button label=뒤로 actionable=True
+342 62 44 44	id=documents.detail.menu role=button label=더 보기 actionable=True
+32 152 338 44	role=button label=Kniebeschwerden actionable=True selected=True
+32 212 338 44	role=button label=Heuschnupfen actionable=True
+160 87 83 25	role=staticText label=연결된 질환 heading=True
+16 78 44 44	id=hl.sheet.close role=button label=취소 actionable=True
+342 78 44 44	id=hl.sheet.confirm role=button label=저장 actionable=True
+16 350 370 25	text=세부 정보 lines=1
+32 399 23 18	text=제목 lines=1
+44 433 314 20	text=Befund Knie lines=1
+32 488 28 22	text=종류 lines=1
+287 487 67 25	text=영상 검사 lines=1
+32 539 59 22	text=문서 날짜 lines=1
+233 538 125 25	text=2026년 11월 12일 lines=1
+32 579 167 18	text=추가: 2026년 11월 12일, 180 KB lines=1
+32 645 338 22	text=연결된 질환 lines=1
+40 695 106 14	text=Kniebeschwerden lines=1
+70 733 28 22	text=연결 lines=1
+32 817 59 22	text=관련 진료 lines=1
+322 815 32 25	text=없음 lines=1
+152 74 97 20	text=Befund Knie lines=1
+68 165 127 18	text=Kniebeschwerden lines=1
+68 225 103 18	text=Heuschnupfen lines=1
+160 87 83 25	text=연결된 질환 lines=1

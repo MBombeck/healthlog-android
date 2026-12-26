@@ -127,9 +127,9 @@ class PersonalRecordsStoreEnrichmentTests {
         assertEquals(1, slice.peakIndex)
     }
 
-    /** The page passes `Calendar.current`: a week begins where the phone begins it, whatever the account says. */
+    /** A week begins where the account begins it, whatever the phone says. */
     @Test
-    fun `the week of a record is the week of the phone`() = runBlocking {
+    fun `the week of a record is the week of the account`() = runBlocking {
         val locale = Locale.getDefault()
         val defaults = UserDefaults.standard
         try {
@@ -138,8 +138,7 @@ class PersonalRecordsStoreEnrichmentTests {
             HLWeekStart.record(HLWeekStart.saturday)
             // A Sunday, and today is the Tuesday after. The account cuts on the Saturday before both, the phone on the Monday between them.
             val sunday = record("sunday", "WEIGHT", 78.0, daysAgo(2))
-            assertEquals(TimeBucket.month, enrich(sunday, previous = null).bucket)
-            assertEquals("the default still follows the account", TimeBucket.week, TimeBucket.classify(achievedAt = sunday.achievedAt, now = now, calendar = calendar))
+            assertEquals(TimeBucket.week, enrich(sunday, previous = null).bucket)
         } finally {
             Locale.setDefault(locale)
             UserDefaults.standard = defaults
@@ -161,18 +160,13 @@ class PersonalRecordsStoreEnrichmentTests {
         }
     }
 
-    /** The Friday after New Year: Monday is of this week, and of the old year. iOS 1.7 shows it under "This year". */
+    /** The Friday after New Year: Monday is of this week, and of the old year. */
     @Test
     fun `a week that began in december does not take it into the new year`() {
         val friday = Instant.parse("2027-01-01T12:00:00Z")
         val monday = Instant.parse("2026-12-28T12:00:00Z")
         val shown = TimeBucket.entries.filter { it.includes(achievedAt = monday, now = friday, calendar = calendar, firstWeekday = 2) }
         assertEquals(listOf(TimeBucket.week, TimeBucket.allTime), shown)
-    }
-
-    @Test
-    fun timeBucketInclusion() {
-        for (window in TimeBucket.entries) for (record in TimeBucket.entries) assertEquals("$window $record", record <= window, window.includes(record))
     }
 
     @Test

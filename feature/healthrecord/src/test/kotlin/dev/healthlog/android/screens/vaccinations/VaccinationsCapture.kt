@@ -4,6 +4,7 @@ import androidx.compose.ui.test.junit4.ComposeContentTestRule
 import dev.healthlog.android.designsystem.HLNavigationPage
 import dev.healthlog.android.designsystem.PushedPage
 import dev.healthlog.android.designsystem.localizedString
+import dev.healthlog.android.models.VaccinationPermissions
 import dev.healthlog.android.screens.HealthRecordCapture
 import dev.healthlog.android.screens.HealthRecordWorld
 import dev.healthlog.android.screens.press

@@ -79,8 +79,8 @@ data class MoodTagCategoryDTO(
     val localizedLabel: String
         get() = when {
             custom && !label.isNullOrEmpty() -> label
-            !labelKey.isNullOrEmpty() -> MoodTagCatalogL10n.resolve(labelKey)
-            else -> label ?: key
+            !labelKey.isNullOrEmpty() -> MoodTagCatalogL10n.known(labelKey) ?: label ?: ServerName.readable(labelKey)
+            else -> label ?: ServerName.readable(key)
         }
 
     val sfSymbol: String
@@ -147,12 +147,10 @@ data class MoodTagDTO(
     val localizedLabel: String
         get() {
             if (custom && !label.isNullOrEmpty()) return label
-            val canonicalKey = if (isRated) MoodTagCatalog.ratedFactorLabelKey[key] else null
-            if (canonicalKey != null) {
-                val viaLabelKey = MoodTagCatalogL10n.resolve(labelKey)
-                return if (viaLabelKey != labelKey && "." !in viaLabelKey) viaLabelKey else MoodTagCatalogL10n.resolve(canonicalKey)
-            }
-            return MoodTagCatalogL10n.resolve(labelKey)
+            if (custom) return localized("mood.tag.customFallback")
+            val canonical = if (isRated) MoodTagCatalog.ratedFactorLabelKey[key]?.let(MoodTagCatalogL10n::known) else null
+            // A tag nobody has named stays readable: someone may have used it.
+            return ServerName.shown(own = MoodTagCatalogL10n.known(labelKey) ?: canonical, label = label) ?: ServerName.readable(labelKey.ifEmpty { key })
         }
 
     val sfSymbol: String

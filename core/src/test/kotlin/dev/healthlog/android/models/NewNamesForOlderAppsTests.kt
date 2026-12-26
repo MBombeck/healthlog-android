@@ -51,4 +51,16 @@ class NewNamesForOlderAppsTests {
         assertNull(ServerName.kind("SOME_FUTURE_NAME"))
         assertEquals(MetricKind.restingHeartRate, ServerName.kind("RESTING_HEART_RATE"))
     }
+
+    @Test
+    fun `a tag or a group this app has no words for carries the ones of the server, else its key`() {
+        fun tag(label: String? = null, key: String = "k", labelKey: String = "mood.tag.night_shift") = MoodTagDTO(key, labelKey, icon = null, label = label).localizedLabel
+        assertEquals("Nightshift", tag(label = "Nightshift"))
+        assertEquals("Night shift", tag())
+        assertEquals("Late walk", tag(key = "late_walk", labelKey = ""))
+        fun group(label: String?, labelKey: String?) = MoodTagCategoryDTO("home_office", labelKey, label, icon = null, tags = emptyList()).localizedLabel
+        assertEquals("Work from home", group("Work from home", "mood.category.home_office"))
+        assertEquals("Home office", group(null, "mood.category.home_office"))
+        assertEquals("Home office", group(null, null))
+    }
 }

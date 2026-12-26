@@ -53,12 +53,9 @@ enum class TimeBucket(override val rawValue: String) : RawRepresentable {
             week -> "records.bucket.week"
         }
 
-    /** A wide window holds the narrow ones, as long as nothing began in between; see [includes] with a day. */
-    fun includes(recordBucket: TimeBucket): Boolean = recordBucket <= this
-
     /**
      * Whether a day falls into this window. Asked of the day itself: a week can
-     * begin in the old year, and iOS 1.7 shows its December under "This year".
+     * begin in the old year, and its December is not "This year".
      */
     fun includes(
         achievedAt: Instant,
@@ -140,3 +137,5 @@ object MetricTypeKindResolver {
 }
 
 // omitted: PersonalRecordKindTint, color: one colour for every kind; the card names it when its screen comes
+// inlined: buckets: TimeBucket.includes, asked of the day when the filter is
+// inlined: narrowest: TimeBucket.classify

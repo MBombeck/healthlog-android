@@ -1,8 +1,5 @@
 package dev.healthlog.android.screens.shared
 
-import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.key
@@ -12,21 +9,17 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
-import dev.healthlog.android.designsystem.HLButton
+import dev.healthlog.android.designsystem.HLBlockFailure
 import dev.healthlog.android.designsystem.HLCard
 import dev.healthlog.android.designsystem.HLCardLayout
-import dev.healthlog.android.designsystem.HLControlWord
 import dev.healthlog.android.designsystem.HLDateFormat
-import dev.healthlog.android.designsystem.HLEmptyNote
 import dev.healthlog.android.designsystem.HLRow
 import dev.healthlog.android.designsystem.HLRowGlyph
-import dev.healthlog.android.designsystem.HLSpace
 import dev.healthlog.android.designsystem.HlRowLink
 import dev.healthlog.android.designsystem.localizedString
 import dev.healthlog.android.models.RelatedLink
 import dev.healthlog.android.util.CalendarDate
 import dev.healthlog.android.util.HLError
-import dev.healthlog.android.util.Task
 import dev.healthlog.android.util.localized
 import java.time.Instant
 import java.time.OffsetDateTime
@@ -136,10 +129,7 @@ fun RelatedRecordsLoadedSection(model: RelatedRecordsModel, open: (RelatedLink) 
         RelatedRecordsModel.State.Idle -> Unit
         is RelatedRecordsModel.State.Loaded -> RelatedRecordsSection(state.links, open)
         RelatedRecordsModel.State.Failed -> HLCard(localizedString("related.title")) {
-            Column(Modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(HLSpace.sm)) {
-                HLEmptyNote(localizedString("related.loadFailed"))
-                HLButton(HLControlWord.retry.text, Modifier.testTag("related.retry"), variant = HLButton.Variant.secondary) { Task { model.reload() } }
-            }
+            HLBlockFailure(message = localizedString("related.loadFailed"), retryIdentifier = "related.retry") { model.reload() }
         }
     }
 }

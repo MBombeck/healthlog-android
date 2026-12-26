@@ -3,6 +3,7 @@ package dev.healthlog.android.stores
 import dev.healthlog.android.Answer
 import dev.healthlog.android.World
 import dev.healthlog.android.models.seizures.SeizureEventWrite
+import dev.healthlog.android.models.seizures.SeizureRescueDoseDTO
 import dev.healthlog.android.repositories.RecordRepositoryTest
 import dev.healthlog.android.repositories.SeizuresRepository
 import java.time.Duration
@@ -163,5 +164,16 @@ class SeizureOlderEventsTests : RecordRepositoryTest() {
         assertFalse(store.olderTruncated)
         store.loadOlder()
         assertTrue(store.olderTruncated)
+    }
+
+    /** The answer to an earlier delete may have been lost. */
+    @Test
+    fun `a rescue dose that is gone already counts as deleted, any other refusal does not`() = main.run {
+        val dose = SeizureRescueDoseDTO(id = "dose-1", eventId = "e-new", medicationName = "Rescue", givenAt = "2026-11-25T08:05:00.000Z")
+        var status = 404
+        server.answer = { if (it.method == "DELETE") Answer.refusal(status, "refused") else diary(recent) }
+        assertTrue(store().deleteRescueDose(dose))
+        status = 500
+        assertFalse(store().deleteRescueDose(dose))
     }
 }

@@ -5841,6 +5841,52 @@
    "width": 125
   }
  },
+ "doc.on.clipboard": {
+  "bold": {
+   "baseline": 36.5,
+   "height": 144,
+   "ink": [
+    13,
+    8,
+    118,
+    135
+   ],
+   "width": 130
+  },
+  "medium": {
+   "baseline": 35.5,
+   "height": 141.5,
+   "ink": [
+    13,
+    8,
+    115,
+    133
+   ],
+   "width": 127
+  },
+  "regular": {
+   "baseline": 34.5,
+   "height": 140,
+   "ink": [
+    13,
+    8,
+    113,
+    131
+   ],
+   "width": 125
+  },
+  "semibold": {
+   "baseline": 36,
+   "height": 142.5,
+   "ink": [
+    13,
+    8,
+    116,
+    134
+   ],
+   "width": 128
+  }
+ },
  "doc.on.doc": {
   "bold": {
    "baseline": 36.5,

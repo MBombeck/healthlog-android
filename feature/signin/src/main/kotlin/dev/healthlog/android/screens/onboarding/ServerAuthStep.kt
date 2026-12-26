@@ -209,7 +209,7 @@ fun ServerAuthStep(
 @Composable
 private fun InviteBanner() = HLCard(modifier = Modifier.padding(horizontal = HLSpace.xl).testTag("onboarding.inviteBanner").semantics(mergeDescendants = true) {}) {
     Row(Modifier.fillMaxWidth(), Arrangement.spacedBy(HLSpace.sm), Alignment.CenterVertically) {
-        Image("envelope.badge.person.crop.fill", Font.hlHeadline, HLText.primary)
+        Image("envelope.badge.person.crop.fill", font = Font.hlHeadline, foregroundStyle = HLText.primary)
         Column(Modifier.weight(1f), Arrangement.spacedBy(HLSpace.xxs)) {
             Text(localizedString("onboarding.invite.banner.title"), font = Font.hlHeadline, foregroundStyle = HLText.primary)
             Text(localizedString("onboarding.invite.banner.subtitle"), font = Font.hlCaption, foregroundStyle = HLText.secondary)

@@ -75,11 +75,11 @@ class DayWeatherTests : HealthRecordTest() {
     }
 
     @Test
-    fun `what stands out is said in the order of the web, a pollen without a name as it came`() {
+    fun `what stands out is said in the order of the web, a pollen without a name is left out`() {
         val lines = EnvironmentMovementSection.weatherFlags(DayWeather(flags = DayWeather.Flags(hotNight = true, veryPoorAir = true, highPollen = listOf("grass", "cedar"))))
         assertEquals(3, lines.size)
         assertEquals(localized("environment.weather.flag.hotNight") to localized("environment.weather.flag.veryPoorAir"), lines.first() to lines.last())
-        assertTrue(lines[1], "cedar" in lines[1] && localized("environment.weather.pollen.grass") in lines[1])
+        assertEquals(localized("environment.weather.flag.highPollen %@", localized("environment.weather.pollen.grass")), lines[1])
     }
 
     @Test

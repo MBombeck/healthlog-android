@@ -128,8 +128,7 @@ class PersonalRecordsStore(
             calendar: Calendar = Calendar.current,
         ): PersonalRecord {
             val kind = MetricTypeKindResolver.kind(forMetricType = record.metricType)
-            // Swift passes `Calendar.current`: the page cuts its weeks like the phone, not like the account.
-            val bucket = TimeBucket.classify(achievedAt = record.achievedAt, now = now, calendar = calendar, firstWeekday = TimeBucket.deviceFirstWeekday)
+            val bucket = TimeBucket.classify(achievedAt = record.achievedAt, now = now, calendar = calendar)
             val sparkline = kind?.let { provider?.sparkline(`for` = it, endingAt = record.achievedAt) } ?: PersonalRecordsSparklineSnapshot.empty
             return PersonalRecord(
                 id = record.id,

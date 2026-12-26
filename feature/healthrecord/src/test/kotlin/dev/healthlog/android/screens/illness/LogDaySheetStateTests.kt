@@ -42,7 +42,7 @@ class LogDaySheetStateTests : HealthRecordTest() {
     fun `a fever nobody touched goes back as it is stored`() = onMain {
         answers(log(fever = "38.256"))
         val state = open()
-        assertEquals("38.26", state.feverText)
+        assertEquals("38.3", state.feverText)
         assertTrue(state.save(onSaved = null))
         assertTrue(sent(), "\"feverC\":38.256" in sent())
     }

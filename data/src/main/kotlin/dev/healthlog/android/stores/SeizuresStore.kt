@@ -317,7 +317,14 @@ class SeizuresStore internal constructor(
     suspend fun setRescueEffect(effect: SeizureRescueEffect, dose: SeizureRescueDoseDTO): Boolean =
         mutate { repository.updateRescueDose(dose.eventId, dose.id, SeizureRescueDosePatch(effect = effect)) } != null
 
-    suspend fun deleteRescueDose(dose: SeizureRescueDoseDTO): Boolean = mutate { repository.deleteRescueDose(dose.eventId, dose.id) } != null
+    suspend fun deleteRescueDose(dose: SeizureRescueDoseDTO): Boolean = mutate {
+        try {
+            repository.deleteRescueDose(dose.eventId, dose.id)
+        } catch (failure: HLError.Server) {
+            // Gone already: an earlier delete whose answer was lost.
+            if (failure.status != 404) throw failure
+        }
+    } != null
 
     suspend fun createType(write: SeizureTypeWrite): SeizureTypeDTO? = mutate { repository.createType(write) }
 

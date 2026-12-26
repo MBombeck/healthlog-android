@@ -204,7 +204,7 @@ class MedicationDetail150Tests {
     @Test
     fun `plans with different amounts stand on a line each`() {
         fun entry(hour: Int, dose: String? = null, units: Double? = null) =
-            ScheduleEntry(cadence = Cadence.Daily, timesOfDay = listOf(TimeOfDay(hour, 0)), windowStart = TimeOfDay(hour, 0), dose = dose, resolvedUnitsPerDose = units)
+            ScheduleEntry(cadence = Cadence.Daily, timesOfDay = listOf(TimeOfDay(hour, 0)), windowStart = TimeOfDay(hour, 0), dose = dose, unitsPerDose = units, resolvedUnitsPerDose = units)
         fun line(vararg entries: ScheduleEntry) =
             MedicationPlanText.line(Medication(id = "m", name = "Ramipril", dose = "10 mg", schedule = MedicationSchedule(entries = entries.toList())))?.normal()
         assertEquals("Daily 8:00 AM: 5 mg\nDaily 8:00 PM: 10 mg", line(entry(8, dose = "5 mg"), entry(20)))

@@ -83,6 +83,18 @@ class MedicationSlotDoseTests {
     }
 
     @Test
+    fun `who set no number for any time reads the text of the medication`() {
+        val text = MedicationDoseText.shown("2 tablets")
+        // The number of the medication is one, often only the default, and the server hands it down to the plan.
+        val served = plan().copy(resolvedUnitsPerDose = 1.0)
+        for (plan in listOf(plan(), served)) assertEquals(text, medication(plan, dose = "2 tablets").at(at(22)))
+        val beside = medication(served, plan(TimeOfDay(20, 0), dose = "5 mg", units = 3.0), dose = "2 tablets")
+        assertEquals("a number beside a text of its own changes nothing", text, beside.at(at(22)))
+        val one = medication(served, plan(TimeOfDay(20, 0), units = 2.0), dose = "2 tablets")
+        assertEquals("one number set is enough to doubt it", other, one.at(at(22)))
+    }
+
+    @Test
     fun `a text of the plan that its own number contradicts is not shown`() {
         assertEquals(other, medication(plan(dose = "1 tablets", units = 2.0)).at(at(22)))
         assertEquals(MedicationDoseText.shown("2 tablets"), medication(plan(dose = "2 tablets", units = 2.0)).at(at(22)))

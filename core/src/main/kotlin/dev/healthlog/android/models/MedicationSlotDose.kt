@@ -27,11 +27,12 @@ data class PlannedDose(val text: String, val stored: String) {
  * The order is the same in every client:
  * 1. Where plans with different amounts meet, none is named.
  * 2. A plan with a dose of its own names that, unless its own number of units says something else ("1 tablets", two units).
- * 3. Where the medication counts its units itself ("1 tablets", one unit a dose), the number of the plan is named.
- * 4. Plans without a text of their own take what the medication says while they all take the same number, and that is
+ * 3. While no plan without a text has a number of its own, they all take what the medication says, whatever it counts.
+ * 4. Where the medication counts its units itself ("1 tablets", one unit a dose), the number of the plan is named.
+ * 5. Plans without a text of their own take what the medication says while they all take the same number, and that is
  *    the one of the medication or the one of every plan: "10 mg" can be two tablets of 5 mg everywhere. Never where the
  *    text itself counts another number.
- * 5. Anything else is another amount, and which one stands in the plan. Strength is never worked out.
+ * 6. Anything else is another amount, and which one stands in the plan. Strength is never worked out.
  */
 object MedicationSlotDose {
     /** [slot]: the time of the dose, on the clock of [zone]. Null asks for the medication as a whole. */
@@ -55,6 +56,10 @@ object MedicationSlotDose {
             val counted = MedicationDoseText.split(entry.dose)?.first?.value
             return if (own != null && counted != null && !isSame(own, counted)) hint else named(entry.dose)
         }
+        val plans = plans(medication)
+        val silent = plans.filter { it.dose.isNullOrBlank() }
+        // The raw choice, not what the server made of it: who set nothing for a time is never sent to look it up.
+        if (silent.all { it.unitsPerDose == null }) return named(medication.dose)
         val units = units(entry, medication)
         val (amount, unit) = MedicationDoseText.split(medication.dose) ?: (null to null)
         val usual = medication.effectiveUnitsPerDose
@@ -62,9 +67,8 @@ object MedicationSlotDose {
             if (isSame(units, usual)) return named(medication.dose)
             return "${MedicationUnitsPerDose.from(units).label}\u00A0${unit.label(isOne = units <= 1)}".let { PlannedDose(it, stored = it) }
         }
-        val plans = plans(medication)
         fun List<ScheduleEntry>.allTakeIt() = all { isSame(units(it, medication), units) }
-        val isThatOfTheMedication = plans.filter { it.dose.isNullOrBlank() }.allTakeIt() && (isSame(units, usual) || plans.allTakeIt()) &&
+        val isThatOfTheMedication = silent.allTakeIt() && (isSame(units, usual) || plans.allTakeIt()) &&
             (amount == null || isSame(amount.value, units))
         return if (isThatOfTheMedication) named(medication.dose) else hint
     }

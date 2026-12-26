@@ -14,6 +14,7 @@
 </p>
 
 <p align="center">
+  <a href="https://github.com/MBombeck/healthlog-android/releases/latest"><img src="https://img.shields.io/github/v/release/MBombeck/healthlog-android?sort=semver&color=success&cacheSeconds=60" alt="Latest release" /></a>
   <img src="https://img.shields.io/badge/Android-9%2B-3DDC84?logo=android&logoColor=white" alt="Android 9 or later" />
   <img src="https://img.shields.io/badge/Kotlin-Jetpack%20Compose-7F52FF?logo=kotlin&logoColor=white" alt="Kotlin and Jetpack Compose" />
   <img src="https://img.shields.io/badge/Health%20Connect-35%20types-4285F4" alt="Health Connect sync for 35 data types" />
@@ -21,6 +22,7 @@
 </p>
 
 <p align="center">
+  <a href="https://github.com/MBombeck/healthlog-android/releases/latest/download/healthlog-android.apk"><strong>Download latest APK</strong></a> |
   <a href="https://healthlog.dev">Website</a> |
   <a href="https://demo.healthlog.dev">Live Demo</a> |
   <a href="https://docs.healthlog.dev">Documentation</a> |
@@ -64,9 +66,9 @@ HealthLog is a personal health record-keeping and wellness tool. It is not a med
 
 The app is in early testing on real Android hardware before its public Google Play release:
 
+- **Direct APK and Obtainium:** Download the newest signed release directly at [releases/latest/download/healthlog-android.apk](https://github.com/MBombeck/healthlog-android/releases/latest/download/healthlog-android.apk) with its checksum next to it ([healthlog-android.apk.sha256](https://github.com/MBombeck/healthlog-android/releases/latest/download/healthlog-android.apk.sha256)). [Obtainium](https://github.com/ImranR98/Obtainium) can follow this repository and install updates automatically. Signing certificate SHA-256: `f70d98e4a6ef4b675c560f9a5af18687286bb576725bc24641db1b3a6c28d89d`.
 - **Google Play closed test (testers wanted):** Google Play requires at least 12 closed testers opted in for 14 consecutive days before a personal developer account can publish publicly. If you have an Android phone (especially Samsung, Xiaomi, Pixel, OnePlus, or GrapheneOS) and want to help test medication reminders and Health Connect sync in daily use, leave a comment in the [HealthLog discussions](https://github.com/MBombeck/HealthLog/discussions) or write to [marc@healthlog.dev](mailto:marc@healthlog.dev) with your Play Store Google account email.
-- **Direct APK and Obtainium:** Signed release APKs will be published under [Releases](https://github.com/MBombeck/healthlog-android/releases) with SHA-256 checksums so [Obtainium](https://github.com/ImranR98/Obtainium) can track updates automatically.
-- **Build from source:** You can build and install a debug or release APK directly from this repository today (see [Building from source](#building-from-source)).
+- **Build from source:** You can also build a debug or release APK directly from this repository (see [Building from source](#building-from-source)).
 
 ## Try it with the demo
 

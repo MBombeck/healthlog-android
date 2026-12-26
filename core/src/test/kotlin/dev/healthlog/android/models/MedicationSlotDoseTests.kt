@@ -146,6 +146,17 @@ class MedicationSlotDoseTests {
     }
 
     @Test
+    fun `where every plan counts from the last dose an additional one is theirs`() {
+        fun rolling(dose: String? = null, units: Double? = null) = plan(cadence = Cadence.Rolling(3), dose = dose, units = units)
+        assertEquals("5 mg", medication(rolling(dose = "5 mg")).unplanned.stored)
+        assertEquals("5 mg", medication(rolling(dose = "5 mg"), rolling(dose = "5 mg")).unplanned.stored)
+        val different = medication(rolling(dose = "5 mg"), rolling(dose = "20 mg")).unplanned
+        assertEquals(listOf(seePlan, ""), listOf(different.text, different.stored))
+        assertEquals("not beside a plan with fixed times", "10 mg", medication(rolling(dose = "5 mg"), plan(dose = "20 mg")).unplanned.stored)
+        assertEquals("a row as needed comes first", "7 mg", medication(rolling(dose = "5 mg"), asNeeded(dose = "7 mg")).unplanned.stored)
+    }
+
+    @Test
     fun `rows as needed that do not agree leave the field empty`() {
         for (second in listOf(asNeeded(dose = "20 mg"), asNeeded(dose = "5 mg", units = 2.0), asNeeded())) {
             val dose = medication(asNeeded(dose = "5 mg"), second).unplanned

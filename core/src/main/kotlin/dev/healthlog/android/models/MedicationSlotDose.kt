@@ -34,7 +34,7 @@ data class PlannedDose(val text: String, val stored: String) {
  *    text itself counts another number.
  * 6. Anything else is another amount, and which one stands in the plan. Strength is never worked out.
  *
- * A dose without a time in the plan is [unplanned]: it never takes the amount of a fixed plan.
+ * A dose without a time in the plan is [unplanned]: it never takes the amount of a plan with fixed times.
  */
 object MedicationSlotDose {
     /** [slot]: the time of the dose, on the clock of [zone]. Null asks for the medication as a whole. */
@@ -52,10 +52,12 @@ object MedicationSlotDose {
 
     /**
      * A dose without a time in the plan: what the rows "as needed" say, also beside fixed plans, and without any what the
-     * medication says. Rows that do not agree name nothing, and the field stays empty.
+     * medication says. Rows that do not agree name nothing, and the field stays empty. Where every plan counts from the
+     * last dose, each one taken is a dose of theirs, an additional one too.
      */
     fun unplanned(medication: Medication): PlannedDose {
-        val rows = asNeeded(medication).distinctBy { it.dose?.trim().orEmpty() to MedicationUnitsPerDose.from(units(it, medication)) }
+        val meant = asNeeded(medication).ifEmpty { plans(medication).takeIf { plans -> plans.all { it.cadence is Cadence.Rolling } }.orEmpty() }
+        val rows = meant.distinctBy { it.dose?.trim().orEmpty() to MedicationUnitsPerDose.from(units(it, medication)) }
         return when (rows.size) {
             0 -> named(medication.dose)
             1 -> of(rows.single(), medication)

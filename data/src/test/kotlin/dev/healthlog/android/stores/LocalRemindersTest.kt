@@ -168,8 +168,8 @@ class LocalRemindersTest {
         "/api/medications/med-1/intake" -> if (isDown) Answer(503) else Answer.data("""{"events":[],"meta":{"total":0,"limit":25,"offset":0}}""")
         "/api/medications" -> if (request.method == "POST") {
             Answer.data("""{"id":"med-2","name":"Magnesium","dose":"300 mg","active":true,"schedules":[]}""")
-        } else if (listIsDown || listStatus != 503) {
-            Answer(listStatus)
+        } else if (listIsDown || listRefusal != Answer(503)) {
+            listRefusal
         } else {
             listGate?.await(5, TimeUnit.SECONDS)
             Answer.data("""[{"id":"med-1","name":"Lisinopril","dose":"10 mg","active":true,"schedules":[{"windowStart":"08:00","windowEnd":"09:00","timesOfDay":["08:00"],"rrule":"FREQ=DAILY"}]}]""")
@@ -300,7 +300,7 @@ class LocalRemindersTest {
         val container = container()
         container.refreshForReminders()
         phone.told.clear()
-        listStatus = 403
+        listRefusal = Answer.refusal(403, "auth.forbidden")
         container.refreshForReminders()
         assertEquals(emptyList<String>(), phone.told.filter { it == "clear" })
         assertTrue("an empty plan reached them", phone.last?.medications?.isNotEmpty() != false)
@@ -310,8 +310,27 @@ class LocalRemindersTest {
         assertEquals(emptyList<Any>(), phone.last?.medications)
     }
 
+    /** A proxy answers for a server that starts anew. That is no word about the list, and nobody has "no medications yet". */
+    @Test
+    fun `a refusal that is not the server's own leaves the list and every alarm`() = onMain {
+        val container = container()
+        container.refreshForReminders()
+        for (answer in listOf(Answer(404, "<html><body>404 page not found</body></html>"), Answer(403, "Forbidden"), Answer(502, "<html>Bad Gateway</html>"))) {
+            phone.told.clear()
+            listRefusal = answer
+            container.refreshForReminders()
+            assertEquals("$answer", listOf("med-1"), container.medicationsStore.medications.map { it.id })
+            assertTrue("$answer: the page says that it is old", container.medicationsStore.isShowingStaleCache)
+            assertEquals("$answer", emptyList<String>(), phone.told.filter { it == "clear" })
+            assertEquals("$answer", listOf("med-1"), phone.last?.medications?.map { it.id })
+        }
+        listRefusal = Answer.refusal(404, "http.not_found")
+        container.refreshForReminders()
+        assertEquals("the server itself says so", emptyList<Any>(), container.medicationsStore.medications)
+    }
+
     @Volatile
-    private var listStatus = 503
+    private var listRefusal = Answer(503)
 
     /** The list could not be read, a new medication was entered, and the next start has no connection. */
     @Test

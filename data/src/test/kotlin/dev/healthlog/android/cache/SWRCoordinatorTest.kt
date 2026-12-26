@@ -155,7 +155,7 @@ class SWRCoordinatorTest {
     @Test
     fun `what the server denies leaves the phone`() = runBlocking {
         val denials = listOf(
-            HLError.Server(403, "auth.forbidden", "no"), HLError.Server(404, null, "gone"), HLError.Server(410, null, "gone"), HLError.ModuleDisabled("medications"),
+            HLError.Server(403, "auth.forbidden", "no"), HLError.Server(404, "http.not_found", "gone"), HLError.Server(410, "http.gone", "gone"), HLError.ModuleDisabled("medications"),
         )
         val ways: List<suspend (HLError) -> Any?> = listOf(
             { error -> swr.observe<List<String>>(key, forceRevalidate = true) { throw error }.toList().last().also { assertEquals(SWRState.Failed(error, lastKnown = null), it) } },
@@ -168,13 +168,23 @@ class SWRCoordinatorTest {
         }
     }
 
+    @Test
+    fun `a refusal without a code of the server leaves the row`() = runBlocking {
+        for (status in listOf(403, 404, 410, 502)) {
+            read("a")
+            swr.observe<List<String>>(key, forceRevalidate = true) { throw HLError.Server(status, null, "HTTP $status") }.toList()
+            runCatching { swr.fetchCachingFirst<List<String>>(key, forceRevalidate = true) { throw HLError.Server(status, null, "HTTP $status") } }
+            assertEquals("$status", listOf("a"), swr.peek<List<String>>(key)?.value)
+        }
+    }
+
     /** The page wrote what it knows better while the question was on its way. */
     @Test
     fun `a denial from before a change takes nothing`() = runBlocking {
         read("a")
         swr.observe<List<String>>(key, forceRevalidate = true) {
             swr.writeThrough(key, listOf("b"))
-            throw HLError.Server(404, null, "gone")
+            throw HLError.Server(404, "http.not_found", "gone")
         }.toList()
         assertEquals(listOf("b"), swr.peek<List<String>>(key)?.value)
     }

@@ -111,7 +111,10 @@ class VaccinationFollowUpTests : StoreTest() {
         assertEquals(localized("vaccinations.custom.nameTaken"), store.saveCustomVaccine(null, body, IdempotencyKey()))
         assertNotNull(store.deleteCustomVaccine(store.customVaccines.single()))
         assertEquals("a refusal keeps it", 1, store.customVaccines.size)
-        refusal = Answer(404, """{"data":null,"error":"gone"}""")
+        refusal = Answer(404, "<html>404 page not found</html>")
+        assertNotNull(store.deleteCustomVaccine(store.customVaccines.single()))
+        assertEquals("a proxy says nothing about it", 1, store.customVaccines.size)
+        refusal = Answer.refusal(404, "http.not_found")
         assertNull("gone already counts as removed", store.deleteCustomVaccine(store.customVaccines.single()))
         assertTrue(store.customVaccines.isEmpty())
     }

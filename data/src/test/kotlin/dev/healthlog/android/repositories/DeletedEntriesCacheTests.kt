@@ -108,8 +108,9 @@ class DeletedEntriesCacheTests : RecordRepositoryTest() {
     /** A refused or unanswered delete takes nothing: the entry is still there. */
     @Test
     fun `what was not deleted stays in the stored list`() = runBlocking<Unit> {
-        for (status in listOf(422, 503)) {
-            server.answer = { Answer(status, """{"data":null,"error":"no"}""") }
+        for (status in listOf(422, 503, 404)) {
+            // The 404 is the one of a proxy.
+            server.answer = { Answer(status, if (status == 404) "<html>404 page not found</html>" else """{"data":null,"error":"no"}""") }
             val shelf = SWRCache.makeInMemory(context)
             val (row, _) = list()
             shelf.write(recent, row.encodeToByteArray())

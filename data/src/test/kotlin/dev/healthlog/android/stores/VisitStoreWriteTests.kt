@@ -113,7 +113,7 @@ class VisitStoreWriteTests {
     @Test
     fun `a visit deleted elsewhere counts as deleted and has nothing to restore`() = main.run {
         val store = store()
-        write = { Answer(404, """{"data":null,"error":"gone"}""") }
+        write = { Answer.refusal(404, "http.not_found") }
         assertTrue(store.delete(checkNotNull(store.visit(id = "a"))))
         assertNull(undo.current)
     }

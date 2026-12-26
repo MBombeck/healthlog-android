@@ -69,7 +69,7 @@ class ChartDetailStoredStateTests : StoreTest() {
             if (!path.startsWith("/api/measurements")) return@answer Answer(404)
             wire.await(30, TimeUnit.SECONDS)
             when {
-                status != 200 -> Answer(status, """{"data":null,"error":"boom"}""")
+                status != 200 -> Answer.refusal(status, "http.refused", "boom")
                 path.endsWith("/series") -> Answer.data(
                     """{"kind":"weight","points":[{"id":"n1","at":"${hoursAgo(48.0)}","value":90},{"id":"n2","at":"${hoursAgo(1.0)}","value":91}],
                         "stats":{"mean":90.5,"min":90,"max":91,"stdDev":0.5,"count":2}}""",

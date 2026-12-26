@@ -83,9 +83,13 @@ sealed class HLError : Exception(null, null, false, false) {
     val isUnanswered: Boolean
         get() = this is Network || this == Offline || this == Canceled || this == ServerNotConfigured
 
-    /** Not this account's (any more), or gone. What the phone still has of it must not be shown again. */
+    /**
+     * Not this account's (any more), or gone. What the phone still has of it must not be shown again. Only the server
+     * itself says so, with a code: since 1.43.7 on every refusal. One without is a proxy's, while the server starts anew,
+     * or an older server's, and nobody can tell the two apart. Then what is stored stays, as after a 500.
+     */
     val deniesData: Boolean
-        get() = this is Server && status in listOf(403, 404, 410) || this is ModuleDisabled || this is AiUnavailable
+        get() = this is Server && status in refusals && code != null || this is ModuleDisabled || this is AiUnavailable
 
     val isModuleDisabled: Boolean
         get() = this is ModuleDisabled
@@ -183,6 +187,9 @@ sealed class HLError : Exception(null, null, false, false) {
         get() = isDeletedInHealthLog || isExcludedFromSync
 
     companion object {
+        /** The answers that say "not yours" or "gone". */
+        val refusals = listOf(403, 404, 410)
+
         const val encryptionKeyMismatchCode = "encryption.key_mismatch"
 
         /** A dose of a medication kept as a record only. Sending it again gets the same answer. */

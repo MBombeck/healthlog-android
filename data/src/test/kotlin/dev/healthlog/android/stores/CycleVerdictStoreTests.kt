@@ -63,7 +63,7 @@ class CycleVerdictStoreTests : WellbeingStoreTest() {
 
     @Test
     fun `what the server denies is no verdict, on the page and on the phone`() = onMain {
-        for (denial in listOf(Answer(403, """{"data":null,"error":"no"}"""), Answer(404), Answer.refusal(403, "cycle.disabled"))) {
+        for (denial in listOf(Answer.refusal(403, "auth.forbidden"), Answer.refusal(404, "http.not_found"), Answer.refusal(403, "cycle.disabled"))) {
             val swr = cache()
             answer(verdict(20), now.minusSeconds(3_600))
             cycleStore(cycleRepository(swr)).load()

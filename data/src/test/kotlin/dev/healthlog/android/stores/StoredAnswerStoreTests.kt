@@ -108,6 +108,8 @@ class StoredAnswerStoreTests : StoreTest() {
             },
         )
 
+    private val html = "<html><body>404 page not found</body></html>"
+
     private suspend fun shelf(page: Page) = SWRCache.makeInMemory(context).also { it.write(page.key, page.row, at = old) }
 
     private suspend fun shows(page: Page, shelf: SWRCache, world: World = World(server)): Boolean {
@@ -120,7 +122,7 @@ class StoredAnswerStoreTests : StoreTest() {
     fun `what the server denies goes from the page and from the phone`() = onMain {
         val wrong = mutableListOf<String>()
         for (status in listOf(403, 404)) {
-            server.answer = { Answer(status, """{"data":null,"error":"no"}""") }
+            server.answer = { Answer.refusal(status, "http.refused") }
             for (page in pages) {
                 val shelf = shelf(page)
                 if (shows(page, shelf)) wrong += "${page.name}: shown after $status"
@@ -132,12 +134,15 @@ class StoredAnswerStoreTests : StoreTest() {
 
     @Test
     fun `a broken server leaves old values only where the page says that they are old`() = onMain {
-        server.answer = { Answer(500, """{"data":null,"error":"boom"}""") }
         val wrong = mutableListOf<String>()
-        for (page in pages) {
-            val shelf = shelf(page)
-            if (shows(page, shelf) != page.hint) wrong += "${page.name}: hint ${page.hint}"
-            if (shelf.readPayload(page.key) == null) wrong += "${page.name}: gone from the phone"
+        // Without a code of ours a refusal comes from a proxy, while the server starts anew, or from one before 1.43.7.
+        for (answer in listOf(Answer(500, """{"data":null,"error":"boom"}"""), Answer(502, html), Answer(404, html), Answer(403, html), Answer(404, """{"data":null,"error":"no"}"""))) {
+            server.answer = { answer }
+            for (page in pages) {
+                val shelf = shelf(page)
+                if (shows(page, shelf) != page.hint) wrong += "${page.name}: hint ${page.hint} after $answer"
+                if (shelf.readPayload(page.key) == null) wrong += "${page.name}: gone from the phone after $answer"
+            }
         }
         assertEquals("", wrong.joinToString("\n"))
     }
@@ -159,7 +164,7 @@ class StoredAnswerStoreTests : StoreTest() {
         shelf.write(CacheKey.MedicationsList, medication, at = old)
         val row = """[{"id":"intake-1","medicationId":"med-1","scheduledAt":"${HLClock.now()}","status":"pending"}]"""
         shelf.write(store.todayIntakesKey, row.encodeToByteArray(), at = HLClock.now().minusSeconds(600))
-        server.answer = { Answer(403, """{"data":null,"error":"no"}""") }
+        server.answer = { Answer.refusal(403, "auth.forbidden") }
         store.load(force = true)
         assertEquals(emptyList<Any>(), store.medications)
         assertEquals(emptyList<Any>(), store.todayIntakes)

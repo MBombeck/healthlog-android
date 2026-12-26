@@ -126,7 +126,7 @@ class APIClient(
      * read one after the other, and a small one waited for the long list in front of it.
      */
     internal suspend fun <T : Any> readAnswer(to: APIRequest<T>, data: ByteArray, response: HTTPURLResponse): T {
-        recordingFailure(to.method, to.path, response, data) { ensureSuccess(response, data) }
+        recordingFailure(to.method, to.path, response, data) { ensureSuccess(response, data, to.method) }
         return withContext(Dispatchers.Default) {
             recordingFailure(to.method, to.path, response, data) { decodePayload(to, data, status = response.statusCode) }
         }
@@ -173,14 +173,14 @@ class APIClient(
     override suspend fun sendVoid(request: APIRequest<EmptyPayload>): Unit = withContext(isolation) {
         diagnosing(request) {
             val (data, response) = executeSharingAuthMe(request)
-            recordingFailure(request.method, request.path, response, data) { ensureSuccess(response, data) }
+            recordingFailure(request.method, request.path, response, data) { ensureSuccess(response, data, request.method) }
         }
     }
 
     override suspend fun download(request: APIRequest<ByteArray>): Pair<ByteArray, HTTPURLResponse> = withContext(isolation) {
         diagnosing(request) {
             val (data, response) = executeSharingAuthMe(request)
-            recordingFailure(request.method, request.path, response, data) { ensureSuccess(response, data) }
+            recordingFailure(request.method, request.path, response, data) { ensureSuccess(response, data, request.method) }
             data to response
         }
     }
@@ -498,7 +498,7 @@ class APIClient(
     }
 
     /** Throws what the answer means, unless it is a 2xx. The order matters: the more specific meaning first. */
-    internal fun ensureSuccess(response: HTTPURLResponse, data: ByteArray) {
+    internal fun ensureSuccess(response: HTTPURLResponse, data: ByteArray, method: HTTPMethod = HTTPMethod.get) {
         if (response.statusCode in 200..299) return
         if (response.statusCode == 409 && reportsIdempotentReplayInFlight(response)) throw HLError.IdempotencyReplayInFlight
         val envelope = envelope(data)
@@ -527,9 +527,13 @@ class APIClient(
         MedicationPhaseConfigRefusal.from(path, response.statusCode, body = data)?.let { throw it }
         ProfileWriteRefusal.from(path, response.statusCode, body = data)?.let { throw it }
         APIRefusalDetail.detail(path, response.statusCode, meta, message = msg)?.let { throw it }
+        val code = refusalCode(response.statusCode, meta, fallback = envelope?.errorCode)
+        // Gone is what a deletion wants, but only the server itself can say it, see [HLError.deniesData]. A proxy in front of
+        // one that starts anew says nothing about the entry: the deletion is as open as after a 503, and waits or is told.
+        if (method == HTTPMethod.delete && code == null && response.statusCode in HLError.refusals) throw HLError.Server(503, code = null, message = msg)
         throw HLError.Server(
             status = response.statusCode,
-            code = refusalCode(response.statusCode, meta, fallback = envelope?.errorCode),
+            code = code,
             message = APIValidationBounds.message(response.statusCode, serverMessage = envelope?.error, body = data) ?: msg,
         )
     }

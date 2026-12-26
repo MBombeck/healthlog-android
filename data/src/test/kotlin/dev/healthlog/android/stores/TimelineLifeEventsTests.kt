@@ -34,7 +34,9 @@ class TimelineLifeEventsTests : StoreTest() {
         server.answer = { Answer(422, """{"data":null,"error":"no"}""") }
         assertTrue(events.create(LifeEventWrite(title = "x"), IdempotencyKey()) is TimelineLifeEvents.Outcome.Failed)
         assertTrue(events.delete("e1") is TimelineLifeEvents.Outcome.Failed)
-        server.answer = { Answer(404, """{"data":null,"error":"gone"}""") }
+        server.answer = { Answer(404, "<html>404 page not found</html>") }
+        assertTrue("a proxy says nothing about it", events.delete("e1") is TimelineLifeEvents.Outcome.Failed)
+        server.answer = { Answer.refusal(404, "http.not_found") }
         assertEquals(TimelineLifeEvents.Outcome.Done, events.delete("e1"))
     }
 

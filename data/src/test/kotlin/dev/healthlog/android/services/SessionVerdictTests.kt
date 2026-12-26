@@ -98,6 +98,21 @@ class SessionVerdictTests {
         for (answer in others) assertFalse("$answer", endsAfter(answer))
     }
 
+    /** Nothing can renew it, so every request would fail from now on. */
+    @Test
+    fun `a session without a refresh token ends on the word about its bearer`() = runBlocking {
+        suspend fun ends(answer: Answer): Int {
+            val world = world()
+            world.keychain.remove(KeychainKey.refreshToken)
+            server.answer = { answer }
+            for (read in reads) failure { read(world) }
+            assertEquals("$answer: nothing to renew with", 0, server.asked.count { it == "POST /api/auth/refresh" })
+            return world.ends()
+        }
+        assertTrue(ends(expired) > 0)
+        for (answer in foreign.map { Answer(401, it) } + Answer.refusal(401, "auth.stepup.required") + Answer(503)) assertEquals("$answer", 0, ends(answer))
+    }
+
     @Test
     fun `why the token is dead is read and changes nothing`() = runBlocking {
         fun saying(reason: String) = Answer(401, """{"data":null,"error":"No","meta":{"errorCode":"auth.refresh.invalid"$reason}}""")

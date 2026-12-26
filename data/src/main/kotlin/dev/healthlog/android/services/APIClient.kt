@@ -261,7 +261,7 @@ class APIClient(
                     // A proxy's 401, a wrong code, a wrong password: none of
                     // them speaks about the session. They reach the caller.
                     if (HLError.isFromElsewhere(401, body = data) || surfaces401(request.path, body = data)) return data to http
-                    urlRequest = retryAfterUnauthorized(request, urlRequest, budget)
+                    urlRequest = retryAfterUnauthorized(request, urlRequest, budget, refusal = data)
                         ?: throw if (isMfaEnrollmentHeldNow()) HLError.MfaEnrollmentRequired else HLError.Unauthorized
                     attempt = 0
                     continue
@@ -349,7 +349,12 @@ class APIClient(
     }
 
     /** The request to send again, or null to give up. */
-    internal suspend fun retryAfterUnauthorized(request: APIRequest<*>, urlRequest: URLRequest, budget: UnauthorizedBudget): URLRequest? {
+    internal suspend fun retryAfterUnauthorized(
+        request: APIRequest<*>,
+        urlRequest: URLRequest,
+        budget: UnauthorizedBudget,
+        refusal: ByteArray,
+    ): URLRequest? {
         // Someone else signed in meanwhile. This 401 answers the old bearer:
         // the body must not go to the new account, and the new session is fine.
         if (RequestOwnerBinding.canonical(keychain.getString(KeychainKey.userID)) != RequestOwnerBinding.canonical(budget.userID) &&
@@ -366,29 +371,35 @@ class APIClient(
             HLLog.api.info("401 with a superseded bearer, retrying with the rotated session")
             return buildURLRequest(request)
         }
-        if (!shouldRetryAfterUnauthorized(request, budget)) return null
+        if (!shouldRetryAfterUnauthorized(request, budget, refusal)) return null
         return buildURLRequest(request)
     }
 
-    private suspend fun shouldRetryAfterUnauthorized(request: APIRequest<*>, budget: UnauthorizedBudget): Boolean =
-        request.allowsAuthenticationRecovery && handleUnauthorizedAndShouldRetry(request, budget)
+    private suspend fun shouldRetryAfterUnauthorized(request: APIRequest<*>, budget: UnauthorizedBudget, refusal: ByteArray): Boolean =
+        request.allowsAuthenticationRecovery && handleUnauthorizedAndShouldRetry(request, budget, refusal)
 
     /**
      * At most one refresh, and only the verdict it brings ends the session. A route that says 401 to a bearer just
-     * renewed fails alone, as does one that takes part in the sign-in.
+     * renewed fails alone, as does one that takes part in the sign-in. A session that has nothing to renew itself with ends
+     * on the word about its bearer.
      */
-    private suspend fun handleUnauthorizedAndShouldRetry(request: APIRequest<*>, budget: UnauthorizedBudget): Boolean {
+    private suspend fun handleUnauthorizedAndShouldRetry(request: APIRequest<*>, budget: UnauthorizedBudget, refusal: ByteArray): Boolean {
         HLLog.api.warning("401 Unauthorized")
         val refreshHandler = refreshHandler
         if (budget.attemptedRefresh || isAuthExempt(request.path) || refreshHandler == null) return false
         budget.attemptedRefresh = true
         val outcome = refreshHandler()
-        if (!outcome.shouldLogout) return outcome.didRefresh
+        if (!outcome.shouldLogout && (outcome.didRefresh || !isUnrenewable(refusal))) return outcome.didRefresh
         // Only set going, never waited for. The sign-out stops every request under way, this one too: waited for here,
         // it stopped itself half way, and the app stayed signed in with a session nobody accepts. iOS 1.7 waits.
         onUnauthorized?.let { ended -> tasks.launch { ended() } }
         return false
     }
+
+    /** Every request would fail from now on: the server refuses the bearer in its own words, and there is no refresh token. */
+    private fun isUnrenewable(refusal: ByteArray): Boolean =
+        keychain.getString(KeychainKey.authToken) != null && keychain.getString(KeychainKey.refreshToken) == null &&
+            !HLError.isFromElsewhere(401, body = refusal) && errorCode(refusal) in sessionRefusalCodes
 
     /** Waits as long as the server says, plus a little. Longer than a minute is for the caller to decide. */
     private fun rateLimitOrBackoffDelay(error: HLError, attempt: Int): Long {

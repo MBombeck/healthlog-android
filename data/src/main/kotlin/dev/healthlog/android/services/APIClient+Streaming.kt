@@ -25,7 +25,7 @@ internal suspend fun APIClient.openLines(request: APIRequest<ByteArray>): Flow<S
         val refusal = opened.body()
         // A proxy's 401 says nothing about the session.
         if (HLError.isFromElsewhere(401, body = refusal)) recordingFailure(request.method, request.path, opened.http, refusal) { ensureSuccess(opened.http, refusal) }
-        urlRequest = retryAfterUnauthorized(request, urlRequest, budget)
+        urlRequest = retryAfterUnauthorized(request, urlRequest, budget, refusal)
             ?: throw if (isMfaEnrollmentHeldNow()) HLError.MfaEnrollmentRequired else HLError.Unauthorized
         opened = openStream(urlRequest, transport)
     }

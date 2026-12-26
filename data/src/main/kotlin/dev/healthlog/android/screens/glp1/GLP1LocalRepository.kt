@@ -1,8 +1,10 @@
 package dev.healthlog.android.screens.glp1
 
 import dev.healthlog.android.models.InjectionSite
+import dev.healthlog.android.models.SideEffectTaxonomy
 import dev.healthlog.android.repositories.Glp1DoseChangeRepository
 import dev.healthlog.android.util.HLClock
+import dev.healthlog.android.util.limited
 import dev.healthlog.android.util.prefixCharacters
 import dev.healthlog.android.util.trimmingWhitespacesAndNewlines
 import java.time.Instant
@@ -44,13 +46,13 @@ class GLP1LocalRepository(
 
     suspend fun sideEffects(medicationID: String, sinceDays: Int = 90): List<SideEffectEntrySnapshot> = store.snapshotSideEffects(medicationID, sinceDays)
 
-    suspend fun addSideEffect(medicationID: String, loggedAt: Instant, kind: SideEffectKind, severity: Int, note: String?): SideEffectEntrySnapshot {
-        val entry = SideEffectEntrySnapshot(
-            id = newID(), medicationID = medicationID, loggedAt = loggedAt, kindRaw = kind.rawValue, severity = severity.coerceIn(1, 5),
-            note = sanitizeNote(note), createdAt = HLClock.now(),
+    suspend fun addSideEffect(medicationID: String, loggedAt: Instant, entry: String, severity: Int, note: String?): SideEffectEntrySnapshot {
+        val row = SideEffectEntrySnapshot(
+            id = newID(), medicationID = medicationID, loggedAt = loggedAt, kindRaw = entry, severity = severity.coerceIn(1, 5),
+            note = sanitizeNote(note)?.limited(toUTF16 = SideEffectTaxonomy.noteLimit), createdAt = HLClock.now(),
         )
-        store.insertSideEffect(entry)
-        return entry
+        store.insertSideEffect(row)
+        return row
     }
 
     suspend fun deleteSideEffect(id: String) = store.deleteSideEffect(id)

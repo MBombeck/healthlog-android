@@ -113,7 +113,7 @@ class HealthRecordWorld(
 
     val routes = HealthRecordRoutes(
         editProfile = HealthRecordDoor(leavesApp = true) { opened += "profile" },
-        injectionSites = HealthRecordDoor(leavesApp = true) { opened += "injectionSites" },
+        injectionSites = HealthRecordDoor(leavesApp = false) { opened += "injectionSites" },
         documents = HealthRecordDoor(leavesApp = true) { opened += "documents" },
         labResult = { reading, _, _ -> SideEffect { opened += "lab ${reading.id}" } },
     )

@@ -101,7 +101,7 @@ internal suspend fun MedicationsStore.finishIntakeTakenBack(
     if (landed) readTodayAfterDelete()
 }
 
-internal fun MedicationsStore.readTodayAfterDelete(): Job = Task { load(force = true) }
+fun MedicationsStore.readTodayAfterDelete(): Job = Task { load(force = true) }
 
 /**
  * The outbox settled a dose, however it ended. A tap during the read makes its

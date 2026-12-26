@@ -1,6 +1,7 @@
 package dev.healthlog.android.stores
 
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 import dev.healthlog.android.cache.CacheKey
@@ -58,6 +59,13 @@ class NotificationsStore(
     var lowStockRunwayDays: Int? by mutableStateOf(LowStockRunwayPrefStore.days(defaults))
         private set
 
+    /** The full hour of the evening reminder. Begins with what the server said last. */
+    var moodReminderHour: Int by mutableIntStateOf(MoodReminderPrefStore.hour(defaults))
+        private set
+
+    /** Told once the phone knows the new hour, before the server does. */
+    var onMoodReminderHourChanged: (() -> Unit)? = null
+
     /** Null hides the setting: the server does not know it. */
     var snoozeMinutes: Int? by mutableStateOf(knownSnoozeMinutes())
         private set
@@ -84,6 +92,7 @@ class NotificationsStore(
                 MedicationSnooze.record(serverMinutes = medication.snoozeMinutes, defaults = defaults)
                 snoozeMinutes = knownSnoozeMinutes()
             }
+            prefs.moodReminderHour?.let(::keepMoodReminderHour)
             notificationContentDetailed = prefs.contentDetailed
         } catch (cancellation: CancellationException) {
             throw cancellation
@@ -133,6 +142,18 @@ class NotificationsStore(
         lowStockRunwayDays = clamped
         LowStockRunwayPrefStore.setDays(clamped, defaults)
         attempt { repo.setLowStockRunwayDays(clamped) }
+    }
+
+    /** The hour stays here also when the server could not be reached. */
+    suspend fun setMoodReminderHour(hour: Int) {
+        keepMoodReminderHour(hour)
+        attempt { repo.setMoodReminderHour(moodReminderHour) }
+    }
+
+    private fun keepMoodReminderHour(hour: Int) {
+        MoodReminderPrefStore.setHour(hour, defaults)
+        moodReminderHour = MoodReminderPrefStore.hour(defaults)
+        onMoodReminderHourChanged?.invoke()
     }
 
     /** Every "remind me later" follows at once. */
@@ -232,13 +253,14 @@ class NotificationsStore(
         confirmations.forEach { it.cancel() }
         confirmations = emptyList()
         lastRetrySucceededIds = emptySet()
-        // iOS keeps these three for the next account.
+        // iOS keeps these for the next account.
+        moodReminderHour = MoodReminderPrefStore.defaultHour
         lowStockRunwayDays = null
         snoozeMinutes = null
         notificationContentDetailed = null
     }
 }
 
-// omitted: MoodReminderPrefStore, moodReminderHour, setMoodReminderHour, onMoodReminderHourChanged, mirrorMoodReminderHour, moodHourTask, loadMoodReminderHour: the evening reminder comes with the mood area; loadAuthNotificationPrefs reads the rest
+// inlined: mirrorMoodReminderHour, moodHourTask, loadMoodReminderHour: loadAuthNotificationPrefs reads the hour with the rest, keepMoodReminderHour keeps it
 // omitted: measurementReminderClientManaged, setMeasurementReminderClientManaged, MeasurementReminderPrefStore: silences the push of the iPhone; this app gets none
 // omitted: loadPreferencesDirect, statusTask, prefsTask, replacing: one function each

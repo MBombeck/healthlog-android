@@ -176,7 +176,7 @@ class AppContainer(
     val medicationsRepo = MedicationsRepository(
         api = api, outbox = outbox, swr = swr, ownDoseLedger = resolvedDoseLedger, capabilityDefaults = defaults,
     )
-    val medicationTherapyLogRepo = MedicationTherapyLogRepository(api, outbox)
+    val medicationTherapyLogRepo = MedicationTherapyLogRepository(api, outbox, swr)
     val metricInsightsRepo = MetricInsightsRepository(
         api = api,
         consentGate = { briefingConsent() },

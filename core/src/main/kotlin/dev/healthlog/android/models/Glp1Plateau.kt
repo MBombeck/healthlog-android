@@ -12,11 +12,7 @@ import kotlinx.serialization.Serializable
  */
 @Serializable
 data class Glp1Plateau(
-    /**
-     * The first word of the medication's name. The answer names no id, so this
-     * word is all that ties it to a page. [belongs] is the one place that reads
-     * it; an id replaces it there.
-     */
+    /** The first word of the medication's name. Before 1.51.0 it is all that ties the answer to a page, see [belongs]. */
     val drug: String,
     val doseValue: Double,
     val doseUnit: String,
@@ -25,17 +21,21 @@ data class Glp1Plateau(
     /** Kilograms over the window, negative for a loss. */
     val weightDeltaKg: Double,
     val readingsCount: Int,
+    /** The medication the figures are about; null from a server before 1.51.0. */
+    val medicationId: String? = null,
 ) {
     /** The comparison, or null, and the window it uses. */
     @Serializable
     data class Answer(val plateau: Glp1Plateau? = null, val windowDays: Int)
 
     /**
-     * Whether the figures are those of [to]. The server takes one of the active
-     * GLP-1 medications and names it by its first word; with two of the same
-     * first word nobody can say which, and neither page shows them.
+     * Whether the figures are those of [to]: the one the server names by its id.
+     * Without an id it is one of the active GLP-1 medications, named by its first
+     * word; with two of the same first word nobody can say which, and neither
+     * page shows them.
      */
     fun belongs(to: Medication, among: List<Medication>): Boolean {
+        if (medicationId != null) return medicationId == to.id
         if (!isCandidate(to) || firstWord(to.name) != drug) return false
         return among.none { it.id != to.id && isCandidate(it) && firstWord(it.name) == drug }
     }

@@ -86,9 +86,10 @@ class MoodStore(
         error = null
         try {
             publish(repo.recent(days = 365))
-            onEntriesDidChange?.invoke()
             revalidationGate.markLoaded()
+            // Before the word goes out: an empty list is known to be empty.
             didLoad = true
+            onEntriesDidChange?.invoke()
         } catch (cancellation: CancellationException) {
             throw cancellation
         } catch (failure: Exception) {

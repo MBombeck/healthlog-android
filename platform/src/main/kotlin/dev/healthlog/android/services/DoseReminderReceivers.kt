@@ -95,3 +95,18 @@ class DoseActionReceiver : BroadcastReceiver() {
         finishing { DoseActions(container, DoseReminders.of(context)).perform(button, doseKey, answerID) }
     }
 }
+
+/** Later and "not today" under the question about the mood. */
+class MoodActionReceiver : BroadcastReceiver() {
+    override fun onReceive(context: Context, intent: Intent) {
+        val button = DoseNotification.MoodButton.entries.firstOrNull { it.action == intent.action } ?: return
+        // The words of the next one read the settings of the app, so it has to be there first.
+        context.openContainer() ?: return
+        finishing {
+            when (button) {
+                DoseNotification.MoodButton.snooze -> DoseReminders.of(context).snoozeMood()
+                DoseNotification.MoodButton.skip -> DoseReminders.of(context).withdrawMood()
+            }
+        }
+    }
+}

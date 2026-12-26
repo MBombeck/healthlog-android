@@ -81,7 +81,7 @@ import dev.healthlog.android.screens.measure.MeasureSheetState
 import dev.healthlog.android.screens.measure.MeasureSheetView
 import dev.healthlog.android.screens.measurements.MeasurementsDestinations
 import dev.healthlog.android.screens.measurements.isMeasurementsRoute
-import dev.healthlog.android.screens.medications.MedicationIntakeForm
+import dev.healthlog.android.screens.medications.MedicationQuickIntakeSheet
 import dev.healthlog.android.screens.medications.MedicationsDestinations
 import dev.healthlog.android.screens.medications.MedicationsScreen
 import dev.healthlog.android.screens.medications.QuickMarkQueuedBanner
@@ -97,6 +97,7 @@ import dev.healthlog.android.screens.settings.WebArea
 import dev.healthlog.android.screens.settings.open
 import dev.healthlog.android.screens.settings.sub.AppleHealthIntegrationDetailScreen
 import dev.healthlog.android.screens.settings.sub.ServerAccessHeadersScreen
+import dev.healthlog.android.screens.settings.sub.SettingsInjectionSitesScreen
 import dev.healthlog.android.screens.settings.sub.SettingsInsightsCustomizationScreen
 import dev.healthlog.android.screens.timeline.TimelineGap
 import dev.healthlog.android.screens.timeline.TimelineScreen
@@ -109,7 +110,6 @@ import dev.healthlog.android.stores.AppRouter
 import dev.healthlog.android.stores.AppRouter.TabIdentifier
 import dev.healthlog.android.stores.InsightsRoute
 import dev.healthlog.android.stores.MedicationDetailRoute
-import dev.healthlog.android.stores.MedicationsStore
 import dev.healthlog.android.stores.MoreRoute
 import dev.healthlog.android.stores.SettingsRoute
 import dev.healthlog.android.stores.ShellQuickRequest
@@ -118,6 +118,7 @@ import dev.healthlog.android.stores.WellbeingRoute
 import dev.healthlog.android.stores.consumeShellRequests
 import dev.healthlog.android.stores.dismissHealthConnectBanner
 import dev.healthlog.android.stores.hasDeclinedHealthData
+import dev.healthlog.android.stores.injectionSitePrefsStore
 import dev.healthlog.android.stores.labsStore
 import dev.healthlog.android.stores.openAboutMe
 import dev.healthlog.android.stores.openSettings
@@ -160,7 +161,7 @@ object AuthenticatedShell {
 private class AuthenticatedShellState(private val container: AppContainer) {
     val router: AppRouter get() = container.appRouter
     var showCapturePicker by mutableStateOf(false)
-    var showIntakeForm by mutableStateOf(false)
+    var showMedicationQuickIntakeSheet by mutableStateOf(false)
 
     /** The form of a reading, and the metric it opens with. */
     var showMeasureSheet by mutableStateOf(false)
@@ -260,7 +261,7 @@ internal fun AuthenticatedShell(container: AppContainer, permissions: PhoneOnboa
     }
     CapturePicker(shell, container)
     // Not over the picker or a form: whoever is entering something is not asked in the middle of it.
-    val isEntering = shell.showCapturePicker || shell.showMeasureSheet || shell.showIntakeForm || shell.showMoodQuickEntrySheet || shell.showCycleCaptureSheet
+    val isEntering = shell.showCapturePicker || shell.showMeasureSheet || shell.showMedicationQuickIntakeSheet || shell.showMoodQuickEntrySheet || shell.showCycleCaptureSheet
     if (!isEntering) ReminderPermissionFlow(container)
     AIConsentHost(container)
 }
@@ -442,11 +443,12 @@ private fun MorePage(route: Any, container: AppContainer, permissions: PhoneOnbo
 @Composable
 private fun healthRecordRoutes(container: AppContainer): HealthRecordRoutes {
     val openURL = LocalUriHandler.current
+    val path = container.appRouter.morePath
     var editsProfile by remember { mutableStateOf(false) }
     Sheet(editsProfile, { editsProfile = false }) { EditProfileSheet(container) }
     fun web(area: WebArea) = HealthRecordDoor(leavesApp = true) { openURL.open(area, container.configuredServer) }
     return HealthRecordRoutes(
-        editProfile = HealthRecordDoor(leavesApp = false) { editsProfile = true }, injectionSites = web(WebArea.injectionSites), documents = web(WebArea.documents),
+        editProfile = HealthRecordDoor(leavesApp = false) { editsProfile = true }, injectionSites = HealthRecordDoor(leavesApp = false) { path.add(PushedPage { SettingsInjectionSitesScreen(container.injectionSitePrefsStore, onBack = { path.pop() }) }) }, documents = web(WebArea.documents),
         labResult = { reading, openRelated, onBack -> LabResultDetailScreen(container.labsStore, reading, openRelated, onBack) },
     )
 }
@@ -539,7 +541,7 @@ private fun CapturePicker(shell: AuthenticatedShellState, container: AppContaine
         val action = shell.pendingCaptureAction ?: return@OnChange
         shell.pendingCaptureAction = null
         when (action) {
-            CapturePickerSheet.CaptureAction.medication -> shell.showIntakeForm = true
+            CapturePickerSheet.CaptureAction.medication -> shell.showMedicationQuickIntakeSheet = true
             CapturePickerSheet.CaptureAction.mood -> shell.showMoodQuickEntrySheet = true
             CapturePickerSheet.CaptureAction.cycle -> shell.showCycleCaptureSheet = true
             CapturePickerSheet.CaptureAction.symptom -> shell.openSymptomQuickEntry()
@@ -552,7 +554,7 @@ private fun CapturePicker(shell: AuthenticatedShellState, container: AppContaine
         for (request in router.consumeShellRequests()) {
             when (request) {
                 ShellQuickRequest.Mood -> shell.showMoodQuickEntrySheet = true
-                ShellQuickRequest.MedicationQuickIntake -> shell.showIntakeForm = true
+                ShellQuickRequest.MedicationQuickIntake -> shell.showMedicationQuickIntakeSheet = true
                 is ShellQuickRequest.MeasurePrefill -> shell.openMeasureSheet(request.kind)
             }
         }
@@ -570,12 +572,11 @@ private fun CapturePicker(shell: AuthenticatedShellState, container: AppContaine
         )
     }
     Sheet(shell.showMeasureSheet, onDismiss = shell::closeMeasureSheet) { MeasureSheetView(remember { shell.makeMeasureSheetState() }) }
-    // iOS first lists the doses that are due and has this form behind it. They stand on the first page of the medications too.
-    Sheet(shell.showIntakeForm, onDismiss = { shell.showIntakeForm = false }) {
-        MedicationIntakeForm(container.medicationsStore, onDone = { outcome ->
-            if (outcome is MedicationsStore.WriteOutcome.Queued) shell.surfaceQuickIntakeQueuedBanner()
-            shell.showIntakeForm = false
-        })
+    Sheet(shell.showMedicationQuickIntakeSheet, onDismiss = { shell.showMedicationQuickIntakeSheet = false }) {
+        MedicationQuickIntakeSheet(
+            container.medicationsStore, container.injectionSitePrefsStore,
+            onDismiss = { shell.showMedicationQuickIntakeSheet = false }, onQueued = shell::surfaceQuickIntakeQueuedBanner,
+        )
     }
     Sheet(shell.showMoodQuickEntrySheet, onDismiss = { shell.showMoodQuickEntrySheet = false }) {
         MoodScreen(container.moodStore, container.moodTagCatalogStore, container.moodTagManagementStore)

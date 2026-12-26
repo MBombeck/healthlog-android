@@ -15,12 +15,9 @@ enum class WebArea(internal val path: String) {
     documents("/documents"),
     nutrients("/insights/nutrients"),
     mentalWellbeing("/mental-wellbeing"),
-    checkups("/care"),
     achievements("/achievements"),
     workouts("/insights/workouts"),
     shareWithDoctor("/settings/sharing"),
-    injectionSites("/settings/modules/medications"),
-    settingsNotifications("/settings/notifications"),
     settingsCoach("/settings/ai"),
     ;
 

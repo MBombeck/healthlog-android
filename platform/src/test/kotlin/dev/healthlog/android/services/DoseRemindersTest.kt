@@ -126,6 +126,17 @@ class DoseRemindersTest {
         assertEquals("the plan goes on", "2026-12-25T08:00", world.set.last())
     }
 
+    /** The tests have no texts, so a text is the key it stands under. */
+    @Test
+    fun `a counted dose stands in the notification in the language of the phone, not as the server stores it`() {
+        world.load(world.process(), world.medication("a") { it.copy(dose = "2 tablets") }, world.medication("b") { it.copy(dose = "2 tablets", criticalAlarmEnabled = true) })
+        world.now("2026-12-23T08:00")
+        world.process().rearm(Cause.alarm)
+        val texts = world.shown.map { "${it.extras.getString(Notification.EXTRA_TITLE)} ${it.extras.getString(Notification.EXTRA_TEXT)}" }
+        assertEquals(2, texts.count { "2\u00A0medications.dose.unit.tablets.other" in it })
+        assertTrue("$texts", texts.none { "2 tablets" in it })
+    }
+
     @Test
     fun `a clock that is set back rings for no dose twice, one set forward for none too few`() {
         world.load(world.process(), world.medication())

@@ -185,9 +185,12 @@ fun HLNumberField(
                 Input(TextAlign.Start, Modifier)
             }
         } else {
-            Row(row, Arrangement.spacedBy(HLSpace.sm), Alignment.CenterVertically) {
-                HLRowTitle(title, Modifier.clearAndSetSemantics {}.alignByBaseline())
-                Input(TextAlign.End, Modifier.weight(1f).alignByBaseline())
+            // What stands on one baseline stands at the top of its row, so the row is centred as a whole.
+            Box(row, Alignment.CenterStart) {
+                Row(Modifier.fillMaxWidth(), Arrangement.spacedBy(HLSpace.sm)) {
+                    HLRowTitle(title, Modifier.clearAndSetSemantics {}.alignByBaseline())
+                    Input(TextAlign.End, Modifier.weight(1f).alignByBaseline())
+                }
             }
         }
         if (message != null) Box(Modifier.padding(bottom = HLSpace.xs)) { HLFormErrorText(message, font = Font.hlFootnote) }

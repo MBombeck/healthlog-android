@@ -1,8 +1,6 @@
 kind	capture	what	reason
 unwired	*	setRefreshHandler	the container passes the same function to the constructor, before the first request
 unwired	*	setSharingRecoveryHandler	it tells the store of shared access, which comes with the sharing package
-unwired	*	ActiveMedicationsSection.onEdit	changing a plan opens the form with a medication in it, which comes with the medications package
-unwired	*	MedicationLoggingEmptyStateView.onLogManually	offered by the sheet of the due doses, which comes with the medications package
 unwired	*	MoodAnalysisEngine.isCached	only the performance tests of iOS pass it as well; the app calculates and keeps the result beside it
 unwired	*	InsightsMetricServices.externalAIChosen	the constructor that takes the container passes it, in the same file
 unwired	*	CoachNudgeStore.postSeen	the constructor that takes the service of the coach passes it, in the same file
@@ -68,7 +66,6 @@ restless	insights-metric-*	designsystem.HLChart*	a line glides to its new points
 restless	insights-metric-*	designsystem.hlChartScrub*	a line glides to its new points by composing the chart with those of each frame; to be drawn instead when the metric pages of the next iOS version are transferred
 restless	insights-metric-*	designsystem.Text (*	a line glides to its new points by composing the chart with those of each frame; to be drawn instead when the metric pages of the next iOS version are transferred
 restless	*	screens.medications.MedicationLandingScroll*	it only asks how high the banner is, and draws nothing
-unwired	*	MedicationCoursesSection.onChangeDose	it opens the form with a medication in it, which comes with the medications package; without it the row stays hidden
 unasked	*	/api/auth/me/documents-auto-ai-read	AICoachSettingsStoreTests sends it; a flow beside iOS is still to be recorded
 unasked	*	/api/insights/settings	AICoachSettingsStoreTests sends it; a flow beside iOS is still to be recorded
 unasked	*	/api/auth/me/disable-coach	AICoachSettingsStoreTests sends it; a flow beside iOS is still to be recorded

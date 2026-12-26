@@ -1856,7 +1856,6 @@
     <string name="android_health_syncapp_title">Neemt het over van HealthLog Sync</string>
     <string name="android_reminders_channel_critical">Kritiek medicatiealarm</string>
     <string name="android_reminders_channel_notices">Mededelingen</string>
-    <string name="android_reminders_channels_web">Telegram, ntfy, webhook, e-mail</string>
     <string name="android_reminders_locked_title">Tijd voor je medicatie</string>
     <string name="android_reminders_log_blocked">Meldingen stonden uit</string>
     <string name="android_reminders_log_empty">Nog geen herinnering</string>

@@ -43,6 +43,10 @@ enum class SideEffectKind(override val rawValue: String) : RawRepresentable {
     dysgeusia("DYSGEUSIA"),
     gallbladderDiscomfort("GALLBLADDER_DISCOMFORT"),
 
+    // General
+    skinReaction("SKIN_REACTION"),
+    other("OTHER"),
+
     /** An entry this app cannot name. Never offered, never sent, and never read as a symptom. */
     unknown("__unknown__"),
     ;

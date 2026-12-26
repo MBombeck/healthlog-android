@@ -51,6 +51,11 @@
             android:name="dev.healthlog.android.services.DoseActionReceiver"
             android:exported="false" />
 
+        <!-- Later and "not today" under the question about the mood. -->
+        <receiver
+            android:name="dev.healthlog.android.services.MoodActionReceiver"
+            android:exported="false" />
+
         <!-- Below the browser page. Shows nothing. -->
         <activity
             android:name="dev.healthlog.android.services.WebAuthenticationActivity"

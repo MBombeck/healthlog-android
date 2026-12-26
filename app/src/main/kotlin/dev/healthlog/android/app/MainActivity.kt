@@ -17,6 +17,7 @@ import dev.healthlog.android.designsystem.HLEnvironment
 import dev.healthlog.android.designsystem.OrientationPolicy
 import dev.healthlog.android.designsystem.hourSwitch
 import dev.healthlog.android.services.DoseNotification
+import dev.healthlog.android.services.DoseReminders
 import dev.healthlog.android.stores.AppearanceMode
 import dev.healthlog.android.stores.openMedicationsList
 import dev.healthlog.android.util.DeviceLocale
@@ -51,10 +52,15 @@ class MainActivity : ComponentActivity() {
         openReminder(intent)
     }
 
-    /** A tap on a reminder leads to its dose, where the card has the same buttons. */
+    /** A tap on a reminder leads to its dose, where the card has the same buttons, or to the form for the mood. */
     private fun openReminder(intent: Intent?) {
-        val landing = DoseNotification.landing(intent) ?: return
         val container = (application as HealthLogApplication).container
+        if (DoseNotification.asksForMood(intent)) {
+            // A button leaves its notification standing, unlike a tap on the notification itself.
+            DoseReminders.of(this).withdrawMood()
+            return container.appRouter.requestMoodQuickEntry()
+        }
+        val landing = DoseNotification.landing(intent) ?: return
         container.appRouter.openMedicationsList(landing.medicationID, landing.slot, container.medicationVisibilityStore::isHidden)
     }
 

@@ -66,6 +66,7 @@ import dev.healthlog.android.models.countsAsActive
 import dev.healthlog.android.models.displaySchedule
 import dev.healthlog.android.models.needsScheduleFromAppleHealth
 import dev.healthlog.android.models.tracksIntake
+import dev.healthlog.android.pharmacokinetics.GLP1DrugCatalog
 import dev.healthlog.android.stores.MedicationsStore
 import dev.healthlog.android.stores.takenAtMaxAge
 import dev.healthlog.android.util.Calendar
@@ -87,6 +88,8 @@ import java.time.ZoneId
 @Composable
 fun MedicationHeroSection(
     medication: Medication,
+    /** What the catalogue knows about a GLP-1 medication. */
+    drug: GLP1DrugCatalog.DrugRecord? = null,
     profileTimeZone: ZoneId = HLClock.zone(),
     /** The newest dose the history on this page shows. The medication's own can lag behind it. */
     latestHistoryTake: Instant? = null,
@@ -127,11 +130,13 @@ fun MedicationHeroSection(
         if (medication.needsScheduleFromAppleHealth) AppleHealthScheduleHint(medication.id, setUp = onSetUpSchedule)
         val treatmentClass = MedicationTreatmentClassOption.visibleName(forWireValue = medication.treatmentClass)
         val course = MedicationCourseBadge.resolve(medication)
-        if (treatmentClass != null || medication.countsAsActive || !medication.tracksIntake || course != null) {
+        if (drug != null || treatmentClass != null || medication.countsAsActive || !medication.tracksIntake || course != null) {
             // Whole badges wrap, so large type never breaks one apart.
             HLFlowLayout(spacing = HLSpace.sm) {
-                // omitted: innLabel, frequencyLabel: the active ingredient and how often it is injected come from the catalogue of the drug level, with its own package
-                if (treatmentClass != null) HLBadge(treatmentClass, tone = HLBadge.Tone.neutral)
+                if (drug != null) {
+                    HLBadge(innLabel(drug.inn), tone = HLBadge.Tone.neutral)
+                    HLBadge(frequencyLabel(drug.standardInjectionFrequency), tone = HLBadge.Tone.neutral)
+                } else if (treatmentClass != null) HLBadge(treatmentClass, tone = HLBadge.Tone.neutral)
                 if (medication.countsAsActive) HLBadge(localizedString("Active"), icon = "checkmark", tone = HLBadge.Tone.success)
                 if (!medication.tracksIntake) {
                     HLBadge(localizedString("medications.recordOnly.badge"), Modifier.testTag("medications.recordOnly.badge"), icon = "doc.text")
@@ -141,6 +146,24 @@ fun MedicationHeroSection(
         }
     }
 }
+
+/** The active ingredient in the reader's language; a name without a translation stays as the catalogue spells it. */
+private fun innLabel(inn: String): String = when (inn) {
+    "Tirzepatide" -> localized("glp1.inn.tirzepatide")
+    "Semaglutide" -> localized("glp1.inn.semaglutide")
+    "Liraglutide" -> localized("glp1.inn.liraglutide")
+    "Dulaglutide" -> localized("glp1.inn.dulaglutide")
+    "Exenatide" -> localized("glp1.inn.exenatide")
+    else -> inn
+}
+
+private fun frequencyLabel(frequency: GLP1DrugCatalog.InjectionFrequency): String = localized(
+    when (frequency) {
+        GLP1DrugCatalog.InjectionFrequency.daily -> "Daily"
+        GLP1DrugCatalog.InjectionFrequency.twiceDaily -> "2× daily"
+        GLP1DrugCatalog.InjectionFrequency.weekly -> "Weekly"
+    },
+)
 
 /** A syringe for an injection, a pill for everything else. It grows with the name beside it. */
 @Composable

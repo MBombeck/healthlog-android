@@ -8,15 +8,15 @@ import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
 import androidx.compose.animation.shrinkVertically
 import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.heightIn
+import androidx.compose.foundation.layout.padding
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.key
 import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
@@ -27,24 +27,22 @@ import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import dev.healthlog.android.designsystem.FeatureDisabledCard
 import dev.healthlog.android.designsystem.Font
+import dev.healthlog.android.designsystem.HLBlockFailure
+import dev.healthlog.android.designsystem.HLBlockLoading
 import dev.healthlog.android.designsystem.HLButton
 import dev.healthlog.android.designsystem.HLCard
 import dev.healthlog.android.designsystem.HLCardLabel
-import dev.healthlog.android.designsystem.HLControlWord
 import dev.healthlog.android.designsystem.HLDateFormat
 import dev.healthlog.android.designsystem.HLEmptyNote
 import dev.healthlog.android.designsystem.HLFormErrorText
-import dev.healthlog.android.designsystem.HLHitTarget
-import dev.healthlog.android.designsystem.HLInlineProgress
+import dev.healthlog.android.designsystem.HLLayout
 import dev.healthlog.android.designsystem.HLLinkButton
 import dev.healthlog.android.designsystem.HLRowLayout
 import dev.healthlog.android.designsystem.HLSpace
-import dev.healthlog.android.designsystem.HLTextRole
 import dev.healthlog.android.designsystem.HLTimeFormat
 import dev.healthlog.android.designsystem.HlRowLink
 import dev.healthlog.android.designsystem.LocalNavigationPath
 import dev.healthlog.android.designsystem.PushedPage
-import dev.healthlog.android.designsystem.Text
 import dev.healthlog.android.designsystem.hlAnimation
 import dev.healthlog.android.designsystem.localizedString
 import dev.healthlog.android.designsystem.rememberPageStore
@@ -52,13 +50,16 @@ import dev.healthlog.android.models.AccountAccess
 import dev.healthlog.android.models.Medication
 import dev.healthlog.android.models.MedicationCourse
 import dev.healthlog.android.models.MedicationCourseList
+import dev.healthlog.android.models.MedicationPlanHistory
 import dev.healthlog.android.models.ModuleKey
 import dev.healthlog.android.models.canManageMedications
+import dev.healthlog.android.models.displaySchedule
 import dev.healthlog.android.models.offersCourseHistory
 import dev.healthlog.android.repositories.MedicationsRepository
 import dev.healthlog.android.repositories.courseErrorCode
 import dev.healthlog.android.repositories.courses
 import dev.healthlog.android.repositories.deleteCourse
+import dev.healthlog.android.repositories.planHistory
 import dev.healthlog.android.repositories.startCourse
 import dev.healthlog.android.repositories.updateCourse
 import dev.healthlog.android.stores.AppContainer
@@ -69,6 +70,7 @@ import dev.healthlog.android.util.ProfileDay
 import dev.healthlog.android.util.Task
 import dev.healthlog.android.util.UserDefaults
 import dev.healthlog.android.util.localized
+import dev.healthlog.android.util.tryOrNull
 import java.time.Instant
 import java.time.ZoneId
 import java.time.ZoneOffset
@@ -91,6 +93,8 @@ fun MedicationCoursesSection(
     if (!medication.offersCourseHistory) return
     val model = rememberPageStore("courses") { MedicationCoursesModel() }
     var isExpanded by rememberSaveable { mutableStateOf(false) }
+    // The plans before the one in force. Null until read, and with a server or a record that does not answer.
+    var planHistory: MedicationPlanHistory? by remember { mutableStateOf(null) }
     Column(Modifier.fillMaxWidth(), horizontalAlignment = Alignment.CenterHorizontally) {
         HLLinkButton(localizedString("Advanced"), Modifier.testTag("med.courses.advanced"), isExpanded = isExpanded) { isExpanded = !isExpanded }
         AnimatedVisibility(
@@ -106,17 +110,20 @@ fun MedicationCoursesSection(
                     afterWrite = { container.medicationsStore.load(force = true) },
                 )
             }
-            Column(Modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(HLSpace.sm)) {
-                // The gap of the stack around it on iOS, unfolded with the card.
-                Box {}
+            LaunchedEffect(medication.id, medication.displaySchedule) {
+                planHistory = tryOrNull { container.medicationsRepo.planHistory(medication.id) } ?: planHistory
+            }
+            // The gap of the stack around it on iOS, unfolded with the card.
+            Column(Modifier.fillMaxWidth().padding(top = HLSpace.sm), verticalArrangement = Arrangement.spacedBy(HLLayout.cardGap)) {
                 Content(medication, model, MedicationChangeDose.action(access = container.accountAccess, open = onChangeDose))
+                planHistory?.takeIf { model.state is MedicationCoursesModel.State.Loaded }?.let { MedicationPlanHistoryCard(it, oneShot = medication.oneShot) }
             }
         }
     }
 }
 
 /** The record in use. Null while signed out or unknown: then it is the person's own, and the server refuses otherwise. */
-private val AppContainer.accountAccess: AccountAccess?
+internal val AppContainer.accountAccess: AccountAccess?
     get() = (authStore.phase as? AuthStore.Phase.Authenticated)?.user?.accountAccess
 
 @Composable
@@ -124,18 +131,14 @@ private fun Content(medication: Medication, model: MedicationCoursesModel, onCha
     when (val state = model.state) {
         MedicationCoursesModel.State.Idle -> {
             val loading = localizedString("med.courses.loading")
-            Box(
-                Modifier.fillMaxWidth().heightIn(min = HLHitTarget.minimum).semantics { contentDescription = loading },
-                contentAlignment = Alignment.Center,
-            ) { HLInlineProgress() }
+            HLCard(modifier = Modifier.semantics { contentDescription = loading }) { HLBlockLoading(rows = 2) }
         }
         is MedicationCoursesModel.State.Loaded -> MedicationCoursesCard(state.list, medication, model, onChangeDose)
         is MedicationCoursesModel.State.Disabled -> FeatureDisabledCard(Modifier.testTag("med.courses.disabled"), FeatureDisabledCard.Variant.inline, state.reason)
         MedicationCoursesModel.State.Failed -> HLCard {
             Column(Modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(HLSpace.sm)) {
                 HLCardLabel(localizedString("med.courses.title"))
-                Text(localizedString("med.courses.loadFailed"), HLTextRole.factLabel)
-                HLButton(HLControlWord.retry.text, Modifier.testTag("med.courses.retry"), variant = HLButton.Variant.secondary) { Task { model.reload() } }
+                HLBlockFailure(message = localizedString("med.courses.loadFailed"), retryIdentifier = "med.courses.retry") { model.reload() }
             }
         }
     }
@@ -168,6 +171,7 @@ fun MedicationCoursesCard(
                     localizedString("med.lifecycle.start"),
                     Modifier.testTag("med.courses.start"),
                     variant = HLButton.Variant.secondary,
+                    width = HLButton.Width.fitted,
                     enabled = !model.isWorking,
                 ) { Task { model.start() } }
             }
@@ -197,7 +201,18 @@ object MedicationChangeDose {
     /** Null when the row stays hidden. */
     fun action(access: AccountAccess?, open: (() -> Unit)?): (() -> Unit)? = open?.takeIf { isOffered(access) }
 }
-// omitted: MedicationEditRequest, landing, changeDose, setUpSchedule: what the editor opens with, and where; it comes with the editor
+
+/** What the editor of the page opens with, and where. */
+data class MedicationEditRequest(val medication: Medication, val landing: EditMedicationSheet.Landing = EditMedicationSheet.Landing.top) {
+    val id: String get() = medication.id
+
+    companion object {
+        fun changeDose(medication: Medication) = MedicationEditRequest(medication, EditMedicationSheet.Landing.dose)
+
+        /** At the plan, for a medication from the phone's health data that came without one. */
+        fun setUpSchedule(medication: Medication) = MedicationEditRequest(medication, EditMedicationSheet.Landing.schedule)
+    }
+}
 
 /** One course: its days, and under them where it stands. */
 @Composable

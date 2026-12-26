@@ -120,10 +120,29 @@ class PenInventoryStore(
     }
 
     suspend fun delete(id: String): Boolean = change {
-        val serverID = tryOrNull { repo.penServerID(localID = id) }
+        val serverID = serverID(ofPen = id)
         repo.deletePen(id = id)
         pens = pens.filter { it.id != id }
         if (serverRepo != null && serverID != null) orQueued { serverRepo.deleteInventoryItem(medicationID, itemID = serverID) }
+    }
+
+    /**
+     * The server's id of a pen about to be deleted. One entered without a
+     * connection has none: while it waits it is taken back, afterwards the
+     * server is asked for it.
+     */
+    private suspend fun serverID(ofPen: String): String? {
+        tryOrNull { repo.penServerID(localID = ofPen) }?.let { return it }
+        val pen = pens.firstOrNull { it.id == ofPen }
+        if (serverRepo == null || pen == null) return null
+        val withdrawn = serverRepo.withdrawInventoryItem(medicationID) {
+            it.manufacturer?.trimmingWhitespacesAndNewlines() == pen.manufacturer.trimmingWhitespacesAndNewlines() &&
+                it.doseStrength?.trimmingWhitespacesAndNewlines() == pen.doseStrength.trimmingWhitespacesAndNewlines() &&
+                it.purchasedAt?.epochSecond == pen.dispensedAt.epochSecond
+        }
+        if (withdrawn) return null
+        val known = pens.mapNotNull { it.serverID }.toSet()
+        return tryOrNull { serverRepo.inventory(medicationID) }?.firstOrNull { it.id !in known && isSamePen(pen, it) }?.id
     }
 
     /** False with [error] for the page. */

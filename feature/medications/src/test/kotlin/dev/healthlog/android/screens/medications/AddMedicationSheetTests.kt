@@ -80,7 +80,7 @@ class ScheduleTimeRowIdentityTests {
         state.times = ScheduleTimeRow.rows(times)
         val (a, b, c) = state.times.map { it.id }
         state.times = state.times.filter { it.id != b }
-        state.setTimeFor(c, state.timeFor(c).plusSeconds(90 * 60))
+        state.times = ScheduleTimeRow.setting(state.times, c, ScheduleTimeRow.date(state.times, c).plusSeconds(90 * 60))
         assertEquals(listOf(a to TimeOfDay(hour = 8, minute = 0), c to TimeOfDay(hour = 21, minute = 30)), state.times.map { it.id to it.time })
     }
 }

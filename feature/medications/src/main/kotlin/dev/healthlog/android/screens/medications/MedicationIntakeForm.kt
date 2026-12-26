@@ -30,6 +30,7 @@ import dev.healthlog.android.designsystem.HLSheetScaffold
 import dev.healthlog.android.designsystem.HLSpace
 import dev.healthlog.android.designsystem.HLTextRole
 import dev.healthlog.android.designsystem.HLTimeFormat
+import dev.healthlog.android.designsystem.HlConfirmBar
 import dev.healthlog.android.designsystem.LabeledContent
 import dev.healthlog.android.designsystem.LocalDynamicTypeSize
 import dev.healthlog.android.designsystem.OnChange
@@ -220,8 +221,10 @@ fun MedicationIntakeForm(
             HLSheetScaffold(localizedString("med.dose.form.title"), action = action, isDirty = state.isDirty, confirmIdentifier = "med.intake_form.save") {
                 state.Content()
             }
-        // omitted: HlConfirmBar: the bar of the capture sheet this form is pushed onto brings it, with that sheet
-        MedicationIntakeForm.Presentation.pushed -> state.Content()
+        MedicationIntakeForm.Presentation.pushed -> {
+            HlConfirmBar(action, "med.intake_form.save", isDirty = state.isDirty)
+            state.Content()
+        }
     }
 }
 

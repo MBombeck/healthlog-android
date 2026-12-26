@@ -11,6 +11,7 @@ import android.provider.Settings
 import android.service.notification.StatusBarNotification
 import dev.healthlog.android.models.DoseAlarm
 import dev.healthlog.android.models.Medication
+import dev.healthlog.android.models.shownDose
 import dev.healthlog.android.platform.R
 import dev.healthlog.android.repositories.MedicationAlreadyTaken
 import dev.healthlog.android.util.localized
@@ -26,6 +27,12 @@ class DoseNotification(private val context: Context) {
         take("dev.healthlog.android.DOSE_TAKE"),
         snooze("dev.healthlog.android.DOSE_SNOOZE"),
         skip("dev.healthlog.android.DOSE_SKIP"),
+    }
+
+    /** The two answers to the question about the mood that need no page. */
+    enum class MoodButton(val action: String) {
+        snooze("dev.healthlog.android.MOOD_SNOOZE"),
+        skip("dev.healthlog.android.MOOD_SKIP"),
     }
 
     /** Whether the phone shows a notification of this kind. It drops what somebody switched off without a word. */
@@ -76,11 +83,11 @@ class DoseNotification(private val context: Context) {
     /** Name and dose. An alarm says it in one line, as on iOS. */
     private fun named(alarm: DoseAlarm, medication: Medication): NotificationContentPrivacy.Text {
         val hidesName = LockScreenPrivacy.hideMedicationName()
-        if (!alarm.isCritical) return if (hidesName) neutral else NotificationContentPrivacy.Text(medication.name, medication.dose)
+        if (!alarm.isCritical) return if (hidesName) neutral else NotificationContentPrivacy.Text(medication.name, medication.shownDose)
         val title = when {
             hidesName || medication.name.isBlank() -> localized("alarm.med.title")
             medication.dose.isBlank() -> localized("%@ due", medication.name.trim())
-            else -> localized("%@ (%@) due", medication.name.trim(), medication.dose.trim())
+            else -> localized("%@ (%@) due", medication.name.trim(), medication.shownDose.trim())
         }
         return NotificationContentPrivacy.Text(title, "")
     }
@@ -135,6 +142,27 @@ class DoseNotification(private val context: Context) {
 
     fun withdrawLowSupply(medicationID: String) = notifications.cancel("low-supply-local.$medicationID", noticeID)
 
+    /** One at a time. Its buttons are those of iOS. */
+    fun showMood(isSnoozed: Boolean, quietly: Boolean = false) {
+        val words = if (isSnoozed) {
+            NotificationContentPrivacy.Text(localized("How are you feeling right now?"), localized("Log your mood quickly."))
+        } else {
+            NotificationContentPrivacy.Text(localized("How are you feeling?"), localized("Take a moment to log your mood for today."))
+        }
+        val builder = builder(NotificationChannels.mood, NotificationContentPrivacy.apply(words, NotificationContentPrivacy.Kind.reminder))
+            .setCategory(Notification.CATEGORY_REMINDER)
+            .setContentIntent(moodLanding())
+        for ((title, answer) in listOf(
+            localized("Log mood") to moodLanding(), localized("Snooze 1 h") to answer(MoodButton.snooze), localized("Skip today") to answer(MoodButton.skip),
+        )) builder.addAction(Notification.Action.Builder(null as Icon?, title, answer).build())
+        if (quietly) builder.quiet()
+        notifications.notify(MoodReminderAlert.id, noticeID, builder.build())
+    }
+
+    fun withdrawMood() = notifications.cancel(MoodReminderAlert.id, noticeID)
+
+    fun showsMood(): Boolean = notifications.activeNotifications.any { it.tag == MoodReminderAlert.id }
+
     /** One at a time. Names no medication and no account. */
     fun showSessionEnded() = notifications.notify(
         "hl.session.ended", noticeID,
@@ -174,6 +202,15 @@ class DoseNotification(private val context: Context) {
         PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE,
     )
 
+    private fun answer(button: MoodButton): PendingIntent = PendingIntent.getBroadcast(
+        context, 0, Intent(context, MoodActionReceiver::class.java).setAction(button.action), PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE,
+    )
+
+    private fun moodLanding(): PendingIntent = PendingIntent.getActivity(
+        context, 0, appIntent(context).setData(Uri.fromParts("mood", MoodReminderAlert.id, null)).putExtra(moodExtra, true),
+        PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE,
+    )
+
     private fun landing(alarm: DoseAlarm): PendingIntent = landing(alarm.medicationId, alarm.booking().scheduledFor)
 
     private fun landing(medicationID: String, slot: Instant?): PendingIntent {
@@ -195,6 +232,7 @@ class DoseNotification(private val context: Context) {
         internal const val answerIDExtra = "answerID"
         private const val medicationIDExtra = "medicationID"
         private const val slotExtra = "slot"
+        private const val moodExtra = "mood"
 
         private fun appIntent(context: Context): Intent = Intent(context, (context.applicationContext as HealthLogHost).mainActivity)
             .setAction(Intent.ACTION_VIEW)
@@ -202,6 +240,13 @@ class DoseNotification(private val context: Context) {
 
         /** The app as it was left. */
         fun openApp(context: Context): PendingIntent = PendingIntent.getActivity(context, 0, appIntent(context), PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE)
+
+        /** Whether somebody wants to say how they feel. Read once, as [landing]. */
+        fun asksForMood(intent: Intent?): Boolean {
+            if (intent?.getBooleanExtra(moodExtra, false) != true) return false
+            intent.removeExtra(moodExtra)
+            return true
+        }
 
         /** Null for any other way the app was opened. Read once: turning the phone must not lead there again. */
         fun landing(intent: Intent?): Landing? {

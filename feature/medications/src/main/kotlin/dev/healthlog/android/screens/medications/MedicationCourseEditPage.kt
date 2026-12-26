@@ -10,14 +10,13 @@ import androidx.compose.ui.platform.testTag
 import dev.healthlog.android.designsystem.DatePicker
 import dev.healthlog.android.designsystem.DatePickerComponent
 import dev.healthlog.android.designsystem.Font
+import dev.healthlog.android.designsystem.HLConfirmPage
 import dev.healthlog.android.designsystem.HLDeleteAction
 import dev.healthlog.android.designsystem.HLDeleteButton
 import dev.healthlog.android.designsystem.HLForm
 import dev.healthlog.android.designsystem.HLFormErrorText
-import dev.healthlog.android.designsystem.HLNavigationPage
 import dev.healthlog.android.designsystem.HLRowTitle
 import dev.healthlog.android.designsystem.HLSheetAction
-import dev.healthlog.android.designsystem.HlConfirmBar
 import dev.healthlog.android.designsystem.HlDeleteConfirmation
 import dev.healthlog.android.designsystem.LocalDismiss
 import dev.healthlog.android.designsystem.Section
@@ -47,8 +46,11 @@ private class CourseEditState(val course: MedicationCourse, val model: Medicatio
     var errorText: String? by mutableStateOf(null)
 
     val canSave: Boolean
-        get() = !isWorking && MedicationCourseEditPage.isRangeValid(startsOn, endsOn) &&
-            MedicationCourseEditPage.body(startsOn, endsOn) != MedicationCourseEditPage.body(course)
+        get() = !isWorking && MedicationCourseEditPage.isRangeValid(startsOn, endsOn) && isDirty
+
+    /** Picked days that differ from the course, also a range that is not valid yet. */
+    val isDirty: Boolean
+        get() = MedicationCourseEditPage.body(startsOn, endsOn) != MedicationCourseEditPage.body(course)
 
     suspend fun save(): Boolean {
         val body = MedicationCourseEditPage.body(startsOn, endsOn)
@@ -80,10 +82,12 @@ private class CourseEditState(val course: MedicationCourse, val model: Medicatio
 fun MedicationCourseEditPage(course: MedicationCourse, model: MedicationCoursesModel) {
     val state = remember { CourseEditState(course, model) }
     val dismiss = LocalDismiss.current
-    HLNavigationPage(
-        onBack = dismiss,
-        title = localizedString("med.courses.edit.title"),
-        trailing = { HlConfirmBar(HLSheetAction.save(isEnabled = state.canSave) { state.save() }, identifier = "med.courses.edit.save") },
+    HLConfirmPage(
+        localizedString("med.courses.edit.title"),
+        HLSheetAction.save(isEnabled = state.canSave) { state.save() },
+        identifier = "med.courses.edit.save",
+        isDirty = state.isDirty,
+        isBusy = state.isWorking,
     ) {
         HlDeleteConfirmation {
             HLForm {

@@ -63,10 +63,10 @@ class ReminderReceiversTest {
 
     @Test
     fun `nobody outside may ring, answer or restore, and only what is neutral runs before the first unlock`() {
-        for (type in listOf(DoseAlarmReceiver::class.java, ReminderRestoreReceiver::class.java, DoseActionReceiver::class.java)) assertFalse(type.name, receiver(type).exported)
+        for (type in listOf(DoseAlarmReceiver::class.java, ReminderRestoreReceiver::class.java, DoseActionReceiver::class.java, MoodActionReceiver::class.java)) assertFalse(type.name, receiver(type).exported)
         assertTrue(receiver(DoseAlarmReceiver::class.java).directBootAware)
         assertTrue(receiver(ReminderRestoreReceiver::class.java).directBootAware)
-        assertFalse(receiver(DoseActionReceiver::class.java).directBootAware)
+        assertFalse(receiver(DoseActionReceiver::class.java).directBootAware || receiver(MoodActionReceiver::class.java).directBootAware)
     }
 
     @Test

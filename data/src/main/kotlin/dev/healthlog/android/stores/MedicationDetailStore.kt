@@ -5,10 +5,12 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 import dev.healthlog.android.models.ComplianceDisplay
 import dev.healthlog.android.models.ComplianceWindowResult
+import dev.healthlog.android.models.EfficacyTargetSelection
 import dev.healthlog.android.models.Glp1DetailsDTO
 import dev.healthlog.android.models.Medication
 import dev.healthlog.android.models.MedicationCompliancePayload
 import dev.healthlog.android.models.MedicationDoseHistoryEnvelope
+import dev.healthlog.android.models.MedicationEfficacyDTO
 import dev.healthlog.android.models.MedicationInventoryCreate
 import dev.healthlog.android.models.MedicationInventoryItemDTO
 import dev.healthlog.android.models.MedicationInventoryListDTO
@@ -21,6 +23,8 @@ import dev.healthlog.android.pharmacokinetics.Glp1PK
 import dev.healthlog.android.repositories.MedicationTherapyLogRepository
 import dev.healthlog.android.repositories.MedicationsRepository
 import dev.healthlog.android.repositories.compliance
+import dev.healthlog.android.repositories.efficacy
+import dev.healthlog.android.repositories.setEfficacyTarget
 import dev.healthlog.android.util.Calendar
 import dev.healthlog.android.util.HLClock
 import dev.healthlog.android.util.HLError
@@ -72,6 +76,10 @@ class MedicationDetailStore(
     var hasSettledIntakeCollection by mutableStateOf(false)
         private set
 
+    /** What came of it, as the server sees it. Null without the route. */
+    var efficacy: MedicationEfficacyDTO? by mutableStateOf(null)
+        private set
+
     /** How the level of a GLP-1 medication went. Nothing until the history is complete, or it would grow under the reader's eyes. */
     var drugLevelSection: DrugLevelSection by mutableStateOf(DrugLevelSection.Loading)
         internal set
@@ -116,6 +124,7 @@ class MedicationDetailStore(
                 val intakes = async { repo.intakeHistory(medicationID = medication.id, limit = intakesPageSize, offset = 0) }
                 val compliance = async { repo.compliance(medicationID = medication.id) }
                 val doseHistory = async { repo.doseHistory(medicationID = medication.id) }
+                val efficacy = async { repo.efficacy(medicationID = medication.id) }
                 val inventory = async { fetchInventory() }
                 // Asked for every medication, meaningful for one class.
                 this@MedicationDetailStore.details = if (medication.treatmentClass == "GLP1") {
@@ -131,6 +140,7 @@ class MedicationDetailStore(
                 recomputeDrugLevelSection()
                 this@MedicationDetailStore.compliance = tryOrNull { compliance.await() }
                 this@MedicationDetailStore.doseHistory = tryOrNull { doseHistory.await() }
+                this@MedicationDetailStore.efficacy = efficacy.await()
                 val inventoryList = inventory.await()
                 inventoryItems = inventoryList?.items
                 inventorySummary = inventoryList?.summary
@@ -264,12 +274,25 @@ class MedicationDetailStore(
         doseHistory = null
         inventoryItems = null
         inventorySummary = null
+        efficacy = null
         drugLevelSection = DrugLevelSection.Loading
         pkGeneration += 1
         hasSettledComplianceLoad = false
         hasSettledIntakeCollection = false
         isLoading = false
         error = null
+    }
+
+    /** Holds the medication against something else, or lets go of it, and reads again what holds now. */
+    suspend fun setEfficacyTarget(selection: EfficacyTargetSelection) {
+        try {
+            repo.setEfficacyTarget(medicationID = medication.id, selection = selection)
+            efficacy = repo.efficacy(medicationID = medication.id)
+        } catch (cancellation: CancellationException) {
+            throw cancellation
+        } catch (failure: Exception) {
+            error = failure.asHLError()
+        }
     }
 
     // MARK: - Types that Swift declares in `MedicationDetailStore+PK.swift`
@@ -337,7 +360,7 @@ class MedicationDetailStore(
     }
 }
 
-// omitted: efficacy, reloadEfficacy, setEfficacyTarget: the effect of a medication, with its own package
+// inlined: reloadEfficacy: setEfficacyTarget
 // omitted: onDrugLevelCurveComputed: a test looks at the section
 // inlined: pkGenerationCounter: `pkGeneration`
 // omitted: _testInject: tests go through the server

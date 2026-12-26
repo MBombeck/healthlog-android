@@ -200,6 +200,8 @@ HealthLog/Services/NotificationContentPrivacy.swift
 HealthLog/Services/NotificationService+Categories.swift
 HealthLog/Services/NotificationService+Handler.swift
 HealthLog/Services/NotificationService+LowSupply.swift
+HealthLog/Services/NotificationService+MoodActions.swift
+HealthLog/Services/NotificationService+MoodReminder.swift
 HealthLog/Services/NotificationService+ResolvedReminders.swift
 HealthLog/Services/SessionEndedNotice.swift
 HealthLog/Stores/AppContainer+CriticalAlarmScheduler.swift
@@ -218,7 +220,7 @@ HealthLog/WidgetShared/ExternalTakeLog.swift
 # matches a file names its package.
 later S0 101: HealthLog/App/*.swift
 later S3 1: HealthLog/Screens/Capture/*.swift
-later S4 31: HealthLog/Screens/Notifications/*.swift
+HealthLog/Screens/Notifications/*.swift
 later S4 15: HealthLog/LiveActivity/*.swift
 later S5 9: HealthLog/Screens/PersonalSettings/*.swift
 later S5 111: HealthLog/Screens/Settings/*.swift
@@ -237,7 +239,7 @@ later S9 8: HealthLog/Screens/MentalHealth/*.swift
 later S9 26: HealthLog/Screens/Mood/*.swift
 later S10 2: HealthLog/Pharmacokinetics/*.swift
 later S10 3: HealthLog/Screens/Achievements/*.swift
-later S10 20: HealthLog/Screens/GLP1/*.swift
+HealthLog/Screens/GLP1/*.swift
 later S10 8: HealthLog/Screens/Nutrition/*.swift
 later S10 10: HealthLog/Screens/PersonalRecords/*.swift
 later S10 8: HealthLog/Screens/Workouts/*.swift
@@ -304,6 +306,18 @@ HealthLog/Models/NutrientReadDTO.swift
 HealthLog/Models/NutrientServerCatalog.swift
 HealthLog/Models/NutrientSources.swift
 HealthLog/Models/RecordedNumber.swift
+HealthLog/Screens/Dashboard/Tiles/VorsorgeNextDue.swift
+HealthLog/Screens/Shared/FormSaveGate.swift
+HealthLog/Stores/NotificationServicesStore.swift
+HealthLog/Stores/EmailChannelStore.swift
+HealthLog/Repositories/NotificationServicesRepository.swift
+HealthLog/Repositories/EmailChannelRepository.swift
+HealthLog/Models/RecordedNumber+Entry.swift
+HealthLog/Models/DeclaredNewNames.swift
+HealthLog/Models/SideEffectTaxonomy.swift
+HealthLog/Models/NotificationChannelTestFailure.swift
+HealthLog/Models/NotificationServiceConfig.swift
+HealthLog/Models/EmailChannelConfig.swift
 HealthLog/Models/ThresholdMetric+AccountUnit.swift
 HealthLog/Models/WorkoutDTO.swift
 HealthLog/Models/WorkoutIngestDTO+Route.swift

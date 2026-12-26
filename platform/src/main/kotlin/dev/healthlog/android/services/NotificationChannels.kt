@@ -20,6 +20,9 @@ enum class NotificationChannels(val id: String, private val title: String, priva
     criticalDose("dose.critical.v1", "android.reminders.channel.critical", NotificationManager.IMPORTANCE_HIGH),
     lowSupply("supply.v1", "med.lowstock.title", NotificationManager.IMPORTANCE_DEFAULT),
 
+    /** Asks in the evening how the day was. */
+    mood("mood.v1", "Mood reminder", NotificationManager.IMPORTANCE_DEFAULT),
+
     /** The session ended, a test. */
     notices("notices.v1", "android.reminders.channel.notices", NotificationManager.IMPORTANCE_DEFAULT),
 

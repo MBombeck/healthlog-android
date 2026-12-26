@@ -1,0 +1,356 @@
+# englishDark
+88 -396 87 20	role=staticText label=Vitamin D3
+88 -374 50 18	role=staticText label=1000 IE
+32 -342 67 22	role=other label=Vitamins
+32 -308 338 18	role=staticText label=Last intake, today, 8:05 AM
+32 -278 70 22	role=other label=Active
+110 -278 102 22	id=medications.recordOnly.badge role=other label=Record only
+16 -216 370 20	role=staticText label=Side effects heading=True
+17 -188 80 22	role=other label=Nausea, 1x
+32 -145 338 44	id=glp1.sideEffect.add role=button label=Log side effect actionable=True
+16 -69 370 15	role=staticText label=Nov 28, 2026 heading=True
+32 -38 338 44	role=staticText label=Significant
+16 38 370 15	role=staticText label=Nov 20, 2026 heading=True
+32 69 338 44	role=staticText label=Mild
+16 145 370 20	role=staticText label=History heading=True
+32 181 338 44	role=staticText label=Taken
+32 241 338 44	role=staticText label=Taken late
+32 301 338 44	role=staticText label=Unscheduled
+32 361 338 44	role=staticText label=Missed
+32 421 338 44	role=staticText label=Skipped
+32 481 338 44	id=med.history.showAll role=button label=Show all entries, 7 entries in the period actionable=True
+16 557 315 20	role=staticText label=Supply heading=True
+339 545 47 44	id=medications.detail.inventory.register role=button label=Add actionable=True
+16 585 370 120	id=medications.detail.inventory role=other
+32 593 338 44	id=medications.detail.inventory.item.box-1 role=button label=In use actionable=True
+32 653 338 44	id=medications.detail.inventory.item.box-2 role=button label=Expired actionable=True
+16 721 370 153	id=medications.composition role=other
+32 737 338 18	role=staticText label=Composition heading=True
+32 780 338 18	id=medications.composition.row.vitamin_d role=staticText label=Vitamin D, 25 µg (1,000 IU)
+32 802 338 18	id=medications.composition.row.magnesium role=staticText label=Magnesium, 100 mg
+32 828 338 30	role=staticText label=Per tablet or capsule; every dose taken adds this to the day's micronutrients.
+16 882 370 44	id=medications.composition.edit role=button label=Edit composition actionable=True
+157 74 87 20	role=staticText label=Vitamin D3 heading=True
+16 62 44 44	id=BackButton role=button label=Back actionable=True
+342 62 44 44	id=MedicationDetail.menu role=button label=More actionable=True
+88 -396 87 20	text=Vitamin D3 lines=1
+88 -374 50 18	text=1000 IE lines=1
+40 -338 51 14	text=Vitamins lines=1
+32 -308 77 18	text=Last intake lines=1
+261 -308 109 18	text=today, 8:05 AM lines=1
+56 -274 37 14	text=Active lines=1
+134 -274 70 14	text=Record only lines=1
+16 -216 370 20	text=Side effects lines=1
+25 -184 64 14	text=Nausea, 1x lines=1
+70 -132 105 18	text=Log side effect lines=1
+16 -69 370 15	text=Nov 28, 2026 lines=1
+32 -33 54 18	text=Nausea lines=1
+32 -13 183 14	text=7:00 PM, Nach dem Abendessen lines=1
+307 -23 63 14	text=Significant lines=1
+16 38 370 15	text=Nov 20, 2026 lines=1
+32 74 70 18	text=Müdigkeit lines=1
+32 94 52 14	text=10:00 AM lines=1
+345 84 25 14	text=Mild lines=1
+16 145 370 20	text=History lines=1
+32 186 117 18	text=Nov 30, 8:05 AM lines=1
+32 206 25 14	text=Web lines=1
+292 186 55 18	text=1000 IE lines=1
+312 206 35 14	text=Taken lines=1
+32 246 120 18	text=Nov 29, 11:20 AM lines=1
+32 266 153 14	text=For the 8:00 AM dose, Web lines=1
+292 246 55 18	text=1000 IE lines=1
+288 266 59 14	text=Taken late lines=1
+32 306 116 18	text=Nov 28, 5:00 PM lines=1
+32 326 163 14	text=Was due: 8:00 AM, Reminder lines=1
+311 306 36 18	text=5 mg lines=1
+270 326 77 14	text=Unscheduled lines=1
+32 374 117 18	text=Nov 28, 8:00 AM lines=1
+305 376 42 14	text=Missed lines=1
+32 426 115 18	text=Nov 27, 8:00 AM lines=1
+32 446 25 14	text=Web lines=1
+299 436 48 14	text=Skipped lines=1
+32 486 112 18	text=Show all entries lines=1
+32 506 123 14	text=7 entries in the period lines=1
+16 557 315 20	text=Supply lines=1
+357 558 29 18	text=Add lines=1
+70 598 79 18	text=9/30 doses lines=1
+70 618 75 14	text=Jun 30, 2027 lines=1
+335 608 35 14	text=In use lines=1
+70 658 80 18	text=4/30 doses lines=1
+70 678 72 14	text=Oct 31, 2026 lines=1
+326 668 44 14	text=Expired lines=1
+32 737 338 18	text=Composition lines=1
+32 780 68 18	text=Vitamin D lines=1
+252 780 118 18	text=25 µg (1,000 IU) lines=1
+32 802 82 18	text=Magnesium lines=1
+315 802 55 18	text=100 mg lines=1
+32 828 338 30	text=Per tablet or capsule; every dose taken adds this to the day's micronutrients. lines=2
+142 895 119 18	text=Edit composition lines=1
+157 74 87 20	text=Vitamin D3 lines=1
+# germanLargestFont
+32 -1558 146 35	role=staticText label=Vitamin D3
+32 -1521 86 32	role=staticText label=1000 IE
+32 -1477 113 37	role=other label=Vitamine
+32 -1428 338 67	role=staticText label=Letzte Einnahme, heute, 08:05
+32 -1349 102 37	role=other label=Aktiv
+32 -1305 236 37	id=medications.recordOnly.badge role=other label=Nur dokumentiert
+16 -1228 370 35	role=staticText label=Nebenwirkungen heading=True
+17 -1185 142 37	role=other label=Übelkeit, 1×
+32 -1129 338 83	id=glp1.sideEffect.add role=button label=Nebenwirkung erfassen actionable=True
+16 -1014 370 30	role=staticText label=28. Nov. 2026 heading=True
+32 -968 338 96	role=staticText label=Deutlich
+16 -840 370 30	role=staticText label=20. Nov. 2026 heading=True
+32 -795 338 96	role=staticText label=Leicht
+16 -667 370 35	role=staticText label=Verlauf heading=True
+32 -616 338 130	role=staticText label=Genommen
+32 -470 338 130	role=staticText label=Verspätet genommen
+32 -324 338 162	role=staticText label=Außerplanmäßig
+32 -146 338 65	role=staticText label=Verpasst
+32 -65 338 96	role=staticText label=Übersprungen
+32 46 338 63	id=med.history.showAll role=button label=Alle Einträge anzeigen, 7 Einträge im Zeitraum actionable=True
+16 141 370 35	role=staticText label=Bestand heading=True
+16 180 370 44	id=medications.detail.inventory.register role=button label=Hinzufügen actionable=True
+16 232 370 299	id=medications.detail.inventory role=other
+32 240 338 134	id=medications.detail.inventory.item.box-1 role=button label=In Gebrauch actionable=True
+32 390 338 134	id=medications.detail.inventory.item.box-2 role=button label=Abgelaufen actionable=True
+16 547 370 327	id=medications.composition role=other
+32 563 236 32	role=staticText label=Zusammensetzung heading=True
+32 620 338 67	id=medications.composition.row.vitamin_d role=staticText label=Vitamin D, 25 µg (1.000 IE)
+32 691 338 67	id=medications.composition.row.magnesium role=staticText label=Magnesium, 100 mg
+32 765 338 93	role=staticText label=Pro Tablette oder Kapsel; jede genommene Dosis zählt in die Mikronährstoffe des Tages.
+16 882 370 68	id=medications.composition.edit role=button label=Zusammensetzung bearbeiten actionable=True
+157 74 87 20	role=staticText label=Vitamin D3 heading=True
+16 62 44 44	id=BackButton role=button label=Zurück actionable=True
+342 62 44 44	id=MedicationDetail.menu role=button label=Mehr actionable=True
+32 -1558 146 35	text=Vitamin D3 lines=1
+32 -1521 86 32	text=1000 IE lines=1
+40 -1473 97 29	text=Vitamine lines=1
+32 -1428 200 32	text=Letzte Einnahme lines=1
+32 -1394 159 32	text=heute, 08:05 lines=1
+69 -1345 57 29	text=Aktiv lines=1
+68 -1301 192 29	text=Nur dokumentiert lines=1
+16 -1228 370 35	text=Nebenwirkungen lines=1
+25 -1181 126 29	text=Übelkeit, 1× lines=1
+32 -1078 284 32	text=Nebenwirkung erfassen lines=1
+16 -1014 370 30	text=28. Nov. 2026 lines=1
+32 -968 98 32	text=Übelkeit lines=1
+32 -934 309 29	text=19:00, Nach dem Abendessen lines=1
+32 -901 89 29	text=Deutlich lines=1
+16 -840 370 30	text=20. Nov. 2026 lines=1
+32 -795 119 32	text=Müdigkeit lines=1
+32 -760 58 29	text=10:00 lines=1
+32 -728 66 29	text=Leicht lines=1
+16 -667 370 35	text=Verlauf lines=1
+32 -616 182 32	text=30. Nov., 08:05 lines=1
+32 -582 48 29	text=Web lines=1
+32 -549 98 32	text=1000 IE lines=1
+32 -515 125 29	text=Genommen lines=1
+32 -470 168 32	text=29. Nov., 11:20 lines=1
+32 -436 299 29	text=Für die Dosis um 08:00, Web lines=1
+32 -403 98 32	text=1000 IE lines=1
+32 -369 230 29	text=Verspätet genommen lines=1
+32 -324 173 32	text=28. Nov., 17:00 lines=1
+32 -290 338 61	text=Fällig gewesen: 08:00, Erinnerung lines=2
+32 -225 63 32	text=5 mg lines=1
+32 -191 177 29	text=Außerplanmäßig lines=1
+32 -146 182 32	text=28. Nov., 08:00 lines=1
+32 -110 94 29	text=Verpasst lines=1
+32 -65 177 32	text=27. Nov., 08:00 lines=1
+32 -31 48 29	text=Web lines=1
+32 2 153 29	text=Übersprungen lines=1
+32 46 265 32	text=Alle Einträge anzeigen lines=1
+32 81 233 29	text=7 Einträge im Zeitraum lines=1
+16 141 370 35	text=Bestand lines=1
+145 186 142 32	text=Hinzufügen lines=1
+32 278 141 32	text=9/30 Dosen lines=1
+32 312 143 29	text=30. Juni 2027 lines=1
+32 345 130 29	text=In Gebrauch lines=1
+32 428 142 32	text=4/30 Dosen lines=1
+32 462 138 29	text=31. Okt. 2026 lines=1
+32 495 123 29	text=Abgelaufen lines=1
+32 563 236 32	text=Zusammensetzung lines=1
+32 620 117 32	text=Vitamin D lines=1
+32 654 201 32	text=25 µg (1.000 IE) lines=1
+32 691 140 32	text=Magnesium lines=1
+32 725 97 32	text=100 mg lines=1
+32 765 338 93	text=Pro Tablette oder Kapsel; jede genommene Dosis zählt in die Mikronährstoffe des Tages. lines=3
+16 882 370 68	text=Zusammensetzung bearbeiten lines=2
+157 74 87 20	text=Vitamin D3 lines=1
+# germanLight
+88 -409 87 20	role=staticText label=Vitamin D3
+88 -387 50 18	role=staticText label=1000 IE
+32 -355 68 22	role=other label=Vitamine
+32 -321 338 18	role=staticText label=Letzte Einnahme, heute, 08:05
+32 -291 63 22	role=other label=Aktiv
+103 -291 135 22	id=medications.recordOnly.badge role=other label=Nur dokumentiert
+16 -228 370 20	role=staticText label=Nebenwirkungen heading=True
+17 -200 85 22	role=other label=Übelkeit, 1×
+32 -158 338 44	id=glp1.sideEffect.add role=button label=Nebenwirkung erfassen actionable=True
+16 -82 370 15	role=staticText label=28. Nov. 2026 heading=True
+32 -51 338 44	role=staticText label=Deutlich
+16 25 370 15	role=staticText label=20. Nov. 2026 heading=True
+32 57 338 44	role=staticText label=Leicht
+16 133 370 20	role=staticText label=Verlauf heading=True
+32 169 338 44	role=staticText label=Genommen
+32 229 338 50	role=staticText label=Verspätet genommen
+32 295 338 50	role=staticText label=Außerplanmäßig
+32 361 338 44	role=staticText label=Verpasst
+32 421 338 44	role=staticText label=Übersprungen
+32 481 338 44	id=med.history.showAll role=button label=Alle Einträge anzeigen, 7 Einträge im Zeitraum actionable=True
+16 557 260 20	role=staticText label=Bestand heading=True
+284 545 102 44	id=medications.detail.inventory.register role=button label=Hinzufügen actionable=True
+16 585 370 120	id=medications.detail.inventory role=other
+32 593 338 44	id=medications.detail.inventory.item.box-1 role=button label=In Gebrauch actionable=True
+32 653 338 44	id=medications.detail.inventory.item.box-2 role=button label=Abgelaufen actionable=True
+16 721 370 153	id=medications.composition role=other
+32 737 338 18	role=staticText label=Zusammensetzung heading=True
+32 780 338 18	id=medications.composition.row.vitamin_d role=staticText label=Vitamin D, 25 µg (1.000 IE)
+32 802 338 18	id=medications.composition.row.magnesium role=staticText label=Magnesium, 100 mg
+32 828 338 30	role=staticText label=Pro Tablette oder Kapsel; jede genommene Dosis zählt in die Mikronährstoffe des Tages.
+16 882 370 44	id=medications.composition.edit role=button label=Zusammensetzung bearbeiten actionable=True
+157 74 87 20	role=staticText label=Vitamin D3 heading=True
+16 62 44 44	id=BackButton role=button label=Zurück actionable=True
+342 62 44 44	id=MedicationDetail.menu role=button label=Mehr actionable=True
+88 -409 87 20	text=Vitamin D3 lines=1
+88 -387 50 18	text=1000 IE lines=1
+40 -351 52 14	text=Vitamine lines=1
+32 -321 117 18	text=Letzte Einnahme lines=1
+277 -321 93 18	text=heute, 08:05 lines=1
+56 -287 30 14	text=Aktiv lines=1
+127 -287 103 14	text=Nur dokumentiert lines=1
+16 -228 370 20	text=Nebenwirkungen lines=1
+25 -196 69 14	text=Übelkeit, 1× lines=1
+70 -145 169 18	text=Nebenwirkung erfassen lines=1
+16 -82 370 15	text=28. Nov. 2026 lines=1
+32 -46 58 18	text=Übelkeit lines=1
+32 -26 168 14	text=19:00, Nach dem Abendessen lines=1
+322 -36 48 14	text=Deutlich lines=1
+16 25 370 15	text=20. Nov. 2026 lines=1
+32 62 70 18	text=Müdigkeit lines=1
+32 82 31 14	text=10:00 lines=1
+334 72 36 14	text=Leicht lines=1
+16 133 370 20	text=Verlauf lines=1
+32 174 108 18	text=30. Nov., 08:05 lines=1
+32 194 25 14	text=Web lines=1
+292 174 55 18	text=1000 IE lines=1
+281 194 66 14	text=Genommen lines=1
+32 229 102 18	text=29. Nov., 11:20 lines=1
+32 249 159 30	text=Für die Dosis um 08:00, Web lines=2
+292 237 55 18	text=1000 IE lines=1
+223 257 124 14	text=Verspätet genommen lines=1
+32 295 104 18	text=28. Nov., 17:00 lines=1
+32 315 187 30	text=Fällig gewesen: 08:00, Erinnerung lines=2
+311 303 36 18	text=5 mg lines=1
+251 323 96 14	text=Außerplanmäßig lines=1
+32 374 109 18	text=28. Nov., 08:00 lines=1
+295 376 52 14	text=Verpasst lines=1
+32 426 106 18	text=27. Nov., 08:00 lines=1
+32 446 25 14	text=Web lines=1
+264 436 83 14	text=Übersprungen lines=1
+32 486 157 18	text=Alle Einträge anzeigen lines=1
+32 506 127 14	text=7 Einträge im Zeitraum lines=1
+16 557 260 20	text=Bestand lines=1
+302 558 84 18	text=Hinzufügen lines=1
+70 598 82 18	text=9/30 Dosen lines=1
+70 618 78 14	text=30. Juni 2027 lines=1
+300 608 70 14	text=In Gebrauch lines=1
+70 658 82 18	text=4/30 Dosen lines=1
+70 678 75 14	text=31. Okt. 2026 lines=1
+303 668 67 14	text=Abgelaufen lines=1
+32 737 338 18	text=Zusammensetzung lines=1
+32 780 68 18	text=Vitamin D lines=1
+254 780 116 18	text=25 µg (1.000 IE) lines=1
+32 802 82 18	text=Magnesium lines=1
+315 802 55 18	text=100 mg lines=1
+32 828 338 30	text=Pro Tablette oder Kapsel; jede genommene Dosis zählt in die Mikronährstoffe des Tages. lines=2
+92 895 218 18	text=Zusammensetzung bearbeiten lines=1
+157 74 87 20	text=Vitamin D3 lines=1
+# koreanLight
+88 -440 87 20	role=staticText label=Vitamin D3
+88 -417 50 18	role=staticText label=1000 IE
+32 -386 50 26	role=other label=비타민
+32 -348 338 22	role=staticText label=마지막 복용, 오늘, 오전 8:05
+32 -314 55 26	role=other label=활성
+95 -314 66 26	id=medications.recordOnly.badge role=other label=기록용
+16 -248 370 25	role=staticText label=부작용 heading=True
+17 -215 85 26	role=other label=메스꺼움, 1회
+32 -169 338 44	id=glp1.sideEffect.add role=button label=부작용 기록 actionable=True
+16 -93 370 19	role=staticText label=2026년 11월 28일 heading=True
+32 -58 338 44	role=staticText label=뚜렷함
+16 18 370 19	role=staticText label=2026년 11월 20일 heading=True
+32 52 338 44	role=staticText label=가벼움
+16 128 370 25	role=staticText label=기록 heading=True
+32 169 338 44	role=staticText label=복용함
+32 229 338 44	role=staticText label=늦게 복용함
+32 289 338 44	role=staticText label=일정 외
+32 349 338 44	role=staticText label=놓침
+32 409 338 44	role=staticText label=건너뜀
+32 469 338 44	id=med.history.showAll role=button label=모든 기록 보기, 기간 내 기록 7개 actionable=True
+16 545 316 25	role=staticText label=재고 heading=True
+340 535 46 44	id=medications.detail.inventory.register role=button label=추가 actionable=True
+16 578 370 120	id=medications.detail.inventory role=other
+32 586 338 44	id=medications.detail.inventory.item.box-1 role=button label=사용 중 actionable=True
+32 646 338 44	id=medications.detail.inventory.item.box-2 role=button label=만료됨 actionable=True
+16 714 370 160	id=medications.composition role=other
+32 730 338 22	role=staticText label=성분 heading=True
+32 776 338 18	id=medications.composition.row.vitamin_d role=staticText label=Vitamin D, 25 µg (1,000 IU)
+32 798 338 18	id=medications.composition.row.magnesium role=staticText label=Magnesium, 100 mg
+32 824 338 34	role=staticText label=정제 또는 캡슐 1개 기준이며, 복용한 용량마다 그날의 미량영양소에 더해져요.
+16 882 370 44	id=medications.composition.edit role=button label=성분 수정 actionable=True
+157 74 87 20	role=staticText label=Vitamin D3 heading=True
+16 62 44 44	id=BackButton role=button label=뒤로 actionable=True
+342 62 44 44	id=MedicationDetail.menu role=button label=더 보기 actionable=True
+88 -440 87 20	text=Vitamin D3 lines=1
+88 -417 50 18	text=1000 IE lines=1
+40 -382 34 18	text=비타민 lines=1
+32 -348 73 22	text=마지막 복용 lines=1
+269 -348 101 22	text=오늘, 오전 8:05 lines=1
+56 -310 23 18	text=활성 lines=1
+119 -310 34 18	text=기록용 lines=1
+16 -248 370 25	text=부작용 lines=1
+25 -211 69 18	text=메스꺼움, 1회 lines=1
+70 -158 73 22	text=부작용 기록 lines=1
+16 -93 370 19	text=2026년 11월 28일 lines=1
+32 -57 55 22	text=메스꺼움 lines=1
+32 -33 188 18	text=오후 7:00, Nach dem Abendessen lines=1
+336 -45 34 18	text=뚜렷함 lines=1
+16 18 370 19	text=2026년 11월 20일 lines=1
+32 55 70 18	text=Müdigkeit lines=1
+32 75 57 18	text=오전 10:00 lines=1
+336 65 34 18	text=가벼움 lines=1
+16 128 370 25	text=기록 lines=1
+32 170 134 22	text=11월 30일, 오전 8:05 lines=1
+32 194 11 18	text=웹 lines=1
+292 172 55 18	text=1000 IE lines=1
+313 192 34 18	text=복용함 lines=1
+32 230 137 22	text=11월 29일, 오전 11:20 lines=1
+32 254 107 18	text=오전 8:00 복용분, 웹 lines=1
+292 232 55 18	text=1000 IE lines=1
+287 252 60 18	text=늦게 복용함 lines=1
+32 290 134 22	text=11월 28일, 오후 5:00 lines=1
+32 314 136 18	text=원래 예정: 오전 8:00, 알림 lines=1
+311 292 36 18	text=5 mg lines=1
+310 312 37 18	text=일정 외 lines=1
+32 360 134 22	text=11월 28일, 오전 8:00 lines=1
+324 362 23 18	text=놓침 lines=1
+32 410 134 22	text=11월 27일, 오전 8:00 lines=1
+32 434 11 18	text=웹 lines=1
+313 422 34 18	text=건너뜀 lines=1
+32 470 91 22	text=모든 기록 보기 lines=1
+32 494 85 18	text=기간 내 기록 7개 lines=1
+16 545 316 25	text=재고 lines=1
+358 546 28 22	text=추가 lines=1
+70 587 61 22	text=9/30회분 lines=1
+70 611 92 18	text=2027년 6월 30일 lines=1
+333 599 37 18	text=사용 중 lines=1
+70 647 61 22	text=4/30회분 lines=1
+70 671 95 18	text=2026년 10월 31일 lines=1
+336 659 34 18	text=만료됨 lines=1
+32 730 338 22	text=성분 lines=1
+32 776 68 18	text=Vitamin D lines=1
+252 776 118 18	text=25 µg (1,000 IU) lines=1
+32 798 82 18	text=Magnesium lines=1
+315 798 55 18	text=100 mg lines=1
+32 824 338 34	text=정제 또는 캡슐 1개 기준이며, 복용한 용량마다 그날의 미량영양소에 더해져요. lines=2
+171 893 59 22	text=성분 수정 lines=1
+157 74 87 20	text=Vitamin D3 lines=1

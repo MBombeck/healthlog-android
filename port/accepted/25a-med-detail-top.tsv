@@ -12,28 +12,32 @@
 32 443 338 18	role=staticText label=Today heading=True
 32 485 338 18	id=MedicationDetail.dose.state role=staticText label=8:00 AM, Taken 8:05 AM
 32 515 162 15	id=MedicationDetail.today.sentence role=staticText label=No dose is left open today.
-16 562 370 132	id=med.reminders.section role=other
+16 562 370 188	id=med.reminders.section role=other
 32 578 338 18	role=staticText label=Reminders heading=True
 32 621 338 58	id=med.reminders.words role=staticText label=Reminder for the dose at 8:00 AM. Current dose 8:00 AM: due from 7:00 AM, overdue from 9:00 AM, missed from 3:00 PM.
-16 719 370 20	role=staticText label=Compliance over 30 days heading=True
-32 763 338 50	role=button label=93%, You missed 2 doses in 30 days. actionable=True
-32 816 60 22	id=sources.medicationCompliance role=button label=Sources and method actionable=True
-16 879 370 20	role=staticText label=History heading=True
-32 915 338 44	role=staticText label=Taken
-32 975 338 44	role=staticText label=Taken late
-32 1035 338 44	role=staticText label=Unscheduled
-32 1095 338 44	role=staticText label=Missed
-32 1155 338 44	role=staticText label=Skipped
-32 1215 338 44	id=med.history.showAll role=button label=Show all entries, 7 entries in the period actionable=True
-16 1291 370 20	role=staticText label=Supply heading=True
-16 1319 370 180	id=medications.detail.inventory role=other
-32 1327 338 44	role=staticText label=9 of 30 doses left, Plus 4 units in expired containers
-32 1387 338 44	role=staticText label=In use
-32 1447 338 44	role=staticText label=Expired
-16 1515 370 44	id=med.courses.advanced role=button label=Advanced value=Collapsed actionable=True
-32 1591 338 18	role=staticText label=Related heading=True
-32 1629 338 44	id=related.row.medication role=button label=Medication, Naproxen, May 11, 2026 actionable=True
-32 1689 338 44	id=related.row.encounter role=staticText label=Visit, Hausarzt, Nov 3, 2026
+32 687 338 48	id=med.reminders.adjust role=button label=Adjust actionable=True
+16 775 370 20	role=staticText label=Compliance over 30 days heading=True
+32 819 338 50	role=button label=93%, You missed 2 doses in 30 days. actionable=True
+32 872 60 22	id=sources.medicationCompliance role=button label=Sources and method actionable=True
+16 935 370 20	role=staticText label=Side effects heading=True
+32 971 338 44	id=glp1.sideEffect.add role=button label=Log side effect actionable=True
+16 1047 370 20	role=staticText label=History heading=True
+32 1083 338 44	role=staticText label=Taken
+32 1143 338 44	role=staticText label=Taken late
+32 1203 338 44	role=staticText label=Unscheduled
+32 1263 338 44	role=staticText label=Missed
+32 1323 338 44	role=staticText label=Skipped
+32 1383 338 44	id=med.history.showAll role=button label=Show all entries, 7 entries in the period actionable=True
+16 1459 315 20	role=staticText label=Supply heading=True
+339 1447 47 44	id=medications.detail.inventory.register role=button label=Add actionable=True
+16 1487 370 180	id=medications.detail.inventory role=other
+32 1495 338 44	role=staticText label=9 of 30 doses left, Plus 4 units in expired containers
+32 1555 338 44	id=medications.detail.inventory.item.box-1 role=button label=In use actionable=True
+32 1615 338 44	id=medications.detail.inventory.item.box-2 role=button label=Expired actionable=True
+16 1683 370 44	id=med.courses.advanced role=button label=Advanced value=Collapsed actionable=True
+32 1759 338 18	role=staticText label=Related heading=True
+32 1797 338 44	id=related.row.medication role=button label=Medication, Naproxen, May 11, 2026 actionable=True
+32 1857 338 44	id=related.row.encounter role=staticText label=Visit, Hausarzt, Nov 3, 2026
 164 74 73 20	role=staticText label=Lisinopril heading=True
 16 62 44 44	id=BackButton role=button label=Back actionable=True
 342 62 44 44	id=MedicationDetail.menu role=button label=More actionable=True
@@ -57,45 +61,49 @@
 32 515 162 15	text=No dose is left open today. lines=1
 32 578 338 18	text=Reminders lines=1
 32 621 338 58	text=Reminder for the dose at 8:00 AM. Current dose 8:00 AM: due from 7:00 AM, overdue from 9:00 AM, missed from 3:00 PM. lines=3
-16 719 370 20	text=Compliance over 30 days lines=1
-32 763 61 33	text=93% lines=1
-32 798 180 14	text=You missed 2 doses in 30 days. lines=1
-46 820 46 14	text=Sources lines=1
-16 879 370 20	text=History lines=1
-32 920 117 18	text=Nov 30, 8:05 AM lines=1
-32 940 25 14	text=Web lines=1
-301 920 46 18	text=10 mg lines=1
-312 940 35 14	text=Taken lines=1
-32 980 120 18	text=Nov 29, 11:20 AM lines=1
-32 1000 153 14	text=For the 8:00 AM dose, Web lines=1
-301 980 46 18	text=10 mg lines=1
-288 1000 59 14	text=Taken late lines=1
-32 1040 116 18	text=Nov 28, 5:00 PM lines=1
-32 1060 163 14	text=Was due: 8:00 AM, Reminder lines=1
-311 1040 36 18	text=5 mg lines=1
-270 1060 77 14	text=Unscheduled lines=1
-32 1108 117 18	text=Nov 28, 8:00 AM lines=1
-305 1109 42 14	text=Missed lines=1
-32 1160 115 18	text=Nov 27, 8:00 AM lines=1
-32 1180 25 14	text=Web lines=1
-299 1170 48 14	text=Skipped lines=1
-32 1220 112 18	text=Show all entries lines=1
-32 1240 123 14	text=7 entries in the period lines=1
-16 1291 370 20	text=Supply lines=1
-70 1332 123 18	text=9 of 30 doses left lines=1
-70 1352 187 14	text=Plus 4 units in expired containers lines=1
-70 1392 79 18	text=9/30 doses lines=1
-70 1412 75 14	text=Jun 30, 2027 lines=1
-335 1402 35 14	text=In use lines=1
-70 1452 80 18	text=4/30 doses lines=1
-70 1472 72 14	text=Oct 31, 2026 lines=1
-326 1462 44 14	text=Expired lines=1
-155 1528 73 18	text=Advanced lines=1
-32 1591 338 18	text=Related lines=1
-70 1634 68 18	text=Naproxen lines=1
-70 1654 74 14	text=May 11, 2026 lines=1
-70 1694 63 18	text=Hausarzt lines=1
-70 1714 70 14	text=Nov 3, 2026 lines=1
+175 701 51 20	text=Adjust lines=1
+16 775 370 20	text=Compliance over 30 days lines=1
+32 819 61 33	text=93% lines=1
+32 854 180 14	text=You missed 2 doses in 30 days. lines=1
+46 876 46 14	text=Sources lines=1
+16 935 370 20	text=Side effects lines=1
+70 984 105 18	text=Log side effect lines=1
+16 1047 370 20	text=History lines=1
+32 1088 117 18	text=Nov 30, 8:05 AM lines=1
+32 1108 25 14	text=Web lines=1
+301 1088 46 18	text=10 mg lines=1
+312 1108 35 14	text=Taken lines=1
+32 1148 120 18	text=Nov 29, 11:20 AM lines=1
+32 1168 153 14	text=For the 8:00 AM dose, Web lines=1
+301 1148 46 18	text=10 mg lines=1
+288 1168 59 14	text=Taken late lines=1
+32 1208 116 18	text=Nov 28, 5:00 PM lines=1
+32 1228 163 14	text=Was due: 8:00 AM, Reminder lines=1
+311 1208 36 18	text=5 mg lines=1
+270 1228 77 14	text=Unscheduled lines=1
+32 1276 117 18	text=Nov 28, 8:00 AM lines=1
+305 1277 42 14	text=Missed lines=1
+32 1328 115 18	text=Nov 27, 8:00 AM lines=1
+32 1348 25 14	text=Web lines=1
+299 1338 48 14	text=Skipped lines=1
+32 1388 112 18	text=Show all entries lines=1
+32 1408 123 14	text=7 entries in the period lines=1
+16 1459 315 20	text=Supply lines=1
+357 1460 29 18	text=Add lines=1
+70 1500 123 18	text=9 of 30 doses left lines=1
+70 1520 187 14	text=Plus 4 units in expired containers lines=1
+70 1560 79 18	text=9/30 doses lines=1
+70 1580 75 14	text=Jun 30, 2027 lines=1
+335 1570 35 14	text=In use lines=1
+70 1620 80 18	text=4/30 doses lines=1
+70 1640 72 14	text=Oct 31, 2026 lines=1
+326 1630 44 14	text=Expired lines=1
+155 1696 73 18	text=Advanced lines=1
+32 1759 338 18	text=Related lines=1
+70 1802 68 18	text=Naproxen lines=1
+70 1822 74 14	text=May 11, 2026 lines=1
+70 1862 63 18	text=Hausarzt lines=1
+70 1882 70 14	text=Nov 3, 2026 lines=1
 164 74 73 20	text=Lisinopril lines=1
 # germanLargestFont
 32 222 119 35	role=staticText label=Lisinopril
@@ -111,28 +119,32 @@
 32 834 74 32	role=staticText label=Heute heading=True
 32 890 338 67	id=MedicationDetail.dose.state role=staticText label=08:00, Genommen 08:05
 32 969 338 64	id=MedicationDetail.today.sentence role=staticText label=Für heute ist keine Dosis mehr offen.
-16 1065 370 229	id=med.reminders.section role=other
+16 1065 370 285	id=med.reminders.section role=other
 32 1081 166 32	role=staticText label=Erinnerungen heading=True
 32 1138 338 140	id=med.reminders.words role=staticText label=Erinnerung für die Dosis um 08:00. Aktuelle Dosis 08:00: fällig ab 07:00, überfällig ab 09:00, verpasst ab 15:00.
-16 1318 370 35	role=staticText label=Therapietreue über 30 Tage heading=True
-32 1377 338 107	role=button label=93 %, In 30 Tagen hast du 2 Dosen verpasst. actionable=True
-32 1488 105 37	id=sources.medicationCompliance role=button label=Quellen und Methode actionable=True
-16 1565 370 35	role=staticText label=Verlauf heading=True
-32 1616 338 130	role=staticText label=Genommen
-32 1762 338 130	role=staticText label=Verspätet genommen
-32 1908 338 162	role=staticText label=Außerplanmäßig
-32 2086 338 65	role=staticText label=Verpasst
-32 2167 338 96	role=staticText label=Übersprungen
-32 2278 338 63	id=med.history.showAll role=button label=Alle Einträge anzeigen, 7 Einträge im Zeitraum actionable=True
-16 2373 370 35	role=staticText label=Bestand heading=True
-16 2416 370 448	id=medications.detail.inventory role=other
-32 2424 338 133	role=staticText label=9 von 30 Dosen übrig, Dazu 4 Einheiten in abgelaufenen Packungen
-32 2573 338 134	role=staticText label=In Gebrauch
-32 2723 338 134	role=staticText label=Abgelaufen
-16 2880 370 44	id=med.courses.advanced role=button label=Erweitert value=Eingeklappt actionable=True
-32 2956 121 32	role=staticText label=Verknüpft heading=True
-32 3009 338 101	id=related.row.medication role=button label=Medikament, Naproxen, 11. Mai 2026 actionable=True
-32 3126 338 101	id=related.row.encounter role=staticText label=Termin, Hausarzt, 3. Nov. 2026
+32 1286 338 48	id=med.reminders.adjust role=button label=Anpassen actionable=True
+16 1374 370 35	role=staticText label=Therapietreue über 30 Tage heading=True
+32 1433 338 107	role=button label=93 %, In 30 Tagen hast du 2 Dosen verpasst. actionable=True
+32 1544 105 37	id=sources.medicationCompliance role=button label=Quellen und Methode actionable=True
+16 1621 370 35	role=staticText label=Nebenwirkungen heading=True
+32 1672 338 83	id=glp1.sideEffect.add role=button label=Nebenwirkung erfassen actionable=True
+16 1787 370 35	role=staticText label=Verlauf heading=True
+32 1837 338 130	role=staticText label=Genommen
+32 1983 338 130	role=staticText label=Verspätet genommen
+32 2129 338 162	role=staticText label=Außerplanmäßig
+32 2307 338 65	role=staticText label=Verpasst
+32 2388 338 96	role=staticText label=Übersprungen
+32 2500 338 63	id=med.history.showAll role=button label=Alle Einträge anzeigen, 7 Einträge im Zeitraum actionable=True
+16 2595 370 35	role=staticText label=Bestand heading=True
+16 2634 370 44	id=medications.detail.inventory.register role=button label=Hinzufügen actionable=True
+16 2686 370 448	id=medications.detail.inventory role=other
+32 2694 338 133	role=staticText label=9 von 30 Dosen übrig, Dazu 4 Einheiten in abgelaufenen Packungen
+32 2843 338 134	id=medications.detail.inventory.item.box-1 role=button label=In Gebrauch actionable=True
+32 2992 338 134	id=medications.detail.inventory.item.box-2 role=button label=Abgelaufen actionable=True
+16 3150 370 44	id=med.courses.advanced role=button label=Erweitert value=Eingeklappt actionable=True
+32 3226 121 32	role=staticText label=Verknüpft heading=True
+32 3279 338 101	id=related.row.medication role=button label=Medikament, Naproxen, 11. Mai 2026 actionable=True
+32 3396 338 101	id=related.row.encounter role=staticText label=Termin, Hausarzt, 3. Nov. 2026
 164 74 73 20	role=staticText label=Lisinopril heading=True
 16 62 44 44	id=BackButton role=button label=Zurück actionable=True
 342 62 44 44	id=MedicationDetail.menu role=button label=Mehr actionable=True
@@ -156,45 +168,49 @@
 32 969 338 64	text=Für heute ist keine Dosis mehr offen. lines=2
 32 1081 166 32	text=Erinnerungen lines=1
 32 1138 338 140	text=Erinnerung für die Dosis um 08:00. Aktuelle Dosis 08:00: fällig ab 07:00, überfällig ab 09:00, verpasst ab 15:00. lines=4
-16 1318 370 35	text=Therapietreue über 30 Tage lines=1
-32 1377 86 45	text=93 % lines=1
-32 1424 307 61	text=In 30 Tagen hast du 2 Dosen verpasst. lines=2
-58 1492 79 29	text=Quellen lines=1
-16 1565 370 35	text=Verlauf lines=1
-32 1616 182 32	text=30. Nov., 08:05 lines=1
-32 1650 48 29	text=Web lines=1
-32 1683 80 32	text=10 mg lines=1
-32 1717 125 29	text=Genommen lines=1
-32 1762 168 32	text=29. Nov., 11:20 lines=1
-32 1796 299 29	text=Für die Dosis um 08:00, Web lines=1
-32 1829 80 32	text=10 mg lines=1
-32 1863 230 29	text=Verspätet genommen lines=1
-32 1908 173 32	text=28. Nov., 17:00 lines=1
-32 1942 338 61	text=Fällig gewesen: 08:00, Erinnerung lines=2
-32 2007 63 32	text=5 mg lines=1
-32 2041 177 29	text=Außerplanmäßig lines=1
-32 2086 182 32	text=28. Nov., 08:00 lines=1
-32 2122 94 29	text=Verpasst lines=1
-32 2167 177 32	text=27. Nov., 08:00 lines=1
-32 2201 48 29	text=Web lines=1
-32 2234 153 29	text=Übersprungen lines=1
-32 2278 265 32	text=Alle Einträge anzeigen lines=1
-32 2313 233 29	text=7 Einträge im Zeitraum lines=1
-16 2373 370 35	text=Bestand lines=1
-32 2462 257 32	text=9 von 30 Dosen übrig lines=1
-32 2496 338 61	text=Dazu 4 Einheiten in abgelaufenen Packungen lines=2
-32 2611 141 32	text=9/30 Dosen lines=1
-32 2645 143 29	text=30. Juni 2027 lines=1
-32 2678 130 29	text=In Gebrauch lines=1
-32 2761 142 32	text=4/30 Dosen lines=1
-32 2795 138 29	text=31. Okt. 2026 lines=1
-32 2828 123 29	text=Abgelaufen lines=1
-129 2886 112 32	text=Erweitert lines=1
-32 2956 121 32	text=Verknüpft lines=1
-32 3047 115 32	text=Naproxen lines=1
-32 3081 128 29	text=11. Mai 2026 lines=1
-32 3164 107 32	text=Hausarzt lines=1
-32 3198 131 29	text=3. Nov. 2026 lines=1
+136 1293 131 35	text=Anpassen lines=1
+16 1374 370 35	text=Therapietreue über 30 Tage lines=1
+32 1433 86 45	text=93 % lines=1
+32 1480 307 61	text=In 30 Tagen hast du 2 Dosen verpasst. lines=2
+58 1548 79 29	text=Quellen lines=1
+16 1621 370 35	text=Nebenwirkungen lines=1
+32 1722 284 32	text=Nebenwirkung erfassen lines=1
+16 1787 370 35	text=Verlauf lines=1
+32 1837 182 32	text=30. Nov., 08:05 lines=1
+32 1872 48 29	text=Web lines=1
+32 1904 80 32	text=10 mg lines=1
+32 1939 125 29	text=Genommen lines=1
+32 1983 168 32	text=29. Nov., 11:20 lines=1
+32 2018 299 29	text=Für die Dosis um 08:00, Web lines=1
+32 2050 80 32	text=10 mg lines=1
+32 2085 230 29	text=Verspätet genommen lines=1
+32 2129 173 32	text=28. Nov., 17:00 lines=1
+32 2164 338 61	text=Fällig gewesen: 08:00, Erinnerung lines=2
+32 2228 63 32	text=5 mg lines=1
+32 2263 177 29	text=Außerplanmäßig lines=1
+32 2307 182 32	text=28. Nov., 08:00 lines=1
+32 2344 94 29	text=Verpasst lines=1
+32 2388 177 32	text=27. Nov., 08:00 lines=1
+32 2423 48 29	text=Web lines=1
+32 2455 153 29	text=Übersprungen lines=1
+32 2500 265 32	text=Alle Einträge anzeigen lines=1
+32 2534 233 29	text=7 Einträge im Zeitraum lines=1
+16 2595 370 35	text=Bestand lines=1
+145 2640 142 32	text=Hinzufügen lines=1
+32 2732 257 32	text=9 von 30 Dosen übrig lines=1
+32 2766 338 61	text=Dazu 4 Einheiten in abgelaufenen Packungen lines=2
+32 2881 141 32	text=9/30 Dosen lines=1
+32 2915 143 29	text=30. Juni 2027 lines=1
+32 2948 130 29	text=In Gebrauch lines=1
+32 3030 142 32	text=4/30 Dosen lines=1
+32 3065 138 29	text=31. Okt. 2026 lines=1
+32 3097 123 29	text=Abgelaufen lines=1
+129 3156 112 32	text=Erweitert lines=1
+32 3226 121 32	text=Verknüpft lines=1
+32 3317 115 32	text=Naproxen lines=1
+32 3351 128 29	text=11. Mai 2026 lines=1
+32 3434 107 32	text=Hausarzt lines=1
+32 3468 131 29	text=3. Nov. 2026 lines=1
 164 74 73 20	text=Lisinopril lines=1
 # germanLight
 88 146 73 20	role=staticText label=Lisinopril
@@ -210,28 +226,32 @@
 32 443 338 18	role=staticText label=Heute heading=True
 32 485 338 18	id=MedicationDetail.dose.state role=staticText label=08:00, Genommen 08:05
 32 515 221 15	id=MedicationDetail.today.sentence role=staticText label=Für heute ist keine Dosis mehr offen.
-16 562 370 132	id=med.reminders.section role=other
+16 562 370 188	id=med.reminders.section role=other
 32 578 338 18	role=staticText label=Erinnerungen heading=True
 32 621 338 58	id=med.reminders.words role=staticText label=Erinnerung für die Dosis um 08:00. Aktuelle Dosis 08:00: fällig ab 07:00, überfällig ab 09:00, verpasst ab 15:00.
-16 719 370 20	role=staticText label=Therapietreue über 30 Tage heading=True
-32 763 338 50	role=button label=93 %, In 30 Tagen hast du 2 Dosen verpasst. actionable=True
-32 816 57 22	id=sources.medicationCompliance role=button label=Quellen und Methode actionable=True
-16 879 370 20	role=staticText label=Verlauf heading=True
-32 915 338 44	role=staticText label=Genommen
-32 975 338 50	role=staticText label=Verspätet genommen
-32 1041 338 50	role=staticText label=Außerplanmäßig
-32 1107 338 44	role=staticText label=Verpasst
-32 1167 338 44	role=staticText label=Übersprungen
-32 1227 338 44	id=med.history.showAll role=button label=Alle Einträge anzeigen, 7 Einträge im Zeitraum actionable=True
-16 1303 370 20	role=staticText label=Bestand heading=True
-16 1331 370 180	id=medications.detail.inventory role=other
-32 1339 338 44	role=staticText label=9 von 30 Dosen übrig, Dazu 4 Einheiten in abgelaufenen Packungen
-32 1399 338 44	role=staticText label=In Gebrauch
-32 1459 338 44	role=staticText label=Abgelaufen
-16 1527 370 44	id=med.courses.advanced role=button label=Erweitert value=Eingeklappt actionable=True
-32 1603 338 18	role=staticText label=Verknüpft heading=True
-32 1642 338 44	id=related.row.medication role=button label=Medikament, Naproxen, 11. Mai 2026 actionable=True
-32 1702 338 44	id=related.row.encounter role=staticText label=Termin, Hausarzt, 3. Nov. 2026
+32 687 338 48	id=med.reminders.adjust role=button label=Anpassen actionable=True
+16 775 370 20	role=staticText label=Therapietreue über 30 Tage heading=True
+32 819 338 50	role=button label=93 %, In 30 Tagen hast du 2 Dosen verpasst. actionable=True
+32 872 57 22	id=sources.medicationCompliance role=button label=Quellen und Methode actionable=True
+16 935 370 20	role=staticText label=Nebenwirkungen heading=True
+32 971 338 44	id=glp1.sideEffect.add role=button label=Nebenwirkung erfassen actionable=True
+16 1047 370 20	role=staticText label=Verlauf heading=True
+32 1083 338 44	role=staticText label=Genommen
+32 1143 338 50	role=staticText label=Verspätet genommen
+32 1209 338 50	role=staticText label=Außerplanmäßig
+32 1275 338 44	role=staticText label=Verpasst
+32 1335 338 44	role=staticText label=Übersprungen
+32 1395 338 44	id=med.history.showAll role=button label=Alle Einträge anzeigen, 7 Einträge im Zeitraum actionable=True
+16 1471 260 20	role=staticText label=Bestand heading=True
+284 1459 102 44	id=medications.detail.inventory.register role=button label=Hinzufügen actionable=True
+16 1499 370 180	id=medications.detail.inventory role=other
+32 1507 338 44	role=staticText label=9 von 30 Dosen übrig, Dazu 4 Einheiten in abgelaufenen Packungen
+32 1567 338 44	id=medications.detail.inventory.item.box-1 role=button label=In Gebrauch actionable=True
+32 1627 338 44	id=medications.detail.inventory.item.box-2 role=button label=Abgelaufen actionable=True
+16 1695 370 44	id=med.courses.advanced role=button label=Erweitert value=Eingeklappt actionable=True
+32 1771 338 18	role=staticText label=Verknüpft heading=True
+32 1810 338 44	id=related.row.medication role=button label=Medikament, Naproxen, 11. Mai 2026 actionable=True
+32 1870 338 44	id=related.row.encounter role=staticText label=Termin, Hausarzt, 3. Nov. 2026
 164 74 73 20	role=staticText label=Lisinopril heading=True
 16 62 44 44	id=BackButton role=button label=Zurück actionable=True
 342 62 44 44	id=MedicationDetail.menu role=button label=Mehr actionable=True
@@ -255,45 +275,49 @@
 32 515 221 15	text=Für heute ist keine Dosis mehr offen. lines=1
 32 578 338 18	text=Erinnerungen lines=1
 32 621 338 58	text=Erinnerung für die Dosis um 08:00. Aktuelle Dosis 08:00: fällig ab 07:00, überfällig ab 09:00, verpasst ab 15:00. lines=3
-16 719 370 20	text=Therapietreue über 30 Tage lines=1
-32 763 64 33	text=93 % lines=1
-32 798 219 14	text=In 30 Tagen hast du 2 Dosen verpasst. lines=1
-46 820 43 14	text=Quellen lines=1
-16 879 370 20	text=Verlauf lines=1
-32 920 108 18	text=30. Nov., 08:05 lines=1
-32 940 25 14	text=Web lines=1
-301 920 46 18	text=10 mg lines=1
-281 940 66 14	text=Genommen lines=1
-32 975 102 18	text=29. Nov., 11:20 lines=1
-32 995 159 30	text=Für die Dosis um 08:00, Web lines=2
-301 983 46 18	text=10 mg lines=1
-223 1003 124 14	text=Verspätet genommen lines=1
-32 1041 104 18	text=28. Nov., 17:00 lines=1
-32 1061 187 30	text=Fällig gewesen: 08:00, Erinnerung lines=2
-311 1049 36 18	text=5 mg lines=1
-251 1069 96 14	text=Außerplanmäßig lines=1
-32 1120 109 18	text=28. Nov., 08:00 lines=1
-295 1122 52 14	text=Verpasst lines=1
-32 1172 106 18	text=27. Nov., 08:00 lines=1
-32 1192 25 14	text=Web lines=1
-264 1182 83 14	text=Übersprungen lines=1
-32 1232 157 18	text=Alle Einträge anzeigen lines=1
-32 1252 127 14	text=7 Einträge im Zeitraum lines=1
-16 1303 370 20	text=Bestand lines=1
-70 1344 151 18	text=9 von 30 Dosen übrig lines=1
-70 1364 256 14	text=Dazu 4 Einheiten in abgelaufenen Packungen lines=1
-70 1404 82 18	text=9/30 Dosen lines=1
-70 1424 78 14	text=30. Juni 2027 lines=1
-300 1414 70 14	text=In Gebrauch lines=1
-70 1464 82 18	text=4/30 Dosen lines=1
-70 1484 75 14	text=31. Okt. 2026 lines=1
-303 1474 67 14	text=Abgelaufen lines=1
-159 1540 65 18	text=Erweitert lines=1
-32 1603 338 18	text=Verknüpft lines=1
-70 1647 68 18	text=Naproxen lines=1
-70 1667 70 14	text=11. Mai 2026 lines=1
-70 1707 63 18	text=Hausarzt lines=1
-70 1727 73 14	text=3. Nov. 2026 lines=1
+161 701 80 20	text=Anpassen lines=1
+16 775 370 20	text=Therapietreue über 30 Tage lines=1
+32 819 64 33	text=93 % lines=1
+32 854 219 14	text=In 30 Tagen hast du 2 Dosen verpasst. lines=1
+46 876 43 14	text=Quellen lines=1
+16 935 370 20	text=Nebenwirkungen lines=1
+70 984 169 18	text=Nebenwirkung erfassen lines=1
+16 1047 370 20	text=Verlauf lines=1
+32 1088 108 18	text=30. Nov., 08:05 lines=1
+32 1108 25 14	text=Web lines=1
+301 1088 46 18	text=10 mg lines=1
+281 1108 66 14	text=Genommen lines=1
+32 1143 102 18	text=29. Nov., 11:20 lines=1
+32 1163 159 30	text=Für die Dosis um 08:00, Web lines=2
+301 1151 46 18	text=10 mg lines=1
+223 1171 124 14	text=Verspätet genommen lines=1
+32 1209 104 18	text=28. Nov., 17:00 lines=1
+32 1229 187 30	text=Fällig gewesen: 08:00, Erinnerung lines=2
+311 1217 36 18	text=5 mg lines=1
+251 1237 96 14	text=Außerplanmäßig lines=1
+32 1288 109 18	text=28. Nov., 08:00 lines=1
+295 1290 52 14	text=Verpasst lines=1
+32 1340 106 18	text=27. Nov., 08:00 lines=1
+32 1360 25 14	text=Web lines=1
+264 1350 83 14	text=Übersprungen lines=1
+32 1400 157 18	text=Alle Einträge anzeigen lines=1
+32 1420 127 14	text=7 Einträge im Zeitraum lines=1
+16 1471 260 20	text=Bestand lines=1
+302 1472 84 18	text=Hinzufügen lines=1
+70 1512 151 18	text=9 von 30 Dosen übrig lines=1
+70 1532 256 14	text=Dazu 4 Einheiten in abgelaufenen Packungen lines=1
+70 1572 82 18	text=9/30 Dosen lines=1
+70 1592 78 14	text=30. Juni 2027 lines=1
+300 1582 70 14	text=In Gebrauch lines=1
+70 1632 82 18	text=4/30 Dosen lines=1
+70 1652 75 14	text=31. Okt. 2026 lines=1
+303 1642 67 14	text=Abgelaufen lines=1
+159 1708 65 18	text=Erweitert lines=1
+32 1771 338 18	text=Verknüpft lines=1
+70 1815 68 18	text=Naproxen lines=1
+70 1835 70 14	text=11. Mai 2026 lines=1
+70 1875 63 18	text=Hausarzt lines=1
+70 1895 73 14	text=3. Nov. 2026 lines=1
 164 74 73 20	text=Lisinopril lines=1
 # koreanLight
 88 146 73 20	role=staticText label=Lisinopril
@@ -309,28 +333,32 @@
 32 470 338 22	role=staticText label=오늘 heading=True
 32 516 338 22	id=MedicationDetail.dose.state role=staticText label=오전 8:00, 복용함 오전 8:05
 32 550 136 19	id=MedicationDetail.today.sentence role=staticText label=오늘 남은 용량이 없어요.
-16 601 370 140	id=med.reminders.section role=other
+16 601 370 196	id=med.reminders.section role=other
 32 617 338 22	role=staticText label=알림 heading=True
 32 664 338 62	id=med.reminders.words role=staticText label=오전 8:00 복용 알림이 와요. 현재 복용 오전 8:00: 오전 7:00부터 복용 시간, 오전 9:00부터 시간 지남, 오후 3:00부터 놓침.
-16 766 370 25	role=staticText label=30일 복약 순응도 heading=True
-32 814 338 53	role=button label=93%, 30일 동안 2회 놓쳤어요. actionable=True
-32 872 36 26	id=sources.medicationCompliance role=button label=출처 및 방법 actionable=True
-16 938 370 25	role=staticText label=기록 heading=True
-32 978 338 44	role=staticText label=복용함
-32 1038 338 44	role=staticText label=늦게 복용함
-32 1098 338 44	role=staticText label=일정 외
-32 1158 338 44	role=staticText label=놓침
-32 1218 338 44	role=staticText label=건너뜀
-32 1278 338 44	id=med.history.showAll role=button label=모든 기록 보기, 기간 내 기록 7개 actionable=True
-16 1354 370 25	role=staticText label=재고 heading=True
-16 1387 370 180	id=medications.detail.inventory role=other
-32 1395 338 44	role=staticText label=30회분 중 9회분 남음, 그 외 유효기간이 지난 용기에 4단위
-32 1455 338 44	role=staticText label=사용 중
-32 1515 338 44	role=staticText label=만료됨
-16 1583 370 44	id=med.courses.advanced role=button label=고급 value=접힘 actionable=True
-32 1659 338 22	role=staticText label=관련 항목 heading=True
-32 1701 338 44	id=related.row.medication role=button label=약, Naproxen, 2026년 5월 11일 actionable=True
-32 1761 338 44	id=related.row.encounter role=staticText label=진료, Hausarzt, 2026년 11월 3일
+32 734 338 48	id=med.reminders.adjust role=button label=조정 actionable=True
+16 822 370 25	role=staticText label=30일 복약 순응도 heading=True
+32 870 338 53	role=button label=93%, 30일 동안 2회 놓쳤어요. actionable=True
+32 928 36 26	id=sources.medicationCompliance role=button label=출처 및 방법 actionable=True
+16 994 370 25	role=staticText label=부작용 heading=True
+32 1034 338 44	id=glp1.sideEffect.add role=button label=부작용 기록 actionable=True
+16 1110 370 25	role=staticText label=기록 heading=True
+32 1151 338 44	role=staticText label=복용함
+32 1211 338 44	role=staticText label=늦게 복용함
+32 1271 338 44	role=staticText label=일정 외
+32 1331 338 44	role=staticText label=놓침
+32 1391 338 44	role=staticText label=건너뜀
+32 1451 338 44	id=med.history.showAll role=button label=모든 기록 보기, 기간 내 기록 7개 actionable=True
+16 1527 316 25	role=staticText label=재고 heading=True
+340 1517 46 44	id=medications.detail.inventory.register role=button label=추가 actionable=True
+16 1560 370 180	id=medications.detail.inventory role=other
+32 1568 338 44	role=staticText label=30회분 중 9회분 남음, 그 외 유효기간이 지난 용기에 4단위
+32 1628 338 44	id=medications.detail.inventory.item.box-1 role=button label=사용 중 actionable=True
+32 1688 338 44	id=medications.detail.inventory.item.box-2 role=button label=만료됨 actionable=True
+16 1756 370 44	id=med.courses.advanced role=button label=고급 value=접힘 actionable=True
+32 1832 338 22	role=staticText label=관련 항목 heading=True
+32 1874 338 44	id=related.row.medication role=button label=약, Naproxen, 2026년 5월 11일 actionable=True
+32 1934 338 44	id=related.row.encounter role=staticText label=진료, Hausarzt, 2026년 11월 3일
 164 74 73 20	role=staticText label=Lisinopril heading=True
 16 62 44 44	id=BackButton role=button label=뒤로 actionable=True
 342 62 44 44	id=MedicationDetail.menu role=button label=더 보기 actionable=True
@@ -354,43 +382,47 @@
 32 550 136 19	text=오늘 남은 용량이 없어요. lines=1
 32 617 338 22	text=알림 lines=1
 32 664 338 62	text=오전 8:00 복용 알림이 와요. 현재 복용 오전 8:00: 오전 7:00부터 복용 시간, 오전 9:00부터 시간 지남, 오후 3:00부터 놓침. lines=3
-16 766 370 25	text=30일 복약 순응도 lines=1
-32 814 61 33	text=93% lines=1
-32 850 127 18	text=30일 동안 2회 놓쳤어요. lines=1
-46 876 23 18	text=출처 lines=1
-16 938 370 25	text=기록 lines=1
-32 979 134 22	text=11월 30일, 오전 8:05 lines=1
-32 1003 11 18	text=웹 lines=1
-301 981 46 18	text=10 mg lines=1
-313 1001 34 18	text=복용함 lines=1
-32 1039 137 22	text=11월 29일, 오전 11:20 lines=1
-32 1063 107 18	text=오전 8:00 복용분, 웹 lines=1
-301 1041 46 18	text=10 mg lines=1
-287 1061 60 18	text=늦게 복용함 lines=1
-32 1099 134 22	text=11월 28일, 오후 5:00 lines=1
-32 1123 136 18	text=원래 예정: 오전 8:00, 알림 lines=1
-311 1101 36 18	text=5 mg lines=1
-310 1121 37 18	text=일정 외 lines=1
-32 1169 134 22	text=11월 28일, 오전 8:00 lines=1
-324 1171 23 18	text=놓침 lines=1
-32 1219 134 22	text=11월 27일, 오전 8:00 lines=1
-32 1243 11 18	text=웹 lines=1
-313 1231 34 18	text=건너뜀 lines=1
-32 1279 91 22	text=모든 기록 보기 lines=1
-32 1303 85 18	text=기간 내 기록 7개 lines=1
-16 1354 370 25	text=재고 lines=1
-70 1396 136 22	text=30회분 중 9회분 남음 lines=1
-70 1420 182 18	text=그 외 유효기간이 지난 용기에 4단위 lines=1
-70 1456 61 22	text=9/30회분 lines=1
-70 1480 92 18	text=2027년 6월 30일 lines=1
-333 1468 37 18	text=사용 중 lines=1
-70 1516 61 22	text=4/30회분 lines=1
-70 1540 95 18	text=2026년 10월 31일 lines=1
-336 1528 34 18	text=만료됨 lines=1
-178 1594 28 22	text=고급 lines=1
-32 1659 338 22	text=관련 항목 lines=1
-70 1704 68 18	text=Naproxen lines=1
-70 1724 87 18	text=2026년 5월 11일 lines=1
-70 1764 63 18	text=Hausarzt lines=1
-70 1784 87 18	text=2026년 11월 3일 lines=1
+185 745 32 25	text=조정 lines=1
+16 822 370 25	text=30일 복약 순응도 lines=1
+32 870 61 33	text=93% lines=1
+32 906 127 18	text=30일 동안 2회 놓쳤어요. lines=1
+46 932 23 18	text=출처 lines=1
+16 994 370 25	text=부작용 lines=1
+70 1045 73 22	text=부작용 기록 lines=1
+16 1110 370 25	text=기록 lines=1
+32 1152 134 22	text=11월 30일, 오전 8:05 lines=1
+32 1176 11 18	text=웹 lines=1
+301 1154 46 18	text=10 mg lines=1
+313 1174 34 18	text=복용함 lines=1
+32 1212 137 22	text=11월 29일, 오전 11:20 lines=1
+32 1236 107 18	text=오전 8:00 복용분, 웹 lines=1
+301 1214 46 18	text=10 mg lines=1
+287 1234 60 18	text=늦게 복용함 lines=1
+32 1272 134 22	text=11월 28일, 오후 5:00 lines=1
+32 1296 136 18	text=원래 예정: 오전 8:00, 알림 lines=1
+311 1274 36 18	text=5 mg lines=1
+310 1294 37 18	text=일정 외 lines=1
+32 1342 134 22	text=11월 28일, 오전 8:00 lines=1
+324 1344 23 18	text=놓침 lines=1
+32 1392 134 22	text=11월 27일, 오전 8:00 lines=1
+32 1416 11 18	text=웹 lines=1
+313 1404 34 18	text=건너뜀 lines=1
+32 1452 91 22	text=모든 기록 보기 lines=1
+32 1476 85 18	text=기간 내 기록 7개 lines=1
+16 1527 316 25	text=재고 lines=1
+358 1528 28 22	text=추가 lines=1
+70 1569 136 22	text=30회분 중 9회분 남음 lines=1
+70 1593 182 18	text=그 외 유효기간이 지난 용기에 4단위 lines=1
+70 1629 61 22	text=9/30회분 lines=1
+70 1653 92 18	text=2027년 6월 30일 lines=1
+333 1641 37 18	text=사용 중 lines=1
+70 1689 61 22	text=4/30회분 lines=1
+70 1713 95 18	text=2026년 10월 31일 lines=1
+336 1701 34 18	text=만료됨 lines=1
+178 1767 28 22	text=고급 lines=1
+32 1832 338 22	text=관련 항목 lines=1
+70 1877 68 18	text=Naproxen lines=1
+70 1897 87 18	text=2026년 5월 11일 lines=1
+70 1937 63 18	text=Hausarzt lines=1
+70 1957 87 18	text=2026년 11월 3일 lines=1
 164 74 73 20	text=Lisinopril lines=1

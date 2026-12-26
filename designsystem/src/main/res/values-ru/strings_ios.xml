@@ -1856,7 +1856,6 @@
     <string name="android_health_syncapp_title">Заменяет HealthLog Sync</string>
     <string name="android_reminders_channel_critical">Будильник для критически важных лекарств</string>
     <string name="android_reminders_channel_notices">Сообщения</string>
-    <string name="android_reminders_channels_web">Telegram, ntfy, вебхук, e-mail</string>
     <string name="android_reminders_locked_title">Время принять лекарство</string>
     <string name="android_reminders_log_blocked">Уведомления были выключены</string>
     <string name="android_reminders_log_empty">Напоминаний ещё не было</string>

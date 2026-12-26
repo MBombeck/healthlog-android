@@ -234,10 +234,12 @@ class MedicationsFlowTest {
         compose.onNodeWithTag("medications.card.lis").performTouchInput { down(topCenter); up() }
         compose.waitForTag("related.row.medication")
         settle()
+        compose.waitFor { world.asked.any { it.path.substringBefore('?').endsWith("/side-effects") } && world.asked.any { it.path.endsWith("/phase-config") } }
         assertEquals(
             listOf(
-                "/api/medications/lis", "/api/medications/lis/compliance", "/api/medications/lis/dose-history", "/api/medications/lis/glp1",
-                "/api/medications/lis/intake", "/api/medications/lis/inventory",
+                "/api/medications/lis", "/api/medications/lis/compliance", "/api/medications/lis/dose-history", "/api/medications/lis/efficacy",
+                "/api/medications/lis/glp1", "/api/medications/lis/intake", "/api/medications/lis/inventory", "/api/medications/lis/phase-config",
+                "/api/medications/lis/side-effects",
             ),
             world.asked.map { it.path.substringBefore('?') }.distinct().sorted(),
         )
@@ -272,6 +274,7 @@ class MedicationsFlowTest {
     @Test
     fun `so is a refused mark in the history, and both histories are read again`() {
         openPage("lis")
+        settle()
         world.takenElsewhereVia = "WEB"
         world.asked.clear()
         // A dose that was skipped.

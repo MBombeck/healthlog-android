@@ -1856,7 +1856,6 @@
     <string name="android_health_syncapp_title">接替 HealthLog Sync</string>
     <string name="android_reminders_channel_critical">关键药物闹钟</string>
     <string name="android_reminders_channel_notices">提示</string>
-    <string name="android_reminders_channels_web">Telegram、ntfy、Webhook、电子邮件</string>
     <string name="android_reminders_locked_title">该用药了</string>
     <string name="android_reminders_log_blocked">通知当时已关闭</string>
     <string name="android_reminders_log_empty">还没有提醒</string>

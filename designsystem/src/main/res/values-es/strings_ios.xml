@@ -1856,7 +1856,6 @@
     <string name="android_health_syncapp_title">Sustituye a HealthLog Sync</string>
     <string name="android_reminders_channel_critical">Alarma crítica de medicación</string>
     <string name="android_reminders_channel_notices">Avisos</string>
-    <string name="android_reminders_channels_web">Telegram, ntfy, webhook, correo</string>
     <string name="android_reminders_locked_title">Hora de tu medicación</string>
     <string name="android_reminders_log_blocked">Las notificaciones estaban desactivadas</string>
     <string name="android_reminders_log_empty">Aún no hay recordatorios</string>

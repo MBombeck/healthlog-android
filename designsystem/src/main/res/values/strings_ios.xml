@@ -1856,7 +1856,6 @@
     <string name="android_health_syncapp_title">Takes over from HealthLog Sync</string>
     <string name="android_reminders_channel_critical">Critical medication alarm</string>
     <string name="android_reminders_channel_notices">Notices</string>
-    <string name="android_reminders_channels_web">Telegram, ntfy, webhook, e-mail</string>
     <string name="android_reminders_locked_title">Time for your medication</string>
     <string name="android_reminders_log_blocked">Notifications were off</string>
     <string name="android_reminders_log_empty">No reminder yet</string>

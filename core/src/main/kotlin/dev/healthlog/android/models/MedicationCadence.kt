@@ -137,7 +137,7 @@ object RRULE {
     }
 
     /** `KEY=VALUE` pairs, with or without the `RRULE:` in front. */
-    internal fun parseProps(rrule: String): Map<String, String> {
+    fun parseProps(rrule: String): Map<String, String> {
         var body = rrule.trimmingWhitespacesAndNewlines()
         if (body.startsWith("RRULE:")) body = body.substringAfter(':')
         val result = mutableMapOf<String, String>()

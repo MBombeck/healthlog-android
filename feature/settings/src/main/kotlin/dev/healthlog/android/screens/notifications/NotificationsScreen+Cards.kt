@@ -13,6 +13,8 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.testTag
+import dev.healthlog.android.designsystem.DatePicker
+import dev.healthlog.android.designsystem.DatePickerComponent
 import dev.healthlog.android.designsystem.Font
 import dev.healthlog.android.designsystem.HLCard
 import dev.healthlog.android.designsystem.HLCardLayout
@@ -34,6 +36,7 @@ import dev.healthlog.android.models.medicationLowStockRunwayMin
 import dev.healthlog.android.repositories.MedicationSnooze
 import dev.healthlog.android.services.LockScreenPrivacy
 import dev.healthlog.android.services.NotificationContentPrivacy
+import dev.healthlog.android.util.HLClock
 import dev.healthlog.android.util.Task
 import dev.healthlog.android.util.localized
 
@@ -75,6 +78,39 @@ internal fun NotificationsScreenState.SystemPermissionCard() {
                     ) { fix(obstacle) }
                 }
             }
+        }
+    }
+}
+
+/** The question in the evening, and its hour. */
+@Composable
+internal fun NotificationsScreenState.MoodReminderCard() {
+    val isOn = settingsStore.profile?.moodReminderEnabled ?: false
+    HLCard(localizedString("Mood reminder")) {
+        HLSettingsToggleRow(
+            localizedString("Daily reminder"), description = null, isOn = isOn,
+            onChange = {
+                Task {
+                    moodReminderInFlight = true
+                    try {
+                        settingsStore.updateMoodReminderEnabled(it)
+                    } finally {
+                        moodReminderInFlight = false
+                    }
+                }
+            },
+            isBusy = moodReminderInFlight, isEnabled = !moodReminderInFlight, accessibilityID = "NotificationsScreen.moodReminderToggle",
+        )
+        if (isOn) {
+            // It rings by the clock of the phone, so that is the clock it is set by.
+            val zone = HLClock.deviceZone()
+            val title = localizedString("Reminder time")
+            DatePicker(
+                HLClock.now().atZone(zone).toLocalDate().atTime(store.moodReminderHour, 0).atZone(zone).toInstant(),
+                { Task { store.setMoodReminderHour(it.atZone(zone).hour) } },
+                Modifier.heightIn(min = HLLayout.rowMinHeight).testTag("NotificationsScreen.moodReminderTime"),
+                displayedComponents = setOf(DatePickerComponent.hourAndMinute), zone = zone, spokenLabel = title,
+            ) { HLRowTitle(title) }
         }
     }
 }
@@ -176,9 +212,9 @@ internal fun NotificationsScreenState.NotificationContentCard() {
     }
 }
 
-// omitted: moodReminderCard, moodReminderTimeBinding, moodReminderInFlight, moodReminderHourSelection: the evening reminder comes with the mood area; the web has the switch
+// inlined: moodReminderTimeBinding, moodReminderHourSelection: the store keeps the hour the moment it is chosen
 // omitted: measurementReminderCard, measurementReminderInFlight: silences the push of the iPhone; the list of the check-ups is in the browser
-// omitted: outOfRangeNudgeCard, outOfRangeNudgeEnabled: the hint on a value out of its range comes with the entry of values
+// omitted: outOfRangeNudgeCard, outOfRangeNudgeEnabled: the hint follows a lab value entered on this phone, and the page to enter one is not there yet
 // inlined: requestSystemAuthorization: rememberReminderFix asks the system
 // inlined: hlText: HLRow draws the two lines
 // inlined: HLSpace.xxs 0 of 1, role rowSubtitle 0 of 1, font hlSubhead 1 of 2: HLRow draws the state and the line under it

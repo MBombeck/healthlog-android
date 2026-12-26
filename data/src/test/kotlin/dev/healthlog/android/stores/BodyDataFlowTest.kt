@@ -191,7 +191,7 @@ class BodyDataFlowTest : StoreTest() {
         store.add(effectiveFrom = Instant.parse("2026-12-08T08:00:00Z"), doseMg = 7.5, note = null)
         store.settleUpload()
         assertEquals(listOf("dose-1"), store.localSteps.map { it.serverID })
-        assertEquals(5.0, store.currentStep?.doseMg)
+        assertEquals(5.0, store.currentStep?.dose)
     }
 
     @Test
@@ -199,11 +199,11 @@ class BodyDataFlowTest : StoreTest() {
         val repo = MedicationTherapyLogRepository(world.api, world.outbox)
         val store = SideEffectsLogbookStore("med-1", GLP1LocalRepository(GLP1LocalStore(file = null, cipher = null)), serverRepo = repo)
         server.answer = { Answer(503) }
-        assertNull(store.log(loggedAt = at, kind = SideEffectKind.nausea, severity = 3, note = " after dinner "))
+        assertNull(store.log(loggedAt = at, entry = SideEffectKind.nausea.rawValue, severity = 3, note = " after dinner "))
         assertEquals(listOf("after dinner"), store.entries.map { it.note })
         assertEquals(1, world.outbox.pendingCount())
         server.answer = { Answer.refusal(422, "validation") }
-        assertTrue(store.log(loggedAt = at, kind = SideEffectKind.headache, severity = 3, note = null) != null)
+        assertTrue(store.log(loggedAt = at, entry = SideEffectKind.headache.rawValue, severity = 3, note = null) != null)
         assertEquals(1, store.entries.size)
 
         server.answer = {

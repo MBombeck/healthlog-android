@@ -1,0 +1,492 @@
+# englishDark
+16 -325 370 254	id=visit.next role=other
+32 -309 338 18	role=staticText label=Next visit heading=True
+32 -266 338 44	id=visit.next.when role=staticText label=Dec 8, 2026 at 10:30 AM, Praxis A, Innere Medizin
+32 -214 256 14	id=visit.next.since role=staticText label=Since your last visit with Dr. A on Aug 1, 2026
+32 -190 338 103	id=visit.next.notable role=other
+32 -182 338 15	role=staticText label=Notable since then heading=True
+32 -175 338 44	role=other label=Nov 2, 2026, Dose of Lisinopril changed
+32 -131 338 44	role=other label=Nov 12, 2026, Blood pressure: highest daily value since August 2026
+32 -39 338 107	id=vorsorge.card.openDetail.weight role=button label=Every 7 days actionable=True
+32 84 338 44	id=vorsorge.card.measureNow role=button label=Measure now, Weight actionable=True
+32 144 165 44	id=vorsorge.card.action.skip role=button label=Skip, Weight actionable=True
+205 144 165 44	id=vorsorge.card.action.snooze role=button label=Postpone, Weight actionable=True
+32 236 338 107	id=vorsorge.card.openDetail.teeth role=button label=Every 180 days, 2× skipped actionable=True
+32 359 338 44	id=vorsorge.card.markDone role=button label=Mark done, Zahnkontrolle actionable=True
+32 419 165 44	id=vorsorge.card.action.skip role=button label=Skip, Zahnkontrolle actionable=True
+205 419 165 44	id=vorsorge.card.action.snooze role=button label=Postpone, Zahnkontrolle actionable=True
+32 511 338 133	id=vorsorge.card.openDetail.mood role=button label=PHQ-9 screening, Custom schedule, Coach, Postponed until Dec 10, Disabled actionable=True
+32 660 338 44	id=vorsorge.card.checkIn role=button label=Start check-in, PHQ-9 actionable=True
+32 720 165 44	id=vorsorge.card.action.skip role=button label=Skip, PHQ-9 actionable=True
+205 720 165 44	id=vorsorge.card.action.snooze role=button label=Postpone, PHQ-9 actionable=True
+16 796 60 22	id=sources.vorsorge role=button label=Sources and method actionable=True
+16 834 370 296	id=series.section role=other
+16 842 264 20	role=staticText label=Treatment series heading=True
+288 830 98 44	id=series.add role=button label=New series actionable=True
+16 870 370 146	id=series.card.series-1 role=button label=Running actionable=True heading=True
+86 940 284 6	role=progressIndicator label=2 of 6 value=0.33333334
+16 1032 370 98	id=series.card.series-2 role=button label=Completed actionable=True heading=True
+182 74 38 20	role=staticText label=Care heading=True
+16 62 44 44	id=BackButton role=button label=Back actionable=True
+342 62 44 44	id=MeasurementRemindersScreen.create role=button label=Create reminder actionable=True
+16 152 370 15	role=staticText label=Name heading=True
+32 195 338 20	id=series.form.title role=textField label=Physiotherapy, left knee actionable=True
+32 259 338 44	id=series.form.openEnded role=switch label=No fixed number value=0 actionable=True
+32 325 338 32	id=series.form.planned role=other
+32 332 218 18	role=staticText label=Sessions
+258 332 10 18	role=staticText label=6
+276 325 47 32	role=button label=Decrement actionable=True
+323 325 47 32	role=button label=Increment actionable=True
+32 379 338 44	id=series.form.kind role=other
+32 392 32 18	role=staticText label=Kind
+227 391 143 20	role=button label=Kind value=Therapy session actionable=True
+32 460 338 34	id=series.form.startsOn role=other
+32 468 34 18	role=staticText label=Start
+242 460 128 34	role=button label=Nov 30, 2026 actionable=True
+32 515 338 44	id=series.form.hasValidUntil role=switch label=Valid until value=0 actionable=True
+16 591 370 15	role=staticText label=Note heading=True
+32 623 338 42	id=series.form.note role=textField label=Note actionable=True
+117 90 169 20	role=staticText label=New treatment series heading=True
+16 78 44 44	id=hl.sheet.close role=button label=Cancel actionable=True
+342 78 44 44	id=hl.sheet.confirm role=button label=Add actionable=True
+32 -309 338 18	text=Next visit lines=1
+32 -261 172 18	text=Dec 8, 2026 at 10:30 AM lines=1
+32 -241 136 14	text=Praxis A, Innere Medizin lines=1
+32 -214 256 14	text=Since your last visit with Dr. A on Aug 1, 2026 lines=1
+32 -182 338 15	text=Notable since then lines=1
+32 -170 187 18	text=Dose of Lisinopril changed lines=1
+32 -150 70 14	text=Nov 2, 2026 lines=1
+32 -126 338 18	text=Blood pressure: highest daily value since August 2026 lines=1
+32 -106 75 14	text=Nov 12, 2026 lines=1
+32 -39 56 20	text=Weight lines=1
+40 -2 76 14	text=Every 7 days lines=1
+32 28 64 18	text=Next due lines=1
+305 28 65 18	text=In 2 days lines=1
+32 50 69 18	text=Last done lines=1
+271 50 99 18	text=Nov 25, 2026 lines=1
+168 97 92 18	text=Measure now lines=1
+112 157 30 18	text=Skip lines=1
+269 157 65 18	text=Postpone lines=1
+32 236 109 20	text=Zahnkontrolle lines=1
+40 272 90 14	text=Every 180 days lines=1
+150 272 66 14	text=2× skipped lines=1
+32 303 64 18	text=Next due lines=1
+226 303 144 18	text=Overdue by 10 days lines=1
+32 325 69 18	text=Last done lines=1
+269 325 101 18	text=May 20, 2026 lines=1
+178 372 73 18	text=Mark done lines=1
+112 432 30 18	text=Skip lines=1
+269 432 65 18	text=Postpone lines=1
+32 511 54 20	text=PHQ-9 lines=1
+40 547 101 14	text=PHQ-9 screening lines=1
+161 547 102 14	text=Custom schedule lines=1
+299 547 38 14	text=Coach lines=1
+40 573 134 14	text=Postponed until Dec 10 lines=1
+194 573 51 14	text=Disabled lines=1
+32 604 64 18	text=Next due lines=1
+295 604 75 18	text=In 10 days lines=1
+32 626 69 18	text=Last done lines=1
+355 626 15 18	text=— lines=1
+167 673 96 18	text=Start check-in lines=1
+112 733 30 18	text=Skip lines=1
+269 733 65 18	text=Postpone lines=1
+30 800 46 14	text=Sources lines=1
+16 842 264 20	text=Treatment series lines=1
+306 843 80 18	text=New series lines=1
+32 886 250 20	text=Rücken lines=1
+314 891 48 14	text=Running lines=1
+32 934 42 18	text=2 of 6 lines=1
+32 960 57 18	text=Praxis B lines=1
+32 986 168 14	text=Next Dec 2, 2026 at 10:30 AM lines=1
+32 1048 234 20	text=Lymphdrainage lines=1
+298 1053 64 14	text=Completed lines=1
+32 1096 93 18	text=Sessions: 12 lines=1
+182 74 38 20	text=Care lines=1
+16 152 370 15	text=Name lines=1
+32 195 338 20	lines=1
+32 195 338 20	text=Physiotherapy, left knee lines=1
+32 272 117 18	text=No fixed number lines=1
+32 332 218 18	text=Sessions lines=1
+258 332 10 18	text=6 lines=1
+32 392 32 18	text=Kind lines=1
+227 391 126 20	text=Therapy session lines=1
+32 468 34 18	text=Start lines=1
+254 467 104 20	text=Nov 30, 2026 lines=1
+32 528 69 18	text=Valid until lines=1
+16 591 370 15	text=Note lines=1
+32 623 338 42	lines=1
+32 634 338 20	text=Note lines=1
+117 90 169 20	text=New treatment series lines=1
+# germanLargestFont
+16 -1264 370 458	id=visit.next role=other
+32 -1248 202 32	role=staticText label=Nächster Termin heading=True
+32 -1191 338 63	id=visit.next.when role=staticText label=8. Dez. 2026, 10:30, Praxis A, Innere Medizin
+32 -1120 338 61	id=visit.next.since role=staticText label=Seit deinem letzten Termin bei Dr. A am 1. Aug. 2026
+32 -1050 338 228	id=visit.next.notable role=other
+32 -1042 338 30	role=staticText label=Auffälliges seither heading=True
+32 -1020 338 99	role=other label=2. Nov. 2026, Dosis von Lisinopril geändert
+32 -921 338 99	role=other label=12. Nov. 2026, Blutdruck: höchster Tageswert seit August 2026
+32 -774 338 233	id=vorsorge.card.openDetail.weight role=button label=Gewicht, Alle 7 Tage actionable=True
+32 -525 338 44	id=vorsorge.card.measureNow role=button label=Jetzt messen, Weight actionable=True
+32 -465 338 44	id=vorsorge.card.action.skip role=button label=Überspringen, Weight actionable=True
+32 -413 338 44	id=vorsorge.card.action.snooze role=button label=Verschieben, Weight actionable=True
+32 -321 338 273	id=vorsorge.card.openDetail.teeth role=button label=Alle 180 Tage, 2× übersprungen actionable=True
+32 -32 338 44	id=vorsorge.card.markDone role=button label=Als erledigt markieren, Zahnkontrolle actionable=True
+32 28 338 44	id=vorsorge.card.action.skip role=button label=Überspringen, Zahnkontrolle actionable=True
+32 80 338 44	id=vorsorge.card.action.snooze role=button label=Verschieben, Zahnkontrolle actionable=True
+32 172 338 355	id=vorsorge.card.openDetail.mood role=button label=PHQ-9-Screening, Eigener Rhythmus, Coach, Verschoben bis 10. Dez., Deaktiviert actionable=True
+32 543 338 44	id=vorsorge.card.checkIn role=button label=Check-in starten, PHQ-9 actionable=True
+32 603 338 44	id=vorsorge.card.action.skip role=button label=Überspringen, PHQ-9 actionable=True
+32 655 338 44	id=vorsorge.card.action.snooze role=button label=Verschieben, PHQ-9 actionable=True
+16 731 105 37	id=sources.vorsorge role=button label=Quellen und Methode actionable=True
+16 783 370 528	id=series.section role=other
+16 791 370 35	role=staticText label=Behandlungsserien heading=True
+16 830 370 44	id=series.add role=button label=Neue Serie actionable=True
+16 882 370 245	id=series.card.series-1 role=button label=Läuft actionable=True heading=True
+136 1015 234 6	role=progressIndicator label=2 von 6 value=0.33333334
+16 1143 370 168	id=series.card.series-2 role=button label=Abgeschlossen actionable=True heading=True
+164 74 73 20	role=staticText label=Vorsorge heading=True
+16 62 44 44	id=BackButton role=button label=Zurück actionable=True
+342 62 44 44	id=MeasurementRemindersScreen.create role=button label=Erinnerung anlegen actionable=True
+16 152 370 30	role=staticText label=Bezeichnung heading=True
+32 202 338 35	id=series.form.title role=textField label=Physiotherapie, linkes Knie actionable=True
+32 274 338 44	id=series.form.openEnded role=switch label=Ohne feste Anzahl value=0 actionable=True
+32 339 338 32	id=series.form.planned role=other
+32 339 210 32	role=staticText label=Sitzungen
+250 339 17 32	role=staticText label=6
+276 340 47 32	role=button label=Verringern actionable=True
+323 340 47 32	role=button label=Erhöhen actionable=True
+32 394 338 69	id=series.form.kind role=other
+32 394 37 32	role=staticText label=Art
+32 430 216 32	role=button label=Art value=Therapietermin actionable=True
+32 494 338 79	id=series.form.startsOn role=other
+32 494 84 32	role=staticText label=Beginn
+32 531 200 43	role=button label=30. Nov. 2026 actionable=True
+32 589 338 44	id=series.form.hasValidUntil role=switch label=Gültig bis value=0 actionable=True
+16 665 370 30	role=staticText label=Notiz heading=True
+32 711 338 72	id=series.form.note role=textField label=Notiz actionable=True
+106 90 189 20	role=staticText label=Neue Behandlungsserie heading=True
+16 78 44 44	id=hl.sheet.close role=button label=Abbrechen actionable=True
+342 78 44 44	id=hl.sheet.confirm role=button label=Hinzufügen actionable=True
+32 -1248 202 32	text=Nächster Termin lines=1
+32 -1191 229 32	text=8. Dez. 2026, 10:30 lines=1
+32 -1157 247 29	text=Praxis A, Innere Medizin lines=1
+32 -1120 338 61	text=Seit deinem letzten Termin bei Dr. A am 1. Aug. 2026 lines=2
+32 -1042 338 30	text=Auffälliges seither lines=1
+32 -1020 338 68	text=Dosis von Lisinopril geändert lines=2
+32 -950 131 29	text=2. Nov. 2026 lines=1
+32 -921 338 68	text=Blutdruck: höchster Tageswert seit August 2026 lines=2
+32 -851 140 29	text=12. Nov. 2026 lines=1
+32 -774 93 35	text=Weight lines=1
+40 -723 90 29	text=Gewicht lines=1
+150 -723 118 29	text=Alle 7 Tage lines=1
+32 -679 212 32	text=Nächste Fälligkeit lines=1
+32 -644 127 32	text=In 2 Tagen lines=1
+32 -608 180 32	text=Zuletzt erledigt lines=1
+32 -574 176 32	text=25. Nov. 2026 lines=1
+142 -519 156 32	text=Jetzt messen
+142 -519 59 32	text=Jetzt lines=1
+208 -519 91 32	text=messen lines=1
+141 -459 158 32	text=Überspringen
+141 -459 158 32	text=Überspringen lines=1
+150 -407 144 32	text=Verschieben
+150 -407 144 32	text=Verschieben lines=1
+32 -321 181 35	text=Zahnkontrolle lines=1
+40 -271 144 29	text=Alle 180 Tage lines=1
+40 -230 188 29	text=2× übersprungen lines=1
+32 -185 212 32	text=Nächste Fälligkeit lines=1
+32 -151 291 32	text=Überfällig seit 10 Tagen lines=1
+32 -115 180 32	text=Zuletzt erledigt lines=1
+32 -80 167 32	text=20. Mai 2026 lines=1
+95 -26 252 32	text=Als erledigt markieren
+95 -26 36 32	text=Als lines=1
+137 -26 87 32	text=erledigt lines=1
+231 -26 116 32	text=markieren lines=1
+141 34 158 32	text=Überspringen
+141 34 158 32	text=Überspringen lines=1
+150 86 144 32	text=Verschieben
+150 86 144 32	text=Verschieben lines=1
+32 172 90 35	text=PHQ-9 lines=1
+40 223 196 29	text=PHQ-9-Screening lines=1
+40 263 199 29	text=Eigener Rhythmus lines=1
+288 263 71 29	text=Coach lines=1
+40 304 257 29	text=Verschoben bis 10. Dez. lines=1
+40 345 119 29	text=Deaktiviert lines=1
+32 389 212 32	text=Nächste Fälligkeit lines=1
+32 424 144 32	text=In 10 Tagen lines=1
+32 460 180 32	text=Zuletzt erledigt lines=1
+32 494 26 32	text=— lines=1
+125 549 195 32	text=Check-in starten
+125 549 107 32	text=Check-in lines=1
+239 549 82 32	text=starten lines=1
+141 609 158 32	text=Überspringen
+141 609 158 32	text=Überspringen lines=1
+150 661 144 32	text=Verschieben
+150 661 144 32	text=Verschieben lines=1
+42 735 79 29	text=Quellen lines=1
+16 791 370 35	text=Behandlungsserien lines=1
+150 836 134 32	text=Neue Serie lines=1
+32 898 98 35	text=Rücken lines=1
+40 945 56 29	text=Läuft lines=1
+32 1002 92 32	text=2 von 6 lines=1
+32 1042 96 32	text=Praxis B lines=1
+32 1082 291 29	text=Nächste 2. Dez. 2026, 10:30 lines=1
+32 1159 202 35	text=Lymphdrainage lines=1
+40 1206 168 29	text=Abgeschlossen lines=1
+32 1263 172 32	text=Sitzungen: 12 lines=1
+164 74 73 20	text=Vorsorge lines=1
+16 152 370 30	text=Bezeichnung lines=1
+32 202 338 35	lines=1
+32 202 338 35	text=Physiotherapie, linkes Knie lines=1
+32 280 219 32	text=Ohne feste Anzahl lines=1
+32 339 210 32	text=Sitzungen lines=1
+250 339 17 32	text=6 lines=1
+32 394 37 32	text=Art lines=1
+32 430 188 32	text=Therapietermin lines=1
+32 494 84 32	text=Beginn lines=1
+44 535 176 35	text=30. Nov. 2026 lines=1
+32 595 113 32	text=Gültig bis lines=1
+16 665 370 30	text=Notiz lines=1
+32 711 338 72	lines=1
+32 730 338 35	text=Notiz lines=1
+106 90 189 20	text=Neue Behandlungsserie lines=1
+# germanLight
+16 -325 370 254	id=visit.next role=other
+32 -309 338 18	role=staticText label=Nächster Termin heading=True
+32 -266 338 44	id=visit.next.when role=staticText label=8. Dez. 2026, 10:30, Praxis A, Innere Medizin
+32 -214 296 14	id=visit.next.since role=staticText label=Seit deinem letzten Termin bei Dr. A am 1. Aug. 2026
+32 -190 338 103	id=visit.next.notable role=other
+32 -182 338 15	role=staticText label=Auffälliges seither heading=True
+32 -175 338 44	role=other label=2. Nov. 2026, Dosis von Lisinopril geändert
+32 -131 338 44	role=other label=12. Nov. 2026, Blutdruck: höchster Tageswert seit August 2026
+32 -39 338 107	id=vorsorge.card.openDetail.weight role=button label=Gewicht, Alle 7 Tage actionable=True
+32 84 338 44	id=vorsorge.card.measureNow role=button label=Jetzt messen, Weight actionable=True
+32 144 165 44	id=vorsorge.card.action.skip role=button label=Überspringen, Weight actionable=True
+205 144 165 44	id=vorsorge.card.action.snooze role=button label=Verschieben, Weight actionable=True
+32 236 338 107	id=vorsorge.card.openDetail.teeth role=button label=Alle 180 Tage, 2× übersprungen actionable=True
+32 359 338 44	id=vorsorge.card.markDone role=button label=Als erledigt markieren, Zahnkontrolle actionable=True
+32 419 165 44	id=vorsorge.card.action.skip role=button label=Überspringen, Zahnkontrolle actionable=True
+205 419 165 44	id=vorsorge.card.action.snooze role=button label=Verschieben, Zahnkontrolle actionable=True
+32 511 338 133	id=vorsorge.card.openDetail.mood role=button label=PHQ-9-Screening, Eigener Rhythmus, Coach, Verschoben bis 10. Dez., Deaktiviert actionable=True
+32 660 338 44	id=vorsorge.card.checkIn role=button label=Check-in starten, PHQ-9 actionable=True
+32 720 165 44	id=vorsorge.card.action.skip role=button label=Überspringen, PHQ-9 actionable=True
+205 720 165 44	id=vorsorge.card.action.snooze role=button label=Verschieben, PHQ-9 actionable=True
+16 796 57 22	id=sources.vorsorge role=button label=Quellen und Methode actionable=True
+16 834 370 296	id=series.section role=other
+16 842 265 20	role=staticText label=Behandlungsserien heading=True
+289 830 97 44	id=series.add role=button label=Neue Serie actionable=True
+16 870 370 146	id=series.card.series-1 role=button label=Läuft actionable=True heading=True
+98 940 272 6	role=progressIndicator label=2 von 6 value=0.33333334
+16 1032 370 98	id=series.card.series-2 role=button label=Abgeschlossen actionable=True heading=True
+164 74 73 20	role=staticText label=Vorsorge heading=True
+16 62 44 44	id=BackButton role=button label=Zurück actionable=True
+342 62 44 44	id=MeasurementRemindersScreen.create role=button label=Erinnerung anlegen actionable=True
+16 152 370 15	role=staticText label=Bezeichnung heading=True
+32 195 338 20	id=series.form.title role=textField label=Physiotherapie, linkes Knie actionable=True
+32 259 338 44	id=series.form.openEnded role=switch label=Ohne feste Anzahl value=0 actionable=True
+32 325 338 32	id=series.form.planned role=other
+32 332 218 18	role=staticText label=Sitzungen
+258 332 10 18	role=staticText label=6
+276 325 47 32	role=button label=Verringern actionable=True
+323 325 47 32	role=button label=Erhöhen actionable=True
+32 379 338 44	id=series.form.kind role=other
+32 392 22 18	role=staticText label=Art
+237 391 133 20	role=button label=Art value=Therapietermin actionable=True
+32 460 338 34	id=series.form.startsOn role=other
+32 468 49 18	role=staticText label=Beginn
+238 460 132 34	role=button label=30. Nov. 2026 actionable=True
+32 515 338 44	id=series.form.hasValidUntil role=switch label=Gültig bis value=0 actionable=True
+16 591 370 15	role=staticText label=Notiz heading=True
+32 623 338 42	id=series.form.note role=textField label=Notiz actionable=True
+106 90 189 20	role=staticText label=Neue Behandlungsserie heading=True
+16 78 44 44	id=hl.sheet.close role=button label=Abbrechen actionable=True
+342 78 44 44	id=hl.sheet.confirm role=button label=Hinzufügen actionable=True
+32 -309 338 18	text=Nächster Termin lines=1
+32 -261 136 18	text=8. Dez. 2026, 10:30 lines=1
+32 -241 136 14	text=Praxis A, Innere Medizin lines=1
+32 -214 296 14	text=Seit deinem letzten Termin bei Dr. A am 1. Aug. 2026 lines=1
+32 -182 338 15	text=Auffälliges seither lines=1
+32 -170 204 18	text=Dosis von Lisinopril geändert lines=1
+32 -150 73 14	text=2. Nov. 2026 lines=1
+32 -126 338 18	text=Blutdruck: höchster Tageswert seit August 2026 lines=1
+32 -106 78 14	text=12. Nov. 2026 lines=1
+32 -39 56 20	text=Weight lines=1
+40 -2 48 14	text=Gewicht lines=1
+108 -2 65 14	text=Alle 7 Tage lines=1
+32 28 125 18	text=Nächste Fälligkeit lines=1
+295 28 75 18	text=In 2 Tagen lines=1
+32 50 107 18	text=Zuletzt erledigt lines=1
+267 50 103 18	text=25. Nov. 2026 lines=1
+168 97 91 18	text=Jetzt messen lines=1
+80 157 94 18	text=Überspringen lines=1
+259 157 86 18	text=Verschieben lines=1
+32 236 109 20	text=Zahnkontrolle lines=1
+40 272 79 14	text=Alle 180 Tage lines=1
+139 272 102 14	text=2× übersprungen lines=1
+32 303 125 18	text=Nächste Fälligkeit lines=1
+199 303 171 18	text=Überfällig seit 10 Tagen lines=1
+32 325 107 18	text=Zuletzt erledigt lines=1
+274 325 96 18	text=20. Mai 2026 lines=1
+140 372 150 18	text=Als erledigt markieren lines=1
+80 432 94 18	text=Überspringen lines=1
+259 432 86 18	text=Verschieben lines=1
+32 511 54 20	text=PHQ-9 lines=1
+40 547 104 14	text=PHQ-9-Screening lines=1
+164 547 107 14	text=Eigener Rhythmus lines=1
+308 547 38 14	text=Coach lines=1
+40 573 141 14	text=Verschoben bis 10. Dez. lines=1
+201 573 65 14	text=Deaktiviert lines=1
+32 604 125 18	text=Nächste Fälligkeit lines=1
+285 604 85 18	text=In 10 Tagen lines=1
+32 626 107 18	text=Zuletzt erledigt lines=1
+355 626 15 18	text=— lines=1
+159 673 114 18	text=Check-in starten lines=1
+80 733 94 18	text=Überspringen lines=1
+259 733 86 18	text=Verschieben lines=1
+30 800 43 14	text=Quellen lines=1
+16 842 265 20	text=Behandlungsserien lines=1
+307 843 79 18	text=Neue Serie lines=1
+32 886 268 20	text=Rücken lines=1
+332 891 30 14	text=Läuft lines=1
+32 934 54 18	text=2 von 6 lines=1
+32 960 57 18	text=Praxis B lines=1
+32 986 160 14	text=Nächste 2. Dez. 2026, 10:30 lines=1
+32 1048 207 20	text=Lymphdrainage lines=1
+271 1053 91 14	text=Abgeschlossen lines=1
+32 1096 101 18	text=Sitzungen: 12 lines=1
+164 74 73 20	text=Vorsorge lines=1
+16 152 370 15	text=Bezeichnung lines=1
+32 195 338 20	lines=1
+32 195 338 20	text=Physiotherapie, linkes Knie lines=1
+32 272 129 18	text=Ohne feste Anzahl lines=1
+32 332 218 18	text=Sitzungen lines=1
+258 332 10 18	text=6 lines=1
+32 392 22 18	text=Art lines=1
+237 391 117 20	text=Therapietermin lines=1
+32 468 49 18	text=Beginn lines=1
+250 467 108 20	text=30. Nov. 2026 lines=1
+32 528 67 18	text=Gültig bis lines=1
+16 591 370 15	text=Notiz lines=1
+32 623 338 42	lines=1
+32 634 338 20	text=Notiz lines=1
+106 90 189 20	text=Neue Behandlungsserie lines=1
+# koreanLight
+16 -380 370 265	id=visit.next role=other
+32 -364 338 22	role=staticText label=다음 예약 heading=True
+32 -318 338 44	id=visit.next.when role=staticText label=2026년 12월 8일 오전 10:30, Praxis A, Innere Medizin
+32 -266 202 18	id=visit.next.since role=staticText label=2026년 8월 1일 Dr. A 마지막 방문 이후
+32 -238 338 107	id=visit.next.notable role=other
+32 -230 338 19	role=staticText label=그 이후 눈에 띈 점 heading=True
+32 -219 338 44	role=other label=2026년 11월 2일, Lisinopril 용량 변경
+32 -175 338 44	role=other label=2026년 11월 12일, 혈압: 2026년 8월 이후 가장 높은 일일 값
+32 -83 338 118	id=vorsorge.card.openDetail.weight role=button label=체중, 7일마다 actionable=True
+32 51 338 44	id=vorsorge.card.measureNow role=button label=지금 측정, Weight actionable=True
+32 111 165 44	id=vorsorge.card.action.skip role=button label=건너뛰기, Weight actionable=True
+205 111 165 44	id=vorsorge.card.action.snooze role=button label=미루기, Weight actionable=True
+32 203 338 118	id=vorsorge.card.openDetail.teeth role=button label=180일마다, 2회 건너뜀 actionable=True
+32 337 338 44	id=vorsorge.card.markDone role=button label=완료로 표시, Zahnkontrolle actionable=True
+32 397 165 44	id=vorsorge.card.action.skip role=button label=건너뛰기, Zahnkontrolle actionable=True
+205 397 165 44	id=vorsorge.card.action.snooze role=button label=미루기, Zahnkontrolle actionable=True
+32 489 338 148	id=vorsorge.card.openDetail.mood role=button label=PHQ-9 선별 검사, 사용자 지정 일정, 코치, 12월 10일까지 미룸, 사용 안 함 actionable=True
+32 654 338 44	id=vorsorge.card.checkIn role=button label=점검 시작, PHQ-9 actionable=True
+32 714 165 44	id=vorsorge.card.action.skip role=button label=건너뛰기, PHQ-9 actionable=True
+205 714 165 44	id=vorsorge.card.action.snooze role=button label=미루기, PHQ-9 actionable=True
+16 790 36 26	id=sources.vorsorge role=button label=출처 및 방법 actionable=True
+16 832 370 317	id=series.section role=other
+16 840 267 25	role=staticText label=치료 과정 heading=True
+291 830 95 44	id=series.add role=button label=새 치료 과정 actionable=True
+16 872 370 156	id=series.card.series-1 role=button label=진행 중 actionable=True heading=True
+113 947 257 6	role=progressIndicator label=6회 중 2회 value=0.33333334
+16 1045 370 104	id=series.card.series-2 role=button label=완료 actionable=True heading=True
+152 71 98 25	role=staticText label=건강검진 알림 heading=True
+16 62 44 44	id=BackButton role=button label=뒤로 actionable=True
+342 62 44 44	id=MeasurementRemindersScreen.create role=button label=알림 만들기 actionable=True
+16 152 370 19	role=staticText label=이름 heading=True
+32 196 338 25	id=series.form.title role=textField label=물리치료, 왼쪽 무릎 actionable=True
+32 263 338 44	id=series.form.openEnded role=switch label=횟수 제한 없음 value=0 actionable=True
+32 329 338 32	id=series.form.planned role=other
+32 334 218 22	role=staticText label=회차 수
+258 336 10 18	role=staticText label=6
+276 329 47 32	role=button label=감소 actionable=True
+323 329 47 32	role=button label=증가 actionable=True
+32 383 338 44	id=series.form.kind role=other
+32 394 28 22	role=staticText label=종류
+287 392 83 25	role=button label=종류 value=치료 세션 actionable=True
+32 464 338 34	id=series.form.startsOn role=other
+32 470 28 22	role=staticText label=시작
+217 464 153 34	role=button label=2026년 11월 30일 actionable=True
+32 519 338 44	id=series.form.hasValidUntil role=switch label=유효 기간 value=0 actionable=True
+16 595 370 19	role=staticText label=메모 heading=True
+32 630 338 42	id=series.form.note role=textField label=메모 actionable=True
+158 87 87 25	role=staticText label=새 치료 과정 heading=True
+16 78 44 44	id=hl.sheet.close role=button label=취소 actionable=True
+342 78 44 44	id=hl.sheet.confirm role=button label=추가 actionable=True
+32 -364 338 22	text=다음 예약 lines=1
+32 -315 184 22	text=2026년 12월 8일 오전 10:30 lines=1
+32 -291 136 14	text=Praxis A, Innere Medizin lines=1
+32 -266 202 18	text=2026년 8월 1일 Dr. A 마지막 방문 이후 lines=1
+32 -230 338 19	text=그 이후 눈에 띈 점 lines=1
+32 -218 127 22	text=Lisinopril 용량 변경 lines=1
+32 -194 87 18	text=2026년 11월 2일 lines=1
+32 -174 257 22	text=혈압: 2026년 8월 이후 가장 높은 일일 값 lines=1
+32 -150 92 18	text=2026년 11월 12일 lines=1
+32 -83 56 20	text=Weight lines=1
+40 -47 23 18	text=체중 lines=1
+83 -47 41 18	text=7일마다 lines=1
+32 -13 59 22	text=다음 예정 lines=1
+329 -13 41 22	text=2일 후 lines=1
+32 13 73 22	text=마지막 완료 lines=1
+244 13 126 22	text=2026년 11월 25일 lines=1
+185 62 59 22	text=지금 측정 lines=1
+100 122 55 22	text=건너뛰기 lines=1
+281 122 41 22	text=미루기 lines=1
+32 203 109 20	text=Zahnkontrolle lines=1
+40 239 55 18	text=180일마다 lines=1
+115 239 56 18	text=2회 건너뜀 lines=1
+32 273 59 22	text=다음 예정 lines=1
+305 273 65 22	text=10일 지남 lines=1
+32 299 73 22	text=마지막 완료 lines=1
+254 299 116 22	text=2026년 5월 20일 lines=1
+178 348 73 22	text=완료로 표시 lines=1
+100 408 55 22	text=건너뛰기 lines=1
+281 408 41 22	text=미루기 lines=1
+32 489 54 20	text=PHQ-9 lines=1
+40 526 91 18	text=PHQ-9 선별 검사 lines=1
+151 526 86 18	text=사용자 지정 일정 lines=1
+273 526 23 18	text=코치 lines=1
+40 556 101 18	text=12월 10일까지 미룸 lines=1
+161 556 52 18	text=사용 안 함 lines=1
+32 590 59 22	text=다음 예정 lines=1
+319 590 51 22	text=10일 후 lines=1
+32 616 73 22	text=마지막 완료 lines=1
+355 619 15 18	text=— lines=1
+186 665 59 22	text=점검 시작 lines=1
+100 725 55 22	text=건너뛰기 lines=1
+281 725 41 22	text=미루기 lines=1
+30 794 23 18	text=출처 lines=1
+16 840 267 25	text=치료 과정 lines=1
+309 841 77 22	text=새 치료 과정 lines=1
+32 890 261 20	text=Rücken lines=1
+325 892 37 18	text=진행 중 lines=1
+32 939 69 22	text=6회 중 2회 lines=1
+32 969 57 18	text=Praxis B lines=1
+32 995 175 18	text=다음 2026년 12월 2일 오전 10:30 lines=1
+32 1062 275 20	text=Lymphdrainage lines=1
+339 1065 23 18	text=완료 lines=1
+32 1111 33 22	text=12회 lines=1
+152 71 98 25	text=건강검진 알림 lines=1
+16 152 370 19	text=이름 lines=1
+32 196 338 25	lines=1
+32 196 338 25	text=물리치료, 왼쪽 무릎 lines=1
+32 274 91 22	text=횟수 제한 없음 lines=1
+32 334 218 22	text=회차 수 lines=1
+258 336 10 18	text=6 lines=1
+32 394 28 22	text=종류 lines=1
+287 392 67 25	text=치료 세션 lines=1
+32 470 28 22	text=시작 lines=1
+229 468 129 25	text=2026년 11월 30일 lines=1
+32 530 59 22	text=유효 기간 lines=1
+16 595 370 19	text=메모 lines=1
+32 630 338 42	lines=1
+32 639 338 25	text=메모 lines=1
+158 87 87 25	text=새 치료 과정 lines=1

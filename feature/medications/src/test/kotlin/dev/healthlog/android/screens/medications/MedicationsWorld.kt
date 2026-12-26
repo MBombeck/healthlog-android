@@ -52,8 +52,12 @@ data class Asked(val method: String, val path: String, val body: String)
  * as a record, one hidden, one archived. The real container talks to it; only
  * the wire is cut.
  */
-class MedicationsWorld(mode: Mode = Mode.filled) {
-    enum class Mode { filled, empty, broken, silent, olderServer, courses }
+class MedicationsWorld(
+    mode: Mode = Mode.filled,
+    /** The dose of every medication, as the web stores it. Null leaves each its own. */
+    private val storedDose: String? = null,
+) {
+    enum class Mode { filled, empty, broken, silent, olderServer, courses, journals }
 
     @Volatile
     var mode = mode
@@ -123,7 +127,9 @@ class MedicationsWorld(mode: Mode = Mode.filled) {
         asked += Asked(request.method, path + (request.url.encodedQuery?.let { "?$it" } ?: ""), body)
         if (mode == Mode.silent) never.await()
         if (path.endsWith("/dose-history")) historyGate?.await()
+        val journal = if (mode == Mode.journals && request.method == "GET") MedicationJournals.answer(path) else null
         val (status, answer) = when {
+            journal != null -> 200 to """{"data":$journal,"error":null}"""
             mode == Mode.broken || (historyIsDown && path.endsWith("/dose-history")) -> 500 to """{"data":null,"error":"down"}"""
             request.method != "GET" -> {
                 writeGate?.await()
@@ -174,6 +180,11 @@ class MedicationsWorld(mode: Mode = Mode.filled) {
             path.endsWith("/dose-history") -> if (mode == Mode.olderServer) return 404 to """{"data":null,"error":"not found"}""" else history
             path.endsWith("/inventory") -> inventory
             path.endsWith("/courses") -> courses
+            path.endsWith("/schedule-revisions") -> earlierPlans
+            path == "/api/auth/me/injection-site-prefs" -> """{"globalExcludedInjectionSites":["ARM_RIGHT"]}"""
+            path.endsWith("/side-effects") -> """{"items":[],"meta":{"total":0}}"""
+            path.endsWith("/phase-config") -> """{"greenValue":60,"greenMode":"MINUTES","yellowValue":30,"yellowMode":"MINUTES","orangeValue":0,"orangeMode":"MINUTES","redValue":240,"redMode":"MINUTES"}"""
+            path.endsWith("/efficacy") -> return 404 to """{"data":null,"error":"not found"}"""
             path.endsWith("/glp1") -> """{"doseChanges":[],"recentIntakes":[],"inventory":null}"""
             path == "/api/medications/lis" -> lisinopril.dropLast(1) + ""","related":[{"kind":"medication","id":"nap","label":"Naproxen","date":"2026-05-11T00:00:00Z"},{"kind":"encounter","id":"v1","label":"Hausarzt","date":"2026-11-03T09:00:00Z"}]}"""
             path.startsWith("/api/medications/") -> naproxen
@@ -215,7 +226,7 @@ class MedicationsWorld(mode: Mode = Mode.filled) {
     ).joinToString(",", "[", "]")
 
     private fun medication(id: String, name: String, dose: String, fields: String, active: Boolean = true) =
-        """{"id":"$id","name":"$name","dose":"$dose","active":$active,"createdAt":"2026-03-02T08:00:00Z","notificationsEnabled":true,$fields}"""
+        """{"id":"$id","name":"$name","dose":"${storedDose ?: dose}","active":$active,"createdAt":"2026-03-02T08:00:00Z","notificationsEnabled":true,$fields}"""
 
     private val today
         get() = """[
@@ -281,6 +292,11 @@ class MedicationsWorld(mode: Mode = Mode.filled) {
         {"id":"box-1","userId":"user-1","medicationId":"lis","state":"IN_USE","containerType":"BLISTER","unitsTotal":30,"unitsRemaining":9,"printedExpiry":"2027-06-30T00:00:00Z"},
         {"id":"box-2","userId":"user-1","medicationId":"lis","state":"EXPIRED","containerType":"BLISTER","unitsTotal":30,"unitsRemaining":4,"printedExpiry":"2026-10-31T00:00:00Z"}
     ],"summary":{"unitsRemaining":9,"unitsTotal":30,"dosesRemaining":9,"dosesTotal":30,"expiredUnits":4},"meta":{"total":2}}"""
+
+    private val earlierPlans = """{"revisions":[
+        {"id":"p2","validFrom":"2026-03-02T00:00:00Z","validUntil":"2026-09-14T00:00:00Z","entries":[{"timesOfDay":["08:00","20:00"],"dose":"5 mg","scheduleType":"SCHEDULED","rrule":"FREQ=DAILY","rollingIntervalDays":null,"daysOfWeek":null,"cyclicOnWeeks":null,"cyclicOffWeeks":null,"rhythmUnreadable":false}]},
+        {"id":"p1","validFrom":"2025-01-10T00:00:00Z","validUntil":"2025-12-20T00:00:00Z","entries":[]}
+    ]}"""
 
     private val courses = """{"canStartCourse":true,"courses":[
         {"id":"c2","startsOn":"2026-03-02","endsOn":null,"status":"CURRENT"},

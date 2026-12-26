@@ -231,6 +231,10 @@ class SettingsStore(
     suspend fun setDateFormat(format: String): Boolean =
         profile?.dateFormat == format || changeProfile({ it.replacingDateFormat(format) }, ProfilePatch(dateFormat = RecordPatchField.Set(format)))
 
+    /** The evening question about the mood. The reminders of this phone hear of it with every change of [profile]. */
+    suspend fun updateMoodReminderEnabled(enabled: Boolean): Boolean =
+        profile?.moodReminderEnabled == enabled || changeProfile({ it.copy(moodReminderEnabled = enabled) }, ProfilePatch(moodReminderEnabled = enabled))
+
     private suspend fun changeProfile(optimistic: (UserProfile) -> UserProfile, patch: ProfilePatch): Boolean {
         val sessionLease = captureAuthenticatedSessionLease() ?: return false
         val previous = profile
@@ -416,7 +420,7 @@ enum class AppearanceMode(override val rawValue: String) : RawRepresentable {
 // omitted: hkConfig, toggle, loadDirect, consumeConfig: what Apple Health syncs, with the sync module
 // omitted: cycleRepo, cycleTrackingOptIn, cycleTrackingServerEnabled: the cycle has its own package
 // omitted: coachHeroDismissed: a card of the coach, with its package
-// omitted: onMoodReminderEnabledChanged, updateMoodReminderEnabled: the reminder of the mood page, with its package
+// omitted: onMoodReminderEnabledChanged: LocalReminderFeed hears of every change of the profile, a load included
 // omitted: onAccountUnitsChange, onGlucoseUnitChange: tell the widgets and the watch
 // omitted: onMedicationReminderServerDelivery: who reminds, with the reminders
 // omitted: authenticatedEffectIsCurrent: the lease says it itself

@@ -54,10 +54,17 @@ object CadencePicker {
  * after another was tried. Every element is a row of the form around it.
  */
 @Composable
-fun CadencePicker(kind: CadenceKind, onKind: (CadenceKind) -> Unit, sub: CadenceSubControls, onSub: (CadenceSubControls) -> Unit) {
+fun CadencePicker(
+    kind: CadenceKind,
+    onKind: (CadenceKind) -> Unit,
+    sub: CadenceSubControls,
+    onSub: (CadenceSubControls) -> Unit,
+    /** What is offered. One row of several cannot be once or as needed. */
+    kinds: List<CadenceKind> = CadenceKind.entries,
+) {
     // The weekdays answer "How often" and share its row, so no gap opens between question and answer.
     Column(Modifier.fillMaxWidth(), Arrangement.spacedBy(HLSpace.sm)) {
-        Picker(stringResource(R.string.med_schedule_cadence_label), CadenceKind.entries, kind, onKind, { CadencePicker.kindLabelKey(it) })
+        Picker(stringResource(R.string.med_schedule_cadence_label), kinds, kind, onKind, { CadencePicker.kindLabelKey(it) })
         if (kind == CadenceKind.weekdays) CadenceWeekdayChips(sub.weekdays) { onSub(sub.copy(weekdays = it)) }
     }
     subControls(kind, sub, onSub)

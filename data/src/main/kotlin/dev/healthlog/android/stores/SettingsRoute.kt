@@ -26,6 +26,9 @@ enum class SettingsRoute {
     about,
     notifications,
 
+    /** Preventive care. */
+    checkups,
+
     /** When each reminder came. Only here, see `ReminderLog`. */
     reminderLog,
 
@@ -70,4 +73,4 @@ data class SettingsIntegrationRoute(val route: IntegrationRoute)
 
 // inlined: integration: SettingsIntegrationRoute
 // omitted: appleHealthImport: the file an iPhone exports is read by the server, in the browser
-// omitted: checkups, cycle: the browser has them until their packages come
+// omitted: cycle: is WellbeingRoute

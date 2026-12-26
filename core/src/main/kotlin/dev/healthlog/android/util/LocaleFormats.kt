@@ -48,6 +48,9 @@ interface LocaleFormats {
     /** "2, 3 and 5" */
     fun list(items: List<String>, locale: Locale): String
 
+    /** "2, 3 or 5", for what is a choice: `.list(type: .or)`. */
+    fun orList(items: List<String>, locale: Locale): String
+
     enum class DurationUnit { hours, minutes, seconds }
 
     companion object {
@@ -98,6 +101,8 @@ private object JdkFormats : LocaleFormats {
     }
 
     override fun list(items: List<String>, locale: Locale): String = items.joinToString(", ")
+
+    override fun orList(items: List<String>, locale: Locale): String = list(items, locale)
 
     private fun needsIcu(): Nothing = error("Dates need ICU. Install IcuFormats, or run this test with Robolectric.")
 }

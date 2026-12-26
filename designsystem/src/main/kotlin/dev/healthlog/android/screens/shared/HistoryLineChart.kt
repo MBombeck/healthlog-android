@@ -110,7 +110,7 @@ fun HistoryLineChart(
 }
 
 /** `.symbolSize(_:)` counts the area in square points. */
-internal fun DrawScope.symbolRadius(area: Float): Float = sqrt(area / PI.toFloat()).dp.toPx()
+fun DrawScope.symbolRadius(area: Float): Float = sqrt(area / PI.toFloat()).dp.toPx()
 
 /** `.annotation(position: .top, alignment: .trailing)`: ends over the point, and stays inside the plot. */
 private fun Modifier.above(proxy: HLChartProxy, point: HistoryLineChart.Point): Modifier = layout { measurable, constraints ->

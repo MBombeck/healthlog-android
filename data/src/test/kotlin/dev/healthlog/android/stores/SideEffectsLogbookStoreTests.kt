@@ -18,7 +18,7 @@ class SideEffectsLogbookStoreTests : StoreTest() {
         SideEffectsLogbookStore("med-1", GLP1LocalRepository(GLP1LocalStore(file = null, cipher = null)), windowDays = windowDays)
 
     private suspend fun SideEffectsLogbookStore.log(kind: SideEffectKind, severity: Int = 1, at: Instant = HLClock.now()) {
-        assertNull(log(loggedAt = at, kind = kind, severity = severity, note = null))
+        assertNull(log(loggedAt = at, entry = kind.rawValue, severity = severity, note = null))
     }
 
     @Test

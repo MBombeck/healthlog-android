@@ -257,7 +257,7 @@ class StoreReplayTest : ReplayTest() {
     @Test
     fun `one medication on a server without the history`() = detail("store.detailOlderServer")
 
-    private fun detail(name: String) = flow(name, without = leftOut("the page of a medication")) { w, _ ->
+    private fun detail(name: String) = flow(name) { w, _ ->
         val repo = MedicationsRepository(w.api, w.outbox)
         val medication = repo.list().first()
         val store = MedicationDetailStore(

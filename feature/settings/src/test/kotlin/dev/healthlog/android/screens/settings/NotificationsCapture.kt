@@ -33,6 +33,7 @@ import dev.healthlog.android.services.NetworkPath
 import dev.healthlog.android.stores.AppContainer
 import dev.healthlog.android.stores.LocalReminders
 import dev.healthlog.android.stores.LowStockRunwayPrefStore
+import dev.healthlog.android.stores.MoodReminder
 import dev.healthlog.android.stores.ReminderSnapshot
 import dev.healthlog.android.stores.SettingsRoute
 import dev.healthlog.android.stores.connectLocalReminders
@@ -55,6 +56,7 @@ class NotificationsCapture(variant: CaptureVariant) : ScreenCapture(variant) {
     private class Phone(private val access: ReminderAccess, private val entries: List<ReminderLog.Entry> = emptyList()) : LocalReminders {
         var tested = 0
         override suspend fun update(snapshot: ReminderSnapshot) = Unit
+        override suspend fun updateMood(ownerID: String, reminder: MoodReminder?) = Unit
         override suspend fun replan() = Unit
         override suspend fun openDoses() = emptyList<DoseAlarm>()
         override suspend fun wordingChanged() = Unit

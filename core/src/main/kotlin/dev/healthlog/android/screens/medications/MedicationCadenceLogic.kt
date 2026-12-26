@@ -58,6 +58,16 @@ object MedicationCadenceLogic {
         return inferFromCadence(entry.cadence, sub = sub, now = now, calendar = calendar)
     }
 
+    /** The picker selection of one schedule row on its own. */
+    fun infer(cadence: Cadence, now: Instant = HLClock.now(), calendar: Calendar = Calendar.current): Selection =
+        inferFromCadence(cadence, sub = CadenceSubControls.makeDefault(now = now), now = now, calendar = calendar)
+
+    /** The days of the week a picked rhythm can fall on. */
+    fun weekdays(kind: CadenceKind, sub: CadenceSubControls): Set<Weekday> = when (kind) {
+        CadenceKind.weekdays, CadenceKind.everyNWeeks -> sub.weekdays.ifEmpty { setOf(Weekday.mon) }
+        else -> Weekday.entries.toSet()
+    }
+
     private fun inferFromCadence(cadence: Cadence, sub: CadenceSubControls, now: Instant, calendar: Calendar): Selection = when (cadence) {
         is Cadence.Daily -> Selection(CadenceKind.daily, sub)
         is Cadence.Weekdays -> Selection(CadenceKind.weekdays, sub.copy(weekdays = cadence.days.ifEmpty { setOf(Weekday.mon) }))

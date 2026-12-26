@@ -132,6 +132,7 @@ sealed class HLError : Exception(null, null, false, false) {
                 isServerKeyMismatch -> localized("error.server.keyMismatch")
                 isMedicationIntakeNotTracked -> localized("med.intake.error.notTracked")
                 status == 422 && code == intakeKeyReusedCode -> localized("med.intake.error.notSaved")
+                status == 422 && code == "medication.sideEffect.noteRequired" -> localized("glp1.sideEffect.error.noteRequired")
                 // The server words a 4xx for the person.
                 status in 400..499 -> message
                 else -> localized("Server error. We're looking into it.")

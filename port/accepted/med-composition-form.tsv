@@ -1,0 +1,126 @@
+# englishDark
+16 136 370 15	role=staticText label=Per tablet or capsule heading=True
+32 167 338 76	id=medications.composition.edit.row.0 role=other
+32 169 44 44	role=button label=Remove Vitamin D actionable=True
+84 183 57 18	role=staticText label=Nutrient
+280 181 90 20	role=button label=Nutrient value=Vitamin D actionable=True
+84 221 245 20	role=textField label=Amount of Vitamin D value=1000 actionable=True
+337 221 33 20	role=button label=Unit for Vitamin D value=IU actionable=True
+32 260 338 76	id=medications.composition.edit.row.1 role=other
+32 262 44 44	role=button label=Remove Magnesium actionable=True
+84 275 57 18	role=staticText label=Nutrient
+264 274 106 20	role=button label=Nutrient value=Magnesium actionable=True
+84 314 237 20	role=textField label=Amount of Magnesium value=100 actionable=True
+329 314 41 20	role=button label=Unit for Magnesium value=mg actionable=True
+32 352 338 44	id=medications.composition.edit.addRow role=button label=Add a nutrient actionable=True
+32 412 338 30	role=staticText label=Enter the amounts as the label states them. Every dose taken then counts towards the day's micronutrients.
+151 74 100 20	role=staticText label=Composition heading=True
+16 62 44 44	id=BackButton role=button label=Back actionable=True
+342 62 44 44	id=medications.composition.edit.save role=button label=Save actionable=True
+16 136 370 15	text=Per tablet or capsule lines=1
+84 183 57 18	text=Nutrient lines=1
+280 181 74 20	text=Vitamin D lines=1
+84 221 245 20	text=1000 lines=1
+337 221 17 20	text=IU lines=1
+84 275 57 18	text=Nutrient lines=1
+264 274 89 20	text=Magnesium lines=1
+84 314 237 20	text=100 lines=1
+329 314 25 20	text=mg lines=1
+70 365 100 18	text=Add a nutrient lines=1
+32 412 338 30	text=Enter the amounts as the label states them. Every dose taken then counts towards the day's micronutrients. lines=2
+151 74 100 20	text=Composition lines=1
+# germanLargestFont
+16 136 370 30	role=staticText label=Pro Tablette oder Kapsel heading=True
+32 182 338 172	id=medications.composition.edit.row.0 role=other
+32 185 112 32	role=staticText label=Nährstoff
+221 184 149 35	role=button label=Nährstoff value=Vitamin D actionable=True
+32 226 338 35	role=textField label=Menge für Vitamin D value=1000 actionable=True
+32 265 51 35	role=button label=Einheit für Vitamin D value=IE actionable=True
+32 308 338 44	role=button label=Vitamin D entfernen actionable=True
+32 370 338 172	id=medications.composition.edit.row.1 role=other
+32 373 112 32	role=staticText label=Nährstoff
+196 372 174 35	role=button label=Nährstoff value=Magnesium actionable=True
+32 414 338 35	role=textField label=Menge für Magnesium value=100 actionable=True
+32 453 68 35	role=button label=Einheit für Magnesium value=mg actionable=True
+32 496 338 44	role=button label=Magnesium entfernen actionable=True
+32 558 338 83	id=medications.composition.edit.addRow role=button label=Nährstoff hinzufügen actionable=True
+32 657 338 157	role=staticText label=Trag die Mengen so ein, wie sie auf dem Etikett stehen. Jede genommene Dosis zählt danach in die Mikronährstoffe des Tages.
+125 74 152 20	role=staticText label=Zusammensetzung heading=True
+16 62 44 44	id=BackButton role=button label=Zurück actionable=True
+342 62 44 44	id=medications.composition.edit.save role=button label=Speichern actionable=True
+16 136 370 30	text=Pro Tablette oder Kapsel lines=1
+32 185 112 32	text=Nährstoff lines=1
+221 184 121 35	text=Vitamin D lines=1
+32 226 338 35	text=1000 lines=1
+32 265 23 35	text=IE lines=1
+32 314 239 32	text=Vitamin D entfernen lines=1
+32 373 112 32	text=Nährstoff lines=1
+196 372 146 35	text=Magnesium lines=1
+32 414 338 35	text=100 lines=1
+32 453 40 35	text=mg lines=1
+32 502 262 32	text=Magnesium entfernen lines=1
+32 608 253 32	text=Nährstoff hinzufügen lines=1
+32 657 338 157	text=Trag die Mengen so ein, wie sie auf dem Etikett stehen. Jede genommene Dosis zählt danach in die Mikronährstoffe des Tages. lines=5
+125 74 152 20	text=Zusammensetzung lines=1
+# germanLight
+16 136 370 15	role=staticText label=Pro Tablette oder Kapsel heading=True
+32 167 338 76	id=medications.composition.edit.row.0 role=other
+32 169 44 44	role=button label=Vitamin D entfernen actionable=True
+84 183 67 18	role=staticText label=Nährstoff
+280 181 90 20	role=button label=Nährstoff value=Vitamin D actionable=True
+84 221 247 20	role=textField label=Menge für Vitamin D value=1000 actionable=True
+339 221 31 20	role=button label=Einheit für Vitamin D value=IE actionable=True
+32 260 338 76	id=medications.composition.edit.row.1 role=other
+32 262 44 44	role=button label=Magnesium entfernen actionable=True
+84 275 67 18	role=staticText label=Nährstoff
+264 274 106 20	role=button label=Nährstoff value=Magnesium actionable=True
+84 314 237 20	role=textField label=Menge für Magnesium value=100 actionable=True
+329 314 41 20	role=button label=Einheit für Magnesium value=mg actionable=True
+32 352 338 44	id=medications.composition.edit.addRow role=button label=Nährstoff hinzufügen actionable=True
+32 412 338 46	role=staticText label=Trag die Mengen so ein, wie sie auf dem Etikett stehen. Jede genommene Dosis zählt danach in die Mikronährstoffe des Tages.
+125 74 152 20	role=staticText label=Zusammensetzung heading=True
+16 62 44 44	id=BackButton role=button label=Zurück actionable=True
+342 62 44 44	id=medications.composition.edit.save role=button label=Speichern actionable=True
+16 136 370 15	text=Pro Tablette oder Kapsel lines=1
+84 183 67 18	text=Nährstoff lines=1
+280 181 74 20	text=Vitamin D lines=1
+84 221 247 20	text=1000 lines=1
+339 221 15 20	text=IE lines=1
+84 275 67 18	text=Nährstoff lines=1
+264 274 89 20	text=Magnesium lines=1
+84 314 237 20	text=100 lines=1
+329 314 25 20	text=mg lines=1
+70 365 150 18	text=Nährstoff hinzufügen lines=1
+32 412 338 46	text=Trag die Mengen so ein, wie sie auf dem Etikett stehen. Jede genommene Dosis zählt danach in die Mikronährstoffe des Tages. lines=3
+125 74 152 20	text=Zusammensetzung lines=1
+# koreanLight
+16 136 370 19	role=staticText label=정제 또는 캡슐 1개당 heading=True
+32 171 338 76	id=medications.composition.edit.row.0 role=other
+32 173 44 44	role=button label=Vitamin D 삭제 actionable=True
+84 184 42 22	role=staticText label=영양소
+280 185 90 20	role=button label=영양소 value=Vitamin D actionable=True
+84 225 245 20	role=textField label=Vitamin D 함량 value=1000 actionable=True
+337 225 33 20	role=button label=Vitamin D 단위 value=IU actionable=True
+32 263 338 76	id=medications.composition.edit.row.1 role=other
+32 265 44 44	role=button label=Magnesium 삭제 actionable=True
+84 276 42 22	role=staticText label=영양소
+264 277 106 20	role=button label=영양소 value=Magnesium actionable=True
+84 317 237 20	role=textField label=Magnesium 함량 value=100 actionable=True
+329 317 41 20	role=button label=Magnesium 단위 value=mg actionable=True
+32 355 338 44	id=medications.composition.edit.addRow role=button label=영양소 추가 actionable=True
+32 415 338 34	role=staticText label=라벨에 적힌 대로 함량을 입력하세요. 그러면 복용한 용량마다 그날의 미량영양소에 더해져요.
+185 71 32 25	role=staticText label=성분 heading=True
+16 62 44 44	id=BackButton role=button label=뒤로 actionable=True
+342 62 44 44	id=medications.composition.edit.save role=button label=저장 actionable=True
+16 136 370 19	text=정제 또는 캡슐 1개당 lines=1
+84 184 42 22	text=영양소 lines=1
+280 185 74 20	text=Vitamin D lines=1
+84 225 245 20	text=1000 lines=1
+337 225 17 20	text=IU lines=1
+84 276 42 22	text=영양소 lines=1
+264 277 89 20	text=Magnesium lines=1
+84 317 237 20	text=100 lines=1
+329 317 25 20	text=mg lines=1
+70 366 73 22	text=영양소 추가 lines=1
+32 415 338 34	text=라벨에 적힌 대로 함량을 입력하세요. 그러면 복용한 용량마다 그날의 미량영양소에 더해져요. lines=2
+185 71 32 25	text=성분 lines=1

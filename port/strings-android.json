@@ -540,15 +540,6 @@
       "ru": "Чтобы экономить батарею, Android сдерживает приложения. Разрешите HealthLog напоминать с точностью до минуты, даже когда телефон спит.",
       "zh-Hans": "为了省电，Android 会限制应用。请允许 HealthLog 准时提醒你，即使手机处于休眠状态。"
     },
-    "android.reminders.channels.web": {
-      "en": "Telegram, ntfy, webhook, e-mail",
-      "de": "Telegram, ntfy, Webhook, E-Mail",
-      "es": "Telegram, ntfy, webhook, correo",
-      "ko": "Telegram, ntfy, 웹훅, 이메일",
-      "nl": "Telegram, ntfy, webhook, e-mail",
-      "ru": "Telegram, ntfy, вебхук, e-mail",
-      "zh-Hans": "Telegram、ntfy、Webhook、电子邮件"
-    },
     "android.reminders.log.title": {
       "en": "Reminder log",
       "de": "Erinnerungsprotokoll",

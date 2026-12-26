@@ -66,7 +66,6 @@ core/src/main/**/models/ReminderAccess.kt: what the phone allows the reminders, 
 data/src/main/**/cache/DoseReminderStore.kt: what an alarm needs when nothing else runs
 data/src/main/**/cache/ReminderLog.kt: when each reminder came, for whoever measures a phone
 data/src/main/**/stores/LocalReminders.kt: hands the stores' state to the alarms; iOS joins the same in several files of AppContainer
-data/src/main/**/stores/LowStockRunwayPrefStore.kt: stands in a file of the mood reminder on iOS
 platform/src/main/**/services/DoseActions.kt: take, later and skip in a notification
 platform/src/main/**/services/DoseAlarmScheduler.kt: AlarmManager
 platform/src/main/**/services/DoseNotification.kt: what a notification looks like
@@ -122,6 +121,8 @@ platform/src/main/**/services/HealthConnectSync.kt: Health Connect behind Health
 platform/src/main/**/services/HealthPrivacyActivity.kt: Health Connect asks for a page about privacy
 platform/src/main/**/services/HealthSyncNotification.kt: what the sync says outside of the app
 core/src/main/**/util/LocalizedStandardCompare.kt: String.localizedStandardCompare
+designsystem/src/main/**/designsystem/Slider.kt: SwiftUI's Slider with its steps and its value for TalkBack
+feature/settings/src/main/**/notifications/ServiceChannelCard.kt: the switch, test, save and error every channel card on iOS repeats
 core/src/main/kotlin/dev/healthlog/android/util/WallTime.kt: the times of a day the clocks change, as agreed between server, web and apps; the picker of iOS does it itself
 core/src/main/**/models/MedicationTapDose.kt: MedicationTapDose.swift, which iOS has since its commit 567827c1b and 1.8.0 does not
 feature/charts/src/main/**/screens/measurements/MeasurementsDestinations.kt: on iOS each row pushes its page itself

@@ -6,7 +6,7 @@ import dev.healthlog.android.models.ScheduleEntry
 /**
  * The web keeps several rows per medication, the editor here one cadence over
  * all their times. So label and dose of a row travel back with its time, and
- * rows that are no single cadence are shown but not edited.
+ * rows that are no single cadence have a page of their own each.
  */
 object MedicationScheduleRows {
     data class SlotEcho(val label: String?, val dose: String?)
@@ -38,4 +38,4 @@ object MedicationScheduleRows {
 
 internal fun MedicationScheduleDTO.echoing(echo: MedicationScheduleRows.SlotEcho?): MedicationScheduleDTO =
     if (echo == null) this else copy(label = echo.label, dose = echo.dose, resolvedUnitsPerDose = null)
-// omitted: readOnlyLines, MedicationLockedScheduleSection, entries: what the editor of an existing medication shows of rows it cannot hold as one rhythm, comes with it
+// inlined: title, detail: MedicationRhythmText.kt in :feature:medications, their texts need the formats of the design system

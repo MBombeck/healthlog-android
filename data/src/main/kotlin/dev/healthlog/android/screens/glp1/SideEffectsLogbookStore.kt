@@ -5,6 +5,7 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 import dev.healthlog.android.models.MedicationSideEffectCreate
 import dev.healthlog.android.models.MedicationSideEffectDTO
+import dev.healthlog.android.models.SideEffectTaxonomy
 import dev.healthlog.android.repositories.MedicationTherapyLogRepository
 import dev.healthlog.android.stores.LogoutClearable
 import dev.healthlog.android.stores.asHLError
@@ -27,6 +28,9 @@ class SideEffectsLogbookStore(
     /** The newest first. */
     var entries: List<SideEffectEntrySnapshot> by mutableStateOf(emptyList())
         private set
+    /** What the server offers to log for this medication; null before it has said so. */
+    var taxonomy: SideEffectTaxonomy? by mutableStateOf(null)
+        private set
     var error: HLError? by mutableStateOf(null)
         private set
     var isLoading by mutableStateOf(false)
@@ -38,7 +42,10 @@ class SideEffectsLogbookStore(
         try {
             entries = repo.sideEffects(medicationID = medicationID, sinceDays = windowDays)
             if (serverRepo != null) {
-                entries = reconcile(loaded = entries, remote = serverRepo.sideEffects(medicationID = medicationID, sinceDays = windowDays))
+                if (taxonomy == null) taxonomy = serverRepo.rememberedTaxonomy(medicationID)
+                val remote = serverRepo.sideEffectList(medicationID = medicationID, sinceDays = windowDays)
+                taxonomy = remote.taxonomy
+                entries = reconcile(loaded = entries, remote = remote.items)
             }
         } catch (cancellation: CancellationException) {
             throw cancellation
@@ -54,17 +61,16 @@ class SideEffectsLogbookStore(
      * open. An entry the server refuses is taken off the phone again: it would
      * never get there, and saving it once more would write it twice.
      */
-    suspend fun log(loggedAt: Instant, kind: SideEffectKind, severity: Int, note: String?): HLError? {
+    suspend fun log(loggedAt: Instant, entry: String, severity: Int, note: String?): HLError? {
         val inserted = try {
-            repo.addSideEffect(medicationID = medicationID, loggedAt = loggedAt, kind = kind, severity = severity, note = note)
+            repo.addSideEffect(medicationID = medicationID, loggedAt = loggedAt, entry = entry, severity = severity, note = note)
         } catch (cancellation: CancellationException) {
             throw cancellation
         } catch (failure: Exception) {
             return failure.asHLError()
         }
-        val entry = kind.serverEntry
-        if (serverRepo != null && entry != null) {
-            val body = MedicationSideEffectCreate(entry = entry, severity = severity, occurredAt = loggedAt, notes = note)
+        if (serverRepo != null) {
+            val body = MedicationSideEffectCreate(entry = entry, severity = severity, occurredAt = loggedAt, notes = inserted.note)
             try {
                 val created = serverRepo.createSideEffect(medicationID = medicationID, body = body)
                 tryOrNull { repo.setSideEffectServerID(localID = inserted.id, serverID = created.id) }
@@ -124,7 +130,7 @@ class SideEffectsLogbookStore(
     private suspend fun serverID(ofEntry: String, loaded: SideEffectEntrySnapshot?): String? {
         tryOrNull { repo.sideEffectServerID(localID = ofEntry) }?.let { return it }
         loaded?.serverID?.let { return it }
-        val entry = loaded?.kind?.serverEntry
+        val entry = loaded?.serverEntry
         if (serverRepo == null || loaded == null || entry == null) return null
         val withdrawn = serverRepo.withdrawSideEffect(
             medicationID = medicationID, entry = entry, severity = loaded.likertSeverity, occurredAt = loaded.loggedAt,
@@ -137,7 +143,7 @@ class SideEffectsLogbookStore(
 
     /** The server's copy of an entry this phone logged: same symptom, same severity, same time (the wire keeps whole seconds). */
     private fun isSame(row: MedicationSideEffectDTO, `as`: SideEffectEntrySnapshot): Boolean =
-        row.entry == `as`.kind?.serverEntry && row.severity.coerceIn(1, 5) == `as`.likertSeverity &&
+        row.entry == `as`.serverEntry && row.severity.coerceIn(1, 5) == `as`.likertSeverity &&
             abs(row.occurredAt.timeIntervalSince(`as`.loggedAt)) < 1
 
     /** What only the server has comes along, written on the web or on another phone. One of ours that landed later learns its id there. */
@@ -155,11 +161,14 @@ class SideEffectsLogbookStore(
                 id = row.id,
                 medicationID = medicationID,
                 loggedAt = row.occurredAt,
-                kindRaw = SideEffectKind.from(serverEntry = row.entry).rawValue,
+                // As sent: one this app cannot map is shown under the name of the server.
+                kindRaw = row.entry,
                 severity = row.severity.coerceIn(1, 5),
                 note = row.notes,
                 createdAt = row.createdAt ?: row.occurredAt,
                 serverID = row.id,
+                entryLabel = row.entryLabel,
+                noteUnreadable = row.notesUnreadable == true,
             )
         }
         return (local + added).sortedByDescending { it.loggedAt }
@@ -177,9 +186,9 @@ class SideEffectsLogbookStore(
             get() = day
     }
 
-    /** By weight: one severe entry stands above three mild ones. What the app cannot name is no symptom and stands in the list only. */
+    /** By weight: one severe entry stands above three mild ones. What the app cannot name, and two different things noted as "other", stand in the list only. */
     val summaryByKind: List<SummaryRow>
-        get() = entries.filter { it.kind != null && it.kind != SideEffectKind.unknown }.groupBy { it.kind }
+        get() = entries.filter { it.kind != null && it.kind != SideEffectKind.unknown && it.kind != SideEffectKind.other }.groupBy { it.kind }
             .mapNotNull { (kind, rows) -> kind?.let { SummaryRow(kind = it, count = rows.size, weight = rows.sumOf { row -> row.likertSeverity }) } }
             .sortedByDescending { it.weight }
 
@@ -193,8 +202,10 @@ class SideEffectsLogbookStore(
 
     override fun clearOnLogout() {
         entries = emptyList()
+        taxonomy = null
         error = null
         isLoading = false
     }
 }
+// inlined: label: SideEffectsLogbookSection.label, beside the names of the entries
 // inlined: mergeSortedDescending: stands in `log`

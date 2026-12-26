@@ -1856,7 +1856,6 @@
     <string name="android_health_syncapp_title">HealthLog Sync를 대신해요</string>
     <string name="android_reminders_channel_critical">중요 복용 알람</string>
     <string name="android_reminders_channel_notices">안내</string>
-    <string name="android_reminders_channels_web">Telegram, ntfy, 웹훅, 이메일</string>
     <string name="android_reminders_locked_title">약 먹을 시간이에요</string>
     <string name="android_reminders_log_blocked">알림이 꺼져 있었어요</string>
     <string name="android_reminders_log_empty">아직 알림이 없어요</string>

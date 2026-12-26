@@ -135,23 +135,25 @@ class TitrationLadderStore(val medicationID: String, val catalogDrug: GLP1DrugCa
     }
 
     /** One the server has is corrected there. */
-    suspend fun update(id: String, effectiveFrom: Instant, doseMg: Double, note: String?): HLError? {
+    suspend fun update(id: String, effectiveFrom: Instant, dose: Double, note: String?): HLError? {
         val server = server
         try {
             val stored = serverChanges.firstOrNull { it.id == id }
             if (server != null && stored != null) {
+                // Dose and unit go together, and only once changed: a new note must not rewrite a dose the server keeps in µg.
+                val step = TitrationLadderEntry(stored)
+                val doseChanged = dose != step.dose
                 val patch = Glp1DoseChangePatch(
                     effectiveFrom = effectiveFrom,
-                    doseValue = maxOf(0.0, minOf(doseMg, Glp1DoseChangeUploadPlan.maxDose)),
-                    // The step may be in units, entered on the web. iOS 1.7 makes milligrams of them.
-                    doseUnit = stored.doseUnit.ifEmpty { "mg" },
+                    doseValue = if (doseChanged) maxOf(0.0, minOf(dose, Glp1DoseChangeUploadPlan.maxDose)) else null,
+                    doseUnit = if (doseChanged) step.otherUnit ?: "mg" else null,
                     // Every field is sent, and an emptied note clears it.
                     note = note?.let { PatchField.Value(it.prefixCharacters(Glp1DoseChangeUploadPlan.maxNoteLength)) } ?: PatchField.Null,
                 )
                 adopt(server.update(medicationID = medicationID, doseChangeID = id, patch = patch))
                 return null
             }
-            repo.updateTitrationStep(id = id, effectiveFrom = effectiveFrom, doseMg = doseMg, note = note)
+            repo.updateTitrationStep(id = id, effectiveFrom = effectiveFrom, doseMg = dose, note = note)
             localSteps = repo.titrationSteps(medicationID = medicationID)
         } catch (cancellation: CancellationException) {
             throw cancellation
@@ -215,7 +217,7 @@ class TitrationLadderStore(val medicationID: String, val catalogDrug: GLP1DrugCa
 
     /** The schedule of the label, up to the dose that was recorded. */
     val catalogTimelineSteps: List<TitrationCatalogTimeline.Step>
-        get() = catalogDrug?.let { TitrationCatalogTimeline.resolve(ladderMg = it.titrationStepsMg, currentDoseMg = currentStep?.doseMg) }.orEmpty()
+        get() = catalogDrug?.let { TitrationCatalogTimeline.resolve(ladderMg = it.titrationStepsMg, currentDoseMg = currentStep?.let { step -> step.dose.takeIf { step.otherUnit == null } }) }.orEmpty()
 
     override fun clearOnLogout() {
         uploadTask?.cancel()
@@ -229,11 +231,26 @@ class TitrationLadderStore(val medicationID: String, val catalogDrug: GLP1DrugCa
     }
 }
 
-data class TitrationLadderEntry(val id: String, val effectiveFrom: Instant, val doseMg: Double, val note: String?, val source: Source) {
+data class TitrationLadderEntry(
+    val id: String,
+    val effectiveFrom: Instant,
+    /** In milligrams, or in [otherUnit]. */
+    val dose: Double,
+    val note: String?,
+    val source: Source,
+    /** The unit of a step that is not in milligrams or micrograms, entered on the web. */
+    val otherUnit: String? = null,
+) {
     enum class Source { local, server }
 
     constructor(local: TitrationStepEntrySnapshot) : this(local.id, local.effectiveFrom, local.doseMg, local.note, Source.local)
 
-    constructor(server: Glp1DoseChangeDTO) : this(server.id, server.effectiveFrom, server.doseValue, server.note, Source.server)
+    constructor(server: Glp1DoseChangeDTO) : this(
+        server.id, server.effectiveFrom, server.doseValue / if (server.isMicrograms) 1000 else 1, server.note, Source.server,
+        otherUnit = server.doseUnit.takeUnless { server.isMicrograms || it.trim().lowercase() in setOf("", "mg") },
+    )
 }
+
+private val Glp1DoseChangeDTO.isMicrograms: Boolean
+    get() = doseUnit.trim().lowercase() in setOf("mcg", "\u00B5g", "\u03BCg", "ug")
 // inlined: mergeSorted: stands in `add`

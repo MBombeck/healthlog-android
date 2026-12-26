@@ -83,6 +83,22 @@ object IcuFormats : LocaleFormats {
 
     override fun list(items: List<String>, locale: Locale): String = ListFormatter.getInstance(locale).format(items)
 
+    /** Before Android 13 the system only has the list with "and", so the word of each language the app speaks stands here, as CLDR has it. */
+    override fun orList(items: List<String>, locale: Locale): String {
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) return ListFormatter.getInstance(locale, ListFormatter.Type.OR, ListFormatter.Width.WIDE).format(items)
+        if (items.size < 2) return items.joinToString()
+        val (comma, or) = when (locale.language) {
+            "de" -> ", " to " oder "
+            "es" -> ", " to " o "
+            "ko" -> ", " to " 또는 "
+            "nl" -> ", " to " of "
+            "ru" -> ", " to " или "
+            "zh" -> "、" to "或"
+            else -> ", " to if (items.size > 2) ", or " else " or "
+        }
+        return items.dropLast(1).joinToString(comma) + or + items.last()
+    }
+
     override fun onePercent(locale: Locale): String = NumberFormat.getPercentInstance(AppleRegions.percent(locale)).format(0.01)
 
     override fun date(instant: Instant, skeleton: String, locale: Locale, zone: ZoneId): String {

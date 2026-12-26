@@ -1,6 +1,8 @@
 package dev.healthlog.android.models
 
+import dev.healthlog.android.util.trimmingWhitespaces
 import dev.healthlog.android.util.tryOrNull
+import java.util.Locale
 import kotlinx.serialization.KSerializer
 import kotlinx.serialization.Serializable
 import kotlinx.serialization.builtins.ListSerializer
@@ -22,7 +24,22 @@ data class MedicationIngredient(
     val enteredUnit: String? = null,
     /** The name in the account's language. */
     val label: String? = null,
-)
+) {
+    /** The server's name, else the app's own for the code, else the code as words: the line is part of what the person takes. */
+    val displayName: String
+        get() {
+            label?.takeIf { it.trimmingWhitespaces().isNotEmpty() }?.let { return it }
+            val code = NutrientCode.tolerant(nutrient)
+            return if (code == NutrientCode.unknown) ServerName.readable(nutrient) else NutrientDisplay.name(code)
+        }
+
+    /** "25 µg", or "25 µg (1.000 IE)" when it was entered in another unit. */
+    fun amountText(locale: Locale = Locale.getDefault()): String {
+        val canonical = NutrientDisplay.formattedIngredient(amountPerUnit, unit, locale)
+        if (enteredAmount == null || enteredUnit.isNullOrEmpty() || enteredUnit == unit) return canonical
+        return "$canonical (${NutrientDisplay.formattedIngredient(enteredAmount, enteredUnit, locale)})"
+    }
+}
 
 /** A line without code, amount or unit is left out; anything that is no list is empty. */
 @Serializable(with = MedicationIngredients.Serializer::class)
@@ -50,6 +67,5 @@ val Medication.compositionLines: List<MedicationIngredient>?
 /** Whether a composition is stored: tells a failed read from a medication without one. */
 val Medication.expectsComposition: Boolean
     get() = hasIngredients == true || compositionLines != null
-// omitted: displayName, amountText: need the names of the nutrients, with the nutrition package
 // omitted: Lossy: a JSON tree has no read position to move past a broken element
 // omitted: line: `decodeLossyArray` does it

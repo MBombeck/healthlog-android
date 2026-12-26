@@ -1,19 +1,21 @@
 package dev.healthlog.android.screens.medications
 
 import androidx.compose.runtime.Composable
+import dev.healthlog.android.designsystem.HLControlWord
 import dev.healthlog.android.designsystem.HLTabHeaderAction
 import dev.healthlog.android.designsystem.HLTabHeaderActions
 import dev.healthlog.android.designsystem.localizedString
 import dev.healthlog.android.stores.MedicationsStore
 import dev.healthlog.android.util.Task
 
-/** The menu in the bar of the page: pause, resume, end and start by the rule of [MedicationLifecycleAction]. */
+/** The menu in the bar of the page: edit, then pause, resume, end and start by the rule of [MedicationLifecycleAction]. */
 @Composable
 internal fun MedicationDetailScreenState.lifecycleMenu(): HLTabHeaderActions {
-    // omitted: editing: "Edit" comes with the form that edits
+    val edit = HLControlWord.edit.text
     val offered = MedicationLifecycleAction.offered(store.medication).map { it to localizedString(it.titleKey) }
     return HLTabHeaderActions(
         HLTabHeaderAction.more(identifier = "MedicationDetail.menu") {
+            Button(edit, "pencil", identifier = "MedicationDetail.menu.edit") { editing = MedicationEditRequest(store.medication) }
             for ((action, title) in offered) {
                 Button(title, action.icon, enabled = !isRunningLifecycle, identifier = "MedicationDetail.menu.${action.rawValue}") {
                     if (action.asksFirst) {
@@ -51,5 +53,3 @@ internal suspend fun MedicationDetailScreenState.reloadAfterWrite() {
     medicationsStore.medications.firstOrNull { it.id == medicationID }?.let(store::updateMedication)
     store.load()
 }
-
-// omitted: MedicationDetail.menu.edit: "Edit" comes with the form that edits

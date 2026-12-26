@@ -220,12 +220,9 @@ class SyncWorker(context: Context, params: WorkerParameters) : CoroutineWorker(c
                     val wait = lastSent + spacing - System.currentTimeMillis()
                     if (wait > 0) delay(wait)
                     lastSent = System.currentTimeMillis()
-                    val response = app.api.batch(
-                        server, pairing.token,
-                        BatchRequest(batch.phase, batch.records, batch.aggregates, batch.deletes),
-                        gzip = serverState.takesGzip,
-                    )
-                    if (!response.settled()) throw ApiException.RetryLater(200, null)
+                    val request = BatchRequest(batch.phase, batch.records, batch.aggregates, batch.deletes)
+                    val response = app.api.batch(server, pairing.token, request, gzip = serverState.takesGzip)
+                    if (!response.settled(request)) throw ApiException.RetryLater(200, null)
                     response
                 },
                 onBackfillPass = { done, total ->
@@ -390,7 +387,7 @@ class SyncWorker(context: Context, params: WorkerParameters) : CoroutineWorker(c
 
         /** What [e] means for a run that may be tried again, [online] whether the phone has a network; null for anything waiting does not settle. */
         fun setback(e: Exception, online: Boolean): Setback? = when (e) {
-            is ApiException.RetryLater -> Setback(SyncError.SERVER, e.retryAfterSeconds?.coerceIn(1, 6 * 3600))
+            is ApiException.RetryLater -> Setback(if (e.foreign) SyncError.SERVER_UNREACHABLE else SyncError.SERVER, e.retryAfterSeconds?.coerceIn(1, 6 * 3600))
             is ApiException.Offline -> Setback(SyncError.forConnection(e.certificate, online))
             // The same batch is still being processed under its key.
             is ApiException.Failed -> if (e.code == 409) Setback(SyncError.SERVER) else null

@@ -21,6 +21,7 @@ import dev.healthlog.android.repositories.LabsRepository
 import dev.healthlog.android.repositories.isWaitingInQueue
 import dev.healthlog.android.repositories.markerHistory
 import dev.healthlog.android.repositories.mergeBiomarkers
+import dev.healthlog.android.screens.labs.LabsChangesDismissStore
 import dev.healthlog.android.services.AuthenticatedSessionLease
 import dev.healthlog.android.services.AuthenticatedSessionLeaseRegistry
 import dev.healthlog.android.services.HLLog
@@ -71,6 +72,9 @@ class LabsStore(internal val repository: LabsRepository, private val undo: UndoC
     /** Deleted a moment ago and not yet past taking back. */
     var pendingRestoreIDs: List<String> by mutableStateOf(emptyList())
         private set
+
+    /** The rows behind them, so taking one back without a network can show it. */
+    private var removedLabs: Map<String, LabResultDTO> = emptyMap()
 
     /** A merged marker and the one it went into. */
     var mergedMarkerRedirects: Map<String, String> by mutableStateOf(emptyMap())
@@ -281,6 +285,7 @@ class LabsStore(internal val repository: LabsRepository, private val undo: UndoC
         labs = labs.filterIndexed { position, _ -> position != index }
         total = maxOf(0, total - 1)
         pendingRestoreIDs = pendingRestoreIDs + id
+        removedLabs = removedLabs + (id to removed)
         undo?.enqueue(message = undoMessage) {
             if (sessionLease.isCurrent()) restore(ids = listOf(id), sessionLease)
         }
@@ -298,6 +303,7 @@ class LabsStore(internal val repository: LabsRepository, private val undo: UndoC
                 total += 1
             }
             pendingRestoreIDs = pendingRestoreIDs.filter { it != id }
+            removedLabs = removedLabs - id
             undo?.dismiss(reason = UndoCoordinator.DismissReason.cancelled)
             applyError(error)
         }
@@ -316,15 +322,30 @@ class LabsStore(internal val repository: LabsRepository, private val undo: UndoC
             repository.restoreLabs(ids)
             sessionLease.requireCurrent()
             pendingRestoreIDs = pendingRestoreIDs.filter { it !in ids }
+            removedLabs = removedLabs - ids.toSet()
             load()
             sessionLease.requireCurrent()
             true
         } catch (cancellation: CancellationException) {
             throw cancellation
         } catch (error: Exception) {
-            if (sessionLease.isCurrent()) applyError(error)
+            if (!sessionLease.isCurrent()) return false
+            if (error.isWaitingInQueue) {
+                pendingRestoreIDs = pendingRestoreIDs.filter { it !in ids }
+                showRestored(ids)
+                return true
+            }
+            applyError(error)
             false
         }
+    }
+
+    /** Taken back without a network: the request waits, the row stands again. */
+    private fun showRestored(ids: List<String>) {
+        val rows = ids.mapNotNull { removedLabs[it] }.filter { row -> labs.none { it.id == row.id } }
+        removedLabs = removedLabs - ids.toSet()
+        labs = (labs + rows).sortedByDescending { it.takenAt }
+        total += rows.size
     }
 
     // MARK: - Biomarker writes
@@ -355,17 +376,28 @@ class LabsStore(internal val repository: LabsRepository, private val undo: UndoC
     }
 
     /** Loads the readings as well: they carry the name, the unit and the range of the marker. */
-    suspend fun updateBiomarker(id: String, patch: BiomarkerPatch): Boolean = write(onFailure = { noteMergedMarker(it, oldId = id) }) {
+    suspend fun updateBiomarker(id: String, patch: BiomarkerPatch): Boolean = write(
+        onQueued = { biomarkers = biomarkers.map { if (it.id == id) it.applying(patch) else it } },
+        onFailure = { noteMergedMarker(it, oldId = id) },
+    ) {
         repository.updateBiomarker(id, patch)
         it.requireCurrent()
         load()
     }
 
     /** The server deletes the marker with all of its readings. */
-    suspend fun deleteBiomarker(id: String): Boolean = write(onQueued = { biomarkers = biomarkers.filter { it.id != id } }, onFailure = { noteMergedMarker(it, oldId = id) }) {
+    suspend fun deleteBiomarker(id: String): Boolean = write(onQueued = { dropMarker(id) }, onFailure = { noteMergedMarker(it, oldId = id) }) {
         repository.deleteBiomarker(id)
         it.requireCurrent()
         load()
+    }
+
+    /** While the deletion waits, the readings go with their marker here as they will on the server. */
+    private fun dropMarker(id: String) {
+        biomarkers = biomarkers.filter { it.id != id }
+        val kept = labs.filter { it.biomarkerId != id }
+        total = maxOf(0, total - (labs.size - kept.size))
+        labs = kept
     }
 
     var lastErrorWasDuplicateName by mutableStateOf(false)
@@ -403,12 +435,14 @@ class LabsStore(internal val repository: LabsRepository, private val undo: UndoC
 
     override fun clearOnLogout() {
         rotateOwnedAuthenticatedSessionBoundary()
+        LabsChangesDismissStore.setDismissedPanelDate(null)
         labs = emptyList()
         biomarkers = emptyList()
         customPanels = emptyList()
         markerOverview = null
         listLayout = null
         pendingRestoreIDs = emptyList()
+        removedLabs = emptyMap()
         total = 0
         isLoading = false
         isReloading = false

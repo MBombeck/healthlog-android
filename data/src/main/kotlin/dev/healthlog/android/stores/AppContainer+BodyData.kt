@@ -59,7 +59,7 @@ class BodyDataContainer internal constructor(
     ownerIDProvider: () -> String?,
     selectedRecord: suspend () -> String?,
 ) {
-    /** Set by the settings of AI. Until somebody agreed, no document goes to a model. */
+    /** Set by the container, which knows who agreed to what. Until then no document goes to a model. */
     var documentAIConsent: DocumentAIConsentLeaseProvider = DocumentAIConsentLeaseProvider.denied
     private val consent = DocumentAIConsentLeaseProvider { documentAIConsent.currentLease() }
 

@@ -8,10 +8,14 @@ import dev.healthlog.android.models.AIStandingConsent
 import dev.healthlog.android.models.AIUsageLevel
 import dev.healthlog.android.repositories.AIConsentReceiptOutcome
 import dev.healthlog.android.repositories.ConsentReceiptRepository
+import dev.healthlog.android.repositories.DocumentAIConsentLease
+import dev.healthlog.android.repositories.DocumentAIConsentLeaseProvider
 import dev.healthlog.android.repositories.setAIUsage
 import dev.healthlog.android.services.AIConsentStore
 import dev.healthlog.android.services.AIMode
 import dev.healthlog.android.services.HLLog
+import dev.healthlog.android.services.KeychainKey
+import dev.healthlog.android.services.KeychainStoring
 import dev.healthlog.android.util.Task
 
 /** Whom the sheet asks the consent for. From `AuthenticatedShell+AIConsent.swift`. */
@@ -62,6 +66,37 @@ internal fun hasRequiredServerAIConsent(config: AIProviderConfig, consentStore: 
     is AIConsentTarget.ProviderOpaque -> consentStore.hasServerManagedConsent()
     is AIConsentTarget.Provider -> consentStore.hasConsent(`for` = target.provider)
 }
+
+/**
+ * The person agreed that the server hands a document to the provider that is
+ * set right now. A key of one's own does not count: these pages are read by the server.
+ */
+val AppContainer.documentExternalAIConsentGranted: Boolean
+    get() = currentDocumentAIConsentLease(keychain, aiConsentStore, aiProviderStore) != null
+
+/** Asked anew before every request, so a consent taken back, another provider and another account end one that is being prepared. */
+internal fun AppContainer.makeDocumentAIConsentLeaseProvider(): DocumentAIConsentLeaseProvider =
+    DocumentAIConsentLeaseProvider { currentDocumentAIConsentLease(keychain, aiConsentStore, aiProviderStore) }
+
+internal fun currentDocumentAIConsentLease(keychain: KeychainStoring, consentStore: AIConsentStore, providerStore: AIProviderStore): DocumentAIConsentLease? {
+    val owner = keychain.getString(KeychainKey.userID)?.ifEmpty { null } ?: return null
+    val bearer = keychain.getString(KeychainKey.authToken)?.ifEmpty { null } ?: return null
+    val config = providerStore.config ?: return null
+    val scope = resolveDocumentAIConsentScope(
+        config,
+        hasServerManagedConsent = consentStore.hasServerManagedConsent(),
+        hasConfiguredProviderConsent = config.resolvedProvider.let { it != AIProvider.unconfigured && consentStore.hasConsent(`for` = it) },
+    ) ?: return null
+    return DocumentAIConsentLease(ownerUserID = owner, bearerToken = bearer, scope = scope)
+}
+
+/** The consent for the server's own provider and the one for a provider of the account do not stand in for each other. */
+internal fun resolveDocumentAIConsentScope(config: AIProviderConfig, hasServerManagedConsent: Boolean, hasConfiguredProviderConsent: Boolean): DocumentAIConsentLease.Scope? =
+    when (val target = config.aiConsentTarget) {
+        is AIConsentTarget.Unavailable -> null
+        is AIConsentTarget.ProviderOpaque -> DocumentAIConsentLease.Scope.ServerManaged.takeIf { hasServerManagedConsent }
+        is AIConsentTarget.Provider -> DocumentAIConsentLease.Scope.ServerProvider(target.provider.rawValue).takeIf { hasConfiguredProviderConsent }
+    }
 
 fun AppContainer.setAIMode(mode: AIMode) {
     val wasGranted = aiConsentStore.isAnyProviderGranted()
@@ -117,7 +152,6 @@ suspend fun AppContainer.chooseAIUsage(level: AIUsageLevel) {
     moduleGate.load()
 }
 
-// omitted: documentExternalAIConsentGranted, makeDocumentAIConsentLeaseProvider, currentDocumentAIConsentLease, resolveDocumentAIConsentScope, DocumentAIConsentLease: the reading of documents, with the documents package
 // omitted: makeAIConsentGate, makeInsightsConsentGates, configureInsightsConsentAndPRBox: the start page and the insights
 // omitted: byoKeyAIEnabled, aiBYOKeyIntentPending, makeBYOKeyEntryModel, BYOKeyStore, BYOLLMService, BYOKeyEntryModel: a key of one's own is used by the coach alone and comes with it
 // omitted: onDeviceAIEnabled, onDeviceAIAvailability, onDeviceAICapable, LocalLLMService: no assistant answers on the phone itself, see OnDeviceHealthText

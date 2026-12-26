@@ -32,6 +32,7 @@ class GuardsTest {
         "EmergencyProfileStore" to "the same",
         "SymptomDefinitionsStore" to "the same",
         "SeizureTimerStore" to "SeizuresStore empties it",
+        "LabsChangesDismissStore" to "LabsStore empties it",
     )
 
     /** The answers about life circumstances: one nobody can read is left out or says so, and never passes for another, as on iOS. */

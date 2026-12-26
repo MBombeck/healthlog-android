@@ -17,8 +17,9 @@ import dev.healthlog.android.models.imaging.ImagingPermissions
 import dev.healthlog.android.models.imaging.ImagingSide
 import dev.healthlog.android.services.APIClient
 import dev.healthlog.android.services.HTTPMethod
-import dev.healthlog.android.services.IdempotencyKey
+import dev.healthlog.android.services.CreateAttempt
 import dev.healthlog.android.stores.ImagingStore
+import dev.healthlog.android.stores.RecordRefreshResult
 import dev.healthlog.android.stores.StoreTest
 import dev.healthlog.android.thrownBy
 import dev.healthlog.android.util.decodeJSON
@@ -118,14 +119,31 @@ class ImagingExamTests : StoreTest() {
     @Test
     fun `a second try goes out under the first key`() = onMain {
         val store = ImagingStore(ImagingRepository(world.api))
-        val key = IdempotencyKey()
+        val attempt = CreateAttempt<ImagingExamCreate>()
         server.answer = { Answer(500, """{"data":null,"error":"boom"}""") }
-        assertNull(store.create(body, idempotencyKey = key))
+        assertNull(store.create(body, attempt))
         assertNotNull(store.lastError)
         server.answer = { Answer(201, """{"data":{"id":"new","modality":"CT","performedAt":"2026-11-20T00:00:00.000Z","documents":[]},"error":null}""") }
-        assertEquals("new", store.create(body, idempotencyKey = key)?.id)
+        assertEquals("new", store.create(body, attempt)?.id)
         assertEquals(listOf("new"), store.exams.map { it.id })
-        assertEquals(setOf(key.raw), server.requests.map { it.headers["Idempotency-Key"] }.toSet())
+        assertEquals("one key", 1, server.requests.map { it.headers["Idempotency-Key"] }.toSet().size)
+    }
+
+    @Test
+    fun `an exam read by itself stands on its page and does not pass for the list`() = onMain {
+        val store = ImagingStore(ImagingRepository(world.api))
+        val exam = """{"id":"ex9","modality":"CT","performedAt":"2026-11-20T00:00:00.000Z","documents":[]}"""
+        server.answer = { Answer.data(exam) }
+        assertEquals(RecordRefreshResult.read, store.refresh(id = "ex9"))
+        assertEquals("ex9", store.exam(id = "ex9")?.id)
+        assertEquals(0, store.exams.size)
+        assertFalse(store.hasLoaded)
+        server.answer = { Answer(500, """{"data":null,"error":"boom"}""") }
+        assertEquals(RecordRefreshResult.failed, store.refresh(id = "ex9"))
+        assertNotNull(store.exam(id = "ex9"))
+        server.answer = { Answer.refusal(404, "imaging.notFound") }
+        assertEquals(RecordRefreshResult.gone, store.refresh(id = "ex9"))
+        assertNull(store.exam(id = "ex9"))
     }
 
     @Test

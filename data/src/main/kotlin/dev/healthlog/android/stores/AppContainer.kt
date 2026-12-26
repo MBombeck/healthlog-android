@@ -267,6 +267,11 @@ class AppContainer(
     val alreadyTakenNotice = AlreadyTakenNoticeStore(defaults)
     val aiConsentStore = AIConsentStore(keychain = keychain, defaults = defaults)
     val aiProviderStore = AIProviderStore(AIProviderRepository(api), swr = swr)
+
+    init {
+        bodyData.documentAIConsent = makeDocumentAIConsentLeaseProvider()
+    }
+
     val medicationsStore = MedicationsStore(
         repo = medicationsRepo,
         swr = swr,

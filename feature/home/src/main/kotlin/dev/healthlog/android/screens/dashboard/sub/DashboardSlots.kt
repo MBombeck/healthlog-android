@@ -107,7 +107,7 @@ private fun Tiles(container: AppContainer, summary: DashboardSummary, doors: Das
     val layoutStore = area.dashboardLayoutStore
     val snapshot = area.dailyBriefingStore.snapshotBriefing
     val digest = container.insightsStore.comprehensive?.digest
-    val contentWidth = LocalHlPageContentWidth.current ?: 0.dp
+    val contentWidth = LocalHlPageContentWidth.current() ?: 0.dp
     val capacity = DashboardTileRow.capacity(width = contentWidth, dynamicTypeSize = LocalDynamicTypeSize.current)
     val sumsUpEmpty = HLEmptyValuesRow.stands(contentWidth)
     var expandedChoice by remember { mutableStateOf<Boolean?>(null) }

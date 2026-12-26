@@ -16,6 +16,7 @@ import androidx.compose.foundation.verticalScroll
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.compositionLocalOf
+import androidx.compose.runtime.derivedStateOf
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -147,7 +148,17 @@ object HLPage {
 }
 
 /** The width the content of the surrounding [HLPage] gets, null outside a page and before the page measured itself (`hlPageContentWidth`). */
-val LocalHlPageContentWidth = compositionLocalOf<Dp?> { null }
+val LocalHlPageContentWidth = compositionLocalOf<() -> Dp?> { { null } }
+
+/**
+ * What the content width of the page decides. A sheet grows wider while it
+ * rises: only who gets another answer is composed again, not the page in every frame.
+ */
+@Composable
+fun <Answer> pageWidthAnswer(vararg keys: Any?, decide: (Dp?) -> Answer): Answer {
+    val width = LocalHlPageContentWidth.current
+    return remember(width, *keys) { derivedStateOf { decide(width()) } }.value
+}
 
 /**
  * The room bars take over a page: the status bar or a bar at the top, the tab
@@ -172,13 +183,14 @@ fun HLPage(modifier: Modifier = Modifier, width: HLPageWidth = HLPageWidth.reada
     val density = LocalDensity.current
     // The content width worked out from it never changes it.
     var containerWidth by remember { mutableStateOf<Dp?>(null) }
+    val contentWidth = remember(width) { { containerWidth?.let { HLPage.contentWidth(it, width) } } }
     ScrollsToTop(scrollState)
     LocalHLPushedPageHead.current?.Follows(scrollState)
     Box(modifier.fillMaxSize().onSizeChanged { containerWidth = with(density) { it.width.toDp() } }.hlGlassSource().hlScreenBackground()) {
         // Glass inside the page has only the page's colour behind it.
         CompositionLocalProvider(
             LocalHLGlassState provides null,
-            LocalHlPageContentWidth provides containerWidth?.let { HLPage.contentWidth(it, width) },
+            LocalHlPageContentWidth provides contentWidth,
         ) {
             Box(Modifier.imePadding().fillMaxSize().verticalScroll(scrollState).alwaysBounces().padding(safeArea), contentAlignment = Alignment.TopCenter) {
                 HlContainerGap(HLPage.spacing) {

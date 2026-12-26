@@ -27,10 +27,11 @@ class GuardsTest {
         "LifeCircumstancesStore" to "the same",
         "MovementStore" to "the same",
         "DayWeatherStore" to "the same",
-        "LabScanStore" to "belongs to the sheet of the scan, and no sheet outlives the sign-out",
-        "CoachChatStore" to "CoachConversationStore.wipe empties its file, which the sign-out waits for",
         "EmergencyProfileStore" to "the same",
         "SymptomDefinitionsStore" to "the same",
+        "LabScanStore" to "belongs to the sheet of the scan, and no sheet outlives the sign-out",
+        "DocumentFactsReviewStore" to "belongs to the sheet of the review, and no sheet outlives the sign-out",
+        "CoachChatStore" to "CoachConversationStore.wipe empties its file, which the sign-out waits for",
         "SeizureTimerStore" to "SeizuresStore empties it",
         "LabsChangesDismissStore" to "LabsStore empties it",
     )
@@ -62,6 +63,7 @@ class GuardsTest {
         "dev.healthlog.android.models.BloodPressureWeek.Part" to "a week whose next step nobody can place says that it could not be read, as on iOS",
         "dev.healthlog.android.models.BloodPressureWeekStart.FirstDay" to "only ever sent",
         "dev.healthlog.android.repositories.MedicationIngredientsRepository.Source" to "only ever sent",
+        "dev.healthlog.android.models.documents.DocumentFactDecision.Action" to "only ever sent",
         "dev.healthlog.android.models.AnamnesisFactKind" to "AnamnesisFactsPayload leaves out a fact of a kind it does not know",
         "dev.healthlog.android.models.HealthKitRecordingMethod" to "read alone only from a reading this app stored; the word of the server goes through ReadingOrigin.of",
     ) + lifeAnswers

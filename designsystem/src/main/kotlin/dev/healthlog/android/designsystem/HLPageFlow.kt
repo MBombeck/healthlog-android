@@ -41,8 +41,8 @@ fun HLPageFlow(modifier: Modifier = Modifier, content: @Composable () -> Unit) {
 /** `.hlPageColumn(_:)`: puts a block into a column. It may draw several elements (a header and its card) or none; an empty one takes no gap. */
 @Composable
 fun HlPageColumn(side: HLPageColumnSide, content: @Composable ColumnScope.() -> Unit) {
-    val pageWidth = LocalHlPageContentWidth.current
-    val isPair = pageWidth != null && HLPageColumns.pair.arrangement(pageWidth, LocalDynamicTypeSize.current) == HLPageColumns.Arrangement.sideBySide
+    val typeSize = LocalDynamicTypeSize.current
+    val isPair = pageWidthAnswer(typeSize) { it != null && HLPageColumns.pair.arrangement(it, typeSize) == HLPageColumns.Arrangement.sideBySide }
     HlContainerGap(HLLayout.cardGap) {
         Column(
             HLPageColumnKey(side).semantics {

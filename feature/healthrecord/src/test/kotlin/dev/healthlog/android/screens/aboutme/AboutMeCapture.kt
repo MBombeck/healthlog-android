@@ -110,7 +110,7 @@ class AboutMeCapture(variant: CaptureVariant) : HealthRecordCapture(variant) {
     @Test
     fun emergencyProfileFailed() {
         val world = HealthRecordWorld().apply { overrides["GET /api/anamnesis/emergency"] = 500 to """{"data":null,"error":"down"}""" }
-        page("about-me-emergency-failed", route, world) { show("aboutMe.emergencyProfile") }
+        page("about-me-emergency-failed", route, world) { show("aboutMe.emergencyProfile.retry") }
     }
 
     @Test

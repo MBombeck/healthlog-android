@@ -4,12 +4,16 @@ import android.app.Application
 import android.telephony.TelephonyManager
 import androidx.compose.foundation.layout.Box
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.SideEffect
 import androidx.test.core.app.ApplicationProvider
 import dev.healthlog.android.cache.SWRCache
+import dev.healthlog.android.designsystem.HLRow
 import dev.healthlog.android.designsystem.HLUndoToastSlot
+import dev.healthlog.android.designsystem.LocalVisitSlots
 import dev.healthlog.android.designsystem.NavigationStack
 import dev.healthlog.android.designsystem.TabPages
+import dev.healthlog.android.designsystem.VisitSlots
 import dev.healthlog.android.designsystem.pop
 import dev.healthlog.android.models.ServerFeatureMirror
 import dev.healthlog.android.repositories.OutboxStore
@@ -39,17 +43,22 @@ import okhttp3.ResponseBody.Companion.toResponseBody
 import okio.Buffer
 import org.robolectric.Shadows.shadowOf
 
+/** The row of the address book stands in another module, so this one only shows what it gets. */
+private val visitSlots = VisitSlots(practitionerRow = { title, _, current, _ -> HLRow(title, value = current?.name) }, visitSheet = {})
+
 /** The page behind [route] on the stack of the More tab, with the undo at the foot, as the shell puts it together. */
 @Composable
 fun HealthRecordStack(world: HealthRecordWorld, route: Any) = Box {
     val container = world.container
     val path = container.appRouter.morePath
-    NavigationStack(
-        path,
-        root = { HealthRecordDestinations(route, container, world.routes, onBack = { path.pop() }) },
-        // The shell has the pages of the other areas.
-        destination = { if (isHealthRecordRoute(it)) HealthRecordDestinations(it, container, world.routes, onBack = { path.pop() }) },
-    )
+    CompositionLocalProvider(LocalVisitSlots provides visitSlots) {
+        NavigationStack(
+            path,
+            root = { HealthRecordDestinations(route, container, world.routes, onBack = { path.pop() }) },
+            // The shell has the pages of the other areas.
+            destination = { if (isHealthRecordRoute(it)) HealthRecordDestinations(it, container, world.routes, onBack = { path.pop() }) },
+        )
+    }
     val undo = container.undoCoordinator
     HLUndoToastSlot(undo.current, { it.message }, { it.ttl.toInt() }, onUndo = { Task { undo.performUndo() } }, onDismiss = { undo.dismiss() })
 }

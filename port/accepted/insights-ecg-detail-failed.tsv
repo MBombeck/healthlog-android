@@ -1,0 +1,140 @@
+# englishDark
+0 0 402 874	id=insights.ecg.detail role=other
+16 128 69 41	id=insights.page.header.title.ecgDetail role=staticText label=ECG heading=True
+342 128 44 44	id=insights.ecg.detail.info role=button label=About ECG actionable=True
+16 188 370 107	id=insights.ecg.detail.result role=other
+32 204 193 18	role=staticText label=No signs of atrial fibrillation
+32 226 338 30	id=insights.ecg.disclaimer role=staticText label=This is the result your recording device produced. HealthLog does not read or interpret ECG recordings.
+32 256 60 22	id=sources.ecgRhythm role=button label=Sources and method actionable=True
+16 311 370 102	id=insights.ecg.detail.waveformFailed role=other
+32 327 338 18	role=staticText label=Couldn't load the trace.
+32 353 338 44	id=hl.block.retry role=button label=Try again actionable=True
+16 429 370 138	id=insights.ecg.detail.meta role=other
+32 445 338 18	role=staticText label=Recorded, Nov 28, 2026 at 8:12 AM
+32 467 338 18	role=staticText label=Duration, 30 s
+32 489 338 18	role=staticText label=Lead, Single lead (Lead I)
+32 511 338 18	role=staticText label=Average heart rate, 61 bpm
+32 533 338 18	role=staticText label=Sampling rate, 50 Hz
+16 62 44 44	id=BackButton role=button label=Back actionable=True
+16 128 69 41	text=ECG
+16 128 69 41	text=ECG lines=1
+32 204 193 18	text=No signs of atrial fibrillation lines=1
+32 226 338 30	text=This is the result your recording device produced. HealthLog does not read or interpret ECG recordings. lines=2
+46 260 46 14	text=Sources lines=1
+32 327 338 18	text=Couldn't load the trace. lines=1
+50 366 67 18	text=Try again lines=1
+32 445 68 18	text=Recorded lines=1
+190 445 180 18	text=Nov 28, 2026 at 8:12 AM lines=1
+32 467 60 18	text=Duration lines=1
+339 467 31 18	text=30 s lines=1
+32 489 35 18	text=Lead lines=1
+233 489 137 18	text=Single lead (Lead I) lines=1
+32 511 131 18	text=Average heart rate lines=1
+315 511 55 18	text=61 bpm lines=1
+32 533 97 18	text=Sampling rate lines=1
+327 533 43 18	text=50 Hz lines=1
+# germanLargestFont
+0 0 402 874	id=insights.ecg.detail role=other
+16 128 80 49	id=insights.page.header.title.ecgDetail role=staticText label=EKG heading=True
+322 185 64 64	id=insights.ecg.detail.info role=button label=Info zu EKG actionable=True
+16 265 370 266	id=insights.ecg.detail.result role=other
+32 281 338 68	role=staticText label=Keine Anzeichen von Vorhofflimmern
+32 354 338 125	id=insights.ecg.disclaimer role=staticText label=Dies ist das Ergebnis, das dein Aufzeichnungsgerät erstellt hat. HealthLog liest oder interpretiert EKG-Aufzeichnungen nicht.
+32 478 105 37	id=sources.ecgRhythm role=button label=Quellen und Methode actionable=True
+16 547 370 152	id=insights.ecg.detail.waveformFailed role=other
+32 563 338 68	role=staticText label=Kurve konnte nicht geladen werden.
+32 639 338 44	id=hl.block.retry role=button label=Erneut versuchen actionable=True
+16 715 370 417	id=insights.ecg.detail.meta role=other
+32 731 338 67	role=staticText label=Aufgezeichnet, 28. Nov. 2026, 8:12
+32 802 338 67	role=staticText label=Dauer, 30 s
+32 873 338 67	role=staticText label=Ableitung, Einkanal (Ableitung I)
+32 943 338 103	role=staticText label=Durchschnittliche Herzfrequenz, 61 bpm
+32 1050 338 67	role=staticText label=Abtastrate, 50 Hz
+16 62 44 44	id=BackButton role=button label=Zurück actionable=True
+16 128 80 49	text=EKG
+16 128 80 49	text=EKG lines=1
+32 281 338 68	text=Keine Anzeichen von Vorhofflimmern lines=2
+32 354 338 125	text=Dies ist das Ergebnis, das dein Aufzeichnungsgerät erstellt hat. HealthLog liest oder interpretiert EKG-Aufzeichnungen nicht. lines=4
+58 482 79 29	text=Quellen lines=1
+32 563 338 68	text=Kurve konnte nicht geladen werden. lines=2
+62 645 216 32	text=Erneut versuchen lines=1
+32 731 173 32	text=Aufgezeichnet lines=1
+32 766 248 32	text=28. Nov. 2026, 8:12 lines=1
+32 802 72 32	text=Dauer lines=1
+32 836 54 32	text=30 s lines=1
+32 873 115 32	text=Ableitung lines=1
+32 907 259 32	text=Einkanal (Ableitung I) lines=1
+32 943 338 68	text=Durchschnittliche Herzfrequenz lines=2
+32 1014 96 32	text=61 bpm lines=1
+32 1050 125 32	text=Abtastrate lines=1
+32 1084 74 32	text=50 Hz lines=1
+# germanLight
+0 0 402 874	id=insights.ecg.detail role=other
+16 128 66 41	id=insights.page.header.title.ecgDetail role=staticText label=EKG heading=True
+342 128 44 44	id=insights.ecg.detail.info role=button label=Info zu EKG actionable=True
+16 188 370 123	id=insights.ecg.detail.result role=other
+32 204 261 18	role=staticText label=Keine Anzeichen von Vorhofflimmern
+32 226 338 46	id=insights.ecg.disclaimer role=staticText label=Dies ist das Ergebnis, das dein Aufzeichnungsgerät erstellt hat. HealthLog liest oder interpretiert EKG-Aufzeichnungen nicht.
+32 272 57 22	id=sources.ecgRhythm role=button label=Quellen und Methode actionable=True
+16 327 370 102	id=insights.ecg.detail.waveformFailed role=other
+32 343 338 18	role=staticText label=Kurve konnte nicht geladen werden.
+32 369 338 44	id=hl.block.retry role=button label=Erneut versuchen actionable=True
+16 445 370 138	id=insights.ecg.detail.meta role=other
+32 461 338 18	role=staticText label=Aufgezeichnet, 28. Nov. 2026, 8:12
+32 483 338 18	role=staticText label=Dauer, 30 s
+32 505 338 18	role=staticText label=Ableitung, Einkanal (Ableitung I)
+32 527 338 18	role=staticText label=Durchschnittliche Herzfrequenz, 61 bpm
+32 549 338 18	role=staticText label=Abtastrate, 50 Hz
+16 62 44 44	id=BackButton role=button label=Zurück actionable=True
+16 128 66 41	text=EKG
+16 128 66 41	text=EKG lines=1
+32 204 261 18	text=Keine Anzeichen von Vorhofflimmern lines=1
+32 226 338 46	text=Dies ist das Ergebnis, das dein Aufzeichnungsgerät erstellt hat. HealthLog liest oder interpretiert EKG-Aufzeichnungen nicht. lines=3
+46 276 43 14	text=Quellen lines=1
+32 343 338 18	text=Kurve konnte nicht geladen werden. lines=1
+50 382 127 18	text=Erneut versuchen lines=1
+32 461 102 18	text=Aufgezeichnet lines=1
+225 461 145 18	text=28. Nov. 2026, 8:12 lines=1
+32 483 42 18	text=Dauer lines=1
+339 483 31 18	text=30 s lines=1
+32 505 68 18	text=Ableitung lines=1
+217 505 153 18	text=Einkanal (Ableitung I) lines=1
+32 527 223 18	text=Durchschnittliche Herzfrequenz lines=1
+315 527 55 18	text=61 bpm lines=1
+32 549 74 18	text=Abtastrate lines=1
+327 549 43 18	text=50 Hz lines=1
+# koreanLight
+0 0 402 874	id=insights.ecg.detail role=other
+16 128 94 50	id=insights.page.header.title.ecgDetail role=staticText label=심전도 heading=True
+342 128 44 44	id=insights.ecg.detail.info role=button label=심전도 정보 actionable=True
+16 194 370 118	id=insights.ecg.detail.result role=other
+32 210 118 22	role=staticText label=심방세동 징후 없음
+32 236 338 34	id=insights.ecg.disclaimer role=staticText label=기록한 기기가 내놓은 결과예요. HealthLog는 심전도 기록을 읽거나 해석하지 않아요.
+32 270 36 26	id=sources.ecgRhythm role=button label=출처 및 방법 actionable=True
+16 328 370 106	id=insights.ecg.detail.waveformFailed role=other
+32 344 338 22	role=staticText label=파형을 불러오지 못했어요.
+32 374 338 44	id=hl.block.retry role=button label=다시 시도 actionable=True
+16 450 370 158	id=insights.ecg.detail.meta role=other
+32 466 338 22	role=staticText label=기록 시각, 2026년 11월 28일 오전 8:12
+32 492 338 22	role=staticText label=지속 시간, 30초
+32 518 338 22	role=staticText label=리드, 단일 리드 (리드 I)
+32 544 338 22	role=staticText label=평균 심박수, 61 bpm
+32 570 338 22	role=staticText label=샘플링 레이트, 50 Hz
+16 62 44 44	id=BackButton role=button label=뒤로 actionable=True
+16 128 94 50	text=심전도
+16 128 94 50	text=심전도 lines=1
+32 210 118 22	text=심방세동 징후 없음 lines=1
+32 236 338 34	text=기록한 기기가 내놓은 결과예요. HealthLog는 심전도 기록을 읽거나 해석하지 않아요. lines=2
+46 274 23 18	text=출처 lines=1
+32 344 338 22	text=파형을 불러오지 못했어요. lines=1
+50 385 59 22	text=다시 시도 lines=1
+32 466 59 22	text=기록 시각 lines=1
+176 466 194 22	text=2026년 11월 28일 오전 8:12 lines=1
+32 492 59 22	text=지속 시간 lines=1
+337 492 33 22	text=30초 lines=1
+32 518 28 22	text=리드 lines=1
+260 518 110 22	text=단일 리드 (리드 I) lines=1
+32 544 73 22	text=평균 심박수 lines=1
+315 547 55 18	text=61 bpm lines=1
+32 570 87 22	text=샘플링 레이트 lines=1
+327 573 43 18	text=50 Hz lines=1

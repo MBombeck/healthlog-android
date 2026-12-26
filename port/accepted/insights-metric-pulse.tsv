@@ -4,7 +4,7 @@
 16 -67 370 20	role=staticText label=Last measurement heading=True
 32 -23 45 41	role=staticText label=63
 81 -5 31 18	role=staticText label=bpm
-278 -23 92 22	role=other label=Delta to the previous period: -3.4 mmHg
+292 -23 78 22	role=other label=Delta to the previous period: -1.2 bpm
 32 26 155 14	role=staticText label=Monday, Nov 30 at 8:41 AM
 16 72 370 387	id=chart.card role=other
 32 88 338 18	role=staticText label=Trend heading=True
@@ -21,7 +21,7 @@
 134 405 34 14	role=staticText label=Nov 8
 209 405 38 14	role=staticText label=Nov 15
 284 405 41 14	role=staticText label=Nov 22
-32 428 338 15	id=insights.metric.rangeDelta role=other label=−3.4 mmHg vs. prior month
+32 428 338 15	id=insights.metric.rangeDelta role=other label=−1.2 bpm vs. prior month
 16 475 370 399	id=insights.metric.pulse.intraday role=other
 32 491 338 18	role=staticText label=Your day's shape heading=True
 32 533 44 44	id=insights.metric.pulse.intraday.previous role=button label=Previous day actionable=True
@@ -44,7 +44,7 @@
 16 -67 370 20	text=Last measurement lines=1
 32 -23 45 41	text=63 lines=1
 81 -5 31 18	text=bpm lines=1
-301 -19 61 14	text=3.4 mmHg lines=1
+316 -19 46 14	text=1.2 bpm lines=1
 32 26 155 14	text=Monday, Nov 30 at 8:41 AM lines=1
 32 88 338 18	text=Trend lines=1
 32 130 338 15	text=Nov 1 to Nov 30 lines=1
@@ -59,8 +59,8 @@
 134 405 34 14	text=Nov 8 lines=1
 209 405 38 14	text=Nov 15 lines=1
 284 405 41 14	text=Nov 22 lines=1
-47 428 72 15	text=−3.4 mmHg lines=1
-121 428 92 15	text=vs. prior month lines=1
+47 428 59 15	text=−1.2 bpm lines=1
+108 428 92 15	text=vs. prior month lines=1
 32 491 338 18	text=Your day's shape lines=1
 80 545 242 20	text=Today
 177 545 49 20	text=Today lines=1
@@ -91,7 +91,7 @@
 16 -381 370 35	role=staticText label=Letzte Messung heading=True
 32 -323 54 49	role=staticText label=63
 90 -309 52 32	role=staticText label=bpm
-32 -269 156 37	role=other label=Delta zum vorherigen Zeitraum: -3,4 mmHg
+32 -269 126 37	role=other label=Delta zum vorherigen Zeitraum: -1,2 bpm
 32 -225 244 29	role=staticText label=Montag, 30. Nov., 08:41
 16 -164 370 528	id=chart.card role=other
 32 -148 88 32	role=staticText label=Verlauf heading=True
@@ -104,7 +104,7 @@
 38 114 27 29	role=staticText label=70
 155 250 70 29	role=staticText label=9. Nov.
 286 250 84 29	role=staticText label=23. Nov.
-32 287 338 61	id=insights.metric.rangeDelta role=other label=−3,4 mmHg ggü. Vormonat
+32 287 338 61	id=insights.metric.rangeDelta role=other label=−1,2 bpm ggü. Vormonat
 16 380 370 494	id=insights.metric.pulse.intraday role=other
 32 396 304 32	role=staticText label=Der Verlauf deines Tages heading=True
 32 453 64 64	id=insights.metric.pulse.intraday.previous role=button label=Vorheriger Tag actionable=True
@@ -121,7 +121,7 @@
 16 -381 370 35	text=Letzte Messung lines=1
 32 -323 54 49	text=63 lines=1
 90 -309 52 32	text=bpm lines=1
-66 -265 113 29	text=3,4 mmHg lines=1
+66 -265 84 29	text=1,2 bpm lines=1
 32 -225 244 29	text=Montag, 30. Nov., 08:41 lines=1
 32 -148 88 32	text=Verlauf lines=1
 32 -91 338 30	text=1. Nov. bis 30. Nov. lines=1
@@ -132,7 +132,7 @@
 38 114 27 29	text=70 lines=1
 155 250 70 29	text=9. Nov. lines=1
 286 250 84 29	text=23. Nov. lines=1
-59 287 132 30	text=−3,4 mmHg lines=1
+59 287 108 30	text=−1,2 bpm lines=1
 32 318 158 30	text=ggü. Vormonat lines=1
 32 396 304 32	text=Der Verlauf deines Tages lines=1
 100 467 202 35	text=Heute
@@ -158,7 +158,7 @@
 16 -67 370 20	role=staticText label=Letzte Messung heading=True
 32 -23 45 41	role=staticText label=63
 81 -5 31 18	role=staticText label=bpm
-278 -23 92 22	role=other label=Delta zum vorherigen Zeitraum: -3,4 mmHg
+292 -23 78 22	role=other label=Delta zum vorherigen Zeitraum: -1,2 bpm
 32 26 135 14	role=staticText label=Montag, 30. Nov., 08:41
 16 72 370 387	id=chart.card role=other
 32 88 338 18	role=staticText label=Verlauf heading=True
@@ -175,7 +175,7 @@
 145 405 40 14	role=staticText label=9. Nov.
 220 405 45 14	role=staticText label=16. Nov.
 294 405 47 14	role=staticText label=23. Nov.
-32 428 338 15	id=insights.metric.rangeDelta role=other label=−3,4 mmHg ggü. Vormonat
+32 428 338 15	id=insights.metric.rangeDelta role=other label=−1,2 bpm ggü. Vormonat
 16 475 370 399	id=insights.metric.pulse.intraday role=other
 32 491 338 18	role=staticText label=Der Verlauf deines Tages heading=True
 32 533 44 44	id=insights.metric.pulse.intraday.previous role=button label=Vorheriger Tag actionable=True
@@ -198,7 +198,7 @@
 16 -67 370 20	text=Letzte Messung lines=1
 32 -23 45 41	text=63 lines=1
 81 -5 31 18	text=bpm lines=1
-301 -19 61 14	text=3,4 mmHg lines=1
+316 -19 46 14	text=1,2 bpm lines=1
 32 26 135 14	text=Montag, 30. Nov., 08:41 lines=1
 32 88 338 18	text=Verlauf lines=1
 32 130 338 15	text=1. Nov. bis 30. Nov. lines=1
@@ -213,8 +213,8 @@
 145 405 40 14	text=9. Nov. lines=1
 220 405 45 14	text=16. Nov. lines=1
 294 405 47 14	text=23. Nov. lines=1
-47 428 72 15	text=−3,4 mmHg lines=1
-121 428 89 15	text=ggü. Vormonat lines=1
+47 428 59 15	text=−1,2 bpm lines=1
+108 428 89 15	text=ggü. Vormonat lines=1
 32 491 338 18	text=Der Verlauf deines Tages lines=1
 80 545 242 20	text=Heute
 177 545 48 20	text=Heute lines=1
@@ -245,7 +245,7 @@
 16 -102 370 25	role=staticText label=마지막 측정 heading=True
 32 -53 45 41	role=staticText label=63
 81 -35 31 18	role=staticText label=bpm
-278 -53 92 22	role=other label=이전 기간 대비 변화: -3.4 mmHg
+292 -53 78 22	role=other label=이전 기간 대비 변화: -1.2 bpm
 32 -5 140 18	role=staticText label=11월 30일 월요일 오전 8:41
 16 45 370 402	id=chart.card role=other
 32 61 338 22	role=staticText label=추이 heading=True
@@ -262,7 +262,7 @@
 134 387 43 18	role=staticText label=11월 8일
 209 387 48 18	role=staticText label=11월 15일
 284 387 50 18	role=staticText label=11월 22일
-32 413 338 19	id=insights.metric.rangeDelta role=other label=−3.4 mmHg 전월 대비
+32 413 338 19	id=insights.metric.rangeDelta role=other label=−1.2 bpm 전월 대비
 16 464 370 410	id=insights.metric.pulse.intraday role=other
 32 480 338 22	role=staticText label=내 하루의 흐름 heading=True
 32 526 44 44	id=insights.metric.pulse.intraday.previous role=button label=이전 날짜 actionable=True
@@ -285,7 +285,7 @@
 16 -102 370 25	text=마지막 측정 lines=1
 32 -53 45 41	text=63 lines=1
 81 -35 31 18	text=bpm lines=1
-301 -49 61 14	text=3.4 mmHg lines=1
+316 -49 46 14	text=1.2 bpm lines=1
 32 -5 140 18	text=11월 30일 월요일 오전 8:41 lines=1
 32 61 338 22	text=추이 lines=1
 32 108 338 19	text=11월 1일~11월 30일 lines=1
@@ -300,8 +300,8 @@
 134 387 43 18	text=11월 8일 lines=1
 209 387 48 18	text=11월 15일 lines=1
 284 387 50 18	text=11월 22일 lines=1
-47 415 72 15	text=−3.4 mmHg lines=1
-121 413 53 19	text=전월 대비 lines=1
+47 415 59 15	text=−1.2 bpm lines=1
+108 413 53 19	text=전월 대비 lines=1
 32 480 338 22	text=내 하루의 흐름 lines=1
 80 536 242 25	text=오늘
 185 536 32 25	text=오늘 lines=1

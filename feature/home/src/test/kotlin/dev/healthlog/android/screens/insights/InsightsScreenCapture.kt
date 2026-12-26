@@ -1,9 +1,12 @@
 package dev.healthlog.android.screens.insights
 
+import androidx.compose.ui.semantics.SemanticsActions
 import androidx.compose.ui.test.junit4.ComposeContentTestRule
+import androidx.compose.ui.test.onAllNodesWithTag
 import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performScrollTo
+import androidx.compose.ui.test.performSemanticsAction
 import dev.healthlog.android.models.AIProvider
 import dev.healthlog.android.screens.HomeCapture
 import dev.healthlog.android.screens.HomeWorld
@@ -75,6 +78,34 @@ class InsightsScreenCapture(variant: CaptureVariant) : HomeCapture(variant) {
         onNodeWithTag("insights.scoreCard.READINESS").performClick()
         waitForTag("insights.scoreTimeline.READINESS")
         settle()
+    }
+
+    private fun timelinePage(name: String, row: String, shown: String) = page(name) {
+        show("insights.scoreCard.READINESS")
+        onNodeWithTag("insights.scoreCard.READINESS").performClick()
+        show(row)
+        // The period floats over the foot of the page, where the row stands now.
+        onNodeWithTag(row).performSemanticsAction(SemanticsActions.OnClick)
+        waitForTag(shown)
+        settle()
+    }
+
+    /** How the score is made up, and by which standard. */
+    @Test
+    fun scoreMethod() = timelinePage("insights-score-method", "insights.scoreTimeline.method", "insights.scoreTimeline.methodPage")
+
+    @Test
+    fun scoreValues() = timelinePage("insights-score-values", "insights.scoreTimeline.allValues", "insights.scoreTimeline.values")
+
+    /** A relationship with its numbers and the ways to its two metrics. */
+    @Test
+    fun correlationDetail() = page("insights-overview-correlation-detail") {
+        show("insights.correlations.discovery.disclosure")
+        onNodeWithTag("insights.correlations.discovery.disclosure").performClick()
+        waitForTag("insights.correlations.discovery.followUp")
+        settle()
+        onAllNodesWithTag("insights.correlations.discovery.followUp")[0].performScrollTo().performClick()
+        show("insights.correlations.detail.stats")
     }
 
     /** A score that keeps the older page. */

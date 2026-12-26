@@ -1,6 +1,7 @@
 # englishDark
 0 0 402 874	id=insights.page.overview role=other
 16 74 125 41	id=insights.page.header.title.overview role=staticText label=Insights heading=True
+342 74 44 44	id=insights.header.customiseMenu role=button label=Customize insights actionable=True
 0 176 402 698	id=insights.page role=other
 16 196 370 20	role=staticText label=Scores heading=True
 16 224 370 147	id=insights.scoreHead role=other label=Your scores
@@ -117,7 +118,8 @@
 # germanLargestFont
 0 0 402 874	id=insights.page.overview role=other
 16 74 151 49	id=insights.page.header.title.overview role=staticText label=Insights heading=True
-0 196 402 678	id=insights.page role=other
+322 131 64 64	id=insights.header.customiseMenu role=button label=Insights anpassen actionable=True
+0 268 402 606	id=insights.page role=other
 16 -260 370 35	role=staticText label=Scores heading=True
 16 -217 370 602	id=insights.scoreHead role=other label=Deine Scores
 16 -217 181 195	id=insights.scoreCard.READINESS role=button label=Bereitschaft 81 von 100, gut actionable=True
@@ -154,15 +156,15 @@
 16 2478 370 72	id=insights.correlations.discovery.disclosure role=button label=Zusammenhänge in deinen Daten value=Eingeklappt actionable=True
 16 2567 370 210	id=insights.timeline.entry role=button label=Zeitleiste, Erkrankungen, Medikamente und Werte auf einer Zeitachse actionable=True
 402 0 402 874	id=insights.page.bloodPressure role=other
-0 131 402 64	id=insights.tabStrip role=other
-16 139 142 48	id=insights.tabStrip.pill.overview role=button label=Überblick actionable=True selected=True
-166 139 143 48	id=insights.tabStrip.pill.bloodPressure role=button label=Blutdruck actionable=True
-316 139 125 48	id=insights.tabStrip.pill.weight role=button label=Gewicht actionable=True
-450 139 110 48	id=insights.tabStrip.pill.group.heart role=button label=Herz actionable=True
-568 139 102 48	id=insights.tabStrip.pill.sleep role=button label=Schlaf actionable=True
-677 139 192 48	id=insights.tabStrip.pill.medications role=button label=Medikamente actionable=True
-877 139 120 48	id=insights.tabStrip.pill.steps role=button label=Schritte actionable=True
-1005 141 58 44	id=insights.tabStrip.customize role=button label=Tab-Leiste anpassen actionable=True
+0 203 402 64	id=insights.tabStrip role=other
+16 211 142 48	id=insights.tabStrip.pill.overview role=button label=Überblick actionable=True selected=True
+166 211 143 48	id=insights.tabStrip.pill.bloodPressure role=button label=Blutdruck actionable=True
+316 211 125 48	id=insights.tabStrip.pill.weight role=button label=Gewicht actionable=True
+450 211 110 48	id=insights.tabStrip.pill.group.heart role=button label=Herz actionable=True
+568 211 102 48	id=insights.tabStrip.pill.sleep role=button label=Schlaf actionable=True
+677 211 192 48	id=insights.tabStrip.pill.medications role=button label=Medikamente actionable=True
+877 211 120 48	id=insights.tabStrip.pill.steps role=button label=Schritte actionable=True
+1005 213 58 44	id=insights.tabStrip.customize role=button label=Tab-Leiste anpassen actionable=True
 16 74 151 49	text=Insights
 16 74 151 49	text=Insights lines=1
 16 -260 370 35	text=Scores lines=1
@@ -216,23 +218,24 @@
 16 2478 343 72	text=Zusammenhänge in deinen Daten lines=2
 32 2633 110 32	text=Zeitleiste lines=1
 32 2668 307 93	text=Erkrankungen, Medikamente und Werte auf einer Zeitachse lines=3
-28 147 118 32	text=Überblick lines=1
-178 147 119 32	text=Blutdruck lines=1
-328 147 101 32	text=Gewicht lines=1
-462 147 58 32	text=Herz lines=1
-580 147 78 32	text=Schlaf lines=1
-689 147 168 32	text=Medikamente lines=1
-889 147 96 32	text=Schritte lines=1
-28 147 118 32	text=Überblick lines=1
-178 147 119 32	text=Blutdruck lines=1
-328 147 101 32	text=Gewicht lines=1
-462 147 58 32	text=Herz lines=1
-580 147 78 32	text=Schlaf lines=1
-689 147 168 32	text=Medikamente lines=1
-889 147 96 32	text=Schritte lines=1
+28 219 118 32	text=Überblick lines=1
+178 219 119 32	text=Blutdruck lines=1
+328 219 101 32	text=Gewicht lines=1
+462 219 58 32	text=Herz lines=1
+580 219 78 32	text=Schlaf lines=1
+689 219 168 32	text=Medikamente lines=1
+889 219 96 32	text=Schritte lines=1
+28 219 118 32	text=Überblick lines=1
+178 219 119 32	text=Blutdruck lines=1
+328 219 101 32	text=Gewicht lines=1
+462 219 58 32	text=Herz lines=1
+580 219 78 32	text=Schlaf lines=1
+689 219 168 32	text=Medikamente lines=1
+889 219 96 32	text=Schritte lines=1
 # germanLight
 0 0 402 874	id=insights.page.overview role=other
 16 74 125 41	id=insights.page.header.title.overview role=staticText label=Insights heading=True
+342 74 44 44	id=insights.header.customiseMenu role=button label=Insights anpassen actionable=True
 0 176 402 698	id=insights.page role=other
 16 196 370 20	role=staticText label=Scores heading=True
 16 224 370 131	id=insights.scoreHead role=other label=Deine Scores
@@ -349,6 +352,7 @@
 # koreanLight
 0 0 402 874	id=insights.page.overview role=other
 16 74 126 50	id=insights.page.header.title.overview role=staticText label=인사이트 heading=True
+342 74 44 44	id=insights.header.customiseMenu role=button label=인사이트 맞춤 설정 actionable=True
 0 186 402 688	id=insights.page role=other
 16 206 370 25	role=staticText label=점수 heading=True
 16 238 370 150	id=insights.scoreHead role=other label=내 점수

@@ -1,0 +1,370 @@
+# englishDark
+16 -236 91 41	id=insights.page.header.title.steps role=staticText label=Steps heading=True
+342 -236 44 44	id=insights.metric.info.steps role=button label=About Steps actionable=True
+16 -168 370 20	role=staticText label=Last measurement heading=True
+32 -124 99 41	role=staticText label=7,400
+135 -106 38 18	role=staticText label=steps
+32 -75 155 14	role=staticText label=Monday, Nov 30 at 8:41 AM
+16 -21 86 53	role=other label=Min 5,500 steps
+110 -21 86 53	role=other label=Mean 7,597.6 steps
+205 -21 86 53	role=other label=Max 9,295.2 steps
+299 -21 86 53	role=other label=Median 7,738.4 steps
+16 56 370 341	id=chart.card role=other
+32 72 338 18	role=staticText label=Trend heading=True
+32 115 338 15	id=chart.card.periodSummary role=staticText label=Nov 1 to Nov 30, Mean 7,597.6 steps
+32 138 338 220	role=button label=Steps trend value=Mean 7,597.6 steps, min 5,500, max 9,295.2 actionable=True
+32 138 33 14	role=staticText label=steps
+41 333 33 14	role=staticText label=5,000
+41 297 33 14	role=staticText label=6,000
+43 262 31 14	role=staticText label=7,000
+41 227 33 14	role=staticText label=8,000
+41 192 33 14	role=staticText label=9,000
+36 157 38 14	role=staticText label=10,000
+151 344 34 14	role=staticText label=Nov 8
+221 344 38 14	role=staticText label=Nov 15
+290 344 41 14	role=staticText label=Nov 22
+16 413 370 461	id=insights.sameTimeBaseline role=other
+32 429 260 18	role=staticText label=How you usually are at this time heading=True
+316 432 54 14	id=insights.sameTimeBaseline.asOf role=staticText label=until 9:00
+32 480 165 53	role=other label=Today 3,120
+205 480 165 53	role=other label=Typical 2,480 1,900 to 2,900
+32 549 338 38	id=insights.sameTimeBaseline.band role=staticText label=You are 640 above your typical standing at this time.
+32 595 213 14	id=insights.sameTimeBaseline.percent role=staticText label=That is 126% of your typical standing.
+32 617 338 220	id=insights.sameTimeBaseline.chart role=other label=How you usually are at this time value=Standing after hour 9: today 3,120, typical 2,480.
+32 845 153 13	role=staticText label=Solid: today. Dashed: typical.
+32 898 338 44	role=button label=Show all measurements, 30 entries in the period actionable=True
+45 788 312 44	id=hl.periodBar role=other label=Select time range
+45 788 52 44	role=button label=Day actionable=True
+97 788 52 44	role=button label=Week actionable=True
+149 788 52 44	role=button label=Month actionable=True selected=True
+201 788 52 44	role=button label=6 months actionable=True
+253 788 52 44	role=button label=Year actionable=True
+305 788 52 44	role=button label=All data actionable=True
+16 -236 91 41	text=Steps
+16 -236 91 41	text=Steps lines=1
+16 -168 370 20	text=Last measurement lines=1
+32 -124 99 41	text=7,400 lines=1
+135 -106 38 18	text=steps lines=1
+32 -75 155 14	text=Monday, Nov 30 at 8:41 AM lines=1
+49 -21 21 14	text=Min lines=1
+34 -4 51 20	text=5,500 lines=1
+44 18 30 14	text=steps lines=1
+138 -21 32 14	text=Mean lines=1
+120 -4 67 20	text=7,597.6 lines=1
+138 18 30 14	text=steps lines=1
+236 -21 24 14	text=Max lines=1
+215 -4 67 20	text=9,295.2 lines=1
+233 18 30 14	text=steps lines=1
+321 -21 42 14	text=Median lines=1
+309 -4 67 20	text=7,738.4 lines=1
+327 18 30 14	text=steps lines=1
+32 72 338 18	text=Trend lines=1
+32 115 338 15	text=Nov 1 to Nov 30 lines=1
+32 138 33 14	text=steps lines=1
+41 333 33 14	text=5,000 lines=1
+41 297 33 14	text=6,000 lines=1
+43 262 31 14	text=7,000 lines=1
+41 227 33 14	text=8,000 lines=1
+41 192 33 14	text=9,000 lines=1
+36 157 38 14	text=10,000 lines=1
+151 344 34 14	text=Nov 8 lines=1
+221 344 38 14	text=Nov 15 lines=1
+290 344 41 14	text=Nov 22 lines=1
+32 429 260 18	text=How you usually are at this time lines=1
+316 432 54 14	text=until 9:00 lines=1
+97 480 35 14	text=Today lines=1
+89 496 51 20	text=3,120 lines=1
+267 480 42 14	text=Typical lines=1
+262 496 51 20	text=2,480 lines=1
+248 518 80 14	text=1,900 to 2,900 lines=1
+32 549 338 38	text=You are 640 above your typical standing at this time. lines=2
+32 595 213 14	text=That is 126% of your typical standing. lines=1
+62 812 8 14	text=0 lines=1
+39 761 31 14	text=1,000 lines=1
+36 711 33 14	text=2,000 lines=1
+36 660 33 14	text=3,000 lines=1
+36 610 33 14	text=4,000 lines=1
+143 823 47 14	text=2:00 AM lines=1
+209 823 47 14	text=4:00 AM lines=1
+275 823 47 14	text=6:00 AM lines=1
+32 845 153 13	text=Solid: today. Dashed: typical. lines=1
+32 903 167 18	text=Show all measurements lines=1
+32 923 131 14	text=30 entries in the period lines=1
+66 801 11 18	text=D lines=1
+116 801 15 18	text=W lines=1
+168 801 14 18	text=M lines=1
+215 801 23 18	text=6M lines=1
+274 801 10 18	text=Y lines=1
+322 801 18 18	text=All lines=1
+# germanLargestFont
+16 -803 151 49	id=insights.page.header.title.steps role=staticText label=Schritte heading=True
+322 -745 64 64	id=insights.metric.info.steps role=button label=Info zu Schritte actionable=True
+16 -657 370 35	role=staticText label=Letzte Messung heading=True
+32 -599 120 49	role=staticText label=7.400
+156 -585 63 32	role=staticText label=steps
+32 -541 244 29	role=staticText label=Montag, 30. Nov., 08:41
+16 -473 181 96	role=other label=Min 5.500 steps
+205 -473 181 96	role=other label=Ø 7.597,6 steps
+16 -353 181 96	role=other label=Max 9.295,2 steps
+205 -353 181 96	role=other label=Median 7.738,4 steps
+16 -233 370 384	id=chart.card role=other
+32 -217 88 32	role=staticText label=Verlauf heading=True
+32 -160 338 30	id=chart.card.periodSummary role=staticText label=1. Nov. bis 30. Nov., Ø 7.597,6 steps
+32 -122 338 220	role=button label=Schritte Verlauf value=Mittel 7.597,6 steps, Min 5.500, Max 9.295,2 actionable=True
+32 -122 60 29	role=staticText label=steps
+45 21 61 29	role=staticText label=6.000
+45 -37 62 29	role=staticText label=8.000
+36 -96 71 29	role=staticText label=10.000
+185 69 70 29	role=staticText label=9. Nov.
+286 69 84 29	role=staticText label=23. Nov.
+16 167 370 707	id=insights.sameTimeBaseline role=other
+32 183 292 32	role=staticText label=Wie sonst um diese Zeit heading=True
+32 224 93 29	id=insights.sameTimeBaseline.asOf role=staticText label=bis 9 Uhr
+32 285 165 96	role=other label=Heute 3.120
+205 285 165 96	role=other label=Üblich 2.480 1.900 bis 2.900
+32 397 338 104	id=insights.sameTimeBaseline.band role=staticText label=Du liegst 640 über deinem üblichen Stand um diese Zeit.
+32 509 338 61	id=insights.sameTimeBaseline.percent role=staticText label=Das sind 126 % deines üblichen Stands.
+32 578 338 220	id=insights.sameTimeBaseline.chart role=other label=Wie sonst um diese Zeit value=Stand nach der Stunde 9: heute 3.120, üblich 2.480.
+32 806 338 52	role=staticText label=Durchgezogen: heute. Gestrichelt: üblich.
+32 898 338 63	role=button label=Alle Messungen anzeigen, 30 Einträge im Zeitraum actionable=True
+147 789 107 35	role=button label=Zeitraum value=Monat actionable=True
+16 -803 151 49	text=Schritte
+16 -803 151 49	text=Schritte lines=1
+16 -657 370 35	text=Letzte Messung lines=1
+32 -599 120 49	text=7.400 lines=1
+156 -585 63 32	text=steps lines=1
+32 -541 244 29	text=Montag, 30. Nov., 08:41 lines=1
+87 -473 40 28	text=Min lines=1
+64 -442 85 35	text=5.500 lines=1
+78 -406 57 29	text=steps lines=1
+287 -473 18 28	text=Ø lines=1
+240 -442 112 35	text=7.597,6 lines=1
+267 -406 57 29	text=steps lines=1
+83 -353 46 28	text=Max lines=1
+51 -322 112 35	text=9.295,2 lines=1
+78 -286 57 29	text=steps lines=1
+256 -353 80 28	text=Median lines=1
+240 -322 112 35	text=7.738,4 lines=1
+267 -286 57 29	text=steps lines=1
+32 -217 88 32	text=Verlauf lines=1
+32 -160 338 30	text=1. Nov. bis 30. Nov. lines=1
+32 -122 60 29	text=steps lines=1
+45 21 61 29	text=6.000 lines=1
+45 -37 62 29	text=8.000 lines=1
+36 -96 71 29	text=10.000 lines=1
+185 69 70 29	text=9. Nov. lines=1
+286 69 84 29	text=23. Nov. lines=1
+32 183 292 32	text=Wie sonst um diese Zeit lines=1
+32 224 93 29	text=bis 9 Uhr lines=1
+82 285 65 28	text=Heute lines=1
+72 315 85 35	text=3.120 lines=1
+254 285 68 28	text=Üblich lines=1
+245 315 85 35	text=2.480 lines=1
+208 352 160 29	text=1.900 bis 2.900 lines=1
+32 397 338 104	text=Du liegst 640 über deinem üblichen Stand um diese Zeit. lines=3
+32 509 338 61	text=Das sind 126 % deines üblichen Stands. lines=2
+84 751 15 29	text=0 lines=1
+37 657 62 29	text=2.000 lines=1
+36 563 62 29	text=4.000 lines=1
+166 769 62 29	text=02:00 lines=1
+285 769 63 29	text=06:00 lines=1
+32 806 338 52	text=Durchgezogen: heute. Gestrichelt: üblich. lines=2
+32 898 305 32	text=Alle Messungen anzeigen lines=1
+32 932 249 29	text=30 Einträge im Zeitraum lines=1
+147 789 79 35	text=Monat lines=1
+# germanLight
+16 -236 124 41	id=insights.page.header.title.steps role=staticText label=Schritte heading=True
+342 -236 44 44	id=insights.metric.info.steps role=button label=Info zu Schritte actionable=True
+16 -168 370 20	role=staticText label=Letzte Messung heading=True
+32 -124 99 41	role=staticText label=7.400
+135 -106 38 18	role=staticText label=steps
+32 -75 135 14	role=staticText label=Montag, 30. Nov., 08:41
+16 -21 86 53	role=other label=Min 5.500 steps
+110 -21 86 53	role=other label=Ø 7.597,6 steps
+205 -21 86 53	role=other label=Max 9.295,2 steps
+299 -21 86 53	role=other label=Median 7.738,4 steps
+16 56 370 341	id=chart.card role=other
+32 72 338 18	role=staticText label=Verlauf heading=True
+32 115 338 15	id=chart.card.periodSummary role=staticText label=1. Nov. bis 30. Nov., Ø 7.597,6 steps
+32 138 338 220	role=button label=Schritte Verlauf value=Mittel 7.597,6 steps, Min 5.500, Max 9.295,2 actionable=True
+32 138 33 14	role=staticText label=steps
+41 333 33 14	role=staticText label=5.000
+41 297 33 14	role=staticText label=6.000
+43 262 31 14	role=staticText label=7.000
+41 227 33 14	role=staticText label=8.000
+41 192 33 14	role=staticText label=9.000
+36 157 38 14	role=staticText label=10.000
+161 344 40 14	role=staticText label=9. Nov.
+231 344 45 14	role=staticText label=16. Nov.
+300 344 47 14	role=staticText label=23. Nov.
+16 413 370 461	id=insights.sameTimeBaseline role=other
+32 429 263 18	role=staticText label=Wie sonst um diese Zeit heading=True
+319 432 51 14	id=insights.sameTimeBaseline.asOf role=staticText label=bis 9 Uhr
+32 480 165 53	role=other label=Heute 3.120
+205 480 165 53	role=other label=Üblich 2.480 1.900 bis 2.900
+32 549 338 38	id=insights.sameTimeBaseline.band role=staticText label=Du liegst 640 über deinem üblichen Stand um diese Zeit.
+32 595 223 14	id=insights.sameTimeBaseline.percent role=staticText label=Das sind 126 % deines üblichen Stands.
+32 617 338 220	id=insights.sameTimeBaseline.chart role=other label=Wie sonst um diese Zeit value=Stand nach der Stunde 9: heute 3.120, üblich 2.480.
+32 845 219 13	role=staticText label=Durchgezogen: heute. Gestrichelt: üblich.
+32 898 338 44	role=button label=Alle Messungen anzeigen, 30 Einträge im Zeitraum actionable=True
+45 788 312 44	id=hl.periodBar role=other label=Zeitraum auswählen
+45 788 52 44	role=button label=Tag actionable=True
+97 788 52 44	role=button label=Woche actionable=True
+149 788 52 44	role=button label=Monat actionable=True selected=True
+201 788 52 44	role=button label=6 Monate actionable=True
+253 788 52 44	role=button label=Jahr actionable=True
+305 788 52 44	role=button label=Alle Daten actionable=True
+16 -236 124 41	text=Schritte
+16 -236 124 41	text=Schritte lines=1
+16 -168 370 20	text=Letzte Messung lines=1
+32 -124 99 41	text=7.400 lines=1
+135 -106 38 18	text=steps lines=1
+32 -75 135 14	text=Montag, 30. Nov., 08:41 lines=1
+49 -21 21 14	text=Min lines=1
+34 -4 51 20	text=5.500 lines=1
+44 18 30 14	text=steps lines=1
+149 -21 9 14	text=Ø lines=1
+120 -4 67 20	text=7.597,6 lines=1
+138 18 30 14	text=steps lines=1
+236 -21 24 14	text=Max lines=1
+215 -4 67 20	text=9.295,2 lines=1
+233 18 30 14	text=steps lines=1
+321 -21 42 14	text=Median lines=1
+309 -4 67 20	text=7.738,4 lines=1
+327 18 30 14	text=steps lines=1
+32 72 338 18	text=Verlauf lines=1
+32 115 338 15	text=1. Nov. bis 30. Nov. lines=1
+32 138 33 14	text=steps lines=1
+41 333 33 14	text=5.000 lines=1
+41 297 33 14	text=6.000 lines=1
+43 262 31 14	text=7.000 lines=1
+41 227 33 14	text=8.000 lines=1
+41 192 33 14	text=9.000 lines=1
+36 157 38 14	text=10.000 lines=1
+161 344 40 14	text=9. Nov. lines=1
+231 344 45 14	text=16. Nov. lines=1
+300 344 47 14	text=23. Nov. lines=1
+32 429 263 18	text=Wie sonst um diese Zeit lines=1
+319 432 51 14	text=bis 9 Uhr lines=1
+98 480 34 14	text=Heute lines=1
+89 496 51 20	text=3.120 lines=1
+269 480 37 14	text=Üblich lines=1
+262 496 51 20	text=2.480 lines=1
+245 518 85 14	text=1.900 bis 2.900 lines=1
+32 549 338 38	text=Du liegst 640 über deinem üblichen Stand um diese Zeit. lines=2
+32 595 223 14	text=Das sind 126 % deines üblichen Stands. lines=1
+62 812 8 14	text=0 lines=1
+39 761 31 14	text=1.000 lines=1
+36 711 33 14	text=2.000 lines=1
+36 660 33 14	text=3.000 lines=1
+36 610 33 14	text=4.000 lines=1
+143 823 33 14	text=02:00 lines=1
+209 823 34 14	text=04:00 lines=1
+275 823 34 14	text=06:00 lines=1
+32 845 219 13	text=Durchgezogen: heute. Gestrichelt: üblich. lines=1
+32 903 181 18	text=Alle Messungen anzeigen lines=1
+32 923 135 14	text=30 Einträge im Zeitraum lines=1
+66 801 10 18	text=T lines=1
+116 801 15 18	text=W lines=1
+168 801 14 18	text=M lines=1
+215 801 23 18	text=6M lines=1
+275 801 9 18	text=J lines=1
+318 801 27 18	text=Alle lines=1
+# koreanLight
+16 -260 102 50	id=insights.page.header.title.steps role=staticText label=걸음 수 heading=True
+342 -260 44 44	id=insights.metric.info.steps role=button label=걸음 수 정보 actionable=True
+16 -186 370 25	role=staticText label=마지막 측정 heading=True
+32 -137 99 41	role=staticText label=7,400
+135 -119 38 18	role=staticText label=steps
+32 -89 140 18	role=staticText label=11월 30일 월요일 오전 8:41
+16 -31 86 57	role=other label=최소 5,500 steps
+110 -31 86 57	role=other label=평균 7,597.6 steps
+205 -31 86 57	role=other label=최대 9,295.2 steps
+299 -31 86 57	role=other label=중앙값 7,738.4 steps
+16 50 370 349	id=chart.card role=other
+32 66 338 22	role=staticText label=추이 heading=True
+32 112 338 19	id=chart.card.periodSummary role=staticText label=11월 1일~11월 30일, 평균 7,597.6 steps
+32 139 338 220	role=button label=걸음 수 추세 value=평균 7,597.6 steps, 최소 5,500, 최대 9,295.2 actionable=True
+32 139 33 14	role=staticText label=steps
+41 330 33 14	role=staticText label=5,000
+41 296 33 14	role=staticText label=6,000
+43 262 31 14	role=staticText label=7,000
+41 227 33 14	role=staticText label=8,000
+41 193 33 14	role=staticText label=9,000
+36 159 38 14	role=staticText label=10,000
+151 341 43 18	role=staticText label=11월 8일
+221 341 48 18	role=staticText label=11월 15일
+290 341 50 18	role=staticText label=11월 22일
+16 415 370 459	id=insights.sameTimeBaseline role=other
+32 431 265 22	role=staticText label=이 시간대의 평소 모습 heading=True
+321 434 49 18	id=insights.sameTimeBaseline.asOf role=staticText label=9:00까지
+32 485 165 57	role=other label=오늘 3,120
+205 485 165 57	role=other label=평소 2,480 1,900~2,900
+32 558 229 22	id=insights.sameTimeBaseline.band role=staticText label=이 시간대 평소 누적보다 640 많아요.
+32 588 120 18	id=insights.sameTimeBaseline.percent role=staticText label=평소 누적의 126%예요.
+32 614 338 220	id=insights.sameTimeBaseline.chart role=other label=이 시간대의 평소 모습 value=9시 기준 누적: 오늘 3,120, 평소 2,480.
+32 842 104 16	role=staticText label=실선: 오늘. 점선: 평소.
+32 898 338 44	role=button label=모든 측정값 보기, 기간 내 기록 30개 actionable=True
+45 788 312 44	id=hl.periodBar role=other label=기간 선택
+45 788 52 44	role=button label=일 actionable=True
+97 788 52 44	role=button label=주 actionable=True
+149 788 52 44	role=button label=월 actionable=True selected=True
+201 788 52 44	role=button label=6개월 actionable=True
+253 788 52 44	role=button label=연도 actionable=True
+305 788 52 44	role=button label=전체 데이터 actionable=True
+16 -260 102 50	text=걸음 수
+16 -260 102 50	text=걸음 수 lines=1
+16 -186 370 25	text=마지막 측정 lines=1
+32 -137 99 41	text=7,400 lines=1
+135 -119 38 18	text=steps lines=1
+32 -89 140 18	text=11월 30일 월요일 오전 8:41 lines=1
+48 -31 22 17	text=최소 lines=1
+34 -11 51 20	text=5,500 lines=1
+44 11 30 14	text=steps lines=1
+143 -31 22 17	text=평균 lines=1
+120 -11 67 20	text=7,597.6 lines=1
+138 11 30 14	text=steps lines=1
+237 -31 22 17	text=최대 lines=1
+215 -11 67 20	text=9,295.2 lines=1
+233 11 30 14	text=steps lines=1
+326 -31 33 17	text=중앙값 lines=1
+309 -11 67 20	text=7,738.4 lines=1
+327 11 30 14	text=steps lines=1
+32 66 338 22	text=추이 lines=1
+32 112 338 19	text=11월 1일~11월 30일 lines=1
+32 139 33 14	text=steps lines=1
+41 330 33 14	text=5,000 lines=1
+41 296 33 14	text=6,000 lines=1
+43 262 31 14	text=7,000 lines=1
+41 227 33 14	text=8,000 lines=1
+41 193 33 14	text=9,000 lines=1
+36 159 38 14	text=10,000 lines=1
+151 341 43 18	text=11월 8일 lines=1
+221 341 48 18	text=11월 15일 lines=1
+290 341 50 18	text=11월 22일 lines=1
+32 431 265 22	text=이 시간대의 평소 모습 lines=1
+321 434 49 18	text=9:00까지 lines=1
+104 485 22 17	text=오늘 lines=1
+89 504 51 20	text=3,120 lines=1
+277 485 22 17	text=평소 lines=1
+262 504 51 20	text=2,480 lines=1
+253 526 69 14	text=1,900~2,900 lines=1
+32 558 229 22	text=이 시간대 평소 누적보다 640 많아요. lines=1
+32 588 120 18	text=평소 누적의 126%예요. lines=1
+62 805 8 14	text=0 lines=1
+39 755 31 14	text=1,000 lines=1
+36 706 33 14	text=2,000 lines=1
+36 656 33 14	text=3,000 lines=1
+36 607 33 14	text=4,000 lines=1
+143 816 52 18	text=오전 2:00 lines=1
+209 816 52 18	text=오전 4:00 lines=1
+275 816 52 18	text=오전 6:00 lines=1
+32 842 104 16	text=실선: 오늘. 점선: 평소. lines=1
+32 899 105 22	text=모든 측정값 보기 lines=1
+32 923 93 18	text=기간 내 기록 30개 lines=1
+64 799 14 22	text=일 lines=1
+116 801 15 18	text=W lines=1
+168 801 14 18	text=M lines=1
+215 801 23 18	text=6M lines=1
+272 799 14 22	text=년 lines=1
+317 799 28 22	text=전체 lines=1

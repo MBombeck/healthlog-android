@@ -1,0 +1,117 @@
+# englishDark
+16 74 291 41	id=insights.page.header.title.hypertensionEvent role=staticText label=Hypertension notification heading=True
+342 74 44 44	id=insights.metric.info.hypertensionEvent role=button label=About Hypertension notification actionable=True
+16 134 370 233	id=insights.deviceEvents role=other
+32 150 338 18	role=staticText label=Device health notifications heading=True
+32 192 338 51	role=other label=Nov 28, 2026 at 8:12 AM. Your device flagged this event.. Recorded by Apple Watch
+32 255 338 69	id=insights.hypertensionNotice.note role=staticText label=This notification comes from your watch, which looks at 30 days at a time. HealthLog does not assess it again, and no notification does not mean your blood pressure is normal.
+32 328 60 22	id=sources.metric.hypertensionEvent role=button label=Sources and method actionable=True
+32 391 338 44	role=button label=Show all measurements, No entries actionable=True
+45 788 312 44	id=hl.periodBar role=other label=Select time range
+45 788 52 44	role=button label=Day actionable=True
+97 788 52 44	role=button label=Week actionable=True
+149 788 52 44	role=button label=Month actionable=True selected=True
+201 788 52 44	role=button label=6 months actionable=True
+253 788 52 44	role=button label=Year actionable=True
+305 788 52 44	role=button label=All data actionable=True
+16 74 291 41	text=Hypertension notification
+16 74 291 41	text=Hypertension alert lines=1
+32 150 338 18	text=Device health notifications lines=1
+70 192 172 18	text=Nov 28, 2026 at 8:12 AM lines=1
+70 212 174 14	text=Your device flagged this event. lines=1
+70 229 71 14	text=Apple Watch lines=1
+32 255 338 69	text=This notification comes from your watch, which looks at 30 days at a time. HealthLog does not assess it again, and no notification does not mean your blood pressure is normal. lines=4
+46 332 46 14	text=Sources lines=1
+32 396 167 18	text=Show all measurements lines=1
+32 416 58 14	text=No entries lines=1
+66 801 11 18	text=D lines=1
+116 801 15 18	text=W lines=1
+168 801 14 18	text=M lines=1
+215 801 23 18	text=6M lines=1
+274 801 10 18	text=Y lines=1
+322 801 18 18	text=All lines=1
+# germanLargestFont
+16 74 370 41	id=insights.page.header.title.hypertensionEvent role=staticText label=Hinweis auf Bluthochdruck heading=True
+322 126 64 64	id=insights.metric.info.hypertensionEvent role=button label=Info zu Hinweis auf Bluthochdruck actionable=True
+16 206 370 506	id=insights.deviceEvents role=other
+32 222 338 68	role=staticText label=Gesundheitshinweise des Geräts heading=True
+32 315 338 126	role=other label=28. Nov. 2026, 8:12. Dein Gerät hat dieses Ereignis erkannt.. Aufgezeichnet von Apple Watch
+32 452 338 203	id=insights.hypertensionNotice.note role=staticText label=Dieser Hinweis kommt von deiner Uhr, die dafür jeweils 30 Tage auswertet. HealthLog prüft ihn nicht nach, und kein Hinweis heißt nicht, dass dein Blutdruck normal ist.
+32 659 105 37	id=sources.metric.hypertensionEvent role=button label=Quellen und Methode actionable=True
+32 736 338 63	role=button label=Alle Messungen anzeigen, Keine Einträge actionable=True
+147 789 107 35	role=button label=Zeitraum value=Monat actionable=True
+16 74 370 41	text=Hinweis auf Bluthochdruck
+16 74 370 41	text=Bluthochdruck-Hinweis lines=1
+32 222 338 68	text=Gesundheitshinweise des Geräts lines=2
+91 315 227 32	text=28. Nov. 2026, 8:12 lines=1
+91 349 279 61	text=Dein Gerät hat dieses Ereignis erkannt. lines=2
+91 412 132 29	text=Apple Watch lines=1
+32 452 338 203	text=Dieser Hinweis kommt von deiner Uhr, die dafür jeweils 30 Tage auswertet. HealthLog prüft ihn nicht nach, und kein Hinweis heißt nicht, dass dein Blutdruck normal ist. lines=6
+58 663 79 29	text=Quellen lines=1
+32 736 305 32	text=Alle Messungen anzeigen lines=1
+32 770 149 29	text=Keine Einträge lines=1
+147 789 79 35	text=Monat lines=1
+# germanLight
+16 74 311 35	id=insights.page.header.title.hypertensionEvent role=staticText label=Hinweis auf Bluthochdruck heading=True
+342 74 44 44	id=insights.metric.info.hypertensionEvent role=button label=Info zu Hinweis auf Bluthochdruck actionable=True
+16 134 370 215	id=insights.deviceEvents role=other
+32 150 338 18	role=staticText label=Gesundheitshinweise des Geräts heading=True
+32 192 338 51	role=other label=28. Nov. 2026, 8:12. Dein Gerät hat dieses Ereignis erkannt.. Aufgezeichnet von Apple Watch
+32 255 338 51	id=insights.hypertensionNotice.note role=staticText label=Dieser Hinweis kommt von deiner Uhr, die dafür jeweils 30 Tage auswertet. HealthLog prüft ihn nicht nach, und kein Hinweis heißt nicht, dass dein Blutdruck normal ist.
+32 310 57 22	id=sources.metric.hypertensionEvent role=button label=Quellen und Methode actionable=True
+32 373 338 44	role=button label=Alle Messungen anzeigen, Keine Einträge actionable=True
+45 788 312 44	id=hl.periodBar role=other label=Zeitraum auswählen
+45 788 52 44	role=button label=Tag actionable=True
+97 788 52 44	role=button label=Woche actionable=True
+149 788 52 44	role=button label=Monat actionable=True selected=True
+201 788 52 44	role=button label=6 Monate actionable=True
+253 788 52 44	role=button label=Jahr actionable=True
+305 788 52 44	role=button label=Alle Daten actionable=True
+16 74 311 35	text=Hinweis auf Bluthochdruck
+16 74 311 35	text=Bluthochdruck-Hinweis lines=1
+32 150 338 18	text=Gesundheitshinweise des Geräts lines=1
+70 192 136 18	text=28. Nov. 2026, 8:12 lines=1
+70 212 218 14	text=Dein Gerät hat dieses Ereignis erkannt. lines=1
+70 229 71 14	text=Apple Watch lines=1
+32 255 338 51	text=Dieser Hinweis kommt von deiner Uhr, die dafür jeweils 30 Tage auswertet. HealthLog prüft ihn nicht nach, und kein Hinweis heißt nicht, dass dein Blutdruck normal ist. lines=3
+46 314 43 14	text=Quellen lines=1
+32 378 181 18	text=Alle Messungen anzeigen lines=1
+32 398 81 14	text=Keine Einträge lines=1
+66 801 10 18	text=T lines=1
+116 801 15 18	text=W lines=1
+168 801 14 18	text=M lines=1
+215 801 23 18	text=6M lines=1
+275 801 9 18	text=J lines=1
+318 801 27 18	text=Alle lines=1
+# koreanLight
+16 74 164 50	id=insights.page.header.title.hypertensionEvent role=staticText label=고혈압 알림 heading=True
+342 74 44 44	id=insights.metric.info.hypertensionEvent role=button label=고혈압 알림 정보 actionable=True
+16 140 370 234	id=insights.deviceEvents role=other
+32 156 338 22	role=staticText label=기기 건강 알림 heading=True
+32 202 338 58	role=other label=2026년 11월 28일 오전 8:12. 기기에서 이 이벤트를 감지했어요.. Apple Watch에서 기록함
+32 272 338 55	id=insights.hypertensionNotice.note role=staticText label=이 알림은 30일씩 분석하는 시계에서 온 것이에요. HealthLog가 다시 평가하지 않으며, 알림이 없다고 해서 혈압이 정상이라는 뜻은 아니에요.
+32 331 36 26	id=sources.metric.hypertensionEvent role=button label=출처 및 방법 actionable=True
+32 397 338 44	role=button label=모든 측정값 보기, 기록 없음 actionable=True
+45 788 312 44	id=hl.periodBar role=other label=기간 선택
+45 788 52 44	role=button label=일 actionable=True
+97 788 52 44	role=button label=주 actionable=True
+149 788 52 44	role=button label=월 actionable=True selected=True
+201 788 52 44	role=button label=6개월 actionable=True
+253 788 52 44	role=button label=연도 actionable=True
+305 788 52 44	role=button label=전체 데이터 actionable=True
+16 74 164 50	text=고혈압 알림
+16 74 164 50	text=고혈압 알림 lines=1
+32 156 338 22	text=기기 건강 알림 lines=1
+70 202 181 22	text=2026년 11월 28일 오전 8:12 lines=1
+70 226 171 18	text=기기에서 이 이벤트를 감지했어요. lines=1
+70 246 71 14	text=Apple Watch lines=1
+32 272 338 55	text=이 알림은 30일씩 분석하는 시계에서 온 것이에요. HealthLog가 다시 평가하지 않으며, 알림이 없다고 해서 혈압이 정상이라는 뜻은 아니에요. lines=3
+46 335 23 18	text=출처 lines=1
+32 398 105 22	text=모든 측정값 보기 lines=1
+32 422 48 18	text=기록 없음 lines=1
+64 799 14 22	text=일 lines=1
+116 801 15 18	text=W lines=1
+168 801 14 18	text=M lines=1
+215 801 23 18	text=6M lines=1
+272 799 14 22	text=년 lines=1
+317 799 28 22	text=전체 lines=1

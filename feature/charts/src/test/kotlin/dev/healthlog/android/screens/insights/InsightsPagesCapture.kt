@@ -125,6 +125,23 @@ class InsightsPagesCapture(variant: CaptureVariant) : ScreenCapture(variant) {
 
     @Test fun sameTimeLearning() = metric("insights-metric-steps-learning", MetricKind.steps, "insights.sameTimeBaseline.gate", world { path -> LEARNING.takeIf { path == "insights/derived" } })
 
+    /** A source with one total a day has no hour to compare at. */
+    @Test fun sameTimeDaily() = metric("insights-metric-steps-daily", MetricKind.steps, "insights.sameTimeBaseline.daily.framing", world { path -> DAILY.takeIf { path == "insights/derived" } })
+
+    /** The page of a notice lists the days it came. */
+    @Test fun deviceNotice() = metric(
+        "insights-metric-hypertension", MetricKind.hypertensionEvent, "insights.deviceEvents",
+        world { path ->
+            """{"hasEvents":true,"events":[{"id":"e1","type":"HYPERTENSION_EVENT","classification":"FIRED","occurredAt":"2026-11-28T07:12:00.000Z","source":"APPLE_HEALTH","deviceType":"Apple Watch"}]}"""
+                .takeIf { path == "insights/rhythm-events" }
+        },
+    )
+
+    /** The recording is there, its curve could not be read. */
+    @Test fun recordingWithoutCurve() = page(
+        "insights-ecg-detail-failed", "insights.ecg.detail.waveformFailed", world().apply { status["insights/ecg/ecg-1"] = 500 }, prepare = { it.overview.ecgStore.load() },
+    ) { EcgDetailScreen(it.overview.ecgStore.recordings.first(), it.overview.ecgStore, onBack = {}) }
+
     /** The server's text about the metric, for an account with an AI that was agreed to on this phone. */
     @Test fun assessment() = page(
         "insights-metric-pulse-assessment", "insights.metric.assessment.generated",
@@ -175,7 +192,7 @@ class InsightsPagesCapture(variant: CaptureVariant) : ScreenCapture(variant) {
         "measurements/blood-pressure/home-week" -> """{"week":null}"""
         "measurements/series" -> when (query("kind")) {
             "bloodPressure" -> null
-            "steps" -> series("steps", "count") { 7_400 + 1_900 * sin(it / 2.0) }
+            "steps" -> series("steps", "steps") { 7_400 + 1_900 * sin(it / 2.0) }
             "sleep" -> series("sleep", "h") { 7.1 + sin(it / 2.0) }
             else -> series(query("kind").orEmpty(), "bpm") { 63 + 5 * sin(it / 3.0) }
         }
@@ -218,6 +235,12 @@ class InsightsPagesCapture(variant: CaptureVariant) : ScreenCapture(variant) {
             "ok",
             """{"type":"ACTIVITY_STEPS","mode":"hourly","unit":"count","timezone":"Europe/Berlin","dateKey":"2026-11-30","asOfHour":9,"todayValue":3120,"typicalValue":2480,"typicalLow":1900,"typicalHigh":2900,"delta":640,
                 "percentOfTypical":126,"band":"above","todayCurve":[0,0,0,0,0,0,240,980,2200,3120],"typicalCurve":[0,0,0,0,0,20,180,760,1700,2480],"baselineDays":24,"windowDays":28}""",
+            "null", 24,
+        )
+        val DAILY = derived(
+            "ok",
+            """{"type":"ACTIVITY_STEPS","mode":"daily_total","unit":"count","timezone":"Europe/Berlin","dateKey":"2026-11-30","todayValue":3120,"typicalValue":7400,"typicalLow":5900,"typicalHigh":8800,
+                "percentOfTypical":42,"dayRangeReached":"not_yet","source":"WITHINGS","updatedAt":"2026-11-30T08:50:00.000Z","baselineDays":24,"windowDays":28}""",
             "null", 24,
         )
         val LEARNING = derived("insufficient", "null", "\"learning_usual_day\"", 5)

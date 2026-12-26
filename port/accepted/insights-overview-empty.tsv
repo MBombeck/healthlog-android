@@ -1,0 +1,76 @@
+# englishDark
+0 0 402 874	id=insights.page.overview role=other
+16 74 125 41	id=insights.page.header.title.overview role=staticText label=Insights heading=True
+0 176 402 698	id=insights.page role=other
+16 430 370 147	id=insights.empty role=other
+142 494 118 20	role=staticText label=No insights yet heading=True
+32 522 338 38	role=staticText label=Insights appear once enough data is logged. Capture more measurements.
+16 834 370 82	id=insights.timeline.entry role=button label=Timeline, Conditions, medications and values on one time axis actionable=True
+0 126 402 50	id=insights.tabStrip role=other
+16 134 92 34	id=insights.tabStrip.pill.overview role=button label=Overview actionable=True selected=True
+116 135 43 32	id=insights.tabStrip.customize role=button label=Customize tab strip actionable=True
+16 74 125 41	text=Insights
+16 74 125 41	text=Insights lines=1
+142 494 118 20	text=No insights yet lines=1
+32 522 338 38	text=Insights appear once enough data is logged. Capture more measurements. lines=2
+70 850 60 18	text=Timeline lines=1
+70 870 277 30	text=Conditions, medications and values on one time axis lines=2
+28 142 68 18	text=Overview lines=1
+28 142 68 18	text=Overview lines=1
+# germanLargestFont
+0 0 402 874	id=insights.page.overview role=other
+16 74 151 49	id=insights.page.header.title.overview role=staticText label=Insights heading=True
+0 196 402 678	id=insights.page role=other
+16 409 370 227	id=insights.empty role=other
+73 473 257 35	role=staticText label=Noch keine Insights heading=True
+32 516 338 104	role=staticText label=Insights erscheinen, sobald genug Daten da sind. Erfass einfach mehr Messungen.
+16 854 370 210	id=insights.timeline.entry role=button label=Zeitleiste, Erkrankungen, Medikamente und Werte auf einer Zeitachse actionable=True
+0 131 402 64	id=insights.tabStrip role=other
+16 139 142 48	id=insights.tabStrip.pill.overview role=button label=Überblick actionable=True selected=True
+166 141 58 44	id=insights.tabStrip.customize role=button label=Tab-Leiste anpassen actionable=True
+16 74 151 49	text=Insights
+16 74 151 49	text=Insights lines=1
+73 473 257 35	text=Noch keine Insights lines=1
+32 516 338 104	text=Insights erscheinen, sobald genug Daten da sind. Erfass einfach mehr Messungen. lines=3
+32 920 110 32	text=Zeitleiste lines=1
+32 955 307 93	text=Erkrankungen, Medikamente und Werte auf einer Zeitachse lines=3
+28 147 118 32	text=Überblick lines=1
+28 147 118 32	text=Überblick lines=1
+# germanLight
+0 0 402 874	id=insights.page.overview role=other
+16 74 125 41	id=insights.page.header.title.overview role=staticText label=Insights heading=True
+0 176 402 698	id=insights.page role=other
+16 430 370 147	id=insights.empty role=other
+123 494 156 20	role=staticText label=Noch keine Insights heading=True
+32 522 338 38	role=staticText label=Insights erscheinen, sobald genug Daten da sind. Erfass einfach mehr Messungen.
+16 834 370 82	id=insights.timeline.entry role=button label=Zeitleiste, Erkrankungen, Medikamente und Werte auf einer Zeitachse actionable=True
+0 126 402 50	id=insights.tabStrip role=other
+16 134 93 34	id=insights.tabStrip.pill.overview role=button label=Überblick actionable=True selected=True
+117 135 43 32	id=insights.tabStrip.customize role=button label=Tab-Leiste anpassen actionable=True
+16 74 125 41	text=Insights
+16 74 125 41	text=Insights lines=1
+123 494 156 20	text=Noch keine Insights lines=1
+32 522 338 38	text=Insights erscheinen, sobald genug Daten da sind. Erfass einfach mehr Messungen. lines=2
+70 850 65 18	text=Zeitleiste lines=1
+70 870 277 30	text=Erkrankungen, Medikamente und Werte auf einer Zeitachse lines=2
+28 142 69 18	text=Überblick lines=1
+28 142 69 18	text=Überblick lines=1
+# koreanLight
+0 0 402 874	id=insights.page.overview role=other
+16 74 126 50	id=insights.page.header.title.overview role=staticText label=인사이트 heading=True
+0 186 402 688	id=insights.page role=other
+16 435 370 155	id=insights.empty role=other
+119 499 165 25	role=staticText label=아직 인사이트가 없어요 heading=True
+32 532 338 42	role=staticText label=데이터가 충분히 기록되면 인사이트가 나타나요. 측정값을 더 기록해 보세요.
+16 844 370 76	id=insights.timeline.entry role=button label=타임라인, 질환, 약, 수치를 하나의 시간 축에 actionable=True
+0 132 402 54	id=insights.tabStrip role=other
+16 140 52 38	id=insights.tabStrip.pill.overview role=button label=개요 actionable=True selected=True
+76 143 43 32	id=insights.tabStrip.customize role=button label=탭 막대 맞춤 설정 actionable=True
+16 74 126 50	text=인사이트
+16 74 126 50	text=인사이트 lines=1
+119 499 165 25	text=아직 인사이트가 없어요 lines=1
+32 532 338 42	text=데이터가 충분히 기록되면 인사이트가 나타나요. 측정값을 더 기록해 보세요. lines=2
+70 861 55 22	text=타임라인 lines=1
+70 885 170 18	text=질환, 약, 수치를 하나의 시간 축에 lines=1
+28 148 28 22	text=개요 lines=1
+28 148 28 22	text=개요 lines=1

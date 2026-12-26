@@ -1,6 +1,7 @@
 # englishDark
 16 128 89 41	id=insights.page.header.title.mood role=staticText label=Mood heading=True
-342 128 44 44	id=insights.mood.info role=button label=About Mood actionable=True
+298 128 44 44	id=insights.mood.info role=button label=About Mood actionable=True
+342 128 44 44	id=insights.mood.settings role=button label=Customize insights actionable=True
 16 381 370 157	id=insights.mood.empty role=other
 146 442 111 20	role=staticText label=No entries yet heading=True
 41 474 320 48	id=insights.mood.empty.log role=button label=Log mood actionable=True
@@ -11,7 +12,8 @@
 176 488 79 20	text=Log mood lines=1
 # germanLargestFont
 16 128 196 49	id=insights.page.header.title.mood role=staticText label=Stimmung heading=True
-322 185 64 64	id=insights.mood.info role=button label=Info zu Stimmung actionable=True
+258 185 64 64	id=insights.mood.info role=button label=Info zu Stimmung actionable=True
+322 185 64 64	id=insights.mood.settings role=button label=Insights anpassen actionable=True
 16 451 370 172	id=insights.mood.empty role=other
 70 512 263 35	role=staticText label=Noch keine Einträge heading=True
 41 559 320 48	id=insights.mood.empty.log role=button label=Stimmung erfassen actionable=True
@@ -22,7 +24,8 @@
 73 565 256 35	text=Stimmung erfassen lines=1
 # germanLight
 16 128 161 41	id=insights.page.header.title.mood role=staticText label=Stimmung heading=True
-342 128 44 44	id=insights.mood.info role=button label=Info zu Stimmung actionable=True
+298 128 44 44	id=insights.mood.info role=button label=Info zu Stimmung actionable=True
+342 128 44 44	id=insights.mood.settings role=button label=Insights anpassen actionable=True
 16 381 370 157	id=insights.mood.empty role=other
 122 442 159 20	role=staticText label=Noch keine Einträge heading=True
 41 474 320 48	id=insights.mood.empty.log role=button label=Stimmung erfassen actionable=True
@@ -33,7 +36,8 @@
 138 488 154 20	text=Stimmung erfassen lines=1
 # koreanLight
 16 128 63 50	id=insights.page.header.title.mood role=staticText label=기분 heading=True
-342 128 44 44	id=insights.mood.info role=button label=기분 정보 actionable=True
+298 128 44 44	id=insights.mood.info role=button label=기분 정보 actionable=True
+342 128 44 44	id=insights.mood.settings role=button label=인사이트 맞춤 설정 actionable=True
 16 384 370 162	id=insights.mood.empty role=other
 134 445 134 25	role=staticText label=아직 기록이 없어요 heading=True
 41 482 320 48	id=insights.mood.empty.log role=button label=기분 기록 actionable=True

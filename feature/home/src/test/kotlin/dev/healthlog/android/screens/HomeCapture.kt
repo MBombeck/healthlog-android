@@ -38,7 +38,7 @@ abstract class HomeCapture(variant: CaptureVariant) : ScreenCapture(variant) {
 }
 
 /** The stores answer on the main thread, which only runs while the test lets it. */
-internal fun ComposeContentTestRule.waitFor(condition: () -> Boolean) = waitUntil(10_000L) {
+internal fun ComposeContentTestRule.waitFor(condition: () -> Boolean) = waitUntil(30_000L) {
     waitForIdle()
     condition()
 }

@@ -18,8 +18,8 @@ import org.junit.Test
 /** Who worked a score out: the server says it, and nothing is guessed beside its word. */
 class ScoreOriginContractTests : RuleTest() {
     private val scores = listOf("RECOVERY_SCORE", "STRESS_SCORE", "STRAIN_SCORE")
-    private val estimate = localized("insights.scores.origin.estimate")
-    private val device = localized("insights.scores.origin.device")
+    private val estimate get() = localized("insights.scores.origin.estimate")
+    private val device get() = localized("insights.scores.origin.device")
 
     private fun wire(metric: String, value: String = "", inputs: String = ""): DerivedMetricDTO {
         val plain = score(metric, 61.0, band = "yellow", value = value)

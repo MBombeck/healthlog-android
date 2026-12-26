@@ -9,6 +9,7 @@ import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performScrollTo
 import androidx.compose.ui.test.performTouchInput
+import dev.healthlog.android.models.AIProvider
 import dev.healthlog.android.models.MetricKind
 import dev.healthlog.android.models.ServerFeatureKey
 import dev.healthlog.android.screens.BloodPressureWorld
@@ -105,6 +106,59 @@ class InsightsPagesCapture(variant: CaptureVariant) : ScreenCapture(variant) {
 
     @Test fun weekOver() = metric("insights-bp-week-result", MetricKind.bloodPressure, "bpWeek.section", world { week(it, "get-completed-with-means") })
 
+    /** Too few readings for a mean: the card says how many it takes. */
+    @Test fun weekTooFew() = metric("insights-bp-week-too-few", MetricKind.bloodPressure, "bpWeek.result.tooFew", world { week(it, "get-completed-without-means") })
+
+    @Test fun weekReadings() = metric("insights-bp-week-readings", MetricKind.bloodPressure, "bpWeek.readings", world { week(it, "get-completed-with-means") }) {
+        onNodeWithTag("bpWeek.readings").performClick()
+        show("bpWeek.readingsPage")
+    }
+
+    /** The day before had no reading. Today without one shows no card at all. */
+    @Test fun noPulseThatDay() = metric("insights-metric-pulse-day-empty", MetricKind.pulse, "insights.metric.pulse.intraday") {
+        onNodeWithTag("insights.metric.pulse.intraday.previous").performClick()
+        show("insights.metric.pulse.intraday.empty")
+    }
+
+    /** Today beside what is usual at this hour. */
+    @Test fun sameTime() = metric("insights-metric-steps", MetricKind.steps, "insights.sameTimeBaseline", world { path -> SAME_TIME.takeIf { path == "insights/derived" } })
+
+    @Test fun sameTimeLearning() = metric("insights-metric-steps-learning", MetricKind.steps, "insights.sameTimeBaseline.gate", world { path -> LEARNING.takeIf { path == "insights/derived" } })
+
+    /** The server's text about the metric, for an account with an AI that was agreed to on this phone. */
+    @Test fun assessment() = page(
+        "insights-metric-pulse-assessment", "insights.metric.assessment.generated",
+        world { path ->
+            when (path) {
+                "auth/me" -> """{"id":"user","ai":{"capabilities":{"statusText":{"available":true,"reason":null,"onDeviceAllowed":false}}}}"""
+                "user/ai-provider" -> """{"provider":"OPENAI","aiAvailable":true}"""
+                "insights/pulse-status" -> """{"hasProvider":true,"cached":true,"updatedAt":"2026-11-30T06:10:00.000Z","text":"Dein Puls liegt im Mittel bei 63 Schlägen pro Minute und schwankt wenig. In den letzten sieben Tagen war er etwas niedriger als davor."}"""
+                else -> null
+            }
+        },
+        prepare = {
+            it.aiProviderStore.load()
+            it.aiConsentStore.grant(`for` = AIProvider.openai)
+        },
+    ) { container ->
+        InsightsMetricScreen(
+            remember { InsightsMetricScreenState(MetricKind.pulse, container.makeChartDetailStore(MetricKind.pulse), InsightsMetricServices(container)) },
+            InsightsMetricRoutes(openMeasurements = {}, openPage = {}, openReport = {}),
+        )
+    }
+
+    @Test fun targetRange() = metric(
+        "insights-target-range", MetricKind.weight, "insights.metric.targetEdit.weight",
+        world { path ->
+            """{"targets":[{"type":"WEIGHT","label":"Gewicht","current":78.4,"average30":79.1,"trend":"down","unit":"kg","range":{"min":70,"max":80},"classification":{"category":"Im Zielbereich","color":"var(--success)"},"source":"x",
+                "daysInRange7d":7,"daysLogged7d":7,"daysInRange30d":27,"daysLogged30d":30,"lastMetGoalAt":null,"streakDays":9,"insufficientData":false,"consistency7d":[]}],"pageSummary":{"targetsMetThisWeek":1,"totalTargets":1}}"""
+                .takeIf { path == "insights/targets" }
+        },
+    ) {
+        onNodeWithTag("insights.metric.targetEdit.weight").performClick()
+        show("target-editor.WEIGHT.bounds")
+    }
+
     private fun world(first: (String) -> String? = { null }) =
         BloodPressureWorld(features = listOf(ServerFeatureKey.bloodPressureWeek, ServerFeatureKey.sleepNightRating)) { path, query -> first(path) ?: answer(path, query) }
 
@@ -120,10 +174,14 @@ class InsightsPagesCapture(variant: CaptureVariant) : ScreenCapture(variant) {
         "measurements/blood-pressure/home-week" -> """{"week":null}"""
         "measurements/series" -> when (query("kind")) {
             "bloodPressure" -> null
+            "steps" -> series("steps", "count") { 7_400 + 1_900 * sin(it / 2.0) }
             "sleep" -> series("sleep", "h") { 7.1 + sin(it / 2.0) }
             else -> series(query("kind").orEmpty(), "bpm") { 63 + 5 * sin(it / 3.0) }
         }
-        "insights/pulse/intraday" -> """{"dateKey":"2026-11-30","timezone":"Europe/Berlin","bucketMinutes":10,"baseline":58.5,"baselineSource":"resting","resolution":"10min","series":[${
+        "analytics/range" -> if (query("type") == "PULSE") """{"delta":-1.2,"deltaPct":-1.9,"range":"30d","trend":"down","unit":"bpm","windowDays":30}""" else null
+        "insights/pulse/intraday" -> query("date")?.takeIf { it != "2026-11-30" }?.let {
+            """{"dateKey":"$it","timezone":"Europe/Berlin","bucketMinutes":10,"baseline":null,"baselineSource":null,"resolution":"10min","series":[],"tension":null}"""
+        } ?: """{"dateKey":"2026-11-30","timezone":"Europe/Berlin","bucketMinutes":10,"baseline":58.5,"baselineSource":"resting","resolution":"10min","series":[${
             (0 until 64).filter { it !in 40..44 }.joinToString(",") { val mean = 55 + 14 * exp(-((it - 58) / 9.0) * ((it - 58) / 9.0)) + it % 3; """{"startMinute":${it * 10},"count":6,"mean":$mean,"min":${mean - 4},"max":${mean + 8}}""" }
         }],"tension":null}"""
         "sleep/night" -> """{"data":$NIGHT}"""
@@ -152,6 +210,17 @@ class InsightsPagesCapture(variant: CaptureVariant) : ScreenCapture(variant) {
     }
 
     private companion object {
+        private fun derived(status: String, value: String, reason: String, days: Int) = """{"metric":"SAME_TIME_BASELINE","status":"$status","value":$value,"coverage":{"requiredInputs":1,"presentInputs":1,"historyDays":$days,"missing":[]},
+            "confidence":null,"provenance":{"inputs":["ACTIVITY_STEPS"],"source":"HOUR","windowDays":28,"computedAt":"2026-11-30T09:30:00Z"},"reason":$reason}"""
+
+        val SAME_TIME = derived(
+            "ok",
+            """{"type":"ACTIVITY_STEPS","mode":"hourly","unit":"count","timezone":"Europe/Berlin","dateKey":"2026-11-30","asOfHour":9,"todayValue":3120,"typicalValue":2480,"typicalLow":1900,"typicalHigh":2900,"delta":640,
+                "percentOfTypical":126,"band":"above","todayCurve":[0,0,0,0,0,0,240,980,2200,3120],"typicalCurve":[0,0,0,0,0,20,180,760,1700,2480],"baselineDays":24,"windowDays":28}""",
+            "null", 24,
+        )
+        val LEARNING = derived("insufficient", "null", "\"learning_usual_day\"", 5)
+
         val NIGHT = """{"night":"2026-11-30","naps":[],"main":{"night":"2026-11-30","source":"APPLE_HEALTH","start":"2026-11-29T22:00:00Z","end":"2026-11-30T05:40:00Z","asleepMinutes":441,"awakeMinutes":7,"awakenings":1,"inBedMinutes":460,
             "stages":{"IN_BED":12,"AWAKE":7,"CORE":273,"DEEP":76,"REM":92},"segments":[${
             listOf("IN_BED" to 12, "CORE" to 91, "DEEP" to 48, "CORE" to 66, "REM" to 45, "AWAKE" to 7, "CORE" to 90, "DEEP" to 28, "REM" to 47, "CORE" to 26).fold(Instant.parse("2026-11-29T22:00:00Z") to emptyList<String>()) { (start, all), (stage, minutes) ->

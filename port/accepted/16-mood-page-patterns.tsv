@@ -1,6 +1,7 @@
 # englishDark
 16 -195 89 41	id=insights.page.header.title.mood role=staticText label=Mood heading=True
-342 -195 44 44	id=insights.mood.info role=button label=About Mood actionable=True
+298 -195 44 44	id=insights.mood.info role=button label=About Mood actionable=True
+342 -195 44 44	id=insights.mood.settings role=button label=Customize insights actionable=True
 16 -127 370 20	role=staticText label=Mood today heading=True
 16 -99 370 117	role=other label=Current mood value=Latest Bad. 30-day average 3.7. trend rising. +0.5 vs last month
 16 34 370 69	id=mood.statistics role=other
@@ -486,7 +487,8 @@
 322 801 18 18	text=All lines=1
 # germanLargestFont
 16 -853 196 49	id=insights.page.header.title.mood role=staticText label=Stimmung heading=True
-322 -796 64 64	id=insights.mood.info role=button label=Info zu Stimmung actionable=True
+258 -796 64 64	id=insights.mood.info role=button label=Info zu Stimmung actionable=True
+322 -796 64 64	id=insights.mood.settings role=button label=Insights anpassen actionable=True
 16 -708 370 35	role=staticText label=Stimmung heute heading=True
 16 -665 370 155	role=other label=Aktuelle Stimmung value=Aktuell Schlecht. 30-Tage-Durchschnitt 3,7. Trend steigend. +0,5 ggü. Vormonat
 16 -494 370 112	id=mood.statistics role=other
@@ -952,7 +954,8 @@
 159 789 55 35	text=Jahr lines=1
 # germanLight
 16 -217 161 41	id=insights.page.header.title.mood role=staticText label=Stimmung heading=True
-342 -217 44 44	id=insights.mood.info role=button label=Info zu Stimmung actionable=True
+298 -217 44 44	id=insights.mood.info role=button label=Info zu Stimmung actionable=True
+342 -217 44 44	id=insights.mood.settings role=button label=Insights anpassen actionable=True
 16 -149 370 20	role=staticText label=Stimmung heute heading=True
 16 -121 370 117	role=other label=Aktuelle Stimmung value=Aktuell Schlecht. 30-Tage-Durchschnitt 3,7. Trend steigend. +0,5 ggü. Vormonat
 16 12 370 69	id=mood.statistics role=other
@@ -1438,7 +1441,8 @@
 318 801 27 18	text=Alle lines=1
 # koreanLight
 16 -250 63 50	id=insights.page.header.title.mood role=staticText label=기분 heading=True
-342 -250 44 44	id=insights.mood.info role=button label=기분 정보 actionable=True
+298 -250 44 44	id=insights.mood.info role=button label=기분 정보 actionable=True
+342 -250 44 44	id=insights.mood.settings role=button label=인사이트 맞춤 설정 actionable=True
 16 -177 370 25	role=staticText label=오늘 기분 heading=True
 16 -144 370 134	role=other label=현재 기분 value=최근 나쁨. 30일 평균 3.7. 추세 상승 중. 지난달 대비 +0.5
 16 6 370 76	id=mood.statistics role=other

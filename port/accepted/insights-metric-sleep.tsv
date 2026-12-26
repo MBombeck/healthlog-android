@@ -1,0 +1,343 @@
+# englishDark
+16 66 89 41	id=insights.page.header.title.sleep role=staticText label=Sleep heading=True
+342 66 44 44	id=insights.metric.info.sleep role=button label=About Sleep actionable=True
+16 134 370 20	role=staticText label=Last measurement heading=True
+32 178 166 41	role=staticText label=7 hr 6 min
+32 226 155 14	role=staticText label=Monday, Nov 30 at 8:41 AM
+16 273 370 116	id=insights.metric.statusCard.sleep role=other label=Sleep. 7 hr 12 min
+32 289 34 14	role=staticText label=Sleep
+32 311 338 18	role=staticText label=30-day average, 7 hr 12 min
+32 337 338 36	role=other label=Trend value=30 values, falling from 8 to 7.1
+16 405 370 401	id=chart.card role=other
+32 421 338 18	role=staticText label=Trend heading=True
+32 463 338 15	id=chart.card.periodSummary role=staticText label=Nov 1 to Nov 30, Mean 7 hr 12 min
+32 487 338 220	role=button label=Sleep trend value=Mean 7.2 h, min 6.1, max 8.1 actionable=True
+32 487 7 14	role=staticText label=h
+36 681 8 14	role=staticText label=6
+37 623 7 14	role=staticText label=7
+36 564 8 14	role=staticText label=8
+36 506 8 14	role=staticText label=9
+128 692 34 14	role=staticText label=Nov 8
+205 692 38 14	role=staticText label=Nov 15
+282 692 41 14	role=staticText label=Nov 22
+32 715 338 44	id=chart.context.rail role=other label=Medication and illness in this range
+86 715 44 44	id=chart.context.mark role=button label=November 6, 2026, Ramipril started at 5 mg actionable=True
+157 715 44 44	id=chart.context.mark role=button label=November 13, 2026, Erkältung, until November 17, 2026 actionable=True
+272 715 44 44	id=chart.context.mark role=button label=November 23, 2026, Ramipril: dose changed to 10 mg actionable=True
+32 830 338 44	id=insights.metric.sleep.hypnogram role=button label=View sleep stages, Hypnogram of last night actionable=True
+16 906 370 20	role=staticText label=Rhythm heading=True
+32 950 60 14	role=staticText label=Sleep debt
+32 968 138 20	role=staticText label=1 h 35 min short
+32 993 28 14	role=staticText label=Oura
+32 1011 60 22	id=sources.sleepRhythm role=button label=Sources and method actionable=True
+32 1081 100 14	role=staticText label=Average per night
+32 1100 89 20	role=staticText label=7 h 11 min
+32 1124 160 14	role=staticText label=Mean sleep across 14 nights
+32 1186 67 14	role=staticText label=Chronotype
+32 1205 153 20	role=staticText label=Intermediate type
+32 1229 264 14	role=staticText label=Your natural sleep midpoint is around 3:45 AM.
+32 1249 117 15	role=staticText label=45 min social jetlag
+32 1271 179 15	role=staticText label=Corrected mid-sleep 3:30 AM
+32 1326 338 44	role=button label=Show all measurements, No entries actionable=True
+45 788 312 44	id=hl.periodBar role=other label=Select time range
+45 788 52 44	role=button label=Day actionable=True
+97 788 52 44	role=button label=Week actionable=True
+149 788 52 44	role=button label=Month actionable=True selected=True
+201 788 52 44	role=button label=6 months actionable=True
+253 788 52 44	role=button label=Year actionable=True
+305 788 52 44	role=button label=All data actionable=True
+16 66 89 41	text=Sleep
+16 66 89 41	text=Sleep lines=1
+16 134 370 20	text=Last measurement lines=1
+32 178 166 41	text=7 hr 6 min lines=1
+32 226 155 14	text=Monday, Nov 30 at 8:41 AM lines=1
+32 289 34 14	text=Sleep lines=1
+32 311 112 18	text=30-day average lines=1
+288 311 82 18	text=7 hr 12 min lines=1
+32 421 338 18	text=Trend lines=1
+32 463 338 15	text=Nov 1 to Nov 30 lines=1
+32 487 7 14	text=h lines=1
+36 681 8 14	text=6 lines=1
+37 623 7 14	text=7 lines=1
+36 564 8 14	text=8 lines=1
+36 506 8 14	text=9 lines=1
+128 692 34 14	text=Nov 8 lines=1
+205 692 38 14	text=Nov 15 lines=1
+282 692 41 14	text=Nov 22 lines=1
+70 835 128 18	text=View sleep stages lines=1
+70 855 136 14	text=Hypnogram of last night lines=1
+16 906 370 20	text=Rhythm lines=1
+32 950 60 14	text=Sleep debt lines=1
+32 968 138 20	text=1 h 35 min short lines=1
+32 993 28 14	text=Oura lines=1
+46 1015 46 14	text=Sources lines=1
+32 1081 100 14	text=Average per night lines=1
+32 1100 89 20	text=7 h 11 min lines=1
+32 1124 160 14	text=Mean sleep across 14 nights lines=1
+32 1186 67 14	text=Chronotype lines=1
+32 1205 153 20	text=Intermediate type lines=1
+32 1229 264 14	text=Your natural sleep midpoint is around 3:45 AM. lines=1
+32 1249 117 15	text=45 min social jetlag lines=1
+32 1271 179 15	text=Corrected mid-sleep 3:30 AM lines=1
+32 1331 167 18	text=Show all measurements lines=1
+32 1351 58 14	text=No entries lines=1
+66 801 11 18	text=D lines=1
+116 801 15 18	text=W lines=1
+168 801 14 18	text=M lines=1
+215 801 23 18	text=6M lines=1
+274 801 10 18	text=Y lines=1
+322 801 18 18	text=All lines=1
+# germanLargestFont
+16 -240 122 49	id=insights.page.header.title.sleep role=staticText label=Schlaf heading=True
+322 -183 64 64	id=insights.metric.info.sleep role=button label=Info zu Schlaf actionable=True
+16 -95 370 35	role=staticText label=Letzte Messung heading=True
+32 -36 245 49	role=staticText label=7 Std. 6 Min.
+32 21 244 29	role=staticText label=Montag, 30. Nov., 08:41
+16 82 370 179	id=insights.metric.statusCard.sleep role=other label=Schlaf. 7 Std. 12 Min.
+32 98 70 29	role=staticText label=Schlaf
+32 135 338 67	role=staticText label=30 Tage Durchschnitt, 7 Std. 12 Min.
+32 209 338 36	role=other label=Verlauf value=30 Werte, fallend von 8 auf 7,1
+16 277 370 444	id=chart.card role=other
+32 293 88 32	role=staticText label=Verlauf heading=True
+32 350 338 30	id=chart.card.periodSummary role=staticText label=1. Nov. bis 30. Nov., Ø 7 Std. 12 Min.
+32 388 338 220	role=button label=Schlaf Verlauf value=Mittel 7,2 h, Min 6,1, Max 8,1 actionable=True
+32 388 44 29	role=staticText label=Std.
+36 561 14 29	role=staticText label=6
+37 512 13 29	role=staticText label=7
+36 463 14 29	role=staticText label=8
+36 414 14 29	role=staticText label=9
+144 579 70 29	role=staticText label=9. Nov.
+286 579 84 29	role=staticText label=23. Nov.
+32 616 338 44	id=chart.context.rail role=other label=Medikamente und Erkrankungen in diesem Zeitraum
+91 616 44 44	id=chart.context.mark role=button label=6. November 2026, Ramipril begonnen mit 5 mg actionable=True
+161 616 44 44	id=chart.context.mark role=button label=13. November 2026, Erkältung, bis 17. November 2026 actionable=True
+273 616 44 44	id=chart.context.mark role=button label=23. November 2026, Ramipril: Dosis geändert auf 10 mg actionable=True
+32 745 338 129	id=insights.metric.sleep.hypnogram role=button label=Schlafphasen ansehen, Hypnogramm der letzten Nacht actionable=True
+16 906 370 35	role=staticText label=Rhythmus heading=True
+32 965 133 29	role=staticText label=Schlafschuld
+32 997 324 35	role=staticText label=1 Std. 35 Min. zu wenig
+32 1036 51 29	role=staticText label=Oura
+32 1069 105 37	id=sources.sleepRhythm role=button label=Quellen und Methode actionable=True
+32 1153 239 29	role=staticText label=Durchschnitt pro Nacht
+32 1186 194 35	role=staticText label=7 Std. 11 Min.
+32 1225 319 29	role=staticText label=Mittlerer Schlaf über 14 Nächte
+32 1301 110 29	role=staticText label=Chronotyp
+32 1334 132 35	role=staticText label=Mischtyp
+32 1373 338 61	role=staticText label=Deine natürliche Schlafmitte liegt etwa um 03:45.
+32 1439 244 30	role=staticText label=45 Min. sozialer Jetlag
+32 1475 315 30	role=staticText label=Korrigierte Schlafmitte 03:30
+32 1545 338 63	role=button label=Alle Messungen anzeigen, Keine Einträge actionable=True
+147 789 107 35	role=button label=Zeitraum value=Monat actionable=True
+16 -240 122 49	text=Schlaf
+16 -240 122 49	text=Schlaf lines=1
+16 -95 370 35	text=Letzte Messung lines=1
+32 -36 245 49	text=7 Std. 6 Min. lines=1
+32 21 244 29	text=Montag, 30. Nov., 08:41 lines=1
+32 98 70 29	text=Schlaf lines=1
+32 135 257 32	text=30 Tage Durchschnitt lines=1
+32 169 171 32	text=7 Std. 12 Min. lines=1
+32 293 88 32	text=Verlauf lines=1
+32 350 338 30	text=1. Nov. bis 30. Nov. lines=1
+32 388 44 29	text=Std. lines=1
+36 561 14 29	text=6 lines=1
+37 512 13 29	text=7 lines=1
+36 463 14 29	text=8 lines=1
+36 414 14 29	text=9 lines=1
+144 579 70 29	text=9. Nov. lines=1
+286 579 84 29	text=23. Nov. lines=1
+32 779 272 32	text=Schlafphasen ansehen lines=1
+32 813 307 61	text=Hypnogramm der letzten Nacht lines=2
+16 906 370 35	text=Rhythmus lines=1
+32 965 133 29	text=Schlafschuld lines=1
+32 997 324 35	text=1 Std. 35 Min. zu wenig lines=1
+32 1036 51 29	text=Oura lines=1
+58 1073 79 29	text=Quellen lines=1
+32 1153 239 29	text=Durchschnitt pro Nacht lines=1
+32 1186 194 35	text=7 Std. 11 Min. lines=1
+32 1225 319 29	text=Mittlerer Schlaf über 14 Nächte lines=1
+32 1301 110 29	text=Chronotyp lines=1
+32 1334 132 35	text=Mischtyp lines=1
+32 1373 338 61	text=Deine natürliche Schlafmitte liegt etwa um 03:45. lines=2
+32 1439 244 30	text=45 Min. sozialer Jetlag lines=1
+32 1475 315 30	text=Korrigierte Schlafmitte 03:30 lines=1
+32 1545 305 32	text=Alle Messungen anzeigen lines=1
+32 1579 149 29	text=Keine Einträge lines=1
+147 789 79 35	text=Monat lines=1
+# germanLight
+16 66 100 41	id=insights.page.header.title.sleep role=staticText label=Schlaf heading=True
+342 66 44 44	id=insights.metric.info.sleep role=button label=Info zu Schlaf actionable=True
+16 134 370 20	role=staticText label=Letzte Messung heading=True
+32 178 204 41	role=staticText label=7 Std. 6 Min.
+32 226 135 14	role=staticText label=Montag, 30. Nov., 08:41
+16 273 370 116	id=insights.metric.statusCard.sleep role=other label=Schlaf. 7 Std. 12 Min.
+32 289 38 14	role=staticText label=Schlaf
+32 311 338 18	role=staticText label=30 Tage Durchschnitt, 7 Std. 12 Min.
+32 337 338 36	role=other label=Verlauf value=30 Werte, fallend von 8 auf 7,1
+16 405 370 401	id=chart.card role=other
+32 421 338 18	role=staticText label=Verlauf heading=True
+32 463 338 15	id=chart.card.periodSummary role=staticText label=1. Nov. bis 30. Nov., Ø 7 Std. 12 Min.
+32 487 338 220	role=button label=Schlaf Verlauf value=Mittel 7,2 h, Min 6,1, Max 8,1 actionable=True
+32 487 24 14	role=staticText label=Std.
+36 681 8 14	role=staticText label=6
+37 623 7 14	role=staticText label=7
+36 564 8 14	role=staticText label=8
+36 506 8 14	role=staticText label=9
+139 692 40 14	role=staticText label=9. Nov.
+216 692 45 14	role=staticText label=16. Nov.
+292 692 47 14	role=staticText label=23. Nov.
+32 715 338 44	id=chart.context.rail role=other label=Medikamente und Erkrankungen in diesem Zeitraum
+86 715 44 44	id=chart.context.mark role=button label=6. November 2026, Ramipril begonnen mit 5 mg actionable=True
+157 715 44 44	id=chart.context.mark role=button label=13. November 2026, Erkältung, bis 17. November 2026 actionable=True
+272 715 44 44	id=chart.context.mark role=button label=23. November 2026, Ramipril: Dosis geändert auf 10 mg actionable=True
+32 830 338 44	id=insights.metric.sleep.hypnogram role=button label=Schlafphasen ansehen, Hypnogramm der letzten Nacht actionable=True
+16 906 370 20	role=staticText label=Rhythmus heading=True
+32 950 73 14	role=staticText label=Schlafschuld
+32 968 194 20	role=staticText label=1 Std. 35 Min. zu wenig
+32 993 28 14	role=staticText label=Oura
+32 1011 57 22	id=sources.sleepRhythm role=button label=Quellen und Methode actionable=True
+32 1081 131 14	role=staticText label=Durchschnitt pro Nacht
+32 1100 116 20	role=staticText label=7 Std. 11 Min.
+32 1124 175 14	role=staticText label=Mittlerer Schlaf über 14 Nächte
+32 1186 60 14	role=staticText label=Chronotyp
+32 1205 79 20	role=staticText label=Mischtyp
+32 1229 278 14	role=staticText label=Deine natürliche Schlafmitte liegt etwa um 03:45.
+32 1249 137 15	role=staticText label=45 Min. sozialer Jetlag
+32 1271 175 15	role=staticText label=Korrigierte Schlafmitte 03:30
+32 1326 338 44	role=button label=Alle Messungen anzeigen, Keine Einträge actionable=True
+45 788 312 44	id=hl.periodBar role=other label=Zeitraum auswählen
+45 788 52 44	role=button label=Tag actionable=True
+97 788 52 44	role=button label=Woche actionable=True
+149 788 52 44	role=button label=Monat actionable=True selected=True
+201 788 52 44	role=button label=6 Monate actionable=True
+253 788 52 44	role=button label=Jahr actionable=True
+305 788 52 44	role=button label=Alle Daten actionable=True
+16 66 100 41	text=Schlaf
+16 66 100 41	text=Schlaf lines=1
+16 134 370 20	text=Letzte Messung lines=1
+32 178 204 41	text=7 Std. 6 Min. lines=1
+32 226 135 14	text=Montag, 30. Nov., 08:41 lines=1
+32 289 38 14	text=Schlaf lines=1
+32 311 151 18	text=30 Tage Durchschnitt lines=1
+270 311 100 18	text=7 Std. 12 Min. lines=1
+32 421 338 18	text=Verlauf lines=1
+32 463 338 15	text=1. Nov. bis 30. Nov. lines=1
+32 487 24 14	text=Std. lines=1
+36 681 8 14	text=6 lines=1
+37 623 7 14	text=7 lines=1
+36 564 8 14	text=8 lines=1
+36 506 8 14	text=9 lines=1
+139 692 40 14	text=9. Nov. lines=1
+216 692 45 14	text=16. Nov. lines=1
+292 692 47 14	text=23. Nov. lines=1
+70 835 160 18	text=Schlafphasen ansehen lines=1
+70 855 177 14	text=Hypnogramm der letzten Nacht lines=1
+16 906 370 20	text=Rhythmus lines=1
+32 950 73 14	text=Schlafschuld lines=1
+32 968 194 20	text=1 Std. 35 Min. zu wenig lines=1
+32 993 28 14	text=Oura lines=1
+46 1015 43 14	text=Quellen lines=1
+32 1081 131 14	text=Durchschnitt pro Nacht lines=1
+32 1100 116 20	text=7 Std. 11 Min. lines=1
+32 1124 175 14	text=Mittlerer Schlaf über 14 Nächte lines=1
+32 1186 60 14	text=Chronotyp lines=1
+32 1205 79 20	text=Mischtyp lines=1
+32 1229 278 14	text=Deine natürliche Schlafmitte liegt etwa um 03:45. lines=1
+32 1249 137 15	text=45 Min. sozialer Jetlag lines=1
+32 1271 175 15	text=Korrigierte Schlafmitte 03:30 lines=1
+32 1331 181 18	text=Alle Messungen anzeigen lines=1
+32 1351 81 14	text=Keine Einträge lines=1
+66 801 10 18	text=T lines=1
+116 801 15 18	text=W lines=1
+168 801 14 18	text=M lines=1
+215 801 23 18	text=6M lines=1
+275 801 9 18	text=J lines=1
+318 801 27 18	text=Alle lines=1
+# koreanLight
+16 27 63 50	id=insights.page.header.title.sleep role=staticText label=수면 heading=True
+342 27 44 44	id=insights.metric.info.sleep role=button label=수면 정보 actionable=True
+16 100 370 25	role=staticText label=마지막 측정 heading=True
+32 149 147 50	role=staticText label=7시간 6분
+32 207 140 18	role=staticText label=11월 30일 월요일 오전 8:41
+16 257 370 124	id=insights.metric.statusCard.sleep role=other label=수면. 7시간 12분
+32 273 23 18	role=staticText label=수면
+32 299 338 22	role=staticText label=30일 평균, 7시간 12분
+32 329 338 36	role=other label=추이 value=값 30개, 8에서 7.1까지 하락
+16 397 370 409	id=chart.card role=other
+32 413 338 22	role=staticText label=추이 heading=True
+32 460 338 19	id=chart.card.periodSummary role=staticText label=11월 1일~11월 30일, 평균 7시간 12분
+32 487 338 220	role=button label=수면 추세 value=평균 7.2 h, 최소 6.1, 최대 8.1 actionable=True
+32 487 23 18	role=staticText label=시간
+36 678 8 14	role=staticText label=6
+37 622 7 14	role=staticText label=7
+36 566 8 14	role=staticText label=8
+36 510 8 14	role=staticText label=9
+128 689 43 18	role=staticText label=11월 8일
+205 689 48 18	role=staticText label=11월 15일
+282 689 50 18	role=staticText label=11월 22일
+32 715 338 44	id=chart.context.rail role=other label=이 기간의 약물과 질병
+86 715 44 44	id=chart.context.mark role=button label=2026년 11월 6일, Ramipril 복용 시작(5 mg) actionable=True
+157 715 44 44	id=chart.context.mark role=button label=2026년 11월 13일, Erkältung, 2026년 11월 17일까지 actionable=True
+272 715 44 44	id=chart.context.mark role=button label=2026년 11월 23일, Ramipril: 용량 10 mg(으)로 변경 actionable=True
+32 830 338 44	id=insights.metric.sleep.hypnogram role=button label=수면 단계 보기, 지난밤 수면 단계 그래프 actionable=True
+16 906 370 25	role=staticText label=리듬 heading=True
+32 955 48 18	role=staticText label=수면 부채
+32 977 121 25	role=staticText label=1시간 35분 부족
+32 1006 28 14	role=staticText label=Oura
+32 1024 36 26	id=sources.sleepRhythm role=button label=출처 및 방법 actionable=True
+32 1098 60 18	role=staticText label=하룻밤 평균
+32 1120 86 25	role=staticText label=7시간 11분
+32 1149 90 18	role=staticText label=14일 밤 평균 수면
+32 1215 56 18	role=staticText label=크로노타입
+32 1237 48 25	role=staticText label=중간형
+32 1266 263 18	role=staticText label=자연스러운 수면 중간 시각은 오전 3:45 무렵이에요.
+32 1290 97 19	role=staticText label=사회적 시차 45분
+32 1315 180 19	role=staticText label=보정된 수면 중간 시각 오전 3:30
+32 1374 338 44	role=button label=모든 측정값 보기, 기록 없음 actionable=True
+45 788 312 44	id=hl.periodBar role=other label=기간 선택
+45 788 52 44	role=button label=일 actionable=True
+97 788 52 44	role=button label=주 actionable=True
+149 788 52 44	role=button label=월 actionable=True selected=True
+201 788 52 44	role=button label=6개월 actionable=True
+253 788 52 44	role=button label=연도 actionable=True
+305 788 52 44	role=button label=전체 데이터 actionable=True
+16 27 63 50	text=수면
+16 27 63 50	text=수면 lines=1
+16 100 370 25	text=마지막 측정 lines=1
+32 149 147 50	text=7시간 6분 lines=1
+32 207 140 18	text=11월 30일 월요일 오전 8:41 lines=1
+32 273 23 18	text=수면 lines=1
+32 299 64 22	text=30일 평균 lines=1
+296 299 74 22	text=7시간 12분 lines=1
+32 413 338 22	text=추이 lines=1
+32 460 338 19	text=11월 1일~11월 30일 lines=1
+32 487 23 18	text=시간 lines=1
+36 678 8 14	text=6 lines=1
+37 622 7 14	text=7 lines=1
+36 566 8 14	text=8 lines=1
+36 510 8 14	text=9 lines=1
+128 689 43 18	text=11월 8일 lines=1
+205 689 48 18	text=11월 15일 lines=1
+282 689 50 18	text=11월 22일 lines=1
+70 831 91 22	text=수면 단계 보기 lines=1
+70 855 122 18	text=지난밤 수면 단계 그래프 lines=1
+16 906 370 25	text=리듬 lines=1
+32 955 48 18	text=수면 부채 lines=1
+32 977 121 25	text=1시간 35분 부족 lines=1
+32 1006 28 14	text=Oura lines=1
+46 1028 23 18	text=출처 lines=1
+32 1098 60 18	text=하룻밤 평균 lines=1
+32 1120 86 25	text=7시간 11분 lines=1
+32 1149 90 18	text=14일 밤 평균 수면 lines=1
+32 1215 56 18	text=크로노타입 lines=1
+32 1237 48 25	text=중간형 lines=1
+32 1266 263 18	text=자연스러운 수면 중간 시각은 오전 3:45 무렵이에요. lines=1
+32 1290 97 19	text=사회적 시차 45분 lines=1
+32 1315 180 19	text=보정된 수면 중간 시각 오전 3:30 lines=1
+32 1375 105 22	text=모든 측정값 보기 lines=1
+32 1399 48 18	text=기록 없음 lines=1
+64 799 14 22	text=일 lines=1
+116 801 15 18	text=W lines=1
+168 801 14 18	text=M lines=1
+215 801 23 18	text=6M lines=1
+272 799 14 22	text=년 lines=1
+317 799 28 22	text=전체 lines=1

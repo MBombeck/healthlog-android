@@ -57,7 +57,7 @@ object InsightsAnswers {
         "/api/analytics" -> """{"summaries":{}}"""
         "/api/insights/derived/batch" -> """{"metrics":{}}"""
         "/api/insights/comprehensive" -> """{"summaries":{},"hasProvider":false}"""
-        "/api/insights/targets" -> """{"targets":[],"pageSummary":{"onTrack":0,"needsAttention":0,"noData":0}}"""
+        "/api/insights/targets" -> """{"targets":[],"pageSummary":{"targetsMetThisWeek":1,"totalTargets":1}}"""
         "/api/insights/correlations" -> """{"discovered":[],"pairsTested":0,"fdrQ":0.05,"minPairs":14}"""
         else -> null
     }
@@ -119,7 +119,7 @@ object InsightsAnswers {
 
     private const val TARGETS = """{"targets":[{"type":"WEIGHT","label":"Gewicht","current":78.4,"average30":79.1,"trend":"down","unit":"kg","range":{"min":70,"max":80},
             "classification":{"category":"Im Zielbereich","color":"var(--success)"},"source":"x","daysInRange7d":7,"daysLogged7d":7,"daysInRange30d":27,"daysLogged30d":30,"lastMetGoalAt":null,"streakDays":9,"insufficientData":false,"consistency7d":[]}],
-        "pageSummary":{"onTrack":1,"needsAttention":0,"noData":0}}"""
+        "pageSummary":{"targetsMetThisWeek":1,"totalTargets":1}}"""
 
     private const val CORRELATIONS = """{"pairsTested":42,"fdrQ":0.05,"minPairs":14,"discovered":[
         {"behaviour":"ACTIVITY_STEPS","outcome":"SLEEP_DURATION","n":60,"r":0.34,"pValue":0.004,"qValue":0.03,"interpretation":"","lagDays":1,"tier":"moderate","patternId":"p1","canonicalKey":"a","dismissed":false},

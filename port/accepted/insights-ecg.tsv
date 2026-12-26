@@ -1,0 +1,88 @@
+# englishDark
+16 128 69 41	id=insights.page.header.title.ecg role=staticText label=ECG heading=True
+342 128 44 44	id=insights.ecg.info role=button label=About ECG actionable=True
+16 188 370 265	id=insights.ecg.list role=other
+32 196 338 44	id=insights.ecg.row.ecg-1 role=button label=Nov 28, 2026 at 8:12 AM, No signs of atrial fibrillation, 61 bpm actionable=True
+32 256 338 44	id=insights.ecg.row.ecg-2 role=button label=Nov 12, 2026 at 8:40 PM, Inconclusive recording, 88 bpm actionable=True
+32 316 338 44	id=insights.ecg.row.ecg-3 role=staticText label=Oct 3, 2026 at 9:12 AM, No signs of atrial fibrillation
+32 384 338 30	id=insights.ecg.disclaimer role=staticText label=This is the result your recording device produced. HealthLog does not read or interpret ECG recordings.
+32 414 60 22	id=sources.ecgRhythm role=button label=Sources and method actionable=True
+16 62 44 44	id=BackButton role=button label=Back actionable=True
+16 128 69 41	text=ECG
+16 128 69 41	text=ECG lines=1
+32 201 172 18	text=Nov 28, 2026 at 8:12 AM lines=1
+32 221 154 14	text=No signs of atrial fibrillation lines=1
+292 209 55 18	text=61 bpm lines=1
+32 261 172 18	text=Nov 12, 2026 at 8:40 PM lines=1
+32 281 128 14	text=Inconclusive recording lines=1
+292 269 55 18	text=88 bpm lines=1
+32 321 160 18	text=Oct 3, 2026 at 9:12 AM lines=1
+32 341 154 14	text=No signs of atrial fibrillation lines=1
+32 384 338 30	text=This is the result your recording device produced. HealthLog does not read or interpret ECG recordings. lines=2
+46 418 46 14	text=Sources lines=1
+# germanLargestFont
+16 128 80 49	id=insights.page.header.title.ecg role=staticText label=EKG heading=True
+322 185 64 64	id=insights.ecg.info role=button label=Info zu EKG actionable=True
+16 265 370 599	id=insights.ecg.list role=other
+32 273 338 131	id=insights.ecg.row.ecg-1 role=button label=28. Nov. 2026, 8:12, Keine Anzeichen von Vorhofflimmern, 61 bpm actionable=True
+32 421 338 131	id=insights.ecg.row.ecg-2 role=button label=12. Nov. 2026, 20:40, Nicht eindeutige Aufzeichnung, 88 bpm actionable=True
+32 568 338 95	id=insights.ecg.row.ecg-3 role=staticText label=3. Okt. 2026, 9:12, Keine Anzeichen von Vorhofflimmern
+32 687 338 125	id=insights.ecg.disclaimer role=staticText label=Dies ist das Ergebnis, das dein Aufzeichnungsgerät erstellt hat. HealthLog liest oder interpretiert EKG-Aufzeichnungen nicht.
+32 812 105 37	id=sources.ecgRhythm role=button label=Quellen und Methode actionable=True
+16 62 44 44	id=BackButton role=button label=Zurück actionable=True
+16 128 80 49	text=EKG
+16 128 80 49	text=EKG lines=1
+32 273 227 32	text=28. Nov. 2026, 8:12 lines=1
+32 308 307 61	text=Keine Anzeichen von Vorhofflimmern lines=2
+32 372 96 32	text=61 bpm lines=1
+32 421 246 32	text=12. Nov. 2026, 20:40 lines=1
+32 455 307 61	text=Nicht eindeutige Aufzeichnung lines=2
+32 520 96 32	text=88 bpm lines=1
+32 568 208 32	text=3. Okt. 2026, 9:12 lines=1
+32 602 338 61	text=Keine Anzeichen von Vorhofflimmern lines=2
+32 687 338 125	text=Dies ist das Ergebnis, das dein Aufzeichnungsgerät erstellt hat. HealthLog liest oder interpretiert EKG-Aufzeichnungen nicht. lines=4
+58 816 79 29	text=Quellen lines=1
+# germanLight
+16 128 66 41	id=insights.page.header.title.ecg role=staticText label=EKG heading=True
+342 128 44 44	id=insights.ecg.info role=button label=Info zu EKG actionable=True
+16 188 370 281	id=insights.ecg.list role=other
+32 196 338 44	id=insights.ecg.row.ecg-1 role=button label=28. Nov. 2026, 8:12, Keine Anzeichen von Vorhofflimmern, 61 bpm actionable=True
+32 256 338 44	id=insights.ecg.row.ecg-2 role=button label=12. Nov. 2026, 20:40, Nicht eindeutige Aufzeichnung, 88 bpm actionable=True
+32 316 338 44	id=insights.ecg.row.ecg-3 role=staticText label=3. Okt. 2026, 9:12, Keine Anzeichen von Vorhofflimmern
+32 384 338 46	id=insights.ecg.disclaimer role=staticText label=Dies ist das Ergebnis, das dein Aufzeichnungsgerät erstellt hat. HealthLog liest oder interpretiert EKG-Aufzeichnungen nicht.
+32 430 57 22	id=sources.ecgRhythm role=button label=Quellen und Methode actionable=True
+16 62 44 44	id=BackButton role=button label=Zurück actionable=True
+16 128 66 41	text=EKG
+16 128 66 41	text=EKG lines=1
+32 201 136 18	text=28. Nov. 2026, 8:12 lines=1
+32 221 209 14	text=Keine Anzeichen von Vorhofflimmern lines=1
+292 209 55 18	text=61 bpm lines=1
+32 261 146 18	text=12. Nov. 2026, 20:40 lines=1
+32 281 174 14	text=Nicht eindeutige Aufzeichnung lines=1
+292 269 55 18	text=88 bpm lines=1
+32 321 123 18	text=3. Okt. 2026, 9:12 lines=1
+32 341 209 14	text=Keine Anzeichen von Vorhofflimmern lines=1
+32 384 338 46	text=Dies ist das Ergebnis, das dein Aufzeichnungsgerät erstellt hat. HealthLog liest oder interpretiert EKG-Aufzeichnungen nicht. lines=3
+46 434 43 14	text=Quellen lines=1
+# koreanLight
+16 128 94 50	id=insights.page.header.title.ecg role=staticText label=심전도 heading=True
+342 128 44 44	id=insights.ecg.info role=button label=심전도 정보 actionable=True
+16 194 370 272	id=insights.ecg.list role=other
+32 202 338 44	id=insights.ecg.row.ecg-1 role=button label=2026년 11월 28일 오전 8:12, 심방세동 징후 없음, 61 bpm actionable=True
+32 262 338 44	id=insights.ecg.row.ecg-2 role=button label=2026년 11월 12일 오후 8:40, 판정 불가 기록, 88 bpm actionable=True
+32 322 338 44	id=insights.ecg.row.ecg-3 role=staticText label=2026년 10월 3일 오전 9:12, 심방세동 징후 없음
+32 390 338 34	id=insights.ecg.disclaimer role=staticText label=기록한 기기가 내놓은 결과예요. HealthLog는 심전도 기록을 읽거나 해석하지 않아요.
+32 424 36 26	id=sources.ecgRhythm role=button label=출처 및 방법 actionable=True
+16 62 44 44	id=BackButton role=button label=뒤로 actionable=True
+16 128 94 50	text=심전도
+16 128 94 50	text=심전도 lines=1
+32 203 181 22	text=2026년 11월 28일 오전 8:12 lines=1
+32 227 97 18	text=심방세동 징후 없음 lines=1
+292 215 55 18	text=61 bpm lines=1
+32 263 182 22	text=2026년 11월 12일 오후 8:40 lines=1
+32 287 74 18	text=판정 불가 기록 lines=1
+292 275 55 18	text=88 bpm lines=1
+32 323 175 22	text=2026년 10월 3일 오전 9:12 lines=1
+32 347 97 18	text=심방세동 징후 없음 lines=1
+32 390 338 34	text=기록한 기기가 내놓은 결과예요. HealthLog는 심전도 기록을 읽거나 해석하지 않아요. lines=2
+46 428 23 18	text=출처 lines=1

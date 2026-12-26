@@ -485,7 +485,7 @@ HealthLogTests/Screens/HistoryLineChartTests.swift	HealthLog/Screens/Shared/Hist
 HealthLogTests/Screens/HomeNoticeCardTests.swift	HealthLog/Components/HomeNoticeCard.swift	9	open
 HealthLogTests/Screens/IllnessPresentationTests.swift	HealthLog/Screens/Illness/IllnessPresentation.swift	5	transferred
 HealthLogTests/Screens/InjectionSitesPlacementTests.swift	HealthLog/Models/InjectionSite.swift	2	open
-HealthLogTests/Screens/Insights/EcgWaveformMathTests.swift	HealthLog/Screens/Insights/Sub/EcgWaveformView.swift	8	open
+HealthLogTests/Screens/Insights/EcgWaveformMathTests.swift	HealthLog/Screens/Insights/Sub/EcgWaveformView.swift	8	transferred
 HealthLogTests/Screens/Insights/FullscreenChartOrientationTests.swift	HealthLog/Screens/Charts/FullscreenChartFrame.swift	4	open
 HealthLogTests/Screens/Insights/InsightsCategoryGroupsTests.swift	HealthLog/Screens/Insights/InsightsCategoryGroups.swift	21	open
 HealthLogTests/Screens/Insights/InsightsDataSlotModuleGateTests.swift	HealthLog/Models/Insight.swift	12	transferred
@@ -509,7 +509,7 @@ HealthLogTests/Screens/Insights/InsightsStripCustomizationTests.swift	HealthLog/
 HealthLogTests/Screens/Insights/InsightsStripGeometryTests.swift	HealthLog/Screens/Insights/InsightsStripIndicator.swift	9	transferred
 HealthLogTests/Screens/Insights/InsightsTaxonomyParityTests.swift	HealthLog/Models/Insight.swift	6	open
 HealthLogTests/Screens/Insights/InsightsVitalsDashboardTests.swift	HealthLog/Screens/Insights/Sub/InsightsVitalsDashboard.swift	8	transferred
-HealthLogTests/Screens/Insights/IntradayPulseBlockPlacementTests.swift	HealthLog/Screens/Insights/Sub/IntradayPulseBlock.swift	3	open
+HealthLogTests/Screens/Insights/IntradayPulseBlockPlacementTests.swift	HealthLog/Screens/Insights/Sub/IntradayPulseBlock.swift	3	transferred
 HealthLogTests/Screens/Insights/MetricRangeDeltaPriorLabelTests.swift	HealthLog/Screens/Insights/Sub/MetricRangeDelta.swift	3	open
 HealthLogTests/Screens/Insights/MetricRangeDeltaTests.swift	HealthLog/Screens/Insights/Sub/MetricRangeDelta.swift	10	transferred
 HealthLogTests/Screens/Insights/MoodSheetSizingTests.swift	HealthLog/Models/Mood.swift	4	open
@@ -527,7 +527,7 @@ HealthLogTests/Screens/InsightsLowFindingsTests.swift	HealthLog/Models/Insight.s
 HealthLogTests/Screens/InsightsScreenCompositionTests.swift	HealthLog/Screens/Insights/InsightsScreen.swift	3	open
 HealthLogTests/Screens/InsightsTargetBandEditorCloseTests.swift	HealthLog/Models/Insight.swift	3	open
 HealthLogTests/Screens/InsightsTargetEditorMappingTests.swift	HealthLog/Models/Insight.swift	5	open
-HealthLogTests/Screens/InsightsTargetStatusLabelTests.swift	HealthLog/Screens/Insights/Sub/InsightsTargetStatusLabel.swift	4	open
+HealthLogTests/Screens/InsightsTargetStatusLabelTests.swift	HealthLog/Screens/Insights/Sub/InsightsTargetStatusLabel.swift	4	transferred
 HealthLogTests/Screens/IntakeHistoryRowTests.swift	HealthLog/Screens/Medications/IntakeHistoryRow.swift	6	open
 HealthLogTests/Screens/IntegrationConnectedStateTests.swift	HealthLog/Screens/Settings/Sub/SettingsIntegrationsScreen.swift	4	transferred
 HealthLogTests/Screens/IntradayPulseMathTests.swift	HealthLog/Screens/Insights/Sub/IntradayPulseMath.swift	15	transferred
@@ -621,9 +621,9 @@ HealthLogTests/Screens/SettingsHubContractTests.swift	HealthLog/Repositories/Med
 HealthLogTests/Screens/SettingsKontoFlowTests.swift	HealthLog/Repositories/MedicationPhaseConfigRepository.swift	3	open
 HealthLogTests/Screens/SettingsServerVersionFailureTextTests.swift	HealthLog/Repositories/MedicationPhaseConfigRepository.swift	2	open
 HealthLogTests/Screens/SettingsSubtitleTests.swift	HealthLog/Repositories/MedicationPhaseConfigRepository.swift	4	open
-HealthLogTests/Screens/SleepHypnogramAXTests.swift	HealthLog/Screens/Insights/Sub/SleepHypnogramAX.swift	4	open
-HealthLogTests/Screens/SleepHypnogramLayoutTests.swift	HealthLog/Screens/Insights/Sub/SleepHypnogramLayout.swift	5	open
-HealthLogTests/Screens/SleepHypnogramLoaderTests.swift	HealthLog/Screens/Insights/Sub/SleepHypnogramLoader.swift	3	open
+HealthLogTests/Screens/SleepHypnogramAXTests.swift	HealthLog/Screens/Insights/Sub/SleepHypnogramAX.swift	4	transferred
+HealthLogTests/Screens/SleepHypnogramLayoutTests.swift	HealthLog/Screens/Insights/Sub/SleepHypnogramLayout.swift	5	transferred
+HealthLogTests/Screens/SleepHypnogramLoaderTests.swift	HealthLog/Screens/Insights/Sub/SleepHypnogramLoader.swift	3	transferred
 HealthLogTests/Screens/StateNavigationFixTests.swift	HealthLog/DesignSystem/HLNumberField.swift	4	open
 HealthLogTests/Screens/SupportInfoReportTests.swift	HealthLog/Screens/Settings/Sub/SupportInfoReport.swift	5	transferred
 HealthLogTests/Screens/SyncStatusCaptionResolveTests.swift	HealthLog/DesignSystem/SyncStatusCaption.swift	13	open
@@ -638,7 +638,7 @@ HealthLogTests/Server150/HealthScorePageTruthTests.swift	HealthLog/Models/Health
 HealthLogTests/Server150/IntegrationOverviewTests.swift	HealthLog/Models/IntegrationOverview.swift	15	open
 HealthLogTests/Server150/MedicationDetail150Tests.swift	HealthLog/Models/Medication.swift	16	transferred
 HealthLogTests/Server150/PillarBandTests.swift	HealthLog/Models/HealthScorePillarReport.swift	6	open
-HealthLogTests/Server150/ScoreOriginContractTests.swift	HealthLog/Screens/Insights/Sub/ScoreDetailModel.swift	19	open
+HealthLogTests/Server150/ScoreOriginContractTests.swift	HealthLog/Screens/Insights/Sub/ScoreDetailModel.swift	19	transferred
 HealthLogTests/Server150/ScoreSetterAndSleepFreshnessTests.swift	HealthLog/Models/DailyAsk.swift	9	open
 HealthLogTests/Server150/ScoreSurfaceTests.swift	HealthLog/Models/DailyAsk.swift	24	open
 HealthLogTests/Server150/ScoreSurfaceWordingTests.swift	HealthLog/Models/DailyAsk.swift	4	open

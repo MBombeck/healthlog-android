@@ -1,0 +1,36 @@
+# englishDark
+16 128 202 41	id=insights.page.header.title.hypnogram role=staticText label=Sleep stages heading=True
+342 128 44 44	id=sleep.hypnogram.info role=button label=About Sleep stages actionable=True
+16 188 370 101	id=sleep.hypnogram.empty role=other
+92 253 217 20	role=staticText label=No sleep data for this night. heading=True
+16 62 44 44	id=BackButton role=button label=Back actionable=True
+16 128 202 41	text=Sleep stages
+16 128 202 41	text=Sleep stages lines=1
+92 253 217 20	text=No sleep data for this night. lines=1
+# germanLargestFont
+16 128 261 49	id=insights.page.header.title.hypnogram role=staticText label=Schlafphasen heading=True
+322 185 64 64	id=sleep.hypnogram.info role=button label=Info zu Schlafphasen actionable=True
+16 265 370 153	id=sleep.hypnogram.empty role=other
+32 330 338 72	role=staticText label=Keine Schlafdaten für diese Nacht. heading=True
+16 62 44 44	id=BackButton role=button label=Zurück actionable=True
+16 128 261 49	text=Schlafphasen
+16 128 261 49	text=Schlafphasen lines=1
+32 330 338 72	text=Keine Schlafdaten für diese Nacht. lines=2
+# germanLight
+16 128 215 41	id=insights.page.header.title.hypnogram role=staticText label=Schlafphasen heading=True
+342 128 44 44	id=sleep.hypnogram.info role=button label=Info zu Schlafphasen actionable=True
+16 188 370 101	id=sleep.hypnogram.empty role=other
+64 253 273 20	role=staticText label=Keine Schlafdaten für diese Nacht. heading=True
+16 62 44 44	id=BackButton role=button label=Zurück actionable=True
+16 128 215 41	text=Schlafphasen
+16 128 215 41	text=Schlafphasen lines=1
+64 253 273 20	text=Keine Schlafdaten für diese Nacht. lines=1
+# koreanLight
+16 128 133 50	id=insights.page.header.title.hypnogram role=staticText label=수면 단계 heading=True
+342 128 44 44	id=sleep.hypnogram.info role=button label=수면 단계 정보 actionable=True
+16 194 370 106	id=sleep.hypnogram.empty role=other
+97 258 209 25	role=staticText label=이 밤의 수면 데이터가 없어요. heading=True
+16 62 44 44	id=BackButton role=button label=뒤로 actionable=True
+16 128 133 50	text=수면 단계
+16 128 133 50	text=수면 단계 lines=1
+97 258 209 25	text=이 밤의 수면 데이터가 없어요. lines=1

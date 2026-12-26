@@ -1,27 +1,31 @@
 # englishDark
 16 128 89 41	id=insights.page.header.title.mood role=staticText label=Mood heading=True
-342 128 44 44	id=insights.mood.info role=button label=About Mood actionable=True
+298 128 44 44	id=insights.mood.info role=button label=About Mood actionable=True
+342 128 44 44	id=insights.mood.settings role=button label=Customize insights actionable=True
 16 188 370 392	id=insights.mood.loading role=other label=Loading
 16 62 44 44	id=BackButton role=button label=Back actionable=True
 16 128 89 41	text=Mood
 16 128 89 41	text=Mood lines=1
 # germanLargestFont
 16 128 196 49	id=insights.page.header.title.mood role=staticText label=Stimmung heading=True
-322 185 64 64	id=insights.mood.info role=button label=Info zu Stimmung actionable=True
+258 185 64 64	id=insights.mood.info role=button label=Info zu Stimmung actionable=True
+322 185 64 64	id=insights.mood.settings role=button label=Insights anpassen actionable=True
 16 265 370 392	id=insights.mood.loading role=other label=Wird geladen
 16 62 44 44	id=BackButton role=button label=Zurück actionable=True
 16 128 196 49	text=Stimmung
 16 128 196 49	text=Stimmung lines=1
 # germanLight
 16 128 161 41	id=insights.page.header.title.mood role=staticText label=Stimmung heading=True
-342 128 44 44	id=insights.mood.info role=button label=Info zu Stimmung actionable=True
+298 128 44 44	id=insights.mood.info role=button label=Info zu Stimmung actionable=True
+342 128 44 44	id=insights.mood.settings role=button label=Insights anpassen actionable=True
 16 188 370 392	id=insights.mood.loading role=other label=Wird geladen
 16 62 44 44	id=BackButton role=button label=Zurück actionable=True
 16 128 161 41	text=Stimmung
 16 128 161 41	text=Stimmung lines=1
 # koreanLight
 16 128 63 50	id=insights.page.header.title.mood role=staticText label=기분 heading=True
-342 128 44 44	id=insights.mood.info role=button label=기분 정보 actionable=True
+298 128 44 44	id=insights.mood.info role=button label=기분 정보 actionable=True
+342 128 44 44	id=insights.mood.settings role=button label=인사이트 맞춤 설정 actionable=True
 16 194 370 392	id=insights.mood.loading role=other label=불러오는 중
 16 62 44 44	id=BackButton role=button label=뒤로 actionable=True
 16 128 63 50	text=기분

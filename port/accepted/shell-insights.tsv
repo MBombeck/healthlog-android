@@ -1,10 +1,30 @@
 # englishDark
-16 74 125 41	role=staticText label=Insights heading=True
-16 134 370 82	id=insights.timeline.entry role=button label=Timeline, Conditions, medications and values on one time axis actionable=True
-32 240 338 44	id=insights.bloodPressure role=button label=Blood pressure actionable=True
-32 300 338 44	id=insights.mood role=button label=Mood actionable=True
-98 572 206 20	role=staticText label=Not in the Android app yet heading=True
-41 604 320 48	id=webArea.open role=button label=Open in browser actionable=True
+0 0 402 874	id=insights.page.overview role=other
+16 74 125 41	id=insights.page.header.title.overview role=staticText label=Insights heading=True
+0 176 402 698	id=insights.page role=other
+32 204 92 92	id=skeleton.circle role=other label=Loading
+140 215 140 14	id=skeleton.capsule role=other label=Loading
+140 237 100 28	id=skeleton.capsule role=other label=Loading
+140 273 180 12	id=skeleton.capsule role=other label=Loading
+32 344 120 16	id=skeleton.capsule role=other label=Loading
+32 368 80 28	id=skeleton.capsule role=other label=Loading
+124 376 100 12	id=skeleton.capsule role=other label=Loading
+32 404 220 12	id=skeleton.capsule role=other label=Loading
+32 464 120 16	id=skeleton.capsule role=other label=Loading
+32 488 80 28	id=skeleton.capsule role=other label=Loading
+124 496 100 12	id=skeleton.capsule role=other label=Loading
+32 524 220 12	id=skeleton.capsule role=other label=Loading
+32 584 160 16	id=skeleton.capsule role=other label=Loading
+32 608 338 36	id=skeleton.rect role=other label=Loading
+32 652 200 12	id=skeleton.capsule role=other label=Loading
+32 715 24 24	id=skeleton.circle role=other label=Loading
+68 712 200 14	id=skeleton.capsule role=other label=Loading
+68 730 140 12	id=skeleton.capsule role=other label=Loading
+16 774 370 82	id=insights.timeline.entry role=button label=Timeline, Conditions, medications and values on one time axis actionable=True
+0 126 402 50	id=insights.tabStrip role=other
+16 134 92 34	id=insights.tabStrip.pill.overview role=button label=Overview actionable=True selected=True
+116 135 43 32	id=insights.tabStrip.customize role=button label=Customize tab strip actionable=True
+179 142 306 18	role=staticText label=Sections could not be loaded. Pull to refresh.
 25 795 77 53	id=house role=button label=Home actionable=True
 94 795 77 53	id=pills role=button label=Meds actionable=True
 163 795 77 53	id=plus.circle role=button label=Add measurement actionable=True
@@ -12,19 +32,38 @@
 300 795 77 53	id=ellipsis role=button label=More actionable=True
 16 74 125 41	text=Insights
 16 74 125 41	text=Insights lines=1
-70 150 60 18	text=Timeline lines=1
-70 170 277 30	text=Conditions, medications and values on one time axis lines=2
-32 253 106 18	text=Blood pressure lines=1
-32 313 40 18	text=Mood lines=1
-98 572 206 20	text=Not in the Android app yet lines=1
-148 618 130 20	text=Open in browser lines=1
+70 790 60 18	text=Timeline lines=1
+70 810 277 30	text=Conditions, medications and values on one time axis lines=2
+28 142 68 18	text=Overview lines=1
+179 142 306 18	text=Sections could not be loaded. Pull to refresh. lines=1
+28 142 68 18	text=Overview lines=1
 # germanLargestFont
-16 74 151 49	role=staticText label=Insights heading=True
-16 139 370 210	id=insights.timeline.entry role=button label=Zeitleiste, Erkrankungen, Medikamente und Werte auf einer Zeitachse actionable=True
-32 373 338 44	id=insights.bloodPressure role=button label=Blutdruck actionable=True
-32 433 338 44	id=insights.mood role=button label=Stimmung actionable=True
-16 612 370 72	role=staticText label=In der Android-App noch nicht dabei heading=True
-41 696 320 48	id=webArea.open role=button label=Im Browser öffnen actionable=True
+0 0 402 874	id=insights.page.overview role=other
+16 74 151 49	id=insights.page.header.title.overview role=staticText label=Insights heading=True
+0 196 402 678	id=insights.page role=other
+32 224 92 92	id=skeleton.circle role=other label=Wird geladen
+140 235 140 14	id=skeleton.capsule role=other label=Wird geladen
+140 257 100 28	id=skeleton.capsule role=other label=Wird geladen
+140 293 180 12	id=skeleton.capsule role=other label=Wird geladen
+32 364 120 16	id=skeleton.capsule role=other label=Wird geladen
+32 388 80 28	id=skeleton.capsule role=other label=Wird geladen
+124 396 100 12	id=skeleton.capsule role=other label=Wird geladen
+32 424 220 12	id=skeleton.capsule role=other label=Wird geladen
+32 484 120 16	id=skeleton.capsule role=other label=Wird geladen
+32 508 80 28	id=skeleton.capsule role=other label=Wird geladen
+124 516 100 12	id=skeleton.capsule role=other label=Wird geladen
+32 544 220 12	id=skeleton.capsule role=other label=Wird geladen
+32 604 160 16	id=skeleton.capsule role=other label=Wird geladen
+32 628 338 36	id=skeleton.rect role=other label=Wird geladen
+32 672 200 12	id=skeleton.capsule role=other label=Wird geladen
+32 735 24 24	id=skeleton.circle role=other label=Wird geladen
+68 732 200 14	id=skeleton.capsule role=other label=Wird geladen
+68 750 140 12	id=skeleton.capsule role=other label=Wird geladen
+16 794 370 210	id=insights.timeline.entry role=button label=Zeitleiste, Erkrankungen, Medikamente und Werte auf einer Zeitachse actionable=True
+0 131 402 64	id=insights.tabStrip role=other
+16 139 142 48	id=insights.tabStrip.pill.overview role=button label=Überblick actionable=True selected=True
+166 141 58 44	id=insights.tabStrip.customize role=button label=Tab-Leiste anpassen actionable=True
+244 147 770 32	role=staticText label=Bereiche konnten nicht geladen werden. Zum Aktualisieren ziehen.
 25 795 77 53	id=house role=button label=Dashboard actionable=True
 94 795 77 53	id=pills role=button label=Medikamente actionable=True
 163 795 77 53	id=plus.circle role=button label=Messwert erfassen actionable=True
@@ -32,19 +71,38 @@
 300 795 77 53	id=ellipsis role=button label=Mehr actionable=True
 16 74 151 49	text=Insights
 16 74 151 49	text=Insights lines=1
-32 206 110 32	text=Zeitleiste lines=1
-32 240 307 93	text=Erkrankungen, Medikamente und Werte auf einer Zeitachse lines=3
-32 379 116 32	text=Blutdruck lines=1
-32 439 124 32	text=Stimmung lines=1
-16 612 370 72	text=In der Android-App noch nicht dabei lines=2
-100 703 239 35	text=Im Browser öffnen lines=1
+32 860 110 32	text=Zeitleiste lines=1
+32 895 307 93	text=Erkrankungen, Medikamente und Werte auf einer Zeitachse lines=3
+28 147 118 32	text=Überblick lines=1
+244 147 770 32	text=Bereiche konnten nicht geladen werden. Zum Aktualisieren ziehen. lines=1
+28 147 118 32	text=Überblick lines=1
 # germanLight
-16 74 125 41	role=staticText label=Insights heading=True
-16 134 370 82	id=insights.timeline.entry role=button label=Zeitleiste, Erkrankungen, Medikamente und Werte auf einer Zeitachse actionable=True
-32 240 338 44	id=insights.bloodPressure role=button label=Blutdruck actionable=True
-32 300 338 44	id=insights.mood role=button label=Stimmung actionable=True
-58 572 287 20	role=staticText label=In der Android-App noch nicht dabei heading=True
-41 604 320 48	id=webArea.open role=button label=Im Browser öffnen actionable=True
+0 0 402 874	id=insights.page.overview role=other
+16 74 125 41	id=insights.page.header.title.overview role=staticText label=Insights heading=True
+0 176 402 698	id=insights.page role=other
+32 204 92 92	id=skeleton.circle role=other label=Wird geladen
+140 215 140 14	id=skeleton.capsule role=other label=Wird geladen
+140 237 100 28	id=skeleton.capsule role=other label=Wird geladen
+140 273 180 12	id=skeleton.capsule role=other label=Wird geladen
+32 344 120 16	id=skeleton.capsule role=other label=Wird geladen
+32 368 80 28	id=skeleton.capsule role=other label=Wird geladen
+124 376 100 12	id=skeleton.capsule role=other label=Wird geladen
+32 404 220 12	id=skeleton.capsule role=other label=Wird geladen
+32 464 120 16	id=skeleton.capsule role=other label=Wird geladen
+32 488 80 28	id=skeleton.capsule role=other label=Wird geladen
+124 496 100 12	id=skeleton.capsule role=other label=Wird geladen
+32 524 220 12	id=skeleton.capsule role=other label=Wird geladen
+32 584 160 16	id=skeleton.capsule role=other label=Wird geladen
+32 608 338 36	id=skeleton.rect role=other label=Wird geladen
+32 652 200 12	id=skeleton.capsule role=other label=Wird geladen
+32 715 24 24	id=skeleton.circle role=other label=Wird geladen
+68 712 200 14	id=skeleton.capsule role=other label=Wird geladen
+68 730 140 12	id=skeleton.capsule role=other label=Wird geladen
+16 774 370 82	id=insights.timeline.entry role=button label=Zeitleiste, Erkrankungen, Medikamente und Werte auf einer Zeitachse actionable=True
+0 126 402 50	id=insights.tabStrip role=other
+16 134 93 34	id=insights.tabStrip.pill.overview role=button label=Überblick actionable=True selected=True
+117 135 43 32	id=insights.tabStrip.customize role=button label=Tab-Leiste anpassen actionable=True
+180 142 455 18	role=staticText label=Bereiche konnten nicht geladen werden. Zum Aktualisieren ziehen.
 25 795 77 53	id=house role=button label=Dashboard actionable=True
 94 795 77 53	id=pills role=button label=Medikamente actionable=True
 163 795 77 53	id=plus.circle role=button label=Messwert erfassen actionable=True
@@ -52,19 +110,38 @@
 300 795 77 53	id=ellipsis role=button label=Mehr actionable=True
 16 74 125 41	text=Insights
 16 74 125 41	text=Insights lines=1
-70 150 65 18	text=Zeitleiste lines=1
-70 170 277 30	text=Erkrankungen, Medikamente und Werte auf einer Zeitachse lines=2
-32 253 68 18	text=Blutdruck lines=1
-32 313 71 18	text=Stimmung lines=1
-58 572 287 20	text=In der Android-App noch nicht dabei lines=1
-141 618 145 20	text=Im Browser öffnen lines=1
+70 790 65 18	text=Zeitleiste lines=1
+70 810 277 30	text=Erkrankungen, Medikamente und Werte auf einer Zeitachse lines=2
+28 142 69 18	text=Überblick lines=1
+180 142 455 18	text=Bereiche konnten nicht geladen werden. Zum Aktualisieren ziehen. lines=1
+28 142 69 18	text=Überblick lines=1
 # koreanLight
-16 74 126 50	role=staticText label=인사이트 heading=True
-16 140 370 76	id=insights.timeline.entry role=button label=타임라인, 질환, 약, 수치를 하나의 시간 축에 actionable=True
-32 240 338 44	id=insights.bloodPressure role=button label=혈압 actionable=True
-32 300 338 44	id=insights.mood role=button label=기분 actionable=True
-93 569 216 25	role=staticText label=Android 앱에는 아직 없습니다 heading=True
-41 606 320 48	id=webArea.open role=button label=브라우저에서 열기 actionable=True
+0 0 402 874	id=insights.page.overview role=other
+16 74 126 50	id=insights.page.header.title.overview role=staticText label=인사이트 heading=True
+0 186 402 688	id=insights.page role=other
+32 214 92 92	id=skeleton.circle role=other label=불러오는 중
+140 225 140 14	id=skeleton.capsule role=other label=불러오는 중
+140 247 100 28	id=skeleton.capsule role=other label=불러오는 중
+140 283 180 12	id=skeleton.capsule role=other label=불러오는 중
+32 354 120 16	id=skeleton.capsule role=other label=불러오는 중
+32 378 80 28	id=skeleton.capsule role=other label=불러오는 중
+124 386 100 12	id=skeleton.capsule role=other label=불러오는 중
+32 414 220 12	id=skeleton.capsule role=other label=불러오는 중
+32 474 120 16	id=skeleton.capsule role=other label=불러오는 중
+32 498 80 28	id=skeleton.capsule role=other label=불러오는 중
+124 506 100 12	id=skeleton.capsule role=other label=불러오는 중
+32 534 220 12	id=skeleton.capsule role=other label=불러오는 중
+32 594 160 16	id=skeleton.capsule role=other label=불러오는 중
+32 618 338 36	id=skeleton.rect role=other label=불러오는 중
+32 662 200 12	id=skeleton.capsule role=other label=불러오는 중
+32 725 24 24	id=skeleton.circle role=other label=불러오는 중
+68 722 200 14	id=skeleton.capsule role=other label=불러오는 중
+68 740 140 12	id=skeleton.capsule role=other label=불러오는 중
+16 784 370 76	id=insights.timeline.entry role=button label=타임라인, 질환, 약, 수치를 하나의 시간 축에 actionable=True
+0 132 402 54	id=insights.tabStrip role=other
+16 140 52 38	id=insights.tabStrip.pill.overview role=button label=개요 actionable=True selected=True
+76 143 43 32	id=insights.tabStrip.customize role=button label=탭 막대 맞춤 설정 actionable=True
+139 148 364 22	role=staticText label=섹션을 불러오지 못했어요. 아래로 당겨 새로 고침해 주세요.
 25 795 77 53	id=house role=button label=홈 actionable=True
 94 795 77 53	id=pills role=button label=약 actionable=True
 163 795 77 53	id=plus.circle role=button label=측정값 추가 actionable=True
@@ -72,9 +149,8 @@
 300 795 77 53	id=ellipsis role=button label=더 보기 actionable=True
 16 74 126 50	text=인사이트
 16 74 126 50	text=인사이트 lines=1
-70 157 55 22	text=타임라인 lines=1
-70 181 170 18	text=질환, 약, 수치를 하나의 시간 축에 lines=1
-32 251 28 22	text=혈압 lines=1
-32 311 28 22	text=기분 lines=1
-93 569 216 25	text=Android 앱에는 아직 없습니다 lines=1
-149 618 130 25	text=브라우저에서 열기 lines=1
+70 801 55 22	text=타임라인 lines=1
+70 825 170 18	text=질환, 약, 수치를 하나의 시간 축에 lines=1
+28 148 28 22	text=개요 lines=1
+139 148 364 22	text=섹션을 불러오지 못했어요. 아래로 당겨 새로 고침해 주세요. lines=1
+28 148 28 22	text=개요 lines=1

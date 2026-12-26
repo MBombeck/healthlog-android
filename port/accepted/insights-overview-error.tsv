@@ -1,0 +1,104 @@
+# englishDark
+0 0 402 874	id=insights.page.overview role=other
+16 74 125 41	id=insights.page.header.title.overview role=staticText label=Insights heading=True
+0 176 402 698	id=insights.page role=other
+16 250 370 201	id=insights.correlations.discovery.loadFailed role=other
+148 309 105 20	role=staticText label=Couldn’t load heading=True
+32 338 338 38	role=staticText label=The relationships in your data could not be loaded.
+41 388 320 48	id=async.list.error.retry role=button label=Try again actionable=True
+16 468 370 82	id=insights.timeline.entry role=button label=Timeline, Conditions, medications and values on one time axis actionable=True
+16 192 370 38	id=hl.errorBanner role=other label=Error value=That didn't work just now. Try again later. actions=['Try again']
+0 126 402 50	id=insights.tabStrip role=other
+16 134 92 34	id=insights.tabStrip.pill.overview role=button label=Overview actionable=True selected=True
+116 135 43 32	id=insights.tabStrip.customize role=button label=Customize tab strip actionable=True
+179 142 306 18	role=staticText label=Sections could not be loaded. Pull to refresh.
+16 74 125 41	text=Insights
+16 74 125 41	text=Insights lines=1
+148 309 105 20	text=Couldn’t load lines=1
+32 338 338 38	text=The relationships in your data could not be loaded. lines=2
+177 402 74 20	text=Try again lines=1
+70 484 60 18	text=Timeline lines=1
+70 504 277 30	text=Conditions, medications and values on one time axis lines=2
+57 200 233 14	text=That didn't work just now. Try again later. lines=1
+311 204 55 14	text=Try again lines=1
+28 142 68 18	text=Overview lines=1
+179 142 306 18	text=Sections could not be loaded. Pull to refresh. lines=1
+28 142 68 18	text=Overview lines=1
+# germanLargestFont
+0 0 402 874	id=insights.page.overview role=other
+16 74 151 49	id=insights.page.header.title.overview role=staticText label=Insights heading=True
+0 196 402 678	id=insights.page role=other
+16 392 370 282	id=insights.correlations.discovery.loadFailed role=other
+79 451 245 35	role=staticText label=Konnte nicht laden heading=True
+32 494 338 104	role=staticText label=Die Zusammenhänge in deinen Daten konnten nicht geladen werden.
+41 610 320 48	id=async.list.error.retry role=button label=Erneut versuchen actionable=True
+16 690 370 210	id=insights.timeline.entry role=button label=Zeitleiste, Erkrankungen, Medikamente und Werte auf einer Zeitachse actionable=True
+16 212 370 161	id=hl.errorBanner role=other label=Fehler value=Das hat gerade nicht geklappt. Versuch es später noch einmal. actions=['Erneut versuchen']
+0 131 402 64	id=insights.tabStrip role=other
+16 139 142 48	id=insights.tabStrip.pill.overview role=button label=Überblick actionable=True selected=True
+166 141 58 44	id=insights.tabStrip.customize role=button label=Tab-Leiste anpassen actionable=True
+244 147 770 32	role=staticText label=Bereiche konnten nicht geladen werden. Zum Aktualisieren ziehen.
+16 74 151 49	text=Insights
+16 74 151 49	text=Insights lines=1
+79 451 245 35	text=Konnte nicht laden lines=1
+32 494 338 104	text=Die Zusammenhänge in deinen Daten konnten nicht geladen werden. lines=3
+105 617 231 35	text=Erneut versuchen lines=1
+32 757 110 32	text=Zeitleiste lines=1
+32 791 307 93	text=Erkrankungen, Medikamente und Werte auf einer Zeitachse lines=3
+72 220 302 93	text=Das hat gerade nicht geklappt. Versuch es später noch einmal. lines=3
+105 328 192 29	text=Erneut versuchen lines=1
+28 147 118 32	text=Überblick lines=1
+244 147 770 32	text=Bereiche konnten nicht geladen werden. Zum Aktualisieren ziehen. lines=1
+28 147 118 32	text=Überblick lines=1
+# germanLight
+0 0 402 874	id=insights.page.overview role=other
+16 74 125 41	id=insights.page.header.title.overview role=staticText label=Insights heading=True
+0 176 402 698	id=insights.page role=other
+16 258 370 201	id=insights.correlations.discovery.loadFailed role=other
+127 317 147 20	role=staticText label=Konnte nicht laden heading=True
+32 346 338 38	role=staticText label=Die Zusammenhänge in deinen Daten konnten nicht geladen werden.
+41 396 320 48	id=async.list.error.retry role=button label=Erneut versuchen actionable=True
+16 476 370 82	id=insights.timeline.entry role=button label=Zeitleiste, Erkrankungen, Medikamente und Werte auf einer Zeitachse actionable=True
+16 192 370 46	id=hl.errorBanner role=other label=Fehler value=Das hat gerade nicht geklappt. Versuch es später noch einmal. actions=['Erneut versuchen']
+0 126 402 50	id=insights.tabStrip role=other
+16 134 93 34	id=insights.tabStrip.pill.overview role=button label=Überblick actionable=True selected=True
+117 135 43 32	id=insights.tabStrip.customize role=button label=Tab-Leiste anpassen actionable=True
+180 142 455 18	role=staticText label=Bereiche konnten nicht geladen werden. Zum Aktualisieren ziehen.
+16 74 125 41	text=Insights
+16 74 125 41	text=Insights lines=1
+127 317 147 20	text=Konnte nicht laden lines=1
+32 346 338 38	text=Die Zusammenhänge in deinen Daten konnten nicht geladen werden. lines=2
+144 410 140 20	text=Erneut versuchen lines=1
+70 492 65 18	text=Zeitleiste lines=1
+70 512 277 30	text=Erkrankungen, Medikamente und Werte auf einer Zeitachse lines=2
+57 200 190 30	text=Das hat gerade nicht geklappt. Versuch es später noch einmal. lines=2
+262 204 104 14	text=Erneut versuchen lines=1
+28 142 69 18	text=Überblick lines=1
+180 142 455 18	text=Bereiche konnten nicht geladen werden. Zum Aktualisieren ziehen. lines=1
+28 142 69 18	text=Überblick lines=1
+# koreanLight
+0 0 402 874	id=insights.page.overview role=other
+16 74 126 50	id=insights.page.header.title.overview role=staticText label=인사이트 heading=True
+0 186 402 688	id=insights.page role=other
+16 272 370 190	id=insights.correlations.discovery.loadFailed role=other
+152 331 98 25	role=staticText label=불러오지 못함 heading=True
+80 364 243 22	role=staticText label=내 데이터 속 관계를 불러오지 못했어요.
+41 398 320 48	id=async.list.error.retry role=button label=다시 시도 actionable=True
+16 478 370 76	id=insights.timeline.entry role=button label=타임라인, 질환, 약, 수치를 하나의 시간 축에 actionable=True
+16 202 370 50	id=hl.errorBanner role=other label=오류 value=지금은 되지 않았어요. 나중에 다시 시도해 주세요. actions=['다시 시도']
+0 132 402 54	id=insights.tabStrip role=other
+16 140 52 38	id=insights.tabStrip.pill.overview role=button label=개요 actionable=True selected=True
+76 143 43 32	id=insights.tabStrip.customize role=button label=탭 막대 맞춤 설정 actionable=True
+139 148 364 22	role=staticText label=섹션을 불러오지 못했어요. 아래로 당겨 새로 고침해 주세요.
+16 74 126 50	text=인사이트
+16 74 126 50	text=인사이트 lines=1
+152 331 98 25	text=불러오지 못함 lines=1
+80 364 243 22	text=내 데이터 속 관계를 불러오지 못했어요. lines=1
+181 409 67 25	text=다시 시도 lines=1
+70 495 55 22	text=타임라인 lines=1
+70 519 170 18	text=질환, 약, 수치를 하나의 시간 축에 lines=1
+57 210 245 34	text=지금은 되지 않았어요. 나중에 다시 시도해 주세요. lines=2
+317 214 49 18	text=다시 시도 lines=1
+28 148 28 22	text=개요 lines=1
+139 148 364 22	text=섹션을 불러오지 못했어요. 아래로 당겨 새로 고침해 주세요. lines=1
+28 148 28 22	text=개요 lines=1

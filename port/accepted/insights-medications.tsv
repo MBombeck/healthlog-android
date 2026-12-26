@@ -1,0 +1,160 @@
+# englishDark
+16 128 193 41	id=insights.page.header.title.medications role=staticText label=Medications heading=True
+342 128 44 44	id=insights.medications.info role=button label=About Medications actionable=True
+16 188 370 149	id=insights.medications.card.lis role=button label=7-day compliance: 93 percent, 30-day compliance: 93 percent actionable=True
+16 353 370 149	id=insights.medications.card.nap role=button label=7-day compliance: 58 percent, 30-day compliance: 58 percent actionable=True
+16 517 370 149	id=insights.medications.card.tru role=button label=7-day compliance: 100 percent, 30-day compliance: 100 percent actionable=True
+16 682 370 69	id=insights.medications.card.ibu role=button label=Ibuprofen 400 mg, As needed actionable=True
+16 767 370 69	id=insights.medications.card.vit role=button label=Vitamin D3 1000 IE, Vitamins, as needed actionable=True
+16 851 370 149	id=insights.medications.card.hid role=button label=7-day compliance: 93 percent, 30-day compliance: 93 percent actionable=True
+16 62 44 44	id=BackButton role=button label=Back actionable=True
+16 128 193 41	text=Medications
+16 128 193 41	text=Medications lines=1
+32 204 124 20	text=Lisinopril 10 mg lines=1
+32 226 89 14	text=Blood pressure lines=1
+32 253 126 18	text=7-day compliance lines=1
+336 253 34 18	text=93% lines=1
+32 293 136 18	text=30-day compliance lines=1
+336 293 34 18	text=93% lines=1
+32 369 141 20	text=Naproxen 250 mg lines=1
+32 391 59 14	text=Pain relief lines=1
+32 417 126 18	text=7-day compliance lines=1
+336 417 34 18	text=58% lines=1
+32 457 136 18	text=30-day compliance lines=1
+336 457 34 18	text=58% lines=1
+32 533 120 20	text=Trulicity 1,5 mg lines=1
+32 556 52 14	text=Diabetes lines=1
+32 582 126 18	text=7-day compliance lines=1
+326 582 44 18	text=100% lines=1
+32 622 136 18	text=30-day compliance lines=1
+326 622 44 18	text=100% lines=1
+32 698 143 20	text=Ibuprofen 400 mg lines=1
+32 720 63 14	text=As needed lines=1
+32 783 149 20	text=Vitamin D3 1000 IE lines=1
+32 805 120 14	text=Vitamins, as needed lines=1
+32 867 158 20	text=Magnesium 300 mg lines=1
+32 890 71 14	text=Supplement lines=1
+32 916 126 18	text=7-day compliance lines=1
+336 916 34 18	text=93% lines=1
+32 956 136 18	text=30-day compliance lines=1
+336 956 34 18	text=93% lines=1
+# germanLargestFont
+16 128 259 49	id=insights.page.header.title.medications role=staticText label=Medikamente heading=True
+322 185 64 64	id=insights.medications.info role=button label=Info zu Medikamente actionable=True
+16 265 370 275	id=insights.medications.card.lis role=button label=7-Tage-Therapietreue: 93 Prozent, 30-Tage-Therapietreue: 93 Prozent actionable=True
+16 556 370 275	id=insights.medications.card.nap role=button label=7-Tage-Therapietreue: 58 Prozent, 30-Tage-Therapietreue: 58 Prozent actionable=True
+16 847 370 275	id=insights.medications.card.tru role=button label=7-Tage-Therapietreue: 100 Prozent, 30-Tage-Therapietreue: 100 Prozent actionable=True
+16 1137 370 97	id=insights.medications.card.ibu role=button label=Ibuprofen 400 mg, Bei Bedarf actionable=True
+16 1251 370 97	id=insights.medications.card.vit role=button label=Vitamin D3 1000 IE, Vitamine, bei Bedarf actionable=True
+16 1364 370 275	id=insights.medications.card.hid role=button label=7-Tage-Therapietreue: 93 Prozent, 30-Tage-Therapietreue: 93 Prozent actionable=True
+16 62 44 44	id=BackButton role=button label=Zurück actionable=True
+16 128 259 49	text=Medikamente
+16 128 259 49	text=Medikamente lines=1
+32 281 203 35	text=Lisinopril 10 mg lines=1
+32 318 179 29	text=Blutdrucksenker lines=1
+32 359 259 32	text=7-Tage-Therapietreue lines=1
+32 393 63 32	text=93 % lines=1
+32 447 278 32	text=30-Tage-Therapietreue lines=1
+32 482 63 32	text=93 % lines=1
+32 572 233 35	text=Naproxen 250 mg lines=1
+32 609 158 29	text=Schmerzmittel lines=1
+32 649 259 32	text=7-Tage-Therapietreue lines=1
+32 684 63 32	text=58 % lines=1
+32 738 278 32	text=30-Tage-Therapietreue lines=1
+32 772 63 32	text=58 % lines=1
+32 863 197 35	text=Trulicity 1,5 mg lines=1
+32 899 96 29	text=Diabetes lines=1
+32 940 259 32	text=7-Tage-Therapietreue lines=1
+32 974 80 32	text=100 % lines=1
+32 1029 278 32	text=30-Tage-Therapietreue lines=1
+32 1063 80 32	text=100 % lines=1
+32 1153 237 35	text=Ibuprofen 400 mg lines=1
+32 1190 113 29	text=Bei Bedarf lines=1
+32 1267 250 35	text=Vitamin D3 1000 IE lines=1
+32 1303 221 29	text=Vitamine, bei Bedarf lines=1
+32 1380 262 35	text=Magnesium 300 mg lines=1
+32 1417 223 29	text=Nahrungsergänzung lines=1
+32 1457 259 32	text=7-Tage-Therapietreue lines=1
+32 1492 63 32	text=93 % lines=1
+32 1546 278 32	text=30-Tage-Therapietreue lines=1
+32 1580 63 32	text=93 % lines=1
+# germanLight
+16 128 214 41	id=insights.page.header.title.medications role=staticText label=Medikamente heading=True
+342 128 44 44	id=insights.medications.info role=button label=Info zu Medikamente actionable=True
+16 188 370 149	id=insights.medications.card.lis role=button label=7-Tage-Therapietreue: 93 Prozent, 30-Tage-Therapietreue: 93 Prozent actionable=True
+16 353 370 149	id=insights.medications.card.nap role=button label=7-Tage-Therapietreue: 58 Prozent, 30-Tage-Therapietreue: 58 Prozent actionable=True
+16 517 370 149	id=insights.medications.card.tru role=button label=7-Tage-Therapietreue: 100 Prozent, 30-Tage-Therapietreue: 100 Prozent actionable=True
+16 682 370 69	id=insights.medications.card.ibu role=button label=Ibuprofen 400 mg, Bei Bedarf actionable=True
+16 767 370 69	id=insights.medications.card.vit role=button label=Vitamin D3 1000 IE, Vitamine, bei Bedarf actionable=True
+16 851 370 149	id=insights.medications.card.hid role=button label=7-Tage-Therapietreue: 93 Prozent, 30-Tage-Therapietreue: 93 Prozent actionable=True
+16 62 44 44	id=BackButton role=button label=Zurück actionable=True
+16 128 214 41	text=Medikamente
+16 128 214 41	text=Medikamente lines=1
+32 204 124 20	text=Lisinopril 10 mg lines=1
+32 226 97 14	text=Blutdrucksenker lines=1
+32 253 154 18	text=7-Tage-Therapietreue lines=1
+333 253 37 18	text=93 % lines=1
+32 293 164 18	text=30-Tage-Therapietreue lines=1
+333 293 37 18	text=93 % lines=1
+32 369 141 20	text=Naproxen 250 mg lines=1
+32 391 85 14	text=Schmerzmittel lines=1
+32 417 154 18	text=7-Tage-Therapietreue lines=1
+333 417 37 18	text=58 % lines=1
+32 457 164 18	text=30-Tage-Therapietreue lines=1
+333 457 37 18	text=58 % lines=1
+32 533 120 20	text=Trulicity 1,5 mg lines=1
+32 556 52 14	text=Diabetes lines=1
+32 582 154 18	text=7-Tage-Therapietreue lines=1
+324 582 46 18	text=100 % lines=1
+32 622 164 18	text=30-Tage-Therapietreue lines=1
+324 622 46 18	text=100 % lines=1
+32 698 143 20	text=Ibuprofen 400 mg lines=1
+32 720 62 14	text=Bei Bedarf lines=1
+32 783 149 20	text=Vitamin D3 1000 IE lines=1
+32 805 120 14	text=Vitamine, bei Bedarf lines=1
+32 867 158 20	text=Magnesium 300 mg lines=1
+32 890 120 14	text=Nahrungsergänzung lines=1
+32 916 154 18	text=7-Tage-Therapietreue lines=1
+333 916 37 18	text=93 % lines=1
+32 956 164 18	text=30-Tage-Therapietreue lines=1
+333 956 37 18	text=93 % lines=1
+# koreanLight
+16 128 63 50	id=insights.page.header.title.medications role=staticText label=복약 heading=True
+342 128 44 44	id=insights.medications.info role=button label=복약 정보 actionable=True
+16 194 370 160	id=insights.medications.card.lis role=button label=7일 복약 순응도: 93퍼센트, 30일 복약 순응도: 93퍼센트 actionable=True
+16 370 370 160	id=insights.medications.card.nap role=button label=7일 복약 순응도: 58퍼센트, 30일 복약 순응도: 58퍼센트 actionable=True
+16 546 370 160	id=insights.medications.card.tru role=button label=7일 복약 순응도: 100퍼센트, 30일 복약 순응도: 100퍼센트 actionable=True
+16 723 370 72	id=insights.medications.card.ibu role=button label=Ibuprofen 400 mg, 필요시 actionable=True
+16 811 370 72	id=insights.medications.card.vit role=button label=Vitamin D3 1000 IE, 비타민, 필요시 actionable=True
+16 899 370 160	id=insights.medications.card.hid role=button label=7일 복약 순응도: 93퍼센트, 30일 복약 순응도: 93퍼센트 actionable=True
+16 62 44 44	id=BackButton role=button label=뒤로 actionable=True
+16 128 63 50	text=복약
+16 128 63 50	text=복약 lines=1
+32 210 124 20	text=Lisinopril 10 mg lines=1
+32 232 23 18	text=혈압 lines=1
+32 262 99 22	text=7일 복약 순응도 lines=1
+336 265 34 18	text=93% lines=1
+32 306 109 22	text=30일 복약 순응도 lines=1
+336 309 34 18	text=93% lines=1
+32 386 141 20	text=Naproxen 250 mg lines=1
+32 408 23 18	text=진통 lines=1
+32 438 99 22	text=7일 복약 순응도 lines=1
+336 441 34 18	text=58% lines=1
+32 482 109 22	text=30일 복약 순응도 lines=1
+336 485 34 18	text=58% lines=1
+32 562 120 20	text=Trulicity 1,5 mg lines=1
+32 585 23 18	text=당뇨 lines=1
+32 615 99 22	text=7일 복약 순응도 lines=1
+326 618 44 18	text=100% lines=1
+32 659 109 22	text=30일 복약 순응도 lines=1
+326 662 44 18	text=100% lines=1
+32 739 143 20	text=Ibuprofen 400 mg lines=1
+32 761 34 18	text=필요시 lines=1
+32 827 149 20	text=Vitamin D3 1000 IE lines=1
+32 849 75 18	text=비타민, 필요시 lines=1
+32 915 158 20	text=Magnesium 300 mg lines=1
+32 938 34 18	text=보충제 lines=1
+32 968 99 22	text=7일 복약 순응도 lines=1
+336 971 34 18	text=93% lines=1
+32 1012 109 22	text=30일 복약 순응도 lines=1
+336 1015 34 18	text=93% lines=1

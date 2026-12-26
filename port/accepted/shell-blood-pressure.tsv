@@ -1,7 +1,18 @@
 # englishDark
-16 128 235 41	id=insights.page.header.title.bloodPressure role=staticText label=Blood pressure heading=True
-342 128 44 44	id=insights.metric.info.bloodPressure role=button label=About Blood pressure actionable=True
-32 464 338 44	role=button label=Show all measurements, No entries actionable=True
+-402 0 402 874	id=insights.page.overview role=other
+-386 74 125 41	id=insights.page.header.title.overview role=staticText label=Insights heading=True
+-402 176 402 698	id=insights.page role=other
+-386 250 370 82	id=insights.timeline.entry role=button label=Timeline, Conditions, medications and values on one time axis actionable=True
+-386 192 370 38	id=hl.errorBanner role=other label=Error value=not found actions=['Try again']
+0 0 402 874	id=insights.page.bloodPressure role=other
+16 74 235 41	id=insights.page.header.title.bloodPressure role=staticText label=Blood pressure heading=True
+342 74 44 44	id=insights.metric.info.bloodPressure role=button label=About Blood pressure actionable=True
+16 250 370 233	id=chart.card.failed role=other
+148 325 105 20	role=staticText label=Couldn’t load heading=True
+48 354 306 38	role=staticText label=Something went wrong while loading. Check your connection and try again.
+48 404 306 48	id=async.list.error.retry role=button label=Try again actionable=True
+32 508 338 44	role=button label=Show all measurements, No entries actionable=True
+16 192 370 38	id=hl.errorBanner role=other label=Error value=not found actions=['Try again']
 45 739 312 44	id=hl.periodBar role=other label=Select time range
 45 739 52 44	role=button label=Day actionable=True
 97 739 52 44	role=button label=Week actionable=True
@@ -9,42 +20,100 @@
 201 739 52 44	role=button label=6 months actionable=True
 253 739 52 44	role=button label=Year actionable=True
 305 739 52 44	role=button label=All data actionable=True
-16 62 44 44	id=BackButton role=button label=Back actionable=True
+0 126 402 50	id=insights.tabStrip role=other
+16 134 92 34	id=insights.tabStrip.pill.overview role=button label=Overview actionable=True
+116 134 132 34	id=insights.tabStrip.pill.bloodPressure role=button label=Blood pressure actionable=True selected=True
+256 135 43 32	id=insights.tabStrip.customize role=button label=Customize tab strip actionable=True
 25 795 77 53	id=house role=button label=Home actionable=True
 94 795 77 53	id=pills role=button label=Meds actionable=True
 163 795 77 53	id=plus.circle role=button label=Add measurement actionable=True
 231 795 77 53	id=sparkles role=button label=Insights actionable=True selected=True
 300 795 77 53	id=ellipsis role=button label=More actionable=True
-16 128 235 41	text=Blood pressure
-16 128 235 41	text=Blood pressure lines=1
-32 469 167 18	text=Show all measurements lines=1
-32 489 58 14	text=No entries lines=1
+-386 74 125 41	text=Insights
+-386 74 125 41	text=Insights lines=1
+-332 266 60 18	text=Timeline lines=1
+-332 286 277 30	text=Conditions, medications and values on one time axis lines=2
+-345 200 55 14	text=not found lines=1
+-91 204 55 14	text=Try again lines=1
+16 74 235 41	text=Blood pressure
+16 74 235 41	text=Blood pressure lines=1
+148 325 105 20	text=Couldn’t load lines=1
+48 354 306 38	text=Something went wrong while loading. Check your connection and try again. lines=2
+177 418 74 20	text=Try again lines=1
+32 513 167 18	text=Show all measurements lines=1
+32 533 58 14	text=No entries lines=1
+57 200 55 14	text=not found lines=1
+311 204 55 14	text=Try again lines=1
 66 752 11 18	text=D lines=1
 116 752 15 18	text=W lines=1
 168 752 14 18	text=M lines=1
 215 752 23 18	text=6M lines=1
 274 752 10 18	text=Y lines=1
 322 752 18 18	text=All lines=1
+28 142 68 18	text=Overview lines=1
+128 142 108 18	text=Blood pressure lines=1
+28 142 68 18	text=Overview lines=1
+128 142 108 18	text=Blood pressure lines=1
 # germanLargestFont
-16 128 184 49	id=insights.page.header.title.bloodPressure role=staticText label=Blutdruck heading=True
-322 185 64 64	id=insights.metric.info.bloodPressure role=button label=Info zu Blutdruck actionable=True
-32 541 338 63	role=button label=Alle Messungen anzeigen, Keine Einträge actionable=True
+-402 0 402 874	id=insights.page.overview role=other
+-386 74 151 49	id=insights.page.header.title.overview role=staticText label=Insights heading=True
+-402 196 402 678	id=insights.page role=other
+-386 332 370 210	id=insights.timeline.entry role=button label=Zeitleiste, Erkrankungen, Medikamente und Werte auf einer Zeitachse actionable=True
+-386 212 370 100	id=hl.errorBanner role=other label=Fehler value=not found actions=['Erneut versuchen']
+0 0 402 874	id=insights.page.bloodPressure role=other
+16 74 184 49	id=insights.page.header.title.bloodPressure role=staticText label=Blutdruck heading=True
+322 131 64 64	id=insights.metric.info.bloodPressure role=button label=Info zu Blutdruck actionable=True
+16 404 370 350	id=chart.card.failed role=other
+79 479 245 35	role=staticText label=Konnte nicht laden heading=True
+48 521 306 140	role=staticText label=Beim Laden ist etwas schiefgelaufen. Prüfe deine Verbindung und versuche es erneut.
+48 674 306 48	id=async.list.error.retry role=button label=Erneut versuchen actionable=True
+32 778 338 63	role=button label=Alle Messungen anzeigen, Keine Einträge actionable=True
+16 284 370 100	id=hl.errorBanner role=other label=Fehler value=not found actions=['Erneut versuchen']
 147 740 107 35	role=button label=Zeitraum value=Monat actionable=True
-16 62 44 44	id=BackButton role=button label=Zurück actionable=True
+0 203 402 64	id=insights.tabStrip role=other
+16 211 142 48	id=insights.tabStrip.pill.overview role=button label=Überblick actionable=True
+166 211 143 48	id=insights.tabStrip.pill.bloodPressure role=button label=Blutdruck actionable=True selected=True
+316 213 58 44	id=insights.tabStrip.customize role=button label=Tab-Leiste anpassen actionable=True
 25 795 77 53	id=house role=button label=Dashboard actionable=True
 94 795 77 53	id=pills role=button label=Medikamente actionable=True
 163 795 77 53	id=plus.circle role=button label=Messwert erfassen actionable=True
 231 795 77 53	id=sparkles role=button label=Insights actionable=True selected=True
 300 795 77 53	id=ellipsis role=button label=Mehr actionable=True
-16 128 184 49	text=Blutdruck
-16 128 184 49	text=Blutdruck lines=1
-32 541 305 32	text=Alle Messungen anzeigen lines=1
-32 576 149 29	text=Keine Einträge lines=1
+-386 74 151 49	text=Insights
+-386 74 151 49	text=Insights lines=1
+-370 398 110 32	text=Zeitleiste lines=1
+-370 433 307 93	text=Erkrankungen, Medikamente und Werte auf einer Zeitachse lines=3
+-330 220 99 29	text=not found lines=1
+-297 267 192 29	text=Erneut versuchen lines=1
+16 74 184 49	text=Blutdruck
+16 74 184 49	text=Blutdruck lines=1
+79 479 245 35	text=Konnte nicht laden lines=1
+48 521 306 140	text=Beim Laden ist etwas schiefgelaufen. Prüfe deine Verbindung und versuche es erneut. lines=4
+105 680 231 35	text=Erneut versuchen lines=1
+32 778 305 32	text=Alle Messungen anzeigen lines=1
+32 812 149 29	text=Keine Einträge lines=1
+72 292 99 29	text=not found lines=1
+105 339 192 29	text=Erneut versuchen lines=1
 147 740 79 35	text=Monat lines=1
+28 219 118 32	text=Überblick lines=1
+178 219 119 32	text=Blutdruck lines=1
+28 219 118 32	text=Überblick lines=1
+178 219 119 32	text=Blutdruck lines=1
 # germanLight
-16 128 151 41	id=insights.page.header.title.bloodPressure role=staticText label=Blutdruck heading=True
-342 128 44 44	id=insights.metric.info.bloodPressure role=button label=Info zu Blutdruck actionable=True
-32 464 338 44	role=button label=Alle Messungen anzeigen, Keine Einträge actionable=True
+-402 0 402 874	id=insights.page.overview role=other
+-386 74 125 41	id=insights.page.header.title.overview role=staticText label=Insights heading=True
+-402 176 402 698	id=insights.page role=other
+-386 250 370 82	id=insights.timeline.entry role=button label=Zeitleiste, Erkrankungen, Medikamente und Werte auf einer Zeitachse actionable=True
+-386 192 370 38	id=hl.errorBanner role=other label=Fehler value=not found actions=['Erneut versuchen']
+0 0 402 874	id=insights.page.bloodPressure role=other
+16 74 151 41	id=insights.page.header.title.bloodPressure role=staticText label=Blutdruck heading=True
+342 74 44 44	id=insights.metric.info.bloodPressure role=button label=Info zu Blutdruck actionable=True
+16 250 370 233	id=chart.card.failed role=other
+127 325 147 20	role=staticText label=Konnte nicht laden heading=True
+48 354 306 38	role=staticText label=Beim Laden ist etwas schiefgelaufen. Prüfe deine Verbindung und versuche es erneut.
+48 404 306 48	id=async.list.error.retry role=button label=Erneut versuchen actionable=True
+32 508 338 44	role=button label=Alle Messungen anzeigen, Keine Einträge actionable=True
+16 192 370 38	id=hl.errorBanner role=other label=Fehler value=not found actions=['Erneut versuchen']
 45 739 312 44	id=hl.periodBar role=other label=Zeitraum auswählen
 45 739 52 44	role=button label=Tag actionable=True
 97 739 52 44	role=button label=Woche actionable=True
@@ -52,26 +121,55 @@
 201 739 52 44	role=button label=6 Monate actionable=True
 253 739 52 44	role=button label=Jahr actionable=True
 305 739 52 44	role=button label=Alle Daten actionable=True
-16 62 44 44	id=BackButton role=button label=Zurück actionable=True
+0 126 402 50	id=insights.tabStrip role=other
+16 134 93 34	id=insights.tabStrip.pill.overview role=button label=Überblick actionable=True
+117 134 93 34	id=insights.tabStrip.pill.bloodPressure role=button label=Blutdruck actionable=True selected=True
+218 135 43 32	id=insights.tabStrip.customize role=button label=Tab-Leiste anpassen actionable=True
 25 795 77 53	id=house role=button label=Dashboard actionable=True
 94 795 77 53	id=pills role=button label=Medikamente actionable=True
 163 795 77 53	id=plus.circle role=button label=Messwert erfassen actionable=True
 231 795 77 53	id=sparkles role=button label=Insights actionable=True selected=True
 300 795 77 53	id=ellipsis role=button label=Mehr actionable=True
-16 128 151 41	text=Blutdruck
-16 128 151 41	text=Blutdruck lines=1
-32 469 181 18	text=Alle Messungen anzeigen lines=1
-32 489 81 14	text=Keine Einträge lines=1
+-386 74 125 41	text=Insights
+-386 74 125 41	text=Insights lines=1
+-332 266 65 18	text=Zeitleiste lines=1
+-332 286 277 30	text=Erkrankungen, Medikamente und Werte auf einer Zeitachse lines=2
+-345 200 55 14	text=not found lines=1
+-140 204 104 14	text=Erneut versuchen lines=1
+16 74 151 41	text=Blutdruck
+16 74 151 41	text=Blutdruck lines=1
+127 325 147 20	text=Konnte nicht laden lines=1
+48 354 306 38	text=Beim Laden ist etwas schiefgelaufen. Prüfe deine Verbindung und versuche es erneut. lines=2
+144 418 140 20	text=Erneut versuchen lines=1
+32 513 181 18	text=Alle Messungen anzeigen lines=1
+32 533 81 14	text=Keine Einträge lines=1
+57 200 55 14	text=not found lines=1
+262 204 104 14	text=Erneut versuchen lines=1
 66 752 10 18	text=T lines=1
 116 752 15 18	text=W lines=1
 168 752 14 18	text=M lines=1
 215 752 23 18	text=6M lines=1
 275 752 9 18	text=J lines=1
 318 752 27 18	text=Alle lines=1
+28 142 69 18	text=Überblick lines=1
+129 142 69 18	text=Blutdruck lines=1
+28 142 69 18	text=Überblick lines=1
+129 142 69 18	text=Blutdruck lines=1
 # koreanLight
-16 128 63 50	id=insights.page.header.title.bloodPressure role=staticText label=혈압 heading=True
-342 128 44 44	id=insights.metric.info.bloodPressure role=button label=혈압 정보 actionable=True
-32 470 338 44	role=button label=모든 측정값 보기, 기록 없음 actionable=True
+-402 0 402 874	id=insights.page.overview role=other
+-386 74 126 50	id=insights.page.header.title.overview role=staticText label=인사이트 heading=True
+-402 186 402 688	id=insights.page role=other
+-386 264 370 76	id=insights.timeline.entry role=button label=타임라인, 질환, 약, 수치를 하나의 시간 축에 actionable=True
+-386 202 370 42	id=hl.errorBanner role=other label=오류 value=not found actions=['다시 시도']
+0 0 402 874	id=insights.page.bloodPressure role=other
+16 74 63 50	id=insights.page.header.title.bloodPressure role=staticText label=혈압 heading=True
+342 74 44 44	id=insights.metric.info.bloodPressure role=button label=혈압 정보 actionable=True
+16 264 370 242	id=chart.card.failed role=other
+152 339 98 25	role=staticText label=불러오지 못함 heading=True
+48 372 306 42	role=staticText label=불러오는 중에 문제가 발생했어요. 연결을 확인하고 다시 시도해 주세요.
+48 426 306 48	id=async.list.error.retry role=button label=다시 시도 actionable=True
+32 530 338 44	role=button label=모든 측정값 보기, 기록 없음 actionable=True
+16 202 370 42	id=hl.errorBanner role=other label=오류 value=not found actions=['다시 시도']
 45 739 312 44	id=hl.periodBar role=other label=기간 선택
 45 739 52 44	role=button label=일 actionable=True
 97 739 52 44	role=button label=주 actionable=True
@@ -79,19 +177,37 @@
 201 739 52 44	role=button label=6개월 actionable=True
 253 739 52 44	role=button label=연도 actionable=True
 305 739 52 44	role=button label=전체 데이터 actionable=True
-16 62 44 44	id=BackButton role=button label=뒤로 actionable=True
+0 132 402 54	id=insights.tabStrip role=other
+16 140 52 38	id=insights.tabStrip.pill.overview role=button label=개요 actionable=True
+76 140 52 38	id=insights.tabStrip.pill.bloodPressure role=button label=혈압 actionable=True selected=True
+136 143 43 32	id=insights.tabStrip.customize role=button label=탭 막대 맞춤 설정 actionable=True
 25 795 77 53	id=house role=button label=홈 actionable=True
 94 795 77 53	id=pills role=button label=약 actionable=True
 163 795 77 53	id=plus.circle role=button label=측정값 추가 actionable=True
 231 795 77 53	id=sparkles role=button label=인사이트 actionable=True selected=True
 300 795 77 53	id=ellipsis role=button label=더 보기 actionable=True
-16 128 63 50	text=혈압
-16 128 63 50	text=혈압 lines=1
-32 471 105 22	text=모든 측정값 보기 lines=1
-32 495 48 18	text=기록 없음 lines=1
+-386 74 126 50	text=인사이트
+-386 74 126 50	text=인사이트 lines=1
+-332 281 55 22	text=타임라인 lines=1
+-332 305 170 18	text=질환, 약, 수치를 하나의 시간 축에 lines=1
+-345 210 55 14	text=not found lines=1
+-85 214 49 18	text=다시 시도 lines=1
+16 74 63 50	text=혈압
+16 74 63 50	text=혈압 lines=1
+152 339 98 25	text=불러오지 못함 lines=1
+48 372 306 42	text=불러오는 중에 문제가 발생했어요. 연결을 확인하고 다시 시도해 주세요. lines=2
+181 437 67 25	text=다시 시도 lines=1
+32 531 105 22	text=모든 측정값 보기 lines=1
+32 555 48 18	text=기록 없음 lines=1
+57 210 55 14	text=not found lines=1
+317 214 49 18	text=다시 시도 lines=1
 64 750 14 22	text=일 lines=1
 116 752 15 18	text=W lines=1
 168 752 14 18	text=M lines=1
 215 752 23 18	text=6M lines=1
 272 750 14 22	text=년 lines=1
 317 750 28 22	text=전체 lines=1
+28 148 28 22	text=개요 lines=1
+88 148 28 22	text=혈압 lines=1
+28 148 28 22	text=개요 lines=1
+88 148 28 22	text=혈압 lines=1

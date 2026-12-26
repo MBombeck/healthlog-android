@@ -1,0 +1,204 @@
+# englishDark
+0 0 402 874	id=settings.insights.customize role=other
+16 136 370 15	role=staticText label=Sections heading=True
+32 167 338 44	id=settings.insights.row.overview.pinned role=staticText label=Overview
+32 227 282 44	id=settings.insights.toggle.blood-pressure role=switch label=Blood pressure value=1 actionable=True
+32 287 282 44	id=settings.insights.toggle.weight role=switch label=Weight value=1 actionable=True
+32 347 282 44	id=settings.insights.toggle.pulse role=switch label=Pulse value=1 actionable=True
+32 407 282 44	id=settings.insights.toggle.sleep role=switch label=Sleep value=1 actionable=True
+32 467 282 44	id=settings.insights.toggle.mood role=switch label=Mood value=1 actionable=True
+32 527 282 44	id=settings.insights.toggle.medications role=switch label=Compliance value=1 actionable=True
+32 587 282 44	id=settings.insights.toggle.resting-pulse role=switch label=Resting heart rate value=1 actionable=True
+32 647 282 44	id=settings.insights.toggle.steps role=switch label=Steps value=1 actionable=True
+32 707 338 30	role=staticText label=Hidden tabs leave the strip and their page. Tabs without data stay hidden even when enabled.
+16 762 370 15	role=staticText label=Overview sections heading=True
+32 793 282 44	id=settings.insights.section.wellness-scores role=switch label=Your health scores value=1 actionable=True
+32 853 282 44	id=settings.insights.section.daily-briefing role=switch label=Daily briefing value=1 actionable=True
+32 913 282 44	id=settings.insights.section.vitals role=switch label=Vitals value=1 actionable=True
+32 973 282 44	id=settings.insights.section.trends role=switch label=Trends value=1 actionable=True
+32 1033 282 44	id=settings.insights.section.cycle-summary role=switch label=Cycle summary value=1 actionable=True
+32 1093 282 44	id=settings.insights.section.signals role=switch label=Signals of the day value=1 actionable=True
+32 1153 282 44	id=settings.insights.section.rhythm-events role=switch label=Heart rhythm events value=1 actionable=True
+32 1213 282 44	id=settings.insights.section.health-status role=switch label=Health status value=1 actionable=True
+32 1273 282 44	id=settings.insights.section.breathing role=switch label=Breathing during sleep value=1 actionable=True
+32 1333 282 44	id=settings.insights.section.labs-changes role=switch label=Lab changes value=1 actionable=True
+32 1409 338 44	role=button label=Reset to default actionable=True
+134 74 134 20	role=staticText label=Insights sections heading=True
+16 62 44 44	id=BackButton role=button label=Back actionable=True
+16 136 370 15	text=Sections lines=1
+32 180 67 18	text=Overview lines=1
+32 240 106 18	text=Blood pressure lines=1
+32 300 50 18	text=Weight lines=1
+32 360 39 18	text=Pulse lines=1
+32 420 40 18	text=Sleep lines=1
+32 480 40 18	text=Mood lines=1
+32 540 84 18	text=Compliance lines=1
+32 600 126 18	text=Resting heart rate lines=1
+32 660 40 18	text=Steps lines=1
+32 707 338 30	text=Hidden tabs leave the strip and their page. Tabs without data stay hidden even when enabled. lines=2
+16 762 370 15	text=Overview sections lines=1
+32 806 131 18	text=Your health scores lines=1
+32 866 94 18	text=Daily briefing lines=1
+32 926 40 18	text=Vitals lines=1
+32 986 49 18	text=Trends lines=1
+32 1046 110 18	text=Cycle summary lines=1
+32 1106 126 18	text=Signals of the day lines=1
+32 1166 144 18	text=Heart rhythm events lines=1
+32 1226 93 18	text=Health status lines=1
+32 1286 159 18	text=Breathing during sleep lines=1
+32 1346 90 18	text=Lab changes lines=1
+32 1422 111 18	text=Reset to default lines=1
+134 74 134 20	text=Insights sections lines=1
+# germanLargestFont
+0 0 402 874	id=settings.insights.customize role=other
+16 136 370 30	role=staticText label=Bereiche heading=True
+32 182 338 44	id=settings.insights.row.overview.pinned role=staticText label=Überblick
+32 242 282 44	id=settings.insights.toggle.blood-pressure role=switch label=Blutdruck value=1 actionable=True
+32 302 282 44	id=settings.insights.toggle.weight role=switch label=Gewicht value=1 actionable=True
+32 362 282 44	id=settings.insights.toggle.pulse role=switch label=Puls value=1 actionable=True
+32 422 282 44	id=settings.insights.toggle.sleep role=switch label=Schlaf value=1 actionable=True
+32 482 282 44	id=settings.insights.toggle.mood role=switch label=Stimmung value=1 actionable=True
+32 542 282 44	id=settings.insights.toggle.medications role=switch label=Therapietreue value=1 actionable=True
+32 602 282 44	id=settings.insights.toggle.resting-pulse role=switch label=Ruhepuls value=1 actionable=True
+32 662 282 44	id=settings.insights.toggle.steps role=switch label=Schritte value=1 actionable=True
+32 722 338 157	role=staticText label=Ausgeblendete Tabs verschwinden aus der Leiste und von ihrer Seite. Tabs ohne Daten bleiben ausgeblendet, auch wenn sie aktiviert sind.
+16 902 370 30	role=staticText label=Bereiche der Übersicht heading=True
+32 948 282 104	id=settings.insights.section.wellness-scores role=switch label=Deine Gesundheitswerte value=1 actionable=True
+32 1068 282 68	id=settings.insights.section.daily-briefing role=switch label=Tägliches Briefing value=1 actionable=True
+32 1153 282 44	id=settings.insights.section.vitals role=switch label=Vitalwerte value=1 actionable=True
+32 1213 282 44	id=settings.insights.section.trends role=switch label=Trends value=1 actionable=True
+32 1273 282 44	id=settings.insights.section.cycle-summary role=switch label=Zyklus-Übersicht value=1 actionable=True
+32 1333 282 68	id=settings.insights.section.signals role=switch label=Signale des Tages value=1 actionable=True
+32 1417 282 68	id=settings.insights.section.rhythm-events role=switch label=Herzrhythmus-Ereignisse value=1 actionable=True
+32 1501 282 68	id=settings.insights.section.health-status role=switch label=Gesundheitsstatus value=1 actionable=True
+32 1586 282 68	id=settings.insights.section.breathing role=switch label=Atmung im Schlaf value=1 actionable=True
+32 1670 282 68	id=settings.insights.section.labs-changes role=switch label=Laborveränderungen value=1 actionable=True
+32 1770 338 44	role=button label=Auf Standard zurücksetzen actionable=True
+131 74 141 20	role=staticText label=Insights-Bereiche heading=True
+16 62 44 44	id=BackButton role=button label=Zurück actionable=True
+16 136 370 30	text=Bereiche lines=1
+32 188 115 32	text=Überblick lines=1
+32 248 116 32	text=Blutdruck lines=1
+32 308 99 32	text=Gewicht lines=1
+32 368 51 32	text=Puls lines=1
+32 428 76 32	text=Schlaf lines=1
+32 488 124 32	text=Stimmung lines=1
+32 548 167 32	text=Therapietreue lines=1
+32 608 112 32	text=Ruhepuls lines=1
+32 668 93 32	text=Schritte lines=1
+32 722 338 157	text=Ausgeblendete Tabs verschwinden aus der Leiste und von ihrer Seite. Tabs ohne Daten bleiben ausgeblendet, auch wenn sie aktiviert sind. lines=5
+16 902 370 30	text=Bereiche der Übersicht lines=1
+32 948 209 104	text=Deine Gesundheitswerte lines=3
+32 1068 209 68	text=Tägliches Briefing lines=2
+32 1159 121 32	text=Vitalwerte lines=1
+32 1219 82 32	text=Trends lines=1
+32 1279 207 32	text=Zyklus-Übersicht lines=1
+32 1333 209 68	text=Signale des Tages lines=2
+32 1417 209 68	text=Herzrhythmus-Ereignisse lines=2
+32 1501 209 68	text=Gesundheitsstatus lines=2
+32 1586 209 68	text=Atmung im Schlaf lines=2
+32 1670 209 68	text=Laborveränderungen lines=2
+32 1776 325 32	text=Auf Standard zurücksetzen lines=1
+131 74 141 20	text=Insights-Bereiche lines=1
+# germanLight
+0 0 402 874	id=settings.insights.customize role=other
+16 136 370 15	role=staticText label=Bereiche heading=True
+32 167 338 44	id=settings.insights.row.overview.pinned role=staticText label=Überblick
+32 227 282 44	id=settings.insights.toggle.blood-pressure role=switch label=Blutdruck value=1 actionable=True
+32 287 282 44	id=settings.insights.toggle.weight role=switch label=Gewicht value=1 actionable=True
+32 347 282 44	id=settings.insights.toggle.pulse role=switch label=Puls value=1 actionable=True
+32 407 282 44	id=settings.insights.toggle.sleep role=switch label=Schlaf value=1 actionable=True
+32 467 282 44	id=settings.insights.toggle.mood role=switch label=Stimmung value=1 actionable=True
+32 527 282 44	id=settings.insights.toggle.medications role=switch label=Therapietreue value=1 actionable=True
+32 587 282 44	id=settings.insights.toggle.resting-pulse role=switch label=Ruhepuls value=1 actionable=True
+32 647 282 44	id=settings.insights.toggle.steps role=switch label=Schritte value=1 actionable=True
+32 707 338 46	role=staticText label=Ausgeblendete Tabs verschwinden aus der Leiste und von ihrer Seite. Tabs ohne Daten bleiben ausgeblendet, auch wenn sie aktiviert sind.
+16 778 370 15	role=staticText label=Bereiche der Übersicht heading=True
+32 809 282 44	id=settings.insights.section.wellness-scores role=switch label=Deine Gesundheitswerte value=1 actionable=True
+32 869 282 44	id=settings.insights.section.daily-briefing role=switch label=Tägliches Briefing value=1 actionable=True
+32 929 282 44	id=settings.insights.section.vitals role=switch label=Vitalwerte value=1 actionable=True
+32 989 282 44	id=settings.insights.section.trends role=switch label=Trends value=1 actionable=True
+32 1049 282 44	id=settings.insights.section.cycle-summary role=switch label=Zyklus-Übersicht value=1 actionable=True
+32 1109 282 44	id=settings.insights.section.signals role=switch label=Signale des Tages value=1 actionable=True
+32 1169 282 44	id=settings.insights.section.rhythm-events role=switch label=Herzrhythmus-Ereignisse value=1 actionable=True
+32 1229 282 44	id=settings.insights.section.health-status role=switch label=Gesundheitsstatus value=1 actionable=True
+32 1289 282 44	id=settings.insights.section.breathing role=switch label=Atmung im Schlaf value=1 actionable=True
+32 1349 282 44	id=settings.insights.section.labs-changes role=switch label=Laborveränderungen value=1 actionable=True
+32 1425 338 44	role=button label=Auf Standard zurücksetzen actionable=True
+131 74 141 20	role=staticText label=Insights-Bereiche heading=True
+16 62 44 44	id=BackButton role=button label=Zurück actionable=True
+16 136 370 15	text=Bereiche lines=1
+32 180 68 18	text=Überblick lines=1
+32 240 68 18	text=Blutdruck lines=1
+32 300 58 18	text=Gewicht lines=1
+32 360 30 18	text=Puls lines=1
+32 420 45 18	text=Schlaf lines=1
+32 480 71 18	text=Stimmung lines=1
+32 540 100 18	text=Therapietreue lines=1
+32 600 65 18	text=Ruhepuls lines=1
+32 660 55 18	text=Schritte lines=1
+32 707 338 46	text=Ausgeblendete Tabs verschwinden aus der Leiste und von ihrer Seite. Tabs ohne Daten bleiben ausgeblendet, auch wenn sie aktiviert sind. lines=3
+16 778 370 15	text=Bereiche der Übersicht lines=1
+32 822 173 18	text=Deine Gesundheitswerte lines=1
+32 882 127 18	text=Tägliches Briefing lines=1
+32 942 72 18	text=Vitalwerte lines=1
+32 1002 49 18	text=Trends lines=1
+32 1062 121 18	text=Zyklus-Übersicht lines=1
+32 1122 128 18	text=Signale des Tages lines=1
+32 1182 179 18	text=Herzrhythmus-Ereignisse lines=1
+32 1242 131 18	text=Gesundheitsstatus lines=1
+32 1302 124 18	text=Atmung im Schlaf lines=1
+32 1362 148 18	text=Laborveränderungen lines=1
+32 1438 192 18	text=Auf Standard zurücksetzen lines=1
+131 74 141 20	text=Insights-Bereiche lines=1
+# koreanLight
+0 0 402 874	id=settings.insights.customize role=other
+16 136 370 19	role=staticText label=섹션 heading=True
+32 171 338 44	id=settings.insights.row.overview.pinned role=staticText label=개요
+32 231 282 44	id=settings.insights.toggle.blood-pressure role=switch label=혈압 value=1 actionable=True
+32 291 282 44	id=settings.insights.toggle.weight role=switch label=체중 value=1 actionable=True
+32 351 282 44	id=settings.insights.toggle.pulse role=switch label=맥박 value=1 actionable=True
+32 411 282 44	id=settings.insights.toggle.sleep role=switch label=수면 value=1 actionable=True
+32 471 282 44	id=settings.insights.toggle.mood role=switch label=기분 value=1 actionable=True
+32 531 282 44	id=settings.insights.toggle.medications role=switch label=복약 순응도 value=1 actionable=True
+32 591 282 44	id=settings.insights.toggle.resting-pulse role=switch label=안정 시 심박수 value=1 actionable=True
+32 651 282 44	id=settings.insights.toggle.steps role=switch label=걸음 수 value=1 actionable=True
+32 711 338 34	role=staticText label=숨긴 탭은 탭 막대와 해당 페이지에서 사라져요. 데이터가 없는 탭은 켜 두어도 계속 숨겨져요.
+16 769 370 19	role=staticText label=개요 섹션 heading=True
+32 803 282 44	id=settings.insights.section.wellness-scores role=switch label=내 건강 점수 value=1 actionable=True
+32 863 282 44	id=settings.insights.section.daily-briefing role=switch label=오늘의 브리핑 value=1 actionable=True
+32 923 282 44	id=settings.insights.section.vitals role=switch label=바이탈 value=1 actionable=True
+32 983 282 44	id=settings.insights.section.trends role=switch label=추이 value=1 actionable=True
+32 1043 282 44	id=settings.insights.section.cycle-summary role=switch label=생리 주기 요약 value=1 actionable=True
+32 1103 282 44	id=settings.insights.section.signals role=switch label=오늘의 신호 value=1 actionable=True
+32 1163 282 44	id=settings.insights.section.rhythm-events role=switch label=심장 리듬 이벤트 value=1 actionable=True
+32 1223 282 44	id=settings.insights.section.health-status role=switch label=건강 상태 value=1 actionable=True
+32 1283 282 44	id=settings.insights.section.breathing role=switch label=수면 중 호흡 value=1 actionable=True
+32 1343 282 44	id=settings.insights.section.labs-changes role=switch label=검사 결과 변화 value=1 actionable=True
+32 1419 338 44	role=button label=기본값으로 되돌리기 actionable=True
+152 71 98 25	role=staticText label=Insights 섹션 heading=True
+16 62 44 44	id=BackButton role=button label=뒤로 actionable=True
+16 136 370 19	text=섹션 lines=1
+32 182 28 22	text=개요 lines=1
+32 242 28 22	text=혈압 lines=1
+32 302 28 22	text=체중 lines=1
+32 362 28 22	text=맥박 lines=1
+32 422 28 22	text=수면 lines=1
+32 482 28 22	text=기분 lines=1
+32 542 73 22	text=복약 순응도 lines=1
+32 602 91 22	text=안정 시 심박수 lines=1
+32 662 46 22	text=걸음 수 lines=1
+32 711 338 34	text=숨긴 탭은 탭 막대와 해당 페이지에서 사라져요. 데이터가 없는 탭은 켜 두어도 계속 숨겨져요. lines=2
+16 769 370 19	text=개요 섹션 lines=1
+32 814 77 22	text=내 건강 점수 lines=1
+32 874 87 22	text=오늘의 브리핑 lines=1
+32 934 42 22	text=바이탈 lines=1
+32 994 28 22	text=추이 lines=1
+32 1054 91 22	text=생리 주기 요약 lines=1
+32 1114 73 22	text=오늘의 신호 lines=1
+32 1174 105 22	text=심장 리듬 이벤트 lines=1
+32 1234 59 22	text=건강 상태 lines=1
+32 1294 77 22	text=수면 중 호흡 lines=1
+32 1354 91 22	text=검사 결과 변화 lines=1
+32 1430 128 22	text=기본값으로 되돌리기 lines=1
+152 71 98 25	text=Insights 섹션 lines=1

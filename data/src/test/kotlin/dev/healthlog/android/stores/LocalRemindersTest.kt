@@ -71,6 +71,9 @@ class LocalRemindersTest {
     private val defaults = InMemoryUserDefaults()
     private val phone = Phone()
 
+    /** Two hours after the dose. By the real clock the dose lies far ahead in the first hours of a day, and a mark on it is an early one. */
+    private val tenOClock = HLClock.now().atZone(ZoneId.of("UTC")).toLocalDate().atTime(10, 0).toInstant(java.time.ZoneOffset.UTC)
+
     @Volatile
     private var status = "pending"
     private val eight: Instant = HLClock.now().atZone(ZoneId.of("UTC")).toLocalDate().atTime(8, 0).toInstant(java.time.ZoneOffset.UTC)
@@ -140,6 +143,7 @@ class LocalRemindersTest {
 
     @Before
     fun start() {
+        HLClock.hold(tenOClock, ZoneId.of("UTC"))
         Dispatchers.setMain(main)
         ProfileTimeZoneBox.shared = ProfileTimeZoneBox(InMemoryUserDefaults(mapOf("hl.profile.timeZoneIdentifier" to "UTC")))
         server.answer = ::answer
@@ -147,6 +151,7 @@ class LocalRemindersTest {
 
     @After
     fun stop() {
+        HLClock.release()
         letGoOfMain()
         main.close()
     }

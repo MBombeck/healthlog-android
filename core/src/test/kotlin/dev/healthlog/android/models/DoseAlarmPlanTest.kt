@@ -3,6 +3,7 @@ package dev.healthlog.android.models
 import dev.healthlog.android.services.MedicationReminderCompletion.ResolvedSlot
 import dev.healthlog.android.widgetshared.MedicationIntakeOutcome
 import dev.healthlog.android.widgetshared.ResolvedDose
+import java.time.Duration
 import java.time.Instant
 import java.time.LocalDateTime
 import java.time.ZoneId
@@ -43,6 +44,30 @@ class DoseAlarmPlanTest {
             alarms.map { "${it.medicationId} ${clock(it.ringsAt)}" },
         )
         assertEquals(setOf("a"), alarms.filter { it.isCritical }.map { it.medicationId }.toSet())
+    }
+
+    /** How long a dose stays on time, in minutes, for each alarm of the next two days. */
+    private fun grace(vararg times: TimeOfDay, from: TimeOfDay, until: TimeOfDay?, set: Int? = null): List<Long> {
+        val row = ScheduleEntry(cadence = Cadence.Daily, timesOfDay = times.toList(), windowStart = from, windowEnd = until, reminderGraceMinutes = set)
+        val medication = medication("a", times = arrayOf(from)) { it.copy(schedule = MedicationSchedule(entries = listOf(row))) }
+        return plan(listOf(medication), now = at("2026-12-23T00:00")).map { Duration.between(it.occurrence, it.closesAt).toMinutes() }
+    }
+
+    /** What the server makes of 08:00 and 20:00 with the first change: the window from the one to the other. */
+    @Test
+    fun `the window of several times is no grace`() {
+        assertEquals(listOf(60L, 60L, 60L, 60L), grace(morning, evening, from = morning, until = evening))
+        assertEquals("minutes set come first", listOf(90L, 90L, 90L, 90L), grace(morning, evening, from = morning, until = evening, set = 90))
+        assertEquals("the same time twice is one", setOf(30L), grace(morning, morning, from = morning, until = TimeOfDay(8, 30)).toSet())
+    }
+
+    @Test
+    fun `the window of a single time is its grace`() {
+        assertEquals(setOf(105L), grace(morning, from = morning, until = TimeOfDay(9, 45)).toSet())
+        assertEquals("a row without a list of times", setOf(105L), grace(from = morning, until = TimeOfDay(9, 45)).toSet())
+        assertEquals("past midnight", setOf(150L), grace(TimeOfDay(23, 0), from = TimeOfDay(23, 0), until = TimeOfDay(1, 30)).toSet())
+        for (none in listOf(morning, null)) assertEquals(setOf(60L), grace(morning, from = morning, until = none).toSet())
+        assertEquals("minutes set come first", setOf(15L), grace(morning, from = morning, until = TimeOfDay(9, 45), set = 15).toSet())
     }
 
     /** West of the account the server's time comes first, and the clock of the phone has the same dose once more hours later. */

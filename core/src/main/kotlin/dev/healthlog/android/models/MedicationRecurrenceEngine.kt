@@ -272,11 +272,14 @@ object MedicationRecurrenceEngine {
     private fun makeOccurrence(at: Instant, time: TimeOfDay, entry: ScheduleEntry): Occurrence =
         Occurrence(at = at, graceUntil = at.plusSeconds(graceSeconds(entry)), timeOfDay = time)
 
-    /** The minutes set for it, else the span of the window, else an hour. */
+    /**
+     * The minutes set for it, else the span of the window, else an hour. With several times the window only runs from
+     * the first to the last, the server pulls it there: 08:00 and 20:00 are not on time for twelve hours.
+     */
     internal fun graceSeconds(entry: ScheduleEntry): Long {
         if (entry.reminderGraceMinutes != null) return entry.reminderGraceMinutes * 60L
         val startMin = entry.windowStart.hour * 60 + entry.windowStart.minute
-        val end = entry.windowEnd ?: return defaultGraceMinutes * 60L
+        val end = entry.windowEnd?.takeIf { entry.effectiveTimes.distinct().size == 1 } ?: return defaultGraceMinutes * 60L
         var span = end.hour * 60 + end.minute - startMin
         if (span < 0) span += 24 * 60 // past midnight
         if (span == 0) span = defaultGraceMinutes

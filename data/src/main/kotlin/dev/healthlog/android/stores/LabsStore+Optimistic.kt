@@ -2,10 +2,12 @@ package dev.healthlog.android.stores
 
 import dev.healthlog.android.models.labs.BiomarkerCreate
 import dev.healthlog.android.models.labs.BiomarkerDTO
+import dev.healthlog.android.models.labs.BiomarkerPatch
 import dev.healthlog.android.models.labs.LabRangeStatus
 import dev.healthlog.android.models.labs.LabResultCreate
 import dev.healthlog.android.models.labs.LabResultDTO
 import dev.healthlog.android.models.labs.LabResultPatch
+import dev.healthlog.android.models.records.RecordPatchField
 import dev.healthlog.android.models.records.over
 import dev.healthlog.android.repositories.OutboxQueue
 import dev.healthlog.android.repositories.makeProvisionalEntityID
@@ -67,3 +69,21 @@ internal fun LabResultDTO.applying(patch: LabResultPatch): LabResultDTO = copy(
     takenAt = patch.takenAt ?: takenAt,
     rangeStatus = LabRangeStatus.unknown,
 )
+
+/** A marker as it will be. Its readings take the new name, unit and range from the server. */
+internal fun BiomarkerDTO.applying(patch: BiomarkerPatch): BiomarkerDTO {
+    val note = patch.context.over(context)
+    return copy(
+        name = patch.name ?: name,
+        unit = patch.unit ?: unit,
+        lowerBound = patch.lowerBound.over(lowerBound),
+        upperBound = patch.upperBound.over(upperBound),
+        panel = patch.panel.over(panel),
+        // Only a list that was read without its note knows of one it does not hold.
+        hasContext = if (patch.context == RecordPatchField.Unchanged) hasContext else !note.isNullOrEmpty(),
+        context = note,
+        hidden = patch.hidden ?: hidden,
+        aliases = patch.aliases ?: aliases,
+        units = patch.units ?: units,
+    )
+}

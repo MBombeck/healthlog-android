@@ -1,0 +1,43 @@
+# englishDark
+0 0 402 874	id=imaging.screen role=other
+16 321 370 156	id=imaging.empty role=other
+169 381 64 20	role=staticText label=Imaging heading=True
+41 414 320 48	id=imaging.empty.add role=button label=Add your first exam actionable=True
+169 74 64 20	role=staticText label=Imaging heading=True
+16 62 44 44	id=BackButton role=button label=Back actionable=True
+169 381 64 20	text=Imaging lines=1
+137 428 155 20	text=Add your first exam lines=1
+169 74 64 20	text=Imaging lines=1
+# germanLargestFont
+0 0 402 874	id=imaging.screen role=other
+16 300 370 200	id=imaging.empty role=other
+127 360 149 35	role=staticText label=Bildgebung heading=True
+41 406 320 77	id=imaging.empty.add role=button label=Erste Untersuchung hinzufügen actionable=True
+155 74 91 20	role=staticText label=Bildgebung heading=True
+16 62 44 44	id=BackButton role=button label=Zurück actionable=True
+127 360 149 35	text=Bildgebung lines=1
+57 410 288 69	text=Erste Untersuchung hinzufügen
+70 410 69 35	text=Erste lines=1
+146 410 187 35	text=Untersuchung lines=1
+127 445 148 35	text=hinzufügen lines=1
+155 74 91 20	text=Bildgebung lines=1
+# germanLight
+0 0 402 874	id=imaging.screen role=other
+16 321 370 156	id=imaging.empty role=other
+156 381 91 20	role=staticText label=Bildgebung heading=True
+41 414 320 48	id=imaging.empty.add role=button label=Erste Untersuchung hinzufügen actionable=True
+155 74 91 20	role=staticText label=Bildgebung heading=True
+16 62 44 44	id=BackButton role=button label=Zurück actionable=True
+156 381 91 20	text=Bildgebung lines=1
+89 428 251 20	text=Erste Untersuchung hinzufügen lines=1
+155 74 91 20	text=Bildgebung lines=1
+# koreanLight
+0 0 402 874	id=imaging.screen role=other
+16 319 370 161	id=imaging.empty role=other
+168 379 67 25	role=staticText label=영상 검사 heading=True
+41 416 320 48	id=imaging.empty.add role=button label=첫 검사 추가 actionable=True
+167 71 67 25	role=staticText label=영상 검사 heading=True
+16 62 44 44	id=BackButton role=button label=뒤로 actionable=True
+168 379 67 25	text=영상 검사 lines=1
+171 428 87 25	text=첫 검사 추가 lines=1
+167 71 67 25	text=영상 검사 lines=1

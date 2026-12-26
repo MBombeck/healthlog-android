@@ -1,0 +1,236 @@
+# englishDark
+16 -176 370 15	role=staticText label=Biomarker heading=True
+32 -144 338 44	id=labs.add.biomarker role=other
+32 -131 130 18	role=staticText label=Catalog biomarker
+233 -132 137 20	role=button label=Catalog biomarker value=None (free text) actionable=True
+16 -68 370 15	role=staticText label=Details heading=True
+32 -17 338 20	id=labs.add.analyte role=textField label=Analyte value=TSH actionable=True
+32 43 338 20	id=labs.add.unit role=textField label=e.g. mg/L actionable=True
+32 83 338 44	id=labs.unit.none role=switch label=No unit value=0 actionable=True
+32 163 338 20	id=labs.add.panel role=textField label=Panel actionable=True
+32 223 338 20	id=labs.add.referenceLow role=textField label=Reference low actionable=True
+32 283 338 20	id=labs.add.referenceHigh role=textField label=Reference high actionable=True
+16 339 370 15	role=staticText label=Measurement heading=True
+32 376 338 32	id=labs.form.resultType.picker role=other
+32 376 338 32	role=other label=Result type
+32 376 169 32	role=button label=Numeric actionable=True selected=True
+201 376 169 32	role=button label=Qualitative actionable=True
+32 442 338 20	id=labs.add.value role=textField label=Value value=2 actionable=True
+32 495 338 34	id=labs.add.takenAt role=other
+32 503 60 18	role=staticText label=Taken at
+147 495 128 34	role=button label=Nov 30, 2026 actionable=True
+279 495 91 34	role=button label=10:41 AM actionable=True
+16 566 370 15	role=staticText label=Note heading=True
+32 598 338 42	id=labs.add.note role=textField label=Note (optional) actionable=True
+32 674 338 44	id=labs.add.saveAndNext role=button label=Save & next value, The sample date stays. actionable=True
+32 750 338 64	role=other label=Error: This marker has values saved without a unit. Set the marker's unit first, then save the value again.
+32 830 338 44	id=labs.add.setMarkerUnit role=button label=Set the marker's unit actionable=True
+160 90 82 20	role=staticText label=Add result heading=True
+16 78 44 44	id=hl.sheet.close role=button label=Cancel actionable=True
+342 78 44 44	id=hl.sheet.confirm role=button label=Add actionable=True
+16 -176 370 15	text=Biomarker lines=1
+32 -131 130 18	text=Catalog biomarker lines=1
+233 -132 121 20	text=None (free text) lines=1
+16 -68 370 15	text=Details lines=1
+32 -17 338 20	text=TSH lines=1
+32 43 338 20	lines=1
+32 43 338 20	text=e.g. mg/L lines=1
+32 96 51 18	text=No unit lines=1
+32 163 338 20	lines=1
+32 163 338 20	text=Panel lines=1
+32 223 338 20	lines=1
+32 223 338 20	text=Reference low lines=1
+32 283 338 20	lines=1
+32 283 338 20	text=Reference high lines=1
+16 339 370 15	text=Measurement lines=1
+90 385 53 15	text=Numeric lines=1
+253 385 65 15	text=Qualitative lines=1
+32 442 338 20	text=2 lines=1
+32 503 60 18	text=Taken at lines=1
+159 502 104 20	text=Nov 30, 2026 lines=1
+291 502 67 20	text=10:41 AM lines=1
+16 566 370 15	text=Note lines=1
+32 598 338 42	lines=1
+32 609 338 20	text=Note (optional) lines=1
+70 679 125 18	text=Save & next value lines=1
+70 699 131 14	text=The sample date stays. lines=1
+61 750 309 64	text=This marker has values saved without a unit. Set the marker's unit first, then save the value again. lines=3
+70 843 147 18	text=Set the marker's unit lines=1
+160 90 82 20	text=Add result lines=1
+# germanLargestFont
+16 -731 370 30	role=staticText label=Biomarker heading=True
+32 -685 338 69	id=labs.add.biomarker role=other
+32 -685 226 32	role=staticText label=Katalog-Biomarker
+32 -649 224 32	role=button label=Katalog-Biomarker value=Keiner (Freitext) actionable=True
+16 -585 370 30	role=staticText label=Details heading=True
+32 -508 338 35	id=labs.add.analyte role=textField label=Analyt value=TSH actionable=True
+32 -427 338 35	id=labs.add.unit role=textField label=z. B. mg/L actionable=True
+32 -376 338 44	id=labs.unit.none role=switch label=Keine Einheit value=0 actionable=True
+32 -286 338 35	id=labs.add.panel role=textField label=Panel actionable=True
+32 -204 338 35	id=labs.add.referenceLow role=textField label=Referenz unten actionable=True
+32 -123 338 35	id=labs.add.referenceHigh role=textField label=Referenz oben actionable=True
+16 -56 370 30	role=staticText label=Messwert heading=True
+32 -5 338 32	id=labs.form.resultType.picker role=other
+32 -5 338 32	role=other label=Ergebnistyp
+32 -5 169 32	role=button label=Numerisch actionable=True selected=True
+201 -5 169 32	role=button label=Qualitativ actionable=True
+32 54 338 35	id=labs.add.value role=textField label=Wert value=2 actionable=True
+32 109 338 79	id=labs.add.takenAt role=other
+32 109 144 32	role=staticText label=Erhoben am
+32 146 200 43	role=button label=30. Nov. 2026 actionable=True
+236 146 86 43	role=button label=10:41 actionable=True
+16 220 370 30	role=staticText label=Notiz heading=True
+32 266 338 72	id=labs.add.note role=textField label=Notiz (optional) actionable=True
+32 370 338 114	id=labs.add.saveAndNext role=button label=Speichern & nächster Wert, Das Probendatum bleibt stehen. actionable=True
+32 516 338 223	role=other label=Fehler: Dieser Marker hat Werte ohne Einheit. Lege zuerst die Einheit des Markers fest und speichere den Wert dann erneut.
+32 755 338 119	id=labs.add.setMarkerUnit role=button label=Einheit des Markers festlegen actionable=True
+155 90 91 20	role=staticText label=Neuer Wert heading=True
+16 78 44 44	id=hl.sheet.close role=button label=Abbrechen actionable=True
+342 78 44 44	id=hl.sheet.confirm role=button label=Hinzufügen actionable=True
+16 -731 370 30	text=Biomarker lines=1
+32 -685 226 32	text=Katalog-Biomarker lines=1
+32 -649 196 32	text=Keiner (Freitext) lines=1
+16 -585 370 30	text=Details lines=1
+32 -508 338 35	text=TSH lines=1
+32 -427 338 35	lines=1
+32 -427 338 35	text=z. B. mg/L lines=1
+32 -370 155 32	text=Keine Einheit lines=1
+32 -286 338 35	lines=1
+32 -286 338 35	text=Panel lines=1
+32 -204 338 35	lines=1
+32 -204 338 35	text=Referenz unten lines=1
+32 -123 338 35	lines=1
+32 -123 338 35	text=Referenz oben lines=1
+16 -56 370 30	text=Messwert lines=1
+84 4 65 15	text=Numerisch lines=1
+258 4 56 15	text=Qualitativ lines=1
+32 54 338 35	text=2 lines=1
+32 109 144 32	text=Erhoben am lines=1
+44 150 176 35	text=30. Nov. 2026 lines=1
+248 150 62 35	text=10:41 lines=1
+16 220 370 30	text=Notiz lines=1
+32 266 338 72	lines=1
+32 285 338 35	text=Notiz (optional) lines=1
+32 421 319 32	text=Speichern & nächster Wert lines=1
+32 455 331 29	text=Das Probendatum bleibt stehen. lines=1
+76 516 294 223	text=Dieser Marker hat Werte ohne Einheit. Lege zuerst die Einheit des Markers fest und speichere den Wert dann erneut. lines=6
+32 806 307 68	text=Einheit des Markers festlegen lines=2
+155 90 91 20	text=Neuer Wert lines=1
+# germanLight
+16 -176 370 15	role=staticText label=Biomarker heading=True
+32 -144 338 44	id=labs.add.biomarker role=other
+32 -131 132 18	role=staticText label=Katalog-Biomarker
+232 -132 138 20	role=button label=Katalog-Biomarker value=Keiner (Freitext) actionable=True
+16 -68 370 15	role=staticText label=Details heading=True
+32 -17 338 20	id=labs.add.analyte role=textField label=Analyt value=TSH actionable=True
+32 43 338 20	id=labs.add.unit role=textField label=z. B. mg/L actionable=True
+32 83 338 44	id=labs.unit.none role=switch label=Keine Einheit value=0 actionable=True
+32 163 338 20	id=labs.add.panel role=textField label=Panel actionable=True
+32 223 338 20	id=labs.add.referenceLow role=textField label=Referenz unten actionable=True
+32 283 338 20	id=labs.add.referenceHigh role=textField label=Referenz oben actionable=True
+16 339 370 15	role=staticText label=Messwert heading=True
+32 376 338 32	id=labs.form.resultType.picker role=other
+32 376 338 32	role=other label=Ergebnistyp
+32 376 169 32	role=button label=Numerisch actionable=True selected=True
+201 376 169 32	role=button label=Qualitativ actionable=True
+32 442 338 20	id=labs.add.value role=textField label=Wert value=2 actionable=True
+32 495 338 34	id=labs.add.takenAt role=other
+32 503 85 18	role=staticText label=Erhoben am
+171 495 132 34	role=button label=30. Nov. 2026 actionable=True
+308 495 62 34	role=button label=10:41 actionable=True
+16 566 370 15	role=staticText label=Notiz heading=True
+32 598 338 42	id=labs.add.note role=textField label=Notiz (optional) actionable=True
+32 674 338 44	id=labs.add.saveAndNext role=button label=Speichern & nächster Wert, Das Probendatum bleibt stehen. actionable=True
+32 750 338 64	role=other label=Fehler: Dieser Marker hat Werte ohne Einheit. Lege zuerst die Einheit des Markers fest und speichere den Wert dann erneut.
+32 830 338 44	id=labs.add.setMarkerUnit role=button label=Einheit des Markers festlegen actionable=True
+155 90 91 20	role=staticText label=Neuer Wert heading=True
+16 78 44 44	id=hl.sheet.close role=button label=Abbrechen actionable=True
+342 78 44 44	id=hl.sheet.confirm role=button label=Hinzufügen actionable=True
+16 -176 370 15	text=Biomarker lines=1
+32 -131 132 18	text=Katalog-Biomarker lines=1
+232 -132 122 20	text=Keiner (Freitext) lines=1
+16 -68 370 15	text=Details lines=1
+32 -17 338 20	text=TSH lines=1
+32 43 338 20	lines=1
+32 43 338 20	text=z. B. mg/L lines=1
+32 96 91 18	text=Keine Einheit lines=1
+32 163 338 20	lines=1
+32 163 338 20	text=Panel lines=1
+32 223 338 20	lines=1
+32 223 338 20	text=Referenz unten lines=1
+32 283 338 20	lines=1
+32 283 338 20	text=Referenz oben lines=1
+16 339 370 15	text=Messwert lines=1
+83 385 67 15	text=Numerisch lines=1
+257 385 57 15	text=Qualitativ lines=1
+32 442 338 20	text=2 lines=1
+32 503 85 18	text=Erhoben am lines=1
+183 502 108 20	text=30. Nov. 2026 lines=1
+320 502 38 20	text=10:41 lines=1
+16 566 370 15	text=Notiz lines=1
+32 598 338 42	lines=1
+32 609 338 20	text=Notiz (optional) lines=1
+70 679 189 18	text=Speichern & nächster Wert lines=1
+70 699 180 14	text=Das Probendatum bleibt stehen. lines=1
+61 750 309 64	text=Dieser Marker hat Werte ohne Einheit. Lege zuerst die Einheit des Markers fest und speichere den Wert dann erneut. lines=3
+70 843 209 18	text=Einheit des Markers festlegen lines=1
+155 90 91 20	text=Neuer Wert lines=1
+# koreanLight
+16 -198 370 19	role=staticText label=바이오마커 heading=True
+32 -163 338 44	id=labs.add.biomarker role=other
+32 -152 128 22	role=staticText label=카탈로그 바이오마커
+240 -153 130 25	role=button label=카탈로그 바이오마커 value=없음 (직접 입력) actionable=True
+16 -87 370 19	role=staticText label=상세 heading=True
+32 -31 338 20	id=labs.add.analyte role=textField label=검사 항목 value=TSH actionable=True
+32 28 338 25	id=labs.add.unit role=textField label=예: mg/L actionable=True
+32 69 338 44	id=labs.unit.none role=switch label=단위 없음 value=0 actionable=True
+32 149 338 25	id=labs.add.panel role=textField label=패널 actionable=True
+32 210 338 25	id=labs.add.referenceLow role=textField label=참고 하한 actionable=True
+32 271 338 25	id=labs.add.referenceHigh role=textField label=참고 상한 actionable=True
+16 328 370 19	role=staticText label=측정값 heading=True
+32 368 338 32	id=labs.form.resultType.picker role=other
+32 368 338 32	role=other label=결과 유형
+32 368 169 32	role=button label=수치 actionable=True selected=True
+201 368 169 32	role=button label=정성 actionable=True
+32 434 338 20	id=labs.add.value role=textField label=값 value=2 actionable=True
+32 487 338 34	id=labs.add.takenAt role=other
+32 493 59 22	role=staticText label=채취 시각
+115 487 153 34	role=button label=2026년 11월 30일 actionable=True
+272 487 98 34	role=button label=오전 10:41 actionable=True
+16 558 370 19	role=staticText label=메모 heading=True
+32 594 338 42	id=labs.add.note role=textField label=메모 (선택) actionable=True
+32 669 338 44	id=labs.add.saveAndNext role=button label=저장 후 다음 값, 채취 날짜는 그대로 유지돼요. actionable=True
+32 745 338 69	role=other label=오류: 이 지표에는 단위 없이 저장된 값이 있어요. 먼저 지표의 단위를 설정한 다음 값을 다시 저장하세요.
+32 830 338 44	id=labs.add.setMarkerUnit role=button label=지표 단위 설정 actionable=True
+167 87 67 25	role=staticText label=결과 추가 heading=True
+16 78 44 44	id=hl.sheet.close role=button label=취소 actionable=True
+342 78 44 44	id=hl.sheet.confirm role=button label=추가 actionable=True
+16 -198 370 19	text=바이오마커 lines=1
+32 -152 128 22	text=카탈로그 바이오마커 lines=1
+240 -153 114 25	text=없음 (직접 입력) lines=1
+16 -87 370 19	text=상세 lines=1
+32 -31 338 20	text=TSH lines=1
+32 28 338 25	lines=1
+32 28 338 25	text=예: mg/L lines=1
+32 80 59 22	text=단위 없음 lines=1
+32 149 338 25	lines=1
+32 149 338 25	text=패널 lines=1
+32 210 338 25	lines=1
+32 210 338 25	text=참고 하한 lines=1
+32 271 338 25	lines=1
+32 271 338 25	text=참고 상한 lines=1
+16 328 370 19	text=측정값 lines=1
+105 375 24 19	text=수치 lines=1
+274 375 24 19	text=정성 lines=1
+32 434 338 20	text=2 lines=1
+32 493 59 22	text=채취 시각 lines=1
+127 492 129 25	text=2026년 11월 30일 lines=1
+284 492 74 25	text=오전 10:41 lines=1
+16 558 370 19	text=메모 lines=1
+32 594 338 42	lines=1
+32 602 338 25	text=메모 (선택) lines=1
+70 670 95 22	text=저장 후 다음 값 lines=1
+70 694 148 18	text=채취 날짜는 그대로 유지돼요. lines=1
+61 745 309 69	text=이 지표에는 단위 없이 저장된 값이 있어요. 먼저 지표의 단위를 설정한 다음 값을 다시 저장하세요. lines=3
+70 841 91 22	text=지표 단위 설정 lines=1
+167 87 67 25	text=결과 추가 lines=1

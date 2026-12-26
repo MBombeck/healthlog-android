@@ -45,7 +45,7 @@ A row is `open`, `ported`, `adapter` (same interface, written for Android), `def
 | `Repositories`, `Cache`, `Stores`, network and session in `Services` | `:data` | `repositories`, `cache`, `stores`, `services` |
 | `DesignSystem`, models that carry a `Color` | `:designsystem` | `designsystem`, `models` |
 | `Screens/Medications` | `:feature:medications` | `screens.medications` |
-| `Screens/Charts`, `Screens/Insights` | `:feature:charts` | `screens.charts`, `screens.insights` |
+| `Screens/Charts`, `Screens/Insights`, `Screens/Labs`, `Screens/Imaging` | `:feature:charts` | `screens.charts`, `screens.insights`, `screens.labs`, `screens.imaging` |
 | `Screens/Onboarding` | `:feature:signin` | `screens.onboarding` |
 | `Screens/Settings` | `:feature:settings` | `screens.settings` |
 | `Screens/Mood`, `Screens/MentalHealth`, `Screens/Cycle` | `:feature:wellbeing` | `screens.mood`, `screens.mentalhealth`, `screens.cycle` |

@@ -22,8 +22,14 @@ HealthLog/Screens/Shared/FormSaveGate.swift
 HealthLog/Screens/Insights/InsightsCategoryGroups.swift
 HealthLog/Screens/Insights/Sub/SleepNightDayFormatting.swift
 HealthLog/Screens/Insights/BloodPressureWeek/BloodPressureWeekModel.swift
-HealthLog/Screens/Labs/BiomarkerChart.swift
-HealthLog/Screens/Labs/LabsDateFormat.swift
+
+# Laboratory values and imaging exams
+HealthLog/Screens/Labs/*.swift
+HealthLog/Screens/Imaging/*.swift
+HealthLog/Screens/Shared/RecordUnreadState.swift
+HealthLog/Screens/Visits/VisitSuggestionPicker.swift
+HealthLog/Screens/Documents/DocumentFormat.swift
+HealthLog/Screens/Documents/DocumentKindMeta.swift
 
 # The shell around them
 HealthLog/App/*.swift
@@ -220,8 +226,6 @@ later S5 9: HealthLog/Screens/PersonalSettings/*.swift
 later S5 111: HealthLog/Screens/Settings/*.swift
 later S6 114: HealthLog/Screens/Insights/*.swift
 later S7 23: HealthLog/Screens/Documents/*.swift
-later S7 6: HealthLog/Screens/Imaging/*.swift
-later S7 37: HealthLog/Screens/Labs/*.swift
 later S7 6: HealthLog/Services/Vision/*.swift
 later S8 4: HealthLog/Screens/AboutMe/*.swift
 later S8 3: HealthLog/Screens/Environment/*.swift
@@ -841,11 +845,6 @@ HealthLog/Stores/VisitsStore.swift
 HealthLog/Screens/Timeline/TimelineGap.swift
 HealthLog/Services/NotificationGrouping.swift
 HealthLog/Repositories/HealthUploadPauseReason.swift
-HealthLog/Screens/Labs/BiomarkerExplainer.swift
-HealthLog/Screens/Labs/BiomarkerSeedCatalog.swift
-HealthLog/Screens/Labs/LabConversionNote.swift
-HealthLog/Screens/Labs/LabFormField.swift
-HealthLog/Screens/Labs/LabResultEntryMode.swift
 HealthLog/Services/AI/CoachComposer.swift
 HealthLog/Services/AI/CoachConversationStore+CrisisGate.swift
 HealthLog/Services/AI/CoachConversationStore+Helpers.swift

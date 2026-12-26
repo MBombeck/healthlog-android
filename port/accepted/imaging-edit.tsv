@@ -1,0 +1,172 @@
+# englishDark
+0 62 402 812	id=imaging.sheet role=other
+32 152 338 44	id=imaging.field.modality role=other
+32 165 35 18	role=staticText label=Type
+324 164 46 20	role=button label=Type value=MRI actionable=True
+32 217 338 34	id=imaging.field.date role=other
+32 225 33 18	role=staticText label=Date
+245 217 125 34	role=button label=Nov 12, 2026 actionable=True
+32 292 338 20	id=imaging.field.bodyPart role=textField value=Knie actionable=True
+32 332 338 44	id=imaging.field.side role=other
+32 345 31 18	role=staticText label=Side
+319 344 51 20	role=button label=Side value=right actionable=True
+32 428 338 20	id=imaging.field.facility role=textField value=Radiologie am Park actionable=True
+32 488 338 20	id=imaging.field.requestingDoctor role=textField value=Praxis für Orthopädie actionable=True
+32 544 338 152	id=imaging.field.conclusion role=textField label=Optional value=Innenmeniskus im Hinterhorn mit kleinem Einriss, ohne Verlagerung. Kreuzbänder und Außenbänder regelrecht. Geringer Gelenkerguss. Kein Hinweis auf eine Fraktur. Verlaufskontrolle in sechs Monaten empfohlen, vorher bei zunehmenden Beschwerden. actionable=True
+16 729 370 15	role=staticText label=Report and images heading=True
+32 760 286 44	id=imaging.document.row role=staticText label=Befund Knie, Nov 12, 2026
+326 760 44 44	role=button label=Remove actionable=True
+32 820 286 44	id=imaging.document.row role=staticText label=Serie 4, Nov 12, 2026
+326 820 44 44	role=button label=Remove actionable=True
+32 880 338 44	id=imaging.documents.pick role=button label=Pick documents actionable=True
+32 940 338 44	id=imaging.documents.upload role=button label=Upload actionable=True
+162 90 77 20	role=staticText label=Edit exam heading=True
+16 78 44 44	id=hl.sheet.close role=button label=Cancel actionable=True
+342 78 44 44	id=hl.sheet.confirm role=button label=Save actionable=True
+32 165 35 18	text=Type lines=1
+324 164 30 20	text=MRI lines=1
+32 225 33 18	text=Date lines=1
+257 224 101 20	text=Nov 12, 2026 lines=1
+32 292 338 20	text=Knie lines=1
+32 345 31 18	text=Side lines=1
+319 344 35 20	text=right lines=1
+32 428 338 20	text=Radiologie am Park lines=1
+32 488 338 20	text=Praxis für Orthopädie lines=1
+32 544 338 152	text=Innenmeniskus im Hinterhorn mit kleinem Einriss, ohne Verlagerung. Kreuzbänder und Außenbänder regelrecht. Geringer Gelenkerguss. Kein Hinweis auf eine Fraktur. Verlaufskontrolle in sechs Monaten empfohlen, vorher bei zunehmenden Beschwerden. lines=7
+16 729 370 15	text=Report and images lines=1
+70 765 86 18	text=Befund Knie lines=1
+70 785 75 14	text=Nov 12, 2026 lines=1
+70 825 51 18	text=Serie 4 lines=1
+70 845 75 14	text=Nov 12, 2026 lines=1
+32 893 112 18	text=Pick documents lines=1
+32 953 50 18	text=Upload lines=1
+162 90 77 20	text=Edit exam lines=1
+# germanLargestFont
+0 62 402 812	id=imaging.sheet role=other
+32 152 338 69	id=imaging.field.modality role=other
+32 152 37 32	role=staticText label=Art
+32 188 85 32	role=button label=Art value=MRT actionable=True
+32 237 338 79	id=imaging.field.date role=other
+32 237 80 32	role=staticText label=Datum
+32 273 193 43	role=button label=12. Nov. 2026 actionable=True
+32 362 338 35	id=imaging.field.bodyPart role=textField value=Knie actionable=True
+32 413 338 69	id=imaging.field.side role=other
+32 413 61 32	role=staticText label=Seite
+32 449 105 32	role=button label=Seite value=rechts actionable=True
+32 544 338 35	id=imaging.field.facility role=textField value=Radiologie am Park actionable=True
+32 626 338 35	id=imaging.field.requestingDoctor role=textField value=Praxis für Orthopädie actionable=True
+32 707 338 298	id=imaging.field.conclusion role=textField label=Optional value=Innenmeniskus im Hinterhorn mit kleinem Einriss, ohne Verlagerung. Kreuzbänder und Außenbänder regelrecht. Geringer Gelenkerguss. Kein Hinweis auf eine Fraktur. Verlaufskontrolle in sechs Monaten empfohlen, vorher bei zunehmenden Beschwerden. actionable=True
+16 1037 370 30	role=staticText label=Befund und Bilder heading=True
+32 1083 286 100	id=imaging.document.row role=staticText label=Befund Knie, 12. Nov. 2026
+326 1111 44 44	role=button label=Entfernen actionable=True
+32 1199 286 100	id=imaging.document.row role=staticText label=Serie 4, 12. Nov. 2026
+326 1227 44 44	role=button label=Entfernen actionable=True
+32 1314 338 44	id=imaging.documents.pick role=button label=Dokumente wählen actionable=True
+32 1374 338 44	id=imaging.documents.upload role=button label=Hochladen actionable=True
+100 90 202 20	role=staticText label=Untersuchung bearbeiten heading=True
+16 78 44 44	id=hl.sheet.close role=button label=Abbrechen actionable=True
+342 78 44 44	id=hl.sheet.confirm role=button label=Speichern actionable=True
+32 152 37 32	text=Art lines=1
+32 188 57 32	text=MRT lines=1
+32 237 80 32	text=Datum lines=1
+44 277 169 35	text=12. Nov. 2026 lines=1
+32 362 338 35	text=Knie lines=1
+32 413 61 32	text=Seite lines=1
+32 449 77 32	text=rechts lines=1
+32 544 338 35	text=Radiologie am Park lines=1
+32 626 338 35	text=Praxis für Orthopädie lines=1
+32 707 338 298	text=Innenmeniskus im Hinterhorn mit kleinem Einriss, ohne Verlagerung. Kreuzbänder und Außenbänder regelrecht. Geringer Gelenkerguss. Kein Hinweis auf eine Fraktur. Verlaufskontrolle in sechs Monaten empfohlen, vorher bei zunehmenden Beschwerden. lines=11
+16 1037 370 30	text=Befund und Bilder lines=1
+32 1120 147 32	text=Befund Knie lines=1
+32 1154 140 29	text=12. Nov. 2026 lines=1
+32 1235 85 32	text=Serie 4 lines=1
+32 1270 140 29	text=12. Nov. 2026 lines=1
+32 1320 231 32	text=Dokumente wählen lines=1
+32 1380 129 32	text=Hochladen lines=1
+100 90 202 20	text=Untersuchung bearbeiten lines=1
+# germanLight
+0 62 402 812	id=imaging.sheet role=other
+32 152 338 44	id=imaging.field.modality role=other
+32 165 22 18	role=staticText label=Art
+317 164 53 20	role=button label=Art value=MRT actionable=True
+32 217 338 34	id=imaging.field.date role=other
+32 225 46 18	role=staticText label=Datum
+241 217 129 34	role=button label=12. Nov. 2026 actionable=True
+32 292 338 20	id=imaging.field.bodyPart role=textField value=Knie actionable=True
+32 332 338 44	id=imaging.field.side role=other
+32 345 36 18	role=staticText label=Seite
+306 344 64 20	role=button label=Seite value=rechts actionable=True
+32 428 338 20	id=imaging.field.facility role=textField value=Radiologie am Park actionable=True
+32 488 338 20	id=imaging.field.requestingDoctor role=textField value=Praxis für Orthopädie actionable=True
+32 544 338 152	id=imaging.field.conclusion role=textField label=Optional value=Innenmeniskus im Hinterhorn mit kleinem Einriss, ohne Verlagerung. Kreuzbänder und Außenbänder regelrecht. Geringer Gelenkerguss. Kein Hinweis auf eine Fraktur. Verlaufskontrolle in sechs Monaten empfohlen, vorher bei zunehmenden Beschwerden. actionable=True
+16 729 370 15	role=staticText label=Befund und Bilder heading=True
+32 760 286 44	id=imaging.document.row role=staticText label=Befund Knie, 12. Nov. 2026
+326 760 44 44	role=button label=Entfernen actionable=True
+32 820 286 44	id=imaging.document.row role=staticText label=Serie 4, 12. Nov. 2026
+326 820 44 44	role=button label=Entfernen actionable=True
+32 880 338 44	id=imaging.documents.pick role=button label=Dokumente wählen actionable=True
+32 940 338 44	id=imaging.documents.upload role=button label=Hochladen actionable=True
+100 90 202 20	role=staticText label=Untersuchung bearbeiten heading=True
+16 78 44 44	id=hl.sheet.close role=button label=Abbrechen actionable=True
+342 78 44 44	id=hl.sheet.confirm role=button label=Speichern actionable=True
+32 165 22 18	text=Art lines=1
+317 164 36 20	text=MRT lines=1
+32 225 46 18	text=Datum lines=1
+253 224 105 20	text=12. Nov. 2026 lines=1
+32 292 338 20	text=Knie lines=1
+32 345 36 18	text=Seite lines=1
+306 344 48 20	text=rechts lines=1
+32 428 338 20	text=Radiologie am Park lines=1
+32 488 338 20	text=Praxis für Orthopädie lines=1
+32 544 338 152	text=Innenmeniskus im Hinterhorn mit kleinem Einriss, ohne Verlagerung. Kreuzbänder und Außenbänder regelrecht. Geringer Gelenkerguss. Kein Hinweis auf eine Fraktur. Verlaufskontrolle in sechs Monaten empfohlen, vorher bei zunehmenden Beschwerden. lines=7
+16 729 370 15	text=Befund und Bilder lines=1
+70 765 86 18	text=Befund Knie lines=1
+70 785 78 14	text=12. Nov. 2026 lines=1
+70 825 51 18	text=Serie 4 lines=1
+70 845 78 14	text=12. Nov. 2026 lines=1
+32 893 135 18	text=Dokumente wählen lines=1
+32 953 76 18	text=Hochladen lines=1
+100 90 202 20	text=Untersuchung bearbeiten lines=1
+# koreanLight
+0 62 402 812	id=imaging.sheet role=other
+32 152 338 44	id=imaging.field.modality role=other
+32 163 28 22	role=staticText label=종류
+324 164 46 20	role=button label=종류 value=MRI actionable=True
+32 217 338 34	id=imaging.field.date role=other
+32 223 28 22	role=staticText label=날짜
+221 217 149 34	role=button label=2026년 11월 12일 actionable=True
+32 294 338 20	id=imaging.field.bodyPart role=textField value=Knie actionable=True
+32 332 338 44	id=imaging.field.side role=other
+32 343 28 22	role=staticText label=방향
+307 342 63 25	role=button label=방향 value=오른쪽 actionable=True
+32 430 338 20	id=imaging.field.facility role=textField value=Radiologie am Park actionable=True
+32 490 338 20	id=imaging.field.requestingDoctor role=textField value=Praxis für Orthopädie actionable=True
+32 548 338 152	id=imaging.field.conclusion role=textField label=선택 사항 value=Innenmeniskus im Hinterhorn mit kleinem Einriss, ohne Verlagerung. Kreuzbänder und Außenbänder regelrecht. Geringer Gelenkerguss. Kein Hinweis auf eine Fraktur. Verlaufskontrolle in sechs Monaten empfohlen, vorher bei zunehmenden Beschwerden. actionable=True
+16 732 370 19	role=staticText label=판독지와 영상 heading=True
+32 767 286 44	id=imaging.document.row role=staticText label=Befund Knie, 2026년 11월 12일
+326 767 44 44	role=button label=삭제 actionable=True
+32 827 286 44	id=imaging.document.row role=staticText label=Serie 4, 2026년 11월 12일
+326 827 44 44	role=button label=삭제 actionable=True
+32 887 338 44	id=imaging.documents.pick role=button label=문서에서 선택 actionable=True
+32 947 338 44	id=imaging.documents.upload role=button label=올리기 actionable=True
+167 87 67 25	role=staticText label=검사 편집 heading=True
+16 78 44 44	id=hl.sheet.close role=button label=취소 actionable=True
+342 78 44 44	id=hl.sheet.confirm role=button label=저장 actionable=True
+32 163 28 22	text=종류 lines=1
+324 164 30 20	text=MRI lines=1
+32 223 28 22	text=날짜 lines=1
+233 222 125 25	text=2026년 11월 12일 lines=1
+32 294 338 20	text=Knie lines=1
+32 343 28 22	text=방향 lines=1
+307 342 47 25	text=오른쪽 lines=1
+32 430 338 20	text=Radiologie am Park lines=1
+32 490 338 20	text=Praxis für Orthopädie lines=1
+32 548 338 152	text=Innenmeniskus im Hinterhorn mit kleinem Einriss, ohne Verlagerung. Kreuzbänder und Außenbänder regelrecht. Geringer Gelenkerguss. Kein Hinweis auf eine Fraktur. Verlaufskontrolle in sechs Monaten empfohlen, vorher bei zunehmenden Beschwerden. lines=7
+16 732 370 19	text=판독지와 영상 lines=1
+70 770 86 18	text=Befund Knie lines=1
+70 790 92 18	text=2026년 11월 12일 lines=1
+70 830 51 18	text=Serie 4 lines=1
+70 850 92 18	text=2026년 11월 12일 lines=1
+32 898 87 22	text=문서에서 선택 lines=1
+32 958 42 22	text=올리기 lines=1
+167 87 67 25	text=검사 편집 lines=1

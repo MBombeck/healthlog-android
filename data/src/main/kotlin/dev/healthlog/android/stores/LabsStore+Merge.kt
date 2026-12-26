@@ -53,7 +53,7 @@ internal val LabsStore.Companion.maxAliases: Int
     get() = 50
 
 /** Trimmed, without blanks and repetitions. */
-internal fun LabsStore.Companion.cleanAliases(aliases: List<String>): List<String> =
+fun LabsStore.Companion.cleanAliases(aliases: List<String>): List<String> =
     aliases.map { it.trimmingWhitespacesAndNewlines() }.filter { it.isNotEmpty() }.distinctBy { it.lowercase(Locale.ROOT) }.take(maxAliases)
 
 // MARK: - Further units

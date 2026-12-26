@@ -1,0 +1,172 @@
+# englishDark
+16 152 370 15	role=staticText label=Template heading=True
+32 183 338 44	id=biomarker.editor.seed role=button label=Common marker, Define it myself actionable=True
+32 243 338 33	role=staticText label=Everything stays editable, because reference ranges differ by lab, sex and age.
+32 281 60 22	id=sources.labReferenceRanges role=button label=Sources and method actionable=True
+16 327 370 15	role=staticText label=Identity heading=True
+32 378 338 20	id=biomarker.editor.name role=textField label=Name value=Homocystein actionable=True
+32 438 338 20	id=biomarker.editor.unit role=textField label=e.g. mg/L value=µmol/l actionable=True
+32 478 338 44	id=labs.unit.none role=switch label=No unit value=0 actionable=True
+32 558 338 20	id=biomarker.editor.panel role=textField label=Panel (optional) actionable=True
+32 604 209 32	role=other label=Your panels
+32 604 115 32	id=biomarker.editor.panelSuggestion role=button label=Sportmedizin actionable=True
+155 604 85 32	id=biomarker.editor.panelSuggestion role=button label=Hausarzt actionable=True
+16 674 370 15	role=staticText label=Reference range heading=True
+32 726 338 20	id=biomarker.editor.lowerBound role=textField label=Reference low actionable=True
+32 786 338 20	id=biomarker.editor.upperBound role=textField label=Reference high actionable=True
+16 842 370 15	role=staticText label=Context heading=True
+32 874 338 42	id=biomarker.editor.context role=textField label=Notes about this biomarker (optional) actionable=True
+142 90 117 20	role=staticText label=Add biomarker heading=True
+16 78 44 44	id=hl.sheet.close role=button label=Cancel actionable=True
+342 78 44 44	id=hl.sheet.confirm role=button label=Add actionable=True
+16 152 370 15	text=Template lines=1
+32 196 117 18	text=Common marker lines=1
+235 196 112 18	text=Define it myself lines=1
+32 243 338 33	text=Everything stays editable, because reference ranges differ by lab, sex and age. lines=2
+46 285 46 14	text=Sources lines=1
+16 327 370 15	text=Identity lines=1
+32 378 338 20	text=Homocystein lines=1
+32 438 338 20	text=µmol/l lines=1
+32 491 51 18	text=No unit lines=1
+32 558 338 20	lines=1
+32 558 338 20	text=Panel (optional) lines=1
+44 611 91 18	text=Sportmedizin lines=1
+167 611 61 18	text=Hausarzt lines=1
+16 674 370 15	text=Reference range lines=1
+32 726 338 20	lines=1
+32 726 338 20	text=Reference low lines=1
+32 786 338 20	lines=1
+32 786 338 20	text=Reference high lines=1
+16 842 370 15	text=Context lines=1
+32 874 338 42	lines=1
+32 885 338 20	text=Notes about this biomarker (optional) lines=1
+142 90 117 20	text=Add biomarker lines=1
+# germanLargestFont
+16 152 370 30	role=staticText label=Vorlage heading=True
+32 198 338 69	id=biomarker.editor.seed role=button label=Häufiger Marker, Selbst definieren actionable=True
+32 282 338 134	role=staticText label=Alles bleibt änderbar, denn Referenzbereiche unterscheiden sich je nach Labor, Geschlecht und Alter.
+32 420 105 37	id=sources.labReferenceRanges role=button label=Quellen und Methode actionable=True
+16 481 370 30	role=staticText label=Bezeichnung heading=True
+32 557 338 35	id=biomarker.editor.name role=textField label=Name value=Homocystein actionable=True
+32 638 338 35	id=biomarker.editor.unit role=textField label=z. B. mg/L value=µmol/l actionable=True
+32 689 338 44	id=labs.unit.none role=switch label=Keine Einheit value=0 actionable=True
+32 780 338 35	id=biomarker.editor.panel role=textField label=Panel (optional) actionable=True
+32 832 314 40	role=other label=Deine Panels
+32 832 178 40	id=biomarker.editor.panelSuggestion role=button label=Sportmedizin actionable=True
+218 832 128 40	id=biomarker.editor.panelSuggestion role=button label=Hausarzt actionable=True
+16 906 370 30	role=staticText label=Referenzbereich heading=True
+32 983 338 35	id=biomarker.editor.lowerBound role=textField label=Referenz unten actionable=True
+32 1064 338 35	id=biomarker.editor.upperBound role=textField label=Referenz oben actionable=True
+16 1131 370 30	role=staticText label=Kontext heading=True
+32 1176 338 72	id=biomarker.editor.context role=textField label=Notizen zu diesem Biomarker (optional) actionable=True
+160 90 82 20	role=staticText label=Biomarker heading=True
+16 78 44 44	id=hl.sheet.close role=button label=Abbrechen actionable=True
+342 78 44 44	id=hl.sheet.confirm role=button label=Hinzufügen actionable=True
+16 152 370 30	text=Vorlage lines=1
+32 198 193 32	text=Häufiger Marker lines=1
+32 234 207 32	text=Selbst definieren lines=1
+32 282 338 134	text=Alles bleibt änderbar, denn Referenzbereiche unterscheiden sich je nach Labor, Geschlecht und Alter. lines=4
+58 424 79 29	text=Quellen lines=1
+16 481 370 30	text=Bezeichnung lines=1
+32 557 338 35	text=Homocystein lines=1
+32 638 338 35	text=µmol/l lines=1
+32 695 155 32	text=Keine Einheit lines=1
+32 780 338 35	lines=1
+32 780 338 35	text=Panel (optional) lines=1
+44 836 154 32	text=Sportmedizin lines=1
+230 836 104 32	text=Hausarzt lines=1
+16 906 370 30	text=Referenzbereich lines=1
+32 983 338 35	lines=1
+32 983 338 35	text=Referenz unten lines=1
+32 1064 338 35	lines=1
+32 1064 338 35	text=Referenz oben lines=1
+16 1131 370 30	text=Kontext lines=1
+32 1176 338 72	lines=1
+32 1176 338 72	text=Notizen zu diesem Biomarker (optional) lines=2
+160 90 82 20	text=Biomarker lines=1
+# germanLight
+16 152 370 15	role=staticText label=Vorlage heading=True
+32 183 338 44	id=biomarker.editor.seed role=button label=Häufiger Marker, Selbst definieren actionable=True
+32 243 338 33	role=staticText label=Alles bleibt änderbar, denn Referenzbereiche unterscheiden sich je nach Labor, Geschlecht und Alter.
+32 281 57 22	id=sources.labReferenceRanges role=button label=Quellen und Methode actionable=True
+16 327 370 15	role=staticText label=Bezeichnung heading=True
+32 378 338 20	id=biomarker.editor.name role=textField label=Name value=Homocystein actionable=True
+32 438 338 20	id=biomarker.editor.unit role=textField label=z. B. mg/L value=µmol/l actionable=True
+32 478 338 44	id=labs.unit.none role=switch label=Keine Einheit value=0 actionable=True
+32 558 338 20	id=biomarker.editor.panel role=textField label=Panel (optional) actionable=True
+32 604 209 32	role=other label=Deine Panels
+32 604 115 32	id=biomarker.editor.panelSuggestion role=button label=Sportmedizin actionable=True
+155 604 85 32	id=biomarker.editor.panelSuggestion role=button label=Hausarzt actionable=True
+16 674 370 15	role=staticText label=Referenzbereich heading=True
+32 726 338 20	id=biomarker.editor.lowerBound role=textField label=Referenz unten actionable=True
+32 786 338 20	id=biomarker.editor.upperBound role=textField label=Referenz oben actionable=True
+16 842 370 15	role=staticText label=Kontext heading=True
+32 874 338 42	id=biomarker.editor.context role=textField label=Notizen zu diesem Biomarker (optional) actionable=True
+160 90 82 20	role=staticText label=Biomarker heading=True
+16 78 44 44	id=hl.sheet.close role=button label=Abbrechen actionable=True
+342 78 44 44	id=hl.sheet.confirm role=button label=Hinzufügen actionable=True
+16 152 370 15	text=Vorlage lines=1
+32 196 115 18	text=Häufiger Marker lines=1
+226 196 121 18	text=Selbst definieren lines=1
+32 243 338 33	text=Alles bleibt änderbar, denn Referenzbereiche unterscheiden sich je nach Labor, Geschlecht und Alter. lines=2
+46 285 43 14	text=Quellen lines=1
+16 327 370 15	text=Bezeichnung lines=1
+32 378 338 20	text=Homocystein lines=1
+32 438 338 20	text=µmol/l lines=1
+32 491 91 18	text=Keine Einheit lines=1
+32 558 338 20	lines=1
+32 558 338 20	text=Panel (optional) lines=1
+44 611 91 18	text=Sportmedizin lines=1
+167 611 61 18	text=Hausarzt lines=1
+16 674 370 15	text=Referenzbereich lines=1
+32 726 338 20	lines=1
+32 726 338 20	text=Referenz unten lines=1
+32 786 338 20	lines=1
+32 786 338 20	text=Referenz oben lines=1
+16 842 370 15	text=Kontext lines=1
+32 874 338 42	lines=1
+32 885 338 20	text=Notizen zu diesem Biomarker (optional) lines=1
+160 90 82 20	text=Biomarker lines=1
+# koreanLight
+16 152 370 19	role=staticText label=템플릿 heading=True
+32 187 338 44	id=biomarker.editor.seed role=button label=일반 항목, 직접 정의 actionable=True
+32 247 338 37	role=staticText label=참고 범위는 검사기관, 성별, 나이에 따라 다르므로 모든 항목을 편집할 수 있어요.
+32 288 36 26	id=sources.labReferenceRanges role=button label=출처 및 방법 actionable=True
+16 338 370 19	role=staticText label=기본 정보 heading=True
+32 394 338 20	id=biomarker.editor.name role=textField label=이름 value=Homocystein actionable=True
+32 454 338 20	id=biomarker.editor.unit role=textField label=예: mg/L value=µmol/l actionable=True
+32 492 338 44	id=labs.unit.none role=switch label=단위 없음 value=0 actionable=True
+32 572 338 25	id=biomarker.editor.panel role=textField label=패널 (선택) actionable=True
+32 619 209 32	role=other label=내 패널
+32 619 115 32	id=biomarker.editor.panelSuggestion role=button label=Sportmedizin actionable=True
+155 619 85 32	id=biomarker.editor.panelSuggestion role=button label=Hausarzt actionable=True
+16 689 370 19	role=staticText label=참고 범위 heading=True
+32 744 338 25	id=biomarker.editor.lowerBound role=textField label=참고 하한 actionable=True
+32 805 338 25	id=biomarker.editor.upperBound role=textField label=참고 상한 actionable=True
+16 862 370 19	role=staticText label=맥락 heading=True
+32 897 338 42	id=biomarker.editor.context role=textField label=이 바이오마커에 대한 메모 (선택) actionable=True
+144 87 114 25	role=staticText label=바이오마커 추가 heading=True
+16 78 44 44	id=hl.sheet.close role=button label=취소 actionable=True
+342 78 44 44	id=hl.sheet.confirm role=button label=추가 actionable=True
+16 152 370 19	text=템플릿 lines=1
+32 198 59 22	text=일반 항목 lines=1
+288 198 59 22	text=직접 정의 lines=1
+32 247 338 37	text=참고 범위는 검사기관, 성별, 나이에 따라 다르므로 모든 항목을 편집할 수 있어요. lines=2
+46 292 23 18	text=출처 lines=1
+16 338 370 19	text=기본 정보 lines=1
+32 394 338 20	text=Homocystein lines=1
+32 454 338 20	text=µmol/l lines=1
+32 503 59 22	text=단위 없음 lines=1
+32 572 338 25	lines=1
+32 572 338 25	text=패널 (선택) lines=1
+44 626 91 18	text=Sportmedizin lines=1
+167 626 61 18	text=Hausarzt lines=1
+16 689 370 19	text=참고 범위 lines=1
+32 744 338 25	lines=1
+32 744 338 25	text=참고 하한 lines=1
+32 805 338 25	lines=1
+32 805 338 25	text=참고 상한 lines=1
+16 862 370 19	text=맥락 lines=1
+32 897 338 42	lines=1
+32 906 338 25	text=이 바이오마커에 대한 메모 (선택) lines=1
+144 87 114 25	text=바이오마커 추가 lines=1

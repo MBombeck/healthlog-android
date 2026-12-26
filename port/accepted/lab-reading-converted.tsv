@@ -1,0 +1,176 @@
+# englishDark
+16 136 370 20	role=staticText label=Measurement heading=True
+16 164 370 177	role=other label=0.93 mg/dl, In range, Nov 18, 2026 at 8:15 AM, Reference range 0.7 to 1.2 mg/dl
+16 365 370 20	role=staticText label=Assessment heading=True
+32 409 338 18	role=staticText label=Reference range, 0.7 to 1.2 mg/dl
+32 439 270 14	role=staticText label=Reference range as printed on your lab report.
+310 435 60 22	id=sources.labReferenceRanges role=button label=Sources and method actionable=True
+16 497 370 20	role=staticText label=Details heading=True
+32 541 338 18	role=staticText label=Panel, Lipids
+32 563 338 18	role=staticText label=Source, Entered by you
+32 629 338 18	role=staticText label=Note heading=True
+32 671 317 18	role=staticText label=Nüchtern abgenommen, am Vortag kein Sport.
+32 737 338 18	role=staticText label=Related heading=True
+32 776 338 44	id=related.row.medication role=button label=Medication, Vitamin D3 actionable=True
+32 836 338 44	id=related.row.document role=button label=Document, Laborbericht, Nov 18, 2026 actionable=True
+165 74 72 20	role=staticText label=Kreatinin heading=True
+16 62 44 44	id=BackButton role=button label=Back actionable=True
+342 62 44 44	id=labs.detail.menu role=button label=More actionable=True
+16 136 370 20	text=Measurement lines=1
+32 180 77 41	text=0.93 lines=1
+113 198 40 18	text=mg/dl lines=1
+323 180 47 14	text=In range lines=1
+32 229 136 14	text=Nov 18, 2026 at 8:15 AM lines=1
+111 267 17 13	text=0.7 lines=1
+275 267 15 13	text=1.2 lines=1
+32 288 145 14	text=Converted from 82 µmol/l lines=1
+32 310 130 14	text=Printed range: 62 - 106 lines=1
+16 365 370 20	text=Assessment lines=1
+32 409 117 18	text=Reference range lines=1
+255 409 115 18	text=0.7 to 1.2 mg/dl lines=1
+32 439 270 14	text=Reference range as printed on your lab report. lines=1
+324 439 46 14	text=Sources lines=1
+16 497 370 20	text=Details lines=1
+32 541 39 18	text=Panel lines=1
+327 541 43 18	text=Lipids lines=1
+32 563 50 18	text=Source lines=1
+262 563 108 18	text=Entered by you lines=1
+32 629 338 18	text=Note lines=1
+32 671 317 18	text=Nüchtern abgenommen, am Vortag kein Sport. lines=1
+32 737 338 18	text=Related lines=1
+70 789 77 18	text=Vitamin D3 lines=1
+70 841 91 18	text=Laborbericht lines=1
+70 861 75 14	text=Nov 18, 2026 lines=1
+165 74 72 20	text=Kreatinin lines=1
+# germanLargestFont
+16 136 370 35	role=staticText label=Messwert heading=True
+16 179 370 274	role=other label=0,93 mg/dl, Im Bereich, 18. Nov. 2026, 8:15, Referenzbereich 0,7 bis 1,2 mg/dl
+16 477 370 35	role=staticText label=Einordnung heading=True
+32 536 338 67	role=staticText label=Referenzbereich, 0,7 bis 1,2 mg/dl
+32 610 298 29	role=staticText label=Referenzbereich laut Befund.
+32 643 105 37	id=sources.labReferenceRanges role=button label=Quellen und Methode actionable=True
+16 720 370 35	role=staticText label=Details heading=True
+32 778 338 67	role=staticText label=Panel, Lipide
+32 849 338 67	role=staticText label=Quelle, Von dir eingetragen
+32 964 64 32	role=staticText label=Notiz heading=True
+32 1020 338 68	role=staticText label=Nüchtern abgenommen, am Vortag kein Sport.
+32 1137 121 32	role=staticText label=Verknüpft heading=True
+32 1189 338 70	id=related.row.medication role=button label=Medikament, Vitamin D3 actionable=True
+32 1276 338 100	id=related.row.document role=button label=Dokument, Laborbericht, 18. Nov. 2026 actionable=True
+165 74 72 20	role=staticText label=Kreatinin heading=True
+16 62 44 44	id=BackButton role=button label=Zurück actionable=True
+342 62 44 44	id=labs.detail.menu role=button label=Mehr actionable=True
+16 136 370 35	text=Messwert lines=1
+32 195 93 49	text=0,93 lines=1
+129 208 67 32	text=mg/dl lines=1
+61 248 113 29	text=Im Bereich lines=1
+32 285 192 29	text=18. Nov. 2026, 8:15 lines=1
+104 337 30 26	text=0,7 lines=1
+270 337 27 26	text=1,2 lines=1
+32 372 287 29	text=Umgerechnet aus 82 µmol/l lines=1
+32 408 298 29	text=Gedruckter Bereich: 62 - 106 lines=1
+16 477 370 35	text=Einordnung lines=1
+32 536 195 32	text=Referenzbereich lines=1
+32 570 208 32	text=0,7 bis 1,2 mg/dl lines=1
+32 610 298 29	text=Referenzbereich laut Befund. lines=1
+58 647 79 29	text=Quellen lines=1
+16 720 370 35	text=Details lines=1
+32 778 66 32	text=Panel lines=1
+32 813 74 32	text=Lipide lines=1
+32 849 77 32	text=Quelle lines=1
+32 883 240 32	text=Von dir eingetragen lines=1
+32 964 64 32	text=Notiz lines=1
+32 1020 338 68	text=Nüchtern abgenommen, am Vortag kein Sport. lines=2
+32 1137 121 32	text=Verknüpft lines=1
+32 1227 133 32	text=Vitamin D3 lines=1
+32 1313 152 32	text=Laborbericht lines=1
+32 1347 140 29	text=18. Nov. 2026 lines=1
+165 74 72 20	text=Kreatinin lines=1
+# germanLight
+16 136 370 20	role=staticText label=Messwert heading=True
+16 164 370 177	role=other label=0,93 mg/dl, Im Bereich, 18. Nov. 2026, 8:15, Referenzbereich 0,7 bis 1,2 mg/dl
+16 365 370 20	role=staticText label=Einordnung heading=True
+32 409 338 18	role=staticText label=Referenzbereich, 0,7 bis 1,2 mg/dl
+32 439 273 14	role=staticText label=Referenzbereich laut Befund.
+313 435 57 22	id=sources.labReferenceRanges role=button label=Quellen und Methode actionable=True
+16 497 370 20	role=staticText label=Details heading=True
+32 541 338 18	role=staticText label=Panel, Lipide
+32 563 338 18	role=staticText label=Quelle, Von dir eingetragen
+32 629 338 18	role=staticText label=Notiz heading=True
+32 671 317 18	role=staticText label=Nüchtern abgenommen, am Vortag kein Sport.
+32 737 338 18	role=staticText label=Verknüpft heading=True
+32 776 338 44	id=related.row.medication role=button label=Medikament, Vitamin D3 actionable=True
+32 836 338 44	id=related.row.document role=button label=Dokument, Laborbericht, 18. Nov. 2026 actionable=True
+165 74 72 20	role=staticText label=Kreatinin heading=True
+16 62 44 44	id=BackButton role=button label=Zurück actionable=True
+342 62 44 44	id=labs.detail.menu role=button label=Mehr actionable=True
+16 136 370 20	text=Messwert lines=1
+32 180 77 41	text=0,93 lines=1
+113 198 40 18	text=mg/dl lines=1
+309 180 61 14	text=Im Bereich lines=1
+32 229 107 14	text=18. Nov. 2026, 8:15 lines=1
+111 267 17 13	text=0,7 lines=1
+275 267 15 13	text=1,2 lines=1
+32 288 156 14	text=Umgerechnet aus 82 µmol/l lines=1
+32 310 163 14	text=Gedruckter Bereich: 62 - 106 lines=1
+16 365 370 20	text=Einordnung lines=1
+32 409 116 18	text=Referenzbereich lines=1
+248 409 122 18	text=0,7 bis 1,2 mg/dl lines=1
+32 439 273 14	text=Referenzbereich laut Befund. lines=1
+327 439 43 14	text=Quellen lines=1
+16 497 370 20	text=Details lines=1
+32 541 39 18	text=Panel lines=1
+326 541 44 18	text=Lipide lines=1
+32 563 45 18	text=Quelle lines=1
+228 563 142 18	text=Von dir eingetragen lines=1
+32 629 338 18	text=Notiz lines=1
+32 671 317 18	text=Nüchtern abgenommen, am Vortag kein Sport. lines=1
+32 737 338 18	text=Verknüpft lines=1
+70 789 77 18	text=Vitamin D3 lines=1
+70 841 91 18	text=Laborbericht lines=1
+70 861 78 14	text=18. Nov. 2026 lines=1
+165 74 72 20	text=Kreatinin lines=1
+# koreanLight
+16 136 370 25	role=staticText label=측정 heading=True
+16 169 370 188	role=other label=0.93 mg/dl, 범위 내, 2026년 11월 18일 오전 8:15, 참고 범위 0.7~1.2 mg/dl
+16 380 370 25	role=staticText label=평가 heading=True
+32 429 338 22	role=staticText label=참고 범위, 0.7~1.2 mg/dl
+32 463 294 18	role=staticText label=검사 결과지에 인쇄된 참고 범위예요.
+334 459 36 26	id=sources.labReferenceRanges role=button label=출처 및 방법 actionable=True
+16 525 370 25	role=staticText label=세부 정보 heading=True
+32 574 338 22	role=staticText label=패널, 지질
+32 600 338 22	role=staticText label=출처, 직접 입력함
+32 670 338 22	role=staticText label=메모 heading=True
+32 716 317 18	role=staticText label=Nüchtern abgenommen, am Vortag kein Sport.
+32 782 338 22	role=staticText label=관련 항목 heading=True
+32 824 338 44	id=related.row.medication role=button label=약, Vitamin D3 actionable=True
+32 884 338 44	id=related.row.document role=button label=문서, Laborbericht, 2026년 11월 18일 actionable=True
+165 74 72 20	role=staticText label=Kreatinin heading=True
+16 62 44 44	id=BackButton role=button label=뒤로 actionable=True
+342 62 44 44	id=labs.detail.menu role=button label=더 보기 actionable=True
+16 136 370 25	text=측정 lines=1
+32 185 77 41	text=0.93 lines=1
+113 203 40 18	text=mg/dl lines=1
+333 185 37 18	text=범위 내 lines=1
+32 233 144 18	text=2026년 11월 18일 오전 8:15 lines=1
+111 275 17 13	text=0.7 lines=1
+275 275 15 13	text=1.2 lines=1
+32 296 112 18	text=82 µmol/l에서 변환됨 lines=1
+32 322 139 18	text=보고서 표기 범위: 62 - 106 lines=1
+16 380 370 25	text=평가 lines=1
+32 429 59 22	text=참고 범위 lines=1
+267 432 103 18	text=0.7~1.2 mg/dl lines=1
+32 463 294 18	text=검사 결과지에 인쇄된 참고 범위예요. lines=1
+347 463 23 18	text=출처 lines=1
+16 525 370 25	text=세부 정보 lines=1
+32 574 28 22	text=패널 lines=1
+342 574 28 22	text=지질 lines=1
+32 600 28 22	text=출처 lines=1
+297 600 73 22	text=직접 입력함 lines=1
+32 670 338 22	text=메모 lines=1
+32 716 317 18	text=Nüchtern abgenommen, am Vortag kein Sport. lines=1
+32 782 338 22	text=관련 항목 lines=1
+70 837 77 18	text=Vitamin D3 lines=1
+70 887 91 18	text=Laborbericht lines=1
+70 907 92 18	text=2026년 11월 18일 lines=1
+165 74 72 20	text=Kreatinin lines=1

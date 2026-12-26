@@ -16,12 +16,33 @@ object BiomarkerExplainer {
         context?.takeIf { it.trimmingWhitespacesAndNewlines().isNotEmpty() } ?: catalogExplainer(forName = name)
 
     fun catalogExplainer(forName: String): String? {
-        val key = "biomarker.explainer.${slug(forName = forName) ?: return null}"
+        val key = "biomarker.explainer.${slug(ofMarkerNamed = forName) ?: return null}"
         return localized(key).takeIf { it != key }
     }
 
     /** The place of a name in the catalogue, by its spelling in any of its languages, case, accents and signs aside. */
     fun slug(forName: String): String? = nameToSlug[normalize(forName)]
+
+    /**
+     * The place of a marker of the person's own list. Beyond [slug] it knows the
+     * name the catalogue gave the marker in the language of the app, so one made
+     * from "Глюкоза натощак" keeps its text and its sources. The scan does not
+     * ask here: a printed name that says nothing about fasting is not the fasting value.
+     */
+    fun slug(ofMarkerNamed: String, seedNames: Map<String, String> = currentSeedNames): String? =
+        slug(forName = ofMarkerNamed) ?: seedNames[normalize(ofMarkerNamed)]
+
+    /** The names of the seeds that have a text. */
+    fun seedNames(name: (BiomarkerSeed) -> String): Map<String, String> = buildMap {
+        // Up to iOS 1.7.3 the Russian names did not say "fasting". A marker made then keeps its name: it is the person's text.
+        put(normalize("Глюкоза"), "fasting-glucose")
+        put(normalize("Инсулин"), "fasting-insulin")
+        put(normalize("СРБ (С-реактивный белок)"), "hs-crp")
+        for (seed in BiomarkerSeedCatalog.all) if (seed.hasExplainer) put(normalize(name(seed).replace('\u00A0', ' ')), seed.slug)
+    }
+
+    /** Read each time: the language can change while the app runs. */
+    val currentSeedNames: Map<String, String> get() = seedNames(BiomarkerSeed::markerName)
 
     /** The name a value is filed under when its printed spelling is one of the catalogue. */
     fun canonicalDisplayName(forSlug: String): String? = catalogEntries.firstOrNull { it.slug == forSlug }?.aliases?.first()

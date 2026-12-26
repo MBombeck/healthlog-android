@@ -4,6 +4,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.snapshots.SnapshotStateList
 import dev.healthlog.android.designsystem.PushedPage
 import dev.healthlog.android.designsystem.pop
+import dev.healthlog.android.models.labs.LabResultDTO
 import dev.healthlog.android.models.RelatedLink
 import dev.healthlog.android.models.VaccinationPermissions
 import dev.healthlog.android.screens.aboutme.AboutMeScreen
@@ -30,14 +31,14 @@ class HealthRecordRoutes(
     /** The editor of the profile. */
     val editProfile: HealthRecordDoor,
     val injectionSites: HealthRecordDoor,
-    private val labs: HealthRecordDoor,
     private val documents: HealthRecordDoor,
+    /** The page of a lab value, which stands in another module. */
+    internal val labResult: @Composable (reading: LabResultDTO, openRelated: (RelatedLink) -> (() -> Unit)?, onBack: () -> Unit) -> Unit,
 ) {
     /** What a row under "related" does. Null for a kind that has no page: its row is not a link then. */
     fun openRelated(link: RelatedLink, container: AppContainer, path: SnapshotStateList<Any>?): (() -> Unit)? = when (link.kind) {
         RelatedLink.Kind.medication -> { { path?.add(MedicationDetailRoute(link.recordID)) } }
-        RelatedLink.Kind.conditionEpisode -> { { path?.add(PushedPage { RelatedRecordDestination(link, container, this, onBack = { path.pop() }) }) } }
-        RelatedLink.Kind.labResult -> labs.open
+        RelatedLink.Kind.conditionEpisode, RelatedLink.Kind.labResult -> { { path?.add(PushedPage { RelatedRecordDestination(link, container, this, openRelated = { openRelated(it, container, path) }, onBack = { path.pop() }) }) } }
         RelatedLink.Kind.document -> documents.open
         RelatedLink.Kind.encounter, RelatedLink.Kind.vaccination -> null
     }

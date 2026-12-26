@@ -1,0 +1,50 @@
+# englishDark
+16 299 370 201	id=biomarker.empty role=other
+128 358 145 20	role=staticText label=No biomarkers yet heading=True
+32 386 338 38	role=staticText label=Define a biomarker once to reuse its unit and reference range across results.
+41 436 320 48	id=biomarker.empty.add role=button label=Add biomarker actionable=True
+156 74 91 20	role=staticText label=Biomarkers heading=True
+16 62 44 44	id=BackButton role=button label=Back actionable=True
+342 62 44 44	id=biomarker.toolbar.add role=button label=Add biomarker actionable=True
+128 358 145 20	text=No biomarkers yet lines=1
+32 386 338 38	text=Define a biomarker once to reuse its unit and reference range across results. lines=2
+156 450 117 20	text=Add biomarker lines=1
+156 74 91 20	text=Biomarkers lines=1
+# germanLargestFont
+16 226 370 347	id=biomarker.empty role=other
+57 285 287 35	role=staticText label=Noch keine Biomarker heading=True
+32 327 338 140	role=staticText label=Lege einen Biomarker einmal an, um Einheit und Referenzbereich für alle Werte wiederzuverwenden.
+41 480 320 77	id=biomarker.empty.add role=button label=Biomarker hinzufügen actionable=True
+160 74 82 20	role=staticText label=Biomarker heading=True
+16 62 44 44	id=BackButton role=button label=Zurück actionable=True
+342 62 44 44	id=biomarker.toolbar.add role=button label=Biomarker hinzufügen actionable=True
+57 285 287 35	text=Noch keine Biomarker lines=1
+32 327 338 140	text=Lege einen Biomarker einmal an, um Einheit und Referenzbereich für alle Werte wiederzuverwenden. lines=4
+57 484 288 69	text=Biomarker hinzufügen
+134 484 134 35	text=Biomarker lines=1
+127 518 148 35	text=hinzufügen lines=1
+160 74 82 20	text=Biomarker lines=1
+# germanLight
+16 289 370 221	id=biomarker.empty role=other
+114 348 174 20	role=staticText label=Noch keine Biomarker heading=True
+32 376 338 58	role=staticText label=Lege einen Biomarker einmal an, um Einheit und Referenzbereich für alle Werte wiederzuverwenden.
+41 446 320 48	id=biomarker.empty.add role=button label=Biomarker hinzufügen actionable=True
+160 74 82 20	role=staticText label=Biomarker heading=True
+16 62 44 44	id=BackButton role=button label=Zurück actionable=True
+342 62 44 44	id=biomarker.toolbar.add role=button label=Biomarker hinzufügen actionable=True
+114 348 174 20	text=Noch keine Biomarker lines=1
+32 376 338 58	text=Lege einen Biomarker einmal an, um Einheit und Referenzbereich für alle Werte wiederzuverwenden. lines=3
+127 460 175 20	text=Biomarker hinzufügen lines=1
+160 74 82 20	text=Biomarker lines=1
+# koreanLight
+16 295 370 209	id=biomarker.empty role=other
+111 353 180 25	role=staticText label=아직 바이오마커가 없어요 heading=True
+32 386 338 42	role=staticText label=바이오마커를 한 번 정의하면 여러 결과에서 단위와 참고 범위를 재사용할 수 있어요.
+41 440 320 48	id=biomarker.empty.add role=button label=바이오마커 추가 actionable=True
+162 71 79 25	role=staticText label=바이오마커 heading=True
+16 62 44 44	id=BackButton role=button label=뒤로 actionable=True
+342 62 44 44	id=biomarker.toolbar.add role=button label=바이오마커 추가 actionable=True
+111 353 180 25	text=아직 바이오마커가 없어요 lines=1
+32 386 338 42	text=바이오마커를 한 번 정의하면 여러 결과에서 단위와 참고 범위를 재사용할 수 있어요. lines=2
+157 452 114 25	text=바이오마커 추가 lines=1
+162 71 79 25	text=바이오마커 lines=1

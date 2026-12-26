@@ -419,4 +419,13 @@ data class DeletedFlagResponse(val deleted: Boolean) {
     }
 }
 
+/** A reading as the list shows it, for one that was opened from another record before the list was read. */
+fun LabResultDTO(detail: LabResultDetailDTO): LabResultDTO = LabResultDTO(
+    id = detail.id, biomarkerId = detail.biomarkerId, panel = detail.panel, analyte = detail.analyte, value = detail.value, valueText = detail.valueText, unit = detail.unit,
+    referenceLow = detail.referenceLow, referenceHigh = detail.referenceHigh, takenAt = detail.takenAt, source = detail.source, hasNote = !detail.note.isNullOrEmpty(),
+    rangeStatus = detail.rangeStatus,
+    createdAt = detail.createdAt, updatedAt = detail.updatedAt, converted = detail.converted, sourceValue = detail.sourceValue, sourceUnit = detail.sourceUnit,
+    printedReferenceText = detail.printedReferenceText,
+)
+
 // omitted: FailableMarker, FailableCategory, marker, category: `decodeLossyArray` skips what it cannot read

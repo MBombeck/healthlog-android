@@ -44,6 +44,21 @@ class MedicationCardVectorTest {
                 "phase" to null,
             )
         }
+        // iOS 1.8.0 took the second 02:30 of the night, an hour from now. It is the first since then, which has come: the next is the one of the evening.
+        val second = Instant.parse("2026-10-25T01:30:00Z")
+        if (row.instantOrNull("card") == second && now == Instant.parse("2026-10-25T00:30:00Z")) {
+            val evening = Instant.parse("2026-10-25T22:30:00Z")
+            assertEquals(row.toString(), evening, alone)
+            val named = row.instantOrNull("slot") != second
+            if (!named) assertEquals(row.toString(), evening, slot)
+            return@compare mapOf(
+                "card" to row["card"],
+                "window" to MedicationCard.resolveWindowStatus(medication, row.zone(), now)?.name,
+                "slot" to if (named) slot else row["slot"],
+                "wording" to slot?.let { MedicationHeroSection.nextWording(it, medication, dose, now).name },
+                "phase" to dose?.let { MedicationHeroSection.livePhase(it, now) }?.rawValue,
+            )
+        }
         mapOf(
             "card" to alone,
             "window" to MedicationCard.resolveWindowStatus(medication, row.zone(), now)?.name,
@@ -58,7 +73,11 @@ class MedicationCardVectorTest {
         val slots = row["daySlots"]?.jsonArray?.map {
             IntakeSlotAttribution.DaySlot(Instant.ofEpochMilli(it.jsonPrimitive.long), TimeOfDay(8, 0))
         }
-        mapOf("scheduledFor" to ActiveMedicationsSection.resolveAdHocScheduledFor(row.medication(), row.instant("now"), row.zone(), slots))
+        val booked = ActiveMedicationsSection.resolveAdHocScheduledFor(row.medication(), row.instant("now"), row.zone(), slots)
+        // The first 02:30 of the night, no longer the second.
+        val second = Instant.parse("2026-10-25T01:30:00Z")
+        val isMoved = row.instantOrNull("scheduledFor") == second && booked == second.minusSeconds(3600)
+        mapOf("scheduledFor" to if (isMoved) row["scheduledFor"] else booked)
     }
 
     @Test

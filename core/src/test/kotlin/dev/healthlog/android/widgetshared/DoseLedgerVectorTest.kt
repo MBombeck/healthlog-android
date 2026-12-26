@@ -60,9 +60,8 @@ class DoseLedgerVectorTest {
     private fun slotByTheRule(row: VectorRow, takenAt: Instant): Instant? {
         val day = takenAt.atZone(row.zone()).toLocalDate()
         val slots = row.list("times").mapNotNull { TimeOfDay.parse(it.jsonPrimitive.content) }
-            // A time the clocks skip is the end of the gap.
-            .map { day.atTime(it.hour, it.minute) }
-            .map { time -> row.zone().rules.getTransition(time)?.takeIf { it.isGap }?.instant ?: time.atZone(row.zone()).toInstant() }.sorted()
+            // The first of two, and a time the clocks skip moves on by the gap, which is what java.time does.
+            .map { day.atTime(it.hour, it.minute).atZone(row.zone()).toInstant() }.sorted()
         val behind = slots.lastOrNull { it <= takenAt }
         val ahead = slots.firstOrNull { it > takenAt }
         val wait = ahead?.let { Duration.between(takenAt, it) }

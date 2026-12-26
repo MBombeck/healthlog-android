@@ -1,5 +1,6 @@
 package dev.healthlog.android.models
 
+import dev.healthlog.android.util.PlannedDate
 import dev.healthlog.android.util.WireDate
 import kotlinx.serialization.Serializable
 
@@ -42,7 +43,7 @@ data class PaginatedIntakeEvent(
     val id: String,
     val takenAt: WireDate? = null,
     val skipped: Boolean,
-    val scheduledFor: WireDate,
+    val scheduledFor: PlannedDate,
     val injectionSite: String? = null,
     /** The server recorded it, not the person. */
     val autoRecorded: Boolean? = null,

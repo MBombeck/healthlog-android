@@ -389,7 +389,7 @@ private suspend fun MedicationsRepository.sendBulkIntake(
     val pin = lookBeforeWriting(
         entry.medicationId, entry.forceSlotInstant ?: entry.scheduledFor, entry.takenAt, entry.skipped, writeKey = writeKey.raw,
     )
-    val body = BulkIntakeBody(if (pin == null) entries else listOf(entry.copy(forceSlotInstant = pin)) + entries.drop(1))
+    val body = BulkIntakeBody((if (pin == null) entries else listOf(entry.copy(forceSlotInstant = pin)) + entries.drop(1)).map { asNamedByServer(it) })
     val response = api.send(
         APIRequest.post<BulkIntakeResponse, _>("/api/medications/intake/bulk", body, idempotencyKey = requestKey),
     )

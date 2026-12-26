@@ -2,6 +2,7 @@ package dev.healthlog.android.repositories
 
 import dev.healthlog.android.models.IntakeSlotAttribution
 import dev.healthlog.android.util.KeyedDecodingContainer
+import dev.healthlog.android.util.PlannedTime
 import dev.healthlog.android.util.iso8601WithFractional
 import dev.healthlog.android.util.timeIntervalSince
 import dev.healthlog.android.util.tryOrNull
@@ -32,8 +33,8 @@ sealed interface IntakeAnsweredSlot {
         fun decode(from: KeyedDecodingContainer, forKey: String): IntakeAnsweredSlot {
             if (!from.contains(forKey)) return Unstated
             if (from.decodeNil(forKey)) return NoSlot
-            tryOrNull { from.decodeDate(forKey) }?.let { return Slot(it) }
-            tryOrNull { from.decode<String>(forKey) }?.let { parse(it) }?.let { return Slot(it) }
+            tryOrNull { from.decodeDate(forKey) }?.let { return Slot(PlannedTime.read(it)) }
+            tryOrNull { from.decode<String>(forKey) }?.let { parse(it) }?.let { return Slot(PlannedTime.read(it)) }
             return Unstated
         }
 

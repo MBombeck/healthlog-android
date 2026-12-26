@@ -7,6 +7,7 @@ import dev.healthlog.android.cache.SWRCache
 import dev.healthlog.android.cache.SWRCoordinator
 import dev.healthlog.android.context
 import dev.healthlog.android.designsystem.IcuFormats
+import dev.healthlog.android.models.DoseAlarmPlan
 import dev.healthlog.android.models.IntakeStatus
 import dev.healthlog.android.models.MedicationIntake
 import dev.healthlog.android.repositories.IntakeUndoPrecondition
@@ -25,6 +26,7 @@ import dev.healthlog.android.repositories.recordFromReminderReturningReceipt
 import dev.healthlog.android.repositories.runOnce
 import dev.healthlog.android.repositories.setAlreadyTakenNotifier
 import dev.healthlog.android.services.IdempotencyKey
+import dev.healthlog.android.services.MedicationReminderCompletion
 import dev.healthlog.android.services.ReachabilityProviding
 import dev.healthlog.android.services.ServerVersionInfo
 import dev.healthlog.android.stores.MedicationsStore.WriteOutcome
@@ -34,6 +36,7 @@ import dev.healthlog.android.util.HLError
 import dev.healthlog.android.util.InMemoryUserDefaults
 import dev.healthlog.android.util.KnownServerVersion
 import dev.healthlog.android.util.LocaleFormats
+import dev.healthlog.android.util.ProfileTimeZoneBox
 import dev.healthlog.android.widgetshared.ExternalTakeLog
 import dev.healthlog.android.widgetshared.MedicationCapabilities
 import dev.healthlog.android.widgetshared.ResolvedDoseLedger
@@ -112,6 +115,7 @@ class DoseSafetyTest {
             HLClock.hold(value, berlin)
         }
     private lateinit var doses: DoseServer
+    private lateinit var zoneBefore: ProfileTimeZoneBox
 
     /** No request arrives. */
     private var isDown = false
@@ -135,12 +139,15 @@ class DoseSafetyTest {
         Dispatchers.setMain(main)
         LocaleFormats.current = IcuFormats
         now = start
+        zoneBefore = ProfileTimeZoneBox.shared
+        ProfileTimeZoneBox.shared = ProfileTimeZoneBox(InMemoryUserDefaults()).also { it.update(berlin) }
         begin()
         server.answer = ::answer
     }
 
     @After
     fun release() {
+        ProfileTimeZoneBox.shared = zoneBefore
         HLClock.release()
         letGoOfMain()
         main.close()
@@ -201,7 +208,7 @@ class DoseSafetyTest {
         val external = ExternalTakeLog(folder.root.resolve("${UUID.randomUUID()}-takes.json"))
         val told = mutableListOf<MedicationAlreadyTaken>()
         val givenUp = mutableListOf<OutboxDiscardNotice>()
-        private val defaults = InMemoryUserDefaults().also {
+        val defaults = InMemoryUserDefaults().also {
             if (!knowsTheServer) return@also
             MedicationCapabilities.record(MedicationCapabilities.flags(doses.features.toList()), it)
             KnownServerVersion.record(ServerVersionInfo(if (doses.isBefore149) "1.48.0" else "1.51.0"), it)
@@ -1283,10 +1290,10 @@ class DoseSafetyTest {
 
     // MARK: - The nights the clocks change
 
-    /** Two doses an hour apart both read 02:30 in October, and in March the day has no 02:30 at all. */
+    /** In October the night has an hour more, and in March the day has no 02:30 at all. */
     @Test
     fun `in the nights the clocks change every dose is the one that was tapped`() = onMain {
-        val autumn = listOf("2026-10-24T22:30:00Z", "2026-10-25T00:30:00Z", "2026-10-25T01:30:00Z", "2026-10-25T22:30:00Z")
+        val autumn = listOf("2026-10-24T22:30:00Z", "2026-10-25T00:30:00Z", "2026-10-25T02:30:00Z", "2026-10-25T22:30:00Z")
         val spring = listOf("2027-03-27T23:30:00Z", "2027-03-28T00:30:00Z", "2027-03-28T01:00:00Z", "2027-03-28T21:30:00Z")
         for (night in listOf(autumn, spring).map { day -> day.map(Instant::parse) }) for (waits in listOf(false, true)) {
             begin(slots = night)
@@ -1307,6 +1314,50 @@ class DoseSafetyTest {
             }
             assertEquals("no dose beside the plan", night.size, doses.live.size)
             assertEquals(emptyList<String>(), byRow())
+        }
+    }
+
+    /**
+     * A server before 1.51 has the dose of 02:30 on the second of the two, and this phone rings at the first. Taken or
+     * skipped from there, on time, late or the evening before, it is the one dose of that night on both sides.
+     */
+    @Test
+    fun `a server that means the second of two times has the same one dose`() = onMain {
+        val (first, second) = listOf("2027-10-31T00:30:00Z", "2027-10-31T01:30:00Z").map(Instant::parse)
+        for (status in listOf(IntakeStatus.taken, IntakeStatus.skipped)) for (at in listOf(first.minusSeconds(4 * 3600), first, second.plusSeconds(300), first.plusSeconds(7 * 3600))) {
+            begin(slots = listOf(second))
+            instead = { if (it.url.encodedPath == "/api/medications") Answer.data("""[{"id":"med-1","name":"Lisinopril","dose":"10 mg","active":true,"nextDueAt":"$second","schedules":[{"windowStart":"02:30","timesOfDay":["02:30"]}]}]""") else null }
+            now = maxOf(first.minusSeconds(3600), at)
+            val phone = Phone().open()
+            KnownServerVersion.record(ServerVersionInfo("1.50.2"), phone.defaults)
+            MedicationCapabilities.record(MedicationCapabilities.flags(doses.features.toList()), phone.defaults)
+            phone.store.derivedIntakeSynthesisEnabledProvider = { true }
+            val what = "$status at $at"
+            assertEquals("$what: one row, on the first", listOf(first), phone.store.derivedTodayIntakes.map { it.scheduledAt })
+            assertEquals(what, first, phone.store.medications.single().nextDueAt)
+            // From the notification: by the time this phone rings at.
+            phone.repo.recordFromReminder("med-1", scheduledFor = first, status = status, takenAt = at)
+            val row = checkNotNull(doses.at(second))
+            assertEquals(what, status == IntakeStatus.taken, row.holdsTake)
+            assertEquals(what, status == IntakeStatus.skipped, row.skipped)
+            assertEquals("$what: no second dose", 1, doses.live.size)
+            phone.store.load(force = true)
+            assertEquals(what, listOf(first to status), phone.store.derivedTodayIntakes.map { it.scheduledAt to it.status })
+            val settled = MedicationReminderCompletion.resolvedSlots(phone.store.todayIntakes)
+            val rings = DoseAlarmPlan.plan(phone.store.medications, first.minusSeconds(60), deviceTimeZone = berlin, accountTimeZone = berlin, resolved = settled)
+            assertEquals("$what: nothing rings for it, at neither of the two", emptyList<Instant>(), rings.map { it.ringsAt }.filter { it <= second })
+        }
+    }
+
+    /** Updated between the two, a server may list both. */
+    @Test
+    fun `both times in one list are one dose`() = onMain {
+        val (first, second) = listOf("2027-10-31T00:30:00Z", "2027-10-31T01:30:00Z").map(Instant::parse)
+        for (answered in listOf(first, second)) {
+            begin(slots = listOf(first, second))
+            now = second.plusSeconds(600)
+            doses.takenElsewhere(answered, at = answered)
+            assertEquals("$answered", listOf(first to IntakeStatus.taken), Phone().open().store.derivedTodayIntakes.map { it.scheduledAt to it.status })
         }
     }
 

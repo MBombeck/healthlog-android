@@ -4,7 +4,6 @@ import dev.healthlog.android.util.Calendar
 import dev.healthlog.android.util.HLClock
 import java.time.Instant
 import java.time.ZoneId
-import java.time.ZoneOffset
 
 /**
  * Which doses a schedule has between two moments. The mirror of the server's
@@ -265,21 +264,8 @@ object MedicationRecurrenceEngine {
 
     // MARK: Time-of-day + grace
 
-    /**
-     * The moment the clock shows [time] on [toDay], found as the server finds
-     * it: take the time as if it were UTC, then correct twice by the zone's
-     * offset. A time the clocks skip (02:30 in Berlin in March) becomes 03:30.
-     * `Calendar.dateBySettingTime` would say 03:00, and the server would not.
-     */
-    private fun applyTime(time: TimeOfDay, toDay: Instant, calendar: Calendar): Instant {
-        val utcGuess = calendar.day(toDay).atTime(time.hour, time.minute).toInstant(ZoneOffset.UTC)
-        var guess = utcGuess
-        repeat(2) {
-            val offset = calendar.timeZone.rules.getOffset(guess).totalSeconds
-            guess = utcGuess.minusSeconds(offset.toLong())
-        }
-        return guess
-    }
+    private fun applyTime(time: TimeOfDay, toDay: Instant, calendar: Calendar): Instant =
+        calendar.dateBySettingTime(time.hour, time.minute, of = toDay)
 
     internal val utcCalendar = Calendar.utc
 

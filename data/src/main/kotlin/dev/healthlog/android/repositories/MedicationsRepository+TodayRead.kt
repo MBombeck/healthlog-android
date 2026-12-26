@@ -54,7 +54,7 @@ internal suspend fun MedicationsRepository.readTodayIntakes(): List<MedicationIn
     val query = listOf("scope" to "today")
     val conditional = api as? APIConditionalReading
     if (conditional == null) {
-        val rows = api.send(APIRequest.get<List<MedicationIntake>>("/api/medications/intake", query = query))
+        val rows = MedicationIntake.oncePerSlot(api.send(APIRequest.get<List<MedicationIntake>>("/api/medications/intake", query = query)))
         todayRead = TodayReadMemory()
         return@withContext rows
     }
@@ -66,15 +66,16 @@ internal suspend fun MedicationsRepository.readTodayIntakes(): List<MedicationIn
     when (val answer = conditional.conditionalRead(req)) {
         is ConditionalAnswer.Fresh -> {
             val etag = answer.response.value(forHTTPHeaderField = "ETag")
-            remember(TodayReadMemory(etag, answer.value, MedicationsRepository.asOf(answer.response)))
-            answer.value
+            val rows = MedicationIntake.oncePerSlot(answer.value)
+            remember(TodayReadMemory(etag, rows, MedicationsRepository.asOf(answer.response)))
+            rows
         }
         is ConditionalAnswer.NotModified -> {
             val rows = held.intakes
             if (rows == null) {
                 // Nobody asked for a 304. Read again without the condition.
                 todayRead = TodayReadMemory()
-                api.send(APIRequest.get<List<MedicationIntake>>("/api/medications/intake", query = query))
+                MedicationIntake.oncePerSlot(api.send(APIRequest.get<List<MedicationIntake>>("/api/medications/intake", query = query)))
             } else {
                 remember(TodayReadMemory(held.etag, rows, MedicationsRepository.asOf(answer.response) ?: held.asOf))
                 rows

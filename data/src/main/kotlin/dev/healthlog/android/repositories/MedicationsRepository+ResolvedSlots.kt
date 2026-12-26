@@ -3,6 +3,7 @@ package dev.healthlog.android.repositories
 import dev.healthlog.android.services.APIRequest
 import dev.healthlog.android.util.HandWrittenCodable
 import dev.healthlog.android.util.KeyedDecodingContainer
+import dev.healthlog.android.util.PlannedTime
 import dev.healthlog.android.util.UserDefaults
 import dev.healthlog.android.util.iso8601
 import dev.healthlog.android.util.tryOrNull
@@ -48,7 +49,7 @@ data class ResolvedSlotsWindow(val medications: List<MedicationSlots>) {
 
     internal object SlotSerializer : HandWrittenCodable<Slot>("ResolvedSlotsWindow.Slot") {
         override fun init(c: KeyedDecodingContainer) = Slot(
-            slotInstant = c.decodeDate("slotInstant"),
+            slotInstant = PlannedTime.read(c.decodeDate("slotInstant")),
             state = tryOrNull { c.decode<String>("state") }.orEmpty(),
             takenAt = tryOrNull { c.decodeDateIfPresent("takenAt") },
             takenVia = tryOrNull { c.decodeIfPresent<String>("takenVia") },

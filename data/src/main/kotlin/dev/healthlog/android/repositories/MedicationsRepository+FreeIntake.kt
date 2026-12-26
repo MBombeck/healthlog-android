@@ -148,7 +148,7 @@ private suspend fun MedicationsRepository.sendIdIntake(
     val pin = lookBeforeWriting(medicationId, body.namedSlot, body.takenAt, body.skipped, writeKey = writeKey.raw)
     val placed = if (pin == null) body else body.copy(forceSlotInstant = pin)
     val wire = api.send(
-        APIRequest.post<MedicationIntakeWireDTO, _>("/api/medications/$medicationId/intake", placed, idempotencyKey = requestKey),
+        APIRequest.post<MedicationIntakeWireDTO, _>("/api/medications/$medicationId/intake", asNamedByServer(placed), idempotencyKey = requestKey),
     )
     // The slot held a dose already. Nothing was written.
     wire.alreadyTakenError?.let { throw it.about(body.namedSlot, body.skipped) }

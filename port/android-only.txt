@@ -9,6 +9,7 @@ core/src/main/**/util/Calendar.kt: Foundation's Calendar as far as the app uses 
 core/src/main/**/util/DeviceLocale.kt: Locale.current with the 24-hour switch, which Android keeps apart
 core/src/main/**/util/HLClock.kt: a clock that captures and tests can hold
 core/src/main/**/util/JSONObject.kt: JSONSerialization
+core/src/main/**/util/PlannedDate.kt: a clock time that comes twice, as servers before and since 1.51 name it
 core/src/main/**/util/LocaleFormats.kt: the formats of Foundation, behind an interface
 core/src/main/**/util/Localized.kt: String(localized:)
 core/src/main/**/util/RawRepresentable.kt: RawRepresentable

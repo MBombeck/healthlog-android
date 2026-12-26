@@ -1,5 +1,6 @@
 package dev.healthlog.android.models
 
+import dev.healthlog.android.util.PlannedDate
 import dev.healthlog.android.util.RawRepresentable
 import dev.healthlog.android.util.TolerantWireDateSerializer
 import dev.healthlog.android.util.WireDate
@@ -22,7 +23,7 @@ data class MedicationDoseHistoryEnvelope(
 ) {
     @Serializable
     data class EarlierSlot(
-        val at: WireDate,
+        val at: PlannedDate,
         val timeOfDay: String? = null,
         @Serializable(with = TolerantWireDateSerializer::class) val missedAfter: Instant? = null,
     )
@@ -48,7 +49,7 @@ enum class MedicationDoseHistoryStatus(override val rawValue: String) : RawRepre
 @Serializable
 data class MedicationDoseHistoryRow(
     val kind: String,
-    val at: WireDate,
+    val at: PlannedDate,
     val timeOfDay: String? = null,
     @SerialName("status") val statusRaw: String,
     val pinned: Boolean? = null,
@@ -71,12 +72,12 @@ data class MedicationDoseHistoryRow(
         get() = kind == "ad_hoc"
 
     @Serializable
-    data class NearestSlot(val at: WireDate, val timeOfDay: String, val filled: Boolean)
+    data class NearestSlot(val at: PlannedDate, val timeOfDay: String, val filled: Boolean)
 
     @Serializable
     data class Intake(
         val id: String? = null,
-        val scheduledFor: WireDate,
+        val scheduledFor: PlannedDate,
         val takenAt: WireDate? = null,
         val skipped: Boolean,
         val autoMissed: Boolean? = null,

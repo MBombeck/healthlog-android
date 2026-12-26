@@ -326,7 +326,7 @@ class MedicationsRepository(
 
     private suspend fun putIntake(medicationId: String, eventId: String, patch: IntakePatch, idempotencyKey: IdempotencyKey): MedicationIntake =
         api.send(
-            APIRequest.put<MedicationIntakeWireDTO, _>("/api/medications/$medicationId/intake/$eventId", patch, idempotencyKey = idempotencyKey),
+            APIRequest.put<MedicationIntakeWireDTO, _>("/api/medications/$medicationId/intake/$eventId", asNamedByServer(patch), idempotencyKey = idempotencyKey),
         ).also { remember(it, insteadOf = eventId) }.toDomain()
 
     internal suspend fun deleteIntakeRequest(

@@ -2,6 +2,8 @@ package dev.healthlog.android.repositories
 
 import dev.healthlog.android.models.IntakeStatus
 import dev.healthlog.android.util.HLError
+import dev.healthlog.android.util.KnownServerVersion
+import dev.healthlog.android.util.PlannedTime
 import dev.healthlog.android.util.UserDefaults
 import dev.healthlog.android.util.WireDateSerializer
 import dev.healthlog.android.util.iso8601
@@ -108,6 +110,26 @@ class IntakeUndoPrecondition private constructor(val syncVersion: Int?, val idem
             get() = HLError.Server(409, changedSinceSeenCode, localized("med.undo.changed_since_seen"))
     }
 }
+
+/** A slot as this server names it, see [PlannedTime]. Without a word about its version it counts as an old one: a newer server takes both. */
+internal fun MedicationsRepository.asNamedByServer(slot: Instant): Instant =
+    if (KnownServerVersion.isAtLeast(PlannedTime.firstOfTwoMinimumServerVersion, defaults = capabilityDefaults)) slot else PlannedTime.asBefore151(slot, profileTimeZoneProvider())
+
+internal fun MedicationsRepository.asNamedByServer(entry: MedicationsRepository.BulkIntakeEntry) = entry.copy(
+    scheduledFor = entry.scheduledFor?.let { asNamedByServer(it) }, forceSlotInstant = entry.forceSlotInstant?.let { asNamedByServer(it) },
+)
+
+internal fun MedicationsRepository.asNamedByServer(body: MedicationsRepository.MedicationIdIntakeBody) = body.copy(
+    scheduledFor = body.scheduledFor?.let { asNamedByServer(it) }, forceSlotInstant = body.forceSlotInstant?.let { asNamedByServer(it) },
+)
+
+internal fun MedicationsRepository.asNamedByServer(patch: MedicationsRepository.IntakePatch) = patch.copy(
+    scheduledFor = patch.scheduledFor?.let { asNamedByServer(it) },
+    forceSlotInstant = when (val pin = patch.forceSlotInstant) {
+        is MedicationsRepository.PatchField.Value -> MedicationsRepository.PatchField.Value(asNamedByServer(pin.value))
+        else -> pin
+    },
+)
 
 /**
  * The time of a dose exactly as the server named it. A dose outside the plan

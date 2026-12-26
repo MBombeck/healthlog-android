@@ -5,6 +5,7 @@ import android.app.Notification
 import android.os.Build
 import android.provider.Settings
 import androidx.work.ListenableWorker
+import dev.healthlog.android.cache.DoseReminderStore
 import dev.healthlog.android.cache.ReminderLog.Cause
 import dev.healthlog.android.cache.ReminderLog.Outcome
 import dev.healthlog.android.cache.ReminderLog.Way
@@ -19,6 +20,7 @@ import dev.healthlog.android.stores.ReminderSnapshot
 import dev.healthlog.android.util.HLClock
 import dev.healthlog.android.widgetshared.MedicationIntakeOutcome
 import dev.healthlog.android.widgetshared.ResolvedDose
+import java.time.Instant
 import java.time.ZoneId
 import kotlinx.coroutines.runBlocking
 import org.junit.Assert.assertEquals
@@ -103,6 +105,35 @@ class DoseRemindersTest {
             world.process().rearm(cause)
             assertEquals("$cause", twoDays, world.set)
         }
+    }
+
+    /** 02:30 comes twice that night. An older version of the app set the alarm on the second one. */
+    @Test
+    fun `an alarm that stands on the second of two times goes when the phone plans again`() {
+        world.now("2027-10-30T20:00")
+        val medication = world.medication { it.copy(schedule = world.daily(TimeOfDay(2, 30))) }
+        world.load(world.process(), medication)
+        val first = Instant.parse("2027-10-31T00:30:00Z")
+        val second = first.plusSeconds(3600)
+        val store = DoseReminderStore(world.closed.resolve(DoseReminderStore.filename))
+        val stands = store.read()
+        val old = stands.armed.first().copy(
+            alarm = stands.armed.first().alarm.copy(occurrence = second, ringsAt = second, closesAt = second.plusSeconds(7200)), id = "older",
+        )
+        store.write(stands.copy(armed = listOf(old) + stands.armed.drop(1)))
+        world.loseAlarms()
+        DoseAlarmScheduler(world.context).set("older", second, isCritical = false)
+
+        world.process().rearm(Cause.update)
+        fun moments() = world.alarms.scheduledAlarms.map { Instant.ofEpochMilli(it.getTriggerAtMs()) }.sorted()
+        assertEquals(listOf(first, Instant.parse("2027-11-01T01:30:00Z")), moments())
+        HLClock.hold(first, ZoneId.of("Europe/Berlin"))
+        world.process().rearm(Cause.alarm)
+        assertEquals(1, world.shown.size)
+        assertFalse("the second one", second in moments())
+        HLClock.hold(second, ZoneId.of("Europe/Berlin"))
+        world.process().rearm(Cause.refresh)
+        assertEquals("rang once", listOf(Outcome.shown), world.outcomes)
     }
 
     @Test

@@ -1,6 +1,7 @@
 package dev.healthlog.android.models
 
 import dev.healthlog.android.util.Calendar
+import dev.healthlog.android.util.PlannedTime
 import dev.healthlog.android.util.iso8601WithFractional
 import dev.healthlog.android.util.splitOmittingEmpty
 import dev.healthlog.android.util.swiftInt
@@ -82,7 +83,7 @@ internal fun MedicationWireDTO.Companion.displayNote(raw: String?): String? =
     raw?.trimmingWhitespacesAndNewlines()?.ifEmpty { null }
 
 /** A moment, not a day. Null for anything unreadable, the engine then finds the next dose itself. */
-internal fun MedicationWireDTO.Companion.parseNextDueAt(raw: String?): Instant? = raw?.let { iso8601WithFractional(it) }
+internal fun MedicationWireDTO.Companion.parseNextDueAt(raw: String?): Instant? = raw?.let { iso8601WithFractional(it) }?.let { PlannedTime.read(it) }
 
 /**
  * A course date as midnight UTC, from `YYYY-MM-DD` or from a full timestamp.

@@ -20,7 +20,7 @@ class MedicationSlotDoseTests {
     private fun at(day: Int, hour: Int = 8, minute: Int = 0): Instant = ZonedDateTime.of(2026, 12, day, hour, minute, 0, 0, berlin).toInstant()
 
     private fun plan(vararg times: TimeOfDay = arrayOf(eight), cadence: Cadence = Cadence.Daily, dose: String? = null, units: Double? = null, unreadRule: String? = null) =
-        ScheduleEntry(cadence = cadence, timesOfDay = times.toList(), windowStart = times.first(), dose = dose, resolvedUnitsPerDose = units, unreadRule = unreadRule)
+        ScheduleEntry(cadence = cadence, timesOfDay = times.toList(), windowStart = times.first(), dose = dose, unitsPerDose = units, resolvedUnitsPerDose = units, unreadRule = unreadRule)
 
     private fun on(vararg days: Int) = Cadence.Weekdays(days.map { checkNotNull(Weekday.fromRawValue(it)) }.toSet())
 
@@ -68,6 +68,29 @@ class MedicationSlotDoseTests {
         val same = medication(plan(units = 2.0), plan(TimeOfDay(20, 0), units = 2.0))
         assertEquals(listOf("10 mg", "10 mg", "10 mg"), listOf(at(22), at(22, 20), null).map { same.at(it) })
         assertEquals("a unit that is sure is counted first", "2\u00A0${MedicationDoseUnit.tablets.label(isOne = false)}", medication(plan(units = 2.0), dose = "1 tablets").at(at(22)))
+    }
+
+    @Test
+    fun `an amount of the medication does not stand for another number`() {
+        // 5 mg are one unit, and the evening takes two.
+        val evening = medication(plan(dose = "5 mg"), plan(TimeOfDay(20, 0), units = 2.0), dose = "5 mg")
+        assertEquals(listOf("5 mg", other), listOf(evening.at(at(22)), evening.at(at(22, 20))))
+        // With the same number everywhere, those with a text too, it is.
+        val same = medication(plan(dose = "12 mg", units = 2.0), plan(TimeOfDay(20, 0), units = 2.0))
+        assertEquals(listOf("12 mg", "10 mg"), listOf(same.at(at(22)), same.at(at(22, 20))))
+        assertEquals("the text counts two and the plans three", other, medication(plan(units = 3.0), dose = "2 tablets").at(at(22)))
+        assertEquals(MedicationDoseText.shown("2 tablets"), medication(plan(units = 2.0), dose = "2 tablets").at(at(22)))
+    }
+
+    @Test
+    fun `a text of the plan that its own number contradicts is not shown`() {
+        assertEquals(other, medication(plan(dose = "1 tablets", units = 2.0)).at(at(22)))
+        assertEquals(MedicationDoseText.shown("2 tablets"), medication(plan(dose = "2 tablets", units = 2.0)).at(at(22)))
+        assertEquals("no number of its own says nothing against it", MedicationDoseText.shown("2 tablets"), medication(plan(dose = "2 tablets")).at(at(22)))
+        assertEquals("a strength counts no units", "5 mg", medication(plan(dose = "5 mg", units = 2.0)).at(at(22)))
+        // What the server made of a plan without a choice is no choice.
+        val resolved = plan(dose = "2 tablets").copy(resolvedUnitsPerDose = 1.0)
+        assertEquals(MedicationDoseText.shown("2 tablets"), medication(resolved).at(at(22)))
     }
 
     @Test

@@ -26,10 +26,11 @@ data class PlannedDose(val text: String, val stored: String) {
  *
  * The order is the same in every client:
  * 1. Where plans with different amounts meet, none is named.
- * 2. A plan with a dose of its own names that.
+ * 2. A plan with a dose of its own names that, unless its own number of units says something else ("1 tablets", two units).
  * 3. Where the medication counts its units itself ("1 tablets", one unit a dose), the number of the plan is named.
- * 4. Where the plans without a text of their own all take the same number, they take what the medication says: "10 mg"
- *    can be two tablets of 5 mg, and the number of the medication is often only the default.
+ * 4. Plans without a text of their own take what the medication says while they all take the same number, and that is
+ *    the one of the medication or the one of every plan: "10 mg" can be two tablets of 5 mg everywhere. Never where the
+ *    text itself counts another number.
  * 5. Anything else is another amount, and which one stands in the plan. Strength is never worked out.
  */
 object MedicationSlotDose {
@@ -48,20 +49,29 @@ object MedicationSlotDose {
 
     /** What one plan of the medication takes. */
     fun of(entry: ScheduleEntry, medication: Medication): PlannedDose {
-        if (!entry.dose.isNullOrBlank()) return named(entry.dose)
-        val units = units(entry, medication)
-        val unit = countedUnit(medication)
-        return when {
-            unit != null && isSame(units, medication.effectiveUnitsPerDose) -> named(medication.dose)
-            unit != null -> "${MedicationUnitsPerDose.from(units).label}\u00A0${unit.label(isOne = units <= 1)}".let { PlannedDose(it, stored = it) }
-            plans(medication).filter { it.dose.isNullOrBlank() }.all { isSame(units(it, medication), units) } -> named(medication.dose)
-            else -> PlannedDose(localized("med.dose.amount.other"), stored = "")
+        val hint = PlannedDose(localized("med.dose.amount.other"), stored = "")
+        if (!entry.dose.isNullOrBlank()) {
+            val own = entry.unitsPerDose
+            val counted = MedicationDoseText.split(entry.dose)?.first?.value
+            return if (own != null && counted != null && !isSame(own, counted)) hint else named(entry.dose)
         }
+        val units = units(entry, medication)
+        val (amount, unit) = MedicationDoseText.split(medication.dose) ?: (null to null)
+        val usual = medication.effectiveUnitsPerDose
+        if (amount != null && unit != null && isSame(amount.value, usual)) {
+            if (isSame(units, usual)) return named(medication.dose)
+            return "${MedicationUnitsPerDose.from(units).label}\u00A0${unit.label(isOne = units <= 1)}".let { PlannedDose(it, stored = it) }
+        }
+        val plans = plans(medication)
+        fun List<ScheduleEntry>.allTakeIt() = all { isSame(units(it, medication), units) }
+        val isThatOfTheMedication = plans.filter { it.dose.isNullOrBlank() }.allTakeIt() && (isSame(units, usual) || plans.allTakeIt()) &&
+            (amount == null || isSame(amount.value, units))
+        return if (isThatOfTheMedication) named(medication.dose) else hint
     }
 
     /** How many units one plan takes. */
     fun units(entry: ScheduleEntry, medication: Medication): Double =
-        (entry.resolvedUnitsPerDose ?: entry.unitsPerDose)?.takeIf { it > 0 } ?: medication.effectiveUnitsPerDose
+        (entry.unitsPerDose ?: entry.resolvedUnitsPerDose)?.takeIf { it > 0 } ?: medication.effectiveUnitsPerDose
 
     fun plans(medication: Medication): List<ScheduleEntry> = medication.displaySchedule.entries.filter { it.cadence != Cadence.AsNeeded }
 
@@ -80,10 +90,6 @@ object MedicationSlotDose {
                 MedicationRecurrenceEngine.occurrences(slot.minusSeconds(30)..slot.plusSeconds(29), entry, context).isNotEmpty()
         }.ifEmpty { plans }
     }
-
-    /** The unit the dose of the medication counts in, when its number is that of one dose. Never taken from the form it comes in. */
-    private fun countedUnit(medication: Medication): MedicationDoseUnit? =
-        MedicationDoseText.split(medication.dose)?.takeIf { (amount, _) -> isSame(amount.value, medication.effectiveUnitsPerDose) }?.second
 
     private fun named(dose: String): PlannedDose = dose.trim().let { PlannedDose(MedicationDoseText.shown(it), stored = it) }
 

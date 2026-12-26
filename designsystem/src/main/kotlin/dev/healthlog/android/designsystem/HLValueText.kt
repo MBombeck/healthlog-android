@@ -12,9 +12,12 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.TransformOrigin
+import androidx.compose.ui.layout.layout
 import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.unit.IntOffset
+import kotlin.math.roundToInt
 
 /** Where a value stands decides how large it is set. */
 enum class HLValueSize {
@@ -51,11 +54,12 @@ enum class HLValueSize {
 /**
  * A value with its unit: the number with digits of equal width, the unit
  * smaller and quieter on the same baseline. A missing value shows the
- * placeholder, which is read as "No data".
+ * placeholder, which is read as "No data". A line that is too wide shrinks as
+ * a whole down to [minimumScaleFactor] before its unit is cut.
  */
 @Composable
-fun HLValueText(value: Double?, unit: HLUnit, modifier: Modifier = Modifier, size: HLValueSize = HLValueSize.row, fractionDigits: IntRange? = null) =
-    HLValueText(value?.let { HLValueFormat.parts(it, unit, fractionDigits) }, modifier, size)
+fun HLValueText(value: Double?, unit: HLUnit, modifier: Modifier = Modifier, size: HLValueSize = HLValueSize.row, fractionDigits: IntRange? = null, minimumScaleFactor: Float = 1f) =
+    HLValueText(value?.let { HLValueFormat.parts(it, unit, fractionDigits) }, modifier, size, minimumScaleFactor)
 
 /** Two numbers of one reading: "128/82 mmHg". Swift: `HLValueText(_:_:unit:)`. */
 @Composable
@@ -73,7 +77,7 @@ fun HLValueDeltaText(value: Double?, unit: HLUnit, modifier: Modifier = Modifier
     HLValueText(value?.let { HLValueFormat.deltaParts(it, unit, fractionDigits) }, modifier, size)
 
 @Composable
-fun HLValueText(parts: HLValueParts?, modifier: Modifier = Modifier, size: HLValueSize = HLValueSize.row) {
+fun HLValueText(parts: HLValueParts?, modifier: Modifier = Modifier, size: HLValueSize = HLValueSize.row, minimumScaleFactor: Float = 1f) {
     if (parts == null) {
         val noData = localizedString("No data")
         Text(HLValueFormat.placeholder, modifier.clearAndSetSemantics { contentDescription = noData }, size.numberFont, HLText.tertiary)
@@ -84,7 +88,22 @@ fun HLValueText(parts: HLValueParts?, modifier: Modifier = Modifier, size: HLVal
         // A reading is never cut short. Where number and unit do not fit side by side, the unit moves under it.
         ViewThatFits(spoken, listOf<@Composable () -> Unit>({ Line(parts, size) }, { Stacked(parts, size) }))
     } else {
-        Line(parts, size, spoken)
+        Line(parts, size, if (minimumScaleFactor < 1f) spoken.shrinkingTo(minimumScaleFactor) else spoken)
+    }
+}
+
+/** The line may be laid out wider than there is room, and is drawn smaller by as much. */
+private fun Modifier.shrinkingTo(minimum: Float) = layout { measurable, constraints ->
+    if (!constraints.hasBoundedWidth) return@layout measurable.measure(constraints).run { layout(width, height) { place(0, 0) } }
+    val room = constraints.maxWidth
+    val line = measurable.measure(constraints.copy(minWidth = 0, maxWidth = (room / minimum).toInt()))
+    val scale = if (line.width > room) room.toFloat() / line.width else 1f
+    layout((line.width * scale).roundToInt().coerceAtLeast(constraints.minWidth), (line.height * scale).roundToInt().coerceAtLeast(constraints.minHeight)) {
+        line.placeWithLayer(0, 0) {
+            scaleX = scale
+            scaleY = scale
+            transformOrigin = TransformOrigin(0f, 0f)
+        }
     }
 }
 

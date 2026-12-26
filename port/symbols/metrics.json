@@ -827,6 +827,52 @@
    "width": 118.5
   }
  },
+ "arrow.right.circle.fill": {
+  "bold": {
+   "baseline": 25,
+   "height": 120.5,
+   "ink": [
+    9,
+    8,
+    113,
+    112
+   ],
+   "width": 120.5
+  },
+  "medium": {
+   "baseline": 23.5,
+   "height": 118,
+   "ink": [
+    9,
+    8,
+    110,
+    109
+   ],
+   "width": 118
+  },
+  "regular": {
+   "baseline": 23,
+   "height": 117,
+   "ink": [
+    9,
+    8,
+    109,
+    108
+   ],
+   "width": 117
+  },
+  "semibold": {
+   "baseline": 24,
+   "height": 119,
+   "ink": [
+    9,
+    8,
+    111,
+    110
+   ],
+   "width": 119
+  }
+ },
  "arrow.triangle.2.circlepath": {
   "bold": {
    "baseline": 25,
@@ -3081,6 +3127,52 @@
    "width": 126
   }
  },
+ "calendar.badge.checkmark": {
+  "bold": {
+   "baseline": 35.5,
+   "height": 126.5,
+   "ink": [
+    12,
+    8,
+    135,
+    110
+   ],
+   "width": 142
+  },
+  "medium": {
+   "baseline": 34.5,
+   "height": 124,
+   "ink": [
+    12,
+    8,
+    132,
+    108
+   ],
+   "width": 139
+  },
+  "regular": {
+   "baseline": 34,
+   "height": 123,
+   "ink": [
+    13,
+    8,
+    131,
+    107
+   ],
+   "width": 137.5
+  },
+  "semibold": {
+   "baseline": 35,
+   "height": 125,
+   "ink": [
+    13,
+    8,
+    134,
+    109
+   ],
+   "width": 140.5
+  }
+ },
  "calendar.badge.clock": {
   "bold": {
    "baseline": 35.5,
@@ -3449,6 +3541,52 @@
    "width": 161.5
   }
  },
+ "character.bubble.fill": {
+  "bold": {
+   "baseline": 25,
+   "height": 120.5,
+   "ink": [
+    9,
+    8,
+    113,
+    112
+   ],
+   "width": 120.5
+  },
+  "medium": {
+   "baseline": 23.5,
+   "height": 118,
+   "ink": [
+    9,
+    8,
+    110,
+    109
+   ],
+   "width": 118
+  },
+  "regular": {
+   "baseline": 23,
+   "height": 117,
+   "ink": [
+    9,
+    8,
+    109,
+    108
+   ],
+   "width": 117
+  },
+  "semibold": {
+   "baseline": 24,
+   "height": 119,
+   "ink": [
+    9,
+    8,
+    111,
+    110
+   ],
+   "width": 119
+  }
+ },
  "chart.bar": {
   "bold": {
    "baseline": 20.5,
@@ -3772,6 +3910,52 @@
   }
  },
  "checklist": {
+  "bold": {
+   "baseline": 24,
+   "height": 118.5,
+   "ink": [
+    13,
+    9,
+    130,
+    111
+   ],
+   "width": 141.5
+  },
+  "medium": {
+   "baseline": 23,
+   "height": 117,
+   "ink": [
+    13,
+    8,
+    125,
+    108
+   ],
+   "width": 137
+  },
+  "regular": {
+   "baseline": 22.5,
+   "height": 116,
+   "ink": [
+    13,
+    8,
+    123,
+    107
+   ],
+   "width": 134.5
+  },
+  "semibold": {
+   "baseline": 23.5,
+   "height": 117.5,
+   "ink": [
+    13,
+    9,
+    127,
+    110
+   ],
+   "width": 139
+  }
+ },
+ "checklist.checked": {
   "bold": {
    "baseline": 24,
    "height": 118.5,
@@ -5979,6 +6163,52 @@
    "width": 110
   }
  },
+ "doc.text.fill": {
+  "bold": {
+   "baseline": 27,
+   "height": 124.5,
+   "ink": [
+    13,
+    8,
+    100,
+    116
+   ],
+   "width": 112
+  },
+  "medium": {
+   "baseline": 26,
+   "height": 123,
+   "ink": [
+    13,
+    8,
+    97,
+    114
+   ],
+   "width": 109
+  },
+  "regular": {
+   "baseline": 25.5,
+   "height": 122,
+   "ink": [
+    13,
+    8,
+    96,
+    113
+   ],
+   "width": 107.5
+  },
+  "semibold": {
+   "baseline": 26.5,
+   "height": 123.5,
+   "ink": [
+    13,
+    8,
+    98,
+    115
+   ],
+   "width": 110
+  }
+ },
  "doc.text.magnifyingglass": {
   "bold": {
    "baseline": 41.5,
@@ -7314,6 +7544,52 @@
   }
  },
  "face.smiling": {
+  "bold": {
+   "baseline": 25,
+   "height": 120.5,
+   "ink": [
+    9,
+    8,
+    113,
+    112
+   ],
+   "width": 120.5
+  },
+  "medium": {
+   "baseline": 23.5,
+   "height": 118,
+   "ink": [
+    9,
+    8,
+    110,
+    109
+   ],
+   "width": 118
+  },
+  "regular": {
+   "baseline": 23,
+   "height": 117,
+   "ink": [
+    9,
+    8,
+    109,
+    108
+   ],
+   "width": 117
+  },
+  "semibold": {
+   "baseline": 24,
+   "height": 119,
+   "ink": [
+    9,
+    8,
+    111,
+    110
+   ],
+   "width": 119
+  }
+ },
+ "face.smiling.fill": {
   "bold": {
    "baseline": 25,
    "height": 120.5,
@@ -9567,6 +9843,52 @@
    "width": 108.5
   }
  },
+ "forward.fill": {
+  "bold": {
+   "baseline": 25,
+   "height": 120.5,
+   "ink": [
+    9,
+    8,
+    113,
+    112
+   ],
+   "width": 120.5
+  },
+  "medium": {
+   "baseline": 23.5,
+   "height": 118,
+   "ink": [
+    9,
+    8,
+    110,
+    109
+   ],
+   "width": 118
+  },
+  "regular": {
+   "baseline": 23,
+   "height": 117,
+   "ink": [
+    9,
+    8,
+    109,
+    108
+   ],
+   "width": 117
+  },
+  "semibold": {
+   "baseline": 24,
+   "height": 119,
+   "ink": [
+    9,
+    8,
+    111,
+    110
+   ],
+   "width": 119
+  }
+ },
  "function": {
   "bold": {
    "baseline": 10.5,
@@ -11129,6 +11451,52 @@
     131
    ],
    "width": 90
+  }
+ },
+ "ladybug.fill": {
+  "bold": {
+   "baseline": 25,
+   "height": 120.5,
+   "ink": [
+    9,
+    8,
+    113,
+    112
+   ],
+   "width": 120.5
+  },
+  "medium": {
+   "baseline": 23.5,
+   "height": 118,
+   "ink": [
+    9,
+    8,
+    110,
+    109
+   ],
+   "width": 118
+  },
+  "regular": {
+   "baseline": 23,
+   "height": 117,
+   "ink": [
+    9,
+    8,
+    109,
+    108
+   ],
+   "width": 117
+  },
+  "semibold": {
+   "baseline": 24,
+   "height": 119,
+   "ink": [
+    9,
+    8,
+    111,
+    110
+   ],
+   "width": 119
   }
  },
  "leaf": {
@@ -13753,6 +14121,52 @@
    "width": 119
   }
  },
+ "person.crop.circle.badge.checkmark": {
+  "bold": {
+   "baseline": 25,
+   "height": 120.5,
+   "ink": [
+    9,
+    8,
+    113,
+    112
+   ],
+   "width": 120.5
+  },
+  "medium": {
+   "baseline": 23.5,
+   "height": 118,
+   "ink": [
+    9,
+    8,
+    110,
+    109
+   ],
+   "width": 118
+  },
+  "regular": {
+   "baseline": 23,
+   "height": 117,
+   "ink": [
+    9,
+    8,
+    109,
+    108
+   ],
+   "width": 117
+  },
+  "semibold": {
+   "baseline": 24,
+   "height": 119,
+   "ink": [
+    9,
+    8,
+    111,
+    110
+   ],
+   "width": 119
+  }
+ },
  "person.crop.circle.badge.plus": {
   "bold": {
    "baseline": 32,
@@ -14950,6 +15364,52 @@
   }
  },
  "questionmark.circle": {
+  "bold": {
+   "baseline": 25,
+   "height": 120.5,
+   "ink": [
+    9,
+    8,
+    113,
+    112
+   ],
+   "width": 120.5
+  },
+  "medium": {
+   "baseline": 23.5,
+   "height": 118,
+   "ink": [
+    9,
+    8,
+    110,
+    109
+   ],
+   "width": 118
+  },
+  "regular": {
+   "baseline": 23,
+   "height": 117,
+   "ink": [
+    9,
+    8,
+    109,
+    108
+   ],
+   "width": 117
+  },
+  "semibold": {
+   "baseline": 24,
+   "height": 119,
+   "ink": [
+    9,
+    8,
+    111,
+    110
+   ],
+   "width": 119
+  }
+ },
+ "questionmark.circle.fill": {
   "bold": {
    "baseline": 25,
    "height": 120.5,

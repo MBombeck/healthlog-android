@@ -38,6 +38,7 @@ import dev.healthlog.android.models.MetricKind
 import dev.healthlog.android.screens.settings.sub.SettingsInsightsCustomizationScreen
 import dev.healthlog.android.stores.AppContainer
 import dev.healthlog.android.stores.loadAvailability
+import dev.healthlog.android.stores.workoutsStore
 import dev.healthlog.android.util.HlFreshTask
 import dev.healthlog.android.util.LoadFreshness
 import kotlin.time.Duration.Companion.milliseconds
@@ -45,9 +46,6 @@ import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.MutableSharedFlow
 
 object InsightsContainerScreen {
-    /** The pages of more than one metric this app has. The one of the workouts joins with its area. */
-    val specialPages: Set<InsightsSpecialPage> = setOf(InsightsSpecialPage.mood, InsightsSpecialPage.medications, InsightsSpecialPage.ecg)
-
     /** The pages these kinds open: each its own, and the second measure of the variability that of the first. */
     fun pageKinds(`for`: Set<MetricKind>): Set<MetricKind> = if (MetricKind.hrvRMSSD in `for`) `for` + MetricKind.hrv else `for`
 }
@@ -214,6 +212,12 @@ private fun WarmReads(container: AppContainer, model: InsightsPagerModel, orderi
     }
     HlFreshTask(outlivesView = true) {
         delay(warmDelay)
+        val store = container.workoutsStore
+        if (store.workouts.isEmpty()) store.load()
+        store.workouts.isNotEmpty() || LoadFreshness.arrived(store.error)
+    }
+    HlFreshTask(outlivesView = true) {
+        delay(warmDelay)
         val store = container.overview.recoveryInsightsStore
         if (store.family == null) store.load()
         !store.loadFailed
@@ -261,7 +265,6 @@ private fun identifier(page: InsightsTabSelection): String = when (page) {
 // omitted: hlShellCaptureItem: the plus in the bar of an iPad
 // omitted: InsightsRoute: the shell holds the destinations of the stack
 // inlined: layoutStore, recoveryStore: InsightsOrdering and WarmReads read them from the container
-// omitted: workoutsStore: comes with the area of the workouts
 // inlined: InsightsChromeStrip, InsightsPinnedStrip: InsightsMetricTabStrip.kt
 // inlined: TimelineScreen: openTimeline of InsightsDoors
 // omitted: InsightsPagedScroll: each page of the pager keeps its own scroll state

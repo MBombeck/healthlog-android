@@ -41,11 +41,12 @@ fun MoreScreen(container: AppContainer) = HLNavigationPage(onBack = null) {
             if (MoreScreen.isTimelineAvailable(serverVersion = KnownServerVersion.observed.value)) {
                 MoreRow(MoreScreen.Layout.timelineRow) { container.appRouter.openTimelineFromMore() }
             }
+            MoreRow(MoreScreen.Layout.personalRecordsRow, HLSettingsActionRow.Presents.push) { container.appRouter.morePath += MoreRoute.personalRecords }
             if (container.moduleGate.isEnabled(ModuleKey.achievements)) {
-                MoreRow(MoreScreen.Layout.achievementsRow) { openURL.open(WebArea.achievements, server) }
+                MoreRow(MoreScreen.Layout.achievementsRow, HLSettingsActionRow.Presents.push) { container.appRouter.morePath += MoreRoute.achievements }
             }
             if (container.moduleGate.isEnabled(ModuleKey.workouts)) {
-                MoreRow(MoreScreen.Layout.workoutsRow) { openURL.open(WebArea.workouts, server) }
+                MoreRow(MoreScreen.Layout.workoutsRow, HLSettingsActionRow.Presents.push) { container.appRouter.morePath += MoreRoute.workouts }
             }
             MoreRow(MoreScreen.Layout.measurementsRow, HLSettingsActionRow.Presents.push) { container.appRouter.morePath += MeasurementsRoute.picker }
         }
@@ -94,7 +95,7 @@ private fun ClinicalSectionRows(container: AppContainer) {
         MoreRow(MoreScreen.Layout.vaccinationsRow, HLSettingsActionRow.Presents.push) { container.appRouter.morePath += MoreRoute.vaccinations }
     }
     if (gate.isEnabled(ModuleKey.inboundDocuments)) MoreRow(MoreScreen.Layout.documentsRow) { openURL.open(WebArea.documents, server) }
-    if (gate.isEnabled(ModuleKey.nutrients)) MoreRow(MoreScreen.Layout.nutritionRow) { openURL.open(WebArea.nutrients, server) }
+    if (gate.isEnabled(ModuleKey.nutrients)) MoreRow(MoreScreen.Layout.nutritionRow, HLSettingsActionRow.Presents.push) { container.appRouter.morePath += MoreRoute.nutrients }
     if (gate.isEnabled(ModuleKey.environment)) MoreRow(MoreScreen.Layout.environmentRow, HLSettingsActionRow.Presents.push) { container.appRouter.morePath += MoreRoute.environment }
     if (gate.isEnabled(ModuleKey.mentalHealth)) MoreRow(MoreScreen.Layout.mentalWellbeingRow, HLSettingsActionRow.Presents.push) { container.appRouter.morePath += WellbeingRoute.mentalWellbeing }
     MoreRow(MoreScreen.Layout.vorsorgeRow) { openURL.open(WebArea.checkups, server) }

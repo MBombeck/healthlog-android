@@ -53,6 +53,9 @@ data class WorkoutListEntryDTO(
     val sportContext: WorkoutSportContextDTO? = null,
     /** The figures of the watch. Null on an older server. */
     val performance: WorkoutPerformanceDTO? = null,
+    /** What a health store kept for the session, shown before [zones]. With the single workout only (server 1.51.0). */
+    @Serializable(with = WorkoutHeartRateZones.Tolerant::class)
+    val heartRateZones: WorkoutHeartRateZones? = null,
 )
 
 // MARK: - Workout metadata
@@ -127,12 +130,10 @@ data class WorkoutZonesDTO(
     val model: String,
     val hrMax: Double?,
     val zones: List<Band>,
-    /** Who set the limits of zones the server got from a health store; null for its own and those of WHOOP. */
-    val source: WorkoutHeartRateZones.Source? = null,
 ) {
     @Serializable
     data class Band(
-        /** 1 to 5, up to 9 for zones from a health store. */
+        /** 1 to 5. */
         val zone: Int,
         val lowBpm: Double? = null,
         val highBpm: Double? = null,
@@ -144,7 +145,6 @@ data class WorkoutZonesDTO(
             model = c.decodeIfPresent<String>("model") ?: "",
             hrMax = c.decodeIfPresent<Double>("hrMax"),
             zones = tryOrNull { c.decodeLossyArray<Band>("zones") }.orEmpty(),
-            source = tryOrNull { c.decodeRawIfPresent<WorkoutHeartRateZones.Source>("source") },
         )
     }
 }

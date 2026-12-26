@@ -18,10 +18,15 @@ data class PersonalRecord(
     val peakIndex: Int?,
     /** Null: the first one of its kind. */
     val previousValue: Double?,
-    val bucket: TimeBucket,
+    /** Every window its day falls into, for the filter. */
+    val buckets: Set<TimeBucket>,
     /** 0 to 1, chooses the one at the top. */
     val impressiveness: Double,
 ) {
+    /** The narrowest of them, for the one at the top. */
+    val bucket: TimeBucket
+        get() = TimeBucket.narrowest(of = buckets)
+
     val delta: Delta?
         get() {
             val previous = previousValue ?: return null
@@ -53,46 +58,32 @@ enum class TimeBucket(override val rawValue: String) : RawRepresentable {
             week -> "records.bucket.week"
         }
 
-    /** A wide window holds the narrow ones, as long as nothing began in between; see [includes] with a day. */
-    fun includes(recordBucket: TimeBucket): Boolean = recordBucket <= this
-
-    /**
-     * Whether a day falls into this window. Asked of the day itself: a week can
-     * begin in the old year, and iOS 1.7 shows its December under "This year".
-     */
-    fun includes(
-        achievedAt: Instant,
-        now: Instant,
-        calendar: Calendar = Calendar.current,
-        firstWeekday: Int = HLWeekStart.bucketFirstWeekday() ?: deviceFirstWeekday,
-    ): Boolean {
-        val day = calendar.day(achievedAt)
-        val today = calendar.day(now)
-        return when (this) {
-            week -> weekStart(day, firstWeekday) == weekStart(today, firstWeekday)
-            month -> day.year == today.year && day.month == today.month
-            year -> day.year == today.year
-            allTime -> true
-        }
-    }
-
     companion object {
-        /** The narrowest window the day falls into. [firstWeekday]: 1 is Sunday, as the account cuts its weeks. */
-        fun classify(
+        /**
+         * Every window the day falls into, each asked on its own: a week can begin
+         * in the old year, and its December is not of this year. [firstWeekday]: 1
+         * is Sunday, as the account cuts its weeks.
+         */
+        fun buckets(
             achievedAt: Instant,
             now: Instant,
             calendar: Calendar = Calendar.current,
             firstWeekday: Int = HLWeekStart.bucketFirstWeekday() ?: deviceFirstWeekday,
-        ): TimeBucket {
+        ): Set<TimeBucket> {
             val day = calendar.day(achievedAt)
             val today = calendar.day(now)
-            return when {
-                weekStart(day, firstWeekday) == weekStart(today, firstWeekday) -> week
-                day.year == today.year && day.month == today.month -> month
-                day.year == today.year -> year
-                else -> allTime
+            return entries.filterTo(mutableSetOf()) {
+                when (it) {
+                    week -> weekStart(day, firstWeekday) == weekStart(today, firstWeekday)
+                    month -> day.year == today.year && day.month == today.month
+                    year -> day.year == today.year
+                    allTime -> true
+                }
             }
         }
+
+        /** The first of them, [allTime] for none. */
+        fun narrowest(of: Set<TimeBucket>): TimeBucket = entries.firstOrNull { it in of } ?: allTime
 
         private fun weekStart(date: LocalDate, firstWeekday: Int) = date.minusDays(Math.floorMod(date.dayOfWeek.value % 7 + 1 - firstWeekday, 7).toLong())
 
@@ -139,4 +130,4 @@ object MetricTypeKindResolver {
     )
 }
 
-// omitted: PersonalRecordKindTint, color: one colour for every kind; the card names it when its screen comes
+// inlined: PersonalRecordKindTint, color: one colour for every kind, `HLText.primary`, written where it is drawn

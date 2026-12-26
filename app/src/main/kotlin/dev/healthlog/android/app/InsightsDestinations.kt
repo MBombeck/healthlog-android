@@ -37,11 +37,13 @@ import dev.healthlog.android.screens.insights.sub.EcgDetailScreen
 import dev.healthlog.android.screens.insights.sub.InsightsEcgPage
 import dev.healthlog.android.screens.insights.sub.InsightsScoreDetailRoute
 import dev.healthlog.android.screens.insights.sub.InsightsSpecialPageInfo
+import dev.healthlog.android.screens.insights.sub.InsightsWorkoutsPage
 import dev.healthlog.android.screens.insights.sub.SleepHypnogramScreen
 import dev.healthlog.android.screens.insights.sub.SleepHypnogramServices
 import dev.healthlog.android.screens.insights.sub.SleepNightSource
 import dev.healthlog.android.screens.settings.WebArea
 import dev.healthlog.android.screens.settings.open
+import dev.healthlog.android.screens.workouts.WorkoutRoute
 import dev.healthlog.android.stores.AppContainer
 import dev.healthlog.android.stores.AppRouter
 import dev.healthlog.android.stores.AuthStore
@@ -53,6 +55,7 @@ import dev.healthlog.android.stores.SettingsRoute
 import dev.healthlog.android.stores.WellbeingRoute
 import dev.healthlog.android.stores.load
 import dev.healthlog.android.stores.openSettings
+import dev.healthlog.android.stores.workoutsStore
 
 /** The insights with what they show from other modules. iOS takes these ways from the environment. */
 @Composable
@@ -81,7 +84,8 @@ internal fun InsightsTab(container: AppContainer, record: HealthRecordRoutes, lo
                     )
                 }
                 InsightsSpecialPage.ecg -> InsightsEcgPage(container.overview.ecgStore, open = { path += InsightsPageRoute.EcgRecording(it.id) })
-                InsightsSpecialPage.workouts -> error("the workouts are no page of this app yet")
+                InsightsSpecialPage.workouts ->
+                    InsightsWorkoutsPage(container.workoutsStore, openWorkout = { path += WorkoutRoute(it) }, syncHealthData = container.healthSync?.let { it::syncNow })
             }
         },
     )

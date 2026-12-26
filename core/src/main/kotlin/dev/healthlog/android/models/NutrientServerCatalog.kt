@@ -26,9 +26,9 @@ data class NutrientServerCatalogEntry(
     val id: String
         get() = code
 
-    /** The server's name, else the app's, else the code. */
+    /** The server's name, else the app's, else the code as words. */
     val displayName: String
-        get() = if (label.trimmingWhitespaces().isNotEmpty()) label else NutrientDisplay.name(NutrientCode.tolerant(code), rawCode = code)
+        get() = if (label.trimmingWhitespaces().isNotEmpty()) label else NutrientDisplay.name(NutrientCode.tolerant(code), label = null) ?: ServerName.readable(code)
 
     val offeredUnits: List<String>
         get() = inputUnits.map { it.unit }.ifEmpty { listOf(unit) }

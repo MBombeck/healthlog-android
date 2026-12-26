@@ -1395,7 +1395,7 @@
     <string name="t_swimming_5423">수영</string>
     <string name="t_switch_and_sign_in_again_7908">전환하고 다시 로그인</string>
     <string name="t_sync_from_881d">시작 날짜</string>
-    <string name="t_sync_from_apple_health_fa70">Apple 건강에서 가져오기</string>
+    <string name="t_sync_from_apple_health_fa70">Health Connect에서 가져오기</string>
     <string name="t_sync_issues_4afa">연결 문제</string>
     <string name="t_sync_now_885e">지금 동기화</string>
     <string name="t_synced_from_apple_watch_b7d0">Apple Watch에서 가져옴</string>
@@ -1653,7 +1653,7 @@
     <string name="t_workout_effort_419e">운동 강도 점수</string>
     <string name="t_workout_strain_9522">운동 부하</string>
     <string name="t_workouts_f6de">운동</string>
-    <string name="t_workouts_appear_here_as_soon_as_apple_wa_7583">Apple Watch나 Withings에서 운동을 보내면 여기에 바로 표시돼요.</string>
+    <string name="t_workouts_appear_here_as_soon_as_apple_wa_7583">Health Connect나 Withings에서 운동을 보내면 여기에 바로 표시돼요.</string>
     <string name="t_workouts_from_apple_health_75b0">Health Connect의 운동</string>
     <string name="t_wrist_temp_924c">손목 온도</string>
     <string name="t_wrist_temperature_304e">손목 온도</string>
@@ -5626,9 +5626,9 @@
     <string name="nutrients_energybalance_title">에너지 균형</string>
     <string name="nutrients_energybalance_trendmeta">최근 7일 평균: 섭취량에서 휴식 및 활동 에너지를 뺀 값이에요.</string>
     <string name="nutrients_list_empty_moduleoff_action">영양소 켜기</string>
-    <string name="nutrients_list_empty_moduleoff_message">영양소 모듈이 꺼져 있는 동안 HealthLog는 Apple Health에 비타민, 미네랄, 수분, 카페인 데이터를 요청하지 않아요.</string>
+    <string name="nutrients_list_empty_moduleoff_message">영양소 모듈이 꺼져 있는 동안 HealthLog는 Health Connect에 비타민, 미네랄, 수분, 카페인 데이터를 요청하지 않아요.</string>
     <string name="nutrients_list_empty_moduleoff_title">영양소가 꺼져 있어요</string>
-    <string name="nutrients_list_empty_subtitle">Apple Health에 비타민, 미네랄 또는 수분 데이터가 생기면 하루 합계가 여기에 표시돼요.</string>
+    <string name="nutrients_list_empty_subtitle">Health Connect에 비타민, 미네랄 또는 수분 데이터가 생기면 하루 합계가 여기에 표시돼요.</string>
     <string name="nutrients_list_empty_title">아직 영양소 데이터가 없어요</string>
     <plurals name="t_nutrients_list_empty_window_9e77"><item quantity="other">최근 %1$s일을 확인했어요.</item></plurals>
     <string name="nutrients_list_section_today">하루 합계</string>

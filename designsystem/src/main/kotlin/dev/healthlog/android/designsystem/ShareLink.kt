@@ -26,6 +26,7 @@ object ShareLink {
     internal fun mimeType(name: String): String = when (name.substringAfterLast('.', "").lowercase()) {
         "json" -> "application/json"
         "csv" -> "text/csv"
+        "png" -> "image/png"
         else -> "application/octet-stream"
     }
 }

@@ -25,6 +25,12 @@ HealthLog/Screens/Insights/BloodPressureWeek/BloodPressureWeekModel.swift
 HealthLog/Screens/Labs/BiomarkerChart.swift
 HealthLog/Screens/Labs/LabsDateFormat.swift
 
+# Movement and nutrition, the records and the badges
+HealthLog/Screens/Achievements/*.swift
+HealthLog/Screens/Nutrition/*.swift
+HealthLog/Screens/PersonalRecords/*.swift
+HealthLog/Screens/Workouts/*.swift
+
 # The shell around them
 HealthLog/App/*.swift
 HealthLog/Screens/Capture/CapturePickerSheet.swift
@@ -232,11 +238,7 @@ later S9 20: HealthLog/Screens/Cycle/*.swift
 later S9 8: HealthLog/Screens/MentalHealth/*.swift
 later S9 26: HealthLog/Screens/Mood/*.swift
 later S10 2: HealthLog/Pharmacokinetics/*.swift
-later S10 3: HealthLog/Screens/Achievements/*.swift
 later S10 20: HealthLog/Screens/GLP1/*.swift
-later S10 8: HealthLog/Screens/Nutrition/*.swift
-later S10 10: HealthLog/Screens/PersonalRecords/*.swift
-later S10 8: HealthLog/Screens/Workouts/*.swift
 later S10 3: HealthLog/Services/PersonalRecords/*.swift
 later S11 18: HealthLog/Screens/Coach/*.swift
 later S11 58: HealthLog/Services/AI/*.swift

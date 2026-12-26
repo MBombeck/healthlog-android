@@ -11,8 +11,8 @@ object NutrientDisplay {
 
     fun name(`for`: NutrientCode): String = localized("nutrients.names.${`for`.rawValue}")
 
-    /** A code this app has no name for is named by itself. "Unknown" twice would say less. */
-    fun name(`for`: NutrientCode, rawCode: String): String = if (`for` == NutrientCode.unknown) rawCode else name(`for`)
+    /** A code this app has no name for takes the [label] of the server. Null without one: whoever asks says what stands there. */
+    fun name(`for`: NutrientCode, label: String?): String? = ServerName.shown(own = if (`for` == NutrientCode.unknown) null else name(`for`), label = label)
 
     fun unitGlyph(wireUnit: String): String = if (wireUnit == "ug") "µg" else wireUnit
 

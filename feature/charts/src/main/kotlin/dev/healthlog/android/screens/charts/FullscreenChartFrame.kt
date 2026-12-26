@@ -39,26 +39,35 @@ fun <Period : HLRangeOption> FullscreenChartFrame(
     onPeriod: (Period) -> Unit,
     hasCourse: Boolean,
     plot: @Composable () -> Unit,
-) {
+) = Cover(title) {
+    HlPeriodBar(periods, period, onPeriod, label = localizedString("Time range")) { Plot(hasCourse, plot) }
+}
+
+/** The same for a page with one fixed window: there is no period to choose here either. */
+@Composable
+fun FullscreenChartFrame(title: String, hasCourse: Boolean, plot: @Composable () -> Unit) = Cover(title) { Plot(hasCourse, plot) }
+
+@Composable
+private fun Cover(title: String, content: @Composable () -> Unit) {
     val host = LocalContext.current
     DisposableEffect(Unit) {
         val policy = FullscreenChartOrientation.policy(FullscreenChartOrientation.activity(host))
         policy(true)
         onDispose { policy(false) }
     }
-    HLSheetScaffold(title, size = HLSheetSize.Cover, closeIdentifier = "chartDetail.fullscreen.dismiss") {
-        HlPeriodBar(periods, period, onPeriod, label = localizedString("Time range")) {
-            Box(Modifier.fillMaxSize().hlGlassSource().hlScreenBackground().padding(LocalSafeAreaInsets.current).padding(top = HLSpace.sm), Alignment.Center) {
-                if (hasCourse) {
-                    Box(Modifier.fillMaxSize().padding(start = HLSpace.md, end = HLSpace.md, bottom = HLLayout.cardInset)) { plot() }
-                } else {
-                    // Only after another period was chosen in here: the page opens it over a drawn chart.
-                    HLEmptyState("chart.line.flattrend.xyaxis", localizedString("No measurements in the selected range"), Modifier.testTag("chart.fullscreen.empty"))
-                }
-            }
+    HLSheetScaffold(title, size = HLSheetSize.Cover, closeIdentifier = "chartDetail.fullscreen.dismiss", content = content)
+}
+
+@Composable
+private fun Plot(hasCourse: Boolean, plot: @Composable () -> Unit) =
+    Box(Modifier.fillMaxSize().hlGlassSource().hlScreenBackground().padding(LocalSafeAreaInsets.current).padding(top = HLSpace.sm), Alignment.Center) {
+        if (hasCourse) {
+            Box(Modifier.fillMaxSize().padding(start = HLSpace.md, end = HLSpace.md, bottom = HLLayout.cardInset)) { plot() }
+        } else {
+            // Only after another period was chosen in here: the page opens it over a drawn chart.
+            HLEmptyState("chart.line.flattrend.xyaxis", localizedString("No measurements in the selected range"), Modifier.testTag("chart.fullscreen.empty"))
         }
     }
-}
 
 object FullscreenChartOrientation {
     /** Lets the phone turn while the chart has the whole screen, and gives the direction back afterwards. */
@@ -72,7 +81,6 @@ object FullscreenChartOrientation {
 
 // inlined: apply: policy
 // omitted: age, StoredStateLine: the age of a stored state on the pages of the insights, with their package
-// omitted: init 2 of 2: a page with one fixed window: the nutrients, with their package
 // omitted: fullscreenChartCover, opensFullscreenChart, FullscreenChartPresentation, FullscreenChartCardTap, sourceID, namespace: the cover is a window of its own and rises from below
 // inlined: fullscreenChartTap, fullscreenChartTraits, FullscreenChartTraits, fullScreenChart, FullscreenChartPeriodBar: at the card of each chart, in the page's actions and in the frame
 // inlined: HLSpace.sm 1 of 2: the padding on top is the one of the bar

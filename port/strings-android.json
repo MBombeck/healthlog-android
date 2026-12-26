@@ -400,6 +400,46 @@
       "nl": "Toegang tot Health Connect",
       "ru": "Доступ к Health Connect",
       "zh-Hans": "Health Connect 访问权限"
+    },
+    "Sync from Apple Health": {
+      "ios": "Bring in from Apple Health",
+      "en": "Bring in from Health Connect",
+      "de": "Aus Health Connect übernehmen",
+      "es": "Traer de Health Connect",
+      "ko": "Health Connect에서 가져오기",
+      "nl": "Overnemen uit Health Connect",
+      "ru": "Получить из Health Connect",
+      "zh-Hans": "从 Health Connect 导入"
+    },
+    "Workouts appear here as soon as Apple Watch or Withings reports one.": {
+      "ios": "Workouts appear here as soon as Apple Watch or Withings reports one.",
+      "en": "Workouts appear here as soon as Health Connect or Withings reports one.",
+      "de": "Sobald Health Connect oder Withings ein Training überträgt, taucht es hier auf.",
+      "es": "Los entrenamientos aparecen aquí en cuanto Health Connect o Withings registran uno.",
+      "ko": "Health Connect나 Withings에서 운동을 보내면 여기에 바로 표시돼요.",
+      "nl": "Trainingen verschijnen hier zodra Health Connect of Withings er een doorgeeft.",
+      "ru": "Тренировки появятся здесь, как только Health Connect или Withings сообщат о ней.",
+      "zh-Hans": "Health Connect 或 Withings 一上报训练，就会显示在这里。"
+    },
+    "nutrients.list.empty.moduleOff.message": {
+      "ios": "While the nutrients module is off, HealthLog never asks Apple Health for vitamins, minerals, water or caffeine.",
+      "de": "Solange das Nährstoff-Modul aus ist, fragt HealthLog Health Connect nicht nach Vitaminen, Mineralstoffen, Wasser und Koffein.",
+      "en": "While the nutrients module is off, HealthLog never asks Health Connect for vitamins, minerals, water or caffeine.",
+      "nl": "Zolang de module voedingsstoffen uit staat, vraagt HealthLog Health Connect niet om vitaminen, mineralen, water of cafeïne.",
+      "ko": "영양소 모듈이 꺼져 있는 동안 HealthLog는 Health Connect에 비타민, 미네랄, 수분, 카페인 데이터를 요청하지 않아요.",
+      "es": "Mientras el módulo de nutrientes esté desactivado, HealthLog nunca pide a Health Connect vitaminas, minerales, agua ni cafeína.",
+      "ru": "Пока модуль нутриентов выключен, HealthLog не запрашивает в Health Connect витамины, минералы, воду и кофеин.",
+      "zh-Hans": "营养素模块关闭期间，HealthLog 不会向 Health Connect 请求维生素、矿物质、水或咖啡因数据。"
+    },
+    "nutrients.list.empty.subtitle": {
+      "ios": "Once Apple Health has vitamin, mineral or water data, your daily totals appear here.",
+      "de": "Sobald Health Connect Vitamin-, Mineralstoff- oder Wasserdaten liefert, erscheinen hier die Tageswerte.",
+      "en": "Once Health Connect has vitamin, mineral or water data, your daily totals appear here.",
+      "nl": "Zodra Health Connect gegevens over vitaminen, mineralen of water heeft, verschijnen je dagtotalen hier.",
+      "ko": "Health Connect에 비타민, 미네랄 또는 수분 데이터가 생기면 하루 합계가 여기에 표시돼요.",
+      "es": "Cuando Health Connect tenga datos de vitaminas, minerales o agua, tus totales diarios aparecerán aquí.",
+      "ru": "Как только в Health Connect появятся данные о витаминах, минералах или воде, ваши суточные итоги появятся здесь.",
+      "zh-Hans": "一旦 Health Connect 有维生素、矿物质或水数据，每日合计就会显示在这里。"
     }
   },
   "corrected": {
@@ -1797,6 +1837,10 @@
     "medications.appleHealth.scheduleHint": "says what the health data of an iPhone does not name",
     "med.already_taken.source.apple_health": "names where a dose was recorded",
     "med.already_taken.source.iphone": "not shown: the server writes the same word for an iPhone and for an Android phone, so a dose taken with an app names no source",
-    "Apple Health": "names a source of data"
+    "Apple Health": "names a source of data",
+    "workout.zones.origin.app": "names where the zones of a workout come from; only an iPhone sends them",
+    "workout.zones.origin.system": "names where the zones of a workout come from; only an iPhone sends them",
+    "workout.zones.origin.user": "names where the zones of a workout come from; only an iPhone sends them",
+    "workouts.delete.message.appleHealth": "shown for a workout that an iPhone sent; it stays in Apple Health there"
   }
 }

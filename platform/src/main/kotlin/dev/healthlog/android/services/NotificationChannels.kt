@@ -23,6 +23,8 @@ enum class NotificationChannels(val id: String, private val title: String, priva
     /** Asks in the evening how the day was. */
     mood("mood.v1", "Mood reminder", NotificationManager.IMPORTANCE_DEFAULT),
 
+    /** A reading out of its range. A note on something that was just recorded, never an alarm: no sound. */
+    outOfRange("range.v1", "threshold.nudge.settings.title", NotificationManager.IMPORTANCE_LOW),
     /** The session ended, a test. */
     notices("notices.v1", "android.reminders.channel.notices", NotificationManager.IMPORTANCE_DEFAULT),
 

@@ -85,7 +85,7 @@ class BodyDataLogoutTest {
     }
 
     @Test
-    fun labsStore() = check(lease + ("markerMemo" to "an empty one is built anew")) { LabsStore(LabsRepository(world.api, world.outbox)) }
+    fun labsStore() = check(lease + mapOf("markerMemo" to "an empty one is built anew", "thresholdNudge" to wiring)) { LabsStore(LabsRepository(world.api, world.outbox)) }
 
     @Test
     fun documentsStore() =

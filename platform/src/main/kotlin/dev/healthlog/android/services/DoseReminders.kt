@@ -20,6 +20,7 @@ import dev.healthlog.android.models.ReminderAccess
 import dev.healthlog.android.repositories.MedicationAlreadyTaken
 import dev.healthlog.android.repositories.MedicationSnooze
 import dev.healthlog.android.services.MedicationReminderCompletion.ResolvedSlot
+import dev.healthlog.android.services.thresholdnudge.ThresholdNudgeContent
 import dev.healthlog.android.stores.LocalReminders
 import dev.healthlog.android.stores.MoodReminder
 import dev.healthlog.android.stores.ReminderSnapshot
@@ -257,6 +258,11 @@ class DoseReminders(
 
     override fun sayAlreadyTaken(already: MedicationAlreadyTaken): Boolean =
         notification.isAllowed(NotificationChannels.notices).also { if (it) notification.showAlreadyTaken(already) }
+
+    /** The reading is stored already: a notification the system refuses must not look like a failed save. */
+    override fun sayOutOfRange(content: ThresholdNudgeContent, breachKey: String): Boolean = tryOrNull {
+        notification.isAllowed(NotificationChannels.outOfRange).also { if (it) notification.showThresholdNudge(content, breachKey) }
+    } ?: false
 
     /** Nothing of the account stays: no alarm, no notification, no file. */
     private fun forget() {

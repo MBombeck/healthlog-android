@@ -27,8 +27,8 @@ import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performScrollTo
 import androidx.compose.ui.test.performScrollToNode
 import androidx.compose.ui.test.performTextInput
-import androidx.compose.ui.test.performTouchInput
 import androidx.compose.ui.test.performTextReplacement
+import androidx.compose.ui.test.performTouchInput
 import androidx.test.core.app.ApplicationProvider
 import dev.healthlog.android.designsystem.HLSheetScaffold
 import dev.healthlog.android.designsystem.NavigationStack
@@ -42,18 +42,20 @@ import dev.healthlog.android.screens.RecordsWorld.State
 import dev.healthlog.android.screens.imaging.ImagingDestinations
 import dev.healthlog.android.screens.imaging.ImagingExamRoute
 import dev.healthlog.android.screens.imaging.ImagingExamSheet
+import dev.healthlog.android.screens.imaging.ImagingExamState
+import dev.healthlog.android.screens.imaging.PickedFile
 import dev.healthlog.android.screens.imaging.isImagingRoute
 import dev.healthlog.android.screens.labs.AddLabResultSheet
 import dev.healthlog.android.screens.labs.BiomarkerAliasesSheet
 import dev.healthlog.android.screens.labs.BiomarkerEditorSheet
 import dev.healthlog.android.screens.labs.BiomarkerMergeSheet
 import dev.healthlog.android.screens.labs.BiomarkerUnitsSheet
+import dev.healthlog.android.screens.labs.Chooser
 import dev.healthlog.android.screens.labs.LabCatalogRoute
 import dev.healthlog.android.screens.labs.LabMarkerRoute
 import dev.healthlog.android.screens.labs.LabResultRoute
 import dev.healthlog.android.screens.labs.LabScanSheet
 import dev.healthlog.android.screens.labs.LabScanState
-import dev.healthlog.android.screens.labs.Chooser
 import dev.healthlog.android.screens.labs.LabsDestinations
 import dev.healthlog.android.stores.AppContainer
 import dev.healthlog.android.stores.LabScanStore
@@ -63,9 +65,12 @@ import dev.healthlog.android.stores.labsStore
 import dev.healthlog.android.testing.capture.CaptureVariant
 import dev.healthlog.android.testing.capture.CapturedScreen
 import dev.healthlog.android.testing.capture.ScreenCapture
+import dev.healthlog.android.util.Task
 import dev.healthlog.android.util.hlJson
 import dev.healthlog.android.util.localized
+import java.util.concurrent.CountDownLatch
 import kotlinx.coroutines.runBlocking
+import okio.ByteString.Companion.encodeUtf8
 import org.junit.After
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue
@@ -591,6 +596,43 @@ class RecordsCapture(private val variant: CaptureVariant) : ScreenCapture(varian
             waitFor("imaging.picker.row")
             tap("imaging.picker.row")
         }) { ImagingExamSheet(world.container, null, ImagingPermissions.owner) }
+    }
+
+    private fun files(vararg readable: Boolean) = readable.mapIndexed { index, isReadable ->
+        PickedFile("Befund ${index + 1}.pdf", "application/pdf") { if (isReadable) "file $index".encodeUtf8() else null }
+    }
+
+    /** There is no way past an upload under way: neither closed nor saved. */
+    @Test fun examUploading() {
+        val held = CountDownLatch(1)
+        val world = world(State.none) { heldUpload = held }
+        lateinit var state: ImagingExamState
+        try {
+            sheet("imaging-uploading", "imaging.sheet", before = {
+                runOnIdle { Task { state.upload(files(true)) } }
+                waitUntil(TIMEOUT) { waitForIdle(); world.writes.isNotEmpty() }
+                onNodeWithTag("imaging.documents.upload", useUnmergedTree = true).performScrollTo()
+                onNodeWithTag("hl.sheet.close", useUnmergedTree = true).performClick()
+                waitForIdle()
+                onNodeWithTag("imaging.sheet").assertExists()
+            }) { ImagingExamSheet(remember { ImagingExamState(world.container, null, ImagingPermissions.owner).also { state = it } }) }
+        } finally {
+            held.countDown()
+        }
+    }
+
+    /** One of three went through: how many of how many, and another try for the refused one alone. */
+    @Test fun examUploadRefused() {
+        val world = world(State.none)
+        lateinit var state: ImagingExamState
+        sheet("imaging-upload-refused", "imaging.sheet", before = {
+            synchronized(world.uploads) { world.uploads.clear(); world.uploads += listOf(201, 429) }
+            runOnIdle { Task { state.upload(files(true, true, false)) } }
+            waitFor("documents.upload.retry")
+            onNodeWithTag("documents.upload.retry", useUnmergedTree = true).performScrollTo()
+            assertEquals(localized("documents.upload.partial", 1, 3), state.uploadError)
+            assertEquals(1, state.refused.size)
+        }) { ImagingExamSheet(remember { ImagingExamState(world.container, null, ImagingPermissions.owner).also { state = it } }) }
     }
 
     private companion object {

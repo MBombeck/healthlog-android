@@ -34,6 +34,7 @@ class GuardsTest {
         "CoachChatStore" to "CoachConversationStore.wipe empties its file, which the sign-out waits for",
         "SeizureTimerStore" to "SeizuresStore empties it",
         "LabsChangesDismissStore" to "LabsStore empties it",
+        "ThresholdNudgePrefStore" to "the choice for this phone, as on iOS; it holds no value and no marker",
     )
 
     /** The answers about life circumstances: one nobody can read is left out or says so, and never passes for another, as on iOS. */

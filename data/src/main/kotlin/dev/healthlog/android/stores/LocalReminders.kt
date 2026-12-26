@@ -23,6 +23,8 @@ import dev.healthlog.android.repositories.resolvedSlots
 import dev.healthlog.android.repositories.runOnce
 import dev.healthlog.android.services.MedicationReminderCompletion
 import dev.healthlog.android.services.MedicationReminderCompletion.ResolvedSlot
+import dev.healthlog.android.services.thresholdnudge.ThresholdNudgeContent
+import dev.healthlog.android.services.thresholdnudge.ThresholdNudgeCoordinator
 import dev.healthlog.android.util.Calendar
 import dev.healthlog.android.util.HLClock
 import dev.healthlog.android.util.Task
@@ -91,6 +93,9 @@ interface LocalReminders {
 
     /** A dose that waited had been recorded elsewhere, so nothing was written. False when the phone shows no such notification. */
     fun sayAlreadyTaken(already: MedicationAlreadyTaken): Boolean
+
+    /** A reading that was just recorded is out of its range. False when the phone does not show it. */
+    fun sayOutOfRange(content: ThresholdNudgeContent, breachKey: String): Boolean = false
 
     /** Somebody opened the app. After a forced stop that is the first moment at which anything can be set again. */
     suspend fun appOpened()
@@ -335,6 +340,7 @@ class LocalReminderFeed internal constructor(private val container: AppContainer
 /** `:platform` hands in the reminders before anything is loaded. */
 fun AppContainer.connectLocalReminders(reminders: LocalReminders) {
     localReminders = LocalReminderFeed(this, reminders).also { it.start() }
+    labsStore.thresholdNudge = ThresholdNudgeCoordinator.live(reminders, overview.healthScoreStore)
 }
 
 /** A dose was answered in a notification. The app may be open below it, and nothing else tells its page before the next load. */

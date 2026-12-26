@@ -9,6 +9,7 @@ import dev.healthlog.android.services.CredentialHostBinding
 import dev.healthlog.android.services.HLLog
 import dev.healthlog.android.services.KeychainKey
 import dev.healthlog.android.services.KeychainRead
+import dev.healthlog.android.services.thresholdnudge.ThresholdNudgeDebounceStore
 import dev.healthlog.android.util.AppEnvironment
 import dev.healthlog.android.util.HLError
 import dev.healthlog.android.util.KnownServerVersion
@@ -93,6 +94,7 @@ private suspend fun AppContainer.wipeEverything(reason: LogoutReason) {
     externalTakeLog.clear()
     LowStockRunwayPrefStore.clearOnLogout()
     MoodReminderPrefStore.clearOnLogout()
+    ThresholdNudgeDebounceStore.clearOnLogout()
     localReminders?.clear()
     if (reason.announcesSessionEnd) localReminders?.sayThatTheSessionEnded()
     SharedAccountPrefs.live.clear()

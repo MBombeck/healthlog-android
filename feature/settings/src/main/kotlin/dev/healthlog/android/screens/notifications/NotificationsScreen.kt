@@ -21,6 +21,7 @@ import dev.healthlog.android.repositories.NotificationServicesRepository
 import dev.healthlog.android.repositories.NotificationsRepository
 import dev.healthlog.android.services.LockScreenPrivacy
 import dev.healthlog.android.services.NotificationContentPrivacy
+import dev.healthlog.android.services.thresholdnudge.ThresholdNudgePrefStore
 import dev.healthlog.android.stores.AppContainer
 import dev.healthlog.android.stores.EmailChannelStore
 import dev.healthlog.android.stores.LocalReminders
@@ -54,6 +55,7 @@ class NotificationsScreenState(
     /** Where the threshold begins when somebody switches the warning on. */
     var lowStockDaysSelection by mutableStateOf(store.lowStockRunwayDays ?: medicationLowStockRunwayDefault)
     var hideMedicationNameOnLockScreen by mutableStateOf(LockScreenPrivacy.hideMedicationNameSetting())
+    var outOfRangeNudgeEnabled by mutableStateOf(ThresholdNudgePrefStore.isEnabled())
     var hideNotificationContent by mutableStateOf(NotificationContentPrivacy.isOn())
 
     /** A test was sent and is said so for a few seconds. */
@@ -87,6 +89,7 @@ fun NotificationsScreen(container: AppContainer, routes: NotificationsRoutes) {
                 state.SnoozeCard()
                 state.LowStockCard()
                 MeasurementReminderCard(routes)
+                state.OutOfRangeNudgeCard()
                 state.PreferencesCards()
                 state.LockScreenPrivacyCard()
                 state.NotificationContentCard()
@@ -229,7 +232,7 @@ object NotificationEventPriority {
 // omitted: provisional, unknown, needsCallout, tint, t_provisionally_active_11e2, t_status_unknown_e412, t_silent_delivery_to_notification_center_27ba, t_ios_hasn_t_delivered_anything_yet_c841: Android knows on and off, and says it at once
 // omitted: systemAuthorizationStatus: SystemPermissionCard reads it from the phone
 // inlined: moodReminderHourSelection: the store keeps the hour the moment it is chosen
-// omitted: outOfRangeNudgeEnabled: the hint follows a lab value entered on this phone, and the page to enter one is not there yet
 // omitted: measurementReminderInFlight: its switch silences the push of the iPhone; this app gets none
+// omitted: servicesStore, emailStore: the forms of those channels are in the browser
 // omitted: PushRelaySettingsCard: there is no relay on Android
 // inlined: hlAcknowledgeAlert: Alert with one button

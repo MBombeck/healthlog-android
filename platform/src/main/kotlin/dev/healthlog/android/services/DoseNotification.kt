@@ -14,6 +14,13 @@ import dev.healthlog.android.models.Medication
 import dev.healthlog.android.models.shownDose
 import dev.healthlog.android.platform.R
 import dev.healthlog.android.repositories.MedicationAlreadyTaken
+<<<<<<< HEAD
+||||||| 9cdd1d73
+import dev.healthlog.android.repositories.MedicationSnooze
+=======
+import dev.healthlog.android.repositories.MedicationSnooze
+import dev.healthlog.android.services.thresholdnudge.ThresholdNudgeContent
+>>>>>>> port/365-labor
 import dev.healthlog.android.util.localized
 import java.time.Instant
 import java.util.UUID
@@ -163,6 +170,13 @@ class DoseNotification(private val context: Context) {
 
     fun showsMood(): Boolean = notifications.activeNotifications.any { it.tag == MoodReminderAlert.id }
 
+    /** One for each marker and side, the newer in the place of the older. A tap leads to the laboratory. */
+    fun showThresholdNudge(content: ThresholdNudgeContent, breachKey: String) {
+        val text = NotificationContentPrivacy.apply(NotificationContentPrivacy.Text(content.title, content.body), NotificationContentPrivacy.Kind.healthData)
+        val intent = appIntent(context).setData(content.deepLink?.let(Uri::parse))
+        val tap = PendingIntent.getActivity(context, 0, intent, PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE)
+        notifications.notify("threshold-nudge.$breachKey", noticeID, builder(NotificationChannels.outOfRange, text).setContentIntent(tap).build())
+    }
     /** One at a time. Names no medication and no account. */
     fun showSessionEnded() = notifications.notify(
         "hl.session.ended", noticeID,
@@ -248,6 +262,12 @@ class DoseNotification(private val context: Context) {
             return true
         }
 
+        /** A tap on the notice about a reading out of its range. Read once, as [landing]. */
+        fun leadsToLabs(intent: Intent?): Boolean {
+            if (intent?.data?.toString() != "healthlog://labs") return false
+            intent.data = null
+            return true
+        }
         /** Null for any other way the app was opened. Read once: turning the phone must not lead there again. */
         fun landing(intent: Intent?): Landing? {
             if (intent == null) return null
@@ -258,3 +278,4 @@ class DoseNotification(private val context: Context) {
         }
     }
 }
+// inlined: buildThresholdNudgeRequest, scheduleThresholdNudge, thresholdNudgeIdentifierPrefix: showThresholdNudge, asked for by DoseReminders.sayOutOfRange

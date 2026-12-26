@@ -10,6 +10,7 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.key
 import androidx.compose.runtime.mutableStateOf
@@ -22,6 +23,7 @@ import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.text.input.ImeAction
 import dev.healthlog.android.designsystem.DatePicker
 import dev.healthlog.android.designsystem.DatePickerComponent
+import dev.healthlog.android.designsystem.HLButton
 import dev.healthlog.android.designsystem.HLDeleteAction
 import dev.healthlog.android.designsystem.HLDeleteButton
 import dev.healthlog.android.designsystem.HLForm
@@ -43,8 +45,10 @@ import dev.healthlog.android.designsystem.Section
 import dev.healthlog.android.designsystem.TextField
 import dev.healthlog.android.designsystem.localizedString
 import dev.healthlog.android.models.ModuleKey
+import dev.healthlog.android.models.documents.DocumentImportOutcome
 import dev.healthlog.android.models.documents.DocumentKind
 import dev.healthlog.android.models.documents.DocumentOperationError
+import dev.healthlog.android.models.documents.DocumentUploadDraft
 import dev.healthlog.android.models.documents.DocumentUploadPreset
 import dev.healthlog.android.models.imaging.ImagingExam
 import dev.healthlog.android.models.imaging.ImagingExamCreate
@@ -57,6 +61,7 @@ import dev.healthlog.android.repositories.DocumentsRepository
 import dev.healthlog.android.screens.documents.DocumentFormat
 import dev.healthlog.android.screens.documents.DocumentKindMeta
 import dev.healthlog.android.screens.documents.DocumentUploadSheet
+import dev.healthlog.android.services.LogSanitizer
 import dev.healthlog.android.services.RecordFiling
 import dev.healthlog.android.stores.AppContainer
 import dev.healthlog.android.stores.DocumentsStore
@@ -91,6 +96,12 @@ internal class ImagingExamState(private val container: AppContainer, val exam: I
         private set
     var uploadError: String? by mutableStateOf(null)
         private set
+
+    /** The files the last upload could not store. They are on this side already, so another try needs no second trip through the picker. */
+    var refused: List<DocumentUploadDraft> by mutableStateOf(emptyList())
+        private set
+    private var isSaving = false
+    private var hasLeft = false
     val documentsOn: Boolean get() = container.moduleGate.isEnabled(ModuleKey.inboundDocuments)
     val documents: DocumentsRepository get() = container.bodyData.documentsRepo
     val vault: DocumentsStore get() = container.documentsStore
@@ -111,34 +122,66 @@ internal class ImagingExamState(private val container: AppContainer, val exam: I
     }
 
     /** Into the vault as a part of this exam, on its day. No model reads it by itself. */
-    suspend fun upload(files: List<PickedFile>) {
-        if (files.isEmpty()) return
-        uploadError = null
+    suspend fun upload(files: List<PickedFile>) = uploading {
+        val preset = DocumentUploadPreset.imaging(day = draft.dayKey(calendar))
+        val drafts = files.mapNotNull { file -> file.read()?.let { preset.draft(it, file.name, file.mimeType) } }
+        uploadAll(drafts, unreadable = files.size - drafts.size)
+    }
+
+    /** Exactly what was refused. */
+    suspend fun retry() {
+        val drafts = refused
+        uploading { uploadAll(drafts, unreadable = 0) }
+    }
+
+    private suspend fun uploading(work: suspend () -> Unit) {
+        if (isUploading) return
         isUploading = true
         try {
-            val preset = DocumentUploadPreset.imaging(day = draft.dayKey(calendar))
-            for (file in files) {
-                val data = file.read()
-                if (data == null) {
-                    uploadError = localized("documents.upload.unreadable", 1)
-                    continue
-                }
-                container.documentsStore.uploadReturningId(preset.draft(data, file.name, file.mimeType)).fold(
-                    onSuccess = { stored ->
-                        uploads = uploads.note(stored)
-                        if (stored.id !in added) added = added + (stored.id to ImagingLinkedFile(stored.id, file.name, preset.documentDate))
-                        draft = draft.link(stored.id)
-                    },
-                    onFailure = { uploadError = uploadSentence(it) },
-                )
-            }
+            work()
         } finally {
             isUploading = false
+            discardIfLeft()
         }
+    }
+
+    /** Stores every file, then says what happened to all of them, the unreadable ones too. */
+    private suspend fun uploadAll(drafts: List<DocumentUploadDraft>, unreadable: Int) {
+        if (drafts.isEmpty() && unreadable == 0) return
+        uploadError = null
+        refused = emptyList()
+        val failures = mutableListOf<DocumentOperationError>()
+        val again = mutableListOf<DocumentUploadDraft>()
+        for (file in drafts) {
+            container.documentsStore.uploadReturningId(file).fold(
+                onSuccess = { stored ->
+                    uploads = uploads.note(stored)
+                    if (stored.id !in added) added = added + (stored.id to ImagingLinkedFile(stored.id, file.filename, file.documentDate))
+                    draft = draft.link(stored.id)
+                },
+                onFailure = {
+                    failures += it as? DocumentOperationError ?: DocumentOperationError.Upload(DocumentUploadError.Generic(LogSanitizer.redact(it.toString())))
+                    again += file
+                },
+            )
+        }
+        val outcome = DocumentImportOutcome(selected = drafts.size + unreadable, uploaded = drafts.size - again.size, unreadable = unreadable, failures = failures)
+        refused = again
+        uploadError = if (outcome.failedCount == 0) null else uploadSentence(outcome)
     }
 
     /** True closes the sheet. */
     suspend fun save(): Boolean {
+        isSaving = true
+        try {
+            return saveExam()
+        } finally {
+            isSaving = false
+            discardIfLeft()
+        }
+    }
+
+    private suspend fun saveExam(): Boolean {
         saveError = null
         val saved = if (exam != null) {
             draft.patch(`for` = exam, calendar)?.let { store.update(exam, it) }
@@ -156,10 +199,24 @@ internal class ImagingExamState(private val container: AppContainer, val exam: I
         return true
     }
 
-    fun discardUploads() = cleanUp(keeping = emptyList())
+    /**
+     * The form is gone: closed, or taken away by the lock of the app. What is
+     * still on its way is waited for, or a file would lie in the vault that
+     * belongs to nothing.
+     */
+    fun leave() {
+        hasLeft = true
+        discardIfLeft()
+    }
 
+    private fun discardIfLeft() {
+        if (hasLeft && !isUploading && !isSaving) cleanUp(keeping = emptyList())
+    }
+
+    /** Runs once for each file: what is settled is forgotten. */
     private fun cleanUp(keeping: List<String>) {
         val ids = uploads.leftBehind(keeping)
+        uploads = ImagingSheetUploads()
         if (ids.isEmpty()) return
         Task {
             ImagingSheetUploads.trash(ids, using = container.bodyData.documentsRepo)
@@ -168,7 +225,13 @@ internal class ImagingExamState(private val container: AppContainer, val exam: I
     }
 }
 
-/** Every way into the vault says the same. */
+/** Every way into the vault says the same. One reason speaks for itself. Of a mixed result the ratio is said, not the first thing that broke. */
+internal fun uploadSentence(outcome: DocumentImportOutcome): String = when {
+    outcome.uploaded > 0 -> localized("documents.upload.partial", outcome.uploaded, outcome.selected)
+    outcome.failures.isNotEmpty() -> uploadSentence(outcome.failures.first())
+    else -> localized("documents.upload.unreadable", outcome.unreadable)
+}
+
 internal fun uploadSentence(error: Throwable): String = (error as? DocumentOperationError)?.let { DocumentUploadSheet.message(it) } ?: localized("documents.error.generic")
 
 /** A file chosen in the picker of the system, read when it goes out. */
@@ -191,12 +254,20 @@ internal class PickedFile(val name: String, val mimeType: String, val read: susp
 /** Files an exam, or changes the one in [exam]. */
 @Composable
 fun ImagingExamSheet(container: AppContainer, exam: ImagingExam?, permissions: ImagingPermissions) {
-    val state = remember(exam?.id) { ImagingExamState(container, exam, permissions) }
+    ImagingExamSheet(remember(exam?.id) { ImagingExamState(container, exam, permissions) })
+}
+
+@Composable
+internal fun ImagingExamSheet(state: ImagingExamState) {
+    val exam = state.exam
     val canSave = state.draft.canSave && !state.isUploading
+    DisposableEffect(state) { onDispose { state.leave() } }
     HLSheetScaffold(
         localizedString(if (exam == null) "imaging.createTitle" else "imaging.editTitle"),
         action = if (exam == null) HLSheetAction.add(canSave) { state.save() } else HLSheetAction.save(canSave) { state.save() },
-        isDirty = state.isDirty, onClose = state::discardUploads,
+        isDirty = state.isDirty,
+        // The upload runs in this sheet, not in one on top of it: while it does, there is no way past it.
+        isBusy = state.isUploading, onClose = state::leave,
     ) {
         HLForm(Modifier.testTag("imaging.sheet")) {
             state.FieldsSection()
@@ -277,6 +348,9 @@ private fun ImagingExamState.DocumentsSection() = Section(header = { HLSectionHe
     }
     if (isUploading) HLInlineProgress(localizedString("documents.upload.uploading"))
     uploadError?.let { HLFormErrorText(it, Modifier.testTag("documents.upload.error")) }
+    if (refused.isNotEmpty() && !isUploading) {
+        HLButton(localizedString("async.list.error.retry"), Modifier.testTag("documents.upload.retry"), systemImage = "arrow.clockwise", variant = HLButton.Variant.secondary) { Task { retry() } }
+    }
 }
 
 /** A document as the form links it. */
@@ -291,6 +365,6 @@ data class ImagingLinkedFile(val id: String, val label: String?, val date: Strin
 fun ImagingFileRow(file: ImagingLinkedFile, modifier: Modifier = Modifier, kind: DocumentKind = DocumentKind.imaging) =
     HLRow(file.title, modifier.testTag("imaging.document.row"), detail = file.dateText, leading = { HLRowGlyph(DocumentKindMeta.icon(kind)) })
 
-// omitted: DocumentUploadSheet, showUpload: the sheet of the vault; the row opens the file picker of the system, which holds photos and files
+// omitted: DocumentUploadSheet, showUpload: the sheet of the vault comes with the documents, and with it the camera, the storage in use and the refusal of a full vault before a file is chosen; until then the row opens the file picker of the system, which holds photos and files
 // inlined: capped: LimitedField
 // inlined: sheet: the file picker of the system opens over the form

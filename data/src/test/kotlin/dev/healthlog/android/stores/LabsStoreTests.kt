@@ -9,6 +9,7 @@ import dev.healthlog.android.models.records.RecordPatchField
 import dev.healthlog.android.repositories.LabsRepository
 import dev.healthlog.android.repositories.OutboxKind
 import dev.healthlog.android.screens.labs.LabsChangesDismissStore
+import dev.healthlog.android.services.thresholdnudge.ThresholdNudgeCoordinator
 import kotlinx.coroutines.CoroutineScope
 import mockwebserver3.RecordedRequest
 import org.junit.Assert.assertEquals
@@ -134,6 +135,22 @@ class LabsStoreTests : StoreTest() {
         assertTrue(store.createBiomarker(BiomarkerCreate(name = "Ferritin", unit = "ng/mL")))
         assertEquals(listOf("Ferritin"), store.biomarkers.map { it.name })
         assertEquals(listOf(OutboxKind.createLab, OutboxKind.createBiomarker), world.outbox.snapshot().map { it.kind })
+    }
+
+    @Test
+    fun `the notice is asked about the stored reading with the server's verdict, and never about one that waits`() = onMain {
+        val asked = mutableListOf<LabRangeStatus>()
+        store.thresholdNudge = ThresholdNudgeCoordinator(
+            isOptedIn = { true }, serverHasEscalated = { asked += it.rangeStatus; false }, isDebounced = { false }, recordNudge = {}, clearDebounce = {},
+            schedule = { _, _ -> true },
+        )
+        val body = LabResultCreate(analyte = "Glucose", value = 250.0, unit = "x", takenAt = "2026-07-04T08:00:00.000Z")
+        serve(values(), write = { Answer.data(row("new", "Glucose").replace("in-range", "above")) })
+        assertTrue(store.createLab(body))
+        assertEquals(listOf(LabRangeStatus.above), asked)
+        server.answer = { Answer(503) }
+        assertTrue(store.createLab(body))
+        assertEquals(1, asked.size)
     }
 
     @Test

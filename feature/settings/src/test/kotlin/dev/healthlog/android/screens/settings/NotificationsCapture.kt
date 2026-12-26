@@ -30,6 +30,7 @@ import dev.healthlog.android.screens.notifications.visibleChannels
 import dev.healthlog.android.services.InMemoryKeychain
 import dev.healthlog.android.services.KeychainKey
 import dev.healthlog.android.services.NetworkPath
+import dev.healthlog.android.services.thresholdnudge.ThresholdNudgePrefStore
 import dev.healthlog.android.stores.AppContainer
 import dev.healthlog.android.stores.LocalReminders
 import dev.healthlog.android.stores.LowStockRunwayPrefStore
@@ -118,6 +119,17 @@ class NotificationsCapture(variant: CaptureVariant) : ScreenCapture(variant) {
         val screen = capture("settings-notifications", before = { waitForTheCache() }) { More(remember { container(Phone(all), SettingsRoute.root, SettingsRoute.notifications) }) }
         assertTrue(screen.elements.any { it.id == "NotificationsScreen.lowStockThreshold" } && screen.elements.any { it.id == "NotificationsScreen.snoozeMinutes" })
         assertTrue(screen.elements.any { it.id == "notifications.event.c1.MEDICATION_REMINDER" })
+    }
+
+    @Test
+    fun outOfRange() {
+        capture("settings-notifications-range", before = {
+            waitForTheCache()
+            onNodeWithTag("NotificationsScreen.outOfRangeNudgeToggle").performScrollTo().performClick()
+            onNodeWithTag("NotificationsScreen.outOfRangeNudgeDisclaimer").performScrollTo()
+            waitForIdle()
+            assertTrue("kept on this phone", ThresholdNudgePrefStore.isEnabled())
+        }) { More(remember { container(Phone(all), SettingsRoute.root, SettingsRoute.notifications) }) }
     }
 
     @Test

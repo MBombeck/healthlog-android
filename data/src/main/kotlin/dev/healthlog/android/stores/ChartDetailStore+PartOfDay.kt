@@ -71,7 +71,7 @@ suspend fun ChartDetailStore.loadPartOfDay(now: Instant = HLClock.now(), calenda
 }
 
 /** That many days up to now, from the midnight of the first. */
-internal fun ChartDetailStore.Companion.partOfDayWindow(days: Int, now: Instant, calendar: Calendar): Pair<Instant, Instant> =
+fun ChartDetailStore.Companion.partOfDayWindow(days: Int, now: Instant, calendar: Calendar): Pair<Instant, Instant> =
     calendar.startOfDay(calendar.dateByAddingDays(-(maxOf(days, 1) - 1), to = now)) to now
 
 // MARK: - What the chart card draws

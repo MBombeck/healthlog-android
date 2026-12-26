@@ -886,3 +886,4 @@ HealthLog/Screens/Insights/Sub/WellnessScorePresentation.swift
 # The insights: the overview, the scores, the metric pages and the pages beside them
 HealthLog/Screens/Insights/*.swift
 HealthLog/Screens/Labs/LabsChangesCard.swift
+HealthLog/Screens/Labs/LabRangeStatus+Presentation.swift

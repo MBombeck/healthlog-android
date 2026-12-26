@@ -2,11 +2,13 @@ package dev.healthlog.android.screens.insights
 
 import dev.healthlog.android.designsystem.HLScoreBand
 import dev.healthlog.android.designsystem.HLScoreRingTone
+import dev.healthlog.android.designsystem.HLTimeFormat
 import dev.healthlog.android.models.MetricKind
 import dev.healthlog.android.models.ScoreDetail
 import dev.healthlog.android.screens.RuleTest
 import dev.healthlog.android.screens.insights.sub.ScoreDetailModel
 import dev.healthlog.android.screens.insights.sub.ScoreTimelineModel
+import dev.healthlog.android.util.UserDefaults
 import dev.healthlog.android.util.hlJson
 import dev.healthlog.android.util.localized
 import org.junit.Assert.assertEquals
@@ -82,6 +84,15 @@ class ScoreTimelineTests : RuleTest() {
 
     private fun reading(value: Double, unit: String, key: String = "x", metric: String = "READINESS", usual: Double? = null) =
         ScoreTimelineModel.readingLine(metric, key, ScoreDetail.Observed(value = value, unit = unit), usual)
+
+    /** The account says how a clock is written, not the language of the phone. */
+    @Test
+    fun `a clock follows the hours the person chose`() {
+        UserDefaults.standard.set("H24", forKey = HLTimeFormat.defaultsKey)
+        assertEquals("23:15", ScoreTimelineModel.value(1395.0, "clock"))
+        UserDefaults.standard.set("H12", forKey = HLTimeFormat.defaultsKey)
+        assertEquals("11:15 PM", ScoreTimelineModel.value(1395.0, "clock").replace('\u202F', ' '))
+    }
 
     @Test
     fun `a reading stands in its unit, and a threshold keeps its decimal`() {

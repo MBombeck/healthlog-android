@@ -26,6 +26,9 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
+import androidx.lifecycle.ViewModelStore
+import androidx.lifecycle.ViewModelStoreOwner
+import androidx.lifecycle.viewmodel.compose.LocalViewModelStoreOwner
 import dev.healthlog.android.util.Task
 
 /** What the confirm button of a sheet stands for. */
@@ -284,12 +287,31 @@ private fun SheetPages(stack: HLSheetStack, topInset: Dp, rowTop: Dp, barHeight:
             }
             HLGlassScope {
                 Box(Modifier.fillMaxSize().graphicsLayer { translationX = size.width * place.value }) {
-                    HLGlassContent { SafeArea(top = topInset + barHeight, content = page.content) }
-                    NavigationBar(title = page.title, rowTop = rowTop, topInset = topInset, leading = { BackButton(stack::pop) })
+                    if (page.title == null) {
+                        OwnBarPage(page, stack, HLSheetBarPlace(topInset, rowTop, barHeight))
+                    } else {
+                        HLGlassContent { SafeArea(top = topInset + barHeight, content = page.content) }
+                        NavigationBar(title = page.title, rowTop = rowTop, topInset = topInset, leading = { BackButton(stack::pop) })
+                    }
                 }
             }
         }
     }
+}
+
+/** A page with its own bar. What it keeps with [rememberPageStore] goes with it, not with the page under the sheet. */
+@Composable
+private fun OwnBarPage(page: HLSheetStack.Page, stack: HLSheetStack, place: HLSheetBarPlace) {
+    val stores = remember { object : ViewModelStoreOwner { override val viewModelStore = ViewModelStore() } }
+    DisposableEffect(stores) { onDispose { stores.viewModelStore.clear() } }
+    val isTop = { stack.pages.lastOrNull() === page }
+    CompositionLocalProvider(
+        LocalViewModelStoreOwner provides stores,
+        LocalHLSheetBarPlace provides place,
+        LocalIsTopPage provides isTop,
+        LocalDismiss provides { if (isTop()) stack.pop() },
+        content = page.content,
+    )
 }
 
 /** The check at the trailing edge, or the spinner in its place while the action runs. */

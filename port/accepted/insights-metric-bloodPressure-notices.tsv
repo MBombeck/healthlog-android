@@ -1,0 +1,735 @@
+# englishDark
+16 -466 235 41	id=insights.page.header.title.bloodPressure role=staticText label=Blood pressure heading=True
+342 -466 44 44	id=insights.metric.info.bloodPressure role=button label=About Blood pressure actionable=True
+16 -398 370 20	role=staticText label=Last measurement heading=True
+16 -370 370 158	id=measurement.background role=button label=120/75, mmHg, Delta to the previous period: -3.4 mmHg, a good direction for you, Monday, Nov 30 at 7:30 AM, Derived: pulse pressure 45 mmHg, mean pressure 90 mmHg, 1 year ago: 126.4 mmHg, change -4.8 mmHg value=Collapsed actionable=True
+16 -196 370 162	id=insights.metric.statusCard.bloodPressure role=other label=Blood pressure. ESH 2023. High-normal. Category from your home readings, not a diagnosis.. 122/78 mmHg
+32 -176 89 14	role=staticText label=Blood pressure
+129 -180 70 22	id=sources.bpClassification role=button label=Sources and method actionable=True
+281 -180 89 22	role=other label=High-normal
+32 -150 273 13	role=staticText label=Category from your home readings, not a diagnosis.
+32 -129 338 18	role=staticText label=30-day average, 122/78 mmHg
+32 -103 338 30	role=other label=72 percent of measurements in range over 90d
+32 -65 321 14	role=staticText label=Target band: systolic 120 to 129, diastolic 70 to 79 mmHg
+16 -11 370 15	role=staticText label=Systolic heading=True
+16 21 86 53	role=other label=Min 118 mmHg
+110 21 86 53	role=other label=Mean 122 mmHg
+205 21 86 53	role=other label=Max 126 mmHg
+299 21 86 53	role=other label=Median 122 mmHg
+16 106 370 15	role=staticText label=Diastolic heading=True
+16 137 86 53	role=other label=Min 75 mmHg
+110 137 86 53	role=other label=Mean 78 mmHg
+205 137 86 53	role=other label=Max 81 mmHg
+299 137 86 53	role=other label=Median 78 mmHg
+16 214 370 600	id=chart.card role=other
+32 230 338 18	role=staticText label=Trend heading=True
+32 272 338 15	id=chart.card.periodSummary role=staticText label=Nov 1 to Nov 30, Mean 122/78 mmHg
+32 296 338 38	id=chart.card.headline role=staticText label=Your usual range is 117 to 126 mmHg; today's 120 mmHg sits within it.
+32 363 338 220	role=button label=Blood pressure trend value=Mean 121.6 mmHg, min 118, max 126 actionable=True
+32 363 38 14	role=staticText label=mmHg
+248 418 122 13	role=other label=Lower reference line value=120 mmHg, Your target, lower limit
+245 398 125 13	role=other label=Upper reference line value=129 mmHg, Your target, upper limit
+248 527 122 13	role=other label=Lower reference line value=70 mmHg, Your target, lower limit
+245 508 125 13	role=other label=Upper reference line value=79 mmHg, Your target, upper limit
+41 557 15 14	role=staticText label=60
+41 513 15 14	role=staticText label=80
+36 470 20 14	role=staticText label=100
+37 426 20 14	role=staticText label=120
+36 382 20 14	role=staticText label=140
+138 568 34 14	role=staticText label=Nov 8
+212 568 38 14	role=staticText label=Nov 15
+285 568 41 14	role=staticText label=Nov 22
+32 591 338 44	id=chart.context.rail role=other label=Medication, illness and watch notifications in this range
+222 591 44 44	id=chart.context.mark role=button label=November 18, 2026, Hypertension notification actionable=True selected=True
+32 643 338 132	id=chart.context.detail role=other
+32 643 110 14	role=staticText label=November 18, 2026
+32 659 178 18	role=staticText label=Hypertension notification
+32 679 338 69	id=insights.hypertensionNotice.note role=staticText label=This notification comes from your watch, which looks at 30 days at a time. HealthLog does not assess it again, and no notification does not mean your blood pressure is normal.
+32 752 60 22	id=sources.metric.hypertensionEvent role=button label=Sources and method actionable=True
+32 783 338 15	id=insights.metric.rangeDelta role=other label=−3.4 mmHg vs. prior month
+16 830 370 44	id=insights.metric.advanced role=button label=Advanced value=Collapsed actionable=True
+16 890 370 201	id=insights.bpTimeOfDay role=other
+16 898 370 20	role=staticText label=By time of day heading=True
+32 942 105 101	id=insights.bpTimeOfDay.part.morning role=other label=Morning, 4:00 AM to 11:59 AM value=Systolic 128, diastolic 82 mmHg, 19 readings, Pulse 61 bpm
+149 942 105 103	id=insights.bpTimeOfDay.part.midday role=other label=Midday, 12:00 PM to 5:59 PM value=Too few readings, 2 readings
+265 942 105 101	id=insights.bpTimeOfDay.part.evening role=other label=Evening, 6:00 PM to 3:59 AM value=Systolic 122, diastolic 79 mmHg, 13 readings, Pulse 66 bpm
+32 1057 264 18	id=insights.bpTimeOfDay.difference role=staticText label=Morning minus evening: +6/+3 mmHg.
+16 1115 370 20	role=staticText label=Relationships heading=True
+32 1160 187 18	role=staticText label=Weight × blood pressure heading=True
+243 1159 127 22	role=other label=Moderate, 23 days
+32 1206 338 220	role=other label=Weight × blood pressure
+32 1206 97 14	role=staticText label=Systolic (mmHg)
+48 1381 8 14	role=staticText label=0
+41 1329 15 14	role=staticText label=50
+36 1277 20 14	role=staticText label=100
+36 1225 20 14	role=staticText label=150
+64 1392 7 13	role=staticText label=0
+147 1392 14 13	role=staticText label=20
+229 1392 14 13	role=staticText label=40
+312 1392 14 13	role=staticText label=60
+60 1413 61 13	role=staticText label=Weight (kg)
+16 1458 144 14	id=insights.correlations.disclaimer role=staticText label=Associations, not causes.
+172 1454 60 22	id=sources.correlations role=button label=Sources and method actionable=True
+32 1500 338 44	role=button label=Show all measurements, 30 entries in the period actionable=True
+45 788 312 44	id=hl.periodBar role=other label=Select time range
+45 788 52 44	role=button label=Day actionable=True
+97 788 52 44	role=button label=Week actionable=True
+149 788 52 44	role=button label=Month actionable=True selected=True
+201 788 52 44	role=button label=6 months actionable=True
+253 788 52 44	role=button label=Year actionable=True
+305 788 52 44	role=button label=All data actionable=True
+16 -466 235 41	text=Blood pressure
+16 -466 235 41	text=Blood pressure lines=1
+16 -398 370 20	text=Last measurement lines=1
+32 -354 125 41	text=120/75 lines=1
+161 -336 45 18	text=mmHg lines=1
+272 -350 90 14	text=Sys. 3.4 mmHg lines=1
+32 -305 157 14	text=Monday, Nov 30 at 7:30 AM lines=1
+32 -283 338 30	text=Derived: pulse pressure 45 mmHg, mean pressure 90 mmHg lines=2
+32 -243 58 14	text=1 year ago lines=1
+94 -243 78 14	text=126.4 mmHg lines=1
+176 -243 68 14	text=−4.8 mmHg lines=1
+32 -176 89 14	text=Blood pressure lines=1
+129 -176 57 14	text=ESH 2023 lines=1
+289 -176 73 14	text=High-normal lines=1
+32 -150 273 13	text=Category from your home readings, not a diagnosis. lines=1
+32 -129 112 18	text=30-day average lines=1
+266 -129 104 18	text=122/78 mmHg lines=1
+32 -103 296 18	text=In range (90d) lines=1
+336 -103 34 18	text=72% lines=1
+32 -65 321 14	text=Target band: systolic 120 to 129, diastolic 70 to 79 mmHg lines=1
+16 -11 370 15	text=Systolic lines=1
+49 21 21 14	text=Min lines=1
+42 37 35 20	text=118 lines=1
+41 59 36 14	text=mmHg lines=1
+138 21 32 14	text=Mean lines=1
+136 37 35 20	text=122 lines=1
+135 59 36 14	text=mmHg lines=1
+236 21 24 14	text=Max lines=1
+231 37 35 20	text=126 lines=1
+230 59 36 14	text=mmHg lines=1
+321 21 42 14	text=Median lines=1
+325 37 35 20	text=122 lines=1
+324 59 36 14	text=mmHg lines=1
+16 106 370 15	text=Diastolic lines=1
+49 137 21 14	text=Min lines=1
+48 153 23 20	text=75 lines=1
+41 175 36 14	text=mmHg lines=1
+138 137 32 14	text=Mean lines=1
+142 153 23 20	text=78 lines=1
+135 175 36 14	text=mmHg lines=1
+236 137 24 14	text=Max lines=1
+236 153 23 20	text=81 lines=1
+230 175 36 14	text=mmHg lines=1
+321 137 42 14	text=Median lines=1
+331 153 23 20	text=78 lines=1
+324 175 36 14	text=mmHg lines=1
+32 230 338 18	text=Trend lines=1
+32 272 338 15	text=Nov 1 to Nov 30 lines=1
+32 296 338 38	text=Your usual range is 117 to 126 mmHg; today's 120 mmHg sits within it. lines=2
+46 342 42 13	text=Systolic lines=1
+116 342 46 13	text=Diastolic lines=1
+32 363 38 14	text=mmHg lines=1
+41 557 15 14	text=60 lines=1
+41 513 15 14	text=80 lines=1
+36 470 20 14	text=100 lines=1
+37 426 20 14	text=120 lines=1
+36 382 20 14	text=140 lines=1
+138 568 34 14	text=Nov 8 lines=1
+212 568 38 14	text=Nov 15 lines=1
+285 568 41 14	text=Nov 22 lines=1
+32 643 110 14	text=November 18, 2026 lines=1
+32 659 178 18	text=Hypertension notification lines=1
+32 679 338 69	text=This notification comes from your watch, which looks at 30 days at a time. HealthLog does not assess it again, and no notification does not mean your blood pressure is normal. lines=4
+46 756 46 14	text=Sources lines=1
+47 783 72 15	text=−3.4 mmHg lines=1
+121 783 92 15	text=vs. prior month lines=1
+155 843 73 18	text=Advanced lines=1
+16 898 370 20	text=By time of day lines=1
+32 942 49 14	text=Morning lines=1
+32 958 105 30	text=4:00 AM to 11:59 AM lines=2
+32 991 64 20	text=128/82 lines=1
+98 995 37 14	text=mmHg lines=1
+32 1013 68 14	text=19 readings lines=1
+32 1029 78 14	text=Pulse 61 bpm lines=1
+149 942 44 14	text=Midday lines=1
+149 958 105 30	text=12:00 PM to 5:59 PM lines=2
+149 991 105 38	text=Too few readings lines=2
+149 1031 60 14	text=2 readings lines=1
+265 942 47 14	text=Evening lines=1
+265 958 105 30	text=6:00 PM to 3:59 AM lines=2
+265 991 64 20	text=122/79 lines=1
+331 995 37 14	text=mmHg lines=1
+265 1013 68 14	text=13 readings lines=1
+265 1029 78 14	text=Pulse 66 bpm lines=1
+32 1057 264 18	text=Morning minus evening: +6/+3 mmHg. lines=1
+16 1115 370 20	text=Relationships lines=1
+32 1160 187 18	text=Weight × blood pressure lines=1
+251 1163 111 14	text=Moderate, 23 days lines=1
+32 1206 97 14	text=Systolic (mmHg) lines=1
+48 1381 8 14	text=0 lines=1
+41 1329 15 14	text=50 lines=1
+36 1277 20 14	text=100 lines=1
+36 1225 20 14	text=150 lines=1
+64 1392 7 13	text=0 lines=1
+147 1392 14 13	text=20 lines=1
+229 1392 14 13	text=40 lines=1
+312 1392 14 13	text=60 lines=1
+60 1413 61 13	text=Weight (kg) lines=1
+16 1458 144 14	text=Associations, not causes. lines=1
+185 1458 46 14	text=Sources lines=1
+32 1505 167 18	text=Show all measurements lines=1
+32 1525 131 14	text=30 entries in the period lines=1
+66 801 11 18	text=D lines=1
+116 801 15 18	text=W lines=1
+168 801 14 18	text=M lines=1
+215 801 23 18	text=6M lines=1
+274 801 10 18	text=Y lines=1
+322 801 18 18	text=All lines=1
+# germanLargestFont
+16 -1645 184 49	id=insights.page.header.title.bloodPressure role=staticText label=Blutdruck heading=True
+322 -1588 64 64	id=insights.metric.info.bloodPressure role=button label=Info zu Blutdruck actionable=True
+16 -1500 370 35	role=staticText label=Letzte Messung heading=True
+16 -1457 370 298	id=measurement.background role=button label=120/75, mmHg, Delta zum vorherigen Zeitraum: -3,4 mmHg, gute Richtung für dich, Montag, 30. Nov., 07:30, Abgeleitet: Pulsdruck 45 mmHg, Mitteldruck 90 mmHg, Vor 1 Jahr: 126,4 mmHg, Veränderung -4,8 mmHg value=Eingeklappt actionable=True
+16 -1143 370 423	id=insights.metric.statusCard.bloodPressure role=other label=Blutdruck. ESH 2023. Hoch-normal. Kategorie aus deinen Heimmessungen, keine Diagnose.. 122/78 mmHg
+32 -1123 106 29	role=staticText label=Blutdruck
+146 -1127 132 37	id=sources.bpClassification role=button label=Quellen und Methode actionable=True
+286 -1127 84 101	role=other label=Hoch-normal
+32 -1019 338 52	role=staticText label=Kategorie aus deinen Heimmessungen, keine Diagnose.
+32 -958 338 67	role=staticText label=30 Tage Durchschnitt, 122/78 mmHg
+32 -884 338 79	role=other label=72 Prozent der Messungen im Zielbereich über 90 T
+32 -797 338 61	role=staticText label=Zielband: systolisch 120 bis 129, diastolisch 70 bis 79 mmHg
+16 -696 370 30	role=staticText label=Systolisch heading=True
+16 -651 181 96	role=other label=Min 118 mmHg
+205 -651 181 96	role=other label=Ø 122 mmHg
+16 -531 181 96	role=other label=Max 126 mmHg
+205 -531 181 96	role=other label=Median 122 mmHg
+16 -403 370 30	role=staticText label=Diastolisch heading=True
+16 -357 181 96	role=other label=Min 75 mmHg
+205 -357 181 96	role=other label=Ø 78 mmHg
+16 -237 181 96	role=other label=Max 81 mmHg
+205 -237 181 96	role=other label=Median 78 mmHg
+16 -117 370 931	id=chart.card role=other
+32 -101 88 32	role=staticText label=Verlauf heading=True
+32 -44 338 30	id=chart.card.periodSummary role=staticText label=1. Nov. bis 30. Nov., Ø 122/78 mmHg
+32 -7 338 104	id=chart.card.headline role=staticText label=Dein üblicher Bereich liegt bei 117 bis 126 mmHg; heute liegt 120 mmHg darin.
+32 140 338 220	role=button label=Blutdruck Verlauf value=Mittel 121,6 mmHg, Min 118, Max 126 actionable=True
+32 140 72 29	role=staticText label=mmHg
+155 189 215 26	role=other label=Untere Referenzlinie value=120 mmHg, Dein Ziel, Untergrenze
+160 173 210 26	role=other label=Obere Referenzlinie value=129 mmHg, Dein Ziel, Obergrenze
+155 281 215 26	role=other label=Untere Referenzlinie value=70 mmHg, Dein Ziel, Untergrenze
+160 264 210 26	role=other label=Obere Referenzlinie value=79 mmHg, Dein Ziel, Obergrenze
+48 285 26 29	role=staticText label=75
+36 240 38 29	role=staticText label=100
+38 194 36 29	role=staticText label=125
+161 331 70 29	role=staticText label=9. Nov.
+286 331 84 29	role=staticText label=23. Nov.
+32 368 338 44	id=chart.context.rail role=other label=Medikamente, Erkrankungen und Hinweise der Uhr in diesem Zeitraum
+230 368 44 44	id=chart.context.mark role=button label=18. November 2026, Hinweis auf Bluthochdruck actionable=True selected=True
+32 420 338 309	id=chart.context.detail role=other
+32 420 202 29	role=staticText label=18. November 2026
+32 451 322 32	role=staticText label=Hinweis auf Bluthochdruck
+32 485 338 203	id=insights.hypertensionNotice.note role=staticText label=Dieser Hinweis kommt von deiner Uhr, die dafür jeweils 30 Tage auswertet. HealthLog prüft ihn nicht nach, und kein Hinweis heißt nicht, dass dein Blutdruck normal ist.
+32 692 105 37	id=sources.metric.hypertensionEvent role=button label=Quellen und Methode actionable=True
+32 737 338 61	id=insights.metric.rangeDelta role=other label=−3,4 mmHg ggü. Vormonat
+16 830 370 44	id=insights.metric.advanced role=button label=Erweitert value=Eingeklappt actionable=True
+16 890 370 625	id=insights.bpTimeOfDay role=other
+16 898 370 35	role=staticText label=Nach Tageszeit heading=True
+32 957 338 157	id=insights.bpTimeOfDay.part.morning role=other label=Morgens, 04:00 bis 11:59 value=Systolisch 128, diastolisch 82 mmHg, 19 Messungen, Puls 61 bpm
+32 1126 338 124	id=insights.bpTimeOfDay.part.midday role=other label=Mittags, 12:00 bis 17:59 value=Zu wenige Messungen, 2 Messungen
+32 1262 338 157	id=insights.bpTimeOfDay.part.evening role=other label=Abends, 18:00 bis 03:59 value=Systolisch 122, diastolisch 79 mmHg, 13 Messungen, Puls 66 bpm
+32 1431 338 68	id=insights.bpTimeOfDay.difference role=staticText label=Morgens minus abends: +6/+3 mmHg.
+16 1539 370 35	role=staticText label=Zusammenhänge heading=True
+32 1598 249 32	role=staticText label=Gewicht × Blutdruck heading=True
+32 1638 206 37	role=other label=Moderat, 23 Tage
+32 1699 338 220	role=other label=Gewicht × Blutdruck
+32 1699 206 29	role=staticText label=Systolisch (mmHg)
+59 1840 15 29	role=staticText label=0
+46 1802 28 29	role=staticText label=50
+36 1764 38 29	role=staticText label=100
+37 1726 37 29	role=staticText label=150
+82 1859 13 26	role=staticText label=0
+160 1859 26 26	role=staticText label=20
+238 1859 27 26	role=staticText label=40
+316 1859 26 26	role=staticText label=60
+78 1893 120 26	role=staticText label=Gewicht (kg)
+16 1947 358 29	id=insights.correlations.disclaimer role=staticText label=Zusammenhänge, keine Ursachen.
+16 1976 105 37	id=sources.correlations role=button label=Quellen und Methode actionable=True
+32 2037 338 63	role=button label=Alle Messungen anzeigen, 30 Einträge im Zeitraum actionable=True
+147 789 107 35	role=button label=Zeitraum value=Monat actionable=True
+16 -1645 184 49	text=Blutdruck
+16 -1645 184 49	text=Blutdruck lines=1
+16 -1500 370 35	text=Letzte Messung lines=1
+32 -1441 151 49	text=120/75 lines=1
+187 -1428 78 32	text=mmHg lines=1
+66 -1384 165 29	text=Sys. 3,4 mmHg lines=1
+32 -1343 247 29	text=Montag, 30. Nov., 07:30 lines=1
+32 -1307 338 61	text=Abgeleitet: Pulsdruck 45 mmHg, Mitteldruck 90 mmHg lines=2
+32 -1236 102 29	text=Vor 1 Jahr lines=1
+138 -1236 145 29	text=126,4 mmHg lines=1
+286 -1236 84 61	text=−4,8 mmHg lines=2
+32 -1123 106 29	text=Blutdruck lines=1
+146 -1123 106 29	text=ESH 2023 lines=1
+294 -1123 68 93	text=Hoch-normal lines=3
+32 -1019 338 52	text=Kategorie aus deinen Heimmessungen, keine Diagnose. lines=2
+32 -958 257 32	text=30 Tage Durchschnitt lines=1
+32 -924 183 32	text=122/78 mmHg lines=1
+32 -884 247 32	text=Im Zielbereich (90 T) lines=1
+32 -849 63 32	text=72 % lines=1
+32 -797 338 61	text=Zielband: systolisch 120 bis 129, diastolisch 70 bis 79 mmHg lines=2
+16 -696 370 30	text=Systolisch lines=1
+87 -651 40 28	text=Min lines=1
+78 -620 58 35	text=118 lines=1
+72 -584 70 29	text=mmHg lines=1
+287 -651 18 28	text=Ø lines=1
+267 -620 58 35	text=122 lines=1
+261 -584 70 29	text=mmHg lines=1
+83 -531 46 28	text=Max lines=1
+78 -500 58 35	text=126 lines=1
+72 -464 70 29	text=mmHg lines=1
+256 -531 80 28	text=Median lines=1
+267 -500 58 35	text=122 lines=1
+261 -464 70 29	text=mmHg lines=1
+16 -403 370 30	text=Diastolisch lines=1
+87 -357 40 28	text=Min lines=1
+87 -327 39 35	text=75 lines=1
+72 -290 70 29	text=mmHg lines=1
+287 -357 18 28	text=Ø lines=1
+276 -327 39 35	text=78 lines=1
+261 -290 70 29	text=mmHg lines=1
+83 -237 46 28	text=Max lines=1
+87 -207 39 35	text=81 lines=1
+72 -170 70 29	text=mmHg lines=1
+256 -237 80 28	text=Median lines=1
+276 -207 39 35	text=78 lines=1
+261 -170 70 29	text=mmHg lines=1
+32 -101 88 32	text=Verlauf lines=1
+32 -44 338 30	text=1. Nov. bis 30. Nov. lines=1
+32 -7 338 104	text=Dein üblicher Bereich liegt bei 117 bis 126 mmHg; heute liegt 120 mmHg darin. lines=3
+46 106 100 26	text=Systolisch lines=1
+174 106 106 26	text=Diastolisch lines=1
+32 140 72 29	text=mmHg lines=1
+48 285 26 29	text=75 lines=1
+36 240 38 29	text=100 lines=1
+38 194 36 29	text=125 lines=1
+161 331 70 29	text=9. Nov. lines=1
+286 331 84 29	text=23. Nov. lines=1
+32 420 202 29	text=18. November 2026 lines=1
+32 451 322 32	text=Hinweis auf Bluthochdruck lines=1
+32 485 338 203	text=Dieser Hinweis kommt von deiner Uhr, die dafür jeweils 30 Tage auswertet. HealthLog prüft ihn nicht nach, und kein Hinweis heißt nicht, dass dein Blutdruck normal ist. lines=6
+58 696 79 29	text=Quellen lines=1
+59 737 132 30	text=−3,4 mmHg lines=1
+32 768 158 30	text=ggü. Vormonat lines=1
+129 836 112 32	text=Erweitert lines=1
+16 898 370 35	text=Nach Tageszeit lines=1
+32 957 96 29	text=Morgens lines=1
+32 987 173 29	text=04:00 bis 11:59 lines=1
+32 1018 107 34	text=128/82 lines=1
+141 1022 70 29	text=mmHg lines=1
+32 1054 157 29	text=19 Messungen lines=1
+32 1085 133 29	text=Puls 61 bpm lines=1
+32 1126 82 29	text=Mittags lines=1
+32 1156 173 29	text=12:00 bis 17:59 lines=1
+32 1187 264 32	text=Zu wenige Messungen lines=1
+32 1221 142 29	text=2 Messungen lines=1
+32 1262 84 29	text=Abends lines=1
+32 1293 173 29	text=18:00 bis 03:59 lines=1
+32 1323 107 34	text=122/79 lines=1
+141 1328 70 29	text=mmHg lines=1
+32 1360 157 29	text=13 Messungen lines=1
+32 1390 133 29	text=Puls 66 bpm lines=1
+32 1431 338 68	text=Morgens minus abends: +6/+3 mmHg. lines=2
+16 1539 370 35	text=Zusammenhänge lines=1
+32 1598 249 32	text=Gewicht × Blutdruck lines=1
+40 1642 190 29	text=Moderat, 23 Tage lines=1
+32 1699 206 29	text=Systolisch (mmHg) lines=1
+59 1840 15 29	text=0 lines=1
+46 1802 28 29	text=50 lines=1
+36 1764 38 29	text=100 lines=1
+37 1726 37 29	text=150 lines=1
+82 1859 13 26	text=0 lines=1
+160 1859 26 26	text=20 lines=1
+238 1859 27 26	text=40 lines=1
+316 1859 26 26	text=60 lines=1
+78 1893 120 26	text=Gewicht (kg) lines=1
+16 1947 358 29	text=Zusammenhänge, keine Ursachen. lines=1
+42 1980 79 29	text=Quellen lines=1
+32 2037 305 32	text=Alle Messungen anzeigen lines=1
+32 2071 249 29	text=30 Einträge im Zeitraum lines=1
+147 789 79 35	text=Monat lines=1
+# germanLight
+16 -448 151 41	id=insights.page.header.title.bloodPressure role=staticText label=Blutdruck heading=True
+342 -448 44 44	id=insights.metric.info.bloodPressure role=button label=Info zu Blutdruck actionable=True
+16 -380 370 20	role=staticText label=Letzte Messung heading=True
+16 -352 370 142	id=measurement.background role=button label=120/75, mmHg, Delta zum vorherigen Zeitraum: -3,4 mmHg, gute Richtung für dich, Montag, 30. Nov., 07:30, Abgeleitet: Pulsdruck 45 mmHg, Mitteldruck 90 mmHg, Vor 1 Jahr: 126,4 mmHg, Veränderung -4,8 mmHg value=Eingeklappt actionable=True
+16 -194 370 178	id=insights.metric.statusCard.bloodPressure role=other label=Blutdruck. ESH 2023. Hoch-normal. Kategorie aus deinen Heimmessungen, keine Diagnose.. 122/78 mmHg
+32 -174 57 14	role=staticText label=Blutdruck
+97 -178 70 22	id=sources.bpClassification role=button label=Quellen und Methode actionable=True
+277 -178 93 22	role=other label=Hoch-normal
+32 -148 294 13	role=staticText label=Kategorie aus deinen Heimmessungen, keine Diagnose.
+32 -127 338 18	role=staticText label=30 Tage Durchschnitt, 122/78 mmHg
+32 -101 338 30	role=other label=72 Prozent der Messungen im Zielbereich über 90 T
+32 -63 338 30	role=staticText label=Zielband: systolisch 120 bis 129, diastolisch 70 bis 79 mmHg
+16 7 370 15	role=staticText label=Systolisch heading=True
+16 39 86 53	role=other label=Min 118 mmHg
+110 39 86 53	role=other label=Ø 122 mmHg
+205 39 86 53	role=other label=Max 126 mmHg
+299 39 86 53	role=other label=Median 122 mmHg
+16 124 370 15	role=staticText label=Diastolisch heading=True
+16 155 86 53	role=other label=Min 75 mmHg
+110 155 86 53	role=other label=Ø 78 mmHg
+205 155 86 53	role=other label=Max 81 mmHg
+299 155 86 53	role=other label=Median 78 mmHg
+16 232 370 582	id=chart.card role=other
+32 248 338 18	role=staticText label=Verlauf heading=True
+32 290 338 15	id=chart.card.periodSummary role=staticText label=1. Nov. bis 30. Nov., Ø 122/78 mmHg
+32 314 338 38	id=chart.card.headline role=staticText label=Dein üblicher Bereich liegt bei 117 bis 126 mmHg; heute liegt 120 mmHg darin.
+32 381 338 220	role=button label=Blutdruck Verlauf value=Mittel 121,6 mmHg, Min 118, Max 126 actionable=True
+32 381 38 14	role=staticText label=mmHg
+248 436 122 13	role=other label=Untere Referenzlinie value=120 mmHg, Dein Ziel, Untergrenze
+251 416 119 13	role=other label=Obere Referenzlinie value=129 mmHg, Dein Ziel, Obergrenze
+248 545 122 13	role=other label=Untere Referenzlinie value=70 mmHg, Dein Ziel, Untergrenze
+251 526 119 13	role=other label=Obere Referenzlinie value=79 mmHg, Dein Ziel, Obergrenze
+41 575 15 14	role=staticText label=60
+41 531 15 14	role=staticText label=80
+36 488 20 14	role=staticText label=100
+37 444 20 14	role=staticText label=120
+36 400 20 14	role=staticText label=140
+148 586 40 14	role=staticText label=9. Nov.
+222 586 45 14	role=staticText label=16. Nov.
+296 586 47 14	role=staticText label=23. Nov.
+32 609 338 44	id=chart.context.rail role=other label=Medikamente, Erkrankungen und Hinweise der Uhr in diesem Zeitraum
+222 609 44 44	id=chart.context.mark role=button label=18. November 2026, Hinweis auf Bluthochdruck actionable=True selected=True
+32 661 338 114	id=chart.context.detail role=other
+32 661 110 14	role=staticText label=18. November 2026
+32 677 188 18	role=staticText label=Hinweis auf Bluthochdruck
+32 697 338 51	id=insights.hypertensionNotice.note role=staticText label=Dieser Hinweis kommt von deiner Uhr, die dafür jeweils 30 Tage auswertet. HealthLog prüft ihn nicht nach, und kein Hinweis heißt nicht, dass dein Blutdruck normal ist.
+32 752 57 22	id=sources.metric.hypertensionEvent role=button label=Quellen und Methode actionable=True
+32 783 338 15	id=insights.metric.rangeDelta role=other label=−3,4 mmHg ggü. Vormonat
+16 830 370 44	id=insights.metric.advanced role=button label=Erweitert value=Eingeklappt actionable=True
+16 890 370 185	id=insights.bpTimeOfDay role=other
+16 898 370 20	role=staticText label=Nach Tageszeit heading=True
+32 942 105 85	id=insights.bpTimeOfDay.part.morning role=other label=Morgens, 04:00 bis 11:59 value=Systolisch 128, diastolisch 82 mmHg, 19 Messungen, Puls 61 bpm
+149 942 105 87	id=insights.bpTimeOfDay.part.midday role=other label=Mittags, 12:00 bis 17:59 value=Zu wenige Messungen, 2 Messungen
+265 942 105 85	id=insights.bpTimeOfDay.part.evening role=other label=Abends, 18:00 bis 03:59 value=Systolisch 122, diastolisch 79 mmHg, 13 Messungen, Puls 66 bpm
+32 1041 264 18	id=insights.bpTimeOfDay.difference role=staticText label=Morgens minus abends: +6/+3 mmHg.
+16 1099 370 20	role=staticText label=Zusammenhänge heading=True
+32 1144 194 18	role=staticText label=Gewicht × Blutdruck heading=True
+250 1143 120 22	role=other label=Moderat, 23 Tage
+32 1190 338 220	role=other label=Gewicht × Blutdruck
+32 1190 111 14	role=staticText label=Systolisch (mmHg)
+48 1365 8 14	role=staticText label=0
+41 1313 15 14	role=staticText label=50
+36 1261 20 14	role=staticText label=100
+36 1209 20 14	role=staticText label=150
+64 1376 7 13	role=staticText label=0
+147 1376 14 13	role=staticText label=20
+229 1376 14 13	role=staticText label=40
+312 1376 14 13	role=staticText label=60
+60 1397 67 13	role=staticText label=Gewicht (kg)
+16 1442 196 14	id=insights.correlations.disclaimer role=staticText label=Zusammenhänge, keine Ursachen.
+224 1438 57 22	id=sources.correlations role=button label=Quellen und Methode actionable=True
+32 1484 338 44	role=button label=Alle Messungen anzeigen, 30 Einträge im Zeitraum actionable=True
+45 788 312 44	id=hl.periodBar role=other label=Zeitraum auswählen
+45 788 52 44	role=button label=Tag actionable=True
+97 788 52 44	role=button label=Woche actionable=True
+149 788 52 44	role=button label=Monat actionable=True selected=True
+201 788 52 44	role=button label=6 Monate actionable=True
+253 788 52 44	role=button label=Jahr actionable=True
+305 788 52 44	role=button label=Alle Daten actionable=True
+16 -448 151 41	text=Blutdruck
+16 -448 151 41	text=Blutdruck lines=1
+16 -380 370 20	text=Letzte Messung lines=1
+32 -336 125 41	text=120/75 lines=1
+161 -318 45 18	text=mmHg lines=1
+272 -332 90 14	text=Sys. 3,4 mmHg lines=1
+32 -287 136 14	text=Montag, 30. Nov., 07:30 lines=1
+32 -265 307 14	text=Abgeleitet: Pulsdruck 45 mmHg, Mitteldruck 90 mmHg lines=1
+32 -241 57 14	text=Vor 1 Jahr lines=1
+93 -241 78 14	text=126,4 mmHg lines=1
+174 -241 68 14	text=−4,8 mmHg lines=1
+32 -174 57 14	text=Blutdruck lines=1
+97 -174 57 14	text=ESH 2023 lines=1
+285 -174 77 14	text=Hoch-normal lines=1
+32 -148 294 13	text=Kategorie aus deinen Heimmessungen, keine Diagnose. lines=1
+32 -127 151 18	text=30 Tage Durchschnitt lines=1
+266 -127 104 18	text=122/78 mmHg lines=1
+32 -101 293 18	text=Im Zielbereich (90 T) lines=1
+333 -101 37 18	text=72 % lines=1
+32 -63 338 30	text=Zielband: systolisch 120 bis 129, diastolisch 70 bis 79 mmHg lines=2
+16 7 370 15	text=Systolisch lines=1
+49 39 21 14	text=Min lines=1
+42 55 35 20	text=118 lines=1
+41 77 36 14	text=mmHg lines=1
+149 39 9 14	text=Ø lines=1
+136 55 35 20	text=122 lines=1
+135 77 36 14	text=mmHg lines=1
+236 39 24 14	text=Max lines=1
+231 55 35 20	text=126 lines=1
+230 77 36 14	text=mmHg lines=1
+321 39 42 14	text=Median lines=1
+325 55 35 20	text=122 lines=1
+324 77 36 14	text=mmHg lines=1
+16 124 370 15	text=Diastolisch lines=1
+49 155 21 14	text=Min lines=1
+48 171 23 20	text=75 lines=1
+41 193 36 14	text=mmHg lines=1
+149 155 9 14	text=Ø lines=1
+142 171 23 20	text=78 lines=1
+135 193 36 14	text=mmHg lines=1
+236 155 24 14	text=Max lines=1
+236 171 23 20	text=81 lines=1
+230 193 36 14	text=mmHg lines=1
+321 155 42 14	text=Median lines=1
+331 171 23 20	text=78 lines=1
+324 193 36 14	text=mmHg lines=1
+32 248 338 18	text=Verlauf lines=1
+32 290 338 15	text=1. Nov. bis 30. Nov. lines=1
+32 314 338 38	text=Dein üblicher Bereich liegt bei 117 bis 126 mmHg; heute liegt 120 mmHg darin. lines=2
+46 360 55 13	text=Systolisch lines=1
+129 360 59 13	text=Diastolisch lines=1
+32 381 38 14	text=mmHg lines=1
+41 575 15 14	text=60 lines=1
+41 531 15 14	text=80 lines=1
+36 488 20 14	text=100 lines=1
+37 444 20 14	text=120 lines=1
+36 400 20 14	text=140 lines=1
+148 586 40 14	text=9. Nov. lines=1
+222 586 45 14	text=16. Nov. lines=1
+296 586 47 14	text=23. Nov. lines=1
+32 661 110 14	text=18. November 2026 lines=1
+32 677 188 18	text=Hinweis auf Bluthochdruck lines=1
+32 697 338 51	text=Dieser Hinweis kommt von deiner Uhr, die dafür jeweils 30 Tage auswertet. HealthLog prüft ihn nicht nach, und kein Hinweis heißt nicht, dass dein Blutdruck normal ist. lines=3
+46 756 43 14	text=Quellen lines=1
+47 783 72 15	text=−3,4 mmHg lines=1
+121 783 89 15	text=ggü. Vormonat lines=1
+159 843 65 18	text=Erweitert lines=1
+16 898 370 20	text=Nach Tageszeit lines=1
+32 942 52 14	text=Morgens lines=1
+32 958 93 14	text=04:00 bis 11:59 lines=1
+32 975 64 20	text=128/82 lines=1
+98 979 37 14	text=mmHg lines=1
+32 997 85 14	text=19 Messungen lines=1
+32 1013 71 14	text=Puls 61 bpm lines=1
+149 942 44 14	text=Mittags lines=1
+149 958 93 14	text=12:00 bis 17:59 lines=1
+149 975 105 38	text=Zu wenige Messungen lines=2
+149 1015 77 14	text=2 Messungen lines=1
+265 942 45 14	text=Abends lines=1
+265 958 93 14	text=18:00 bis 03:59 lines=1
+265 975 64 20	text=122/79 lines=1
+331 979 37 14	text=mmHg lines=1
+265 997 85 14	text=13 Messungen lines=1
+265 1013 71 14	text=Puls 66 bpm lines=1
+32 1041 264 18	text=Morgens minus abends: +6/+3 mmHg. lines=1
+16 1099 370 20	text=Zusammenhänge lines=1
+32 1144 194 18	text=Gewicht × Blutdruck lines=1
+258 1147 104 14	text=Moderat, 23 Tage lines=1
+32 1190 111 14	text=Systolisch (mmHg) lines=1
+48 1365 8 14	text=0 lines=1
+41 1313 15 14	text=50 lines=1
+36 1261 20 14	text=100 lines=1
+36 1209 20 14	text=150 lines=1
+64 1376 7 13	text=0 lines=1
+147 1376 14 13	text=20 lines=1
+229 1376 14 13	text=40 lines=1
+312 1376 14 13	text=60 lines=1
+60 1397 67 13	text=Gewicht (kg) lines=1
+16 1442 196 14	text=Zusammenhänge, keine Ursachen. lines=1
+238 1442 43 14	text=Quellen lines=1
+32 1489 181 18	text=Alle Messungen anzeigen lines=1
+32 1509 135 14	text=30 Einträge im Zeitraum lines=1
+66 801 10 18	text=T lines=1
+116 801 15 18	text=W lines=1
+168 801 14 18	text=M lines=1
+215 801 23 18	text=6M lines=1
+275 801 9 18	text=J lines=1
+318 801 27 18	text=Alle lines=1
+# koreanLight
+16 -520 63 50	id=insights.page.header.title.bloodPressure role=staticText label=혈압 heading=True
+342 -520 44 44	id=insights.metric.info.bloodPressure role=button label=혈압 정보 actionable=True
+16 -446 370 25	role=staticText label=마지막 측정 heading=True
+16 -413 370 153	id=measurement.background role=button label=120/75, mmHg, 이전 기간 대비 변화: -3.4 mmHg, 나에게 좋은 방향, 11월 30일 월요일 오전 7:30, 계산값: 맥압 45 mmHg, 평균 동맥압 90 mmHg, 1년 전: 126.4 mmHg, 변화 -4.8 mmHg value=접힘 actionable=True
+16 -245 370 180	id=insights.metric.statusCard.bloodPressure role=other label=혈압. ESH 2023. 정상 상위. 가정 측정값으로 정한 분류이며, 진단이 아니에요.. 122/78 mmHg
+32 -225 23 18	role=staticText label=혈압
+63 -226 70 22	id=sources.bpClassification role=button label=출처 및 방법 actionable=True
+305 -229 65 26	role=other label=정상 상위
+32 -195 227 16	role=staticText label=가정 측정값으로 정한 분류이며, 진단이 아니에요.
+32 -170 338 22	role=staticText label=30일 평균, 122/78 mmHg
+32 -140 338 34	role=other label=90일 동안 측정값의 72퍼센트가 범위 내
+32 -98 259 18	role=staticText label=목표 범위: 수축기 120~129, 이완기 70~79 mmHg
+16 -40 370 19	role=staticText label=수축기 heading=True
+16 -6 86 57	role=other label=최소 118 mmHg
+110 -6 86 57	role=other label=평균 122 mmHg
+205 -6 86 57	role=other label=최대 126 mmHg
+299 -6 86 57	role=other label=중앙값 122 mmHg
+16 83 370 19	role=staticText label=이완기 heading=True
+16 118 86 57	role=other label=최소 75 mmHg
+110 118 86 57	role=other label=평균 78 mmHg
+205 118 86 57	role=other label=최대 81 mmHg
+299 118 86 57	role=other label=중앙값 78 mmHg
+16 198 370 616	id=chart.card role=other
+32 214 338 22	role=staticText label=추이 heading=True
+32 261 338 19	id=chart.card.periodSummary role=staticText label=11월 1일~11월 30일, 평균 122/78 mmHg
+32 288 338 42	id=chart.card.headline role=staticText label=평소 범위: 117~126 mmHg. 오늘 값 120 mmHg, 범위 안이에요.
+32 362 338 220	role=button label=혈압 추세 value=평균 121.6 mmHg, 최소 118, 최대 126 actionable=True
+32 362 38 14	role=staticText label=mmHg
+308 413 62 16	role=other label=하한 기준선 value=120 mmHg, 내 목표 하한
+308 394 62 16	role=other label=상한 기준선 value=129 mmHg, 내 목표 상한
+308 520 62 16	role=other label=하한 기준선 value=70 mmHg, 내 목표 하한
+308 501 62 16	role=other label=상한 기준선 value=79 mmHg, 내 목표 상한
+41 553 15 14	role=staticText label=60
+41 510 15 14	role=staticText label=80
+36 467 20 14	role=staticText label=100
+37 424 20 14	role=staticText label=120
+36 381 20 14	role=staticText label=140
+138 564 43 18	role=staticText label=11월 8일
+212 564 48 18	role=staticText label=11월 15일
+285 564 50 18	role=staticText label=11월 22일
+32 590 338 44	id=chart.context.rail role=other label=이 기간의 약물, 질병 및 시계 알림
+222 590 44 44	id=chart.context.mark role=button label=2026년 11월 18일, 고혈압 알림 actionable=True selected=True
+32 642 338 129	id=chart.context.detail role=other
+32 642 92 18	role=staticText label=2026년 11월 18일
+32 662 73 22	role=staticText label=고혈압 알림
+32 686 338 55	id=insights.hypertensionNotice.note role=staticText label=이 알림은 30일씩 분석하는 시계에서 온 것이에요. HealthLog가 다시 평가하지 않으며, 알림이 없다고 해서 혈압이 정상이라는 뜻은 아니에요.
+32 745 36 26	id=sources.metric.hypertensionEvent role=button label=출처 및 방법 actionable=True
+32 779 338 19	id=insights.metric.rangeDelta role=other label=−3.4 mmHg 전월 대비
+16 830 370 44	id=insights.metric.advanced role=button label=고급 value=접힘 actionable=True
+16 890 370 223	id=insights.bpTimeOfDay role=other
+16 898 370 25	role=staticText label=시간대별 heading=True
+32 947 105 116	id=insights.bpTimeOfDay.part.morning role=other label=아침, 오전 4:00~오전 11:59 value=수축기 128, 이완기 82 mmHg, 측정 19회, 맥박 61 bpm
+149 947 105 98	id=insights.bpTimeOfDay.part.midday role=other label=낮, 오후 12:00~오후 5:59 value=측정 횟수 부족, 측정 2회
+265 947 105 116	id=insights.bpTimeOfDay.part.evening role=other label=저녁, 오후 6:00~오전 3:59 value=수축기 122, 이완기 79 mmHg, 측정 13회, 맥박 66 bpm
+32 1075 194 22	id=insights.bpTimeOfDay.difference role=staticText label=아침 빼기 저녁: +6/+3 mmHg.
+16 1137 370 25	role=staticText label=관계 heading=True
+32 1186 242 22	role=staticText label=체중 × 혈압 heading=True
+298 1185 72 26	role=other label=보통, 23일
+32 1236 338 220	role=other label=체중 × 혈압
+32 1236 84 18	role=staticText label=수축기 (mmHg)
+48 1407 8 14	role=staticText label=0
+41 1358 15 14	role=staticText label=50
+36 1308 20 14	role=staticText label=100
+36 1259 20 14	role=staticText label=150
+64 1418 7 13	role=staticText label=0
+147 1418 14 13	role=staticText label=20
+229 1418 14 13	role=staticText label=40
+312 1418 14 13	role=staticText label=60
+60 1439 45 16	role=staticText label=체중 (kg)
+16 1488 163 18	id=insights.correlations.disclaimer role=staticText label=상관관계일 뿐, 원인은 아니에요.
+191 1484 36 26	id=sources.correlations role=button label=출처 및 방법 actionable=True
+32 1534 338 44	role=button label=모든 측정값 보기, 기간 내 기록 30개 actionable=True
+45 788 312 44	id=hl.periodBar role=other label=기간 선택
+45 788 52 44	role=button label=일 actionable=True
+97 788 52 44	role=button label=주 actionable=True
+149 788 52 44	role=button label=월 actionable=True selected=True
+201 788 52 44	role=button label=6개월 actionable=True
+253 788 52 44	role=button label=연도 actionable=True
+305 788 52 44	role=button label=전체 데이터 actionable=True
+16 -520 63 50	text=혈압
+16 -520 63 50	text=혈압 lines=1
+16 -446 370 25	text=마지막 측정 lines=1
+32 -397 125 41	text=120/75 lines=1
+161 -379 45 18	text=mmHg lines=1
+264 -393 98 18	text=수축기 3.4 mmHg lines=1
+32 -349 142 18	text=11월 30일 월요일 오전 7:30 lines=1
+32 -323 247 18	text=계산값: 맥압 45 mmHg, 평균 동맥압 90 mmHg lines=1
+32 -295 31 18	text=1년 전 lines=1
+67 -292 78 14	text=126.4 mmHg lines=1
+149 -292 68 14	text=−4.8 mmHg lines=1
+32 -225 23 18	text=혈압 lines=1
+63 -222 57 14	text=ESH 2023 lines=1
+313 -225 49 18	text=정상 상위 lines=1
+32 -195 227 16	text=가정 측정값으로 정한 분류이며, 진단이 아니에요. lines=1
+32 -170 64 22	text=30일 평균 lines=1
+266 -167 104 18	text=122/78 mmHg lines=1
+32 -140 296 22	text=목표 범위 (90일) lines=1
+336 -137 34 18	text=72% lines=1
+32 -98 259 18	text=목표 범위: 수축기 120~129, 이완기 70~79 mmHg lines=1
+16 -40 370 19	text=수축기 lines=1
+48 -6 22 17	text=최소 lines=1
+42 14 35 20	text=118 lines=1
+41 36 36 14	text=mmHg lines=1
+143 -6 22 17	text=평균 lines=1
+136 14 35 20	text=122 lines=1
+135 36 36 14	text=mmHg lines=1
+237 -6 22 17	text=최대 lines=1
+231 14 35 20	text=126 lines=1
+230 36 36 14	text=mmHg lines=1
+326 -6 33 17	text=중앙값 lines=1
+325 14 35 20	text=122 lines=1
+324 36 36 14	text=mmHg lines=1
+16 83 370 19	text=이완기 lines=1
+48 118 22 17	text=최소 lines=1
+48 137 23 20	text=75 lines=1
+41 159 36 14	text=mmHg lines=1
+143 118 22 17	text=평균 lines=1
+142 137 23 20	text=78 lines=1
+135 159 36 14	text=mmHg lines=1
+237 118 22 17	text=최대 lines=1
+236 137 23 20	text=81 lines=1
+230 159 36 14	text=mmHg lines=1
+326 118 33 17	text=중앙값 lines=1
+331 137 23 20	text=78 lines=1
+324 159 36 14	text=mmHg lines=1
+32 214 338 22	text=추이 lines=1
+32 261 338 19	text=11월 1일~11월 30일 lines=1
+32 288 338 42	text=평소 범위: 117~126 mmHg. 오늘 값 120 mmHg, 범위 안이에요. lines=2
+46 338 31 16	text=수축기 lines=1
+105 338 31 16	text=이완기 lines=1
+32 362 38 14	text=mmHg lines=1
+41 553 15 14	text=60 lines=1
+41 510 15 14	text=80 lines=1
+36 467 20 14	text=100 lines=1
+37 424 20 14	text=120 lines=1
+36 381 20 14	text=140 lines=1
+138 564 43 18	text=11월 8일 lines=1
+212 564 48 18	text=11월 15일 lines=1
+285 564 50 18	text=11월 22일 lines=1
+32 642 92 18	text=2026년 11월 18일 lines=1
+32 662 73 22	text=고혈압 알림 lines=1
+32 686 338 55	text=이 알림은 30일씩 분석하는 시계에서 온 것이에요. HealthLog가 다시 평가하지 않으며, 알림이 없다고 해서 혈압이 정상이라는 뜻은 아니에요. lines=3
+46 749 23 18	text=출처 lines=1
+47 782 72 15	text=−3.4 mmHg lines=1
+121 779 53 19	text=전월 대비 lines=1
+178 841 28 22	text=고급 lines=1
+16 898 370 25	text=시간대별 lines=1
+32 947 23 18	text=아침 lines=1
+32 967 105 34	text=오전 4:00~오전 11:59 lines=2
+32 1003 64 20	text=128/82 lines=1
+98 1007 37 14	text=mmHg lines=1
+32 1025 53 18	text=측정 19회 lines=1
+32 1045 70 18	text=맥박 61 bpm lines=1
+149 947 11 18	text=낮 lines=1
+149 967 105 34	text=오후 12:00~오후 5:59 lines=2
+149 1003 90 22	text=측정 횟수 부족 lines=1
+149 1027 45 18	text=측정 2회 lines=1
+265 947 23 18	text=저녁 lines=1
+265 967 105 34	text=오후 6:00~오전 3:59 lines=2
+265 1003 64 20	text=122/79 lines=1
+331 1007 37 14	text=mmHg lines=1
+265 1025 53 18	text=측정 13회 lines=1
+265 1045 70 18	text=맥박 66 bpm lines=1
+32 1075 194 22	text=아침 빼기 저녁: +6/+3 mmHg. lines=1
+16 1137 370 25	text=관계 lines=1
+32 1186 242 22	text=체중 × 혈압 lines=1
+306 1189 56 18	text=보통, 23일 lines=1
+32 1236 84 18	text=수축기 (mmHg) lines=1
+48 1407 8 14	text=0 lines=1
+41 1358 15 14	text=50 lines=1
+36 1308 20 14	text=100 lines=1
+36 1259 20 14	text=150 lines=1
+64 1418 7 13	text=0 lines=1
+147 1418 14 13	text=20 lines=1
+229 1418 14 13	text=40 lines=1
+312 1418 14 13	text=60 lines=1
+60 1439 45 16	text=체중 (kg) lines=1
+16 1488 163 18	text=상관관계일 뿐, 원인은 아니에요. lines=1
+205 1488 23 18	text=출처 lines=1
+32 1535 105 22	text=모든 측정값 보기 lines=1
+32 1559 93 18	text=기간 내 기록 30개 lines=1
+64 799 14 22	text=일 lines=1
+116 801 15 18	text=W lines=1
+168 801 14 18	text=M lines=1
+215 801 23 18	text=6M lines=1
+272 799 14 22	text=년 lines=1
+317 799 28 22	text=전체 lines=1

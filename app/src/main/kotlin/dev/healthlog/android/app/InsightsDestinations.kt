@@ -11,6 +11,8 @@ import androidx.compose.ui.platform.LocalUriHandler
 import dev.healthlog.android.designsystem.HLNavigationPage
 import dev.healthlog.android.designsystem.HLPage
 import dev.healthlog.android.designsystem.HLSkeleton
+import dev.healthlog.android.designsystem.LocalDismiss
+import dev.healthlog.android.designsystem.LocalHlSheetStack
 import dev.healthlog.android.designsystem.Sheet
 import dev.healthlog.android.designsystem.pop
 import dev.healthlog.android.designsystem.rememberPageStore
@@ -42,6 +44,7 @@ import dev.healthlog.android.screens.insights.sub.SleepHypnogramServices
 import dev.healthlog.android.screens.insights.sub.SleepNightSource
 import dev.healthlog.android.screens.settings.WebArea
 import dev.healthlog.android.screens.settings.open
+import dev.healthlog.android.screens.settings.sub.SettingsHealthScoreScreen
 import dev.healthlog.android.stores.AppContainer
 import dev.healthlog.android.stores.AppRouter
 import dev.healthlog.android.stores.AuthStore
@@ -143,8 +146,8 @@ private fun metricRoutes(
         openRecord = { link ->
             when (link.kind) {
                 RelatedLink.Kind.medication -> { { path += MedicationDetailRoute(link.recordID) } }
-                RelatedLink.Kind.conditionEpisode -> record.openRelated(link, container, path)
-                // The chart marks nothing else.
+                RelatedLink.Kind.conditionEpisode, RelatedLink.Kind.document -> record.openRelated(link, container, path)
+                // The chart and the lab value under it lead nowhere else.
                 else -> null
             }
         },
@@ -173,10 +176,21 @@ internal fun insightsDoors(container: AppContainer): InsightsDoors {
         openMood = { router.selectInsightsSpecial(InsightsSpecialPage.mood) },
         openCycle = { push(WellbeingRoute.cycle) },
         openTimeline = { push(InsightsRoute.timeline) },
-        openMentalWellbeing = { push(WellbeingRoute.mentalWellbeing) },
-        openHealthScoreSettings = { router.openSettings(SettingsRoute.healthScore) },
+        mentalWellbeing = { MentalWellbeingInSheet(WellbeingRoute.mentalWellbeing, container) },
+        healthScoreSettings = { SettingsHealthScoreScreen(container, LocalDismiss.current) },
         openCustomization = { push(SettingsRoute.insightsCustomization) },
         openLabs = { openURL.open(WebArea.labs, container.configuredServer) },
+    )
+}
+
+/** The self-checks and their history as pages of the sheet they were opened in. */
+@Composable
+private fun MentalWellbeingInSheet(route: Any, container: AppContainer) {
+    val openURL = LocalUriHandler.current
+    val sheet = LocalHlSheetStack.current
+    WellbeingDestinations(
+        route, container, open = { next -> sheet?.pushPage { MentalWellbeingInSheet(next, container) } },
+        onFillInBrowser = { openURL.open(WebArea.mentalWellbeing, container.configuredServer) },
     )
 }
 

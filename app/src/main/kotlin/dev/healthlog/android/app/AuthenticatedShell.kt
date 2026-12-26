@@ -441,7 +441,7 @@ private fun healthRecordRoutes(container: AppContainer): HealthRecordRoutes {
 @Composable
 private fun WellbeingPage(route: Any, container: AppContainer, path: SnapshotStateList<Any>) {
     val openURL = LocalUriHandler.current
-    WellbeingDestinations(route, container, path, onFillInBrowser = { openURL.open(WebArea.mentalWellbeing, container.configuredServer) })
+    WellbeingDestinations(route, container, open = { path += it }, onFillInBrowser = { openURL.open(WebArea.mentalWellbeing, container.configuredServer) })
 }
 
 /** From the integrations. Its questions go to the phone the way the setup puts them. */

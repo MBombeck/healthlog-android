@@ -1,0 +1,336 @@
+# englishDark
+16 74 86 41	id=insights.page.header.title.pulse role=staticText label=Pulse heading=True
+342 74 44 44	id=insights.metric.info.pulse role=button label=About Pulse actionable=True
+16 142 370 20	role=staticText label=Last measurement heading=True
+32 186 45 41	role=staticText label=63
+81 204 31 18	role=staticText label=bpm
+292 186 78 22	role=other label=Delta to the previous period: -1.2 bpm
+32 235 155 14	role=staticText label=Monday, Nov 30 at 8:41 AM
+16 289 370 20	role=staticText label=Assessment heading=True
+16 317 370 42	id=insights.metric.assessment.failed role=staticText label=Couldn't load the assessment. Pull down to refresh.
+16 375 370 341	id=chart.card role=other
+32 391 338 18	role=staticText label=Trend heading=True
+32 434 338 15	id=chart.card.periodSummary role=staticText label=Nov 1 to Nov 30, Mean 64 bpm
+32 457 338 220	role=button label=Pulse trend value=Mean 64 bpm, min 58, max 68 actionable=True
+32 457 26 14	role=staticText label=bpm
+36 652 15 14	role=staticText label=50
+37 616 15 14	role=staticText label=55
+36 581 15 14	role=staticText label=60
+36 546 15 14	role=staticText label=65
+37 511 14 14	role=staticText label=70
+37 476 14 14	role=staticText label=75
+134 663 34 14	role=staticText label=Nov 8
+209 663 38 14	role=staticText label=Nov 15
+284 663 41 14	role=staticText label=Nov 22
+32 685 338 15	id=insights.metric.rangeDelta role=other label=−1.2 bpm vs. prior month
+16 732 370 399	id=insights.metric.pulse.intraday role=other
+32 748 338 18	role=staticText label=Your day's shape heading=True
+32 791 44 44	id=insights.metric.pulse.intraday.previous role=button label=Previous day actionable=True
+80 803 242 20	role=staticText label=Today heading=True
+326 791 44 44	id=insights.metric.pulse.intraday.next role=button label=Next day actionable=True
+32 843 199 14	id=insights.metric.pulse.intraday.coverage role=staticText label=Based on 354 readings across 11 h.
+32 865 338 220	role=other label=Your day's shape value=354 readings between 00:00 to 10:40. Resting reference 59 bpm.
+32 1093 60 22	id=sources.healthStatus role=button label=Sources and method actionable=True
+32 1155 338 50	id=insights.metric.pulse.ecgCrossLink role=button label=ECG recordings, 3 recordings on file. Latest device result: No signs of atrial fibrillation. actionable=True
+32 1238 338 44	role=button label=Show all measurements, No entries actionable=True
+45 788 312 44	id=hl.periodBar role=other label=Select time range
+45 788 52 44	role=button label=Day actionable=True
+97 788 52 44	role=button label=Week actionable=True
+149 788 52 44	role=button label=Month actionable=True selected=True
+201 788 52 44	role=button label=6 months actionable=True
+253 788 52 44	role=button label=Year actionable=True
+305 788 52 44	role=button label=All data actionable=True
+16 74 86 41	text=Pulse
+16 74 86 41	text=Pulse lines=1
+16 142 370 20	text=Last measurement lines=1
+32 186 45 41	text=63 lines=1
+81 204 31 18	text=bpm lines=1
+316 190 46 14	text=1.2 bpm lines=1
+32 235 155 14	text=Monday, Nov 30 at 8:41 AM lines=1
+16 289 370 20	text=Assessment lines=1
+16 317 370 42	text=Couldn't load the assessment. Pull down to refresh. lines=2
+32 391 338 18	text=Trend lines=1
+32 434 338 15	text=Nov 1 to Nov 30 lines=1
+32 457 26 14	text=bpm lines=1
+36 652 15 14	text=50 lines=1
+37 616 15 14	text=55 lines=1
+36 581 15 14	text=60 lines=1
+36 546 15 14	text=65 lines=1
+37 511 14 14	text=70 lines=1
+37 476 14 14	text=75 lines=1
+134 663 34 14	text=Nov 8 lines=1
+209 663 38 14	text=Nov 15 lines=1
+284 663 41 14	text=Nov 22 lines=1
+47 685 59 15	text=−1.2 bpm lines=1
+108 685 92 15	text=vs. prior month lines=1
+32 748 338 18	text=Your day's shape lines=1
+80 803 242 20	text=Today
+177 803 49 20	text=Today lines=1
+32 843 199 14	text=Based on 354 readings across 11 h. lines=1
+32 865 26 14	text=bpm lines=1
+55 988 40 13	text=Resting lines=1
+36 1027 15 14	text=50 lines=1
+36 990 15 14	text=60 lines=1
+37 953 14 14	text=70 lines=1
+36 917 15 14	text=80 lines=1
+138 1071 47 14	text=6:00 AM lines=1
+217 1071 51 14	text=12:00 PM lines=1
+295 1071 46 14	text=6:00 PM lines=1
+46 1097 46 14	text=Sources lines=1
+70 1155 110 18	text=ECG recordings lines=1
+70 1175 277 30	text=3 recordings on file. Latest device result: No signs of atrial fibrillation. lines=2
+32 1243 167 18	text=Show all measurements lines=1
+32 1263 58 14	text=No entries lines=1
+66 801 11 18	text=D lines=1
+116 801 15 18	text=W lines=1
+168 801 14 18	text=M lines=1
+215 801 23 18	text=6M lines=1
+274 801 10 18	text=Y lines=1
+322 801 18 18	text=All lines=1
+# germanLargestFont
+16 74 82 49	id=insights.page.header.title.pulse role=staticText label=Puls heading=True
+322 131 64 64	id=insights.metric.info.pulse role=button label=Info zu Puls actionable=True
+16 219 370 35	role=staticText label=Letzte Messung heading=True
+32 278 54 49	role=staticText label=63
+90 292 52 32	role=staticText label=bpm
+32 331 126 37	role=other label=Delta zum vorherigen Zeitraum: -1,2 bpm
+32 376 244 29	role=staticText label=Montag, 30. Nov., 08:41
+16 445 370 35	role=staticText label=Einschätzung heading=True
+16 487 370 148	id=insights.metric.assessment.failed role=staticText label=Einschätzung konnte nicht geladen werden. Zum Aktualisieren nach unten ziehen.
+16 651 370 416	id=chart.card role=other
+32 667 88 32	role=staticText label=Verlauf heading=True
+32 724 338 30	id=chart.card.periodSummary role=staticText label=1. Nov. bis 30. Nov., Ø 64 bpm
+32 761 338 220	role=button label=Puls Verlauf value=Mittel 64 bpm, Min 58, Max 68 actionable=True
+32 761 49 29	role=staticText label=bpm
+36 934 28 29	role=staticText label=50
+36 876 29 29	role=staticText label=60
+38 817 27 29	role=staticText label=70
+155 953 70 29	role=staticText label=9. Nov.
+286 953 84 29	role=staticText label=23. Nov.
+32 989 338 61	id=insights.metric.rangeDelta role=other label=−1,2 bpm ggü. Vormonat
+16 1083 370 494	id=insights.metric.pulse.intraday role=other
+32 1099 304 32	role=staticText label=Der Verlauf deines Tages heading=True
+32 1155 64 64	id=insights.metric.pulse.intraday.previous role=button label=Vorheriger Tag actionable=True
+100 1170 202 35	role=staticText label=Heute heading=True
+306 1155 64 64	id=insights.metric.pulse.intraday.next role=button label=Nächster Tag actionable=True
+32 1227 338 61	id=insights.metric.pulse.intraday.coverage role=staticText label=Basierend auf 354 Messungen über 11 Std.
+32 1296 338 220	role=other label=Der Verlauf deines Tages value=354 Messungen zwischen 00:00 bis 10:40. Ruhe-Referenz 59 bpm.
+32 1524 105 37	id=sources.healthStatus role=button label=Quellen und Methode actionable=True
+32 1601 338 196	id=insights.metric.pulse.ecgCrossLink role=button label=EKG-Aufzeichnungen, 3 Aufzeichnungen vorhanden. Letztes Geräte-Ergebnis: Keine Anzeichen von Vorhofflimmern. actionable=True
+32 1829 338 63	role=button label=Alle Messungen anzeigen, Keine Einträge actionable=True
+147 789 107 35	role=button label=Zeitraum value=Monat actionable=True
+16 74 82 49	text=Puls
+16 74 82 49	text=Puls lines=1
+16 219 370 35	text=Letzte Messung lines=1
+32 278 54 49	text=63 lines=1
+90 292 52 32	text=bpm lines=1
+66 335 84 29	text=1,2 bpm lines=1
+32 376 244 29	text=Montag, 30. Nov., 08:41 lines=1
+16 445 370 35	text=Einschätzung lines=1
+16 487 370 148	text=Einschätzung konnte nicht geladen werden. Zum Aktualisieren nach unten ziehen. lines=4
+32 667 88 32	text=Verlauf lines=1
+32 724 338 30	text=1. Nov. bis 30. Nov. lines=1
+32 761 49 29	text=bpm lines=1
+36 934 28 29	text=50 lines=1
+36 876 29 29	text=60 lines=1
+38 817 27 29	text=70 lines=1
+155 953 70 29	text=9. Nov. lines=1
+286 953 84 29	text=23. Nov. lines=1
+59 989 108 30	text=−1,2 bpm lines=1
+32 1021 158 30	text=ggü. Vormonat lines=1
+32 1099 304 32	text=Der Verlauf deines Tages lines=1
+100 1170 202 35	text=Heute
+162 1170 79 35	text=Heute lines=1
+32 1227 338 61	text=Basierend auf 354 Messungen über 11 Std. lines=2
+32 1296 49 29	text=bpm lines=1
+69 1401 50 26	text=Ruhe lines=1
+36 1441 28 29	text=50 lines=1
+36 1411 29 29	text=60 lines=1
+38 1380 27 29	text=70 lines=1
+36 1349 29 29	text=80 lines=1
+148 1487 63 29	text=06:00 lines=1
+299 1487 57 29	text=18:00 lines=1
+58 1528 79 29	text=Quellen lines=1
+32 1638 259 32	text=EKG-Aufzeichnungen lines=1
+32 1672 307 125	text=3 Aufzeichnungen vorhanden. Letztes Geräte-Ergebnis: Keine Anzeichen von Vorhofflimmern. lines=4
+32 1829 305 32	text=Alle Messungen anzeigen lines=1
+32 1863 149 29	text=Keine Einträge lines=1
+147 789 79 35	text=Monat lines=1
+# germanLight
+16 74 67 41	id=insights.page.header.title.pulse role=staticText label=Puls heading=True
+342 74 44 44	id=insights.metric.info.pulse role=button label=Info zu Puls actionable=True
+16 142 370 20	role=staticText label=Letzte Messung heading=True
+32 186 45 41	role=staticText label=63
+81 204 31 18	role=staticText label=bpm
+292 186 78 22	role=other label=Delta zum vorherigen Zeitraum: -1,2 bpm
+32 235 135 14	role=staticText label=Montag, 30. Nov., 08:41
+16 289 370 20	role=staticText label=Einschätzung heading=True
+16 317 370 42	id=insights.metric.assessment.failed role=staticText label=Einschätzung konnte nicht geladen werden. Zum Aktualisieren nach unten ziehen.
+16 375 370 341	id=chart.card role=other
+32 391 338 18	role=staticText label=Verlauf heading=True
+32 434 338 15	id=chart.card.periodSummary role=staticText label=1. Nov. bis 30. Nov., Ø 64 bpm
+32 457 338 220	role=button label=Puls Verlauf value=Mittel 64 bpm, Min 58, Max 68 actionable=True
+32 457 26 14	role=staticText label=bpm
+36 652 15 14	role=staticText label=50
+37 616 15 14	role=staticText label=55
+36 581 15 14	role=staticText label=60
+36 546 15 14	role=staticText label=65
+37 511 14 14	role=staticText label=70
+37 476 14 14	role=staticText label=75
+145 663 40 14	role=staticText label=9. Nov.
+220 663 45 14	role=staticText label=16. Nov.
+294 663 47 14	role=staticText label=23. Nov.
+32 685 338 15	id=insights.metric.rangeDelta role=other label=−1,2 bpm ggü. Vormonat
+16 732 370 399	id=insights.metric.pulse.intraday role=other
+32 748 338 18	role=staticText label=Der Verlauf deines Tages heading=True
+32 791 44 44	id=insights.metric.pulse.intraday.previous role=button label=Vorheriger Tag actionable=True
+80 803 242 20	role=staticText label=Heute heading=True
+326 791 44 44	id=insights.metric.pulse.intraday.next role=button label=Nächster Tag actionable=True
+32 843 240 14	id=insights.metric.pulse.intraday.coverage role=staticText label=Basierend auf 354 Messungen über 11 Std.
+32 865 338 220	role=other label=Der Verlauf deines Tages value=354 Messungen zwischen 00:00 bis 10:40. Ruhe-Referenz 59 bpm.
+32 1093 57 22	id=sources.healthStatus role=button label=Quellen und Methode actionable=True
+32 1155 338 50	id=insights.metric.pulse.ecgCrossLink role=button label=EKG-Aufzeichnungen, 3 Aufzeichnungen vorhanden. Letztes Geräte-Ergebnis: Keine Anzeichen von Vorhofflimmern. actionable=True
+32 1238 338 44	role=button label=Alle Messungen anzeigen, Keine Einträge actionable=True
+45 788 312 44	id=hl.periodBar role=other label=Zeitraum auswählen
+45 788 52 44	role=button label=Tag actionable=True
+97 788 52 44	role=button label=Woche actionable=True
+149 788 52 44	role=button label=Monat actionable=True selected=True
+201 788 52 44	role=button label=6 Monate actionable=True
+253 788 52 44	role=button label=Jahr actionable=True
+305 788 52 44	role=button label=Alle Daten actionable=True
+16 74 67 41	text=Puls
+16 74 67 41	text=Puls lines=1
+16 142 370 20	text=Letzte Messung lines=1
+32 186 45 41	text=63 lines=1
+81 204 31 18	text=bpm lines=1
+316 190 46 14	text=1,2 bpm lines=1
+32 235 135 14	text=Montag, 30. Nov., 08:41 lines=1
+16 289 370 20	text=Einschätzung lines=1
+16 317 370 42	text=Einschätzung konnte nicht geladen werden. Zum Aktualisieren nach unten ziehen. lines=2
+32 391 338 18	text=Verlauf lines=1
+32 434 338 15	text=1. Nov. bis 30. Nov. lines=1
+32 457 26 14	text=bpm lines=1
+36 652 15 14	text=50 lines=1
+37 616 15 14	text=55 lines=1
+36 581 15 14	text=60 lines=1
+36 546 15 14	text=65 lines=1
+37 511 14 14	text=70 lines=1
+37 476 14 14	text=75 lines=1
+145 663 40 14	text=9. Nov. lines=1
+220 663 45 14	text=16. Nov. lines=1
+294 663 47 14	text=23. Nov. lines=1
+47 685 59 15	text=−1,2 bpm lines=1
+108 685 89 15	text=ggü. Vormonat lines=1
+32 748 338 18	text=Der Verlauf deines Tages lines=1
+80 803 242 20	text=Heute
+177 803 48 20	text=Heute lines=1
+32 843 240 14	text=Basierend auf 354 Messungen über 11 Std. lines=1
+32 865 26 14	text=bpm lines=1
+55 988 27 13	text=Ruhe lines=1
+36 1027 15 14	text=50 lines=1
+36 990 15 14	text=60 lines=1
+37 953 14 14	text=70 lines=1
+36 917 15 14	text=80 lines=1
+138 1071 34 14	text=06:00 lines=1
+217 1071 31 14	text=12:00 lines=1
+295 1071 31 14	text=18:00 lines=1
+46 1097 43 14	text=Quellen lines=1
+70 1155 151 18	text=EKG-Aufzeichnungen lines=1
+70 1175 277 30	text=3 Aufzeichnungen vorhanden. Letztes Geräte-Ergebnis: Keine Anzeichen von Vorhofflimmern. lines=2
+32 1243 181 18	text=Alle Messungen anzeigen lines=1
+32 1263 81 14	text=Keine Einträge lines=1
+66 801 10 18	text=T lines=1
+116 801 15 18	text=W lines=1
+168 801 14 18	text=M lines=1
+215 801 23 18	text=6M lines=1
+275 801 9 18	text=J lines=1
+318 801 27 18	text=Alle lines=1
+# koreanLight
+16 74 63 50	id=insights.page.header.title.pulse role=staticText label=맥박 heading=True
+342 74 44 44	id=insights.metric.info.pulse role=button label=맥박 정보 actionable=True
+16 148 370 25	role=staticText label=마지막 측정 heading=True
+32 196 45 41	role=staticText label=63
+81 214 31 18	role=staticText label=bpm
+292 196 78 22	role=other label=이전 기간 대비 변화: -1.2 bpm
+32 245 140 18	role=staticText label=11월 30일 월요일 오전 8:41
+16 303 370 25	role=staticText label=평가 heading=True
+16 336 370 47	id=insights.metric.assessment.failed role=staticText label=평가를 불러오지 못했어요. 아래로 당겨 새로고침해 주세요.
+16 399 370 352	id=chart.card role=other
+32 415 338 22	role=staticText label=추이 heading=True
+32 461 338 19	id=chart.card.periodSummary role=staticText label=11월 1일~11월 30일, 평균 64 bpm
+32 488 338 220	role=button label=맥박 추세 value=평균 64 bpm, 최소 58, 최대 68 actionable=True
+32 488 26 14	role=staticText label=bpm
+36 679 15 14	role=staticText label=50
+37 645 15 14	role=staticText label=55
+36 610 15 14	role=staticText label=60
+36 576 15 14	role=staticText label=65
+37 542 14 14	role=staticText label=70
+37 507 14 14	role=staticText label=75
+134 690 43 18	role=staticText label=11월 8일
+209 690 48 18	role=staticText label=11월 15일
+284 690 50 18	role=staticText label=11월 22일
+32 716 338 19	id=insights.metric.rangeDelta role=other label=−1.2 bpm 전월 대비
+16 767 370 410	id=insights.metric.pulse.intraday role=other
+32 783 338 22	role=staticText label=내 하루의 흐름 heading=True
+32 829 44 44	id=insights.metric.pulse.intraday.previous role=button label=이전 날짜 actionable=True
+80 839 242 25	role=staticText label=오늘 heading=True
+326 829 44 44	id=insights.metric.pulse.intraday.next role=button label=다음 날짜 actionable=True
+32 881 161 18	id=insights.metric.pulse.intraday.coverage role=staticText label=11시간 동안 측정값 354개 기준.
+32 907 338 220	role=other label=내 하루의 흐름 value=00:00~10:40 사이 측정값 354개. 안정 시 기준 59 bpm.
+32 1135 36 26	id=sources.healthStatus role=button label=출처 및 방법 actionable=True
+32 1201 338 44	id=insights.metric.pulse.ecgCrossLink role=button label=심전도 기록, 보관된 기록 3건. 최근 기기 결과: 심방세동 징후 없음. actionable=True
+32 1277 338 44	role=button label=모든 측정값 보기, 기록 없음 actionable=True
+45 788 312 44	id=hl.periodBar role=other label=기간 선택
+45 788 52 44	role=button label=일 actionable=True
+97 788 52 44	role=button label=주 actionable=True
+149 788 52 44	role=button label=월 actionable=True selected=True
+201 788 52 44	role=button label=6개월 actionable=True
+253 788 52 44	role=button label=연도 actionable=True
+305 788 52 44	role=button label=전체 데이터 actionable=True
+16 74 63 50	text=맥박
+16 74 63 50	text=맥박 lines=1
+16 148 370 25	text=마지막 측정 lines=1
+32 196 45 41	text=63 lines=1
+81 214 31 18	text=bpm lines=1
+316 200 46 14	text=1.2 bpm lines=1
+32 245 140 18	text=11월 30일 월요일 오전 8:41 lines=1
+16 303 370 25	text=평가 lines=1
+16 336 370 47	text=평가를 불러오지 못했어요. 아래로 당겨 새로고침해 주세요. lines=2
+32 415 338 22	text=추이 lines=1
+32 461 338 19	text=11월 1일~11월 30일 lines=1
+32 488 26 14	text=bpm lines=1
+36 679 15 14	text=50 lines=1
+37 645 15 14	text=55 lines=1
+36 610 15 14	text=60 lines=1
+36 576 15 14	text=65 lines=1
+37 542 14 14	text=70 lines=1
+37 507 14 14	text=75 lines=1
+134 690 43 18	text=11월 8일 lines=1
+209 690 48 18	text=11월 15일 lines=1
+284 690 50 18	text=11월 22일 lines=1
+47 719 59 15	text=−1.2 bpm lines=1
+108 716 53 19	text=전월 대비 lines=1
+32 783 338 22	text=내 하루의 흐름 lines=1
+80 839 242 25	text=오늘
+185 839 32 25	text=오늘 lines=1
+32 881 161 18	text=11시간 동안 측정값 354개 기준. lines=1
+32 907 26 14	text=bpm lines=1
+55 1024 34 16	text=안정 시 lines=1
+36 1066 15 14	text=50 lines=1
+36 1030 15 14	text=60 lines=1
+37 994 14 14	text=70 lines=1
+36 958 15 14	text=80 lines=1
+138 1109 52 18	text=오전 6:00 lines=1
+217 1109 57 18	text=오후 12:00 lines=1
+295 1109 52 18	text=오후 6:00 lines=1
+46 1139 23 18	text=출처 lines=1
+70 1202 73 22	text=심전도 기록 lines=1
+70 1226 269 18	text=보관된 기록 3건. 최근 기기 결과: 심방세동 징후 없음. lines=1
+32 1278 105 22	text=모든 측정값 보기 lines=1
+32 1302 48 18	text=기록 없음 lines=1
+64 799 14 22	text=일 lines=1
+116 801 15 18	text=W lines=1
+168 801 14 18	text=M lines=1
+215 801 23 18	text=6M lines=1
+272 799 14 22	text=년 lines=1
+317 799 28 22	text=전체 lines=1

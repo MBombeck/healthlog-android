@@ -19,6 +19,7 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.statusBars
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.runtime.compositionLocalOf
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -180,6 +181,11 @@ private fun BarRow(modifier: Modifier, title: @Composable () -> Unit, leading: @
 /** The cross at the leading edge of a page, see `close` of [HLNavigationPage]. */
 class HLPageClose(val label: String, val identifier: String, val isEnabled: Boolean = true, val action: () -> Unit)
 
+/** Where the bar of an [HLNavigationPage] stands inside a sheet: in the row of the sheet's own bar. Null on a page of the app. */
+internal class HLSheetBarPlace(val topInset: Dp, val rowTop: Dp, val height: Dp)
+
+internal val LocalHLSheetBarPlace = compositionLocalOf<HLSheetBarPlace?> { null }
+
 /**
  * A page pushed onto a stack: the bar of `NavigationStack` with the back button,
  * the inline title if the page has one, and the page's actions
@@ -199,21 +205,22 @@ fun HLNavigationPage(
     close: HLPageClose? = null,
     content: @Composable () -> Unit,
 ) = HLGlassScope {
-    val top = WindowInsets.statusBars.asPaddingValues().calculateTopPadding()
+    val place = LocalHLSheetBarPlace.current
+    val top = place?.topInset ?: WindowInsets.statusBars.asPaddingValues().calculateTopPadding()
     val isTopPage = LocalIsTopPage.current
     val head = remember(pushedHead != null) { if (pushedHead != null) HLPushedPageHead() else null }
     val hasBar = onBack != null || close != null || title != null || actions.items.isNotEmpty() || trailing != null
     Box(modifier.fillMaxSize().hlScreenBackground()) {
         HLGlassContent {
             CompositionLocalProvider(LocalHLPushedPageHead provides head) {
-                SafeArea(top = top + if (hasBar) NavigationBarMetrics.pageHeight else 0.dp, content = content)
+                SafeArea(top = top + if (hasBar) place?.height ?: NavigationBarMetrics.pageHeight else 0.dp, content = content)
             }
         }
         if (hasBar) {
             NavigationBar(
                 title = title ?: pushedHead.takeIf { head?.namesPage() == true },
                 titleRole = if (title == null) HLTextRole.areaHeader else null,
-                rowTop = NavigationBarMetrics.pageTop,
+                rowTop = place?.rowTop ?: NavigationBarMetrics.pageTop,
                 topInset = top,
                 leading = when {
                     close != null -> {

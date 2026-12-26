@@ -46,12 +46,12 @@ fun WellbeingStack(container: AppContainer, route: WellbeingRoute?, onFillInBrow
         path,
         root = {
             if (route != null) {
-                WellbeingDestinations(route, container, path, onFillInBrowser)
+                WellbeingDestinations(route, container, { path += it }, onFillInBrowser)
             } else {
                 InsightsMoodPage(container, LocalDismiss.current, onShowFullHistory = { path += WellbeingRoute.moodHistory }, onLogMood = { container.appRouter.requestMoodQuickEntry() }, onCustomize = {})
             }
         },
-        destination = { WellbeingDestinations(it, container, path, onFillInBrowser) },
+        destination = { WellbeingDestinations(it, container, { next -> path += next }, onFillInBrowser) },
     )
     val undo = container.undoCoordinator
     HLUndoToastSlot(undo.current, { it.message }, { it.ttl.toInt() }, onUndo = { Task { undo.performUndo() } }, onDismiss = { undo.dismiss() })

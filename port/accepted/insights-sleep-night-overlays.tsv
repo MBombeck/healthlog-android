@@ -1,0 +1,336 @@
+# englishDark
+16 80 202 41	id=insights.page.header.title.hypnogram role=staticText label=Sleep stages heading=True
+342 80 44 44	id=sleep.hypnogram.info role=button label=About Sleep stages actionable=True
+16 140 44 44	role=button label=Previous night actionable=True
+64 152 274 20	role=staticText label=Nov 30, 2026 heading=True
+342 140 44 44	role=button label=Next night actionable=True
+32 224 165 37	role=other label=Time in bed 7 h 40 min
+205 224 165 37	role=other label=Bedtime 11:00 PM
+32 284 165 37	role=other label=Awake 7 min
+205 284 165 37	role=other label=Awakenings 1
+32 341 338 56	id=sleep.night.rating role=other
+32 353 338 44	id=sleep.rating.faces role=other label=Sleep quality
+32 353 61 44	id=sleep.rating.face.5 role=button label=Very good actionable=True
+101 353 61 44	id=sleep.rating.face.4 role=button label=Good actionable=True
+170 353 61 44	id=sleep.rating.face.3 role=button label=Fair actionable=True
+239 353 61 44	id=sleep.rating.face.2 role=button label=Poor actionable=True
+309 353 61 44	id=sleep.rating.face.1 role=button label=Very poor actionable=True
+16 437 370 20	role=staticText label=Hypnogram heading=True
+32 481 338 220	role=other label=Sleep stages value=9 sleep stages from 11:00 PM to 6:40 AM
+44 656 30 14	role=staticText label=Deep
+46 615 27 14	role=staticText label=Core
+48 575 25 14	role=staticText label=REM
+36 535 37 14	role=staticText label=Awake
+38 494 35 14	role=staticText label=In bed
+120 687 52 14	role=staticText label=12:00 AM
+196 687 47 14	role=staticText label=2:00 AM
+272 687 47 14	role=staticText label=4:00 AM
+32 713 111 14	role=staticText label=Lines over the night
+32 736 211 68	id=sleep.overlay.switches role=other label=Lines over the night
+32 736 172 32	id=sleep.overlay.pulse role=button label=Pulse 47 to 61 bpm actionable=True selected=True
+32 772 211 32	id=sleep.overlay.respiration role=button label=Breathing 13 to 15 br/min actionable=True selected=True
+32 812 72 14	role=staticText label=For the night
+32 834 338 40	id=sleep.overlay.nightValues role=other
+32 834 338 18	role=staticText label=HRV, 46.0 ms
+32 856 338 18	role=staticText label=Skin temp., 0.2 °C
+32 922 338 18	role=staticText label=Deep, 1 h 16 min
+32 948 338 18	role=staticText label=Core, 4 h 33 min
+32 974 338 18	role=staticText label=REM, 1 h 32 min
+32 1000 338 18	role=staticText label=In bed, 12 min
+32 1026 338 18	role=staticText label=Awake, 7 min
+32 1052 60 22	id=sources.sleepRhythm role=button label=Sources and method actionable=True
+16 62 44 44	id=BackButton role=button label=Back actionable=True
+16 80 202 41	text=Sleep stages
+16 80 202 41	text=Sleep stages lines=1
+64 152 274 20	text=Nov 30, 2026
+146 152 32 20	text=Nov lines=1
+183 152 27 20	text=30, lines=1
+213 152 43 20	text=2026 lines=1
+81 224 67 14	text=Time in bed lines=1
+71 240 88 20	text=7 h 40 min lines=1
+264 224 47 14	text=Bedtime lines=1
+248 240 79 20	text=11:00 PM lines=1
+96 284 38 14	text=Awake lines=1
+91 301 47 20	text=7 min lines=1
+253 284 69 14	text=Awakenings lines=1
+282 301 12 20	text=1 lines=1
+16 437 370 20	text=Hypnogram lines=1
+44 656 30 14	text=Deep lines=1
+46 615 27 14	text=Core lines=1
+48 575 25 14	text=REM lines=1
+36 535 37 14	text=Awake lines=1
+38 494 35 14	text=In bed lines=1
+120 687 52 14	text=12:00 AM lines=1
+196 687 47 14	text=2:00 AM lines=1
+272 687 47 14	text=4:00 AM lines=1
+32 713 111 14	text=Lines over the night lines=1
+62 743 130 18	text=Pulse 47 to 61 bpm lines=1
+62 779 169 18	text=Breathing 13 to 15 br/min lines=1
+32 812 72 14	text=For the night lines=1
+32 834 31 18	text=HRV lines=1
+311 834 59 18	text=46.0 ms lines=1
+32 856 75 18	text=Skin temp. lines=1
+325 856 45 18	text=0.2 °C lines=1
+56 922 230 18	text=Deep lines=1
+294 922 76 18	text=1 h 16 min lines=1
+56 948 230 18	text=Core lines=1
+294 948 76 18	text=4 h 33 min lines=1
+56 974 230 18	text=REM lines=1
+294 974 76 18	text=1 h 32 min lines=1
+56 1000 257 18	text=In bed lines=1
+321 1000 49 18	text=12 min lines=1
+56 1026 266 18	text=Awake lines=1
+330 1026 40 18	text=7 min lines=1
+46 1056 46 14	text=Sources lines=1
+# germanLargestFont
+16 -301 261 49	id=insights.page.header.title.hypnogram role=staticText label=Schlafphasen heading=True
+322 -244 64 64	id=sleep.hypnogram.info role=button label=Info zu Schlafphasen actionable=True
+16 -164 64 64	role=button label=Vorherige Nacht actionable=True
+84 -149 234 35	role=staticText label=30. Nov. 2026 heading=True
+322 -164 64 64	role=button label=Nächste Nacht actionable=True
+32 -60 165 103	role=other label=Zeit im Bett 7 Std. 40 Min.
+205 -60 165 103	role=other label=Schlafenszeit 23:00
+32 67 165 65	role=other label=Wach 7 Min.
+205 67 165 65	role=other label=Aufwachen 1
+32 153 338 87	id=sleep.night.rating role=other
+32 165 338 75	id=sleep.rating.faces role=other label=Schlafqualität
+32 165 61 75	id=sleep.rating.face.5 role=button label=Sehr gut actionable=True
+101 165 61 75	id=sleep.rating.face.4 role=button label=Gut actionable=True
+170 165 61 75	id=sleep.rating.face.3 role=button label=Mittelmäßig actionable=True
+239 165 61 75	id=sleep.rating.face.2 role=button label=Schlecht actionable=True
+309 165 61 75	id=sleep.rating.face.1 role=button label=Sehr schlecht actionable=True
+16 280 370 35	role=staticText label=Hypnogramm heading=True
+32 339 338 220	role=other label=Schlafphasen value=9 Schlafphasen von 23:00 bis 06:40
+70 493 40 29	role=staticText label=Tief
+62 455 48 29	role=staticText label=Kern
+60 418 49 29	role=staticText label=REM
+50 380 59 29	role=staticText label=Wach
+36 343 74 29	role=staticText label=Im Bett
+151 530 63 29	role=staticText label=00:00
+285 530 64 29	role=staticText label=04:00
+32 571 222 29	role=staticText label=Linien über der Nacht
+32 607 271 85	id=sleep.overlay.switches role=other label=Linien über der Nacht
+32 607 271 40	id=sleep.overlay.pulse role=button label=Puls 47 bis 61 bpm actionable=True selected=True
+32 652 116 40	id=sleep.overlay.respiration role=button label=Atmung actionable=True
+32 700 138 29	role=staticText label=Für die Nacht
+32 737 338 137	id=sleep.overlay.nightValues role=other
+32 737 338 67	role=staticText label=HRV, 46,0 ms
+32 807 338 67	role=staticText label=Hauttemp., 0,2 °C
+32 922 338 32	role=staticText label=Tief, 1 Std. 16 Min.
+32 962 338 32	role=staticText label=Kern, 4 Std. 33 Min.
+32 1003 338 32	role=staticText label=REM, 1 Std. 32 Min.
+32 1043 338 32	role=staticText label=Im Bett, 12 Min.
+32 1083 338 32	role=staticText label=Wach, 7 Min.
+32 1124 105 37	id=sources.sleepRhythm role=button label=Quellen und Methode actionable=True
+111 67 179 35	role=staticText label=Schlafphasen heading=True
+16 62 44 44	id=BackButton role=button label=Zurück actionable=True
+16 -301 261 49	text=Schlafphasen
+16 -301 261 49	text=Schlafphasen lines=1
+84 -149 234 35	text=30. Nov. 2026
+109 -149 42 35	text=30. lines=1
+159 -149 58 35	text=Nov. lines=1
+223 -149 70 35	text=2026 lines=1
+53 -60 123 28	text=Zeit im Bett lines=1
+32 -29 165 72	text=7 Std. 40 Min. lines=2
+215 -60 145 28	text=Schlafenszeit lines=1
+245 -29 85 35	text=23:00 lines=1
+84 67 61 28	text=Wach lines=1
+71 98 87 35	text=7 Min. lines=1
+226 67 123 28	text=Aufwachen lines=1
+278 98 19 35	text=1 lines=1
+16 280 370 35	text=Hypnogramm lines=1
+70 493 40 29	text=Tief lines=1
+62 455 48 29	text=Kern lines=1
+60 418 49 29	text=REM lines=1
+50 380 59 29	text=Wach lines=1
+36 343 74 29	text=Im Bett lines=1
+151 530 63 29	text=00:00 lines=1
+285 530 64 29	text=04:00 lines=1
+32 571 222 29	text=Linien über der Nacht lines=1
+75 611 216 32	text=Puls 47 bis 61 bpm lines=1
+44 656 92 32	text=Atmung lines=1
+32 700 138 29	text=Für die Nacht lines=1
+32 737 53 32	text=HRV lines=1
+32 771 102 32	text=46,0 ms lines=1
+32 807 124 32	text=Hauttemp. lines=1
+32 842 78 32	text=0,2 °C lines=1
+72 922 119 32	text=Tief lines=1
+199 922 171 32	text=1 Std. 16 Min. lines=1
+72 962 119 32	text=Kern lines=1
+199 962 171 32	text=4 Std. 33 Min. lines=1
+72 1003 119 32	text=REM lines=1
+199 1003 171 32	text=1 Std. 32 Min. lines=1
+72 1043 197 32	text=Im Bett lines=1
+277 1043 93 32	text=12 Min. lines=1
+72 1083 214 32	text=Wach lines=1
+294 1083 76 32	text=7 Min. lines=1
+58 1128 79 29	text=Quellen lines=1
+111 67 179 35	text=Schlafphasen lines=1
+# germanLight
+16 80 215 41	id=insights.page.header.title.hypnogram role=staticText label=Schlafphasen heading=True
+342 80 44 44	id=sleep.hypnogram.info role=button label=Info zu Schlafphasen actionable=True
+16 140 44 44	role=button label=Vorherige Nacht actionable=True
+64 152 274 20	role=staticText label=30. Nov. 2026 heading=True
+342 140 44 44	role=button label=Nächste Nacht actionable=True
+32 224 165 37	role=other label=Zeit im Bett 7 Std. 40 Min.
+205 224 165 37	role=other label=Schlafenszeit 23:00
+32 284 165 37	role=other label=Wach 7 Min.
+205 284 165 37	role=other label=Aufwachen 1
+32 341 338 56	id=sleep.night.rating role=other
+32 353 338 44	id=sleep.rating.faces role=other label=Schlafqualität
+32 353 61 44	id=sleep.rating.face.5 role=button label=Sehr gut actionable=True
+101 353 61 44	id=sleep.rating.face.4 role=button label=Gut actionable=True
+170 353 61 44	id=sleep.rating.face.3 role=button label=Mittelmäßig actionable=True
+239 353 61 44	id=sleep.rating.face.2 role=button label=Schlecht actionable=True
+309 353 61 44	id=sleep.rating.face.1 role=button label=Sehr schlecht actionable=True
+16 437 370 20	role=staticText label=Hypnogramm heading=True
+32 481 338 220	role=other label=Schlafphasen value=9 Schlafphasen von 23:00 bis 06:40
+53 656 22 14	role=staticText label=Tief
+49 615 26 14	role=staticText label=Kern
+50 575 25 14	role=staticText label=REM
+44 535 32 14	role=staticText label=Wach
+36 494 40 14	role=staticText label=Im Bett
+122 687 34 14	role=staticText label=00:00
+197 687 33 14	role=staticText label=02:00
+273 687 34 14	role=staticText label=04:00
+32 713 122 14	role=staticText label=Linien über der Nacht
+32 736 206 68	id=sleep.overlay.switches role=other label=Linien über der Nacht
+32 736 171 32	id=sleep.overlay.pulse role=button label=Puls 47 bis 61 bpm actionable=True selected=True
+32 772 206 32	id=sleep.overlay.respiration role=button label=Atmung 13 bis 15 br/min actionable=True selected=True
+32 812 76 14	role=staticText label=Für die Nacht
+32 834 338 40	id=sleep.overlay.nightValues role=other
+32 834 338 18	role=staticText label=HRV, 46,0 ms
+32 856 338 18	role=staticText label=Hauttemp., 0,2 °C
+32 922 338 18	role=staticText label=Tief, 1 Std. 16 Min.
+32 948 338 18	role=staticText label=Kern, 4 Std. 33 Min.
+32 974 338 18	role=staticText label=REM, 1 Std. 32 Min.
+32 1000 338 18	role=staticText label=Im Bett, 12 Min.
+32 1026 338 18	role=staticText label=Wach, 7 Min.
+32 1052 57 22	id=sources.sleepRhythm role=button label=Quellen und Methode actionable=True
+16 62 44 44	id=BackButton role=button label=Zurück actionable=True
+16 80 215 41	text=Schlafphasen
+16 80 215 41	text=Schlafphasen lines=1
+64 152 274 20	text=30. Nov. 2026
+144 152 27 20	text=30. lines=1
+175 152 37 20	text=Nov. lines=1
+216 152 43 20	text=2026 lines=1
+82 224 66 14	text=Zeit im Bett lines=1
+58 240 114 20	text=7 Std. 40 Min. lines=1
+249 224 78 14	text=Schlafenszeit lines=1
+262 240 51 20	text=23:00 lines=1
+98 284 32 14	text=Wach lines=1
+89 301 52 20	text=7 Min. lines=1
+255 284 66 14	text=Aufwachen lines=1
+282 301 12 20	text=1 lines=1
+16 437 370 20	text=Hypnogramm lines=1
+53 656 22 14	text=Tief lines=1
+49 615 26 14	text=Kern lines=1
+50 575 25 14	text=REM lines=1
+44 535 32 14	text=Wach lines=1
+36 494 40 14	text=Im Bett lines=1
+122 687 34 14	text=00:00 lines=1
+197 687 33 14	text=02:00 lines=1
+273 687 34 14	text=04:00 lines=1
+32 713 122 14	text=Linien über der Nacht lines=1
+62 743 129 18	text=Puls 47 bis 61 bpm lines=1
+62 779 163 18	text=Atmung 13 bis 15 br/min lines=1
+32 812 76 14	text=Für die Nacht lines=1
+32 834 31 18	text=HRV lines=1
+311 834 59 18	text=46,0 ms lines=1
+32 856 73 18	text=Hauttemp. lines=1
+325 856 45 18	text=0,2 °C lines=1
+56 922 206 18	text=Tief lines=1
+270 922 100 18	text=1 Std. 16 Min. lines=1
+56 948 206 18	text=Kern lines=1
+270 948 100 18	text=4 Std. 33 Min. lines=1
+56 974 206 18	text=REM lines=1
+270 974 100 18	text=1 Std. 32 Min. lines=1
+56 1000 251 18	text=Im Bett lines=1
+315 1000 55 18	text=12 Min. lines=1
+56 1026 261 18	text=Wach lines=1
+325 1026 45 18	text=7 Min. lines=1
+46 1056 43 14	text=Quellen lines=1
+# koreanLight
+16 77 133 50	id=insights.page.header.title.hypnogram role=staticText label=수면 단계 heading=True
+342 77 44 44	id=sleep.hypnogram.info role=button label=수면 단계 정보 actionable=True
+16 143 44 44	role=button label=이전 밤 actionable=True
+64 153 274 25	role=staticText label=2026년 11월 30일 heading=True
+342 143 44 44	role=button label=다음 밤 actionable=True
+32 227 165 45	role=other label=침대에 있던 시간 7시간 40분
+205 227 165 45	role=other label=취침 시각 오후 11:00
+32 296 165 45	role=other label=깨어 있음 7분
+205 296 165 45	role=other label=깬 횟수 1
+32 361 338 56	id=sleep.night.rating role=other
+32 373 338 44	id=sleep.rating.faces role=other label=수면의 질
+32 373 61 44	id=sleep.rating.face.5 role=button label=매우 좋음 actionable=True
+101 373 61 44	id=sleep.rating.face.4 role=button label=좋음 actionable=True
+170 373 61 44	id=sleep.rating.face.3 role=button label=보통 actionable=True
+239 373 61 44	id=sleep.rating.face.2 role=button label=나쁨 actionable=True
+309 373 61 44	id=sleep.rating.face.1 role=button label=매우 나쁨 actionable=True
+16 457 370 25	role=staticText label=수면 단계 그래프 heading=True
+32 506 338 220	role=other label=수면 단계 value=오후 11:00부터 오전 6:40까지 수면 단계 9개
+47 675 48 18	role=staticText label=깊은 수면
+73 635 23 18	role=staticText label=코어
+70 598 25 14	role=staticText label=REM
+47 556 48 18	role=staticText label=깨어 있음
+36 517 60 18	role=staticText label=침대에 있음
+139 708 57 18	role=staticText label=오전 12:00
+209 708 52 18	role=staticText label=오전 2:00
+280 708 52 18	role=staticText label=오전 4:00
+32 738 52 18	role=staticText label=밤 위의 선
+32 764 315 32	id=sleep.overlay.switches role=other label=밤 위의 선
+32 764 150 32	id=sleep.overlay.pulse role=button label=맥박 47~61 bpm actionable=True selected=True
+186 764 161 32	id=sleep.overlay.respiration role=button label=호흡 13~15 br/min actionable=True selected=True
+32 804 37 18	role=staticText label=밤 기준
+32 830 338 44	id=sleep.overlay.nightValues role=other
+32 830 338 18	role=staticText label=HRV, 46.0 ms
+32 852 338 22	role=staticText label=피부 온도, 0.2 °C
+32 922 338 22	role=staticText label=깊은 수면, 1시간 16분
+32 952 338 22	role=staticText label=코어, 4시간 33분
+32 982 338 22	role=staticText label=REM, 1시간 32분
+32 1012 338 22	role=staticText label=침대에 있음, 12분
+32 1042 338 22	role=staticText label=깨어 있음, 7분
+32 1072 36 26	id=sources.sleepRhythm role=button label=출처 및 방법 actionable=True
+16 62 44 44	id=BackButton role=button label=뒤로 actionable=True
+16 77 133 50	text=수면 단계
+16 77 133 50	text=수면 단계 lines=1
+64 153 274 25	text=2026년 11월 30일
+134 153 58 25	text=2026년 lines=1
+197 153 30 25	text=11월 lines=1
+231 153 37 25	text=30일 lines=1
+73 227 83 17	text=침대에 있던 시간 lines=1
+72 246 84 25	text=7시간 40분 lines=1
+264 227 47 17	text=취침 시각 lines=1
+245 246 85 25	text=오후 11:00 lines=1
+91 296 47 17	text=깨어 있음 lines=1
+101 315 27 25	text=7분 lines=1
+269 296 36 17	text=깬 횟수 lines=1
+282 315 12 20	text=1 lines=1
+16 457 370 25	text=수면 단계 그래프 lines=1
+47 675 48 18	text=깊은 수면 lines=1
+73 635 23 18	text=코어 lines=1
+70 598 25 14	text=REM lines=1
+47 556 48 18	text=깨어 있음 lines=1
+36 517 60 18	text=침대에 있음 lines=1
+139 708 57 18	text=오전 12:00 lines=1
+209 708 52 18	text=오전 2:00 lines=1
+280 708 52 18	text=오전 4:00 lines=1
+32 738 52 18	text=밤 위의 선 lines=1
+62 769 108 22	text=맥박 47~61 bpm lines=1
+217 769 119 22	text=호흡 13~15 br/min lines=1
+32 804 37 18	text=밤 기준 lines=1
+32 830 31 18	text=HRV lines=1
+311 830 59 18	text=46.0 ms lines=1
+32 852 59 22	text=피부 온도 lines=1
+325 855 45 18	text=0.2 °C lines=1
+56 922 232 22	text=깊은 수면 lines=1
+296 922 74 22	text=1시간 16분 lines=1
+56 952 232 22	text=코어 lines=1
+296 952 74 22	text=4시간 33분 lines=1
+56 984 232 18	text=REM lines=1
+296 982 74 22	text=1시간 32분 lines=1
+56 1012 273 22	text=침대에 있음 lines=1
+337 1012 33 22	text=12분 lines=1
+56 1042 282 22	text=깨어 있음 lines=1
+346 1042 24 22	text=7분 lines=1
+46 1076 23 18	text=출처 lines=1

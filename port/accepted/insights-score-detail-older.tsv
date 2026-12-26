@@ -1,0 +1,164 @@
+# englishDark
+0 0 402 874	id=insights.scoreSheet.READINESS role=other
+16 82 370 96	id=insights.scoreSheet.ring role=other
+32 98 64 64	role=other label=Readiness 81 of 100, good value=81
+16 194 370 75	id=insights.scoreSheet.assessment role=other
+16 194 370 75	role=staticText label=Du bist gut erholt. Deine Herzratenvariabilität liegt über deinem Mittel, der Schlaf war etwas kürzer.
+16 293 370 20	role=staticText label=What counts here heading=True
+32 329 338 44	id=insights.scoreSheet.contributor.hrv role=button label=Heart rate variability, 82, Weighting: 35% actionable=True
+32 389 338 44	id=insights.scoreSheet.contributor.rhr role=button label=Resting heart rate, 74, Weighting: 25% actionable=True
+32 449 338 44	id=insights.scoreSheet.contributor.sleep role=button label=Sleep, 64, Weighting: 25% actionable=True
+32 509 338 44	id=insights.scoreSheet.contributor.mood role=button label=Mood, 60, Weighting: 15% actionable=True
+16 577 370 114	id=insights.scoreSheet.course role=other
+32 593 338 64	role=other label=Sparkline value=6 values, rising from 74 to 81
+32 661 83 14	role=staticText label=30-day history
+32 723 338 18	role=staticText label=What is Readiness? heading=True
+32 766 338 38	role=staticText label=How ready your body looks for the day, blended from your resting heart rate, HRV and sleep.
+32 812 296 14	role=staticText label=A wellness estimate, not a recovery or clinical score.
+32 834 60 22	id=sources.derived.READINESS role=button label=Sources and method actionable=True
+160 28 82 20	role=staticText label=Readiness heading=True
+16 16 44 44	id=hl.sheet.close role=button label=Close actionable=True
+52 120 23 20	text=81 lines=1
+16 194 370 75	text=Du bist gut erholt. Deine Herzratenvariabilität liegt über deinem Mittel, der Schlaf war etwas kürzer. lines=3
+16 293 370 20	text=What counts here lines=1
+70 334 144 18	text=Heart rate variability lines=1
+70 354 89 14	text=Weighting: 35% lines=1
+351 342 19 18	text=82 lines=1
+70 394 126 18	text=Resting heart rate lines=1
+70 414 89 14	text=Weighting: 25% lines=1
+351 402 19 18	text=74 lines=1
+70 454 40 18	text=Sleep lines=1
+70 474 89 14	text=Weighting: 25% lines=1
+351 462 19 18	text=64 lines=1
+70 514 40 18	text=Mood lines=1
+70 534 87 14	text=Weighting: 15% lines=1
+351 522 19 18	text=60 lines=1
+32 661 83 14	text=30-day history lines=1
+32 723 338 18	text=What is Readiness? lines=1
+32 766 338 38	text=How ready your body looks for the day, blended from your resting heart rate, HRV and sleep. lines=2
+32 812 296 14	text=A wellness estimate, not a recovery or clinical score. lines=1
+46 838 46 14	text=Sources lines=1
+160 28 82 20	text=Readiness lines=1
+# germanLargestFont
+0 0 402 874	id=insights.scoreSheet.READINESS role=other
+16 -193 370 96	id=insights.scoreSheet.ring role=other
+32 -177 64 64	role=other label=Bereitschaft 81 von 100, gut value=81
+16 -81 370 163	id=insights.scoreSheet.assessment role=other
+16 -81 370 163	role=staticText label=Du bist gut erholt. Deine Herzratenvariabilität liegt über deinem Mittel, der Schlaf war etwas kürzer.
+16 105 370 35	role=staticText label=Was zählt hier rein heading=True
+32 156 338 129	id=insights.scoreSheet.contributor.hrv role=button label=Herzfrequenzvariabilität, 82, Gewichtung: 35 % actionable=True
+32 301 338 129	id=insights.scoreSheet.contributor.rhr role=button label=Ruhepuls, 74, Gewichtung: 25 % actionable=True
+32 447 338 129	id=insights.scoreSheet.contributor.sleep role=button label=Schlaf, 64, Gewichtung: 25 % actionable=True
+32 592 338 129	id=insights.scoreSheet.contributor.mood role=button label=Stimmung, 60, Gewichtung: 15 % actionable=True
+16 745 370 129	id=insights.scoreSheet.course role=other
+32 761 338 64	role=other label=Sparkline value=6 Werte, steigend von 74 auf 81
+32 829 163 29	role=staticText label=Verlauf 30 Tage
+32 906 257 32	role=staticText label=Was ist Bereitschaft? heading=True
+32 963 338 140	role=staticText label=Wie bereit dein Körper für den Tag wirkt, zusammengefasst aus Ruhepuls, HRV und Schlaf.
+32 1111 338 93	role=staticText label=Ein Näherungswert für dein Wohlbefinden, kein Erholungs- oder klinischer Wert.
+32 1212 105 37	id=sources.derived.READINESS role=button label=Quellen und Methode actionable=True
+153 28 96 20	role=staticText label=Bereitschaft heading=True
+16 16 44 44	id=hl.sheet.close role=button label=Schließen actionable=True
+45 -163 39 35	text=81 lines=1
+16 -81 370 163	text=Du bist gut erholt. Deine Herzratenvariabilität liegt über deinem Mittel, der Schlaf war etwas kürzer. lines=4
+16 105 370 35	text=Was zählt hier rein lines=1
+32 186 286 32	text=Herzfrequenzvariabilität lines=1
+32 220 188 29	text=Gewichtung: 35 % lines=1
+32 253 35 32	text=82 lines=1
+32 331 112 32	text=Ruhepuls lines=1
+32 366 187 29	text=Gewichtung: 25 % lines=1
+32 398 35 32	text=74 lines=1
+32 477 76 32	text=Schlaf lines=1
+32 511 187 29	text=Gewichtung: 25 % lines=1
+32 544 35 32	text=64 lines=1
+32 622 124 32	text=Stimmung lines=1
+32 656 182 29	text=Gewichtung: 15 % lines=1
+32 689 35 32	text=60 lines=1
+32 829 163 29	text=Verlauf 30 Tage lines=1
+32 906 257 32	text=Was ist Bereitschaft? lines=1
+32 963 338 140	text=Wie bereit dein Körper für den Tag wirkt, zusammengefasst aus Ruhepuls, HRV und Schlaf. lines=4
+32 1111 338 93	text=Ein Näherungswert für dein Wohlbefinden, kein Erholungs- oder klinischer Wert. lines=3
+58 1216 79 29	text=Quellen lines=1
+153 28 96 20	text=Bereitschaft lines=1
+# germanLight
+0 0 402 874	id=insights.scoreSheet.READINESS role=other
+16 82 370 96	id=insights.scoreSheet.ring role=other
+32 98 64 64	role=other label=Bereitschaft 81 von 100, gut value=81
+16 194 370 75	id=insights.scoreSheet.assessment role=other
+16 194 370 75	role=staticText label=Du bist gut erholt. Deine Herzratenvariabilität liegt über deinem Mittel, der Schlaf war etwas kürzer.
+16 293 370 20	role=staticText label=Was zählt hier rein heading=True
+32 329 338 44	id=insights.scoreSheet.contributor.hrv role=button label=Herzfrequenzvariabilität, 82, Gewichtung: 35 % actionable=True
+32 389 338 44	id=insights.scoreSheet.contributor.rhr role=button label=Ruhepuls, 74, Gewichtung: 25 % actionable=True
+32 449 338 44	id=insights.scoreSheet.contributor.sleep role=button label=Schlaf, 64, Gewichtung: 25 % actionable=True
+32 509 338 44	id=insights.scoreSheet.contributor.mood role=button label=Stimmung, 60, Gewichtung: 15 % actionable=True
+16 577 370 114	id=insights.scoreSheet.course role=other
+32 593 338 64	role=other label=Sparkline value=6 Werte, steigend von 74 auf 81
+32 661 90 14	role=staticText label=Verlauf 30 Tage
+32 723 338 18	role=staticText label=Was ist Bereitschaft? heading=True
+32 766 338 58	role=staticText label=Wie bereit dein Körper für den Tag wirkt, zusammengefasst aus Ruhepuls, HRV und Schlaf.
+32 832 338 30	role=staticText label=Ein Näherungswert für dein Wohlbefinden, kein Erholungs- oder klinischer Wert.
+32 870 57 22	id=sources.derived.READINESS role=button label=Quellen und Methode actionable=True
+153 28 96 20	role=staticText label=Bereitschaft heading=True
+16 16 44 44	id=hl.sheet.close role=button label=Schließen actionable=True
+52 120 23 20	text=81 lines=1
+16 194 370 75	text=Du bist gut erholt. Deine Herzratenvariabilität liegt über deinem Mittel, der Schlaf war etwas kürzer. lines=3
+16 293 370 20	text=Was zählt hier rein lines=1
+70 334 170 18	text=Herzfrequenzvariabilität lines=1
+70 354 103 14	text=Gewichtung: 35 % lines=1
+351 342 19 18	text=82 lines=1
+70 394 65 18	text=Ruhepuls lines=1
+70 414 103 14	text=Gewichtung: 25 % lines=1
+351 402 19 18	text=74 lines=1
+70 454 45 18	text=Schlaf lines=1
+70 474 103 14	text=Gewichtung: 25 % lines=1
+351 462 19 18	text=64 lines=1
+70 514 71 18	text=Stimmung lines=1
+70 534 100 14	text=Gewichtung: 15 % lines=1
+351 522 19 18	text=60 lines=1
+32 661 90 14	text=Verlauf 30 Tage lines=1
+32 723 338 18	text=Was ist Bereitschaft? lines=1
+32 766 338 58	text=Wie bereit dein Körper für den Tag wirkt, zusammengefasst aus Ruhepuls, HRV und Schlaf. lines=3
+32 832 338 30	text=Ein Näherungswert für dein Wohlbefinden, kein Erholungs- oder klinischer Wert. lines=2
+46 874 43 14	text=Quellen lines=1
+153 28 96 20	text=Bereitschaft lines=1
+# koreanLight
+0 0 402 874	id=insights.scoreSheet.READINESS role=other
+16 82 370 96	id=insights.scoreSheet.ring role=other
+32 98 64 64	role=other label=준비도 81 / 100, 좋음 value=81
+16 194 370 75	id=insights.scoreSheet.assessment role=other
+16 194 370 75	role=staticText label=Du bist gut erholt. Deine Herzratenvariabilität liegt über deinem Mittel, der Schlaf war etwas kürzer.
+16 293 370 25	role=staticText label=여기에 포함되는 항목 heading=True
+32 334 338 44	id=insights.scoreSheet.contributor.hrv role=button label=심박변이도, 82, 가중치: 35% actionable=True
+32 394 338 44	id=insights.scoreSheet.contributor.rhr role=button label=안정 시 심박수, 74, 가중치: 25% actionable=True
+32 454 338 44	id=insights.scoreSheet.contributor.sleep role=button label=수면, 64, 가중치: 25% actionable=True
+32 514 338 44	id=insights.scoreSheet.contributor.mood role=button label=기분, 60, 가중치: 15% actionable=True
+16 582 370 118	id=insights.scoreSheet.course role=other
+32 598 338 64	role=other label=스파크라인 value=값 6개, 74에서 81까지 상승 중
+32 666 52 18	role=staticText label=30일 추이
+32 732 338 22	role=staticText label=준비도란 무엇인가요? heading=True
+32 778 338 42	role=staticText label=안정 시 심박수, 심박변이도, 수면을 종합해 오늘 몸이 얼마나 준비된 것으로 보이는지 보여 줘요.
+32 828 277 18	role=staticText label=웰니스 참고 지표로, 회복 점수나 임상 점수가 아니에요.
+32 854 36 26	id=sources.derived.READINESS role=button label=출처 및 방법 actionable=True
+177 25 47 25	role=staticText label=준비도 heading=True
+16 16 44 44	id=hl.sheet.close role=button label=닫기 actionable=True
+52 120 23 20	text=81 lines=1
+16 194 370 75	text=Du bist gut erholt. Deine Herzratenvariabilität liegt über deinem Mittel, der Schlaf war etwas kürzer. lines=3
+16 293 370 25	text=여기에 포함되는 항목 lines=1
+70 335 69 22	text=심박변이도 lines=1
+70 359 67 18	text=가중치: 35% lines=1
+351 347 19 18	text=82 lines=1
+70 395 91 22	text=안정 시 심박수 lines=1
+70 419 67 18	text=가중치: 25% lines=1
+351 407 19 18	text=74 lines=1
+70 455 28 22	text=수면 lines=1
+70 479 67 18	text=가중치: 25% lines=1
+351 467 19 18	text=64 lines=1
+70 515 28 22	text=기분 lines=1
+70 539 64 18	text=가중치: 15% lines=1
+351 527 19 18	text=60 lines=1
+32 666 52 18	text=30일 추이 lines=1
+32 732 338 22	text=준비도란 무엇인가요? lines=1
+32 778 338 42	text=안정 시 심박수, 심박변이도, 수면을 종합해 오늘 몸이 얼마나 준비된 것으로 보이는지 보여 줘요. lines=2
+32 828 277 18	text=웰니스 참고 지표로, 회복 점수나 임상 점수가 아니에요. lines=1
+46 858 23 18	text=출처 lines=1
+177 25 47 25	text=준비도 lines=1

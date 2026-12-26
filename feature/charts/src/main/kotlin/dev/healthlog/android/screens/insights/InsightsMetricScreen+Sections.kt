@@ -4,7 +4,6 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.testTag
-import dev.healthlog.android.designsystem.PinToHomeContextMenu
 import dev.healthlog.android.designsystem.HLCard
 import dev.healthlog.android.designsystem.HLCardLayout
 import dev.healthlog.android.designsystem.HLColor
@@ -18,10 +17,12 @@ import dev.healthlog.android.designsystem.HLStatGrid
 import dev.healthlog.android.designsystem.HLTabHeader
 import dev.healthlog.android.designsystem.HLTabHeaderAction
 import dev.healthlog.android.designsystem.HLTabHeaderActions
+import dev.healthlog.android.designsystem.PinToHomeContextMenu
 import dev.healthlog.android.designsystem.Sheet
 import dev.healthlog.android.designsystem.localizedString
 import dev.healthlog.android.designsystem.month
 import dev.healthlog.android.designsystem.range
+import dev.healthlog.android.models.EcgRecordingDTO
 import dev.healthlog.android.models.InsightsTargetsResponseDTO
 import dev.healthlog.android.models.MetricKind
 import dev.healthlog.android.models.MetricValueFormatter
@@ -65,6 +66,7 @@ import dev.healthlog.android.stores.userThresholdsStore
 import dev.healthlog.android.util.HLClock
 import dev.healthlog.android.util.Task
 import dev.healthlog.android.util.addingTimeInterval
+import dev.healthlog.android.util.localized
 import dev.healthlog.android.util.observed
 import kotlinx.serialization.json.put
 
@@ -278,15 +280,19 @@ internal fun InsightsMetricScreenState.ecgCrossLinkRow(routes: InsightsMetricRou
     val open = routes.openPage ?: return
     val recordings = services.container?.overview?.ecgStore?.recordings.orEmpty()
     if (kind != MetricKind.pulse || recordings.isEmpty()) return
-    val count = if (recordings.size == 1) localizedString("insights.ecg.crossLink.recordingsOne") else localizedString("insights.ecg.crossLink.recordingsMany %lld", recordings.size)
-    val latest = localizedString("insights.ecg.crossLink.latestResult %@", EcgPresentation.resultLabel(recordings.maxBy { it.recordedAt }.verdict))
     HLCard(layout = HLCardLayout.rows) {
         HLRowButton({ open(InsightsPageRoute.Ecg) }, Modifier.testTag("insights.metric.pulse.ecgCrossLink")) {
-            HLRow(localizedString("insights.ecg.crossLink.title"), detail = "$count, $latest", accessory = HLRowAccessory.Chevron, leading = { HLRowGlyph("waveform.path.ecg") })
+            HLRow(localizedString("insights.ecg.crossLink.title"), detail = ecgCrossLinkSubtitle(recordings), accessory = HLRowAccessory.Chevron, leading = { HLRowGlyph("waveform.path.ecg") })
         }
     }
 }
-// inlined: ecgCrossLinkSubtitle: ecgCrossLinkRow
+
+/** How many there are, and what the newest one said. One without a result adds nothing. */
+internal fun ecgCrossLinkSubtitle(recordings: List<EcgRecordingDTO>): String {
+    val count = if (recordings.size == 1) localized("insights.ecg.crossLink.recordingsOne") else localized("insights.ecg.crossLink.recordingsMany %lld", recordings.size)
+    val latest = recordings.maxByOrNull { it.recordedAt }?.takeIf { it.classification != null } ?: return count
+    return count + " " + localized("insights.ecg.crossLink.latestResult %@", EcgPresentation.resultLabel(latest.verdict))
+}
 
 // MARK: - Chart
 
@@ -307,7 +313,7 @@ internal fun InsightsMetricScreenState.chartBlock(routes: InsightsMetricRoutes) 
         headline = coachReadHeadline,
         caption = part?.let { ChartDetailStore.partOfDayCaption(it) },
         summary = if (part == null) MetricPeriodSummary.Model.resolve(store, units) else null,
-        context = chartContext,
+        context = drawnChartContext,
         openRecord = routes.openRecord,
     )
 }

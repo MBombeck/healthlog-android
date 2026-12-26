@@ -6580,11 +6580,13 @@
     <string name="settings_cycle_optin_label">Zyklus-Tracking aktivieren</string>
     <string name="settings_cycle_optin_offer_confirm">Zyklus-Tracking aktivieren</string>
     <string name="settings_cycle_optin_offer_title">Zyklus-Tracking aktivieren?</string>
-    <string name="settings_cycle_purge_confirm_message">Entfernt alle Perioden, Tageseinträge, Prognosen und eigenen Symptome von deinem Server. Daten in Apple Health bleiben unberührt. Das kann nicht rückgängig gemacht werden.</string>
+    <string name="settings_cycle_purge_confirm_message">Entfernt alle Perioden, Tageseinträge, Prognosen und eigenen Symptome von deinem Server. Daten in Health Connect bleiben unberührt. Das kann nicht rückgängig gemacht werden.</string>
     <string name="settings_cycle_purge_confirm_title">Alle Zyklusdaten löschen?</string>
     <string name="settings_cycle_purge_done">Zyklusdaten gelöscht.</string>
     <string name="settings_cycle_purge_failed">Löschen fehlgeschlagen. Bitte versuche es erneut.</string>
+    <string name="settings_cycle_purge_keep">Wartende Einträge behalten</string>
     <string name="settings_cycle_purge_title">Alle Zyklusdaten löschen</string>
+    <string name="settings_cycle_purge_unsettled">Der Server hat nicht geantwortet. Es ist also nicht sicher, dass deine Zyklusdaten gelöscht sind. Ältere Einträge, die auf diesem Telefon noch warten, werden so lange nicht gesendet. Lösche noch einmal oder behalte diese Einträge.</string>
     <string name="settings_dashboard_asks_alwaysshown">Überfällige Dosen und Fragen zum Server erscheinen immer.</string>
     <string name="settings_dashboard_asks_kind_featureoffer">Funktionen</string>
     <string name="settings_dashboard_asks_kind_sleeprating">Schlafbewertung</string>

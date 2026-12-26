@@ -68,8 +68,9 @@ suspend fun <Result> OutboxQueue.deliver(
 ): WriteDelivery<Result> = withContext(isolation) {
     val targets = op.targetKeys
     val isBehindLive = beginTurn(op, targets)
+    val isBehindWipe = !beginCycleSend(op)
     try {
-        val waitsItsTurn = isBehindLive || op.isAboutUnsentRecord || isBehindWaiting(op, targets)
+        val waitsItsTurn = isBehindLive || isBehindWipe || op.isAboutUnsentRecord || isBehindWaiting(op, targets)
         liveSendIDs.add(op.id)
         val heldToWindow = !waitsItsTurn && op.kind !in resendSafeAtAnyAge
         val row = if (heldToWindow) op.copy(lastError = OutboxReplayService.unconfirmedMarker(op, now)) else op
@@ -109,6 +110,7 @@ suspend fun <Result> OutboxQueue.deliver(
         }
     } finally {
         liveSendIDs.remove(op.id)
+        endCycleSend(op)
         endTurn(targets)
     }
 }

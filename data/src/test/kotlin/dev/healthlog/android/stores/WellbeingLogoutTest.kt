@@ -207,9 +207,12 @@ class WellbeingLogoutTest {
     @Test
     fun cycleStore() {
         var down = false
+        var isSilent = false
+        UserDefaults.standard = InMemoryUserDefaults()
         server.answer = {
             val path = it.url.encodedPath
             when {
+                isSilent -> Answer(503)
                 down -> Answer.refusal(422, "cycle")
                 path == "/api/cycle/calendar" -> Answer.data(CALENDAR)
                 path == "/api/cycle/cycles" -> Answer.data("""{"cycles":[{"id":"cycle-1","startDate":"2026-12-12"}],"stats":{"avgLengthDays":28,"regularity":"REGULAR"}}""")
@@ -234,6 +237,9 @@ class WellbeingLogoutTest {
             },
             fill = {
                 onMain {
+                    isSilent = true
+                    it.purgeAll()
+                    isSilent = false
                     it.setPeriod(CyclePeriodRequest(CyclePeriodAction.start, date = "2026-12-12", loggedAt = "2026-12-12T08:00:00Z"))
                     it.showMonth(HLClock.now())
                     it.loadCustomSymptoms()
@@ -255,6 +261,8 @@ class WellbeingLogoutTest {
                 "prediction" to "follows the calendar",
             ),
         )
+        // The mark of the wipe nobody answered stays for its account.
+        UserDefaults.standard = InMemoryUserDefaults()
     }
 
     private companion object {

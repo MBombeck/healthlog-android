@@ -117,7 +117,7 @@ internal fun OutboxQueue.beginTurn(op: OutboxQueue.Operation, targets: Set<Strin
 /** The same for one that waits in the queue. One that is held until somebody sends it again keeps nobody waiting. */
 internal suspend fun OutboxQueue.isBehindWaiting(op: OutboxQueue.Operation, targets: Set<String>): Boolean {
     if (targets.isEmpty() || op.erases) return false
-    val waiting = snapshot().filter { !it.delivered && it.holdReason(OutboxReplayService.defaultMaxAttempts) == null }
+    val waiting = snapshot().filter { !it.delivered && it.holdReason(OutboxReplayService.defaultMaxAttempts) == null && !isHeldByWipe(it) }
     return waiting.any { it.isOlder(than = op, of = targets, owner(op)) }
 }
 
@@ -160,7 +160,7 @@ internal fun OutboxQueue.endTurn(targets: Set<String>) {
 internal suspend fun OutboxQueue.dropSuperseded(by: OutboxQueue.Operation) = withContext(isolation) {
     val targets = by.targetKeys
     if (targets.isEmpty()) return@withContext
-    val rows = snapshot().filter { !it.delivered && (by.erases || it.holdReason(OutboxReplayService.defaultMaxAttempts) != null) } + deadLetteredOperations()
+    val rows = snapshot().filter { !it.delivered && (by.erases || it.holdReason(OutboxReplayService.defaultMaxAttempts) != null || isHeldByWipe(it)) } + deadLetteredOperations()
     val dropped = rows.filter { it.id !in liveSendIDs && it.id !in replaySendIDs && it.isOlder(than = by, of = targets, owner(by)) }
         .filter { targets.containsAll(it.targetKeys) && it.wouldUndo(by) }.count { tryOrNull { removeUnannounced(it.id) } != null }
     if (dropped == 0) return@withContext

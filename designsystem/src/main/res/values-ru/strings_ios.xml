@@ -6580,11 +6580,13 @@
     <string name="settings_cycle_optin_label">Включить отслеживание цикла</string>
     <string name="settings_cycle_optin_offer_confirm">Включить отслеживание цикла</string>
     <string name="settings_cycle_optin_offer_title">Включить отслеживание цикла?</string>
-    <string name="settings_cycle_purge_confirm_message">Удаляет с вашего сервера все менструации, записи по дням, прогнозы и пользовательские симптомы. Данные в Apple Health не затрагиваются. Отменить это нельзя.</string>
+    <string name="settings_cycle_purge_confirm_message">Удаляет с вашего сервера все менструации, записи по дням, прогнозы и пользовательские симптомы. Данные в Health Connect не затрагиваются. Отменить это нельзя.</string>
     <string name="settings_cycle_purge_confirm_title">Удалить все данные о цикле?</string>
     <string name="settings_cycle_purge_done">Данные о цикле удалены.</string>
     <string name="settings_cycle_purge_failed">Не удалось удалить. Попробуйте ещё раз.</string>
+    <string name="settings_cycle_purge_keep">Сохранить ожидающие записи</string>
     <string name="settings_cycle_purge_title">Удалить все данные о цикле</string>
+    <string name="settings_cycle_purge_unsettled">Сервер не ответил, поэтому неизвестно, удалены ли данные о цикле. Более ранние записи, ожидающие отправки на этом телефоне, пока не отправляются. Удалите ещё раз или сохраните эти записи.</string>
     <string name="settings_dashboard_asks_alwaysshown">Просроченные дозы и вопросы к серверу показываются всегда.</string>
     <string name="settings_dashboard_asks_kind_featureoffer">Возможности</string>
     <string name="settings_dashboard_asks_kind_sleeprating">Оценка сна</string>

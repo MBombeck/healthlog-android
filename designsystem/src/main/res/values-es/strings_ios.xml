@@ -6580,11 +6580,13 @@
     <string name="settings_cycle_optin_label">Activar seguimiento del ciclo</string>
     <string name="settings_cycle_optin_offer_confirm">Activar el seguimiento del ciclo</string>
     <string name="settings_cycle_optin_offer_title">¿Activar el seguimiento del ciclo?</string>
-    <string name="settings_cycle_purge_confirm_message">Elimina de tu servidor todos los periodos de regla, registros diarios, predicciones y síntomas personalizados. Los datos de Apple Health no se ven afectados. No se puede deshacer.</string>
+    <string name="settings_cycle_purge_confirm_message">Elimina de tu servidor todos los periodos de regla, registros diarios, predicciones y síntomas personalizados. Los datos de Health Connect no se ven afectados. No se puede deshacer.</string>
     <string name="settings_cycle_purge_confirm_title">¿Eliminar todos los datos del ciclo?</string>
     <string name="settings_cycle_purge_done">Datos del ciclo eliminados.</string>
     <string name="settings_cycle_purge_failed">No se pudo eliminar. Inténtalo de nuevo.</string>
+    <string name="settings_cycle_purge_keep">Conservar las entradas en espera</string>
     <string name="settings_cycle_purge_title">Eliminar todos los datos del ciclo</string>
+    <string name="settings_cycle_purge_unsettled">El servidor no respondió, así que no es seguro que tus datos del ciclo se hayan eliminado. Las entradas anteriores que aún esperan en este teléfono no se envían hasta entonces. Elimina de nuevo o conserva esas entradas.</string>
     <string name="settings_dashboard_asks_alwaysshown">Las dosis atrasadas y las preguntas sobre el servidor aparecen siempre.</string>
     <string name="settings_dashboard_asks_kind_featureoffer">Funciones</string>
     <string name="settings_dashboard_asks_kind_sleeprating">Valoración del sueño</string>

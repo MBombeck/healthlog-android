@@ -380,6 +380,16 @@
       "nl": "https:// wordt automatisch toegevoegd. Installeer een eigen certificaatautoriteit eerst in de Android-instellingen.",
       "ru": "https:// добавляется автоматически. Собственный центр сертификации сначала установите в настройках Android.",
       "zh-Hans": "会自动补上 https://。如使用自己的证书颁发机构，请先在 Android 设置中安装。"
+    },
+    "settings.cycle.purge.confirm.message": {
+      "ios": "Removes every period, day log, prediction, and custom symptom from your server. Data in Apple Health is not affected. This cannot be undone.",
+      "en": "Removes every period, day log, prediction, and custom symptom from your server. Data in Health Connect is not affected. This cannot be undone.",
+      "de": "Entfernt alle Perioden, Tageseinträge, Prognosen und eigenen Symptome von deinem Server. Daten in Health Connect bleiben unberührt. Das kann nicht rückgängig gemacht werden.",
+      "es": "Elimina de tu servidor todos los periodos de regla, registros diarios, predicciones y síntomas personalizados. Los datos de Health Connect no se ven afectados. No se puede deshacer.",
+      "ko": "모든 생리 기간, 일별 기록, 예측, 사용자 지정 증상이 서버에서 삭제돼요. Health Connect의 데이터에는 영향이 없어요. 이 작업은 되돌릴 수 없어요.",
+      "nl": "Verwijdert alle menstruaties, dagregistraties, voorspellingen en eigen symptomen van je server. Gegevens in Health Connect blijven ongewijzigd. Dit kan niet ongedaan worden gemaakt.",
+      "ru": "Удаляет с вашего сервера все менструации, записи по дням, прогнозы и пользовательские симптомы. Данные в Health Connect не затрагиваются. Отменить это нельзя.",
+      "zh-Hans": "会从你的服务器删除所有经期、每日记录、预测和自定义症状。Health Connect 中的数据不受影响。此操作无法撤销。"
     }
   },
   "corrected": {
@@ -1575,6 +1585,24 @@
       "nl": "de server antwoordt niet",
       "ru": "сервер не отвечает",
       "zh-Hans": "服务器没有响应"
+    },
+    "settings.cycle.purge.unsettled": {
+      "en": "The server did not answer, so it is not certain that your cycle data is deleted. Older entries still waiting on this phone are held back until then. Delete again, or keep those entries.",
+      "de": "Der Server hat nicht geantwortet. Es ist also nicht sicher, dass deine Zyklusdaten gelöscht sind. Ältere Einträge, die auf diesem Telefon noch warten, werden so lange nicht gesendet. Lösche noch einmal oder behalte diese Einträge.",
+      "es": "El servidor no respondió, así que no es seguro que tus datos del ciclo se hayan eliminado. Las entradas anteriores que aún esperan en este teléfono no se envían hasta entonces. Elimina de nuevo o conserva esas entradas.",
+      "ko": "서버가 응답하지 않아 주기 데이터가 삭제되었는지 확실하지 않아요. 이 휴대폰에서 대기 중인 이전 기록은 그때까지 전송되지 않아요. 다시 삭제하거나 해당 기록을 유지하세요.",
+      "nl": "De server antwoordde niet, dus het is niet zeker dat je cyclusgegevens verwijderd zijn. Oudere gegevens die nog op deze telefoon wachten, worden tot dan niet verzonden. Verwijder opnieuw of bewaar ze.",
+      "ru": "Сервер не ответил, поэтому неизвестно, удалены ли данные о цикле. Более ранние записи, ожидающие отправки на этом телефоне, пока не отправляются. Удалите ещё раз или сохраните эти записи.",
+      "zh-Hans": "服务器没有响应，因此无法确定经期数据是否已删除。在此之前，这部手机上仍在等待的较早记录不会发送。请再次删除，或保留这些记录。"
+    },
+    "settings.cycle.purge.keep": {
+      "en": "Keep waiting entries",
+      "de": "Wartende Einträge behalten",
+      "es": "Conservar las entradas en espera",
+      "ko": "대기 중인 기록 유지",
+      "nl": "Wachtende gegevens bewaren",
+      "ru": "Сохранить ожидающие записи",
+      "zh-Hans": "保留等待中的记录"
     }
   },
   "leaving": {

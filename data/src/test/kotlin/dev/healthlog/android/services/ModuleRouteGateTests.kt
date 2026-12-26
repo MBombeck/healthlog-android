@@ -63,6 +63,8 @@ class ModuleRouteGateTests {
     private val ungatedRoutes = listOf(
         "/api/auth/me", "/api/auth/me/modules", "/api/auth/me/cycle-prefs", "/api/mood", "/api/medications", "/api/medications/m1",
         "/api/vaccinations", "/api/imaging", "/api/measurements", "/api/insights/derived", "/api/biomarkers", "/api/sleep",
+        // Only ever a DELETE.
+        "/api/cycle/all",
     )
 
     @Test

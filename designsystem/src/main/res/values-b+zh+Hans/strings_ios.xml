@@ -6580,11 +6580,13 @@
     <string name="settings_cycle_optin_label">开启周期追踪</string>
     <string name="settings_cycle_optin_offer_confirm">开启周期追踪</string>
     <string name="settings_cycle_optin_offer_title">开启周期追踪？</string>
-    <string name="settings_cycle_purge_confirm_message">会从你的服务器删除所有经期、每日记录、预测和自定义症状。Apple Health 中的数据不受影响。此操作无法撤销。</string>
+    <string name="settings_cycle_purge_confirm_message">会从你的服务器删除所有经期、每日记录、预测和自定义症状。Health Connect 中的数据不受影响。此操作无法撤销。</string>
     <string name="settings_cycle_purge_confirm_title">删除所有周期数据？</string>
     <string name="settings_cycle_purge_done">周期数据已删除。</string>
     <string name="settings_cycle_purge_failed">删除失败，请重试。</string>
+    <string name="settings_cycle_purge_keep">保留等待中的记录</string>
     <string name="settings_cycle_purge_title">删除所有周期数据</string>
+    <string name="settings_cycle_purge_unsettled">服务器没有响应，因此无法确定经期数据是否已删除。在此之前，这部手机上仍在等待的较早记录不会发送。请再次删除，或保留这些记录。</string>
     <string name="settings_dashboard_asks_alwaysshown">超时的剂量与关于服务器的问题始终显示。</string>
     <string name="settings_dashboard_asks_kind_featureoffer">功能</string>
     <string name="settings_dashboard_asks_kind_sleeprating">睡眠自评</string>

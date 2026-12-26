@@ -6580,11 +6580,13 @@
     <string name="settings_cycle_optin_label">Cyclusregistratie inschakelen</string>
     <string name="settings_cycle_optin_offer_confirm">Cyclusregistratie inschakelen</string>
     <string name="settings_cycle_optin_offer_title">Cyclusregistratie inschakelen?</string>
-    <string name="settings_cycle_purge_confirm_message">Verwijdert alle menstruaties, dagregistraties, voorspellingen en eigen symptomen van je server. Gegevens in Apple Health blijven ongewijzigd. Dit kan niet ongedaan worden gemaakt.</string>
+    <string name="settings_cycle_purge_confirm_message">Verwijdert alle menstruaties, dagregistraties, voorspellingen en eigen symptomen van je server. Gegevens in Health Connect blijven ongewijzigd. Dit kan niet ongedaan worden gemaakt.</string>
     <string name="settings_cycle_purge_confirm_title">Alle cyclusgegevens verwijderen?</string>
     <string name="settings_cycle_purge_done">Cyclusgegevens verwijderd.</string>
     <string name="settings_cycle_purge_failed">Verwijderen is mislukt. Probeer het opnieuw.</string>
+    <string name="settings_cycle_purge_keep">Wachtende gegevens bewaren</string>
     <string name="settings_cycle_purge_title">Alle cyclusgegevens verwijderen</string>
+    <string name="settings_cycle_purge_unsettled">De server antwoordde niet, dus het is niet zeker dat je cyclusgegevens verwijderd zijn. Oudere gegevens die nog op deze telefoon wachten, worden tot dan niet verzonden. Verwijder opnieuw of bewaar ze.</string>
     <string name="settings_dashboard_asks_alwaysshown">Te late doses en vragen over de server verschijnen altijd.</string>
     <string name="settings_dashboard_asks_kind_featureoffer">Functies</string>
     <string name="settings_dashboard_asks_kind_sleeprating">Slaapbeoordeling</string>

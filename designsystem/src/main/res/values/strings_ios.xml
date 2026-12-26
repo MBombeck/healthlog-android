@@ -6580,11 +6580,13 @@
     <string name="settings_cycle_optin_label">Enable cycle tracking</string>
     <string name="settings_cycle_optin_offer_confirm">Turn on cycle tracking</string>
     <string name="settings_cycle_optin_offer_title">Turn on cycle tracking?</string>
-    <string name="settings_cycle_purge_confirm_message">Removes every period, day log, prediction, and custom symptom from your server. Data in Apple Health is not affected. This cannot be undone.</string>
+    <string name="settings_cycle_purge_confirm_message">Removes every period, day log, prediction, and custom symptom from your server. Data in Health Connect is not affected. This cannot be undone.</string>
     <string name="settings_cycle_purge_confirm_title">Delete all cycle data?</string>
     <string name="settings_cycle_purge_done">Cycle data deleted.</string>
     <string name="settings_cycle_purge_failed">Could not delete. Please try again.</string>
+    <string name="settings_cycle_purge_keep">Keep waiting entries</string>
     <string name="settings_cycle_purge_title">Delete all cycle data</string>
+    <string name="settings_cycle_purge_unsettled">The server did not answer, so it is not certain that your cycle data is deleted. Older entries still waiting on this phone are held back until then. Delete again, or keep those entries.</string>
     <string name="settings_dashboard_asks_alwaysshown">Overdue doses and questions about the server always show.</string>
     <string name="settings_dashboard_asks_kind_featureoffer">Features</string>
     <string name="settings_dashboard_asks_kind_sleeprating">Sleep rating</string>

@@ -6580,11 +6580,13 @@
     <string name="settings_cycle_optin_label">생리 주기 기록 사용</string>
     <string name="settings_cycle_optin_offer_confirm">생리 주기 기록 켜기</string>
     <string name="settings_cycle_optin_offer_title">생리 주기 기록을 켤까요?</string>
-    <string name="settings_cycle_purge_confirm_message">모든 생리 기간, 일별 기록, 예측, 사용자 지정 증상이 서버에서 삭제돼요. Apple Health의 데이터에는 영향이 없어요. 이 작업은 되돌릴 수 없어요.</string>
+    <string name="settings_cycle_purge_confirm_message">모든 생리 기간, 일별 기록, 예측, 사용자 지정 증상이 서버에서 삭제돼요. Health Connect의 데이터에는 영향이 없어요. 이 작업은 되돌릴 수 없어요.</string>
     <string name="settings_cycle_purge_confirm_title">생리 주기 데이터를 모두 삭제할까요?</string>
     <string name="settings_cycle_purge_done">생리 주기 데이터를 삭제했어요.</string>
     <string name="settings_cycle_purge_failed">삭제하지 못했어요. 다시 시도해 주세요.</string>
+    <string name="settings_cycle_purge_keep">대기 중인 기록 유지</string>
     <string name="settings_cycle_purge_title">생리 주기 데이터 모두 삭제</string>
+    <string name="settings_cycle_purge_unsettled">서버가 응답하지 않아 주기 데이터가 삭제되었는지 확실하지 않아요. 이 휴대폰에서 대기 중인 이전 기록은 그때까지 전송되지 않아요. 다시 삭제하거나 해당 기록을 유지하세요.</string>
     <string name="settings_dashboard_asks_alwaysshown">지난 복용과 서버에 관한 질문은 항상 표시됩니다.</string>
     <string name="settings_dashboard_asks_kind_featureoffer">기능</string>
     <string name="settings_dashboard_asks_kind_sleeprating">수면 평가</string>

@@ -150,6 +150,7 @@ class AppContainer(
     val outbox = OutboxQueue(
         openStore = openOutboxStore,
         currentOwnerProvider = { keychain.getString(KeychainKey.userID) ?: keychain.getString(KeychainKey.lastSessionUserID) },
+        defaults = { defaults },
     )
     val swr = SWRCoordinator(openCache = openCache, reachability = reachability)
     val cacheInvalidator = CacheInvalidator(swr)

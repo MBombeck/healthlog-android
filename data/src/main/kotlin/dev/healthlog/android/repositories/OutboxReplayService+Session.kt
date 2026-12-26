@@ -44,11 +44,11 @@ class OutboxReplaySessionGate(val admitsPass: suspend () -> Boolean) {
 /** Only while the account that wrote the row is signed in, and every request of it is bound to that account. */
 internal suspend fun OutboxReplayService.dispatchBoundToOwner(op: OutboxQueue.Operation): String? {
     // Taken back or changed since the snapshot. The next pass reads the queue again.
-    if (!outbox.beginReplaySend(op.id)) throw HLError.Canceled
+    if (!outbox.beginReplaySend(op)) throw HLError.Canceled
     try {
         return dispatchClaimed(op)
     } finally {
-        withContext(NonCancellable) { outbox.endReplaySend(op.id) }
+        withContext(NonCancellable) { outbox.endReplaySend(op) }
     }
 }
 

@@ -36,6 +36,8 @@ class ModuleRouteGate(modules: Map<String, Boolean>? = null) {
          */
         fun modules(`for`: String): List<ModuleKey> {
             val route = `for`.takeWhile { it != '?' && it != '#' }
+            // Deleting what was noted before the tracking was switched off. Whether that is allowed is for the server to say.
+            if (route == "/api/cycle/all") return emptyList()
             val found = mutableListOf<ModuleKey>()
             for ((prefix, module) in prefixes) if (matches(route, prefix) && module !in found) found += module
             if (route.startsWith("/api/biomarkers/") && route.endsWith("/series")) found += ModuleKey.labs

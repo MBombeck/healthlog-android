@@ -33,6 +33,7 @@ import dev.healthlog.android.services.sendEnvelope
 import dev.healthlog.android.util.HLError
 import kotlinx.coroutines.CoroutineDispatcher
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.NonCancellable
 import kotlinx.coroutines.withContext
 
 /** The cycle on the server. Days and periods are written through the outbox. An actor in Swift. */
@@ -124,7 +125,8 @@ class CycleRepository(
 
     /** The days keep it. */
     suspend fun softDeleteCustomSymptom(key: String): CycleCustomSymptomDeleteResponse =
-        api.send(APIRequest.delete<CycleCustomSymptomDeleteResponse>("/api/cycle/symptoms/custom/$key")).also { invalidateSymptoms() }
+        api.send(APIRequest.delete<CycleCustomSymptomDeleteResponse>("/api/cycle/symptoms/custom/$key"))
+            .also { swr?.dropEntries(listOf(key), from = listOf(CacheKey.CycleCustomSymptoms, CacheKey.CycleInsights), idField = "key") }
 
     private suspend fun invalidateSymptoms() {
         swr?.invalidate(listOf(CacheKey.CycleCustomSymptoms, CacheKey.CycleInsights))
@@ -140,11 +142,33 @@ class CycleRepository(
         swr?.writeThrough(CacheKey.CycleVerdict, snapshot)
     }
 
+    suspend fun forgetVerdict() {
+        swr?.remove(listOf(CacheKey.CycleVerdict))
+    }
+
     suspend fun storedVerdict(): CycleVerdictSnapshot? = swr?.peek<CycleVerdictSnapshot>(CacheKey.CycleVerdict)?.value
 
-    /** Everything about the cycle, for good. Never kept for later: a wipe nobody sees happen would be a promise nobody can check. */
-    suspend fun purgeAll(): CyclePurgeResponse {
-        val response = api.send(APIRequest.delete<CyclePurgeResponse>("/api/cycle/all"))
+    /**
+     * Everything about the cycle, for good. Never kept for later: a wipe nobody
+     * sees happen would be a promise nobody can check. What waits to be sent is
+     * settled with it, see [wipingCycle].
+     */
+    suspend fun purgeAll(): CyclePurgeResponse = try {
+        outbox.wipingCycle { api.send(APIRequest.delete<CyclePurgeResponse>("/api/cycle/all")) }.also { forgetEverythingStored() }
+    } catch (error: Exception) {
+        // It may be gone on the server, so nothing old is shown either.
+        if (isPurgeUnsettled) withContext(NonCancellable) { forgetEverythingStored() }
+        throw error
+    }
+
+    /** The server never said whether it deleted. Entries from before that are held. */
+    val isPurgeUnsettled: Boolean
+        get() = outbox.isCycleWipeUnsettled
+
+    /** Sends the entries that are held all the same. */
+    suspend fun keepWaitingEntries() = outbox.keepCycleEntriesAfterWipe()
+
+    private suspend fun forgetEverythingStored() {
         val windows = withContext(isolation) { (fetchedCalendarWindows + CycleCalendarWindow.default).also { fetchedCalendarWindows.clear() } }
         swr?.remove(
             windows.map { CacheKey.CycleCalendar(from = it.from, to = it.to, day = it.dayAnchor) } + listOf(
@@ -156,7 +180,6 @@ class CycleRepository(
                 CacheKey.CycleVerdict,
             ),
         )
-        return response
     }
 
     // MARK: - Bulk drain

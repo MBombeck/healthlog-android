@@ -180,7 +180,7 @@ HealthLogTests/FHIR/FHIRBundleReferenceIntegrityTests.swift	HealthLog/Models/Ser
 HealthLogTests/FHIR/FHIRServerCodeAlignmentTests.swift	HealthLog/Models/ServerCapabilities.swift	12	open
 HealthLogTests/FHIR/ServerFHIREverythingServiceTests.swift	HealthLog/FHIR/ServerFHIREverythingService.swift	7	transferred
 HealthLogTests/Imaging/ImagingExamTests.swift	HealthLog/Models/Imaging/ImagingExam.swift	17	transferred
-HealthLogTests/Insights/SameTimeBaselineTests.swift	HealthLog/Models/SameTimeBaseline.swift	22	open
+HealthLogTests/Insights/SameTimeBaselineTests.swift	HealthLog/Models/SameTimeBaseline.swift	22	transferred
 HealthLogTests/Intents/MarkMedicationTakenOfflineTests.swift	HealthLog/DesignSystem/HLChartLegend.swift	3	open
 HealthLogTests/Konto/AccountDeletionGraceTests.swift	HealthLog/Models/AccountDeletion.swift	12	open
 HealthLogTests/Konto/FitbitRemovalTests.swift	HealthLog/Models/MedicationEfficacy+Segmented.swift	10	open
@@ -352,7 +352,7 @@ HealthLogTests/Repositories/InsightsGenerateRateLimitTests.swift	HealthLog/Model
 HealthLogTests/Repositories/InsightsLayoutRepositoryTests.swift	HealthLog/Repositories/InsightsLayoutRepository.swift	12	open
 HealthLogTests/Repositories/InsightsLayoutSectionsEchoTests.swift	HealthLog/Models/InsightsLayoutSections.swift	6	open
 HealthLogTests/Repositories/InsightsTargetsRepositoryTests.swift	HealthLog/Repositories/InsightsTargetsRepository.swift	6	open
-HealthLogTests/Repositories/IntradayPulseRepositoryTests.swift	HealthLog/Repositories/IntradayPulseRepository.swift	9	open
+HealthLogTests/Repositories/IntradayPulseRepositoryTests.swift	HealthLog/Repositories/IntradayPulseRepository.swift	9	transferred
 HealthLogTests/Repositories/LabsRepositoryTests.swift	HealthLog/Repositories/LabsRepository.swift	13	transferred
 HealthLogTests/Repositories/MeasurementAvailabilityTests.swift	HealthLog/Models/Measurement.swift	9	open
 HealthLogTests/Repositories/MeasurementAverage30Tests.swift	HealthLog/Models/Measurement.swift	3	open
@@ -492,7 +492,7 @@ HealthLogTests/Screens/IllnessPresentationTests.swift	HealthLog/Screens/Illness/
 HealthLogTests/Screens/InjectionSitesPlacementTests.swift	HealthLog/Models/InjectionSite.swift	2	open
 HealthLogTests/Screens/Insights/EcgWaveformMathTests.swift	HealthLog/Screens/Insights/Sub/EcgWaveformView.swift	8	transferred
 HealthLogTests/Screens/Insights/FullscreenChartOrientationTests.swift	HealthLog/Screens/Charts/FullscreenChartFrame.swift	4	open
-HealthLogTests/Screens/Insights/InsightsCategoryGroupsTests.swift	HealthLog/Screens/Insights/InsightsCategoryGroups.swift	21	open
+HealthLogTests/Screens/Insights/InsightsCategoryGroupsTests.swift	HealthLog/Screens/Insights/InsightsCategoryGroups.swift	21	transferred
 HealthLogTests/Screens/Insights/InsightsDataSlotModuleGateTests.swift	HealthLog/Models/Insight.swift	12	transferred
 HealthLogTests/Screens/Insights/InsightsDeepLinkEmptySpecialTests.swift	HealthLog/Models/Insight.swift	5	open
 HealthLogTests/Screens/Insights/InsightsEcgSpecialPageTests.swift	HealthLog/Models/Insight.swift	10	open
@@ -509,7 +509,7 @@ HealthLogTests/Screens/Insights/InsightsScoreGridTests.swift	HealthLog/Models/In
 HealthLogTests/Screens/Insights/InsightsScoreRowTests.swift	HealthLog/Models/Insight.swift	28	transferred
 HealthLogTests/Screens/Insights/InsightsSpecialPagesTests.swift	HealthLog/Screens/Insights/InsightsMetricTabStrip.swift	13	transferred
 HealthLogTests/Screens/Insights/InsightsStepsPageTests.swift	HealthLog/Models/Insight.swift	6	open
-HealthLogTests/Screens/Insights/InsightsStripAnchorTests.swift	HealthLog/Screens/Insights/InsightsCategoryGroups.swift	4	open
+HealthLogTests/Screens/Insights/InsightsStripAnchorTests.swift	HealthLog/Screens/Insights/InsightsCategoryGroups.swift	4	transferred
 HealthLogTests/Screens/Insights/InsightsStripCustomizationTests.swift	HealthLog/Models/Insight.swift	6	transferred
 HealthLogTests/Screens/Insights/InsightsStripGeometryTests.swift	HealthLog/Screens/Insights/InsightsStripIndicator.swift	9	transferred
 HealthLogTests/Screens/Insights/InsightsTaxonomyParityTests.swift	HealthLog/Models/Insight.swift	6	open
@@ -519,9 +519,9 @@ HealthLogTests/Screens/Insights/MetricRangeDeltaPriorLabelTests.swift	HealthLog/
 HealthLogTests/Screens/Insights/MetricRangeDeltaTests.swift	HealthLog/Screens/Insights/Sub/MetricRangeDelta.swift	10	transferred
 HealthLogTests/Screens/Insights/MoodSheetSizingTests.swift	HealthLog/Models/Mood.swift	4	open
 HealthLogTests/Screens/Insights/ScoreDetailBuildingBlockTests.swift	HealthLog/Models/ScoreDetailWire.swift	9	transferred
-HealthLogTests/Screens/Insights/ScoreRingTileLabelTests.swift	HealthLog/Screens/Insights/Sub/InsightsScoreRingCards.swift	5	open
+HealthLogTests/Screens/Insights/ScoreRingTileLabelTests.swift	HealthLog/Screens/Insights/Sub/InsightsScoreRingCards.swift	5	transferred
 HealthLogTests/Screens/Insights/ScoreTimelineTests.swift	HealthLog/Models/DailyAsk.swift	24	transferred
-HealthLogTests/Screens/Insights/ScoreUnifyTests.swift	HealthLog/Models/DailyAsk.swift	7	open
+HealthLogTests/Screens/Insights/ScoreUnifyTests.swift	HealthLog/Models/DailyAsk.swift	7	transferred
 HealthLogTests/Screens/Insights/TrendChipSteadyGlyphTests.swift	HealthLog/Screens/Dashboard/Tiles/HLDashboardTile+TrendChip.swift	1	open
 HealthLogTests/Screens/InsightsAvailabilityRefreshTests.swift	HealthLog/Models/Insight.swift	2	open
 HealthLogTests/Screens/InsightsAvailabilityStatementTests.swift	HealthLog/Screens/Insights/InsightsAvailabilityStatement.swift	2	transferred
@@ -659,7 +659,7 @@ HealthLogTests/Server150/TileRowTests.swift	HealthLog/Screens/Insights/Sub/Insig
 HealthLogTests/Server150/ToDoRowIdentityTests.swift	HealthLog/Screens/Dashboard/TodayMorning.swift	4	transferred
 HealthLogTests/Server150/TodayToDoActionTests.swift	HealthLog/Screens/Dashboard/TodayToDo.swift	8	open
 HealthLogTests/Server150/TreatmentSeriesContractTests.swift	HealthLog/Models/TreatmentSeries.swift	16	open
-HealthLogTests/Server151/BloodPressureWeekOfferTests.swift	HealthLog/Models/BloodPressureWeek.swift	1	open
+HealthLogTests/Server151/BloodPressureWeekOfferTests.swift	HealthLog/Models/BloodPressureWeek.swift	1	transferred
 HealthLogTests/Server151/BloodPressureWeekTests.swift	HealthLog/Models/BloodPressureWeek.swift	18	transferred
 HealthLogTests/Server151/DayWeatherTests.swift	HealthLog/Models/DayWeather.swift	13	transferred
 HealthLogTests/Server151/DocumentImagingLinksTests.swift	HealthLog/Models/Documents/DocumentImagingLink.swift	6	transferred

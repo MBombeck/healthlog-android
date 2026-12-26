@@ -1,0 +1,252 @@
+# englishDark
+0 0 402 874	id=insights.page.overview role=other
+16 74 125 41	id=insights.page.header.title.overview role=staticText label=Insights heading=True
+342 74 44 44	id=insights.header.customiseMenu role=button label=Customize insights actionable=True
+0 176 402 698	id=insights.page role=other
+16 188 370 120	id=insights.overview.derived.preparing role=other label=Preparing your assessment…
+16 324 370 132	id=insights.vitals role=other
+16 332 370 20	role=staticText label=Vitals heading=True
+16 360 370 96	id=insights.vital.weight role=button label=Weight, 78.4 kg, Trend falling, a good direction for you actionable=True
+16 472 370 181	id=insights.clinicalSignals.healthStatus role=other
+32 488 338 18	role=staticText label=Drifting from your normal heading=True
+32 531 338 34	role=staticText label=Pulse, 92, Above your usual range, Usual 56 to 74
+32 573 338 34	role=staticText label=Weight, 80, Above your usual range, Usual 77 to 79
+32 615 60 22	id=sources.healthStatus role=button label=Sources and method actionable=True
+16 670 370 155	id=insights.clinicalSignals.breathing role=other
+32 686 338 18	role=staticText label=Breathing during sleep heading=True
+32 728 338 50	role=staticText label=Elevated events flagged, Nights tracked: 21, Flagged events: 2, trending up, according to your device
+32 786 60 22	id=sources.breathing role=button label=Sources and method actionable=True
+16 841 370 222	id=labs.clinicalSignals.changes role=other
+32 872 270 18	role=staticText label=What changed since your last panel heading=True
+326 857 44 44	id=labs.clinicalSignals.dismiss role=button label=Dismiss actionable=True
+32 913 232 18	role=staticText label=Latest 2026-11-20 vs 2026-06-05
+32 951 338 44	role=other label=HbA1c. 5.6 %. ↓ -0.3, before 5.9. In range
+32 1011 338 44	role=other label=LDL. 130 mg/dL. ↑ +12, before 118. Above range
+16 1079 370 44	id=insights.correlations.discovery role=other
+16 1079 370 44	id=insights.correlations.discovery.disclosure role=button label=Relationships in your data value=Collapsed actionable=True
+16 1139 370 82	id=insights.timeline.entry role=button label=Timeline, Conditions, medications and values on one time axis actionable=True
+0 126 402 50	id=insights.tabStrip role=other
+16 134 92 34	id=insights.tabStrip.pill.overview role=button label=Overview actionable=True selected=True
+116 135 43 32	id=insights.tabStrip.customize role=button label=Customize tab strip actionable=True
+16 74 125 41	text=Insights
+16 74 125 41	text=Insights lines=1
+16 332 370 20	text=Vitals lines=1
+54 379 41 14	text=Weight lines=1
+295 376 39 20	text=78.4 lines=1
+335 381 16 14	text= kg lines=1
+32 488 338 18	text=Drifting from your normal lines=1
+52 531 295 18	text=Pulse lines=1
+351 531 19 18	text=92 lines=1
+52 551 223 14	text=Above your usual range, Usual 56 to 74 lines=1
+52 573 295 18	text=Weight lines=1
+351 573 19 18	text=80 lines=1
+52 593 223 14	text=Above your usual range, Usual 77 to 79 lines=1
+46 619 46 14	text=Sources lines=1
+32 686 338 18	text=Breathing during sleep lines=1
+63 728 169 18	text=Elevated events flagged lines=1
+63 748 307 30	text=Nights tracked: 21, Flagged events: 2, trending up, according to your device lines=2
+46 790 46 14	text=Sources lines=1
+32 872 270 18	text=What changed since your last panel lines=1
+32 913 232 18	text=Latest 2026-11-20 vs 2026-06-05 lines=1
+32 956 44 18	text=HbA1c lines=1
+32 976 101 14	text=↓ -0.3, before 5.9 lines=1
+327 956 43 18	text=5.6 % lines=1
+323 976 47 14	text=In range lines=1
+32 1016 28 18	text=LDL lines=1
+32 1036 97 14	text=↑ +12, before 118 lines=1
+291 1016 79 18	text=130 mg/dL lines=1
+297 1036 73 14	text=Above range lines=1
+16 1091 352 20	text=Relationships in your data lines=1
+70 1155 60 18	text=Timeline lines=1
+70 1175 277 30	text=Conditions, medications and values on one time axis lines=2
+28 142 68 18	text=Overview lines=1
+28 142 68 18	text=Overview lines=1
+# germanLargestFont
+0 0 402 874	id=insights.page.overview role=other
+16 74 151 49	id=insights.page.header.title.overview role=staticText label=Insights heading=True
+322 131 64 64	id=insights.header.customiseMenu role=button label=Insights anpassen actionable=True
+0 268 402 606	id=insights.page role=other
+16 280 370 120	id=insights.overview.derived.preparing role=other label=Einschätzung wird erstellt…
+16 416 370 194	id=insights.vitals role=other
+16 424 370 35	role=staticText label=Vitalwerte heading=True
+16 466 370 143	id=insights.vital.weight role=button label=Gewicht, 78,4 kg, Trend fallend, gute Richtung für dich actionable=True
+16 625 370 367	id=insights.clinicalSignals.healthStatus role=other
+32 641 338 68	role=staticText label=Abweichung von deiner Norm heading=True
+32 734 338 95	role=staticText label=Puls, 92, Über deinem üblichen Bereich, Üblich 56 bis 74
+32 837 338 95	role=staticText label=Gewicht, 80, Über deinem üblichen Bereich, Üblich 77 bis 79
+32 940 105 37	id=sources.healthStatus role=button label=Quellen und Methode actionable=True
+16 1009 370 328	id=insights.clinicalSignals.breathing role=other
+32 1025 217 32	role=staticText label=Atmung im Schlaf heading=True
+32 1081 338 195	role=staticText label=Erhöhte Ereignisse markiert, Erfasste Nächte: 21, Markierte Ereignisse: 2, Tendenz steigend, laut deinem Gerät
+32 1284 105 37	id=sources.breathing role=button label=Quellen und Methode actionable=True
+16 1353 370 577	id=labs.clinicalSignals.changes role=other
+32 1369 338 104	role=staticText label=Was sich seit deinem letzten Befund geändert hat heading=True
+32 1481 64 64	id=labs.clinicalSignals.dismiss role=button label=Ausblenden actionable=True
+32 1557 338 68	role=staticText label=Aktuell 2026-11-20 vs. 2026-06-05
+32 1646 338 130	role=other label=HbA1c. 5,6 %. ↓ -0,3, vorher 5,9. Im Bereich
+32 1792 338 130	role=other label=LDL. 130 mg/dL. ↑ +12, vorher 118. Über Bereich
+16 1946 370 72	id=insights.correlations.discovery role=other
+16 1946 370 72	id=insights.correlations.discovery.disclosure role=button label=Zusammenhänge in deinen Daten value=Eingeklappt actionable=True
+16 2034 370 210	id=insights.timeline.entry role=button label=Zeitleiste, Erkrankungen, Medikamente und Werte auf einer Zeitachse actionable=True
+0 203 402 64	id=insights.tabStrip role=other
+16 211 142 48	id=insights.tabStrip.pill.overview role=button label=Überblick actionable=True selected=True
+166 213 58 44	id=insights.tabStrip.customize role=button label=Tab-Leiste anpassen actionable=True
+16 74 151 49	text=Insights
+16 74 151 49	text=Insights lines=1
+16 424 370 35	text=Vitalwerte lines=1
+61 482 89 28	text=Gewicht lines=1
+32 515 66 35	text=78,4 lines=1
+98 519 29 29	text= kg lines=1
+32 641 338 68	text=Abweichung von deiner Norm lines=2
+64 734 267 32	text=Puls lines=1
+335 734 35 32	text=92 lines=1
+64 768 306 61	text=Über deinem üblichen Bereich, Üblich 56 bis 74 lines=2
+64 837 267 32	text=Gewicht lines=1
+335 837 35 32	text=80 lines=1
+64 871 306 61	text=Über deinem üblichen Bereich, Üblich 77 bis 79 lines=2
+58 944 79 29	text=Quellen lines=1
+32 1025 217 32	text=Atmung im Schlaf lines=1
+82 1081 288 68	text=Erhöhte Ereignisse markiert lines=2
+82 1152 288 125	text=Erfasste Nächte: 21, Markierte Ereignisse: 2, Tendenz steigend, laut deinem Gerät lines=4
+58 1288 79 29	text=Quellen lines=1
+32 1369 338 104	text=Was sich seit deinem letzten Befund geändert hat lines=3
+32 1557 338 68	text=Aktuell 2026-11-20 vs. 2026-06-05 lines=2
+32 1646 75 32	text=HbA1c lines=1
+32 1680 182 29	text=↓ -0,3, vorher 5,9 lines=1
+32 1713 72 32	text=5,6 % lines=1
+61 1747 113 29	text=Im Bereich lines=1
+32 1792 48 32	text=LDL lines=1
+32 1826 176 29	text=↑ +12, vorher 118 lines=1
+32 1859 137 32	text=130 mg/dL lines=1
+58 1893 139 29	text=Über Bereich lines=1
+16 1946 343 72	text=Zusammenhänge in deinen Daten lines=2
+32 2101 110 32	text=Zeitleiste lines=1
+32 2135 307 93	text=Erkrankungen, Medikamente und Werte auf einer Zeitachse lines=3
+28 219 118 32	text=Überblick lines=1
+28 219 118 32	text=Überblick lines=1
+# germanLight
+0 0 402 874	id=insights.page.overview role=other
+16 74 125 41	id=insights.page.header.title.overview role=staticText label=Insights heading=True
+342 74 44 44	id=insights.header.customiseMenu role=button label=Insights anpassen actionable=True
+0 176 402 698	id=insights.page role=other
+16 188 370 120	id=insights.overview.derived.preparing role=other label=Einschätzung wird erstellt…
+16 324 370 132	id=insights.vitals role=other
+16 332 370 20	role=staticText label=Vitalwerte heading=True
+16 360 370 96	id=insights.vital.weight role=button label=Gewicht, 78,4 kg, Trend fallend, gute Richtung für dich actionable=True
+16 472 370 181	id=insights.clinicalSignals.healthStatus role=other
+32 488 338 18	role=staticText label=Abweichung von deiner Norm heading=True
+32 531 338 34	role=staticText label=Puls, 92, Über deinem üblichen Bereich, Üblich 56 bis 74
+32 573 338 34	role=staticText label=Gewicht, 80, Über deinem üblichen Bereich, Üblich 77 bis 79
+32 615 57 22	id=sources.healthStatus role=button label=Quellen und Methode actionable=True
+16 670 370 155	id=insights.clinicalSignals.breathing role=other
+32 686 338 18	role=staticText label=Atmung im Schlaf heading=True
+32 728 338 50	role=staticText label=Erhöhte Ereignisse markiert, Erfasste Nächte: 21, Markierte Ereignisse: 2, Tendenz steigend, laut deinem Gerät
+32 786 57 22	id=sources.breathing role=button label=Quellen und Methode actionable=True
+16 841 370 222	id=labs.clinicalSignals.changes role=other
+32 874 270 15	role=staticText label=Was sich seit deinem letzten Befund geändert hat heading=True
+326 857 44 44	id=labs.clinicalSignals.dismiss role=button label=Ausblenden actionable=True
+32 913 242 18	role=staticText label=Aktuell 2026-11-20 vs. 2026-06-05
+32 951 338 44	role=other label=HbA1c. 5,6 %. ↓ -0,3, vorher 5,9. Im Bereich
+32 1011 338 44	role=other label=LDL. 130 mg/dL. ↑ +12, vorher 118. Über Bereich
+16 1079 370 44	id=insights.correlations.discovery role=other
+16 1079 370 44	id=insights.correlations.discovery.disclosure role=button label=Zusammenhänge in deinen Daten value=Eingeklappt actionable=True
+16 1139 370 82	id=insights.timeline.entry role=button label=Zeitleiste, Erkrankungen, Medikamente und Werte auf einer Zeitachse actionable=True
+0 126 402 50	id=insights.tabStrip role=other
+16 134 93 34	id=insights.tabStrip.pill.overview role=button label=Überblick actionable=True selected=True
+117 135 43 32	id=insights.tabStrip.customize role=button label=Tab-Leiste anpassen actionable=True
+16 74 125 41	text=Insights
+16 74 125 41	text=Insights lines=1
+16 332 370 20	text=Vitalwerte lines=1
+54 379 47 14	text=Gewicht lines=1
+295 376 39 20	text=78,4 lines=1
+335 381 16 14	text= kg lines=1
+32 488 338 18	text=Abweichung von deiner Norm lines=1
+52 531 295 18	text=Puls lines=1
+351 531 19 18	text=92 lines=1
+52 551 268 14	text=Über deinem üblichen Bereich, Üblich 56 bis 74 lines=1
+52 573 295 18	text=Gewicht lines=1
+351 573 19 18	text=80 lines=1
+52 593 267 14	text=Über deinem üblichen Bereich, Üblich 77 bis 79 lines=1
+46 619 43 14	text=Quellen lines=1
+32 686 338 18	text=Atmung im Schlaf lines=1
+63 728 194 18	text=Erhöhte Ereignisse markiert lines=1
+63 748 307 30	text=Erfasste Nächte: 21, Markierte Ereignisse: 2, Tendenz steigend, laut deinem Gerät lines=2
+46 790 43 14	text=Quellen lines=1
+32 874 270 15	text=Was sich seit deinem letzten Befund geändert hat lines=1
+32 913 242 18	text=Aktuell 2026-11-20 vs. 2026-06-05 lines=1
+32 956 44 18	text=HbA1c lines=1
+32 976 102 14	text=↓ -0,3, vorher 5,9 lines=1
+327 956 43 18	text=5,6 % lines=1
+309 976 61 14	text=Im Bereich lines=1
+32 1016 28 18	text=LDL lines=1
+32 1036 98 14	text=↑ +12, vorher 118 lines=1
+291 1016 79 18	text=130 mg/dL lines=1
+295 1036 75 14	text=Über Bereich lines=1
+16 1091 352 20	text=Zusammenhänge in deinen Daten lines=1
+70 1155 65 18	text=Zeitleiste lines=1
+70 1175 277 30	text=Erkrankungen, Medikamente und Werte auf einer Zeitachse lines=2
+28 142 69 18	text=Überblick lines=1
+28 142 69 18	text=Überblick lines=1
+# koreanLight
+0 0 402 874	id=insights.page.overview role=other
+16 74 126 50	id=insights.page.header.title.overview role=staticText label=인사이트 heading=True
+342 74 44 44	id=insights.header.customiseMenu role=button label=인사이트 맞춤 설정 actionable=True
+0 186 402 688	id=insights.page role=other
+16 198 370 120	id=insights.overview.derived.preparing role=other label=평가를 준비하는 중…
+16 334 370 137	id=insights.vitals role=other
+16 342 370 25	role=staticText label=바이탈 heading=True
+16 374 370 96	id=insights.vital.weight role=button label=체중, 78.4 kg, 추이 하락, 나에게 좋은 방향 actionable=True
+16 487 370 204	id=insights.clinicalSignals.healthStatus role=other
+32 503 338 22	role=staticText label=평소와 달라지는 중 heading=True
+32 549 338 42	role=staticText label=맥박, 92, 평소 범위보다 높음, 평소 56~74
+32 599 338 42	role=staticText label=체중, 80, 평소 범위보다 높음, 평소 77~79
+32 649 36 26	id=sources.healthStatus role=button label=출처 및 방법 actionable=True
+16 707 370 154	id=insights.clinicalSignals.breathing role=other
+32 723 338 22	role=staticText label=수면 중 호흡 heading=True
+32 769 338 42	role=staticText label=증가된 이벤트 감지됨, 추적한 밤: 21, 감지된 이벤트: 2, 증가 추세, 기기 측정 기준
+32 819 36 26	id=sources.breathing role=button label=출처 및 방법 actionable=True
+16 877 370 226	id=labs.clinicalSignals.changes role=other
+32 905 270 22	role=staticText label=지난 검사 이후 달라진 점 heading=True
+326 893 44 44	id=labs.clinicalSignals.dismiss role=button label=닫기 actionable=True
+32 949 218 22	role=staticText label=최근 2026-11-20 vs 2026-06-05
+32 992 338 44	role=other label=HbA1c. 5.6 %. ↓ -0.3, 이전 5.9. 범위 내
+32 1052 338 44	role=other label=LDL. 130 mg/dL. ↑ +12, 이전 118. 범위 위
+16 1120 370 44	id=insights.correlations.discovery role=other
+16 1120 370 44	id=insights.correlations.discovery.disclosure role=button label=내 데이터 속 관계 value=접힘 actionable=True
+16 1180 370 76	id=insights.timeline.entry role=button label=타임라인, 질환, 약, 수치를 하나의 시간 축에 actionable=True
+0 132 402 54	id=insights.tabStrip role=other
+16 140 52 38	id=insights.tabStrip.pill.overview role=button label=개요 actionable=True selected=True
+76 143 43 32	id=insights.tabStrip.customize role=button label=탭 막대 맞춤 설정 actionable=True
+16 74 126 50	text=인사이트
+16 74 126 50	text=인사이트 lines=1
+16 342 370 25	text=바이탈 lines=1
+54 392 22 17	text=체중 lines=1
+295 390 39 20	text=78.4 lines=1
+335 395 16 14	text= kg lines=1
+32 503 338 22	text=평소와 달라지는 중 lines=1
+52 549 295 22	text=맥박 lines=1
+351 552 19 18	text=92 lines=1
+52 573 166 18	text=평소 범위보다 높음, 평소 56~74 lines=1
+52 599 295 22	text=체중 lines=1
+351 602 19 18	text=80 lines=1
+52 623 165 18	text=평소 범위보다 높음, 평소 77~79 lines=1
+46 653 23 18	text=출처 lines=1
+32 723 338 22	text=수면 중 호흡 lines=1
+63 769 132 22	text=증가된 이벤트 감지됨 lines=1
+63 793 295 18	text=추적한 밤: 21, 감지된 이벤트: 2, 증가 추세, 기기 측정 기준 lines=1
+46 823 23 18	text=출처 lines=1
+32 905 270 22	text=지난 검사 이후 달라진 점 lines=1
+32 949 218 22	text=최근 2026-11-20 vs 2026-06-05 lines=1
+32 995 44 18	text=HbA1c lines=1
+32 1015 87 18	text=↓ -0.3, 이전 5.9 lines=1
+327 995 43 18	text=5.6 % lines=1
+333 1015 37 18	text=범위 내 lines=1
+32 1055 28 18	text=LDL lines=1
+32 1075 83 18	text=↑ +12, 이전 118 lines=1
+291 1055 79 18	text=130 mg/dL lines=1
+333 1075 37 18	text=범위 위 lines=1
+16 1129 352 25	text=내 데이터 속 관계 lines=1
+70 1197 55 22	text=타임라인 lines=1
+70 1221 170 18	text=질환, 약, 수치를 하나의 시간 축에 lines=1
+28 148 28 22	text=개요 lines=1
+28 148 28 22	text=개요 lines=1

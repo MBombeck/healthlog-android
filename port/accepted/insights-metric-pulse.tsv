@@ -1,15 +1,14 @@
 # englishDark
-16 -135 86 41	id=insights.page.header.title.pulse role=staticText label=Pulse heading=True
-342 -135 44 44	id=insights.metric.info.pulse role=button label=About Pulse actionable=True
-16 -67 370 20	role=staticText label=Last measurement heading=True
-32 -23 45 41	role=staticText label=63
-81 -5 31 18	role=staticText label=bpm
-292 -23 78 22	role=other label=Delta to the previous period: -1.2 bpm
-32 26 155 14	role=staticText label=Monday, Nov 30 at 8:41 AM
-16 72 370 387	id=chart.card role=other
-32 88 338 18	role=staticText label=Trend heading=True
-32 130 338 15	id=chart.card.periodSummary role=staticText label=Nov 1 to Nov 30, Mean 64 bpm
-32 154 338 38	id=chart.card.headline role=staticText label=Your usual range is 117 to 126 bpm; today's 120 bpm sits within it.
+16 -89 86 41	id=insights.page.header.title.pulse role=staticText label=Pulse heading=True
+342 -89 44 44	id=insights.metric.info.pulse role=button label=About Pulse actionable=True
+16 -21 370 20	role=staticText label=Last measurement heading=True
+32 23 45 41	role=staticText label=63
+81 41 31 18	role=staticText label=bpm
+292 23 78 22	role=other label=Delta to the previous period: -1.2 bpm
+32 72 155 14	role=staticText label=Monday, Nov 30 at 8:41 AM
+16 118 370 341	id=chart.card role=other
+32 134 338 18	role=staticText label=Trend heading=True
+32 176 338 15	id=chart.card.periodSummary role=staticText label=Nov 1 to Nov 30, Mean 64 bpm
 32 200 338 220	role=button label=Pulse trend value=Mean 64 bpm, min 58, max 68 actionable=True
 32 200 26 14	role=staticText label=bpm
 36 394 15 14	role=staticText label=50
@@ -30,7 +29,7 @@
 32 585 199 14	id=insights.metric.pulse.intraday.coverage role=staticText label=Based on 354 readings across 11 h.
 32 608 338 220	role=other label=Your day's shape value=354 readings between 00:00 to 10:40. Resting reference 59 bpm.
 32 836 60 22	id=sources.healthStatus role=button label=Sources and method actionable=True
-32 898 338 50	id=insights.metric.pulse.ecgCrossLink role=button label=ECG recordings, 3 recordings on file., Latest device result: No signs of atrial fibrillation. actionable=True
+32 898 338 50	id=insights.metric.pulse.ecgCrossLink role=button label=ECG recordings, 3 recordings on file. Latest device result: No signs of atrial fibrillation. actionable=True
 32 980 338 44	role=button label=Show all measurements, No entries actionable=True
 45 788 312 44	id=hl.periodBar role=other label=Select time range
 45 788 52 44	role=button label=Day actionable=True
@@ -39,16 +38,15 @@
 201 788 52 44	role=button label=6 months actionable=True
 253 788 52 44	role=button label=Year actionable=True
 305 788 52 44	role=button label=All data actionable=True
-16 -135 86 41	text=Pulse
-16 -135 86 41	text=Pulse lines=1
-16 -67 370 20	text=Last measurement lines=1
-32 -23 45 41	text=63 lines=1
-81 -5 31 18	text=bpm lines=1
-316 -19 46 14	text=1.2 bpm lines=1
-32 26 155 14	text=Monday, Nov 30 at 8:41 AM lines=1
-32 88 338 18	text=Trend lines=1
-32 130 338 15	text=Nov 1 to Nov 30 lines=1
-32 154 338 38	text=Your usual range is 117 to 126 bpm; today's 120 bpm sits within it. lines=2
+16 -89 86 41	text=Pulse
+16 -89 86 41	text=Pulse lines=1
+16 -21 370 20	text=Last measurement lines=1
+32 23 45 41	text=63 lines=1
+81 41 31 18	text=bpm lines=1
+316 27 46 14	text=1.2 bpm lines=1
+32 72 155 14	text=Monday, Nov 30 at 8:41 AM lines=1
+32 134 338 18	text=Trend lines=1
+32 176 338 15	text=Nov 1 to Nov 30 lines=1
 32 200 26 14	text=bpm lines=1
 36 394 15 14	text=50 lines=1
 37 359 15 14	text=55 lines=1
@@ -76,7 +74,7 @@
 295 813 46 14	text=6:00 PM lines=1
 46 840 46 14	text=Sources lines=1
 70 898 110 18	text=ECG recordings lines=1
-70 918 277 30	text=3 recordings on file., Latest device result: No signs of atrial fibrillation. lines=2
+70 918 277 30	text=3 recordings on file. Latest device result: No signs of atrial fibrillation. lines=2
 32 985 167 18	text=Show all measurements lines=1
 32 1005 58 14	text=No entries lines=1
 66 801 11 18	text=D lines=1
@@ -86,17 +84,16 @@
 274 801 10 18	text=Y lines=1
 322 801 18 18	text=All lines=1
 # germanLargestFont
-16 -527 82 49	id=insights.page.header.title.pulse role=staticText label=Puls heading=True
-322 -469 64 64	id=insights.metric.info.pulse role=button label=Info zu Puls actionable=True
-16 -381 370 35	role=staticText label=Letzte Messung heading=True
-32 -323 54 49	role=staticText label=63
-90 -309 52 32	role=staticText label=bpm
-32 -269 126 37	role=other label=Delta zum vorherigen Zeitraum: -1,2 bpm
-32 -225 244 29	role=staticText label=Montag, 30. Nov., 08:41
-16 -164 370 528	id=chart.card role=other
-32 -148 88 32	role=staticText label=Verlauf heading=True
-32 -91 338 30	id=chart.card.periodSummary role=staticText label=1. Nov. bis 30. Nov., Ø 64 bpm
-32 -54 338 104	id=chart.card.headline role=staticText label=Dein üblicher Bereich liegt bei 117 bis 126 bpm; heute liegt 120 bpm darin.
+16 -414 82 49	id=insights.page.header.title.pulse role=staticText label=Puls heading=True
+322 -357 64 64	id=insights.metric.info.pulse role=button label=Info zu Puls actionable=True
+16 -269 370 35	role=staticText label=Letzte Messung heading=True
+32 -210 54 49	role=staticText label=63
+90 -197 52 32	role=staticText label=bpm
+32 -157 126 37	role=other label=Delta zum vorherigen Zeitraum: -1,2 bpm
+32 -112 244 29	role=staticText label=Montag, 30. Nov., 08:41
+16 -52 370 416	id=chart.card role=other
+32 -36 88 32	role=staticText label=Verlauf heading=True
+32 21 338 30	id=chart.card.periodSummary role=staticText label=1. Nov. bis 30. Nov., Ø 64 bpm
 32 59 338 220	role=button label=Puls Verlauf value=Mittel 64 bpm, Min 58, Max 68 actionable=True
 32 59 49 29	role=staticText label=bpm
 36 232 28 29	role=staticText label=50
@@ -113,19 +110,18 @@
 32 525 338 61	id=insights.metric.pulse.intraday.coverage role=staticText label=Basierend auf 354 Messungen über 11 Std.
 32 593 338 220	role=other label=Der Verlauf deines Tages value=354 Messungen zwischen 00:00 bis 10:40. Ruhe-Referenz 59 bpm.
 32 821 105 37	id=sources.healthStatus role=button label=Quellen und Methode actionable=True
-32 898 338 196	id=insights.metric.pulse.ecgCrossLink role=button label=EKG-Aufzeichnungen, 3 Aufzeichnungen vorhanden., Letztes Geräte-Ergebnis: Keine Anzeichen von Vorhofflimmern. actionable=True
+32 898 338 196	id=insights.metric.pulse.ecgCrossLink role=button label=EKG-Aufzeichnungen, 3 Aufzeichnungen vorhanden. Letztes Geräte-Ergebnis: Keine Anzeichen von Vorhofflimmern. actionable=True
 32 1126 338 63	role=button label=Alle Messungen anzeigen, Keine Einträge actionable=True
 147 789 107 35	role=button label=Zeitraum value=Monat actionable=True
-16 -527 82 49	text=Puls
-16 -527 82 49	text=Puls lines=1
-16 -381 370 35	text=Letzte Messung lines=1
-32 -323 54 49	text=63 lines=1
-90 -309 52 32	text=bpm lines=1
-66 -265 84 29	text=1,2 bpm lines=1
-32 -225 244 29	text=Montag, 30. Nov., 08:41 lines=1
-32 -148 88 32	text=Verlauf lines=1
-32 -91 338 30	text=1. Nov. bis 30. Nov. lines=1
-32 -54 338 104	text=Dein üblicher Bereich liegt bei 117 bis 126 bpm; heute liegt 120 bpm darin. lines=3
+16 -414 82 49	text=Puls
+16 -414 82 49	text=Puls lines=1
+16 -269 370 35	text=Letzte Messung lines=1
+32 -210 54 49	text=63 lines=1
+90 -197 52 32	text=bpm lines=1
+66 -153 84 29	text=1,2 bpm lines=1
+32 -112 244 29	text=Montag, 30. Nov., 08:41 lines=1
+32 -36 88 32	text=Verlauf lines=1
+32 21 338 30	text=1. Nov. bis 30. Nov. lines=1
 32 59 49 29	text=bpm lines=1
 36 232 28 29	text=50 lines=1
 36 173 29 29	text=60 lines=1
@@ -148,22 +144,21 @@
 299 785 57 29	text=18:00 lines=1
 58 825 79 29	text=Quellen lines=1
 32 935 259 32	text=EKG-Aufzeichnungen lines=1
-32 969 307 125	text=3 Aufzeichnungen vorhanden., Letztes Geräte-Ergebnis: Keine Anzeichen von Vorhofflimmern. lines=4
+32 969 307 125	text=3 Aufzeichnungen vorhanden. Letztes Geräte-Ergebnis: Keine Anzeichen von Vorhofflimmern. lines=4
 32 1126 305 32	text=Alle Messungen anzeigen lines=1
 32 1160 149 29	text=Keine Einträge lines=1
 147 789 79 35	text=Monat lines=1
 # germanLight
-16 -135 67 41	id=insights.page.header.title.pulse role=staticText label=Puls heading=True
-342 -135 44 44	id=insights.metric.info.pulse role=button label=Info zu Puls actionable=True
-16 -67 370 20	role=staticText label=Letzte Messung heading=True
-32 -23 45 41	role=staticText label=63
-81 -5 31 18	role=staticText label=bpm
-292 -23 78 22	role=other label=Delta zum vorherigen Zeitraum: -1,2 bpm
-32 26 135 14	role=staticText label=Montag, 30. Nov., 08:41
-16 72 370 387	id=chart.card role=other
-32 88 338 18	role=staticText label=Verlauf heading=True
-32 130 338 15	id=chart.card.periodSummary role=staticText label=1. Nov. bis 30. Nov., Ø 64 bpm
-32 154 338 38	id=chart.card.headline role=staticText label=Dein üblicher Bereich liegt bei 117 bis 126 bpm; heute liegt 120 bpm darin.
+16 -89 67 41	id=insights.page.header.title.pulse role=staticText label=Puls heading=True
+342 -89 44 44	id=insights.metric.info.pulse role=button label=Info zu Puls actionable=True
+16 -21 370 20	role=staticText label=Letzte Messung heading=True
+32 23 45 41	role=staticText label=63
+81 41 31 18	role=staticText label=bpm
+292 23 78 22	role=other label=Delta zum vorherigen Zeitraum: -1,2 bpm
+32 72 135 14	role=staticText label=Montag, 30. Nov., 08:41
+16 118 370 341	id=chart.card role=other
+32 134 338 18	role=staticText label=Verlauf heading=True
+32 176 338 15	id=chart.card.periodSummary role=staticText label=1. Nov. bis 30. Nov., Ø 64 bpm
 32 200 338 220	role=button label=Puls Verlauf value=Mittel 64 bpm, Min 58, Max 68 actionable=True
 32 200 26 14	role=staticText label=bpm
 36 394 15 14	role=staticText label=50
@@ -184,7 +179,7 @@
 32 585 240 14	id=insights.metric.pulse.intraday.coverage role=staticText label=Basierend auf 354 Messungen über 11 Std.
 32 608 338 220	role=other label=Der Verlauf deines Tages value=354 Messungen zwischen 00:00 bis 10:40. Ruhe-Referenz 59 bpm.
 32 836 57 22	id=sources.healthStatus role=button label=Quellen und Methode actionable=True
-32 898 338 50	id=insights.metric.pulse.ecgCrossLink role=button label=EKG-Aufzeichnungen, 3 Aufzeichnungen vorhanden., Letztes Geräte-Ergebnis: Keine Anzeichen von Vorhofflimmern. actionable=True
+32 898 338 50	id=insights.metric.pulse.ecgCrossLink role=button label=EKG-Aufzeichnungen, 3 Aufzeichnungen vorhanden. Letztes Geräte-Ergebnis: Keine Anzeichen von Vorhofflimmern. actionable=True
 32 980 338 44	role=button label=Alle Messungen anzeigen, Keine Einträge actionable=True
 45 788 312 44	id=hl.periodBar role=other label=Zeitraum auswählen
 45 788 52 44	role=button label=Tag actionable=True
@@ -193,16 +188,15 @@
 201 788 52 44	role=button label=6 Monate actionable=True
 253 788 52 44	role=button label=Jahr actionable=True
 305 788 52 44	role=button label=Alle Daten actionable=True
-16 -135 67 41	text=Puls
-16 -135 67 41	text=Puls lines=1
-16 -67 370 20	text=Letzte Messung lines=1
-32 -23 45 41	text=63 lines=1
-81 -5 31 18	text=bpm lines=1
-316 -19 46 14	text=1,2 bpm lines=1
-32 26 135 14	text=Montag, 30. Nov., 08:41 lines=1
-32 88 338 18	text=Verlauf lines=1
-32 130 338 15	text=1. Nov. bis 30. Nov. lines=1
-32 154 338 38	text=Dein üblicher Bereich liegt bei 117 bis 126 bpm; heute liegt 120 bpm darin. lines=2
+16 -89 67 41	text=Puls
+16 -89 67 41	text=Puls lines=1
+16 -21 370 20	text=Letzte Messung lines=1
+32 23 45 41	text=63 lines=1
+81 41 31 18	text=bpm lines=1
+316 27 46 14	text=1,2 bpm lines=1
+32 72 135 14	text=Montag, 30. Nov., 08:41 lines=1
+32 134 338 18	text=Verlauf lines=1
+32 176 338 15	text=1. Nov. bis 30. Nov. lines=1
 32 200 26 14	text=bpm lines=1
 36 394 15 14	text=50 lines=1
 37 359 15 14	text=55 lines=1
@@ -230,7 +224,7 @@
 295 813 31 14	text=18:00 lines=1
 46 840 43 14	text=Quellen lines=1
 70 898 151 18	text=EKG-Aufzeichnungen lines=1
-70 918 277 30	text=3 Aufzeichnungen vorhanden., Letztes Geräte-Ergebnis: Keine Anzeichen von Vorhofflimmern. lines=2
+70 918 277 30	text=3 Aufzeichnungen vorhanden. Letztes Geräte-Ergebnis: Keine Anzeichen von Vorhofflimmern. lines=2
 32 985 181 18	text=Alle Messungen anzeigen lines=1
 32 1005 81 14	text=Keine Einträge lines=1
 66 801 10 18	text=T lines=1
@@ -240,17 +234,16 @@
 275 801 9 18	text=J lines=1
 318 801 27 18	text=Alle lines=1
 # koreanLight
-16 -176 63 50	id=insights.page.header.title.pulse role=staticText label=맥박 heading=True
-342 -176 44 44	id=insights.metric.info.pulse role=button label=맥박 정보 actionable=True
-16 -102 370 25	role=staticText label=마지막 측정 heading=True
-32 -53 45 41	role=staticText label=63
-81 -35 31 18	role=staticText label=bpm
-292 -53 78 22	role=other label=이전 기간 대비 변화: -1.2 bpm
-32 -5 140 18	role=staticText label=11월 30일 월요일 오전 8:41
-16 45 370 402	id=chart.card role=other
-32 61 338 22	role=staticText label=추이 heading=True
-32 108 338 19	id=chart.card.periodSummary role=staticText label=11월 1일~11월 30일, 평균 64 bpm
-32 135 338 42	id=chart.card.headline role=staticText label=평소 범위: 117~126 bpm. 오늘 값 120 bpm, 범위 안이에요.
+16 -126 63 50	id=insights.page.header.title.pulse role=staticText label=맥박 heading=True
+342 -126 44 44	id=insights.metric.info.pulse role=button label=맥박 정보 actionable=True
+16 -52 370 25	role=staticText label=마지막 측정 heading=True
+32 -3 45 41	role=staticText label=63
+81 15 31 18	role=staticText label=bpm
+292 -3 78 22	role=other label=이전 기간 대비 변화: -1.2 bpm
+32 45 140 18	role=staticText label=11월 30일 월요일 오전 8:41
+16 95 370 352	id=chart.card role=other
+32 111 338 22	role=staticText label=추이 heading=True
+32 158 338 19	id=chart.card.periodSummary role=staticText label=11월 1일~11월 30일, 평균 64 bpm
 32 185 338 220	role=button label=맥박 추세 value=평균 64 bpm, 최소 58, 최대 68 actionable=True
 32 185 26 14	role=staticText label=bpm
 36 376 15 14	role=staticText label=50
@@ -271,7 +264,7 @@
 32 578 161 18	id=insights.metric.pulse.intraday.coverage role=staticText label=11시간 동안 측정값 354개 기준.
 32 604 338 220	role=other label=내 하루의 흐름 value=00:00~10:40 사이 측정값 354개. 안정 시 기준 59 bpm.
 32 832 36 26	id=sources.healthStatus role=button label=출처 및 방법 actionable=True
-32 898 338 44	id=insights.metric.pulse.ecgCrossLink role=button label=심전도 기록, 보관된 기록 3건., 최근 기기 결과: 심방세동 징후 없음. actionable=True
+32 898 338 44	id=insights.metric.pulse.ecgCrossLink role=button label=심전도 기록, 보관된 기록 3건. 최근 기기 결과: 심방세동 징후 없음. actionable=True
 32 974 338 44	role=button label=모든 측정값 보기, 기록 없음 actionable=True
 45 788 312 44	id=hl.periodBar role=other label=기간 선택
 45 788 52 44	role=button label=일 actionable=True
@@ -280,16 +273,15 @@
 201 788 52 44	role=button label=6개월 actionable=True
 253 788 52 44	role=button label=연도 actionable=True
 305 788 52 44	role=button label=전체 데이터 actionable=True
-16 -176 63 50	text=맥박
-16 -176 63 50	text=맥박 lines=1
-16 -102 370 25	text=마지막 측정 lines=1
-32 -53 45 41	text=63 lines=1
-81 -35 31 18	text=bpm lines=1
-316 -49 46 14	text=1.2 bpm lines=1
-32 -5 140 18	text=11월 30일 월요일 오전 8:41 lines=1
-32 61 338 22	text=추이 lines=1
-32 108 338 19	text=11월 1일~11월 30일 lines=1
-32 135 338 42	text=평소 범위: 117~126 bpm. 오늘 값 120 bpm, 범위 안이에요. lines=2
+16 -126 63 50	text=맥박
+16 -126 63 50	text=맥박 lines=1
+16 -52 370 25	text=마지막 측정 lines=1
+32 -3 45 41	text=63 lines=1
+81 15 31 18	text=bpm lines=1
+316 1 46 14	text=1.2 bpm lines=1
+32 45 140 18	text=11월 30일 월요일 오전 8:41 lines=1
+32 111 338 22	text=추이 lines=1
+32 158 338 19	text=11월 1일~11월 30일 lines=1
 32 185 26 14	text=bpm lines=1
 36 376 15 14	text=50 lines=1
 37 341 15 14	text=55 lines=1
@@ -317,7 +309,7 @@
 295 806 52 18	text=오후 6:00 lines=1
 46 836 23 18	text=출처 lines=1
 70 899 73 22	text=심전도 기록 lines=1
-70 923 273 18	text=보관된 기록 3건., 최근 기기 결과: 심방세동 징후 없음. lines=1
+70 923 269 18	text=보관된 기록 3건. 최근 기기 결과: 심방세동 징후 없음. lines=1
 32 975 105 22	text=모든 측정값 보기 lines=1
 32 999 48 18	text=기록 없음 lines=1
 64 799 14 22	text=일 lines=1

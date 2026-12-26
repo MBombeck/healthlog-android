@@ -78,6 +78,7 @@ import dev.healthlog.android.models.UnitPreferences
 import dev.healthlog.android.screens.insights.MetricRangeDelta
 import dev.healthlog.android.screens.measurements.SleepSplitCaption
 import dev.healthlog.android.stores.ChartDetailStore
+import dev.healthlog.android.stores.chartAgeCaption
 import dev.healthlog.android.stores.avg30LastYear
 import dev.healthlog.android.stores.chartCardAccessibilitySeries
 import dev.healthlog.android.stores.chartCardHasError
@@ -386,6 +387,8 @@ internal fun MetricChart(
     val shown = rememberGlide(store, dates, domain)
     val descriptor = ChartsAccessibility.makeDescriptor(store.chartCardAccessibilitySeries(units), kind, unit, MetricValueFormatter.deltaFractionDigits(kind, units))
     val loading = localizedString("Loading")
+    // What is read out of an old state says how old it is, before its numbers.
+    val spoken = listOfNotNull(store.chartAgeCaption(), descriptor.summary).joinToString(", ")
     val hint = localizedString("Double-tap to open the chart full screen")
     HLChart(
         dates = dates,
@@ -394,7 +397,7 @@ internal fun MetricChart(
         unit = MetricDurationFormat.axisUnit(unit, kind = kind),
         modifier = modifier.semantics {
             contentDescription = descriptor.title
-            stateDescription = if (store.chartCardIsLoading) loading else descriptor.summary
+            stateDescription = if (store.chartCardIsLoading) loading else spoken
             if (open != null) {
                 role = Role.Button
                 onClick(hint) { open(); true }

@@ -3,8 +3,11 @@ package dev.healthlog.android.screens.charts
 import android.app.Activity
 import android.content.Context
 import android.content.ContextWrapper
+import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
@@ -38,14 +41,16 @@ fun <Period : HLRangeOption> FullscreenChartFrame(
     period: Period,
     onPeriod: (Period) -> Unit,
     hasCourse: Boolean,
+    /** "As of 14:32" while the chart shows a stored state, see [StoredStateLine]. */
+    age: String? = null,
     plot: @Composable () -> Unit,
 ) = Cover(title) {
-    HlPeriodBar(periods, period, onPeriod, label = localizedString("Time range")) { Plot(hasCourse, plot) }
+    HlPeriodBar(periods, period, onPeriod, label = localizedString("Time range")) { Plot(hasCourse, age, plot) }
 }
 
 /** The same for a page with one fixed window: there is no period to choose here either. */
 @Composable
-fun FullscreenChartFrame(title: String, hasCourse: Boolean, plot: @Composable () -> Unit) = Cover(title) { Plot(hasCourse, plot) }
+fun FullscreenChartFrame(title: String, hasCourse: Boolean, plot: @Composable () -> Unit) = Cover(title) { Plot(hasCourse, plot = plot) }
 
 @Composable
 private fun Cover(title: String, content: @Composable () -> Unit) {
@@ -59,13 +64,16 @@ private fun Cover(title: String, content: @Composable () -> Unit) {
 }
 
 @Composable
-private fun Plot(hasCourse: Boolean, plot: @Composable () -> Unit) =
-    Box(Modifier.fillMaxSize().hlGlassSource().hlScreenBackground().padding(LocalSafeAreaInsets.current).padding(top = HLSpace.sm), Alignment.Center) {
-        if (hasCourse) {
-            Box(Modifier.fillMaxSize().padding(start = HLSpace.md, end = HLSpace.md, bottom = HLLayout.cardInset)) { plot() }
-        } else {
-            // Only after another period was chosen in here: the page opens it over a drawn chart.
-            HLEmptyState("chart.line.flattrend.xyaxis", localizedString("No measurements in the selected range"), Modifier.testTag("chart.fullscreen.empty"))
+private fun Plot(hasCourse: Boolean, age: String? = null, plot: @Composable () -> Unit) =
+    Column(Modifier.fillMaxSize().hlGlassSource().hlScreenBackground().padding(LocalSafeAreaInsets.current).padding(top = HLSpace.sm), Arrangement.spacedBy(HLSpace.sm)) {
+        if (age != null) Box(Modifier.padding(horizontal = HLSpace.md)) { StoredStateLine(age) }
+        Box(Modifier.fillMaxWidth().weight(1f), Alignment.Center) {
+            if (hasCourse) {
+                Box(Modifier.fillMaxSize().padding(start = HLSpace.md, end = HLSpace.md, bottom = HLLayout.cardInset)) { plot() }
+            } else {
+                // Only after another period was chosen in here: the page opens it over a drawn chart.
+                HLEmptyState("chart.line.flattrend.xyaxis", localizedString("No measurements in the selected range"), Modifier.testTag("chart.fullscreen.empty"))
+            }
         }
     }
 
@@ -80,7 +88,6 @@ object FullscreenChartOrientation {
 }
 
 // inlined: apply: policy
-// omitted: age, StoredStateLine: the age of a stored state on the pages of the insights, with their package
 // omitted: fullscreenChartCover, opensFullscreenChart, FullscreenChartPresentation, FullscreenChartCardTap, sourceID, namespace: the cover is a window of its own and rises from below
 // inlined: fullscreenChartTap, fullscreenChartTraits, FullscreenChartTraits, fullScreenChart, FullscreenChartPeriodBar: at the card of each chart, in the page's actions and in the frame
 // inlined: HLSpace.sm 1 of 2: the padding on top is the one of the bar

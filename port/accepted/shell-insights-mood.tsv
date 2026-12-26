@@ -1,0 +1,331 @@
+# englishDark
+-402 0 402 874	id=insights.page.overview role=other
+-386 74 125 41	id=insights.page.header.title.overview role=staticText label=Insights heading=True
+-402 176 402 698	id=insights.page role=other
+-386 250 370 82	id=insights.timeline.entry role=button label=Timeline, Conditions, medications and values on one time axis actionable=True
+-386 192 370 38	id=hl.errorBanner role=other label=Error value=not found actions=['Try again']
+0 0 402 874	id=insights.page.mood role=other
+16 74 89 41	id=insights.page.header.title.mood role=staticText label=Mood heading=True
+298 74 44 44	id=insights.mood.info role=button label=About Mood actionable=True
+342 74 44 44	id=insights.mood.settings role=button label=Customize insights actionable=True
+16 196 370 20	role=staticText label=Mood today heading=True
+16 224 370 95	role=other label=Current mood value=Latest Good. 30-day average 4.0
+16 335 370 69	id=mood.statistics role=other
+16 343 370 53	role=other label=Entries 4 in 30 days
+16 428 370 20	role=staticText label=Trend heading=True
+32 472 338 220	role=other label=Mood trend
+338 518 32 13	role=other label=Reference line value=4, Ø 4.0
+36 646 32 14	role=staticText label=Awful
+51 566 17 14	role=staticText label=OK
+37 485 31 14	role=staticText label=Great
+175 678 41 14	role=staticText label=Nov 28
+275 678 41 14	role=staticText label=Nov 29
+16 724 370 181	id=insights.mood.relations.loadFailed role=other
+148 783 105 20	role=staticText label=Couldn’t load heading=True
+46 811 310 18	role=staticText label=What shapes your mood could not be loaded.
+41 841 320 48	id=async.list.error.retry role=button label=Try again actionable=True
+16 921 370 60	id=insights.mood.showAll role=other
+32 929 338 44	role=button label=Show all entries, 4 entries in the period actionable=True
+45 739 312 44	id=hl.periodBar role=other label=Select time range
+45 739 52 44	role=button label=Day actionable=True
+97 739 52 44	role=button label=Week actionable=True
+149 739 52 44	role=button label=Month actionable=True selected=True
+201 739 52 44	role=button label=6 months actionable=True
+253 739 52 44	role=button label=Year actionable=True
+305 739 52 44	role=button label=All data actionable=True
+402 0 402 874	id=insights.page.medications role=other
+0 126 402 50	id=insights.tabStrip role=other
+16 134 92 34	id=insights.tabStrip.pill.overview role=button label=Overview actionable=True
+116 134 65 34	id=insights.tabStrip.pill.mood role=button label=Mood actionable=True selected=True
+190 134 112 34	id=insights.tabStrip.pill.medications role=button label=Medications actionable=True
+309 134 55 34	id=insights.tabStrip.pill.ecg role=button label=ECG actionable=True
+372 135 43 32	id=insights.tabStrip.customize role=button label=Customize tab strip actionable=True
+25 795 77 53	id=house role=button label=Home actionable=True
+94 795 77 53	id=pills role=button label=Meds actionable=True
+163 795 77 53	id=plus.circle role=button label=Add measurement actionable=True
+231 795 77 53	id=sparkles role=button label=Insights actionable=True selected=True
+300 795 77 53	id=ellipsis role=button label=More actionable=True
+-386 74 125 41	text=Insights
+-386 74 125 41	text=Insights lines=1
+-332 266 60 18	text=Timeline lines=1
+-332 286 277 30	text=Conditions, medications and values on one time axis lines=2
+-345 200 55 14	text=not found lines=1
+-91 204 55 14	text=Try again lines=1
+16 74 89 41	text=Mood
+16 74 89 41	text=Mood lines=1
+16 196 370 20	text=Mood today lines=1
+32 240 96 41	text=Good lines=1
+32 289 58 14	text=Ø 30d 4.0 lines=1
+181 343 41 14	text=Entries lines=1
+195 359 12 20	text=4 lines=1
+172 381 57 14	text=in 30 days lines=1
+16 428 370 20	text=Trend lines=1
+36 646 32 14	text=Awful lines=1
+51 566 17 14	text=OK lines=1
+37 485 31 14	text=Great lines=1
+175 678 41 14	text=Nov 28 lines=1
+275 678 41 14	text=Nov 29 lines=1
+148 783 105 20	text=Couldn’t load lines=1
+46 811 310 18	text=What shapes your mood could not be loaded. lines=1
+177 855 74 20	text=Try again lines=1
+32 934 112 18	text=Show all entries lines=1
+32 954 124 14	text=4 entries in the period lines=1
+66 752 11 18	text=D lines=1
+116 752 15 18	text=W lines=1
+168 752 14 18	text=M lines=1
+215 752 23 18	text=6M lines=1
+274 752 10 18	text=Y lines=1
+322 752 18 18	text=All lines=1
+28 142 68 18	text=Overview lines=1
+128 142 41 18	text=Mood lines=1
+202 142 88 18	text=Medications lines=1
+321 142 31 18	text=ECG lines=1
+28 142 68 18	text=Overview lines=1
+128 142 41 18	text=Mood lines=1
+202 142 88 18	text=Medications lines=1
+321 142 31 18	text=ECG lines=1
+# germanLargestFont
+-402 0 402 874	id=insights.page.overview role=other
+-386 74 151 49	id=insights.page.header.title.overview role=staticText label=Insights heading=True
+-402 196 402 678	id=insights.page role=other
+-386 332 370 210	id=insights.timeline.entry role=button label=Zeitleiste, Erkrankungen, Medikamente und Werte auf einer Zeitachse actionable=True
+-386 212 370 100	id=hl.errorBanner role=other label=Fehler value=not found actions=['Erneut versuchen']
+0 0 402 874	id=insights.page.mood role=other
+16 74 196 49	id=insights.page.header.title.mood role=staticText label=Stimmung heading=True
+258 131 64 64	id=insights.mood.info role=button label=Info zu Stimmung actionable=True
+322 131 64 64	id=insights.mood.settings role=button label=Insights anpassen actionable=True
+16 288 370 35	role=staticText label=Stimmung heute heading=True
+16 330 370 118	role=other label=Aktuelle Stimmung value=Aktuell Gut. 30-Tage-Durchschnitt 4,0
+16 465 370 112	id=mood.statistics role=other
+16 473 370 96	role=other label=Einträge 4 in 30 Tagen
+16 601 370 35	role=staticText label=Verlauf heading=True
+32 659 338 220	role=other label=Stimmungsverlauf
+314 687 56 26	role=other label=Referenzlinie value=4, Ø 4,0
+36 813 68 29	role=staticText label=Lausig
+71 739 33 29	role=staticText label=OK
+43 664 62 29	role=staticText label=Super
+200 851 84 29	role=staticText label=28. Nov.
+16 911 370 282	id=insights.mood.relations.loadFailed role=other
+79 970 245 35	role=staticText label=Konnte nicht laden heading=True
+32 1013 338 104	role=staticText label=Was deine Stimmung prägt, konnte nicht geladen werden.
+41 1129 320 48	id=async.list.error.retry role=button label=Erneut versuchen actionable=True
+16 1209 370 79	id=insights.mood.showAll role=other
+32 1217 338 63	role=button label=Alle Einträge anzeigen, 4 Einträge im Zeitraum actionable=True
+147 740 107 35	role=button label=Zeitraum value=Monat actionable=True
+402 0 402 874	id=insights.page.medications role=other
+0 203 402 64	id=insights.tabStrip role=other
+16 211 142 48	id=insights.tabStrip.pill.overview role=button label=Überblick actionable=True
+166 211 150 48	id=insights.tabStrip.pill.mood role=button label=Stimmung actionable=True selected=True
+324 211 192 48	id=insights.tabStrip.pill.medications role=button label=Medikamente actionable=True
+524 211 76 48	id=insights.tabStrip.pill.ecg role=button label=EKG actionable=True
+608 213 58 44	id=insights.tabStrip.customize role=button label=Tab-Leiste anpassen actionable=True
+25 795 77 53	id=house role=button label=Dashboard actionable=True
+94 795 77 53	id=pills role=button label=Medikamente actionable=True
+163 795 77 53	id=plus.circle role=button label=Messwert erfassen actionable=True
+231 795 77 53	id=sparkles role=button label=Insights actionable=True selected=True
+300 795 77 53	id=ellipsis role=button label=Mehr actionable=True
+-386 74 151 49	text=Insights
+-386 74 151 49	text=Insights lines=1
+-370 398 110 32	text=Zeitleiste lines=1
+-370 433 307 93	text=Erkrankungen, Medikamente und Werte auf einer Zeitachse lines=3
+-330 220 99 29	text=not found lines=1
+-297 267 192 29	text=Erneut versuchen lines=1
+16 74 196 49	text=Stimmung
+16 74 196 49	text=Stimmung lines=1
+16 288 370 35	text=Stimmung heute lines=1
+32 346 79 50	text=Gut lines=1
+32 404 152 29	text=Ø 30 Tage 4,0 lines=1
+156 473 90 28	text=Einträge lines=1
+191 503 19 35	text=4 lines=1
+140 540 122 29	text=in 30 Tagen lines=1
+16 601 370 35	text=Verlauf lines=1
+36 813 68 29	text=Lausig lines=1
+71 739 33 29	text=OK lines=1
+43 664 62 29	text=Super lines=1
+200 851 84 29	text=28. Nov. lines=1
+79 970 245 35	text=Konnte nicht laden lines=1
+32 1013 338 104	text=Was deine Stimmung prägt, konnte nicht geladen werden. lines=3
+105 1136 231 35	text=Erneut versuchen lines=1
+32 1217 265 32	text=Alle Einträge anzeigen lines=1
+32 1252 235 29	text=4 Einträge im Zeitraum lines=1
+147 740 79 35	text=Monat lines=1
+28 219 118 32	text=Überblick lines=1
+178 219 126 32	text=Stimmung lines=1
+336 219 168 32	text=Medikamente lines=1
+536 219 52 32	text=EKG lines=1
+28 219 118 32	text=Überblick lines=1
+178 219 126 32	text=Stimmung lines=1
+336 219 168 32	text=Medikamente lines=1
+536 219 52 32	text=EKG lines=1
+# germanLight
+-402 0 402 874	id=insights.page.overview role=other
+-386 74 125 41	id=insights.page.header.title.overview role=staticText label=Insights heading=True
+-402 176 402 698	id=insights.page role=other
+-386 250 370 82	id=insights.timeline.entry role=button label=Zeitleiste, Erkrankungen, Medikamente und Werte auf einer Zeitachse actionable=True
+-386 192 370 38	id=hl.errorBanner role=other label=Fehler value=not found actions=['Erneut versuchen']
+0 0 402 874	id=insights.page.mood role=other
+16 74 161 41	id=insights.page.header.title.mood role=staticText label=Stimmung heading=True
+298 74 44 44	id=insights.mood.info role=button label=Info zu Stimmung actionable=True
+342 74 44 44	id=insights.mood.settings role=button label=Insights anpassen actionable=True
+16 196 370 20	role=staticText label=Stimmung heute heading=True
+16 224 370 95	role=other label=Aktuelle Stimmung value=Aktuell Gut. 30-Tage-Durchschnitt 4,0
+16 335 370 69	id=mood.statistics role=other
+16 343 370 53	role=other label=Einträge 4 in 30 Tagen
+16 428 370 20	role=staticText label=Verlauf heading=True
+32 472 338 220	role=other label=Stimmungsverlauf
+338 518 32 13	role=other label=Referenzlinie value=4, Ø 4,0
+36 646 37 14	role=staticText label=Lausig
+56 566 17 14	role=staticText label=OK
+40 485 33 14	role=staticText label=Super
+179 678 47 14	role=staticText label=28. Nov.
+276 678 47 14	role=staticText label=29. Nov.
+16 724 370 201	id=insights.mood.relations.loadFailed role=other
+127 783 147 20	role=staticText label=Konnte nicht laden heading=True
+32 811 338 38	role=staticText label=Was deine Stimmung prägt, konnte nicht geladen werden.
+41 861 320 48	id=async.list.error.retry role=button label=Erneut versuchen actionable=True
+16 941 370 60	id=insights.mood.showAll role=other
+32 949 338 44	role=button label=Alle Einträge anzeigen, 4 Einträge im Zeitraum actionable=True
+45 739 312 44	id=hl.periodBar role=other label=Zeitraum auswählen
+45 739 52 44	role=button label=Tag actionable=True
+97 739 52 44	role=button label=Woche actionable=True
+149 739 52 44	role=button label=Monat actionable=True selected=True
+201 739 52 44	role=button label=6 Monate actionable=True
+253 739 52 44	role=button label=Jahr actionable=True
+305 739 52 44	role=button label=Alle Daten actionable=True
+402 0 402 874	id=insights.page.medications role=other
+0 126 402 50	id=insights.tabStrip role=other
+16 134 93 34	id=insights.tabStrip.pill.overview role=button label=Überblick actionable=True
+117 134 96 34	id=insights.tabStrip.pill.mood role=button label=Stimmung actionable=True selected=True
+221 134 121 34	id=insights.tabStrip.pill.medications role=button label=Medikamente actionable=True
+350 134 54 34	id=insights.tabStrip.pill.ecg role=button label=EKG actionable=True
+413 135 43 32	id=insights.tabStrip.customize role=button label=Tab-Leiste anpassen actionable=True
+25 795 77 53	id=house role=button label=Dashboard actionable=True
+94 795 77 53	id=pills role=button label=Medikamente actionable=True
+163 795 77 53	id=plus.circle role=button label=Messwert erfassen actionable=True
+231 795 77 53	id=sparkles role=button label=Insights actionable=True selected=True
+300 795 77 53	id=ellipsis role=button label=Mehr actionable=True
+-386 74 125 41	text=Insights
+-386 74 125 41	text=Insights lines=1
+-332 266 65 18	text=Zeitleiste lines=1
+-332 286 277 30	text=Erkrankungen, Medikamente und Werte auf einer Zeitachse lines=2
+-345 200 55 14	text=not found lines=1
+-140 204 104 14	text=Erneut versuchen lines=1
+16 74 161 41	text=Stimmung
+16 74 161 41	text=Stimmung lines=1
+16 196 370 20	text=Stimmung heute lines=1
+32 240 66 41	text=Gut lines=1
+32 289 83 14	text=Ø 30 Tage 4,0 lines=1
+177 343 48 14	text=Einträge lines=1
+195 359 12 20	text=4 lines=1
+168 381 65 14	text=in 30 Tagen lines=1
+16 428 370 20	text=Verlauf lines=1
+36 646 37 14	text=Lausig lines=1
+56 566 17 14	text=OK lines=1
+40 485 33 14	text=Super lines=1
+179 678 47 14	text=28. Nov. lines=1
+276 678 47 14	text=29. Nov. lines=1
+127 783 147 20	text=Konnte nicht laden lines=1
+32 811 338 38	text=Was deine Stimmung prägt, konnte nicht geladen werden. lines=2
+144 875 140 20	text=Erneut versuchen lines=1
+32 954 157 18	text=Alle Einträge anzeigen lines=1
+32 974 128 14	text=4 Einträge im Zeitraum lines=1
+66 752 10 18	text=T lines=1
+116 752 15 18	text=W lines=1
+168 752 14 18	text=M lines=1
+215 752 23 18	text=6M lines=1
+275 752 9 18	text=J lines=1
+318 752 27 18	text=Alle lines=1
+28 142 69 18	text=Überblick lines=1
+129 142 72 18	text=Stimmung lines=1
+233 142 97 18	text=Medikamente lines=1
+362 142 30 18	text=EKG lines=1
+28 142 69 18	text=Überblick lines=1
+129 142 72 18	text=Stimmung lines=1
+233 142 97 18	text=Medikamente lines=1
+362 142 30 18	text=EKG lines=1
+# koreanLight
+-402 0 402 874	id=insights.page.overview role=other
+-386 74 126 50	id=insights.page.header.title.overview role=staticText label=인사이트 heading=True
+-402 186 402 688	id=insights.page role=other
+-386 264 370 76	id=insights.timeline.entry role=button label=타임라인, 질환, 약, 수치를 하나의 시간 축에 actionable=True
+-386 202 370 42	id=hl.errorBanner role=other label=오류 value=not found actions=['다시 시도']
+0 0 402 874	id=insights.page.mood role=other
+16 74 63 50	id=insights.page.header.title.mood role=staticText label=기분 heading=True
+298 74 44 44	id=insights.mood.info role=button label=기분 정보 actionable=True
+342 74 44 44	id=insights.mood.settings role=button label=인사이트 맞춤 설정 actionable=True
+16 206 370 25	role=staticText label=오늘 기분 heading=True
+16 238 370 108	role=other label=현재 기분 value=최근 좋음. 30일 평균 4.0
+16 363 370 76	id=mood.statistics role=other
+16 371 370 60	role=other label=기록 4 30일 후
+16 463 370 25	role=staticText label=추이 heading=True
+32 512 338 220	role=other label=기분 추세
+325 553 45 16	role=other label=기준선 value=4, 평균 4.0
+36 681 48 18	role=staticText label=아주 나쁨
+62 602 23 18	role=staticText label=보통
+36 522 48 18	role=staticText label=아주 좋음
+186 714 50 18	role=staticText label=11월 28일
+280 714 50 18	role=staticText label=11월 29일
+16 764 370 190	id=insights.mood.relations.loadFailed role=other
+152 823 98 25	role=staticText label=불러오지 못함 heading=True
+59 856 284 22	role=staticText label=기분에 영향을 주는 요인을 불러오지 못했어요.
+41 890 320 48	id=async.list.error.retry role=button label=다시 시도 actionable=True
+16 970 370 60	id=insights.mood.showAll role=other
+32 978 338 44	role=button label=모든 기록 보기, 기간 내 기록 4개 actionable=True
+45 739 312 44	id=hl.periodBar role=other label=기간 선택
+45 739 52 44	role=button label=일 actionable=True
+97 739 52 44	role=button label=주 actionable=True
+149 739 52 44	role=button label=월 actionable=True selected=True
+201 739 52 44	role=button label=6개월 actionable=True
+253 739 52 44	role=button label=연도 actionable=True
+305 739 52 44	role=button label=전체 데이터 actionable=True
+402 0 402 874	id=insights.page.medications role=other
+0 132 402 54	id=insights.tabStrip role=other
+16 140 52 38	id=insights.tabStrip.pill.overview role=button label=개요 actionable=True
+76 140 52 38	id=insights.tabStrip.pill.mood role=button label=기분 actionable=True selected=True
+136 140 52 38	id=insights.tabStrip.pill.medications role=button label=복약 actionable=True
+196 140 66 38	id=insights.tabStrip.pill.ecg role=button label=심전도 actionable=True
+270 143 43 32	id=insights.tabStrip.customize role=button label=탭 막대 맞춤 설정 actionable=True
+25 795 77 53	id=house role=button label=홈 actionable=True
+94 795 77 53	id=pills role=button label=약 actionable=True
+163 795 77 53	id=plus.circle role=button label=측정값 추가 actionable=True
+231 795 77 53	id=sparkles role=button label=인사이트 actionable=True selected=True
+300 795 77 53	id=ellipsis role=button label=더 보기 actionable=True
+-386 74 126 50	text=인사이트
+-386 74 126 50	text=인사이트 lines=1
+-332 281 55 22	text=타임라인 lines=1
+-332 305 170 18	text=질환, 약, 수치를 하나의 시간 축에 lines=1
+-345 210 55 14	text=not found lines=1
+-85 214 49 18	text=다시 시도 lines=1
+16 74 63 50	text=기분
+16 74 63 50	text=기분 lines=1
+16 206 370 25	text=오늘 기분 lines=1
+32 254 65 50	text=좋음 lines=1
+32 313 76 18	text=30일 평균 4.0 lines=1
+190 371 22 17	text=기록 lines=1
+195 390 12 20	text=4 lines=1
+181 412 40 17	text=30일 후 lines=1
+16 463 370 25	text=추이 lines=1
+36 681 48 18	text=아주 나쁨 lines=1
+62 602 23 18	text=보통 lines=1
+36 522 48 18	text=아주 좋음 lines=1
+186 714 50 18	text=11월 28일 lines=1
+280 714 50 18	text=11월 29일 lines=1
+152 823 98 25	text=불러오지 못함 lines=1
+59 856 284 22	text=기분에 영향을 주는 요인을 불러오지 못했어요. lines=1
+181 901 67 25	text=다시 시도 lines=1
+32 979 91 22	text=모든 기록 보기 lines=1
+32 1003 86 18	text=기간 내 기록 4개 lines=1
+64 750 14 22	text=일 lines=1
+116 752 15 18	text=W lines=1
+168 752 14 18	text=M lines=1
+215 752 23 18	text=6M lines=1
+272 750 14 22	text=년 lines=1
+317 750 28 22	text=전체 lines=1
+28 148 28 22	text=개요 lines=1
+88 148 28 22	text=기분 lines=1
+148 148 28 22	text=복약 lines=1
+208 148 42 22	text=심전도 lines=1
+28 148 28 22	text=개요 lines=1
+88 148 28 22	text=기분 lines=1
+148 148 28 22	text=복약 lines=1
+208 148 42 22	text=심전도 lines=1

@@ -1,0 +1,241 @@
+# englishDark
+16 74 147 41	id=insights.page.header.title.recoveryScore role=staticText label=Recovery heading=True
+342 74 44 44	id=insights.metric.info.recoveryScore role=button label=About Recovery actionable=True
+16 134 370 186	id=insights.deviceRecovery.whoop role=staticText label=WHOOP, 58%, Nov 30, 14-day history
+16 344 370 20	role=staticText label=Last measurement heading=True
+16 372 370 95	id=measurement.background role=button label=58, Monday, Nov 30 at 7:54 AM value=Collapsed actionable=True
+16 491 86 37	role=other label=Min 58
+110 491 86 37	role=other label=Mean 72.5
+205 491 86 37	role=other label=Max 87
+299 491 86 37	role=other label=Median 72.5
+16 551 370 341	id=chart.card role=other
+32 567 338 18	role=staticText label=Trend heading=True
+32 610 338 15	id=chart.card.periodSummary role=staticText label=Nov 1 to Nov 30, Mean 72.5
+32 633 338 220	role=button label=Recovery trend value=Mean 72.5 , min 58, max 87 actionable=True
+36 828 15 14	role=staticText label=50
+36 777 15 14	role=staticText label=60
+37 727 14 14	role=staticText label=70
+36 676 15 14	role=staticText label=80
+36 626 15 14	role=staticText label=90
+134 839 34 14	role=staticText label=Nov 8
+209 839 38 14	role=staticText label=Nov 15
+284 839 41 14	role=staticText label=Nov 22
+32 916 338 44	role=button label=Show all measurements, 14 entries in the period actionable=True
+45 788 312 44	id=hl.periodBar role=other label=Select time range
+45 788 52 44	role=button label=Day actionable=True
+97 788 52 44	role=button label=Week actionable=True
+149 788 52 44	role=button label=Month actionable=True selected=True
+201 788 52 44	role=button label=6 months actionable=True
+253 788 52 44	role=button label=Year actionable=True
+305 788 52 44	role=button label=All data actionable=True
+16 74 147 41	text=Recovery
+16 74 147 41	text=Recovery lines=1
+32 150 58 18	text=WHOOP lines=1
+32 176 61 33	text=58% lines=1
+101 191 41 14	text=Nov 30 lines=1
+32 289 81 14	text=14-day history lines=1
+16 344 370 20	text=Last measurement lines=1
+32 388 45 41	text=58 lines=1
+32 436 157 14	text=Monday, Nov 30 at 7:54 AM lines=1
+49 491 21 14	text=Min lines=1
+48 507 23 20	text=58 lines=1
+138 491 32 14	text=Mean lines=1
+134 507 39 20	text=72.5 lines=1
+236 491 24 14	text=Max lines=1
+236 507 23 20	text=87 lines=1
+321 491 42 14	text=Median lines=1
+323 507 39 20	text=72.5 lines=1
+32 567 338 18	text=Trend lines=1
+32 610 338 15	text=Nov 1 to Nov 30 lines=1
+36 828 15 14	text=50 lines=1
+36 777 15 14	text=60 lines=1
+37 727 14 14	text=70 lines=1
+36 676 15 14	text=80 lines=1
+36 626 15 14	text=90 lines=1
+134 839 34 14	text=Nov 8 lines=1
+209 839 38 14	text=Nov 15 lines=1
+284 839 41 14	text=Nov 22 lines=1
+32 921 167 18	text=Show all measurements lines=1
+32 941 129 14	text=14 entries in the period lines=1
+66 801 11 18	text=D lines=1
+116 801 15 18	text=W lines=1
+168 801 14 18	text=M lines=1
+215 801 23 18	text=6M lines=1
+274 801 10 18	text=Y lines=1
+322 801 18 18	text=All lines=1
+# germanLargestFont
+16 74 170 49	id=insights.page.header.title.recoveryScore role=staticText label=Erholung heading=True
+322 131 64 64	id=insights.metric.info.recoveryScore role=button label=Info zu Erholung actionable=True
+16 211 370 226	id=insights.deviceRecovery.whoop role=staticText label=WHOOP, 58 %, 30.11., Verlauf 14 Tage
+16 461 370 35	role=staticText label=Letzte Messung heading=True
+16 504 370 118	id=measurement.background role=button label=58, Montag, 30. Nov., 07:54 value=Eingeklappt actionable=True
+16 646 181 65	role=other label=Min 58
+205 646 181 65	role=other label=Ø 72,5
+16 735 181 65	role=other label=Max 87
+205 735 181 65	role=other label=Median 72,5
+16 824 370 384	id=chart.card role=other
+32 840 88 32	role=staticText label=Verlauf heading=True
+32 897 338 30	id=chart.card.periodSummary role=staticText label=1. Nov. bis 30. Nov., Ø 72,5
+32 935 338 220	role=button label=Erholung Verlauf value=Mittel 72,5 , Min 58, Max 87 actionable=True
+36 1061 29 29	role=staticText label=60
+36 967 29 29	role=staticText label=80
+155 1126 70 29	role=staticText label=9. Nov.
+286 1126 84 29	role=staticText label=23. Nov.
+32 1232 338 63	role=button label=Alle Messungen anzeigen, 14 Einträge im Zeitraum actionable=True
+147 789 107 35	role=button label=Zeitraum value=Monat actionable=True
+16 74 170 49	text=Erholung
+16 74 170 49	text=Erholung lines=1
+32 227 102 32	text=WHOOP lines=1
+32 268 86 45	text=58 % lines=1
+126 280 54 29	text=30.11. lines=1
+32 392 158 29	text=Verlauf 14 Tage lines=1
+16 461 370 35	text=Letzte Messung lines=1
+32 520 54 49	text=58 lines=1
+32 577 246 29	text=Montag, 30. Nov., 07:54 lines=1
+87 646 40 28	text=Min lines=1
+87 676 39 35	text=58 lines=1
+287 646 18 28	text=Ø lines=1
+263 676 66 35	text=72,5 lines=1
+83 735 46 28	text=Max lines=1
+87 765 39 35	text=87 lines=1
+256 735 80 28	text=Median lines=1
+263 765 66 35	text=72,5 lines=1
+32 840 88 32	text=Verlauf lines=1
+32 897 338 30	text=1. Nov. bis 30. Nov. lines=1
+36 1061 29 29	text=60 lines=1
+36 967 29 29	text=80 lines=1
+155 1126 70 29	text=9. Nov. lines=1
+286 1126 84 29	text=23. Nov. lines=1
+32 1232 305 32	text=Alle Messungen anzeigen lines=1
+32 1267 244 29	text=14 Einträge im Zeitraum lines=1
+147 789 79 35	text=Monat lines=1
+# germanLight
+16 74 140 41	id=insights.page.header.title.recoveryScore role=staticText label=Erholung heading=True
+342 74 44 44	id=insights.metric.info.recoveryScore role=button label=Info zu Erholung actionable=True
+16 134 370 186	id=insights.deviceRecovery.whoop role=staticText label=WHOOP, 58 %, 30.11., Verlauf 14 Tage
+16 344 370 20	role=staticText label=Letzte Messung heading=True
+16 372 370 95	id=measurement.background role=button label=58, Montag, 30. Nov., 07:54 value=Eingeklappt actionable=True
+16 491 86 37	role=other label=Min 58
+110 491 86 37	role=other label=Ø 72,5
+205 491 86 37	role=other label=Max 87
+299 491 86 37	role=other label=Median 72,5
+16 551 370 341	id=chart.card role=other
+32 567 338 18	role=staticText label=Verlauf heading=True
+32 610 338 15	id=chart.card.periodSummary role=staticText label=1. Nov. bis 30. Nov., Ø 72,5
+32 633 338 220	role=button label=Erholung Verlauf value=Mittel 72,5 , Min 58, Max 87 actionable=True
+36 828 15 14	role=staticText label=50
+36 777 15 14	role=staticText label=60
+37 727 14 14	role=staticText label=70
+36 676 15 14	role=staticText label=80
+36 626 15 14	role=staticText label=90
+145 839 40 14	role=staticText label=9. Nov.
+220 839 45 14	role=staticText label=16. Nov.
+294 839 47 14	role=staticText label=23. Nov.
+32 916 338 44	role=button label=Alle Messungen anzeigen, 14 Einträge im Zeitraum actionable=True
+45 788 312 44	id=hl.periodBar role=other label=Zeitraum auswählen
+45 788 52 44	role=button label=Tag actionable=True
+97 788 52 44	role=button label=Woche actionable=True
+149 788 52 44	role=button label=Monat actionable=True selected=True
+201 788 52 44	role=button label=6 Monate actionable=True
+253 788 52 44	role=button label=Jahr actionable=True
+305 788 52 44	role=button label=Alle Daten actionable=True
+16 74 140 41	text=Erholung
+16 74 140 41	text=Erholung lines=1
+32 150 58 18	text=WHOOP lines=1
+32 176 64 33	text=58 % lines=1
+104 191 31 14	text=30.11. lines=1
+32 289 88 14	text=Verlauf 14 Tage lines=1
+16 344 370 20	text=Letzte Messung lines=1
+32 388 45 41	text=58 lines=1
+32 436 136 14	text=Montag, 30. Nov., 07:54 lines=1
+49 491 21 14	text=Min lines=1
+48 507 23 20	text=58 lines=1
+149 491 9 14	text=Ø lines=1
+134 507 39 20	text=72,5 lines=1
+236 491 24 14	text=Max lines=1
+236 507 23 20	text=87 lines=1
+321 491 42 14	text=Median lines=1
+323 507 39 20	text=72,5 lines=1
+32 567 338 18	text=Verlauf lines=1
+32 610 338 15	text=1. Nov. bis 30. Nov. lines=1
+36 828 15 14	text=50 lines=1
+36 777 15 14	text=60 lines=1
+37 727 14 14	text=70 lines=1
+36 676 15 14	text=80 lines=1
+36 626 15 14	text=90 lines=1
+145 839 40 14	text=9. Nov. lines=1
+220 839 45 14	text=16. Nov. lines=1
+294 839 47 14	text=23. Nov. lines=1
+32 921 181 18	text=Alle Messungen anzeigen lines=1
+32 941 133 14	text=14 Einträge im Zeitraum lines=1
+66 801 10 18	text=T lines=1
+116 801 15 18	text=W lines=1
+168 801 14 18	text=M lines=1
+215 801 23 18	text=6M lines=1
+275 801 9 18	text=J lines=1
+318 801 27 18	text=Alle lines=1
+# koreanLight
+16 74 63 50	id=insights.page.header.title.recoveryScore role=staticText label=회복 heading=True
+342 74 44 44	id=insights.metric.info.recoveryScore role=button label=회복 정보 actionable=True
+16 140 370 189	id=insights.deviceRecovery.whoop role=staticText label=WHOOP, 58%, 11월 30일, 14일 추이
+16 353 370 25	role=staticText label=마지막 측정 heading=True
+16 386 370 99	id=measurement.background role=button label=58, 11월 30일 월요일 오전 7:54 value=접힘 actionable=True
+16 508 86 40	role=other label=최소 58
+110 508 86 40	role=other label=평균 72.5
+205 508 86 40	role=other label=최대 87
+299 508 86 40	role=other label=중앙값 72.5
+16 573 370 349	id=chart.card role=other
+32 589 338 22	role=staticText label=추이 heading=True
+32 635 338 19	id=chart.card.periodSummary role=staticText label=11월 1일~11월 30일, 평균 72.5
+32 662 338 220	role=button label=회복 추세 value=평균 72.5 , 최소 58, 최대 87 actionable=True
+36 853 15 14	role=staticText label=50
+36 803 15 14	role=staticText label=60
+37 754 14 14	role=staticText label=70
+36 704 15 14	role=staticText label=80
+36 655 15 14	role=staticText label=90
+134 864 43 18	role=staticText label=11월 8일
+209 864 48 18	role=staticText label=11월 15일
+284 864 50 18	role=staticText label=11월 22일
+32 945 338 44	role=button label=모든 측정값 보기, 기간 내 기록 14개 actionable=True
+45 788 312 44	id=hl.periodBar role=other label=기간 선택
+45 788 52 44	role=button label=일 actionable=True
+97 788 52 44	role=button label=주 actionable=True
+149 788 52 44	role=button label=월 actionable=True selected=True
+201 788 52 44	role=button label=6개월 actionable=True
+253 788 52 44	role=button label=연도 actionable=True
+305 788 52 44	role=button label=전체 데이터 actionable=True
+16 74 63 50	text=회복
+16 74 63 50	text=회복 lines=1
+32 156 58 18	text=WHOOP lines=1
+32 182 61 33	text=58% lines=1
+101 194 51 18	text=11월 30일 lines=1
+32 295 50 18	text=14일 추이 lines=1
+16 353 370 25	text=마지막 측정 lines=1
+32 402 45 41	text=58 lines=1
+32 450 142 18	text=11월 30일 월요일 오전 7:54 lines=1
+48 508 22 17	text=최소 lines=1
+48 528 23 20	text=58 lines=1
+143 508 22 17	text=평균 lines=1
+134 528 39 20	text=72.5 lines=1
+237 508 22 17	text=최대 lines=1
+236 528 23 20	text=87 lines=1
+326 508 33 17	text=중앙값 lines=1
+323 528 39 20	text=72.5 lines=1
+32 589 338 22	text=추이 lines=1
+32 635 338 19	text=11월 1일~11월 30일 lines=1
+36 853 15 14	text=50 lines=1
+36 803 15 14	text=60 lines=1
+37 754 14 14	text=70 lines=1
+36 704 15 14	text=80 lines=1
+36 655 15 14	text=90 lines=1
+134 864 43 18	text=11월 8일 lines=1
+209 864 48 18	text=11월 15일 lines=1
+284 864 50 18	text=11월 22일 lines=1
+32 946 105 22	text=모든 측정값 보기 lines=1
+32 970 90 18	text=기간 내 기록 14개 lines=1
+64 799 14 22	text=일 lines=1
+116 801 15 18	text=W lines=1
+168 801 14 18	text=M lines=1
+215 801 23 18	text=6M lines=1
+272 799 14 22	text=년 lines=1
+317 799 28 22	text=전체 lines=1

@@ -19,6 +19,9 @@ import dev.healthlog.android.designsystem.HLSectionRank
 import dev.healthlog.android.designsystem.HLTextRole
 import dev.healthlog.android.designsystem.HlConfirmDestructive
 import dev.healthlog.android.designsystem.HlContainerGap
+import dev.healthlog.android.designsystem.LocalDismiss
+import dev.healthlog.android.designsystem.LocalNavigationPath
+import dev.healthlog.android.designsystem.PushedPage
 import dev.healthlog.android.designsystem.Sheet
 import dev.healthlog.android.designsystem.Text
 import dev.healthlog.android.designsystem.color
@@ -42,7 +45,7 @@ import kotlinx.coroutines.delay
 @Composable
 internal fun BloodPressureWeekSection(model: BloodPressureWeekModel, units: UnitPreferences, onCapture: (() -> Unit)?, openReport: (() -> Unit)?) {
     val week = model.week ?: return
-    var showsReadings by remember { mutableStateOf(false) }
+    val path = LocalNavigationPath.current
     Column(Modifier.testTag("bpWeek.section").semantics { isTraversalGroup = true }, verticalArrangement = Arrangement.spacedBy(HLLayout.cardGap)) {
         // The header keeps its room above and below in this stack of the page's gap.
         HlContainerGap(HLLayout.cardGap) {
@@ -50,13 +53,14 @@ internal fun BloodPressureWeekSection(model: BloodPressureWeekModel, units: Unit
                 BloodPressureWeekWording.position(week)?.let { Text(it, font = HLTextRole.note.font.monospacedDigit(), foregroundStyle = HLTextRole.note.color) }
             }
             BloodPressureWeekCard(week, units, onCapture)
-            if (week.hasReadings) HLLinkButton(localizedString("bpWeek.readings"), Modifier.testTag("bpWeek.readings")) { showsReadings = true }
+            if (week.hasReadings) HLLinkButton(localizedString("bpWeek.readings"), Modifier.testTag("bpWeek.readings")) {
+                path?.add(PushedPage { BloodPressureWeekReadingsPage(week, units, onBack = LocalDismiss.current) })
+            }
             if (week.status == BloodPressureWeek.Status.completed && openReport != null) {
                 HLLinkButton(localizedString("Doctor report"), Modifier.testTag("bpWeek.report"), action = openReport)
             }
         }
     }
-    Sheet(showsReadings, { showsReadings = false }) { BloodPressureWeekReadingsPage(week, units, onBack = { showsReadings = false }) }
 }
 
 /** The way into a week and out of it, in the row of the week under "Advanced". */
@@ -100,4 +104,4 @@ internal fun BloodPressureWeekLoad(isOpen: Boolean, model: BloodPressureWeekMode
 // inlined: bloodPressureWeekOpen, mayChangeBloodPressureWeek, mayLogBloodPressure, activeRecordAccess, loadBloodPressureWeek: InsightsMetricScreen+BloodPressureWeek.kt
 // inlined: mayChange, mayLog: InsightsMetricScreen+BloodPressureWeek.kt asks the gate
 // inlined: UnifiedSharingScreen: openReport of InsightsMetricRoutes
-// inlined: MeasureSheetView: logReading of InsightsMetricRoutes
+// inlined: MeasureSheetView, sheet 1 of 2: logReading of InsightsMetricRoutes

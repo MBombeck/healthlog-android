@@ -43,7 +43,12 @@ fun SettingsHealthScoreScreen(container: AppContainer, onBack: () -> Unit) {
     } else {
         HLSheetAction.save(isEnabled = store.hasChanges && !store.isSaving) {
             store.save()
-            store.outcome == HealthScoreConfigStore.SaveOutcome.Saved
+            val isSaved = store.outcome == HealthScoreConfigStore.SaveOutcome.Saved
+            if (isSaved) {
+                container.overview.healthScoreStore.refresh()
+                container.overview.dailyDigestStore.refresh()
+            }
+            isSaved
         }
     }
     HLNavigationPage(
@@ -95,4 +100,4 @@ private fun SaveSection(store: HealthScoreConfigStore) = Column(verticalArrangem
 }
 
 // inlined: connectedBody, loadFailedState, pillarsCard, saveAction, saveSection, outcomeLine, save, ProgressView: the parts above
-// omitted: scoreStore, digestStore, refresh, HealthScoreStore, DailyDigestStore: the score itself is shown on the start page, which loads it when it comes up
+// inlined: scoreStore, digestStore: AppContainer.overview

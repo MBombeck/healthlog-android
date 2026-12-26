@@ -206,6 +206,8 @@ fun InsightsMetricScreen(state: InsightsMetricScreenState, routes: InsightsMetri
                             state.kind, store,
                             week = state.bloodPressureWeek.takeIf { state.bloodPressureWeekOpen && state.mayChangeBloodPressureWeek },
                             weekService = state.services.container?.overview?.bloodPressureWeekRepo,
+                            container = state.services.container,
+                            openRecord = routes.openRecord,
                         )
                         BloodPressureWeekSection(state.bloodPressureWeek, units, routes.logReading.takeIf { state.mayLogBloodPressure }, routes.openReport)
                         BloodPressureTimeOfDaySection(state.kind, days = store.range.rawValue, units = units, model = state.timeOfDay)
@@ -228,7 +230,7 @@ fun InsightsMetricScreen(state: InsightsMetricScreenState, routes: InsightsMetri
         }
     }
     Sheet(state.presentFullscreenChart, { state.presentFullscreenChart = false }) {
-        FullscreenChartCover(state.kind, store, units, state.selectedDate, { state.selectedDate = it }, state.chartContext)
+        FullscreenChartCover(state.kind, store, units, state.selectedDate, { state.selectedDate = it }, state.drawnChartContext)
     }
     state.targetEditor()
 }

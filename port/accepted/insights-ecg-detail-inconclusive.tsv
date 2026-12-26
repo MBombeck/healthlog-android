@@ -1,0 +1,142 @@
+# englishDark
+0 0 402 874	id=insights.ecg.detail role=other
+16 128 69 41	id=insights.page.header.title.ecgDetail role=staticText label=ECG heading=True
+342 128 44 44	id=insights.ecg.detail.info role=button label=About ECG actionable=True
+16 188 370 107	id=insights.ecg.detail.result role=other
+32 204 160 18	role=staticText label=Inconclusive recording
+32 226 338 30	id=insights.ecg.disclaimer role=staticText label=This is the result your recording device produced. HealthLog does not read or interpret ECG recordings.
+32 256 60 22	id=sources.ecgRhythm role=button label=Sources and method actionable=True
+16 311 370 192	id=insights.ecg.detail.waveform role=other
+32 327 338 160	role=other label=ECG strip recorded Nov 12, 2026 at 8:40 PM, duration 30 s, average heart rate 88 bpm, recorded result: Inconclusive recording.
+16 519 370 138	id=insights.ecg.detail.meta role=other
+32 535 338 18	role=staticText label=Recorded, Nov 12, 2026 at 8:40 PM
+32 557 338 18	role=staticText label=Duration, 30 s
+32 579 338 18	role=staticText label=Lead, Single lead (Lead I)
+32 601 338 18	role=staticText label=Average heart rate, 88 bpm
+32 623 338 18	role=staticText label=Sampling rate, 50 Hz
+16 673 370 70	id=insights.ecg.detail.clinicianNote role=other
+60 689 310 38	role=staticText label=If this result concerns you, discuss this recording with a clinician.
+16 62 44 44	id=BackButton role=button label=Back actionable=True
+16 128 69 41	text=ECG
+16 128 69 41	text=ECG lines=1
+32 204 160 18	text=Inconclusive recording lines=1
+32 226 338 30	text=This is the result your recording device produced. HealthLog does not read or interpret ECG recordings. lines=2
+46 260 46 14	text=Sources lines=1
+32 535 68 18	text=Recorded lines=1
+191 535 179 18	text=Nov 12, 2026 at 8:40 PM lines=1
+32 557 60 18	text=Duration lines=1
+339 557 31 18	text=30 s lines=1
+32 579 35 18	text=Lead lines=1
+233 579 137 18	text=Single lead (Lead I) lines=1
+32 601 131 18	text=Average heart rate lines=1
+315 601 55 18	text=88 bpm lines=1
+32 623 97 18	text=Sampling rate lines=1
+327 623 43 18	text=50 Hz lines=1
+60 689 310 38	text=If this result concerns you, discuss this recording with a clinician. lines=2
+# germanLargestFont
+0 0 402 874	id=insights.ecg.detail role=other
+16 -395 80 49	id=insights.page.header.title.ecgDetail role=staticText label=EKG heading=True
+322 -337 64 64	id=insights.ecg.detail.info role=button label=Info zu EKG actionable=True
+16 -257 370 266	id=insights.ecg.detail.result role=other
+32 -241 338 68	role=staticText label=Nicht eindeutige Aufzeichnung
+32 -169 338 125	id=insights.ecg.disclaimer role=staticText label=Dies ist das Ergebnis, das dein Aufzeichnungsgerät erstellt hat. HealthLog liest oder interpretiert EKG-Aufzeichnungen nicht.
+32 -44 105 37	id=sources.ecgRhythm role=button label=Quellen und Methode actionable=True
+16 24 370 192	id=insights.ecg.detail.waveform role=other
+32 40 338 160	role=other label=EKG-Streifen aufgezeichnet 12. Nov. 2026, 20:40, Dauer 30 s, durchschnittliche Herzfrequenz 88 bpm, aufgezeichnetes Ergebnis: Nicht eindeutige Aufzeichnung.
+16 232 370 417	id=insights.ecg.detail.meta role=other
+32 248 338 67	role=staticText label=Aufgezeichnet, 12. Nov. 2026, 20:40
+32 319 338 67	role=staticText label=Dauer, 30 s
+32 390 338 67	role=staticText label=Ableitung, Einkanal (Ableitung I)
+32 460 338 103	role=staticText label=Durchschnittliche Herzfrequenz, 88 bpm
+32 567 338 67	role=staticText label=Abtastrate, 50 Hz
+16 666 370 208	id=insights.ecg.detail.clinicianNote role=other
+78 682 292 176	role=staticText label=Wenn dich dieses Ergebnis beunruhigt, besprich diese Aufzeichnung mit einer Ärztin oder einem Arzt.
+173 67 56 35	role=staticText label=EKG heading=True
+16 62 44 44	id=BackButton role=button label=Zurück actionable=True
+16 -395 80 49	text=EKG
+16 -395 80 49	text=EKG lines=1
+32 -241 338 68	text=Nicht eindeutige Aufzeichnung lines=2
+32 -169 338 125	text=Dies ist das Ergebnis, das dein Aufzeichnungsgerät erstellt hat. HealthLog liest oder interpretiert EKG-Aufzeichnungen nicht. lines=4
+58 -40 79 29	text=Quellen lines=1
+32 248 173 32	text=Aufgezeichnet lines=1
+32 283 265 32	text=12. Nov. 2026, 20:40 lines=1
+32 319 72 32	text=Dauer lines=1
+32 353 54 32	text=30 s lines=1
+32 390 115 32	text=Ableitung lines=1
+32 424 259 32	text=Einkanal (Ableitung I) lines=1
+32 460 338 68	text=Durchschnittliche Herzfrequenz lines=2
+32 531 96 32	text=88 bpm lines=1
+32 567 125 32	text=Abtastrate lines=1
+32 601 74 32	text=50 Hz lines=1
+78 682 292 176	text=Wenn dich dieses Ergebnis beunruhigt, besprich diese Aufzeichnung mit einer Ärztin oder einem Arzt. lines=5
+173 67 56 35	text=EKG lines=1
+# germanLight
+0 0 402 874	id=insights.ecg.detail role=other
+16 128 66 41	id=insights.page.header.title.ecgDetail role=staticText label=EKG heading=True
+342 128 44 44	id=insights.ecg.detail.info role=button label=Info zu EKG actionable=True
+16 188 370 123	id=insights.ecg.detail.result role=other
+32 204 217 18	role=staticText label=Nicht eindeutige Aufzeichnung
+32 226 338 46	id=insights.ecg.disclaimer role=staticText label=Dies ist das Ergebnis, das dein Aufzeichnungsgerät erstellt hat. HealthLog liest oder interpretiert EKG-Aufzeichnungen nicht.
+32 272 57 22	id=sources.ecgRhythm role=button label=Quellen und Methode actionable=True
+16 327 370 192	id=insights.ecg.detail.waveform role=other
+32 343 338 160	role=other label=EKG-Streifen aufgezeichnet 12. Nov. 2026, 20:40, Dauer 30 s, durchschnittliche Herzfrequenz 88 bpm, aufgezeichnetes Ergebnis: Nicht eindeutige Aufzeichnung.
+16 535 370 138	id=insights.ecg.detail.meta role=other
+32 551 338 18	role=staticText label=Aufgezeichnet, 12. Nov. 2026, 20:40
+32 573 338 18	role=staticText label=Dauer, 30 s
+32 595 338 18	role=staticText label=Ableitung, Einkanal (Ableitung I)
+32 617 338 18	role=staticText label=Durchschnittliche Herzfrequenz, 88 bpm
+32 639 338 18	role=staticText label=Abtastrate, 50 Hz
+16 689 370 90	id=insights.ecg.detail.clinicianNote role=other
+60 705 310 58	role=staticText label=Wenn dich dieses Ergebnis beunruhigt, besprich diese Aufzeichnung mit einer Ärztin oder einem Arzt.
+16 62 44 44	id=BackButton role=button label=Zurück actionable=True
+16 128 66 41	text=EKG
+16 128 66 41	text=EKG lines=1
+32 204 217 18	text=Nicht eindeutige Aufzeichnung lines=1
+32 226 338 46	text=Dies ist das Ergebnis, das dein Aufzeichnungsgerät erstellt hat. HealthLog liest oder interpretiert EKG-Aufzeichnungen nicht. lines=3
+46 276 43 14	text=Quellen lines=1
+32 551 102 18	text=Aufgezeichnet lines=1
+215 551 155 18	text=12. Nov. 2026, 20:40 lines=1
+32 573 42 18	text=Dauer lines=1
+339 573 31 18	text=30 s lines=1
+32 595 68 18	text=Ableitung lines=1
+217 595 153 18	text=Einkanal (Ableitung I) lines=1
+32 617 223 18	text=Durchschnittliche Herzfrequenz lines=1
+315 617 55 18	text=88 bpm lines=1
+32 639 74 18	text=Abtastrate lines=1
+327 639 43 18	text=50 Hz lines=1
+60 705 310 58	text=Wenn dich dieses Ergebnis beunruhigt, besprich diese Aufzeichnung mit einer Ärztin oder einem Arzt. lines=3
+# koreanLight
+0 0 402 874	id=insights.ecg.detail role=other
+16 128 94 50	id=insights.page.header.title.ecgDetail role=staticText label=심전도 heading=True
+342 128 44 44	id=insights.ecg.detail.info role=button label=심전도 정보 actionable=True
+16 194 370 118	id=insights.ecg.detail.result role=other
+32 210 91 22	role=staticText label=판정 불가 기록
+32 236 338 34	id=insights.ecg.disclaimer role=staticText label=기록한 기기가 내놓은 결과예요. HealthLog는 심전도 기록을 읽거나 해석하지 않아요.
+32 270 36 26	id=sources.ecgRhythm role=button label=출처 및 방법 actionable=True
+16 328 370 192	id=insights.ecg.detail.waveform role=other
+32 344 338 160	role=other label=2026년 11월 12일 오후 8:40에 기록한 심전도 파형, 지속 시간 30초, 평균 심박수 88 bpm, 기록된 결과: 판정 불가 기록.
+16 536 370 158	id=insights.ecg.detail.meta role=other
+32 552 338 22	role=staticText label=기록 시각, 2026년 11월 12일 오후 8:40
+32 578 338 22	role=staticText label=지속 시간, 30초
+32 604 338 22	role=staticText label=리드, 단일 리드 (리드 I)
+32 630 338 22	role=staticText label=평균 심박수, 88 bpm
+32 656 338 22	role=staticText label=샘플링 레이트, 50 Hz
+16 710 370 74	id=insights.ecg.detail.clinicianNote role=other
+60 726 310 42	role=staticText label=이 결과가 걱정된다면 이 기록을 의료진과 상의해 보세요.
+16 62 44 44	id=BackButton role=button label=뒤로 actionable=True
+16 128 94 50	text=심전도
+16 128 94 50	text=심전도 lines=1
+32 210 91 22	text=판정 불가 기록 lines=1
+32 236 338 34	text=기록한 기기가 내놓은 결과예요. HealthLog는 심전도 기록을 읽거나 해석하지 않아요. lines=2
+46 274 23 18	text=출처 lines=1
+32 552 59 22	text=기록 시각 lines=1
+176 552 194 22	text=2026년 11월 12일 오후 8:40 lines=1
+32 578 59 22	text=지속 시간 lines=1
+337 578 33 22	text=30초 lines=1
+32 604 28 22	text=리드 lines=1
+260 604 110 22	text=단일 리드 (리드 I) lines=1
+32 630 73 22	text=평균 심박수 lines=1
+315 633 55 18	text=88 bpm lines=1
+32 656 87 22	text=샘플링 레이트 lines=1
+327 659 43 18	text=50 Hz lines=1
+60 726 310 42	text=이 결과가 걱정된다면 이 기록을 의료진과 상의해 보세요. lines=2

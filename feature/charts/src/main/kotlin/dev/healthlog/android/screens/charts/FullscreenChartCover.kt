@@ -11,6 +11,7 @@ import dev.healthlog.android.models.UnitPreferences
 import dev.healthlog.android.models.displayName
 import dev.healthlog.android.stores.ChartDetailRange
 import dev.healthlog.android.stores.ChartDetailStore
+import dev.healthlog.android.stores.chartAgeCaption
 import dev.healthlog.android.stores.chartCardPoints
 import java.time.Instant
 
@@ -23,7 +24,7 @@ fun FullscreenChartCover(
     selectedDate: Instant?,
     onSelect: (Instant?) -> Unit,
     context: ChartContext? = null,
-) = FullscreenChartFrame(kind.displayName, ChartDetailRange.entries, store.range, { store.range = it }, hasCourse = store.chartCardPoints.size >= 2) {
+) = FullscreenChartFrame(kind.displayName, ChartDetailRange.entries, store.range, { store.range = it }, hasCourse = store.chartCardPoints.size >= 2, age = store.chartAgeCaption()) {
     BoxWithConstraints(Modifier.fillMaxSize()) {
         MetricChart(kind, store, store.effectiveUnits(settingsUnits), selectedDate, onSelect, context, HLColor.inkGraphite, height = maxHeight)
     }

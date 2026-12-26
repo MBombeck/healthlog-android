@@ -1,5 +1,6 @@
 package dev.healthlog.android.screens.insights
 
+import androidx.compose.runtime.Composable
 import dev.healthlog.android.models.MetricKind
 
 /**
@@ -11,9 +12,10 @@ class InsightsDoors(
     val openMood: () -> Unit = {},
     val openCycle: () -> Unit = {},
     val openTimeline: () -> Unit = {},
-    val openMentalWellbeing: () -> Unit = {},
-    /** Which parts count toward the health score. */
-    val openHealthScoreSettings: () -> Unit = {},
+    /** The self-checks with the numbers to call. A page the health score pushes inside its sheet, so back leads to the score. */
+    val mentalWellbeing: @Composable () -> Unit = {},
+    /** Which parts count toward the health score, pushed the same way. */
+    val healthScoreSettings: @Composable () -> Unit = {},
     /** Which sections the insights show. */
     val openCustomization: () -> Unit = {},
     /** The laboratory. */

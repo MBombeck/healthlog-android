@@ -1,0 +1,294 @@
+# englishDark
+16 128 202 41	id=insights.page.header.title.hypnogram role=staticText label=Sleep stages heading=True
+342 128 44 44	id=sleep.hypnogram.info role=button label=About Sleep stages actionable=True
+16 188 44 44	role=button label=Previous night actionable=True
+64 200 274 20	role=staticText label=Nov 30, 2026 heading=True
+342 188 44 44	role=button label=Next night actionable=True
+32 272 165 37	role=other label=Time in bed 7 h 40 min
+205 272 165 37	role=other label=Bedtime 5:00 PM
+32 333 165 37	role=other label=Awake 7 min
+205 333 165 37	role=other label=Awakenings 1
+32 389 338 29	role=staticText label=Sources disagree, Apple Health 7 h 21 min, Withings 6 h 43 min (38 min apart)
+32 431 188 15	id=sleep.hypnogram.zone role=staticText label=Times in local time, UTC-05:00
+32 458 338 56	id=sleep.night.rating role=other
+32 470 338 44	id=sleep.rating.faces role=other label=Sleep quality
+32 470 61 44	id=sleep.rating.face.5 role=button label=Very good actionable=True
+101 470 61 44	id=sleep.rating.face.4 role=button label=Good actionable=True
+170 470 61 44	id=sleep.rating.face.3 role=button label=Fair actionable=True
+239 470 61 44	id=sleep.rating.face.2 role=button label=Poor actionable=True
+309 470 61 44	id=sleep.rating.face.1 role=button label=Very poor actionable=True
+16 554 370 20	role=staticText label=Hypnogram heading=True
+32 598 338 220	role=other label=Sleep stages value=9 sleep stages from 5:00 PM to 12:40 AM
+44 773 30 14	role=staticText label=Deep
+46 732 27 14	role=staticText label=Core
+48 692 25 14	role=staticText label=REM
+36 652 37 14	role=staticText label=Awake
+38 611 35 14	role=staticText label=In bed
+120 804 46 14	role=staticText label=6:00 PM
+196 804 46 14	role=staticText label=8:00 PM
+272 804 51 14	role=staticText label=10:00 PM
+32 826 130 14	id=sleep.hypnogram.timelineSource role=other
+32 889 338 18	role=staticText label=Deep, 1 h 16 min
+32 915 338 18	role=staticText label=Core, 4 h 33 min
+32 941 338 18	role=staticText label=REM, 1 h 32 min
+32 967 338 18	role=staticText label=In bed, 12 min
+32 993 338 18	role=staticText label=Awake, 7 min
+32 1019 60 22	id=sources.sleepRhythm role=button label=Sources and method actionable=True
+16 62 44 44	id=BackButton role=button label=Back actionable=True
+16 128 202 41	text=Sleep stages
+16 128 202 41	text=Sleep stages lines=1
+64 200 274 20	text=Nov 30, 2026
+146 200 32 20	text=Nov lines=1
+183 200 27 20	text=30, lines=1
+213 200 43 20	text=2026 lines=1
+81 272 67 14	text=Time in bed lines=1
+71 288 88 20	text=7 h 40 min lines=1
+264 272 47 14	text=Bedtime lines=1
+254 288 68 20	text=5:00 PM lines=1
+96 333 38 14	text=Awake lines=1
+91 349 47 20	text=7 min lines=1
+253 333 69 14	text=Awakenings lines=1
+282 349 12 20	text=1 lines=1
+55 389 98 14	text=Sources disagree lines=1
+32 406 313 13	text=Apple Health 7 h 21 min, Withings 6 h 43 min (38 min apart) lines=1
+32 431 188 15	text=Times in local time, UTC-05:00 lines=1
+16 554 370 20	text=Hypnogram lines=1
+44 773 30 14	text=Deep lines=1
+46 732 27 14	text=Core lines=1
+48 692 25 14	text=REM lines=1
+36 652 37 14	text=Awake lines=1
+38 611 35 14	text=In bed lines=1
+120 804 46 14	text=6:00 PM lines=1
+196 804 46 14	text=8:00 PM lines=1
+272 804 51 14	text=10:00 PM lines=1
+56 889 230 18	text=Deep lines=1
+294 889 76 18	text=1 h 16 min lines=1
+56 915 230 18	text=Core lines=1
+294 915 76 18	text=4 h 33 min lines=1
+56 941 230 18	text=REM lines=1
+294 941 76 18	text=1 h 32 min lines=1
+56 967 257 18	text=In bed lines=1
+321 967 49 18	text=12 min lines=1
+56 993 266 18	text=Awake lines=1
+330 993 40 18	text=7 min lines=1
+46 1023 46 14	text=Sources lines=1
+# germanLargestFont
+16 128 261 49	id=insights.page.header.title.hypnogram role=staticText label=Schlafphasen heading=True
+322 185 64 64	id=sleep.hypnogram.info role=button label=Info zu Schlafphasen actionable=True
+16 265 64 64	role=button label=Vorherige Nacht actionable=True
+84 280 234 35	role=staticText label=30. Nov. 2026 heading=True
+322 265 64 64	role=button label=Nächste Nacht actionable=True
+32 369 165 103	role=other label=Zeit im Bett 7 Std. 40 Min.
+205 369 165 103	role=other label=Schlafenszeit 17:00
+32 496 165 65	role=other label=Wach 7 Min.
+205 496 165 65	role=other label=Aufwachen 1
+32 582 338 109	role=staticText label=Quellen weichen ab, Apple Health 7 Std. 21 Min., Withings 6 Std. 43 Min. (38 Min. Unterschied)
+32 703 315 30	id=sleep.hypnogram.zone role=staticText label=Zeiten in Ortszeit UTC-05:00
+32 744 338 87	id=sleep.night.rating role=other
+32 757 338 75	id=sleep.rating.faces role=other label=Schlafqualität
+32 757 61 75	id=sleep.rating.face.5 role=button label=Sehr gut actionable=True
+101 757 61 75	id=sleep.rating.face.4 role=button label=Gut actionable=True
+170 757 61 75	id=sleep.rating.face.3 role=button label=Mittelmäßig actionable=True
+239 757 61 75	id=sleep.rating.face.2 role=button label=Schlecht actionable=True
+309 757 61 75	id=sleep.rating.face.1 role=button label=Sehr schlecht actionable=True
+16 872 370 35	role=staticText label=Hypnogramm heading=True
+32 930 338 220	role=other label=Schlafphasen value=9 Schlafphasen von 17:00 bis 00:40
+70 1084 40 29	role=staticText label=Tief
+62 1047 48 29	role=staticText label=Kern
+60 1010 49 29	role=staticText label=REM
+50 972 59 29	role=staticText label=Wach
+36 935 74 29	role=staticText label=Im Bett
+151 1122 57 29	role=staticText label=18:00
+285 1122 61 29	role=staticText label=22:00
+32 1158 213 29	id=sleep.hypnogram.timelineSource role=other
+32 1235 338 32	role=staticText label=Tief, 1 Std. 16 Min.
+32 1275 338 32	role=staticText label=Kern, 4 Std. 33 Min.
+32 1316 338 32	role=staticText label=REM, 1 Std. 32 Min.
+32 1356 338 32	role=staticText label=Im Bett, 12 Min.
+32 1396 338 32	role=staticText label=Wach, 7 Min.
+32 1437 105 37	id=sources.sleepRhythm role=button label=Quellen und Methode actionable=True
+16 62 44 44	id=BackButton role=button label=Zurück actionable=True
+16 128 261 49	text=Schlafphasen
+16 128 261 49	text=Schlafphasen lines=1
+84 280 234 35	text=30. Nov. 2026
+109 280 42 35	text=30. lines=1
+159 280 58 35	text=Nov. lines=1
+223 280 70 35	text=2026 lines=1
+53 369 123 28	text=Zeit im Bett lines=1
+32 400 165 72	text=7 Std. 40 Min. lines=2
+215 369 145 28	text=Schlafenszeit lines=1
+245 400 85 35	text=17:00 lines=1
+84 496 61 28	text=Wach lines=1
+71 527 87 35	text=7 Min. lines=1
+226 496 123 28	text=Aufwachen lines=1
+278 527 19 35	text=1 lines=1
+69 582 203 29	text=Quellen weichen ab lines=1
+32 612 338 78	text=Apple Health 7 Std. 21 Min., Withings 6 Std. 43 Min. (38 Min. Unterschied) lines=3
+32 703 315 30	text=Zeiten in Ortszeit UTC-05:00 lines=1
+16 872 370 35	text=Hypnogramm lines=1
+70 1084 40 29	text=Tief lines=1
+62 1047 48 29	text=Kern lines=1
+60 1010 49 29	text=REM lines=1
+50 972 59 29	text=Wach lines=1
+36 935 74 29	text=Im Bett lines=1
+151 1122 57 29	text=18:00 lines=1
+285 1122 61 29	text=22:00 lines=1
+72 1235 119 32	text=Tief lines=1
+199 1235 171 32	text=1 Std. 16 Min. lines=1
+72 1275 119 32	text=Kern lines=1
+199 1275 171 32	text=4 Std. 33 Min. lines=1
+72 1316 119 32	text=REM lines=1
+199 1316 171 32	text=1 Std. 32 Min. lines=1
+72 1356 197 32	text=Im Bett lines=1
+277 1356 93 32	text=12 Min. lines=1
+72 1396 214 32	text=Wach lines=1
+294 1396 76 32	text=7 Min. lines=1
+58 1441 79 29	text=Quellen lines=1
+# germanLight
+16 128 215 41	id=insights.page.header.title.hypnogram role=staticText label=Schlafphasen heading=True
+342 128 44 44	id=sleep.hypnogram.info role=button label=Info zu Schlafphasen actionable=True
+16 188 44 44	role=button label=Vorherige Nacht actionable=True
+64 200 274 20	role=staticText label=30. Nov. 2026 heading=True
+342 188 44 44	role=button label=Nächste Nacht actionable=True
+32 272 165 37	role=other label=Zeit im Bett 7 Std. 40 Min.
+205 272 165 37	role=other label=Schlafenszeit 17:00
+32 333 165 37	role=other label=Wach 7 Min.
+205 333 165 37	role=other label=Aufwachen 1
+32 389 338 42	role=staticText label=Quellen weichen ab, Apple Health 7 Std. 21 Min., Withings 6 Std. 43 Min. (38 Min. Unterschied)
+32 444 174 15	id=sleep.hypnogram.zone role=staticText label=Zeiten in Ortszeit UTC-05:00
+32 471 338 56	id=sleep.night.rating role=other
+32 483 338 44	id=sleep.rating.faces role=other label=Schlafqualität
+32 483 61 44	id=sleep.rating.face.5 role=button label=Sehr gut actionable=True
+101 483 61 44	id=sleep.rating.face.4 role=button label=Gut actionable=True
+170 483 61 44	id=sleep.rating.face.3 role=button label=Mittelmäßig actionable=True
+239 483 61 44	id=sleep.rating.face.2 role=button label=Schlecht actionable=True
+309 483 61 44	id=sleep.rating.face.1 role=button label=Sehr schlecht actionable=True
+16 567 370 20	role=staticText label=Hypnogramm heading=True
+32 611 338 220	role=other label=Schlafphasen value=9 Schlafphasen von 17:00 bis 00:40
+53 786 22 14	role=staticText label=Tief
+49 745 26 14	role=staticText label=Kern
+50 705 25 14	role=staticText label=REM
+44 665 32 14	role=staticText label=Wach
+36 624 40 14	role=staticText label=Im Bett
+122 817 31 14	role=staticText label=18:00
+197 817 33 14	role=staticText label=20:00
+273 817 33 14	role=staticText label=22:00
+32 839 117 14	id=sleep.hypnogram.timelineSource role=other
+32 902 338 18	role=staticText label=Tief, 1 Std. 16 Min.
+32 928 338 18	role=staticText label=Kern, 4 Std. 33 Min.
+32 954 338 18	role=staticText label=REM, 1 Std. 32 Min.
+32 980 338 18	role=staticText label=Im Bett, 12 Min.
+32 1006 338 18	role=staticText label=Wach, 7 Min.
+32 1032 57 22	id=sources.sleepRhythm role=button label=Quellen und Methode actionable=True
+16 62 44 44	id=BackButton role=button label=Zurück actionable=True
+16 128 215 41	text=Schlafphasen
+16 128 215 41	text=Schlafphasen lines=1
+64 200 274 20	text=30. Nov. 2026
+144 200 27 20	text=30. lines=1
+175 200 37 20	text=Nov. lines=1
+216 200 43 20	text=2026 lines=1
+82 272 66 14	text=Zeit im Bett lines=1
+58 288 114 20	text=7 Std. 40 Min. lines=1
+249 272 78 14	text=Schlafenszeit lines=1
+262 288 51 20	text=17:00 lines=1
+98 333 32 14	text=Wach lines=1
+89 349 52 20	text=7 Min. lines=1
+255 333 66 14	text=Aufwachen lines=1
+282 349 12 20	text=1 lines=1
+55 389 111 14	text=Quellen weichen ab lines=1
+32 406 338 26	text=Apple Health 7 Std. 21 Min., Withings 6 Std. 43 Min. (38 Min. Unterschied) lines=2
+32 444 174 15	text=Zeiten in Ortszeit UTC-05:00 lines=1
+16 567 370 20	text=Hypnogramm lines=1
+53 786 22 14	text=Tief lines=1
+49 745 26 14	text=Kern lines=1
+50 705 25 14	text=REM lines=1
+44 665 32 14	text=Wach lines=1
+36 624 40 14	text=Im Bett lines=1
+122 817 31 14	text=18:00 lines=1
+197 817 33 14	text=20:00 lines=1
+273 817 33 14	text=22:00 lines=1
+56 902 206 18	text=Tief lines=1
+270 902 100 18	text=1 Std. 16 Min. lines=1
+56 928 206 18	text=Kern lines=1
+270 928 100 18	text=4 Std. 33 Min. lines=1
+56 954 206 18	text=REM lines=1
+270 954 100 18	text=1 Std. 32 Min. lines=1
+56 980 251 18	text=Im Bett lines=1
+315 980 55 18	text=12 Min. lines=1
+56 1006 261 18	text=Wach lines=1
+325 1006 45 18	text=7 Min. lines=1
+46 1036 43 14	text=Quellen lines=1
+# koreanLight
+16 128 133 50	id=insights.page.header.title.hypnogram role=staticText label=수면 단계 heading=True
+342 128 44 44	id=sleep.hypnogram.info role=button label=수면 단계 정보 actionable=True
+16 194 44 44	role=button label=이전 밤 actionable=True
+64 203 274 25	role=staticText label=2026년 11월 30일 heading=True
+342 194 44 44	role=button label=다음 밤 actionable=True
+32 278 165 45	role=other label=침대에 있던 시간 7시간 40분
+205 278 165 45	role=other label=취침 시각 오후 5:00
+32 347 165 45	role=other label=깨어 있음 7분
+205 347 165 45	role=other label=깬 횟수 1
+32 412 338 36	role=staticText label=소스가 서로 달라요, Apple Health 7시간 21분, Withings 6시간 43분(38분 차이)
+32 460 152 19	id=sleep.hypnogram.zone role=staticText label=UTC-05:00 현지 시간 기준
+32 491 338 56	id=sleep.night.rating role=other
+32 503 338 44	id=sleep.rating.faces role=other label=수면의 질
+32 503 61 44	id=sleep.rating.face.5 role=button label=매우 좋음 actionable=True
+101 503 61 44	id=sleep.rating.face.4 role=button label=좋음 actionable=True
+170 503 61 44	id=sleep.rating.face.3 role=button label=보통 actionable=True
+239 503 61 44	id=sleep.rating.face.2 role=button label=나쁨 actionable=True
+309 503 61 44	id=sleep.rating.face.1 role=button label=매우 나쁨 actionable=True
+16 587 370 25	role=staticText label=수면 단계 그래프 heading=True
+32 636 338 220	role=other label=수면 단계 value=오후 5:00부터 오전 12:40까지 수면 단계 9개
+47 805 48 18	role=staticText label=깊은 수면
+73 765 23 18	role=staticText label=코어
+70 728 25 14	role=staticText label=REM
+47 686 48 18	role=staticText label=깨어 있음
+36 647 60 18	role=staticText label=침대에 있음
+139 838 52 18	role=staticText label=오후 6:00
+209 838 52 18	role=staticText label=오후 8:00
+280 838 57 18	role=staticText label=오후 10:00
+32 864 86 18	id=sleep.hypnogram.timelineSource role=other
+32 930 338 22	role=staticText label=깊은 수면, 1시간 16분
+32 960 338 22	role=staticText label=코어, 4시간 33분
+32 990 338 22	role=staticText label=REM, 1시간 32분
+32 1020 338 22	role=staticText label=침대에 있음, 12분
+32 1050 338 22	role=staticText label=깨어 있음, 7분
+32 1080 36 26	id=sources.sleepRhythm role=button label=출처 및 방법 actionable=True
+16 62 44 44	id=BackButton role=button label=뒤로 actionable=True
+16 128 133 50	text=수면 단계
+16 128 133 50	text=수면 단계 lines=1
+64 203 274 25	text=2026년 11월 30일
+134 203 58 25	text=2026년 lines=1
+197 203 30 25	text=11월 lines=1
+231 203 37 25	text=30일 lines=1
+73 278 83 17	text=침대에 있던 시간 lines=1
+72 297 84 25	text=7시간 40분 lines=1
+264 278 47 17	text=취침 시각 lines=1
+251 297 74 25	text=오후 5:00 lines=1
+91 347 47 17	text=깨어 있음 lines=1
+101 366 27 25	text=7분 lines=1
+269 347 36 17	text=깬 횟수 lines=1
+282 366 12 20	text=1 lines=1
+55 412 97 18	text=소스가 서로 달라요 lines=1
+32 432 289 16	text=Apple Health 7시간 21분, Withings 6시간 43분(38분 차이) lines=1
+32 460 152 19	text=UTC-05:00 현지 시간 기준 lines=1
+16 587 370 25	text=수면 단계 그래프 lines=1
+47 805 48 18	text=깊은 수면 lines=1
+73 765 23 18	text=코어 lines=1
+70 728 25 14	text=REM lines=1
+47 686 48 18	text=깨어 있음 lines=1
+36 647 60 18	text=침대에 있음 lines=1
+139 838 52 18	text=오후 6:00 lines=1
+209 838 52 18	text=오후 8:00 lines=1
+280 838 57 18	text=오후 10:00 lines=1
+56 930 232 22	text=깊은 수면 lines=1
+296 930 74 22	text=1시간 16분 lines=1
+56 960 232 22	text=코어 lines=1
+296 960 74 22	text=4시간 33분 lines=1
+56 992 232 18	text=REM lines=1
+296 990 74 22	text=1시간 32분 lines=1
+56 1020 273 22	text=침대에 있음 lines=1
+337 1020 33 22	text=12분 lines=1
+56 1050 282 22	text=깨어 있음 lines=1
+346 1050 24 22	text=7분 lines=1
+46 1084 23 18	text=출처 lines=1

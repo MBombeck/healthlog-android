@@ -149,16 +149,41 @@ fun <T> MenuPicker(
     detail: (T) -> String? = { null },
     /** `Label(_:systemImage:)` as the choice: its symbol stands in the list, not at the value. */
     systemImage: ((T) -> String)? = null,
+) = MenuPicker(title, listOf(MenuPickerGroup(null, options)), selection, onSelect, label, modifier, enabled, font, foregroundStyle, wraps, detail, systemImage)
+
+/** `Section` inside a picker: choices under a small title of their own. */
+class MenuPickerGroup<T>(val title: String?, val options: List<T>)
+
+/** The same with its choices in groups. */
+@Composable
+@JvmName("MenuPickerOfGroups")
+fun <T> MenuPicker(
+    title: String,
+    groups: List<MenuPickerGroup<T>>,
+    selection: T,
+    onSelect: (T) -> Unit,
+    label: @Composable (T) -> String,
+    modifier: Modifier = Modifier,
+    enabled: Boolean = true,
+    font: Font = Font.hlBody,
+    foregroundStyle: Color = HLText.primary,
+    wraps: Boolean = false,
+    detail: (T) -> String? = { null },
+    systemImage: ((T) -> String)? = null,
 ) {
     val haptics = LocalHapticFeedback.current
     val value = label(selection)
-    val titles = options.map { label(it) }
+    val titles = groups.map { group -> group.options.map { label(it) } }
     Menu(
         content = {
-            options.forEachIndexed { index, option ->
-                Button(titles[index], systemImage?.invoke(option), isSelected = option == selection, subtitle = detail(option)) {
-                    if (option != selection) haptics.performHapticFeedback(HapticFeedbackType.SegmentTick)
-                    onSelect(option)
+            groups.forEachIndexed { place, group ->
+                Section(group.title) {
+                    group.options.forEachIndexed { index, option ->
+                        Button(titles[place][index], systemImage?.invoke(option), isSelected = option == selection, subtitle = detail(option)) {
+                            if (option != selection) haptics.performHapticFeedback(HapticFeedbackType.SegmentTick)
+                            onSelect(option)
+                        }
+                    }
                 }
             }
         },

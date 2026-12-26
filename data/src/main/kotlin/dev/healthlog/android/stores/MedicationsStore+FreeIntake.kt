@@ -61,10 +61,10 @@ suspend fun MedicationsStore.logIntakeFree(
 suspend fun MedicationsStore.daySlots(medicationId: String, day: Instant): List<IntakeSlotAttribution.DaySlot>? {
     val calendar = Calendar(profileTimeZone)
     val (from, to) = IntakeSlotAttribution.window(day, calendar)
-    val ledger = tryOrNull { repo.doseHistory(medicationID = medicationId, from = from, to = to) } ?: return null
-    val medication = medications.firstOrNull { it.id == medicationId } ?: return IntakeSlotAttribution.openDaySlots(ledger.rows)
+    val ledger = tryOrNull { repo.doseHistory(medicationID = medicationId, from = from, to = to, withEarlierSlots = true) } ?: return null
+    val medication = medications.firstOrNull { it.id == medicationId } ?: return IntakeSlotAttribution.openDaySlots(ledger.slotsToEnter)
     val (start, now) = calendar.startOfDay(day) to HLClock.now()
-    return IntakeSlotAttribution.openDaySlots(ledger.rows) { row ->
+    return IntakeSlotAttribution.openDaySlots(ledger.slotsToEnter) { row ->
         if (row.at >= start) return@openDaySlots null
         val known = (dayBefore?.rows.orEmpty() + todayIntakes).firstOrNull { it.isDose(of = medicationId, at = row.at) }
         IntakeSlotAttribution.eveningYieldsAfter(row, medication, profileTimeZone, now, missedAfter = known?.doseState?.missedAfter)

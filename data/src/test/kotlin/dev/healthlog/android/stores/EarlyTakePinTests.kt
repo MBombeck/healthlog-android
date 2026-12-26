@@ -14,6 +14,7 @@ import dev.healthlog.android.models.MedicationIntake
 import dev.healthlog.android.models.TimeOfDay
 import dev.healthlog.android.repositories.MedicationsRepository
 import dev.healthlog.android.repositories.OutboxReplayService
+import dev.healthlog.android.repositories.SeenIntake
 import dev.healthlog.android.repositories.recordFromReminder
 import dev.healthlog.android.repositories.runOnce
 import dev.healthlog.android.services.ReachabilityProviding
@@ -185,6 +186,33 @@ class EarlyTakePinTests {
             val (path, far) = send(way, minutes = 361, offline)
             assertEquals(what, "/api/medications/med-1/intake", path)
             assertTrue("$what: $far", """"extraDose":true""" in far && "scheduledFor" !in far && "forceSlotInstant" !in far)
+        }
+    }
+
+    /** Up to 1.50 the history shows the slot of a dose pinned in its own minute as missed. */
+    @Test
+    fun `a dose taken in the minute of its slot is named and never pinned`() = onMain {
+        for (seconds in listOf(0L, 40L)) {
+            now = slot.plusSeconds(seconds)
+            val pinned = listOf<Pair<String, suspend (MedicationsStore, MedicationsRepository) -> Unit>>(
+                "a reminder of another zone" to { _, repo ->
+                    repo.recordFromReminder("med-1", scheduledFor = slot, status = IntakeStatus.taken, takenAt = now, forceSlotInstant = slot)
+                },
+                "by hand" to { store, _ -> store.logIntakeFree("med-1", now, skipped = false, forceSlotInstant = slot) },
+                "an extra dose put on the slot" to { store, _ ->
+                    doses.takenBeside(now)
+                    val row = doses.live.single { it.takenAt != null }
+                    store.pinIntakeToSlot("med-1", row.id, slot, SeenIntake(scheduledFor = row.scheduledFor, takenAt = row.takenAt))
+                },
+            )
+            for ((what, take) in pinned) {
+                doses = DoseServer(slots = listOf(slot), now = { now })
+                val repo = MedicationsRepository(world.api, world.outbox, swr, ResolvedDoseLedger(folder.newFolder().resolve("ledger.json")), defaults)
+                writes.clear()
+                take(MedicationsStore(repo, swr, capabilityDefaults = defaults), repo)
+                val body = writes.single().second
+                assertTrue("$what, $seconds s: $body", """"scheduledFor":"$slot"""" in body && "forceSlotInstant" !in body)
+            }
         }
     }
 

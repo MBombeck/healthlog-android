@@ -23,8 +23,10 @@ import dev.healthlog.android.util.InMemoryUserDefaults
 import dev.healthlog.android.util.LocaleFormats
 import dev.healthlog.android.widgetshared.MedicationCapabilities
 import dev.healthlog.android.widgetshared.ResolvedDoseLedger
+import java.time.Duration
 import java.time.Instant
 import java.time.ZoneId
+import java.util.concurrent.CopyOnWriteArrayList
 import java.util.concurrent.Executors
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
@@ -85,6 +87,9 @@ class PastMidnightTapTests {
     private val swr by lazy { SWRCoordinator(shelf, Online) }
     private val defaults = InMemoryUserDefaults().also { MedicationCapabilities.record(MedicationCapabilities.flags(DoseServer.ALL.toList()), it) }
 
+    /** What each reading of the history said about earlier slots. */
+    private val histories = CopyOnWriteArrayList<String?>()
+
     @Before
     fun prepare() {
         Dispatchers.setMain(main)
@@ -110,6 +115,7 @@ class PastMidnightTapTests {
     private fun answer(request: RecordedRequest): Answer {
         if (isDown) return Answer(503)
         val url = request.url
+        if (url.encodedPath.endsWith("/dose-history")) histories += url.queryParameter("earlierSlots")
         val reply = doses.answer(request.method, url.encodedPath, url.queryParameterNames.associateWith { url.queryParameter(it) }, request.body?.utf8().orEmpty())
         return when {
             reply != null -> Answer(reply.status, reply.body)
@@ -278,6 +284,51 @@ class PastMidnightTapTests {
         assertEquals(morning, store.tapDose(store.lisinopril).named?.scheduledAt)
         val known = store.formDaySlots(store.lisinopril, day = now) as IntakeSlotAttribution.DaySlots.Known
         assertEquals(morning, IntakeSlotAttribution.meantSlot(now, known.slots)?.instant)
+    }
+
+    /** `missedAfter` of the history decides for the time that was entered. A server that does not know the question is not asked it. */
+    @Test
+    fun `the server says until when last evening's dose goes first in the form`() = onMain {
+        val evening = Instant.parse("2026-12-23T22:00:00Z")
+        val morning = evening.plusSeconds(8 * 3600)
+        times = listOf("07:00", "23:00")
+        // Entered at noon, long after both: five and three hours past the evening's dose.
+        now = evening.plusSeconds(13 * 3600)
+        val cases = listOf(
+            Triple(true, 6L, listOf(evening, evening)), Triple(true, 4L, listOf(morning, evening)), Triple(false, 6L, listOf(morning, evening)),
+        )
+        for ((isAsked, hours, expected) in cases) {
+            val features = DoseServer.ALL + listOfNotNull(DoseServer.EARLIER_SLOTS.takeIf { isAsked })
+            MedicationCapabilities.record(MedicationCapabilities.flags(features.toList()), defaults)
+            doses = DoseServer(slots = listOf(evening, morning), now = { now }, counts = Duration.ofHours(hours)).also { it.features = features }
+            histories.clear()
+            val store = store(ResolvedDoseLedger(folder.root.resolve("says-$isAsked-$hours.json"))).also { it.load(force = true) }
+            val known = store.formDaySlots(store.lisinopril, day = now) as IntakeSlotAttribution.DaySlots.Known
+            val meant = listOf(5L, 3L).map { IntakeSlotAttribution.meantSlot(evening.plusSeconds(it * 3600), known.slots)?.instant }
+            assertEquals("asked $isAsked, $hours hours", expected, meant)
+            assertEquals(listOf(if (isAsked) "true" else null), histories.distinct())
+            store.clearOnLogout()
+        }
+    }
+
+    @Test
+    fun `a dose from before the medication was entered goes onto its slot`() = onMain {
+        val noon = Instant.parse("2026-12-24T11:00:00Z")
+        val evening = noon.plusSeconds(6 * 3600)
+        times = listOf("12:00", "18:00")
+        createdAt = "2026-12-24T15:00:00Z"
+        now = noon.plusSeconds(4 * 3600 + 300)
+        for (isAsked in listOf(true, false)) {
+            val features = DoseServer.ALL + listOfNotNull(DoseServer.EARLIER_SLOTS.takeIf { isAsked })
+            MedicationCapabilities.record(MedicationCapabilities.flags(features.toList()), defaults)
+            doses = DoseServer(slots = listOf(evening), now = { now }, earlier = listOf(noon)).also { it.features = features }
+            val store = store(ResolvedDoseLedger(folder.root.resolve("before-$isAsked.json"))).also { it.load(force = true) }
+            val known = store.formDaySlots(store.lisinopril, day = now) as IntakeSlotAttribution.DaySlots.Known
+            fun meant(at: Instant) = IntakeSlotAttribution.meantSlot(at, known.slots, createdAt = Instant.parse(createdAt))?.instant
+            assertEquals("asked $isAsked", if (isAsked) noon else evening, meant(noon.plusSeconds(300)))
+            assertEquals("after it was entered the next one", evening, meant(now))
+            store.clearOnLogout()
+        }
     }
 
     @Test

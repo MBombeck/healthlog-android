@@ -29,6 +29,8 @@ import dev.healthlog.android.util.WireDate
 import dev.healthlog.android.util.addingTimeInterval
 import dev.healthlog.android.util.iso8601
 import dev.healthlog.android.util.tryOrNull
+import dev.healthlog.android.widgetshared.MedicationCapabilities
+import dev.healthlog.android.widgetshared.MedicationCapability
 import dev.healthlog.android.widgetshared.ResolvedDoseLedger
 import java.time.Instant
 import java.time.ZoneId
@@ -104,13 +106,18 @@ class MedicationsRepository(
         from: Instant? = null,
         to: Instant? = null,
         now: Instant = HLClock.now(),
+        /** For a dose entered by hand. A server that does not know them is not asked. */
+        withEarlierSlots: Boolean = false,
     ): MedicationDoseHistoryEnvelope {
+        val asksForEarlier = withEarlierSlots && MedicationCapabilities.isOpen(MedicationCapability.doseHistoryEarlierSlots, capabilityDefaults)
         val resolvedTo = to ?: now
         val resolvedFrom = from ?: resolvedTo.addingTimeInterval(-doseHistoryMaxWindowDays.toDouble() * 24 * 60 * 60)
         return api.send(
             APIRequest.get<MedicationDoseHistoryEnvelope>(
                 "/api/medications/$medicationID/dose-history",
-                query = listOf("from" to iso8601(resolvedFrom), "to" to iso8601(resolvedTo)),
+                query = listOfNotNull(
+                    "from" to iso8601(resolvedFrom), "to" to iso8601(resolvedTo), if (asksForEarlier) "earlierSlots" to "true" else null,
+                ),
             ),
         ).also { ledger -> ledger.rows.forEach { remember(it) } }
     }
@@ -497,6 +504,8 @@ class MedicationsRepository(
         /** A value pins the dose to this slot, null takes the pin away. */
         val forceSlotInstant: PatchField<Instant> = PatchField.Absent,
         val injectionSite: PatchField<String> = PatchField.Absent,
+        /** The slot by its name, for a dose taken in its very minute, see [DoseTakeRule.isOnTheMinute]. */
+        val scheduledFor: Instant? = null,
     ) {
         /** `init(takenAt:)` with a time or none. */
         constructor(status: String? = null, takenAt: Instant?, skipped: Boolean? = null) :
@@ -509,11 +518,13 @@ class MedicationsRepository(
                 skipped = c.decodeIfPresent<Boolean>("skipped"),
                 forceSlotInstant = decodeField(c, "forceSlotInstant") { c.decodeDate(it) },
                 injectionSite = decodeField(c, "injectionSite") { c.decode<String>(it) },
+                scheduledFor = c.decodeDateIfPresent("scheduledFor"),
             )
 
             override fun encode(value: IntakePatch, c: KeyedEncodingContainer) {
                 c.encodeIfPresent(value.status, "status")
                 c.encodeIfPresent(value.skipped, "skipped")
+                value.scheduledFor?.let { c.encodeDate(it, "scheduledFor") }
                 encodeField(value.takenAt, c, "takenAt") { c.encodeDate(it, "takenAt") }
                 encodeField(value.forceSlotInstant, c, "forceSlotInstant") { c.encodeDate(it, "forceSlotInstant") }
                 encodeField(value.injectionSite, c, "injectionSite") { c.encode(it, "injectionSite") }

@@ -6,6 +6,7 @@ import dev.healthlog.android.util.iso8601WithFractional
 import dev.healthlog.android.util.timeIntervalSince
 import dev.healthlog.android.util.tryOrNull
 import java.time.Instant
+import kotlin.math.abs
 
 /** The slot an intake answer names in `slotInstant`. Missing, null and a moment are three different answers. */
 sealed interface IntakeAnsweredSlot {
@@ -60,6 +61,12 @@ object DoseTakeRule {
         return if (ahead <= pinReach) Binding.pinned else Binding.extraDose
     }
 
+    /**
+     * A dose taken in the very minute of its slot is named and never pinned: up to 1.50 the history of the
+     * server shows the slot of such a pin as missed. The name reaches it as well, on every server.
+     */
+    fun isOnTheMinute(slot: Instant, takenAt: Instant?): Boolean = takenAt != null && abs(takenAt.timeIntervalSince(slot)) < 60
+
     data class SingleRouteFields(val scheduledFor: Instant?, val forceSlotInstant: Instant?, val extraDose: Boolean)
 
     /** What the single route is sent. A skip and a pin go out as they are; "extra" never travels with a slot. */
@@ -71,6 +78,9 @@ object DoseTakeRule {
         extraDose: Boolean,
     ): SingleRouteFields {
         if (skipped) return SingleRouteFields(scheduledFor = scheduledFor, forceSlotInstant = null, extraDose = false)
+        if (forceSlotInstant != null && isOnTheMinute(forceSlotInstant, takenAt)) {
+            return SingleRouteFields(scheduledFor = forceSlotInstant, forceSlotInstant = null, extraDose = false)
+        }
         if (forceSlotInstant != null) {
             return SingleRouteFields(scheduledFor = scheduledFor, forceSlotInstant = forceSlotInstant, extraDose = false)
         }
@@ -102,9 +112,9 @@ enum class BulkAheadSlotPolicy {
         data object SingleRouteExtraDose : Route
     }
 
-    /** A pin the caller chose always stands. */
+    /** A pin the caller chose stands, but for [DoseTakeRule.isOnTheMinute]. */
     fun route(slot: Instant, takenAt: Instant, callerPin: Instant?): Route {
-        if (callerPin != null) return Route.Bulk(pin = callerPin)
+        if (callerPin != null) return Route.Bulk(pin = callerPin.takeUnless { DoseTakeRule.isOnTheMinute(slot, takenAt) })
         if (this != takeRule) return Route.Bulk(pin = null)
         return when (DoseTakeRule.binding(slot = slot, takenAt = takenAt)) {
             DoseTakeRule.Binding.scheduledFor -> Route.Bulk(pin = null)

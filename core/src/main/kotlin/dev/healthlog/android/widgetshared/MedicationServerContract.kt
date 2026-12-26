@@ -37,6 +37,9 @@ enum class MedicationCapability(override val rawValue: String) : RawRepresentabl
 
     /** The push says when a slot is open again. */
     intakeReopened("medication.intake-reopened"),
+
+    /** The dose history lists the slots from before the medication was entered, and says of every slot until when it counts. */
+    doseHistoryEarlierSlots("medication.dose-history-earlier-slots"),
 }
 // omitted: liveActivityTokensPerActivity: Android has no Live Activity that takes a token
 

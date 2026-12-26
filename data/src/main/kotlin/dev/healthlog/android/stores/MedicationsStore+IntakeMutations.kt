@@ -5,6 +5,7 @@ import dev.healthlog.android.models.InjectionSite
 import dev.healthlog.android.models.IntakeStatus
 import dev.healthlog.android.models.MedicationIntake
 import dev.healthlog.android.models.tracksIntake
+import dev.healthlog.android.repositories.DoseTakeRule
 import dev.healthlog.android.repositories.IntakeUndoPrecondition
 import dev.healthlog.android.repositories.IntakeWriteRefusal
 import dev.healthlog.android.repositories.MedicationAlreadyTaken
@@ -224,9 +225,13 @@ private suspend fun MedicationsStore.writePastSlot(
 suspend fun MedicationsStore.pinIntakeToSlot(medicationId: String, eventId: String, slotInstant: Instant, shown: SeenIntake): WriteOutcome =
     updateIntake(
         medicationId, eventId,
-        MedicationsRepository.IntakePatch(
-            takenAt = MedicationsRepository.PatchField.Absent, forceSlotInstant = MedicationsRepository.PatchField.Value(slotInstant),
-        ),
+        if (DoseTakeRule.isOnTheMinute(slotInstant, shown.takenAt)) {
+            MedicationsRepository.IntakePatch(takenAt = MedicationsRepository.PatchField.Absent, scheduledFor = slotInstant)
+        } else {
+            MedicationsRepository.IntakePatch(
+                takenAt = MedicationsRepository.PatchField.Absent, forceSlotInstant = MedicationsRepository.PatchField.Value(slotInstant),
+            )
+        },
         shown,
     )
 

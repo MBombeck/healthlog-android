@@ -17,7 +17,24 @@ data class MedicationDoseHistoryEnvelope(
     val family: String? = null,
     val hasExpectedSlots: Boolean? = null,
     val rows: List<MedicationDoseHistoryRow>,
-)
+    /** Slots from before the medication was entered that no dose answers. None unless asked for. They never count as missed. */
+    val earlierSlots: List<EarlierSlot> = emptyList(),
+) {
+    @Serializable
+    data class EarlierSlot(
+        val at: WireDate,
+        val timeOfDay: String? = null,
+        @Serializable(with = TolerantWireDateSerializer::class) val missedAfter: Instant? = null,
+    )
+
+    /** Every slot a dose entered by hand may be for. */
+    val slotsToEnter: List<MedicationDoseHistoryRow>
+        get() = rows + earlierSlots.map {
+            MedicationDoseHistoryRow(
+                kind = "slot", at = it.at, timeOfDay = it.timeOfDay, statusRaw = MedicationDoseHistoryStatus.missed.rawValue, missedAfter = it.missedAfter,
+            )
+        }
+}
 
 enum class MedicationDoseHistoryStatus(override val rawValue: String) : RawRepresentable {
     takenOnTime("taken_on_time"),

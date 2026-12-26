@@ -374,6 +374,18 @@ class DoseActionsTest {
         assertTrue(sent.single(), """"forceSlotInstant":"2026-12-24T07:00:00Z"""" in sent.single())
     }
 
+    @Test
+    fun `away from the zone of the account, answered in the minute of its slot there, the dose is named`() = runBlocking {
+        val bangkok = java.time.ZoneId.of("Asia/Bangkok")
+        HLClock.hold(world.at("2026-12-24T01:00"), bangkok)
+        reminders.rearm(Cause.timeZone)
+        HLClock.hold(world.at("2026-12-24T02:00"), bangkok)
+        reminders.rearm(Cause.alarm)
+        HLClock.hold(world.at("2026-12-24T08:00").plusSeconds(20), bangkok)
+        actions().perform(DoseNotification.Button.take, "med-1@${world.at("2026-12-24T02:00").epochSecond}", UUID.randomUUID().toString())
+        assertTrue(sent.single(), """"scheduledFor":"2026-12-24T07:00:00Z"""" in sent.single() && "forceSlotInstant" !in sent.single())
+    }
+
     /** The clock of the phone was put back after the reminder came: the dose lies three hours ahead of the tap. */
     @Test
     fun `answered well before its time the dose is pinned`() = runBlocking {

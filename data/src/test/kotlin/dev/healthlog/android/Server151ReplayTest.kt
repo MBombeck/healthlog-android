@@ -17,8 +17,6 @@ import dev.healthlog.android.models.VaccinationSite
 import dev.healthlog.android.models.Visit
 import dev.healthlog.android.models.VisitCreate
 import dev.healthlog.android.models.VisitPatch
-import dev.healthlog.android.models.VisitQuestion
-import dev.healthlog.android.models.VisitQuestionList
 import dev.healthlog.android.models.VisitSide
 import dev.healthlog.android.models.records.EmergencyProfileDraft
 import dev.healthlog.android.models.records.EmergencyText
@@ -48,6 +46,7 @@ import dev.healthlog.android.repositories.replacePlan
 import dev.healthlog.android.repositories.setEfficacyTarget
 import dev.healthlog.android.services.IdempotencyKey
 import java.time.Instant
+import kotlinx.serialization.json.JsonObject
 import org.junit.Test
 import org.junit.runner.RunWith
 import org.robolectric.RobolectricTestRunner
@@ -73,7 +72,7 @@ class Server151ReplayTest : ReplayTest() {
     }
 
     @Test
-    fun visits() = flow("visits.book") { w, _ ->
+    fun visits() = flow("visits.book", replaced = { "questions" in ((it["body"] as? JsonObject)?.keys.orEmpty()) }) { w, _ ->
         val repo = VisitsRepository(w.api)
         val list = repo.list()
         for (visit in list.upcoming + list.past) tell(visit)
@@ -89,7 +88,6 @@ class Server151ReplayTest : ReplayTest() {
             laterality = RecordPatchField.Set(VisitSide.both), labResultIds = emptyList(),
         )
         repo.update("visit-1", patch)
-        repo.saveQuestions("visit-1", VisitQuestionList.adding(" What else? ", to = listOf(VisitQuestion(text = "How long?", done = true))))
         repo.link("visit-1", RelatedLink.Kind.document, listOf("doc-1", "doc-2"))
         repo.link("visit-1", RelatedLink.Kind.labResult, listOf("lab-1"), isLinked = false)
         repo.link("visit-1", RelatedLink.Kind.document, emptyList())

@@ -48,6 +48,7 @@ internal val OutboxQueue.Operation.targetKeys: Set<String>
         OutboxKind.updateFamilyHistory, OutboxKind.deleteFamilyHistory -> named("familyHistory", "id")
         OutboxKind.updateCustomMetric, OutboxKind.deleteCustomMetric -> named("customMetric", "id")
         OutboxKind.updateCustomMetricEntry, OutboxKind.deleteCustomMetricEntry -> named("customMetricEntry", "entryID")
+        OutboxKind.tickVisitQuestion -> named("visitQuestion", "questionId")
         // The start and the end of a period close over one another.
         OutboxKind.cyclePeriod -> setOf("cyclePeriod")
         // New records.
@@ -55,6 +56,7 @@ internal val OutboxQueue.Operation.targetKeys: Set<String>
         OutboxKind.createMedicationInventory, OutboxKind.createLab, OutboxKind.createBiomarker, OutboxKind.createIllnessEpisode,
         OutboxKind.createAllergy, OutboxKind.createFamilyHistory, OutboxKind.createMentalHealthAssessment, OutboxKind.createCustomMetric,
         OutboxKind.createCustomMetricEntry, OutboxKind.logNutrientWater, OutboxKind.createSymptomEvent,
+        OutboxKind.addVisitQuestion,
         // The server finds the slot of a dose.
         OutboxKind.takeMedication, OutboxKind.logMedicationIntake,
         // An answer to one question each.

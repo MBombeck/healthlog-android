@@ -8,6 +8,7 @@ import dev.healthlog.android.cache.SWRCache
 import dev.healthlog.android.cache.SWRCoordinator
 import dev.healthlog.android.models.AICapabilityKey
 import dev.healthlog.android.models.MetricKind
+import dev.healthlog.android.models.ServerFeatureKeys
 import dev.healthlog.android.models.SetupFeature
 import dev.healthlog.android.repositories.AIProviderRepository
 import dev.healthlog.android.repositories.AccountDataResetRepository
@@ -256,6 +257,8 @@ class AppContainer(
         moodRepo = moodRepo,
         mentalHealthRepo = mentalHealthRepo,
         cycleRepo = cycleRepo,
+        visitsRepo = bodyData.visitsRepo,
+        isFeatureOpen = { ServerFeatureKeys.isOpen(it, defaults = defaults) },
     )
 
     // MARK: Stores

@@ -1,5 +1,6 @@
 package dev.healthlog.android.models.documents
 
+import dev.healthlog.android.models.AccountAccess
 import dev.healthlog.android.models.AccountAccessEntry
 import dev.healthlog.android.models.AccountAccessLevel
 import dev.healthlog.android.models.AccountAccessSection
@@ -57,3 +58,11 @@ val AccountAccessEntry.isGuardianOfManagedProfile: Boolean
     get() = level == AccountAccessLevel.manage && recordKind == AccountRecordKind.managed && canWrite
 
 fun AccountAccessEntry.allowsGuardian(section: AccountAccessSection): Boolean = isGuardianOfManagedProfile && sections.contains(section)
+
+/**
+ * Whether the viewer may read and confirm what a document states: on their own
+ * record, or as the guardian of a managed profile. An adult's share confirms
+ * nothing at any level.
+ */
+val AccountAccess.reviewsDocumentFacts: Boolean
+    get() = active?.allowsGuardian(section = AccountAccessSection.documents) ?: true

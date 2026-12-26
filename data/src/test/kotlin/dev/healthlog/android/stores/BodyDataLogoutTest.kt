@@ -89,7 +89,7 @@ class BodyDataLogoutTest {
 
     @Test
     fun documentsStore() =
-        check(lease + mapOf("queryGeneration" to counter, "queryEpoch" to counter, "pageGeneration" to counter)) { DocumentsStore(DocumentsRepository(world.api)) }
+        check(lease + mapOf("queryGeneration" to counter, "queryEpoch" to counter, "pageGeneration" to counter, "factsRevision" to counter)) { DocumentsStore(DocumentsRepository(world.api)) }
 
     @Test
     fun documentsTrashStore() = check(mapOf("generation" to counter)) { DocumentsTrashStore(DocumentsStore(DocumentsRepository(world.api))) }

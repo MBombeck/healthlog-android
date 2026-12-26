@@ -64,6 +64,8 @@ enum class OutboxKind(override val rawValue: String) : RawRepresentable {
     updateCustomMetricEntry("updateCustomMetricEntry"),
     deleteCustomMetricEntry("deleteCustomMetricEntry"),
     logNutrientWater("logNutrientWater"),
+    addVisitQuestion("addVisitQuestion"),
+    tickVisitQuestion("tickVisitQuestion"),
     deleteHealthKitSamples("deleteHealthKitSamples"),
     uploadAppleHealthSymptoms("uploadAppleHealthSymptoms"),
     deleteAppleHealthRecords("deleteAppleHealthRecords"),

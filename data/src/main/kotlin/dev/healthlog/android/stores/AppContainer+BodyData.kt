@@ -77,7 +77,7 @@ class BodyDataContainer internal constructor(
     val documentsRepo = DocumentsRepository(api = api, externalAIConsent = consent)
     val imagingRepo = ImagingRepository(api)
     val recordSettingsRepo = RecordSettingsRepository(api)
-    val visitsRepo = VisitsRepository(api = api, swr = swr)
+    val visitsRepo = VisitsRepository(api = api, swr = swr, outbox = outbox)
     val encountersRepo = EncountersRepository(api)
     val treatmentSeriesRepo = TreatmentSeriesRepository(api, defaults)
     val measurementReminderRepo = MeasurementReminderRepository(api)

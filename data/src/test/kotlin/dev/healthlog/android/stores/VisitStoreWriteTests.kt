@@ -6,7 +6,7 @@ import dev.healthlog.android.World
 import dev.healthlog.android.models.RelatedLink
 import dev.healthlog.android.models.VisitCreate
 import dev.healthlog.android.models.VisitPatch
-import dev.healthlog.android.models.VisitQuestion
+import dev.healthlog.android.models.VisitQuestionEdit
 import dev.healthlog.android.models.records.RecordPatchField
 import dev.healthlog.android.repositories.VisitsRepository
 import dev.healthlog.android.services.CreateAttempt
@@ -122,10 +122,10 @@ class VisitStoreWriteTests {
     fun `a visit deleted elsewhere leaves the list when it is read, a failed read keeps it`() = main.run {
         val store = store()
         read = { Answer(409, """{"data":null,"error":"no"}""") }
-        assertEquals(VisitsStore.RefreshResult.failed, store.refresh(id = "a"))
+        assertEquals(RecordRefreshResult.failed, store.refresh(id = "a"))
         assertNotNull(store.visit(id = "a"))
         read = { Answer(404, """{"data":null,"error":"gone"}""") }
-        assertEquals(VisitsStore.RefreshResult.gone, store.refresh(id = "a"))
+        assertEquals(RecordRefreshResult.gone, store.refresh(id = "a"))
         assertNull(store.visit(id = "a"))
     }
 
@@ -159,20 +159,6 @@ class VisitStoreWriteTests {
         assertEquals(visit, store.update(visit, VisitPatch()))
         assertTrue(store.linkMedications(emptyList(), removing = emptyList(), `for` = "a"))
         assertEquals(emptyList<String>(), writes())
-    }
-
-    @Test
-    fun `questions show at once and go back when the server refuses them`() = main.run {
-        val store = store()
-        val visit = checkNotNull(store.visit(id = "a"))
-        write = { Answer.data(row) }
-        assertTrue(store.saveQuestions(listOf(VisitQuestion(text = "Daily?")), `for` = visit))
-        assertEquals(listOf("Daily?"), store.visit(id = "a")?.questions?.map { it.text })
-        write = { Answer(422, """{"data":null,"error":"no"}""") }
-        val asked = checkNotNull(store.visit(id = "a"))
-        assertFalse(store.saveQuestions(emptyList(), `for` = asked))
-        assertEquals(listOf("Daily?"), store.visit(id = "a")?.questions?.map { it.text })
-        assertEquals(localized("visits.questions.saveFailed"), store.lastError)
     }
 
     @Test
@@ -222,6 +208,8 @@ class VisitStoreWriteTests {
                 it.refresh("a")
                 it.loadProcedures()
                 it.create(body, CreateAttempt())
+                it.setQuestionDraft("Which dose?", `for` = "a")
+                it.editQuestions(VisitQuestionEdit.Add(text = "Which dose?"), `for` = "a")
             }
         },
         clear = { it.clearOnLogout() },

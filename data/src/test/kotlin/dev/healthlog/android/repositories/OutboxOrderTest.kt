@@ -206,7 +206,7 @@ class OutboxOrderTest {
     /** Every kind says what it changes, or that it changes nothing that is there. A new one does not compile without. */
     @Test
     fun `whatever may be sent again at any age has its place in the order`() {
-        val everything = """{"id":"a","ids":["a","b"],"eventId":"a","logId":"a","itemId":"a","rowId":"a","metricID":"m","entryID":"a","episodeId":"a",
+        val everything = """{"id":"a","ids":["a","b"],"eventId":"a","logId":"a","itemId":"a","rowId":"a","questionId":"a","metricID":"m","entryID":"a","episodeId":"a",
             "write":{"date":"2026-12-24"},"body":{"date":"2026-12-24"}}"""
         fun targets(kind: OutboxKind) = OutboxQueue.Operation(kind = kind, payload = everything.encodeUtf8()).targetKeys
         val inOrderByThemselves = setOf(

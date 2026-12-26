@@ -7,6 +7,7 @@ import dev.healthlog.android.models.ReportFormat
 import dev.healthlog.android.models.ReportSelection
 import dev.healthlog.android.models.ReportWindow
 import dev.healthlog.android.models.ShareLinkSelectionPolicy
+import dev.healthlog.android.models.VisitQuestionsContract
 import dev.healthlog.android.services.pdf.ReportLocale
 import dev.healthlog.android.util.AppLanguage
 import dev.healthlog.android.util.Calendar
@@ -26,6 +27,8 @@ class UnifiedSharingStore(
     form: OutputForm? = null,
     internal val now: () -> Instant = { HLClock.now() },
     internal val calendar: Calendar = Calendar.current,
+    /** Whether the server lists the questions for a visit. */
+    internal val areVisitQuestionsOpen: () -> Boolean = { VisitQuestionsContract.isOpen() },
 ) : LogoutClearable {
     /** What the page asks, in this order. */
     enum class Question(override val rawValue: String) : RawRepresentable { what("what"), period("period"), form("form") }
@@ -76,6 +79,8 @@ class UnifiedSharingStore(
         val practiceName: String?,
         /** The days of a visit. Null sends the period. */
         val window: ReportWindow? = null,
+        /** The visit whose open questions are printed. */
+        val encounterID: String? = null,
     )
 
     // MARK: - State
@@ -87,6 +92,13 @@ class UnifiedSharingStore(
     /** The days of a visit instead of the period, see `UnifiedSharingStore+VisitWindow.kt`. */
     var window: ReportWindow? by mutableStateOf(null)
         internal set
+
+    /** The booked visits a report can print the open questions of, the soonest first. */
+    var reportVisits: List<ReportVisit> by mutableStateOf(emptyList())
+        internal set
+
+    /** The one it does. */
+    var reportVisitID: String? by mutableStateOf(null)
 
     /** When the link stops working. Not the period it shows. */
     var expiresAt: Instant? by mutableStateOf(null)
@@ -239,6 +251,8 @@ class UnifiedSharingStore(
     override fun clearOnLogout() {
         outputForm = null
         window = null
+        reportVisits = emptyList()
+        reportVisitID = null
         expiresAt = defaultExpiry()
         linkLabel = ""
         practiceName = ""

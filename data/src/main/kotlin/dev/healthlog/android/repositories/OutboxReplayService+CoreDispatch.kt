@@ -7,9 +7,10 @@ import dev.healthlog.android.util.timeIntervalSince
 import dev.healthlog.android.util.tryOrNull
 import java.time.Instant
 
-/** The whole queue waits for the server, or this row used up its attempts, or it was tried a moment ago. */
+/** The whole queue waits for the server, or this row used up its attempts, or it was tried a moment ago. One the server does not list the feature for waits for a server that knows it. */
 internal fun OutboxReplayService.isOnHoldThisPass(op: OutboxQueue.Operation, now: Instant): Boolean {
     if (isRateLimitHeld(now) || op.attempts >= maxAttempts) return true
+    if (op.requiredFeature?.let { isFeatureOpen(it) } == false) return true
     return op.lastAttemptAt?.let { now.timeIntervalSince(it) < attemptBackoff } ?: false
 }
 

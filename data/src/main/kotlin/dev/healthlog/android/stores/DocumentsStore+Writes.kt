@@ -2,6 +2,8 @@ package dev.healthlog.android.stores
 
 import dev.healthlog.android.models.documents.DocumentBulkAction
 import dev.healthlog.android.models.documents.DocumentBulkResponse
+import dev.healthlog.android.models.documents.DocumentFactConfirmResult
+import dev.healthlog.android.models.documents.DocumentFactDecision
 import dev.healthlog.android.models.documents.DocumentKind
 import dev.healthlog.android.models.documents.DocumentOperationError
 import dev.healthlog.android.models.documents.DocumentPatch
@@ -11,9 +13,13 @@ import dev.healthlog.android.models.documents.DocumentUploadDraft
 import dev.healthlog.android.models.documents.DocumentUploadDuplicate
 import dev.healthlog.android.models.documents.DocumentUploadError
 import dev.healthlog.android.models.documents.DocumentWriteOutcome
+import dev.healthlog.android.models.documents.ExtractedFact
+import dev.healthlog.android.models.documents.HLJSONValue
 import dev.healthlog.android.models.documents.InboundDocument
 import dev.healthlog.android.models.documents.InboundDocumentDetail
 import dev.healthlog.android.repositories.DocumentsRepository
+import dev.healthlog.android.repositories.confirmFacts
+import dev.healthlog.android.repositories.editFact
 import dev.healthlog.android.repositories.readLabValues
 import dev.healthlog.android.services.AuthenticatedSessionLease
 import dev.healthlog.android.services.LogSanitizer
@@ -233,3 +239,15 @@ suspend fun DocumentsStore.readLabValues(id: String): InboundDocumentDetail = re
 
 private suspend fun DocumentsStore.replacing(read: suspend () -> InboundDocumentDetail): InboundDocumentDetail =
     underLease { read() }.also { replaceDocument(it.document) }
+
+// MARK: - Review of what a document states
+
+// Nothing here decides: both carry what the person entered and chose in the review.
+
+/** The fact as the server holds it from now on. */
+suspend fun DocumentsStore.editFact(documentId: String, factId: String, fields: Map<String, HLJSONValue>): ExtractedFact =
+    underLease { repository.editFact(documentId = documentId, factId = factId, fields = fields) }
+
+/** Carries out the decisions. The open page of the document reads itself again ([DocumentsStore.factsRevision]), wherever the review was opened from. */
+suspend fun DocumentsStore.confirmFacts(documentId: String, decisions: List<DocumentFactDecision>): DocumentFactConfirmResult =
+    underLease { repository.confirmFacts(documentId = documentId, decisions = decisions) }.also { factsRevision += 1 }

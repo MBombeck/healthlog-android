@@ -7,9 +7,11 @@ import dev.healthlog.android.models.HealthRecordExportError
 import dev.healthlog.android.models.ReportFormat
 import dev.healthlog.android.models.ReportSelection
 import dev.healthlog.android.models.SavedReportProfile
+import dev.healthlog.android.models.ServerCapabilities
 import dev.healthlog.android.repositories.ReportSelectionError
 import dev.healthlog.android.repositories.ReportSelectionRepository
 import dev.healthlog.android.repositories.ServerCapabilitiesRepository
+import dev.healthlog.android.util.AppLanguage
 import dev.healthlog.android.util.HLError
 import dev.healthlog.android.util.localized
 import dev.healthlog.android.util.tryOrNull
@@ -58,6 +60,15 @@ class ReportSelectionStore(
         private set
     var notice: Notice? by mutableStateOf(null)
         private set
+
+    /** The parts behind [notice]: what is no longer in the choice. */
+    var droppedLeaves: List<String> by mutableStateOf(emptyList())
+        private set
+
+    /** The server's names of the parts, see `ReportLeafDisplay`. */
+    var labels: Map<String, String> by mutableStateOf(emptyMap())
+        private set
+    private var labelsLanguage: AppLanguage? = null
     var saveError: String? by mutableStateOf(null)
         private set
     var isSaving by mutableStateOf(false)
@@ -77,7 +88,18 @@ class ReportSelectionStore(
         get() = phase == Phase.Ready
 
     suspend fun loadIfNeeded() {
-        if (phase == Phase.Idle) reload()
+        if (phase == Phase.Idle) reload() else if (isReady && labelsLanguage != AppLanguage.current) renewNames()
+    }
+
+    /** The names come in the language of the request, and Android changes it while the app runs. What was chosen meanwhile stays. */
+    private suspend fun renewNames() {
+        val share = tryOrNull { capabilities.fetch() }?.share ?: return
+        if (isReady) adoptNames(share)
+    }
+
+    private fun adoptNames(share: ServerCapabilities.Share) {
+        labels = share.labels
+        labelsLanguage = AppLanguage.current
     }
 
     suspend fun reload() {
@@ -107,6 +129,7 @@ class ReportSelectionStore(
             return
         }
         vocabulary = share.leaves.filter(leafShown)
+        adoptNames(share)
         // Without the saved choice one can still choose.
         adopt(tryOrNull { profiles.fetch() })
         phase = Phase.Ready
@@ -124,8 +147,8 @@ class ReportSelectionStore(
         includeCharts = profile.includeCharts
         val kept = profile.leaves.filter { it in vocabulary }
         chosen = kept.toSet()
-        val dropped = profile.leaves.size - kept.size
-        notice = if (dropped > 0) Notice.DroppedRetiredLeaves(count = dropped) else null
+        droppedLeaves = profile.leaves.filter { it !in vocabulary }
+        notice = if (droppedLeaves.isEmpty()) null else Notice.DroppedRetiredLeaves(count = droppedLeaves.size)
     }
 
     fun toggle(leaf: String) {
@@ -178,8 +201,10 @@ class ReportSelectionStore(
             phase = Phase.Unavailable(Unavailability.NoVocabulary)
             return
         }
-        vocabulary = share.leaves.filter { it !in refusing }
+        vocabulary = share.leaves.filter { leafShown(it) && it !in refusing }
+        adoptNames(share)
         groups = share.groups
+        droppedLeaves = (chosen - vocabulary.toSet()).sorted()
         chosen = chosen intersect vocabulary.toSet()
         phase = Phase.Ready
         notice = Notice.RebuiltFromCapabilities
@@ -192,6 +217,9 @@ class ReportSelectionStore(
         chosen = emptySet()
         hasSavedProfile = false
         notice = null
+        droppedLeaves = emptyList()
+        labels = emptyMap()
+        labelsLanguage = null
         saveError = null
         isSaving = false
         format = ReportFormat.pdf

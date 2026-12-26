@@ -1,6 +1,5 @@
 package dev.healthlog.android.models.documents
 
-import dev.healthlog.android.models.RelatedLinks
 import dev.healthlog.android.models.TolerantServerEnum
 import dev.healthlog.android.util.HandWrittenCodable
 import dev.healthlog.android.util.KeyedDecodingContainer
@@ -129,6 +128,8 @@ data class InboundDocument(
     val sourceSystem: String? = null,
     /** Read through [sourceLink] only. */
     val sourceUrl: String? = null,
+    /** The server holds a small picture of it. Without one the row keeps its symbol and nothing is fetched. An older server does not say: false. */
+    val hasThumbnail: Boolean = false,
     val createdAt: String,
     val updatedAt: String,
 ) {
@@ -184,6 +185,7 @@ data class InboundDocument(
             lastIndexOutcome = tryOrNull { c.decodeIfPresent<String>("lastIndexOutcome") },
             sourceSystem = tryOrNull { c.decodeIfPresent<String>("sourceSystem") },
             sourceUrl = tryOrNull { c.decodeIfPresent<String>("sourceUrl") },
+            hasThumbnail = tryOrNull { c.decodeIfPresent<Boolean>("hasThumbnail") } ?: false,
             createdAt = c.decodeIfPresent<String>("createdAt") ?: "",
             updatedAt = c.decodeIfPresent<String>("updatedAt") ?: "",
         )
@@ -260,43 +262,5 @@ data class DocumentUsage(
             contentIndex = c.decodeIfPresent<DocumentContentIndex>("contentIndex"),
             deletedCount = tryOrNull { c.decodeIfPresent<Int>("deletedCount") },
         )
-    }
-}
-
-/** One document with what was read from it. On the wire both lie in one object. */
-@Serializable(with = InboundDocumentDetail.Serializer::class)
-data class InboundDocumentDetail(
-    val document: InboundDocument,
-    val facts: List<ExtractedFact>,
-    /** A part of the document was cut or not read. */
-    val extractionIncomplete: Boolean = false,
-    /** Null from an older server. */
-    val related: RelatedLinks? = null,
-    /** The imaging exams it is filed with, the oldest first. Null from an older server, or without the right to see them. */
-    val imagingLinks: List<DocumentImagingLink>? = null,
-) {
-    val id: String
-        get() = document.id
-    val summary: String?
-        get() = document.resolvedSummary
-    val summaryGeneratedAt: String?
-        get() = document.summaryGeneratedAt
-    val labFactCount: Int
-        get() = labFactCount(`in` = facts)
-
-    internal object Serializer : HandWrittenCodable<InboundDocumentDetail>("InboundDocumentDetail") {
-        override fun init(c: KeyedDecodingContainer) = InboundDocumentDetail(
-            document = c.json.decodeFromJsonElement(InboundDocument.serializer(), c.values),
-            facts = c.decodeIfPresent<List<ExtractedFact>>("facts").orEmpty(),
-            extractionIncomplete = tryOrNull { c.decodeIfPresent<Boolean>("extractionIncomplete") } ?: false,
-            related = tryOrNull { c.decodeIfPresent<RelatedLinks>("related") },
-            imagingLinks = DocumentImagingLink.decodeList(c, forKey = "imagingLinks"),
-        )
-    }
-
-    companion object {
-        /** Lab values that were read and not rejected. */
-        fun labFactCount(`in`: List<ExtractedFact>): Int =
-            `in`.count { it.factType == ExtractedFactType.observation && it.status != ExtractedFactStatus.rejected }
     }
 }

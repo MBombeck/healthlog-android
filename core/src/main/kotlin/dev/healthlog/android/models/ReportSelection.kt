@@ -20,7 +20,6 @@ data class ReportSelection(val v: Int, val leaves: List<String>) {
     /** What the server would refuse with a 422, found before it is asked. */
     sealed interface ValidationIssue {
         data class UnsupportedVersion(val version: Int) : ValidationIssue
-        data class TooManyLeaves(val count: Int, val max: Int) : ValidationIssue
         data class LeafIdLengthOutOfRange(val leaf: String) : ValidationIssue
 
         /** The server takes it, but whoever sent it made a mistake. */
@@ -32,7 +31,6 @@ data class ReportSelection(val v: Int, val leaves: List<String>) {
 
     fun validate(against: Set<String>? = null): List<ValidationIssue> = buildList {
         if (v != currentVersion) add(ValidationIssue.UnsupportedVersion(v))
-        if (leaves.size > maxLeafCount) add(ValidationIssue.TooManyLeaves(count = leaves.size, max = maxLeafCount))
         leaves.filter { it.length !in leafIdLengthRange }.forEach { add(ValidationIssue.LeafIdLengthOutOfRange(it)) }
         val duplicates = leaves.groupingBy { it }.eachCount().filterValues { it > 1 }.keys.toList()
         // In the order in which they come back a second time.
@@ -49,7 +47,6 @@ data class ReportSelection(val v: Int, val leaves: List<String>) {
 
     companion object {
         const val currentVersion = 2
-        const val maxLeafCount = 91
         val leafIdLengthRange = 1..64
 
         /** Nothing is chosen and nothing is served. Never a stand-in for "not decided yet". */

@@ -118,7 +118,9 @@ internal fun OutboxReplayService.Companion.lastErrorKeepingUnconfirmed(op: Outbo
 
 internal fun OutboxReplayService.Companion.refusalLosesNothing(op: OutboxQueue.Operation, error: Throwable): Boolean =
     // The dose says something newer, and no repeat of this key changes that.
-    op.kind in deleteKinds || (op.kind in doseKinds && IntakeUndoPrecondition.isChangedSinceSeen(error))
+    op.kind in deleteKinds || (op.kind in doseKinds && IntakeUndoPrecondition.isChangedSinceSeen(error)) ||
+        // The question is gone or its visit is over: nothing to tick any more.
+        (op.kind == OutboxKind.tickVisitQuestion && error is HLError.Server)
 
 /** Out of the queue and never sent again, but kept and counted. */
 internal suspend fun OutboxReplayService.retainAsDeadLetter(

@@ -10,8 +10,12 @@ import dev.healthlog.android.models.VisitCreate
 import dev.healthlog.android.models.VisitLinks
 import dev.healthlog.android.models.VisitPatch
 import dev.healthlog.android.models.VisitQuestion
+import dev.healthlog.android.models.VisitQuestionEdit
+import dev.healthlog.android.models.VisitQuestionRefusal
+import dev.healthlog.android.models.VisitQuestionsContract
 import dev.healthlog.android.models.VisitSuggestions
 import dev.healthlog.android.models.filed
+import dev.healthlog.android.repositories.UnsentVisitQuestion
 import dev.healthlog.android.repositories.VisitsRepository
 import dev.healthlog.android.services.CreateAttempt
 import dev.healthlog.android.services.HLLog
@@ -19,10 +23,15 @@ import dev.healthlog.android.services.ServerVersionInfo
 import dev.healthlog.android.services.isAtLeast
 import dev.healthlog.android.util.HLClock
 import dev.healthlog.android.util.HLError
+import dev.healthlog.android.util.limited
 import dev.healthlog.android.util.localized
 import dev.healthlog.android.util.tryOrNull
 import java.time.Instant
 import kotlinx.coroutines.CancellationException
+import kotlinx.coroutines.NonCancellable
+import kotlinx.coroutines.sync.Mutex
+import kotlinx.coroutines.sync.withLock
+import kotlinx.coroutines.withContext
 
 /**
  * The visits. One request when the page opens, the stored list first, nothing at the start.
@@ -66,6 +75,18 @@ class VisitsStore(
 
     /** The visits read one by one, with everything filed against them. */
     private var details: Map<String, Visit> by mutableStateOf(emptyMap())
+
+    /** Edits of a visit's questions the server has not answered yet, the oldest first. The page shows them on top of what the server said. */
+    private var questionEdits: Map<String, List<PendingQuestionEdit>> by mutableStateOf(emptyMap())
+
+    /** The edits of one visit go out one after another. */
+    private val questionTurns = mutableMapOf<String, Mutex>()
+
+    /** The edits that so far stand on this phone alone: waiting for the server, or set aside because it refused them. */
+    private var unsentQuestions: Map<String, List<UnsentVisitQuestion>> by mutableStateOf(emptyMap())
+
+    /** What stands in the field of each visit. Kept here and not in the page, so a half typed question outlives it. */
+    private var questionDrafts: Map<String, String> by mutableStateOf(emptyMap())
     private var generation = 0
 
     val isEmpty: Boolean get() = upcoming.isEmpty() && past.isEmpty()
@@ -73,7 +94,11 @@ class VisitsStore(
     /** The visit, with what is filed against it once its page has read it; one outside the list (a procedure of long ago) from that read alone. */
     fun visit(id: String): Visit? {
         val row = upcoming.firstOrNull { it.id == id } ?: past.firstOrNull { it.id == id } ?: procedures.firstOrNull { it.id == id }
-        return row?.adopting(details[id]) ?: details[id]
+        val visit = row?.adopting(details[id]) ?: details[id] ?: return null
+        val confirmed = visit.questions ?: return visit
+        val waiting = unsentQuestions[id].orEmpty().filter { !it.isSetAside && !it.hasArrived(confirmed) }.map { it.edit }
+        val onTheWay = questionEdits[id].orEmpty().map { it.edit }
+        return visit.copy(questions = (waiting + onTheWay).fold(confirmed) { list, edit -> edit.applied(to = list) })
     }
 
     /** Every visit in the order of the list: ahead, then past. */
@@ -111,30 +136,23 @@ class VisitsStore(
         }
     }
 
-    /** What the read of one visit came to. */
-    enum class RefreshResult {
-        read,
-
-        /** Deleted elsewhere; it has left the list. */
-        gone,
-        failed,
-    }
-
     /** Reads one visit with everything filed against it. */
-    suspend fun refresh(id: String): RefreshResult {
+    suspend fun refresh(id: String): RecordRefreshResult {
         val started = generation
         return try {
             val visit = repository.detail(id = id)
-            if (started != generation) return RefreshResult.failed
+            val unsent = repository.unsentQuestions(visit = id)
+            if (started != generation) return RecordRefreshResult.failed
             details = details + (id to visit)
+            unsentQuestions = unsentQuestions + (id to unsent)
             if (all.any { it.id == id }) upsert(visit)
-            RefreshResult.read
+            RecordRefreshResult.read
         } catch (cancellation: CancellationException) {
             throw cancellation
         } catch (error: Exception) {
-            if (started != generation || !VisitsRepository.isVisitNotFound(error)) return RefreshResult.failed
+            if (started != generation || !VisitsRepository.isVisitNotFound(error)) return RecordRefreshResult.failed
             remove(id)
-            RefreshResult.gone
+            RecordRefreshResult.gone
         }
     }
 
@@ -143,7 +161,7 @@ class VisitsStore(
      * filed records go back as whole lists, so an edit of an older answer would
      * take off what was filed meanwhile. Null when it could not be read.
      */
-    suspend fun fresh(id: String): Visit? = if (refresh(id = id) == RefreshResult.read) details[id] else null
+    suspend fun fresh(id: String): Visit? = if (refresh(id = id) == RecordRefreshResult.read) details[id] else null
 
     /** False when the history could not be read. */
     suspend fun loadProcedures(): Boolean {
@@ -178,24 +196,64 @@ class VisitsStore(
         return write("visit.form.saveFailed", editing = visit.id) { it.update(id = visit.id, patch) }
     }
 
-    /** Replaces the questions of a visit. The list shows the change at once and takes it back when the server refuses it. */
-    suspend fun saveQuestions(questions: List<VisitQuestion>, `for`: Visit): Boolean {
-        val visit = `for`
-        val started = generation
+    /**
+     * Sends one edit of a visit's questions. The page shows it at once. Without a
+     * connection an addition or a tick waits in the outbox and stays on the page.
+     *
+     * False: nothing was done and nothing is kept, so the caller still has to hold
+     * the text. An addition the server refused answers true, for it is kept, see
+     * [refusedQuestions]; [lastError] says why.
+     */
+    suspend fun editQuestions(edit: VisitQuestionEdit, `for`: String): Boolean {
+        val id = `for`
         lastError = null
-        replace(visit.copy(questions = questions))
+        val pending = PendingQuestionEdit(edit)
+        questionEdits = questionEdits + (id to questionEdits[id].orEmpty() + pending)
+        val started = generation
         return try {
-            repository.saveQuestions(id = visit.id, questions)
-            started == generation
+            questionTurns.getOrPut(id) { Mutex() }.withLock { send(pending, id, started) }
+        } catch (cancellation: CancellationException) {
+            // The page went. What was stored goes out by itself, and the next page has to show it.
+            withContext(NonCancellable) {
+                val unsent = repository.unsentQuestions(visit = id)
+                if (started == generation) {
+                    settle(pending, id)
+                    unsentQuestions = unsentQuestions + (id to unsent)
+                }
+            }
+            throw cancellation
+        }
+    }
+
+    private suspend fun send(pending: PendingQuestionEdit, id: String, started: Int): Boolean {
+        if (started != generation) return false
+        try {
+            val before = confirmedQuestions(id)
+            val list = repository.editQuestions(id = id, pending.edit)
+            if (started != generation) return false
+            settle(pending, id)
+            adopt(list, id)
+            offerWayBack(pending.edit, before, id)
+            return true
         } catch (cancellation: CancellationException) {
             throw cancellation
         } catch (error: Exception) {
+            val unsent = repository.unsentQuestions(visit = id)
             if (started != generation) return false
-            replace(visit)
+            settle(pending, id)
+            unsentQuestions = unsentQuestions + (id to unsent)
+            if (isKept(pending.edit, after = error)) return true
+            // What stands on the server decides what the page shows next.
+            if (VisitsRepository.isVisitNotFound(error) || VisitQuestionRefusal.of(error) != null) refresh(id)
+            if (started != generation) return false
             note(error, fallback = "visits.questions.saveFailed")
-            false
+            return pending.edit is VisitQuestionEdit.Add && unsent.any { it.isSetAside && it.edit == pending.edit }
         }
     }
+
+    /** Whether the edit waits in the outbox and goes out by itself. */
+    private fun isKept(edit: VisitQuestionEdit, after: Exception): Boolean =
+        edit !is VisitQuestionEdit.Remove && repository.keepsQuestions && (after as? HLError)?.shouldPersistToOutbox == true
 
     /** Files medications against a visit and takes others off, after the visit itself is saved. */
     suspend fun linkMedications(added: List<String>, removing: List<String>, `for`: String): Boolean {
@@ -302,6 +360,10 @@ class VisitsStore(
         past = emptyList()
         procedures = emptyList()
         details = emptyMap()
+        questionEdits = emptyMap()
+        questionTurns.clear()
+        unsentQuestions = emptyMap()
+        questionDrafts = emptyMap()
         isLoading = false
         hasLoaded = false
         lastError = null
@@ -321,12 +383,6 @@ class VisitsStore(
         procedures = procedures.map { if (it.id == visit.id) visit else it }
     }
 
-    /** A changed copy of a visit the store already holds, wherever it stands. */
-    private fun replace(visit: Visit) {
-        if (details[visit.id] != null) details = details + (visit.id to visit)
-        if (all.any { it.id == visit.id }) upsert(visit)
-    }
-
     private fun remove(id: String) {
         apply(all.filter { it.id != id })
         procedures = procedures.filter { it.id != id }
@@ -337,6 +393,87 @@ class VisitsStore(
         HLLog.ui.error("Visit write failed: ${error::class.simpleName}")
         lastError = VisitErrorWording.sentence(error, fallback = fallback)
     }
+
+    // MARK: - Questions kept on this phone
+
+    /** The questions the server did not take, the oldest first. Their words stand nowhere else. */
+    fun refusedQuestions(`for`: String): List<UnsentVisitQuestion> {
+        val confirmed = confirmedQuestions(`for`)
+        return unsentQuestions[`for`].orEmpty().filter { it.isSetAside && it.edit is VisitQuestionEdit.Add && !it.hasArrived(confirmed) }
+    }
+
+    /** Sends a refused question once more, as a new request: under its old key the server repeats the refusal for a day. The kept one goes once the new one is stored. */
+    suspend fun sendAgain(question: UnsentVisitQuestion, `for`: String) {
+        val edit = question.edit as? VisitQuestionEdit.Add ?: return
+        if (editQuestions(VisitQuestionEdit.Add(text = edit.text, done = edit.done), `for`)) drop(question, `for`)
+    }
+
+    /** Deletes a refused question. The hint puts it back as a new request. */
+    suspend fun discard(question: UnsentVisitQuestion, `for`: String) {
+        val edit = question.edit as? VisitQuestionEdit.Add ?: return
+        val started = generation
+        drop(question, `for`)
+        if (started != generation) return
+        undo?.enqueue(message = localized("visits.questions.deleted")) {
+            restoreQuestion(VisitQuestionEdit.Add(text = edit.text, done = edit.done), `for`, started)
+        }
+    }
+
+    private suspend fun drop(question: UnsentVisitQuestion, id: String) {
+        val started = generation
+        tryOrNull { repository.discardUnsent(question.id) }
+        val unsent = repository.unsentQuestions(visit = id)
+        if (started == generation) unsentQuestions = unsentQuestions + (id to unsent)
+    }
+
+    /** Follows the outbox while the visit is on screen: once a waiting edit has left it, the list is read from the server again. */
+    suspend fun followQuestions(`for`: String) {
+        val id = `for`
+        repository.outboxChanges?.collect {
+            val started = generation
+            val unsent = repository.unsentQuestions(visit = id)
+            if (started != generation) return@collect
+            val known = unsent.map { it.id }.toSet()
+            if (unsentQuestions[id].orEmpty().any { !it.isSetAside && it.id !in known }) refresh(id)
+            if (started == generation) unsentQuestions = unsentQuestions + (id to unsent)
+        }
+    }
+
+    fun questionDraft(`for`: String): String = questionDrafts[`for`].orEmpty()
+
+    /** Takes no more than the server does, so nothing is cut later unseen. */
+    fun setQuestionDraft(text: String, `for`: String) {
+        questionDrafts = if (text.isEmpty()) questionDrafts - `for` else questionDrafts + (`for` to text.limited(toUTF16 = VisitQuestionsContract.textLimit))
+    }
+
+    private fun confirmedQuestions(id: String): List<VisitQuestion> = (details[id] ?: all.firstOrNull { it.id == id })?.questions.orEmpty()
+
+    private fun settle(pending: PendingQuestionEdit, id: String) {
+        questionEdits = questionEdits + (id to questionEdits[id].orEmpty().filter { it !== pending })
+    }
+
+    /** The server's list, wherever the store holds the visit. */
+    private fun adopt(questions: List<VisitQuestion>, id: String) {
+        details[id]?.let { details = details + (id to it.copy(questions = questions)) }
+        all.firstOrNull { it.id == id }?.let { upsert(it.copy(questions = questions)) }
+    }
+
+    /** A removed question can be put back where it stood. */
+    private fun offerWayBack(of: VisitQuestionEdit, `in`: List<VisitQuestion>, id: String) {
+        if (of !is VisitQuestionEdit.Remove) return
+        val at = `in`.indexOfFirst { it.id == of.id }
+        if (at < 0) return
+        val back = VisitQuestionEdit.Add(text = `in`[at].text, done = `in`[at].done, index = at)
+        val started = generation
+        undo?.enqueue(message = localized("visits.questions.deleted")) { restoreQuestion(back, id, started) }
+    }
+
+    private suspend fun restoreQuestion(edit: VisitQuestionEdit, id: String, generation: Int) {
+        if (generation == this.generation) editQuestions(edit, `for` = id)
+    }
+
+    /** An edit of a visit's questions on its way to the server. */
+    private class PendingQuestionEdit(val edit: VisitQuestionEdit)
 
     companion object {
         /**
@@ -360,10 +497,17 @@ object VisitErrorWording {
         if (TreatmentSeriesRefusal.isSeriesNotFound(`for`)) return localized("series.notFound")
         if (`for` is HLError.Server) {
             if (`for`.code == "encounter.practitioner-not-found") return localized("practitioners.notFound")
+            VisitQuestionRefusal.of(`for`)?.let { return sentence(it) }
             if (VisitsRepository.isVisitNotFound(`for`)) return localized("visits.notFound")
             if (`for`.status == 404 || `for`.status == 422 || `for`.status == 409) return localized(fallback)
         }
         return HLError.userFacingText(`for`)
+    }
+
+    private fun sentence(`for`: VisitQuestionRefusal): String = when (`for`) {
+        VisitQuestionRefusal.locked -> localized("visits.questions.locked")
+        VisitQuestionRefusal.gone -> localized("visits.questions.gone")
+        VisitQuestionRefusal.full -> localized("visits.questions.full")
     }
 }
 

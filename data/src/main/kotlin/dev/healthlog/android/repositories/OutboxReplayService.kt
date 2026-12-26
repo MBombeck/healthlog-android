@@ -2,6 +2,8 @@ package dev.healthlog.android.repositories
 
 import dev.healthlog.android.models.IntakeStatus
 import dev.healthlog.android.models.MoodEntry
+import dev.healthlog.android.models.ServerFeatureKey
+import dev.healthlog.android.models.ServerFeatureKeys
 import dev.healthlog.android.services.APIClientProtocol
 import dev.healthlog.android.util.HLClock
 import dev.healthlog.android.util.HLError
@@ -50,6 +52,9 @@ class OutboxReplayService(
     internal val labsRepo: LabsRepository? = null,
     internal val customMetricsRepo: CustomMetricsRepository? = null,
     internal val nutrientReadRepo: NutrientReadRepository? = null,
+    internal val visitsRepo: VisitsRepository? = null,
+    /** Whether the server lists a feature now, see [isOnHoldThisPass]. */
+    internal val isFeatureOpen: (ServerFeatureKey) -> Boolean = { ServerFeatureKeys.isOpen(it) },
 ) {
     /** The repositories of the areas whose writes wait here. `AppContainer` hands them in. */
     internal var insightsLayoutRepo: InsightsLayoutRepository? = null
@@ -135,6 +140,7 @@ class OutboxReplayService(
             OutboxKind.logMood, OutboxKind.updateMood, OutboxKind.deleteMood -> return dispatchMood(op)
             OutboxKind.logCycleDayLog, OutboxKind.updateCycleDayLog, OutboxKind.deleteCycleDayLog, OutboxKind.cyclePeriod -> dispatchCycle(op)
             OutboxKind.createMentalHealthAssessment -> dispatchMentalHealth(op)
+            OutboxKind.addVisitQuestion, OutboxKind.tickVisitQuestion -> dispatchVisitQuestion(op)
             else -> throw HLError.Unknown("Op-Kind ${op.kind.rawValue} is not replayed by this version")
         }
         return null

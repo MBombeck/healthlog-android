@@ -80,6 +80,7 @@ abstract class ReplayTest {
 
     /**
      * @param without paths that are left out on purpose, see [leftOut]
+     * @param replaced requests a later iOS sends another way, named in port/request-differences.tsv
      * @param bySlot a dose goes out by its slot where iOS names its row, see [bySlot]
      * @param looksAt the rows of the history this app reads before it changes one, see port/request-differences.tsv; iOS does not
      * @param said what the recording says, put right where [bySlot] makes a difference
@@ -88,6 +89,7 @@ abstract class ReplayTest {
         name: String,
         signedIn: Boolean = true,
         without: Map<String, String> = emptyMap(),
+        replaced: (JsonObject) -> Boolean = { false },
         bySlot: Boolean = false,
         looksAt: (() -> String)? = null,
         said: (List<String>) -> List<String> = { it },
@@ -116,7 +118,8 @@ abstract class ReplayTest {
         val world = World(server, signedIn)
         withContext(Dispatchers.Main) { run(world, exchanges) }
         world.auth.revokeTask?.join()
-        val wanted = exchanges.filter { exchange -> without.keys.none { exchange.getValue("path").jsonPrimitive.content.endsWith(it) } }
+        assertEquals("nothing is replaced for nothing", exchanges.any(replaced), exchanges.any(replaced) && left.any(replaced))
+        val wanted = exchanges.filterNot(replaced).filter { exchange -> without.keys.none { exchange.getValue("path").jsonPrimitive.content.endsWith(it) } }
         val saidThere = said(recording.getValue("said").jsonArray.map { it.jsonPrimitive.content })
         val told = saidThere.joinToString("\n").replace(OutboxKind.deleteMedication.rawValue, OutboxKind.updateMedication.rawValue)
         assertEquals(told, this@ReplayTest.said.joinToString("\n"))

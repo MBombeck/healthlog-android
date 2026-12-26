@@ -1,6 +1,7 @@
 package dev.healthlog.android.repositories
 
 import dev.healthlog.android.services.HLLog
+import dev.healthlog.android.services.LogSanitizer
 import dev.healthlog.android.util.HLClock
 import dev.healthlog.android.util.HLError
 import dev.healthlog.android.util.tryOrNull
@@ -21,11 +22,19 @@ internal val resendSafeAtAnyAge: Set<OutboxKind> = OutboxReplayService.deleteKin
     OutboxKind.updateLab, OutboxKind.restoreLabs, OutboxKind.updateBiomarker,
     OutboxKind.updateIllnessEpisode, OutboxKind.restoreIllnessEpisode, OutboxKind.resolveIllnessEpisode, OutboxKind.upsertIllnessDayLog,
     OutboxKind.updateAllergy, OutboxKind.updateFamilyHistory, OutboxKind.updateCustomMetric, OutboxKind.updateCustomMetricEntry,
+    OutboxKind.tickVisitQuestion,
     OutboxKind.coachAboutMeAdopt, OutboxKind.coachAboutMeDismissQuestion,
 )
 
 /** A tap on "Take" never vanishes: these keep their row whoever cancels the send. */
 internal val takeKinds: Set<OutboxKind> = setOf(OutboxKind.takeMedication, OutboxKind.logMedicationIntake)
+
+/**
+ * What a person typed is never dropped: these hold words that stand nowhere
+ * else. A cancelled send keeps its row as for a dose, and a refusal sets the row
+ * aside instead of removing it, so the page can show the words and send them again.
+ */
+internal val typedTextKinds: Set<OutboxKind> = setOf(OutboxKind.addVisitQuestion)
 
 /** What became of a write. Refused is neither: that is thrown. */
 sealed interface WriteDelivery<out Result> {
@@ -108,7 +117,7 @@ suspend fun <Result> OutboxQueue.deliver(
                 if (!persisted) throw HLError.NotPersisted(error.toString())
                 return@withContext WriteDelivery.Queued(error)
             }
-            if (persisted && op.kind in takeKinds && keepsRow(cancelledBy = error)) {
+            if (persisted && (op.kind in takeKinds || op.kind in typedTextKinds) && keepsRow(cancelledBy = error)) {
                 return@withContext WriteDelivery.Queued(HLError.Network(HLError.Underlying.WriteCancelled))
             }
             throw error
@@ -135,9 +144,14 @@ private suspend fun OutboxQueue.settleFailed(
         broadcast()
         return
     }
-    if (op.kind in takeKinds && keepsRow(cancelledBy = error)) {
+    if ((op.kind in takeKinds || op.kind in typedTextKinds) && keepsRow(cancelledBy = error)) {
         HLLog.outbox.info("Write-ahead send without an end, row kept for replay")
         broadcast()
+        return
+    }
+    if (op.kind in typedTextKinds) {
+        // Not set aside, it is a live row under its key: the replay meets the same answer and sets it aside.
+        if (tryOrNull { markDeadLetter(op.id, lastError = LogSanitizer.redact(error.toString())) } == null) HLLog.outbox.error("Refused write not set aside")
         return
     }
     tryOrNull { removeUnannounced(op.id) }

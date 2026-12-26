@@ -130,7 +130,13 @@ class McpStore(
         } catch (cancellation: CancellationException) {
             throw cancellation
         } catch (err: HLError) {
-            error = if (stepUp.requestIfProofRefusal(err)) StepUpRetry.requiredMessage else err.userFacingDescription
+            error = if (stepUp.requestIfProofRefusal(err)) {
+                StepUpRetry.requiredMessage
+            } else {
+                // The token may exist all the same, and nobody has seen it. In the list it can be revoked.
+                tokens = tryOrNull { repo.listTokensAtOnce() } ?: tokens
+                err.userFacingDescription
+            }
         } catch (_: Exception) {
             error = localized("Couldn't create the token. Please try again.")
         } finally {

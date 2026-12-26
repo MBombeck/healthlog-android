@@ -46,10 +46,22 @@ class APIRequest<Response : Any>(
     val streaming: Boolean = false,
     /** False for a request that carries the bearer of its own session: a 401 must not end the one of now. */
     val allowsAuthenticationRecovery: Boolean = true,
+    /** See [sentOnce]. */
+    val onlyOnce: Boolean = false,
 ) {
     /** The same request, its answer read as [other]. */
     fun <Other : Any> reading(other: KSerializer<Other>): APIRequest<Other> = APIRequest(
         other, method, path, query, body, extraHeaders, idempotencyKey, maxRetries, failFast, streaming, allowsAuthenticationRecovery,
+        onlyOnce,
+    )
+
+    /**
+     * For a route that keeps no key and makes something that gives access: each time it arrives there is one more. Not
+     * sent again by the client nor by the connection below it. After an unclear answer the caller reads the list.
+     */
+    fun sentOnce(): APIRequest<Response> = APIRequest(
+        response, method, path, query, body, extraHeaders, idempotencyKey, maxRetries = 0, failFast, streaming, allowsAuthenticationRecovery,
+        onlyOnce = true,
     )
 
     /** The server spends the elevation when it acts, so such a request is never sent twice. */
@@ -57,7 +69,7 @@ class APIRequest<Response : Any>(
         if (elevation.isNullOrEmpty()) return this
         return APIRequest(
             response, method, path, query, body, extraHeaders + (SecurityHTTPHeader.stepUp to elevation), idempotencyKey,
-            maxRetries = 0, failFast, streaming, allowsAuthenticationRecovery,
+            maxRetries = 0, failFast, streaming, allowsAuthenticationRecovery, onlyOnce = true,
         )
     }
 

@@ -17,6 +17,7 @@ import dev.healthlog.android.util.HLClock
 import dev.healthlog.android.util.HLError
 import dev.healthlog.android.util.URLRequest
 import dev.healthlog.android.util.url
+import java.io.IOException
 import java.net.InetAddress
 import java.net.ServerSocket
 import java.net.Socket
@@ -26,6 +27,7 @@ import java.time.Instant
 import java.time.ZoneId
 import java.util.concurrent.atomic.AtomicInteger
 import javax.net.SocketFactory
+import kotlin.concurrent.thread
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.flowOf
 import kotlinx.coroutines.runBlocking
@@ -103,6 +105,60 @@ class URLSessionTest {
     fun `a server that takes the request and stays silent may have it`() {
         ServerSocket(0, 5, InetAddress.getLoopbackAddress()).use { silent ->
             assertEquals(URLError.Code.timedOut, code(URLSession(OkHttpClient(), short, isOnline = null), "http://127.0.0.1:${silent.localPort}"))
+        }
+    }
+
+    /** Answers every request but the second: that one it takes, and hangs up. */
+    private class HangsUpOnTheSecond : AutoCloseable {
+        val arrived = AtomicInteger()
+        private val socket = ServerSocket(0, 5, InetAddress.getLoopbackAddress())
+        val address = "http://127.0.0.1:${socket.localPort}"
+
+        init {
+            thread(isDaemon = true) {
+                while (true) {
+                    val peer = try { socket.accept() } catch (_: IOException) { break }
+                    thread(isDaemon = true) { peer.use { serve(it) } }
+                }
+            }
+        }
+
+        private fun serve(peer: Socket) {
+            val reader = peer.getInputStream().bufferedReader()
+            while (true) {
+                val head = generateSequence { reader.readLine()?.ifEmpty { null } }.toList()
+                if (head.isEmpty()) return
+                val length = head.firstOrNull { it.startsWith("Content-Length:", ignoreCase = true) }?.substringAfter(':')?.trim()?.toInt() ?: 0
+                repeat(length) { reader.read() }
+                if (arrived.incrementAndGet() == 2) return
+                peer.getOutputStream().apply { write("HTTP/1.1 200 OK\r\nContent-Length: 2\r\n\r\n{}".encodeToByteArray()) }.flush()
+            }
+        }
+
+        override fun close() = socket.close()
+    }
+
+    /** OkHttp sends a request again on its own when a connection it had kept breaks. A key makes that harmless, a link or a token has none. */
+    @Test
+    fun `what goes out once is not sent again by the connection either`() = runBlocking {
+        for (once in listOf(false, true)) {
+            HangsUpOnTheSecond().use { peer ->
+                val session = URLSession(OkHttpClient(), URLSessionConfiguration(5.0, 10.0, waitsForConnectivity = false), isOnline = null)
+                fun write() = URLRequest(checkNotNull(url("${peer.address}/api/thing"))).apply {
+                    httpMethod = "POST"
+                    httpBody = "{}".encodeToByteArray()
+                    isOneShot = once
+                }
+                session.data(write())
+                val error = try {
+                    session.data(write())
+                    null
+                } catch (error: URLError) {
+                    error
+                }
+                assertEquals("once: $once", if (once) URLError.Code.networkConnectionLost else null, error?.code)
+                assertEquals("once: $once", if (once) 2 else 3, peer.arrived.get())
+            }
         }
     }
 

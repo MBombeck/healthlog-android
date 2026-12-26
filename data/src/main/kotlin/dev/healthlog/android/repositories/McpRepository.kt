@@ -8,6 +8,7 @@ import dev.healthlog.android.models.McpTokenMintBody
 import dev.healthlog.android.models.McpTokenScope
 import dev.healthlog.android.services.APIClientProtocol
 import dev.healthlog.android.services.APIRequest
+import dev.healthlog.android.services.HTTPMethod
 import dev.healthlog.android.services.ServerVersionInfo
 import dev.healthlog.android.services.fetchServerVersion
 import dev.healthlog.android.util.HLError
@@ -20,8 +21,13 @@ class McpRepository(private val api: APIClientProtocol) {
 
     suspend fun listTokens(): List<ApiTokenDTO> = api.send(APIRequest.get<List<ApiTokenDTO>>("/api/mcp/tokens"))
 
+    /** After an unclear answer to [mintToken]. */
+    suspend fun listTokensAtOnce(): List<ApiTokenDTO> =
+        api.send(APIRequest<List<ApiTokenDTO>>(HTTPMethod.get, "/api/mcp/tokens", maxRetries = 0, failFast = true))
+
+    /** Never sent twice: each time would make one more token. */
     suspend fun mintToken(name: String, scope: McpTokenScope, elevation: String? = null): ApiTokenMintResponse =
-        api.send(APIRequest.post<ApiTokenMintResponse, _>("/api/mcp/tokens", McpTokenMintBody(name, scope)).withStepUpElevation(elevation))
+        api.send(APIRequest.post<ApiTokenMintResponse, _>("/api/mcp/tokens", McpTokenMintBody(name, scope)).sentOnce().withStepUpElevation(elevation))
 
     suspend fun revokeToken(id: String) = api.revoke("/api/mcp/tokens/$id")
 }
@@ -40,6 +46,6 @@ private suspend fun APIClientProtocol.revoke(path: String) {
     try {
         sendVoid(APIRequest.delete<EmptyPayload>(path))
     } catch (error: HLError.Server) {
-        if (error.status != 404) throw error
+        if (!error.refuses(404)) throw error
     }
 }

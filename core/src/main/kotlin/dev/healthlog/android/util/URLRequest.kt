@@ -14,6 +14,9 @@ class URLRequest(var url: URL) {
     /** `.reloadIgnoringLocalAndRemoteCacheData`: asks the server even when an answer is stored. */
     var ignoresCache: Boolean = false
 
+    /** Not sent again on another connection when the first one broke after it was sent. */
+    var isOneShot: Boolean = false
+
     private val fields = sortedMapOf<String, String>(String.CASE_INSENSITIVE_ORDER)
 
     val allHTTPHeaderFields: Map<String, String>
@@ -32,6 +35,7 @@ class URLRequest(var url: URL) {
         copy.httpBody = httpBody
         copy.timeoutInterval = timeoutInterval
         copy.ignoresCache = ignoresCache
+        copy.isOneShot = isOneShot
         copy.fields.putAll(fields)
     }
 }

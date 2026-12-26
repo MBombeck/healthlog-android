@@ -4,7 +4,9 @@ import dev.healthlog.android.Answer
 import dev.healthlog.android.TestServer
 import dev.healthlog.android.World
 import dev.healthlog.android.models.CreateShareLinkBody
+import dev.healthlog.android.models.McpTokenScope
 import dev.healthlog.android.models.ReportSelection
+import dev.healthlog.android.repositories.McpRepository
 import dev.healthlog.android.repositories.ServerCapabilitiesRepository
 import dev.healthlog.android.repositories.ShareLinkError
 import dev.healthlog.android.repositories.ShareLinkRepository
@@ -95,5 +97,31 @@ class ShareLinkStoreSelectionTests {
         server.answer = { Answer.data("""{"share":{"supported":true,"selectionVersion":1,"leaves":["WEIGHT"]}}""") }
         store.loadSelectionVocabulary()
         assertFalse(store.hasSelectionVocabulary)
+    }
+
+    @Test
+    fun `an unclear answer sends no second link, and the list shows what is there`() = runBlocking {
+        val body = CreateShareLinkBody(
+            label = "Practice", rangeStart = "2026-03-01T00:00:00Z", rangeEnd = null, expiresAt = "2026-09-01T00:00:00Z",
+            selection = ReportSelection(leaves = listOf("WEIGHT")),
+        )
+        for (answer in listOf(Answer(500), Answer(503, headers = mapOf("Retry-After" to "0")), Answer(502, "<html>Bad Gateway</html>"), Answer(200, "<html>sign in</html>"))) {
+            server.requests.clear()
+            server.answer = { if (it.method == "POST") answer else Answer.data("""{"shareLinks":[${link("new", active = true, needsReselection = false)}]}""") }
+            assertFalse("$answer", store.create(body))
+            assertEquals("$answer", listOf("POST /api/share-links", "GET /api/share-links"), server.asked)
+            assertEquals(listOf("new"), store.links.map { it.id })
+            assertTrue(store.error.orEmpty().isNotEmpty())
+        }
+    }
+
+    @Test
+    fun `an unclear answer makes no second token either`() = runBlocking {
+        val tokens = McpStore(McpRepository(World(server).api), proofUpFront = { false })
+        val token = """{"id":"t1","name":"Desk","permissions":[],"createdAt":"2026-12-26T08:00:00.000Z","expiresAt":null,"lastUsedAt":null,"revoked":false}"""
+        server.answer = { if (it.method == "POST") Answer(503) else Answer.data("[$token]") }
+        assertFalse(tokens.mintToken("Desk", McpTokenScope.entries.first()))
+        assertEquals(listOf("POST /api/mcp/tokens", "GET /api/mcp/tokens"), server.asked)
+        assertEquals(listOf("t1"), tokens.tokens.map { it.id })
     }
 }

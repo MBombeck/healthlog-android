@@ -70,7 +70,7 @@ class LeavingAPageTest(private val variant: CaptureVariant) : HealthRecordCaptur
     fun `a record that was found stays without a network`() {
         val link = RelatedLink(RelatedLink.Kind.conditionEpisode, "cold", "Erkältung")
         val screen = tab("harness-related-stays", MoreRoute.vaccinations) { world, leaveAndReturn ->
-            push(world, PushedPage { RelatedRecordDestination(link, world.container, world.routes, onBack = { world.container.appRouter.morePath.pop() }) })
+            push(world, PushedPage { RelatedRecordDestination(link, world.container, world.routes, openRelated = { null }, onBack = { world.container.appRouter.morePath.pop() }) })
             waitForTag("illness.detail.logDay")
             world.mode = HealthRecordWorld.Mode.broken
             leaveAndReturn()

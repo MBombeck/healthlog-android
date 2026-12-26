@@ -42,8 +42,6 @@ import dev.healthlog.android.util.appendingPathComponent
 enum class WebArea(internal val path: String) {
     home("/"),
     insights("/insights"),
-    labs("/labs"),
-    imaging("/imaging"),
     visits("/care?view=visits"),
     documents("/documents"),
     nutrients("/insights/nutrients"),

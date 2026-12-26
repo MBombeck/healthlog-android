@@ -12,8 +12,8 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.State
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -65,12 +65,17 @@ import dev.healthlog.android.screens.WellbeingDestinations
 import dev.healthlog.android.screens.capture.CapturePickerSheet
 import dev.healthlog.android.screens.cycle.CycleCaptureSheet
 import dev.healthlog.android.screens.illness.SymptomQuickEntryPage
+import dev.healthlog.android.screens.imaging.ImagingDestinations
+import dev.healthlog.android.screens.imaging.isImagingRoute
 import dev.healthlog.android.screens.insights.InsightsMetricRoutes
 import dev.healthlog.android.screens.insights.InsightsMetricScreen
 import dev.healthlog.android.screens.insights.InsightsMetricScreenState
 import dev.healthlog.android.screens.insights.InsightsMetricServices
 import dev.healthlog.android.screens.isHealthRecordRoute
 import dev.healthlog.android.screens.isWellbeingRoute
+import dev.healthlog.android.screens.labs.LabResultDetailScreen
+import dev.healthlog.android.screens.labs.LabsDestinations
+import dev.healthlog.android.screens.labs.isLabsRoute
 import dev.healthlog.android.screens.measure.MeasureSheetState
 import dev.healthlog.android.screens.measure.MeasureSheetView
 import dev.healthlog.android.screens.measurements.MeasurementsDestinations
@@ -95,8 +100,6 @@ import dev.healthlog.android.screens.settings.sub.ServerAccessHeadersScreen
 import dev.healthlog.android.services.HealthSyncProgress
 import dev.healthlog.android.services.ServerVersionInfo
 import dev.healthlog.android.services.isAtLeast
-import dev.healthlog.android.stores.ShellQuickRequest
-import dev.healthlog.android.stores.consumeShellRequests
 import dev.healthlog.android.stores.AppContainer
 import dev.healthlog.android.stores.AppRouter
 import dev.healthlog.android.stores.AppRouter.TabIdentifier
@@ -104,10 +107,13 @@ import dev.healthlog.android.stores.MeasurementListRoute
 import dev.healthlog.android.stores.MedicationDetailRoute
 import dev.healthlog.android.stores.MedicationsStore
 import dev.healthlog.android.stores.SettingsRoute
+import dev.healthlog.android.stores.ShellQuickRequest
 import dev.healthlog.android.stores.UndoCoordinator
 import dev.healthlog.android.stores.WellbeingRoute
+import dev.healthlog.android.stores.consumeShellRequests
 import dev.healthlog.android.stores.dismissHealthConnectBanner
 import dev.healthlog.android.stores.hasDeclinedHealthData
+import dev.healthlog.android.stores.labsStore
 import dev.healthlog.android.stores.load
 import dev.healthlog.android.stores.measurementsStore
 import dev.healthlog.android.stores.openAboutMe
@@ -354,6 +360,11 @@ private fun MorePage(route: Any, container: AppContainer, permissions: PhoneOnbo
     when {
         isHealthRecordRoute(route) -> HealthRecordDestinations(route, container, healthRecordRoutes(container), onBack = { path.pop() })
         isMeasurementsRoute(route) -> MeasurementsDestinations(route, container, path, logMeasurement)
+        isLabsRoute(route) || isImagingRoute(route) -> {
+            val related = healthRecordRoutes(container)
+            val openRelated = { link: RelatedLink -> related.openRelated(link, container, path) }
+            if (isLabsRoute(route)) LabsDestinations(route, container, path, openRelated) else ImagingDestinations(route, container, path, openRelated)
+        }
         route is MedicationDetailRoute -> MedicationsDestinations(route, container, path)
         isWellbeingRoute(route) -> WellbeingPage(route, container, path)
         route == SettingsRoute.serverAccessHeaders -> ServerAccessHeadersScreen(container, LocalDismiss.current)
@@ -370,7 +381,8 @@ private fun healthRecordRoutes(container: AppContainer): HealthRecordRoutes {
     Sheet(editsProfile, { editsProfile = false }) { EditProfileSheet(container) }
     fun web(area: WebArea) = HealthRecordDoor(leavesApp = true) { openURL.open(area, container.configuredServer) }
     return HealthRecordRoutes(
-        editProfile = HealthRecordDoor(leavesApp = false) { editsProfile = true }, injectionSites = web(WebArea.injectionSites), labs = web(WebArea.labs), documents = web(WebArea.documents),
+        editProfile = HealthRecordDoor(leavesApp = false) { editsProfile = true }, injectionSites = web(WebArea.injectionSites), documents = web(WebArea.documents),
+        labResult = { reading, openRelated, onBack -> LabResultDetailScreen(container.labsStore, reading, openRelated, onBack) },
     )
 }
 

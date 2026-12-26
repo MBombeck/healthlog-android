@@ -4155,6 +4155,7 @@
     <string name="labs_detail_source">Bron</string>
     <string name="labs_edit_action">Bewerken</string>
     <string name="labs_edit_linked_section">Gekoppelde biomarker</string>
+    <string name="labs_edit_note_loadfailed">Je eerdere notitie kon niet worden geladen. Wat je hier schrijft, vervangt die.</string>
     <string name="labs_edit_title">Waarde wijzigen</string>
     <string name="labs_empty_subtitle">Leg een uitslag vast om die te volgen ten opzichte van het referentiebereik.</string>
     <string name="labs_empty_title">Nog geen labuitslagen</string>
@@ -4201,15 +4202,15 @@
     <string name="labs_ocr_choose_togglehint">De foto of pdf gaat ter lezing naar je HealthLog en de AI die daar is ingesteld, en wordt daarna verwijderd. Alleen wat je controleert en bevestigt, wordt opgeslagen.</string>
     <string name="labs_ocr_choose_toggletexthint">Je iPhone herkent de tekst, en alleen die tekst gaat ter lezing naar je HealthLog en de AI die daar is ingesteld. De foto blijft op je iPhone.</string>
     <string name="labs_ocr_error_backgroundended">Het uploaden is gestopt omdat HealthLog te lang op de achtergrond stond. Houd de app open tot het rapport is geüpload en probeer het opnieuw.</string>
-    <string name="labs_ocr_error_budgetexceeded">Het tegoed om te lezen is voor vandaag op. Morgen werkt het weer, tot die tijd kan je iPhone het rapport lezen.</string>
-    <string name="labs_ocr_error_consentrequired">Voor nauwkeuriger lezen is je toestemming voor AI nodig. Die kun je geven in Instellingen.</string>
-    <string name="labs_ocr_error_failed">Het rapport kon nu niet worden gelezen. Probeer het later opnieuw of laat je iPhone het lezen.</string>
+    <string name="labs_ocr_error_budgetexceeded">Het tegoed om te lezen is voor vandaag op. Morgen werkt het weer.</string>
+    <string name="labs_ocr_error_consentrequired">Voor het lezen van een rapport is je toestemming voor AI nodig. Die kun je geven in Instellingen.</string>
+    <string name="labs_ocr_error_failed">Het rapport kon nu niet worden gelezen. Probeer het later opnieuw.</string>
     <string name="labs_ocr_error_filetype">Dit bestand kan niet worden gelezen. Kies een foto of een pdf.</string>
     <string name="labs_ocr_error_offline">Geen verbinding. Probeer het opnieuw zodra je online bent.</string>
     <string name="labs_ocr_error_ratelimited">Je hebt net al een paar rapporten laten lezen. Probeer het iets later opnieuw.</string>
     <string name="labs_ocr_error_timedout">Het lezen duurde te lang en is gestopt. Probeer het later opnieuw.</string>
     <string name="labs_ocr_error_toolarge">Dit rapport is te groot om te lezen. Probeer minder pagina\'s of één foto.</string>
-    <string name="labs_ocr_error_unavailable">Nauwkeuriger lezen is nu niet beschikbaar. Je iPhone kan het rapport nog steeds zelf lezen.</string>
+    <string name="labs_ocr_error_unavailable">Een rapport lezen is nu niet beschikbaar.</string>
     <string name="t_labs_ocr_limit_pagecoverage_523b">De eerste %1$s van %2$s pagina\'s zijn gelezen.</string>
     <string name="t_labs_ocr_limit_rowscapped_5ec1">Het rapport bevat %1$s waarden. De eerste %2$s zijn overgenomen.</string>
     <string name="labs_ocr_limit_stoppedbudget">Het lezen is eerder gestopt omdat het tegoed voor vandaag op is.</string>
@@ -4221,7 +4222,7 @@
     <string name="t_labs_ocr_limit_unreadpage_f909">Pagina %1$s is niet gelezen.</string>
     <string name="t_labs_ocr_limit_unreadpages_2aab">De pagina\'s %1$s zijn niet gelezen.</string>
     <string name="labs_ocr_processing">Het rapport wordt gelezen. Dat kan een minuut duren.</string>
-    <string name="labs_ocr_processing_slow">Dit duurt langer dan normaal. Je kunt wachten, of stoppen en het rapport op je iPhone laten lezen.</string>
+    <string name="labs_ocr_processing_slow">Dit duurt langer dan normaal. Je kunt wachten of stoppen.</string>
     <string name="t_labs_ocr_review_printedrange_712f">Referentie volgens het rapport: %1$s</string>
     <string name="labs_ocr_savefailed">De waarden konden niet worden opgeslagen. Ze blijven in de lijst staan, zodat je het opnieuw kunt proberen.</string>
     <string name="t_labs_ocr_savedskipped_7bce">%1$s opgeslagen. %2$s</string>

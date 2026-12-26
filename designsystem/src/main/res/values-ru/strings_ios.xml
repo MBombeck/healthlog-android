@@ -4155,6 +4155,7 @@
     <string name="labs_detail_source">Источник</string>
     <string name="labs_edit_action">Изменить</string>
     <string name="labs_edit_linked_section">Привязанный биомаркер</string>
+    <string name="labs_edit_note_loadfailed">Не удалось загрузить прежнюю заметку. То, что вы напишете здесь, заменит её.</string>
     <string name="labs_edit_title">Изменить результат</string>
     <string name="labs_empty_subtitle">Запишите результат, чтобы отслеживать его относительно референсного диапазона.</string>
     <string name="labs_empty_title">Результатов анализов пока нет</string>
@@ -4201,15 +4202,15 @@
     <string name="labs_ocr_choose_togglehint">Фото или PDF отправляется в ваш HealthLog и настроенный там ИИ для распознавания, после чего удаляется. Сохраняется только то, что вы проверите и подтвердите.</string>
     <string name="labs_ocr_choose_toggletexthint">Ваш iPhone распознаёт текст, и в ваш HealthLog и настроенный там ИИ отправляется только этот текст. Фото остаётся на вашем iPhone.</string>
     <string name="labs_ocr_error_backgroundended">Загрузка прервалась, потому что HealthLog слишком долго был в фоне. Держите приложение открытым, пока отчёт не загрузится, затем попробуйте ещё раз.</string>
-    <string name="labs_ocr_error_budgetexceeded">Дневной лимит распознавания исчерпан. Завтра он снова доступен; до тех пор результат может распознать ваш iPhone.</string>
-    <string name="labs_ocr_error_consentrequired">Для точного распознавания нужно ваше согласие на ИИ. Его можно дать в настройках.</string>
-    <string name="labs_ocr_error_failed">Сейчас не удалось распознать результат. Попробуйте позже или распознайте его на iPhone.</string>
+    <string name="labs_ocr_error_budgetexceeded">Дневной лимит распознавания исчерпан. Завтра он снова доступен.</string>
+    <string name="labs_ocr_error_consentrequired">Для распознавания результата нужно ваше согласие на ИИ. Его можно дать в настройках.</string>
+    <string name="labs_ocr_error_failed">Сейчас не удалось распознать результат. Попробуйте позже.</string>
     <string name="labs_ocr_error_filetype">Этот файл нельзя распознать. Выберите фото или PDF.</string>
     <string name="labs_ocr_error_offline">Нет соединения. Попробуйте, когда будете онлайн.</string>
     <string name="labs_ocr_error_ratelimited">Вы только что распознали несколько результатов. Попробуйте чуть позже.</string>
     <string name="labs_ocr_error_timedout">Распознавание заняло слишком много времени и было прервано. Попробуйте позже.</string>
     <string name="labs_ocr_error_toolarge">Этот результат слишком большой для распознавания. Попробуйте меньше страниц или одно фото.</string>
-    <string name="labs_ocr_error_unavailable">Точное распознавание сейчас недоступно. Ваш iPhone по-прежнему может распознать результат сам.</string>
+    <string name="labs_ocr_error_unavailable">Распознавание результата сейчас недоступно.</string>
     <string name="t_labs_ocr_limit_pagecoverage_523b">Распознаны первые %1$s из %2$s страниц.</string>
     <string name="t_labs_ocr_limit_rowscapped_5ec1">В результате %1$s показателей. Перенесены первые %2$s.</string>
     <string name="labs_ocr_limit_stoppedbudget">Распознавание остановлено досрочно: дневной лимит исчерпан.</string>
@@ -4221,7 +4222,7 @@
     <string name="t_labs_ocr_limit_unreadpage_f909">Страница %1$s не распознана.</string>
     <string name="t_labs_ocr_limit_unreadpages_2aab">Страницы %1$s не распознаны.</string>
     <string name="labs_ocr_processing">Распознаём результат. Это может занять минуту.</string>
-    <string name="labs_ocr_processing_slow">Это занимает дольше обычного. Можно подождать или отменить и распознать результат на iPhone.</string>
+    <string name="labs_ocr_processing_slow">Это занимает дольше обычного. Можно подождать или отменить.</string>
     <string name="t_labs_ocr_review_printedrange_712f">Референс в результате: %1$s</string>
     <string name="labs_ocr_savefailed">Не удалось сохранить показатели. Они остаются в списке, чтобы вы могли попробовать снова.</string>
     <string name="t_labs_ocr_savedskipped_7bce">Сохранено %1$s. %2$s</string>

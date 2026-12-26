@@ -4155,6 +4155,7 @@
     <string name="labs_detail_source">来源</string>
     <string name="labs_edit_action">编辑</string>
     <string name="labs_edit_linked_section">已关联的生物标志物</string>
+    <string name="labs_edit_note_loadfailed">无法加载你之前的备注。在这里填写的内容会替换它。</string>
     <string name="labs_edit_title">编辑结果</string>
     <string name="labs_empty_subtitle">记录一条结果，即可看到它与参考范围的对照。</string>
     <string name="labs_empty_title">还没有化验结果</string>
@@ -4201,15 +4202,15 @@
     <string name="labs_ocr_choose_togglehint">照片或 PDF 会发送到你的 HealthLog 及其中配置的 AI 进行识别，随后被删除。只有你确认的内容会被保存。</string>
     <string name="labs_ocr_choose_toggletexthint">由你的 iPhone 识别文字，只有文字会发送到你的 HealthLog 及其中配置的 AI 进行识别。照片留在你的 iPhone 上。</string>
     <string name="labs_ocr_error_backgroundended">上传已停止，因为 HealthLog 在后台停留过久。请保持应用打开直到报告上传完成，然后重试。</string>
-    <string name="labs_ocr_error_budgetexceeded">今天的识别额度已用完。明天恢复；在此之前可由你的 iPhone 识别报告。</string>
-    <string name="labs_ocr_error_consentrequired">更精确地识别需要你同意使用 AI。你可以在“设置”中同意。</string>
-    <string name="labs_ocr_error_failed">报告暂时无法识别。请稍后再试，或让 iPhone 识别。</string>
+    <string name="labs_ocr_error_budgetexceeded">今天的识别额度已用完。明天恢复。</string>
+    <string name="labs_ocr_error_consentrequired">识别报告需要你同意使用 AI。你可以在“设置”中同意。</string>
+    <string name="labs_ocr_error_failed">报告暂时无法识别。请稍后再试。</string>
     <string name="labs_ocr_error_filetype">无法读取该文件。请选择照片或 PDF。</string>
     <string name="labs_ocr_error_offline">没有网络连接。联网后再试。</string>
     <string name="labs_ocr_error_ratelimited">你刚刚识别了几份报告，请稍后再试。</string>
     <string name="labs_ocr_error_timedout">识别耗时过长已被结束，请稍后再试。</string>
     <string name="labs_ocr_error_toolarge">该报告太大，无法识别。请减少页数或改用单张照片。</string>
-    <string name="labs_ocr_error_unavailable">目前无法使用更精确的识别。你的 iPhone 仍可自行识别报告。</string>
+    <string name="labs_ocr_error_unavailable">目前无法识别报告。</string>
     <string name="t_labs_ocr_limit_pagecoverage_523b">已读取 %2$s 页中的前 %1$s 页。</string>
     <string name="t_labs_ocr_limit_rowscapped_5ec1">报告共 %1$s 个读数，已取前 %2$s 个。</string>
     <string name="labs_ocr_limit_stoppedbudget">因今天的额度已用完，识别提前停止。</string>
@@ -4221,7 +4222,7 @@
     <string name="t_labs_ocr_limit_unreadpage_f909">第 %1$s 页未读取。</string>
     <string name="t_labs_ocr_limit_unreadpages_2aab">第 %1$s 页未读取。</string>
     <string name="labs_ocr_processing">正在识别报告，这可能需要一分钟。</string>
-    <string name="labs_ocr_processing_slow">比平常耗时更久。你可以继续等待，或取消并让 iPhone 识别报告。</string>
+    <string name="labs_ocr_processing_slow">比平常耗时更久。你可以继续等待，或取消。</string>
     <string name="t_labs_ocr_review_printedrange_712f">报告上的参考：%1$s</string>
     <string name="labs_ocr_savefailed">无法保存这些读数。它们会保留在列表中，方便你重试。</string>
     <string name="t_labs_ocr_savedskipped_7bce">已保存 %1$s 条读数。%2$s 条未保存，因为它们已存在，或单位与化验值不符。它们已切换关闭并留在列表中。</string>

@@ -4155,6 +4155,7 @@
     <string name="labs_detail_source">Quelle</string>
     <string name="labs_edit_action">Bearbeiten</string>
     <string name="labs_edit_linked_section">Verknüpfter Biomarker</string>
+    <string name="labs_edit_note_loadfailed">Deine bisherige Notiz konnte nicht geladen werden. Was du hier schreibst, ersetzt sie.</string>
     <string name="labs_edit_title">Wert ändern</string>
     <string name="labs_empty_subtitle">Erfasse einen Wert, um ihn im Vergleich zum Referenzbereich zu verfolgen.</string>
     <string name="labs_empty_title">Noch keine Laborwerte</string>
@@ -4201,15 +4202,15 @@
     <string name="labs_ocr_choose_togglehint">Das Foto oder PDF geht zum Lesen an dein HealthLog und die dort eingestellte KI und wird danach gelöscht. Gespeichert wird nur, was du prüfst und bestätigst.</string>
     <string name="labs_ocr_choose_toggletexthint">Dein iPhone erkennt den Text, und nur dieser Text geht zum Lesen an dein HealthLog und die dort eingestellte KI. Das Foto bleibt auf deinem iPhone.</string>
     <string name="labs_ocr_error_backgroundended">Das Hochladen wurde abgebrochen, weil HealthLog zu lange im Hintergrund war. Lass die App geöffnet, bis der Bericht hochgeladen ist, und versuch es noch einmal.</string>
-    <string name="labs_ocr_error_budgetexceeded">Für heute ist das Kontingent zum Lesen aufgebraucht. Morgen geht es wieder, bis dahin kann dein iPhone den Bericht lesen.</string>
-    <string name="labs_ocr_error_consentrequired">Für das genauere Lesen fehlt deine Einwilligung zur KI. Du kannst sie in den Einstellungen geben.</string>
-    <string name="labs_ocr_error_failed">Der Bericht konnte gerade nicht gelesen werden. Versuch es später noch einmal oder lass ihn von deinem iPhone lesen.</string>
+    <string name="labs_ocr_error_budgetexceeded">Für heute ist das Kontingent zum Lesen aufgebraucht. Morgen geht es wieder.</string>
+    <string name="labs_ocr_error_consentrequired">Zum Lesen eines Berichts fehlt deine Einwilligung zur KI. Du kannst sie in den Einstellungen geben.</string>
+    <string name="labs_ocr_error_failed">Der Bericht konnte gerade nicht gelesen werden. Versuch es später noch einmal.</string>
     <string name="labs_ocr_error_filetype">Diese Datei lässt sich nicht lesen. Wähle ein Foto oder ein PDF.</string>
     <string name="labs_ocr_error_offline">Keine Verbindung. Versuch es noch einmal, sobald du online bist.</string>
     <string name="labs_ocr_error_ratelimited">Du hast gerade schon einige Berichte lesen lassen. Versuch es etwas später noch einmal.</string>
     <string name="labs_ocr_error_timedout">Das Lesen hat zu lange gedauert und wurde beendet. Versuch es später noch einmal.</string>
     <string name="labs_ocr_error_toolarge">Dieser Bericht ist zu groß zum Lesen. Versuch es mit weniger Seiten oder einem einzelnen Foto.</string>
-    <string name="labs_ocr_error_unavailable">Das genauere Lesen ist gerade nicht verfügbar. Dein iPhone kann den Bericht weiter selbst lesen.</string>
+    <string name="labs_ocr_error_unavailable">Das Lesen eines Berichts ist gerade nicht verfügbar.</string>
     <string name="t_labs_ocr_limit_pagecoverage_523b">Gelesen wurden die ersten %1$s von %2$s Seiten.</string>
     <string name="t_labs_ocr_limit_rowscapped_5ec1">Der Bericht enthält %1$s Werte. Übernommen wurden die ersten %2$s.</string>
     <string name="labs_ocr_limit_stoppedbudget">Das Lesen hat früher aufgehört, weil das Kontingent für heute aufgebraucht ist.</string>
@@ -4221,7 +4222,7 @@
     <string name="t_labs_ocr_limit_unreadpage_f909">Seite %1$s wurde nicht gelesen.</string>
     <string name="t_labs_ocr_limit_unreadpages_2aab">Die Seiten %1$s wurden nicht gelesen.</string>
     <string name="labs_ocr_processing">Der Bericht wird gelesen. Das kann eine Minute dauern.</string>
-    <string name="labs_ocr_processing_slow">Das dauert gerade länger als üblich. Du kannst warten oder abbrechen und den Bericht auf dem iPhone lesen lassen.</string>
+    <string name="labs_ocr_processing_slow">Das dauert gerade länger als üblich. Du kannst warten oder abbrechen.</string>
     <string name="t_labs_ocr_review_printedrange_712f">Referenz laut Bericht: %1$s</string>
     <string name="labs_ocr_savefailed">Die Werte konnten nicht gespeichert werden. Sie bleiben stehen, damit du es noch einmal versuchen kannst.</string>
     <string name="t_labs_ocr_savedskipped_7bce">%1$s gespeichert. %2$s</string>

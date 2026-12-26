@@ -76,9 +76,9 @@ private fun ClinicalSectionRows(container: AppContainer) {
     val gate = container.moduleGate
     MoreRow(MoreScreen.Layout.aboutMeRow, HLSettingsActionRow.Presents.push) { container.appRouter.morePath += MoreRoute.aboutMe }
     if (container.cycleGate.isCycleTrackingAvailable) MoreRow(MoreScreen.Layout.cycleRow, HLSettingsActionRow.Presents.push) { container.appRouter.morePath += WellbeingRoute.cycle }
-    if (gate.isEnabled(ModuleKey.labs)) MoreRow(MoreScreen.Layout.labsRow) { openURL.open(WebArea.labs, server) }
+    if (gate.isEnabled(ModuleKey.labs)) MoreRow(MoreScreen.Layout.labsRow, HLSettingsActionRow.Presents.push) { container.appRouter.morePath += MoreRoute.labs }
     if (MoreScreen.isImagingAvailable(gate.modules, featureKeys = ServerFeatureKeys.observed.value)) {
-        MoreRow(MoreScreen.Layout.imagingRow) { openURL.open(WebArea.imaging, server) }
+        MoreRow(MoreScreen.Layout.imagingRow, HLSettingsActionRow.Presents.push) { container.appRouter.morePath += MoreRoute.imaging }
     }
     // The visits are being built anew on iOS; until then they open in the browser.
     if (MoreScreen.areVisitsAvailable(serverVersion = KnownServerVersion.observed.value)) MoreRow(MoreScreen.Layout.visitsRow) { openURL.open(WebArea.visits, server) }

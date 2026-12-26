@@ -1,6 +1,8 @@
 package dev.healthlog.android.screens.nutrition
 
+import dev.healthlog.android.models.NutrientCode
 import dev.healthlog.android.models.NutrientDayPointDTO
+import dev.healthlog.android.models.NutrientDisplay
 import dev.healthlog.android.models.NutrientPersonalTarget
 import dev.healthlog.android.models.NutrientReferenceDTO
 import dev.healthlog.android.models.NutrientReferenceDirection
@@ -8,6 +10,8 @@ import dev.healthlog.android.models.NutrientReferenceKind
 import dev.healthlog.android.models.NutrientTargetDirection
 import dev.healthlog.android.models.RecordedNumber
 import dev.healthlog.android.models.entryText
+import dev.healthlog.android.models.isSyncable
+import dev.healthlog.android.models.serverCases
 import dev.healthlog.android.screens.RuleTest
 import java.time.ZoneId
 import java.util.Locale
@@ -21,6 +25,15 @@ import org.junit.Test
 class NutrientDetailSeriesTests : RuleTest(Locale.GERMANY) {
     private fun days(vararg days: Pair<String, Double>) = days.map { NutrientDayPointDTO(day = it.first, amount = it.second) }
     private val days = days("2026-11-10" to 12.0, "2026-11-11" to 0.0, "2026-11-12" to 4.0, "2026-11-13" to 0.0, "2026-11-14" to 8.0)
+
+    /** From `NutrientBatchDTOTests.swift`: these come only from Health Connect or an access token. */
+    @Test
+    fun `a nutrient that is only read has a name`() {
+        for (code in NutrientCode.serverCases.filter { !it.isSyncable }) {
+            val name = NutrientDisplay.name(code)
+            assertFalse(code.rawValue, name == code.rawValue || name.startsWith("nutrients.names."))
+        }
+    }
 
     @Test
     fun `the history has the days with a value, the newest first`() =

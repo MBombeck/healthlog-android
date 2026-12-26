@@ -82,6 +82,10 @@ class MovementWorld(
     val asked = CopyOnWriteArrayList<Asked>()
     val openedMetrics = mutableListOf<MetricKind>()
 
+    /** Holds the answer to a deletion back until it is counted down. */
+    @Volatile
+    var deletion: CountDownLatch? = null
+
     private val never = CountDownLatch(1)
     private val defaults = remembered.apply { keys.forEach { set(null, forKey = it) } }
 
@@ -110,6 +114,7 @@ class MovementWorld(
     /** Lets the requests of [Mode.silent] go. */
     fun close() {
         never.countDown()
+        deletion?.countDown()
         ServerFeatureMirror.shared.store(null)
     }
 
@@ -120,6 +125,7 @@ class MovementWorld(
         asked += Asked(request.method, path + (request.url.encodedQuery?.let { "?$it" } ?: ""), body)
         val mode = if (path == "/api/workouts" && request.url.queryParameter("offset") != "0") nextPage else mode
         if (mode == Mode.silent && path != ME) never.await()
+        if (request.method == "DELETE") deletion?.await()
         val (status, answer) = overrides["${request.method} $path"] ?: when {
             path == ME -> 200 to """{"data":$account,"error":null}"""
             mode == Mode.broken -> 500 to """{"data":null,"error":"down"}"""

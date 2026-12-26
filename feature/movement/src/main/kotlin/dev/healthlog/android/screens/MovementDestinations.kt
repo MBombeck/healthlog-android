@@ -2,8 +2,8 @@ package dev.healthlog.android.screens
 
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.snapshots.SnapshotStateList
+import dev.healthlog.android.designsystem.LocalDismiss
 import dev.healthlog.android.designsystem.PushedPage
-import dev.healthlog.android.designsystem.pop
 import dev.healthlog.android.designsystem.rememberPageStore
 import dev.healthlog.android.models.MetricKind
 import dev.healthlog.android.models.NutrientCode
@@ -33,7 +33,8 @@ fun isMovementRoute(route: Any): Boolean = route is WorkoutRoute || route is Nut
 /** The workouts, the nutrients, the records and the badges, on whichever stack they were opened. iOS pushes each page where its row stands. */
 @Composable
 fun MovementDestinations(route: Any, container: AppContainer, path: SnapshotStateList<Any>, openMetric: (MetricKind) -> Unit) {
-    val back: () -> Unit = { path.pop() }
+    // `dismiss()`: a page that is gone, because a deletion took longer than the reader stayed, takes no other one along.
+    val back = LocalDismiss.current
     when (route) {
         MoreRoute.workouts -> WorkoutsScreen(container.workoutsStore, back) { path += WorkoutRoute(it) }
         is WorkoutRoute -> WorkoutDetailView(container.workoutsStore, route.workout, (container.authStore.phase as? AuthStore.Phase.Authenticated)?.user?.accountAccess, back)
@@ -41,7 +42,7 @@ fun MovementDestinations(route: Any, container: AppContainer, path: SnapshotStat
             val balance = rememberPageStore("energyBalance") { EnergyBalanceModel() }
             NutrientListScreen(
                 container.nutrientStore, balance, container.bodyData.energyBalanceRepo::read, back,
-                openEnergyBalance = { path += PushedPage { EnergyBalanceScreen(balance, onBack = back) } },
+                openEnergyBalance = { path += PushedPage { EnergyBalanceScreen(balance, onBack = LocalDismiss.current) } },
                 openNutrient = { path += NutrientRoute(it) },
             )
         }

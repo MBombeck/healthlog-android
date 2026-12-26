@@ -1,6 +1,7 @@
 package dev.healthlog.android.screens.nutrition
 
 import androidx.compose.ui.test.junit4.ComposeContentTestRule
+import androidx.compose.ui.test.onNodeWithText
 import dev.healthlog.android.models.NutrientCode
 import dev.healthlog.android.screens.MovementCapture
 import dev.healthlog.android.screens.MovementWorld
@@ -13,6 +14,7 @@ import dev.healthlog.android.screens.waitForTag
 import dev.healthlog.android.stores.MoreRoute
 import dev.healthlog.android.stores.nutrientStore
 import dev.healthlog.android.testing.capture.CaptureVariant
+import dev.healthlog.android.util.localized
 import org.junit.Test
 
 /** The nutrients, one of them and the energy balance, in every state. */
@@ -78,7 +80,10 @@ class NutritionCapture(variant: CaptureVariant) : MovementCapture(variant) {
 
     @Test
     fun detailFailed() {
-        detail("nutrient-failed", world = MovementWorld(MovementWorld.Mode.broken)) { world -> waitFor { world.asked.any { it.path.startsWith("/api/nutrients/daily") } } }
+        detail("nutrient-failed", world = MovementWorld(MovementWorld.Mode.broken)) { world ->
+            waitFor { world.container.nutrientStore.let { it.lastError != null && it.loadingDaily.isEmpty() } }
+            onNodeWithText(localized("nutrients.detail.empty.title")).assertExists()
+        }
     }
 
     @Test

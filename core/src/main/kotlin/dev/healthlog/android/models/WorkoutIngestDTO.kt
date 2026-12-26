@@ -159,3 +159,4 @@ object WorkoutBatchAcceptance {
 }
 
 // omitted: description: the message of the exception
+// omitted: followed: joins the answers of a batch sent in halves; the health sync of this app halves its own batches (RefusalBrake in :core-sync)

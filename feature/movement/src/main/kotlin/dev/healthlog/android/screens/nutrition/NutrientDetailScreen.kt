@@ -290,7 +290,7 @@ private const val BAR_SHARE = 0.8f
 
 /** A bar for each day with a value, and the target or the reference as a dashed line. */
 @Composable
-private fun NutrientDetailChart(days: List<NutrientDetailSeries.Day>, unit: String, line: NutrientTargetPresentation.ChartLine?, height: Dp, open: (() -> Unit)?) {
+internal fun NutrientDetailChart(days: List<NutrientDetailSeries.Day>, unit: String, line: NutrientTargetPresentation.ChartLine?, height: Dp, open: (() -> Unit)?) {
     var selectedDate: Instant? by remember { mutableStateOf(null) }
     val selected = selectedDate?.let { date -> HLChartScrubber.nearest(date, days) { it.midday } }
     val domain = automaticDomain(days.map { it.amount } + listOfNotNull(line?.lower, line?.upper))
@@ -323,12 +323,13 @@ private fun NutrientDetailChart(days: List<NutrientDetailSeries.Day>, unit: Stri
             }
         },
     ) { proxy ->
+        // Before the bars, so the line runs under them.
+        with(references) { draw(proxy) }
         val width = (proxy.x(days.first().day.plus(1, ChronoUnit.DAYS)) - proxy.x(days.first().day)) * BAR_SHARE
         for (day in days) {
             val top = proxy.y(day.amount)
             drawRect(HLChartTints.series, Offset(proxy.x(day.midday) - width / 2, top), Size(width, proxy.y(0.0) - top))
         }
-        with(references) { draw(proxy) }
         if (selected != null) with(HLChartScrubber) { drawSelection(proxy, selected.midday, selected.amount) }
     }
 }

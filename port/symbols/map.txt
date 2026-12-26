@@ -420,7 +420,7 @@ thermometer.variable | thermometer
 tray.and.arrow.down.fill | inbox | fill
 wallet.pass | wallet
 waveform | graphic_eq
-# The badges of the server. Their room is the one of a neighbour in shape (circle, calendar, list, sheet), not measured yet.
+# The badges of the server.
 ladybug.fill | bug_report | fill
 calendar.badge.checkmark | event_available
 checklist.checked | checklist

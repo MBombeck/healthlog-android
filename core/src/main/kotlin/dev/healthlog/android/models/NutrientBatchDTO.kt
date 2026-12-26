@@ -174,3 +174,5 @@ object NutrientCatalog {
 
     fun syncItems(includingMacros: Boolean): List<NutrientCatalogItem> = if (includingMacros) all + macros else all
 }
+
+// omitted: computedAt, replaces: daily totals of this phone go out with the health sync, which sends both with every total (WireAggregate and SentTotals in :core-sync)

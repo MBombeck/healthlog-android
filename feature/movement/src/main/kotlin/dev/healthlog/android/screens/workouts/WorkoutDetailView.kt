@@ -244,12 +244,12 @@ fun HRChart(curve: WorkoutHRCurve, avg: Double?, max: Double?, modifier: Modifie
         unit = localizedString("bpm"),
         modifier = modifier.accessibilityChartDescriptor(chartDescriptor(curve, avg)),
         height = HLChartStyle.height(HLChartRole.side),
-        underlay = { proxy -> if (mean != null) MeanLabel(proxy, mean) },
         overlay = { proxy ->
             val announcement = { date: Instant ->
                 HLChartScrubber.nearest(date, samples) { it.timestamp }?.let { "${clock(it.timestamp)}: ${it.bpm.rounded().toInt()} ${localized("bpm")}" }
             }
             Box(Modifier.fillMaxSize().hlChartScrub(selectedDate, proxy, { selectedDate = it }, announcement)) {
+                if (mean != null) MeanLabel(proxy, mean)
                 if (selected != null) {
                     with(HLChartScrubber) {
                         HLScrubCallout(clock(selected.timestamp), "${selected.bpm.rounded().toInt()}", Modifier.align(Alignment.TopStart).overSelection(proxy, selected.timestamp), unit = "bpm")
@@ -272,7 +272,7 @@ fun HRChart(curve: WorkoutHRCurve, avg: Double?, max: Double?, modifier: Modifie
     }
 }
 
-/** Over its line at the trailing edge, on the surface of the card. */
+/** Over its line at the trailing edge, on the surface of the card and before the curve. iOS sets it behind the end of the line, where it runs out of the card. */
 @Composable
 private fun BoxScope.MeanLabel(proxy: HLChartProxy, mean: Double) = Text(
     "Ø ${mean.rounded().toInt()}",
@@ -367,7 +367,7 @@ object WorkoutDeletePolicy {
 
 // omitted: minimumServerVersion: the server lists the key `workouts.delete-any-source`, so the number of its version is not asked
 // omitted: isDetailColumn: a workout is a page of its own here, and deleting it goes back to the list
-// omitted: workout_route_start flag.fill, flag.checkered, camera, Marker, Map, MapPolyline: MapKit has no counterpart without a map service, which would learn where the person was; the way is drawn alone, with a point at both ends and their words under it
+// omitted: workout_route_start flag.fill, flag.checkered, camera, Marker, Map, MapPolyline: MapLibre is meant to draw the map, and needs a server for its tiles, which learns where the person was; none is chosen yet. Until then the way is drawn alone, with a point at both ends and their words under it
 // omitted: series, count: names of the marks for Audio Graphs of iOS; the chart speaks its own description
 // inlined: heroCard, figures, hrChartSection, routeMapSection, sourceCard, accountAccess, makeAXDescriptor: the functions above
 // omitted: appleZones: see WorkoutDetailView+Zones

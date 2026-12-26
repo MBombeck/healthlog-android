@@ -539,7 +539,7 @@ HealthLog/Models/MovementIntegrationStatus.swift	0afa8fa0562a127f	1.8.0	core/src
 HealthLog/Models/NarrativeDTO.swift	751c8e7deb4fc094	1.8.0	core/src/main/kotlin/dev/healthlog/android/models/NarrativeDTO.kt	ported			
 HealthLog/Models/NotificationChannelStatus.swift	0ed44b5880ef7ec3	1.8.0	core/src/main/kotlin/dev/healthlog/android/models/NotificationChannelStatus.kt	ported	core		
 HealthLog/Models/NotificationPreferences.swift	5daa40a2b80cdded	1.8.0	core/src/main/kotlin/dev/healthlog/android/models/NotificationPreferences.kt	ported	core		
-HealthLog/Models/NutrientBatchDTO.swift	0f113dbebb1a20a7	1.8.0	core/src/main/kotlin/dev/healthlog/android/models/NutrientBatchDTO.kt	ported	core		
+HealthLog/Models/NutrientBatchDTO.swift	75373084f70f0a6e	1.8.0	core/src/main/kotlin/dev/healthlog/android/models/NutrientBatchDTO.kt	ported	core		
 HealthLog/Models/NutrientCode+Unknown.swift	2881dcb198c5bbb4	1.8.0	core/src/main/kotlin/dev/healthlog/android/models/NutrientCode+Unknown.kt	ported	core		
 HealthLog/Models/NutrientDisplay.swift	138a2893f0616c8f	1.8.0	core/src/main/kotlin/dev/healthlog/android/models/NutrientDisplay.kt	ported	core		
 HealthLog/Models/NutrientReadDTO.swift	1a8e1df61663011b	1.8.0	core/src/main/kotlin/dev/healthlog/android/models/NutrientReadDTO.kt	ported	core		
@@ -617,7 +617,7 @@ HealthLog/Models/WeightTrendJudgement.swift	97959174bccf3dbd	1.8.0	core/src/main
 HealthLog/Models/WorkoutDTO.swift	2f06ae7e2e64a213	1.8.0	core/src/main/kotlin/dev/healthlog/android/models/WorkoutDTO.kt	ported	core		transferred from iOS 1.7.3
 HealthLog/Models/WorkoutHeartRateZones.swift	d68fa08ee7ad0e35	1.8.0	core/src/main/kotlin/dev/healthlog/android/models/WorkoutHeartRateZones.kt	ported	core		
 HealthLog/Models/WorkoutIngestDTO+Route.swift	a1315112beb6285b	1.8.0	core/src/main/kotlin/dev/healthlog/android/models/WorkoutIngestDTO+Route.kt	ported	core		iOS 1.8.0 needs no change here: copy() always kept every other field
-HealthLog/Models/WorkoutIngestDTO.swift	d9a944bc793c448b	1.8.0	core/src/main/kotlin/dev/healthlog/android/models/WorkoutIngestDTO.kt	ported	core		transferred from iOS 1.7.3
+HealthLog/Models/WorkoutIngestDTO.swift	3dfb1a999299417f	1.8.0	core/src/main/kotlin/dev/healthlog/android/models/WorkoutIngestDTO.kt	ported	core		transferred from iOS 1.7.3
 HealthLog/Models/WorkoutPerformanceDTO.swift	c7b0b62f9f57197d	1.8.0	core/src/main/kotlin/dev/healthlog/android/models/WorkoutPerformanceDTO.kt	ported	core		transferred from iOS 1.7.3
 HealthLog/Models/WorkoutsSummary.swift	d45c4807cf453e45	1.8.0	core/src/main/kotlin/dev/healthlog/android/models/WorkoutsSummary.kt	ported	core		
 HealthLog/Pharmacokinetics/GLP1DrugCatalog.swift	7a09aae2d83785d4	1.8.0	core/src/main/kotlin/dev/healthlog/android/pharmacokinetics/GLP1DrugCatalog.kt	ported	core		
@@ -809,7 +809,7 @@ HealthLog/Repositories/VisitsRepository.swift	0b91753033191770	1.8.0	data/src/ma
 HealthLog/Repositories/WhoopRepository.swift	991e1668c16ca087	1.8.0	data/src/main/kotlin/dev/healthlog/android/repositories/WhoopRepository.kt,core/src/main/kotlin/dev/healthlog/android/models/WhoopStatus.kt	ported	data		
 HealthLog/Repositories/WithingsRepository.swift	1e07cf595f8069b0	1.8.0	data/src/main/kotlin/dev/healthlog/android/repositories/WithingsRepository.kt	ported	data		
 HealthLog/Repositories/WorkoutRoutesSettingRepository.swift	724a104828f295a8	1.8.0	data/src/main/kotlin/dev/healthlog/android/repositories/WorkoutRoutesSettingRepository.kt	ported	data		
-HealthLog/Repositories/WorkoutsRepository.swift	b7606dc379bf9ef7	1.8.0	data/src/main/kotlin/dev/healthlog/android/repositories/WorkoutsRepository.kt	ported	data		transferred from iOS 1.7.3
+HealthLog/Repositories/WorkoutsRepository.swift	9f3905384b1ee4e2	1.8.0	data/src/main/kotlin/dev/healthlog/android/repositories/WorkoutsRepository.kt	ported	data		transferred from iOS 1.7.3
 HealthLog/Screens/AboutMe/AboutMeScreen.swift	e094e4a79f362b03	1.7.3	feature/healthrecord/src/main/kotlin/dev/healthlog/android/screens/aboutme/AboutMeScreen.kt	ported	healthrecord		
 HealthLog/Screens/AboutMe/EmergencyWalletCard.swift	6c3ff52baff21c66	1.8.0		dropped	healthrecord		a pass for Apple Wallet
 HealthLog/Screens/Achievements/AchievementDetailSheet.swift	0b0a7d499a1adbcf	1.8.0	feature/movement/src/main/kotlin/dev/healthlog/android/screens/achievements/AchievementDetailSheet.kt	ported	movement		
@@ -1534,7 +1534,7 @@ HealthLog/Services/NotificationService+Categories.swift	9c07752f43fd2e8b	1.8.0	p
 HealthLog/Services/NotificationService+Handler.swift	01dc6a526d1e6aa0	1.8.0	platform/src/main/kotlin/dev/healthlog/android/services/DoseActions.kt,platform/src/main/kotlin/dev/healthlog/android/services/DoseReminderReceivers.kt	adapter	platform		a button starts a receiver instead of a delegate; iOS 1.8.0 needs no change here: a skip on a taken dose tells the person already, a swipe opens nothing, and a sign-out takes the reminders of the account along
 HealthLog/Services/NotificationService+LowSupply.swift	8db777b6bede19c9	1.8.0	platform/src/main/kotlin/dev/healthlog/android/services/LowSupplyAlert.kt	adapter	platform		looks at every medication with each answer, not only when its page opens; iOS 1.8.0 needs no change here: Android groups the notifications of an app by itself
 HealthLog/Services/NotificationService+ResolvedReminders.swift	1c3e5c076e2354d2	1.8.0	platform/src/main/kotlin/dev/healthlog/android/services/DoseReminders.kt,platform/src/main/kotlin/dev/healthlog/android/services/DoseNotification.kt	adapter	platform		withdraws by the tag of the dose; iOS 1.8.0 needs no change here: Android groups the notifications of an app by itself
-HealthLog/Services/NutrientDailySyncCoordinator.swift	c6fcc413e793df89	1.8.0		dropped	core-sync		daily totals of Apple Health. Its rule stands in SyncEngine: an account that has its history never gets thirty days of totals again, a deletion sends only the days that changed, and a phone that knows part of a day takes nothing away (SentTotals)
+HealthLog/Services/NutrientDailySyncCoordinator.swift	3013ab50f2f56025	1.8.0		dropped	core-sync		daily totals of Apple Health. Its rule stands in SyncEngine: an account that has its history never gets thirty days of totals again, a deletion sends only the days that changed, and a phone that knows part of a day takes nothing away (SentTotals)
 HealthLog/Services/OidcAuthService.swift	36a22190306de8a7	1.8.0	data/src/main/kotlin/dev/healthlog/android/services/OidcAuthService.kt,platform/src/main/kotlin/dev/healthlog/android/services/OidcAuthService.kt	adapter	platform		Custom Tabs instead of ASWebAuthenticationSession
 HealthLog/Services/OidcCallback.swift	7dd42024ff2dd2d9	1.8.0	data/src/main/kotlin/dev/healthlog/android/services/OidcCallback.kt	ported	data		
 HealthLog/Services/OidcPKCE.swift	9453e834da20559c	1.8.0	data/src/main/kotlin/dev/healthlog/android/services/OidcPKCE.kt	ported	data		

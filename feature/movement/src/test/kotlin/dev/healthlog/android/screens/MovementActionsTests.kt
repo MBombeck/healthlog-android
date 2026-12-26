@@ -29,6 +29,8 @@ import dev.healthlog.android.stores.MoreRoute
 import dev.healthlog.android.stores.nutrientStore
 import dev.healthlog.android.stores.workoutsStore
 import dev.healthlog.android.testing.capture.CaptureVariant
+import dev.healthlog.android.testing.capture.settle
+import java.util.concurrent.CountDownLatch
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue
@@ -73,6 +75,40 @@ class MovementActionsTests(private val variant: CaptureVariant) : MovementCaptur
         pressIn(isDialog(), "Löschen")
         waitForRequest(world, "DELETE /api/workouts/strength")
         waitFor { onAllNodesWithTag("workouts.row.strength").fetchSemanticsNodes().isEmpty() && onAllNodesWithTag("workouts.row.run").fetchSemanticsNodes().isNotEmpty() }
+    }
+
+    /** The page is gone by then, so its `dismiss()` has nothing to close. */
+    @Test
+    fun `going back while a workout is still being deleted leaves the page below open`() {
+        val answer = CountDownLatch(1)
+        walk(MoreRoute.nutrients, MovementWorld().apply { deletion = answer }) { world ->
+            val path = world.container.appRouter.morePath
+            runOnIdle { path += MoreRoute.workouts }
+            tap("workouts.row.strength")
+            press("workouts.detail.menu")
+            showMenuItem("Löschen")
+            pressIn(isDialog(), "Löschen")
+            waitForRequest(world, "DELETE /api/workouts/strength")
+            press("BackButton")
+            waitFor { path.toList() == listOf(MoreRoute.workouts) }
+            answer.countDown()
+            waitFor { world.container.workoutsStore.workouts.none { it.id == "strength" } }
+            settle()
+            assertEquals(listOf(MoreRoute.workouts), path.toList())
+        }
+    }
+
+    @Test
+    fun `every page goes back to the one before it`() = walk(MoreRoute.nutrients) { world ->
+        val path = world.container.appRouter.morePath
+        tap("nutrients.energyBalance.row")
+        waitForTag("nutrients.energyBalance.headline")
+        press("BackButton")
+        waitFor { path.isEmpty() }
+        tap("nutrients.row.magnesium")
+        waitForTag("nutrients.detail.personalTarget.progress")
+        press("BackButton")
+        waitFor { path.isEmpty() }
     }
 
     @Test

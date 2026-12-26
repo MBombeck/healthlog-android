@@ -52,6 +52,7 @@ class ForegroundCoordinator(private val container: AppContainer) {
                 // Once a minute at most. Yesterday's mood must not stand there as today's.
                 launch { container.moodStore.revalidateIfStale() }
                 launch { container.healthSyncAppOpened() }
+                launch { container.localReminders?.refreshMoodReminderHour() }
             }
             container.sweepSWRCacheOnForeground()
             container.sweepReportFilesOnForeground()

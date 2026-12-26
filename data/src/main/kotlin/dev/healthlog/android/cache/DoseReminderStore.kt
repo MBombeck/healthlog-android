@@ -41,6 +41,20 @@ class DoseReminderStore(private val url: File) : LogoutClearable {
         val shade: String? = null,
         /** The zone the alarms were last planned in, and the trips before it. */
         val deviceZone: DeviceZoneHistory.Stored? = null,
+        /** Null: nobody wants to be asked. */
+        val mood: Mood? = null,
+    )
+
+    /** The evening question about the mood. */
+    @Serializable
+    data class Mood(
+        val hour: Int,
+        val lastEntryAt: WireDate? = null,
+        val snoozedUntil: WireDate? = null,
+        /** When it rings next. */
+        val armedAt: WireDate? = null,
+        /** The evening it last rang for, so a clock that goes back a little does not ring again. */
+        val rangFor: WireDate? = null,
     )
 
     @Serializable

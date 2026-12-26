@@ -13,6 +13,7 @@ import dev.healthlog.android.models.ModuleKey
 import dev.healthlog.android.models.ReminderAccess
 import dev.healthlog.android.repositories.MedicationAlreadyTaken
 import dev.healthlog.android.repositories.OutboxReplayService
+import dev.healthlog.android.repositories.NotificationsRepository
 import dev.healthlog.android.repositories.OwnDoseWrite
 import dev.healthlog.android.repositories.ResolvedSlotsRoute
 import dev.healthlog.android.repositories.belongs
@@ -58,9 +59,20 @@ data class ReminderSnapshot(
     val snoozes: List<DoseSnooze> = emptyList(),
 )
 
+/** The evening question about the mood. */
+data class MoodReminder(
+    /** By the clock of the phone. */
+    val hour: Int,
+    /** The newest entry. Whoever has said how they feel today is not asked. Null: nobody has read them yet, and what is known stays. */
+    val lastEntryAt: Instant?,
+)
+
 /** What rings on this phone. `:platform` has the alarms and the notifications. */
 interface LocalReminders {
     suspend fun update(snapshot: ReminderSnapshot)
+
+    /** Null: the account wants none, and what is planned or stands in the shade goes. */
+    suspend fun updateMood(ownerID: String, reminder: MoodReminder?)
 
     /** A dose was settled on this phone: what is planned for it goes. */
     suspend fun replan()
@@ -117,6 +129,8 @@ class LocalReminderFeed internal constructor(private val container: AppContainer
     private val offered = MutableStateFlow<ReminderSnapshot?>(null)
     private val applied = MutableStateFlow<ReminderSnapshot?>(null)
 
+    private val offeredMood = MutableStateFlow<Pair<String, MoodReminder?>?>(null)
+
     /** Between an update and the end of the account: an update that comes late must not bring the account back. */
     private val order = Mutex()
 
@@ -140,7 +154,11 @@ class LocalReminderFeed internal constructor(private val container: AppContainer
         store.onIntakesDidChange = ::offer
         store.onDoseTakenBack = ::takeBack
         // An area that is switched off reminds of nothing.
-        container.moduleGate.observeModules { _, _ -> offer() }
+        container.moduleGate.observeModules { _, _ ->
+            offer()
+            offerMood()
+        }
+        container.moodStore.onEntriesDidChange = ::offerMood
         OwnDoseWrite.onRecorded = { dose ->
             withContext(Dispatchers.Main) {
                 ownChanges += 1
@@ -162,6 +180,16 @@ class LocalReminderFeed internal constructor(private val container: AppContainer
         container.settingsStore.onProfileTimeZoneChange = {
             zoneChanged?.invoke(it)
             offer()
+            // Comes with every change of the profile, and the switch stands in it.
+            offerMood()
+        }
+        container.background.launch {
+            offeredMood.filterNotNull().collect {
+                order.withLock {
+                    val (owner, reminder) = offeredMood.value ?: return@withLock
+                    reminders.updateMood(owner, reminder)
+                }
+            }
         }
         container.background.launch {
             offered.filterNotNull().collect {
@@ -193,6 +221,28 @@ class LocalReminderFeed internal constructor(private val container: AppContainer
             takenBack = takenBack,
             snoozes = snoozes(store.todayIntakes),
         )
+    }
+
+    /** On the main thread. Not knowing the profile is not "off": then nothing is said and what is planned stays. */
+    fun offerMood() {
+        val owner = container.ownerIDProvider()?.ifEmpty { null } ?: return
+        val isOn = container.settingsStore.profile?.moodReminderEnabled ?: return
+        val store = container.moodStore
+        val reminder = MoodReminder(
+            hour = MoodReminderPrefStore.hour(container.defaults),
+            lastEntryAt = store.entries.maxOfOrNull { it.recordedAt } ?: Instant.EPOCH.takeIf { store.didLoad },
+        )
+        offeredMood.value = owner to reminder.takeIf { isOn && container.moduleGate.isEnabled(ModuleKey.mood) }
+    }
+
+    /** The hour may have been changed in the browser. Without an answer the last one stays. */
+    suspend fun refreshMoodReminderHour() {
+        if (container.settingsStore.profile?.moodReminderEnabled != true) return
+        val lease = container.settingsStore.captureAuthenticatedSessionLease() ?: return
+        val hour = tryOrNull { NotificationsRepository(container.api).authNotificationPrefs() }?.moodReminderHour ?: return
+        if (!lease.isCurrent()) return
+        MoodReminderPrefStore.setHour(hour, container.defaults)
+        offerMood()
     }
 
     /** A dose without a planned time has nothing to ring for. */
@@ -249,6 +299,7 @@ class LocalReminderFeed internal constructor(private val container: AppContainer
 
     internal suspend fun clear() {
         offered.value = null
+        offeredMood.value = null
         beyondToday = null
         beyondTodayReadAt = null
         takenBack = emptyList()

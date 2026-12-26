@@ -6,6 +6,7 @@ import android.content.Intent
 import android.os.UserManager
 import dev.healthlog.android.cache.DoseReminderStore
 import dev.healthlog.android.cache.DoseReminderStore.Armed
+import dev.healthlog.android.cache.DoseReminderStore.Mood
 import dev.healthlog.android.cache.DoseReminderStore.Rung
 import dev.healthlog.android.cache.DoseReminderStore.State
 import dev.healthlog.android.cache.ReminderLog
@@ -20,6 +21,7 @@ import dev.healthlog.android.repositories.MedicationAlreadyTaken
 import dev.healthlog.android.repositories.MedicationSnooze
 import dev.healthlog.android.services.MedicationReminderCompletion.ResolvedSlot
 import dev.healthlog.android.stores.LocalReminders
+import dev.healthlog.android.stores.MoodReminder
 import dev.healthlog.android.stores.ReminderSnapshot
 import dev.healthlog.android.util.HLClock
 import dev.healthlog.android.util.SensitiveDataBackupExclusion
@@ -98,12 +100,16 @@ class DoseReminders(
         val kept = moments.mapTo(mutableSetOf()) { it.id }
         // Written before anything is set: an alarm the file does not know would ring for nothing.
         val armed = moments.flatMap { moment -> moment.doses.map { Armed(it, moment.id, ReminderLog.Way.inexact) } }
-        val after = before.copy(armed = armed, rung = rung, snoozes = snoozes, shade = shade, deviceZone = zones)
+        val mood = before.mood?.let { MoodReminderAlert.reconcile(it, now, HLClock.deviceZone(), notification) }
+        val after = before.copy(armed = armed, rung = rung, snoozes = snoozes, shade = shade, deviceZone = zones, mood = mood)
         store.write(after)
         locked.write(moments.map { LockedReminder(it.at, it.id) })
         before.armed.map { it.id }.distinct().filter { it !in kept }.forEach(scheduler::cancel)
         val ways = moments.associate { it.id to scheduler.set(it.id, it.at, isCritical = it.doses.any(DoseAlarm::isCritical)) }
         store.write(after.copy(armed = armed.map { it.copy(way = ways.getValue(it.id)) }))
+        val asksAt = mood?.armedAt ?: return@synchronized
+        // A dose of the same minute rings for both: an older phone that sleeps would hold the second alarm back for nine minutes, and that could be the dose.
+        if (moments.any { it.at == asksAt }) scheduler.cancel(MoodReminderAlert.id) else scheduler.set(MoodReminderAlert.id, asksAt, isCritical = false)
     }
 
     private data class Moment(val at: Instant, val id: String, val doses: List<DoseAlarm>)
@@ -194,7 +200,25 @@ class DoseReminders(
             remindsCritically = null
             rearm(ReminderLog.Cause.change)
         }
-        background.keepRefreshing(snapshot.medications.isNotEmpty())
+        keepRefreshing()
+    }
+
+    override suspend fun updateMood(ownerID: String, reminder: MoodReminder?) = withContext(Dispatchers.Default) {
+        synchronized(lock) {
+            val before = store.read().takeIf { it.ownerID == ownerID } ?: State(ownerID = ownerID).also { forget() }
+            if (reminder == null) forgetMood()
+            val mood = reminder?.let { (before.mood ?: Mood(it.hour)).copy(hour = it.hour, lastEntryAt = it.lastEntryAt ?: before.mood?.lastEntryAt) }
+            store.write(before.copy(mood = mood))
+            rearm(ReminderLog.Cause.change)
+        }
+        keepRefreshing()
+    }
+
+    private fun keepRefreshing() = background.keepRefreshing(store.read().let { it.medications.isNotEmpty() || it.mood != null })
+
+    private fun forgetMood() {
+        scheduler.cancel(MoodReminderAlert.id)
+        notification.withdrawMood()
     }
 
     /** No more than a ring needs lies in the file. */
@@ -214,6 +238,7 @@ class DoseReminders(
             val state = store.read()
             val known = Known(state)
             val shown = notification.shown()
+            if (notification.showsMood()) notification.showMood(isSnoozed = false, quietly = true)
             for ((doseKey, last) in state.rung.associateBy { it.alarm.doseKey }) {
                 val medication = known.medication(last.alarm)
                 if (doseKey in shown && medication != null && !known.isSettled(last.alarm)) notification.show(last.alarm, medication, quietly = true)
@@ -236,6 +261,7 @@ class DoseReminders(
     /** Nothing of the account stays: no alarm, no notification, no file. */
     private fun forget() {
         (store.read().armed.map { it.id } + locked.read().map { it.id }).distinct().forEach(scheduler::cancel)
+        scheduler.cancel(MoodReminderAlert.id)
         notification.withdrawAll()
         store.clearOnLogout()
         locked.clearOnLogout()
@@ -268,6 +294,18 @@ class DoseReminders(
         notification.withdraw(alarm)
         rearm(ReminderLog.Cause.change)
     }
+
+    /** Asks again in an hour. */
+    fun snoozeMood(now: Instant = HLClock.now()) = synchronized(lock) {
+        notification.withdrawMood()
+        val state = store.read()
+        val mood = state.mood ?: return@synchronized
+        store.write(state.copy(mood = mood.copy(snoozedUntil = now.plusSeconds(MoodReminderAlert.snoozeInterval).truncatedTo(ChronoUnit.SECONDS))))
+        rearm(ReminderLog.Cause.change)
+    }
+
+    /** Not today, or somebody is about to say it: the question goes from the shade. */
+    fun withdrawMood() = notification.withdrawMood()
 
     // MARK: - For the pages
 

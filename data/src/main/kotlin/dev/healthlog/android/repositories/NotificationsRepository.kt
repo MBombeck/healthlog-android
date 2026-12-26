@@ -51,6 +51,11 @@ class NotificationsRepository(private val api: APIClientProtocol) {
         patchAuthNotificationPrefs("medication", "lowStockRunwayDays", value)
     }
 
+    /** A full hour. */
+    suspend fun setMoodReminderHour(hour: Int) {
+        patchAuthNotificationPrefs("mood", "reminderHour", JsonPrimitive(hour.coerceIn(0, 23)))
+    }
+
     /** Answers the span the server made of it, null when it does not say. */
     suspend fun setMedicationSnoozeMinutes(minutes: Int): Int? =
         patchAuthNotificationPrefs("medication", "snoozeMinutes", JsonPrimitive(MedicationSnooze.clamped(minutes))).medication?.snoozeMinutes
@@ -69,6 +74,5 @@ class NotificationsRepository(private val api: APIClientProtocol) {
     private data class ChannelBody(val channelId: String)
 }
 
-// omitted: setMoodReminderHour, MoodPrefs, reminderHour: the evening reminder comes with the mood area
 // omitted: setMeasurementReminderClientManaged, MeasurementReminderPrefs, setMedicationClientManaged, releaseMedicationClientManagedOnSignOut, MedicationClientManagedBody, MedicationPrefs, clientManaged: silence the push of an iPhone; this app never does
-// omitted: baseUpdatedAt, medication, measurementReminder, mood, content, detail, snoozeMinutes, lowStockRunwayDays: the bodies are built from their two words, see patchAuthNotificationPrefs
+// omitted: baseUpdatedAt, medication, measurementReminder, mood, content, detail, snoozeMinutes, lowStockRunwayDays, MoodPrefs, reminderHour: the bodies are built from their two words, see patchAuthNotificationPrefs

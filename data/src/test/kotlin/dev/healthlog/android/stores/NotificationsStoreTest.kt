@@ -133,6 +133,8 @@ class NotificationsStoreTest {
             onMain {
                 MedicationCapabilities.record(MedicationCapabilities.flags(inFeatures = listOf(MedicationCapability.snoozeSetting.rawValue)), defaults = defaults)
                 store.load()
+                store.onMoodReminderHourChanged = {}
+                store.setMoodReminderHour(20)
                 store.setSnoozeMinutes(60)
                 store.retry("c1")
                 refuses = true
@@ -142,6 +144,7 @@ class NotificationsStoreTest {
         },
         clear = { store -> onMain { store.clearOnLogout() } },
         kept = mapOf(
+            "onMoodReminderHourChanged" to "wired once, for every account",
             "isLoading" to "true only while a request runs", "retryingChannelIds" to "the same", "isShowingStaleCache" to "true only between a stored and a fresh answer",
         ),
     )

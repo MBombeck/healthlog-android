@@ -24,6 +24,7 @@ import dev.healthlog.android.services.NetworkPath
 import dev.healthlog.android.util.HLClock
 import dev.healthlog.android.util.InMemoryUserDefaults
 import dev.healthlog.android.util.ProfileTimeZoneBox
+import dev.healthlog.android.util.UserDefaults
 import dev.healthlog.android.util.iso8601
 import java.io.File
 import java.time.Instant
@@ -81,6 +82,12 @@ class LocalRemindersTest {
     @Volatile
     private var settledLastNight = true
 
+    @Volatile
+    private var asks: Boolean? = true
+
+    @Volatile
+    private var hour = 20
+
     /** Holds the answers about other days. */
     @Volatile
     private var windowGate: CountDownLatch? = null
@@ -103,6 +110,13 @@ class LocalRemindersTest {
 
         @Volatile
         var open = emptyList<DoseAlarm>()
+
+        /** By account; null is "none wanted". */
+        val moods = CopyOnWriteArrayList<Pair<String, MoodReminder?>>()
+
+        override suspend fun updateMood(ownerID: String, reminder: MoodReminder?) {
+            moods += ownerID to reminder
+        }
 
         override suspend fun replan() {
             told += "replan"
@@ -165,6 +179,9 @@ class LocalRemindersTest {
             windowGate?.await(5, TimeUnit.SECONDS)
             Answer.data("""{"medications":[{"medicationId":"med-1","slots":[$slots]}]}""")
         }
+        "/api/user/profile", "/api/auth/me" -> Answer.data("""{"id":"user-a","username":"anna","email":"anna@example.com","moodReminderEnabled":$asks}""")
+        "/api/mood-entries" -> Answer.data("""{"entries":[{"id":"mood-1","mood":"GUT","tags":[],"moodLoggedAt":"${iso8601(eight)}"}],"meta":{"total":1,"limit":500,"offset":0}}""")
+        "/api/auth/me/notification-prefs" -> Answer.data("""{"mood":{"reminderHour":$hour}}""")
         "/api/medications/intake/bulk" -> Answer.data("""{"entries":[{"index":0,"status":"inserted","id":"row-1"}]}""")
         else -> Answer.data("{}")
     }
@@ -241,6 +258,38 @@ class LocalRemindersTest {
         phone.showsNotices = false
         container.outboxReplay.alreadyTakenNotifier?.invoke(already)
         assertEquals(already, container.alreadyTakenNotice.current)
+    }
+
+    private suspend fun awaitMood(what: (Pair<String, MoodReminder?>) -> Boolean) = withTimeout(5_000) { while (phone.moods.lastOrNull()?.let(what) != true) delay(5) }
+
+    @Test
+    fun `the evening question reaches the phone with the profile, its hour, an entry and the end of the account`() = onMain {
+        val container = container()
+        container.settingsStore.load()
+        awaitMood { it == "user-a" to MoodReminder(hour = 22, lastEntryAt = null) }
+        // Changed in the browser.
+        container.localReminders?.refreshMoodReminderHour()
+        awaitMood { it.second?.hour == 20 }
+        container.moodStore.load()
+        awaitMood { it.second?.lastEntryAt == eight }
+        asks = false
+        container.settingsStore.updateMoodReminderEnabled(false)
+        awaitMood { it == "user-a" to null }
+        MoodReminderPrefStore.setHour(20, UserDefaults.standard)
+        container.performFullLocalLogout(LogoutReason.userInitiated)
+        assertEquals("clear", phone.told.last { it == "clear" || it == "update" })
+        assertEquals("the next account begins anew", MoodReminderPrefStore.defaultHour, MoodReminderPrefStore.hour(UserDefaults.standard))
+    }
+
+    @Test
+    fun `a profile that says nothing about the question changes nothing`() = onMain {
+        asks = null
+        val container = container()
+        container.localReminders?.offerMood()
+        container.settingsStore.load()
+        container.localReminders?.refreshMoodReminderHour()
+        delay(100)
+        assertEquals(emptyList<Any>(), phone.moods.toList())
     }
 
     private val windows: List<RecordedRequest>

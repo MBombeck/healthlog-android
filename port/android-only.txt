@@ -65,7 +65,6 @@ core/src/main/**/models/ReminderAccess.kt: what the phone allows the reminders, 
 data/src/main/**/cache/DoseReminderStore.kt: what an alarm needs when nothing else runs
 data/src/main/**/cache/ReminderLog.kt: when each reminder came, for whoever measures a phone
 data/src/main/**/stores/LocalReminders.kt: hands the stores' state to the alarms; iOS joins the same in several files of AppContainer
-data/src/main/**/stores/LowStockRunwayPrefStore.kt: stands in a file of the mood reminder on iOS
 platform/src/main/**/services/DoseActions.kt: take, later and skip in a notification
 platform/src/main/**/services/DoseAlarmScheduler.kt: AlarmManager
 platform/src/main/**/services/DoseNotification.kt: what a notification looks like

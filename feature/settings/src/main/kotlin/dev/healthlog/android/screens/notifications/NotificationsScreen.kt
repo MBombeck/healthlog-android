@@ -26,6 +26,7 @@ import dev.healthlog.android.stores.EmailChannelStore
 import dev.healthlog.android.stores.LocalReminders
 import dev.healthlog.android.stores.NotificationServicesStore
 import dev.healthlog.android.stores.NotificationsStore
+import dev.healthlog.android.stores.SettingsStore
 import dev.healthlog.android.util.localized
 import kotlinx.coroutines.coroutineScope
 import kotlinx.coroutines.launch
@@ -36,6 +37,7 @@ class NotificationsScreenState(
     val servicesStore: NotificationServicesStore,
     val emailStore: EmailChannelStore,
     val reminders: LocalReminders?,
+    val settingsStore: SettingsStore,
 ) {
     suspend fun load() = coroutineScope {
         launch { store.load() }
@@ -43,6 +45,8 @@ class NotificationsScreenState(
         launch { emailStore.load() }
         Unit
     }
+
+    var moodReminderInFlight by mutableStateOf(false)
 
     /** While a write runs a second one would overtake it. */
     var lowStockInFlight by mutableStateOf(false)
@@ -61,10 +65,11 @@ class NotificationsScreenState(
 fun NotificationsScreen(container: AppContainer, routes: NotificationsRoutes) {
     val state = rememberPageStore("notifications") {
         NotificationsScreenState(
-            NotificationsStore(NotificationsRepository(container.api), container.swr, container.defaults),
+            NotificationsStore(NotificationsRepository(container.api), container.swr, container.defaults).also { it.onMoodReminderHourChanged = { container.localReminders?.offerMood() } },
             NotificationServicesStore(NotificationServicesRepository(container.api)),
             EmailChannelStore(EmailChannelRepository(container.api)),
             container.localReminders?.reminders,
+            container.settingsStore,
         )
     }
     val store = state.store
@@ -78,6 +83,7 @@ fun NotificationsScreen(container: AppContainer, routes: NotificationsRoutes) {
                 state.SystemPermissionCard()
                 state.ChannelsCard()
                 state.ServiceChannelCards()
+                state.MoodReminderCard()
                 state.SnoozeCard()
                 state.LowStockCard()
                 MeasurementReminderCard(routes)
@@ -222,7 +228,8 @@ object NotificationEventPriority {
 // inlined: lastTestSentAt, haptic: TestPushCard
 // omitted: provisional, unknown, needsCallout, tint, t_provisionally_active_11e2, t_status_unknown_e412, t_silent_delivery_to_notification_center_27ba, t_ios_hasn_t_delivered_anything_yet_c841: Android knows on and off, and says it at once
 // omitted: systemAuthorizationStatus: SystemPermissionCard reads it from the phone
-// omitted: moodReminderInFlight, moodReminderHourSelection, outOfRangeNudgeEnabled: their cards come with their areas
+// inlined: moodReminderHourSelection: the store keeps the hour the moment it is chosen
+// omitted: outOfRangeNudgeEnabled: the hint follows a lab value entered on this phone, and the page to enter one is not there yet
 // omitted: measurementReminderInFlight: its switch silences the push of the iPhone; this app gets none
 // omitted: PushRelaySettingsCard: there is no relay on Android
 // inlined: hlAcknowledgeAlert: Alert with one button

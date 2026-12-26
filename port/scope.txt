@@ -181,6 +181,8 @@ HealthLog/Services/NotificationContentPrivacy.swift
 HealthLog/Services/NotificationService+Categories.swift
 HealthLog/Services/NotificationService+Handler.swift
 HealthLog/Services/NotificationService+LowSupply.swift
+HealthLog/Services/NotificationService+MoodActions.swift
+HealthLog/Services/NotificationService+MoodReminder.swift
 HealthLog/Services/NotificationService+ResolvedReminders.swift
 HealthLog/Services/SessionEndedNotice.swift
 HealthLog/Stores/AppContainer+CriticalAlarmScheduler.swift

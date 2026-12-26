@@ -92,6 +92,7 @@ private suspend fun AppContainer.wipeEverything(reason: LogoutReason) {
     resolvedDoseLedger.clear()
     externalTakeLog.clear()
     LowStockRunwayPrefStore.clearOnLogout()
+    MoodReminderPrefStore.clearOnLogout()
     localReminders?.clear()
     if (reason.announcesSessionEnd) localReminders?.sayThatTheSessionEnded()
     SharedAccountPrefs.live.clear()

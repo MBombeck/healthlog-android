@@ -18,6 +18,7 @@ data class NotificationPreference(val channelId: String, val eventType: String, 
 @Serializable
 data class AuthNotificationPrefsPayload(
     val medication: Medication? = null,
+    val mood: Mood? = null,
     val content: Content? = null,
     /** Goes back with the next write, so it never overwrites what another device stored meanwhile. */
     val updatedAt: String? = null,
@@ -28,6 +29,12 @@ data class AuthNotificationPrefsPayload(
         val lowStockRunwayDays: Int? = null,
         val snoozeMinutes: Int? = null,
         val reorderLeadDays: Int? = null,
+    )
+
+    @Serializable
+    data class Mood(
+        /** The full hour of the evening reminder, by the clock on the wall. */
+        val reminderHour: Int? = null,
     )
 
     /** What a notification may show: `generic` names what it is about, `detailed` adds figures. */
@@ -42,6 +49,10 @@ data class AuthNotificationPrefsPayload(
     /** Null when the server does not know the setting. A word this app does not know is the default. */
     val contentDetailed: Boolean?
         get() = content?.let { it.detail == Content.detailed }
+
+    /** Null on a server that does not know the hour. */
+    val moodReminderHour: Int?
+        get() = mood?.reminderHour?.coerceIn(0, 23)
 
     val lowStockRunwayDays: Int?
         get() = medication?.lowStockRunwayDays?.coerceIn(1, 60)
@@ -100,6 +111,6 @@ object NotificationEventDefaults {
     fun isOn(eventType: String): Boolean = eventType !in offByDefault
 }
 
-// omitted: MoodNotificationPrefs, Mood, mood, moodReminderHour, defaultMoodReminderHour, reminderHour: the evening reminder comes with the mood area
+// omitted: MoodNotificationPrefs, defaultMoodReminderHour: the list of the channels carries no hour; AuthNotificationPrefsPayload has it and MoodReminderPrefStore the default
 // omitted: clientManaged, deliveryDefault, medicationClientManaged, medicationReminderDelivery: this app never tells the server to keep quiet, see MedicationReminderDeliveryPolicy
 // omitted: MeasurementReminder, measurementReminder, measurementReminderClientManaged: silences the push of the iPhone; this app gets none

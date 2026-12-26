@@ -48,6 +48,7 @@ A row is `open`, `ported`, `adapter` (same interface, written for Android), `def
 | `Screens/Charts`, `Screens/Insights`, `Screens/Labs`, `Screens/Imaging` | `:feature:charts` | `screens.charts`, `screens.insights`, `screens.labs`, `screens.imaging` |
 | `Screens/Onboarding` | `:feature:signin` | `screens.onboarding` |
 | `Screens/Settings` | `:feature:settings` | `screens.settings` |
+| `Screens/Coach`, `Screens/Sharing`, `Screens/Search`, `ShareWithClinicianScreen` | `:feature:coach` | `screens.coach`, `screens.sharing`, `screens.search`, `screens.settings.sub` |
 | `Screens/Mood`, `Screens/MentalHealth`, `Screens/Cycle` | `:feature:wellbeing` | `screens.mood`, `screens.mentalhealth`, `screens.cycle` |
 | `Screens/Workouts`, `Screens/Nutrition`, `Screens/PersonalRecords`, `Screens/Achievements` | `:feature:movement` | `screens.workouts`, `screens.nutrition`, `screens.personalrecords`, `screens.achievements` |
 | `App`, `Screens/Capture` | `:app` | `app`, `screens.capture` |

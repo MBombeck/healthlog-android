@@ -34,6 +34,7 @@ import dev.healthlog.android.screens.charts.ChartContextChoice
 import dev.healthlog.android.screens.charts.FullscreenChartCover
 import dev.healthlog.android.screens.charts.MetricChartMath
 import dev.healthlog.android.screens.charts.StoredStateLine
+import dev.healthlog.android.screens.coach.CoachLaunch
 import dev.healthlog.android.screens.insights.bloodpressureweek.BloodPressureWeekLoad
 import dev.healthlog.android.screens.insights.bloodpressureweek.BloodPressureWeekModel
 import dev.healthlog.android.screens.insights.bloodpressureweek.BloodPressureWeekSection
@@ -55,6 +56,7 @@ import dev.healthlog.android.stores.SettingsStore
 import dev.healthlog.android.stores.aiOnlineIntentPending
 import dev.healthlog.android.stores.bmiTargetType
 import dev.healthlog.android.stores.load
+import dev.healthlog.android.stores.measurementsStore
 import dev.healthlog.android.stores.pageAgeLine
 import dev.healthlog.android.stores.remoteAIEnabled
 import dev.healthlog.android.util.HLError
@@ -155,7 +157,7 @@ class InsightsMetricRoutes(
     /** The report with the readings of the week. */
     val openReport: (() -> Unit)? = null,
     /** The coach with this metric. */
-    val askCoach: (() -> Unit)? = null,
+    val askCoach: ((CoachLaunch) -> Unit)? = null,
 )
 
 /**
@@ -220,7 +222,7 @@ fun InsightsMetricScreen(state: InsightsMetricScreenState, routes: InsightsMetri
                         if (correlation != null || state.hasLinks(routes)) {
                             HLPageColumnsContent(
                                 InsightsMetricColumns.columns(leading = correlation != null, trailing = state.hasLinks(routes)),
-                                primary = { state.correlationBlock(correlation) },
+                                primary = { state.correlationBlock(correlation, routes.askCoach) },
                                 secondary = { state.linksColumn(routes) },
                             )
                         }
@@ -321,12 +323,12 @@ fun rememberInsightsMetricScreenState(kind: MetricKind, container: AppContainer)
 
 // inlined: ecgStore, router, rhythmEventsStore, authStore: services.container and InsightsMetricRoutes
 // omitted: inPager, scrollPosition, renderCounter: the pager keeps the scroll place of a page itself, see InsightsContainerScreen
-// omitted: presentAskCoach, coachSeedOverride, coachScopeOverride, coachZoom: the coach, with its package; the page has no button for it
+// inlined: presentAskCoach, coachSeedOverride, coachScopeOverride, coachLaunch, AskCoachSheet, haptic: the shell has the one sheet of the coach
+// omitted: coachZoom: a sheet comes from below
 // omitted: matchedNamespace, fullscreenZoomNamespace, zoomSourceID, hlZoomTransition: the cover is a window of its own and rises from below
 // inlined: rangeBinding, scrollBody, serverFeatureKeys, appContainer: InsightsMetricScreen and loads() above
 // inlined: haptic: the period bar ticks with a new period and the scrub with each reading, see HLFloatingPeriodControl and HLChartScrubber; iOS says both here
 // inlined: fullScreenCover, sheet 1 of 2, ErrorBanner, hlReserveErrorBannerSpace: the cover is the Sheet above with the size Cover, the missing sheets are those of the coach and of the target editor, HlErrorBannerOverlay draws the banner
-// omitted: coachLaunch, AskCoachSheet, haptic: come with the coach
 // inlined: ErrorBanner: HlErrorBannerOverlay
 // inlined: hlPushedPageHead: HLNavigationPage
 // omitted: hlBeside: a wide window; the phone has one column

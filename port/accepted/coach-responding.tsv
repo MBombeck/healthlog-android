@@ -1,0 +1,56 @@
+# englishDark
+16 144 370 36	role=other label=You: How did I sleep?
+16 192 50 22	role=other label=Coach is replying …
+16 814 370 52	id=coach.composer role=other
+32 830 254 20	id=coach.composer.field role=button label=Ask me something … actionable=True
+290 818 44 44	id=coach.composer.mic role=button label=Dictate your question actionable=True
+338 818 44 44	id=coach.composer.send role=button label=Send actionable=True
+145 90 112 20	role=staticText label=Ask the coach heading=True
+16 78 44 44	id=hl.sheet.close role=button label=Close actionable=True
+342 78 44 44	role=button label=Coach options actionable=True
+249 152 125 20	text=How did I sleep? lines=1
+32 830 254 20	lines=1
+32 830 254 20	text=Ask me something … lines=1
+145 90 112 20	text=Ask the coach lines=1
+# germanLargestFont
+16 144 370 51	role=other label=Du: Wie habe ich geschlafen?
+16 207 50 22	role=other label=Coach antwortet …
+16 807 370 59	id=coach.composer role=other
+32 819 254 35	id=coach.composer.field role=button label=Frag mich etwas … actionable=True
+290 818 44 44	id=coach.composer.mic role=button label=Frage diktieren actionable=True
+338 818 44 44	id=coach.composer.send role=button label=Senden actionable=True
+139 90 125 20	role=staticText label=Frag den Coach heading=True
+16 78 44 44	id=hl.sheet.close role=button label=Schließen actionable=True
+322 78 64 44	role=button label=Coach-Optionen actionable=True
+54 152 320 35	text=Wie habe ich geschlafen? lines=1
+32 819 254 35	lines=1
+32 819 254 35	text=Frag mich etwas … lines=1
+139 90 125 20	text=Frag den Coach lines=1
+# germanLight
+16 144 370 36	role=other label=Du: Wie habe ich geschlafen?
+16 192 50 22	role=other label=Coach antwortet …
+16 814 370 52	id=coach.composer role=other
+32 830 254 20	id=coach.composer.field role=button label=Frag mich etwas … actionable=True
+290 818 44 44	id=coach.composer.mic role=button label=Frage diktieren actionable=True
+338 818 44 44	id=coach.composer.send role=button label=Senden actionable=True
+139 90 125 20	role=staticText label=Frag den Coach heading=True
+16 78 44 44	id=hl.sheet.close role=button label=Schließen actionable=True
+342 78 44 44	role=button label=Coach-Optionen actionable=True
+179 152 195 20	text=Wie habe ich geschlafen? lines=1
+32 830 254 20	lines=1
+32 830 254 20	text=Frag mich etwas … lines=1
+139 90 125 20	text=Frag den Coach lines=1
+# koreanLight
+16 144 370 36	role=other label=나: How did I sleep?
+16 192 50 22	role=other label=코치가 답하는 중 …
+16 814 370 52	id=coach.composer role=other
+32 828 254 25	id=coach.composer.field role=button label=무엇이든 물어보세요 … actionable=True
+290 818 44 44	id=coach.composer.mic role=button label=음성으로 질문하기 actionable=True
+338 818 44 44	id=coach.composer.send role=button label=보내기 actionable=True
+152 87 98 25	role=staticText label=코치에게 묻기 heading=True
+16 78 44 44	id=hl.sheet.close role=button label=닫기 actionable=True
+342 78 44 44	role=button label=코치 옵션 actionable=True
+249 152 125 20	text=How did I sleep? lines=1
+32 828 254 25	lines=1
+32 828 254 25	text=무엇이든 물어보세요 … lines=1
+152 87 98 25	text=코치에게 묻기 lines=1

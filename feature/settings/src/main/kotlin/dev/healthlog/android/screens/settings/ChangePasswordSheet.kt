@@ -11,7 +11,6 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.platform.testTag
-import dev.healthlog.android.designsystem.Font
 import dev.healthlog.android.designsystem.HLBadge
 import dev.healthlog.android.designsystem.HLPage
 import dev.healthlog.android.designsystem.HLRowTitle
@@ -21,6 +20,7 @@ import dev.healthlog.android.designsystem.HLSpace
 import dev.healthlog.android.designsystem.HLTextRole
 import dev.healthlog.android.designsystem.HlFocusOnSettle
 import dev.healthlog.android.designsystem.Text
+import dev.healthlog.android.designsystem.font
 import dev.healthlog.android.designsystem.localizedString
 import dev.healthlog.android.models.auth.ChangePasswordValidation
 import dev.healthlog.android.stores.AppContainer
@@ -83,7 +83,7 @@ private fun Outcome(container: AppContainer, outcome: ChangePasswordOutcome) = w
 }
 
 @Composable
-private fun Refusal(message: String) = RedLine(message, Modifier.testTag("security.password.error"), Font.hlSubhead)
+private fun Refusal(message: String) = RedLine(message, Modifier.testTag("security.password.error"), HLTextRole.prose.font)
 
 // inlined: HLSettingsActionRow: WebSecurityRow
 // inlined: HLSpace.md 1 of 2, HLRadius.sm 0 of 1: hlFieldPlate in PlateField

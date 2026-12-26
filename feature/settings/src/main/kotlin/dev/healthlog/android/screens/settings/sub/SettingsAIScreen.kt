@@ -4,7 +4,6 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.platform.LocalUriHandler
 import androidx.compose.ui.platform.testTag
 import dev.healthlog.android.designsystem.AISourceCard
 import dev.healthlog.android.designsystem.AISourceChoicePicker
@@ -15,19 +14,20 @@ import dev.healthlog.android.designsystem.HLNavigationPage
 import dev.healthlog.android.designsystem.HLPage
 import dev.healthlog.android.designsystem.HLSettingsActionRow
 import dev.healthlog.android.designsystem.HlConfirmBar
+import dev.healthlog.android.designsystem.LocalNavigationPath
 import dev.healthlog.android.designsystem.choiceSubtitle
 import dev.healthlog.android.designsystem.choiceSymbol
 import dev.healthlog.android.designsystem.choiceTitle
 import dev.healthlog.android.designsystem.localizedString
+import dev.healthlog.android.designsystem.rememberAskingBack
 import dev.healthlog.android.designsystem.rememberPageStore
 import dev.healthlog.android.models.AIProvider
 import dev.healthlog.android.repositories.AICoachSettingsRepository
 import dev.healthlog.android.screens.settings.AIProviderSection
 import dev.healthlog.android.screens.settings.SettingsRefresh
-import dev.healthlog.android.screens.settings.WebArea
-import dev.healthlog.android.screens.settings.open
 import dev.healthlog.android.services.AIMode
 import dev.healthlog.android.stores.AppContainer
+import dev.healthlog.android.stores.SettingsRoute
 import dev.healthlog.android.stores.aiMode
 import dev.healthlog.android.stores.aiOnlineIntentPending
 import dev.healthlog.android.stores.chooseAIUsage
@@ -38,21 +38,22 @@ import dev.healthlog.android.stores.setAIMode
 @Composable
 fun SettingsAIScreen(container: AppContainer, onBack: () -> Unit) {
     val providers = container.aiProviderStore
-    val openURL = LocalUriHandler.current
+    val path = LocalNavigationPath.current
     val reasoning = rememberPageStore("coachReasoning") { CoachReasoningSettingsModel(AICoachSettingsRepository(container.api)) }
     LaunchedEffect(Unit) { if (reasoning.state == null) reasoning.load() }
     // The choice of the setup waited for a provider. There is one now, so the sheet asks once.
     LaunchedEffect(Unit) { carryThroughOnlineIntent(container) }
+    val save = AIProviderSection.saveAction(providers)
     HLNavigationPage(
-        onBack, title = localizedString("Assistant"),
-        trailing = { HlConfirmBar(AIProviderSection.saveAction(providers), identifier = AIProviderSection.saveButtonIdentifier, hidesUntilChanged = true) },
+        rememberAskingBack(save, onBack), title = localizedString("Assistant"),
+        trailing = { HlConfirmBar(save, identifier = AIProviderSection.saveButtonIdentifier, hidesUntilChanged = true) },
     ) {
         SettingsRefresh({ providers.load() }) {
             HLPage {
                 HLCard(localizedString("Assistant source")) { SourcePicker(container) }
                 HLCard(layout = HLCardLayout.rows) {
-                    HLSettingsActionRow(localizedString("Coach"), HLSettingsActionRow.Presents.external, Modifier.testTag("SettingsAIScreen.coach.row")) {
-                        openURL.open(WebArea.settingsCoach, container.configuredServer)
+                    HLSettingsActionRow(localizedString("Coach"), HLSettingsActionRow.Presents.push, Modifier.testTag("SettingsAIScreen.coach.row")) {
+                        path?.add(SettingsRoute.coach)
                     }
                 }
                 if (reasoning.state != null) CoachReasoningAdvanced(reasoning)
@@ -108,5 +109,4 @@ private fun carryThroughOnlineIntent(container: AppContainer) {
 // inlined: hlConfirmBar: on iOS the section sets it, here the page that has the bar
 // omitted: handleRecover, openAppleIntelligenceSettings, openAssistantSettings, onDeviceAvailability, localLLMService, scenePhase, showsOnDeviceRetiredNotice, ai_ondeviceretired_note, settings.ai.onDeviceRetired, hlText: no assistant answers on the phone itself
 // omitted: byoKeyEntryModel, ensureBYOKeyEntryModel, BYOKeyEntryCard, BYOKeyEntryModel, makeBYOKeyEntryModel, aiBYOKeyIntentPending: a key of one's own is used by the coach alone and comes with it
-// omitted: SettingsCoachScreen: the settings of the coach open in the browser until the coach is here
 // omitted: role prose 0 of 1: the notice that the assistant on the phone is gone

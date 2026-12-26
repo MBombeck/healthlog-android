@@ -223,6 +223,47 @@ HealthLog/Screens/Nutrition/*.swift
 HealthLog/Screens/PersonalRecords/*.swift
 HealthLog/Screens/Workouts/*.swift
 
+HealthLog/App/HermeticFixtures+Search.swift
+HealthLog/Models/ConnectionDetails.swift
+HealthLog/Models/ConnectionProvider.swift
+HealthLog/Models/ConnectionStatus.swift
+HealthLog/Models/ListedConnections.swift
+HealthLog/Repositories/ConnectionRepository.swift
+HealthLog/Screens/Coach/AskCoachSheet+ErrorCopy.swift
+HealthLog/Screens/Coach/AskCoachSheet+InputRow.swift
+HealthLog/Screens/Coach/AskCoachSheet+Provenance.swift
+HealthLog/Screens/Coach/AskCoachSheet+ServerFallback.swift
+HealthLog/Screens/Coach/AskCoachSheet+Transcript.swift
+HealthLog/Screens/Coach/AskCoachSheet.swift
+HealthLog/Screens/Coach/AskCoachSuggestionChip.swift
+HealthLog/Screens/Coach/CoachBubble.swift
+HealthLog/Screens/Coach/CoachCadenceSuggestionsSection.swift
+HealthLog/Screens/Coach/CoachCrisisCard.swift
+HealthLog/Screens/Coach/CoachDictationModel.swift
+HealthLog/Screens/Coach/CoachDictationUITestRecognizer.swift
+HealthLog/Screens/Coach/CoachLaunch.swift
+HealthLog/Screens/Coach/CoachReasoningViews.swift
+HealthLog/Screens/Coach/CoachReengageCard.swift
+HealthLog/Screens/Coach/CoachSpeechRecognizer.swift
+HealthLog/Screens/Coach/CoachUnavailableCard.swift
+HealthLog/Screens/Coach/MiniCoachOnboardingSheet.swift
+HealthLog/Screens/Search/RecordSearchPageView.swift
+HealthLog/Screens/Search/RecordSearchScreen.swift
+HealthLog/Screens/Search/RecordSearchSections.swift
+HealthLog/Screens/Settings/ConnectionErrorText.swift
+HealthLog/Screens/Settings/ConnectionForms.swift
+HealthLog/Screens/Settings/ConnectionScreen.swift
+HealthLog/Screens/Settings/Sub/SettingsVendorMonitorScreen.swift
+HealthLog/Screens/Sharing/ShareLinkTokenPanel.swift
+HealthLog/Screens/Sharing/UnifiedSharingReportLanguageSection.swift
+HealthLog/Screens/Sharing/UnifiedSharingResultSection.swift
+HealthLog/Screens/Sharing/UnifiedSharingScreen.swift
+HealthLog/Stores/ConnectionStore.swift
+HealthLog/Stores/RecordSearch.swift
+HealthLog/Stores/RecordSearchPage.swift
+HealthLog/Stores/RecordSearchRepository.swift
+HealthLog/Stores/RecordSearchStore.swift
+
 # Everything else, so that a Swift file nobody has thought of is an error and
 # not a gap: "later PACKAGE COUNT: PATTERN". The count is that of all files the
 # pattern matches, with a row or without; it only changes with the iOS release.
@@ -235,8 +276,8 @@ later S0 101: HealthLog/App/*.swift
 later S3 1: HealthLog/Screens/Capture/*.swift
 HealthLog/Screens/Notifications/*.swift
 later S4 15: HealthLog/LiveActivity/*.swift
-later S5 9: HealthLog/Screens/PersonalSettings/*.swift
-later S5 111: HealthLog/Screens/Settings/*.swift
+later S5 10: HealthLog/Screens/PersonalSettings/*.swift
+later S5 112: HealthLog/Screens/Settings/*.swift
 later S7 6: HealthLog/Services/Vision/*.swift
 later S8 4: HealthLog/Screens/AboutMe/*.swift
 later S8 3: HealthLog/Screens/Environment/*.swift

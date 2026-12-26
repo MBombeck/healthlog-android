@@ -9,7 +9,7 @@
 16 341 370 238	id=settings.integrations.overview.add role=other
 32 357 338 18	role=staticText label=Add heading=True
 32 399 338 44	id=settings.integrations.overview.add.polar role=button label=Polar, Needs your own app credentials actionable=True
-32 459 338 44	id=settings.integrations.overview.add.garmin role=staticText label=Garmin, Connect on the web
+32 459 338 44	id=settings.integrations.overview.add.garmin role=button label=Garmin, Sleep, HRV, stress, activity actionable=True
 32 519 338 44	id=settings.integrations.overview.add.health-connect-app role=staticText label=HealthLog Sync, Health Connect, through the Android app
 32 28 338 18	text=Data sources lines=1
 70 75 62 18	text=Withings lines=1
@@ -26,7 +26,7 @@
 70 404 36 18	text=Polar lines=1
 70 424 182 14	text=Needs your own app credentials lines=1
 70 464 51 18	text=Garmin lines=1
-70 484 114 14	text=Connect on the web lines=1
+70 484 150 14	text=Sleep, HRV, stress, activity lines=1
 70 524 111 18	text=HealthLog Sync lines=1
 70 544 232 14	text=Health Connect, through the Android app lines=1
 # germanLargestFont
@@ -40,7 +40,7 @@
 16 677 370 526	id=settings.integrations.overview.add role=other
 32 693 142 32	role=staticText label=Hinzufügen heading=True
 32 750 338 146	id=settings.integrations.overview.add.polar role=button label=Polar, Eigene App-Zugangsdaten nötig actionable=True
-32 912 338 114	id=settings.integrations.overview.add.garmin role=staticText label=Garmin, Verbinden im Web
+32 912 338 114	id=settings.integrations.overview.add.garmin role=button label=Garmin, Schlaf, HRV, Stress, Aktivität actionable=True
 32 1041 338 146	id=settings.integrations.overview.add.health-connect-app role=staticText label=HealthLog Sync, Health Connect über die Android-App
 32 28 162 32	text=Datenquellen lines=1
 32 135 106 32	text=Withings lines=1
@@ -57,7 +57,7 @@
 32 801 61 32	text=Polar lines=1
 32 835 307 61	text=Eigene App-Zugangsdaten nötig lines=2
 32 962 87 32	text=Garmin lines=1
-32 997 189 29	text=Verbinden im Web lines=1
+32 997 291 29	text=Schlaf, HRV, Stress, Aktivität lines=1
 32 1092 190 32	text=HealthLog Sync lines=1
 32 1126 338 61	text=Health Connect über die Android-App lines=2
 # germanLight
@@ -71,7 +71,7 @@
 16 341 370 238	id=settings.integrations.overview.add role=other
 32 357 338 18	role=staticText label=Hinzufügen heading=True
 32 399 338 44	id=settings.integrations.overview.add.polar role=button label=Polar, Eigene App-Zugangsdaten nötig actionable=True
-32 459 338 44	id=settings.integrations.overview.add.garmin role=staticText label=Garmin, Verbinden im Web
+32 459 338 44	id=settings.integrations.overview.add.garmin role=button label=Garmin, Schlaf, HRV, Stress, Aktivität actionable=True
 32 519 338 44	id=settings.integrations.overview.add.health-connect-app role=staticText label=HealthLog Sync, Health Connect über die Android-App
 32 28 338 18	text=Datenquellen lines=1
 70 75 62 18	text=Withings lines=1
@@ -88,7 +88,7 @@
 70 404 36 18	text=Polar lines=1
 70 424 182 14	text=Eigene App-Zugangsdaten nötig lines=1
 70 464 51 18	text=Garmin lines=1
-70 484 103 14	text=Verbinden im Web lines=1
+70 484 160 14	text=Schlaf, HRV, Stress, Aktivität lines=1
 70 524 111 18	text=HealthLog Sync lines=1
 70 544 212 14	text=Health Connect über die Android-App lines=1
 # koreanLight
@@ -102,7 +102,7 @@
 16 349 370 242	id=settings.integrations.overview.add role=other
 32 365 338 22	role=staticText label=추가 heading=True
 32 411 338 44	id=settings.integrations.overview.add.polar role=button label=Polar, 자체 앱 자격 증명 필요 actionable=True
-32 471 338 44	id=settings.integrations.overview.add.garmin role=staticText label=Garmin, 웹에서 연결
+32 471 338 44	id=settings.integrations.overview.add.garmin role=button label=Garmin, 수면, HRV, 스트레스, 활동 actionable=True
 32 531 338 44	id=settings.integrations.overview.add.health-connect-app role=staticText label=HealthLog Sync, Android 앱을 통한 Health Connect
 32 28 338 22	text=데이터 소스 lines=1
 70 77 62 18	text=Withings lines=1
@@ -119,6 +119,6 @@
 70 414 36 18	text=Polar lines=1
 70 434 115 18	text=자체 앱 자격 증명 필요 lines=1
 70 474 51 18	text=Garmin lines=1
-70 494 60 18	text=웹에서 연결 lines=1
+70 494 134 18	text=수면, HRV, 스트레스, 활동 lines=1
 70 534 111 18	text=HealthLog Sync lines=1
 70 554 187 18	text=Android 앱을 통한 Health Connect lines=1

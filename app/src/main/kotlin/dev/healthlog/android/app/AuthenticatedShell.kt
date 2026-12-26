@@ -67,6 +67,8 @@ import dev.healthlog.android.screens.HealthRecordRoutes
 import dev.healthlog.android.screens.MovementDestinations
 import dev.healthlog.android.screens.WellbeingDestinations
 import dev.healthlog.android.screens.capture.CapturePickerSheet
+import dev.healthlog.android.screens.coach.AskCoachSheet
+import dev.healthlog.android.screens.coach.CoachLaunch
 import dev.healthlog.android.screens.cycle.CycleCaptureSheet
 import dev.healthlog.android.screens.dashboard.DashboardDoors
 import dev.healthlog.android.screens.dashboard.DashboardScreen
@@ -101,6 +103,7 @@ import dev.healthlog.android.screens.onboarding.SetupCardHost
 import dev.healthlog.android.screens.onboarding.SetupCardReads
 import dev.healthlog.android.screens.onboarding.SetupTaskRoute
 import dev.healthlog.android.screens.personalsettings.EditProfileSheet
+import dev.healthlog.android.screens.search.RecordSearchScreen
 import dev.healthlog.android.screens.settings.HlMoreDestinations
 import dev.healthlog.android.screens.settings.MoreScreen
 import dev.healthlog.android.screens.settings.WebArea
@@ -109,6 +112,8 @@ import dev.healthlog.android.screens.settings.sub.AppleHealthIntegrationDetailSc
 import dev.healthlog.android.screens.settings.sub.ServerAccessHeadersScreen
 import dev.healthlog.android.screens.settings.sub.SettingsInjectionSitesScreen
 import dev.healthlog.android.screens.settings.sub.SettingsInsightsCustomizationScreen
+import dev.healthlog.android.screens.settings.sub.ShareWithClinicianScreen
+import dev.healthlog.android.screens.sharing.UnifiedSharingScreen
 import dev.healthlog.android.screens.timeline.TimelineGap
 import dev.healthlog.android.screens.timeline.TimelineScreen
 import dev.healthlog.android.screens.timeline.TimelineServices
@@ -128,9 +133,11 @@ import dev.healthlog.android.stores.InsightsRoute
 import dev.healthlog.android.stores.MedicationDetailRoute
 import dev.healthlog.android.stores.MoreRoute
 import dev.healthlog.android.stores.SettingsRoute
+import dev.healthlog.android.stores.SharingRoute
 import dev.healthlog.android.stores.ShellQuickRequest
 import dev.healthlog.android.stores.UndoCoordinator
 import dev.healthlog.android.stores.WellbeingRoute
+import dev.healthlog.android.stores.consumeAskCoachRequest
 import dev.healthlog.android.stores.consumeShellRequests
 import dev.healthlog.android.stores.dismissHealthConnectBanner
 import dev.healthlog.android.stores.hasDeclinedHealthData
@@ -186,6 +193,9 @@ private class AuthenticatedShellState(private val container: AppContainer) {
     private var measureKind: MetricKind? = null
     var showMoodQuickEntrySheet by mutableStateOf(false)
     var showCycleCaptureSheet by mutableStateOf(false)
+
+    /** The one sheet of the coach, whatever page asked for it. */
+    var coachLaunch: CoachLaunch? by mutableStateOf(null)
 
     /** A dose from the capture sheet waits for the network. */
     var quickIntakeQueuedAt: Instant? by mutableStateOf(null)
@@ -260,7 +270,9 @@ internal fun AuthenticatedShell(container: AppContainer, permissions: PhoneOnboa
     HLGlassScope {
         Column(Modifier.fillMaxSize()) {
             Box(Modifier.weight(1f).fillMaxWidth()) {
-                Box(Modifier.fillMaxSize().hlGlassSource()) { Tabs(shell, container, permissions, tabs, selection) }
+                Box(Modifier.fillMaxSize().hlGlassSource()) {
+                    CompositionLocalProvider(LocalAskCoach provides { shell.coachLaunch = it }) { Tabs(shell, container, permissions, tabs, selection) }
+                }
                 // Over the pages, and what they show is blurred behind it. One below the other: two may have something to say at once.
                 Column(Modifier.align(Alignment.TopCenter).statusBarsPadding(), horizontalAlignment = Alignment.CenterHorizontally) {
                     ReachabilityBanner(container.backendAvailability.isOnline)
@@ -278,8 +290,9 @@ internal fun AuthenticatedShell(container: AppContainer, permissions: PhoneOnboa
         onPauseOrDispose { container.alreadyTakenNotice.isVisible = false }
     }
     CapturePicker(shell, container)
+    CoachHost(shell, container)
     // Not over the picker or a form: whoever is entering something is not asked in the middle of it.
-    val isEntering = shell.showCapturePicker || shell.showMeasureSheet || shell.showMedicationQuickIntakeSheet || shell.showMoodQuickEntrySheet || shell.showCycleCaptureSheet
+    val isEntering = shell.showCapturePicker || shell.showMeasureSheet || shell.showMedicationQuickIntakeSheet || shell.showMoodQuickEntrySheet || shell.showCycleCaptureSheet || shell.coachLaunch != null
     if (!isEntering) ReminderPermissionFlow(container)
     AIConsentHost(container)
 }
@@ -458,9 +471,13 @@ private fun MorePage(route: Any, container: AppContainer, permissions: PhoneOnbo
         route is MedicationDetailRoute -> MedicationsDestinations(route, container, path)
         isWellbeingRoute(route) -> WellbeingPage(route, container, path)
         isMovementRoute(route) -> MovementPage(route, container, path, logMeasurement)
-        route is MetricRoute -> MetricPage(route.kind, container, path, healthRecordRoutes(container), logMeasurement)
+        route is MetricRoute -> MetricPage(route.kind, container, path, healthRecordRoutes(container, path), logMeasurement)
         route == MoreRoute.timeline -> TimelinePage(container, path)
         route is InsightsPageRoute -> InsightsDestinations(route, container, path, healthRecordRoutes(container, path), logMeasurement)
+        route == MoreRoute.search -> RecordSearchScreen(container.recordSearchStore, RecordSearchPageView(container, path, healthRecordRoutes(container, path), LocalUriHandler.current)::open, onBack = { path.pop() })
+        route == MoreRoute.shareWithDoctor -> UnifiedSharingScreen(container, onBack = { path.pop() })
+        route is SharingRoute -> UnifiedSharingScreen(container, route, onBack = { path.pop() })
+        route == SettingsRoute.shareLinks -> ShareWithClinicianScreen(container, onBack = { path.pop() })
         route == SettingsRoute.insightsCustomization -> SettingsInsightsCustomizationScreen(container, LocalDismiss.current)
         route == SettingsRoute.serverAccessHeaders -> ServerAccessHeadersScreen(container, LocalDismiss.current)
         route == SettingsRoute.appleHealthDetail -> HealthConnectPage(container, permissions)
@@ -597,6 +614,18 @@ private fun UndoSlot(undo: UndoCoordinator) = HLUndoToastSlot(
     onUndo = { Task { undo.performUndo() } },
     onDismiss = { undo.dismiss(UndoCoordinator.DismissReason.userDismissed) },
 )
+
+/** The coach over whatever page is open, also from a link or a notification. */
+@Composable
+private fun CoachHost(shell: AuthenticatedShellState, container: AppContainer) {
+    val router = shell.router
+    LaunchedEffect(router.askCoachRequestCount) {
+        if (router.consumeAskCoachRequest()) shell.coachLaunch = CoachLaunch.fromLink(open = shell.coachLaunch)
+    }
+    Sheet(shell.coachLaunch, onDismiss = { shell.coachLaunch = null }) { launch ->
+        AskCoachSheet(container, launch, openAssistantSettings = { router.openSettings(SettingsRoute.assistant) })
+    }
+}
 
 /** From `AuthenticatedShell+Capture.swift`. */
 @Composable

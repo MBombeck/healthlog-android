@@ -16,33 +16,31 @@ import dev.healthlog.android.designsystem.HLNavigationPage
 import dev.healthlog.android.designsystem.HLObjectCard
 import dev.healthlog.android.designsystem.HLPage
 import dev.healthlog.android.designsystem.HLSettingsActionRow
-import dev.healthlog.android.designsystem.HLSettingsRow
 import dev.healthlog.android.designsystem.HLStatusPill
 import dev.healthlog.android.designsystem.LocalNavigationPath
 import dev.healthlog.android.designsystem.localizedString
 import dev.healthlog.android.designsystem.rememberPageStore
 import dev.healthlog.android.models.ConnectionHealth
-import dev.healthlog.android.models.DawarichIntegrationPayload
+import dev.healthlog.android.models.ConnectionProvider
 import dev.healthlog.android.models.FitbitRetirement
+import dev.healthlog.android.models.ListedConnections
 import dev.healthlog.android.models.ServerFeatureKey
 import dev.healthlog.android.models.ServerFeatureKeys
 import dev.healthlog.android.models.WhoopStatus
-import dev.healthlog.android.models.WithingsStatus
 import dev.healthlog.android.repositories.IntegrationOverviewRepository
 import dev.healthlog.android.screens.settings.ConnectionHealthPresentation
+import dev.healthlog.android.screens.settings.ConnectionPill
+import dev.healthlog.android.screens.settings.ConnectionScreen
 import dev.healthlog.android.screens.settings.FitbitRetirementNotice
+import dev.healthlog.android.screens.settings.IntegrationOverviewPresentation
 import dev.healthlog.android.screens.settings.LoadOnReturn
-import dev.healthlog.android.screens.settings.NightscoutIntegrationScreen
-import dev.healthlog.android.screens.settings.OAuthIntegrationScreen
 import dev.healthlog.android.screens.settings.SettingsRefresh
 import dev.healthlog.android.screens.settings.WhoopIntegrationScreen
-import dev.healthlog.android.screens.settings.WithingsIntegrationScreen
 import dev.healthlog.android.screens.settings.follow
 import dev.healthlog.android.services.HealthSync
 import dev.healthlog.android.stores.AppContainer
 import dev.healthlog.android.stores.IntegrationOverviewModel
 import dev.healthlog.android.stores.IntegrationRoute
-import dev.healthlog.android.stores.OAuthIntegrationCore
 import dev.healthlog.android.stores.SettingsIntegrationRoute
 import dev.healthlog.android.stores.SettingsRoute
 import dev.healthlog.android.stores.onboardingIncludesHealthKitStep
@@ -51,8 +49,6 @@ import dev.healthlog.android.util.observed
 import dev.healthlog.android.util.tryOrNull
 
 object IntegrationConnectedState {
-    fun withings(status: WithingsStatus?): Boolean? = status?.connected
-
     /** A connection without an app behind it is none. */
     fun whoop(status: WhoopStatus?): Boolean? = status?.let { (it.configured ?: false) && it.connected }
 }
@@ -63,21 +59,21 @@ fun SettingsIntegrationsScreen(container: AppContainer, onBack: () -> Unit) {
     val path = LocalNavigationPath.current
     val openURL = LocalUriHandler.current
     val model = rememberPageStore("integrations") { IntegrationOverviewModel() }
-    val fitbit = container.fitbitIntegrationStore
+    val connections = container.connectionStores
+    val fitbit = connections[ConnectionProvider.fitbit]
     val overviewIsOpen = ServerFeatureKeys.isOpen(ServerFeatureKey.integrationsOverview, stored = ServerFeatureKeys.observed.value)
-    var dawarich by remember { mutableStateOf<DawarichIntegrationPayload.Entry?>(null) }
+    /** For the sources an older server may not have. Null until read: their rows then stay away. */
+    var listed by remember { mutableStateOf<ListedConnections?>(null) }
 
     suspend fun loadServerStatuses() {
         model.load(container.api, isOpen = overviewIsOpen)
-        fitbit.loadStatus()
-        if (model.overview != null) return
-        container.withingsIntegrationStore.loadStatus()
+        if (model.overview != null) {
+            fitbit.loadStatus()
+            return
+        }
         container.whoopIntegrationStore.loadStatus()
-        container.ouraIntegrationStore.loadStatus()
-        container.polarIntegrationStore.loadStatus()
-        container.stravaIntegrationStore.loadStatus()
-        container.nightscoutIntegrationStore.loadStatus()
-        dawarich = tryOrNull { IntegrationOverviewRepository(container.api).integrationEntry() } ?: dawarich
+        for (provider in alwaysThere) connections[provider].loadStatus()
+        listed = tryOrNull { IntegrationOverviewRepository(container.api).listedConnections() } ?: listed
     }
 
     LoadOnReturn(overviewIsOpen) { loadServerStatuses() }
@@ -89,7 +85,15 @@ fun SettingsIntegrationsScreen(container: AppContainer, onBack: () -> Unit) {
                     IntegrationOverviewList(overview, container.onboardingIncludesHealthKitStep) { it.follow(path, openURL, container.configuredServer) }
                 } else if (!overviewIsOpen || model.hasSettled) {
                     container.healthSync?.takeIf { container.onboardingIncludesHealthKitStep }?.let { AppleHealthCard(it) { path?.add(SettingsRoute.appleHealthDetail) } }
-                    ServicesCard(container, dawarich) { path?.add(SettingsIntegrationRoute(it)) }
+                    ServicesCard(container, listed) { path?.add(SettingsIntegrationRoute(it)) }
+                }
+                if (container.healthSync != null && container.onboardingIncludesHealthKitStep) {
+                    HLCard {
+                        HLSettingsActionRow(
+                            localizedString("devices.vendorApp.row.title"), HLSettingsActionRow.Presents.push, Modifier.testTag("settings.integrations.vendorMonitorRow"),
+                            icon = "heart.text.square", subtitle = localizedString("devices.vendorApp.row.subtitle"),
+                        ) { path?.add(SettingsRoute.vendorMonitor) }
+                    }
                 }
                 if (fitbit.showsRemovalNotice) {
                     HLObjectCard(
@@ -114,50 +118,40 @@ private fun AppleHealthCard(sync: HealthSync, open: () -> Unit) = HLCard {
     )
 }
 
+/** The sources every server with an app has. Google Health, Garmin and Dawarich have a row only where the server lists them. */
+private val alwaysThere = listOf(
+    ConnectionProvider.withings, ConnectionProvider.oura, ConnectionProvider.polar, ConnectionProvider.fitbit, ConnectionProvider.strava, ConnectionProvider.nightscout,
+)
+
 @Composable
-private fun ServicesCard(container: AppContainer, dawarich: DawarichIntegrationPayload.Entry?, open: (IntegrationRoute) -> Unit) =
+private fun ServicesCard(container: AppContainer, listed: ListedConnections?, open: (IntegrationRoute) -> Unit) =
     HLCard(localizedString("settings.integrations.services")) {
-        val withings = container.withingsIntegrationStore
-        ServiceRow("Withings", "scalemass.fill", IntegrationRoute.withings, open) {
-            ConnectedPill(IntegrationConnectedState.withings(withings.status), withings.status?.health, failed = withings.error != null)
-        }
-        val whoop = container.whoopIntegrationStore
-        ServiceRow("WHOOP", "bolt.heart.fill", IntegrationRoute.whoop, open) {
-            ConnectedPill(IntegrationConnectedState.whoop(whoop.status), whoop.status?.health, failed = whoop.error != null)
-        }
-        ServiceRow("Oura", "moon.fill", IntegrationRoute.oura, open) { ConnectedPill(container.ouraIntegrationStore) }
-        ServiceRow("Polar", "stopwatch.fill", IntegrationRoute.polar, open) { ConnectedPill(container.polarIntegrationStore) }
-        val fitbit = container.fitbitIntegrationStore
-        if (fitbit.isOffered) {
-            ServiceRow("Fitbit", "figure.walk", IntegrationRoute.fitbit, open) {
-                if (fitbit.isRetired) {
-                    HLStatusPill(HLStatusPill.State.Disconnected(localizedString("integration.fitbit.retired.pill")), form = HLBadge.Form.text)
-                } else {
-                    ConnectedPill(fitbit)
-                }
+        for (route in IntegrationRoute.entries) {
+            val provider = route.provider
+            if (provider != null) {
+                ConnectionRow(provider, route, container, listed, open)
+            } else {
+                val whoop = container.whoopIntegrationStore
+                ServiceRow("WHOOP", route, open) { ConnectedPill(IntegrationConnectedState.whoop(whoop.status), whoop.status?.health, failed = whoop.error != null) }
             }
-        }
-        ServiceRow("Strava", "figure.outdoor.cycle", IntegrationRoute.strava, open) { ConnectedPill(container.stravaIntegrationStore) }
-        val nightscout = container.nightscoutIntegrationStore
-        ServiceRow("Nightscout", "drop.circle.fill", IntegrationRoute.nightscout, open) {
-            ConnectedPill(nightscout.isConnected, nightscout.status?.health, failed = nightscout.error != null)
-        }
-        if (dawarich != null) {
-            HLSettingsRow(
-                "location.circle.fill", "Dawarich", Modifier.testTag("settings.integrations.dawarichRow"),
-                subtitle = if (dawarich.connected) null else localizedString("integration.dawarich.webOnly"),
-                trailing = { ConnectedPill(dawarich.connected, dawarich.health) },
-            )
         }
     }
 
+/** An account that never had Fitbit is not offered the row. */
 @Composable
-private fun ServiceRow(name: String, icon: String, route: IntegrationRoute, open: (IntegrationRoute) -> Unit, pill: @Composable () -> Unit) = HLSettingsActionRow(
-    name, HLSettingsActionRow.Presents.push, Modifier.testTag("settings.integrations.${route.rawValue}Row"), icon = icon, trailing = pill,
-) { open(route) }
+private fun ConnectionRow(provider: ConnectionProvider, route: IntegrationRoute, container: AppContainer, listed: ListedConnections?, open: (IntegrationRoute) -> Unit) {
+    val store = container.connectionStores[provider]
+    if (provider in alwaysThere) {
+        if (store.isOffered) ServiceRow(provider.displayName, route, open) { ConnectionPill(store, form = HLBadge.Form.text) }
+    } else {
+        listed?.entry(provider)?.let { entry -> ServiceRow(provider.displayName, route, open) { ConnectedPill(entry.connected, entry.health) } }
+    }
+}
 
 @Composable
-private fun ConnectedPill(store: OAuthIntegrationCore) = ConnectedPill(store.isConnected, store.status?.health, failed = store.error != null)
+private fun ServiceRow(name: String, route: IntegrationRoute, open: (IntegrationRoute) -> Unit, pill: @Composable () -> Unit) = HLSettingsActionRow(
+    name, HLSettingsActionRow.Presents.push, Modifier.testTag("settings.integrations.${route.source}Row"), icon = IntegrationOverviewPresentation.icon(route.source), trailing = pill,
+) { open(route) }
 
 /** The state of a connection as a word. Nothing where the question failed: "checking" would never end. */
 @Composable
@@ -173,17 +167,12 @@ internal fun ConnectedPill(isConnected: Boolean?, health: ConnectionHealth? = nu
 }
 
 @Composable
-fun IntegrationRouteDestination(route: IntegrationRoute, container: AppContainer, onBack: () -> Unit) = when (route) {
-    IntegrationRoute.withings -> WithingsIntegrationScreen(container, onBack)
-    IntegrationRoute.whoop -> WhoopIntegrationScreen(container, onBack)
-    IntegrationRoute.oura -> OAuthIntegrationScreen("Oura", container.ouraIntegrationStore, container, onBack)
-    IntegrationRoute.polar -> OAuthIntegrationScreen("Polar", container.polarIntegrationStore, container, onBack)
-    IntegrationRoute.fitbit -> OAuthIntegrationScreen("Fitbit", container.fitbitIntegrationStore, container, onBack)
-    IntegrationRoute.strava -> OAuthIntegrationScreen("Strava", container.stravaIntegrationStore, container, onBack)
-    IntegrationRoute.nightscout -> NightscoutIntegrationScreen(container, onBack)
+fun IntegrationRouteDestination(route: IntegrationRoute, container: AppContainer, onBack: () -> Unit) {
+    val provider = route.provider
+    if (provider != null) ConnectionScreen(provider, container, onBack) else WhoopIntegrationScreen(container, onBack)
 }
 
-// inlined: providerCards, servicesCard, fitbitRemovalCard, dawarichRow, withingsConnected, whoopConnected, featureKeys, overviewIsOpen: the parts above
+// inlined: providerCards, servicesCard, connectionRow, fitbitRemovalCard, whoopConnected, featureKeys, overviewIsOpen: the parts above
 // inlined: refresh, haptic, hlRefresh: SettingsRefresh
 // inlined: appleHealthPill, appleHealthRow, HealthKitStatusPill, hkReadiness, deviceConnectsAppleHealth: AppleHealthCard above
 // omitted: sheetAnswered, authorizationSheetAnswered, HealthKitAvailabilityPolicy, offersAuthorization, apple_health, t_apple_health_4f0e, t_apple_health_a2ea, health_padnotice_row: Health Connect says itself what it allows, and a phone without it has no row

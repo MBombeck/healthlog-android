@@ -1,0 +1,48 @@
+# englishDark
+0 0 402 874	id=search.screen role=other
+56 140 318 20	id=search.field role=textField label=Search actionable=True
+173 248 56 20	role=staticText label=Search heading=True
+32 276 338 38	role=staticText label=Visits, documents, illnesses, vaccinations and more
+173 74 56 20	role=staticText label=Search heading=True
+16 62 44 44	id=BackButton role=button label=Back actionable=True
+56 140 318 20	lines=1
+56 140 318 20	text=Search lines=1
+173 248 56 20	text=Search lines=1
+32 276 338 38	text=Visits, documents, illnesses, vaccinations and more lines=2
+173 74 56 20	text=Search lines=1
+# germanLargestFont
+0 0 402 874	id=search.screen role=other
+70 133 304 35	id=search.field role=textField label=Suche actionable=True
+159 248 83 35	role=staticText label=Suche heading=True
+32 291 338 104	role=staticText label=Termine, Dokumente, Krankheiten, Impfungen und mehr
+176 74 50 20	role=staticText label=Suche heading=True
+16 62 44 44	id=BackButton role=button label=Zurück actionable=True
+70 133 304 35	lines=1
+70 133 304 35	text=Suche lines=1
+159 248 83 35	text=Suche lines=1
+32 291 338 104	text=Termine, Dokumente, Krankheiten, Impfungen und mehr lines=3
+176 74 50 20	text=Suche lines=1
+# germanLight
+0 0 402 874	id=search.screen role=other
+56 140 318 20	id=search.field role=textField label=Suche actionable=True
+176 248 50 20	role=staticText label=Suche heading=True
+32 276 338 38	role=staticText label=Termine, Dokumente, Krankheiten, Impfungen und mehr
+176 74 50 20	role=staticText label=Suche heading=True
+16 62 44 44	id=BackButton role=button label=Zurück actionable=True
+56 140 318 20	lines=1
+56 140 318 20	text=Suche lines=1
+176 248 50 20	text=Suche lines=1
+32 276 338 38	text=Termine, Dokumente, Krankheiten, Impfungen und mehr lines=2
+176 74 50 20	text=Suche lines=1
+# koreanLight
+0 0 402 874	id=search.screen role=other
+56 138 318 25	id=search.field role=textField label=검색 actionable=True
+185 248 32 25	role=staticText label=검색 heading=True
+103 281 197 22	role=staticText label=진료, 문서, 아픈 날, 예방접종 등
+185 71 32 25	role=staticText label=검색 heading=True
+16 62 44 44	id=BackButton role=button label=뒤로 actionable=True
+56 138 318 25	lines=1
+56 138 318 25	text=검색 lines=1
+185 248 32 25	text=검색 lines=1
+103 281 197 22	text=진료, 문서, 아픈 날, 예방접종 등 lines=1
+185 71 32 25	text=검색 lines=1

@@ -108,9 +108,13 @@ class WhoopIntegrationStore(
 
     suspend fun connect() {
         val connector = connector ?: return
-        val baseURL = baseURLProvider() ?: return
+        val connectURL = connectURL ?: run {
+            // Without an address there is no page to open, and the line of the page says so.
+            error = HLError.ServerNotConfigured
+            return
+        }
         working(reload = false) { stillCurrent ->
-            val outcome = connector.connect(connectURL = baseURL.appendingPathComponent("/api/whoop/connect"))
+            val outcome = connector.connect(connectURL = connectURL)
             if (!stillCurrent()) return@working
             // Whatever the browser said, the server knows how it ended.
             loadStatus()
@@ -118,6 +122,10 @@ class WhoopIntegrationStore(
             outcome.userFacingMessage?.let { error = HLError.Server(status = 400, code = outcome.reason.ifEmpty { "connect" }, message = it) }
         }
     }
+
+    /** On the server that is set now. */
+    internal val connectURL: URL?
+        get() = baseURLProvider()?.appendingPathComponent("/api/whoop/connect")
 
     override fun clearOnLogout() {
         localGeneration += 1

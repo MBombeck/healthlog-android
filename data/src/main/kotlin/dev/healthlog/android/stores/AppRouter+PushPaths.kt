@@ -32,3 +32,10 @@ fun AppRouter.openLabs() {
     morePath += MoreRoute.labs
 }
 // omitted: applyMoreStackRoute, applyMoreRowRoute, DeepLinkRoute: no link opens a page of this app yet
+
+/** The page that puts a report or a link for a doctor together, from wherever it was asked for. */
+fun AppRouter.openShareWithDoctor() {
+    selectedTab = AppRouter.TabIdentifier.more
+    morePath.clear()
+    morePath += MoreRoute.shareWithDoctor
+}

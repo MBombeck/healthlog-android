@@ -47,6 +47,7 @@ import dev.healthlog.android.designsystem.localizedString
 import dev.healthlog.android.medicalsources.MedicalSourceTopic
 import dev.healthlog.android.models.MoodEntry
 import dev.healthlog.android.models.MoodTagCatalog
+import dev.healthlog.android.screens.coach.CoachLaunch
 import dev.healthlog.android.screens.mood.EditMoodSheet
 import dev.healthlog.android.screens.mood.MoodAnalysisContent
 import dev.healthlog.android.screens.mood.MoodBetterDaysCard
@@ -54,6 +55,8 @@ import dev.healthlog.android.screens.mood.MoodFactorCrosstabCard
 import dev.healthlog.android.screens.mood.MoodInfluenceCard
 import dev.healthlog.android.screens.mood.MoodPeriod
 import dev.healthlog.android.screens.mood.filter
+import dev.healthlog.android.services.ai.CoachLaunchScope
+import dev.healthlog.android.services.ai.CoachScopeSource
 import dev.healthlog.android.stores.AppContainer
 import dev.healthlog.android.stores.MoodRelationsStore
 import dev.healthlog.android.util.Calendar
@@ -103,6 +106,8 @@ fun InsightsMoodPage(
     onCustomize: () -> Unit,
     /** The cloud of mood and blood pressure, null while the server has none. */
     correlation: (@Composable () -> Unit)? = null,
+    /** Null while the coach is held back. */
+    onAskCoach: ((CoachLaunch) -> Unit)? = null,
     info: HLInfoContent = InsightsMoodPage.info,
 ) {
     val store = container.moodStore
@@ -128,8 +133,13 @@ fun InsightsMoodPage(
             localizedString("Mood"),
             titleIdentifier = "insights.page.header.title.mood",
             actions = HLTabHeaderActions(
-                HLTabHeaderAction.info(info, identifier = "insights.mood.info"),
-                HLTabHeaderAction.settings(localizedString("Customise insights"), identifier = "insights.mood.settings", action = onCustomize),
+                listOfNotNull(
+                    HLTabHeaderAction.info(info, identifier = "insights.mood.info"),
+                    HLTabHeaderAction.settings(localizedString("Customise insights"), identifier = "insights.mood.settings", action = onCustomize),
+                    onAskCoach?.let { ask ->
+                        HLTabHeaderAction.coach("insights.mood.coach") { ask(CoachLaunch(localized("What does my mood pattern tell me?"), CoachLaunchScope(CoachScopeSource.mood))) }
+                    },
+                ),
             ),
         )
     }
@@ -210,7 +220,9 @@ internal fun MoodDrillDownRow(count: Int, onTap: () -> Unit, hasDataOutsideRange
     }
 }
 
-// omitted: AskCoachSheet, hlZoomTransition, sheet 1 of 2, coachSeedOverride, coachScopeOverride, presentCoach, coachZoom, aiSurfacesVisible, insights.mood.explainer: the coach, with its package
+// inlined: AskCoachSheet, sheet 1 of 2, coachSeedOverride, coachScopeOverride, presentCoach, aiSurfacesVisible: the shell has the one sheet of the coach
+// omitted: hlZoomTransition, coachZoom: a sheet comes from below
+// inlined: insights.mood.explainer: InsightsMoodPage.info
 // inlined: correlationBlock, moodCorrelationPanel, insightsStore, presentSettings, SettingsInsightsCustomizationScreen: the shell hands them over, see InsightsDestinations.kt in :app
 // inlined: inPager, pageHeader, headerActions: head in the page, and InsightsPageHead
 // omitted: detail, %lld entries in the period, Entries outside the period, No entries: HLDrillRow words the count

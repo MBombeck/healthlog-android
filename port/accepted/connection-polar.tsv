@@ -1,0 +1,56 @@
+# englishDark
+32 145 195 18	role=staticText label=Status heading=True
+251 144 119 22	role=other label=Not connected
+32 191 338 48	id=connection.signIn role=button label=Connect Polar actionable=True
+32 255 338 30	role=staticText label=HealthLog opens in the browser. Sign in there with the same account as here and connect Polar.
+16 317 370 44	id=connection.advanced role=button label=Advanced value=Collapsed actionable=True
+180 74 41 20	role=staticText label=Polar heading=True
+16 62 44 44	id=BackButton role=button label=Back actionable=True
+32 145 195 18	text=Status lines=1
+276 148 86 14	text=Not connected lines=1
+160 205 112 20	text=Connect Polar lines=1
+32 255 338 30	text=HealthLog opens in the browser. Sign in there with the same account as here and connect Polar. lines=2
+155 330 73 18	text=Advanced lines=1
+180 74 41 20	text=Polar lines=1
+# germanLargestFont
+32 144 79 32	role=staticText label=Status heading=True
+32 184 228 37	role=other label=Nicht verbunden
+32 245 338 48	id=connection.signIn role=button label=Polar verbinden actionable=True
+32 309 338 125	role=staticText label=HealthLog öffnet sich im Browser. Melde dich dort mit demselben Konto an wie hier und verbinde Polar.
+16 466 370 44	id=connection.advanced role=button label=Erweitert value=Eingeklappt actionable=True
+180 74 41 20	role=staticText label=Polar heading=True
+16 62 44 44	id=BackButton role=button label=Zurück actionable=True
+32 144 79 32	text=Status lines=1
+70 188 181 29	text=Nicht verbunden lines=1
+121 252 205 35	text=Polar verbinden lines=1
+32 309 338 125	text=HealthLog öffnet sich im Browser. Melde dich dort mit demselben Konto an wie hier und verbinde Polar. lines=4
+129 472 112 32	text=Erweitert lines=1
+180 74 41 20	text=Polar lines=1
+# germanLight
+32 145 183 18	role=staticText label=Status heading=True
+239 144 131 22	role=other label=Nicht verbunden
+32 191 338 48	id=connection.signIn role=button label=Polar verbinden actionable=True
+32 255 338 30	role=staticText label=HealthLog öffnet sich im Browser. Melde dich dort mit demselben Konto an wie hier und verbinde Polar.
+16 317 370 44	id=connection.advanced role=button label=Erweitert value=Eingeklappt actionable=True
+180 74 41 20	role=staticText label=Polar heading=True
+16 62 44 44	id=BackButton role=button label=Zurück actionable=True
+32 145 183 18	text=Status lines=1
+264 148 98 14	text=Nicht verbunden lines=1
+153 205 125 20	text=Polar verbinden lines=1
+32 255 338 30	text=HealthLog öffnet sich im Browser. Melde dich dort mit demselben Konto an wie hier und verbinde Polar. lines=2
+159 330 65 18	text=Erweitert lines=1
+180 74 41 20	text=Polar lines=1
+# koreanLight
+32 144 229 22	role=staticText label=상태 heading=True
+285 144 85 26	role=other label=연결 안 됨
+32 195 338 48	id=connection.signIn role=button label=Polar 연결 actionable=True
+32 259 338 34	role=staticText label=브라우저에서 HealthLog가 열려요. 여기와 같은 계정으로 로그인한 뒤 Polar을(를) 연결하세요.
+16 325 370 44	id=connection.advanced role=button label=고급 value=접힘 actionable=True
+180 74 41 20	role=staticText label=Polar heading=True
+16 62 44 44	id=BackButton role=button label=뒤로 actionable=True
+32 144 229 22	text=상태 lines=1
+310 148 52 18	text=연결 안 됨 lines=1
+178 206 76 25	text=Polar 연결 lines=1
+32 259 338 34	text=브라우저에서 HealthLog가 열려요. 여기와 같은 계정으로 로그인한 뒤 Polar을(를) 연결하세요. lines=2
+178 336 28 22	text=고급 lines=1
+180 74 41 20	text=Polar lines=1

@@ -1,0 +1,118 @@
+# englishDark
+16 144 370 36	role=other label=You: I want to kill myself
+16 192 370 418	id=coach.crisis.card role=staticText label=You don't have to go through this alone, It sounds like things are very hard for you right now. Talking to someone can help, at any hour. If you are in immediate danger, call 911 now., People who can help, 988 Suicide & Crisis Lifeline, Crisis Text Line, Text HOME to 741741, Find a helpline (worldwide directory) heading=True
+32 321 338 48	id=coach.crisis.callEmergency role=button label=Call 911 actionable=True
+32 442 338 48	role=button label=Call 988 actionable=True
+32 574 158 20	role=button label=findahelpline.com actionable=True
+16 814 370 52	id=coach.composer role=other
+32 830 302 20	id=coach.composer.field role=textField label=Ask me something … actionable=True
+338 818 44 44	id=coach.composer.mic role=button label=Dictate your question actionable=True
+145 90 112 20	role=staticText label=Ask the coach heading=True
+16 78 44 44	id=hl.sheet.close role=button label=Close actionable=True
+342 78 44 44	role=button label=Coach options actionable=True
+229 152 145 20	text=I want to kill myself lines=1
+32 208 338 18	text=You don't have to go through this alone lines=1
+32 251 338 58	text=It sounds like things are very hard for you right now. Talking to someone can help, at any hour. If you are in immediate danger, call 911 now. lines=3
+185 335 59 20	text=Call 911 lines=1
+32 393 127 15	text=People who can help lines=1
+32 420 196 18	text=988 Suicide & Crisis Lifeline lines=1
+182 456 66 20	text=Call 988 lines=1
+32 502 108 18	text=Crisis Text Line lines=1
+32 524 126 15	text=Text HOME to 741741 lines=1
+32 552 258 18	text=Find a helpline (worldwide directory) lines=1
+32 574 143 20	text=findahelpline.com lines=1
+32 830 302 20	lines=1
+32 830 302 20	text=Ask me something … lines=1
+145 90 112 20	text=Ask the coach lines=1
+# germanLargestFont
+16 81 370 51	role=other label=Du: Ich will nicht mehr leben
+16 144 370 1080	id=coach.crisis.card role=staticText label=Damit musst du nicht allein bleiben, Es klingt, als ginge es dir gerade sehr schlecht. Mit jemandem zu reden kann helfen, zu jeder Uhrzeit. Wenn du in unmittelbarer Gefahr bist, ruf jetzt 112 an., Menschen, die helfen können, TelefonSeelsorge (rund um die Uhr, kostenlos, vertraulich), Nummer gegen Kummer (für junge Menschen), krisenchat (24/7-Chat, junge Menschen), Find a Helpline (weltweites Verzeichnis) heading=True
+32 477 338 48	id=coach.crisis.callEmergency role=button label=112 anrufen actionable=True
+32 699 338 48	role=button label=0800 111 0 111 anrufen actionable=True
+32 751 338 48	role=button label=0800 111 0 222 anrufen actionable=True
+32 803 284 35	role=button label=telefonseelsorge.de actionable=True
+32 922 338 48	role=button label=116 111 anrufen actionable=True
+32 1055 204 35	role=button label=krisenchat.de actionable=True
+32 1174 258 35	role=button label=findahelpline.com actionable=True
+16 807 370 59	id=coach.composer role=other
+32 819 302 35	id=coach.composer.field role=textField label=Frag mich etwas … actionable=True
+338 818 44 44	id=coach.composer.mic role=button label=Frage diktieren actionable=True
+139 90 125 20	role=staticText label=Frag den Coach heading=True
+16 78 44 44	id=hl.sheet.close role=button label=Schließen actionable=True
+322 78 64 44	role=button label=Coach-Optionen actionable=True
+74 89 300 35	text=Ich will nicht mehr leben lines=1
+32 160 338 68	text=Damit musst du nicht allein bleiben lines=2
+32 253 338 212	text=Es klingt, als ginge es dir gerade sehr schlecht. Mit jemandem zu reden kann helfen, zu jeder Uhrzeit. Wenn du in unmittelbarer Gefahr bist, ruf jetzt 112 an. lines=6
+148 484 148 35	text=112 anrufen lines=1
+32 549 330 30	text=Menschen, die helfen können lines=1
+32 591 338 104	text=TelefonSeelsorge (rund um die Uhr, kostenlos, vertraulich) lines=3
+58 706 286 35	text=0800 111 0 111 anrufen lines=1
+49 758 303 35	text=0800 111 0 222 anrufen lines=1
+32 803 259 35	text=telefonseelsorge.de lines=1
+32 850 338 68	text=Nummer gegen Kummer (für junge Menschen) lines=2
+128 929 189 35	text=116 111 anrufen lines=1
+32 982 338 68	text=krisenchat (24/7-Chat, junge Menschen) lines=2
+32 1055 178 35	text=krisenchat.de lines=1
+32 1101 338 68	text=Find a Helpline (weltweites Verzeichnis) lines=2
+32 1174 233 35	text=findahelpline.com lines=1
+32 819 302 35	lines=1
+32 819 302 35	text=Frag mich etwas … lines=1
+139 90 125 20	text=Frag den Coach lines=1
+# germanLight
+16 129 370 36	role=other label=Du: Ich will nicht mehr leben
+16 177 370 621	id=coach.crisis.card role=staticText label=Damit musst du nicht allein bleiben, Es klingt, als ginge es dir gerade sehr schlecht. Mit jemandem zu reden kann helfen, zu jeder Uhrzeit. Wenn du in unmittelbarer Gefahr bist, ruf jetzt 112 an., Menschen, die helfen können, TelefonSeelsorge (rund um die Uhr, kostenlos, vertraulich), Nummer gegen Kummer (für junge Menschen), krisenchat (24/7-Chat, junge Menschen), Find a Helpline (weltweites Verzeichnis) heading=True
+32 325 338 48	id=coach.crisis.callEmergency role=button label=112 anrufen actionable=True
+32 467 338 48	role=button label=0800 111 0 111 anrufen actionable=True
+32 519 338 48	role=button label=0800 111 0 222 anrufen actionable=True
+32 571 174 20	role=button label=telefonseelsorge.de actionable=True
+32 625 338 48	role=button label=116 111 anrufen actionable=True
+32 707 125 20	role=button label=krisenchat.de actionable=True
+32 762 158 20	role=button label=findahelpline.com actionable=True
+16 814 370 52	id=coach.composer role=other
+32 830 302 20	id=coach.composer.field role=textField label=Frag mich etwas … actionable=True
+338 818 44 44	id=coach.composer.mic role=button label=Frage diktieren actionable=True
+139 90 125 20	role=staticText label=Frag den Coach heading=True
+16 78 44 44	id=hl.sheet.close role=button label=Schließen actionable=True
+342 78 44 44	role=button label=Coach-Optionen actionable=True
+190 137 184 20	text=Ich will nicht mehr leben lines=1
+32 193 338 18	text=Damit musst du nicht allein bleiben lines=1
+32 235 338 78	text=Es klingt, als ginge es dir gerade sehr schlecht. Mit jemandem zu reden kann helfen, zu jeder Uhrzeit. Wenn du in unmittelbarer Gefahr bist, ruf jetzt 112 an. lines=4
+170 339 90 20	text=112 anrufen lines=1
+32 398 182 15	text=Menschen, die helfen können lines=1
+32 425 338 38	text=TelefonSeelsorge (rund um die Uhr, kostenlos, vertraulich) lines=2
+128 481 174 20	text=0800 111 0 111 anrufen lines=1
+123 533 184 20	text=0800 111 0 222 anrufen lines=1
+32 571 158 20	text=telefonseelsorge.de lines=1
+32 603 327 18	text=Nummer gegen Kummer (für junge Menschen) lines=1
+157 639 115 20	text=116 111 anrufen lines=1
+32 685 285 18	text=krisenchat (24/7-Chat, junge Menschen) lines=1
+32 707 109 20	text=krisenchat.de lines=1
+32 740 280 18	text=Find a Helpline (weltweites Verzeichnis) lines=1
+32 762 143 20	text=findahelpline.com lines=1
+32 830 302 20	lines=1
+32 830 302 20	text=Frag mich etwas … lines=1
+139 90 125 20	text=Frag den Coach lines=1
+# koreanLight
+16 144 370 36	role=other label=나: I want to kill myself
+16 192 370 388	id=coach.crisis.card role=staticText label=혼자 견디지 않아도 돼요, 지금 많이 힘든 상황인 것 같아요. 누군가와 이야기하면 도움이 될 수 있어요. 언제든 괜찮아요. 당장 위험한 상황이라면 지금 119로 전화하세요., 도움을 줄 수 있는 곳, 자살예방상담전화 109 (24시간, 무료), Find a helpline (전 세계 상담 전화 목록) heading=True
+32 329 338 48	id=coach.crisis.callEmergency role=button label=119에 전화하기 actionable=True
+32 458 338 48	role=button label=109에 전화하기 actionable=True
+32 544 158 20	role=button label=findahelpline.com actionable=True
+16 814 370 52	id=coach.composer role=other
+32 828 302 25	id=coach.composer.field role=textField label=무엇이든 물어보세요 … actionable=True
+338 818 44 44	id=coach.composer.mic role=button label=음성으로 질문하기 actionable=True
+152 87 98 25	role=staticText label=코치에게 묻기 heading=True
+16 78 44 44	id=hl.sheet.close role=button label=닫기 actionable=True
+342 78 44 44	role=button label=코치 옵션 actionable=True
+229 152 145 20	text=I want to kill myself lines=1
+32 208 338 22	text=혼자 견디지 않아도 돼요 lines=1
+32 255 338 62	text=지금 많이 힘든 상황인 것 같아요. 누군가와 이야기하면 도움이 될 수 있어요. 언제든 괜찮아요. 당장 위험한 상황이라면 지금 119로 전화하세요. lines=3
+161 340 107 25	text=119에 전화하기 lines=1
+32 401 108 19	text=도움을 줄 수 있는 곳 lines=1
+32 432 236 22	text=자살예방상담전화 109 (24시간, 무료) lines=1
+159 469 111 25	text=109에 전화하기 lines=1
+32 518 257 22	text=Find a helpline (전 세계 상담 전화 목록) lines=1
+32 544 143 20	text=findahelpline.com lines=1
+32 828 302 25	lines=1
+32 828 302 25	text=무엇이든 물어보세요 … lines=1
+152 87 98 25	text=코치에게 묻기 lines=1

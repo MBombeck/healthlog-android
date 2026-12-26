@@ -3,20 +3,21 @@ package dev.healthlog.android.screens
 import androidx.compose.foundation.layout.Box
 import androidx.compose.runtime.Composable
 import androidx.test.core.app.ApplicationProvider
-import dev.healthlog.android.screens.insights.InsightsMoodPage
-import dev.healthlog.android.designsystem.LocalDismiss
 import dev.healthlog.android.cache.SWRCache
 import dev.healthlog.android.designsystem.HLUndoToastSlot
+import dev.healthlog.android.designsystem.LocalDismiss
 import dev.healthlog.android.designsystem.NavigationStack
 import dev.healthlog.android.models.mentalhealth.QuestionnaireWordingCatalog
 import dev.healthlog.android.repositories.OutboxStore
 import dev.healthlog.android.repositories.PlainOutboxPayloads
 import dev.healthlog.android.repositories.QuestionnaireWordingRepository
+import dev.healthlog.android.screens.insights.InsightsMoodPage
 import dev.healthlog.android.services.InMemoryKeychain
 import dev.healthlog.android.services.KeychainKey
 import dev.healthlog.android.services.NetworkPath
 import dev.healthlog.android.stores.AppContainer
 import dev.healthlog.android.stores.WellbeingRoute
+import dev.healthlog.android.testing.server.testClient
 import dev.healthlog.android.util.AppEnvironment
 import dev.healthlog.android.util.InMemoryUserDefaults
 import dev.healthlog.android.util.KnownServerVersion
@@ -31,7 +32,6 @@ import kotlinx.coroutines.runBlocking
 import okhttp3.HttpUrl
 import okhttp3.Interceptor
 import okhttp3.MediaType.Companion.toMediaType
-import okhttp3.OkHttpClient
 import okhttp3.Protocol
 import okhttp3.Request
 import okhttp3.Response
@@ -113,7 +113,7 @@ class WellbeingWorld(mode: Mode = Mode.filled, private val handsOutQuestions: Bo
             openOutboxStore = { OutboxStore.makeInMemory(ApplicationProvider.getApplicationContext(), PlainOutboxPayloads()) },
             openCache = { SWRCache.makeInMemory(ApplicationProvider.getApplicationContext()) },
             webAuthenticationDriver = null,
-            httpClient = OkHttpClient.Builder().addInterceptor(::answer).build(),
+            httpClient = testClient().addInterceptor(::answer).build(),
         )
     }
 

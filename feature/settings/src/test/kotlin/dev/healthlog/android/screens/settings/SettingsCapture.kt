@@ -300,19 +300,29 @@ class SettingsCapture(private val variant: CaptureVariant) : ScreenCapture(varia
         healthConnect("health-connect-problem", HealthSyncProgress(isConnected = true, lastSuccessAt = MOMENT.addingTimeInterval(-7200.0), problem = HealthSyncProgress.Problem.notAllowed))
     }
 
+    /** Signed in with an app of one's own, and the plan leaves something out. */
     @Test
-    fun oauthIntegration() {
-        page("integration-oauth", SettingsIntegrationRoute(IntegrationRoute.oura), "integration.byo.remove")
+    fun connectionLimited() {
+        page("connection-oura", SettingsIntegrationRoute(IntegrationRoute.oura), "integration.test.button") {
+            onNodeWithTag("connection.advanced").performScrollTo().performClick()
+            waitForTag("integration.byo.remove")
+        }
+    }
+
+    /** The server has an app for everybody. */
+    @Test
+    fun connectionSignIn() {
+        page("connection-polar", SettingsIntegrationRoute(IntegrationRoute.polar), "connection.signIn")
     }
 
     @Test
-    fun oauthNotConnected() {
-        page("integration-oauth-connect", SettingsIntegrationRoute(IntegrationRoute.polar), "integration.byo.clientId")
+    fun connectionReconnect() {
+        page("connection-withings", SettingsIntegrationRoute(IntegrationRoute.withings), "integration.health.action")
     }
 
     @Test
-    fun withings() {
-        page("integration-withings", SettingsIntegrationRoute(IntegrationRoute.withings), "integration.health.action")
+    fun connectionNeedsOwnApp() {
+        page("connection-google-health", SettingsIntegrationRoute(IntegrationRoute.googleHealth), "integration.byo.clientId")
     }
 
     @Test
@@ -321,8 +331,49 @@ class SettingsCapture(private val variant: CaptureVariant) : ScreenCapture(varia
     }
 
     @Test
-    fun nightscout() {
-        page("integration-nightscout", SettingsIntegrationRoute(IntegrationRoute.nightscout), "settings.nightscout.connectButton")
+    fun connectionWithAddress() {
+        page("connection-nightscout", SettingsIntegrationRoute(IntegrationRoute.nightscout), "connection.details.save")
+    }
+
+    /** The key ends within days, so the form for a new one is open. */
+    @Test
+    fun connectionKeyEnds() {
+        page("connection-garmin", SettingsIntegrationRoute(IntegrationRoute.garmin), "connection.field.validity")
+    }
+
+    @Test
+    fun connectionHomePlace() {
+        page("connection-dawarich", SettingsIntegrationRoute(IntegrationRoute.dawarich), "connection.home.place")
+    }
+
+    @Test
+    fun vendorMonitor() {
+        page("settings-vendor-monitor", SettingsRoute.vendorMonitor, "settings.vendorMonitor.healthLink")
+    }
+
+    @Test
+    fun coach() {
+        page("settings-coach", SettingsRoute.coach, "settings.coach.memoryRow") {
+            waitUntil(TIMEOUT) {
+                waitForIdle()
+                world.container.overview.aiCoachSettingsStore.didLoad
+            }
+        }
+    }
+
+    @Test
+    fun coachMemory() {
+        page("settings-coach-memory", SettingsRoute.coachMemory, "coachMemory.fact.f1")
+    }
+
+    @Test
+    fun coachConversations() {
+        page("settings-coach-conversations", SettingsRoute.coachConversations, "coachConversations.row.v1")
+    }
+
+    @Test
+    fun aboutMe() {
+        page("settings-about-me", SettingsRoute.aboutMe, "settings.aboutMe.question.answer")
     }
 
     @Test

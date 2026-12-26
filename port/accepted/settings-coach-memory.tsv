@@ -1,0 +1,64 @@
+# englishDark
+16 136 370 15	role=staticText label=Goals heading=True
+32 167 338 44	id=coachMemory.fact.f1 role=other actions=['Delete']
+32 180 234 18	role=staticText label=Would like to walk every evening.
+16 243 370 15	role=staticText label=Preferences heading=True
+32 275 338 44	id=coachMemory.fact.f2 role=other actions=['Delete']
+32 288 292 18	role=staticText label=Prefers short answers with one next step.
+32 351 338 44	id=coachMemory.forgetAll role=button label=Forget everything actionable=True
+129 74 144 20	role=staticText label=Assistant memory heading=True
+16 62 44 44	id=BackButton role=button label=Back actionable=True
+16 136 370 15	text=Goals lines=1
+32 180 234 18	text=Would like to walk every evening. lines=1
+16 243 370 15	text=Preferences lines=1
+32 288 292 18	text=Prefers short answers with one next step. lines=1
+32 364 125 18	text=Forget everything lines=1
+129 74 144 20	text=Assistant memory lines=1
+# germanLargestFont
+16 136 370 30	role=staticText label=Ziele heading=True
+32 182 338 68	id=coachMemory.fact.f1 role=other actions=['Löschen']
+32 182 338 68	role=staticText label=Would like to walk every evening.
+16 282 370 30	role=staticText label=Vorlieben heading=True
+32 328 338 68	id=coachMemory.fact.f2 role=other actions=['Löschen']
+32 328 338 68	role=staticText label=Prefers short answers with one next step.
+32 428 338 44	id=coachMemory.forgetAll role=button label=Alles vergessen actionable=True
+115 74 172 20	role=staticText label=Assistent-Gedächtnis heading=True
+16 62 44 44	id=BackButton role=button label=Zurück actionable=True
+16 136 370 30	text=Ziele lines=1
+32 182 338 68	text=Would like to walk every evening. lines=2
+16 282 370 30	text=Vorlieben lines=1
+32 328 338 68	text=Prefers short answers with one next step. lines=2
+32 434 187 32	text=Alles vergessen lines=1
+115 74 172 20	text=Assistent-Gedächtnis lines=1
+# germanLight
+16 136 370 15	role=staticText label=Ziele heading=True
+32 167 338 44	id=coachMemory.fact.f1 role=other actions=['Löschen']
+32 180 234 18	role=staticText label=Would like to walk every evening.
+16 243 370 15	role=staticText label=Vorlieben heading=True
+32 275 338 44	id=coachMemory.fact.f2 role=other actions=['Löschen']
+32 288 292 18	role=staticText label=Prefers short answers with one next step.
+32 351 338 44	id=coachMemory.forgetAll role=button label=Alles vergessen actionable=True
+115 74 172 20	role=staticText label=Assistent-Gedächtnis heading=True
+16 62 44 44	id=BackButton role=button label=Zurück actionable=True
+16 136 370 15	text=Ziele lines=1
+32 180 234 18	text=Would like to walk every evening. lines=1
+16 243 370 15	text=Vorlieben lines=1
+32 288 292 18	text=Prefers short answers with one next step. lines=1
+32 364 112 18	text=Alles vergessen lines=1
+115 74 172 20	text=Assistent-Gedächtnis lines=1
+# koreanLight
+16 136 370 19	role=staticText label=목표 heading=True
+32 171 338 44	id=coachMemory.fact.f1 role=other actions=['삭제']
+32 184 234 18	role=staticText label=Would like to walk every evening.
+16 247 370 19	role=staticText label=선호 heading=True
+32 281 338 44	id=coachMemory.fact.f2 role=other actions=['삭제']
+32 294 292 18	role=staticText label=Prefers short answers with one next step.
+32 357 338 44	id=coachMemory.forgetAll role=button label=전부 잊기 actionable=True
+144 71 114 25	role=staticText label=어시스턴트 기억 heading=True
+16 62 44 44	id=BackButton role=button label=뒤로 actionable=True
+16 136 370 19	text=목표 lines=1
+32 184 234 18	text=Would like to walk every evening. lines=1
+16 247 370 19	text=선호 lines=1
+32 294 292 18	text=Prefers short answers with one next step. lines=1
+32 368 59 22	text=전부 잊기 lines=1
+144 71 114 25	text=어시스턴트 기억 lines=1

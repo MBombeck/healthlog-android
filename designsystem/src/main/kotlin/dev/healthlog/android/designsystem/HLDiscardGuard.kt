@@ -1,9 +1,11 @@
 package dev.healthlog.android.designsystem
 
+import androidx.activity.compose.BackHandler
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.SideEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 
 object HLDiscardGuard {
@@ -62,6 +64,23 @@ class HLClosingAction {
 @Composable
 fun HlClosingAction(closing: HLClosingAction) =
     HlDiscardQuestion(if (closing.isAsking) Unit else null, { closing.isAsking = false }) { closing.proceed() }
+
+/**
+ * The way back of a page on a stack that holds input: the arrow and the gesture
+ * ask first while [isDirty]. iOS puts the cross of a sheet in the place of the
+ * arrow; on Android back is also a gesture, so both stay and both ask. A page
+ * whose check mark comes with the first change passes that [action] instead.
+ */
+@Composable
+fun rememberAskingBack(action: HLSheetAction, onBack: () -> Unit): () -> Unit = rememberAskingBack(isDirty = action.confirmLabel != null && action.isEnabled, onBack)
+
+@Composable
+fun rememberAskingBack(isDirty: Boolean, onBack: () -> Unit): () -> Unit {
+    var asks by remember { mutableStateOf(false) }
+    BackHandler(enabled = isDirty) { asks = true }
+    HlDiscardQuestion(if (asks) Unit else null, { asks = false }) { onBack() }
+    return { if (isDirty) asks = true else onBack() }
+}
 
 // inlined: HLPushedInput, hlPushedInput, isHeld, holders, holds: HLSheetStack.holdsInput, the pages are in the stack
 // omitted: closesForLinks: a link that opens a page of the app takes its stack along

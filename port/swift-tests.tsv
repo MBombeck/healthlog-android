@@ -415,7 +415,7 @@ HealthLogTests/Repositories/ReportSelectionRepositoryTests.swift	HealthLog/Repos
 HealthLogTests/Repositories/RhythmEventsRepositoryTests.swift	HealthLog/Repositories/RhythmEventsRepository.swift	7	open
 HealthLogTests/Repositories/ServerCapabilitiesRepositoryTests.swift	HealthLog/Repositories/ServerCapabilitiesRepository.swift	11	open
 HealthLogTests/Repositories/SettingsRepositoryServerPrefsTests.swift	HealthLog/Repositories/DashboardRepository.swift	5	open
-HealthLogTests/Repositories/SettingsSurfaceRepositoriesTests.swift	HealthLog/Repositories/MedicationPhaseConfigRepository.swift	6	open
+HealthLogTests/Repositories/SettingsSurfaceRepositoriesTests.swift	HealthLog/Repositories/MedicationPhaseConfigRepository.swift	6	transferred
 HealthLogTests/Repositories/SettingsTogglesWireTests.swift	HealthLog/Repositories/MedicationPhaseConfigRepository.swift	2	open
 HealthLogTests/Repositories/ShareLinkRepositoryTests.swift	HealthLog/Repositories/ShareLinkRepository.swift	21	open
 HealthLogTests/Repositories/SleepNightRepositoryTests.swift	HealthLog/Repositories/SleepNightRepository.swift	8	open
@@ -428,6 +428,7 @@ HealthLogTests/Repositories/UserThresholdsEffectiveM2Tests.swift	HealthLog/Model
 HealthLogTests/Repositories/UserThresholdsRepositoryTests.swift	HealthLog/Repositories/UserThresholdsRepository.swift	7	transferred
 HealthLogTests/Repositories/WorkoutRouteSampleDecodingTests.swift	HealthLog/Screens/Workouts/WorkoutsScreen.swift	6	transferred
 HealthLogTests/Repositories/WorkoutsRepositoryTests.swift	HealthLog/Repositories/WorkoutsRepository.swift	12	transferred
+HealthLogTests/Resources/CoachAIGeneratedNoteTests.swift	HealthLog/Screens/Coach/AskCoachSheet+InputRow.swift	1	open
 HealthLogTests/Resources/CountedNounPluralTests.swift	HealthLog/Models/SetupState.swift	4	open
 HealthLogTests/Resources/CycleI18nKeysTests.swift	HealthLog/Screens/Cycle/CycleHistoryChart.swift	4	open
 HealthLogTests/Resources/Phase8LocalizationKeysTests.swift	HealthLog/App/ForegroundCoordinator.swift	3	open
@@ -451,9 +452,10 @@ HealthLogTests/Screens/ChartDetailStoreEmptyStateTests.swift	HealthLog/Stores/Ch
 HealthLogTests/Screens/ChartDetailStoreTests.swift	HealthLog/Stores/ChartDetailStore.swift	19	open
 HealthLogTests/Screens/ChartsAccessibilityTests.swift	HealthLog/Screens/Charts/ChartsAccessibility.swift	12	open
 HealthLogTests/Screens/Coach/CoachComposerContractTests.swift	HealthLog/Services/AI/CoachComposer.swift	7	open
+HealthLogTests/Screens/Coach/CoachDictationModelTests.swift	HealthLog/Screens/Coach/CoachDictationModel.swift	4	open
 HealthLogTests/Screens/Coach/SettingsServerManagedPickTests.swift	HealthLog/Repositories/MedicationPhaseConfigRepository.swift	8	open
 HealthLogTests/Screens/CompactRelativeDateTests.swift	HealthLog/Screens/Notifications/CompactRelativeDate.swift	6	open
-HealthLogTests/Screens/ConnectionHealthContractTests.swift	HealthLog/Models/ConnectionHealth.swift	11	open
+HealthLogTests/Screens/ConnectionHealthContractTests.swift	HealthLog/Models/ConnectionHealth.swift	11	transferred
 HealthLogTests/Screens/CorrelationsPanelTests.swift	HealthLog/Screens/Insights/CorrelationsPanel.swift	8	transferred
 HealthLogTests/Screens/CycleAnalyticsTests.swift	HealthLog/Screens/Cycle/CycleHistoryChart.swift	6	open
 HealthLogTests/Screens/CycleCalendarPageTests.swift	HealthLog/Screens/Cycle/CycleCalendarPage.swift	2	transferred
@@ -654,6 +656,7 @@ HealthLogTests/Screens/SupportInfoReportTests.swift	HealthLog/Screens/Settings/S
 HealthLogTests/Screens/SyncStatusCaptionResolveTests.swift	HealthLog/DesignSystem/SyncStatusCaption.swift	13	open
 HealthLogTests/Screens/TitrationCatalogTimelineTests.swift	HealthLog/Screens/GLP1/TitrationCatalogTimeline.swift	12	transferred
 HealthLogTests/Screens/ValueConsistencyTests.swift	HealthLog/Models/DerivedMetricDTO.swift	3	open
+HealthLogTests/Screens/VendorMonitorPathTests.swift	HealthLog/Screens/Settings/Sub/SettingsVendorMonitorScreen.swift	4	transferred
 HealthLogTests/Screens/VorsorgeCardModelTests.swift	HealthLog/Screens/Notifications/VorsorgeCardModel.swift	28	transferred
 HealthLogTests/Screens/VorsorgeDetailModelTests.swift	HealthLog/Screens/Notifications/VorsorgeDetailModel.swift	5	transferred
 HealthLogTests/Screens/VorsorgeNextDueTests.swift	HealthLog/Screens/Dashboard/Tiles/VorsorgeNextDue.swift	19	transferred
@@ -661,6 +664,8 @@ HealthLogTests/Screens/WorkoutDetailViewTests.swift	HealthLog/Screens/Workouts/W
 HealthLogTests/Screens/WorkoutRoutesSettingTests.swift	HealthLog/Screens/Workouts/WorkoutsScreen.swift	9	open
 HealthLogTests/Screens/WorkoutsPagingPresentationTests.swift	HealthLog/Screens/Workouts/WorkoutsPaging.swift	6	transferred
 HealthLogTests/Screens/WorkoutsScreenTests.swift	HealthLog/Screens/Workouts/WorkoutsScreen.swift	11	transferred
+HealthLogTests/Search/RecordSearchAnswerOrderTests.swift	HealthLog/Stores/RecordSearch.swift	7	open
+HealthLogTests/Search/RecordSearchTests.swift	HealthLog/Stores/RecordSearch.swift	18	transferred
 HealthLogTests/Server150/ChartContextTests.swift	HealthLog/Models/ChartContext.swift	14	open
 HealthLogTests/Server150/DailyMorningTests.swift	HealthLog/Models/DailyMorning.swift	22	transferred
 HealthLogTests/Server150/DismissedHintsTests.swift	HealthLog/Models/DismissedHints.swift	15	transferred
@@ -675,6 +680,7 @@ HealthLogTests/Server150/ScoreSurfaceTests.swift	HealthLog/Models/DailyAsk.swift
 HealthLogTests/Server150/ScoreSurfaceWordingTests.swift	HealthLog/Models/DailyAsk.swift	4	open
 HealthLogTests/Server150/ServerCapabilitiesAfterSignInTests.swift	HealthLog/Models/ServerCapabilities.swift	13	transferred
 HealthLogTests/Server150/SetupCardTests.swift	HealthLog/Screens/Onboarding/SetupCard.swift	18	transferred
+HealthLogTests/Server150/SetupFlowTests.swift	HealthLog/Models/ConnectionProvider.swift	24	transferred
 HealthLogTests/Server150/SleepNightTimelineContractTests.swift	HealthLog/Models/SleepNightTimeline.swift	8	open
 HealthLogTests/Server150/SnapshotScorePillarsTests.swift	HealthLog/Models/HealthScore.swift	4	open
 HealthLogTests/Server150/TileAttentionTests.swift	HealthLog/Screens/Insights/Sub/InsightsScoreHead.swift	16	transferred

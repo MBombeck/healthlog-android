@@ -37,4 +37,4 @@ fun InsightsCorrelationFollowUpSection(pair: DiscoveredCorrelation, onSelectMetr
     }
 
 // inlined: metricLink, drillIns: in the section
-// omitted: onAskCoach, askCoachLink, Ask the coach about this, insights.correlations.discovery.askCoach: of the coach, with its pages
+// omitted: onAskCoach, askCoachLink, Ask the coach about this, insights.correlations.discovery.askCoach: no page of iOS hands the action in, so the line never shows there either

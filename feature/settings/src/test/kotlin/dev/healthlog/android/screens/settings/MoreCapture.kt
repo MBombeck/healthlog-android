@@ -76,7 +76,7 @@ class MoreCapture(private val variant: CaptureVariant) : ScreenCapture(variant) 
         MoreScreen.Layout.personalRecordsRow.id to MoreRoute.personalRecords, MoreScreen.Layout.achievementsRow.id to MoreRoute.achievements,
         MoreScreen.Layout.workoutsRow.id to MoreRoute.workouts,
     )
-    private val elsewhere: Set<Any> = pushes.values.toSet()
+    private val elsewhere: Set<Any> = pushes.values.toSet() + MoreRoute.search + MoreRoute.shareWithDoctor
 
     @Test
     fun more() {

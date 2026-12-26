@@ -5,6 +5,7 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.key
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.layout.layout
@@ -27,7 +28,9 @@ import dev.healthlog.android.designsystem.HLTextRole
 import dev.healthlog.android.designsystem.Text
 import dev.healthlog.android.designsystem.localizedString
 import dev.healthlog.android.designsystem.month
+import dev.healthlog.android.models.AICapabilityKey
 import dev.healthlog.android.models.DailyBriefingEmptyState
+import dev.healthlog.android.models.DismissedHint
 import dev.healthlog.android.models.InsightsLayoutSectionId
 import dev.healthlog.android.models.MetricKind
 import dev.healthlog.android.models.ModuleKey
@@ -35,6 +38,8 @@ import dev.healthlog.android.models.NarrativeDTO
 import dev.healthlog.android.models.of
 import dev.healthlog.android.models.visibleSectionIds
 import dev.healthlog.android.repositories.recent
+import dev.healthlog.android.screens.coach.CoachCadenceSuggestionsSection
+import dev.healthlog.android.screens.coach.CoachReengageCard
 import dev.healthlog.android.screens.dashboard.tiles.DashboardHRVTileSource
 import dev.healthlog.android.screens.dashboard.tiles.TileTrendVerdicts
 import dev.healthlog.android.screens.insights.InsightsDoors
@@ -43,12 +48,12 @@ import dev.healthlog.android.screens.insights.InsightsSkeletonContent
 import dev.healthlog.android.screens.labs.LabsChangesAccountHint
 import dev.healthlog.android.screens.labs.LabsChangesCard
 import dev.healthlog.android.screens.timeline.text
-import dev.healthlog.android.services.AIMode
 import dev.healthlog.android.stores.AppContainer
 import dev.healthlog.android.stores.DailyBriefingStore
 import dev.healthlog.android.stores.ModuleGate
 import dev.healthlog.android.stores.aiMode
 import dev.healthlog.android.stores.measurementsStore
+import dev.healthlog.android.stores.resolvedAIProvider
 import dev.healthlog.android.util.Task
 
 // Each section reads its own stores, so a change draws that section again and not the page.
@@ -62,11 +67,48 @@ fun InsightsOverviewHeader(container: AppContainer, doors: InsightsDoors) = HLTa
             // Without a value there is nothing to order.
             HLTabHeaderAction.settings(localizedString("Customise insights"), "insights.header.customiseMenu", action = doors.openCustomization)
                 .takeIf { container.insightsTargetsStore.targets.isNotEmpty() },
-            doors.askCoach?.takeIf { container.aiMode != AIMode.none && container.overview.offersCoach }
-                ?.let { HLTabHeaderAction.coach("InsightsScreen.askCoachCollapsedCoin.header", it) },
+            when {
+                doors.askCoach != null -> HLTabHeaderAction.coach("InsightsScreen.askCoachCollapsedCoin.header", doors.askCoach)
+                // The coach only waits for a consent: the same place asks for it.
+                coachReengageAvailable(container) ->
+                    HLTabHeaderAction.button(HLTabHeaderAction.Role.coach, "sparkles", localizedString("Enable the coach"), "InsightsScreen.enableCoachCoin.header") { reengageCoach(container) }
+                else -> null
+            },
         ),
     ),
 )
+
+private fun coachReengageAvailable(container: AppContainer): Boolean {
+    val gate = container.aiCapabilityGate
+    val config = container.aiProviderStore.config
+    val provider = container.resolvedAIProvider
+    return InsightsCoachReengage.isCoachReengageAvailable(
+        consent = gate.account?.consent,
+        provider = gate.account?.provider,
+        aiMode = container.aiMode,
+        coachCapability = if (gate.reportsCapabilities) gate.state(AICapabilityKey.coach) else null,
+        resolvedProvider = provider,
+        hasConsentForProvider = container.aiConsentStore.hasConsent(`for` = provider),
+        isServerManagedAvailable = config?.usesProviderOpaqueAIConsent == true,
+        hasServerManagedConsent = container.aiConsentStore.hasServerManagedConsent(),
+        isAIExplicitlyUnavailable = config?.isAIExplicitlyUnavailable == true,
+    )
+}
+
+/** Asks once more, also after a no: the shell shows the question. */
+private fun reengageCoach(container: AppContainer) = container.aiConsentStore.requestExplicitPrompt()
+
+/** The way back to the coach, and what it proposed to measure. */
+@Composable
+fun InsightsCoachSlot(container: AppContainer) {
+    val hints = container.overview.dismissedHintsStore
+    val request = DismissedHint(DismissedHint.Family.aiConsentRequest)
+    if (coachReengageAvailable(container) && !hints.isDismissed(request)) {
+        LaunchedEffect(hints) { hints.refresh() }
+        CoachReengageCard(onDismiss = if (hints.isAvailable) ({ Task { hints.dismiss(request) } }) else null) { reengageCoach(container) }
+    }
+    if (container.moduleGate.isEnabled(ModuleKey.coach) && container.overview.offersCoach) CoachCadenceSuggestionsSection(container.overview.coachCadenceSuggestionsStore)
+}
 
 /** The rest of the scores, those without a ring. */
 @Composable
@@ -187,6 +229,7 @@ fun InsightsOverviewBody(container: AppContainer, doors: InsightsDoors) {
     }) {
         // The scores stand above every section and are not part of their order.
         InsightsScoreHeadSlot(container, doors)
+        InsightsCoachSlot(container)
         for (id in container.overview.insightsLayoutStore.layout.visibleSectionIds) key(id) { Section(id, container, doors) }
         // Last, so that it does not compete with the health above it.
         InsightsCorrelationsSlot(container, doors)
@@ -267,11 +310,11 @@ fun InsightsVitalsSlot(container: AppContainer, doors: InsightsDoors) {
 // inlined: Content, content, emptyState, generateButton, prose, reviewCaption, insightsModuleEnabled: the section of the briefing
 // omitted: InsightsServerDerivedOverview: its two halves stand in their own sections
 // omitted: InsightsOverviewColumns, side, reordering: two columns on a wide page, a phone has one
-// omitted: onAskCoach, coachReengageAvailable, reengageCoach, InsightsCoachSlot, CoachReengageCard, CoachCadenceSuggestionsSection, coachModuleEnabled, InsightsScreen.enableCoachCoin.header: of the coach, with its pages
+// inlined: onAskCoach, coachModuleEnabled, consentRequestDismissed, dismissConsentRequest: InsightsDoors and InsightsCoachSlot
+// omitted: coachHeroDismissed: nothing sets it any more
 // inlined: onCustomize, onSelectMetric, onSelectMood: InsightsDoors
 // inlined: hlErrorBannerOverlay: InsightsScreen.kt
 // omitted: HLPageFlow, hlPageColumn: a wide window; the phone has one column
 // inlined: InsightsRhythmEventsSlot, InsightsHealthStatusSlot, InsightsBreathingSlot: the sections above
-// omitted: t_enable_the_coach_49b9: comes with the coach
 // inlined: correlationsActionError, correlationsDismissed, correlationsPendingIDs, correlationsTested, onSetCorrelationDismissed: InsightsCorrelationsSlot.kt
 // inlined: derivedMetricsAll, showsCorrelations, showsSignals: each section asks its own store

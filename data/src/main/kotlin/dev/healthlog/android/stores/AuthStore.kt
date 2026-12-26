@@ -3,6 +3,7 @@ package dev.healthlog.android.stores
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
+import dev.healthlog.android.models.AccountAccessEntry
 import dev.healthlog.android.models.AccountDeletionReceipt
 import dev.healthlog.android.models.User
 import dev.healthlog.android.services.AuthService
@@ -10,7 +11,6 @@ import dev.healthlog.android.services.AuthenticatedSessionLeaseRegistry
 import dev.healthlog.android.services.HLLog
 import dev.healthlog.android.services.KeychainKey
 import dev.healthlog.android.services.KeychainStoring
-import dev.healthlog.android.services.deleteAccount
 import dev.healthlog.android.services.LoginOutcome
 import dev.healthlog.android.services.MfaMethod
 import dev.healthlog.android.services.OidcAuthOutcome
@@ -19,6 +19,7 @@ import dev.healthlog.android.services.OidcCallback
 import dev.healthlog.android.services.OidcNativeFlow
 import dev.healthlog.android.services.OidcPKCE
 import dev.healthlog.android.services.OidcReturnRoute
+import dev.healthlog.android.services.deleteAccount
 import dev.healthlog.android.util.AppEnvironment
 import dev.healthlog.android.util.HLClock
 import dev.healthlog.android.util.HLError
@@ -449,3 +450,7 @@ class AuthStore(
 // inlined: webDeletionClock: HLClock
 // omitted: didAttemptUserIDRecovery: repairs an id that iOS 1.1 lost
 // omitted: setPhaseForTesting: tests go through the server
+
+/** The shared record the session acts in. Null on the person's own. */
+val AuthStore.activeSharedRecord: AccountAccessEntry?
+    get() = (phase as? AuthStore.Phase.Authenticated)?.user?.accountAccess?.active

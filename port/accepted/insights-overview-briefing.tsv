@@ -35,7 +35,7 @@
 16 1345 370 222	id=labs.clinicalSignals.changes role=other
 32 1376 270 18	role=staticText label=What changed since your last panel heading=True
 326 1361 44 44	id=labs.clinicalSignals.dismiss role=button label=Dismiss actionable=True
-32 1417 232 18	role=staticText label=Latest 2026-11-20 vs 2026-06-05
+32 1417 244 18	role=staticText label=Latest Nov 20, 2026 vs Jun 5, 2026
 32 1455 338 44	role=other label=HbA1c. 5.6 %. ↓ -0.3, before 5.9. In range
 32 1515 338 44	role=other label=LDL. 130 mg/dL. ↑ +12, before 118. Above range
 16 1583 370 44	id=insights.correlations.discovery role=other
@@ -48,9 +48,8 @@
 256 134 74 34	id=insights.tabStrip.pill.weight role=button label=Weight actionable=True
 339 134 80 34	id=insights.tabStrip.pill.group.heart role=button label=Heart actionable=True
 427 134 64 34	id=insights.tabStrip.pill.sleep role=button label=Sleep actionable=True
-499 134 112 34	id=insights.tabStrip.pill.medications role=button label=Medications actionable=True
-619 134 65 34	id=insights.tabStrip.pill.steps role=button label=Steps actionable=True
-691 135 43 32	id=insights.tabStrip.customize role=button label=Customize tab strip actionable=True
+499 134 65 34	id=insights.tabStrip.pill.steps role=button label=Steps actionable=True
+572 135 43 32	id=insights.tabStrip.customize role=button label=Customize tab strip actionable=True
 16 74 125 41	text=Insights
 16 74 125 41	text=Insights lines=1
 16 196 370 20	text=Scores lines=1
@@ -94,7 +93,7 @@
 63 1252 307 30	text=Nights tracked: 21, Flagged events: 2, trending up, according to your device lines=2
 46 1295 46 14	text=Sources lines=1
 32 1376 270 18	text=What changed since your last panel lines=1
-32 1417 232 18	text=Latest 2026-11-20 vs 2026-06-05 lines=1
+32 1417 244 18	text=Latest Nov 20, 2026 vs Jun 5, 2026 lines=1
 32 1460 44 18	text=HbA1c lines=1
 32 1480 101 14	text=↓ -0.3, before 5.9 lines=1
 327 1460 43 18	text=5.6 % lines=1
@@ -111,15 +110,13 @@
 268 142 50 18	text=Weight lines=1
 351 142 40 18	text=Heart lines=1
 439 142 40 18	text=Sleep lines=1
-511 142 88 18	text=Medications lines=1
-631 142 41 18	text=Steps lines=1
+511 142 41 18	text=Steps lines=1
 28 142 68 18	text=Overview lines=1
 128 142 108 18	text=Blood pressure lines=1
 268 142 50 18	text=Weight lines=1
 351 142 40 18	text=Heart lines=1
 439 142 40 18	text=Sleep lines=1
-511 142 88 18	text=Medications lines=1
-631 142 41 18	text=Steps lines=1
+511 142 41 18	text=Steps lines=1
 # germanLargestFont
 0 0 402 874	id=insights.page.overview role=other
 16 74 151 49	id=insights.page.header.title.overview role=staticText label=Insights heading=True
@@ -158,7 +155,7 @@
 16 2111 370 577	id=labs.clinicalSignals.changes role=other
 32 2127 338 104	role=staticText label=Was sich seit deinem letzten Befund geändert hat heading=True
 32 2239 64 64	id=labs.clinicalSignals.dismiss role=button label=Ausblenden actionable=True
-32 2315 338 68	role=staticText label=Aktuell 2026-11-20 vs. 2026-06-05
+32 2315 338 68	role=staticText label=Aktuell 20. Nov. 2026 vs. 5. Juni 2026
 32 2404 338 130	role=other label=HbA1c. 5,6 %. ↓ -0,3, vorher 5,9. Im Bereich
 32 2550 338 130	role=other label=LDL. 130 mg/dL. ↑ +12, vorher 118. Über Bereich
 16 2704 370 72	id=insights.correlations.discovery role=other
@@ -218,7 +215,7 @@
 82 1910 288 125	text=Erfasste Nächte: 21, Markierte Ereignisse: 2, Tendenz steigend, laut deinem Gerät lines=4
 58 2046 79 29	text=Quellen lines=1
 32 2127 338 104	text=Was sich seit deinem letzten Befund geändert hat lines=3
-32 2315 338 68	text=Aktuell 2026-11-20 vs. 2026-06-05 lines=2
+32 2315 338 68	text=Aktuell 20. Nov. 2026 vs. 5. Juni 2026 lines=2
 32 2404 75 32	text=HbA1c lines=1
 32 2438 182 29	text=↓ -0,3, vorher 5,9 lines=1
 32 2471 72 32	text=5,6 % lines=1
@@ -281,7 +278,7 @@
 16 1329 370 222	id=labs.clinicalSignals.changes role=other
 32 1362 270 15	role=staticText label=Was sich seit deinem letzten Befund geändert hat heading=True
 326 1345 44 44	id=labs.clinicalSignals.dismiss role=button label=Ausblenden actionable=True
-32 1401 242 18	role=staticText label=Aktuell 2026-11-20 vs. 2026-06-05
+32 1401 261 18	role=staticText label=Aktuell 20. Nov. 2026 vs. 5. Juni 2026
 32 1439 338 44	role=other label=HbA1c. 5,6 %. ↓ -0,3, vorher 5,9. Im Bereich
 32 1499 338 44	role=other label=LDL. 130 mg/dL. ↑ +12, vorher 118. Über Bereich
 16 1567 370 44	id=insights.correlations.discovery role=other
@@ -294,9 +291,8 @@
 218 134 83 34	id=insights.tabStrip.pill.weight role=button label=Gewicht actionable=True
 309 134 75 34	id=insights.tabStrip.pill.group.heart role=button label=Herz actionable=True
 391 134 69 34	id=insights.tabStrip.pill.sleep role=button label=Schlaf actionable=True
-469 134 121 34	id=insights.tabStrip.pill.medications role=button label=Medikamente actionable=True
-598 134 80 34	id=insights.tabStrip.pill.steps role=button label=Schritte actionable=True
-686 135 43 32	id=insights.tabStrip.customize role=button label=Tab-Leiste anpassen actionable=True
+469 134 80 34	id=insights.tabStrip.pill.steps role=button label=Schritte actionable=True
+556 135 43 32	id=insights.tabStrip.customize role=button label=Tab-Leiste anpassen actionable=True
 16 74 125 41	text=Insights
 16 74 125 41	text=Insights lines=1
 16 196 370 20	text=Scores lines=1
@@ -340,7 +336,7 @@
 63 1236 307 30	text=Erfasste Nächte: 21, Markierte Ereignisse: 2, Tendenz steigend, laut deinem Gerät lines=2
 46 1279 43 14	text=Quellen lines=1
 32 1362 270 15	text=Was sich seit deinem letzten Befund geändert hat lines=1
-32 1401 242 18	text=Aktuell 2026-11-20 vs. 2026-06-05 lines=1
+32 1401 261 18	text=Aktuell 20. Nov. 2026 vs. 5. Juni 2026 lines=1
 32 1444 44 18	text=HbA1c lines=1
 32 1464 102 14	text=↓ -0,3, vorher 5,9 lines=1
 327 1444 43 18	text=5,6 % lines=1
@@ -357,15 +353,13 @@
 230 142 59 18	text=Gewicht lines=1
 321 142 34 18	text=Herz lines=1
 403 142 45 18	text=Schlaf lines=1
-481 142 97 18	text=Medikamente lines=1
-610 142 56 18	text=Schritte lines=1
+481 142 56 18	text=Schritte lines=1
 28 142 69 18	text=Überblick lines=1
 129 142 69 18	text=Blutdruck lines=1
 230 142 59 18	text=Gewicht lines=1
 321 142 34 18	text=Herz lines=1
 403 142 45 18	text=Schlaf lines=1
-481 142 97 18	text=Medikamente lines=1
-610 142 56 18	text=Schritte lines=1
+481 142 56 18	text=Schritte lines=1
 # koreanLight
 0 0 402 874	id=insights.page.overview role=other
 16 74 126 50	id=insights.page.header.title.overview role=staticText label=인사이트 heading=True
@@ -403,7 +397,7 @@
 16 1397 370 226	id=labs.clinicalSignals.changes role=other
 32 1425 270 22	role=staticText label=지난 검사 이후 달라진 점 heading=True
 326 1413 44 44	id=labs.clinicalSignals.dismiss role=button label=닫기 actionable=True
-32 1469 218 22	role=staticText label=최근 2026-11-20 vs 2026-06-05
+32 1469 272 22	role=staticText label=최근 2026년 11월 20일 vs 2026년 6월 5일
 32 1511 338 44	role=other label=HbA1c. 5.6 %. ↓ -0.3, 이전 5.9. 범위 내
 32 1571 338 44	role=other label=LDL. 130 mg/dL. ↑ +12, 이전 118. 범위 위
 16 1639 370 44	id=insights.correlations.discovery role=other
@@ -462,7 +456,7 @@
 63 1313 295 18	text=추적한 밤: 21, 감지된 이벤트: 2, 증가 추세, 기기 측정 기준 lines=1
 46 1343 23 18	text=출처 lines=1
 32 1425 270 22	text=지난 검사 이후 달라진 점 lines=1
-32 1469 218 22	text=최근 2026-11-20 vs 2026-06-05 lines=1
+32 1469 272 22	text=최근 2026년 11월 20일 vs 2026년 6월 5일 lines=1
 32 1514 44 18	text=HbA1c lines=1
 32 1534 87 18	text=↓ -0.3, 이전 5.9 lines=1
 327 1514 43 18	text=5.6 % lines=1

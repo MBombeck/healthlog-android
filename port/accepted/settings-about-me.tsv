@@ -1,0 +1,124 @@
+# englishDark
+32 144 338 18	role=staticText label=About you heading=True
+32 186 338 64	id=settings.aboutMe.aboutYou role=textField label=Describe yourself… value=I work shifts and like to swim. actionable=True
+32 282 338 30	role=staticText label=What you write here is sent to your HealthLog server, stored encrypted, and shared with the coach assistant.
+32 360 338 18	role=staticText label=Conditions heading=True
+32 402 338 20	id=settings.aboutMe.conditions role=textField label=e.g. asthma value=Hay fever actionable=True
+32 486 338 18	role=staticText label=Allergies & intolerances heading=True
+32 528 338 20	id=settings.aboutMe.allergies role=textField label=e.g. pollen, lactose actionable=True
+32 611 338 18	role=staticText label=Coach focus heading=True
+32 654 338 20	id=settings.aboutMe.coachFocus role=textField label=e.g. sleep better value=Better sleep actionable=True
+32 737 338 18	role=staticText label=Suggested questions heading=True
+55 779 315 38	role=staticText label=How many hours do you usually sleep on work days?
+32 825 338 44	id=settings.aboutMe.question.answer role=button label=Answer actionable=True
+32 877 338 44	id=settings.aboutMe.question.dismiss role=button label=Dismiss actionable=True
+143 74 115 20	role=staticText label=Coach context heading=True
+16 62 44 44	id=BackButton role=button label=Back actionable=True
+32 144 338 18	text=About you lines=1
+32 186 338 64	text=I work shifts and like to swim. lines=1
+32 282 338 30	text=What you write here is sent to your HealthLog server, stored encrypted, and shared with the coach assistant. lines=2
+32 360 338 18	text=Conditions lines=1
+32 402 338 20	text=Hay fever lines=1
+32 486 338 18	text=Allergies & intolerances lines=1
+32 528 338 20	lines=1
+32 528 338 20	text=e.g. pollen, lactose lines=1
+32 611 338 18	text=Coach focus lines=1
+32 654 338 20	text=Better sleep lines=1
+32 737 338 18	text=Suggested questions lines=1
+55 779 315 38	text=How many hours do you usually sleep on work days? lines=2
+32 838 54 18	text=Answer lines=1
+32 890 55 18	text=Dismiss lines=1
+143 74 115 20	text=Coach context lines=1
+# germanLargestFont
+32 144 118 32	role=staticText label=Über dich heading=True
+32 201 338 110	id=settings.aboutMe.aboutYou role=textField label=Beschreibe dich… value=I work shifts and like to swim. actionable=True
+32 355 338 157	role=staticText label=Was du hier einträgst, wird an deinen HealthLog-Server gesendet, verschlüsselt gespeichert und dem Coach-Assistenten mitgegeben.
+32 560 172 32	role=staticText label=Erkrankungen heading=True
+32 616 338 35	id=settings.aboutMe.conditions role=textField label=z. B. Asthma value=Hay fever actionable=True
+32 727 338 68	role=staticText label=Allergien & Unverträglichkeiten heading=True
+32 820 338 35	id=settings.aboutMe.allergies role=textField label=z. B. Pollen, Laktose actionable=True
+32 931 165 32	role=staticText label=Coach-Fokus heading=True
+32 988 338 35	id=settings.aboutMe.coachFocus role=textField label=z. B. besser schlafen value=Better sleep actionable=True
+32 1099 290 32	role=staticText label=Vorgeschlagene Fragen heading=True
+55 1155 315 104	role=staticText label=How many hours do you usually sleep on work days?
+32 1268 338 44	id=settings.aboutMe.question.answer role=button label=Beantworten actionable=True
+32 1320 338 44	id=settings.aboutMe.question.dismiss role=button label=Verwerfen actionable=True
+112 74 177 20	role=staticText label=Kontext für den Coach heading=True
+16 62 44 44	id=BackButton role=button label=Zurück actionable=True
+32 144 118 32	text=Über dich lines=1
+32 201 338 110	text=I work shifts and like to swim. lines=2
+32 355 338 157	text=Was du hier einträgst, wird an deinen HealthLog-Server gesendet, verschlüsselt gespeichert und dem Coach-Assistenten mitgegeben. lines=5
+32 560 172 32	text=Erkrankungen lines=1
+32 616 338 35	text=Hay fever lines=1
+32 727 338 68	text=Allergien & Unverträglichkeiten lines=2
+32 820 338 35	lines=1
+32 820 338 35	text=z. B. Pollen, Laktose lines=1
+32 931 165 32	text=Coach-Fokus lines=1
+32 988 338 35	text=Better sleep lines=1
+32 1099 290 32	text=Vorgeschlagene Fragen lines=1
+55 1155 315 104	text=How many hours do you usually sleep on work days? lines=3
+32 1274 154 32	text=Beantworten lines=1
+32 1326 123 32	text=Verwerfen lines=1
+112 74 177 20	text=Kontext für den Coach lines=1
+# germanLight
+32 144 338 18	role=staticText label=Über dich heading=True
+32 186 338 64	id=settings.aboutMe.aboutYou role=textField label=Beschreibe dich… value=I work shifts and like to swim. actionable=True
+32 282 338 46	role=staticText label=Was du hier einträgst, wird an deinen HealthLog-Server gesendet, verschlüsselt gespeichert und dem Coach-Assistenten mitgegeben.
+32 376 338 18	role=staticText label=Erkrankungen heading=True
+32 418 338 20	id=settings.aboutMe.conditions role=textField label=z. B. Asthma value=Hay fever actionable=True
+32 502 338 18	role=staticText label=Allergien & Unverträglichkeiten heading=True
+32 544 338 20	id=settings.aboutMe.allergies role=textField label=z. B. Pollen, Laktose actionable=True
+32 627 338 18	role=staticText label=Coach-Fokus heading=True
+32 670 338 20	id=settings.aboutMe.coachFocus role=textField label=z. B. besser schlafen value=Better sleep actionable=True
+32 753 338 18	role=staticText label=Vorgeschlagene Fragen heading=True
+55 795 315 38	role=staticText label=How many hours do you usually sleep on work days?
+32 841 338 44	id=settings.aboutMe.question.answer role=button label=Beantworten actionable=True
+32 893 338 44	id=settings.aboutMe.question.dismiss role=button label=Verwerfen actionable=True
+112 74 177 20	role=staticText label=Kontext für den Coach heading=True
+16 62 44 44	id=BackButton role=button label=Zurück actionable=True
+32 144 338 18	text=Über dich lines=1
+32 186 338 64	text=I work shifts and like to swim. lines=1
+32 282 338 46	text=Was du hier einträgst, wird an deinen HealthLog-Server gesendet, verschlüsselt gespeichert und dem Coach-Assistenten mitgegeben. lines=3
+32 376 338 18	text=Erkrankungen lines=1
+32 418 338 20	text=Hay fever lines=1
+32 502 338 18	text=Allergien & Unverträglichkeiten lines=1
+32 544 338 20	lines=1
+32 544 338 20	text=z. B. Pollen, Laktose lines=1
+32 627 338 18	text=Coach-Fokus lines=1
+32 670 338 20	text=Better sleep lines=1
+32 753 338 18	text=Vorgeschlagene Fragen lines=1
+55 795 315 38	text=How many hours do you usually sleep on work days? lines=2
+32 854 90 18	text=Beantworten lines=1
+32 906 74 18	text=Verwerfen lines=1
+112 74 177 20	text=Kontext für den Coach lines=1
+# koreanLight
+32 144 338 22	role=staticText label=내 소개 heading=True
+32 190 338 64	id=settings.aboutMe.aboutYou role=textField label=나를 소개해 주세요… value=I work shifts and like to swim. actionable=True
+32 286 338 34	role=staticText label=여기에 쓴 내용은 HealthLog 서버로 전송되어 암호화된 상태로 저장되고, 코치 어시스턴트와 공유돼요.
+32 368 338 22	role=staticText label=질환 heading=True
+32 414 338 20	id=settings.aboutMe.conditions role=textField label=예: 천식 value=Hay fever actionable=True
+32 497 338 22	role=staticText label=알레르기 및 불내성 heading=True
+32 544 338 25	id=settings.aboutMe.allergies role=textField label=예: 꽃가루, 유당 actionable=True
+32 632 338 22	role=staticText label=코치 관심 항목 heading=True
+32 678 338 20	id=settings.aboutMe.coachFocus role=textField label=예: 숙면 value=Better sleep actionable=True
+32 761 338 22	role=staticText label=추천 질문 heading=True
+55 808 315 38	role=staticText label=How many hours do you usually sleep on work days?
+32 854 338 44	id=settings.aboutMe.question.answer role=button label=답하기 actionable=True
+32 906 338 44	id=settings.aboutMe.question.dismiss role=button label=닫기 actionable=True
+167 71 67 25	role=staticText label=코치 맥락 heading=True
+16 62 44 44	id=BackButton role=button label=뒤로 actionable=True
+32 144 338 22	text=내 소개 lines=1
+32 190 338 64	text=I work shifts and like to swim. lines=1
+32 286 338 34	text=여기에 쓴 내용은 HealthLog 서버로 전송되어 암호화된 상태로 저장되고, 코치 어시스턴트와 공유돼요. lines=2
+32 368 338 22	text=질환 lines=1
+32 414 338 20	text=Hay fever lines=1
+32 497 338 22	text=알레르기 및 불내성 lines=1
+32 544 338 25	lines=1
+32 544 338 25	text=예: 꽃가루, 유당 lines=1
+32 632 338 22	text=코치 관심 항목 lines=1
+32 678 338 20	text=Better sleep lines=1
+32 761 338 22	text=추천 질문 lines=1
+55 808 315 38	text=How many hours do you usually sleep on work days? lines=2
+32 865 42 22	text=답하기 lines=1
+32 917 28 22	text=닫기 lines=1
+167 71 67 25	text=코치 맥락 lines=1

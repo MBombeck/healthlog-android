@@ -11,6 +11,7 @@ import androidx.compose.ui.platform.testTag
 import dev.healthlog.android.designsystem.HLBadge
 import dev.healthlog.android.designsystem.HLCard
 import dev.healthlog.android.designsystem.HLChartAX
+import dev.healthlog.android.designsystem.HLLinkButton
 import dev.healthlog.android.designsystem.HLScatterChart
 import dev.healthlog.android.designsystem.HLSourcesLink
 import dev.healthlog.android.designsystem.HLSpace
@@ -31,7 +32,10 @@ import dev.healthlog.android.models.labs.displayValue
 import dev.healthlog.android.models.unitLabel
 import dev.healthlog.android.repositories.series
 import dev.healthlog.android.repositories.summary
+import dev.healthlog.android.screens.coach.CoachLaunch
 import dev.healthlog.android.screens.mood.filter
+import dev.healthlog.android.services.ai.CoachLaunchScope
+import dev.healthlog.android.services.ai.CoachScopeSource
 import dev.healthlog.android.util.localized
 
 /** Two metrics the server compares day by day, the most telling pair first. Each stands on the page of one of them. */
@@ -41,7 +45,31 @@ enum class CorrelationPair(internal val title: String) {
     moodBp("Mood × blood pressure"),
     moodPulse("Mood × heart rate"),
     moodWeight("Mood × weight"),
-    // omitted: coachLaunchScope, coachSeed, onAskCoach: the coach, with its package
+    ;
+
+    /** What the first answer of the coach is about: both sides. */
+    val coachLaunchScope: CoachLaunchScope
+        get() = when (this) {
+            bpMedication -> CoachLaunchScope(CoachScopeSource.bp, listOf(CoachScopeSource.compliance))
+            weightBp -> CoachLaunchScope(CoachScopeSource.weight, listOf(CoachScopeSource.bp))
+            moodBp -> CoachLaunchScope(CoachScopeSource.mood, listOf(CoachScopeSource.bp))
+            moodPulse -> CoachLaunchScope(CoachScopeSource.mood, listOf(CoachScopeSource.pulse))
+            moodWeight -> CoachLaunchScope(CoachScopeSource.mood, listOf(CoachScopeSource.weight))
+        }
+
+    val coachSeed: String
+        get() = localized(
+            when (this) {
+                bpMedication -> "How does my medication adherence relate to my blood pressure?"
+                weightBp -> "Is there a link between my weight and my blood pressure?"
+                moodBp -> "Is there a link between my mood and my blood pressure?"
+                moodPulse -> "Is there a link between my mood and my heart rate?"
+                moodWeight -> "Is there a link between my mood and my weight?"
+            },
+        )
+
+    val coachLaunch: CoachLaunch
+        get() = CoachLaunch(coachSeed, coachLaunchScope)
 }
 
 /** The comparisons a page owns. */
@@ -81,11 +109,11 @@ data class CorrelationsPanel(val digest: ComprehensiveDigest, val unitPreference
 
 /** The cards, and under them how to read them: relationships, no causes, with the method behind them. */
 @Composable
-fun CorrelationsPanel(panel: CorrelationsPanel) {
+fun CorrelationsPanel(panel: CorrelationsPanel, onAskCoach: ((CoachLaunch) -> Unit)? = null) {
     val cards = panel.cards
     if (cards.isEmpty()) return
     Column(verticalArrangement = Arrangement.spacedBy(HLSpace.md)) {
-        for (card in cards) CorrelationCard(card, panel.unitPreferences)
+        for (card in cards) CorrelationCard(card, panel.unitPreferences, onAskCoach)
         ViewThatFits(
             forms = listOf<@Composable () -> Unit>(
                 {
@@ -118,7 +146,7 @@ private fun strengthLabel(strength: CorrelationStrength?): String = when (streng
 
 /** The pair in the head, its strength with the days it rests on, and the cloud. */
 @Composable
-private fun CorrelationCard(card: CorrelationsPanel.Card, units: UnitPreferences) {
+private fun CorrelationCard(card: CorrelationsPanel.Card, units: UnitPreferences, onAskCoach: ((CoachLaunch) -> Unit)?) {
     val title = localizedString(card.pair.title)
     val weight = localizedString("Weight (%@)", units.unitLabel(MetricKind.weight))
     val mood = localizedString("Mood (1–5)")
@@ -146,10 +174,14 @@ private fun CorrelationCard(card: CorrelationsPanel.Card, units: UnitPreferences
         Column(verticalArrangement = Arrangement.spacedBy(HLSpace.sm)) {
             if (card.interpretation != null) Text(card.interpretation, HLTextRole.factLabel)
             HLScatterChart(card.points, xAxisTitle, yAxisTitle, Modifier.accessibilityChartDescriptor(descriptor))
+            if (onAskCoach != null) {
+                HLLinkButton(
+                    localizedString("Ask the coach about this"), Modifier.testTag("insights.correlations.askCoach"), systemImage = "sparkles", alignment = HLLinkButton.Alignment.leading,
+                ) { onAskCoach(card.pair.coachLaunch) }
+            }
         }
     }
 }
 // inlined: weightAxisTitle, titleKey, tone, chartDescriptor: CorrelationCard above
-// omitted: t_ask_the_coach_about_this_d0c7, insights.correlations.askCoach, HLLinkButton: the question to the coach, with its package
 // inlined: hlChartValueAxis, hlChartUnit: HLScatterChart draws both axes and their unit itself
 // inlined: hlChartValueAxis, hlChartUnit: the axis of HLChartFrame

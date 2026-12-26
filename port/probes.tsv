@@ -154,7 +154,6 @@ unshown	*	seizures.toolbar.rule	an entry of a menu, which the capture shows clos
 unshown	*	aiProvider.selectionMark.\(provider.rawValue)	a state the invented answers of the captures do not lead to; no picture of it was looked at yet
 unshown	*	security.password.stepUp	a state the invented answers of the captures do not lead to; no picture of it was looked at yet
 unshown	*	security.password.stepUpLink	a state the invented answers of the captures do not lead to; no picture of it was looked at yet
-unshown	*	integration.sync.status	the answer to an action nobody takes in a capture; no picture of it was looked at yet
 unshown	*	settings.security.webLink	a state the invented answers of the captures do not lead to; no picture of it was looked at yet
 unshown	*	settings.ai.usage.error	shows only after a request fails or finds nothing; no picture of it was looked at yet
 unshown	*	anamnesis.state.unreadable.\(kind.rawValue)	shows only after a request fails or finds nothing; no picture of it was looked at yet
@@ -248,3 +247,10 @@ unseen	documents-upload-scan	the rest of the screen	the two pages of the scan ar
 unshown	*	workouts.settings.measure	a menu here holds the choices themselves and each has its own name, workouts.settings.measure.*; workouts-settings shows them
 unshown	*	insights.page.workouts	the page is in feature/movement; the insights-workouts captures show it without the pager around it
 unshown	*	WorkoutDetailHRZones	its only words are spoken and count the zones, which the search does not match; workout-run-zones shows it
+silent	search-hits	Button search.hit.*	the capture shows the page without the app around it; RecordSearchCapture taps a hit and names the page it opens
+silent	search-hits	Button hl.loadMore	the server of the capture gives the same hits again; RecordSearchTests asks for more
+silent	coach-suggestion	Button *	the server of the capture keeps no reminder; coach-suggestion-accepted takes the same button to its end
+unseen	coach-seeded	the rest of the screen	its question is offered once, and the second walk waits for it; coach-empty touches the same controls
+unseen	coach-answered*	the rest of the screen	its steps open the trail below an answer, which is open the second time; ServerAuthoritativeParityTests and CoachReasoning in :data hold what stands in it
+unseen	coach-trail-refused	the rest of the screen	its steps open the trail below an answer, which is open the second time
+unseen	settings-server-held-info	the rest of the screen	the first walk sends the entries that wait, and the (i) its steps open goes with them; settings-server-held touches the same controls

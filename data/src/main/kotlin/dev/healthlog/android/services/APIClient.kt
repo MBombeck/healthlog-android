@@ -485,6 +485,9 @@ class APIClient(
         data class Section(val section: AccountAccessSection) : RecordRoute
         data object WholeRecord : RecordRoute
 
+        /** A POST that only reads. */
+        data object WholeRecordQuery : RecordRoute
+
         /** Refused: a new route has to be put in its place first. */
         data object Unclassified : RecordRoute
 
@@ -495,6 +498,7 @@ class APIClient(
             is Manage -> account.level == AccountAccessLevel.manage && account.allows(section, write = true)
             is Section -> account.allows(section, write = method != HTTPMethod.get)
             is WholeRecord -> account.allowsWholeRecord(write = method != HTTPMethod.get)
+            is WholeRecordQuery -> account.allowsWholeRecord(write = false)
             is Unclassified -> false
         }
     }
@@ -598,6 +602,8 @@ class APIClient(
                 path.startsWith("/api/auth/step-up") ||
                 path.startsWith("/api/auth/me/mfa")
 
+        const val recordSearchPath = "/api/search"
+
         internal fun recordRoute(path: String, method: HTTPMethod = HTTPMethod.get): RecordRoute {
             fun under(prefix: String) = path == prefix || path.startsWith("$prefix/")
             val actorPrefixes = listOf(
@@ -634,6 +640,7 @@ class APIClient(
             sections.firstOrNull { under(it.first) }?.let { return RecordRoute.Section(it.second) }
             val wholeRecordPrefixes = listOf("/api/dashboard", "/api/insights", "/api/export/health-record", "/api/timeline")
             if (wholeRecordPrefixes.any(::under)) return RecordRoute.WholeRecord
+            if (path == recordSearchPath && method == HTTPMethod.post) return RecordRoute.WholeRecordQuery
             return RecordRoute.Unclassified
         }
 

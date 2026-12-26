@@ -102,12 +102,13 @@ class SetupLogoutClearTest {
                     down = true
                     it.conditions = "changed"
                     it.save()
+                    it.dismissQuestion("e?")
                     it.load()
                 }
             },
             clear = { it.clearOnLogout() },
             kept = mapOf(
-                "isLoading" to running, "isSaving" to running,
+                "isLoading" to running, "isSaving" to running, "inFlightQuestions" to running,
                 "maxChars" to "a bound of the server, the same for everyone", "fieldMaxChars" to "the same",
             ),
         )

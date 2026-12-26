@@ -1,5 +1,6 @@
 package dev.healthlog.android.testing.capture
 
+import dev.healthlog.android.testing.server.testClient
 import java.io.File
 import java.time.Instant
 import java.time.ZoneId
@@ -83,7 +84,7 @@ class HermeticWorld(private val capture: String, private val variant: CaptureVar
         return looks > 30
     }
 
-    val client: OkHttpClient = OkHttpClient.Builder().addInterceptor { chain ->
+    val client: OkHttpClient = testClient().addInterceptor { chain ->
         underway.incrementAndGet()
         try {
             answer(chain)

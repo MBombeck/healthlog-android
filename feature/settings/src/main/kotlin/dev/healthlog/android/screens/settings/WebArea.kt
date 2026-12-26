@@ -12,8 +12,6 @@ import dev.healthlog.android.util.appendingPathComponent
  */
 enum class WebArea(internal val path: String) {
     mentalWellbeing("/mental-wellbeing"),
-    shareWithDoctor("/settings/sharing"),
-    settingsCoach("/settings/ai"),
     ;
 
     /** Null while there is no server. */

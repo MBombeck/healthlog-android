@@ -14,9 +14,12 @@ import dev.healthlog.android.designsystem.HLPage
 import dev.healthlog.android.designsystem.HLSheetAction
 import dev.healthlog.android.designsystem.HlConfirmBar
 import dev.healthlog.android.designsystem.localizedString
+import dev.healthlog.android.designsystem.rememberAskingBack
 import dev.healthlog.android.screens.onboarding.ServerAccessHeadersEditor
 import dev.healthlog.android.stores.AppContainer
+import dev.healthlog.android.stores.ServerAddressDraft
 import dev.healthlog.android.stores.saveAccessHeaders
+import dev.healthlog.android.util.ServerAccessHeader
 import dev.healthlog.android.util.ServerAccessHeaders
 import kotlinx.coroutines.CancellationException
 
@@ -25,9 +28,10 @@ import kotlinx.coroutines.CancellationException
 fun ServerAccessHeadersScreen(container: AppContainer, onBack: () -> Unit) {
     val draft = container.onboardingDraft
     var errorText by remember { mutableStateOf<String?>(null) }
+    val stored = remember { ServerAccessHeaders.load(container.keychain) }
     val stackDepth = remember { container.appRouter.morePath.size }
     DisposableEffect(Unit) {
-        if (draft.settingsAccessHeaderRows == null) draft.settingsAccessHeaderRows = ServerAccessHeadersEditor.rows(from = ServerAccessHeaders.load(container.keychain))
+        if (draft.settingsAccessHeaderRows == null) draft.settingsAccessHeaderRows = ServerAccessHeadersEditor.rows(from = stored)
         onDispose { if (container.appRouter.morePath.size < stackDepth) draft.settingsAccessHeaderRows = null }
     }
     val save = HLSheetAction.save {
@@ -42,7 +46,8 @@ fun ServerAccessHeadersScreen(container: AppContainer, onBack: () -> Unit) {
             false
         }
     }
-    HLNavigationPage(onBack, title = localizedString("Access headers"), trailing = { HlConfirmBar(save, identifier = "serverAccessHeaders.save") }) {
+    val back = rememberAskingBack(ServerAccessHeadersScreen.isChanged(draft.settingsAccessHeaderRows.orEmpty(), stored), onBack)
+    HLNavigationPage(back, title = localizedString("Access headers"), trailing = { HlConfirmBar(save, identifier = "serverAccessHeaders.save") }) {
         HLPage {
             ServerAccessHeadersEditor(
                 draft.settingsAccessHeaderRows.orEmpty(),
@@ -54,6 +59,12 @@ fun ServerAccessHeadersScreen(container: AppContainer, onBack: () -> Unit) {
             errorText?.let { HLFormErrorText(it, Modifier.testTag(ServerAccessHeadersEditor.errorIdentifier)) }
         }
     }
+}
+
+object ServerAccessHeadersScreen {
+    /** Whether the editor holds anything the keychain does not. A row without a name and a value is no input yet. */
+    fun isChanged(rows: List<ServerAddressDraft.Row>, stored: List<ServerAccessHeader>): Boolean =
+        ServerAccessHeadersEditor.headers(from = rows.filter { it.name.isNotEmpty() || it.value.isNotEmpty() }) != stored
 }
 
 // inlined: rows, loadOnce, save: above

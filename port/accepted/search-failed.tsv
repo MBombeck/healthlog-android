@@ -1,0 +1,56 @@
+# englishDark
+0 0 402 874	id=search.screen role=other
+56 140 266 20	id=search.field role=textField label=Search value=Schulter actionable=True
+330 128 44 44	role=button label=Clear text actionable=True
+148 247 105 20	role=staticText label=Couldn’t load heading=True
+32 275 338 38	role=staticText label=Something went wrong while loading. Check your connection and try again.
+41 325 320 48	id=async.list.error.retry role=button label=Try again actionable=True
+173 74 56 20	role=staticText label=Search heading=True
+16 62 44 44	id=BackButton role=button label=Back actionable=True
+56 140 266 20	text=Schulter lines=1
+148 247 105 20	text=Couldn’t load lines=1
+32 275 338 38	text=Something went wrong while loading. Check your connection and try again. lines=2
+177 339 74 20	text=Try again lines=1
+173 74 56 20	text=Search lines=1
+# germanLargestFont
+0 0 402 874	id=search.screen role=other
+70 143 232 35	id=search.field role=textField label=Suche value=Schulter actionable=True
+310 128 64 64	role=button label=Text löschen actionable=True
+79 267 245 35	role=staticText label=Konnte nicht laden heading=True
+32 310 338 140	role=staticText label=Beim Laden ist etwas schiefgelaufen. Prüfe deine Verbindung und versuche es erneut.
+41 462 320 48	id=async.list.error.retry role=button label=Erneut versuchen actionable=True
+176 74 50 20	role=staticText label=Suche heading=True
+16 62 44 44	id=BackButton role=button label=Zurück actionable=True
+70 143 232 35	text=Schulter lines=1
+79 267 245 35	text=Konnte nicht laden lines=1
+32 310 338 140	text=Beim Laden ist etwas schiefgelaufen. Prüfe deine Verbindung und versuche es erneut. lines=4
+105 469 231 35	text=Erneut versuchen lines=1
+176 74 50 20	text=Suche lines=1
+# germanLight
+0 0 402 874	id=search.screen role=other
+56 140 266 20	id=search.field role=textField label=Suche value=Schulter actionable=True
+330 128 44 44	role=button label=Text löschen actionable=True
+127 247 147 20	role=staticText label=Konnte nicht laden heading=True
+32 275 338 38	role=staticText label=Beim Laden ist etwas schiefgelaufen. Prüfe deine Verbindung und versuche es erneut.
+41 325 320 48	id=async.list.error.retry role=button label=Erneut versuchen actionable=True
+176 74 50 20	role=staticText label=Suche heading=True
+16 62 44 44	id=BackButton role=button label=Zurück actionable=True
+56 140 266 20	text=Schulter lines=1
+127 247 147 20	text=Konnte nicht laden lines=1
+32 275 338 38	text=Beim Laden ist etwas schiefgelaufen. Prüfe deine Verbindung und versuche es erneut. lines=2
+144 339 140 20	text=Erneut versuchen lines=1
+176 74 50 20	text=Suche lines=1
+# koreanLight
+0 0 402 874	id=search.screen role=other
+56 140 266 20	id=search.field role=textField label=검색 value=Schulter actionable=True
+330 128 44 44	role=button label=텍스트 지우기 actionable=True
+152 247 98 25	role=staticText label=불러오지 못함 heading=True
+32 280 338 42	role=staticText label=불러오는 중에 문제가 발생했어요. 연결을 확인하고 다시 시도해 주세요.
+41 334 320 48	id=async.list.error.retry role=button label=다시 시도 actionable=True
+185 71 32 25	role=staticText label=검색 heading=True
+16 62 44 44	id=BackButton role=button label=뒤로 actionable=True
+56 140 266 20	text=Schulter lines=1
+152 247 98 25	text=불러오지 못함 lines=1
+32 280 338 42	text=불러오는 중에 문제가 발생했어요. 연결을 확인하고 다시 시도해 주세요. lines=2
+181 346 67 25	text=다시 시도 lines=1
+185 71 32 25	text=검색 lines=1

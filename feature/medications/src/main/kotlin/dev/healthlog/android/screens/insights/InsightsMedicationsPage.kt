@@ -35,8 +35,11 @@ import dev.healthlog.android.designsystem.hlPressable
 import dev.healthlog.android.designsystem.localizedString
 import dev.healthlog.android.models.Medication
 import dev.healthlog.android.models.shownDose
+import dev.healthlog.android.screens.coach.CoachLaunch
 import dev.healthlog.android.screens.medications.ComplianceHeatmapSection
 import dev.healthlog.android.screens.medications.MedicationCard
+import dev.healthlog.android.services.ai.CoachLaunchScope
+import dev.healthlog.android.services.ai.CoachScopeSource
 import dev.healthlog.android.stores.AppContainer
 import dev.healthlog.android.stores.MedicationsStore
 import dev.healthlog.android.stores.activeMedications
@@ -54,13 +57,20 @@ fun InsightsMedicationsPage(
     info: HLInfoContent,
     /** The cloud of adherence and blood pressure, null while the server has none. */
     correlation: (@Composable () -> Unit)? = null,
+    /** Null while the coach is held back. */
+    onAskCoach: ((CoachLaunch) -> Unit)? = null,
     onBack: (() -> Unit)? = null,
 ) {
     val store = container.medicationsStore
     val head = @Composable {
         HLTabHeader(
             localizedString("Medications"), titleIdentifier = "insights.page.header.title.medications",
-            actions = HLTabHeaderActions(HLTabHeaderAction.info(info, identifier = "insights.medications.info")),
+            actions = HLTabHeaderActions(
+                listOfNotNull(
+                    HLTabHeaderAction.info(info, identifier = "insights.medications.info"),
+                    onAskCoach?.let { ask -> HLTabHeaderAction.coach("insights.medications.coach") { ask(CoachLaunch(scope = CoachLaunchScope(CoachScopeSource.compliance))) } },
+                ),
+            ),
         )
     }
     InsightsPageHead(onBack, head) {
@@ -135,7 +145,8 @@ private fun EmptyState(onAdd: () -> Unit) = HLEmptyState("pills", localizedStrin
 
 // inlined: headerActions, pageHeader, content, medicationCard, emptyState, correlationBlock: the parts above
 // inlined: medicationDetailDestination, medicationCorrelationPanel: the shell opens the medication and hands over the panel, see InsightsDestinations.kt in :app
-// omitted: coachLaunch, coachZoom, coachVisible, AskCoachSheet, insights.medications.coach: the coach, with its package
+// inlined: coachLaunch, coachVisible, AskCoachSheet: the shell has the one sheet of the coach
+// omitted: coachZoom: a sheet comes from below
 // inlined: MedicationDetailScreen, CorrelationsPanel: the app opens the one and hands in the other
 // omitted: hlBeside: a wide window; the phone has one column
 // omitted: hlZoomTransition: pages are pushed as everywhere on Android

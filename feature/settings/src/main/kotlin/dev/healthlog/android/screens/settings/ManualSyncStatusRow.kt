@@ -44,7 +44,8 @@ private fun message(state: ManualSyncState, providerName: String): String = when
     }
     is ManualSyncState.UpstreamUnavailable -> localized("integration.sync.upstreamUnavailable", providerName)
     is ManualSyncState.Finished -> finishedMessage(state.outcome)
-    is ManualSyncState.Failed -> state.message
+    is ManualSyncState.Queued -> localized("integration.sync.queued")
+    is ManualSyncState.AlreadyRunning -> localized("integration.sync.alreadyRunning")
 }
 
 private fun finishedMessage(result: ManualSyncResult): String = when (result.outcome) {
@@ -57,9 +58,8 @@ private fun finishedMessage(result: ManualSyncResult): String = when (result.out
 private val ManualSyncState.icon: String
     get() = when (this) {
         is ManualSyncState.Idle, is ManualSyncState.Running -> "arrow.triangle.2.circlepath"
-        is ManualSyncState.RateLimited -> "clock"
+        is ManualSyncState.RateLimited, is ManualSyncState.Queued, is ManualSyncState.AlreadyRunning -> "clock"
         is ManualSyncState.UpstreamUnavailable -> "antenna.radiowaves.left.and.right.slash"
-        is ManualSyncState.Failed -> "exclamationmark.triangle.fill"
         is ManualSyncState.Finished -> when (outcome.outcome) {
             ManualSyncOutcome.success -> "checkmark.circle.fill"
             ManualSyncOutcome.empty -> "checkmark.circle"
@@ -71,9 +71,8 @@ private val ManualSyncState.icon: String
 private val ManualSyncState.tint: Color
     @Composable get() = when (this) {
         is ManualSyncState.Idle, is ManualSyncState.Running -> HLText.tertiary
-        is ManualSyncState.RateLimited -> HLText.secondary
+        is ManualSyncState.RateLimited, is ManualSyncState.Queued, is ManualSyncState.AlreadyRunning -> HLText.secondary
         is ManualSyncState.UpstreamUnavailable -> HLColor.statusWarn
-        is ManualSyncState.Failed -> HLColor.statusBad
         is ManualSyncState.Finished -> when (outcome.outcome) {
             ManualSyncOutcome.success -> HLColor.statusOK
             ManualSyncOutcome.empty -> HLText.secondary

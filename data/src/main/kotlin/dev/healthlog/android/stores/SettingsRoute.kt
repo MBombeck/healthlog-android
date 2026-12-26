@@ -1,7 +1,6 @@
 package dev.healthlog.android.stores
 
-import dev.healthlog.android.util.RawRepresentable
-import dev.healthlog.android.util.fromRawValue
+import dev.healthlog.android.models.ConnectionProvider
 
 /**
  * A page of the settings on the stack of the More tab. Swift has the rows of
@@ -49,22 +48,47 @@ enum class SettingsRoute {
     appleHealthDetail,
     importData,
     licenses,
+
+    /** What the coach may do and remembers, and its past conversations. */
+    coach,
+    coachMemory,
+    coachConversations,
+
+    /** Swift pushes the page itself. */
+    aboutMe,
+
+    /** A blood pressure monitor whose own app writes to Health Connect. */
+    vendorMonitor,
+
+    /** The links a doctor can open. */
+    shareLinks,
 }
 
-/** A service of the account, with a page of its own. */
-enum class IntegrationRoute(override val rawValue: String) : RawRepresentable {
-    withings("withings"),
-    whoop("whoop"),
-    oura("oura"),
-    polar("polar"),
-    fitbit("fitbit"),
-    strava("strava"),
-    nightscout("nightscout"),
+/** A service of the account with a page of its own, in the order of the server's list. */
+enum class IntegrationRoute {
+    withings,
+    whoop,
+    googleHealth,
+    garmin,
+    oura,
+    polar,
+    fitbit,
+    strava,
+    nightscout,
+    dawarich,
     ;
 
+    /** The connection behind the page. Null for WHOOP, which has a page of its own. */
+    val provider: ConnectionProvider?
+        get() = if (this == whoop) null else ConnectionProvider.valueOf(name)
+
+    /** The key of the server. */
+    val source: String
+        get() = provider?.rawValue ?: "whoop"
+
     companion object {
-        /** The name the server uses. Null for a service without a page here, and for Fitbit, which ends and is never offered. */
-        fun of(source: String): IntegrationRoute? = entries.fromRawValue(source.takeIf { it != fitbit.rawValue })
+        /** Null for a service without a page here, and for Fitbit, which is gone from the keys of the server. */
+        fun of(source: String): IntegrationRoute? = entries.firstOrNull { it != fitbit && it.source == source }
     }
 }
 
@@ -72,5 +96,4 @@ enum class IntegrationRoute(override val rawValue: String) : RawRepresentable {
 data class SettingsIntegrationRoute(val route: IntegrationRoute)
 
 // inlined: integration: SettingsIntegrationRoute
-// omitted: appleHealthImport: the file an iPhone exports is read by the server, in the browser
 // omitted: cycle: is WellbeingRoute

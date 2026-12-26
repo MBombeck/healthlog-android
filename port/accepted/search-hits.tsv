@@ -1,0 +1,120 @@
+# englishDark
+0 0 402 874	id=search.screen role=other
+56 140 266 20	id=search.field role=textField label=Search value=Schulter actionable=True
+330 128 44 44	role=button label=Clear text actionable=True
+16 196 370 15	role=staticText label=Visits heading=True
+32 227 338 44	id=search.hit.visit role=button label=MRT Schulter, Mar 3, 2026, Facharzt actionable=True
+32 287 338 44	id=hl.loadMore role=button label=Load more actionable=True
+16 363 370 15	role=staticText label=Illness heading=True
+32 395 338 44	id=search.hit.condition role=button label=Schulterschmerzen links, Feb 20, 2026 actionable=True
+16 471 370 15	role=staticText label=Medications heading=True
+32 502 338 44	id=search.hit.medication role=button label=Ibuprofen, …wenn die Schulter nachts zieht actionable=True
+16 578 370 15	role=staticText label=Notes heading=True
+32 609 338 44	id=search.hit.note role=button label=Mood, Mar 5, 2026, …wieder die Schulter gezogen actionable=True
+173 74 56 20	role=staticText label=Search heading=True
+16 62 44 44	id=BackButton role=button label=Back actionable=True
+56 140 266 20	text=Schulter lines=1
+16 196 370 15	text=Visits lines=1
+70 232 98 18	text=MRT Schulter lines=1
+70 252 125 14	text=Mar 3, 2026, Facharzt lines=1
+163 300 76 18	text=Load more lines=1
+16 363 370 15	text=Illness lines=1
+70 400 175 18	text=Schulterschmerzen links lines=1
+70 420 75 14	text=Feb 20, 2026 lines=1
+16 471 370 15	text=Medications lines=1
+70 507 68 18	text=Ibuprofen lines=1
+70 527 187 14	text=…wenn die Schulter nachts zieht lines=1
+16 578 370 15	text=Notes lines=1
+70 614 40 18	text=Mood lines=1
+70 634 249 14	text=Mar 5, 2026, …wieder die Schulter gezogen lines=1
+173 74 56 20	text=Search lines=1
+# germanLargestFont
+0 0 402 874	id=search.screen role=other
+70 143 232 35	id=search.field role=textField label=Suche value=Schulter actionable=True
+310 128 64 64	role=button label=Text löschen actionable=True
+16 216 370 30	role=staticText label=Termine heading=True
+32 262 338 101	id=search.hit.visit role=button label=MRT Schulter, 3. März 2026, Facharzt actionable=True
+32 378 338 44	id=hl.loadMore role=button label=Mehr laden actionable=True
+16 454 370 30	role=staticText label=Krankheit heading=True
+32 500 338 97	id=search.hit.condition role=button label=Schulterschmerzen links, 20. Feb. 2026 actionable=True
+16 629 370 30	role=staticText label=Medikamente heading=True
+32 674 338 133	id=search.hit.medication role=button label=Ibuprofen, …wenn die Schulter nachts zieht actionable=True
+16 839 370 30	role=staticText label=Notizen heading=True
+32 885 338 129	id=search.hit.note role=button label=Stimmung, 5. März 2026, …wieder die Schulter gezogen actionable=True
+176 74 50 20	role=staticText label=Suche heading=True
+16 62 44 44	id=BackButton role=button label=Zurück actionable=True
+70 143 232 35	text=Schulter lines=1
+16 216 370 30	text=Termine lines=1
+32 299 168 32	text=MRT Schulter lines=1
+32 334 239 29	text=3. März 2026, Facharzt lines=1
+132 384 138 32	text=Mehr laden lines=1
+16 454 370 30	text=Krankheit lines=1
+32 534 299 32	text=Schulterschmerzen links lines=1
+32 568 144 29	text=20. Feb. 2026 lines=1
+16 629 370 30	text=Medikamente lines=1
+32 712 115 32	text=Ibuprofen lines=1
+32 747 338 61	text=…wenn die Schulter nachts zieht lines=2
+16 839 370 30	text=Notizen lines=1
+32 919 124 32	text=Stimmung lines=1
+32 953 338 61	text=5. März 2026, …wieder die Schulter gezogen lines=2
+176 74 50 20	text=Suche lines=1
+# germanLight
+0 0 402 874	id=search.screen role=other
+56 140 266 20	id=search.field role=textField label=Suche value=Schulter actionable=True
+330 128 44 44	role=button label=Text löschen actionable=True
+16 196 370 15	role=staticText label=Termine heading=True
+32 227 338 44	id=search.hit.visit role=button label=MRT Schulter, 3. März 2026, Facharzt actionable=True
+32 287 338 44	id=hl.loadMore role=button label=Mehr laden actionable=True
+16 363 370 15	role=staticText label=Krankheit heading=True
+32 395 338 44	id=search.hit.condition role=button label=Schulterschmerzen links, 20. Feb. 2026 actionable=True
+16 471 370 15	role=staticText label=Medikamente heading=True
+32 502 338 44	id=search.hit.medication role=button label=Ibuprofen, …wenn die Schulter nachts zieht actionable=True
+16 578 370 15	role=staticText label=Notizen heading=True
+32 609 338 44	id=search.hit.note role=button label=Stimmung, 5. März 2026, …wieder die Schulter gezogen actionable=True
+176 74 50 20	role=staticText label=Suche heading=True
+16 62 44 44	id=BackButton role=button label=Zurück actionable=True
+56 140 266 20	text=Schulter lines=1
+16 196 370 15	text=Termine lines=1
+70 232 98 18	text=MRT Schulter lines=1
+70 252 132 14	text=3. März 2026, Facharzt lines=1
+161 300 81 18	text=Mehr laden lines=1
+16 363 370 15	text=Krankheit lines=1
+70 400 175 18	text=Schulterschmerzen links lines=1
+70 420 79 14	text=20. Feb. 2026 lines=1
+16 471 370 15	text=Medikamente lines=1
+70 507 68 18	text=Ibuprofen lines=1
+70 527 187 14	text=…wenn die Schulter nachts zieht lines=1
+16 578 370 15	text=Notizen lines=1
+70 614 71 18	text=Stimmung lines=1
+70 634 255 14	text=5. März 2026, …wieder die Schulter gezogen lines=1
+176 74 50 20	text=Suche lines=1
+# koreanLight
+0 0 402 874	id=search.screen role=other
+56 140 266 20	id=search.field role=textField label=검색 value=Schulter actionable=True
+330 128 44 44	role=button label=텍스트 지우기 actionable=True
+16 196 370 19	role=staticText label=진료 heading=True
+32 231 338 44	id=search.hit.visit role=button label=MRT Schulter, 2026년 3월 3일, Facharzt actionable=True
+32 291 338 44	id=hl.loadMore role=button label=더 불러오기 actionable=True
+16 367 370 19	role=staticText label=아픈 날 heading=True
+32 401 338 44	id=search.hit.condition role=button label=Schulterschmerzen links, 2026년 2월 20일 actionable=True
+16 477 370 19	role=staticText label=복약 heading=True
+32 512 338 44	id=search.hit.medication role=button label=Ibuprofen, …wenn die Schulter nachts zieht actionable=True
+16 588 370 19	role=staticText label=메모 heading=True
+32 623 338 44	id=search.hit.note role=button label=기분, 2026년 3월 5일, …wieder die Schulter gezogen actionable=True
+185 71 32 25	role=staticText label=검색 heading=True
+16 62 44 44	id=BackButton role=button label=뒤로 actionable=True
+56 140 266 20	text=Schulter lines=1
+16 196 370 19	text=진료 lines=1
+70 234 98 18	text=MRT Schulter lines=1
+70 254 141 18	text=2026년 3월 3일, Facharzt lines=1
+165 302 73 22	text=더 불러오기 lines=1
+16 367 370 19	text=아픈 날 lines=1
+70 404 175 18	text=Schulterschmerzen links lines=1
+70 424 92 18	text=2026년 2월 20일 lines=1
+16 477 370 19	text=복약 lines=1
+70 517 68 18	text=Ibuprofen lines=1
+70 537 187 14	text=…wenn die Schulter nachts zieht lines=1
+16 588 370 19	text=메모 lines=1
+70 624 28 22	text=기분 lines=1
+70 648 265 18	text=2026년 3월 5일, …wieder die Schulter gezogen lines=1
+185 71 32 25	text=검색 lines=1

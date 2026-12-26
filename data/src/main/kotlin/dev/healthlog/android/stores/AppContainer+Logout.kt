@@ -50,7 +50,7 @@ val AppContainer.logoutClearables: List<LogoutClearable>
         moodStore, moodRelationsStore, moodTagCatalogStore, moodTagManagementStore, mentalHealthStore, cycleStore,
         setupStore, coachAboutMeStore,
         aiCapabilityGate, aiConsentStore, aiProviderStore, avatarStore, accountSecurityStore, sessionsStore, passkeyManagementStore, sourcePriorityStore,
-        withingsIntegrationStore, whoopIntegrationStore, ouraIntegrationStore, polarIntegrationStore, fitbitIntegrationStore, stravaIntegrationStore, nightscoutIntegrationStore,
+        connectionStores, recordSearchStore, whoopIntegrationStore,
     ) + bodyData.logoutClearables + overview.logoutClearables
 
 /**

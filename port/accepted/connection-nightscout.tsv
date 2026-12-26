@@ -1,0 +1,80 @@
+# englishDark
+32 145 195 18	role=staticText label=Status heading=True
+251 144 119 22	role=other label=Not connected
+44 219 314 20	id=connection.field.address role=textField label=Address actionable=True
+44 292 314 20	id=connection.field.key role=secureTextField label=Key (optional) actionable=True
+32 336 83 14	id=connection.guide role=button label=Setup guide actionable=True
+32 362 338 48	id=connection.details.save role=button label=Connect actionable=True
+32 426 337 14	role=staticText label=What you enter is stored encrypted and never shown again.
+157 74 87 20	role=staticText label=Nightscout heading=True
+16 62 44 44	id=BackButton role=button label=Back actionable=True
+32 145 195 18	text=Status lines=1
+276 148 86 14	text=Not connected lines=1
+44 219 314 20	lines=1
+44 219 314 20	text=https:// lines=1
+44 292 314 20	lines=1
+44 292 314 20	text=Paste the key lines=1
+32 336 71 14	text=Setup guide lines=1
+167 376 67 20	text=Connect lines=1
+32 426 337 14	text=What you enter is stored encrypted and never shown again. lines=1
+157 74 87 20	text=Nightscout lines=1
+# germanLargestFont
+32 144 79 32	role=staticText label=Status heading=True
+32 184 228 37	role=other label=Nicht verbunden
+44 288 314 35	id=connection.field.address role=textField label=Adresse actionable=True
+44 389 314 35	id=connection.field.key role=secureTextField label=Schlüssel (optional) actionable=True
+32 448 261 29	id=connection.guide role=button label=Einrichtungsanleitung actionable=True
+32 489 338 48	id=connection.details.save role=button label=Verbinden actionable=True
+32 553 338 93	role=staticText label=Deine Angaben werden verschlüsselt gespeichert und nie wieder angezeigt.
+157 74 87 20	role=staticText label=Nightscout heading=True
+16 62 44 44	id=BackButton role=button label=Zurück actionable=True
+32 144 79 32	text=Status lines=1
+70 188 181 29	text=Nicht verbunden lines=1
+44 288 314 35	lines=1
+44 288 314 35	text=https:// lines=1
+44 389 314 35	lines=1
+44 389 314 35	text=Schlüssel einfügen lines=1
+32 448 240 29	text=Einrichtungsanleitung lines=1
+134 495 134 35	text=Verbinden lines=1
+32 553 338 93	text=Deine Angaben werden verschlüsselt gespeichert und nie wieder angezeigt. lines=3
+157 74 87 20	text=Nightscout lines=1
+# germanLight
+32 145 183 18	role=staticText label=Status heading=True
+239 144 131 22	role=other label=Nicht verbunden
+44 219 314 20	id=connection.field.address role=textField label=Adresse actionable=True
+44 292 314 20	id=connection.field.key role=secureTextField label=Schlüssel (optional) actionable=True
+32 336 140 14	id=connection.guide role=button label=Einrichtungsanleitung actionable=True
+32 362 338 48	id=connection.details.save role=button label=Verbinden actionable=True
+32 426 338 30	role=staticText label=Deine Angaben werden verschlüsselt gespeichert und nie wieder angezeigt.
+157 74 87 20	role=staticText label=Nightscout heading=True
+16 62 44 44	id=BackButton role=button label=Zurück actionable=True
+32 145 183 18	text=Status lines=1
+264 148 98 14	text=Nicht verbunden lines=1
+44 219 314 20	lines=1
+44 219 314 20	text=https:// lines=1
+44 292 314 20	lines=1
+44 292 314 20	text=Schlüssel einfügen lines=1
+32 336 128 14	text=Einrichtungsanleitung lines=1
+160 376 83 20	text=Verbinden lines=1
+32 426 338 30	text=Deine Angaben werden verschlüsselt gespeichert und nie wieder angezeigt. lines=2
+157 74 87 20	text=Nightscout lines=1
+# koreanLight
+32 144 229 22	role=staticText label=상태 heading=True
+285 144 85 26	role=other label=연결 안 됨
+44 227 314 20	id=connection.field.address role=textField label=주소 actionable=True
+44 303 314 25	id=connection.field.key role=secureTextField label=키(선택 사항) actionable=True
+32 352 72 18	id=connection.guide role=button label=설정 가이드 actionable=True
+32 382 338 48	id=connection.details.save role=button label=연결 actionable=True
+32 446 293 18	role=staticText label=입력한 내용은 암호화되어 저장되며 다시 표시되지 않아요.
+157 74 87 20	role=staticText label=Nightscout heading=True
+16 62 44 44	id=BackButton role=button label=뒤로 actionable=True
+32 144 229 22	text=상태 lines=1
+310 148 52 18	text=연결 안 됨 lines=1
+44 227 314 20	lines=1
+44 227 314 20	text=https:// lines=1
+44 303 314 25	lines=1
+44 303 314 25	text=키 붙여 넣기 lines=1
+32 352 60 18	text=설정 가이드 lines=1
+185 394 32 25	text=연결 lines=1
+32 446 293 18	text=입력한 내용은 암호화되어 저장되며 다시 표시되지 않아요. lines=1
+157 74 87 20	text=Nightscout lines=1

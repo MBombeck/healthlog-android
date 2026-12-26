@@ -20,6 +20,6 @@ class InsightsDoors(
     val openCustomization: () -> Unit = {},
     /** The laboratory. */
     val openLabs: () -> Unit = {},
-    /** Opens the coach. Null as long as the app has none, and then nothing offers it. */
+    /** Opens the coach. Null while it is held back, and then nothing offers it. */
     val askCoach: (() -> Unit)? = null,
 )

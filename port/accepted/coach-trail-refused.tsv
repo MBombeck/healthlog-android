@@ -1,0 +1,88 @@
+# englishDark
+16 144 370 36	role=other label=You: How did I sleep?
+16 192 370 80	role=other label=Coach: You slept **7 h 10 min** on average over the last 30 days, a little more than in the month before.
+28 288 60 22	id=sources.aiAssistant role=button label=Sources and method actionable=True
+100 277 181 44	id=coach.trail.link role=button label=How this answer came about value=Expanded actionable=True
+28 325 221 14	role=staticText label=The trail could not be loaded right now.
+28 343 358 48	id=coach.trail.retry role=button label=Try again actionable=True
+16 814 370 52	id=coach.composer role=other
+32 830 302 20	id=coach.composer.field role=textField label=Ask me something … actionable=True
+338 818 44 44	id=coach.composer.mic role=button label=Dictate your question actionable=True
+145 90 112 20	role=staticText label=Ask the coach heading=True
+16 78 44 44	id=hl.sheet.close role=button label=Close actionable=True
+342 78 44 44	role=button label=Coach options actionable=True
+249 152 125 20	text=How did I sleep? lines=1
+28 200 322 64	text=You slept 7 h 10 min on average over the last 30 days, a little more than in the month before. lines=3
+42 292 46 14	text=Sources lines=1
+100 292 164 14	text=How this answer came about lines=1
+28 325 221 14	text=The trail could not be loaded right now. lines=1
+170 357 74 20	text=Try again lines=1
+32 830 302 20	lines=1
+32 830 302 20	text=Ask me something … lines=1
+145 90 112 20	text=Ask the coach lines=1
+# germanLargestFont
+16 144 370 51	role=other label=Du: Wie habe ich geschlafen?
+16 207 370 164	role=other label=Coach: You slept **7 h 10 min** on average over the last 30 days, a little more than in the month before.
+28 374 105 37	id=sources.aiAssistant role=button label=Quellen und Methode actionable=True
+28 411 335 44	id=coach.trail.link role=button label=So kam die Antwort zustande value=Ausgeklappt actionable=True
+28 459 358 61	role=staticText label=Der Weg ließ sich gerade nicht laden.
+28 524 358 48	id=coach.trail.retry role=button label=Erneut versuchen actionable=True
+16 807 370 59	id=coach.composer role=other
+32 819 302 35	id=coach.composer.field role=textField label=Frag mich etwas … actionable=True
+338 818 44 44	id=coach.composer.mic role=button label=Frage diktieren actionable=True
+139 90 125 20	role=staticText label=Frag den Coach heading=True
+16 78 44 44	id=hl.sheet.close role=button label=Schließen actionable=True
+322 78 64 44	role=button label=Coach-Optionen actionable=True
+54 152 320 35	text=Wie habe ich geschlafen? lines=1
+28 215 322 148	text=You slept 7 h 10 min on average over the last 30 days, a little more than in the month before. lines=4
+54 378 79 29	text=Quellen lines=1
+28 419 305 29	text=So kam die Antwort zustande lines=1
+28 459 358 61	text=Der Weg ließ sich gerade nicht laden. lines=2
+91 530 231 35	text=Erneut versuchen lines=1
+32 819 302 35	lines=1
+32 819 302 35	text=Frag mich etwas … lines=1
+139 90 125 20	text=Frag den Coach lines=1
+# germanLight
+16 144 370 36	role=other label=Du: Wie habe ich geschlafen?
+16 192 370 80	role=other label=Coach: You slept **7 h 10 min** on average over the last 30 days, a little more than in the month before.
+28 288 57 22	id=sources.aiAssistant role=button label=Quellen und Methode actionable=True
+97 277 182 44	id=coach.trail.link role=button label=So kam die Antwort zustande value=Ausgeklappt actionable=True
+28 325 210 14	role=staticText label=Der Weg ließ sich gerade nicht laden.
+28 343 358 48	id=coach.trail.retry role=button label=Erneut versuchen actionable=True
+16 814 370 52	id=coach.composer role=other
+32 830 302 20	id=coach.composer.field role=textField label=Frag mich etwas … actionable=True
+338 818 44 44	id=coach.composer.mic role=button label=Frage diktieren actionable=True
+139 90 125 20	role=staticText label=Frag den Coach heading=True
+16 78 44 44	id=hl.sheet.close role=button label=Schließen actionable=True
+342 78 44 44	role=button label=Coach-Optionen actionable=True
+179 152 195 20	text=Wie habe ich geschlafen? lines=1
+28 200 322 64	text=You slept 7 h 10 min on average over the last 30 days, a little more than in the month before. lines=3
+42 292 43 14	text=Quellen lines=1
+97 292 166 14	text=So kam die Antwort zustande lines=1
+28 325 210 14	text=Der Weg ließ sich gerade nicht laden. lines=1
+137 357 140 20	text=Erneut versuchen lines=1
+32 830 302 20	lines=1
+32 830 302 20	text=Frag mich etwas … lines=1
+139 90 125 20	text=Frag den Coach lines=1
+# koreanLight
+16 144 370 36	role=other label=나: How did I sleep?
+16 192 370 80	role=other label=코치: You slept **7 h 10 min** on average over the last 30 days, a little more than in the month before.
+28 286 36 26	id=sources.aiAssistant role=button label=출처 및 방법 actionable=True
+76 277 117 44	id=coach.trail.link role=button label=이 답변이 나온 과정 value=펼침 actionable=True
+28 325 189 18	role=staticText label=지금은 과정 기록을 불러올 수 없어요.
+28 347 358 48	id=coach.trail.retry role=button label=다시 시도 actionable=True
+16 814 370 52	id=coach.composer role=other
+32 828 302 25	id=coach.composer.field role=textField label=무엇이든 물어보세요 … actionable=True
+338 818 44 44	id=coach.composer.mic role=button label=음성으로 질문하기 actionable=True
+152 87 98 25	role=staticText label=코치에게 묻기 heading=True
+16 78 44 44	id=hl.sheet.close role=button label=닫기 actionable=True
+342 78 44 44	role=button label=코치 옵션 actionable=True
+249 152 125 20	text=How did I sleep? lines=1
+28 200 322 64	text=You slept 7 h 10 min on average over the last 30 days, a little more than in the month before. lines=3
+42 290 23 18	text=출처 lines=1
+76 290 100 18	text=이 답변이 나온 과정 lines=1
+28 325 189 18	text=지금은 과정 기록을 불러올 수 없어요. lines=1
+174 358 67 25	text=다시 시도 lines=1
+32 828 302 25	lines=1
+32 828 302 25	text=무엇이든 물어보세요 … lines=1
+152 87 98 25	text=코치에게 묻기 lines=1

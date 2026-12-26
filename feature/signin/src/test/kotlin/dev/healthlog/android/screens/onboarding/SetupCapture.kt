@@ -37,12 +37,12 @@ import dev.healthlog.android.stores.SetupFlowModel
 import dev.healthlog.android.stores.SetupStore
 import dev.healthlog.android.testing.capture.CaptureVariant
 import dev.healthlog.android.testing.capture.ScreenCapture
+import dev.healthlog.android.testing.server.testClient
 import dev.healthlog.android.util.AppEnvironment
 import dev.healthlog.android.util.HLError
 import dev.healthlog.android.util.InMemoryUserDefaults
 import kotlinx.coroutines.runBlocking
 import okhttp3.MediaType.Companion.toMediaType
-import okhttp3.OkHttpClient
 import okhttp3.Protocol
 import okhttp3.Response
 import okhttp3.ResponseBody.Companion.toResponseBody
@@ -64,7 +64,7 @@ class SetupCapture(variant: CaptureVariant) : ScreenCapture(variant) {
     private fun container(): AppContainer {
         val context = ApplicationProvider.getApplicationContext<Context>()
         val keychain = InMemoryKeychain(mapOf(KeychainKey.serverURL to "https://health.example.org", KeychainKey.userID to "user-1", KeychainKey.authToken to "bearer-1"))
-        val client = OkHttpClient.Builder().addInterceptor { chain ->
+        val client = testClient().addInterceptor { chain ->
             val request = chain.request()
             val data = answers["${request.method} ${request.url.encodedPath}"]
             val body = if (data == null) """{"data":null,"error":"refused","meta":{"errorCode":"setup.test"}}""" else """{"data":$data,"error":null}"""

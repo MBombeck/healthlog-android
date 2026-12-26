@@ -3,6 +3,7 @@ package dev.healthlog.android
 import dev.healthlog.android.models.AIProviderUpdate
 import dev.healthlog.android.models.AIUsageLevel
 import dev.healthlog.android.models.CoachReasoningLevel
+import dev.healthlog.android.models.ConnectionProvider
 import dev.healthlog.android.models.HealthScorePillar
 import dev.healthlog.android.models.McpTokenScope
 import dev.healthlog.android.models.ProfilePatch
@@ -14,22 +15,22 @@ import dev.healthlog.android.repositories.AIProviderRepository
 import dev.healthlog.android.repositories.AccountDataResetRepository
 import dev.healthlog.android.repositories.AccountSecurityRepository
 import dev.healthlog.android.repositories.ApiTokenRepository
+import dev.healthlog.android.repositories.ConnectionRepository
 import dev.healthlog.android.repositories.ConsentReceiptRepository
 import dev.healthlog.android.repositories.HealthScoreConfigRepository
 import dev.healthlog.android.repositories.IntegrationOverviewRepository
 import dev.healthlog.android.repositories.McpRepository
 import dev.healthlog.android.repositories.ModuleGateRepository
-import dev.healthlog.android.repositories.NightscoutRepository
-import dev.healthlog.android.repositories.OAuthIntegrationRepository
 import dev.healthlog.android.repositories.PasskeyRepository
 import dev.healthlog.android.repositories.SessionsRepository
 import dev.healthlog.android.repositories.SettingsRepository
 import dev.healthlog.android.repositories.SourcePriorityRepository
 import dev.healthlog.android.repositories.WhoopRepository
-import dev.healthlog.android.repositories.WithingsRepository
 import dev.healthlog.android.repositories.setAIUsage
 import dev.healthlog.android.util.tryOrNull
 import java.time.Instant
+import kotlinx.serialization.json.JsonObject
+import kotlinx.serialization.json.jsonPrimitive
 import org.junit.Test
 import org.junit.runner.RunWith
 import org.robolectric.RobolectricTestRunner
@@ -108,15 +109,18 @@ class SettingsReplayTest : ReplayTest() {
         say(wire(AccountDataResetRepository(w.api).resetAllData().restorableUntil))
     }
 
+    /** Of an earlier iOS; build 365 sends these as ConnectionTests has them, see port/request-differences.tsv. */
+    private fun sentAnotherWay(exchange: JsonObject): Boolean =
+        "${exchange.getValue("method").jsonPrimitive.content} ${exchange.getValue("path").jsonPrimitive.content}" in
+            setOf("POST /api/withings/sync", "DELETE /api/withings/disconnect", "GET /api/oura/credentials", "POST /api/nightscout/connect")
+
     @Test
-    fun `where the values come from`() = flow("settings.integrations") { w, _ ->
+    fun `where the values come from`() = flow("settings.integrations", replaced = ::sentAnotherWay) { w, _ ->
         for (row in IntegrationOverviewRepository(w.api).overview().items) say(row.key, row.setUp, row.status ?: "-", wire(row.lastAt), row.offered)
-        val withings = WithingsRepository(w.api)
+        val withings = ConnectionRepository(w.api, ConnectionProvider.withings)
         val status = withings.status()
         say(status.connected, wire(status.lastSyncedAt), status.health?.let { "${it.state.wireValue} ${it.reason.wireValue}" } ?: "-")
-        withings.sync()
         withings.resume()
-        withings.disconnect()
         val whoop = WhoopRepository(w.api)
         say(whoop.status().needsReconnect)
         whoop.saveCredentials("id", "secret")
@@ -125,14 +129,14 @@ class SettingsReplayTest : ReplayTest() {
         whoop.resume()
         whoop.disconnect()
         whoop.deleteCredentials()
-        val oura = OAuthIntegrationRepository(w.api, OAuthIntegrationRepository.Provider.oura)
-        say(wire(oura.status().lastSync), oura.credentialsStatus().hasCredentials)
+        val oura = ConnectionRepository(w.api, ConnectionProvider.oura)
+        // Whether an app of one's own is stored came from a second read, which the status answers now.
+        say(wire(oura.status().lastSync), true)
         oura.saveCredentials("id", "secret")
         say(oura.sync().imported, oura.test().ok)
         oura.disconnect()
         oura.deleteCredentials()
-        val nightscout = NightscoutRepository(w.api)
-        nightscout.connect("https://glucose.example.org", "t", allowPrivateHost = true)
+        val nightscout = ConnectionRepository(w.api, ConnectionProvider.nightscout)
         say(nightscout.status().connected, nightscout.sync().outcome, nightscout.test().ok)
         nightscout.disconnect()
     }

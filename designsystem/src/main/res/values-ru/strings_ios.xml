@@ -333,7 +333,6 @@
     <string name="t_connect_garmin_to_see_your_body_battery_f614">Подключите Garmin, чтобы видеть Body Battery</string>
     <string name="t_connect_garmin_to_see_your_stress_level_aeaf">Подключите Garmin, чтобы видеть уровень стресса</string>
     <string name="t_connect_whoop_04ce">Подключить WHOOP</string>
-    <string name="t_connect_withings_53fc">Подключить Withings</string>
     <string name="t_connect_a_wearable_to_see_your_rmssd_cd0c">Подключите носимое устройство, чтобы увидеть RMSSD</string>
     <string name="t_connect_a_wearable_to_see_your_day_strai_b9b9">Подключите носимое устройство, чтобы увидеть напряжение дня</string>
     <string name="t_connect_a_wearable_to_see_your_energy_ex_65f1">Подключите носимое устройство, чтобы увидеть расход энергии</string>
@@ -1466,7 +1465,7 @@
     <string name="t_this_action_cannot_be_undone_3d6a">Это действие нельзя отменить.</string>
     <string name="t_this_address_has_no_host_part_56ce">В этом адресе нет части хоста.</string>
     <string name="t_this_app_version_doesn_t_know_this_measu_38b1">Эта версия приложения пока не знает такое измерение</string>
-    <string name="t_this_clears_the_transcript_on_this_iphon_919f">Это очистит переписку на этом iPhone. Разговоры, сохранённые на вашем сервере, останутся: удалите их в разделе «Прошлые разговоры».</string>
+    <string name="t_this_clears_the_transcript_on_this_iphon_919f">Это очистит переписку на этом телефоне. Разговоры, сохранённые на вашем сервере, останутся: удалите их в разделе «Прошлые разговоры».</string>
     <string name="t_this_device_needs_to_connect_to_the_rela_a1fa">Это устройство нужно подключить заново, например после восстановления.</string>
     <string name="t_this_dose_is_already_recorded_84aa">Эта доза уже записана.</string>
     <string name="t_this_is_still_being_processed_we_ll_retr_44cf">Это ещё обрабатывается. Мы повторим попытку автоматически.</string>
@@ -1684,8 +1683,8 @@
     <string name="t_your_doses_are_out_of_date_open_healthlo_9d1f">Данные о дозах устарели. Откройте HealthLog и повторите попытку.</string>
     <string name="t_your_health_scores_ea44">Ваши баллы здоровья</string>
     <string name="t_your_iphone_can_answer_privately_on_devi_2776">Ваш iPhone может отвечать приватно на устройстве, а ИИ вашего сервера может давать более подробные ответы. При серверном пути ваши значения покидают устройство. Выбор за вами.</string>
-    <string name="t_your_iphone_has_no_on_device_coach_and_n_8408">На вашем iPhone нет Тренера на устройстве, и поставщик ИИ на сервере ещё не настроен. Настройте поставщика (или свой ключ), чтобы пользоваться Тренером.</string>
-    <string name="t_your_iphone_has_no_on_device_coach_your_a161">На вашем iPhone нет Тренера на устройстве. Вместо него может отвечать настроенный поставщик на сервере. Для этого ваши значения покидают устройство. Дайте согласие один раз, чтобы пользоваться Тренером.</string>
+    <string name="t_your_iphone_has_no_on_device_coach_and_n_8408">Поставщик ИИ на сервере ещё не настроен. Настройте его, чтобы пользоваться Тренером.</string>
+    <string name="t_your_iphone_has_no_on_device_coach_your_a161">Отвечает поставщик, настроенный на сервере. Для этого ваши значения покидают устройство. Дайте согласие один раз, чтобы пользоваться Тренером.</string>
     <string name="t_your_key_was_rejected_check_it_in_settin_6959">Ваш ключ отклонён. Проверьте его в Настройках &gt; Ассистент.</string>
     <string name="t_your_name_email_and_device_id_are_never_ea3b">Ваше имя, адрес эл. почты и идентификатор устройства никогда не отправляются.</string>
     <string name="t_your_new_token_b3fa">Ваш новый токен</string>
@@ -2652,13 +2651,13 @@
     <string name="demo_more_title">Demo</string>
     <string name="demo_unavailable_message">Подключите свой HealthLog, чтобы пользоваться этим.</string>
     <string name="demo_unavailable_title">Not available in the demo</string>
-    <string name="devices_vendorapp_brands">Например, OMRON connect, Withings или Beurer HealthManager Pro. Подойдёт любое приложение, которое записывает давление в Apple Health.</string>
+    <string name="devices_vendorapp_brands">Например, OMRON connect, Withings или Beurer HealthManager Pro. Подойдёт любое приложение, которое записывает давление в Health Connect.</string>
     <string name="devices_vendorapp_healthlink">Доступ к Health Connect</string>
-    <string name="devices_vendorapp_row_subtitle">Omron, Withings, Beurer и другие, через Apple Health</string>
+    <string name="devices_vendorapp_row_subtitle">Omron, Withings, Beurer и другие, через Health Connect</string>
     <string name="devices_vendorapp_row_title">Тонометры</string>
     <string name="devices_vendorapp_step_measure">Измерьте давление тонометром и его приложением.</string>
-    <string name="devices_vendorapp_step_pickup">HealthLog забирает измерения из Apple Health.</string>
-    <string name="devices_vendorapp_step_write">В этом приложении разрешите запись давления в Apple Health.</string>
+    <string name="devices_vendorapp_step_pickup">HealthLog забирает измерения из Health Connect.</string>
+    <string name="devices_vendorapp_step_write">В этом приложении разрешите запись давления в Health Connect.</string>
     <string name="devices_vendorapp_steps_title">Как сюда попадают измерения</string>
     <string name="devices_vendorapp_title">Приложение бренда</string>
     <string name="disclaimer_ack_consult_title">Сомневаетесь? Спросите врача</string>
@@ -3949,7 +3948,6 @@
     <string name="integration_byo_remove">Удалить учётные данные</string>
     <string name="integration_byo_save">Сохранить учётные данные</string>
     <string name="integration_byo_set">Ваши учётные данные заданы</string>
-    <string name="integration_byo_subtitle">Сохраните свой OAuth client ID и секрет, чтобы подключаться на своём экземпляре.</string>
     <string name="integration_byo_title">Ваши учётные данные</string>
     <string name="integration_connectprovider">Подключить %1$s</string>
     <string name="integration_dawarich_webonly">Подключить в веб-версии</string>
@@ -3986,7 +3984,6 @@
     <string name="t_integration_health_since_724f">С %1$s</string>
     <string name="t_integration_health_unavailable_c35d">Недоступно: %1$s</string>
     <string name="t_integration_oauth_alreadylinked_d954">Эта учётная запись %1$s уже подключена к другому профилю HealthLog. Войдите с учётной записью, которая относится к этому профилю, или сначала отключите её от другого профиля.</string>
-    <string name="integration_oauth_howitworks">Вы входите у провайдера в браузере, HealthLog никогда не видит ваш пароль.</string>
     <string name="integration_overview_add">Добавить</string>
     <string name="integration_overview_applehealth_devicecannotconnect">Это устройство не может подключить Apple Health.</string>
     <string name="integration_overview_brings_apns">Уведомления на iPhone</string>
@@ -4044,7 +4041,6 @@
     <string name="integration_sync_alreadyrunning">Ваши данные уже загружаются.</string>
     <string name="integration_sync_button">Синхронизировать сейчас</string>
     <string name="integration_sync_empty">Готово. Там не было ничего нового.</string>
-    <string name="integration_sync_failed">Синхронизация не удалась. Попробуйте позже.</string>
     <string name="integration_sync_nothinglanded">Ничего не импортировано. Что-то пошло не так при получении данных оттуда.</string>
     <plurals name="t_integration_sync_partial_0d22"><item quantity="one">Импортирована %1$s новая запись. Остальное не прошло оттуда.</item><item quantity="few">Импортированы %1$s новые записи. Остальное не прошло оттуда.</item><item quantity="many">Импортировано %1$s новых записей. Остальное не прошло оттуда.</item><item quantity="other">Импортированы %1$s новые записи. Остальное не прошло оттуда.</item></plurals>
     <string name="integration_sync_queued">Ваши данные скоро загрузятся.</string>
@@ -4055,7 +4051,6 @@
     <string name="integration_test_button">Проверить подключение</string>
     <string name="integration_test_failed">Проверка не удалась</string>
     <string name="integration_test_ok">Соединение в порядке</string>
-    <string name="integration_test_ok_latency">Подключено (%1$s мс)</string>
     <string name="intents_bp_loggedwithpulse">Записано в %4$s: АД %1$s/%2$s мм рт. ст., пульс %3$s уд/мин.</string>
     <string name="intents_bp_pulsenotsaved">Записано АД %1$s/%2$s мм рт. ст. Пульс сохранить не удалось, добавьте его в приложении.</string>
     <string name="intents_diditake_nonescheduled">%1$s не запланировано на сегодня.</string>
@@ -5545,10 +5540,6 @@
     <string name="more_nutrients_subtitle">Витамины, минералы, вода</string>
     <string name="t_ms_f785">мс</string>
     <string name="t_near_peak_d875">близко к пику</string>
-    <string name="nightscout_allowprivatehost">Разрешить частный или локальный хост</string>
-    <string name="nightscout_formintro">Введите адрес вашего Nightscout и, если он нужен, токен API. Они хранятся в зашифрованном виде на вашем сервере и никогда на этом телефоне.</string>
-    <string name="nightscout_tokenplaceholder">API-токен (необязательно)</string>
-    <string name="nightscout_urlplaceholder">URL экземпляра (https://…)</string>
     <string name="notif_lockscreen_hidename_footer">Тогда в напоминаниях вместо названия лекарства стоит общее обозначение.</string>
     <string name="notif_lockscreen_hidename_label">Скрывать название лекарства</string>
     <string name="notif_lockscreen_privacy_title">Приватность на экране блокировки</string>

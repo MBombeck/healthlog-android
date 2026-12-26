@@ -1,0 +1,47 @@
+# englishDark
+16 144 370 101	role=staticText label=Coach via your server heading=True
+16 261 370 64	role=staticText label=The provider configured on your server answers. For that, your values leave the device. Consent once to use the Coach.
+16 818 370 48	id=coach.source.commit role=button label=Consent and continue actionable=True
+145 90 112 20	role=staticText label=Ask the coach heading=True
+16 78 44 44	id=hl.sheet.close role=button label=Close actionable=True
+342 78 44 44	role=button label=Coach options actionable=True
+114 208 174 20	text=Coach via your server lines=1
+16 261 370 64	text=The provider configured on your server answers. For that, your values leave the device. Consent once to use the Coach. lines=3
+115 832 173 20	text=Consent and continue lines=1
+145 90 112 20	text=Ask the coach lines=1
+# germanLargestFont
+16 144 370 153	role=staticText label=Coach über deinen Server heading=True
+16 313 370 223	role=staticText label=Der auf deinem Server konfigurierte Anbieter antwortet. Dafür verlassen deine Werte das Gerät. Stimme einmalig zu, um den Coach zu nutzen.
+16 789 370 77	id=coach.source.commit role=button label=Zustimmen und fortfahren actionable=True
+139 90 125 20	role=staticText label=Frag den Coach heading=True
+16 78 44 44	id=hl.sheet.close role=button label=Schließen actionable=True
+322 78 64 44	role=button label=Coach-Optionen actionable=True
+32 208 338 72	text=Coach über deinen Server lines=2
+16 313 370 223	text=Der auf deinem Server konfigurierte Anbieter antwortet. Dafür verlassen deine Werte das Gerät. Stimme einmalig zu, um den Coach zu nutzen. lines=6
+32 793 338 69	text=Zustimmen und fortfahren
+98 793 149 35	text=Zustimmen lines=1
+254 793 50 35	text=und lines=1
+135 827 131 35	text=fortfahren lines=1
+139 90 125 20	text=Frag den Coach lines=1
+# germanLight
+16 144 370 101	role=staticText label=Coach über deinen Server heading=True
+16 261 370 86	role=staticText label=Der auf deinem Server konfigurierte Anbieter antwortet. Dafür verlassen deine Werte das Gerät. Stimme einmalig zu, um den Coach zu nutzen.
+16 818 370 48	id=coach.source.commit role=button label=Zustimmen und fortfahren actionable=True
+139 90 125 20	role=staticText label=Frag den Coach heading=True
+16 78 44 44	id=hl.sheet.close role=button label=Schließen actionable=True
+342 78 44 44	role=button label=Coach-Optionen actionable=True
+98 208 206 20	text=Coach über deinen Server lines=1
+16 261 370 86	text=Der auf deinem Server konfigurierte Anbieter antwortet. Dafür verlassen deine Werte das Gerät. Stimme einmalig zu, um den Coach zu nutzen. lines=4
+98 832 206 20	text=Zustimmen und fortfahren lines=1
+139 90 125 20	text=Frag den Coach lines=1
+# koreanLight
+16 144 370 105	role=staticText label=서버를 통한 코치 heading=True
+16 265 370 69	role=staticText label=서버에 설정된 제공자가 답해요. 이 경우 내 수치가 기기 밖으로 전송돼요. 코치를 사용하려면 한 번 동의해 주세요.
+16 818 370 48	id=coach.source.commit role=button label=동의하고 계속 actionable=True
+152 87 98 25	role=staticText label=코치에게 묻기 heading=True
+16 78 44 44	id=hl.sheet.close role=button label=닫기 actionable=True
+342 78 44 44	role=button label=코치 옵션 actionable=True
+142 208 118 25	text=서버를 통한 코치 lines=1
+16 265 370 69	text=서버에 설정된 제공자가 답해요. 이 경우 내 수치가 기기 밖으로 전송돼요. 코치를 사용하려면 한 번 동의해 주세요. lines=3
+152 830 98 25	text=동의하고 계속 lines=1
+152 87 98 25	text=코치에게 묻기 lines=1

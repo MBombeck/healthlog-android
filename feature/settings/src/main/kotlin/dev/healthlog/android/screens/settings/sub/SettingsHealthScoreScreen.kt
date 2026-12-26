@@ -25,6 +25,7 @@ import dev.healthlog.android.designsystem.HlConfirmBar
 import dev.healthlog.android.designsystem.Label
 import dev.healthlog.android.designsystem.Text
 import dev.healthlog.android.designsystem.localizedString
+import dev.healthlog.android.designsystem.rememberAskingBack
 import dev.healthlog.android.designsystem.rememberPageStore
 import dev.healthlog.android.medicalsources.MedicalSourceTopic
 import dev.healthlog.android.repositories.HealthScoreConfigRepository
@@ -52,7 +53,7 @@ fun SettingsHealthScoreScreen(container: AppContainer, onBack: () -> Unit) {
         }
     }
     HLNavigationPage(
-        onBack, title = localizedString("Health Score"), trailing = { HlConfirmBar(save, identifier = "settings.healthScore.save", hidesUntilChanged = true) },
+        rememberAskingBack(save, onBack), title = localizedString("Health Score"), trailing = { HlConfirmBar(save, identifier = "settings.healthScore.save", hidesUntilChanged = true) },
     ) {
         HLPage {
             when {

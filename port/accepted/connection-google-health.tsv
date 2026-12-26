@@ -1,0 +1,90 @@
+# englishDark
+32 145 195 18	role=staticText label=Status heading=True
+251 144 119 22	role=other label=Not connected
+32 191 338 30	role=staticText label=Register an app of your own with Google Health and enter what it gives you.
+32 249 338 38	id=connection.ownApp.returnAddress role=staticText label=https://health.example.org/api/google-health/callback
+44 328 314 20	id=integration.byo.clientId role=textField label=Client ID actionable=True
+44 400 314 20	id=integration.byo.clientSecret role=secureTextField label=Client secret actionable=True
+32 445 83 14	id=connection.guide role=button label=Setup guide actionable=True
+32 471 338 48	id=integration.byo.save role=button label=Save credentials actionable=True
+32 535 337 14	role=staticText label=What you enter is stored encrypted and never shown again.
+145 74 113 20	role=staticText label=Google Health heading=True
+16 62 44 44	id=BackButton role=button label=Back actionable=True
+32 145 195 18	text=Status lines=1
+276 148 86 14	text=Not connected lines=1
+32 191 338 30	text=Register an app of your own with Google Health and enter what it gives you. lines=2
+32 249 338 38	text=https:​/​/​health.​example.​org/​api/​google-​health/​callback lines=2
+44 328 314 20	lines=1
+44 400 314 20	lines=1
+32 445 71 14	text=Setup guide lines=1
+136 485 131 20	text=Save credentials lines=1
+32 535 337 14	text=What you enter is stored encrypted and never shown again. lines=1
+145 74 113 20	text=Google Health lines=1
+# germanLargestFont
+32 144 79 32	role=staticText label=Status heading=True
+32 184 228 37	role=other label=Nicht verbunden
+32 245 338 93	role=staticText label=Registriere bei Google Health eine eigene App und trage ein, was du dafür bekommst.
+32 413 338 68	id=connection.ownApp.returnAddress role=staticText label=https://health.example.org/api/google-health/callback
+44 536 314 35	id=integration.byo.clientId role=textField label=Client-ID actionable=True
+44 637 314 35	id=integration.byo.clientSecret role=secureTextField label=Client-Secret actionable=True
+32 696 261 29	id=connection.guide role=button label=Einrichtungsanleitung actionable=True
+32 736 338 77	id=integration.byo.save role=button label=Zugangsdaten speichern actionable=True
+32 830 338 93	role=staticText label=Deine Angaben werden verschlüsselt gespeichert und nie wieder angezeigt.
+145 74 113 20	role=staticText label=Google Health heading=True
+16 62 44 44	id=BackButton role=button label=Zurück actionable=True
+32 144 79 32	text=Status lines=1
+70 188 181 29	text=Nicht verbunden lines=1
+32 245 338 93	text=Registriere bei Google Health eine eigene App und trage ein, was du dafür bekommst. lines=3
+32 413 338 68	text=https:​/​/​health.​example.​org/​api/​google-​health/​callback lines=2
+44 536 314 35	lines=1
+44 637 314 35	lines=1
+32 696 240 29	text=Einrichtungsanleitung lines=1
+48 740 306 69	text=Zugangsdaten speichern
+106 740 190 35	text=Zugangsdaten lines=1
+136 775 130 35	text=speichern lines=1
+32 830 338 93	text=Deine Angaben werden verschlüsselt gespeichert und nie wieder angezeigt. lines=3
+145 74 113 20	text=Google Health lines=1
+# germanLight
+32 145 183 18	role=staticText label=Status heading=True
+239 144 131 22	role=other label=Nicht verbunden
+32 191 338 30	role=staticText label=Registriere bei Google Health eine eigene App und trage ein, was du dafür bekommst.
+32 249 338 38	id=connection.ownApp.returnAddress role=staticText label=https://health.example.org/api/google-health/callback
+44 328 314 20	id=integration.byo.clientId role=textField label=Client-ID actionable=True
+44 400 314 20	id=integration.byo.clientSecret role=secureTextField label=Client-Secret actionable=True
+32 445 140 14	id=connection.guide role=button label=Einrichtungsanleitung actionable=True
+32 471 338 48	id=integration.byo.save role=button label=Zugangsdaten speichern actionable=True
+32 535 338 30	role=staticText label=Deine Angaben werden verschlüsselt gespeichert und nie wieder angezeigt.
+145 74 113 20	role=staticText label=Google Health heading=True
+16 62 44 44	id=BackButton role=button label=Zurück actionable=True
+32 145 183 18	text=Status lines=1
+264 148 98 14	text=Nicht verbunden lines=1
+32 191 338 30	text=Registriere bei Google Health eine eigene App und trage ein, was du dafür bekommst. lines=2
+32 249 338 38	text=https:​/​/​health.​example.​org/​api/​google-​health/​callback lines=2
+44 328 314 20	lines=1
+44 400 314 20	lines=1
+32 445 128 14	text=Einrichtungsanleitung lines=1
+102 485 198 20	text=Zugangsdaten speichern lines=1
+32 535 338 30	text=Deine Angaben werden verschlüsselt gespeichert und nie wieder angezeigt. lines=2
+145 74 113 20	text=Google Health lines=1
+# koreanLight
+32 144 229 22	role=staticText label=상태 heading=True
+285 144 85 26	role=other label=연결 안 됨
+32 195 317 18	role=staticText label=Google Health에 직접 앱을 등록하고 받은 정보를 입력하세요.
+32 245 338 38	id=connection.ownApp.returnAddress role=staticText label=https://health.example.org/api/google-health/callback
+44 327 314 20	id=integration.byo.clientId role=textField label=클라이언트 ID actionable=True
+44 403 314 20	id=integration.byo.clientSecret role=secureTextField label=클라이언트 시크릿 actionable=True
+32 447 72 18	id=connection.guide role=button label=설정 가이드 actionable=True
+32 477 338 48	id=integration.byo.save role=button label=자격 증명 저장 actionable=True
+32 541 293 18	role=staticText label=입력한 내용은 암호화되어 저장되며 다시 표시되지 않아요.
+145 74 113 20	role=staticText label=Google Health heading=True
+16 62 44 44	id=BackButton role=button label=뒤로 actionable=True
+32 144 229 22	text=상태 lines=1
+310 148 52 18	text=연결 안 됨 lines=1
+32 195 317 18	text=Google Health에 직접 앱을 등록하고 받은 정보를 입력하세요. lines=1
+32 245 338 38	text=https:​/​/​health.​example.​org/​api/​google-​health/​callback lines=2
+44 327 314 20	lines=1
+44 403 314 20	lines=1
+32 447 60 18	text=설정 가이드 lines=1
+150 489 102 25	text=자격 증명 저장 lines=1
+32 541 293 18	text=입력한 내용은 암호화되어 저장되며 다시 표시되지 않아요. lines=1
+145 74 113 20	text=Google Health lines=1

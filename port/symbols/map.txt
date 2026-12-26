@@ -4,6 +4,9 @@
 # how much room the symbol takes on iOS, so the text beside it stays in place.
 # After a change: build.py (and measure.swift on a Mac for a new name).
 # Android names no brand for it; the fingerprint is what its own dialogs show.
+1.circle | counter_1
+2.circle | counter_2
+3.circle | counter_3
 archivebox | inventory_2
 arrow.clockwise | refresh
 arrow.clockwise.circle | change_circle
@@ -390,6 +393,7 @@ line.3.horizontal.decrease.circle.fill | filter_list
 lock | lock
 medal | military_tech
 message | chat_bubble
+mic | mic
 mic.fill | mic | fill
 mic.slash.fill | mic_off | fill
 moon.stars.fill | moon_stars | fill

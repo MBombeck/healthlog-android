@@ -90,11 +90,11 @@ class SettingsPageStateTest(private val variant: CaptureVariant) : ScreenCapture
 
     @Test
     fun `credentials of an app of one's own are still there after another tab`() =
-        credentials(IntegrationRoute.polar, listOf("integration.byo.clientId", "integration.byo.clientSecret"))
+        credentials(IntegrationRoute.googleHealth, listOf("integration.byo.clientId", "integration.byo.clientSecret"))
 
     @Test
     fun `the address of a Nightscout is still there after another tab`() =
-        credentials(IntegrationRoute.nightscout, listOf("settings.nightscout.urlField", "settings.nightscout.tokenField"))
+        credentials(IntegrationRoute.nightscout, listOf("connection.field.address", "connection.field.key"))
 
     private fun credentials(service: IntegrationRoute, tags: List<String>) = page(SettingsIntegrationRoute(service), SettingsWorld()) {
         for (tag in tags) type(tag, "example")

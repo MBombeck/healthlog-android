@@ -6,7 +6,7 @@
 32 366 338 44	id=settings.integrations.polarRow role=button label=Not connected actionable=True
 32 426 338 44	id=settings.integrations.stravaRow role=button label=Not connected actionable=True
 32 486 338 44	id=settings.integrations.nightscoutRow role=button label=Not connected actionable=True
-32 546 338 44	id=settings.integrations.dawarichRow role=staticText label=Connected
+32 546 338 44	id=settings.integrations.dawarichRow role=button label=Connected actionable=True
 16 622 370 215	id=settings.integrations.fitbitRemovalNotice role=other
 32 651 270 20	role=staticText label=Fitbit heading=True
 326 638 44 44	id=integration.fitbit.removalNotice.dismiss role=button label=Close actionable=True
@@ -43,7 +43,7 @@
 32 598 338 117	id=settings.integrations.polarRow role=button label=Nicht verbunden actionable=True
 32 731 338 117	id=settings.integrations.stravaRow role=button label=Nicht verbunden actionable=True
 32 863 338 117	id=settings.integrations.nightscoutRow role=button label=Nicht verbunden actionable=True
-32 996 338 116	id=settings.integrations.dawarichRow role=staticText label=Verbunden
+32 996 338 116	id=settings.integrations.dawarichRow role=button label=Verbunden actionable=True
 16 1144 370 537	id=settings.integrations.fitbitRemovalNotice role=other
 32 1160 68 35	role=staticText label=Fitbit heading=True
 32 1202 64 64	id=integration.fitbit.removalNotice.dismiss role=button label=Schließen actionable=True
@@ -80,7 +80,7 @@
 32 366 338 44	id=settings.integrations.polarRow role=button label=Nicht verbunden actionable=True
 32 426 338 44	id=settings.integrations.stravaRow role=button label=Nicht verbunden actionable=True
 32 486 338 44	id=settings.integrations.nightscoutRow role=button label=Nicht verbunden actionable=True
-32 546 338 44	id=settings.integrations.dawarichRow role=staticText label=Verbunden
+32 546 338 44	id=settings.integrations.dawarichRow role=button label=Verbunden actionable=True
 16 622 370 235	id=settings.integrations.fitbitRemovalNotice role=other
 32 651 270 20	role=staticText label=Fitbit heading=True
 326 638 44 44	id=integration.fitbit.removalNotice.dismiss role=button label=Schließen actionable=True
@@ -117,7 +117,7 @@
 32 370 338 44	id=settings.integrations.polarRow role=button label=연결 안 됨 actionable=True
 32 430 338 44	id=settings.integrations.stravaRow role=button label=연결 안 됨 actionable=True
 32 490 338 44	id=settings.integrations.nightscoutRow role=button label=연결 안 됨 actionable=True
-32 550 338 44	id=settings.integrations.dawarichRow role=staticText label=연결됨
+32 550 338 44	id=settings.integrations.dawarichRow role=button label=연결됨 actionable=True
 16 626 370 210	id=settings.integrations.fitbitRemovalNotice role=other
 32 655 270 20	role=staticText label=Fitbit heading=True
 326 642 44 44	id=integration.fitbit.removalNotice.dismiss role=button label=닫기 actionable=True

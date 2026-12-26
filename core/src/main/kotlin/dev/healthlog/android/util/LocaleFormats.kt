@@ -51,7 +51,7 @@ interface LocaleFormats {
     /** "2, 3 or 5", for what is a choice: `.list(type: .or)`. */
     fun orList(items: List<String>, locale: Locale): String
 
-    enum class DurationUnit { years, months, hours, minutes, seconds }
+    enum class DurationUnit { years, months, days, hours, minutes, seconds }
 
     companion object {
         @Volatile

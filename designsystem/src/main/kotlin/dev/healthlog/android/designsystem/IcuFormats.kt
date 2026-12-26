@@ -154,6 +154,7 @@ object IcuFormats : LocaleFormats {
         val measure = when (unit) {
             LocaleFormats.DurationUnit.years -> MeasureUnit.YEAR
             LocaleFormats.DurationUnit.months -> MeasureUnit.MONTH
+            LocaleFormats.DurationUnit.days -> MeasureUnit.DAY
             LocaleFormats.DurationUnit.hours -> MeasureUnit.HOUR
             LocaleFormats.DurationUnit.minutes -> MeasureUnit.MINUTE
             LocaleFormats.DurationUnit.seconds -> MeasureUnit.SECOND

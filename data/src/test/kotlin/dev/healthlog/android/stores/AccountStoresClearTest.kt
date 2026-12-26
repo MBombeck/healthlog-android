@@ -5,6 +5,8 @@ import dev.healthlog.android.Answer
 import dev.healthlog.android.TestServer
 import dev.healthlog.android.World
 import dev.healthlog.android.models.AIProvider
+import dev.healthlog.android.models.ConnectionDraft
+import dev.healthlog.android.models.ConnectionProvider
 import dev.healthlog.android.models.HealthScorePillar
 import dev.healthlog.android.models.McpTokenScope
 import dev.healthlog.android.models.auth.MfaDisableRequestBody
@@ -12,15 +14,13 @@ import dev.healthlog.android.repositories.AIProviderRepository
 import dev.healthlog.android.repositories.AccountSecurityRepository
 import dev.healthlog.android.repositories.ApiTokenRepository
 import dev.healthlog.android.repositories.AvatarRepository
+import dev.healthlog.android.repositories.ConnectionRepository
 import dev.healthlog.android.repositories.HealthScoreConfigRepository
 import dev.healthlog.android.repositories.McpRepository
-import dev.healthlog.android.repositories.NightscoutRepository
-import dev.healthlog.android.repositories.OAuthIntegrationRepository
 import dev.healthlog.android.repositories.PasskeyRepository
 import dev.healthlog.android.repositories.SessionsRepository
 import dev.healthlog.android.repositories.SourcePriorityRepository
 import dev.healthlog.android.repositories.WhoopRepository
-import dev.healthlog.android.repositories.WithingsRepository
 import dev.healthlog.android.services.AIConsentStore
 import dev.healthlog.android.services.ImportService
 import dev.healthlog.android.services.StepUpElevationService
@@ -239,46 +239,59 @@ class AccountStoresClearTest {
     }
 
     @Test
-    fun oAuthIntegrationStores() {
+    fun connectionStores() {
         answers(
             "GET /api/fitbit/status" to """{"connected":true}""",
-            "GET /api/fitbit/credentials" to """{"hasCredentials":true}""",
             "GET /api/integrations/status" to """{"integrations":[{"integration":"fitbit","retirement":{"endsOn":"2026-09-30","ended":false}}],"fitbitRemovalNotice":true}""",
         )
+        val counter = "counts the sign-outs and the connections, the clear itself moves it"
         assertClearsEverything(
-            create = { FitbitIntegrationStore(OAuthIntegrationRepository(api, OAuthIntegrationRepository.Provider.fitbit)) },
+            create = { ConnectionStore(ConnectionRepository(api, ConnectionProvider.fitbit)) },
             fill = {
                 onMain {
                     it.loadStatus()
-                    it.loadCredentialsStatus()
                     it.disconnect()
                 }
             },
             clear = { it.clearOnLogout() },
             kept = mapOf(
-                "isWorking" to running, "lastTestResult" to "Fitbit has no test, the store of Polar below fills it", "syncState" to "the same",
+                "isWorking" to running, "session" to counter, "connection" to counter, "lastTestResult" to "Fitbit has no test, that of Dawarich below fills it",
+                "syncState" to "the same", "places" to "the same", "chosenHomeID" to "the same", "draft" to "the same", "signInLeftNothing" to "filled below",
             ),
         )
         answers(
-            "GET /api/polar/status" to """{"connected":true}""",
-            "POST /api/polar/test" to """{"ok":true,"latencyMs":12}""",
-            "POST /api/polar/sync" to """{"imported":3,"outcome":"success"}""",
+            "GET /api/dawarich/status" to """{"connected":true}""",
+            "GET /api/dawarich/places" to """{"places":[{"id":7,"name":"Home"}]}""",
+            "PATCH /api/dawarich/settings" to """{"homePlaceId":7}""",
+            "POST /api/dawarich/sync" to """{"enqueued":true}""",
         )
+        val dawarich = "of Fitbit alone, filled above"
         assertClearsEverything(
-            create = { PolarIntegrationStore(OAuthIntegrationRepository(api, OAuthIntegrationRepository.Provider.polar)) },
+            create = { ConnectionStore(ConnectionRepository(api, ConnectionProvider.dawarich)) },
             fill = {
                 onMain {
                     it.syncNow()
+                    it.loadPlaces()
+                    it.saveHome(placeID = 7)
+                    it.draft = ConnectionDraft(address = "https://place.example.org")
                     it.testConnection()
-                    it.disconnect()
                 }
             },
             clear = { it.clearOnLogout() },
             kept = mapOf(
-                "isWorking" to running, "credentials" to "filled above", "retirement" to "of Fitbit alone, filled above", "fitbitListed" to "the same",
-                "showsRemovalNotice" to "the same",
+                "isWorking" to running, "session" to counter, "connection" to counter, "retirement" to dawarich, "fitbitListed" to dawarich,
+                "showsRemovalNotice" to dawarich, "lastTestResult" to "a refused test leaves none; checked below", "signInLeftNothing" to "of a sign-in; checked below",
             ),
         )
+        answers("GET /api/oura/status" to """{"connected":false,"available":true}""", "POST /api/oura/test" to """{"ok":true,"latencyMs":12}""")
+        val oura = ConnectionStore(ConnectionRepository(api, ConnectionProvider.oura))
+        onMain {
+            oura.testConnection()
+            oura.signIn(server.baseURL)
+        }
+        assertEquals(true to true, oura.lastTestResult?.ok to oura.signInLeftNothing)
+        oura.clearOnLogout()
+        assertEquals(null to false, oura.lastTestResult?.ok to oura.signInLeftNothing)
     }
 
     @Test
@@ -303,43 +316,6 @@ class AccountStoresClearTest {
         assertEquals(true, store.lastTestResult?.ok)
         store.clearOnLogout()
         assertEquals(null, store.lastTestResult)
-    }
-
-    @Test
-    fun withingsIntegrationStore() {
-        answers("GET /api/withings/status" to """{"connected":true}""")
-        assertClearsEverything(
-            create = { WithingsIntegrationStore(WithingsRepository(api)) },
-            fill = {
-                onMain {
-                    it.loadStatus()
-                    it.disconnect()
-                }
-            },
-            clear = { it.clearOnLogout() },
-            kept = mapOf("isWorking" to running),
-        )
-    }
-
-    @Test
-    fun nightscoutIntegrationStore() {
-        answers(
-            "GET /api/nightscout/status" to """{"connected":true}""",
-            "POST /api/nightscout/test" to """{"ok":false}""",
-            "POST /api/nightscout/sync" to """{"imported":0,"outcome":"empty"}""",
-        )
-        assertClearsEverything(
-            create = { NightscoutIntegrationStore(NightscoutRepository(api)) },
-            fill = {
-                onMain {
-                    it.syncNow()
-                    it.testConnection()
-                    it.disconnect()
-                }
-            },
-            clear = { it.clearOnLogout() },
-            kept = mapOf("isWorking" to running),
-        )
     }
 
     @Test

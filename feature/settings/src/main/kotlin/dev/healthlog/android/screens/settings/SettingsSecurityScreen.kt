@@ -13,7 +13,6 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalUriHandler
 import androidx.compose.ui.platform.testTag
-import dev.healthlog.android.designsystem.Font
 import dev.healthlog.android.designsystem.HLButton
 import dev.healthlog.android.designsystem.HLCard
 import dev.healthlog.android.designsystem.HLCardLayout
@@ -27,6 +26,7 @@ import dev.healthlog.android.designsystem.LocalNavigationPath
 import dev.healthlog.android.designsystem.ProgressView
 import dev.healthlog.android.designsystem.Sheet
 import dev.healthlog.android.designsystem.Text
+import dev.healthlog.android.designsystem.font
 import dev.healthlog.android.designsystem.localizedString
 import dev.healthlog.android.models.auth.MfaStatus
 import dev.healthlog.android.stores.AccountSecurityStore
@@ -85,7 +85,7 @@ private fun TwoFactorContent(container: AppContainer, store: AccountSecurityStor
     }
     is AccountSecurityStore.TwoFactorState.Unavailable -> WebSecurityRow(container, "settings.security.webLink")
     is AccountSecurityStore.TwoFactorState.Failed -> {
-        RedLine(state.message, Modifier.testTag("settings.security.twoFactorNote"), Font.hlSubhead)
+        RedLine(state.message, Modifier.testTag("settings.security.twoFactorNote"), HLTextRole.prose.font)
         HLButton(localizedString("settings.security.twoFactor.retry"), variant = HLButton.Variant.secondary) { Task { store.loadTwoFactor() } }
     }
     is AccountSecurityStore.TwoFactorState.Loaded -> Unit

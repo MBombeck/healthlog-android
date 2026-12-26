@@ -7,7 +7,7 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.runtime.snapshots.SnapshotStateList
-import androidx.compose.ui.platform.LocalUriHandler
+import androidx.compose.runtime.staticCompositionLocalOf
 import dev.healthlog.android.designsystem.HLNavigationPage
 import dev.healthlog.android.designsystem.HLPage
 import dev.healthlog.android.designsystem.HLSkeleton
@@ -19,7 +19,7 @@ import dev.healthlog.android.models.MetricKind
 import dev.healthlog.android.models.ModuleKey
 import dev.healthlog.android.models.RelatedLink
 import dev.healthlog.android.screens.HealthRecordRoutes
-import dev.healthlog.android.screens.WellbeingDestinations
+import dev.healthlog.android.screens.coach.CoachLaunch
 import dev.healthlog.android.screens.insights.CorrelationPair
 import dev.healthlog.android.screens.insights.CorrelationsPanel
 import dev.healthlog.android.screens.insights.InsightsContainerScreen
@@ -40,8 +40,8 @@ import dev.healthlog.android.screens.insights.sub.InsightsSpecialPageInfo
 import dev.healthlog.android.screens.insights.sub.SleepHypnogramScreen
 import dev.healthlog.android.screens.insights.sub.SleepHypnogramServices
 import dev.healthlog.android.screens.insights.sub.SleepNightSource
-import dev.healthlog.android.screens.settings.WebArea
 import dev.healthlog.android.screens.settings.open
+import dev.healthlog.android.services.AIMode
 import dev.healthlog.android.stores.AppContainer
 import dev.healthlog.android.stores.AppRouter
 import dev.healthlog.android.stores.AuthStore
@@ -52,14 +52,17 @@ import dev.healthlog.android.stores.MedicationDetailRoute
 import dev.healthlog.android.stores.MoreRoute
 import dev.healthlog.android.stores.SettingsRoute
 import dev.healthlog.android.stores.WellbeingRoute
+import dev.healthlog.android.stores.aiMode
 import dev.healthlog.android.stores.load
 import dev.healthlog.android.stores.openSettings
+import dev.healthlog.android.stores.openShareWithDoctor
 
 /** The insights with what they show from other modules. iOS takes these ways from the environment. */
 @Composable
 internal fun InsightsTab(container: AppContainer, record: HealthRecordRoutes, logMeasurement: (MetricKind?) -> Unit) {
     val router = container.appRouter
     val path = router.insightsPath
+    val askCoach = askCoach(container)
     InsightsContainerScreen(
         container,
         insightsDoors(container),
@@ -71,14 +74,14 @@ internal fun InsightsTab(container: AppContainer, record: HealthRecordRoutes, lo
                     InsightsMoodPage(
                         container, onBack = null, onShowFullHistory = { path += WellbeingRoute.moodHistory }, onLogMood = { router.requestMoodQuickEntry() },
                         onCustomize = { path += SettingsRoute.insightsCustomization },
-                        correlation = panel?.let { { CorrelationsPanel(it) } }, info = InsightsSpecialPageInfo.mood(showsCorrelation = panel != null),
+                        correlation = panel?.let { { CorrelationsPanel(it, askCoach) } }, onAskCoach = askCoach, info = InsightsSpecialPageInfo.mood(showsCorrelation = panel != null),
                     )
                 }
                 InsightsSpecialPage.medications -> {
                     val panel = correlation(container, CorrelationPair.bpMedication)
                     InsightsMedicationsPage(
                         container, onOpen = { path += MedicationDetailRoute(it.id) }, onAdd = { router.selectedTab = AppRouter.TabIdentifier.meds },
-                        info = InsightsSpecialPageInfo.medications(showsCorrelation = panel != null), correlation = panel?.let { { CorrelationsPanel(it) } },
+                        info = InsightsSpecialPageInfo.medications(showsCorrelation = panel != null), correlation = panel?.let { { CorrelationsPanel(it, askCoach) } }, onAskCoach = askCoach,
                     )
                 }
                 InsightsSpecialPage.ecg -> InsightsEcgPage(container.overview.ecgStore, open = { path += InsightsPageRoute.EcgRecording(it.id) })
@@ -137,7 +140,6 @@ internal fun MetricPage(
 private fun metricRoutes(
     kind: MetricKind, container: AppContainer, path: SnapshotStateList<Any>, record: HealthRecordRoutes, logMeasurement: (MetricKind?) -> Unit, onBack: (() -> Unit)? = null,
 ): InsightsMetricRoutes {
-    val openURL = LocalUriHandler.current
     return InsightsMetricRoutes(
         onBack = onBack,
         openMeasurements = { path += MeasurementListRoute(kind) },
@@ -151,8 +153,8 @@ private fun metricRoutes(
         },
         openPage = { path += it },
         logReading = { logMeasurement(kind) },
-        // Sharing with a doctor is still a page of the browser.
-        openReport = { openURL.open(WebArea.shareWithDoctor, container.configuredServer) }.takeIf { container.moduleGate.isEnabled(ModuleKey.doctorReport) },
+        openReport = { container.appRouter.openShareWithDoctor() }.takeIf { container.moduleGate.isEnabled(ModuleKey.doctorReport) },
+        askCoach = askCoach(container),
     )
 }
 
@@ -163,6 +165,7 @@ private fun correlation(container: AppContainer, pair: CorrelationPair): Correla
 @Composable
 internal fun insightsDoors(container: AppContainer): InsightsDoors {
     val router = container.appRouter
+    val askCoach = askCoach(container)
     // From the page of a score on the start page too: the pages behind it stand on the stack of the insights.
     val push = { route: Any ->
         router.selectedTab = AppRouter.TabIdentifier.insights
@@ -181,8 +184,17 @@ internal fun insightsDoors(container: AppContainer): InsightsDoors {
             router.morePath.clear()
             router.morePath += MoreRoute.labs
         },
+        askCoach = askCoach?.let { ask -> { ask(CoachLaunch()) } },
     )
 }
+
+/** Opens the sheet of the coach, which the shell has. */
+internal val LocalAskCoach = staticCompositionLocalOf<(CoachLaunch) -> Unit> { {} }
+
+/** Null while the coach is held back, and then no page offers it. */
+@Composable
+private fun askCoach(container: AppContainer): ((CoachLaunch) -> Unit)? =
+    LocalAskCoach.current.takeIf { container.aiMode != AIMode.none && container.overview.offersCoach }
 
 /** The page of a score over the start page, as on iOS a sheet. */
 @Composable

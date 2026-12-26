@@ -4,7 +4,6 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.testTag
-import dev.healthlog.android.designsystem.PinToHomeContextMenu
 import dev.healthlog.android.designsystem.HLCard
 import dev.healthlog.android.designsystem.HLCardLayout
 import dev.healthlog.android.designsystem.HLColor
@@ -18,6 +17,7 @@ import dev.healthlog.android.designsystem.HLStatGrid
 import dev.healthlog.android.designsystem.HLTabHeader
 import dev.healthlog.android.designsystem.HLTabHeaderAction
 import dev.healthlog.android.designsystem.HLTabHeaderActions
+import dev.healthlog.android.designsystem.PinToHomeContextMenu
 import dev.healthlog.android.designsystem.Sheet
 import dev.healthlog.android.designsystem.localizedString
 import dev.healthlog.android.designsystem.month
@@ -42,6 +42,7 @@ import dev.healthlog.android.screens.charts.HeroStrip
 import dev.healthlog.android.screens.charts.MetricChartMath
 import dev.healthlog.android.screens.charts.MetricPeriodSummary
 import dev.healthlog.android.screens.charts.StatsRow
+import dev.healthlog.android.screens.coach.CoachLaunch
 import dev.healthlog.android.screens.dashboard.displayName
 import dev.healthlog.android.screens.insights.sub.DeviceRecoveryPresentation
 import dev.healthlog.android.screens.insights.sub.EcgPresentation
@@ -51,6 +52,8 @@ import dev.healthlog.android.screens.insights.sub.IntradayVitalBlock
 import dev.healthlog.android.screens.insights.sub.SameTimeBaselineBlock
 import dev.healthlog.android.screens.insights.sub.SleepInsightsBlock
 import dev.healthlog.android.screens.mood.filter
+import dev.healthlog.android.services.ai.CoachLaunchScope
+import dev.healthlog.android.services.ai.coachScopeSource
 import dev.healthlog.android.stores.ChartDetailRange
 import dev.healthlog.android.stores.ChartDetailStore
 import dev.healthlog.android.stores.RangeChange
@@ -65,6 +68,7 @@ import dev.healthlog.android.stores.userThresholdsStore
 import dev.healthlog.android.util.HLClock
 import dev.healthlog.android.util.Task
 import dev.healthlog.android.util.addingTimeInterval
+import dev.healthlog.android.util.localized
 import dev.healthlog.android.util.observed
 import kotlinx.serialization.json.put
 
@@ -91,7 +95,13 @@ internal fun InsightsMetricScreenState.metricHeader(routes: InsightsMetricRoutes
                 ) { presentTargetEditor = true },
             )
         }
-        routes.askCoach?.let { add(HLTabHeaderAction.coach(identifier = "insights.metric.coach.${kind.rawValue}", action = it)) }
+        routes.askCoach?.let { ask ->
+            add(
+                HLTabHeaderAction.coach(identifier = "insights.metric.coach.${kind.rawValue}") {
+                    ask(CoachLaunch(localized("What does my %@ trend tell me?", kind.displayName), kind.coachScopeSource?.let { CoachLaunchScope(it) }))
+                },
+            )
+        }
     }
     HLTabHeader(
         vendorTitle ?: kind.shortDisplayName,
@@ -196,12 +206,12 @@ internal val InsightsMetricScreenState.correlationPanel: CorrelationsPanel?
     }
 
 @Composable
-internal fun InsightsMetricScreenState.correlationBlock(panel: CorrelationsPanel?) {
+internal fun InsightsMetricScreenState.correlationBlock(panel: CorrelationsPanel?, askCoach: ((CoachLaunch) -> Unit)?) {
     if (panel == null) return
     HLSectionHeader(localizedString("Relationships"), rank = HLSectionRank.area)
-    CorrelationsPanel(panel)
+    CorrelationsPanel(panel, askCoach)
 }
-// omitted: askCoachSheet: the coach, with its package
+// inlined: askCoachSheet, pageLaunch, metricSeed: metricHeader
 
 // MARK: - Last measurement
 

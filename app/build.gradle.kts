@@ -93,6 +93,7 @@ dependencies {
     implementation(project(":feature:healthrecord"))
     implementation(project(":feature:wellbeing"))
     implementation(project(":feature:home"))
+    implementation(project(":feature:coach"))
     implementation(libs.activity.compose)
     implementation(libs.lifecycle.runtime.compose)
 

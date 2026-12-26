@@ -28,7 +28,7 @@ import dev.healthlog.android.util.localized
 import dev.healthlog.android.util.trimmingWhitespaces
 import java.util.Locale
 
-internal object MentalHealthCrisisCard {
+object MentalHealthCrisisCard {
     private const val namePrefix = "mentalHealth.crisisResource."
 
     /** Null for an offer a newer server knows and this app does not: its numbers show without a name, never a key. */

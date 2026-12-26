@@ -45,7 +45,6 @@ import dev.healthlog.android.designsystem.localizedString
 import dev.healthlog.android.models.ModuleKey
 import dev.healthlog.android.models.documents.DocumentKind
 import dev.healthlog.android.models.documents.DocumentOperationError
-import dev.healthlog.android.models.documents.DocumentUploadError
 import dev.healthlog.android.models.documents.DocumentUploadPreset
 import dev.healthlog.android.models.imaging.ImagingExam
 import dev.healthlog.android.models.imaging.ImagingExamCreate
@@ -57,6 +56,7 @@ import dev.healthlog.android.models.imaging.ImagingTextLimit
 import dev.healthlog.android.repositories.DocumentsRepository
 import dev.healthlog.android.screens.documents.DocumentFormat
 import dev.healthlog.android.screens.documents.DocumentKindMeta
+import dev.healthlog.android.screens.documents.DocumentUploadSheet
 import dev.healthlog.android.services.RecordFiling
 import dev.healthlog.android.stores.AppContainer
 import dev.healthlog.android.stores.documentsStore
@@ -166,14 +166,8 @@ internal class ImagingExamState(private val container: AppContainer, val exam: I
     }
 }
 
-/** From `DocumentUploadSheet.message(for:)`. */
-internal fun uploadSentence(error: Throwable): String = when (val reason = (error as? DocumentOperationError.Upload)?.error) {
-    is DocumentUploadError.FileTooLarge -> localized("documents.error.fileTooLarge", DocumentFormat.bytes(reason.maxFileBytes))
-    is DocumentUploadError.QuotaExceeded -> localized("documents.error.quotaExceeded", DocumentFormat.bytes(reason.usedBytes), DocumentFormat.bytes(reason.quotaBytes))
-    DocumentUploadError.UnsupportedType -> localized("documents.error.unsupportedType")
-    DocumentUploadError.RateLimited -> localized("documents.error.rateLimited")
-    is DocumentUploadError.Generic, null -> localized("documents.error.generic")
-}
+/** Every way into the vault says the same. */
+internal fun uploadSentence(error: Throwable): String = (error as? DocumentOperationError)?.let { DocumentUploadSheet.message(it) } ?: localized("documents.error.generic")
 
 /** A file chosen in the picker of the system, read when it goes out. */
 internal class PickedFile(val name: String, val mimeType: String, val read: suspend () -> ByteString?) {

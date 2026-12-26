@@ -54,7 +54,10 @@ class RecordsWorld(state: State = State.many, private val modules: String = """"
     /** `METHOD path body`, for every write. */
     val writes = mutableListOf<String>()
 
-    /** An answer of its own for a path, as status and body. */
+    /** A file for a path, as type and bytes. */
+    val files = mutableMapOf<String, Pair<String, ByteArray>>()
+
+    /** An answer of its own for a path or for `METHOD path`, as status and body. */
     val instead = mutableMapOf<String, Pair<Int, String>>()
 
     @Volatile
@@ -71,6 +74,10 @@ class RecordsWorld(state: State = State.many, private val modules: String = """"
     @Volatile
     var ocr = """{"available":true,"mode":"vision","pdfSupported":true}"""
 
+    /** Further capabilities of the models, as `,"name":{…}`. */
+    @Volatile
+    var moreAI = ""
+
     @Volatile
     var labsOcr = """{"available":true,"reason":null,"onDeviceAllowed":false}"""
 
@@ -85,7 +92,7 @@ class RecordsWorld(state: State = State.many, private val modules: String = """"
         // Closed on this phone by another test.
         LabsChangesDismissStore.setDismissedPanelDate(null)
         UserDefaults.standard.set("1.51.0", forKey = KnownServerVersion.defaultsKey)
-        UserDefaults.standard.set("records.imaging,records.date-only-input", forKey = ServerFeatureKeys.defaultsKey)
+        UserDefaults.standard.set("records.imaging,records.date-only-input,encounters.questions,practitioners.suggestions", forKey = ServerFeatureKeys.defaultsKey)
         val context = ApplicationProvider.getApplicationContext<Context>()
         val server = "https://server.example"
         val rows = OutboxStore.makeInMemory(context, PlainOutboxPayloads())
@@ -114,7 +121,10 @@ class RecordsWorld(state: State = State.many, private val modules: String = """"
         if (state == State.silent && path != "auth/me") never.await(20, TimeUnit.SECONDS)
         val write = request.method != "GET"
         if (write) synchronized(writes) { writes += "${request.method} $path ${Buffer().also { request.body?.writeTo(it) }.readUtf8()}".trim() }
-        val own = instead[path]
+        files[path]?.let { (type, bytes) ->
+            return Response.Builder().request(request).protocol(Protocol.HTTP_1_1).code(200).message("").header("Content-Type", type).body(bytes.toResponseBody(type.toMediaType())).build()
+        }
+        val own = instead["${request.method} $path"] ?: instead[path]
         val body = own?.second ?: if (write) written(request.method, path) else read(path)
         val code = own?.first ?: if (path != "auth/me" && state == State.refused) 503 else if (body == null) 404 else 200
         val json = if (code in 200..299) """{"data":$body,"error":null}""" else own?.second ?: """{"data":null,"error":"refused"}"""
@@ -122,7 +132,7 @@ class RecordsWorld(state: State = State.many, private val modules: String = """"
     }
 
     private fun read(path: String): String? = when {
-        path == "auth/me" -> """{"id":"user","modules":{$modules},"features":{"biomarkerMerge":true},"ai":{"capabilities":{"labsOcr":$labsOcr}}}"""
+        path == "auth/me" -> """{"id":"user","modules":{$modules},"features":{"biomarkerMerge":true},"ai":{"capabilities":{"labsOcr":$labsOcr$moreAI}}}"""
         path == "user/ai-provider" -> """{"provider":null,"aiAvailable":true,"managedBy":"server"}"""
         path == "labs" -> """{"results":[${labs.joinToString(",")}],"meta":{"total":${labs.size},"limit":500,"offset":0}}"""
         path == "labs/overview" -> if (state == State.many) overview else """{"markers":[]}"""

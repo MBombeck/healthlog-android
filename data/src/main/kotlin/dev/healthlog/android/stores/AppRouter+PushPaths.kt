@@ -15,4 +15,11 @@ fun AppRouter.openAboutMe() {
     morePath += MoreRoute.aboutMe
 }
 
+/** The vault, for what another app shared. */
+fun AppRouter.openDocuments() {
+    selectedTab = AppRouter.TabIdentifier.more
+    morePath.clear()
+    morePath += MoreRoute.documents
+}
+
 // omitted: applyMoreStackRoute, applyMoreRowRoute, DeepLinkRoute: no link opens a page of this app yet

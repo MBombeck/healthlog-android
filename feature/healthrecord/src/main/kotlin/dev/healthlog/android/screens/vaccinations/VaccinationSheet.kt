@@ -46,12 +46,14 @@ import dev.healthlog.android.designsystem.HLSpace
 import dev.healthlog.android.designsystem.HLText
 import dev.healthlog.android.designsystem.Image
 import dev.healthlog.android.designsystem.LocalHlSheetStack
+import dev.healthlog.android.designsystem.LocalVisitSlots
 import dev.healthlog.android.designsystem.Section
 import dev.healthlog.android.designsystem.Text
 import dev.healthlog.android.designsystem.TextField
 import dev.healthlog.android.designsystem.hlAnimation
 import dev.healthlog.android.designsystem.localizedString
 import dev.healthlog.android.designsystem.swiftUISmooth
+import dev.healthlog.android.models.SeriesPractitioner
 import dev.healthlog.android.models.Vaccination
 import dev.healthlog.android.models.VaccinationCreate
 import dev.healthlog.android.models.VaccinationLimit
@@ -264,19 +266,9 @@ private fun VaccinationSheetState.DoseSection() = Section {
             ) { HLRowTitle(localizedString("vaccinations.form.lotExpiryDate")) }
         }
     }
-    val people = practitionerChoices
-    if (people.isNotEmpty()) {
-        HLFormPicker(
-            localizedString("vaccinations.form.practitioner"), draft.practitionerId, { draft = draft.copy(practitionerId = it) },
-            listOf<String?>(null) + people.map { it.id }, Modifier.testTag("vaccinations.field.practitioner"),
-            detail = { id -> people.firstOrNull { it.id == id }?.let(::practitionerLabel)?.second },
-        ) { id -> people.firstOrNull { it.id == id }?.let { practitionerLabel(it)?.first ?: "" } ?: localizedString("vaccinations.form.siteNone") }
-    }
+    val own = dose?.practitioner?.let { SeriesPractitioner(it.id, it.name, it.specialty, it.practice) }
+    LocalVisitSlots.current?.practitionerRow?.invoke(localizedString("vaccinations.form.practitioner"), { draft.practitionerId }, own) { draft = draft.copy(practitionerId = it) }
 }
-
-/** The doctor, and the practice as the menu's second line: the words the page of a dose shows. The closed row has room for the first. */
-private fun practitionerLabel(person: Vaccination.Practitioner): Pair<String, String?>? =
-    VaccinationsPresentation.practitionerLines(name = person.name, practice = person.practice)
 
 @Composable
 private fun numberOrNone(number: Int?): String =

@@ -26,6 +26,7 @@ import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.ExperimentalComposeUiApi
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.semantics.testTagsAsResourceId
 import androidx.compose.ui.unit.IntOffset
@@ -45,19 +46,22 @@ import dev.healthlog.android.designsystem.hlAnimation
 import dev.healthlog.android.designsystem.localizedString
 import dev.healthlog.android.designsystem.pop
 import dev.healthlog.android.repositories.runOnce
+import dev.healthlog.android.screens.documents.DocumentIntake
+import dev.healthlog.android.screens.documents.DocumentIntakeLaunchers
+import dev.healthlog.android.screens.documents.LocalDocumentIntake
 import dev.healthlog.android.screens.onboarding.MedicalDisclaimerAckSheet
 import dev.healthlog.android.screens.onboarding.MfaEnrollmentDestination
 import dev.healthlog.android.screens.onboarding.MfaEnrollmentGateSheet
 import dev.healthlog.android.screens.onboarding.OnboardingFlow
 import dev.healthlog.android.screens.onboarding.ServerURLStep
 import dev.healthlog.android.screens.settings.sub.MedicalSourcesScreen
-import dev.healthlog.android.stores.resolveSealedEnvironment
 import dev.healthlog.android.stores.AppContainer
 import dev.healthlog.android.stores.AuthStore
 import dev.healthlog.android.stores.DisclaimerAckStore
 import dev.healthlog.android.stores.MfaEnrollmentGateStore
 import dev.healthlog.android.stores.authenticatedRouteOwner
 import dev.healthlog.android.stores.resetNavigationForSignOut
+import dev.healthlog.android.stores.resolveSealedEnvironment
 import dev.healthlog.android.stores.revalidateDoseStateOnOpen
 import dev.healthlog.android.stores.warmCachesAfterLaunch
 import kotlinx.coroutines.coroutineScope
@@ -100,11 +104,12 @@ object RootView {
 
 /** The one place that decides between the setup, a page that has to be answered first, and the app. */
 @Composable
-fun RootView(container: AppContainer) = CompositionLocalProvider(LocalSyncState provides container.syncStateStore) {
+fun RootView(container: AppContainer, intake: DocumentIntake = rememberIntake(container)) = CompositionLocalProvider(LocalSyncState provides container.syncStateStore) {
     val foreground = remember(container) { ForegroundCoordinator(container) }
     val lock = remember(container) { AppLock(container) }
     // Above the lock: it takes the pages away while the person is in the browser or in Health Connect, and the answer has to arrive all the same.
     val permissions = rememberOnboardingPermissions(container, lock)
+    DocumentIntakeLaunchers(intake)
     LaunchedEffect(container) {
         // The Keystore may have given no answer when the process started.
         container.resolveSealedEnvironment()
@@ -132,7 +137,7 @@ fun RootView(container: AppContainer) = CompositionLocalProvider(LocalSyncState 
         foreground.begin()
         onPauseOrDispose {}
     }
-    LockedContent(container, lock) { RootContent(container, permissions) }
+    CompositionLocalProvider(LocalDocumentIntake provides intake) { LockedContent(container, lock) { RootContent(container, permissions) } }
 }
 
 @OptIn(ExperimentalComposeUiApi::class)
@@ -162,6 +167,12 @@ private fun RootContent(container: AppContainer, permissions: PhoneOnboardingPer
             RootView.Content.shell -> AuthenticatedShell(container, permissions)
         }
     }
+}
+
+@Composable
+private fun rememberIntake(container: AppContainer): DocumentIntake {
+    val context = LocalContext.current.applicationContext
+    return remember(container) { DocumentIntake(container, context) }
 }
 
 /** Both share one read of the account. */

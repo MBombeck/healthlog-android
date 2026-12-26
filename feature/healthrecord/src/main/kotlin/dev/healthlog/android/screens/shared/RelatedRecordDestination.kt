@@ -19,22 +19,34 @@ import dev.healthlog.android.designsystem.HlStateFreeArea
 import dev.healthlog.android.designsystem.ProgressView
 import dev.healthlog.android.designsystem.localizedString
 import dev.healthlog.android.designsystem.rememberPageStore
-import dev.healthlog.android.models.labs.LabResultDTO
 import dev.healthlog.android.models.ModuleKey
 import dev.healthlog.android.models.RelatedLink
+import dev.healthlog.android.models.VaccinationPermissions
+import dev.healthlog.android.models.documents.InboundDocument
 import dev.healthlog.android.models.illness.IllnessEpisodeDTO
+import dev.healthlog.android.models.labs.LabResultDTO
 import dev.healthlog.android.screens.HealthRecordRoutes
 import dev.healthlog.android.screens.illness.IllnessEpisodeDetailScreen
+import dev.healthlog.android.screens.vaccinations.VaccinationDetailScreen
 import dev.healthlog.android.stores.AppContainer
+import dev.healthlog.android.stores.documentsStore
 import dev.healthlog.android.stores.labsStore
 import dev.healthlog.android.util.HLError
 import kotlinx.coroutines.CancellationException
 
 /** What a link to a record has come to. */
 sealed interface RelatedRecordPhase {
+    /** There is a page for it. */
+    val isFound: Boolean get() = this !is Disabled && this != Loading && this != NotFound && this != Failed
+
     data object Loading : RelatedRecordPhase
     data class Episode(val episode: IllnessEpisodeDTO) : RelatedRecordPhase
     data class Lab(val reading: LabResultDTO) : RelatedRecordPhase
+    data class Document(val document: InboundDocument) : RelatedRecordPhase
+
+    /** Their pages read them. */
+    data class Visit(val id: String) : RelatedRecordPhase
+    data class Vaccination(val id: String) : RelatedRecordPhase
     data class Disabled(val reason: String?) : RelatedRecordPhase
     data object NotFound : RelatedRecordPhase
     data object Failed : RelatedRecordPhase
@@ -56,7 +68,8 @@ val RelatedLink.Kind.moduleKey: ModuleKey?
         RelatedLink.Kind.document -> ModuleKey.inboundDocuments
         RelatedLink.Kind.conditionEpisode -> ModuleKey.illness
         RelatedLink.Kind.medication -> ModuleKey.medications
-        RelatedLink.Kind.encounter, RelatedLink.Kind.vaccination -> null
+        RelatedLink.Kind.vaccination -> ModuleKey.vaccinations
+        RelatedLink.Kind.encounter -> null
     }
 
 /** Finds the record in what is loaded, else on the server. */
@@ -66,7 +79,12 @@ object RelatedRecordResolver {
             RelatedRecordPhase.Episode(`in`.illnessStore.episodes.firstOrNull { it.id == link.recordID } ?: `in`.illnessRepo.episode(link.recordID))
         RelatedLink.Kind.labResult ->
             RelatedRecordPhase.Lab(`in`.labsStore.labs.firstOrNull { it.id == link.recordID } ?: LabResultDTO(`in`.labsStore.fetchDetail(link.recordID)))
-        else -> RelatedRecordPhase.NotFound
+        RelatedLink.Kind.document ->
+            RelatedRecordPhase.Document(`in`.documentsStore.documents.firstOrNull { it.id == link.recordID } ?: `in`.documentsStore.detail(link.recordID).document)
+        RelatedLink.Kind.encounter -> RelatedRecordPhase.Visit(link.recordID)
+        RelatedLink.Kind.vaccination -> RelatedRecordPhase.Vaccination(link.recordID)
+        // Its page is opened by the id and reads it.
+        RelatedLink.Kind.medication -> RelatedRecordPhase.NotFound
     }
 }
 
@@ -83,7 +101,7 @@ fun RelatedRecordDestination(
     var phase by rememberPageStore("related.phase") { mutableStateOf<RelatedRecordPhase>(RelatedRecordPhase.Loading) }
     var attempt by rememberSaveable { mutableIntStateOf(0) }
     LaunchedEffect(attempt) {
-        if (phase is RelatedRecordPhase.Episode || phase is RelatedRecordPhase.Lab) return@LaunchedEffect
+        if (phase.isFound) return@LaunchedEffect
         if (attempt > 0) phase = RelatedRecordPhase.Loading
         phase = try {
             RelatedRecordResolver.resolve(link, `in` = container)
@@ -94,12 +112,17 @@ fun RelatedRecordDestination(
         }
     }
     val current = phase
-    if (current is RelatedRecordPhase.Episode) return IllnessEpisodeDetailScreen(container, container.illnessStore, current.episode, routes, onBack)
-    if (current is RelatedRecordPhase.Lab) return routes.labResult(current.reading, openRelated, onBack)
+    when (current) {
+        is RelatedRecordPhase.Episode -> return IllnessEpisodeDetailScreen(container, container.illnessStore, current.episode, routes, onBack)
+        is RelatedRecordPhase.Lab -> return routes.labResult(current.reading, openRelated, onBack)
+        is RelatedRecordPhase.Document -> return routes.document(current.document, openRelated, onBack)
+        is RelatedRecordPhase.Visit -> return routes.visit(current.id, openRelated, onBack)
+        is RelatedRecordPhase.Vaccination -> return VaccinationDetailScreen(container.vaccinationsStore, container.practitionersStore, current.id, VaccinationPermissions.owner, onBack)
+        else -> Unit
+    }
     HLNavigationPage(onBack, title = link.label) {
         HLPage {
             when (current) {
-                RelatedRecordPhase.Loading, is RelatedRecordPhase.Episode, is RelatedRecordPhase.Lab -> HlStateFreeArea { ProgressView() }
                 is RelatedRecordPhase.Disabled -> FeatureDisabledCard(variant = FeatureDisabledCard.Variant.hero, reason = current.reason)
                 RelatedRecordPhase.NotFound -> HlStateFreeArea {
                     HLEmptyState("questionmark.folder", localizedString("related.open.notFound.title"), Modifier.testTag("related.open.notFound"))
@@ -109,11 +132,11 @@ fun RelatedRecordDestination(
                         HLButton(HLControlWord.retry.text, Modifier.testTag("related.open.retry"), variant = HLButton.Variant.secondary) { attempt += 1 }
                     }
                 }
+                else -> HlStateFreeArea { ProgressView() }
             }
         }
     }
 }
-// omitted: document, DocumentDetailScreen: with the documents
-// inlined: LabResultDetailScreen: HealthRecordRoutes.labResult, its page stands in another module
+// inlined: LabResultDetailScreen, DocumentDetailScreen, VisitDetailScreen: HealthRecordRoutes, their pages stand in another module
 // inlined: medication, MedicationDetailScreen: HealthRecordRoutes opens its page by the id, and that page reads it
 // omitted: HLSpace.lg 0 of 1: the page has a margin of its own

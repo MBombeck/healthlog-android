@@ -836,6 +836,15 @@
       "nl": "Health Connect deelt alleen de laatste 30 dagen met HealthLog. Oudere waarden in HealthLog blijven behouden.",
       "ru": "Health Connect передаёт HealthLog только последние 30 дней. Более старые значения в HealthLog сохраняются.",
       "zh-Hans": "Health Connect 只向 HealthLog 提供最近 30 天的数据。HealthLog 中更早的数值会保留。"
+    },
+    "android.documents.nextPage": {
+      "en": "Take another page",
+      "de": "Weitere Seite aufnehmen",
+      "es": "Fotografiar otra página",
+      "ko": "다른 페이지 촬영",
+      "nl": "Nog een pagina maken",
+      "ru": "Снять ещё страницу",
+      "zh-Hans": "再拍一页"
     }
   },
   "leaving": {

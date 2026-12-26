@@ -1837,6 +1837,7 @@
     <string name="anamnesis_value_smoking_status_never">Nooit gerookt</string>
     <string name="anamnesis_value_unknown">Onbekende waarde</string>
     <string name="android_area_web_title">Nog niet in de Android-app</string>
+    <string name="android_documents_nextpage">Nog een pagina maken</string>
     <string name="android_health_browser_text">Je server wordt geopend. Tik daar op ‘Android-apparaat koppelen’ en dan op de link naar de app.</string>
     <string name="android_health_browser_title">Eén stap in de browser</string>
     <string name="android_health_group_body">Vitale waarden en lichaam</string>

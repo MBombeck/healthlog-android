@@ -111,13 +111,17 @@ suspend fun DocumentsStore.updateMetadata(id: String, patch: DocumentPatch): Inb
 
 // MARK: - Delete and restore
 
-/** Gone at once, with an offer to take it back. A refusal puts it back, but never into the list of another question. */
+/**
+ * Gone at once, with an offer to take it back. A refusal puts it back, but never
+ * into the list of another question. A document the list does not hold (its page
+ * was opened from a visit, or a filter hides it) goes just the same; iOS closes
+ * its page there and leaves it where it is.
+ */
 suspend fun DocumentsStore.delete(document: InboundDocument, undoMessage: String) {
     val owner = captureWriteOwner() ?: return
     lastError = null
     val index = documents.indexOfFirst { it.id == document.id }
-    if (index < 0) return
-    val removed = documents[index]
+    val removed = documents.getOrNull(index) ?: document
     documents = documents.filterIndexed { position, _ -> position != index }
     selection = selection - document.id
     undo?.enqueue(message = undoMessage) {
@@ -132,7 +136,7 @@ suspend fun DocumentsStore.delete(document: InboundDocument, undoMessage: String
         if (!owner.lease.isCurrent()) return
         undo?.dismiss(reason = UndoCoordinator.DismissReason.cancelled)
         if (!ownsWrite(owner)) return
-        if (documents.none { it.id == removed.id }) {
+        if (index >= 0 && documents.none { it.id == removed.id }) {
             documents = documents.toMutableList().apply { add(minOf(index, size), removed) }
         }
         applyError(error)

@@ -1837,6 +1837,7 @@
     <string name="anamnesis_value_smoking_status_never">Nie geraucht</string>
     <string name="anamnesis_value_unknown">Unbekannter Wert</string>
     <string name="android_area_web_title">In der Android-App noch nicht dabei</string>
+    <string name="android_documents_nextpage">Weitere Seite aufnehmen</string>
     <string name="android_health_browser_text">Dein Server öffnet sich. Tippe dort auf „Android-Gerät verbinden“ und dann auf den Link zur App.</string>
     <string name="android_health_browser_title">Ein Schritt im Browser</string>
     <string name="android_health_group_body">Vitalwerte und Körper</string>

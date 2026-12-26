@@ -7,6 +7,7 @@ import dev.healthlog.android.designsystem.pop
 import dev.healthlog.android.models.labs.LabResultDTO
 import dev.healthlog.android.models.RelatedLink
 import dev.healthlog.android.models.VaccinationPermissions
+import dev.healthlog.android.models.documents.InboundDocument
 import dev.healthlog.android.screens.aboutme.AboutMeScreen
 import dev.healthlog.android.screens.environment.EnvironmentScreen
 import dev.healthlog.android.screens.illness.IllnessJournalScreen
@@ -31,16 +32,18 @@ class HealthRecordRoutes(
     /** The editor of the profile. */
     val editProfile: HealthRecordDoor,
     val injectionSites: HealthRecordDoor,
-    private val documents: HealthRecordDoor,
-    /** The page of a lab value, which stands in another module. */
+    // Three pages and a card of other modules.
     internal val labResult: @Composable (reading: LabResultDTO, openRelated: (RelatedLink) -> (() -> Unit)?, onBack: () -> Unit) -> Unit,
+    internal val document: @Composable (document: InboundDocument, openRelated: (RelatedLink) -> (() -> Unit)?, onBack: () -> Unit) -> Unit,
+    internal val visit: @Composable (id: String, openRelated: (RelatedLink) -> (() -> Unit)?, onBack: () -> Unit) -> Unit,
+    internal val episodeDocuments: @Composable (episodeId: String) -> Unit,
 ) {
-    /** What a row under "related" does. Null for a kind that has no page: its row is not a link then. */
-    fun openRelated(link: RelatedLink, container: AppContainer, path: SnapshotStateList<Any>?): (() -> Unit)? = when (link.kind) {
-        RelatedLink.Kind.medication -> { { path?.add(MedicationDetailRoute(link.recordID)) } }
-        RelatedLink.Kind.conditionEpisode, RelatedLink.Kind.labResult -> { { path?.add(PushedPage { RelatedRecordDestination(link, container, this, openRelated = { openRelated(it, container, path) }, onBack = { path.pop() }) }) } }
-        RelatedLink.Kind.document -> documents.open
-        RelatedLink.Kind.encounter, RelatedLink.Kind.vaccination -> null
+    /** What a row under "related" does. */
+    fun openRelated(link: RelatedLink, container: AppContainer, path: SnapshotStateList<Any>?): () -> Unit {
+        if (link.kind == RelatedLink.Kind.medication) return { path?.add(MedicationDetailRoute(link.recordID)) }
+        val onBack: () -> Unit = { path?.pop() }
+        val openRelated = { next: RelatedLink -> openRelated(next, container, path) }
+        return { path?.add(PushedPage { RelatedRecordDestination(link, container, this, openRelated, onBack) }) }
     }
 }
 

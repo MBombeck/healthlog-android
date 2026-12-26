@@ -17,6 +17,7 @@ import dev.healthlog.android.services.DocumentUploads
 import dev.healthlog.android.services.LogSanitizer
 import dev.healthlog.android.util.HTTPURLResponse
 import dev.healthlog.android.util.characterCount
+import dev.healthlog.android.util.localized
 import dev.healthlog.android.util.localizedCaseInsensitiveOrder
 import dev.healthlog.android.util.prefixCharacters
 import dev.healthlog.android.util.swiftInt
@@ -314,6 +315,11 @@ class DocumentsStore(
     /** Only the message. What it speaks of stays selected. */
     fun acknowledgeOutcome() {
         lastError = null
+    }
+
+    /** The original could not be read for another app. Said over the list, like every outcome. */
+    fun noteDownloadFailed() {
+        lastError = localized("documents.detail.downloadError")
     }
 
     private fun markSnapshot(answering: DocumentListFilter?) {

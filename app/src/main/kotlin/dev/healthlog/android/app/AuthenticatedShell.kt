@@ -39,6 +39,7 @@ import dev.healthlog.android.designsystem.HLTextRole
 import dev.healthlog.android.designsystem.HLUndoToastSlot
 import dev.healthlog.android.designsystem.LocalDismiss
 import dev.healthlog.android.designsystem.LocalScrollsToTop
+import dev.healthlog.android.designsystem.LocalVisitSlots
 import dev.healthlog.android.designsystem.NavigationStack
 import dev.healthlog.android.designsystem.OnChange
 import dev.healthlog.android.designsystem.PushedPage
@@ -48,6 +49,7 @@ import dev.healthlog.android.designsystem.Tab
 import dev.healthlog.android.designsystem.TabPages
 import dev.healthlog.android.designsystem.TabView
 import dev.healthlog.android.designsystem.Text
+import dev.healthlog.android.designsystem.VisitSlots
 import dev.healthlog.android.designsystem.hlAnimation
 import dev.healthlog.android.designsystem.hlGlassSource
 import dev.healthlog.android.designsystem.localizedString
@@ -64,6 +66,11 @@ import dev.healthlog.android.screens.HealthRecordRoutes
 import dev.healthlog.android.screens.WellbeingDestinations
 import dev.healthlog.android.screens.capture.CapturePickerSheet
 import dev.healthlog.android.screens.cycle.CycleCaptureSheet
+import dev.healthlog.android.screens.documents.DocumentDetailScreen
+import dev.healthlog.android.screens.documents.DocumentsDestinations
+import dev.healthlog.android.screens.documents.EpisodeDocumentsCard
+import dev.healthlog.android.screens.documents.LocalDocumentIntake
+import dev.healthlog.android.screens.documents.isDocumentsRoute
 import dev.healthlog.android.screens.illness.SymptomQuickEntryPage
 import dev.healthlog.android.screens.imaging.ImagingDestinations
 import dev.healthlog.android.screens.imaging.isImagingRoute
@@ -97,6 +104,12 @@ import dev.healthlog.android.screens.settings.WebAreaScreen
 import dev.healthlog.android.screens.settings.open
 import dev.healthlog.android.screens.settings.sub.AppleHealthIntegrationDetailScreen
 import dev.healthlog.android.screens.settings.sub.ServerAccessHeadersScreen
+import dev.healthlog.android.screens.visits.PractitionerPickerRow
+import dev.healthlog.android.screens.visits.VisitDetailScreen
+import dev.healthlog.android.screens.visits.VisitSheet
+import dev.healthlog.android.screens.visits.VisitSheetTarget
+import dev.healthlog.android.screens.visits.VisitsDestinations
+import dev.healthlog.android.screens.visits.isVisitsRoute
 import dev.healthlog.android.services.HealthSyncProgress
 import dev.healthlog.android.services.ServerVersionInfo
 import dev.healthlog.android.services.isAtLeast
@@ -117,6 +130,7 @@ import dev.healthlog.android.stores.labsStore
 import dev.healthlog.android.stores.load
 import dev.healthlog.android.stores.measurementsStore
 import dev.healthlog.android.stores.openAboutMe
+import dev.healthlog.android.stores.openDocuments
 import dev.healthlog.android.stores.openSettings
 import dev.healthlog.android.stores.showsHealthConnectBanner
 import dev.healthlog.android.util.HLClock
@@ -235,6 +249,7 @@ internal fun AuthenticatedShell(container: AppContainer, permissions: PhoneOnboa
     val tabs = AuthenticatedShell.tabs(medicationsTab)
     val selection = AuthenticatedShell.displayedTab(shell.router.selectedTab, medicationsTab)
     val healthProgress by healthSyncProgress(container)
+    OpensSharedFiles(container)
     HLGlassScope {
         Column(Modifier.fillMaxSize()) {
             Box(Modifier.weight(1f).fillMaxWidth()) {
@@ -262,6 +277,13 @@ internal fun AuthenticatedShell(container: AppContainer, permissions: PhoneOnboa
     AIConsentHost(container)
 }
 
+/** What another app shared waits in the vault for a yes. Also when it came while nobody was signed in or the app was locked. */
+@Composable
+private fun OpensSharedFiles(container: AppContainer) {
+    val intake = LocalDocumentIntake.current ?: return
+    LaunchedEffect(intake.arrivals) { if (intake.takeArrival()) container.appRouter.openDocuments() }
+}
+
 @Composable
 private fun Tabs(
     shell: AuthenticatedShellState,
@@ -278,7 +300,8 @@ private fun Tabs(
     selection,
     onSelect = { shell.select(it, displayed = selection) },
 ) {
-    CompositionLocalProvider(LocalScrollsToTop provides shell.scrollsToTop) {
+    val slots = remember(container) { visitSlots(container) }
+    CompositionLocalProvider(LocalScrollsToTop provides shell.scrollsToTop, LocalVisitSlots provides slots) {
         TabPages(TabIdentifier.entries, selection) { tab -> TabContent(tab, container, permissions, shell.logMeasurement) }
     }
     UndoSlot(container.undoCoordinator)
@@ -345,6 +368,7 @@ private fun TabContent(tab: TabIdentifier, container: AppContainer, permissions:
                         it is MetricKind -> MetricPage(it, container)
                         isMeasurementsRoute(it) -> MeasurementsDestinations(it, container, router.insightsPath, logMeasurement)
                         isWellbeingRoute(it) -> WellbeingPage(it, container, router.insightsPath)
+                        isFiledRecordRoute(it) -> FiledRecordPage(it, container, router.insightsPath)
                         else -> MedicationsDestinations(it, container, router.insightsPath)
                     }
                 },
@@ -358,13 +382,9 @@ private fun TabContent(tab: TabIdentifier, container: AppContainer, permissions:
 private fun MorePage(route: Any, container: AppContainer, permissions: PhoneOnboardingPermissions, logMeasurement: (MetricKind?) -> Unit) {
     val path = container.appRouter.morePath
     when {
-        isHealthRecordRoute(route) -> HealthRecordDestinations(route, container, healthRecordRoutes(container), onBack = { path.pop() })
+        isHealthRecordRoute(route) -> HealthRecordDestinations(route, container, healthRecordRoutes(container, path), onBack = { path.pop() })
         isMeasurementsRoute(route) -> MeasurementsDestinations(route, container, path, logMeasurement)
-        isLabsRoute(route) || isImagingRoute(route) -> {
-            val related = healthRecordRoutes(container)
-            val openRelated = { link: RelatedLink -> related.openRelated(link, container, path) }
-            if (isLabsRoute(route)) LabsDestinations(route, container, path, openRelated) else ImagingDestinations(route, container, path, openRelated)
-        }
+        isFiledRecordRoute(route) -> FiledRecordPage(route, container, path)
         route is MedicationDetailRoute -> MedicationsDestinations(route, container, path)
         isWellbeingRoute(route) -> WellbeingPage(route, container, path)
         route == SettingsRoute.serverAccessHeaders -> ServerAccessHeadersScreen(container, LocalDismiss.current)
@@ -373,16 +393,48 @@ private fun MorePage(route: Any, container: AppContainer, permissions: PhoneOnbo
     }
 }
 
+private fun isFiledRecordRoute(route: Any): Boolean = isLabsRoute(route) || isImagingRoute(route) || isDocumentsRoute(route) || isVisitsRoute(route)
+
+/** Labs, imaging, documents and visits lead to one another, so whichever stack one of them stands on has the pages of all four. */
+@Composable
+private fun FiledRecordPage(route: Any, container: AppContainer, path: SnapshotStateList<Any>) {
+    val related = healthRecordRoutes(container, path)
+    val openRelated = { link: RelatedLink -> related.openRelated(link, container, path) }
+    when {
+        isLabsRoute(route) -> LabsDestinations(route, container, path, openRelated)
+        isImagingRoute(route) -> ImagingDestinations(route, container, path, openRelated)
+        isDocumentsRoute(route) -> DocumentsDestinations(route, container, path, openRelated)
+        else -> VisitsDestinations(route, container, path, openRelated)
+    }
+}
+
+/** The forms of visits, for the pages of the other modules. */
+private fun visitSlots(container: AppContainer) = VisitSlots(
+    practitionerRow = { title, selected, current, choose -> PractitionerPickerRow(container, title, selected, current, choose = choose) },
+    visitSheet = { target ->
+        VisitSheet(
+            container,
+            when (target) {
+                is VisitSlots.Target.New -> VisitSheetTarget.New(target.seriesId, target.kind)
+                is VisitSlots.Target.Edit -> VisitSheetTarget.Edit(target.id)
+            },
+        )
+    },
+)
+
 /** Where the record leads: the profile lies in a sheet over it, as on iOS, and what this app does not have yet opens in the browser. */
 @Composable
-private fun healthRecordRoutes(container: AppContainer): HealthRecordRoutes {
+private fun healthRecordRoutes(container: AppContainer, path: SnapshotStateList<Any>): HealthRecordRoutes {
     val openURL = LocalUriHandler.current
     var editsProfile by remember { mutableStateOf(false) }
     Sheet(editsProfile, { editsProfile = false }) { EditProfileSheet(container) }
     fun web(area: WebArea) = HealthRecordDoor(leavesApp = true) { openURL.open(area, container.configuredServer) }
     return HealthRecordRoutes(
-        editProfile = HealthRecordDoor(leavesApp = false) { editsProfile = true }, injectionSites = web(WebArea.injectionSites), documents = web(WebArea.documents),
+        editProfile = HealthRecordDoor(leavesApp = false) { editsProfile = true }, injectionSites = web(WebArea.injectionSites),
         labResult = { reading, openRelated, onBack -> LabResultDetailScreen(container.labsStore, reading, openRelated, onBack) },
+        document = { document, openRelated, onBack -> DocumentDetailScreen(container, document, openRelated, open = { path += it }, onBack) },
+        visit = { id, openRelated, onBack -> VisitDetailScreen(container, id, openRelated, onBack) },
+        episodeDocuments = { EpisodeDocumentsCard(container, it) { route -> path += route } },
     )
 }
 
@@ -458,7 +510,7 @@ private fun healthSyncProgress(container: AppContainer): State<HealthSyncProgres
 @Composable
 private fun MetricPage(kind: MetricKind, container: AppContainer) {
     val path = container.appRouter.insightsPath
-    val routes = healthRecordRoutes(container)
+    val routes = healthRecordRoutes(container, path)
     val state = rememberPageStore("metric") { InsightsMetricScreenState(kind, container.makeChartDetailStore(kind), InsightsMetricServices(container)) }
     ReloadsAfterWrites(state, container)
     InsightsMetricScreen(

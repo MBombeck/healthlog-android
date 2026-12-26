@@ -3,6 +3,7 @@ package dev.healthlog.android.app
 import android.content.Intent
 import android.content.res.Configuration
 import android.graphics.Color
+import android.net.Uri
 import android.os.Build
 import android.os.Bundle
 import android.view.WindowManager
@@ -12,6 +13,7 @@ import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
 import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.runtime.DisposableEffect
+import androidx.core.content.IntentCompat
 import dev.healthlog.android.designsystem.ColorScheme
 import dev.healthlog.android.designsystem.HLEnvironment
 import dev.healthlog.android.designsystem.OrientationPolicy
@@ -29,8 +31,11 @@ class MainActivity : ComponentActivity() {
         requestedOrientation = OrientationPolicy.mask(OrientationPolicy.isPad(resources.configuration))
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) setRecentsScreenshotEnabled(false)
         DeviceLocale.uses24HourClock = hourSwitch()
-        val container = (application as HealthLogApplication).container
+        val app = application as HealthLogApplication
+        val container = app.container
         openReminder(intent)
+        // Not again for a window that is drawn anew, nor from the list of the last apps.
+        if (savedInstanceState == null && intent.flags and Intent.FLAG_ACTIVITY_LAUNCHED_FROM_HISTORY == 0) receiveFiles(intent)
         Task { container.localReminders?.reminders?.appOpened() }
         setContent {
             // `.preferredColorScheme(settings.appearance.colorScheme)`
@@ -42,13 +47,24 @@ class MainActivity : ComponentActivity() {
                 enableEdgeToEdge(style, style)
                 onDispose {}
             }
-            HLEnvironment(preferred) { WeekStartCalendarModifier { RootView(container) } }
+            HLEnvironment(preferred) { WeekStartCalendarModifier { RootView(container, app.documentIntake) } }
         }
     }
 
     override fun onNewIntent(intent: Intent) {
         super.onNewIntent(intent)
         openReminder(intent)
+        receiveFiles(intent)
+    }
+
+    /** `ACTION_SEND`: a PDF or a picture for the vault. */
+    private fun receiveFiles(intent: Intent) {
+        val uris = when (intent.action) {
+            Intent.ACTION_SEND -> listOfNotNull(IntentCompat.getParcelableExtra(intent, Intent.EXTRA_STREAM, Uri::class.java))
+            Intent.ACTION_SEND_MULTIPLE -> IntentCompat.getParcelableArrayListExtra(intent, Intent.EXTRA_STREAM, Uri::class.java).orEmpty().filterNotNull()
+            else -> return
+        }
+        (application as HealthLogApplication).documentIntake.sharedArrived(uris)
     }
 
     /** A tap on a reminder leads to its dose, where the card has the same buttons. */

@@ -98,6 +98,59 @@ class UnifiedSharingCapture(variant: CaptureVariant) : ScreenCapture(variant) {
         }
     }
 
+    /** Everything is ticked, and the page says what goes along with it; the sections fold out one by one. */
+    @Test
+    fun everything() {
+        val screen = page("sharing-everything", CoachWorld(account)) {
+            waitForTag("sharing.unified.summary")
+            tapTag("sharing.unified.selectAll")
+            show("sharing.unified.selectAll.consequence")
+        }
+        assertTrue(screen.elements.any { it.id == "sharing.unified.leaf.WEIGHT" })
+    }
+
+    /** A link to nothing is none: the page asks for a section first. */
+    @Test
+    fun linkWithoutSection() {
+        page("sharing-link-empty", CoachWorld(account), SharingRoute(UnifiedSharingStore.OutputForm.link)) {
+            waitForTag("sharing.unified.summary")
+            tapTag("sharing.unified.clear")
+            show("sharing.unified.emptySelection.pickSection")
+        }
+    }
+
+    @Test
+    fun reportLanguage() {
+        page("sharing-report-language", CoachWorld(account), SharingRoute(UnifiedSharingStore.OutputForm.pdf)) {
+            waitForTag("sharing.unified.summary")
+            tapTag("sharing.unified.advanced")
+            settle()
+            show("sharing.unified.reportLanguage")
+        }
+    }
+
+    private fun bundle(entries: String) = "GET /api/fhir/Patient/\$everything" to """raw:{"resourceType":"Bundle","type":"searchset","total":1,"entry":[$entries]}"""
+
+    @Test
+    fun fileMade() {
+        page("sharing-fhir-made", CoachWorld(account + bundle("""{"resource":{"resourceType":"Observation","id":"o1"}}""")), SharingRoute(UnifiedSharingStore.OutputForm.fhir)) {
+            waitForTag("sharing.unified.summary")
+            tapTag("sharing.unified.produce")
+            show("sharing.unified.result.share")
+        }
+    }
+
+    /** An empty bundle is no file, and no error either. */
+    @Test
+    fun emptyBundle() {
+        val screen = page("sharing-fhir-empty", CoachWorld(account + bundle("")), SharingRoute(UnifiedSharingStore.OutputForm.fhir)) {
+            waitForTag("sharing.unified.summary")
+            tapTag("sharing.unified.produce")
+            show("sharing.unified.emptyBundle")
+        }
+        assertFalse(screen.elements.any { it.id == "sharing.unified.result.share" || it.id == "sharing.unified.error" })
+    }
+
     @Test
     fun fromTheVisit() {
         val route = SharingRoute(UnifiedSharingStore.OutputForm.zip, window = ReportWindow.of(from = "2026-09-12", to = "2026-12-04"))

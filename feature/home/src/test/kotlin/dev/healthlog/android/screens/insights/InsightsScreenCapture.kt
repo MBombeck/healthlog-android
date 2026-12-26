@@ -8,6 +8,7 @@ import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performScrollTo
 import androidx.compose.ui.test.performSemanticsAction
 import dev.healthlog.android.models.AIProvider
+import dev.healthlog.android.models.CoachCadenceSuggestion
 import dev.healthlog.android.screens.HomeCapture
 import dev.healthlog.android.screens.HomeWorld
 import dev.healthlog.android.screens.settings.sub.SettingsInsightsCustomizationScreen
@@ -157,6 +158,36 @@ class InsightsScreenCapture(variant: CaptureVariant) : HomeCapture(variant) {
     fun briefingFailed() = briefing("insights-overview-briefing-failed", """{"hasProvider":true,"cached":false,"insights":null,"generationFailed":true,"generationFailureClass":"timeout"}""")
 
     /** What a watch raised by itself. */
+    /** The coach waits for a consent: the way back to it, and the way to be left alone. */
+    @Test
+    fun coachReengage() = page("insights-coach-reengage", coachWorld(available = false)) { show("InsightsScreen.coachReengageCard") }
+
+    /** What the coach proposed to measure stands on the overview until it is answered. */
+    @Test
+    fun coachSuggestion() = page(
+        "insights-coach-suggestion",
+        coachWorld(available = true).also {
+            it.container.overview.coachCadenceSuggestionsStore.present(
+                CoachCadenceSuggestion(id = "weight-daily", cadenceId = "weight-daily", measurementType = "WEIGHT", label = "coach.reminderSuggestion.cadence.weightDaily"),
+            )
+        },
+    ) { show("coach.cadenceSuggestion.card") }
+
+    private fun coachWorld(available: Boolean) = HomeWorld { path, query ->
+        val reason = if (available) "null" else "\"consent_required\""
+        when (path) {
+            "/api/auth/me" -> """{"id":"user-1","modules":{"coach":true},"ai":{"capabilities":{"coach":{"available":$available,"reason":$reason,"onDeviceAllowed":false}}}}"""
+            "/api/user/ai-provider" -> """{"provider":"OPENAI","aiAvailable":true}"""
+            else -> InsightsAnswers.of(path, query)
+        }
+    }.also { world ->
+        runBlocking {
+            world.container.moduleGate.load()
+            world.container.aiProviderStore.load()
+        }
+        if (available) world.container.aiConsentStore.grant(`for` = AIProvider.openai)
+    }
+
     @Test
     fun notices() = page(
         "insights-overview-notices",

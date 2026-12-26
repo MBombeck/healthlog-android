@@ -6839,6 +6839,7 @@
     <string name="settings_licenses_sourcecode">Código fuente</string>
     <string name="settings_licenses_text">Texto de la licencia</string>
     <string name="settings_localreport_title">Informe médico (local)</string>
+    <string name="settings_mcp_error_maybecreated">Puede que ya se haya creado un token. Compruébalo en la lista.</string>
     <string name="settings_mcp_scope_body">Tus mediciones, resultados de laboratorio y medicamentos, solo lectura a menos que permitas más de forma explícita.</string>
     <string name="settings_modules_imaging_subtitle">Resonancias, TAC, radiografías y ecografías con su informe e imágenes</string>
     <string name="settings_modules_mcp_subtitle">Permite que un asistente externo lea tu historial a través de MCP.</string>
@@ -7063,6 +7064,7 @@
     <string name="share_protected_badge">Protegido con frase de acceso</string>
     <string name="share_qr_caption">O deja que tu médico escanee este código. Incluye el enlace y la frase de acceso.</string>
     <string name="sharelink_error_forbiddenleaf">Uno de los contenidos seleccionados no se puede compartir mediante un enlace (por ejemplo, los datos del seguro). Quítalo de la selección e inténtalo de nuevo.</string>
+    <string name="sharelink_error_maybecreated">Puede que ya se haya creado un enlace. Compruébalo en la lista.</string>
     <string name="sharelink_error_selectionrejected">El servidor rechazó los contenidos que elegiste. Abre de nuevo la selección (así se vuelve a cargar la lista) y elige otra vez.</string>
     <string name="sharelink_remint_body">El enlace antiguo sigue revocado y no se puede restaurar. Aquí creas un enlace nuevo, con un token nuevo y una frase de acceso nueva. Tu profesional sanitario vuelve a necesitar ambos. También tienes que elegir de nuevo los contenidos, porque la selección antigua ya no se puede leer.</string>
     <string name="sharelink_retired_action">Crear enlace nuevo</string>

@@ -1639,6 +1639,24 @@
       "nl": "andere hoeveelheid, zie schema",
       "ru": "другое количество, см. план",
       "zh-Hans": "用量不同，见计划"
+    },
+    "shareLink.error.maybeCreated": {
+      "en": "A link may have been created already. Check the list.",
+      "de": "Vielleicht ist schon ein Link entstanden. Schau in der Liste nach.",
+      "es": "Puede que ya se haya creado un enlace. Compruébalo en la lista.",
+      "ko": "링크가 이미 만들어졌을 수 있어요. 목록을 확인해 주세요.",
+      "nl": "Misschien is er al een link aangemaakt. Kijk in de lijst.",
+      "ru": "Возможно, ссылка уже создана. Проверьте список.",
+      "zh-Hans": "链接可能已经创建，请查看列表。"
+    },
+    "settings.mcp.error.maybeCreated": {
+      "en": "A token may have been created already. Check the list.",
+      "de": "Vielleicht ist schon ein Token entstanden. Schau in der Liste nach.",
+      "es": "Puede que ya se haya creado un token. Compruébalo en la lista.",
+      "ko": "토큰이 이미 만들어졌을 수 있어요. 목록을 확인해 주세요.",
+      "nl": "Misschien is er al een token aangemaakt. Kijk in de lijst.",
+      "ru": "Возможно, токен уже создан. Проверьте список.",
+      "zh-Hans": "令牌可能已经创建，请查看列表。"
     }
   },
   "leaving": {

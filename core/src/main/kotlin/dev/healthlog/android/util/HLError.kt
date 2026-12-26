@@ -98,6 +98,10 @@ sealed class HLError : Exception(null, null, false, false) {
             else -> false
         }
 
+    /** After a write that is not sent twice: it may have arrived, and nobody said so. */
+    val leavesOpenWhetherItArrived: Boolean
+        get() = this is Network || this == Canceled || this is Decoding || this is Server && (fromElsewhere || status >= 500)
+
     /** Nobody answered, so what the phone still has is the best there is. */
     val isUnanswered: Boolean
         get() = this is Network || this == Offline || this == Canceled || this == ServerNotConfigured

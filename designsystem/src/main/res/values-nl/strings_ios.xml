@@ -6839,6 +6839,7 @@
     <string name="settings_licenses_sourcecode">Broncode</string>
     <string name="settings_licenses_text">Licentietekst</string>
     <string name="settings_localreport_title">Artsenrapport (lokaal)</string>
+    <string name="settings_mcp_error_maybecreated">Misschien is er al een token aangemaakt. Kijk in de lijst.</string>
     <string name="settings_mcp_scope_body">Je metingen, labuitslagen en medicatie, alleen lezen, tenzij je uitdrukkelijk meer toestaat.</string>
     <string name="settings_modules_imaging_subtitle">MRI, CT, röntgen en echo met verslag en beelden</string>
     <string name="settings_modules_mcp_subtitle">Een externe assistent je dossier laten lezen via MCP.</string>
@@ -7063,6 +7064,7 @@
     <string name="share_protected_badge">Beveiligd met wachtwoordzin</string>
     <string name="share_qr_caption">Of laat je arts deze code scannen. Hij bevat de link en de wachtwoordzin.</string>
     <string name="sharelink_error_forbiddenleaf">Een van de gekozen onderdelen kan niet via een deellink worden gedeeld (bijvoorbeeld verzekeringsgegevens). Haal het uit de selectie en probeer het opnieuw.</string>
+    <string name="sharelink_error_maybecreated">Misschien is er al een link aangemaakt. Kijk in de lijst.</string>
     <string name="sharelink_error_selectionrejected">De server heeft de gekozen onderdelen geweigerd. Open de selectie opnieuw (daarmee wordt de lijst opnieuw geladen) en kies nog een keer.</string>
     <string name="sharelink_remint_body">De oude link blijft ingetrokken en kan niet worden hersteld. Je maakt hier een nieuwe link aan, met een nieuw token en een nieuwe wachtwoordzin. Je arts heeft beide opnieuw nodig. Je moet ook de onderdelen opnieuw kiezen, omdat de oude selectie niet meer kan worden gelezen.</string>
     <string name="sharelink_retired_action">Nieuwe link maken</string>

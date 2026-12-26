@@ -6839,6 +6839,7 @@
     <string name="settings_licenses_sourcecode">Quellcode</string>
     <string name="settings_licenses_text">Lizenztext</string>
     <string name="settings_localreport_title">Arztbericht (lokal)</string>
+    <string name="settings_mcp_error_maybecreated">Vielleicht ist schon ein Token entstanden. Schau in der Liste nach.</string>
     <string name="settings_mcp_scope_body">Deine Messwerte, Laborwerte und Medikamente, nur lesend, solange du nicht ausdrücklich mehr erlaubst.</string>
     <string name="settings_modules_imaging_subtitle">MRT, CT, Röntgen und Ultraschall mit Befund und Bildern</string>
     <string name="settings_modules_mcp_subtitle">Einem externen Assistenten erlauben, deine Akte über MCP zu lesen.</string>
@@ -7063,6 +7064,7 @@
     <string name="share_protected_badge">Passphrase-geschützt</string>
     <string name="share_qr_caption">Oder lass deinen Arzt diesen Code scannen. Er enthält Link und Passphrase.</string>
     <string name="sharelink_error_forbiddenleaf">Ein ausgewählter Inhalt darf nicht über einen Freigabelink geteilt werden (zum Beispiel Versicherungsdaten). Nimm ihn aus der Auswahl und versuch es erneut.</string>
+    <string name="sharelink_error_maybecreated">Vielleicht ist schon ein Link entstanden. Schau in der Liste nach.</string>
     <string name="sharelink_error_selectionrejected">Der Server hat die gewählten Inhalte abgelehnt. Öffne die Auswahl noch einmal (die Liste wird dabei neu geladen) und wähle erneut.</string>
     <string name="sharelink_remint_body">Der alte Link bleibt widerrufen und lässt sich nicht wiederherstellen. Du erstellst hier einen neuen Link mit neuem Token und neuer Passphrase. Beides muss deine Ärztin oder dein Arzt neu bekommen. Die Inhalte musst du erneut auswählen, denn die alte Auswahl ist nicht mehr lesbar.</string>
     <string name="sharelink_retired_action">Neuen Link erstellen</string>

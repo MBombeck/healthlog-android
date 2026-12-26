@@ -6839,6 +6839,7 @@
     <string name="settings_licenses_sourcecode">소스 코드</string>
     <string name="settings_licenses_text">라이선스 전문</string>
     <string name="settings_localreport_title">진료용 리포트(로컬)</string>
+    <string name="settings_mcp_error_maybecreated">토큰이 이미 만들어졌을 수 있어요. 목록을 확인해 주세요.</string>
     <string name="settings_mcp_scope_body">측정값, 검사 결과, 약 정보예요. 직접 더 허용하지 않는 한 읽기 전용이에요.</string>
     <string name="settings_modules_imaging_subtitle">MRI, CT, 엑스레이, 초음파 검사와 판독지, 영상을 함께 보관해요</string>
     <string name="settings_modules_mcp_subtitle">외부 어시스턴트가 MCP로 내 기록을 읽을 수 있게 해요.</string>
@@ -7063,6 +7064,7 @@
     <string name="share_protected_badge">암호로 보호됨</string>
     <string name="share_qr_caption">또는 의사에게 이 코드를 스캔하게 하세요. 링크와 암호가 함께 들어 있어요.</string>
     <string name="sharelink_error_forbiddenleaf">선택한 항목 중 일부는 공유 링크로 공유할 수 없어요(예: 보험 정보). 선택에서 빼고 다시 시도해 주세요.</string>
+    <string name="sharelink_error_maybecreated">링크가 이미 만들어졌을 수 있어요. 목록을 확인해 주세요.</string>
     <string name="sharelink_error_selectionrejected">서버가 선택한 항목을 거부했어요. 선택 화면을 다시 열어(목록을 새로 불러와요) 다시 골라 주세요.</string>
     <string name="sharelink_remint_body">이전 링크는 해지된 상태로 남으며 복원할 수 없어요. 여기서는 새 토큰과 새 암호로 새 링크를 만들어요. 의료진에게 둘 다 다시 전달해야 해요. 이전 선택을 더 이상 읽을 수 없어서 공유할 항목도 다시 골라야 해요.</string>
     <string name="sharelink_retired_action">새 링크 만들기</string>

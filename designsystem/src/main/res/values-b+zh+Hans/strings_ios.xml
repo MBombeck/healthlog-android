@@ -6839,6 +6839,7 @@
     <string name="settings_licenses_sourcecode">源代码</string>
     <string name="settings_licenses_text">许可文本</string>
     <string name="settings_localreport_title">医生报告（本地）</string>
+    <string name="settings_mcp_error_maybecreated">令牌可能已经创建，请查看列表。</string>
     <string name="settings_mcp_scope_body">你的测量、化验与用药数据，默认只读，除非你明确允许更多。</string>
     <string name="settings_modules_imaging_subtitle">MRI、CT、X 线与超声检查，含报告与影像</string>
     <string name="settings_modules_mcp_subtitle">让外部助手通过 MCP 读取你的记录。</string>
@@ -7063,6 +7064,7 @@
     <string name="share_protected_badge">受口令保护</string>
     <string name="share_qr_caption">或者让医生扫描此码，其中包含链接与口令。</string>
     <string name="sharelink_error_forbiddenleaf">所选内容之一无法通过分享链接共享（例如保险信息）。请从选择中移除后重试。</string>
+    <string name="sharelink_error_maybecreated">链接可能已经创建，请查看列表。</string>
     <string name="sharelink_error_selectionrejected">服务器拒绝了你选择的内容。请重新打开选择（会重新加载列表）并再次选择。</string>
     <string name="sharelink_remint_body">旧链接保持撤销状态且无法恢复。你在此创建的是新链接，带新令牌与新口令。你的医生需要重新获取两者，内容也需要重新选择，因为旧的选择已无法读取。</string>
     <string name="sharelink_retired_action">创建新链接</string>

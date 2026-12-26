@@ -6839,6 +6839,7 @@
     <string name="settings_licenses_sourcecode">Исходный код</string>
     <string name="settings_licenses_text">Текст лицензии</string>
     <string name="settings_localreport_title">Отчёт для врача (локально)</string>
+    <string name="settings_mcp_error_maybecreated">Возможно, токен уже создан. Проверьте список.</string>
     <string name="settings_mcp_scope_body">Ваши измерения, результаты анализов и лекарства, только для чтения, если вы явно не разрешите больше.</string>
     <string name="settings_modules_imaging_subtitle">МРТ, КТ, рентген и УЗИ с заключениями и снимками</string>
     <string name="settings_modules_mcp_subtitle">Разрешить внешнему помощнику читать вашу карту через MCP.</string>
@@ -7063,6 +7064,7 @@
     <string name="share_protected_badge">Защищено кодовой фразой</string>
     <string name="share_qr_caption">Или пусть врач отсканирует этот код. В нём есть ссылка и кодовая фраза.</string>
     <string name="sharelink_error_forbiddenleaf">Одним из выбранных разделов нельзя поделиться через ссылку общего доступа (например, данными страхования). Уберите его из выбора и попробуйте ещё раз.</string>
+    <string name="sharelink_error_maybecreated">Возможно, ссылка уже создана. Проверьте список.</string>
     <string name="sharelink_error_selectionrejected">Сервер отклонил выбранные разделы. Откройте выбор заново (список перезагрузится) и выберите ещё раз.</string>
     <string name="sharelink_remint_body">Старая ссылка остаётся отозванной, и восстановить её нельзя. Здесь вы создаёте новую ссылку с новым токеном и новой кодовой фразой. Врачу снова понадобятся обе. Разделы тоже придётся выбрать заново, потому что прежний выбор больше не читается.</string>
     <string name="sharelink_retired_action">Создать новую ссылку</string>

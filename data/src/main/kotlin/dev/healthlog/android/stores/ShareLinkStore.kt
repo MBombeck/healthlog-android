@@ -100,11 +100,12 @@ class ShareLinkStore(private val repo: ShareLinkRepository, private val capabili
             error = when {
                 failure is ShareLinkError -> failure.userFacingDescription
                 failure is HLError && stepUp.requestIfProofRefusal(failure) -> StepUpRetry.requiredMessage
-                else -> {
-                    // The link may exist all the same, without an address anybody knows. In the list it can be revoked.
+                failure is HLError && failure.leavesOpenWhetherItArrived -> {
+                    // Without an address anybody knows. In the list it can be revoked.
                     links = tryOrNull { repo.listAtOnce() } ?: links
-                    message(`for` = failure, fallback = localized("Couldn't create the share link. Please try again."))
+                    localized("shareLink.error.maybeCreated")
                 }
+                else -> message(`for` = failure, fallback = localized("Couldn't create the share link. Please try again."))
             }
             return false
         } finally {

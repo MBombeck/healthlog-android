@@ -6839,6 +6839,7 @@
     <string name="settings_licenses_sourcecode">Source code</string>
     <string name="settings_licenses_text">License text</string>
     <string name="settings_localreport_title">Doctor report (local)</string>
+    <string name="settings_mcp_error_maybecreated">A token may have been created already. Check the list.</string>
     <string name="settings_mcp_scope_body">Your measurements, labs and medications, read-only unless you explicitly allow more.</string>
     <string name="settings_modules_imaging_subtitle">MRI, CT, X-ray and ultrasound exams with their reports and images</string>
     <string name="settings_modules_mcp_subtitle">Let an external assistant read your record over MCP.</string>
@@ -7063,6 +7064,7 @@
     <string name="share_protected_badge">Passphrase-protected</string>
     <string name="share_qr_caption">Or let your doctor scan this code. It includes the link and passphrase.</string>
     <string name="sharelink_error_forbiddenleaf">One of the selected contents can\'t be shared through a share link (insurance details, for example). Remove it from the selection and try again.</string>
+    <string name="sharelink_error_maybecreated">A link may have been created already. Check the list.</string>
     <string name="sharelink_error_selectionrejected">The server rejected the contents you picked. Open the selection again (that reloads the list) and choose once more.</string>
     <string name="sharelink_remint_body">The old link stays revoked and can\'t be restored. You\'re creating a new link here, with a new token and a new passphrase. Your clinician needs both again. You also have to pick the contents again, because the old selection can no longer be read.</string>
     <string name="sharelink_retired_action">Create new link</string>

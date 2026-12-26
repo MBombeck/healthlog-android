@@ -10,6 +10,7 @@ import dev.healthlog.android.repositories.McpRepository
 import dev.healthlog.android.repositories.ServerCapabilitiesRepository
 import dev.healthlog.android.repositories.ShareLinkError
 import dev.healthlog.android.repositories.ShareLinkRepository
+import dev.healthlog.android.util.localized
 import kotlinx.coroutines.runBlocking
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
@@ -111,8 +112,13 @@ class ShareLinkStoreSelectionTests {
             assertFalse("$answer", store.create(body))
             assertEquals("$answer", listOf("POST /api/share-links", "GET /api/share-links"), server.asked)
             assertEquals(listOf("new"), store.links.map { it.id })
-            assertTrue(store.error.orEmpty().isNotEmpty())
+            assertEquals(localized("shareLink.error.maybeCreated"), store.error)
         }
+        server.requests.clear()
+        server.answer = { Answer(409, """{"data":null,"error":"Too many links"}""") }
+        assertFalse(store.create(body))
+        assertEquals("a refusal made none", listOf("POST /api/share-links"), server.asked)
+        assertFalse(store.error == localized("shareLink.error.maybeCreated"))
     }
 
     @Test
@@ -123,5 +129,6 @@ class ShareLinkStoreSelectionTests {
         assertFalse(tokens.mintToken("Desk", McpTokenScope.entries.first()))
         assertEquals(listOf("POST /api/mcp/tokens", "GET /api/mcp/tokens"), server.asked)
         assertEquals(listOf("t1"), tokens.tokens.map { it.id })
+        assertEquals(localized("settings.mcp.error.maybeCreated"), tokens.error)
     }
 }

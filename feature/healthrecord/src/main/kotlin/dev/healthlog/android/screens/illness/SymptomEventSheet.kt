@@ -299,7 +299,7 @@ private fun Form(state: SymptomEventSheetState, mode: SymptomEventSheet.Mode, di
         IntensityRows(state)
     }
     Section {
-        DatePicker(state.occurredAt, { state.occurredAt = it }, Modifier.testTag("symptoms.edit.when"), latest = HLClock.now()) {
+        DatePicker(state.occurredAt, { state.occurredAt = it }, Modifier.testTag("symptoms.edit.when"), latest = HLClock.now(), stored = state.editedEvent?.occurredDate) {
             HLRowTitle(localizedString("symptoms.field.when"))
         }
         val options = state.episodeOptions

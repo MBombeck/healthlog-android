@@ -5,7 +5,6 @@ import dev.healthlog.android.util.HLError
 import dev.healthlog.android.util.tryOrNull
 import java.time.Instant
 import java.time.temporal.ChronoUnit
-import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.withContext
 import kotlinx.serialization.json.Json
 import kotlinx.serialization.json.JsonObject
@@ -27,6 +26,7 @@ internal val OutboxQueue.Operation.targetKeys: Set<String>
     get() = when (kind) {
         OutboxKind.updateMedication, OutboxKind.deleteMedication -> named("medication", "id")
         OutboxKind.updateIntake, OutboxKind.deleteIntake -> named("intake", "eventId")
+        OutboxKind.undoUnansweredIntake -> named("intake", "rowId")
         OutboxKind.updateMeasurement -> named("measurement", "id") + named("measurement", "diastolicId")
         OutboxKind.deleteMeasurement -> named("measurement", "id")
         OutboxKind.bulkDeleteMeasurements -> named("measurement", "ids")
@@ -66,9 +66,9 @@ internal val OutboxQueue.Operation.targetKeys: Set<String>
         -> emptySet()
     }
 
-/** What keeps a row behind another: the records it changes, and the one it waits for. */
+/** What keeps a row behind another: the records it changes, the one it waits for, and the dose it takes or takes back. */
 internal val OutboxQueue.Operation.orderKeys: Set<String>
-    get() = targetKeys + setOfNotNull(clientEntityId) + newEntryID
+    get() = targetKeys + setOfNotNull(clientEntityId, instantKey) + newEntryID + doseOrderKeys
 
 /** A new value of a custom metric has two names: the metric it waits for stands in the column, its own one only in here. */
 private val OutboxQueue.Operation.newEntryID: Set<String>
@@ -108,9 +108,9 @@ private fun OutboxQueue.Operation.wouldUndo(newer: OutboxQueue.Operation): Boole
  * deletion waits for none: what it finds goes with the record. Without a pause,
  * so two writes at once see each other. [endTurn] has to follow.
  */
-internal fun OutboxQueue.beginTurn(op: OutboxQueue.Operation, targets: Set<String>): Boolean {
+internal fun OutboxQueue.beginTurn(op: OutboxQueue.Operation, targets: Set<String>, turns: Set<String> = targets): Boolean {
     val isBehind = !op.erases && targets.any { it in liveTargets }
-    liveTargets += targets
+    liveTargets += turns
     return isBehind
 }
 
@@ -128,16 +128,15 @@ internal suspend fun OutboxQueue.isBehindWaiting(op: OutboxQueue.Operation, targ
  * gives it the id the server chose.
  */
 internal val OutboxQueue.Operation.isAboutUnsentRecord: Boolean
-    get() = clientEntityId?.let { OutboxQueue.isProvisionalEntityID(it) } == true &&
-        (targetKeys.isNotEmpty() || kind == OutboxKind.createCustomMetricEntry)
+    get() = foreignProvisionalIDs.isNotEmpty() || (clientEntityId?.let { OutboxQueue.isProvisionalEntityID(it) } == true && targetKeys.isNotEmpty())
 
 /** Behind the older one, and never past it. The replay sends both, and is told when this turn ends. */
 internal suspend fun OutboxQueue.queueUp(op: OutboxQueue.Operation, targets: Set<String>, persisted: Boolean): HLError {
     if (!persisted) throw HLError.NotPersisted("a write that waits its turn could not be stored")
-    val local = op.clientEntityId
     // The creation has landed since, and the page still shows the id from before.
-    val landed = landedEntityIDs[local.orEmpty()]
-    if (local != null && landed != null) tryOrNull { applyEntityRemap(from = local, to = landed) }
+    for (local in op.foreignProvisionalIDs + setOfNotNull(op.clientEntityId)) {
+        landedEntityIDs[local]?.let { landed -> tryOrNull { applyEntityRemap(from = local, to = landed) } }
+    }
     HLLog.outbox.info("Op ${op.kind.rawValue} queued behind an older change of the same record")
     waitingTurns += targets
     broadcast()

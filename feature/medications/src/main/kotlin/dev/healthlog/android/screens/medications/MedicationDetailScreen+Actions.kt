@@ -8,6 +8,7 @@ import dev.healthlog.android.stores.MedicationsStore
 import dev.healthlog.android.stores.applyOptimisticDelete
 import dev.healthlog.android.stores.applyOptimisticMark
 import dev.healthlog.android.stores.applyOptimisticTimeEdit
+import dev.healthlog.android.stores.completedForUndo
 import dev.healthlog.android.stores.deleteIntake
 import dev.healthlog.android.stores.editIntakeTakenAt
 import dev.healthlog.android.stores.markIntakeRetroactively
@@ -57,12 +58,16 @@ internal fun MedicationDetailScreenState.deleteIntake(event: PaginatedIntakeEven
     // An entry of the ledger may not be on the pages loaded; it is deleted all the same.
     val snapshot = store.applyOptimisticDelete(event.id)
     val medicationId = store.medication.id
+    // What the person looked at, not what is read below.
+    val shown = SeenIntake.shown(event)
     Task {
+        // Read before the entry is gone, so the undo brings the injection site back as well.
+        val complete = medicationsStore.completedForUndo(event, known = snapshot?.event, medicationId = medicationId)
         // With the slot, what this device marked for it goes as well.
-        val outcome = medicationsStore.deleteIntake(medicationId, event.id, SeenIntake.shown(event), slotAt = event.scheduledFor)
+        val outcome = medicationsStore.deleteIntake(medicationId, event.id, shown, slotAt = event.scheduledFor)
         handleOutcome(outcome) { if (snapshot != null) store.rollbackOptimisticDelete(snapshot.event, at = snapshot.index) }
         if (outcome is MedicationsStore.WriteOutcome.Success) {
-            medicationsStore.offerUndoForDeletedIntake(event, medicationId) { reloadHistory() }
+            medicationsStore.offerUndoForDeletedIntake(complete, medicationId) { reloadHistory() }
         }
     }
 }

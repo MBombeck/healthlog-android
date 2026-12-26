@@ -12,6 +12,7 @@ import dev.healthlog.android.util.timeIntervalSince
 import dev.healthlog.android.widgetshared.MedicationCapabilities
 import dev.healthlog.android.widgetshared.MedicationCapability
 import java.io.File
+import java.time.Duration
 import java.time.Instant
 import java.time.ZoneId
 import java.time.temporal.ChronoUnit
@@ -95,7 +96,7 @@ abstract class ReplayTest {
     ) = runBlocking {
         val text = checkNotNull(javaClass.getResource("/$folder/$name.json")).readText()
         val recording = Json.parseToJsonElement(text).jsonObject
-        val exchanges = recording.getValue("exchanges").jsonArray.map { archived(it.jsonObject) }.let(::withoutLooks).let { if (bySlot) bySlot(it) else it }
+        val exchanges = recording.getValue("exchanges").jsonArray.map { withHoursBeside(archived(it.jsonObject)) }.let(::withoutLooks).let { if (bySlot) bySlot(it) else it }
         moment = Instant.parse(recording.getValue("moment").jsonPrimitive.content)
         HLClock.hold(moment, zone)
         val left = exchanges.toMutableList()
@@ -220,6 +221,17 @@ abstract class ReplayTest {
             }
         }
         return JsonObject(exchange + change)
+    }
+
+    /** iOS 1.8.0 reads the doses of one day for the form, this app six hours more at both ends, see port/request-differences.tsv. */
+    private fun withHoursBeside(exchange: JsonObject): JsonObject {
+        if (!exchange.getValue("path").jsonPrimitive.content.endsWith("/dose-history")) return exchange
+        val query = exchange.getValue("query").jsonArray.map { it.jsonArray.map { part -> part.jsonPrimitive.content } }
+        val (from, to) = listOf("from", "to").map { name -> Instant.parse(query.firstOrNull { it[0] == name }?.get(1) ?: return exchange) }
+        if (Duration.between(from, to).toHours() > 25) return exchange
+        val wider = listOf("from" to from.minusSeconds(6 * 3600), "to" to to.plusSeconds(6 * 3600))
+            .map { (name, at) -> JsonArray(listOf(JsonPrimitive(name), JsonPrimitive(iso8601(at)))) }
+        return JsonObject(exchange + ("query" to JsonArray(wider)))
     }
 
     protected fun JsonObject.body(name: String): String = getValue("body").jsonObject.getValue(name).jsonPrimitive.content

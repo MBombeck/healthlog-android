@@ -121,3 +121,5 @@ platform/src/main/**/services/HealthConnectSync.kt: Health Connect behind Health
 platform/src/main/**/services/HealthPrivacyActivity.kt: Health Connect asks for a page about privacy
 platform/src/main/**/services/HealthSyncNotification.kt: what the sync says outside of the app
 core/src/main/**/util/LocalizedStandardCompare.kt: String.localizedStandardCompare
+core/src/main/kotlin/dev/healthlog/android/util/WallTime.kt: the times of a day the clocks change, as agreed between server, web and apps; the picker of iOS does it itself
+core/src/main/**/models/MedicationTapDose.kt: MedicationTapDose.swift, which iOS has since its commit 567827c1b and 1.8.0 does not

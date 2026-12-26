@@ -4,6 +4,7 @@ import android.content.Context
 import androidx.room.Room
 import dev.healthlog.android.services.HLLog
 import dev.healthlog.android.util.HLClock
+import dev.healthlog.android.util.fromRawValue
 import dev.healthlog.android.util.timeIntervalSince
 import dev.healthlog.android.util.tryOrNull
 import java.time.Instant
@@ -78,9 +79,18 @@ class OutboxStore internal constructor(database: OutboxDatabase, private val cip
 
     /** The server gave the record its id. Everything waiting for it now names that one. */
     suspend fun applyEntityRemap(from: String, to: String): Int {
-        val rewritten = operations.remapEntity(from, to)
+        val stamped = operations.remapEntity(from, to)
         // Whatever a change of a reading or a mood met before its entry was there, it was not this entry.
-        if (rewritten > 0) operations.startAnew(to, kinds = OutboxReplayService.instantKeyedDependentKinds.map { it.rawValue })
+        if (stamped > 0) operations.startAnew(to, kinds = OutboxReplayService.instantKeyedDependentKinds.map { it.rawValue })
+        // The rows that only name the record: a value of the metric, a reading of the marker. Given up ones too, they can be sent again.
+        var rewritten = stamped
+        for (row in operations.live() + operations.deadLettered()) {
+            val kind = OutboxKind.entries.fromRawValue(row.kindRaw) ?: continue
+            val payload = tryOrNull { cipher.decrypt(row.payload.toByteString()) } ?: continue
+            val retargeted = ProvisionalReference.retargeted(payload, kind, from, to) ?: continue
+            operations.rewritePayload(row.id, cipher.encrypt(retargeted).toByteArray())
+            if (row.clientEntityId != to) rewritten += 1
+        }
         return rewritten
     }
 

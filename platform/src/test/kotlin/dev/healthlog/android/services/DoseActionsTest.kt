@@ -67,6 +67,10 @@ class DoseActionsTest {
     @Volatile
     private var refusedToOpen = 0
 
+    /** Between the arrival of a dose and its answer. */
+    @Volatile
+    private var beforeAnswer: () -> Unit = {}
+
     /** The server takes the request and never answers. */
     @Volatile
     private var isSilent = false
@@ -94,6 +98,7 @@ class DoseActionsTest {
                     return MockResponse.Builder().code(503).build()
                 }
                 sent += request.body?.utf8().orEmpty()
+                beforeAnswer()
                 whenAsked += world.shown.size to runBlocking { outbox.snapshot().size }
                 val body = if (status == 200) """{"data":{"processed":1,"entries":[$entry]},"error":null}""" else """{"data":null,"error":"refused","meta":{"errorCode":"x"}}"""
                 return MockResponse.Builder().code(status).setHeader("Content-Type", "application/json").body(body).build()
@@ -355,16 +360,37 @@ class DoseActionsTest {
         reminders.rearm(Cause.timeZone)
         HLClock.hold(world.at("2026-12-24T02:00"), bangkok)
         reminders.rearm(Cause.alarm)
-        actions().perform(DoseNotification.Button.take, "med-1@${world.at("2026-12-24T02:00").epochSecond}", UUID.randomUUID().toString())
+        actions().perform(DoseNotification.Button.take, "med-1@${world.at("2026-12-24T08:00").epochSecond}", UUID.randomUUID().toString())
         assertTrue(sent.single(), """"forceSlotInstant":"2026-12-24T07:00:00Z"""" in sent.single())
     }
 
     @Test
-    fun `a notification of an account that is gone does nothing`() = runBlocking {
+    fun `a notification of an account that is gone records nothing, and says so`() = runBlocking {
         reminders.clear()
         actions().perform(DoseNotification.Button.take, doseKey, UUID.randomUUID().toString())
+        assertEquals(listOf("med.action_not_saved.title"), world.titles)
         assertEquals(0, sent.size)
         assertEquals(0, waiting().size)
         assertEquals(null as DoseAlarm?, reminders.rung(doseKey))
+    }
+
+    @Test
+    fun `refused for a medication that is gone, the answer is not swallowed`() = runBlocking {
+        entry = """{"index":0,"status":"skipped","reason":"medication_not_found"}"""
+        // The list without it comes while the answer is on its way.
+        beforeAnswer = { world.load(reminders) }
+        actions().perform(DoseNotification.Button.take, doseKey, UUID.randomUUID().toString())
+        assertEquals(listOf("med.action_not_saved.title"), world.titles)
+        assertEquals(0, waiting().size)
+        assertTrue("the dose is open", !world.ledger.contains("med-1", world.at("2026-12-23T08:00")))
+    }
+
+    @Test
+    fun `a key that names another dose is refused in words, and the reminder stands`() = runBlocking {
+        entry = """{"index":0,"status":"skipped","reason":"idempotency_key_reused"}"""
+        actions().perform(DoseNotification.Button.take, doseKey, UUID.randomUUID().toString())
+        assertEquals(listOf("Secretin"), world.titles)
+        assertTrue("med.intake.error.notSaved" in world.shown.single().extras.getCharSequence(Notification.EXTRA_TEXT).toString())
+        assertEquals(0, waiting().size)
     }
 }

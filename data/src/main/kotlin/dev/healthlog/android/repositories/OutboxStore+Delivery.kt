@@ -13,8 +13,8 @@ suspend fun OutboxStore.markDeadLetter(id: UUID, lastError: String?, now: Instan
 
 suspend fun OutboxStore.exists(id: UUID): Boolean = operations.count(id.toString()) > 0
 
-/** Without the note the replay reads the row as never sent. */
-suspend fun OutboxStore.clearLastError(id: UUID) = operations.clearLastError(id.toString())
+/** The note of a row. Without one the replay reads it as never sent. */
+suspend fun OutboxStore.setLastError(note: String?, id: UUID) = operations.setLastError(id.toString(), note)
 
 /** What was lost: the kind and whose it was, nothing of what it held. */
 data class OutboxUnreadableDiscard(val kindRaw: String, val ownerUserID: String?)

@@ -33,7 +33,7 @@ class CorrectedTextsTest {
             listOf("Каждые 2 недели", "Каждые 5 недель", "Каждую 21 неделю"),
             listOf(2, 5, 21).map { text("Every %d weeks", it) },
         )
-        assertEquals("Из Withings за последние 3 дня", text("insights.provenance %@ %lld", "Withings", 3))
+        assertEquals("Withings за 3 дня", text("insights.provenance %@ %lld", "Withings", 3))
         assertEquals("Удалить 21 измерение?", text("Delete %lld measurements?", 21))
     }
 

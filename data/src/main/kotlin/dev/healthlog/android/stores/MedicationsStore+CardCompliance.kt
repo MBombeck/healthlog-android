@@ -62,5 +62,10 @@ internal suspend fun MedicationsStore.refreshAllCardComplianceSnapshotsThrottled
     if (active == lastComplianceFanoutIDs && last != null && now.timeIntervalSince(last) < MedicationsStore.complianceFanoutThrottle) return
     lastComplianceFanoutIDs = active
     lastComplianceFanoutAt = now
-    refreshAllCardComplianceSnapshots(sessionLease)
+    try {
+        refreshAllCardComplianceSnapshots(sessionLease)
+    } finally {
+        // Left before every card had its answer: the next one who asks is not turned away.
+        if (active.any { it !in complianceCardSnapshots && it !in failedComplianceFetchIDs }) lastComplianceFanoutAt = null
+    }
 }

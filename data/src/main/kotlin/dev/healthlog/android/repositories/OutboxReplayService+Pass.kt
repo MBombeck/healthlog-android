@@ -41,11 +41,12 @@ internal suspend fun OutboxReplayService.runGuardedPass() {
         }
         again = ownedTheGuard && rerun.triggerTurnedAway
     }
+    publishSettledDoses()
 }
 
 private suspend fun OutboxReplayService.runPass(generation: Long) {
     runPhase = "snapshot"
-    val snapshot = outbox.snapshot()
+    val snapshot = rowsForPass(clock())
     reportUnreadableRows()
     if (snapshot.isEmpty()) return
     HLLog.outbox.info("Outbox replay starts (${snapshot.size} operations)")
@@ -56,9 +57,13 @@ private suspend fun OutboxReplayService.runPass(generation: Long) {
     // Records whose earlier write failed or rests in this pass. The later ones
     // wait, or an edit would arrive before what it edits, or before an older one.
     val blockedEntities = mutableSetOf<String>()
-    for (op in snapshot) {
+    // Creations that have not landed. A row that names one waits for it, whatever keeps it back.
+    val waitingCreates = snapshot.mapNotNull { it.ownProvisionalID }.toMutableSet()
+    for (stored in snapshot.leavingOutTakenBack()) {
         // The watchdog started another pass: this one sends nothing more.
         if (!isCurrentRun(generation)) break
+        // The snapshot is older than the creations that landed in this pass.
+        val op = stored.retargeted(landed = idRemap)
         // Read again for every row: someone else may sign in during a long pass.
         val currentUser = currentUserProvider()
         val quarantine = op.quarantineReason(currentUserID = currentUser)
@@ -72,20 +77,19 @@ private suspend fun OutboxReplayService.runPass(generation: Long) {
         }
         val keepsItsTurn = keepsItsTurn(op, now)
         if (holdsThisPass(op, now)) {
-            // A creation that waits, for whatever reason, holds back what was queued on its own id:
-            // sent first, a change meets a 404 and is lost.
-            blockedEntities += setOfNotNull(OutboxReplayService.remapKey(of = op))
             if (keepsItsTurn) blockedEntities += op.orderKeys
             continue
         }
-        if (op.orderKeys.any { it in blockedEntities }) {
+        if (op.orderKeys.any { it in blockedEntities } || op.waitsBehind(waitingCreates)) {
             blockedEntities += op.orderKeys
             continue
         }
         try {
             runPhase = "dispatch ${op.kind.rawValue}"
+            noteSend(op, now)
             val createdServerId = pausingOnRateLimit(op, passStartedAt = now) { dispatchBoundToOwner(op) }
             onReplaySuccess(op, createdServerId, generation)
+            waitingCreates -= setOfNotNull(op.ownProvisionalID)
         } catch (cancellation: CancellationException) {
             onInterrupted(op)
             throw cancellation
@@ -98,7 +102,12 @@ private suspend fun OutboxReplayService.runPass(generation: Long) {
                     onRetriableFailure(op, error, degraded, now)
                 }
                 error is OutboxReplayService.UndecodablePayload -> onUndecodablePayload(op, error, now)
-                else -> blockedEntities += holdingDependents(op, afterNonRetriable = error, now = now)
+                else -> {
+                    val held = holdingDependents(op, afterNonRetriable = error, now = now)
+                    blockedEntities += held
+                    // Refused for good: there is nothing left to wait for.
+                    if (held.isEmpty()) waitingCreates -= setOfNotNull(op.ownProvisionalID)
+                }
             }
         }
     }

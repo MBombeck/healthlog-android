@@ -16,7 +16,6 @@ import dev.healthlog.android.util.WireDate
 import dev.healthlog.android.util.timeIntervalSince
 import java.time.Instant
 import kotlin.math.abs
-import kotlinx.coroutines.delay
 import kotlinx.serialization.Serializable
 
 /**
@@ -195,68 +194,4 @@ internal suspend fun MedicationsRepository.deleteAsSeen(
         val row = rowAsSeen() ?: return
         deleteIntakeRequest(medicationId, eventId, IntakeUndoPrecondition.of(row.syncVersion, writeKey), idempotencyKey)
     }
-}
-
-// MARK: - Taking an own dose back
-
-/**
- * Undo of a dose that said [sent] and went out under [writeKey]. With the row
- * the server answered it is deleted, and no other one. Without an answer it is
- * taken out of the outbox; when it may have been sent all the same, its row is
- * looked for by the key. False when it never left this device.
- */
-suspend fun MedicationsRepository.takeBackOwnDose(
-    medicationId: String,
-    rowID: String?,
-    syncVersion: Int?,
-    writeKey: String?,
-    sent: SeenIntake,
-    mayHaveLanded: Boolean = true,
-): Boolean {
-    if (rowID != null) {
-        deleteIntake(medicationId, rowID, shown = sent, expected = IntakeUndoPrecondition.of(syncVersion, writeKey))
-        return true
-    }
-    if (writeKey == null) return false
-    val wasNeverSent = withdrawQueuedTake(writeKey)
-    if (wasNeverSent && !mayHaveLanded) return false
-    val idempotencyKey = IdempotencyKey()
-    val op = OutboxQueue.Operation(
-        kind = OutboxKind.deleteIntake,
-        payload = OutboxQueue.Payloads.encode(
-            OutboxQueue.Payloads.DeleteIntake(medicationId, eventId = "", expectedIdempotencyKey = writeKey, seen = sent),
-        ),
-        idempotencyKey = idempotencyKey.raw,
-    )
-    outbox.writeAhead(op) { deleteByKey(medicationId, writeKey, sent, idempotencyKey) }
-    return true
-}
-
-/** True when the row was still here and no pass had sent it. */
-private suspend fun MedicationsRepository.withdrawQueuedTake(idempotencyKey: String): Boolean {
-    val isTheDose = { op: OutboxQueue.Operation -> op.kind in takeKinds && op.idempotencyKey == idempotencyKey }
-    repeat(withdrawAttempts) {
-        val waiting = outbox.snapshot().firstOrNull(isTheDose)
-        when (outbox.withdrawPending(matches = isTheDose)) {
-            is PendingWithdrawal.Withdrawn -> return waiting?.lastAttemptAt == null
-            is PendingWithdrawal.Absent -> return false
-            // On its way this very moment. What became of it is known when that send ends.
-            is PendingWithdrawal.GoingOut -> delay(withdrawPause)
-        }
-    }
-    return false
-}
-
-private const val withdrawAttempts = 240
-private const val withdrawPause = 250L
-
-/**
- * A dose whose row nobody here knows. When it never arrived there is nothing to
- * delete. A correction by the id of the row keeps the key, so the key alone does
- * not say that the row is still the dose that was [sent].
- */
-internal suspend fun MedicationsRepository.deleteByKey(medicationId: String, writeKey: String, sent: SeenIntake, idempotencyKey: IdempotencyKey) {
-    val row = currentRow(medicationId, around = sent.scheduledFor) { it.idempotencyKey == writeKey } ?: return
-    if (!sent.says(row.takenAt, row.skipped)) throw IntakeUndoPrecondition.changedSinceSeenNotice
-    deleteAsSeen(medicationId, row.id, IntakeUndoPrecondition.of(row.syncVersion, writeKey), sent, late = false, idempotencyKey)
 }

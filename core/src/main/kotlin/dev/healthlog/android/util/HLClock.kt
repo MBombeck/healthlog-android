@@ -5,7 +5,7 @@ import java.time.Instant
 import java.time.ZoneId
 
 /**
- * The one place that reads the clock and the device's time zone.
+ * The one place that reads the clock and the time zones.
  *
  * iOS reads `.now` directly in hundreds of places. Here each of them is
  * `HLClock.now()`, so a capture or a test can replay a fixed moment.
@@ -17,8 +17,15 @@ object HLClock {
 
     fun now(): Instant = (fixed ?: Clock.systemUTC()).instant()
 
-    /** The device's zone. Rules about the account's day take the profile's zone as a parameter. */
-    fun zone(): ZoneId = fixed?.zone ?: ZoneId.systemDefault()
+    /**
+     * The zone the app asks and shows in: the one of the profile, wherever the
+     * phone is. Agreed with the server, the web and iOS after 1.8.0. Before the
+     * profile is known it is the one of the phone.
+     */
+    fun zone(): ZoneId = ProfileTimeZoneBox.shared.current
+
+    /** The zone of the phone: when a reminder rings, and the question whether the account should follow. Nothing that was recorded. */
+    fun deviceZone(): ZoneId = fixed?.zone ?: ZoneId.systemDefault()
 
     /** Holds the clock at [instant] until [release]. Tests and captures only. */
     fun hold(instant: Instant, zone: ZoneId) {

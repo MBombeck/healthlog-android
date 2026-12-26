@@ -30,6 +30,13 @@ open class EpisodeFormState(
     parentConditionId: String?,
     note: String,
 ) {
+    /** The moment that is being changed, null for a new episode. */
+    protected open val isStored: Boolean get() = false
+    private val openedOnset = onsetAt
+    private val openedResolved = resolvedAt
+    internal val storedOnset: Instant? get() = openedOnset.takeIf { isStored }
+    internal val storedResolved: Instant? get() = openedResolved.takeIf { isStored }
+
     var label by mutableStateOf(label)
     var type by mutableStateOf(type)
     var lifecycle by mutableStateOf(lifecycle)
@@ -82,10 +89,10 @@ internal fun EpisodeFormState.Sections(lifecycles: List<IllnessLifecycle>, paren
         }
     }
     Section(header = { HLSectionHeader(localizedString("illness.add.section.onset")) }) {
-        DatePicker(onsetAt, { onOnset(it) }, latest = HLClock.now()) { HLRowTitle(localizedString("illness.add.onsetAt")) }
+        DatePicker(onsetAt, { onOnset(it) }, latest = HLClock.now(), stored = storedOnset) { HLRowTitle(localizedString("illness.add.onsetAt")) }
         Toggle(hasResolvedAt, { hasResolvedAt = it }) { HLRowTitle(localizedString("illness.add.resolved.toggle")) }
         if (hasResolvedAt) {
-            DatePicker(resolvedAt, { resolvedAt = it }, earliest = onsetAt, latest = HLClock.now()) { HLRowTitle(localizedString("illness.add.resolvedAt")) }
+            DatePicker(resolvedAt, { resolvedAt = it }, earliest = onsetAt, latest = HLClock.now(), stored = storedResolved) { HLRowTitle(localizedString("illness.add.resolvedAt")) }
         }
     }
     Section(header = { HLSectionHeader(localizedString("illness.add.section.note")) }) {

@@ -15,11 +15,11 @@ import dev.healthlog.android.repositories.IllnessRepository
 import dev.healthlog.android.repositories.OutboxQueue
 import dev.healthlog.android.repositories.isProvisionalEntityID
 import dev.healthlog.android.repositories.isWaitingInQueue
+import dev.healthlog.android.repositories.makeProvisionalEntityID
 import dev.healthlog.android.services.HLLog
 import dev.healthlog.android.util.HLClock
 import dev.healthlog.android.util.HLError
 import dev.healthlog.android.util.iso8601
-import java.util.UUID
 import kotlinx.coroutines.CancellationException
 
 /** What the page of an episode says about its logged days. */
@@ -333,7 +333,7 @@ class IllnessStore(private val repository: IllnessRepository, private val undo: 
         dayLogTimelineState = IllnessDayLogTimelineState.Loaded(sortedDayLogs())
     }
 
-    private fun optimisticID(): String = "optimistic-${UUID.randomUUID().toString().uppercase()}"
+    private fun optimisticID(): String = OutboxQueue.makeProvisionalEntityID()
 
     private fun optimisticEpisode(from: IllnessEpisodeCreate, id: String): IllnessEpisodeDTO {
         val now = iso8601(HLClock.now())

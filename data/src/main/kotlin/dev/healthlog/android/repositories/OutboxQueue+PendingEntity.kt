@@ -28,8 +28,10 @@ suspend fun OutboxQueue.withdrawPending(
     acceptingMaybeLanded: Boolean = true,
     matches: (OutboxQueue.Operation) -> Boolean,
 ): PendingWithdrawal = withContext(isolation) {
-    val op = snapshot().firstOrNull { !it.delivered && matches(it) } ?: return@withContext PendingWithdrawal.Absent
-    val mayHaveLanded = OutboxReplayService.unconfirmedSince(op.lastError) != null
+    val op = pending(matches) ?: return@withContext PendingWithdrawal.Absent
+    // A change of a record only this phone knows never landed: no route of the server takes that id.
+    val isOnPhoneRecord = op.ownProvisionalID == null && op.clientEntityId?.let { OutboxQueue.isProvisionalEntityID(it) } == true
+    val mayHaveLanded = !isOnPhoneRecord && OutboxReplayService.unconfirmedSince(op.lastError) != null
     if (mayHaveLanded && !acceptingMaybeLanded) return@withContext PendingWithdrawal.GoingOut
     if (!claim(op.id)) return@withContext PendingWithdrawal.GoingOut
     try {
@@ -47,12 +49,16 @@ suspend fun OutboxQueue.withdrawPending(
     PendingWithdrawal.Withdrawn(mayHaveLanded)
 }
 
+/** The oldest row [matches] accepts, waiting or set aside unconfirmed: that one can still go out, so a change of its record must find it. */
+private suspend fun OutboxQueue.pending(matches: (OutboxQueue.Operation) -> Boolean): OutboxQueue.Operation? =
+    snapshot().firstOrNull { !it.delivered && matches(it) } ?: unconfirmedSetAside(currentOwnerProvider()).firstOrNull(matches)
+
 /** Changes a waiting row in place. Never one that may be on the server: it would land a second time. */
 suspend fun OutboxQueue.rewritePending(
     matches: (OutboxQueue.Operation) -> Boolean,
     payload: (OutboxQueue.Operation) -> ByteString?,
 ): PendingRewrite = withContext(isolation) {
-    val op = snapshot().firstOrNull { !it.delivered && matches(it) } ?: return@withContext PendingRewrite.Absent
+    val op = pending(matches) ?: return@withContext PendingRewrite.Absent
     if (OutboxReplayService.unconfirmedSince(op.lastError) != null) return@withContext PendingRewrite.GoingOut
     val rewritten = payload(op) ?: return@withContext PendingRewrite.GoingOut
     if (!claim(op.id)) return@withContext PendingRewrite.GoingOut
@@ -90,7 +96,10 @@ suspend fun OutboxQueue.landedServerID(forEntity: String): String? = withContext
 /** A write about a record whose creation is on its way right now. */
 suspend fun OutboxQueue.enqueueDependent(op: OutboxQueue.Operation, on: String) = withContext(isolation) {
     enqueue(op.copy(clientEntityId = on))
-    landedEntityIDs[on]?.let { serverID -> tryOrNull { applyEntityRemap(from = on, to = serverID) } }
+    landedEntityIDs[on]?.let { serverID ->
+        tryOrNull { applyEntityRemap(from = on, to = serverID) }
+        requestReplay()
+    }
 }
 
 private fun OutboxQueue.claim(id: UUID): Boolean = id !in replaySendIDs && liveSendIDs.add(id)

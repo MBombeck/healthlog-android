@@ -27,8 +27,13 @@ import androidx.core.app.ActivityOptionsCompat
 import androidx.test.core.app.ApplicationProvider
 import dev.healthlog.android.designsystem.Sheet
 import dev.healthlog.android.models.ApiTokenMintResponse
+import dev.healthlog.android.models.Measurement
+import dev.healthlog.android.models.MeasurementValue
+import dev.healthlog.android.models.MetricKind
 import dev.healthlog.android.models.SetupFeature
 import dev.healthlog.android.models.auth.MfaStatus
+import dev.healthlog.android.repositories.OutboxKind
+import dev.healthlog.android.repositories.OutboxQueue
 import dev.healthlog.android.screens.personalsettings.EditProfileSheet
 import dev.healthlog.android.screens.settings.sub.McpTokenRevealSheet
 import dev.healthlog.android.services.ServerVersionInfo
@@ -43,6 +48,8 @@ import dev.healthlog.android.util.KnownServerVersion
 import dev.healthlog.android.util.localized
 import java.io.File
 import java.time.Instant
+import kotlinx.coroutines.runBlocking
+import okio.ByteString.Companion.encodeUtf8
 import org.junit.Assert.assertEquals
 import org.junit.Assume.assumeTrue
 import org.junit.Test
@@ -112,6 +119,64 @@ class SettingsStatesCapture(private val variant: CaptureVariant) : ScreenCapture
         KnownServerVersion.record(ServerVersionInfo("1.51.0", features = listOf(SetupFeature.key)), world.container.defaults)
         drive({ world.Stack(SettingsRoute.account) }) { waitForTag("settings.account.showSetupCardRow") }
         assertEquals(1, world.asked.count { it.path == "/api/setup" })
+    }
+
+    // MARK: - Entries held back
+
+    /** What the app does not send by itself is named with its reason, and goes out on the word of the person. */
+    @Test
+    fun heldWrites() {
+        val world = world()
+        runBlocking {
+            for (note in listOf("parked:not_stored status=422", "parked:not_stored status=422", "parked:unmappable_identifier", "parked:refused")) {
+                world.container.outbox.enqueue(OutboxQueue.Operation(kind = OutboxKind.createMeasurement, payload = "{}".encodeUtf8(), ownerUserID = "user-1", lastError = note))
+            }
+        }
+        page("settings-server-held", SettingsRoute.serverSync, world) {
+            waitForTag("settings.hkdiag.heldResend")
+            waitForTag("settings.server.commitRow")
+        }
+    }
+
+    /** The (i) of the page says why they wait, and is there only while something does. */
+    @Test
+    fun heldWritesInfo() {
+        val world = world()
+        runBlocking {
+            world.container.outbox.enqueue(OutboxQueue.Operation(kind = OutboxKind.createMeasurement, payload = "{}".encodeUtf8(), ownerUserID = "user-1", lastError = "parked:refused"))
+        }
+        page("settings-server-held-info", SettingsRoute.serverSync, world) {
+            waitForTag("settings.server.commitRow")
+            waitForTag("settings.hkdiag.info")
+            onNodeWithTag("settings.hkdiag.info").performClick()
+            waitForTag("settings.hkdiag.info.sheet")
+        }
+    }
+
+    @Test
+    fun `without held entries the page of the server explains nothing`() {
+        val world = world()
+        drive({ world.Stack(SettingsRoute.serverSync) }) {
+            waitForTag("settings.server.commitRow")
+            assertEquals(0, onAllNodes(hasTestTag("settings.hkdiag.info")).fetchSemanticsNodes().size)
+        }
+    }
+
+    @Test
+    fun `held entries go out once when the person says so`() {
+        val world = world()
+        val reading = Measurement("row-1", MetricKind.weight, Instant.parse("2026-12-24T08:00:00Z"), MeasurementValue.Scalar(80.0))
+        runBlocking {
+            world.container.outbox.enqueue(
+                OutboxQueue.Operation(kind = OutboxKind.createMeasurement, payload = OutboxQueue.Payloads.encode(reading), ownerUserID = "user-1", lastError = "parked:not_stored status=422"),
+            )
+        }
+        drive({ world.Stack(SettingsRoute.serverSync) }) {
+            tapTag("settings.hkdiag.heldResend")
+            waitFor(hasText(localized("settings.hkdiag.held_resend_result %lld", 1)))
+            until { world.asked.any { it.method == "POST" && it.path == "/api/measurements" } }
+        }
+        assertEquals("sent once, by the tap", 1, world.asked.count { it.method == "POST" && it.path == "/api/measurements" })
     }
 
     @Composable

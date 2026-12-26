@@ -11,13 +11,13 @@ import dev.healthlog.android.models.custommetrics.CustomMetricEntryPatch
 import dev.healthlog.android.models.custommetrics.CustomMetricPatch
 import dev.healthlog.android.models.records.over
 import dev.healthlog.android.repositories.CustomMetricsRepository
+import dev.healthlog.android.repositories.OutboxQueue
+import dev.healthlog.android.repositories.makeProvisionalEntityID
 import dev.healthlog.android.services.HLLog
 import dev.healthlog.android.util.HLClock
 import dev.healthlog.android.util.HLError
 import dev.healthlog.android.util.iso8601
 import dev.healthlog.android.util.localizedCaseInsensitiveOrder
-import java.util.Locale
-import java.util.UUID
 import kotlinx.coroutines.CancellationException
 
 /**
@@ -261,7 +261,7 @@ class CustomMetricsStore(private val repository: CustomMetricsRepository, privat
     // MARK: - Private
 
     /** The replay finds what waits for it by the beginning of its id. */
-    private fun optimisticID(): String = "optimistic-${UUID.randomUUID().toString().uppercase(Locale.ROOT)}"
+    private fun optimisticID(): String = OutboxQueue.makeProvisionalEntityID()
 
     private fun optimisticMetric(from: CustomMetricCreate, id: String): CustomMetricDTO {
         val now = iso8601(HLClock.now())

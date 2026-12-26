@@ -25,6 +25,7 @@ import dev.healthlog.android.designsystem.hlAnimation
 import dev.healthlog.android.designsystem.localizedString
 import dev.healthlog.android.designsystem.swiftUISpring
 import dev.healthlog.android.services.HealthSyncProgress
+import dev.healthlog.android.stores.DashboardStore
 import dev.healthlog.android.stores.SyncStateStore
 import dev.healthlog.android.util.Task
 import dev.healthlog.android.util.UserDefaults
@@ -84,13 +85,13 @@ object FirstLoginSyncBanner {
 
 /** Above the bar, over the pages. */
 @Composable
-fun FirstLoginSyncBanner(syncState: SyncStateStore, health: HealthSyncProgress, defaults: UserDefaults, modifier: Modifier = Modifier) {
+fun FirstLoginSyncBanner(syncState: SyncStateStore, dashboard: DashboardStore, health: HealthSyncProgress, defaults: UserDefaults, modifier: Modifier = Modifier) {
     var phase by remember { mutableStateOf(FirstLoginSyncBanner.Phase.pending) }
     var completed by remember { mutableStateOf(defaults.bool(forKey = FirstLoginSyncBanner.completedDefaultsKey)) }
     val reading = FirstLoginSyncBanner.Reading(
         hasCompletedFirstSync = completed,
-        hasHandshake = syncState.lastHandshakeAt != null,
-        isLoading = syncState.isLoading,
+        hasHandshake = syncState.lastHandshakeAt != null || dashboard.summary != null,
+        isLoading = syncState.isLoading || dashboard.isLoading,
         pendingSyncCount = syncState.pendingSyncCount,
         health = health,
     )
@@ -143,5 +144,4 @@ internal fun FirstLoginSyncBanner.Phase.Banner(reading: FirstLoginSyncBanner.Rea
     FirstLoginSyncBanner.Phase.done -> HLSyncBanner(localizedString("sync.banner.done"), Modifier.testTag("sync.firstLogin.done"), symbol = "checkmark.circle.fill")
 }
 
-// omitted: dashboardStore: the start page is not in this app yet, so the first contact with the server is what ends the wait
 // inlined: windowOpen, firstSyncLanded, isActivelySyncing, bannerText, markCompletedIfDataLanded, showDoneThenFinish: Reading and move above

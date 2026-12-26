@@ -60,6 +60,9 @@ class OverviewContainerTest {
     private var modules = "{}"
     private var hintsRefused = false
 
+    @Volatile
+    private var features = listOf("account.dismissed-hints")
+
     /** Set: what is asked for the day waits for it. */
     @Volatile
     private var held: CountDownLatch? = null
@@ -83,7 +86,7 @@ class OverviewContainerTest {
     private fun answer(request: RecordedRequest): Answer = when (val path = request.url.encodedPath) {
         "/api/auth/me" -> Answer.data("""{"id":"hermetic-user","modules":$modules,"ai":$ai,"dismissedHints":["ai-setup"]}""")
         "/api/user/ai-provider" -> Answer.data("""{"provider":"OPENAI","aiAvailable":true}""")
-        "/api/version" -> Answer.data("""{"version":"1.51.0","features":["account.dismissed-hints"]}""")
+        "/api/version" -> Answer.data("""{"version":"1.51.0","features":[${features.joinToString(",") { "\"$it\"" }}]}""")
         "/api/insights/coach/nudge-status" -> Answer.data("""{"unread":true,"nudgedAt":"2026-12-24T06:00:00.000Z"}""")
         "/api/auth/me/dismissed-hints" ->
             if (hintsRefused) Answer(503, """{"data":null,"error":"down"}""") else Answer.data("""{"dismissedHints":["ai-setup","ai-consent-request"]}""")
@@ -91,6 +94,8 @@ class OverviewContainerTest {
             held?.let { check(it.await(30, TimeUnit.SECONDS)) { "The test never let the answer go" } }
             Answer.data("""{"worthALook":[],"asks":[]}""")
         }
+        "/api/daily/morning" ->
+            Answer.data("""{"lead":{"rank":8,"key":"in_range","text":"All quiet.","language":"en"},"cards":[],"generatedAt":"x"}""")
         "/api/insights/derived/batch" -> Answer.data(
             """
             {"metrics":{"COINCIDENT_DEVIATION":{"metric":"COINCIDENT_DEVIATION","status":"ok","value":{"score":1},
@@ -219,6 +224,22 @@ class OverviewContainerTest {
         assertTrue(container.overview.dailyDigestStore.digest != null)
         container.foregroundInsightsWarm()
         assertEquals("a moment later it is still the same day", 1, count("GET /api/daily/digest"))
+    }
+
+    /** The start page was read before anybody knew what the server can do: the morning must not wait until that read is old. */
+    @Test
+    fun `once the server lists the morning the start page is read again`() = onMain {
+        val container = container()
+        val day = container.overview.dailyDigestStore
+        container.refreshServerCapabilitiesIfStale()
+        day.refreshIfStale()
+        assertTrue(day.presentation !is DailyDigestStore.Presentation.Morning)
+        assertEquals(0, count("GET /api/daily/morning"))
+        features = features + "daily.morning"
+        container.refreshServerCapabilitiesAfterSignIn()
+        assertEquals(1, count("GET /api/daily/morning"))
+        assertTrue(day.presentation is DailyDigestStore.Presentation.Morning)
+        assertTrue("and the medications with it", count("GET /api/medications") > 0)
     }
 
     /** The wait ends with the pass, the read goes on, and the sign-out ends that too. */

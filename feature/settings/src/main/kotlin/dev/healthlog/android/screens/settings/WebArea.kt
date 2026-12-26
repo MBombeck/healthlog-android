@@ -50,6 +50,7 @@ enum class WebArea(internal val path: String) {
     mentalWellbeing("/mental-wellbeing"),
     checkups("/care"),
     achievements("/achievements"),
+    coach("/coach"),
     workouts("/insights/workouts"),
     shareWithDoctor("/settings/sharing"),
     injectionSites("/settings/modules/medications"),

@@ -116,6 +116,7 @@ import dev.healthlog.android.stores.SettingsRoute
 import dev.healthlog.android.stores.ShellQuickRequest
 import dev.healthlog.android.stores.UndoCoordinator
 import dev.healthlog.android.stores.WellbeingRoute
+import dev.healthlog.android.stores.consumeAskCoachRequest
 import dev.healthlog.android.stores.consumeShellRequests
 import dev.healthlog.android.stores.dismissHealthConnectBanner
 import dev.healthlog.android.stores.hasDeclinedHealthData
@@ -231,7 +232,7 @@ internal fun AuthenticatedShell(container: AppContainer, permissions: PhoneOnboa
                 }
             }
             // `.safeAreaInset(edge: .bottom)`: the bar gives way.
-            FirstLoginSyncBanner(container.syncStateStore, healthProgress ?: HealthSyncProgress(), container.defaults)
+            FirstLoginSyncBanner(container.syncStateStore, container.overview.dashboardStore, healthProgress ?: HealthSyncProgress(), container.defaults)
         }
     }
     // A notice counts as read only when somebody could see it.
@@ -399,6 +400,10 @@ private fun InsightsRequests(container: AppContainer) {
             kind != null -> router.insightsPath += kind
             else -> TodayAsksPresentation.webURL("/insights/$slug", container.configuredServer.baseURL)?.let(openURL::openUri)
         }
+    }
+    // On iOS the sheet of the coach over the insights; until it is here his page on the server.
+    LaunchedEffect(router.askCoachRequestCount) {
+        if (router.consumeAskCoachRequest() && container.overview.offersCoach) openURL.open(WebArea.coach, container.configuredServer)
     }
 }
 

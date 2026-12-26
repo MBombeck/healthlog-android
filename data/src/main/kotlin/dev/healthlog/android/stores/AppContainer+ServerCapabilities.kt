@@ -4,6 +4,12 @@ import dev.healthlog.android.util.HLClock
 import dev.healthlog.android.util.UserDefaults
 import dev.healthlog.android.util.timeIntervalSince
 import java.time.Instant
+import kotlinx.coroutines.CancellationException
+import kotlinx.coroutines.Job
+import kotlinx.coroutines.coroutineScope
+import kotlinx.coroutines.currentCoroutineContext
+import kotlinx.coroutines.isActive
+import kotlinx.coroutines.launch
 
 /**
  * When the features of the server are read: right after a sign-in, and on the
@@ -17,7 +23,13 @@ class ServerCapabilityFreshness(private val defaults: UserDefaults) {
     var readAt: Instant? = null
         private set
 
-    /** Null while this install has applied none for its server. */
+    /** Moves with every server change: a reload that ends after it belongs to the server before. */
+    private var epoch = 0
+
+    /** The read of a way back that is under way. The next one waits for it instead of asking beside it. */
+    private var running: Job? = null
+
+    /** What the pages were last loaded with. Null while this install has applied none for its server. */
     val appliedFeatures: Set<String>?
         get() = defaults.stringArray(forKey = appliedFeaturesKey)?.toSet()
 
@@ -26,14 +38,8 @@ class ServerCapabilityFreshness(private val defaults: UserDefaults) {
         return at.timeIntervalSince(readAt) >= staleAfter || readAt > at
     }
 
-    /** Notes a read. True when it differs from the last one applied. */
-    fun note(features: List<String>, at: Instant): Boolean {
-        val next = features.toSet()
-        val changed = appliedFeatures != next
-        defaults.set(next.sorted(), forKey = appliedFeaturesKey)
-        readAt = at
-        return changed
-    }
+    /** With none applied yet every read is a change. */
+    fun isChange(features: List<String>): Boolean = appliedFeatures != features.toSet()
 
     /** A sign-in: should its own read fail, the next way back reads again. */
     fun expire() {
@@ -42,6 +48,7 @@ class ServerCapabilityFreshness(private val defaults: UserDefaults) {
 
     /** Another server: nothing applied belongs to it. */
     fun forget() {
+        epoch += 1
         readAt = null
         defaults.removeObject(forKey = appliedFeaturesKey)
     }
@@ -49,14 +56,41 @@ class ServerCapabilityFreshness(private val defaults: UserDefaults) {
     suspend fun refreshAfterSignIn(now: Instant, read: suspend () -> List<String>?, reload: suspend () -> Unit) {
         expire()
         val features = read() ?: return
-        note(features, at = now)
-        reload()
+        apply(features, at = now, reload)
     }
 
     suspend fun refreshIfStale(now: Instant, read: suspend () -> List<String>?, reload: suspend () -> Unit) {
+        // One under way may still fail: then this way back asks itself.
+        while (true) (running ?: break).join()
         if (!isStale(at = now)) return
-        val features = read() ?: return
-        if (note(features, at = now)) reload()
+        val run = Job()
+        running = run
+        try {
+            val features = read() ?: return
+            if (isChange(features)) apply(features, at = now, reload) else readAt = now
+        } finally {
+            // Before whoever waits resumes.
+            running = null
+            run.complete()
+        }
+    }
+
+    /** The features count as applied once the pages have loaded with them: a reload that was cut short is still owed, and the next way back makes it up. */
+    private suspend fun apply(features: List<String>, at: Instant, reload: suspend () -> Unit) {
+        val started = epoch
+        readAt = at
+        try {
+            reload()
+        } catch (cancelled: CancellationException) {
+            if (started == epoch) readAt = null
+            throw cancelled
+        }
+        if (started != epoch) return
+        if (!currentCoroutineContext().isActive) {
+            readAt = null
+            return
+        }
+        defaults.set(features.toSet().sorted(), forKey = appliedFeaturesKey)
     }
 
     companion object {
@@ -76,7 +110,13 @@ suspend fun AppContainer.refreshServerCapabilitiesAfterSignIn(now: Instant = HLC
 suspend fun AppContainer.refreshServerCapabilitiesIfStale(now: Instant = HLClock.now()) =
     capabilityFreshness.refreshIfStale(now, read = { refreshMedicationSlotGate() }, reload = { reloadCapabilityDependents() })
 
-/** The capabilities of the medications and the slot gate decide what today shows. The morning read and the relay come with their packages. */
-suspend fun AppContainer.reloadCapabilityDependents() = medicationsStore.load(force = true)
+/** The pages that read the features when they load: the morning read of the start page, and what today shows of the medications. */
+suspend fun AppContainer.reloadCapabilityDependents() = coroutineScope {
+    launch { overview.dailyDigestStore.reloadAfterCapabilityChange() }
+    launch { medicationsStore.load(force = true) }
+    Unit
+}
 
 // omitted: shared: `AppContainer.capabilityFreshness`
+// omitted: relay, push, pushRelay, notifications: the relay for notifications is not in this app
+// omitted: serverReadFence, server, lease: refreshMedicationSlotGate does not outlive the pass that asked for it, it is cancelled with it

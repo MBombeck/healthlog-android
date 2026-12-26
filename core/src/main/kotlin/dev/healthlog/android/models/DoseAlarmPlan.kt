@@ -2,6 +2,7 @@ package dev.healthlog.android.models
 
 import dev.healthlog.android.services.MedicationReminderCompletion
 import dev.healthlog.android.services.MedicationReminderSlot
+import dev.healthlog.android.util.Calendar
 import dev.healthlog.android.util.HLClock
 import dev.healthlog.android.util.ProfileTimeZoneBox
 import dev.healthlog.android.util.WireDate
@@ -108,10 +109,14 @@ object DoseAlarmPlan {
             medicationId = medication.id, occurrence = at, ringsAt = at, closesAt = closesAt, isCritical = isCritical, isServerSlot = isServerSlot,
         )
         if (entry.unreadRule != null) {
-            // The app reads "every third day" as "daily". Only the server knows the days: its next dose rings, and no other.
-            val named = context.serverNextDueAt?.takeIf { it > now } ?: return emptyList()
+            // The app reads "every third day" as "daily". Only the server knows the days: it names one dose, and with it the
+            // day of every later time of this entry. That holds until it names another; the days between have none.
+            val named = context.serverNextDueAt ?: return emptyList()
+            val account = Calendar(accountTimeZone)
+            val ofTheDay = entry.effectiveTimes.map { account.dateBySettingTime(it.hour, it.minute, of = named) }
+            val doses = if (named in ofTheDay) ofTheDay.filter { it >= named }.distinct().sorted() else listOf(named)
             val grace = MedicationRecurrenceEngine.graceSeconds(entry)
-            return listOf(alarm(named, closesAt = named.plusSeconds(grace), isServerSlot = true)).filterNot(isSettled)
+            return doses.filter { it > now }.map { alarm(it, closesAt = it.plusSeconds(grace), isServerSlot = true) }.filterNot(isSettled)
         }
         val end = now.addingTimeInterval(horizon)
         var serverSlot: Instant? = null

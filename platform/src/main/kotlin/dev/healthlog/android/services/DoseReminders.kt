@@ -13,6 +13,7 @@ import dev.healthlog.android.models.DoseAlarm
 import dev.healthlog.android.models.DoseAlarmPlan
 import dev.healthlog.android.models.DoseSnooze
 import dev.healthlog.android.models.Medication
+import dev.healthlog.android.models.MedicationNextDose
 import dev.healthlog.android.models.MedicationReminderDeliveryPolicy
 import dev.healthlog.android.models.ReminderAccess
 import dev.healthlog.android.models.windowOpens
@@ -59,7 +60,8 @@ class DoseReminders(
     fun rearm(cause: ReminderLog.Cause): Unit = synchronized(lock) {
         if (!isUnlocked()) return rearmLocked(cause)
         val now = HLClock.now()
-        val before = store.read()
+        val before = store.readOrNull() ?: return rearmUnread(cause)
+        notification.withdrawUnreadable()
         val known = Known(before)
         val ringing = before.armed.filter { it.alarm.ringsAt <= now.plusSeconds(1) }
         val rang = ringing.mapNotNull { ring(it, known, cause, now) }
@@ -99,8 +101,10 @@ class DoseReminders(
         val armed = moments.flatMap { moment -> moment.doses.map { Armed(it, moment.id, ReminderLog.Way.inexact) } }
         val after = before.copy(armed = armed, rung = rung, snoozes = snoozes, shade = shade)
         store.write(after)
+        // The file may be the one before the last. What was set since lies here.
+        val standing = locked.read().map { it.id }
         locked.write(moments.map { LockedReminder(it.at, it.id) })
-        before.armed.map { it.id }.distinct().filter { it !in kept }.forEach(scheduler::cancel)
+        (before.armed.map { it.id } + standing).distinct().filter { it !in kept }.forEach(scheduler::cancel)
         val ways = moments.associate { it.id to scheduler.set(it.id, it.at, isCritical = it.doses.any(DoseAlarm::isCritical)) }
         store.write(after.copy(armed = armed.map { it.copy(way = ways.getValue(it.id)) }))
     }
@@ -123,6 +127,15 @@ class DoseReminders(
         if (medication == null || outcome == ReminderLog.Outcome.settled) return null
         if (outcome == ReminderLog.Outcome.shown) notification.show(alarm, medication, quietly = rangLocked)
         return Rung(alarm, now, stands = outcome == ReminderLog.Outcome.shown)
+    }
+
+    /**
+     * The file and the one before it are broken. What is set stays and rings without a name, by the moments that lie in
+     * a file of their own. The next list of the app plans anew, so the person is asked to open it.
+     */
+    private fun rearmUnread(cause: ReminderLog.Cause) {
+        rearmLocked(cause)
+        if (cause != ReminderLog.Cause.launch) notification.showUnreadable()
     }
 
     /** Nobody has unlocked the phone since it started. Only the moments are known. */
@@ -173,23 +186,40 @@ class DoseReminders(
 
     override suspend fun update(snapshot: ReminderSnapshot) = withContext(Dispatchers.Default) {
         synchronized(lock) {
-            val before = store.read().takeIf { it.ownerID == snapshot.ownerID } ?: State().also { forget() }
+            val stored = store.readOrNull()
+            // What was entered beside a list nobody could read joins what is planned. Without that it would pass for all there is.
+            if (stored == null && !snapshot.isWholeList) return@synchronized rearm(ReminderLog.Cause.change)
+            // Nobody knows which dose an alarm that stands was for. All are set anew below.
+            if (stored == null) locked.read().forEach { scheduler.cancel(it.id) }
+            val before = (stored ?: State(ownerID = snapshot.ownerID)).takeIf { it.ownerID == snapshot.ownerID } ?: State().also { forget() }
+            val told = snapshot.medications.filter(MedicationReminderDeliveryPolicy::plansLocalReminder).map { MedicationNextDose.keepingTheNamedDay(needed(it), before.medications) }
+            val others = if (snapshot.isWholeList) emptyList() else before.medications.filter { old -> snapshot.medications.none { it.id == old.id } }
             store.write(
                 before.copy(
+                    armed = if (stored == null) rangWithoutAName(told, snapshot) else before.armed,
                     ownerID = snapshot.ownerID,
                     accountTimeZone = snapshot.accountTimeZone.id,
-                    medications = snapshot.medications.filter(MedicationReminderDeliveryPolicy::plansLocalReminder).map(::needed),
+                    medications = others + told,
                     resolved = snapshot.resolved ?: before.resolved,
                     resolvedAt = if (snapshot.resolved != null) snapshot.resolvedAt ?: HLClock.now() else before.resolvedAt,
                     resolvedBeyondToday = (snapshot.resolvedBeyondToday ?: before.resolvedBeyondToday)
                         .filterNot { slot -> snapshot.takenBack.any { it.isSlot(slot) } },
-                    lowSupply = LowSupplyAlert.reconcile(snapshot.medications, before.lowSupply, notification),
+                    lowSupply = if (snapshot.isWholeList) LowSupplyAlert.reconcile(snapshot.medications, before.lowSupply, notification) else before.lowSupply,
                 ),
             )
             remindsCritically = null
             rearm(ReminderLog.Cause.change)
         }
-        background.keepRefreshing(snapshot.medications.isNotEmpty())
+        background.keepRefreshing(snapshot.medications.isNotEmpty() || !snapshot.isWholeList)
+    }
+
+    /** The doses that rang while nothing could be read. They get their names, as after the first unlock, or their notification would go with nobody having answered. */
+    private fun rangWithoutAName(medications: List<Medication>, snapshot: ReminderSnapshot): List<Armed> {
+        val now = HLClock.now()
+        val rang = log.read().filter { it.outcome == ReminderLog.Outcome.shownLocked && it.planned > now.addingTimeInterval(-rungKeptFor) }.mapTo(mutableSetOf()) { it.planned }
+        val first = rang.minOrNull() ?: return emptyList()
+        return DoseAlarmPlan.plan(medications, first.minusSeconds(1), HLClock.zone(), snapshot.accountTimeZone, snapshot.resolved.orEmpty(), emptyList())
+            .filter { it.ringsAt in rang }.map { Armed(it, UUID.randomUUID().toString(), ReminderLog.Way.inexact) }
     }
 
     /** No more than a ring needs lies in the file. */
@@ -263,7 +293,7 @@ class DoseReminders(
     /** Later, by the span the account has set. A second tap on another ring of the same dose replaces the first. */
     fun snooze(alarm: DoseAlarm, now: Instant = HLClock.now()) = synchronized(lock) {
         val until = now.addingTimeInterval(MedicationSnooze.interval).truncatedTo(ChronoUnit.SECONDS)
-        val state = store.read()
+        val state = store.readOrNull() ?: return@synchronized rearm(ReminderLog.Cause.change)
         store.write(state.copy(snoozes = state.snoozes.filter { it.alarm.doseKey != alarm.doseKey } + DoseSnooze(alarm, until)))
         notification.withdraw(alarm)
         rearm(ReminderLog.Cause.change)

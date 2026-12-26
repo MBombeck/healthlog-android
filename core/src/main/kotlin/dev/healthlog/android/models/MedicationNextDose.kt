@@ -118,6 +118,13 @@ object MedicationNextDose {
         return if (due > now && open != null && !isSettled(open, medication, own, timeZone, now)) result.copy(nextDueAt = open) else result
     }
 
+    /** Of a rule the app cannot read only the server knows the day, and it holds until the server names another. An answer without one names none. */
+    fun keepingTheNamedDay(medication: Medication, before: List<Medication>): Medication {
+        if (medication.nextDueAt != null || medication.schedule.entries.none { it.unreadRule != null }) return medication
+        val old = before.firstOrNull { it.id == medication.id && it.schedule == medication.schedule } ?: return medication
+        return medication.copy(nextDueAt = old.nextDueAt)
+    }
+
     /** One slot counts once: today's list and the ledger may both hold it. */
     private fun slotCount(doses: List<MedicationSettledDose>): Int = doses.map { it.slotAt }.sorted()
         .fold(emptyList<Instant>()) { slots, slot -> if (slots.isEmpty() || slot.timeIntervalSince(slots.last()) >= sameSlot) slots + slot else slots }.size

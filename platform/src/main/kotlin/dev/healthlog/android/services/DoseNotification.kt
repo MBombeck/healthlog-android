@@ -132,6 +132,17 @@ class DoseNotification(private val context: Context) {
             .build(),
     )
 
+    /** What is planned could not be read. It makes a sound once, however often the phone looks. */
+    fun showUnreadable() = notifications.notify(
+        unreadableTag, noticeID,
+        builder(NotificationChannels.notices, NotificationContentPrivacy.Text(localized("android.reminders.unreadable.title"), localized("android.reminders.unreadable.body")))
+            .setContentIntent(openApp(context))
+            .setOnlyAlertOnce(true)
+            .build(),
+    )
+
+    fun withdrawUnreadable() = notifications.cancel(unreadableTag, noticeID)
+
     /** From the settings: whether anything arrives at all, on the channel a dose uses. */
     fun showTest() = notifications.notify(
         "healthlog.test", noticeID,
@@ -179,6 +190,7 @@ class DoseNotification(private val context: Context) {
     companion object {
         private const val doseID = 1
         private const val noticeID = 2
+        private const val unreadableTag = "hl.reminders.unreadable"
         private const val lockedTag = "locked"
         internal const val doseKeyExtra = "doseKey"
         internal const val answerIDExtra = "answerID"

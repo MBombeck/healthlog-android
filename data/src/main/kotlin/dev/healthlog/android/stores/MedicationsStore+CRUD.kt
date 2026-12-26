@@ -74,7 +74,8 @@ internal suspend fun MedicationsStore.adoptUpdated(updated: Medication, sessionL
 /** A list that was never read holds no more than what was changed here. Stored it would pass for the whole one, and the reminders of the others would go. */
 private suspend fun MedicationsStore.storeList() {
     val swr = swr ?: return
-    if (hasLoadedMedications) swr.writeThrough(CacheKey.MedicationsList, medications) else swr.invalidate(listOf(CacheKey.MedicationsList))
+    // Beside an old empty list this is no list, only what was entered here. The next start would take it for the whole one.
+    if (hasLoadedMedications && !isEmptyUnconfirmed) swr.writeThrough(CacheKey.MedicationsList, medications) else swr.invalidate(listOf(CacheKey.MedicationsList))
 }
 
 private suspend fun MedicationsStore.writeListThrough(sessionLease: AuthenticatedSessionLease) {

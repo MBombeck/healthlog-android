@@ -2,6 +2,7 @@ package dev.healthlog.android.services
 
 import android.content.Context
 import dev.healthlog.android.cache.ReminderLog
+import dev.healthlog.android.cache.writeWhole
 import dev.healthlog.android.stores.LogoutClearable
 import dev.healthlog.android.util.WireDate
 import dev.healthlog.android.util.hlJson
@@ -28,11 +29,7 @@ class LockedReminderStore(private val url: File) : LogoutClearable {
     fun read(): List<LockedReminder> = tryOrNull { hlJson.decodeFromString<List<LockedReminder>>(url.readText()) }.orEmpty()
 
     fun write(reminders: List<LockedReminder>) {
-        tryOrNull {
-            val temporary = File(url.path + ".tmp")
-            temporary.writeText(hlJson.encodeToString(reminders))
-            if (!temporary.renameTo(url)) temporary.delete()
-        }
+        writeWhole(hlJson.encodeToString(reminders), to = url)
     }
 
     override fun clearOnLogout() {

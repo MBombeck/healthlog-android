@@ -256,6 +256,16 @@ class LocalRemindersTest {
         assertEquals(MedicationsStore.WriteOutcome.Success, container.medicationsStore.create(MedicationsRepository.MedicationCreate(name = "Magnesium", dose = "300 mg")))
         container.localReminders?.settle()
         assertEquals(listOf("med-2"), phone.last?.medications?.map { it.id })
+        assertEquals("it joins what is planned", false, phone.last?.isWholeList)
+        phone.told.clear()
+        val restarted = container(shelf = shelf)
+        restarted.medicationsStore.load(force = true)
+        restarted.localReminders?.settle()
+        assertEquals("nor does the next start take it for the whole list", emptyList<String>(), phone.told.filter { it == "update" })
+        listIsDown = false
+        container.medicationsStore.load(force = true)
+        container.localReminders?.settle()
+        assertEquals(true, phone.last?.isWholeList)
     }
 
     /** Holds the answer to the list of medications. */

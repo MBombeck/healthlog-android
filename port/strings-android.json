@@ -1217,6 +1217,24 @@
       "ru": "Время принять лекарство",
       "zh-Hans": "该用药了"
     },
+    "android.reminders.unreadable.title": {
+      "en": "Check your reminders",
+      "de": "Prüfe deine Erinnerungen",
+      "es": "Revisa tus recordatorios",
+      "ko": "복용 알림을 확인해 주세요",
+      "nl": "Controleer je herinneringen",
+      "ru": "Проверьте напоминания",
+      "zh-Hans": "请检查你的提醒"
+    },
+    "android.reminders.unreadable.body": {
+      "en": "This phone could not read its medication reminders. Open the app and they are set again.",
+      "de": "Dieses Telefon konnte seine Medikamenten-Erinnerungen nicht lesen. Öffne die App, dann werden sie neu gestellt.",
+      "es": "Este teléfono no pudo leer los recordatorios de medicación. Abre la app y se volverán a programar.",
+      "ko": "이 휴대전화에서 복용 알림을 읽지 못했어요. 앱을 열면 다시 설정돼요.",
+      "nl": "Deze telefoon kon de medicatieherinneringen niet lezen. Open de app, dan worden ze opnieuw ingesteld.",
+      "ru": "Телефон не смог прочитать напоминания о лекарствах. Откройте приложение, и они будут установлены заново.",
+      "zh-Hans": "此手机无法读取用药提醒。打开应用后会重新设置。"
+    },
     "android.reminders.obstacle.notifications": {
       "en": "Notifications are off. No reminder will appear.",
       "de": "Mitteilungen sind aus. Es erscheint keine Erinnerung.",

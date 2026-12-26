@@ -1889,6 +1889,8 @@
     <string name="android_reminders_obstacle_ontime">Herinneringen kunnen te laat komen of uitblijven.</string>
     <string name="android_reminders_ontime_text">Om batterij te sparen houdt Android apps tegen. Sta HealthLog toe je op de minuut te herinneren, ook als de telefoon slaapt.</string>
     <string name="android_reminders_ontime_title">Op tijd herinneren</string>
+    <string name="android_reminders_unreadable_body">Deze telefoon kon de medicatieherinneringen niet lezen. Open de app, dan worden ze opnieuw ingesteld.</string>
+    <string name="android_reminders_unreadable_title">Controleer je herinneringen</string>
     <string name="applock_prompt_fallback">Gebruik toegangscode</string>
     <string name="applock_prompt_reason">HealthLog ontgrendelen</string>
     <string name="appstore_disclaimer_card_subtitle">Lees dit voor gebruik.</string>

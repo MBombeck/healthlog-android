@@ -1889,6 +1889,8 @@
     <string name="android_reminders_obstacle_ontime">Erinnerungen können zu spät kommen oder ausfallen.</string>
     <string name="android_reminders_ontime_text">Um Akku zu sparen, bremst Android Apps aus. Erlaube HealthLog, auf die Minute zu erinnern, auch wenn das Telefon schläft.</string>
     <string name="android_reminders_ontime_title">Pünktlich erinnern</string>
+    <string name="android_reminders_unreadable_body">Dieses Telefon konnte seine Medikamenten-Erinnerungen nicht lesen. Öffne die App, dann werden sie neu gestellt.</string>
+    <string name="android_reminders_unreadable_title">Prüfe deine Erinnerungen</string>
     <string name="applock_prompt_fallback">Geräte-Code</string>
     <string name="applock_prompt_reason">HealthLog freischalten</string>
     <string name="appstore_disclaimer_card_subtitle">Bitte vor der Nutzung lesen.</string>

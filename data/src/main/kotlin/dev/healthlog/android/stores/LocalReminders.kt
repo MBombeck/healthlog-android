@@ -53,6 +53,8 @@ data class ReminderSnapshot(
     val resolvedBeyondToday: List<ResolvedSlot>? = null,
     /** Taken back on this phone since then: open again, whatever [resolvedBeyondToday] or the last process says. */
     val takenBack: List<ResolvedSlot> = emptyList(),
+    /** False: only what was entered here beside a list nobody could read. It joins what is planned and replaces nothing. */
+    val isWholeList: Boolean = true,
 )
 
 /** What rings on this phone. `:platform` has the alarms and the notifications. */
@@ -189,6 +191,7 @@ class LocalReminderFeed internal constructor(private val container: AppContainer
             resolvedAt = store.doseConfirmation.asOf,
             resolvedBeyondToday = beyondToday,
             takenBack = takenBack,
+            isWholeList = isSwitchedOff || !store.isEmptyUnconfirmed,
         )
     }
 

@@ -56,11 +56,24 @@ class DoseReminderStore(private val url: File) : LogoutClearable {
         val stands: Boolean = false,
     )
 
-    fun read(): State = tryOrNull { hlJson.decodeFromString<State>(url.readText()) } ?: State()
+    /** The file before this one. */
+    private val last = File(url.path + ".last")
 
-    fun write(state: State): Boolean = writeWhole(hlJson.encodeToString(state), to = url)
+    /** Null: something lies there, and neither it nor the one before can be read. Then nobody knows what is planned, which is not the same as nothing. */
+    fun readOrNull(): State? = parse(url) ?: parse(last) ?: State().takeUnless { url.exists() || last.exists() }
+
+    fun read(): State = readOrNull() ?: State()
+
+    fun write(state: State): Boolean {
+        // Only a good one takes the place of the last good one.
+        if (parse(url) != null) url.renameTo(last)
+        return writeWhole(hlJson.encodeToString(state), to = url)
+    }
+
+    private fun parse(file: File): State? = tryOrNull { hlJson.decodeFromString<State>(file.readText()) }
 
     override fun clearOnLogout() {
+        last.delete()
         url.delete()
     }
 

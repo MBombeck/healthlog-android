@@ -1889,6 +1889,8 @@
     <string name="android_reminders_obstacle_ontime">Reminders may come late or not at all.</string>
     <string name="android_reminders_ontime_text">To save battery, Android holds apps back. Allow HealthLog to remind you at the exact minute, also while the phone sleeps.</string>
     <string name="android_reminders_ontime_title">Reminders on time</string>
+    <string name="android_reminders_unreadable_body">This phone could not read its medication reminders. Open the app and they are set again.</string>
+    <string name="android_reminders_unreadable_title">Check your reminders</string>
     <string name="applock_prompt_fallback">Use Passcode</string>
     <string name="applock_prompt_reason">Unlock HealthLog</string>
     <string name="appstore_disclaimer_card_subtitle">Please read before use.</string>

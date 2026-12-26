@@ -90,6 +90,24 @@ class DoseAlarmPlanTest {
         }
     }
 
+    /** Every third day at eight and at twenty. The server names the morning, and that says the day of both. */
+    @Test
+    fun `on the day the server names every time of the entry rings, and on no other`() {
+        fun unread(next: String) = medication("a", Cadence.Daily, morning, evening) { of ->
+            of.copy(nextDueAt = at(next), schedule = MedicationSchedule(entries = of.schedule.entries.map { it.copy(unreadRule = "FREQ=DAILY;INTERVAL=3") }))
+        }
+        fun rings(next: String, now: String, zone: ZoneId = berlin, vararg taken: String) =
+            DoseAlarmPlan.plan(listOf(unread(next)), at(now), deviceTimeZone = zone, accountTimeZone = berlin, resolved = taken.map { ResolvedSlot("a", at(it)) }).map { clock(it.occurrence) }
+        val both = listOf("2026-12-24T08:00", "2026-12-24T20:00")
+        assertEquals(both, rings("2026-12-24T08:00", now = "2026-12-23T07:00"))
+        assertEquals("on a phone in another zone too", both, rings("2026-12-24T08:00", now = "2026-12-23T07:00", ZoneId.of("America/New_York")))
+        assertEquals("nobody has reached the server since the morning", listOf("2026-12-24T20:00"), rings("2026-12-24T08:00", now = "2026-12-24T09:00"))
+        assertEquals("the morning was taken early", listOf("2026-12-24T20:00"), rings("2026-12-24T08:00", now = "2026-12-24T07:00", berlin, "2026-12-24T08:00"))
+        assertEquals("the server names the evening: the morning is settled", listOf("2026-12-24T20:00"), rings("2026-12-24T20:00", now = "2026-12-24T07:00"))
+        assertEquals("a day without a dose", emptyList<String>(), rings("2026-12-24T08:00", now = "2026-12-25T07:00"))
+        assertEquals("until it names another day", listOf("2026-12-27T08:00", "2026-12-27T20:00"), rings("2026-12-27T08:00", now = "2026-12-25T07:00"))
+    }
+
     /** Twice a day in the weeks on: the server's next one is the morning, and the evening is still to come. */
     @Test
     fun `the server's morning does not swallow the evening of the same day`() {

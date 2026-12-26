@@ -1889,6 +1889,8 @@
     <string name="android_reminders_obstacle_ontime">提醒可能会延迟，或者根本不出现。</string>
     <string name="android_reminders_ontime_text">为了省电，Android 会限制应用。请允许 HealthLog 准时提醒你，即使手机处于休眠状态。</string>
     <string name="android_reminders_ontime_title">准时提醒</string>
+    <string name="android_reminders_unreadable_body">此手机无法读取用药提醒。打开应用后会重新设置。</string>
+    <string name="android_reminders_unreadable_title">请检查你的提醒</string>
     <string name="applock_prompt_fallback">使用密码</string>
     <string name="applock_prompt_reason">解锁 HealthLog</string>
     <string name="appstore_disclaimer_card_subtitle">使用前请阅读。</string>

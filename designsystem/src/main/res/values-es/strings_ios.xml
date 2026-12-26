@@ -1889,6 +1889,8 @@
     <string name="android_reminders_obstacle_ontime">Los recordatorios pueden llegar tarde o no llegar.</string>
     <string name="android_reminders_ontime_text">Para ahorrar batería, Android frena las apps. Permite que HealthLog te avise en el minuto exacto, también con el teléfono en reposo.</string>
     <string name="android_reminders_ontime_title">Recordatorios puntuales</string>
+    <string name="android_reminders_unreadable_body">Este teléfono no pudo leer los recordatorios de medicación. Abre la app y se volverán a programar.</string>
+    <string name="android_reminders_unreadable_title">Revisa tus recordatorios</string>
     <string name="applock_prompt_fallback">Usar código</string>
     <string name="applock_prompt_reason">Desbloquear HealthLog</string>
     <string name="appstore_disclaimer_card_subtitle">Léelo antes de usar la app.</string>

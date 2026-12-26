@@ -1889,6 +1889,8 @@
     <string name="android_reminders_obstacle_ontime">Напоминания могут прийти с опозданием или не прийти вовсе.</string>
     <string name="android_reminders_ontime_text">Чтобы экономить батарею, Android сдерживает приложения. Разрешите HealthLog напоминать с точностью до минуты, даже когда телефон спит.</string>
     <string name="android_reminders_ontime_title">Напоминания вовремя</string>
+    <string name="android_reminders_unreadable_body">Телефон не смог прочитать напоминания о лекарствах. Откройте приложение, и они будут установлены заново.</string>
+    <string name="android_reminders_unreadable_title">Проверьте напоминания</string>
     <string name="applock_prompt_fallback">Использовать код-пароль</string>
     <string name="applock_prompt_reason">Разблокировать HealthLog</string>
     <string name="appstore_disclaimer_card_subtitle">Прочитайте перед использованием.</string>

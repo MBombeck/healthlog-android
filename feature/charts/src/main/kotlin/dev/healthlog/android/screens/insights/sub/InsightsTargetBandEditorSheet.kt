@@ -1,6 +1,7 @@
 package dev.healthlog.android.screens.insights.sub
 
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -154,7 +155,7 @@ fun InsightsTargetBandEditorSheet(
                 if (state.hasOverride) {
                     Section {
                         Button({ confirmReset = true }, Modifier.fillMaxWidth().testTag("target-editor.reset"), enabled = !store.isSaving) {
-                            Text(localizedString("targets.edit.resetToDefault"))
+                            CentredLabel { Text(localizedString("targets.edit.resetToDefault")) }
                         }
                     }
                 }
@@ -202,10 +203,14 @@ private fun metricSection(state: InsightsTargetBandEditorState, metric: Threshol
         }
         val saving = localizedString("Saving")
         Button(save, Modifier.fillMaxWidth().testTag("$id.save"), enabled = state.canSave(metric)) {
-            if (state.savingMetric == metric) ProgressView(Modifier.semantics { contentDescription = saving }) else Text(localizedString("Save"))
+            CentredLabel { if (state.savingMetric == metric) ProgressView(Modifier.semantics { contentDescription = saving }) else Text(localizedString("Save")) }
         }
     }
 }
+
+/** `.frame(maxWidth: .infinity, alignment: .center)` of a button in a form. */
+@Composable
+private fun CentredLabel(content: @Composable () -> Unit) = Box(Modifier.fillMaxWidth(), Alignment.Center) { content() }
 
 @Composable
 private fun fieldColumn(title: String, text: String, identifier: String, field: Modifier, modifier: Modifier, onChange: (String) -> Unit) =

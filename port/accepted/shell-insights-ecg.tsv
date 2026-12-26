@@ -1,0 +1,134 @@
+# englishDark
+-402 0 402 874	id=insights.page.medications role=other
+0 0 402 874	id=insights.page.ecg role=other
+16 74 69 41	id=insights.page.header.title.ecg role=staticText label=ECG heading=True
+342 74 44 44	id=insights.ecg.info role=button label=About ECG actionable=True
+16 188 370 145	id=insights.ecg.list role=other
+32 196 338 44	id=insights.ecg.row.ecg-1 role=button label=Nov 28, 2026 at 8:12 AM, No signs of atrial fibrillation, 61 bpm actionable=True
+32 264 338 30	id=insights.ecg.disclaimer role=staticText label=This is the result your recording device produced. HealthLog does not read or interpret ECG recordings.
+32 294 60 22	id=sources.ecgRhythm role=button label=Sources and method actionable=True
+0 126 402 50	id=insights.tabStrip role=other
+10 134 92 34	id=insights.tabStrip.pill.overview role=button label=Overview actionable=True
+110 134 65 34	id=insights.tabStrip.pill.mood role=button label=Mood actionable=True
+183 134 112 34	id=insights.tabStrip.pill.medications role=button label=Medications actionable=True
+303 134 55 34	id=insights.tabStrip.pill.ecg role=button label=ECG actionable=True selected=True
+366 135 43 32	id=insights.tabStrip.customize role=button label=Customize tab strip actionable=True
+25 795 77 53	id=house role=button label=Home actionable=True
+94 795 77 53	id=pills role=button label=Meds actionable=True
+163 795 77 53	id=plus.circle role=button label=Add measurement actionable=True
+231 795 77 53	id=sparkles role=button label=Insights actionable=True selected=True
+300 795 77 53	id=ellipsis role=button label=More actionable=True
+16 74 69 41	text=ECG
+16 74 69 41	text=ECG lines=1
+32 201 172 18	text=Nov 28, 2026 at 8:12 AM lines=1
+32 221 154 14	text=No signs of atrial fibrillation lines=1
+292 209 55 18	text=61 bpm lines=1
+32 264 338 30	text=This is the result your recording device produced. HealthLog does not read or interpret ECG recordings. lines=2
+46 298 46 14	text=Sources lines=1
+22 142 68 18	text=Overview lines=1
+122 142 41 18	text=Mood lines=1
+195 142 88 18	text=Medications lines=1
+315 142 31 18	text=ECG lines=1
+22 142 68 18	text=Overview lines=1
+122 142 41 18	text=Mood lines=1
+195 142 88 18	text=Medications lines=1
+315 142 31 18	text=ECG lines=1
+# germanLargestFont
+-402 0 402 874	id=insights.page.medications role=other
+0 0 402 874	id=insights.page.ecg role=other
+16 74 80 49	id=insights.page.header.title.ecg role=staticText label=EKG heading=True
+322 131 64 64	id=insights.ecg.info role=button label=Info zu EKG actionable=True
+16 280 370 341	id=insights.ecg.list role=other
+32 288 338 131	id=insights.ecg.row.ecg-1 role=button label=28. Nov. 2026, 8:12, Keine Anzeichen von Vorhofflimmern, 61 bpm actionable=True
+32 443 338 125	id=insights.ecg.disclaimer role=staticText label=Dies ist das Ergebnis, das dein Aufzeichnungsgerät erstellt hat. HealthLog liest oder interpretiert EKG-Aufzeichnungen nicht.
+32 568 105 37	id=sources.ecgRhythm role=button label=Quellen und Methode actionable=True
+0 203 402 64	id=insights.tabStrip role=other
+-226 211 142 48	id=insights.tabStrip.pill.overview role=button label=Überblick actionable=True
+-76 211 150 48	id=insights.tabStrip.pill.mood role=button label=Stimmung actionable=True
+82 211 192 48	id=insights.tabStrip.pill.medications role=button label=Medikamente actionable=True
+282 211 76 48	id=insights.tabStrip.pill.ecg role=button label=EKG actionable=True selected=True
+366 213 58 44	id=insights.tabStrip.customize role=button label=Tab-Leiste anpassen actionable=True
+25 795 77 53	id=house role=button label=Dashboard actionable=True
+94 795 77 53	id=pills role=button label=Medikamente actionable=True
+163 795 77 53	id=plus.circle role=button label=Messwert erfassen actionable=True
+231 795 77 53	id=sparkles role=button label=Insights actionable=True selected=True
+300 795 77 53	id=ellipsis role=button label=Mehr actionable=True
+16 74 80 49	text=EKG
+16 74 80 49	text=EKG lines=1
+32 288 227 32	text=28. Nov. 2026, 8:12 lines=1
+32 322 307 61	text=Keine Anzeichen von Vorhofflimmern lines=2
+32 387 96 32	text=61 bpm lines=1
+32 443 338 125	text=Dies ist das Ergebnis, das dein Aufzeichnungsgerät erstellt hat. HealthLog liest oder interpretiert EKG-Aufzeichnungen nicht. lines=4
+58 572 79 29	text=Quellen lines=1
+-214 219 118 32	text=Überblick lines=1
+-64 219 126 32	text=Stimmung lines=1
+94 219 168 32	text=Medikamente lines=1
+294 219 52 32	text=EKG lines=1
+-214 219 118 32	text=Überblick lines=1
+-64 219 126 32	text=Stimmung lines=1
+94 219 168 32	text=Medikamente lines=1
+294 219 52 32	text=EKG lines=1
+# germanLight
+-402 0 402 874	id=insights.page.mood role=other
+0 0 402 874	id=insights.page.ecg role=other
+16 74 66 41	id=insights.page.header.title.ecg role=staticText label=EKG heading=True
+342 74 44 44	id=insights.ecg.info role=button label=Info zu EKG actionable=True
+16 188 370 161	id=insights.ecg.list role=other
+32 196 338 44	id=insights.ecg.row.ecg-1 role=button label=28. Nov. 2026, 8:12, Keine Anzeichen von Vorhofflimmern, 61 bpm actionable=True
+32 264 338 46	id=insights.ecg.disclaimer role=staticText label=Dies ist das Ergebnis, das dein Aufzeichnungsgerät erstellt hat. HealthLog liest oder interpretiert EKG-Aufzeichnungen nicht.
+32 310 57 22	id=sources.ecgRhythm role=button label=Quellen und Methode actionable=True
+0 126 402 50	id=insights.tabStrip role=other
+16 134 93 34	id=insights.tabStrip.pill.overview role=button label=Überblick actionable=True
+117 134 96 34	id=insights.tabStrip.pill.mood role=button label=Stimmung actionable=True
+221 134 54 34	id=insights.tabStrip.pill.ecg role=button label=EKG actionable=True selected=True
+283 135 43 32	id=insights.tabStrip.customize role=button label=Tab-Leiste anpassen actionable=True
+25 795 77 53	id=house role=button label=Dashboard actionable=True
+94 795 77 53	id=pills role=button label=Medikamente actionable=True
+163 795 77 53	id=plus.circle role=button label=Messwert erfassen actionable=True
+231 795 77 53	id=sparkles role=button label=Insights actionable=True selected=True
+300 795 77 53	id=ellipsis role=button label=Mehr actionable=True
+16 74 66 41	text=EKG
+16 74 66 41	text=EKG lines=1
+32 201 136 18	text=28. Nov. 2026, 8:12 lines=1
+32 221 209 14	text=Keine Anzeichen von Vorhofflimmern lines=1
+292 209 55 18	text=61 bpm lines=1
+32 264 338 46	text=Dies ist das Ergebnis, das dein Aufzeichnungsgerät erstellt hat. HealthLog liest oder interpretiert EKG-Aufzeichnungen nicht. lines=3
+46 314 43 14	text=Quellen lines=1
+28 142 69 18	text=Überblick lines=1
+129 142 72 18	text=Stimmung lines=1
+233 142 30 18	text=EKG lines=1
+28 142 69 18	text=Überblick lines=1
+129 142 72 18	text=Stimmung lines=1
+233 142 30 18	text=EKG lines=1
+# koreanLight
+-402 0 402 874	id=insights.page.mood role=other
+0 0 402 874	id=insights.page.ecg role=other
+16 74 94 50	id=insights.page.header.title.ecg role=staticText label=심전도 heading=True
+342 74 44 44	id=insights.ecg.info role=button label=심전도 정보 actionable=True
+16 198 370 152	id=insights.ecg.list role=other
+32 206 338 44	id=insights.ecg.row.ecg-1 role=button label=2026년 11월 28일 오전 8:12, 심방세동 징후 없음, 61 bpm actionable=True
+32 274 338 34	id=insights.ecg.disclaimer role=staticText label=기록한 기기가 내놓은 결과예요. HealthLog는 심전도 기록을 읽거나 해석하지 않아요.
+32 308 36 26	id=sources.ecgRhythm role=button label=출처 및 방법 actionable=True
+0 132 402 54	id=insights.tabStrip role=other
+16 140 52 38	id=insights.tabStrip.pill.overview role=button label=개요 actionable=True
+76 140 52 38	id=insights.tabStrip.pill.mood role=button label=기분 actionable=True
+136 140 66 38	id=insights.tabStrip.pill.ecg role=button label=심전도 actionable=True selected=True
+210 143 43 32	id=insights.tabStrip.customize role=button label=탭 막대 맞춤 설정 actionable=True
+25 795 77 53	id=house role=button label=홈 actionable=True
+94 795 77 53	id=pills role=button label=약 actionable=True
+163 795 77 53	id=plus.circle role=button label=측정값 추가 actionable=True
+231 795 77 53	id=sparkles role=button label=인사이트 actionable=True selected=True
+300 795 77 53	id=ellipsis role=button label=더 보기 actionable=True
+16 74 94 50	text=심전도
+16 74 94 50	text=심전도 lines=1
+32 207 181 22	text=2026년 11월 28일 오전 8:12 lines=1
+32 231 97 18	text=심방세동 징후 없음 lines=1
+292 219 55 18	text=61 bpm lines=1
+32 274 338 34	text=기록한 기기가 내놓은 결과예요. HealthLog는 심전도 기록을 읽거나 해석하지 않아요. lines=2
+46 312 23 18	text=출처 lines=1
+28 148 28 22	text=개요 lines=1
+88 148 28 22	text=기분 lines=1
+148 148 42 22	text=심전도 lines=1
+28 148 28 22	text=개요 lines=1
+88 148 28 22	text=기분 lines=1
+148 148 42 22	text=심전도 lines=1

@@ -6,6 +6,7 @@ import androidx.compose.runtime.mutableStateListOf
 import androidx.compose.runtime.remember
 import dev.healthlog.android.designsystem.HLNavigationPage
 import dev.healthlog.android.designsystem.HLTabHeader
+import dev.healthlog.android.designsystem.LocalDismiss
 import dev.healthlog.android.designsystem.NavigationStack
 import dev.healthlog.android.screens.HomeWorld
 import dev.healthlog.android.stores.AppContainer
@@ -18,7 +19,7 @@ fun InsightsStack(container: AppContainer) = Box {
     val doors = remember {
         InsightsDoors(
             openMetric = { path += it.rawValue }, openMood = { path += "mood" }, openCycle = { path += "cycle" }, openTimeline = { path += "timeline" },
-            openMentalWellbeing = { path += "check-in" }, openHealthScoreSettings = { path += "health score" }, openCustomization = { path += "customize" }, openLabs = { path += "labs" },
+            mentalWellbeing = { InSheet("check-in") }, healthScoreSettings = { InSheet("health score") }, openCustomization = { path += "customize" }, openLabs = { path += "labs" },
         )
     }
     NavigationStack(
@@ -32,6 +33,10 @@ fun InsightsStack(container: AppContainer) = Box {
         destination = { route -> HLNavigationPage(onBack = { path.removeAt(path.lastIndex) }, title = "$route") {} },
     )
 }
+
+/** A page of another module inside the sheet of the health score, by its name. */
+@Composable
+private fun InSheet(title: String) = HLNavigationPage(LocalDismiss.current, title = title) {}
 
 /** What the server says to the insights of the account of [HomeWorld]. */
 object InsightsAnswers {
@@ -102,8 +107,15 @@ object InsightsAnswers {
                 {"key":"sleep","weight":0.25,"window":{"unit":"night","count":1,"against":null}},{"key":"mood","weight":0.15,"window":{"unit":"day","count":7,"against":null}}],
                 "criteria":[{"range":{"min":70,"max":100},"band":"green"},{"range":{"min":50,"max":69},"band":"yellow"},{"range":{"min":0,"max":49},"band":"red"}],
                 "minimum":{"count":2,"of":5},"standard":{"name":"HealthLog 1.50","url":"https://healthlog.dev/scores"}}}"""
-        return (SCORES.firstOrNull { name(it) == metric } ?: score(metric, """"score":78,"band":"green"""")).trimEnd().removeSuffix("}") + ""","detail":$detail}"""
+        return (SCORES.firstOrNull { name(it) == metric } ?: score(metric, """"score":78,"band":"green"""")).trimEnd().removeSuffix("}") + ""","detail":${if (metric == "HEALTH_SCORE") pillars(detail) else detail}}"""
     }
+
+    /** The same page with the parts of the health score, which come without the values behind them. */
+    private fun pillars(detail: String): String =
+        mapOf("rhr" to "BLOOD_PRESSURE", "hrv" to "ACTIVITY", "sleep" to "SLEEP", "mood" to "WELLBEING").entries
+            .fold(detail) { text, (part, pillar) -> text.replace(""""key":"$part"""", """"key":"$pillar"""") }
+            .replace(Regex(""""observed":\{[^}]*\},"usual":\{[^}]*\}"""), """"observed":null,"usual":null""")
+            .replace(Regex(""""window":\{[^}]*\}"""), """"window":{"unit":"day","count":30,"against":null}""")
 
     private val LAYOUT = listOf("overview", "blood-pressure", "weight", "pulse", "sleep", "mood", "medications", "resting-pulse", "steps").withIndex().joinToString(
         ",", """{"version":1,"tiles":[""", "]}",
@@ -124,6 +136,13 @@ object InsightsAnswers {
     private const val CORRELATIONS = """{"pairsTested":42,"fdrQ":0.05,"minPairs":14,"discovered":[
         {"behaviour":"ACTIVITY_STEPS","outcome":"SLEEP_DURATION","n":60,"r":0.34,"pValue":0.004,"qValue":0.03,"interpretation":"","lagDays":1,"tier":"moderate","patternId":"p1","canonicalKey":"a","dismissed":false},
         {"behaviour":"ALCOHOL","outcome":"HEART_RATE_VARIABILITY","n":31,"r":-0.52,"pValue":0.001,"qValue":0.01,"interpretation":"","lagDays":0,"tier":"high","patternId":"p2","canonicalKey":"b","dismissed":false}]}"""
+
+    /** Day 12 of 28, before the ovulation. */
+    const val CYCLE = """{"profile":{"goal":"GENERAL_HEALTH","rawChartMode":false,"predictionEnabled":true,"cyclesObserved":3},"days":[],
+        "prediction":{"method":"CALENDAR","nextPeriodStart":"2026-12-17","nextPeriodStartLow":"2026-12-15","nextPeriodStartHigh":"2026-12-19","fertileWindowStart":"2026-11-28","fertileWindowEnd":"2026-12-04",
+            "predictedOvulation":"2026-12-03","ovulationConfirmed":false,"confidence":0.74,"cyclesObserved":3,"stillLearning":false,"disclaimer":""},
+        "verdict":{"state":"IN_CYCLE","dayOfCycle":12,"cycleLength":28,"phase":"FOLLICULAR","spans":[],"cycleStartDate":"2026-11-19","daysUntilNext":17,"fertileWindow":{"start":"2026-11-28","end":"2026-12-04","active":true}},
+        "projection":[],"projectionState":"OK","meta":{"generatedAt":"2026-11-30T09:40:00.000Z"}}"""
 
     private const val HEALTH_STATUS = """{"present":true,"shifts":[],"deviations":[{"type":"PULSE","value":92,"center":64,"low":56,"high":74,"direction":"above"},
         {"type":"WEIGHT","value":80,"center":78,"low":77,"high":79,"direction":"above"}]}"""

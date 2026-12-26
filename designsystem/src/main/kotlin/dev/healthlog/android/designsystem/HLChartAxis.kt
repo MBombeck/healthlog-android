@@ -209,11 +209,11 @@ fun HLChart(
 }
 
 /** The ticks a chart asks for: every [step], or where it names none as many as the system would choose. */
-fun chartTicks(domain: ClosedFloatingPointRange<Double>, step: Double?, typeSize: DynamicTypeSize): List<Double> =
+fun chartTicks(domain: ClosedFloatingPointRange<Double>, step: Double?, typeSize: DynamicTypeSize, desiredCount: Int = automaticTickCount): List<Double> =
     if (step != null) {
         multiples(domain, step)
     } else {
-        automaticTicks(domain, desiredCount = if (typeSize.isAccessibilitySize) HLChartAxis.accessibilityTickCount else automaticTickCount)
+        automaticTicks(domain, desiredCount = if (typeSize.isAccessibilitySize) HLChartAxis.accessibilityTickCount else desiredCount)
     }
 
 /**
@@ -231,7 +231,7 @@ internal fun automaticTicks(domain: ClosedFloatingPointRange<Double>, desiredCou
 }
 
 /** What `.automatic` without a number aims at. */
-private const val automaticTickCount = 4
+internal const val automaticTickCount = 4
 
 /** From fine to coarse. */
 private fun niceSteps(span: Double): List<NiceStep> {

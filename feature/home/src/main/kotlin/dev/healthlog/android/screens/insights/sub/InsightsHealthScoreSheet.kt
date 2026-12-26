@@ -14,6 +14,7 @@ import dev.healthlog.android.designsystem.HLSheetScaffold
 import dev.healthlog.android.designsystem.HLSheetSize
 import dev.healthlog.android.designsystem.HLValueFormat
 import dev.healthlog.android.designsystem.LocalDismiss
+import dev.healthlog.android.designsystem.LocalHlSheetStack
 import dev.healthlog.android.designsystem.healthScore
 import dev.healthlog.android.designsystem.label
 import dev.healthlog.android.designsystem.localizedString
@@ -47,34 +48,44 @@ fun InsightsHealthScoreSheet(container: AppContainer, doors: InsightsDoors) {
     val dismiss = LocalDismiss.current
     val title = localizedString("Health score")
     val showsTimeline = ScoreTimelineModel.serves("HEALTH_SCORE", contract = ServerFeatureKeys.isOpen(ServerFeatureKey.scoreDetailV2, stored = ServerFeatureKeys.observed.value))
-    LaunchedEffect(Unit) {
-        store.loadPillars()
-        store.loadHistory()
-    }
-    // The way out leads through the closed sheet, or its page would open under it.
-    val leave = { door: () -> Unit -> { dismiss(); door() } }
     val retry: () -> Unit = { Task { store.loadPillars(force = true) } }
     HLSheetScaffold(title, size = if (showsTimeline) HLSheetSize.Wide else HLSheetSize.Standard) {
+        val stack = LocalHlSheetStack.current
+        val isCovered = stack?.isCovered == true
+        // Once more when a page over it has gone: the settings may have changed what counts.
+        LaunchedEffect(isCovered) {
+            if (isCovered) return@LaunchedEffect
+            store.loadPillars()
+            store.loadHistory()
+        }
         val score = store.score ?: return@HLSheetScaffold
+        val openMentalWellbeing = { stack?.pushPage(doors.mentalWellbeing) ?: Unit }
+        val openSettings = { stack?.pushPage(doors.healthScoreSettings) ?: Unit }
         val failure = @Composable { ErrorBanner(InsightsHealthScoreContent.failure(store.pillarReport, error = store.pillarError), retry = retry) }
         if (showsTimeline) {
             ScoreTimelineHost(
                 "HEALTH_SCORE", title, MedicalSourceTopic.HealthScore, container.overview.derivedInsightsStore,
                 partBands = InsightsHealthScoreContent.pillarBands(store.pillarReport),
-                onSelect = { target -> if (target is ScoreDetailModel.Target.Metric) leave { doors.openMetric(target.kind) }() },
-                withheldRow = { InsightsHealthScoreWithheldRow(leave(doors.openMentalWellbeing)) },
+                onSelect = { target ->
+                    // The way to a metric leads through the closed sheet, or its page would open under it.
+                    if (target is ScoreDetailModel.Target.Metric) {
+                        dismiss()
+                        doors.openMetric(target.kind)
+                    }
+                },
+                withheldRow = { InsightsHealthScoreWithheldRow(openMentalWellbeing) },
                 notes = failure,
-                methodExtras = { InsightsHealthScoreSettingsLink(leave(doors.openHealthScoreSettings)) },
+                methodExtras = { InsightsHealthScoreSettingsLink(openSettings) },
             )
         } else {
             val model = ScoreDetailModel.health(score, store.pillarReport, restModeLine(score, container.moduleGate), store.history)
             ScoreDetailPage(model, MedicalSourceTopic.HealthScore) {
                 failure()
-                if (InsightsHealthScoreContent.withheldLine(store.pillarReport) != null) InsightsHealthScoreWithheldRow(leave(doors.openMentalWellbeing))
+                if (InsightsHealthScoreContent.withheldLine(store.pillarReport) != null) InsightsHealthScoreWithheldRow(openMentalWellbeing)
                 score.confidence?.let { confidence ->
                     HLCard { HLFactRow(HealthScorePresentation.label(confidence.band), HLNumberFormat.percent(confidence.score)) }
                 }
-                InsightsHealthScoreSettingsLink(leave(doors.openHealthScoreSettings))
+                InsightsHealthScoreSettingsLink(openSettings)
             }
         }
     }

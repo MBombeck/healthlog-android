@@ -1,5 +1,6 @@
 package dev.healthlog.android.designsystem
 
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.unit.dp
 import dev.healthlog.android.models.HealthScoreBand
 import org.junit.Assert.assertEquals
@@ -37,6 +38,15 @@ class HLScoreRingTests {
         assertEquals(HLScoreBandPalette.fairText, HLScoreBandPalette.textToken(HLScoreBand.fair))
         assertEquals(HLScoreBandPalette.low, HLScoreBandPalette.textToken(HLScoreBand.low))
         assertEquals("only the light amber is darker", HLScoreBandPalette.fair.dark, HLScoreBandPalette.fairText.dark)
+    }
+
+    @Test
+    fun `the number of a part is readable as text on the card, light and dark`() {
+        for (band in HLScoreBand.entries) {
+            val token = HLScoreBandPalette.textToken(band)
+            assertTrue("$band light", HLContrastClamp.contrastRatio(Color(hex = token.light), Color(hex = 0xFAF8F5)) >= 4.5)
+            assertTrue("$band dark", HLContrastClamp.contrastRatio(Color(hex = token.dark), Color(hex = 0x1A1B1F)) >= 4.5)
+        }
     }
 
     @Test

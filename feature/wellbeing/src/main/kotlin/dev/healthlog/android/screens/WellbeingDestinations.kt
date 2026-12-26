@@ -1,7 +1,6 @@
 package dev.healthlog.android.screens
 
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.snapshots.SnapshotStateList
 import dev.healthlog.android.designsystem.LocalDismiss
 import dev.healthlog.android.screens.cycle.CycleScreen
 import dev.healthlog.android.screens.mentalhealth.MentalHealthHistoryRoute
@@ -19,14 +18,14 @@ fun isWellbeingRoute(route: Any): Boolean = route is WellbeingRoute || route is 
 fun WellbeingDestinations(
     route: Any,
     container: AppContainer,
-    path: SnapshotStateList<Any>,
+    open: (Any) -> Unit,
     /** The self-checks of the person's own server, for one that keeps its questions to itself. */
     onFillInBrowser: () -> Unit,
 ) {
     val onBack = LocalDismiss.current
     when (route) {
         WellbeingRoute.cycle -> CycleScreen(container.cycleStore, container.settingsStore.unitPreferences, onBack)
-        WellbeingRoute.mentalWellbeing -> MentalWellbeingScreen(container.mentalHealthStore, onBack, onOpenHistory = { path += it }, onFillInBrowser)
+        WellbeingRoute.mentalWellbeing -> MentalWellbeingScreen(container.mentalHealthStore, onBack, onOpenHistory = open, onFillInBrowser)
         is MentalHealthHistoryRoute -> MentalHealthInstrumentHistoryPage(route.instrument, container.mentalHealthStore, onBack)
         WellbeingRoute.moodHistory -> MoodHistoryScreen(container.moodStore, container.moodTagCatalogStore, onBack)
         else -> error("no page for $route")

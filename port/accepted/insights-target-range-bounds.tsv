@@ -1,0 +1,357 @@
+# englishDark
+16 74 111 41	id=insights.page.header.title.weight role=staticText label=Weight heading=True
+298 74 44 44	id=insights.metric.info.weight role=button label=About Weight actionable=True
+342 74 44 44	id=insights.metric.targetEdit.weight role=button label=Adjust target range actionable=True selected=True
+16 142 370 20	role=staticText label=Last measurement heading=True
+32 186 77 41	role=staticText label=78.4
+113 204 17 18	role=staticText label=kg
+302 186 68 22	role=other label=Delta to the previous period: -0.6 kg
+32 235 155 14	role=staticText label=Monday, Nov 30 at 8:41 AM
+16 281 370 115	id=insights.metric.statusCard.weight role=other label=Weight. Im Zielbereich
+32 301 42 14	role=staticText label=Weight
+270 297 100 22	role=other label=Im Zielbereich
+32 327 338 30	role=other label=90 percent of measurements in range over 30d
+32 365 107 14	role=staticText label=Target: 70 to 80 kg
+16 412 370 401	id=chart.card role=other
+32 428 338 18	role=staticText label=Trend heading=True
+32 470 338 15	id=chart.card.periodSummary role=staticText label=Nov 1 to Nov 30, Mean 78.4 kg
+32 493 338 220	role=button label=Weight trend value=Mean 78.4 kg, min 77.4, max 79.4 actionable=True
+32 493 15 14	role=staticText label=kg
+37 688 14 14	role=staticText label=76
+37 653 14 14	role=staticText label=77
+37 618 14 14	role=staticText label=78
+37 583 15 14	role=staticText label=79
+36 548 15 14	role=staticText label=80
+39 513 13 14	role=staticText label=81
+134 699 34 14	role=staticText label=Nov 8
+209 699 38 14	role=staticText label=Nov 15
+284 699 41 14	role=staticText label=Nov 22
+32 721 338 44	id=chart.context.rail role=other label=Medication and illness in this range
+92 721 44 44	id=chart.context.mark role=button label=November 6, 2026, Ramipril started at 5 mg actionable=True
+162 721 44 44	id=chart.context.mark role=button label=November 13, 2026, Erkältung, until November 17, 2026 actionable=True
+274 721 44 44	id=chart.context.mark role=button label=November 23, 2026, Ramipril: dose changed to 10 mg actionable=True
+32 781 338 15	id=insights.metric.rangeDelta role=other label=−0.6 kg vs. prior month
+32 837 338 44	role=button label=Show all measurements, No entries actionable=True
+45 788 312 44	id=hl.periodBar role=other label=Select time range
+45 788 52 44	role=button label=Day actionable=True
+97 788 52 44	role=button label=Week actionable=True
+149 788 52 44	role=button label=Month actionable=True selected=True
+201 788 52 44	role=button label=6 months actionable=True
+253 788 52 44	role=button label=Year actionable=True
+305 788 52 44	role=button label=All data actionable=True
+16 152 264 15	role=staticText label=Weight heading=True
+288 152 98 14	role=staticText label=Currently: 79.1 kg
+32 203 127 20	id=target-editor.WEIGHT.min role=textField label=Min value=70 actionable=True
+191 203 127 20	id=target-editor.WEIGHT.max role=textField label=Max value=900 actionable=True
+326 198 44 14	role=staticText label=kg
+32 255 338 20	id=target-editor.WEIGHT.save role=button label=Save actionable=True
+32 303 160 14	id=target-editor.WEIGHT.bounds role=staticText label=Allowed range: 30 to 300 kg
+32 353 338 20	id=target-editor.reset role=button label=Reset to default actionable=True
+173 90 56 20	role=staticText label=Weight heading=True
+16 78 44 44	id=hl.sheet.close role=button label=Close actionable=True
+16 74 111 41	text=Weight
+16 74 111 41	text=Weight lines=1
+16 142 370 20	text=Last measurement lines=1
+32 186 77 41	text=78.4 lines=1
+113 204 17 18	text=kg lines=1
+325 190 37 14	text=0.6 kg lines=1
+32 235 155 14	text=Monday, Nov 30 at 8:41 AM lines=1
+32 301 42 14	text=Weight lines=1
+278 301 84 14	text=Im Zielbereich lines=1
+32 327 296 18	text=In range (30d) lines=1
+336 327 34 18	text=90% lines=1
+32 365 107 14	text=Target: 70 to 80 kg lines=1
+32 428 338 18	text=Trend lines=1
+32 470 338 15	text=Nov 1 to Nov 30 lines=1
+32 493 15 14	text=kg lines=1
+37 688 14 14	text=76 lines=1
+37 653 14 14	text=77 lines=1
+37 618 14 14	text=78 lines=1
+37 583 15 14	text=79 lines=1
+36 548 15 14	text=80 lines=1
+39 513 13 14	text=81 lines=1
+134 699 34 14	text=Nov 8 lines=1
+209 699 38 14	text=Nov 15 lines=1
+284 699 41 14	text=Nov 22 lines=1
+47 781 47 15	text=−0.6 kg lines=1
+96 781 92 15	text=vs. prior month lines=1
+32 842 167 18	text=Show all measurements lines=1
+32 862 58 14	text=No entries lines=1
+66 801 11 18	text=D lines=1
+116 801 15 18	text=W lines=1
+168 801 14 18	text=M lines=1
+215 801 23 18	text=6M lines=1
+274 801 10 18	text=Y lines=1
+322 801 18 18	text=All lines=1
+16 152 264 15	text=Weight lines=1
+288 152 98 14	text=Currently: 79.1 kg lines=1
+32 203 127 20	text=70 lines=1
+191 203 127 20	text=900 lines=1
+326 198 44 14	text=kg lines=1
+182 255 38 20	text=Save lines=1
+32 303 160 14	text=Allowed range: 30 to 300 kg lines=1
+141 353 120 20	text=Reset to default lines=1
+173 90 56 20	text=Weight lines=1
+# germanLargestFont
+16 74 157 49	id=insights.page.header.title.weight role=staticText label=Gewicht heading=True
+258 131 64 64	id=insights.metric.info.weight role=button label=Info zu Gewicht actionable=True
+322 131 64 64	id=insights.metric.targetEdit.weight role=button label=Zielbereich anpassen actionable=True selected=True
+16 219 370 35	role=staticText label=Letzte Messung heading=True
+32 278 93 49	role=staticText label=78,4
+129 292 29 32	role=staticText label=kg
+32 331 109 37	role=other label=Delta zum vorherigen Zeitraum: -0,6 kg
+32 376 244 29	role=staticText label=Montag, 30. Nov., 08:41
+16 437 370 192	id=insights.metric.statusCard.weight role=other label=Gewicht. Im Zielbereich
+32 457 90 29	role=staticText label=Gewicht
+200 453 170 37	role=other label=Im Zielbereich
+32 497 338 79	role=other label=90 Prozent der Messungen im Zielbereich über 30 T
+32 584 176 29	role=staticText label=Ziel: 70 bis 80 kg
+16 645 370 476	id=chart.card role=other
+32 661 88 32	role=staticText label=Verlauf heading=True
+32 717 338 30	id=chart.card.periodSummary role=staticText label=1. Nov. bis 30. Nov., Ø 78,4 kg
+32 755 338 220	role=button label=Gewicht Verlauf value=Mittel 78,4 kg, Min 77,4, Max 79,4 actionable=True
+32 755 27 29	role=staticText label=kg
+39 928 26 29	role=staticText label=76
+38 869 26 29	role=staticText label=78
+36 811 29 29	role=staticText label=80
+155 946 70 29	role=staticText label=9. Nov.
+286 946 84 29	role=staticText label=23. Nov.
+32 983 338 44	id=chart.context.rail role=other label=Medikamente und Erkrankungen in diesem Zeitraum
+103 983 44 44	id=chart.context.mark role=button label=6. November 2026, Ramipril begonnen mit 5 mg actionable=True
+169 983 44 44	id=chart.context.mark role=button label=13. November 2026, Erkältung, bis 17. November 2026 actionable=True
+277 983 44 44	id=chart.context.mark role=button label=23. November 2026, Ramipril: Dosis geändert auf 10 mg actionable=True
+32 1043 338 61	id=insights.metric.rangeDelta role=other label=−0,6 kg ggü. Vormonat
+32 1144 338 63	role=button label=Alle Messungen anzeigen, Keine Einträge actionable=True
+147 789 107 35	role=button label=Zeitraum value=Monat actionable=True
+16 152 370 30	role=staticText label=Gewicht heading=True
+16 186 150 29	role=staticText label=Aktuell: 79,1 kg
+32 261 117 35	id=target-editor.WEIGHT.min role=textField label=Min value=70 actionable=True
+201 261 117 35	id=target-editor.WEIGHT.max role=textField label=Max value=900 actionable=True
+326 249 44 29	role=staticText label=kg
+32 316 338 35	id=target-editor.WEIGHT.save role=button label=Speichern actionable=True
+32 372 333 29	id=target-editor.WEIGHT.bounds role=staticText label=Erlaubter Bereich: 30 bis 300 kg
+32 429 338 35	id=target-editor.reset role=button label=Auf Standard zurücksetzen actionable=True
+168 90 65 20	role=staticText label=Gewicht heading=True
+16 78 44 44	id=hl.sheet.close role=button label=Schließen actionable=True
+16 74 157 49	text=Gewicht
+16 74 157 49	text=Gewicht lines=1
+16 219 370 35	text=Letzte Messung lines=1
+32 278 93 49	text=78,4 lines=1
+129 292 29 32	text=kg lines=1
+66 335 67 29	text=0,6 kg lines=1
+32 376 244 29	text=Montag, 30. Nov., 08:41 lines=1
+32 457 90 29	text=Gewicht lines=1
+208 457 154 29	text=Im Zielbereich lines=1
+32 497 248 32	text=Im Zielbereich (30 T) lines=1
+32 532 63 32	text=90 % lines=1
+32 584 176 29	text=Ziel: 70 bis 80 kg lines=1
+32 661 88 32	text=Verlauf lines=1
+32 717 338 30	text=1. Nov. bis 30. Nov. lines=1
+32 755 27 29	text=kg lines=1
+39 928 26 29	text=76 lines=1
+38 869 26 29	text=78 lines=1
+36 811 29 29	text=80 lines=1
+155 946 70 29	text=9. Nov. lines=1
+286 946 84 29	text=23. Nov. lines=1
+59 1043 85 30	text=−0,6 kg lines=1
+32 1075 158 30	text=ggü. Vormonat lines=1
+32 1144 305 32	text=Alle Messungen anzeigen lines=1
+32 1179 149 29	text=Keine Einträge lines=1
+147 789 79 35	text=Monat lines=1
+16 152 370 30	text=Gewicht lines=1
+16 186 150 29	text=Aktuell: 79,1 kg lines=1
+32 261 117 35	text=70 lines=1
+201 261 117 35	text=900 lines=1
+326 249 44 29	text=kg lines=1
+138 316 126 35	text=Speichern lines=1
+32 372 333 29	text=Erlaubter Bereich: 30 bis 300 kg lines=1
+32 429 337 35	text=Auf Standard zurücksetzen lines=1
+168 90 65 20	text=Gewicht lines=1
+# germanLight
+16 74 130 41	id=insights.page.header.title.weight role=staticText label=Gewicht heading=True
+298 74 44 44	id=insights.metric.info.weight role=button label=Info zu Gewicht actionable=True
+342 74 44 44	id=insights.metric.targetEdit.weight role=button label=Zielbereich anpassen actionable=True selected=True
+16 142 370 20	role=staticText label=Letzte Messung heading=True
+32 186 77 41	role=staticText label=78,4
+113 204 17 18	role=staticText label=kg
+302 186 68 22	role=other label=Delta zum vorherigen Zeitraum: -0,6 kg
+32 235 135 14	role=staticText label=Montag, 30. Nov., 08:41
+16 281 370 115	id=insights.metric.statusCard.weight role=other label=Gewicht. Im Zielbereich
+32 301 48 14	role=staticText label=Gewicht
+270 297 100 22	role=other label=Im Zielbereich
+32 327 338 30	role=other label=90 Prozent der Messungen im Zielbereich über 30 T
+32 365 96 14	role=staticText label=Ziel: 70 bis 80 kg
+16 412 370 401	id=chart.card role=other
+32 428 338 18	role=staticText label=Verlauf heading=True
+32 470 338 15	id=chart.card.periodSummary role=staticText label=1. Nov. bis 30. Nov., Ø 78,4 kg
+32 493 338 220	role=button label=Gewicht Verlauf value=Mittel 78,4 kg, Min 77,4, Max 79,4 actionable=True
+32 493 15 14	role=staticText label=kg
+37 688 14 14	role=staticText label=76
+37 653 14 14	role=staticText label=77
+37 618 14 14	role=staticText label=78
+37 583 15 14	role=staticText label=79
+36 548 15 14	role=staticText label=80
+39 513 13 14	role=staticText label=81
+145 699 40 14	role=staticText label=9. Nov.
+220 699 45 14	role=staticText label=16. Nov.
+294 699 47 14	role=staticText label=23. Nov.
+32 721 338 44	id=chart.context.rail role=other label=Medikamente und Erkrankungen in diesem Zeitraum
+92 721 44 44	id=chart.context.mark role=button label=6. November 2026, Ramipril begonnen mit 5 mg actionable=True
+162 721 44 44	id=chart.context.mark role=button label=13. November 2026, Erkältung, bis 17. November 2026 actionable=True
+274 721 44 44	id=chart.context.mark role=button label=23. November 2026, Ramipril: Dosis geändert auf 10 mg actionable=True
+32 781 338 15	id=insights.metric.rangeDelta role=other label=−0,6 kg ggü. Vormonat
+32 837 338 44	role=button label=Alle Messungen anzeigen, Keine Einträge actionable=True
+45 788 312 44	id=hl.periodBar role=other label=Zeitraum auswählen
+45 788 52 44	role=button label=Tag actionable=True
+97 788 52 44	role=button label=Woche actionable=True
+149 788 52 44	role=button label=Monat actionable=True selected=True
+201 788 52 44	role=button label=6 Monate actionable=True
+253 788 52 44	role=button label=Jahr actionable=True
+305 788 52 44	role=button label=Alle Daten actionable=True
+16 152 278 15	role=staticText label=Gewicht heading=True
+302 152 84 14	role=staticText label=Aktuell: 79,1 kg
+32 203 124 20	id=target-editor.WEIGHT.min role=textField label=Min value=70 actionable=True
+194 203 124 20	id=target-editor.WEIGHT.max role=textField label=Max value=900 actionable=True
+326 198 44 14	role=staticText label=kg
+32 255 338 20	id=target-editor.WEIGHT.save role=button label=Speichern actionable=True
+32 303 182 14	id=target-editor.WEIGHT.bounds role=staticText label=Erlaubter Bereich: 30 bis 300 kg
+32 353 338 20	id=target-editor.reset role=button label=Auf Standard zurücksetzen actionable=True
+168 90 65 20	role=staticText label=Gewicht heading=True
+16 78 44 44	id=hl.sheet.close role=button label=Schließen actionable=True
+16 74 130 41	text=Gewicht
+16 74 130 41	text=Gewicht lines=1
+16 142 370 20	text=Letzte Messung lines=1
+32 186 77 41	text=78,4 lines=1
+113 204 17 18	text=kg lines=1
+325 190 37 14	text=0,6 kg lines=1
+32 235 135 14	text=Montag, 30. Nov., 08:41 lines=1
+32 301 48 14	text=Gewicht lines=1
+278 301 84 14	text=Im Zielbereich lines=1
+32 327 293 18	text=Im Zielbereich (30 T) lines=1
+333 327 37 18	text=90 % lines=1
+32 365 96 14	text=Ziel: 70 bis 80 kg lines=1
+32 428 338 18	text=Verlauf lines=1
+32 470 338 15	text=1. Nov. bis 30. Nov. lines=1
+32 493 15 14	text=kg lines=1
+37 688 14 14	text=76 lines=1
+37 653 14 14	text=77 lines=1
+37 618 14 14	text=78 lines=1
+37 583 15 14	text=79 lines=1
+36 548 15 14	text=80 lines=1
+39 513 13 14	text=81 lines=1
+145 699 40 14	text=9. Nov. lines=1
+220 699 45 14	text=16. Nov. lines=1
+294 699 47 14	text=23. Nov. lines=1
+47 781 47 15	text=−0,6 kg lines=1
+96 781 89 15	text=ggü. Vormonat lines=1
+32 842 181 18	text=Alle Messungen anzeigen lines=1
+32 862 81 14	text=Keine Einträge lines=1
+66 801 10 18	text=T lines=1
+116 801 15 18	text=W lines=1
+168 801 14 18	text=M lines=1
+215 801 23 18	text=6M lines=1
+275 801 9 18	text=J lines=1
+318 801 27 18	text=Alle lines=1
+16 152 278 15	text=Gewicht lines=1
+302 152 84 14	text=Aktuell: 79,1 kg lines=1
+32 203 124 20	text=70 lines=1
+194 203 124 20	text=900 lines=1
+326 198 44 14	text=kg lines=1
+162 255 78 20	text=Speichern lines=1
+32 303 182 14	text=Erlaubter Bereich: 30 bis 300 kg lines=1
+98 353 207 20	text=Auf Standard zurücksetzen lines=1
+168 90 65 20	text=Gewicht lines=1
+# koreanLight
+16 74 63 50	id=insights.page.header.title.weight role=staticText label=체중 heading=True
+298 74 44 44	id=insights.metric.info.weight role=button label=체중 정보 actionable=True
+342 74 44 44	id=insights.metric.targetEdit.weight role=button label=목표 범위 조정 actionable=True selected=True
+16 148 370 25	role=staticText label=마지막 측정 heading=True
+32 196 77 41	role=staticText label=78.4
+113 214 17 18	role=staticText label=kg
+302 196 68 22	role=other label=이전 기간 대비 변화: -0.6 kg
+32 245 140 18	role=staticText label=11월 30일 월요일 오전 8:41
+16 295 370 122	id=insights.metric.statusCard.weight role=other label=체중. Im Zielbereich
+32 312 23 18	role=staticText label=체중
+270 311 100 22	role=other label=Im Zielbereich
+32 341 338 34	role=other label=30일 동안 측정값의 90퍼센트가 범위 내
+32 383 83 18	role=staticText label=목표: 70~80 kg
+16 433 370 412	id=chart.card role=other
+32 449 338 22	role=staticText label=추이 heading=True
+32 496 338 19	id=chart.card.periodSummary role=staticText label=11월 1일~11월 30일, 평균 78.4 kg
+32 523 338 220	role=button label=체중 추세 value=평균 78.4 kg, 최소 77.4, 최대 79.4 actionable=True
+32 523 15 14	role=staticText label=kg
+37 714 14 14	role=staticText label=76
+37 679 14 14	role=staticText label=77
+37 645 14 14	role=staticText label=78
+37 611 15 14	role=staticText label=79
+36 576 15 14	role=staticText label=80
+39 542 13 14	role=staticText label=81
+134 725 43 18	role=staticText label=11월 8일
+209 725 48 18	role=staticText label=11월 15일
+284 725 50 18	role=staticText label=11월 22일
+32 751 338 44	id=chart.context.rail role=other label=이 기간의 약물과 질병
+92 751 44 44	id=chart.context.mark role=button label=2026년 11월 6일, Ramipril 복용 시작(5 mg) actionable=True
+162 751 44 44	id=chart.context.mark role=button label=2026년 11월 13일, Erkältung, 2026년 11월 17일까지 actionable=True
+274 751 44 44	id=chart.context.mark role=button label=2026년 11월 23일, Ramipril: 용량 10 mg(으)로 변경 actionable=True
+32 811 338 19	id=insights.metric.rangeDelta role=other label=−0.6 kg 전월 대비
+32 870 338 44	role=button label=모든 측정값 보기, 기록 없음 actionable=True
+45 788 312 44	id=hl.periodBar role=other label=기간 선택
+45 788 52 44	role=button label=일 actionable=True
+97 788 52 44	role=button label=주 actionable=True
+149 788 52 44	role=button label=월 actionable=True selected=True
+201 788 52 44	role=button label=6개월 actionable=True
+253 788 52 44	role=button label=연도 actionable=True
+305 788 52 44	role=button label=전체 데이터 actionable=True
+16 152 294 19	role=staticText label=체중 heading=True
+318 152 68 18	role=staticText label=현재: 79.1 kg
+32 208 129 20	id=target-editor.WEIGHT.min role=textField label=최소 value=70 actionable=True
+189 208 129 20	id=target-editor.WEIGHT.max role=textField label=최대 value=900 actionable=True
+326 201 44 14	role=staticText label=kg
+32 256 338 25	id=target-editor.WEIGHT.save role=button label=저장 actionable=True
+32 307 125 18	id=target-editor.WEIGHT.bounds role=staticText label=허용 범위: 30 ~ 300 kg
+32 358 338 25	id=target-editor.reset role=button label=기본값으로 되돌리기 actionable=True
+185 87 32 25	role=staticText label=체중 heading=True
+16 78 44 44	id=hl.sheet.close role=button label=닫기 actionable=True
+16 74 63 50	text=체중
+16 74 63 50	text=체중 lines=1
+16 148 370 25	text=마지막 측정 lines=1
+32 196 77 41	text=78.4 lines=1
+113 214 17 18	text=kg lines=1
+325 200 37 14	text=0.6 kg lines=1
+32 245 140 18	text=11월 30일 월요일 오전 8:41 lines=1
+32 312 23 18	text=체중 lines=1
+278 315 84 14	text=Im Zielbereich lines=1
+32 341 296 22	text=목표 범위 (30일) lines=1
+336 344 34 18	text=90% lines=1
+32 383 83 18	text=목표: 70~80 kg lines=1
+32 449 338 22	text=추이 lines=1
+32 496 338 19	text=11월 1일~11월 30일 lines=1
+32 523 15 14	text=kg lines=1
+37 714 14 14	text=76 lines=1
+37 679 14 14	text=77 lines=1
+37 645 14 14	text=78 lines=1
+37 611 15 14	text=79 lines=1
+36 576 15 14	text=80 lines=1
+39 542 13 14	text=81 lines=1
+134 725 43 18	text=11월 8일 lines=1
+209 725 48 18	text=11월 15일 lines=1
+284 725 50 18	text=11월 22일 lines=1
+47 813 47 15	text=−0.6 kg lines=1
+96 811 53 19	text=전월 대비 lines=1
+32 871 105 22	text=모든 측정값 보기 lines=1
+32 895 48 18	text=기록 없음 lines=1
+64 799 14 22	text=일 lines=1
+116 801 15 18	text=W lines=1
+168 801 14 18	text=M lines=1
+215 801 23 18	text=6M lines=1
+272 799 14 22	text=년 lines=1
+317 799 28 22	text=전체 lines=1
+16 152 294 19	text=체중 lines=1
+318 152 68 18	text=현재: 79.1 kg lines=1
+32 208 129 20	text=70 lines=1
+189 208 129 20	text=900 lines=1
+326 201 44 14	text=kg lines=1
+185 256 32 25	text=저장 lines=1
+32 307 125 18	text=허용 범위: 30 ~ 300 kg lines=1
+129 358 144 25	text=기본값으로 되돌리기 lines=1
+185 87 32 25	text=체중 lines=1

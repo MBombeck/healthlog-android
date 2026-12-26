@@ -37,7 +37,8 @@ fun PinToHomeContextMenu(
     val answer = { saved: Boolean -> haptics.performHapticFeedback(if (saved) HapticFeedbackType.Confirm else HapticFeedbackType.Reject) }
     ContextMenu(
         menu = {
-            val owner = widgetIds.first()
+            // The entries are read for TalkBack as well, also where the menu is off: a kind without a place on the start page has none.
+            val owner = widgetIds.firstOrNull() ?: return@ContextMenu
             if (offersRowPin) {
                 val rowPinned = layoutStore.isRowPinned(forId = owner)
                 Button(localized("Always in the row"), systemImage = "pin", isSelected = rowPinned) {

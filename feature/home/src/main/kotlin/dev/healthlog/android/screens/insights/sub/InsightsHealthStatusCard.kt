@@ -9,7 +9,6 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.semantics
-import dev.healthlog.android.models.displayName
 import dev.healthlog.android.designsystem.Font
 import dev.healthlog.android.designsystem.HLCard
 import dev.healthlog.android.designsystem.HLDateFormat
@@ -20,15 +19,15 @@ import dev.healthlog.android.designsystem.HLTextRole
 import dev.healthlog.android.designsystem.HLValueFormat
 import dev.healthlog.android.designsystem.Image
 import dev.healthlog.android.designsystem.Text
+import dev.healthlog.android.designsystem.calendarDate
 import dev.healthlog.android.designsystem.color
 import dev.healthlog.android.designsystem.font
 import dev.healthlog.android.designsystem.localizedString
 import dev.healthlog.android.medicalsources.MedicalSourceTopic
 import dev.healthlog.android.models.InsightsHealthStatusDTO
 import dev.healthlog.android.models.ServerName
+import dev.healthlog.android.models.displayName
 import dev.healthlog.android.screens.dashboard.tiles.color
-import dev.healthlog.android.util.Calendar
-import dev.healthlog.android.util.CalendarDate
 import dev.healthlog.android.util.localized
 
 /** Which values stand outside their usual range, and which have settled on another level. */
@@ -77,7 +76,7 @@ object InsightsHealthStatusCard {
     }
 
     fun shiftSubline(shift: InsightsHealthStatusDTO.Shift): String {
-        val date = CalendarDate.localDay(shift.breakDate, Calendar.current)?.let { HLDateFormat.dayMonth(it) } ?: shift.breakDate
+        val date = HLDateFormat.calendarDate(shift.breakDate)
         return localized(
             if (shift.isUp) "clinicalSignals.healthStatus.shift.up.levels %@ %@ %@" else "clinicalSignals.healthStatus.shift.down.levels %@ %@ %@",
             date, format(shift.beforeMean), format(shift.afterMean),

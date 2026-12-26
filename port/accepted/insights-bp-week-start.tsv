@@ -1,52 +1,52 @@
 # englishDark
-16 -613 235 41	id=insights.page.header.title.bloodPressure role=staticText label=Blood pressure heading=True
-342 -613 44 44	id=insights.metric.info.bloodPressure role=button label=About Blood pressure actionable=True
-16 -545 370 20	role=staticText label=Last measurement heading=True
-16 -517 370 158	id=measurement.background role=button label=120/75, mmHg, Delta to the previous period: -3.4 mmHg, a good direction for you, Monday, Nov 30 at 7:30 AM, Derived: pulse pressure 45 mmHg, mean pressure 90 mmHg, 1 year ago: 126.4 mmHg, change -4.8 mmHg value=Collapsed actionable=True
-16 -344 370 162	id=insights.metric.statusCard.bloodPressure role=other label=Blood pressure. ESH 2023. High-normal. Category from your home readings, not a diagnosis.. 122/78 mmHg
-32 -324 89 14	role=staticText label=Blood pressure
-129 -328 70 22	id=sources.bpClassification role=button label=Sources and method actionable=True
-281 -328 89 22	role=other label=High-normal
-32 -297 273 13	role=staticText label=Category from your home readings, not a diagnosis.
-32 -276 338 18	role=staticText label=30-day average, 122/78 mmHg
-32 -250 338 30	role=other label=72 percent of measurements in range over 90d
-32 -212 321 14	role=staticText label=Target band: systolic 120 to 129, diastolic 70 to 79 mmHg
-16 -158 370 15	role=staticText label=Systolic heading=True
-16 -127 86 53	role=other label=Min 118 mmHg
-110 -127 86 53	role=other label=Mean 122 mmHg
-205 -127 86 53	role=other label=Max 126 mmHg
-299 -127 86 53	role=other label=Median 122 mmHg
-16 -42 370 15	role=staticText label=Diastolic heading=True
-16 -10 86 53	role=other label=Min 75 mmHg
-110 -10 86 53	role=other label=Mean 78 mmHg
-205 -10 86 53	role=other label=Max 81 mmHg
-299 -10 86 53	role=other label=Median 78 mmHg
-16 67 370 468	id=chart.card role=other
-32 83 338 18	role=staticText label=Trend heading=True
-32 125 338 15	id=chart.card.periodSummary role=staticText label=Nov 1 to Nov 30, Mean 122/78 mmHg
-32 148 338 38	id=chart.card.headline role=staticText label=Your usual range is 117 to 126 mmHg; today's 120 mmHg sits within it.
-32 215 338 220	role=button label=Blood pressure trend value=Mean 121.6 mmHg, min 118, max 126 actionable=True
-32 215 38 14	role=staticText label=mmHg
-248 271 122 13	role=other label=Lower reference line value=120 mmHg, Your target, lower limit
-245 251 125 13	role=other label=Upper reference line value=129 mmHg, Your target, upper limit
-248 380 122 13	role=other label=Lower reference line value=70 mmHg, Your target, lower limit
-245 360 125 13	role=other label=Upper reference line value=79 mmHg, Your target, upper limit
-41 410 15 14	role=staticText label=60
-41 366 15 14	role=staticText label=80
-36 322 20 14	role=staticText label=100
-37 278 20 14	role=staticText label=120
-36 235 20 14	role=staticText label=140
-138 421 34 14	role=staticText label=Nov 8
-212 421 38 14	role=staticText label=Nov 15
-285 421 41 14	role=staticText label=Nov 22
-32 443 338 44	id=chart.context.rail role=other label=Medication and illness in this range
-96 443 44 44	id=chart.context.mark role=button label=November 6, 2026, Ramipril started at 5 mg actionable=True
-165 443 44 44	id=chart.context.mark role=button label=November 13, 2026, Erkältung, until November 17, 2026 actionable=True
-275 443 44 44	id=chart.context.mark role=button label=November 23, 2026, Ramipril: dose changed to 10 mg actionable=True
-32 503 338 15	id=insights.metric.rangeDelta role=other label=−3.4 mmHg vs. prior month
-16 551 370 44	id=insights.metric.advanced role=button label=Advanced value=Expanded actionable=True
-32 632 216 18	role=staticText label=Time of day
-272 631 98 20	role=button label=Time of day value=Whole day actionable=True
+16 -625 235 41	id=insights.page.header.title.bloodPressure role=staticText label=Blood pressure heading=True
+342 -625 44 44	id=insights.metric.info.bloodPressure role=button label=About Blood pressure actionable=True
+16 -557 370 20	role=staticText label=Last measurement heading=True
+16 -529 370 158	id=measurement.background role=button label=120/75, mmHg, Delta to the previous period: -3.4 mmHg, a good direction for you, Monday, Nov 30 at 7:30 AM, Derived: pulse pressure 45 mmHg, mean pressure 90 mmHg, 1 year ago: 126.4 mmHg, change -4.8 mmHg value=Collapsed actionable=True
+16 -355 370 162	id=insights.metric.statusCard.bloodPressure role=other label=Blood pressure. ESH 2023. High-normal. Category from your home readings, not a diagnosis.. 122/78 mmHg
+32 -335 89 14	role=staticText label=Blood pressure
+129 -339 70 22	id=sources.bpClassification role=button label=Sources and method actionable=True
+281 -339 89 22	role=other label=High-normal
+32 -309 273 13	role=staticText label=Category from your home readings, not a diagnosis.
+32 -288 338 18	role=staticText label=30-day average, 122/78 mmHg
+32 -262 338 30	role=other label=72 percent of measurements in range over 90d
+32 -224 321 14	role=staticText label=Target band: systolic 120 to 129, diastolic 70 to 79 mmHg
+16 -170 370 15	role=staticText label=Systolic heading=True
+16 -138 86 53	role=other label=Min 118 mmHg
+110 -138 86 53	role=other label=Mean 122 mmHg
+205 -138 86 53	role=other label=Max 126 mmHg
+299 -138 86 53	role=other label=Median 122 mmHg
+16 -53 370 15	role=staticText label=Diastolic heading=True
+16 -22 86 53	role=other label=Min 75 mmHg
+110 -22 86 53	role=other label=Mean 78 mmHg
+205 -22 86 53	role=other label=Max 81 mmHg
+299 -22 86 53	role=other label=Median 78 mmHg
+16 55 370 468	id=chart.card role=other
+32 71 338 18	role=staticText label=Trend heading=True
+32 113 338 15	id=chart.card.periodSummary role=staticText label=Nov 1 to Nov 30, Mean 122/78 mmHg
+32 137 338 38	id=chart.card.headline role=staticText label=Your usual range is 117 to 126 mmHg; today's 120 mmHg sits within it.
+32 204 338 220	role=button label=Blood pressure trend value=Mean 121.6 mmHg, min 118, max 126 actionable=True
+32 204 38 14	role=staticText label=mmHg
+248 259 122 13	role=other label=Lower reference line value=120 mmHg, Your target, lower limit
+245 239 125 13	role=other label=Upper reference line value=129 mmHg, Your target, upper limit
+248 368 122 13	role=other label=Lower reference line value=70 mmHg, Your target, lower limit
+245 349 125 13	role=other label=Upper reference line value=79 mmHg, Your target, upper limit
+41 398 15 14	role=staticText label=60
+41 354 15 14	role=staticText label=80
+36 311 20 14	role=staticText label=100
+37 267 20 14	role=staticText label=120
+36 223 20 14	role=staticText label=140
+138 409 34 14	role=staticText label=Nov 8
+212 409 38 14	role=staticText label=Nov 15
+285 409 41 14	role=staticText label=Nov 22
+32 432 338 44	id=chart.context.rail role=other label=Medication and illness in this range
+96 432 44 44	id=chart.context.mark role=button label=November 6, 2026, Ramipril started at 5 mg actionable=True
+165 432 44 44	id=chart.context.mark role=button label=November 13, 2026, Erkältung, until November 17, 2026 actionable=True
+275 432 44 44	id=chart.context.mark role=button label=November 23, 2026, Ramipril: dose changed to 10 mg actionable=True
+32 492 338 15	id=insights.metric.rangeDelta role=other label=−3.4 mmHg vs. prior month
+16 539 370 44	id=insights.metric.advanced role=button label=Advanced value=Expanded actionable=True
+32 620 216 18	role=staticText label=Time of day
+272 619 98 20	role=button label=Time of day value=Whole day actionable=True
 32 663 0 378	role=staticText label=Blood pressure week
 32 830 338 44	id=bpWeek.option.start role=button label=Start actionable=True
 16 1073 370 201	id=insights.bpTimeOfDay role=other
@@ -95,71 +95,71 @@
 118 90 166 20	role=staticText label=Blood pressure week heading=True
 16 78 44 44	id=hl.sheet.close role=button label=Cancel actionable=True
 342 78 44 44	id=hl.sheet.confirm role=button label=Start actionable=True
-16 -613 235 41	text=Blood pressure
-16 -613 235 41	text=Blood pressure lines=1
-16 -545 370 20	text=Last measurement lines=1
-32 -501 125 41	text=120/75 lines=1
-161 -483 45 18	text=mmHg lines=1
-272 -497 90 14	text=Sys. 3.4 mmHg lines=1
-32 -453 157 14	text=Monday, Nov 30 at 7:30 AM lines=1
-32 -430 338 30	text=Derived: pulse pressure 45 mmHg, mean pressure 90 mmHg lines=2
-32 -390 58 14	text=1 year ago lines=1
-94 -390 78 14	text=126.4 mmHg lines=1
-176 -390 68 14	text=−4.8 mmHg lines=1
-32 -324 89 14	text=Blood pressure lines=1
-129 -324 57 14	text=ESH 2023 lines=1
-289 -324 73 14	text=High-normal lines=1
-32 -297 273 13	text=Category from your home readings, not a diagnosis. lines=1
-32 -276 112 18	text=30-day average lines=1
-266 -276 104 18	text=122/78 mmHg lines=1
-32 -250 296 18	text=In range (90d) lines=1
-336 -250 34 18	text=72% lines=1
-32 -212 321 14	text=Target band: systolic 120 to 129, diastolic 70 to 79 mmHg lines=1
-16 -158 370 15	text=Systolic lines=1
-49 -127 21 14	text=Min lines=1
-42 -110 35 20	text=118 lines=1
-41 -88 36 14	text=mmHg lines=1
-138 -127 32 14	text=Mean lines=1
-136 -110 35 20	text=122 lines=1
-135 -88 36 14	text=mmHg lines=1
-236 -127 24 14	text=Max lines=1
-231 -110 35 20	text=126 lines=1
-230 -88 36 14	text=mmHg lines=1
-321 -127 42 14	text=Median lines=1
-325 -110 35 20	text=122 lines=1
-324 -88 36 14	text=mmHg lines=1
-16 -42 370 15	text=Diastolic lines=1
-49 -10 21 14	text=Min lines=1
-48 6 23 20	text=75 lines=1
-41 28 36 14	text=mmHg lines=1
-138 -10 32 14	text=Mean lines=1
-142 6 23 20	text=78 lines=1
-135 28 36 14	text=mmHg lines=1
-236 -10 24 14	text=Max lines=1
-236 6 23 20	text=81 lines=1
-230 28 36 14	text=mmHg lines=1
-321 -10 42 14	text=Median lines=1
-331 6 23 20	text=78 lines=1
-324 28 36 14	text=mmHg lines=1
-32 83 338 18	text=Trend lines=1
-32 125 338 15	text=Nov 1 to Nov 30 lines=1
-32 148 338 38	text=Your usual range is 117 to 126 mmHg; today's 120 mmHg sits within it. lines=2
-46 194 42 13	text=Systolic lines=1
-116 194 46 13	text=Diastolic lines=1
-32 215 38 14	text=mmHg lines=1
-41 410 15 14	text=60 lines=1
-41 366 15 14	text=80 lines=1
-36 322 20 14	text=100 lines=1
-37 278 20 14	text=120 lines=1
-36 235 20 14	text=140 lines=1
-138 421 34 14	text=Nov 8 lines=1
-212 421 38 14	text=Nov 15 lines=1
-285 421 41 14	text=Nov 22 lines=1
-47 503 72 15	text=−3.4 mmHg lines=1
-121 503 92 15	text=vs. prior month lines=1
-155 564 73 18	text=Advanced lines=1
-32 632 216 18	text=Time of day lines=1
-272 631 82 20	text=Whole day lines=1
+16 -625 235 41	text=Blood pressure
+16 -625 235 41	text=Blood pressure lines=1
+16 -557 370 20	text=Last measurement lines=1
+32 -513 125 41	text=120/75 lines=1
+161 -495 45 18	text=mmHg lines=1
+272 -509 90 14	text=Sys. 3.4 mmHg lines=1
+32 -464 157 14	text=Monday, Nov 30 at 7:30 AM lines=1
+32 -442 338 30	text=Derived: pulse pressure 45 mmHg, mean pressure 90 mmHg lines=2
+32 -402 58 14	text=1 year ago lines=1
+94 -402 78 14	text=126.4 mmHg lines=1
+176 -402 68 14	text=−4.8 mmHg lines=1
+32 -335 89 14	text=Blood pressure lines=1
+129 -335 57 14	text=ESH 2023 lines=1
+289 -335 73 14	text=High-normal lines=1
+32 -309 273 13	text=Category from your home readings, not a diagnosis. lines=1
+32 -288 112 18	text=30-day average lines=1
+266 -288 104 18	text=122/78 mmHg lines=1
+32 -262 296 18	text=In range (90d) lines=1
+336 -262 34 18	text=72% lines=1
+32 -224 321 14	text=Target band: systolic 120 to 129, diastolic 70 to 79 mmHg lines=1
+16 -170 370 15	text=Systolic lines=1
+49 -138 21 14	text=Min lines=1
+42 -122 35 20	text=118 lines=1
+41 -100 36 14	text=mmHg lines=1
+138 -138 32 14	text=Mean lines=1
+136 -122 35 20	text=122 lines=1
+135 -100 36 14	text=mmHg lines=1
+236 -138 24 14	text=Max lines=1
+231 -122 35 20	text=126 lines=1
+230 -100 36 14	text=mmHg lines=1
+321 -138 42 14	text=Median lines=1
+325 -122 35 20	text=122 lines=1
+324 -100 36 14	text=mmHg lines=1
+16 -53 370 15	text=Diastolic lines=1
+49 -22 21 14	text=Min lines=1
+48 -6 23 20	text=75 lines=1
+41 16 36 14	text=mmHg lines=1
+138 -22 32 14	text=Mean lines=1
+142 -6 23 20	text=78 lines=1
+135 16 36 14	text=mmHg lines=1
+236 -22 24 14	text=Max lines=1
+236 -6 23 20	text=81 lines=1
+230 16 36 14	text=mmHg lines=1
+321 -22 42 14	text=Median lines=1
+331 -6 23 20	text=78 lines=1
+324 16 36 14	text=mmHg lines=1
+32 71 338 18	text=Trend lines=1
+32 113 338 15	text=Nov 1 to Nov 30 lines=1
+32 137 338 38	text=Your usual range is 117 to 126 mmHg; today's 120 mmHg sits within it. lines=2
+46 183 42 13	text=Systolic lines=1
+116 183 46 13	text=Diastolic lines=1
+32 204 38 14	text=mmHg lines=1
+41 398 15 14	text=60 lines=1
+41 354 15 14	text=80 lines=1
+36 311 20 14	text=100 lines=1
+37 267 20 14	text=120 lines=1
+36 223 20 14	text=140 lines=1
+138 409 34 14	text=Nov 8 lines=1
+212 409 38 14	text=Nov 15 lines=1
+285 409 41 14	text=Nov 22 lines=1
+47 492 72 15	text=−3.4 mmHg lines=1
+121 492 92 15	text=vs. prior month lines=1
+155 552 73 18	text=Advanced lines=1
+32 620 216 18	text=Time of day lines=1
+272 619 82 20	text=Whole day lines=1
 32 663 0 378	text=Blood pressure week lines=19
 184 843 35 18	text=Start lines=1
 16 1081 370 20	text=By time of day lines=1
@@ -215,51 +215,51 @@
 32 481 268 15	text=In the morning, measure before your tablets. lines=1
 118 90 166 20	text=Blood pressure week lines=1
 # germanLargestFont
-16 -1695 184 49	id=insights.page.header.title.bloodPressure role=staticText label=Blutdruck heading=True
-322 -1638 64 64	id=insights.metric.info.bloodPressure role=button label=Info zu Blutdruck actionable=True
-16 -1550 370 35	role=staticText label=Letzte Messung heading=True
-16 -1507 370 298	id=measurement.background role=button label=120/75, mmHg, Delta zum vorherigen Zeitraum: -3,4 mmHg, gute Richtung für dich, Montag, 30. Nov., 07:30, Abgeleitet: Pulsdruck 45 mmHg, Mitteldruck 90 mmHg, Vor 1 Jahr: 126,4 mmHg, Veränderung -4,8 mmHg value=Eingeklappt actionable=True
-16 -1193 370 423	id=insights.metric.statusCard.bloodPressure role=other label=Blutdruck. ESH 2023. Hoch-normal. Kategorie aus deinen Heimmessungen, keine Diagnose.. 122/78 mmHg
-32 -1173 106 29	role=staticText label=Blutdruck
-146 -1177 132 37	id=sources.bpClassification role=button label=Quellen und Methode actionable=True
-286 -1177 84 101	role=other label=Hoch-normal
-32 -1069 338 52	role=staticText label=Kategorie aus deinen Heimmessungen, keine Diagnose.
-32 -1008 338 67	role=staticText label=30 Tage Durchschnitt, 122/78 mmHg
-32 -934 338 79	role=other label=72 Prozent der Messungen im Zielbereich über 90 T
-32 -847 338 61	role=staticText label=Zielband: systolisch 120 bis 129, diastolisch 70 bis 79 mmHg
-16 -746 370 30	role=staticText label=Systolisch heading=True
-16 -701 181 96	role=other label=Min 118 mmHg
-205 -701 181 96	role=other label=Ø 122 mmHg
-16 -581 181 96	role=other label=Max 126 mmHg
-205 -581 181 96	role=other label=Median 122 mmHg
-16 -453 370 30	role=staticText label=Diastolisch heading=True
-16 -407 181 96	role=other label=Min 75 mmHg
-205 -407 181 96	role=other label=Ø 78 mmHg
-16 -287 181 96	role=other label=Max 81 mmHg
-205 -287 181 96	role=other label=Median 78 mmHg
-16 -167 370 622	id=chart.card role=other
-32 -151 88 32	role=staticText label=Verlauf heading=True
-32 -94 338 30	id=chart.card.periodSummary role=staticText label=1. Nov. bis 30. Nov., Ø 122/78 mmHg
-32 -57 338 104	id=chart.card.headline role=staticText label=Dein üblicher Bereich liegt bei 117 bis 126 mmHg; heute liegt 120 mmHg darin.
-32 90 338 220	role=button label=Blutdruck Verlauf value=Mittel 121,6 mmHg, Min 118, Max 126 actionable=True
-32 90 72 29	role=staticText label=mmHg
-155 139 215 26	role=other label=Untere Referenzlinie value=120 mmHg, Dein Ziel, Untergrenze
-160 123 210 26	role=other label=Obere Referenzlinie value=129 mmHg, Dein Ziel, Obergrenze
-155 231 215 26	role=other label=Untere Referenzlinie value=70 mmHg, Dein Ziel, Untergrenze
-160 214 210 26	role=other label=Obere Referenzlinie value=79 mmHg, Dein Ziel, Obergrenze
-48 235 26 29	role=staticText label=75
-36 190 38 29	role=staticText label=100
-38 144 36 29	role=staticText label=125
-161 281 70 29	role=staticText label=9. Nov.
-286 281 84 29	role=staticText label=23. Nov.
-32 318 338 44	id=chart.context.rail role=other label=Medikamente und Erkrankungen in diesem Zeitraum
-111 318 44 44	id=chart.context.mark role=button label=6. November 2026, Ramipril begonnen mit 5 mg actionable=True
-175 318 44 44	id=chart.context.mark role=button label=13. November 2026, Erkältung, bis 17. November 2026 actionable=True
-279 318 44 44	id=chart.context.mark role=button label=23. November 2026, Ramipril: Dosis geändert auf 10 mg actionable=True
-32 378 338 61	id=insights.metric.rangeDelta role=other label=−3,4 mmHg ggü. Vormonat
-16 471 370 44	id=insights.metric.advanced role=button label=Erweitert value=Ausgeklappt actionable=True
-32 545 144 32	role=staticText label=Tageszeit
-200 544 170 35	role=button label=Tageszeit value=Ganzer Tag actionable=True
+16 -1707 184 49	id=insights.page.header.title.bloodPressure role=staticText label=Blutdruck heading=True
+322 -1650 64 64	id=insights.metric.info.bloodPressure role=button label=Info zu Blutdruck actionable=True
+16 -1562 370 35	role=staticText label=Letzte Messung heading=True
+16 -1519 370 298	id=measurement.background role=button label=120/75, mmHg, Delta zum vorherigen Zeitraum: -3,4 mmHg, gute Richtung für dich, Montag, 30. Nov., 07:30, Abgeleitet: Pulsdruck 45 mmHg, Mitteldruck 90 mmHg, Vor 1 Jahr: 126,4 mmHg, Veränderung -4,8 mmHg value=Eingeklappt actionable=True
+16 -1205 370 423	id=insights.metric.statusCard.bloodPressure role=other label=Blutdruck. ESH 2023. Hoch-normal. Kategorie aus deinen Heimmessungen, keine Diagnose.. 122/78 mmHg
+32 -1185 106 29	role=staticText label=Blutdruck
+146 -1188 132 37	id=sources.bpClassification role=button label=Quellen und Methode actionable=True
+286 -1189 84 101	role=other label=Hoch-normal
+32 -1080 338 52	role=staticText label=Kategorie aus deinen Heimmessungen, keine Diagnose.
+32 -1020 338 67	role=staticText label=30 Tage Durchschnitt, 122/78 mmHg
+32 -945 338 79	role=other label=72 Prozent der Messungen im Zielbereich über 90 T
+32 -859 338 61	role=staticText label=Zielband: systolisch 120 bis 129, diastolisch 70 bis 79 mmHg
+16 -758 370 30	role=staticText label=Systolisch heading=True
+16 -712 181 96	role=other label=Min 118 mmHg
+205 -712 181 96	role=other label=Ø 122 mmHg
+16 -592 181 96	role=other label=Max 126 mmHg
+205 -592 181 96	role=other label=Median 122 mmHg
+16 -464 370 30	role=staticText label=Diastolisch heading=True
+16 -419 181 96	role=other label=Min 75 mmHg
+205 -419 181 96	role=other label=Ø 78 mmHg
+16 -299 181 96	role=other label=Max 81 mmHg
+205 -299 181 96	role=other label=Median 78 mmHg
+16 -179 370 622	id=chart.card role=other
+32 -163 88 32	role=staticText label=Verlauf heading=True
+32 -106 338 30	id=chart.card.periodSummary role=staticText label=1. Nov. bis 30. Nov., Ø 122/78 mmHg
+32 -68 338 104	id=chart.card.headline role=staticText label=Dein üblicher Bereich liegt bei 117 bis 126 mmHg; heute liegt 120 mmHg darin.
+32 78 338 220	role=button label=Blutdruck Verlauf value=Mittel 121,6 mmHg, Min 118, Max 126 actionable=True
+32 78 72 29	role=staticText label=mmHg
+155 127 215 26	role=other label=Untere Referenzlinie value=120 mmHg, Dein Ziel, Untergrenze
+160 111 210 26	role=other label=Obere Referenzlinie value=129 mmHg, Dein Ziel, Obergrenze
+155 219 215 26	role=other label=Untere Referenzlinie value=70 mmHg, Dein Ziel, Untergrenze
+160 203 210 26	role=other label=Obere Referenzlinie value=79 mmHg, Dein Ziel, Obergrenze
+48 224 26 29	role=staticText label=75
+36 178 38 29	role=staticText label=100
+38 132 36 29	role=staticText label=125
+161 270 70 29	role=staticText label=9. Nov.
+286 270 84 29	role=staticText label=23. Nov.
+32 306 338 44	id=chart.context.rail role=other label=Medikamente und Erkrankungen in diesem Zeitraum
+111 306 44 44	id=chart.context.mark role=button label=6. November 2026, Ramipril begonnen mit 5 mg actionable=True
+175 306 44 44	id=chart.context.mark role=button label=13. November 2026, Erkältung, bis 17. November 2026 actionable=True
+279 306 44 44	id=chart.context.mark role=button label=23. November 2026, Ramipril: Dosis geändert auf 10 mg actionable=True
+32 366 338 61	id=insights.metric.rangeDelta role=other label=−3,4 mmHg ggü. Vormonat
+16 460 370 44	id=insights.metric.advanced role=button label=Erweitert value=Ausgeklappt actionable=True
+32 534 144 32	role=staticText label=Tageszeit
+200 532 170 35	role=button label=Tageszeit value=Ganzer Tag actionable=True
 32 584 0 536	role=staticText label=Blutdruck-Woche
 32 830 338 44	id=bpWeek.option.start role=button label=Starten actionable=True
 16 1152 370 625	id=insights.bpTimeOfDay role=other
@@ -302,68 +302,68 @@
 132 90 138 20	role=staticText label=Blutdruck-Woche heading=True
 16 78 44 44	id=hl.sheet.close role=button label=Abbrechen actionable=True
 342 78 44 44	id=hl.sheet.confirm role=button label=Starten actionable=True
-16 -1695 184 49	text=Blutdruck
-16 -1695 184 49	text=Blutdruck lines=1
-16 -1550 370 35	text=Letzte Messung lines=1
-32 -1491 151 49	text=120/75 lines=1
-187 -1478 78 32	text=mmHg lines=1
-66 -1434 165 29	text=Sys. 3,4 mmHg lines=1
-32 -1393 247 29	text=Montag, 30. Nov., 07:30 lines=1
-32 -1357 338 61	text=Abgeleitet: Pulsdruck 45 mmHg, Mitteldruck 90 mmHg lines=2
-32 -1286 102 29	text=Vor 1 Jahr lines=1
-138 -1286 145 29	text=126,4 mmHg lines=1
-286 -1286 84 61	text=−4,8 mmHg lines=2
-32 -1173 106 29	text=Blutdruck lines=1
-146 -1173 106 29	text=ESH 2023 lines=1
-294 -1173 68 93	text=Hoch-normal lines=3
-32 -1069 338 52	text=Kategorie aus deinen Heimmessungen, keine Diagnose. lines=2
-32 -1008 257 32	text=30 Tage Durchschnitt lines=1
-32 -974 183 32	text=122/78 mmHg lines=1
-32 -934 247 32	text=Im Zielbereich (90 T) lines=1
-32 -899 63 32	text=72 % lines=1
-32 -847 338 61	text=Zielband: systolisch 120 bis 129, diastolisch 70 bis 79 mmHg lines=2
-16 -746 370 30	text=Systolisch lines=1
-87 -701 40 28	text=Min lines=1
-78 -670 58 35	text=118 lines=1
-72 -634 70 29	text=mmHg lines=1
-287 -701 18 28	text=Ø lines=1
-267 -670 58 35	text=122 lines=1
-261 -634 70 29	text=mmHg lines=1
-83 -581 46 28	text=Max lines=1
-78 -550 58 35	text=126 lines=1
-72 -514 70 29	text=mmHg lines=1
-256 -581 80 28	text=Median lines=1
-267 -550 58 35	text=122 lines=1
-261 -514 70 29	text=mmHg lines=1
-16 -453 370 30	text=Diastolisch lines=1
-87 -407 40 28	text=Min lines=1
-87 -377 39 35	text=75 lines=1
-72 -340 70 29	text=mmHg lines=1
-287 -407 18 28	text=Ø lines=1
-276 -377 39 35	text=78 lines=1
-261 -340 70 29	text=mmHg lines=1
-83 -287 46 28	text=Max lines=1
-87 -257 39 35	text=81 lines=1
-72 -220 70 29	text=mmHg lines=1
-256 -287 80 28	text=Median lines=1
-276 -257 39 35	text=78 lines=1
-261 -220 70 29	text=mmHg lines=1
-32 -151 88 32	text=Verlauf lines=1
-32 -94 338 30	text=1. Nov. bis 30. Nov. lines=1
-32 -57 338 104	text=Dein üblicher Bereich liegt bei 117 bis 126 mmHg; heute liegt 120 mmHg darin. lines=3
-46 56 100 26	text=Systolisch lines=1
-174 56 106 26	text=Diastolisch lines=1
-32 90 72 29	text=mmHg lines=1
-48 235 26 29	text=75 lines=1
-36 190 38 29	text=100 lines=1
-38 144 36 29	text=125 lines=1
-161 281 70 29	text=9. Nov. lines=1
-286 281 84 29	text=23. Nov. lines=1
-59 378 132 30	text=−3,4 mmHg lines=1
-32 410 158 30	text=ggü. Vormonat lines=1
-129 477 112 32	text=Erweitert lines=1
-32 545 144 32	text=Tageszeit lines=1
-200 544 142 35	text=Ganzer Tag lines=1
+16 -1707 184 49	text=Blutdruck
+16 -1707 184 49	text=Blutdruck lines=1
+16 -1562 370 35	text=Letzte Messung lines=1
+32 -1503 151 49	text=120/75 lines=1
+187 -1489 78 32	text=mmHg lines=1
+66 -1446 165 29	text=Sys. 3,4 mmHg lines=1
+32 -1405 247 29	text=Montag, 30. Nov., 07:30 lines=1
+32 -1368 338 61	text=Abgeleitet: Pulsdruck 45 mmHg, Mitteldruck 90 mmHg lines=2
+32 -1298 102 29	text=Vor 1 Jahr lines=1
+138 -1298 145 29	text=126,4 mmHg lines=1
+286 -1298 84 61	text=−4,8 mmHg lines=2
+32 -1185 106 29	text=Blutdruck lines=1
+146 -1184 106 29	text=ESH 2023 lines=1
+294 -1185 68 93	text=Hoch-normal lines=3
+32 -1080 338 52	text=Kategorie aus deinen Heimmessungen, keine Diagnose. lines=2
+32 -1020 257 32	text=30 Tage Durchschnitt lines=1
+32 -986 183 32	text=122/78 mmHg lines=1
+32 -945 247 32	text=Im Zielbereich (90 T) lines=1
+32 -911 63 32	text=72 % lines=1
+32 -859 338 61	text=Zielband: systolisch 120 bis 129, diastolisch 70 bis 79 mmHg lines=2
+16 -758 370 30	text=Systolisch lines=1
+87 -712 40 28	text=Min lines=1
+78 -682 58 35	text=118 lines=1
+72 -645 70 29	text=mmHg lines=1
+287 -712 18 28	text=Ø lines=1
+267 -682 58 35	text=122 lines=1
+261 -645 70 29	text=mmHg lines=1
+83 -592 46 28	text=Max lines=1
+78 -562 58 35	text=126 lines=1
+72 -525 70 29	text=mmHg lines=1
+256 -592 80 28	text=Median lines=1
+267 -562 58 35	text=122 lines=1
+261 -525 70 29	text=mmHg lines=1
+16 -464 370 30	text=Diastolisch lines=1
+87 -419 40 28	text=Min lines=1
+87 -388 39 35	text=75 lines=1
+72 -352 70 29	text=mmHg lines=1
+287 -419 18 28	text=Ø lines=1
+276 -388 39 35	text=78 lines=1
+261 -352 70 29	text=mmHg lines=1
+83 -299 46 28	text=Max lines=1
+87 -268 39 35	text=81 lines=1
+72 -232 70 29	text=mmHg lines=1
+256 -299 80 28	text=Median lines=1
+276 -268 39 35	text=78 lines=1
+261 -232 70 29	text=mmHg lines=1
+32 -163 88 32	text=Verlauf lines=1
+32 -106 338 30	text=1. Nov. bis 30. Nov. lines=1
+32 -68 338 104	text=Dein üblicher Bereich liegt bei 117 bis 126 mmHg; heute liegt 120 mmHg darin. lines=3
+46 44 100 26	text=Systolisch lines=1
+174 44 106 26	text=Diastolisch lines=1
+32 78 72 29	text=mmHg lines=1
+48 224 26 29	text=75 lines=1
+36 178 38 29	text=100 lines=1
+38 132 36 29	text=125 lines=1
+161 270 70 29	text=9. Nov. lines=1
+286 270 84 29	text=23. Nov. lines=1
+59 366 132 30	text=−3,4 mmHg lines=1
+32 398 158 30	text=ggü. Vormonat lines=1
+129 466 112 32	text=Erweitert lines=1
+32 534 144 32	text=Tageszeit lines=1
+200 532 142 35	text=Ganzer Tag lines=1
 32 584 0 536	text=Blutdruck-Woche lines=15
 156 836 91 32	text=Starten lines=1
 16 1160 370 35	text=Nach Tageszeit lines=1
@@ -414,54 +414,54 @@
 32 669 338 64	text=Miss morgens vor deinen Tabletten. lines=2
 132 90 138 20	text=Blutdruck-Woche lines=1
 # germanLight
-16 -573 151 41	id=insights.page.header.title.bloodPressure role=staticText label=Blutdruck heading=True
-342 -573 44 44	id=insights.metric.info.bloodPressure role=button label=Info zu Blutdruck actionable=True
-16 -505 370 20	role=staticText label=Letzte Messung heading=True
-16 -477 370 142	id=measurement.background role=button label=120/75, mmHg, Delta zum vorherigen Zeitraum: -3,4 mmHg, gute Richtung für dich, Montag, 30. Nov., 07:30, Abgeleitet: Pulsdruck 45 mmHg, Mitteldruck 90 mmHg, Vor 1 Jahr: 126,4 mmHg, Veränderung -4,8 mmHg value=Eingeklappt actionable=True
-16 -320 370 178	id=insights.metric.statusCard.bloodPressure role=other label=Blutdruck. ESH 2023. Hoch-normal. Kategorie aus deinen Heimmessungen, keine Diagnose.. 122/78 mmHg
-32 -300 57 14	role=staticText label=Blutdruck
-97 -304 70 22	id=sources.bpClassification role=button label=Quellen und Methode actionable=True
-277 -304 93 22	role=other label=Hoch-normal
-32 -273 294 13	role=staticText label=Kategorie aus deinen Heimmessungen, keine Diagnose.
-32 -252 338 18	role=staticText label=30 Tage Durchschnitt, 122/78 mmHg
-32 -226 338 30	role=other label=72 Prozent der Messungen im Zielbereich über 90 T
-32 -188 338 30	role=staticText label=Zielband: systolisch 120 bis 129, diastolisch 70 bis 79 mmHg
-16 -118 370 15	role=staticText label=Systolisch heading=True
-16 -87 86 53	role=other label=Min 118 mmHg
-110 -87 86 53	role=other label=Ø 122 mmHg
-205 -87 86 53	role=other label=Max 126 mmHg
-299 -87 86 53	role=other label=Median 122 mmHg
-16 -2 370 15	role=staticText label=Diastolisch heading=True
-16 30 86 53	role=other label=Min 75 mmHg
-110 30 86 53	role=other label=Ø 78 mmHg
-205 30 86 53	role=other label=Max 81 mmHg
-299 30 86 53	role=other label=Median 78 mmHg
-16 107 370 468	id=chart.card role=other
-32 123 338 18	role=staticText label=Verlauf heading=True
-32 165 338 15	id=chart.card.periodSummary role=staticText label=1. Nov. bis 30. Nov., Ø 122/78 mmHg
-32 188 338 38	id=chart.card.headline role=staticText label=Dein üblicher Bereich liegt bei 117 bis 126 mmHg; heute liegt 120 mmHg darin.
-32 255 338 220	role=button label=Blutdruck Verlauf value=Mittel 121,6 mmHg, Min 118, Max 126 actionable=True
-32 255 38 14	role=staticText label=mmHg
-248 311 122 13	role=other label=Untere Referenzlinie value=120 mmHg, Dein Ziel, Untergrenze
-251 291 119 13	role=other label=Obere Referenzlinie value=129 mmHg, Dein Ziel, Obergrenze
-248 420 122 13	role=other label=Untere Referenzlinie value=70 mmHg, Dein Ziel, Untergrenze
-251 400 119 13	role=other label=Obere Referenzlinie value=79 mmHg, Dein Ziel, Obergrenze
-41 450 15 14	role=staticText label=60
-41 406 15 14	role=staticText label=80
-36 362 20 14	role=staticText label=100
-37 318 20 14	role=staticText label=120
-36 275 20 14	role=staticText label=140
-148 461 40 14	role=staticText label=9. Nov.
-222 461 45 14	role=staticText label=16. Nov.
-296 461 47 14	role=staticText label=23. Nov.
-32 483 338 44	id=chart.context.rail role=other label=Medikamente und Erkrankungen in diesem Zeitraum
-96 483 44 44	id=chart.context.mark role=button label=6. November 2026, Ramipril begonnen mit 5 mg actionable=True
-165 483 44 44	id=chart.context.mark role=button label=13. November 2026, Erkältung, bis 17. November 2026 actionable=True
-275 483 44 44	id=chart.context.mark role=button label=23. November 2026, Ramipril: Dosis geändert auf 10 mg actionable=True
-32 543 338 15	id=insights.metric.rangeDelta role=other label=−3,4 mmHg ggü. Vormonat
-16 591 370 44	id=insights.metric.advanced role=button label=Erweitert value=Ausgeklappt actionable=True
-32 672 209 18	role=staticText label=Tageszeit
-265 671 105 20	role=button label=Tageszeit value=Ganzer Tag actionable=True
+16 -585 151 41	id=insights.page.header.title.bloodPressure role=staticText label=Blutdruck heading=True
+342 -585 44 44	id=insights.metric.info.bloodPressure role=button label=Info zu Blutdruck actionable=True
+16 -517 370 20	role=staticText label=Letzte Messung heading=True
+16 -489 370 142	id=measurement.background role=button label=120/75, mmHg, Delta zum vorherigen Zeitraum: -3,4 mmHg, gute Richtung für dich, Montag, 30. Nov., 07:30, Abgeleitet: Pulsdruck 45 mmHg, Mitteldruck 90 mmHg, Vor 1 Jahr: 126,4 mmHg, Veränderung -4,8 mmHg value=Eingeklappt actionable=True
+16 -331 370 178	id=insights.metric.statusCard.bloodPressure role=other label=Blutdruck. ESH 2023. Hoch-normal. Kategorie aus deinen Heimmessungen, keine Diagnose.. 122/78 mmHg
+32 -311 57 14	role=staticText label=Blutdruck
+97 -315 70 22	id=sources.bpClassification role=button label=Quellen und Methode actionable=True
+277 -315 93 22	role=other label=Hoch-normal
+32 -285 294 13	role=staticText label=Kategorie aus deinen Heimmessungen, keine Diagnose.
+32 -264 338 18	role=staticText label=30 Tage Durchschnitt, 122/78 mmHg
+32 -238 338 30	role=other label=72 Prozent der Messungen im Zielbereich über 90 T
+32 -200 338 30	role=staticText label=Zielband: systolisch 120 bis 129, diastolisch 70 bis 79 mmHg
+16 -130 370 15	role=staticText label=Systolisch heading=True
+16 -98 86 53	role=other label=Min 118 mmHg
+110 -98 86 53	role=other label=Ø 122 mmHg
+205 -98 86 53	role=other label=Max 126 mmHg
+299 -98 86 53	role=other label=Median 122 mmHg
+16 -13 370 15	role=staticText label=Diastolisch heading=True
+16 18 86 53	role=other label=Min 75 mmHg
+110 18 86 53	role=other label=Ø 78 mmHg
+205 18 86 53	role=other label=Max 81 mmHg
+299 18 86 53	role=other label=Median 78 mmHg
+16 95 370 468	id=chart.card role=other
+32 111 338 18	role=staticText label=Verlauf heading=True
+32 153 338 15	id=chart.card.periodSummary role=staticText label=1. Nov. bis 30. Nov., Ø 122/78 mmHg
+32 177 338 38	id=chart.card.headline role=staticText label=Dein üblicher Bereich liegt bei 117 bis 126 mmHg; heute liegt 120 mmHg darin.
+32 244 338 220	role=button label=Blutdruck Verlauf value=Mittel 121,6 mmHg, Min 118, Max 126 actionable=True
+32 244 38 14	role=staticText label=mmHg
+248 299 122 13	role=other label=Untere Referenzlinie value=120 mmHg, Dein Ziel, Untergrenze
+251 279 119 13	role=other label=Obere Referenzlinie value=129 mmHg, Dein Ziel, Obergrenze
+248 408 122 13	role=other label=Untere Referenzlinie value=70 mmHg, Dein Ziel, Untergrenze
+251 389 119 13	role=other label=Obere Referenzlinie value=79 mmHg, Dein Ziel, Obergrenze
+41 438 15 14	role=staticText label=60
+41 394 15 14	role=staticText label=80
+36 351 20 14	role=staticText label=100
+37 307 20 14	role=staticText label=120
+36 263 20 14	role=staticText label=140
+148 449 40 14	role=staticText label=9. Nov.
+222 449 45 14	role=staticText label=16. Nov.
+296 449 47 14	role=staticText label=23. Nov.
+32 472 338 44	id=chart.context.rail role=other label=Medikamente und Erkrankungen in diesem Zeitraum
+96 472 44 44	id=chart.context.mark role=button label=6. November 2026, Ramipril begonnen mit 5 mg actionable=True
+165 472 44 44	id=chart.context.mark role=button label=13. November 2026, Erkältung, bis 17. November 2026 actionable=True
+275 472 44 44	id=chart.context.mark role=button label=23. November 2026, Ramipril: Dosis geändert auf 10 mg actionable=True
+32 532 338 15	id=insights.metric.rangeDelta role=other label=−3,4 mmHg ggü. Vormonat
+16 579 370 44	id=insights.metric.advanced role=button label=Erweitert value=Ausgeklappt actionable=True
+32 660 209 18	role=staticText label=Tageszeit
+265 659 105 20	role=button label=Tageszeit value=Ganzer Tag actionable=True
 32 703 0 298	role=staticText label=Blutdruck-Woche
 32 830 338 44	id=bpWeek.option.start role=button label=Starten actionable=True
 16 1033 370 185	id=insights.bpTimeOfDay role=other
@@ -510,71 +510,71 @@
 132 90 138 20	role=staticText label=Blutdruck-Woche heading=True
 16 78 44 44	id=hl.sheet.close role=button label=Abbrechen actionable=True
 342 78 44 44	id=hl.sheet.confirm role=button label=Starten actionable=True
-16 -573 151 41	text=Blutdruck
-16 -573 151 41	text=Blutdruck lines=1
-16 -505 370 20	text=Letzte Messung lines=1
-32 -461 125 41	text=120/75 lines=1
-161 -443 45 18	text=mmHg lines=1
-272 -457 90 14	text=Sys. 3,4 mmHg lines=1
-32 -413 136 14	text=Montag, 30. Nov., 07:30 lines=1
-32 -390 307 14	text=Abgeleitet: Pulsdruck 45 mmHg, Mitteldruck 90 mmHg lines=1
-32 -366 57 14	text=Vor 1 Jahr lines=1
-93 -366 78 14	text=126,4 mmHg lines=1
-174 -366 68 14	text=−4,8 mmHg lines=1
-32 -300 57 14	text=Blutdruck lines=1
-97 -300 57 14	text=ESH 2023 lines=1
-285 -300 77 14	text=Hoch-normal lines=1
-32 -273 294 13	text=Kategorie aus deinen Heimmessungen, keine Diagnose. lines=1
-32 -252 151 18	text=30 Tage Durchschnitt lines=1
-266 -252 104 18	text=122/78 mmHg lines=1
-32 -226 293 18	text=Im Zielbereich (90 T) lines=1
-333 -226 37 18	text=72 % lines=1
-32 -188 338 30	text=Zielband: systolisch 120 bis 129, diastolisch 70 bis 79 mmHg lines=2
-16 -118 370 15	text=Systolisch lines=1
-49 -87 21 14	text=Min lines=1
-42 -70 35 20	text=118 lines=1
-41 -48 36 14	text=mmHg lines=1
-149 -87 9 14	text=Ø lines=1
-136 -70 35 20	text=122 lines=1
-135 -48 36 14	text=mmHg lines=1
-236 -87 24 14	text=Max lines=1
-231 -70 35 20	text=126 lines=1
-230 -48 36 14	text=mmHg lines=1
-321 -87 42 14	text=Median lines=1
-325 -70 35 20	text=122 lines=1
-324 -48 36 14	text=mmHg lines=1
-16 -2 370 15	text=Diastolisch lines=1
-49 30 21 14	text=Min lines=1
-48 46 23 20	text=75 lines=1
-41 68 36 14	text=mmHg lines=1
-149 30 9 14	text=Ø lines=1
-142 46 23 20	text=78 lines=1
-135 68 36 14	text=mmHg lines=1
-236 30 24 14	text=Max lines=1
-236 46 23 20	text=81 lines=1
-230 68 36 14	text=mmHg lines=1
-321 30 42 14	text=Median lines=1
-331 46 23 20	text=78 lines=1
-324 68 36 14	text=mmHg lines=1
-32 123 338 18	text=Verlauf lines=1
-32 165 338 15	text=1. Nov. bis 30. Nov. lines=1
-32 188 338 38	text=Dein üblicher Bereich liegt bei 117 bis 126 mmHg; heute liegt 120 mmHg darin. lines=2
-46 234 55 13	text=Systolisch lines=1
-129 234 59 13	text=Diastolisch lines=1
-32 255 38 14	text=mmHg lines=1
-41 450 15 14	text=60 lines=1
-41 406 15 14	text=80 lines=1
-36 362 20 14	text=100 lines=1
-37 318 20 14	text=120 lines=1
-36 275 20 14	text=140 lines=1
-148 461 40 14	text=9. Nov. lines=1
-222 461 45 14	text=16. Nov. lines=1
-296 461 47 14	text=23. Nov. lines=1
-47 543 72 15	text=−3,4 mmHg lines=1
-121 543 89 15	text=ggü. Vormonat lines=1
-159 604 65 18	text=Erweitert lines=1
-32 672 209 18	text=Tageszeit lines=1
-265 671 88 20	text=Ganzer Tag lines=1
+16 -585 151 41	text=Blutdruck
+16 -585 151 41	text=Blutdruck lines=1
+16 -517 370 20	text=Letzte Messung lines=1
+32 -473 125 41	text=120/75 lines=1
+161 -455 45 18	text=mmHg lines=1
+272 -469 90 14	text=Sys. 3,4 mmHg lines=1
+32 -424 136 14	text=Montag, 30. Nov., 07:30 lines=1
+32 -402 307 14	text=Abgeleitet: Pulsdruck 45 mmHg, Mitteldruck 90 mmHg lines=1
+32 -378 57 14	text=Vor 1 Jahr lines=1
+93 -378 78 14	text=126,4 mmHg lines=1
+174 -378 68 14	text=−4,8 mmHg lines=1
+32 -311 57 14	text=Blutdruck lines=1
+97 -311 57 14	text=ESH 2023 lines=1
+285 -311 77 14	text=Hoch-normal lines=1
+32 -285 294 13	text=Kategorie aus deinen Heimmessungen, keine Diagnose. lines=1
+32 -264 151 18	text=30 Tage Durchschnitt lines=1
+266 -264 104 18	text=122/78 mmHg lines=1
+32 -238 293 18	text=Im Zielbereich (90 T) lines=1
+333 -238 37 18	text=72 % lines=1
+32 -200 338 30	text=Zielband: systolisch 120 bis 129, diastolisch 70 bis 79 mmHg lines=2
+16 -130 370 15	text=Systolisch lines=1
+49 -98 21 14	text=Min lines=1
+42 -82 35 20	text=118 lines=1
+41 -60 36 14	text=mmHg lines=1
+149 -98 9 14	text=Ø lines=1
+136 -82 35 20	text=122 lines=1
+135 -60 36 14	text=mmHg lines=1
+236 -98 24 14	text=Max lines=1
+231 -82 35 20	text=126 lines=1
+230 -60 36 14	text=mmHg lines=1
+321 -98 42 14	text=Median lines=1
+325 -82 35 20	text=122 lines=1
+324 -60 36 14	text=mmHg lines=1
+16 -13 370 15	text=Diastolisch lines=1
+49 18 21 14	text=Min lines=1
+48 34 23 20	text=75 lines=1
+41 56 36 14	text=mmHg lines=1
+149 18 9 14	text=Ø lines=1
+142 34 23 20	text=78 lines=1
+135 56 36 14	text=mmHg lines=1
+236 18 24 14	text=Max lines=1
+236 34 23 20	text=81 lines=1
+230 56 36 14	text=mmHg lines=1
+321 18 42 14	text=Median lines=1
+331 34 23 20	text=78 lines=1
+324 56 36 14	text=mmHg lines=1
+32 111 338 18	text=Verlauf lines=1
+32 153 338 15	text=1. Nov. bis 30. Nov. lines=1
+32 177 338 38	text=Dein üblicher Bereich liegt bei 117 bis 126 mmHg; heute liegt 120 mmHg darin. lines=2
+46 223 55 13	text=Systolisch lines=1
+129 223 59 13	text=Diastolisch lines=1
+32 244 38 14	text=mmHg lines=1
+41 438 15 14	text=60 lines=1
+41 394 15 14	text=80 lines=1
+36 351 20 14	text=100 lines=1
+37 307 20 14	text=120 lines=1
+36 263 20 14	text=140 lines=1
+148 449 40 14	text=9. Nov. lines=1
+222 449 45 14	text=16. Nov. lines=1
+296 449 47 14	text=23. Nov. lines=1
+47 532 72 15	text=−3,4 mmHg lines=1
+121 532 89 15	text=ggü. Vormonat lines=1
+159 592 65 18	text=Erweitert lines=1
+32 660 209 18	text=Tageszeit lines=1
+265 659 88 20	text=Ganzer Tag lines=1
 32 703 0 298	text=Blutdruck-Woche lines=15
 175 843 52 18	text=Starten lines=1
 16 1041 370 20	text=Nach Tageszeit lines=1
@@ -630,54 +630,54 @@
 32 481 215 15	text=Miss morgens vor deinen Tabletten. lines=1
 132 90 138 20	text=Blutdruck-Woche lines=1
 # koreanLight
-16 -562 63 50	id=insights.page.header.title.bloodPressure role=staticText label=혈압 heading=True
-342 -562 44 44	id=insights.metric.info.bloodPressure role=button label=혈압 정보 actionable=True
-16 -488 370 25	role=staticText label=마지막 측정 heading=True
-16 -456 370 153	id=measurement.background role=button label=120/75, mmHg, 이전 기간 대비 변화: -3.4 mmHg, 나에게 좋은 방향, 11월 30일 월요일 오전 7:30, 계산값: 맥압 45 mmHg, 평균 동맥압 90 mmHg, 1년 전: 126.4 mmHg, 변화 -4.8 mmHg value=접힘 actionable=True
-16 -287 370 180	id=insights.metric.statusCard.bloodPressure role=other label=혈압. ESH 2023. 정상 상위. 가정 측정값으로 정한 분류이며, 진단이 아니에요.. 122/78 mmHg
-32 -267 23 18	role=staticText label=혈압
-63 -268 70 22	id=sources.bpClassification role=button label=출처 및 방법 actionable=True
-305 -271 65 26	role=other label=정상 상위
-32 -237 227 16	role=staticText label=가정 측정값으로 정한 분류이며, 진단이 아니에요.
-32 -213 338 22	role=staticText label=30일 평균, 122/78 mmHg
-32 -183 338 34	role=other label=90일 동안 측정값의 72퍼센트가 범위 내
-32 -141 259 18	role=staticText label=목표 범위: 수축기 120~129, 이완기 70~79 mmHg
-16 -83 370 19	role=staticText label=수축기 heading=True
-16 -48 86 57	role=other label=최소 118 mmHg
-110 -48 86 57	role=other label=평균 122 mmHg
-205 -48 86 57	role=other label=최대 126 mmHg
-299 -48 86 57	role=other label=중앙값 122 mmHg
-16 41 370 19	role=staticText label=이완기 heading=True
-16 75 86 57	role=other label=최소 75 mmHg
-110 75 86 57	role=other label=평균 78 mmHg
-205 75 86 57	role=other label=최대 81 mmHg
-299 75 86 57	role=other label=중앙값 78 mmHg
-16 156 370 487	id=chart.card role=other
-32 172 338 22	role=staticText label=추이 heading=True
-32 218 338 19	id=chart.card.periodSummary role=staticText label=11월 1일~11월 30일, 평균 122/78 mmHg
-32 245 338 42	id=chart.card.headline role=staticText label=평소 범위: 117~126 mmHg. 오늘 값 120 mmHg, 범위 안이에요.
-32 320 338 220	role=button label=혈압 추세 value=평균 121.6 mmHg, 최소 118, 최대 126 actionable=True
-32 320 38 14	role=staticText label=mmHg
-308 371 62 16	role=other label=하한 기준선 value=120 mmHg, 내 목표 하한
-308 351 62 16	role=other label=상한 기준선 value=129 mmHg, 내 목표 상한
-308 478 62 16	role=other label=하한 기준선 value=70 mmHg, 내 목표 하한
-308 459 62 16	role=other label=상한 기준선 value=79 mmHg, 내 목표 상한
-41 511 15 14	role=staticText label=60
-41 468 15 14	role=staticText label=80
-36 425 20 14	role=staticText label=100
-37 382 20 14	role=staticText label=120
-36 339 20 14	role=staticText label=140
-138 522 43 18	role=staticText label=11월 8일
-212 522 48 18	role=staticText label=11월 15일
-285 522 50 18	role=staticText label=11월 22일
-32 548 338 44	id=chart.context.rail role=other label=이 기간의 약물과 질병
-96 548 44 44	id=chart.context.mark role=button label=2026년 11월 6일, Ramipril 복용 시작(5 mg) actionable=True
-165 548 44 44	id=chart.context.mark role=button label=2026년 11월 13일, Erkältung, 2026년 11월 17일까지 actionable=True
-275 548 44 44	id=chart.context.mark role=button label=2026년 11월 23일, Ramipril: 용량 10 mg(으)로 변경 actionable=True
-32 608 338 19	id=insights.metric.rangeDelta role=other label=−3.4 mmHg 전월 대비
-16 659 370 44	id=insights.metric.advanced role=button label=고급 value=펼침 actionable=True
-32 738 231 22	role=staticText label=시간대
-287 736 83 25	role=button label=시간대 value=하루 전체 actionable=True
+16 -574 63 50	id=insights.page.header.title.bloodPressure role=staticText label=혈압 heading=True
+342 -574 44 44	id=insights.metric.info.bloodPressure role=button label=혈압 정보 actionable=True
+16 -500 370 25	role=staticText label=마지막 측정 heading=True
+16 -467 370 153	id=measurement.background role=button label=120/75, mmHg, 이전 기간 대비 변화: -3.4 mmHg, 나에게 좋은 방향, 11월 30일 월요일 오전 7:30, 계산값: 맥압 45 mmHg, 평균 동맥압 90 mmHg, 1년 전: 126.4 mmHg, 변화 -4.8 mmHg value=접힘 actionable=True
+16 -299 370 180	id=insights.metric.statusCard.bloodPressure role=other label=혈압. ESH 2023. 정상 상위. 가정 측정값으로 정한 분류이며, 진단이 아니에요.. 122/78 mmHg
+32 -279 23 18	role=staticText label=혈압
+63 -280 70 22	id=sources.bpClassification role=button label=출처 및 방법 actionable=True
+305 -283 65 26	role=other label=정상 상위
+32 -249 227 16	role=staticText label=가정 측정값으로 정한 분류이며, 진단이 아니에요.
+32 -224 338 22	role=staticText label=30일 평균, 122/78 mmHg
+32 -194 338 34	role=other label=90일 동안 측정값의 72퍼센트가 범위 내
+32 -152 259 18	role=staticText label=목표 범위: 수축기 120~129, 이완기 70~79 mmHg
+16 -94 370 19	role=staticText label=수축기 heading=True
+16 -60 86 57	role=other label=최소 118 mmHg
+110 -60 86 57	role=other label=평균 122 mmHg
+205 -60 86 57	role=other label=최대 126 mmHg
+299 -60 86 57	role=other label=중앙값 122 mmHg
+16 29 370 19	role=staticText label=이완기 heading=True
+16 64 86 57	role=other label=최소 75 mmHg
+110 64 86 57	role=other label=평균 78 mmHg
+205 64 86 57	role=other label=최대 81 mmHg
+299 64 86 57	role=other label=중앙값 78 mmHg
+16 144 370 487	id=chart.card role=other
+32 160 338 22	role=staticText label=추이 heading=True
+32 207 338 19	id=chart.card.periodSummary role=staticText label=11월 1일~11월 30일, 평균 122/78 mmHg
+32 234 338 42	id=chart.card.headline role=staticText label=평소 범위: 117~126 mmHg. 오늘 값 120 mmHg, 범위 안이에요.
+32 308 338 220	role=button label=혈압 추세 value=평균 121.6 mmHg, 최소 118, 최대 126 actionable=True
+32 308 38 14	role=staticText label=mmHg
+308 359 62 16	role=other label=하한 기준선 value=120 mmHg, 내 목표 하한
+308 340 62 16	role=other label=상한 기준선 value=129 mmHg, 내 목표 상한
+308 466 62 16	role=other label=하한 기준선 value=70 mmHg, 내 목표 하한
+308 447 62 16	role=other label=상한 기준선 value=79 mmHg, 내 목표 상한
+41 499 15 14	role=staticText label=60
+41 456 15 14	role=staticText label=80
+36 413 20 14	role=staticText label=100
+37 370 20 14	role=staticText label=120
+36 327 20 14	role=staticText label=140
+138 510 43 18	role=staticText label=11월 8일
+212 510 48 18	role=staticText label=11월 15일
+285 510 50 18	role=staticText label=11월 22일
+32 536 338 44	id=chart.context.rail role=other label=이 기간의 약물과 질병
+96 536 44 44	id=chart.context.mark role=button label=2026년 11월 6일, Ramipril 복용 시작(5 mg) actionable=True
+165 536 44 44	id=chart.context.mark role=button label=2026년 11월 13일, Erkältung, 2026년 11월 17일까지 actionable=True
+275 536 44 44	id=chart.context.mark role=button label=2026년 11월 23일, Ramipril: 용량 10 mg(으)로 변경 actionable=True
+32 596 338 19	id=insights.metric.rangeDelta role=other label=−3.4 mmHg 전월 대비
+16 647 370 44	id=insights.metric.advanced role=button label=고급 value=펼침 actionable=True
+32 726 231 22	role=staticText label=시간대
+287 725 83 25	role=button label=시간대 value=하루 전체 actionable=True
 32 771 0 162	role=staticText label=혈압 측정 주간
 32 830 338 44	id=bpWeek.option.start role=button label=시작 actionable=True
 16 965 370 223	id=insights.bpTimeOfDay role=other
@@ -726,71 +726,71 @@
 150 87 102 25	role=staticText label=혈압 측정 주간 heading=True
 16 78 44 44	id=hl.sheet.close role=button label=취소 actionable=True
 342 78 44 44	id=hl.sheet.confirm role=button label=시작 actionable=True
-16 -562 63 50	text=혈압
-16 -562 63 50	text=혈압 lines=1
-16 -488 370 25	text=마지막 측정 lines=1
-32 -440 125 41	text=120/75 lines=1
-161 -422 45 18	text=mmHg lines=1
-264 -436 98 18	text=수축기 3.4 mmHg lines=1
-32 -391 142 18	text=11월 30일 월요일 오전 7:30 lines=1
-32 -365 247 18	text=계산값: 맥압 45 mmHg, 평균 동맥압 90 mmHg lines=1
-32 -337 31 18	text=1년 전 lines=1
-67 -334 78 14	text=126.4 mmHg lines=1
-149 -334 68 14	text=−4.8 mmHg lines=1
-32 -267 23 18	text=혈압 lines=1
-63 -264 57 14	text=ESH 2023 lines=1
-313 -267 49 18	text=정상 상위 lines=1
-32 -237 227 16	text=가정 측정값으로 정한 분류이며, 진단이 아니에요. lines=1
-32 -213 64 22	text=30일 평균 lines=1
-266 -210 104 18	text=122/78 mmHg lines=1
-32 -183 296 22	text=목표 범위 (90일) lines=1
-336 -180 34 18	text=72% lines=1
-32 -141 259 18	text=목표 범위: 수축기 120~129, 이완기 70~79 mmHg lines=1
-16 -83 370 19	text=수축기 lines=1
-48 -48 22 17	text=최소 lines=1
-42 -29 35 20	text=118 lines=1
-41 -7 36 14	text=mmHg lines=1
-143 -48 22 17	text=평균 lines=1
-136 -29 35 20	text=122 lines=1
-135 -7 36 14	text=mmHg lines=1
-237 -48 22 17	text=최대 lines=1
-231 -29 35 20	text=126 lines=1
-230 -7 36 14	text=mmHg lines=1
-326 -48 33 17	text=중앙값 lines=1
-325 -29 35 20	text=122 lines=1
-324 -7 36 14	text=mmHg lines=1
-16 41 370 19	text=이완기 lines=1
-48 75 22 17	text=최소 lines=1
-48 95 23 20	text=75 lines=1
-41 117 36 14	text=mmHg lines=1
-143 75 22 17	text=평균 lines=1
-142 95 23 20	text=78 lines=1
-135 117 36 14	text=mmHg lines=1
-237 75 22 17	text=최대 lines=1
-236 95 23 20	text=81 lines=1
-230 117 36 14	text=mmHg lines=1
-326 75 33 17	text=중앙값 lines=1
-331 95 23 20	text=78 lines=1
-324 117 36 14	text=mmHg lines=1
-32 172 338 22	text=추이 lines=1
-32 218 338 19	text=11월 1일~11월 30일 lines=1
-32 245 338 42	text=평소 범위: 117~126 mmHg. 오늘 값 120 mmHg, 범위 안이에요. lines=2
-46 295 31 16	text=수축기 lines=1
-105 295 31 16	text=이완기 lines=1
-32 320 38 14	text=mmHg lines=1
-41 511 15 14	text=60 lines=1
-41 468 15 14	text=80 lines=1
-36 425 20 14	text=100 lines=1
-37 382 20 14	text=120 lines=1
-36 339 20 14	text=140 lines=1
-138 522 43 18	text=11월 8일 lines=1
-212 522 48 18	text=11월 15일 lines=1
-285 522 50 18	text=11월 22일 lines=1
-47 610 72 15	text=−3.4 mmHg lines=1
-121 608 53 19	text=전월 대비 lines=1
-178 670 28 22	text=고급 lines=1
-32 738 231 22	text=시간대 lines=1
-287 736 67 25	text=하루 전체 lines=1
+16 -574 63 50	text=혈압
+16 -574 63 50	text=혈압 lines=1
+16 -500 370 25	text=마지막 측정 lines=1
+32 -451 125 41	text=120/75 lines=1
+161 -433 45 18	text=mmHg lines=1
+264 -447 98 18	text=수축기 3.4 mmHg lines=1
+32 -403 142 18	text=11월 30일 월요일 오전 7:30 lines=1
+32 -377 247 18	text=계산값: 맥압 45 mmHg, 평균 동맥압 90 mmHg lines=1
+32 -349 31 18	text=1년 전 lines=1
+67 -346 78 14	text=126.4 mmHg lines=1
+149 -346 68 14	text=−4.8 mmHg lines=1
+32 -279 23 18	text=혈압 lines=1
+63 -276 57 14	text=ESH 2023 lines=1
+313 -279 49 18	text=정상 상위 lines=1
+32 -249 227 16	text=가정 측정값으로 정한 분류이며, 진단이 아니에요. lines=1
+32 -224 64 22	text=30일 평균 lines=1
+266 -221 104 18	text=122/78 mmHg lines=1
+32 -194 296 22	text=목표 범위 (90일) lines=1
+336 -191 34 18	text=72% lines=1
+32 -152 259 18	text=목표 범위: 수축기 120~129, 이완기 70~79 mmHg lines=1
+16 -94 370 19	text=수축기 lines=1
+48 -60 22 17	text=최소 lines=1
+42 -40 35 20	text=118 lines=1
+41 -18 36 14	text=mmHg lines=1
+143 -60 22 17	text=평균 lines=1
+136 -40 35 20	text=122 lines=1
+135 -18 36 14	text=mmHg lines=1
+237 -60 22 17	text=최대 lines=1
+231 -40 35 20	text=126 lines=1
+230 -18 36 14	text=mmHg lines=1
+326 -60 33 17	text=중앙값 lines=1
+325 -40 35 20	text=122 lines=1
+324 -18 36 14	text=mmHg lines=1
+16 29 370 19	text=이완기 lines=1
+48 64 22 17	text=최소 lines=1
+48 83 23 20	text=75 lines=1
+41 105 36 14	text=mmHg lines=1
+143 64 22 17	text=평균 lines=1
+142 83 23 20	text=78 lines=1
+135 105 36 14	text=mmHg lines=1
+237 64 22 17	text=최대 lines=1
+236 83 23 20	text=81 lines=1
+230 105 36 14	text=mmHg lines=1
+326 64 33 17	text=중앙값 lines=1
+331 83 23 20	text=78 lines=1
+324 105 36 14	text=mmHg lines=1
+32 160 338 22	text=추이 lines=1
+32 207 338 19	text=11월 1일~11월 30일 lines=1
+32 234 338 42	text=평소 범위: 117~126 mmHg. 오늘 값 120 mmHg, 범위 안이에요. lines=2
+46 284 31 16	text=수축기 lines=1
+105 284 31 16	text=이완기 lines=1
+32 308 38 14	text=mmHg lines=1
+41 499 15 14	text=60 lines=1
+41 456 15 14	text=80 lines=1
+36 413 20 14	text=100 lines=1
+37 370 20 14	text=120 lines=1
+36 327 20 14	text=140 lines=1
+138 510 43 18	text=11월 8일 lines=1
+212 510 48 18	text=11월 15일 lines=1
+285 510 50 18	text=11월 22일 lines=1
+47 599 72 15	text=−3.4 mmHg lines=1
+121 596 53 19	text=전월 대비 lines=1
+178 658 28 22	text=고급 lines=1
+32 726 231 22	text=시간대 lines=1
+287 725 67 25	text=하루 전체 lines=1
 32 771 0 162	text=혈압 측정 주간 lines=8
 187 841 28 22	text=시작 lines=1
 16 973 370 25	text=시간대별 lines=1

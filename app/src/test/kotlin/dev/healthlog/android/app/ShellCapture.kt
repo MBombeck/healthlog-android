@@ -8,6 +8,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.test.hasTestTag
 import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.performClick
+import androidx.compose.ui.test.performScrollTo
 import androidx.test.core.app.ApplicationProvider
 import dev.healthlog.android.cache.SWRCache
 import dev.healthlog.android.designsystem.HLColor
@@ -19,6 +20,7 @@ import dev.healthlog.android.repositories.PlainOutboxPayloads
 import dev.healthlog.android.services.InMemoryKeychain
 import dev.healthlog.android.services.KeychainKey
 import dev.healthlog.android.services.NetworkPath
+import dev.healthlog.android.screens.insights.InsightsSpecialPage
 import dev.healthlog.android.stores.AppContainer
 import dev.healthlog.android.stores.AppRouter
 import dev.healthlog.android.testing.capture.CaptureVariant
@@ -92,6 +94,53 @@ class ShellCapture(variant: CaptureVariant) : ScreenCapture(variant) {
         val period = screen.elements.singleOrNull { it.id == "hl.periodBar" }?.frame ?: return
         assertEquals(CaptureVariant.HEIGHT - TabBarMetrics.safeArea.value - 8.0, period.y + period.height, 0.5)
     }
+
+    /** The pages of more than one metric stand between the metrics, in the same tab. */
+    @Test
+    fun insightsMood() = special(InsightsSpecialPage.mood)
+
+    @Test
+    fun insightsMedications() = special(InsightsSpecialPage.medications)
+
+    @Test
+    fun insightsEcg() = special(InsightsSpecialPage.ecg)
+
+    private fun special(page: InsightsSpecialPage) {
+        capture("shell-insights-${page.name}", before = {
+            val pill = hasTestTag("insights.tabStrip.pill.${page.name}")
+            waitUntil(20_000) { waitForIdle(); onAllNodes(pill).fetchSemanticsNodes().isNotEmpty() }
+            onNode(pill).performScrollTo().performClick()
+            waitUntil(20_000) { waitForIdle(); onAllNodes(hasTestTag("insights.page.header.title.${page.name}"), useUnmergedTree = true).fetchSemanticsNodes().isNotEmpty() }
+            waitForIdle()
+        }) {
+            AuthenticatedShell(remember {
+                container(tab = AppRouter.TabIdentifier.insights, httpClient = answering(everyPage), session = signedIn).also {
+                    runBlocking { it.authStore.bootstrap() }
+                    it.moduleGate.apply(mapOf("mood" to true, "medications" to true))
+                }
+            })
+        }
+    }
+
+    private val everyPage = mapOf(
+        "/api/analytics" to """{"summaries":{}}""",
+        "/api/mood-entries" to listOf("GUT", "SUPER_GUT", "OKAY", "GUT").withIndex().joinToString(",", """{"entries":[""", """],"meta":{"total":4,"limit":25,"offset":0}}""") { (index, mood) ->
+            val day = "2026-11-${30 - index}"
+            """{"id":"m$index","mood":"$mood","tags":[],"tagKeys":[],"moodLoggedAt":"${day}T07:30:00.000Z","source":"MANUAL","note":null,"ratedFactors":[]}"""
+        },
+        "/api/medications" to """[{"id":"lis","name":"Lisinopril","dose":"10 mg","active":true,"createdAt":"2026-03-02T08:00:00Z","notificationsEnabled":true,
+            "schedules":[{"scheduleType":"SCHEDULED","rrule":"FREQ=DAILY","timesOfDay":["08:00"],"windowStart":"08:00"}]}]""",
+        "/api/medications/intake" to "[]",
+        "/api/medications/compliance" to "[]",
+        "/api/insights/ecg" to """{"hasRecordings":true,"recordings":[{"id":"ecg-1","recordedAt":"2026-11-28T07:12:33.000Z","averageHeartRate":61,"classification":"NOT_DETECTED","durationSeconds":30,"hasWaveform":true,
+            "lead":"I","sampleCount":1500,"samplingFrequency":50,"source":"APPLE_HEALTH"}]}""",
+    )
+
+    private fun answering(answers: Map<String, String>) = OkHttpClient.Builder().addInterceptor { chain ->
+        val answer = answers[chain.request().url.encodedPath]
+        Response.Builder().request(chain.request()).protocol(Protocol.HTTP_1_1).code(if (answer != null) 200 else 404).message("answer")
+            .body((if (answer != null) """{"data":$answer,"error":null}""" else """{"data":null,"error":"not found"}""").toResponseBody("application/json".toMediaType())).build()
+    }.build()
 
     /** Without a session the stores ask for nothing. */
     private val signedIn = mapOf(KeychainKey.deviceID to "device-1", KeychainKey.authToken to "bearer-1", KeychainKey.refreshToken to "refresh-1", KeychainKey.userID to "user-1")

@@ -68,6 +68,7 @@ import dev.healthlog.android.models.ChartContextCyclePhase
 import dev.healthlog.android.models.ChartContextMarks
 import dev.healthlog.android.models.ChartContextWording
 import dev.healthlog.android.models.RelatedLink
+import dev.healthlog.android.screens.insights.sub.HypertensionNoticeNote
 import dev.healthlog.android.util.Calendar
 import dev.healthlog.android.util.UserDefaults
 import dev.healthlog.android.util.swiftInt
@@ -193,7 +194,8 @@ private fun quick() = tween<Float>(200, easing = EaseInOut)
 
 @Composable
 private fun rail(groups: List<ChartContextMarks.Group>, plot: ChartPlotSpan, selectedID: String?, choose: (String) -> Unit) {
-    val label = localizedString("chartContext.listLabel")
+    val hasNotices = groups.any { group -> group.entries.any { it.isHypertensionNotice } }
+    val label = localizedString(if (hasNotices) "chartContext.listLabelWithNotices" else "chartContext.listLabel")
     Box(Modifier.testTag("chart.context.rail").semantics { contentDescription = label }.fillMaxWidth().height(ChartContextParts.markHitSize)) {
         for (group in groups) {
             key(group.id) {
@@ -221,10 +223,15 @@ private fun cycleSwitch(showCycle: Boolean, onShowCycle: (Boolean) -> Unit) {
     }
 }
 
-/** One place on the rail: a pill or a thermometer, or how many marks share it. */
+/** One place on the rail: a pill, a thermometer or the sign of a watch's notice, or how many marks share it. */
 @Composable
 private fun ChartContextMarkButton(group: ChartContextMarks.Group, isSelected: Boolean, action: () -> Unit) {
     val onlyIllness = group.entries.all { it.isIllness }
+    val symbol = when {
+        onlyIllness -> "thermometer.medium"
+        group.entries.firstOrNull()?.isHypertensionNotice == true -> "heart.text.square"
+        else -> "pills"
+    }
     val spoken = ChartContextWording.spoken(group.entries, ::dayText)
     val ink = if (isSelected) HLSelectedSurface.ink else if (onlyIllness) HLColor.statusWarn else HLText.secondary
     Button(
@@ -241,7 +248,7 @@ private fun ChartContextMarkButton(group: ChartContextMarks.Group, isSelected: B
                     // A part of the drawing: it keeps the size of the mark at any text size.
                     Text("${group.entries.size}", Modifier.clearAndSetSemantics {}, Font.hlIcon(HLIconSize.xs).monospacedDigit(), ink)
                 } else {
-                    Image(if (onlyIllness) "thermometer.medium" else "pills", font = Font.hlIcon(HLIconSize.xs), foregroundStyle = ink)
+                    Image(symbol, font = Font.hlIcon(HLIconSize.xs), foregroundStyle = ink)
                 }
             }
         }
@@ -269,6 +276,7 @@ fun ChartContextDetail(entries: List<ChartContextMarks.Entry>, open: (RelatedLin
                             action = action,
                         )
                     }
+                    if (entry.isHypertensionNotice) HypertensionNoticeNote()
                 }
             }
         }

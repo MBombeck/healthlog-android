@@ -108,7 +108,8 @@ data class HLInfoContent(
  * sheet on top of the sheet.
  */
 class HLSheetStack {
-    internal class Page(val title: String, val content: @Composable () -> Unit) {
+    /** Without a [title] the page brings its own bar, see [pushPage]. */
+    internal class Page(val title: String?, val content: @Composable () -> Unit) {
         /** What the page put into its bar with [HlConfirmBar]. */
         var bar: HLSheetPageBar? by mutableStateOf(null)
     }
@@ -123,6 +124,11 @@ class HLSheetStack {
 
     fun push(title: String, content: @Composable () -> Unit) {
         pages += Page(title, content)
+    }
+
+    /** A page that also stands on a stack of its own elsewhere: an [HLNavigationPage] with its bar. It leaves with [LocalDismiss]. */
+    fun pushPage(content: @Composable () -> Unit) {
+        pages += Page(null, content)
     }
 
     fun pop() {

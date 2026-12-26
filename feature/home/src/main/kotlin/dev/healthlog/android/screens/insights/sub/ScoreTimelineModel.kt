@@ -29,11 +29,11 @@ import dev.healthlog.android.util.Calendar
 import dev.healthlog.android.util.CalendarDate
 import dev.healthlog.android.util.HLClock
 import dev.healthlog.android.util.HLNumberFormat
+import dev.healthlog.android.util.UserDefaults
 import dev.healthlog.android.util.localized
 import dev.healthlog.android.util.observed
 import dev.healthlog.android.util.rounded
 import java.time.Instant
-import java.util.Locale
 
 /** What the page "History" of a score shows: its days as bars, the picked day with its parts, and how the number is made. */
 data class ScoreTimelineModel(
@@ -272,7 +272,7 @@ data class ScoreTimelineModel(
         fun value(value: Double, unit: String): String = when (unit) {
             "min" -> HLTimeFormat.duration(value * 60)
             "min/week" -> localized("insights.scoreDetail.perWeek %@", HLTimeFormat.duration(value * 60))
-            "clock" -> HLTimeFormat.clock(Math.floorMod(value.rounded().toInt(), 1440), Locale.getDefault())
+            "clock" -> HLTimeFormat.clock(Math.floorMod(value.rounded().toInt(), 1440), UserDefaults.standard)
             "sd-min" -> localized("insights.scoreDetail.spreadMinutes %@", number(value))
             "%" -> HLNumberFormat.percent(value.rounded().toInt())
             "breaths/min" -> HLValueFormat.number(value, fractionDigits = 1..1) + "/min"

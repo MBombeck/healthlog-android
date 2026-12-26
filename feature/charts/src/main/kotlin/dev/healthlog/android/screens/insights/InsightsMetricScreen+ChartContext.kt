@@ -1,5 +1,6 @@
 package dev.healthlog.android.screens.insights
 
+import dev.healthlog.android.models.ChartContext
 import dev.healthlog.android.models.MetricKind
 import dev.healthlog.android.models.ServerFeatureKey
 import dev.healthlog.android.models.ServerFeatureKeys
@@ -40,4 +41,10 @@ internal suspend fun InsightsMetricScreenState.loadChartContext(): Boolean {
 /** The marks appear as soon as the server has said that it has them. */
 internal data class ChartContextLoadKey(val kind: MetricKind, val open: Boolean)
 
-// inlined: drawnChartContext: chartContext of the screen state
+/** The marks as drawn: on the blood pressure the days of the watch's own notices as well, also without a mark of the server. */
+internal val InsightsMetricScreenState.drawnChartContext: ChartContext?
+    get() {
+        val events = services.container?.overview?.rhythmEventsStore?.events
+        if (kind != MetricKind.bloodPressure || events == null) return chartContext
+        return ChartContext.adding(hypertensionNoticesFrom = events, to = chartContext)
+    }

@@ -1,0 +1,118 @@
+# englishDark
+16 74 217 41	id=insights.page.header.title.hrvRMSSD role=staticText label=Heart rate variability (RMSSD) heading=True
+342 74 44 44	id=insights.metric.info.hrvRMSSD role=button label=About Heart rate variability (RMSSD) actionable=True
+16 134 370 72	id=insights.metric.statusCard.hrvRMSSD role=other label=Heart rate variability (RMSSD). 37 ms
+32 150 82 14	role=staticText label=Heart rate variability (RMSSD)
+32 172 338 18	role=staticText label=30-day average, 37 ms
+16 222 370 50	role=staticText label=No data yet
+32 296 338 44	id=insights.metric.hrv.otherMeasure role=button label=Heart rate variability (SDNN), A different measure, with its own chart actionable=True
+32 372 338 44	role=button label=Show all measurements, No entries actionable=True
+45 788 312 44	id=hl.periodBar role=other label=Select time range
+45 788 52 44	role=button label=Day actionable=True
+97 788 52 44	role=button label=Week actionable=True
+149 788 52 44	role=button label=Month actionable=True selected=True
+201 788 52 44	role=button label=6 months actionable=True
+253 788 52 44	role=button label=Year actionable=True
+305 788 52 44	role=button label=All data actionable=True
+16 74 217 41	text=Heart rate variability (RMSSD)
+16 74 217 41	text=HRV (RMSSD) lines=1
+32 150 82 14	text=HRV (RMSSD) lines=1
+32 172 112 18	text=30-day average lines=1
+325 172 45 18	text=37 ms lines=1
+32 238 338 18	text=No data yet lines=1
+70 301 201 18	text=Heart rate variability (SDNN) lines=1
+70 321 218 14	text=A different measure, with its own chart lines=1
+32 377 167 18	text=Show all measurements lines=1
+32 397 58 14	text=No entries lines=1
+66 801 11 18	text=D lines=1
+116 801 15 18	text=W lines=1
+168 801 14 18	text=M lines=1
+215 801 23 18	text=6M lines=1
+274 801 10 18	text=Y lines=1
+322 801 18 18	text=All lines=1
+# germanLargestFont
+16 74 265 49	id=insights.page.header.title.hrvRMSSD role=staticText label=Herzfrequenzvariabilität (RMSSD) heading=True
+322 131 64 64	id=insights.metric.info.hrvRMSSD role=button label=Info zu Herzfrequenzvariabilität (RMSSD) actionable=True
+16 211 370 135	id=insights.metric.statusCard.hrvRMSSD role=other label=Herzfrequenzvariabilität (RMSSD). 37 ms
+32 227 153 29	role=staticText label=Herzfrequenzvariabilität (RMSSD)
+32 264 338 67	role=staticText label=30 Tage Durchschnitt, 37 ms
+16 363 370 64	role=staticText label=Noch keine Daten
+32 451 338 182	id=insights.metric.hrv.otherMeasure role=button label=Herzfrequenzvariabilität (SDNN), Ein anderes Maß, mit eigenem Diagramm actionable=True
+32 665 338 63	role=button label=Alle Messungen anzeigen, Keine Einträge actionable=True
+147 789 107 35	role=button label=Zeitraum value=Monat actionable=True
+16 74 265 49	text=Herzfrequenzvariabilität (RMSSD)
+16 74 83 49	text=HRV lines=1
+109 74 172 49	text=(RMSSD) lines=1
+32 227 153 29	text=HRV (RMSSD) lines=1
+32 264 257 32	text=30 Tage Durchschnitt lines=1
+32 298 78 32	text=37 ms lines=1
+32 379 338 32	text=Noch keine Daten lines=1
+32 502 307 68	text=Herzfrequenzvariabilität (SDNN) lines=2
+32 572 307 61	text=Ein anderes Maß, mit eigenem Diagramm lines=2
+32 665 305 32	text=Alle Messungen anzeigen lines=1
+32 699 149 29	text=Keine Einträge lines=1
+147 789 79 35	text=Monat lines=1
+# germanLight
+16 74 217 41	id=insights.page.header.title.hrvRMSSD role=staticText label=Herzfrequenzvariabilität (RMSSD) heading=True
+342 74 44 44	id=insights.metric.info.hrvRMSSD role=button label=Info zu Herzfrequenzvariabilität (RMSSD) actionable=True
+16 134 370 72	id=insights.metric.statusCard.hrvRMSSD role=other label=Herzfrequenzvariabilität (RMSSD). 37 ms
+32 150 82 14	role=staticText label=Herzfrequenzvariabilität (RMSSD)
+32 172 338 18	role=staticText label=30 Tage Durchschnitt, 37 ms
+16 222 370 50	role=staticText label=Noch keine Daten
+32 296 338 44	id=insights.metric.hrv.otherMeasure role=button label=Herzfrequenzvariabilität (SDNN), Ein anderes Maß, mit eigenem Diagramm actionable=True
+32 372 338 44	role=button label=Alle Messungen anzeigen, Keine Einträge actionable=True
+45 788 312 44	id=hl.periodBar role=other label=Zeitraum auswählen
+45 788 52 44	role=button label=Tag actionable=True
+97 788 52 44	role=button label=Woche actionable=True
+149 788 52 44	role=button label=Monat actionable=True selected=True
+201 788 52 44	role=button label=6 Monate actionable=True
+253 788 52 44	role=button label=Jahr actionable=True
+305 788 52 44	role=button label=Alle Daten actionable=True
+16 74 217 41	text=Herzfrequenzvariabilität (RMSSD)
+16 74 217 41	text=HRV (RMSSD) lines=1
+32 150 82 14	text=HRV (RMSSD) lines=1
+32 172 151 18	text=30 Tage Durchschnitt lines=1
+325 172 45 18	text=37 ms lines=1
+32 238 338 18	text=Noch keine Daten lines=1
+70 301 227 18	text=Herzfrequenzvariabilität (SDNN) lines=1
+70 321 231 14	text=Ein anderes Maß, mit eigenem Diagramm lines=1
+32 377 181 18	text=Alle Messungen anzeigen lines=1
+32 397 81 14	text=Keine Einträge lines=1
+66 801 10 18	text=T lines=1
+116 801 15 18	text=W lines=1
+168 801 14 18	text=M lines=1
+215 801 23 18	text=6M lines=1
+275 801 9 18	text=J lines=1
+318 801 27 18	text=Alle lines=1
+# koreanLight
+16 74 305 50	id=insights.page.header.title.hrvRMSSD role=staticText label=심박변이도 (RMSSD) heading=True
+342 74 44 44	id=insights.metric.info.hrvRMSSD role=button label=심박변이도 (RMSSD) 정보 actionable=True
+16 140 370 80	id=insights.metric.statusCard.hrvRMSSD role=other label=심박변이도 (RMSSD). 37 ms
+32 156 113 18	role=staticText label=심박변이도 (RMSSD)
+32 182 338 22	role=staticText label=30일 평균, 37 ms
+16 236 370 54	role=staticText label=아직 데이터가 없어요
+32 314 338 44	id=insights.metric.hrv.otherMeasure role=button label=심박변이도 (SDNN), 다른 측정 방식, 별도 차트 actionable=True
+32 390 338 44	role=button label=모든 측정값 보기, 기록 없음 actionable=True
+45 788 312 44	id=hl.periodBar role=other label=기간 선택
+45 788 52 44	role=button label=일 actionable=True
+97 788 52 44	role=button label=주 actionable=True
+149 788 52 44	role=button label=월 actionable=True selected=True
+201 788 52 44	role=button label=6개월 actionable=True
+253 788 52 44	role=button label=연도 actionable=True
+305 788 52 44	role=button label=전체 데이터 actionable=True
+16 74 305 50	text=심박변이도 (RMSSD)
+16 74 305 50	text=심박변이도 (RMSSD) lines=1
+32 156 113 18	text=심박변이도 (RMSSD) lines=1
+32 182 64 22	text=30일 평균 lines=1
+325 185 45 18	text=37 ms lines=1
+32 252 338 22	text=아직 데이터가 없어요 lines=1
+70 315 126 22	text=심박변이도 (SDNN) lines=1
+70 339 129 18	text=다른 측정 방식, 별도 차트 lines=1
+32 391 105 22	text=모든 측정값 보기 lines=1
+32 415 48 18	text=기록 없음 lines=1
+64 799 14 22	text=일 lines=1
+116 801 15 18	text=W lines=1
+168 801 14 18	text=M lines=1
+215 801 23 18	text=6M lines=1
+272 799 14 22	text=년 lines=1
+317 799 28 22	text=전체 lines=1

@@ -19,10 +19,6 @@ unasked	*	/api/onboarding/tour	nobody walks the setup here yet; the flow comes w
 unasked	*	/api/auth/me/locale	transferred without a recorded flow; its method, query and body are still to be compared
 unasked	*	/api/auth/me/devices/{id}	transferred without a recorded flow; its method, query and body are still to be compared
 unasked	*	/api/auth/logout	only sent without a refresh token, which a signed-in phone always has
-unshown	*	insights.bpTimeOfDay.loading	a state without a capture since the first screens; still to be taken
-unshown	*	chart.context.cycle	a state without a capture since the first screens; still to be taken
-unshown	*	chart.context.cycleLegend	a state without a capture since the first screens; still to be taken
-unshown	*	insights.metric.assessment.failed	a state without a capture since the first screens; still to be taken
 unshown	*	medications.recordOnly.badge	a state without a capture since the first screens; still to be taken
 unshown	*	MedicationCard.snoozedUntil	a state without a capture since the first screens; still to be taken
 unshown	*	medications.card.compliance.skeleton.\(medication.id)	a state without a capture since the first screens; still to be taken
@@ -118,7 +114,6 @@ unshown	*	symptoms.disabled	a state the invented answers of the captures do not 
 unshown	*	symptoms.row.doseOffset	a state the invented answers of the captures do not lead to; no picture of it was looked at yet
 unshown	*	illness.toolbar.insights	an entry of a menu, which the capture shows closed; the probes touch it
 unshown	*	symptoms.edit.filter	a state the invented answers of the captures do not lead to; no picture of it was looked at yet
-unshown	*	insights.mood.relations.loadFailed	shows only after a request fails or finds nothing; no picture of it was looked at yet
 unshown	*	life.auditC.error	shows only after a request fails or finds nothing; no picture of it was looked at yet
 unshown	*	life.auditC.legacy	a state the invented answers of the captures do not lead to; no picture of it was looked at yet
 unshown	*	life.auditC.legacy.remove	a state the invented answers of the captures do not lead to; no picture of it was looked at yet
@@ -221,34 +216,6 @@ silent	dashboard*	Button dashboard.morning.card.night	it reads the score first a
 unseen	dashboard-tile-row	the rest of the screen	the page of a score that was asked for comes over the page when it is shown again
 unshown	*	dashboard.compliance.nextDoses	the card is one button and says its line as part of it; dashboard-cards shows the next dose
 unshown	*	SleepNightSplit+Presentation	its words come with a value; measurements-list-sleep shows them
-unshown	*	insights.page.mood	a state of the insights without a picture so far; still to be taken
-unshown	*	insights.page.medications	a state of the insights without a picture so far; still to be taken
-unshown	*	insights.page.ecg	a state of the insights without a picture so far; still to be taken
-unshown	*	insights.metric.hrv.otherMeasure	a state of the insights without a picture so far; still to be taken
-unshown	*	insights.overview.derived.preparing	a state of the insights without a picture so far; still to be taken
-unshown	*	insights.deviceRecovery.\(reading.source.rawValue)	a state of the insights without a picture so far; still to be taken
-unshown	*	insights.ecg.detail.clinicianNote	a state of the insights without a picture so far; still to be taken
-unshown	*	insights.correlations.discovery.actionError	a state of the insights without a picture so far; still to be taken
-unshown	*	insights.correlations.discovery.dismissedToggle	a state of the insights without a picture so far; still to be taken
-unshown	*	insights.overview.cycleTile	a state of the insights without a picture so far; still to be taken
-unshown	*	insights.healthScoreSheet.settings	a state of the insights without a picture so far; still to be taken
-unshown	*	insights.healthScoreSheet.crisisSupport	a state of the insights without a picture so far; still to be taken
-unshown	*	insights.rhythmEvents.verdict	a state of the insights without a picture so far; still to be taken
-unshown	*	insights.rhythmEvents.source	a state of the insights without a picture so far; still to be taken
-unshown	*	target-editor.\(metric.rawValue).bounds	a state of the insights without a picture so far; still to be taken
-unshown	*	insights.metric.pulse.intraday.loading	a state of the insights without a picture so far; still to be taken
-unshown	*	insights.sameTimeBaseline.dayTrack	a state of the insights without a picture so far; still to be taken
-unshown	*	insights.scoreSheet.assessment	a state of the insights without a picture so far; still to be taken
-unshown	*	insights.scoreSheet.course	a state of the insights without a picture so far; still to be taken
-unshown	*	insights.scoreSheet.contributor.\(row.id)	a state of the insights without a picture so far; still to be taken
-unshown	*	insights.scoreTimeline.noFactors	a state of the insights without a picture so far; still to be taken
-unshown	*	sleep.hypnogram.zone	a state of the insights without a picture so far; still to be taken
-unshown	*	sleep.hypnogram.timelineSource	a state of the insights without a picture so far; still to be taken
-unshown	*	sleep.overlay.switches	a state of the insights without a picture so far; still to be taken
-unshown	*	sleep.overlay.nightValues	a state of the insights without a picture so far; still to be taken
-unshown	*	sleep.overlay.\(metric.kind.rawValue)	a state of the insights without a picture so far; still to be taken
-unshown	*	sleep.rhythm.learning	a state of the insights without a picture so far; still to be taken
-unshown	*	settings.insights.scoreCard.\(id)	a state of the insights without a picture so far; still to be taken
 unshown	*	InsightsPageHead	it holds the head of each page; every insights-* capture shows it
 unshown	*	InsightsScreen	its words belong to its sections; insights-overview shows them
 unshown	*	InsightsStripIndicator	a drawing without words; insights-overview shows it
@@ -260,7 +227,6 @@ unshown	*	InsightsScoreRingCards	its words belong to the scores; insights-overvi
 unshown	*	ScoreTimelineHosts	it only hands the store to the page; insights-score-timeline shows it
 unshown	*	SleepInsightsBlock	its words belong to the sections it holds; insights-metric-sleep shows them
 unshown	*	SleepNightNavigationHeader	its words are said as the names of its arrows; insights-sleep-night shows it
-unshown	*	SleepSourceDiscrepancyNote	a state of the insights without a picture so far; still to be taken
 unshown	*	WellnessScoreDetailSheet	its words belong to the page it opens; insights-score-detail shows it
 restless	lab-marker*	screens.labs.Chart*	a line glides to its new points by composing the chart with those of each frame, as on the metric pages, and goes with them
 restless	lab-marker*	designsystem.HLChart*	a line glides to its new points by composing the chart with those of each frame, as on the metric pages, and goes with them
@@ -268,3 +234,6 @@ restless	lab-marker*	designsystem.hlChartScrub*	a line glides to its new points 
 restless	lab-marker*	designsystem.Text (*	a line glides to its new points by composing the chart with those of each frame, as on the metric pages, and goes with them
 silent	lab-scan*	Button labs.scan.capture	the photo is written through the file provider of the app, which a test of this module does not have
 silent	labs-menu	Button labs.toolbar.more	the capture has opened the menu already; labs touches the button closed
+unshown	*	insights.rhythmEvents.verdict	part of a line read as one; insights-overview-notices shows it
+unshown	*	insights.rhythmEvents.source	part of a line read as one; insights-overview-notices shows it
+unshown	*	insights.sameTimeBaseline.dayTrack	part of a line read as one; insights-metric-steps shows it

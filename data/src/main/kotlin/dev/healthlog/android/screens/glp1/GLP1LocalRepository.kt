@@ -4,6 +4,7 @@ import dev.healthlog.android.models.InjectionSite
 import dev.healthlog.android.models.SideEffectTaxonomy
 import dev.healthlog.android.repositories.Glp1DoseChangeRepository
 import dev.healthlog.android.util.HLClock
+import dev.healthlog.android.util.limited
 import dev.healthlog.android.util.prefixCharacters
 import dev.healthlog.android.util.trimmingWhitespacesAndNewlines
 import java.time.Instant
@@ -48,7 +49,7 @@ class GLP1LocalRepository(
     suspend fun addSideEffect(medicationID: String, loggedAt: Instant, entry: String, severity: Int, note: String?): SideEffectEntrySnapshot {
         val row = SideEffectEntrySnapshot(
             id = newID(), medicationID = medicationID, loggedAt = loggedAt, kindRaw = entry, severity = severity.coerceIn(1, 5),
-            note = sanitizeNote(note)?.take(SideEffectTaxonomy.noteLimit), createdAt = HLClock.now(),
+            note = sanitizeNote(note)?.limited(toUTF16 = SideEffectTaxonomy.noteLimit), createdAt = HLClock.now(),
         )
         store.insertSideEffect(row)
         return row

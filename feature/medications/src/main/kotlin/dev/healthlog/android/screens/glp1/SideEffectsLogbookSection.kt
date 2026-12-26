@@ -60,6 +60,7 @@ import dev.healthlog.android.util.Calendar
 import dev.healthlog.android.util.HLClock
 import dev.healthlog.android.util.HLError
 import dev.healthlog.android.util.UserDefaults
+import dev.healthlog.android.util.limited
 import dev.healthlog.android.util.localized
 import dev.healthlog.android.util.trimmingWhitespacesAndNewlines
 import java.time.Instant
@@ -205,7 +206,7 @@ fun SideEffectLogSheet(choices: SideEffectChoices, onSave: suspend (Instant, Str
             Section(header = { HLSectionHeader(localizedString("Note")) }) {
                 TextField(
                     localizedString(if (choices.needsNote(state.entry)) "glp1.sideEffect.note.required" else "Optional"),
-                    state.note, { state.note = it.take(choices.noteLimit) }, Modifier.fillMaxWidth().testTag("glp1.sideEffect.note"), growsVertically = true, minLines = 3, maxLines = 6,
+                    state.note, { state.note = it.limited(toUTF16 = choices.noteLimit) }, Modifier.fillMaxWidth().testTag("glp1.sideEffect.note"), growsVertically = true, minLines = 3, maxLines = 6,
                 )
             }
             state.gate.error?.let { Section { HLFormErrorText(it.userFacingDescription) } }

@@ -37,3 +37,4 @@ suspend fun DocumentsStore.importAll(drafts: List<DocumentUploadDraft>, unreadab
 }
 
 // omitted: DocumentDropUpload, dropDestination, hlDropHint, isTargeted, takesDrops: files are dragged onto the vault on an iPad; here they come from the share sheet of another app, DocumentIntake
+// omitted: episodeId, isEnabled, isImporting, onFinished, store: of the dropped files, see above

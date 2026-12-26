@@ -1,0 +1,48 @@
+# englishDark
+16 12 370 33	role=staticText label=Your server sent no selection list, so there is nothing to choose here.
+16 57 370 48	id=sharing.unified.retry role=button label=Reload actionable=True
+16 121 370 165	id=healthExport.disclaimer role=other
+32 137 338 18	role=staticText label=Not a medical device heading=True
+32 180 338 30	role=staticText label=Informational export to share with your doctor. Not a certified medical document and not for diagnostic use.
+32 226 338 44	id=export.disclaimer.sourcesLink role=button label=Medical sources & references actionable=True
+16 12 370 33	text=Your server sent no selection list, so there is nothing to choose here. lines=2
+174 71 55 20	text=Reload lines=1
+32 137 338 18	text=Not a medical device lines=1
+32 180 338 30	text=Informational export to share with your doctor. Not a certified medical document and not for diagnostic use. lines=2
+32 239 209 18	text=Medical sources & references lines=1
+# germanLargestFont
+16 12 370 99	role=staticText label=Dein Server hat keine Auswahlliste geliefert, deshalb gibt es hier nichts auszuwählen.
+16 123 370 48	id=sharing.unified.retry role=button label=Erneut laden actionable=True
+16 187 370 398	id=healthExport.disclaimer role=other
+32 203 338 68	role=staticText label=Kein medizinisches Hilfsmittel heading=True
+32 296 338 189	role=staticText label=Informativer Export zum Teilen mit deiner Ärztin oder deinem Arzt. Kein zertifiziertes medizinisches Dokument und nicht für die Diagnosestellung bestimmt.
+32 500 338 68	id=export.disclaimer.sourcesLink role=button label=Medizinische Quellen & Referenzen actionable=True
+16 12 370 99	text=Dein Server hat keine Auswahlliste geliefert, deshalb gibt es hier nichts auszuwählen. lines=3
+118 130 166 35	text=Erneut laden lines=1
+32 203 338 68	text=Kein medizinisches Hilfsmittel lines=2
+32 296 338 189	text=Informativer Export zum Teilen mit deiner Ärztin oder deinem Arzt. Kein zertifiziertes medizinisches Dokument und nicht für die Diagnosestellung bestimmt. lines=6
+32 500 307 68	text=Medizinische Quellen & Referenzen lines=2
+# germanLight
+16 12 370 33	role=staticText label=Dein Server hat keine Auswahlliste geliefert, deshalb gibt es hier nichts auszuwählen.
+16 57 370 48	id=sharing.unified.retry role=button label=Erneut laden actionable=True
+16 121 370 181	id=healthExport.disclaimer role=other
+32 137 338 18	role=staticText label=Kein medizinisches Hilfsmittel heading=True
+32 180 338 46	role=staticText label=Informativer Export zum Teilen mit deiner Ärztin oder deinem Arzt. Kein zertifiziertes medizinisches Dokument und nicht für die Diagnosestellung bestimmt.
+32 242 338 44	id=export.disclaimer.sourcesLink role=button label=Medizinische Quellen & Referenzen actionable=True
+16 12 370 33	text=Dein Server hat keine Auswahlliste geliefert, deshalb gibt es hier nichts auszuwählen. lines=2
+151 71 100 20	text=Erneut laden lines=1
+32 137 338 18	text=Kein medizinisches Hilfsmittel lines=1
+32 180 338 46	text=Informativer Export zum Teilen mit deiner Ärztin oder deinem Arzt. Kein zertifiziertes medizinisches Dokument und nicht für die Diagnosestellung bestimmt. lines=3
+32 255 248 18	text=Medizinische Quellen & Referenzen lines=1
+# koreanLight
+16 12 337 19	role=staticText label=서버에서 선택 목록을 보내지 않아 여기서 고를 항목이 없어요.
+16 43 370 48	id=sharing.unified.retry role=button label=다시 불러오기 actionable=True
+16 107 370 172	id=healthExport.disclaimer role=other
+32 123 338 22	role=staticText label=의료기기 아님 heading=True
+32 169 338 34	role=staticText label=의사와 공유하기 위한 참고용 내보내기예요. 인증된 의료 문서가 아니며 진단 용도로 쓸 수 없어요.
+32 219 338 44	id=export.disclaimer.sourcesLink role=button label=의학 출처 및 참고 문헌 actionable=True
+16 12 337 19	text=서버에서 선택 목록을 보내지 않아 여기서 고를 항목이 없어요. lines=1
+152 55 98 25	text=다시 불러오기 lines=1
+32 123 338 22	text=의료기기 아님 lines=1
+32 169 338 34	text=의사와 공유하기 위한 참고용 내보내기예요. 인증된 의료 문서가 아니며 진단 용도로 쓸 수 없어요. lines=2
+32 230 140 22	text=의학 출처 및 참고 문헌 lines=1

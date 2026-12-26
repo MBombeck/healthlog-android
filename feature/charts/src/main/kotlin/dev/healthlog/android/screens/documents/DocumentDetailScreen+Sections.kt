@@ -276,3 +276,6 @@ fun DocumentFilingDateRow(day: LocalDate, onChange: (LocalDate) -> Unit) = DateP
 ) { HLRowTitle(localizedString("documents.detail.dateLabel")) }
 
 // inlined: labValuesReadAction, openFactsReview: LabValuesSection
+// inlined: linkedEpisodeIds: ConditionPicker gets the chosen ones
+// inlined: LabsScreen: MoreRoute.labs, the stack belongs to the shell
+// inlined: HLSpace.xs 2 of 5: the gap of HLRow

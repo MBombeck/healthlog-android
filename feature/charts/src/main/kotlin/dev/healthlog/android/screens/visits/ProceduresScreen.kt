@@ -8,7 +8,6 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.testTag
-import androidx.compose.ui.semantics.semantics
 import dev.healthlog.android.designsystem.HLAsyncListErrorRow
 import dev.healthlog.android.designsystem.HLAsyncListSkeletonRows
 import dev.healthlog.android.designsystem.HLEmptyState
@@ -63,7 +62,7 @@ fun ProceduresScreen(store: VisitsStore, onBack: () -> Unit, open: (Any) -> Unit
                         hlSection(group.visits, key = { it.id }, headerKey = "year.${group.id}", header = { HLSectionHeader(group.title, rank = HLSectionRank.group) }) { visit ->
                             HlRowLink({ open(VisitRoute(visit.id)) }, Modifier.testTag("visits.procedures.row")) {
                                 HLRow(
-                                    VisitsPresentation.procedureTitle(visit), Modifier.semantics(mergeDescendants = true) {}, detail = VisitsPresentation.procedureDetail(visit),
+                                    VisitsPresentation.procedureTitle(visit), detail = VisitsPresentation.procedureDetail(visit),
                                     leading = { HLRowGlyph(VisitsPresentation.procedureSymbol) },
                                 )
                             }
@@ -82,3 +81,6 @@ data class VisitYearGroup(val id: Int, val title: String, val visits: List<Visit
             visits.groupBy { it.occurredAt.atZone(zone).year }.map { (year, rows) -> VisitYearGroup(year, year.toString(), rows) }
     }
 }
+
+// inlined: HLAsyncListScreen, hlFreeAreaListRow, hlFormRowSurface: the phases above and HLLazyBlock
+// inlined: VisitDetailScreen: MoreRoute, the stack belongs to the shell

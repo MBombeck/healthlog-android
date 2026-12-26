@@ -617,7 +617,7 @@ HealthLog/Models/UserThresholdsDTO.swift	953d7f43195439e1	1.8.0	core/src/main/ko
 HealthLog/Models/Vaccination.swift	1288045dd9f61a98	1.8.0	core/src/main/kotlin/dev/healthlog/android/models/Vaccination.kt	ported	core		iOS 1.8.0 needs no change here: the base had it already
 HealthLog/Models/VaccinationRecords.swift	d641b2a021c1ffc5	1.8.0	core/src/main/kotlin/dev/healthlog/android/models/VaccinationRecords.kt	ported	core		
 HealthLog/Models/Visit.swift	1b35760d6e8c950a	1.8.0	core/src/main/kotlin/dev/healthlog/android/models/Visit.kt	ported	core		
-HealthLog/Models/VisitQuestions.swift	7ba1105897b8e09c	1.8.0	core/src/main/kotlin/dev/healthlog/android/models/VisitQuestions.kt	ported	core		
+HealthLog/Models/VisitQuestions.swift	51c0f844cbde475f	1.8.0	core/src/main/kotlin/dev/healthlog/android/models/VisitQuestions.kt	ported	core		
 HealthLog/Models/VisitWrite.swift	2ab4c7d4a9eb0aef	1.8.0	core/src/main/kotlin/dev/healthlog/android/models/VisitWrite.kt	ported	core		
 HealthLog/Models/WeightTrendJudgement.swift	97959174bccf3dbd	1.8.0	core/src/main/kotlin/dev/healthlog/android/models/WeightTrendJudgement.kt	ported	core		
 HealthLog/Models/WorkoutDTO.swift	e3a7da4eb4e0cb89	1.8.0	core/src/main/kotlin/dev/healthlog/android/models/WorkoutDTO.kt	ported	core		transferred from iOS 1.7.3
@@ -769,6 +769,7 @@ HealthLog/Repositories/OutboxQueue+MentalHealth.swift	13c4aaa92cc0524e	1.8.0	dat
 HealthLog/Repositories/OutboxQueue+Nutrients.swift	8737edc7a829d997	1.8.0	data/src/main/kotlin/dev/healthlog/android/repositories/OutboxQueue+Nutrients.kt	ported	data		
 HealthLog/Repositories/OutboxQueue+PendingEntity.swift	fcb95a059ec6d25e	1.8.0	data/src/main/kotlin/dev/healthlog/android/repositories/OutboxQueue+PendingEntity.kt	ported	data		
 HealthLog/Repositories/OutboxQueue+Records.swift	c1a072e4161bbe7b	1.8.0	data/src/main/kotlin/dev/healthlog/android/repositories/OutboxQueue+Records.kt	ported	data		
+HealthLog/Repositories/OutboxQueue+VisitQuestions.swift	0e7f21b5000404dd	1.8.0	data/src/main/kotlin/dev/healthlog/android/repositories/OutboxQueue+VisitQuestions.kt	ported	data		
 HealthLog/Repositories/OutboxQueue+WriteAhead.swift	f49f2488a9fe918d	1.8.0	data/src/main/kotlin/dev/healthlog/android/repositories/OutboxQueue+WriteAhead.kt	ported	data		deliver answers landed or queued instead of an error, and two changes of one record keep their order, see OutboxQueue+Turns.kt; iOS 1.8.0 needs no change here: the order of two changes was here before, see OutboxQueue+Turns.kt
 HealthLog/Repositories/OutboxQueue+WriteOrder.swift	c601610da50bfb72	1.8.0	data/src/main/kotlin/dev/healthlog/android/repositories/OutboxQueue+Turns.kt	adapter	data		two changes of one record keep their order. This side had its own rule first and it is the stricter one: it also holds a new write behind one that is on its way (beginTurn, endTurn), and names every kind (targetKeys). What iOS adds is in it: a take that would undo a newer one waits (wouldUndo), and a change waits behind the create of its record
 HealthLog/Repositories/OutboxQueue.swift	ebac376944b987e4	1.8.0	data/src/main/kotlin/dev/healthlog/android/repositories/OutboxQueue.kt	ported	data		
@@ -936,8 +937,32 @@ HealthLog/Screens/Dashboard/TodayScoreLink.swift	5e3efa81d63c64a3	1.8.0		dropped
 HealthLog/Screens/Dashboard/TodayScoreRow.swift	1fc0f9b3dbd92fe5	1.8.0	feature/home/src/main/kotlin/dev/healthlog/android/screens/dashboard/TodayScoreRow.kt	ported	home		
 HealthLog/Screens/Dashboard/TodayTimedScoreRow.swift	8bfae531abffd8e1	1.8.0	feature/home/src/main/kotlin/dev/healthlog/android/screens/dashboard/TodayTimedScoreRow.kt	ported	home		
 HealthLog/Screens/Dashboard/TodayToDo.swift	f942a49e35f4eee7	1.8.0	feature/home/src/main/kotlin/dev/healthlog/android/screens/dashboard/TodayToDo.kt	ported	home		
-HealthLog/Screens/Documents/DocumentFormat.swift	e1b3f2669c703681	1.8.0	feature/charts/src/main/kotlin/dev/healthlog/android/screens/documents/DocumentFormat.kt	adapter	charts		day, date and size; the rest comes with the documents
-HealthLog/Screens/Documents/DocumentKindMeta.swift	55272c4a62da8384	1.8.0	feature/charts/src/main/kotlin/dev/healthlog/android/screens/documents/DocumentKindMeta.kt	adapter	charts		the symbols; the colours and names come with the documents
+HealthLog/Screens/DoctorReport/HealthExportDisclaimerCard.swift	a1e238f3f22348a8	1.8.0	feature/settings/src/main/kotlin/dev/healthlog/android/screens/doctorreport/HealthExportDisclaimerCard.kt	ported	settings	sharing-selection	
+HealthLog/Screens/Documents/DocumentBulkBar.swift	d1f4382f402e702e	1.8.0	feature/charts/src/main/kotlin/dev/healthlog/android/screens/documents/DocumentBulkBar.kt	ported	charts	documents-selection	
+HealthLog/Screens/Documents/DocumentChatSheet.swift	2cfd3213605767f2	1.8.0	feature/charts/src/main/kotlin/dev/healthlog/android/screens/documents/DocumentChatSheet.kt	ported	charts	document-chat	
+HealthLog/Screens/Documents/DocumentComponents.swift	26941c74e4a69de7	1.8.0	feature/charts/src/main/kotlin/dev/healthlog/android/screens/documents/DocumentComponents.kt	ported	charts		
+HealthLog/Screens/Documents/DocumentDetailScreen+Assist.swift	3e8ae98a3ef13f81	1.8.0	feature/charts/src/main/kotlin/dev/healthlog/android/screens/documents/DocumentDetailScreen+Assist.kt	ported	charts	document-suggestion	
+HealthLog/Screens/Documents/DocumentDetailScreen+Bar.swift	695b9f60c58023fb	1.8.0	feature/charts/src/main/kotlin/dev/healthlog/android/screens/documents/DocumentDetailScreen+Bar.kt	ported	charts		
+HealthLog/Screens/Documents/DocumentDetailScreen+Sections.swift	3c4903969779d04c	1.8.0	feature/charts/src/main/kotlin/dev/healthlog/android/screens/documents/DocumentDetailScreen+Sections.kt	ported	charts	document-read-below	
+HealthLog/Screens/Documents/DocumentDetailScreen.swift	9821cec71167164d	1.8.0	feature/charts/src/main/kotlin/dev/healthlog/android/screens/documents/DocumentDetailScreen.kt	ported	charts	document	
+HealthLog/Screens/Documents/DocumentDropUpload.swift	9b5a5f28b550e4ab	1.8.0	feature/charts/src/main/kotlin/dev/healthlog/android/screens/documents/DocumentDropUpload.kt	ported	charts		
+HealthLog/Screens/Documents/DocumentFactsReviewSheet.swift	1c3eb0a36b2f65b0	1.8.0	feature/charts/src/main/kotlin/dev/healthlog/android/screens/documents/DocumentFactsReviewSheet.kt	ported	charts	document-review	
+HealthLog/Screens/Documents/DocumentFormat.swift	e1b3f2669c703681	1.8.0	feature/charts/src/main/kotlin/dev/healthlog/android/screens/documents/DocumentFormat.kt	adapter	charts		day, date and size as text; the picker works on LocalDate
+HealthLog/Screens/Documents/DocumentImageEncoder.swift	f92c343fb397f030	1.8.0	feature/charts/src/main/kotlin/dev/healthlog/android/screens/documents/DocumentImageEncoder.kt	ported	charts		
+HealthLog/Screens/Documents/DocumentImagingExamsCard.swift	959aa49a41db1ec1	1.8.0	feature/charts/src/main/kotlin/dev/healthlog/android/screens/documents/DocumentImagingExamsCard.kt	ported	charts		
+HealthLog/Screens/Documents/DocumentKindMeta.swift	55272c4a62da8384	1.8.0	feature/charts/src/main/kotlin/dev/healthlog/android/screens/documents/DocumentKindMeta.kt	adapter	charts		the colours and names of the kinds, on the symbols of Android
+HealthLog/Screens/Documents/DocumentLinkPickerSheet.swift	e10b826471fa6271	1.8.0	feature/charts/src/main/kotlin/dev/healthlog/android/screens/documents/DocumentLinkPickerSheet.kt	ported	charts	visit-links	
+HealthLog/Screens/Documents/DocumentPreviewView.swift	d57c220669433379	1.8.0	feature/charts/src/main/kotlin/dev/healthlog/android/screens/documents/DocumentPreviewView.kt	ported	charts	document	
+HealthLog/Screens/Documents/DocumentReadNotice.swift	bb1a1cc72340b0e8	1.8.0	feature/charts/src/main/kotlin/dev/healthlog/android/screens/documents/DocumentReadNotice.kt	ported	charts		
+HealthLog/Screens/Documents/DocumentRoute.swift	74f4d4a9ae22bfd1	1.8.0	feature/charts/src/main/kotlin/dev/healthlog/android/screens/documents/DocumentRoute.kt	ported	charts		
+HealthLog/Screens/Documents/DocumentRowSymbol.swift	218d5abf4991c383	1.8.0	feature/charts/src/main/kotlin/dev/healthlog/android/screens/documents/DocumentRowSymbol.kt	ported	charts		
+HealthLog/Screens/Documents/DocumentTransfer.swift	4407e8c947020979	1.8.0	feature/charts/src/main/kotlin/dev/healthlog/android/screens/documents/DocumentTransfer.kt	ported	charts		
+HealthLog/Screens/Documents/DocumentUploadSheet.swift	f68a35a48484efca	1.8.0	feature/charts/src/main/kotlin/dev/healthlog/android/screens/documents/DocumentUploadSheet.kt	ported	charts	documents-upload	
+HealthLog/Screens/Documents/DocumentsScreen.swift	a01521d88f256c47	1.8.0	feature/charts/src/main/kotlin/dev/healthlog/android/screens/documents/DocumentsScreen.kt	ported	charts	documents	
+HealthLog/Screens/Documents/DocumentsScreenFactory.swift	305fae3dfd900e28	1.8.0		dropped			the store always stands in the container, there is no second way to make one
+HealthLog/Screens/Documents/EpisodeDocumentsCard.swift	7c162405f433bdaf	1.8.0	feature/charts/src/main/kotlin/dev/healthlog/android/screens/documents/EpisodeDocumentsCard.kt	ported	charts	documents-condition	
+HealthLog/Screens/Documents/ManagedProfileDocumentSettings.swift	1c34b41e65bab42b	1.8.0	feature/charts/src/main/kotlin/dev/healthlog/android/screens/documents/ManagedProfileDocumentSettings.kt	ported	charts		
+HealthLog/Screens/Documents/RecentlyDeletedDocumentsScreen.swift	12db6fea731c22cb	1.8.0	feature/charts/src/main/kotlin/dev/healthlog/android/screens/documents/RecentlyDeletedDocumentsScreen.kt	ported	charts	documents-deleted	
 HealthLog/Screens/Environment/EnvironmentMovementSection.swift	e1c4a33195995146	1.8.0	feature/healthrecord/src/main/kotlin/dev/healthlog/android/screens/environment/EnvironmentMovementSection.kt	ported	healthrecord		
 HealthLog/Screens/Environment/EnvironmentScreen.swift	c3132ab528a408f7	1.8.0	feature/healthrecord/src/main/kotlin/dev/healthlog/android/screens/environment/EnvironmentScreen.kt	ported	healthrecord		
 HealthLog/Screens/Environment/EnvironmentWeatherSection.swift	d039dab24297e51f	1.8.0	feature/healthrecord/src/main/kotlin/dev/healthlog/android/screens/environment/EnvironmentWeatherSection.kt	ported	healthrecord		
@@ -983,7 +1008,7 @@ HealthLog/Screens/Illness/SymptomDefinitionSheet.swift	48ea90910a23823b	1.8.0	fe
 HealthLog/Screens/Illness/SymptomEventSheet.swift	04a4a70e3c93d2f4	1.8.0	feature/healthrecord/src/main/kotlin/dev/healthlog/android/screens/illness/SymptomEventSheet.kt	ported	healthrecord		
 HealthLog/Screens/Illness/SymptomManagementScreen.swift	6695d596a23ada08	1.8.0	feature/healthrecord/src/main/kotlin/dev/healthlog/android/screens/illness/SymptomManagementScreen.kt	ported	healthrecord		
 HealthLog/Screens/Illness/SymptomQuickEntryPage.swift	f66bd8b3917f129e	1.8.0	feature/healthrecord/src/main/kotlin/dev/healthlog/android/screens/illness/SymptomQuickEntryPage.kt	ported	healthrecord		
-HealthLog/Screens/Imaging/ImagingDocumentPickerScreen.swift	3bd3ca6657be49e0	1.8.0	feature/charts/src/main/kotlin/dev/healthlog/android/screens/imaging/ImagingDocumentPickerScreen.kt	ported	charts	imaging-pick-documents	the symbol of the kind instead of a preview, which comes with the documents
+HealthLog/Screens/Imaging/ImagingDocumentPickerScreen.swift	3bd3ca6657be49e0	1.8.0	feature/charts/src/main/kotlin/dev/healthlog/android/screens/imaging/ImagingDocumentPickerScreen.kt	ported	charts	imaging-pick-documents	
 HealthLog/Screens/Imaging/ImagingExamDetailScreen.swift	bd51a4c68e84b0e4	1.8.0	feature/charts/src/main/kotlin/dev/healthlog/android/screens/imaging/ImagingExamDetailScreen.kt	ported	charts	imaging-exam	
 HealthLog/Screens/Imaging/ImagingExamDraft.swift	4d59abb0d82a11d0	1.8.0	feature/charts/src/main/kotlin/dev/healthlog/android/screens/imaging/ImagingExamDraft.kt	ported	charts		
 HealthLog/Screens/Imaging/ImagingExamSheet.swift	8e20851833cf2064	1.8.0	feature/charts/src/main/kotlin/dev/healthlog/android/screens/imaging/ImagingExamSheet.kt	ported	charts	imaging-new	a new file comes from the file picker of the system, straight into the vault
@@ -1489,6 +1514,8 @@ HealthLog/Screens/Shared/HistoryLineChart.swift	91bd758baddf057f	1.7.3	designsys
 HealthLog/Screens/Shared/RecordUnreadState.swift	bc091a93af7f4766	1.8.0	feature/charts/src/main/kotlin/dev/healthlog/android/screens/shared/RecordUnreadState.kt	ported	charts	imaging-exam-gone	
 HealthLog/Screens/Shared/RelatedRecordDestination.swift	8e315bc37c89cda0	1.8.0	feature/healthrecord/src/main/kotlin/dev/healthlog/android/screens/shared/RelatedRecordDestination.kt	ported	healthrecord		
 HealthLog/Screens/Shared/RelatedRecordsSection.swift	c095ac767c579bc0	1.8.0	feature/medications/src/main/kotlin/dev/healthlog/android/screens/shared/RelatedRecordsSection.kt	ported		25a-med-detail-end	
+HealthLog/Screens/Sharing/UnifiedSharingCopy.swift	c8dbfea9cc2c980b	1.8.0	feature/settings/src/main/kotlin/dev/healthlog/android/screens/sharing/UnifiedSharingCopy.kt	ported	settings		
+HealthLog/Screens/Sharing/UnifiedSharingSelectionSection.swift	67f5a762e8484cd5	1.8.0	feature/settings/src/main/kotlin/dev/healthlog/android/screens/sharing/UnifiedSharingSelectionSection.kt	ported	settings	sharing-selection	
 HealthLog/Screens/Timeline/InsightsTimelineEntry.swift	8e57b009c8ea938f	1.8.0	feature/home/src/main/kotlin/dev/healthlog/android/screens/timeline/InsightsTimelineEntry.kt	ported	home		
 HealthLog/Screens/Timeline/LifeEventSheet.swift	5e76d632bed716c9	1.8.0	feature/home/src/main/kotlin/dev/healthlog/android/screens/timeline/LifeEventSheet.kt	ported	home		
 HealthLog/Screens/Timeline/TimelineAxisLabels.swift	fb6503d39a8f660d	1.8.0	feature/home/src/main/kotlin/dev/healthlog/android/screens/timeline/TimelineAxisLabels.kt	ported	home		
@@ -1517,7 +1544,17 @@ HealthLog/Screens/Vaccinations/VaccinationSheet.swift	ccbbe74e4124644e	1.8.0	fea
 HealthLog/Screens/Vaccinations/VaccinationSheetSections.swift	36c3902094e1f41b	1.8.0	feature/healthrecord/src/main/kotlin/dev/healthlog/android/screens/vaccinations/VaccinationSheetSections.kt	ported	healthrecord		
 HealthLog/Screens/Vaccinations/VaccinationsPresentation.swift	c684a9bdb9251407	1.8.0	feature/healthrecord/src/main/kotlin/dev/healthlog/android/screens/vaccinations/VaccinationsPresentation.kt	ported			
 HealthLog/Screens/Vaccinations/VaccinationsScreen.swift	2371ea642d25ebab	1.8.0	feature/healthrecord/src/main/kotlin/dev/healthlog/android/screens/vaccinations/VaccinationsScreen.kt	ported			
-HealthLog/Screens/Visits/VisitSuggestionPicker.swift	ab08251ec3ff7762	1.8.0	feature/charts/src/main/kotlin/dev/healthlog/android/screens/visits/VisitSuggestionPicker.kt	adapter	charts		the row of suggestions, which the panel of a laboratory value uses; the form of a visit comes with the visits
+HealthLog/Screens/Visits/PractitionerSheet.swift	eeb2c08df1d2b336	1.8.0	feature/charts/src/main/kotlin/dev/healthlog/android/screens/visits/PractitionerSheet.kt	ported	charts	practitioner-new	
+HealthLog/Screens/Visits/PractitionersScreen.swift	2020066970796061	1.8.0	feature/charts/src/main/kotlin/dev/healthlog/android/screens/visits/PractitionersScreen.kt	ported	charts	practitioners	
+HealthLog/Screens/Visits/ProceduresScreen.swift	9a940ecb7bd14ab4	1.8.0	feature/charts/src/main/kotlin/dev/healthlog/android/screens/visits/ProceduresScreen.kt	ported	charts	visits-procedures	
+HealthLog/Screens/Visits/VisitDetailScreen.swift	2bbc55aee309a0cd	1.8.0	feature/charts/src/main/kotlin/dev/healthlog/android/screens/visits/VisitDetailScreen.kt	ported	charts	visit	
+HealthLog/Screens/Visits/VisitDraft.swift	a7572be1177891c0	1.8.0	feature/charts/src/main/kotlin/dev/healthlog/android/screens/visits/VisitDraft.kt	ported	charts		
+HealthLog/Screens/Visits/VisitLinksSection.swift	0d1464e2039e6fac	1.8.0	feature/charts/src/main/kotlin/dev/healthlog/android/screens/visits/VisitLinksSection.kt	ported	charts	visit-links	
+HealthLog/Screens/Visits/VisitQuestionsCard.swift	dc643a99ed64f850	1.8.0	feature/charts/src/main/kotlin/dev/healthlog/android/screens/visits/VisitQuestionsCard.kt	ported	charts	visit	
+HealthLog/Screens/Visits/VisitSheet.swift	7b2d49b2df925522	1.8.0	feature/charts/src/main/kotlin/dev/healthlog/android/screens/visits/VisitSheet.kt	ported	charts	visit-new	
+HealthLog/Screens/Visits/VisitSuggestionPicker.swift	ab08251ec3ff7762	1.8.0	feature/charts/src/main/kotlin/dev/healthlog/android/screens/visits/VisitSuggestionPicker.kt	adapter	charts		one row of suggestions for the visit and for the panel of a laboratory value
+HealthLog/Screens/Visits/VisitsPresentation.swift	6f77b44e3380b62d	1.8.0	feature/charts/src/main/kotlin/dev/healthlog/android/screens/visits/VisitsPresentation.kt	ported	charts		
+HealthLog/Screens/Visits/VisitsScreen.swift	4be0e3c9c82e40e5	1.8.0	feature/charts/src/main/kotlin/dev/healthlog/android/screens/visits/VisitsScreen.kt	ported	charts	visits	
 HealthLog/Services/AI/BYO/BYOProviderID.swift	0cc66a4eb901703a	1.8.0	core/src/main/kotlin/dev/healthlog/android/services/ai/BYOProviderID.kt	ported			
 HealthLog/Services/AI/CoachChatStore.swift	843bbc75033afe6f	1.8.0	data/src/main/kotlin/dev/healthlog/android/services/ai/CoachChatStore.kt	adapter	data		the open conversation in one sealed file instead of a table
 HealthLog/Services/AI/CoachComposer.swift	3cfeefd8e839e236	1.8.0	core/src/main/kotlin/dev/healthlog/android/services/ai/CoachComposer.kt	ported	core		

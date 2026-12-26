@@ -1,0 +1,44 @@
+# englishDark
+0 0 402 874	id=visits.detail role=other
+148 358 105 20	role=staticText label=Couldn’t load heading=True
+32 386 338 38	role=staticText label=Something went wrong while loading. Check your connection and try again.
+41 436 320 48	id=async.list.error.retry role=button label=Try again actionable=True
+179 74 45 20	role=staticText label=Visits heading=True
+16 62 44 44	id=BackButton role=button label=Back actionable=True
+148 358 105 20	text=Couldn’t load lines=1
+32 386 338 38	text=Something went wrong while loading. Check your connection and try again. lines=2
+177 450 74 20	text=Try again lines=1
+179 74 45 20	text=Visits lines=1
+# germanLargestFont
+0 0 402 874	id=visits.detail role=other
+79 300 245 35	role=staticText label=Konnte nicht laden heading=True
+32 342 338 140	role=staticText label=Beim Laden ist etwas schiefgelaufen. Prüfe deine Verbindung und versuche es erneut.
+41 495 320 48	id=async.list.error.retry role=button label=Erneut versuchen actionable=True
+168 74 65 20	role=staticText label=Termine heading=True
+16 62 44 44	id=BackButton role=button label=Zurück actionable=True
+79 300 245 35	text=Konnte nicht laden lines=1
+32 342 338 140	text=Beim Laden ist etwas schiefgelaufen. Prüfe deine Verbindung und versuche es erneut. lines=4
+105 501 231 35	text=Erneut versuchen lines=1
+168 74 65 20	text=Termine lines=1
+# germanLight
+0 0 402 874	id=visits.detail role=other
+127 358 147 20	role=staticText label=Konnte nicht laden heading=True
+32 386 338 38	role=staticText label=Beim Laden ist etwas schiefgelaufen. Prüfe deine Verbindung und versuche es erneut.
+41 436 320 48	id=async.list.error.retry role=button label=Erneut versuchen actionable=True
+168 74 65 20	role=staticText label=Termine heading=True
+16 62 44 44	id=BackButton role=button label=Zurück actionable=True
+127 358 147 20	text=Konnte nicht laden lines=1
+32 386 338 38	text=Beim Laden ist etwas schiefgelaufen. Prüfe deine Verbindung und versuche es erneut. lines=2
+144 450 140 20	text=Erneut versuchen lines=1
+168 74 65 20	text=Termine lines=1
+# koreanLight
+0 0 402 874	id=visits.detail role=other
+152 354 98 25	role=staticText label=불러오지 못함 heading=True
+32 387 338 42	role=staticText label=불러오는 중에 문제가 발생했어요. 연결을 확인하고 다시 시도해 주세요.
+41 441 320 48	id=async.list.error.retry role=button label=다시 시도 actionable=True
+185 71 32 25	role=staticText label=진료 heading=True
+16 62 44 44	id=BackButton role=button label=뒤로 actionable=True
+152 354 98 25	text=불러오지 못함 lines=1
+32 387 338 42	text=불러오는 중에 문제가 발생했어요. 연결을 확인하고 다시 시도해 주세요. lines=2
+181 452 67 25	text=다시 시도 lines=1
+185 71 32 25	text=진료 lines=1

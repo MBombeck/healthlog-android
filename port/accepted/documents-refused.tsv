@@ -1,0 +1,124 @@
+# englishDark
+0 0 402 874	id=documents.screen role=other
+0 0 402 874	id=documents.list role=other
+56 140 318 20	role=textField label=Search actionable=True
+32 196 338 44	id=documents.outcome.banner role=other
+51 211 282 14	role=staticText label=That didn't work just now. Try again later.
+337 196 33 44	role=button label=Hide actionable=True
+32 281 338 25	role=other label=81.1 MB of 95.4 MB used
+32 348 338 44	id=documents.list.row role=button label=Laborbericht, scan-d5.pdf, Nov 18, 2026, 180 KB actionable=True actions=['Delete', 'Share']
+32 408 338 44	id=documents.list.row role=button label=Befund Knie, scan-d1.pdf, Nov 12, 2026, 180 KB actionable=True actions=['Delete', 'Share']
+32 468 338 44	id=documents.list.row role=button label=Bericht der Orthopädie mit Verlauf seit dem Frühjahr und Empfehlung zur Physiotherapie, scan-d4.pdf, Oct 2, 2026, 180 KB actionable=True actions=['Delete', 'Share']
+32 528 338 44	id=documents.list.row role=button label=scan-d6.pdf, May 1, 2024, 180 KB actionable=True actions=['Delete', 'Share']
+16 580 370 44	id=documents.trash.link role=button label=Recently deleted (2) actionable=True
+156 74 91 20	role=staticText label=Documents heading=True
+16 62 44 44	id=BackButton role=button label=Back actionable=True
+298 62 44 44	id=documents.toolbar.filter role=button label=Filter documents actionable=True
+342 62 44 44	id=documents.toolbar.upload role=button label=Upload actionable=True
+56 140 318 20	lines=1
+56 140 318 20	text=Search lines=1
+51 211 282 14	text=That didn't work just now. Try again later. lines=1
+337 209 33 18	text=Hide lines=1
+32 281 119 15	text=Storage almost full lines=1
+159 282 147 14	text=81.1 MB of 95.4 MB used lines=1
+70 353 91 18	text=Laborbericht lines=1
+70 373 195 14	text=scan-d5.pdf, Nov 18, 2026, 180 KB lines=1
+70 413 86 18	text=Befund Knie lines=1
+70 433 193 14	text=scan-d1.pdf, Nov 12, 2026, 180 KB lines=1
+70 473 300 18	text=Bericht der Orthopädie mit Verlauf seit dem Frühjahr und Empfehlung zur Physiotherapie lines=1
+70 493 188 14	text=scan-d4.pdf, Oct 2, 2026, 180 KB lines=1
+70 533 86 18	text=scan-d6.pdf lines=1
+70 553 115 14	text=May 1, 2024, 180 KB lines=1
+139 593 144 18	text=Recently deleted (2) lines=1
+156 74 91 20	text=Documents lines=1
+# germanLargestFont
+0 0 402 874	id=documents.screen role=other
+0 0 402 874	id=documents.list role=other
+70 133 304 35	role=textField label=Suchen actionable=True
+32 196 338 189	id=documents.outcome.banner role=other
+65 196 154 189	role=staticText label=Das hat gerade nicht geklappt. Versuch es später noch einmal.
+223 268 147 44	role=button label=Ausblenden actionable=True
+32 419 338 76	role=other label=81,1 MB von 95,4 MB belegt
+32 529 338 161	id=documents.list.row role=button label=Laborbericht, scan-d5.pdf, 18. Nov. 2026, 180 KB actionable=True actions=['Löschen', 'Teilen']
+32 706 338 161	id=documents.list.row role=button label=Befund Knie, scan-d1.pdf, 12. Nov. 2026, 180 KB actionable=True actions=['Löschen', 'Teilen']
+155 74 91 20	role=staticText label=Dokumente heading=True
+16 62 44 44	id=BackButton role=button label=Zurück actionable=True
+298 62 44 44	id=documents.toolbar.filter role=button label=Dokumente filtern actionable=True
+342 62 44 44	id=documents.toolbar.upload role=button label=Hochladen actionable=True
+70 133 304 35	lines=1
+70 133 304 35	text=Suchen lines=1
+65 196 154 189	text=Das hat gerade nicht geklappt. Versuch es später noch einmal. lines=6
+223 274 147 32	text=Ausblenden lines=1
+32 419 195 30	text=Speicher fast voll lines=1
+32 456 304 29	text=81,1 MB von 95,4 MB belegt lines=1
+32 566 152 32	text=Laborbericht lines=1
+32 601 338 61	text=scan-d5.pdf, 18. Nov. 2026, 180 KB lines=2
+32 743 147 32	text=Befund Knie lines=1
+32 777 338 61	text=scan-d1.pdf, 12. Nov. 2026, 180 KB lines=2
+155 74 91 20	text=Dokumente lines=1
+# germanLight
+0 0 402 874	id=documents.screen role=other
+0 0 402 874	id=documents.list role=other
+56 140 318 20	role=textField label=Suchen actionable=True
+32 196 338 44	id=documents.outcome.banner role=other
+51 203 229 30	role=staticText label=Das hat gerade nicht geklappt. Versuch es später noch einmal.
+284 196 86 44	role=button label=Ausblenden actionable=True
+32 281 338 25	role=other label=81,1 MB von 95,4 MB belegt
+32 348 338 44	id=documents.list.row role=button label=Laborbericht, scan-d5.pdf, 18. Nov. 2026, 180 KB actionable=True actions=['Löschen', 'Teilen']
+32 408 338 44	id=documents.list.row role=button label=Befund Knie, scan-d1.pdf, 12. Nov. 2026, 180 KB actionable=True actions=['Löschen', 'Teilen']
+32 468 338 44	id=documents.list.row role=button label=Bericht der Orthopädie mit Verlauf seit dem Frühjahr und Empfehlung zur Physiotherapie, scan-d4.pdf, 2. Okt. 2026, 180 KB actionable=True actions=['Löschen', 'Teilen']
+32 528 338 44	id=documents.list.row role=button label=scan-d6.pdf, 1. Mai 2024, 180 KB actionable=True actions=['Löschen', 'Teilen']
+16 580 370 44	id=documents.trash.link role=button label=Zuletzt gelöscht (2) actionable=True
+155 74 91 20	role=staticText label=Dokumente heading=True
+16 62 44 44	id=BackButton role=button label=Zurück actionable=True
+298 62 44 44	id=documents.toolbar.filter role=button label=Dokumente filtern actionable=True
+342 62 44 44	id=documents.toolbar.upload role=button label=Hochladen actionable=True
+56 140 318 20	lines=1
+56 140 318 20	text=Suchen lines=1
+51 203 229 30	text=Das hat gerade nicht geklappt. Versuch es später noch einmal. lines=2
+284 209 86 18	text=Ausblenden lines=1
+32 281 110 15	text=Speicher fast voll lines=1
+150 282 164 14	text=81,1 MB von 95,4 MB belegt lines=1
+70 353 91 18	text=Laborbericht lines=1
+70 373 198 14	text=scan-d5.pdf, 18. Nov. 2026, 180 KB lines=1
+70 413 86 18	text=Befund Knie lines=1
+70 433 196 14	text=scan-d1.pdf, 12. Nov. 2026, 180 KB lines=1
+70 473 300 18	text=Bericht der Orthopädie mit Verlauf seit dem Frühjahr und Empfehlung zur Physiotherapie lines=1
+70 493 192 14	text=scan-d4.pdf, 2. Okt. 2026, 180 KB lines=1
+70 533 86 18	text=scan-d6.pdf lines=1
+70 553 111 14	text=1. Mai 2024, 180 KB lines=1
+141 593 139 18	text=Zuletzt gelöscht (2) lines=1
+155 74 91 20	text=Dokumente lines=1
+# koreanLight
+0 0 402 874	id=documents.screen role=other
+0 0 402 874	id=documents.list role=other
+56 138 318 25	role=textField label=검색 actionable=True
+32 196 338 44	id=documents.outcome.banner role=other
+51 209 274 18	role=staticText label=지금은 되지 않았어요. 나중에 다시 시도해 주세요.
+328 196 42 44	role=button label=숨기기 actionable=True
+32 279 338 29	role=other label=95.4 MB 중 81.1 MB 사용
+32 348 338 44	id=documents.list.row role=button label=Laborbericht, scan-d5.pdf, 2026년 11월 18일, 180 KB actionable=True actions=['삭제', '공유']
+32 408 338 44	id=documents.list.row role=button label=Befund Knie, scan-d1.pdf, 2026년 11월 12일, 180 KB actionable=True actions=['삭제', '공유']
+32 468 338 44	id=documents.list.row role=button label=Bericht der Orthopädie mit Verlauf seit dem Frühjahr und Empfehlung zur Physiotherapie, scan-d4.pdf, 2026년 10월 2일, 180 KB actionable=True actions=['삭제', '공유']
+32 528 338 44	id=documents.list.row role=button label=scan-d6.pdf, 2024년 5월 1일, 180 KB actionable=True actions=['삭제', '공유']
+16 580 370 44	id=documents.trash.link role=button label=최근 삭제됨 (2) actionable=True
+185 71 32 25	role=staticText label=문서 heading=True
+16 62 44 44	id=BackButton role=button label=뒤로 actionable=True
+298 62 44 44	id=documents.toolbar.filter role=button label=문서 필터 actionable=True
+342 62 44 44	id=documents.toolbar.upload role=button label=업로드 actionable=True
+56 138 318 25	lines=1
+56 138 318 25	text=검색 lines=1
+51 209 274 18	text=지금은 되지 않았어요. 나중에 다시 시도해 주세요. lines=1
+328 207 42 22	text=숨기기 lines=1
+32 279 133 19	text=저장 공간이 거의 찼어요 lines=1
+173 280 142 18	text=95.4 MB 중 81.1 MB 사용 lines=1
+70 351 91 18	text=Laborbericht lines=1
+70 371 213 18	text=scan-d5.pdf, 2026년 11월 18일, 180 KB lines=1
+70 411 86 18	text=Befund Knie lines=1
+70 431 211 18	text=scan-d1.pdf, 2026년 11월 12일, 180 KB lines=1
+70 471 300 18	text=Bericht der Orthopädie mit Verlauf seit dem Frühjahr und Empfehlung zur Physiotherapie lines=1
+70 491 211 18	text=scan-d4.pdf, 2026년 10월 2일, 180 KB lines=1
+70 531 86 18	text=scan-d6.pdf lines=1
+70 551 128 18	text=2024년 5월 1일, 180 KB lines=1
+162 591 97 22	text=최근 삭제됨 (2) lines=1
+185 71 32 25	text=문서 lines=1

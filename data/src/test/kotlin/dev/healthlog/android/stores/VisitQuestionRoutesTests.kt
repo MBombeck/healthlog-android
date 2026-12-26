@@ -227,14 +227,13 @@ class VisitQuestionRoutesTests : StoreTest() {
     @Test
     fun `a question that arrived although its answer was lost is not shown twice`() = onMain {
         val store = store()
-        // Whether it was done, nobody can tell from this one.
-        write = { Answer(502, "") }
+        write = { Answer.lost }
         assertTrue(store.editQuestions(VisitQuestionEdit.Add("C"), `for` = "v"))
         assertEquals(listOf("A", "B", "C"), store.questions().map { it.text })
         detail = visit("""{"id":"c","text":"C","done":false}""")
         store.refresh("v")
-        val unconfirmed = visits.unsentQuestions("v").single().mayHaveArrived
-        assertEquals(if (unconfirmed) listOf("c") else listOf("c", null), store.questions().map { it.id })
+        assertTrue(visits.unsentQuestions("v").single().mayHaveArrived)
+        assertEquals(listOf("c"), store.questions().map { it.id })
     }
 
     @Test

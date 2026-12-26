@@ -1,0 +1,32 @@
+# englishDark
+0 0 402 874	id=visits.detail role=other
+16 350 370 99	id=visits.detail.notFound role=other
+92 413 218 20	role=staticText label=This visit is no longer there. heading=True
+179 74 45 20	role=staticText label=Visits heading=True
+16 62 44 44	id=BackButton role=button label=Back actionable=True
+92 413 218 20	text=This visit is no longer there. lines=1
+179 74 45 20	text=Visits lines=1
+# germanLargestFont
+0 0 402 874	id=visits.detail role=other
+16 324 370 151	id=visits.detail.notFound role=other
+32 387 338 72	role=staticText label=Dieser Termin ist nicht mehr da. heading=True
+168 74 65 20	role=staticText label=Termine heading=True
+16 62 44 44	id=BackButton role=button label=Zurück actionable=True
+32 387 338 72	text=Dieser Termin ist nicht mehr da. lines=2
+168 74 65 20	text=Termine lines=1
+# germanLight
+0 0 402 874	id=visits.detail role=other
+16 350 370 99	id=visits.detail.notFound role=other
+76 413 251 20	role=staticText label=Dieser Termin ist nicht mehr da. heading=True
+168 74 65 20	role=staticText label=Termine heading=True
+16 62 44 44	id=BackButton role=button label=Zurück actionable=True
+76 413 251 20	text=Dieser Termin ist nicht mehr da. lines=1
+168 74 65 20	text=Termine lines=1
+# koreanLight
+0 0 402 874	id=visits.detail role=other
+16 348 370 104	id=visits.detail.notFound role=other
+95 410 213 25	role=staticText label=이 진료 기록이 더 이상 없어요. heading=True
+185 71 32 25	role=staticText label=진료 heading=True
+16 62 44 44	id=BackButton role=button label=뒤로 actionable=True
+95 410 213 25	text=이 진료 기록이 더 이상 없어요. lines=1
+185 71 32 25	text=진료 lines=1

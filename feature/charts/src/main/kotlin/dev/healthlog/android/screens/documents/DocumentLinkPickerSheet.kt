@@ -60,7 +60,7 @@ fun DocumentLinkPickerSheet(container: AppContainer, episodeId: String, onChange
                 else -> Section {
                     for (document in picker.documents) {
                         key(document.id) {
-                            DocumentLinkRow(document, container.documentsStore, picker.isLinked(document), document.id in picker.busyIds) { Task { if (picker.toggle(document, query)) onChange() } }
+                            DocumentLinkRow(document, container.documentsStore, picker.isLinked(document), document.id in picker.busyIds, Modifier.testTag("documents.linkPicker.row")) { Task { if (picker.toggle(document, query)) onChange() } }
                         }
                     }
                 }
@@ -118,9 +118,10 @@ internal class DocumentLinkPicker(private val repo: DocumentsRepository, private
     }
 }
 
+/** A document to link: its picture, its name and day, and a mark once it is linked. */
 @Composable
-private fun DocumentLinkRow(document: InboundDocument, store: DocumentsStore, isLinked: Boolean, isBusy: Boolean, toggle: () -> Unit) =
-    HLRowButton(toggle, Modifier.testTag("documents.linkPicker.row").semantics { selected = isLinked }) {
+internal fun DocumentLinkRow(document: InboundDocument, store: DocumentsStore, isLinked: Boolean, isBusy: Boolean = false, modifier: Modifier = Modifier, toggle: () -> Unit) =
+    HLRowButton(toggle, modifier.semantics { selected = isLinked }) {
         HLRowLayout(
             DocumentRowContent.title(document), subtitle = DocumentFormat.mediumDate(document.displayDate), leading = { DocumentRowSymbol(document, store) },
             trailing = {
@@ -130,3 +131,4 @@ private fun DocumentLinkRow(document: InboundDocument, store: DocumentsStore, is
     }
 
 // inlined: debounce: the effect of the search
+// inlined: documents_card_untitled: DocumentComponents

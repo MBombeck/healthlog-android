@@ -8,9 +8,9 @@ import androidx.compose.foundation.layout.width
 import dev.healthlog.android.models.of
 import dev.healthlog.android.screens.labs.LabScanPDF
 import dev.healthlog.android.screens.labs.LabScanPage
+import dev.healthlog.android.util.rounded
 import java.io.ByteArrayOutputStream
 import java.nio.ByteBuffer
-import kotlin.math.roundToInt
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
@@ -52,7 +52,7 @@ object DocumentImageEncoder {
         val longest = maxOf(of.width, of.height)
         if (longest <= maxEdge) return of
         val factor = maxEdge.toDouble() / longest
-        return android.util.Size((of.width * factor).roundToInt(), (of.height * factor).roundToInt())
+        return android.util.Size((of.width * factor).rounded().toInt(), (of.height * factor).rounded().toInt())
     }
 }
 

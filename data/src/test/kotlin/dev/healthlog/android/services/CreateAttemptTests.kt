@@ -1,0 +1,75 @@
+package dev.healthlog.android.services
+
+import dev.healthlog.android.util.HLError
+import dev.healthlog.android.util.HLError.Underlying
+import kotlinx.coroutines.runBlocking
+import org.junit.Assert.assertEquals
+import org.junit.Assert.assertFalse
+import org.junit.Assert.assertNotEquals
+import org.junit.Test
+
+/** From `VisitRetryTests.swift`: the rule behind every new record's second try, without a server. */
+class CreateAttemptTests {
+    private class Try(val sent: MutableList<String> = mutableListOf(), val keys: MutableList<String> = mutableListOf(), var landed: Boolean = false)
+
+    /** Saves [body] once; [failure] is how a request goes wrong. */
+    private fun send(body: String, attempt: CreateAttempt<String>, failure: (String) -> HLError? = { null }): Try = runBlocking {
+        val out = Try()
+        try {
+            attempt.send(body) { sent, key ->
+                out.sent += sent
+                out.keys += key.raw
+                failure(sent)?.let { throw it }
+            }
+            out.landed = true
+        } catch (_: HLError) {
+        }
+        out
+    }
+
+    @Test
+    fun `the same body goes out again under the same key`() {
+        val attempt = CreateAttempt<String>()
+        val first = send("a", attempt) { HLError.Network(Underlying.Timeout) }
+        val second = send("a", attempt)
+        assertEquals(listOf("a"), second.sent)
+        assertEquals(first.keys, second.keys)
+        assertEquals("a", attempt.filed)
+    }
+
+    @Test
+    fun `a refused body is settled, and the next one goes out alone under a key of its own`() {
+        val attempt = CreateAttempt<String>()
+        val first = send("a", attempt) { HLError.Server(422, code = null, message = "") }
+        val second = send("b", attempt)
+        assertEquals(listOf("b"), second.sent)
+        assertNotEquals(first.keys, second.keys)
+        assertEquals("b", attempt.filed)
+    }
+
+    @Test
+    fun `an earlier body the server now refuses was never filed, so the new one follows at once`() {
+        val attempt = CreateAttempt<String>()
+        val first = send("a", attempt) { HLError.Network(Underlying.ConnectionLost) }
+        val second = send("b", attempt) { if (it == "a") HLError.Server(404, code = null, message = "") else null }
+        assertEquals(listOf("a", "b"), second.sent)
+        assertEquals(first.keys.first(), second.keys.first())
+        assertNotEquals(first.keys.first(), second.keys.last())
+        assertEquals("b", attempt.filed)
+    }
+
+    @Test
+    fun `while nothing says whether it was filed, the first body waits`() {
+        val undecided = listOf(HLError.Offline, HLError.Unauthorized, HLError.RateLimited(null), HLError.IdempotencyReplayInFlight, HLError.Server(503, code = null, message = ""), HLError.Decoding(""))
+        for (error in undecided) {
+            val attempt = CreateAttempt<String>()
+            send("a", attempt) { HLError.Network(Underlying.Timeout) }
+            val second = send("b", attempt) { error }
+            assertEquals("$error", listOf("a"), second.sent)
+            assertFalse(second.landed)
+            assertEquals("a", attempt.unanswered)
+            assertEquals(listOf("a"), send("c", attempt).sent)
+            assertEquals("a", attempt.filed)
+        }
+    }
+}

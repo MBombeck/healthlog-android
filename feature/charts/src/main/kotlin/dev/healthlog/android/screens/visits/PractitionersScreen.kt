@@ -187,3 +187,5 @@ fun PractitionerPickerRow(container: AppContainer, title: String, selected: () -
 }
 
 // inlined: PractitionerRowActions, emptySection, actions, namesChanged: PractitionersList and EntryRow
+// inlined: selection: PractitionerChoice
+// inlined: HLAsyncListErrorRow, hlFreeAreaListRow: above, HlStateFreeArea

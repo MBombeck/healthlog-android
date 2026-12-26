@@ -207,3 +207,4 @@ private fun PdfPage(pages: DocumentPdfPages, index: Int, width: Dp, size: Size) 
 // omitted: followsPageHeight, pageShare: the page beside the list of an iPad
 // inlined: PDFKitView, isReadablePDF, pdfView: DocumentPdfPages
 // inlined: loadingBox, imageView, attachmentBox, failedBox: DocumentPreviewView
+// inlined: makeUIView, updateUIView: DocumentPdfPages

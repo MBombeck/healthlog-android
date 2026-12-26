@@ -3,10 +3,12 @@ package dev.healthlog.android.screens.documents
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.IntrinsicSize
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyListScope
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
@@ -35,6 +37,7 @@ import dev.healthlog.android.designsystem.HLColor
 import dev.healthlog.android.designsystem.HLDeleteAction
 import dev.healthlog.android.designsystem.HLEmptyState
 import dev.healthlog.android.designsystem.HLInlineProgress
+import dev.healthlog.android.designsystem.HLLayout
 import dev.healthlog.android.designsystem.HLLazyBlock
 import dev.healthlog.android.designsystem.HLLazyPage
 import dev.healthlog.android.designsystem.HLLinkButton
@@ -212,7 +215,7 @@ private fun DocumentsListState.pageActions(): HLTabHeaderActions {
 private fun DocumentsList(state: DocumentsListState, container: AppContainer, open: (Any) -> Unit) = HlPullToRefresh(action = { state.store.load() }) {
     val store = state.store
     HLLazyPage(Modifier.testTag("documents.list")) {
-        item(key = "search") { HLLazyBlock { HLSearchField(localizedString("documents.filter.searchPrompt"), state.searchText, { state.searchText = it }) } }
+        item(key = "search") { HLLazyBlock(Modifier.padding(bottom = HLLayout.cardGap)) { HLSearchField(localizedString("documents.filter.searchPrompt"), state.searchText, { state.searchText = it }) } }
         when (val phase = state.phase) {
             HLLoadPhase.Loading -> item(key = "loading") {
                 HLLazyBlock {
@@ -237,12 +240,12 @@ private fun DocumentsList(state: DocumentsListState, container: AppContainer, op
 private fun LazyListScope.loadedRows(state: DocumentsListState, container: AppContainer, open: (Any) -> Unit) {
     val store = state.store
     uploadProgress(state)
-    store.lastError?.let { message -> item(key = "outcome") { HLLazyBlock { Section { DocumentOutcomeBanner(message, "documents.outcome.banner", store::acknowledgeOutcome) } } } }
-    store.usage?.takeIf { it.usedFraction >= DocumentUsageBar.nearFull }?.let { item(key = "usage") { HLLazyBlock { Section { DocumentUsageBar(it) } } } }
+    store.lastError?.let { message -> item(key = "outcome") { HLLazyBlock(Modifier.padding(bottom = HLLayout.cardGap)) { Section { DocumentOutcomeBanner(message, "documents.outcome.banner", store::acknowledgeOutcome) } } } }
+    store.usage?.takeIf { it.usedFraction >= DocumentUsageBar.nearFull }?.let { item(key = "usage") { HLLazyBlock(Modifier.padding(bottom = HLLayout.cardGap)) { Section { DocumentUsageBar(it) } } } }
     if (state.isGuardianOfManagedProfile) {
-        item(key = "managed") { HLLazyBlock { ManagedProfileDocumentSettingsSection(remember(container) { RecordSettingsRepository(container.api) }) } }
+        item(key = "managed") { HLLazyBlock(Modifier.padding(bottom = HLLayout.cardGap)) { ManagedProfileDocumentSettingsSection(remember(container) { RecordSettingsRepository(container.api) }) } }
     }
-    if (store.filter.isActive) item(key = "filtered") { HLLazyBlock { Section { ActiveFilterRow(state::clearFilter) } } }
+    if (store.filter.isActive) item(key = "filtered") { HLLazyBlock(Modifier.padding(bottom = HLLayout.cardGap)) { Section { ActiveFilterRow(state::clearFilter) } } }
     hlSection(store.documents, key = { it.id }) { document -> DocumentListRow(document, state, open) }
     if (store.nextCursor != null) {
         // The last row asks for the next page by itself.
@@ -258,7 +261,7 @@ private fun DocumentListRow(document: InboundDocument, state: DocumentsListState
     val context = LocalContext.current
     val isSelected = store.isSelected(document.id)
     if (state.selectionMode) {
-        HLRowButton({ store.toggleSelection(document.id) }, Modifier.semantics { selected = isSelected }) {
+        HLRowButton({ store.toggleSelection(document.id) }, Modifier.testTag("documents.list.row").semantics { selected = isSelected }) {
             DocumentCardRow(document, store, selectionMode = true, isSelected, isHighlighted = store.highlightedDocumentId == document.id)
         }
         return
@@ -274,7 +277,7 @@ private fun DocumentListRow(document: InboundDocument, state: DocumentsListState
 private fun LazyListScope.uploadProgress(state: DocumentsListState) {
     if (!state.intake.isUploading) return
     item(key = "uploading") {
-        HLLazyBlock { Section { Box(Modifier.fillMaxWidth(), Alignment.Center) { HLInlineProgress(localizedString("documents.upload.uploading"), Modifier.testTag("documents.drop.uploading")) } } }
+        HLLazyBlock(Modifier.padding(bottom = HLLayout.cardGap)) { Section { Box(Modifier.fillMaxWidth(), Alignment.Center) { HLInlineProgress(localizedString("documents.upload.uploading"), Modifier.testTag("documents.drop.uploading")) } } }
     }
 }
 
@@ -285,14 +288,14 @@ internal fun DocumentOutcomeBanner(message: String, identifier: String, dismiss:
 ) {
     Image("exclamationmark.triangle.fill", Modifier.clearAndSetSemantics {}, Font.hlCaption, HLColor.statusBad)
     Text(message, Modifier.weight(1f), font = Font.hlCaption, foregroundStyle = HLText.primary)
-    HLLinkButton(localizedString("documents.outcome.dismiss"), alignment = HLLinkButton.Alignment.leading, action = dismiss)
+    HLLinkButton(localizedString("documents.outcome.dismiss"), Modifier.width(IntrinsicSize.Max), alignment = HLLinkButton.Alignment.leading, action = dismiss)
 }
 
 @Composable
 private fun ActiveFilterRow(clear: () -> Unit) = Row(Modifier.fillMaxWidth().testTag("documents.filter.active"), Arrangement.spacedBy(HLSpace.xs), Alignment.CenterVertically) {
     Image("line.3.horizontal.decrease.circle.fill", Modifier.clearAndSetSemantics {}, HLTextRole.rowSubtitle.font, HLText.secondary)
     Text(localizedString("documents.filter.activeLabel"), HLTextRole.rowSubtitle, Modifier.weight(1f))
-    HLLinkButton(localizedString("documents.filter.clear"), alignment = HLLinkButton.Alignment.leading, action = clear)
+    HLLinkButton(localizedString("documents.filter.clear"), Modifier.width(IntrinsicSize.Max), alignment = HLLinkButton.Alignment.leading, action = clear)
 }
 
 @Composable
@@ -358,3 +361,8 @@ fun DocumentsDestinations(route: Any, container: AppContainer, path: SnapshotSta
 // inlined: isImportingDrop, failedDrop, dropFinished, explainFailedDrop, uploadSheetClosed, dropProgress: DocumentIntake and uploadProgress
 // inlined: enabledBody, listBody, bulkBar, onAppear, deleteRow, debounceSearch, startProcessingPollIfNeeded: above
 // inlined: DocumentsScreenFactory: the store always stands in the container
+// omitted: DocumentPagePresented: the page beside the list of an iPad
+// omitted: SectionRootHeader, hlSectionRootTitle, hlCenteredOnReadableWidth: the heading and the width of a page that is a tab of a side bar
+// inlined: HLAsyncListScreen, hlFreeAreaListRow, HLSpace.lg 0 of 4: the phases above and HLLazyBlock with its margin
+// inlined: HLSpace.xs 2 of 6: the gap of the filter row is that of its chips
+// inlined: documents_detail_downloaderror: DocumentDetailScreen+Bar

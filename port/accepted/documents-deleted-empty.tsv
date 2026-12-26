@@ -1,0 +1,24 @@
+# englishDark
+92 413 218 20	role=staticText label=Nothing in Recently deleted heading=True
+135 74 133 20	role=staticText label=Recently deleted heading=True
+16 62 44 44	id=BackButton role=button label=Back actionable=True
+92 413 218 20	text=Nothing in Recently deleted lines=1
+135 74 133 20	text=Recently deleted lines=1
+# germanLargestFont
+32 387 338 72	role=staticText label=Nichts unter Zuletzt gelöscht heading=True
+137 74 128 20	role=staticText label=Zuletzt gelöscht heading=True
+16 62 44 44	id=BackButton role=button label=Zurück actionable=True
+32 387 338 72	text=Nichts unter Zuletzt gelöscht lines=2
+137 74 128 20	text=Zuletzt gelöscht lines=1
+# germanLight
+87 413 229 20	role=staticText label=Nichts unter Zuletzt gelöscht heading=True
+137 74 128 20	role=staticText label=Zuletzt gelöscht heading=True
+16 62 44 44	id=BackButton role=button label=Zurück actionable=True
+87 413 229 20	text=Nichts unter Zuletzt gelöscht lines=1
+137 74 128 20	text=Zuletzt gelöscht lines=1
+# koreanLight
+109 411 184 25	role=staticText label=최근 삭제됨이 비어 있어요 heading=True
+160 71 83 25	role=staticText label=최근 삭제됨 heading=True
+16 62 44 44	id=BackButton role=button label=뒤로 actionable=True
+109 411 184 25	text=최근 삭제됨이 비어 있어요 lines=1
+160 71 83 25	text=최근 삭제됨 lines=1

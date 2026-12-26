@@ -1,0 +1,120 @@
+# englishDark
+16 12 91 15	id=sharing.unified.summary role=staticText label=2 of 6 selected
+16 39 354 30	role=staticText label=1 saved entry no longer exists on this server and was removed.\nOld part
+16 82 181 48	id=sharing.unified.clear role=button label=Clear selection actionable=True
+205 82 181 48	id=sharing.unified.selectAll role=button label=Select everything actionable=True
+16 142 370 44	id=sharing.unified.disclose role=button label=Choose individually actionable=True
+16 198 370 44	id=sharing.unified.leaf.WEIGHT role=button label=Weight actionable=True selected=True
+16 246 370 44	id=sharing.unified.leaf.BLOOD_PRESSURE_SYS role=button label=Blood pressure sys. actionable=True
+16 294 370 44	id=sharing.unified.leaf.LAB_RESULTS role=button label=Lab results actionable=True selected=True
+16 342 370 44	id=sharing.unified.leaf.MEDICATION_LIST role=button label=Medication list actionable=True
+16 390 370 44	id=sharing.unified.leaf.SLEEP_DIARY_EXTENDED role=button label=Ausführliches Schlaftagebuch mit allen Nächten des Zeitraums actionable=True
+16 438 370 44	id=sharing.unified.leaf.NEW_PART role=button label=New part actionable=True
+16 498 370 165	id=healthExport.disclaimer role=other
+32 514 338 18	role=staticText label=Not a medical device heading=True
+32 556 338 30	role=staticText label=Informational export to share with your doctor. Not a certified medical document and not for diagnostic use.
+32 602 338 44	id=export.disclaimer.sourcesLink role=button label=Medical sources & references actionable=True
+16 12 91 15	text=2 of 6 selected lines=1
+16 39 354 30	text=1 saved entry no longer exists on this server and was removed.\nOld part lines=2
+47 96 118 20	text=Clear selection lines=1
+226 96 139 20	text=Select everything lines=1
+16 155 137 18	text=Choose individually lines=1
+52 211 50 18	text=Weight lines=1
+52 259 138 18	text=Blood pressure sys. lines=1
+52 307 78 18	text=Lab results lines=1
+52 355 103 18	text=Medication list lines=1
+52 403 334 18	text=Ausführliches Schlaftagebuch mit allen Nächten des Zeitraums lines=1
+52 451 65 18	text=New part lines=1
+32 514 338 18	text=Not a medical device lines=1
+32 556 338 30	text=Informational export to share with your doctor. Not a certified medical document and not for diagnostic use. lines=2
+32 615 209 18	text=Medical sources & references lines=1
+# germanLargestFont
+16 12 210 30	id=sharing.unified.summary role=staticText label=2 von 6 ausgewählt
+16 54 370 125	role=staticText label=1 gespeicherten Eintrag gibt es auf diesem Server nicht mehr, er wurde entfernt.\nOld part
+16 190 370 48	id=sharing.unified.selectAll role=button label=Alles auswählen actionable=True
+16 246 370 48	id=sharing.unified.clear role=button label=Auswahl leeren actionable=True
+16 306 370 44	id=sharing.unified.disclose role=button label=Einzeln auswählen actionable=True
+16 362 370 44	id=sharing.unified.leaf.WEIGHT role=button label=Gewicht actionable=True selected=True
+16 410 370 44	id=sharing.unified.leaf.BLOOD_PRESSURE_SYS role=button label=Blutdruck sys. actionable=True
+16 458 370 44	id=sharing.unified.leaf.LAB_RESULTS role=button label=Laborwerte actionable=True selected=True
+16 506 370 44	id=sharing.unified.leaf.MEDICATION_LIST role=button label=Medikamentenliste actionable=True
+16 554 370 104	id=sharing.unified.leaf.SLEEP_DIARY_EXTENDED role=button label=Ausführliches Schlaftagebuch mit allen Nächten des Zeitraums actionable=True
+16 663 370 44	id=sharing.unified.leaf.NEW_PART role=button label=New part actionable=True
+16 723 370 398	id=healthExport.disclaimer role=other
+32 739 338 68	role=staticText label=Kein medizinisches Hilfsmittel heading=True
+32 831 338 189	role=staticText label=Informativer Export zum Teilen mit deiner Ärztin oder deinem Arzt. Kein zertifiziertes medizinisches Dokument und nicht für die Diagnosestellung bestimmt.
+32 1036 338 68	id=export.disclaimer.sourcesLink role=button label=Medizinische Quellen & Referenzen actionable=True
+16 12 210 30	text=2 von 6 ausgewählt lines=1
+16 54 370 125	text=1 gespeicherten Eintrag gibt es auf diesem Server nicht mehr, er wurde entfernt.\nOld part lines=4
+95 197 212 35	text=Alles auswählen lines=1
+101 253 201 35	text=Auswahl leeren lines=1
+16 312 221 32	text=Einzeln auswählen lines=1
+68 368 99 32	text=Gewicht lines=1
+68 416 169 32	text=Blutdruck sys. lines=1
+68 464 137 32	text=Laborwerte lines=1
+68 512 227 32	text=Medikamentenliste lines=1
+68 554 318 104	text=Ausführliches Schlaftagebuch mit allen Nächten des Zeitraums lines=3
+68 669 109 32	text=New part lines=1
+32 739 338 68	text=Kein medizinisches Hilfsmittel lines=2
+32 831 338 189	text=Informativer Export zum Teilen mit deiner Ärztin oder deinem Arzt. Kein zertifiziertes medizinisches Dokument und nicht für die Diagnosestellung bestimmt. lines=6
+32 1036 307 68	text=Medizinische Quellen & Referenzen lines=2
+# germanLight
+16 12 118 15	id=sharing.unified.summary role=staticText label=2 von 6 ausgewählt
+16 39 370 46	role=staticText label=1 gespeicherten Eintrag gibt es auf diesem Server nicht mehr, er wurde entfernt.\nOld part
+16 98 181 48	id=sharing.unified.clear role=button label=Auswahl leeren actionable=True
+205 98 181 48	id=sharing.unified.selectAll role=button label=Alles auswählen actionable=True
+16 158 370 44	id=sharing.unified.disclose role=button label=Einzeln auswählen actionable=True
+16 214 370 44	id=sharing.unified.leaf.WEIGHT role=button label=Gewicht actionable=True selected=True
+16 262 370 44	id=sharing.unified.leaf.BLOOD_PRESSURE_SYS role=button label=Blutdruck sys. actionable=True
+16 310 370 44	id=sharing.unified.leaf.LAB_RESULTS role=button label=Laborwerte actionable=True selected=True
+16 358 370 44	id=sharing.unified.leaf.MEDICATION_LIST role=button label=Medikamentenliste actionable=True
+16 406 370 44	id=sharing.unified.leaf.SLEEP_DIARY_EXTENDED role=button label=Ausführliches Schlaftagebuch mit allen Nächten des Zeitraums actionable=True
+16 454 370 44	id=sharing.unified.leaf.NEW_PART role=button label=New part actionable=True
+16 514 370 181	id=healthExport.disclaimer role=other
+32 530 338 18	role=staticText label=Kein medizinisches Hilfsmittel heading=True
+32 572 338 46	role=staticText label=Informativer Export zum Teilen mit deiner Ärztin oder deinem Arzt. Kein zertifiziertes medizinisches Dokument und nicht für die Diagnosestellung bestimmt.
+32 634 338 44	id=export.disclaimer.sourcesLink role=button label=Medizinische Quellen & Referenzen actionable=True
+16 12 118 15	text=2 von 6 ausgewählt lines=1
+16 39 370 46	text=1 gespeicherten Eintrag gibt es auf diesem Server nicht mehr, er wurde entfernt.\nOld part lines=3
+46 112 122 20	text=Auswahl leeren lines=1
+231 112 129 20	text=Alles auswählen lines=1
+16 171 130 18	text=Einzeln auswählen lines=1
+52 227 58 18	text=Gewicht lines=1
+52 275 100 18	text=Blutdruck sys. lines=1
+52 323 81 18	text=Laborwerte lines=1
+52 371 134 18	text=Medikamentenliste lines=1
+52 419 334 18	text=Ausführliches Schlaftagebuch mit allen Nächten des Zeitraums lines=1
+52 467 65 18	text=New part lines=1
+32 530 338 18	text=Kein medizinisches Hilfsmittel lines=1
+32 572 338 46	text=Informativer Export zum Teilen mit deiner Ärztin oder deinem Arzt. Kein zertifiziertes medizinisches Dokument und nicht für die Diagnosestellung bestimmt. lines=3
+32 647 248 18	text=Medizinische Quellen & Referenzen lines=1
+# koreanLight
+16 12 100 19	id=sharing.unified.summary role=staticText label=6개 중 2개 선택됨
+16 43 282 34	role=staticText label=저장된 항목 1개가 이 서버에 더 이상 없어서 제거됐어요.\nOld part
+16 89 181 48	id=sharing.unified.clear role=button label=선택 해제 actionable=True
+205 89 181 48	id=sharing.unified.selectAll role=button label=전체 선택 actionable=True
+16 149 370 44	id=sharing.unified.disclose role=button label=개별 선택 actionable=True
+16 205 370 44	id=sharing.unified.leaf.WEIGHT role=button label=체중 actionable=True selected=True
+16 253 370 44	id=sharing.unified.leaf.BLOOD_PRESSURE_SYS role=button label=수축기 혈압 actionable=True
+16 301 370 44	id=sharing.unified.leaf.LAB_RESULTS role=button label=검사 결과 actionable=True selected=True
+16 349 370 44	id=sharing.unified.leaf.MEDICATION_LIST role=button label=약 목록 actionable=True
+16 397 370 44	id=sharing.unified.leaf.SLEEP_DIARY_EXTENDED role=button label=Ausführliches Schlaftagebuch mit allen Nächten des Zeitraums actionable=True
+16 445 370 44	id=sharing.unified.leaf.NEW_PART role=button label=New part actionable=True
+16 505 370 172	id=healthExport.disclaimer role=other
+32 521 338 22	role=staticText label=의료기기 아님 heading=True
+32 567 338 34	role=staticText label=의사와 공유하기 위한 참고용 내보내기예요. 인증된 의료 문서가 아니며 진단 용도로 쓸 수 없어요.
+32 617 338 44	id=export.disclaimer.sourcesLink role=button label=의학 출처 및 참고 문헌 actionable=True
+16 12 100 19	text=6개 중 2개 선택됨 lines=1
+16 43 282 34	text=저장된 항목 1개가 이 서버에 더 이상 없어서 제거됐어요.\nOld part lines=2
+73 101 67 25	text=선택 해제 lines=1
+262 101 67 25	text=전체 선택 lines=1
+16 160 59 22	text=개별 선택 lines=1
+52 216 28 22	text=체중 lines=1
+52 264 73 22	text=수축기 혈압 lines=1
+52 312 59 22	text=검사 결과 lines=1
+52 360 46 22	text=약 목록 lines=1
+52 410 334 18	text=Ausführliches Schlaftagebuch mit allen Nächten des Zeitraums lines=1
+52 458 65 18	text=New part lines=1
+32 521 338 22	text=의료기기 아님 lines=1
+32 567 338 34	text=의사와 공유하기 위한 참고용 내보내기예요. 인증된 의료 문서가 아니며 진단 용도로 쓸 수 없어요. lines=2
+32 628 140 22	text=의학 출처 및 참고 문헌 lines=1

@@ -162,6 +162,7 @@ HealthLogTests/DesignSystem/HLToggleStyleTests.swift	HealthLog/DesignSystem/HLTo
 HealthLogTests/DesignSystem/HLToggleStyleY9Tests.swift	HealthLog/DesignSystem/HLToggleStyle.swift	1	open
 HealthLogTests/DesignSystem/HLValueFormatTests.swift	HealthLog/DesignSystem/HLValueFormat.swift	33	open
 HealthLogTests/DesignSystem/HeadingFitTests.swift	HealthLog/DesignSystem/HLRangeBand.swift	6	open
+HealthLogTests/DesignSystem/PageMarginsTests.swift	HealthLog/Screens/Documents/DocumentDetailScreen+Bar.swift	7	open
 HealthLogTests/DesignSystem/Phase8AccessibilityFoundationTests.swift	HealthLog/App/ForegroundCoordinator.swift	3	open
 HealthLogTests/DesignSystem/Phase8AccessibilityPolicyTests.swift	HealthLog/App/ForegroundCoordinator.swift	1	open
 HealthLogTests/DesignSystem/Phase8CelebrationSemanticsTests.swift	HealthLog/App/ForegroundCoordinator.swift	4	open
@@ -176,6 +177,8 @@ HealthLogTests/DesignSystem/TileActionSubjectTests.swift	HealthLog/Screens/Insig
 HealthLogTests/DesignSystem/TileFlowLayoutTests.swift	HealthLog/Screens/Insights/Sub/InsightsScoreHead.swift	15	open
 HealthLogTests/DesignSystem/TokensRegressionTests.swift	HealthLog/DesignSystem/HLTileActionButton.swift	19	open
 HealthLogTests/DesignSystem/WellnessGradientTests.swift	HealthLog/DesignSystem/Tokens.swift	9	open
+HealthLogTests/Documents/DocumentImageEncoderTests.swift	HealthLog/Screens/Documents/DocumentImageEncoder.swift	4	open
+HealthLogTests/Documents/DocumentTransferTests.swift	HealthLog/Screens/Documents/DocumentTransfer.swift	9	open
 HealthLogTests/FHIR/FHIRBundleReferenceIntegrityTests.swift	HealthLog/Models/ServerCapabilities.swift	6	open
 HealthLogTests/FHIR/FHIRServerCodeAlignmentTests.swift	HealthLog/Models/ServerCapabilities.swift	12	open
 HealthLogTests/FHIR/ServerFHIREverythingServiceTests.swift	HealthLog/FHIR/ServerFHIREverythingService.swift	7	transferred
@@ -462,6 +465,7 @@ HealthLogTests/Screens/Dashboard/DashboardStructureBuild7Tests.swift	HealthLog/M
 HealthLogTests/Screens/Dashboard/DashboardTileRemoveFromHomeTests.swift	HealthLog/Models/Dashboard.swift	3	open
 HealthLogTests/Screens/Dashboard/DashboardTileTargetResolverTests.swift	HealthLog/Screens/Dashboard/Tiles/DashboardTileTargetResolver.swift	14	transferred
 HealthLogTests/Screens/Dashboard/HLDashboardTileEmptyValueTests.swift	HealthLog/Screens/Dashboard/Tiles/HLDashboardTile.swift	3	open
+HealthLogTests/Screens/Dashboard/PageColumnsReadingOrderTests.swift	HealthLog/Screens/Documents/DocumentDetailScreen+Bar.swift	1	open
 HealthLogTests/Screens/Dashboard/WeightTrendServerVerdictTests.swift	HealthLog/DesignSystem/HLTextRole.swift	9	open
 HealthLogTests/Screens/DashboardCardsOnlyContractTests.swift	HealthLog/Models/Dashboard.swift	1	open
 HealthLogTests/Screens/DashboardEmptyTilePolicyColdLaunchTests.swift	HealthLog/Screens/Dashboard/DashboardEmptyTilePolicy.swift	14	open
@@ -681,7 +685,7 @@ HealthLogTests/Server151/SideEffectTaxonomyTests.swift	HealthLog/Models/SideEffe
 HealthLogTests/Server151/SleepNightRatingTests.swift	HealthLog/Models/SleepNightRating.swift	14	transferred
 HealthLogTests/Server151/TodayTimeOfDayTests.swift	HealthLog/Models/TodayTimeOfDay.swift	16	transferred
 HealthLogTests/Server151/TreatmentSeriesConditionsTests.swift	HealthLog/Models/TreatmentSeries.swift	15	transferred
-HealthLogTests/Server151/VisitQuestionReportTests.swift	HealthLog/Models/VisitQuestions.swift	7	open
+HealthLogTests/Server151/VisitQuestionReportTests.swift	HealthLog/Models/VisitQuestions.swift	7	transferred
 HealthLogTests/Server151/VisitQuestionRoutesTests.swift	HealthLog/Models/VisitQuestions.swift	17	transferred
 HealthLogTests/Server151/WorkoutHeartRateZonesTests.swift	HealthLog/Models/WorkoutHeartRateZones.swift	9	open
 HealthLogTests/Services/AI/CoachConversationStoreBYOTests.swift	HealthLog/Services/AI/CoachConversationStore.swift	3	open
@@ -961,8 +965,8 @@ HealthLogTests/Vaccinations/VaccinationFollowUpTests.swift	HealthLog/Models/Vacc
 HealthLogTests/Vaccinations/VaccinationPractitionerLabelTests.swift	HealthLog/Models/Vaccination.swift	5	transferred
 HealthLogTests/Vaccinations/VaccinationsTests.swift	HealthLog/Models/Vaccination.swift	22	transferred
 HealthLogTests/Visits/PractitionersTests.swift	HealthLog/Models/Encounter.swift	9	transferred
-HealthLogTests/Visits/VisitRetryTests.swift	HealthLog/Models/Visit.swift	12	open
-HealthLogTests/Visits/VisitWriteTests.swift	HealthLog/Models/VisitWrite.swift	24	open
+HealthLogTests/Visits/VisitRetryTests.swift	HealthLog/Models/Visit.swift	12	transferred
+HealthLogTests/Visits/VisitWriteTests.swift	HealthLog/Models/VisitWrite.swift	24	transferred
 HealthLogTests/Visits/VisitsTests.swift	HealthLog/Models/Visit.swift	14	transferred
 HealthLogTests/WatchConnectivity/LatestReadingRuleTests.swift	HealthLog/Models/Measurement+KindRouting.swift	4	open
 HealthLogTests/WidgetShared/DoseWidgetSettingsTests.swift	HealthLog/Repositories/MedicationTakeRule.swift	12	open

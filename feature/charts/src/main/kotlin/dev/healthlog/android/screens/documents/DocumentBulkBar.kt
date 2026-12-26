@@ -1,6 +1,7 @@
 package dev.healthlog.android.screens.documents
 
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.size
@@ -23,6 +24,7 @@ import dev.healthlog.android.designsystem.HLIconMenuButton
 import dev.healthlog.android.designsystem.HLSpace
 import dev.healthlog.android.designsystem.HLText
 import dev.healthlog.android.designsystem.HLTextRole
+import dev.healthlog.android.designsystem.LocalDynamicTypeSize
 import dev.healthlog.android.designsystem.Text
 import dev.healthlog.android.designsystem.font
 import dev.healthlog.android.designsystem.localizedString
@@ -53,40 +55,50 @@ fun DocumentBulkBar(store: DocumentsStore) {
         }
     }
     val count = store.selection.size
-    Row(Modifier.fillMaxWidth(), Arrangement.spacedBy(HLSpace.sm), Alignment.CenterVertically) {
-        Text(
-            localizedString("documents.selection.count", count), Modifier.weight(1f).semantics { liveRegion = LiveRegionMode.Polite }, font = HLTextRole.rowTitle.font, foregroundStyle = HLText.primary,
-        )
-        HLIconMenuButton(
-            "tag", localizedString("documents.bulk.setKind"),
-            menu = { for (kind in DocumentKindMeta.order) Button(DocumentKindMeta.label(kind), DocumentKindMeta.icon(kind), enabled = !isBusy) { run { store.runBulk(DocumentBulkAction.setKind, kind = kind) } } },
-            Modifier.testTag("documents.bulk.setKind"),
-        )
-        val chips = store.conditionChips
-        if (chips.isNotEmpty()) {
+    // Beside four signs a large text would break in the middle of its word.
+    val stacks = LocalDynamicTypeSize.current.isAccessibilitySize
+    Column(Modifier.fillMaxWidth()) {
+        if (stacks) SelectionCount(count, Modifier.fillMaxWidth())
+        Row(Modifier.fillMaxWidth(), Arrangement.spacedBy(HLSpace.sm, Alignment.End), Alignment.CenterVertically) {
+            if (!stacks) SelectionCount(count, Modifier.weight(1f))
             HLIconMenuButton(
-                "folder.badge.plus", localizedString("documents.bulk.linkCondition"),
-                menu = { for (chip in chips) Button(chip.name, enabled = !isBusy) { run { store.runBulk(DocumentBulkAction.linkEpisode, episodeId = chip.episodeId) } } },
-                Modifier.testTag("documents.bulk.linkCondition"),
+                "tag", localizedString("documents.bulk.setKind"),
+                menu = { for (kind in DocumentKindMeta.order) Button(DocumentKindMeta.label(kind), DocumentKindMeta.icon(kind), enabled = !isBusy) { run { store.runBulk(DocumentBulkAction.setKind, kind = kind) } } },
+                Modifier.testTag("documents.bulk.setKind"),
             )
+            val chips = store.conditionChips
+            if (chips.isNotEmpty()) {
+                HLIconMenuButton(
+                    "folder.badge.plus", localizedString("documents.bulk.linkCondition"),
+                    menu = { for (chip in chips) Button(chip.name, enabled = !isBusy) { run { store.runBulk(DocumentBulkAction.linkEpisode, episodeId = chip.episodeId) } } },
+                    Modifier.testTag("documents.bulk.linkCondition"),
+                )
+            }
+            // Several documents take their links and summaries along: asked first, like a single one.
+            val question = if (count == 1) localizedString("documents.detail.deleteConfirm.title") else localizedString("documents.bulk.deleteConfirm.title %lld", count)
+            HLDeleteButton(
+                HLDeleteButton.Form.icon,
+                HLDeleteAction.confirmed(question) {
+                    isBusy = true
+                    try {
+                        store.bulkDelete { localized("documents.bulk.deleted", it) }
+                    } finally {
+                        isBusy = false
+                    }
+                },
+                Modifier.testTag("documents.bulk.delete"), title = localizedString("documents.bulk.delete"), enabled = !isBusy,
+            )
+            HLIconButton("xmark", localizedString("documents.selection.clear"), Modifier.testTag("documents.selection.clear")) { store.clearSelection() }
         }
-        // Several documents take their links and summaries along: asked first, like a single one.
-        val question = if (count == 1) localizedString("documents.detail.deleteConfirm.title") else localizedString("documents.bulk.deleteConfirm.title %lld", count)
-        HLDeleteButton(
-            HLDeleteButton.Form.icon,
-            HLDeleteAction.confirmed(question) {
-                isBusy = true
-                try {
-                    store.bulkDelete { localized("documents.bulk.deleted", it) }
-                } finally {
-                    isBusy = false
-                }
-            },
-            Modifier.testTag("documents.bulk.delete"), title = localizedString("documents.bulk.delete"), enabled = !isBusy,
-        )
-        HLIconButton("xmark", localizedString("documents.selection.clear"), Modifier.testTag("documents.selection.clear")) { store.clearSelection() }
     }
+
 }
+
+@Composable
+private fun SelectionCount(count: Int, modifier: Modifier) = Text(
+    localizedString("documents.selection.count", count), modifier.semantics { liveRegion = LiveRegionMode.Polite }, font = HLTextRole.rowTitle.font, foregroundStyle = HLText.primary,
+)
 
 // inlined: BulkBarIconLabelStyle: HLDeleteButton.Form.icon, the sign alone
 // inlined: selectionLabel, deleteQuestion, deleteSelection: above
+// inlined: hlMinimumHitTarget, font hlHeadline 0 of 1: HLDeleteButton.Form.icon

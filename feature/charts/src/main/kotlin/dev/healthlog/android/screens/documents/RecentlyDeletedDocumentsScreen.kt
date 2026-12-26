@@ -143,3 +143,4 @@ fun RecentlyDeletedDocumentsLink(count: Int, open: () -> Unit) =
 
 // inlined: outcomeBanner: DocumentOutcomeBanner
 // inlined: footer, restoreButton, purge, refusalCard, emptyRows: above
+// inlined: HLSpace.xs 0 of 2, font hlCaption 0 of 1, documents_outcome_dismiss: DocumentOutcomeBanner and the footer of Section

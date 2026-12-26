@@ -1,0 +1,132 @@
+# englishDark
+0 0 402 874	id=visits.detail role=other
+16 128 370 182	id=visits.detail.facts role=other
+32 144 338 18	role=staticText label=Date and time, Jun 20, 2025 at 8:00 AM
+32 166 338 18	role=staticText label=Practice, Praxis am Park
+32 188 338 18	role=staticText label=Doctor, Dr. Beispiel
+32 210 338 18	role=staticText label=Specialty, Orthopädie
+32 232 338 18	role=staticText label=Kind, Procedure or surgery
+32 254 338 18	role=staticText label=Body site, Knie, right
+32 276 338 18	role=staticText label=Status, Attended
+16 334 370 20	role=staticText label=Outcome heading=True
+16 362 370 50	id=visits.detail.outcome role=other
+32 378 338 18	role=staticText label=Ohne Komplikationen.
+142 74 117 20	role=staticText label=Praxis am Park heading=True
+16 62 44 44	id=BackButton role=button label=Back actionable=True
+342 62 44 44	id=visits.detail.menu role=button label=More actionable=True
+32 144 98 18	text=Date and time lines=1
+192 144 178 18	text=Jun 20, 2025 at 8:00 AM lines=1
+32 166 58 18	text=Practice lines=1
+264 166 106 18	text=Praxis am Park lines=1
+32 188 47 18	text=Doctor lines=1
+289 188 81 18	text=Dr. Beispiel lines=1
+32 210 66 18	text=Specialty lines=1
+289 210 81 18	text=Orthopädie lines=1
+32 232 32 18	text=Kind lines=1
+217 232 153 18	text=Procedure or surgery lines=1
+32 254 66 18	text=Body site lines=1
+295 254 75 18	text=Knie, right lines=1
+32 276 45 18	text=Status lines=1
+304 276 66 18	text=Attended lines=1
+16 334 370 20	text=Outcome lines=1
+32 378 338 18	text=Ohne Komplikationen. lines=1
+142 74 117 20	text=Praxis am Park lines=1
+# germanLargestFont
+0 0 402 874	id=visits.detail role=other
+16 128 370 523	id=visits.detail.facts role=other
+32 144 338 67	role=staticText label=Datum und Uhrzeit, 20. Juni 2025, 8:00
+32 215 338 67	role=staticText label=Praxis, Praxis am Park
+32 285 338 67	role=staticText label=Arzt, Dr. Beispiel
+32 356 338 67	role=staticText label=Fachrichtung, Orthopädie
+32 427 338 67	role=staticText label=Art, Eingriff oder Operation
+32 497 338 67	role=staticText label=Körperstelle, Knie, rechts
+32 568 338 67	role=staticText label=Status, Stattgefunden
+16 675 370 35	role=staticText label=Ergebnis heading=True
+16 717 370 64	id=visits.detail.outcome role=other
+32 733 338 32	role=staticText label=Ohne Komplikationen.
+142 74 117 20	role=staticText label=Praxis am Park heading=True
+16 62 44 44	id=BackButton role=button label=Zurück actionable=True
+342 62 44 44	id=visits.detail.menu role=button label=Mehr actionable=True
+32 144 224 32	text=Datum und Uhrzeit lines=1
+32 178 247 32	text=20. Juni 2025, 8:00 lines=1
+32 215 73 32	text=Praxis lines=1
+32 249 180 32	text=Praxis am Park lines=1
+32 285 50 32	text=Arzt lines=1
+32 320 136 32	text=Dr. Beispiel lines=1
+32 356 158 32	text=Fachrichtung lines=1
+32 390 138 32	text=Orthopädie lines=1
+32 427 37 32	text=Art lines=1
+32 461 278 32	text=Eingriff oder Operation lines=1
+32 497 144 32	text=Körperstelle lines=1
+32 532 145 32	text=Knie, rechts lines=1
+32 568 78 32	text=Status lines=1
+32 602 176 32	text=Stattgefunden lines=1
+16 675 370 35	text=Ergebnis lines=1
+32 733 338 32	text=Ohne Komplikationen. lines=1
+142 74 117 20	text=Praxis am Park lines=1
+# germanLight
+0 0 402 874	id=visits.detail role=other
+16 128 370 182	id=visits.detail.facts role=other
+32 144 338 18	role=staticText label=Datum und Uhrzeit, 20. Juni 2025, 8:00
+32 166 338 18	role=staticText label=Praxis, Praxis am Park
+32 188 338 18	role=staticText label=Arzt, Dr. Beispiel
+32 210 338 18	role=staticText label=Fachrichtung, Orthopädie
+32 232 338 18	role=staticText label=Art, Eingriff oder Operation
+32 254 338 18	role=staticText label=Körperstelle, Knie, rechts
+32 276 338 18	role=staticText label=Status, Stattgefunden
+16 334 370 20	role=staticText label=Ergebnis heading=True
+16 362 370 50	id=visits.detail.outcome role=other
+32 378 338 18	role=staticText label=Ohne Komplikationen.
+142 74 117 20	role=staticText label=Praxis am Park heading=True
+16 62 44 44	id=BackButton role=button label=Zurück actionable=True
+342 62 44 44	id=visits.detail.menu role=button label=Mehr actionable=True
+32 144 131 18	text=Datum und Uhrzeit lines=1
+227 144 143 18	text=20. Juni 2025, 8:00 lines=1
+32 166 43 18	text=Praxis lines=1
+264 166 106 18	text=Praxis am Park lines=1
+32 188 30 18	text=Arzt lines=1
+289 188 81 18	text=Dr. Beispiel lines=1
+32 210 93 18	text=Fachrichtung lines=1
+289 210 81 18	text=Orthopädie lines=1
+32 232 22 18	text=Art lines=1
+206 232 164 18	text=Eingriff oder Operation lines=1
+32 254 86 18	text=Körperstelle lines=1
+283 254 87 18	text=Knie, rechts lines=1
+32 276 45 18	text=Status lines=1
+267 276 103 18	text=Stattgefunden lines=1
+16 334 370 20	text=Ergebnis lines=1
+32 378 338 18	text=Ohne Komplikationen. lines=1
+142 74 117 20	text=Praxis am Park lines=1
+# koreanLight
+0 0 402 874	id=visits.detail role=other
+16 128 370 210	id=visits.detail.facts role=other
+32 144 338 22	role=staticText label=날짜와 시간, 2025년 6월 20일 오전 8:00
+32 170 338 22	role=staticText label=병원, Praxis am Park
+32 196 338 22	role=staticText label=의사, Dr. Beispiel
+32 222 338 22	role=staticText label=진료과, Orthopädie
+32 248 338 22	role=staticText label=종류, 시술 또는 수술
+32 274 338 22	role=staticText label=신체 부위, Knie, 오른쪽
+32 300 338 22	role=staticText label=상태, 방문함
+16 362 370 25	role=staticText label=결과 heading=True
+16 395 370 50	id=visits.detail.outcome role=other
+32 411 338 18	role=staticText label=Ohne Komplikationen.
+142 74 117 20	role=staticText label=Praxis am Park heading=True
+16 62 44 44	id=BackButton role=button label=뒤로 actionable=True
+342 62 44 44	id=visits.detail.menu role=button label=더 보기 actionable=True
+32 144 73 22	text=날짜와 시간 lines=1
+185 144 185 22	text=2025년 6월 20일 오전 8:00 lines=1
+32 170 28 22	text=병원 lines=1
+264 173 106 18	text=Praxis am Park lines=1
+32 196 28 22	text=의사 lines=1
+289 199 81 18	text=Dr. Beispiel lines=1
+32 222 42 22	text=진료과 lines=1
+289 225 81 18	text=Orthopädie lines=1
+32 248 28 22	text=종류 lines=1
+279 248 91 22	text=시술 또는 수술 lines=1
+32 274 59 22	text=신체 부위 lines=1
+287 274 83 22	text=Knie, 오른쪽 lines=1
+32 300 28 22	text=상태 lines=1
+328 300 42 22	text=방문함 lines=1
+16 362 370 25	text=결과 lines=1
+32 411 338 18	text=Ohne Komplikationen. lines=1
+142 74 117 20	text=Praxis am Park lines=1

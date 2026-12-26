@@ -65,3 +65,6 @@ internal fun DocumentPagePresented(sheet: DocumentPageSheet, model: DocumentDeta
 
 // inlined: actions, aiAssistEnabled, DocumentPagePresentation: pageActions and DocumentDetailModel
 // omitted: leavesPageFree, hlBeside: the questions beside the document of an iPad
+// inlined: DocumentPageChrome, commitLinks, presented, sheet, hlPageActions, hlDeleteConfirmation: DocumentDetailScreen
+// inlined: documents_card_untitled: DocumentComponents, resolvedDisplayTitle
+// omitted: isEmbedded, onDismiss: the page beside the list of an iPad

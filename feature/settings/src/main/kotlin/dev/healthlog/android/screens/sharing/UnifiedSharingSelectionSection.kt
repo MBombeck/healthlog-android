@@ -100,3 +100,5 @@ private fun BulkControls(store: UnifiedSharingStore, expand: () -> Unit) = Colum
 private fun Caption(text: String, modifier: Modifier = Modifier, color: Color = HLText.secondary) = Text(text, modifier, font = Font.hlCaption, foregroundStyle = color)
 
 // inlined: loadingRow, unavailable, selectionBody, bulkControls, leafRow: above
+// inlined: HLSpace.sm 0 of 1, t_expanded_e72d, t_collapsed_b322: HLRowAccessory.Expand
+// inlined: role note 2 of 4, font hlCaption 1 of 3: HLInlineProgress and Caption

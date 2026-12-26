@@ -210,6 +210,12 @@ HealthLog/Stores/AppContainer+ReminderTopUp.swift
 HealthLog/Stores/NotificationsStore.swift
 HealthLog/WidgetShared/ExternalTakeLog.swift
 
+HealthLog/Screens/Documents/*.swift
+HealthLog/Screens/Visits/*.swift
+HealthLog/Screens/DoctorReport/*.swift
+HealthLog/Screens/Sharing/UnifiedSharingCopy.swift
+HealthLog/Screens/Sharing/UnifiedSharingSelectionSection.swift
+
 # Everything else, so that a Swift file nobody has thought of is an error and
 # not a gap: "later PACKAGE COUNT: PATTERN". The count is that of all files the
 # pattern matches, with a row or without; it only changes with the iOS release.
@@ -224,7 +230,6 @@ HealthLog/Screens/Notifications/*.swift
 later S4 15: HealthLog/LiveActivity/*.swift
 later S5 9: HealthLog/Screens/PersonalSettings/*.swift
 later S5 111: HealthLog/Screens/Settings/*.swift
-later S7 23: HealthLog/Screens/Documents/*.swift
 later S7 6: HealthLog/Services/Vision/*.swift
 later S8 4: HealthLog/Screens/AboutMe/*.swift
 later S8 3: HealthLog/Screens/Environment/*.swift
@@ -233,7 +238,6 @@ later S8 12: HealthLog/Screens/LifeCircumstances/*.swift
 later S8 5: HealthLog/Screens/Records/*.swift
 later S8 8: HealthLog/Screens/Seizures/*.swift
 later S8 7: HealthLog/Screens/Vaccinations/*.swift
-later S8 11: HealthLog/Screens/Visits/*.swift
 later S9 20: HealthLog/Screens/Cycle/*.swift
 later S9 8: HealthLog/Screens/MentalHealth/*.swift
 later S9 26: HealthLog/Screens/Mood/*.swift
@@ -247,8 +251,6 @@ later S10 3: HealthLog/Services/PersonalRecords/*.swift
 later S11 18: HealthLog/Screens/Coach/*.swift
 later S11 58: HealthLog/Services/AI/*.swift
 later S12 15: HealthLog/FHIR/*.swift
-later S12 1: HealthLog/Screens/DoctorReport/*.swift
-later S12 6: HealthLog/Screens/Sharing/*.swift
 later S12 11: HealthLog/Services/PDF/*.swift
 later sync 127: HealthLog/Services/HealthKit/*.swift
 later sync 2: HealthLog/Sync/*.swift

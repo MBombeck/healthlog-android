@@ -59,6 +59,7 @@ import dev.healthlog.android.screens.documents.DocumentKindMeta
 import dev.healthlog.android.screens.documents.DocumentUploadSheet
 import dev.healthlog.android.services.RecordFiling
 import dev.healthlog.android.stores.AppContainer
+import dev.healthlog.android.stores.DocumentsStore
 import dev.healthlog.android.stores.documentsStore
 import dev.healthlog.android.stores.imagingStore
 import dev.healthlog.android.stores.uploadReturningId
@@ -92,6 +93,7 @@ internal class ImagingExamState(private val container: AppContainer, val exam: I
         private set
     val documentsOn: Boolean get() = container.moduleGate.isEnabled(ModuleKey.inboundDocuments)
     val documents: DocumentsRepository get() = container.bodyData.documentsRepo
+    val vault: DocumentsStore get() = container.documentsStore
 
     /** A file that was uploaded is input too. */
     val isDirty: Boolean get() = draft != initial || !uploads.isEmpty
@@ -265,7 +267,7 @@ private fun ImagingExamState.DocumentsSection() = Section(header = { HLSectionHe
     if (permissions.canPickDocuments) {
         val title = localizedString("imaging.form.pick")
         HLSettingsActionRow(title, HLSettingsActionRow.Presents.push, Modifier.testTag("imaging.documents.pick")) {
-            stack?.push(title) { ImagingDocumentPickerScreen(documents, draft.documentIds.toSet(), onToggle = ::toggle) }
+            stack?.push(title) { ImagingDocumentPickerScreen(documents, vault, draft.documentIds.toSet(), onToggle = ::toggle) }
         }
     }
     if (permissions.canUploadDocuments) {

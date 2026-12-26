@@ -97,3 +97,4 @@ private fun Actions(isEmpty: Boolean, upload: () -> Unit, link: () -> Unit) {
 }
 
 // inlined: totalHint: the list knows how many it holds
+// inlined: DocumentsScreen, DocumentDetailScreen: MoreRoute, the stack belongs to the shell

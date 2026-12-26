@@ -105,3 +105,4 @@ object DocumentDropIntake {
 
 // inlined: DroppedDocument: PickedFile, whose bytes are read when it goes out
 // inlined: DataRepresentation, Transferable, namedTypes, original, load, bytes: DocumentShareFile.share, a file and its type
+// inlined: transferRepresentation: DocumentShareFile.share

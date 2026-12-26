@@ -44,8 +44,7 @@ import okio.Buffer
 import org.robolectric.Shadows.shadowOf
 
 /** The row of the address book stands in another module, so this one only shows what it gets. */
-private val visitSlots = VisitSlots(practitionerRow = { title, _, current, _ -> HLRow(title, value = current?.name) }, visitSheet = {})
-
+private val visitSlots = VisitSlots(practitionerRow = { title, _, current, _, _ -> HLRow(title, value = current?.name) }, visitSheet = {})
 /** The page behind [route] on the stack of the More tab, with the undo at the foot, as the shell puts it together. */
 @Composable
 fun HealthRecordStack(world: HealthRecordWorld, route: Any) = Box {

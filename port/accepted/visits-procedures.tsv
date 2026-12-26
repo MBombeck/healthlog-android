@@ -1,0 +1,60 @@
+# englishDark
+0 0 402 874	id=visits.procedures role=other
+16 152 370 15	role=staticText label=2025 heading=True
+32 183 338 44	id=visits.procedures.row role=button label=Knie, right, Jun 20, 2025, Praxis am Park actionable=True
+16 259 370 15	role=staticText label=2021 heading=True
+32 291 338 44	id=visits.procedures.row role=button label=Praxis am Park, Feb 3, 2021 actionable=True
+155 74 92 20	role=staticText label=Procedures heading=True
+16 62 44 44	id=BackButton role=button label=Back actionable=True
+16 152 370 15	text=2025 lines=1
+70 188 73 18	text=Knie, right lines=1
+70 208 166 14	text=Jun 20, 2025, Praxis am Park lines=1
+16 259 370 15	text=2021 lines=1
+70 296 105 18	text=Praxis am Park lines=1
+70 316 65 14	text=Feb 3, 2021 lines=1
+155 74 92 20	text=Procedures lines=1
+# germanLargestFont
+0 0 402 874	id=visits.procedures role=other
+16 152 370 30	role=staticText label=2025 heading=True
+32 198 338 101	id=visits.procedures.row role=button label=Knie, rechts, 20. Juni 2025, Praxis am Park actionable=True
+16 331 370 30	role=staticText label=2021 heading=True
+32 377 338 101	id=visits.procedures.row role=button label=Praxis am Park, 3. Feb. 2021 actionable=True
+167 74 67 20	role=staticText label=Eingriffe heading=True
+16 62 44 44	id=BackButton role=button label=Zurück actionable=True
+16 152 370 30	text=2025 lines=1
+32 236 141 32	text=Knie, rechts lines=1
+32 270 306 29	text=20. Juni 2025, Praxis am Park lines=1
+16 331 370 30	text=2021 lines=1
+32 415 176 32	text=Praxis am Park lines=1
+32 449 125 29	text=3. Feb. 2021 lines=1
+167 74 67 20	text=Eingriffe lines=1
+# germanLight
+0 0 402 874	id=visits.procedures role=other
+16 152 370 15	role=staticText label=2025 heading=True
+32 183 338 44	id=visits.procedures.row role=button label=Knie, rechts, 20. Juni 2025, Praxis am Park actionable=True
+16 259 370 15	role=staticText label=2021 heading=True
+32 291 338 44	id=visits.procedures.row role=button label=Praxis am Park, 3. Feb. 2021 actionable=True
+167 74 67 20	role=staticText label=Eingriffe heading=True
+16 62 44 44	id=BackButton role=button label=Zurück actionable=True
+16 152 370 15	text=2025 lines=1
+70 188 84 18	text=Knie, rechts lines=1
+70 208 169 14	text=20. Juni 2025, Praxis am Park lines=1
+16 259 370 15	text=2021 lines=1
+70 296 105 18	text=Praxis am Park lines=1
+70 316 69 14	text=3. Feb. 2021 lines=1
+167 74 67 20	text=Eingriffe lines=1
+# koreanLight
+0 0 402 874	id=visits.procedures role=other
+16 152 370 15	role=staticText label=2025 heading=True
+32 183 338 44	id=visits.procedures.row role=button label=Knie, 오른쪽, 2025년 6월 20일, Praxis am Park actionable=True
+16 259 370 15	role=staticText label=2021 heading=True
+32 291 338 44	id=visits.procedures.row role=button label=Praxis am Park, 2021년 2월 3일 actionable=True
+158 71 87 25	role=staticText label=시술 및 수술 heading=True
+16 62 44 44	id=BackButton role=button label=뒤로 actionable=True
+16 152 370 15	text=2025 lines=1
+70 184 81 22	text=Knie, 오른쪽 lines=1
+70 208 183 18	text=2025년 6월 20일, Praxis am Park lines=1
+16 259 370 15	text=2021 lines=1
+70 294 105 18	text=Praxis am Park lines=1
+70 314 82 18	text=2021년 2월 3일 lines=1
+158 71 87 25	text=시술 및 수술 lines=1

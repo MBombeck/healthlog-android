@@ -26,8 +26,11 @@ import dev.healthlog.android.designsystem.HLLayout
 import dev.healthlog.android.designsystem.HLRow
 import dev.healthlog.android.designsystem.HLSectionHeader
 import dev.healthlog.android.designsystem.HLSectionRank
+import dev.healthlog.android.designsystem.HLTextRole
 import dev.healthlog.android.designsystem.Menu
 import dev.healthlog.android.designsystem.TextField
+import dev.healthlog.android.designsystem.color
+import dev.healthlog.android.designsystem.font
 import dev.healthlog.android.designsystem.localizedString
 import dev.healthlog.android.designsystem.rememberDeleteMenuEntry
 import dev.healthlog.android.models.Visit
@@ -117,9 +120,11 @@ private fun AddRow(draft: String, visitID: String, store: VisitsStore) {
     Box(Modifier.fillMaxWidth().heightIn(min = HLLayout.rowMinHeight), Alignment.CenterStart) {
         TextField(
             localizedString("visits.questions.add"), draft, { store.setQuestionDraft(it, visitID) }, Modifier.testTag("visits.questions.add"),
+            font = HLTextRole.rowTitle.font, foregroundStyle = HLTextRole.rowTitle.color,
             keyboardOptions = KeyboardOptions(KeyboardCapitalization.Sentences, imeAction = ImeAction.Done), keyboardActions = KeyboardActions(onDone = { add() }),
         )
     }
 }
 
 // inlined: isTyping: Android keeps the keyboard of a field whose Done has an action
+// inlined: hlText, role rowTitle 0 of 1: the row title of HLRow

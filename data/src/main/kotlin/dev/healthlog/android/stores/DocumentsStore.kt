@@ -14,7 +14,7 @@ import dev.healthlog.android.repositories.DocumentsRepository
 import dev.healthlog.android.services.AuthenticatedSessionLease
 import dev.healthlog.android.services.AuthenticatedSessionLeaseRegistry
 import dev.healthlog.android.services.DocumentUploads
-import dev.healthlog.android.services.LogSanitizer
+import dev.healthlog.android.util.HLError
 import dev.healthlog.android.util.HTTPURLResponse
 import dev.healthlog.android.util.characterCount
 import dev.healthlog.android.util.localized
@@ -309,7 +309,8 @@ class DocumentsStore(
             isLoadingMore = false
             return
         }
-        lastError = LogSanitizer.redact(error.toString())
+        // iOS 1.8.0 shows the error itself here, `server(503, …)`; every other list has a sentence for it.
+        lastError = HLError.userFacingText(error)
     }
 
     /** Only the message. What it speaks of stays selected. */

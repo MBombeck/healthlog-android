@@ -133,6 +133,8 @@ sealed class HLError : Exception(null, null, false, false) {
                 isMedicationIntakeNotTracked -> localized("med.intake.error.notTracked")
                 status == 422 && code == intakeKeyReusedCode -> localized("med.intake.error.notSaved")
                 status == 422 && code == "medication.sideEffect.noteRequired" -> localized("glp1.sideEffect.error.noteRequired")
+                // The visit a report or a link was made for is gone.
+                status == 422 && (code == "export.encounter.unknown" || code == "share-link.encounter.unknown") -> localized("visits.notFound")
                 // The server words a 4xx for the person.
                 status in 400..499 -> message
                 else -> localized("Server error. We're looking into it.")

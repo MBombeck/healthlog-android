@@ -28,13 +28,14 @@ fun DocumentImagingExamsCard(links: List<DocumentImagingLink>, container: AppCon
         for (link in links) {
             key(link.examId) {
                 val row = @Composable { modifier: Modifier ->
-                    HLRow(link.title, modifier.semantics(mergeDescendants = true) {}, detail = DocumentFormat.calendarDate(link.performedAt), leading = { HLRowGlyph(ImagingSymbols.module) })
+                    HLRow(link.title, modifier, detail = DocumentFormat.calendarDate(link.performedAt), leading = { HLRowGlyph(ImagingSymbols.module) })
                 }
                 val tag = Modifier.testTag("documents.detail.imagingExam")
-                if (opensExams) HlRowLink({ open(ImagingExamRoute(link.examId)) }, tag) { row(Modifier) } else row(tag)
+                if (opensExams) HlRowLink({ open(ImagingExamRoute(link.examId)) }, tag) { row(Modifier) } else row(tag.semantics(mergeDescendants = true) {})
             }
         }
     }
 }
 
 // inlined: permissions: the page of the exam asks the container
+// inlined: ImagingExamDetailScreen: MoreRoute, the stack belongs to the shell

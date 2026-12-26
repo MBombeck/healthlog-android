@@ -92,7 +92,7 @@ internal class DocumentDetailModel(internal val container: AppContainer, initial
     var sheet: DocumentPageSheet? by mutableStateOf(null)
     var titleDraft by mutableStateOf(initial.title.orEmpty())
     var titleFocused = false
-    var filingDay: LocalDate by mutableStateOf(LocalDate.now(ZoneOffset.UTC))
+    var filingDay: LocalDate by mutableStateOf(HLClock.now().atZone(HLClock.zone()).toLocalDate())
 
     /** The day the field was last set to from the document: only a pick of the person writes. */
     var syncedDay: String? = null
@@ -261,3 +261,7 @@ object DocumentDetailScreen {
 // inlined: DocumentPageChrome, DocumentPagePresentation, pageSheet: DocumentDetailScreen
 // inlined: documentAICapable: mayReadDocuments
 // inlined: filingPickerTimeZone, pickerDay, formatDay, wireDay: filingPickerZone, and LocalDate, which is the day of the wire
+// inlined: applyConditionLinks, canAskDocument, filingDate, isLoading, serverFeatureKeys, syncedDayKey, uploadedText: DocumentDetailModel and DocumentDetailScreen+Sections
+// inlined: documents_card_untitled: DocumentComponents
+// inlined: documents_detail_downloaderror: DocumentDetailScreen+Bar
+// inlined: documents_detail_uploadedmeta, documents_detail_saveerror: DocumentDetailScreen+Sections

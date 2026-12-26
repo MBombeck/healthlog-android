@@ -1,0 +1,212 @@
+# englishDark
+0 0 402 874	id=visits.detail role=other
+16 69 370 196	id=visits.detail.facts role=other
+32 85 338 18	role=staticText label=Date and time, Dec 4, 2026 at 9:30 AM
+32 107 338 18	role=staticText label=Practice, Praxis am Park
+32 129 338 18	role=staticText label=Doctor, Dr. Beispiel
+32 151 338 18	role=staticText label=Specialty, Orthopädie
+32 173 338 18	role=staticText label=Kind, Specialist visit
+32 195 338 18	role=staticText label=Status, Planned
+32 217 338 32	role=staticText label=Treatment series, Physiotherapie Knie, Session 3 of 6
+16 290 370 20	role=staticText label=Reason heading=True
+16 318 370 90	id=visits.detail.reason role=other
+32 334 338 58	role=staticText label=Kontrolle nach dem MRT\n\nBefund mitbringen
+16 432 370 20	role=staticText label=Questions for the visit heading=True
+16 460 370 180	id=visits.detail.questions role=other
+32 468 338 44	id=visits.questions.row role=button label=Darf ich wieder laufen? actionable=True selected=True
+32 528 338 44	id=visits.questions.row role=button label=Wie lange noch die Schiene, auch nachts? actionable=True
+32 600 338 20	id=visits.questions.add role=textField label=Add a question actionable=True
+32 672 338 18	role=staticText label=Related heading=True
+32 710 338 44	id=related.row.document role=button label=Document, Befund Knie, Nov 12, 2026 actionable=True
+32 770 338 44	id=related.row.conditionEpisode role=button label=Condition, Kniebeschwerden actionable=True
+32 830 338 44	id=related.row.medication role=button label=Medication, Ibuprofen 400 actionable=True
+142 74 117 20	role=staticText label=Praxis am Park heading=True
+16 62 44 44	id=BackButton role=button label=Back actionable=True
+342 62 44 44	id=visits.detail.menu role=button label=More actionable=True
+32 85 98 18	text=Date and time lines=1
+200 85 170 18	text=Dec 4, 2026 at 9:30 AM lines=1
+32 107 58 18	text=Practice lines=1
+264 107 106 18	text=Praxis am Park lines=1
+32 129 47 18	text=Doctor lines=1
+289 129 81 18	text=Dr. Beispiel lines=1
+32 151 66 18	text=Specialty lines=1
+289 151 81 18	text=Orthopädie lines=1
+32 173 32 18	text=Kind lines=1
+267 173 103 18	text=Specialist visit lines=1
+32 195 45 18	text=Status lines=1
+311 195 59 18	text=Planned lines=1
+32 217 119 18	text=Treatment series lines=1
+226 217 144 18	text=Physiotherapie Knie lines=1
+289 235 81 14	text=Session 3 of 6 lines=1
+16 290 370 20	text=Reason lines=1
+32 334 338 58	text=Kontrolle nach dem MRT\n\nBefund mitbringen lines=3
+16 432 370 20	text=Questions for the visit lines=1
+68 481 163 18	text=Darf ich wieder laufen? lines=1
+68 541 296 18	text=Wie lange noch die Schiene, auch nachts? lines=1
+32 600 338 20	lines=1
+32 600 338 20	text=Add a question lines=1
+32 672 338 18	text=Related lines=1
+70 715 86 18	text=Befund Knie lines=1
+70 735 75 14	text=Nov 12, 2026 lines=1
+70 783 127 18	text=Kniebeschwerden lines=1
+70 843 101 18	text=Ibuprofen 400 lines=1
+142 74 117 20	text=Praxis am Park lines=1
+# germanLargestFont
+0 0 402 874	id=visits.detail role=other
+16 -509 370 551	id=visits.detail.facts role=other
+32 -493 338 67	role=staticText label=Datum und Uhrzeit, 4. Dez. 2026, 9:30
+32 -423 338 67	role=staticText label=Praxis, Praxis am Park
+32 -352 338 67	role=staticText label=Arzt, Dr. Beispiel
+32 -281 338 67	role=staticText label=Fachrichtung, Orthopädie
+32 -211 338 67	role=staticText label=Art, Facharzttermin
+32 -140 338 67	role=staticText label=Status, Geplant
+32 -69 338 95	role=staticText label=Behandlungsserie, Physiotherapie Knie, Sitzung 3 von 6
+16 66 370 35	role=staticText label=Anlass heading=True
+16 109 370 136	id=visits.detail.reason role=other
+32 125 338 104	role=staticText label=Kontrolle nach dem MRT\n\nBefund mitbringen
+16 269 370 35	role=staticText label=Fragen für den Termin heading=True
+16 312 370 204	id=visits.detail.questions role=other
+32 320 338 44	id=visits.questions.row role=button label=Darf ich wieder laufen? actionable=True selected=True
+32 380 338 68	id=visits.questions.row role=button label=Wie lange noch die Schiene, auch nachts? actionable=True
+32 469 338 35	id=visits.questions.add role=textField label=Frage hinzufügen actionable=True
+32 548 121 32	role=staticText label=Verknüpft heading=True
+32 601 338 100	id=related.row.document role=button label=Dokument, Befund Knie, 12. Nov. 2026 actionable=True
+32 717 338 71	id=related.row.conditionEpisode role=button label=Erkrankung, Kniebeschwerden actionable=True
+32 804 338 70	id=related.row.medication role=button label=Medikament, Ibuprofen 400 actionable=True
+142 74 117 20	role=staticText label=Praxis am Park heading=True
+16 62 44 44	id=BackButton role=button label=Zurück actionable=True
+342 62 44 44	id=visits.detail.menu role=button label=Mehr actionable=True
+32 -493 224 32	text=Datum und Uhrzeit lines=1
+32 -459 231 32	text=4. Dez. 2026, 9:30 lines=1
+32 -423 73 32	text=Praxis lines=1
+32 -388 180 32	text=Praxis am Park lines=1
+32 -352 50 32	text=Arzt lines=1
+32 -318 136 32	text=Dr. Beispiel lines=1
+32 -281 158 32	text=Fachrichtung lines=1
+32 -247 138 32	text=Orthopädie lines=1
+32 -211 37 32	text=Art lines=1
+32 -176 185 32	text=Facharzttermin lines=1
+32 -140 78 32	text=Status lines=1
+32 -106 96 32	text=Geplant lines=1
+32 -69 214 32	text=Behandlungsserie lines=1
+32 -35 243 32	text=Physiotherapie Knie lines=1
+32 -3 162 29	text=Sitzung 3 von 6 lines=1
+16 66 370 35	text=Anlass lines=1
+32 125 338 104	text=Kontrolle nach dem MRT\n\nBefund mitbringen lines=3
+16 269 370 35	text=Fragen für den Termin lines=1
+84 326 276 32	text=Darf ich wieder laufen? lines=1
+84 380 286 68	text=Wie lange noch die Schiene, auch nachts? lines=2
+32 469 338 35	lines=1
+32 469 338 35	text=Frage hinzufügen lines=1
+32 548 121 32	text=Verknüpft lines=1
+32 638 147 32	text=Befund Knie lines=1
+32 672 140 29	text=12. Nov. 2026 lines=1
+32 755 215 32	text=Kniebeschwerden lines=1
+32 842 172 32	text=Ibuprofen 400 lines=1
+142 74 117 20	text=Praxis am Park lines=1
+# germanLight
+0 0 402 874	id=visits.detail role=other
+16 69 370 196	id=visits.detail.facts role=other
+32 85 338 18	role=staticText label=Datum und Uhrzeit, 4. Dez. 2026, 9:30
+32 107 338 18	role=staticText label=Praxis, Praxis am Park
+32 129 338 18	role=staticText label=Arzt, Dr. Beispiel
+32 151 338 18	role=staticText label=Fachrichtung, Orthopädie
+32 173 338 18	role=staticText label=Art, Facharzttermin
+32 195 338 18	role=staticText label=Status, Geplant
+32 217 338 32	role=staticText label=Behandlungsserie, Physiotherapie Knie, Sitzung 3 von 6
+16 290 370 20	role=staticText label=Anlass heading=True
+16 318 370 90	id=visits.detail.reason role=other
+32 334 338 58	role=staticText label=Kontrolle nach dem MRT\n\nBefund mitbringen
+16 432 370 20	role=staticText label=Fragen für den Termin heading=True
+16 460 370 180	id=visits.detail.questions role=other
+32 468 338 44	id=visits.questions.row role=button label=Darf ich wieder laufen? actionable=True selected=True
+32 528 338 44	id=visits.questions.row role=button label=Wie lange noch die Schiene, auch nachts? actionable=True
+32 600 338 20	id=visits.questions.add role=textField label=Frage hinzufügen actionable=True
+32 672 338 18	role=staticText label=Verknüpft heading=True
+32 710 338 44	id=related.row.document role=button label=Dokument, Befund Knie, 12. Nov. 2026 actionable=True
+32 770 338 44	id=related.row.conditionEpisode role=button label=Erkrankung, Kniebeschwerden actionable=True
+32 830 338 44	id=related.row.medication role=button label=Medikament, Ibuprofen 400 actionable=True
+142 74 117 20	role=staticText label=Praxis am Park heading=True
+16 62 44 44	id=BackButton role=button label=Zurück actionable=True
+342 62 44 44	id=visits.detail.menu role=button label=Mehr actionable=True
+32 85 131 18	text=Datum und Uhrzeit lines=1
+235 85 135 18	text=4. Dez. 2026, 9:30 lines=1
+32 107 43 18	text=Praxis lines=1
+264 107 106 18	text=Praxis am Park lines=1
+32 129 30 18	text=Arzt lines=1
+289 129 81 18	text=Dr. Beispiel lines=1
+32 151 93 18	text=Fachrichtung lines=1
+289 151 81 18	text=Orthopädie lines=1
+32 173 22 18	text=Art lines=1
+261 173 109 18	text=Facharzttermin lines=1
+32 195 45 18	text=Status lines=1
+314 195 56 18	text=Geplant lines=1
+32 217 127 18	text=Behandlungsserie lines=1
+226 217 144 18	text=Physiotherapie Knie lines=1
+281 235 89 14	text=Sitzung 3 von 6 lines=1
+16 290 370 20	text=Anlass lines=1
+32 334 338 58	text=Kontrolle nach dem MRT\n\nBefund mitbringen lines=3
+16 432 370 20	text=Fragen für den Termin lines=1
+68 481 163 18	text=Darf ich wieder laufen? lines=1
+68 541 296 18	text=Wie lange noch die Schiene, auch nachts? lines=1
+32 600 338 20	lines=1
+32 600 338 20	text=Frage hinzufügen lines=1
+32 672 338 18	text=Verknüpft lines=1
+70 715 86 18	text=Befund Knie lines=1
+70 735 78 14	text=12. Nov. 2026 lines=1
+70 783 127 18	text=Kniebeschwerden lines=1
+70 843 101 18	text=Ibuprofen 400 lines=1
+142 74 117 20	text=Praxis am Park lines=1
+# koreanLight
+0 0 402 874	id=visits.detail role=other
+16 25 370 227	id=visits.detail.facts role=other
+32 41 338 22	role=staticText label=날짜와 시간, 2026년 12월 4일 오전 9:30
+32 67 338 22	role=staticText label=병원, Praxis am Park
+32 93 338 22	role=staticText label=의사, Dr. Beispiel
+32 119 338 22	role=staticText label=진료과, Orthopädie
+32 145 338 22	role=staticText label=종류, 전문의 진료
+32 171 338 22	role=staticText label=상태, 예정
+32 197 338 39	role=staticText label=치료 과정, Physiotherapie Knie, 6회 중 3회차
+16 276 370 25	role=staticText label=사유 heading=True
+16 309 370 90	id=visits.detail.reason role=other
+32 325 338 58	role=staticText label=Kontrolle nach dem MRT\n\nBefund mitbringen
+16 423 370 25	role=staticText label=진료 때 물어볼 것 heading=True
+16 456 370 180	id=visits.detail.questions role=other
+32 464 338 44	id=visits.questions.row role=button label=Darf ich wieder laufen? actionable=True selected=True
+32 524 338 44	id=visits.questions.row role=button label=Wie lange noch die Schiene, auch nachts? actionable=True
+32 593 338 25	id=visits.questions.add role=textField label=질문 추가 actionable=True
+32 668 338 22	role=staticText label=관련 항목 heading=True
+32 710 338 44	id=related.row.document role=button label=문서, Befund Knie, 2026년 11월 12일 actionable=True
+32 770 338 44	id=related.row.conditionEpisode role=button label=질환, Kniebeschwerden actionable=True
+32 830 338 44	id=related.row.medication role=button label=약, Ibuprofen 400 actionable=True
+142 74 117 20	role=staticText label=Praxis am Park heading=True
+16 62 44 44	id=BackButton role=button label=뒤로 actionable=True
+342 62 44 44	id=visits.detail.menu role=button label=더 보기 actionable=True
+32 41 73 22	text=날짜와 시간 lines=1
+185 41 185 22	text=2026년 12월 4일 오전 9:30 lines=1
+32 67 28 22	text=병원 lines=1
+264 70 106 18	text=Praxis am Park lines=1
+32 93 28 22	text=의사 lines=1
+289 96 81 18	text=Dr. Beispiel lines=1
+32 119 42 22	text=진료과 lines=1
+289 122 81 18	text=Orthopädie lines=1
+32 145 28 22	text=종류 lines=1
+297 145 73 22	text=전문의 진료 lines=1
+32 171 28 22	text=상태 lines=1
+342 171 28 22	text=예정 lines=1
+32 197 59 22	text=치료 과정 lines=1
+226 200 144 18	text=Physiotherapie Knie lines=1
+303 218 67 18	text=6회 중 3회차 lines=1
+16 276 370 25	text=사유 lines=1
+32 325 338 58	text=Kontrolle nach dem MRT\n\nBefund mitbringen lines=3
+16 423 370 25	text=진료 때 물어볼 것 lines=1
+68 477 163 18	text=Darf ich wieder laufen? lines=1
+68 537 296 18	text=Wie lange noch die Schiene, auch nachts? lines=1
+32 593 338 25	lines=1
+32 593 338 25	text=질문 추가 lines=1
+32 668 338 22	text=관련 항목 lines=1
+70 713 86 18	text=Befund Knie lines=1
+70 733 92 18	text=2026년 11월 12일 lines=1
+70 783 127 18	text=Kniebeschwerden lines=1
+70 843 101 18	text=Ibuprofen 400 lines=1
+142 74 117 20	text=Praxis am Park lines=1

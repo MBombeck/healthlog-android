@@ -120,7 +120,7 @@ fun IllnessEpisodeDetailScreen(container: AppContainer, store: IllnessStore, epi
                 }
                 EpisodeSymptomsSection(container, store, current)
                 IllnessCorrelationSection(store.correlation, store.isLoadingCorrelation, units)
-                // omitted: EpisodeDocumentsCard: the documents of an episode come with the area of the documents
+                routes.episodeDocuments(current.id)
                 val path = LocalNavigationPath.current
                 RelatedRecordsLoadedSection(state.related) { link -> routes.openRelated(link, container, path) }
                 state.actionError?.let { HLFormErrorText(it) }

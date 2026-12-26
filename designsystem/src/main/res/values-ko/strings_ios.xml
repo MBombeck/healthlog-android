@@ -1836,6 +1836,7 @@
     <string name="anamnesis_value_smoking_status_former">과거에 흡연함</string>
     <string name="anamnesis_value_smoking_status_never">흡연한 적 없음</string>
     <string name="anamnesis_value_unknown">알 수 없는 값</string>
+    <string name="android_documents_nextpage">다른 페이지 촬영</string>
     <string name="android_health_browser_text">서버 페이지가 열려요. “Android 기기 연결”을 누른 다음 앱 링크를 눌러 주세요.</string>
     <string name="android_health_browser_title">브라우저에서 한 단계</string>
     <string name="android_health_group_body">바이탈과 신체</string>

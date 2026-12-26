@@ -1836,6 +1836,7 @@
     <string name="anamnesis_value_smoking_status_former">曾经吸烟</string>
     <string name="anamnesis_value_smoking_status_never">从不吸烟</string>
     <string name="anamnesis_value_unknown">未知值</string>
+    <string name="android_documents_nextpage">再拍一页</string>
     <string name="android_health_browser_text">将打开你的服务器。在那里轻点“连接 Android 设备”，然后轻点指向应用的链接。</string>
     <string name="android_health_browser_title">在浏览器中完成一步</string>
     <string name="android_health_group_body">体征与身体</string>

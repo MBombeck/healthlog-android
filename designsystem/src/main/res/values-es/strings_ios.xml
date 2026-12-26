@@ -1836,6 +1836,7 @@
     <string name="anamnesis_value_smoking_status_former">Fumaba antes</string>
     <string name="anamnesis_value_smoking_status_never">Nunca ha fumado</string>
     <string name="anamnesis_value_unknown">Valor desconocido</string>
+    <string name="android_documents_nextpage">Fotografiar otra página</string>
     <string name="android_health_browser_text">Se abre tu servidor. Toca allí «Conectar dispositivo Android» y después el enlace a la app.</string>
     <string name="android_health_browser_title">Un paso en el navegador</string>
     <string name="android_health_group_body">Constantes vitales y cuerpo</string>

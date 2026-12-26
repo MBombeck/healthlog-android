@@ -50,6 +50,9 @@ class ExportStore(private val api: APIClientProtocol, private val directory: Fil
         /** The full and the encrypted backup. iOS sweeps the reports and the lists and leaves these two to the system; they hold everything, so here they go as well. */
         private val backupPrefixes = listOf("healthlog-export-", "healthlog-backup-")
 
+        /** The originals of the vault that were shared, under their own names, so in a folder of their own. */
+        const val documentsFolder = "documents"
+
         /** What was exported a day ago or earlier goes when the app comes back to the front. */
         fun sweepOldFiles(directory: File = defaultDirectory, now: Instant = HLClock.now()) {
             DoctorReportTmpSweeper.sweep(directory, now)
@@ -58,6 +61,7 @@ class ExportStore(private val api: APIClientProtocol, private val directory: Fil
                 val written = file.lastModified()
                 if (backupPrefixes.any { file.name.startsWith(it) } && written > 0 && Instant.ofEpochMilli(written) < cutoff) file.delete()
             }
+            for (file in File(directory, documentsFolder).listFiles().orEmpty()) if (Instant.ofEpochMilli(file.lastModified()) < cutoff) file.delete()
         }
 
         /** The system clears the cache when it wants to. A sign-out does not wait for it. */

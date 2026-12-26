@@ -24,6 +24,7 @@ import dev.healthlog.android.stores.MeasurementsRoute
 import dev.healthlog.android.stores.MoreRoute
 import dev.healthlog.android.stores.SettingsRoute
 import dev.healthlog.android.stores.VaccinationsAvailability
+import dev.healthlog.android.stores.VisitsAvailability
 import dev.healthlog.android.stores.WellbeingRoute
 import dev.healthlog.android.stores.openTimelineFromMore
 import dev.healthlog.android.util.KnownServerVersion
@@ -81,8 +82,9 @@ private fun ClinicalSectionRows(container: AppContainer) {
     if (MoreScreen.isImagingAvailable(gate.modules, featureKeys = ServerFeatureKeys.observed.value)) {
         MoreRow(MoreScreen.Layout.imagingRow, HLSettingsActionRow.Presents.push) { container.appRouter.morePath += MoreRoute.imaging }
     }
-    // The visits are being built anew on iOS; until then they open in the browser.
-    if (MoreScreen.areVisitsAvailable(serverVersion = KnownServerVersion.observed.value)) MoreRow(MoreScreen.Layout.visitsRow) { openURL.open(WebArea.visits, server) }
+    if (VisitsAvailability.isAvailable(serverVersion = KnownServerVersion.observed.value, routeMissing = container.visitsStore.isRouteMissing)) {
+        MoreRow(MoreScreen.Layout.visitsRow, HLSettingsActionRow.Presents.push) { container.appRouter.morePath += MoreRoute.visits }
+    }
     if (gate.isEnabled(ModuleKey.illness)) MoreRow(MoreScreen.Layout.illnessRow, HLSettingsActionRow.Presents.push) { container.appRouter.morePath += MoreRoute.illness }
     // Off until the server says on.
     if (SeizuresModule.isAvailable(gate.modules)) MoreRow(MoreScreen.Layout.seizuresRow, HLSettingsActionRow.Presents.push) { container.appRouter.morePath += MoreRoute.seizures }
@@ -93,7 +95,7 @@ private fun ClinicalSectionRows(container: AppContainer) {
     ) {
         MoreRow(MoreScreen.Layout.vaccinationsRow, HLSettingsActionRow.Presents.push) { container.appRouter.morePath += MoreRoute.vaccinations }
     }
-    if (gate.isEnabled(ModuleKey.inboundDocuments)) MoreRow(MoreScreen.Layout.documentsRow) { openURL.open(WebArea.documents, server) }
+    if (gate.isEnabled(ModuleKey.inboundDocuments)) MoreRow(MoreScreen.Layout.documentsRow, HLSettingsActionRow.Presents.push) { container.appRouter.morePath += MoreRoute.documents }
     if (gate.isEnabled(ModuleKey.nutrients)) MoreRow(MoreScreen.Layout.nutritionRow) { openURL.open(WebArea.nutrients, server) }
     if (gate.isEnabled(ModuleKey.environment)) MoreRow(MoreScreen.Layout.environmentRow, HLSettingsActionRow.Presents.push) { container.appRouter.morePath += MoreRoute.environment }
     if (gate.isEnabled(ModuleKey.mentalHealth)) MoreRow(MoreScreen.Layout.mentalWellbeingRow, HLSettingsActionRow.Presents.push) { container.appRouter.morePath += WellbeingRoute.mentalWellbeing }
@@ -112,10 +114,6 @@ private fun MoreRow(row: MoreScreen.Layout.Row, presents: HLSettingsActionRow.Pr
 /** From `TimelineRepository.swift`: an unknown version counts as new enough. */
 @Suppress("UnusedReceiverParameter")
 internal fun MoreScreen.isTimelineAvailable(serverVersion: String?): Boolean = serverVersion == null || ServerVersionInfo(serverVersion).isAtLeast("1.42.0")
-
-/** From `VisitsStore.swift`: an unknown version counts as new enough. */
-@Suppress("UnusedReceiverParameter")
-internal fun MoreScreen.areVisitsAvailable(serverVersion: String?): Boolean = serverVersion == null || ServerVersionInfo(serverVersion).isAtLeast("1.37.2")
 
 /** From `ImagingExam.swift`: the server names the area, and the module is not off. */
 @Suppress("UnusedReceiverParameter")

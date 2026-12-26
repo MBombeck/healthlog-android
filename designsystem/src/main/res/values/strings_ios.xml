@@ -1836,6 +1836,7 @@
     <string name="anamnesis_value_smoking_status_former">Used to smoke</string>
     <string name="anamnesis_value_smoking_status_never">Never smoked</string>
     <string name="anamnesis_value_unknown">Unknown value</string>
+    <string name="android_documents_nextpage">Take another page</string>
     <string name="android_health_browser_text">Your server opens. Tap “Connect Android device” there, then the link to the app.</string>
     <string name="android_health_browser_title">One step in the browser</string>
     <string name="android_health_group_body">Vitals and body</string>

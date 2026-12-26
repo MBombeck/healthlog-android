@@ -8,6 +8,7 @@ import dev.healthlog.android.designsystem.IcuFormats
 import dev.healthlog.android.designsystem.ResourceCatalogue
 import dev.healthlog.android.models.descriptor
 import dev.healthlog.android.models.displayName
+import dev.healthlog.android.screens.documents.DocumentIntake
 import dev.healthlog.android.services.HealthConnectSync
 import dev.healthlog.android.services.HealthLogHost
 import dev.healthlog.android.services.NotificationChannels
@@ -30,6 +31,9 @@ class HealthLogApplication : Application(), HealthLogHost {
             it.start()
         }
     }
+
+    /** Outlives the window: the camera and the picker of the system lie over it. */
+    val documentIntake: DocumentIntake by lazy(LazyThreadSafetyMode.NONE) { DocumentIntake(container, this) }
 
     override val mainActivity: Class<out Activity> = MainActivity::class.java
 

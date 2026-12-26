@@ -11,8 +11,6 @@ import dev.healthlog.android.util.appendingPathComponent
  * each entry goes when its screen comes.
  */
 enum class WebArea(internal val path: String) {
-    visits("/care?view=visits"),
-    documents("/documents"),
     nutrients("/insights/nutrients"),
     mentalWellbeing("/mental-wellbeing"),
     achievements("/achievements"),

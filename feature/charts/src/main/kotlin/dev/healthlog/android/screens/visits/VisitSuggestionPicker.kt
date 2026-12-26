@@ -4,16 +4,19 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.testTag
-import dev.healthlog.android.designsystem.HLDateFormat
+import dev.healthlog.android.designsystem.HLCard
+import dev.healthlog.android.designsystem.HLCardLayout
+import dev.healthlog.android.designsystem.HLFormErrorText
 import dev.healthlog.android.designsystem.HLFormPicker
-import dev.healthlog.android.designsystem.HLRowDetail
 import dev.healthlog.android.designsystem.localizedString
 import dev.healthlog.android.models.VisitSuggestions
+import dev.healthlog.android.stores.VisitsStore
 import dev.healthlog.android.util.Calendar
-import dev.healthlog.android.util.localized
+import dev.healthlog.android.util.Task
 import java.time.Instant
 
 /**
@@ -25,26 +28,6 @@ import java.time.Instant
 fun VisitSuggestionPicker(candidates: List<VisitSuggestions.Candidate>, selection: String?, onSelect: (String?) -> Unit) = HLFormPicker(
     localizedString("visits.suggestion.title"), selection, onSelect, listOf(null) + candidates.map { it.id }, Modifier.testTag("visits.suggestion"),
 ) { id -> candidates.firstOrNull { it.id == id }?.let(VisitsPresentation::choice) ?: localizedString("visits.suggestion.none") }
-
-/** The words of a visit that is offered. */
-object VisitsPresentation {
-    fun choice(candidate: VisitSuggestions.Candidate): String {
-        val who = candidate.practitionerName?.trim()?.ifEmpty { null } ?: kindName(candidate.kind)
-        return HLRowDetail.joined(listOf(who, HLDateFormat.date(candidate.occurredAt))) ?: who
-    }
-
-    fun kindName(kind: String?): String = when (kind) {
-        "ROUTINE" -> localized("visit.kind.routine")
-        "ACUTE" -> localized("visit.kind.acute")
-        "SPECIALIST" -> localized("visit.kind.specialist")
-        "PREVENTIVE" -> localized("visit.kind.preventive")
-        "EMERGENCY" -> localized("visit.kind.emergency")
-        "HOSPITAL" -> localized("visit.kind.hospital")
-        "THERAPY" -> localized("visit.kind.therapy")
-        "PROCEDURE" -> localized("visit.kind.procedure")
-        else -> localized("visit.kind.other")
-    }
-}
 
 /** What is offered for a day, and which one is chosen. */
 class VisitSuggestionsReader(private val ask: suspend (Instant) -> VisitSuggestions) {
@@ -64,4 +47,30 @@ class VisitSuggestionsReader(private val ask: suspend (Instant) -> VisitSuggesti
 @Composable
 fun ReadVisitSuggestions(reader: VisitSuggestionsReader, day: Instant) = LaunchedEffect(reader, Calendar.current.startOfDay(day)) { reader.read(day) }
 
-// omitted: DocumentVisitSuggestionCard: on the page of a document, which comes with the documents
+/** "Belongs to visit" on the page of a document: choosing files it at once, so nothing stands chosen ahead. */
+@Composable
+fun DocumentVisitSuggestionCard(documentID: String, day: Instant, store: VisitsStore, onLinked: suspend () -> Unit) {
+    val reader = remember(store) { VisitSuggestionsReader(store::suggestions) }
+    ReadVisitSuggestions(reader, day)
+    var chosen: String? by remember { mutableStateOf(null) }
+    var error: String? by remember { mutableStateOf(null) }
+    if (reader.suggestions.candidates.isEmpty()) return
+    HLCard(layout = HLCardLayout.rows) {
+        VisitSuggestionPicker(reader.suggestions.candidates, chosen) { id ->
+            chosen = id
+            if (id != null) {
+                Task {
+                    error = null
+                    if (store.linkDocument(documentID, to = id)) {
+                        onLinked()
+                    } else {
+                        error = store.lastError
+                        store.clearError()
+                        chosen = null
+                    }
+                }
+            }
+        }
+        error?.let { HLFormErrorText(it) }
+    }
+}

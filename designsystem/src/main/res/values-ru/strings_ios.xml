@@ -1836,6 +1836,7 @@
     <string name="anamnesis_value_smoking_status_former">Курил(а) раньше</string>
     <string name="anamnesis_value_smoking_status_never">Никогда не курил</string>
     <string name="anamnesis_value_unknown">Неизвестное значение</string>
+    <string name="android_documents_nextpage">Снять ещё страницу</string>
     <string name="android_health_browser_text">Откроется ваш сервер. Нажмите там «Подключить устройство Android», затем ссылку на приложение.</string>
     <string name="android_health_browser_title">Один шаг в браузере</string>
     <string name="android_health_group_body">Показатели и тело</string>

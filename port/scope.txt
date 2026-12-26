@@ -867,3 +867,6 @@ HealthLog/Stores/ChartsStore.swift
 HealthLog/Stores/LabScanRow+MarkerUnits.swift
 HealthLog/Stores/SettingsStore+ProfileHeight.swift
 HealthLog/Stores/WellnessCardVisibilityStore.swift
+
+# The notice about a reading out of its range
+HealthLog/Services/ThresholdNudge/*.swift

@@ -24,6 +24,7 @@ import dev.healthlog.android.designsystem.HLSettingsActionRow
 import dev.healthlog.android.designsystem.HLSettingsToggleRow
 import dev.healthlog.android.designsystem.HLSpace
 import dev.healthlog.android.designsystem.HLText
+import dev.healthlog.android.designsystem.HLTextRole
 import dev.healthlog.android.designsystem.Image
 import dev.healthlog.android.designsystem.Stepper
 import dev.healthlog.android.designsystem.Text
@@ -34,6 +35,7 @@ import dev.healthlog.android.models.medicationLowStockRunwayMin
 import dev.healthlog.android.repositories.MedicationSnooze
 import dev.healthlog.android.services.LockScreenPrivacy
 import dev.healthlog.android.services.NotificationContentPrivacy
+import dev.healthlog.android.services.thresholdnudge.ThresholdNudgePrefStore
 import dev.healthlog.android.util.Task
 import dev.healthlog.android.util.localized
 
@@ -164,6 +166,21 @@ private fun NotificationsScreenState.applyLockScreenPrivacyChange() {
     Task { reminders?.wordingChanged() }
 }
 
+/** Says that a reading that was just recorded is out of its range. A choice for this phone, off by default. */
+@Composable
+internal fun NotificationsScreenState.OutOfRangeNudgeCard() = HLCard(localizedString("threshold.nudge.settings.title")) {
+    HLSettingsToggleRow(
+        localizedString("threshold.nudge.settings.label"), description = null, isOn = outOfRangeNudgeEnabled,
+        onChange = {
+            outOfRangeNudgeEnabled = it
+            ThresholdNudgePrefStore.setEnabled(it)
+        },
+        accessibilityID = "NotificationsScreen.outOfRangeNudgeToggle",
+    )
+    // Read before somebody turns it on: where the ranges come from, and that this is no advice.
+    Text(localizedString("threshold.nudge.settings.disclaimer"), HLTextRole.note, Modifier.fillMaxWidth().testTag("NotificationsScreen.outOfRangeNudgeDisclaimer"))
+}
+
 /** Whether what the server sends may carry figures. Only where it knows the setting. */
 @Composable
 internal fun NotificationsScreenState.NotificationContentCard() {
@@ -178,7 +195,6 @@ internal fun NotificationsScreenState.NotificationContentCard() {
 
 // omitted: moodReminderCard, moodReminderTimeBinding, moodReminderInFlight, moodReminderHourSelection: the evening reminder comes with the mood area; the web has the switch
 // omitted: measurementReminderCard, measurementReminderInFlight: silences the push of the iPhone; the list of the check-ups is in the browser
-// omitted: outOfRangeNudgeCard, outOfRangeNudgeEnabled: the hint on a value out of its range comes with the entry of values
 // inlined: requestSystemAuthorization: rememberReminderFix asks the system
 // inlined: hlText: HLRow draws the two lines
 // inlined: HLSpace.xxs 0 of 1, role rowSubtitle 0 of 1, font hlSubhead 1 of 2: HLRow draws the state and the line under it

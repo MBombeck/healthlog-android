@@ -27,6 +27,7 @@ import dev.healthlog.android.services.AuthenticatedSessionLeaseRegistry
 import dev.healthlog.android.services.HLLog
 import dev.healthlog.android.services.IdempotencyKey
 import dev.healthlog.android.services.LogSanitizer
+import dev.healthlog.android.services.thresholdnudge.ThresholdNudgeCoordinator
 import dev.healthlog.android.util.HLError
 import dev.healthlog.android.util.StoreEffectDiagnostics
 import dev.healthlog.android.util.resultOf
@@ -68,6 +69,10 @@ class LabsStore(internal val repository: LabsRepository, private val undo: UndoC
         private set
     var listLayout: LabsListLayout? by mutableStateOf(null)
         private set
+
+    /** Says that a reading is out of its range, for whoever asked for that. Null without notifications. */
+    // @ObservationIgnored
+    var thresholdNudge: ThresholdNudgeCoordinator? = null
 
     /** Deleted a moment ago and not yet past taking back. */
     var pendingRestoreIDs: List<String> by mutableStateOf(emptyList())
@@ -220,10 +225,12 @@ class LabsStore(internal val repository: LabsRepository, private val undo: UndoC
         lastError = null
         val clientEntityId = optimisticID()
         return try {
-            repository.createLab(body, idempotencyKey = idempotencyKey, clientEntityId = clientEntityId)
+            val created = repository.createLab(body, idempotencyKey = idempotencyKey, clientEntityId = clientEntityId)
             sessionLease.requireCurrent()
             if (reloadAfterCreate) load()
             sessionLease.requireCurrent()
+            // The row as the server stored and judged it.
+            thresholdNudge?.handleCreatedLab(created)
             true
         } catch (cancellation: CancellationException) {
             throw cancellation
@@ -499,5 +506,4 @@ class LabsStore(internal val repository: LabsRepository, private val undo: UndoC
     }
 }
 
-// omitted: thresholdNudge: the notice about a reading out of its range, with the notifications
 // omitted: seedForTesting: a test fills the store over the network

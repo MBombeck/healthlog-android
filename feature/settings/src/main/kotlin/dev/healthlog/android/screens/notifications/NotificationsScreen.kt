@@ -17,6 +17,7 @@ import dev.healthlog.android.models.medicationLowStockRunwayDefault
 import dev.healthlog.android.repositories.NotificationsRepository
 import dev.healthlog.android.services.LockScreenPrivacy
 import dev.healthlog.android.services.NotificationContentPrivacy
+import dev.healthlog.android.services.thresholdnudge.ThresholdNudgePrefStore
 import dev.healthlog.android.stores.AppContainer
 import dev.healthlog.android.stores.LocalReminders
 import dev.healthlog.android.stores.NotificationsStore
@@ -30,6 +31,7 @@ class NotificationsScreenState(val store: NotificationsStore, val reminders: Loc
     /** Where the threshold begins when somebody switches the warning on. */
     var lowStockDaysSelection by mutableStateOf(store.lowStockRunwayDays ?: medicationLowStockRunwayDefault)
     var hideMedicationNameOnLockScreen by mutableStateOf(LockScreenPrivacy.hideMedicationNameSetting())
+    var outOfRangeNudgeEnabled by mutableStateOf(ThresholdNudgePrefStore.isEnabled())
     var hideNotificationContent by mutableStateOf(NotificationContentPrivacy.isOn())
 
     /** A test was sent and is said so for a few seconds. */
@@ -52,6 +54,7 @@ fun NotificationsScreen(container: AppContainer, routes: NotificationsRoutes) {
                 MoreChannelsCard(routes)
                 state.SnoozeCard()
                 state.LowStockCard()
+                state.OutOfRangeNudgeCard()
                 state.PreferencesCards()
                 state.LockScreenPrivacyCard()
                 state.NotificationContentCard()
@@ -194,7 +197,7 @@ object NotificationEventPriority {
 // omitted: provisional, unknown, needsCallout, tint, t_provisionally_active_11e2, t_status_unknown_e412, t_silent_delivery_to_notification_center_27ba, t_ios_hasn_t_delivered_anything_yet_c841: Android knows on and off, and says it at once
 // omitted: systemAuthorizationStatus: SystemPermissionCard reads it from the phone
 // omitted: servicesStore, emailStore: the forms of those channels are in the browser
-// omitted: moodReminderInFlight, moodReminderHourSelection, measurementReminderInFlight, outOfRangeNudgeEnabled: their cards come with their areas
+// omitted: moodReminderInFlight, moodReminderHourSelection, measurementReminderInFlight: their cards come with their areas
 // omitted: PushRelaySettingsCard: there is no relay on Android
 // omitted: hlPageActions: the page explains the Focus filter of iOS and the webhook, and has neither
 // inlined: hlAcknowledgeAlert: Alert with one button

@@ -675,7 +675,8 @@ HealthLogTests/Services/SensitiveDataBackupExclusionTests.swift	HealthLog/Util/S
 HealthLogTests/Services/SignOutEverywhereElseGateTests.swift	HealthLog/Services/APIClient+ServerVersion.swift	3	open
 HealthLogTests/Services/SkippedRefusalDetailTests.swift	HealthLog/Models/Labs/LabsOCRDTO.swift	5	open
 HealthLogTests/Services/StatusFamilyServerConsentTests.swift	HealthLog/Models/BloodPressureWeek.swift	3	open
-HealthLogTests/Services/ThresholdNudgeTests.swift	HealthLog/Screens/Measure/MeasureEntryAssist.swift	11	open
+HealthLogTests/Services/ThresholdNudgeCoordinatorTests.swift	HealthLog/Services/ThresholdNudge/ThresholdNudgeCoordinator.swift	10	transferred
+HealthLogTests/Services/ThresholdNudgeTests.swift	HealthLog/Screens/Measure/MeasureEntryAssist.swift	11	transferred
 HealthLogTests/Services/UploadRateLimitAndSkipBoundTests.swift	HealthLog/Repositories/LabsOCRRepository.swift	10	open
 HealthLogTests/Services/WebAuthenticationSessionSeamTests.swift	HealthLog/Services/WebAuthenticationSession.swift	2	open
 HealthLogTests/Stores/AICapabilityGateTests.swift	HealthLog/Stores/AICapabilityGate.swift	9	transferred

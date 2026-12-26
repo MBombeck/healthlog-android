@@ -2,8 +2,11 @@ package dev.healthlog.android.services
 
 import android.app.AlarmManager
 import android.app.Notification
+import android.app.NotificationManager
+import android.content.Context
 import android.os.Build
 import android.provider.Settings
+import androidx.test.core.app.ApplicationProvider
 import androidx.work.ListenableWorker
 import dev.healthlog.android.cache.ReminderLog.Cause
 import dev.healthlog.android.cache.ReminderLog.Outcome
@@ -14,6 +17,7 @@ import dev.healthlog.android.models.ReminderAccess
 import dev.healthlog.android.models.TimeOfDay
 import dev.healthlog.android.models.Weekday
 import dev.healthlog.android.services.MedicationReminderCompletion.ResolvedSlot
+import dev.healthlog.android.services.thresholdnudge.ThresholdNudgeContent
 import dev.healthlog.android.stores.LowStockRunwayPrefStore
 import dev.healthlog.android.stores.ReminderSnapshot
 import dev.healthlog.android.util.HLClock
@@ -31,6 +35,7 @@ import org.junit.Rule
 import org.junit.Test
 import org.junit.runner.RunWith
 import org.robolectric.RobolectricTestRunner
+import org.robolectric.Shadows.shadowOf
 import org.robolectric.annotation.Config
 import org.robolectric.shadows.ShadowAlarmManager
 
@@ -447,6 +452,32 @@ class DoseRemindersTest {
         assertEquals("gone with the reason for it", 0, world.shown.size)
         load(6)
         assertEquals(1, world.shown.size)
+    }
+
+    @Test
+    fun `a reading out of its range is a quiet note that leads to the laboratory`() {
+        val content = ThresholdNudgeContent("Out of range", "Glucose 250", "healthlog://labs")
+        assertTrue(world.process().sayOutOfRange(content, "bm-1#above"))
+        assertTrue("in the place of the first", world.process().sayOutOfRange(content, "bm-1#above"))
+        val shown = world.shown.single()
+        assertEquals("Out of range", shown.extras.getString(Notification.EXTRA_TITLE))
+        assertEquals(Notification.VISIBILITY_PRIVATE, shown.visibility)
+        val context = ApplicationProvider.getApplicationContext<Context>()
+        val channel = context.getSystemService(NotificationManager::class.java).getNotificationChannel(shown.channelId)
+        assertEquals("never a sound", NotificationManager.IMPORTANCE_LOW, channel.importance)
+        val tap = shadowOf(shown.contentIntent).savedIntent
+        assertNull(DoseNotification.landing(tap))
+        assertTrue(DoseNotification.leadsToLabs(tap))
+        assertFalse("read once", DoseNotification.leadsToLabs(tap))
+
+        NotificationContentPrivacy.set(true)
+        world.process().sayOutOfRange(content, "bm-1#above")
+        assertFalse("250" in world.shown.single().extras.toString())
+        runBlocking { world.process().clear() }
+        assertEquals("gone with the account", 0, world.shown.size)
+        world.switchOff(NotificationChannels.outOfRange)
+        assertFalse(world.process().sayOutOfRange(content, "bm-1#above"))
+        assertEquals(0, world.shown.size)
     }
 
     @Test

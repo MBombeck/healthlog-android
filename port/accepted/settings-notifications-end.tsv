@@ -1,22 +1,25 @@
 # englishDark
-32 -1179 338 18	role=staticText label=Device permission heading=True
-32 -1137 338 44	role=staticText label=Notifications are on
-32 -1045 338 18	role=staticText label=Channels heading=True
-32 -1002 338 44	id=notifications.channel.c1.state role=staticText label=Active
-32 -942 338 44	id=notifications.channel.c2.state role=staticText label=Not enabled.
-32 -858 338 44	id=notifications.channels.web role=button label=Telegram, ntfy, webhook, e-mail actionable=True
-32 -774 338 18	role=staticText label=Remind me later heading=True
-32 -732 338 44	id=NotificationsScreen.snoozeMinutes role=other
-32 -719 132 18	role=staticText label=Remind again after
-301 -720 69 20	role=button label=Remind again after value=30 min actionable=True
-32 -672 338 30	role=staticText label=Applies to every medication, on the notification, the alarm and in the app.
-32 -594 338 18	role=staticText label=Low-supply alert heading=True
-32 -551 338 44	id=NotificationsScreen.lowStockToggle role=switch label=Low-supply alert value=1 actionable=True
-32 -491 338 44	id=NotificationsScreen.lowStockThreshold role=other
-32 -478 182 18	role=staticText label=Warn at
-222 -478 46 18	role=staticText label=7 days
-276 -485 47 32	role=button label=Decrement actionable=True
-323 -485 47 32	role=button label=Increment actionable=True
+32 -1399 338 18	role=staticText label=Device permission heading=True
+32 -1356 338 44	role=staticText label=Notifications are on
+32 -1264 338 18	role=staticText label=Channels heading=True
+32 -1222 338 44	id=notifications.channel.c1.state role=staticText label=Active
+32 -1162 338 44	id=notifications.channel.c2.state role=staticText label=Not enabled.
+32 -1078 338 44	id=notifications.channels.web role=button label=Telegram, ntfy, webhook, e-mail actionable=True
+32 -994 338 18	role=staticText label=Remind me later heading=True
+32 -952 338 44	id=NotificationsScreen.snoozeMinutes role=other
+32 -939 132 18	role=staticText label=Remind again after
+301 -940 69 20	role=button label=Remind again after value=30 min actionable=True
+32 -892 338 30	role=staticText label=Applies to every medication, on the notification, the alarm and in the app.
+32 -813 338 18	role=staticText label=Low-supply alert heading=True
+32 -771 338 44	id=NotificationsScreen.lowStockToggle role=switch label=Low-supply alert value=1 actionable=True
+32 -711 338 44	id=NotificationsScreen.lowStockThreshold role=other
+32 -698 182 18	role=staticText label=Warn at
+222 -698 46 18	role=staticText label=7 days
+276 -705 47 32	role=button label=Decrement actionable=True
+323 -705 47 32	role=button label=Increment actionable=True
+32 -619 338 18	role=staticText label=Range reminders heading=True
+32 -577 338 44	id=NotificationsScreen.outOfRangeNudgeToggle role=switch label=Out-of-range reminder value=0 actionable=True
+32 -517 338 69	id=NotificationsScreen.outOfRangeNudgeDisclaimer role=staticText label=Not medical advice. HealthLog only checks readings against the reference or target ranges from your lab results and the markers you define. It never sets its own.
 32 -399 338 18	role=staticText label=Events: Telegram heading=True
 32 -357 338 44	id=notifications.event.c1.MEDICATION_REMINDER role=switch label=Medication reminder value=1 actionable=True
 32 -297 338 44	id=notifications.event.c1.MEDICATION_LOW_STOCK role=switch label=Medication stock low value=0 actionable=True
@@ -40,22 +43,25 @@
 32 830 338 44	id=notifications.systemSettings role=button label=Open System Settings actionable=True
 150 74 102 20	role=staticText label=Notifications heading=True
 16 62 44 44	id=BackButton role=button label=Back actionable=True
-32 -1179 338 18	text=Device permission lines=1
-62 -1124 138 18	text=Notifications are on lines=1
-32 -1045 338 18	text=Channels lines=1
-32 -989 66 18	text=Telegram lines=1
-333 -988 37 14	text=Active lines=1
-32 -929 28 18	text=ntfy lines=1
-296 -928 74 14	text=Not enabled. lines=1
-70 -845 227 18	text=Telegram, ntfy, webhook, e-mail lines=1
-32 -774 338 18	text=Remind me later lines=1
-32 -719 132 18	text=Remind again after lines=1
-301 -720 53 20	text=30 min lines=1
-32 -672 338 30	text=Applies to every medication, on the notification, the alarm and in the app. lines=2
-32 -594 338 18	text=Low-supply alert lines=1
-32 -538 119 18	text=Low-supply alert lines=1
-32 -478 182 18	text=Warn at lines=1
-222 -478 46 18	text=7 days lines=1
+32 -1399 338 18	text=Device permission lines=1
+62 -1343 138 18	text=Notifications are on lines=1
+32 -1264 338 18	text=Channels lines=1
+32 -1209 66 18	text=Telegram lines=1
+333 -1207 37 14	text=Active lines=1
+32 -1149 28 18	text=ntfy lines=1
+296 -1147 74 14	text=Not enabled. lines=1
+70 -1065 227 18	text=Telegram, ntfy, webhook, e-mail lines=1
+32 -994 338 18	text=Remind me later lines=1
+32 -939 132 18	text=Remind again after lines=1
+301 -940 53 20	text=30 min lines=1
+32 -892 338 30	text=Applies to every medication, on the notification, the alarm and in the app. lines=2
+32 -813 338 18	text=Low-supply alert lines=1
+32 -758 119 18	text=Low-supply alert lines=1
+32 -698 182 18	text=Warn at lines=1
+222 -698 46 18	text=7 days lines=1
+32 -619 338 18	text=Range reminders lines=1
+32 -564 160 18	text=Out-of-range reminder lines=1
+32 -517 338 69	text=Not medical advice. HealthLog only checks readings against the reference or target ranges from your lab results and the markers you define. It never sets its own. lines=4
 32 -399 338 18	text=Events: Telegram lines=1
 32 -344 146 18	text=Medication reminder lines=1
 32 -284 149 18	text=Medication stock low lines=1
@@ -82,24 +88,27 @@
 70 843 156 18	text=Open System Settings lines=1
 150 74 102 20	text=Notifications lines=1
 # germanLargestFont
-32 -2421 246 32	role=staticText label=Geräteberechtigung heading=True
-32 -2365 338 70	role=staticText label=Mitteilungen sind an
-32 -2247 84 32	role=staticText label=Kanäle heading=True
-32 -2190 338 65	id=notifications.channel.c1.state role=staticText label=Aktiv
-32 -2109 338 65	id=notifications.channel.c2.state role=staticText label=Nicht freigeschaltet.
-32 -2004 338 119	id=notifications.channels.web role=button label=Telegram, ntfy, Webhook, E-Mail actionable=True
-32 -1845 190 32	role=staticText label=Später erinnern heading=True
-32 -1789 338 69	id=NotificationsScreen.snoozeMinutes role=other
-32 -1789 257 32	role=staticText label=Wieder erinnern nach
-32 -1752 120 32	role=button label=Wieder erinnern nach value=30 Min. actionable=True
-32 -1704 338 93	role=staticText label=Gilt für jedes Medikament, in der Mitteilung, beim Alarm und in der App.
-32 -1563 223 32	role=staticText label=Bestandswarnung heading=True
-32 -1507 338 44	id=NotificationsScreen.lowStockToggle role=switch label=Bestandswarnung value=1 actionable=True
-32 -1447 338 44	id=NotificationsScreen.lowStockThreshold role=other
-32 -1441 147 32	role=staticText label=Warnen ab
-187 -1441 80 32	role=staticText label=7 Tage
-276 -1441 47 32	role=button label=Verringern actionable=True
-323 -1441 47 32	role=button label=Erhöhen actionable=True
+32 -2883 246 32	role=staticText label=Geräteberechtigung heading=True
+32 -2826 338 70	role=staticText label=Mitteilungen sind an
+32 -2708 84 32	role=staticText label=Kanäle heading=True
+32 -2652 338 65	id=notifications.channel.c1.state role=staticText label=Aktiv
+32 -2571 338 65	id=notifications.channel.c2.state role=staticText label=Nicht freigeschaltet.
+32 -2466 338 119	id=notifications.channels.web role=button label=Telegram, ntfy, Webhook, E-Mail actionable=True
+32 -2307 190 32	role=staticText label=Später erinnern heading=True
+32 -2250 338 69	id=NotificationsScreen.snoozeMinutes role=other
+32 -2250 257 32	role=staticText label=Wieder erinnern nach
+32 -2214 120 32	role=button label=Wieder erinnern nach value=30 Min. actionable=True
+32 -2165 338 93	role=staticText label=Gilt für jedes Medikament, in der Mitteilung, beim Alarm und in der App.
+32 -2025 223 32	role=staticText label=Bestandswarnung heading=True
+32 -1968 338 44	id=NotificationsScreen.lowStockToggle role=switch label=Bestandswarnung value=1 actionable=True
+32 -1908 338 44	id=NotificationsScreen.lowStockThreshold role=other
+32 -1902 147 32	role=staticText label=Warnen ab
+187 -1902 80 32	role=staticText label=7 Tage
+276 -1902 47 32	role=button label=Verringern actionable=True
+323 -1902 47 32	role=button label=Erhöhen actionable=True
+32 -1816 231 32	role=staticText label=Bereichs-Hinweise heading=True
+32 -1759 338 68	id=NotificationsScreen.outOfRangeNudgeToggle role=switch label=Hinweis außerhalb des Bereichs value=0 actionable=True
+32 -1675 338 272	id=NotificationsScreen.outOfRangeNudgeDisclaimer role=staticText label=Keine medizinische Beratung. HealthLog vergleicht Werte nur mit den Referenz- oder Zielbereichen aus deinen Laborwerten und den von dir festgelegten Markern. Eigene Grenzwerte legt die App nie fest.
 32 -1355 253 32	role=staticText label=Ereignisse: Telegram heading=True
 32 -1298 338 68	id=notifications.event.c1.MEDICATION_REMINDER role=switch label=Medikamenten-Erinnerung value=1 actionable=True
 32 -1214 338 68	id=notifications.event.c1.MEDICATION_LOW_STOCK role=switch label=Medikamentenvorrat niedrig value=0 actionable=True
@@ -123,22 +132,25 @@
 32 755 338 119	id=notifications.systemSettings role=button label=System-Einstellungen öffnen actionable=True
 151 74 99 20	role=staticText label=Mitteilungen heading=True
 16 62 44 44	id=BackButton role=button label=Zurück actionable=True
-32 -2421 246 32	text=Geräteberechtigung lines=1
-32 -2327 241 32	text=Mitteilungen sind an lines=1
-32 -2247 84 32	text=Kanäle lines=1
-32 -2190 110 32	text=Telegram lines=1
-62 -2154 54 29	text=Aktiv lines=1
-32 -2109 47 32	text=ntfy lines=1
-32 -2073 215 29	text=Nicht freigeschaltet. lines=1
-32 -1954 301 68	text=Telegram, ntfy, Webhook, E-Mail lines=2
-32 -1845 190 32	text=Später erinnern lines=1
-32 -1789 257 32	text=Wieder erinnern nach lines=1
-32 -1752 92 32	text=30 Min. lines=1
-32 -1704 338 93	text=Gilt für jedes Medikament, in der Mitteilung, beim Alarm und in der App. lines=3
-32 -1563 223 32	text=Bestandswarnung lines=1
-32 -1501 217 32	text=Bestandswarnung lines=1
-32 -1441 147 32	text=Warnen ab lines=1
-187 -1441 80 32	text=7 Tage lines=1
+32 -2883 246 32	text=Geräteberechtigung lines=1
+32 -2789 241 32	text=Mitteilungen sind an lines=1
+32 -2708 84 32	text=Kanäle lines=1
+32 -2652 110 32	text=Telegram lines=1
+62 -2615 54 29	text=Aktiv lines=1
+32 -2571 47 32	text=ntfy lines=1
+32 -2534 215 29	text=Nicht freigeschaltet. lines=1
+32 -2415 301 68	text=Telegram, ntfy, Webhook, E-Mail lines=2
+32 -2307 190 32	text=Später erinnern lines=1
+32 -2250 257 32	text=Wieder erinnern nach lines=1
+32 -2214 92 32	text=30 Min. lines=1
+32 -2165 338 93	text=Gilt für jedes Medikament, in der Mitteilung, beim Alarm und in der App. lines=3
+32 -2025 223 32	text=Bestandswarnung lines=1
+32 -1962 217 32	text=Bestandswarnung lines=1
+32 -1902 147 32	text=Warnen ab lines=1
+187 -1902 80 32	text=7 Tage lines=1
+32 -1816 231 32	text=Bereichs-Hinweise lines=1
+32 -1759 265 68	text=Hinweis außerhalb des Bereichs lines=2
+32 -1675 338 272	text=Keine medizinische Beratung. HealthLog vergleicht Werte nur mit den Referenz- oder Zielbereichen aus deinen Laborwerten und den von dir festgelegten Markern. Eigene Grenzwerte legt die App nie fest. lines=8
 32 -1355 253 32	text=Ereignisse: Telegram lines=1
 32 -1298 269 68	text=Medikamenten-Erinnerung lines=2
 32 -1214 269 68	text=Medikamentenvorrat niedrig lines=2
@@ -165,24 +177,27 @@
 32 806 301 68	text=System-Einstellungen öffnen lines=2
 151 74 99 20	text=Mitteilungen lines=1
 # germanLight
-32 -1213 338 18	role=staticText label=Geräteberechtigung heading=True
-32 -1171 338 44	role=staticText label=Mitteilungen sind an
-32 -1079 338 18	role=staticText label=Kanäle heading=True
-32 -1036 338 44	id=notifications.channel.c1.state role=staticText label=Aktiv
-32 -976 338 44	id=notifications.channel.c2.state role=staticText label=Nicht freigeschaltet.
-32 -892 338 44	id=notifications.channels.web role=button label=Telegram, ntfy, Webhook, E-Mail actionable=True
-32 -808 338 18	role=staticText label=Später erinnern heading=True
-32 -766 338 44	id=NotificationsScreen.snoozeMinutes role=other
-32 -753 153 18	role=staticText label=Wieder erinnern nach
-296 -754 74 20	role=button label=Wieder erinnern nach value=30 Min. actionable=True
-32 -706 338 30	role=staticText label=Gilt für jedes Medikament, in der Mitteilung, beim Alarm und in der App.
-32 -628 338 18	role=staticText label=Bestandswarnung heading=True
-32 -585 338 44	id=NotificationsScreen.lowStockToggle role=switch label=Bestandswarnung value=1 actionable=True
-32 -525 338 44	id=NotificationsScreen.lowStockThreshold role=other
-32 -512 181 18	role=staticText label=Warnen ab
-221 -512 47 18	role=staticText label=7 Tage
-276 -519 47 32	role=button label=Verringern actionable=True
-323 -519 47 32	role=button label=Erhöhen actionable=True
+32 -1433 338 18	role=staticText label=Geräteberechtigung heading=True
+32 -1390 338 44	role=staticText label=Mitteilungen sind an
+32 -1298 338 18	role=staticText label=Kanäle heading=True
+32 -1256 338 44	id=notifications.channel.c1.state role=staticText label=Aktiv
+32 -1196 338 44	id=notifications.channel.c2.state role=staticText label=Nicht freigeschaltet.
+32 -1112 338 44	id=notifications.channels.web role=button label=Telegram, ntfy, Webhook, E-Mail actionable=True
+32 -1028 338 18	role=staticText label=Später erinnern heading=True
+32 -986 338 44	id=NotificationsScreen.snoozeMinutes role=other
+32 -973 153 18	role=staticText label=Wieder erinnern nach
+296 -974 74 20	role=button label=Wieder erinnern nach value=30 Min. actionable=True
+32 -926 338 30	role=staticText label=Gilt für jedes Medikament, in der Mitteilung, beim Alarm und in der App.
+32 -847 338 18	role=staticText label=Bestandswarnung heading=True
+32 -805 338 44	id=NotificationsScreen.lowStockToggle role=switch label=Bestandswarnung value=1 actionable=True
+32 -745 338 44	id=NotificationsScreen.lowStockThreshold role=other
+32 -732 181 18	role=staticText label=Warnen ab
+221 -732 47 18	role=staticText label=7 Tage
+276 -739 47 32	role=button label=Verringern actionable=True
+323 -739 47 32	role=button label=Erhöhen actionable=True
+32 -653 338 18	role=staticText label=Bereichs-Hinweise heading=True
+32 -611 338 44	id=NotificationsScreen.outOfRangeNudgeToggle role=switch label=Hinweis außerhalb des Bereichs value=0 actionable=True
+32 -551 338 69	id=NotificationsScreen.outOfRangeNudgeDisclaimer role=staticText label=Keine medizinische Beratung. HealthLog vergleicht Werte nur mit den Referenz- oder Zielbereichen aus deinen Laborwerten und den von dir festgelegten Markern. Eigene Grenzwerte legt die App nie fest.
 32 -433 338 18	role=staticText label=Ereignisse: Telegram heading=True
 32 -391 338 44	id=notifications.event.c1.MEDICATION_REMINDER role=switch label=Medikamenten-Erinnerung value=1 actionable=True
 32 -331 338 44	id=notifications.event.c1.MEDICATION_LOW_STOCK role=switch label=Medikamentenvorrat niedrig value=0 actionable=True
@@ -206,22 +221,25 @@
 32 830 338 44	id=notifications.systemSettings role=button label=System-Einstellungen öffnen actionable=True
 151 74 99 20	role=staticText label=Mitteilungen heading=True
 16 62 44 44	id=BackButton role=button label=Zurück actionable=True
-32 -1213 338 18	text=Geräteberechtigung lines=1
-62 -1158 142 18	text=Mitteilungen sind an lines=1
-32 -1079 338 18	text=Kanäle lines=1
-32 -1023 66 18	text=Telegram lines=1
-340 -1022 30 14	text=Aktiv lines=1
-32 -963 28 18	text=ntfy lines=1
-252 -962 118 14	text=Nicht freigeschaltet. lines=1
-70 -879 229 18	text=Telegram, ntfy, Webhook, E-Mail lines=1
-32 -808 338 18	text=Später erinnern lines=1
-32 -753 153 18	text=Wieder erinnern nach lines=1
-296 -754 58 20	text=30 Min. lines=1
-32 -706 338 30	text=Gilt für jedes Medikament, in der Mitteilung, beim Alarm und in der App. lines=2
-32 -628 338 18	text=Bestandswarnung lines=1
-32 -572 127 18	text=Bestandswarnung lines=1
-32 -512 181 18	text=Warnen ab lines=1
-221 -512 47 18	text=7 Tage lines=1
+32 -1433 338 18	text=Geräteberechtigung lines=1
+62 -1377 142 18	text=Mitteilungen sind an lines=1
+32 -1298 338 18	text=Kanäle lines=1
+32 -1243 66 18	text=Telegram lines=1
+340 -1241 30 14	text=Aktiv lines=1
+32 -1183 28 18	text=ntfy lines=1
+252 -1181 118 14	text=Nicht freigeschaltet. lines=1
+70 -1099 229 18	text=Telegram, ntfy, Webhook, E-Mail lines=1
+32 -1028 338 18	text=Später erinnern lines=1
+32 -973 153 18	text=Wieder erinnern nach lines=1
+296 -974 58 20	text=30 Min. lines=1
+32 -926 338 30	text=Gilt für jedes Medikament, in der Mitteilung, beim Alarm und in der App. lines=2
+32 -847 338 18	text=Bestandswarnung lines=1
+32 -792 127 18	text=Bestandswarnung lines=1
+32 -732 181 18	text=Warnen ab lines=1
+221 -732 47 18	text=7 Tage lines=1
+32 -653 338 18	text=Bereichs-Hinweise lines=1
+32 -598 225 18	text=Hinweis außerhalb des Bereichs lines=1
+32 -551 338 69	text=Keine medizinische Beratung. HealthLog vergleicht Werte nur mit den Referenz- oder Zielbereichen aus deinen Laborwerten und den von dir festgelegten Markern. Eigene Grenzwerte legt die App nie fest. lines=4
 32 -433 338 18	text=Ereignisse: Telegram lines=1
 32 -378 188 18	text=Medikamenten-Erinnerung lines=1
 32 -318 199 18	text=Medikamentenvorrat niedrig lines=1
@@ -248,24 +266,27 @@
 70 843 203 18	text=System-Einstellungen öffnen lines=1
 151 74 99 20	text=Mitteilungen lines=1
 # koreanLight
-32 -1187 338 22	role=staticText label=기기 권한 heading=True
-32 -1141 338 44	role=staticText label=알림이 켜져 있어요
-32 -1049 338 22	role=staticText label=채널 heading=True
-32 -1002 338 44	id=notifications.channel.c1.state role=staticText label=활성
-32 -942 338 44	id=notifications.channel.c2.state role=staticText label=사용 안 함.
-32 -858 338 44	id=notifications.channels.web role=button label=Telegram, ntfy, 웹훅, 이메일 actionable=True
-32 -774 338 22	role=staticText label=나중에 알림 heading=True
-32 -728 338 44	id=NotificationsScreen.snoozeMinutes role=other
-32 -717 87 22	role=staticText label=다시 알림까지
-317 -718 53 25	role=button label=다시 알림까지 value=30분 actionable=True
-32 -668 262 18	role=staticText label=모든 약에 적용돼요. 알림, 알람, 앱에서 모두 같아요.
-32 -602 338 22	role=staticText label=재고 부족 알림 heading=True
-32 -556 338 44	id=NotificationsScreen.lowStockToggle role=switch label=재고 부족 알림 value=1 actionable=True
-32 -496 338 44	id=NotificationsScreen.lowStockThreshold role=other
-32 -485 204 22	role=staticText label=알림 기준
-244 -485 23 22	role=staticText label=7일
-276 -490 47 32	role=button label=감소 actionable=True
-323 -490 47 32	role=button label=증가 actionable=True
+32 -1396 338 22	role=staticText label=기기 권한 heading=True
+32 -1350 338 44	role=staticText label=알림이 켜져 있어요
+32 -1258 338 22	role=staticText label=채널 heading=True
+32 -1212 338 44	id=notifications.channel.c1.state role=staticText label=활성
+32 -1152 338 44	id=notifications.channel.c2.state role=staticText label=사용 안 함.
+32 -1068 338 44	id=notifications.channels.web role=button label=Telegram, ntfy, 웹훅, 이메일 actionable=True
+32 -984 338 22	role=staticText label=나중에 알림 heading=True
+32 -937 338 44	id=NotificationsScreen.snoozeMinutes role=other
+32 -926 87 22	role=staticText label=다시 알림까지
+317 -928 53 25	role=button label=다시 알림까지 value=30분 actionable=True
+32 -877 262 18	role=staticText label=모든 약에 적용돼요. 알림, 알람, 앱에서 모두 같아요.
+32 -811 338 22	role=staticText label=재고 부족 알림 heading=True
+32 -765 338 44	id=NotificationsScreen.lowStockToggle role=switch label=재고 부족 알림 value=1 actionable=True
+32 -705 338 44	id=NotificationsScreen.lowStockThreshold role=other
+32 -694 204 22	role=staticText label=알림 기준
+244 -694 23 22	role=staticText label=7일
+276 -699 47 32	role=button label=감소 actionable=True
+323 -699 47 32	role=button label=증가 actionable=True
+32 -613 338 22	role=staticText label=범위 알림 heading=True
+32 -567 338 44	id=NotificationsScreen.outOfRangeNudgeToggle role=switch label=범위 이탈 알림 value=0 actionable=True
+32 -507 338 55	id=NotificationsScreen.outOfRangeNudgeDisclaimer role=staticText label=의학적 조언이 아니에요. HealthLog는 검사 결과의 참고 범위나 목표 범위, 직접 정의한 마커의 범위와 측정값을 비교할 뿐이며, 자체적으로 범위를 정하지 않아요.
 32 -404 338 22	role=staticText label=이벤트: Telegram heading=True
 32 -357 338 44	id=notifications.event.c1.MEDICATION_REMINDER role=switch label=복약 알림 value=1 actionable=True
 32 -297 338 44	id=notifications.event.c1.MEDICATION_LOW_STOCK role=switch label=약 재고 부족 value=0 actionable=True
@@ -289,22 +310,25 @@
 32 830 338 44	id=notifications.systemSettings role=button label=시스템 설정 열기 actionable=True
 185 71 32 25	role=staticText label=알림 heading=True
 16 62 44 44	id=BackButton role=button label=뒤로 actionable=True
-32 -1187 338 22	text=기기 권한 lines=1
-62 -1130 118 22	text=알림이 켜져 있어요 lines=1
-32 -1049 338 22	text=채널 lines=1
-32 -989 66 18	text=Telegram lines=1
-347 -989 23 18	text=활성 lines=1
-32 -929 28 18	text=ntfy lines=1
-315 -929 55 18	text=사용 안 함. lines=1
-70 -847 187 22	text=Telegram, ntfy, 웹훅, 이메일 lines=1
-32 -774 338 22	text=나중에 알림 lines=1
-32 -717 87 22	text=다시 알림까지 lines=1
-317 -718 36 25	text=30분 lines=1
-32 -668 262 18	text=모든 약에 적용돼요. 알림, 알람, 앱에서 모두 같아요. lines=1
-32 -602 338 22	text=재고 부족 알림 lines=1
-32 -545 91 22	text=재고 부족 알림 lines=1
-32 -485 204 22	text=알림 기준 lines=1
-244 -485 23 22	text=7일 lines=1
+32 -1396 338 22	text=기기 권한 lines=1
+62 -1339 118 22	text=알림이 켜져 있어요 lines=1
+32 -1258 338 22	text=채널 lines=1
+32 -1199 66 18	text=Telegram lines=1
+347 -1199 23 18	text=활성 lines=1
+32 -1139 28 18	text=ntfy lines=1
+315 -1139 55 18	text=사용 안 함. lines=1
+70 -1057 187 22	text=Telegram, ntfy, 웹훅, 이메일 lines=1
+32 -984 338 22	text=나중에 알림 lines=1
+32 -926 87 22	text=다시 알림까지 lines=1
+317 -928 36 25	text=30분 lines=1
+32 -877 262 18	text=모든 약에 적용돼요. 알림, 알람, 앱에서 모두 같아요. lines=1
+32 -811 338 22	text=재고 부족 알림 lines=1
+32 -754 91 22	text=재고 부족 알림 lines=1
+32 -694 204 22	text=알림 기준 lines=1
+244 -694 23 22	text=7일 lines=1
+32 -613 338 22	text=범위 알림 lines=1
+32 -556 91 22	text=범위 이탈 알림 lines=1
+32 -507 338 55	text=의학적 조언이 아니에요. HealthLog는 검사 결과의 참고 범위나 목표 범위, 직접 정의한 마커의 범위와 측정값을 비교할 뿐이며, 자체적으로 범위를 정하지 않아요. lines=3
 32 -404 338 22	text=이벤트: Telegram lines=1
 32 -346 59 22	text=복약 알림 lines=1
 32 -286 77 22	text=약 재고 부족 lines=1

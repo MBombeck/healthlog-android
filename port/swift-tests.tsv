@@ -92,9 +92,9 @@ HealthLogTests/Core/SyncTriggerBatchBodyTests.swift	HealthLog/Util/SyncTriggerCo
 HealthLogTests/Core/SyncTriggerContextTests.swift	HealthLog/Util/SyncTriggerContext.swift	18	open
 HealthLogTests/Core/UnitPreferencesTests.swift	HealthLog/Models/UnitPreferences.swift	8	open
 HealthLogTests/Core/WebLoginCallbackTests.swift	HealthLog/Services/WebLoginFlow.swift	9	open
-HealthLogTests/Daily/DailyDigestLateAnswerTests.swift	HealthLog/Models/DailyDigest.swift	1	open
-HealthLogTests/Daily/DailyDigestSignalLineTests.swift	HealthLog/Models/DailyDigest.swift	13	open
-HealthLogTests/Daily/DailyDigestTests.swift	HealthLog/Models/DailyDigest.swift	14	open
+HealthLogTests/Daily/DailyDigestLateAnswerTests.swift	HealthLog/Models/DailyDigest.swift	1	transferred
+HealthLogTests/Daily/DailyDigestSignalLineTests.swift	HealthLog/Models/DailyDigest.swift	13	transferred
+HealthLogTests/Daily/DailyDigestTests.swift	HealthLog/Models/DailyDigest.swift	14	transferred
 HealthLogTests/DesignSystem/AISourceOptionsTests.swift	HealthLog/DesignSystem/AISourceOption.swift	12	transferred
 HealthLogTests/DesignSystem/ComplianceBandTests.swift	HealthLog/DesignSystem/ComplianceBand.swift	8	transferred
 HealthLogTests/DesignSystem/DashboardHeaderContractTests.swift	HealthLog/DesignSystem/DashboardHeader.swift	4	open
@@ -465,9 +465,9 @@ HealthLogTests/Screens/CycleVerdictTests.swift	HealthLog/Models/Cycle/CycleVerdi
 HealthLogTests/Screens/Dashboard/AnstehendeEinnahmenSheetTests.swift	HealthLog/Screens/Dashboard/AnstehendeEinnahmenSheet.swift	27	transferred
 HealthLogTests/Screens/Dashboard/DashboardEmptyValuesTests.swift	HealthLog/Screens/Dashboard/DashboardEmptyValues.swift	7	transferred
 HealthLogTests/Screens/Dashboard/DashboardPulseTileSourceTests.swift	HealthLog/Screens/Dashboard/Tiles/DashboardPulseTileSource.swift	7	transferred
-HealthLogTests/Screens/Dashboard/DashboardQuickActionsTests.swift	HealthLog/Models/Dashboard.swift	2	open
+HealthLogTests/Screens/Dashboard/DashboardQuickActionsTests.swift	HealthLog/Models/Dashboard.swift	2	transferred
 HealthLogTests/Screens/Dashboard/DashboardStructureBuild7Tests.swift	HealthLog/Models/Dashboard.swift	15	open
-HealthLogTests/Screens/Dashboard/DashboardTileRemoveFromHomeTests.swift	HealthLog/Models/Dashboard.swift	3	open
+HealthLogTests/Screens/Dashboard/DashboardTileRemoveFromHomeTests.swift	HealthLog/Models/Dashboard.swift	3	transferred
 HealthLogTests/Screens/Dashboard/DashboardTileTargetResolverTests.swift	HealthLog/Screens/Dashboard/Tiles/DashboardTileTargetResolver.swift	14	transferred
 HealthLogTests/Screens/Dashboard/HLDashboardTileEmptyValueTests.swift	HealthLog/Screens/Dashboard/Tiles/HLDashboardTile.swift	3	open
 HealthLogTests/Screens/Dashboard/PageColumnsReadingOrderTests.swift	HealthLog/Screens/Documents/DocumentDetailScreen+Bar.swift	1	open
@@ -502,7 +502,7 @@ HealthLogTests/Screens/HealthScoreDeltaNarrativeTests.swift	HealthLog/Models/Hea
 HealthLogTests/Screens/HealthScoreTileStateTests.swift	HealthLog/Models/HealthScore.swift	7	open
 HealthLogTests/Screens/HeroStripValueLayoutTests.swift	HealthLog/Screens/Charts/ChartDetailComponents.swift	2	open
 HealthLogTests/Screens/HistoryLineChartTests.swift	HealthLog/Screens/Shared/HistoryLineChart.swift	4	transferred
-HealthLogTests/Screens/HomeNoticeCardTests.swift	HealthLog/Components/HomeNoticeCard.swift	9	open
+HealthLogTests/Screens/HomeNoticeCardTests.swift	HealthLog/Components/HomeNoticeCard.swift	9	transferred
 HealthLogTests/Screens/IllnessPresentationTests.swift	HealthLog/Screens/Illness/IllnessPresentation.swift	5	transferred
 HealthLogTests/Screens/InjectionBodyMapOfferTests.swift	HealthLog/Screens/GLP1/InjectionBodyMap.swift	11	transferred
 HealthLogTests/Screens/InjectionSitesPlacementTests.swift	HealthLog/Models/InjectionSite.swift	2	transferred
@@ -599,7 +599,7 @@ HealthLogTests/Screens/MedicationsRowSnapshotTests.swift	HealthLog/Models/SyncSt
 HealthLogTests/Screens/MedicationsScreenEmptyStateTests.swift	HealthLog/Screens/Medications/MedicationsScreen.swift	4	open
 HealthLogTests/Screens/MetricChartContentHelpersTests.swift	HealthLog/Screens/Charts/MetricChartContent.swift	12	open
 HealthLogTests/Screens/MetricDisplayCumulativeTests.swift	HealthLog/Screens/Dashboard/MetricDisplay.swift	14	transferred
-HealthLogTests/Screens/MetricDisplayTests.swift	HealthLog/Screens/Dashboard/MetricDisplay.swift	13	open
+HealthLogTests/Screens/MetricDisplayTests.swift	HealthLog/Screens/Dashboard/MetricDisplay.swift	13	transferred
 HealthLogTests/Screens/Mood/InsightsMoodPagePeriodTests.swift	HealthLog/Screens/Insights/Sub/InsightsMoodPage.swift	8	transferred
 HealthLogTests/Screens/Mood/MoodAnalysisContentTests.swift	HealthLog/Screens/Mood/MoodAnalysisContent.swift	4	open
 HealthLogTests/Screens/Mood/MoodAnnotationGuardTests.swift	HealthLog/Models/Mood.swift	3	transferred
@@ -673,7 +673,7 @@ HealthLogTests/Server150/ScoreOriginContractTests.swift	HealthLog/Screens/Insigh
 HealthLogTests/Server150/ScoreSetterAndSleepFreshnessTests.swift	HealthLog/Models/DailyAsk.swift	9	open
 HealthLogTests/Server150/ScoreSurfaceTests.swift	HealthLog/Models/DailyAsk.swift	24	open
 HealthLogTests/Server150/ScoreSurfaceWordingTests.swift	HealthLog/Models/DailyAsk.swift	4	open
-HealthLogTests/Server150/ServerCapabilitiesAfterSignInTests.swift	HealthLog/Models/ServerCapabilities.swift	13	open
+HealthLogTests/Server150/ServerCapabilitiesAfterSignInTests.swift	HealthLog/Models/ServerCapabilities.swift	13	transferred
 HealthLogTests/Server150/SetupCardTests.swift	HealthLog/Screens/Onboarding/SetupCard.swift	18	transferred
 HealthLogTests/Server150/SleepNightTimelineContractTests.swift	HealthLog/Models/SleepNightTimeline.swift	8	open
 HealthLogTests/Server150/SnapshotScorePillarsTests.swift	HealthLog/Models/HealthScore.swift	4	open
@@ -960,7 +960,7 @@ HealthLogTests/Timeline/TimelineDensityTests.swift	HealthLog/Screens/Timeline/Ti
 HealthLogTests/Timeline/TimelineFullChartTests.swift	HealthLog/Screens/Timeline/TimelineFullChart.swift	22	transferred
 HealthLogTests/Timeline/TimelineLifeEventsTests.swift	HealthLog/Stores/TimelineLifeEvents.swift	14	transferred
 HealthLogTests/Timeline/TimelineRowLabelTests.swift	HealthLog/Screens/Timeline/TimelineAxisLabels.swift	5	transferred
-HealthLogTests/Timeline/TimelineZoomPerformanceTests.swift	HealthLog/Models/TimelineRead.swift	2	open
+HealthLogTests/Timeline/TimelineZoomPerformanceTests.swift	HealthLog/Models/TimelineRead.swift	2	transferred
 HealthLogTests/Util/AppLanguageRequestLocaleTests.swift	HealthLog/Util/AppLanguage.swift	4	open
 HealthLogTests/Util/AppLanguageTests.swift	HealthLog/Util/AppLanguage.swift	17	transferred
 HealthLogTests/Util/CalendarDateSystemTests.swift	HealthLog/Util/CalendarDate.swift	5	open

@@ -1,11 +1,13 @@
 package dev.healthlog.android.screens.timeline
 
 import androidx.compose.ui.semantics.SemanticsActions
+import androidx.compose.ui.semantics.SemanticsProperties
 import androidx.compose.ui.test.junit4.ComposeContentTestRule
 import androidx.compose.ui.test.onAllNodesWithTag
 import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performScrollTo
+import androidx.compose.ui.test.performTextInput
 import dev.healthlog.android.screens.HomeCapture
 import dev.healthlog.android.screens.HomeWorld
 import dev.healthlog.android.screens.TimelineStack
@@ -16,6 +18,7 @@ import dev.healthlog.android.screens.waitForText
 import dev.healthlog.android.testing.capture.CaptureVariant
 import dev.healthlog.android.testing.capture.settle
 import dev.healthlog.android.util.localized
+import org.junit.Assert.assertEquals
 import org.junit.Test
 
 /** The timeline in its states. The time is Monday, 30 November 2026, 10:41. */
@@ -51,6 +54,19 @@ class TimelineScreenCapture(variant: CaptureVariant) : HomeCapture(variant) {
         waitForTag("timeline.board")
         onNodeWithTag("timeline.addLifeEvent").performClick()
         waitForTag("lifeEvents.sheet")
+        settle()
+    }
+
+    /** The limit counts what a person sees as one character, and never cuts one in half. */
+    @Test
+    fun lifeEventLimit() = page("timeline-life-event-limit") {
+        waitForTag("timeline.board")
+        onNodeWithTag("timeline.addLifeEvent").performClick()
+        waitForTag("lifeEvents.field.title")
+        val couple = "\uD83D\uDC69\u200D\u2764\uFE0F\u200D\uD83D\uDC69"
+        onNodeWithTag("lifeEvents.field.title").performTextInput(couple.repeat(130))
+        waitForIdle()
+        assertEquals(couple.repeat(120), onNodeWithTag("lifeEvents.field.title").fetchSemanticsNode().config[SemanticsProperties.EditableText].text)
         settle()
     }
 

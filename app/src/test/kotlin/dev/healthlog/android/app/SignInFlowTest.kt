@@ -57,6 +57,7 @@ import org.robolectric.RobolectricTestRunner
 import org.robolectric.Shadows.shadowOf
 import org.robolectric.annotation.Config
 import org.robolectric.annotation.GraphicsMode
+import org.robolectric.shadows.ShadowLooper
 
 /**
  * The whole way through the app with a finger, against a real HTTP server on
@@ -133,6 +134,9 @@ class SignInFlowTest {
         "/api/version" -> data("""{"version":"1.50.2","features":[]}""")
         "/api/user/profile" -> data("""{"username":"anna","displayName":"Anna"}""")
         "/api/medications", "/api/medications/intake" -> data("[]")
+        "/api/dashboard/summary" -> data(
+            """{"greeting":{"salutation":"Hello","date":"2026-11-30T09:41:00.000Z"},"compliance":{"scheduledToday":0,"takenToday":0},"metrics":[]}""",
+        )
         else -> MockResponse.Builder().code(404).build()
     }
 
@@ -288,6 +292,46 @@ class SignInFlowTest {
         assertTrue(compose.onAllNodesWithTag("onboarding.welcome.cta").fetchSemanticsNodes().isEmpty())
         // What Insights and the pages opened most will need is read ahead.
         compose.waitUntil("$asked", 20_000) { "GET /api/insights/comprehensive" in asked && "GET /api/measurements/series" in asked }
+    }
+
+    /** "Adjust" on the card of a check-in and every other door to the coach. */
+    @Test
+    fun `asking for the coach opens his page once`() {
+        storeSession()
+        val container = open(lockByDefault = false)
+        waitFor("house")
+        val application = shadowOf(ApplicationProvider.getApplicationContext<Application>())
+        assertNull(application.nextStartedActivity)
+        compose.runOnUiThread { container.appRouter.requestCoach() }
+        var page: String? = null
+        compose.waitUntil("the coach", 20_000) {
+            compose.waitForIdle()
+            page = page ?: application.nextStartedActivity?.dataString
+            page != null
+        }
+        assertEquals("http://${server.hostName}:${server.port}/coach", page)
+        assertEquals(AppRouter.TabIdentifier.insights, container.appRouter.selectedTab)
+        tap("house")
+        tap("sparkles")
+        compose.waitForIdle()
+        assertNull("once is enough", application.nextStartedActivity)
+    }
+
+    /** The first contact alone is not all: what the start page read ends the wait as well. */
+    @Test
+    fun `the note of the first sync goes once the start page was read`() {
+        defaults.removeObject(forKey = FirstLoginSyncBanner.completedDefaultsKey)
+        storeSession()
+        open(lockByDefault = false)
+        waitFor("house")
+        // The ring turns without end, and `waitUntil` would let nothing else have its turn.
+        val until = System.currentTimeMillis() + 20_000
+        while (!defaults.bool(forKey = FirstLoginSyncBanner.completedDefaultsKey) && System.currentTimeMillis() < until) {
+            compose.mainClock.advanceTimeBy(100)
+            Thread.sleep(20)
+            ShadowLooper.idleMainLooper()
+        }
+        assertTrue("$asked", defaults.bool(forKey = FirstLoginSyncBanner.completedDefaultsKey))
     }
 
     /** This phone has no lock of its own, so the way out is to sign out. */

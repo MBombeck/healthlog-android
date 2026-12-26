@@ -1,11 +1,16 @@
 package dev.healthlog.android.designsystem
 
 import android.graphics.BitmapFactory
+import androidx.compose.animation.core.snap
 import androidx.compose.foundation.background
+import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.padding
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.unit.dp
 import dev.healthlog.android.testing.capture.CaptureVariant
 import dev.healthlog.android.testing.capture.CapturedScreen
 import dev.healthlog.android.testing.capture.Frame
@@ -43,6 +48,22 @@ class DrawnInkTest(private val variant: CaptureVariant) : ScreenCapture(variant)
         assertEquals(leads + (242 - leads) / 2.0, rests.toDouble(), 12.0)
         val title = darkest(screen, screen.texts.first { it.text == "Frage 3 von 9" }.frame)
         assertTrue("$title is black", title in 50..90)
+    }
+
+    /** `animateContentSize` alone cuts at the edge of the card, and its shadow with it. */
+    @Test
+    fun `a card that changes its size keeps its shadow and its place`() {
+        val screen = capture("harness-size-shadow") {
+            Column(Modifier.fillMaxSize().background(HLSurface.primary).padding(40.dp), Arrangement.spacedBy(60.dp)) {
+                HLCard { Text("Ruhig", HLTextRole.rowTitle) }
+                Box(Modifier.hlAnimatesSize(snap())) { HLCard { Text("Bewegt", HLTextRole.rowTitle) } }
+            }
+        }
+        val (still, moving) = listOf("Ruhig", "Bewegt").map { word -> screen.texts.first { it.text == word }.frame }
+        assertEquals("it stands where it stood", still.x, moving.x, 0.5)
+        fun shadow(text: Frame) = darkest(screen, text.copy(y = text.y + text.height + 18, width = 200.0, height = 14.0))
+        assertTrue("the card has a shadow there: ${shadow(still)}", shadow(still) < 242)
+        assertEquals(shadow(still).toDouble(), shadow(moving).toDouble(), 1.0)
     }
 
     /** Without a blur the page itself stands behind the title, however dark what scrolls there is. */

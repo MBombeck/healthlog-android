@@ -33,6 +33,7 @@ import androidx.compose.ui.layout.Placeable
 import androidx.compose.ui.layout.layout
 import androidx.compose.ui.layout.layoutId
 import androidx.compose.ui.semantics.clearAndSetSemantics
+import androidx.compose.ui.text.AnnotatedString
 import androidx.compose.ui.unit.Constraints
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
@@ -196,7 +197,8 @@ data class HLRowConfiguration(
 fun HLRowLayout(
     title: String,
     modifier: Modifier = Modifier,
-    subtitle: String? = null,
+    /** A `String`, or an `AnnotatedString` where a part of the line has a colour of its own. */
+    subtitle: CharSequence? = null,
     indicator: HLRowIndicator = HLRowIndicator.Hidden,
     configuration: HLRowConfiguration = HLRowConfiguration.standard,
     leading: (@Composable () -> Unit)? = null,
@@ -230,7 +232,7 @@ fun HLRowLayout(
 /** What a row is made of. Its private subviews are the extensions below, in the Swift order. */
 private class HLRowParts(
     val title: String,
-    val subtitle: String?,
+    val subtitle: CharSequence?,
     val indicator: HLRowIndicator,
     val configuration: HLRowConfiguration,
     val leading: (@Composable () -> Unit)?,
@@ -295,8 +297,11 @@ private fun HLRowParts.labels() {
             configuration.titleTint,
             lineLimit = HLRowLineLimits.title(configuration.limitsLines, typeSize),
         )
-        if (subtitle != null) {
-            Text(subtitle, HLTextRole.rowSubtitle, lineLimit = HLRowLineLimits.subtitle(configuration.limitsLines, typeSize))
+        val lines = HLRowLineLimits.subtitle(configuration.limitsLines, typeSize)
+        when (subtitle) {
+            null -> Unit
+            is AnnotatedString -> Text(subtitle, font = HLTextRole.rowSubtitle.font, foregroundStyle = HLTextRole.rowSubtitle.color, lineLimit = lines)
+            else -> Text(subtitle.toString(), HLTextRole.rowSubtitle, lineLimit = lines)
         }
     }
 }

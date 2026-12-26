@@ -69,5 +69,6 @@ object TodayHeroSkeleton {
 }
 // inlined: hint, heroCard: inside TodayHeroSkeleton
 // inlined: local, localFormat: localized
+// omitted: dismiss: nothing shows it, not on iOS either
 // omitted: isShortWindow: the folded iPhone Duo and the windows of the iPad
 // omitted: dismiss: nothing in the card reads it

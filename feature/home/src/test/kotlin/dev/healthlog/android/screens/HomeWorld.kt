@@ -26,6 +26,7 @@ import dev.healthlog.android.services.KeychainKey
 import dev.healthlog.android.services.NetworkPath
 import dev.healthlog.android.stores.AppContainer
 import dev.healthlog.android.stores.AppRouter
+import dev.healthlog.android.stores.DashboardLayoutStore
 import dev.healthlog.android.util.AppEnvironment
 import dev.healthlog.android.util.InMemoryUserDefaults
 import dev.healthlog.android.util.Task
@@ -117,12 +118,25 @@ class HomeWorld(mode: Mode = Mode.asks, private val isFull: Boolean = false, pri
     @Volatile
     var layout: String = LAYOUT
 
+    /** The newest pulse of the summary. */
+    @Volatile
+    var pulse = 64.0
+
+    /** The page of all readings, or null for a server that fails. */
+    @Volatile
+    var readings: String? = null
+
+    /** The one dose that is taken was taken late. */
+    @Volatile
+    var lisIsLate = false
+
     private val never = CountDownLatch(1)
 
     @Volatile
     private var isCut = false
     private var tellPath: (NetworkPath) -> Unit = {}
-    private val defaults = InMemoryUserDefaults()
+    // Not the first start: the tiles are as the person left them.
+    private val defaults = InMemoryUserDefaults(mapOf(DashboardLayoutStore.defaultsMigrationKey to true))
 
     val container: AppContainer = run {
         UserDefaults.standard = defaults
@@ -193,7 +207,8 @@ class HomeWorld(mode: Mode = Mode.asks, private val isFull: Boolean = false, pri
             putOff += Regex(""""itemKey":"([^"]+)"""").find(body)?.groupValues?.get(1).orEmpty()
             """{"ok":true}"""
         }
-        path == "/api/dashboard/widgets" -> layout
+        // The server answers with what it saved.
+        path == "/api/dashboard/widgets" -> body.replaceFirst("{", """{"updatedAt":"2026-11-30T09:41:00.000Z",""")
         path.startsWith("/api/life-events") && method != "DELETE" -> {
             fun field(name: String) = Regex(""""$name":"([^"]*)"""").find(body)?.groupValues?.get(1)
             lifeEvents += """{"id":"new-${lifeEvents.size}","kind":"lifeEvent","start":"${field("startDate")}","end":null,"open":false,"startKnown":true,"label":"${field("title")}"}"""
@@ -215,6 +230,7 @@ class HomeWorld(mode: Mode = Mode.asks, private val isFull: Boolean = false, pri
         "/api/dashboard/summary" -> if (mode == Mode.empty) summary("null", "") else summary(if (isFull) HIGHLIGHT else "null", metrics)
         "/api/dashboard/widgets" -> layout
         "/api/dashboard/snapshot" -> if (mode == Mode.empty) """{"briefingStale":false,"briefingState":"none","healthScore":null,"scoreRings":[]}""" else if (isFull) SNAPSHOT.replaceFirst("{", """{"tiles":{"order":["bp","weight","sleep"]},"medsToday":{"scheduledTodayAt":["2026-11-30T07:00:00.000Z","2026-11-30T19:00:00.000Z"]},""") else SNAPSHOT
+        "/api/measurements" -> readings
         "/api/insights/rhythm-events" -> if (isFull) RHYTHM else null
         "/api/daily/digest" -> digest()
         "/api/daily/morning" -> when (mode) {
@@ -241,10 +257,10 @@ class HomeWorld(mode: Mode = Mode.asks, private val isFull: Boolean = false, pri
     private fun metric(kind: String, title: String, value: Double, unit: String, trend: String, vararg line: Double, more: String = "") =
         """{"id":"$kind-1","kind":"$kind","title":"$title","latestValue":$value,"unit":"$unit","trend":"$trend","sparkline":[${line.joinToString(",")}],"updatedAt":"2026-11-30T06:30:00.000Z"$more}"""
 
-    private val metrics = listOf(
+    private val metrics get() = listOf(
         metric("weight", "Gewicht", 78.4, "kg", "down", 80.1, 79.8, 79.9, 79.2, 78.9, 78.4, more = ""","trendSentiment":"good","direction":"improving","trendWindowDays":30"""),
         metric("bloodPressure", "Blutdruck", 128.0, "mmHg", "flat", 131.0, 127.0, 133.0, 129.0, 126.0, 128.0, more = ""","secondaryValue":82,"trendWindowDays":30"""),
-        metric("pulse", "Puls", 64.0, "bpm", "flat", 66.0, 65.0, 67.0, 64.0, 63.0, 64.0, more = ""","trendWindowDays":30"""),
+        metric("pulse", "Puls", pulse, "bpm", "flat", 66.0, 65.0, 67.0, 64.0, 63.0, 64.0, more = ""","trendWindowDays":30"""),
         metric("sleep", "Schlaf", 6.1, "h", "down", 7.2, 7.0, 6.8, 7.4, 6.5, 6.1, more = ""","trendSentiment":"bad","trendWindowDays":30"""),
         metric("steps", "Schritte", 4210.0, "", "up", 8120.0, 9420.0, 7010.0, 10230.0, 6900.0, 4210.0, more = ""","trendSentiment":"good","trendWindowDays":30"""),
         metric("mood", "Stimmung", 4.0, "", "up", 3.0, 3.0, 4.0, 3.0, 4.0, 4.0),
@@ -291,7 +307,7 @@ class HomeWorld(mode: Mode = Mode.asks, private val isFull: Boolean = false, pri
     private val medications = """[${medication("lis", "Lisinopril", "10 mg", """"08:00"""")},${medication("nap", "Naproxen", "250 mg", """"08:00","20:00"""")}]"""
 
     private val intakes
-        get() = """[{"id":"t-lis","medicationId":"lis","scheduledAt":"2026-11-30T07:00:00Z","status":"taken","takenAt":"2026-11-30T07:05:00Z","state":"taken"},
+        get() = """[{"id":"t-lis","medicationId":"lis","scheduledAt":"2026-11-30T07:00:00Z","status":"taken","takenAt":"2026-11-30T07:05:00Z","state":"taken"${if (lisIsLate) ""","takenLate":true""" else ""}},
             ${if (isTaken) """{"id":"t-nap-1","medicationId":"nap","scheduledAt":"2026-11-30T07:00:00Z","status":"taken","takenAt":"2026-11-30T09:41:00Z","state":"taken"}"""
             else """{"id":"t-nap-1","medicationId":"nap","scheduledAt":"2026-11-30T07:00:00Z","status":"pending","takenAt":null,"state":"overdue","dueAt":"2026-11-30T06:00:00Z","overdueSince":"2026-11-30T08:00:00Z","missedAfter":"2026-11-30T14:00:00Z"}"""},
             {"id":"t-nap-2","medicationId":"nap","scheduledAt":"2026-11-30T19:00:00Z","status":"pending","takenAt":null,"state":"upcoming","dueAt":"2026-11-30T18:00:00Z","overdueSince":"2026-11-30T20:00:00Z","missedAfter":"2026-12-01T01:00:00Z"}]"""

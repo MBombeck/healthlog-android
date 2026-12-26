@@ -143,3 +143,4 @@ core/src/main/kotlin/dev/healthlog/android/services/ai/MDRSafetyFilter+Referral.
 core/src/main/kotlin/dev/healthlog/android/services/ai/safetyvocabulary/*.kt: SafetyVocabulary of build 365, which the pinned reference does not have yet
 feature/charts/src/main/kotlin/dev/healthlog/android/screens/insights/sub/IntradayDayLoad.kt: IntradayDayLoad.swift of build 365, which the pinned reference does not have yet
 feature/movement/src/main/kotlin/dev/healthlog/android/screens/MovementDestinations.kt: which page opens for a route; iOS writes the destination beside each row
+designsystem/src/main/**/AnimatesSize.kt: .animation(_:value:) around cards, without cutting off their shadow

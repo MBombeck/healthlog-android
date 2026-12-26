@@ -24,11 +24,9 @@
 16 1995 370 158	id=dashboard.tile.bodyFat role=button label=Body fat: 19.4 %. Trend stable. actionable=True
 32 2177 338 44	id=dashboard.quickAction.customize role=button label=Customize dashboard actionable=True
 24 519 354 18	id=dashboard.intakesSheet.subtitle role=staticText label=Today, 2 of 3 still open
-40 561 322 44	id=dashboard.intakesSheet.row.t-nap-1 role=staticText label=Naproxen, 250 mg, 8:00 AM
-318 561 44 44	id=dashboard.intakesSheet.action.t-nap-1 role=button label=Not yet taken, tap to mark as taken actionable=True
-40 621 322 44	id=dashboard.intakesSheet.row.t-nap-2 role=staticText label=Naproxen, 250 mg, 8:00 PM
-318 621 44 44	id=dashboard.intakesSheet.action.t-nap-2 role=button label=Not yet taken, tap to mark as taken actionable=True
-40 681 322 44	id=dashboard.intakesSheet.row.t-lis role=staticText label=Taken
+40 561 322 44	id=dashboard.intakesSheet.row.t-nap-1 role=button label=Naproxen, 250 mg, 8:00 AM, Not yet taken, tap to mark as taken actionable=True
+40 621 322 44	id=dashboard.intakesSheet.row.t-nap-2 role=button label=Naproxen, 250 mg, 8:00 PM, Not yet taken, tap to mark as taken actionable=True
+40 681 322 44	id=dashboard.intakesSheet.row.t-lis role=staticText label=Lisinopril, 10 mg, 8:00 AM, Taken
 130 465 142 20	role=staticText label=Upcoming intakes heading=True
 24 453 44 44	id=hl.sheet.close role=button label=Close actionable=True
 16 74 80 41	text=Hallo lines=1
@@ -114,11 +112,9 @@
 16 2482 370 193	id=dashboard.tile.bodyFat role=button label=Körperfett: 19,4 %. Trend stabil. actionable=True
 32 2699 338 65	id=dashboard.quickAction.customize role=button label=Dashboard anpassen actionable=True
 24 519 354 32	id=dashboard.intakesSheet.subtitle role=staticText label=Heute, 2 von 3 noch offen
-40 575 322 148	id=dashboard.intakesSheet.row.t-nap-1 role=staticText label=Naproxen, 250 mg, 08:00
-40 679 44 44	id=dashboard.intakesSheet.action.t-nap-1 role=button label=Noch nicht genommen, antippen zum Markieren actionable=True
-40 739 322 148	id=dashboard.intakesSheet.row.t-nap-2 role=staticText label=Naproxen, 250 mg, 20:00
-40 843 44 44	id=dashboard.intakesSheet.action.t-nap-2 role=button label=Noch nicht genommen, antippen zum Markieren actionable=True
-40 903 322 148	id=dashboard.intakesSheet.row.t-lis role=staticText label=Genommen
+40 575 322 148	id=dashboard.intakesSheet.row.t-nap-1 role=button label=Naproxen, 250 mg, 08:00, Noch nicht genommen, antippen zum Markieren actionable=True
+40 739 322 148	id=dashboard.intakesSheet.row.t-nap-2 role=button label=Naproxen, 250 mg, 20:00, Noch nicht genommen, antippen zum Markieren actionable=True
+40 903 322 148	id=dashboard.intakesSheet.row.t-lis role=staticText label=Lisinopril, 10 mg, 08:00, Genommen
 122 465 158 20	role=staticText label=Nächste Einnahmen heading=True
 24 453 44 44	id=hl.sheet.close role=button label=Schließen actionable=True
 16 -248 97 50	text=Hallo lines=1
@@ -204,11 +200,9 @@
 16 1995 370 158	id=dashboard.tile.bodyFat role=button label=Körperfett: 19,4 %. Trend stabil. actionable=True
 32 2177 338 44	id=dashboard.quickAction.customize role=button label=Dashboard anpassen actionable=True
 24 519 354 18	id=dashboard.intakesSheet.subtitle role=staticText label=Heute, 2 von 3 noch offen
-40 561 322 44	id=dashboard.intakesSheet.row.t-nap-1 role=staticText label=Naproxen, 250 mg, 08:00
-318 561 44 44	id=dashboard.intakesSheet.action.t-nap-1 role=button label=Noch nicht genommen, antippen zum Markieren actionable=True
-40 621 322 44	id=dashboard.intakesSheet.row.t-nap-2 role=staticText label=Naproxen, 250 mg, 20:00
-318 621 44 44	id=dashboard.intakesSheet.action.t-nap-2 role=button label=Noch nicht genommen, antippen zum Markieren actionable=True
-40 681 322 44	id=dashboard.intakesSheet.row.t-lis role=staticText label=Genommen
+40 561 322 44	id=dashboard.intakesSheet.row.t-nap-1 role=button label=Naproxen, 250 mg, 08:00, Noch nicht genommen, antippen zum Markieren actionable=True
+40 621 322 44	id=dashboard.intakesSheet.row.t-nap-2 role=button label=Naproxen, 250 mg, 20:00, Noch nicht genommen, antippen zum Markieren actionable=True
+40 681 322 44	id=dashboard.intakesSheet.row.t-lis role=staticText label=Lisinopril, 10 mg, 08:00, Genommen
 122 465 158 20	role=staticText label=Nächste Einnahmen heading=True
 24 453 44 44	id=hl.sheet.close role=button label=Schließen actionable=True
 16 74 80 41	text=Hallo lines=1
@@ -294,11 +288,9 @@
 16 2011 370 158	id=dashboard.tile.bodyFat role=button label=체지방: 19.4 %. 추이 유지. actionable=True
 32 2192 338 44	id=dashboard.quickAction.customize role=button label=대시보드 맞춤 설정 actionable=True
 24 519 354 22	id=dashboard.intakesSheet.subtitle role=staticText label=오늘, 3개 중 2개 남음
-40 565 322 44	id=dashboard.intakesSheet.row.t-nap-1 role=staticText label=Naproxen, 250 mg, 오전 8:00
-318 565 44 44	id=dashboard.intakesSheet.action.t-nap-1 role=button label=아직 복용하지 않음, 탭하면 복용함으로 표시해요 actionable=True
-40 625 322 44	id=dashboard.intakesSheet.row.t-nap-2 role=staticText label=Naproxen, 250 mg, 오후 8:00
-318 625 44 44	id=dashboard.intakesSheet.action.t-nap-2 role=button label=아직 복용하지 않음, 탭하면 복용함으로 표시해요 actionable=True
-40 685 322 44	id=dashboard.intakesSheet.row.t-lis role=staticText label=복용함
+40 565 322 44	id=dashboard.intakesSheet.row.t-nap-1 role=button label=Naproxen, 250 mg, 오전 8:00, 아직 복용하지 않음, 탭하면 복용함으로 표시해요 actionable=True
+40 625 322 44	id=dashboard.intakesSheet.row.t-nap-2 role=button label=Naproxen, 250 mg, 오후 8:00, 아직 복용하지 않음, 탭하면 복용함으로 표시해요 actionable=True
+40 685 322 44	id=dashboard.intakesSheet.row.t-lis role=staticText label=Lisinopril, 10 mg, 오전 8:00, 복용함
 160 462 83 25	role=staticText label=예정된 복용 heading=True
 24 453 44 44	id=hl.sheet.close role=button label=닫기 actionable=True
 16 74 80 41	text=Hallo lines=1

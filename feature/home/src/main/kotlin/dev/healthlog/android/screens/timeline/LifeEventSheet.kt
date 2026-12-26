@@ -43,6 +43,7 @@ import dev.healthlog.android.util.Calendar
 import dev.healthlog.android.util.CalendarDate
 import dev.healthlog.android.util.HLClock
 import dev.healthlog.android.util.Task
+import dev.healthlog.android.util.prefixCharacters
 
 /** Which life event the sheet edits. */
 sealed interface LifeEventEditTarget {
@@ -185,7 +186,7 @@ private fun WhatSection(state: LifeEventSheetState, draft: LifeEventDraft) = Sec
     HLFormField(localizedString("lifeEvents.fields.title")) {
         TextField(
             localizedString("lifeEvents.fields.titlePlaceholder"), draft.title,
-            { state.change { settingTitle(it.take(LifeEventDraft.titleLimit)) } }, Modifier.testTag("lifeEvents.field.title"),
+            { state.change { settingTitle(it.prefixCharacters(LifeEventDraft.titleLimit)) } }, Modifier.testTag("lifeEvents.field.title"),
         )
     }
     HLFormPicker(
@@ -223,7 +224,7 @@ private fun WhenSection(state: LifeEventSheetState, draft: LifeEventDraft) = Sec
 private fun NoteSection(state: LifeEventSheetState, draft: LifeEventDraft) = Section(footer = { Text(localizedString("lifeEvents.privacy")) }) {
     HLFormField(localizedString("lifeEvents.fields.note")) {
         TextField(
-            localizedString("Optional"), draft.note, { state.change { settingNote(it.take(LifeEventDraft.noteLimit)) } },
+            localizedString("Optional"), draft.note, { state.change { settingNote(it.prefixCharacters(LifeEventDraft.noteLimit)) } },
             Modifier.testTag("lifeEvents.field.note"), growsVertically = true, minLines = 2, maxLines = 8,
         )
     }

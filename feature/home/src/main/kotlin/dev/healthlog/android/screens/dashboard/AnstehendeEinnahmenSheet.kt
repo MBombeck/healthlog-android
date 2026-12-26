@@ -16,8 +16,16 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.hapticfeedback.HapticFeedbackType
 import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.disabled
+import androidx.compose.ui.semantics.onClick
+import androidx.compose.ui.semantics.role
 import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.semantics.testTag
+import androidx.compose.ui.text.AnnotatedString
+import androidx.compose.ui.text.SpanStyle
 import dev.healthlog.android.designsystem.Button
 import dev.healthlog.android.designsystem.Font
 import dev.healthlog.android.designsystem.HLCard
@@ -144,25 +152,33 @@ private fun IntakeRow(row: AnstehendeEinnahmenSheet.SheetRow, unconfirmed: Boole
     )
     val font = Font.hlIcon(HLIconSize.lg, Font.Weight.regular)
     val action = localizedString(look.accessibilityLabelKey)
+    val markTaken = localizedString("Mark as taken")
+    val detail = AnstehendeEinnahmenSheet.detail(row, look)
+    // One stop for a screen reader: whose dose, when, its state and what a tap does. A finger needs the ring.
+    // The name of a sign alone would hide the texts beside it. Where the line has the word, once is enough.
+    val spoken = Modifier.semantics(mergeDescendants = true) {
+        contentDescription = listOfNotNull(row.medication.name, detail.text, action.takeIf { look.word == null || look.isActionable }).joinToString(", ")
+        if (!look.isActionable) return@semantics
+        role = Role.Button
+        if (unconfirmed) disabled() else onClick(label = markTaken) { onMark(); true }
+    }
     HLRowLayout(
         row.medication.name,
-        Modifier.testTag("dashboard.intakesSheet.row.${row.intake.id}"),
-        subtitle = AnstehendeEinnahmenSheet.detail(row, look),
+        Modifier.testTag("dashboard.intakesSheet.row.${row.intake.id}").then(spoken),
+        subtitle = detail,
         leading = { HLRowGlyph("pills.fill", tint = HLText.primary) },
         trailing = {
             if (look.isActionable) {
                 Button(
                     onMark,
-                    Modifier.testTag("dashboard.intakesSheet.action.${row.intake.id}").alpha(if (unconfirmed) 0.5f else 1f).semantics { contentDescription = action },
+                    Modifier.alpha(if (unconfirmed) 0.5f else 1f)
+                        .clearAndSetSemantics { testTag = "dashboard.intakesSheet.action.${row.intake.id}" },
                     enabled = !unconfirmed,
                     style = hlPressable(),
                 ) { Box(Modifier.hlMinimumHitTarget(), Alignment.Center) { Image(look.symbolName, font = font, foregroundStyle = look.tint.color) } }
             } else {
-                // No button: the state keeps the column of the ring above. Where the line has the word, once is enough.
-                Box(
-                    Modifier.size(HLHitTarget.minimum).then(if (look.word == null) Modifier.semantics { contentDescription = action } else Modifier),
-                    Alignment.Center,
-                ) { Image(look.symbolName, font = font, foregroundStyle = look.tint.color) }
+                // No button: the state keeps the column of the ring above.
+                Box(Modifier.size(HLHitTarget.minimum), Alignment.Center) { Image(look.symbolName, font = font, foregroundStyle = look.tint.color) }
             }
         },
     )
@@ -235,18 +251,20 @@ object AnstehendeEinnahmenSheet {
     }
 
     /** The amount, the time, what is said of it, and until when a reminder waits or where it was recorded. */
-    fun detail(row: SheetRow, look: TrailingPresentation): String {
+    fun detail(row: SheetRow, look: TrailingPresentation): AnnotatedString {
         val snoozedUntil = row.intake.snoozedUntil?.takeIf { row.intake.status == IntakeStatus.snoozed }
+        fun colored(text: String, color: Color) = AnnotatedString(text, SpanStyle(color = color))
         return listOfNotNull(
             row.medication.shownDose.trim().ifEmpty { null },
-            row.scheduledLabel,
-            look.word?.title,
+            // An overdue dose says so here and turns amber.
+            if (look.isOverdue) colored(row.scheduledLabel, HLColor.statusWarn) else row.scheduledLabel,
+            look.word?.let { colored(it.title, look.tint.color) },
             when {
                 snoozedUntil != null -> MedicationDoseWords.snoozedUntil(HLTimeFormat.time(snoozedUntil, UserDefaults.standard))
                 row.isFutureTaken -> null
                 else -> row.takenNote
             },
-        ).joinToString(", ")
+        ).joinTo(AnnotatedString.Builder(), ", ").toAnnotatedString()
     }
 
     /** The doses of today, the overdue first, then those to come, then the settled ones. */
@@ -289,6 +307,7 @@ object AnstehendeEinnahmenSheet {
 }
 // inlined: DoseStateAgeLine, subtitle, emptyState, rows, handleMarkTaken, markTaken: inside the sheet
 // inlined: tintColor: HLTrailingTint.color
+// inlined: dashboard.intakesSheet.row.hint, accessibilityHint: the label of the click, "Mark as taken"; TalkBack says "double-tap" itself
 // omitted: pulseTick, changeEffect: the spray of check marks of the Pow library; the haptic and the check stay
 // inlined: subtitleKey: the line under the title
 // inlined: haptic 1 of 2: iOS answers twice for one tap, in the sheet and in the row; once is enough

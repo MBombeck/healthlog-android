@@ -2,6 +2,7 @@ package dev.healthlog.android.models
 
 import dev.healthlog.android.util.HLClock
 import dev.healthlog.android.util.localized
+import dev.healthlog.android.util.timeIntervalSince
 import java.time.Instant
 import java.time.ZoneId
 import kotlin.math.abs
@@ -17,6 +18,11 @@ data class PlannedDose(val text: String, val stored: String) {
         text.isEmpty() -> name
         isNamed -> "$name $text"
         else -> "$name, $text"
+    }
+
+    companion object {
+        /** Nobody knows how much it is, so nothing is said. */
+        val unknown = PlannedDose(text = "", stored = "")
     }
 }
 
@@ -35,6 +41,8 @@ data class PlannedDose(val text: String, val stored: String) {
  * 6. Anything else is another amount, and which one stands in the plan. Strength is never worked out.
  *
  * A dose without a time in the plan is [unplanned]: it never takes the amount of a plan with fixed times.
+ *
+ * All of it is for a server that does not name the amount itself, see [SlotDoseAnswer].
  */
 object MedicationSlotDose {
     /** [slot]: the time of the dose, on the clock of [zone]. Null asks for the medication as a whole. */
@@ -83,7 +91,7 @@ object MedicationSlotDose {
         val usual = medication.effectiveUnitsPerDose
         if (amount != null && unit != null && isSame(amount.value, usual)) {
             if (isSame(units, usual)) return named(medication.dose)
-            return "${MedicationUnitsPerDose.from(units).label}\u00A0${unit.label(isOne = units <= 1)}".let { PlannedDose(it, stored = it) }
+            return counted(units, unit)
         }
         fun List<ScheduleEntry>.allTakeIt() = all { isSame(units(it, medication), units) }
         val isThatOfTheMedication = silent.allTakeIt() && (isSame(units, usual) || plans.allTakeIt()) &&
@@ -115,10 +123,16 @@ object MedicationSlotDose {
         }.ifEmpty { plans }
     }
 
-    private fun named(dose: String): PlannedDose = dose.trim().let { PlannedDose(MedicationDoseText.shown(it), stored = it) }
+    internal fun counted(units: Double, unit: MedicationDoseUnit): PlannedDose =
+        "${MedicationUnitsPerDose.from(units).label}\u00A0${unit.label(isOne = units <= 1)}".let { PlannedDose(it, stored = it) }
+
+    internal fun named(dose: String): PlannedDose = dose.trim().let { PlannedDose(MedicationDoseText.shown(it), stored = it) }
 
     private fun isSame(one: Double, other: Double): Boolean = abs(one - other) < 0.0005
 }
 
-/** The dose that belongs to one time of the plan. */
-fun Medication.plannedDose(slot: Instant?, zone: ZoneId = HLClock.zone()): PlannedDose = MedicationSlotDose.of(this, slot, zone)
+/** The dose that belongs to one time of the plan. The server's word goes first where it names that dose as the next one. */
+fun Medication.plannedDose(slot: Instant?, zone: ZoneId = HLClock.zone()): PlannedDose {
+    val isNext = slot != null && nextDueAt != null && abs(slot.timeIntervalSince(nextDueAt)) < 60
+    return (if (isNext) nextDose else SlotDoseAnswer.unsaid).or { MedicationSlotDose.of(this, slot, zone) }
+}

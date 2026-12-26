@@ -32,6 +32,7 @@ import dev.healthlog.android.models.IntakeStatus
 import dev.healthlog.android.models.Medication
 import dev.healthlog.android.models.MedicationIntake
 import dev.healthlog.android.models.MedicationTapDose
+import dev.healthlog.android.models.SlotDoseAnswer
 import dev.healthlog.android.models.displaySchedule
 import dev.healthlog.android.models.slotAt
 import dev.healthlog.android.stores.MedicationReminderLanding
@@ -119,6 +120,7 @@ fun ActiveMedicationsSection(
                     doseStateAsOfLabel = store.doseStateAsOfLabel,
                     settledDoses = settled,
                     tapSlot = tap.named?.slotAt,
+                    tapDose = tap.named?.slotDose ?: SlotDoseAnswer.unsaid,
                     tapRecords = tap !is MedicationTapDose.Ask,
                     profileTimeZone = store.profileTimeZone,
                     now = now,

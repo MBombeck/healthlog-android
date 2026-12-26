@@ -40,6 +40,7 @@ fun MedicationWireDTO.toDomain(): Medication {
         deliveryForm = deliveryForm,
         createdAt = createdAt,
         nextDueAt = if (tracked) MedicationWireDTO.parseNextDueAt(nextDueAt) else null,
+        nextDose = if (tracked) nextDose else SlotDoseAnswer.unsaid,
         nextDueOverdue = if (tracked) nextDueOverdue else null,
         liveActivityEnabled = liveActivityEnabled,
         criticalAlarmEnabled = criticalAlarmEnabled,

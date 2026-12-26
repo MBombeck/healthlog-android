@@ -88,8 +88,8 @@ fun MedicationDetailDoseActions(
     val today = earlier + store.derivedTodayIntakes
     val rows = MedicationDetailDoseActions.todayDoses(medication.id, today)
     // The head of the page names it when it is the same for all.
-    val varies = !medication.plannedDose(slot = null).isNamed
-    val amounts = { row: MedicationIntake -> if (varies) medication.plannedDose(MedicationDetailDoseActions.slot(row), zone).text else null }
+    val isNamedAbove = medication.plannedDose(slot = null).isNamed
+    val amounts = { row: MedicationIntake -> MedicationDetailDoseActions.amount(row, medication, isNamedAbove, zone) }
     val dose = MedicationDetailDoseActions.currentOpenDose(medication.id, today, complianceDisplay, now, tap)
     // Not confirmed yet: the times alone, and the buttons rest.
     val unconfirmed = store.isDoseStateUnconfirmed

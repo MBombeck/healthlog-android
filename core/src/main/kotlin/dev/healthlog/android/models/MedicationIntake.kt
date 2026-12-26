@@ -32,6 +32,10 @@ data class MedicationIntake(
     val idempotencyKey: String? = null,
     /** The state the server resolved, null from an older one. */
     val doseState: ServerDoseState? = null,
+    /** How much it is, as long as it is open. */
+    val slotDose: SlotDoseAnswer = SlotDoseAnswer.unsaid,
+    /** What was written with the dose. Null: nothing was, and nobody knows how much it was. */
+    val doseTaken: String? = null,
 ) {
     /**
      * A new field that is missing or of another type is null and never costs
@@ -66,6 +70,8 @@ data class MedicationIntake(
                 } else {
                     tryOrNull { c.decodeIfPresent<ServerDoseState>("doseState") }
                 },
+                slotDose = SlotDoseAnswer.read(c, "slotDose"),
+                doseTaken = tryOrNull { c.decodeIfPresent<String>("doseTaken") },
             )
         }
 
@@ -80,6 +86,8 @@ data class MedicationIntake(
             c.encodeIfPresent(value.syncVersion, "syncVersion")
             c.encodeIfPresent(value.idempotencyKey, "idempotencyKey")
             c.encodeIfPresent(value.doseState, "doseState")
+            value.slotDose.write(c, "slotDose")
+            c.encodeIfPresent(value.doseTaken, "doseTaken")
         }
     }
 

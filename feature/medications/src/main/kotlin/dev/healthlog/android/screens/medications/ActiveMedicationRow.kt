@@ -60,6 +60,7 @@ import dev.healthlog.android.models.MedicationNextDose
 import dev.healthlog.android.models.MedicationSettledDose
 import dev.healthlog.android.models.MedicationTapDose
 import dev.healthlog.android.models.MedicationWindowStatus
+import dev.healthlog.android.models.SlotDoseAnswer
 import dev.healthlog.android.models.allowsManualDoseLogging
 import dev.healthlog.android.models.countsAsActive
 import dev.healthlog.android.models.isAppleHealthMirrored
@@ -71,12 +72,14 @@ import dev.healthlog.android.util.Calendar
 import dev.healthlog.android.util.HLClock
 import dev.healthlog.android.util.UserDefaults
 import dev.healthlog.android.util.localized
+import dev.healthlog.android.util.timeIntervalSince
 import dev.healthlog.android.widgetshared.MedicationDoseLook
 import dev.healthlog.android.widgetshared.MedicationDosePhase
 import dev.healthlog.android.widgetshared.MedicationDoseTone
 import dev.healthlog.android.widgetshared.MedicationDoseWords
 import java.time.Instant
 import java.time.ZoneId
+import kotlin.math.abs
 
 /**
  * One medication as a card: its name and dose, what kind it is, when it was
@@ -120,6 +123,8 @@ fun MedicationCard(
     settledDoses: List<MedicationSettledDose> = emptyList(),
     /** The dose the buttons are about, see [MedicationTapDose]. Null when none is known. */
     tapSlot: Instant? = null,
+    /** How much that dose is, as the server says it. */
+    tapDose: SlotDoseAnswer = SlotDoseAnswer.unsaid,
     /** False: the buttons open the form. Then they name no dose as theirs, and nothing on the card says that one was logged. */
     tapRecords: Boolean = true,
     profileTimeZone: ZoneId = HLClock.zone(),
@@ -134,7 +139,10 @@ fun MedicationCard(
         else -> MedicationCard.resolveWindowStatus(medication, profileTimeZone, now)
     }
     val nextDose = MedicationNextDose.next(medication, compliance?.currentDose, settledDoses, profileTimeZone, now)
-    val title = MedicationCard.titleLine(medication, slot = named ?: nextDose, zone = profileTimeZone)
+    val slot = named ?: nextDose
+    val current = compliance?.currentDose?.takeIf { dose -> slot != null && dose.targetAt?.let { abs(it.timeIntervalSince(slot)) < 60 } == true }
+    val said = tapDose.takeIf { named != null && it.isSaid } ?: current?.slotDose ?: SlotDoseAnswer.unsaid
+    val title = MedicationCard.titleLine(medication, slot, profileTimeZone, said)
     val cardActions = MedicationCardActions.resolve(medication, now)
     val categoryLabel = MedicationCard.categoryPillLabel(medication.category, medication.categoryLabel)
     val isActionable = medication.countsAsActive && medication.allowsManualDoseLogging
@@ -247,8 +255,8 @@ private fun Marks(medication: Medication) {
 }
 
 /** Name and dose as one title: that of [slot], the dose the card is about, else that of the medication. */
-internal fun MedicationCard.titleLine(medication: Medication, slot: Instant? = null, zone: ZoneId = HLClock.zone()): String =
-    medication.plannedDose(slot, zone).behind(medication.name)
+internal fun MedicationCard.titleLine(medication: Medication, slot: Instant? = null, zone: ZoneId = HLClock.zone(), said: SlotDoseAnswer = SlotDoseAnswer.unsaid): String =
+    said.or { medication.plannedDose(slot, zone) }.behind(medication.name)
 
 // MARK: - Schedule block
 

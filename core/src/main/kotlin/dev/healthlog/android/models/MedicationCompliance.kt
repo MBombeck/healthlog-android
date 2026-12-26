@@ -112,6 +112,7 @@ data class ComplianceCurrentDose(
     val overdueSince: Instant? = null,
     val missedAfter: Instant? = null,
     val lateTakeCounts: Boolean = false,
+    val slotDose: SlotDoseAnswer = SlotDoseAnswer.unsaid,
 ) {
     internal object Serializer : HandWrittenCodable<ComplianceCurrentDose>("ComplianceCurrentDose") {
         override fun init(c: KeyedDecodingContainer) = ComplianceCurrentDose(
@@ -123,6 +124,7 @@ data class ComplianceCurrentDose(
             overdueSince = tryOrNull { c.decodeDateIfPresent("overdueSince") },
             missedAfter = tryOrNull { c.decodeDateIfPresent("missedAfter") },
             lateTakeCounts = tryOrNull { c.decodeIfPresent<Boolean>("lateTakeCounts") } == true,
+            slotDose = SlotDoseAnswer.read(c, "slotDose"),
         )
 
         override fun encode(value: ComplianceCurrentDose, c: KeyedEncodingContainer) {
@@ -134,6 +136,7 @@ data class ComplianceCurrentDose(
             value.overdueSince?.let { c.encodeDate(it, "overdueSince") }
             value.missedAfter?.let { c.encodeDate(it, "missedAfter") }
             c.encode(value.lateTakeCounts, "lateTakeCounts")
+            value.slotDose.write(c, "slotDose")
         }
     }
 }

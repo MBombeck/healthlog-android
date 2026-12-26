@@ -131,3 +131,4 @@ platform/src/main/**/services/HealthPrivacyActivity.kt: Health Connect asks for 
 platform/src/main/**/services/HealthSyncNotification.kt: what the sync says outside of the app
 core/src/main/**/util/LocalizedStandardCompare.kt: String.localizedStandardCompare
 core/src/main/**/models/MedicationSlotDose.kt: which plan a dose belongs to and how much it is; iOS reads the dose of the medication
+core/src/main/**/models/SlotDose.kt: how much one dose is as the server resolved it, and that it said nothing

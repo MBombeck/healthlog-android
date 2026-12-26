@@ -7,6 +7,8 @@ import dev.healthlog.android.util.WireDate
 import dev.healthlog.android.util.fromRawValue
 import dev.healthlog.android.util.swiftDescription
 import java.time.Instant
+import kotlinx.serialization.EncodeDefault
+import kotlinx.serialization.ExperimentalSerializationApi
 import kotlinx.serialization.SerialName
 import kotlinx.serialization.Serializable
 
@@ -21,11 +23,13 @@ data class MedicationDoseHistoryEnvelope(
     /** Slots from before the medication was entered that no dose answers. None unless asked for. They never count as missed. */
     val earlierSlots: List<EarlierSlot> = emptyList(),
 ) {
+    @OptIn(ExperimentalSerializationApi::class)
     @Serializable
     data class EarlierSlot(
         val at: PlannedDate,
         val timeOfDay: String? = null,
         @Serializable(with = TolerantWireDateSerializer::class) val missedAfter: Instant? = null,
+        @EncodeDefault(EncodeDefault.Mode.NEVER) val slotDose: SlotDoseAnswer = SlotDoseAnswer.unsaid,
     )
 
     /** Every slot a dose entered by hand may be for. */
@@ -33,6 +37,7 @@ data class MedicationDoseHistoryEnvelope(
         get() = rows + earlierSlots.map {
             MedicationDoseHistoryRow(
                 kind = "slot", at = it.at, timeOfDay = it.timeOfDay, statusRaw = MedicationDoseHistoryStatus.missed.rawValue, missedAfter = it.missedAfter,
+                slotDose = it.slotDose,
             )
         }
 }
@@ -46,6 +51,7 @@ enum class MedicationDoseHistoryStatus(override val rawValue: String) : RawRepre
     adHoc("ad_hoc"),
 }
 
+@OptIn(ExperimentalSerializationApi::class)
 @Serializable
 data class MedicationDoseHistoryRow(
     val kind: String,
@@ -59,6 +65,8 @@ data class MedicationDoseHistoryRow(
     val takenLate: Boolean? = null,
     /** The last moment the dose counts. Null on a server that does not say it for the history; one that cannot be read is none. */
     @Serializable(with = TolerantWireDateSerializer::class) val missedAfter: Instant? = null,
+    /** How much it is, as long as it can be recorded. */
+    @EncodeDefault(EncodeDefault.Mode.NEVER) val slotDose: SlotDoseAnswer = SlotDoseAnswer.unsaid,
 ) {
     /** The intake's id when there is one, otherwise the slot. Two rows must never share it. */
     val id: String

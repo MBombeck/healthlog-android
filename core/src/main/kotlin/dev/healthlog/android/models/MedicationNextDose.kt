@@ -112,17 +112,17 @@ object MedicationNextDose {
         val done = settling(due, medication, own, timeZone, now)
         if (done != null) {
             val next = planned(now, result, own, timeZone, now, anchor = done.takenAt.takeIf { done.wasTaken }, settledSlot = due)
-            return result.copy(nextDueAt = next, nextDueOverdue = false)
+            return result.copy(nextDueAt = next, nextDose = SlotDoseAnswer.unsaid, nextDueOverdue = false)
         }
         val open = openSlots.filter { it > now && it < due.addingTimeInterval(-sameSlot) }.minOrNull()
-        return if (due > now && open != null && !isSettled(open, medication, own, timeZone, now)) result.copy(nextDueAt = open) else result
+        return if (due > now && open != null && !isSettled(open, medication, own, timeZone, now)) result.copy(nextDueAt = open, nextDose = SlotDoseAnswer.unsaid) else result
     }
 
     /** Of a rule the app cannot read only the server knows the day, and it holds until the server names another. An answer without one names none. */
     fun keepingTheNamedDay(medication: Medication, before: List<Medication>): Medication {
         if (medication.nextDueAt != null || medication.schedule.entries.none { it.unreadRule != null }) return medication
         val old = before.firstOrNull { it.id == medication.id && it.schedule == medication.schedule } ?: return medication
-        return medication.copy(nextDueAt = old.nextDueAt)
+        return medication.copy(nextDueAt = old.nextDueAt, nextDose = old.nextDose)
     }
 
     /** One slot counts once: today's list and the ledger may both hold it. */

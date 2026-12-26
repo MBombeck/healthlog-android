@@ -48,6 +48,8 @@ sealed interface IntakeSlotAttribution {
         val instant: Instant,
         /** Minutes to the chosen time, without a sign. */
         val gapMinutes: Double,
+        /** How much it is, as the server says it. */
+        val dose: SlotDoseAnswer = SlotDoseAnswer.unsaid,
     ) {
         val minutesAfterMidnight: Int
             get() = time.hour * 60 + time.minute
@@ -67,6 +69,7 @@ sealed interface IntakeSlotAttribution {
          * other one is due or at most six hours ahead. For last evening's it is the end of the time it can be taken.
          */
         val yieldsAfter: Instant? = null,
+        val dose: SlotDoseAnswer = SlotDoseAnswer.unsaid,
     )
 
     /** What is known of the open doses of a day. An empty list is an answer, the other two are none. */
@@ -173,7 +176,7 @@ sealed interface IntakeSlotAttribution {
                     MedicationDoseHistoryStatus.missed, MedicationDoseHistoryStatus.upcoming, null -> Unit
                 }
             }
-            DaySlot(instant = row.at, time = row.timeOfDay?.let { parseTime(it) } ?: TimeOfDay(hour = 0, minute = 0), yieldsAfter(row))
+            DaySlot(instant = row.at, time = row.timeOfDay?.let { parseTime(it) } ?: TimeOfDay(hour = 0, minute = 0), yieldsAfter(row), row.slotDose)
         }.sortedBy { it.instant }
 
         /**
@@ -218,7 +221,7 @@ sealed interface IntakeSlotAttribution {
         }
 
         private fun slot(of: DaySlot, takenAt: Instant) =
-            Slot(time = of.time, instant = of.instant, gapMinutes = abs(of.instant.timeIntervalSince(takenAt)) / 60)
+            Slot(time = of.time, instant = of.instant, gapMinutes = abs(of.instant.timeIntervalSince(takenAt)) / 60, dose = of.dose)
 
         /**
          * The slot a dose at [takenAt] is for, taken or skipped, among those [inReach]. The function a tap asks.
@@ -257,7 +260,7 @@ sealed interface IntakeSlotAttribution {
          * no text to fill in. While nobody knows which of the two it is, an amount is named only when both take it.
          */
         fun configuredDose(medication: Medication, attribution: IntakeSlotAttribution, zone: ZoneId = HLClock.zone()): PlannedDose {
-            attribution.countedSlot?.let { return medication.plannedDose(it.instant, zone) }
+            attribution.countedSlot?.let { slot -> return slot.dose.or { medication.plannedDose(slot.instant, zone) } }
             val unplanned = MedicationSlotDose.unplanned(medication)
             if (attribution != Unresolved) return unplanned
             val planned = medication.plannedDose(slot = null, zone)

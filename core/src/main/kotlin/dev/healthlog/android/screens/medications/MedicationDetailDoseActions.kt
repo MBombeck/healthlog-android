@@ -4,10 +4,12 @@ import dev.healthlog.android.designsystem.HLTimeFormat
 import dev.healthlog.android.models.ComplianceDisplay
 import dev.healthlog.android.models.IntakeStatus
 import dev.healthlog.android.models.Medication
+import dev.healthlog.android.models.MedicationDoseText
 import dev.healthlog.android.models.MedicationIntake
 import dev.healthlog.android.models.MedicationTapDose
 import dev.healthlog.android.models.allowsManualDoseLogging
 import dev.healthlog.android.models.countsAsActive
+import dev.healthlog.android.models.plannedDose
 import dev.healthlog.android.models.tracksIntake
 import dev.healthlog.android.services.MedicationServerResolvedSlots
 import dev.healthlog.android.util.HLClock
@@ -35,6 +37,19 @@ object MedicationDetailDoseActions {
 
     /** The slot the server names, else the time the dose is planned for. */
     fun slot(of: MedicationIntake): Instant = of.doseState?.slotInstant ?: of.scheduledAt
+
+    /**
+     * The amount beside the time, null for none. A dose that is answered was as much as was written with it, whatever the
+     * plan says. [isNamedAbove]: the head of the page names one amount for all, and only another one is said again.
+     */
+    fun amount(row: MedicationIntake, medication: Medication, isNamedAbove: Boolean, zone: ZoneId): String? {
+        val isAnswered = row.status == IntakeStatus.taken || row.status == IntakeStatus.skipped
+        val written = row.doseTaken?.trim()?.takeIf { it.isNotEmpty() && row.status == IntakeStatus.taken }
+        if (written != null) return MedicationDoseText.shown(written).takeIf { !isNamedAbove || written != medication.dose.trim() }
+        if (row.slotDose.isSaid && isAnswered) return null
+        if (isNamedAbove && row.slotDose.dose?.run { differs || ambiguous } != true) return null
+        return row.slotDose.or { medication.plannedDose(slot(row), zone) }.text.ifEmpty { null }
+    }
 
     /** The word beside the time. A taken dose adds when it was taken. */
     fun stateText(`for`: MedicationIntake, look: MedicationDoseLook, zone: ZoneId = HLClock.zone()): String {

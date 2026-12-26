@@ -1,5 +1,6 @@
 package dev.healthlog.android.screens.medications
 
+import dev.healthlog.android.models.Cadence
 import dev.healthlog.android.models.MedicationDoseWindowDTO
 import dev.healthlog.android.models.MedicationScheduleDTO
 import dev.healthlog.android.models.ScheduleEntry
@@ -103,13 +104,15 @@ object MedicationScheduleRows {
      * One cadence, and no time in two rows. A rule read only in part is no
      * single cadence either: a new time would write "the 1st and the 15th" back
      * as "the 1st". Nor are rows with different grace: the form has one, and
-     * would write it over all of them.
+     * would write it over all of them. And not more times than the rhythm has
+     * in one row: of two plans that count from the last dose one would be gone.
      */
     fun isEditableAsOne(entries: List<ScheduleEntry>): Boolean {
         val first = entries.firstOrNull() ?: return true
         if (entries.any { it.cadence != first.cadence || it.unreadRule != null || it.reminderGraceMinutes != first.reminderGraceMinutes }) return false
         val times = entries.flatMap { it.effectiveTimes }.map { MedicationFormLogic.formatTime(it) }
-        return times.toSet().size == times.size
+        val most = MedicationCadenceLogic.maxTimes(if (first.cadence is Cadence.Rolling) CadenceKind.rolling else CadenceKind.daily)
+        return times.toSet().size == times.size && times.size <= most
     }
 }
 

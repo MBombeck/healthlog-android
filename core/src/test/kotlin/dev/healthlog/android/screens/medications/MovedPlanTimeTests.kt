@@ -107,6 +107,16 @@ class MovedPlanTimeTests {
     }
 
     @Test
+    fun `more plans than the form can hold as one are edited one by one`() {
+        val rolling = stored.map { it.copy(cadence = Cadence.Rolling(3)) }
+        assertFalse("the form has one time for them", MedicationScheduleRows.isEditableAsOne(rolling))
+        assertTrue(MedicationScheduleRows.isEditableAsOne(rolling.take(1)))
+        val hourly = (6..14).map { stored[0].copy(timesOfDay = listOf(TimeOfDay(it, 0)), windowStart = TimeOfDay(it, 0)) }
+        assertFalse("nine times, the form has eight", MedicationScheduleRows.isEditableAsOne(hourly))
+        assertTrue(MedicationScheduleRows.isEditableAsOne(hourly.drop(1)))
+    }
+
+    @Test
     fun `a single row takes its windows along`() {
         val window = MedicationDoseWindowDTO(timeOfDay = "08:00", start = "07:45", end = "08:30")
         val row = MedicationScheduleDTO(windowStart = "08:00", windowEnd = "09:00", dose = "5 mg", unitsPerDose = 2.0, timesOfDay = listOf("08:00"), doseWindows = listOf(window))

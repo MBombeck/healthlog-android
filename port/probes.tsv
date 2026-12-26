@@ -45,6 +45,9 @@ silent	disclaimer-ack	Button disclaimer.ack.*	the capture shows the notice alone
 silent	onboarding-trust-boundary	Button onboarding.trustboundary.*	the capture shows the question alone; the step behind it takes the answer
 silent	onboarding-lookup-fehler	Button onboarding.route.retry	the capture shows the step alone; the flow behind it asks again
 silent	onboarding-auth-password	Button onboarding.changeServerCTA	the capture shows the step alone; the flow behind it goes back to the address
+silent	symptoms-manage-failed	Button hl.block.retry	asks again and is refused again, so the page looks the same
+silent	16-mood-page-end	Button insights.mood.settings	the capture shows the page alone; the shell opens the settings of the insights
+silent	vaccination-own-edit	Button vaccinations.custom.row	the sheet it opens is open already
 silent	insights-metric-bloodPressure*	Button Show all measurements*	the capture shows the page without its tab; shell-blood-pressure touches the row in the app
 silent	insights-metric-bloodPressure*	Button chart.context.open	the capture shows the page without its tab, which opens the record
 silent	insights-metric-bloodPressure*	Button BackButton	the capture shows the page without the stack it is pushed on
@@ -180,7 +183,6 @@ unshown	*	settings.whoop.testOk	the answer to an action nobody takes in a captur
 unshown	*	related.open.notFound	shows only after a request fails or finds nothing; no picture of it was looked at yet
 unshown	*	related.open.retry	shows only after a request fails or finds nothing; no picture of it was looked at yet
 unshown	*	related.open.failed	shows only after a request fails or finds nothing; no picture of it was looked at yet
-unshown	*	vaccinations.detail.notFound	shows only after a request fails or finds nothing; no picture of it was looked at yet
 unshown	*	vaccinations.detail.edit	an entry of a menu, which the capture shows closed; the probes touch it
 unshown	*	HLDashboardTile+TrendChip	its words stand in captures under another name or come with a value; no word of it alone can be found
 unshown	*	MoodRecentSection	its words stand in captures under another name or come with a value; no word of it alone can be found

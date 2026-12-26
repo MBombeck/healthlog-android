@@ -2,6 +2,7 @@ package dev.healthlog.android.screens.cycle
 
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.runtime.Composable
@@ -155,7 +156,7 @@ internal fun CycleCalendarLegend(suppressFertility: Boolean = false) {
         CycleMarkerSwatch.Kind.today to "cycle.legend.today",
     ).filter { (kind, _) -> !suppressFertility || kind != CycleMarkerSwatch.Kind.fertile && kind != CycleMarkerSwatch.Kind.ovulation }
     HLChartLegend(
-        entries.map { (kind, key) -> HLChartLegend.Item(HLChartLegend.Mark.Custom { CycleMarkerSwatch(kind) }, localizedString(key)) },
+        entries.map { (kind, key) -> HLChartLegend.Item(HLChartLegend.Mark.Custom { CycleMarkerSwatch(kind, Modifier.fillMaxSize()) }, localizedString(key)) },
         Modifier.padding(top = HLSpace.xs),
         HLChartLegend.Arrangement.Columns(legendColumns),
     )

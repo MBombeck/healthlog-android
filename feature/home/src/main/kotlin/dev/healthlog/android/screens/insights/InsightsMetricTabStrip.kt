@@ -10,6 +10,7 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.derivedStateOf
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -112,7 +113,11 @@ fun InsightsMetricTabStrip(
             is InsightsStripEntry.Group -> entry.category.label
         }
     }
-    val (leading, trailing) = HLEdgeFade.cutEnds(scroll.value.toFloat(), scroll.viewportSize.toFloat(), (scroll.viewportSize + scroll.maxValue).toFloat())
+    // Only an end that starts or stops being cut composes the strip again, not every step of its way.
+    val cut by remember(scroll) {
+        derivedStateOf { HLEdgeFade.cutEnds(scroll.value.toFloat(), scroll.viewportSize.toFloat(), (scroll.viewportSize + scroll.maxValue).toFloat()) }
+    }
+    val (leading, trailing) = cut
     Box(
         modifier
             .fillMaxWidth()

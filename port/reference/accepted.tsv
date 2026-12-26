@@ -6,3 +6,4 @@ settings-export*	*	gap	#export.encrypted.passphrase | #export.encrypted.confirm	
 integration-nightscout*	*	gap	#settings.nightscout.urlField | #settings.nightscout.tokenField	both names stand on the field inside its plate, which adds 12 above and below
 25a-meds-courses	*	color	illness.add.resolvedAt	the same word under a course that has ended, in the style of a second line
 25a-meds-courses	*	font	illness.add.resolvedAt	the same word under a course that has ended, in the style of a second line
+16-mood-*	*	gap	#mood.tags.edit.label.field | #mood.tags.edit.group	the name stands on the field inside its plate, which adds 12 below

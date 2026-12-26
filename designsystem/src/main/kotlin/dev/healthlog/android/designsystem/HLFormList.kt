@@ -4,8 +4,6 @@ import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.PaddingValues
-import androidx.compose.foundation.layout.calculateEndPadding
-import androidx.compose.foundation.layout.calculateStartPadding
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.heightIn
@@ -20,10 +18,11 @@ import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.unit.Dp
+import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
 
 /**
@@ -34,21 +33,25 @@ import androidx.compose.ui.unit.dp
 fun HLLazyPage(modifier: Modifier = Modifier, state: LazyListState = rememberLazyListState(), spacing: Dp = 0.dp, content: LazyListScope.() -> Unit) {
     val safeArea = LocalSafeAreaInsets.current
     val page = HLPage.insets
-    val direction = LocalLayoutDirection.current
     Box(modifier.fillMaxSize().hlGlassSource().hlScreenBackground()) {
         CompositionLocalProvider(LocalHLGlassState provides null, LocalHlContainerGap provides HLContainerGap(before = spacing, after = 0.dp)) {
             LazyColumn(
                 Modifier.imePadding().fillMaxSize().scrollDismissesKeyboard(), state,
-                contentPadding = PaddingValues(
-                    start = page.calculateStartPadding(direction), top = safeArea.calculateTopPadding() + page.calculateTopPadding(),
-                    end = page.calculateEndPadding(direction), bottom = safeArea.calculateBottomPadding() + page.calculateBottomPadding(),
-                ),
+                contentPadding = remember(safeArea, page) { SummedPadding(safeArea, page) },
                 verticalArrangement = Arrangement.spacedBy(spacing),
                 horizontalAlignment = Alignment.CenterHorizontally,
                 content = content,
             )
         }
     }
+}
+
+/** Both together, asked for in the layout: a banner that pushes the page down does not compose it again in every frame. */
+private class SummedPadding(private val outer: PaddingValues, private val inner: PaddingValues) : PaddingValues {
+    override fun calculateTopPadding() = outer.calculateTopPadding() + inner.calculateTopPadding()
+    override fun calculateBottomPadding() = outer.calculateBottomPadding() + inner.calculateBottomPadding()
+    override fun calculateLeftPadding(layoutDirection: LayoutDirection) = inner.calculateLeftPadding(layoutDirection)
+    override fun calculateRightPadding(layoutDirection: LayoutDirection) = inner.calculateRightPadding(layoutDirection)
 }
 
 /**

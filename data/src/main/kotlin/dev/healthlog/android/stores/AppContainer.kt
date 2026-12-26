@@ -39,8 +39,6 @@ import dev.healthlog.android.repositories.ModuleGateRepository
 import dev.healthlog.android.repositories.MoodRelationsRepository
 import dev.healthlog.android.repositories.MoodRepository
 import dev.healthlog.android.repositories.MoodTagCatalogRepository
-import dev.healthlog.android.repositories.NightscoutRepository
-import dev.healthlog.android.repositories.OAuthIntegrationRepository
 import dev.healthlog.android.repositories.OnboardingTourRepository
 import dev.healthlog.android.repositories.OutboxPayloadCiphering
 import dev.healthlog.android.repositories.OutboxQueue
@@ -59,7 +57,6 @@ import dev.healthlog.android.repositories.SourcePriorityRepository
 import dev.healthlog.android.repositories.SyncStateRepository
 import dev.healthlog.android.repositories.VaccinationsRepository
 import dev.healthlog.android.repositories.WhoopRepository
-import dev.healthlog.android.repositories.WithingsRepository
 import dev.healthlog.android.repositories.attachDeadLetterSink
 import dev.healthlog.android.repositories.attachDiscardSink
 import dev.healthlog.android.repositories.reconcileOwnDoseNotes
@@ -317,7 +314,8 @@ class AppContainer(
     val sessionsStore = SessionsStore(SessionsRepository(api), serverVersion = accountSecurityRepo::serverVersion)
     val passkeyManagementStore = PasskeyManagementStore(PasskeyRepository(api))
     val sourcePriorityStore = SourcePriorityStore(sourcePriorityRepo)
-    val withingsIntegrationStore = WithingsIntegrationStore(WithingsRepository(api))
+    val connectionStores = ConnectionStores(api) { page -> webAuthenticationDriver?.authenticate(page, callbackScheme = "healthlog") }
+    val recordSearchStore = RecordSearchStore(RecordSearchRepository(api), sharedRecord = { authStore.activeSharedRecord })
     val whoopIntegrationStore = WhoopIntegrationStore(
         repo = WhoopRepository(api),
         connector = whoopConnector,
@@ -325,11 +323,6 @@ class AppContainer(
         authenticatedSessionRegistry = authenticatedSessionRegistry,
         userIDProvider = ownerIDProvider,
     )
-    val ouraIntegrationStore = OuraIntegrationStore(OAuthIntegrationRepository(api, OAuthIntegrationRepository.Provider.oura))
-    val polarIntegrationStore = PolarIntegrationStore(OAuthIntegrationRepository(api, OAuthIntegrationRepository.Provider.polar))
-    val fitbitIntegrationStore = FitbitIntegrationStore(OAuthIntegrationRepository(api, OAuthIntegrationRepository.Provider.fitbit))
-    val stravaIntegrationStore = StravaIntegrationStore(OAuthIntegrationRepository(api, OAuthIntegrationRepository.Provider.strava))
-    val nightscoutIntegrationStore = NightscoutIntegrationStore(NightscoutRepository(api))
     val disclaimerAckStore = DisclaimerAckStore(disclaimerAckRepo)
     val onboardingTourStore = OnboardingTourStore(onboardingTourRepo, defaults = defaults)
     val mfaEnrollmentGateStore = MfaEnrollmentGateStore(mfaEnrollmentRepo, hold = MfaEnrollmentHoldControl.live(api), defaults = defaults)
@@ -490,8 +483,8 @@ class AppContainer(
 // omitted: nutritionMealImporter, makeHealthKitDeliverySink: each comes with its area
 // omitted: wellnessCardVisibilityStore, widgetSnapshotWriter: each comes with its area
 // inlined: healthKit, healthKitDailyStatsSync, healthKitHRBucketSync, healthKitUploader, hkReadinessStore: healthSync
-// inlined: aiProviderRepo, avatarRepo, fitbitRepo, nightscoutRepo, ouraRepo, passkeyRepo, polarRepo, sessionsRepo: made for their stores, nobody else reads them
-// inlined: stravaRepo, whoopRepo, withingsRepo: made for their stores, nobody else reads them
+// inlined: aiProviderRepo, avatarRepo, passkeyRepo, sessionsRepo: made for their stores, nobody else reads them
+// inlined: whoopRepo: made for their stores, nobody else reads them
 // inlined: achievementsStore, analyticsRepo, celebrationCoordinator, coachCadenceSuggestionsStore, coachNudgeStore: overview
 // inlined: dailyBriefingStore, dashboardLayoutStore, dashboardRepo, dashboardStore, dismissedHintsStore, doctorReport: overview
 // inlined: doctorReportStore, healthScoreStore, insightsLayoutRepo, insightsLayoutStore, serverStatsRepos: overview

@@ -39,7 +39,6 @@ import dev.healthlog.android.repositories.ShareLinkRepository
 import dev.healthlog.android.repositories.SleepInsightsRepository
 import dev.healthlog.android.repositories.SleepNightRepository
 import dev.healthlog.android.repositories.TimelineRepository
-import dev.healthlog.android.repositories.recent
 import dev.healthlog.android.services.APIClient
 import dev.healthlog.android.services.APIClientProtocol
 import dev.healthlog.android.services.APIRequest
@@ -138,7 +137,7 @@ class OverviewArea(
     )
     val wellnessCardVisibilityStore = WellnessCardVisibilityStore(defaults)
     val aiCoachSettingsStore = AICoachSettingsStore(AICoachSettingsRepository(api), defaults = defaults, moduleGate = moduleGate)
-    val shareLinkStore = ShareLinkStore(ShareLinkRepository(api), capabilities = serverCapabilitiesRepo)
+    val shareLinkStore = makeShareLinkStore()
     val doctorReportStore = DoctorReportStore(doctorReport)
     val achievementsStore = AchievementsStore(AchievementsRepository(api))
     private val personalRecordsRepo = PersonalRecordsRepository(api)
@@ -177,14 +176,22 @@ class OverviewArea(
     /** One for a page. The scope it edits is the saved profile. */
     fun makeUnifiedSharingStore(form: UnifiedSharingStore.OutputForm? = null) = UnifiedSharingStore(profile = makeReportSelectionStore(), form = form)
 
+    /** One for a page that makes a new link. */
+    fun makeShareLinkStore() = ShareLinkStore(ShareLinkRepository(api), capabilities = serverCapabilitiesRepo)
+
     /** One for a page: a name typed there lives as long as the field. */
     fun makeReportPracticeNameStore() = ReportPracticeNameStore(lastPracticeName = { api.lastReportPracticeName() })
 
     /** What the page hands to `produce`. */
-    fun outputContext(locale: String, isBackendReachable: Boolean) = OutputContext(
+    fun outputContext(
+        locale: String,
+        isBackendReachable: Boolean,
+        /** Of the page, so a new link is forgotten with it. */
+        linkStore: ShareLinkStore = shareLinkStore,
+    ) = OutputContext(
         exportStore = healthRecordExporter,
         reportStore = doctorReportStore,
-        linkStore = shareLinkStore,
+        linkStore = linkStore,
         locale = locale,
         isBackendReachable = isBackendReachable,
     )

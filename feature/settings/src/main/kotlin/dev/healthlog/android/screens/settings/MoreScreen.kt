@@ -22,9 +22,11 @@ import dev.healthlog.android.services.isAtLeast
 import dev.healthlog.android.stores.AppContainer
 import dev.healthlog.android.stores.MeasurementsRoute
 import dev.healthlog.android.stores.MoreRoute
+import dev.healthlog.android.stores.RecordSearchAvailability
 import dev.healthlog.android.stores.SettingsRoute
 import dev.healthlog.android.stores.VaccinationsAvailability
 import dev.healthlog.android.stores.WellbeingRoute
+import dev.healthlog.android.stores.activeSharedRecord
 import dev.healthlog.android.stores.openTimelineFromMore
 import dev.healthlog.android.util.KnownServerVersion
 import dev.healthlog.android.util.observed
@@ -35,7 +37,7 @@ fun MoreScreen(container: AppContainer) = HLNavigationPage(onBack = null) {
     val openURL = LocalUriHandler.current
     val server = container.configuredServer
     HLForm {
-        HLTabHeader(localizedString(MoreScreen.Layout.navigationTitle), actions = barActions(container) { openURL.open(it, server) })
+        HLTabHeader(localizedString(MoreScreen.Layout.navigationTitle), actions = barActions(container))
         Section(header = { HLSectionHeader(localizedString(MoreScreen.Layout.clinicalSectionTitle)) }) { ClinicalSectionRows(container) }
         Section(header = { HLSectionHeader(localizedString(MoreScreen.Layout.recordsSectionTitle)) }) {
             if (MoreScreen.isTimelineAvailable(serverVersion = KnownServerVersion.observed.value)) {
@@ -52,15 +54,22 @@ fun MoreScreen(container: AppContainer) = HLNavigationPage(onBack = null) {
     }
 }
 
-/** The share sign while the module of the doctor's report is on, and the gear. */
+/** The share sign while the module of the doctor's report is on, the search while the server has one, and the gear. */
 @Composable
-private fun barActions(container: AppContainer, open: (WebArea) -> Unit): HLTabHeaderActions {
+private fun barActions(container: AppContainer): HLTabHeaderActions {
     val items = mutableListOf<HLTabHeaderAction>()
     if (container.moduleGate.isEnabled(ModuleKey.doctorReport)) {
         items += HLTabHeaderAction.button(
             HLTabHeaderAction.Role.share, HLTabHeaderAction.shareSymbol, localizedString(MoreScreen.Layout.shareToolbarAccessibilityLabel),
             MoreScreen.Layout.shareToolbarAccessibilityIdentifier,
-        ) { open(WebArea.shareWithDoctor) }
+        ) { container.appRouter.morePath += MoreRoute.shareWithDoctor }
+    }
+    if (
+        RecordSearchAvailability.isAvailable(
+            serverVersion = KnownServerVersion.observed.value, active = container.authStore.activeSharedRecord, isRefused = container.recordSearchStore.isRefused,
+        )
+    ) {
+        items += HLTabHeaderAction.search(localizedString("search.title"), "more.toolbar.search") { container.appRouter.morePath += MoreRoute.search }
     }
     items += HLTabHeaderAction.button(
         HLTabHeaderAction.Role.more, "gearshape", localizedString(MoreScreen.Layout.gearToolbarAccessibilityLabel),

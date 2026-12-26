@@ -22,7 +22,7 @@ fun UnifiedSharingStore.presetWindow(window: ReportWindow?) {
 }
 
 /** Whether the report can print the questions of a visit at all. */
-internal val UnifiedSharingStore.offersVisitQuestions: Boolean
+val UnifiedSharingStore.offersVisitQuestions: Boolean
     get() = areVisitQuestionsOpen() && VisitQuestionsContract.reportLeaf in offeredLeaves
 
 /** Ticks the questions of the visit the report was opened from, once the choices are known. Shown ticked, so they can be taken out like any other entry. */

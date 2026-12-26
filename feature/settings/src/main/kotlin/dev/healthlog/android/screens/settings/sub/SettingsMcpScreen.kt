@@ -199,7 +199,12 @@ object SettingsRevokeAction {
         localizedString("Revoke this token?"), localizedString("Anything using this token stops working immediately. This can't be undone."),
         localizedString("Revoke token"), symbol, perform,
     )
+
+    @Composable
+    fun shareLink(perform: suspend () -> Unit): HLDeleteAction = HLDeleteAction.confirmed(
+        localizedString("Revoke this share link?"), localizedString("The doctor will lose access immediately. This can't be undone."),
+        localizedString("Revoke link"), symbol, perform,
+    )
 }
 
 // inlined: connectedBody, enableCard, errorCard, connectionsCard, tokensCard, infoCard, loadingRow, isModuleOn, endpointText, setModule: the parts above
-// omitted: shareLink, t_revoke_this_share_link_8a0e, t_the_doctor_will_lose_access_immediately_t_9d02, t_revoke_link_c5c2: the links for a doctor, with the sharing package

@@ -18,10 +18,8 @@ enum class WebArea(internal val path: String) {
     checkups("/care"),
     achievements("/achievements"),
     workouts("/insights/workouts"),
-    shareWithDoctor("/settings/sharing"),
     injectionSites("/settings/modules/medications"),
     settingsNotifications("/settings/notifications"),
-    settingsCoach("/settings/ai"),
     ;
 
     /** Null while there is no server. */

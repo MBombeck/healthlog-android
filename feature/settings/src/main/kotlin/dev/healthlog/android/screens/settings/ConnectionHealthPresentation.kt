@@ -63,9 +63,6 @@ data class ConnectionHealthPresentation(val health: ConnectionHealth) {
     val sentence: String
         get() = localized(sentenceKey)
 
-    /** The way out the server names, if the page has it. */
-    fun action(supported: Set<ConnectionHealth.Action>): ConnectionHealth.Action? = health.action?.takeIf { it in supported }
-
     val unavailableLine: String?
         get() {
             val items = health.unavailable.map { it.item }.filter { it.isNotEmpty() }.ifEmpty { return null }
@@ -85,7 +82,11 @@ data class ConnectionHealthPresentation(val health: ConnectionHealth) {
 /** Why a connection is not well, since when, and the one button that helps. Draws nothing while all is well. */
 @Composable
 fun ConnectionHealthSection(
-    health: ConnectionHealth, supportedActions: Set<ConnectionHealth.Action> = emptySet(), isWorking: Boolean = false, onAction: (ConnectionHealth.Action) -> Unit = {},
+    health: ConnectionHealth,
+    /** The step this page can carry out, not the one in [health]: that one names routes a source may not have. */
+    action: ConnectionHealth.Action? = null,
+    isWorking: Boolean = false,
+    onAction: (ConnectionHealth.Action) -> Unit = {},
 ) {
     val presentation = ConnectionHealthPresentation(health)
     if (!presentation.showsDetail) return
@@ -95,7 +96,7 @@ fun ConnectionHealthSection(
             presentation.sinceLine?.let { Text(it, font = Font.hlCaption2, foregroundStyle = HLText.secondary) }
             presentation.unavailableLine?.let { Text(it, font = Font.hlCaption2, foregroundStyle = HLText.secondary) }
         }
-        presentation.action(supported = supportedActions)?.let { action ->
+        action?.let {
             HLButton(
                 localizedString(ConnectionHealthPresentation.actionTitleKey(action)), Modifier.testTag("integration.health.action"),
                 systemImage = if (action == ConnectionHealth.Action.reconnect) "link" else "play.circle", isLoading = isWorking,

@@ -134,7 +134,7 @@ fun McpTokenRevealSheet(fresh: ApiTokenMintResponse) {
  *
  * @param lifecycle of the window; the page may be gone long before
  */
-internal fun copySensitive(context: Context, lifecycle: Lifecycle?, text: String) {
+fun copySensitive(context: Context, lifecycle: Lifecycle?, text: String) {
     val clipboard = context.getSystemService(ClipboardManager::class.java) ?: return
     val clip = ClipData.newPlainText(SENSITIVE_LABEL, text)
     clip.description.extras = PersistableBundle().apply { putBoolean(EXTRA_IS_SENSITIVE, true) }

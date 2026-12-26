@@ -4,6 +4,10 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.Stable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.testTag
@@ -36,11 +40,22 @@ import dev.healthlog.android.util.HLError
 import dev.healthlog.android.util.Task
 import dev.healthlog.android.util.localized
 
+/**
+ * The Client ID and the secret beside it. It stays with its page while another
+ * tab is in front, and only in memory: the state the system saves is written
+ * to the storage of the phone.
+ */
+@Stable
+private class WhoopDraft {
+    var name by mutableStateOf("")
+    var secret by mutableStateOf("")
+}
+
 /** WHOOP asks for a developer app of one's own. The page goes from its keys to the sign-in to the running connection. */
 @Composable
 fun WhoopIntegrationScreen(container: AppContainer, onBack: () -> Unit) {
     val store = container.whoopIntegrationStore
-    val draft = rememberPageStore("credentials") { IntegrationDraft() }
+    val draft = rememberPageStore("credentials") { WhoopDraft() }
     LoadOnReturn { store.loadStatus() }
     val save = if (store.stage != WhoopStage.needsCredentials) {
         HLSheetAction.none
@@ -98,7 +113,7 @@ private fun statusSubtitle(store: WhoopIntegrationStore): String? = when (store.
 }
 
 @Composable
-private fun CredentialsFields(draft: IntegrationDraft) {
+private fun CredentialsFields(draft: WhoopDraft) {
     Text(
         localizedString(
             "Create a WHOOP developer app at developer.whoop.com, then paste its Client ID and Client Secret here. They are stored encrypted on your server and never on this iPhone.",

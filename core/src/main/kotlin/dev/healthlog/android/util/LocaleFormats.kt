@@ -48,7 +48,7 @@ interface LocaleFormats {
     /** "2, 3 and 5" */
     fun list(items: List<String>, locale: Locale): String
 
-    enum class DurationUnit { hours, minutes, seconds }
+    enum class DurationUnit { days, hours, minutes, seconds }
 
     companion object {
         @Volatile

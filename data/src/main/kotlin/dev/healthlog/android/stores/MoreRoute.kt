@@ -20,4 +20,7 @@ enum class MoreRoute {
     measurements,
     timeline,
     lifeCircumstances,
+
+    /** Behind the magnifier, without a row. */
+    search,
 }

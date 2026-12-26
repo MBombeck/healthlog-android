@@ -35,12 +35,11 @@ import dev.healthlog.android.designsystem.rememberPageStore
 import dev.healthlog.android.screens.settings.PlateField
 import dev.healthlog.android.screens.settings.PlateKind
 import dev.healthlog.android.screens.settings.StepUpConfirmation
-import dev.healthlog.android.screens.settings.WebArea
 import dev.healthlog.android.screens.settings.messageTint
-import dev.healthlog.android.screens.settings.open
 import dev.healthlog.android.services.ExportService
 import dev.healthlog.android.stores.AppContainer
 import dev.healthlog.android.stores.ExportStore
+import dev.healthlog.android.stores.MoreRoute
 import dev.healthlog.android.stores.SettingsRoute
 import dev.healthlog.android.stores.StepUpRetry
 import dev.healthlog.android.stores.makeExportStore
@@ -48,8 +47,8 @@ import dev.healthlog.android.util.HLError
 import dev.healthlog.android.util.Task
 import dev.healthlog.android.util.characterCount
 import dev.healthlog.android.util.localized
-import kotlinx.coroutines.CancellationException
 import java.io.File
+import kotlinx.coroutines.CancellationException
 
 /** Everything recorded, as a file to keep. The report for a doctor is on its own page. */
 @Composable
@@ -59,9 +58,9 @@ fun SettingsExportScreen(container: AppContainer, onBack: () -> Unit) = HLNaviga
     HLPage {
         HLCard(layout = HLCardLayout.rows) {
             HLSettingsActionRow(
-                localizedString("settings.export.share_with_doctor.title"), HLSettingsActionRow.Presents.external, Modifier.testTag("settings.export.shareWithDoctorRow"),
+                localizedString("settings.export.share_with_doctor.title"), HLSettingsActionRow.Presents.push, Modifier.testTag("settings.export.shareWithDoctorRow"),
                 subtitle = localizedString("settings.export.share_with_doctor.rowSubtitle"),
-            ) { openURL.open(WebArea.shareWithDoctor, container.configuredServer) }
+            ) { path?.add(MoreRoute.shareWithDoctor) }
         }
         FullBackupExportCard(container)
         EncryptedBackupExportCard(container)

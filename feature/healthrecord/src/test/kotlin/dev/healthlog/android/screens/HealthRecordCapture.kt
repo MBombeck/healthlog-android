@@ -3,6 +3,7 @@ package dev.healthlog.android.screens
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
+import androidx.compose.ui.semantics.SemanticsActions
 import androidx.compose.ui.test.junit4.ComposeContentTestRule
 import androidx.compose.ui.test.onAllNodesWithContentDescription
 import androidx.compose.ui.test.onAllNodesWithTag
@@ -10,6 +11,7 @@ import androidx.compose.ui.test.onAllNodesWithText
 import androidx.compose.ui.test.onFirst
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performScrollTo
+import androidx.compose.ui.test.performSemanticsAction
 import dev.healthlog.android.designsystem.PushedPage
 import dev.healthlog.android.testing.capture.CaptureVariant
 import dev.healthlog.android.testing.capture.CapturedScreen
@@ -88,9 +90,11 @@ internal fun ComposeContentTestRule.show(tag: String) {
     waitForIdle()
 }
 
+/** On the row itself, not on the place where it stood: an answer that comes after [settle] moves it away from under the finger. */
 internal fun ComposeContentTestRule.tap(tag: String) {
     show(tag)
-    onAllNodesWithTag(tag).onFirst().performClick()
+    val row = onAllNodesWithTag(tag).onFirst()
+    if (SemanticsActions.OnClick in row.fetchSemanticsNode().config) row.performSemanticsAction(SemanticsActions.OnClick) else row.performClick()
     waitForIdle()
 }
 

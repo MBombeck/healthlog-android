@@ -2,8 +2,10 @@ package dev.healthlog.android.stores
 
 import dev.healthlog.android.cache.Cached
 import dev.healthlog.android.designsystem.HLTimeFormat
+import dev.healthlog.android.models.EmptyReason
 import dev.healthlog.android.models.Measurement
 import dev.healthlog.android.models.MeasurementSeries
+import dev.healthlog.android.models.MetricDataState
 import dev.healthlog.android.models.MetricKind
 import dev.healthlog.android.models.prefersSeriesForRecent
 import dev.healthlog.android.repositories.MeasurementsRepository
@@ -14,6 +16,7 @@ import dev.healthlog.android.repositories.storedSeries
 import dev.healthlog.android.util.AppLanguage
 import dev.healthlog.android.util.Calendar
 import dev.healthlog.android.util.HLClock
+import dev.healthlog.android.util.HLError
 import dev.healthlog.android.util.LocaleFormats
 import dev.healthlog.android.util.UserDefaults
 import dev.healthlog.android.util.addingTimeInterval
@@ -93,9 +96,20 @@ internal suspend fun ChartDetailStore.noteAge(of: MetricKind, seriesDays: Int?, 
  * when it did.
  */
 internal fun ChartDetailStore.keepsStoredState(after: Exception): Boolean {
-    if (storedStateFrom == null || ChartDetailStore.kindSupportsSeries(kind)) return false
+    if (storedStateFrom == null || (after as? HLError)?.deniesData == true || ChartDetailStore.kindSupportsSeries(kind)) return false
     recordLoadFailure(after)
     return true
+}
+
+/** The server says that this is not for this account (any more), or gone: nothing of it stays on the page. */
+internal fun ChartDetailStore.dropDenied(after: Exception) {
+    if ((after as? HLError)?.deniesData != true) return
+    series = null
+    recentInRange = emptyList()
+    sourceCountsForRange = emptyList()
+    latestRawMeasurement = null
+    storedStateFrom = null
+    dataState = MetricDataState.Empty(EmptyReason.NoData)
 }
 
 // MARK: - The age in words

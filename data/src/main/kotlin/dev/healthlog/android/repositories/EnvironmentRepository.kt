@@ -12,7 +12,7 @@ class EnvironmentRepository(private val api: APIClientProtocol) {
         /** The module is off. */
         fun isEnvironmentDisabled(error: Throwable): Boolean = when (error) {
             is HLError.ModuleDisabled -> error.module == "environment"
-            is HLError.Server -> error.status == 403 && (error.code == null || error.code == "module.disabled")
+            is HLError.Server -> error.refuses(403) && (error.code == null || error.code == "module.disabled")
             else -> false
         }
     }

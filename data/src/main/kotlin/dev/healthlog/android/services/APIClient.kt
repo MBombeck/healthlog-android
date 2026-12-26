@@ -127,7 +127,7 @@ class APIClient(
      * read one after the other, and a small one waited for the long list in front of it.
      */
     internal suspend fun <T : Any> readAnswer(to: APIRequest<T>, data: ByteArray, response: HTTPURLResponse): T {
-        recordingFailure(to.method, to.path, response, data) { ensureSuccess(response, data) }
+        recordingFailure(to.method, to.path, response, data) { ensureSuccess(response, data, to.method) }
         return withContext(Dispatchers.Default) {
             recordingFailure(to.method, to.path, response, data) { decodePayload(to, data, status = response.statusCode) }
         }
@@ -174,14 +174,14 @@ class APIClient(
     override suspend fun sendVoid(request: APIRequest<EmptyPayload>): Unit = withContext(isolation) {
         diagnosing(request) {
             val (data, response) = executeSharingAuthMe(request)
-            recordingFailure(request.method, request.path, response, data) { ensureSuccess(response, data) }
+            recordingFailure(request.method, request.path, response, data) { ensureSuccess(response, data, request.method) }
         }
     }
 
     override suspend fun download(request: APIRequest<ByteArray>): Pair<ByteArray, HTTPURLResponse> = withContext(isolation) {
         diagnosing(request) {
             val (data, response) = executeSharingAuthMe(request)
-            recordingFailure(request.method, request.path, response, data) { ensureSuccess(response, data) }
+            recordingFailure(request.method, request.path, response, data) { ensureSuccess(response, data, request.method) }
             data to response
         }
     }
@@ -259,11 +259,10 @@ class APIClient(
             try {
                 val (data, http) = bulkGated(gatesBulk) { transport.data(urlRequest, connectivityGrace) }
                 if (http.statusCode == 401) {
-                    // A wrong code or a wrong password also answers 401. That
-                    // says nothing about the session and reaches the caller.
-                    if (surfaces401(request.path, body = data)) return data to http
-                    budget.refusalCode = errorCode(data)
-                    urlRequest = retryAfterUnauthorized(request, urlRequest, budget)
+                    // A proxy's 401, a wrong code, a wrong password: none of
+                    // them speaks about the session. They reach the caller.
+                    if (HLError.isFromElsewhere(401, body = data) || surfaces401(request.path, body = data)) return data to http
+                    urlRequest = retryAfterUnauthorized(request, urlRequest, budget, refusal = data)
                         ?: throw if (isMfaEnrollmentHeldNow()) HLError.MfaEnrollmentRequired else HLError.Unauthorized
                     attempt = 0
                     continue
@@ -348,13 +347,15 @@ class APIClient(
     ) {
         var attemptedRefresh = false
         var retriedAfterRotation = false
-
-        /** `meta.errorCode` of the 401, when it had one. */
-        var refusalCode: String? = null
     }
 
     /** The request to send again, or null to give up. */
-    internal suspend fun retryAfterUnauthorized(request: APIRequest<*>, urlRequest: URLRequest, budget: UnauthorizedBudget): URLRequest? {
+    internal suspend fun retryAfterUnauthorized(
+        request: APIRequest<*>,
+        urlRequest: URLRequest,
+        budget: UnauthorizedBudget,
+        refusal: ByteArray,
+    ): URLRequest? {
         // Someone else signed in meanwhile. This 401 answers the old bearer:
         // the body must not go to the new account, and the new session is fine.
         if (RequestOwnerBinding.canonical(keychain.getString(KeychainKey.userID)) != RequestOwnerBinding.canonical(budget.userID) &&
@@ -371,36 +372,35 @@ class APIClient(
             HLLog.api.info("401 with a superseded bearer, retrying with the rotated session")
             return buildURLRequest(request)
         }
-        if (!shouldRetryAfterUnauthorized(request, budget)) return null
+        if (!shouldRetryAfterUnauthorized(request, budget, refusal)) return null
         return buildURLRequest(request)
     }
 
-    private suspend fun shouldRetryAfterUnauthorized(request: APIRequest<*>, budget: UnauthorizedBudget): Boolean =
-        request.allowsAuthenticationRecovery && handleUnauthorizedAndShouldRetry(request, budget)
+    private suspend fun shouldRetryAfterUnauthorized(request: APIRequest<*>, budget: UnauthorizedBudget, refusal: ByteArray): Boolean =
+        request.allowsAuthenticationRecovery && handleUnauthorizedAndShouldRetry(request, budget, refusal)
 
-    /** At most one refresh. Only a verdict of the server on the session ends it; a refresh that did not get through does not. */
-    private suspend fun handleUnauthorizedAndShouldRetry(request: APIRequest<*>, budget: UnauthorizedBudget): Boolean {
+    /**
+     * At most one refresh, and only the verdict it brings ends the session. A route that says 401 to a bearer just
+     * renewed fails alone, as does one that takes part in the sign-in. A session that has nothing to renew itself with ends
+     * on the word about its bearer.
+     */
+    private suspend fun handleUnauthorizedAndShouldRetry(request: APIRequest<*>, budget: UnauthorizedBudget, refusal: ByteArray): Boolean {
         HLLog.api.warning("401 Unauthorized")
         val refreshHandler = refreshHandler
-        if (!budget.attemptedRefresh && !isAuthExempt(request.path) && refreshHandler != null) {
-            budget.attemptedRefresh = true
-            when (refreshHandler()) {
-                RefreshOutcome.refreshed -> return true
-                RefreshOutcome.transient -> {
-                    // Without a refresh token nothing can renew a bearer the server calls dead.
-                    val isFinal = isUnrenewableSessionRefusal(
-                        refusalCode = budget.refusalCode, hasRefreshToken = keychain.getString(KeychainKey.refreshToken) != null,
-                    )
-                    if (!isFinal) return false
-                }
-                RefreshOutcome.authFailure -> Unit
-            }
-        }
+        if (budget.attemptedRefresh || isAuthExempt(request.path) || refreshHandler == null) return false
+        budget.attemptedRefresh = true
+        val outcome = refreshHandler()
+        if (!outcome.shouldLogout && (outcome.didRefresh || !isUnrenewable(refusal))) return outcome.didRefresh
         // Only set going, never waited for. The sign-out stops every request under way, this one too: waited for here,
         // it stopped itself half way, and the app stayed signed in with a session nobody accepts. iOS 1.7 waits.
         onUnauthorized?.let { ended -> tasks.launch { ended() } }
         return false
     }
+
+    /** Every request would fail from now on: the server refuses the bearer in its own words, and there is no refresh token. */
+    private fun isUnrenewable(refusal: ByteArray): Boolean =
+        keychain.getString(KeychainKey.authToken) != null && keychain.getString(KeychainKey.refreshToken) == null &&
+            !HLError.isFromElsewhere(401, body = refusal) && errorCode(refusal) in sessionRefusalCodes
 
     /** Waits as long as the server says, plus a little. Longer than a minute is for the caller to decide. */
     private fun rateLimitOrBackoffDelay(error: HLError, attempt: Int): Long {
@@ -427,6 +427,7 @@ class APIClient(
         val finalURL = if (request.query.isEmpty()) joined else joined.withQueryItems(request.query)
         val req = URLRequest(finalURL)
         req.httpMethod = request.method.rawValue
+        req.isOneShot = request.onlyOnce
         applySessionHeaders(to = req)
         req.setValue("application/json", forHTTPHeaderField = "Accept")
         req.setValue(AppLanguage.current.acceptLanguageHeader, forHTTPHeaderField = "Accept-Language")
@@ -504,9 +505,14 @@ class APIClient(
     }
 
     /** Throws what the answer means, unless it is a 2xx. The order matters: the more specific meaning first. */
-    internal fun ensureSuccess(response: HTTPURLResponse, data: ByteArray) {
+    internal fun ensureSuccess(response: HTTPURLResponse, data: ByteArray, method: HTTPMethod = HTTPMethod.get) {
         if (response.statusCode in 200..299) return
         if (response.statusCode == 409 && reportsIdempotentReplayInFlight(response)) throw HLError.IdempotencyReplayInFlight
+        if (HLError.isFromElsewhere(response.statusCode, body = data)) {
+            // Whoever deletes takes a 404 for done. A proxy says nothing about the entry.
+            val status = if (method == HTTPMethod.delete) 503 else response.statusCode
+            throw HLError.Server(status, code = null, message = "HTTP ${response.statusCode}", fromElsewhere = true)
+        }
         val envelope = envelope(data)
         val meta = envelope?.meta
         if (response.statusCode == 409 && isBatchConflictInFlight(response, code = meta?.errorCode ?: envelope?.errorCode)) {
@@ -537,6 +543,7 @@ class APIClient(
             status = response.statusCode,
             code = refusalCode(response.statusCode, meta, fallback = envelope?.errorCode),
             message = APIValidationBounds.message(response.statusCode, serverMessage = envelope?.error, body = data) ?: msg,
+            reason = meta?.reason?.takeIf { response.statusCode == 401 },
         )
     }
 
@@ -593,8 +600,9 @@ class APIClient(
             "/api/auth/mfa", "/api/auth/oidc",
         ).any { path.startsWith(it) }
 
-        /** Here a 401 speaks about what was entered, and reaches the page as it is. */
+        /** Here a 401 speaks about what was sent, and reaches the caller as it is. */
         internal fun preserves401Body(path: String): Boolean =
+            path == AuthService.refreshPath ||
             path.startsWith("/api/auth/mfa/verify") ||
                 path == "/api/auth/passkey/login-verify" ||
                 path == "/api/settings/account" ||

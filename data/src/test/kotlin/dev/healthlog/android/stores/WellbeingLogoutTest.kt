@@ -75,9 +75,11 @@ class WellbeingLogoutTest {
     @Test
     fun moodStore() {
         var down = false
+        var away = false
         server.answer = {
             when {
                 down -> Answer.refusal(422, "mood")
+                away -> Answer(503)
                 it.url.encodedPath == "/api/mood/analytics" -> Answer.data("""{"entries":[{"date":"2026-12-22","score":3.5,"samples":2}],"summary":{}}""")
                 it.method == "GET" -> Answer.data("""{"entries":[$MOOD],"meta":{"total":1}}""")
                 else -> Answer.data(MOOD)
@@ -89,7 +91,11 @@ class WellbeingLogoutTest {
                 onMain {
                     it.load()
                     it.loadDailySeries()
-                    it.update(it.entries.first(), score = 4, tags = emptyList(), recordedAt = it.entries.first().recordedAt)
+                    val known = it.entries.first()
+                    away = true
+                    it.log(score = 3, tags = emptyList(), note = null)
+                    away = false
+                    it.update(known, score = 4, tags = emptyList(), recordedAt = known.recordedAt)
                     down = true
                     it.load()
                 }
@@ -201,9 +207,12 @@ class WellbeingLogoutTest {
     @Test
     fun cycleStore() {
         var down = false
+        var isSilent = false
+        UserDefaults.standard = InMemoryUserDefaults()
         server.answer = {
             val path = it.url.encodedPath
             when {
+                isSilent -> Answer(503)
                 down -> Answer.refusal(422, "cycle")
                 path == "/api/cycle/calendar" -> Answer.data(CALENDAR)
                 path == "/api/cycle/cycles" -> Answer.data("""{"cycles":[{"id":"cycle-1","startDate":"2026-12-12"}],"stats":{"avgLengthDays":28,"regularity":"REGULAR"}}""")
@@ -228,6 +237,9 @@ class WellbeingLogoutTest {
             },
             fill = {
                 onMain {
+                    isSilent = true
+                    it.purgeAll()
+                    isSilent = false
                     it.setPeriod(CyclePeriodRequest(CyclePeriodAction.start, date = "2026-12-12", loggedAt = "2026-12-12T08:00:00Z"))
                     it.showMonth(HLClock.now())
                     it.loadCustomSymptoms()
@@ -249,6 +261,8 @@ class WellbeingLogoutTest {
                 "prediction" to "follows the calendar",
             ),
         )
+        // The mark of the wipe nobody answered stays for its account.
+        UserDefaults.standard = InMemoryUserDefaults()
     }
 
     private companion object {

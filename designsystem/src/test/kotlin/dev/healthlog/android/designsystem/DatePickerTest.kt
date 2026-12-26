@@ -11,6 +11,7 @@ import androidx.compose.ui.semantics.ProgressBarRangeInfo
 import androidx.compose.ui.semantics.SemanticsActions
 import androidx.compose.ui.semantics.SemanticsProperties
 import androidx.compose.ui.test.SemanticsMatcher
+import androidx.compose.ui.test.click
 import androidx.compose.ui.test.hasClickAction
 import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.junit4.ComposeContentTestRule
@@ -54,6 +55,18 @@ class DatePickerTest(private val variant: CaptureVariant) : ScreenCapture(varian
             waitForIdle()
         }
         assertEquals(MOMENT, chosen)
+    }
+
+    @Test
+    fun `a tap on a value chooses it`() {
+        val before = chosen
+        picker("date-picker-tap", DatePickerComponent.hourAndMinute) {
+            onNode(hasText("09:41") and hasClickAction()).performClick()
+            waitForIdle()
+            onAllNodes(wheels)[0].performTouchInput { click(center.copy(y = center.y - 34.dp.toPx())) }
+            waitForIdle()
+        }
+        assertEquals(before.minusSeconds(3600), chosen)
     }
 
     /** `.datePickerStyle(.graphical)`: the days reach from one margin to the other, and the time has its word at the leading edge. */

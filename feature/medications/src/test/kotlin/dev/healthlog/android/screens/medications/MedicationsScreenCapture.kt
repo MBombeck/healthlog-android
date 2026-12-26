@@ -124,7 +124,7 @@ class MedicationsScreenCapture(variant: CaptureVariant) : ScreenCapture(variant)
     @Test
     fun listRefused() = list("25a-meds-refused") { world ->
         world.takenElsewhereVia = "WEB"
-        onNode(hasContentDescription(localized("med.dose.action.take"), substring = true).and(hasClickAction()).and(hasAnyAncestor(hasTestTag("medications.card.nap"))))
+        onNode(hasContentDescription("${localized("med.dose.action.take")},", substring = true).and(hasClickAction()).and(hasAnyAncestor(hasTestTag("medications.card.nap"))))
             .performScrollTo().performClick()
         waitForTag("hl.errorBanner")
         waitFor { !world.container.medicationsStore.isLoading }
@@ -139,7 +139,7 @@ class MedicationsScreenCapture(variant: CaptureVariant) : ScreenCapture(variant)
 
     @Test
     fun intakeForm() = list("16-meds-quick-form") {
-        onNode(hasContentDescription(localized("med.dose.action.take"), substring = true).and(hasClickAction()).and(hasAnyAncestor(hasTestTag("medications.card.nap"))))
+        onNode(hasContentDescription("${localized("med.dose.action.take")},", substring = true).and(hasClickAction()).and(hasAnyAncestor(hasTestTag("medications.card.nap"))))
             .performScrollTo().performTouchInput { longClick() }
         onNode(hasText(localized("med.card.action.deviating_dose"))).performClick()
         waitForTag("med.intake_form.dose")

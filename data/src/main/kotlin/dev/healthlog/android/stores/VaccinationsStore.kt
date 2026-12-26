@@ -294,7 +294,7 @@ class VaccinationsStore(private val repository: VaccinationsRepository, private 
         } catch (cancellation: CancellationException) {
             throw cancellation
         } catch (error: Exception) {
-            if ((error as? HLError.Server)?.status != 404) return customError(error, fallback = "vaccinations.custom.deleteFailed")
+            if ((error as? HLError.Server)?.refuses(404) != true) return customError(error, fallback = "vaccinations.custom.deleteFailed")
         }
         if (started != generation) return null
         customVaccines = customVaccines.filter { it.id != vaccine.id }
@@ -361,7 +361,7 @@ object VaccinationErrorWording {
             if (`for`.code == "vaccination.custom.name-taken") return localized("vaccinations.custom.nameTaken")
             if (`for`.code == "vaccination.identity-required") return localized("vaccinations.form.identityHint")
             if (VaccinationsRepository.isDoseNotFound(`for`)) return localized("vaccinations.notFound")
-            if (`for`.status == 404 || `for`.status == 422 || `for`.status == 409) return localized(fallback)
+            if (`for`.refuses(404, 422, 409)) return localized(fallback)
         }
         return HLError.userFacingText(`for`)
     }

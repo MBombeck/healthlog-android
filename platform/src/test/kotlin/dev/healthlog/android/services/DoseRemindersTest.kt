@@ -8,13 +8,16 @@ import android.os.Build
 import android.provider.Settings
 import androidx.test.core.app.ApplicationProvider
 import androidx.work.ListenableWorker
+import dev.healthlog.android.cache.DoseReminderStore
 import dev.healthlog.android.cache.ReminderLog.Cause
 import dev.healthlog.android.cache.ReminderLog.Outcome
 import dev.healthlog.android.cache.ReminderLog.Way
 import dev.healthlog.android.models.Cadence
 import dev.healthlog.android.models.DoseAlarm
 import dev.healthlog.android.models.DoseSnooze
+import dev.healthlog.android.models.Medication
 import dev.healthlog.android.models.MedicationSchedule
+import dev.healthlog.android.models.NamedDoses
 import dev.healthlog.android.models.ReminderAccess
 import dev.healthlog.android.models.TimeOfDay
 import dev.healthlog.android.models.Weekday
@@ -25,6 +28,8 @@ import dev.healthlog.android.stores.ReminderSnapshot
 import dev.healthlog.android.util.HLClock
 import dev.healthlog.android.widgetshared.MedicationIntakeOutcome
 import dev.healthlog.android.widgetshared.ResolvedDose
+import java.io.File
+import java.time.Instant
 import java.time.ZoneId
 import kotlinx.coroutines.runBlocking
 import org.junit.Assert.assertEquals
@@ -110,6 +115,129 @@ class DoseRemindersTest {
             world.process().rearm(cause)
             assertEquals("$cause", twoDays, world.set)
         }
+    }
+
+    /** 02:30 comes twice that night. An older version of the app set the alarm on the second one. */
+    @Test
+    fun `an alarm that stands on the second of two times goes when the phone plans again`() {
+        world.now("2027-10-30T20:00")
+        val medication = world.medication { it.copy(schedule = world.daily(TimeOfDay(2, 30))) }
+        world.load(world.process(), medication)
+        val first = Instant.parse("2027-10-31T00:30:00Z")
+        val second = first.plusSeconds(3600)
+        val store = DoseReminderStore(world.closed.resolve(DoseReminderStore.filename))
+        val stands = store.read()
+        val old = stands.armed.first().copy(
+            alarm = stands.armed.first().alarm.copy(occurrence = second, ringsAt = second, closesAt = second.plusSeconds(7200)), id = "older",
+        )
+        store.write(stands.copy(armed = listOf(old) + stands.armed.drop(1)))
+        world.loseAlarms()
+        DoseAlarmScheduler(world.context).set("older", second, isCritical = false)
+
+        world.process().rearm(Cause.update)
+        fun moments() = world.alarms.scheduledAlarms.map { Instant.ofEpochMilli(it.getTriggerAtMs()) }.sorted()
+        assertEquals(listOf(first, Instant.parse("2027-11-01T01:30:00Z")), moments())
+        HLClock.hold(first, ZoneId.of("Europe/Berlin"))
+        world.process().rearm(Cause.alarm)
+        assertEquals(1, world.shown.size)
+        assertFalse("the second one", second in moments())
+        HLClock.hold(second, ZoneId.of("Europe/Berlin"))
+        world.process().rearm(Cause.refresh)
+        assertEquals("rang once", listOf(Outcome.shown), world.outcomes)
+    }
+
+    @Test
+    fun `a medication entered beside a list nobody could read joins the plan`() {
+        world.load(world.process(), world.medication())
+        fun tell(isWholeList: Boolean, vararg medications: Medication) = runBlocking {
+            world.process().update(ReminderSnapshot("user-1", ZoneId.of("Europe/Berlin"), medications.toList(), null, null, isWholeList = isWholeList))
+        }
+        tell(isWholeList = false, world.medication("med-2", 12))
+        assertEquals((twoDays + listOf("2026-12-23T12:00", "2026-12-24T12:00")).sorted(), world.set)
+        tell(isWholeList = false, world.medication("med-2", 13))
+        assertEquals("changed, not twice", (twoDays + listOf("2026-12-23T13:00", "2026-12-24T13:00")).sorted(), world.set)
+        tell(isWholeList = true, world.medication("med-2", 13))
+        assertEquals("a list that was read is the whole truth", listOf("2026-12-23T13:00", "2026-12-24T13:00"), world.set)
+    }
+
+    @Test
+    fun `the day of a rule the app cannot read holds until the server names another`() {
+        val times = world.daily(TimeOfDay(8, 0), TimeOfDay(20, 0))
+        fun unread(next: String?) = world.medication {
+            it.copy(nextDueAt = next?.let(world::at), schedule = MedicationSchedule(entries = times.entries.map { entry -> entry.copy(unreadRule = "FREQ=DAILY;INTERVAL=3") }))
+        }
+        world.load(world.process(), unread("2026-12-23T08:00"))
+        assertEquals(twoDays.take(2), world.set)
+        world.now("2026-12-23T08:00")
+        world.process().rearm(Cause.alarm)
+        world.load(world.process(), unread(null))
+        assertEquals("the evening rings without a word of the server", listOf("2026-12-23T20:00"), world.set)
+        world.now("2026-12-23T20:00")
+        world.process().rearm(Cause.alarm)
+        assertEquals("nothing on the days between", emptyList<String>(), world.set)
+        world.load(world.process(), unread("2026-12-26T08:00"))
+        assertEquals(listOf("2026-12-26T08:00", "2026-12-26T20:00"), world.set)
+    }
+
+    private fun damage(vararg files: File) = files.forEach { it.writeText("""{"ownerID":"user-1","medic""") }
+
+    private val states: List<File>
+        get() = world.closed.listFiles().orEmpty().filter { it.name.startsWith(DoseReminderStore.filename) }
+
+    @Test
+    fun `a file that broke off while it was written costs no alarm`() {
+        world.load(world.process(), world.medication())
+        damage(world.closed.resolve(DoseReminderStore.filename))
+        world.process().rearm(Cause.refresh)
+        assertEquals(twoDays, world.set)
+        world.now("2026-12-23T08:00")
+        world.process().rearm(Cause.alarm)
+        assertEquals("with its name, from the last good one", listOf("Secretin"), world.titles)
+    }
+
+    @Test
+    fun `when nothing can be read any more the alarms stand, and the person is told`() {
+        world.load(world.process(), world.medication())
+        damage(*states.toTypedArray())
+        world.process().rearm(Cause.refresh)
+        assertEquals("no alarm goes", twoDays, world.set)
+        val notice = "android.reminders.unreadable.title"
+        assertEquals(listOf(notice), world.titles)
+        world.loseAlarms()
+        world.process().rearm(Cause.boot)
+        assertEquals("nor with a restart", twoDays, world.set)
+        world.now("2026-12-23T08:00")
+        // One that rang is no longer set.
+        world.loseAlarms()
+        world.process().rearm(Cause.alarm)
+        assertEquals("it rings without a name", setOf(notice, "android.reminders.locked.title"), world.titles.toSet())
+        assertEquals(twoDays.drop(1), world.set)
+        world.load(world.process(), world.medication())
+        assertEquals("the next list heals it", twoDays.drop(1) + "2026-12-25T08:00", world.set)
+        assertEquals("and the open dose stands there with its name", listOf("Secretin"), world.titles)
+    }
+
+    @Test
+    fun `the last good file leaves with the account`() {
+        world.load(world.process(), world.medication())
+        world.process().rearm(Cause.refresh)
+        runBlocking { world.process().clear() }
+        assertEquals(emptyList<File>(), states)
+        world.process().rearm(Cause.launch)
+        assertEquals(emptyList<String>(), world.set)
+        assertEquals(emptyList<String>(), world.titles)
+    }
+
+    @Test
+    fun `a dose rings with the amount of its own plan`() {
+        fun plan(hour: Int, dose: String) = world.daily(TimeOfDay(hour, 0)).entries.single().copy(dose = dose)
+        world.load(world.process(), world.medication { it.copy(schedule = MedicationSchedule(entries = listOf(plan(8, "5 mg"), plan(20, "20 mg")))) })
+        world.now("2026-12-23T08:00")
+        world.process().rearm(Cause.alarm)
+        assertEquals("5 mg", world.shown.single().extras.getString(Notification.EXTRA_TEXT))
+        world.now("2026-12-23T20:00")
+        world.process().rearm(Cause.alarm)
+        assertTrue(world.shown.any { it.extras.getString(Notification.EXTRA_TEXT) == "20 mg" })
     }
 
     @Test
@@ -298,6 +426,26 @@ class DoseRemindersTest {
         assertTrue("taken back it rings again, also when only the last process knew it", "2026-12-24T09:00" in world.set)
         world.load(world.process(), weekly)
         assertTrue("and stays open", "2026-12-24T09:00" in world.set)
+    }
+
+    @Test
+    fun `the doses the server named stand also after a restart, and an empty answer takes none away`() {
+        val plan = MedicationSchedule(entries = world.daily(TimeOfDay(8, 0)).entries.map { it.copy(unreadRule = "FREQ=DAILY;INTERVAL=3") })
+        val medication = world.medication { it.copy(schedule = plan, nextDueAt = world.at("2026-12-23T08:00")) }
+        fun tell(vararg slots: String) = runBlocking {
+            val named = listOf(NamedDoses("med-1", plan, slots.map(world::at)))
+            world.process().update(ReminderSnapshot("user-1", ZoneId.of("Europe/Berlin"), listOf(medication), emptyList(), HLClock.now(), named = named))
+        }
+        val both = listOf("2026-12-23T08:00", "2026-12-23T20:00")
+        tell(*both.toTypedArray())
+        assertEquals(both, world.set)
+        tell()
+        assertEquals("empty", both, world.set)
+        world.load(world.process(), medication)
+        assertEquals("not asked", both, world.set)
+        world.restart()
+        world.process().rearm(Cause.boot)
+        assertEquals("from the files alone", both, world.set)
     }
 
     @Test

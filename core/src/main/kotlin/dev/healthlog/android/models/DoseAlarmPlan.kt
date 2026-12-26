@@ -2,6 +2,7 @@ package dev.healthlog.android.models
 
 import dev.healthlog.android.services.MedicationReminderCompletion
 import dev.healthlog.android.services.MedicationReminderSlot
+import dev.healthlog.android.util.Calendar
 import dev.healthlog.android.util.HLClock
 import dev.healthlog.android.util.ProfileTimeZoneBox
 import dev.healthlog.android.util.WireDate
@@ -10,6 +11,7 @@ import dev.healthlog.android.widgetshared.MedicationReminderClock
 import dev.healthlog.android.widgetshared.ResolvedDose
 import java.time.Instant
 import java.time.ZoneId
+import java.time.ZoneOffset
 import java.time.temporal.ChronoUnit
 import kotlinx.serialization.Serializable
 
@@ -48,6 +50,21 @@ data class DoseAlarm(
 data class DoseSnooze(val alarm: DoseAlarm, val until: WireDate)
 
 /**
+ * The doses the server named for [medicationId] while its plan was [schedule]. Of another plan they say nothing. They
+ * only ever add an alarm: a list that is old or empty takes none away.
+ */
+@Serializable
+data class NamedDoses(val medicationId: String, val schedule: MedicationSchedule, val slots: List<WireDate>) {
+    companion object {
+        /** An answer without a dose leaves what was named before. */
+        fun merged(before: List<NamedDoses>, new: List<NamedDoses>): List<NamedDoses> {
+            val said = new.filter { it.slots.isNotEmpty() }
+            return before.filter { old -> said.none { it.medicationId == old.medicationId } } + said
+        }
+    }
+}
+
+/**
  * Which alarms have to stand now. A pure function of what is known, made anew
  * whenever something changes: nothing hangs on the alarm before it, so a gap
  * never silences what comes after.
@@ -75,14 +92,15 @@ object DoseAlarmPlan {
         travels: List<MedicationReminderClock.Travel> = emptyList(),
         resolved: List<MedicationReminderCompletion.ResolvedSlot> = emptyList(),
         snoozes: List<DoseSnooze> = emptyList(),
+        named: List<NamedDoses> = emptyList(),
         isCritical: (Medication) -> Boolean = { it.criticalAlarmEnabled == true },
     ): List<DoseAlarm> {
         val clock = MedicationReminderClock(account = accountTimeZone, device = deviceTimeZone, travels = travels)
         val planned = medications.filter { MedicationReminderDeliveryPolicy.plansLocalReminder(it) }
         val settled = { alarm: DoseAlarm -> isResolved(alarm, resolved, deviceTimeZone, accountTimeZone) }
         val doses = planned.flatMap { medication ->
-            medication.schedule.entries
-                .flatMap { entry -> upcoming(entry, medication, now, clock, isCritical(medication), settled) }
+            val ofTheServer = named(medication, named, now, clock, isCritical(medication)).filterNot(settled)
+            (ofTheServer + medication.schedule.entries.flatMap { upcoming(it, medication, now, clock, isCritical(medication), settled) })
                 // Two entries that mean the same minute are one dose, as in today's list.
                 .distinctBy { (it.slot ?: it.occurrence).truncatedTo(ChronoUnit.MINUTES) }
         }
@@ -91,6 +109,33 @@ object DoseAlarmPlan {
             snooze.alarm.copy(ringsAt = snooze.until, isCritical = isCritical(medication)).takeIf { it.ringsAt > now && !settled(it) }
         }
         return (doses + again).sortedWith(compareBy({ it.ringsAt }, { it.medicationId })).take(limit)
+    }
+
+    /**
+     * The next dose of a rule the app cannot read is the only one the medication names. With two such plans the other one
+     * stays unnamed until the first is answered, so the longer list of the server joins in.
+     */
+    private fun named(medication: Medication, named: List<NamedDoses>, now: Instant, clock: MedicationReminderClock, isCritical: Boolean): List<DoseAlarm> {
+        val (unread, readable) = medication.schedule.entries.partition { it.unreadRule != null }
+        if (unread.isEmpty()) return emptyList()
+        val lastDay = medication.endsOn?.atZone(ZoneOffset.UTC)?.toLocalDate()
+        return named.filter { it.medicationId == medication.id && it.schedule == medication.schedule }.flatMap { it.slots }.mapNotNull { slot ->
+            val rings = clock.rings(slot)
+            if (rings <= now) return@mapNotNull null
+            val accountClock = slot.atZone(clock.account)
+            if (lastDay != null && accountClock.toLocalDate() > lastDay) return@mapNotNull null
+            fun ScheduleEntry.hasIt() = effectiveTimes.any { it.hour == accountClock.hour && it.minute == accountClock.minute }
+            // A plan the app can read rings by itself, by the clock of the phone.
+            val entry = unread.firstOrNull { it.hasIt() } ?: unread.first().takeIf { readable.none { it.hasIt() } } ?: return@mapNotNull null
+            DoseAlarm(
+                medicationId = medication.id,
+                occurrence = rings,
+                ringsAt = rings,
+                closesAt = rings.plusSeconds(MedicationRecurrenceEngine.graceSeconds(entry)),
+                isCritical = isCritical,
+                slot = slot,
+            )
+        }
     }
 
     /** Every dose up to [horizon], and the next one also beyond it, so a weekly dose stands whatever happens to the refresh. */
@@ -103,6 +148,27 @@ object DoseAlarmPlan {
         isSettled: (DoseAlarm) -> Boolean,
     ): List<DoseAlarm> {
         val context = MedicationRecurrenceEngine.Context(medication = medication, timeZone = clock.account, now = now)
+        if (entry.unreadRule != null) {
+            // The app reads "every third day" as "daily". Only the server knows the days: it names one dose, and with it the
+            // day of every later time of this entry. That holds until it names another; the days between have none.
+            val named = context.serverNextDueAt ?: return emptyList()
+            val account = Calendar(clock.account)
+            val ofTheDay = entry.effectiveTimes.map { account.dateBySettingTime(it.hour, it.minute, of = named) }
+            val doses = if (named in ofTheDay) ofTheDay.filter { it >= named }.distinct().sorted() else listOf(named)
+            val grace = MedicationRecurrenceEngine.graceSeconds(entry)
+            return doses.mapNotNull { slot ->
+                val rings = clock.rings(slot)
+                if (rings <= now) return@mapNotNull null
+                DoseAlarm(
+                    medicationId = medication.id,
+                    occurrence = rings,
+                    ringsAt = rings,
+                    closesAt = rings.plusSeconds(grace),
+                    isCritical = isCritical,
+                    slot = slot,
+                )
+            }.filterNot(isSettled)
+        }
         val end = now.addingTimeInterval(horizon)
         val found = mutableListOf<DoseAlarm>()
         var after = now

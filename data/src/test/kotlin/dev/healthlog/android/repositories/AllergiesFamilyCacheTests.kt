@@ -41,6 +41,29 @@ class AllergiesFamilyCacheTests : RecordRepositoryTest() {
         assertEquals(2, lists)
     }
 
+    /** The rows are kept for a start without a connection. Kept with the deleted one they would bring it back. */
+    @Test
+    fun `after a delete the others are still there on a start without a connection, sent at once or from the queue`() = runBlocking<Unit> {
+        val deletes: List<suspend AllergiesRepository.() -> Unit> = listOf({ delete("a-1") }, { replayDelete("a-1", idempotencyKey = "key-1") })
+        for (delete in deletes) {
+            server.answer = { Answer.data(if (it.method == "DELETE") """{"deleted":true}""" else """[{"id":"a-1","substance":"Penicillin"},{"id":"a-2","substance":"Latex"}]""") }
+            val shelf = SWRCache.makeInMemory(context)
+            val first = SWRCoordinator(shelf, Online)
+            AllergiesRepository(world.api, world.outbox, first).run {
+                list(includeInactive = true)
+                first.drainPendingWrites()
+                delete()
+            }
+            server.answer = { Answer(503) }
+            val offline = object : ReachabilityProviding {
+                override val isOnlineStream: Flow<Boolean> = flowOf(false)
+                override suspend fun isCurrentlyOnline(): Boolean = false
+            }
+            val restarted = AllergiesRepository(world.api, world.outbox, SWRCoordinator(shelf, offline))
+            assertEquals(listOf("a-2"), restarted.list(includeInactive = true).map { it.id })
+        }
+    }
+
     @Test
     fun `the allergies that hold are never kept`() = runBlocking<Unit> {
         val repository = AllergiesRepository(world.api, world.outbox, swr)

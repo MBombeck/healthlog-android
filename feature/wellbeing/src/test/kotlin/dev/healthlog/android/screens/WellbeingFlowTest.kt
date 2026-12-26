@@ -12,7 +12,10 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.platform.LocalUriHandler
 import androidx.compose.ui.platform.UriHandler
+import androidx.compose.ui.test.assert
 import androidx.compose.ui.test.hasContentDescription
+import androidx.compose.ui.test.hasStateDescription
+import androidx.compose.ui.test.hasTestTag
 import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.junit4.v2.createAndroidComposeRule
 import androidx.compose.ui.test.onAllNodesWithTag
@@ -27,14 +30,17 @@ import dev.healthlog.android.designsystem.HLEnvironment
 import dev.healthlog.android.designsystem.HLLayout
 import dev.healthlog.android.designsystem.HLSheetBar
 import dev.healthlog.android.designsystem.Sheet
+import dev.healthlog.android.models.mentalhealth.MentalHealthAttribution
 import dev.healthlog.android.models.mentalhealth.MentalHealthInstrument
 import dev.healthlog.android.screens.cycle.CycleCalendarGrid
 import dev.healthlog.android.screens.mentalhealth.answer
 import dev.healthlog.android.screens.mood.EditMoodSheet
+import dev.healthlog.android.screens.mood.MoodCopy
 import dev.healthlog.android.screens.mood.MoodScreen
 import dev.healthlog.android.stores.MentalHealthStore
 import dev.healthlog.android.stores.WellbeingRoute
 import dev.healthlog.android.testing.capture.ScreenCapture
+import dev.healthlog.android.util.AppLanguage
 import dev.healthlog.android.util.Task
 import dev.healthlog.android.util.localized
 import java.util.Locale
@@ -100,6 +106,30 @@ class WellbeingFlowTest : WellbeingTest() {
         compose.waitFor { !world.container.moodStore.isLoading }
         compose.tap("mood.face.4")
         compose.waitForTag("mood.annotate.done")
+    }
+
+    /** Who works by ear or by voice calls a button by the word that stands on it. iOS 1.8.0 said "Very good" for "Great". */
+    @Test
+    fun `a face is read out by the word under it, and where on the scale it is`() {
+        with(world.container) { show { Sheet(true, onDismiss = {}) { MoodScreen(moodStore, moodTagCatalogStore, moodTagManagementStore) } } }
+        compose.waitForTag("mood.face.4")
+        for (score in 1..5) {
+            compose.onNode(hasTestTag("mood.face.$score").and(hasContentDescription(MoodCopy.scoreLabel(score))))
+                .assert(hasStateDescription(localized("%lld of 5", score)))
+        }
+    }
+
+    /** iOS says only "Offline" in red, and nobody knows whether the entry is kept. */
+    @Test
+    fun `an entry that waits says that it is kept, and nothing is red`() {
+        with(world.container) { show { Sheet(true, onDismiss = {}) { MoodScreen(moodStore, moodTagCatalogStore, moodTagManagementStore) } } }
+        compose.waitForTag("mood.face.4")
+        compose.waitFor { !world.container.moodStore.isLoading }
+        world.mode = WellbeingWorld.Mode.broken
+        compose.tap("mood.face.4")
+        compose.waitForTag("mood.annotate.done")
+        compose.onNode(hasText(localized("medication.quick_mark.queued"))).assertExists()
+        compose.onNodeWithTag("hl.errorBanner").assertDoesNotExist()
     }
 
     /** iOS 1.7 logs a second entry, the server answers 409, and the wrong face stays. */
@@ -169,6 +199,49 @@ class WellbeingFlowTest : WellbeingTest() {
         val card = compose.onNodeWithTag("mentalHealth.crisisCard").fetchSemanticsNode().boundsInRoot.top
         val score = compose.onNodeWithTag("mentalHealth.result.totalScore", useUnmergedTree = true).fetchSemanticsNode().boundsInRoot.top
         assertTrue(card < score)
+    }
+
+    /** The licences demand the line in their own words, whoever the questions came from. */
+    @Test
+    fun `whose words these are stands before the questions and under the result, with a translation of the server too`() {
+        Locale.setDefault(Locale.GERMANY)
+        show { WellbeingStack(world.container, WellbeingRoute.mentalWellbeing) }
+        // The WHO-5 stands for a server that does not send the line yet.
+        fun line(instrument: MentalHealthInstrument) = if (instrument == MentalHealthInstrument.who5) MentalHealthAttribution.who5 else "Erfundene Angabe des Servers"
+        for (instrument in MentalHealthInstrument.entries) {
+            fun shown() = compose.onAllNodes(hasText(line(instrument), substring = true)).fetchSemanticsNodes().isNotEmpty()
+            compose.tap("mentalHealth.choose.${instrument.keySegment}")
+            compose.waitForTag("mentalHealth.intro.continue")
+            assertTrue("a translation of the server", instrument.wording(`in` = AppLanguage.de) != null)
+            compose.waitFor { shown() }
+            compose.tap("mentalHealth.intro.continue")
+            repeat(instrument.itemCount) { compose.tap("mentalHealth.item.$it.option.1") }
+            compose.tap("mentalHealth.submit")
+            compose.waitForTag("mentalHealth.result.disclaimer")
+            compose.waitFor { shown() }
+            world.container.mentalHealthStore.backToChoose()
+        }
+    }
+
+    /** What is sent is the value of the answer, never its place on the page: the sum would be upside down. */
+    @Test
+    fun `the best answer of the WHO-5 and the SCI stands first and sends its own value`() {
+        show { WellbeingStack(world.container, WellbeingRoute.mentalWellbeing) }
+        for ((instrument, best) in listOf(MentalHealthInstrument.who5 to 5, MentalHealthInstrument.sci to 4)) {
+            compose.tap("mentalHealth.choose.${instrument.keySegment}")
+            compose.tap("mentalHealth.intro.continue")
+            repeat(instrument.itemCount) { item ->
+                compose.waitForTag("mentalHealth.item.$item.option.$best")
+                val tops = (best downTo 0).map { compose.onNodeWithTag("mentalHealth.item.$item.option.$it").fetchSemanticsNode().positionInRoot.y }
+                assertEquals("${instrument.rawValue} $item", tops.sorted(), tops)
+                compose.tap("mentalHealth.item.$item.option.$best")
+            }
+            compose.tap("mentalHealth.submit")
+            compose.waitForTag("mentalHealth.result.disclaimer")
+            val body = writes().last().body
+            assertTrue(body, """"items":[${List(instrument.itemCount) { best }.joinToString(",")}]""" in body)
+            world.container.mentalHealthStore.backToChoose()
+        }
     }
 
     @Test

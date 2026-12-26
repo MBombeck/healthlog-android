@@ -60,8 +60,9 @@ class DoseActions(
         if (!answering.add(answerID)) return
         val booking = alarm.booking()
         val now = HLClock.now()
+        val pin = booking.pin ?: if (status == IntakeStatus.taken) reminders.pinBeforeTheWindow(alarm, booking.scheduledFor, takenAt = now) else null
         // As on iOS: a server that keeps a late dose on its slot is told the moment of the tap.
-        val takenAt = if (booking.pin == null) MedicationTakeInstant.takenAt(slot = booking.scheduledFor, now = now, defaults = capabilities) else now
+        val takenAt = if (pin == null) MedicationTakeInstant.takenAt(slot = booking.scheduledFor, now = now, defaults = capabilities) else now
         /** The next time the app opens it offers to take it back. */
         fun note(binding: ExternalTakeLog.Binding?) {
             if (status != IntakeStatus.taken) return
@@ -85,7 +86,7 @@ class DoseActions(
                 scheduledFor = booking.scheduledFor,
                 status = status,
                 takenAt = takenAt,
-                forceSlotInstant = booking.pin,
+                forceSlotInstant = pin,
                 operationID = UUID.fromString(answerID),
                 idempotencyKey = IdempotencyKey(answerID),
                 onPersisted = { stored() },

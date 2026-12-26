@@ -65,14 +65,14 @@ class LabsRepository(
     suspend fun labsOverview(): LabOverviewResponse? = try {
         api.send(APIRequest.get<LabOverviewResponse>("/api/labs/overview"))
     } catch (error: HLError.Server) {
-        if (error.status in setOf(400, 404, 405, 422)) null else throw error
+        if (error.hasNoRoute || error.refuses(400, 422)) null else throw error
     }
 
     /** Null on a server without the route. */
     suspend fun labsListLayout(): LabsListLayout? = try {
         api.send(APIRequest.get<ModuleListLayoutResponse>("/api/settings/module-list-layout")).labs
     } catch (error: HLError.Server) {
-        if (error.status in setOf(400, 404, 405)) null else throw error
+        if (error.hasNoRoute || error.refuses(400)) null else throw error
     }
 
     suspend fun biomarkers(): ListBiomarkersResponse {
@@ -117,12 +117,13 @@ class LabsRepository(
         val key = IdempotencyKey()
         writeAhead(OutboxKind.deleteLab, LabsOutboxPayloads.DeleteLab(id), key, clientEntityId = id) {
             api.send(APIRequest.delete<DeletedFlagResponse>("/api/labs/$id", idempotencyKey = key))
-            invalidate(listOf(CacheKey.LabsResults))
+            swr?.dropEntries(listOf(id), from = listOf(CacheKey.LabsResults))
         }
     }
 
     suspend fun replayDeleteLab(id: String, idempotencyKey: String) {
         api.send(APIRequest.delete<DeletedFlagResponse>("/api/labs/$id", idempotencyKey = IdempotencyKey(idempotencyKey)))
+        swr?.dropEntries(listOf(id), from = listOf(CacheKey.LabsResults))
     }
 
     /** Takes deletions back. Answers how many. */
@@ -176,12 +177,13 @@ class LabsRepository(
         val key = IdempotencyKey()
         writeAhead(OutboxKind.deleteBiomarker, LabsOutboxPayloads.DeleteBiomarker(id), key, clientEntityId = id) {
             api.send(APIRequest.delete<DeletedFlagResponse>("/api/biomarkers/$id", idempotencyKey = key))
-            invalidate(listOf(CacheKey.Biomarkers, CacheKey.LabsResults))
+            swr?.dropEntries(listOf(id), from = listOf(CacheKey.Biomarkers, CacheKey.LabsResults))
         }
     }
 
     suspend fun replayDeleteBiomarker(id: String, idempotencyKey: String) {
         api.send(APIRequest.delete<DeletedFlagResponse>("/api/biomarkers/$id", idempotencyKey = IdempotencyKey(idempotencyKey)))
+        swr?.dropEntries(listOf(id), from = listOf(CacheKey.Biomarkers, CacheKey.LabsResults))
     }
 
     internal suspend fun invalidate(keys: List<CacheKey>) {

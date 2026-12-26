@@ -24,6 +24,7 @@ internal suspend fun OutboxReplayService.runGuardedPass() {
         }
         rerun.triggerTurnedAway = false
         rerun.failedThisPass = false
+        rerun.countedThisPass.clear()
         val startedAt = clock()
         var ownedTheGuard = false
         try {

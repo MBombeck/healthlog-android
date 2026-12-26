@@ -264,7 +264,9 @@ class StoreReplayTest : ReplayTest() {
             medication = medication, repo = repo, therapyRepo = MedicationTherapyLogRepository(w.api, w.outbox), profileTimeZoneProvider = { berlin },
         )
         store.load()
-        say(word(store.error), store.isLoading, store.intakes.size, store.hasMoreIntakes, store.hasSettledComplianceLoad)
+        // iOS 1.8.0 reads on to the end in any case; with the ledger of the server the first page is enough.
+        fun hasMore() = store.hasMoreIntakes && store.doseHistory == null
+        say(word(store.error), store.isLoading, store.intakes.size, hasMore(), store.hasSettledComplianceLoad)
         when (val state = store.complianceKPIState()) {
             is MedicationDetailStore.ComplianceKPIState.Pending -> say("pending")
             is MedicationDetailStore.ComplianceKPIState.Server -> {
@@ -277,8 +279,8 @@ class StoreReplayTest : ReplayTest() {
         }
         say(store.verlaufGlyphs(days = 14, now = moment).joinToString(",") { it.name })
         say(store.inventoryItems?.size ?: -1, store.inventorySummary?.dosesRemaining ?: -1, store.details?.doseChanges?.size ?: -1)
-        store.loadMoreIntakes()
-        say(store.intakes.size, store.hasMoreIntakes)
+        if (hasMore()) store.loadMoreIntakes()
+        say(store.intakes.size, hasMore())
         val id = store.intakes.first().id
         val original = store.applyOptimisticMark(id, IntakeStatus.skipped, now = moment)
         say(store.intakes.first().skipped, wire(store.intakes.first().takenAt))

@@ -53,7 +53,7 @@ class SymptomDefinitionsStore(private val repository: SymptomEventsRepository, p
         } catch (error: Exception) {
             when {
                 error is HLError.Canceled -> Unit
-                error is HLError.ModuleDisabled || error is HLError.Server && error.status == 403 -> state = State.Disabled(offReason())
+                error is HLError.ModuleDisabled || error is HLError.Server && error.refuses(403) -> state = State.Disabled(offReason())
                 // A failed read after a write keeps the list on screen.
                 state != State.Loaded -> state = State.Failed
             }

@@ -6,9 +6,11 @@ import dev.healthlog.android.util.HLClock
 import dev.healthlog.android.util.HandWrittenCodable
 import dev.healthlog.android.util.KeyedDecodingContainer
 import dev.healthlog.android.util.KeyedEncodingContainer
+import dev.healthlog.android.util.PlannedTime
 import dev.healthlog.android.util.RawRepresentable
 import dev.healthlog.android.util.WireDate
 import dev.healthlog.android.util.tryOrNull
+import java.time.Duration
 import java.time.Instant
 import kotlinx.serialization.Required
 import kotlinx.serialization.Serializable
@@ -30,6 +32,10 @@ data class MedicationIntake(
     val idempotencyKey: String? = null,
     /** The state the server resolved, null from an older one. */
     val doseState: ServerDoseState? = null,
+    /** How much it is, as long as it is open. */
+    val slotDose: SlotDoseAnswer = SlotDoseAnswer.unsaid,
+    /** What was written with the dose. Null: nothing was, and nobody knows how much it was. */
+    val doseTaken: String? = null,
 ) {
     /**
      * A new field that is missing or of another type is null and never costs
@@ -38,10 +44,14 @@ data class MedicationIntake(
     internal object Serializer : HandWrittenCodable<MedicationIntake>("MedicationIntake") {
         override fun init(c: KeyedDecodingContainer): MedicationIntake {
             val state = tryOrNull { c.decodeIfPresent<String>("state") }
+            val named = c.decodeDate("scheduledAt")
+            val scheduledAt = PlannedTime.read(named)
+            // The window moves with the slot it belongs to.
+            val moved = Duration.between(named, scheduledAt)
             return MedicationIntake(
                 id = c.decode<String>("id"),
                 medicationId = c.decode<String>("medicationId"),
-                scheduledAt = c.decodeDate("scheduledAt"),
+                scheduledAt = scheduledAt,
                 takenAt = c.decodeDateIfPresent("takenAt"),
                 status = c.decode<IntakeStatus>("status"),
                 snoozedUntil = c.decodeDateIfPresent("snoozedUntil"),
@@ -52,14 +62,16 @@ data class MedicationIntake(
                     ServerDoseState(
                         state = state,
                         takenLate = tryOrNull { c.decodeIfPresent<Boolean>("takenLate") } == true,
-                        dueAt = tryOrNull { c.decodeDateIfPresent("dueAt") },
-                        overdueSince = tryOrNull { c.decodeDateIfPresent("overdueSince") },
-                        slotInstant = tryOrNull { c.decodeDateIfPresent("slotInstant") },
-                        missedAfter = tryOrNull { c.decodeDateIfPresent("missedAfter") },
+                        dueAt = tryOrNull { c.decodeDateIfPresent("dueAt") }?.plus(moved),
+                        overdueSince = tryOrNull { c.decodeDateIfPresent("overdueSince") }?.plus(moved),
+                        slotInstant = tryOrNull { c.decodeDateIfPresent("slotInstant") }?.let { PlannedTime.read(it) },
+                        missedAfter = tryOrNull { c.decodeDateIfPresent("missedAfter") }?.plus(moved),
                     )
                 } else {
                     tryOrNull { c.decodeIfPresent<ServerDoseState>("doseState") }
                 },
+                slotDose = SlotDoseAnswer.read(c, "slotDose"),
+                doseTaken = tryOrNull { c.decodeIfPresent<String>("doseTaken") },
             )
         }
 
@@ -74,10 +86,26 @@ data class MedicationIntake(
             c.encodeIfPresent(value.syncVersion, "syncVersion")
             c.encodeIfPresent(value.idempotencyKey, "idempotencyKey")
             c.encodeIfPresent(value.doseState, "doseState")
+            value.slotDose.write(c, "slotDose")
+            c.encodeIfPresent(value.doseTaken, "doseTaken")
         }
     }
 
-    companion object
+    companion object {
+        /**
+         * In the night a time comes twice a server that was updated between the two may name both, see [PlannedTime]. That
+         * is one dose: the row that holds an answer stays, of two open ones the first.
+         */
+        fun oncePerSlot(rows: List<MedicationIntake>): List<MedicationIntake> {
+            fun answered(row: MedicationIntake) = row.status == IntakeStatus.taken || row.status == IntakeStatus.skipped
+            return rows.filterIndexed { index, row ->
+                answered(row) || !PlannedTime.comesTwice(row.scheduledAt) || rows.withIndex().none { (at, other) ->
+                    other.medicationId == row.medicationId && other.scheduledAt == row.scheduledAt && !other.namesNoSlot &&
+                        (answered(other) || at < index)
+                }
+            }
+        }
+    }
 }
 
 /** What the server says about one slot, thresholds included. The app never grades "overdue" by its own. */
@@ -127,7 +155,7 @@ data class MedicationIntakeWireDTO(
         override fun init(c: KeyedDecodingContainer) = MedicationIntakeWireDTO(
             id = c.decode<String>("id"),
             medicationId = c.decode<String>("medicationId"),
-            scheduledFor = c.decodeDate("scheduledFor"),
+            scheduledFor = PlannedTime.read(c.decodeDate("scheduledFor")),
             takenAt = c.decodeDateIfPresent("takenAt"),
             skipped = c.decodeIfPresent<Boolean>("skipped") ?: false,
             snoozedUntil = c.decodeDateIfPresent("snoozedUntil"),

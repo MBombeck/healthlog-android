@@ -2,7 +2,7 @@ package dev.healthlog.android.stores
 
 import dev.healthlog.android.models.IntakeStatus
 import dev.healthlog.android.models.MedicationIntake
-import dev.healthlog.android.screens.medications.ActiveMedicationsSection
+import dev.healthlog.android.models.MedicationTapDose
 import dev.healthlog.android.util.timeIntervalSince
 import java.time.Duration
 import java.time.Instant
@@ -49,7 +49,7 @@ data class MedicationReminderLanding(
          * the one a tap on Taken would record.
          */
         fun markedIDs(medicationId: String, slot: Instant?, todayIntakes: List<MedicationIntake>, visibleOrder: List<String>, now: Instant): List<String> {
-            val anchor = slot ?: ActiveMedicationsSection.resolveDispatchDose(medicationId, todayIntakes, now)?.scheduledAt
+            val anchor = slot ?: MedicationTapDose.resolve(medicationId, todayIntakes, now).named?.scheduledAt
             val marked = mutableSetOf(medicationId)
             if (anchor != null) {
                 todayIntakes

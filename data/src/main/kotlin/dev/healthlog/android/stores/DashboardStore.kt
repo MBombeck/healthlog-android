@@ -132,6 +132,10 @@ class DashboardStore(
                         assignSummaryIfChanged(it)
                         isShowingStaleCache = true
                     }
+                    if (!state.error.isUnanswered) {
+                        summary = null
+                        isShowingStaleCache = false
+                    }
                     isLoading = false
                     error = state.error
                 }

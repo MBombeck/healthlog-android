@@ -91,6 +91,7 @@ import dev.healthlog.android.services.setMfaEnrollmentHandler
 import dev.healthlog.android.util.AppEnvironment
 import dev.healthlog.android.util.Bundle
 import dev.healthlog.android.util.HLClock
+import dev.healthlog.android.util.NetworkReturn
 import dev.healthlog.android.util.ProfileTimeZoneBox
 import dev.healthlog.android.util.UserDefaults
 import dev.healthlog.android.widgetshared.ExternalTakeLog
@@ -102,6 +103,7 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.delay
+import kotlinx.coroutines.flow.collectLatest
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import okhttp3.OkHttpClient
@@ -147,6 +149,7 @@ class AppContainer(
     val outbox = OutboxQueue(
         openStore = openOutboxStore,
         currentOwnerProvider = { keychain.getString(KeychainKey.userID) ?: keychain.getString(KeychainKey.lastSessionUserID) },
+        defaults = { defaults },
     )
     val swr = SWRCoordinator(openCache = openCache, reachability = reachability)
     val cacheInvalidator = CacheInvalidator(swr)
@@ -181,6 +184,7 @@ class AppContainer(
         swr = swr,
         serverResolvesConsent = { serverResolvesAIConsent() },
         statusTextAvailable = { showsStatusText() },
+        onPage = { aiConsentStore.noteAIPage() },
     )
     val bloodPressureTimeOfDayRepo = BloodPressureTimeOfDayRepository(api)
     val chartContextRepo = ChartContextRepository(api)
@@ -371,6 +375,7 @@ class AppContainer(
         measurementsStore.onCaptured = { saved ->
             MeasurementsStore.makeCelebrationEvent(saved, snapshot = overview.personalRecordsStore.enrichedRecords, now = HLClock.now())?.let(overview.celebrationCoordinator::celebrate)
         }
+        overview.dailyBriefingStore.onSurfaceAppeared = { aiConsentStore.noteAIPage() }
         authStore.oidcAuthenticator = webAuthenticationDriver
         medicationsStore.bindAuthenticatedSessionRegistry(authenticatedSessionRegistry, ownerIDProvider = ownerIDProvider)
         medicationsStore.derivedIntakeSynthesisEnabledProvider = { medicationSlotGate.synthesisEnabled }
@@ -437,10 +442,17 @@ class AppContainer(
             // Before anything is sent and before a dose that waits can show as open.
             medicationsRepo.reconcileOwnDoseNotes(owner = ownerIDProvider())
             withContext(Dispatchers.Main) { medicationsStore.foldResolvedDoseLedger() }
-            reachability.isOnlineStream.collect { online ->
-                if (online && reachability.confirmedReachable()) {
+            // iOS 1.8.0 asks once. A VPN that comes up after the network then leaves everything waiting until the app is opened anew.
+            reachability.isOnlineStream.collectLatest { online ->
+                if (!online) return@collectLatest
+                if (!reachability.confirmedReachable()) {
+                    if (!reachability.awaitServer()) return@collectLatest
+                    withContext(Dispatchers.Main) { NetworkReturn.shared.noteServerReturn() }
+                }
+                // On its own: a network that goes again ends the asking, never a pass that is sending.
+                background.launch {
                     outboxReplay.runOnce()
-                    background.launch { bodyData.documentUploads.resume() }
+                    bodyData.documentUploads.resume()
                 }
             }
         }

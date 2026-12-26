@@ -85,10 +85,12 @@ internal suspend fun <T : Any> SWRCoordinator.fetchAndWriteThrough(
         throw cancellation
     } catch (error: Exception) {
         requireSession(epoch, key)
+        if ((error as? HLError)?.deniesData == true && generation == writeGeneration(key)) dropDenied(key)
         throw error
     }
     requireSession(epoch, key)
     requestedAt[key.persistentHash] = askedAt
+    handedOut(key)
     // Someone wrote the key meanwhile. The caller gets the value, the shelf keeps the newer one.
     if (generation != writeGeneration(key)) {
         HLLog.cache.notice("SWR persist skipped for ${key.canonicalString}: key written during revalidation")
@@ -99,9 +101,18 @@ internal suspend fun <T : Any> SWRCoordinator.fetchAndWriteThrough(
         HLLog.cache.warning("Cache encode failed for ${key.canonicalString}")
         return fresh
     }
+    noteCurrent(key)
     landed[key.persistentHash] = LandedValue(schedulePersist(key, payload, epoch), fresh, HLClock.now())
     fetchedAt[key.persistentHash] = HLClock.now()
     return fresh
+}
+
+/** Not this account's any more, or gone: a start without a connection must not show it either. */
+private suspend fun SWRCoordinator.dropDenied(key: CacheKey) {
+    bumpWriteGeneration(key)
+    outdatedHere -= key.persistentHash
+    settlePendingWrites(listOf(key))
+    tryOrNull { cache().remove(listOf(key)) } ?: HLLog.cache.warning("Cache remove failed for ${key.canonicalString}")
 }
 
 /** Writes later, so the page is not kept waiting. */

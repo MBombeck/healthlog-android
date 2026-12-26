@@ -5,20 +5,21 @@ import dev.healthlog.android.cache.ReminderLog
 import dev.healthlog.android.models.Cadence
 import dev.healthlog.android.models.DoseAlarm
 import dev.healthlog.android.models.DoseSnooze
+import dev.healthlog.android.models.IntakeSlotAttribution
 import dev.healthlog.android.models.IntakeStatus
 import dev.healthlog.android.models.Medication
 import dev.healthlog.android.models.MedicationIntake
 import dev.healthlog.android.models.MedicationReminderDeliveryPolicy
 import dev.healthlog.android.models.ModuleKey
+import dev.healthlog.android.models.NamedDoses
 import dev.healthlog.android.models.ReminderAccess
+import dev.healthlog.android.models.ScheduleEntry
 import dev.healthlog.android.repositories.MedicationAlreadyTaken
-import dev.healthlog.android.repositories.OutboxReplayService
 import dev.healthlog.android.repositories.NotificationsRepository
+import dev.healthlog.android.repositories.OutboxHoldReason
 import dev.healthlog.android.repositories.OwnDoseWrite
 import dev.healthlog.android.repositories.ResolvedSlotsRoute
 import dev.healthlog.android.repositories.belongs
-import dev.healthlog.android.repositories.defaultMaxAttempts
-import dev.healthlog.android.repositories.holdReason
 import dev.healthlog.android.repositories.resolvedSlots
 import dev.healthlog.android.repositories.runOnce
 import dev.healthlog.android.services.MedicationReminderCompletion
@@ -55,10 +56,14 @@ data class ReminderSnapshot(
     val resolvedAt: Instant?,
     /** The same for the days around. Null until this process has asked, and what the last one knew stays. */
     val resolvedBeyondToday: List<ResolvedSlot>? = null,
+    /** The doses of plans whose rule the app cannot read, as the server's window names them. */
+    val named: List<NamedDoses> = emptyList(),
     /** Taken back on this phone since then: open again, whatever [resolvedBeyondToday] or the last process says. */
     val takenBack: List<ResolvedSlot> = emptyList(),
     /** "Remind me later" of today's list, also when somebody asked for it on another device. */
     val snoozes: List<DoseSnooze> = emptyList(),
+    /** False: only what was entered here beside a list nobody could read. It joins what is planned and replaces nothing. */
+    val isWholeList: Boolean = true,
 )
 
 /** The evening question about the mood. */
@@ -139,8 +144,15 @@ class LocalReminderFeed internal constructor(private val container: AppContainer
     /** Between an update and the end of the account: an update that comes late must not bring the account back. */
     private val order = Mutex()
 
+    /** A list that changes asks for the window, and so does who waits for the reminders: the second takes the answer of the first. */
+    private val reading = Mutex()
+
     /** Slots of other days that are settled, by the server's own window. */
     private var beyondToday: List<ResolvedSlot>? = null
+
+    /** Also with no dose in it: then the server was asked about this plan. */
+    private var named = emptyList<NamedDoses>()
+
     @Volatile
     private var beyondTodayReadAt: Instant? = null
 
@@ -214,17 +226,23 @@ class LocalReminderFeed internal constructor(private val container: AppContainer
         val store = container.medicationsStore
         // A store that was just emptied says nothing about the reminders; `clear` does.
         val owner = container.ownerIDProvider()
-        if (!store.hasLoadedMedications || owner.isNullOrEmpty()) return
+        if (owner.isNullOrEmpty()) return
+        val isSwitchedOff = !container.moduleGate.isEnabled(ModuleKey.medications)
+        // Only the server can say that there is nothing to remind of any more. Without a list of its own what is planned stays.
+        val hasList = store.hasLoadedMedications && !(store.isEmptyUnconfirmed && store.medications.isEmpty())
+        if (!hasList && !isSwitchedOff) return
         val knowsToday = store.lastFreshTodayIntakesAt != null || store.todayIntakes.isNotEmpty()
         offered.value = ReminderSnapshot(
             ownerID = owner,
             accountTimeZone = container.profileTimeZoneBox.account,
-            medications = if (container.moduleGate.isEnabled(ModuleKey.medications)) store.medications else emptyList(),
+            medications = if (isSwitchedOff) emptyList() else store.medications,
             resolved = if (knowsToday) MedicationReminderCompletion.resolvedSlots(store.todayIntakes) else null,
             resolvedAt = store.doseConfirmation.asOf,
             resolvedBeyondToday = beyondToday,
+            named = named,
             takenBack = takenBack,
             snoozes = snoozes(store.todayIntakes),
+            isWholeList = isSwitchedOff || !store.isEmptyUnconfirmed,
         )
     }
 
@@ -270,11 +288,16 @@ class LocalReminderFeed internal constructor(private val container: AppContainer
      * in no list of today. Its reminder would ring for a dose already taken.
      * Nor does a dose of last night once midnight has passed, whatever its plan:
      * today's list begins with the day, and its reminder would stand on.
+     * The same window names the doses of a plan the app cannot read.
      */
-    internal suspend fun refreshBeyondToday(now: Instant = HLClock.now()) {
+    internal suspend fun refreshBeyondToday(now: Instant = HLClock.now()): Unit = reading.withLock { readBeyondToday(now) }
+
+    private suspend fun readBeyondToday(now: Instant) {
         val store = container.medicationsStore
         val readAt = beyondTodayReadAt
-        if (readAt != null && now.timeIntervalSince(readAt) < windowThrottle) return
+        val unread = store.medications.filter { medication -> MedicationReminderDeliveryPolicy.plansLocalReminder(medication) && medication.schedule.entries.any { it.unreadRule != null } }
+        val isNewPlan = unread.any { medication -> named.none { it.medicationId == medication.id && it.schedule == medication.schedule } }
+        if (readAt != null && now.timeIntervalSince(readAt) < windowThrottle && !isNewPlan) return
         val zone = container.profileTimeZoneBox.account
         val today = Calendar(zone).startOfDay(now)
         val earlier = reminders.openDoses().map { it.medicationId to it.booking(accountTimeZone = zone).scheduledFor }.filter { (_, slot) -> slot < today }
@@ -292,8 +315,12 @@ class LocalReminderFeed internal constructor(private val container: AppContainer
         if (!deletionWaits) takenBack = emptyList()
         val slots = due.flatMap { medication -> window.resolvedSlots(of = medication.id).map { ResolvedSlot(medication.id, it) } }
             .filterNot { slot -> takenBack.any { it.isSlot(slot) } }
-        if (slots == beyondToday) return
+        val doses = unread.map { medication ->
+            NamedDoses(medication.id, medication.schedule, window.medications.filter { it.medicationId == medication.id }.flatMap { it.slots }.map { it.slotInstant })
+        }
+        if (slots == beyondToday && doses == named) return
         beyondToday = slots
+        named = doses
         offer()
     }
 
@@ -306,6 +333,7 @@ class LocalReminderFeed internal constructor(private val container: AppContainer
         offered.value = null
         offeredMood.value = null
         beyondToday = null
+        named = emptyList()
         beyondTodayReadAt = null
         takenBack = emptyList()
         order.withLock { reminders.clear() }
@@ -325,15 +353,23 @@ class LocalReminderFeed internal constructor(private val container: AppContainer
         /** Seconds, nine days: what lies ahead of now has to fit in as well. */
         private const val windowSpan = 9.0 * 24 * 60 * 60
 
-        /** A daily dose lands in today's list, every other one may count for another day. */
+        /**
+         * A daily dose lands in today's list, every other one may count for another day. So does a daily one of the
+         * early morning: it can be taken the evening before, and today's list never names it. Of a rule the app cannot read
+         * the cadence says nothing.
+         */
         fun needsResolvedWindow(medication: Medication): Boolean =
             MedicationReminderDeliveryPolicy.plansLocalReminder(medication) && medication.schedule.entries.any { entry ->
-                when (val cadence = entry.cadence) {
-                    is Cadence.Daily, is Cadence.AsNeeded -> false
-                    is Cadence.Legacy -> cadence.intervalWeeks > 1 || !cadence.days.isNullOrEmpty()
+                entry.unreadRule != null || when (val cadence = entry.cadence) {
+                    is Cadence.AsNeeded -> false
+                    is Cadence.Daily -> canBeTakenTheEveningBefore(entry)
+                    is Cadence.Legacy -> cadence.intervalWeeks > 1 || !cadence.days.isNullOrEmpty() || canBeTakenTheEveningBefore(entry)
                     else -> true
                 }
             }
+
+        private fun canBeTakenTheEveningBefore(entry: ScheduleEntry): Boolean =
+            entry.effectiveTimes.any { it.hour * 60 + it.minute < IntakeSlotAttribution.nearSlotCeilingMinutes }
     }
 }
 
@@ -365,5 +401,5 @@ suspend fun AppContainer.refreshForReminders(): Boolean = withContext(Dispatcher
 /** Not the rows of another account, and none that is held back: nobody here can send them. One under way still waits. */
 private suspend fun AppContainer.somethingWaitsToBeSent(): Boolean {
     val account = ownerIDProvider()
-    return outbox.snapshot().any { it.belongs(to = account) && it.holdReason(OutboxReplayService.defaultMaxAttempts) == null }
+    return outbox.snapshot().any { it.belongs(to = account) && OutboxHoldReason.of(parkedMarker = it.lastError) == null }
 }

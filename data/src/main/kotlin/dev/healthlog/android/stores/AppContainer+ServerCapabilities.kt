@@ -1,6 +1,7 @@
 package dev.healthlog.android.stores
 
 import dev.healthlog.android.util.HLClock
+import dev.healthlog.android.util.KnownServerVersion
 import dev.healthlog.android.util.UserDefaults
 import dev.healthlog.android.util.timeIntervalSince
 import java.time.Instant
@@ -105,6 +106,11 @@ class ServerCapabilityFreshness(private val defaults: UserDefaults) {
 /** Right after a sign-in. */
 suspend fun AppContainer.refreshServerCapabilitiesAfterSignIn(now: Instant = HLClock.now()) =
     capabilityFreshness.refreshAfterSignIn(now, read = { refreshMedicationSlotGate() }, reload = { reloadCapabilityDependents() })
+
+/** Asks only while this phone has never read what its server can do. */
+suspend fun AppContainer.knowServerCapabilities() {
+    if (defaults.string(forKey = KnownServerVersion.defaultsKey) == null) refreshMedicationSlotGate()
+}
 
 /** The app comes back. Also makes up for a sign-in whose own read failed. */
 suspend fun AppContainer.refreshServerCapabilitiesIfStale(now: Instant = HLClock.now()) =

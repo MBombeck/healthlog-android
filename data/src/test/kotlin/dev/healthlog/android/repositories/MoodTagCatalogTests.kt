@@ -82,7 +82,7 @@ class MoodTagCatalogTests : WellbeingStoreTest() {
 
     @Test
     fun createCustom422Surfaces() = onMain {
-        server.answer = { Answer(422, """{"data":null,"error":{"code":"MOOD_TAG_CAP","message":"You can create up to 50 tags."}}""") }
+        server.answer = { Answer(422, """{"data":null,"error":"You can create up to 50 tags."}""") }
         val failure = runCatching { MoodTagCatalogRepository(world.api).createCustom(label = "x", icon = "Tag", categoryKey = "custom") }.exceptionOrNull()
         assertTrue("$failure", failure is HLError)
     }

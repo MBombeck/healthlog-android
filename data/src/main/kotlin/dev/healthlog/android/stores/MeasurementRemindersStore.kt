@@ -71,6 +71,7 @@ class MeasurementRemindersStore(private val repo: MeasurementReminderRepository,
                     }
                     is SWRState.Failed -> {
                         state.lastKnown?.let { reminders = it }
+                        if (!state.error.isUnanswered) reminders = emptyList()
                         error = state.error
                     }
                 }
@@ -219,7 +220,7 @@ class MeasurementRemindersStore(private val repo: MeasurementReminderRepository,
     }
 
     private companion object {
-        fun isCapabilityRefusal(error: HLError): Boolean = error is HLError.Server && error.status == 404
+        fun isCapabilityRefusal(error: HLError): Boolean = error is HLError.Server && error.refuses(404)
     }
 }
 

@@ -10,7 +10,7 @@ enum class RefreshOutcome {
     /** The server calls the refresh token dead. The session ends. */
     authFailure,
 
-    /** No network, a 5xx, a limit. The session stays. */
+    /** No network, a 5xx, a limit, an answer that is not HealthLog's. The session stays. */
     transient,
     ;
 
@@ -26,21 +26,27 @@ enum class RefreshOutcome {
         /** Another refresh of this session was faster. */
         fun isSuperseded(error: Throwable): Boolean = error is HLError.Server && error.status == 409 && error.code == supersededCode
 
+        /** Every server answers a refresh token it no longer takes with one of these. */
+        private val deadTokenCodes = setOf("auth.refresh.reuse", "auth.refresh.revoked", "auth.refresh.invalid")
+
+        /** Only HealthLog itself ends a session, and only in these words. Everything else keeps it. */
         fun classify(error: Throwable): RefreshOutcome {
-            if (error !is HLError || isSuperseded(error)) return transient
-            return when (error) {
-                is HLError.Unauthorized -> authFailure
-                is HLError.Server -> {
-                    val namedVerdict = error.status in 400..499 && error.code?.startsWith("auth.refresh.") == true
-                    if (error.status == 401 || namedVerdict) authFailure else transient
-                }
-                is HLError.AccountDeletionPending -> authFailure
-                is HLError.Network, is HLError.Offline, is HLError.RateLimited, is HLError.Canceled, is HLError.Decoding,
-                is HLError.AiUnavailable, is HLError.ModuleDisabled, is HLError.NotPersisted, is HLError.MfaEnrollmentRequired,
-                is HLError.WriteConflictUnresolved, is HLError.ServerNotConfigured, is HLError.RefusedWithReason,
-                is HLError.IdempotencyReplayInFlight, is HLError.Unknown,
-                -> transient
-            }
+            val isDead = error is HLError.Server && error.status == 401 && !error.fromElsewhere && error.code in deadTokenCodes
+            return if (isDead) authFailure else transient
         }
+    }
+}
+
+/** Why the server takes the refresh token no longer: `meta.reason`, from 1.51 on. Only logged so far. */
+enum class RefreshRefusalReason {
+    expired,
+    ended,
+
+    /** Not said, or in a word this version does not know. */
+    unknown,
+    ;
+
+    companion object {
+        fun of(error: Throwable): RefreshRefusalReason = entries.find { it.name == (error as? HLError.Server)?.reason } ?: unknown
     }
 }

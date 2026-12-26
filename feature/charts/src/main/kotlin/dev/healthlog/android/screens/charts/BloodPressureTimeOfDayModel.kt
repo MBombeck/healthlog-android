@@ -66,8 +66,8 @@ class BloodPressureTimeOfDayModel(private val fetch: suspend (days: Int) -> Bloo
         /** A refusal closes the section, a 404 removes it, anything else can be tried again. A held answer stays up. */
         fun phase(after: Exception, cached: BloodPressureTimeOfDay?): Phase = when {
             after is HLError.ModuleDisabled -> Phase.Disabled(null)
-            after is HLError.Server && after.status == 403 -> Phase.Disabled(null)
-            after is HLError.Server && after.status == 404 -> Phase.Absent
+            after is HLError.Server && after.refuses(403) -> Phase.Disabled(null)
+            after is HLError.Server && after.hasNoRoute -> Phase.Absent
             cached != null -> Phase.Loaded(cached)
             else -> Phase.Failed
         }

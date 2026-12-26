@@ -7,12 +7,19 @@ import dev.healthlog.android.util.timeIntervalSince
 import dev.healthlog.android.util.tryOrNull
 import java.time.Instant
 
-/** The whole queue waits for the server, or this row used up its attempts, or it was tried a moment ago. One the server does not list the feature for waits for a server that knows it. */
+/** The whole queue waits for the server, or this row was tried a moment ago. One the server does not list the feature for waits for a server that knows it. */
 internal fun OutboxReplayService.isOnHoldThisPass(op: OutboxQueue.Operation, now: Instant): Boolean {
-    if (isRateLimitHeld(now) || op.attempts >= maxAttempts) return true
+    if (isRateLimitHeld(now)) return true
     if (op.requiredFeature?.let { isFeatureOpen(it) } == false) return true
-    return op.lastAttemptAt?.let { now.timeIntervalSince(it) < attemptBackoff } ?: false
+    return op.lastAttemptAt?.let { now.timeIntervalSince(it) < pauseAfterAnAttempt(op) } ?: false
 }
+
+/**
+ * Seconds. A row that used up its attempts goes on trying, only less often. iOS holds it back for good, and a dose
+ * stood as taken on the phone while the server never heard of it.
+ */
+internal fun OutboxReplayService.pauseAfterAnAttempt(op: OutboxQueue.Operation): Double =
+    if (op.attempts >= maxAttempts || op.lastError == DoseUnclear.note) maxOf(heldBackoff, attemptBackoff) else attemptBackoff
 
 internal fun OutboxReplayService.isDelivered(op: OutboxQueue.Operation): Boolean = op.delivered || op.id in deliveredIDs
 
@@ -71,10 +78,12 @@ internal suspend fun OutboxReplayService.onRetriableFailure(op: OutboxQueue.Oper
     if (err.isTransientConnectivity) {
         tryOrNull { outbox.touchAttempt(op.id, lastError = note) }
         HLLog.outbox.warning("Op ${op.kind.rawValue} retriable (connectivity, unconfirmed $unconfirmed, attempt not counted)")
-    } else if (degraded && err.is5xxOrRateLimited) {
+    } else if ((err is HLError.Server && err.fromElsewhere) || (err.is5xxOrRateLimited && (degraded || op.kind in takeKinds))) {
+        // Nobody has looked at the write yet, and a dose is never given up for a fault of the server.
         tryOrNull { outbox.touchAttempt(op.id, lastError = note) }
-        HLLog.outbox.warning("Op ${op.kind.rawValue} retriable (server degraded, attempt not counted)")
+        HLLog.outbox.warning("Op ${op.kind.rawValue} retriable (no answer about the write, attempt not counted)")
     } else {
+        if (op.kind !in takeKinds) rerun.countedThisPass += op.id
         tryOrNull { outbox.incrementAttempts(op.id, lastError = note) }
         HLLog.outbox.warning("Op ${op.kind.rawValue} retriable")
     }
@@ -85,6 +94,11 @@ internal suspend fun OutboxReplayService.onNonRetriable(op: OutboxQueue.Operatio
     if (error is MedicationAlreadyTaken) {
         onAlreadyTaken(op, error)
         return false
+    }
+    if (error is DoseUnclear) {
+        tryOrNull { outbox.touchAttempt(op.id, lastError = OutboxReplayService.lastErrorKeepingUnconfirmed(op, DoseUnclear.note)) }
+        HLLog.outbox.warning("Op ${op.kind.rawValue} may have been entered by hand meanwhile, neither sent nor dropped")
+        return true
     }
     // The person deleted this entry in HealthLog, or keeps its metric out of the sync. Nobody's failure.
     if ((error as? HLError)?.isFinalSyncRefusal == true) {
@@ -135,7 +149,7 @@ internal val HLError.isTransientConnectivity: Boolean
         this == HLError.Network(HLError.Underlying.ConnectionLost) || this == HLError.Network(HLError.Underlying.DnsFailure)
 
 internal val HLError.is5xxOrRateLimited: Boolean
-    get() = (this is HLError.Server && status in 500..599) || this is HLError.RateLimited
+    get() = (this is HLError.Server && (status in 500..599 || fromElsewhere)) || this is HLError.RateLimited
 
 /** The days go through the bulk route, where the same day is the same row. */
 internal suspend fun OutboxReplayService.dispatchCycle(op: OutboxQueue.Operation) {

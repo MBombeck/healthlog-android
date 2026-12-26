@@ -69,7 +69,7 @@ class NutrientReadRepository(private val api: APIClientProtocol, private val out
         /** The area is switched off. A 403 without a word means nothing else on these routes. */
         fun isNutrientsDisabled(error: Throwable): Boolean = when (error) {
             is HLError.ModuleDisabled -> error.module == "nutrients"
-            is HLError.Server -> error.status == 403 && (error.code == null || error.code == "module.disabled")
+            is HLError.Server -> error.refuses(403) && (error.code == null || error.code == "module.disabled")
             else -> false
         }
     }

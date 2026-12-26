@@ -132,7 +132,8 @@ class SyncHost(private val context: Context, val environment: SyncEnvironment) {
             // 2xx: something answers there, but not HealthLog.
             if (e.code == 403 || e.code == 404 || e.code in 200..299) PairResult.NotSupported else PairResult.ServerError(e.code)
         } catch (e: ApiException.RetryLater) {
-            PairResult.ServerError(e.code)
+            // An address without a HealthLog, for instance.
+            if (e.foreign && (e.code == 403 || e.code == 404)) PairResult.NotSupported else PairResult.ServerError(e.code)
         } catch (e: ApiException.Offline) {
             PairResult.NoConnection(SyncError.forConnection(e.certificate, Connectivity.now(context).online))
         } catch (_: Exception) {

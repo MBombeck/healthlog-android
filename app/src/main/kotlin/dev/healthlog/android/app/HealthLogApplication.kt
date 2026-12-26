@@ -3,6 +3,7 @@ package dev.healthlog.android.app
 import android.app.Activity
 import android.app.Application
 import android.content.pm.ApplicationInfo
+import android.os.LocaleList
 import android.os.UserManager
 import dev.healthlog.android.designsystem.IcuFormats
 import dev.healthlog.android.designsystem.ResourceCatalogue
@@ -15,6 +16,7 @@ import dev.healthlog.android.services.NotificationChannels
 import dev.healthlog.android.stores.AppContainer
 import dev.healthlog.android.stores.DashboardStore
 import dev.healthlog.android.stores.makeAppContainer
+import dev.healthlog.android.util.AppLanguage
 import dev.healthlog.android.util.Bundle
 import dev.healthlog.android.services.ai.MDRSafetyFilter
 import dev.healthlog.android.util.LocaleFormats
@@ -41,6 +43,7 @@ class HealthLogApplication : Application(), HealthLogHost {
         super.onCreate()
         LocaleFormats.current = IcuFormats
         MDRSafetyFilter.simplified = IcuFormats::simplified
+        AppLanguage.deviceLocales = { LocaleList.getDefault().let { list -> List(list.size()) { list[it] } } }
         Localized.catalogue = ResourceCatalogue { resources }
         NotificationChannels.create(this)
         // Before WorkManager starts a run of the health data, which can start the process.

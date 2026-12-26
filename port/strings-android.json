@@ -550,6 +550,26 @@
       "nl": "De aanbieder die op je server is ingesteld, antwoordt. Daarvoor verlaten je waarden het apparaat. Geef eenmalig toestemming om de Coach te gebruiken.",
       "ru": "Отвечает поставщик, настроенный на сервере. Для этого ваши значения покидают устройство. Дайте согласие один раз, чтобы пользоваться Тренером.",
       "zh-Hans": "由服务器上已配置的提供方回答，为此数值会离开设备。同意一次即可使用教练。"
+    },
+    "https:// is added automatically. Self-signed certificates are currently not supported.": {
+      "ios": "https:// is added automatically. Self-signed certificates are currently not supported.",
+      "en": "https:// is added automatically. Install your own certificate authority in the Android settings first.",
+      "de": "https:// wird automatisch ergänzt. Installiere eine eigene Zertifizierungsstelle vorher in den Android-Einstellungen.",
+      "es": "https:// se añade automáticamente. Si usas tu propia autoridad de certificación, instálala antes en los ajustes de Android.",
+      "ko": "https://는 자동으로 붙어요. 자체 인증 기관을 쓴다면 먼저 Android 설정에서 설치하세요.",
+      "nl": "https:// wordt automatisch toegevoegd. Installeer een eigen certificaatautoriteit eerst in de Android-instellingen.",
+      "ru": "https:// добавляется автоматически. Собственный центр сертификации сначала установите в настройках Android.",
+      "zh-Hans": "会自动补上 https://。如使用自己的证书颁发机构，请先在 Android 设置中安装。"
+    },
+    "settings.cycle.purge.confirm.message": {
+      "ios": "Removes every period, day log, prediction, and custom symptom from your server. Data in Apple Health is not affected. This cannot be undone.",
+      "en": "Removes every period, day log, prediction, and custom symptom from your server. Data in Health Connect is not affected. This cannot be undone.",
+      "de": "Entfernt alle Perioden, Tageseinträge, Prognosen und eigenen Symptome von deinem Server. Daten in Health Connect bleiben unberührt. Das kann nicht rückgängig gemacht werden.",
+      "es": "Elimina de tu servidor todos los periodos de regla, registros diarios, predicciones y síntomas personalizados. Los datos de Health Connect no se ven afectados. No se puede deshacer.",
+      "ko": "모든 생리 기간, 일별 기록, 예측, 사용자 지정 증상이 서버에서 삭제돼요. Health Connect의 데이터에는 영향이 없어요. 이 작업은 되돌릴 수 없어요.",
+      "nl": "Verwijdert alle menstruaties, dagregistraties, voorspellingen en eigen symptomen van je server. Gegevens in Health Connect blijven ongewijzigd. Dit kan niet ongedaan worden gemaakt.",
+      "ru": "Удаляет с вашего сервера все менструации, записи по дням, прогнозы и пользовательские симптомы. Данные в Health Connect не затрагиваются. Отменить это нельзя.",
+      "zh-Hans": "会从你的服务器删除所有经期、每日记录、预测和自定义症状。Health Connect 中的数据不受影响。此操作无法撤销。"
     }
   },
   "corrected": {
@@ -937,6 +957,105 @@
       "nl": "Nog een pagina maken",
       "ru": "Снять ещё страницу",
       "zh-Hans": "再拍一页"
+    },
+    "android.reminders.unreadable.title": {
+      "en": "Check your reminders",
+      "de": "Prüfe deine Erinnerungen",
+      "es": "Revisa tus recordatorios",
+      "ko": "복용 알림을 확인해 주세요",
+      "nl": "Controleer je herinneringen",
+      "ru": "Проверьте напоминания",
+      "zh-Hans": "请检查你的提醒"
+    },
+    "android.reminders.unreadable.body": {
+      "en": "This phone could not read its medication reminders. Open the app and they are set again.",
+      "de": "Dieses Telefon konnte seine Medikamenten-Erinnerungen nicht lesen. Öffne die App, dann werden sie neu gestellt.",
+      "es": "Este teléfono no pudo leer los recordatorios de medicación. Abre la app y se volverán a programar.",
+      "ko": "이 휴대전화에서 복용 알림을 읽지 못했어요. 앱을 열면 다시 설정돼요.",
+      "nl": "Deze telefoon kon de medicatieherinneringen niet lezen. Open de app, dan worden ze opnieuw ingesteld.",
+      "ru": "Телефон не смог прочитать напоминания о лекарствах. Откройте приложение, и они будут установлены заново.",
+      "zh-Hans": "此手机无法读取用药提醒。打开应用后会重新设置。"
+    },
+    "android.probe.unknownHost": {
+      "en": "there is no server at this address",
+      "de": "unter dieser Adresse gibt es keinen Server",
+      "es": "no hay ningún servidor en esta dirección",
+      "ko": "이 주소에는 서버가 없습니다",
+      "nl": "er is geen server op dit adres",
+      "ru": "по этому адресу нет сервера",
+      "zh-Hans": "此地址没有服务器"
+    },
+    "android.probe.certificate": {
+      "en": "this phone does not trust the certificate of the server",
+      "de": "dieses Telefon vertraut dem Zertifikat des Servers nicht",
+      "es": "este teléfono no confía en el certificado del servidor",
+      "ko": "이 휴대폰은 서버의 인증서를 신뢰하지 않습니다",
+      "nl": "deze telefoon vertrouwt het certificaat van de server niet",
+      "ru": "телефон не доверяет сертификату сервера",
+      "zh-Hans": "此手机不信任服务器的证书"
+    },
+    "android.probe.noAnswer": {
+      "en": "the server does not answer",
+      "de": "der Server antwortet nicht",
+      "es": "el servidor no responde",
+      "ko": "서버가 응답하지 않습니다",
+      "nl": "de server antwoordt niet",
+      "ru": "сервер не отвечает",
+      "zh-Hans": "服务器没有响应"
+    },
+    "settings.cycle.purge.unsettled": {
+      "en": "The server did not answer, so it is not certain that your cycle data is deleted. Older entries still waiting on this phone are held back until then. Delete again, or keep those entries.",
+      "de": "Der Server hat nicht geantwortet. Es ist also nicht sicher, dass deine Zyklusdaten gelöscht sind. Ältere Einträge, die auf diesem Telefon noch warten, werden so lange nicht gesendet. Lösche noch einmal oder behalte diese Einträge.",
+      "es": "El servidor no respondió, así que no es seguro que tus datos del ciclo se hayan eliminado. Las entradas anteriores que aún esperan en este teléfono no se envían hasta entonces. Elimina de nuevo o conserva esas entradas.",
+      "ko": "서버가 응답하지 않아 주기 데이터가 삭제되었는지 확실하지 않아요. 이 휴대폰에서 대기 중인 이전 기록은 그때까지 전송되지 않아요. 다시 삭제하거나 해당 기록을 유지하세요.",
+      "nl": "De server antwoordde niet, dus het is niet zeker dat je cyclusgegevens verwijderd zijn. Oudere gegevens die nog op deze telefoon wachten, worden tot dan niet verzonden. Verwijder opnieuw of bewaar ze.",
+      "ru": "Сервер не ответил, поэтому неизвестно, удалены ли данные о цикле. Более ранние записи, ожидающие отправки на этом телефоне, пока не отправляются. Удалите ещё раз или сохраните эти записи.",
+      "zh-Hans": "服务器没有响应，因此无法确定经期数据是否已删除。在此之前，这部手机上仍在等待的较早记录不会发送。请再次删除，或保留这些记录。"
+    },
+    "settings.cycle.purge.keep": {
+      "en": "Keep waiting entries",
+      "de": "Wartende Einträge behalten",
+      "es": "Conservar las entradas en espera",
+      "ko": "대기 중인 기록 유지",
+      "nl": "Wachtende gegevens bewaren",
+      "ru": "Сохранить ожидающие записи",
+      "zh-Hans": "保留等待中的记录"
+    },
+    "med.dose.amount.byPlan": {
+      "en": "amount: see plan",
+      "de": "Menge siehe Plan",
+      "es": "cantidad: ver el plan",
+      "ko": "용량은 계획 참고",
+      "nl": "hoeveelheid: zie schema",
+      "ru": "количество: см. план",
+      "zh-Hans": "用量见计划"
+    },
+    "med.dose.amount.other": {
+      "en": "different amount, see plan",
+      "de": "andere Menge, siehe Plan",
+      "es": "otra cantidad, ver el plan",
+      "ko": "다른 용량, 계획 참고",
+      "nl": "andere hoeveelheid, zie schema",
+      "ru": "другое количество, см. план",
+      "zh-Hans": "用量不同，见计划"
+    },
+    "shareLink.error.maybeCreated": {
+      "en": "A link may have been created already. Check the list.",
+      "de": "Vielleicht ist schon ein Link entstanden. Schau in der Liste nach.",
+      "es": "Puede que ya se haya creado un enlace. Compruébalo en la lista.",
+      "ko": "링크가 이미 만들어졌을 수 있어요. 목록을 확인해 주세요.",
+      "nl": "Misschien is er al een link aangemaakt. Kijk in de lijst.",
+      "ru": "Возможно, ссылка уже создана. Проверьте список.",
+      "zh-Hans": "链接可能已经创建，请查看列表。"
+    },
+    "settings.mcp.error.maybeCreated": {
+      "en": "A token may have been created already. Check the list.",
+      "de": "Vielleicht ist schon ein Token entstanden. Schau in der Liste nach.",
+      "es": "Puede que ya se haya creado un token. Compruébalo en la lista.",
+      "ko": "토큰이 이미 만들어졌을 수 있어요. 목록을 확인해 주세요.",
+      "nl": "Misschien is er al een token aangemaakt. Kijk in de lijst.",
+      "ru": "Возможно, токен уже создан. Проверьте список.",
+      "zh-Hans": "令牌可能已经创建，请查看列表。"
     }
   },
   "leaving": {

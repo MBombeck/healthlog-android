@@ -7,6 +7,7 @@ import dev.healthlog.android.cache.SWRCache
 import dev.healthlog.android.cache.SWRCoordinator
 import dev.healthlog.android.context
 import dev.healthlog.android.designsystem.IcuFormats
+import dev.healthlog.android.models.DoseAlarmPlan
 import dev.healthlog.android.models.IntakeFormWrite
 import dev.healthlog.android.models.IntakeSlotAttribution
 import dev.healthlog.android.models.IntakeStatus
@@ -22,6 +23,7 @@ import dev.healthlog.android.repositories.OutboxReplayService
 import dev.healthlog.android.repositories.SeenIntake
 import dev.healthlog.android.repositories.attachDiscardSink
 import dev.healthlog.android.repositories.intakeMark
+import dev.healthlog.android.repositories.logIntakeReturningSlot
 import dev.healthlog.android.repositories.reconcileOwnDoseNotes
 import dev.healthlog.android.repositories.recordFromReminder
 import dev.healthlog.android.repositories.recordFromReminderReturningReceipt
@@ -30,6 +32,7 @@ import dev.healthlog.android.repositories.setAlreadyTakenNotifier
 import dev.healthlog.android.repositories.setDosesSettledNotifier
 import dev.healthlog.android.screens.medications.ActiveMedicationsSection
 import dev.healthlog.android.services.IdempotencyKey
+import dev.healthlog.android.services.MedicationReminderCompletion
 import dev.healthlog.android.services.ReachabilityProviding
 import dev.healthlog.android.services.ServerVersionInfo
 import dev.healthlog.android.stores.MedicationsStore.WriteOutcome
@@ -40,6 +43,7 @@ import dev.healthlog.android.util.HLError
 import dev.healthlog.android.util.InMemoryUserDefaults
 import dev.healthlog.android.util.KnownServerVersion
 import dev.healthlog.android.util.LocaleFormats
+import dev.healthlog.android.util.ProfileTimeZoneBox
 import dev.healthlog.android.widgetshared.ExternalTakeLog
 import dev.healthlog.android.widgetshared.MedicationCapabilities
 import dev.healthlog.android.widgetshared.ResolvedDoseLedger
@@ -49,6 +53,7 @@ import java.time.Instant
 import java.time.ZoneId
 import java.util.UUID
 import java.util.concurrent.CountDownLatch
+import java.util.concurrent.ConcurrentHashMap
 import java.util.concurrent.Executors
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
@@ -117,6 +122,7 @@ class DoseSafetyTest {
             HLClock.hold(value, berlin)
         }
     private lateinit var doses: DoseServer
+    private lateinit var zoneBefore: ProfileTimeZoneBox
 
     /** No request arrives. */
     private var isDown = false
@@ -124,6 +130,10 @@ class DoseSafetyTest {
     /** Every request arrives, and no answer comes back. */
     private var losesAnswers = false
     private var whenAsked: (RecordedRequest) -> Unit = {}
+
+    /** Said in the place of the server. */
+    private var instead: (RecordedRequest) -> Answer? = { null }
+    private val answered = ConcurrentHashMap<List<String>, DoseServer.Reply>()
 
     /** The history cannot be read, everything else can. */
     private var hidesHistory = false
@@ -136,12 +146,15 @@ class DoseSafetyTest {
         Dispatchers.setMain(main)
         LocaleFormats.current = IcuFormats
         now = start
+        zoneBefore = ProfileTimeZoneBox.shared
+        ProfileTimeZoneBox.shared = ProfileTimeZoneBox(InMemoryUserDefaults()).also { it.update(berlin) }
         begin()
         server.answer = ::answer
     }
 
     @After
     fun release() {
+        ProfileTimeZoneBox.shared = zoneBefore
         HLClock.release()
         letGoOfMain()
         main.close()
@@ -155,16 +168,23 @@ class DoseSafetyTest {
         hidesHistory = false
         times = emptyList()
         whenAsked = {}
+        instead = { null }
+        answered.clear()
         server.requests.clear()
     }
 
     private fun answer(request: RecordedRequest): Answer {
         whenAsked(request)
         if (isDown) return Answer(503)
+        instead(request)?.let { return it }
         val url = request.url
         if (hidesHistory && request.method == "GET" && url.encodedPath == "/api/medications/med-1/intake") return Answer(500)
         val query = url.queryParameterNames.associateWith { url.queryParameter(it) }
-        val reply = doses.answer(request.method, url.encodedPath, query, request.body?.utf8().orEmpty())
+        // `idempotency.ts`: the same request once more gets the same answer, also when that was a refusal.
+        val body = request.body?.utf8().orEmpty()
+        val cell = request.headers["Idempotency-Key"]?.let { listOf(it, request.method, url.encodedPath, body) }
+        val reply = cell?.let(answered::get) ?: doses.answer(request.method, url.encodedPath, query, body)
+        if (cell != null && reply != null) answered[cell] = reply
         return when {
             losesAnswers && request.method != "GET" -> Answer(503)
             reply != null -> Answer(reply.status, reply.body)
@@ -195,7 +215,7 @@ class DoseSafetyTest {
         val external = ExternalTakeLog(folder.root.resolve("${UUID.randomUUID()}-takes.json"))
         val told = mutableListOf<MedicationAlreadyTaken>()
         val givenUp = mutableListOf<OutboxDiscardNotice>()
-        private val defaults = InMemoryUserDefaults().also {
+        val defaults = InMemoryUserDefaults().also {
             if (!knowsTheServer) return@also
             MedicationCapabilities.record(MedicationCapabilities.flags(doses.features.toList()), it)
             KnownServerVersion.record(ServerVersionInfo(if (doses.isBefore149) "1.48.0" else "1.51.0"), it)
@@ -1276,15 +1296,140 @@ class DoseSafetyTest {
         assertEquals("pending", phone.shows(evening))
     }
 
+    /** Three hours ahead both routes pin the dose to its slot. A server before 1.51 refuses that on a slot that is skipped or missed. */
+    private val pinned = takes.filterKeys { it != "the history" }
+
+    /** Skipped by the person, and booked as missed by the server. */
+    private val skipping = mapOf<String, () -> Unit>("skipped" to { doses.skippedElsewhere(evening) }, "missed" to { doses.missed(evening) })
+
     @Test
-    fun `a slot somebody skipped is not called taken`() = onMain {
-        val phone = Phone().open()
-        now = evening.minus(Duration.ofHours(3))
-        doses.changedElsewhere(checkNotNull(doses.at(evening)).id, takenAt = null, skipped = true)
-        val outcome = phone.store.markIntakeQuick(phone.row(evening).id, IntakeStatus.taken, now) as WriteOutcome.Failed
-        assertEquals(IntakeWriteRefusal.forceSlotOccupiedCode, (outcome.error as HLError.Server).code)
-        assertEquals(outcome.error, phone.store.error)
-        assertTrue(doses.at(evening)?.skipped == true)
+    fun `skipped first and taken after all it is taken`() = onMain {
+        for (replaces in listOf(false, true)) for ((kind, skip) in skipping) for ((name, way) in pinned) {
+            val what = "$name, $kind, replaced by the server $replaces"
+            begin()
+            doses.replacesSkips = replaces
+            val phone = Phone().open()
+            now = evening.minus(Duration.ofHours(3))
+            skip()
+            assertNull(what, phone.way(evening))
+            assertEquals(what, now, doses.at(evening)?.takenAt)
+            assertEquals(what, 1, doses.live.count { it.takenAt != null })
+            assertEquals(what, emptyList<OutboxKind>(), phone.waiting())
+            // A card shows it by itself. After the form, and for a dose without a row, the page reads the list again.
+            if (name != "a card" && name != "a mark without an undo") phone.store.load(force = true)
+            assertEquals(what, "taken $now", phone.shows(evening))
+        }
+    }
+
+    @Test
+    fun `a dose that waited is not lost to a slot that was missed meanwhile`() = onMain {
+        for ((kind, skip) in skipping) for ((name, way) in pinned) {
+            begin()
+            val phone = Phone().open()
+            now = evening.minus(Duration.ofHours(3))
+            val taken = now
+            isDown = true
+            phone.way(evening)
+            skip()
+            isDown = false
+            phone.sendWhatWaits()
+            assertEquals("$name, $kind", taken, doses.at(evening)?.takenAt)
+            assertEquals("$name, $kind", emptyList<OutboxKind>(), phone.waiting())
+            assertTrue("$name, $kind: nobody was first", phone.told.isEmpty() && phone.givenUp.isEmpty())
+        }
+    }
+
+    /** The app ended between the two: the skip is gone, and the dose has not gone out again. */
+    @Test
+    fun `after the delete the dose still goes out, also after a restart`() = onMain {
+        for ((name, way) in pinned) {
+            begin()
+            val phone = Phone().open()
+            now = evening.minus(Duration.ofHours(3))
+            val taken = now
+            doses.skippedElsewhere(evening)
+            whenAsked = { if (it.method == "DELETE") isDown = false else if (doses.at(evening)?.skipped != true && it.method == "POST") isDown = true }
+            phone.way(evening)
+            assertNull(name, doses.at(evening)?.takenAt)
+            assertFalse(name, doses.at(evening)?.skipped == true)
+            assertEquals("$name: it waits", 1, phone.waiting().size)
+
+            whenAsked = {}
+            isDown = false
+            val restarted = OutboxReplayService(
+                outbox = phone.world.outbox, medicationsRepo = phone.repository(phone.ledger), currentUserProvider = { "hermetic-user" }, clock = { now }, pause = {},
+            )
+            now = now.plusSeconds(120)
+            restarted.runOnce()
+            assertEquals(name, taken, doses.at(evening)?.takenAt)
+            assertEquals(name, 1, doses.live.count { it.takenAt != null })
+            assertEquals(name, emptyList<OutboxKind>(), phone.waiting())
+        }
+    }
+
+    @Test
+    fun `a skip that cannot be deleted keeps the dose waiting`() = onMain {
+        for ((name, way) in pinned) {
+            begin()
+            val phone = Phone().open()
+            now = evening.minus(Duration.ofHours(3))
+            val taken = now
+            doses.skippedElsewhere(evening)
+            whenAsked = { if (it.method == "DELETE") isDown = true }
+            phone.way(evening)
+            assertTrue(name, doses.at(evening)?.skipped == true)
+            assertEquals("$name: it waits", 1, phone.waiting().size)
+            whenAsked = {}
+            isDown = false
+            phone.sendWhatWaits()
+            assertEquals(name, taken, doses.at(evening)?.takenAt)
+        }
+    }
+
+    /** Between the reading and the delete somebody takes the dose: that one stands, and it is said. */
+    @Test
+    fun `a dose taken elsewhere just before the delete stands`() = onMain {
+        for ((name, way) in pinned) {
+            begin()
+            val phone = Phone().open()
+            now = evening.minus(Duration.ofHours(3))
+            val earlier = now.minusSeconds(600)
+            doses.skippedElsewhere(evening)
+            whenAsked = { if (it.method == "DELETE") doses.at(evening)?.takeIf { row -> row.skipped }?.let { row -> doses.changedElsewhere(row.id, takenAt = earlier) } }
+            phone.way(evening)
+            assertEquals(name, earlier, doses.at(evening)?.takenAt)
+            assertEquals("$name: it waits", 1, phone.waiting().size)
+            whenAsked = {}
+            phone.sendWhatWaits()
+            assertEquals(name, earlier, doses.at(evening)?.takenAt)
+            assertEquals(name, 1, doses.live.count { it.takenAt != null })
+            assertEquals(name, listOf(earlier), phone.told.map { it.takenAt })
+        }
+    }
+
+    /** The way is free, and the server says no for another reason. Sent again and again nobody would hear of it for a week. */
+    @Test
+    fun `a final no after the skip is gone is told at once`() = onMain {
+        for (waits in listOf(false, true)) for ((name, way) in pinned) {
+            val what = "$name, waited $waits"
+            begin()
+            val phone = Phone().open()
+            now = evening.minus(Duration.ofHours(3))
+            if (waits) {
+                isDown = true
+                assertNull(what, phone.way(evening))
+                isDown = false
+            }
+            doses.skippedElsewhere(evening)
+            instead = { if (it.method == "POST" && doses.at(evening)?.skipped != true) Answer(400, """{"data":null,"error":"no"}""") else null }
+            if (waits) {
+                phone.sendWhatWaits()
+                assertEquals("$what: told", 1, phone.givenUp.size)
+            } else {
+                assertEquals("$what: told", 400, (phone.way(evening) as? HLError.Server)?.status)
+            }
+            assertEquals("$what: nothing waits", emptyList<OutboxKind>(), phone.waiting())
+        }
     }
 
     // MARK: - 5: what waits is not open
@@ -1343,10 +1488,10 @@ class DoseSafetyTest {
 
     // MARK: - The nights the clocks change
 
-    /** Two doses an hour apart both read 02:30 in October, and in March the day has no 02:30 at all. */
+    /** In October the night has an hour more, and in March the day has no 02:30 at all. */
     @Test
     fun `in the nights the clocks change every dose is the one that was tapped`() = onMain {
-        val autumn = listOf("2026-10-24T22:30:00Z", "2026-10-25T00:30:00Z", "2026-10-25T01:30:00Z", "2026-10-25T22:30:00Z")
+        val autumn = listOf("2026-10-24T22:30:00Z", "2026-10-25T00:30:00Z", "2026-10-25T02:30:00Z", "2026-10-25T22:30:00Z")
         val spring = listOf("2027-03-27T23:30:00Z", "2027-03-28T00:30:00Z", "2027-03-28T01:00:00Z", "2027-03-28T21:30:00Z")
         for (night in listOf(autumn, spring).map { day -> day.map(Instant::parse) }) for (waits in listOf(false, true)) {
             begin(slots = night)
@@ -1367,6 +1512,72 @@ class DoseSafetyTest {
             }
             assertEquals("no dose beside the plan", night.size, doses.live.size)
             assertEquals(emptyList<String>(), byRow())
+        }
+    }
+
+    /**
+     * A server before 1.51 has the dose of 02:30 on the second of the two, and this phone rings at the first. Taken or
+     * skipped from there, on time, late or the evening before, it is the one dose of that night on both sides.
+     */
+    @Test
+    fun `a server that means the second of two times has the same one dose`() = onMain {
+        val (first, second) = listOf("2027-10-31T00:30:00Z", "2027-10-31T01:30:00Z").map(Instant::parse)
+        for (status in listOf(IntakeStatus.taken, IntakeStatus.skipped)) for (at in listOf(first.minusSeconds(4 * 3600), first.minusSeconds(59 * 60), first.minusSeconds(30 * 60), first.minusSeconds(60), first, second.plusSeconds(300), first.plusSeconds(7 * 3600))) {
+            begin(slots = listOf(second))
+            instead = { if (it.url.encodedPath == "/api/medications") Answer.data("""[{"id":"med-1","name":"Lisinopril","dose":"10 mg","active":true,"nextDueAt":"$second","schedules":[{"windowStart":"02:30","timesOfDay":["02:30"]}]}]""") else null }
+            now = maxOf(first.minusSeconds(3600), at)
+            val phone = Phone().open()
+            KnownServerVersion.record(ServerVersionInfo("1.50.2"), phone.defaults)
+            MedicationCapabilities.record(MedicationCapabilities.flags(doses.features.toList()), phone.defaults)
+            phone.store.derivedIntakeSynthesisEnabledProvider = { true }
+            val what = "$status at $at"
+            assertEquals("$what: one row, on the first", listOf(first), phone.store.derivedTodayIntakes.map { it.scheduledAt })
+            assertEquals(what, first, phone.store.medications.single().nextDueAt)
+            // From the notification: by the time this phone rings at.
+            phone.repo.recordFromReminder("med-1", scheduledFor = first, status = status, takenAt = at)
+            val row = checkNotNull(doses.at(second))
+            assertEquals(what, status == IntakeStatus.taken, row.holdsTake)
+            assertEquals(what, status == IntakeStatus.skipped, row.skipped)
+            assertEquals("$what: no second dose", 1, doses.live.size)
+            phone.store.load(force = true)
+            assertEquals(what, listOf(first to status), phone.store.derivedTodayIntakes.map { it.scheduledAt to it.status })
+            val settled = MedicationReminderCompletion.resolvedSlots(phone.store.todayIntakes)
+            val rings = DoseAlarmPlan.plan(phone.store.medications, first.minusSeconds(60), deviceTimeZone = berlin, accountTimeZone = berlin, resolved = settled)
+            assertEquals("$what: nothing rings for it, at neither of the two", emptyList<Instant>(), rings.map { it.ringsAt }.filter { it <= second })
+        }
+    }
+
+    /** The hour before the first is more than one before the second, and then the name alone files an extra dose. */
+    @Test
+    fun `the form names the dose of the second time as well, at once and from the queue`() = onMain {
+        val (first, second) = listOf("2027-10-31T00:30:00Z", "2027-10-31T01:30:00Z").map(Instant::parse)
+        for (waits in listOf(false, true)) for (minutes in listOf(1L, 30L, 59L, 60L)) {
+            begin(slots = listOf(second))
+            val at = first.minusSeconds(minutes * 60)
+            now = at
+            val phone = Phone().open()
+            KnownServerVersion.record(ServerVersionInfo("1.50.2"), phone.defaults)
+            isDown = waits
+            try {
+                phone.repo.logIntakeReturningSlot("med-1", scheduledFor = first, takenAt = at, skipped = false)
+            } catch (error: HLError) {
+                assertTrue("$error", waits && error.shouldPersistToOutbox)
+            }
+            isDown = false
+            phone.sendWhatWaits()
+            assertEquals("$minutes minutes before, waited $waits", listOf(second to at), doses.live.map { it.scheduledFor to it.takenAt })
+        }
+    }
+
+    /** Updated between the two, a server may list both. */
+    @Test
+    fun `both times in one list are one dose`() = onMain {
+        val (first, second) = listOf("2027-10-31T00:30:00Z", "2027-10-31T01:30:00Z").map(Instant::parse)
+        for (answered in listOf(first, second)) {
+            begin(slots = listOf(first, second))
+            now = second.plusSeconds(600)
+            doses.takenElsewhere(answered, at = answered)
+            assertEquals("$answered", listOf(first to IntakeStatus.taken), Phone().open().store.derivedTodayIntakes.map { it.scheduledAt to it.status })
         }
     }
 

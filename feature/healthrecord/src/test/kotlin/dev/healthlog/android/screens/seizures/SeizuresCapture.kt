@@ -5,6 +5,7 @@ import dev.healthlog.android.screens.HealthRecordWorld
 import dev.healthlog.android.screens.press
 import dev.healthlog.android.screens.show
 import dev.healthlog.android.screens.tap
+import dev.healthlog.android.screens.touch
 import dev.healthlog.android.screens.waitFor
 import dev.healthlog.android.screens.waitForTag
 import dev.healthlog.android.stores.MoreRoute
@@ -128,7 +129,7 @@ class SeizuresCapture(variant: CaptureVariant) : HealthRecordCapture(variant) {
     fun rescueDose() {
         page("seizure-rescue", route) {
             tap("seizures.list.row")
-            tap("seizures.rescue.add")
+            touch("seizures.rescue.add")
             waitForTag("hl.sheet.confirm")
         }
     }

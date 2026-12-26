@@ -42,6 +42,10 @@ class MoodStore(
     var error: HLError? by mutableStateOf(null)
         private set
 
+    /** The last entry waits in the outbox. [error] says why, and that is no failure of the entry. */
+    var isEntryWaiting by mutableStateOf(false)
+        private set
+
     /** The server has answered once. Until then no entries say nothing. */
     var didLoad by mutableStateOf(false)
         private set
@@ -115,6 +119,7 @@ class MoodStore(
         publish(emptyList())
         dailySeries = null
         error = null
+        isEntryWaiting = false
         lastWriteDroppedKeys = emptyList()
         isLoading = false
         didLoad = false
@@ -227,6 +232,7 @@ class MoodStore(
         recordedAt: Instant? = null,
     ): MoodLogResult {
         lastWriteDroppedKeys = emptyList()
+        isEntryWaiting = false
         val id = "local-${UUID.randomUUID().toString().uppercase()}"
         val local = MoodEntry(id = id, recordedAt = recordedAt ?: HLClock.now(), score = score, tags = tags, tagKeys = tagKeys, note = note)
         insertEntry(local, at = 0)
@@ -241,6 +247,7 @@ class MoodStore(
             val refusal = failure as? HLError
             if (refusal?.shouldPersistToOutbox == true) {
                 error = refusal
+                isEntryWaiting = true
                 // The row stays: it waits, and an undo can still take it back.
                 onLogged?.invoke(score, MedicationsStore.WriteOutcome.Queued)
                 return MoodLogResult(local, MedicationsStore.WriteOutcome.Queued)

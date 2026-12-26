@@ -16,7 +16,11 @@ import java.time.ZoneId
  *    most ([DoseTakeRule.dueLead]), and nearer: with 08:00 forgotten 12:00 is
  *    meant at 11:30 and not at 10:30.
  * 3. With none due it is the next one, up to six hours ahead. Further ahead the
- *    tap records nothing, and the surface opens the form.
+ *    tap records nothing, and the surface opens the form. So it does when a dose
+ *    was taken within the last quarter of an hour ([askAgainWithin]) and the next
+ *    is more than an hour ahead: such a tap rather asks whether the first counted.
+ * 4. One from before the medication was entered is nothing anyone forgot. It is
+ *    meant only where no other is in reach.
  *
  * Every surface names the dose before the tap and records that one.
  */
@@ -43,18 +47,46 @@ sealed interface MedicationTapDose {
         }
 
     companion object {
-        /** [rows]: today's, and those of the day before that can still be taken. */
-        fun resolve(medicationId: String, rows: List<MedicationIntake>, now: Instant): MedicationTapDose {
+        /** Seconds. */
+        const val askAgainWithin = 15.0 * 60
+
+        /**
+         * [rows]: today's, and those of the day before that can still be taken. [takes]: when this medication
+         * was taken, as far as [rows] do not say it.
+         */
+        fun resolve(
+            medicationId: String,
+            rows: List<MedicationIntake>,
+            now: Instant,
+            createdAt: Instant? = null,
+            takes: List<Instant> = emptyList(),
+        ): MedicationTapDose {
             val open = rows.filter { row ->
                 row.medicationId == medicationId && (row.status == IntakeStatus.pending || row.status == IntakeStatus.snoozed) &&
                     (row.doseState?.let { MedicationDosePhase.of(it.state) }?.isOpen ?: true)
             }
-            val meant = meant(open, now) { it.slotAt } ?: return None
-            return if (meant.slotAt.timeIntervalSince(now) <= DoseTakeRule.pinReach) Dose(meant) else Ask(meant)
+            val meant = meant(open, now, standsBehind = { isFromBefore(createdAt, it.slotAt, now) }) { it.slotAt } ?: return None
+            val ahead = meant.slotAt.timeIntervalSince(now)
+            val taken = takes + rows.filter { it.medicationId == medicationId && it.status == IntakeStatus.taken }.mapNotNull { it.takenAt }
+            val isJustTaken = taken.any { now.timeIntervalSince(it) in 0.0..askAgainWithin }
+            return if (ahead > DoseTakeRule.pinReach || (isJustTaken && ahead > DoseTakeRule.dueLead)) Ask(meant) else Dose(meant)
         }
 
-        /** The rules for anything with a time. One that is to come may lie further ahead than a tap records. */
-        internal fun <T> meant(slots: List<T>, now: Instant, at: (T) -> Instant): T? {
+        /** Planned for before the medication was entered at [createdAt], and looked at since. */
+        internal fun isFromBefore(createdAt: Instant?, slot: Instant, now: Instant): Boolean =
+            createdAt != null && createdAt <= now && slot < createdAt
+
+        /**
+         * The rules for anything with a time. One that is to come may lie further ahead than a tap records.
+         * What [standsBehind] is meant only when none of the others is in reach.
+         */
+        internal fun <T> meant(slots: List<T>, now: Instant, standsBehind: (T) -> Boolean = { false }, at: (T) -> Instant): T? {
+            val (behind, planned) = slots.partition(standsBehind)
+            val meant = nearest(planned, now, at)
+            return if (meant != null && at(meant).timeIntervalSince(now) <= DoseTakeRule.pinReach) meant else nearest(behind, now, at) ?: meant
+        }
+
+        private fun <T> nearest(slots: List<T>, now: Instant, at: (T) -> Instant): T? {
             val due = slots.filter { at(it) <= now }.maxByOrNull(at)
             val next = slots.filter { at(it) > now }.minByOrNull(at)
             if (due == null || next == null) return due ?: next
@@ -66,8 +98,8 @@ sealed interface MedicationTapDose {
          * The last moment a take of this dose counts. The server's own word when
          * the row carries it, else its default: four hours, four days for a dose
          * that comes weekly or less often, and never into the time of the next
-         * one. A grace the person set is kept when it is longer, and a snooze
-         * gives the dose its grace again.
+         * one. How long the person wants to be reminded says nothing about it. A
+         * snooze gives the dose its grace again.
          */
         fun takeableUntil(row: MedicationIntake, medication: Medication, timeZone: ZoneId, now: Instant): Instant {
             val at = row.slotAt
@@ -86,8 +118,7 @@ sealed interface MedicationTapDose {
                     if (isSparse) maxOf(it.addingTimeInterval(-24 * hour), minOf(beforeNext, at.addingTimeInterval(4 * hour))) else maxOf(beforeNext, onTimeEnd)
                 }
                 val usual = if (isSparse) at.addingTimeInterval(4 * 24 * hour) else onTimeEnd.addingTimeInterval(3 * hour)
-                val chosen = entry.reminderGraceMinutes?.let { at.addingTimeInterval(it * 60.0) }
-                listOfNotNull(row.doseState?.missedAfter ?: usual.notAfter(limit), chosen?.notAfter(limit)).max()
+                row.doseState?.missedAfter ?: usual.notAfter(limit)
             }.maxOrNull()
             val end = planned ?: row.doseState?.missedAfter ?: at.addingTimeInterval(DoseTakeRule.pinReach)
             val snoozedUntil = row.snoozedUntil?.takeIf { row.status == IntakeStatus.snoozed } ?: return end
@@ -99,7 +130,7 @@ sealed interface MedicationTapDose {
         private fun Instant.notAfter(limit: Instant?): Instant = if (limit == null) this else minOf(this, limit)
 
         /** Whether the server grants a dose of this cadence days instead of hours. */
-        private fun isSparse(cadence: Cadence): Boolean = when (cadence) {
+        internal fun isSparse(cadence: Cadence): Boolean = when (cadence) {
             is Cadence.Weekdays, is Cadence.EveryNWeeks, is Cadence.Monthly, is Cadence.EveryNMonths, is Cadence.Yearly -> true
             is Cadence.Rolling -> cadence.intervalDays >= 2
             is Cadence.Daily, is Cadence.Legacy, is Cadence.Cyclic, is Cadence.OneShot, is Cadence.AsNeeded -> false

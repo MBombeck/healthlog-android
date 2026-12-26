@@ -81,10 +81,11 @@ suspend fun <Result> OutboxQueue.deliver(
     val isTake = op.kind in takeKinds
     val turns = if (isTake) targets else targets + doses
     val isBehindLive = beginTurn(op, targets, turns) || (isTake && doses.any { it in liveTargets })
+    val isBehindWipe = !beginCycleSend(op)
     var isBehindChange = false
     try {
         isBehindChange = isTake && (isBehindLive || changeWaits(doses))
-        val waitsItsTurn = isBehindLive || isBehindChange || op.isAboutUnsentRecord || isBehindWaiting(op, targets)
+        val waitsItsTurn = isBehindLive || isBehindWipe || isBehindChange || op.isAboutUnsentRecord || isBehindWaiting(op, targets)
         liveSendIDs.add(op.id)
         val notesSend = !waitsItsTurn && (op.kind !in resendSafeAtAnyAge || notesSendForUndo(op.kind))
         val row = if (notesSend) op.copy(lastError = OutboxReplayService.unconfirmedMarker(op, now)) else op
@@ -124,6 +125,7 @@ suspend fun <Result> OutboxQueue.deliver(
         }
     } finally {
         liveSendIDs.remove(op.id)
+        endCycleSend(op)
         endTurn(turns)
         // The change it waits for may lie in the queue already, or have ended a moment ago.
         if (isBehindChange) requestReplay()

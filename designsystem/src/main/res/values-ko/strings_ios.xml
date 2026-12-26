@@ -1854,6 +1854,9 @@
     <string name="android_health_running">건강 데이터를 전송하고 있어요</string>
     <string name="android_health_syncapp_text">Android가 물으면 HealthLog로 링크를 열어 주세요. 그런 다음 중복 전송을 막기 위해 HealthLog Sync를 삭제해 주세요.</string>
     <string name="android_health_syncapp_title">HealthLog Sync를 대신해요</string>
+    <string name="android_probe_certificate">이 휴대폰은 서버의 인증서를 신뢰하지 않습니다</string>
+    <string name="android_probe_noanswer">서버가 응답하지 않습니다</string>
+    <string name="android_probe_unknownhost">이 주소에는 서버가 없습니다</string>
     <string name="android_reminders_channel_critical">중요 복용 알람</string>
     <string name="android_reminders_channel_notices">안내</string>
     <string name="android_reminders_locked_title">약 먹을 시간이에요</string>
@@ -1876,6 +1879,8 @@
     <string name="android_reminders_obstacle_ontime">알림이 늦거나 오지 않을 수 있어요.</string>
     <string name="android_reminders_ontime_text">배터리를 아끼기 위해 Android는 앱을 제한해요. 휴대폰이 잠자기 상태일 때도 HealthLog가 정확한 시각에 알릴 수 있도록 허용해 주세요.</string>
     <string name="android_reminders_ontime_title">제시간에 알림</string>
+    <string name="android_reminders_unreadable_body">이 휴대전화에서 복용 알림을 읽지 못했어요. 앱을 열면 다시 설정돼요.</string>
+    <string name="android_reminders_unreadable_title">복용 알림을 확인해 주세요</string>
     <string name="applock_prompt_fallback">암호 사용</string>
     <string name="applock_prompt_reason">HealthLog 잠금 해제</string>
     <string name="appstore_disclaimer_card_subtitle">사용 전에 꼭 읽어 주세요.</string>
@@ -3272,7 +3277,7 @@
     <string name="hrvbalance_short_high">높음</string>
     <string name="hrvbalance_short_low">낮음</string>
     <string name="t_https_is_added_automatically_a0a9">https://는 자동으로 붙어요.</string>
-    <string name="t_https_is_added_automatically_self_signed_75bd">https://는 자동으로 붙어요. 자체 서명 인증서는 현재 지원하지 않아요.</string>
+    <string name="t_https_is_added_automatically_self_signed_75bd">https://는 자동으로 붙어요. 자체 인증 기관을 쓴다면 먼저 Android 설정에서 설치하세요.</string>
     <string name="t_ios_asks_for_this_permission_only_once_p_1543">iOS는 이 권한을 설치할 때마다 한 번만 물어봐요.</string>
     <string name="t_ios_hasn_t_delivered_anything_yet_c841">iOS가 아직 아무것도 전달하지 않았어요.</string>
     <string name="t_ios_is_not_showing_banners_right_now_re_2477">지금은 Android가 HealthLog 알림을 표시하지 않아요.</string>
@@ -4744,6 +4749,8 @@
     <string name="med_dose_action_snooze">나중에 알림 (%1$s분)</string>
     <string name="med_dose_action_take">복용</string>
     <string name="med_dose_action_undo">실행 취소</string>
+    <string name="med_dose_amount_byplan">용량은 계획 참고</string>
+    <string name="med_dose_amount_other">다른 용량, 계획 참고</string>
     <string name="med_dose_form_title">복용 기록</string>
     <string name="med_dose_state_due">복용 시간</string>
     <string name="med_dose_state_missed">놓침</string>
@@ -6651,11 +6658,13 @@
     <string name="settings_cycle_optin_label">생리 주기 기록 사용</string>
     <string name="settings_cycle_optin_offer_confirm">생리 주기 기록 켜기</string>
     <string name="settings_cycle_optin_offer_title">생리 주기 기록을 켤까요?</string>
-    <string name="settings_cycle_purge_confirm_message">모든 생리 기간, 일별 기록, 예측, 사용자 지정 증상이 서버에서 삭제돼요. Apple Health의 데이터에는 영향이 없어요. 이 작업은 되돌릴 수 없어요.</string>
+    <string name="settings_cycle_purge_confirm_message">모든 생리 기간, 일별 기록, 예측, 사용자 지정 증상이 서버에서 삭제돼요. Health Connect의 데이터에는 영향이 없어요. 이 작업은 되돌릴 수 없어요.</string>
     <string name="settings_cycle_purge_confirm_title">생리 주기 데이터를 모두 삭제할까요?</string>
     <string name="settings_cycle_purge_done">생리 주기 데이터를 삭제했어요.</string>
     <string name="settings_cycle_purge_failed">삭제하지 못했어요. 다시 시도해 주세요.</string>
+    <string name="settings_cycle_purge_keep">대기 중인 기록 유지</string>
     <string name="settings_cycle_purge_title">생리 주기 데이터 모두 삭제</string>
+    <string name="settings_cycle_purge_unsettled">서버가 응답하지 않아 주기 데이터가 삭제되었는지 확실하지 않아요. 이 휴대폰에서 대기 중인 이전 기록은 그때까지 전송되지 않아요. 다시 삭제하거나 해당 기록을 유지하세요.</string>
     <string name="settings_dashboard_asks_alwaysshown">지난 복용과 서버에 관한 질문은 항상 표시됩니다.</string>
     <string name="settings_dashboard_asks_kind_featureoffer">기능</string>
     <string name="settings_dashboard_asks_kind_sleeprating">수면 평가</string>
@@ -6905,6 +6914,7 @@
     <string name="settings_licenses_sourcecode">소스 코드</string>
     <string name="settings_licenses_text">라이선스 전문</string>
     <string name="settings_localreport_title">진료용 리포트(로컬)</string>
+    <string name="settings_mcp_error_maybecreated">토큰이 이미 만들어졌을 수 있어요. 목록을 확인해 주세요.</string>
     <string name="settings_mcp_scope_body">측정값, 검사 결과, 약 정보예요. 직접 더 허용하지 않는 한 읽기 전용이에요.</string>
     <string name="settings_modules_imaging_subtitle">MRI, CT, 엑스레이, 초음파 검사와 판독지, 영상을 함께 보관해요</string>
     <string name="settings_modules_mcp_subtitle">외부 어시스턴트가 MCP로 내 기록을 읽을 수 있게 해요.</string>
@@ -7149,6 +7159,7 @@
     <string name="share_protected_badge">암호로 보호됨</string>
     <string name="share_qr_caption">또는 의사에게 이 코드를 스캔하게 하세요. 링크와 암호가 함께 들어 있어요.</string>
     <string name="sharelink_error_forbiddenleaf">선택한 항목 중 일부는 공유 링크로 공유할 수 없어요(예: 보험 정보). 선택에서 빼고 다시 시도해 주세요.</string>
+    <string name="sharelink_error_maybecreated">링크가 이미 만들어졌을 수 있어요. 목록을 확인해 주세요.</string>
     <string name="sharelink_error_selectionrejected">서버가 선택한 항목을 거부했어요. 선택 화면을 다시 열어(목록을 새로 불러와요) 다시 골라 주세요.</string>
     <string name="sharelink_remint_body">이전 링크는 해지된 상태로 남으며 복원할 수 없어요. 여기서는 새 토큰과 새 암호로 새 링크를 만들어요. 의료진에게 둘 다 다시 전달해야 해요. 이전 선택을 더 이상 읽을 수 없어서 공유할 항목도 다시 골라야 해요.</string>
     <string name="sharelink_retired_action">새 링크 만들기</string>

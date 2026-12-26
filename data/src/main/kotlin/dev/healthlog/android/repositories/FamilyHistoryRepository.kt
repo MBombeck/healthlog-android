@@ -62,13 +62,14 @@ class FamilyHistoryRepository(
         val key = IdempotencyKey()
         return writeAhead(OutboxKind.deleteFamilyHistory, RecordsPayloads.DeleteFamilyHistory(id), key, clientEntityId = id, hold = hold) {
             val deleted = api.send(APIRequest.delete<DeleteRecordResult>("/api/family-history/$id", idempotencyKey = key)).deleted
-            invalidate(listOf(CacheKey.FamilyHistory))
+            swr?.dropEntries(listOf(id), from = listOf(CacheKey.FamilyHistory))
             deleted
         }
     }
 
     suspend fun replayDelete(id: String, idempotencyKey: String) {
         api.send(APIRequest.delete<DeleteRecordResult>("/api/family-history/$id", idempotencyKey = IdempotencyKey(idempotencyKey)))
+        swr?.dropEntries(listOf(id), from = listOf(CacheKey.FamilyHistory))
     }
 
     private suspend fun invalidate(keys: List<CacheKey>) {
@@ -90,6 +91,6 @@ class FamilyHistoryRepository(
 
     companion object {
         /** Gone already, or somebody else's. */
-        fun isNotFound(error: Throwable): Boolean = error is HLError.Server && error.status == 404
+        fun isNotFound(error: Throwable): Boolean = error is HLError.Server && error.refuses(404)
     }
 }

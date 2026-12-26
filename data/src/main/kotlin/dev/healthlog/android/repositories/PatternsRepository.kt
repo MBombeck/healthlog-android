@@ -19,7 +19,7 @@ class PatternsRepository(private val api: APIClientProtocol) {
     } catch (_: HLError.ModuleDisabled) {
         null
     } catch (error: HLError.Server) {
-        if (error.status == 404 || (error.status == 403 && error.code == "module.disabled")) null else throw error
+        if (error.hasNoRoute || (error.status == 403 && error.code == "module.disabled")) null else throw error
     }
 
     suspend fun setDismissed(dismissed: Boolean, patternId: String): CorrelationPatternDismissal =

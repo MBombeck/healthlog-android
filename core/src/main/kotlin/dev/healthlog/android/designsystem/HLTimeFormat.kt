@@ -37,7 +37,7 @@ enum class HLTimeFormat(override val rawValue: String) : RawRepresentable {
             twentyFourHour -> localeForcing("h23")
         }
 
-    fun formatTime(date: Instant): String = shortTime(date, locale = formattingLocale, timeZone = HLClock.zone())
+    fun formatTime(date: Instant, zone: ZoneId = HLClock.zone()): String = shortTime(date, locale = formattingLocale, timeZone = zone)
 
     companion object {
         const val defaultsKey = "hl.settings.timeFormat"
@@ -58,7 +58,7 @@ enum class HLTimeFormat(override val rawValue: String) : RawRepresentable {
         fun timeWithSeconds(date: Instant, defaults: UserDefaults): String =
             timeWithSeconds(date, locale = current(defaults).formattingLocale, timeZone = HLClock.zone())
 
-        fun time(date: Instant, defaults: UserDefaults): String = current(defaults).formatTime(date)
+        fun time(date: Instant, defaults: UserDefaults, zone: ZoneId = HLClock.zone()): String = current(defaults).formatTime(date, zone)
 
         /** Seconds as "1 Std. 20 Min.", rounded to the minute. A full hour has no minutes, less than a minute is none. */
         fun duration(interval: Double, locale: Locale = Locale.getDefault()): String =

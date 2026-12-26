@@ -176,9 +176,10 @@ private suspend fun MedicationsStore.intakeIsGoneFromToday(
     bumpMutationGeneration()
     forgetTake(takenBack, slotAt = takenBack.slotAt)
     if (isLatest) {
+        keepDayBefore()
         // Own writes that still wait stay on the page.
         todayIntakes = MedicationsStore.foldingResolvedDoses(
-            resolvedDoseLedger.read(), into = fresh, asOf = MedicationsStore.ledgerCutoff(HLClock.now()), listAsOf = null, reopenings = resolvedDoseLedger.reopenings(),
+            knownDoses(), into = fresh, asOf = MedicationsStore.ledgerCutoff(HLClock.now()), listAsOf = null, reopenings = resolvedDoseLedger.reopenings(),
         )
         contract.todayListDay = accountDayKey
     } else {

@@ -130,7 +130,15 @@ class McpStore(
         } catch (cancellation: CancellationException) {
             throw cancellation
         } catch (err: HLError) {
-            error = if (stepUp.requestIfProofRefusal(err)) StepUpRetry.requiredMessage else err.userFacingDescription
+            error = if (stepUp.requestIfProofRefusal(err)) {
+                StepUpRetry.requiredMessage
+            } else if (err.leavesOpenWhetherItArrived) {
+                // Nobody has seen it. In the list it can be revoked.
+                tokens = tryOrNull { repo.listTokensAtOnce() } ?: tokens
+                localized("settings.mcp.error.maybeCreated")
+            } else {
+                err.userFacingDescription
+            }
         } catch (_: Exception) {
             error = localized("Couldn't create the token. Please try again.")
         } finally {

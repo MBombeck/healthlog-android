@@ -216,6 +216,14 @@ internal suspend fun MedicationsRepository.noteTakeHeld(already: MedicationAlrea
     OwnDoseWrite.announce(OwnDoseWrite.Dose(medicationId = medicationId, slots = listOf(slotAt), taken = true))
 }
 
+/** The extra doses that wait to be sent, by medication, with the time they were taken. */
+internal suspend fun MedicationsRepository.waitingExtraTakes(): List<Pair<String, Instant>> {
+    val owner = outbox.currentOwnerProvider()
+    return outbox.snapshot().filter { it.kind == OutboxKind.logMedicationIntake && !it.delivered && it.ownerUserID == owner }
+        .mapNotNull { op -> tryOrNull { OutboxQueue.Payloads.decode<OutboxQueue.Payloads.LogMedicationIntake>(op.payload) } }
+        .filter { it.body.extraDose == true && !it.body.skipped }
+        .mapNotNull { waiting -> waiting.body.takenAt?.let { waiting.medicationId to it } }
+}
 /**
  * The doses that wait and the notes about them belong together. The process may
  * have ended between the two: then a dose that waits would show as open, and
@@ -259,8 +267,17 @@ suspend fun MedicationsRepository.settleOwnDose(
  * connection has perhaps taken a second dose, and whoever skipped it should know
  * that it counts as taken: the pass hands it to the notifier.
  */
-suspend fun MedicationsRepository.replayReminderIntake(entry: MedicationsRepository.BulkIntakeEntry, idempotencyKey: String) {
+suspend fun MedicationsRepository.replayReminderIntake(
+    entry: MedicationsRepository.BulkIntakeEntry,
+    idempotencyKey: String,
+    /** See [lookAfterTheWait]. */
+    looksFirst: Boolean = false,
+) {
     try {
+        val slot = entry.forceSlotInstant ?: entry.scheduledFor
+        if (looksFirst && lookAfterTheWait(entry.medicationId, slot, entry.takenAt, entry.skipped, writeKey = idempotencyKey) != null) {
+            return noteOwnDose(entry, answered = IntakeAnsweredSlot.Unstated, writeKey = idempotencyKey, awaitsUpload = false)
+        }
         val receipt = postBulkIntakeInternal(listOf(entry), IdempotencyKey(idempotencyKey))
         // It was noted on the slot it named. The answer has the last word.
         noteOwnDose(entry, answered = receipt?.slot ?: IntakeAnsweredSlot.Unstated, writeKey = idempotencyKey, awaitsUpload = false)
@@ -322,7 +339,7 @@ internal suspend fun MedicationsRepository.lookBeforeWriting(
 }
 
 /** Seconds. The widest reach of a slot on the server is half its window. */
-private const val halfADay = 12.0 * 60 * 60
+internal const val halfADay = 12.0 * 60 * 60
 
 /** Empty for a medication taken as needed. */
 private suspend fun MedicationsRepository.plannedTimes(medicationId: String): Set<TimeOfDay> =
@@ -386,18 +403,29 @@ private suspend fun MedicationsRepository.postBulkIntakeInternal(
     idempotencyKey: IdempotencyKey,
 ): ReminderIntakeReceipt? {
     val entry = entries.first()
+    return sendingOverSkip(entry.medicationId, entry.forceSlotInstant ?: entry.scheduledFor, idempotencyKey) {
+        sendBulkIntake(entries, writeKey = idempotencyKey, requestKey = it)
+    }
+}
+
+private suspend fun MedicationsRepository.sendBulkIntake(
+    entries: List<MedicationsRepository.BulkIntakeEntry>,
+    writeKey: IdempotencyKey,
+    requestKey: IdempotencyKey,
+): ReminderIntakeReceipt? {
+    val entry = entries.first()
     val pin = lookBeforeWriting(
-        entry.medicationId, entry.forceSlotInstant ?: entry.scheduledFor, entry.takenAt, entry.skipped, writeKey = idempotencyKey.raw,
+        entry.medicationId, entry.forceSlotInstant ?: entry.scheduledFor, entry.takenAt, entry.skipped, writeKey = writeKey.raw,
     )
-    val body = BulkIntakeBody(if (pin == null) entries else listOf(entry.copy(forceSlotInstant = pin)) + entries.drop(1))
+    val body = BulkIntakeBody((if (pin == null) entries else listOf(entry.copy(forceSlotInstant = pin)) + entries.drop(1)).map { asNamedByServer(it) })
     val response = api.send(
-        APIRequest.post<BulkIntakeResponse, _>("/api/medications/intake/bulk", body, idempotencyKey = idempotencyKey),
+        APIRequest.post<BulkIntakeResponse, _>("/api/medications/intake/bulk", body, idempotencyKey = requestKey),
     )
     val first = response.entries.firstOrNull() ?: return null
     alreadyTaken(first)?.let { throw it.about(entry.scheduledFor, entry.skipped) }
     if (first.status == "skipped") {
         if (first.reason == MedicationAlreadyTaken.pinOccupiedReason) {
-            // Without a time it is a skip that holds the slot. iOS calls that taken as well; here it is said as what it is.
+            // Without a time it is a skip that holds the slot, see [sendingOverSkip].
             val takenAt = first.takenAt?.let { IntakeAnsweredSlot.parse(it) }
                 ?: throw HLError.Server(422, IntakeWriteRefusal.forceSlotOccupiedCode, MedicationAlreadyTaken.pinOccupiedReason)
             throw MedicationAlreadyTaken(takenAt = takenAt, source = first.takenVia, slot = first.slot)
@@ -411,7 +439,7 @@ private suspend fun MedicationsRepository.postBulkIntakeInternal(
         throw HLError.Server(422, code, first.reason ?: "intake_rejected")
     }
     val receipt = ReminderIntakeReceipt(rowID = first.rowID, syncVersion = first.rowSyncVersion, slot = first.slot)
-    if (entry.skipped) refuseStraySkip(entry.medicationId, named = entry.scheduledFor, receipt, writeKey = idempotencyKey.raw)
+    if (entry.skipped) refuseStraySkip(entry.medicationId, named = entry.scheduledFor, receipt, writeKey = writeKey.raw)
     return receipt
 }
 

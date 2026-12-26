@@ -1854,6 +1854,9 @@
     <string name="android_health_running">Данные о здоровье загружаются</string>
     <string name="android_health_syncapp_text">Если Android спросит, откройте ссылку в HealthLog. Затем удалите HealthLog Sync, чтобы ничего не отправлялось дважды.</string>
     <string name="android_health_syncapp_title">Заменяет HealthLog Sync</string>
+    <string name="android_probe_certificate">телефон не доверяет сертификату сервера</string>
+    <string name="android_probe_noanswer">сервер не отвечает</string>
+    <string name="android_probe_unknownhost">по этому адресу нет сервера</string>
     <string name="android_reminders_channel_critical">Будильник для критически важных лекарств</string>
     <string name="android_reminders_channel_notices">Сообщения</string>
     <string name="android_reminders_locked_title">Время принять лекарство</string>
@@ -1876,6 +1879,8 @@
     <string name="android_reminders_obstacle_ontime">Напоминания могут прийти с опозданием или не прийти вовсе.</string>
     <string name="android_reminders_ontime_text">Чтобы экономить батарею, Android сдерживает приложения. Разрешите HealthLog напоминать с точностью до минуты, даже когда телефон спит.</string>
     <string name="android_reminders_ontime_title">Напоминания вовремя</string>
+    <string name="android_reminders_unreadable_body">Телефон не смог прочитать напоминания о лекарствах. Откройте приложение, и они будут установлены заново.</string>
+    <string name="android_reminders_unreadable_title">Проверьте напоминания</string>
     <string name="applock_prompt_fallback">Использовать код-пароль</string>
     <string name="applock_prompt_reason">Разблокировать HealthLog</string>
     <string name="appstore_disclaimer_card_subtitle">Прочитайте перед использованием.</string>
@@ -3272,7 +3277,7 @@
     <string name="hrvbalance_short_high">Высокая</string>
     <string name="hrvbalance_short_low">Низкая</string>
     <string name="t_https_is_added_automatically_a0a9">https:// добавляется автоматически.</string>
-    <string name="t_https_is_added_automatically_self_signed_75bd">https:// добавляется автоматически. Самоподписанные сертификаты пока не поддерживаются.</string>
+    <string name="t_https_is_added_automatically_self_signed_75bd">https:// добавляется автоматически. Собственный центр сертификации сначала установите в настройках Android.</string>
     <string name="t_ios_asks_for_this_permission_only_once_p_1543">iOS запрашивает это разрешение только один раз при установке.</string>
     <string name="t_ios_hasn_t_delivered_anything_yet_c841">iOS пока ничего не прислал.</string>
     <string name="t_ios_is_not_showing_banners_right_now_re_2477">Сейчас Android ничего не показывает от HealthLog.</string>
@@ -4744,6 +4749,8 @@
     <string name="med_dose_action_snooze">Напомнить позже (%1$s мин)</string>
     <string name="med_dose_action_take">Принять</string>
     <string name="med_dose_action_undo">Отменить</string>
+    <string name="med_dose_amount_byplan">количество: см. план</string>
+    <string name="med_dose_amount_other">другое количество, см. план</string>
     <string name="med_dose_form_title">Записать приём</string>
     <string name="med_dose_state_due">Срок</string>
     <string name="med_dose_state_missed">Не принято</string>
@@ -6651,11 +6658,13 @@
     <string name="settings_cycle_optin_label">Включить отслеживание цикла</string>
     <string name="settings_cycle_optin_offer_confirm">Включить отслеживание цикла</string>
     <string name="settings_cycle_optin_offer_title">Включить отслеживание цикла?</string>
-    <string name="settings_cycle_purge_confirm_message">Удаляет с вашего сервера все менструации, записи по дням, прогнозы и пользовательские симптомы. Данные в Apple Health не затрагиваются. Отменить это нельзя.</string>
+    <string name="settings_cycle_purge_confirm_message">Удаляет с вашего сервера все менструации, записи по дням, прогнозы и пользовательские симптомы. Данные в Health Connect не затрагиваются. Отменить это нельзя.</string>
     <string name="settings_cycle_purge_confirm_title">Удалить все данные о цикле?</string>
     <string name="settings_cycle_purge_done">Данные о цикле удалены.</string>
     <string name="settings_cycle_purge_failed">Не удалось удалить. Попробуйте ещё раз.</string>
+    <string name="settings_cycle_purge_keep">Сохранить ожидающие записи</string>
     <string name="settings_cycle_purge_title">Удалить все данные о цикле</string>
+    <string name="settings_cycle_purge_unsettled">Сервер не ответил, поэтому неизвестно, удалены ли данные о цикле. Более ранние записи, ожидающие отправки на этом телефоне, пока не отправляются. Удалите ещё раз или сохраните эти записи.</string>
     <string name="settings_dashboard_asks_alwaysshown">Просроченные дозы и вопросы к серверу показываются всегда.</string>
     <string name="settings_dashboard_asks_kind_featureoffer">Возможности</string>
     <string name="settings_dashboard_asks_kind_sleeprating">Оценка сна</string>
@@ -6905,6 +6914,7 @@
     <string name="settings_licenses_sourcecode">Исходный код</string>
     <string name="settings_licenses_text">Текст лицензии</string>
     <string name="settings_localreport_title">Отчёт для врача (локально)</string>
+    <string name="settings_mcp_error_maybecreated">Возможно, токен уже создан. Проверьте список.</string>
     <string name="settings_mcp_scope_body">Ваши измерения, результаты анализов и лекарства, только для чтения, если вы явно не разрешите больше.</string>
     <string name="settings_modules_imaging_subtitle">МРТ, КТ, рентген и УЗИ с заключениями и снимками</string>
     <string name="settings_modules_mcp_subtitle">Разрешить внешнему помощнику читать вашу карту через MCP.</string>
@@ -7149,6 +7159,7 @@
     <string name="share_protected_badge">Защищено кодовой фразой</string>
     <string name="share_qr_caption">Или пусть врач отсканирует этот код. В нём есть ссылка и кодовая фраза.</string>
     <string name="sharelink_error_forbiddenleaf">Одним из выбранных разделов нельзя поделиться через ссылку общего доступа (например, данными страхования). Уберите его из выбора и попробуйте ещё раз.</string>
+    <string name="sharelink_error_maybecreated">Возможно, ссылка уже создана. Проверьте список.</string>
     <string name="sharelink_error_selectionrejected">Сервер отклонил выбранные разделы. Откройте выбор заново (список перезагрузится) и выберите ещё раз.</string>
     <string name="sharelink_remint_body">Старая ссылка остаётся отозванной, и восстановить её нельзя. Здесь вы создаёте новую ссылку с новым токеном и новой кодовой фразой. Врачу снова понадобятся обе. Разделы тоже придётся выбрать заново, потому что прежний выбор больше не читается.</string>
     <string name="sharelink_retired_action">Создать новую ссылку</string>

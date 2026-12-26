@@ -17,13 +17,5 @@ object MoodCopy {
 
     /** One of the five pictures `Mood1` to `Mood5`. */
     fun iconName(`for`: Int): String = "Mood${`for`.coerceIn(1, 5)}"
-
-    /** Says where on the scale it is, not only the word. */
-    fun accessibilityLabel(`for`: Int): String = when (`for`.coerceIn(1, 5)) {
-        1 -> localized("Very bad")
-        2 -> localized("Bad")
-        3 -> localized("Neutral")
-        4 -> localized("Good")
-        else -> localized("Very good")
-    }
 }
+// omitted: accessibilityLabel: read out is the word that stands there, or nobody finds the button by its name

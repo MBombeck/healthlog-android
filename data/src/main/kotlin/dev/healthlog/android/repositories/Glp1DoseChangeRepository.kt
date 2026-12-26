@@ -43,7 +43,7 @@ class Glp1DoseChangeRepository(
         try {
             api.send(APIRequest.delete<MedicationMutationAck>("/api/medications/$medicationID/glp1/dose-changes/$doseChangeID"))
         } catch (error: HLError.Server) {
-            if (error.status != 404) throw error
+            if (!error.refuses(404)) throw error
         }
     }
 

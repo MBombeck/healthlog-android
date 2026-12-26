@@ -38,14 +38,13 @@ data class Calendar(val timeZone: ZoneId) {
     fun isDate(date: Instant, inSameDayAs: Instant): Boolean = day(date) == day(inSameDayAs)
 
     /**
-     * `date(bySettingHour:minute:second:of:)`. A time the clocks skip becomes
-     * the end of the gap, a time that comes twice the first of the two.
+     * The moment the clock shows this time on the day of [of], everywhere in the
+     * app and on the server: a time that comes twice is the first of the two, a
+     * time the clocks skip moves on by the gap, so 02:30 in Berlin in March is
+     * 03:30. Foundation's `date(bySettingHour:minute:second:of:)` says 03:00.
      */
-    fun dateBySettingTime(hour: Int, minute: Int, of: Instant): Instant {
-        val local = day(of).atTime(LocalTime.of(hour, minute))
-        val gap = timeZone.rules.getTransition(local)?.takeIf { it.isGap }
-        return gap?.instant ?: local.atZone(timeZone).toInstant()
-    }
+    fun dateBySettingTime(hour: Int, minute: Int, of: Instant): Instant =
+        day(of).atTime(LocalTime.of(hour, minute)).atZone(timeZone).toInstant()
 
     /** `date(from:)` for a day alone: its first moment. Components beyond their range count on. */
     fun date(year: Int, month: Int, day: Int): Instant = lenientDay(year, month, day).atStartOfDay(timeZone).toInstant()

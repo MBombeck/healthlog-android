@@ -499,7 +499,7 @@ object VisitErrorWording {
             if (`for`.code == "encounter.practitioner-not-found") return localized("practitioners.notFound")
             VisitQuestionRefusal.of(`for`)?.let { return sentence(it) }
             if (VisitsRepository.isVisitNotFound(`for`)) return localized("visits.notFound")
-            if (`for`.status == 404 || `for`.status == 422 || `for`.status == 409) return localized(fallback)
+            if (`for`.refuses(404, 422, 409)) return localized(fallback)
         }
         return HLError.userFacingText(`for`)
     }

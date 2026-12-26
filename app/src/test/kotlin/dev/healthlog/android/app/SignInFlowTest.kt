@@ -32,12 +32,14 @@ import dev.healthlog.android.services.NetworkPath
 import dev.healthlog.android.stores.AppContainer
 import dev.healthlog.android.stores.AppRouter
 import dev.healthlog.android.stores.AuthStore
+import dev.healthlog.android.stores.connectHealthSync
 import dev.healthlog.android.util.AppEnvironment
 import dev.healthlog.android.util.Bundle
 import dev.healthlog.android.util.HLClock
 import dev.healthlog.android.util.InMemoryUserDefaults
 import dev.healthlog.android.util.LocaleFormats
 import java.util.concurrent.CopyOnWriteArrayList
+import java.util.concurrent.TimeUnit
 import mockwebserver3.Dispatcher
 import mockwebserver3.MockResponse
 import mockwebserver3.MockWebServer
@@ -87,6 +89,9 @@ class SignInFlowTest {
     @Volatile
     private var lookupFails = false
 
+    @Volatile
+    private var versionDelay = 0L
+
     @Before
     fun start() {
         LocaleFormats.current = IcuFormats
@@ -131,7 +136,10 @@ class SignInFlowTest {
             acknowledged = true
             data("""{"acknowledgedVersion":"2026-06-18"}""")
         }
-        "/api/version" -> data("""{"version":"1.50.2","features":[]}""")
+        "/api/version" -> data("""{"version":"1.50.2","features":[]}""").newBuilder().headersDelay(versionDelay, TimeUnit.MILLISECONDS).build()
+        "/api/dashboard/summary" -> data(
+            """{"greeting":{"salutation":"Hallo","date":"2026-12-25T18:00:00.000Z"},"compliance":{"scheduledToday":0,"takenToday":0},"metrics":[]}""",
+        )
         "/api/user/profile" -> data("""{"username":"anna","displayName":"Anna"}""")
         "/api/medications", "/api/medications/intake" -> data("[]")
         "/api/dashboard/summary" -> data(
@@ -154,8 +162,9 @@ class SignInFlowTest {
         )
     }
 
-    private fun open(lockByDefault: Boolean = true): AppContainer {
+    private fun open(lockByDefault: Boolean = true, prepare: (AppContainer) -> Unit = {}): AppContainer {
         val container = container(lockByDefault)
+        prepare(container)
         container.activateStoredSession()
         compose.setContent { HLEnvironment { RootView(container) } }
         return container
@@ -211,8 +220,8 @@ class SignInFlowTest {
         waitFor("house")
         assertTrue("$asked", "POST /api/onboarding/disclaimer" in asked)
 
-        // The medications come from the server without anybody asking for the page.
-        compose.waitUntil("$asked", 20_000) { "GET /api/medications" in asked }
+        // The medications and the summary come from the server without anybody asking for a page.
+        compose.waitUntil("$asked", 20_000) { "GET /api/medications" in asked && "GET /api/dashboard/summary" in asked }
 
         // Each tab keeps its place; a second tap leads back to its root.
         tap("ellipsis")
@@ -252,6 +261,21 @@ class SignInFlowTest {
         assertNull(keychain.getString(KeychainKey.refreshToken))
         assertEquals(AppRouter.TabIdentifier.home, container.appRouter.selectedTab)
         assertTrue(container.appRouter.morePath.isEmpty())
+    }
+
+    /** The page of Health Connect stood there before the server had said what it can do, and its button could only fail. */
+    @Test
+    fun `a server that cannot connect a phone does not lead to the page of Health Connect`() {
+        acknowledged = true
+        versionDelay = 500
+        val phone = HealthConnectionTest.Phone()
+        open { it.connectHealthSync(phone) }
+        enterAddress()
+        type("Email", "anna@example.org")
+        type("Password", "correct horse")
+        tap("onboarding.passwordLoginCTA")
+        waitFor("house")
+        assertTrue("${phone.calls}", phone.calls.isEmpty())
     }
 
     @Test
@@ -317,7 +341,7 @@ class SignInFlowTest {
         assertNull("once is enough", application.nextStartedActivity)
     }
 
-    /** The first contact alone is not all: what the start page read ends the wait as well. */
+    /** Until somebody pulled a page down it stood there for good: nothing else ended the wait. */
     @Test
     fun `the note of the first sync goes once the start page was read`() {
         defaults.removeObject(forKey = FirstLoginSyncBanner.completedDefaultsKey)
@@ -332,6 +356,8 @@ class SignInFlowTest {
             ShadowLooper.idleMainLooper()
         }
         assertTrue("$asked", defaults.bool(forKey = FirstLoginSyncBanner.completedDefaultsKey))
+        compose.waitUntil(10_000) { compose.onAllNodesWithTag("sync.firstLogin.done").fetchSemanticsNodes().isEmpty() }
+        assertTrue(compose.onAllNodesWithTag("sync.firstLogin.banner").fetchSemanticsNodes().isEmpty())
     }
 
     /** This phone has no lock of its own, so the way out is to sign out. */

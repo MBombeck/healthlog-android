@@ -31,9 +31,11 @@ import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.hapticfeedback.HapticFeedbackType
 import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.semantics.LiveRegionMode
 import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.heading
+import androidx.compose.ui.semantics.liveRegion
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.semantics.stateDescription
 import androidx.compose.ui.text.input.KeyboardCapitalization
@@ -276,8 +278,12 @@ fun MoodScreen(store: MoodStore, catalog: MoodTagCatalogStore, management: MoodT
         isDirty = state.holdsAnnotation,
         isBusy = state.isCommitting,
     ) {
-        HlErrorBannerOverlay(store.error, retry = { Task { store.load() } }) {
-            HLPage { state.PickerHero(management, dismiss) }
+        // iOS 1.8.0 says "Offline" in red here and not that the entry is kept.
+        HlErrorBannerOverlay(store.error.takeUnless { store.isEntryWaiting }, retry = { Task { store.load() } }) {
+            HLPage {
+                if (store.isEntryWaiting) Text(localizedString("medication.quick_mark.queued"), HLTextRole.prose, Modifier.semantics { liveRegion = LiveRegionMode.Polite })
+                state.PickerHero(management, dismiss)
+            }
         }
     }
 
@@ -336,7 +342,7 @@ private fun MoodScreenState.MoodIconButton(value: Int, stacked: Boolean, modifie
     Button(
         { Task { record(score = value) } },
         modifier.testTag("mood.face.$value").semantics {
-            contentDescription = MoodCopy.accessibilityLabel(value)
+            contentDescription = MoodCopy.scoreLabel(value)
             stateDescription = spokenValue
         },
         enabled = !saveGate.isSaving,

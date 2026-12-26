@@ -1854,6 +1854,9 @@
     <string name="android_health_running">Health data is on its way</string>
     <string name="android_health_syncapp_text">If Android asks, open the link with HealthLog. Then remove HealthLog Sync, so nothing is sent twice.</string>
     <string name="android_health_syncapp_title">Takes over from HealthLog Sync</string>
+    <string name="android_probe_certificate">this phone does not trust the certificate of the server</string>
+    <string name="android_probe_noanswer">the server does not answer</string>
+    <string name="android_probe_unknownhost">there is no server at this address</string>
     <string name="android_reminders_channel_critical">Critical medication alarm</string>
     <string name="android_reminders_channel_notices">Notices</string>
     <string name="android_reminders_locked_title">Time for your medication</string>
@@ -1876,6 +1879,8 @@
     <string name="android_reminders_obstacle_ontime">Reminders may come late or not at all.</string>
     <string name="android_reminders_ontime_text">To save battery, Android holds apps back. Allow HealthLog to remind you at the exact minute, also while the phone sleeps.</string>
     <string name="android_reminders_ontime_title">Reminders on time</string>
+    <string name="android_reminders_unreadable_body">This phone could not read its medication reminders. Open the app and they are set again.</string>
+    <string name="android_reminders_unreadable_title">Check your reminders</string>
     <string name="applock_prompt_fallback">Use Passcode</string>
     <string name="applock_prompt_reason">Unlock HealthLog</string>
     <string name="appstore_disclaimer_card_subtitle">Please read before use.</string>
@@ -3272,7 +3277,7 @@
     <string name="hrvbalance_short_high">High</string>
     <string name="hrvbalance_short_low">Low</string>
     <string name="t_https_is_added_automatically_a0a9">https:// is added automatically.</string>
-    <string name="t_https_is_added_automatically_self_signed_75bd">https:// is added automatically. Self-signed certificates are currently not supported.</string>
+    <string name="t_https_is_added_automatically_self_signed_75bd">https:// is added automatically. Install your own certificate authority in the Android settings first.</string>
     <string name="t_ios_asks_for_this_permission_only_once_p_1543">iOS asks for this permission only once per install.</string>
     <string name="t_ios_hasn_t_delivered_anything_yet_c841">iOS hasn\'t delivered anything yet.</string>
     <string name="t_ios_is_not_showing_banners_right_now_re_2477">Android shows nothing from HealthLog right now.</string>
@@ -4744,6 +4749,8 @@
     <string name="med_dose_action_snooze">Remind me later (%1$s min)</string>
     <string name="med_dose_action_take">Take</string>
     <string name="med_dose_action_undo">Undo</string>
+    <string name="med_dose_amount_byplan">amount: see plan</string>
+    <string name="med_dose_amount_other">different amount, see plan</string>
     <string name="med_dose_form_title">Log intake</string>
     <string name="med_dose_state_due">Due</string>
     <string name="med_dose_state_missed">Missed</string>
@@ -6651,11 +6658,13 @@
     <string name="settings_cycle_optin_label">Enable cycle tracking</string>
     <string name="settings_cycle_optin_offer_confirm">Turn on cycle tracking</string>
     <string name="settings_cycle_optin_offer_title">Turn on cycle tracking?</string>
-    <string name="settings_cycle_purge_confirm_message">Removes every period, day log, prediction, and custom symptom from your server. Data in Apple Health is not affected. This cannot be undone.</string>
+    <string name="settings_cycle_purge_confirm_message">Removes every period, day log, prediction, and custom symptom from your server. Data in Health Connect is not affected. This cannot be undone.</string>
     <string name="settings_cycle_purge_confirm_title">Delete all cycle data?</string>
     <string name="settings_cycle_purge_done">Cycle data deleted.</string>
     <string name="settings_cycle_purge_failed">Could not delete. Please try again.</string>
+    <string name="settings_cycle_purge_keep">Keep waiting entries</string>
     <string name="settings_cycle_purge_title">Delete all cycle data</string>
+    <string name="settings_cycle_purge_unsettled">The server did not answer, so it is not certain that your cycle data is deleted. Older entries still waiting on this phone are held back until then. Delete again, or keep those entries.</string>
     <string name="settings_dashboard_asks_alwaysshown">Overdue doses and questions about the server always show.</string>
     <string name="settings_dashboard_asks_kind_featureoffer">Features</string>
     <string name="settings_dashboard_asks_kind_sleeprating">Sleep rating</string>
@@ -6905,6 +6914,7 @@
     <string name="settings_licenses_sourcecode">Source code</string>
     <string name="settings_licenses_text">License text</string>
     <string name="settings_localreport_title">Doctor report (local)</string>
+    <string name="settings_mcp_error_maybecreated">A token may have been created already. Check the list.</string>
     <string name="settings_mcp_scope_body">Your measurements, labs and medications, read-only unless you explicitly allow more.</string>
     <string name="settings_modules_imaging_subtitle">MRI, CT, X-ray and ultrasound exams with their reports and images</string>
     <string name="settings_modules_mcp_subtitle">Let an external assistant read your record over MCP.</string>
@@ -7149,6 +7159,7 @@
     <string name="share_protected_badge">Passphrase-protected</string>
     <string name="share_qr_caption">Or let your doctor scan this code. It includes the link and passphrase.</string>
     <string name="sharelink_error_forbiddenleaf">One of the selected contents can\'t be shared through a share link (insurance details, for example). Remove it from the selection and try again.</string>
+    <string name="sharelink_error_maybecreated">A link may have been created already. Check the list.</string>
     <string name="sharelink_error_selectionrejected">The server rejected the contents you picked. Open the selection again (that reloads the list) and choose once more.</string>
     <string name="sharelink_remint_body">The old link stays revoked and can\'t be restored. You\'re creating a new link here, with a new token and a new passphrase. Your clinician needs both again. You also have to pick the contents again, because the old selection can no longer be read.</string>
     <string name="sharelink_retired_action">Create new link</string>

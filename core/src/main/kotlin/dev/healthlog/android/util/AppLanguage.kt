@@ -143,7 +143,14 @@ enum class AppLanguage(override val rawValue: String) : RawRepresentable {
 
         /** A fact of the device: the interface language never implies a country. */
         internal val deviceRegion: String?
-            get() = Locale.getDefault().country.ifEmpty { null }
+            get() = (listOf(Locale.getDefault()) + deviceLocales()).firstOrNull { it.country.isNotEmpty() }?.country
+
+        /**
+         * Every language of the phone, set by the app at its start. A language chosen for this app alone comes without a
+         * country and stands before them, and with the country went the number to call in a crisis.
+         */
+        @Volatile
+        var deviceLocales: () -> List<Locale> = { emptyList() }
     }
 }
 

@@ -60,8 +60,9 @@ internal suspend fun OutboxReplayService.reportUnreadableRows() {
     }
 }
 
+/** Only what HealthLog turned away once more just now is given up, and never a dose. */
 internal suspend fun OutboxReplayService.sweepDeadLetters(now: Instant) {
-    val newlyDead = tryOrNull { outbox.markDeadLetters(maxAttempts, deadLetterMinAge, now) }.orEmpty()
+    val newlyDead = tryOrNull { outbox.markDeadLetters(rerun.countedThisPass.toSet(), maxAttempts, deadLetterMinAge, now) }.orEmpty()
     if (newlyDead.isEmpty()) return
     for (op in newlyDead) {
         settleOwnDose(op, landed = false)

@@ -17,7 +17,7 @@ class EnergyBalanceRepository(private val api: APIClientProtocol) {
 
         /** Switched off, or a server without it: no card, and no error. */
         fun hidesCard(error: Throwable): Boolean =
-            NutrientReadRepository.isNutrientsDisabled(error) || (error as? HLError.Server)?.status == 404
+            NutrientReadRepository.isNutrientsDisabled(error) || (error as? HLError.Server)?.hasNoRoute == true
     }
 }
 

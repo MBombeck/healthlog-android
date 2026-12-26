@@ -38,12 +38,12 @@ class QuestionnaireWordingRepository(
     }
 
     private suspend fun fetch(language: AppLanguage): QuestionnaireWordingFile {
-        suspend fun networkFetch() = api.send(APIRequest.get<QuestionnaireWordingFile>("/api/mental-health/wording", query = listOf("locale" to language.rawValue)))
+        suspend fun networkFetch() = api.send(APIRequest.get<QuestionnaireWordingFile>("/api/mental-health/wording", query = listOf("locale" to language.serverCode)))
         return swr?.fetchCachingFirst(CacheKey.QuestionnaireWording(language.rawValue)) { networkFetch() } ?: networkFetch()
     }
 
     companion object {
-        /** In the `features` of `GET /api/version`. No server names it yet. */
+        /** In the `features` of `GET /api/version`, from server 1.51.0 on. */
         const val capability = "mental-health.wording"
     }
 }

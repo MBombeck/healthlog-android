@@ -18,11 +18,6 @@ class MoodScreenStateTests : WellbeingTest() {
     @Test
     fun iconNameMapping() = assertEquals(listOf("Mood1", "Mood1", "Mood1", "Mood2", "Mood3", "Mood4", "Mood5", "Mood5"), scores.map(MoodCopy::iconName))
 
-    /** What is spoken names the middle, so nobody hears it as good. */
-    @Test
-    fun accessibilityLabelMapping() =
-        assertEquals(listOf("Very bad", "Very bad", "Very bad", "Bad", "Neutral", "Good", "Very good", "Very good"), scores.map(MoodCopy::accessibilityLabel))
-
     private fun entry(fields: String) = hlJson.decodeFromString<MoodEntry>("""{"id":"n1","mood":"GUT","moodLoggedAt":"2026-11-14T22:13:20.000Z",$fields}""")
 
     @Test

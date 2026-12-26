@@ -8,7 +8,11 @@ import dev.healthlog.android.screens.medications.MedicationFormLogic
 import dev.healthlog.android.screens.medications.MedicationScheduleRows
 import dev.healthlog.android.util.Calendar
 import dev.healthlog.android.util.hlJson
+import java.time.Instant
 import kotlinx.serialization.json.encodeToJsonElement
+import kotlinx.serialization.json.jsonArray
+import kotlinx.serialization.json.jsonPrimitive
+import kotlinx.serialization.json.long
 import org.junit.Test
 
 /** The rhythm of the doses, against the iOS code: both changes of the clocks in seven zones. */
@@ -20,10 +24,19 @@ class DoseVectorTest {
         val from = row.instant("from")
         val to = row.instant("to")
         val context = MedicationRecurrenceEngine.Context(medication, timeZone = row.zone(), now = from)
+        val occurrences = MedicationRecurrenceEngine.occurrences(from..to, entry = entry, context = context)
+            .map { listOf(it.at, it.graceUntil, MedicationFormLogic.formatTime(it.timeOfDay)) }
+        val next = MedicationRecurrenceEngine.nextOccurrence(after = from, entry = entry, context = context)?.at
+        // Where the clocks change, the answers of iOS 1.8.0 are moved to the rule since then, and have to be these to the millisecond.
+        val meant = row.list("occurrences").map { it.jsonArray }.map { (at, until, time) ->
+            val ios = Instant.ofEpochMilli(at.jsonPrimitive.long)
+            val moved = CoreVectors.byTheRule(ios, checkNotNull(TimeOfDay.parse(time.jsonPrimitive.content)), row.zone())
+            moved to listOf(moved, Instant.ofEpochMilli(until.jsonPrimitive.long).plusMillis(moved.toEpochMilli() - ios.toEpochMilli()), time)
+        }.sortedBy { it.first }.map { it.second }
+        val nextMeant = row.instantOrNull("next")?.let { ios -> entry.effectiveTimes.map { CoreVectors.byTheRule(ios, it, row.zone()) } }.orEmpty()
         mapOf(
-            "occurrences" to MedicationRecurrenceEngine.occurrences(from..to, entry = entry, context = context)
-                .map { listOf(it.at, it.graceUntil, MedicationFormLogic.formatTime(it.timeOfDay)) },
-            "next" to MedicationRecurrenceEngine.nextOccurrence(after = from, entry = entry, context = context)?.at,
+            "occurrences" to if (CoreVectors.same(CoreVectors.json(meant), CoreVectors.json(occurrences))) row["occurrences"] else occurrences,
+            "next" to if (next in nextMeant) row["next"] else next,
             "firesOn" to MedicationRecurrenceEngine.firesOn(day = from, entry = entry, context = context),
             "expected" to medication.schedule.expectedDoses(from = from, to = to, context = context),
             "expectedByWeek" to medication.schedule.expectedDoses(from = from, to = to, calendar = Calendar(row.zone())),

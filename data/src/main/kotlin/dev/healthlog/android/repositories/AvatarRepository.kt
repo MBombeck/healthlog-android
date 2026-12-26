@@ -36,7 +36,7 @@ class AvatarRepository(private val api: APIClientProtocol) {
         return try {
             api.download(APIRequest(ByteArraySerializer(), HTTPMethod.get, path, query = query, extraHeaders = mapOf("Accept" to "image/*"))).first.takeIf { it.isNotEmpty() }
         } catch (error: HLError.Server) {
-            if (error.status == 404) null else throw error
+            if (error.refuses(404)) null else throw error
         }
     }
 

@@ -37,14 +37,13 @@ enum class MedicationCapability(override val rawValue: String) : RawRepresentabl
 
     /** The push says when a slot is open again. */
     intakeReopened("medication.intake-reopened"),
-
     /** The status route refuses a take that is there already, and keeps the key of the write on the row. */
     statusAlreadyTaken("medication.status-already-taken"),
 
     /** A correction can name the version it saw; the server refuses it once the row has changed. */
     editPrecondition("medication.edit-precondition"),
 
-    /** The dose history also names the slots from before the medication was entered here. */
+    /** The dose history lists the slots from before the medication was entered, and says of every slot until when it counts. */
     doseHistoryEarlierSlots("medication.dose-history-earlier-slots"),
 }
 // omitted: liveActivityTokensPerActivity: Android has no Live Activity that takes a token

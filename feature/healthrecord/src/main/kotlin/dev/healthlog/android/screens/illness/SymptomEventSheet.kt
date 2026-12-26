@@ -99,7 +99,7 @@ object SymptomEventSheet {
         SymptomEventsRepository.isGone(`for`) -> localized("symptoms.error.gone")
         `for` !is HLError -> localized("illness.save.failed")
         `for` is HLError.Canceled -> null
-        `for` is HLError.ModuleDisabled || `for` is HLError.Server && `for`.status == 403 -> localized("symptoms.error.notAllowed")
+        `for` is HLError.ModuleDisabled || `for` is HLError.Server && `for`.refuses(403) -> localized("symptoms.error.notAllowed")
         else -> `for`.userFacingDescription.ifEmpty { localized("illness.save.failed") }
     }
 }
@@ -275,6 +275,7 @@ fun SymptomEventSheet(
     repository: SymptomEventsRepository?,
     /** Whether the person may add a symptom of their own to the record on screen. */
     canAddSymptoms: Boolean,
+    /** The symptom that is picked when a new entry opens. */
     picked: String? = null,
     onDone: suspend () -> Unit,
 ) {

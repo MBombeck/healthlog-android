@@ -93,6 +93,11 @@ class HealthScoreStore(internal val repo: AnalyticsRepository, internal val swr:
                             assign(it)
                             isShowingStaleCache = true
                         }
+                        if (!state.error.isUnanswered) {
+                            // The page has no word for "old" beside a refusal.
+                            assign(null)
+                            isShowingStaleCache = false
+                        }
                         isLoading = false
                         error = state.error
                     }

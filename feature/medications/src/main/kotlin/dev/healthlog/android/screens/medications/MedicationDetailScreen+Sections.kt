@@ -61,6 +61,8 @@ import dev.healthlog.android.models.ComplianceCurrentDose
 import dev.healthlog.android.models.Glp1InventoryDTO
 import dev.healthlog.android.models.InventorySanity
 import dev.healthlog.android.models.Medication
+import dev.healthlog.android.models.MedicationNextDose
+import dev.healthlog.android.models.MedicationSettledDose
 import dev.healthlog.android.models.PaginatedIntakeEvent
 import dev.healthlog.android.models.countsAsActive
 import dev.healthlog.android.models.displaySchedule
@@ -93,6 +95,8 @@ fun MedicationHeroSection(
     profileTimeZone: ZoneId = HLClock.zone(),
     /** The newest dose the history on this page shows. The medication's own can lag behind it. */
     latestHistoryTake: Instant? = null,
+    /** What is known to be taken or skipped, see [MedicationNextDose]. */
+    settledDoses: List<MedicationSettledDose> = emptyList(),
     currentDose: ComplianceCurrentDose? = null,
     /** Opens the editor at the plan. Null shows the note without the way. */
     onSetUpSchedule: (() -> Unit)? = null,
@@ -115,14 +119,14 @@ fun MedicationHeroSection(
         MedicationCard.categoryPillLabel(medication.category, medication.categoryLabel)?.let { HLBadge(it) }
         HLFactGroup {
             medication.note?.let { HLFactRow(localizedString("med.note.label"), it) }
-            MedicationPlanText.line(medication.displaySchedule)?.let { HLFactRow(localizedString("Plan"), it) }
+            MedicationPlanText.line(medication)?.let { HLFactRow(localizedString("Plan"), it) }
             MedicationPlanText.doseWindows(medication.displaySchedule)?.let { HLFactRow(localizedString("med.hero.doseWindows.label"), it) }
             val last = MedicationHeroSection.lastTaken(medication.lastTakenAt, latestHistoryTake)
-            HLFactRow(localizedString("med.card.schedule.daily.last.label"), last?.let { MedicationCard.relativeDateTime(it, now) } ?: unset)
+            HLFactRow(localizedString("med.card.schedule.daily.last.label"), last?.let { MedicationCard.relativeDateTime(it, now, profileTimeZone) } ?: unset)
             if (medication.tracksIntake) {
-                val next = MedicationHeroSection.nextDose(medication, currentDose, profileTimeZone, now)
+                val next = MedicationNextDose.next(medication, currentDose, settledDoses, profileTimeZone, now)
                 val line = next?.let {
-                    MedicationHeroSection.nextLine(it, MedicationHeroSection.nextWording(it, medication, currentDose, now), now)
+                    MedicationHeroSection.nextLine(it, MedicationHeroSection.nextWording(it, medication, currentDose, now), now, Calendar(profileTimeZone))
                 }
                 HLFactRow(localizedString("med.card.schedule.daily.next.label"), line ?: unset)
             }
@@ -187,9 +191,9 @@ fun MedicationHeroSection.nextLine(
 ): String {
     val isPlain = wording == MedicationHeroSection.NextWording.plain
     val `when` = if (!isPlain && calendar.isDate(slot, inSameDayAs = now)) {
-        HLTimeFormat.time(slot, UserDefaults.standard)
+        HLTimeFormat.time(slot, UserDefaults.standard, calendar.timeZone)
     } else {
-        MedicationCard.relativeDateTime(slot, now)
+        MedicationCard.relativeDateTime(slot, now, calendar.timeZone)
     }
     return when (wording) {
         MedicationHeroSection.NextWording.plain -> `when`
@@ -248,19 +252,19 @@ class IntakeHistorySource(
 
 /** The history of a server without a ledger, from the pages of intakes. */
 @Composable
-fun IntakeHistorySection(source: IntakeHistorySource, dose: String = "") {
+fun IntakeHistorySection(source: IntakeHistorySource) {
     val path = LocalNavigationPath.current
-    IntakeRows(source, dose, LedgerHistorySection.Mode.preview, LedgerFilter.alle) { path?.add(PushedPage { FullPage(source, dose) }) }
+    IntakeRows(source, LedgerHistorySection.Mode.preview, LedgerFilter.alle) { path?.add(PushedPage { FullPage(source) }) }
 }
 
 @Composable
-private fun FullPage(source: IntakeHistorySource, dose: String) {
+private fun FullPage(source: IntakeHistorySource) {
     var filter by rememberSaveable { mutableStateOf(LedgerFilter.alle) }
-    HistoryPage(filter, { filter = it }) { IntakeRows(source, dose, LedgerHistorySection.Mode.full, filter, onShowAll = {}) }
+    HistoryPage(filter, { filter = it }) { IntakeRows(source, LedgerHistorySection.Mode.full, filter, onShowAll = {}) }
 }
 
 @Composable
-private fun IntakeRows(source: IntakeHistorySource, dose: String, mode: LedgerHistorySection.Mode, filter: LedgerFilter, onShowAll: () -> Unit) {
+private fun IntakeRows(source: IntakeHistorySource, mode: LedgerHistorySection.Mode, filter: LedgerFilter, onShowAll: () -> Unit) {
     var isExpanded by rememberSaveable { mutableStateOf(false) }
     // The one entry whose time is being corrected, in its place in the list.
     var timeEditTarget by remember { mutableStateOf<String?>(null) }
@@ -288,7 +292,6 @@ private fun IntakeRows(source: IntakeHistorySource, dose: String, mode: LedgerHi
                         draftTime = event.takenAt ?: event.scheduledFor
                         timeEditTarget = event.id
                     },
-                    dose = dose,
                 )
                 if (timeEditTarget == event.id) {
                     TimeEditor(

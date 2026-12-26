@@ -11,11 +11,13 @@ import android.provider.Settings
 import android.service.notification.StatusBarNotification
 import dev.healthlog.android.models.DoseAlarm
 import dev.healthlog.android.models.Medication
-import dev.healthlog.android.models.shownDose
+import dev.healthlog.android.models.plannedDose
 import dev.healthlog.android.platform.R
 import dev.healthlog.android.repositories.MedicationAlreadyTaken
 import dev.healthlog.android.repositories.MedicationSnooze
 import dev.healthlog.android.services.thresholdnudge.ThresholdNudgeContent
+import dev.healthlog.android.util.HLClock
+import dev.healthlog.android.util.ProfileTimeZoneBox
 import dev.healthlog.android.util.localized
 import java.time.Instant
 import java.util.UUID
@@ -85,11 +87,13 @@ class DoseNotification(private val context: Context) {
     /** Name and dose. An alarm says it in one line, as on iOS. */
     private fun named(alarm: DoseAlarm, medication: Medication): NotificationContentPrivacy.Text {
         val hidesName = LockScreenPrivacy.hideMedicationName()
-        if (!alarm.isCritical) return if (hidesName) neutral else NotificationContentPrivacy.Text(medication.name, medication.shownDose)
+        // A time of the plan stands on the clock of this phone, one of the server on that of the account.
+        val dose = medication.plannedDose(alarm.slot ?: alarm.occurrence, if (alarm.slot != null) ProfileTimeZoneBox.shared.account else HLClock.deviceZone()).text
+        if (!alarm.isCritical) return if (hidesName) neutral else NotificationContentPrivacy.Text(medication.name, dose)
         val title = when {
             hidesName || medication.name.isBlank() -> localized("alarm.med.title")
-            medication.dose.isBlank() -> localized("%@ due", medication.name.trim())
-            else -> localized("%@ (%@) due", medication.name.trim(), medication.shownDose.trim())
+            dose.isEmpty() -> localized("%@ due", medication.name.trim())
+            else -> localized("%@ (%@) due", medication.name.trim(), dose)
         }
         return NotificationContentPrivacy.Text(title, "")
     }
@@ -180,6 +184,17 @@ class DoseNotification(private val context: Context) {
             .build(),
     )
 
+    /** What is planned could not be read. It makes a sound once, however often the phone looks. */
+    fun showUnreadable() = notifications.notify(
+        unreadableTag, noticeID,
+        builder(NotificationChannels.notices, NotificationContentPrivacy.Text(localized("android.reminders.unreadable.title"), localized("android.reminders.unreadable.body")))
+            .setContentIntent(openApp(context))
+            .setOnlyAlertOnce(true)
+            .build(),
+    )
+
+    fun withdrawUnreadable() = notifications.cancel(unreadableTag, noticeID)
+
     /** From the settings: whether anything arrives at all, on the channel a dose uses. */
     fun showTest() = notifications.notify(
         "healthlog.test", noticeID,
@@ -236,6 +251,7 @@ class DoseNotification(private val context: Context) {
     companion object {
         private const val doseID = 1
         private const val noticeID = 2
+        private const val unreadableTag = "hl.reminders.unreadable"
         private const val lockedTag = "locked"
         internal const val doseKeyExtra = "doseKey"
         internal const val answerIDExtra = "answerID"

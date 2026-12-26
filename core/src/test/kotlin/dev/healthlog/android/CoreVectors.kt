@@ -2,9 +2,11 @@ package dev.healthlog.android
 
 import dev.healthlog.android.models.Medication
 import dev.healthlog.android.models.MedicationWireDTO
+import dev.healthlog.android.models.TimeOfDay
 import dev.healthlog.android.models.toDomain
 import dev.healthlog.android.util.hlJson
 import java.io.File
+import java.time.Duration
 import java.time.Instant
 import java.time.ZoneId
 import kotlinx.serialization.json.Json
@@ -77,6 +79,16 @@ internal object CoreVectors {
 
     fun differences(row: VectorRow, answer: Map<String, Any?>): List<String> = answer.mapNotNull { (key, actual) ->
         "$key: iOS ${row[key]}, here ${json(actual)}   in $row".takeUnless { same(row[key] ?: JsonNull, json(actual)) }
+    }
+
+    /**
+     * iOS 1.8.0 took the second of two times and left out the jump of the clocks for one that never comes. The rule since
+     * then, written out apart from the code: the first of two, and later by the jump. [ios] is what 1.8.0 made of [time].
+     */
+    fun byTheRule(ios: Instant, time: TimeOfDay, zone: ZoneId): Instant {
+        val day = ios.atZone(zone).toLocalDate()
+        return listOf(day, day.plusDays(1)).map { it.atTime(time.hour, time.minute).atZone(zone).toInstant() }
+            .firstOrNull { Duration.between(it, ios).abs() <= Duration.ofHours(1) } ?: ios
     }
 
     fun json(value: Any?): JsonElement = when (value) {

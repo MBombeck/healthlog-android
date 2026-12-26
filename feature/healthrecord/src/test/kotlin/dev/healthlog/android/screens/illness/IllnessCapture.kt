@@ -11,6 +11,7 @@ import dev.healthlog.android.screens.scrollToText
 import dev.healthlog.android.screens.show
 import dev.healthlog.android.screens.tap
 import dev.healthlog.android.screens.tapSpoken
+import dev.healthlog.android.screens.touch
 import dev.healthlog.android.screens.waitFor
 import dev.healthlog.android.screens.waitForSpoken
 import dev.healthlog.android.screens.waitForTag
@@ -104,7 +105,7 @@ class IllnessCapture(variant: CaptureVariant) : HealthRecordCapture(variant) {
             tapSpoken("Erkältung")
             tap("symptoms.add")
             tap("symptoms.chip.headache")
-            tap("symptoms.chip.coughing")
+            touch("symptoms.chip.coughing")
         }
     }
 

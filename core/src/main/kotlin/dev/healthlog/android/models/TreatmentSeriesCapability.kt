@@ -24,7 +24,7 @@ object TreatmentSeriesCapability {
         ;
 
         companion object {
-            fun of(error: Throwable): Probe = if (error is HLError.Server && error.status == 404) absent else inconclusive
+            fun of(error: Throwable): Probe = if (error is HLError.Server && error.hasNoRoute) absent else inconclusive
         }
     }
 

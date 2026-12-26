@@ -50,7 +50,6 @@ import dev.healthlog.android.models.IntakeStatus
 import dev.healthlog.android.models.Medication
 import dev.healthlog.android.models.RelatedLink
 import dev.healthlog.android.models.canManageMedications
-import dev.healthlog.android.models.shownDose
 import dev.healthlog.android.repositories.glp1Plateau
 import dev.healthlog.android.repositories.setEfficacyTarget
 import dev.healthlog.android.screens.glp1.GLP1DetailStack
@@ -70,7 +69,10 @@ import dev.healthlog.android.stores.MedicationsStore
 import dev.healthlog.android.stores.complianceKPIState
 import dev.healthlog.android.stores.glp1LocalRepo
 import dev.healthlog.android.stores.injectionSitePrefsStore
+import dev.healthlog.android.stores.settledDoses
+import dev.healthlog.android.stores.settlingNextDose
 import dev.healthlog.android.stores.verlaufGlyphs
+import dev.healthlog.android.util.HLClock
 import dev.healthlog.android.util.HLError
 import dev.healthlog.android.util.Task
 import java.time.Instant
@@ -97,6 +99,9 @@ class MedicationDetailScreenState(medication: Medication, internal val container
     internal var editing: MedicationEditRequest? by mutableStateOf(null)
     internal var supplyEditor: MedicationSupplyEditorSheet.Target? by mutableStateOf(null)
     internal var showEndConfirm by mutableStateOf(false)
+
+    /** The form for a dose hours ahead, which no tap books by itself. */
+    internal var asksFor: MedicationCardActions.DeviatingDose? by mutableStateOf(null)
     internal var lifecycleError: HLError? by mutableStateOf(null)
     internal var isRunningLifecycle by mutableStateOf(false)
     internal var queuedBannerShownAt: Instant? by mutableStateOf(null)
@@ -207,6 +212,11 @@ fun MedicationDetailScreen(
         DeepLinkFocus(focus, didApplyFocus, scroll) { didApplyFocus = true }
     }
 
+    Sheet(state.asksFor, { state.asksFor = null }) { target ->
+        MedicationIntakeForm(
+            state.medicationsStore, preselectedMedicationID = target.medicationID, startsWithSkip = target.isSkip, cameFor = target.slot, onDone = { Task { state.reloadHistory() } },
+        )
+    }
     val question = MedicationEndQuestion(store.medication)
     HlConfirmDestructive(
         question.title,
@@ -248,15 +258,21 @@ private fun Sections(state: MedicationDetailScreenState, isHistoryExpanded: Bool
     // The stack this page stands in: the one of the medications, or the one of the metric whose chart led here.
     val path = LocalNavigationPath.current
     val display = store.compliance?.complianceDisplay
+    val medications = state.medicationsStore
+    // A dose that waits for the network stands in the store and not yet in the history of this page.
+    val settled = remember(medications.todayIntakes, medications.doseConfirmation) { medications.settledDoses() }
     MedicationHeroSection(
-        store.medication,
+        medications.settlingNextDose(listOf(store.medication), settled).single(),
         drug = store.drug,
-        profileTimeZone = state.medicationsStore.profileTimeZone,
+        profileTimeZone = medications.profileTimeZone,
         latestHistoryTake = MedicationHeroSection.latestTake(store.doseHistory?.rows, store.intakes),
+        settledDoses = settled,
         currentDose = display?.currentDose,
         onSetUpSchedule = { state.editing = MedicationEditRequest.setUpSchedule(store.medication) },
     )
-    MedicationDetailDoseActions(store.medication, state.medicationsStore, display, onTap = state::dismissRefusal)
+    MedicationDetailDoseActions(store.medication, state.medicationsStore, display, onTap = state::dismissRefusal, onAsk = { status, slot ->
+        state.asksFor = MedicationCardActions.DeviatingDose(store.medication.id, HLClock.now(), isSkip = status == IntakeStatus.skipped, slot = slot)
+    })
     MedicationReminderSettingsSection(
         store.medication,
         display?.currentDose,
@@ -298,7 +314,6 @@ private fun Sections(state: MedicationDetailScreenState, isHistoryExpanded: Bool
                     onPin = state::ledgerPin,
                     onUnpin = state::ledgerUnpin,
                 ),
-                scheduledDose = store.medication.shownDose,
             )
         } else {
             IntakeHistorySection(
@@ -313,7 +328,6 @@ private fun Sections(state: MedicationDetailScreenState, isHistoryExpanded: Bool
                     onDelete = state::deleteIntake,
                     onEditTime = state::editIntakeTime,
                 ),
-                dose = store.medication.shownDose,
             )
         }
     }

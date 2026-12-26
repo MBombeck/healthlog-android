@@ -13,7 +13,9 @@ import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performScrollTo
 import androidx.compose.ui.test.performTextInput
+import dev.healthlog.android.designsystem.HLConfirmDestructive
 import dev.healthlog.android.designsystem.TabPages
+import dev.healthlog.android.stores.CyclePurgeState
 import dev.healthlog.android.stores.IntegrationRoute
 import dev.healthlog.android.stores.SettingsIntegrationRoute
 import dev.healthlog.android.stores.SettingsRoute
@@ -82,6 +84,33 @@ class SettingsPageStateTest(private val variant: CaptureVariant) : ScreenCapture
         leaveAndReturn()
         assertEquals(before, typed("export.encrypted.passphrase"))
         assertEquals("a long passphrase".length, before.length)
+    }
+
+    @Test
+    fun `all cycle data can be deleted while the tracking is off, and only after a question`() {
+        val world = SettingsWorld(SettingsWorld.account + ("DELETE /api/cycle/all" to """{"purged":true,"dayLogs":3}"""))
+        world.container.moduleGate.apply(mapOf("cycle" to false))
+        page(SettingsRoute.modules, world) {
+            until { shows("settings.cycle.purge") }
+            onNodeWithTag("settings.cycle.purge").performScrollTo().performClick()
+            until { shows(HLConfirmDestructive.confirmIdentifier) }
+            assertEquals(0, world.asked.count { it.method == "DELETE" })
+            onNodeWithTag(HLConfirmDestructive.confirmIdentifier).performClick()
+            runCatching { until { shows("settings.cycle.purge.done") } }
+            assertEquals("${world.asked.takeLast(3)}", CyclePurgeState.Done to true, world.container.cycleStore.purgeState to shows("settings.cycle.purge.done"))
+            assertEquals(listOf("/api/cycle/all"), world.asked.filter { it.method == "DELETE" }.map { it.path })
+        }
+    }
+
+    @Test
+    fun `a deletion nobody answered is still said after a restart, until the person decides`() {
+        val world = SettingsWorld()
+        world.container.defaults.set("1", forKey = "cycle.wipe.unsettled.user-1")
+        page(SettingsRoute.modules, world) {
+            until { shows("settings.cycle.purge.unsettled") }
+            onNodeWithTag("settings.cycle.purge.keep").performScrollTo().performClick()
+            until { !shows("settings.cycle.purge.unsettled") }
+        }
     }
 
     @Test

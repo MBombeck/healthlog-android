@@ -20,9 +20,15 @@ import org.junit.Test
 class WorkoutDeleteTests : StoreTest() {
     @Test
     fun `a workout that is gone already counts as deleted`() = onMain {
-        server.answer = { Answer(404) }
+        server.answer = { Answer.refusal(404, "http.not_found") }
         assertTrue(WorkoutsStore(WorkoutsRepository(world.api)).delete("w-1"))
         assertEquals(listOf("DELETE /api/workouts/w-1"), server.asked)
+    }
+
+    @Test
+    fun `a 404 of a proxy deletes no workout`() = onMain {
+        server.answer = { Answer(404, "<html>404 page not found</html>") }
+        assertFalse(WorkoutsStore(WorkoutsRepository(world.api)).delete("w-1"))
     }
 
     @Test

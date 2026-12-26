@@ -1854,6 +1854,9 @@
     <string name="android_health_running">健康数据正在传输</string>
     <string name="android_health_syncapp_text">如果 Android 询问，请用 HealthLog 打开链接。然后卸载 HealthLog Sync，以免重复发送。</string>
     <string name="android_health_syncapp_title">接替 HealthLog Sync</string>
+    <string name="android_probe_certificate">此手机不信任服务器的证书</string>
+    <string name="android_probe_noanswer">服务器没有响应</string>
+    <string name="android_probe_unknownhost">此地址没有服务器</string>
     <string name="android_reminders_channel_critical">关键药物闹钟</string>
     <string name="android_reminders_channel_notices">提示</string>
     <string name="android_reminders_locked_title">该用药了</string>
@@ -1876,6 +1879,8 @@
     <string name="android_reminders_obstacle_ontime">提醒可能会延迟，或者根本不出现。</string>
     <string name="android_reminders_ontime_text">为了省电，Android 会限制应用。请允许 HealthLog 准时提醒你，即使手机处于休眠状态。</string>
     <string name="android_reminders_ontime_title">准时提醒</string>
+    <string name="android_reminders_unreadable_body">此手机无法读取用药提醒。打开应用后会重新设置。</string>
+    <string name="android_reminders_unreadable_title">请检查你的提醒</string>
     <string name="applock_prompt_fallback">使用密码</string>
     <string name="applock_prompt_reason">解锁 HealthLog</string>
     <string name="appstore_disclaimer_card_subtitle">使用前请阅读。</string>
@@ -3272,7 +3277,7 @@
     <string name="hrvbalance_short_high">高</string>
     <string name="hrvbalance_short_low">低</string>
     <string name="t_https_is_added_automatically_a0a9">会自动补上 https://</string>
-    <string name="t_https_is_added_automatically_self_signed_75bd">会自动补上 https://。目前不支持自签名证书。</string>
+    <string name="t_https_is_added_automatically_self_signed_75bd">会自动补上 https://。如使用自己的证书颁发机构，请先在 Android 设置中安装。</string>
     <string name="t_ios_asks_for_this_permission_only_once_p_1543">iOS 每次安装只会询问一次该权限。</string>
     <string name="t_ios_hasn_t_delivered_anything_yet_c841">iOS 尚未投递任何内容。</string>
     <string name="t_ios_is_not_showing_banners_right_now_re_2477">目前 Android 不会显示 HealthLog 的任何通知。</string>
@@ -4744,6 +4749,8 @@
     <string name="med_dose_action_snooze">稍后提醒（%1$s 分钟）</string>
     <string name="med_dose_action_take">服用</string>
     <string name="med_dose_action_undo">撤销</string>
+    <string name="med_dose_amount_byplan">用量见计划</string>
+    <string name="med_dose_amount_other">用量不同，见计划</string>
     <string name="med_dose_form_title">记录服药</string>
     <string name="med_dose_state_due">到期</string>
     <string name="med_dose_state_missed">已错过</string>
@@ -6651,11 +6658,13 @@
     <string name="settings_cycle_optin_label">开启周期追踪</string>
     <string name="settings_cycle_optin_offer_confirm">开启周期追踪</string>
     <string name="settings_cycle_optin_offer_title">开启周期追踪？</string>
-    <string name="settings_cycle_purge_confirm_message">会从你的服务器删除所有经期、每日记录、预测和自定义症状。Apple Health 中的数据不受影响。此操作无法撤销。</string>
+    <string name="settings_cycle_purge_confirm_message">会从你的服务器删除所有经期、每日记录、预测和自定义症状。Health Connect 中的数据不受影响。此操作无法撤销。</string>
     <string name="settings_cycle_purge_confirm_title">删除所有周期数据？</string>
     <string name="settings_cycle_purge_done">周期数据已删除。</string>
     <string name="settings_cycle_purge_failed">删除失败，请重试。</string>
+    <string name="settings_cycle_purge_keep">保留等待中的记录</string>
     <string name="settings_cycle_purge_title">删除所有周期数据</string>
+    <string name="settings_cycle_purge_unsettled">服务器没有响应，因此无法确定经期数据是否已删除。在此之前，这部手机上仍在等待的较早记录不会发送。请再次删除，或保留这些记录。</string>
     <string name="settings_dashboard_asks_alwaysshown">超时的剂量与关于服务器的问题始终显示。</string>
     <string name="settings_dashboard_asks_kind_featureoffer">功能</string>
     <string name="settings_dashboard_asks_kind_sleeprating">睡眠自评</string>
@@ -6905,6 +6914,7 @@
     <string name="settings_licenses_sourcecode">源代码</string>
     <string name="settings_licenses_text">许可文本</string>
     <string name="settings_localreport_title">医生报告（本地）</string>
+    <string name="settings_mcp_error_maybecreated">令牌可能已经创建，请查看列表。</string>
     <string name="settings_mcp_scope_body">你的测量、化验与用药数据，默认只读，除非你明确允许更多。</string>
     <string name="settings_modules_imaging_subtitle">MRI、CT、X 线与超声检查，含报告与影像</string>
     <string name="settings_modules_mcp_subtitle">让外部助手通过 MCP 读取你的记录。</string>
@@ -7149,6 +7159,7 @@
     <string name="share_protected_badge">受口令保护</string>
     <string name="share_qr_caption">或者让医生扫描此码，其中包含链接与口令。</string>
     <string name="sharelink_error_forbiddenleaf">所选内容之一无法通过分享链接共享（例如保险信息）。请从选择中移除后重试。</string>
+    <string name="sharelink_error_maybecreated">链接可能已经创建，请查看列表。</string>
     <string name="sharelink_error_selectionrejected">服务器拒绝了你选择的内容。请重新打开选择（会重新加载列表）并再次选择。</string>
     <string name="sharelink_remint_body">旧链接保持撤销状态且无法恢复。你在此创建的是新链接，带新令牌与新口令。你的医生需要重新获取两者，内容也需要重新选择，因为旧的选择已无法读取。</string>
     <string name="sharelink_retired_action">创建新链接</string>

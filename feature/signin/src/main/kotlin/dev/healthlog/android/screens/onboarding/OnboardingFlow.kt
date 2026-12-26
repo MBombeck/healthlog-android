@@ -68,10 +68,13 @@ import dev.healthlog.android.stores.authenticatedRouteOwner
 import dev.healthlog.android.stores.fetchOidcStatus
 import dev.healthlog.android.stores.fetchRegistrationStatus
 import dev.healthlog.android.stores.hasEverRequestedHealthData
+import dev.healthlog.android.stores.knowServerCapabilities
 import dev.healthlog.android.stores.onboardingIncludesHealthKitStep
 import dev.healthlog.android.stores.webLoginAvailability
 import dev.healthlog.android.util.Task
 import kotlin.math.roundToInt
+import kotlin.time.Duration.Companion.seconds
+import kotlinx.coroutines.withTimeoutOrNull
 
 /** What `OnboardingFlow` does. Its state is the draft of the container. */
 internal class OnboardingFlowModel(internal val container: AppContainer, private val permissions: OnboardingPermissions) {
@@ -146,6 +149,8 @@ internal class OnboardingFlowModel(internal val container: AppContainer, private
         routeResolution?.cancel()
         advance(to = OnboardingStep.checkingCompletion)
         routeResolution = Task {
+            // What the server offers decides whether the page of Health Connect is on the way. Unknown, it would lead to a connection that cannot come about.
+            withTimeoutOrNull(5.seconds) { container.knowServerCapabilities() }
             store.refresh(owner = owner)
             if (authStore.authenticatedRouteOwner != owner) return@Task
             // Not settled: the answer was thrown away.

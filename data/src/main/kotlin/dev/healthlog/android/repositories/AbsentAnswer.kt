@@ -8,7 +8,7 @@ import dev.healthlog.android.util.ProfileTimeZoneBox
 internal suspend fun <T : Any> absentOn(vararg statuses: Int, fetch: suspend () -> T): T? = try {
     fetch()
 } catch (error: HLError.Server) {
-    if (error.status in statuses) null else throw error
+    if (error.refuses(*statuses) || (404 in statuses && error.hasNoRoute)) null else throw error
 }
 
 /** The day in the key of what the server writes once a day. */

@@ -194,7 +194,7 @@ class LifeCircumstancesStore(internal val repo: LifeCircumstancesRepository) {
         /** The record or the module is not this person's to see. */
         internal fun refusal(`for`: Exception): Phase? = when {
             `for` is HLError.ModuleDisabled -> Phase.Disabled(null)
-            `for` is HLError.Server && `for`.status == 403 -> Phase.Disabled(ModuleAccessState.notGranted.offReason)
+            `for` is HLError.Server && `for`.refuses(403) -> Phase.Disabled(ModuleAccessState.notGranted.offReason)
             else -> null
         }
 

@@ -129,6 +129,6 @@ class CorrelationsDiscoveryStore(private val repo: CorrelationsDiscoveryReposito
     }
 
     private fun message(`for`: Exception): String =
-        if (`for` is HLError.Server && `for`.status == 404) localized("This relationship is no longer current, so it can’t be updated.")
+        if (`for` is HLError.Server && `for`.refuses(404)) localized("This relationship is no longer current, so it can’t be updated.")
         else localized("That couldn’t be saved just now — nothing was changed.")
 }

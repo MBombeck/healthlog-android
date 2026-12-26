@@ -171,7 +171,7 @@ data class ScheduleEntry(
     val reminderGraceMinutes: Int? = null,
     val label: String? = null,
     val dose: String? = null,
-    /** Kept for the grace: without a number of minutes the span of the window counts. */
+    /** Kept for the grace: without a number of minutes the span of the window counts, where there is a single time. */
     val windowStart: TimeOfDay,
     val windowEnd: TimeOfDay? = null,
     /** Kept so an edit can send them back. */

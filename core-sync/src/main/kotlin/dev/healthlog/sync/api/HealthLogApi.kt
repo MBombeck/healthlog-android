@@ -25,11 +25,15 @@ import javax.net.ssl.SSLPeerUnverifiedException
 
 /** Why a call to the server did not succeed, in the terms the worker acts on. */
 sealed class ApiException(message: String, cause: Throwable? = null) : Exception(message, cause) {
-    /** 401: token revoked or expired. The user has to pair again. */
+    /** 401 from HealthLog itself: token revoked or expired. The user has to pair again. */
     class Unauthorized : ApiException("unauthorized")
 
-    /** 429, 503 or another 5xx: try again later, after [retryAfterSeconds] if given. */
-    class RetryLater(val code: Int, val retryAfterSeconds: Long?) : ApiException("retry later ($code)")
+    /**
+     * 429, 503 or another 5xx: try again later, after [retryAfterSeconds] if
+     * given. Also a refusal that is not HealthLog's own ([foreign]), of a proxy
+     * or a login in front of it: it says nothing about the pairing or the data.
+     */
+    class RetryLater(val code: Int, val retryAfterSeconds: Long?, val foreign: Boolean = false) : ApiException("retry later ($code)")
 
     /** No whole answer: no network, no server at the address, or a [certificate] this phone does not accept. */
     class Offline(cause: IOException) : ApiException(cause.message ?: "offline", cause) {
@@ -83,7 +87,10 @@ class HealthLogApi(
             .header("Authorization", "Bearer $token")
             .get()
             .build()
-        return execute(call) { data(StateResponse.serializer(), it) ?: StateResponse() }
+        return execute(call) {
+            // Taken for a server that wants nothing, it would undo what is stored per type.
+            data(StateResponse.serializer(), it) ?: throw ApiException.RetryLater(200, null, foreign = true)
+        }
     }
 
     /**
@@ -120,6 +127,8 @@ class HealthLogApi(
                 // A login page of something in front of HealthLog, for instance.
                 throw ApiException.Failed(response.code, "not an answer from HealthLog")
             }
+            response.code in ONLY_FROM_HEALTHLOG && !isRefusal(text) ->
+                throw ApiException.RetryLater(response.code, retryAfterSeconds(response.header("Retry-After")), foreign = true)
             response.code == 401 -> throw ApiException.Unauthorized()
             response.code == 429 || response.code >= 500 ->
                 throw ApiException.RetryLater(response.code, retryAfterSeconds(response.header("Retry-After")))
@@ -139,6 +148,13 @@ class HealthLogApi(
         const val PAIR = "api/health-connect/pair"
         const val STATE = "api/health-connect/state"
         const val BATCH = "api/health-connect/batch"
+
+        /**
+         * Codes that end a pairing, a run or an item for good, and so count only
+         * in HealthLog's own words, see [isRefusal]. Not 413: a proxy that
+         * takes no more than so much means it, and the batch has to get smaller.
+         */
+        private val ONLY_FROM_HEALTHLOG = setOf(401, 403, 404, 410, 422)
         private val JSON = "application/json; charset=utf-8".toMediaType()
 
         fun defaultClient(): OkHttpClient = OkHttpClient.Builder()

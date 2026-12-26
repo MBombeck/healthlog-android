@@ -158,6 +158,8 @@ class SettingsStore(
                         }
                         is SWRState.Failed -> {
                             state.lastKnown?.let { adopt(it, isStale = true, sessionLease) }
+                            if (state.error.deniesData && sessionLease.isCurrent()) profile = null
+                            isShowingStaleCache = profile != null
                             if (sessionLease.isCurrent()) error = state.error
                         }
                     }
@@ -275,7 +277,7 @@ class SettingsStore(
             throw cancellation
         } catch (failure: Exception) {
             if (!sessionLease.isCurrent()) return
-            if ((failure as? HLError.Server)?.status in 400..499) defaults.set(true, forKey = accountLanguageBackfillSettledKey)
+            if (failure is HLError.Server && !failure.fromElsewhere && failure.status in 400..499) defaults.set(true, forKey = accountLanguageBackfillSettledKey)
         }
     }
 

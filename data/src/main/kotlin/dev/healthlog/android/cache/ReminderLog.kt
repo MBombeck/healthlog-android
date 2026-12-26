@@ -8,6 +8,7 @@ import dev.healthlog.android.util.iso8601
 import dev.healthlog.android.util.timeIntervalSince
 import dev.healthlog.android.util.tryOrNull
 import java.io.File
+import java.io.FileOutputStream
 import java.time.Instant
 import kotlinx.serialization.Serializable
 import kotlinx.serialization.decodeFromString
@@ -96,10 +97,13 @@ class ReminderLog(private val url: File) {
     }
 }
 
-/** Through a second file, so a crash leaves the old one whole. False when nothing was written. */
-internal fun writeWhole(text: String, to: File): Boolean = tryOrNull {
+/** Through a second file that lies on the disk before it takes the name, so neither a crash nor an empty battery leaves half of one. False when nothing was written. */
+fun writeWhole(text: String, to: File): Boolean = tryOrNull {
     to.parentFile?.mkdirs()
     val temporary = File(to.path + ".tmp")
-    temporary.writeText(text)
+    FileOutputStream(temporary).use {
+        it.write(text.encodeToByteArray())
+        it.fd.sync()
+    }
     temporary.renameTo(to).also { if (!it) temporary.delete() }
 } ?: false

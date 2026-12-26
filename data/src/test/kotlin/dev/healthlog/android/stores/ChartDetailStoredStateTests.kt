@@ -69,7 +69,7 @@ class ChartDetailStoredStateTests : StoreTest() {
             if (!path.startsWith("/api/measurements")) return@answer Answer(404)
             wire.await(30, TimeUnit.SECONDS)
             when {
-                status != 200 -> Answer(status, """{"data":null,"error":"boom"}""")
+                status != 200 -> Answer.refusal(status, "http.refused", "boom")
                 path.endsWith("/series") -> Answer.data(
                     """{"kind":"weight","points":[{"id":"n1","at":"${hoursAgo(48.0)}","value":90},{"id":"n2","at":"${hoursAgo(1.0)}","value":91}],
                         "stats":{"mean":90.5,"min":90,"max":91,"stdDev":0.5,"count":2}}""",
@@ -131,6 +131,28 @@ class ChartDetailStoredStateTests : StoreTest() {
         assertNotNull(store.error)
         assertEquals(listOf(80.0, 80.0), store.drawn)
         assertNotNull(store.pageAgeCaption())
+    }
+
+    /** Not this account's any more, or gone: with its age it would still be shown to the wrong person. */
+    @Test
+    fun `what the server denies does not stay, on any kind of page`() = onMain {
+        wire.countDown()
+        for (status in listOf(403, 404)) for (kind in listOf(MetricKind.weight, MetricKind.activeEnergy, MetricKind.bmi)) {
+            cache.invalidateAll()
+            val writtenAt = seed(age = 3600.0)
+            val rows = listOf(Measurement(id = "e", kind = MetricKind.activeEnergy, recordedAt = writtenAt.addingTimeInterval(-3600.0), value = MeasurementValue.Scalar(400.0)))
+            cache.write(CacheKey.MeasurementsRecentKind(type = "ACTIVE_ENERGY_BURNED:day", limit = 400), encodeJSON(rows), at = writtenAt)
+            val store = store(kind = kind, status = status)
+            store.showStoredStateIfEmpty(range = ChartDetailRange.month, limit = 400)
+            store.load()
+            val what = "$kind after $status"
+            assertNotNull(what, store.error)
+            assertEquals(what, emptyList<Double>(), store.drawn)
+            assertEquals(what, 0, store.recentInRange.size)
+            assertNull(what, store.latestPoint)
+            assertNull(what, store.pageAgeCaption())
+            assertFalse(what, store.dataState.hasValue)
+        }
     }
 
     @Test

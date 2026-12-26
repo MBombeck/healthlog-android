@@ -11,6 +11,13 @@ import org.junit.Test
 /** Transferred from HealthLogTests/Models/MedicationDoseHistoryWireTests.swift. */
 class MedicationDoseHistoryWireTests {
     @Test
+    fun `the last moment of a dose is read where it can be, and the row stays`() {
+        fun row(field: String) = hlJson.decodeFromString<MedicationDoseHistoryRow>("""{"kind":"slot","at":"2026-06-01T06:00:00.000Z","status":"missed"$field}""")
+        assertEquals(Instant.parse("2026-06-01T10:00:00Z"), row(""","missedAfter":"2026-06-01T10:00:00.000Z"""").missedAfter)
+        for (field in listOf("", ""","missedAfter":null""", ""","missedAfter":"soon"""", ""","missedAfter":7""", ""","missedAfter":{"at":1}""")) assertNull(field, row(field).missedAfter)
+    }
+
+    @Test
     fun decodesFullShape() {
         val envelope = hlJson.decodeFromString<MedicationDoseHistoryEnvelope>(
             """

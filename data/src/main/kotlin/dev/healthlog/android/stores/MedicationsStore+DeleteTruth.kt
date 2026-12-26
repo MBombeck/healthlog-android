@@ -42,7 +42,9 @@ internal suspend fun MedicationsStore.finishReopenedRow(
 internal fun MedicationsStore.forgetTake(takenBack: IntakeTakenBack, slotAt: Instant?) {
     forgetOwnWrite(takenBack.writeKey)
     if (slotAt == null) return
+    noteReopenedSlot(takenBack.medicationId, slotAt)
     resolvedDoseLedger.forgetSlot(medicationId = takenBack.medicationId, slotAt = slotAt)
+    reopenDayBefore(takenBack.medicationId, slotAt)
     onDoseTakenBack?.invoke(MedicationReminderCompletion.ResolvedSlot(takenBack.medicationId, slotAt))
 }
 // inlined: beyondToday: LocalReminderFeed holds the doses of other days, `takeBack`

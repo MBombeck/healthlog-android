@@ -27,7 +27,7 @@ data class MedicationScheduleDTO(
     val rrule: String? = null,
     /** Days after the last dose taken. */
     val rollingIntervalDays: Int? = null,
-    /** Without it the span of the window counts. */
+    /** Without it the span of the window counts, where the row has a single time. */
     val reminderGraceMinutes: Int? = null,
     /**
      * Weeks on. The phase counts from the medication's start day; there is no

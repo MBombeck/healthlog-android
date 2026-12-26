@@ -1,11 +1,14 @@
 package dev.healthlog.android.services
 
 import dev.healthlog.android.models.AIProvider
+import dev.healthlog.android.models.AIProviderConfig
 import dev.healthlog.android.services.ai.BYOProviderID
+import dev.healthlog.android.stores.AIConsentRequest
 import dev.healthlog.android.util.InMemoryUserDefaults
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNotNull
+import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
 import org.junit.Test
 import org.junit.runner.RunWith
@@ -254,6 +257,18 @@ class AIConsentStoreTests {
             change(store)
             assertTrue(name, store.revision > before)
         }
+    }
+
+    @Test
+    fun `nobody is asked by the app before a page with an AI was open`() {
+        val config = AIProviderConfig(provider = "ANTHROPIC", hasAnthropicKey = true)
+        val store = makeStore()
+        assertNull(AIConsentRequest.pending(config, store, honourDecline = true))
+        assertNotNull("asked for in the settings", AIConsentRequest.pending(config, store, honourDecline = false))
+        store.noteAIPage()
+        assertNotNull(AIConsentRequest.pending(config, store, honourDecline = true))
+        store.clearOnLogout()
+        assertNull("the next account", AIConsentRequest.pending(config, store, honourDecline = true))
     }
 
     @Test

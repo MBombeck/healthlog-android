@@ -63,13 +63,14 @@ class AllergiesRepository(
         val key = IdempotencyKey()
         return writeAhead(OutboxKind.deleteAllergy, RecordsPayloads.DeleteAllergy(id), key, clientEntityId = id, hold = hold) {
             val deleted = api.send(APIRequest.delete<DeleteRecordResult>("/api/allergies/$id", idempotencyKey = key)).deleted
-            invalidate(listOf(CacheKey.Allergies))
+            swr?.dropEntries(listOf(id), from = listOf(CacheKey.Allergies))
             deleted
         }
     }
 
     suspend fun replayDelete(id: String, idempotencyKey: String) {
         api.send(APIRequest.delete<DeleteRecordResult>("/api/allergies/$id", idempotencyKey = IdempotencyKey(idempotencyKey)))
+        swr?.dropEntries(listOf(id), from = listOf(CacheKey.Allergies))
     }
 
     private suspend fun invalidate(keys: List<CacheKey>) {
@@ -91,6 +92,6 @@ class AllergiesRepository(
 
     companion object {
         /** Gone already, or somebody else's. */
-        fun isNotFound(error: Throwable): Boolean = error is HLError.Server && error.status == 404
+        fun isNotFound(error: Throwable): Boolean = error is HLError.Server && error.refuses(404)
     }
 }

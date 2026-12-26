@@ -72,6 +72,6 @@ object MedicationDoseText {
     }
 }
 
-/** The dose in the reader's language, see [MedicationDoseText]. */
+/** The dose in the reader's language, for the medication as a whole. That of one time of its plan is [plannedDose]. */
 val Medication.shownDose: String
-    get() = MedicationDoseText.shown(dose)
+    get() = plannedDose(slot = null).text

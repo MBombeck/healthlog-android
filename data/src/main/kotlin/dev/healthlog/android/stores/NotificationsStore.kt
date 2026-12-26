@@ -121,6 +121,8 @@ class NotificationsStore(
                     }
                     is SWRState.Failed -> {
                         state.lastKnown?.let { show(it, isStale = true) }
+                        if (state.error.deniesData) payload = null
+                        isShowingStaleCache = payload != null
                         error = state.error
                     }
                 }

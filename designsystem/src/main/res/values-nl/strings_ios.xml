@@ -1854,6 +1854,9 @@
     <string name="android_health_running">Gezondheidsgegevens worden overgezet</string>
     <string name="android_health_syncapp_text">Als Android het vraagt, open de link met HealthLog. Verwijder daarna HealthLog Sync, zodat niets dubbel wordt verstuurd.</string>
     <string name="android_health_syncapp_title">Neemt het over van HealthLog Sync</string>
+    <string name="android_probe_certificate">deze telefoon vertrouwt het certificaat van de server niet</string>
+    <string name="android_probe_noanswer">de server antwoordt niet</string>
+    <string name="android_probe_unknownhost">er is geen server op dit adres</string>
     <string name="android_reminders_channel_critical">Kritiek medicatiealarm</string>
     <string name="android_reminders_channel_notices">Mededelingen</string>
     <string name="android_reminders_locked_title">Tijd voor je medicatie</string>
@@ -1876,6 +1879,8 @@
     <string name="android_reminders_obstacle_ontime">Herinneringen kunnen te laat komen of uitblijven.</string>
     <string name="android_reminders_ontime_text">Om batterij te sparen houdt Android apps tegen. Sta HealthLog toe je op de minuut te herinneren, ook als de telefoon slaapt.</string>
     <string name="android_reminders_ontime_title">Op tijd herinneren</string>
+    <string name="android_reminders_unreadable_body">Deze telefoon kon de medicatieherinneringen niet lezen. Open de app, dan worden ze opnieuw ingesteld.</string>
+    <string name="android_reminders_unreadable_title">Controleer je herinneringen</string>
     <string name="applock_prompt_fallback">Gebruik toegangscode</string>
     <string name="applock_prompt_reason">HealthLog ontgrendelen</string>
     <string name="appstore_disclaimer_card_subtitle">Lees dit voor gebruik.</string>
@@ -3272,7 +3277,7 @@
     <string name="hrvbalance_short_high">Hoog</string>
     <string name="hrvbalance_short_low">Laag</string>
     <string name="t_https_is_added_automatically_a0a9">https:// wordt automatisch toegevoegd.</string>
-    <string name="t_https_is_added_automatically_self_signed_75bd">https:// wordt automatisch toegevoegd. Zelfondertekende certificaten worden momenteel niet ondersteund.</string>
+    <string name="t_https_is_added_automatically_self_signed_75bd">https:// wordt automatisch toegevoegd. Installeer een eigen certificaatautoriteit eerst in de Android-instellingen.</string>
     <string name="t_ios_asks_for_this_permission_only_once_p_1543">iOS vraagt per installatie maar één keer om deze toestemming.</string>
     <string name="t_ios_hasn_t_delivered_anything_yet_c841">iOS heeft nog niets geleverd.</string>
     <string name="t_ios_is_not_showing_banners_right_now_re_2477">Android toont nu niets van HealthLog.</string>
@@ -4744,6 +4749,8 @@
     <string name="med_dose_action_snooze">Later herinneren (%1$s min)</string>
     <string name="med_dose_action_take">Innemen</string>
     <string name="med_dose_action_undo">Ongedaan maken</string>
+    <string name="med_dose_amount_byplan">hoeveelheid: zie schema</string>
+    <string name="med_dose_amount_other">andere hoeveelheid, zie schema</string>
     <string name="med_dose_form_title">Inname vastleggen</string>
     <string name="med_dose_state_due">Aan de beurt</string>
     <string name="med_dose_state_missed">Gemist</string>
@@ -6651,11 +6658,13 @@
     <string name="settings_cycle_optin_label">Cyclusregistratie inschakelen</string>
     <string name="settings_cycle_optin_offer_confirm">Cyclusregistratie inschakelen</string>
     <string name="settings_cycle_optin_offer_title">Cyclusregistratie inschakelen?</string>
-    <string name="settings_cycle_purge_confirm_message">Verwijdert alle menstruaties, dagregistraties, voorspellingen en eigen symptomen van je server. Gegevens in Apple Health blijven ongewijzigd. Dit kan niet ongedaan worden gemaakt.</string>
+    <string name="settings_cycle_purge_confirm_message">Verwijdert alle menstruaties, dagregistraties, voorspellingen en eigen symptomen van je server. Gegevens in Health Connect blijven ongewijzigd. Dit kan niet ongedaan worden gemaakt.</string>
     <string name="settings_cycle_purge_confirm_title">Alle cyclusgegevens verwijderen?</string>
     <string name="settings_cycle_purge_done">Cyclusgegevens verwijderd.</string>
     <string name="settings_cycle_purge_failed">Verwijderen is mislukt. Probeer het opnieuw.</string>
+    <string name="settings_cycle_purge_keep">Wachtende gegevens bewaren</string>
     <string name="settings_cycle_purge_title">Alle cyclusgegevens verwijderen</string>
+    <string name="settings_cycle_purge_unsettled">De server antwoordde niet, dus het is niet zeker dat je cyclusgegevens verwijderd zijn. Oudere gegevens die nog op deze telefoon wachten, worden tot dan niet verzonden. Verwijder opnieuw of bewaar ze.</string>
     <string name="settings_dashboard_asks_alwaysshown">Te late doses en vragen over de server verschijnen altijd.</string>
     <string name="settings_dashboard_asks_kind_featureoffer">Functies</string>
     <string name="settings_dashboard_asks_kind_sleeprating">Slaapbeoordeling</string>
@@ -6905,6 +6914,7 @@
     <string name="settings_licenses_sourcecode">Broncode</string>
     <string name="settings_licenses_text">Licentietekst</string>
     <string name="settings_localreport_title">Artsenrapport (lokaal)</string>
+    <string name="settings_mcp_error_maybecreated">Misschien is er al een token aangemaakt. Kijk in de lijst.</string>
     <string name="settings_mcp_scope_body">Je metingen, labuitslagen en medicatie, alleen lezen, tenzij je uitdrukkelijk meer toestaat.</string>
     <string name="settings_modules_imaging_subtitle">MRI, CT, röntgen en echo met verslag en beelden</string>
     <string name="settings_modules_mcp_subtitle">Een externe assistent je dossier laten lezen via MCP.</string>
@@ -7149,6 +7159,7 @@
     <string name="share_protected_badge">Beveiligd met wachtwoordzin</string>
     <string name="share_qr_caption">Of laat je arts deze code scannen. Hij bevat de link en de wachtwoordzin.</string>
     <string name="sharelink_error_forbiddenleaf">Een van de gekozen onderdelen kan niet via een deellink worden gedeeld (bijvoorbeeld verzekeringsgegevens). Haal het uit de selectie en probeer het opnieuw.</string>
+    <string name="sharelink_error_maybecreated">Misschien is er al een link aangemaakt. Kijk in de lijst.</string>
     <string name="sharelink_error_selectionrejected">De server heeft de gekozen onderdelen geweigerd. Open de selectie opnieuw (daarmee wordt de lijst opnieuw geladen) en kies nog een keer.</string>
     <string name="sharelink_remint_body">De oude link blijft ingetrokken en kan niet worden hersteld. Je maakt hier een nieuwe link aan, met een nieuw token en een nieuwe wachtwoordzin. Je arts heeft beide opnieuw nodig. Je moet ook de onderdelen opnieuw kiezen, omdat de oude selectie niet meer kan worden gelezen.</string>
     <string name="sharelink_retired_action">Nieuwe link maken</string>

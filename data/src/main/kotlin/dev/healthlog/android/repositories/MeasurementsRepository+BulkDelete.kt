@@ -45,16 +45,16 @@ suspend fun MeasurementsRepository.bulkDelete(requested: List<String>): Int {
         } catch (error: Exception) {
             val failure = if (error is HLError && error.shouldPersistToOutbox) queueUnsent(chunks.drop(index + 1), after = op.id, error) else error
             // What went before is deleted all the same.
-            if (index > 0) invalidateAfterWriteAllKinds()
+            if (index > 0) forgetDeleted(chunks.take(index).flatten())
             throw failure
         }
     }
-    invalidateAfterWriteAllKinds()
+    forgetDeleted(ids)
     return deleted
 }
 
 suspend fun MeasurementsRepository.replayBulkDelete(ids: List<String>, idempotencyKey: String): Int =
-    postBulkDelete(ids, IdempotencyKey(idempotencyKey)).also { invalidateAfterWriteAllKinds() }
+    postBulkDelete(ids, IdempotencyKey(idempotencyKey)).also { forgetDeleted(ids) }
 
 /**
  * Takes a delete back. Half of a blood pressure brings the other half and the

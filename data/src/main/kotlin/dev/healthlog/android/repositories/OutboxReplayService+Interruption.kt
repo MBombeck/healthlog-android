@@ -72,6 +72,8 @@ private fun isPastResendWindow(op: OutboxQueue.Operation, now: Instant): Boolean
  */
 internal suspend fun OutboxReplayService.keepsItsTurn(op: OutboxQueue.Operation, now: Instant): Boolean {
     if (outbox.isSending(op.id)) return true
+    // Nobody knows when the wipe is settled. A later entry does not wait for it.
+    if (outbox.isHeldByWipe(op)) return false
     return !isDelivered(op) && op.holdReason(maxAttempts) == null && !isPastResendWindow(op, now) && outbox.isReplayable(op.id)
 }
 
@@ -82,6 +84,7 @@ internal suspend fun OutboxReplayService.holdsThisPass(op: OutboxQueue.Operation
         completeDelivery(op)
         return true
     }
+    if (outbox.isHeldByWipe(op)) return true
     if (isPastResendWindow(op, now)) {
         retainAsDeadLetter(op, OutboxDiscardNotice.Reason.responseUnreadable, lastError = op.lastError, now = now)
         return true

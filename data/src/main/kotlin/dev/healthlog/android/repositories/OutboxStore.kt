@@ -97,9 +97,9 @@ class OutboxStore internal constructor(database: OutboxDatabase, private val cip
     suspend fun deleteAll() = operations.deleteAll()
 
     /** Only rows that used up their attempts and are older than [minAge] seconds. They are kept, not deleted. */
-    suspend fun markDeadLetters(maxAttempts: Int, minAge: Double, now: Instant): List<OutboxOperationSnapshot> {
+    suspend fun markDeadLetters(among: Set<UUID>, maxAttempts: Int, minAge: Double, now: Instant): List<OutboxOperationSnapshot> {
         val due = operations.live().filter {
-            it.attempts >= maxAttempts && now.timeIntervalSince(Instant.ofEpochMilli(it.createdAt)) >= minAge
+            UUID.fromString(it.id) in among && it.attempts >= maxAttempts && now.timeIntervalSince(Instant.ofEpochMilli(it.createdAt)) >= minAge
         }
         return due.map { row ->
             operations.markDeadLetter(row.id, lastError = null, now = now.toEpochMilli())

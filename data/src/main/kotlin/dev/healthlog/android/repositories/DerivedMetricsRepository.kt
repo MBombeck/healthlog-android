@@ -40,7 +40,10 @@ class DerivedMetricsRepository(private val api: APIClientProtocol, private val s
     suspend fun fetchBatch(metrics: List<String>, forceRevalidate: Boolean = false): List<DerivedMetricDTO> =
         fetchBatchIfAnswered(metrics, forceRevalidate).orEmpty()
 
-    /** Null when nobody answered and nothing of today is stored, which is not the same as an empty answer. */
+    /**
+     * Null when nobody answered and nothing of today is stored, which is not the same as an empty answer. A server
+     * that refuses or is broken answers with nothing: the scores have no line that would say how old they are.
+     */
     suspend fun fetchBatchIfAnswered(metrics: List<String>, forceRevalidate: Boolean = false): List<DerivedMetricDTO>? {
         val tokens = batchTokens(metrics)
         if (tokens.isEmpty()) return emptyList()
@@ -53,7 +56,11 @@ class DerivedMetricsRepository(private val api: APIClientProtocol, private val s
             throw cancellation
         } catch (error: Exception) {
             // One unknown name refuses the whole batch: then one by one.
-            if (error is HLError.Server && (error.status == 404 || error.status == 422)) fetchAll(metrics) else cachedBatch(metrics)
+            when {
+                error is HLError.Server && (error.hasNoRoute || error.refuses(422)) -> fetchAll(metrics)
+                error is HLError && error.isUnanswered -> cachedBatch(metrics)
+                else -> emptyList()
+            }
         }
     }
 

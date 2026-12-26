@@ -66,6 +66,9 @@ class MedicationsStore(
     /** Until then an empty list means nothing. */
     var hasLoadedMedications by mutableStateOf(false)
         internal set
+
+    /** The list is empty by what is stored alone. The server has not said so in this process. */
+    internal var isEmptyUnconfirmed = false
     var todayIntakes: List<MedicationIntake> by mutableStateOf(emptyList())
         internal set
     var compliance: List<ComplianceDay> by mutableStateOf(emptyList())
@@ -94,6 +97,9 @@ class MedicationsStore(
     /** Whether the doses on screen are known to be right, see [DoseStateConfirmation]. */
     var doseConfirmation by mutableStateOf(DoseStateConfirmation())
         internal set
+
+    /** Last evening's doses, for the hours in which they can still be taken, see [openDosesOverMidnight]. */
+    internal var dayBefore: DayBefore? by mutableStateOf(null)
 
     /** Every local change moves it on. An answer that was under way then is older and dropped. */
     internal var mutationGeneration = 0L
@@ -209,6 +215,8 @@ class MedicationsStore(
         val loadGeneration = mutationGeneration
         val day = accountDayKey
         beginDoseHoldIfUnknown()
+        adoptDayBefore(swr)
+        noteWaitingExtraTakes()
         coroutineScope {
             launch {
                 consumeMeds(
@@ -236,6 +244,7 @@ class MedicationsStore(
         }
         refreshAllCardComplianceSnapshotsThrottled(sessionLease = sessionLease)
         settleToday()
+        recheckDayBefore()
     }
 
     /** Without a cache, in tests. */
@@ -253,16 +262,18 @@ class MedicationsStore(
                 val fetched = meds.await()
                 sessionLease.requireCurrent()
                 medications = preservingLocalArchivedAt(fetched)
+                dropAnsweredReopenings()
                 hasLoadedMedications = true
                 val fetchedToday = today.await()
                 sessionLease.requireCurrent()
                 val freshAt = HLClock.now()
                 val listAsOf = repo.todayListAsOf(matching = fetchedToday)
                 sessionLease.requireCurrent()
+                keepDayBefore(freshAt)
                 contract.todayListAsOf = listAsOf
                 contract.todayListDay = day
                 todayIntakes = foldingResolvedDoses(
-                    resolvedDoseLedger.read(), into = fetchedToday, asOf = ledgerCutoff(freshAt),
+                    knownDoses(), into = fetchedToday, asOf = ledgerCutoff(freshAt),
                     listAsOf = listAsOf, reopenings = resolvedDoseLedger.reopenings(),
                 )
                 freshTodayIntakesDeliveries += 1
@@ -276,6 +287,7 @@ class MedicationsStore(
             sessionLease.requireCurrent()
             reconcileSpeziSchedulerIfAvailable()
             refreshAllCardComplianceSnapshots(sessionLease)
+            recheckDayBefore()
         } catch (cancellation: CancellationException) {
             throw cancellation
         } catch (failure: Exception) {
@@ -317,7 +329,13 @@ class MedicationsStore(
                 }
                 is SWRState.Failed -> {
                     val lastKnown = state.lastKnown
-                    if (lastKnown != null && !superseded) show(lastKnown, isStale = true)
+                    when {
+                        superseded -> Unit
+                        lastKnown != null -> show(lastKnown, isStale = true)
+                        state.error.deniesData -> dropDeniedList()
+                        // The server is broken. What the page has stays, and it says that it is old.
+                        else -> isShowingStaleCache = hasLoadedMedications
+                    }
                     isLoading = false
                     error = state.error
                 }
@@ -325,10 +343,20 @@ class MedicationsStore(
         }
     }
 
+    /** No list is loaded any more, which is not an empty list: the reminders of this phone stay as they are. */
+    private fun dropDeniedList() {
+        medications = emptyList()
+        hasLoadedMedications = false
+        isShowingStaleCache = false
+        isEmptyUnconfirmed = false
+    }
+
     private fun show(rows: List<Medication>, isStale: Boolean) {
         medications = preservingLocalArchivedAt(rows)
+        dropAnsweredReopenings()
         hasLoadedMedications = true
         isShowingStaleCache = isStale
+        isEmptyUnconfirmed = isStale && rows.isEmpty()
     }
 
     /**
@@ -346,10 +374,12 @@ class MedicationsStore(
         loadGeneration: Long,
         sessionLease: AuthenticatedSessionLease,
     ) {
+        var stored: List<MedicationIntake>? = null
         stream.takeWhile { authenticatedEffectIsCurrent(sessionLease) }.collect { state ->
             when (state) {
                 is SWRState.Empty -> Unit
                 is SWRState.Cached -> {
+                    stored = state.value
                     val cachedAt = HLClock.now().addingTimeInterval(-state.age)
                     val listAsOf = repo.todayListAsOf(matching = state.value)
                     if (!authenticatedEffectIsCurrent(sessionLease) || !acceptsCachedTodayIntakes(cachedAt)) return@collect
@@ -369,7 +399,13 @@ class MedicationsStore(
                         contract.droppedTodayAnswer = true
                     }
                 }
-                is SWRState.Failed -> state.lastKnown?.let { applyTodayIntakes(it, loadGeneration, asOf = doseConfirmation.asOf, notify = true, day = day) }
+                is SWRState.Failed -> if (state.error.deniesData) {
+                    todayIntakes = emptyList()
+                    lastFreshTodayIntakesAt = null
+                } else {
+                    // The page says since when the doses are known, so a broken server takes none of them away.
+                    stored?.let { applyTodayIntakes(it, loadGeneration, asOf = doseConfirmation.asOf, notify = true, day = day) }
+                }
             }
         }
         noteTodayIntakesStreamEnded()
@@ -381,7 +417,10 @@ class MedicationsStore(
                 is SWRState.Empty -> Unit
                 is SWRState.Cached -> compliance = state.value
                 is SWRState.Fresh -> compliance = state.value
-                is SWRState.Failed -> state.lastKnown?.let { compliance = it }
+                is SWRState.Failed -> {
+                    state.lastKnown?.let { compliance = it }
+                    if (state.error.deniesData) compliance = emptyList()
+                }
             }
         }
     }
@@ -435,6 +474,7 @@ class MedicationsStore(
         resetDoseConfirmation()
         medications = emptyList()
         hasLoadedMedications = false
+        isEmptyUnconfirmed = false
         todayIntakes = emptyList()
         compliance = emptyList()
         // iOS keeps these two for the next account.

@@ -115,18 +115,22 @@ class ResolvedDoseLedger(private val url: File?) {
     fun contains(medicationId: String, slotAt: Instant, recordedAfter: Instant? = null, listAsOf: Instant? = null): Boolean =
         read().any { it.isSameSlot(medicationId = medicationId, slotAt = slotAt) && it.speaks(after = recordedAfter, listAsOf = listAsOf) }
 
-    fun entries(recordedAfter: Instant?, listAsOf: Instant? = null): List<ResolvedDose> =
-        read().filter { it.speaks(after = recordedAfter, listAsOf = listAsOf) }
+    /** [listEnds] is the end of the day the list is of: about a dose after it the list says nothing. */
+    fun entries(recordedAfter: Instant?, listAsOf: Instant? = null, listEnds: Instant? = null): List<ResolvedDose> =
+        read().filter { it.isPast(listEnds) || it.speaks(after = recordedAfter, listAsOf = listAsOf) }
+
+    private fun ResolvedDose.isPast(listEnds: Instant?): Boolean = listEnds != null && slotAt >= listEnds
 
     /**
      * A new list is there: what it already knows goes, so a dose deleted on
      * the web is open again everywhere. Says how many went. [listAsOf] is kept
      * and only moves forward.
+     * A dose of midnight taken shortly before stays, see [entries]: today's list has no row for it.
      */
-    fun prune(recordedBefore: Instant, listAsOf: Instant? = null): Int {
+    fun prune(recordedBefore: Instant, listAsOf: Instant? = null, listEnds: Instant? = null): Int {
         var dropped = 0
         mutate { stored ->
-            val kept = stored.entries.filter { it.speaks(after = recordedBefore, listAsOf = listAsOf) }
+            val kept = stored.entries.filter { it.isPast(listEnds) || it.speaks(after = recordedBefore, listAsOf = listAsOf) }
             dropped = stored.entries.size - kept.size
             stored.copy(entries = kept, listAsOf = if (listAsOf == null) stored.listAsOf else maxOf(stored.listAsOf ?: listAsOf, listAsOf))
         }

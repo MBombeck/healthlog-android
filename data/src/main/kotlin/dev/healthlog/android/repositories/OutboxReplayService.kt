@@ -34,6 +34,8 @@ class OutboxReplayService(
     internal val deadLetterMinAge: Double = 7.0 * 24 * 60 * 60,
     /** Seconds between two attempts of a row. */
     internal val attemptBackoff: Double = 60.0,
+    /** The same for a row that used up its attempts. */
+    internal val heldBackoff: Double = 15.0 * 60,
     internal val clock: () -> Instant = { HLClock.now() },
     /** The server answers but is unwell. A failure then is not the write's. */
     internal val serverHealthDegraded: (suspend () -> Boolean)? = null,
@@ -161,7 +163,7 @@ class OutboxReplayService(
             return
         }
         val envelope = decode<OutboxQueue.Payloads.ReminderIntake>(op)
-        medicationsRepo.replayReminderIntake(entry = envelope.entry, idempotencyKey = op.idempotencyKey)
+        medicationsRepo.replayReminderIntake(entry = envelope.entry, idempotencyKey = op.idempotencyKey, looksFirst = waitedLong(op))
     }
 
     private fun provisionalCreateLanded(localID: String, `as`: String): String? {
@@ -215,7 +217,7 @@ class OutboxReplayService(
             }
             OutboxKind.logMedicationIntake -> {
                 val p = decode<OutboxQueue.Payloads.LogMedicationIntake>(op)
-                medicationsRepo.replayLogIntake(p.medicationId, p.body, idempotencyKey = op.idempotencyKey)
+                medicationsRepo.replayLogIntake(p.medicationId, p.body, idempotencyKey = op.idempotencyKey, looksFirst = waitedLong(op))
             }
             OutboxKind.undoUnansweredIntake ->
                 medicationsRepo.replayTakeBack(decode<UnansweredIntake>(op), queuedAt = op.createdAt, idempotencyKey = op.idempotencyKey, now = clock())

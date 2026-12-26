@@ -39,6 +39,14 @@ import kotlin.coroutines.cancellation.CancellationException
 import kotlinx.coroutines.async
 import kotlinx.coroutines.coroutineScope
 
+/** What became of "Delete all cycle data". */
+sealed interface CyclePurgeState {
+    data object Idle : CyclePurgeState
+    data object Running : CyclePurgeState
+    data object Done : CyclePurgeState
+    data class Failed(val text: String) : CyclePurgeState
+}
+
 /** The calendar, the cycles and what is forecast. While the cycle is off it asks for nothing and writes nothing. */
 class CycleStore(
     /** For the extensions in the files beside this one. */
@@ -105,20 +113,22 @@ class CycleStore(
     var startNotice: CycleStartNotice? by mutableStateOf(null)
         internal set
 
-    override fun clearOnLogout() = resetInMemoryState()
+    var purgeState: CyclePurgeState by mutableStateOf(CyclePurgeState.Idle)
+        private set
+
+    /** Nobody knows whether everything was deleted, and entries from before are held for that. */
+    var isPurgeUnsettled by mutableStateOf(false)
+        private set
+
+    override fun clearOnLogout() {
+        resetInMemoryState()
+        purgeState = CyclePurgeState.Idle
+        isPurgeUnsettled = false
+    }
 
     private fun resetInMemoryState() {
-        calendar = null
+        dropWhatIsShown()
         shownMonth = null
-        loadedWindow = null
-        cycles = emptyList()
-        stats = null
-        profile = null
-        prediction = null
-        predictionProvenance = null
-        offlinePrediction = null
-        verdict = null
-        verdictIsRestored = false
         flowReconciliationDeclined = emptySet()
         customSymptoms = emptyList()
         customSymptomsError = null
@@ -355,21 +365,43 @@ class CycleStore(
         }
     }
 
-    /** Everything about the cycle, on the server and here. */
+    /** For the page with the button, each time it opens. */
+    fun showPurge() {
+        if (purgeState == CyclePurgeState.Running) return
+        if (purgeState == CyclePurgeState.Done) purgeState = CyclePurgeState.Idle
+        isPurgeUnsettled = repository.isPurgeUnsettled
+    }
+
+    /** Everything about the cycle, on the server and here. Also while the cycle is off: what was noted before is still there. */
     suspend fun purgeAll(): Boolean {
-        if (!gate.isCycleTrackingAvailable) return false
-        lastError = null
-        return try {
+        if (purgeState == CyclePurgeState.Running) return false
+        purgeState = CyclePurgeState.Running
+        var outcome: CyclePurgeState = CyclePurgeState.Idle
+        try {
             repository.purgeAll()
-            resetInMemoryState()
-            load()
-            true
+            outcome = CyclePurgeState.Done
         } catch (cancellation: CancellationException) {
             throw cancellation
         } catch (error: Exception) {
             note(error)
-            false
+            val isRefusal = error is HLError.Server && !error.fromElsewhere && error.status in 400..499 || error is HLError.ModuleDisabled
+            outcome = CyclePurgeState.Failed(if (isRefusal) HLError.userFacingText(error) else localized("settings.cycle.purge.failed"))
+        } finally {
+            isPurgeUnsettled = repository.isPurgeUnsettled
+            purgeState = outcome
         }
+        if (outcome == CyclePurgeState.Done || isPurgeUnsettled) {
+            resetInMemoryState()
+            load()
+        }
+        return outcome == CyclePurgeState.Done
+    }
+
+    /** After a wipe without an answer: the person wants the held entries sent. */
+    suspend fun keepWaitingEntries() {
+        repository.keepWaitingEntries()
+        isPurgeUnsettled = false
+        purgeState = CyclePurgeState.Idle
     }
 
     /** Without a network the last verdict stands, and the forecast is calculated here. */
@@ -411,14 +443,11 @@ class CycleStore(
         } catch (cancellation: CancellationException) {
             throw cancellation
         } catch (error: Exception) {
-            if (CycleRepository.isCycleDisabled(error)) {
-                isDisabled = true
-                prediction = null
-                predictionProvenance = null
-                offlinePrediction = null
-                verdict = null
-                verdictIsRestored = false
-                lastError = null
+            if ((error as? HLError)?.deniesData == true) {
+                dropWhatIsShown()
+                repository.forgetVerdict()
+                isDisabled = CycleRepository.isCycleDisabled(error)
+                lastError = if (isDisabled) null else redacted(error)
             } else {
                 lastError = redacted(error)
                 restoreStoredVerdict()
@@ -427,6 +456,19 @@ class CycleStore(
         } finally {
             isLoading = false
         }
+    }
+
+    private fun dropWhatIsShown() {
+        calendar = null
+        loadedWindow = null
+        cycles = emptyList()
+        stats = null
+        profile = null
+        prediction = null
+        predictionProvenance = null
+        offlinePrediction = null
+        verdict = null
+        verdictIsRestored = false
     }
 
     /** Turns the calendar to [month] and reads it when it is not there. */

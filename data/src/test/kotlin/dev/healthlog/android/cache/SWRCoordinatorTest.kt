@@ -1,6 +1,7 @@
 package dev.healthlog.android.cache
 
 import dev.healthlog.android.context
+import dev.healthlog.android.models.MetricKind
 import dev.healthlog.android.services.ReachabilityProviding
 import dev.healthlog.android.util.HLClock
 import dev.healthlog.android.util.HLError
@@ -18,6 +19,7 @@ import kotlinx.coroutines.yield
 import org.junit.After
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNull
+import org.junit.Assert.assertTrue
 import org.junit.Before
 import org.junit.Test
 import org.junit.runner.RunWith
@@ -64,12 +66,127 @@ class SWRCoordinatorTest {
         assertEquals(listOf(SWRState.Cached(listOf("a"), age = 3600.0)), read("b"))
     }
 
+    private fun restarted() = SWRCoordinator(shelf, connection)
+
+    private suspend fun SWRCoordinator.sees(key: CacheKey) = observe<List<String>>(key) { throw HLError.Offline }.toList()
+
+    /** Gone, a list reads as "none" to somebody who starts the app without a connection. In no area does a change delete it. */
+    @Test
+    fun `after a change every list is old, and still there after a restart without a connection`() = runBlocking {
+        val changes = MetricKind.entries.map { MutationKind.MeasurementChange(it) } + listOf(
+            MutationKind.MoodEntryChange, MutationKind.MedicationChange, MutationKind.MedicationIntakeChange, MutationKind.SettingsChange,
+        )
+        val records = listOf(CacheKey.MedicationsList, CacheKey.Allergies, CacheKey.LabsResults, CacheKey.Biomarkers, CacheKey.FamilyHistory, CacheKey.CycleProfile)
+        val keys = (changes.flatMap { it.affectedKeys } + records).distinct()
+        for (key in keys) swr.writeThrough(key, listOf(key.canonicalString))
+        swr.invalidate(keys)
+        connection.online = false
+        val next = restarted()
+        for (key in keys) {
+            assertEquals(listOf(SWRState.Cached(listOf(key.canonicalString), age = maxOf(key.staleAfter, key.staleAfterWhenEmpty) + 1)), next.sees(key))
+        }
+        connection.online = true
+        assertEquals("the server is asked", SWRState.Fresh(listOf("new")), restarted().observe<List<String>>(key) { listOf("new") }.toList().last())
+    }
+
+    /** The page took the entry away. The row still has it, and must not bring it back while the page is there. */
+    @Test
+    fun `whoever has the value does not get the old row back`() = runBlocking {
+        read("a")
+        swr.invalidate(listOf(key))
+        connection.online = false
+        assertEquals(listOf(SWRState.Empty, SWRState.Failed(HLError.Offline, lastKnown = null)), swr.sees(key))
+        connection.online = true
+        read("b")
+        connection.online = false
+        assertEquals(listOf(SWRState.Cached(listOf("b"), age = 0.0)), swr.sees(key))
+    }
+
+    @Test
+    fun `a page that was not open yet falls back on the old row`() = runBlocking {
+        read("a")
+        val next = restarted()
+        next.invalidate(listOf(key))
+        connection.online = false
+        assertEquals(listOf(SWRState.Cached(listOf("a"), age = 61.0)), next.sees(key))
+    }
+
+    /** An empty answer counts as new for longer. The first reading ends that too. */
+    @Test
+    fun `an empty list is old after a change as well`() = runBlocking {
+        val series = CacheKey.MeasurementSeries(MetricKind.weight, 30)
+        shelf.write(series, "[]".encodeToByteArray())
+        restarted().invalidate(listOf(series))
+        val age = HLClock.now().epochSecond - checkNotNull(shelf.readPayload(series)).updatedAt.epochSecond
+        assertTrue("$age", age > series.staleAfterWhenEmpty)
+    }
+
+    @Test
+    fun `what was deleted for good leaves nothing behind`() = runBlocking {
+        read("a")
+        swr.remove(listOf(key))
+        assertEquals(0, shelf.rowCount())
+        read("b")
+        swr.invalidateAll()
+        assertEquals("nor does the end of the account", 0, shelf.rowCount())
+    }
+
     @Test
     fun `a failure keeps the last answer in view`() = runBlocking {
         read("a")
         HLClock.hold(now.plusSeconds(61), zone)
         val states = swr.observe<List<String>>(key) { throw HLError.Offline }.toList()
         assertEquals(listOf(SWRState.Cached(listOf("a"), age = 61.0), SWRState.Failed(HLError.Offline, lastKnown = listOf("a"))), states)
+    }
+
+    @Test
+    fun `only where nobody answered the last answer still stands`() = runBlocking {
+        for (error in listOf(HLError.Offline, HLError.Network(HLError.Underlying.Timeout), HLError.Network(HLError.Underlying.ConnectionLost))) {
+            read("a")
+            assertEquals(SWRState.Failed(error, lastKnown = listOf("a")), swr.observe<List<String>>(key, forceRevalidate = true) { throw error }.toList().last())
+        }
+        val broken = HLError.Server(500, null, "boom")
+        assertEquals("nobody would know how old it is", SWRState.Failed(broken, lastKnown = null), swr.observe<List<String>>(key, forceRevalidate = true) { throw broken }.toList().last())
+        connection.online = false
+        assertEquals("a server that is broken today says nothing about the row", SWRState.Cached(listOf("a"), age = 0.0), restarted().sees(key).first())
+    }
+
+    /** Not this account's any more, or gone: a start without a connection must not show it either. */
+    @Test
+    fun `what the server denies leaves the phone`() = runBlocking {
+        val denials = listOf(
+            HLError.Server(403, "auth.forbidden", "no"), HLError.Server(404, "http.not_found", "gone"), HLError.Server(410, "http.gone", "gone"), HLError.ModuleDisabled("medications"),
+        )
+        val ways: List<suspend (HLError) -> Any?> = listOf(
+            { error -> swr.observe<List<String>>(key, forceRevalidate = true) { throw error }.toList().last().also { assertEquals(SWRState.Failed(error, lastKnown = null), it) } },
+            { error -> runCatching { swr.fetchCachingFirst<List<String>>(key, forceRevalidate = true) { throw error } }.exceptionOrNull().also { assertEquals(error, it) } },
+        )
+        for (error in denials) for (way in ways) {
+            read("a")
+            way(error)
+            assertNull("$error", shelf.readPayload(key))
+        }
+    }
+
+    @Test
+    fun `a refusal from elsewhere leaves the row`() = runBlocking {
+        for (status in listOf(403, 404, 410, 502)) {
+            read("a")
+            swr.observe<List<String>>(key, forceRevalidate = true) { throw HLError.Server(status, null, "HTTP $status", fromElsewhere = status != 502) }.toList()
+            runCatching { swr.fetchCachingFirst<List<String>>(key, forceRevalidate = true) { throw HLError.Server(status, null, "HTTP $status", fromElsewhere = status != 502) } }
+            assertEquals("$status", listOf("a"), swr.peek<List<String>>(key)?.value)
+        }
+    }
+
+    /** The page wrote what it knows better while the question was on its way. */
+    @Test
+    fun `a denial from before a change takes nothing`() = runBlocking {
+        read("a")
+        swr.observe<List<String>>(key, forceRevalidate = true) {
+            swr.writeThrough(key, listOf("b"))
+            throw HLError.Server(404, "http.not_found", "gone")
+        }.toList()
+        assertEquals(listOf("b"), swr.peek<List<String>>(key)?.value)
     }
 
     @Test

@@ -69,6 +69,11 @@ class NetworkReturn {
         if (returned) count += 1
     }
 
+    /** The server answers only now, a while after the network came back. What failed in between is asked again. */
+    fun noteServerReturn() {
+        count += 1
+    }
+
     companion object {
         val shared = NetworkReturn()
     }

@@ -3,6 +3,8 @@ package dev.healthlog.android.models
 import dev.healthlog.android.util.WireDate
 import dev.healthlog.android.util.splitOmittingEmpty
 import dev.healthlog.android.util.swiftInt
+import kotlinx.serialization.EncodeDefault
+import kotlinx.serialization.ExperimentalSerializationApi
 import kotlinx.serialization.KSerializer
 import kotlinx.serialization.Serializable
 import kotlinx.serialization.SerializationException
@@ -17,6 +19,7 @@ import kotlinx.serialization.encoding.Encoder
  *
  * `stockDosesRemaining` and `runwayDays`: null is "not tracked", 0 is "used up".
  */
+@OptIn(ExperimentalSerializationApi::class)
 @Serializable
 data class MedicationWireDTO(
     val id: String,
@@ -71,6 +74,8 @@ data class MedicationWireDTO(
     val createdAt: WireDate? = null,
     /** The server's next dose. Wins over the one computed here, and is never sent. */
     val nextDueAt: String? = null,
+    /** How much the dose at [nextDueAt] is. */
+    @EncodeDefault(EncodeDefault.Mode.NEVER) val nextDose: SlotDoseAnswer = SlotDoseAnswer.unsaid,
     /** [nextDueAt] is a dose that has passed and can still be taken. */
     val nextDueOverdue: Boolean? = null,
     val liveActivityEnabled: Boolean? = null,
@@ -90,6 +95,7 @@ data class MedicationWireDTO(
 }
 
 /** The medication as the app uses it, built from a [MedicationWireDTO]. */
+@OptIn(ExperimentalSerializationApi::class)
 @Serializable
 data class Medication(
     val id: String,
@@ -118,6 +124,8 @@ data class Medication(
     val deliveryForm: String? = null,
     val createdAt: WireDate? = null,
     val nextDueAt: WireDate? = null,
+    /** Of that dose alone: who names another one takes it away. */
+    @EncodeDefault(EncodeDefault.Mode.NEVER) val nextDose: SlotDoseAnswer = SlotDoseAnswer.unsaid,
     val nextDueOverdue: Boolean? = null,
     val liveActivityEnabled: Boolean? = null,
     val criticalAlarmEnabled: Boolean? = null,

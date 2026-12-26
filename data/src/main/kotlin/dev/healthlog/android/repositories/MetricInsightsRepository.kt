@@ -34,6 +34,8 @@ class MetricInsightsRepository(
     /** Whether text written by a model may be shown and stored. */
     private val statusTextAvailable: () -> Boolean = { true },
     private val timeZone: () -> ZoneId = { ProfileTimeZoneBox.shared.current },
+    /** A page that shows the assessment was opened. */
+    private val onPage: () -> Unit = {},
 ) {
     private enum class CachePolicy { cacheReadyText, bypass }
 
@@ -48,7 +50,10 @@ class MetricInsightsRepository(
     }
 
     /** The page of the metric. It only reads what the server wrote anyway, so it asks for no consent. */
-    suspend fun fetchAssessment(metric: MetricKind, locale: String): MetricStatusDTO? = read(metric, locale, CachePolicy.cacheReadyText)
+    suspend fun fetchAssessment(metric: MetricKind, locale: String): MetricStatusDTO? {
+        onPage()
+        return read(metric, locale, CachePolicy.cacheReadyText)
+    }
 
     /** Once more while the server still writes. Never stored. */
     suspend fun pollAssessment(metric: MetricKind, locale: String): MetricStatusDTO? = read(metric, locale, CachePolicy.bypass)
@@ -72,7 +77,7 @@ class MetricInsightsRepository(
             return api.send(req)
         } catch (error: HLError.Server) {
             // 404: an older server. 422: it does not know the metric. Both mean that there is none.
-            if (error.status == 404 || error.status == 422) return null
+            if (error.hasNoRoute || error.refuses(422)) return null
             throw error
         }
     }

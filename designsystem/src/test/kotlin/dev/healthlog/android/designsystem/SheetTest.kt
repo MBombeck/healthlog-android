@@ -1,5 +1,6 @@
 package dev.healthlog.android.designsystem
 
+import android.view.WindowManager
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -19,8 +20,10 @@ import dev.healthlog.android.testing.capture.CaptureVariant
 import dev.healthlog.android.testing.capture.CapturedScreen
 import dev.healthlog.android.testing.capture.ScreenCapture
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertTrue
 import org.junit.Assume.assumeTrue
 import org.junit.Test
+import org.robolectric.shadows.ShadowDialog
 
 /** A sheet under the finger: where it stands, when it goes, and that its caller hears of it. */
 class SheetTest(private val variant: CaptureVariant) : ScreenCapture(variant) {
@@ -79,6 +82,14 @@ class SheetTest(private val variant: CaptureVariant) : ScreenCapture(variant) {
     @Test
     fun `a form stands right under the status bar, a picker at half height`() {
         assertEquals(CaptureVariant.TOP_INSET.toDouble() to 0, run(HLSheetSize.Form) {})
+    }
+
+    /** Otherwise Android fills both bars with black over a light page. */
+    @Test
+    fun `the window of a sheet draws behind the bars of the system`() {
+        var flags = 0
+        run(HLSheetSize.Form) { runOnIdle { flags = checkNotNull(ShadowDialog.getLatestDialog().window).attributes.flags } }
+        assertTrue(flags and WindowManager.LayoutParams.FLAG_DRAWS_SYSTEM_BAR_BACKGROUNDS != 0)
     }
 
     @Test

@@ -55,8 +55,8 @@ sealed interface RelatedRecordPhase {
         /** A refusal is explained with the server's reason, and what is gone is said to be gone. */
         fun after(error: Exception, kind: RelatedLink.Kind, offReason: (ModuleKey) -> String?): RelatedRecordPhase = when {
             error is HLError.ModuleDisabled -> Disabled(kind.moduleKey?.let(offReason))
-            error is HLError.Server && error.status == 403 -> Disabled(kind.moduleKey?.let(offReason))
-            error is HLError.Server && error.status == 404 -> NotFound
+            error is HLError.Server && error.refuses(403) -> Disabled(kind.moduleKey?.let(offReason))
+            error is HLError.Server && error.refuses(404) -> NotFound
             else -> Failed
         }
     }

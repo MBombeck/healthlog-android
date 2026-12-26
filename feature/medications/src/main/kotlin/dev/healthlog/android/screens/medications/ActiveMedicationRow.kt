@@ -56,24 +56,30 @@ import dev.healthlog.android.designsystem.hlPressable
 import dev.healthlog.android.designsystem.localizedString
 import dev.healthlog.android.models.ComplianceNotApplicableReason
 import dev.healthlog.android.models.Medication
+import dev.healthlog.android.models.MedicationNextDose
+import dev.healthlog.android.models.MedicationSettledDose
+import dev.healthlog.android.models.MedicationTapDose
 import dev.healthlog.android.models.MedicationWindowStatus
+import dev.healthlog.android.models.SlotDoseAnswer
 import dev.healthlog.android.models.allowsManualDoseLogging
 import dev.healthlog.android.models.countsAsActive
 import dev.healthlog.android.models.isAppleHealthMirrored
 import dev.healthlog.android.models.needsScheduleFromAppleHealth
-import dev.healthlog.android.models.shownDose
+import dev.healthlog.android.models.plannedDose
 import dev.healthlog.android.models.tracksIntake
 import dev.healthlog.android.stores.MedicationsStore
 import dev.healthlog.android.util.Calendar
 import dev.healthlog.android.util.HLClock
 import dev.healthlog.android.util.UserDefaults
 import dev.healthlog.android.util.localized
+import dev.healthlog.android.util.timeIntervalSince
 import dev.healthlog.android.widgetshared.MedicationDoseLook
 import dev.healthlog.android.widgetshared.MedicationDosePhase
 import dev.healthlog.android.widgetshared.MedicationDoseTone
 import dev.healthlog.android.widgetshared.MedicationDoseWords
 import java.time.Instant
 import java.time.ZoneId
+import kotlin.math.abs
 
 /**
  * One medication as a card: its name and dose, what kind it is, when it was
@@ -112,21 +118,34 @@ fun MedicationCard(
     doseStateUnconfirmed: Boolean = false,
     /** "As of 18:12", when no answer came: no pill either, the buttons work. */
     doseStateAsOfLabel: String? = null,
+    /** What is known to be taken or skipped, see [MedicationNextDose]. */
+    settledDoses: List<MedicationSettledDose> = emptyList(),
+    /** The dose the buttons are about, see [MedicationTapDose]. Null when none is known. */
+    tapSlot: Instant? = null,
+    /** How much that dose is, as the server says it. */
+    tapDose: SlotDoseAnswer = SlotDoseAnswer.unsaid,
+    /** False: the buttons open the form. Then they name no dose as theirs, and nothing on the card says that one was logged. */
+    tapRecords: Boolean = true,
     profileTimeZone: ZoneId = HLClock.zone(),
     now: Instant = HLClock.now(),
 ) {
     val state = remember { MedicationCardState() }
+    val named = tapSlot?.takeIf { tapRecords }
     // Once per pass: both ask the recurrence engine.
     val status = when {
         doseStateUnconfirmed || doseStateAsOfLabel != null -> null
         serverWindowStatus != null -> serverWindowStatus.status
         else -> MedicationCard.resolveWindowStatus(medication, profileTimeZone, now)
     }
-    val nextDose = MedicationCard.computeNextDose(medication, profileTimeZone, now)
+    val nextDose = MedicationNextDose.next(medication, compliance?.currentDose, settledDoses, profileTimeZone, now)
+    val slot = named ?: nextDose
+    val current = compliance?.currentDose?.takeIf { dose -> slot != null && dose.targetAt?.let { abs(it.timeIntervalSince(slot)) < 60 } == true }
+    val said = tapDose.takeIf { named != null && it.isSaid } ?: current?.slotDose ?: SlotDoseAnswer.unsaid
+    val title = MedicationCard.titleLine(medication, slot, profileTimeZone, said)
     val cardActions = MedicationCardActions.resolve(medication, now)
     val categoryLabel = MedicationCard.categoryPillLabel(medication.category, medication.categoryLabel)
     val isActionable = medication.countsAsActive && medication.allowsManualDoseLogging
-    val spoken = MedicationCard.accessibilityCardLabel(medication, displayState, scheduleSummary, compliance, categoryLabel, status, doseStateAsOfLabel)
+    val spoken = MedicationCard.accessibilityCardLabel(title, medication, displayState, scheduleSummary, compliance, categoryLabel, status, doseStateAsOfLabel)
     val hint = localizedString("medications.row.detail_hint")
     val menu = cardMenu(cardActions.contextMenu, onHistory, onEdit, onHide, onArchive)
 
@@ -147,7 +166,7 @@ fun MedicationCard(
             containsChildren = true,
         ) {
             HLObjectCard(
-                MedicationCard.titleLine(medication),
+                title,
                 Modifier
                     .alpha(if (medication.countsAsActive) 1f else 0.6f)
                     // One sweep of light around the card: silver for taken, dark orange for skipped.
@@ -159,12 +178,18 @@ fun MedicationCard(
                 Column(Modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(HLSpace.md)) {
                     Marks(medication)
                     MedicationCategoryStatusRow(categoryLabel, status, doseStateAsOfLabel)
-                    ScheduleBlock(MedicationCardSchedule.resolve(medication, lastTakenAt, scheduleSummary, status, nextDose, now), status, snoozedUntil, now)
+                    ScheduleBlock(MedicationCardSchedule.resolve(medication, lastTakenAt, scheduleSummary, status, nextDose, now, profileTimeZone), status, snoozedUntil, now, profileTimeZone)
                     ComplianceSlot(medication, compliance, onComplianceTap)
                     if (isActionable) {
+                        // Where the strip above does not say it already.
+                        if (named != null && (named != nextDose || status == MedicationWindowStatus.inWindow)) {
+                            Text(MedicationTapDose.words(named, now, profileTimeZone), HLTextRole.note, Modifier.testTag("medications.action.dose"))
+                        }
                         ActionButtons(
                             state,
                             medication,
+                            subject = listOfNotNull(title, named?.let { MedicationTapDose.words(it, now, profileTimeZone) }).joinToString(", "),
+                            records = tapRecords,
                             isResting = isMarking || doseStateUnconfirmed,
                             deviatingDose = cardActions.deviatingDose,
                             onDeviatingDose = onDeviatingDose,
@@ -228,22 +253,20 @@ private fun Marks(medication: Medication) {
     }
 }
 
-/** Name and dose as one title. */
-internal fun MedicationCard.titleLine(medication: Medication): String {
-    val dose = medication.shownDose.trim()
-    return if (dose.isEmpty()) medication.name else "${medication.name} $dose"
-}
+/** Name and dose as one title: that of [slot], the dose the card is about, else that of the medication. */
+internal fun MedicationCard.titleLine(medication: Medication, slot: Instant? = null, zone: ZoneId = HLClock.zone(), said: SlotDoseAnswer = SlotDoseAnswer.unsaid): String =
+    said.or { medication.plannedDose(slot, zone) }.behind(medication.name)
 
 // MARK: - Schedule block
 
 /** What the strip says is resolved by [MedicationCardSchedule]; this only draws it. */
 @Composable
-private fun ScheduleBlock(strip: MedicationCardSchedule, windowStatus: MedicationWindowStatus?, snoozedUntil: Instant?, now: Instant) = HLFactGroup {
+private fun ScheduleBlock(strip: MedicationCardSchedule, windowStatus: MedicationWindowStatus?, snoozedUntil: Instant?, now: Instant, zone: ZoneId) = HLFactGroup {
     ScheduleLine(strip.last)
     if (strip.next != null) ScheduleLine(strip.next, MedicationCard.nextValueTint(windowStatus))
     if (snoozedUntil != null && snoozedUntil > now) {
         Text(
-            MedicationDoseWords.snoozedUntil(HLTimeFormat.time(snoozedUntil, UserDefaults.standard)),
+            MedicationDoseWords.snoozedUntil(HLTimeFormat.time(snoozedUntil, UserDefaults.standard, zone)),
             HLTextRole.note,
             Modifier.testTag("MedicationCard.snoozedUntil"),
         )
@@ -318,6 +341,9 @@ private fun ComplianceSkeleton(medicationId: String) {
 private fun ActionButtons(
     state: MedicationCardState,
     medication: Medication,
+    /** Which medication and which dose the buttons are about, for somebody who hears them. */
+    subject: String,
+    records: Boolean,
     isResting: Boolean,
     deviatingDose: MedicationCardActions.DeviatingDose?,
     onDeviatingDose: ((MedicationCardActions.DeviatingDose) -> Unit)?,
@@ -329,23 +355,28 @@ private fun ActionButtons(
     // iOS plays a light impact and the selection tick at once; Android has one motor and plays the tick.
     OnChange(state.skippedPulse) { _, _ -> haptics.performHapticFeedback(HapticFeedbackType.SegmentTick) }
     val take = HLTileActionItem(localizedString("med.dose.action.take"), icon = "checkmark") {
-        state.takenPulse += 1
-        state.beamTrigger += 1
+        if (records) {
+            state.takenPulse += 1
+            state.beamTrigger += 1
+        }
         onMarkTaken()
     }
     val skip = HLTileActionItem(localizedString("med.dose.action.skip"), icon = "forward.end") {
-        state.skippedPulse += 1
-        state.skipBeamTrigger += 1
+        if (records) {
+            state.skippedPulse += 1
+            state.skipBeamTrigger += 1
+        }
         onMarkSkipped()
     }
     DeviatingDoseAffordance(deviatingDose.takeUnless { isResting }, onDeviatingDose, Modifier.padding(top = HLSpace.xs).alpha(if (isResting) 0.5f else 1f)) {
-        Disabled(isResting) { HLTileActions(if (MedicationCard.offersSkip(medication)) listOf(take, skip) else listOf(take), subject = MedicationCard.titleLine(medication), spacing = HLSpace.sm) }
+        Disabled(isResting) { HLTileActions(if (MedicationCard.offersSkip(medication)) listOf(take, skip) else listOf(take), subject = subject, spacing = HLSpace.sm) }
     }
 }
 
 // MARK: - Accessibility
 
 private fun MedicationCard.accessibilityCardLabel(
+    title: String,
     medication: Medication,
     displayState: ActiveMedicationDisplayState,
     scheduleSummary: String,
@@ -354,7 +385,7 @@ private fun MedicationCard.accessibilityCardLabel(
     windowStatus: MedicationWindowStatus?,
     asOfLabel: String?,
 ): String = buildList {
-    add(titleLine(medication))
+    add(title)
     add(accessibilityCategoryStatusLabel(categoryLabel, windowStatus, asOfLabel))
     if (!medication.tracksIntake) add(localized("medications.recordOnly.badge"))
     MedicationCourseBadge.resolve(medication)?.let { add(it.title) }
@@ -368,17 +399,28 @@ private fun MedicationCard.accessibilityCardLabel(
 
 // MARK: - Static helpers
 
+/** "For the 23:30 dose", with the day when it is not one of today. [zone] is the one of the account, whose plan it is. */
+fun MedicationTapDose.Companion.words(`for`: Instant, now: Instant = HLClock.now(), zone: ZoneId = HLClock.zone()): String {
+    val calendar = Calendar(zone)
+    val time = HLTimeFormat.time(`for`, UserDefaults.standard, zone)
+    return if (calendar.isDate(`for`, inSameDayAs = now)) {
+        localized("med.ledger.for_dose", time)
+    } else {
+        localized("glp1.site.offer.detail", "${HLDateFormat.dayMonth(`for`, now, calendar = calendar)}, $time")
+    }
+}
+
 /** "today, 08:00", "yesterday, 08:00", "Wed 24 May, 08:00". */
-fun MedicationCard.relativeDateTime(date: Instant, now: Instant = HLClock.now()): String {
-    val calendar = Calendar.current
+fun MedicationCard.relativeDateTime(date: Instant, now: Instant = HLClock.now(), zone: ZoneId = HLClock.zone()): String {
+    val calendar = Calendar(zone)
     val day = calendar.day(date)
     val today = calendar.day(now)
-    val time = HLTimeFormat.time(date, UserDefaults.standard)
+    val time = HLTimeFormat.time(date, UserDefaults.standard, zone)
     val label = when (day) {
         today -> localized("medications.today")
         today.minusDays(1) -> localized("medications.yesterday")
         today.plusDays(1) -> localized("medications.tomorrow")
-        else -> HLDateFormat.appendingYearIfNeeded(date, base = "EEEMMMd")
+        else -> HLDateFormat.appendingYearIfNeeded(date, base = "EEEMMMd", calendar = calendar)
     }
     return "$label, $time"
 }
@@ -472,28 +514,35 @@ data class MedicationCardSchedule(
             windowStatus: MedicationWindowStatus?,
             nextDose: Instant?,
             now: Instant,
+            zone: ZoneId = HLClock.zone(),
         ): MedicationCardSchedule {
             val isAsNeeded = medication.asNeeded
             return MedicationCardSchedule(
-                last = Line(localized("med.card.schedule.daily.last.label"), lastValue(lastTakenAt, isAsNeeded, now)),
+                last = Line(localized("med.card.schedule.daily.last.label"), lastValue(lastTakenAt, isAsNeeded, now, zone)),
                 next = if (isAsNeeded || !medication.tracksIntake) {
                     null
                 } else {
-                    Line(localized("med.card.schedule.daily.next.label"), nextValue(windowStatus, nextDose, scheduleSummary, now))
+                    Line(localized("med.card.schedule.daily.next.label"), nextValue(windowStatus, nextDose, scheduleSummary, now, zone))
                 },
             )
         }
 
         /** With a plan the dash reads "not yet"; without one the missing dose is all there is to say, so it is said. */
-        private fun lastValue(lastTakenAt: Instant?, isAsNeeded: Boolean, now: Instant): String = when {
-            lastTakenAt != null -> MedicationCard.relativeDateTime(lastTakenAt, now)
+        private fun lastValue(lastTakenAt: Instant?, isAsNeeded: Boolean, now: Instant, zone: ZoneId): String = when {
+            lastTakenAt != null -> MedicationCard.relativeDateTime(lastTakenAt, now, zone)
             isAsNeeded -> localized("med.card.schedule.last.none")
             else -> localized("med.card.schedule.value.unset")
         }
 
-        private fun nextValue(windowStatus: MedicationWindowStatus?, nextDose: Instant?, scheduleSummary: String, now: Instant): String = when {
+        private fun nextValue(
+            windowStatus: MedicationWindowStatus?,
+            nextDose: Instant?,
+            scheduleSummary: String,
+            now: Instant,
+            zone: ZoneId,
+        ): String = when {
             windowStatus == MedicationWindowStatus.inWindow -> MedicationDosePhase.due.title
-            nextDose != null -> MedicationCard.relativeDateTime(nextDose, now)
+            nextDose != null -> MedicationCard.relativeDateTime(nextDose, now, zone)
             else -> scheduleSummary.ifEmpty { localized("med.card.schedule.value.unset") }
         }
     }

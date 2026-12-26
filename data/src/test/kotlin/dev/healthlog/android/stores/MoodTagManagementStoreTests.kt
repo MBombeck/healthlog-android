@@ -36,7 +36,7 @@ class MoodTagManagementStoreTests : WellbeingStoreTest() {
         var hasMoved = false
         server.answer = {
             when {
-                it.url.encodedPath.endsWith("/layout") && it.method != "GET" -> Answer(422, """{"data":null,"error":{"code":"FAILED","message":"Layout failed"}}""")
+                it.url.encodedPath.endsWith("/layout") && it.method != "GET" -> Answer(422, """{"data":null,"error":"Layout failed"}""")
                 it.url.encodedPath.endsWith("/layout") -> layout("custom:1")
                 it.method == "PATCH" -> {
                     hasMoved = true

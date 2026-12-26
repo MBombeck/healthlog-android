@@ -105,7 +105,7 @@ internal fun MedicationsStore.noteCachedTodayIntakes(cachedAt: Instant, now: Ins
 internal fun MedicationsStore.noteFreshTodayIntakes(now: Instant = HLClock.now(), listAsOf: Instant? = null) {
     doseConfirmation = doseConfirmation.copy(asOf = now, isStale = false, heldEffects = false)
     // The answer knows better than everything noted before the request left.
-    resolvedDoseLedger.prune(recordedBefore = MedicationsStore.ledgerCutoff(now), listAsOf = listAsOf)
+    resolvedDoseLedger.prune(recordedBefore = MedicationsStore.ledgerCutoff(now), listAsOf = listAsOf, listEnds = listEnds(now))
     if (doseConfirmation.isPending) settleDoseHold(reason = "fresh", now = now)
 }
 
@@ -146,11 +146,12 @@ internal fun MedicationsStore.applyTodayIntakes(
     day: String = accountDayKey,
 ): Boolean {
     if (mutationGeneration != loadGeneration) return false
+    keepDayBefore()
     contract.todayListDay = day
     contract.droppedTodayAnswer = false
     contract.todayListAsOf = listAsOf
     todayIntakes = MedicationsStore.foldingResolvedDoses(
-        resolvedDoseLedger.read(), into = value, asOf = asOf, listAsOf = listAsOf, reopenings = resolvedDoseLedger.reopenings(),
+        knownDoses(), into = value, asOf = asOf, listAsOf = listAsOf, reopenings = resolvedDoseLedger.reopenings(),
     )
     if (notify) onIntakesDidChange?.invoke() else doseConfirmation = doseConfirmation.copy(heldEffects = true)
     return true
@@ -162,6 +163,10 @@ internal fun MedicationsStore.resetDoseConfirmation() {
     contract.todayListAsOf = null
     contract.todayListDay = null
     contract.droppedTodayAnswer = false
+    dayBefore = null
+    contract.reopenedSlots = emptyList()
+    contract.waitingExtraTakes = emptyList()
+    contract.undoingWriteKeys = emptySet()
     doseConfirmation = DoseStateConfirmation()
     forgetTodayRead()
 }
@@ -188,7 +193,7 @@ internal fun MedicationsStore.foldResolvedDoseLedger(now: Instant = HLClock.now(
     val reopenings = resolvedDoseLedger.reopenings()
     val before = todayIntakes
     val folded = MedicationsStore.foldingResolvedDoses(
-        resolvedDoseLedger.read(), into = before, asOf = doseConfirmation.asOf,
+        knownDoses(), into = before, asOf = doseConfirmation.asOf,
         listAsOf = contract.todayListAsOf, reopenings = reopenings, now = now,
     )
     if (folded == before) return false

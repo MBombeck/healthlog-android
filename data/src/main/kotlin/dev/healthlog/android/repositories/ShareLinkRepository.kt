@@ -7,6 +7,7 @@ import dev.healthlog.android.models.ShareLinkListResponse
 import dev.healthlog.android.services.APIClientProtocol
 import dev.healthlog.android.services.APIRequest
 import dev.healthlog.android.services.HLLog
+import dev.healthlog.android.services.HTTPMethod
 import dev.healthlog.android.util.HLError
 import dev.healthlog.android.util.localized
 
@@ -14,9 +15,13 @@ import dev.healthlog.android.util.localized
 class ShareLinkRepository(private val api: APIClientProtocol) {
     suspend fun list(): List<ShareLinkDTO> = api.send(APIRequest.get<ShareLinkListResponse>("/api/share-links")).shareLinks
 
-    /** [elevation] proves that the person signed in again a moment ago. Such a request is never sent twice. */
+    /** After an unclear answer to [create]: one short look, nobody waits a minute for it. */
+    suspend fun listAtOnce(): List<ShareLinkDTO> =
+        api.send(APIRequest<ShareLinkListResponse>(HTTPMethod.get, "/api/share-links", maxRetries = 0, failFast = true)).shareLinks
+
+    /** Never sent twice, each time would open one more way in. [elevation] proves that the person signed in again a moment ago. */
     suspend fun create(body: CreateShareLinkBody, elevation: String? = null): ShareLinkDTO {
-        val request = APIRequest.post<ShareLinkDTO, CreateShareLinkBody>("/api/share-links", body = body).withStepUpElevation(elevation)
+        val request = APIRequest.post<ShareLinkDTO, CreateShareLinkBody>("/api/share-links", body = body).sentOnce().withStepUpElevation(elevation)
         val link = try {
             api.send(request)
         } catch (error: HLError) {
@@ -31,7 +36,7 @@ class ShareLinkRepository(private val api: APIClientProtocol) {
         try {
             api.sendVoid(APIRequest.delete<EmptyPayload>("/api/share-links/$id"))
         } catch (error: HLError.Server) {
-            if (error.status != 404) throw error
+            if (!error.refuses(404)) throw error
             HLLog.api.info("share-link revoke 404 (already gone)")
         }
     }
@@ -57,7 +62,7 @@ sealed class ShareLinkError : Exception() {
 
         /** Any other error comes back as it is. */
         fun mapped(error: Throwable): Throwable {
-            if (error !is HLError.Server || error.status != 422) return error
+            if (error !is HLError.Server || !error.refuses(422)) return error
             val tokens = listOfNotNull(error.message, error.code)
             if (tokens.none { it.startsWith(selectionCodePrefix) }) return error
             return if (forbiddenLeafCode in tokens) ForbiddenLeaf else SelectionRejected

@@ -13,8 +13,9 @@ internal const val englishOriginalMinimumServerVersion = "1.46.0"
 val MentalHealthStore.activeWording: QuestionnaireWording?
     get() = activeInstrument.wording(`in` = activeWordingLanguage) ?: activeInstrument.wording(`in` = AppLanguage.en)
 
+/** The language of [activeWording], also for the voice that reads it: English where the server has no other text. */
 val MentalHealthStore.activeWordingLanguage: AppLanguage
-    get() = if (showsEnglishOriginal && translationIsUnvalidated) AppLanguage.en else language
+    get() = if (showsEnglishOriginal && translationIsUnvalidated || activeInstrument.wording(`in` = language) == null) AppLanguage.en else language
 
 /** HealthLog translated it itself, and the page says so. */
 val MentalHealthStore.translationIsUnvalidated: Boolean
@@ -30,8 +31,9 @@ internal val MentalHealthStore.presentedWording: AssessmentWording
 
 internal fun MentalHealthStore.presentedWording(`for`: MentalHealthInstrument): AssessmentWording {
     if (language == AppLanguage.en) return AssessmentWording.validated
-    val isOwnTranslation = `for`.wording(`in` = language)?.validated == false
-    return if (!isOwnTranslation) AssessmentWording.validated else if (showsEnglishOriginal) AssessmentWording.originalEn else AssessmentWording.unvalidatedTranslation
+    // Without a text of the language the English one was shown, as in Chinese.
+    val own = `for`.wording(`in` = language) ?: return AssessmentWording.originalEn
+    return if (own.validated) AssessmentWording.validated else if (showsEnglishOriginal) AssessmentWording.originalEn else AssessmentWording.unvalidatedTranslation
 }
 
 /** Null keeps it out of the request: an older server does not know the field. */

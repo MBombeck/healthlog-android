@@ -142,6 +142,7 @@ class SetupLogoutClearTest {
         fill = {
             it.grant(AIProvider.openai)
             it.requestExplicitPrompt()
+            it.noteAIPage()
         },
         clear = { it.clearOnLogout() },
         kept = mapOf(

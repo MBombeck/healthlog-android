@@ -6,6 +6,7 @@ import dev.healthlog.android.designsystem.HLColor
 import dev.healthlog.android.designsystem.HLTimeFormat
 import dev.healthlog.android.designsystem.IcuFormats
 import dev.healthlog.android.designsystem.ResourceCatalogue
+import dev.healthlog.android.models.Cadence
 import dev.healthlog.android.models.ComplianceCurrentDose
 import dev.healthlog.android.models.IntakeStatus
 import dev.healthlog.android.models.Medication
@@ -201,6 +202,21 @@ class MedicationDetail150Tests {
     }
 
     @Test
+    fun `plans with different amounts stand on a line each`() {
+        fun entry(hour: Int, dose: String? = null, units: Double? = null) =
+            ScheduleEntry(cadence = Cadence.Daily, timesOfDay = listOf(TimeOfDay(hour, 0)), windowStart = TimeOfDay(hour, 0), dose = dose, unitsPerDose = units, resolvedUnitsPerDose = units)
+        fun line(vararg entries: ScheduleEntry) =
+            MedicationPlanText.line(Medication(id = "m", name = "Ramipril", dose = "10 mg", schedule = MedicationSchedule(entries = entries.toList())))?.normal()
+        assertEquals("Daily 8:00 AM: 5 mg\nDaily 8:00 PM: 10 mg", line(entry(8, dose = "5 mg"), entry(20)))
+        val unknown = checkNotNull(line(entry(8), entry(20, units = 2.0)))
+        assertEquals(2, unknown.lines().size)
+        assertTrue(unknown, unknown.endsWith(" 2"))
+        assertEquals("the same amount is not repeated", 1, line(entry(8), entry(20, units = 1.0))?.lines()?.size)
+        val asNeeded = entry(12, dose = "20 mg").copy(cadence = Cadence.AsNeeded)
+        assertEquals("Daily 8:00 AM: 10 mg\n${localized("meds.quick.asneeded.header")}: 20 mg", line(entry(8), asNeeded))
+    }
+
+    @Test
     fun `when the reminders come, in words`() {
         val twice = medication(times = listOf(TimeOfDay(20, 0), TimeOfDay(8, 0)))
         val dose = ComplianceCurrentDose(
@@ -244,10 +260,12 @@ class MedicationDetail150Tests {
     }
 
     @Test
-    fun `only a dose taken reports one, its own before the planned`() {
-        assertEquals("5 mg", LedgerHistoryRow.shownDose(row("taken_on_time"), "10 mg"))
-        assertNull(LedgerHistoryRow.shownDose(row("skipped"), "10 mg"))
-        assertNull(LedgerHistoryRow.shownDose(row("a word of tomorrow"), "10 mg"))
+    fun `only a dose taken reports one, and only what was logged`() {
+        assertEquals("5 mg", LedgerHistoryRow.shownDose(row("taken_on_time")))
+        assertNull(LedgerHistoryRow.shownDose(row("skipped")))
+        assertNull(LedgerHistoryRow.shownDose(row("a word of tomorrow")))
+        val silent = row("taken_on_time").let { it.copy(intake = it.intake?.copy(doseTaken = null)) }
+        assertNull("the plan of today says nothing about that day", LedgerHistoryRow.shownDose(silent))
         assertNull(LedgerHistoryRow.statusLine(row("a word of tomorrow")))
         assertEquals(MedicationDosePhase.missed.title, LedgerHistoryRow.statusLine(row("missed", intake = false))?.title)
     }

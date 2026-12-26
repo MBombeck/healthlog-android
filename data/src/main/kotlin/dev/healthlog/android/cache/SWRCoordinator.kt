@@ -84,6 +84,15 @@ class SWRCoordinator(
     /** When a fetch of a key last brought something. Only the moment, never the value. */
     internal val fetchedAt = mutableMapOf<String, Instant>()
 
+    /** The keys somebody in this process has the value of. */
+    private val handedOut = mutableSetOf<String>()
+
+    /**
+     * Those of them that were changed since. The pages know better than their
+     * row, which would bring back a deleted entry. It is for the next process.
+     */
+    internal val outdatedHere = mutableSetOf<String>()
+
     /** When the request behind the last value of a key left, see [askedAt]. Only the moment; the first answer of the next account replaces it. */
     internal val requestedAt = mutableMapOf<String, Instant>()
 
@@ -139,7 +148,9 @@ class SWRCoordinator(
         } catch (error: Exception) {
             // After a sign-out neither the failure nor the last known value of the account before goes into a cleared store.
             if (sessionEpoch != epoch) return@flow
-            SWRState.Failed(error as? HLError ?: HLError.Unknown(error.toString()), lastKnown = cached?.value)
+            val failure = error as? HLError ?: HLError.Unknown(error.toString())
+            // An answer that is a refusal or a breakdown is not "no connection": only then the last value still stands.
+            SWRState.Failed(failure, lastKnown = cached?.value.takeIf { failure.isUnanswered })
         }
         emit(state)
     }
@@ -153,8 +164,9 @@ class SWRCoordinator(
 
     /** Decoding a year of readings takes a while. It does not hold up the others. */
     internal suspend fun <T : Any> storedRow(key: CacheKey, serializer: KSerializer<T>): Cached<T>? {
-        val raw = withContext(isolation) { cache().readPayload(key) } ?: return null
+        val raw = withContext(isolation) { if (key.persistentHash in outdatedHere) null else cache().readPayload(key) } ?: return null
         val value = withContext(Dispatchers.Default) { SWRCache.decodePayload(raw.value, key, serializer) } ?: return null
+        withContext(isolation) { handedOut += key.persistentHash }
         return Cached(value, raw.updatedAt)
     }
 
@@ -224,6 +236,7 @@ class SWRCoordinator(
     /** Stores a value the app itself changed. */
     suspend fun <T : Any> writeThrough(key: CacheKey, serializer: KSerializer<T>, value: T) = withContext(isolation) {
         bumpWriteGeneration(key)
+        noteCurrent(key)
         detachInflight(listOf(key))
         settlePendingWrites(listOf(key))
         tryOrNull { cache().write(key, payload = hlJson.encodeToString(serializer, value).encodeToByteArray()) }
@@ -263,10 +276,46 @@ class SWRCoordinator(
         noinline fetch: suspend () -> T,
     ): T = fetchCachingFirst(key, serializer<T>(), forceRevalidate, fetch)
 
+    internal fun handedOut(key: CacheKey) {
+        handedOut += key.persistentHash
+    }
+
+    /** Marks as handed out and up to date. */
+    internal fun noteCurrent(key: CacheKey) {
+        handedOut += key.persistentHash
+        outdatedHere -= key.persistentHash
+    }
+
+    /** What the person deleted for good leaves nothing to fall back on. */
+    suspend fun remove(keys: List<CacheKey>) {
+        invalidate(keys)
+        withContext(isolation) { tryOrNull { cache().remove(keys) } ?: HLLog.cache.warning("Cache remove failed") }
+    }
+
+    /**
+     * What was deleted on the server leaves the stored lists at once: they are
+     * all that a start without a connection shows. Then as after any change.
+     */
+    suspend fun dropEntries(ids: Collection<String>, from: List<CacheKey>, idField: String = "id") {
+        withContext(isolation) {
+            // What is on its way still has the entry.
+            from.forEach(::bumpWriteGeneration)
+            settlePendingWrites(from)
+            for (key in from) {
+                val row = tryOrNull { cache().readPayload(key) } ?: continue
+                val left = withContext(Dispatchers.Default) { StoredEntries.without(ids, row.value, idField) } ?: continue
+                tryOrNull { cache().write(key, left, at = row.updatedAt) } ?: remove(listOf(key))
+            }
+        }
+        invalidate(from)
+    }
+
+    /** After a change: the next read asks the server. The rows stay for a start without a connection. */
     suspend fun invalidate(keys: List<CacheKey>) = withContext(isolation) {
         // A view that just loaded loads again after a change.
         DataChangeEpoch.bump()
         keys.forEach(::bumpWriteGeneration)
+        outdatedHere += keys.map { it.persistentHash }.filter { it in handedOut }
         detachInflight(keys)
         settlePendingWrites(keys)
         tryOrNull { cache().invalidate(keys) } ?: HLLog.cache.warning("Cache invalidate failed")
@@ -292,6 +341,8 @@ class SWRCoordinator(
         sessionEpoch += 1
         landed.clear()
         fetchedAt.clear()
+        handedOut.clear()
+        outdatedHere.clear()
         inflight.values.forEach { it.cancel() }
         inflight.clear()
         inflightCount.value = 0

@@ -97,7 +97,7 @@ class PractitionersStore(private val repository: PractitionersRepository, privat
         } catch (cancellation: CancellationException) {
             throw cancellation
         } catch (error: Exception) {
-            if ((error as? HLError.Server)?.status != 404) return sentence(error, fallback = "practitioners.deleteFailed")
+            if ((error as? HLError.Server)?.refuses(404) != true) return sentence(error, fallback = "practitioners.deleteFailed")
         }
         if (started == generation) entries = entries.filter { it.id != entry.id }
         return null
@@ -112,8 +112,8 @@ class PractitionersStore(private val repository: PractitionersRepository, privat
 
     private fun sentence(`for`: Exception, fallback: String): String {
         HLLog.ui.error("Address book write failed: ${`for`::class.simpleName}")
-        if (`for` is HLError.Server && (`for`.status == 404 || `for`.status == 422 || `for`.status == 409)) {
-            return localized(if (`for`.status == 404) "practitioners.notFound" else fallback)
+        if (`for` is HLError.Server && `for`.refuses(404, 422, 409)) {
+            return localized(if (`for`.refuses(404)) "practitioners.notFound" else fallback)
         }
         return HLError.userFacingText(`for`)
     }

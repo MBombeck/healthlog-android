@@ -4,9 +4,13 @@ import android.app.Application
 import android.content.ComponentName
 import android.content.pm.ActivityInfo
 import androidx.activity.ComponentActivity
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.semantics.SemanticsActions
 import androidx.compose.ui.semantics.SemanticsProperties
 import androidx.compose.ui.semantics.getOrNull
+import androidx.compose.ui.test.assert
 import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.assertIsEnabled
 import androidx.compose.ui.test.assertIsNotEnabled
@@ -37,6 +41,8 @@ import dev.healthlog.android.models.IntakeSlotAttribution
 import dev.healthlog.android.models.IntakeStatus
 import dev.healthlog.android.models.Medication
 import dev.healthlog.android.models.MedicationSchedule
+import dev.healthlog.android.models.MedicationSettledDose
+import dev.healthlog.android.models.MedicationTapDose
 import dev.healthlog.android.models.TimeOfDay
 import dev.healthlog.android.stores.MedicationDetailRoute
 import dev.healthlog.android.stores.openMedicationsList
@@ -47,9 +53,11 @@ import dev.healthlog.android.util.Localized
 import dev.healthlog.android.util.UserDefaults
 import dev.healthlog.android.util.localized
 import java.time.Instant
+import java.time.ZoneId
 import java.util.Locale
 import java.util.TimeZone
 import java.util.concurrent.CountDownLatch
+import kotlinx.coroutines.runBlocking
 import org.junit.After
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
@@ -112,6 +120,18 @@ class MedicationsFlowTest {
     private fun onCard(id: String, label: String) =
         compose.onNode(hasContentDescription(label, substring = true).and(hasClickAction()).and(hasAnyAncestor(hasTestTag("medications.card.$id"))))
 
+    /** "No active medications" is a statement about somebody's treatment, and nobody knows. */
+    @Test
+    fun `a list that could not be read is not one without medications`() {
+        world.mode = MedicationsWorld.Mode.broken
+        compose.setContent { HLEnvironment { MedicationsTab(world.container) } }
+        compose.waitForTag("async.list.error.retry")
+        assertTrue(compose.onAllNodes(hasText(localized("medications.section.active.empty.title"))).fetchSemanticsNodes().isEmpty())
+        world.mode = MedicationsWorld.Mode.filled
+        compose.onNodeWithTag("async.list.error.retry").performClick()
+        compose.waitForTag("medications.card.compliance.lis")
+    }
+
     @Test
     fun `taken books the overdue dose, not the one of the evening, and undo gives it back`() {
         open()
@@ -134,6 +154,88 @@ class MedicationsFlowTest {
         compose.waitFor { writes().isNotEmpty() }
         assertEquals("/api/medications/intake/bulk", writes().single().path)
         assertTrue(writes().single().body, "\"scheduledFor\":\"2026-11-30T09:41:00Z\"" in writes().single().body)
+    }
+
+    /** Lisinopril is taken at 08:05, and its next dose is tomorrow at 08:00. A dose "for now" would stand on no slot. */
+    @Test
+    fun `with today done and the next dose far ahead the button opens the form and books nothing`() {
+        open()
+        val tomorrow = MedicationTapDose.words(Instant.parse("2026-12-01T07:00:00Z"), HLClock.now())
+        // It books none, so it names none as its own. The strip above says when the next one is.
+        compose.onNode(hasTestTag("medications.action.dose").and(hasAnyAncestor(hasTestTag("medications.card.lis"))), useUnmergedTree = true).assertDoesNotExist()
+        onCard("lis", localized("med.dose.action.take")).performScrollTo().assert(hasContentDescription(tomorrow, substring = true).not()).performClick()
+        compose.waitForTag("med.intake_form.save")
+        assertTrue(writes().isEmpty())
+    }
+
+    /** Free, a skip reaches six hours ahead. The button names tomorrow's dose, so that is the one the form skips. */
+    @Test
+    fun `skipped on a card skips the dose it names, however far ahead`() {
+        open()
+        onCard("lis", localized("med.dose.action.skip")).performScrollTo().performClick()
+        compose.waitForTag("med.intake_form.save")
+        compose.waitFor { compose.onAllNodes(hasTestTag("med.intake_form.save").and(isEnabled())).fetchSemanticsNodes().isNotEmpty() }
+        compose.onNodeWithTag("med.intake_form.save").performClick()
+        compose.waitFor { writes().isNotEmpty() }
+        val write = writes().single()
+        assertTrue(write.body, "\"scheduledFor\":\"2026-12-01T07:00:00Z\"" in write.body && "\"skipped\":true" in write.body)
+    }
+
+    /** Nothing is left of the day and nothing in reach: there is nothing to skip, and that is no reason to record a take. */
+    @Test
+    fun `a form opened to skip never turns into one that takes`() {
+        open()
+        val form = IntakeFormState(store, "lis", startsWithSkip = true, cameFor = null)
+        form.seedSelection()
+        runBlocking { form.loadDaySlots() }
+        assertTrue(form.isSkipped)
+        assertFalse(form.canSave)
+        assertFalse("nobody changed a thing", form.isDirty)
+    }
+
+    /** The page offers what the card offers: the way into the form, and no dose named as booked. */
+    @Test
+    fun `on the page too the buttons open the form when today is done`() {
+        openPage("lis")
+        compose.onNodeWithTag("MedicationDetail.dose.named", useUnmergedTree = true).assertDoesNotExist()
+        compose.onNodeWithTag("MedicationDetail.dose.skip").performScrollTo().performClick()
+        compose.waitForTag("med.intake_form.save")
+        assertTrue(writes().isEmpty())
+    }
+
+    /** The phone is in Berlin, the account in Tokyo. The server plans in Tokyo, and so the card and the form speak. */
+    @Test
+    fun `card and form name a dose in the zone of the account`() {
+        val tokyo = ZoneId.of("Asia/Tokyo")
+        val slot = Instant.parse("2026-11-29T22:00:00Z")
+        val medication = Medication(id = "mag", name = "Magnesium", dose = "400 mg", schedule = MedicationSchedule(listOf(TimeOfDay(7, 0))), active = true)
+        compose.setContent {
+            HLEnvironment {
+                MedicationCard(
+                    medication, ActiveMedicationDisplayState.aktiv, scheduleSummary = "Daily", compliance = null, lastTakenAt = null, onOpen = {}, onHistory = {},
+                    onComplianceTap = {}, onMarkTaken = {}, onMarkSkipped = {}, onArchive = {}, tapSlot = slot, profileTimeZone = tokyo,
+                )
+            }
+        }
+        val seven = HLTimeFormat.clock(7 * 60, UserDefaults.standard)
+        compose.onNode(hasTestTag("medications.action.dose").and(hasText(localized("med.ledger.for_dose", seven))), useUnmergedTree = true).assertExists()
+        assertEquals(seven, MedicationIntakeForm.clock(IntakeSlotAttribution.Slot(TimeOfDay(7, 0), slot, gapMinutes = 640.0), HLClock.now(), tokyo))
+    }
+
+    @Test
+    fun `with another time the dose the form was opened for is no more than any other`() {
+        open()
+        val tomorrow = Instant.parse("2026-12-01T07:00:00Z")
+        fun form(cameFor: Instant?) = IntakeFormState(store, "lis", startsWithSkip = true, cameFor = cameFor).also { state ->
+            state.seedSelection()
+            runBlocking { state.loadDaySlots() }
+        }
+        val opened = form(cameFor = tomorrow)
+        assertEquals(tomorrow, opened.attribution.scheduledFor)
+        assertTrue(opened.canSave)
+        opened.takenAt = opened.takenAt.minusSeconds(3_600)
+        assertFalse(opened.canSkip || opened.attribution is IntakeSlotAttribution.Skip)
+        assertFalse("opened freely", form(cameFor = null).canSkip)
     }
 
     @Test
@@ -203,6 +305,58 @@ class MedicationsFlowTest {
         compose.onNode(hasTestTag("medications.card.ram").and(hasContentDescription("As of 18:12", substring = true))).assertExists()
     }
 
+    /** 11:41 for 12:00, and the server has not heard of it: its next dose is still the one of today. */
+    @Test
+    fun `a dose taken early is not the next one any more`() {
+        val noon = Instant.parse("2026-11-30T11:00:00Z")
+        val medication = Medication(
+            id = "mag", name = "Magnesium", dose = "400 mg", schedule = MedicationSchedule(listOf(TimeOfDay(12, 0))), active = true, nextDueAt = noon,
+        )
+        var isTaken by mutableStateOf(false)
+        compose.setContent {
+            HLEnvironment {
+                MedicationCard(
+                    medication, ActiveMedicationDisplayState.aktiv, scheduleSummary = "Daily", compliance = null, lastTakenAt = null, onOpen = {}, onHistory = {},
+                    onComplianceTap = {}, onMarkTaken = {}, onMarkSkipped = {}, onArchive = {}, takenToday = isTaken,
+                    settledDoses = if (isTaken) listOf(MedicationSettledDose("mag", noon)) else emptyList(),
+                )
+            }
+        }
+        val today = MedicationCard.relativeDateTime(noon, HLClock.now())
+        compose.onNode(hasText(today, substring = true), useUnmergedTree = true).assertExists()
+        compose.runOnIdle { isTaken = true }
+        compose.waitForIdle()
+        compose.onNode(hasText(today, substring = true), useUnmergedTree = true).assertDoesNotExist()
+        compose.onNode(hasText(MedicationCard.relativeDateTime(noon.plusSeconds(86_400), HLClock.now()), substring = true), useUnmergedTree = true).assertExists()
+    }
+
+    /** Past midnight "Take" may mean last evening's dose. Who taps has to know before. */
+    @Test
+    fun `the buttons say which dose they are about, with the day when it is another one`() {
+        val now = HLClock.now()
+        val medication = Medication(id = "mag", name = "Magnesium", dose = "400 mg", schedule = MedicationSchedule(listOf(TimeOfDay(23, 30))), active = true)
+        var slot by mutableStateOf(now.minusSeconds(86_400))
+        compose.setContent {
+            HLEnvironment {
+                MedicationCard(
+                    medication, ActiveMedicationDisplayState.aktiv, scheduleSummary = "Daily", compliance = null, lastTakenAt = null, onOpen = {}, onHistory = {},
+                    onComplianceTap = {}, onMarkTaken = {}, onMarkSkipped = {}, onArchive = {}, tapSlot = slot,
+                )
+            }
+        }
+        val yesterday = MedicationTapDose.words(slot, now)
+        assertTrue(yesterday, HLDateFormat.dayMonth(slot, now) in yesterday)
+        compose.onNode(hasTestTag("medications.action.dose").and(hasText(yesterday)), useUnmergedTree = true).assertExists()
+        for (word in listOf("med.dose.action.take", "med.dose.action.skip")) {
+            compose.onNode(hasContentDescription("${localized(word)}, Magnesium 400 mg, $yesterday")).assertExists()
+        }
+        compose.runOnIdle { slot = now }
+        compose.waitForIdle()
+        val today = MedicationTapDose.words(now, now)
+        assertFalse(today, HLDateFormat.dayMonth(now, now) in today)
+        compose.onNode(hasTestTag("medications.action.dose").and(hasText(today)), useUnmergedTree = true).assertExists()
+    }
+
     /** 23:30 of yesterday and 23:30 of today are the same words without the day. */
     @Test
     fun `the form names the day of a dose that is not of the chosen one`() {
@@ -210,7 +364,7 @@ class MedicationsFlowTest {
         val yesterday = Instant.parse("2026-11-30T22:30:00Z")
         fun slot(at: Instant) = IntakeSlotAttribution.Slot(TimeOfDay(23, 30), at, gapMinutes = 40.0)
         fun lines(at: Instant) = listOf(IntakeSlotAttribution.Counted(slot(at)), IntakeSlotAttribution.Late(slot(at)), IntakeSlotAttribution.Skip(slot(at)))
-            .map { MedicationIntakeForm.line(it, taken) } + MedicationIntakeForm.countNearTitle(slot(at), taken)
+            .map { MedicationIntakeForm.line(it, taken).orEmpty() } + MedicationIntakeForm.countNearTitle(slot(at), taken)
         val day = HLDateFormat.dayMonth(yesterday, taken)
         for (line in lines(yesterday)) assertTrue(line, day in line)
         val tonight = yesterday.plusSeconds(86_400)
@@ -223,7 +377,7 @@ class MedicationsFlowTest {
         open()
         val take = localized("med.dose.action.take")
         for ((id, name) in listOf("nap" to "Naproxen 250 mg", "tru" to "Trulicity 1,5 mg")) {
-            compose.onNode(hasContentDescription("$take, $name").and(hasAnyAncestor(hasTestTag("medications.card.$id")))).assertExists()
+            compose.onNode(hasContentDescription("$take, $name", substring = true).and(hasAnyAncestor(hasTestTag("medications.card.$id")))).assertExists()
         }
     }
 

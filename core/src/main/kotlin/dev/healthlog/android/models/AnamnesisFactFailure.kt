@@ -51,8 +51,8 @@ sealed class AnamnesisFactFailure : Exception(null, null, false, false) {
                 error.status == 409 && error.code == Code.currentExists -> CurrentExists
                 // Without a code it comes from the guard against a request sent twice.
                 error.status == 409 && error.code == null -> RequestInFlight
-                error.status == 422 -> InvalidValue
-                error.status == 404 -> StaleRevision
+                error.refuses(422) -> InvalidValue
+                error.refuses(404) -> StaleRevision
                 else -> Other(error)
             }
             is HLError -> Other(error)

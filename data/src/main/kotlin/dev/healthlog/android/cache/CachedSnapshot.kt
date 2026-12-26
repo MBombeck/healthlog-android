@@ -38,6 +38,10 @@ internal interface CachedSnapshotDao {
     @Query("DELETE FROM cached_snapshots WHERE keyHash IN (:keyHashes)")
     suspend fun delete(keyHashes: List<String>)
 
+    /** Never younger than it was. */
+    @Query("UPDATE cached_snapshots SET updatedAt = MIN(updatedAt, :updatedAt) WHERE keyHash = :keyHash")
+    suspend fun age(keyHash: String, updatedAt: Long)
+
     @Query("DELETE FROM cached_snapshots")
     suspend fun deleteAll()
 

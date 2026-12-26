@@ -17,12 +17,15 @@ import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.State
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.key
+import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.runtime.snapshots.SnapshotStateList
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.layout.onSizeChanged
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalUriHandler
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.semantics.LiveRegionMode
@@ -39,6 +42,7 @@ import dev.healthlog.android.designsystem.HLTextRole
 import dev.healthlog.android.designsystem.HLUndoToastSlot
 import dev.healthlog.android.designsystem.LocalDismiss
 import dev.healthlog.android.designsystem.LocalScrollsToTop
+import dev.healthlog.android.designsystem.LocalTopNotice
 import dev.healthlog.android.designsystem.LocalVisitSlots
 import dev.healthlog.android.designsystem.NavigationStack
 import dev.healthlog.android.designsystem.OnChange
@@ -140,6 +144,7 @@ import dev.healthlog.android.stores.WellbeingRoute
 import dev.healthlog.android.stores.consumeAskCoachRequest
 import dev.healthlog.android.stores.consumeShellRequests
 import dev.healthlog.android.stores.dismissHealthConnectBanner
+import dev.healthlog.android.stores.foregroundDashboardSummary
 import dev.healthlog.android.stores.hasDeclinedHealthData
 import dev.healthlog.android.stores.injectionSitePrefsStore
 import dev.healthlog.android.stores.labsStore
@@ -267,22 +272,32 @@ internal fun AuthenticatedShell(container: AppContainer, permissions: PhoneOnboa
     val selection = AuthenticatedShell.displayedTab(shell.router.selectedTab, medicationsTab)
     val healthProgress by healthSyncProgress(container)
     OpensSharedFiles(container)
+    val density = LocalDensity.current
+    var offlineHeight by remember { mutableIntStateOf(0) }
     HLGlassScope {
         Column(Modifier.fillMaxSize()) {
             Box(Modifier.weight(1f).fillMaxWidth()) {
                 Box(Modifier.fillMaxSize().hlGlassSource()) {
-                    CompositionLocalProvider(LocalAskCoach provides { shell.coachLaunch = it }) { Tabs(shell, container, permissions, tabs, selection) }
+                    // The pages begin below the strip. iOS 1.8.0 lays it over the back button.
+                    CompositionLocalProvider(
+                        LocalAskCoach provides { shell.coachLaunch = it },
+                        LocalTopNotice provides with(density) { offlineHeight.toDp() },
+                    ) { Tabs(shell, container, permissions, tabs, selection) }
                 }
                 // Over the pages, and what they show is blurred behind it. One below the other: two may have something to say at once.
                 Column(Modifier.align(Alignment.TopCenter).statusBarsPadding(), horizontalAlignment = Alignment.CenterHorizontally) {
-                    ReachabilityBanner(container.backendAvailability.isOnline)
+                    Box(Modifier.onSizeChanged { offlineHeight = it.height }) { ReachabilityBanner(container.backendAvailability.isOnline) }
                     QueuedNotice(shell.quickIntakeQueuedAt != null)
                     AlreadyTakenNotice(container.alreadyTakenNotice.current)
                 }
             }
             // `.safeAreaInset(edge: .bottom)`: the bar gives way.
-            FirstLoginSyncBanner(container.syncStateStore, healthProgress ?: HealthSyncProgress(), container.defaults)
+            FirstLoginSyncBanner(container.syncStateStore, container.overview.dashboardStore, healthProgress ?: HealthSyncProgress(), container.defaults)
         }
+    }
+    // The start page reads its summary itself on iOS. Until it is here the shell does, or the note of the first sync has nothing to end on.
+    LaunchedEffect(container) {
+        if (container.overview.dashboardStore.summary == null) container.foregroundDashboardSummary()
     }
     // A notice counts as read only when somebody could see it.
     LifecycleResumeEffect(container) {

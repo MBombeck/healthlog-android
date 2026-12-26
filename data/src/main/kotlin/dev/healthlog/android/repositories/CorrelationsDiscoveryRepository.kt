@@ -16,7 +16,7 @@ class CorrelationsDiscoveryRepository(private val api: APIClientProtocol, privat
         return try {
             swr?.fetchCachingFirst(CacheKey.Correlations) { networkFetch() } ?: networkFetch()
         } catch (error: HLError.Server) {
-            val hidden = error.status == 404 || error.status == 422 ||
+            val hidden = error.hasNoRoute || error.refuses(422) ||
                 (error.status == 403 && error.code?.startsWith("assistant.disabled") == true)
             if (hidden) null else throw error
         } catch (error: HLError.AiUnavailable) {

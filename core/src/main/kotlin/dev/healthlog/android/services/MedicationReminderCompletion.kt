@@ -2,6 +2,7 @@ package dev.healthlog.android.services
 
 import dev.healthlog.android.models.IntakeStatus
 import dev.healthlog.android.models.MedicationIntake
+import dev.healthlog.android.models.namesNoSlot
 import dev.healthlog.android.util.WireDate
 import dev.healthlog.android.util.timeIntervalSince
 import dev.healthlog.android.widgetshared.MedicationReminderClock
@@ -17,10 +18,19 @@ import kotlinx.serialization.Serializable
 object MedicationReminderCompletion {
     /** A slot the server reports as settled. Kept over a restart. */
     @Serializable
-    data class ResolvedSlot(val medicationId: String, val scheduledAt: WireDate) {
-        /** The same dose, no further apart than [driftTolerance]. */
+    data class ResolvedSlot(
+        val medicationId: String,
+        val scheduledAt: WireDate,
+        /** A take no slot was named for: one at 19:57 leaves the reminder of 20:00. Null in the file of an older build. */
+        val isExtra: Boolean? = null,
+    ) {
+        /** Seconds. How far a reminder it stands for may lie from it; an extra dose stands only for its own minute. */
+        val reach: Double
+            get() = if (isExtra == true) 60.0 else driftTolerance
+
+        /** The same dose, no further apart than [reach]. */
         fun isSlot(other: ResolvedSlot): Boolean =
-            medicationId == other.medicationId && abs(scheduledAt.timeIntervalSince(other.scheduledAt)) <= driftTolerance
+            medicationId == other.medicationId && abs(scheduledAt.timeIntervalSince(other.scheduledAt)) <= minOf(reach, other.reach)
     }
 
     /** An open reminder, as far as it matters here. */
@@ -38,7 +48,7 @@ object MedicationReminderCompletion {
     /** Taken or skipped rows of today's list, by the slot the server names, else by the time of the row. */
     fun resolvedSlots(intakes: List<MedicationIntake>): List<ResolvedSlot> = intakes
         .filter { it.status == IntakeStatus.taken || it.status == IntakeStatus.skipped }
-        .map { ResolvedSlot(medicationId = it.medicationId, scheduledAt = it.doseState?.slotInstant ?: it.scheduledAt) }
+        .map { ResolvedSlot(medicationId = it.medicationId, scheduledAt = it.doseState?.slotInstant ?: it.scheduledAt, isExtra = if (it.namesNoSlot) true else null) }
 
     /**
      * Per slot at most one reminder of the same medication, the one that stands
@@ -61,7 +71,7 @@ object MedicationReminderCompletion {
         for (slot in slots) {
             events.filter { it.medicationId == slot.medicationId && it.index !in taken }
                 .map { it.index to abs((it.plannedSlot ?: clock.slot(ringing = it.start)).timeIntervalSince(slot.scheduledAt)) }
-                .filter { (_, gap) -> gap <= driftTolerance }
+                .filter { (_, gap) -> gap <= slot.reach }
                 .minByOrNull { (_, gap) -> gap }
                 ?.let { (index, _) -> taken += index }
         }

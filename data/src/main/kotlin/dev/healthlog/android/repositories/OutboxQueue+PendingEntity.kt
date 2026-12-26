@@ -77,10 +77,11 @@ suspend fun OutboxQueue.rewritePending(
 }
 
 /** False when someone else holds the row or it is gone. The replay then leaves it. */
-internal suspend fun OutboxQueue.beginReplaySend(id: UUID): Boolean = withContext(isolation) {
-    if (id in liveSendIDs || !replaySendIDs.add(id)) return@withContext false
-    if (tryOrNull { resolvedStore().exists(id) } == false) {
-        replaySendIDs.remove(id)
+internal suspend fun OutboxQueue.beginReplaySend(op: OutboxQueue.Operation): Boolean = withContext(isolation) {
+    if (op.id in liveSendIDs || isHeldByWipe(op) || !replaySendIDs.add(op.id)) return@withContext false
+    beginCycleSend(op)
+    if (tryOrNull { resolvedStore().exists(op.id) } == false) {
+        endReplaySend(op)
         return@withContext false
     }
     true
@@ -89,7 +90,10 @@ internal suspend fun OutboxQueue.beginReplaySend(id: UUID): Boolean = withContex
 /** Whether the first send of the row runs in this process. */
 internal suspend fun OutboxQueue.isSending(id: UUID): Boolean = withContext(isolation) { id in liveSendIDs }
 
-internal suspend fun OutboxQueue.endReplaySend(id: UUID) = withContext(isolation) { replaySendIDs.remove(id) }
+internal suspend fun OutboxQueue.endReplaySend(op: OutboxQueue.Operation) = withContext(isolation) {
+    replaySendIDs.remove(op.id)
+    endCycleSend(op)
+}
 
 suspend fun OutboxQueue.landedServerID(forEntity: String): String? = withContext(isolation) { landedEntityIDs[forEntity] }
 

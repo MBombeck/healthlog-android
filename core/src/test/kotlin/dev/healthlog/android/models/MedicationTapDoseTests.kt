@@ -109,7 +109,7 @@ class MedicationTapDoseTests {
             val now = at("2026-12-25T00:00").plusSeconds(minute * 60L)
             val button = tap(now, *open.map { row(it.instant) }.toTypedArray())
             assertEquals("$now", button.recorded?.scheduledAt, form(now, open).countedSlot?.instant)
-            assertEquals("$now", button.named?.scheduledAt, (form(now, open, skipped = true) as IntakeSlotAttribution.Skip).slot.instant)
+            assertEquals("$now", button.recorded?.scheduledAt, (form(now, open, skipped = true) as? IntakeSlotAttribution.Skip)?.slot?.instant)
         }
         for ((time, slot) in listOf("13:30" to "08:00", "14:30" to "08:00", "16:30" to "08:00", "17:05" to "18:00")) {
             assertEquals(time, at("2026-12-25T$slot"), form(at("2026-12-25T$time"), open).countedSlot?.instant)
@@ -131,6 +131,109 @@ class MedicationTapDoseTests {
         assertEquals(at("2026-12-24T23:30"), booked("2026-12-25T00:10", "2026-12-24T23:30", "2026-12-25T23:30"))
         assertEquals("its window has closed", at("2026-12-25T23:30"), booked("2026-12-25T04:30", "2026-12-24T23:30", "2026-12-25T23:30"))
         assertEquals("none open", at("2026-12-25T04:30"), booked("2026-12-25T04:30"))
+    }
+
+    /** Early in the morning last evening's goes first while it can still be taken, on the card and in the form. */
+    @Test
+    fun `past its time last evening's stands behind this morning's, and counts where there is no other`() {
+        val calendar = Calendar(berlin)
+        fun slot(at: String, state: String, medication: Medication, now: String) = IntakeSlotAttribution.openDaySlots(
+            listOf(MedicationDoseHistoryRow(kind = "slot", at = at(at), timeOfDay = at.takeLast(5), statusRaw = "missed", stateRaw = state)),
+        ) { if (it.at < at("2026-12-25T00:00")) IntakeSlotAttribution.eveningYieldsAfter(it, medication, berlin, at(now)) else null }.single()
+
+        /** The evening's row as the server calls it at [now], taken at [takenAt]: what the form means and what the card does. */
+        fun meant(now: String, evening: String, vararg times: String, takenAt: String = now): Pair<Instant?, Instant?> {
+            val medication = medication(*times)
+            val slots = listOf(slot("2026-12-24T23:00", evening, medication, now)) + times.map { slot("2026-12-25T$it", "upcoming", medication, now) }
+            val reach = IntakeSlotAttribution.inReach(slots, at(takenAt), calendar)
+            val forms = listOf(false, true).map { skipped ->
+                val form = IntakeSlotAttribution.resolve(at(takenAt), IntakeSlotAttribution.DaySlots.Known(reach), skipped = skipped, countNear = true)
+                form.scheduledFor ?: form.forceSlotInstant
+            }
+            assertEquals("skipped means the same dose", forms[0], forms[1])
+            return forms[0] to ActiveMedicationsSection.resolveAdHocScheduledFor(medication, at(takenAt), berlin, reach)
+        }
+        val evening = at("2026-12-24T23:00")
+        val morning = at("2026-12-25T07:00")
+        assertEquals(evening to evening, meant("2026-12-25T02:59", "overdue", "07:00", "23:00"))
+        assertEquals("still open at the server", evening to evening, meant("2026-12-25T05:00", "overdue", "07:00", "23:00"))
+        assertEquals("missed", morning to morning, meant("2026-12-25T05:00", "missed", "07:00", "23:00"))
+        assertEquals("a server without the word", morning to morning, meant("2026-12-25T05:00", "", "07:00", "23:00"))
+        assertEquals("entered later for two", evening, meant("2026-12-25T05:00", "missed", "07:00", "23:00", takenAt = "2026-12-25T02:00").first)
+        assertEquals("open now, so open then", evening, meant("2026-12-25T05:00", "overdue", "07:00", "23:00", takenAt = "2026-12-25T04:30").first)
+        assertEquals("four hours to the minute", evening, meant("2026-12-25T12:00", "missed", "07:00", "23:00", takenAt = "2026-12-25T03:00").first)
+        assertEquals("and no longer", morning, meant("2026-12-25T12:00", "missed", "07:00", "23:00", takenAt = "2026-12-25T03:01").first)
+        assertEquals("no other one", evening, meant("2026-12-25T04:30", "missed", "23:00").first)
+    }
+
+    /** The state of the ledger is the one of now, not of the time that was entered. */
+    @Test
+    fun `entered at noon for ten past midnight it is last evening's dose`() {
+        val now = at("2026-12-25T12:00")
+        fun form(medication: Medication, takenAt: String, missedAfter: Instant? = null): Instant? {
+            val rows = listOf("2026-12-24T23:30", "2026-12-25T08:00").map {
+                MedicationDoseHistoryRow(kind = "slot", at = at(it), timeOfDay = it.takeLast(5), statusRaw = "missed", stateRaw = "missed")
+            }
+            val slots = IntakeSlotAttribution.openDaySlots(rows) {
+                if (it.at < at("2026-12-25T00:00")) IntakeSlotAttribution.eveningYieldsAfter(it, medication, berlin, now, missedAfter) else null
+            }
+            val form = IntakeSlotAttribution.resolve(at(takenAt), IntakeSlotAttribution.DaySlots.Known(slots), skipped = false, countNear = true)
+            return form.scheduledFor ?: form.forceSlotInstant
+        }
+        val evening = at("2026-12-24T23:30")
+        val morning = at("2026-12-25T08:00")
+        val daily = medication("08:00", "23:30")
+        assertEquals(evening, form(daily, "2026-12-25T00:10"))
+        assertEquals("missed by then", morning, form(daily, "2026-12-25T04:30"))
+        assertEquals("the server's own moment", evening, form(daily, "2026-12-25T04:30", missedAfter = at("2026-12-25T05:00")))
+        assertEquals(morning, form(daily, "2026-12-25T02:30", missedAfter = at("2026-12-25T02:00")))
+        assertEquals("one that comes seldom stays open", evening, form(medication("08:00", "23:30", cadence = Cadence.Rolling(3)), "2026-12-25T04:30"))
+    }
+
+    @Test
+    fun `the server's own moment in the history is the word on any time entered`() {
+        fun yields(missedAfter: String?, state: String) = IntakeSlotAttribution.eveningYieldsAfter(
+            MedicationDoseHistoryRow(
+                kind = "slot", at = at("2026-12-24T23:00"), timeOfDay = "23:00", statusRaw = "missed", stateRaw = state, missedAfter = missedAfter?.let(::at),
+            ),
+            medication("07:00", "23:00"), berlin, now = at("2026-12-25T05:00"),
+        )
+        assertEquals(at("2026-12-25T02:00"), yields("2026-12-25T02:00", "missed"))
+        assertEquals("not the state of now", at("2026-12-25T02:00"), yields("2026-12-25T02:00", "overdue"))
+        assertEquals("an older server", at("2026-12-25T03:00"), yields(null, "missed"))
+        assertEquals(at("2026-12-25T05:00"), yields(null, "overdue"))
+    }
+
+    /** Forward a skip goes as far as a take, except for the very dose somebody came to skip. */
+    @Test
+    fun `a skip reaches six hours ahead, and the dose it was opened for however far`() {
+        val slot = IntakeSlotAttribution.DaySlot(at("2026-12-25T18:00"), TimeOfDay(18, 0))
+        fun skip(now: String, cameFor: IntakeSlotAttribution.DaySlot? = null, known: IntakeSlotAttribution.DaySlots = IntakeSlotAttribution.DaySlots.Known(listOf(slot))) =
+            IntakeSlotAttribution.resolve(at(now), known, skipped = true, countNear = true, cameFor = cameFor)
+        assertEquals(slot.instant, skip("2026-12-25T12:00").scheduledFor)
+        assertEquals(IntakeSlotAttribution.NoSlot, skip("2026-12-25T11:59"))
+        assertEquals(slot.instant, skip("2026-12-25T08:00", cameFor = slot).scheduledFor)
+        assertEquals("nobody could be asked", slot.instant, skip("2026-12-25T08:00", cameFor = slot, known = IntakeSlotAttribution.DaySlots.Unknown).scheduledFor)
+        val taken = IntakeSlotAttribution.resolve(at("2026-12-25T08:00"), IntakeSlotAttribution.DaySlots.Known(listOf(slot)), skipped = false, countNear = true, cameFor = slot)
+        assertEquals("taken so early it is an extra one", IntakeSlotAttribution.Extra(near = null), taken)
+    }
+
+    /** How long somebody wants to be reminded is not how long a dose can be taken. */
+    @Test
+    fun `a longer reminder keeps no missed dose in front`() {
+        val medication = medication("07:00", "23:00").let { medication ->
+            medication.copy(schedule = MedicationSchedule(entries = medication.schedule.entries.map { it.copy(reminderGraceMinutes = 480) }))
+        }
+        assertEquals(at("2026-12-25T03:00"), until("2026-12-24T23:00", medication))
+        val slots = listOf("2026-12-24T23:00", "2026-12-25T07:00", "2026-12-25T23:00").map { IntakeSlotAttribution.DaySlot(at(it), TimeOfDay(0, 0)) }
+        assertEquals(at("2026-12-25T07:00"), ActiveMedicationsSection.resolveAdHocScheduledFor(medication, at("2026-12-25T05:00"), berlin, slots))
+    }
+
+    @Test
+    fun `a missed dose of the same day is meant as before`() {
+        val slots = listOf(8, 18).map { IntakeSlotAttribution.DaySlot(at("2026-12-25T%02d:00".format(it)), TimeOfDay(it, 0)) }
+        val form = IntakeSlotAttribution.resolve(at("2026-12-25T14:30"), IntakeSlotAttribution.DaySlots.Known(slots), skipped = false, countNear = true)
+        assertEquals(at("2026-12-25T08:00"), form.forceSlotInstant)
     }
 
     /** A slot from before the medication was entered is nothing anyone forgot. */
@@ -162,6 +265,16 @@ class MedicationTapDoseTests {
 
         val medication = medication("08:00", "18:00").copy(createdAt = entered)
         assertEquals("a tap", evening, ActiveMedicationsSection.resolveAdHocScheduledFor(medication, at("2026-12-25T16:05"), berlin, slots))
+    }
+
+    /** 08:00 was taken a minute late, and nobody can be asked at noon. */
+    @Test
+    fun `without the server a dose that is settled is not booked again`() {
+        val now = at("2026-12-25T12:00")
+        val done = MedicationSettledDose("m1", slotAt = at("2026-12-25T08:00"), takenAt = at("2026-12-25T08:01"))
+        fun booked(vararg times: String) = ActiveMedicationsSection.resolveAdHocScheduledFor(medication(*times), now, berlin, settled = listOf(done))
+        assertEquals("none is left, so the form is asked", now, booked("08:00"))
+        assertEquals(at("2026-12-25T14:00"), booked("08:00", "14:00"))
     }
 
     @Test

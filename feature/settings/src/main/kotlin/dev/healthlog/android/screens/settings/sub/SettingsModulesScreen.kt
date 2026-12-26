@@ -1,20 +1,36 @@
 package dev.healthlog.android.screens.settings.sub
 
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Column
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.key
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.testTag
+import dev.healthlog.android.designsystem.ControlSize
+import dev.healthlog.android.designsystem.Font
+import dev.healthlog.android.designsystem.HLButton
 import dev.healthlog.android.designsystem.HLCard
+import dev.healthlog.android.designsystem.HLColor
+import dev.healthlog.android.designsystem.HLDeleteAction
+import dev.healthlog.android.designsystem.HLDeleteButton
 import dev.healthlog.android.designsystem.HLNavigationPage
 import dev.healthlog.android.designsystem.HLPage
 import dev.healthlog.android.designsystem.HLSettingsToggleRow
+import dev.healthlog.android.designsystem.HLSpace
 import dev.healthlog.android.designsystem.HlAcknowledgeAlert
+import dev.healthlog.android.designsystem.Label
 import dev.healthlog.android.designsystem.localizedString
 import dev.healthlog.android.models.ModuleAccessState
 import dev.healthlog.android.models.ModuleKey
+import dev.healthlog.android.screens.settings.CenteredProgress
 import dev.healthlog.android.stores.AppContainer
+import dev.healthlog.android.stores.CyclePurgeState
+import dev.healthlog.android.stores.CycleStore
 import dev.healthlog.android.stores.ModuleGate
 import dev.healthlog.android.util.Task
 
@@ -41,9 +57,42 @@ fun SettingsModulesScreen(container: AppContainer, onBack: () -> Unit) {
                     }
                 }
             }
+            CyclePurgeCard(container.cycleStore)
         }
     }
     HlAcknowledgeAlert(localizedString("Could not update modules. Please try again."), showError, { showError = false })
+}
+
+/** On iOS it stands beside the switch of the cycle and goes with it. Here it stays: what was noted before the tracking was switched off is still on the server. */
+@Composable
+private fun CyclePurgeCard(store: CycleStore) = HLCard {
+    LaunchedEffect(store) { store.showPurge() }
+    Column(verticalArrangement = Arrangement.spacedBy(HLSpace.sm)) {
+        HLDeleteButton(
+            HLDeleteButton.Form.row,
+            HLDeleteAction.confirmed(localizedString("settings.cycle.purge.confirm.title"), localizedString("settings.cycle.purge.confirm.message")) { store.purgeAll() },
+            Modifier.testTag("settings.cycle.purge"), title = localizedString("settings.cycle.purge.title"), enabled = store.purgeState != CyclePurgeState.Running,
+        )
+        when (val state = store.purgeState) {
+            CyclePurgeState.Idle -> Unit
+            CyclePurgeState.Running -> CenteredProgress(controlSize = ControlSize.small)
+            CyclePurgeState.Done ->
+                Label(localizedString("settings.cycle.purge.done"), "checkmark.circle.fill", Modifier.testTag("settings.cycle.purge.done"), Font.hlFootnote, HLColor.statusOK)
+            // Without an answer the sentence below says what is known.
+            is CyclePurgeState.Failed -> if (!store.isPurgeUnsettled) {
+                Label(state.text, "exclamationmark.triangle.fill", Modifier.testTag("settings.cycle.purge.failed"), Font.hlFootnote, HLColor.statusBad)
+            }
+        }
+        if (store.isPurgeUnsettled && store.purgeState != CyclePurgeState.Running) {
+            Label(
+                localizedString("settings.cycle.purge.unsettled"), "exclamationmark.triangle.fill", Modifier.testTag("settings.cycle.purge.unsettled"),
+                Font.hlFootnote, HLColor.statusBad,
+            )
+            HLButton(localizedString("settings.cycle.purge.keep"), Modifier.testTag("settings.cycle.purge.keep"), variant = HLButton.Variant.secondary) {
+                Task { store.keepWaitingEntries() }
+            }
+        }
+    }
 }
 
 @Composable

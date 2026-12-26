@@ -60,13 +60,19 @@ fun SymptomQuickEntryPage(container: AppContainer, onBack: () -> Unit) {
     when (val now = state) {
         is SymptomQuickEntryState.Ready -> SymptomEventSheet(
             mode = SymptomEventSheet.Mode.Create(now.definitions), episode = null, episodes = now.episodes,
-            repository = SymptomEventsRepository(api = container.api, outbox = container.outbox), 
+            repository = SymptomEventsRepository(api = container.api, outbox = container.outbox),
             canAddSymptoms = container.canManageSymptoms, picked = created, onDone = {},
         )
         else -> HLNavigationPage(onBack, title = localizedString("symptoms.add")) { HLPage { Status(now, onAdd = { showAddSymptom = true }.takeIf { container.canManageSymptoms }) { load() } } }
     }
     // Once the sheet is gone the form opens with the new symptom picked.
-    Sheet(showAddSymptom, { showAddSymptom = false; if (created != null) Task { load() } }) {
+    Sheet(
+        showAddSymptom,
+        onDismiss = {
+            showAddSymptom = false
+            if (created != null) Task { load() }
+        },
+    ) {
         SymptomDefinitionSheet(SymptomDefinitionSheet.Target.Create) { label, icon ->
             try {
                 created = SymptomEventsRepository(api = container.api).createDefinition(SymptomDefinitionCreate(label = label, icon = icon)).id
@@ -93,14 +99,15 @@ private fun Status(state: SymptomQuickEntryState, onAdd: (() -> Unit)?, retry: s
             HLEmptyState(
                 "heart.text.square", localizedString("symptoms.quick.none.title"), Modifier.testTag("symptoms.quick.none"),
                 message = localizedString("symptoms.quick.none.message"),
-            ) {
-                if (onAdd != null) {
-                    HLButton(
-                        localizedString("symptoms.manage.new"), Modifier.testTag("symptoms.quick.none.add"),
-                        systemImage = "plus", variant = HLButton.Variant.secondary, action = onAdd,
-                    )
-                }
-            }
+                actions = onAdd?.let { add ->
+                    {
+                        HLButton(
+                            localizedString("symptoms.manage.new"), Modifier.testTag("symptoms.quick.none.add"), systemImage = "plus",
+                            variant = HLButton.Variant.secondary, action = add,
+                        )
+                    }
+                },
+            )
         },
     ) {}
 }
@@ -110,7 +117,7 @@ sealed interface SymptomQuickEntryState {
     data object Loading : SymptomQuickEntryState
     data class Ready(val definitions: List<SymptomDefinition>, val episodes: List<IllnessEpisodeDTO>) : SymptomQuickEntryState
 
-    /** There is no symptom to note: the first one is added from the page. */
+    /** There is no symptom to note yet. The first one is added from the page. */
     data object NoSymptoms : SymptomQuickEntryState
     data class Disabled(val reason: String?) : SymptomQuickEntryState
     data object Failed : SymptomQuickEntryState

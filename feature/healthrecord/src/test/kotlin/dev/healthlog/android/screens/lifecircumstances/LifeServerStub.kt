@@ -92,7 +92,7 @@ class LifeServerStub(private val world: HealthRecordWorld) {
 
     private fun factRoute(method: String, id: String, body: JsonObject): Pair<Int, String> {
         val index = facts.indexOfFirst { it.id == id }
-        if (index < 0) return 404 to """{"data":null,"error":"not found"}"""
+        if (index < 0) return 404 to """{"data":null,"error":"not found","meta":{"errorCode":"http.not_found"}}"""
         if (method == "DELETE") {
             val old = facts.removeAt(index)
             return 200 to envelope("""{"id":"${old.id}","kind":"${old.kind}"}""")
@@ -119,7 +119,7 @@ class LifeServerStub(private val world: HealthRecordWorld) {
     }
 
     private fun remove(id: String): Pair<Int, String> {
-        if (entries.none { it.id == id }) return 404 to """{"data":null,"error":"not found"}"""
+        if (entries.none { it.id == id }) return 404 to """{"data":null,"error":"not found","meta":{"errorCode":"http.not_found"}}"""
         entries = entries.filter { it.id != id }
         return 200 to envelope("""{"id":"$id"}""")
     }

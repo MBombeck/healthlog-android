@@ -1854,6 +1854,9 @@
     <string name="android_health_running">Gesundheitsdaten werden übertragen</string>
     <string name="android_health_syncapp_text">Fragt Android nach, öffne den Link mit HealthLog. Entferne danach HealthLog Sync, damit nichts doppelt gesendet wird.</string>
     <string name="android_health_syncapp_title">Übernimmt von HealthLog Sync</string>
+    <string name="android_probe_certificate">dieses Telefon vertraut dem Zertifikat des Servers nicht</string>
+    <string name="android_probe_noanswer">der Server antwortet nicht</string>
+    <string name="android_probe_unknownhost">unter dieser Adresse gibt es keinen Server</string>
     <string name="android_reminders_channel_critical">Kritischer Medikamentenalarm</string>
     <string name="android_reminders_channel_notices">Hinweise</string>
     <string name="android_reminders_locked_title">Zeit für deine Einnahme</string>
@@ -1876,6 +1879,8 @@
     <string name="android_reminders_obstacle_ontime">Erinnerungen können zu spät kommen oder ausfallen.</string>
     <string name="android_reminders_ontime_text">Um Akku zu sparen, bremst Android Apps aus. Erlaube HealthLog, auf die Minute zu erinnern, auch wenn das Telefon schläft.</string>
     <string name="android_reminders_ontime_title">Pünktlich erinnern</string>
+    <string name="android_reminders_unreadable_body">Dieses Telefon konnte seine Medikamenten-Erinnerungen nicht lesen. Öffne die App, dann werden sie neu gestellt.</string>
+    <string name="android_reminders_unreadable_title">Prüfe deine Erinnerungen</string>
     <string name="applock_prompt_fallback">Geräte-Code</string>
     <string name="applock_prompt_reason">HealthLog freischalten</string>
     <string name="appstore_disclaimer_card_subtitle">Bitte vor der Nutzung lesen.</string>
@@ -3272,7 +3277,7 @@
     <string name="hrvbalance_short_high">Hoch</string>
     <string name="hrvbalance_short_low">Niedrig</string>
     <string name="t_https_is_added_automatically_a0a9">https:// wird automatisch ergänzt.</string>
-    <string name="t_https_is_added_automatically_self_signed_75bd">https:// wird automatisch ergänzt. Self-Signed-Zertifikate aktuell nicht unterstützt.</string>
+    <string name="t_https_is_added_automatically_self_signed_75bd">https:// wird automatisch ergänzt. Installiere eine eigene Zertifizierungsstelle vorher in den Android-Einstellungen.</string>
     <string name="t_ios_asks_for_this_permission_only_once_p_1543">iOS fragt genau einmal pro Installation danach.</string>
     <string name="t_ios_hasn_t_delivered_anything_yet_c841">iOS hat noch nichts geliefert.</string>
     <string name="t_ios_is_not_showing_banners_right_now_re_2477">Android zeigt gerade nichts von HealthLog.</string>
@@ -4744,6 +4749,8 @@
     <string name="med_dose_action_snooze">Später erinnern (%1$s Min.)</string>
     <string name="med_dose_action_take">Einnehmen</string>
     <string name="med_dose_action_undo">Rückgängig</string>
+    <string name="med_dose_amount_byplan">Menge siehe Plan</string>
+    <string name="med_dose_amount_other">andere Menge, siehe Plan</string>
     <string name="med_dose_form_title">Einnahme erfassen</string>
     <string name="med_dose_state_due">Fällig</string>
     <string name="med_dose_state_missed">Verpasst</string>
@@ -6651,11 +6658,13 @@
     <string name="settings_cycle_optin_label">Zyklus-Tracking aktivieren</string>
     <string name="settings_cycle_optin_offer_confirm">Zyklus-Tracking aktivieren</string>
     <string name="settings_cycle_optin_offer_title">Zyklus-Tracking aktivieren?</string>
-    <string name="settings_cycle_purge_confirm_message">Entfernt alle Perioden, Tageseinträge, Prognosen und eigenen Symptome von deinem Server. Daten in Apple Health bleiben unberührt. Das kann nicht rückgängig gemacht werden.</string>
+    <string name="settings_cycle_purge_confirm_message">Entfernt alle Perioden, Tageseinträge, Prognosen und eigenen Symptome von deinem Server. Daten in Health Connect bleiben unberührt. Das kann nicht rückgängig gemacht werden.</string>
     <string name="settings_cycle_purge_confirm_title">Alle Zyklusdaten löschen?</string>
     <string name="settings_cycle_purge_done">Zyklusdaten gelöscht.</string>
     <string name="settings_cycle_purge_failed">Löschen fehlgeschlagen. Bitte versuche es erneut.</string>
+    <string name="settings_cycle_purge_keep">Wartende Einträge behalten</string>
     <string name="settings_cycle_purge_title">Alle Zyklusdaten löschen</string>
+    <string name="settings_cycle_purge_unsettled">Der Server hat nicht geantwortet. Es ist also nicht sicher, dass deine Zyklusdaten gelöscht sind. Ältere Einträge, die auf diesem Telefon noch warten, werden so lange nicht gesendet. Lösche noch einmal oder behalte diese Einträge.</string>
     <string name="settings_dashboard_asks_alwaysshown">Überfällige Dosen und Fragen zum Server erscheinen immer.</string>
     <string name="settings_dashboard_asks_kind_featureoffer">Funktionen</string>
     <string name="settings_dashboard_asks_kind_sleeprating">Schlafbewertung</string>
@@ -6905,6 +6914,7 @@
     <string name="settings_licenses_sourcecode">Quellcode</string>
     <string name="settings_licenses_text">Lizenztext</string>
     <string name="settings_localreport_title">Arztbericht (lokal)</string>
+    <string name="settings_mcp_error_maybecreated">Vielleicht ist schon ein Token entstanden. Schau in der Liste nach.</string>
     <string name="settings_mcp_scope_body">Deine Messwerte, Laborwerte und Medikamente, nur lesend, solange du nicht ausdrücklich mehr erlaubst.</string>
     <string name="settings_modules_imaging_subtitle">MRT, CT, Röntgen und Ultraschall mit Befund und Bildern</string>
     <string name="settings_modules_mcp_subtitle">Einem externen Assistenten erlauben, deine Akte über MCP zu lesen.</string>
@@ -7149,6 +7159,7 @@
     <string name="share_protected_badge">Passphrase-geschützt</string>
     <string name="share_qr_caption">Oder lass deinen Arzt diesen Code scannen. Er enthält Link und Passphrase.</string>
     <string name="sharelink_error_forbiddenleaf">Ein ausgewählter Inhalt darf nicht über einen Freigabelink geteilt werden (zum Beispiel Versicherungsdaten). Nimm ihn aus der Auswahl und versuch es erneut.</string>
+    <string name="sharelink_error_maybecreated">Vielleicht ist schon ein Link entstanden. Schau in der Liste nach.</string>
     <string name="sharelink_error_selectionrejected">Der Server hat die gewählten Inhalte abgelehnt. Öffne die Auswahl noch einmal (die Liste wird dabei neu geladen) und wähle erneut.</string>
     <string name="sharelink_remint_body">Der alte Link bleibt widerrufen und lässt sich nicht wiederherstellen. Du erstellst hier einen neuen Link mit neuem Token und neuer Passphrase. Beides muss deine Ärztin oder dein Arzt neu bekommen. Die Inhalte musst du erneut auswählen, denn die alte Auswahl ist nicht mehr lesbar.</string>
     <string name="sharelink_retired_action">Neuen Link erstellen</string>

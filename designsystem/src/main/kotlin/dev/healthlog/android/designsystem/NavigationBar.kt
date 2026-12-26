@@ -47,6 +47,9 @@ internal object NavigationBarMetrics {
     val pageTop: Dp = 0.dp
     val pageHeight: Dp = pageTop + row + below
 
+    /** The status bar of an iPhone leaves air under its signs, a low one of Android does not. */
+    fun air(under: Dp): Dp = if (under > 0.dp && under < 44.dp) 6.dp else 0.dp
+
     /** In a sheet the buttons stand as far from its upper edge as from its side. */
     val sheetTop: Dp = HLLayout.pageMargin
     val sheetHeight: Dp = sheetTop + row + below
@@ -178,6 +181,9 @@ private fun BarRow(modifier: Modifier, title: @Composable () -> Unit, leading: @
     }
 }
 
+/** How much of the top of every page a strip over the pages takes, below the status bar. */
+val LocalTopNotice = compositionLocalOf { 0.dp }
+
 /** The cross at the leading edge of a page, see `close` of [HLNavigationPage]. */
 class HLPageClose(val label: String, val identifier: String, val isEnabled: Boolean = true, val action: () -> Unit)
 
@@ -206,7 +212,8 @@ fun HLNavigationPage(
     content: @Composable () -> Unit,
 ) = HLGlassScope {
     val place = LocalHLSheetBarPlace.current
-    val top = place?.topInset ?: WindowInsets.statusBars.asPaddingValues().calculateTopPadding()
+    val statusBar = WindowInsets.statusBars.asPaddingValues().calculateTopPadding()
+    val top = place?.topInset ?: (statusBar + NavigationBarMetrics.air(under = statusBar) + LocalTopNotice.current)
     val isTopPage = LocalIsTopPage.current
     val head = remember(pushedHead != null) { if (pushedHead != null) HLPushedPageHead() else null }
     val hasBar = onBack != null || close != null || title != null || actions.items.isNotEmpty() || trailing != null

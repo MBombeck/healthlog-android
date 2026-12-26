@@ -7,6 +7,7 @@ import dev.healthlog.android.screens.HealthRecordCapture
 import dev.healthlog.android.screens.HealthRecordWorld
 import dev.healthlog.android.screens.show
 import dev.healthlog.android.screens.tap
+import dev.healthlog.android.screens.touch
 import dev.healthlog.android.screens.waitForTag
 import dev.healthlog.android.stores.MoreRoute
 import dev.healthlog.android.testing.capture.CaptureVariant
@@ -87,7 +88,7 @@ class LifeCircumstancesCapture(private val variant: CaptureVariant) : HealthReco
     fun advanced() {
         page("life-work-advanced", route) {
             tap("life.section.work.header")
-            tap("life.section.work.advanced")
+            touch("life.section.work.advanced")
             show("life.section.work.aiShift")
         }
     }

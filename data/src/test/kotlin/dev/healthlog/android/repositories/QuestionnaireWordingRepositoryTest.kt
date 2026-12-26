@@ -68,6 +68,64 @@ class QuestionnaireWordingRepositoryTest : WellbeingStoreTest() {
         assertEquals("item en", item(AppLanguage.en))
     }
 
+    /** The server knows the language as `zh-CN`, and has only the English text for it so far. */
+    @Test
+    fun `for Chinese the English text is shown until the server has its own`() = onMain {
+        server.answer = { file("en") }
+        val repo = QuestionnaireWordingRepository(world.api, serverDefaults = offering)
+        assertTrue(repo.load(AppLanguage.zhHans))
+        assertEquals(listOf("locale=zh-CN", "locale=en"), server.requests.map { it.url.query })
+        assertNull(item(AppLanguage.zhHans))
+        assertEquals("item en", item(AppLanguage.en))
+
+        server.answer = { file(checkNotNull(it.url.queryParameter("locale"))) }
+        assertTrue(repo.load(AppLanguage.zhHans))
+        assertEquals("item zh-CN", item(AppLanguage.zhHans))
+    }
+
+    /** Two answers in the shape of the server's contract, every text made up. The Chinese one is in English and says so. */
+    @Test
+    fun `the answer of the server is read whole`() = onMain {
+        for ((name, language) in listOf("de" to AppLanguage.de, "zh-CN" to AppLanguage.en)) {
+            QuestionnaireWordingCatalog.forget()
+            val text = checkNotNull(javaClass.getResource("/wording/$name.json")).readText()
+            server.answer = { Answer(200, text) }
+            val asked = AppLanguage.entries.single { it.serverCode == name }
+            assertTrue(QuestionnaireWordingRepository(world.api, serverDefaults = offering).load(asked))
+            for (instrument in MentalHealthInstrument.entries) {
+                val wording = checkNotNull(instrument.wording(`in` = language)) { "$name ${instrument.rawValue}" }
+                assertEquals(instrument.itemCount, wording.items.size)
+                assertFalse("$name ${instrument.rawValue}: whose it is", wording.attribution.isNullOrEmpty())
+                assertEquals("$name ${instrument.rawValue}: a source for a validated text only", wording.validated, wording.source != null)
+                assertEquals(instrument.showsFunctionalFollowUp, wording.functional != null)
+                for (index in 0 until instrument.itemCount) {
+                    assertTrue("stem ${instrument.stemIDs[index]}", !wording.stem(instrument.stemIDs[index]).isNullOrEmpty())
+                    for (value in instrument.optionOrder) {
+                        assertTrue("$name ${instrument.rawValue} $index $value", !wording.anchor(instrument.anchorGroup(forItem = index), value).isNullOrEmpty())
+                    }
+                }
+            }
+            assertEquals(name != "de", MentalHealthInstrument.sci.wording(`in` = language)?.validated)
+        }
+    }
+
+    /** The server refuses a language it does not know. */
+    @Test
+    fun `a language that is refused leaves the English text`() = onMain {
+        server.answer = { if (it.url.queryParameter("locale") == "en") file("en") else Answer(422, """{"data":null,"error":"Invalid option"}""") }
+        assertTrue(QuestionnaireWordingRepository(world.api, serverDefaults = offering).load(AppLanguage.zhHans))
+        assertEquals("item en", item(AppLanguage.en))
+    }
+
+    /** The key as the server spells it: another one leads to the browser. */
+    @Test
+    fun `only the server's own key offers them`() {
+        fun offers(vararg features: String) =
+            QuestionnaireWordingRepository(world.api, serverDefaults = InMemoryUserDefaults().apply { set(features.toList(), forKey = KnownServerVersion.capabilitiesDefaultsKey) }).isOffered
+        assertTrue(offers("mental-health.wording"))
+        assertFalse(offers("mentalHealth.wording", "medication.dose-state"))
+    }
+
     /** What was read before is there without a connection too. */
     @Test
     fun `the cache holds them for the next start`() = onMain {

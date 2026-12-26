@@ -32,10 +32,13 @@ import okhttp3.Call
 import okhttp3.Callback
 import okhttp3.EventListener
 import okhttp3.HttpUrl.Companion.toHttpUrlOrNull
+import okhttp3.MediaType
 import okhttp3.OkHttpClient
 import okhttp3.Request
+import okhttp3.RequestBody
 import okhttp3.RequestBody.Companion.toRequestBody
 import okhttp3.Response
+import okio.BufferedSink
 
 /** `URLError`: what went wrong below HTTP. */
 class URLError(
@@ -82,6 +85,24 @@ class URLSession(
         .callTimeout(seconds(configuration.timeoutIntervalForResource))
         .eventListenerFactory { call -> call.request().tag(Departure::class.java) ?: EventListener.NONE }
         .build()
+
+    /** OkHttp sends again by itself after a 503 with "Retry-After: 0", whatever the body says. */
+    private val onceClient: OkHttpClient by lazy {
+        client.newBuilder().addNetworkInterceptor { chain ->
+            val answer = chain.proceed(chain.request())
+            if (answer.code == 503) answer.newBuilder().removeHeader("Retry-After").build() else answer
+        }.build()
+    }
+
+    /** OkHttp sends a body again on a new connection when the old one broke. Not this one. */
+    private class OneShotBody(private val bytes: ByteArray) : RequestBody() {
+        override fun contentType(): MediaType? = null
+        override fun contentLength(): Long = bytes.size.toLong()
+        override fun isOneShot(): Boolean = true
+        override fun writeTo(sink: BufferedSink) {
+            sink.write(bytes)
+        }
+    }
 
     /** Notes whether anything of a request left the device. Only then can the server have it. */
     private class Departure : EventListener() {
@@ -184,9 +205,10 @@ class URLSession(
         val builder = Request.Builder().url(address).tag(Departure::class.java, Departure())
         for ((name, value) in request.allHTTPHeaderFields) builder.header(name, value)
         val body = request.httpBody ?: if (request.httpMethod in setOf("POST", "PUT", "PATCH")) ByteArray(0) else null
-        builder.method(request.httpMethod, body?.toRequestBody())
+        builder.method(request.httpMethod, if (request.isOneShot && body != null) OneShotBody(body) else body?.toRequestBody())
         val timeout = request.timeoutInterval
-        val http = if (timeout == null) client else client.newBuilder().readTimeout(seconds(timeout)).callTimeout(seconds(timeout)).build()
+        val base = if (request.isOneShot) onceClient else client
+        val http = if (timeout == null) base else base.newBuilder().readTimeout(seconds(timeout)).callTimeout(seconds(timeout)).build()
         return http.newCall(builder.build())
     }
 

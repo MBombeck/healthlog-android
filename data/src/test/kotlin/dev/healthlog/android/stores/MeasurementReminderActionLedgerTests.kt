@@ -67,6 +67,33 @@ class MeasurementReminderActionLedgerTests : StoreTest() {
         assertNull(store.error)
     }
 
+    /** A key of the reminder instead of the tap would swallow the second real completion within a day. */
+    @Test
+    fun `every tap has a key of its own, and only its own repetitions share it`() = onMain {
+        var refuse = true
+        val store = loaded { request ->
+            if (refuse) {
+                refuse = false
+                Answer(503)
+            } else when (request.url.encodedPath.substringAfterLast('/')) {
+                "skip" -> Answer.data("""{"skipped":true,"reminder":${json(skipped)}}""")
+                "complete" -> Answer.data("""{"completed":true,"reminder":${json(skipped)}}""")
+                else -> Answer.data(json(skipped))
+            }
+        }
+        val taps = listOf<suspend () -> Unit>({ store.satisfy("r1") }, { store.complete("r1") }, { store.skip("r1") })
+        val seen = mutableSetOf<String?>()
+        for (tap in taps + taps) {
+            server.requests.clear()
+            refuse = true
+            tap()
+            val keys = server.requests.map { it.headers["Idempotency-Key"] }
+            assertEquals("sent again after the 503", 2, keys.size)
+            assertEquals(1, keys.toSet().size)
+            assertTrue("a key nobody used before", !keys.first().isNullOrEmpty() && seen.add(keys.first()))
+        }
+    }
+
     @Test
     fun `a skip that changed nothing is an outcome and no failure`() = onMain {
         val store = loaded { Answer.data("""{"skipped":false,"reminder":${json(skipped)}}""") }

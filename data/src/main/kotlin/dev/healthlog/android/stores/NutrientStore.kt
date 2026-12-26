@@ -301,7 +301,7 @@ class NutrientStore(
         const val serverDefaultWindowDays = 14
 
         /** The server refuses the question. Not that it fails, and not that the area is off. */
-        internal fun isWindowRejection(error: HLError): Boolean = error is HLError.Server && (error.status == 400 || error.status == 422)
+        internal fun isWindowRejection(error: HLError): Boolean = error is HLError.Server && error.refuses(400, 422)
     }
 }
 

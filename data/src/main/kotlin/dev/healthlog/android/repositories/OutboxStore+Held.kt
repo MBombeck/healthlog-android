@@ -11,10 +11,14 @@ internal suspend fun OutboxStore.rearm(id: UUID): Boolean {
     return true
 }
 
-/** A sign-in gives the rows of the account their attempts back. Rows with one of the [keepingMarkers] keep theirs. */
+/**
+ * A sign-in gives the rows of the account their attempts back. Rows with one of the [keepingMarkers] keep theirs, and
+ * so does a dose that used them up: it is looked for on the server before it goes out, see [lookAfterTheWait].
+ */
 internal suspend fun OutboxStore.resetAttempts(ownedBy: String, keepingMarkers: List<String>): Int {
     val due = operations.live().filter { row ->
-        row.attempts > 0 && row.ownerUserID == ownedBy && !row.delivered && !isKept(row, keepingMarkers)
+        val isHeldDose = row.attempts >= OutboxReplayService.defaultMaxAttempts && takeKinds.any { it.rawValue == row.kindRaw }
+        row.attempts > 0 && !isHeldDose && row.ownerUserID == ownedBy && !row.delivered && !isKept(row, keepingMarkers)
     }
     due.forEach { operations.resetAttempts(it.id) }
     return due.size

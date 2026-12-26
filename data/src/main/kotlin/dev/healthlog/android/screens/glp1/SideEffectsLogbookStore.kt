@@ -105,7 +105,7 @@ class SideEffectsLogbookStore(
                     throw cancellation
                 } catch (failure: Exception) {
                     // Another phone was first: what was asked for is done.
-                    if ((failure as? HLError.Server)?.status != 404) {
+                    if ((failure as? HLError.Server)?.refuses(404) != true) {
                         // The server still has it: gone from the list it would only come back with the next load.
                         removed?.let { entries = (entries + it).sortedByDescending { row -> row.loggedAt } }
                         throw failure

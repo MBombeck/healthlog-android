@@ -1,5 +1,6 @@
 package dev.healthlog.android.repositories
 
+import dev.healthlog.android.cache.CacheKey
 import dev.healthlog.android.cache.MutationKind
 import dev.healthlog.android.cache.SWRCoordinator
 import dev.healthlog.android.models.ComplianceDay
@@ -78,6 +79,10 @@ class MedicationsRepository(
     /** When [refreshReminderThresholds] last asked. */
     internal var reminderThresholdsAskedAt: Instant? = null
 
+    /** Alone among the keys of a dose it has rows with ids. The others only count. */
+    private val storedTodayIntakes: List<CacheKey>
+        get() = MutationKind.MedicationIntakeChange.affectedKeys.filterIsInstance<CacheKey.MedicationsTodayIntakes>()
+
     private suspend fun invalidateAfterIntakeReplay() {
         swr?.invalidate(MutationKind.MedicationIntakeChange.affectedKeys)
     }
@@ -107,16 +112,18 @@ class MedicationsRepository(
         from: Instant? = null,
         to: Instant? = null,
         now: Instant = HLClock.now(),
-        /** Asked for only where the server knows of it. */
+        /** For a dose entered by hand. A server that does not know them is not asked. */
         withEarlierSlots: Boolean = false,
     ): MedicationDoseHistoryEnvelope {
+        val asksForEarlier = withEarlierSlots && MedicationCapabilities.isOpen(MedicationCapability.doseHistoryEarlierSlots, capabilityDefaults)
         val resolvedTo = to ?: now
         val resolvedFrom = from ?: resolvedTo.addingTimeInterval(-doseHistoryMaxWindowDays.toDouble() * 24 * 60 * 60)
-        val asksEarlier = withEarlierSlots && MedicationCapabilities.isOpen(MedicationCapability.doseHistoryEarlierSlots, capabilityDefaults)
         return api.send(
             APIRequest.get<MedicationDoseHistoryEnvelope>(
                 "/api/medications/$medicationID/dose-history",
-                query = listOf("from" to iso8601(resolvedFrom), "to" to iso8601(resolvedTo)) + listOf("earlierSlots" to "true").filter { asksEarlier },
+                query = listOfNotNull(
+                    "from" to iso8601(resolvedFrom), "to" to iso8601(resolvedTo), if (asksForEarlier) "earlierSlots" to "true" else null,
+                ),
             ),
         ).also { ledger -> ledger.rows.forEach { remember(it) } }
     }
@@ -296,7 +303,10 @@ class MedicationsRepository(
             OutboxQueue.Payloads.DeleteIntake(medicationId, eventId, condition?.syncVersion, condition?.idempotencyKey, seen),
         )
         val op = OutboxQueue.Operation(kind = OutboxKind.deleteIntake, payload = payload, idempotencyKey = idempotencyKey.raw)
-        outbox.writeAhead(op) { deleteAsSeen(medicationId, eventId, condition, seen, late = !seen.isRecent(), idempotencyKey) }
+        outbox.writeAhead(op) {
+            deleteAsSeen(medicationId, eventId, condition, seen, late = !seen.isRecent(), idempotencyKey)
+            swr?.dropEntries(listOf(eventId), from = storedTodayIntakes)
+        }
     }
 
     /** A delete that waited. The row is read first, unless the server checks which one it is. */
@@ -310,6 +320,7 @@ class MedicationsRepository(
         // Queued without what it deletes, nobody can say whether the row is still that one.
         if (seen == null) throw IntakeUndoPrecondition.changedSinceSeenNotice
         deleteAsSeen(medicationId, eventId, expected, seen, late = true, IdempotencyKey(idempotencyKey))
+        swr?.dropEntries(listOf(eventId), from = storedTodayIntakes)
         invalidateAfterIntakeReplay()
     }
 
@@ -323,7 +334,7 @@ class MedicationsRepository(
 
     internal suspend fun putIntake(medicationId: String, eventId: String, patch: IntakePatch, idempotencyKey: IdempotencyKey): MedicationIntake =
         api.send(
-            APIRequest.put<MedicationIntakeWireDTO, _>("/api/medications/$medicationId/intake/$eventId", patch, idempotencyKey = idempotencyKey),
+            APIRequest.put<MedicationIntakeWireDTO, _>("/api/medications/$medicationId/intake/$eventId", asNamedByServer(patch), idempotencyKey = idempotencyKey),
         ).also { remember(it, insteadOf = eventId) }.toDomain()
 
     internal suspend fun deleteIntakeRequest(
@@ -510,7 +521,10 @@ class MedicationsRepository(
         /** A value pins the dose to this slot, null takes the pin away. */
         val forceSlotInstant: PatchField<Instant> = PatchField.Absent,
         val injectionSite: PatchField<String> = PatchField.Absent,
-        /** The slot the row stood on, named only by an undo that puts a row back. The server then keeps the row there. */
+        /**
+         * The slot the row stood on: named by an undo that puts a row back (so the server keeps it there), or for a
+         * dose taken in its very minute, see [DoseTakeRule.isOnTheMinute].
+         */
         val scheduledFor: Instant? = null,
         /** The version of the row this edit is about. Sent only where the server checks it, see [serverChecksEdits]. */
         val expectedSyncVersion: Int? = null,

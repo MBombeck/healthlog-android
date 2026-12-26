@@ -145,3 +145,13 @@ feature/charts/src/main/kotlin/dev/healthlog/android/screens/insights/sub/Intrad
 feature/movement/src/main/kotlin/dev/healthlog/android/screens/MovementDestinations.kt: which page opens for a route; iOS writes the destination beside each row
 designsystem/src/main/**/AnimatesSize.kt: .animation(_:value:) around cards, without cutting off their shadow
 data/src/main/**/stores/SharingRoute.kt: what a way to the sharing page brings along; iOS hands it to the view
+core/src/main/**/util/PlannedDate.kt: a clock time that comes twice, as servers before and since 1.51 name it
+data/src/main/**/repositories/MedicationsRepository+LateDose.kt: a dose that waited long is looked for on the server before it is sent; iOS holds it back for good
+data/src/main/**/repositories/MedicationsRepository+SkippedSlot.kt: a dose taken onto a slot that is skipped, on a server before 1.51
+data/src/main/**/cache/StoredEntries.kt: a deleted entry leaves the stored lists as well; iOS shows it again without a connection
+data/src/main/**/repositories/OutboxQueue+CycleWipe.kt: what waits to be sent when all cycle data is deleted; iOS 1.7 sends it afterwards
+core/src/main/**/models/MedicationNextDose.kt: MedicationNextDose.swift, which iOS has since its commit d727f6da1 and 1.8.0 does not
+data/src/main/**/stores/MedicationsStore+NextDose.kt: the same for MedicationsStore+NextDose.swift
+data/src/main/**/stores/MedicationsStore+TapDose.kt: the same for MedicationsStore+TapDose.swift, with the day before of MedicationsStore+TodayList.swift
+core/src/main/**/models/MedicationSlotDose.kt: which plan a dose belongs to and how much it is; iOS reads the dose of the medication
+core/src/main/**/models/SlotDose.kt: how much one dose is as the server resolved it, and that it said nothing

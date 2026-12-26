@@ -86,12 +86,13 @@ class CustomMetricsRepository(
         val key = IdempotencyKey()
         writeAhead(OutboxKind.deleteCustomMetric, CustomMetricOutboxPayloads.DeleteCustomMetric(id), key, clientEntityId = id) {
             api.send(APIRequest.delete<DeletedFlagResponse>("/api/custom-metrics/$id", idempotencyKey = key))
-            invalidate()
+            swr?.dropEntries(listOf(id), from = listOf(CacheKey.CustomMetrics))
         }
     }
 
     suspend fun replayDeleteMetric(id: String, idempotencyKey: String) {
         api.send(APIRequest.delete<DeletedFlagResponse>("/api/custom-metrics/$id", idempotencyKey = IdempotencyKey(idempotencyKey)))
+        swr?.dropEntries(listOf(id), from = listOf(CacheKey.CustomMetrics))
     }
 
     // MARK: - Entry writes
@@ -131,13 +132,19 @@ class CustomMetricsRepository(
         val payload = CustomMetricOutboxPayloads.DeleteCustomMetricEntry(metricID, entryID)
         writeAhead(OutboxKind.deleteCustomMetricEntry, payload, key, clientEntityId = entryID) {
             api.send(APIRequest.delete<DeletedFlagResponse>("/api/custom-metrics/$metricID/entries/$entryID", idempotencyKey = key))
-            invalidate()
+            forgetList()
         }
     }
 
     suspend fun replayDeleteEntry(metricID: String, entryID: String, idempotencyKey: String) {
         val path = "/api/custom-metrics/$metricID/entries/$entryID"
         api.send(APIRequest.delete<DeletedFlagResponse>(path, idempotencyKey = IdempotencyKey(idempotencyKey)))
+        forgetList()
+    }
+
+    /** The list names the newest value and not its id. Nobody can say whether it was the deleted one, so the row goes. */
+    private suspend fun forgetList() {
+        swr?.remove(listOf(CacheKey.CustomMetrics))
     }
 
     /** A new value changes the list as well: it carries the newest and the count. */

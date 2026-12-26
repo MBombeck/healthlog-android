@@ -9,6 +9,7 @@ import dev.healthlog.android.services.KeychainKey
 import dev.healthlog.android.services.KeychainStoring
 import dev.healthlog.android.util.HLClock
 import dev.healthlog.android.util.HLError
+import dev.healthlog.android.util.UserDefaults
 import dev.healthlog.android.util.decodeJSON
 import dev.healthlog.android.util.encodeJSON
 import dev.healthlog.android.util.fromRawValue
@@ -40,6 +41,7 @@ class OutboxQueue(
     /** The account that is signed in, or was when the last session ended. */
     internal val currentOwnerProvider: () -> String?,
     dispatcher: CoroutineDispatcher = Dispatchers.Default,
+    defaults: () -> UserDefaults = { UserDefaults.standard },
 ) {
     constructor(store: OutboxStore, currentOwnerProvider: () -> String? = { null }, dispatcher: CoroutineDispatcher = Dispatchers.Default) :
         this(openStore = { store }, currentOwnerProvider = currentOwnerProvider, dispatcher = dispatcher)
@@ -152,6 +154,9 @@ class OutboxQueue(
     /** Set by the replay: something waits only for its turn, not for time. */
     @Volatile
     internal var onTurnWaiting: (() -> Unit)? = null
+
+    /** See [wipingCycle]. */
+    internal val cycleWipe = CycleWipeState(defaults)
 
     /** Rows the replay sends right now. */
     internal val replaySendIDs = mutableSetOf<UUID>()
@@ -286,8 +291,8 @@ class OutboxQueue(
         broadcast()
     }
 
-    suspend fun markDeadLetters(maxAttempts: Int, minAge: Double, now: Instant = HLClock.now()): List<Operation> = withContext(isolation) {
-        val dropped = resolvedStore().markDeadLetters(maxAttempts, minAge, now)
+    suspend fun markDeadLetters(among: Set<UUID>, maxAttempts: Int, minAge: Double, now: Instant = HLClock.now()): List<Operation> = withContext(isolation) {
+        val dropped = resolvedStore().markDeadLetters(among, maxAttempts, minAge, now)
         if (dropped.isNotEmpty()) broadcast()
         dropped.map(::Operation)
     }

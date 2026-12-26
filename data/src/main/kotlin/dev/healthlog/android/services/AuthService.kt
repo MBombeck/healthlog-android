@@ -217,7 +217,7 @@ class AuthService(
             } else {
                 RefreshOutcome.classify(error)
             }
-            HLLog.auth.warning("Refresh failed: ${outcome.name}")
+            HLLog.auth.warning("Refresh failed: ${outcome.name}, reason ${RefreshRefusalReason.of(error).name}")
             outcome
         }
     }
@@ -328,11 +328,13 @@ class AuthService(
     }
 
     companion object {
+        internal const val refreshPath = "/api/auth/refresh"
+
         /** `{ refreshToken, revoke: true }`, or the older route when there is no refresh token. Tried once. */
         internal fun revokeRequest(refreshToken: String?): APIRequest<EmptyPayload> {
             return APIRequest<EmptyPayload>(
                 method = HTTPMethod.post,
-                path = if (refreshToken == null) "/api/auth/logout" else "/api/auth/refresh",
+                path = if (refreshToken == null) "/api/auth/logout" else refreshPath,
                 body = refreshToken?.let { encodeJSON(RevokeBody(it, revoke = true)) },
                 maxRetries = 0,
                 failFast = true,

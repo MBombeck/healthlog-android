@@ -26,7 +26,7 @@ internal suspend fun AuthService.deviceIDForRefresh(): String? {
 /** The id read above goes out, whatever a second read inside the client would say. */
 internal fun AuthService.refreshRequest(body: ByteArray, deviceID: String): APIRequest<NativeLoginResponse> = APIRequest<NativeLoginResponse>(
     method = HTTPMethod.post,
-    path = "/api/auth/refresh",
+    path = AuthService.refreshPath,
     body = body,
     extraHeaders = mapOf("X-Device-Id" to deviceID),
     maxRetries = 0,

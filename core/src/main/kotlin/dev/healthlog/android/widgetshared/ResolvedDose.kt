@@ -1,6 +1,7 @@
 package dev.healthlog.android.widgetshared
 
 import dev.healthlog.android.util.HLClock
+import dev.healthlog.android.util.PlannedTime
 import dev.healthlog.android.util.SlotDateSerializer
 import dev.healthlog.android.util.UserDefaults
 import dev.healthlog.android.util.WireDate
@@ -85,7 +86,7 @@ object MedicationIntakeRecordedPush {
     fun parse(userInfo: Map<String, Any?>, now: Instant = HLClock.now()): ResolvedDose? {
         if (userInfo["eventType"] != eventType) return null
         val medicationId = string(userInfo["medicationId"])?.takeIf { it.length <= 128 } ?: return null
-        val slotAt = date(userInfo["slotInstant"]) ?: return null
+        val slotAt = date(userInfo["slotInstant"])?.let { PlannedTime.read(it) } ?: return null
         val rawOutcome = userInfo["outcome"] as? String ?: return null
         val outcome = MedicationIntakeOutcome.entries.fromRawValue(rawOutcome.lowercase()) ?: return null
         return ResolvedDose(

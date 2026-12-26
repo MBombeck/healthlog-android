@@ -62,6 +62,22 @@ class CycleVerdictStoreTests : WellbeingStoreTest() {
     }
 
     @Test
+    fun `what the server denies is no verdict, on the page and on the phone`() = onMain {
+        for (denial in listOf(Answer.refusal(403, "auth.forbidden"), Answer.refusal(404, "http.not_found"), Answer.refusal(403, "cycle.disabled"))) {
+            val swr = cache()
+            answer(verdict(20), now.minusSeconds(3_600))
+            cycleStore(cycleRepository(swr)).load()
+            server.answer = { denial }
+            val store = cycleStore(cycleRepository(swr))
+            store.showMonth(Instant.parse("2025-06-10T10:00:00Z"))
+            assertNull("$denial", store.verdict)
+            assertNull("$denial", store.calendar)
+            assertNull("$denial", store.prediction)
+            assertNull("$denial", cycleRepository(swr).storedVerdict())
+        }
+    }
+
+    @Test
     fun expiredStoredVerdictIsDropped() = onMain {
         val store = afterRestart(until = 2, generatedAt = now.minusSeconds(9 * 86_400L))
         assertNull(store.verdict)

@@ -1,7 +1,5 @@
 package dev.healthlog.android.designsystem
 
-import android.view.View
-import android.view.Window
 import android.view.WindowManager
 import androidx.compose.animation.core.AnimationSpec
 import androidx.compose.animation.core.animate
@@ -149,7 +147,7 @@ private fun SheetWindow(isClosing: Boolean, onClosed: () -> Unit, content: @Comp
     }
     val isCover = host.size == HLSheetSize.Cover
     val canBePulled = !isCover && !isClosing && !travel.isLeaving
-    SideEffect { host.topInset = if (isCover) statusBar else 0.dp }
+    SideEffect { host.topInset = if (isCover) statusBar + NavigationBarMetrics.air(under = statusBar) else 0.dp }
     SteadyDialog(
         onDismissRequest = { host.requestClose?.invoke() ?: if (host.interactiveDismissDisabled) Unit else host.dismiss() },
         properties = DialogProperties(dismissOnClickOutside = false, usePlatformDefaultWidth = false, decorFitsSystemWindows = false),
@@ -160,7 +158,6 @@ private fun SheetWindow(isClosing: Boolean, onClosed: () -> Unit, content: @Comp
             window?.clearFlags(WindowManager.LayoutParams.FLAG_DIM_BEHIND)
             window?.setWindowAnimations(0)
             window?.setLayout(WindowManager.LayoutParams.MATCH_PARENT, WindowManager.LayoutParams.MATCH_PARENT)
-            if (isCover) window?.setBarIcons(isDark = HLAppearance.colorScheme == ColorScheme.light)
         }
         BoxWithConstraints(Modifier.fillMaxSize().semantics { testTagsAsResourceId = true }, contentAlignment = Alignment.TopCenter) {
             val total = with(density) { maxHeight.toPx() }
@@ -249,13 +246,6 @@ private fun SheetWindow(isClosing: Boolean, onClosed: () -> Unit, content: @Comp
             }
         }
     }
-}
-
-/** Dark or light symbols in the bars of the system, for a window that lies under them. */
-@Suppress("DEPRECATION") // The way that also works before Android 11.
-private fun Window.setBarIcons(isDark: Boolean) {
-    val flags = View.SYSTEM_UI_FLAG_LIGHT_STATUS_BAR or View.SYSTEM_UI_FLAG_LIGHT_NAVIGATION_BAR
-    decorView.systemUiVisibility = if (isDark) decorView.systemUiVisibility or flags else decorView.systemUiVisibility and flags.inv()
 }
 
 /** Measures of the sheet the system draws on iOS. At its full height its upper edge is that of the status bar. */

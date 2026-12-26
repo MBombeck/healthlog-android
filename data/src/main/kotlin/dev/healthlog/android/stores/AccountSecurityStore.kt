@@ -203,7 +203,8 @@ class AccountSecurityStore(
     companion object {
         internal fun classify(err: HLError): ChangePasswordOutcome = when {
             SecurityStepUp.isRequired(err) -> ChangePasswordOutcome.StepUpRequired
-            err is HLError.Server && err.status == 401 -> ChangePasswordOutcome.WrongCurrentPassword
+            err is HLError.Server && err.fromElsewhere -> ChangePasswordOutcome.Failure(err.userFacingDescription)
+            err is HLError.Server && err.refuses(401) -> ChangePasswordOutcome.WrongCurrentPassword
             err is HLError.Server && err.message.isNotEmpty() -> ChangePasswordOutcome.Failure(err.message)
             else -> ChangePasswordOutcome.Failure(err.localizedDescription)
         }

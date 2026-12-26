@@ -42,6 +42,10 @@ class DoseServer(
     private val opens: Duration = Duration.ofHours(1),
     private val now: () -> Instant,
     private val zone: ZoneId = ZoneId.of("Europe/Berlin"),
+    /** How long after its time a dose counts, as the history says it with [EARLIER_SLOTS]. */
+    private val counts: Duration = Duration.ofHours(6),
+    /** Slots from before the medication was entered. They have no row, and only [EARLIER_SLOTS] names them. */
+    private val earlier: List<Instant> = emptyList(),
 ) {
     /** Every slot there ever was, of the plan of now and of the ones before it. */
     var slots: List<Instant> = slots
@@ -67,6 +71,9 @@ class DoseServer(
         val holdsAnswer: Boolean get() = holdsTake || (skipped && !autoRecorded)
     }
 
+    /** `pin-conflict.ts`: also a slot the server booked as missed by itself. Since 1.51 a dose that was taken replaces a skip. */
+    private val Row.holdsPin: Boolean get() = if (replacesSkips) holdsTake else skipped || takenAt != null
+
     data class Reply(val status: Int, val body: String)
 
     /** Every row there ever was. */
@@ -76,6 +83,8 @@ class DoseServer(
 
     /** What `GET /api/version` would list. Without them a client sees a server before 1.49, which also behaves like one. */
     var features: Set<String> = ALL
+    /** False: a server before 1.51 refuses a pin on a slot that was skipped or missed. */
+    var replacesSkips = false
     val isBefore149: Boolean get() = "medication.bulk-already-taken" !in features
 
     /** How often "later" was written, and until when. */
@@ -110,6 +119,9 @@ class DoseServer(
         change(checkNotNull(at(slot)).id) { it.copy(snoozedUntil = until) }
     }
 
+    /** The hourly pass books a dose nobody answered as missed. */
+    @Synchronized
+    fun missed(slot: Instant) = change(checkNotNull(at(slot)).id) { it.copy(takenAt = null, skipped = true, autoRecorded = true) }
     /** One more dose, on no slot. */
     @Synchronized
     fun takenBeside(at: Instant) {
@@ -148,7 +160,7 @@ class DoseServer(
         val base = "/api/medications/$medicationId"
         return when {
             method == "GET" && path == "/api/medications/intake" && query["scope"] == "today" ->
-                data(live.sortedBy { it.scheduledFor }.joinToString(",", "[", "]") { today(it) })
+                data(live.filter { day(it.scheduledFor) == day(now()) }.sortedBy { it.scheduledFor }.joinToString(",", "[", "]") { today(it) })
             method == "GET" && path == "$base/intake" -> history(query)
             method == "GET" && path == "$base/dose-history" -> ledger(query)
             method == "POST" && path == "/api/medications/intake/bulk" -> bulk(json)
@@ -187,11 +199,12 @@ class DoseServer(
 
     private fun insert(at: Instant, write: Write): Row = Row(newId(), at).written(write).also { rows += it }
 
-    private fun slotNear(instant: Instant): Instant? = slots.firstOrNull { Duration.between(it, instant).abs() <= Duration.ofMinutes(1) }
+    private fun day(instant: Instant) = instant.atZone(zone).toLocalDate()
+
+    private fun slotNear(instant: Instant): Instant? = (slots + earlier).firstOrNull { Duration.between(it, instant).abs() <= Duration.ofMinutes(1) }
 
     /** `resolveCanonicalSlotInstant`: at most two hours away, and never more than half the way to the next dose of the day. */
     private fun nearestPlanned(named: Instant): Instant? {
-        fun day(instant: Instant) = instant.atZone(zone).toLocalDate()
         val times = plan.map { it.atZone(zone).toLocalTime().toSecondOfDay().toLong() }.distinct().sorted()
         val gaps = if (times.size > 1) times.zipWithNext { a, b -> b - a } + (times.first() + 86_400 - times.last()) else emptyList()
         val reach = Duration.ofSeconds(minOf(7_200L, gaps.minOrNull()?.div(2) ?: 7_200L).coerceAtLeast(60))
@@ -214,7 +227,7 @@ class DoseServer(
         val write = Write(takenAt, skipped, key, via)
         entry.instant("forceSlotInstant")?.takeIf { !skipped }?.let { pin ->
             val slot = slotNear(pin) ?: return Outcome("skipped", null, null, reason = "force_slot_invalid")
-            live.firstOrNull { it.scheduledFor == slot && it.holdsAnswer && it.key != key }?.let { return Outcome("skipped", it, slot, reason = "force_slot_occupied") }
+            live.firstOrNull { it.scheduledFor == slot && it.holdsPin && it.key != key }?.let { return Outcome("skipped", it, slot, reason = "force_slot_occupied") }
             return onto(slot, write)
         }
         val named = entry.instant("scheduledFor")
@@ -225,8 +238,8 @@ class DoseServer(
         }
         if (slot != null) return onto(slot, write)
         rows.firstOrNull { key != null && it.key == key }?.let { return Outcome("duplicate", it, null) }
-        // `ad-hoc-intake.ts`: a row that lies on exactly this moment is the one that is meant.
-        val existing = live.firstOrNull { it.scheduledFor == named }
+        // `mayConvergeOntoSuppliedSlot`: a row on exactly this moment is meant, unless it still lies ahead of the dose.
+        val existing = live.firstOrNull { it.scheduledFor == named && (takenAt == null || it.scheduledFor <= takenAt + Duration.ofMinutes(5)) }
         if (existing != null) return onto(existing.scheduledFor, write)
         return Outcome("inserted", insert(takenAt ?: named ?: now(), write), null)
     }
@@ -288,7 +301,7 @@ class DoseServer(
         }
         json.instant("forceSlotInstant")?.let { pin ->
             val slot = slotNear(pin) ?: return refusal(422, "medications.intake.force_slot.invalid")
-            if (live.any { it.id != id && it.scheduledFor == slot && it.holdsAnswer }) return refusal(422, "medications.intake.force_slot.occupied")
+            if (live.any { it.id != id && it.scheduledFor == slot && it.holdsPin }) return refusal(422, "medications.intake.force_slot.occupied")
             change(id) { it.copy(deleted = true) }
             return data(bare(checkNotNull(onto(slot, Write(row.takenAt, row.skipped, null, row.takenVia ?: "APP")).row)))
         }
@@ -333,6 +346,7 @@ class DoseServer(
     private fun ledger(query: Map<String, String?>): Reply {
         val from = Instant.parse(checkNotNull(query["from"]))
         val to = Instant.parse(checkNotNull(query["to"]))
+        val saysMore = EARLIER_SLOTS in features && query["earlierSlots"] == "true"
         val rows = live.filter { it.scheduledFor in from..to }.joinToString(",") { row ->
             val word = when {
                 row.skipped -> "skipped"
@@ -341,10 +355,17 @@ class DoseServer(
                 else -> "missed"
             }
             val intake = """{"id":"${row.id}","scheduledFor":"${row.scheduledFor}","takenAt":${row.takenAt.json},"skipped":${row.skipped},"autoRecorded":${row.autoRecorded}}"""
-            """{"kind":"${if (row.scheduledFor in slots) "slot" else "ad_hoc"}","at":"${row.scheduledFor}","status":"$word","intake":$intake}"""
+            """{"kind":"${if (row.scheduledFor in slots) "slot" else "ad_hoc"}","at":"${row.scheduledFor}","status":"$word",${if (saysMore) missedAfter(row.scheduledFor) + "," else ""}"intake":$intake}"""
+        }
+        if (saysMore) {
+            val before = earlier.filter { it in from..to && at(it) == null }
+                .joinToString(",") { """{"at":"$it","timeOfDay":"${it.atZone(zone).toLocalTime()}",${missedAfter(it)}}""" }
+            return data("""{"from":"$from","to":"$to","hasExpectedSlots":true,"rows":[$rows],"earlierSlots":[$before]}""")
         }
         return data("""{"from":"$from","to":"$to","hasExpectedSlots":true,"rows":[$rows]}""")
     }
+
+    private fun missedAfter(slot: Instant) = "\"missedAfter\":\"${slot + counts}\""
 
     private fun today(row: Row): String {
         val snoozedUntil = row.snoozedUntil?.takeIf { it > now() && row.takenAt == null && !row.skipped }
@@ -369,6 +390,8 @@ class DoseServer(
     private fun refusal(status: Int, code: String) = Reply(status, """{"data":null,"error":"$code","meta":{"errorCode":"$code"}}""")
 
     companion object {
+        /** Since 1.51. */
+        const val EARLIER_SLOTS = "medication.dose-history-earlier-slots"
         val ALL = setOf("medication.already-taken", "medication.bulk-already-taken", "medication.undo-precondition", "medication.dose-state")
 
         /** Said by no server yet that lacks the check. */

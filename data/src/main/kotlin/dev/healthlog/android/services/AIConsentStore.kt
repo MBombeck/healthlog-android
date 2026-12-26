@@ -2,6 +2,7 @@ package dev.healthlog.android.services
 
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
+import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 import dev.healthlog.android.models.AIProvider
 import dev.healthlog.android.services.ai.BYOProviderID
@@ -47,6 +48,14 @@ class AIConsentStore(private val keychain: KeychainStoring, internal val default
     /** Counts the wishes to see the consent sheet, also after a no. */
     var explicitPromptToken by mutableIntStateOf(0)
         private set
+
+    /** Whether a page with the text of a model was open. Until then nobody knows what the question is about. */
+    var hasAIPage by mutableStateOf(false)
+        private set
+
+    fun noteAIPage() {
+        hasAIPage = true
+    }
 
     init {
         retireOnDeviceModeIfNeeded()
@@ -277,7 +286,10 @@ class AIConsentStore(private val keychain: KeychainStoring, internal val default
     override fun clearOnLogout() = resetForSessionEnd()
 
     /** From `AIConsentStore+SessionReset.swift`: the next account is asked anew. */
-    fun resetForSessionEnd() = closeEveryArm(onDevice = false)
+    fun resetForSessionEnd() {
+        closeEveryArm(onDevice = false)
+        hasAIPage = false
+    }
 
     /** False: not stored, so not given. The next look asks again. */
     private fun persistGrant(key: String): Boolean = tryOrNull { keychain.setString("granted", forKey = key) } != null ||

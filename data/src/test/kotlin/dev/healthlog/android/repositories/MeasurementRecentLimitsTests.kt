@@ -47,7 +47,8 @@ class MeasurementRecentLimitsTests {
 
     private fun repository() = MeasurementsRepository(World(server).api, swr)
 
-    private suspend fun survivors(keys: List<CacheKey>): List<String> = keys.filter { shelf.readPayload(it) != null }.map { it.canonicalString }
+    /** A row stays for a start without a connection, but only an old one. Null: it is gone. */
+    private suspend fun isOld(key: CacheKey): Boolean? = shelf.readPayload(key)?.isStale(per = key)
 
     /** The server gives out two at a time, and a reading comes in between two pages. */
     @Test
@@ -66,12 +67,12 @@ class MeasurementRecentLimitsTests {
     }
 
     @Test
-    fun `every stored list of a kind goes with a write of that kind`() = runBlocking {
+    fun `every stored list of a kind is old after a write of that kind`() = runBlocking {
         for (kind in listOf(MetricKind.bloodPressure, MetricKind.weight, MetricKind.glucose, MetricKind.activeEnergy)) {
             val keys = MeasurementRecentLimits.kindScopedKeys(`for` = kind) + MeasurementRecentLimits.recentPageKeys
             for (key in keys) shelf.write(key, payload = "[]".encodeToByteArray())
             swr.invalidate(MutationKind.MeasurementChange(kind).affectedKeys(profileTimeZone = ZoneId.of("Europe/Berlin")))
-            assertEquals(kind.rawValue, emptyList<String>(), survivors(keys))
+            for (key in keys) assertEquals(key.canonicalString, true, isOld(key))
         }
     }
 

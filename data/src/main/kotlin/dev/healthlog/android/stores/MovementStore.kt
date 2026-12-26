@@ -140,7 +140,7 @@ class MovementStore(
 
         /** A refusal, or a server that has no movement. */
         internal fun closesSection(error: Exception): Boolean =
-            error is MovementBlockAbsent || error is HLError.ModuleDisabled || error is HLError.Server && (error.status == 403 || error.status == 404)
+            error is MovementBlockAbsent || error is HLError.ModuleDisabled || error is HLError.Server && (error.hasNoRoute || error.refuses(403))
     }
 }
 // inlined: isCancellation: a cancellation passes through, HLError.Canceled is asked for where it matters

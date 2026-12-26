@@ -97,7 +97,7 @@ class MedicationsStoreBatchIntakeTests {
     @Test
     fun `a refused dose is counted, never kept quiet`() = main.run {
         val store = store()
-        post = { if (it == "intake-1") Answer(422, """{"error":"validation"}""") else Answer.data("""{"entries":[{"index":0,"status":"updated","id":"$it"}]}""") }
+        post = { if (it == "intake-1") Answer(422, """{"data":null,"error":"validation"}""") else Answer.data("""{"entries":[{"index":0,"status":"updated","id":"$it"}]}""") }
         val outcome = store.markAllDueQuick(both, now = now)
         assertEquals(BatchIntakeOutcome(confirmed = 1, failed = 1), outcome)
         assertFalse(outcome.allConfirmed)

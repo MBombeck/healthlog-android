@@ -29,9 +29,11 @@ import dev.healthlog.android.designsystem.ScrollViewProxy
 import dev.healthlog.android.designsystem.Sheet
 import dev.healthlog.android.designsystem.localizedString
 import dev.healthlog.android.designsystem.pop
+import dev.healthlog.android.models.IntakeSlotAttribution
 import dev.healthlog.android.models.IntakeStatus
 import dev.healthlog.android.models.Medication
 import dev.healthlog.android.models.MedicationIntake
+import dev.healthlog.android.repositories.DoseTakeRule
 import dev.healthlog.android.stores.AppContainer
 import dev.healthlog.android.stores.MedicationDetailRoute
 import dev.healthlog.android.stores.MedicationReminderLanding
@@ -44,11 +46,14 @@ import dev.healthlog.android.stores.hiddenActiveMedications
 import dev.healthlog.android.stores.injectionSitePrefsStore
 import dev.healthlog.android.stores.markIntakeQuickUndoable
 import dev.healthlog.android.stores.refreshDoseStateIfStale
+import dev.healthlog.android.stores.settledDoses
 import dev.healthlog.android.stores.synthesizedPlaceholderID
 import dev.healthlog.android.stores.unarchive
 import dev.healthlog.android.stores.visibleActiveMedications
 import dev.healthlog.android.util.HLClock
+import dev.healthlog.android.util.timeIntervalSince
 import dev.healthlog.android.util.Task
+import java.time.Instant
 
 /** A page of the stack: the medication as the list had it, and where its page opens. */
 private data class MedicationPage(val medication: Medication, val focus: MedicationDetailRoute.Focus)
@@ -104,6 +109,13 @@ fun MedicationsScreen(
     val scrollState = rememberScrollState()
     val scroll = remember(scrollState) { ScrollViewProxy(scrollState) }
 
+    /** A dose hours ahead is not booked by a tap. */
+    fun ask(medication: Medication, status: IntakeStatus, slot: Instant?) {
+        interstitial = MedicationQuickInterstitial.DeviatingDose(
+            MedicationCardActions.DeviatingDose(medication.id, HLClock.now(), isSkip = status == IntakeStatus.skipped, slot = slot),
+        )
+    }
+
     LaunchedEffect(Unit) {
         // A dose state older than two minutes shows neutrally until the answer.
         store.refreshDoseStateIfStale()
@@ -114,7 +126,9 @@ fun MedicationsScreen(
     MedicationLandingConsumer(container.appRouter, store, landing) { landing = it }
 
     HLNavigationPage(onBack = null) {
-        HlErrorBannerOverlay(store.error, retry = { Task { store.load() } }) {
+        val phase = loadPhase(store)
+        // The page says it itself where there is nothing else to show.
+        HlErrorBannerOverlay(store.error.takeUnless { phase is HLLoadPhase.Error }, retry = { Task { store.load() } }) {
             // The one refresh a person asks for, so it says so and is forced.
             HlPullToRefresh({ store.load(force = true, intent = RefreshIntent.userInitiated) }) {
                 HLPage(scrollState = scrollState) {
@@ -128,7 +142,7 @@ fun MedicationsScreen(
                         ),
                     )
                     HLStateContainer(
-                        loadPhase(store),
+                        phase,
                         skeleton = { MedicationsSkeletonContent() },
                         empty = {
                             // The plus in the header is the one way to add, so there is no second one here.
@@ -146,7 +160,8 @@ fun MedicationsScreen(
                             onArchive = { archiveConfirmTarget = it },
                             onEdit = { editing = it },
                             onMark = { intakeId, status, medication -> dispatchQuickMark(store, intakeId, status, medication, askSite) },
-                            onMarkAdHoc = { medication, status -> markAdHoc(store, medication, status, askSite) },
+                            onMarkAdHoc = { medication, status -> markAdHoc(store, medication, status, askSite, ask = ::ask) },
+                            onAsk = ::ask,
                             onHistory = { path += MedicationPage(it, MedicationDetailRoute.Focus.history) },
                             // Opens at the top with the history unfolded, it does not scroll.
                             onComplianceTap = { path += MedicationPage(it, MedicationDetailRoute.Focus.compliance) },
@@ -182,7 +197,10 @@ fun MedicationsScreen(
                 Task { store.markIntakeQuickUndoable(target.capture.intakeId, IntakeStatus.taken, injectionSite = site) }
             }
             is MedicationQuickInterstitial.DeviatingDose ->
-                MedicationIntakeForm(store, preselectedMedicationID = target.dose.medicationID, presentation = MedicationIntakeForm.Presentation.sheet, onDone = {})
+                MedicationIntakeForm(
+                    store, preselectedMedicationID = target.dose.medicationID, presentation = MedicationIntakeForm.Presentation.sheet,
+                    startsWithSkip = target.dose.isSkip, cameFor = target.dose.slot, onDone = {},
+                )
         }
     }
     HlConfirmDestructive(
@@ -213,9 +231,12 @@ private class Away {
 
 /** The outline only for the very first load; later ones keep what is there, and a failure with content shows the banner. */
 private fun loadPhase(store: MedicationsStore): HLLoadPhase {
-    val hasNothing = store.medications.isEmpty() && store.todayIntakes.isEmpty()
+    // Never read is not the same as none.
+    val isUnknown = store.medications.isEmpty() && !store.hasLoadedMedications
+    val hasNothing = store.medications.isEmpty() && (store.todayIntakes.isEmpty() || isUnknown)
     return when {
         store.isLoading && hasNothing -> HLLoadPhase.Loading
+        isUnknown && store.error != null -> HLLoadPhase.Error { store.load() }
         !store.isLoading && hasNothing && store.error == null -> HLLoadPhase.Empty
         else -> HLLoadPhase.Loaded
     }
@@ -236,15 +257,29 @@ private fun dispatchQuickMark(store: MedicationsStore, intakeId: String, status:
     Task { store.markIntakeQuickUndoable(intakeId, status) }
 }
 
-/** Without an open row the tap books today's slot as the server counts it, else now. */
-private fun markAdHoc(store: MedicationsStore, medication: Medication, status: IntakeStatus, askSite: (QuickSiteCapture) -> Unit) {
+/**
+ * Without a dose the card could name, the tap books the slot that the server
+ * counts as due. One that is not due yet is asked about, and so is a planned
+ * medication without any: a dose "for now" stands on no slot. Taken as needed it is for now.
+ */
+private fun markAdHoc(
+    store: MedicationsStore,
+    medication: Medication,
+    status: IntakeStatus,
+    askSite: (QuickSiteCapture) -> Unit,
+    ask: (Medication, IntakeStatus, Instant?) -> Unit,
+) {
     Task {
+        val now = HLClock.now()
         val scheduledFor = ActiveMedicationsSection.resolveAdHocScheduledFor(
             medication,
-            now = HLClock.now(),
+            now = now,
             timeZone = store.profileTimeZone,
             daySlots = store.adHocDaySlots(medication),
+            settled = store.settledDoses(),
         )
+        val standsOnNoSlot = scheduledFor == now && IntakeSlotAttribution.hasPlan(medication)
+        if (standsOnNoSlot || scheduledFor.timeIntervalSince(now) > DoseTakeRule.dueLead) return@Task ask(medication, status, scheduledFor.takeUnless { standsOnNoSlot })
         dispatchQuickMark(store, MedicationIntake.synthesizedPlaceholderID(medication.id, scheduledFor), status, medication, askSite)
     }
 }

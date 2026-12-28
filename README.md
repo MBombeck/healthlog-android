@@ -67,11 +67,11 @@ HealthLog is a personal health record-keeping and wellness tool. It is not a med
 The app is in early testing on real Android hardware before its public Google Play release:
 
 - **Direct APK and Obtainium:** Download the newest signed release directly at [releases/latest/download/healthlog-android.apk](https://github.com/MBombeck/healthlog-android/releases/latest/download/healthlog-android.apk) with its checksum next to it ([healthlog-android.apk.sha256](https://github.com/MBombeck/healthlog-android/releases/latest/download/healthlog-android.apk.sha256)). [Obtainium](https://github.com/ImranR98/Obtainium) can follow this repository and install updates automatically. Signing certificate SHA-256: `f70d98e4a6ef4b675c560f9a5af18687286bb576725bc24641db1b3a6c28d89d`.
-- **Google Play closed test (testers wanted):** Google Play requires at least 12 closed testers opted in for 14 consecutive days before a personal developer account can publish publicly. To test through Google Play (using the same group as HealthLog Sync):
-  1. Join the beta Google Group: [groups.google.com/g/healthlog-android-beta](https://groups.google.com/g/healthlog-android-beta) (open join, member list hidden).
-  2. Opt in on Google Play: [play.google.com/apps/testing/dev.healthlog.android](https://play.google.com/apps/testing/dev.healthlog.android) (available as soon as Google approves the closed test track).
-  Feedback and device notes are welcome in [Discussion #2313](https://github.com/MBombeck/HealthLog/discussions/2313).
 - **Build from source:** You can also build a debug or release APK directly from this repository (see [Building from source](#building-from-source)).
+
+### Help us get HealthLog on Google Play
+
+Google wants at least 12 testers for 14 days before an app can go public. If you have an Android phone, please join the [test group](https://groups.google.com/g/healthlog-android-beta) with the Google account you use in the Play Store. HealthLog Sync comes first. I'll post the install link in the group as soon as Google has approved the test. Until then you can use the APK from the [releases page](https://github.com/MBombeck/healthlog-android/releases/latest). The group hides its member list. Feedback and device notes are welcome in [Discussion #2313](https://github.com/MBombeck/HealthLog/discussions/2313).
 
 ## Try it with the demo
 

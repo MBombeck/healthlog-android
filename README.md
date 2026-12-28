@@ -107,7 +107,7 @@ You choose per data group in the app and per data type in Android's Health Conne
 ## Requirements
 
 - **Android 9 (API 28) or later.** Health Connect is built into Android 14 and newer, and available via the Google Play Health Connect app on Android 9 to 13.
-- **A HealthLog server** reachable over HTTPS (or over your LAN/Tailscale). The app queries server capabilities and adapts automatically to what your server version supports; all features shown above match HealthLog server 1.51+.
+- **A HealthLog server** that your phone reaches over HTTPS with a certificate Android trusts. The app refuses plain `http://` addresses, also on your home network or over a VPN. The app queries server capabilities and adapts automatically to what your server version supports; all features shown above match HealthLog server 1.51+.
 
 ## Signing in and privacy
 

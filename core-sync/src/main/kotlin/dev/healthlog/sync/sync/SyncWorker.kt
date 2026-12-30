@@ -7,6 +7,7 @@ import android.net.ConnectivityManager
 import android.content.pm.ServiceInfo
 import android.os.Build
 import android.os.PowerManager
+import android.util.Log
 import androidx.health.connect.client.HealthConnectClient
 import androidx.work.BackoffPolicy
 import androidx.work.Constraints
@@ -28,6 +29,7 @@ import dev.healthlog.sync.SyncHost
 import dev.healthlog.sync.SyncError
 import dev.healthlog.sync.api.ApiException
 import dev.healthlog.sync.api.BatchRequest
+import dev.healthlog.sync.api.BatchResponse
 import dev.healthlog.sync.health.HealthConnectErrors
 import dev.healthlog.sync.health.HealthConnectGate
 import dev.healthlog.sync.health.HealthConnectFailure
@@ -142,7 +144,7 @@ class SyncWorker(context: Context, params: WorkerParameters) : CoroutineWorker(c
         HealthConnectGate.errorCode(HealthConnectGate.check(applicationContext))?.let { code ->
             return fail(state, pairing.id, code, Result.success())
         }
-        val client = HealthConnectClient.getOrCreate(applicationContext)
+        val client = app.healthConnect()
 
         return try {
             var granted = client.permissionController.getGrantedPermissions()
@@ -208,21 +210,32 @@ class SyncWorker(context: Context, params: WorkerParameters) : CoroutineWorker(c
             // long backfill from running into its 429.
             val spacing = 60_000L / serverState.limits.batchesPerMinute.coerceAtLeast(1)
             var lastSent = 0L
+            var givenUp = false
             val store = ScopedSyncStore(app.syncStore, pairing.id)
             val off = status.groupsOff
             val engine = SyncEngine(
                 source = HealthConnectSource(client, leftOut = RecordKinds.all.filter { it.group in off }.map { it.type }.toSet()),
                 store = store,
                 send = { batch ->
-                    // Data read for one pairing never goes out under another,
-                    // and none of a group the user has switched off meanwhile.
-                    if (!state.stillAllows(pairing.id, off)) throw Superseded()
-                    val wait = lastSent + spacing - System.currentTimeMillis()
-                    if (wait > 0) delay(wait)
-                    lastSent = System.currentTimeMillis()
                     val request = BatchRequest(batch.phase, batch.records, batch.aggregates, batch.deletes)
-                    val response = app.api.batch(server, pairing.token, request, gzip = serverState.takesGzip)
+                    suspend fun answer(again: Int? = null): BatchResponse {
+                        val wait = lastSent + spacing - System.currentTimeMillis()
+                        if (wait > 0) delay(wait)
+                        // Data read for one pairing never goes out under another,
+                        // and none of a group the user has switched off meanwhile.
+                        if (!state.stillAllows(pairing.id, off)) throw Superseded()
+                        lastSent = System.currentTimeMillis()
+                        return app.api.batch(server, pairing.token, request, gzip = serverState.takesGzip, again = again)
+                    }
+                    val response = answer().let { if (it.unwritten) answer(again = runAttemptCount) else it }
                     if (!response.settled(request)) throw ApiException.RetryLater(200, null)
+                    // Not for ever: an item the server never manages to store
+                    // must not hold back everything behind it.
+                    if (response.unwritten) {
+                        if (runAttemptCount < STORE_RETRIES) throw ApiException.RetryLater(200, null)
+                        givenUp = true
+                        Log.w("SyncWorker", "Left out after $runAttemptCount retries: ${response.results.mapNotNull { it.reason }.groupingBy { it }.eachCount()}")
+                    }
                     response
                 },
                 onBackfillPass = { done, total ->
@@ -255,6 +268,13 @@ class SyncWorker(context: Context, params: WorkerParameters) : CoroutineWorker(c
                 backfillTotal = kinds.size,
             )
             Notifier.clearProblem(applicationContext)
+            // Everything else went out, but the screen must not call that all.
+            if (result.unreadable.isNotEmpty()) {
+                Log.w("SyncWorker", "Health Connect cannot read ${result.unreadable.size} type(s): ${result.unreadable.sorted().joinToString()}")
+                fail(state, pairing.id, SyncError.HEALTH_CONNECT_BUSY, Result.success())
+            }
+            // This app has no list of what was skipped, so the run itself says it.
+            if (givenUp) fail(state, pairing.id, SyncError.SERVER, Result.success())
             // Said once per type, for instance when the server starts taking
             // hydration and the user had not allowed it; never again after that.
             if (state.claimMissingNotice(selection.missing)) {
@@ -284,7 +304,8 @@ class SyncWorker(context: Context, params: WorkerParameters) : CoroutineWorker(c
             if (setback != null) {
                 waitOut(state, pairing.id, trigger, setback)
             } else {
-                fail(state, pairing.id, problem(e, online) ?: throw e, Result.failure())
+                Log.w("SyncWorker", "The run ended", e)
+                fail(state, pairing.id, reported(e, online), Result.failure())
             }
         }
     }
@@ -371,6 +392,9 @@ class SyncWorker(context: Context, params: WorkerParameters) : CoroutineWorker(c
         /** Health Connect publishes no quota numbers; half an hour lets a background quota refill. */
         private val RATE_LIMIT_WAIT: Duration = Duration.ofMinutes(30)
 
+        /** How often a run is tried again for an item the server could not store; as often as [retries] allows the hourly run. */
+        private const val STORE_RETRIES = 2
+
         /** One run at a time, whichever request started it. */
         private val runLock = Mutex()
 
@@ -407,6 +431,13 @@ class SyncWorker(context: Context, params: WorkerParameters) : CoroutineWorker(c
             e is ApiException.Failed -> SyncError.SERVER_REFUSED
             else -> null
         }
+
+        /**
+         * What a run that ended with [e] reports. The calls to the server all
+         * have a code of their own, so whatever is left comes from the phone.
+         * Unsaid, the screen would go on showing the last success.
+         */
+        fun reported(e: Exception, online: Boolean): String = problem(e, online) ?: SyncError.HEALTH_CONNECT_BUSY
 
         /**
          * Whether a run that failed for now asks WorkManager for a retry.

@@ -8,6 +8,8 @@ What differs from the original:
 - `SyncWorker` waits while the separate app is installed, tells the app after every run, runs in the foreground from the background as well once the app is exempt from the battery saving, and its notification can stop it. `SyncWorker.stop` does the same from a page of the app and leaves the hourly run in place.
 - `StateResponse.readFrom` cuts the history to what the person chose.
 - `SentTotals`: a day total names the number this phone sent before (`replaces`, server capability `day-total-replaces`), and a deletion no longer sends thirty days again, only the days whose total changed. It is not in the sync app yet and belongs there as well.
-- A refusal counts only from HealthLog itself, and an answer that leaves an item out has not taken the batch. Taken over from `1c7a2ba` there. The count of `write_failed` answers is not needed here: this copy does not hold such an item back.
+- A refusal counts only from HealthLog itself, and an answer that leaves an item out has not taken the batch. Taken over from `1c7a2ba` there.
+- A type Health Connect cannot read is left out of the run and named in the log, and everything else goes on; its place in the change log and in the history stays where it was. Taken over from `b1e5cf2`, `433075d`, `4088574` and `80461d2`.
+- An item answered with `write_failed` or `upsert_failed` is sent again under a new key and holds the change log back for two retries. After that it is counted as skipped and what lies behind it goes on. Taken over from `7713a00`, without the pause between the requests that only exists there. Such a run also reports `server`, because this app shows no list of what was skipped.
 - Screen time is the variant without it (`src/play` there): access to the usage of other apps belongs to the separate app.
 - No screens, no texts, and no test of the manifests: which build may ask for the exemption from the battery saving stands in `:app`.

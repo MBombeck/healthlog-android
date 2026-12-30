@@ -5,6 +5,7 @@ import android.app.Notification
 import android.app.PendingIntent
 import android.content.Context
 import android.os.Build
+import androidx.health.connect.client.HealthConnectClient
 import dev.healthlog.sync.api.ApiException
 import dev.healthlog.sync.api.HealthLogApi
 import dev.healthlog.sync.api.PairRequest
@@ -65,6 +66,9 @@ class SyncHost(private val context: Context, val environment: SyncEnvironment) {
     private val dataStoreSyncStore = DataStoreSyncStore(context)
     val syncStore: SyncStore get() = dataStoreSyncStore
     val api: HealthLogApi get() = HealthLogApi(environment.httpClient())
+
+    /** What a run reads from. A test puts its own in here. */
+    internal var healthConnect: () -> HealthConnectClient = { HealthConnectClient.getOrCreate(context) }
 
     /** GPS tracks somebody gave for a single workout. This app does not ask for one yet. */
     val sharedRoutes: MutableMap<String, List<WireRoutePoint>> = ConcurrentHashMap()

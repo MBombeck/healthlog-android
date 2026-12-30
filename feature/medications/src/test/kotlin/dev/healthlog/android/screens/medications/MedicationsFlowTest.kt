@@ -203,6 +203,21 @@ class MedicationsFlowTest {
         assertTrue(writes().isEmpty())
     }
 
+    /** The head named the dose that was just skipped as the next one, for as long as the page stood open. */
+    @Test
+    fun `after a skip in the form the page names the dose after it`() {
+        openPage("lis")
+        fun next(day: String) = hasText(localized("med.card.schedule.daily.next.label"))
+            .and(hasText(MedicationCard.relativeDateTime(Instant.parse(day), HLClock.now(), ScreenCapture.ZONE), substring = true, ignoreCase = true))
+        compose.onNode(next("2026-12-01T07:00:00Z")).assertExists()
+        compose.onNodeWithTag("MedicationDetail.dose.skip").performScrollTo().performClick()
+        compose.waitForTag("med.intake_form.save")
+        compose.waitFor { compose.onAllNodes(hasTestTag("med.intake_form.save").and(isEnabled())).fetchSemanticsNodes().isNotEmpty() }
+        compose.onNodeWithTag("med.intake_form.save").performClick()
+        compose.waitFor { compose.onAllNodes(next("2026-12-02T07:00:00Z")).fetchSemanticsNodes().isNotEmpty() }
+        compose.onNode(next("2026-12-01T07:00:00Z")).assertDoesNotExist()
+    }
+
     /** The phone is in Berlin, the account in Tokyo. The server plans in Tokyo, and so the card and the form speak. */
     @Test
     fun `card and form name a dose in the zone of the account`() {

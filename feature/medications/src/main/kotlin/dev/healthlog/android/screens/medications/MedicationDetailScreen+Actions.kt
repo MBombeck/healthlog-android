@@ -67,7 +67,7 @@ internal fun MedicationDetailScreenState.deleteIntake(event: PaginatedIntakeEven
         val outcome = medicationsStore.deleteIntake(medicationId, event.id, shown, slotAt = event.scheduledFor)
         handleOutcome(outcome) { if (snapshot != null) store.rollbackOptimisticDelete(snapshot.event, at = snapshot.index) }
         if (outcome is MedicationsStore.WriteOutcome.Success) {
-            medicationsStore.offerUndoForDeletedIntake(complete, medicationId) { reloadHistory() }
+            medicationsStore.offerUndoForDeletedIntake(complete, medicationId) { reloadAfterDose() }
         }
     }
 }
@@ -135,6 +135,12 @@ internal suspend fun MedicationDetailScreenState.reloadHistory() {
     store.reloadIntakes()
 }
 
+/** A dose that was entered, corrected or deleted may be the one the head names as the next. */
+internal suspend fun MedicationDetailScreenState.reloadAfterDose() {
+    medicationsStore.load(force = true)
+    reloadHistory()
+}
+
 internal suspend fun MedicationDetailScreenState.handleOutcome(outcome: MedicationsStore.WriteOutcome, rollback: () -> Unit) {
     when (outcome) {
         is MedicationsStore.WriteOutcome.Success -> queuedBannerShownAt = null
@@ -152,6 +158,11 @@ internal suspend fun MedicationDetailScreenState.handleOutcome(outcome: Medicati
             queuedBannerShownAt = null
         }
     }
-    // What waits is shown as the person left it.
-    if (outcome !is MedicationsStore.WriteOutcome.Queued) reloadHistory()
+    when (outcome) {
+        is MedicationsStore.WriteOutcome.Success -> reloadAfterDose()
+        // Reading the list would take the reason off the page.
+        is MedicationsStore.WriteOutcome.Failed -> reloadHistory()
+        // What waits is shown as the person left it.
+        is MedicationsStore.WriteOutcome.Queued -> Unit
+    }
 }

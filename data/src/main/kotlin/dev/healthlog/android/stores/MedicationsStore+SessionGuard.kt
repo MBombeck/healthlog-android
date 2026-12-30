@@ -124,10 +124,19 @@ internal fun MedicationsStore.settleRefusedMark(intakeId: String, original: Medi
     if (already != null) readTodayAfterRefusal()
 }
 
-/** The page still shows what the server refused to change. The reason stays on it until the next load, or nobody could read it. */
+/**
+ * The page still shows what the server refused to change. The reason stays on it until the next load, or nobody could read it.
+ * A list from before the refusal, stored or still on its way, does not know the dose it told of and would offer it once more.
+ */
 internal fun MedicationsStore.readTodayAfterRefusal(): Job {
     contract.refusal = error
+    // Every row of that slot, also when the mark came from a card without one.
+    todayIntakes = MedicationsStore.foldingResolvedDoses(
+        knownDoses(), into = todayIntakes, asOf = doseConfirmation.asOf?.let(MedicationsStore::ledgerCutoff),
+        listAsOf = contract.todayListAsOf, reopenings = resolvedDoseLedger.reopenings(),
+    )
     return Task {
+        swr?.invalidate(listOf(todayIntakesKey))
         load(force = true)
         contract.refusal = null
     }
@@ -135,3 +144,4 @@ internal fun MedicationsStore.readTodayAfterRefusal(): Job {
 
 // omitted: topUpRemindersFromCache, isDoseStateConfirmed, wakeReconcileRemovesOnly: a wake in the background plans reminders, with that package
 // omitted: ledgerOnlyResolvedDoses, plannerResolvedSlots: what the reminder planner reads
+// inlined: readTodayKeepingNotice: readTodayAfterRefusal, which holds the notice over the read

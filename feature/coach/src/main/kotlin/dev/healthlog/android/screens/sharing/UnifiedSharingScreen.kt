@@ -34,6 +34,7 @@ import dev.healthlog.android.designsystem.TextField
 import dev.healthlog.android.designsystem.localizedString
 import dev.healthlog.android.designsystem.rememberPageStore
 import dev.healthlog.android.models.ReportWindow
+import dev.healthlog.android.screens.doctorreport.HealthExportDisclaimerCard
 import dev.healthlog.android.screens.settings.StepUpConfirmation
 import dev.healthlog.android.stores.AppContainer
 import dev.healthlog.android.stores.MoreRoute
@@ -84,6 +85,7 @@ fun UnifiedSharingScreen(container: AppContainer, route: SharingRoute = SharingR
         tryOrNull { container.bodyData.encountersRepo.upcoming() }?.let { store.takeReportVisits(it.upcoming) }
     }
     HLNavigationPage(onBack, title = localizedString("sharing.unified.title")) {
+        val path = LocalNavigationPath.current
         HLPage {
             HLCard(localizedString("sharing.unified.what.title")) {
                 UnifiedSharingSelectionSection(store)
@@ -115,7 +117,7 @@ fun UnifiedSharingScreen(container: AppContainer, route: SharingRoute = SharingR
             }
             ActionCard(store, produce) { UnifiedSharingResultSection(store, linkStore, container.configuredServer.baseURL?.toString()) }
             ManageCard()
-            HealthExportDisclaimerCard()
+            HealthExportDisclaimerCard { path?.add(MoreRoute.medicalSources) }
         }
     }
     // A link the server wants a fresh proof for: confirmed, it is made with that.
@@ -219,20 +221,6 @@ private fun ManageCard() {
     val path = LocalNavigationPath.current
     HLCard(layout = HLCardLayout.rows) {
         HLSettingsActionRow(localizedString("Active links"), HLSettingsActionRow.Presents.push, Modifier.testTag("sharing.unified.manageLinks")) { path?.add(SettingsRoute.shareLinks) }
-    }
-}
-
-/** From `HealthExportDisclaimerCard.swift`: that this is no document of a doctor, where the document leaves the app. */
-@Composable
-private fun HealthExportDisclaimerCard() {
-    val path = LocalNavigationPath.current
-    HLCard(localizedString("appstore.disclaimer.card_title"), Modifier.testTag("healthExport.disclaimer")) {
-        Column(verticalArrangement = Arrangement.spacedBy(HLSpace.sm)) {
-            Caption(localizedString("export.disclaimer.not_certified"))
-            HLSettingsActionRow(localizedString("settings.about.medicalSources"), HLSettingsActionRow.Presents.push, Modifier.testTag("export.disclaimer.sourcesLink")) {
-                path?.add(MoreRoute.medicalSources)
-            }
-        }
     }
 }
 

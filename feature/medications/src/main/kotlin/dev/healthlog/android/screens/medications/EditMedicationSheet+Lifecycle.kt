@@ -9,7 +9,7 @@ import dev.healthlog.android.designsystem.HLFormErrorText
 import dev.healthlog.android.designsystem.HLRowTitle
 import dev.healthlog.android.designsystem.HLSectionHeader
 import dev.healthlog.android.designsystem.HLSettingsActionRow
-import dev.healthlog.android.designsystem.HLTextRole
+import dev.healthlog.android.designsystem.HLText
 import dev.healthlog.android.designsystem.HlClosingAction
 import dev.healthlog.android.designsystem.HlConfirmDestructive
 import dev.healthlog.android.designsystem.LabeledContent
@@ -37,7 +37,7 @@ internal fun EditMedicationSheetState.lifecycleSection() {
         Section(
             header = { HLSectionHeader(localizedString("med.lifecycle.section")) },
             // The one consequence the rows do not show: a pause does not count as missed.
-            footer = if (MedicationLifecycleAction.pause in actions) ({ Text(localizedString("med.lifecycle.footer.active"), HLTextRole.note) }) else null,
+            footer = if (MedicationLifecycleAction.pause in actions) ({ Text(localizedString("med.lifecycle.footer.active"), font = Font.hlCaption, foregroundStyle = HLText.secondary) }) else null,
         ) {
             if (!medication.active && !medication.courseHasEnded && pausedAt != null) {
                 LabeledContent({ HLRowTitle(localizedString("med.lifecycle.paused.label")) }) {
@@ -93,4 +93,3 @@ internal fun EditMedicationSheetState.runLifecycle(action: MedicationLifecycleAc
         }
     }
 }
-// inlined: font hlCaption 0 of 1: the footer of a section has its own style

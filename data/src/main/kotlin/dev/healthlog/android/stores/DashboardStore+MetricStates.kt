@@ -12,6 +12,7 @@ import dev.healthlog.android.models.MoodEntry
 import dev.healthlog.android.models.PulseMeasureRule
 import dev.healthlog.android.models.TrendIndicator
 import dev.healthlog.android.models.derive
+import dev.healthlog.android.models.isCumulative
 import dev.healthlog.android.repositories.MeasurementsRepository
 import dev.healthlog.android.repositories.deriveState
 import dev.healthlog.android.repositories.recentAll
@@ -36,7 +37,7 @@ import kotlinx.coroutines.delay
 import kotlinx.coroutines.sync.Semaphore
 import kotlinx.coroutines.sync.withPermit
 
-/** What the own series of one kind says, when the page of all kinds had nothing of it. */
+/** What the own series of one kind says, when the page of all kinds had nothing of it or too little. */
 private class SeriesFallbackResult(val derived: MetricDataState, val measurements: List<Measurement>)
 
 /** The page looks again at which tiles stay. */
@@ -114,6 +115,9 @@ fun DashboardStore.resetMetricStatesForRefresh() {
  * What every kind has in the last [rangeDays] days. One page of all kinds is
  * read; a kind a frequent one pushed out of it is asked for by itself, on the
  * route its own page reads. Both are put together first and shown in one step.
+ *
+ * iOS 1.8.0 asks only for a kind the page has nothing of. Two nights left on a
+ * page full of heart rates then pass for the line of a month.
  */
 suspend fun DashboardStore.refreshMetricStates(
     kinds: List<MetricKind>,
@@ -124,7 +128,7 @@ suspend fun DashboardStore.refreshMetricStates(
 ) {
     val sessionLease = captureAuthenticatedSessionLease() ?: return
     val allSamples = try {
-        measurementsRepo.recentAll(limit = 400)
+        measurementsRepo.recentAll(limit = tilePageLimit)
     } catch (cancellation: CancellationException) {
         throw cancellation
     } catch (_: Exception) {
@@ -136,7 +140,8 @@ suspend fun DashboardStore.refreshMetricStates(
     }
     if (!authenticatedEffectIsCurrent(sessionLease)) return
     val staging = mutableMapOf<MetricKind, MetricDataState>()
-    val emptyKinds = mutableListOf<MetricKind>()
+    val askedKinds = mutableListOf<MetricKind>()
+    val endsEarly = pageEndsEarly(allSamples, cutoff = now.addingTimeInterval(-rangeDays * 86_400.0))
     for (kind in kinds) {
         if (kind == MetricKind.mood) {
             staging[kind] = DashboardStore.moodTileState(entries = moodEntries)
@@ -148,9 +153,10 @@ suspend fun DashboardStore.refreshMetricStates(
         }
         val state = MeasurementsRepository.deriveState(allSamples = allSamples, kind = kind, rangeDays = rangeDays, now = now)
         staging[kind] = state
-        if (state is MetricDataState.Empty && (DashboardStore.kindSupportsSeries(kind) || DashboardStore.kindReadsOwnPage(kind))) emptyKinds += kind
+        val isShort = state is MetricDataState.Empty || (endsEarly && drawsItsOwnLine(kind))
+        if (isShort && (DashboardStore.kindSupportsSeries(kind) || DashboardStore.kindReadsOwnPage(kind))) askedKinds += kind
     }
-    fanOutSeriesFallback(emptyKinds, measurementsRepo, rangeDays, now, sessionLease, staging)
+    fanOutSeriesFallback(askedKinds, measurementsRepo, rangeDays, now, sessionLease, staging)
     if (!authenticatedEffectIsCurrent(sessionLease)) return
     commitStates(staging)
     // The BMI follows the summary, also where a tile that was ready would stay ready.
@@ -160,6 +166,12 @@ suspend fun DashboardStore.refreshMetricStates(
     }
     settleFanOut(now, sessionLease)
 }
+
+/** The page is full before it reaches [cutoff]. Blood pressure is two rows on the wire and one here, so half the length can be a full page. */
+private fun pageEndsEarly(page: List<Measurement>, cutoff: Instant): Boolean =
+    page.size >= tilePageLimit / 2 && page.minOf { it.recordedAt } > cutoff
+
+private const val tilePageLimit = 400
 
 /** Only the first time: coming back to the page must not bring the hidden tiles back for a moment. */
 private fun DashboardStore.settleFanOut(now: Instant, sessionLease: AuthenticatedSessionLease) {
@@ -195,6 +207,10 @@ internal fun DashboardStore.summaryHasEmptySparkline(`for`: MetricKind): Boolean
     return metric.sparkline.size < 2
 }
 
+/** The server sent no line for it. A place this app made never has one of the server, whatever was drawn into it since. */
+private fun DashboardStore.drawsItsOwnLine(kind: MetricKind): Boolean =
+    summaryHasEmptySparkline(`for` = kind) || summary?.metrics?.firstOrNull { it.kind == kind }?.let(DashboardEmptyTilePolicy::isSynthPlaceholder) == true
+
 /** Four at a time. What they say is written down in the order of [kinds]. */
 internal suspend fun DashboardStore.fanOutSeriesFallback(
     kinds: List<MetricKind>,
@@ -211,6 +227,15 @@ internal suspend fun DashboardStore.fanOutSeriesFallback(
     }
     if (!authenticatedEffectIsCurrent(sessionLease)) return
     for ((kind, result) in kinds.zip(results)) {
+        val onPage = staging[kind]
+        if (onPage is MetricDataState.Ready) {
+            // The value stays the newest reading. Without an answer there is no line: the readings of the page are too few for one.
+            val window = (result?.derived as? MetricDataState.Ready)?.samples
+            // The figure of a day is added up from the rows of the page.
+            if (!kind.isCumulative) staging[kind] = onPage.copy(samples = window ?: listOf(onPage.latest))
+            if (window != null) hydrateSparkline(`for` = kind, from = window)
+            continue
+        }
         val derived = result?.derived ?: continue
         if (derived is MetricDataState.Ready) {
             HLLog.api.notice("Dashboard tile state synthesized from series fallback for ${kind.rawValue}")

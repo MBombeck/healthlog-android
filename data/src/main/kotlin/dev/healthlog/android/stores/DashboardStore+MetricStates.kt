@@ -5,15 +5,19 @@ import dev.healthlog.android.models.DashboardSummary
 import dev.healthlog.android.models.DashboardWidgetLayout
 import dev.healthlog.android.models.EmptyReason
 import dev.healthlog.android.models.Measurement
+import dev.healthlog.android.models.MeasurementSource
+import dev.healthlog.android.models.MeasurementValue
 import dev.healthlog.android.models.MetricDataState
 import dev.healthlog.android.models.MetricKind
 import dev.healthlog.android.models.MetricSeriesProjection
 import dev.healthlog.android.models.MoodEntry
 import dev.healthlog.android.models.PulseMeasureRule
 import dev.healthlog.android.models.TrendIndicator
+import dev.healthlog.android.models.availabilitySummaryKey
 import dev.healthlog.android.models.derive
 import dev.healthlog.android.models.isCumulative
 import dev.healthlog.android.repositories.MeasurementsRepository
+import dev.healthlog.android.repositories.dailyValues
 import dev.healthlog.android.repositories.deriveState
 import dev.healthlog.android.repositories.recentAll
 import dev.healthlog.android.repositories.tileFallbackReadings
@@ -141,6 +145,7 @@ suspend fun DashboardStore.refreshMetricStates(
     if (!authenticatedEffectIsCurrent(sessionLease)) return
     val staging = mutableMapOf<MetricKind, MetricDataState>()
     val askedKinds = mutableListOf<MetricKind>()
+    val kindsWithoutSeries = mutableListOf<MetricKind>()
     val endsEarly = pageEndsEarly(allSamples, cutoff = now.addingTimeInterval(-rangeDays * 86_400.0))
     for (kind in kinds) {
         if (kind == MetricKind.mood) {
@@ -154,9 +159,10 @@ suspend fun DashboardStore.refreshMetricStates(
         val state = MeasurementsRepository.deriveState(allSamples = allSamples, kind = kind, rangeDays = rangeDays, now = now)
         staging[kind] = state
         val isShort = state is MetricDataState.Empty || (endsEarly && drawsItsOwnLine(kind))
-        if (isShort && (DashboardStore.kindSupportsSeries(kind) || DashboardStore.kindReadsOwnPage(kind))) askedKinds += kind
+        if (isShort) (if (DashboardStore.kindSupportsSeries(kind) || DashboardStore.kindReadsOwnPage(kind)) askedKinds else kindsWithoutSeries) += kind
     }
     fanOutSeriesFallback(askedKinds, measurementsRepo, rangeDays, now, sessionLease, staging)
+    readDaysTogether(kindsWithoutSeries, measurementsRepo, rangeDays, now, sessionLease, staging)
     if (!authenticatedEffectIsCurrent(sessionLease)) return
     commitStates(staging)
     // The BMI follows the summary, also where a tile that was ready would stay ready.
@@ -245,6 +251,38 @@ internal suspend fun DashboardStore.fanOutSeriesFallback(
             // Older readings still draw a line.
             if (summaryHasEmptySparkline(`for` = kind)) hydrateSparkline(`for` = kind, from = result.measurements)
         }
+    }
+}
+
+/**
+ * The kinds the series route does not know, all in one request: a request for
+ * each tile would be a dozen on every look at the page. The server answers with
+ * days. A day of several readings is their mean, which makes a point of a line
+ * but no reading, so it never becomes the value of a tile.
+ */
+private suspend fun DashboardStore.readDaysTogether(
+    kinds: List<MetricKind>,
+    measurementsRepo: MeasurementsRepository,
+    rangeDays: Int,
+    now: Instant,
+    sessionLease: AuthenticatedSessionLease,
+    staging: MutableMap<MetricKind, MetricDataState>,
+) {
+    val types = kinds.mapNotNull { kind -> kind.availabilitySummaryKey?.let { kind to it } }.toMap()
+    if (types.isEmpty()) return
+    val days = tryOrNull { measurementsRepo.dailyValues(types.values.toList(), from = now.addingTimeInterval(-rangeDays * 86_400.0), to = now) }
+    if (days == null) HLLog.api.warning("Dashboard days of kinds without a series failed")
+    if (!authenticatedEffectIsCurrent(sessionLease)) return
+    for ((kind, type) in types) {
+        val line = days?.get(type).orEmpty().sortedByDescending { it.day }
+        val samples = line.map { Measurement(id = "day-$type-${it.day}", kind = kind, recordedAt = it.day, value = MeasurementValue.Scalar(it.mean), source = MeasurementSource.manual) }
+        val onPage = staging[kind]
+        when {
+            onPage is MetricDataState.Ready -> staging[kind] = onPage.copy(samples = samples.ifEmpty { listOf(onPage.latest) })
+            line.firstOrNull()?.count == 1 -> staging[kind] = MetricDataState.derive(allSamples = samples, inRange = samples, sourceFilterApplied = false)
+            else -> continue
+        }
+        if (samples.isNotEmpty()) hydrateSparkline(`for` = kind, from = samples)
     }
 }
 

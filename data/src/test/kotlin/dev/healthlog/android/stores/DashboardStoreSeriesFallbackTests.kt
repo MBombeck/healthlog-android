@@ -23,6 +23,7 @@ class DashboardStoreSeriesFallbackTests : StoreTest() {
     private val store by lazy { DashboardStore(DashboardRepository(world.api)) }
     private val rare = listOf("RESTING_HEART_RATE", "HRV_RMSSD")
     private var ownReadsFail = false
+    private var days = ""
 
     private fun row(type: String, value: Double, before: Duration) =
         """{"id":"$type-$before","type":"$type","value":$value,"measuredAt":"${now - before}","source":"APPLE_HEALTH"}"""
@@ -37,12 +38,13 @@ class DashboardStoreSeriesFallbackTests : StoreTest() {
         server.answer = { request ->
             val type = request.url.queryParameter("type")
             when {
+                request.url.encodedPath.endsWith("/series-batch") && !ownReadsFail -> Answer.data("""{"series":{$days}}""")
                 request.url.encodedPath.endsWith("/series") && !ownReadsFail -> {
                     val points = (0L until 28).joinToString { """{"id":"day-$it","at":"${now - Duration.ofHours(2 + 24 * it)}","value":${50 + it}}""" }
                     Answer.data("""{"kind":"${request.url.queryParameter("kind")}","points":[$points],"stats":{"mean":63,"min":50,"max":77,"stdDev":8,"count":28}}""")
                 }
                 type != null && !ownReadsFail -> Answer.data("""{"measurements":[${nights(type).joinToString()}]}""")
-                type == null && !request.url.encodedPath.endsWith("/series") -> Answer.data("""{"measurements":[${page.joinToString()}]}""")
+                type == null && request.url.encodedPath.endsWith("/measurements") -> Answer.data("""{"measurements":[${page.joinToString()}]}""")
                 else -> Answer(422, "{}")
             }
         }
@@ -51,7 +53,7 @@ class DashboardStoreSeriesFallbackTests : StoreTest() {
     private suspend fun refresh(kinds: List<MetricKind> = listOf(MetricKind.restingHeartRate, MetricKind.hrvRMSSD)) {
         if (store.summary == null) {
             store.summary = DashboardSummary(Greeting("Hello", now), ComplianceSnapshot(0, 0), metrics = emptyList())
-            val ids = listOf(DashboardWidgetId.pulse, DashboardWidgetId.hrv, DashboardWidgetId.steps)
+            val ids = listOf(DashboardWidgetId.pulse, DashboardWidgetId.hrv, DashboardWidgetId.steps, DashboardWidgetId.respiratoryRate, DashboardWidgetId.bodyTemperature, DashboardWidgetId.walkingSpeed)
             store.synthesiseMissingTiles(DashboardWidgetLayout(widgets = ids.mapIndexed { order, id -> DashboardWidgetConfig(id, visible = true, order = order) }))
         }
         store.refreshMetricStates(kinds = kinds, measurementsRepo = MeasurementsRepository(world.api), now = now)
@@ -125,5 +127,43 @@ class DashboardStoreSeriesFallbackTests : StoreTest() {
         ownReadsFail = true
         refresh()
         assertEquals("a line that is there stays", 28, line(MetricKind.restingHeartRate).size)
+    }
+
+    private val batches get() = server.requests.filter { it.url.encodedPath.endsWith("/series-batch") }
+
+    /** The last day first. */
+    private fun days(type: String, readings: Int, vararg values: Double) = values.withIndex().joinToString(prefix = "\"$type\":[", postfix = "]") { (before, value) ->
+        """{"type":"$type","value":$value,"measuredAt":"${now - Duration.ofHours(8 + 24L * before)}","count":$readings}"""
+    }
+
+    @Test
+    fun `kinds without a series share one request`() = onMain {
+        answer(page(pulses = 398) + row("RESPIRATORY_RATE", 15.0, Duration.ofHours(1)))
+        days = listOf(days("RESPIRATORY_RATE", 40, 14.0, 13.0, 12.0), days("BODY_TEMPERATURE", 1, 36.6, 36.9), days("WALKING_SPEED", 5, 1.2, 1.3)).joinToString()
+        val kinds = listOf(MetricKind.respiratoryRate, MetricKind.bodyTemperature, MetricKind.walkingSpeed)
+        refresh(kinds)
+        assertEquals("RESPIRATORY_RATE,BODY_TEMPERATURE,WALKING_SPEED", batches.single().url.queryParameter("types"))
+        assertEquals("nothing else is asked for them", 0, ownReads)
+        assertEquals("the value stays the newest reading", 15.0, ready(MetricKind.respiratoryRate).latest.value.primaryComponent, 0.0)
+        assertEquals(listOf(12.0, 13.0, 14.0), line(MetricKind.respiratoryRate))
+        assertEquals("the one reading of its day", 36.6, ready(MetricKind.bodyTemperature).latest.value.primaryComponent, 0.0)
+        assertTrue("the mean of a day is no reading", store.metricStates[MetricKind.walkingSpeed] is MetricDataState.Empty)
+    }
+
+    @Test
+    fun `without the shared answer a tile has a value and no line`() = onMain {
+        answer(page(pulses = 398) + row("RESPIRATORY_RATE", 15.0, Duration.ofHours(1)) + row("RESPIRATORY_RATE", 16.0, Duration.ofHours(2)))
+        ownReadsFail = true
+        refresh(listOf(MetricKind.respiratoryRate, MetricKind.bodyTemperature))
+        assertEquals(listOf(15.0), ready(MetricKind.respiratoryRate).samples.map { it.value.primaryComponent })
+        assertTrue(line(MetricKind.respiratoryRate).size < 2)
+        assertTrue(store.metricStates[MetricKind.bodyTemperature] is MetricDataState.Empty)
+    }
+
+    @Test
+    fun `a page that holds everything asks for no days of a kind it has`() = onMain {
+        answer(page(pulses = 20) + row("RESPIRATORY_RATE", 15.0, Duration.ofHours(1)) + row("RESPIRATORY_RATE", 16.0, Duration.ofHours(30)))
+        refresh(listOf(MetricKind.respiratoryRate))
+        assertEquals(0, batches.size)
     }
 }

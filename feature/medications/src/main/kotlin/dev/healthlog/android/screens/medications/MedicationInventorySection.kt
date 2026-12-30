@@ -11,6 +11,7 @@ import dev.healthlog.android.designsystem.HLDateFormat
 import dev.healthlog.android.designsystem.HLEmptyNote
 import dev.healthlog.android.designsystem.HLLinkButton
 import dev.healthlog.android.designsystem.HLRowButton
+import dev.healthlog.android.designsystem.HLRowConfiguration
 import dev.healthlog.android.designsystem.HLRowGlyph
 import dev.healthlog.android.designsystem.HLRowLayout
 import dev.healthlog.android.designsystem.HLRowValue
@@ -81,6 +82,8 @@ fun MedicationInventorySection(
 private fun SummaryRow(title: String, summary: MedicationSupplySummary?, runwayDays: Int?, isBelowMinimum: Boolean) = HLRowLayout(
     title,
     subtitle = MedicationInventorySection.expiredUnitsString(summary)?.let { localizedString("med.inventory.expiredUnits", it) },
+    // The sentence of the minimum is longer than a few days and would cut off how much is left.
+    configuration = if (runwayDays == null && isBelowMinimum) HLRowConfiguration(stacking = HLRowConfiguration.Stacking.always) else HLRowConfiguration.standard,
     leading = { HLRowGlyph("shippingbox") },
     trailing = if (runwayDays == null && !isBelowMinimum) {
         null

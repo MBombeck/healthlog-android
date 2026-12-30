@@ -243,6 +243,9 @@ fun HLNavigationPage(
                     trailing?.invoke()
                 },
             )
+        } else if (place == null) {
+            // A page with its title in itself scrolls under the status bar, and its clock was read through the content.
+            Box(Modifier.fillMaxWidth().height(top + NavigationBarMetrics.below).hlScrollEdge(HLScrollEdge.top, solid = top / (top + NavigationBarMetrics.below)))
         }
     }
 }

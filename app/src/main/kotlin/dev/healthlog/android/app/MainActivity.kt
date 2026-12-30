@@ -2,18 +2,17 @@ package dev.healthlog.android.app
 
 import android.content.Intent
 import android.content.res.Configuration
-import android.graphics.Color
 import android.net.Uri
 import android.os.Build
 import android.os.Bundle
+import android.view.Window
 import android.view.WindowManager
 import androidx.activity.ComponentActivity
-import androidx.activity.SystemBarStyle
 import androidx.activity.compose.setContent
-import androidx.activity.enableEdgeToEdge
 import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.runtime.DisposableEffect
 import androidx.core.content.IntentCompat
+import androidx.core.view.WindowCompat
 import dev.healthlog.android.designsystem.ColorScheme
 import dev.healthlog.android.designsystem.HLEnvironment
 import dev.healthlog.android.designsystem.OrientationPolicy
@@ -45,8 +44,7 @@ class MainActivity : ComponentActivity() {
             val isDark = (preferred ?: if (isSystemInDarkTheme()) ColorScheme.dark else ColorScheme.light) == ColorScheme.dark
             // The app decides between light and dark, so the signs in the bars of the system follow it and not the phone.
             DisposableEffect(isDark) {
-                val style = if (isDark) SystemBarStyle.dark(Color.TRANSPARENT) else SystemBarStyle.light(Color.TRANSPARENT, Color.TRANSPARENT)
-                enableEdgeToEdge(style, style)
+                window.drawSystemBars(isDark)
                 onDispose {}
             }
             HLEnvironment(preferred) { WeekStartCalendarModifier { RootView(container, app.documentIntake) } }
@@ -106,6 +104,20 @@ class MainActivity : ComponentActivity() {
         super.onResume()
         if (Build.VERSION.SDK_INT < Build.VERSION_CODES.TIRAMISU) window.clearFlags(WindowManager.LayoutParams.FLAG_SECURE)
         DeviceLocale.uses24HourClock = hourSwitch()
+    }
+}
+
+/**
+ * The page runs below the bars of the system, and their signs stand out from it.
+ * Not `enableEdgeToEdge` of the activity: every call leaves a listener that sets
+ * its own colours again when the configuration changes, so after a change of the
+ * theme the first call won.
+ */
+internal fun Window.drawSystemBars(isDark: Boolean) {
+    WindowCompat.enableEdgeToEdge(this)
+    WindowCompat.getInsetsController(this, decorView).run {
+        isAppearanceLightStatusBars = !isDark
+        isAppearanceLightNavigationBars = !isDark
     }
 }
 

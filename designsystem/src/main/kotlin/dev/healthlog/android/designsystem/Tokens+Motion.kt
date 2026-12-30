@@ -59,6 +59,10 @@ internal object UnmeasuredMotion {
     /** A menu that grows out of its button. */
     fun menu(): SpringSpec<Float> = swiftUISpring(response = 0.3, dampingFraction = 0.82)
 
+    /** A menu that goes is quicker than one that comes, and follows the back gesture by a part of its way. */
+    fun menuGoes(): FiniteAnimationSpec<Float> = tween(160, easing = EaseOut)
+    const val menuFollowsBack = 0.4f
+
     /** A long press: how dark and how blurred the page becomes behind what was pressed, and how much that grows. */
     const val contextShade = 0.22f
     val contextBlur: Dp = 20.dp

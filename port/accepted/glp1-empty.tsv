@@ -1,16 +1,20 @@
 # englishDark
-88 -394 65 20	role=staticText label=Trulicity
-88 -372 45 18	role=staticText label=1,5 mg
-32 -340 68 22	role=other label=Diabetes
-32 -306 338 18	role=staticText label=Plan, Weekly Monday 10:00 AM
-32 -284 338 18	role=staticText label=Last intake, today, 8:05 AM
-32 -262 338 18	role=staticText label=Next intake, tomorrow, 8:00 AM
-32 -232 83 22	role=other label=Dulaglutide
-123 -232 60 22	role=other label=Weekly
-191 -232 70 22	role=other label=Active
-16 -177 370 92	id=MedicationDetail.today role=other
-32 -161 338 18	role=staticText label=Today heading=True
-32 -119 338 18	id=MedicationDetail.dose.state role=staticText label=10:00 AM, Due
+88 -533 65 20	role=staticText label=Trulicity
+88 -511 45 18	role=staticText label=1,5 mg
+32 -479 68 22	role=other label=Diabetes
+32 -445 338 18	role=staticText label=Plan, Weekly Monday 10:00 AM
+32 -423 338 18	role=staticText label=Last intake, today, 8:05 AM
+32 -401 338 18	role=staticText label=Next intake, tomorrow, 8:00 AM
+32 -371 83 22	role=other label=Dulaglutide
+123 -371 60 22	role=other label=Weekly
+191 -371 70 22	role=other label=Active
+16 -317 370 232	id=MedicationDetail.today role=other
+32 -301 338 18	role=staticText label=Today heading=True
+32 -258 338 18	id=MedicationDetail.dose.state role=staticText label=10:00 AM, Due
+32 -228 136 15	id=MedicationDetail.dose.named role=staticText label=For the 10:00 AM dose
+32 -201 165 44	id=MedicationDetail.dose.take role=button label=Take, For the 10:00 AM dose actionable=True
+205 -201 165 44	id=MedicationDetail.dose.skip role=button label=Skip, For the 10:00 AM dose actionable=True
+32 -145 338 44	id=MedicationDetail.dose.snooze role=button label=Remind me later (30 min) actionable=True
 16 -69 370 188	id=med.reminders.section role=other
 32 -53 338 18	role=staticText label=Reminders heading=True
 32 -11 338 58	id=med.reminders.words role=staticText label=Reminder for the dose at 10:00 AM. Current dose 8:00 AM: due from 7:00 AM, overdue from 9:00 AM, missed from 3:00 PM.
@@ -54,21 +58,25 @@
 168 74 65 20	role=staticText label=Trulicity heading=True
 16 62 44 44	id=BackButton role=button label=Back actionable=True
 342 62 44 44	id=MedicationDetail.menu role=button label=More actionable=True
-88 -394 65 20	text=Trulicity lines=1
-88 -372 45 18	text=1,5 mg lines=1
-40 -336 52 14	text=Diabetes lines=1
-32 -306 31 18	text=Plan lines=1
-181 -306 189 18	text=Weekly Monday 10:00 AM lines=1
-32 -284 77 18	text=Last intake lines=1
-261 -284 109 18	text=today, 8:05 AM lines=1
-32 -262 80 18	text=Next intake lines=1
-232 -262 138 18	text=tomorrow, 8:00 AM lines=1
-40 -228 67 14	text=Dulaglutide lines=1
-131 -228 44 14	text=Weekly lines=1
-215 -228 37 14	text=Active lines=1
-32 -161 338 18	text=Today lines=1
-32 -119 66 18	text=10:00 AM lines=1
-341 -119 29 18	text=Due lines=1
+88 -533 65 20	text=Trulicity lines=1
+88 -511 45 18	text=1,5 mg lines=1
+40 -475 52 14	text=Diabetes lines=1
+32 -445 31 18	text=Plan lines=1
+181 -445 189 18	text=Weekly Monday 10:00 AM lines=1
+32 -423 77 18	text=Last intake lines=1
+261 -423 109 18	text=today, 8:05 AM lines=1
+32 -401 80 18	text=Next intake lines=1
+232 -401 138 18	text=tomorrow, 8:00 AM lines=1
+40 -367 67 14	text=Dulaglutide lines=1
+131 -367 44 14	text=Weekly lines=1
+215 -367 37 14	text=Active lines=1
+32 -301 338 18	text=Today lines=1
+32 -258 66 18	text=10:00 AM lines=1
+341 -258 29 18	text=Due lines=1
+32 -228 136 15	text=For the 10:00 AM dose lines=1
+112 -188 33 18	text=Take lines=1
+285 -188 30 18	text=Skip lines=1
+112 -132 178 18	text=Remind me later (30 min) lines=1
 32 -53 338 18	text=Reminders lines=1
 32 -11 338 58	text=Reminder for the dose at 10:00 AM. Current dose 8:00 AM: due from 7:00 AM, overdue from 9:00 AM, missed from 3:00 PM. lines=3
 175 69 51 20	text=Adjust lines=1
@@ -93,12 +101,10 @@
 16 1380 370 20	text=History lines=1
 32 1421 117 18	text=Nov 30, 8:05 AM lines=1
 32 1441 25 14	text=Web lines=1
-297 1421 50 18	text=1,5 mg lines=1
-312 1441 35 14	text=Taken lines=1
+312 1431 35 14	text=Taken lines=1
 32 1481 120 18	text=Nov 29, 11:20 AM lines=1
 32 1501 153 14	text=For the 8:00 AM dose, Web lines=1
-297 1481 50 18	text=1,5 mg lines=1
-288 1501 59 14	text=Taken late lines=1
+288 1491 59 14	text=Taken late lines=1
 32 1541 116 18	text=Nov 28, 5:00 PM lines=1
 32 1561 163 14	text=Was due: 8:00 AM, Reminder lines=1
 311 1541 36 18	text=5 mg lines=1
@@ -120,18 +126,22 @@
 326 1903 44 14	text=Expired lines=1
 168 74 65 20	text=Trulicity lines=1
 # germanLargestFont
-32 -1179 106 35	role=staticText label=Trulicity
-32 -1143 75 32	role=staticText label=1,5 mg
-32 -1098 112 37	role=other label=Diabetes
-32 -1050 338 67	role=staticText label=Plan, Wöchentlich Montag 10:00
-32 -979 338 67	role=staticText label=Letzte Einnahme, heute, 08:05
-32 -908 338 67	role=staticText label=Nächste Einnahme, morgen, 08:00
-32 -830 127 37	role=other label=Dulaglutid
-167 -830 153 37	role=other label=Wöchentlich
-32 -785 102 37	role=other label=Aktiv
-16 -716 370 155	id=MedicationDetail.today role=other
-32 -700 74 32	role=staticText label=Heute heading=True
-32 -644 338 67	id=MedicationDetail.dose.state role=staticText label=10:00, Fällig
+32 -1385 106 35	role=staticText label=Trulicity
+32 -1348 75 32	role=staticText label=1,5 mg
+32 -1304 112 37	role=other label=Diabetes
+32 -1255 338 67	role=staticText label=Plan, Wöchentlich Montag 10:00
+32 -1185 338 67	role=staticText label=Letzte Einnahme, heute, 08:05
+32 -1114 338 67	role=staticText label=Nächste Einnahme, morgen, 08:00
+32 -1035 127 37	role=other label=Dulaglutid
+167 -1035 153 37	role=other label=Wöchentlich
+32 -991 102 37	role=other label=Aktiv
+16 -922 370 361	id=MedicationDetail.today role=other
+32 -906 74 32	role=staticText label=Heute heading=True
+32 -849 338 67	id=MedicationDetail.dose.state role=staticText label=10:00, Fällig
+32 -771 246 30	id=MedicationDetail.dose.named role=staticText label=Für die Dosis um 10:00
+32 -729 338 44	id=MedicationDetail.dose.take role=button label=Einnehmen, Für die Dosis um 10:00 actionable=True
+32 -677 338 44	id=MedicationDetail.dose.skip role=button label=Überspringen, Für die Dosis um 10:00 actionable=True
+32 -621 338 44	id=MedicationDetail.dose.snooze role=button label=Später erinnern (30 Min.) actionable=True
 16 -545 370 285	id=med.reminders.section role=other
 32 -529 166 32	role=staticText label=Erinnerungen heading=True
 32 -472 338 140	id=med.reminders.words role=staticText label=Erinnerung für die Dosis um 10:00. Aktuelle Dosis 08:00: fällig ab 07:00, überfällig ab 09:00, verpasst ab 15:00.
@@ -160,35 +170,41 @@
 138 1138 44 44	id=glp1.site.arm_left role=button label=Oberarm links actionable=True
 90 1385 223 68	role=staticText label=Empfohlen, Zuletzt verwendet
 16 1493 370 35	role=staticText label=Verlauf heading=True
-32 1544 338 130	role=staticText label=Genommen
-32 1690 338 130	role=staticText label=Verspätet genommen
-32 1836 338 162	role=staticText label=Außerplanmäßig
-32 2014 338 65	role=staticText label=Verpasst
-32 2095 338 96	role=staticText label=Übersprungen
-32 2207 338 63	id=med.history.showAll role=button label=Alle Einträge anzeigen, 7 Einträge im Zeitraum actionable=True
-16 2302 370 35	role=staticText label=Bestand heading=True
-16 2340 370 44	id=medications.detail.inventory.register role=button label=Hinzufügen actionable=True
-16 2392 370 299	id=medications.detail.inventory role=other
-32 2400 338 134	id=medications.detail.inventory.item.box-1 role=button label=In Gebrauch actionable=True
-32 2550 338 134	id=medications.detail.inventory.item.box-2 role=button label=Abgelaufen actionable=True
+32 1544 338 96	role=staticText label=Genommen
+32 1656 338 96	role=staticText label=Verspätet genommen
+32 1767 338 162	role=staticText label=Außerplanmäßig
+32 1945 338 65	role=staticText label=Verpasst
+32 2026 338 96	role=staticText label=Übersprungen
+32 2138 338 63	id=med.history.showAll role=button label=Alle Einträge anzeigen, 7 Einträge im Zeitraum actionable=True
+16 2233 370 35	role=staticText label=Bestand heading=True
+16 2272 370 44	id=medications.detail.inventory.register role=button label=Hinzufügen actionable=True
+16 2324 370 299	id=medications.detail.inventory role=other
+32 2332 338 134	id=medications.detail.inventory.item.box-1 role=button label=In Gebrauch actionable=True
+32 2481 338 134	id=medications.detail.inventory.item.box-2 role=button label=Abgelaufen actionable=True
 168 74 65 20	role=staticText label=Trulicity heading=True
 16 62 44 44	id=BackButton role=button label=Zurück actionable=True
 342 62 44 44	id=MedicationDetail.menu role=button label=Mehr actionable=True
-32 -1179 106 35	text=Trulicity lines=1
-32 -1143 75 32	text=1,5 mg lines=1
-40 -1094 96 29	text=Diabetes lines=1
-32 -1050 52 32	text=Plan lines=1
-32 -1015 335 32	text=Wöchentlich Montag 10:00 lines=1
-32 -979 200 32	text=Letzte Einnahme lines=1
-32 -945 159 32	text=heute, 08:05 lines=1
-32 -908 225 32	text=Nächste Einnahme lines=1
-32 -874 183 32	text=morgen, 08:00 lines=1
-40 -826 111 29	text=Dulaglutid lines=1
-175 -826 137 29	text=Wöchentlich lines=1
-69 -781 57 29	text=Aktiv lines=1
-32 -700 74 32	text=Heute lines=1
-32 -644 66 32	text=10:00 lines=1
-32 -609 65 32	text=Fällig lines=1
+32 -1385 106 35	text=Trulicity lines=1
+32 -1348 75 32	text=1,5 mg lines=1
+40 -1300 96 29	text=Diabetes lines=1
+32 -1255 52 32	text=Plan lines=1
+32 -1221 335 32	text=Wöchentlich Montag 10:00 lines=1
+32 -1185 200 32	text=Letzte Einnahme lines=1
+32 -1150 159 32	text=heute, 08:05 lines=1
+32 -1114 225 32	text=Nächste Einnahme lines=1
+32 -1080 183 32	text=morgen, 08:00 lines=1
+40 -1031 111 29	text=Dulaglutid lines=1
+175 -1031 137 29	text=Wöchentlich lines=1
+69 -987 57 29	text=Aktiv lines=1
+32 -906 74 32	text=Heute lines=1
+32 -849 66 32	text=10:00 lines=1
+32 -815 65 32	text=Fällig lines=1
+32 -771 246 30	text=Für die Dosis um 10:00 lines=1
+156 -723 131 32	text=Einnehmen
+156 -723 131 32	text=Einnehmen lines=1
+141 -671 158 32	text=Überspringen
+141 -671 158 32	text=Überspringen lines=1
+48 -615 306 32	text=Später erinnern (30 Min.) lines=1
 32 -529 166 32	text=Erinnerungen lines=1
 32 -472 338 140	text=Erinnerung für die Dosis um 10:00. Aktuelle Dosis 08:00: fällig ab 07:00, überfällig ab 09:00, verpasst ab 15:00. lines=4
 136 -317 131 35	text=Anpassen lines=1
@@ -212,45 +228,47 @@
 16 1493 370 35	text=Verlauf lines=1
 32 1544 182 32	text=30. Nov., 08:05 lines=1
 32 1578 48 29	text=Web lines=1
-32 1611 87 32	text=1,5 mg lines=1
-32 1645 125 29	text=Genommen lines=1
-32 1690 168 32	text=29. Nov., 11:20 lines=1
-32 1724 299 29	text=Für die Dosis um 08:00, Web lines=1
-32 1757 87 32	text=1,5 mg lines=1
-32 1791 230 29	text=Verspätet genommen lines=1
-32 1836 173 32	text=28. Nov., 17:00 lines=1
-32 1870 338 61	text=Fällig gewesen: 08:00, Erinnerung lines=2
-32 1935 63 32	text=5 mg lines=1
-32 1969 177 29	text=Außerplanmäßig lines=1
-32 2014 182 32	text=28. Nov., 08:00 lines=1
-32 2050 94 29	text=Verpasst lines=1
-32 2095 177 32	text=27. Nov., 08:00 lines=1
-32 2129 48 29	text=Web lines=1
-32 2162 153 29	text=Übersprungen lines=1
-32 2207 265 32	text=Alle Einträge anzeigen lines=1
-32 2241 233 29	text=7 Einträge im Zeitraum lines=1
-16 2302 370 35	text=Bestand lines=1
-145 2346 142 32	text=Hinzufügen lines=1
-32 2438 141 32	text=9/30 Dosen lines=1
-32 2473 143 29	text=30. Juni 2027 lines=1
-32 2505 130 29	text=In Gebrauch lines=1
-32 2588 142 32	text=4/30 Dosen lines=1
-32 2622 138 29	text=31. Okt. 2026 lines=1
-32 2655 123 29	text=Abgelaufen lines=1
+32 1611 125 29	text=Genommen lines=1
+32 1656 168 32	text=29. Nov., 11:20 lines=1
+32 1690 299 29	text=Für die Dosis um 08:00, Web lines=1
+32 1723 230 29	text=Verspätet genommen lines=1
+32 1767 173 32	text=28. Nov., 17:00 lines=1
+32 1802 338 61	text=Fällig gewesen: 08:00, Erinnerung lines=2
+32 1866 63 32	text=5 mg lines=1
+32 1901 177 29	text=Außerplanmäßig lines=1
+32 1945 182 32	text=28. Nov., 08:00 lines=1
+32 1982 94 29	text=Verpasst lines=1
+32 2026 177 32	text=27. Nov., 08:00 lines=1
+32 2061 48 29	text=Web lines=1
+32 2093 153 29	text=Übersprungen lines=1
+32 2138 265 32	text=Alle Einträge anzeigen lines=1
+32 2172 233 29	text=7 Einträge im Zeitraum lines=1
+16 2233 370 35	text=Bestand lines=1
+145 2278 142 32	text=Hinzufügen lines=1
+32 2370 141 32	text=9/30 Dosen lines=1
+32 2404 143 29	text=30. Juni 2027 lines=1
+32 2437 130 29	text=In Gebrauch lines=1
+32 2519 142 32	text=4/30 Dosen lines=1
+32 2554 138 29	text=31. Okt. 2026 lines=1
+32 2586 123 29	text=Abgelaufen lines=1
 168 74 65 20	text=Trulicity lines=1
 # germanLight
-88 -394 65 20	role=staticText label=Trulicity
-88 -372 45 18	role=staticText label=1,5 mg
-32 -340 68 22	role=other label=Diabetes
-32 -306 338 18	role=staticText label=Plan, Wöchentlich Montag 10:00
-32 -284 338 18	role=staticText label=Letzte Einnahme, heute, 08:05
-32 -262 338 18	role=staticText label=Nächste Einnahme, morgen, 08:00
-32 -232 76 22	role=other label=Dulaglutid
-116 -232 89 22	role=other label=Wöchentlich
-213 -232 63 22	role=other label=Aktiv
-16 -177 370 92	id=MedicationDetail.today role=other
-32 -161 338 18	role=staticText label=Heute heading=True
-32 -119 338 18	id=MedicationDetail.dose.state role=staticText label=10:00, Fällig
+88 -533 65 20	role=staticText label=Trulicity
+88 -511 45 18	role=staticText label=1,5 mg
+32 -479 68 22	role=other label=Diabetes
+32 -445 338 18	role=staticText label=Plan, Wöchentlich Montag 10:00
+32 -423 338 18	role=staticText label=Letzte Einnahme, heute, 08:05
+32 -401 338 18	role=staticText label=Nächste Einnahme, morgen, 08:00
+32 -371 76 22	role=other label=Dulaglutid
+116 -371 89 22	role=other label=Wöchentlich
+213 -371 63 22	role=other label=Aktiv
+16 -317 370 232	id=MedicationDetail.today role=other
+32 -301 338 18	role=staticText label=Heute heading=True
+32 -258 338 18	id=MedicationDetail.dose.state role=staticText label=10:00, Fällig
+32 -228 138 15	id=MedicationDetail.dose.named role=staticText label=Für die Dosis um 10:00
+32 -201 165 44	id=MedicationDetail.dose.take role=button label=Einnehmen, Für die Dosis um 10:00 actionable=True
+205 -201 165 44	id=MedicationDetail.dose.skip role=button label=Überspringen, Für die Dosis um 10:00 actionable=True
+32 -145 338 44	id=MedicationDetail.dose.snooze role=button label=Später erinnern (30 Min.) actionable=True
 16 -69 370 188	id=med.reminders.section role=other
 32 -53 338 18	role=staticText label=Erinnerungen heading=True
 32 -11 338 58	id=med.reminders.words role=staticText label=Erinnerung für die Dosis um 10:00. Aktuelle Dosis 08:00: fällig ab 07:00, überfällig ab 09:00, verpasst ab 15:00.
@@ -294,21 +312,25 @@
 168 74 65 20	role=staticText label=Trulicity heading=True
 16 62 44 44	id=BackButton role=button label=Zurück actionable=True
 342 62 44 44	id=MedicationDetail.menu role=button label=Mehr actionable=True
-88 -394 65 20	text=Trulicity lines=1
-88 -372 45 18	text=1,5 mg lines=1
-40 -336 52 14	text=Diabetes lines=1
-32 -306 31 18	text=Plan lines=1
-175 -306 195 18	text=Wöchentlich Montag 10:00 lines=1
-32 -284 117 18	text=Letzte Einnahme lines=1
-277 -284 93 18	text=heute, 08:05 lines=1
-32 -262 131 18	text=Nächste Einnahme lines=1
-263 -262 107 18	text=morgen, 08:00 lines=1
-40 -228 60 14	text=Dulaglutid lines=1
-124 -228 73 14	text=Wöchentlich lines=1
-237 -228 30 14	text=Aktiv lines=1
-32 -161 338 18	text=Heute lines=1
-32 -119 39 18	text=10:00 lines=1
-332 -119 38 18	text=Fällig lines=1
+88 -533 65 20	text=Trulicity lines=1
+88 -511 45 18	text=1,5 mg lines=1
+40 -475 52 14	text=Diabetes lines=1
+32 -445 31 18	text=Plan lines=1
+175 -445 195 18	text=Wöchentlich Montag 10:00 lines=1
+32 -423 117 18	text=Letzte Einnahme lines=1
+277 -423 93 18	text=heute, 08:05 lines=1
+32 -401 131 18	text=Nächste Einnahme lines=1
+263 -401 107 18	text=morgen, 08:00 lines=1
+40 -367 60 14	text=Dulaglutid lines=1
+124 -367 73 14	text=Wöchentlich lines=1
+237 -367 30 14	text=Aktiv lines=1
+32 -301 338 18	text=Heute lines=1
+32 -258 39 18	text=10:00 lines=1
+332 -258 38 18	text=Fällig lines=1
+32 -228 138 15	text=Für die Dosis um 10:00 lines=1
+90 -188 77 18	text=Einnehmen lines=1
+253 -188 94 18	text=Überspringen lines=1
+111 -132 180 18	text=Später erinnern (30 Min.) lines=1
 32 -53 338 18	text=Erinnerungen lines=1
 32 -11 338 58	text=Erinnerung für die Dosis um 10:00. Aktuelle Dosis 08:00: fällig ab 07:00, überfällig ab 09:00, verpasst ab 15:00. lines=3
 161 69 80 20	text=Anpassen lines=1
@@ -333,12 +355,10 @@
 16 1380 370 20	text=Verlauf lines=1
 32 1421 108 18	text=30. Nov., 08:05 lines=1
 32 1441 25 14	text=Web lines=1
-297 1421 50 18	text=1,5 mg lines=1
-281 1441 66 14	text=Genommen lines=1
+281 1431 66 14	text=Genommen lines=1
 32 1476 102 18	text=29. Nov., 11:20 lines=1
 32 1496 159 30	text=Für die Dosis um 08:00, Web lines=2
-297 1484 50 18	text=1,5 mg lines=1
-223 1504 124 14	text=Verspätet genommen lines=1
+223 1494 124 14	text=Verspätet genommen lines=1
 32 1543 104 18	text=28. Nov., 17:00 lines=1
 32 1563 187 30	text=Fällig gewesen: 08:00, Erinnerung lines=2
 311 1551 36 18	text=5 mg lines=1
@@ -360,18 +380,22 @@
 303 1916 67 14	text=Abgelaufen lines=1
 168 74 65 20	text=Trulicity lines=1
 # koreanLight
-88 -458 65 20	role=staticText label=Trulicity
-88 -436 45 18	role=staticText label=1,5 mg
-32 -404 39 26	role=other label=당뇨
-32 -366 338 22	role=staticText label=계획, 매주 월요일 오전 10:00
-32 -340 338 22	role=staticText label=마지막 복용, 오늘, 오전 8:05
-32 -314 338 22	role=staticText label=다음 복용, 내일, 오전 8:00
-32 -280 95 26	role=other label=둘라글루타이드
-135 -280 39 26	role=other label=매주
-182 -280 55 26	role=other label=활성
-16 -222 370 100	id=MedicationDetail.today role=other
-32 -206 338 22	role=staticText label=오늘 heading=True
-32 -160 338 22	id=MedicationDetail.dose.state role=staticText label=오전 10:00, 복용 시간
+88 -601 65 20	role=staticText label=Trulicity
+88 -579 45 18	role=staticText label=1,5 mg
+32 -547 39 26	role=other label=당뇨
+32 -509 338 22	role=staticText label=계획, 매주 월요일 오전 10:00
+32 -483 338 22	role=staticText label=마지막 복용, 오늘, 오전 8:05
+32 -457 338 22	role=staticText label=다음 복용, 내일, 오전 8:00
+32 -423 95 26	role=other label=둘라글루타이드
+135 -423 39 26	role=other label=매주
+182 -423 55 26	role=other label=활성
+16 -365 370 243	id=MedicationDetail.today role=other
+32 -349 338 22	role=staticText label=오늘 heading=True
+32 -303 338 22	id=MedicationDetail.dose.state role=staticText label=오전 10:00, 복용 시간
+32 -269 102 19	id=MedicationDetail.dose.named role=staticText label=오전 10:00 복용분
+32 -238 165 44	id=MedicationDetail.dose.take role=button label=복용, 오전 10:00 복용분 actionable=True
+205 -238 165 44	id=MedicationDetail.dose.skip role=button label=건너뛰기, 오전 10:00 복용분 actionable=True
+32 -182 338 44	id=MedicationDetail.dose.snooze role=button label=나중에 알림 (30분) actionable=True
 16 -106 370 196	id=med.reminders.section role=other
 32 -90 338 22	role=staticText label=알림 heading=True
 32 -43 338 62	id=med.reminders.words role=staticText label=오전 10:00 복용 알림이 와요. 현재 복용 오전 8:00: 오전 7:00부터 복용 시간, 오전 9:00부터 시간 지남, 오후 3:00부터 놓침.
@@ -415,21 +439,25 @@
 168 74 65 20	role=staticText label=Trulicity heading=True
 16 62 44 44	id=BackButton role=button label=뒤로 actionable=True
 342 62 44 44	id=MedicationDetail.menu role=button label=더 보기 actionable=True
-88 -458 65 20	text=Trulicity lines=1
-88 -436 45 18	text=1,5 mg lines=1
-40 -400 23 18	text=당뇨 lines=1
-32 -366 28 22	text=계획 lines=1
-218 -366 152 22	text=매주 월요일 오전 10:00 lines=1
-32 -340 73 22	text=마지막 복용 lines=1
-269 -340 101 22	text=오늘, 오전 8:05 lines=1
-32 -314 59 22	text=다음 복용 lines=1
-269 -314 101 22	text=내일, 오전 8:00 lines=1
-40 -276 79 18	text=둘라글루타이드 lines=1
-143 -276 23 18	text=매주 lines=1
-206 -276 23 18	text=활성 lines=1
-32 -206 338 22	text=오늘 lines=1
-32 -160 71 22	text=오전 10:00 lines=1
-310 -160 60 22	text=복용 시간 lines=1
+88 -601 65 20	text=Trulicity lines=1
+88 -579 45 18	text=1,5 mg lines=1
+40 -543 23 18	text=당뇨 lines=1
+32 -509 28 22	text=계획 lines=1
+218 -509 152 22	text=매주 월요일 오전 10:00 lines=1
+32 -483 73 22	text=마지막 복용 lines=1
+269 -483 101 22	text=오늘, 오전 8:05 lines=1
+32 -457 59 22	text=다음 복용 lines=1
+269 -457 101 22	text=내일, 오전 8:00 lines=1
+40 -419 79 18	text=둘라글루타이드 lines=1
+143 -419 23 18	text=매주 lines=1
+206 -419 23 18	text=활성 lines=1
+32 -349 338 22	text=오늘 lines=1
+32 -303 71 22	text=오전 10:00 lines=1
+310 -303 60 22	text=복용 시간 lines=1
+32 -269 102 19	text=오전 10:00 복용분 lines=1
+114 -227 28 22	text=복용 lines=1
+273 -227 55 22	text=건너뛰기 lines=1
+141 -171 121 22	text=나중에 알림 (30분) lines=1
 32 -90 338 22	text=알림 lines=1
 32 -43 338 62	text=오전 10:00 복용 알림이 와요. 현재 복용 오전 8:00: 오전 7:00부터 복용 시간, 오전 9:00부터 시간 지남, 오후 3:00부터 놓침. lines=3
 185 38 32 25	text=조정 lines=1
@@ -454,12 +482,10 @@
 16 1391 370 25	text=기록 lines=1
 32 1432 134 22	text=11월 30일, 오전 8:05 lines=1
 32 1456 11 18	text=웹 lines=1
-297 1434 50 18	text=1,5 mg lines=1
-313 1454 34 18	text=복용함 lines=1
+313 1444 34 18	text=복용함 lines=1
 32 1492 137 22	text=11월 29일, 오전 11:20 lines=1
 32 1516 107 18	text=오전 8:00 복용분, 웹 lines=1
-297 1494 50 18	text=1,5 mg lines=1
-287 1514 60 18	text=늦게 복용함 lines=1
+287 1504 60 18	text=늦게 복용함 lines=1
 32 1552 134 22	text=11월 28일, 오후 5:00 lines=1
 32 1576 136 18	text=원래 예정: 오전 8:00, 알림 lines=1
 311 1554 36 18	text=5 mg lines=1

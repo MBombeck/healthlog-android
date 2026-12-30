@@ -1,6 +1,11 @@
 package dev.healthlog.android.designsystem
 
 import android.view.WindowManager
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.BoxWithConstraints
+import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -8,6 +13,7 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.layout.onSizeChanged
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.test.junit4.ComposeContentTestRule
@@ -47,6 +53,30 @@ class SheetTest(private val variant: CaptureVariant) : ScreenCapture(variant) {
             }
         }
         assertEquals(listOf("Formular 1"), screen.texts.map { it.text }.filter { "Formular" in it })
+    }
+
+    /**
+     * Near its full height a sheet is wider, and in a wider one a text can need a
+     * line less. The sheet of the sources moved up and down between the two for
+     * as long as it was open.
+     */
+    @Test
+    fun `a sheet as high as its text comes to rest`() {
+        assumeTrue(variant == CaptureVariant.germanLight)
+        val high = CaptureVariant.HEIGHT.dp - CaptureVariant.TOP_INSET.dp - HLSheet.barAllowance - 30.dp
+        // The capture waits until nothing moves any more.
+        val screen = capture("sheet-test-fitted") {
+            Sheet(true, {}) {
+                var measured by remember { mutableStateOf(0.dp) }
+                HLSheetScaffold("Titel", Modifier.testTag("sheet"), size = HLSheetSize.content(measured)) {
+                    BoxWithConstraints(Modifier.verticalScroll(rememberScrollState())) {
+                        val height = if (maxWidth < (CaptureVariant.WIDTH - 12).dp) high else high - 40.dp
+                        Box(Modifier.height(height).onSizeChanged { measured = height })
+                    }
+                }
+            }
+        }
+        assertEquals("at the higher of the two", CaptureVariant.TOP_INSET + 30.0, screen.elements.first { it.id == "sheet" }.frame.y, 1.0)
     }
 
     /** The top of the sheet's title bar after [gesture], and how often the sheet was dismissed. */

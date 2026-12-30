@@ -2,7 +2,7 @@
 16 12 91 15	id=sharing.unified.summary role=staticText label=0 of 6 selected
 16 39 181 48	id=sharing.unified.clear role=button label=Clear selection actionable=True
 205 39 181 48	id=sharing.unified.selectAll role=button label=Select everything actionable=True
-16 99 370 44	id=sharing.unified.disclose role=button label=Choose individually actionable=True
+16 99 370 44	id=sharing.unified.disclose role=button label=Choose individually value=Collapsed actionable=True
 16 159 370 165	id=healthExport.disclaimer role=other
 32 175 338 18	role=staticText label=Not a medical device heading=True
 32 218 338 30	role=staticText label=Informational export to share with your doctor. Not a certified medical document and not for diagnostic use.
@@ -18,7 +18,7 @@
 16 12 211 30	id=sharing.unified.summary role=staticText label=0 von 6 ausgewählt
 16 54 370 48	id=sharing.unified.selectAll role=button label=Alles auswählen actionable=True
 16 110 370 48	id=sharing.unified.clear role=button label=Auswahl leeren actionable=True
-16 170 370 44	id=sharing.unified.disclose role=button label=Einzeln auswählen actionable=True
+16 170 370 44	id=sharing.unified.disclose role=button label=Einzeln auswählen value=Eingeklappt actionable=True
 16 230 370 398	id=healthExport.disclaimer role=other
 32 246 338 68	role=staticText label=Kein medizinisches Hilfsmittel heading=True
 32 338 338 189	role=staticText label=Informativer Export zum Teilen mit deiner Ärztin oder deinem Arzt. Kein zertifiziertes medizinisches Dokument und nicht für die Diagnosestellung bestimmt.
@@ -34,7 +34,7 @@
 16 12 118 15	id=sharing.unified.summary role=staticText label=0 von 6 ausgewählt
 16 39 181 48	id=sharing.unified.clear role=button label=Auswahl leeren actionable=True
 205 39 181 48	id=sharing.unified.selectAll role=button label=Alles auswählen actionable=True
-16 99 370 44	id=sharing.unified.disclose role=button label=Einzeln auswählen actionable=True
+16 99 370 44	id=sharing.unified.disclose role=button label=Einzeln auswählen value=Eingeklappt actionable=True
 16 159 370 181	id=healthExport.disclaimer role=other
 32 175 338 18	role=staticText label=Kein medizinisches Hilfsmittel heading=True
 32 218 338 46	role=staticText label=Informativer Export zum Teilen mit deiner Ärztin oder deinem Arzt. Kein zertifiziertes medizinisches Dokument und nicht für die Diagnosestellung bestimmt.
@@ -50,7 +50,7 @@
 16 12 100 19	id=sharing.unified.summary role=staticText label=6개 중 0개 선택됨
 16 43 181 48	id=sharing.unified.clear role=button label=선택 해제 actionable=True
 205 43 181 48	id=sharing.unified.selectAll role=button label=전체 선택 actionable=True
-16 103 370 44	id=sharing.unified.disclose role=button label=개별 선택 actionable=True
+16 103 370 44	id=sharing.unified.disclose role=button label=개별 선택 value=접힘 actionable=True
 16 163 370 172	id=healthExport.disclaimer role=other
 32 179 338 22	role=staticText label=의료기기 아님 heading=True
 32 225 338 34	role=staticText label=의사와 공유하기 위한 참고용 내보내기예요. 인증된 의료 문서가 아니며 진단 용도로 쓸 수 없어요.

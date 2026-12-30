@@ -12,36 +12,36 @@
 227 388 45 14	role=staticText label=F
 276 388 45 14	role=staticText label=S
 325 388 45 14	role=staticText label=S
-325 415 45 40	role=button label=Sunday, November 1 actionable=True
-32 463 45 40	role=button label=Monday, November 2 actionable=True
-81 463 45 40	role=button label=Tuesday, November 3 actionable=True
-129 463 45 40	role=button label=Wednesday, November 4 actionable=True
-178 463 45 40	role=button label=Thursday, November 5 actionable=True
-227 463 45 40	role=button label=Friday, November 6 actionable=True
-276 463 45 40	role=button label=Saturday, November 7 actionable=True
-325 463 45 40	role=button label=Sunday, November 8 actionable=True
-32 511 45 40	role=button label=Monday, November 9 actionable=True
-81 511 45 40	role=button label=Tuesday, November 10 actionable=True
-129 511 45 40	role=button label=Wednesday, November 11 actionable=True
-178 511 45 40	role=button label=Thursday, November 12 actionable=True
-227 511 45 40	role=button label=Friday, November 13 actionable=True
-276 511 45 40	role=button label=Saturday, November 14 actionable=True
-325 511 45 40	role=button label=Sunday, November 15 actionable=True
-32 559 45 40	role=button label=Monday, November 16 actionable=True
-81 559 45 40	role=button label=Tuesday, November 17 actionable=True
-129 559 45 40	role=button label=Wednesday, November 18 actionable=True
-178 559 45 40	role=button label=Thursday, November 19 actionable=True
-227 559 45 40	role=button label=Friday, November 20 actionable=True
-276 559 45 40	role=button label=Saturday, November 21 actionable=True
-325 559 45 40	role=button label=Sunday, November 22 actionable=True
-32 607 45 40	role=button label=Monday, November 23 actionable=True
-81 607 45 40	role=button label=Tuesday, November 24 actionable=True
-129 607 45 40	role=button label=Wednesday, November 25 actionable=True
-178 607 45 40	role=button label=Thursday, November 26 actionable=True
-227 607 45 40	role=button label=Friday, November 27 actionable=True
-276 607 45 40	role=button label=Saturday, November 28 actionable=True
-325 607 45 40	role=button label=Sunday, November 29 actionable=True
-32 655 45 40	role=button label=Today, Monday, November 30 actionable=True
+325 415 45 40	role=button label=Sunday, Nov 1 actionable=True
+32 463 45 40	role=button label=Monday, Nov 2 actionable=True
+81 463 45 40	role=button label=Tuesday, Nov 3 actionable=True
+129 463 45 40	role=button label=Wednesday, Nov 4 actionable=True
+178 463 45 40	role=button label=Thursday, Nov 5 actionable=True
+227 463 45 40	role=button label=Friday, Nov 6 actionable=True
+276 463 45 40	role=button label=Saturday, Nov 7 actionable=True
+325 463 45 40	role=button label=Sunday, Nov 8 actionable=True
+32 511 45 40	role=button label=Monday, Nov 9 actionable=True
+81 511 45 40	role=button label=Tuesday, Nov 10 actionable=True
+129 511 45 40	role=button label=Wednesday, Nov 11 actionable=True
+178 511 45 40	role=button label=Thursday, Nov 12 actionable=True
+227 511 45 40	role=button label=Friday, Nov 13 actionable=True
+276 511 45 40	role=button label=Saturday, Nov 14 actionable=True
+325 511 45 40	role=button label=Sunday, Nov 15 actionable=True
+32 559 45 40	role=button label=Monday, Nov 16 actionable=True
+81 559 45 40	role=button label=Tuesday, Nov 17 actionable=True
+129 559 45 40	role=button label=Wednesday, Nov 18 actionable=True
+178 559 45 40	role=button label=Thursday, Nov 19 actionable=True
+227 559 45 40	role=button label=Friday, Nov 20 actionable=True
+276 559 45 40	role=button label=Saturday, Nov 21 actionable=True
+325 559 45 40	role=button label=Sunday, Nov 22 actionable=True
+32 607 45 40	role=button label=Monday, Nov 23 actionable=True
+81 607 45 40	role=button label=Tuesday, Nov 24 actionable=True
+129 607 45 40	role=button label=Wednesday, Nov 25 actionable=True
+178 607 45 40	role=button label=Thursday, Nov 26 actionable=True
+227 607 45 40	role=button label=Friday, Nov 27 actionable=True
+276 607 45 40	role=button label=Saturday, Nov 28 actionable=True
+325 607 45 40	role=button label=Sunday, Nov 29 actionable=True
+32 655 45 40	role=button label=Monday, Nov 30, Today actionable=True
 32 715 338 64	role=staticText label=Period, Period (predicted), Symptoms, Intercourse, Other entries, Today
 178 74 45 20	role=staticText label=Cycle heading=True
 16 62 44 44	id=BackButton role=button label=Back actionable=True
@@ -109,36 +109,36 @@
 227 592 45 29	role=staticText label=F
 276 592 45 29	role=staticText label=S
 325 592 45 29	role=staticText label=S
-325 632 45 40	role=button label=Sonntag, 1. November actionable=True
-32 680 45 40	role=button label=Montag, 2. November actionable=True
-81 680 45 40	role=button label=Dienstag, 3. November actionable=True
-129 680 45 40	role=button label=Mittwoch, 4. November actionable=True
-178 680 45 40	role=button label=Donnerstag, 5. November actionable=True
-227 680 45 40	role=button label=Freitag, 6. November actionable=True
-276 680 45 40	role=button label=Samstag, 7. November actionable=True
-325 680 45 40	role=button label=Sonntag, 8. November actionable=True
-32 728 45 40	role=button label=Montag, 9. November actionable=True
-81 728 45 40	role=button label=Dienstag, 10. November actionable=True
-129 728 45 40	role=button label=Mittwoch, 11. November actionable=True
-178 728 45 40	role=button label=Donnerstag, 12. November actionable=True
-227 728 45 40	role=button label=Freitag, 13. November actionable=True
-276 728 45 40	role=button label=Samstag, 14. November actionable=True
-325 728 45 40	role=button label=Sonntag, 15. November actionable=True
-32 776 45 40	role=button label=Montag, 16. November actionable=True
-81 776 45 40	role=button label=Dienstag, 17. November actionable=True
-129 776 45 40	role=button label=Mittwoch, 18. November actionable=True
-178 776 45 40	role=button label=Donnerstag, 19. November actionable=True
-227 776 45 40	role=button label=Freitag, 20. November actionable=True
-276 776 45 40	role=button label=Samstag, 21. November actionable=True
-325 776 45 40	role=button label=Sonntag, 22. November actionable=True
-32 824 45 40	role=button label=Montag, 23. November actionable=True
-81 824 45 40	role=button label=Dienstag, 24. November actionable=True
-129 824 45 40	role=button label=Mittwoch, 25. November actionable=True
-178 824 45 40	role=button label=Donnerstag, 26. November actionable=True
-227 824 45 40	role=button label=Freitag, 27. November actionable=True
-276 824 45 40	role=button label=Samstag, 28. November actionable=True
-325 824 45 40	role=button label=Sonntag, 29. November actionable=True
-32 872 45 40	role=button label=Heute, Montag, 30. November actionable=True
+325 632 45 40	role=button label=Sonntag, 1. Nov. actionable=True
+32 680 45 40	role=button label=Montag, 2. Nov. actionable=True
+81 680 45 40	role=button label=Dienstag, 3. Nov. actionable=True
+129 680 45 40	role=button label=Mittwoch, 4. Nov. actionable=True
+178 680 45 40	role=button label=Donnerstag, 5. Nov. actionable=True
+227 680 45 40	role=button label=Freitag, 6. Nov. actionable=True
+276 680 45 40	role=button label=Samstag, 7. Nov. actionable=True
+325 680 45 40	role=button label=Sonntag, 8. Nov. actionable=True
+32 728 45 40	role=button label=Montag, 9. Nov. actionable=True
+81 728 45 40	role=button label=Dienstag, 10. Nov. actionable=True
+129 728 45 40	role=button label=Mittwoch, 11. Nov. actionable=True
+178 728 45 40	role=button label=Donnerstag, 12. Nov. actionable=True
+227 728 45 40	role=button label=Freitag, 13. Nov. actionable=True
+276 728 45 40	role=button label=Samstag, 14. Nov. actionable=True
+325 728 45 40	role=button label=Sonntag, 15. Nov. actionable=True
+32 776 45 40	role=button label=Montag, 16. Nov. actionable=True
+81 776 45 40	role=button label=Dienstag, 17. Nov. actionable=True
+129 776 45 40	role=button label=Mittwoch, 18. Nov. actionable=True
+178 776 45 40	role=button label=Donnerstag, 19. Nov. actionable=True
+227 776 45 40	role=button label=Freitag, 20. Nov. actionable=True
+276 776 45 40	role=button label=Samstag, 21. Nov. actionable=True
+325 776 45 40	role=button label=Sonntag, 22. Nov. actionable=True
+32 824 45 40	role=button label=Montag, 23. Nov. actionable=True
+81 824 45 40	role=button label=Dienstag, 24. Nov. actionable=True
+129 824 45 40	role=button label=Mittwoch, 25. Nov. actionable=True
+178 824 45 40	role=button label=Donnerstag, 26. Nov. actionable=True
+227 824 45 40	role=button label=Freitag, 27. Nov. actionable=True
+276 824 45 40	role=button label=Samstag, 28. Nov. actionable=True
+325 824 45 40	role=button label=Sonntag, 29. Nov. actionable=True
+32 872 45 40	role=button label=Montag, 30. Nov., Heute actionable=True
 32 932 338 198	role=staticText label=Periode, Periode (Prognose), Symptome, Geschlechtsverkehr, Weitere Einträge, Heute
 174 74 53 20	role=staticText label=Zyklus heading=True
 16 62 44 44	id=BackButton role=button label=Zurück actionable=True
@@ -185,12 +185,12 @@
 286 827 26 24	text=28 lines=1
 335 827 26 24	text=29 lines=1
 42 875 26 24	text=30 lines=1
-52 932 79 29	text=Periode lines=1
-225 932 145 61	text=Periode (Prognose) lines=2
-52 1001 112 29	text=Symptome lines=1
-225 1001 145 61	text=Geschlechtsverkehr lines=2
-52 1070 145 61	text=Weitere Einträge lines=2
-225 1070 63 29	text=Heute lines=1
+68 948 79 29	text=Periode lines=1
+241 932 129 61	text=Periode (Prognose) lines=2
+68 1017 112 29	text=Symptome lines=1
+241 1001 129 61	text=Geschlechtsverkehr lines=2
+68 1070 129 61	text=Weitere Einträge lines=2
+241 1086 63 29	text=Heute lines=1
 174 74 53 20	text=Zyklus lines=1
 # germanLight
 32 144 338 18	role=staticText label=Deinen Zyklus kennenlernen heading=True
@@ -206,36 +206,36 @@
 227 388 45 14	role=staticText label=F
 276 388 45 14	role=staticText label=S
 325 388 45 14	role=staticText label=S
-325 415 45 40	role=button label=Sonntag, 1. November actionable=True
-32 463 45 40	role=button label=Montag, 2. November actionable=True
-81 463 45 40	role=button label=Dienstag, 3. November actionable=True
-129 463 45 40	role=button label=Mittwoch, 4. November actionable=True
-178 463 45 40	role=button label=Donnerstag, 5. November actionable=True
-227 463 45 40	role=button label=Freitag, 6. November actionable=True
-276 463 45 40	role=button label=Samstag, 7. November actionable=True
-325 463 45 40	role=button label=Sonntag, 8. November actionable=True
-32 511 45 40	role=button label=Montag, 9. November actionable=True
-81 511 45 40	role=button label=Dienstag, 10. November actionable=True
-129 511 45 40	role=button label=Mittwoch, 11. November actionable=True
-178 511 45 40	role=button label=Donnerstag, 12. November actionable=True
-227 511 45 40	role=button label=Freitag, 13. November actionable=True
-276 511 45 40	role=button label=Samstag, 14. November actionable=True
-325 511 45 40	role=button label=Sonntag, 15. November actionable=True
-32 559 45 40	role=button label=Montag, 16. November actionable=True
-81 559 45 40	role=button label=Dienstag, 17. November actionable=True
-129 559 45 40	role=button label=Mittwoch, 18. November actionable=True
-178 559 45 40	role=button label=Donnerstag, 19. November actionable=True
-227 559 45 40	role=button label=Freitag, 20. November actionable=True
-276 559 45 40	role=button label=Samstag, 21. November actionable=True
-325 559 45 40	role=button label=Sonntag, 22. November actionable=True
-32 607 45 40	role=button label=Montag, 23. November actionable=True
-81 607 45 40	role=button label=Dienstag, 24. November actionable=True
-129 607 45 40	role=button label=Mittwoch, 25. November actionable=True
-178 607 45 40	role=button label=Donnerstag, 26. November actionable=True
-227 607 45 40	role=button label=Freitag, 27. November actionable=True
-276 607 45 40	role=button label=Samstag, 28. November actionable=True
-325 607 45 40	role=button label=Sonntag, 29. November actionable=True
-32 655 45 40	role=button label=Heute, Montag, 30. November actionable=True
+325 415 45 40	role=button label=Sonntag, 1. Nov. actionable=True
+32 463 45 40	role=button label=Montag, 2. Nov. actionable=True
+81 463 45 40	role=button label=Dienstag, 3. Nov. actionable=True
+129 463 45 40	role=button label=Mittwoch, 4. Nov. actionable=True
+178 463 45 40	role=button label=Donnerstag, 5. Nov. actionable=True
+227 463 45 40	role=button label=Freitag, 6. Nov. actionable=True
+276 463 45 40	role=button label=Samstag, 7. Nov. actionable=True
+325 463 45 40	role=button label=Sonntag, 8. Nov. actionable=True
+32 511 45 40	role=button label=Montag, 9. Nov. actionable=True
+81 511 45 40	role=button label=Dienstag, 10. Nov. actionable=True
+129 511 45 40	role=button label=Mittwoch, 11. Nov. actionable=True
+178 511 45 40	role=button label=Donnerstag, 12. Nov. actionable=True
+227 511 45 40	role=button label=Freitag, 13. Nov. actionable=True
+276 511 45 40	role=button label=Samstag, 14. Nov. actionable=True
+325 511 45 40	role=button label=Sonntag, 15. Nov. actionable=True
+32 559 45 40	role=button label=Montag, 16. Nov. actionable=True
+81 559 45 40	role=button label=Dienstag, 17. Nov. actionable=True
+129 559 45 40	role=button label=Mittwoch, 18. Nov. actionable=True
+178 559 45 40	role=button label=Donnerstag, 19. Nov. actionable=True
+227 559 45 40	role=button label=Freitag, 20. Nov. actionable=True
+276 559 45 40	role=button label=Samstag, 21. Nov. actionable=True
+325 559 45 40	role=button label=Sonntag, 22. Nov. actionable=True
+32 607 45 40	role=button label=Montag, 23. Nov. actionable=True
+81 607 45 40	role=button label=Dienstag, 24. Nov. actionable=True
+129 607 45 40	role=button label=Mittwoch, 25. Nov. actionable=True
+178 607 45 40	role=button label=Donnerstag, 26. Nov. actionable=True
+227 607 45 40	role=button label=Freitag, 27. Nov. actionable=True
+276 607 45 40	role=button label=Samstag, 28. Nov. actionable=True
+325 607 45 40	role=button label=Sonntag, 29. Nov. actionable=True
+32 655 45 40	role=button label=Montag, 30. Nov., Heute actionable=True
 32 715 338 64	role=staticText label=Periode, Periode (Prognose), Symptome, Geschlechtsverkehr, Weitere Einträge, Heute
 174 74 53 20	role=staticText label=Zyklus heading=True
 16 62 44 44	id=BackButton role=button label=Zurück actionable=True
@@ -332,7 +332,7 @@
 227 623 45 40	role=button label=11월 27일 금요일 actionable=True
 276 623 45 40	role=button label=11월 28일 토요일 actionable=True
 325 623 45 40	role=button label=11월 29일 일요일 actionable=True
-32 671 45 40	role=button label=오늘, 11월 30일 월요일 actionable=True
+32 671 45 40	role=button label=11월 30일 월요일, 오늘 actionable=True
 32 731 338 70	role=staticText label=생리, 생리 (예상), 증상, 성관계, 기타 기록, 오늘
 167 71 67 25	role=staticText label=생리 주기 heading=True
 16 62 44 44	id=BackButton role=button label=뒤로 actionable=True

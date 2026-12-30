@@ -1,0 +1,348 @@
+# englishDark
+0 0 402 874	id=vaccinations.custom role=other
+32 136 338 44	id=vaccinations.custom.row role=button label=Reiseimpfung, Typhoid and Cholera actionable=True actions=['Delete', 'Edit']
+32 196 256 15	role=staticText label=For vaccines that are missing from the list.
+16 227 370 44	id=vaccinations.custom.add role=button label=Add own vaccine actionable=True
+145 74 112 20	role=staticText label=Own vaccines heading=True
+16 62 44 44	id=BackButton role=button label=Back actionable=True
+0 62 402 812	id=vaccinations.custom.sheet role=other
+32 172 338 20	id=vaccinations.custom.field.name role=textField value=Reiseimpfung actionable=True
+32 225 107 18	role=staticText label=Doses in series
+343 224 27 20	role=button label=Doses in series value=2 actionable=True
+32 285 92 18	role=staticText label=Booster after
+296 284 74 20	role=button label=Booster after value=3 years actionable=True
+16 348 370 15	role=staticText label=Protects against heading=True
+32 379 338 44	role=button label=Cholera actionable=True selected=True
+32 439 338 44	role=button label=Typhoid actionable=True selected=True
+32 499 338 44	role=button label=Chickenpox (varicella) actionable=True
+32 559 338 44	role=button label=COVID-19 actionable=True
+32 619 338 44	role=button label=Dengue actionable=True
+32 679 338 44	role=button label=Diphtheria actionable=True
+32 739 338 44	role=button label=Hepatitis A actionable=True
+32 799 338 44	role=button label=Hepatitis B actionable=True
+32 859 338 44	role=button label=Hib (Haemophilus influenzae b) actionable=True
+32 919 338 44	role=button label=HPV (human papillomavirus) actionable=True
+32 979 338 44	role=button label=Influenza (flu) actionable=True
+32 1039 338 44	role=button label=Japanese encephalitis actionable=True
+32 1099 338 44	role=button label=Measles actionable=True
+32 1159 338 44	role=button label=Meningococcus ACWY actionable=True
+32 1219 338 44	role=button label=Meningococcus B actionable=True
+32 1279 338 44	role=button label=Mumps actionable=True
+32 1339 338 44	role=button label=Pneumococcus actionable=True
+32 1399 338 44	role=button label=Polio actionable=True
+32 1459 338 44	role=button label=Rabies actionable=True
+32 1519 338 44	role=button label=Rotavirus actionable=True
+32 1579 338 44	role=button label=RSV actionable=True
+32 1639 338 44	role=button label=Rubella actionable=True
+32 1699 338 44	role=button label=Shingles (herpes zoster) actionable=True
+32 1759 338 44	role=button label=Tetanus actionable=True
+32 1819 338 44	role=button label=Tick-borne encephalitis (TBE) actionable=True
+32 1879 338 44	role=button label=Tuberculosis actionable=True
+32 1939 338 44	role=button label=Whooping cough (pertussis) actionable=True
+32 1999 338 44	role=button label=Yellow fever actionable=True
+32 2059 250 15	role=staticText label=Choose every disease it protects against.
+134 90 134 20	role=staticText label=Edit own vaccine heading=True
+16 78 44 44	id=hl.sheet.close role=button label=Cancel actionable=True
+342 78 44 44	id=hl.sheet.confirm role=button label=Save actionable=True
+70 141 97 18	text=Reiseimpfung lines=1
+70 161 118 14	text=Typhoid and Cholera lines=1
+32 196 256 15	text=For vaccines that are missing from the list. lines=1
+34 240 123 18	text=Add own vaccine lines=1
+145 74 112 20	text=Own vaccines lines=1
+32 172 338 20	text=Reiseimpfung lines=1
+32 225 107 18	text=Doses in series lines=1
+343 224 10 20	text=2 lines=1
+32 285 92 18	text=Booster after lines=1
+296 284 57 20	text=3 years lines=1
+16 348 370 15	text=Protects against lines=1
+68 392 55 18	text=Cholera lines=1
+68 452 57 18	text=Typhoid lines=1
+68 512 157 18	text=Chickenpox (varicella) lines=1
+68 572 68 18	text=COVID-19 lines=1
+68 632 55 18	text=Dengue lines=1
+68 692 73 18	text=Diphtheria lines=1
+68 752 77 18	text=Hepatitis A lines=1
+68 812 77 18	text=Hepatitis B lines=1
+68 872 221 18	text=Hib (Haemophilus influenzae b) lines=1
+68 932 200 18	text=HPV (human papillomavirus) lines=1
+68 992 98 18	text=Influenza (flu) lines=1
+68 1052 158 18	text=Japanese encephalitis lines=1
+68 1112 59 18	text=Measles lines=1
+68 1172 161 18	text=Meningococcus ACWY lines=1
+68 1232 126 18	text=Meningococcus B lines=1
+68 1292 52 18	text=Mumps lines=1
+68 1352 108 18	text=Pneumococcus lines=1
+68 1412 35 18	text=Polio lines=1
+68 1472 47 18	text=Rabies lines=1
+68 1532 66 18	text=Rotavirus lines=1
+68 1592 30 18	text=RSV lines=1
+68 1652 52 18	text=Rubella lines=1
+68 1712 172 18	text=Shingles (herpes zoster) lines=1
+68 1772 56 18	text=Tetanus lines=1
+68 1832 209 18	text=Tick-borne encephalitis (TBE) lines=1
+68 1892 90 18	text=Tuberculosis lines=1
+68 1952 199 18	text=Whooping cough (pertussis) lines=1
+68 2012 86 18	text=Yellow fever lines=1
+32 2059 250 15	text=Choose every disease it protects against. lines=1
+134 90 134 20	text=Edit own vaccine lines=1
+# germanLargestFont
+0 0 402 874	id=vaccinations.custom role=other
+32 136 338 103	id=vaccinations.custom.row role=button label=Reiseimpfung, Typhus und Cholera actionable=True actions=['Löschen', 'Bearbeiten']
+32 255 338 64	role=staticText label=Für Impfstoffe, die in der Liste fehlen.
+16 336 370 44	id=vaccinations.custom.add role=button label=Eigenen Impfstoff anlegen actionable=True
+131 74 139 20	role=staticText label=Eigene Impfstoffe heading=True
+16 62 44 44	id=BackButton role=button label=Zurück actionable=True
+0 62 402 812	id=vaccinations.custom.sheet role=other
+32 183 338 35	id=vaccinations.custom.field.name role=textField value=Reiseimpfung actionable=True
+32 233 172 32	role=staticText label=Dosen in Serie
+32 270 44 32	role=button label=Dosen in Serie value=2 actionable=True
+32 318 220 32	role=staticText label=Auffrischung nach
+32 354 120 32	role=button label=Auffrischung nach value=3 Jahre actionable=True
+16 419 370 30	role=staticText label=Schützt vor heading=True
+32 464 338 44	role=button label=Cholera actionable=True selected=True
+32 524 338 44	role=button label=Typhus actionable=True selected=True
+32 584 338 44	role=button label=COVID-19 actionable=True
+32 644 338 44	role=button label=Dengue actionable=True
+32 704 338 44	role=button label=Diphtherie actionable=True
+32 764 338 68	role=button label=FSME (Frühsommer-Meningoenzephalitis) actionable=True
+32 849 338 44	role=button label=Gelbfieber actionable=True
+32 909 338 44	role=button label=Grippe (Influenza) actionable=True
+32 969 338 68	role=button label=Gürtelrose (Herpes zoster) actionable=True
+32 1053 338 44	role=button label=Hepatitis A actionable=True
+32 1113 338 44	role=button label=Hepatitis B actionable=True
+32 1173 338 68	role=button label=Hib (Haemophilus influenzae b) actionable=True
+32 1257 338 68	role=button label=HPV (Humane Papillomviren) actionable=True
+32 1342 338 68	role=button label=Japanische Enzephalitis actionable=True
+32 1426 338 68	role=button label=Keuchhusten (Pertussis) actionable=True
+32 1510 338 44	role=button label=Masern actionable=True
+32 1570 338 44	role=button label=Meningokokken ACWY actionable=True
+32 1630 338 44	role=button label=Meningokokken B actionable=True
+32 1690 338 44	role=button label=Mumps actionable=True
+32 1750 338 44	role=button label=Pneumokokken actionable=True
+32 1810 338 44	role=button label=Polio (Kinderlähmung) actionable=True
+32 1870 338 44	role=button label=Rotaviren actionable=True
+32 1930 338 44	role=button label=Röteln actionable=True
+32 1990 338 44	role=button label=RSV actionable=True
+32 2050 338 68	role=button label=Tetanus (Wundstarrkrampf) actionable=True
+32 2135 338 44	role=button label=Tollwut actionable=True
+32 2195 338 44	role=button label=Tuberkulose actionable=True
+32 2255 338 68	role=button label=Windpocken (Varizellen) actionable=True
+32 2339 338 64	role=staticText label=Alle Krankheiten wählen, vor denen er schützt.
+86 90 230 20	role=staticText label=Eigenen Impfstoff bearbeiten heading=True
+16 78 44 44	id=hl.sheet.close role=button label=Abbrechen actionable=True
+342 78 44 44	id=hl.sheet.confirm role=button label=Speichern actionable=True
+32 176 164 32	text=Reiseimpfung lines=1
+32 211 207 29	text=Typhus und Cholera lines=1
+32 255 338 64	text=Für Impfstoffe, die in der Liste fehlen. lines=2
+47 342 320 32	text=Eigenen Impfstoff anlegen lines=1
+131 74 139 20	text=Eigene Impfstoffe lines=1
+32 183 338 35	text=Reiseimpfung lines=1
+32 233 172 32	text=Dosen in Serie lines=1
+32 270 16 32	text=2 lines=1
+32 318 220 32	text=Auffrischung nach lines=1
+32 354 92 32	text=3 Jahre lines=1
+16 419 370 30	text=Schützt vor lines=1
+84 470 93 32	text=Cholera lines=1
+84 530 87 32	text=Typhus lines=1
+84 590 119 32	text=COVID-19 lines=1
+84 650 94 32	text=Dengue lines=1
+84 710 124 32	text=Diphtherie lines=1
+84 764 286 68	text=FSME (Frühsommer-Meningoenzephalitis) lines=2
+84 855 125 32	text=Gelbfieber lines=1
+84 915 213 32	text=Grippe (Influenza) lines=1
+84 969 286 68	text=Gürtelrose (Herpes zoster) lines=2
+84 1059 131 32	text=Hepatitis A lines=1
+84 1119 130 32	text=Hepatitis B lines=1
+84 1173 286 68	text=Hib (Haemophilus influenzae b) lines=2
+84 1257 286 68	text=HPV (Humane Papillomviren) lines=2
+84 1342 286 68	text=Japanische Enzephalitis lines=2
+84 1426 286 68	text=Keuchhusten (Pertussis) lines=2
+84 1516 90 32	text=Masern lines=1
+84 1576 277 32	text=Meningokokken ACWY lines=1
+84 1636 215 32	text=Meningokokken B lines=1
+84 1696 90 32	text=Mumps lines=1
+84 1756 185 32	text=Pneumokokken lines=1
+84 1816 264 32	text=Polio (Kinderlähmung) lines=1
+84 1876 113 32	text=Rotaviren lines=1
+84 1936 76 32	text=Röteln lines=1
+84 1996 52 32	text=RSV lines=1
+84 2050 286 68	text=Tetanus (Wundstarrkrampf) lines=2
+84 2141 86 32	text=Tollwut lines=1
+84 2201 147 32	text=Tuberkulose lines=1
+84 2255 286 68	text=Windpocken (Varizellen) lines=2
+32 2339 338 64	text=Alle Krankheiten wählen, vor denen er schützt. lines=2
+86 90 230 20	text=Eigenen Impfstoff bearbeiten lines=1
+# germanLight
+0 0 402 874	id=vaccinations.custom role=other
+32 136 338 44	id=vaccinations.custom.row role=button label=Reiseimpfung, Typhus und Cholera actionable=True actions=['Löschen', 'Bearbeiten']
+32 196 225 15	role=staticText label=Für Impfstoffe, die in der Liste fehlen.
+16 227 370 44	id=vaccinations.custom.add role=button label=Eigenen Impfstoff anlegen actionable=True
+131 74 139 20	role=staticText label=Eigene Impfstoffe heading=True
+16 62 44 44	id=BackButton role=button label=Zurück actionable=True
+0 62 402 812	id=vaccinations.custom.sheet role=other
+32 172 338 20	id=vaccinations.custom.field.name role=textField value=Reiseimpfung actionable=True
+32 225 102 18	role=staticText label=Dosen in Serie
+343 224 27 20	role=button label=Dosen in Serie value=2 actionable=True
+32 285 130 18	role=staticText label=Auffrischung nach
+295 284 75 20	role=button label=Auffrischung nach value=3 Jahre actionable=True
+16 348 370 15	role=staticText label=Schützt vor heading=True
+32 379 338 44	role=button label=Cholera actionable=True selected=True
+32 439 338 44	role=button label=Typhus actionable=True selected=True
+32 499 338 44	role=button label=COVID-19 actionable=True
+32 559 338 44	role=button label=Dengue actionable=True
+32 619 338 44	role=button label=Diphtherie actionable=True
+32 679 338 44	role=button label=FSME (Frühsommer-Meningoenzephalitis) actionable=True
+32 739 338 44	role=button label=Gelbfieber actionable=True
+32 799 338 44	role=button label=Grippe (Influenza) actionable=True
+32 859 338 44	role=button label=Gürtelrose (Herpes zoster) actionable=True
+32 919 338 44	role=button label=Hepatitis A actionable=True
+32 979 338 44	role=button label=Hepatitis B actionable=True
+32 1039 338 44	role=button label=Hib (Haemophilus influenzae b) actionable=True
+32 1099 338 44	role=button label=HPV (Humane Papillomviren) actionable=True
+32 1159 338 44	role=button label=Japanische Enzephalitis actionable=True
+32 1219 338 44	role=button label=Keuchhusten (Pertussis) actionable=True
+32 1279 338 44	role=button label=Masern actionable=True
+32 1339 338 44	role=button label=Meningokokken ACWY actionable=True
+32 1399 338 44	role=button label=Meningokokken B actionable=True
+32 1459 338 44	role=button label=Mumps actionable=True
+32 1519 338 44	role=button label=Pneumokokken actionable=True
+32 1579 338 44	role=button label=Polio (Kinderlähmung) actionable=True
+32 1639 338 44	role=button label=Rotaviren actionable=True
+32 1699 338 44	role=button label=Röteln actionable=True
+32 1759 338 44	role=button label=RSV actionable=True
+32 1819 338 44	role=button label=Tetanus (Wundstarrkrampf) actionable=True
+32 1879 338 44	role=button label=Tollwut actionable=True
+32 1939 338 44	role=button label=Tuberkulose actionable=True
+32 1999 338 44	role=button label=Windpocken (Varizellen) actionable=True
+32 2059 281 15	role=staticText label=Alle Krankheiten wählen, vor denen er schützt.
+86 90 230 20	role=staticText label=Eigenen Impfstoff bearbeiten heading=True
+16 78 44 44	id=hl.sheet.close role=button label=Abbrechen actionable=True
+342 78 44 44	id=hl.sheet.confirm role=button label=Speichern actionable=True
+70 141 97 18	text=Reiseimpfung lines=1
+70 161 114 14	text=Typhus und Cholera lines=1
+32 196 225 15	text=Für Impfstoffe, die in der Liste fehlen. lines=1
+34 240 188 18	text=Eigenen Impfstoff anlegen lines=1
+131 74 139 20	text=Eigene Impfstoffe lines=1
+32 172 338 20	text=Reiseimpfung lines=1
+32 225 102 18	text=Dosen in Serie lines=1
+343 224 10 20	text=2 lines=1
+32 285 130 18	text=Auffrischung nach lines=1
+295 284 58 20	text=3 Jahre lines=1
+16 348 370 15	text=Schützt vor lines=1
+68 392 55 18	text=Cholera lines=1
+68 452 52 18	text=Typhus lines=1
+68 512 68 18	text=COVID-19 lines=1
+68 572 55 18	text=Dengue lines=1
+68 632 73 18	text=Diphtherie lines=1
+68 692 296 18	text=FSME (Frühsommer-Meningoenzephalitis) lines=1
+68 752 75 18	text=Gelbfieber lines=1
+68 812 128 18	text=Grippe (Influenza) lines=1
+68 872 188 18	text=Gürtelrose (Herpes zoster) lines=1
+68 932 77 18	text=Hepatitis A lines=1
+68 992 77 18	text=Hepatitis B lines=1
+68 1052 221 18	text=Hib (Haemophilus influenzae b) lines=1
+68 1112 203 18	text=HPV (Humane Papillomviren) lines=1
+68 1172 169 18	text=Japanische Enzephalitis lines=1
+68 1232 172 18	text=Keuchhusten (Pertussis) lines=1
+68 1292 53 18	text=Masern lines=1
+68 1352 161 18	text=Meningokokken ACWY lines=1
+68 1412 125 18	text=Meningokokken B lines=1
+68 1472 52 18	text=Mumps lines=1
+68 1532 108 18	text=Pneumokokken lines=1
+68 1592 156 18	text=Polio (Kinderlähmung) lines=1
+68 1652 67 18	text=Rotaviren lines=1
+68 1712 44 18	text=Röteln lines=1
+68 1772 30 18	text=RSV lines=1
+68 1832 195 18	text=Tetanus (Wundstarrkrampf) lines=1
+68 1892 51 18	text=Tollwut lines=1
+68 1952 87 18	text=Tuberkulose lines=1
+68 2012 172 18	text=Windpocken (Varizellen) lines=1
+32 2059 281 15	text=Alle Krankheiten wählen, vor denen er schützt. lines=1
+86 90 230 20	text=Eigenen Impfstoff bearbeiten lines=1
+# koreanLight
+0 0 402 874	id=vaccinations.custom role=other
+32 136 338 44	id=vaccinations.custom.row role=button label=Reiseimpfung, 장티푸스 및 콜레라 actionable=True actions=['삭제', '편집']
+32 196 189 19	role=staticText label=목록에 없는 백신을 위한 곳이에요.
+16 231 370 44	id=vaccinations.custom.add role=button label=백신 직접 추가 actionable=True
+142 71 118 25	role=staticText label=직접 추가한 백신 heading=True
+16 62 44 44	id=BackButton role=button label=뒤로 actionable=True
+0 62 402 812	id=vaccinations.custom.sheet role=other
+32 174 338 20	id=vaccinations.custom.field.name role=textField value=Reiseimpfung actionable=True
+32 223 77 22	role=staticText label=총 접종 횟수
+343 224 27 20	role=button label=총 접종 횟수 value=2 actionable=True
+32 283 91 22	role=staticText label=추가 접종 간격
+327 282 43 25	role=button label=추가 접종 간격 value=3년 actionable=True
+16 348 370 19	role=staticText label=예방 대상 heading=True
+32 383 338 44	role=button label=장티푸스 actionable=True selected=True
+32 443 338 44	role=button label=콜레라 actionable=True selected=True
+32 503 338 44	role=button label=A형간염 actionable=True
+32 563 338 44	role=button label=B형간염 actionable=True
+32 623 338 44	role=button label=Hib(b형 헤모필루스 인플루엔자) actionable=True
+32 683 338 44	role=button label=HPV(사람유두종바이러스) actionable=True
+32 743 338 44	role=button label=RSV(호흡기세포융합바이러스) actionable=True
+32 803 338 44	role=button label=결핵 actionable=True
+32 863 338 44	role=button label=광견병 actionable=True
+32 923 338 44	role=button label=대상포진 actionable=True
+32 983 338 44	role=button label=뎅기열 actionable=True
+32 1043 338 44	role=button label=디프테리아 actionable=True
+32 1103 338 44	role=button label=로타바이러스 actionable=True
+32 1163 338 44	role=button label=백일해 actionable=True
+32 1223 338 44	role=button label=수두 actionable=True
+32 1283 338 44	role=button label=수막구균 ACWY actionable=True
+32 1343 338 44	role=button label=수막구균 B actionable=True
+32 1403 338 44	role=button label=유행성이하선염 actionable=True
+32 1463 338 44	role=button label=인플루엔자(독감) actionable=True
+32 1523 338 44	role=button label=일본뇌염 actionable=True
+32 1583 338 44	role=button label=진드기매개뇌염(TBE) actionable=True
+32 1643 338 44	role=button label=코로나19 actionable=True
+32 1703 338 44	role=button label=파상풍 actionable=True
+32 1763 338 44	role=button label=폐렴구균 actionable=True
+32 1823 338 44	role=button label=폴리오(소아마비) actionable=True
+32 1883 338 44	role=button label=풍진 actionable=True
+32 1943 338 44	role=button label=홍역 actionable=True
+32 2003 338 44	role=button label=황열 actionable=True
+32 2063 189 19	role=staticText label=예방하는 질병을 모두 골라 주세요.
+124 87 153 25	role=staticText label=직접 추가한 백신 수정 heading=True
+16 78 44 44	id=hl.sheet.close role=button label=취소 actionable=True
+342 78 44 44	id=hl.sheet.confirm role=button label=저장 actionable=True
+70 139 97 18	text=Reiseimpfung lines=1
+70 159 97 18	text=장티푸스 및 콜레라 lines=1
+32 196 189 19	text=목록에 없는 백신을 위한 곳이에요. lines=1
+34 242 91 22	text=백신 직접 추가 lines=1
+142 71 118 25	text=직접 추가한 백신 lines=1
+32 174 338 20	text=Reiseimpfung lines=1
+32 223 77 22	text=총 접종 횟수 lines=1
+343 224 10 20	text=2 lines=1
+32 283 91 22	text=추가 접종 간격 lines=1
+327 282 26 25	text=3년 lines=1
+16 348 370 19	text=예방 대상 lines=1
+68 394 55 22	text=장티푸스 lines=1
+68 454 42 22	text=콜레라 lines=1
+68 514 52 22	text=A형간염 lines=1
+68 574 51 22	text=B형간염 lines=1
+68 634 203 22	text=Hib(b형 헤모필루스 인플루엔자) lines=1
+68 694 165 22	text=HPV(사람유두종바이러스) lines=1
+68 754 191 22	text=RSV(호흡기세포융합바이러스) lines=1
+68 814 28 22	text=결핵 lines=1
+68 874 42 22	text=광견병 lines=1
+68 934 55 22	text=대상포진 lines=1
+68 994 42 22	text=뎅기열 lines=1
+68 1054 69 22	text=디프테리아 lines=1
+68 1114 83 22	text=로타바이러스 lines=1
+68 1174 42 22	text=백일해 lines=1
+68 1234 28 22	text=수두 lines=1
+68 1294 105 22	text=수막구균 ACWY lines=1
+68 1354 69 22	text=수막구균 B lines=1
+68 1414 97 22	text=유행성이하선염 lines=1
+68 1474 107 22	text=인플루엔자(독감) lines=1
+68 1534 55 22	text=일본뇌염 lines=1
+68 1594 135 22	text=진드기매개뇌염(TBE) lines=1
+68 1654 57 22	text=코로나19 lines=1
+68 1714 42 22	text=파상풍 lines=1
+68 1774 55 22	text=폐렴구균 lines=1
+68 1834 107 22	text=폴리오(소아마비) lines=1
+68 1894 28 22	text=풍진 lines=1
+68 1954 28 22	text=홍역 lines=1
+68 2014 28 22	text=황열 lines=1
+32 2063 189 19	text=예방하는 질병을 모두 골라 주세요. lines=1
+124 87 153 25	text=직접 추가한 백신 수정 lines=1

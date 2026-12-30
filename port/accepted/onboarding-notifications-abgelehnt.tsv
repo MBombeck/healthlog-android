@@ -1,64 +1,64 @@
 # englishDark
-20 266 226 33	role=staticText label=Enable reminders
-20 311 362 42	role=staticText label=HealthLog can remind you of your medications. You can change this in Settings at any time.
-32 386 338 34	role=staticText label=Medication reminders, Banner at the scheduled time
-20 598 362 30	id=onboarding.notifications.denied role=staticText label=Notifications are off. Without them there are no medication reminders.
-20 636 362 56	id=onboarding.notifications.openSettings role=button label=Open Settings actionable=True
-20 700 362 56	id=onboarding.notifications.continue role=button label=Continue actionable=True
-20 764 362 44	id=onboarding.notifications.skip role=button label=Later actionable=True
-20 266 226 33	text=Enable reminders lines=1
-20 311 362 42	text=HealthLog can remind you of your medications. You can change this in Settings at any time. lines=2
-70 386 154 18	text=Medication reminders lines=1
-70 406 165 14	text=Banner at the scheduled time lines=1
-20 598 362 30	text=Notifications are off. Without them there are no medication reminders. lines=2
-153 652 130 24	text=Open Settings lines=1
-159 716 84 24	text=Continue lines=1
-183 777 37 18	text=Later lines=1
+20 144 275 41	role=staticText label=Enable reminders heading=True
+20 197 362 42	role=staticText label=HealthLog can remind you of your medications. You can change this in Settings at any time.
+32 271 338 34	role=staticText label=Medication reminders, Banner at the scheduled time
+16 622 370 30	id=onboarding.notifications.denied role=staticText label=Notifications are off. Without them there are no medication reminders.
+16 660 370 56	id=onboarding.notifications.openSettings role=button label=Open Settings actionable=True
+16 724 370 56	id=onboarding.notifications.continue role=button label=Continue actionable=True
+16 788 370 44	id=onboarding.notifications.skip role=button label=Later actionable=True
+20 144 275 41	text=Enable reminders lines=1
+20 197 362 42	text=HealthLog can remind you of your medications. You can change this in Settings at any time. lines=2
+70 271 154 18	text=Medication reminders lines=1
+70 291 165 14	text=Banner at the scheduled time lines=1
+16 622 370 30	text=Notifications are off. Without them there are no medication reminders. lines=2
+153 676 130 24	text=Open Settings lines=1
+159 740 84 24	text=Continue lines=1
+183 801 37 18	text=Later lines=1
 # germanLargestFont
-20 120 362 90	role=staticText label=Erinnerungen aktivieren
-20 222 362 148	role=staticText label=HealthLog kann dich an deine Medikamente erinnern. Du kannst das jederzeit in den Einstellungen ändern.
-32 402 338 131	role=staticText label=Medikamenten-Erinnerung, Banner zur eingestellten Zeit
-20 535 362 93	id=onboarding.notifications.denied role=staticText label=Mitteilungen sind aus. Ohne sie gibt es keine Medikamenten-Erinnerungen.
-20 636 362 56	id=onboarding.notifications.openSettings role=button label=Einstellungen öffnen actionable=True
-20 700 362 56	id=onboarding.notifications.continue role=button label=Weiter actionable=True
-20 764 362 44	id=onboarding.notifications.skip role=button label=Später actionable=True
-20 120 362 90	text=Erinnerungen aktivieren lines=2
-20 222 362 148	text=HealthLog kann dich an deine Medikamente erinnern. Du kannst das jederzeit in den Einstellungen ändern. lines=4
-91 402 279 68	text=Medikamenten-Erinnerung lines=2
-91 472 279 61	text=Banner zur eingestellten Zeit lines=2
-20 535 362 93	text=Mitteilungen sind aus. Ohne sie gibt es keine Medikamenten-Erinnerungen. lines=3
-45 644 313 41	text=Einstellungen öffnen lines=1
-151 708 100 41	text=Weiter lines=1
-160 770 81 32	text=Später lines=1
+20 144 362 100	role=staticText label=Erinnerungen aktivieren heading=True
+20 256 362 148	role=staticText label=HealthLog kann dich an deine Medikamente erinnern. Du kannst das jederzeit in den Einstellungen ändern.
+32 436 338 131	role=staticText label=Medikamenten-Erinnerung, Banner zur eingestellten Zeit
+16 559 370 93	id=onboarding.notifications.denied role=staticText label=Mitteilungen sind aus. Ohne sie gibt es keine Medikamenten-Erinnerungen.
+16 660 370 56	id=onboarding.notifications.openSettings role=button label=Einstellungen öffnen actionable=True
+16 724 370 56	id=onboarding.notifications.continue role=button label=Weiter actionable=True
+16 788 370 44	id=onboarding.notifications.skip role=button label=Später actionable=True
+20 144 362 100	text=Erinnerungen aktivieren lines=2
+20 256 362 148	text=HealthLog kann dich an deine Medikamente erinnern. Du kannst das jederzeit in den Einstellungen ändern. lines=4
+91 436 279 68	text=Medikamenten-Erinnerung lines=2
+91 506 279 61	text=Banner zur eingestellten Zeit lines=2
+16 559 370 93	text=Mitteilungen sind aus. Ohne sie gibt es keine Medikamenten-Erinnerungen. lines=3
+45 668 313 41	text=Einstellungen öffnen lines=1
+151 732 100 41	text=Weiter lines=1
+160 794 81 32	text=Später lines=1
 # germanLight
-20 255 311 33	role=staticText label=Erinnerungen aktivieren
-20 300 362 64	role=staticText label=HealthLog kann dich an deine Medikamente erinnern. Du kannst das jederzeit in den Einstellungen ändern.
-32 397 338 34	role=staticText label=Medikamenten-Erinnerung, Banner zur eingestellten Zeit
-20 598 362 30	id=onboarding.notifications.denied role=staticText label=Mitteilungen sind aus. Ohne sie gibt es keine Medikamenten-Erinnerungen.
-20 636 362 56	id=onboarding.notifications.openSettings role=button label=Einstellungen öffnen actionable=True
-20 700 362 56	id=onboarding.notifications.continue role=button label=Weiter actionable=True
-20 764 362 44	id=onboarding.notifications.skip role=button label=Später actionable=True
-20 255 311 33	text=Erinnerungen aktivieren lines=1
-20 300 362 64	text=HealthLog kann dich an deine Medikamente erinnern. Du kannst das jederzeit in den Einstellungen ändern. lines=3
-70 397 188 18	text=Medikamenten-Erinnerung lines=1
-70 417 161 14	text=Banner zur eingestellten Zeit lines=1
-20 598 362 30	text=Mitteilungen sind aus. Ohne sie gibt es keine Medikamenten-Erinnerungen. lines=2
-124 652 189 24	text=Einstellungen öffnen lines=1
-171 716 60 24	text=Weiter lines=1
-178 777 47 18	text=Später lines=1
+20 144 362 82	role=staticText label=Erinnerungen aktivieren heading=True
+20 238 362 64	role=staticText label=HealthLog kann dich an deine Medikamente erinnern. Du kannst das jederzeit in den Einstellungen ändern.
+32 334 338 34	role=staticText label=Medikamenten-Erinnerung, Banner zur eingestellten Zeit
+16 622 370 30	id=onboarding.notifications.denied role=staticText label=Mitteilungen sind aus. Ohne sie gibt es keine Medikamenten-Erinnerungen.
+16 660 370 56	id=onboarding.notifications.openSettings role=button label=Einstellungen öffnen actionable=True
+16 724 370 56	id=onboarding.notifications.continue role=button label=Weiter actionable=True
+16 788 370 44	id=onboarding.notifications.skip role=button label=Später actionable=True
+20 144 362 82	text=Erinnerungen aktivieren lines=2
+20 238 362 64	text=HealthLog kann dich an deine Medikamente erinnern. Du kannst das jederzeit in den Einstellungen ändern. lines=3
+70 334 188 18	text=Medikamenten-Erinnerung lines=1
+70 354 161 14	text=Banner zur eingestellten Zeit lines=1
+16 622 370 30	text=Mitteilungen sind aus. Ohne sie gibt es keine Medikamenten-Erinnerungen. lines=2
+124 676 189 24	text=Einstellungen öffnen lines=1
+171 740 60 24	text=Weiter lines=1
+178 801 47 18	text=Später lines=1
 # koreanLight
-20 262 111 41	role=staticText label=알림 켜기
-20 315 362 47	role=staticText label=HealthLog가 약 복용을 알려 드릴 수 있어요. 설정에서 언제든지 바꿀 수 있어요.
-32 394 338 42	role=staticText label=복약 알림, 예정된 시간에 배너로 알려 드려요
-42 610 318 18	id=onboarding.notifications.denied role=staticText label=알림이 꺼져 있어요. 알림이 없으면 복용 알림도 받을 수 없어요.
-20 636 362 56	id=onboarding.notifications.openSettings role=button label=설정 열기 actionable=True
-20 700 362 56	id=onboarding.notifications.continue role=button label=계속 actionable=True
-20 764 362 44	id=onboarding.notifications.skip role=button label=나중에 actionable=True
-20 262 111 41	text=알림 켜기 lines=1
-20 315 362 47	text=HealthLog가 약 복용을 알려 드릴 수 있어요. 설정에서 언제든지 바꿀 수 있어요. lines=2
-70 394 59 22	text=복약 알림 lines=1
-70 418 171 18	text=예정된 시간에 배너로 알려 드려요 lines=1
-42 610 318 18	text=알림이 꺼져 있어요. 알림이 없으면 복용 알림도 받을 수 없어요. lines=1
-179 649 79 30	text=설정 열기 lines=1
-182 713 37 30	text=계속 lines=1
-180 775 42 22	text=나중에 lines=1
+20 144 135 50	role=staticText label=알림 켜기 heading=True
+20 207 362 47	role=staticText label=HealthLog가 약 복용을 알려 드릴 수 있어요. 설정에서 언제든지 바꿀 수 있어요.
+32 286 338 42	role=staticText label=복약 알림, 예정된 시간에 배너로 알려 드려요
+42 634 318 18	id=onboarding.notifications.denied role=staticText label=알림이 꺼져 있어요. 알림이 없으면 복용 알림도 받을 수 없어요.
+16 660 370 56	id=onboarding.notifications.openSettings role=button label=설정 열기 actionable=True
+16 724 370 56	id=onboarding.notifications.continue role=button label=계속 actionable=True
+16 788 370 44	id=onboarding.notifications.skip role=button label=나중에 actionable=True
+20 144 135 50	text=알림 켜기 lines=1
+20 207 362 47	text=HealthLog가 약 복용을 알려 드릴 수 있어요. 설정에서 언제든지 바꿀 수 있어요. lines=2
+70 286 59 22	text=복약 알림 lines=1
+70 310 171 18	text=예정된 시간에 배너로 알려 드려요 lines=1
+42 634 318 18	text=알림이 꺼져 있어요. 알림이 없으면 복용 알림도 받을 수 없어요. lines=1
+179 673 79 30	text=설정 열기 lines=1
+182 737 37 30	text=계속 lines=1
+180 799 42 22	text=나중에 lines=1

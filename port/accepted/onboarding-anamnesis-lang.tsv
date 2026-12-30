@@ -1,92 +1,92 @@
 # englishDark
-20 145 218 33	role=staticText label=Tell us about you
-20 187 362 64	role=staticText label=Optional. This helps the assistant understand your context. You can change or skip it anytime in Settings.
-65 287 84 20	role=staticText label=Your goals
-36 316 330 86	id=onboarding.anamnesis.goals role=textField label=What do you want to track? (e.g. blood pressure, sleep, weight) value=Zeile 1\nZeile 2\nZeile 3\nZeile 4\nZeile 5\nZeile 6\nZeile 7\nZeile 8\nZeile 9 actionable=True
-67 450 150 20	role=staticText label=Chronic conditions
-36 478 330 20	id=onboarding.anamnesis.conditions role=textField label=Existing diagnoses or conditions value=Hypertension actionable=True
-66 547 187 20	role=staticText label=Allergies & intolerances
-36 576 330 20	id=onboarding.anamnesis.allergies role=textField label=Allergies or intolerances value=Penicillin actionable=True
-20 629 362 30	role=staticText label=Sent to your HealthLog server, stored encrypted, and shared with the assistant.
+20 145 264 41	role=staticText label=Tell us about you heading=True
+20 194 362 64	role=staticText label=Optional. This helps the assistant understand your context. You can change or skip it anytime in Settings.
+65 295 84 20	role=staticText label=Your goals
+36 323 330 86	id=onboarding.anamnesis.goals role=textField label=What do you want to track? (e.g. blood pressure, sleep, weight) value=Zeile 1\nZeile 2\nZeile 3\nZeile 4\nZeile 5\nZeile 6\nZeile 7\nZeile 8\nZeile 9 actionable=True
+67 457 150 20	role=staticText label=Chronic conditions
+36 486 330 20	id=onboarding.anamnesis.conditions role=textField label=Existing diagnoses or conditions value=Hypertension actionable=True
+66 555 187 20	role=staticText label=Allergies & intolerances
+36 584 330 20	id=onboarding.anamnesis.allergies role=textField label=Allergies or intolerances value=Penicillin actionable=True
+20 636 362 30	role=staticText label=Sent to your HealthLog server, stored encrypted, and shared with the assistant.
 16 724 370 56	id=onboarding.anamnesis.continue role=button label=Continue actionable=True
 16 788 370 44	id=onboarding.anamnesis.skip role=button label=Later actionable=True
-20 145 218 33	text=Tell us about you lines=1
-20 187 362 64	text=Optional. This helps the assistant understand your context. You can change or skip it anytime in Settings. lines=3
-65 287 84 20	text=Your goals lines=1
-36 316 330 86	text=Zeile 1\nZeile 2\nZeile 3\nZeile 4\nZeile 5\nZeile 6\nZeile 7\nZeile 8\nZeile 9 lines=9
-67 450 150 20	text=Chronic conditions lines=1
-36 478 330 20	text=Hypertension lines=1
-66 547 187 20	text=Allergies & intolerances lines=1
-36 576 330 20	text=Penicillin lines=1
-20 629 362 30	text=Sent to your HealthLog server, stored encrypted, and shared with the assistant. lines=2
+20 145 264 41	text=Tell us about you lines=1
+20 194 362 64	text=Optional. This helps the assistant understand your context. You can change or skip it anytime in Settings. lines=3
+65 295 84 20	text=Your goals lines=1
+36 323 330 86	text=Zeile 1\nZeile 2\nZeile 3\nZeile 4\nZeile 5\nZeile 6\nZeile 7\nZeile 8\nZeile 9 lines=9
+67 457 150 20	text=Chronic conditions lines=1
+36 486 330 20	text=Hypertension lines=1
+66 555 187 20	text=Allergies & intolerances lines=1
+36 584 330 20	text=Penicillin lines=1
+20 636 362 30	text=Sent to your HealthLog server, stored encrypted, and shared with the assistant. lines=2
 159 740 84 24	text=Continue lines=1
 183 801 37 18	text=Later lines=1
 # germanLargestFont
-20 145 305 45	role=staticText label=Erzähl uns von dir
-20 198 362 223	role=staticText label=Optional. Diese Angaben helfen dem Assistenten, dich besser einzuordnen. Du kannst sie jederzeit in den Einstellungen ändern oder überspringen.
-65 457 145 35	role=staticText label=Deine Ziele
-36 500 330 148	id=onboarding.anamnesis.goals role=textField label=Was möchtest du verfolgen? (z. B. Blutdruck, Schlaf, Gewicht) value=Zeile 1\nZeile 2\nZeile 3\nZeile 4\nZeile 5\nZeile 6\nZeile 7\nZeile 8\nZeile 9 actionable=True
-67 695 299 72	role=staticText label=Chronische Erkrankungen
-36 776 330 35	id=onboarding.anamnesis.conditions role=textField label=Bestehende Diagnosen oder Erkrankungen value=Hypertension actionable=True
-66 858 300 72	role=staticText label=Allergien & Unverträglichkeiten
-36 939 330 35	id=onboarding.anamnesis.allergies role=textField label=Allergien oder Unverträglichkeiten value=Penicillin actionable=True
-20 1005 362 125	role=staticText label=Wird an deinen HealthLog-Server gesendet, verschlüsselt gespeichert und mit dem Assistenten geteilt.
+20 145 337 50	role=staticText label=Erzähl uns von dir heading=True
+20 203 362 223	role=staticText label=Optional. Diese Angaben helfen dem Assistenten, dich besser einzuordnen. Du kannst sie jederzeit in den Einstellungen ändern oder überspringen.
+65 462 145 35	role=staticText label=Deine Ziele
+36 505 330 148	id=onboarding.anamnesis.goals role=textField label=Was möchtest du verfolgen? (z. B. Blutdruck, Schlaf, Gewicht) value=Zeile 1\nZeile 2\nZeile 3\nZeile 4\nZeile 5\nZeile 6\nZeile 7\nZeile 8\nZeile 9 actionable=True
+67 700 299 72	role=staticText label=Chronische Erkrankungen
+36 781 330 35	id=onboarding.anamnesis.conditions role=textField label=Bestehende Diagnosen oder Erkrankungen value=Hypertension actionable=True
+66 863 300 72	role=staticText label=Allergien & Unverträglichkeiten
+36 944 330 35	id=onboarding.anamnesis.allergies role=textField label=Allergien oder Unverträglichkeiten value=Penicillin actionable=True
+20 1010 362 125	role=staticText label=Wird an deinen HealthLog-Server gesendet, verschlüsselt gespeichert und mit dem Assistenten geteilt.
 16 724 370 56	id=onboarding.anamnesis.continue role=button label=Weiter actionable=True
 16 788 370 44	id=onboarding.anamnesis.skip role=button label=Später actionable=True
-20 145 305 45	text=Erzähl uns von dir lines=1
-20 198 362 223	text=Optional. Diese Angaben helfen dem Assistenten, dich besser einzuordnen. Du kannst sie jederzeit in den Einstellungen ändern oder überspringen. lines=6
-65 457 145 35	text=Deine Ziele lines=1
-36 500 330 148	text=Zeile 1\nZeile 2\nZeile 3\nZeile 4\nZeile 5\nZeile 6\nZeile 7\nZeile 8\nZeile 9 lines=9
-67 695 299 72	text=Chronische Erkrankungen lines=2
-36 776 330 35	text=Hypertension lines=1
-66 858 300 72	text=Allergien & Unverträglichkeiten lines=2
-36 939 330 35	text=Penicillin lines=1
-20 1005 362 125	text=Wird an deinen HealthLog-Server gesendet, verschlüsselt gespeichert und mit dem Assistenten geteilt. lines=4
+20 145 337 50	text=Erzähl uns von dir lines=1
+20 203 362 223	text=Optional. Diese Angaben helfen dem Assistenten, dich besser einzuordnen. Du kannst sie jederzeit in den Einstellungen ändern oder überspringen. lines=6
+65 462 145 35	text=Deine Ziele lines=1
+36 505 330 148	text=Zeile 1\nZeile 2\nZeile 3\nZeile 4\nZeile 5\nZeile 6\nZeile 7\nZeile 8\nZeile 9 lines=9
+67 700 299 72	text=Chronische Erkrankungen lines=2
+36 781 330 35	text=Hypertension lines=1
+66 863 300 72	text=Allergien & Unverträglichkeiten lines=2
+36 944 330 35	text=Penicillin lines=1
+20 1010 362 125	text=Wird an deinen HealthLog-Server gesendet, verschlüsselt gespeichert und mit dem Assistenten geteilt. lines=4
 151 732 100 41	text=Weiter lines=1
 160 794 81 32	text=Später lines=1
 # germanLight
-20 145 230 33	role=staticText label=Erzähl uns von dir
-20 187 362 86	role=staticText label=Optional. Diese Angaben helfen dem Assistenten, dich besser einzuordnen. Du kannst sie jederzeit in den Einstellungen ändern oder überspringen.
-65 309 88 20	role=staticText label=Deine Ziele
-36 338 330 86	id=onboarding.anamnesis.goals role=textField label=Was möchtest du verfolgen? (z. B. Blutdruck, Schlaf, Gewicht) value=Zeile 1\nZeile 2\nZeile 3\nZeile 4\nZeile 5\nZeile 6\nZeile 7\nZeile 8\nZeile 9 actionable=True
-67 472 206 20	role=staticText label=Chronische Erkrankungen
-36 500 330 20	id=onboarding.anamnesis.conditions role=textField label=Bestehende Diagnosen oder Erkrankungen value=Hypertension actionable=True
-66 569 245 20	role=staticText label=Allergien & Unverträglichkeiten
-36 598 330 20	id=onboarding.anamnesis.allergies role=textField label=Allergien oder Unverträglichkeiten value=Penicillin actionable=True
-20 651 362 30	role=staticText label=Wird an deinen HealthLog-Server gesendet, verschlüsselt gespeichert und mit dem Assistenten geteilt.
+20 145 280 41	role=staticText label=Erzähl uns von dir heading=True
+20 194 362 86	role=staticText label=Optional. Diese Angaben helfen dem Assistenten, dich besser einzuordnen. Du kannst sie jederzeit in den Einstellungen ändern oder überspringen.
+65 317 88 20	role=staticText label=Deine Ziele
+36 345 330 86	id=onboarding.anamnesis.goals role=textField label=Was möchtest du verfolgen? (z. B. Blutdruck, Schlaf, Gewicht) value=Zeile 1\nZeile 2\nZeile 3\nZeile 4\nZeile 5\nZeile 6\nZeile 7\nZeile 8\nZeile 9 actionable=True
+67 479 206 20	role=staticText label=Chronische Erkrankungen
+36 508 330 20	id=onboarding.anamnesis.conditions role=textField label=Bestehende Diagnosen oder Erkrankungen value=Hypertension actionable=True
+66 577 245 20	role=staticText label=Allergien & Unverträglichkeiten
+36 606 330 20	id=onboarding.anamnesis.allergies role=textField label=Allergien oder Unverträglichkeiten value=Penicillin actionable=True
+20 658 362 30	role=staticText label=Wird an deinen HealthLog-Server gesendet, verschlüsselt gespeichert und mit dem Assistenten geteilt.
 16 724 370 56	id=onboarding.anamnesis.continue role=button label=Weiter actionable=True
 16 788 370 44	id=onboarding.anamnesis.skip role=button label=Später actionable=True
-20 145 230 33	text=Erzähl uns von dir lines=1
-20 187 362 86	text=Optional. Diese Angaben helfen dem Assistenten, dich besser einzuordnen. Du kannst sie jederzeit in den Einstellungen ändern oder überspringen. lines=4
-65 309 88 20	text=Deine Ziele lines=1
-36 338 330 86	text=Zeile 1\nZeile 2\nZeile 3\nZeile 4\nZeile 5\nZeile 6\nZeile 7\nZeile 8\nZeile 9 lines=9
-67 472 206 20	text=Chronische Erkrankungen lines=1
-36 500 330 20	text=Hypertension lines=1
-66 569 245 20	text=Allergien & Unverträglichkeiten lines=1
-36 598 330 20	text=Penicillin lines=1
-20 651 362 30	text=Wird an deinen HealthLog-Server gesendet, verschlüsselt gespeichert und mit dem Assistenten geteilt. lines=2
+20 145 280 41	text=Erzähl uns von dir lines=1
+20 194 362 86	text=Optional. Diese Angaben helfen dem Assistenten, dich besser einzuordnen. Du kannst sie jederzeit in den Einstellungen ändern oder überspringen. lines=4
+65 317 88 20	text=Deine Ziele lines=1
+36 345 330 86	text=Zeile 1\nZeile 2\nZeile 3\nZeile 4\nZeile 5\nZeile 6\nZeile 7\nZeile 8\nZeile 9 lines=9
+67 479 206 20	text=Chronische Erkrankungen lines=1
+36 508 330 20	text=Hypertension lines=1
+66 577 245 20	text=Allergien & Unverträglichkeiten lines=1
+36 606 330 20	text=Penicillin lines=1
+20 658 362 30	text=Wird an deinen HealthLog-Server gesendet, verschlüsselt gespeichert und mit dem Assistenten geteilt. lines=2
 171 740 60 24	text=Weiter lines=1
 178 801 47 18	text=Später lines=1
 # koreanLight
-20 145 253 41	role=staticText label=나에 대해 알려 주세요
-20 195 362 69	role=staticText label=선택 사항이에요. 어시스턴트가 내 상황을 이해하는 데 도움이 돼요. 설정에서 언제든 바꾸거나 건너뛸 수 있어요.
-65 300 51 25	role=staticText label=내 목표
-36 333 330 86	id=onboarding.anamnesis.goals role=textField label=무엇을 기록하고 싶으세요? (예: 혈압, 수면, 체중) value=Zeile 1\nZeile 2\nZeile 3\nZeile 4\nZeile 5\nZeile 6\nZeile 7\nZeile 8\nZeile 9 actionable=True
-67 467 67 25	role=staticText label=만성 질환
-36 500 330 20	id=onboarding.anamnesis.conditions role=textField label=기존 진단이나 질환 value=Hypertension actionable=True
-66 568 134 25	role=staticText label=알레르기 및 불내성
-36 601 330 20	id=onboarding.anamnesis.allergies role=textField label=알레르기나 불내성 value=Penicillin actionable=True
-20 654 354 18	role=staticText label=HealthLog 서버로 전송되어 암호화 저장되며, 어시스턴트와 공유돼요.
+20 145 308 50	role=staticText label=나에 대해 알려 주세요 heading=True
+20 204 362 69	role=staticText label=선택 사항이에요. 어시스턴트가 내 상황을 이해하는 데 도움이 돼요. 설정에서 언제든 바꾸거나 건너뛸 수 있어요.
+65 309 51 25	role=staticText label=내 목표
+36 342 330 86	id=onboarding.anamnesis.goals role=textField label=무엇을 기록하고 싶으세요? (예: 혈압, 수면, 체중) value=Zeile 1\nZeile 2\nZeile 3\nZeile 4\nZeile 5\nZeile 6\nZeile 7\nZeile 8\nZeile 9 actionable=True
+67 476 67 25	role=staticText label=만성 질환
+36 509 330 20	id=onboarding.anamnesis.conditions role=textField label=기존 진단이나 질환 value=Hypertension actionable=True
+66 577 134 25	role=staticText label=알레르기 및 불내성
+36 610 330 20	id=onboarding.anamnesis.allergies role=textField label=알레르기나 불내성 value=Penicillin actionable=True
+20 663 354 18	role=staticText label=HealthLog 서버로 전송되어 암호화 저장되며, 어시스턴트와 공유돼요.
 16 724 370 56	id=onboarding.anamnesis.continue role=button label=계속 actionable=True
 16 788 370 44	id=onboarding.anamnesis.skip role=button label=나중에 actionable=True
-20 145 253 41	text=나에 대해 알려 주세요 lines=1
-20 195 362 69	text=선택 사항이에요. 어시스턴트가 내 상황을 이해하는 데 도움이 돼요. 설정에서 언제든 바꾸거나 건너뛸 수 있어요. lines=3
-65 300 51 25	text=내 목표 lines=1
-36 333 330 86	text=Zeile 1\nZeile 2\nZeile 3\nZeile 4\nZeile 5\nZeile 6\nZeile 7\nZeile 8\nZeile 9 lines=9
-67 467 67 25	text=만성 질환 lines=1
-36 500 330 20	text=Hypertension lines=1
-66 568 134 25	text=알레르기 및 불내성 lines=1
-36 601 330 20	text=Penicillin lines=1
-20 654 354 18	text=HealthLog 서버로 전송되어 암호화 저장되며, 어시스턴트와 공유돼요. lines=1
+20 145 308 50	text=나에 대해 알려 주세요 lines=1
+20 204 362 69	text=선택 사항이에요. 어시스턴트가 내 상황을 이해하는 데 도움이 돼요. 설정에서 언제든 바꾸거나 건너뛸 수 있어요. lines=3
+65 309 51 25	text=내 목표 lines=1
+36 342 330 86	text=Zeile 1\nZeile 2\nZeile 3\nZeile 4\nZeile 5\nZeile 6\nZeile 7\nZeile 8\nZeile 9 lines=9
+67 476 67 25	text=만성 질환 lines=1
+36 509 330 20	text=Hypertension lines=1
+66 577 134 25	text=알레르기 및 불내성 lines=1
+36 610 330 20	text=Penicillin lines=1
+20 663 354 18	text=HealthLog 서버로 전송되어 암호화 저장되며, 어시스턴트와 공유돼요. lines=1
 182 737 37 30	text=계속 lines=1
 180 799 42 22	text=나중에 lines=1

@@ -1,0 +1,308 @@
+# englishDark
+0 0 402 874	id=aboutMe.screen role=other
+32 5 338 18	role=staticText label=Profile heading=True
+32 43 338 18	role=staticText label=Name, Not set
+32 77 338 18	role=staticText label=Email, person@example.org
+32 135 338 18	role=staticText label=Body data heading=True
+32 173 338 18	role=staticText label=Height, Not set
+32 207 338 18	role=staticText label=Biological sex, Not set
+32 241 338 18	role=staticText label=Date of birth, Not set
+32 275 338 18	role=staticText label=Age, Not set
+32 309 338 44	id=aboutMe.body.editInProfile role=button label=Edit in profile actionable=True
+32 393 338 18	role=staticText label=Medical history heading=True
+32 436 338 44	id=more.row.allergies role=button label=Allergies, Substances and reactions actionable=True
+32 496 338 44	id=more.row.family_history role=button label=Family history actionable=True
+16 572 370 310	id=aboutMe.emergencyProfile role=other
+32 588 338 18	role=staticText label=Emergency details heading=True
+32 626 338 18	id=aboutMe.emergencyProfile.bloodType role=staticText label=Blood type, Not entered
+32 660 338 18	id=aboutMe.emergencyProfile.organDonor role=staticText label=Organ donor, Not entered
+32 694 338 18	id=aboutMe.emergencyProfile.advanceDirective role=staticText label=Advance directive, Not entered
+32 728 338 18	id=aboutMe.emergencyProfile.contacts role=staticText label=Emergency contacts, Not entered
+32 762 338 18	id=aboutMe.emergencyProfile.implants role=staticText label=Implants and devices, Not entered
+32 796 338 18	id=aboutMe.emergencyProfile.note role=staticText label=Additional notes, Not entered
+32 830 338 44	id=aboutMe.emergencyProfile.edit role=button label=Edit emergency details actionable=True
+32 914 338 44	id=aboutMe.row.anamnesis role=button label=Medical history, Smoking, alcohol, shift work actionable=True
+32 974 338 50	id=aboutMe.row.lifeCircumstances role=button label=Life circumstances, Smoking, alcohol, activity, work, habits and goals actionable=True
+32 1072 338 18	role=staticText label=Glucose targets heading=True
+32 1115 338 60	id=aboutMe.diabetesToggle role=switch label=I have diabetes, Uses the tighter ADA glucose targets. value=0 actionable=True
+32 1191 60 22	id=sources.glucoseTargets role=button label=Sources and method actionable=True
+32 1261 338 18	role=staticText label=Insurance heading=True
+32 1300 338 18	role=staticText label=Health insurer, Not set
+163 74 77 20	role=staticText label=About me heading=True
+16 62 44 44	id=BackButton role=button label=Back actionable=True
+32 5 338 18	text=Profile lines=1
+32 43 42 18	text=Name lines=1
+318 43 52 18	text=Not set lines=1
+32 77 38 18	text=Email lines=1
+215 77 155 18	text=person@example.org lines=1
+32 135 338 18	text=Body data lines=1
+32 173 46 18	text=Height lines=1
+295 173 52 18	text=Not set lines=1
+32 207 97 18	text=Biological sex lines=1
+295 207 52 18	text=Not set lines=1
+32 241 88 18	text=Date of birth lines=1
+295 241 52 18	text=Not set lines=1
+32 275 29 18	text=Age lines=1
+295 275 52 18	text=Not set lines=1
+70 322 93 18	text=Edit in profile lines=1
+32 393 338 18	text=Medical history lines=1
+70 441 62 18	text=Allergies lines=1
+70 461 146 14	text=Substances and reactions lines=1
+70 509 99 18	text=Family history lines=1
+32 588 338 18	text=Emergency details lines=1
+32 626 76 18	text=Blood type lines=1
+262 626 85 18	text=Not entered lines=1
+32 660 88 18	text=Organ donor lines=1
+262 660 85 18	text=Not entered lines=1
+32 694 128 18	text=Advance directive lines=1
+262 694 85 18	text=Not entered lines=1
+32 728 144 18	text=Emergency contacts lines=1
+262 728 85 18	text=Not entered lines=1
+32 762 149 18	text=Implants and devices lines=1
+262 762 85 18	text=Not entered lines=1
+32 796 114 18	text=Additional notes lines=1
+262 796 85 18	text=Not entered lines=1
+70 843 161 18	text=Edit emergency details lines=1
+70 919 108 18	text=Medical history lines=1
+70 939 159 14	text=Smoking, alcohol, shift work lines=1
+70 974 133 18	text=Life circumstances lines=1
+70 994 277 30	text=Smoking, alcohol, activity, work, habits and goals lines=2
+32 1072 338 18	text=Glucose targets lines=1
+32 1128 107 18	text=I have diabetes lines=1
+32 1161 338 14	text=Uses the tighter ADA glucose targets. lines=1
+46 1195 46 14	text=Sources lines=1
+32 1261 338 18	text=Insurance lines=1
+32 1300 99 18	text=Health insurer lines=1
+318 1300 52 18	text=Not set lines=1
+163 74 77 20	text=About me lines=1
+# germanLargestFont
+0 0 402 874	id=aboutMe.screen role=other
+32 -847 64 32	role=staticText label=Profil heading=True
+32 -795 338 69	role=staticText label=Name, Fehlt
+32 -710 338 69	role=staticText label=E-Mail, person@example.org
+32 -601 152 32	role=staticText label=Körperdaten heading=True
+32 -549 338 69	role=staticText label=Größe, Fehlt
+32 -464 338 69	role=staticText label=Biologisches Geschlecht, Fehlt
+32 -379 338 69	role=staticText label=Geburtsdatum, Fehlt
+32 -295 338 69	role=staticText label=Alter, Fehlt
+32 -210 338 83	id=aboutMe.body.editInProfile role=button label=Im Profil bearbeiten actionable=True
+32 -87 237 32	role=staticText label=Krankengeschichte heading=True
+32 -30 338 114	id=more.row.allergies role=button label=Allergien, Stoffe und Reaktionen actionable=True
+32 99 338 83	id=more.row.family_history role=button label=Familienanamnese actionable=True
+16 214 370 668	id=aboutMe.emergencyProfile role=other
+32 230 150 32	role=staticText label=Notfalldaten heading=True
+32 283 338 69	id=aboutMe.emergencyProfile.bloodType role=staticText label=Blutgruppe, Nicht eingetragen
+32 368 338 69	id=aboutMe.emergencyProfile.organDonor role=staticText label=Organspender, Nicht eingetragen
+32 452 338 69	id=aboutMe.emergencyProfile.advanceDirective role=staticText label=Patientenverfügung, Nicht eingetragen
+32 537 338 69	id=aboutMe.emergencyProfile.contacts role=staticText label=Notfallkontakte, Nicht eingetragen
+32 622 338 69	id=aboutMe.emergencyProfile.implants role=staticText label=Implantate und Geräte, Nicht eingetragen
+32 706 338 69	id=aboutMe.emergencyProfile.note role=staticText label=Weitere Hinweise, Nicht eingetragen
+32 791 338 83	id=aboutMe.emergencyProfile.edit role=button label=Notfalldaten bearbeiten actionable=True
+32 914 338 146	id=aboutMe.row.anamnesis role=button label=Anamnese, Rauchen, Alkohol, Schichtarbeit actionable=True
+32 1076 338 178	id=aboutMe.row.lifeCircumstances role=button label=Lebensumstände, Rauchen, Alkohol, Bewegung, Arbeit, Gewohnheiten und Ziele actionable=True
+32 1301 226 32	role=staticText label=Glukose-Zielwerte heading=True
+32 1358 338 107	id=aboutMe.diabetesToggle role=switch label=Ich habe Diabetes, Verwendet die strengeren ADA-Glukose-Zielwerte. value=0 actionable=True
+32 1481 105 37	id=sources.glucoseTargets role=button label=Quellen und Methode actionable=True
+32 1565 163 32	role=staticText label=Versicherung heading=True
+32 1618 338 69	role=staticText label=Krankenkasse, Fehlt
+160 74 82 20	role=staticText label=Über mich heading=True
+16 62 44 44	id=BackButton role=button label=Zurück actionable=True
+32 -847 64 32	text=Profil lines=1
+32 -795 71 32	text=Name lines=1
+32 -758 61 32	text=Fehlt lines=1
+32 -710 77 32	text=E-Mail lines=1
+32 -674 262 32	text=person@example.org lines=1
+32 -601 152 32	text=Körperdaten lines=1
+32 -549 74 32	text=Größe lines=1
+32 -512 61 32	text=Fehlt lines=1
+32 -464 294 32	text=Biologisches Geschlecht lines=1
+32 -428 61 32	text=Fehlt lines=1
+32 -379 173 32	text=Geburtsdatum lines=1
+32 -343 61 32	text=Fehlt lines=1
+32 -295 57 32	text=Alter lines=1
+32 -258 61 32	text=Fehlt lines=1
+32 -159 232 32	text=Im Profil bearbeiten lines=1
+32 -87 237 32	text=Krankengeschichte lines=1
+32 20 105 32	text=Allergien lines=1
+32 55 228 29	text=Stoffe und Reaktionen lines=1
+32 150 224 32	text=Familienanamnese lines=1
+32 230 150 32	text=Notfalldaten lines=1
+32 283 133 32	text=Blutgruppe lines=1
+32 319 219 32	text=Nicht eingetragen lines=1
+32 368 171 32	text=Organspender lines=1
+32 404 219 32	text=Nicht eingetragen lines=1
+32 452 236 32	text=Patientenverfügung lines=1
+32 489 219 32	text=Nicht eingetragen lines=1
+32 537 182 32	text=Notfallkontakte lines=1
+32 573 219 32	text=Nicht eingetragen lines=1
+32 622 266 32	text=Implantate und Geräte lines=1
+32 658 219 32	text=Nicht eingetragen lines=1
+32 706 207 32	text=Weitere Hinweise lines=1
+32 743 219 32	text=Nicht eingetragen lines=1
+32 842 280 32	text=Notfalldaten bearbeiten lines=1
+32 965 128 32	text=Anamnese lines=1
+32 999 307 61	text=Rauchen, Alkohol, Schichtarbeit lines=2
+32 1126 207 32	text=Lebensumstände lines=1
+32 1161 307 93	text=Rauchen, Alkohol, Bewegung, Arbeit, Gewohnheiten und Ziele lines=3
+32 1301 226 32	text=Glukose-Zielwerte lines=1
+32 1364 214 32	text=Ich habe Diabetes lines=1
+32 1404 338 61	text=Verwendet die strengeren ADA-Glukose-Zielwerte. lines=2
+58 1485 79 29	text=Quellen lines=1
+32 1565 163 32	text=Versicherung lines=1
+32 1618 168 32	text=Krankenkasse lines=1
+32 1654 61 32	text=Fehlt lines=1
+160 74 82 20	text=Über mich lines=1
+# germanLight
+0 0 402 874	id=aboutMe.screen role=other
+32 -15 338 18	role=staticText label=Profil heading=True
+32 23 338 18	role=staticText label=Name, Fehlt
+32 57 338 18	role=staticText label=E-Mail, person@example.org
+32 115 338 18	role=staticText label=Körperdaten heading=True
+32 153 338 18	role=staticText label=Größe, Fehlt
+32 187 338 18	role=staticText label=Biologisches Geschlecht, Fehlt
+32 221 338 18	role=staticText label=Geburtsdatum, Fehlt
+32 255 338 18	role=staticText label=Alter, Fehlt
+32 289 338 44	id=aboutMe.body.editInProfile role=button label=Im Profil bearbeiten actionable=True
+32 373 338 18	role=staticText label=Krankengeschichte heading=True
+32 416 338 44	id=more.row.allergies role=button label=Allergien, Stoffe und Reaktionen actionable=True
+32 476 338 44	id=more.row.family_history role=button label=Familienanamnese actionable=True
+16 552 370 330	id=aboutMe.emergencyProfile role=other
+32 568 338 18	role=staticText label=Notfalldaten heading=True
+32 606 338 18	id=aboutMe.emergencyProfile.bloodType role=staticText label=Blutgruppe, Nicht eingetragen
+32 640 338 18	id=aboutMe.emergencyProfile.organDonor role=staticText label=Organspender, Nicht eingetragen
+32 674 338 18	id=aboutMe.emergencyProfile.advanceDirective role=staticText label=Patientenverfügung, Nicht eingetragen
+32 708 338 18	id=aboutMe.emergencyProfile.contacts role=staticText label=Notfallkontakte, Nicht eingetragen
+32 742 338 38	id=aboutMe.emergencyProfile.implants role=staticText label=Implantate und Geräte, Nicht eingetragen
+32 796 338 18	id=aboutMe.emergencyProfile.note role=staticText label=Weitere Hinweise, Nicht eingetragen
+32 830 338 44	id=aboutMe.emergencyProfile.edit role=button label=Notfalldaten bearbeiten actionable=True
+32 914 338 44	id=aboutMe.row.anamnesis role=button label=Anamnese, Rauchen, Alkohol, Schichtarbeit actionable=True
+32 974 338 50	id=aboutMe.row.lifeCircumstances role=button label=Lebensumstände, Rauchen, Alkohol, Bewegung, Arbeit, Gewohnheiten und Ziele actionable=True
+32 1072 338 18	role=staticText label=Glukose-Zielwerte heading=True
+32 1115 338 60	id=aboutMe.diabetesToggle role=switch label=Ich habe Diabetes, Verwendet die strengeren ADA-Glukose-Zielwerte. value=0 actionable=True
+32 1191 57 22	id=sources.glucoseTargets role=button label=Quellen und Methode actionable=True
+32 1261 338 18	role=staticText label=Versicherung heading=True
+32 1300 338 18	role=staticText label=Krankenkasse, Fehlt
+160 74 82 20	role=staticText label=Über mich heading=True
+16 62 44 44	id=BackButton role=button label=Zurück actionable=True
+32 -15 338 18	text=Profil lines=1
+32 23 42 18	text=Name lines=1
+334 23 36 18	text=Fehlt lines=1
+32 57 45 18	text=E-Mail lines=1
+215 57 155 18	text=person@example.org lines=1
+32 115 338 18	text=Körperdaten lines=1
+32 153 43 18	text=Größe lines=1
+311 153 36 18	text=Fehlt lines=1
+32 187 173 18	text=Biologisches Geschlecht lines=1
+311 187 36 18	text=Fehlt lines=1
+32 221 101 18	text=Geburtsdatum lines=1
+311 221 36 18	text=Fehlt lines=1
+32 255 34 18	text=Alter lines=1
+311 255 36 18	text=Fehlt lines=1
+70 302 139 18	text=Im Profil bearbeiten lines=1
+32 373 338 18	text=Krankengeschichte lines=1
+70 421 63 18	text=Allergien lines=1
+70 441 125 14	text=Stoffe und Reaktionen lines=1
+70 489 131 18	text=Familienanamnese lines=1
+32 568 338 18	text=Notfalldaten lines=1
+32 606 78 18	text=Blutgruppe lines=1
+218 606 129 18	text=Nicht eingetragen lines=1
+32 640 101 18	text=Organspender lines=1
+218 640 129 18	text=Nicht eingetragen lines=1
+32 674 139 18	text=Patientenverfügung lines=1
+218 674 129 18	text=Nicht eingetragen lines=1
+32 708 107 18	text=Notfallkontakte lines=1
+218 708 129 18	text=Nicht eingetragen lines=1
+32 742 154 38	text=Implantate und Geräte lines=2
+218 742 129 18	text=Nicht eingetragen lines=1
+32 796 123 18	text=Weitere Hinweise lines=1
+218 796 129 18	text=Nicht eingetragen lines=1
+70 843 166 18	text=Notfalldaten bearbeiten lines=1
+70 919 75 18	text=Anamnese lines=1
+70 939 179 14	text=Rauchen, Alkohol, Schichtarbeit lines=1
+70 974 121 18	text=Lebensumstände lines=1
+70 994 277 30	text=Rauchen, Alkohol, Bewegung, Arbeit, Gewohnheiten und Ziele lines=2
+32 1072 338 18	text=Glukose-Zielwerte lines=1
+32 1128 126 18	text=Ich habe Diabetes lines=1
+32 1161 338 14	text=Verwendet die strengeren ADA-Glukose-Zielwerte. lines=1
+46 1195 43 14	text=Quellen lines=1
+32 1261 338 18	text=Versicherung lines=1
+32 1300 99 18	text=Krankenkasse lines=1
+334 1300 36 18	text=Fehlt lines=1
+160 74 82 20	text=Über mich lines=1
+# koreanLight
+0 0 402 874	id=aboutMe.screen role=other
+32 -59 338 22	role=staticText label=프로필 heading=True
+32 -17 338 22	role=staticText label=이름, 설정 안 됨
+32 21 338 22	role=staticText label=이메일, person@example.org
+32 83 338 22	role=staticText label=신체 정보 heading=True
+32 125 338 22	role=staticText label=키, 설정 안 됨
+32 163 338 22	role=staticText label=생물학적 성별, 설정 안 됨
+32 201 338 22	role=staticText label=생년월일, 설정 안 됨
+32 239 338 22	role=staticText label=나이, 설정 안 됨
+32 277 338 44	id=aboutMe.body.editInProfile role=button label=프로필에서 편집 actionable=True
+32 361 338 22	role=staticText label=병력 heading=True
+32 408 338 44	id=more.row.allergies role=button label=알레르기, 물질과 반응 actionable=True
+32 468 338 44	id=more.row.family_history role=button label=가족력 actionable=True
+16 544 370 338	id=aboutMe.emergencyProfile role=other
+32 560 338 22	role=staticText label=응급 정보 heading=True
+32 602 338 22	id=aboutMe.emergencyProfile.bloodType role=staticText label=혈액형, 입력 안 함
+32 640 338 22	id=aboutMe.emergencyProfile.organDonor role=staticText label=장기 기증, 입력 안 함
+32 678 338 22	id=aboutMe.emergencyProfile.advanceDirective role=staticText label=사전의향서, 입력 안 함
+32 716 338 22	id=aboutMe.emergencyProfile.contacts role=staticText label=비상 연락처, 입력 안 함
+32 754 338 22	id=aboutMe.emergencyProfile.implants role=staticText label=삽입물 및 의료기기, 입력 안 함
+32 792 338 22	id=aboutMe.emergencyProfile.note role=staticText label=추가 메모, 입력 안 함
+32 830 338 44	id=aboutMe.emergencyProfile.edit role=button label=응급 정보 편집 actionable=True
+32 914 338 44	id=aboutMe.row.anamnesis role=button label=병력, 흡연, 음주, 교대 근무 actionable=True
+32 974 338 44	id=aboutMe.row.lifeCircumstances role=button label=생활 환경, 흡연, 음주, 활동, 일, 습관과 목표 actionable=True
+32 1066 338 22	role=staticText label=혈당 목표 heading=True
+32 1112 338 64	id=aboutMe.diabetesToggle role=switch label=당뇨가 있어요, 더 엄격한 ADA 혈당 목표를 사용해요. value=0 actionable=True
+32 1192 36 26	id=sources.glucoseTargets role=button label=출처 및 방법 actionable=True
+32 1266 338 22	role=staticText label=보험 heading=True
+32 1309 338 22	role=staticText label=건강보험사, 설정 안 됨
+167 71 67 25	role=staticText label=나에 대해 heading=True
+16 62 44 44	id=BackButton role=button label=뒤로 actionable=True
+32 -59 338 22	text=프로필 lines=1
+32 -17 28 22	text=이름 lines=1
+307 -17 63 22	text=설정 안 됨 lines=1
+32 21 42 22	text=이메일 lines=1
+215 24 155 18	text=person@example.org lines=1
+32 83 338 22	text=신체 정보 lines=1
+32 125 14 22	text=키 lines=1
+284 125 63 22	text=설정 안 됨 lines=1
+32 163 87 22	text=생물학적 성별 lines=1
+284 163 63 22	text=설정 안 됨 lines=1
+32 201 55 22	text=생년월일 lines=1
+284 201 63 22	text=설정 안 됨 lines=1
+32 239 28 22	text=나이 lines=1
+284 239 63 22	text=설정 안 됨 lines=1
+70 288 101 22	text=프로필에서 편집 lines=1
+32 361 338 22	text=병력 lines=1
+70 409 55 22	text=알레르기 lines=1
+70 433 60 18	text=물질과 반응 lines=1
+70 479 42 22	text=가족력 lines=1
+32 560 338 22	text=응급 정보 lines=1
+32 602 42 22	text=혈액형 lines=1
+284 602 63 22	text=입력 안 함 lines=1
+32 640 59 22	text=장기 기증 lines=1
+284 640 63 22	text=입력 안 함 lines=1
+32 678 69 22	text=사전의향서 lines=1
+284 678 63 22	text=입력 안 함 lines=1
+32 716 73 22	text=비상 연락처 lines=1
+284 716 63 22	text=입력 안 함 lines=1
+32 754 118 22	text=삽입물 및 의료기기 lines=1
+284 754 63 22	text=입력 안 함 lines=1
+32 792 59 22	text=추가 메모 lines=1
+284 792 63 22	text=입력 안 함 lines=1
+70 841 91 22	text=응급 정보 편집 lines=1
+70 915 28 22	text=병력 lines=1
+70 939 107 18	text=흡연, 음주, 교대 근무 lines=1
+70 975 59 22	text=생활 환경 lines=1
+70 999 166 18	text=흡연, 음주, 활동, 일, 습관과 목표 lines=1
+32 1066 338 22	text=혈당 목표 lines=1
+32 1123 87 22	text=당뇨가 있어요 lines=1
+32 1158 338 18	text=더 엄격한 ADA 혈당 목표를 사용해요. lines=1
+46 1196 23 18	text=출처 lines=1
+32 1266 338 22	text=보험 lines=1
+32 1309 69 22	text=건강보험사 lines=1
+307 1309 63 22	text=설정 안 됨 lines=1
+167 71 67 25	text=나에 대해 lines=1

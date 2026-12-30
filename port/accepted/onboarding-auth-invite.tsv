@@ -1,0 +1,88 @@
+# englishDark
+20 86 107 41	role=staticText label=Sign in heading=True
+20 135 263 20	role=staticText label=Sign in to your HealthLog account.
+20 171 362 69	id=onboarding.inviteBanner role=staticText label=You've been invited to HealthLog, Create your account to accept the invitation.
+36 272 30 14	role=staticText label=Email
+48 302 306 20	role=textField label=Email actionable=True
+36 346 55 14	role=staticText label=Password
+48 377 306 20	role=secureTextField label=Password actionable=True
+20 433 362 56	id=onboarding.passwordLoginCTA role=button label=Sign in actionable=True
+132 509 137 14	id=onboarding.changeServerCTA role=button label=Change server address actionable=True
+154 539 94 14	id=onboarding.privacyLink role=button label=Privacy policy actionable=True
+20 86 107 41	text=Sign in lines=1
+20 135 263 20	text=Sign in to your HealthLog account. lines=1
+72 187 260 20	text=You've been invited to HealthLog lines=1
+72 209 251 14	text=Create your account to accept the invitation. lines=1
+36 272 30 14	text=Email lines=1
+48 302 306 20	lines=1
+36 346 55 14	text=Password lines=1
+48 377 306 20	lines=1
+170 449 62 24	text=Sign in lines=1
+132 509 137 14	text=Change server address lines=1
+154 539 83 14	text=Privacy policy lines=1
+# germanLargestFont
+20 86 195 50	role=staticText label=Anmelden heading=True
+20 144 362 72	role=staticText label=Verbinde dich mit deinem HealthLog-Konto.
+20 232 362 205	id=onboarding.inviteBanner role=staticText label=Du wurdest zu HealthLog eingeladen, Erstelle dein Konto, um die Einladung anzunehmen.
+36 469 67 29	role=staticText label=E-Mail
+48 513 306 35	role=textField label=E-Mail actionable=True
+36 572 95 29	role=staticText label=Passwort
+48 617 306 35	role=secureTextField label=Passwort actionable=True
+20 687 362 56	id=onboarding.passwordLoginCTA role=button label=Anmelden actionable=True
+81 763 240 29	id=onboarding.changeServerCTA role=button label=Serveradresse ändern actionable=True
+70 808 263 29	id=onboarding.privacyLink role=button label=Datenschutzerklärung actionable=True
+20 86 195 50	text=Anmelden lines=1
+20 144 362 72	text=Verbinde dich mit deinem HealthLog-Konto. lines=2
+92 248 274 110	text=Du wurdest zu HealthLog eingeladen lines=3
+92 360 274 61	text=Erstelle dein Konto, um die Einladung anzunehmen. lines=2
+36 469 67 29	text=E-Mail lines=1
+48 513 306 35	lines=1
+36 572 95 29	text=Passwort lines=1
+48 617 306 35	lines=1
+123 695 156 41	text=Anmelden lines=1
+81 763 240 29	text=Serveradresse ändern lines=1
+70 808 241 29	text=Datenschutzerklärung lines=1
+# germanLight
+20 86 161 41	role=staticText label=Anmelden heading=True
+20 135 333 20	role=staticText label=Verbinde dich mit deinem HealthLog-Konto.
+20 171 362 69	id=onboarding.inviteBanner role=staticText label=Du wurdest zu HealthLog eingeladen, Erstelle dein Konto, um die Einladung anzunehmen.
+36 272 36 14	role=staticText label=E-Mail
+48 302 306 20	role=textField label=E-Mail actionable=True
+36 346 52 14	role=staticText label=Passwort
+48 377 306 20	role=secureTextField label=Passwort actionable=True
+20 433 362 56	id=onboarding.passwordLoginCTA role=button label=Anmelden actionable=True
+135 509 131 14	id=onboarding.changeServerCTA role=button label=Serveradresse ändern actionable=True
+130 539 142 14	id=onboarding.privacyLink role=button label=Datenschutzerklärung actionable=True
+20 86 161 41	text=Anmelden lines=1
+20 135 333 20	text=Verbinde dich mit deinem HealthLog-Konto. lines=1
+72 187 290 20	text=Du wurdest zu HealthLog eingeladen lines=1
+72 209 289 14	text=Erstelle dein Konto, um die Einladung anzunehmen. lines=1
+36 272 36 14	text=E-Mail lines=1
+48 302 306 20	lines=1
+36 346 52 14	text=Passwort lines=1
+48 377 306 20	lines=1
+154 449 94 24	text=Anmelden lines=1
+135 509 131 14	text=Serveradresse ändern lines=1
+130 539 130 14	text=Datenschutzerklärung lines=1
+# koreanLight
+20 86 95 50	role=staticText label=로그인 heading=True
+20 144 247 25	role=staticText label=HealthLog 계정으로 로그인하세요.
+20 185 362 77	id=onboarding.inviteBanner role=staticText label=HealthLog에 초대받았어요, 초대를 수락하려면 계정을 만드세요.
+36 294 34 18	role=staticText label=이메일
+48 328 306 20	role=textField label=이메일 actionable=True
+36 373 45 18	role=staticText label=비밀번호
+48 407 306 20	role=secureTextField label=비밀번호 actionable=True
+20 463 362 56	id=onboarding.passwordLoginCTA role=button label=로그인 actionable=True
+164 539 74 18	id=onboarding.changeServerCTA role=button label=서버 주소 변경 actionable=True
+148 573 105 18	id=onboarding.privacyLink role=button label=개인정보 처리방침 actionable=True
+20 86 95 50	text=로그인 lines=1
+20 144 247 25	text=HealthLog 계정으로 로그인하세요. lines=1
+72 201 195 25	text=HealthLog에 초대받았어요 lines=1
+72 228 182 18	text=초대를 수락하려면 계정을 만드세요. lines=1
+36 294 34 18	text=이메일 lines=1
+48 328 306 20	lines=1
+36 373 45 18	text=비밀번호 lines=1
+48 407 306 20	lines=1
+173 476 56 30	text=로그인 lines=1
+164 539 74 18	text=서버 주소 변경 lines=1
+148 573 94 18	text=개인정보 처리방침 lines=1

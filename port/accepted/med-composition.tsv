@@ -54,12 +54,10 @@
 16 145 370 20	text=History lines=1
 32 186 117 18	text=Nov 30, 8:05 AM lines=1
 32 206 25 14	text=Web lines=1
-292 186 55 18	text=1000 IE lines=1
-312 206 35 14	text=Taken lines=1
+312 196 35 14	text=Taken lines=1
 32 246 120 18	text=Nov 29, 11:20 AM lines=1
 32 266 153 14	text=For the 8:00 AM dose, Web lines=1
-292 246 55 18	text=1000 IE lines=1
-288 266 59 14	text=Taken late lines=1
+288 256 59 14	text=Taken late lines=1
 32 306 116 18	text=Nov 28, 5:00 PM lines=1
 32 326 163 14	text=Was due: 8:00 AM, Reminder lines=1
 311 306 36 18	text=5 mg lines=1
@@ -88,22 +86,22 @@
 142 895 119 18	text=Edit composition lines=1
 157 74 87 20	text=Vitamin D3 lines=1
 # germanLargestFont
-32 -1558 146 35	role=staticText label=Vitamin D3
-32 -1521 86 32	role=staticText label=1000 IE
-32 -1477 113 37	role=other label=Vitamine
-32 -1428 338 67	role=staticText label=Letzte Einnahme, heute, 08:05
-32 -1349 102 37	role=other label=Aktiv
-32 -1305 236 37	id=medications.recordOnly.badge role=other label=Nur dokumentiert
-16 -1228 370 35	role=staticText label=Nebenwirkungen heading=True
-17 -1185 142 37	role=other label=Übelkeit, 1×
-32 -1129 338 83	id=glp1.sideEffect.add role=button label=Nebenwirkung erfassen actionable=True
-16 -1014 370 30	role=staticText label=28. Nov. 2026 heading=True
-32 -968 338 96	role=staticText label=Deutlich
-16 -840 370 30	role=staticText label=20. Nov. 2026 heading=True
-32 -795 338 96	role=staticText label=Leicht
-16 -667 370 35	role=staticText label=Verlauf heading=True
-32 -616 338 130	role=staticText label=Genommen
-32 -470 338 130	role=staticText label=Verspätet genommen
+32 -1489 146 35	role=staticText label=Vitamin D3
+32 -1452 86 32	role=staticText label=1000 IE
+32 -1408 113 37	role=other label=Vitamine
+32 -1359 338 67	role=staticText label=Letzte Einnahme, heute, 08:05
+32 -1281 102 37	role=other label=Aktiv
+32 -1236 236 37	id=medications.recordOnly.badge role=other label=Nur dokumentiert
+16 -1159 370 35	role=staticText label=Nebenwirkungen heading=True
+17 -1117 142 37	role=other label=Übelkeit, 1×
+32 -1060 338 83	id=glp1.sideEffect.add role=button label=Nebenwirkung erfassen actionable=True
+16 -945 370 30	role=staticText label=28. Nov. 2026 heading=True
+32 -899 338 96	role=staticText label=Deutlich
+16 -772 370 30	role=staticText label=20. Nov. 2026 heading=True
+32 -726 338 96	role=staticText label=Leicht
+16 -598 370 35	role=staticText label=Verlauf heading=True
+32 -548 338 96	role=staticText label=Genommen
+32 -436 338 96	role=staticText label=Verspätet genommen
 32 -324 338 162	role=staticText label=Außerplanmäßig
 32 -146 338 65	role=staticText label=Verpasst
 32 -65 338 96	role=staticText label=Übersprungen
@@ -122,32 +120,30 @@
 157 74 87 20	role=staticText label=Vitamin D3 heading=True
 16 62 44 44	id=BackButton role=button label=Zurück actionable=True
 342 62 44 44	id=MedicationDetail.menu role=button label=Mehr actionable=True
-32 -1558 146 35	text=Vitamin D3 lines=1
-32 -1521 86 32	text=1000 IE lines=1
-40 -1473 97 29	text=Vitamine lines=1
-32 -1428 200 32	text=Letzte Einnahme lines=1
-32 -1394 159 32	text=heute, 08:05 lines=1
-69 -1345 57 29	text=Aktiv lines=1
-68 -1301 192 29	text=Nur dokumentiert lines=1
-16 -1228 370 35	text=Nebenwirkungen lines=1
-25 -1181 126 29	text=Übelkeit, 1× lines=1
-32 -1078 284 32	text=Nebenwirkung erfassen lines=1
-16 -1014 370 30	text=28. Nov. 2026 lines=1
-32 -968 98 32	text=Übelkeit lines=1
-32 -934 309 29	text=19:00, Nach dem Abendessen lines=1
-32 -901 89 29	text=Deutlich lines=1
-16 -840 370 30	text=20. Nov. 2026 lines=1
-32 -795 119 32	text=Müdigkeit lines=1
-32 -760 58 29	text=10:00 lines=1
-32 -728 66 29	text=Leicht lines=1
-16 -667 370 35	text=Verlauf lines=1
-32 -616 182 32	text=30. Nov., 08:05 lines=1
-32 -582 48 29	text=Web lines=1
-32 -549 98 32	text=1000 IE lines=1
-32 -515 125 29	text=Genommen lines=1
-32 -470 168 32	text=29. Nov., 11:20 lines=1
-32 -436 299 29	text=Für die Dosis um 08:00, Web lines=1
-32 -403 98 32	text=1000 IE lines=1
+32 -1489 146 35	text=Vitamin D3 lines=1
+32 -1452 86 32	text=1000 IE lines=1
+40 -1404 97 29	text=Vitamine lines=1
+32 -1359 200 32	text=Letzte Einnahme lines=1
+32 -1325 159 32	text=heute, 08:05 lines=1
+69 -1277 57 29	text=Aktiv lines=1
+68 -1232 192 29	text=Nur dokumentiert lines=1
+16 -1159 370 35	text=Nebenwirkungen lines=1
+25 -1113 126 29	text=Übelkeit, 1× lines=1
+32 -1009 284 32	text=Nebenwirkung erfassen lines=1
+16 -945 370 30	text=28. Nov. 2026 lines=1
+32 -899 98 32	text=Übelkeit lines=1
+32 -865 309 29	text=19:00, Nach dem Abendessen lines=1
+32 -832 89 29	text=Deutlich lines=1
+16 -772 370 30	text=20. Nov. 2026 lines=1
+32 -726 119 32	text=Müdigkeit lines=1
+32 -692 58 29	text=10:00 lines=1
+32 -659 66 29	text=Leicht lines=1
+16 -598 370 35	text=Verlauf lines=1
+32 -548 182 32	text=30. Nov., 08:05 lines=1
+32 -513 48 29	text=Web lines=1
+32 -481 125 29	text=Genommen lines=1
+32 -436 168 32	text=29. Nov., 11:20 lines=1
+32 -402 299 29	text=Für die Dosis um 08:00, Web lines=1
 32 -369 230 29	text=Verspätet genommen lines=1
 32 -324 173 32	text=28. Nov., 17:00 lines=1
 32 -290 338 61	text=Fällig gewesen: 08:00, Erinnerung lines=2
@@ -232,12 +228,10 @@
 16 133 370 20	text=Verlauf lines=1
 32 174 108 18	text=30. Nov., 08:05 lines=1
 32 194 25 14	text=Web lines=1
-292 174 55 18	text=1000 IE lines=1
-281 194 66 14	text=Genommen lines=1
+281 184 66 14	text=Genommen lines=1
 32 229 102 18	text=29. Nov., 11:20 lines=1
 32 249 159 30	text=Für die Dosis um 08:00, Web lines=2
-292 237 55 18	text=1000 IE lines=1
-223 257 124 14	text=Verspätet genommen lines=1
+223 247 124 14	text=Verspätet genommen lines=1
 32 295 104 18	text=28. Nov., 17:00 lines=1
 32 315 187 30	text=Fällig gewesen: 08:00, Erinnerung lines=2
 311 303 36 18	text=5 mg lines=1
@@ -321,12 +315,10 @@
 16 128 370 25	text=기록 lines=1
 32 170 134 22	text=11월 30일, 오전 8:05 lines=1
 32 194 11 18	text=웹 lines=1
-292 172 55 18	text=1000 IE lines=1
-313 192 34 18	text=복용함 lines=1
+313 182 34 18	text=복용함 lines=1
 32 230 137 22	text=11월 29일, 오전 11:20 lines=1
 32 254 107 18	text=오전 8:00 복용분, 웹 lines=1
-292 232 55 18	text=1000 IE lines=1
-287 252 60 18	text=늦게 복용함 lines=1
+287 242 60 18	text=늦게 복용함 lines=1
 32 290 134 22	text=11월 28일, 오후 5:00 lines=1
 32 314 136 18	text=원래 예정: 오전 8:00, 알림 lines=1
 311 292 36 18	text=5 mg lines=1

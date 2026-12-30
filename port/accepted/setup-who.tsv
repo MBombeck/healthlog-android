@@ -1,13 +1,13 @@
 # englishDark
 0 0 402 874	id=setup.flow role=other
 16 106 370 4	id=setup.progress role=other label=Setup progress value=Section 1 of 4
-16 176 352 41	role=staticText label=Who is this record for? heading=True
+16 176 357 41	role=staticText label=Who is this record for? heading=True
 16 229 302 18	role=staticText label=The answers that follow apply to this record.
 32 271 338 44	id=setup.who.me role=button label=Me actionable=True
 32 331 338 50	id=setup.who.someone-else role=button label=Someone I look after, A child or a parent, for example. Their profile is created at the end. actionable=True
 32 397 338 50	id=setup.who.both role=button label=Both, Set up your own record now; the profile for the other person is offered at the end. actionable=True
 16 784 370 48	id=setup.step.continue role=button label=Continue actionable=True
-16 176 352 41	text=Who is this record for? lines=1
+16 176 357 41	text=Who is this record for? lines=1
 16 229 302 18	text=The answers that follow apply to this record. lines=1
 32 284 23 18	text=Me lines=1
 32 331 145 18	text=Someone I look after lines=1
@@ -35,13 +35,13 @@
 # germanLight
 0 0 402 874	id=setup.flow role=other
 16 106 370 4	id=setup.progress role=other label=Fortschritt der Einrichtung value=Abschnitt 1 von 4
-16 176 361 41	role=staticText label=Für wen ist diese Akte? heading=True
+16 176 365 41	role=staticText label=Für wen ist diese Akte? heading=True
 16 229 320 18	role=staticText label=Die folgenden Antworten gelten für diese Akte.
 32 271 338 44	id=setup.who.me role=button label=Für mich actionable=True
 32 331 338 70	id=setup.who.someone-else role=button label=Für jemanden, um den ich mich kümmere, Zum Beispiel ein Kind oder ein Elternteil. Das Profil wird am Ende angelegt. actionable=True
 32 417 338 50	id=setup.who.both role=button label=Beides, Richte jetzt deine eigene Akte ein; das Profil für die andere Person wird am Ende angeboten. actionable=True
 16 784 370 48	id=setup.step.continue role=button label=Weiter actionable=True
-16 176 361 41	text=Für wen ist diese Akte? lines=1
+16 176 365 41	text=Für wen ist diese Akte? lines=1
 16 229 320 18	text=Die folgenden Antworten gelten für diese Akte. lines=1
 32 284 61 18	text=Für mich lines=1
 32 331 282 38	text=Für jemanden, um den ich mich kümmere lines=2
@@ -52,17 +52,17 @@
 # koreanLight
 0 0 402 874	id=setup.flow role=other
 16 106 370 4	id=setup.progress role=other label=설정 진행 상황 value=4개 중 1번째 단계
-16 176 368 48	role=staticText label=이 기록은 누구의 것인가요? heading=True
-16 236 239 22	role=staticText label=이어지는 답변은 이 기록에 적용됩니다.
-32 282 338 44	id=setup.who.me role=button label=나 actionable=True
-32 342 338 58	id=setup.who.someone-else role=button label=내가 돌보는 사람, 예를 들어 자녀나 부모님입니다. 그 사람의 프로필은 마지막에 만들어집니다. actionable=True
-32 416 338 58	id=setup.who.both role=button label=둘 다, 지금은 내 기록을 설정하고, 다른 사람의 프로필은 마지막에 안내됩니다. actionable=True
+16 176 370 91	role=staticText label=이 기록은 누구의 것인가요? heading=True
+16 279 239 22	role=staticText label=이어지는 답변은 이 기록에 적용됩니다.
+32 325 338 44	id=setup.who.me role=button label=나 actionable=True
+32 385 338 58	id=setup.who.someone-else role=button label=내가 돌보는 사람, 예를 들어 자녀나 부모님입니다. 그 사람의 프로필은 마지막에 만들어집니다. actionable=True
+32 459 338 58	id=setup.who.both role=button label=둘 다, 지금은 내 기록을 설정하고, 다른 사람의 프로필은 마지막에 안내됩니다. actionable=True
 16 784 370 48	id=setup.step.continue role=button label=계속 actionable=True
-16 176 368 48	text=이 기록은 누구의 것인가요? lines=1
-16 236 239 22	text=이어지는 답변은 이 기록에 적용됩니다. lines=1
-32 293 14 22	text=나 lines=1
-32 342 105 22	text=내가 돌보는 사람 lines=1
-32 366 282 34	text=예를 들어 자녀나 부모님입니다. 그 사람의 프로필은 마지막에 만들어집니다. lines=2
-32 416 32 22	text=둘 다 lines=1
-32 440 282 34	text=지금은 내 기록을 설정하고, 다른 사람의 프로필은 마지막에 안내됩니다. lines=2
+16 176 370 91	text=이 기록은 누구의 것인가요? lines=2
+16 279 239 22	text=이어지는 답변은 이 기록에 적용됩니다. lines=1
+32 336 14 22	text=나 lines=1
+32 385 105 22	text=내가 돌보는 사람 lines=1
+32 409 282 34	text=예를 들어 자녀나 부모님입니다. 그 사람의 프로필은 마지막에 만들어집니다. lines=2
+32 459 32 22	text=둘 다 lines=1
+32 483 282 34	text=지금은 내 기록을 설정하고, 다른 사람의 프로필은 마지막에 안내됩니다. lines=2
 185 796 32 25	text=계속 lines=1

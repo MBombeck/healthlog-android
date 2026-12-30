@@ -28,6 +28,7 @@ data/src/main/**/services/CreateAttempt.kt: from iOS 1.8; its line in map.tsv co
 data/src/main/**/repositories/OutboxQueue+Turns.kt: two changes of one record keep their order; in iOS 1.7 a waiting older one writes over a newer one
 designsystem/src/main/**/Alert.kt: .alert
 designsystem/src/main/**/AppleRegions.kt: how iOS writes clocks and numbers per region
+designsystem/src/main/**/Arrival.kt: loaded content comes up in its card instead of replacing the skeleton in one frame
 designsystem/src/main/**/Button.kt: Button
 designsystem/src/main/**/ChartPath.kt: the line of LineMark
 designsystem/src/main/**/DatePicker.kt: DatePicker
@@ -53,6 +54,7 @@ designsystem/src/main/**/OnChange.kt: .onChange(of:)
 designsystem/src/main/**/Overscroll.kt: the rubber band
 designsystem/src/main/**/Picker.kt: Picker
 designsystem/src/main/**/ProgressView.kt: ProgressView
+designsystem/src/main/**/RollingDigits.kt: how .contentTransition(.numericText()) draws
 designsystem/src/main/**/ScaledMetric.kt: @ScaledMetric
 designsystem/src/main/**/ScrollView.kt: ScrollView
 designsystem/src/main/**/Shapes.kt: RoundedRectangle, Capsule and Circle

@@ -10,6 +10,7 @@ import androidx.compose.runtime.ReadOnlyComposable
 import androidx.compose.runtime.compositionLocalOf
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.drawWithContent
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.takeOrElse
 import androidx.compose.ui.layout.layout
@@ -121,12 +122,15 @@ fun Text(
 ) {
     val style = font.textStyle(multilineTextAlignment)
     val shown = if (lineLimit == 1 || LocalTextIsSelectable.current) text else text.breakingAfterHyphens()
+    val digits = LocalRollingDigits.current
+    val lines = remember { arrayOfNulls<TextLayoutResult>(1) }
     BasicText(
         text = shown,
         // Read, found and compared is the text itself.
-        modifier = if (shown === text) modifier else modifier.semantics { this.text = text },
+        modifier = (if (shown === text) modifier else modifier.semantics { this.text = text })
+            .then(if (digits == null) Modifier else Modifier.drawWithContent { drawRolling(digits, lines[0]) }),
         style = style.copy(color = foregroundStyle),
-        onTextLayout = onTextLayout,
+        onTextLayout = if (digits == null) onTextLayout else { laid -> lines[0] = laid; onTextLayout?.invoke(laid) ?: Unit },
         overflow = if (lineLimit == null) TextOverflow.Clip else truncationMode,
         maxLines = lineLimit ?: Int.MAX_VALUE,
         autoSize = if (lineLimit == null || minimumScaleFactor >= 1f) {

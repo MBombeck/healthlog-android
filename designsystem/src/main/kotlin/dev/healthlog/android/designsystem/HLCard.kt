@@ -115,7 +115,7 @@ private fun Card(
         }
     }
     val hasHead = title != null || subtitle != null
-    Box(modifier.fillMaxWidth().hlCardSurface(style)) {
+    Arriving(modifier.fillMaxWidth().hlCardSurface(style)) {
         when (layout) {
             HLCardLayout.free -> Column(Modifier.padding(HLLayout.cardInset), verticalArrangement = Arrangement.spacedBy(HLSpace.md)) {
                 if (title != null) Header(title, titleRole, trailing)

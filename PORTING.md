@@ -967,7 +967,7 @@ The repository has 2,000 minutes a month, and each job counts as a full one. In 
 | `gh workflow run CI --ref <branch> -f what=everything` | all modules, all four variants, every control touched, lint | about 23 |
 | every push to main | the same | about 23 |
 
-A branch compiles until it does, then becomes a pull request, and runs everything once before it is merged. Accept the captures of that run, not of a quick one: only it holds the Korean and the large ones. The guards need no machine at all, `python3 -m unittest discover -s port/tests` and `python3 port/portmap.py --ios <checkout> check` answer in seconds. The caches come from main, so a branch that is behind main compiles more than it has to. The shrunk release is built at night.
+A branch compiles until it does, then becomes a pull request, and runs everything once before it is merged. Accept the captures of that run, not of a quick one: only it holds the Korean and the large ones. What needs the iOS source runs in a job of its own, `reference`: a commit the mirror does not have fails there, and the build and the tests run all the same. The guards need no machine at all, `python3 -m unittest discover -s port/tests` and `python3 port/portmap.py --ios <checkout> check` answer in seconds. The caches come from main, so a branch that is behind main compiles more than it has to. The shrunk release is built at night.
 
 A row speaks as the control it is: inside a `Button` nothing merges its own words, the button reads them all. A card with buttons on it takes `containsChildren = true`, which is `.accessibilityElement(children: .contain)`.
 

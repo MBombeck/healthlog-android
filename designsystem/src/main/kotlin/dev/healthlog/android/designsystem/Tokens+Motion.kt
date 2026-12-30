@@ -74,12 +74,16 @@ internal object UnmeasuredMotion {
     /** A row of a list that is swiped aside, opens or closes. In pixels. */
     fun swipe(): SpringSpec<Float> = swiftUISpring(response = 0.35, dampingFraction = 0.9, visibilityThreshold = 0.5f)
 
+    /** The bounce of a symbol: how large it becomes, the way up and the way back. */
+    const val bounceScale = 1.2f
+    fun bounceUp(): SpringSpec<Float> = swiftUISpring(response = 0.15, dampingFraction = 1.0, visibilityThreshold = 0.001f)
+    fun bounceDown(): SpringSpec<Float> = swiftUISpring(response = 0.3, dampingFraction = 0.6, visibilityThreshold = 0.001f)
+
     /** How far a plain button dims under the finger. It also dims at once, where iOS may take a moment. */
     const val plainButtonOpacity = 0.75f
 
     // Not drawn yet for the same reason: how a menu, a calendar and the wheels
-    // of a clock go, how an alert comes and goes, the bounce of a symbol, the
-    // knob of a switch under a finger that drags it.
+    // of a clock go, how an alert comes and goes, the knob of a switch under a finger that drags it.
 }
 
 /**

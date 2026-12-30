@@ -5,7 +5,9 @@ import android.graphics.Canvas
 import android.view.View
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -178,6 +180,34 @@ class ArrivalTest(private val variant: CaptureVariant) : ScreenCapture(variant) 
                     Column(Modifier.testTag("line").size(300.dp, 80.dp)) { HLSparkline(listOf(3.0, 5.0, 4.0, 7.0, 6.0, 8.0), tint = HLText.primary) }
                     Column(Modifier.testTag("ring").padding(8.dp)) { HLRing(0.8, side = 92.dp, value = "8/10", tint = HLText.primary) }
                 }
+            }
+        }
+    }
+
+    @Test
+    fun `the check is written into its disc and ends as the symbol itself`() {
+        var isConfirmed by mutableStateOf(false)
+        capture("motion-check", before = {
+            frameByFrame {
+                fun green() = picture().part(bounds("check")).let { part -> (0 until part.width step 3).sumOf { x -> (0 until part.height step 3).count { y -> android.graphics.Color.red(part.getPixel(x, y)) < 100 } } }
+                assertEquals("nothing is there before", 0, green())
+                val title = bounds("title")
+                runOnUiThread { isConfirmed = true }
+                val seen = record(40) {
+                    assertEquals("the text beside it stays", title, bounds("title"))
+                    green()
+                }
+                assertTrue("the disc is larger before the check is cut into it: $seen", seen.max() > seen.last() * 1.1)
+                assertTrue(picture().part(bounds("check")).sameAs(picture().part(bounds("symbol"))))
+            }
+        }) {
+            Page {
+                Box(Modifier.testTag("check")) { HLConfirmGlyph(isConfirmed, font = Font.hlIcon(96.dp), foregroundStyle = HLColor.statusOK) }
+                Row {
+                    Text("Lisinopril", Modifier.alignByBaseline().testTag("title"))
+                    HLConfirmGlyph(isConfirmed, Modifier.alignByBaseline(), font = Font.hlIcon(HLIconSize.cover), foregroundStyle = HLColor.statusOK)
+                }
+                Image("checkmark.circle.fill", Modifier.testTag("symbol"), Font.hlIcon(96.dp), HLColor.statusOK)
             }
         }
     }

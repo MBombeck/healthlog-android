@@ -138,7 +138,7 @@ fun HlPullToRefresh(
                 when (glyph) {
                     Glyph.none -> Unit
                     Glyph.spinner -> ProgressView(tint = HLText.secondary)
-                    Glyph.confirmation -> Image("checkmark.circle.fill", font = Font.system(22.dp, Font.Weight.semibold), foregroundStyle = HLColor.statusOK)
+                    Glyph.confirmation -> Image("checkmark.circle.fill", Modifier.hlBounces(), Font.system(22.dp, Font.Weight.semibold), foregroundStyle = HLColor.statusOK)
                     Glyph.pull -> {
                         val isArmed by remember(threshold) { derivedStateOf { pullDistance >= threshold } }
                         val armed by animateFloatAsState(if (isArmed) 1f else 0f, hlAnimation(HLMotion.smooth()), label = "armed")
@@ -182,4 +182,4 @@ enum class HLRefreshHost {
 }
 
 // omitted: hlRefresh: HlPullToRefresh for both hosts
-// omitted: symbolEffect: the check comes on without the bounce, whose size iOS decides and nobody has measured
+// inlined: symbolEffect: hlBounces

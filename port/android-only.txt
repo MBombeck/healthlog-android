@@ -29,6 +29,7 @@ data/src/main/**/repositories/OutboxQueue+Turns.kt: two changes of one record ke
 designsystem/src/main/**/Alert.kt: .alert
 designsystem/src/main/**/AppleRegions.kt: how iOS writes clocks and numbers per region
 designsystem/src/main/**/Arrival.kt: loaded content comes up in its card instead of replacing the skeleton in one frame
+designsystem/src/main/**/Bounce.kt: .symbolEffect(.bounce)
 designsystem/src/main/**/Button.kt: Button
 designsystem/src/main/**/ChartPath.kt: the line of LineMark
 designsystem/src/main/**/DatePicker.kt: DatePicker

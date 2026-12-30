@@ -210,7 +210,6 @@ class SyncWorker(context: Context, params: WorkerParameters) : CoroutineWorker(c
             // long backfill from running into its 429.
             val spacing = 60_000L / serverState.limits.batchesPerMinute.coerceAtLeast(1)
             var lastSent = 0L
-            var givenUp = false
             val store = ScopedSyncStore(app.syncStore, pairing.id)
             val off = status.groupsOff
             val engine = SyncEngine(
@@ -225,7 +224,7 @@ class SyncWorker(context: Context, params: WorkerParameters) : CoroutineWorker(c
                         // and none of a group the user has switched off meanwhile.
                         if (!state.stillAllows(pairing.id, off)) throw Superseded()
                         lastSent = System.currentTimeMillis()
-                        return app.api.batch(server, pairing.token, request, gzip = serverState.takesGzip, again = again)
+                        return app.api.batch(server, pairing.token, request, gzip = serverState.takesGzip, again = again, asked = serverState.rereadKeys)
                     }
                     val response = answer().let { if (it.unwritten) answer(again = runAttemptCount) else it }
                     if (!response.settled(request)) throw ApiException.RetryLater(200, null)
@@ -233,7 +232,6 @@ class SyncWorker(context: Context, params: WorkerParameters) : CoroutineWorker(c
                     // must not hold back everything behind it.
                     if (response.unwritten) {
                         if (runAttemptCount < STORE_RETRIES) throw ApiException.RetryLater(200, null)
-                        givenUp = true
                         Log.w("SyncWorker", "Left out after $runAttemptCount retries: ${response.results.mapNotNull { it.reason }.groupingBy { it }.eachCount()}")
                     }
                     response
@@ -243,6 +241,7 @@ class SyncWorker(context: Context, params: WorkerParameters) : CoroutineWorker(c
                 },
                 screenTime = screenTime,
                 sharedRoutes = app.sharedRoutes,
+                meals = app.sentMeals.of(pairing.id),
             )
             val result = engine.run(
                 kinds, serverState,
@@ -263,7 +262,7 @@ class SyncWorker(context: Context, params: WorkerParameters) : CoroutineWorker(c
                 answered = result.answered,
                 sources = result.sources,
                 firstImport = firstImport,
-                dropped = result.dropped,
+                dropped = result.dropped + SkipGroup.notSaved(result.answered.skipped).toInt(),
                 backfillDone = kinds.count { store.load(it.name).backfillDone },
                 backfillTotal = kinds.size,
             )
@@ -274,7 +273,7 @@ class SyncWorker(context: Context, params: WorkerParameters) : CoroutineWorker(c
                 fail(state, pairing.id, SyncError.HEALTH_CONNECT_BUSY, Result.success())
             }
             // This app has no list of what was skipped, so the run itself says it.
-            if (givenUp) fail(state, pairing.id, SyncError.SERVER, Result.success())
+            if (SkipGroup.notSaved(result.answered.skipped) > 0) fail(state, pairing.id, SyncError.SERVER, Result.success())
             // Said once per type, for instance when the server starts taking
             // hydration and the user had not allowed it; never again after that.
             if (state.claimMissingNotice(selection.missing)) {

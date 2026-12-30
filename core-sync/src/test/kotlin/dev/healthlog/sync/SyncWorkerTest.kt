@@ -33,6 +33,7 @@ import mockwebserver3.MockResponse
 import mockwebserver3.MockWebServer
 import org.junit.After
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertTrue
 import org.junit.Before
 import org.junit.Test
 import org.junit.runner.RunWith
@@ -178,6 +179,59 @@ class SyncWorkerTest {
         runWithAWeight(attempt = 0, """"status":"inserted"""")
         assertEquals("next", token())
         assertEquals(null, state.status.first().lastError)
+    }
+
+    @Test
+    fun `a reading of which the server refused a part is sent once and stands as partly stored in the history`() = runBlocking {
+        val (result, keys) = runWithAWeight(attempt = 0, """"status":"inserted","refusedRows":{"count":1,"reason":"unwritable"}""")
+        assertEquals(Result.success(), result)
+        assertEquals(1, keys.size)
+        assertEquals("next", token())
+        val run = state.status.first().runs.first()
+        assertEquals(Triple(1, 0L, 1L), Triple(run.sent, run.stored, run.partial))
+        assertEquals(null, state.status.first().lastError)
+    }
+
+    @Test
+    fun `a reading the server's database refuses is sent once and passed over, and the run says so`() = runBlocking {
+        val (result, keys) = runWithAWeight(attempt = 0, """"status":"skipped","reason":"unwritable"""")
+        assertEquals(Result.success(), result)
+        assertEquals(1, keys.size)
+        assertEquals("next", token())
+        val status = state.status.first()
+        assertEquals(mapOf("unwritable" to 1L), status.runs.first().skipped)
+        assertEquals(1, status.lastDropped)
+        assertEquals(SyncError.SERVER, status.lastError)
+    }
+
+    @Test
+    fun `what the server asks for again goes out under a new key, and a retry of it under the same one`() = runBlocking {
+        host.healthConnect = { healthConnect(listOf(UpsertionChange(weight))) }
+        // The same batch every time; HealthLog hands out its first answer to a key it has seen for a day.
+        val keys = listOf(
+            "",
+            ""","rereads":{"WeightRecord":{"key":"k1","from":null}}""",
+            ""","rereads":{"WeightRecord":{"key":"k1","from":"2026-11-01T00:00:00.000Z"}}""",
+            ""","rereads":{"WeightRecord":{"key":"k2","from":null}}""",
+        ).map { asks ->
+            answers("""{"data":{"wantedTypes":["WeightRecord"],"limits":{"batchesPerMinute":6000}$asks},"error":null}""")
+            answers("""{"data":{"results":[{"kind":"record","index":0,"status":"inserted"}]},"error":null}""")
+            val before = server.requestCount
+            run()
+            List(server.requestCount - before) { server.takeRequest(10, TimeUnit.SECONDS)!! }.mapNotNull { it.headers["Idempotency-Key"] }.first()
+        }
+        assertEquals("the same request, moved or not", keys[1], keys[2])
+        assertEquals(3, keys.toSet().size)
+    }
+
+    @Test
+    fun `a code goes out without its gaps and capitals, and a mistyped one is called not valid`() = runBlocking {
+        answers("""{"data":{"features":["health-connect.sync"]},"error":null}""")
+        server.enqueue(MockResponse.Builder().code(422).body("""{"data":null,"error":"Invalid"}""").build())
+        val before = server.requestCount
+        assertEquals(SyncHost.PairResult.CodeInvalid, host.pair(server.url("/").toString(), " Hcp_ 01AB\u00a023cd "))
+        val asked = List(server.requestCount - before) { server.takeRequest(10, TimeUnit.SECONDS)!! }.last()
+        assertTrue(""""code":"hcp_01ab23cd"""" in asked.body!!.utf8())
     }
 
     @Test

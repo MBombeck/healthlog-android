@@ -401,7 +401,7 @@ class AppState(private val context: Context) {
         context.appDataStore.edit {
             if (sent > 0) {
                 it[Keys.lastDataAt] = at
-                val entry = RunEntry(at, firstImport, sent, answered.stored, answered.skipped)
+                val entry = RunEntry(at, firstImport, sent, answered.stored, answered.skipped, answered.partial)
                 it[Keys.runs] = json.encodeToString(runsSerializer, RunLog.append(runs(it), entry))
             }
             if (sources.isNotEmpty()) {

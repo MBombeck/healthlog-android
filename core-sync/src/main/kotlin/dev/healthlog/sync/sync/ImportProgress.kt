@@ -12,6 +12,8 @@ data class TypeProgress(
     val sent: Long,
     val stored: Long? = null,
     val skipped: Map<String, Long> = emptyMap(),
+    /** See [Tally.partial]. */
+    val partial: Long = 0,
 )
 
 object ImportProgress {
@@ -31,7 +33,7 @@ object ImportProgress {
         val rows = types.map { type ->
             val st = states[type] ?: TypeState()
             if (st.counted) {
-                TypeProgress(type, st.backfillDone, st.backfillSent, st.stored, st.skipped)
+                TypeProgress(type, st.backfillDone, st.backfillSent, st.stored, st.skipped, st.partial)
             } else {
                 TypeProgress(type, st.backfillDone, st.backfillSent)
             }

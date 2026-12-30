@@ -63,7 +63,7 @@
 32 672 338 44	id=med.edit.lifecycle.pause role=button label=Pause actionable=True
 32 732 338 44	id=med.edit.lifecycle.end role=button label=End treatment actionable=True
 32 792 338 44	id=med.edit.lifecycle.start role=button label=Start a new course actionable=True
-32 852 226 15	role=staticText label=Paused doses don't count as missed.
+32 852 210 14	role=staticText label=Paused doses don't count as missed.
 186 90 31 20	role=staticText label=Edit heading=True
 16 78 44 44	id=hl.sheet.close role=button label=Cancel actionable=True
 342 78 44 44	id=hl.sheet.confirm role=button label=Save actionable=True
@@ -159,7 +159,7 @@
 70 685 43 18	text=Pause lines=1
 70 745 99 18	text=End treatment lines=1
 70 805 132 18	text=Start a new course lines=1
-32 852 226 15	text=Paused doses don't count as missed. lines=1
+32 852 210 14	text=Paused doses don't count as missed. lines=1
 186 90 31 20	text=Edit lines=1
 # germanLargestFont
 16 74 259 49	role=staticText label=Medikamente heading=True
@@ -226,7 +226,7 @@
 32 749 338 83	id=med.edit.lifecycle.pause role=button label=Pausieren actionable=True
 32 848 338 83	id=med.edit.lifecycle.end role=button label=Behandlung beenden actionable=True
 32 947 338 119	id=med.edit.lifecycle.start role=button label=Neue Einnahmephase starten actionable=True
-32 1082 338 64	role=staticText label=Pausierte Einnahmen zählen nicht als verpasst.
+32 1082 338 61	role=staticText label=Pausierte Einnahmen zählen nicht als verpasst.
 158 90 87 20	role=staticText label=Bearbeiten heading=True
 16 78 44 44	id=hl.sheet.close role=button label=Abbrechen actionable=True
 342 78 44 44	id=hl.sheet.confirm role=button label=Speichern actionable=True
@@ -331,7 +331,7 @@
 32 799 118 32	text=Pausieren lines=1
 32 898 255 32	text=Behandlung beenden lines=1
 32 997 338 68	text=Neue Einnahmephase starten lines=2
-32 1082 338 64	text=Pausierte Einnahmen zählen nicht als verpasst. lines=2
+32 1082 338 61	text=Pausierte Einnahmen zählen nicht als verpasst. lines=2
 158 90 87 20	text=Bearbeiten lines=1
 # germanLight
 16 74 214 41	role=staticText label=Medikamente heading=True
@@ -398,7 +398,7 @@
 32 672 338 44	id=med.edit.lifecycle.pause role=button label=Pausieren actionable=True
 32 732 338 44	id=med.edit.lifecycle.end role=button label=Behandlung beenden actionable=True
 32 792 338 44	id=med.edit.lifecycle.start role=button label=Neue Einnahmephase starten actionable=True
-32 852 283 15	role=staticText label=Pausierte Einnahmen zählen nicht als verpasst.
+32 852 266 14	role=staticText label=Pausierte Einnahmen zählen nicht als verpasst.
 158 90 87 20	role=staticText label=Bearbeiten heading=True
 16 78 44 44	id=hl.sheet.close role=button label=Abbrechen actionable=True
 342 78 44 44	id=hl.sheet.confirm role=button label=Speichern actionable=True
@@ -494,7 +494,7 @@
 70 685 70 18	text=Pausieren lines=1
 70 745 150 18	text=Behandlung beenden lines=1
 70 805 207 18	text=Neue Einnahmephase starten lines=1
-32 852 283 15	text=Pausierte Einnahmen zählen nicht als verpasst. lines=1
+32 852 266 14	text=Pausierte Einnahmen zählen nicht als verpasst. lines=1
 158 90 87 20	text=Bearbeiten lines=1
 # koreanLight
 16 74 63 50	role=staticText label=복약 heading=True
@@ -561,7 +561,7 @@
 32 675 338 44	id=med.edit.lifecycle.pause role=button label=일시중지 actionable=True
 32 735 338 44	id=med.edit.lifecycle.end role=button label=복용 종료 actionable=True
 32 795 338 44	id=med.edit.lifecycle.start role=button label=새 복용 기간 시작 actionable=True
-32 855 305 19	role=staticText label=일시중지한 동안의 복용은 놓친 것으로 계산하지 않아요.
+32 855 281 18	role=staticText label=일시중지한 동안의 복용은 놓친 것으로 계산하지 않아요.
 185 87 32 25	role=staticText label=편집 heading=True
 16 78 44 44	id=hl.sheet.close role=button label=취소 actionable=True
 342 78 44 44	id=hl.sheet.confirm role=button label=저장 actionable=True
@@ -657,5 +657,5 @@
 70 686 55 22	text=일시중지 lines=1
 70 746 59 22	text=복용 종료 lines=1
 70 806 109 22	text=새 복용 기간 시작 lines=1
-32 855 305 19	text=일시중지한 동안의 복용은 놓친 것으로 계산하지 않아요. lines=1
+32 855 281 18	text=일시중지한 동안의 복용은 놓친 것으로 계산하지 않아요. lines=1
 185 87 32 25	text=편집 lines=1

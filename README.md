@@ -72,10 +72,7 @@ The app is in early testing on real Android hardware before its public Google Pl
 
 ## Try it with the demo
 
-You can look around without setting up a server first:
-
-- **On-device demo:** Tap **Try without a server** on the welcome screen to explore an invented account stored locally on your phone. **End demo** under **More** wipes it cleanly.
-- **Public demo server:** Enter `https://demo.healthlog.dev` and sign in with `demo` / `demo123demo123`. It holds about a year of synthetic health data; you can browse every screen, while changes are not persisted.
+You can look around without setting up a server first. Enter `https://demo.healthlog.dev` and sign in with `demo` / `demo123demo123`. It holds about a year of synthetic health data; you can browse every screen, while changes are not persisted.
 
 ## What the app does
 

@@ -1,6 +1,6 @@
 HealthLog ist ein Gesundheitstagebuch, das du selbst betreibst. Das hier ist die Android-App dazu: deine Werte, Medikamente, Laborbefunde und Dokumente auf dem Handy, gespeichert auf deinem eigenen Server.
 
-Du brauchst einen eigenen HealthLog-Server, den dein Handy über HTTPS erreicht. HealthLog ist privat kostenlos, alles Weitere steht auf healthlog.dev. Wenn du dich erst umsehen willst, tippe auf dem Startbildschirm auf „Ohne Server ausprobieren“ und sieh dir erfundene Daten auf deinem Handy an.
+Du brauchst einen eigenen HealthLog-Server, den dein Handy über HTTPS erreicht. HealthLog ist privat kostenlos, alles Weitere steht auf healthlog.dev. Wenn du dich erst umsehen willst, gib als Server demo.healthlog.dev ein und melde dich als demo mit dem Passwort demo123demo123 an. Dort siehst du erfundene Daten, Änderungen werden nicht gespeichert.
 
 Dein Tag auf einen Blick
 Die Startseite zeigt deine Scores, was heute ansteht und die Werte, die du ausgewählt hast, mit dem Verlauf der letzten sieben Tage. Tippst du auf einen Score, siehst du, was hineingeflossen ist.

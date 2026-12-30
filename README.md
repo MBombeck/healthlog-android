@@ -75,10 +75,7 @@ The app is in early testing on real Android hardware before its public Google Pl
 
 ## Try it with the demo
 
-You can look around without setting up a server first:
-
-- **On-device demo:** Tap **Try without a server** on the welcome screen to explore an invented account stored locally on your phone. **End demo** under **More** wipes it cleanly.
-- **Public demo server:** Enter `https://demo.healthlog.dev` and sign in with `demo` / `demo123demo123`. It holds about a year of synthetic health data; you can browse every screen, while changes are not persisted.
+You can look around without setting up a server first. Enter `https://demo.healthlog.dev` and sign in with `demo` / `demo123demo123`. It holds about a year of synthetic health data; you can browse every screen, while changes are not persisted.
 
 ## What the app does
 
@@ -93,6 +90,17 @@ You can look around without setting up a server first:
 - **Offline outbox and privacy.** Writes made while offline queue in an encrypted local outbox with idempotency keys and replay automatically when the connection returns. Tokens live in the Android Keystore, backups are disabled (`android:allowBackup="false"`), and there is zero tracking or telemetry.
 
 The app is available in English, German, Dutch, Korean, Spanish, Russian, and Simplified Chinese. Translations are managed at [translate.healthlog.dev](https://translate.healthlog.dev).
+
+### Not in the app yet
+
+The iPhone app has these, the Android app does not:
+
+- Push messages from the server. Medication reminders are planned on the phone and need none.
+- The demo account that runs on the phone without a server.
+- Home screen widgets and launcher shortcuts.
+- Importing the export file of Apple Health. The web app takes it.
+- An AI key kept on the phone. The coach uses the provider set up on your server.
+- Reading a medication from a photo of its box.
 
 ## What syncs with Health Connect
 

@@ -3,6 +3,7 @@ package dev.healthlog.android.repositories
 import dev.healthlog.android.Answer
 import dev.healthlog.android.TestServer
 import dev.healthlog.android.World
+import dev.healthlog.android.context
 import dev.healthlog.android.models.IntakeStatus
 import dev.healthlog.android.services.IdempotencyKey
 import dev.healthlog.android.services.KeychainKey
@@ -16,6 +17,7 @@ import java.time.ZoneId
 import kotlinx.coroutines.runBlocking
 import org.junit.After
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue
 import org.junit.Before
 import org.junit.Rule
@@ -79,6 +81,57 @@ class OutboxTest {
         assertEquals(listOf("POST /api/medications/intake/bulk"), server.asked)
         assertEquals(key.raw, server.requests.single().headers["Idempotency-Key"])
         assertEquals(0, world.outbox.pendingCount())
+    }
+
+    /** What Android does to a dose from a reminder: the process is gone, the network comes back, and the server is one that has not said what it can do. */
+    @Test
+    fun `a dose whose history cannot be read waits for as long as that lasts, and then lands`() = runBlocking {
+        server.answer = { down }
+        val world = World(server)
+        val repo = MedicationsRepository(world.api, world.outbox, capabilityDefaults = InMemoryUserDefaults())
+        take(repo)
+
+        var history = Answer.data("{}")
+        server.requests.clear()
+        server.answer = { if (it.method == "GET") history else saved }
+        var later = now
+        repeat(3) {
+            later = later.plusSeconds(7200)
+            replay(world, repo) { later }.runOnce()
+        }
+        assertTrue("${server.asked}", server.asked.isNotEmpty() && server.asked.all { it == "GET /api/medications/med-1/intake" })
+        assertEquals("the dose is still there", 1, world.outbox.pendingCount())
+
+        history = Answer.data("""{"events":[],"meta":{"total":0,"limit":200,"offset":0}}""")
+        replay(world, repo) { later.plusSeconds(7200) }.runOnce()
+        assertEquals("POST /api/medications/intake/bulk", server.asked.last())
+        assertEquals(key.raw, server.requests.last().headers["Idempotency-Key"])
+        assertEquals(0, world.outbox.pendingCount())
+    }
+
+    /** Memory goes with the process: a dose in it counted as saved, its reminder went, and nobody had it. */
+    @Test
+    fun `a dose is not saved while the file of the outbox cannot be opened`() = runBlocking {
+        val file = context.getDatabasePath(OutboxStore.storeName)
+        // A folder in its place: not broken, only not to be opened.
+        assertTrue(file.mkdirs())
+        val world = World(server)
+        val outbox = OutboxQueue(OutboxStore.recoverOrDegradeStore(context, PlainOutboxPayloads()), currentOwnerProvider = { "hermetic-user" })
+        val repo = MedicationsRepository(world.api, outbox, capabilityDefaults = InMemoryUserDefaults())
+        var isStored = false
+        suspend fun take() = runCatching {
+            repo.recordFromReminderReturningReceipt("med-1", scheduledFor = slot, status = IntakeStatus.taken, takenAt = now, idempotencyKey = key, onPersisted = { isStored = true })
+        }
+
+        server.answer = { down }
+        val error = take().exceptionOrNull()
+        assertTrue("$error", error is HLError.NotPersisted)
+        assertFalse("the reminder stands", isStored)
+        assertEquals(0, outbox.pendingCount())
+
+        server.answer = { if (it.method == "GET") Answer.data("""{"events":[],"meta":{}}""") else saved }
+        assertEquals("intake-1", take().getOrThrow()?.rowID)
+        assertTrue("nothing was moved or deleted", file.isDirectory)
     }
 
     @Test

@@ -9,7 +9,8 @@ import dev.healthlog.android.util.tryOrNull
 /**
  * Opens the outbox at start. Swift: `recoverOrDegradeStore`. A broken file is
  * moved aside and never deleted: it holds writes nobody else has. When the file
- * just cannot be opened now, this run works in memory and leaves it alone.
+ * just cannot be opened now, this run leaves it alone: a write is sent without
+ * being stored first, and fails openly when it does not get through.
  */
 suspend fun OutboxStore.Companion.recoverOrDegradeStore(context: Context, cipher: OutboxPayloadCiphering): OutboxStore {
     val first = open(context, cipher)
@@ -22,8 +23,8 @@ suspend fun OutboxStore.Companion.recoverOrDegradeStore(context: Context, cipher
         }
         open(context, cipher).store?.let { return it }
     }
-    HLLog.outbox.error("Outbox store unavailable, kept in memory for this run")
-    return makeInMemory(context, cipher)
+    HLLog.outbox.error("Outbox store unavailable, nothing is queued in this run")
+    return makeInMemory(context, cipher, isLasting = false)
 }
 
 private class Opening(val store: OutboxStore?, val isCorrupt: Boolean)

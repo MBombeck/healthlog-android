@@ -32,7 +32,7 @@ class AboutMeCapture(variant: CaptureVariant) : HealthRecordCapture(variant) {
     @Test
     fun filledEnd() {
         page("about-me-end", route) { world ->
-            waitFor { world.container.diabetesStore.hasDiabetes == true }
+            waitFor { world.container.settingsStore.profile != null && world.container.diabetesStore.hasDiabetes == true }
             show("aboutMe.diabetesToggle")
         }
     }
@@ -49,7 +49,7 @@ class AboutMeCapture(variant: CaptureVariant) : HealthRecordCapture(variant) {
     @Test
     fun insurer() {
         page("about-me-insurer", route) { world ->
-            waitFor { world.container.settingsStore.profile != null }
+            waitFor { world.container.settingsStore.profile != null && world.container.diabetesStore.hasDiabetes == true }
             scrollToText("Musterkasse")
         }
     }

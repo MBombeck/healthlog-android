@@ -6,10 +6,6 @@ HealthLog/App/ForegroundPassPlan+WorkOwner.swift	0db0b900a8cd9d67	-	no row in ma
 HealthLog/App/ForegroundPassPlan.swift	facd40551be44ea7	70ecff776dbb5862	changed since iOS 1.8.0, reference is iOS 1.8.0 (adapter)
 HealthLog/App/RootLaunchSequence.swift	f1a278aa0a490cda	-	no row in map.tsv
 HealthLog/App/RootView.swift	52ec4fbee96877df	af13f2e6f4e3db33	changed since iOS 1.8.0, reference is iOS 1.8.0 (adapter)
-HealthLog/Cache/CacheKey.swift	af3ae26d037b609f	0bb520fda1a2bfd4	changed since iOS 1.8.0, reference is iOS 1.8.0 (ported)
-HealthLog/Cache/CachedSnapshot.swift	d7807fd2b68893da	030d3dd2492e6088	changed since iOS 1.8.0, reference is iOS 1.8.0 (adapter)
-HealthLog/Cache/SWRCache.swift	5ed25d9eb3904f6a	af72d8fc90ee78ec	changed since iOS 1.8.0, reference is iOS 1.8.0 (ported)
-HealthLog/Cache/SWRCoordinator.swift	3c9d940f2e8dce4d	6f73f75d6ad7f8f4	changed since iOS 1.8.0, reference is iOS 1.8.0 (ported)
 HealthLog/Components/HealthKitConnectBanner.swift	589b6fd5394f2135	e1bd32d981d5b06f	changed since iOS 1.7.3, reference is iOS 1.8.0 (adapter)
 HealthLog/DesignSystem/CriticalAlarmFailureBanner.swift	751ee2c1b8db4739	edbcf5e21daec41d	changed since iOS 1.8.0, reference is iOS 1.8.0 (ported)
 HealthLog/DesignSystem/HLAnnouncement.swift	bb9f64aac0c72bd8	e2fa5ac4d8f924aa	ported without HLAnnouncement, post; transfer them, write '// omitted: name: reason', or '// inlined: name: where' for a name whose body is here

@@ -22,9 +22,13 @@ import okio.ByteString.Companion.toByteString
 class SWRCache internal constructor(private val database: CacheDatabase, private val cipher: OutboxPayloadCiphering) {
     private val snapshots = database.snapshots()
 
-    /** The bytes and when they were written. Null for a row of another version, and for one that cannot be opened. */
+    /**
+     * The bytes and when they were written. Null for a row of another version,
+     * and for one that cannot be opened. Without a row in the interface language
+     * the one of another is read, so a changed language empties no page.
+     */
     suspend fun readPayload(key: CacheKey): Cached<ByteArray>? {
-        val row = tryOrNull { snapshots.find(key.persistentHash) } ?: return null
+        val row = tryOrNull { snapshots.find(key.persistentHash) ?: snapshots.newest(key.hashesInOtherLanguages) } ?: return null
         if (row.schemaVersion != CacheSchemaV1.currentSchemaVersion) {
             tryOrNull { snapshots.delete(listOf(row.keyHash)) } ?: HLLog.cache.error("Stale-schema cache row delete failed")
             return null
@@ -39,16 +43,22 @@ class SWRCache internal constructor(private val database: CacheDatabase, private
             tryOrNull { snapshots.delete(listOf(row.keyHash)) } ?: HLLog.cache.error("Unreadable cache row delete failed")
             return null
         }
-        return Cached(payload, Instant.ofEpochMilli(row.updatedAt))
+        return Cached(payload, Instant.ofEpochMilli(row.updatedAt), isInAnotherLanguage = row.keyHash != key.persistentHash)
     }
 
     suspend fun <T : Any> read(key: CacheKey, serializer: KSerializer<T>): Cached<T>? {
         val raw = readPayload(key) ?: return null
-        return Cached(decodePayload(raw.value, key, serializer) ?: return null, raw.updatedAt)
+        return Cached(decodePayload(raw.value, key, serializer) ?: return null, raw.updatedAt, raw.isInAnotherLanguage)
     }
 
-    suspend fun write(key: CacheKey, payload: ByteArray, at: Instant = HLClock.now()) =
-        snapshots.write(CachedSnapshot(key.persistentHash, cipher.encrypt(payload.toByteString()).toByteArray(), at.toEpochMilli()))
+    /** The row takes the place of the one in another language: a key never has two. */
+    suspend fun write(key: CacheKey, payload: ByteArray, at: Instant = HLClock.now()) {
+        val row = CachedSnapshot(key.persistentHash, cipher.encrypt(payload.toByteString()).toByteArray(), at.toEpochMilli())
+        database.withTransaction {
+            snapshots.write(row)
+            snapshots.delete(key.hashesInOtherLanguages)
+        }
+    }
 
     /**
      * After a change the rows are old, not gone: the next read asks the server,
@@ -56,11 +66,13 @@ class SWRCache internal constructor(private val database: CacheDatabase, private
      * they made a page say that there is nothing.
      */
     suspend fun invalidate(keys: List<CacheKey>, now: Instant = HLClock.now()) = database.withTransaction {
-        for (key in keys) snapshots.age(key.persistentHash, now.addingTimeInterval(-maxOf(key.staleAfter, key.staleAfterWhenEmpty) - 1).toEpochMilli())
+        for (key in keys) snapshots.age(key.hashesInOtherLanguages + key.persistentHash, now.addingTimeInterval(-maxOf(key.staleAfter, key.staleAfterWhenEmpty) - 1).toEpochMilli())
     }
 
     /** For what the person deleted for good. */
-    suspend fun remove(keys: List<CacheKey>) = snapshots.delete(keys.map { it.persistentHash })
+    suspend fun remove(keys: List<CacheKey>) = database.withTransaction {
+        for (key in keys) snapshots.delete(key.hashesInOtherLanguages + key.persistentHash)
+    }
 
     /** On sign-out: the next account must never see a row of this one. */
     suspend fun invalidateAll() = snapshots.deleteAll()

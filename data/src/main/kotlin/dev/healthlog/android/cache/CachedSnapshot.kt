@@ -33,6 +33,9 @@ internal interface CachedSnapshotDao {
     @Query("SELECT * FROM cached_snapshots WHERE keyHash = :keyHash")
     suspend fun find(keyHash: String): CachedSnapshot?
 
+    @Query("SELECT * FROM cached_snapshots WHERE keyHash IN (:keyHashes) ORDER BY updatedAt DESC LIMIT 1")
+    suspend fun newest(keyHashes: List<String>): CachedSnapshot?
+
     @Upsert
     suspend fun write(row: CachedSnapshot)
 
@@ -40,8 +43,8 @@ internal interface CachedSnapshotDao {
     suspend fun delete(keyHashes: List<String>)
 
     /** Never younger than it was. */
-    @Query("UPDATE cached_snapshots SET updatedAt = MIN(updatedAt, :updatedAt) WHERE keyHash = :keyHash")
-    suspend fun age(keyHash: String, updatedAt: Long)
+    @Query("UPDATE cached_snapshots SET updatedAt = MIN(updatedAt, :updatedAt) WHERE keyHash IN (:keyHashes)")
+    suspend fun age(keyHashes: List<String>, updatedAt: Long)
 
     @Query("DELETE FROM cached_snapshots")
     suspend fun deleteAll()
@@ -65,9 +68,10 @@ internal abstract class CacheDatabase : RoomDatabase() {
     abstract fun snapshots(): CachedSnapshotDao
 }
 
-/** A stored value and when it was stored. */
-data class Cached<T>(val value: T, val updatedAt: Instant) {
+/** A stored value and when it was stored. One [isInAnotherLanguage] shows until the new answer is here, and is never fresh. */
+data class Cached<T>(val value: T, val updatedAt: Instant, val isInAnotherLanguage: Boolean = false) {
     fun isStale(per: CacheKey, now: Instant = HLClock.now()): Boolean {
+        if (isInAnotherLanguage) return true
         val isEmpty = (value as? EmptyCacheAnswer)?.isEmptyAnswer == true
         return now.timeIntervalSince(updatedAt) > (if (isEmpty) per.staleAfterWhenEmpty else per.staleAfter)
     }

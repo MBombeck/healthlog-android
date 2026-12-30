@@ -4,7 +4,7 @@ HealthLogTests/App/ForegroundCoordinatorTests.swift	HealthLog/App/ForegroundCoor
 HealthLogTests/App/HLSceneDelegateTests.swift	HealthLog/App/HLSceneDelegate.swift	6	open
 HealthLogTests/App/LaunchSessionActivationTests.swift	HealthLog/App/HealthLogApp+LaunchSession.swift	22	open
 HealthLogTests/App/RootPrivacyShieldHeartTests.swift	HealthLog/App/RootPrivacyShield.swift	8	open
-HealthLogTests/Cache/CacheLanguageTests.swift	HealthLog/DesignSystem/HLAdaptiveGrid.swift	6	open
+HealthLogTests/Cache/CacheLanguageTests.swift	HealthLog/DesignSystem/HLAdaptiveGrid.swift	6	transferred
 HealthLogTests/Cache/InsightsDailyCacheTests.swift	HealthLog/Models/Insight.swift	11	open
 HealthLogTests/Cache/ReachabilityBannerTests.swift	HealthLog/DesignSystem/ReachabilityBanner.swift	5	open
 HealthLogTests/Cache/SWRCacheContentionTests.swift	HealthLog/Cache/SWRCache.swift	1	open

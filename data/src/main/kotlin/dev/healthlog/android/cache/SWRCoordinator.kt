@@ -166,10 +166,13 @@ class SWRCoordinator(
 
     /** Decoding a year of readings takes a while. It does not hold up the others. */
     internal suspend fun <T : Any> storedRow(key: CacheKey, serializer: KSerializer<T>): Cached<T>? {
-        val raw = withContext(isolation) { if (key.persistentHash in outdatedHere) null else cache().readPayload(key) } ?: return null
+        val raw = withContext(isolation) {
+            if (key.persistentHash in outdatedHere) return@withContext null
+            cache().readPayload(key)?.takeUnless { row -> row.isInAnotherLanguage && key.hashesInOtherLanguages.any { it in outdatedHere } }
+        } ?: return null
         val value = withContext(Dispatchers.Default) { SWRCache.decodePayload(raw.value, key, serializer) } ?: return null
         withContext(isolation) { handedOut += key.persistentHash }
-        return Cached(value, raw.updatedAt)
+        return Cached(value, raw.updatedAt, raw.isInAnotherLanguage)
     }
 
     private fun seen(cached: Cached<*>?, forceRevalidate: Boolean): Seen? = if (forceRevalidate) null else Seen(cached?.updatedAt)

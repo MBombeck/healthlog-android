@@ -47,6 +47,17 @@ class ImagingExamDraftTests : ScreensTest() {
         }
     }
 
+    // MARK: - The filter
+
+    @Test
+    fun `the list offers the kinds it has, and an unknown one under other imaging`() {
+        fun exam(id: String, wire: String) = exam(id, "2026-11-02").copy(modality = ImagingModality.of(wire))
+        val exams = listOf(exam("a", "X_RAY"), exam("b", "PET"), exam("c", "MRI"), exam("d", "OTHER"))
+        assertEquals(listOf(ImagingModality.Mri, ImagingModality.XRay, ImagingModality.Other), ImagingPresentation.kinds(exams))
+        assertEquals(listOf("b", "d"), ImagingPresentation.exams(exams, of = ImagingModality.Other).map { it.id })
+        assertEquals(exams, ImagingPresentation.exams(exams, of = null))
+    }
+
     // MARK: - The form
 
     @Test

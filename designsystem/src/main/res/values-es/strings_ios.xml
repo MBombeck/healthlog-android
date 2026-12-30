@@ -4852,6 +4852,7 @@
     <string name="med_inventory_editor_firstuse_clear_cta">Marcar como sin abrir</string>
     <string name="med_inventory_editor_firstuse_cta">Marcar como abierto</string>
     <string name="med_inventory_editor_lifecycle_label">Situación</string>
+    <string name="med_inventory_editor_notusedup_cta">Marcar como no agotado</string>
     <string name="med_inventory_editor_title_add">Añadir existencias</string>
     <string name="med_inventory_editor_title_edit">Corregir existencias</string>
     <string name="med_inventory_editor_type_label">Envase</string>

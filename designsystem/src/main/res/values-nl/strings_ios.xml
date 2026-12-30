@@ -4852,6 +4852,7 @@
     <string name="med_inventory_editor_firstuse_clear_cta">Markeer als ongeopend</string>
     <string name="med_inventory_editor_firstuse_cta">Markeer als geopend</string>
     <string name="med_inventory_editor_lifecycle_label">Toestand</string>
+    <string name="med_inventory_editor_notusedup_cta">Markeer als niet op</string>
     <string name="med_inventory_editor_title_add">Voorraad toevoegen</string>
     <string name="med_inventory_editor_title_edit">Voorraad corrigeren</string>
     <string name="med_inventory_editor_type_label">Verpakking</string>

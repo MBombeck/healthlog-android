@@ -4852,6 +4852,7 @@
     <string name="med_inventory_editor_firstuse_clear_cta">Als ungeöffnet markieren</string>
     <string name="med_inventory_editor_firstuse_cta">Als geöffnet markieren</string>
     <string name="med_inventory_editor_lifecycle_label">Zustand</string>
+    <string name="med_inventory_editor_notusedup_cta">Als nicht aufgebraucht markieren</string>
     <string name="med_inventory_editor_title_add">Bestand hinzufügen</string>
     <string name="med_inventory_editor_title_edit">Bestand korrigieren</string>
     <string name="med_inventory_editor_type_label">Behälter</string>

@@ -288,10 +288,18 @@ private fun LifecycleCard(state: SupplyEditorState, onUpdate: suspend (Medicatio
                 HLLinkButton.Alignment.leading, enabled = !state.isBusy,
             ) { update(MedicationInventoryPatch(markAsFirstUseAt = RecordPatchField.Clear)) }
         }
-        HLLinkButton(
-            localizedString("med.inventory.editor.usedup.cta"), Modifier.testTag("med.inventory.editor.usedup"), "checkmark.circle",
-            HLLinkButton.Alignment.leading, enabled = !state.isBusy,
-        ) { update(MedicationInventoryPatch(markAsUsedUp = true)) }
+        if (state.item != null && !state.isCounted && state.item.state == "USED_UP") {
+            // As on the web: how much is in it was never known, so it is a full one again. A counted one gets its number above.
+            HLLinkButton(
+                localizedString("med.inventory.editor.notusedup.cta"), Modifier.testTag("med.inventory.editor.notusedup"), "arrow.uturn.backward.circle",
+                HLLinkButton.Alignment.leading, enabled = !state.isBusy,
+            ) { update(MedicationInventoryPatch(unitsRemaining = state.item.unitsTotal ?: 1.0)) }
+        } else {
+            HLLinkButton(
+                localizedString("med.inventory.editor.usedup.cta"), Modifier.testTag("med.inventory.editor.usedup"), "checkmark.circle",
+                HLLinkButton.Alignment.leading, enabled = !state.isBusy,
+            ) { update(MedicationInventoryPatch(markAsUsedUp = true)) }
+        }
     }
 }
 

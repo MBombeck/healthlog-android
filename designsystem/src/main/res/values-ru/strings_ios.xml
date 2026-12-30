@@ -4852,6 +4852,7 @@
     <string name="med_inventory_editor_firstuse_clear_cta">Отметить как неоткрытую</string>
     <string name="med_inventory_editor_firstuse_cta">Отметить как открытую</string>
     <string name="med_inventory_editor_lifecycle_label">Состояние</string>
+    <string name="med_inventory_editor_notusedup_cta">Отметить как неизрасходованную</string>
     <string name="med_inventory_editor_title_add">Добавить запас</string>
     <string name="med_inventory_editor_title_edit">Исправить запас</string>
     <string name="med_inventory_editor_type_label">Упаковка</string>

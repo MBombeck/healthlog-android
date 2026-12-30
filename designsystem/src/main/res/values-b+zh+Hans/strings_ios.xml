@@ -4852,6 +4852,7 @@
     <string name="med_inventory_editor_firstuse_clear_cta">标记为未开封</string>
     <string name="med_inventory_editor_firstuse_cta">标记为已开封</string>
     <string name="med_inventory_editor_lifecycle_label">使用情况</string>
+    <string name="med_inventory_editor_notusedup_cta">标记为未用完</string>
     <string name="med_inventory_editor_title_add">添加库存</string>
     <string name="med_inventory_editor_title_edit">修正库存</string>
     <string name="med_inventory_editor_type_label">包装</string>

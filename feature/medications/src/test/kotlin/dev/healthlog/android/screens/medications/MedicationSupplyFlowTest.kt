@@ -136,6 +136,19 @@ class MedicationSupplyFlowTest {
     }
 
     @Test
+    fun `a pack called used up by mistake is put back`() {
+        openPage("cre")
+        tap("medications.detail.inventory.item.tube-2")
+        compose.waitForTag("med.inventory.editor.notusedup")
+        assertFalse(shows("med.inventory.editor.usedup"))
+        tap("med.inventory.editor.notusedup")
+        compose.waitFor { compose.onAllNodes(hasText("Used up")).fetchSemanticsNodes().isEmpty() && !shows("med.inventory.editor.notusedup") }
+        assertTrue(writes().single().body, Regex(""""unitsRemaining":1(\.0)?}""").containsMatchIn(writes().single().body))
+        tap("medications.detail.inventory.item.tube-2")
+        compose.waitForTag("med.inventory.editor.usedup")
+    }
+
+    @Test
     fun `where it is counted a pack without a number is not saved`() {
         openPage("lis")
         tap("medications.detail.inventory.register")

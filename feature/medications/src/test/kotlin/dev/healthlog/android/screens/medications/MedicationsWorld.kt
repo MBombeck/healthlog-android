@@ -74,6 +74,10 @@ class MedicationsWorld(
     @Volatile
     var minimum: Int? = 10
 
+    /** The used up tube of the cream was put back. */
+    @Volatile
+    private var isTubeBack = false
+
     /** Set: a write is not answered before it opens. */
     @Volatile
     var writeGate: CountDownLatch? = null
@@ -168,6 +172,10 @@ class MedicationsWorld(
             return 200 to """{"data":$shortOfLisinopril,"error":null}"""
         }
         if (mode == Mode.supply && method == "POST" && path == "/api/medications/lis/inventory") stock += 30
+        if (method == "PATCH" && path == "/api/medications/cre/inventory/tube-2" && "\"unitsRemaining\":1" in body) {
+            isTubeBack = true
+            return 200 to """{"data":{"id":"tube-2","userId":"user-1","medicationId":"cre","state":"ACTIVE","containerType":"OTHER","unitsTotal":null,"unitsRemaining":null},"error":null}"""
+        }
         return when {
             path == "/api/medications/layout" -> 200 to """{"data":{"version":1,"order":["nap","lis"],"updatedAt":"2026-11-30T09:42:00Z"},"error":null}"""
             method == "DELETE" -> 200 to """{"data":{"deleted":true},"error":null}"""
@@ -233,9 +241,10 @@ class MedicationsWorld(
     private val cream = medication(
         "cre", "Zinksalbe", "1 applications", """"asNeeded":true,"deliveryForm":"TOPICAL","schedules":[],"stockDosesRemaining":null,"runwayDays":null,"minimumStockDoses":null,"belowMinimumStock":false""",
     )
-    private val creamPacks = """{"items":[
+    private val creamPacks
+        get() = """{"items":[
         {"id":"tube-1","userId":"user-1","medicationId":"cre","state":"IN_USE","containerType":"OTHER","unitsTotal":null,"unitsRemaining":null,"printedExpiry":"2027-06-30T00:00:00Z"},
-        {"id":"tube-2","userId":"user-1","medicationId":"cre","state":"USED_UP","containerType":"OTHER","unitsTotal":null,"unitsRemaining":0}
+        {"id":"tube-2","userId":"user-1","medicationId":"cre","state":"${if (isTubeBack) "ACTIVE" else "USED_UP"}","containerType":"OTHER","unitsTotal":null,"unitsRemaining":${if (isTubeBack) "null" else "0"}}
     ],"summary":null,"meta":{"total":2}}"""
     private val medications = listOf(
         lisinopril,

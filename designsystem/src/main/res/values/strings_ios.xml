@@ -4852,6 +4852,7 @@
     <string name="med_inventory_editor_firstuse_clear_cta">Mark as unopened</string>
     <string name="med_inventory_editor_firstuse_cta">Mark as opened</string>
     <string name="med_inventory_editor_lifecycle_label">Condition</string>
+    <string name="med_inventory_editor_notusedup_cta">Mark as not used up</string>
     <string name="med_inventory_editor_title_add">Add supply</string>
     <string name="med_inventory_editor_title_edit">Correct supply</string>
     <string name="med_inventory_editor_type_label">Container</string>

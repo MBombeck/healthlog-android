@@ -4852,6 +4852,7 @@
     <string name="med_inventory_editor_firstuse_clear_cta">미개봉으로 표시</string>
     <string name="med_inventory_editor_firstuse_cta">개봉으로 표시</string>
     <string name="med_inventory_editor_lifecycle_label">사용 상태</string>
+    <string name="med_inventory_editor_notusedup_cta">남아 있음으로 표시</string>
     <string name="med_inventory_editor_title_add">재고 추가</string>
     <string name="med_inventory_editor_title_edit">재고 수정</string>
     <string name="med_inventory_editor_type_label">용기</string>

@@ -1084,6 +1084,15 @@
       "ru": "Минимальный запас не задан",
       "zh-Hans": "未设定最低库存"
     },
+    "med.inventory.editor.notusedup.cta": {
+      "en": "Mark as not used up",
+      "de": "Als nicht aufgebraucht markieren",
+      "es": "Marcar como no agotado",
+      "ko": "남아 있음으로 표시",
+      "nl": "Markeer als niet op",
+      "ru": "Отметить как неизрасходованную",
+      "zh-Hans": "标记为未用完"
+    },
     "med.inventory.minimum.below": {
       "en": "Time to restock",
       "de": "Zeit zum Nachfüllen",

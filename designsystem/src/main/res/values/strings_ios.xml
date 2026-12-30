@@ -7812,6 +7812,8 @@
     <string name="vaccinations_site_right_thigh">Right thigh</string>
     <string name="vaccinations_title">Vaccinations</string>
     <string name="vaccinations_unnamed">Vaccination</string>
+    <string name="vaccinations_view_bydate">By date</string>
+    <string name="vaccinations_view_byvaccine">By vaccine</string>
     <string name="visit_form_createtitle">Record a visit</string>
     <string name="visit_form_date">Date and time</string>
     <string name="visit_form_edittitle">Edit visit</string>

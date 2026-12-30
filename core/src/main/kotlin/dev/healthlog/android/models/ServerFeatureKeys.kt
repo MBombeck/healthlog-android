@@ -88,6 +88,9 @@ enum class ServerFeatureKey(override val rawValue: String) : RawRepresentable {
 
     /** Deleting a workout of any source, for good. Without the key only those entered by hand go, and the page offers nothing. */
     workoutsDeleteAnySource("workouts.delete-any-source"),
+
+    /** The vaccinations by vaccine or by date. Without the key they stand by date. */
+    vaccinationsGroupBy("settings.vaccinations-group-by"),
 }
 
 /** The keys of the last answer, as one text with a line for each. */

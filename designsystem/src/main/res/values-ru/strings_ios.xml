@@ -7812,6 +7812,8 @@
     <string name="vaccinations_site_right_thigh">Правое бедро</string>
     <string name="vaccinations_title">Вакцинации</string>
     <string name="vaccinations_unnamed">Вакцинация</string>
+    <string name="vaccinations_view_bydate">По дате</string>
+    <string name="vaccinations_view_byvaccine">По вакцине</string>
     <string name="visit_form_createtitle">Записать визит</string>
     <string name="visit_form_date">Дата и время</string>
     <string name="visit_form_edittitle">Изменить визит</string>

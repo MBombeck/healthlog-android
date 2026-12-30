@@ -4,6 +4,8 @@ import androidx.compose.ui.test.junit4.ComposeContentTestRule
 import dev.healthlog.android.designsystem.HLNavigationPage
 import dev.healthlog.android.designsystem.PushedPage
 import dev.healthlog.android.designsystem.localizedString
+import dev.healthlog.android.models.ServerFeatureKey
+import dev.healthlog.android.models.ServerFeatureKeys
 import dev.healthlog.android.models.VaccinationPermissions
 import dev.healthlog.android.screens.HealthRecordCapture
 import dev.healthlog.android.screens.HealthRecordWorld
@@ -17,6 +19,7 @@ import dev.healthlog.android.screens.waitForTag
 import dev.healthlog.android.screens.waitForText
 import dev.healthlog.android.stores.MoreRoute
 import dev.healthlog.android.testing.capture.CaptureVariant
+import org.junit.After
 import org.junit.Assert.assertTrue
 import org.junit.Test
 
@@ -24,9 +27,28 @@ import org.junit.Test
 class VaccinationsCapture(variant: CaptureVariant) : HealthRecordCapture(variant) {
     private val route = MoreRoute.vaccinations
 
+    @After
+    fun forget() = ServerFeatureKeys.record(emptyList())
+
     @Test
     fun doses() {
         page("vaccinations", route) { waitForTag("vaccinations.list.row") }
+    }
+
+    @Test
+    fun dosesByVaccine() {
+        ServerFeatureKeys.record(listOf(ServerFeatureKey.vaccinationsGroupBy.rawValue))
+        page("vaccinations-by-vaccine", route) { waitForTag("vaccinations.list.row") }
+    }
+
+    @Test
+    fun dosesMenu() {
+        ServerFeatureKeys.record(listOf(ServerFeatureKey.vaccinationsGroupBy.rawValue))
+        page("vaccinations-menu", route) {
+            waitForTag("vaccinations.list.row")
+            press("vaccinations.settings")
+            waitForTag("vaccinations.settings.byDate")
+        }
     }
 
     @Test

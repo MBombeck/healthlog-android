@@ -7812,6 +7812,8 @@
     <string name="vaccinations_site_right_thigh">Rechterdij</string>
     <string name="vaccinations_title">Vaccinaties</string>
     <string name="vaccinations_unnamed">Vaccinatie</string>
+    <string name="vaccinations_view_bydate">Op datum</string>
+    <string name="vaccinations_view_byvaccine">Per vaccin</string>
     <string name="visit_form_createtitle">Bezoek vastleggen</string>
     <string name="visit_form_date">Datum en tijd</string>
     <string name="visit_form_edittitle">Bezoek bewerken</string>

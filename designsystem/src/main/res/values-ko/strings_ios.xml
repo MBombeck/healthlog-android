@@ -4668,9 +4668,16 @@
     <string name="measurements_shorttypewristtemperature">손목 온도</string>
     <string name="measurements_typebodymassindex">체질량지수</string>
     <string name="measurements_typeheartratevariability">심박변이도 (SDNN)</string>
+    <string name="measurements_typepapahi">AHI (CPAP 기기)</string>
+    <string name="measurements_typepapleak">CPAP 누출</string>
+    <string name="measurements_typepappressure">CPAP 압력</string>
+    <string name="measurements_typepapusage">CPAP 사용 시간</string>
+    <string name="measurements_typephoneunlocks">휴대폰 잠금 해제</string>
     <string name="measurements_typerecoveryscoreoura">Oura Readiness</string>
     <string name="measurements_typerecoveryscorepolar">Polar Nightly Recharge</string>
     <string name="measurements_typerecoveryscorewhoop">WHOOP Recovery</string>
+    <string name="measurements_typescreentime">스크린 타임</string>
+    <string name="measurements_typescreentimeevening">21시 이후 스크린 타임</string>
     <string name="measurements_typesleepqualityself">수면의 질 (직접 평가)</string>
     <string name="measurements_typesleepscoregarmin">Garmin 수면 점수</string>
     <string name="measurements_typesleepscoreoura">Oura 수면 점수</string>

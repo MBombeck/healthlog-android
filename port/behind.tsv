@@ -60,7 +60,6 @@ HealthLog/Models/ReportLeafDisplay.swift	cc45a113649a5a1d	252e62d9de669d4b	chang
 HealthLog/Models/ReportSelection.swift	b2b3d588370121eb	5b53103ac315e06b	changed since iOS 1.8.0, reference is iOS 1.8.0 (ported)
 HealthLog/Models/ScoreDetailWire.swift	9671094d3eafecd6	4b8bc470073f6e22	changed since iOS 1.8.0, reference is iOS 1.8.0 (ported)
 HealthLog/Models/ServerCapabilities.swift	30bfa20b53c0e5b4	9120d1a027938aa0	changed since iOS 1.8.0, reference is iOS 1.8.0 (ported)
-HealthLog/Models/ServerFeatureKeys.swift	f5eda6c195f91077	480ac31b2db6e24f	changed since iOS 1.8.0, reference is iOS 1.8.0 (ported)
 HealthLog/Models/ShareLinkDTO.swift	3eccce60d069d92b	c94ba091de831f27	changed since iOS 1.8.0, reference is iOS 1.8.0 (ported)
 HealthLog/Models/TimelineDay.swift	c05dcbbe57e2a61b	ec470ef46076dc40	changed since iOS 1.8.0, reference is iOS 1.8.0 (ported)
 HealthLog/Models/TreatmentSeriesDraft.swift	8d994b2886040eab	7d081344bb705d49	changed since iOS 1.8.0, reference is iOS 1.8.0 (ported)

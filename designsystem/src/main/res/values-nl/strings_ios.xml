@@ -4668,9 +4668,16 @@
     <string name="measurements_shorttypewristtemperature">Polstemperatuur</string>
     <string name="measurements_typebodymassindex">Body-mass-index</string>
     <string name="measurements_typeheartratevariability">Hartslagvariabiliteit (SDNN)</string>
+    <string name="measurements_typepapahi">AHI (CPAP-apparaat)</string>
+    <string name="measurements_typepapleak">CPAP-lekkage</string>
+    <string name="measurements_typepappressure">CPAP-druk</string>
+    <string name="measurements_typepapusage">CPAP-gebruik</string>
+    <string name="measurements_typephoneunlocks">Telefoon ontgrendeld</string>
     <string name="measurements_typerecoveryscoreoura">Oura Readiness</string>
     <string name="measurements_typerecoveryscorepolar">Polar Nightly Recharge</string>
     <string name="measurements_typerecoveryscorewhoop">WHOOP Recovery</string>
+    <string name="measurements_typescreentime">Schermtijd</string>
+    <string name="measurements_typescreentimeevening">Schermtijd na 21:00</string>
     <string name="measurements_typesleepqualityself">Slaapkwaliteit (eigen beoordeling)</string>
     <string name="measurements_typesleepscoregarmin">Garmin-slaapscore</string>
     <string name="measurements_typesleepscoreoura">Oura-slaapscore</string>

@@ -4668,9 +4668,16 @@
     <string name="measurements_shorttypewristtemperature">Температура запястья</string>
     <string name="measurements_typebodymassindex">Индекс массы тела</string>
     <string name="measurements_typeheartratevariability">Вариабельность сердечного ритма (SDNN)</string>
+    <string name="measurements_typepapahi">ИАГ (аппарат СИПАП)</string>
+    <string name="measurements_typepapleak">Утечка СИПАП</string>
+    <string name="measurements_typepappressure">Давление СИПАП</string>
+    <string name="measurements_typepapusage">Использование СИПАП</string>
+    <string name="measurements_typephoneunlocks">Разблокировки телефона</string>
     <string name="measurements_typerecoveryscoreoura">Oura Readiness</string>
     <string name="measurements_typerecoveryscorepolar">Polar Nightly Recharge</string>
     <string name="measurements_typerecoveryscorewhoop">WHOOP Recovery</string>
+    <string name="measurements_typescreentime">Экранное время</string>
+    <string name="measurements_typescreentimeevening">Экранное время после 21:00</string>
     <string name="measurements_typesleepqualityself">Качество сна (своя оценка)</string>
     <string name="measurements_typesleepscoregarmin">Балл сна Garmin</string>
     <string name="measurements_typesleepscoreoura">Балл сна Oura</string>

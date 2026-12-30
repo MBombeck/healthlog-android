@@ -17,7 +17,6 @@ import androidx.compose.ui.test.onLast
 import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performImeAction
-import androidx.compose.ui.test.performScrollTo
 import androidx.compose.ui.test.performTextInput
 import androidx.compose.ui.test.performTouchInput
 import androidx.test.core.app.ApplicationProvider
@@ -172,7 +171,8 @@ class DocumentsCapture(variant: CaptureVariant) : FiledRecordsCapture(variant) {
         val world = vault()
         capture("documents-episode-link", before = {
             waitFor("documents.episodeCard.link")
-            onNodeWithTag("documents.episodeCard.link").performScrollTo().performClick()
+            show("documents.episodeCard.link")
+            tap("documents.episodeCard.link")
             waitFor("documents.linkPicker.row")
         }) { HLPage { EpisodeDocumentsCard(world.container, "c1") {} } }
     }

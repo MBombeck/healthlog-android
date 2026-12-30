@@ -10,6 +10,7 @@ PORT = pathlib.Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(PORT))
 
 import accepted  # noqa: E402
+import behind  # noqa: E402
 import examples  # noqa: E402
 import forbidden  # noqa: E402
 import portmap  # noqa: E402
@@ -106,7 +107,9 @@ class Source(unittest.TestCase):
         self.assertEqual(source.declared_names(SWIFT), ["Kind", "Row", "adHoc", "hlGap", "id", "load", "slot"])
 
 
-class PortMap(unittest.TestCase):
+class SmallPort(unittest.TestCase):
+    """One Swift file and one Kotlin file."""
+
     def setUp(self):
         folder = tempfile.TemporaryDirectory()
         self.addCleanup(folder.cleanup)
@@ -135,6 +138,8 @@ class PortMap(unittest.TestCase):
     def problems(self):
         return portmap.check(self.ios, self.port)
 
+
+class PortMap(SmallPort):
     def test_a_filled_map_is_clean_and_may_be_open_until_the_first_pass_is_complete(self):
         self.assertEqual(self.problems(), [])
         self.reference("1.7.0", complete="true")
@@ -262,6 +267,84 @@ class PortMap(unittest.TestCase):
     def test_string_names(self):
         names = json.loads((PORT / "vectors/values/string-names.json").read_text())
         self.assertEqual({key: portmap.string_name(key) for key in names}, names)
+
+
+class Behind(SmallPort):
+    """The list of known differences: each way to let one more through fails."""
+
+    path = "HealthLog/Models/Row.swift"
+
+    def setUp(self):
+        super().setUp()
+        self.edit(status="ported", kotlin="Row.kt", checksum="0" * 16)
+        (self.ios / "HealthLog/Models/Other.swift").write_text("struct Other {}")
+        portmap.fill(self.ios, self.port)
+        self.git("init", "-b", "main")
+        self.list()
+        self.git("add", "-A")
+        self.git("commit", "-m", "before")
+
+    def git(self, *command):
+        subprocess.run(["git", "-c", "user.name=t", "-c", "user.email=t@t", "-c", "commit.gpgsign=false", "-C", str(self.root), *command], check=True, capture_output=True)
+
+    def around(self):
+        return self.ios, portmap.read_rows(self.port), portmap.fingerprint(self.ios), self.port
+
+    def list(self):
+        behind.write(self.problems(), *self.around())
+
+    def judged(self, base="main"):
+        return behind.judge(self.problems(), *self.around(), base=base)
+
+    def append(self, *cells):
+        with (self.port / behind.NAME).open("a") as file:
+            file.write("\t".join(cells) + "\n")
+
+    def test_what_is_listed_passes_and_is_counted(self):
+        self.assertEqual(self.judged(), ([], 1))
+
+    def test_a_new_difference_fails(self):
+        (self.ios / "HealthLog/Models/New.swift").write_text("struct New {}")
+        self.assertEqual(self.judged(), (["HealthLog/Models/New.swift: no row in map.tsv"], 1))
+
+    def test_a_listed_one_that_changed_on_either_side_fails(self):
+        kotlin = self.root / "Row.kt"
+        for file, text in ((self.swift, SWIFT + "let more = 1\n"), (kotlin, KOTLIN + "val more = 1\n")):
+            before = file.read_text()
+            file.write_text(text)
+            (problem,), listed = self.judged()
+            self.assertIn("one side has changed since: settle it", problem)
+            self.assertEqual(listed, 0)
+            file.write_text(before)
+        self.assertEqual(self.judged(), ([], 1))
+
+    def test_a_settled_one_that_is_still_listed_fails(self):
+        portmap.settle(self.ios, [self.path], self.port, status="ported")
+        self.assertIn("not a problem any more", self.judged()[0][0])
+        self.list()
+        self.assertEqual(self.judged(), ([], 0))
+        self.assertEqual(behind.read(self.port), [])
+
+    def test_an_additional_or_altered_line_fails(self):
+        self.edit(kotlin="Gone.kt")
+        rows = portmap.read_rows(self.port)
+        (line,) = {behind.entry(problem, *self.around()) for problem in self.problems()}
+        (self.port / behind.NAME).write_text("\t".join(behind.COLUMNS) + "\n")
+        self.append(*line)
+        self.assertEqual(self.judged(base=None), ([], 1), "in itself the list is right")
+        self.assertIn("new or altered in behind.tsv", self.judged()[0][0])
+        self.assertEqual(rows, portmap.read_rows(self.port))
+        self.append(*line)
+        self.assertIn("HealthLog/Models/Row.swift: twice in behind.tsv", self.judged()[0])
+
+    def test_the_command_never_adds_a_line(self):
+        (self.ios / "HealthLog/Models/New.swift").write_text("struct New {}")
+        self.list()
+        self.assertEqual([line[0] for line in behind.read(self.port)], [self.path])
+
+    def test_only_a_swift_file_or_values_from_swift_can_be_listed(self):
+        for problem in ("scope.txt: HealthLog/Models/*.swift matches no Swift file", "core/src/main/kotlin/Own.kt: no row names it", "2 row(s) did not change"):
+            self.assertIsNone(behind.entry(problem, *self.around()))
 
 
 class Accepted(unittest.TestCase):

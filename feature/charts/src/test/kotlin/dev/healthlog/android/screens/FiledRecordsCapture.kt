@@ -11,6 +11,7 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.runtime.snapshots.SnapshotStateList
 import androidx.compose.runtime.toMutableStateList
+import androidx.compose.ui.semantics.SemanticsActions
 import androidx.compose.ui.semantics.SemanticsProperties
 import androidx.compose.ui.semantics.text
 import androidx.compose.ui.test.ComposeTimeoutException
@@ -23,6 +24,7 @@ import androidx.compose.ui.test.onAllNodesWithTag
 import androidx.compose.ui.test.onFirst
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performScrollTo
+import androidx.compose.ui.test.performSemanticsAction
 import androidx.compose.ui.test.performTextInput
 import androidx.test.core.app.ApplicationProvider
 import dev.healthlog.android.designsystem.HLNavigationPage
@@ -118,9 +120,11 @@ abstract class FiledRecordsCapture(variant: CaptureVariant) : ScreenCapture(vari
         waitForIdle()
     }
 
+    /** On the row itself, not on the place where it stood: a late answer moves it away from under the finger. */
     protected fun ComposeContentTestRule.tap(tag: String) {
         waitFor(tag)
-        onAllNodesWithTag(tag, useUnmergedTree = true).onFirst().performClick()
+        val row = onAllNodesWithTag(tag, useUnmergedTree = true).onFirst()
+        if (SemanticsActions.OnClick in row.fetchSemanticsNode().config) row.performSemanticsAction(SemanticsActions.OnClick) else row.performClick()
         waitForIdle()
     }
 

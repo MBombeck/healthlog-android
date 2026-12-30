@@ -26,6 +26,7 @@ FAMILIES = [
     (r"androidx\.compose[.:]", "Jetpack Compose", "composeBom", APACHE, ANDROIDX),
     (r"androidx\.activity:", "AndroidX Activity", "activityCompose", APACHE, ANDROIDX),
     (r"androidx\.browser:", "AndroidX Browser", "browser", APACHE, ANDROIDX),
+    (r"androidx\.camera:", "AndroidX CameraX", "camera", APACHE, ANDROIDX),
     (r"androidx\.core:", "AndroidX Core", "coreKtx", APACHE, ANDROIDX),
     (r"androidx\.datastore:", "AndroidX DataStore", "datastore", APACHE, ANDROIDX),
     (r"androidx\.glance:", "AndroidX Glance", "glance", APACHE, ANDROIDX),

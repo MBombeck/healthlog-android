@@ -64,7 +64,7 @@ private var blocks: [(name: String, width: CGFloat?, view: AnyView)] {
             HLStatCell(label: "Ø Länge", value: "28", unit: "Tage"), HLStatCell(label: "Schwankung", value: "1", unit: "Tage"),
             HLStatCell(label: "Ø Periode", value: "5", unit: "Tage"), HLStatCell(label: "Längster Zyklus im Jahr", value: "31", unit: "Tage"),
         ])),
-        at(row, "tileActions", HLTileActions([HLTileAction.Item("med.card.action.taken", icon: "checkmark") {}, HLTileAction.Item("med.card.action.skipped", icon: "forward.end") {}])),
+        at(row, "tileActions", HLTileActions([HLTileAction.Item("med.card.action.taken", icon: "checkmark") {}, HLTileAction.Item("med.card.action.skipped", icon: "forward.end") {}], subject: nil)),
         at(page, "linkButton", HLLinkButton(t("Den Coach fragen"), systemImage: "sparkles", alignment: .leading) {}),
         at(page, "emptyState", HLEmptyState(icon: "figure.run", title: t("Noch keine Workouts"), message: t("Workouts erscheinen hier, sobald Apple Watch oder Withings sie liefern."))),
         at(row, "emptyNote", HLEmptyNote(verbatim: "Noch keine Einnahmen erfasst.")),
@@ -161,7 +161,7 @@ private var pictures: [(String, AnyView)] {
                     }
                     .font(.hlFootnote)
                     .foregroundStyle(HLText.secondary)
-                    HLTileActions([HLTileAction.Item("med.card.action.taken", icon: "checkmark") {}, HLTileAction.Item("med.card.action.skipped", icon: "forward.end") {}])
+                    HLTileActions([HLTileAction.Item("med.card.action.taken", icon: "checkmark") {}, HLTileAction.Item("med.card.action.skipped", icon: "forward.end") {}], subject: nil)
                 }
             }
             HLCard { VStack(alignment: .leading) { HLSettingsToggleRow(title: "Daily", description: "Weekly", isOn: .constant(true)); HLIconTextRow(icon: "bell", verbatim: "Die Erinnerung kommt zur geplanten Zeit.") } }

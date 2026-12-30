@@ -2,9 +2,12 @@ package dev.healthlog.android.app
 
 import android.database.sqlite.SQLiteDatabase
 import android.os.ParcelFileDescriptor
+import androidx.compose.ui.semantics.SemanticsProperties
+import androidx.compose.ui.semantics.getOrNull
 import androidx.compose.ui.test.hasContentDescription
 import androidx.compose.ui.test.hasSetTextAction
 import androidx.compose.ui.test.hasText
+import androidx.compose.ui.test.isHeading
 import androidx.compose.ui.test.junit4.v2.createAndroidComposeRule
 import androidx.compose.ui.test.onAllNodesWithTag
 import androidx.compose.ui.test.onNodeWithTag
@@ -73,16 +76,20 @@ class RealServerTest {
         repeat(12) {
             compose.waitUntil("the next page of the setup", 60_000) { isShown(until) || isShown("setup.who.me") || answers.any(::isShown) }
             if (isShown(until)) return
+            val page = titles()
             if (isShown("setup.who.me")) {
                 tap("setup.who.me")
                 tap("setup.step.continue")
             } else {
                 tap(answers.first(::isShown))
             }
-            compose.waitForIdle()
+            // The page stays until the server has the answer. A second tap would hit it while it leaves.
+            compose.waitUntil("the setup goes on after $page", 60_000) { titles() != page }
         }
         throw AssertionError("the setup does not end")
     }
+
+    private fun titles() = compose.onAllNodes(isHeading()).fetchSemanticsNodes().flatMap { it.config.getOrNull(SemanticsProperties.Text).orEmpty() }.map { it.text }
 
     /** Past the app: what the server holds, and a reading this app cannot enter yet. */
     private fun ask(method: String, path: String, body: String? = null): String {
@@ -122,8 +129,18 @@ class RealServerTest {
         val id = app.container.medicationsStore.medications.single { it.name == MEDICATION }.id
         tap("plus.circle")
         tap("capture.picker.row.medication")
-        waitFor("med.intake_form.time")
-        tap("med.intake_form.save")
+        // Its dose is at eight. While that one is due the sheet asks for it at once, at any other time the form is behind a button.
+        fun isShown(tag: String) = compose.onAllNodesWithTag(tag).fetchSemanticsNodes().isNotEmpty()
+        compose.waitUntil("the sheet for a dose", 60_000) { isShown("meds.quick.commit") || isShown("meds.quick.freelog") }
+        // The sheet opens the only dose that is due by itself.
+        compose.waitForIdle()
+        if (isShown("meds.quick.commit")) {
+            tap("meds.quick.commit")
+        } else {
+            tap("meds.quick.freelog")
+            waitFor("med.intake_form.time")
+            tap("med.intake_form.save")
+        }
         compose.waitUntil("the server has the dose", 30_000) { "\"takenAt\":\"" in ask("GET", "/api/medications/$id/intake?limit=5") }
     }
 

@@ -106,6 +106,8 @@ class SWRCoordinator(
 
     internal suspend fun cache(): SWRCache = cacheState.value()
 
+    internal suspend fun isOnline(): Boolean = reachability.isCurrentlyOnline()
+
     internal suspend fun write(key: CacheKey, payload: ByteArray) = cache().write(key, payload)
 
     /** Seconds. */

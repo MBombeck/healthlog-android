@@ -15,6 +15,7 @@ import java.time.Instant
 @Entity(tableName = "cached_snapshots")
 class CachedSnapshot(
     @PrimaryKey val keyHash: String,
+    /** Sealed, see [SWRCache]. */
     val payloadData: ByteArray,
     /** Milliseconds since 1970. */
     val updatedAt: Long,
@@ -58,7 +59,8 @@ internal interface CachedSnapshotDao {
     suspend fun count(): Int
 }
 
-@Database(entities = [CachedSnapshot::class], version = 1, exportSchema = false)
+/** Version 1 held the answers in the clear. Room drops its rows; they are fetched again. */
+@Database(entities = [CachedSnapshot::class], version = 2, exportSchema = false)
 internal abstract class CacheDatabase : RoomDatabase() {
     abstract fun snapshots(): CachedSnapshotDao
 }

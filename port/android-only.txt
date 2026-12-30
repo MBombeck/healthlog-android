@@ -155,3 +155,5 @@ data/src/main/**/stores/MedicationsStore+NextDose.kt: the same for MedicationsSt
 data/src/main/**/stores/MedicationsStore+TapDose.kt: the same for MedicationsStore+TapDose.swift, with the day before of MedicationsStore+TodayList.swift
 core/src/main/**/models/MedicationSlotDose.kt: which plan a dose belongs to and how much it is; iOS reads the dose of the medication
 core/src/main/**/models/SlotDose.kt: how much one dose is as the server resolved it, and that it said nothing
+data/src/main/**/stores/DashboardStore+Stored.kt: the start page without a connection shows the last known values with their time; iOS shows none on the first start of a day
+feature/home/src/main/**/dashboard/StoredValuesLine.kt: the line over the tiles for it

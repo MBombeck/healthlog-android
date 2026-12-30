@@ -178,6 +178,8 @@ HealthLogTests/DesignSystem/TileActionSubjectTests.swift	HealthLog/Screens/Insig
 HealthLogTests/DesignSystem/TileFlowLayoutTests.swift	HealthLog/Screens/Insights/Sub/InsightsScoreHead.swift	15	open
 HealthLogTests/DesignSystem/TokensRegressionTests.swift	HealthLog/DesignSystem/HLTileActionButton.swift	19	open
 HealthLogTests/DesignSystem/WellnessGradientTests.swift	HealthLog/DesignSystem/Tokens.swift	9	open
+HealthLogTests/Documents/DocumentFactDraftTests.swift	HealthLog/Stores/DocumentFactDraft.swift	15	transferred
+HealthLogTests/Documents/DocumentFactsReviewStoreTests.swift	HealthLog/Stores/DocumentFactsReviewStore.swift	13	transferred
 HealthLogTests/Documents/DocumentImageEncoderTests.swift	HealthLog/Screens/Documents/DocumentImageEncoder.swift	4	open
 HealthLogTests/Documents/DocumentTransferTests.swift	HealthLog/Screens/Documents/DocumentTransfer.swift	9	open
 HealthLogTests/FHIR/FHIRBundleReferenceIntegrityTests.swift	HealthLog/Models/ServerCapabilities.swift	6	open
@@ -291,6 +293,7 @@ HealthLogTests/Models/MoodRelationsDTODecodeTests.swift	HealthLog/Models/MoodRel
 HealthLogTests/Models/NextVisitContractTests.swift	HealthLog/Stores/NextVisitModel.swift	6	transferred
 HealthLogTests/Models/ReadingOriginTests.swift	HealthLog/Models/ReadingOrigin.swift	11	transferred
 HealthLogTests/Models/ReadingTimeZoneTests.swift	HealthLog/Models/ReadingTimeZone.swift	9	open
+HealthLogTests/Models/RecordPeriodTests.swift	HealthLog/Services/AI/MDRSafetyFilter+Grammar.swift	4	transferred
 HealthLogTests/Models/RecordedNumberTests.swift	HealthLog/Models/RecordedNumber.swift	5	transferred
 HealthLogTests/Models/RelatedLinksTests.swift	HealthLog/Models/RelatedLink.swift	13	open
 HealthLogTests/Models/ReportLeafDisplayTests.swift	HealthLog/Models/ReportLeafDisplay.swift	3	open
@@ -321,6 +324,7 @@ HealthLogTests/PushRelay/PushRelayRefusedActionTests.swift	HealthLog/DesignSyste
 HealthLogTests/PushRelay/PushRelayRoundThreeTests.swift	HealthLog/DesignSystem/HLSettingsRow.swift	7	open
 HealthLogTests/PushRelay/PushRelayStartTokenResendTests.swift	HealthLog/DesignSystem/HLSettingsRow.swift	5	open
 HealthLogTests/Records/EmergencyProfileTests.swift	HealthLog/Models/Records/EmergencyProfile.swift	11	transferred
+HealthLogTests/Records/RecordRefreshTests.swift	HealthLog/Services/AI/MDRSafetyFilter+Grammar.swift	6	open
 HealthLogTests/Repositories/AICapabilitiesContractTests.swift	HealthLog/Models/AICapabilities.swift	9	open
 HealthLogTests/Repositories/AICoachSettingsRepositoryCoachPrefsTests.swift	HealthLog/Repositories/AICoachSettingsRepository.swift	8	open
 HealthLogTests/Repositories/AnamnesisRepositoryTests.swift	HealthLog/Repositories/AnamnesisRepository.swift	15	transferred
@@ -409,6 +413,8 @@ HealthLogTests/Repositories/PatternsRepositoryTests.swift	HealthLog/Repositories
 HealthLogTests/Repositories/PersonalRecordsRepositoryTests.swift	HealthLog/Repositories/PersonalRecordsRepository.swift	6	open
 HealthLogTests/Repositories/PreferenceInvalidJSON400Tests.swift	HealthLog/Models/DashboardWidgetLayout+Wire.swift	1	open
 HealthLogTests/Repositories/ProfilePatchEncodingTests.swift	HealthLog/Repositories/DashboardRepository.swift	15	open
+HealthLogTests/Repositories/RecordsRepositorySWRTests.swift	HealthLog/Services/AI/MDRSafetyFilter+Grammar.swift	9	open
+HealthLogTests/Repositories/RecordsRepositoryTests.swift	HealthLog/Services/AI/MDRSafetyFilter+Grammar.swift	16	transferred
 HealthLogTests/Repositories/RecoveryInsightsRepositoryTests.swift	HealthLog/Repositories/RecoveryInsightsRepository.swift	15	open
 HealthLogTests/Repositories/ReminderTakeCancelTests.swift	HealthLog/WidgetShared/ResolvedDoseLedger.swift	15	open
 HealthLogTests/Repositories/ReportSelectionRepositoryTests.swift	HealthLog/Repositories/ReportSelectionRepository.swift	13	open
@@ -929,6 +935,7 @@ HealthLogTests/Stores/OnboardingTourStoreTests.swift	HealthLog/Stores/Onboarding
 HealthLogTests/Stores/PenInventoryStoreTests.swift	HealthLog/Screens/GLP1/PenInventoryStore.swift	6	transferred
 HealthLogTests/Stores/PersonalRecordsStoreDerivedMergeTests.swift	HealthLog/Stores/PersonalRecordsStore.swift	4	open
 HealthLogTests/Stores/PersonalRecordsStoreEnrichmentTests.swift	HealthLog/Stores/PersonalRecordsStore.swift	11	transferred
+HealthLogTests/Stores/RecordsStoreOfflineTests.swift	HealthLog/Services/AI/MDRSafetyFilter+Grammar.swift	4	transferred
 HealthLogTests/Stores/ReportSelectionStoreTests.swift	HealthLog/Stores/ReportSelectionStore.swift	12	transferred
 HealthLogTests/Stores/RevalidationGateTests.swift	HealthLog/Stores/RevalidationGate.swift	5	transferred
 HealthLogTests/Stores/SessionsStoreSparesThisDeviceTests.swift	HealthLog/Stores/SessionsStore.swift	5	open

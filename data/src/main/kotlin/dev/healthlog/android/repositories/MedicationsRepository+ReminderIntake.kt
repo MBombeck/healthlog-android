@@ -518,3 +518,4 @@ data class ReminderIntakeReceipt(
 // inlined: correctQueuedOwnDose: noteOwnWrite, a write has one note and the answer replaces it
 // omitted: appleHealth: doses of Apple Health's own medication list; Health Connect has none
 // omitted: externalId: read by the sync of Apple Health's doses
+// inlined: isNotice: it is an error of its own here, so a caller asks for the type

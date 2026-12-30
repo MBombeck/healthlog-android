@@ -1,6 +1,6 @@
 # englishDark
 0 0 402 874	id=vaccinations.detail role=other
-16 128 370 196	id=vaccinations.detail.facts role=other
+16 128 370 218	id=vaccinations.detail.facts role=other
 32 144 338 18	role=staticText label=Date, Sep 14, 2026
 32 166 338 18	role=staticText label=Free text, Boostrix
 32 188 338 18	role=staticText label=Series, Dose 2 of 3
@@ -8,9 +8,13 @@
 32 232 338 18	role=staticText label=Lot expiry date, Mar 31, 2027
 32 254 338 32	role=staticText label=Practice or doctor, Dr. Beispiel, Praxis am Markt
 32 290 338 18	role=staticText label=Injection site, Left upper arm
-16 348 370 20	role=staticText label=Note heading=True
-16 376 370 50	id=vaccinations.detail.note role=other
-32 392 338 18	role=staticText label=Arm war zwei Tage schwer
+32 312 338 18	role=staticText label=Next booster, Sep 14, 2036
+16 370 370 20	role=staticText label=Note heading=True
+16 398 370 50	id=vaccinations.detail.note role=other
+32 414 338 18	role=staticText label=Arm war zwei Tage schwer
+16 472 370 20	role=staticText label=Documents heading=True
+16 500 370 60	id=vaccinations.detail.documents role=other
+32 508 338 44	role=button label=Impfpass Seite 3, Sep 14, 2026 actionable=True
 169 74 64 20	role=staticText label=Tetanus heading=True
 16 62 44 44	id=BackButton role=button label=Back actionable=True
 342 62 44 44	id=vaccinations.detail.menu role=button label=More actionable=True
@@ -29,12 +33,17 @@
 279 272 91 14	text=Praxis am Markt lines=1
 32 290 90 18	text=Injection site lines=1
 264 290 106 18	text=Left upper arm lines=1
-16 348 370 20	text=Note lines=1
-32 392 338 18	text=Arm war zwei Tage schwer lines=1
+32 312 91 18	text=Next booster lines=1
+273 312 97 18	text=Sep 14, 2036 lines=1
+16 370 370 20	text=Note lines=1
+32 414 338 18	text=Arm war zwei Tage schwer lines=1
+16 472 370 20	text=Documents lines=1
+70 513 118 18	text=Impfpass Seite 3 lines=1
+70 533 74 14	text=Sep 14, 2026 lines=1
 169 74 64 20	text=Tetanus lines=1
 # germanLargestFont
 0 0 402 874	id=vaccinations.detail role=other
-16 128 370 551	id=vaccinations.detail.facts role=other
+16 128 370 622	id=vaccinations.detail.facts role=other
 32 144 338 67	role=staticText label=Datum, 14. Sept. 2026
 32 215 338 67	role=staticText label=Freitext, Boostrix
 32 285 338 67	role=staticText label=Serie, Dosis 2 von 3
@@ -42,9 +51,13 @@
 32 427 338 67	role=staticText label=Ablaufdatum der Charge, 31. März 2027
 32 497 338 95	role=staticText label=Praxis oder Arzt, Dr. Beispiel, Praxis am Markt
 32 597 338 67	role=staticText label=Impfstelle, Linker Oberarm
-16 703 370 35	role=staticText label=Notiz heading=True
-16 746 370 64	id=vaccinations.detail.note role=other
-32 762 338 32	role=staticText label=Arm war zwei Tage schwer
+32 667 338 67	role=staticText label=Nächste Auffrischung, 14. Sept. 2036
+16 774 370 35	role=staticText label=Notiz heading=True
+16 817 370 64	id=vaccinations.detail.note role=other
+32 833 338 32	role=staticText label=Arm war zwei Tage schwer
+16 905 370 35	role=staticText label=Dokumente heading=True
+16 948 370 119	id=vaccinations.detail.documents role=other
+32 956 338 103	role=button label=Impfpass Seite 3, 14. Sept. 2026 actionable=True
 91 74 220 20	role=staticText label=Tetanus (Wundstarrkrampf) heading=True
 16 62 44 44	id=BackButton role=button label=Zurück actionable=True
 342 62 44 44	id=vaccinations.detail.menu role=button label=Mehr actionable=True
@@ -63,12 +76,17 @@
 32 564 167 29	text=Praxis am Markt lines=1
 32 597 117 32	text=Impfstelle lines=1
 32 631 190 32	text=Linker Oberarm lines=1
-16 703 370 35	text=Notiz lines=1
-32 762 338 32	text=Arm war zwei Tage schwer lines=1
+32 667 260 32	text=Nächste Auffrischung lines=1
+32 702 186 32	text=14. Sept. 2036 lines=1
+16 774 370 35	text=Notiz lines=1
+32 833 338 32	text=Arm war zwei Tage schwer lines=1
+16 905 370 35	text=Dokumente lines=1
+32 996 200 32	text=Impfpass Seite 3 lines=1
+32 1030 148 29	text=14. Sept. 2026 lines=1
 91 74 220 20	text=Tetanus (Wundstarrkrampf) lines=1
 # germanLight
 0 0 402 874	id=vaccinations.detail role=other
-16 128 370 196	id=vaccinations.detail.facts role=other
+16 128 370 218	id=vaccinations.detail.facts role=other
 32 144 338 18	role=staticText label=Datum, 14. Sept. 2026
 32 166 338 18	role=staticText label=Freitext, Boostrix
 32 188 338 18	role=staticText label=Serie, Dosis 2 von 3
@@ -76,9 +94,13 @@
 32 232 338 18	role=staticText label=Ablaufdatum der Charge, 31. März 2027
 32 254 338 32	role=staticText label=Praxis oder Arzt, Dr. Beispiel, Praxis am Markt
 32 290 338 18	role=staticText label=Impfstelle, Linker Oberarm
-16 348 370 20	role=staticText label=Notiz heading=True
-16 376 370 50	id=vaccinations.detail.note role=other
-32 392 338 18	role=staticText label=Arm war zwei Tage schwer
+32 312 338 18	role=staticText label=Nächste Auffrischung, 14. Sept. 2036
+16 370 370 20	role=staticText label=Notiz heading=True
+16 398 370 50	id=vaccinations.detail.note role=other
+32 414 338 18	role=staticText label=Arm war zwei Tage schwer
+16 472 370 20	role=staticText label=Dokumente heading=True
+16 500 370 60	id=vaccinations.detail.documents role=other
+32 508 338 44	role=button label=Impfpass Seite 3, 14. Sept. 2026 actionable=True
 91 74 220 20	role=staticText label=Tetanus (Wundstarrkrampf) heading=True
 16 62 44 44	id=BackButton role=button label=Zurück actionable=True
 342 62 44 44	id=vaccinations.detail.menu role=button label=Mehr actionable=True
@@ -97,12 +119,17 @@
 279 272 91 14	text=Praxis am Markt lines=1
 32 290 70 18	text=Impfstelle lines=1
 259 290 111 18	text=Linker Oberarm lines=1
-16 348 370 20	text=Notiz lines=1
-32 392 338 18	text=Arm war zwei Tage schwer lines=1
+32 312 153 18	text=Nächste Auffrischung lines=1
+263 312 107 18	text=14. Sept. 2036 lines=1
+16 370 370 20	text=Notiz lines=1
+32 414 338 18	text=Arm war zwei Tage schwer lines=1
+16 472 370 20	text=Dokumente lines=1
+70 513 118 18	text=Impfpass Seite 3 lines=1
+70 533 81 14	text=14. Sept. 2026 lines=1
 91 74 220 20	text=Tetanus (Wundstarrkrampf) lines=1
 # koreanLight
 0 0 402 874	id=vaccinations.detail role=other
-16 128 370 223	id=vaccinations.detail.facts role=other
+16 128 370 249	id=vaccinations.detail.facts role=other
 32 144 338 22	role=staticText label=날짜, 2026년 9월 14일
 32 170 338 22	role=staticText label=직접 입력, Boostrix
 32 196 338 22	role=staticText label=접종 순서, 3회 중 2회차
@@ -110,9 +137,13 @@
 32 248 338 22	role=staticText label=로트 유효기간, 2027년 3월 31일
 32 274 338 35	role=staticText label=의료기관 또는 의사, Dr. Beispiel, Praxis am Markt
 32 313 338 22	role=staticText label=접종 부위, 왼쪽 위팔
-16 375 370 25	role=staticText label=메모 heading=True
-16 408 370 50	id=vaccinations.detail.note role=other
-32 424 338 18	role=staticText label=Arm war zwei Tage schwer
+32 339 338 22	role=staticText label=다음 추가 접종, 2036년 9월 14일
+16 401 370 25	role=staticText label=메모 heading=True
+16 434 370 50	id=vaccinations.detail.note role=other
+32 450 338 18	role=staticText label=Arm war zwei Tage schwer
+16 508 370 25	role=staticText label=문서 heading=True
+16 541 370 60	id=vaccinations.detail.documents role=other
+32 549 338 44	role=button label=Impfpass Seite 3, 2026년 9월 14일 actionable=True
 177 71 47 25	role=staticText label=파상풍 heading=True
 16 62 44 44	id=BackButton role=button label=뒤로 actionable=True
 342 62 44 44	id=vaccinations.detail.menu role=button label=더 보기 actionable=True
@@ -131,6 +162,11 @@
 279 295 91 14	text=Praxis am Markt lines=1
 32 313 59 22	text=접종 부위 lines=1
 310 313 60 22	text=왼쪽 위팔 lines=1
-16 375 370 25	text=메모 lines=1
-32 424 338 18	text=Arm war zwei Tage schwer lines=1
+32 339 91 22	text=다음 추가 접종 lines=1
+254 339 116 22	text=2036년 9월 14일 lines=1
+16 401 370 25	text=메모 lines=1
+32 450 338 18	text=Arm war zwei Tage schwer lines=1
+16 508 370 25	text=문서 lines=1
+70 552 118 18	text=Impfpass Seite 3 lines=1
+70 572 90 18	text=2026년 9월 14일 lines=1
 177 71 47 25	text=파상풍 lines=1

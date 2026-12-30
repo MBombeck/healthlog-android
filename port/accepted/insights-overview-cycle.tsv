@@ -34,7 +34,7 @@
 16 1315 370 222	id=labs.clinicalSignals.changes role=other
 32 1346 270 18	role=staticText label=What changed since your last panel heading=True
 326 1331 44 44	id=labs.clinicalSignals.dismiss role=button label=Dismiss actionable=True
-32 1387 232 18	role=staticText label=Latest 2026-11-20 vs 2026-06-05
+32 1387 244 18	role=staticText label=Latest Nov 20, 2026 vs Jun 5, 2026
 32 1425 338 44	role=other label=HbA1c. 5.6 %. ↓ -0.3, before 5.9. In range
 32 1485 338 44	role=other label=LDL. 130 mg/dL. ↑ +12, before 118. Above range
 16 1553 370 44	id=insights.correlations.discovery role=other
@@ -94,7 +94,7 @@
 63 1222 307 30	text=Nights tracked: 21, Flagged events: 2, trending up, according to your device lines=2
 46 1265 46 14	text=Sources lines=1
 32 1346 270 18	text=What changed since your last panel lines=1
-32 1387 232 18	text=Latest 2026-11-20 vs 2026-06-05 lines=1
+32 1387 244 18	text=Latest Nov 20, 2026 vs Jun 5, 2026 lines=1
 32 1430 44 18	text=HbA1c lines=1
 32 1450 101 14	text=↓ -0.3, before 5.9 lines=1
 327 1430 43 18	text=5.6 % lines=1
@@ -156,7 +156,7 @@
 16 1893 370 577	id=labs.clinicalSignals.changes role=other
 32 1909 338 104	role=staticText label=Was sich seit deinem letzten Befund geändert hat heading=True
 32 2022 64 64	id=labs.clinicalSignals.dismiss role=button label=Ausblenden actionable=True
-32 2098 338 68	role=staticText label=Aktuell 2026-11-20 vs. 2026-06-05
+32 2098 338 68	role=staticText label=Aktuell 20. Nov. 2026 vs. 5. Juni 2026
 32 2186 338 130	role=other label=HbA1c. 5,6 %. ↓ -0,3, vorher 5,9. Im Bereich
 32 2332 338 130	role=other label=LDL. 130 mg/dL. ↑ +12, vorher 118. Über Bereich
 16 2486 370 72	id=insights.correlations.discovery role=other
@@ -216,7 +216,7 @@
 82 1692 288 125	text=Erfasste Nächte: 21, Markierte Ereignisse: 2, Tendenz steigend, laut deinem Gerät lines=4
 58 1829 79 29	text=Quellen lines=1
 32 1909 338 104	text=Was sich seit deinem letzten Befund geändert hat lines=3
-32 2098 338 68	text=Aktuell 2026-11-20 vs. 2026-06-05 lines=2
+32 2098 338 68	text=Aktuell 20. Nov. 2026 vs. 5. Juni 2026 lines=2
 32 2186 75 32	text=HbA1c lines=1
 32 2221 182 29	text=↓ -0,3, vorher 5,9 lines=1
 32 2253 72 32	text=5,6 % lines=1
@@ -278,7 +278,7 @@
 16 1299 370 222	id=labs.clinicalSignals.changes role=other
 32 1332 270 15	role=staticText label=Was sich seit deinem letzten Befund geändert hat heading=True
 326 1315 44 44	id=labs.clinicalSignals.dismiss role=button label=Ausblenden actionable=True
-32 1371 242 18	role=staticText label=Aktuell 2026-11-20 vs. 2026-06-05
+32 1371 261 18	role=staticText label=Aktuell 20. Nov. 2026 vs. 5. Juni 2026
 32 1409 338 44	role=other label=HbA1c. 5,6 %. ↓ -0,3, vorher 5,9. Im Bereich
 32 1469 338 44	role=other label=LDL. 130 mg/dL. ↑ +12, vorher 118. Über Bereich
 16 1537 370 44	id=insights.correlations.discovery role=other
@@ -338,7 +338,7 @@
 63 1206 307 30	text=Erfasste Nächte: 21, Markierte Ereignisse: 2, Tendenz steigend, laut deinem Gerät lines=2
 46 1249 43 14	text=Quellen lines=1
 32 1332 270 15	text=Was sich seit deinem letzten Befund geändert hat lines=1
-32 1371 242 18	text=Aktuell 2026-11-20 vs. 2026-06-05 lines=1
+32 1371 261 18	text=Aktuell 20. Nov. 2026 vs. 5. Juni 2026 lines=1
 32 1414 44 18	text=HbA1c lines=1
 32 1434 102 14	text=↓ -0,3, vorher 5,9 lines=1
 327 1414 43 18	text=5,6 % lines=1
@@ -400,7 +400,7 @@
 16 1367 370 226	id=labs.clinicalSignals.changes role=other
 32 1395 270 22	role=staticText label=지난 검사 이후 달라진 점 heading=True
 326 1383 44 44	id=labs.clinicalSignals.dismiss role=button label=닫기 actionable=True
-32 1439 218 22	role=staticText label=최근 2026-11-20 vs 2026-06-05
+32 1439 272 22	role=staticText label=최근 2026년 11월 20일 vs 2026년 6월 5일
 32 1481 338 44	role=other label=HbA1c. 5.6 %. ↓ -0.3, 이전 5.9. 범위 내
 32 1541 338 44	role=other label=LDL. 130 mg/dL. ↑ +12, 이전 118. 범위 위
 16 1609 370 44	id=insights.correlations.discovery role=other
@@ -460,7 +460,7 @@
 63 1283 295 18	text=추적한 밤: 21, 감지된 이벤트: 2, 증가 추세, 기기 측정 기준 lines=1
 46 1313 23 18	text=출처 lines=1
 32 1395 270 22	text=지난 검사 이후 달라진 점 lines=1
-32 1439 218 22	text=최근 2026-11-20 vs 2026-06-05 lines=1
+32 1439 272 22	text=최근 2026년 11월 20일 vs 2026년 6월 5일 lines=1
 32 1484 44 18	text=HbA1c lines=1
 32 1504 87 18	text=↓ -0.3, 이전 5.9 lines=1
 327 1484 43 18	text=5.6 % lines=1

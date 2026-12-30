@@ -501,6 +501,7 @@ class AppContainer(
 // omitted: smartReminderPhraseService, spotlightCoordinator, trendObservationsService, watchSession: each comes with its area
 // omitted: nutritionMealImporter, makeHealthKitDeliverySink: each comes with its area
 // omitted: wellnessCardVisibilityStore, widgetSnapshotWriter: each comes with its area
+// omitted: retiredCuffQuestionStore: asks whose readings of a cuff wait on the phone; this app never paired one
 // inlined: healthKit, healthKitDailyStatsSync, healthKitHRBucketSync, healthKitUploader, hkReadinessStore: healthSync
 // inlined: aiProviderRepo, avatarRepo, passkeyRepo, sessionsRepo: made for their stores, nobody else reads them
 // inlined: whoopRepo: made for their stores, nobody else reads them

@@ -3,66 +3,74 @@
 32 218 338 38	role=staticText label=Set a home location in the web settings so weather data gets recorded.
 16 296 370 15	role=staticText label=On the move heading=True
 32 330 338 38	id=environment.movement.notConnected role=staticText label=With Dawarich you see your distances and places here.
-16 395 370 35	id=environment.attribution role=other
-94 399 215 14	id=environment.attribution.link role=button label=Weather data by Open-Meteo.com actionable=True
-139 416 125 14	role=button label=License: CC BY 4.0 actionable=True
+32 387 338 44	id=environment.movement.connect role=button label=Connect Dawarich actionable=True
+16 455 370 35	id=environment.attribution role=other
+94 459 215 14	id=environment.attribution.link role=button label=Weather data by Open-Meteo.com actionable=True
+139 476 125 14	role=button label=License: CC BY 4.0 actionable=True
 151 74 100 20	role=staticText label=Environment heading=True
 16 62 44 44	id=BackButton role=button label=Back actionable=True
 104 190 194 20	text=No environment data yet lines=1
 32 218 338 38	text=Set a home location in the web settings so weather data gets recorded. lines=2
 16 296 370 15	text=On the move lines=1
 32 330 338 38	text=With Dawarich you see your distances and places here. lines=2
-94 399 203 14	text=Weather data by Open-Meteo.com lines=1
-139 416 113 14	text=License: CC BY 4.0 lines=1
+32 400 132 18	text=Connect Dawarich lines=1
+94 459 203 14	text=Weather data by Open-Meteo.com lines=1
+139 476 113 14	text=License: CC BY 4.0 lines=1
 151 74 100 20	text=Environment lines=1
 # germanLargestFont
 37 190 329 35	role=staticText label=Noch keine Umweltdaten heading=True
 32 232 338 140	role=staticText label=Lege in den Web-Einstellungen einen Standort fest, damit Wetterdaten erfasst werden.
 16 413 370 30	role=staticText label=Unterwegs heading=True
 32 460 338 68	id=environment.movement.notConnected role=staticText label=Mit Dawarich siehst du hier deine Wege und Orte.
-16 555 370 95	id=environment.attribution role=other
-63 559 275 61	id=environment.attribution.link role=button label=Wetterdaten von Open-Meteo.com actionable=True
-93 621 215 29	role=button label=Lizenz: CC BY 4.0 actionable=True
+32 547 338 44	id=environment.movement.connect role=button label=Dawarich verbinden actionable=True
+16 615 370 95	id=environment.attribution role=other
+63 619 275 61	id=environment.attribution.link role=button label=Wetterdaten von Open-Meteo.com actionable=True
+93 681 215 29	role=button label=Lizenz: CC BY 4.0 actionable=True
 171 74 60 20	role=staticText label=Umwelt heading=True
 16 62 44 44	id=BackButton role=button label=Zurück actionable=True
 37 190 329 35	text=Noch keine Umweltdaten lines=1
 32 232 338 140	text=Lege in den Web-Einstellungen einen Standort fest, damit Wetterdaten erfasst werden. lines=4
 16 413 370 30	text=Unterwegs lines=1
 32 460 338 68	text=Mit Dawarich siehst du hier deine Wege und Orte. lines=2
-63 559 349 61	text=Wetterdaten von Open-Meteo.com lines=2
-93 621 194 29	text=Lizenz: CC BY 4.0 lines=1
+32 553 245 32	text=Dawarich verbinden lines=1
+63 619 349 61	text=Wetterdaten von Open-Meteo.com lines=2
+93 681 194 29	text=Lizenz: CC BY 4.0 lines=1
 171 74 60 20	text=Umwelt lines=1
 # germanLight
 102 190 197 20	role=staticText label=Noch keine Umweltdaten heading=True
 32 218 338 38	role=staticText label=Lege in den Web-Einstellungen einen Standort fest, damit Wetterdaten erfasst werden.
 16 296 370 15	role=staticText label=Unterwegs heading=True
 32 340 338 18	id=environment.movement.notConnected role=staticText label=Mit Dawarich siehst du hier deine Wege und Orte.
-16 395 370 35	id=environment.attribution role=other
-94 399 215 14	id=environment.attribution.link role=button label=Wetterdaten von Open-Meteo.com actionable=True
-142 416 118 14	role=button label=Lizenz: CC BY 4.0 actionable=True
+32 387 338 44	id=environment.movement.connect role=button label=Dawarich verbinden actionable=True
+16 455 370 35	id=environment.attribution role=other
+94 459 215 14	id=environment.attribution.link role=button label=Wetterdaten von Open-Meteo.com actionable=True
+142 476 118 14	role=button label=Lizenz: CC BY 4.0 actionable=True
 171 74 60 20	role=staticText label=Umwelt heading=True
 16 62 44 44	id=BackButton role=button label=Zurück actionable=True
 102 190 197 20	text=Noch keine Umweltdaten lines=1
 32 218 338 38	text=Lege in den Web-Einstellungen einen Standort fest, damit Wetterdaten erfasst werden. lines=2
 16 296 370 15	text=Unterwegs lines=1
 32 340 338 18	text=Mit Dawarich siehst du hier deine Wege und Orte. lines=1
-94 399 203 14	text=Wetterdaten von Open-Meteo.com lines=1
-142 416 106 14	text=Lizenz: CC BY 4.0 lines=1
+32 400 143 18	text=Dawarich verbinden lines=1
+94 459 203 14	text=Wetterdaten von Open-Meteo.com lines=1
+142 476 106 14	text=Lizenz: CC BY 4.0 lines=1
 171 74 60 20	text=Umwelt lines=1
 # koreanLight
 109 190 184 25	role=staticText label=아직 환경 데이터가 없어요 heading=True
 32 223 338 42	role=staticText label=웹 설정에서 기본 위치를 지정하면 날씨 데이터가 기록돼요.
 16 305 370 19	role=staticText label=이동 heading=True
 32 341 338 42	id=environment.movement.notConnected role=staticText label=Dawarich을 연결하면 이동 거리와 장소를 여기에서 볼 수 있어요.
-16 409 370 42	id=environment.attribution role=other
-98 413 207 18	id=environment.attribution.link role=button label=날씨 데이터 제공: Open-Meteo.com actionable=True
-139 433 124 18	role=button label=라이선스: CC BY 4.0 actionable=True
+32 401 338 44	id=environment.movement.connect role=button label=Dawarich 연결 actionable=True
+16 469 370 42	id=environment.attribution role=other
+98 473 207 18	id=environment.attribution.link role=button label=날씨 데이터 제공: Open-Meteo.com actionable=True
+139 493 124 18	role=button label=라이선스: CC BY 4.0 actionable=True
 185 71 32 25	role=staticText label=환경 heading=True
 16 62 44 44	id=BackButton role=button label=뒤로 actionable=True
 109 190 184 25	text=아직 환경 데이터가 없어요 lines=1
 32 223 338 42	text=웹 설정에서 기본 위치를 지정하면 날씨 데이터가 기록돼요. lines=2
 16 305 370 19	text=이동 lines=1
 32 341 338 42	text=Dawarich을 연결하면 이동 거리와 장소를 여기에서 볼 수 있어요. lines=2
-98 413 195 18	text=날씨 데이터 제공: Open-Meteo.com lines=1
-139 433 112 18	text=라이선스: CC BY 4.0 lines=1
+32 412 99 22	text=Dawarich 연결 lines=1
+98 473 195 18	text=날씨 데이터 제공: Open-Meteo.com lines=1
+139 493 112 18	text=라이선스: CC BY 4.0 lines=1
 185 71 32 25	text=환경 lines=1

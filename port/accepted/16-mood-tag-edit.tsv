@@ -1,10 +1,10 @@
 # englishDark
 16 51 370 44	role=button label=Pick date value=Monday, Nov 30, 10:41 AM actionable=True
-16 119 65 74	id=mood.face.5 role=button label=Very good value=5 of 5 actionable=True
+16 119 65 74	id=mood.face.5 role=button label=Great value=5 of 5 actionable=True
 93 119 64 74	id=mood.face.4 role=button label=Good value=4 of 5 actionable=True
-169 119 64 74	id=mood.face.3 role=button label=Neutral value=3 of 5 actionable=True
+169 119 64 74	id=mood.face.3 role=button label=OK value=3 of 5 actionable=True
 245 119 64 74	id=mood.face.2 role=button label=Bad value=2 of 5 actionable=True
-322 119 64 74	id=mood.face.1 role=button label=Very bad value=1 of 5 actionable=True
+322 119 64 74	id=mood.face.1 role=button label=Awful value=1 of 5 actionable=True
 32 237 95 15	role=staticText label=Rate factors heading=True
 32 265 338 83	role=slider label=Sleep quality value=not rated actionable=True
 32 364 338 85	role=slider label=Stress value=not rated actionable=True
@@ -245,11 +245,11 @@
 168 465 65 20	text=New tag lines=1
 # germanLargestFont
 16 -393 370 44	role=button label=Datum wählen value=Montag, 30. Nov., 10:41 actionable=True
-16 -325 370 56	id=mood.face.5 role=button label=Sehr gut value=5 von 5 actionable=True
+16 -325 370 56	id=mood.face.5 role=button label=Super value=5 von 5 actionable=True
 16 -261 370 56	id=mood.face.4 role=button label=Gut value=4 von 5 actionable=True
-16 -197 370 56	id=mood.face.3 role=button label=Neutral value=3 von 5 actionable=True
+16 -197 370 56	id=mood.face.3 role=button label=OK value=3 von 5 actionable=True
 16 -133 370 56	id=mood.face.2 role=button label=Schlecht value=2 von 5 actionable=True
-16 -69 370 56	id=mood.face.1 role=button label=Sehr schlecht value=1 von 5 actionable=True
+16 -69 370 56	id=mood.face.1 role=button label=Lausig value=1 von 5 actionable=True
 32 31 249 30	role=staticText label=Faktoren bewerten heading=True
 32 73 338 111	role=slider label=Schlafqualität value=nicht bewertet actionable=True
 32 199 338 111	role=slider label=Stress value=nicht bewertet actionable=True
@@ -490,11 +490,11 @@
 160 465 82 20	text=Neuer Tag lines=1
 # germanLight
 16 51 370 44	role=button label=Datum wählen value=Montag, 30. Nov., 10:41 actionable=True
-16 119 65 74	id=mood.face.5 role=button label=Sehr gut value=5 von 5 actionable=True
+16 119 65 74	id=mood.face.5 role=button label=Super value=5 von 5 actionable=True
 93 119 64 74	id=mood.face.4 role=button label=Gut value=4 von 5 actionable=True
-169 119 64 74	id=mood.face.3 role=button label=Neutral value=3 von 5 actionable=True
+169 119 64 74	id=mood.face.3 role=button label=OK value=3 von 5 actionable=True
 245 119 64 74	id=mood.face.2 role=button label=Schlecht value=2 von 5 actionable=True
-322 119 64 74	id=mood.face.1 role=button label=Sehr schlecht value=1 von 5 actionable=True
+322 119 64 74	id=mood.face.1 role=button label=Lausig value=1 von 5 actionable=True
 32 237 137 15	role=staticText label=Faktoren bewerten heading=True
 32 265 338 83	role=slider label=Schlafqualität value=nicht bewertet actionable=True
 32 364 338 85	role=slider label=Stress value=nicht bewertet actionable=True
@@ -735,11 +735,11 @@
 160 465 82 20	text=Neuer Tag lines=1
 # koreanLight
 16 25 370 44	role=button label=날짜 선택 value=11월 30일 월요일, 오전 10:41 actionable=True
-16 93 65 78	id=mood.face.5 role=button label=매우 좋음 value=5 / 5 actionable=True
+16 93 65 78	id=mood.face.5 role=button label=아주 좋음 value=5 / 5 actionable=True
 93 93 64 78	id=mood.face.4 role=button label=좋음 value=4 / 5 actionable=True
-169 93 64 78	id=mood.face.3 role=button label=중립 value=3 / 5 actionable=True
+169 93 64 78	id=mood.face.3 role=button label=보통 value=3 / 5 actionable=True
 245 93 64 78	id=mood.face.2 role=button label=나쁨 value=2 / 5 actionable=True
-322 93 64 78	id=mood.face.1 role=button label=매우 나쁨 value=1 / 5 actionable=True
+322 93 64 78	id=mood.face.1 role=button label=아주 나쁨 value=1 / 5 actionable=True
 32 215 72 19	role=staticText label=요인 평가 heading=True
 32 245 338 90	role=slider label=수면의 질 value=평가 안 함 actionable=True
 32 352 338 90	role=slider label=스트레스 value=평가 안 함 actionable=True

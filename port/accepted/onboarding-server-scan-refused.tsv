@@ -1,0 +1,40 @@
+# englishDark
+104 437 195 20	role=staticText label=No access to the camera heading=True
+68 465 266 18	role=staticText label=Allow it in Settings or type the address.
+41 495 320 48	role=button label=Open Settings actionable=True
+145 90 111 20	role=staticText label=Scan QR code heading=True
+16 78 44 44	id=hl.sheet.close role=button label=Close actionable=True
+104 437 195 20	text=No access to the camera lines=1
+68 465 266 18	text=Allow it in Settings or type the address. lines=1
+145 509 112 20	text=Open Settings lines=1
+145 90 111 20	text=Scan QR code lines=1
+# germanLargestFont
+23 404 356 35	role=staticText label=Kein Zugriff auf die Kamera heading=True
+16 447 370 68	role=staticText label=Erlaube sie in den Einstellungen oder tippe die Adresse ein.
+41 527 320 48	role=button label=Einstellungen öffnen actionable=True
+129 90 145 20	role=staticText label=QR-Code scannen heading=True
+16 78 44 44	id=hl.sheet.close role=button label=Schließen actionable=True
+23 404 356 35	text=Kein Zugriff auf die Kamera lines=1
+16 447 370 68	text=Erlaube sie in den Einstellungen oder tippe die Adresse ein. lines=2
+67 534 269 35	text=Einstellungen öffnen lines=1
+129 90 145 20	text=QR-Code scannen lines=1
+# germanLight
+93 427 216 20	role=staticText label=Kein Zugriff auf die Kamera heading=True
+16 455 370 38	role=staticText label=Erlaube sie in den Einstellungen oder tippe die Adresse ein.
+41 505 320 48	role=button label=Einstellungen öffnen actionable=True
+129 90 145 20	role=staticText label=QR-Code scannen heading=True
+16 78 44 44	id=hl.sheet.close role=button label=Schließen actionable=True
+93 427 216 20	text=Kein Zugriff auf die Kamera lines=1
+16 455 370 38	text=Erlaube sie in den Einstellungen oder tippe die Adresse ein. lines=2
+120 519 163 20	text=Einstellungen öffnen lines=1
+129 90 145 20	text=QR-Code scannen lines=1
+# koreanLight
+109 432 184 25	role=staticText label=카메라에 접근할 수 없어요 heading=True
+52 465 297 22	role=staticText label=설정에서 허용하거나 주소를 직접 입력해 주세요.
+41 499 320 48	role=button label=설정 열기 actionable=True
+154 87 94 25	role=staticText label=QR 코드 스캔 heading=True
+16 78 44 44	id=hl.sheet.close role=button label=닫기 actionable=True
+109 432 184 25	text=카메라에 접근할 수 없어요 lines=1
+52 465 297 22	text=설정에서 허용하거나 주소를 직접 입력해 주세요. lines=1
+168 511 67 25	text=설정 열기 lines=1
+154 87 94 25	text=QR 코드 스캔 lines=1

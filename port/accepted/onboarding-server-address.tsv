@@ -1,72 +1,80 @@
 # englishDark
 16 78 44 44	id=onboarding.backButton role=button label=Back actionable=True
 20 130 362 4	id=onboarding.progress role=other label=Server address value=Step 2 of 7
-20 158 149 33	role=staticText label=Your server
-20 199 350 20	role=staticText label=Enter the address where your HealthLog runs.
-32 252 46 14	role=staticText label=Address
-44 286 314 20	id=onboarding.serverCustom role=textField label=e.g. myserver.example.com actionable=True
-32 326 338 30	role=staticText label=https:// is added automatically. Self-signed certificates are currently not supported.
-16 385 370 44	id=onboarding.serverURLAccessHeaders role=button label=Advanced value=Collapsed actionable=True
-20 477 362 56	id=onboarding.serverURLContinue role=button label=Continue actionable=True
-20 158 149 33	text=Your server lines=1
-20 199 350 20	text=Enter the address where your HealthLog runs. lines=1
-32 252 46 14	text=Address lines=1
-44 286 314 20	lines=1
-44 286 314 20	text=e.g. myserver.example.com lines=1
-32 326 338 30	text=https:// is added automatically. Self-signed certificates are currently not supported. lines=2
-155 398 73 18	text=Advanced lines=1
-143 493 84 24	text=Continue lines=1
+20 158 181 41	role=staticText label=Your server heading=True
+20 207 350 20	role=staticText label=Enter the address where your HealthLog runs.
+32 259 46 14	role=staticText label=Address
+44 293 314 20	id=onboarding.serverCustom role=textField label=e.g. myserver.example.com actionable=True
+32 334 338 30	role=staticText label=https:// is added automatically. Install your own certificate authority in the Android settings first.
+16 392 370 44	id=onboarding.serverurl.link role=button label=Paste link or scan QR code value=Collapsed actionable=True
+16 448 370 44	id=onboarding.serverURLAccessHeaders role=button label=Advanced value=Collapsed actionable=True
+20 540 362 56	id=onboarding.serverURLContinue role=button label=Continue actionable=True
+20 158 181 41	text=Your server lines=1
+20 207 350 20	text=Enter the address where your HealthLog runs. lines=1
+32 259 46 14	text=Address lines=1
+44 293 314 20	lines=1
+44 293 314 20	text=e.g. myserver.example.com lines=1
+32 334 338 30	text=https:// is added automatically. Install your own certificate authority in the Android settings first. lines=2
+97 405 190 18	text=Paste link or scan QR code lines=1
+155 461 73 18	text=Advanced lines=1
+143 556 84 24	text=Continue lines=1
 # germanLargestFont
 16 78 64 44	id=onboarding.backButton role=button label=Zurück actionable=True
 20 130 362 4	id=onboarding.progress role=other label=Server-Adresse value=Schritt 2 von 7
-20 158 201 45	role=staticText label=Dein Server
-20 211 362 72	role=staticText label=Gib die Adresse ein, unter der dein HealthLog läuft.
-32 315 84 29	role=staticText label=Adresse
-44 364 314 35	id=onboarding.serverCustom role=textField label=z.B. meinserver.example.com actionable=True
-32 418 338 93	role=staticText label=https:// wird automatisch ergänzt. Self-Signed-Zertifikate aktuell nicht unterstützt.
-16 539 370 44	id=onboarding.serverURLAccessHeaders role=button label=Erweitert value=Eingeklappt actionable=True
-20 631 362 56	id=onboarding.serverURLContinue role=button label=Weiter actionable=True
-20 158 201 45	text=Dein Server lines=1
-20 211 362 72	text=Gib die Adresse ein, unter der dein HealthLog läuft. lines=2
-32 315 84 29	text=Adresse lines=1
-44 364 314 35	lines=1
-44 364 314 35	text=z.B. meinserver.example.com lines=1
-32 418 338 93	text=https:// wird automatisch ergänzt. Self-Signed-Zertifikate aktuell nicht unterstützt. lines=3
-129 545 112 32	text=Erweitert lines=1
-127 639 100 41	text=Weiter lines=1
+20 158 222 50	role=staticText label=Dein Server heading=True
+20 216 362 72	role=staticText label=Gib die Adresse ein, unter der dein HealthLog läuft.
+32 320 84 29	role=staticText label=Adresse
+44 369 314 35	id=onboarding.serverCustom role=textField label=z.B. meinserver.example.com actionable=True
+32 423 338 125	role=staticText label=https:// wird automatisch ergänzt. Installiere eine eigene Zertifizierungsstelle vorher in den Android-Einstellungen.
+16 576 370 68	id=onboarding.serverurl.link role=button label=Link einfügen oder QR-Code scannen value=Eingeklappt actionable=True
+16 656 370 44	id=onboarding.serverURLAccessHeaders role=button label=Erweitert value=Eingeklappt actionable=True
+20 748 362 56	id=onboarding.serverURLContinue role=button label=Weiter actionable=True
+20 158 222 50	text=Dein Server lines=1
+20 216 362 72	text=Gib die Adresse ein, unter der dein HealthLog läuft. lines=2
+32 320 84 29	text=Adresse lines=1
+44 369 314 35	lines=1
+44 369 314 35	text=z.B. meinserver.example.com lines=1
+32 423 338 125	text=https:// wird automatisch ergänzt. Installiere eine eigene Zertifizierungsstelle vorher in den Android-Einstellungen. lines=4
+16 576 338 68	text=Link einfügen oder QR-Code scannen lines=2
+129 662 112 32	text=Erweitert lines=1
+127 756 100 41	text=Weiter lines=1
 # germanLight
 16 78 44 44	id=onboarding.backButton role=button label=Zurück actionable=True
 20 130 362 4	id=onboarding.progress role=other label=Server-Adresse value=Schritt 2 von 7
-20 158 151 33	role=staticText label=Dein Server
-20 199 362 42	role=staticText label=Gib die Adresse ein, unter der dein HealthLog läuft.
-32 274 46 14	role=staticText label=Adresse
-44 308 314 20	id=onboarding.serverCustom role=textField label=z.B. meinserver.example.com actionable=True
-32 348 338 30	role=staticText label=https:// wird automatisch ergänzt. Self-Signed-Zertifikate aktuell nicht unterstützt.
-16 407 370 44	id=onboarding.serverURLAccessHeaders role=button label=Erweitert value=Eingeklappt actionable=True
-20 499 362 56	id=onboarding.serverURLContinue role=button label=Weiter actionable=True
-20 158 151 33	text=Dein Server lines=1
-20 199 362 42	text=Gib die Adresse ein, unter der dein HealthLog läuft. lines=2
-32 274 46 14	text=Adresse lines=1
-44 308 314 20	lines=1
-44 308 314 20	text=z.B. meinserver.example.com lines=1
-32 348 338 30	text=https:// wird automatisch ergänzt. Self-Signed-Zertifikate aktuell nicht unterstützt. lines=2
-159 420 65 18	text=Erweitert lines=1
-155 515 60 24	text=Weiter lines=1
+20 158 184 41	role=staticText label=Dein Server heading=True
+20 207 362 42	role=staticText label=Gib die Adresse ein, unter der dein HealthLog läuft.
+32 281 46 14	role=staticText label=Adresse
+44 315 314 20	id=onboarding.serverCustom role=textField label=z.B. meinserver.example.com actionable=True
+32 356 338 30	role=staticText label=https:// wird automatisch ergänzt. Installiere eine eigene Zertifizierungsstelle vorher in den Android-Einstellungen.
+16 414 370 44	id=onboarding.serverurl.link role=button label=Link einfügen oder QR-Code scannen value=Eingeklappt actionable=True
+16 470 370 44	id=onboarding.serverURLAccessHeaders role=button label=Erweitert value=Eingeklappt actionable=True
+20 562 362 56	id=onboarding.serverURLContinue role=button label=Weiter actionable=True
+20 158 184 41	text=Dein Server lines=1
+20 207 362 42	text=Gib die Adresse ein, unter der dein HealthLog läuft. lines=2
+32 281 46 14	text=Adresse lines=1
+44 315 314 20	lines=1
+44 315 314 20	text=z.B. meinserver.example.com lines=1
+32 356 338 30	text=https:// wird automatisch ergänzt. Installiere eine eigene Zertifizierungsstelle vorher in den Android-Einstellungen. lines=2
+58 427 268 18	text=Link einfügen oder QR-Code scannen lines=1
+159 483 65 18	text=Erweitert lines=1
+155 578 60 24	text=Weiter lines=1
 # koreanLight
 16 78 44 44	id=onboarding.backButton role=button label=뒤로 actionable=True
 20 130 362 4	id=onboarding.progress role=other label=서버 주소 value=7단계 중 2단계
-20 158 85 41	role=staticText label=내 서버
-20 207 318 25	role=staticText label=내 HealthLog가 실행되는 주소를 입력하세요.
-32 264 23 18	role=staticText label=주소
-44 302 314 25	id=onboarding.serverCustom role=textField label=예: myserver.example.com actionable=True
-32 347 338 34	role=staticText label=https://는 자동으로 붙어요. 자체 서명 인증서는 현재 지원하지 않아요.
-16 409 370 44	id=onboarding.serverURLAccessHeaders role=button label=고급 value=접힘 actionable=True
-20 501 362 56	id=onboarding.serverURLContinue role=button label=계속 actionable=True
-20 158 85 41	text=내 서버 lines=1
-20 207 318 25	text=내 HealthLog가 실행되는 주소를 입력하세요. lines=1
-32 264 23 18	text=주소 lines=1
-44 302 314 25	lines=1
-44 302 314 25	text=예: myserver.example.com lines=1
-32 347 338 34	text=https://는 자동으로 붙어요. 자체 서명 인증서는 현재 지원하지 않아요. lines=2
-178 420 28 22	text=고급 lines=1
-167 515 37 30	text=계속 lines=1
+20 158 103 50	role=staticText label=내 서버 heading=True
+20 216 318 25	role=staticText label=내 HealthLog가 실행되는 주소를 입력하세요.
+32 273 23 18	role=staticText label=주소
+44 311 314 25	id=onboarding.serverCustom role=textField label=예: myserver.example.com actionable=True
+32 356 338 34	role=staticText label=https://는 자동으로 붙어요. 자체 인증 기관을 쓴다면 먼저 Android 설정에서 설치하세요.
+16 418 370 44	id=onboarding.serverurl.link role=button label=링크 붙여넣기 또는 QR 코드 스캔 value=접힘 actionable=True
+16 474 370 44	id=onboarding.serverURLAccessHeaders role=button label=고급 value=접힘 actionable=True
+20 566 362 56	id=onboarding.serverURLContinue role=button label=계속 actionable=True
+20 158 103 50	text=내 서버 lines=1
+20 216 318 25	text=내 HealthLog가 실행되는 주소를 입력하세요. lines=1
+32 273 23 18	text=주소 lines=1
+44 311 314 25	lines=1
+44 311 314 25	text=예: myserver.example.com lines=1
+32 356 338 34	text=https://는 자동으로 붙어요. 자체 인증 기관을 쓴다면 먼저 Android 설정에서 설치하세요. lines=2
+89 429 206 22	text=링크 붙여넣기 또는 QR 코드 스캔 lines=1
+178 485 28 22	text=고급 lines=1
+167 580 37 30	text=계속 lines=1

@@ -3,7 +3,7 @@
 298 74 44 44	id=medications.header.customizeButton role=button label=Customize actionable=True
 342 74 44 44	id=medications.header.addButton role=button label=Add medication actionable=True
 16 142 370 15	role=staticText label=Active medications heading=True
-16 165 370 239	id=medications.card.mir role=button label=Ramipril 5 mg. Blood pressure. 30-day compliance: 93 percent, From Apple Health, Last intake: —, Next intake: — actionable=True heading=True
+16 165 370 239	id=medications.card.mir role=button label=Ramipril 5 mg. Blood pressure. 30-day compliance: 93 percent, From Apple Health, Last intake: —, Next intake: tomorrow, 8:00 AM actionable=True heading=True
 16 428 354 15	role=staticText label=Archived heading=True
 378 428 8 14	role=staticText label=2 archived entries
 16 451 370 44	role=button label=Collapse list actionable=True
@@ -20,7 +20,7 @@
 32 298 77 18	text=Last intake lines=1
 355 298 15 18	text=— lines=1
 32 320 80 18	text=Next intake lines=1
-355 320 15 18	text=— lines=1
+232 320 138 18	text=tomorrow, 8:00 AM lines=1
 32 350 338 38	text=Apple Health doesn't share the schedule. Set it up once in HealthLog to track adherence. lines=2
 16 428 354 15	text=Archived lines=1
 378 428 8 14	text=2 lines=1
@@ -34,7 +34,7 @@
 258 -83 64 64	id=medications.header.customizeButton role=button label=Anpassen actionable=True
 322 -83 64 64	id=medications.header.addButton role=button label=Medikament hinzufügen actionable=True
 16 5 370 30	role=staticText label=Aktive Medikamente heading=True
-16 43 370 546	id=medications.card.mir role=button label=Ramipril 5 mg. Blutdrucksenker. 30-Tage-Therapietreue: 93 Prozent, aus Apple Health, Letzte Einnahme: —, Nächste Einnahme: — actionable=True heading=True
+16 43 370 546	id=medications.card.mir role=button label=Ramipril 5 mg. Blutdrucksenker. 30-Tage-Therapietreue: 93 Prozent, aus Apple Health, Letzte Einnahme: —, Nächste Einnahme: morgen, 08:00 actionable=True heading=True
 16 613 370 30	role=staticText label=Archiviert heading=True
 16 646 15 29	role=staticText label=2 archivierte Einträge
 16 683 370 44	role=button label=Liste zuklappen actionable=True
@@ -51,7 +51,7 @@
 32 247 200 32	text=Letzte Einnahme lines=1
 32 281 26 32	text=— lines=1
 32 318 225 32	text=Nächste Einnahme lines=1
-32 352 26 32	text=— lines=1
+32 352 183 32	text=morgen, 08:00 lines=1
 32 396 338 176	text=Apple Health gibt den Zeitplan nicht weiter. Richte ihn einmal in HealthLog ein, damit die Einnahmetreue erfasst wird. lines=5
 16 613 370 30	text=Archiviert lines=1
 16 646 15 29	text=2 lines=1
@@ -65,7 +65,7 @@
 298 74 44 44	id=medications.header.customizeButton role=button label=Anpassen actionable=True
 342 74 44 44	id=medications.header.addButton role=button label=Medikament hinzufügen actionable=True
 16 142 370 15	role=staticText label=Aktive Medikamente heading=True
-16 165 370 259	id=medications.card.mir role=button label=Ramipril 5 mg. Blutdrucksenker. 30-Tage-Therapietreue: 93 Prozent, aus Apple Health, Letzte Einnahme: —, Nächste Einnahme: — actionable=True heading=True
+16 165 370 259	id=medications.card.mir role=button label=Ramipril 5 mg. Blutdrucksenker. 30-Tage-Therapietreue: 93 Prozent, aus Apple Health, Letzte Einnahme: —, Nächste Einnahme: morgen, 08:00 actionable=True heading=True
 16 448 354 15	role=staticText label=Archiviert heading=True
 378 448 8 14	role=staticText label=2 archivierte Einträge
 16 471 370 44	role=button label=Liste zuklappen actionable=True
@@ -82,7 +82,7 @@
 32 298 117 18	text=Letzte Einnahme lines=1
 355 298 15 18	text=— lines=1
 32 320 131 18	text=Nächste Einnahme lines=1
-355 320 15 18	text=— lines=1
+263 320 107 18	text=morgen, 08:00 lines=1
 32 350 338 58	text=Apple Health gibt den Zeitplan nicht weiter. Richte ihn einmal in HealthLog ein, damit die Einnahmetreue erfasst wird. lines=3
 16 448 354 15	text=Archiviert lines=1
 378 448 8 14	text=2 lines=1
@@ -96,7 +96,7 @@
 298 74 44 44	id=medications.header.customizeButton role=button label=사용자화 actionable=True
 342 74 44 44	id=medications.header.addButton role=button label=약 추가 actionable=True
 16 148 370 19	role=staticText label=복용 중인 약 heading=True
-16 174 370 278	id=medications.card.mir role=button label=Ramipril 5 mg. 혈압. 30일 복약 순응도: 93퍼센트, Apple Health에서 가져옴, 마지막 복용: —, 다음 복용: — actionable=True heading=True
+16 174 370 278	id=medications.card.mir role=button label=Ramipril 5 mg. 혈압. 30일 복약 순응도: 93퍼센트, Apple Health에서 가져옴, 마지막 복용: —, 다음 복용: 내일, 오전 8:00 actionable=True heading=True
 16 476 354 19	role=staticText label=보관됨 heading=True
 378 478 8 14	role=staticText label=보관한 항목 2개
 16 503 370 44	role=button label=목록 접기 actionable=True
@@ -113,7 +113,7 @@
 32 314 73 22	text=마지막 복용 lines=1
 355 317 15 18	text=— lines=1
 32 340 59 22	text=다음 복용 lines=1
-355 343 15 18	text=— lines=1
+269 340 101 22	text=내일, 오전 8:00 lines=1
 32 374 338 62	text=Apple Health는 복용 일정을 공유하지 않습니다. HealthLog에서 한 번 설정하면 복약 순응도를 기록할 수 있습니다. lines=3
 16 476 354 19	text=보관됨 lines=1
 378 478 8 14	text=2 lines=1

@@ -3,7 +3,7 @@
 16 39 354 30	role=staticText label=1 saved entry no longer exists on this server and was removed.\nOld part
 16 82 181 48	id=sharing.unified.clear role=button label=Clear selection actionable=True
 205 82 181 48	id=sharing.unified.selectAll role=button label=Select everything actionable=True
-16 142 370 44	id=sharing.unified.disclose role=button label=Choose individually actionable=True
+16 142 370 44	id=sharing.unified.disclose role=button label=Choose individually value=Expanded actionable=True
 16 198 370 44	id=sharing.unified.leaf.WEIGHT role=button label=Weight actionable=True selected=True
 16 246 370 44	id=sharing.unified.leaf.BLOOD_PRESSURE_SYS role=button label=Blood pressure sys. actionable=True
 16 294 370 44	id=sharing.unified.leaf.LAB_RESULTS role=button label=Lab results actionable=True selected=True
@@ -23,7 +23,7 @@
 52 259 138 18	text=Blood pressure sys. lines=1
 52 307 78 18	text=Lab results lines=1
 52 355 103 18	text=Medication list lines=1
-52 403 334 18	text=Ausführliches Schlaftagebuch mit allen Nächten des Zeitraums lines=1
+52 393 334 38	text=Ausführliches Schlaftagebuch mit allen Nächten des Zeitraums lines=2
 52 451 65 18	text=New part lines=1
 32 514 338 18	text=Not a medical device lines=1
 32 556 338 30	text=Informational export to share with your doctor. Not a certified medical document and not for diagnostic use. lines=2
@@ -33,7 +33,7 @@
 16 54 370 125	role=staticText label=1 gespeicherten Eintrag gibt es auf diesem Server nicht mehr, er wurde entfernt.\nOld part
 16 190 370 48	id=sharing.unified.selectAll role=button label=Alles auswählen actionable=True
 16 246 370 48	id=sharing.unified.clear role=button label=Auswahl leeren actionable=True
-16 306 370 44	id=sharing.unified.disclose role=button label=Einzeln auswählen actionable=True
+16 306 370 44	id=sharing.unified.disclose role=button label=Einzeln auswählen value=Ausgeklappt actionable=True
 16 362 370 44	id=sharing.unified.leaf.WEIGHT role=button label=Gewicht actionable=True selected=True
 16 410 370 44	id=sharing.unified.leaf.BLOOD_PRESSURE_SYS role=button label=Blutdruck sys. actionable=True
 16 458 370 44	id=sharing.unified.leaf.LAB_RESULTS role=button label=Laborwerte actionable=True selected=True
@@ -63,7 +63,7 @@
 16 39 370 46	role=staticText label=1 gespeicherten Eintrag gibt es auf diesem Server nicht mehr, er wurde entfernt.\nOld part
 16 98 181 48	id=sharing.unified.clear role=button label=Auswahl leeren actionable=True
 205 98 181 48	id=sharing.unified.selectAll role=button label=Alles auswählen actionable=True
-16 158 370 44	id=sharing.unified.disclose role=button label=Einzeln auswählen actionable=True
+16 158 370 44	id=sharing.unified.disclose role=button label=Einzeln auswählen value=Ausgeklappt actionable=True
 16 214 370 44	id=sharing.unified.leaf.WEIGHT role=button label=Gewicht actionable=True selected=True
 16 262 370 44	id=sharing.unified.leaf.BLOOD_PRESSURE_SYS role=button label=Blutdruck sys. actionable=True
 16 310 370 44	id=sharing.unified.leaf.LAB_RESULTS role=button label=Laborwerte actionable=True selected=True
@@ -83,7 +83,7 @@
 52 275 100 18	text=Blutdruck sys. lines=1
 52 323 81 18	text=Laborwerte lines=1
 52 371 134 18	text=Medikamentenliste lines=1
-52 419 334 18	text=Ausführliches Schlaftagebuch mit allen Nächten des Zeitraums lines=1
+52 409 334 38	text=Ausführliches Schlaftagebuch mit allen Nächten des Zeitraums lines=2
 52 467 65 18	text=New part lines=1
 32 530 338 18	text=Kein medizinisches Hilfsmittel lines=1
 32 572 338 46	text=Informativer Export zum Teilen mit deiner Ärztin oder deinem Arzt. Kein zertifiziertes medizinisches Dokument und nicht für die Diagnosestellung bestimmt. lines=3
@@ -93,7 +93,7 @@
 16 43 282 34	role=staticText label=저장된 항목 1개가 이 서버에 더 이상 없어서 제거됐어요.\nOld part
 16 89 181 48	id=sharing.unified.clear role=button label=선택 해제 actionable=True
 205 89 181 48	id=sharing.unified.selectAll role=button label=전체 선택 actionable=True
-16 149 370 44	id=sharing.unified.disclose role=button label=개별 선택 actionable=True
+16 149 370 44	id=sharing.unified.disclose role=button label=개별 선택 value=펼침 actionable=True
 16 205 370 44	id=sharing.unified.leaf.WEIGHT role=button label=체중 actionable=True selected=True
 16 253 370 44	id=sharing.unified.leaf.BLOOD_PRESSURE_SYS role=button label=수축기 혈압 actionable=True
 16 301 370 44	id=sharing.unified.leaf.LAB_RESULTS role=button label=검사 결과 actionable=True selected=True
@@ -113,7 +113,7 @@
 52 264 73 22	text=수축기 혈압 lines=1
 52 312 59 22	text=검사 결과 lines=1
 52 360 46 22	text=약 목록 lines=1
-52 410 334 18	text=Ausführliches Schlaftagebuch mit allen Nächten des Zeitraums lines=1
+52 400 334 38	text=Ausführliches Schlaftagebuch mit allen Nächten des Zeitraums lines=2
 52 458 65 18	text=New part lines=1
 32 521 338 22	text=의료기기 아님 lines=1
 32 567 338 34	text=의사와 공유하기 위한 참고용 내보내기예요. 인증된 의료 문서가 아니며 진단 용도로 쓸 수 없어요. lines=2

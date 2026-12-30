@@ -1,17 +1,19 @@
 # englishDark
-88 -1349 73 20	role=staticText label=Lisinopril
-88 -1326 41 18	role=staticText label=10 mg
-32 -1295 105 22	role=other label=Blood pressure
-32 -1260 338 18	role=staticText label=Note, Mit einem Glas Wasser
-32 -1238 338 18	role=staticText label=Plan, Daily 8:00 AM
-32 -1216 338 38	role=staticText label=Dose window, 8:00 AM: Intake window 7:00 AM to 9:00 AM
-32 -1174 338 18	role=staticText label=Last intake, today, 8:05 AM
-32 -1152 338 18	role=staticText label=Next intake, tomorrow, 8:00 AM
-32 -1122 70 22	role=other label=Active
-16 -1068 370 120	id=MedicationDetail.today role=other
-32 -1052 338 18	role=staticText label=Today heading=True
-32 -1010 338 18	id=MedicationDetail.dose.state role=staticText label=8:00 AM, Taken 8:05 AM
-32 -980 162 15	id=MedicationDetail.today.sentence role=staticText label=No dose is left open today.
+88 -1405 73 20	role=staticText label=Lisinopril
+88 -1382 41 18	role=staticText label=10 mg
+32 -1351 105 22	role=other label=Blood pressure
+32 -1316 338 18	role=staticText label=Note, Mit einem Glas Wasser
+32 -1294 338 18	role=staticText label=Plan, Daily 8:00 AM
+32 -1272 338 38	role=staticText label=Dose window, 8:00 AM: Intake window 7:00 AM to 9:00 AM
+32 -1230 338 18	role=staticText label=Last intake, today, 8:05 AM
+32 -1208 338 18	role=staticText label=Next intake, tomorrow, 8:00 AM
+32 -1178 70 22	role=other label=Active
+16 -1124 370 176	id=MedicationDetail.today role=other
+32 -1108 338 18	role=staticText label=Today heading=True
+32 -1066 338 18	id=MedicationDetail.dose.state role=staticText label=8:00 AM, Taken 8:05 AM
+32 -1036 162 15	id=MedicationDetail.today.sentence role=staticText label=No dose is left open today.
+32 -1008 165 44	id=MedicationDetail.dose.take role=button label=Take actionable=True
+205 -1008 165 44	id=MedicationDetail.dose.skip role=button label=Skip actionable=True
 16 -932 370 188	id=med.reminders.section role=other
 32 -916 338 18	role=staticText label=Reminders heading=True
 32 -874 338 58	id=med.reminders.words role=staticText label=Reminder for the dose at 8:00 AM. Current dose 8:00 AM: due from 7:00 AM, overdue from 9:00 AM, missed from 3:00 PM.
@@ -81,24 +83,26 @@
 142 465 118 20	role=staticText label=Correct supply heading=True
 24 453 44 44	id=hl.sheet.close role=button label=Cancel actionable=True
 334 453 44 44	id=hl.sheet.confirm role=button label=Save actionable=True
-88 -1349 73 20	text=Lisinopril lines=1
-88 -1326 41 18	text=10 mg lines=1
-40 -1291 89 14	text=Blood pressure lines=1
-32 -1260 34 18	text=Note lines=1
-206 -1260 164 18	text=Mit einem Glas Wasser lines=1
-32 -1238 31 18	text=Plan lines=1
-270 -1238 100 18	text=Daily 8:00 AM lines=1
-32 -1216 94 18	text=Dose window lines=1
-138 -1216 232 38	text=8:00 AM: Intake window 7:00 AM to 9:00 AM lines=2
-32 -1174 77 18	text=Last intake lines=1
-261 -1174 109 18	text=today, 8:05 AM lines=1
-32 -1152 80 18	text=Next intake lines=1
-232 -1152 138 18	text=tomorrow, 8:00 AM lines=1
-56 -1118 37 14	text=Active lines=1
-32 -1052 338 18	text=Today lines=1
-32 -1010 59 18	text=8:00 AM lines=1
-262 -1010 108 18	text=Taken 8:05 AM lines=1
-32 -980 162 15	text=No dose is left open today. lines=1
+88 -1405 73 20	text=Lisinopril lines=1
+88 -1382 41 18	text=10 mg lines=1
+40 -1347 89 14	text=Blood pressure lines=1
+32 -1316 34 18	text=Note lines=1
+206 -1316 164 18	text=Mit einem Glas Wasser lines=1
+32 -1294 31 18	text=Plan lines=1
+270 -1294 100 18	text=Daily 8:00 AM lines=1
+32 -1272 94 18	text=Dose window lines=1
+138 -1272 232 38	text=8:00 AM: Intake window 7:00 AM to 9:00 AM lines=2
+32 -1230 77 18	text=Last intake lines=1
+261 -1230 109 18	text=today, 8:05 AM lines=1
+32 -1208 80 18	text=Next intake lines=1
+232 -1208 138 18	text=tomorrow, 8:00 AM lines=1
+56 -1174 37 14	text=Active lines=1
+32 -1108 338 18	text=Today lines=1
+32 -1066 59 18	text=8:00 AM lines=1
+262 -1066 108 18	text=Taken 8:05 AM lines=1
+32 -1036 162 15	text=No dose is left open today. lines=1
+112 -995 33 18	text=Take lines=1
+285 -995 30 18	text=Skip lines=1
 32 -916 338 18	text=Reminders lines=1
 32 -874 338 58	text=Reminder for the dose at 8:00 AM. Current dose 8:00 AM: due from 7:00 AM, overdue from 9:00 AM, missed from 3:00 PM. lines=3
 175 -794 51 20	text=Adjust lines=1
@@ -139,12 +143,10 @@
 16 316 370 20	text=History lines=1
 32 357 117 18	text=Nov 30, 8:05 AM lines=1
 32 377 25 14	text=Web lines=1
-301 357 46 18	text=10 mg lines=1
-312 377 35 14	text=Taken lines=1
+312 367 35 14	text=Taken lines=1
 32 417 120 18	text=Nov 29, 11:20 AM lines=1
 32 437 153 14	text=For the 8:00 AM dose, Web lines=1
-301 417 46 18	text=10 mg lines=1
-288 437 59 14	text=Taken late lines=1
+288 427 59 14	text=Taken late lines=1
 32 477 116 18	text=Nov 28, 5:00 PM lines=1
 32 497 163 14	text=Was due: 8:00 AM, Reminder lines=1
 311 477 36 18	text=5 mg lines=1
@@ -187,54 +189,56 @@
 136 1044 130 20	text=Delete container lines=1
 142 465 118 20	text=Correct supply lines=1
 # germanLargestFont
-32 -3150 119 35	role=staticText label=Lisinopril
-32 -3113 70 32	role=staticText label=10 mg
-32 -3069 195 37	role=other label=Blutdrucksenker
-32 -3020 338 67	role=staticText label=Hinweis, Mit einem Glas Wasser
-32 -2950 338 67	role=staticText label=Plan, Täglich 08:00
-32 -2879 338 103	role=staticText label=Zeitfenster, 08:00: Einnahmefenster 07:00 bis 09:00
-32 -2772 338 67	role=staticText label=Letzte Einnahme, heute, 08:05
-32 -2702 338 67	role=staticText label=Nächste Einnahme, morgen, 08:00
-32 -2623 102 37	role=other label=Aktiv
-16 -2554 370 232	id=MedicationDetail.today role=other
-32 -2538 74 32	role=staticText label=Heute heading=True
-32 -2482 338 67	id=MedicationDetail.dose.state role=staticText label=08:00, Genommen 08:05
-32 -2403 338 64	id=MedicationDetail.today.sentence role=staticText label=Für heute ist keine Dosis mehr offen.
-16 -2307 370 285	id=med.reminders.section role=other
-32 -2291 166 32	role=staticText label=Erinnerungen heading=True
-32 -2234 338 140	id=med.reminders.words role=staticText label=Erinnerung für die Dosis um 08:00. Aktuelle Dosis 08:00: fällig ab 07:00, überfällig ab 09:00, verpasst ab 15:00.
-32 -2086 338 48	id=med.reminders.adjust role=button label=Anpassen actionable=True
-16 -1998 370 35	role=staticText label=Therapietreue über 30 Tage heading=True
-32 -1939 338 107	role=button label=93 %, In 30 Tagen hast du 2 Dosen verpasst. actionable=True
-32 -1828 105 37	id=sources.medicationCompliance role=button label=Quellen und Methode actionable=True
-16 -1751 370 35	role=staticText label=Wirkung heading=True
-16 -1708 239 68	id=med.wirkung.retarget role=button label=Nicht der richtige Messwert? actionable=True
-32 -1608 211 68	role=staticText label=Systolic blood pressure
-251 -1592 119 37	role=other label=Hauptziel
-32 -1528 338 220	role=other label=Verlauf des Zielwerts rund um den Beginn der Einnahme.
-32 -1528 72 29	role=staticText label=mmHg
-38 -1357 36 29	role=staticText label=125
-37 -1394 38 29	role=staticText label=130
-38 -1432 37 29	role=staticText label=135
-36 -1470 38 29	role=staticText label=140
-172 -1336 37 29	role=staticText label=Okt
-32 -1300 109 32	role=staticText label=Beginn
-32 -1256 338 67	role=staticText label=Ø davor, 139,5 mmHg
-32 -1185 338 67	role=staticText label=Ø seitdem, 131,8 mmHg
-32 -1114 338 61	role=staticText label=Basierend auf 12 Werten davor und 16 seitdem.
-32 -1042 172 30	role=staticText label=Einnahmetreue
-32 -1010 230 61	role=staticText label=56 von 56 Dosen eingenommen
-274 -1013 96 36	role=other label=Sparkline value=8 Werte, steigend von 1 auf 1
-16 -909 370 35	role=staticText label=Nebenwirkungen heading=True
-17 -867 142 37	role=other label=Übelkeit, 1×
-32 -810 338 83	id=glp1.sideEffect.add role=button label=Nebenwirkung erfassen actionable=True
-16 -695 370 30	role=staticText label=28. Nov. 2026 heading=True
-32 -649 338 96	role=staticText label=Deutlich
-16 -522 370 30	role=staticText label=20. Nov. 2026 heading=True
-32 -476 338 96	role=staticText label=Leicht
-16 -348 370 35	role=staticText label=Verlauf heading=True
-32 -298 338 130	role=staticText label=Genommen
-32 -152 338 130	role=staticText label=Verspätet genommen
+32 -3189 119 35	role=staticText label=Lisinopril
+32 -3153 70 32	role=staticText label=10 mg
+32 -3108 195 37	role=other label=Blutdrucksenker
+32 -3060 338 67	role=staticText label=Hinweis, Mit einem Glas Wasser
+32 -2989 338 67	role=staticText label=Plan, Täglich 08:00
+32 -2918 338 103	role=staticText label=Zeitfenster, 08:00: Einnahmefenster 07:00 bis 09:00
+32 -2812 338 67	role=staticText label=Letzte Einnahme, heute, 08:05
+32 -2741 338 67	role=staticText label=Nächste Einnahme, morgen, 08:00
+32 -2662 102 37	role=other label=Aktiv
+16 -2594 370 340	id=MedicationDetail.today role=other
+32 -2578 74 32	role=staticText label=Heute heading=True
+32 -2521 338 67	id=MedicationDetail.dose.state role=staticText label=08:00, Genommen 08:05
+32 -2442 338 64	id=MedicationDetail.today.sentence role=staticText label=Für heute ist keine Dosis mehr offen.
+32 -2366 338 44	id=MedicationDetail.dose.take role=button label=Einnehmen actionable=True
+32 -2314 338 44	id=MedicationDetail.dose.skip role=button label=Überspringen actionable=True
+16 -2238 370 285	id=med.reminders.section role=other
+32 -2222 166 32	role=staticText label=Erinnerungen heading=True
+32 -2165 338 140	id=med.reminders.words role=staticText label=Erinnerung für die Dosis um 08:00. Aktuelle Dosis 08:00: fällig ab 07:00, überfällig ab 09:00, verpasst ab 15:00.
+32 -2017 338 48	id=med.reminders.adjust role=button label=Anpassen actionable=True
+16 -1929 370 35	role=staticText label=Therapietreue über 30 Tage heading=True
+32 -1870 338 107	role=button label=93 %, In 30 Tagen hast du 2 Dosen verpasst. actionable=True
+32 -1759 105 37	id=sources.medicationCompliance role=button label=Quellen und Methode actionable=True
+16 -1682 370 35	role=staticText label=Wirkung heading=True
+16 -1640 239 68	id=med.wirkung.retarget role=button label=Nicht der richtige Messwert? actionable=True
+32 -1539 211 68	role=staticText label=Systolic blood pressure
+251 -1523 119 37	role=other label=Hauptziel
+32 -1459 338 220	role=other label=Verlauf des Zielwerts rund um den Beginn der Einnahme.
+32 -1459 72 29	role=staticText label=mmHg
+38 -1288 36 29	role=staticText label=125
+37 -1326 38 29	role=staticText label=130
+38 -1363 37 29	role=staticText label=135
+36 -1401 38 29	role=staticText label=140
+172 -1268 37 29	role=staticText label=Okt
+32 -1231 109 32	role=staticText label=Beginn
+32 -1187 338 67	role=staticText label=Ø davor, 139,5 mmHg
+32 -1116 338 67	role=staticText label=Ø seitdem, 131,8 mmHg
+32 -1046 338 61	role=staticText label=Basierend auf 12 Werten davor und 16 seitdem.
+32 -973 172 30	role=staticText label=Einnahmetreue
+32 -941 230 61	role=staticText label=56 von 56 Dosen eingenommen
+274 -945 96 36	role=other label=Sparkline value=8 Werte, steigend von 1 auf 1
+16 -841 370 35	role=staticText label=Nebenwirkungen heading=True
+17 -798 142 37	role=other label=Übelkeit, 1×
+32 -741 338 83	id=glp1.sideEffect.add role=button label=Nebenwirkung erfassen actionable=True
+16 -626 370 30	role=staticText label=28. Nov. 2026 heading=True
+32 -581 338 96	role=staticText label=Deutlich
+16 -453 370 30	role=staticText label=20. Nov. 2026 heading=True
+32 -407 338 96	role=staticText label=Leicht
+16 -280 370 35	role=staticText label=Verlauf heading=True
+32 -229 338 96	role=staticText label=Genommen
+32 -117 338 96	role=staticText label=Verspätet genommen
 32 -6 338 162	role=staticText label=Außerplanmäßig
 32 172 338 65	role=staticText label=Verpasst
 32 253 338 96	role=staticText label=Übersprungen
@@ -268,68 +272,70 @@
 123 465 156 20	role=staticText label=Bestand korrigieren heading=True
 24 453 44 44	id=hl.sheet.close role=button label=Abbrechen actionable=True
 334 453 44 44	id=hl.sheet.confirm role=button label=Speichern actionable=True
-32 -3150 119 35	text=Lisinopril lines=1
-32 -3113 70 32	text=10 mg lines=1
-40 -3065 179 29	text=Blutdrucksenker lines=1
-32 -3020 95 32	text=Hinweis lines=1
-32 -2986 278 32	text=Mit einem Glas Wasser lines=1
-32 -2950 52 32	text=Plan lines=1
-32 -2915 171 32	text=Täglich 08:00 lines=1
-32 -2879 130 32	text=Zeitfenster lines=1
-32 -2845 338 68	text=08:00: Einnahmefenster 07:00 bis 09:00 lines=2
-32 -2772 200 32	text=Letzte Einnahme lines=1
-32 -2738 159 32	text=heute, 08:05 lines=1
-32 -2702 225 32	text=Nächste Einnahme lines=1
-32 -2667 183 32	text=morgen, 08:00 lines=1
-69 -2619 57 29	text=Aktiv lines=1
-32 -2538 74 32	text=Heute lines=1
-32 -2482 72 32	text=08:00 lines=1
-32 -2447 224 32	text=Genommen 08:05 lines=1
-32 -2403 338 64	text=Für heute ist keine Dosis mehr offen. lines=2
-32 -2291 166 32	text=Erinnerungen lines=1
-32 -2234 338 140	text=Erinnerung für die Dosis um 08:00. Aktuelle Dosis 08:00: fällig ab 07:00, überfällig ab 09:00, verpasst ab 15:00. lines=4
-136 -2079 131 35	text=Anpassen lines=1
-16 -1998 370 35	text=Therapietreue über 30 Tage lines=1
-32 -1939 86 45	text=93 % lines=1
-32 -1892 307 61	text=In 30 Tagen hast du 2 Dosen verpasst. lines=2
-58 -1824 79 29	text=Quellen lines=1
-16 -1751 370 35	text=Wirkung lines=1
-16 -1708 342 68	text=Nicht der richtige Messwert? lines=2
-32 -1608 211 68	text=Systolic blood pressure lines=2
-259 -1588 103 29	text=Hauptziel lines=1
-32 -1528 72 29	text=mmHg lines=1
-38 -1357 36 29	text=125 lines=1
-37 -1394 38 29	text=130 lines=1
-38 -1432 37 29	text=135 lines=1
-36 -1470 38 29	text=140 lines=1
-172 -1336 37 29	text=Okt lines=1
-68 -1298 73 29	text=Beginn lines=1
-32 -1256 94 32	text=Ø davor lines=1
-32 -1221 164 32	text=139,5 mmHg lines=1
-32 -1185 122 32	text=Ø seitdem lines=1
-32 -1151 164 32	text=131,8 mmHg lines=1
-32 -1114 338 61	text=Basierend auf 12 Werten davor und 16 seitdem. lines=2
-32 -1042 172 30	text=Einnahmetreue lines=1
-32 -1010 230 61	text=56 von 56 Dosen eingenommen lines=2
-16 -909 370 35	text=Nebenwirkungen lines=1
-25 -863 126 29	text=Übelkeit, 1× lines=1
-32 -759 284 32	text=Nebenwirkung erfassen lines=1
-16 -695 370 30	text=28. Nov. 2026 lines=1
-32 -649 98 32	text=Übelkeit lines=1
-32 -615 309 29	text=19:00, Nach dem Abendessen lines=1
-32 -582 89 29	text=Deutlich lines=1
-16 -522 370 30	text=20. Nov. 2026 lines=1
-32 -476 119 32	text=Müdigkeit lines=1
-32 -442 58 29	text=10:00 lines=1
-32 -409 66 29	text=Leicht lines=1
-16 -348 370 35	text=Verlauf lines=1
-32 -298 182 32	text=30. Nov., 08:05 lines=1
-32 -263 48 29	text=Web lines=1
-32 -231 80 32	text=10 mg lines=1
-32 -196 125 29	text=Genommen lines=1
-32 -152 168 32	text=29. Nov., 11:20 lines=1
-32 -117 299 29	text=Für die Dosis um 08:00, Web lines=1
-32 -85 80 32	text=10 mg lines=1
+32 -3189 119 35	text=Lisinopril lines=1
+32 -3153 70 32	text=10 mg lines=1
+40 -3104 179 29	text=Blutdrucksenker lines=1
+32 -3060 95 32	text=Hinweis lines=1
+32 -3025 278 32	text=Mit einem Glas Wasser lines=1
+32 -2989 52 32	text=Plan lines=1
+32 -2955 171 32	text=Täglich 08:00 lines=1
+32 -2918 130 32	text=Zeitfenster lines=1
+32 -2884 338 68	text=08:00: Einnahmefenster 07:00 bis 09:00 lines=2
+32 -2812 200 32	text=Letzte Einnahme lines=1
+32 -2777 159 32	text=heute, 08:05 lines=1
+32 -2741 225 32	text=Nächste Einnahme lines=1
+32 -2707 183 32	text=morgen, 08:00 lines=1
+69 -2658 57 29	text=Aktiv lines=1
+32 -2578 74 32	text=Heute lines=1
+32 -2521 72 32	text=08:00 lines=1
+32 -2487 224 32	text=Genommen 08:05 lines=1
+32 -2442 338 64	text=Für heute ist keine Dosis mehr offen. lines=2
+156 -2360 131 32	text=Einnehmen
+156 -2360 131 32	text=Einnehmen lines=1
+141 -2308 158 32	text=Überspringen
+141 -2308 158 32	text=Überspringen lines=1
+32 -2222 166 32	text=Erinnerungen lines=1
+32 -2165 338 140	text=Erinnerung für die Dosis um 08:00. Aktuelle Dosis 08:00: fällig ab 07:00, überfällig ab 09:00, verpasst ab 15:00. lines=4
+136 -2010 131 35	text=Anpassen lines=1
+16 -1929 370 35	text=Therapietreue über 30 Tage lines=1
+32 -1870 86 45	text=93 % lines=1
+32 -1824 307 61	text=In 30 Tagen hast du 2 Dosen verpasst. lines=2
+58 -1755 79 29	text=Quellen lines=1
+16 -1682 370 35	text=Wirkung lines=1
+16 -1640 342 68	text=Nicht der richtige Messwert? lines=2
+32 -1539 211 68	text=Systolic blood pressure lines=2
+259 -1519 103 29	text=Hauptziel lines=1
+32 -1459 72 29	text=mmHg lines=1
+38 -1288 36 29	text=125 lines=1
+37 -1326 38 29	text=130 lines=1
+38 -1363 37 29	text=135 lines=1
+36 -1401 38 29	text=140 lines=1
+172 -1268 37 29	text=Okt lines=1
+68 -1229 73 29	text=Beginn lines=1
+32 -1187 94 32	text=Ø davor lines=1
+32 -1153 164 32	text=139,5 mmHg lines=1
+32 -1116 122 32	text=Ø seitdem lines=1
+32 -1082 164 32	text=131,8 mmHg lines=1
+32 -1046 338 61	text=Basierend auf 12 Werten davor und 16 seitdem. lines=2
+32 -973 172 30	text=Einnahmetreue lines=1
+32 -941 230 61	text=56 von 56 Dosen eingenommen lines=2
+16 -841 370 35	text=Nebenwirkungen lines=1
+25 -794 126 29	text=Übelkeit, 1× lines=1
+32 -691 284 32	text=Nebenwirkung erfassen lines=1
+16 -626 370 30	text=28. Nov. 2026 lines=1
+32 -581 98 32	text=Übelkeit lines=1
+32 -546 309 29	text=19:00, Nach dem Abendessen lines=1
+32 -514 89 29	text=Deutlich lines=1
+16 -453 370 30	text=20. Nov. 2026 lines=1
+32 -407 119 32	text=Müdigkeit lines=1
+32 -373 58 29	text=10:00 lines=1
+32 -340 66 29	text=Leicht lines=1
+16 -280 370 35	text=Verlauf lines=1
+32 -229 182 32	text=30. Nov., 08:05 lines=1
+32 -195 48 29	text=Web lines=1
+32 -162 125 29	text=Genommen lines=1
+32 -117 168 32	text=29. Nov., 11:20 lines=1
+32 -83 299 29	text=Für die Dosis um 08:00, Web lines=1
 32 -50 230 29	text=Verspätet genommen lines=1
 32 -6 173 32	text=28. Nov., 17:00 lines=1
 32 29 338 61	text=Fällig gewesen: 08:00, Erinnerung lines=2
@@ -373,19 +379,21 @@
 91 1195 219 35	text=Behälter löschen lines=1
 123 465 156 20	text=Bestand korrigieren lines=1
 # germanLight
-88 -1361 73 20	role=staticText label=Lisinopril
-88 -1339 41 18	role=staticText label=10 mg
-32 -1307 113 22	role=other label=Blutdrucksenker
-32 -1273 338 18	role=staticText label=Hinweis, Mit einem Glas Wasser
-32 -1251 338 18	role=staticText label=Plan, Täglich 08:00
-32 -1229 338 38	role=staticText label=Zeitfenster, 08:00: Einnahmefenster 07:00 bis 09:00
-32 -1187 338 18	role=staticText label=Letzte Einnahme, heute, 08:05
-32 -1165 338 18	role=staticText label=Nächste Einnahme, morgen, 08:00
-32 -1135 63 22	role=other label=Aktiv
-16 -1081 370 120	id=MedicationDetail.today role=other
-32 -1065 338 18	role=staticText label=Heute heading=True
-32 -1022 338 18	id=MedicationDetail.dose.state role=staticText label=08:00, Genommen 08:05
-32 -992 221 15	id=MedicationDetail.today.sentence role=staticText label=Für heute ist keine Dosis mehr offen.
+88 -1417 73 20	role=staticText label=Lisinopril
+88 -1395 41 18	role=staticText label=10 mg
+32 -1363 113 22	role=other label=Blutdrucksenker
+32 -1329 338 18	role=staticText label=Hinweis, Mit einem Glas Wasser
+32 -1307 338 18	role=staticText label=Plan, Täglich 08:00
+32 -1285 338 38	role=staticText label=Zeitfenster, 08:00: Einnahmefenster 07:00 bis 09:00
+32 -1243 338 18	role=staticText label=Letzte Einnahme, heute, 08:05
+32 -1221 338 18	role=staticText label=Nächste Einnahme, morgen, 08:00
+32 -1191 63 22	role=other label=Aktiv
+16 -1137 370 176	id=MedicationDetail.today role=other
+32 -1121 338 18	role=staticText label=Heute heading=True
+32 -1078 338 18	id=MedicationDetail.dose.state role=staticText label=08:00, Genommen 08:05
+32 -1048 221 15	id=MedicationDetail.today.sentence role=staticText label=Für heute ist keine Dosis mehr offen.
+32 -1021 165 44	id=MedicationDetail.dose.take role=button label=Einnehmen actionable=True
+205 -1021 165 44	id=MedicationDetail.dose.skip role=button label=Überspringen actionable=True
 16 -945 370 188	id=med.reminders.section role=other
 32 -929 338 18	role=staticText label=Erinnerungen heading=True
 32 -887 338 58	id=med.reminders.words role=staticText label=Erinnerung für die Dosis um 08:00. Aktuelle Dosis 08:00: fällig ab 07:00, überfällig ab 09:00, verpasst ab 15:00.
@@ -455,24 +463,26 @@
 123 465 156 20	role=staticText label=Bestand korrigieren heading=True
 24 453 44 44	id=hl.sheet.close role=button label=Abbrechen actionable=True
 334 453 44 44	id=hl.sheet.confirm role=button label=Speichern actionable=True
-88 -1361 73 20	text=Lisinopril lines=1
-88 -1339 41 18	text=10 mg lines=1
-40 -1303 97 14	text=Blutdrucksenker lines=1
-32 -1273 56 18	text=Hinweis lines=1
-206 -1273 164 18	text=Mit einem Glas Wasser lines=1
-32 -1251 31 18	text=Plan lines=1
-271 -1251 99 18	text=Täglich 08:00 lines=1
-32 -1229 77 18	text=Zeitfenster lines=1
-121 -1229 249 38	text=08:00: Einnahmefenster 07:00 bis 09:00 lines=2
-32 -1187 117 18	text=Letzte Einnahme lines=1
-277 -1187 93 18	text=heute, 08:05 lines=1
-32 -1165 131 18	text=Nächste Einnahme lines=1
-263 -1165 107 18	text=morgen, 08:00 lines=1
-56 -1131 30 14	text=Aktiv lines=1
-32 -1065 338 18	text=Heute lines=1
-32 -1022 42 18	text=08:00 lines=1
-240 -1022 130 18	text=Genommen 08:05 lines=1
-32 -992 221 15	text=Für heute ist keine Dosis mehr offen. lines=1
+88 -1417 73 20	text=Lisinopril lines=1
+88 -1395 41 18	text=10 mg lines=1
+40 -1359 97 14	text=Blutdrucksenker lines=1
+32 -1329 56 18	text=Hinweis lines=1
+206 -1329 164 18	text=Mit einem Glas Wasser lines=1
+32 -1307 31 18	text=Plan lines=1
+271 -1307 99 18	text=Täglich 08:00 lines=1
+32 -1285 77 18	text=Zeitfenster lines=1
+121 -1285 249 38	text=08:00: Einnahmefenster 07:00 bis 09:00 lines=2
+32 -1243 117 18	text=Letzte Einnahme lines=1
+277 -1243 93 18	text=heute, 08:05 lines=1
+32 -1221 131 18	text=Nächste Einnahme lines=1
+263 -1221 107 18	text=morgen, 08:00 lines=1
+56 -1187 30 14	text=Aktiv lines=1
+32 -1121 338 18	text=Heute lines=1
+32 -1078 42 18	text=08:00 lines=1
+240 -1078 130 18	text=Genommen 08:05 lines=1
+32 -1048 221 15	text=Für heute ist keine Dosis mehr offen. lines=1
+90 -1008 77 18	text=Einnehmen lines=1
+253 -1008 94 18	text=Überspringen lines=1
 32 -929 338 18	text=Erinnerungen lines=1
 32 -887 338 58	text=Erinnerung für die Dosis um 08:00. Aktuelle Dosis 08:00: fällig ab 07:00, überfällig ab 09:00, verpasst ab 15:00. lines=3
 161 -807 80 20	text=Anpassen lines=1
@@ -513,12 +523,10 @@
 16 303 370 20	text=Verlauf lines=1
 32 344 108 18	text=30. Nov., 08:05 lines=1
 32 364 25 14	text=Web lines=1
-301 344 46 18	text=10 mg lines=1
-281 364 66 14	text=Genommen lines=1
+281 354 66 14	text=Genommen lines=1
 32 399 102 18	text=29. Nov., 11:20 lines=1
 32 419 159 30	text=Für die Dosis um 08:00, Web lines=2
-301 407 46 18	text=10 mg lines=1
-223 427 124 14	text=Verspätet genommen lines=1
+223 417 124 14	text=Verspätet genommen lines=1
 32 465 104 18	text=28. Nov., 17:00 lines=1
 32 485 187 30	text=Fällig gewesen: 08:00, Erinnerung lines=2
 311 473 36 18	text=5 mg lines=1
@@ -561,19 +569,21 @@
 135 1044 133 20	text=Behälter löschen lines=1
 123 465 156 20	text=Bestand korrigieren lines=1
 # koreanLight
-88 -1468 73 20	role=staticText label=Lisinopril
-88 -1446 41 18	role=staticText label=10 mg
-32 -1414 39 26	role=other label=혈압
-32 -1376 338 22	role=staticText label=메모, Mit einem Glas Wasser
-32 -1350 338 22	role=staticText label=계획, 매일 오전 8:00
-32 -1324 338 42	role=staticText label=복용 시간대, 오전 8:00: 복용 가능 시간 오전 7:00~오전 9:00
-32 -1278 338 22	role=staticText label=마지막 복용, 오늘, 오전 8:05
-32 -1252 338 22	role=staticText label=다음 복용, 내일, 오전 8:00
-32 -1218 55 26	role=other label=활성
-16 -1160 370 131	id=MedicationDetail.today role=other
-32 -1144 338 22	role=staticText label=오늘 heading=True
-32 -1098 338 22	id=MedicationDetail.dose.state role=staticText label=오전 8:00, 복용함 오전 8:05
-32 -1064 136 19	id=MedicationDetail.today.sentence role=staticText label=오늘 남은 용량이 없어요.
+88 -1524 73 20	role=staticText label=Lisinopril
+88 -1502 41 18	role=staticText label=10 mg
+32 -1470 39 26	role=other label=혈압
+32 -1432 338 22	role=staticText label=메모, Mit einem Glas Wasser
+32 -1406 338 22	role=staticText label=계획, 매일 오전 8:00
+32 -1380 338 42	role=staticText label=복용 시간대, 오전 8:00: 복용 가능 시간 오전 7:00~오전 9:00
+32 -1334 338 22	role=staticText label=마지막 복용, 오늘, 오전 8:05
+32 -1308 338 22	role=staticText label=다음 복용, 내일, 오전 8:00
+32 -1274 55 26	role=other label=활성
+16 -1216 370 187	id=MedicationDetail.today role=other
+32 -1200 338 22	role=staticText label=오늘 heading=True
+32 -1154 338 22	id=MedicationDetail.dose.state role=staticText label=오전 8:00, 복용함 오전 8:05
+32 -1120 136 19	id=MedicationDetail.today.sentence role=staticText label=오늘 남은 용량이 없어요.
+32 -1089 165 44	id=MedicationDetail.dose.take role=button label=복용 actionable=True
+205 -1089 165 44	id=MedicationDetail.dose.skip role=button label=건너뛰기 actionable=True
 16 -1013 370 196	id=med.reminders.section role=other
 32 -997 338 22	role=staticText label=알림 heading=True
 32 -951 338 62	id=med.reminders.words role=staticText label=오전 8:00 복용 알림이 와요. 현재 복용 오전 8:00: 오전 7:00부터 복용 시간, 오전 9:00부터 시간 지남, 오후 3:00부터 놓침.
@@ -643,24 +653,26 @@
 167 462 67 25	role=staticText label=재고 수정 heading=True
 24 453 44 44	id=hl.sheet.close role=button label=취소 actionable=True
 334 453 44 44	id=hl.sheet.confirm role=button label=저장 actionable=True
-88 -1468 73 20	text=Lisinopril lines=1
-88 -1446 41 18	text=10 mg lines=1
-40 -1410 23 18	text=혈압 lines=1
-32 -1376 28 22	text=메모 lines=1
-206 -1373 164 18	text=Mit einem Glas Wasser lines=1
-32 -1350 28 22	text=계획 lines=1
-273 -1350 97 22	text=매일 오전 8:00 lines=1
-32 -1324 73 22	text=복용 시간대 lines=1
-117 -1324 253 42	text=오전 8:00: 복용 가능 시간 오전 7:00~오전 9:00 lines=2
-32 -1278 73 22	text=마지막 복용 lines=1
-269 -1278 101 22	text=오늘, 오전 8:05 lines=1
-32 -1252 59 22	text=다음 복용 lines=1
-269 -1252 101 22	text=내일, 오전 8:00 lines=1
-56 -1214 23 18	text=활성 lines=1
-32 -1144 338 22	text=오늘 lines=1
-32 -1098 64 22	text=오전 8:00 lines=1
-259 -1098 111 22	text=복용함 오전 8:05 lines=1
-32 -1064 136 19	text=오늘 남은 용량이 없어요. lines=1
+88 -1524 73 20	text=Lisinopril lines=1
+88 -1502 41 18	text=10 mg lines=1
+40 -1466 23 18	text=혈압 lines=1
+32 -1432 28 22	text=메모 lines=1
+206 -1429 164 18	text=Mit einem Glas Wasser lines=1
+32 -1406 28 22	text=계획 lines=1
+273 -1406 97 22	text=매일 오전 8:00 lines=1
+32 -1380 73 22	text=복용 시간대 lines=1
+117 -1380 253 42	text=오전 8:00: 복용 가능 시간 오전 7:00~오전 9:00 lines=2
+32 -1334 73 22	text=마지막 복용 lines=1
+269 -1334 101 22	text=오늘, 오전 8:05 lines=1
+32 -1308 59 22	text=다음 복용 lines=1
+269 -1308 101 22	text=내일, 오전 8:00 lines=1
+56 -1270 23 18	text=활성 lines=1
+32 -1200 338 22	text=오늘 lines=1
+32 -1154 64 22	text=오전 8:00 lines=1
+259 -1154 111 22	text=복용함 오전 8:05 lines=1
+32 -1120 136 19	text=오늘 남은 용량이 없어요. lines=1
+114 -1078 28 22	text=복용 lines=1
+273 -1078 55 22	text=건너뛰기 lines=1
 32 -997 338 22	text=알림 lines=1
 32 -951 338 62	text=오전 8:00 복용 알림이 와요. 현재 복용 오전 8:00: 오전 7:00부터 복용 시간, 오전 9:00부터 시간 지남, 오후 3:00부터 놓침. lines=3
 185 -869 32 25	text=조정 lines=1
@@ -701,12 +713,10 @@
 16 299 370 25	text=기록 lines=1
 32 340 134 22	text=11월 30일, 오전 8:05 lines=1
 32 364 11 18	text=웹 lines=1
-301 342 46 18	text=10 mg lines=1
-313 362 34 18	text=복용함 lines=1
+313 352 34 18	text=복용함 lines=1
 32 400 137 22	text=11월 29일, 오전 11:20 lines=1
 32 424 107 18	text=오전 8:00 복용분, 웹 lines=1
-301 402 46 18	text=10 mg lines=1
-287 422 60 18	text=늦게 복용함 lines=1
+287 412 60 18	text=늦게 복용함 lines=1
 32 460 134 22	text=11월 28일, 오후 5:00 lines=1
 32 484 136 18	text=원래 예정: 오전 8:00, 알림 lines=1
 311 462 36 18	text=5 mg lines=1

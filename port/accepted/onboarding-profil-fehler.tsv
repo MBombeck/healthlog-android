@@ -1,124 +1,124 @@
 # englishDark
-20 133 134 33	role=staticText label=About you
-20 175 362 42	role=staticText label=A few basics help HealthLog put your readings in context.
-36 253 103 20	role=staticText label=Display name
-151 253 215 20	id=onboarding.baselineProfile.name role=textField label=Your name actionable=True
-36 298 90 20	role=staticText label=Height (cm)
-138 298 228 20	id=onboarding.baselineProfile.height role=textField label=Optional value=17 actionable=True
-36 342 330 28	id=onboarding.baselineProfile.hasDateOfBirth role=switch label=Set date of birth value=1 actionable=True
-36 382 330 34	id=onboarding.baselineProfile.dateOfBirth role=other
-36 389 95 20	role=staticText label=Date of birth
-241 382 125 34	role=button label=Date of birth value=Nov 30, 1996 actionable=True
-36 441 143 20	id=onboarding.baselineProfile.gender role=button label=Gender value=Prefer not to say actionable=True
-20 493 362 30	role=staticText label=All optional and editable anytime in Settings. These help with age-based reference ranges and the doctor report.
+20 133 162 41	role=staticText label=About you heading=True
+20 182 362 42	role=staticText label=A few basics help HealthLog put your readings in context.
+36 260 103 20	role=staticText label=Display name
+151 260 215 20	id=onboarding.baselineProfile.name role=textField label=Your name actionable=True
+36 305 90 20	role=staticText label=Height (cm)
+138 305 228 20	id=onboarding.baselineProfile.height role=textField label=Optional value=17 actionable=True
+36 350 330 28	id=onboarding.baselineProfile.hasDateOfBirth role=switch label=Set date of birth value=1 actionable=True
+36 390 330 34	id=onboarding.baselineProfile.dateOfBirth role=other
+36 397 95 20	role=staticText label=Date of birth
+241 390 125 34	role=button label=Date of birth value=Nov 30, 1996 actionable=True
+36 448 143 20	id=onboarding.baselineProfile.gender role=button label=Gender value=Prefer not to say actionable=True
+20 500 362 30	role=staticText label=All optional and editable anytime in Settings. These help with age-based reference ranges and the doctor report.
 16 686 370 30	id=onboarding.baselineProfile.invalidHeight role=staticText label=Please enter a height between 50 and 300 cm, or leave the field empty.
 16 724 370 56	id=onboarding.baselineProfile.continue role=button label=Continue actionable=True
 16 788 370 44	id=onboarding.baselineProfile.skip role=button label=Later actionable=True
-20 133 134 33	text=About you lines=1
-20 175 362 42	text=A few basics help HealthLog put your readings in context. lines=2
-36 253 103 20	text=Display name lines=1
-151 253 215 20	lines=1
-151 253 215 20	text=Your name lines=1
-36 298 90 20	text=Height (cm) lines=1
-138 298 228 20	text=17 lines=1
-36 346 123 20	text=Set date of birth lines=1
-36 389 95 20	text=Date of birth lines=1
-253 389 101 20	text=Nov 30, 1996 lines=1
-36 441 126 20	text=Prefer not to say lines=1
-20 493 362 30	text=All optional and editable anytime in Settings. These help with age-based reference ranges and the doctor report. lines=2
+20 133 162 41	text=About you lines=1
+20 182 362 42	text=A few basics help HealthLog put your readings in context. lines=2
+36 260 103 20	text=Display name lines=1
+151 260 215 20	lines=1
+151 260 215 20	text=Your name lines=1
+36 305 90 20	text=Height (cm) lines=1
+138 305 228 20	text=17 lines=1
+36 354 123 20	text=Set date of birth lines=1
+36 397 95 20	text=Date of birth lines=1
+253 397 101 20	text=Nov 30, 1996 lines=1
+36 448 126 20	text=Prefer not to say lines=1
+20 500 362 30	text=All optional and editable anytime in Settings. These help with age-based reference ranges and the doctor report. lines=2
 16 686 370 30	text=Please enter a height between 50 and 300 cm, or leave the field empty. lines=2
 159 740 84 24	text=Continue lines=1
 183 801 37 18	text=Later lines=1
 # germanLargestFont
-20 133 166 45	role=staticText label=Über dich
-20 186 362 110	role=staticText label=Ein paar Basisdaten helfen HealthLog, deine Werte richtig einzuordnen.
-36 332 170 35	role=staticText label=Anzeigename
-218 332 148 35	id=onboarding.baselineProfile.name role=textField label=Dein Name actionable=True
-36 391 140 35	role=staticText label=Größe (cm)
-188 391 178 35	id=onboarding.baselineProfile.height role=textField label=Optional value=17 actionable=True
-36 450 330 72	id=onboarding.baselineProfile.hasDateOfBirth role=switch label=Geburtsdatum angeben value=1 actionable=True
-36 534 330 81	id=onboarding.baselineProfile.dateOfBirth role=other
-36 534 179 35	role=staticText label=Geburtsdatum
-36 573 195 43	role=button label=Geburtsdatum value=30. Nov. 1996 actionable=True
-36 640 202 35	id=onboarding.baselineProfile.gender role=button label=Geschlecht value=Keine Angabe actionable=True
-20 707 362 157	role=staticText label=Alles optional und jederzeit in den Einstellungen änderbar. Diese Angaben verbessern altersabhängige Referenzbereiche und den Arztbericht.
+20 133 183 50	role=staticText label=Über dich heading=True
+20 191 362 110	role=staticText label=Ein paar Basisdaten helfen HealthLog, deine Werte richtig einzuordnen.
+36 337 170 35	role=staticText label=Anzeigename
+218 337 148 35	id=onboarding.baselineProfile.name role=textField label=Dein Name actionable=True
+36 396 140 35	role=staticText label=Größe (cm)
+188 396 178 35	id=onboarding.baselineProfile.height role=textField label=Optional value=17 actionable=True
+36 455 330 72	id=onboarding.baselineProfile.hasDateOfBirth role=switch label=Geburtsdatum angeben value=1 actionable=True
+36 539 330 81	id=onboarding.baselineProfile.dateOfBirth role=other
+36 539 179 35	role=staticText label=Geburtsdatum
+36 578 195 43	role=button label=Geburtsdatum value=30. Nov. 1996 actionable=True
+36 645 202 35	id=onboarding.baselineProfile.gender role=button label=Geschlecht value=Keine Angabe actionable=True
+20 712 362 157	role=staticText label=Alles optional und jederzeit in den Einstellungen änderbar. Diese Angaben verbessern altersabhängige Referenzbereiche und den Arztbericht.
 16 623 370 93	id=onboarding.baselineProfile.invalidHeight role=staticText label=Bitte eine Größe zwischen 50 und 300 cm eingeben oder das Feld leer lassen.
 16 724 370 56	id=onboarding.baselineProfile.continue role=button label=Weiter actionable=True
 16 788 370 44	id=onboarding.baselineProfile.skip role=button label=Später actionable=True
-20 133 166 45	text=Über dich lines=1
-20 186 362 110	text=Ein paar Basisdaten helfen HealthLog, deine Werte richtig einzuordnen. lines=3
-36 332 170 35	text=Anzeigename lines=1
-218 332 148 35	lines=1
-218 332 148 35	text=Dein Name lines=1
-36 391 140 35	text=Größe (cm) lines=1
-188 391 178 35	text=17 lines=1
-36 450 261 72	text=Geburtsdatum angeben lines=2
-36 534 179 35	text=Geburtsdatum lines=1
-48 577 171 35	text=30. Nov. 1996 lines=1
-36 640 174 35	text=Keine Angabe lines=1
-20 707 362 157	text=Alles optional und jederzeit in den Einstellungen änderbar. Diese Angaben verbessern altersabhängige Referenzbereiche und den Arztbericht. lines=5
+20 133 183 50	text=Über dich lines=1
+20 191 362 110	text=Ein paar Basisdaten helfen HealthLog, deine Werte richtig einzuordnen. lines=3
+36 337 170 35	text=Anzeigename lines=1
+218 337 148 35	lines=1
+218 337 148 35	text=Dein Name lines=1
+36 396 140 35	text=Größe (cm) lines=1
+188 396 178 35	text=17 lines=1
+36 455 261 72	text=Geburtsdatum angeben lines=2
+36 539 179 35	text=Geburtsdatum lines=1
+48 582 171 35	text=30. Nov. 1996 lines=1
+36 645 174 35	text=Keine Angabe lines=1
+20 712 362 157	text=Alles optional und jederzeit in den Einstellungen änderbar. Diese Angaben verbessern altersabhängige Referenzbereiche und den Arztbericht. lines=5
 16 623 370 93	text=Bitte eine Größe zwischen 50 und 300 cm eingeben oder das Feld leer lassen. lines=3
 151 732 100 41	text=Weiter lines=1
 160 794 81 32	text=Später lines=1
 # germanLight
-20 133 125 33	role=staticText label=Über dich
-20 175 362 42	role=staticText label=Ein paar Basisdaten helfen HealthLog, deine Werte richtig einzuordnen.
-36 253 105 20	role=staticText label=Anzeigename
-153 253 213 20	id=onboarding.baselineProfile.name role=textField label=Dein Name actionable=True
-36 298 87 20	role=staticText label=Größe (cm)
-135 298 231 20	id=onboarding.baselineProfile.height role=textField label=Optional value=17 actionable=True
-36 342 330 28	id=onboarding.baselineProfile.hasDateOfBirth role=switch label=Geburtsdatum angeben value=1 actionable=True
-36 382 330 34	id=onboarding.baselineProfile.dateOfBirth role=other
-36 389 109 20	role=staticText label=Geburtsdatum
-237 382 129 34	role=button label=Geburtsdatum value=30. Nov. 1996 actionable=True
-36 441 123 20	id=onboarding.baselineProfile.gender role=button label=Geschlecht value=Keine Angabe actionable=True
-20 493 362 46	role=staticText label=Alles optional und jederzeit in den Einstellungen änderbar. Diese Angaben verbessern altersabhängige Referenzbereiche und den Arztbericht.
+20 133 152 41	role=staticText label=Über dich heading=True
+20 182 362 42	role=staticText label=Ein paar Basisdaten helfen HealthLog, deine Werte richtig einzuordnen.
+36 260 105 20	role=staticText label=Anzeigename
+153 260 213 20	id=onboarding.baselineProfile.name role=textField label=Dein Name actionable=True
+36 305 87 20	role=staticText label=Größe (cm)
+135 305 231 20	id=onboarding.baselineProfile.height role=textField label=Optional value=17 actionable=True
+36 350 330 28	id=onboarding.baselineProfile.hasDateOfBirth role=switch label=Geburtsdatum angeben value=1 actionable=True
+36 390 330 34	id=onboarding.baselineProfile.dateOfBirth role=other
+36 397 109 20	role=staticText label=Geburtsdatum
+237 390 129 34	role=button label=Geburtsdatum value=30. Nov. 1996 actionable=True
+36 448 123 20	id=onboarding.baselineProfile.gender role=button label=Geschlecht value=Keine Angabe actionable=True
+20 500 362 46	role=staticText label=Alles optional und jederzeit in den Einstellungen änderbar. Diese Angaben verbessern altersabhängige Referenzbereiche und den Arztbericht.
 16 686 370 30	id=onboarding.baselineProfile.invalidHeight role=staticText label=Bitte eine Größe zwischen 50 und 300 cm eingeben oder das Feld leer lassen.
 16 724 370 56	id=onboarding.baselineProfile.continue role=button label=Weiter actionable=True
 16 788 370 44	id=onboarding.baselineProfile.skip role=button label=Später actionable=True
-20 133 125 33	text=Über dich lines=1
-20 175 362 42	text=Ein paar Basisdaten helfen HealthLog, deine Werte richtig einzuordnen. lines=2
-36 253 105 20	text=Anzeigename lines=1
-153 253 213 20	lines=1
-153 253 213 20	text=Dein Name lines=1
-36 298 87 20	text=Größe (cm) lines=1
-135 298 231 20	text=17 lines=1
-36 346 180 20	text=Geburtsdatum angeben lines=1
-36 389 109 20	text=Geburtsdatum lines=1
-249 389 105 20	text=30. Nov. 1996 lines=1
-36 441 106 20	text=Keine Angabe lines=1
-20 493 362 46	text=Alles optional und jederzeit in den Einstellungen änderbar. Diese Angaben verbessern altersabhängige Referenzbereiche und den Arztbericht. lines=3
+20 133 152 41	text=Über dich lines=1
+20 182 362 42	text=Ein paar Basisdaten helfen HealthLog, deine Werte richtig einzuordnen. lines=2
+36 260 105 20	text=Anzeigename lines=1
+153 260 213 20	lines=1
+153 260 213 20	text=Dein Name lines=1
+36 305 87 20	text=Größe (cm) lines=1
+135 305 231 20	text=17 lines=1
+36 354 180 20	text=Geburtsdatum angeben lines=1
+36 397 109 20	text=Geburtsdatum lines=1
+249 397 105 20	text=30. Nov. 1996 lines=1
+36 448 106 20	text=Keine Angabe lines=1
+20 500 362 46	text=Alles optional und jederzeit in den Einstellungen änderbar. Diese Angaben verbessern altersabhängige Referenzbereiche und den Arztbericht. lines=3
 16 686 370 30	text=Bitte eine Größe zwischen 50 und 300 cm eingeben oder das Feld leer lassen. lines=2
 171 740 60 24	text=Weiter lines=1
 178 801 47 18	text=Später lines=1
 # koreanLight
-20 133 85 41	role=staticText label=내 정보
-20 183 362 47	role=staticText label=몇 가지 기본 정보가 있으면 HealthLog가 측정값을 맥락에 맞게 보여 줄 수 있어요.
-36 266 67 25	role=staticText label=표시 이름
-115 266 251 25	id=onboarding.baselineProfile.name role=textField label=이름 actionable=True
-36 315 55 25	role=staticText label=키 (cm)
-103 317 263 20	id=onboarding.baselineProfile.height role=textField label=선택 사항 value=17 actionable=True
-36 364 330 28	id=onboarding.baselineProfile.hasDateOfBirth role=switch label=생년월일 입력 value=1 actionable=True
-36 404 330 34	id=onboarding.baselineProfile.dateOfBirth role=other
-36 409 63 25	role=staticText label=생년월일
-216 404 150 34	role=button label=생년월일 value=1996년 11월 30일 actionable=True
-36 463 99 25	id=onboarding.baselineProfile.gender role=button label=성별 value=밝히지 않음 actionable=True
-20 520 362 34	role=staticText label=모두 선택 사항이며 설정에서 언제든 수정할 수 있어요. 연령별 참고 범위와 진료용 리포트에 도움이 돼요.
+20 133 103 50	role=staticText label=내 정보 heading=True
+20 192 362 47	role=staticText label=몇 가지 기본 정보가 있으면 HealthLog가 측정값을 맥락에 맞게 보여 줄 수 있어요.
+36 275 67 25	role=staticText label=표시 이름
+115 275 251 25	id=onboarding.baselineProfile.name role=textField label=이름 actionable=True
+36 324 55 25	role=staticText label=키 (cm)
+103 326 263 20	id=onboarding.baselineProfile.height role=textField label=선택 사항 value=17 actionable=True
+36 373 330 28	id=onboarding.baselineProfile.hasDateOfBirth role=switch label=생년월일 입력 value=1 actionable=True
+36 413 330 34	id=onboarding.baselineProfile.dateOfBirth role=other
+36 418 63 25	role=staticText label=생년월일
+216 413 150 34	role=button label=생년월일 value=1996년 11월 30일 actionable=True
+36 472 99 25	id=onboarding.baselineProfile.gender role=button label=성별 value=밝히지 않음 actionable=True
+20 529 362 34	role=staticText label=모두 선택 사항이며 설정에서 언제든 수정할 수 있어요. 연령별 참고 범위와 진료용 리포트에 도움이 돼요.
 74 698 254 18	id=onboarding.baselineProfile.invalidHeight role=staticText label=키를 50~300 cm 사이로 입력하거나 비워 두세요.
 16 724 370 56	id=onboarding.baselineProfile.continue role=button label=계속 actionable=True
 16 788 370 44	id=onboarding.baselineProfile.skip role=button label=나중에 actionable=True
-20 133 85 41	text=내 정보 lines=1
-20 183 362 47	text=몇 가지 기본 정보가 있으면 HealthLog가 측정값을 맥락에 맞게 보여 줄 수 있어요. lines=2
-36 266 67 25	text=표시 이름 lines=1
-115 266 251 25	lines=1
-115 266 251 25	text=이름 lines=1
-36 315 55 25	text=키 (cm) lines=1
-103 317 263 20	text=17 lines=1
-36 366 98 25	text=생년월일 입력 lines=1
-36 409 63 25	text=생년월일 lines=1
-228 409 126 25	text=1996년 11월 30일 lines=1
-36 463 82 25	text=밝히지 않음 lines=1
-20 520 362 34	text=모두 선택 사항이며 설정에서 언제든 수정할 수 있어요. 연령별 참고 범위와 진료용 리포트에 도움이 돼요. lines=2
+20 133 103 50	text=내 정보 lines=1
+20 192 362 47	text=몇 가지 기본 정보가 있으면 HealthLog가 측정값을 맥락에 맞게 보여 줄 수 있어요. lines=2
+36 275 67 25	text=표시 이름 lines=1
+115 275 251 25	lines=1
+115 275 251 25	text=이름 lines=1
+36 324 55 25	text=키 (cm) lines=1
+103 326 263 20	text=17 lines=1
+36 375 98 25	text=생년월일 입력 lines=1
+36 418 63 25	text=생년월일 lines=1
+228 418 126 25	text=1996년 11월 30일 lines=1
+36 472 82 25	text=밝히지 않음 lines=1
+20 529 362 34	text=모두 선택 사항이며 설정에서 언제든 수정할 수 있어요. 연령별 참고 범위와 진료용 리포트에 도움이 돼요. lines=2
 74 698 254 18	text=키를 50~300 cm 사이로 입력하거나 비워 두세요. lines=1
 182 737 37 30	text=계속 lines=1
 180 799 42 22	text=나중에 lines=1

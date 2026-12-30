@@ -17,9 +17,16 @@
 215 472 155 20	id=seizures.sheet.seconds role=textField label=Seconds value=30 actionable=True
 32 520 338 33	role=staticText label=Used to show the plan when a seizure lasts 2 minutes longer than usual (NICE).
 16 577 370 15	role=staticText label=Emergency plan heading=True
-32 612 338 38	id=seizures.types.plan role=staticText label=Nach fünf Minuten Midazolam in die Wangentasche.
-32 683 109 14	role=staticText label=Rescue: Midazolam
-32 729 338 33	role=staticText label=You set the emergency plan and the rescue medication on the web.
+32 609 338 64	id=seizures.types.plan role=textField label=Emergency plan value=Nach fünf Minuten Midazolam in die Wangentasche. actionable=True
+32 689 338 33	role=staticText label=The steps agreed with the care team, shown when the timer passes the threshold.
+16 746 370 15	role=staticText label=Rescue medication heading=True
+32 778 338 44	id=seizures.types.rescueMedication role=other
+32 791 79 18	role=staticText label=Medication
+270 790 100 20	role=button label=Medication value=Midazolam actionable=True
+32 849 163 20	id=seizures.types.rescueDose role=textField label=Dose value=7.5 actionable=True
+207 849 163 20	role=textField label=Unit value=mg actionable=True
+32 911 41 18	role=staticText label=Route
+302 910 68 20	role=button label=Route value=Buccal actionable=True
 135 90 132 20	role=staticText label=Edit seizure type heading=True
 16 78 44 44	id=hl.sheet.close role=button label=Cancel actionable=True
 342 78 44 44	id=hl.sheet.confirm role=button label=Save actionable=True
@@ -40,9 +47,15 @@
 215 472 155 20	text=30 lines=1
 32 520 338 33	text=Used to show the plan when a seizure lasts 2 minutes longer than usual (NICE). lines=2
 16 577 370 15	text=Emergency plan lines=1
-32 612 338 38	text=Nach fünf Minuten Midazolam in die Wangentasche. lines=2
-32 683 109 14	text=Rescue: Midazolam lines=1
-32 729 338 33	text=You set the emergency plan and the rescue medication on the web. lines=2
+32 609 338 64	text=Nach fünf Minuten Midazolam in die Wangentasche. lines=2
+32 689 338 33	text=The steps agreed with the care team, shown when the timer passes the threshold. lines=2
+16 746 370 15	text=Rescue medication lines=1
+32 791 79 18	text=Medication lines=1
+270 790 84 20	text=Midazolam lines=1
+32 849 163 20	text=7.5 lines=1
+207 849 163 20	text=mg lines=1
+32 911 41 18	text=Route lines=1
+302 910 52 20	text=Buccal lines=1
 135 90 132 20	text=Edit seizure type lines=1
 # germanLargestFont
 0 0 402 874	id=seizures.types role=other
@@ -63,9 +76,16 @@
 216 750 154 35	id=seizures.sheet.seconds role=textField label=Sekunden value=30 actionable=True
 32 805 338 134	role=staticText label=Damit wird der Notfallplan angezeigt, wenn ein Anfall 2 Minuten länger dauert als üblich (NICE).
 16 963 370 30	role=staticText label=Notfallplan heading=True
-32 1008 338 104	id=seizures.types.plan role=staticText label=Nach fünf Minuten Midazolam in die Wangentasche.
-32 1136 319 29	role=staticText label=Notfallmedikament: Midazolam
-32 1189 338 99	role=staticText label=Den Notfallplan und das Notfallmedikament legst du im Web fest.
+32 1008 338 110	id=seizures.types.plan role=textField label=Notfallplan value=Nach fünf Minuten Midazolam in die Wangentasche. actionable=True
+32 1134 338 134	role=staticText label=Die mit dem Behandlungsteam vereinbarten Schritte, angezeigt, sobald der Timer die Schwelle überschreitet.
+16 1292 370 30	role=staticText label=Notfallmedikation heading=True
+32 1338 338 69	id=seizures.types.rescueMedication role=other
+32 1338 149 32	role=staticText label=Medikament
+32 1374 162 32	role=button label=Medikament value=Midazolam actionable=True
+32 1427 163 35	id=seizures.types.rescueDose role=textField label=Dosis value=7,5 actionable=True
+207 1427 163 35	role=textField label=Einheit value=mg actionable=True
+32 1482 135 32	role=staticText label=Applikation
+32 1519 111 32	role=button label=Applikation value=Bukkal actionable=True
 118 90 167 20	role=staticText label=Anfallsart bearbeiten heading=True
 16 78 44 44	id=hl.sheet.close role=button label=Abbrechen actionable=True
 342 78 44 44	id=hl.sheet.confirm role=button label=Speichern actionable=True
@@ -86,9 +106,15 @@
 216 750 154 35	text=30 lines=1
 32 805 338 134	text=Damit wird der Notfallplan angezeigt, wenn ein Anfall 2 Minuten länger dauert als üblich (NICE). lines=4
 16 963 370 30	text=Notfallplan lines=1
-32 1008 338 104	text=Nach fünf Minuten Midazolam in die Wangentasche. lines=3
-32 1136 319 29	text=Notfallmedikament: Midazolam lines=1
-32 1189 338 99	text=Den Notfallplan und das Notfallmedikament legst du im Web fest. lines=3
+32 1008 338 110	text=Nach fünf Minuten Midazolam in die Wangentasche. lines=3
+32 1134 338 134	text=Die mit dem Behandlungsteam vereinbarten Schritte, angezeigt, sobald der Timer die Schwelle überschreitet. lines=4
+16 1292 370 30	text=Notfallmedikation lines=1
+32 1338 149 32	text=Medikament lines=1
+32 1374 134 32	text=Midazolam lines=1
+32 1427 163 35	text=7,5 lines=1
+207 1427 163 35	text=mg lines=1
+32 1482 135 32	text=Applikation lines=1
+32 1519 83 32	text=Bukkal lines=1
 118 90 167 20	text=Anfallsart bearbeiten lines=1
 # germanLight
 0 0 402 874	id=seizures.types role=other
@@ -109,9 +135,16 @@
 215 490 155 20	id=seizures.sheet.seconds role=textField label=Sekunden value=30 actionable=True
 32 538 338 33	role=staticText label=Damit wird der Notfallplan angezeigt, wenn ein Anfall 2 Minuten länger dauert als üblich (NICE).
 16 595 370 15	role=staticText label=Notfallplan heading=True
-32 630 338 38	id=seizures.types.plan role=staticText label=Nach fünf Minuten Midazolam in die Wangentasche.
-32 701 173 14	role=staticText label=Notfallmedikament: Midazolam
-32 747 338 33	role=staticText label=Den Notfallplan und das Notfallmedikament legst du im Web fest.
+32 627 338 64	id=seizures.types.plan role=textField label=Notfallplan value=Nach fünf Minuten Midazolam in die Wangentasche. actionable=True
+32 707 338 33	role=staticText label=Die mit dem Behandlungsteam vereinbarten Schritte, angezeigt, sobald der Timer die Schwelle überschreitet.
+16 764 370 15	role=staticText label=Notfallmedikation heading=True
+32 796 338 44	id=seizures.types.rescueMedication role=other
+32 809 87 18	role=staticText label=Medikament
+270 808 100 20	role=button label=Medikament value=Midazolam actionable=True
+32 867 163 20	id=seizures.types.rescueDose role=textField label=Dosis value=7,5 actionable=True
+207 867 163 20	role=textField label=Einheit value=mg actionable=True
+32 929 79 18	role=staticText label=Applikation
+303 928 67 20	role=button label=Applikation value=Bukkal actionable=True
 118 90 167 20	role=staticText label=Anfallsart bearbeiten heading=True
 16 78 44 44	id=hl.sheet.close role=button label=Abbrechen actionable=True
 342 78 44 44	id=hl.sheet.confirm role=button label=Speichern actionable=True
@@ -132,9 +165,15 @@
 215 490 155 20	text=30 lines=1
 32 538 338 33	text=Damit wird der Notfallplan angezeigt, wenn ein Anfall 2 Minuten länger dauert als üblich (NICE). lines=2
 16 595 370 15	text=Notfallplan lines=1
-32 630 338 38	text=Nach fünf Minuten Midazolam in die Wangentasche. lines=2
-32 701 173 14	text=Notfallmedikament: Midazolam lines=1
-32 747 338 33	text=Den Notfallplan und das Notfallmedikament legst du im Web fest. lines=2
+32 627 338 64	text=Nach fünf Minuten Midazolam in die Wangentasche. lines=2
+32 707 338 33	text=Die mit dem Behandlungsteam vereinbarten Schritte, angezeigt, sobald der Timer die Schwelle überschreitet. lines=2
+16 764 370 15	text=Notfallmedikation lines=1
+32 809 87 18	text=Medikament lines=1
+270 808 84 20	text=Midazolam lines=1
+32 867 163 20	text=7,5 lines=1
+207 867 163 20	text=mg lines=1
+32 929 79 18	text=Applikation lines=1
+303 928 51 20	text=Bukkal lines=1
 118 90 167 20	text=Anfallsart bearbeiten lines=1
 # koreanLight
 0 0 402 874	id=seizures.types role=other
@@ -155,9 +194,16 @@
 215 482 155 20	id=seizures.sheet.seconds role=textField label=초 value=30 actionable=True
 32 531 338 37	role=staticText label=발작이 평소보다 2분 더 길어지면 계획을 보여 주는 데 쓰여요(NICE).
 16 592 370 19	role=staticText label=응급 계획 heading=True
-32 629 338 38	id=seizures.types.plan role=staticText label=Nach fünf Minuten Midazolam in die Wangentasche.
-32 699 102 18	role=staticText label=응급약: Midazolam
-32 746 213 19	role=staticText label=응급 계획과 응급약은 웹에서 설정해요.
+32 626 338 64	id=seizures.types.plan role=textField label=응급 계획 value=Nach fünf Minuten Midazolam in die Wangentasche. actionable=True
+32 707 309 19	role=staticText label=의료진과 정한 단계로, 타이머가 기준을 넘으면 표시돼요.
+16 750 370 19	role=staticText label=응급약 heading=True
+32 784 338 44	id=seizures.types.rescueMedication role=other
+32 795 14 22	role=staticText label=약
+270 796 100 20	role=button label=약 value=Midazolam actionable=True
+32 856 163 20	id=seizures.types.rescueDose role=textField label=용량 value=7.5 actionable=True
+207 856 163 20	role=textField label=단위 value=mg actionable=True
+32 915 59 22	role=staticText label=투여 경로
+260 914 110 25	role=button label=투여 경로 value=볼 점막(협측) actionable=True
 150 87 102 25	role=staticText label=발작 유형 수정 heading=True
 16 78 44 44	id=hl.sheet.close role=button label=취소 actionable=True
 342 78 44 44	id=hl.sheet.confirm role=button label=저장 actionable=True
@@ -178,7 +224,13 @@
 215 482 155 20	text=30 lines=1
 32 531 338 37	text=발작이 평소보다 2분 더 길어지면 계획을 보여 주는 데 쓰여요(NICE). lines=2
 16 592 370 19	text=응급 계획 lines=1
-32 629 338 38	text=Nach fünf Minuten Midazolam in die Wangentasche. lines=2
-32 699 102 18	text=응급약: Midazolam lines=1
-32 746 213 19	text=응급 계획과 응급약은 웹에서 설정해요. lines=1
+32 626 338 64	text=Nach fünf Minuten Midazolam in die Wangentasche. lines=2
+32 707 309 19	text=의료진과 정한 단계로, 타이머가 기준을 넘으면 표시돼요. lines=1
+16 750 370 19	text=응급약 lines=1
+32 795 14 22	text=약 lines=1
+270 796 84 20	text=Midazolam lines=1
+32 856 163 20	text=7.5 lines=1
+207 856 163 20	text=mg lines=1
+32 915 59 22	text=투여 경로 lines=1
+260 914 94 25	text=볼 점막(협측) lines=1
 150 87 102 25	text=발작 유형 수정 lines=1

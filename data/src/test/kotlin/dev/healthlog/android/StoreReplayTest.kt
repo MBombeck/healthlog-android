@@ -294,7 +294,7 @@ class StoreReplayTest : ReplayTest() {
         say("after", after, word(store.error), store.isLoading, store.queryKey)
         val points = store.chartPoints
         say("  points", points.size, points.firstOrNull()?.value ?: 0.0, points.lastOrNull()?.secondary ?: 0.0, wire(store.latestPoint?.at))
-        say("  readings", store.recentInRange.size, store.sourceCountsForRange.joinToString(",") { "${it.source.rawValue} ${it.count}" })
+        say("  readings", store.recentInRange.size)
         say(
             "  mean", rounded(store.stats?.mean), rounded(store.stats?.min), rounded(store.stats?.max), rounded(store.median),
             rounded(store.diastolicStats?.mean), rounded(store.diastolicMedian),

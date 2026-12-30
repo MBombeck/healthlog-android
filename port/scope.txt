@@ -272,7 +272,7 @@ HealthLog/Stores/RecordSearchStore.swift
 # "sync" is the separate sync module, "never" has no counterpart in the first
 # version, "area" goes with the area that needs the file. The first line that
 # matches a file names its package.
-later S0 101: HealthLog/App/*.swift
+later S0 105: HealthLog/App/*.swift
 later S3 1: HealthLog/Screens/Capture/*.swift
 HealthLog/Screens/Notifications/*.swift
 later S4 15: HealthLog/LiveActivity/*.swift
@@ -293,25 +293,25 @@ later S10 2: HealthLog/Pharmacokinetics/*.swift
 HealthLog/Screens/GLP1/*.swift
 later S10 3: HealthLog/Services/PersonalRecords/*.swift
 later S11 18: HealthLog/Screens/Coach/*.swift
-later S11 58: HealthLog/Services/AI/*.swift
+later S11 72: HealthLog/Services/AI/*.swift
 later S12 15: HealthLog/FHIR/*.swift
 later S12 11: HealthLog/Services/PDF/*.swift
-later sync 127: HealthLog/Services/HealthKit/*.swift
+later sync 131: HealthLog/Services/HealthKit/*.swift
 later sync 2: HealthLog/Sync/*.swift
 later never 5: HealthLog/EmergencyWallet/*.swift
 later never 22: HealthLog/Intents/*.swift
 later never 20: HealthLog/PushRelay/*.swift
-later never 2: HealthLog/Services/Devices/*.swift
+later never 3: HealthLog/Services/Devices/*.swift
 later never 3: HealthLog/Services/ReviewPrompt/*.swift
 later never 3: HealthLog/Spotlight/*.swift
-later never 15: HealthLog/WatchConnectivity/*.swift
-later area 5: HealthLog/Components/*.swift
-later area 338: HealthLog/Models/*.swift
-later area 195: HealthLog/Repositories/*.swift
-later area 8: HealthLog/Screens/Shared/*.swift
-later area 363: HealthLog/Services/*.swift
-later area 306: HealthLog/Stores/*.swift
-later area 34: HealthLog/WidgetShared/*.swift
+later never 17: HealthLog/WatchConnectivity/*.swift
+later area 6: HealthLog/Components/*.swift
+later area 351: HealthLog/Models/*.swift
+later area 206: HealthLog/Repositories/*.swift
+later area 9: HealthLog/Screens/Shared/*.swift
+later area 384: HealthLog/Services/*.swift
+later area 317: HealthLog/Stores/*.swift
+later area 41: HealthLog/WidgetShared/*.swift
 
 # Labs, documents, imaging, visits, readings, nutrition, workouts and the journals
 # of a GLP-1 medication: everything below their pages
@@ -702,8 +702,6 @@ HealthLog/Models/ImportDTO.swift
 HealthLog/Models/InsuranceNumberCountry.swift
 HealthLog/Models/IntegrationOverview.swift
 HealthLog/Models/ManualSyncResult.swift
-HealthLog/Models/MovementIntegrationStatus.swift
-HealthLog/Models/OAuthIntegrationStatus.swift
 HealthLog/Models/ProfilePatchResult.swift
 HealthLog/Models/SourcePriorityDTO+Passthrough.swift
 HealthLog/Models/SourcePriorityDTO.swift
@@ -712,14 +710,11 @@ HealthLog/Repositories/AccountSecurityRepository.swift
 HealthLog/Repositories/AvatarRepository.swift
 HealthLog/Repositories/IntegrationOverviewRepository.swift
 HealthLog/Repositories/McpRepository.swift
-HealthLog/Repositories/NightscoutRepository.swift
-HealthLog/Repositories/OAuthIntegrationRepository.swift
 HealthLog/Repositories/PasskeyRepository.swift
 HealthLog/Repositories/SessionsRepository.swift
 HealthLog/Repositories/SettingsRepository+AIUsage.swift
 HealthLog/Repositories/SourcePriorityRepository.swift
 HealthLog/Repositories/WhoopRepository.swift
-HealthLog/Repositories/WithingsRepository.swift
 HealthLog/Screens/PersonalSettings/EditProfileFormValidator.swift
 HealthLog/Screens/PersonalSettings/EditProfileScreen+InsuranceNumber.swift
 HealthLog/Screens/PersonalSettings/EditProfileScreen+PatientIdentity.swift
@@ -740,8 +735,6 @@ HealthLog/Screens/Settings/FitbitRetirementNotice.swift
 HealthLog/Screens/Settings/IntegrationDisconnectButton.swift
 HealthLog/Screens/Settings/IntegrationOverviewPresentation.swift
 HealthLog/Screens/Settings/ManualSyncStatusRow.swift
-HealthLog/Screens/Settings/NightscoutIntegrationScreen.swift
-HealthLog/Screens/Settings/OAuthIntegrationScreen.swift
 HealthLog/Screens/Settings/PasskeyManagementScreen.swift
 HealthLog/Screens/Settings/ResetDataScreen.swift
 HealthLog/Screens/Settings/SessionsScreen.swift
@@ -782,7 +775,6 @@ HealthLog/Screens/Settings/Sub/SettingsApiTokensScreen.swift
 HealthLog/Screens/Settings/Sub/SettingsAppleHealthImportScreen.swift
 HealthLog/Screens/Settings/Sub/SettingsCoachScreen.swift
 HealthLog/Screens/Settings/Sub/SettingsDashboardScreen.swift
-HealthLog/Screens/Settings/Sub/SettingsDevicesScreen.swift
 HealthLog/Screens/Settings/Sub/SettingsExportScreen.swift
 HealthLog/Screens/Settings/Sub/SettingsHKSyncDiagnosticsScreen+Backfill.swift
 HealthLog/Screens/Settings/Sub/SettingsHKSyncDiagnosticsScreen+HeartRateBuckets.swift
@@ -822,7 +814,6 @@ HealthLog/Screens/Settings/Sub/ThirdPartyLicenseCatalog.swift
 HealthLog/Screens/Settings/TwoFactorFlowSheets.swift
 HealthLog/Screens/Settings/TwoFactorManagementScreen.swift
 HealthLog/Screens/Settings/WhoopIntegrationScreen.swift
-HealthLog/Screens/Settings/WithingsIntegrationScreen.swift
 HealthLog/Services/AvatarCache.swift
 HealthLog/Services/AvatarImageProcessor.swift
 HealthLog/Services/BiometricGate.swift
@@ -844,14 +835,11 @@ HealthLog/Stores/ExportStore.swift
 HealthLog/Stores/ImportStore.swift
 HealthLog/Stores/IntegrationOverviewModel.swift
 HealthLog/Stores/McpStore.swift
-HealthLog/Stores/NightscoutIntegrationStore.swift
-HealthLog/Stores/OAuthIntegrationStore.swift
 HealthLog/Stores/PasskeyManagementStore.swift
 HealthLog/Stores/SessionsStore.swift
 HealthLog/Stores/SourcePriorityStore.swift
 HealthLog/Stores/StepUpArms.swift
 HealthLog/Stores/WhoopIntegrationStore.swift
-HealthLog/Stores/WithingsIntegrationStore.swift
 
 # The settings of the account and the app
 HealthLog/Screens/Dashboard/HealthScorePresentation.swift
@@ -946,3 +934,25 @@ HealthLog/Screens/Insights/Sub/WellnessScorePresentation.swift
 HealthLog/Screens/Insights/*.swift
 HealthLog/Screens/Labs/LabsChangesCard.swift
 HealthLog/Screens/Labs/LabRangeStatus+Presentation.swift
+
+# New in build 365
+HealthLog/Models/Documents/DocumentDetailDTO.swift
+HealthLog/Models/Documents/DocumentFactReviewDTO.swift
+HealthLog/Models/MeasurementSeries+DeviceDays.swift
+HealthLog/Repositories/DocumentsRepository+Facts.swift
+HealthLog/Services/AI/MDRSafetyFilter+Chinese.swift
+HealthLog/Services/AI/MDRSafetyFilter+Clauses.swift
+HealthLog/Services/AI/MDRSafetyFilter+Grammar.swift
+HealthLog/Services/AI/MDRSafetyFilter+NormalForm.swift
+HealthLog/Services/AI/MDRSafetyFilter+Reading.swift
+HealthLog/Services/AI/MDRSafetyFilter+Referral.swift
+HealthLog/Services/AI/SafetyVocabulary/SafetyVocabulary+Chinese.swift
+HealthLog/Services/AI/SafetyVocabulary/SafetyVocabulary+Dutch.swift
+HealthLog/Services/AI/SafetyVocabulary/SafetyVocabulary+English.swift
+HealthLog/Services/AI/SafetyVocabulary/SafetyVocabulary+German.swift
+HealthLog/Services/AI/SafetyVocabulary/SafetyVocabulary+Korean.swift
+HealthLog/Services/AI/SafetyVocabulary/SafetyVocabulary+Russian.swift
+HealthLog/Services/AI/SafetyVocabulary/SafetyVocabulary+Spanish.swift
+HealthLog/Stores/DocumentFactDraft.swift
+HealthLog/Stores/DocumentFactsReviewStore.swift
+HealthLog/Stores/DocumentThumbnails.swift

@@ -296,7 +296,7 @@
         "Accept-Language" : "en",
         "Authorization" : "Bearer bearer-1",
         "Content-Type" : "application/json",
-        "Idempotency-Key" : "*",
+        "Idempotency-Key" : "00000000-0000-4000-8000-000000000001",
         "X-Client-Type" : "native",
         "X-Device-Id" : "device-1"
       },
@@ -856,7 +856,7 @@
         "Accept-Language" : "en",
         "Authorization" : "Bearer bearer-1",
         "Content-Type" : "application/json",
-        "Idempotency-Key" : "*",
+        "Idempotency-Key" : "00000000-0000-4000-8000-000000000001",
         "X-Client-Type" : "native",
         "X-Device-Id" : "device-1"
       },
@@ -902,7 +902,7 @@
         "Accept-Language" : "en",
         "Authorization" : "Bearer bearer-1",
         "Content-Type" : "application/json",
-        "Idempotency-Key" : "*",
+        "Idempotency-Key" : "00000000-0000-4000-8000-000000000001",
         "X-Client-Type" : "native",
         "X-Device-Id" : "device-1"
       },
@@ -1210,7 +1210,7 @@
     }
   ],
   "flow" : "body.visits",
-  "moment" : "2026-12-25T18:10:49Z",
+  "moment" : "2026-12-30T19:17:03Z",
   "said" : [
     "visit-1|2027-01-12T09:30:00Z|PLANNED|PHYSIOTHERAPY|2026-10-01|-|false",
     "Back|3|6",

@@ -1,0 +1,228 @@
+# englishDark
+16 136 370 15	role=staticText label=Home location heading=True
+32 167 338 44	id=environment.home role=staticText label=Springfield, Active since Jan 1, 2026
+16 243 370 15	role=staticText label=Weather data heading=True
+32 275 338 44	id=environment.coverage.days role=staticText label=180 days recorded, Nov 29, 2026
+32 335 338 33	id=environment.coverage.fetchFailed role=staticText label=The last 2 background weather updates failed, most recently Nov 30, 2026 at 4:00 AM.
+16 392 370 15	role=staticText label=Trips heading=True
+32 423 338 44	role=staticText label=Am Meer, Jul 1, 2026 to Jul 14, 2026
+16 499 370 15	role=staticText label=On the move heading=True
+32 534 338 38	id=environment.movement.notConnected role=staticText label=With Dawarich you see your distances and places here.
+32 591 338 44	id=environment.movement.connect role=button label=Connect Dawarich actionable=True
+16 667 370 15	role=staticText label=Weather heading=True
+32 698 338 44	id=environment.weather.day role=other
+32 698 44 44	id=environment.weather.previous role=button label=Previous day actionable=True
+80 710 242 20	role=staticText label=Sunday, November 29, 2026 heading=True
+326 698 44 44	id=environment.weather.next role=button label=Next day actionable=True
+32 771 338 18	id=environment.weather.row.low role=staticText label=Overnight low, 3.4 °C
+32 831 338 18	id=environment.weather.row.high role=staticText label=Daytime high, 9.1 °C
+32 891 338 18	id=environment.weather.row.precip role=staticText label=Precipitation, 2.5 mm
+32 951 338 18	id=environment.weather.row.pressure role=staticText label=Pressure swing, 11.0 hPa
+32 1011 338 18	id=environment.weather.flags role=staticText label=High pollen: birch
+16 1066 370 35	id=environment.attribution role=other
+16 1070 215 14	id=environment.attribution.link role=button label=Weather data by Open-Meteo.com actionable=True
+16 1086 125 14	role=button label=License: CC BY 4.0 actionable=True
+151 74 100 20	role=staticText label=Environment heading=True
+16 62 44 44	id=BackButton role=button label=Back actionable=True
+16 136 370 15	text=Home location lines=1
+32 172 77 18	text=Springfield lines=1
+32 192 138 14	text=Active since Jan 1, 2026 lines=1
+16 243 370 15	text=Weather data lines=1
+32 288 130 18	text=180 days recorded lines=1
+271 288 99 18	text=Nov 29, 2026 lines=1
+32 335 338 33	text=The last 2 background weather updates failed, most recently Nov 30, 2026 at 4:00 AM. lines=2
+16 392 370 15	text=Trips lines=1
+32 428 65 18	text=Am Meer lines=1
+32 448 148 14	text=Jul 1, 2026 to Jul 14, 2026 lines=1
+16 499 370 15	text=On the move lines=1
+32 534 338 38	text=With Dawarich you see your distances and places here. lines=2
+32 604 132 18	text=Connect Dawarich lines=1
+16 667 370 15	text=Weather lines=1
+80 710 242 20	text=Sunday, November 29, 2026
+87 710 65 20	text=Sunday, lines=1
+155 710 83 20	text=November lines=1
+242 710 26 20	text=29, lines=1
+273 710 43 20	text=2026 lines=1
+32 771 98 18	text=Overnight low lines=1
+325 771 45 18	text=3.4 °C lines=1
+32 831 93 18	text=Daytime high lines=1
+325 831 45 18	text=9.1 °C lines=1
+32 891 89 18	text=Precipitation lines=1
+316 891 54 18	text=2.5 mm lines=1
+32 951 108 18	text=Pressure swing lines=1
+305 951 65 18	text=11.0 hPa lines=1
+32 1011 338 18	text=High pollen: birch lines=1
+16 1070 203 14	text=Weather data by Open-Meteo.com lines=1
+16 1086 113 14	text=License: CC BY 4.0 lines=1
+151 74 100 20	text=Environment lines=1
+# germanLargestFont
+16 -90 370 30	role=staticText label=Standort heading=True
+32 -44 338 63	id=environment.home role=staticText label=Springfield, Aktiv seit 1. Jan. 2026
+16 51 370 30	role=staticText label=Wetterdaten heading=True
+32 97 338 69	id=environment.coverage.days role=staticText label=180 Tage erfasst, 29. Nov. 2026
+32 181 338 168	id=environment.coverage.fetchFailed role=staticText label=Die letzten 2 Wetteraktualisierungen im Hintergrund sind fehlgeschlagen, zuletzt 30. Nov. 2026, 4:00.
+16 374 370 30	role=staticText label=Reisen heading=True
+32 419 338 63	role=staticText label=Am Meer, 1. Juli 2026 bis 14. Juli 2026
+16 514 370 30	role=staticText label=Unterwegs heading=True
+32 562 338 68	id=environment.movement.notConnected role=staticText label=Mit Dawarich siehst du hier deine Wege und Orte.
+32 648 338 44	id=environment.movement.connect role=button label=Dawarich verbinden actionable=True
+16 724 370 30	role=staticText label=Wetter heading=True
+32 770 338 104	id=environment.weather.day role=other
+32 790 64 64	id=environment.weather.previous role=button label=Vorheriger Tag actionable=True
+100 770 202 104	role=staticText label=Sonntag, 29. November 2026 heading=True
+306 790 64 64	id=environment.weather.next role=button label=Nächster Tag actionable=True
+32 890 338 69	id=environment.weather.row.low role=staticText label=Nachttiefstwert, 3,4 °C
+32 975 338 69	id=environment.weather.row.high role=staticText label=Tageshöchstwert, 9,1 °C
+32 1059 338 69	id=environment.weather.row.precip role=staticText label=Niederschlag, 2,5 mm
+32 1144 338 69	id=environment.weather.row.pressure role=staticText label=Druckschwankung, 11,0 hPa
+32 1234 338 32	id=environment.weather.flags role=staticText label=Viel Pollen: Birke
+16 1297 370 95	id=environment.attribution role=other
+16 1301 275 61	id=environment.attribution.link role=button label=Wetterdaten von Open-Meteo.com actionable=True
+16 1363 215 29	role=button label=Lizenz: CC BY 4.0 actionable=True
+171 74 60 20	role=staticText label=Umwelt heading=True
+16 62 44 44	id=BackButton role=button label=Zurück actionable=True
+16 -90 370 30	text=Standort lines=1
+32 -44 130 32	text=Springfield lines=1
+32 -10 225 29	text=Aktiv seit 1. Jan. 2026 lines=1
+16 51 370 30	text=Wetterdaten lines=1
+32 97 196 32	text=180 Tage erfasst lines=1
+32 133 176 32	text=29. Nov. 2026 lines=1
+32 181 338 168	text=Die letzten 2 Wetteraktualisierungen im Hintergrund sind fehlgeschlagen, zuletzt 30. Nov. 2026, 4:00. lines=5
+16 374 370 30	text=Reisen lines=1
+32 419 109 32	text=Am Meer lines=1
+32 454 290 29	text=1. Juli 2026 bis 14. Juli 2026 lines=1
+16 514 370 30	text=Unterwegs lines=1
+32 562 338 68	text=Mit Dawarich siehst du hier deine Wege und Orte. lines=2
+32 654 245 32	text=Dawarich verbinden lines=1
+16 724 370 30	text=Wetter lines=1
+100 770 202 104	text=Sonntag, 29. November 2026
+118 770 118 35	text=Sonntag, lines=1
+243 770 41 35	text=29. lines=1
+133 805 136 35	text=November lines=1
+166 839 70 35	text=2026 lines=1
+32 890 185 32	text=Nachttiefstwert lines=1
+32 926 78 32	text=3,4 °C lines=1
+32 975 207 32	text=Tageshöchstwert lines=1
+32 1011 78 32	text=9,1 °C lines=1
+32 1059 158 32	text=Niederschlag lines=1
+32 1096 94 32	text=2,5 mm lines=1
+32 1144 224 32	text=Druckschwankung lines=1
+32 1180 111 32	text=11,0 hPa lines=1
+32 1234 338 32	text=Viel Pollen: Birke lines=1
+16 1301 349 61	text=Wetterdaten von Open-Meteo.com lines=2
+16 1363 194 29	text=Lizenz: CC BY 4.0 lines=1
+171 74 60 20	text=Umwelt lines=1
+# germanLight
+16 136 370 15	role=staticText label=Standort heading=True
+32 167 338 44	id=environment.home role=staticText label=Springfield, Aktiv seit 1. Jan. 2026
+16 243 370 15	role=staticText label=Wetterdaten heading=True
+32 275 338 44	id=environment.coverage.days role=staticText label=180 Tage erfasst, 29. Nov. 2026
+32 335 338 33	id=environment.coverage.fetchFailed role=staticText label=Die letzten 2 Wetteraktualisierungen im Hintergrund sind fehlgeschlagen, zuletzt 30. Nov. 2026, 4:00.
+16 392 370 15	role=staticText label=Reisen heading=True
+32 423 338 44	role=staticText label=Am Meer, 1. Juli 2026 bis 14. Juli 2026
+16 499 370 15	role=staticText label=Unterwegs heading=True
+32 544 338 18	id=environment.movement.notConnected role=staticText label=Mit Dawarich siehst du hier deine Wege und Orte.
+32 591 338 44	id=environment.movement.connect role=button label=Dawarich verbinden actionable=True
+16 667 370 15	role=staticText label=Wetter heading=True
+32 698 338 44	id=environment.weather.day role=other
+32 698 44 44	id=environment.weather.previous role=button label=Vorheriger Tag actionable=True
+80 710 242 20	role=staticText label=Sonntag, 29. November 2026 heading=True
+326 698 44 44	id=environment.weather.next role=button label=Nächster Tag actionable=True
+32 771 338 18	id=environment.weather.row.low role=staticText label=Nachttiefstwert, 3,4 °C
+32 831 338 18	id=environment.weather.row.high role=staticText label=Tageshöchstwert, 9,1 °C
+32 891 338 18	id=environment.weather.row.precip role=staticText label=Niederschlag, 2,5 mm
+32 951 338 18	id=environment.weather.row.pressure role=staticText label=Druckschwankung, 11,0 hPa
+32 1011 338 18	id=environment.weather.flags role=staticText label=Viel Pollen: Birke
+16 1066 370 35	id=environment.attribution role=other
+16 1070 215 14	id=environment.attribution.link role=button label=Wetterdaten von Open-Meteo.com actionable=True
+16 1086 118 14	role=button label=Lizenz: CC BY 4.0 actionable=True
+171 74 60 20	role=staticText label=Umwelt heading=True
+16 62 44 44	id=BackButton role=button label=Zurück actionable=True
+16 136 370 15	text=Standort lines=1
+32 172 77 18	text=Springfield lines=1
+32 192 124 14	text=Aktiv seit 1. Jan. 2026 lines=1
+16 243 370 15	text=Wetterdaten lines=1
+32 288 117 18	text=180 Tage erfasst lines=1
+267 288 103 18	text=29. Nov. 2026 lines=1
+32 335 338 33	text=Die letzten 2 Wetteraktualisierungen im Hintergrund sind fehlgeschlagen, zuletzt 30. Nov. 2026, 4:00. lines=2
+16 392 370 15	text=Reisen lines=1
+32 428 65 18	text=Am Meer lines=1
+32 448 159 14	text=1. Juli 2026 bis 14. Juli 2026 lines=1
+16 499 370 15	text=Unterwegs lines=1
+32 544 338 18	text=Mit Dawarich siehst du hier deine Wege und Orte. lines=1
+32 604 143 18	text=Dawarich verbinden lines=1
+16 667 370 15	text=Wetter lines=1
+80 710 242 20	text=Sonntag, 29. November 2026
+83 710 72 20	text=Sonntag, lines=1
+159 710 26 20	text=29. lines=1
+189 710 83 20	text=November lines=1
+276 710 43 20	text=2026 lines=1
+32 771 110 18	text=Nachttiefstwert lines=1
+325 771 45 18	text=3,4 °C lines=1
+32 831 122 18	text=Tageshöchstwert lines=1
+325 831 45 18	text=9,1 °C lines=1
+32 891 94 18	text=Niederschlag lines=1
+316 891 54 18	text=2,5 mm lines=1
+32 951 130 18	text=Druckschwankung lines=1
+305 951 65 18	text=11,0 hPa lines=1
+32 1011 338 18	text=Viel Pollen: Birke lines=1
+16 1070 203 14	text=Wetterdaten von Open-Meteo.com lines=1
+16 1086 106 14	text=Lizenz: CC BY 4.0 lines=1
+171 74 60 20	text=Umwelt lines=1
+# koreanLight
+16 136 370 19	role=staticText label=기본 위치 heading=True
+32 171 338 44	id=environment.home role=staticText label=Springfield, 2026년 1월 1일부터 사용 중
+16 247 370 19	role=staticText label=날씨 데이터 heading=True
+32 281 338 44	id=environment.coverage.days role=staticText label=180일 기록됨, 2026년 11월 29일
+32 341 338 37	id=environment.coverage.fetchFailed role=staticText label=최근 백그라운드 날씨 업데이트 2번이 실패했어요. 마지막 실패: 2026년 11월 30일 오전 4:00.
+16 402 370 19	role=staticText label=여행 heading=True
+32 437 338 44	role=staticText label=Am Meer, 2026년 7월 1일~2026년 7월 14일
+16 513 370 19	role=staticText label=이동 heading=True
+32 550 338 42	id=environment.movement.notConnected role=staticText label=Dawarich을 연결하면 이동 거리와 장소를 여기에서 볼 수 있어요.
+32 610 338 44	id=environment.movement.connect role=button label=Dawarich 연결 actionable=True
+16 686 370 19	role=staticText label=날씨 heading=True
+32 720 338 44	id=environment.weather.day role=other
+32 720 44 44	id=environment.weather.previous role=button label=이전 날짜 actionable=True
+80 730 242 25	role=staticText label=2026년 11월 29일 일요일 heading=True
+326 720 44 44	id=environment.weather.next role=button label=다음 날짜 actionable=True
+32 791 338 22	id=environment.weather.row.low role=staticText label=밤 최저 기온, 3.4 °C
+32 851 338 22	id=environment.weather.row.high role=staticText label=낮 최고 기온, 9.1 °C
+32 911 338 22	id=environment.weather.row.precip role=staticText label=강수량, 2.5 mm
+32 971 338 22	id=environment.weather.row.pressure role=staticText label=기압 변화, 11.0 hPa
+32 1031 338 22	id=environment.weather.flags role=staticText label=꽃가루 많음: 자작나무
+16 1088 370 42	id=environment.attribution role=other
+16 1092 207 18	id=environment.attribution.link role=button label=날씨 데이터 제공: Open-Meteo.com actionable=True
+16 1112 124 18	role=button label=라이선스: CC BY 4.0 actionable=True
+185 71 32 25	role=staticText label=환경 heading=True
+16 62 44 44	id=BackButton role=button label=뒤로 actionable=True
+16 136 370 19	text=기본 위치 lines=1
+32 174 77 18	text=Springfield lines=1
+32 194 143 18	text=2026년 1월 1일부터 사용 중 lines=1
+16 247 370 19	text=날씨 데이터 lines=1
+32 292 84 22	text=180일 기록됨 lines=1
+244 292 126 22	text=2026년 11월 29일 lines=1
+32 341 338 37	text=최근 백그라운드 날씨 업데이트 2번이 실패했어요. 마지막 실패: 2026년 11월 30일 오전 4:00. lines=2
+16 402 370 19	text=여행 lines=1
+32 440 65 18	text=Am Meer lines=1
+32 460 178 18	text=2026년 7월 1일~2026년 7월 14일 lines=1
+16 513 370 19	text=이동 lines=1
+32 550 338 42	text=Dawarich을 연결하면 이동 거리와 장소를 여기에서 볼 수 있어요. lines=2
+32 621 99 22	text=Dawarich 연결 lines=1
+16 686 370 19	text=날씨 lines=1
+80 730 242 25	text=2026년 11월 29일 일요일
+109 730 58 25	text=2026년 lines=1
+171 730 30 25	text=11월 lines=1
+205 730 37 25	text=29일 lines=1
+246 730 47 25	text=일요일 lines=1
+32 791 77 22	text=밤 최저 기온 lines=1
+325 794 45 18	text=3.4 °C lines=1
+32 851 77 22	text=낮 최고 기온 lines=1
+325 854 45 18	text=9.1 °C lines=1
+32 911 42 22	text=강수량 lines=1
+316 914 54 18	text=2.5 mm lines=1
+32 971 59 22	text=기압 변화 lines=1
+305 974 65 18	text=11.0 hPa lines=1
+32 1031 338 22	text=꽃가루 많음: 자작나무 lines=1
+16 1092 195 18	text=날씨 데이터 제공: Open-Meteo.com lines=1
+16 1112 112 18	text=라이선스: CC BY 4.0 lines=1
+185 71 32 25	text=환경 lines=1

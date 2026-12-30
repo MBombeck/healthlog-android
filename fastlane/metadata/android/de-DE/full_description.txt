@@ -18,7 +18,7 @@ Coach, wenn du einen willst
 Der KI-Coach ist aus, bis du ihn einschaltest. Er nutzt den Anbieter, der auf deinem Server eingerichtet ist.
 
 Nur dein Server
-Die App spricht mit dem Server, mit dem du sie verbunden hast. Es gibt keine Werbung und keine Analyse, und der Entwickler bekommt von der App nichts. Was du ohne Netz einträgst, wartet verschlüsselt auf deinem Handy, bis der Server wieder erreichbar ist. Der Quellcode liegt auf GitHub, der Weg dorthin führt über github.com/MBombeck/HealthLog.
+Die App spricht mit dem Server, mit dem du sie verbunden hast. Es gibt keine Werbung und keine Analyse, und der Entwickler bekommt von der App nichts. Einnahmen, Messwerte, Stimmung, Laborwerte und Symptome, die du ohne Netz einträgst, warten verschlüsselt auf deinem Handy, bis der Server wieder erreichbar ist. Der Quellcode liegt auf GitHub, der Weg dorthin führt über github.com/MBombeck/HealthLog.
 
 Das ist eine frühe Fassung. Wenn etwas nicht stimmt oder fehlt, schreib uns auf GitHub oder per E-Mail.
 

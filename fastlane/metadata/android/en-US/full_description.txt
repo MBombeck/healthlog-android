@@ -18,7 +18,7 @@ Coach, if you want one
 The AI coach is off until you switch it on. It uses the provider set up on your server.
 
 Only your server
-The app talks to the server you connected. It has no ads and no analytics, and it sends nothing to its developer. What you enter offline waits encrypted on your phone until the server is reachable again. The source is on GitHub: github.com/MBombeck/HealthLog leads you there.
+The app talks to the server you connected. It has no ads and no analytics, and it sends nothing to its developer. Doses, readings, mood, lab results and symptoms you enter offline wait encrypted on your phone until the server is reachable again. The source is on GitHub: github.com/MBombeck/HealthLog leads you there.
 
 This is an early version. If something is wrong or missing, write to us on GitHub or by email.
 

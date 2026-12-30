@@ -56,7 +56,7 @@
   </picture>
 </p>
 
-HealthLog for Android is the native Kotlin and Jetpack Compose client for [HealthLog](https://github.com/MBombeck/HealthLog). It talks directly to the server you run yourself in a homelab, on a NAS, or on a small VPS: syncing Health Connect in the background, reminding you about your medications on time, and putting your vitals, labs, documents, and scores in one calm interface. It follows the [iOS app](https://github.com/MBombeck/healthlog-iOS) release by release, with the same screens, texts, and behaviour.
+HealthLog for Android is the native Kotlin and Jetpack Compose client for [HealthLog](https://github.com/MBombeck/HealthLog). It talks directly to the server you run yourself in a homelab, on a NAS, or on a small VPS: syncing Health Connect in the background, reminding you about your medications on time, and putting your vitals, labs, documents, and scores in one calm interface. It follows the [iOS app](https://github.com/MBombeck/healthlog-iOS) closely, with the same texts and the same look. [What is still missing](#what-is-still-missing) is listed below.
 
 The app needs a [HealthLog server](https://github.com/MBombeck/HealthLog) to talk to. It has no built-in server and no vendor cloud. On first launch you enter your own server address (or scan its setup QR code), and every entry lands in the same database your HealthLog web app uses. If you only want background Health Connect syncing while keeping everything else in the web app, [MBombeck/healthlog-android-sync](https://github.com/MBombeck/healthlog-android-sync) remains available as the lightweight sync-only companion.
 
@@ -79,14 +79,25 @@ You can look around without setting up a server first. Enter `https://demo.healt
 - **Home.** Your day in one read: score rings at the top with a lead sentence from the daily briefing, "To do today" for due medications and check-ins, and the metric tiles you picked with 7-day trends. A "+" button lets you log any metric, dose, mood, or cycle entry quickly.
 - **A page for every score.** Readiness, sleep score, health score, recovery, strain, and stress each open with their own ring, the contributing factors in their bands, and 30-day, 90-day, or full history charts.
 - **Medications and exact reminders.** Daily, weekly, interval, cyclic, rolling, and as-needed (PRN) schedules, with local exact alarms and Take/Skip action buttons right inside the notification. Includes a dose ledger and compliance rate, retroactive intake corrections, low-stock runway alerts, supplement composition, and GLP-1 support (drug-level curves, titration plans, injection-site rotation, pen inventory, and side effects).
-- **Health Connect sync built in.** Powered by the same sync engine as `healthlog-android-sync` (`:core-sync`), reading 35 Health Connect data types with full history import and incremental change-log sync including deletions.
-- **Vitals, charts, and timeline.** Detail views for every tracked metric with linear or logarithmic axes, selectable ranges, ESC/ESH and ADA reference bands, the 7-day blood pressure protocol, ECG viewer, correlations, and a unified Timeline across conditions, medications, vaccinations, visits, and measurements.
+- **Health Connect sync built in.** Reads 35 Health Connect data types with full history import and incremental change-log sync including deletions.
+- **Vitals, charts, and timeline.** Detail views for every tracked metric with selectable ranges, ESC/ESH and ADA reference bands, the 7-day blood pressure protocol, ECG viewer, correlations, and a unified Timeline across conditions, medications, vaccinations, visits, and measurements.
 - **Health record and document vault.** Lab results with OCR review, imaging exams, doctor visits, conditions/episodes, allergies, vaccinations, family history, preventive checkups, symptoms, mood, menstrual cycle, workouts, and validated self-checks (WHO-5, PHQ-9, GAD-7, SCI). The document vault previews PDFs and photos inline and accepts PDFs and images straight from Android's system share sheet.
 - **Sharing with your doctor.** Pick the exact data types, time range, and output form: a scoped, revocable share link, a server-rendered PDF doctor report, a ZIP archive, or FHIR export.
-- **Optional AI coach.** A conversational coach grounded in your recorded data, with on-device voice dictation and concrete if-then proposals you accept or dismiss. Off until you explicitly enable a provider and consent.
-- **Offline outbox and privacy.** Writes made while offline queue in an encrypted local outbox with idempotency keys and replay automatically when the connection returns. Tokens live in the Android Keystore, backups are disabled (`android:allowBackup="false"`), and there is zero tracking or telemetry.
+- **Optional AI coach.** A conversational coach grounded in your recorded data, with dictation on phones that recognise speech on the device (Android 12 and newer) and concrete if-then proposals you accept or dismiss. Off until you explicitly enable a provider and consent.
+- **Offline outbox and privacy.** Doses, readings, mood, labs, symptoms, cycle and illness entries made offline wait in an encrypted queue and go out when the connection returns. Other changes need a connection. Tokens live in the Android Keystore, backups are disabled (`android:allowBackup="false"`), and there is zero tracking or telemetry.
 
 The app is available in English, German, Dutch, Korean, Spanish, Russian, and Simplified Chinese. Translations are managed at [translate.healthlog.dev](https://translate.healthlog.dev).
+
+## What is still missing
+
+The iOS app and the web app can do a few things this app cannot do yet:
+
+- Push messages from your server. Reminders come from the phone itself, so a dose you took on another device is known here only after the next sync.
+- Widgets and shortcuts on the app icon
+- Your own AI provider key, set up in the app
+- A photo of a medication
+- Importing an Apple Health export
+- A two-column layout on tablets
 
 ## What syncs with Health Connect
 
@@ -104,11 +115,11 @@ You choose per data group in the app and per data type in Android's Health Conne
 ## Requirements
 
 - **Android 9 (API 28) or later.** Health Connect is built into Android 14 and newer, and available via the Google Play Health Connect app on Android 9 to 13.
-- **A HealthLog server** that your phone reaches over HTTPS with a certificate Android trusts. The app refuses plain `http://` addresses, also on your home network or over a VPN. The app queries server capabilities and adapts automatically to what your server version supports; all features shown above match HealthLog server 1.51+.
+- **A HealthLog server** that your phone reaches over HTTPS with a certificate Android trusts. The app refuses plain `http://` addresses, also on your home network or over a VPN. Some features need HealthLog 1.51 or newer. The app hides what your server does not offer.
 
 ## Signing in and privacy
 
-You sign in only to your own server. Email and password work everywhere; on current HealthLog servers the app also opens your instance's login page in Chrome Custom Tabs so passkeys, password managers, and SSO work the same way as on the web.
+You sign in only to your own server. Your email or username and password work everywhere; on current HealthLog servers the app also opens your instance's login page in Chrome Custom Tabs so passkeys, password managers, and SSO work the same way as on the web.
 
 There is no HealthLog cloud, no analytics SDK, no crash telemetry, and no advertising. See [PRIVACY.md](PRIVACY.md) for the short technical summary (binding policy at [healthlog.dev/privacy](https://healthlog.dev/privacy)) and [SECURITY.md](SECURITY.md) for how to report security issues.
 

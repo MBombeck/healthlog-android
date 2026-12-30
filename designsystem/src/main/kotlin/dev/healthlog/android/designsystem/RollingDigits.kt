@@ -34,13 +34,15 @@ internal fun ContentDrawScope.drawRolling(digits: RollingDigits, laid: TextLayou
     val shown = laid.layoutInput.text.text
     val from = if (digits.arrives == digits.countsDown) -1 else 1
     val way = from * (1 - share) * size.height / 2
+    // Squared: halfway the two sides lie over each other, and there neither is to be read.
+    val ink = (share * share).coerceIn(0f, 1f)
     for (index in shown.indices) {
         val place = laid.getBoundingBox(index)
         val moves = digits.moves(index, shown)
         if (!moves && !digits.arrives) continue
         // Cut at whole pixels: neighbours share the edge, and no seam runs between two digits.
         clipRect(round(place.left), -size.height, round(place.right), size.height * 2) {
-            translate(top = if (moves) way else 0f) { drawText(laid, alpha = if (moves) share.coerceIn(0f, 1f) else 1f) }
+            translate(top = if (moves) way else 0f) { drawText(laid, alpha = if (moves) ink else 1f) }
         }
     }
 }

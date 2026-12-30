@@ -23,7 +23,7 @@ fun DashboardTileRouter(
     size: HLDashboardTile.Size = HLDashboardTile.Size.compact,
     units: UnitPreferences = UnitPreferences.standard,
 ) {
-    val verdicts = TileTrendVerdicts(targets = targets, snapshot = snapshot)
+    val verdicts = TileTrendVerdicts(targets = targets, snapshot = snapshot, digest = digest, units = units)
     if (metric.kind == MetricKind.sleep) return SleepCompositeTile(metric, modifier, trendVerdicts = verdicts, size = size)
     val averages = DashboardTileTargetResolver.averages(metric.kind, digest)
     HLDashboardTile(

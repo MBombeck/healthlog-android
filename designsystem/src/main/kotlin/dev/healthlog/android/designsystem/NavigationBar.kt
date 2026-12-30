@@ -118,7 +118,7 @@ internal fun NavigationBar(
     modifier: Modifier = Modifier,
     leading: (@Composable () -> Unit)? = null,
     trailing: (@Composable () -> Unit)? = null,
-    /** The face of a title the page sets itself, `ToolbarItem(placement: .principal)`. The system's own keeps 17 pt at every text size. */
+    /** The face of a title the page sets itself, `ToolbarItem(placement: .principal)`. The system's own grows only as far as the bar has room. */
     titleRole: HLTextRole? = null,
 ) {
     val top = topInset + rowTop
@@ -137,9 +137,10 @@ internal fun NavigationBar(
                 Text(
                     title,
                     Modifier.semantics { heading() },
-                    Font.system(17.dp, Font.Weight.semibold),
+                    Font.system(LocalDynamicTypeSize.current.inBar(17.dp), Font.Weight.semibold),
                     SystemColor.label,
                     lineLimit = 1,
+                    minimumScaleFactor = LocalDynamicTypeSize.current.minimumScaleInBar,
                     multilineTextAlignment = TextAlign.Center,
                 )
             }

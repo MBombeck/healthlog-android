@@ -45,6 +45,7 @@ import dev.healthlog.android.designsystem.HLDateFormat
 import dev.healthlog.android.designsystem.HLFactGroup
 import dev.healthlog.android.designsystem.HLFactRow
 import dev.healthlog.android.designsystem.HLMenuLabel
+import dev.healthlog.android.designsystem.HLReferenceLineStyle
 import dev.healthlog.android.designsystem.HLRowTitle
 import dev.healthlog.android.designsystem.HLScrubCallout
 import dev.healthlog.android.designsystem.HLSectionHeader
@@ -198,7 +199,7 @@ private fun TargetChart(target: MedicationEfficacyDTO.Target, markers: Medicatio
                 markers.start?.let { HLChartLegend.Item(HLChartLegend.Mark.Line(startTint), startWord) },
                 if (markers.doseChanges.isEmpty()) null else HLChartLegend.Item(HLChartLegend.Mark.Dashed(HLChartTints.seriesMid), localizedString("med.wirkung.legend.doseChange")),
                 if (markers.pauses.isEmpty()) null else HLChartLegend.Item(HLChartLegend.Mark.Line(HLChartTints.seriesLow), localizedString("med.wirkung.legend.pause")),
-                band?.let { HLChartLegend.Item(HLChartLegend.Mark.Dashed(HLChartTints.thresholdHigh), range) },
+                band?.let { HLChartLegend.Item(HLChartLegend.Mark.Dashed(HLReferenceLineStyle(lines.lines.first(), lines.tintsEdges).tint), range) },
             ),
         )
     }

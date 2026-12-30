@@ -60,8 +60,12 @@ import dev.healthlog.android.util.rounded
 @Composable
 fun TodayHeroHost(container: AppContainer, doors: DashboardDoors, onShowIntakes: () -> Unit, modifier: Modifier = Modifier) {
     val store = container.overview.dailyDigestStore
-    // First load on its way, or about to start: the outline from the first frame on.
-    if (!store.hasLoadedOnce) return TodayHeroSkeleton(modifier)
+    when (TodayFirstRead.of(store, isOnline = container.backendAvailability.isOnline)) {
+        // On its way, or about to start: the outline from the first frame on.
+        TodayFirstRead.waits -> return TodayHeroSkeleton(modifier)
+        TodayFirstRead.failed -> return TodayHeroHost.RetryCard(modifier, isLoading = store.isLoading && container.backendAvailability.isOnline) { Task { store.refresh() } }
+        TodayFirstRead.here -> Unit
+    }
     val openScore = { score: TodayScoreTile.Score -> TodayScoreDetail.open(score, container, doors) }
     val performer = { TodayHeroActionPerformer(container, doors, onShowIntakes) }
     val perform = { action: DailyPriorityItem.Action, railKind: String ->
@@ -69,7 +73,7 @@ fun TodayHeroHost(container: AppContainer, doors: DashboardDoors, onShowIntakes:
     }
     when (val shown = store.presentation) {
         DailyDigestStore.Presentation.Loading -> TodayHeroSkeleton(modifier)
-        is DailyDigestStore.Presentation.Error -> TodayHeroHost.RetryCard(modifier) { Task { store.refresh() } }
+        is DailyDigestStore.Presentation.Error -> TodayHeroHost.RetryCard(modifier, isLoading = store.isLoading) { Task { store.refresh() } }
         DailyDigestStore.Presentation.Hidden -> Unit
         is DailyDigestStore.Presentation.Data -> HlContainerGap(HLLayout.cardGap) {
             Column(modifier, verticalArrangement = Arrangement.spacedBy(HLLayout.cardGap)) {
@@ -140,16 +144,35 @@ private fun takeNextDose(store: MedicationsStore, onShowIntakes: () -> Unit) {
     Task { store.markIntakeQuickUndoable(dose.id, IntakeStatus.taken) }
 }
 
+/** What stands at the top of the page until its two reads are here. */
+internal enum class TodayFirstRead {
+    waits, failed, here;
+
+    companion object {
+        /**
+         * Without a connection nothing is on its way, so no outline promises it:
+         * what was read stands, or the card that says it could not be. A read
+         * that is tried again keeps that card, or it would flash every minute.
+         */
+        fun of(store: DailyDigestStore, isOnline: Boolean): TodayFirstRead = when {
+            store.digest != null -> if (store.hasLoadedOnce || !isOnline) here else waits
+            store.error != null || !isOnline -> failed
+            store.isLoading || !store.hasLoadedOnce -> waits
+            else -> here
+        }
+    }
+}
+
 object TodayHeroHost {
     /** "Taken" stands where the line names an open dose. */
     fun canTakeDose(line: TodayMedicationLine): Boolean = line is TodayMedicationLine.Due || line is TodayMedicationLine.Overdue
 
     /** The read of the top block failed while the rest of the page stands: one line and the way to try again. */
     @Composable
-    fun RetryCard(modifier: Modifier = Modifier, onRetry: () -> Unit) = HLCard(modifier = modifier.testTag("dashboard.todayHero.error")) {
+    fun RetryCard(modifier: Modifier = Modifier, isLoading: Boolean = false, onRetry: () -> Unit) = HLCard(modifier = modifier.testTag("dashboard.todayHero.error")) {
         Column(verticalArrangement = Arrangement.spacedBy(HLSpace.sm)) {
             Text(TodayHeroCopy.errorTitle, HLTextRole.rowTitle)
-            HLButton(TodayHeroCopy.retry, variant = HLButton.Variant.secondary, action = onRetry)
+            HLButton(TodayHeroCopy.retry, variant = HLButton.Variant.secondary, isLoading = isLoading, action = onRetry)
         }
     }
 }

@@ -7,24 +7,24 @@
 32 378 338 28	id=medications.card.compliance.lis role=button label=30-day compliance: 93 percent actionable=True
 32 422 165 44	role=button label=Take, Lisinopril 10 mg actionable=True
 205 422 165 44	role=button label=Skip, Lisinopril 10 mg actionable=True
-16 498 370 254	id=medications.card.nap role=button label=Naproxen 250 mg. Pain relief. 8:00 AM, 8:00 PM. 30-day compliance: 58 percent, Last intake: today, 10:30 AM, Next intake: today, 8:00 AM actionable=True heading=True actions=['Record with a different dose…']
+16 498 370 254	id=medications.card.nap role=button label=Naproxen 250 mg. Pain relief. 8:00 AM, 8:00 PM. 30-day compliance: 58 percent, Last intake: today, 10:30 AM, Next intake: today, 8:00 PM actionable=True heading=True actions=['Record with a different dose…']
 32 648 338 28	id=medications.card.compliance.nap role=button label=30-day compliance: 58 percent actionable=True
 32 692 165 44	role=button label=Take, Naproxen 250 mg actionable=True
 205 692 165 44	role=button label=Skip, Naproxen 250 mg actionable=True
-16 768 370 254	id=medications.card.tru role=button label=Trulicity 1,5 mg. Diabetes. 10:00 AM. 30-day compliance: 100 percent, Last intake: Mon, Nov 23, 9:05 AM, Next intake: Due actionable=True heading=True actions=['Record with a different dose…']
+16 768 370 282	id=medications.card.tru role=button label=Trulicity 1,5 mg. Diabetes. 10:00 AM. 30-day compliance: 100 percent, Last intake: Mon, Nov 23, 9:05 AM, Next intake: Due actionable=True heading=True actions=['Record with a different dose…']
 32 919 338 28	id=medications.card.compliance.tru role=button label=30-day compliance: 100 percent actionable=True
-32 963 165 44	role=button label=Take, Trulicity 1,5 mg actionable=True
-205 963 165 44	role=button label=Skip, Trulicity 1,5 mg actionable=True
-16 1039 370 170	id=medications.card.ibu role=button label=Ibuprofen 400 mg, Last intake: none recorded yet actionable=True heading=True actions=['Record with a different dose…']
-32 1133 338 0	id=medications.card.compliance.ibu role=button actionable=True
-32 1149 338 44	role=button label=Take, Ibuprofen 400 mg actionable=True
-16 1225 370 167	id=medications.card.vit role=button label=Vitamin D3 1000 IE. Vitamins. Record only, Record only, Last intake: — actionable=True heading=True
-16 1415 354 15	role=staticText label=Hidden heading=True
-378 1416 8 14	role=staticText label=1 hidden medications
-16 1439 370 44	role=button label=Expand list actionable=True
-16 1507 354 15	role=staticText label=Archived heading=True
-378 1507 8 14	role=staticText label=1 archived entries
-16 1530 370 44	role=button label=Expand list actionable=True
+32 990 165 44	role=button label=Take, Trulicity 1,5 mg, For the 10:00 AM dose actionable=True
+205 990 165 44	role=button label=Skip, Trulicity 1,5 mg, For the 10:00 AM dose actionable=True
+16 1066 370 170	id=medications.card.ibu role=button label=Ibuprofen 400 mg, Last intake: none recorded yet actionable=True heading=True actions=['Record with a different dose…']
+32 1160 338 0	id=medications.card.compliance.ibu role=button actionable=True
+32 1176 338 44	role=button label=Take, Ibuprofen 400 mg actionable=True
+16 1252 370 167	id=medications.card.vit role=button label=Vitamin D3 1000 IE. Vitamins. Record only, Record only, Last intake: — actionable=True heading=True
+16 1443 354 15	role=staticText label=Hidden heading=True
+378 1443 8 14	role=staticText label=1 hidden medications
+16 1466 370 44	role=button label=Expand list actionable=True
+16 1534 354 15	role=staticText label=Archived heading=True
+378 1534 8 14	role=staticText label=1 archived entries
+16 1557 370 44	role=button label=Expand list actionable=True
 16 78 370 38	id=hl.errorBanner role=other label=Error value=Already taken at 10:30 AM (web) actions=['Try again']
 16 136 193 41	text=Medications
 16 136 193 41	text=Medications lines=1
@@ -44,7 +44,7 @@
 32 596 77 18	text=Last intake lines=1
 251 596 119 18	text=today, 10:30 AM lines=1
 32 618 80 18	text=Next intake lines=1
-261 618 109 18	text=today, 8:00 AM lines=1
+262 618 108 18	text=today, 8:00 PM lines=1
 32 648 136 18	text=30-day compliance lines=1
 336 648 34 18	text=58% lines=1
 112 705 33 18	text=Take lines=1
@@ -57,23 +57,24 @@
 341 889 29 18	text=Due lines=1
 32 919 136 18	text=30-day compliance lines=1
 326 919 44 18	text=100% lines=1
-112 976 33 18	text=Take lines=1
-285 976 30 18	text=Skip lines=1
-32 1057 290 20	text=Ibuprofen 400 mg lines=1
-32 1103 77 18	text=Last intake lines=1
-238 1103 132 18	text=none recorded yet lines=1
-198 1162 33 18	text=Take lines=1
-32 1243 290 20	text=Vitamin D3 1000 IE lines=1
-56 1293 70 14	text=Record only lines=1
-40 1327 51 14	text=Vitamins lines=1
-32 1357 77 18	text=Last intake lines=1
-355 1357 15 18	text=— lines=1
-16 1415 354 15	text=Hidden lines=1
-378 1416 8 14	text=1 lines=1
-16 1452 77 18	text=Expand list lines=1
-16 1507 354 15	text=Archived lines=1
-378 1507 8 14	text=1 lines=1
-16 1543 77 18	text=Expand list lines=1
+32 959 136 15	text=For the 10:00 AM dose lines=1
+112 1003 33 18	text=Take lines=1
+285 1003 30 18	text=Skip lines=1
+32 1085 290 20	text=Ibuprofen 400 mg lines=1
+32 1130 77 18	text=Last intake lines=1
+238 1130 132 18	text=none recorded yet lines=1
+198 1189 33 18	text=Take lines=1
+32 1271 290 20	text=Vitamin D3 1000 IE lines=1
+56 1320 70 14	text=Record only lines=1
+40 1354 51 14	text=Vitamins lines=1
+32 1385 77 18	text=Last intake lines=1
+355 1385 15 18	text=— lines=1
+16 1443 354 15	text=Hidden lines=1
+378 1443 8 14	text=1 lines=1
+16 1479 77 18	text=Expand list lines=1
+16 1534 354 15	text=Archived lines=1
+378 1534 8 14	text=1 lines=1
+16 1570 77 18	text=Expand list lines=1
 57 86 183 14	text=Already taken at 10:30 AM (web) lines=1
 311 90 55 14	text=Try again lines=1
 # germanLargestFont
@@ -85,24 +86,24 @@
 32 430 338 77	id=medications.card.compliance.lis role=button label=30-Tage-Therapietreue: 93 Prozent actionable=True
 32 523 338 44	role=button label=Einnehmen, Lisinopril 10 mg actionable=True
 32 575 338 44	role=button label=Überspringen, Lisinopril 10 mg actionable=True
-16 651 370 509	id=medications.card.nap role=button label=Naproxen 250 mg. Schmerzmittel. 08:00, 20:00. 30-Tage-Therapietreue: 58 Prozent, Letzte Einnahme: heute, 10:30, Nächste Einnahme: heute, 08:00 actionable=True heading=True actions=['Mit abweichender Dosis erfassen…']
+16 651 370 509	id=medications.card.nap role=button label=Naproxen 250 mg. Schmerzmittel. 08:00, 20:00. 30-Tage-Therapietreue: 58 Prozent, Letzte Einnahme: heute, 10:30, Nächste Einnahme: heute, 20:00 actionable=True heading=True actions=['Mit abweichender Dosis erfassen…']
 32 956 338 77	id=medications.card.compliance.nap role=button label=30-Tage-Therapietreue: 58 Prozent actionable=True
 32 1048 338 44	role=button label=Einnehmen, Naproxen 250 mg actionable=True
 32 1100 338 44	role=button label=Überspringen, Naproxen 250 mg actionable=True
-16 1176 370 509	id=medications.card.tru role=button label=Trulicity 1,5 mg. Diabetes. 10:00. 30-Tage-Therapietreue: 100 Prozent, Letzte Einnahme: Mo., 23. Nov., 09:05, Nächste Einnahme: Fällig actionable=True heading=True actions=['Mit abweichender Dosis erfassen…']
+16 1176 370 551	id=medications.card.tru role=button label=Trulicity 1,5 mg. Diabetes. 10:00. 30-Tage-Therapietreue: 100 Prozent, Letzte Einnahme: Mo., 23. Nov., 09:05, Nächste Einnahme: Fällig actionable=True heading=True actions=['Mit abweichender Dosis erfassen…']
 32 1481 338 77	id=medications.card.compliance.tru role=button label=30-Tage-Therapietreue: 100 Prozent actionable=True
-32 1574 338 44	role=button label=Einnehmen, Trulicity 1,5 mg actionable=True
-32 1626 338 44	role=button label=Überspringen, Trulicity 1,5 mg actionable=True
-16 1702 370 261	id=medications.card.ibu role=button label=Ibuprofen 400 mg, Letzte Einnahme: noch keine erfasst actionable=True heading=True actions=['Mit abweichender Dosis erfassen…']
-32 1887 338 0	id=medications.card.compliance.ibu role=button actionable=True
-32 1903 338 44	role=button label=Einnehmen, Ibuprofen 400 mg actionable=True
-16 1979 370 287	id=medications.card.vit role=button label=Vitamin D3 1000 IE. Vitamine. Nur dokumentiert, Nur dokumentiert, Letzte Einnahme: — actionable=True heading=True
-16 2290 370 30	role=staticText label=Ausgeblendet heading=True
-16 2323 15 29	role=staticText label=1 ausgeblendete Medikamente
-16 2360 370 44	role=button label=Liste aufklappen actionable=True
-16 2428 370 30	role=staticText label=Archiviert heading=True
-16 2462 15 29	role=staticText label=1 archivierte Einträge
-16 2498 370 44	role=button label=Liste aufklappen actionable=True
+32 1615 338 44	role=button label=Einnehmen, Trulicity 1,5 mg, Für die Dosis um 10:00 actionable=True
+32 1667 338 44	role=button label=Überspringen, Trulicity 1,5 mg, Für die Dosis um 10:00 actionable=True
+16 1743 370 261	id=medications.card.ibu role=button label=Ibuprofen 400 mg, Letzte Einnahme: noch keine erfasst actionable=True heading=True actions=['Mit abweichender Dosis erfassen…']
+32 1929 338 0	id=medications.card.compliance.ibu role=button actionable=True
+32 1945 338 44	role=button label=Einnehmen, Ibuprofen 400 mg actionable=True
+16 2021 370 287	id=medications.card.vit role=button label=Vitamin D3 1000 IE. Vitamine. Nur dokumentiert, Nur dokumentiert, Letzte Einnahme: — actionable=True heading=True
+16 2331 370 30	role=staticText label=Ausgeblendet heading=True
+16 2365 15 29	role=staticText label=1 ausgeblendete Medikamente
+16 2402 370 44	role=button label=Liste aufklappen actionable=True
+16 2470 370 30	role=staticText label=Archiviert heading=True
+16 2503 15 29	role=staticText label=1 archivierte Einträge
+16 2540 370 44	role=button label=Liste aufklappen actionable=True
 16 78 370 129	id=hl.errorBanner role=other label=Fehler value=Bereits um 10:30 genommen (Web) actions=['Erneut versuchen']
 16 -57 259 49	text=Medikamente
 16 -57 259 49	text=Medikamente lines=1
@@ -124,7 +125,7 @@
 32 806 200 32	text=Letzte Einnahme lines=1
 32 841 159 32	text=heute, 10:30 lines=1
 32 877 225 32	text=Nächste Einnahme lines=1
-32 911 159 32	text=heute, 08:00 lines=1
+32 911 159 32	text=heute, 20:00 lines=1
 32 956 278 32	text=30-Tage-Therapietreue lines=1
 32 990 63 32	text=58 % lines=1
 156 1054 131 32	text=Einnehmen
@@ -139,26 +140,27 @@
 32 1437 65 32	text=Fällig lines=1
 32 1481 278 32	text=30-Tage-Therapietreue lines=1
 32 1515 80 32	text=100 % lines=1
-156 1580 131 32	text=Einnehmen
-156 1580 131 32	text=Einnehmen lines=1
-141 1632 158 32	text=Überspringen
-141 1632 158 32	text=Überspringen lines=1
-32 1718 237 35	text=Ibuprofen 400 mg lines=1
-32 1808 200 32	text=Letzte Einnahme lines=1
-32 1843 224 32	text=noch keine erfasst lines=1
-156 1909 131 32	text=Einnehmen
-156 1909 131 32	text=Einnehmen lines=1
-32 1995 250 35	text=Vitamin D3 1000 IE lines=1
-68 2090 192 29	text=Nur dokumentiert lines=1
-40 2138 97 29	text=Vitamine lines=1
-32 2183 200 32	text=Letzte Einnahme lines=1
-32 2217 26 32	text=— lines=1
-16 2290 370 30	text=Ausgeblendet lines=1
-16 2323 15 29	text=1 lines=1
-16 2366 197 32	text=Liste aufklappen lines=1
-16 2428 370 30	text=Archiviert lines=1
-16 2462 15 29	text=1 lines=1
-16 2504 197 32	text=Liste aufklappen lines=1
+32 1570 246 30	text=Für die Dosis um 10:00 lines=1
+156 1621 131 32	text=Einnehmen
+156 1621 131 32	text=Einnehmen lines=1
+141 1673 158 32	text=Überspringen
+141 1673 158 32	text=Überspringen lines=1
+32 1759 237 35	text=Ibuprofen 400 mg lines=1
+32 1850 200 32	text=Letzte Einnahme lines=1
+32 1884 224 32	text=noch keine erfasst lines=1
+156 1951 131 32	text=Einnehmen
+156 1951 131 32	text=Einnehmen lines=1
+32 2037 250 35	text=Vitamin D3 1000 IE lines=1
+68 2131 192 29	text=Nur dokumentiert lines=1
+40 2180 97 29	text=Vitamine lines=1
+32 2225 200 32	text=Letzte Einnahme lines=1
+32 2259 26 32	text=— lines=1
+16 2331 370 30	text=Ausgeblendet lines=1
+16 2365 15 29	text=1 lines=1
+16 2408 197 32	text=Liste aufklappen lines=1
+16 2470 370 30	text=Archiviert lines=1
+16 2503 15 29	text=1 lines=1
+16 2546 197 32	text=Liste aufklappen lines=1
 72 86 302 61	text=Bereits um 10:30 genommen (Web) lines=2
 105 162 192 29	text=Erneut versuchen lines=1
 # germanLight
@@ -170,24 +172,24 @@
 32 386 338 28	id=medications.card.compliance.lis role=button label=30-Tage-Therapietreue: 93 Prozent actionable=True
 32 430 165 44	role=button label=Einnehmen, Lisinopril 10 mg actionable=True
 205 430 165 44	role=button label=Überspringen, Lisinopril 10 mg actionable=True
-16 506 370 254	id=medications.card.nap role=button label=Naproxen 250 mg. Schmerzmittel. 08:00, 20:00. 30-Tage-Therapietreue: 58 Prozent, Letzte Einnahme: heute, 10:30, Nächste Einnahme: heute, 08:00 actionable=True heading=True actions=['Mit abweichender Dosis erfassen…']
+16 506 370 254	id=medications.card.nap role=button label=Naproxen 250 mg. Schmerzmittel. 08:00, 20:00. 30-Tage-Therapietreue: 58 Prozent, Letzte Einnahme: heute, 10:30, Nächste Einnahme: heute, 20:00 actionable=True heading=True actions=['Mit abweichender Dosis erfassen…']
 32 656 338 28	id=medications.card.compliance.nap role=button label=30-Tage-Therapietreue: 58 Prozent actionable=True
 32 700 165 44	role=button label=Einnehmen, Naproxen 250 mg actionable=True
 205 700 165 44	role=button label=Überspringen, Naproxen 250 mg actionable=True
-16 776 370 254	id=medications.card.tru role=button label=Trulicity 1,5 mg. Diabetes. 10:00. 30-Tage-Therapietreue: 100 Prozent, Letzte Einnahme: Mo., 23. Nov., 09:05, Nächste Einnahme: Fällig actionable=True heading=True actions=['Mit abweichender Dosis erfassen…']
+16 776 370 282	id=medications.card.tru role=button label=Trulicity 1,5 mg. Diabetes. 10:00. 30-Tage-Therapietreue: 100 Prozent, Letzte Einnahme: Mo., 23. Nov., 09:05, Nächste Einnahme: Fällig actionable=True heading=True actions=['Mit abweichender Dosis erfassen…']
 32 927 338 28	id=medications.card.compliance.tru role=button label=30-Tage-Therapietreue: 100 Prozent actionable=True
-32 971 165 44	role=button label=Einnehmen, Trulicity 1,5 mg actionable=True
-205 971 165 44	role=button label=Überspringen, Trulicity 1,5 mg actionable=True
-16 1047 370 170	id=medications.card.ibu role=button label=Ibuprofen 400 mg, Letzte Einnahme: noch keine erfasst actionable=True heading=True actions=['Mit abweichender Dosis erfassen…']
-32 1141 338 0	id=medications.card.compliance.ibu role=button actionable=True
-32 1157 338 44	role=button label=Einnehmen, Ibuprofen 400 mg actionable=True
-16 1233 370 167	id=medications.card.vit role=button label=Vitamin D3 1000 IE. Vitamine. Nur dokumentiert, Nur dokumentiert, Letzte Einnahme: — actionable=True heading=True
-16 1423 354 15	role=staticText label=Ausgeblendet heading=True
-378 1424 8 14	role=staticText label=1 ausgeblendete Medikamente
-16 1447 370 44	role=button label=Liste aufklappen actionable=True
-16 1515 354 15	role=staticText label=Archiviert heading=True
-378 1515 8 14	role=staticText label=1 archivierte Einträge
-16 1538 370 44	role=button label=Liste aufklappen actionable=True
+32 998 165 44	role=button label=Einnehmen, Trulicity 1,5 mg, Für die Dosis um 10:00 actionable=True
+205 998 165 44	role=button label=Überspringen, Trulicity 1,5 mg, Für die Dosis um 10:00 actionable=True
+16 1074 370 170	id=medications.card.ibu role=button label=Ibuprofen 400 mg, Letzte Einnahme: noch keine erfasst actionable=True heading=True actions=['Mit abweichender Dosis erfassen…']
+32 1168 338 0	id=medications.card.compliance.ibu role=button actionable=True
+32 1184 338 44	role=button label=Einnehmen, Ibuprofen 400 mg actionable=True
+16 1260 370 167	id=medications.card.vit role=button label=Vitamin D3 1000 IE. Vitamine. Nur dokumentiert, Nur dokumentiert, Letzte Einnahme: — actionable=True heading=True
+16 1451 354 15	role=staticText label=Ausgeblendet heading=True
+378 1451 8 14	role=staticText label=1 ausgeblendete Medikamente
+16 1474 370 44	role=button label=Liste aufklappen actionable=True
+16 1542 354 15	role=staticText label=Archiviert heading=True
+378 1542 8 14	role=staticText label=1 archivierte Einträge
+16 1565 370 44	role=button label=Liste aufklappen actionable=True
 16 78 370 46	id=hl.errorBanner role=other label=Fehler value=Bereits um 10:30 genommen (Web) actions=['Erneut versuchen']
 16 144 214 41	text=Medikamente
 16 144 214 41	text=Medikamente lines=1
@@ -207,7 +209,7 @@
 32 604 117 18	text=Letzte Einnahme lines=1
 277 604 93 18	text=heute, 10:30 lines=1
 32 626 131 18	text=Nächste Einnahme lines=1
-277 626 93 18	text=heute, 08:00 lines=1
+277 626 93 18	text=heute, 20:00 lines=1
 32 656 164 18	text=30-Tage-Therapietreue lines=1
 333 656 37 18	text=58 % lines=1
 90 713 77 18	text=Einnehmen lines=1
@@ -220,23 +222,24 @@
 332 897 38 18	text=Fällig lines=1
 32 927 164 18	text=30-Tage-Therapietreue lines=1
 324 927 46 18	text=100 % lines=1
-90 984 77 18	text=Einnehmen lines=1
-253 984 94 18	text=Überspringen lines=1
-32 1065 290 20	text=Ibuprofen 400 mg lines=1
-32 1111 117 18	text=Letzte Einnahme lines=1
-237 1111 133 18	text=noch keine erfasst lines=1
-176 1170 77 18	text=Einnehmen lines=1
-32 1251 290 20	text=Vitamin D3 1000 IE lines=1
-56 1301 103 14	text=Nur dokumentiert lines=1
-40 1335 52 14	text=Vitamine lines=1
-32 1365 117 18	text=Letzte Einnahme lines=1
-355 1365 15 18	text=— lines=1
-16 1423 354 15	text=Ausgeblendet lines=1
-378 1424 8 14	text=1 lines=1
-16 1460 117 18	text=Liste aufklappen lines=1
-16 1515 354 15	text=Archiviert lines=1
-378 1515 8 14	text=1 lines=1
-16 1551 117 18	text=Liste aufklappen lines=1
+32 967 138 15	text=Für die Dosis um 10:00 lines=1
+90 1011 77 18	text=Einnehmen lines=1
+253 1011 94 18	text=Überspringen lines=1
+32 1093 290 20	text=Ibuprofen 400 mg lines=1
+32 1138 117 18	text=Letzte Einnahme lines=1
+237 1138 133 18	text=noch keine erfasst lines=1
+176 1197 77 18	text=Einnehmen lines=1
+32 1279 290 20	text=Vitamin D3 1000 IE lines=1
+56 1328 103 14	text=Nur dokumentiert lines=1
+40 1362 52 14	text=Vitamine lines=1
+32 1393 117 18	text=Letzte Einnahme lines=1
+355 1393 15 18	text=— lines=1
+16 1451 354 15	text=Ausgeblendet lines=1
+378 1451 8 14	text=1 lines=1
+16 1487 117 18	text=Liste aufklappen lines=1
+16 1542 354 15	text=Archiviert lines=1
+378 1542 8 14	text=1 lines=1
+16 1578 117 18	text=Liste aufklappen lines=1
 57 86 190 30	text=Bereits um 10:30 genommen (Web) lines=2
 262 90 104 14	text=Erneut versuchen lines=1
 # koreanLight
@@ -248,24 +251,24 @@
 32 402 338 32	id=medications.card.compliance.lis role=button label=30일 복약 순응도: 93퍼센트 actionable=True
 32 450 165 44	role=button label=복용, Lisinopril 10 mg actionable=True
 205 450 165 44	role=button label=건너뛰기, Lisinopril 10 mg actionable=True
-16 526 370 270	id=medications.card.nap role=button label=Naproxen 250 mg. 진통. 오전 8:00, 오후 8:00. 30일 복약 순응도: 58퍼센트, 마지막 복용: 오늘, 오전 10:30, 다음 복용: 오늘, 오전 8:00 actionable=True heading=True actions=['다른 용량으로 기록…']
+16 526 370 270	id=medications.card.nap role=button label=Naproxen 250 mg. 진통. 오전 8:00, 오후 8:00. 30일 복약 순응도: 58퍼센트, 마지막 복용: 오늘, 오전 10:30, 다음 복용: 오늘, 오후 8:00 actionable=True heading=True actions=['다른 용량으로 기록…']
 32 688 338 32	id=medications.card.compliance.nap role=button label=30일 복약 순응도: 58퍼센트 actionable=True
 32 736 165 44	role=button label=복용, Naproxen 250 mg actionable=True
 205 736 165 44	role=button label=건너뛰기, Naproxen 250 mg actionable=True
-16 812 370 270	id=medications.card.tru role=button label=Trulicity 1,5 mg. 당뇨. 오전 10:00. 30일 복약 순응도: 100퍼센트, 마지막 복용: 11월 23일 (월), 오전 9:05, 다음 복용: 복용 시간 actionable=True heading=True actions=['다른 용량으로 기록…']
+16 812 370 301	id=medications.card.tru role=button label=Trulicity 1,5 mg. 당뇨. 오전 10:00. 30일 복약 순응도: 100퍼센트, 마지막 복용: 11월 23일 (월), 오전 9:05, 다음 복용: 복용 시간 actionable=True heading=True actions=['다른 용량으로 기록…']
 32 974 338 32	id=medications.card.compliance.tru role=button label=30일 복약 순응도: 100퍼센트 actionable=True
-32 1022 165 44	role=button label=복용, Trulicity 1,5 mg actionable=True
-205 1022 165 44	role=button label=건너뛰기, Trulicity 1,5 mg actionable=True
-16 1098 370 174	id=medications.card.ibu role=button label=Ibuprofen 400 mg, 마지막 복용: 아직 기록 없음 actionable=True heading=True actions=['다른 용량으로 기록…']
-32 1196 338 0	id=medications.card.compliance.ibu role=button actionable=True
-32 1212 338 44	role=button label=복용, Ibuprofen 400 mg actionable=True
-16 1288 370 178	id=medications.card.vit role=button label=Vitamin D3 1000 IE. 비타민. 기록용, 기록용, 마지막 복용: — actionable=True heading=True
-16 1490 354 19	role=staticText label=숨김 heading=True
-378 1492 8 14	role=staticText label=숨긴 약 1개
-16 1517 370 44	role=button label=목록 펼치기 actionable=True
-16 1585 354 19	role=staticText label=보관됨 heading=True
-378 1587 8 14	role=staticText label=보관한 항목 1개
-16 1612 370 44	role=button label=목록 펼치기 actionable=True
+32 1053 165 44	role=button label=복용, Trulicity 1,5 mg, 오전 10:00 복용분 actionable=True
+205 1053 165 44	role=button label=건너뛰기, Trulicity 1,5 mg, 오전 10:00 복용분 actionable=True
+16 1129 370 174	id=medications.card.ibu role=button label=Ibuprofen 400 mg, 마지막 복용: 아직 기록 없음 actionable=True heading=True actions=['다른 용량으로 기록…']
+32 1227 338 0	id=medications.card.compliance.ibu role=button actionable=True
+32 1243 338 44	role=button label=복용, Ibuprofen 400 mg actionable=True
+16 1319 370 178	id=medications.card.vit role=button label=Vitamin D3 1000 IE. 비타민. 기록용, 기록용, 마지막 복용: — actionable=True heading=True
+16 1521 354 19	role=staticText label=숨김 heading=True
+378 1523 8 14	role=staticText label=숨긴 약 1개
+16 1548 370 44	role=button label=목록 펼치기 actionable=True
+16 1616 354 19	role=staticText label=보관됨 heading=True
+378 1618 8 14	role=staticText label=보관한 항목 1개
+16 1643 370 44	role=button label=목록 펼치기 actionable=True
 16 78 370 42	id=hl.errorBanner role=other label=오류 value=오전 10:30에 이미 복용함 (웹) actions=['다시 시도']
 16 140 63 50	text=복약
 16 140 63 50	text=복약 lines=1
@@ -285,7 +288,7 @@
 32 628 73 22	text=마지막 복용 lines=1
 259 628 111 22	text=오늘, 오전 10:30 lines=1
 32 654 59 22	text=다음 복용 lines=1
-269 654 101 22	text=오늘, 오전 8:00 lines=1
+269 654 101 22	text=오늘, 오후 8:00 lines=1
 32 688 109 22	text=30일 복약 순응도 lines=1
 336 691 34 18	text=58% lines=1
 114 747 28 22	text=복용 lines=1
@@ -298,22 +301,23 @@
 310 940 60 22	text=복용 시간 lines=1
 32 974 109 22	text=30일 복약 순응도 lines=1
 326 977 44 18	text=100% lines=1
-114 1033 28 22	text=복용 lines=1
-273 1033 55 22	text=건너뛰기 lines=1
-32 1117 290 20	text=Ibuprofen 400 mg lines=1
-32 1162 73 22	text=마지막 복용 lines=1
-279 1162 91 22	text=아직 기록 없음 lines=1
-201 1223 28 22	text=복용 lines=1
-32 1307 290 20	text=Vitamin D3 1000 IE lines=1
-56 1356 34 18	text=기록용 lines=1
-40 1394 34 18	text=비타민 lines=1
-32 1428 73 22	text=마지막 복용 lines=1
-355 1431 15 18	text=— lines=1
-16 1490 354 19	text=숨김 lines=1
-378 1492 8 14	text=1 lines=1
-16 1528 73 22	text=목록 펼치기 lines=1
-16 1585 354 19	text=보관됨 lines=1
-378 1587 8 14	text=1 lines=1
-16 1623 73 22	text=목록 펼치기 lines=1
+32 1018 102 19	text=오전 10:00 복용분 lines=1
+114 1064 28 22	text=복용 lines=1
+273 1064 55 22	text=건너뛰기 lines=1
+32 1148 290 20	text=Ibuprofen 400 mg lines=1
+32 1193 73 22	text=마지막 복용 lines=1
+279 1193 91 22	text=아직 기록 없음 lines=1
+201 1254 28 22	text=복용 lines=1
+32 1338 290 20	text=Vitamin D3 1000 IE lines=1
+56 1387 34 18	text=기록용 lines=1
+40 1425 34 18	text=비타민 lines=1
+32 1459 73 22	text=마지막 복용 lines=1
+355 1462 15 18	text=— lines=1
+16 1521 354 19	text=숨김 lines=1
+378 1523 8 14	text=1 lines=1
+16 1559 73 22	text=목록 펼치기 lines=1
+16 1616 354 19	text=보관됨 lines=1
+378 1618 8 14	text=1 lines=1
+16 1654 73 22	text=목록 펼치기 lines=1
 57 86 154 18	text=오전 10:30에 이미 복용함 (웹) lines=1
 317 90 49 18	text=다시 시도 lines=1

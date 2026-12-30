@@ -16,7 +16,7 @@
 32 526 338 44	id=visits.questions.row role=button label=Darf ich wieder laufen? actionable=True selected=True
 32 586 338 44	id=visits.questions.row role=button label=Wie lange noch die Schiene, auch nachts? actionable=True
 32 646 338 44	id=visits.questions.refused role=button label=Brauche ich eine Überweisung?, Not saved actionable=True
-32 718 338 20	id=visits.questions.add role=textField label=Add a question actionable=True
+32 719 338 18	id=visits.questions.add role=textField label=Add a question actionable=True
 32 790 338 18	role=staticText label=Related heading=True
 32 829 338 44	id=related.row.document role=button label=Document, Befund Knie, Nov 12, 2026 actionable=True
 32 889 338 44	id=related.row.conditionEpisode role=button label=Condition, Kniebeschwerden actionable=True
@@ -49,8 +49,8 @@
 68 599 296 18	text=Wie lange noch die Schiene, auch nachts? lines=1
 32 651 222 18	text=Brauche ich eine Überweisung? lines=1
 32 671 57 14	text=Not saved lines=1
-32 718 338 20	lines=1
-32 718 338 20	text=Add a question lines=1
+32 719 338 18	lines=1
+32 719 338 18	text=Add a question lines=1
 32 790 338 18	text=Related lines=1
 70 834 86 18	text=Befund Knie lines=1
 70 854 75 14	text=Nov 12, 2026 lines=1
@@ -62,66 +62,66 @@
 128 769 50 20	text=Delete lines=1
 # germanLargestFont
 0 0 402 874	id=visits.detail role=other
-16 -223 370 551	id=visits.detail.facts role=other
-32 -207 338 67	role=staticText label=Datum und Uhrzeit, 4. Dez. 2026, 9:30
-32 -136 338 67	role=staticText label=Praxis, Praxis am Park
-32 -66 338 67	role=staticText label=Arzt, Dr. Beispiel
-32 5 338 67	role=staticText label=Fachrichtung, Orthopädie
-32 76 338 67	role=staticText label=Art, Facharzttermin
-32 146 338 67	role=staticText label=Status, Geplant
-32 217 338 95	role=staticText label=Behandlungsserie, Physiotherapie Knie, Sitzung 3 von 6
-16 352 370 35	role=staticText label=Anlass heading=True
-16 395 370 136	id=visits.detail.reason role=other
-32 411 338 104	role=staticText label=Kontrolle nach dem MRT\n\nBefund mitbringen
-16 555 370 35	role=staticText label=Fragen für den Termin heading=True
-16 598 370 319	id=visits.detail.questions role=other
-32 606 338 44	id=visits.questions.row role=button label=Darf ich wieder laufen? actionable=True selected=True
-32 666 338 68	id=visits.questions.row role=button label=Wie lange noch die Schiene, auch nachts? actionable=True
-32 750 338 99	id=visits.questions.refused role=button label=Brauche ich eine Überweisung?, Nicht gespeichert actionable=True
-32 870 338 35	id=visits.questions.add role=textField label=Frage hinzufügen actionable=True
-32 949 121 32	role=staticText label=Verknüpft heading=True
-32 1002 338 100	id=related.row.document role=button label=Dokument, Befund Knie, 12. Nov. 2026 actionable=True
-32 1118 338 71	id=related.row.conditionEpisode role=button label=Erkrankung, Kniebeschwerden actionable=True
-32 1205 338 70	id=related.row.medication role=button label=Medikament, Ibuprofen 400 actionable=True
-16 1299 370 72	role=other label=Fehler: Deine Fragen konnten nicht gespeichert werden.
+16 -222 370 551	id=visits.detail.facts role=other
+32 -206 338 67	role=staticText label=Datum und Uhrzeit, 4. Dez. 2026, 9:30
+32 -135 338 67	role=staticText label=Praxis, Praxis am Park
+32 -65 338 67	role=staticText label=Arzt, Dr. Beispiel
+32 6 338 67	role=staticText label=Fachrichtung, Orthopädie
+32 77 338 67	role=staticText label=Art, Facharzttermin
+32 147 338 67	role=staticText label=Status, Geplant
+32 218 338 95	role=staticText label=Behandlungsserie, Physiotherapie Knie, Sitzung 3 von 6
+16 353 370 35	role=staticText label=Anlass heading=True
+16 396 370 136	id=visits.detail.reason role=other
+32 412 338 104	role=staticText label=Kontrolle nach dem MRT\n\nBefund mitbringen
+16 556 370 35	role=staticText label=Fragen für den Termin heading=True
+16 599 370 319	id=visits.detail.questions role=other
+32 607 338 44	id=visits.questions.row role=button label=Darf ich wieder laufen? actionable=True selected=True
+32 667 338 68	id=visits.questions.row role=button label=Wie lange noch die Schiene, auch nachts? actionable=True
+32 751 338 99	id=visits.questions.refused role=button label=Brauche ich eine Überweisung?, Nicht gespeichert actionable=True
+32 872 338 32	id=visits.questions.add role=textField label=Frage hinzufügen actionable=True
+32 950 121 32	role=staticText label=Verknüpft heading=True
+32 1003 338 100	id=related.row.document role=button label=Dokument, Befund Knie, 12. Nov. 2026 actionable=True
+32 1119 338 71	id=related.row.conditionEpisode role=button label=Erkrankung, Kniebeschwerden actionable=True
+32 1206 338 70	id=related.row.medication role=button label=Medikament, Ibuprofen 400 actionable=True
+16 1300 370 72	role=other label=Fehler: Deine Fragen konnten nicht gespeichert werden.
 142 74 117 20	role=staticText label=Praxis am Park heading=True
 16 62 44 44	id=BackButton role=button label=Zurück actionable=True
 342 62 44 44	id=visits.detail.menu role=button label=Mehr actionable=True
-76 624 250 51	role=button label=Erneut senden actionable=True
-76 684 250 53	role=button label=Löschen actionable=True
-32 -207 224 32	text=Datum und Uhrzeit lines=1
-32 -173 231 32	text=4. Dez. 2026, 9:30 lines=1
-32 -136 73 32	text=Praxis lines=1
-32 -102 180 32	text=Praxis am Park lines=1
-32 -66 50 32	text=Arzt lines=1
-32 -31 136 32	text=Dr. Beispiel lines=1
-32 5 158 32	text=Fachrichtung lines=1
-32 39 138 32	text=Orthopädie lines=1
-32 76 37 32	text=Art lines=1
-32 110 185 32	text=Facharzttermin lines=1
-32 146 78 32	text=Status lines=1
-32 181 96 32	text=Geplant lines=1
-32 217 214 32	text=Behandlungsserie lines=1
-32 251 243 32	text=Physiotherapie Knie lines=1
-32 284 162 29	text=Sitzung 3 von 6 lines=1
-16 352 370 35	text=Anlass lines=1
-32 411 338 104	text=Kontrolle nach dem MRT\n\nBefund mitbringen lines=3
-16 555 370 35	text=Fragen für den Termin lines=1
-84 612 276 32	text=Darf ich wieder laufen? lines=1
-84 666 286 68	text=Wie lange noch die Schiene, auch nachts? lines=2
-32 750 338 68	text=Brauche ich eine Überweisung? lines=2
-32 821 183 29	text=Nicht gespeichert lines=1
-32 870 338 35	lines=1
-32 870 338 35	text=Frage hinzufügen lines=1
-32 949 121 32	text=Verknüpft lines=1
-32 1039 147 32	text=Befund Knie lines=1
-32 1074 140 29	text=12. Nov. 2026 lines=1
-32 1157 215 32	text=Kniebeschwerden lines=1
-32 1243 172 32	text=Ibuprofen 400 lines=1
-60 1299 326 72	text=Deine Fragen konnten nicht gespeichert werden. lines=2
+76 625 250 51	role=button label=Erneut senden actionable=True
+76 685 250 53	role=button label=Löschen actionable=True
+32 -206 224 32	text=Datum und Uhrzeit lines=1
+32 -172 231 32	text=4. Dez. 2026, 9:30 lines=1
+32 -135 73 32	text=Praxis lines=1
+32 -101 180 32	text=Praxis am Park lines=1
+32 -65 50 32	text=Arzt lines=1
+32 -30 136 32	text=Dr. Beispiel lines=1
+32 6 158 32	text=Fachrichtung lines=1
+32 40 138 32	text=Orthopädie lines=1
+32 77 37 32	text=Art lines=1
+32 111 185 32	text=Facharzttermin lines=1
+32 147 78 32	text=Status lines=1
+32 182 96 32	text=Geplant lines=1
+32 218 214 32	text=Behandlungsserie lines=1
+32 252 243 32	text=Physiotherapie Knie lines=1
+32 285 162 29	text=Sitzung 3 von 6 lines=1
+16 353 370 35	text=Anlass lines=1
+32 412 338 104	text=Kontrolle nach dem MRT\n\nBefund mitbringen lines=3
+16 556 370 35	text=Fragen für den Termin lines=1
+84 613 276 32	text=Darf ich wieder laufen? lines=1
+84 667 286 68	text=Wie lange noch die Schiene, auch nachts? lines=2
+32 751 338 68	text=Brauche ich eine Überweisung? lines=2
+32 822 183 29	text=Nicht gespeichert lines=1
+32 872 338 32	lines=1
+32 872 338 32	text=Frage hinzufügen lines=1
+32 950 121 32	text=Verknüpft lines=1
+32 1040 147 32	text=Befund Knie lines=1
+32 1075 140 29	text=12. Nov. 2026 lines=1
+32 1158 215 32	text=Kniebeschwerden lines=1
+32 1244 172 32	text=Ibuprofen 400 lines=1
+60 1300 326 72	text=Deine Fragen konnten nicht gespeichert werden. lines=2
 142 74 117 20	text=Praxis am Park lines=1
-128 632 181 35	text=Erneut senden lines=1
-128 693 107 35	text=Löschen lines=1
+128 633 181 35	text=Erneut senden lines=1
+128 694 107 35	text=Löschen lines=1
 # germanLight
 0 0 402 874	id=visits.detail role=other
 16 128 370 196	id=visits.detail.facts role=other
@@ -140,7 +140,7 @@
 32 526 338 44	id=visits.questions.row role=button label=Darf ich wieder laufen? actionable=True selected=True
 32 586 338 44	id=visits.questions.row role=button label=Wie lange noch die Schiene, auch nachts? actionable=True
 32 646 338 44	id=visits.questions.refused role=button label=Brauche ich eine Überweisung?, Nicht gespeichert actionable=True
-32 718 338 20	id=visits.questions.add role=textField label=Frage hinzufügen actionable=True
+32 719 338 18	id=visits.questions.add role=textField label=Frage hinzufügen actionable=True
 32 790 338 18	role=staticText label=Verknüpft heading=True
 32 829 338 44	id=related.row.document role=button label=Dokument, Befund Knie, 12. Nov. 2026 actionable=True
 32 889 338 44	id=related.row.conditionEpisode role=button label=Erkrankung, Kniebeschwerden actionable=True
@@ -173,8 +173,8 @@
 68 599 296 18	text=Wie lange noch die Schiene, auch nachts? lines=1
 32 651 222 18	text=Brauche ich eine Überweisung? lines=1
 32 671 100 14	text=Nicht gespeichert lines=1
-32 718 338 20	lines=1
-32 718 338 20	text=Frage hinzufügen lines=1
+32 719 338 18	lines=1
+32 719 338 18	text=Frage hinzufügen lines=1
 32 790 338 18	text=Verknüpft lines=1
 70 834 86 18	text=Befund Knie lines=1
 70 854 78 14	text=12. Nov. 2026 lines=1
@@ -202,7 +202,7 @@
 32 566 338 44	id=visits.questions.row role=button label=Darf ich wieder laufen? actionable=True selected=True
 32 626 338 44	id=visits.questions.row role=button label=Wie lange noch die Schiene, auch nachts? actionable=True
 32 686 338 44	id=visits.questions.refused role=button label=Brauche ich eine Überweisung?, 저장되지 않았어요 actionable=True
-32 756 338 25	id=visits.questions.add role=textField label=질문 추가 actionable=True
+32 757 338 22	id=visits.questions.add role=textField label=질문 추가 actionable=True
 32 830 338 22	role=staticText label=관련 항목 heading=True
 32 873 338 44	id=related.row.document role=button label=문서, Befund Knie, 2026년 11월 12일 actionable=True
 32 933 338 44	id=related.row.conditionEpisode role=button label=질환, Kniebeschwerden actionable=True
@@ -235,8 +235,8 @@
 68 639 296 18	text=Wie lange noch die Schiene, auch nachts? lines=1
 32 689 222 18	text=Brauche ich eine Überweisung? lines=1
 32 709 93 18	text=저장되지 않았어요 lines=1
-32 756 338 25	lines=1
-32 756 338 25	text=질문 추가 lines=1
+32 757 338 22	lines=1
+32 757 338 22	text=질문 추가 lines=1
 32 830 338 22	text=관련 항목 lines=1
 70 876 86 18	text=Befund Knie lines=1
 70 896 92 18	text=2026년 11월 12일 lines=1

@@ -2,7 +2,7 @@
 0 0 402 874	id=setup.flow role=other
 16 62 44 44	id=setup.flow.back role=button label=Back actionable=True
 16 106 370 4	id=setup.progress role=other label=Setup progress value=Section 1 of 4
-16 177 259 41	role=staticText label=Region and units heading=True
+16 177 262 41	role=staticText label=Region and units heading=True
 16 230 341 18	role=staticText label=Days, times and units across the app follow these.
 32 280 76 14	role=staticText label=Display name
 44 310 314 20	id=setup.units.name role=textField label=Display name actionable=True
@@ -18,7 +18,7 @@
 32 538 132 14	role=staticText label=Taken from this device.
 16 728 370 48	id=setup.step.continue role=button label=Continue actionable=True
 16 788 370 44	id=setup.step.skip role=button label=Skip actionable=True
-16 177 259 41	text=Region and units lines=1
+16 177 262 41	text=Region and units lines=1
 16 230 341 18	text=Days, times and units across the app follow these. lines=1
 32 280 76 14	text=Display name lines=1
 44 310 314 20	lines=1
@@ -68,7 +68,7 @@
 0 0 402 874	id=setup.flow role=other
 16 62 44 44	id=setup.flow.back role=button label=Zurück actionable=True
 16 106 370 4	id=setup.progress role=other label=Fortschritt der Einrichtung value=Abschnitt 1 von 4
-16 177 329 41	role=staticText label=Region und Einheiten heading=True
+16 177 333 41	role=staticText label=Region und Einheiten heading=True
 16 230 370 38	role=staticText label=Danach richten sich Tage, Uhrzeiten und Einheiten in der ganzen App.
 32 300 77 14	role=staticText label=Anzeigename
 44 330 314 20	id=setup.units.name role=textField label=Anzeigename actionable=True
@@ -84,7 +84,7 @@
 32 558 182 14	role=staticText label=Von diesem Gerät übernommen.
 16 728 370 48	id=setup.step.continue role=button label=Weiter actionable=True
 16 788 370 44	id=setup.step.skip role=button label=Überspringen actionable=True
-16 177 329 41	text=Region und Einheiten lines=1
+16 177 333 41	text=Region und Einheiten lines=1
 16 230 370 38	text=Danach richten sich Tage, Uhrzeiten und Einheiten in der ganzen App. lines=2
 32 300 77 14	text=Anzeigename lines=1
 44 330 314 20	lines=1
@@ -101,32 +101,32 @@
 0 0 402 874	id=setup.flow role=other
 16 62 44 44	id=setup.flow.back role=button label=뒤로 actionable=True
 16 106 370 4	id=setup.progress role=other label=설정 진행 상황 value=4개 중 1번째 단계
-16 177 172 50	role=staticText label=지역 및 단위 heading=True
+16 177 174 50	role=staticText label=지역 및 단위 heading=True
 16 239 300 22	role=staticText label=앱 전체의 날짜, 시간, 단위가 이 설정을 따릅니다.
 32 293 48 18	role=staticText label=표시 이름
 44 327 314 20	id=setup.units.name role=textField label=표시 이름 actionable=True
-32 375 338 32	id=setup.units.system role=other
-32 375 338 32	role=other label=체중과 키
-32 375 169 32	role=button label=kg과 cm actionable=True selected=True
-201 375 169 32	role=button label=lb와 ft/in actionable=True
-32 423 338 32	id=setup.units.glucose role=other
-32 423 338 32	role=other label=혈당
-32 423 169 32	role=button label=mg/dL actionable=True selected=True
-201 423 169 32	role=button label=mmol/L actionable=True
-32 495 338 44	role=staticText label=시간대, Europe/Berlin
-32 555 134 18	role=staticText label=이 기기에서 가져왔습니다.
+32 376 338 32	id=setup.units.system role=other
+32 376 338 32	role=other label=체중과 키
+32 376 169 32	role=button label=kg과 cm actionable=True selected=True
+201 376 169 32	role=button label=lb와 ft/in actionable=True
+32 424 338 32	id=setup.units.glucose role=other
+32 424 338 32	role=other label=혈당
+32 424 169 32	role=button label=mg/dL actionable=True selected=True
+201 424 169 32	role=button label=mmol/L actionable=True
+32 496 338 44	role=staticText label=시간대, Europe/Berlin
+32 556 134 18	role=staticText label=이 기기에서 가져왔습니다.
 16 728 370 48	id=setup.step.continue role=button label=계속 actionable=True
 16 788 370 44	id=setup.step.skip role=button label=건너뛰기 actionable=True
-16 177 172 50	text=지역 및 단위 lines=1
+16 177 174 50	text=지역 및 단위 lines=1
 16 239 300 22	text=앱 전체의 날짜, 시간, 단위가 이 설정을 따릅니다. lines=1
 32 293 48 18	text=표시 이름 lines=1
 44 327 314 20	lines=1
 92 382 49 19	text=kg과 cm lines=1
 260 382 51 19	text=lb와 ft/in lines=1
-97 431 39 15	text=mg/dL lines=1
-263 431 45 15	text=mmol/L lines=1
-32 506 42 22	text=시간대 lines=1
-271 508 99 18	text=Europe/Berlin lines=1
-32 555 134 18	text=이 기기에서 가져왔습니다. lines=1
+97 432 39 15	text=mg/dL lines=1
+263 432 45 15	text=mmol/L lines=1
+32 507 42 22	text=시간대 lines=1
+271 509 99 18	text=Europe/Berlin lines=1
+32 556 134 18	text=이 기기에서 가져왔습니다. lines=1
 185 740 32 25	text=계속 lines=1
 173 799 56 22	text=건너뛰기 lines=1

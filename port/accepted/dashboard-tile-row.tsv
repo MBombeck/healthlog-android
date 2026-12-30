@@ -11,7 +11,7 @@
 16 -2 370 102	id=dashboard.morning.card.today_different role=button label=Heute anders. Tagesmittel Sauerstoffsättigung 91 %, üblich 93 bis 97 % actionable=True
 16 116 370 242	id=dashboard.morning.toDo role=other
 32 132 338 20	role=staticText label=Heute zu tun heading=True
-32 164 338 35	id=dashboard.morning.toDo.row role=button label=Medikamente, 1 of 3 taken actionable=True actions=['Later']
+32 164 338 35	id=dashboard.morning.toDo.row role=button label=Medikamente, Naproxen at 8:00 PM, 2 more today actionable=True actions=['Taken', 'Later']
 32 211 338 35	id=dashboard.morning.toDo.row role=button label=Check-up fällig, Stimmung und Sorgen einmal durchgehen actionable=True actions=['Open Care', 'Later']
 32 259 338 35	id=dashboard.morning.toDo.row role=button label=Check-up fällig, Schlafrhythmus ansehen actionable=True actions=['Open Care', 'Later']
 16 314 370 44	id=dashboard.morning.toDo.more role=button label=Show more value=Collapsed actionable=True
@@ -39,7 +39,7 @@
 32 46 338 38	text=Tagesmittel Sauerstoffsättigung 91 %, üblich 93 bis 97 % lines=2
 32 132 338 20	text=Heute zu tun lines=1
 32 164 96 18	text=Medikamente lines=1
-32 184 70 15	text=1 of 3 taken lines=1
+32 184 214 15	text=Naproxen at 8:00 PM, 2 more today lines=1
 32 211 107 18	text=Check-up fällig lines=1
 32 231 252 15	text=Stimmung und Sorgen einmal durchgehen lines=1
 32 259 107 18	text=Check-up fällig lines=1
@@ -61,18 +61,18 @@
 70 911 153 18	text=Customize dashboard lines=1
 # germanLargestFont
 0 0 402 874	id=dashboard.page role=other
-16 -1244 97 50	id=dashboard.greeting role=staticText label=Hallo heading=True
-16 -1192 197 32	role=staticText label=Montag, 30. Nov.
-320 -1152 66 66	id=dashboard.profile.avatar role=button label=Konto öffnen actionable=True
-32 -1054 338 35	role=staticText label=Gesundheitsscore heading=True
-32 -1007 338 140	id=dashboard.morning.lead role=button label=Heute liegt die Sauerstoffsättigung im Mittel bei 91 %, unter deinem üblichen Bereich. actionable=True
-153 -851 96 96	id=dashboard.todayHero.scoreRing role=button label=Gesundheitsscore 78 von 100, gut actionable=True
-16 -723 370 458	id=dashboard.morning.cards role=other
-16 -723 370 259	id=dashboard.morning.card.night role=button label=Letzte Nacht. Schlafscore 64 von 100, mittel. Kürzer als sonst: 6 Std. 5 Min., 41 Min. weniger actionable=True
-16 -448 370 183	id=dashboard.morning.card.today_different role=button label=Heute anders. Tagesmittel Sauerstoffsättigung 91 %, üblich 93 bis 97 % actionable=True
-16 -249 370 377	id=dashboard.morning.toDo role=other
-32 -233 338 35	role=staticText label=Heute zu tun heading=True
-32 -186 338 64	id=dashboard.morning.toDo.row role=button label=Medikamente, 1 von 3 eingenommen actionable=True actions=['Später']
+16 -1279 97 50	id=dashboard.greeting role=staticText label=Hallo heading=True
+16 -1227 197 32	role=staticText label=Montag, 30. Nov.
+320 -1187 66 66	id=dashboard.profile.avatar role=button label=Konto öffnen actionable=True
+32 -1089 338 35	role=staticText label=Gesundheitsscore heading=True
+32 -1042 338 140	id=dashboard.morning.lead role=button label=Heute liegt die Sauerstoffsättigung im Mittel bei 91 %, unter deinem üblichen Bereich. actionable=True
+153 -886 96 96	id=dashboard.todayHero.scoreRing role=button label=Gesundheitsscore 78 von 100, gut actionable=True
+16 -758 370 458	id=dashboard.morning.cards role=other
+16 -758 370 259	id=dashboard.morning.card.night role=button label=Letzte Nacht. Schlafscore 64 von 100, mittel. Kürzer als sonst: 6 Std. 5 Min., 41 Min. weniger actionable=True
+16 -483 370 183	id=dashboard.morning.card.today_different role=button label=Heute anders. Tagesmittel Sauerstoffsättigung 91 %, üblich 93 bis 97 % actionable=True
+16 -284 370 412	id=dashboard.morning.toDo role=other
+32 -268 338 35	role=staticText label=Heute zu tun heading=True
+32 -221 338 99	id=dashboard.morning.toDo.row role=button label=Medikamente, Naproxen um 20:00, noch 2 heute actionable=True actions=['Genommen', 'Später']
 32 -110 338 99	id=dashboard.morning.toDo.row role=button label=Check-up fällig, Stimmung und Sorgen einmal durchgehen actionable=True actions=['Vorsorge ansehen', 'Später']
 32 0 338 64	id=dashboard.morning.toDo.row role=button label=Check-up fällig, Schlafrhythmus ansehen actionable=True actions=['Vorsorge ansehen', 'Später']
 16 84 370 44	id=dashboard.morning.toDo.more role=button label=Mehr anzeigen value=Eingeklappt actionable=True
@@ -87,20 +87,20 @@
 207 624 179 190	id=dashboard.tile.weight role=button label=Gewicht: 78,4 kg. Trend fallend, gute Richtung für dich. actionable=True
 16 830 370 44	id=dashboard.tiles.allValues role=button label=Alle Werte value=Eingeklappt actionable=True
 32 898 338 65	id=dashboard.quickAction.customize role=button label=Dashboard anpassen actionable=True
-16 -1244 97 50	text=Hallo lines=1
-16 -1192 197 32	text=Montag, 30. Nov. lines=1
-345 -1135 15 33	text=? lines=1
-32 -1054 338 35	text=Gesundheitsscore lines=1
-32 -1007 338 140	text=Heute liegt die Sauerstoffsättigung im Mittel bei 91 %, unter deinem üblichen Bereich. lines=4
-182 -820 39 35	text=78 lines=1
-32 -707 338 35	text=Letzte Nacht lines=1
-32 -660 338 68	text=Kürzer als sonst: 6 Std. 5 Min., 41 Min. weniger lines=2
-182 -545 39 35	text=64 lines=1
-32 -432 338 35	text=Heute anders lines=1
-32 -385 338 104	text=Tagesmittel Sauerstoffsättigung 91 %, üblich 93 bis 97 % lines=3
-32 -233 338 35	text=Heute zu tun lines=1
-32 -186 163 32	text=Medikamente lines=1
-32 -152 237 30	text=1 von 3 eingenommen lines=1
+16 -1279 97 50	text=Hallo lines=1
+16 -1227 197 32	text=Montag, 30. Nov. lines=1
+345 -1170 15 33	text=? lines=1
+32 -1089 338 35	text=Gesundheitsscore lines=1
+32 -1042 338 140	text=Heute liegt die Sauerstoffsättigung im Mittel bei 91 %, unter deinem üblichen Bereich. lines=4
+182 -855 39 35	text=78 lines=1
+32 -742 338 35	text=Letzte Nacht lines=1
+32 -695 338 68	text=Kürzer als sonst: 6 Std. 5 Min., 41 Min. weniger lines=2
+182 -580 39 35	text=64 lines=1
+32 -467 338 35	text=Heute anders lines=1
+32 -420 338 104	text=Tagesmittel Sauerstoffsättigung 91 %, üblich 93 bis 97 % lines=3
+32 -268 338 35	text=Heute zu tun lines=1
+32 -221 163 32	text=Medikamente lines=1
+32 -187 338 64	text=Naproxen um 20:00, noch 2 heute lines=2
 32 -110 182 32	text=Check-up fällig lines=1
 32 -76 338 64	text=Stimmung und Sorgen einmal durchgehen lines=2
 32 0 182 32	text=Check-up fällig lines=1
@@ -133,7 +133,7 @@
 16 -2 370 102	id=dashboard.morning.card.today_different role=button label=Heute anders. Tagesmittel Sauerstoffsättigung 91 %, üblich 93 bis 97 % actionable=True
 16 116 370 242	id=dashboard.morning.toDo role=other
 32 132 338 20	role=staticText label=Heute zu tun heading=True
-32 164 338 35	id=dashboard.morning.toDo.row role=button label=Medikamente, 1 von 3 eingenommen actionable=True actions=['Später']
+32 164 338 35	id=dashboard.morning.toDo.row role=button label=Medikamente, Naproxen um 20:00, noch 2 heute actionable=True actions=['Genommen', 'Später']
 32 211 338 35	id=dashboard.morning.toDo.row role=button label=Check-up fällig, Stimmung und Sorgen einmal durchgehen actionable=True actions=['Vorsorge ansehen', 'Später']
 32 259 338 35	id=dashboard.morning.toDo.row role=button label=Check-up fällig, Schlafrhythmus ansehen actionable=True actions=['Vorsorge ansehen', 'Später']
 16 314 370 44	id=dashboard.morning.toDo.more role=button label=Mehr anzeigen value=Eingeklappt actionable=True
@@ -161,7 +161,7 @@
 32 46 338 38	text=Tagesmittel Sauerstoffsättigung 91 %, üblich 93 bis 97 % lines=2
 32 132 338 20	text=Heute zu tun lines=1
 32 164 96 18	text=Medikamente lines=1
-32 184 132 15	text=1 von 3 eingenommen lines=1
+32 184 206 15	text=Naproxen um 20:00, noch 2 heute lines=1
 32 211 107 18	text=Check-up fällig lines=1
 32 231 252 15	text=Stimmung und Sorgen einmal durchgehen lines=1
 32 259 107 18	text=Check-up fällig lines=1
@@ -194,7 +194,7 @@
 16 -15 370 102	id=dashboard.morning.card.today_different role=button label=Heute anders. Tagesmittel Sauerstoffsättigung 91 %, üblich 93 bis 97 % actionable=True
 16 103 370 246	id=dashboard.morning.toDo role=other
 32 119 338 20	role=staticText label=Heute zu tun heading=True
-32 151 338 39	id=dashboard.morning.toDo.row role=button label=Medikamente, 3회 중 1회 복용 actionable=True actions=['나중에']
+32 151 338 39	id=dashboard.morning.toDo.row role=button label=Medikamente, 오후 8:00 Naproxen, 오늘 2회 남음 actionable=True actions=['복용함', '나중에']
 32 202 338 35	id=dashboard.morning.toDo.row role=button label=Check-up fällig, Stimmung und Sorgen einmal durchgehen actionable=True actions=['건강검진 보기', '나중에']
 32 249 338 35	id=dashboard.morning.toDo.row role=button label=Check-up fällig, Schlafrhythmus ansehen actionable=True actions=['건강검진 보기', '나중에']
 16 305 370 44	id=dashboard.morning.toDo.more role=button label=더 보기 value=접힘 actionable=True
@@ -222,7 +222,7 @@
 32 33 338 38	text=Tagesmittel Sauerstoffsättigung 91 %, üblich 93 bis 97 % lines=2
 32 119 338 20	text=Heute zu tun lines=1
 32 151 96 18	text=Medikamente lines=1
-32 171 85 19	text=3회 중 1회 복용 lines=1
+32 171 201 19	text=오후 8:00 Naproxen, 오늘 2회 남음 lines=1
 32 202 107 18	text=Check-up fällig lines=1
 32 222 252 15	text=Stimmung und Sorgen einmal durchgehen lines=1
 32 249 107 18	text=Check-up fällig lines=1

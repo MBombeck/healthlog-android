@@ -1,5 +1,6 @@
 # englishDark
 16 74 81 41	role=staticText label=More heading=True
+254 74 44 44	id=more.toolbar.search role=button label=Search actionable=True
 298 74 44 44	id=more.toolbar.share role=button label=Share with your doctor actionable=True
 342 74 44 44	id=more.toolbar.gear role=button label=Open Settings actionable=True
 16 142 370 15	role=staticText label=Health & care heading=True
@@ -63,6 +64,7 @@
 70 1146 151 14	text=Every reading, newest first lines=1
 # germanLargestFont
 16 74 99 49	role=staticText label=Mehr heading=True
+194 131 64 64	id=more.toolbar.search role=button label=Suche actionable=True
 258 131 64 64	id=more.toolbar.share role=button label=Mit dem Arzt teilen actionable=True
 322 131 64 64	id=more.toolbar.gear role=button label=Einstellungen öffnen actionable=True
 16 219 370 30	role=staticText label=Gesundheit & Vorsorge heading=True
@@ -110,12 +112,12 @@
 32 1481 301 32	text=Seelisches Wohlbefinden lines=1
 32 1515 289 29	text=PHQ-9, GAD-7, WHO-5, SCI lines=1
 32 1611 108 32	text=Vorsorge lines=1
-32 1645 301 61	text=Vorsorge-Erinnerungen, Termine lines=2
+32 1645 307 61	text=Vorsorge-Erinnerungen, Termine lines=2
 32 1772 256 32	text=Medizinische Quellen lines=1
 32 1807 307 61	text=Leitlinien, Referenzbereiche, Methoden lines=2
 16 1899 370 30	text=Rekorde & Erfolge lines=1
 32 1996 110 32	text=Zeitleiste lines=1
-32 2030 301 61	text=Erkrankungen, Medikamente und Werte im Verlauf lines=2
+32 2030 307 61	text=Erkrankungen, Medikamente und Werte im Verlauf lines=2
 32 2157 244 32	text=Persönliche Rekorde lines=1
 32 2192 307 61	text=Bestwerte, Serien, Meilensteine lines=2
 32 2319 85 32	text=Erfolge lines=1
@@ -126,6 +128,7 @@
 32 2613 307 61	text=Alle Messwerte, neueste zuerst lines=2
 # germanLight
 16 74 81 41	role=staticText label=Mehr heading=True
+254 74 44 44	id=more.toolbar.search role=button label=Suche actionable=True
 298 74 44 44	id=more.toolbar.share role=button label=Mit dem Arzt teilen actionable=True
 342 74 44 44	id=more.toolbar.gear role=button label=Einstellungen öffnen actionable=True
 16 142 370 15	role=staticText label=Gesundheit & Vorsorge heading=True
@@ -189,6 +192,7 @@
 70 1152 176 14	text=Alle Messwerte, neueste zuerst lines=1
 # koreanLight
 16 74 102 50	role=staticText label=더 보기 heading=True
+254 74 44 44	id=more.toolbar.search role=button label=검색 actionable=True
 298 74 44 44	id=more.toolbar.share role=button label=의사와 공유 actionable=True
 342 74 44 44	id=more.toolbar.gear role=button label=설정 열기 actionable=True
 16 148 370 19	role=staticText label=건강 및 관리 heading=True

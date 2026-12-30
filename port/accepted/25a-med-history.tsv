@@ -13,12 +13,10 @@
 16 136 370 20	text=History lines=1
 32 177 117 18	text=Nov 30, 8:05 AM lines=1
 32 197 25 14	text=Web lines=1
-324 177 46 18	text=10 mg lines=1
-335 197 35 14	text=Taken lines=1
+335 187 35 14	text=Taken lines=1
 32 237 120 18	text=Nov 29, 11:20 AM lines=1
 32 257 153 14	text=For the 8:00 AM dose, Web lines=1
-324 237 46 18	text=10 mg lines=1
-311 257 59 14	text=Taken late lines=1
+311 247 59 14	text=Taken late lines=1
 32 297 116 18	text=Nov 28, 5:00 PM lines=1
 32 317 163 14	text=Was due: 8:00 AM, Reminder lines=1
 334 297 36 18	text=5 mg lines=1
@@ -30,51 +28,45 @@
 322 427 48 14	text=Skipped lines=1
 32 477 114 18	text=Nov 26, 8:01 AM lines=1
 32 497 84 14	text=Web, Assigned lines=1
-324 477 46 18	text=10 mg lines=1
-335 497 35 14	text=Taken lines=1
+335 487 35 14	text=Taken lines=1
 32 537 114 18	text=Nov 25, 8:01 AM lines=1
 32 557 25 14	text=Web lines=1
-324 537 46 18	text=10 mg lines=1
-335 557 35 14	text=Taken lines=1
+335 547 35 14	text=Taken lines=1
 172 74 58 20	text=History lines=1
 # germanLargestFont
 16 136 370 35	role=staticText label=Verlauf heading=True
-32 187 338 130	role=staticText label=Genommen
-32 333 338 130	role=staticText label=Verspätet genommen
-32 479 338 162	role=staticText label=Außerplanmäßig
-32 657 338 65	role=staticText label=Verpasst
-32 738 338 96	role=staticText label=Übersprungen
-32 849 338 130	role=staticText label=Genommen
-32 995 338 130	role=staticText label=Genommen
+32 187 338 96	role=staticText label=Genommen
+32 298 338 96	role=staticText label=Verspätet genommen
+32 410 338 162	role=staticText label=Außerplanmäßig
+32 588 338 65	role=staticText label=Verpasst
+32 669 338 96	role=staticText label=Übersprungen
+32 781 338 96	role=staticText label=Genommen
+32 892 338 96	role=staticText label=Genommen
 172 74 58 20	role=staticText label=Verlauf heading=True
 16 62 44 44	id=BackButton role=button label=Zurück actionable=True
 342 62 44 44	role=button label=Verlauf filtern actionable=True
 16 136 370 35	text=Verlauf lines=1
 32 187 182 32	text=30. Nov., 08:05 lines=1
 32 221 48 29	text=Web lines=1
-32 254 80 32	text=10 mg lines=1
-32 288 125 29	text=Genommen lines=1
-32 333 168 32	text=29. Nov., 11:20 lines=1
-32 367 299 29	text=Für die Dosis um 08:00, Web lines=1
-32 400 80 32	text=10 mg lines=1
-32 434 230 29	text=Verspätet genommen lines=1
-32 479 173 32	text=28. Nov., 17:00 lines=1
-32 513 338 61	text=Fällig gewesen: 08:00, Erinnerung lines=2
-32 578 63 32	text=5 mg lines=1
-32 612 177 29	text=Außerplanmäßig lines=1
-32 657 182 32	text=28. Nov., 08:00 lines=1
-32 693 94 29	text=Verpasst lines=1
-32 738 177 32	text=27. Nov., 08:00 lines=1
-32 772 48 29	text=Web lines=1
-32 805 153 29	text=Übersprungen lines=1
-32 849 175 32	text=26. Nov., 08:01 lines=1
-32 884 179 29	text=Web, Zugeordnet lines=1
-32 916 80 32	text=10 mg lines=1
-32 951 125 29	text=Genommen lines=1
-32 995 175 32	text=25. Nov., 08:01 lines=1
-32 1030 48 29	text=Web lines=1
-32 1062 80 32	text=10 mg lines=1
-32 1097 125 29	text=Genommen lines=1
+32 254 125 29	text=Genommen lines=1
+32 298 168 32	text=29. Nov., 11:20 lines=1
+32 333 299 29	text=Für die Dosis um 08:00, Web lines=1
+32 365 230 29	text=Verspätet genommen lines=1
+32 410 173 32	text=28. Nov., 17:00 lines=1
+32 444 338 61	text=Fällig gewesen: 08:00, Erinnerung lines=2
+32 509 63 32	text=5 mg lines=1
+32 543 177 29	text=Außerplanmäßig lines=1
+32 588 182 32	text=28. Nov., 08:00 lines=1
+32 624 94 29	text=Verpasst lines=1
+32 669 177 32	text=27. Nov., 08:00 lines=1
+32 703 48 29	text=Web lines=1
+32 736 153 29	text=Übersprungen lines=1
+32 781 175 32	text=26. Nov., 08:01 lines=1
+32 815 179 29	text=Web, Zugeordnet lines=1
+32 848 125 29	text=Genommen lines=1
+32 892 175 32	text=25. Nov., 08:01 lines=1
+32 927 48 29	text=Web lines=1
+32 959 125 29	text=Genommen lines=1
 172 74 58 20	text=Verlauf lines=1
 # germanLight
 16 136 370 20	role=staticText label=Verlauf heading=True
@@ -91,12 +83,10 @@
 16 136 370 20	text=Verlauf lines=1
 32 177 108 18	text=30. Nov., 08:05 lines=1
 32 197 25 14	text=Web lines=1
-324 177 46 18	text=10 mg lines=1
-304 197 66 14	text=Genommen lines=1
+304 187 66 14	text=Genommen lines=1
 32 237 102 18	text=29. Nov., 11:20 lines=1
 32 257 163 14	text=Für die Dosis um 08:00, Web lines=1
-324 237 46 18	text=10 mg lines=1
-246 257 124 14	text=Verspätet genommen lines=1
+246 247 124 14	text=Verspätet genommen lines=1
 32 297 104 18	text=28. Nov., 17:00 lines=1
 32 317 192 14	text=Fällig gewesen: 08:00, Erinnerung lines=1
 334 297 36 18	text=5 mg lines=1
@@ -108,12 +98,10 @@
 287 427 83 14	text=Übersprungen lines=1
 32 477 105 18	text=26. Nov., 08:01 lines=1
 32 497 97 14	text=Web, Zugeordnet lines=1
-324 477 46 18	text=10 mg lines=1
-304 497 66 14	text=Genommen lines=1
+304 487 66 14	text=Genommen lines=1
 32 537 105 18	text=25. Nov., 08:01 lines=1
 32 557 25 14	text=Web lines=1
-324 537 46 18	text=10 mg lines=1
-304 557 66 14	text=Genommen lines=1
+304 547 66 14	text=Genommen lines=1
 172 74 58 20	text=Verlauf lines=1
 # koreanLight
 16 136 370 25	role=staticText label=기록 heading=True
@@ -130,12 +118,10 @@
 16 136 370 25	text=기록 lines=1
 32 178 134 22	text=11월 30일, 오전 8:05 lines=1
 32 202 11 18	text=웹 lines=1
-324 180 46 18	text=10 mg lines=1
-336 200 34 18	text=복용함 lines=1
+336 190 34 18	text=복용함 lines=1
 32 238 137 22	text=11월 29일, 오전 11:20 lines=1
 32 262 107 18	text=오전 8:00 복용분, 웹 lines=1
-324 240 46 18	text=10 mg lines=1
-310 260 60 18	text=늦게 복용함 lines=1
+310 250 60 18	text=늦게 복용함 lines=1
 32 298 134 22	text=11월 28일, 오후 5:00 lines=1
 32 322 136 18	text=원래 예정: 오전 8:00, 알림 lines=1
 334 300 36 18	text=5 mg lines=1
@@ -147,10 +133,8 @@
 336 430 34 18	text=건너뜀 lines=1
 32 478 131 22	text=11월 26일, 오전 8:01 lines=1
 32 502 52 18	text=웹, 배정됨 lines=1
-324 480 46 18	text=10 mg lines=1
-336 500 34 18	text=복용함 lines=1
+336 490 34 18	text=복용함 lines=1
 32 538 131 22	text=11월 25일, 오전 8:01 lines=1
 32 562 11 18	text=웹 lines=1
-324 540 46 18	text=10 mg lines=1
-336 560 34 18	text=복용함 lines=1
+336 550 34 18	text=복용함 lines=1
 185 71 32 25	text=기록 lines=1

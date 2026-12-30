@@ -3,8 +3,8 @@
 32 163 270 18	role=staticText label=What changed since your last panel heading=True
 326 148 44 44	id=labs.clinicalSignals.dismiss role=button label=Dismiss actionable=True
 32 204 249 18	role=staticText label=Latest Nov 18, 2026 vs Oct 28, 2026
-32 242 338 44	role=staticText label=LDL-Cholesterin. 131 mg/dl. ↑ +7, before 124. Above range, Above range
-32 302 338 44	role=staticText label=TSH. 0.034 mIU/l. ↓ -0.005, before 0.039. Below range, Below range
+32 242 338 44	role=other label=LDL-Cholesterin. 131 mg/dl. ↑ +7, before 124. Above range
+32 302 338 44	role=other label=TSH. 0.034 mIU/l. ↓ -0.005, before 0.039. Below range
 16 378 370 32	id=labs.screen.sortModeSwitch role=other
 16 378 370 32	role=other label=Sort labs
 16 378 185 32	role=button label=By type actionable=True selected=True
@@ -118,8 +118,8 @@
 32 148 338 104	role=staticText label=Was sich seit deinem letzten Befund geändert hat heading=True
 32 260 64 64	id=labs.clinicalSignals.dismiss role=button label=Ausblenden actionable=True
 32 336 338 68	role=staticText label=Aktuell 18. Nov. 2026 vs. 28. Okt. 2026
-32 425 338 130	role=staticText label=LDL-Cholesterin. 131 mg/dl. ↑ +7, vorher 124. Über Bereich, Über Bereich
-32 571 338 130	role=staticText label=TSH. 0,034 mIU/l. ↓ -0,005, vorher 0,039. Unter Bereich, Unter Bereich
+32 425 338 130	role=other label=LDL-Cholesterin. 131 mg/dl. ↑ +7, vorher 124. Über Bereich
+32 571 338 130	role=other label=TSH. 0,034 mIU/l. ↓ -0,005, vorher 0,039. Unter Bereich
 16 733 370 32	id=labs.screen.sortModeSwitch role=other
 16 733 370 32	role=other label=Laborwerte sortieren
 16 733 185 32	role=button label=Nach Typ actionable=True selected=True
@@ -208,8 +208,8 @@
 32 165 270 15	role=staticText label=Was sich seit deinem letzten Befund geändert hat heading=True
 326 148 44 44	id=labs.clinicalSignals.dismiss role=button label=Ausblenden actionable=True
 32 204 266 18	role=staticText label=Aktuell 18. Nov. 2026 vs. 28. Okt. 2026
-32 242 338 44	role=staticText label=LDL-Cholesterin. 131 mg/dl. ↑ +7, vorher 124. Über Bereich, Über Bereich
-32 302 338 44	role=staticText label=TSH. 0,034 mIU/l. ↓ -0,005, vorher 0,039. Unter Bereich, Unter Bereich
+32 242 338 44	role=other label=LDL-Cholesterin. 131 mg/dl. ↑ +7, vorher 124. Über Bereich
+32 302 338 44	role=other label=TSH. 0,034 mIU/l. ↓ -0,005, vorher 0,039. Unter Bereich
 16 378 370 32	id=labs.screen.sortModeSwitch role=other
 16 378 370 32	role=other label=Laborwerte sortieren
 16 378 185 32	role=button label=Nach Typ actionable=True selected=True
@@ -319,24 +319,26 @@
 70 1026 180 14	text=Das Probendatum bleibt stehen. lines=1
 155 90 91 20	text=Neuer Wert lines=1
 # koreanLight
-16 132 370 226	id=labs.clinicalSignals.changes role=other
-32 160 270 22	role=staticText label=지난 검사 이후 달라진 점 heading=True
-326 148 44 44	id=labs.clinicalSignals.dismiss role=button label=닫기 actionable=True
-32 204 284 22	role=staticText label=최근 2026년 11월 18일 vs 2026년 10월 28일
-32 246 338 44	role=staticText label=LDL-Cholesterin. 131 mg/dl. ↑ +7, 이전 124. 범위 위, 범위 위
-32 306 338 44	role=staticText label=TSH. 0.034 mIU/l. ↓ -0.005, 이전 0.039. 범위 아래, 범위 아래
-16 382 370 32	id=labs.screen.sortModeSwitch role=other
-16 382 370 32	role=other label=검사 정렬
-16 382 185 32	role=button label=유형별 actionable=True selected=True
-201 382 185 32	role=button label=시간순 actionable=True
-16 442 370 15	role=staticText label=Fettstoffwechsel heading=True
-32 474 338 44	id=labs.byType.item role=button label=LDL-Cholesterin, 131 mg/dl, 범위 위, 범위 위 actionable=True
-16 550 370 15	role=staticText label=Niere heading=True
-32 581 338 44	id=labs.byType.item role=button label=Kreatinin, 0.93 mg/dl, 범위 내, 범위 내 actionable=True
-16 657 370 15	role=staticText label=Schilddrüse heading=True
-32 688 338 44	id=labs.byType.item role=button label=TSH, 0.034 mIU/l, 범위 아래, 범위 아래 actionable=True
-32 764 338 44	id=labs.byType.item role=button label=INR, 1.02, 범위 내, 범위 내 actionable=True
-32 824 338 44	id=labs.byType.item role=button label=Nitrit im Urin, negativ, 범위 없음 actionable=True
+16 -55 370 226	id=labs.clinicalSignals.changes role=other
+32 -27 270 22	role=staticText label=지난 검사 이후 달라진 점 heading=True
+326 -39 44 44	id=labs.clinicalSignals.dismiss role=button label=닫기 actionable=True
+32 17 284 22	role=staticText label=최근 2026년 11월 18일 vs 2026년 10월 28일
+32 59 338 44	role=other label=LDL-Cholesterin. 131 mg/dl. ↑ +7, 이전 124. 범위 위
+32 119 338 44	role=other label=TSH. 0.034 mIU/l. ↓ -0.005, 이전 0.039. 범위 아래
+16 195 370 32	id=labs.screen.sortModeSwitch role=other
+16 195 370 32	role=other label=검사 정렬
+16 195 185 32	role=button label=유형별 actionable=True selected=True
+201 195 185 32	role=button label=시간순 actionable=True
+16 255 370 15	role=staticText label=Fettstoffwechsel heading=True
+32 287 338 44	id=labs.byType.item role=button label=LDL-Cholesterin, 131 mg/dl, 범위 위, 범위 위 actionable=True
+16 363 370 15	role=staticText label=Niere heading=True
+32 394 338 44	id=labs.byType.item role=button label=Kreatinin, 0.93 mg/dl, 범위 내, 범위 내 actionable=True
+16 470 370 15	role=staticText label=Schilddrüse heading=True
+32 501 338 44	id=labs.byType.item role=button label=TSH, 0.034 mIU/l, 범위 아래, 범위 아래 actionable=True
+32 577 338 44	id=labs.byType.item role=button label=INR, 1.02, 범위 내, 범위 내 actionable=True
+32 637 338 44	id=labs.byType.item role=button label=Nitrit im Urin, negativ, 범위 없음 actionable=True
+16 713 370 19	role=staticText label=기타 heading=True
+32 748 338 44	id=labs.chronological.item role=button label=, 4.1 mmol/l, 범위 없음 actionable=True actions=['삭제', '편집']
 167 71 67 25	role=staticText label=검사 결과 heading=True
 16 62 44 44	id=BackButton role=button label=뒤로 actionable=True
 298 62 44 44	id=labs.toolbar.more role=button label=더 보기 actionable=True
@@ -368,40 +370,44 @@
 167 87 67 25	role=staticText label=결과 추가 heading=True
 16 78 44 44	id=hl.sheet.close role=button label=취소 actionable=True
 342 78 44 44	id=hl.sheet.confirm role=button label=추가 actionable=True
-32 160 270 22	text=지난 검사 이후 달라진 점 lines=1
-32 204 284 22	text=최근 2026년 11월 18일 vs 2026년 10월 28일 lines=1
-32 249 114 18	text=LDL-Cholesterin lines=1
-32 269 79 18	text=↑ +7, 이전 124 lines=1
-296 249 74 18	text=131 mg/dl lines=1
-333 269 37 18	text=범위 위 lines=1
-32 309 30 18	text=TSH lines=1
-32 329 117 18	text=↓ -0.005, 이전 0.039 lines=1
-286 309 84 18	text=0.034 mIU/l lines=1
-322 329 48 18	text=범위 아래 lines=1
-91 389 36 19	text=유형별 lines=1
-276 389 36 19	text=시간순 lines=1
-16 442 370 15	text=Fettstoffwechsel lines=1
-32 477 114 18	text=LDL-Cholesterin lines=1
-32 497 132 18	text=값 6개, 2026년 11월 18일 lines=1
-296 477 74 18	text=131 mg/dl lines=1
-333 497 37 18	text=범위 위 lines=1
-16 550 370 15	text=Niere lines=1
-32 584 63 18	text=Kreatinin lines=1
-32 604 130 18	text=값 1개, 2026년 11월 18일 lines=1
-291 584 79 18	text=0.93 mg/dl lines=1
-333 604 37 18	text=범위 내 lines=1
-16 657 370 15	text=Schilddrüse lines=1
-32 691 30 18	text=TSH lines=1
-32 711 130 18	text=값 1개, 2026년 11월 18일 lines=1
-286 691 84 18	text=0.034 mIU/l lines=1
-322 711 48 18	text=범위 아래 lines=1
-32 767 25 18	text=INR lines=1
-32 787 130 18	text=값 1개, 2026년 11월 18일 lines=1
-336 767 34 18	text=1.02 lines=1
-333 787 37 18	text=범위 내 lines=1
-32 827 89 18	text=Nitrit im Urin lines=1
-32 847 130 18	text=값 1개, 2026년 11월 18일 lines=1
-316 837 54 18	text=negativ lines=1
+32 -27 270 22	text=지난 검사 이후 달라진 점 lines=1
+32 17 284 22	text=최근 2026년 11월 18일 vs 2026년 10월 28일 lines=1
+32 62 114 18	text=LDL-Cholesterin lines=1
+32 82 79 18	text=↑ +7, 이전 124 lines=1
+296 62 74 18	text=131 mg/dl lines=1
+333 82 37 18	text=범위 위 lines=1
+32 122 30 18	text=TSH lines=1
+32 142 117 18	text=↓ -0.005, 이전 0.039 lines=1
+286 122 84 18	text=0.034 mIU/l lines=1
+322 142 48 18	text=범위 아래 lines=1
+91 202 36 19	text=유형별 lines=1
+276 202 36 19	text=시간순 lines=1
+16 255 370 15	text=Fettstoffwechsel lines=1
+32 290 114 18	text=LDL-Cholesterin lines=1
+32 310 132 18	text=값 6개, 2026년 11월 18일 lines=1
+296 290 74 18	text=131 mg/dl lines=1
+333 310 37 18	text=범위 위 lines=1
+16 363 370 15	text=Niere lines=1
+32 397 63 18	text=Kreatinin lines=1
+32 417 130 18	text=값 1개, 2026년 11월 18일 lines=1
+291 397 79 18	text=0.93 mg/dl lines=1
+333 417 37 18	text=범위 내 lines=1
+16 470 370 15	text=Schilddrüse lines=1
+32 504 30 18	text=TSH lines=1
+32 524 130 18	text=값 1개, 2026년 11월 18일 lines=1
+286 504 84 18	text=0.034 mIU/l lines=1
+322 524 48 18	text=범위 아래 lines=1
+32 580 25 18	text=INR lines=1
+32 600 130 18	text=값 1개, 2026년 11월 18일 lines=1
+336 580 34 18	text=1.02 lines=1
+333 600 37 18	text=범위 내 lines=1
+32 640 89 18	text=Nitrit im Urin lines=1
+32 660 130 18	text=값 1개, 2026년 11월 18일 lines=1
+316 650 54 18	text=negativ lines=1
+16 713 370 19	text=기타 lines=1
+32 751 0 18	lines=1
+32 771 92 18	text=2025년 6월 20일 lines=1
+293 761 77 18	text=4.1 mmol/l lines=1
 167 71 67 25	text=검사 결과 lines=1
 16 152 370 19	text=바이오마커 lines=1
 32 198 128 22	text=카탈로그 바이오마커 lines=1

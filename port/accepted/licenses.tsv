@@ -5,30 +5,31 @@
 32 224 291 15	role=staticText label=Required Notice: Copyright (c) 2026 MBombeck
 32 256 338 44	id=settings.licenses.appLicenseLink role=button label=License terms actionable=True
 32 316 338 44	id=settings.licenses.sourceCodeLink role=button label=Source code actionable=True
-16 384 370 1366	id=settings.licenses.packages role=other
+16 384 370 1426	id=settings.licenses.packages role=other
 32 400 338 18	role=staticText label=Open-source packages heading=True
 32 438 338 44	id=settings.licenses.package.androidx-activity role=button label=AndroidX Activity, Apache-2.0, 1.13.1 actionable=True
 32 498 338 44	id=settings.licenses.package.androidx-browser role=button label=AndroidX Browser, Apache-2.0, 1.10.0 actionable=True
-32 558 338 44	id=settings.licenses.package.androidx-core role=button label=AndroidX Core, Apache-2.0, 1.17.0 actionable=True
-32 618 338 44	id=settings.licenses.package.androidx-datastore role=button label=AndroidX DataStore, Apache-2.0, 1.1.7 actionable=True
-32 678 338 44	id=settings.licenses.package.androidx-glance role=button label=AndroidX Glance, Apache-2.0, 1.2.0 actionable=True
-32 738 338 44	id=settings.licenses.package.androidx-health-connect role=button label=AndroidX Health Connect, Apache-2.0, 1.1.0 actionable=True
-32 798 338 44	id=settings.licenses.package.androidx-lifecycle role=button label=AndroidX Lifecycle, Apache-2.0, 2.11.1 actionable=True
-32 858 338 44	id=settings.licenses.package.androidx-navigation-3 role=button label=AndroidX Navigation 3, Apache-2.0, 1.2.2 actionable=True
-32 918 338 44	id=settings.licenses.package.androidx-room role=button label=AndroidX Room, Apache-2.0, 2.8.5 actionable=True
-32 978 338 44	id=settings.licenses.package.androidx-workmanager role=button label=AndroidX WorkManager, Apache-2.0, 2.12.0 actionable=True
-32 1038 338 44	id=settings.licenses.package.google-sans-flex role=button label=Google Sans Flex, OFL-1.1 actionable=True
-32 1098 338 44	id=settings.licenses.package.haze role=button label=Haze, Apache-2.0, 2.3.0 actionable=True
-32 1158 338 44	id=settings.licenses.package.inter role=button label=Inter, OFL-1.1 actionable=True
-32 1218 338 44	id=settings.licenses.package.jetpack-compose role=button label=Jetpack Compose, Apache-2.0, 2026.12.00 actionable=True
-32 1278 338 44	id=settings.licenses.package.kotlin role=button label=Kotlin, Apache-2.0, 2.4.21 actionable=True
-32 1338 338 44	id=settings.licenses.package.kotlinx-coroutines role=button label=kotlinx.coroutines, Apache-2.0, 1.11.0 actionable=True
-32 1398 338 44	id=settings.licenses.package.kotlinx-serialization role=button label=kotlinx.serialization, Apache-2.0, 1.13.0 actionable=True
-32 1458 338 44	id=settings.licenses.package.material-symbols role=button label=Material Symbols, Apache-2.0 actionable=True
-32 1518 338 44	id=settings.licenses.package.okhttp role=button label=OkHttp, Apache-2.0, 5.5.1 actionable=True
-32 1578 338 44	id=settings.licenses.package.okio role=button label=Okio, Apache-2.0, 3.18.1 actionable=True
-32 1638 338 44	id=settings.licenses.package.protocol-buffers role=button label=Protocol Buffers, BSD-3-Clause actionable=True
-32 1698 338 44	id=settings.licenses.package.zxing role=button label=ZXing, Apache-2.0, 3.5.3 actionable=True
+32 558 338 44	id=settings.licenses.package.androidx-camerax role=button label=AndroidX CameraX, Apache-2.0, 1.6.2 actionable=True
+32 618 338 44	id=settings.licenses.package.androidx-core role=button label=AndroidX Core, Apache-2.0, 1.17.0 actionable=True
+32 678 338 44	id=settings.licenses.package.androidx-datastore role=button label=AndroidX DataStore, Apache-2.0, 1.1.7 actionable=True
+32 738 338 44	id=settings.licenses.package.androidx-glance role=button label=AndroidX Glance, Apache-2.0, 1.2.0 actionable=True
+32 798 338 44	id=settings.licenses.package.androidx-health-connect role=button label=AndroidX Health Connect, Apache-2.0, 1.1.0 actionable=True
+32 858 338 44	id=settings.licenses.package.androidx-lifecycle role=button label=AndroidX Lifecycle, Apache-2.0, 2.11.1 actionable=True
+32 918 338 44	id=settings.licenses.package.androidx-navigation-3 role=button label=AndroidX Navigation 3, Apache-2.0, 1.2.2 actionable=True
+32 978 338 44	id=settings.licenses.package.androidx-room role=button label=AndroidX Room, Apache-2.0, 2.8.5 actionable=True
+32 1038 338 44	id=settings.licenses.package.androidx-workmanager role=button label=AndroidX WorkManager, Apache-2.0, 2.12.0 actionable=True
+32 1098 338 44	id=settings.licenses.package.google-sans-flex role=button label=Google Sans Flex, OFL-1.1 actionable=True
+32 1158 338 44	id=settings.licenses.package.haze role=button label=Haze, Apache-2.0, 2.3.0 actionable=True
+32 1218 338 44	id=settings.licenses.package.inter role=button label=Inter, OFL-1.1 actionable=True
+32 1278 338 44	id=settings.licenses.package.jetpack-compose role=button label=Jetpack Compose, Apache-2.0, 2026.12.00 actionable=True
+32 1338 338 44	id=settings.licenses.package.kotlin role=button label=Kotlin, Apache-2.0, 2.4.21 actionable=True
+32 1398 338 44	id=settings.licenses.package.kotlinx-coroutines role=button label=kotlinx.coroutines, Apache-2.0, 1.11.0 actionable=True
+32 1458 338 44	id=settings.licenses.package.kotlinx-serialization role=button label=kotlinx.serialization, Apache-2.0, 1.13.0 actionable=True
+32 1518 338 44	id=settings.licenses.package.material-symbols role=button label=Material Symbols, Apache-2.0 actionable=True
+32 1578 338 44	id=settings.licenses.package.okhttp role=button label=OkHttp, Apache-2.0, 5.5.1 actionable=True
+32 1638 338 44	id=settings.licenses.package.okio role=button label=Okio, Apache-2.0, 3.18.1 actionable=True
+32 1698 338 44	id=settings.licenses.package.protocol-buffers role=button label=Protocol Buffers, BSD-3-Clause actionable=True
+32 1758 338 44	id=settings.licenses.package.zxing role=button label=ZXing, Apache-2.0, 3.5.3 actionable=True
 165 74 71 20	role=staticText label=Licenses heading=True
 16 62 44 44	id=BackButton role=button label=Back actionable=True
 32 144 338 18	text=HealthLog lines=1
@@ -41,46 +42,48 @@
 32 463 100 14	text=Apache-2.0, 1.13.1 lines=1
 32 503 128 18	text=AndroidX Browser lines=1
 32 523 103 14	text=Apache-2.0, 1.10.0 lines=1
-32 563 104 18	text=AndroidX Core lines=1
-32 583 101 14	text=Apache-2.0, 1.17.0 lines=1
-32 623 140 18	text=AndroidX DataStore lines=1
-32 643 95 14	text=Apache-2.0, 1.1.7 lines=1
-32 683 119 18	text=AndroidX Glance lines=1
-32 703 99 14	text=Apache-2.0, 1.2.0 lines=1
-32 743 179 18	text=AndroidX Health Connect lines=1
-32 763 96 14	text=Apache-2.0, 1.1.0 lines=1
-32 803 133 18	text=AndroidX Lifecycle lines=1
-32 823 100 14	text=Apache-2.0, 2.11.1 lines=1
-32 863 158 18	text=AndroidX Navigation 3 lines=1
-32 883 99 14	text=Apache-2.0, 1.2.2 lines=1
-32 923 110 18	text=AndroidX Room lines=1
-32 943 101 14	text=Apache-2.0, 2.8.5 lines=1
-32 983 169 18	text=AndroidX WorkManager lines=1
-32 1003 105 14	text=Apache-2.0, 2.12.0 lines=1
-32 1043 122 18	text=Google Sans Flex lines=1
-32 1063 41 14	text=OFL-1.1 lines=1
-32 1103 36 18	text=Haze lines=1
-32 1123 101 14	text=Apache-2.0, 2.3.0 lines=1
-32 1163 33 18	text=Inter lines=1
-32 1183 41 14	text=OFL-1.1 lines=1
-32 1223 128 18	text=Jetpack Compose lines=1
-32 1243 135 14	text=Apache-2.0, 2026.12.00 lines=1
-32 1283 40 18	text=Kotlin lines=1
-32 1303 107 14	text=Apache-2.0, 2.4.21 lines=1
-32 1343 125 18	text=kotlinx.coroutines lines=1
-32 1363 101 14	text=Apache-2.0, 1.11.0 lines=1
-32 1403 135 18	text=kotlinx.serialization lines=1
-32 1423 103 14	text=Apache-2.0, 1.13.0 lines=1
-32 1463 122 18	text=Material Symbols lines=1
-32 1483 66 14	text=Apache-2.0 lines=1
-32 1523 50 18	text=OkHttp lines=1
-32 1543 97 14	text=Apache-2.0, 5.5.1 lines=1
-32 1583 32 18	text=Okio lines=1
-32 1603 102 14	text=Apache-2.0, 3.18.1 lines=1
-32 1643 114 18	text=Protocol Buffers lines=1
-32 1663 81 14	text=BSD-3-Clause lines=1
-32 1703 42 18	text=ZXing lines=1
-32 1723 101 14	text=Apache-2.0, 3.5.3 lines=1
+32 563 135 18	text=AndroidX CameraX lines=1
+32 583 99 14	text=Apache-2.0, 1.6.2 lines=1
+32 623 104 18	text=AndroidX Core lines=1
+32 643 101 14	text=Apache-2.0, 1.17.0 lines=1
+32 683 140 18	text=AndroidX DataStore lines=1
+32 703 95 14	text=Apache-2.0, 1.1.7 lines=1
+32 743 119 18	text=AndroidX Glance lines=1
+32 763 99 14	text=Apache-2.0, 1.2.0 lines=1
+32 803 179 18	text=AndroidX Health Connect lines=1
+32 823 96 14	text=Apache-2.0, 1.1.0 lines=1
+32 863 133 18	text=AndroidX Lifecycle lines=1
+32 883 100 14	text=Apache-2.0, 2.11.1 lines=1
+32 923 158 18	text=AndroidX Navigation 3 lines=1
+32 943 99 14	text=Apache-2.0, 1.2.2 lines=1
+32 983 110 18	text=AndroidX Room lines=1
+32 1003 101 14	text=Apache-2.0, 2.8.5 lines=1
+32 1043 169 18	text=AndroidX WorkManager lines=1
+32 1063 105 14	text=Apache-2.0, 2.12.0 lines=1
+32 1103 122 18	text=Google Sans Flex lines=1
+32 1123 41 14	text=OFL-1.1 lines=1
+32 1163 36 18	text=Haze lines=1
+32 1183 101 14	text=Apache-2.0, 2.3.0 lines=1
+32 1223 33 18	text=Inter lines=1
+32 1243 41 14	text=OFL-1.1 lines=1
+32 1283 128 18	text=Jetpack Compose lines=1
+32 1303 135 14	text=Apache-2.0, 2026.12.00 lines=1
+32 1343 40 18	text=Kotlin lines=1
+32 1363 107 14	text=Apache-2.0, 2.4.21 lines=1
+32 1403 125 18	text=kotlinx.coroutines lines=1
+32 1423 101 14	text=Apache-2.0, 1.11.0 lines=1
+32 1463 135 18	text=kotlinx.serialization lines=1
+32 1483 103 14	text=Apache-2.0, 1.13.0 lines=1
+32 1523 122 18	text=Material Symbols lines=1
+32 1543 66 14	text=Apache-2.0 lines=1
+32 1583 50 18	text=OkHttp lines=1
+32 1603 97 14	text=Apache-2.0, 5.5.1 lines=1
+32 1643 32 18	text=Okio lines=1
+32 1663 102 14	text=Apache-2.0, 3.18.1 lines=1
+32 1703 114 18	text=Protocol Buffers lines=1
+32 1723 81 14	text=BSD-3-Clause lines=1
+32 1763 42 18	text=ZXing lines=1
+32 1783 101 14	text=Apache-2.0, 3.5.3 lines=1
 165 74 71 20	text=Licenses lines=1
 # germanLargestFont
 0 0 402 874	id=settings.licenses role=other
@@ -89,30 +92,31 @@
 32 305 338 64	role=staticText label=Required Notice: Copyright (c) 2026 MBombeck
 32 385 338 44	id=settings.licenses.appLicenseLink role=button label=Lizenzbedingungen actionable=True
 32 445 338 44	id=settings.licenses.sourceCodeLink role=button label=Quellcode actionable=True
-16 513 370 1799	id=settings.licenses.packages role=other
+16 513 370 1878	id=settings.licenses.packages role=other
 32 529 260 32	role=staticText label=Open-Source-Pakete heading=True
 32 582 338 63	id=settings.licenses.package.androidx-activity role=button label=AndroidX Activity, Apache-2.0, 1.13.1 actionable=True
 32 661 338 63	id=settings.licenses.package.androidx-browser role=button label=AndroidX Browser, Apache-2.0, 1.10.0 actionable=True
-32 740 338 63	id=settings.licenses.package.androidx-core role=button label=AndroidX Core, Apache-2.0, 1.17.0 actionable=True
-32 819 338 63	id=settings.licenses.package.androidx-datastore role=button label=AndroidX DataStore, Apache-2.0, 1.1.7 actionable=True
-32 898 338 63	id=settings.licenses.package.androidx-glance role=button label=AndroidX Glance, Apache-2.0, 1.2.0 actionable=True
-32 977 338 63	id=settings.licenses.package.androidx-health-connect role=button label=AndroidX Health Connect, Apache-2.0, 1.1.0 actionable=True
-32 1056 338 63	id=settings.licenses.package.androidx-lifecycle role=button label=AndroidX Lifecycle, Apache-2.0, 2.11.1 actionable=True
-32 1135 338 63	id=settings.licenses.package.androidx-navigation-3 role=button label=AndroidX Navigation 3, Apache-2.0, 1.2.2 actionable=True
-32 1214 338 63	id=settings.licenses.package.androidx-room role=button label=AndroidX Room, Apache-2.0, 2.8.5 actionable=True
-32 1293 338 63	id=settings.licenses.package.androidx-workmanager role=button label=AndroidX WorkManager, Apache-2.0, 2.12.0 actionable=True
-32 1372 338 63	id=settings.licenses.package.google-sans-flex role=button label=Google Sans Flex, OFL-1.1 actionable=True
-32 1451 338 63	id=settings.licenses.package.haze role=button label=Haze, Apache-2.0, 2.3.0 actionable=True
-32 1530 338 63	id=settings.licenses.package.inter role=button label=Inter, OFL-1.1 actionable=True
-32 1609 338 63	id=settings.licenses.package.jetpack-compose role=button label=Jetpack Compose, Apache-2.0, 2026.12.00 actionable=True
-32 1688 338 63	id=settings.licenses.package.kotlin role=button label=Kotlin, Apache-2.0, 2.4.21 actionable=True
-32 1767 338 63	id=settings.licenses.package.kotlinx-coroutines role=button label=kotlinx.coroutines, Apache-2.0, 1.11.0 actionable=True
-32 1846 338 63	id=settings.licenses.package.kotlinx-serialization role=button label=kotlinx.serialization, Apache-2.0, 1.13.0 actionable=True
-32 1925 338 63	id=settings.licenses.package.material-symbols role=button label=Material Symbols, Apache-2.0 actionable=True
-32 2004 338 63	id=settings.licenses.package.okhttp role=button label=OkHttp, Apache-2.0, 5.5.1 actionable=True
-32 2083 338 63	id=settings.licenses.package.okio role=button label=Okio, Apache-2.0, 3.18.1 actionable=True
-32 2162 338 63	id=settings.licenses.package.protocol-buffers role=button label=Protocol Buffers, BSD-3-Clause actionable=True
-32 2241 338 63	id=settings.licenses.package.zxing role=button label=ZXing, Apache-2.0, 3.5.3 actionable=True
+32 740 338 63	id=settings.licenses.package.androidx-camerax role=button label=AndroidX CameraX, Apache-2.0, 1.6.2 actionable=True
+32 819 338 63	id=settings.licenses.package.androidx-core role=button label=AndroidX Core, Apache-2.0, 1.17.0 actionable=True
+32 898 338 63	id=settings.licenses.package.androidx-datastore role=button label=AndroidX DataStore, Apache-2.0, 1.1.7 actionable=True
+32 977 338 63	id=settings.licenses.package.androidx-glance role=button label=AndroidX Glance, Apache-2.0, 1.2.0 actionable=True
+32 1056 338 63	id=settings.licenses.package.androidx-health-connect role=button label=AndroidX Health Connect, Apache-2.0, 1.1.0 actionable=True
+32 1135 338 63	id=settings.licenses.package.androidx-lifecycle role=button label=AndroidX Lifecycle, Apache-2.0, 2.11.1 actionable=True
+32 1214 338 63	id=settings.licenses.package.androidx-navigation-3 role=button label=AndroidX Navigation 3, Apache-2.0, 1.2.2 actionable=True
+32 1293 338 63	id=settings.licenses.package.androidx-room role=button label=AndroidX Room, Apache-2.0, 2.8.5 actionable=True
+32 1372 338 63	id=settings.licenses.package.androidx-workmanager role=button label=AndroidX WorkManager, Apache-2.0, 2.12.0 actionable=True
+32 1451 338 63	id=settings.licenses.package.google-sans-flex role=button label=Google Sans Flex, OFL-1.1 actionable=True
+32 1530 338 63	id=settings.licenses.package.haze role=button label=Haze, Apache-2.0, 2.3.0 actionable=True
+32 1609 338 63	id=settings.licenses.package.inter role=button label=Inter, OFL-1.1 actionable=True
+32 1688 338 63	id=settings.licenses.package.jetpack-compose role=button label=Jetpack Compose, Apache-2.0, 2026.12.00 actionable=True
+32 1767 338 63	id=settings.licenses.package.kotlin role=button label=Kotlin, Apache-2.0, 2.4.21 actionable=True
+32 1846 338 63	id=settings.licenses.package.kotlinx-coroutines role=button label=kotlinx.coroutines, Apache-2.0, 1.11.0 actionable=True
+32 1925 338 63	id=settings.licenses.package.kotlinx-serialization role=button label=kotlinx.serialization, Apache-2.0, 1.13.0 actionable=True
+32 2004 338 63	id=settings.licenses.package.material-symbols role=button label=Material Symbols, Apache-2.0 actionable=True
+32 2083 338 63	id=settings.licenses.package.okhttp role=button label=OkHttp, Apache-2.0, 5.5.1 actionable=True
+32 2162 338 63	id=settings.licenses.package.okio role=button label=Okio, Apache-2.0, 3.18.1 actionable=True
+32 2241 338 63	id=settings.licenses.package.protocol-buffers role=button label=Protocol Buffers, BSD-3-Clause actionable=True
+32 2320 338 63	id=settings.licenses.package.zxing role=button label=ZXing, Apache-2.0, 3.5.3 actionable=True
 165 74 71 20	role=staticText label=Lizenzen heading=True
 16 62 44 44	id=BackButton role=button label=Zurück actionable=True
 32 144 126 32	text=HealthLog lines=1
@@ -125,46 +129,48 @@
 32 616 178 29	text=Apache-2.0, 1.13.1 lines=1
 32 661 217 32	text=AndroidX Browser lines=1
 32 695 186 29	text=Apache-2.0, 1.10.0 lines=1
-32 740 176 32	text=AndroidX Core lines=1
-32 774 181 29	text=Apache-2.0, 1.17.0 lines=1
-32 819 238 32	text=AndroidX DataStore lines=1
-32 853 170 29	text=Apache-2.0, 1.1.7 lines=1
-32 898 203 32	text=AndroidX Glance lines=1
-32 932 179 29	text=Apache-2.0, 1.2.0 lines=1
-32 977 305 32	text=AndroidX Health Connect lines=1
-32 1011 172 29	text=Apache-2.0, 1.1.0 lines=1
-32 1056 225 32	text=AndroidX Lifecycle lines=1
-32 1090 178 29	text=Apache-2.0, 2.11.1 lines=1
-32 1135 269 32	text=AndroidX Navigation 3 lines=1
-32 1169 179 29	text=Apache-2.0, 1.2.2 lines=1
-32 1214 188 32	text=AndroidX Room lines=1
-32 1248 182 29	text=Apache-2.0, 2.8.5 lines=1
-32 1293 287 32	text=AndroidX WorkManager lines=1
-32 1327 190 29	text=Apache-2.0, 2.12.0 lines=1
-32 1372 207 32	text=Google Sans Flex lines=1
-32 1406 73 29	text=OFL-1.1 lines=1
-32 1451 61 32	text=Haze lines=1
-32 1485 183 29	text=Apache-2.0, 2.3.0 lines=1
-32 1530 54 32	text=Inter lines=1
-32 1564 73 29	text=OFL-1.1 lines=1
-32 1609 218 32	text=Jetpack Compose lines=1
-32 1643 245 29	text=Apache-2.0, 2026.12.00 lines=1
-32 1688 68 32	text=Kotlin lines=1
-32 1722 192 29	text=Apache-2.0, 2.4.21 lines=1
-32 1767 212 32	text=kotlinx.coroutines lines=1
-32 1801 181 29	text=Apache-2.0, 1.11.0 lines=1
-32 1846 228 32	text=kotlinx.serialization lines=1
-32 1880 186 29	text=Apache-2.0, 1.13.0 lines=1
-32 1925 207 32	text=Material Symbols lines=1
-32 1959 122 29	text=Apache-2.0 lines=1
-32 2004 86 32	text=OkHttp lines=1
-32 2038 175 29	text=Apache-2.0, 5.5.1 lines=1
-32 2083 56 32	text=Okio lines=1
-32 2117 183 29	text=Apache-2.0, 3.18.1 lines=1
-32 2162 193 32	text=Protocol Buffers lines=1
-32 2196 151 29	text=BSD-3-Clause lines=1
-32 2241 71 32	text=ZXing lines=1
-32 2275 183 29	text=Apache-2.0, 3.5.3 lines=1
+32 740 230 32	text=AndroidX CameraX lines=1
+32 774 178 29	text=Apache-2.0, 1.6.2 lines=1
+32 819 176 32	text=AndroidX Core lines=1
+32 853 181 29	text=Apache-2.0, 1.17.0 lines=1
+32 898 238 32	text=AndroidX DataStore lines=1
+32 932 170 29	text=Apache-2.0, 1.1.7 lines=1
+32 977 203 32	text=AndroidX Glance lines=1
+32 1011 179 29	text=Apache-2.0, 1.2.0 lines=1
+32 1056 305 32	text=AndroidX Health Connect lines=1
+32 1090 172 29	text=Apache-2.0, 1.1.0 lines=1
+32 1135 225 32	text=AndroidX Lifecycle lines=1
+32 1169 178 29	text=Apache-2.0, 2.11.1 lines=1
+32 1214 269 32	text=AndroidX Navigation 3 lines=1
+32 1248 179 29	text=Apache-2.0, 1.2.2 lines=1
+32 1293 188 32	text=AndroidX Room lines=1
+32 1327 182 29	text=Apache-2.0, 2.8.5 lines=1
+32 1372 287 32	text=AndroidX WorkManager lines=1
+32 1406 190 29	text=Apache-2.0, 2.12.0 lines=1
+32 1451 207 32	text=Google Sans Flex lines=1
+32 1485 73 29	text=OFL-1.1 lines=1
+32 1530 61 32	text=Haze lines=1
+32 1564 183 29	text=Apache-2.0, 2.3.0 lines=1
+32 1609 54 32	text=Inter lines=1
+32 1643 73 29	text=OFL-1.1 lines=1
+32 1688 218 32	text=Jetpack Compose lines=1
+32 1722 245 29	text=Apache-2.0, 2026.12.00 lines=1
+32 1767 68 32	text=Kotlin lines=1
+32 1801 192 29	text=Apache-2.0, 2.4.21 lines=1
+32 1846 212 32	text=kotlinx.coroutines lines=1
+32 1880 181 29	text=Apache-2.0, 1.11.0 lines=1
+32 1925 228 32	text=kotlinx.serialization lines=1
+32 1959 186 29	text=Apache-2.0, 1.13.0 lines=1
+32 2004 207 32	text=Material Symbols lines=1
+32 2038 122 29	text=Apache-2.0 lines=1
+32 2083 86 32	text=OkHttp lines=1
+32 2117 175 29	text=Apache-2.0, 5.5.1 lines=1
+32 2162 56 32	text=Okio lines=1
+32 2196 183 29	text=Apache-2.0, 3.18.1 lines=1
+32 2241 193 32	text=Protocol Buffers lines=1
+32 2275 151 29	text=BSD-3-Clause lines=1
+32 2320 71 32	text=ZXing lines=1
+32 2354 183 29	text=Apache-2.0, 3.5.3 lines=1
 165 74 71 20	text=Lizenzen lines=1
 # germanLight
 0 0 402 874	id=settings.licenses role=other
@@ -173,30 +179,31 @@
 32 224 291 15	role=staticText label=Required Notice: Copyright (c) 2026 MBombeck
 32 256 338 44	id=settings.licenses.appLicenseLink role=button label=Lizenzbedingungen actionable=True
 32 316 338 44	id=settings.licenses.sourceCodeLink role=button label=Quellcode actionable=True
-16 384 370 1366	id=settings.licenses.packages role=other
+16 384 370 1426	id=settings.licenses.packages role=other
 32 400 338 18	role=staticText label=Open-Source-Pakete heading=True
 32 438 338 44	id=settings.licenses.package.androidx-activity role=button label=AndroidX Activity, Apache-2.0, 1.13.1 actionable=True
 32 498 338 44	id=settings.licenses.package.androidx-browser role=button label=AndroidX Browser, Apache-2.0, 1.10.0 actionable=True
-32 558 338 44	id=settings.licenses.package.androidx-core role=button label=AndroidX Core, Apache-2.0, 1.17.0 actionable=True
-32 618 338 44	id=settings.licenses.package.androidx-datastore role=button label=AndroidX DataStore, Apache-2.0, 1.1.7 actionable=True
-32 678 338 44	id=settings.licenses.package.androidx-glance role=button label=AndroidX Glance, Apache-2.0, 1.2.0 actionable=True
-32 738 338 44	id=settings.licenses.package.androidx-health-connect role=button label=AndroidX Health Connect, Apache-2.0, 1.1.0 actionable=True
-32 798 338 44	id=settings.licenses.package.androidx-lifecycle role=button label=AndroidX Lifecycle, Apache-2.0, 2.11.1 actionable=True
-32 858 338 44	id=settings.licenses.package.androidx-navigation-3 role=button label=AndroidX Navigation 3, Apache-2.0, 1.2.2 actionable=True
-32 918 338 44	id=settings.licenses.package.androidx-room role=button label=AndroidX Room, Apache-2.0, 2.8.5 actionable=True
-32 978 338 44	id=settings.licenses.package.androidx-workmanager role=button label=AndroidX WorkManager, Apache-2.0, 2.12.0 actionable=True
-32 1038 338 44	id=settings.licenses.package.google-sans-flex role=button label=Google Sans Flex, OFL-1.1 actionable=True
-32 1098 338 44	id=settings.licenses.package.haze role=button label=Haze, Apache-2.0, 2.3.0 actionable=True
-32 1158 338 44	id=settings.licenses.package.inter role=button label=Inter, OFL-1.1 actionable=True
-32 1218 338 44	id=settings.licenses.package.jetpack-compose role=button label=Jetpack Compose, Apache-2.0, 2026.12.00 actionable=True
-32 1278 338 44	id=settings.licenses.package.kotlin role=button label=Kotlin, Apache-2.0, 2.4.21 actionable=True
-32 1338 338 44	id=settings.licenses.package.kotlinx-coroutines role=button label=kotlinx.coroutines, Apache-2.0, 1.11.0 actionable=True
-32 1398 338 44	id=settings.licenses.package.kotlinx-serialization role=button label=kotlinx.serialization, Apache-2.0, 1.13.0 actionable=True
-32 1458 338 44	id=settings.licenses.package.material-symbols role=button label=Material Symbols, Apache-2.0 actionable=True
-32 1518 338 44	id=settings.licenses.package.okhttp role=button label=OkHttp, Apache-2.0, 5.5.1 actionable=True
-32 1578 338 44	id=settings.licenses.package.okio role=button label=Okio, Apache-2.0, 3.18.1 actionable=True
-32 1638 338 44	id=settings.licenses.package.protocol-buffers role=button label=Protocol Buffers, BSD-3-Clause actionable=True
-32 1698 338 44	id=settings.licenses.package.zxing role=button label=ZXing, Apache-2.0, 3.5.3 actionable=True
+32 558 338 44	id=settings.licenses.package.androidx-camerax role=button label=AndroidX CameraX, Apache-2.0, 1.6.2 actionable=True
+32 618 338 44	id=settings.licenses.package.androidx-core role=button label=AndroidX Core, Apache-2.0, 1.17.0 actionable=True
+32 678 338 44	id=settings.licenses.package.androidx-datastore role=button label=AndroidX DataStore, Apache-2.0, 1.1.7 actionable=True
+32 738 338 44	id=settings.licenses.package.androidx-glance role=button label=AndroidX Glance, Apache-2.0, 1.2.0 actionable=True
+32 798 338 44	id=settings.licenses.package.androidx-health-connect role=button label=AndroidX Health Connect, Apache-2.0, 1.1.0 actionable=True
+32 858 338 44	id=settings.licenses.package.androidx-lifecycle role=button label=AndroidX Lifecycle, Apache-2.0, 2.11.1 actionable=True
+32 918 338 44	id=settings.licenses.package.androidx-navigation-3 role=button label=AndroidX Navigation 3, Apache-2.0, 1.2.2 actionable=True
+32 978 338 44	id=settings.licenses.package.androidx-room role=button label=AndroidX Room, Apache-2.0, 2.8.5 actionable=True
+32 1038 338 44	id=settings.licenses.package.androidx-workmanager role=button label=AndroidX WorkManager, Apache-2.0, 2.12.0 actionable=True
+32 1098 338 44	id=settings.licenses.package.google-sans-flex role=button label=Google Sans Flex, OFL-1.1 actionable=True
+32 1158 338 44	id=settings.licenses.package.haze role=button label=Haze, Apache-2.0, 2.3.0 actionable=True
+32 1218 338 44	id=settings.licenses.package.inter role=button label=Inter, OFL-1.1 actionable=True
+32 1278 338 44	id=settings.licenses.package.jetpack-compose role=button label=Jetpack Compose, Apache-2.0, 2026.12.00 actionable=True
+32 1338 338 44	id=settings.licenses.package.kotlin role=button label=Kotlin, Apache-2.0, 2.4.21 actionable=True
+32 1398 338 44	id=settings.licenses.package.kotlinx-coroutines role=button label=kotlinx.coroutines, Apache-2.0, 1.11.0 actionable=True
+32 1458 338 44	id=settings.licenses.package.kotlinx-serialization role=button label=kotlinx.serialization, Apache-2.0, 1.13.0 actionable=True
+32 1518 338 44	id=settings.licenses.package.material-symbols role=button label=Material Symbols, Apache-2.0 actionable=True
+32 1578 338 44	id=settings.licenses.package.okhttp role=button label=OkHttp, Apache-2.0, 5.5.1 actionable=True
+32 1638 338 44	id=settings.licenses.package.okio role=button label=Okio, Apache-2.0, 3.18.1 actionable=True
+32 1698 338 44	id=settings.licenses.package.protocol-buffers role=button label=Protocol Buffers, BSD-3-Clause actionable=True
+32 1758 338 44	id=settings.licenses.package.zxing role=button label=ZXing, Apache-2.0, 3.5.3 actionable=True
 165 74 71 20	role=staticText label=Lizenzen heading=True
 16 62 44 44	id=BackButton role=button label=Zurück actionable=True
 32 144 338 18	text=HealthLog lines=1
@@ -209,46 +216,48 @@
 32 463 100 14	text=Apache-2.0, 1.13.1 lines=1
 32 503 128 18	text=AndroidX Browser lines=1
 32 523 103 14	text=Apache-2.0, 1.10.0 lines=1
-32 563 104 18	text=AndroidX Core lines=1
-32 583 101 14	text=Apache-2.0, 1.17.0 lines=1
-32 623 140 18	text=AndroidX DataStore lines=1
-32 643 95 14	text=Apache-2.0, 1.1.7 lines=1
-32 683 119 18	text=AndroidX Glance lines=1
-32 703 99 14	text=Apache-2.0, 1.2.0 lines=1
-32 743 179 18	text=AndroidX Health Connect lines=1
-32 763 96 14	text=Apache-2.0, 1.1.0 lines=1
-32 803 133 18	text=AndroidX Lifecycle lines=1
-32 823 100 14	text=Apache-2.0, 2.11.1 lines=1
-32 863 158 18	text=AndroidX Navigation 3 lines=1
-32 883 99 14	text=Apache-2.0, 1.2.2 lines=1
-32 923 110 18	text=AndroidX Room lines=1
-32 943 101 14	text=Apache-2.0, 2.8.5 lines=1
-32 983 169 18	text=AndroidX WorkManager lines=1
-32 1003 105 14	text=Apache-2.0, 2.12.0 lines=1
-32 1043 122 18	text=Google Sans Flex lines=1
-32 1063 41 14	text=OFL-1.1 lines=1
-32 1103 36 18	text=Haze lines=1
-32 1123 101 14	text=Apache-2.0, 2.3.0 lines=1
-32 1163 33 18	text=Inter lines=1
-32 1183 41 14	text=OFL-1.1 lines=1
-32 1223 128 18	text=Jetpack Compose lines=1
-32 1243 135 14	text=Apache-2.0, 2026.12.00 lines=1
-32 1283 40 18	text=Kotlin lines=1
-32 1303 107 14	text=Apache-2.0, 2.4.21 lines=1
-32 1343 125 18	text=kotlinx.coroutines lines=1
-32 1363 101 14	text=Apache-2.0, 1.11.0 lines=1
-32 1403 135 18	text=kotlinx.serialization lines=1
-32 1423 103 14	text=Apache-2.0, 1.13.0 lines=1
-32 1463 122 18	text=Material Symbols lines=1
-32 1483 66 14	text=Apache-2.0 lines=1
-32 1523 50 18	text=OkHttp lines=1
-32 1543 97 14	text=Apache-2.0, 5.5.1 lines=1
-32 1583 32 18	text=Okio lines=1
-32 1603 102 14	text=Apache-2.0, 3.18.1 lines=1
-32 1643 114 18	text=Protocol Buffers lines=1
-32 1663 81 14	text=BSD-3-Clause lines=1
-32 1703 42 18	text=ZXing lines=1
-32 1723 101 14	text=Apache-2.0, 3.5.3 lines=1
+32 563 135 18	text=AndroidX CameraX lines=1
+32 583 99 14	text=Apache-2.0, 1.6.2 lines=1
+32 623 104 18	text=AndroidX Core lines=1
+32 643 101 14	text=Apache-2.0, 1.17.0 lines=1
+32 683 140 18	text=AndroidX DataStore lines=1
+32 703 95 14	text=Apache-2.0, 1.1.7 lines=1
+32 743 119 18	text=AndroidX Glance lines=1
+32 763 99 14	text=Apache-2.0, 1.2.0 lines=1
+32 803 179 18	text=AndroidX Health Connect lines=1
+32 823 96 14	text=Apache-2.0, 1.1.0 lines=1
+32 863 133 18	text=AndroidX Lifecycle lines=1
+32 883 100 14	text=Apache-2.0, 2.11.1 lines=1
+32 923 158 18	text=AndroidX Navigation 3 lines=1
+32 943 99 14	text=Apache-2.0, 1.2.2 lines=1
+32 983 110 18	text=AndroidX Room lines=1
+32 1003 101 14	text=Apache-2.0, 2.8.5 lines=1
+32 1043 169 18	text=AndroidX WorkManager lines=1
+32 1063 105 14	text=Apache-2.0, 2.12.0 lines=1
+32 1103 122 18	text=Google Sans Flex lines=1
+32 1123 41 14	text=OFL-1.1 lines=1
+32 1163 36 18	text=Haze lines=1
+32 1183 101 14	text=Apache-2.0, 2.3.0 lines=1
+32 1223 33 18	text=Inter lines=1
+32 1243 41 14	text=OFL-1.1 lines=1
+32 1283 128 18	text=Jetpack Compose lines=1
+32 1303 135 14	text=Apache-2.0, 2026.12.00 lines=1
+32 1343 40 18	text=Kotlin lines=1
+32 1363 107 14	text=Apache-2.0, 2.4.21 lines=1
+32 1403 125 18	text=kotlinx.coroutines lines=1
+32 1423 101 14	text=Apache-2.0, 1.11.0 lines=1
+32 1463 135 18	text=kotlinx.serialization lines=1
+32 1483 103 14	text=Apache-2.0, 1.13.0 lines=1
+32 1523 122 18	text=Material Symbols lines=1
+32 1543 66 14	text=Apache-2.0 lines=1
+32 1583 50 18	text=OkHttp lines=1
+32 1603 97 14	text=Apache-2.0, 5.5.1 lines=1
+32 1643 32 18	text=Okio lines=1
+32 1663 102 14	text=Apache-2.0, 3.18.1 lines=1
+32 1703 114 18	text=Protocol Buffers lines=1
+32 1723 81 14	text=BSD-3-Clause lines=1
+32 1763 42 18	text=ZXing lines=1
+32 1783 101 14	text=Apache-2.0, 3.5.3 lines=1
 165 74 71 20	text=Lizenzen lines=1
 # koreanLight
 0 0 402 874	id=settings.licenses role=other
@@ -257,30 +266,31 @@
 32 228 291 15	role=staticText label=Required Notice: Copyright (c) 2026 MBombeck
 32 260 338 44	id=settings.licenses.appLicenseLink role=button label=라이선스 조항 actionable=True
 32 320 338 44	id=settings.licenses.sourceCodeLink role=button label=소스 코드 actionable=True
-16 388 370 1370	id=settings.licenses.packages role=other
+16 388 370 1430	id=settings.licenses.packages role=other
 32 404 338 22	role=staticText label=오픈 소스 패키지 heading=True
 32 446 338 44	id=settings.licenses.package.androidx-activity role=button label=AndroidX Activity, Apache-2.0, 1.13.1 actionable=True
 32 506 338 44	id=settings.licenses.package.androidx-browser role=button label=AndroidX Browser, Apache-2.0, 1.10.0 actionable=True
-32 566 338 44	id=settings.licenses.package.androidx-core role=button label=AndroidX Core, Apache-2.0, 1.17.0 actionable=True
-32 626 338 44	id=settings.licenses.package.androidx-datastore role=button label=AndroidX DataStore, Apache-2.0, 1.1.7 actionable=True
-32 686 338 44	id=settings.licenses.package.androidx-glance role=button label=AndroidX Glance, Apache-2.0, 1.2.0 actionable=True
-32 746 338 44	id=settings.licenses.package.androidx-health-connect role=button label=AndroidX Health Connect, Apache-2.0, 1.1.0 actionable=True
-32 806 338 44	id=settings.licenses.package.androidx-lifecycle role=button label=AndroidX Lifecycle, Apache-2.0, 2.11.1 actionable=True
-32 866 338 44	id=settings.licenses.package.androidx-navigation-3 role=button label=AndroidX Navigation 3, Apache-2.0, 1.2.2 actionable=True
-32 926 338 44	id=settings.licenses.package.androidx-room role=button label=AndroidX Room, Apache-2.0, 2.8.5 actionable=True
-32 986 338 44	id=settings.licenses.package.androidx-workmanager role=button label=AndroidX WorkManager, Apache-2.0, 2.12.0 actionable=True
-32 1046 338 44	id=settings.licenses.package.google-sans-flex role=button label=Google Sans Flex, OFL-1.1 actionable=True
-32 1106 338 44	id=settings.licenses.package.haze role=button label=Haze, Apache-2.0, 2.3.0 actionable=True
-32 1166 338 44	id=settings.licenses.package.inter role=button label=Inter, OFL-1.1 actionable=True
-32 1226 338 44	id=settings.licenses.package.jetpack-compose role=button label=Jetpack Compose, Apache-2.0, 2026.12.00 actionable=True
-32 1286 338 44	id=settings.licenses.package.kotlin role=button label=Kotlin, Apache-2.0, 2.4.21 actionable=True
-32 1346 338 44	id=settings.licenses.package.kotlinx-coroutines role=button label=kotlinx.coroutines, Apache-2.0, 1.11.0 actionable=True
-32 1406 338 44	id=settings.licenses.package.kotlinx-serialization role=button label=kotlinx.serialization, Apache-2.0, 1.13.0 actionable=True
-32 1466 338 44	id=settings.licenses.package.material-symbols role=button label=Material Symbols, Apache-2.0 actionable=True
-32 1526 338 44	id=settings.licenses.package.okhttp role=button label=OkHttp, Apache-2.0, 5.5.1 actionable=True
-32 1586 338 44	id=settings.licenses.package.okio role=button label=Okio, Apache-2.0, 3.18.1 actionable=True
-32 1646 338 44	id=settings.licenses.package.protocol-buffers role=button label=Protocol Buffers, BSD-3-Clause actionable=True
-32 1706 338 44	id=settings.licenses.package.zxing role=button label=ZXing, Apache-2.0, 3.5.3 actionable=True
+32 566 338 44	id=settings.licenses.package.androidx-camerax role=button label=AndroidX CameraX, Apache-2.0, 1.6.2 actionable=True
+32 626 338 44	id=settings.licenses.package.androidx-core role=button label=AndroidX Core, Apache-2.0, 1.17.0 actionable=True
+32 686 338 44	id=settings.licenses.package.androidx-datastore role=button label=AndroidX DataStore, Apache-2.0, 1.1.7 actionable=True
+32 746 338 44	id=settings.licenses.package.androidx-glance role=button label=AndroidX Glance, Apache-2.0, 1.2.0 actionable=True
+32 806 338 44	id=settings.licenses.package.androidx-health-connect role=button label=AndroidX Health Connect, Apache-2.0, 1.1.0 actionable=True
+32 866 338 44	id=settings.licenses.package.androidx-lifecycle role=button label=AndroidX Lifecycle, Apache-2.0, 2.11.1 actionable=True
+32 926 338 44	id=settings.licenses.package.androidx-navigation-3 role=button label=AndroidX Navigation 3, Apache-2.0, 1.2.2 actionable=True
+32 986 338 44	id=settings.licenses.package.androidx-room role=button label=AndroidX Room, Apache-2.0, 2.8.5 actionable=True
+32 1046 338 44	id=settings.licenses.package.androidx-workmanager role=button label=AndroidX WorkManager, Apache-2.0, 2.12.0 actionable=True
+32 1106 338 44	id=settings.licenses.package.google-sans-flex role=button label=Google Sans Flex, OFL-1.1 actionable=True
+32 1166 338 44	id=settings.licenses.package.haze role=button label=Haze, Apache-2.0, 2.3.0 actionable=True
+32 1226 338 44	id=settings.licenses.package.inter role=button label=Inter, OFL-1.1 actionable=True
+32 1286 338 44	id=settings.licenses.package.jetpack-compose role=button label=Jetpack Compose, Apache-2.0, 2026.12.00 actionable=True
+32 1346 338 44	id=settings.licenses.package.kotlin role=button label=Kotlin, Apache-2.0, 2.4.21 actionable=True
+32 1406 338 44	id=settings.licenses.package.kotlinx-coroutines role=button label=kotlinx.coroutines, Apache-2.0, 1.11.0 actionable=True
+32 1466 338 44	id=settings.licenses.package.kotlinx-serialization role=button label=kotlinx.serialization, Apache-2.0, 1.13.0 actionable=True
+32 1526 338 44	id=settings.licenses.package.material-symbols role=button label=Material Symbols, Apache-2.0 actionable=True
+32 1586 338 44	id=settings.licenses.package.okhttp role=button label=OkHttp, Apache-2.0, 5.5.1 actionable=True
+32 1646 338 44	id=settings.licenses.package.okio role=button label=Okio, Apache-2.0, 3.18.1 actionable=True
+32 1706 338 44	id=settings.licenses.package.protocol-buffers role=button label=Protocol Buffers, BSD-3-Clause actionable=True
+32 1766 338 44	id=settings.licenses.package.zxing role=button label=ZXing, Apache-2.0, 3.5.3 actionable=True
 169 71 63 25	role=staticText label=라이선스 heading=True
 16 62 44 44	id=BackButton role=button label=뒤로 actionable=True
 32 144 338 18	text=HealthLog lines=1
@@ -293,44 +303,46 @@
 32 471 100 14	text=Apache-2.0, 1.13.1 lines=1
 32 511 128 18	text=AndroidX Browser lines=1
 32 531 103 14	text=Apache-2.0, 1.10.0 lines=1
-32 571 104 18	text=AndroidX Core lines=1
-32 591 101 14	text=Apache-2.0, 1.17.0 lines=1
-32 631 140 18	text=AndroidX DataStore lines=1
-32 651 95 14	text=Apache-2.0, 1.1.7 lines=1
-32 691 119 18	text=AndroidX Glance lines=1
-32 711 99 14	text=Apache-2.0, 1.2.0 lines=1
-32 751 179 18	text=AndroidX Health Connect lines=1
-32 771 96 14	text=Apache-2.0, 1.1.0 lines=1
-32 811 133 18	text=AndroidX Lifecycle lines=1
-32 831 100 14	text=Apache-2.0, 2.11.1 lines=1
-32 871 158 18	text=AndroidX Navigation 3 lines=1
-32 891 99 14	text=Apache-2.0, 1.2.2 lines=1
-32 931 110 18	text=AndroidX Room lines=1
-32 951 101 14	text=Apache-2.0, 2.8.5 lines=1
-32 991 169 18	text=AndroidX WorkManager lines=1
-32 1011 105 14	text=Apache-2.0, 2.12.0 lines=1
-32 1051 122 18	text=Google Sans Flex lines=1
-32 1071 41 14	text=OFL-1.1 lines=1
-32 1111 36 18	text=Haze lines=1
-32 1131 101 14	text=Apache-2.0, 2.3.0 lines=1
-32 1171 33 18	text=Inter lines=1
-32 1191 41 14	text=OFL-1.1 lines=1
-32 1231 128 18	text=Jetpack Compose lines=1
-32 1251 135 14	text=Apache-2.0, 2026.12.00 lines=1
-32 1291 40 18	text=Kotlin lines=1
-32 1311 107 14	text=Apache-2.0, 2.4.21 lines=1
-32 1351 125 18	text=kotlinx.coroutines lines=1
-32 1371 101 14	text=Apache-2.0, 1.11.0 lines=1
-32 1411 135 18	text=kotlinx.serialization lines=1
-32 1431 103 14	text=Apache-2.0, 1.13.0 lines=1
-32 1471 122 18	text=Material Symbols lines=1
-32 1491 66 14	text=Apache-2.0 lines=1
-32 1531 50 18	text=OkHttp lines=1
-32 1551 97 14	text=Apache-2.0, 5.5.1 lines=1
-32 1591 32 18	text=Okio lines=1
-32 1611 102 14	text=Apache-2.0, 3.18.1 lines=1
-32 1651 114 18	text=Protocol Buffers lines=1
-32 1671 81 14	text=BSD-3-Clause lines=1
-32 1711 42 18	text=ZXing lines=1
-32 1731 101 14	text=Apache-2.0, 3.5.3 lines=1
+32 571 135 18	text=AndroidX CameraX lines=1
+32 591 99 14	text=Apache-2.0, 1.6.2 lines=1
+32 631 104 18	text=AndroidX Core lines=1
+32 651 101 14	text=Apache-2.0, 1.17.0 lines=1
+32 691 140 18	text=AndroidX DataStore lines=1
+32 711 95 14	text=Apache-2.0, 1.1.7 lines=1
+32 751 119 18	text=AndroidX Glance lines=1
+32 771 99 14	text=Apache-2.0, 1.2.0 lines=1
+32 811 179 18	text=AndroidX Health Connect lines=1
+32 831 96 14	text=Apache-2.0, 1.1.0 lines=1
+32 871 133 18	text=AndroidX Lifecycle lines=1
+32 891 100 14	text=Apache-2.0, 2.11.1 lines=1
+32 931 158 18	text=AndroidX Navigation 3 lines=1
+32 951 99 14	text=Apache-2.0, 1.2.2 lines=1
+32 991 110 18	text=AndroidX Room lines=1
+32 1011 101 14	text=Apache-2.0, 2.8.5 lines=1
+32 1051 169 18	text=AndroidX WorkManager lines=1
+32 1071 105 14	text=Apache-2.0, 2.12.0 lines=1
+32 1111 122 18	text=Google Sans Flex lines=1
+32 1131 41 14	text=OFL-1.1 lines=1
+32 1171 36 18	text=Haze lines=1
+32 1191 101 14	text=Apache-2.0, 2.3.0 lines=1
+32 1231 33 18	text=Inter lines=1
+32 1251 41 14	text=OFL-1.1 lines=1
+32 1291 128 18	text=Jetpack Compose lines=1
+32 1311 135 14	text=Apache-2.0, 2026.12.00 lines=1
+32 1351 40 18	text=Kotlin lines=1
+32 1371 107 14	text=Apache-2.0, 2.4.21 lines=1
+32 1411 125 18	text=kotlinx.coroutines lines=1
+32 1431 101 14	text=Apache-2.0, 1.11.0 lines=1
+32 1471 135 18	text=kotlinx.serialization lines=1
+32 1491 103 14	text=Apache-2.0, 1.13.0 lines=1
+32 1531 122 18	text=Material Symbols lines=1
+32 1551 66 14	text=Apache-2.0 lines=1
+32 1591 50 18	text=OkHttp lines=1
+32 1611 97 14	text=Apache-2.0, 5.5.1 lines=1
+32 1651 32 18	text=Okio lines=1
+32 1671 102 14	text=Apache-2.0, 3.18.1 lines=1
+32 1711 114 18	text=Protocol Buffers lines=1
+32 1731 81 14	text=BSD-3-Clause lines=1
+32 1771 42 18	text=ZXing lines=1
+32 1791 101 14	text=Apache-2.0, 3.5.3 lines=1
 169 71 63 25	text=라이선스 lines=1

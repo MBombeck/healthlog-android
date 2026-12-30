@@ -163,7 +163,7 @@ private fun SheetWindow(isClosing: Boolean, onClosed: () -> Unit, content: @Comp
             val total = with(density) { maxHeight.toPx() }
             val top = if (isCover) 0f else with(density) { statusBar.toPx() }
             val detents = host.size.detents
-            travel.lay(detents.associateWith { with(density) { it.top(total.toDp(), top.toDp()).toPx() } }, total)
+            travel.lay(detents.associateWith { with(density) { it.top(total.toDp(), top.toDp()).toPx() } }, total, top)
 
             LaunchedEffect(isClosing) {
                 if (isClosing) {
@@ -300,14 +300,27 @@ private class SheetTravel(private val catchable: Float) {
     fun place(detent: PresentationDetent): Float? = places[detent]
 
     /** 1 at any lower stop, 0 at [top], the full height. */
-    fun floating(top: Float): Float = ((offset - top) / 200f).coerceIn(0f, 1f)
+    fun floating(top: Float): Float = ((offset - top) / floatingRange).coerceIn(0f, 1f)
 
-    fun lay(places: Map<PresentationDetent, Float>, closed: Float) {
-        if (this.closed != closed) this.closed = closed
-        if (this.places != places) this.places = places
+    fun lay(places: Map<PresentationDetent, Float>, closed: Float, top: Float) {
+        val isSameWindow = this.closed == closed
+        if (!isSameWindow) this.closed = closed
+        if (this.places != places && !(isSameWindow && isLowerOnlyByWidth(places, top))) this.places = places
         // Not asked of the offset: this runs in the composition, and one that has read it is composed again with every step of the sheet.
         if (!isLaid) offset = closed
         isLaid = true
+    }
+
+    /**
+     * Up there the height of a sheet decides how wide it is, and the width how
+     * many lines its text needs. A sheet as high as its text that is wider now
+     * and needs a line less keeps its place: lower it would be narrower again,
+     * need the line again, and never come to rest.
+     */
+    private fun isLowerOnlyByWidth(places: Map<PresentationDetent, Float>, top: Float): Boolean {
+        val before = this.places.entries.singleOrNull()?.takeIf { it.key is PresentationDetent.Height } ?: return false
+        val after = places.entries.singleOrNull()?.takeIf { it.key is PresentationDetent.Height } ?: return false
+        return after.value > before.value && before.value - top < floatingRange
     }
 
     fun nearest(offset: Float): Float = places.values.minBy { abs(it - offset) }
@@ -353,6 +366,11 @@ private class SheetTravel(private val catchable: Float) {
             }
         }
         hold()
+    }
+
+    private companion object {
+        /** Pixels below the full height over which the gap around a sheet closes. */
+        const val floatingRange = 200f
     }
 }
 

@@ -179,6 +179,15 @@ class SyncWorkerTest {
         assertEquals("next", token())
         assertEquals(null, state.status.first().lastError)
     }
+
+    @Test
+    fun `a first import with a type Health Connect cannot read is not over`() = runBlocking {
+        host.syncStore.save("${state.pairingId()}/WeightRecord", TypeState(changesToken = "token"))
+        host.healthConnect = { healthConnect(emptyList(), broken = IllegalArgumentException("weight must not be negative")) }
+        serverWantsWeights()
+        run()
+        assertEquals(true, state.status.first().backfillPending)
+    }
 }
 
 /** The app around the sync, which has nothing to say here. */

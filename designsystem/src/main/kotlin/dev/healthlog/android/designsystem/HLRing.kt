@@ -31,19 +31,22 @@ object HLRing {
     const val strokeRatio = 0.085f
     val minStroke: Dp = 6.dp
 
+    /** The centre value's size as a share of the ring's side, here and in [HLScoreRing]. It grows with the ring, and the ring with the text where its caller scales it. */
+    const val valueRatio = 1f / 3
+
     /** How far the value may shrink before it is cut: "11/11" once broke at its slash instead. */
     const val valueMinimumScale = 0.6f
 
     /** The same for the caption, which grows with the text while the ring does not. */
     const val labelMinimumScale = 0.5f
 
-    /** The most the value takes of the inner diameter, however large the text is set. */
+    /** The most the value takes of the inner diameter. */
     const val valueFontCap = 0.42f
 
     /** The side less both halves of the stroke and a hair of air, so no digit touches it. */
     fun innerDiameter(side: Dp, stroke: Dp): Dp = (side - stroke * 2 - HLSpace.xs).coerceAtLeast(0.dp)
 
-    fun valueFontSize(side: Dp, stroke: Dp, scaledRatio: Float): Dp = minOf(side * scaledRatio, innerDiameter(side, stroke) * valueFontCap)
+    fun valueFontSize(side: Dp, stroke: Dp): Dp = minOf(side * valueRatio, innerDiameter(side, stroke) * valueFontCap)
 
     fun derivedStroke(side: Dp): Dp = maxOf(minStroke, side * strokeRatio)
 }
@@ -68,6 +71,7 @@ fun HLRing(
     val share = progress.coerceIn(0.0, 1.0)
     val stroke = lineWidth ?: HLRing.derivedStroke(side)
     val shown by animateFloatAsState(share.toFloat(), hlAnimation(tween(280, easing = EaseOut)), label = "ring")
+    val drawn = rememberDrawIn()
     val track = HLText.primary.opacity(HLChartGrid.lineOpacity)
     val spokenValue = value ?: localized("%lld percent", HLNumberFormat.percentValue(ofFraction = share))
     Box(
@@ -81,15 +85,15 @@ fun HLRing(
                 val width = stroke.toPx()
                 // `Circle().stroke` lies half outside its frame.
                 drawCircle(track, size.minDimension / 2, style = Stroke(width))
-                if (shown > 0) drawArc(tint, -90f, shown * 360, useCenter = false, topLeft = Offset.Zero, size = Size(size.minDimension, size.minDimension), style = Stroke(width, cap = StrokeCap.Round))
+                val filled = shown * drawn.value
+                if (filled > 0) drawArc(tint, -90f, filled * 360, useCenter = false, topLeft = Offset.Zero, size = Size(size.minDimension, size.minDimension), style = Stroke(width, cap = StrokeCap.Round))
             },
         contentAlignment = Alignment.Center,
     ) {
         Column(Modifier.widthIn(max = HLRing.innerDiameter(side, stroke)), Arrangement.spacedBy(HLSpace.xxs), Alignment.CenterHorizontally) {
             if (value != null) {
-                val ratio = scaledMetric(100.dp, relativeTo = Font.TextStyle.title) / 100.dp * 0.22f
                 HlNumericChange(value, fade = swiftUISnappy(duration = 0.25)) {
-                    Text(it, font = Font.hlMetric(HLRing.valueFontSize(side, stroke, ratio)).monospacedDigit(), foregroundStyle = HLText.primary, lineLimit = 1, minimumScaleFactor = HLRing.valueMinimumScale)
+                    Text(it, font = Font.hlMetric(HLRing.valueFontSize(side, stroke)).monospacedDigit(), foregroundStyle = HLText.primary, lineLimit = 1, minimumScaleFactor = HLRing.valueMinimumScale)
                 }
             }
             if (label != null) Text(label, HLTextRole.compactUnit, lineLimit = 1, minimumScaleFactor = HLRing.labelMinimumScale)

@@ -10,9 +10,11 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.saveable.rememberSaveableStateHolder
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.geometry.Rect
@@ -147,6 +149,35 @@ class ArrivalTest(private val variant: CaptureVariant) : ScreenCapture(variant) 
             Page {
                 Row(Modifier.testTag("one")) { if (shown > 0) HLSkeleton(height = 40.dp) }
                 Row(Modifier.fillMaxWidth().testTag("two")) { if (shown > 1) HLSkeleton(height = 40.dp) }
+            }
+        }
+    }
+
+    @Test
+    fun `a line and a ring are drawn once, and stand there when somebody comes back`() {
+        var isShown by mutableStateOf(false)
+        capture("motion-drawn", before = {
+            fun ink(tag: String) = picture().part(bounds(tag)).let { part -> (0 until part.width step 4).sumOf { x -> (0 until part.height step 4).count { y -> android.graphics.Color.red(part.getPixel(x, y)) < 140 } } }
+            frameByFrame {
+                runOnUiThread { isShown = true }
+                while (onAllNodesWithTag("line").fetchSemanticsNodes().isEmpty()) record(1) {}
+                val seen = record(45) { ink("line") to ink("ring") }
+                for (inks in listOf(seen.map { it.first }, seen.map { it.second })) {
+                    assertTrue("it grows: $inks", inks.first() < inks.last() / 3 && inks.zipWithNext().all { (a, b) -> b >= a - 1 } && inks.distinct().size > 6)
+                }
+                runOnUiThread { isShown = false }
+                record(3) {}
+                runOnUiThread { isShown = true }
+                while (onAllNodesWithTag("line").fetchSemanticsNodes().isEmpty()) record(1) {}
+                assertEquals("it stands there", seen.last(), ink("line") to ink("ring"))
+            }
+        }) {
+            Page {
+                val kept = rememberSaveableStateHolder()
+                if (isShown) kept.SaveableStateProvider("page") {
+                    Column(Modifier.testTag("line").size(300.dp, 80.dp)) { HLSparkline(listOf(3.0, 5.0, 4.0, 7.0, 6.0, 8.0), tint = HLText.primary) }
+                    Column(Modifier.testTag("ring").padding(8.dp)) { HLRing(0.8, side = 92.dp, value = "8/10", tint = HLText.primary) }
+                }
             }
         }
     }

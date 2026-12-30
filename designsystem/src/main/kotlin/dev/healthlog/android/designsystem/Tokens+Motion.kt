@@ -26,6 +26,9 @@ object HLMotion {
     const val progressDuration = 0.28
     fun <T> progress(): FiniteAnimationSpec<T> = tween(durationMillis = 280, easing = EaseOut)
 
+    /** A series or a ring that is seen for the first time. Not from iOS, where both stand there at once. */
+    fun <T> draw(): FiniteAnimationSpec<T> = tween(durationMillis = 600, easing = EaseOut)
+
     const val parallaxRate = 1.3f
     const val parallaxFadeDistance = 80f
     const val parallaxFadeFloor = 0.6f

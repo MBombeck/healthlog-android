@@ -346,6 +346,7 @@ silent	sharing-*	Button sharing.unified.result.share	shares a file through the p
 restless	insights-metric-sleep	designsystem.SheetWindow*	the sheet takes the height of its words, which come in while it opens
 restless	insights-*	screens.insights.sub.ScoreTimelineBars*	the sheet of the score grows to the full width while it opens, and the chart and the period bar measure themselves anew with it
 restless	insights-*	designsystem.HLChart*	the sheet of the score grows to the full width while it opens, and the chart and the period bar measure themselves anew with it
+restless	insights-*	designsystem.rememberDrawIn*	stands in the chart and runs whenever that is composed, see designsystem.HLChart*; it draws nothing and keeps its one value
 restless	insights-*	designsystem.hlChartScrub*	the sheet of the score grows to the full width while it opens, and the chart and the period bar measure themselves anew with it
 restless	insights-*	designsystem.HLGlassPeriodSegments*	the sheet of the score grows to the full width while it opens, and the chart and the period bar measure themselves anew with it
 unseen	shell-shared-file	the rest of the screen	the file another app shared is taken once, and the second walk waits for it; documents-upload touches the same controls

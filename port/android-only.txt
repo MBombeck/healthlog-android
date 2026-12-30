@@ -34,6 +34,7 @@ designsystem/src/main/**/ChartPath.kt: the line of LineMark
 designsystem/src/main/**/DatePicker.kt: DatePicker
 designsystem/src/main/**/DeviceClock.kt: the 24-hour switch of the phone
 designsystem/src/main/**/Divider.kt: Divider
+designsystem/src/main/**/DrawIn.kt: a series or a ring is drawn once when it is first seen; on iOS it stands there at once
 designsystem/src/main/**/DynamicTypeSize.kt: DynamicTypeSize
 designsystem/src/main/**/Gestures.kt: gestures a control of SwiftUI has on its own
 designsystem/src/main/**/HLAppearance.kt: ColorScheme and the system colours

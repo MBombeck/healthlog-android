@@ -15,7 +15,7 @@
 16 460 370 180	id=visits.detail.questions role=other
 32 468 338 44	id=visits.questions.row role=button label=Darf ich wieder laufen? actionable=True selected=True
 32 528 338 44	id=visits.questions.row role=button label=Wie lange noch die Schiene, auch nachts? actionable=True
-32 600 338 20	id=visits.questions.add role=textField label=Add a question actionable=True
+32 601 338 18	id=visits.questions.add role=textField label=Add a question actionable=True
 32 672 338 18	role=staticText label=Related heading=True
 32 710 338 44	id=related.row.document role=button label=Document, Befund Knie, Nov 12, 2026 actionable=True
 32 770 338 44	id=related.row.conditionEpisode role=button label=Condition, Kniebeschwerden actionable=True
@@ -43,8 +43,8 @@
 16 432 370 20	text=Questions for the visit lines=1
 68 481 163 18	text=Darf ich wieder laufen? lines=1
 68 541 296 18	text=Wie lange noch die Schiene, auch nachts? lines=1
-32 600 338 20	lines=1
-32 600 338 20	text=Add a question lines=1
+32 601 338 18	lines=1
+32 601 338 18	text=Add a question lines=1
 32 672 338 18	text=Related lines=1
 70 715 86 18	text=Befund Knie lines=1
 70 735 75 14	text=Nov 12, 2026 lines=1
@@ -68,7 +68,7 @@
 16 312 370 204	id=visits.detail.questions role=other
 32 320 338 44	id=visits.questions.row role=button label=Darf ich wieder laufen? actionable=True selected=True
 32 380 338 68	id=visits.questions.row role=button label=Wie lange noch die Schiene, auch nachts? actionable=True
-32 469 338 35	id=visits.questions.add role=textField label=Frage hinzufügen actionable=True
+32 470 338 32	id=visits.questions.add role=textField label=Frage hinzufügen actionable=True
 32 548 121 32	role=staticText label=Verknüpft heading=True
 32 601 338 100	id=related.row.document role=button label=Dokument, Befund Knie, 12. Nov. 2026 actionable=True
 32 717 338 71	id=related.row.conditionEpisode role=button label=Erkrankung, Kniebeschwerden actionable=True
@@ -96,8 +96,8 @@
 16 269 370 35	text=Fragen für den Termin lines=1
 84 326 276 32	text=Darf ich wieder laufen? lines=1
 84 380 286 68	text=Wie lange noch die Schiene, auch nachts? lines=2
-32 469 338 35	lines=1
-32 469 338 35	text=Frage hinzufügen lines=1
+32 470 338 32	lines=1
+32 470 338 32	text=Frage hinzufügen lines=1
 32 548 121 32	text=Verknüpft lines=1
 32 638 147 32	text=Befund Knie lines=1
 32 672 140 29	text=12. Nov. 2026 lines=1
@@ -121,7 +121,7 @@
 16 460 370 180	id=visits.detail.questions role=other
 32 468 338 44	id=visits.questions.row role=button label=Darf ich wieder laufen? actionable=True selected=True
 32 528 338 44	id=visits.questions.row role=button label=Wie lange noch die Schiene, auch nachts? actionable=True
-32 600 338 20	id=visits.questions.add role=textField label=Frage hinzufügen actionable=True
+32 601 338 18	id=visits.questions.add role=textField label=Frage hinzufügen actionable=True
 32 672 338 18	role=staticText label=Verknüpft heading=True
 32 710 338 44	id=related.row.document role=button label=Dokument, Befund Knie, 12. Nov. 2026 actionable=True
 32 770 338 44	id=related.row.conditionEpisode role=button label=Erkrankung, Kniebeschwerden actionable=True
@@ -149,8 +149,8 @@
 16 432 370 20	text=Fragen für den Termin lines=1
 68 481 163 18	text=Darf ich wieder laufen? lines=1
 68 541 296 18	text=Wie lange noch die Schiene, auch nachts? lines=1
-32 600 338 20	lines=1
-32 600 338 20	text=Frage hinzufügen lines=1
+32 601 338 18	lines=1
+32 601 338 18	text=Frage hinzufügen lines=1
 32 672 338 18	text=Verknüpft lines=1
 70 715 86 18	text=Befund Knie lines=1
 70 735 78 14	text=12. Nov. 2026 lines=1
@@ -174,7 +174,7 @@
 16 456 370 180	id=visits.detail.questions role=other
 32 464 338 44	id=visits.questions.row role=button label=Darf ich wieder laufen? actionable=True selected=True
 32 524 338 44	id=visits.questions.row role=button label=Wie lange noch die Schiene, auch nachts? actionable=True
-32 593 338 25	id=visits.questions.add role=textField label=질문 추가 actionable=True
+32 595 338 22	id=visits.questions.add role=textField label=질문 추가 actionable=True
 32 668 338 22	role=staticText label=관련 항목 heading=True
 32 710 338 44	id=related.row.document role=button label=문서, Befund Knie, 2026년 11월 12일 actionable=True
 32 770 338 44	id=related.row.conditionEpisode role=button label=질환, Kniebeschwerden actionable=True
@@ -202,8 +202,8 @@
 16 423 370 25	text=진료 때 물어볼 것 lines=1
 68 477 163 18	text=Darf ich wieder laufen? lines=1
 68 537 296 18	text=Wie lange noch die Schiene, auch nachts? lines=1
-32 593 338 25	lines=1
-32 593 338 25	text=질문 추가 lines=1
+32 595 338 22	lines=1
+32 595 338 22	text=질문 추가 lines=1
 32 668 338 22	text=관련 항목 lines=1
 70 713 86 18	text=Befund Knie lines=1
 70 733 92 18	text=2026년 11월 12일 lines=1

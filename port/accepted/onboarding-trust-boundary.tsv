@@ -1,24 +1,26 @@
 # englishDark
-20 86 149 33	role=staticText label=Your server
-20 127 350 20	role=staticText label=Enter the address where your HealthLog runs.
-32 180 46 14	role=staticText label=Address
-44 214 314 20	id=onboarding.serverCustom role=textField label=e.g. myserver.example.com value=https://health.example.org actionable=True
-32 254 338 30	role=staticText label=https:// is added automatically. Self-signed certificates are currently not supported.
-16 313 370 44	id=onboarding.serverURLAccessHeaders role=button label=Advanced value=Collapsed actionable=True
-20 405 362 56	id=onboarding.serverURLContinue role=button label=Continue actionable=True
+20 86 181 41	role=staticText label=Your server heading=True
+20 135 350 20	role=staticText label=Enter the address where your HealthLog runs.
+32 187 46 14	role=staticText label=Address
+44 221 314 20	id=onboarding.serverCustom role=textField label=e.g. myserver.example.com value=https://health.example.org actionable=True
+32 262 338 30	role=staticText label=https:// is added automatically. Install your own certificate authority in the Android settings first.
+16 320 370 44	id=onboarding.serverurl.link role=button label=Paste link or scan QR code value=Collapsed actionable=True
+16 376 370 44	id=onboarding.serverURLAccessHeaders role=button label=Advanced value=Collapsed actionable=True
+20 468 362 56	id=onboarding.serverURLContinue role=button label=Continue actionable=True
 70 460 191 26	role=staticText label=Self-hosted server
 28 505 346 64	role=staticText label=Your health data is stored on your HealthLog server. Only connect if you trust the person who runs it.
 44 602 85 14	role=staticText label=Server address
 44 620 186 20	id=onboarding.trustboundary.host role=staticText label=health.example.org
 28 738 346 56	id=onboarding.trustboundary.confirm role=button label=Understood, continue actionable=True
 28 802 346 44	id=onboarding.trustboundary.cancel role=button label=Cancel actionable=True
-20 86 149 33	text=Your server lines=1
-20 127 350 20	text=Enter the address where your HealthLog runs. lines=1
-32 180 46 14	text=Address lines=1
-44 214 314 20	text=https://health.example.org lines=1
-32 254 338 30	text=https:// is added automatically. Self-signed certificates are currently not supported. lines=2
-155 326 73 18	text=Advanced lines=1
-143 421 84 24	text=Continue lines=1
+20 86 181 41	text=Your server lines=1
+20 135 350 20	text=Enter the address where your HealthLog runs. lines=1
+32 187 46 14	text=Address lines=1
+44 221 314 20	text=https://health.example.org lines=1
+32 262 338 30	text=https:// is added automatically. Install your own certificate authority in the Android settings first. lines=2
+97 333 190 18	text=Paste link or scan QR code lines=1
+155 389 73 18	text=Advanced lines=1
+143 484 84 24	text=Continue lines=1
 70 460 191 26	text=Self-hosted server lines=1
 28 505 346 64	text=Your health data is stored on your HealthLog server. Only connect if you trust the person who runs it. lines=3
 44 602 85 14	text=Server address lines=1
@@ -26,26 +28,28 @@
 116 754 199 24	text=Understood, continue lines=1
 176 815 50 18	text=Cancel lines=1
 # germanLargestFont
-20 86 201 45	role=staticText label=Dein Server
-20 139 362 72	role=staticText label=Gib die Adresse ein, unter der dein HealthLog läuft.
-32 243 84 29	role=staticText label=Adresse
-44 292 314 35	id=onboarding.serverCustom role=textField label=z.B. meinserver.example.com value=https://health.example.org actionable=True
-32 346 338 93	role=staticText label=https:// wird automatisch ergänzt. Self-Signed-Zertifikate aktuell nicht unterstützt.
-16 467 370 44	id=onboarding.serverURLAccessHeaders role=button label=Erweitert value=Eingeklappt actionable=True
-20 559 362 56	id=onboarding.serverURLContinue role=button label=Weiter actionable=True
+20 86 222 50	role=staticText label=Dein Server heading=True
+20 144 362 72	role=staticText label=Gib die Adresse ein, unter der dein HealthLog läuft.
+32 248 84 29	role=staticText label=Adresse
+44 297 314 35	id=onboarding.serverCustom role=textField label=z.B. meinserver.example.com value=https://health.example.org actionable=True
+32 351 338 125	role=staticText label=https:// wird automatisch ergänzt. Installiere eine eigene Zertifizierungsstelle vorher in den Android-Einstellungen.
+16 504 370 68	id=onboarding.serverurl.link role=button label=Link einfügen oder QR-Code scannen value=Eingeklappt actionable=True
+16 584 370 44	id=onboarding.serverURLAccessHeaders role=button label=Erweitert value=Eingeklappt actionable=True
+20 676 362 56	id=onboarding.serverURLContinue role=button label=Weiter actionable=True
 70 457 304 86	role=staticText label=Selbstgehosteter Server
 28 559 346 223	role=staticText label=Deine Gesundheitsdaten werden auf deinem HealthLog-Server gespeichert. Verbinde dich nur, wenn du der Person vertraust, die ihn betreibt.
 44 814 160 29	role=staticText label=Server-Adresse
 44 847 312 34	id=onboarding.trustboundary.host role=staticText label=health.example.org
 28 738 346 56	id=onboarding.trustboundary.confirm role=button label=Verstanden, weiter actionable=True
 28 802 346 44	id=onboarding.trustboundary.cancel role=button label=Abbrechen actionable=True
-20 86 201 45	text=Dein Server lines=1
-20 139 362 72	text=Gib die Adresse ein, unter der dein HealthLog läuft. lines=2
-32 243 84 29	text=Adresse lines=1
-44 292 314 35	text=https://health.example.org lines=1
-32 346 338 93	text=https:// wird automatisch ergänzt. Self-Signed-Zertifikate aktuell nicht unterstützt. lines=3
-129 473 112 32	text=Erweitert lines=1
-127 567 100 41	text=Weiter lines=1
+20 86 222 50	text=Dein Server lines=1
+20 144 362 72	text=Gib die Adresse ein, unter der dein HealthLog läuft. lines=2
+32 248 84 29	text=Adresse lines=1
+44 297 314 35	text=https://health.example.org lines=1
+32 351 338 125	text=https:// wird automatisch ergänzt. Installiere eine eigene Zertifizierungsstelle vorher in den Android-Einstellungen. lines=4
+16 504 338 68	text=Link einfügen oder QR-Code scannen lines=2
+129 590 112 32	text=Erweitert lines=1
+127 684 100 41	text=Weiter lines=1
 70 457 304 86	text=Selbstgehosteter Server lines=2
 28 559 346 223	text=Deine Gesundheitsdaten werden auf deinem HealthLog-Server gespeichert. Verbinde dich nur, wenn du der Person vertraust, die ihn betreibt. lines=6
 44 814 160 29	text=Server-Adresse lines=1
@@ -53,26 +57,28 @@
 57 746 288 41	text=Verstanden, weiter lines=1
 133 808 135 32	text=Abbrechen lines=1
 # germanLight
-20 86 151 33	role=staticText label=Dein Server
-20 127 362 42	role=staticText label=Gib die Adresse ein, unter der dein HealthLog läuft.
-32 202 46 14	role=staticText label=Adresse
-44 236 314 20	id=onboarding.serverCustom role=textField label=z.B. meinserver.example.com value=https://health.example.org actionable=True
-32 276 338 30	role=staticText label=https:// wird automatisch ergänzt. Self-Signed-Zertifikate aktuell nicht unterstützt.
-16 335 370 44	id=onboarding.serverURLAccessHeaders role=button label=Erweitert value=Eingeklappt actionable=True
-20 427 362 56	id=onboarding.serverURLContinue role=button label=Weiter actionable=True
+20 86 184 41	role=staticText label=Dein Server heading=True
+20 135 362 42	role=staticText label=Gib die Adresse ein, unter der dein HealthLog läuft.
+32 209 46 14	role=staticText label=Adresse
+44 243 314 20	id=onboarding.serverCustom role=textField label=z.B. meinserver.example.com value=https://health.example.org actionable=True
+32 284 338 30	role=staticText label=https:// wird automatisch ergänzt. Installiere eine eigene Zertifizierungsstelle vorher in den Android-Einstellungen.
+16 342 370 44	id=onboarding.serverurl.link role=button label=Link einfügen oder QR-Code scannen value=Eingeklappt actionable=True
+16 398 370 44	id=onboarding.serverURLAccessHeaders role=button label=Erweitert value=Eingeklappt actionable=True
+20 490 362 56	id=onboarding.serverURLContinue role=button label=Weiter actionable=True
 70 460 250 26	role=staticText label=Selbstgehosteter Server
 28 505 346 86	role=staticText label=Deine Gesundheitsdaten werden auf deinem HealthLog-Server gespeichert. Verbinde dich nur, wenn du der Person vertraust, die ihn betreibt.
 44 624 87 14	role=staticText label=Server-Adresse
 44 642 186 20	id=onboarding.trustboundary.host role=staticText label=health.example.org
 28 738 346 56	id=onboarding.trustboundary.confirm role=button label=Verstanden, weiter actionable=True
 28 802 346 44	id=onboarding.trustboundary.cancel role=button label=Abbrechen actionable=True
-20 86 151 33	text=Dein Server lines=1
-20 127 362 42	text=Gib die Adresse ein, unter der dein HealthLog läuft. lines=2
-32 202 46 14	text=Adresse lines=1
-44 236 314 20	text=https://health.example.org lines=1
-32 276 338 30	text=https:// wird automatisch ergänzt. Self-Signed-Zertifikate aktuell nicht unterstützt. lines=2
-159 348 65 18	text=Erweitert lines=1
-155 443 60 24	text=Weiter lines=1
+20 86 184 41	text=Dein Server lines=1
+20 135 362 42	text=Gib die Adresse ein, unter der dein HealthLog läuft. lines=2
+32 209 46 14	text=Adresse lines=1
+44 243 314 20	text=https://health.example.org lines=1
+32 284 338 30	text=https:// wird automatisch ergänzt. Installiere eine eigene Zertifizierungsstelle vorher in den Android-Einstellungen. lines=2
+58 355 268 18	text=Link einfügen oder QR-Code scannen lines=1
+159 411 65 18	text=Erweitert lines=1
+155 506 60 24	text=Weiter lines=1
 70 460 250 26	text=Selbstgehosteter Server lines=1
 28 505 346 86	text=Deine Gesundheitsdaten werden auf deinem HealthLog-Server gespeichert. Verbinde dich nur, wenn du der Person vertraust, die ihn betreibt. lines=4
 44 624 87 14	text=Server-Adresse lines=1
@@ -80,26 +86,28 @@
 129 754 173 24	text=Verstanden, weiter lines=1
 162 815 79 18	text=Abbrechen lines=1
 # koreanLight
-20 86 85 41	role=staticText label=내 서버
-20 135 318 25	role=staticText label=내 HealthLog가 실행되는 주소를 입력하세요.
-32 192 23 18	role=staticText label=주소
-44 230 314 20	id=onboarding.serverCustom role=textField label=예: myserver.example.com value=https://health.example.org actionable=True
-32 271 338 34	role=staticText label=https://는 자동으로 붙어요. 자체 서명 인증서는 현재 지원하지 않아요.
-16 333 370 44	id=onboarding.serverURLAccessHeaders role=button label=고급 value=접힘 actionable=True
-20 425 362 56	id=onboarding.serverURLContinue role=button label=계속 actionable=True
+20 86 103 50	role=staticText label=내 서버 heading=True
+20 144 318 25	role=staticText label=내 HealthLog가 실행되는 주소를 입력하세요.
+32 201 23 18	role=staticText label=주소
+44 239 314 20	id=onboarding.serverCustom role=textField label=예: myserver.example.com value=https://health.example.org actionable=True
+32 280 338 34	role=staticText label=https://는 자동으로 붙어요. 자체 인증 기관을 쓴다면 먼저 Android 설정에서 설치하세요.
+16 342 370 44	id=onboarding.serverurl.link role=button label=링크 붙여넣기 또는 QR 코드 스캔 value=접힘 actionable=True
+16 398 370 44	id=onboarding.serverURLAccessHeaders role=button label=고급 value=접힘 actionable=True
+20 490 362 56	id=onboarding.serverURLContinue role=button label=계속 actionable=True
 70 457 154 33	role=staticText label=자체 호스팅 서버
 28 506 346 47	role=staticText label=건강 데이터는 내 HealthLog 서버에 저장돼요. 서버를 운영하는 사람을 믿을 때만 연결하세요.
 44 585 48 18	role=staticText label=서버 주소
 44 607 186 20	id=onboarding.trustboundary.host role=staticText label=health.example.org
 28 738 346 56	id=onboarding.trustboundary.confirm role=button label=이해했어요, 계속 actionable=True
 28 802 346 44	id=onboarding.trustboundary.cancel role=button label=취소 actionable=True
-20 86 85 41	text=내 서버 lines=1
-20 135 318 25	text=내 HealthLog가 실행되는 주소를 입력하세요. lines=1
-32 192 23 18	text=주소 lines=1
-44 230 314 20	text=https://health.example.org lines=1
-32 271 338 34	text=https://는 자동으로 붙어요. 자체 서명 인증서는 현재 지원하지 않아요. lines=2
-178 344 28 22	text=고급 lines=1
-167 438 37 30	text=계속 lines=1
+20 86 103 50	text=내 서버 lines=1
+20 144 318 25	text=내 HealthLog가 실행되는 주소를 입력하세요. lines=1
+32 201 23 18	text=주소 lines=1
+44 239 314 20	text=https://health.example.org lines=1
+32 280 338 34	text=https://는 자동으로 붙어요. 자체 인증 기관을 쓴다면 먼저 Android 설정에서 설치하세요. lines=2
+89 353 206 22	text=링크 붙여넣기 또는 QR 코드 스캔 lines=1
+178 409 28 22	text=고급 lines=1
+167 503 37 30	text=계속 lines=1
 70 457 154 33	text=자체 호스팅 서버 lines=1
 28 506 346 47	text=건강 데이터는 내 HealthLog 서버에 저장돼요. 서버를 운영하는 사람을 믿을 때만 연결하세요. lines=2
 44 585 48 18	text=서버 주소 lines=1

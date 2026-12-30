@@ -1,27 +1,27 @@
 # englishDark
 16 136 370 20	role=staticText label=Choose a check-in heading=True
-191 230 20 20	role=progressIndicator label=Score trend
+32 176 338 140	role=other label=Loading
 134 74 135 20	role=staticText label=Mental wellbeing heading=True
 16 62 44 44	id=BackButton role=button label=Back actionable=True
 16 136 370 20	text=Choose a check-in lines=1
 134 74 135 20	text=Mental wellbeing lines=1
 # germanLargestFont
 16 136 370 35	role=staticText label=Check-in auswählen heading=True
-191 245 20 20	role=progressIndicator label=Punkteverlauf
+32 191 338 140	role=other label=Wird geladen
 101 74 201 20	role=staticText label=Seelisches Wohlbefinden heading=True
 16 62 44 44	id=BackButton role=button label=Zurück actionable=True
 16 136 370 35	text=Check-in auswählen lines=1
 101 74 201 20	text=Seelisches Wohlbefinden lines=1
 # germanLight
 16 136 370 20	role=staticText label=Check-in auswählen heading=True
-191 230 20 20	role=progressIndicator label=Punkteverlauf
+32 176 338 140	role=other label=Wird geladen
 101 74 201 20	role=staticText label=Seelisches Wohlbefinden heading=True
 16 62 44 44	id=BackButton role=button label=Zurück actionable=True
 16 136 370 20	text=Check-in auswählen lines=1
 101 74 201 20	text=Seelisches Wohlbefinden lines=1
 # koreanLight
 16 136 370 25	role=staticText label=점검을 선택하세요 heading=True
-191 235 20 20	role=progressIndicator label=점수 추이
+32 181 338 140	role=other label=불러오는 중
 167 71 67 25	role=staticText label=정신 건강 heading=True
 16 62 44 44	id=BackButton role=button label=뒤로 actionable=True
 16 136 370 25	text=점검을 선택하세요 lines=1

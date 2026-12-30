@@ -1,163 +1,163 @@
 # englishDark
-20 130 353 33	role=staticText label=Connect to Health Connect
-20 175 362 42	role=staticText label=HealthLog reads values from Health Connect. You stay in control per data type.
-32 249 338 44	role=staticText label=Body temperature, Read
-32 305 338 44	role=staticText label=Blood pressure, Read
-32 361 338 44	role=staticText label=Oxygen saturation, Read
-32 417 338 44	role=staticText label=Weight & body fat, Read
-32 473 338 44	role=staticText label=Blood glucose, Read
-32 529 338 44	role=staticText label=Pulse (HR + resting HR + HRV + VO2 Max), Read
-32 585 338 44	role=staticText label=Steps, energy, distance, floors, Read
-32 641 338 44	role=staticText label=Sleep (all stages), Read
-32 697 338 44	role=staticText label=Nutrition and hydration, Read
-32 789 338 50	role=staticText label=How far back should values go?, Only counts for the first time. New values arrive on their own afterwards.
-32 848 98 20	id=backfillWindowPicker role=button label=Values from value=Everything actionable=True
+20 130 362 82	role=staticText label=Connect to Health Connect heading=True
+20 223 362 42	role=staticText label=HealthLog reads values from Health Connect. You stay in control per data type.
+32 298 338 44	role=staticText label=Body temperature, Read
+32 354 338 44	role=staticText label=Blood pressure, Read
+32 410 338 44	role=staticText label=Oxygen saturation, Read
+32 466 338 44	role=staticText label=Weight & body fat, Read
+32 522 338 44	role=staticText label=Blood glucose, Read
+32 578 338 44	role=staticText label=Pulse (HR + resting HR + HRV + VO2 Max), Read
+32 634 338 44	role=staticText label=Steps, energy, distance, floors, Read
+32 690 338 44	role=staticText label=Sleep (all stages), Read
+32 746 338 44	role=staticText label=Nutrition and hydration, Read
+32 838 338 50	role=staticText label=How far back should values go?, Only counts for the first time. New values arrive on their own afterwards.
+32 896 98 20	id=backfillWindowPicker role=button label=Values from value=Everything actionable=True
 16 724 370 56	id=onboarding.healthKit.connect role=button label=Connect to Health Connect actionable=True
 16 788 370 44	id=onboarding.healthKit.skip role=button label=Later actionable=True
-20 130 353 33	text=Connect to Health Connect lines=1
-20 175 362 42	text=HealthLog reads values from Health Connect. You stay in control per data type. lines=2
-70 254 127 18	text=Body temperature lines=1
-70 274 29 14	text=Read lines=1
-70 310 106 18	text=Blood pressure lines=1
-70 330 29 14	text=Read lines=1
-70 366 129 18	text=Oxygen saturation lines=1
-70 386 29 14	text=Read lines=1
-70 422 126 18	text=Weight & body fat lines=1
-70 442 29 14	text=Read lines=1
-70 478 100 18	text=Blood glucose lines=1
-70 498 29 14	text=Read lines=1
-70 534 294 18	text=Pulse (HR + resting HR + HRV + VO2 Max) lines=1
-70 554 29 14	text=Read lines=1
-70 590 214 18	text=Steps, energy, distance, floors lines=1
-70 610 29 14	text=Read lines=1
-70 646 122 18	text=Sleep (all stages) lines=1
-70 666 29 14	text=Read lines=1
-70 702 161 18	text=Nutrition and hydration lines=1
-70 722 29 14	text=Read lines=1
-70 789 224 18	text=How far back should values go? lines=1
-70 809 300 30	text=Only counts for the first time. New values arrive on their own afterwards. lines=2
-32 848 82 20	text=Everything lines=1
+20 130 362 82	text=Connect to Health Connect lines=2
+20 223 362 42	text=HealthLog reads values from Health Connect. You stay in control per data type. lines=2
+70 303 127 18	text=Body temperature lines=1
+70 323 29 14	text=Read lines=1
+70 359 106 18	text=Blood pressure lines=1
+70 379 29 14	text=Read lines=1
+70 415 129 18	text=Oxygen saturation lines=1
+70 435 29 14	text=Read lines=1
+70 471 126 18	text=Weight & body fat lines=1
+70 491 29 14	text=Read lines=1
+70 527 100 18	text=Blood glucose lines=1
+70 547 29 14	text=Read lines=1
+70 583 294 18	text=Pulse (HR + resting HR + HRV + VO2 Max) lines=1
+70 603 29 14	text=Read lines=1
+70 639 214 18	text=Steps, energy, distance, floors lines=1
+70 659 29 14	text=Read lines=1
+70 695 122 18	text=Sleep (all stages) lines=1
+70 715 29 14	text=Read lines=1
+70 751 161 18	text=Nutrition and hydration lines=1
+70 771 29 14	text=Read lines=1
+70 838 224 18	text=How far back should values go? lines=1
+70 858 300 30	text=Only counts for the first time. New values arrive on their own afterwards. lines=2
+32 896 82 20	text=Everything lines=1
 88 740 249 24	text=Connect to Health Connect lines=1
 183 801 37 18	text=Later lines=1
 # germanLargestFont
-20 130 362 90	role=staticText label=Mit Health Connect verbinden
-20 232 362 110	role=staticText label=HealthLog liest Werte aus Health Connect. Du behältst die Kontrolle pro Datentyp.
-32 374 338 102	role=staticText label=Körpertemperatur, Lesen
-32 487 338 100	role=staticText label=Blutdruck, Lesen
-32 599 338 98	role=staticText label=Sauerstoffsättigung, Lesen
-32 709 338 101	role=staticText label=Gewicht & Körperfett, Lesen
-32 822 338 99	role=staticText label=Blutzucker, Lesen
-32 933 338 133	role=staticText label=Puls (HR + Ruhe-HR + HRV + VO2 Max), Lesen
-32 1077 338 140	role=staticText label=Schritte, Energie, Distanz, Stockwerke, Lesen
-32 1229 338 95	role=staticText label=Schlaf (alle Phasen), Lesen
-32 1336 338 103	role=staticText label=Ernährung und Flüssigkeit, Lesen
-32 1487 338 163	role=staticText label=Wie weit zurück sollen Werte kommen?, Gilt nur für das erste Mal. Neue Werte kommen danach von selbst.
-32 1658 233 35	id=backfillWindowPicker role=button label=Werte ab value=Alles seit Beginn actionable=True
+20 130 362 150	role=staticText label=Mit Health Connect verbinden heading=True
+20 292 362 110	role=staticText label=HealthLog liest Werte aus Health Connect. Du behältst die Kontrolle pro Datentyp.
+32 434 338 102	role=staticText label=Körpertemperatur, Lesen
+32 548 338 100	role=staticText label=Blutdruck, Lesen
+32 660 338 98	role=staticText label=Sauerstoffsättigung, Lesen
+32 769 338 101	role=staticText label=Gewicht & Körperfett, Lesen
+32 882 338 99	role=staticText label=Blutzucker, Lesen
+32 993 338 133	role=staticText label=Puls (HR + Ruhe-HR + HRV + VO2 Max), Lesen
+32 1138 338 140	role=staticText label=Schritte, Energie, Distanz, Stockwerke, Lesen
+32 1289 338 95	role=staticText label=Schlaf (alle Phasen), Lesen
+32 1396 338 103	role=staticText label=Ernährung und Flüssigkeit, Lesen
+32 1547 338 163	role=staticText label=Wie weit zurück sollen Werte kommen?, Gilt nur für das erste Mal. Neue Werte kommen danach von selbst.
+32 1718 233 35	id=backfillWindowPicker role=button label=Werte ab value=Alles seit Beginn actionable=True
 16 724 370 56	id=onboarding.healthKit.connect role=button label=Mit Health Connect verbinden actionable=True
 16 788 370 44	id=onboarding.healthKit.skip role=button label=Später actionable=True
-20 130 362 90	text=Mit Health Connect verbinden lines=2
-20 232 362 110	text=HealthLog liest Werte aus Health Connect. Du behältst die Kontrolle pro Datentyp. lines=3
-32 412 213 32	text=Körpertemperatur lines=1
-32 447 63 29	text=Lesen lines=1
-32 524 116 32	text=Blutdruck lines=1
-32 559 63 29	text=Lesen lines=1
-32 634 235 32	text=Sauerstoffsättigung lines=1
-32 668 63 29	text=Lesen lines=1
-32 747 249 32	text=Gewicht & Körperfett lines=1
-32 781 63 29	text=Lesen lines=1
-32 858 128 32	text=Blutzucker lines=1
-32 892 63 29	text=Lesen lines=1
-32 966 338 68	text=Puls (HR + Ruhe-HR + HRV + VO2 Max) lines=2
-32 1037 63 29	text=Lesen lines=1
-32 1118 338 68	text=Schritte, Energie, Distanz, Stockwerke lines=2
-32 1188 63 29	text=Lesen lines=1
-32 1261 236 32	text=Schlaf (alle Phasen) lines=1
-32 1295 63 29	text=Lesen lines=1
-32 1376 311 32	text=Ernährung und Flüssigkeit lines=1
-32 1410 63 29	text=Lesen lines=1
-91 1487 279 68	text=Wie weit zurück sollen Werte kommen? lines=2
-91 1557 279 93	text=Gilt nur für das erste Mal. Neue Werte kommen danach von selbst. lines=3
-32 1658 205 35	text=Alles seit Beginn lines=1
+20 130 362 150	text=Mit Health Connect verbinden lines=3
+20 292 362 110	text=HealthLog liest Werte aus Health Connect. Du behältst die Kontrolle pro Datentyp. lines=3
+32 473 213 32	text=Körpertemperatur lines=1
+32 507 63 29	text=Lesen lines=1
+32 585 116 32	text=Blutdruck lines=1
+32 619 63 29	text=Lesen lines=1
+32 694 235 32	text=Sauerstoffsättigung lines=1
+32 729 63 29	text=Lesen lines=1
+32 807 249 32	text=Gewicht & Körperfett lines=1
+32 841 63 29	text=Lesen lines=1
+32 918 128 32	text=Blutzucker lines=1
+32 952 63 29	text=Lesen lines=1
+32 1027 338 68	text=Puls (HR + Ruhe-HR + HRV + VO2 Max) lines=2
+32 1097 63 29	text=Lesen lines=1
+32 1178 338 68	text=Schritte, Energie, Distanz, Stockwerke lines=2
+32 1249 63 29	text=Lesen lines=1
+32 1321 236 32	text=Schlaf (alle Phasen) lines=1
+32 1355 63 29	text=Lesen lines=1
+32 1436 311 32	text=Ernährung und Flüssigkeit lines=1
+32 1471 63 29	text=Lesen lines=1
+91 1547 279 68	text=Wie weit zurück sollen Werte kommen? lines=2
+91 1618 279 93	text=Gilt nur für das erste Mal. Neue Werte kommen danach von selbst. lines=3
+32 1718 205 35	text=Alles seit Beginn lines=1
 160 794 81 32	text=Später lines=1
 # germanLight
-20 130 362 67	role=staticText label=Mit Health Connect verbinden
-20 209 362 42	role=staticText label=HealthLog liest Werte aus Health Connect. Du behältst die Kontrolle pro Datentyp.
-32 283 338 44	role=staticText label=Körpertemperatur, Lesen
-32 339 338 44	role=staticText label=Blutdruck, Lesen
-32 395 338 44	role=staticText label=Sauerstoffsättigung, Lesen
-32 451 338 44	role=staticText label=Gewicht & Körperfett, Lesen
-32 507 338 44	role=staticText label=Blutzucker, Lesen
-32 563 338 44	role=staticText label=Puls (HR + Ruhe-HR + HRV + VO2 Max), Lesen
-32 619 338 44	role=staticText label=Schritte, Energie, Distanz, Stockwerke, Lesen
-32 675 338 44	role=staticText label=Schlaf (alle Phasen), Lesen
-32 731 338 44	role=staticText label=Ernährung und Flüssigkeit, Lesen
-32 823 338 50	role=staticText label=Wie weit zurück sollen Werte kommen?, Gilt nur für das erste Mal. Neue Werte kommen danach von selbst.
-32 882 142 20	id=backfillWindowPicker role=button label=Werte ab value=Alles seit Beginn actionable=True
+20 130 362 82	role=staticText label=Mit Health Connect verbinden heading=True
+20 223 362 42	role=staticText label=HealthLog liest Werte aus Health Connect. Du behältst die Kontrolle pro Datentyp.
+32 298 338 44	role=staticText label=Körpertemperatur, Lesen
+32 354 338 44	role=staticText label=Blutdruck, Lesen
+32 410 338 44	role=staticText label=Sauerstoffsättigung, Lesen
+32 466 338 44	role=staticText label=Gewicht & Körperfett, Lesen
+32 522 338 44	role=staticText label=Blutzucker, Lesen
+32 578 338 44	role=staticText label=Puls (HR + Ruhe-HR + HRV + VO2 Max), Lesen
+32 634 338 44	role=staticText label=Schritte, Energie, Distanz, Stockwerke, Lesen
+32 690 338 44	role=staticText label=Schlaf (alle Phasen), Lesen
+32 746 338 44	role=staticText label=Ernährung und Flüssigkeit, Lesen
+32 838 338 50	role=staticText label=Wie weit zurück sollen Werte kommen?, Gilt nur für das erste Mal. Neue Werte kommen danach von selbst.
+32 896 142 20	id=backfillWindowPicker role=button label=Werte ab value=Alles seit Beginn actionable=True
 16 724 370 56	id=onboarding.healthKit.connect role=button label=Mit Health Connect verbinden actionable=True
 16 788 370 44	id=onboarding.healthKit.skip role=button label=Später actionable=True
-20 130 362 67	text=Mit Health Connect verbinden lines=2
-20 209 362 42	text=HealthLog liest Werte aus Health Connect. Du behältst die Kontrolle pro Datentyp. lines=2
-70 288 126 18	text=Körpertemperatur lines=1
-70 308 34 14	text=Lesen lines=1
-70 344 68 18	text=Blutdruck lines=1
-70 364 34 14	text=Lesen lines=1
-70 400 139 18	text=Sauerstoffsättigung lines=1
-70 420 34 14	text=Lesen lines=1
-70 456 148 18	text=Gewicht & Körperfett lines=1
-70 476 34 14	text=Lesen lines=1
-70 512 75 18	text=Blutzucker lines=1
-70 532 34 14	text=Lesen lines=1
-70 568 275 18	text=Puls (HR + Ruhe-HR + HRV + VO2 Max) lines=1
-70 588 34 14	text=Lesen lines=1
-70 624 268 18	text=Schritte, Energie, Distanz, Stockwerke lines=1
-70 644 34 14	text=Lesen lines=1
-70 680 140 18	text=Schlaf (alle Phasen) lines=1
-70 700 34 14	text=Lesen lines=1
-70 736 183 18	text=Ernährung und Flüssigkeit lines=1
-70 756 34 14	text=Lesen lines=1
-70 823 277 18	text=Wie weit zurück sollen Werte kommen? lines=1
-70 843 300 30	text=Gilt nur für das erste Mal. Neue Werte kommen danach von selbst. lines=2
-32 882 126 20	text=Alles seit Beginn lines=1
+20 130 362 82	text=Mit Health Connect verbinden lines=2
+20 223 362 42	text=HealthLog liest Werte aus Health Connect. Du behältst die Kontrolle pro Datentyp. lines=2
+70 303 126 18	text=Körpertemperatur lines=1
+70 323 34 14	text=Lesen lines=1
+70 359 68 18	text=Blutdruck lines=1
+70 379 34 14	text=Lesen lines=1
+70 415 139 18	text=Sauerstoffsättigung lines=1
+70 435 34 14	text=Lesen lines=1
+70 471 148 18	text=Gewicht & Körperfett lines=1
+70 491 34 14	text=Lesen lines=1
+70 527 75 18	text=Blutzucker lines=1
+70 547 34 14	text=Lesen lines=1
+70 583 275 18	text=Puls (HR + Ruhe-HR + HRV + VO2 Max) lines=1
+70 603 34 14	text=Lesen lines=1
+70 639 268 18	text=Schritte, Energie, Distanz, Stockwerke lines=1
+70 659 34 14	text=Lesen lines=1
+70 695 140 18	text=Schlaf (alle Phasen) lines=1
+70 715 34 14	text=Lesen lines=1
+70 751 183 18	text=Ernährung und Flüssigkeit lines=1
+70 771 34 14	text=Lesen lines=1
+70 838 277 18	text=Wie weit zurück sollen Werte kommen? lines=1
+70 858 300 30	text=Gilt nur für das erste Mal. Neue Werte kommen danach von selbst. lines=2
+32 896 126 20	text=Alles seit Beginn lines=1
 75 740 274 24	text=Mit Health Connect verbinden lines=1
 178 801 47 18	text=Später lines=1
 # koreanLight
-20 130 287 41	role=staticText label=Health Connect에 연결
-20 183 362 47	role=staticText label=HealthLog는 Health Connect에서 값을 읽어요. 데이터 유형별로 직접 관리할 수 있어요.
-32 262 338 44	role=staticText label=체온, 읽기
-32 318 338 44	role=staticText label=혈압, 읽기
-32 374 338 44	role=staticText label=산소포화도, 읽기
-32 430 338 44	role=staticText label=체중 및 체지방, 읽기
-32 486 338 44	role=staticText label=혈당, 읽기
-32 542 338 44	role=staticText label=맥박 (심박수 + 안정 시 심박수 + HRV + VO2 Max), 읽기
-32 598 338 44	role=staticText label=걸음 수, 에너지, 거리, 오른 층수, 읽기
-32 654 338 44	role=staticText label=수면 (모든 단계), 읽기
-32 710 338 44	role=staticText label=영양 및 수분 섭취, 읽기
-32 802 338 42	role=staticText label=언제부터의 값을 가져올까요?, 처음 한 번에만 적용돼요. 이후 새 값은 저절로 들어와요.
-32 852 48 25	id=backfillWindowPicker role=button label=시작 날짜 value=전체 actionable=True
+20 130 349 50	role=staticText label=Health Connect에 연결 heading=True
+20 192 362 47	role=staticText label=HealthLog는 Health Connect에서 값을 읽어요. 데이터 유형별로 직접 관리할 수 있어요.
+32 271 338 44	role=staticText label=체온, 읽기
+32 327 338 44	role=staticText label=혈압, 읽기
+32 383 338 44	role=staticText label=산소포화도, 읽기
+32 439 338 44	role=staticText label=체중 및 체지방, 읽기
+32 495 338 44	role=staticText label=혈당, 읽기
+32 551 338 44	role=staticText label=맥박 (심박수 + 안정 시 심박수 + HRV + VO2 Max), 읽기
+32 607 338 44	role=staticText label=걸음 수, 에너지, 거리, 오른 층수, 읽기
+32 663 338 44	role=staticText label=수면 (모든 단계), 읽기
+32 719 338 44	role=staticText label=영양 및 수분 섭취, 읽기
+32 811 338 42	role=staticText label=언제부터의 값을 가져올까요?, 처음 한 번에만 적용돼요. 이후 새 값은 저절로 들어와요.
+32 861 48 25	id=backfillWindowPicker role=button label=시작 날짜 value=전체 actionable=True
 16 724 370 56	id=onboarding.healthKit.connect role=button label=Health Connect에 연결 actionable=True
 16 788 370 44	id=onboarding.healthKit.skip role=button label=나중에 actionable=True
-20 130 287 41	text=Health Connect에 연결 lines=1
-20 183 362 47	text=HealthLog는 Health Connect에서 값을 읽어요. 데이터 유형별로 직접 관리할 수 있어요. lines=2
-70 263 28 22	text=체온 lines=1
-70 287 23 18	text=읽기 lines=1
-70 319 28 22	text=혈압 lines=1
-70 343 23 18	text=읽기 lines=1
-70 375 69 22	text=산소포화도 lines=1
-70 399 23 18	text=읽기 lines=1
-70 431 91 22	text=체중 및 체지방 lines=1
-70 455 23 18	text=읽기 lines=1
-70 487 28 22	text=혈당 lines=1
-70 511 23 18	text=읽기 lines=1
-70 543 300 22	text=맥박 (심박수 + 안정 시 심박수 + HRV + VO2 Max) lines=1
-70 567 23 18	text=읽기 lines=1
-70 599 199 22	text=걸음 수, 에너지, 거리, 오른 층수 lines=1
-70 623 23 18	text=읽기 lines=1
-70 655 102 22	text=수면 (모든 단계) lines=1
-70 679 23 18	text=읽기 lines=1
-70 711 109 22	text=영양 및 수분 섭취 lines=1
-70 735 23 18	text=읽기 lines=1
-70 802 180 22	text=언제부터의 값을 가져올까요? lines=1
-70 826 281 18	text=처음 한 번에만 적용돼요. 이후 새 값은 저절로 들어와요. lines=1
-32 852 32 25	text=전체 lines=1
+20 130 349 50	text=Health Connect에 연결 lines=1
+20 192 362 47	text=HealthLog는 Health Connect에서 값을 읽어요. 데이터 유형별로 직접 관리할 수 있어요. lines=2
+70 272 28 22	text=체온 lines=1
+70 296 23 18	text=읽기 lines=1
+70 328 28 22	text=혈압 lines=1
+70 352 23 18	text=읽기 lines=1
+70 384 69 22	text=산소포화도 lines=1
+70 408 23 18	text=읽기 lines=1
+70 440 91 22	text=체중 및 체지방 lines=1
+70 464 23 18	text=읽기 lines=1
+70 496 28 22	text=혈당 lines=1
+70 520 23 18	text=읽기 lines=1
+70 552 300 22	text=맥박 (심박수 + 안정 시 심박수 + HRV + VO2 Max) lines=1
+70 576 23 18	text=읽기 lines=1
+70 608 199 22	text=걸음 수, 에너지, 거리, 오른 층수 lines=1
+70 632 23 18	text=읽기 lines=1
+70 664 102 22	text=수면 (모든 단계) lines=1
+70 688 23 18	text=읽기 lines=1
+70 720 109 22	text=영양 및 수분 섭취 lines=1
+70 744 23 18	text=읽기 lines=1
+70 811 180 22	text=언제부터의 값을 가져올까요? lines=1
+70 835 281 18	text=처음 한 번에만 적용돼요. 이후 새 값은 저절로 들어와요. lines=1
+32 861 32 25	text=전체 lines=1
 110 737 204 30	text=Health Connect에 연결 lines=1
 180 799 42 22	text=나중에 lines=1

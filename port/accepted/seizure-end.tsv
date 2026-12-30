@@ -17,7 +17,7 @@
 32 640 281 18	role=staticText label=Midazolam
 321 643 49 14	role=staticText label=11:05 AM
 32 662 83 14	role=staticText label=7.5 mg, Buccal
-32 695 146 14	id=seizures.rescue.effect role=button label=Effect: Seizure stopped actionable=True
+32 693 183 18	id=seizures.rescue.effect role=button label=Effect: Seizure stopped actionable=True
 326 680 44 44	id=seizures.rescue.remove role=button label=Remove dose actionable=True
 32 736 338 48	id=seizures.rescue.add role=button label=Add rescue dose actionable=True
 32 796 338 30	role=staticText label=The dose is also recorded on the medication. As-needed medication does not count towards adherence.
@@ -50,63 +50,63 @@
 32 640 281 18	text=Midazolam lines=1
 321 643 49 14	text=11:05 AM lines=1
 32 662 83 14	text=7.5 mg, Buccal lines=1
-47 695 131 14	text=Effect: Seizure stopped lines=1
+32 693 167 18	text=Effect: Seizure stopped lines=1
 147 750 134 20	text=Add rescue dose lines=1
 32 796 338 30	text=The dose is also recorded on the medication. As-needed medication does not count towards adherence. lines=2
 172 74 59 20	text=Starren lines=1
 # germanLargestFont
 0 0 402 874	id=seizures.detail role=other
-32 -458 338 67	role=staticText label=Beginn, 29. Nov. 2026, 11:00
-32 -388 338 67	role=staticText label=Dauer, 6:07, Gestoppt
-32 -317 338 67	role=staticText label=Gewissheit, Anfall
-32 -246 338 67	role=staticText label=Wach oder im Schlaf, Wach
-32 -176 338 139	role=staticText label=Anfallsart (ILAE 2025), Fokaler Anfall mit beeinträchtigtem Bewusstsein
-32 -25 124 37	role=other label=t1 erreicht
-32 24 105 37	id=sources.seizures role=button label=Quellen und Methode actionable=True
-32 108 338 103	role=staticText label=Was geschah, in der Reihenfolge, Starrer Blick
-32 215 338 67	role=staticText label=Nach dem Anfall, Schlaf
-32 286 338 67	role=staticText label=Vermutete Auslöser, Fieber
-32 356 338 103	role=staticText label=Hat jemand den Anfall gesehen, Ja, Elternteil
-32 507 60 30	role=staticText label=Notiz heading=True
-32 541 109 32	role=staticText label=Am Tisch
-16 613 370 35	role=staticText label=Notfallmedikation heading=True
-32 672 279 32	role=staticText label=Midazolam
-319 674 51 29	role=staticText label=11:05
-32 708 148 29	role=staticText label=7,5 mg, Bukkal
-32 748 273 29	id=seizures.rescue.effect role=button label=Wirkung: Anfall beendet actionable=True
-326 741 44 44	id=seizures.rescue.remove role=button label=Dosis entfernen actionable=True
+32 -483 338 67	role=staticText label=Beginn, 29. Nov. 2026, 11:00
+32 -412 338 67	role=staticText label=Dauer, 6:07, Gestoppt
+32 -341 338 67	role=staticText label=Gewissheit, Anfall
+32 -271 338 67	role=staticText label=Wach oder im Schlaf, Wach
+32 -200 338 139	role=staticText label=Anfallsart (ILAE 2025), Fokaler Anfall mit beeinträchtigtem Bewusstsein
+32 -49 124 37	role=other label=t1 erreicht
+32 -1 105 37	id=sources.seizures role=button label=Quellen und Methode actionable=True
+32 84 338 103	role=staticText label=Was geschah, in der Reihenfolge, Starrer Blick
+32 191 338 67	role=staticText label=Nach dem Anfall, Schlaf
+32 261 338 67	role=staticText label=Vermutete Auslöser, Fieber
+32 332 338 103	role=staticText label=Hat jemand den Anfall gesehen, Ja, Elternteil
+32 483 60 30	role=staticText label=Notiz heading=True
+32 516 109 32	role=staticText label=Am Tisch
+16 589 370 35	role=staticText label=Notfallmedikation heading=True
+32 647 279 32	role=staticText label=Midazolam
+319 650 51 29	role=staticText label=11:05
+32 684 148 29	role=staticText label=7,5 mg, Bukkal
+32 716 216 68	id=seizures.rescue.effect role=button label=Wirkung: Anfall beendet actionable=True
+326 729 44 44	id=seizures.rescue.remove role=button label=Dosis entfernen actionable=True
 32 797 338 77	id=seizures.rescue.add role=button label=Notfalldosis hinzufügen actionable=True
 32 886 338 125	role=staticText label=Die Dosis wird auch beim Medikament erfasst. Bedarfsmedikation zählt nicht zur Therapietreue.
 172 74 59 20	role=staticText label=Starren heading=True
 16 62 44 44	id=BackButton role=button label=Zurück actionable=True
 342 62 44 44	id=seizures.detail.menu role=button label=Mehr actionable=True
-32 -458 84 32	text=Beginn lines=1
-32 -424 265 32	text=29. Nov. 2026, 11:00 lines=1
-32 -388 72 32	text=Dauer lines=1
-32 -353 185 32	text=6:07, Gestoppt lines=1
-32 -317 132 32	text=Gewissheit lines=1
-32 -283 71 32	text=Anfall lines=1
-32 -246 247 32	text=Wach oder im Schlaf lines=1
-32 -212 70 32	text=Wach lines=1
-32 -176 261 32	text=Anfallsart (ILAE 2025) lines=1
-32 -141 338 104	text=Fokaler Anfall mit beeinträchtigtem Bewusstsein lines=3
-40 -21 108 29	text=t1 erreicht lines=1
-58 28 79 29	text=Quellen lines=1
-32 108 338 68	text=Was geschah, in der Reihenfolge lines=2
-32 179 151 32	text=Starrer Blick lines=1
-32 215 197 32	text=Nach dem Anfall lines=1
-32 249 78 32	text=Schlaf lines=1
-32 286 235 32	text=Vermutete Auslöser lines=1
-32 320 77 32	text=Fieber lines=1
-32 356 338 68	text=Hat jemand den Anfall gesehen lines=2
-32 427 152 32	text=Ja, Elternteil lines=1
-32 507 60 30	text=Notiz lines=1
-32 541 109 32	text=Am Tisch lines=1
-16 613 370 35	text=Notfallmedikation lines=1
-32 672 279 32	text=Midazolam lines=1
-319 674 51 29	text=11:05 lines=1
-32 708 148 29	text=7,5 mg, Bukkal lines=1
-58 748 247 29	text=Wirkung: Anfall beendet lines=1
+32 -483 84 32	text=Beginn lines=1
+32 -448 265 32	text=29. Nov. 2026, 11:00 lines=1
+32 -412 72 32	text=Dauer lines=1
+32 -378 185 32	text=6:07, Gestoppt lines=1
+32 -341 132 32	text=Gewissheit lines=1
+32 -307 71 32	text=Anfall lines=1
+32 -271 247 32	text=Wach oder im Schlaf lines=1
+32 -236 70 32	text=Wach lines=1
+32 -200 261 32	text=Anfallsart (ILAE 2025) lines=1
+32 -166 338 104	text=Fokaler Anfall mit beeinträchtigtem Bewusstsein lines=3
+40 -45 108 29	text=t1 erreicht lines=1
+58 3 79 29	text=Quellen lines=1
+32 84 338 68	text=Was geschah, in der Reihenfolge lines=2
+32 154 151 32	text=Starrer Blick lines=1
+32 191 197 32	text=Nach dem Anfall lines=1
+32 225 78 32	text=Schlaf lines=1
+32 261 235 32	text=Vermutete Auslöser lines=1
+32 296 77 32	text=Fieber lines=1
+32 332 338 68	text=Hat jemand den Anfall gesehen lines=2
+32 402 152 32	text=Ja, Elternteil lines=1
+32 483 60 30	text=Notiz lines=1
+32 516 109 32	text=Am Tisch lines=1
+16 589 370 35	text=Notfallmedikation lines=1
+32 647 279 32	text=Midazolam lines=1
+319 650 51 29	text=11:05 lines=1
+32 684 148 29	text=7,5 mg, Bukkal lines=1
+32 716 258 68	text=Wirkung: Anfall beendet lines=2
 48 801 306 69	text=Notfalldosis hinzufügen
 124 801 155 35	text=Notfalldosis lines=1
 127 835 148 35	text=hinzufügen lines=1
@@ -131,7 +131,7 @@
 32 660 302 18	role=staticText label=Midazolam
 342 663 28 14	role=staticText label=11:05
 32 682 82 14	role=staticText label=7,5 mg, Bukkal
-32 715 150 14	id=seizures.rescue.effect role=button label=Wirkung: Anfall beendet actionable=True
+32 713 190 18	id=seizures.rescue.effect role=button label=Wirkung: Anfall beendet actionable=True
 326 700 44 44	id=seizures.rescue.remove role=button label=Dosis entfernen actionable=True
 32 756 338 48	id=seizures.rescue.add role=button label=Notfalldosis hinzufügen actionable=True
 32 816 338 30	role=staticText label=Die Dosis wird auch beim Medikament erfasst. Bedarfsmedikation zählt nicht zur Therapietreue.
@@ -164,7 +164,7 @@
 32 660 302 18	text=Midazolam lines=1
 342 663 28 14	text=11:05 lines=1
 32 682 82 14	text=7,5 mg, Bukkal lines=1
-47 715 136 14	text=Wirkung: Anfall beendet lines=1
+32 713 173 18	text=Wirkung: Anfall beendet lines=1
 120 770 188 20	text=Notfalldosis hinzufügen lines=1
 32 816 338 30	text=Die Dosis wird auch beim Medikament erfasst. Bedarfsmedikation zählt nicht zur Therapietreue. lines=2
 172 74 59 20	text=Starren lines=1
@@ -187,7 +187,7 @@
 32 671 276 18	role=staticText label=Midazolam
 316 672 54 18	role=staticText label=오전 11:05
 32 694 113 18	role=staticText label=7.5 mg, 볼 점막(협측)
-32 729 126 18	id=seizures.rescue.effect role=button label=효과: 발작이 멈췄어요 actionable=True
+32 727 153 22	id=seizures.rescue.effect role=button label=효과: 발작이 멈췄어요 actionable=True
 326 716 44 44	id=seizures.rescue.remove role=button label=투여 기록 삭제 actionable=True
 32 772 338 48	id=seizures.rescue.add role=button label=응급약 투여 추가 actionable=True
 32 832 338 34	role=staticText label=투여 기록은 해당 약에도 남아요. 필요시 약은 복약 순응도에 포함되지 않아요.
@@ -220,7 +220,7 @@
 32 671 276 18	text=Midazolam lines=1
 316 672 54 18	text=오전 11:05 lines=1
 32 694 113 18	text=7.5 mg, 볼 점막(협측) lines=1
-47 729 111 18	text=효과: 발작이 멈췄어요 lines=1
+32 727 136 22	text=효과: 발작이 멈췄어요 lines=1
 155 783 118 25	text=응급약 투여 추가 lines=1
 32 832 338 34	text=투여 기록은 해당 약에도 남아요. 필요시 약은 복약 순응도에 포함되지 않아요. lines=2
 172 74 59 20	text=Starren lines=1

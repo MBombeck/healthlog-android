@@ -25,8 +25,8 @@
 127 784 20 14	role=staticText label=Oct
 254 784 23 14	role=staticText label=Nov
 16 826 370 48	id=mentalHealth.result.history role=button label=History actionable=True
-16 886 370 62	role=staticText label=Source and license: Developed by Drs. Robert L. Spitzer, Janet B.W. Williams, Kurt Kroenke and colleagues, with an educational grant from Pfizer Inc. No permission required to reproduce, translate, display or distribute.
-16 948 60 22	id=sources.mentalHealth.PHQ9 role=button label=Sources and method actionable=True
+16 886 293 14	role=staticText label=Source and license: Erfundene Angabe des Servers
+16 900 60 22	id=sources.mentalHealth.PHQ9 role=button label=Sources and method actionable=True
 143 74 116 20	role=staticText label=PHQ-9 (mood) heading=True
 16 62 44 44	id=mentalHealth.result.done role=button label=Close actionable=True
 32 -210 338 18	text=You don't have to face this alone lines=1
@@ -54,8 +54,8 @@
 127 784 20 14	text=Oct lines=1
 254 784 23 14	text=Nov lines=1
 172 840 58 20	text=History lines=1
-16 886 370 62	text=Source and license: Developed by Drs. Robert L. Spitzer, Janet B.W. Williams, Kurt Kroenke and colleagues, with an educational grant from Pfizer Inc. No permission required to reproduce, translate, display or distribute. lines=4
-30 952 46 14	text=Sources lines=1
+16 886 293 14	text=Source and license: Erfundene Angabe des Servers lines=1
+30 904 46 14	text=Sources lines=1
 143 74 116 20	text=PHQ-9 (mood) lines=1
 # germanLargestFont
 16 -1606 370 1083	id=mentalHealth.crisisCard role=other
@@ -87,8 +87,8 @@
 36 612 28 29	role=staticText label=20
 137 769 37 29	role=staticText label=Okt
 16 826 370 48	id=mentalHealth.result.history role=button label=Verlauf actionable=True
-16 886 370 221	role=staticText label=Quelle und Lizenz im Original: Developed by Drs. Robert L. Spitzer, Janet B.W. Williams, Kurt Kroenke and colleagues, with an educational grant from Pfizer Inc. No permission required to reproduce, translate, display or distribute.
-16 1107 105 37	id=sources.mentalHealth.PHQ9 role=button label=Quellen und Methode actionable=True
+16 886 370 61	role=staticText label=Quelle und Lizenz im Original: Erfundene Angabe des Servers
+16 947 105 37	id=sources.mentalHealth.PHQ9 role=button label=Quellen und Methode actionable=True
 126 74 150 20	role=staticText label=PHQ-9 (Stimmung) heading=True
 16 62 44 44	id=mentalHealth.result.done role=button label=Schließen actionable=True
 32 -1590 338 68	text=Du musst das nicht allein durchstehen lines=2
@@ -119,8 +119,8 @@
 36 612 28 29	text=20 lines=1
 137 769 37 29	text=Okt lines=1
 154 833 94 35	text=Verlauf lines=1
-16 886 370 221	text=Quelle und Lizenz im Original: Developed by Drs. Robert L. Spitzer, Janet B.W. Williams, Kurt Kroenke and colleagues, with an educational grant from Pfizer Inc. No permission required to reproduce, translate, display or distribute. lines=7
-42 1111 79 29	text=Quellen lines=1
+16 886 370 61	text=Quelle und Lizenz im Original: Erfundene Angabe des Servers lines=2
+42 951 79 29	text=Quellen lines=1
 126 74 150 20	text=PHQ-9 (Stimmung) lines=1
 # germanLight
 16 -382 370 514	id=mentalHealth.crisisCard role=other
@@ -153,8 +153,8 @@
 127 784 20 14	role=staticText label=Okt
 254 784 23 14	role=staticText label=Nov
 16 826 370 48	id=mentalHealth.result.history role=button label=Verlauf actionable=True
-16 886 370 62	role=staticText label=Quelle und Lizenz im Original: Developed by Drs. Robert L. Spitzer, Janet B.W. Williams, Kurt Kroenke and colleagues, with an educational grant from Pfizer Inc. No permission required to reproduce, translate, display or distribute.
-16 948 57 22	id=sources.mentalHealth.PHQ9 role=button label=Quellen und Methode actionable=True
+16 886 351 14	role=staticText label=Quelle und Lizenz im Original: Erfundene Angabe des Servers
+16 900 57 22	id=sources.mentalHealth.PHQ9 role=button label=Quellen und Methode actionable=True
 126 74 150 20	role=staticText label=PHQ-9 (Stimmung) heading=True
 16 62 44 44	id=mentalHealth.result.done role=button label=Schließen actionable=True
 32 -366 338 18	text=Du musst das nicht allein durchstehen lines=1
@@ -186,8 +186,8 @@
 127 784 20 14	text=Okt lines=1
 254 784 23 14	text=Nov lines=1
 172 840 58 20	text=Verlauf lines=1
-16 886 370 62	text=Quelle und Lizenz im Original: Developed by Drs. Robert L. Spitzer, Janet B.W. Williams, Kurt Kroenke and colleagues, with an educational grant from Pfizer Inc. No permission required to reproduce, translate, display or distribute. lines=4
-30 952 43 14	text=Quellen lines=1
+16 886 351 14	text=Quelle und Lizenz im Original: Erfundene Angabe des Servers lines=1
+30 904 43 14	text=Quellen lines=1
 126 74 150 20	text=PHQ-9 (Stimmung) lines=1
 # koreanLight
 16 -162 370 329	id=mentalHealth.crisisCard role=other
@@ -214,8 +214,8 @@
 127 780 24 18	role=staticText label=10월
 254 780 21 18	role=staticText label=11월
 16 826 370 48	id=mentalHealth.result.history role=button label=기록 actionable=True
-16 886 370 66	role=staticText label=출처 및 라이선스(원문): Developed by Drs. Robert L. Spitzer, Janet B.W. Williams, Kurt Kroenke and colleagues, with an educational grant from Pfizer Inc. No permission required to reproduce, translate, display or distribute.
-16 952 36 26	id=sources.mentalHealth.PHQ9 role=button label=출처 및 방법 actionable=True
+16 886 299 18	role=staticText label=출처 및 라이선스(원문): Erfundene Angabe des Servers
+16 904 36 26	id=sources.mentalHealth.PHQ9 role=button label=출처 및 방법 actionable=True
 150 71 102 25	role=staticText label=PHQ-9 (기분) heading=True
 16 62 44 44	id=mentalHealth.result.done role=button label=닫기 actionable=True
 32 -146 338 22	text=혼자 견디지 않아도 돼요 lines=1
@@ -241,6 +241,6 @@
 127 780 24 18	text=10월 lines=1
 254 780 21 18	text=11월 lines=1
 185 838 32 25	text=기록 lines=1
-16 886 370 66	text=출처 및 라이선스(원문): Developed by Drs. Robert L. Spitzer, Janet B.W. Williams, Kurt Kroenke and colleagues, with an educational grant from Pfizer Inc. No permission required to reproduce, translate, display or distribute. lines=4
-30 956 23 18	text=출처 lines=1
+16 886 299 18	text=출처 및 라이선스(원문): Erfundene Angabe des Servers lines=1
+30 908 23 18	text=출처 lines=1
 150 71 102 25	text=PHQ-9 (기분) lines=1

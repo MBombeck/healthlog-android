@@ -31,7 +31,7 @@ awk '/func seedSkippedRows/ { match($0, /^ */); end = substr($0, 1, RLENGTH) "}"
 mkdir "$build/Sources/requests/stores"
 for file in Stores/MedicationsStore*.swift Stores/MedicationDetailStore*.swift Stores/ChartDetailStore*.swift \
     MedicalSources/MedicalSource.swift Stores/MedicationVisibilityStore.swift Stores/MedicationSlotMaterializationGate.swift Stores/UndoCoordinator.swift \
-    Services/AuthenticatedSessionLease.swift Services/MedicationReminderCompletion.swift Services/MedicationTakeInstant.swift DesignSystem/HLTimeFormat.swift DesignSystem/HLDateFormat.swift \
+    Services/AuthenticatedSessionLease.swift Services/MedicationReminderCompletion.swift Services/MedicationTakeInstant.swift DesignSystem/HLTimeFormat.swift DesignSystem/HLDateFormat.swift DesignSystem/HLAnnouncement.swift \
     Screens/Charts/MetricChartMath.swift Screens/Medications/MedicationQuickIntakeValues.swift \
     WidgetShared/ExternalTakeLog.swift WidgetShared/MedicationDoseVocabulary.swift \
     WatchConnectivity/WatchPayload.swift WatchConnectivity/WatchSnapshot+NextDose.swift WatchConnectivity/WatchSnapshot+Extras.swift \
@@ -43,31 +43,41 @@ for file in Stores/MedicationsStore*.swift Stores/MedicationDetailStore*.swift S
     done
 done
 
+# The one number the search of the test world asks its repository for.
+{
+    echo 'enum RecordSearchRepository {'
+    sed -n '/static let firstLimit/p' "$build/ios/HealthLog/Stores/RecordSearchRepository.swift" | grep .
+    echo '}'
+} > "$build/Sources/requests/stores/RecordSearchRepository.swift"
+
+# Swift 6 finds self in a closure inside a closure, the language mode of this package does not.
+fanout="$build/Sources/requests/stores/MedicationsStore+CardCompliance.swift"
+sed 's/^\( *\)complianceCardSnapshots\[\$0\] != nil || failed/\1self.complianceCardSnapshots[$0] != nil || self.failed/' "$fanout" > "$build/fanout" && mv "$build/fanout" "$fanout"
+
 # The rules for the watch decide whether the list of today asks for the day before as well.
 functions() { # <file> <names>
     file="$build/ios/HealthLog/$1"
     shift
     for name in "$@"; do
-        awk -v start="^    static func $name\\\\(" '$0 ~ start { on = 1 } on { print } on && /^    }/ { exit }' "$file" | grep . || { echo "$file has no $name" >&2; exit 1; }
+        awk -v start="^    (private )?static func $name\\\\(" '$0 ~ start { on = 1 } on { print } on && /^    }/ { exit }' "$file" | grep . || { echo "$file has no $name" >&2; exit 1; }
     done
 }
 {
     printf 'import Foundation\n@testable import HealthLogCore\n\nextension WatchSnapshot {\n'
-    functions WatchConnectivity/WatchSnapshotBuilder.swift plannedDoses nameableUntil isSlot openUntil dayCalendar
+    functions WatchConnectivity/WatchSnapshotBuilder.swift plannedDoses nameableUntil isSlot limits dayCalendar
     printf '}\n\nenum MedicationLiveActivityPlan {\n'
-    functions LiveActivity/MedicationLiveActivityPlan.swift isOwed
+    functions LiveActivity/MedicationLiveActivityPlan.swift isOwed takeableUntil isSparse onTimeSpan
+    printf '}\n\nextension WatchSnapshot.Dose {\n'
+    sed -n '/^    static let takeLead/p' "$build/ios/HealthLog/WatchConnectivity/WatchDoseFrames.swift" | grep .
     echo '}'
 } > "$build/Sources/requests/stores/WatchRules.swift"
 
-# Two repositories the core leaves out, because their answers are declared beside a screen.
-for name in Passkey:PasskeyEntry:PasskeyManagementScreen Withings:WithingsStatus:WithingsIntegrationScreen; do
-    repository="${name%%:*}" screen="${name##*:}" answer="${name#*:}" && answer="${answer%%:*}"
-    {
-        echo "import Foundation" && echo "@testable import HealthLogCore"
-        grep -v "^import " "$build/ios/HealthLog/Repositories/${repository}Repository.swift"
-        awk -v start="^public struct $answer:" '$0 ~ start { on = 1 } on { print } on && /^}$/ { exit }' "$build/ios/HealthLog/Screens/Settings/$screen.swift"
-    } > "$build/Sources/requests/stores/${repository}Repository.swift"
-done
+# A repository the core leaves out, because its answer is declared beside a screen.
+{
+    echo "import Foundation" && echo "@testable import HealthLogCore"
+    grep -v "^import " "$build/ios/HealthLog/Repositories/PasskeyRepository.swift"
+    awk '/^public struct PasskeyEntry:/ { on = 1 } on { print } on && /^}$/ { exit }' "$build/ios/HealthLog/Screens/Settings/PasskeyManagementScreen.swift"
+} > "$build/Sources/requests/stores/PasskeyRepository.swift"
 
 cd "$build"
 ${HEAVY:-} swift build -c debug

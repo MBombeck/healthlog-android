@@ -13,3 +13,29 @@ nutrients*	*	font	nutrients.energyBalance.title	the title of the row; the small 
 nutrients*	*	color	nutrients.energyBalance.title	the title of the row; the small heading stands over it only while the balance loads
 personal-records-source	*	font	sources.sheet.referencesTitle	the heading of the comparison's own sheet, HLCardLabel there, and not the one of HLInfoSheet
 personal-records-source	*	color	sources.sheet.referencesTitle	the heading of the comparison's own sheet, HLCardLabel there, and not the one of HLInfoSheet
+measurements-list-*	*	color	To	the filter of the list, a caption over its date there; no capture shows the days the mood history is narrowed to
+measurements-list-*	*	font	To	the filter of the list, a caption over its date there; no capture shows the days the mood history is narrowed to
+insights-*	*	color	insights.derived.scoreRing.notToday	the line under a score of the insights; no capture shows a score of the page Today that is not of today
+lab-*	*	color	labs.add.analyte	the placeholder of the empty field; no capture shows a value of a marker that is not in the catalogue being edited
+lab-*	*	font	labs.add.analyte	the placeholder of the empty field; no capture shows a value of a marker that is not in the catalogue being edited
+lab*	*	color	labs.add.referenceLow	the placeholder of the empty field; no capture shows the limits a marker brings along
+lab*	*	font	labs.add.referenceLow	the placeholder of the empty field; no capture shows the limits a marker brings along
+*	*	color	series.condition	the same word for the conditions of a document, a medication or a seizure; no capture shows a series of treatments that can belong to one
+*	*	font	series.condition	the same word for the conditions of a document, a medication or a seizure; no capture shows a series of treatments that can belong to one
+sessions*	*	color	sessions.section.browser	the page still stands as iOS 1.7.3 has it and is listed in behind.tsv; there the heading stands over the card
+sessions*	*	font	sessions.section.browser	the page still stands as iOS 1.7.3 has it and is listed in behind.tsv; there the heading stands over the card
+passkeys*	*	color	settings.passkeys.registered	the page still stands as iOS 1.7.3 has it and is listed in behind.tsv; there the heading stands over the card
+passkeys*	*	font	settings.passkeys.registered	the page still stands as iOS 1.7.3 has it and is listed in behind.tsv; there the heading stands over the card
+passkeys*	*	color	settings.passkeys.web.title	the page still stands as iOS 1.7.3 has it and is listed in behind.tsv; there the heading stands over the card
+passkeys*	*	font	settings.passkeys.web.title	the page still stands as iOS 1.7.3 has it and is listed in behind.tsv; there the heading stands over the card
+visit*	*	color	visits.questions.add	the placeholder of the empty field, which is lighter than what is typed
+visit*	*	height	visits.questions.add	the name stands on the text; the row around it has the height
+insights-customization*	*	font	Compliance	the name of a tile in its row; no capture shows a medication whose compliance says nothing
+*	*	font	med.card.compliance.as_needed	the same words as a badge and as a heading; no capture shows the card of a medication taken as needed
+*	*	font	reminders.create.enabled.label	the same word on badges, headings and other rows; no capture shows the switch of a reminder that is edited
+document*	*	gap	#documents.detail.title | #documents.detail.kind	the name stands on the field inside its plate, which adds 12 below
+*	*	gap	notifications.ntfy.server | #notifications.ntfy.serverField	the name stands on the field inside its plate, which adds 12 above
+*	*	gap	notifications.ntfy.topic | #notifications.ntfy.topicField	the name stands on the field inside its plate, which adds 12 above
+*	*	gap	notifications.ntfy.token | #notifications.ntfy.tokenField	the name stands on the field inside its plate, which adds 12 above
+*	*	gap	notifications.telegram.chatId | #notifications.telegram.chatIdField	the name stands on the field inside its plate, which adds 12 above
+*	*	gap	notifications.telegram.token | #notifications.telegram.tokenField	the name stands on the field inside its plate, which adds 12 above

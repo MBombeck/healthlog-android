@@ -14,6 +14,7 @@ their numbers, feedback, sheets, menus and states, also private ones.
                                           change here too (against origin/main), or the reason why it needs none
     portmap.py --ios DIR ack              same for all changed "dropped" and "deferred" rows without a Kotlin file
     portmap.py --ios DIR stamp FILE...    notes in port/generated.tsv which iOS source a generated file was computed from
+    portmap.py --ios DIR behind           takes the lines out of port/behind.tsv whose problem is settled
     portmap.py --ios DIR list [--status S] [--package P]
     portmap.py string-name KEY...         Android resource name for a key of the string catalogue
 
@@ -30,6 +31,7 @@ import re
 import subprocess
 import sys
 
+import behind
 import source
 
 PORT = pathlib.Path(__file__).resolve().parent
@@ -339,7 +341,7 @@ def string_name(key):
 def main():
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("--ios", type=pathlib.Path)
-    parser.add_argument("command", choices=["check", "fill", "done", "ack", "stamp", "list", "string-name"])
+    parser.add_argument("command", choices=["check", "fill", "done", "ack", "stamp", "behind", "list", "string-name"])
     parser.add_argument("names", nargs="*")
     parser.add_argument("--status")
     parser.add_argument("--package")
@@ -359,6 +361,8 @@ def main():
         acknowledge(options.ios)
     elif options.command == "stamp":
         stamp(options.ios, options.names)
+    elif options.command == "behind":
+        behind.write(check(options.ios), options.ios, read_rows(), fingerprint(options.ios))
     elif options.command == "list":
         lines = collections.Counter()
         for path, row in read_rows().items():
@@ -369,11 +373,13 @@ def main():
                 print(f"{row['status']:9}{row['package']:13}{count:5}  {path}  {row['note']}")
         print(dict(lines))
     else:
-        problems = check(options.ios, base=options.base)
+        problems, listed = behind.judge(check(options.ios, base=options.base), options.ios, read_rows(), fingerprint(options.ios), base=options.base)
         totals = collections.Counter(row["status"] for row in read_rows().values())
         print("\n".join(problems))
         rows, later = read_rows(), read_scope(options.ios)[1]
         print(f"{len(problems)} problem(s). " + ", ".join(f"{totals[s]} {s}" for s in STATUSES) + f", {sum(path not in rows for path in later)} in later packages")
+        if listed:
+            print(f"{listed} known difference(s) in {behind.NAME}: listed, not solved.")
         sys.exit(bool(problems))
 
 

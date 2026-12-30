@@ -1,0 +1,424 @@
+# englishDark
+0 0 402 874	id=documents.detail role=other
+16 128 370 420	id=documents.detail.preview.pdf role=other label=Document preview
+16 572 370 20	role=staticText label=AI summary heading=True
+16 600 370 134	id=documents.detail.summary role=other
+32 616 338 102	role=staticText label=Ein Blutbild mit Fettwerten vom November. Das LDL-Cholesterin liegt über dem Bereich des Labors, die übrigen Werte sind unauffällig.
+32 766 338 44	id=documents.detail.reviewFacts role=button label=Check 2 items read actionable=True
+32 818 338 44	id=documents.detail.labValues role=button label=View 1 lab result actionable=True
+16 902 370 20	role=staticText label=Details heading=True
+32 946 24 14	role=staticText label=Title
+44 977 314 20	id=documents.detail.title role=textField label=Title value=Laborbericht actionable=True
+32 1021 338 44	id=documents.detail.kind role=other
+32 1034 35 18	role=staticText label=Type
+278 1033 92 20	role=button label=Type value=Lab result actionable=True
+32 1077 338 34	id=documents.detail.date role=other
+32 1085 107 18	role=staticText label=Document date
+245 1077 125 34	role=button label=Nov 18, 2026 actionable=True
+32 1123 160 14	role=staticText label=Added Nov 18, 2026, 180 KB
+32 1185 338 18	role=staticText label=Linked conditions heading=True
+32 1228 338 44	id=documents.detail.linkCondition role=button label=Link actionable=True
+16 1304 370 106	id=documents.detail.imagingExams role=other
+32 1320 338 18	role=staticText label=Imaging exams heading=True
+32 1358 338 44	id=documents.detail.imagingExam role=button label=MRI, Knie right, Nov 12, 2026 actionable=True
+32 1434 338 44	id=visits.suggestion role=other
+32 1447 107 18	role=staticText label=Belongs to visit
+312 1446 58 20	role=button label=Belongs to visit value=None actionable=True
+32 1518 338 18	role=staticText label=Related heading=True
+32 1556 338 44	id=related.row.medication role=button label=Medication, Vitamin D3 actionable=True
+150 74 102 20	role=staticText label=Laborbericht heading=True
+16 62 44 44	id=BackButton role=button label=Back actionable=True
+298 62 44 44	id=documents.chat.open role=button label=Ask actionable=True
+342 62 44 44	id=documents.detail.menu role=button label=More actionable=True
+0 62 402 812	id=documents.review role=other
+16 144 370 30	role=staticText label=Nothing is added until you confirm it here. Whatever you leave open stays here to check later.
+16 190 370 621	id=documents.review.fact role=other
+16 198 124 22	role=other label=Possible duplicate
+32 237 338 44	role=staticText label=Lab result
+32 297 338 44	id=documents.review.decision role=other
+32 310 61 18	role=staticText label=Decision
+322 309 48 20	role=button label=Decision value=Add actionable=True
+32 357 338 44	id=documents.review.marker role=button label=Biomarker, LDL-Cholesterin actionable=True
+32 423 338 32	id=labs.form.resultType.picker role=other
+32 423 338 32	role=other label=Result type
+32 423 169 32	role=button label=Numeric actionable=True selected=True
+201 423 169 32	role=button label=Qualitative actionable=True
+32 497 338 20	id=documents.review.value role=textField label=Value value=131 actionable=True
+32 557 338 20	id=documents.review.unit role=textField label=Unit value=mg/dl actionable=True
+32 597 338 44	id=labs.unit.none role=switch label=No unit value=0 actionable=True
+32 662 338 34	id=documents.review.day role=other
+32 670 33 18	role=staticText label=Date
+245 662 125 34	role=button label=Nov 18, 2026 actionable=True
+32 717 338 64	id=documents.review.failure role=other label=Error: The unit does not fit this biomarker. Change the unit or choose another biomarker.
+32 797 147 14	role=staticText label=LDL-Cholesterin 131 mg/dl
+16 827 370 166	id=documents.review.fact role=other
+16 835 94 22	role=other label=Please check
+32 874 338 44	role=staticText label=Hypercholesterinämie, Condition, Nov 30, 2026
+32 934 338 44	id=documents.review.decision role=other
+32 947 61 18	role=staticText label=Decision
+264 946 106 20	role=button label=Decision value=Leave open actionable=True
+116 90 169 20	role=staticText label=Check what was read heading=True
+16 78 44 44	id=hl.sheet.close role=button label=Cancel actionable=True
+342 78 44 44	id=hl.sheet.confirm role=button label=Save actionable=True
+16 572 370 20	text=AI summary lines=1
+32 616 338 102	text=Ein Blutbild mit Fettwerten vom November. Das LDL-Cholesterin liegt über dem Bereich des Labors, die übrigen Werte sind unauffällig. lines=4
+70 779 136 18	text=Check 2 items read lines=1
+70 831 114 18	text=View 1 lab result lines=1
+16 902 370 20	text=Details lines=1
+32 946 24 14	text=Title lines=1
+44 977 314 20	text=Laborbericht lines=1
+32 1034 35 18	text=Type lines=1
+278 1033 76 20	text=Lab result lines=1
+32 1085 107 18	text=Document date lines=1
+257 1084 101 20	text=Nov 18, 2026 lines=1
+32 1123 160 14	text=Added Nov 18, 2026, 180 KB lines=1
+32 1185 338 18	text=Linked conditions lines=1
+70 1241 29 18	text=Link lines=1
+32 1320 338 18	text=Imaging exams lines=1
+70 1363 103 18	text=MRI, Knie right lines=1
+70 1383 75 14	text=Nov 12, 2026 lines=1
+32 1447 107 18	text=Belongs to visit lines=1
+312 1446 42 20	text=None lines=1
+32 1518 338 18	text=Related lines=1
+70 1569 77 18	text=Vitamin D3 lines=1
+150 74 102 20	text=Laborbericht lines=1
+16 144 370 30	text=Nothing is added until you confirm it here. Whatever you leave open stays here to check later. lines=2
+24 202 108 14	text=Possible duplicate lines=1
+32 250 70 18	text=Lab result lines=1
+32 310 61 18	text=Decision lines=1
+322 309 31 20	text=Add lines=1
+32 370 72 18	text=Biomarker lines=1
+231 370 116 18	text=LDL-Cholesterin lines=1
+90 431 53 15	text=Numeric lines=1
+253 431 65 15	text=Qualitative lines=1
+32 497 338 20	text=131 lines=1
+32 557 338 20	text=mg/dl lines=1
+32 610 51 18	text=No unit lines=1
+32 670 33 18	text=Date lines=1
+257 669 101 20	text=Nov 18, 2026 lines=1
+61 717 309 64	text=The unit does not fit this biomarker. Change the unit or choose another biomarker. lines=3
+32 797 147 14	text=LDL-Cholesterin 131 mg/dl lines=1
+24 839 78 14	text=Please check lines=1
+32 879 155 18	text=Hypercholesterinämie lines=1
+32 899 138 14	text=Condition, Nov 30, 2026 lines=1
+32 947 61 18	text=Decision lines=1
+264 946 90 20	text=Leave open lines=1
+116 90 169 20	text=Check what was read lines=1
+# germanLargestFont
+0 0 402 874	id=documents.detail role=other
+16 -44 370 420	id=documents.detail.preview.pdf role=other label=Dokumentvorschau
+16 400 370 35	role=staticText label=KI-Zusammenfassung heading=True
+16 443 370 280	id=documents.detail.summary role=other
+32 459 338 248	role=staticText label=Ein Blutbild mit Fettwerten vom November. Das LDL-Cholesterin liegt über dem Bereich des Labors, die übrigen Werte sind unauffällig.
+32 755 338 119	id=documents.detail.reviewFacts role=button label=2 erkannte Angaben prüfen actionable=True
+32 882 338 70	id=documents.detail.labValues role=button label=1 Laborwert ansehen actionable=True
+16 992 370 35	role=staticText label=Details heading=True
+32 1050 45 29	role=staticText label=Titel
+44 1095 314 35	id=documents.detail.title role=textField label=Titel value=Laborbericht actionable=True
+32 1154 338 69	id=documents.detail.kind role=other
+32 1154 44 32	role=staticText label=Typ
+32 1190 185 32	role=button label=Typ value=Laborbefund actionable=True
+32 1234 338 79	id=documents.detail.date role=other
+32 1234 201 32	role=staticText label=Dokumentdatum
+32 1271 193 43	role=button label=18. Nov. 2026 actionable=True
+32 1325 338 61	role=staticText label=Hinzugefügt am 18. Nov. 2026, 180 KB
+32 1434 313 32	role=staticText label=Verknüpfte Erkrankungen heading=True
+32 1491 338 83	id=documents.detail.linkCondition role=button label=Verknüpfen actionable=True
+16 1606 370 211	id=documents.detail.imagingExams role=other
+32 1622 338 68	role=staticText label=Bildgebende Untersuchungen heading=True
+32 1710 338 98	id=documents.detail.imagingExam role=button label=MRT, Knie rechts, 12. Nov. 2026 actionable=True
+32 1840 338 69	id=visits.suggestion role=other
+32 1840 206 32	role=staticText label=Gehört zu Termin
+32 1877 107 32	role=button label=Gehört zu Termin value=Keiner actionable=True
+32 1949 121 32	role=staticText label=Verknüpft heading=True
+32 2002 338 70	id=related.row.medication role=button label=Medikament, Vitamin D3 actionable=True
+150 74 102 20	role=staticText label=Laborbericht heading=True
+16 62 44 44	id=BackButton role=button label=Zurück actionable=True
+298 62 44 44	id=documents.chat.open role=button label=Fragen actionable=True
+342 62 44 44	id=documents.detail.menu role=button label=Mehr actionable=True
+0 62 402 812	id=documents.review role=other
+16 -88 370 93	role=staticText label=Nichts wird übernommen, bevor du es hier bestätigst. Was du offen lässt, bleibt zum Prüfen stehen.
+16 21 370 898	id=documents.review.fact role=other
+16 29 225 37	role=other label=Mögliches Duplikat
+32 82 338 44	role=staticText label=Laborwert
+32 142 338 69	id=documents.review.decision role=other
+32 142 164 32	role=staticText label=Entscheidung
+32 178 187 32	role=button label=Entscheidung value=Übernehmen actionable=True
+32 226 338 69	id=documents.review.marker role=button label=Biomarker, LDL-Cholesterin actionable=True
+32 317 338 32	id=labs.form.resultType.picker role=other
+32 317 338 32	role=other label=Ergebnistyp
+32 317 169 32	role=button label=Numerisch actionable=True selected=True
+201 317 169 32	role=button label=Qualitativ actionable=True
+32 402 338 35	id=documents.review.value role=textField label=Wert value=131 actionable=True
+32 483 338 35	id=documents.review.unit role=textField label=Einheit value=mg/dl actionable=True
+32 534 338 44	id=labs.unit.none role=switch label=Keine Einheit value=0 actionable=True
+32 594 338 79	id=documents.review.day role=other
+32 594 80 32	role=staticText label=Datum
+32 630 193 43	role=button label=18. Nov. 2026 actionable=True
+32 689 338 185	id=documents.review.failure role=other label=Fehler: Die Einheit passt nicht zu diesem Biomarker. Ändere die Einheit oder wähle einen anderen Biomarker.
+32 890 271 29	role=staticText label=LDL-Cholesterin 131 mg/dl
+16 935 370 224	id=documents.review.fact role=other
+16 943 143 37	role=other label=Bitte prüfen
+32 995 338 63	role=staticText label=Hypercholesterinämie, Erkrankung, 30. Nov. 2026
+32 1074 338 69	id=documents.review.decision role=other
+32 1074 164 32	role=staticText label=Entscheidung
+32 1111 181 32	role=button label=Entscheidung value=Offen lassen actionable=True
+137 90 128 20	role=staticText label=Angaben prüfen heading=True
+16 78 44 44	id=hl.sheet.close role=button label=Abbrechen actionable=True
+342 78 44 44	id=hl.sheet.confirm role=button label=Speichern actionable=True
+16 400 370 35	text=KI-Zusammenfassung lines=1
+32 459 338 248	text=Ein Blutbild mit Fettwerten vom November. Das LDL-Cholesterin liegt über dem Bereich des Labors, die übrigen Werte sind unauffällig. lines=6
+32 806 307 68	text=2 erkannte Angaben prüfen lines=2
+32 919 247 32	text=1 Laborwert ansehen lines=1
+16 992 370 35	text=Details lines=1
+32 1050 45 29	text=Titel lines=1
+44 1095 314 35	text=Laborbericht lines=1
+32 1154 44 32	text=Typ lines=1
+32 1190 157 32	text=Laborbefund lines=1
+32 1234 201 32	text=Dokumentdatum lines=1
+44 1275 169 35	text=18. Nov. 2026 lines=1
+32 1325 338 61	text=Hinzugefügt am 18. Nov. 2026, 180 KB lines=2
+32 1434 313 32	text=Verknüpfte Erkrankungen lines=1
+32 1541 138 32	text=Verknüpfen lines=1
+32 1622 338 68	text=Bildgebende Untersuchungen lines=2
+32 1745 203 32	text=MRT, Knie rechts lines=1
+32 1780 140 29	text=12. Nov. 2026 lines=1
+32 1840 206 32	text=Gehört zu Termin lines=1
+32 1877 79 32	text=Keiner lines=1
+32 1949 121 32	text=Verknüpft lines=1
+32 2040 133 32	text=Vitamin D3 lines=1
+150 74 102 20	text=Laborbericht lines=1
+16 -88 370 93	text=Nichts wird übernommen, bevor du es hier bestätigst. Was du offen lässt, bleibt zum Prüfen stehen. lines=3
+24 33 209 29	text=Mögliches Duplikat lines=1
+32 88 122 32	text=Laborwert lines=1
+32 142 164 32	text=Entscheidung lines=1
+32 178 159 32	text=Übernehmen lines=1
+32 226 122 32	text=Biomarker lines=1
+32 263 199 32	text=LDL-Cholesterin lines=1
+84 326 65 15	text=Numerisch lines=1
+258 326 56 15	text=Qualitativ lines=1
+32 402 338 35	text=131 lines=1
+32 483 338 35	text=mg/dl lines=1
+32 540 155 32	text=Keine Einheit lines=1
+32 594 80 32	text=Datum lines=1
+44 634 169 35	text=18. Nov. 2026 lines=1
+76 689 294 185	text=Die Einheit passt nicht zu diesem Biomarker. Ändere die Einheit oder wähle einen anderen Biomarker. lines=5
+32 890 271 29	text=LDL-Cholesterin 131 mg/dl lines=1
+24 947 127 29	text=Bitte prüfen lines=1
+32 995 262 32	text=Hypercholesterinämie lines=1
+32 1030 275 29	text=Erkrankung, 30. Nov. 2026 lines=1
+32 1074 164 32	text=Entscheidung lines=1
+32 1111 153 32	text=Offen lassen lines=1
+137 90 128 20	text=Angaben prüfen lines=1
+# germanLight
+0 0 402 874	id=documents.detail role=other
+16 128 370 420	id=documents.detail.preview.pdf role=other label=Dokumentvorschau
+16 572 370 20	role=staticText label=KI-Zusammenfassung heading=True
+16 600 370 134	id=documents.detail.summary role=other
+32 616 338 102	role=staticText label=Ein Blutbild mit Fettwerten vom November. Das LDL-Cholesterin liegt über dem Bereich des Labors, die übrigen Werte sind unauffällig.
+32 766 338 44	id=documents.detail.reviewFacts role=button label=2 erkannte Angaben prüfen actionable=True
+32 818 338 44	id=documents.detail.labValues role=button label=1 Laborwert ansehen actionable=True
+16 902 370 20	role=staticText label=Details heading=True
+32 946 24 14	role=staticText label=Titel
+44 977 314 20	id=documents.detail.title role=textField label=Titel value=Laborbericht actionable=True
+32 1021 338 44	id=documents.detail.kind role=other
+32 1034 26 18	role=staticText label=Typ
+255 1033 115 20	role=button label=Typ value=Laborbefund actionable=True
+32 1077 338 34	id=documents.detail.date role=other
+32 1085 116 18	role=staticText label=Dokumentdatum
+241 1077 129 34	role=button label=18. Nov. 2026 actionable=True
+32 1123 217 14	role=staticText label=Hinzugefügt am 18. Nov. 2026, 180 KB
+32 1185 338 18	role=staticText label=Verknüpfte Erkrankungen heading=True
+32 1228 338 44	id=documents.detail.linkCondition role=button label=Verknüpfen actionable=True
+16 1304 370 106	id=documents.detail.imagingExams role=other
+32 1320 338 18	role=staticText label=Bildgebende Untersuchungen heading=True
+32 1358 338 44	id=documents.detail.imagingExam role=button label=MRT, Knie rechts, 12. Nov. 2026 actionable=True
+32 1434 338 44	id=visits.suggestion role=other
+32 1447 122 18	role=staticText label=Gehört zu Termin
+305 1446 65 20	role=button label=Gehört zu Termin value=Keiner actionable=True
+32 1518 338 18	role=staticText label=Verknüpft heading=True
+32 1556 338 44	id=related.row.medication role=button label=Medikament, Vitamin D3 actionable=True
+150 74 102 20	role=staticText label=Laborbericht heading=True
+16 62 44 44	id=BackButton role=button label=Zurück actionable=True
+298 62 44 44	id=documents.chat.open role=button label=Fragen actionable=True
+342 62 44 44	id=documents.detail.menu role=button label=Mehr actionable=True
+0 62 402 812	id=documents.review role=other
+16 144 370 30	role=staticText label=Nichts wird übernommen, bevor du es hier bestätigst. Was du offen lässt, bleibt zum Prüfen stehen.
+16 190 370 621	id=documents.review.fact role=other
+16 198 128 22	role=other label=Mögliches Duplikat
+32 237 338 44	role=staticText label=Laborwert
+32 297 338 44	id=documents.review.decision role=other
+32 310 96 18	role=staticText label=Entscheidung
+254 309 116 20	role=button label=Entscheidung value=Übernehmen actionable=True
+32 357 338 44	id=documents.review.marker role=button label=Biomarker, LDL-Cholesterin actionable=True
+32 423 338 32	id=labs.form.resultType.picker role=other
+32 423 338 32	role=other label=Ergebnistyp
+32 423 169 32	role=button label=Numerisch actionable=True selected=True
+201 423 169 32	role=button label=Qualitativ actionable=True
+32 497 338 20	id=documents.review.value role=textField label=Wert value=131 actionable=True
+32 557 338 20	id=documents.review.unit role=textField label=Einheit value=mg/dl actionable=True
+32 597 338 44	id=labs.unit.none role=switch label=Keine Einheit value=0 actionable=True
+32 662 338 34	id=documents.review.day role=other
+32 670 46 18	role=staticText label=Datum
+241 662 129 34	role=button label=18. Nov. 2026 actionable=True
+32 717 338 64	id=documents.review.failure role=other label=Fehler: Die Einheit passt nicht zu diesem Biomarker. Ändere die Einheit oder wähle einen anderen Biomarker.
+32 797 147 14	role=staticText label=LDL-Cholesterin 131 mg/dl
+16 827 370 166	id=documents.review.fact role=other
+16 835 85 22	role=other label=Bitte prüfen
+32 874 338 44	role=staticText label=Hypercholesterinämie, Erkrankung, 30. Nov. 2026
+32 934 338 44	id=documents.review.decision role=other
+32 947 96 18	role=staticText label=Entscheidung
+258 946 112 20	role=button label=Entscheidung value=Offen lassen actionable=True
+137 90 128 20	role=staticText label=Angaben prüfen heading=True
+16 78 44 44	id=hl.sheet.close role=button label=Abbrechen actionable=True
+342 78 44 44	id=hl.sheet.confirm role=button label=Speichern actionable=True
+16 572 370 20	text=KI-Zusammenfassung lines=1
+32 616 338 102	text=Ein Blutbild mit Fettwerten vom November. Das LDL-Cholesterin liegt über dem Bereich des Labors, die übrigen Werte sind unauffällig. lines=4
+70 779 193 18	text=2 erkannte Angaben prüfen lines=1
+70 831 146 18	text=1 Laborwert ansehen lines=1
+16 902 370 20	text=Details lines=1
+32 946 24 14	text=Titel lines=1
+44 977 314 20	text=Laborbericht lines=1
+32 1034 26 18	text=Typ lines=1
+255 1033 99 20	text=Laborbefund lines=1
+32 1085 116 18	text=Dokumentdatum lines=1
+253 1084 105 20	text=18. Nov. 2026 lines=1
+32 1123 217 14	text=Hinzugefügt am 18. Nov. 2026, 180 KB lines=1
+32 1185 338 18	text=Verknüpfte Erkrankungen lines=1
+70 1241 82 18	text=Verknüpfen lines=1
+32 1320 338 18	text=Bildgebende Untersuchungen lines=1
+70 1363 120 18	text=MRT, Knie rechts lines=1
+70 1383 78 14	text=12. Nov. 2026 lines=1
+32 1447 122 18	text=Gehört zu Termin lines=1
+305 1446 49 20	text=Keiner lines=1
+32 1518 338 18	text=Verknüpft lines=1
+70 1569 77 18	text=Vitamin D3 lines=1
+150 74 102 20	text=Laborbericht lines=1
+16 144 370 30	text=Nichts wird übernommen, bevor du es hier bestätigst. Was du offen lässt, bleibt zum Prüfen stehen. lines=2
+24 202 112 14	text=Mögliches Duplikat lines=1
+32 250 72 18	text=Laborwert lines=1
+32 310 96 18	text=Entscheidung lines=1
+254 309 100 20	text=Übernehmen lines=1
+32 370 72 18	text=Biomarker lines=1
+231 370 116 18	text=LDL-Cholesterin lines=1
+83 431 67 15	text=Numerisch lines=1
+257 431 57 15	text=Qualitativ lines=1
+32 497 338 20	text=131 lines=1
+32 557 338 20	text=mg/dl lines=1
+32 610 91 18	text=Keine Einheit lines=1
+32 670 46 18	text=Datum lines=1
+253 669 105 20	text=18. Nov. 2026 lines=1
+61 717 309 64	text=Die Einheit passt nicht zu diesem Biomarker. Ändere die Einheit oder wähle einen anderen Biomarker. lines=3
+32 797 147 14	text=LDL-Cholesterin 131 mg/dl lines=1
+24 839 69 14	text=Bitte prüfen lines=1
+32 879 155 18	text=Hypercholesterinämie lines=1
+32 899 152 14	text=Erkrankung, 30. Nov. 2026 lines=1
+32 947 96 18	text=Entscheidung lines=1
+258 946 96 20	text=Offen lassen lines=1
+137 90 128 20	text=Angaben prüfen lines=1
+# koreanLight
+0 0 402 874	id=documents.detail role=other
+16 128 370 420	id=documents.detail.preview.pdf role=other label=문서 미리보기
+16 572 370 25	role=staticText label=AI 요약 heading=True
+16 605 370 134	id=documents.detail.summary role=other
+32 621 338 102	role=staticText label=Ein Blutbild mit Fettwerten vom November. Das LDL-Cholesterin liegt über dem Bereich des Labors, die übrigen Werte sind unauffällig.
+32 771 338 44	id=documents.detail.reviewFacts role=button label=읽은 내용 2개 확인 actionable=True
+32 823 338 44	id=documents.detail.labValues role=button label=검사 결과 1개 보기 actionable=True
+16 907 370 25	role=staticText label=세부 정보 heading=True
+32 956 23 18	role=staticText label=제목
+44 990 314 20	id=documents.detail.title role=textField label=제목 value=Laborbericht actionable=True
+32 1034 338 44	id=documents.detail.kind role=other
+32 1045 28 22	role=staticText label=종류
+287 1044 83 25	role=button label=종류 value=검사 결과 actionable=True
+32 1090 338 34	id=documents.detail.date role=other
+32 1096 59 22	role=staticText label=문서 날짜
+221 1090 149 34	role=button label=2026년 11월 18일 actionable=True
+32 1136 167 18	role=staticText label=추가: 2026년 11월 18일, 180 KB
+32 1202 338 22	role=staticText label=연결된 질환 heading=True
+32 1248 338 44	id=documents.detail.linkCondition role=button label=연결 actionable=True
+16 1324 370 110	id=documents.detail.imagingExams role=other
+32 1340 338 22	role=staticText label=영상 검사 heading=True
+32 1383 338 44	id=documents.detail.imagingExam role=button label=MRI, Knie 오른쪽, 2026년 11월 12일 actionable=True
+32 1459 338 44	id=visits.suggestion role=other
+32 1470 59 22	role=staticText label=관련 진료
+322 1468 48 25	role=button label=관련 진료 value=없음 actionable=True
+32 1543 338 22	role=staticText label=관련 항목 heading=True
+32 1585 338 44	id=related.row.medication role=button label=약, Vitamin D3 actionable=True
+150 74 102 20	role=staticText label=Laborbericht heading=True
+16 62 44 44	id=BackButton role=button label=뒤로 actionable=True
+298 62 44 44	id=documents.chat.open role=button label=질문 actionable=True
+342 62 44 44	id=documents.detail.menu role=button label=더 보기 actionable=True
+0 62 402 812	id=documents.review role=other
+16 144 370 34	role=staticText label=여기에서 확인하기 전에는 아무것도 추가되지 않아요. 보류한 항목은 나중에 확인할 수 있도록 남아 있어요.
+16 194 370 607	id=documents.review.fact role=other
+16 202 90 26	role=other label=중복일 수 있음
+32 244 338 44	role=staticText label=검사 결과
+32 304 338 44	id=documents.review.decision role=other
+32 315 28 22	role=staticText label=결정
+322 314 48 25	role=button label=결정 value=추가 actionable=True
+32 364 338 44	id=documents.review.marker role=button label=바이오마커, LDL-Cholesterin actionable=True
+32 430 338 32	id=labs.form.resultType.picker role=other
+32 430 338 32	role=other label=결과 유형
+32 430 169 32	role=button label=수치 actionable=True selected=True
+201 430 169 32	role=button label=정성 actionable=True
+32 506 338 20	id=documents.review.value role=textField label=값 value=131 actionable=True
+32 566 338 20	id=documents.review.unit role=textField label=단위 value=mg/dl actionable=True
+32 604 338 44	id=labs.unit.none role=switch label=단위 없음 value=0 actionable=True
+32 669 338 34	id=documents.review.day role=other
+32 675 28 22	role=staticText label=날짜
+221 669 149 34	role=button label=2026년 11월 18일 actionable=True
+32 724 338 47	id=documents.review.failure role=other label=오류: 단위가 이 바이오마커와 맞지 않아요. 단위를 바꾸거나 다른 바이오마커를 선택해 주세요.
+32 787 147 14	role=staticText label=LDL-Cholesterin 131 mg/dl
+16 817 370 170	id=documents.review.fact role=other
+16 825 65 26	role=other label=확인 필요
+32 867 338 44	role=staticText label=Hypercholesterinämie, 질환, 2026년 11월 30일
+32 927 338 44	id=documents.review.decision role=other
+32 938 28 22	role=staticText label=결정
+322 937 48 25	role=button label=결정 value=보류 actionable=True
+150 87 102 25	role=staticText label=읽은 내용 확인 heading=True
+16 78 44 44	id=hl.sheet.close role=button label=취소 actionable=True
+342 78 44 44	id=hl.sheet.confirm role=button label=저장 actionable=True
+16 572 370 25	text=AI 요약 lines=1
+32 621 338 102	text=Ein Blutbild mit Fettwerten vom November. Das LDL-Cholesterin liegt über dem Bereich des Labors, die übrigen Werte sind unauffällig. lines=4
+70 782 118 22	text=읽은 내용 2개 확인 lines=1
+70 834 115 22	text=검사 결과 1개 보기 lines=1
+16 907 370 25	text=세부 정보 lines=1
+32 956 23 18	text=제목 lines=1
+44 990 314 20	text=Laborbericht lines=1
+32 1045 28 22	text=종류 lines=1
+287 1044 67 25	text=검사 결과 lines=1
+32 1096 59 22	text=문서 날짜 lines=1
+233 1095 125 25	text=2026년 11월 18일 lines=1
+32 1136 167 18	text=추가: 2026년 11월 18일, 180 KB lines=1
+32 1202 338 22	text=연결된 질환 lines=1
+70 1259 28 22	text=연결 lines=1
+32 1340 338 22	text=영상 검사 lines=1
+70 1384 112 22	text=MRI, Knie 오른쪽 lines=1
+70 1408 92 18	text=2026년 11월 12일 lines=1
+32 1470 59 22	text=관련 진료 lines=1
+322 1468 32 25	text=없음 lines=1
+32 1543 338 22	text=관련 항목 lines=1
+70 1598 77 18	text=Vitamin D3 lines=1
+150 74 102 20	text=Laborbericht lines=1
+16 144 370 34	text=여기에서 확인하기 전에는 아무것도 추가되지 않아요. 보류한 항목은 나중에 확인할 수 있도록 남아 있어요. lines=2
+24 206 74 18	text=중복일 수 있음 lines=1
+32 255 59 22	text=검사 결과 lines=1
+32 315 28 22	text=결정 lines=1
+322 314 32 25	text=추가 lines=1
+32 375 69 22	text=바이오마커 lines=1
+231 377 116 18	text=LDL-Cholesterin lines=1
+105 437 24 19	text=수치 lines=1
+274 437 24 19	text=정성 lines=1
+32 506 338 20	text=131 lines=1
+32 566 338 20	text=mg/dl lines=1
+32 615 59 22	text=단위 없음 lines=1
+32 675 28 22	text=날짜 lines=1
+233 674 125 25	text=2026년 11월 18일 lines=1
+61 724 309 47	text=단위가 이 바이오마커와 맞지 않아요. 단위를 바꾸거나 다른 바이오마커를 선택해 주세요. lines=2
+32 787 147 14	text=LDL-Cholesterin 131 mg/dl lines=1
+24 829 49 18	text=확인 필요 lines=1
+32 870 155 18	text=Hypercholesterinämie lines=1
+32 890 124 18	text=질환, 2026년 11월 30일 lines=1
+32 938 28 22	text=결정 lines=1
+322 937 32 25	text=보류 lines=1
+150 87 102 25	text=읽은 내용 확인 lines=1

@@ -1,7 +1,7 @@
 # The iOS release this app corresponds to. Read by port/portmap.py and by CI.
 version=1.8.0
-# The commit released to the testers. The mirror gets it with the public release; until then no CI run can check it out.
-commit=42dd18d9aa760c17310c99c6c990935fdf2c3e1f
+# Build 365, in the public repository. The release that follows it is another commit.
+commit=176666e36107f91f7df6d5c88a5822301740f423
 repository=MBombeck/healthlog-iOS
 # The first pass is complete: from now on a row that is still "open" fails the build.
 first_pass_complete=true

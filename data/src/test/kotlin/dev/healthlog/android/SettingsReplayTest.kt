@@ -3,6 +3,7 @@ package dev.healthlog.android
 import dev.healthlog.android.models.AIProviderUpdate
 import dev.healthlog.android.models.AIUsageLevel
 import dev.healthlog.android.models.CoachReasoningLevel
+import dev.healthlog.android.models.ConnectionDetails
 import dev.healthlog.android.models.ConnectionProvider
 import dev.healthlog.android.models.HealthScorePillar
 import dev.healthlog.android.models.McpTokenScope
@@ -109,18 +110,15 @@ class SettingsReplayTest : ReplayTest() {
         say(wire(AccountDataResetRepository(w.api).resetAllData().restorableUntil))
     }
 
-    /** Of an earlier iOS; build 365 sends these as ConnectionTests has them, see port/request-differences.tsv. */
-    private fun sentAnotherWay(exchange: JsonObject): Boolean =
-        "${exchange.getValue("method").jsonPrimitive.content} ${exchange.getValue("path").jsonPrimitive.content}" in
-            setOf("POST /api/withings/sync", "DELETE /api/withings/disconnect", "GET /api/oura/credentials", "POST /api/nightscout/connect")
-
     @Test
-    fun `where the values come from`() = flow("settings.integrations", replaced = ::sentAnotherWay) { w, _ ->
+    fun `where the values come from`() = flow("settings.integrations") { w, _ ->
         for (row in IntegrationOverviewRepository(w.api).overview().items) say(row.key, row.setUp, row.status ?: "-", wire(row.lastAt), row.offered)
         val withings = ConnectionRepository(w.api, ConnectionProvider.withings)
         val status = withings.status()
         say(status.connected, wire(status.lastSyncedAt), status.health?.let { "${it.state.wireValue} ${it.reason.wireValue}" } ?: "-")
+        withings.sync()
         withings.resume()
+        withings.disconnect()
         val whoop = WhoopRepository(w.api)
         say(whoop.status().needsReconnect)
         whoop.saveCredentials("id", "secret")
@@ -130,13 +128,13 @@ class SettingsReplayTest : ReplayTest() {
         whoop.disconnect()
         whoop.deleteCredentials()
         val oura = ConnectionRepository(w.api, ConnectionProvider.oura)
-        // Whether an app of one's own is stored came from a second read, which the status answers now.
-        say(wire(oura.status().lastSync), true)
+        say(wire(oura.status().lastSync))
         oura.saveCredentials("id", "secret")
         say(oura.sync().imported, oura.test().ok)
         oura.disconnect()
         oura.deleteCredentials()
         val nightscout = ConnectionRepository(w.api, ConnectionProvider.nightscout)
+        nightscout.connect(ConnectionDetails(address = "https://glucose.example.org", key = "t"))
         say(nightscout.status().connected, nightscout.sync().outcome, nightscout.test().ok)
         nightscout.disconnect()
     }

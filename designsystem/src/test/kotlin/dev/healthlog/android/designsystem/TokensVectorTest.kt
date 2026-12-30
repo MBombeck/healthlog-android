@@ -45,7 +45,7 @@ class TokensVectorTest {
     @Test
     fun `colours are the values of iOS`() {
         val rows = rows("colors")
-        assertEquals(24, rows.size)
+        assertEquals(25, rows.size)
         for ((path, value) in rows) {
             val color = Color((token(path) as Long).toULong())
             val channels = listOf(color.red, color.green, color.blue, color.alpha)

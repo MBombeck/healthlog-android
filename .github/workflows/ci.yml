@@ -161,6 +161,7 @@ jobs:
         run: grep -E '^(commit|repository)=' port/ios-ref >> "$GITHUB_OUTPUT"
 
       - name: Fetch the iOS source
+        id: source
         if: ${{ !cancelled() && needs.guards.outputs.tests == 'true' }}
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -179,8 +180,15 @@ jobs:
           tools/ci/all.sh <<'CHECKS'
           python3 port/accepted.py check $PARTLY
           python3 port/treediff.py check
-          python3 port/expected.py --ios .ios check
           python3 port/probes.py check
+          CHECKS
+
+      # Without the source they would call every exception superfluous. The fetch has failed the job already.
+      - name: Judge the captures against iOS
+        if: ${{ !cancelled() && steps.source.outcome == 'success' }}
+        run: |
+          tools/ci/all.sh <<'CHECKS'
+          python3 port/expected.py --ios .ios check
           python3 port/shown.py --ios .ios check
           python3 port/flows.py --ios .ios
           CHECKS

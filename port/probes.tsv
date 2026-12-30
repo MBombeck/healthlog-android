@@ -19,7 +19,6 @@ unasked	*	/api/onboarding/tour	nobody walks the setup here yet; the flow comes w
 unasked	*	/api/auth/me/locale	transferred without a recorded flow; its method, query and body are still to be compared
 unasked	*	/api/auth/me/devices/{id}	transferred without a recorded flow; its method, query and body are still to be compared
 unasked	*	/api/auth/logout	only sent without a refresh token, which a signed-in phone always has
-unshown	*	medications.recordOnly.badge	a state without a capture since the first screens; still to be taken
 unshown	*	MedicationCard.snoozedUntil	a state without a capture since the first screens; still to be taken
 unshown	*	medications.card.compliance.skeleton.\(medication.id)	a state without a capture since the first screens; still to be taken
 unshown	*	medications.card.compliance.asneeded.\(medicationId)	a state without a capture since the first screens; still to be taken
@@ -29,8 +28,6 @@ unshown	*	MedicationDetail.menu.\(action.rawValue)	a state without a capture sin
 unshown	*	MedicationDetail.compliance.notApplicable	a state without a capture since the first screens; still to be taken
 unshown	*	med.intake_form.medication	a state without a capture since the first screens; still to be taken
 unshown	*	medications.detail.inventory.runway	a state without a capture since the first screens; still to be taken
-unshown	*	meds.empty.addMedication	a state without a capture since the first screens; still to be taken
-unshown	*	meds.quick.freelog	a state without a capture since the first screens; still to be taken
 unshown	*	medications.deeplink.notFound	a state without a capture since the first screens; still to be taken
 unshown	*	mfa.error	a state without a capture since the first screens; still to be taken
 unshown	*	onboarding.auth.errorBanner	a state without a capture since the first screens; still to be taken
@@ -56,7 +53,6 @@ silent	sheet-*	*	the gallery shows the blocks, there is no page behind them
 unseen	25a-meds-end	the rest of the screen	its steps open two lists that are open the second time; 25a-meds-top touches the same controls
 unseen	25a-meds-menu	the rest of the screen	a menu lies over the page; 25a-meds-top touches the same controls
 unseen	insights-metric-bloodPressure-sixMonths	the rest of the screen	its steps wait for a period that is chosen the second time; the other captures of the page touch the same controls
-unshown	*	IntakeHistoryRow	a view whose words are in no capture since the first screens; still to be taken
 unshown	*	MedicationNoteLine	a view whose words are in no capture since the first screens; still to be taken
 unshown	*	MedicationQuickMarkButton	a view whose words are in no capture since the first screens; still to be taken
 unshown	*	PostAuthenticationRouteSteps	a view whose words are in no capture since the first screens; still to be taken
@@ -102,7 +98,6 @@ silent	reminder-*	Button onboarding.*	the capture shows the step alone; the shel
 silent	16-mood-page-empty	Button insights.mood.empty.log	the sheet for a mood is opened by the shell
 unseen	about-me-doors	the rest of the screen	its steps count the ways out, and the second walk counts them twice; about-me touches the same controls
 unseen	life-notice	the rest of the screen	its notice is dismissed for good by the first walk; life touches the same controls
-unseen	25a-med-detail-refused	the rest of the screen	the dose its steps take is settled the second time; 25a-med-detail-top touches the same controls
 unseen	16-mental-*	the rest of the screen	its steps give answers that are given the second time; WellbeingFlowTest walks through the questions
 unseen	16w-sci-form	the rest of the screen	its steps give answers that are given the second time; WellbeingFlowTest walks through the questions
 unseen	16-mood-*	the rest of the screen	its steps wait for a state that is gone the second time; 16-mood-page and 16-mood-tags touch the same controls
@@ -228,10 +223,6 @@ unshown	*	ScoreTimelineHosts	it only hands the store to the page; insights-score
 unshown	*	SleepInsightsBlock	its words belong to the sections it holds; insights-metric-sleep shows them
 unshown	*	SleepNightNavigationHeader	its words are said as the names of its arrows; insights-sleep-night shows it
 unshown	*	WellnessScoreDetailSheet	its words belong to the page it opens; insights-score-detail shows it
-restless	lab-marker*	screens.labs.Chart*	a line glides to its new points by composing the chart with those of each frame, as on the metric pages, and goes with them
-restless	lab-marker*	designsystem.HLChart*	a line glides to its new points by composing the chart with those of each frame, as on the metric pages, and goes with them
-restless	lab-marker*	designsystem.hlChartScrub*	a line glides to its new points by composing the chart with those of each frame, as on the metric pages, and goes with them
-restless	lab-marker*	designsystem.Text (*	a line glides to its new points by composing the chart with those of each frame, as on the metric pages, and goes with them
 silent	lab-scan*	Button labs.scan.capture	the photo is written through the file provider of the app, which a test of this module does not have
 silent	labs-menu	Button labs.toolbar.more	the capture has opened the menu already; labs touches the button closed
 unshown	*	insights.rhythmEvents.verdict	part of a line read as one; insights-overview-notices shows it
@@ -254,3 +245,131 @@ unseen	coach-seeded	the rest of the screen	its question is offered once, and the
 unseen	coach-answered*	the rest of the screen	its steps open the trail below an answer, which is open the second time; ServerAuthoritativeParityTests and CoachReasoning in :data hold what stands in it
 unseen	coach-trail-refused	the rest of the screen	its steps open the trail below an answer, which is open the second time
 unseen	settings-server-held-info	the rest of the screen	the first walk sends the entries that wait, and the (i) its steps open goes with them; settings-server-held touches the same controls
+unshown	*	measurement.origin	a state the invented answers of the captures do not lead to; no picture of it was looked at yet
+unshown	*	tileGrid.emptyState	shows only after a request fails or finds nothing; no picture of it was looked at yet
+unshown	*	coach.dictation.hint	shows only after a request fails or finds nothing; no picture of it was looked at yet
+unshown	*	coach.live.status	stands there for a moment only; no picture of it was looked at yet
+unshown	*	dashboard.intakesSheet.action.\(row.intake.id)	a state the invented answers of the captures do not lead to; no picture of it was looked at yet
+unshown	*	documents.review.message	shows only after a request fails or finds nothing; no picture of it was looked at yet
+unshown	*	documents.review.edit	the answer to an action nobody takes in a capture; no picture of it was looked at yet
+unshown	*	documents.review.printedName	the answer to an action nobody takes in a capture; no picture of it was looked at yet
+unshown	*	documents.review.name	the answer to an action nobody takes in a capture; no picture of it was looked at yet
+unshown	*	documents.review.dose	the answer to an action nobody takes in a capture; no picture of it was looked at yet
+unshown	*	documents.review.valueText	the answer to an action nobody takes in a capture; no picture of it was looked at yet
+unshown	*	documents.drop.uploading	stands there for a moment only; no picture of it was looked at yet
+unshown	*	documents.trash.truncated	a state the invented answers of the captures do not lead to; no picture of it was looked at yet
+unshown	*	documents.trash.restore.\(row.id)	an entry of a menu, which the capture shows closed; the probes touch it
+unshown	*	environment.weather.dayEmpty	shows only after a request fails or finds nothing; no picture of it was looked at yet
+unshown	*	glp1.site.setOnLastInjection	a state the invented answers of the captures do not lead to; no picture of it was looked at yet
+unshown	*	illness.toolbar.symptoms	an entry of a menu, which the capture shows closed; the probes touch it
+unshown	*	insights.correlations.askCoach	a state the invented answers of the captures do not lead to; no picture of it was looked at yet
+unshown	*	med.edit.advanced	shows only once the choice above it is made; no picture of it was looked at yet
+unshown	*	med.edit.autoMarkTaken.since	shows only once the choice above it is made; no picture of it was looked at yet
+unshown	*	med.form.category.name	shows only once the choice above it is made; no picture of it was looked at yet
+unshown	*	medications.composition.edit.disabled	shows only after a request fails or finds nothing; no picture of it was looked at yet
+unshown	*	medications.composition.edit.retry	shows only after a request fails or finds nothing; no picture of it was looked at yet
+unshown	*	medications.composition.label.unmatchedList	shows only after a request fails or finds nothing; no picture of it was looked at yet
+unshown	*	medications.composition.label.proposal	a state the invented answers of the captures do not lead to; no picture of it was looked at yet
+unshown	*	medications.composition.edit.error	shows only after a request fails or finds nothing; no picture of it was looked at yet
+unshown	*	MedicationDetail.menu.edit	an entry of a menu, which the capture shows closed; the probes touch it
+unshown	*	med.plan.rhythm.fixed	shows only once the choice above it is made; no picture of it was looked at yet
+unshown	*	med.plan.delete	a state the invented answers of the captures do not lead to; no picture of it was looked at yet
+unshown	*	med.plan.add	a state the invented answers of the captures do not lead to; no picture of it was looked at yet
+unshown	*	med.plan.row.\(index)	a state the invented answers of the captures do not lead to; no picture of it was looked at yet
+unshown	*	med.phases.error	shows only after a request fails or finds nothing; no picture of it was looked at yet
+unshown	*	med.phases.retry	shows only after a request fails or finds nothing; no picture of it was looked at yet
+unshown	*	med.inventory.editor.error	shows only after a request fails or finds nothing; no picture of it was looked at yet
+unshown	*	med.inventory.editor.expiry.rule	shows only once the choice above it is made; no picture of it was looked at yet
+unshown	*	med.inventory.editor.firstuse.clear	shows only once the choice above it is made; no picture of it was looked at yet
+unshown	*	medications.composition.label.cancel	a state the invented answers of the captures do not lead to; no picture of it was looked at yet
+unshown	*	medications.composition.label.library	a state the invented answers of the captures do not lead to; no picture of it was looked at yet
+unshown	*	medications.composition.label.camera	a state the invented answers of the captures do not lead to; no picture of it was looked at yet
+unshown	*	medications.composition.label.error	shows only after a request fails or finds nothing; no picture of it was looked at yet
+unshown	*	notifications.email.validation	the answer to an action nobody takes in a capture; no picture of it was looked at yet
+unshown	*	notifications.email.testOk	the answer to an action nobody takes in a capture; no picture of it was looked at yet
+unshown	*	notifications.email.testFailure	the answer to an action nobody takes in a capture; no picture of it was looked at yet
+unshown	*	notifications.email.error	shows only after a request fails or finds nothing; no picture of it was looked at yet
+unshown	*	MeasurementReminderCreateSheet.rruleInvalid	the answer to an action nobody takes in a capture; no picture of it was looked at yet
+unshown	*	MeasurementReminderCreateSheet.anchorDate	shows only once the choice above it is made; no picture of it was looked at yet
+unshown	*	MeasurementReminderCreateSheet.enabled	a state the invented answers of the captures do not lead to; no picture of it was looked at yet
+unshown	*	visit.next.disabled	shows only after a request fails or finds nothing; no picture of it was looked at yet
+unshown	*	visit.next.series	a state the invented answers of the captures do not lead to; no picture of it was looked at yet
+unshown	*	notifications.ntfy.validation	the answer to an action nobody takes in a capture; no picture of it was looked at yet
+unshown	*	notifications.ntfy.testOk	the answer to an action nobody takes in a capture; no picture of it was looked at yet
+unshown	*	notifications.telegram.validation	the answer to an action nobody takes in a capture; no picture of it was looked at yet
+unshown	*	notifications.telegram.testOk	the answer to an action nobody takes in a capture; no picture of it was looked at yet
+unshown	*	series.detail.gone	shows only after a request fails or finds nothing; no picture of it was looked at yet
+unshown	*	series.form.condition.\(episode.id)	a state the invented answers of the captures do not lead to; no picture of it was looked at yet
+unshown	*	vorsorge.detail.screening.history	a state the invented answers of the captures do not lead to; no picture of it was looked at yet
+unshown	*	vorsorge.detail.snooze.day	shows only once the choice above it is made; no picture of it was looked at yet
+unshown	*	notifications.webhook.urlField	shows only once the choice above it is made; no picture of it was looked at yet
+unshown	*	notifications.webhook.headerNameField	shows only once the choice above it is made; no picture of it was looked at yet
+unshown	*	notifications.webhook.headerValueField	shows only once the choice above it is made; no picture of it was looked at yet
+unshown	*	notifications.webhook.validation	the answer to an action nobody takes in a capture; no picture of it was looked at yet
+unshown	*	notifications.webhook.testButton	shows only once the choice above it is made; no picture of it was looked at yet
+unshown	*	notifications.webhook.formatPicker	shows only once the choice above it is made; no picture of it was looked at yet
+unshown	*	notifications.webhook.testOk	the answer to an action nobody takes in a capture; no picture of it was looked at yet
+unshown	*	search.waiting	stands there for a moment only; no picture of it was looked at yet
+unshown	*	connection.signIn.nothing	shows only after a request fails or finds nothing; no picture of it was looked at yet
+unshown	*	settings.aboutMe.question.answerField	the answer to an action nobody takes in a capture; no picture of it was looked at yet
+unshown	*	settings.coach.restoreHeroRow	the answer to an action nobody takes in a capture; no picture of it was looked at yet
+unshown	*	settings.integrations.vendorMonitorRow	a state the invented answers of the captures do not lead to; no picture of it was looked at yet
+unshown	*	sharing.unified.visit	a state the invented answers of the captures do not lead to; no picture of it was looked at yet
+unshown	*	visits.upcoming	a state the invented answers of the captures do not lead to; no picture of it was looked at yet
+unshown	*	visits.past	a state the invented answers of the captures do not lead to; no picture of it was looked at yet
+unshown	*	AskCoachSheet+Provenance	a view whose words are in no capture since the first screens; still to be taken
+unshown	*	AskCoachSuggestionChip	a view whose words are in no capture since the first screens; still to be taken
+unshown	*	CoachBubble	a view whose words are in no capture since the first screens; still to be taken
+unshown	*	TodayTimedScoreRow	a view whose words are in no capture since the first screens; still to be taken
+unshown	*	DocumentRowSymbol	a view whose words are in no capture since the first screens; still to be taken
+unshown	*	ComplianceHeatmapSection	a view whose words are in no capture since the first screens; still to be taken
+unshown	*	MedicationSideEffectsBlock	a view whose words are in no capture since the first screens; still to be taken
+unshown	*	ChannelTestFailureRow	shows only after a request fails or finds nothing; no picture of it was looked at yet
+unshown	*	VorsorgeTrendStripView	a view whose words are in no capture since the first screens; still to be taken
+unshown	*	RecordSearchPageView	a view whose words are in no capture since the first screens; still to be taken
+silent	insights-bp-week-*	Button bpWeek.re*	the capture shows the page alone, the shell or the tab around it opens what it asks for
+silent	insights-ecg	Button insights.ecg.row.*	the capture shows the page alone, the shell or the tab around it opens what it asks for
+silent	insights-metric-hrv-other	Button insights.metric.hrv.otherMeasure	the capture shows the page alone, the shell or the tab around it opens what it asks for
+silent	insights-metric-lab	Button insights.labOverlay.report	the capture shows the page alone, the shell or the tab around it opens what it asks for
+silent	insights-metric-pulse*	Button insights.metric.pulse.ecgCrossLink	the capture shows the page alone, the shell or the tab around it opens what it asks for
+silent	insights-metric-sleep	Button insights.metric.sleep.hypnogram	the capture shows the page alone, the shell or the tab around it opens what it asks for
+silent	insights-metric-weight	Button Show all measurements*	the capture shows the page alone, the shell or the tab around it opens what it asks for
+silent	insights-target-range	Button Show all measurements*	the capture shows the page alone, the shell or the tab around it opens what it asks for
+silent	measurements-*	Button measurements.*.empty.*	the capture shows the page alone, the shell or the tab around it opens what it asks for
+silent	insights-coach-reengage	Button InsightsScreen.enableCoachCoin.header	the capture shows the page alone, the shell or the tab around it opens what it asks for
+silent	insights-score-detail*	Button insights.scoreSheet.contributor.*	the capture shows the page alone, the shell or the tab around it opens what it asks for
+silent	insights-medications	Button insights.medications.card.*	the capture shows the page alone, the shell or the tab around it opens what it asks for
+silent	insights-medications-empty	Button insights.medications.empty.add	the capture shows the page alone, the shell or the tab around it opens what it asks for
+silent	checkups-detail*	Button vorsorge.card.*	the capture shows the page alone, the shell or the tab around it opens what it asks for
+silent	dose-site	Button meds.quick.site.skip	the capture shows the step alone; the sheet around it takes the answer
+silent	quick-intake-confirm	Button meds.quick.confirm.cancel	the capture shows the step alone; the sheet around it takes the answer
+silent	insights-bp-week-start	Button bpWeek.option.start	the sheet it opens is open already
+silent	insights-metric-lab-choice	Button insights.labOverlay.choice	the menu it opens is open already
+silent	glp1-titration	Button glp1.site.clearOnLastInjection	the server of the capture answers with the same injection, so the page looks the same
+silent	sharing-*	Button sharing.unified.result.share	shares a file through the provider of the app, which a module on its own has not
+restless	insights-metric-sleep	designsystem.SheetWindow*	the sheet takes the height of its words, which come in while it opens
+restless	insights-*	screens.insights.sub.ScoreTimelineBars*	the sheet of the score grows to the full width while it opens, and the chart and the period bar measure themselves anew with it
+restless	insights-*	designsystem.HLChart*	the sheet of the score grows to the full width while it opens, and the chart and the period bar measure themselves anew with it
+restless	insights-*	designsystem.hlChartScrub*	the sheet of the score grows to the full width while it opens, and the chart and the period bar measure themselves anew with it
+restless	insights-*	designsystem.HLGlassPeriodSegments*	the sheet of the score grows to the full width while it opens, and the chart and the period bar measure themselves anew with it
+unseen	shell-shared-file	the rest of the screen	the file another app shared is taken once, and the second walk waits for it; documents-upload touches the same controls
+unseen	documents-upload-refused	the rest of the screen	the upload its steps wait for is over the second time; documents-upload touches the same controls
+unseen	measure-next	the rest of the screen	its steps save a reading, and the second save is refused by the store of the test; measure-bp touches the same controls
+unseen	dashboard-intakes-marked	the rest of the screen	the dose its steps take is settled the second time; dashboard-intakes touches the same controls
+unseen	dashboard-offline	the rest of the screen	its steps cut the connection, which is gone already the second time; dashboard touches the same controls
+unseen	insights-coach-reengage	the rest of the screen	the card is dismissed for good by the first walk; insights-overview touches the same controls
+unseen	insights-coach-suggestion	the rest of the screen	the suggestion is answered by the first walk; insights-overview touches the same controls
+unseen	25a-meds-refused	the rest of the screen	the dose its steps take is refused once; 25a-meds-top touches the same controls
+unasked	*	/api/integrations/fitbit-removal-notice/dismiss	transferred without a recorded flow; its method, query and body are still to be compared
+unasked	*	/api/documents/inbound/{id}/facts/{id}	transferred without a recorded flow; its method, query and body are still to be compared
+unasked	*	/api/documents/inbound/{id}/confirm	transferred without a recorded flow; its method, query and body are still to be compared
+unasked	*	/api/documents/inbound/{id}/thumbnail	transferred without a recorded flow; its method, query and body are still to be compared
+unasked	*	/api/settings/email	transferred without a recorded flow; its method, query and body are still to be compared
+unasked	*	/api/settings/email/test	transferred without a recorded flow; its method, query and body are still to be compared
+unasked	*	/api/settings/ntfy	transferred without a recorded flow; its method, query and body are still to be compared
+unasked	*	/api/settings/ntfy/test	transferred without a recorded flow; its method, query and body are still to be compared
+unasked	*	/api/settings/telegram	transferred without a recorded flow; its method, query and body are still to be compared
+unasked	*	/api/settings/telegram/test	transferred without a recorded flow; its method, query and body are still to be compared
+unasked	*	/api/settings/webhook	transferred without a recorded flow; its method, query and body are still to be compared
+unasked	*	/api/settings/webhook/test	transferred without a recorded flow; its method, query and body are still to be compared
+unasked	*	/api/settings/global-services	transferred without a recorded flow; its method, query and body are still to be compared

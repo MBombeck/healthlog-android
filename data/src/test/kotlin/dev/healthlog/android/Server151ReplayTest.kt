@@ -72,7 +72,7 @@ class Server151ReplayTest : ReplayTest() {
     }
 
     @Test
-    fun visits() = flow("visits.book", replaced = { "questions" in ((it["body"] as? JsonObject)?.keys.orEmpty()) }) { w, _ ->
+    fun visits() = flow("visits.book") { w, _ ->
         val repo = VisitsRepository(w.api)
         val list = repo.list()
         for (visit in list.upcoming + list.past) tell(visit)

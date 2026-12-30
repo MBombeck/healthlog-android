@@ -16,9 +16,10 @@ trap 'rm -rf "$build"' EXIT
     echo '}'
 } > "$build/MetricKind.swift"
 blocks="$(sed -n '/^blocks="/,/^"/p' blocks.sh | sed '1d;$d')"
-# The silhouette of a row stands in the file of a whole page.
+# The silhouette of a row stands in the file of a whole page, the retry of a banner in the file of another banner.
 { echo 'import SwiftUI'; awk '/^struct HLSkeletonRow/ { on = 1 } on { print } on && /^}/ { exit }' "$ios/DesignSystem/HLAsyncListScreen.swift"; } > "$build/HLSkeletonRow.swift"
-set -- "$ios/Util/HLNumberFormat.swift" "$ios/Util/AppLanguage.swift" "$ios/Util/HLWeekStart.swift" "$ios/Services/Logger.swift" "$ios/Models/SleepNightRating.swift" blocks-stubs.swift "$build/HLSkeletonRow.swift" charts.swift "$build/MetricKind.swift" \
+{ echo 'import SwiftUI'; awk '/^struct HLBannerRetryLabel/ { on = 1 } on { print } on && /^}/ { exit }' "$ios/DesignSystem/HLErrorBanner.swift"; } > "$build/HLBannerRetryLabel.swift"
+set -- "$ios/Util/HLNumberFormat.swift" "$ios/Util/AppLanguage.swift" "$ios/Util/HLWeekStart.swift" "$ios/Services/Logger.swift" "$ios/Models/SleepNightRating.swift" "$ios/Models/RecordedNumber.swift" blocks-stubs.swift "$build/HLSkeletonRow.swift" "$build/HLBannerRetryLabel.swift" charts.swift "$build/MetricKind.swift" \
     "$ios/Screens/Charts/MetricChartContent.swift" "$ios/Screens/Charts/MetricChartReferenceLines.swift"
 for name in $blocks HLChartStyle+Marks HLChartScrubber HLChartAxis HLChartReferenceLines HLChartDateAxis; do set -- "$@" "$ios/DesignSystem/$name.swift"; done
 

@@ -8015,7 +8015,7 @@
     <string name="t_bda0">—</string>
     <string name="t_no_data_yet_5d90">暂无数据</string>
     <string name="t_moves_to_the_archive_history_is_kept_and_f846">“%1$s” 将移入归档。历史会保留，之后可恢复。</string>
-    <string name="t_did_i_take_my_ibuprofen_today_in_healthl_16d1">“我在 HealthLog 里今天吃过布洛芬了吗”</string>
+    <string name="t_did_i_take_my_naproxen_today_in_healthlo_d693">“我在 HealthLog 里今天吃过布洛芬了吗”</string>
     <string name="t_how_was_my_week_f7fd">“我这周怎么样？”</string>
     <string name="t_log_blood_glucose_in_healthlog_22b3">“在 HealthLog 里记录血糖”</string>
     <string name="t_log_blood_pressure_in_healthlog_3ac6">“在 HealthLog 里记录血压”</string>

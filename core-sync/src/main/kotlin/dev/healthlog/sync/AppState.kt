@@ -1,11 +1,13 @@
 package dev.healthlog.sync
 
 import android.content.Context
+import androidx.datastore.core.handlers.ReplaceFileCorruptionHandler
 import androidx.datastore.preferences.core.MutablePreferences
 import androidx.datastore.preferences.core.Preferences
 import androidx.datastore.preferences.core.edit
 import androidx.datastore.preferences.core.intPreferencesKey
 import androidx.datastore.preferences.core.longPreferencesKey
+import androidx.datastore.preferences.core.preferencesOf
 import androidx.datastore.preferences.core.stringPreferencesKey
 import androidx.datastore.preferences.core.stringSetPreferencesKey
 import androidx.datastore.preferences.preferencesDataStore
@@ -74,6 +76,8 @@ data class Status(
     val usefulTypes: Set<String>? = null,
     /** The groups the user switched off. They are neither asked for nor read. */
     val groupsOff: Set<DataGroup> = emptySet(),
+    /** The user paused the first import, see [AppState.importPaused]. */
+    val importPaused: Boolean = false,
 )
 
 /** See [AppState.importScope]. */
@@ -111,6 +115,9 @@ object SyncError {
     /** Health Connect did not answer: it is starting, migrating or busy. */
     const val HEALTH_CONNECT_BUSY = "health_connect_busy"
 
+    /** Both in one run: a type could not be read, and the server failed on the days of phone use. */
+    const val SERVER_AND_HEALTH_CONNECT_BUSY = "server_and_health_connect_busy"
+
     /** The phone was restored from a backup: the pairing came along, its key did not. */
     const val RESTORED = "restored"
 
@@ -141,7 +148,7 @@ object SyncError {
     private const val UNREACHABLE_AFTER_MS = 24 * 3_600_000L
 
     /** The server answered the call, with an error. */
-    private val answers = setOf(UNAUTHORIZED, APP_TOO_OLD, SERVER, SERVER_REFUSED)
+    private val answers = setOf(UNAUTHORIZED, APP_TOO_OLD, SERVER, SERVER_REFUSED, SERVER_AND_HEALTH_CONNECT_BUSY)
 
     /**
      * Whether [code] deserves a notification, given the codes that were
@@ -182,15 +189,18 @@ object SyncError {
     }
 
     /**
-     * A stored token whose keystore key is gone for certain. When the keystore
-     * cannot answer ([keyPresent] null) nothing is decided, as on iOS, where a
-     * keychain that is not readable yet must not reset a pairing.
+     * A stored token that will never open again, see [TokenVault.opens]. When
+     * the keystore cannot answer ([opens] null) nothing is decided, as on iOS,
+     * where a keychain that is not readable yet must not reset a pairing.
      */
-    fun isOrphaned(sealedToken: String?, keyPresent: Boolean?): Boolean =
-        sealedToken != null && keyPresent == false
+    fun isOrphaned(sealedToken: String?, opens: Boolean?): Boolean =
+        sealedToken != null && opens == false
 
     /** Problems the app keeps trying to get past; a later run may, without anything changing on this phone. */
-    val transient = setOf(OFFLINE, SERVER, RATE_LIMITED, HEALTH_CONNECT_BUSY, SERVER_UNREACHABLE, SERVER_REFUSED, CERTIFICATE)
+    val transient = setOf(
+        OFFLINE, SERVER, RATE_LIMITED, HEALTH_CONNECT_BUSY, SERVER_AND_HEALTH_CONNECT_BUSY,
+        SERVER_UNREACHABLE, SERVER_REFUSED, CERTIFICATE,
+    )
 
     /**
      * The code for a read Health Connect refused in the middle of a run. With
@@ -201,11 +211,14 @@ object SyncError {
 
     /**
      * Whether the permissions as they are now settle the stored error [code],
-     * so the status need not wait for the next run to stop showing it.
+     * so the status need not wait for the next run to stop showing it. Asked
+     * only once Health Connect is there and current, which settles the errors
+     * about that.
      */
     fun settledByPermissions(code: String?, anyTypeGranted: Boolean, backgroundGranted: Boolean): Boolean = when (code) {
         NO_PERMISSION -> anyTypeGranted
         NO_BACKGROUND -> backgroundGranted
+        HEALTH_CONNECT_UNAVAILABLE, HEALTH_CONNECT_OUTDATED, HEALTH_CONNECT_UNSUPPORTED -> true
         else -> false
     }
 
@@ -213,7 +226,15 @@ object SyncError {
     fun untold(missing: Set<String>, told: Set<String>): Set<String> = missing - told
 }
 
-private val Context.appDataStore by preferencesDataStore(name = "app")
+private val LAST_ERROR = stringPreferencesKey("last_error")
+
+/**
+ * For the file with the pairing when it does not parse any more: the pairing
+ * is gone, and the user is asked to connect again as after [AppState.dropOrphanedPairing].
+ */
+internal val connectAgain = ReplaceFileCorruptionHandler<Preferences> { preferencesOf(LAST_ERROR to SyncError.RESTORED) }
+
+private val Context.appDataStore by preferencesDataStore(name = "app", corruptionHandler = connectAgain)
 
 /** Pairing, install id and the last run's outcome. */
 class AppState(private val context: Context) {
@@ -222,7 +243,7 @@ class AppState(private val context: Context) {
         val sealedToken = stringPreferencesKey("token")
         val installId = stringPreferencesKey("install_id")
         val lastSuccessAt = longPreferencesKey("last_success_at")
-        val lastError = stringPreferencesKey("last_error")
+        val lastError = LAST_ERROR
         val lastSent = intPreferencesKey("last_sent")
         val backfillPending = intPreferencesKey("backfill_pending")
         val lastDropped = intPreferencesKey("last_dropped")
@@ -247,6 +268,7 @@ class AppState(private val context: Context) {
         val agreed = intPreferencesKey("agreed")
         val usefulTypes = stringSetPreferencesKey("useful_types")
         val groupsOff = stringSetPreferencesKey("groups_off")
+        val importHeldUntil = longPreferencesKey("import_held_until")
     }
 
     private val json = Json { ignoreUnknownKeys = true }
@@ -287,6 +309,7 @@ class AppState(private val context: Context) {
         agreed = agreed(p[Keys.agreed], healthRead(p), p[Keys.lastSuccessAt]),
         usefulTypes = p[Keys.usefulTypes],
         groupsOff = groupsOff(p),
+        importPaused = p[Keys.importHeldUntil] == PAUSED,
     )
 
     private fun healthRead(p: Preferences): Boolean = !p[Keys.importTypes].isNullOrEmpty()
@@ -339,7 +362,7 @@ class AppState(private val context: Context) {
      */
     suspend fun dropOrphanedPairing(): Boolean {
         val p = context.appDataStore.data.first()
-        if (!SyncError.isOrphaned(p[Keys.sealedToken], TokenVault.hasKey())) {
+        if (!SyncError.isOrphaned(p[Keys.sealedToken], p[Keys.sealedToken]?.let(TokenVault::opens))) {
             // A pairing from before pairing ids existed gets one now.
             if (p[Keys.sealedToken] != null && p[Keys.pairingId] == null) {
                 context.appDataStore.edit { it[Keys.pairingId] = UUID.randomUUID().toString() }
@@ -424,13 +447,16 @@ class AppState(private val context: Context) {
     /**
      * True when [missing] holds a type the user was not told about yet, and
      * remembers all of them, so each missing type is said once and only once.
+     * What is missing at the first sync of a connection the user has just left
+     * out by hand, and is not told. Nothing is claimed while a notification
+     * would not be [heard].
      */
-    suspend fun claimMissingNotice(missing: Set<String>): Boolean {
+    suspend fun claimMissingNotice(missing: Set<String>, heard: Boolean = true): Boolean {
         var claim = false
         context.appDataStore.edit {
-            val told = it[Keys.toldMissing].orEmpty()
-            claim = SyncError.untold(missing, told).isNotEmpty()
-            if (claim) it[Keys.toldMissing] = told + missing
+            val told = it[Keys.toldMissing]
+            claim = told != null && heard && SyncError.untold(missing, told).isNotEmpty()
+            if (told == null || claim) it[Keys.toldMissing] = told.orEmpty() + missing
         }
         return claim
     }
@@ -458,16 +484,17 @@ class AppState(private val context: Context) {
      * Stores what a run of the pairing [pairingId] ended with. A run that ends
      * after the phone was paired again says nothing about the new pairing.
      *
-     * @return whether to notify; see [SyncError.shouldNotify].
+     * @return whether to notify; see [SyncError.shouldNotify]. While a
+     * notification would not be [heard] the one a problem gets is not used up.
      */
-    suspend fun recordError(code: String, pairingId: String?, now: Long = System.currentTimeMillis()): Boolean {
+    suspend fun recordError(code: String, pairingId: String?, now: Long = System.currentTimeMillis(), heard: Boolean = true): Boolean {
         var notify = false
         context.appDataStore.edit {
             if (it[Keys.pairingId] != pairingId) return@edit
             val since = SyncError.silence(code, it[Keys.silentSince], now)
             if (since == null) it.remove(Keys.silentSince) else it[Keys.silentSince] = since
             val notified = it[Keys.notified].orEmpty()
-            notify = SyncError.shouldNotify(code, notified, since, now)
+            notify = heard && SyncError.shouldNotify(code, notified, since, now)
             if (notify) it[Keys.notified] = notified + code
             it[Keys.lastError] = code
         }
@@ -507,6 +534,21 @@ class AppState(private val context: Context) {
             it[Keys.backfillTotal] = total
         }
     }
+
+    /** The first import stays out of the foreground until [until], or until the user opens the app or syncs; see [releaseImport]. */
+    suspend fun holdImport(until: Long = PAUSED) {
+        context.appDataStore.edit { it[Keys.importHeldUntil] = until }
+    }
+
+    suspend fun releaseImport() {
+        context.appDataStore.edit { it.remove(Keys.importHeldUntil) }
+    }
+
+    suspend fun importHeld(now: Long = System.currentTimeMillis()): Boolean =
+        now < (context.appDataStore.data.first()[Keys.importHeldUntil] ?: 0)
+
+    /** The user paused the first import. After Android's six hours it is only held for a while. */
+    suspend fun importPaused(): Boolean = context.appDataStore.data.first()[Keys.importHeldUntil] == PAUSED
 
     suspend fun wifiOnly(): Boolean = context.appDataStore.data.first()[Keys.wifiOnly] == 1
 
@@ -564,9 +606,23 @@ class AppState(private val context: Context) {
         }
     }
 
-    /** The types a run of the pairing [pairingId] reads, written when it starts to read them; see [importScope] and [Status.healthRead]. */
+    /**
+     * The types a run of the pairing [pairingId] reads, written when it starts
+     * to read them; see [importScope] and [Status.healthRead]. A type that
+     * joins after the first import was done brings a history of its own, so the
+     * import is on again from here and not only once this run has ended.
+     */
     suspend fun recordImportTypes(pairingId: String?, types: Set<String>) {
-        context.appDataStore.edit { if (it[Keys.pairingId] == pairingId) it[Keys.importTypes] = types }
+        context.appDataStore.edit {
+            if (it[Keys.pairingId] != pairingId) return@edit
+            val before = it[Keys.importTypes].orEmpty()
+            it[Keys.importTypes] = types
+            if (it[Keys.backfillPending] == 0 && before.isNotEmpty() && !before.containsAll(types)) {
+                it[Keys.backfillPending] = 1
+                it[Keys.backfillDone] = types.count(before::contains)
+                it[Keys.backfillTotal] = types.size
+            }
+        }
     }
 
     /** Forget token, server and sync progress. Data on the server stays. */
@@ -580,6 +636,9 @@ class AppState(private val context: Context) {
     }
 
     companion object {
+        /** Until the user goes on with it, see [importPaused]. */
+        private const val PAUSED = Long.MAX_VALUE
+
         /**
          * See [Status.agreed]. A new pairing stores 0 and [agree] stores 1.
          * Nothing [stored] means the phone was paired before the app asked:

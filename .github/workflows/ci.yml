@@ -113,6 +113,28 @@ jobs:
           python3 port/swift_tests.py --ios .ios --check
           CHECKS
 
+      - name: Read which commit core-sync is a copy of
+        id: sync
+        run: grep -E '^(commit|repository)=' port/sync-ref >> "$GITHUB_OUTPUT"
+
+      - name: Fetch HealthLog Sync
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          repository: ${{ steps.sync.outputs.repository }}
+          ref: ${{ steps.sync.outputs.commit }}
+          path: .sync
+          sparse-checkout: app/src
+          persist-credentials: false
+
+      - name: core-sync against its source
+        run: python3 port/sync_copy.py check .sync
+
+      - name: What HealthLog Sync has changed since
+        run: |
+          git -C .sync fetch --quiet --depth 1 origin main
+          git -C .sync checkout --quiet FETCH_HEAD
+          python3 port/sync_copy.py newer .sync
+
       - name: The app in one table
         run: python3 port/appmap.py --ios .ios >> "$GITHUB_STEP_SUMMARY"
 

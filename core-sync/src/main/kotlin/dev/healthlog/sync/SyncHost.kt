@@ -20,13 +20,18 @@ import dev.healthlog.sync.sync.DataStoreSyncStore
 import dev.healthlog.sync.sync.ImportProgress
 import dev.healthlog.sync.sync.Notifier
 import dev.healthlog.sync.sync.ScopedSyncStore
+import dev.healthlog.sync.sync.EarlierTotals
 import dev.healthlog.sync.sync.SentDatabase
+import dev.healthlog.sync.sync.SentLedger
 import dev.healthlog.sync.sync.SyncStore
 import dev.healthlog.sync.sync.SyncWorker
 import dev.healthlog.sync.sync.TypeProgress
 import java.time.Instant
 import java.util.concurrent.ConcurrentHashMap
 import kotlinx.coroutines.CancellationException
+import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.distinctUntilChanged
@@ -57,6 +62,9 @@ interface SyncEnvironment {
 
     /** The quiet notification of a first import at work. */
     fun progressNotification(stop: PendingIntent): Notification
+
+    /** Whether [showProblem] shows anything: the person can switch off the notifications of the app, or these alone. */
+    fun hearsProblems(): Boolean
     fun showProblem(code: String)
     fun clearProblem()
 }
@@ -64,11 +72,23 @@ interface SyncEnvironment {
 /** The few shared objects of the sync, created once. In the separate sync app this is its `Application`. */
 class SyncHost(private val context: Context, val environment: SyncEnvironment) {
     val appState = AppState(context)
+    internal val scope = CoroutineScope(SupervisorJob() + Dispatchers.Default)
     private val dataStoreSyncStore = DataStoreSyncStore(context)
     val syncStore: SyncStore get() = dataStoreSyncStore
 
-    /** The meals this phone sent, cleared with [syncStore]. */
-    internal val sentMeals by lazy { SentDatabase(context) }
+    private val sentDatabase by lazy { SentDatabase(context) }
+    private val earlierTotals = EarlierTotals(context)
+
+    /** What this phone sent for the pairing [id], cleared with [syncStore]. */
+    internal suspend fun sent(id: String): SentLedger {
+        earlierTotals.moveTo(sentDatabase)
+        return sentDatabase.of(id)
+    }
+
+    private suspend fun forgetSent() {
+        sentDatabase.clear()
+        earlierTotals.clear()
+    }
     val api: HealthLogApi get() = HealthLogApi(environment.httpClient())
 
     /** What a run reads from. A test puts its own in here. */
@@ -129,7 +149,7 @@ class SyncHost(private val context: Context, val environment: SyncEnvironment) {
                 // A run of the previous pairing must not carry on under the new one.
                 SyncWorker.cancelAll(context)
                 syncStore.clear()
-                sentMeals.clear()
+                forgetSent()
                 sharedRoutes.clear()
                 appState.savePairing(server.toString(), sealed)
                 Notifier.clearProblem(context)
@@ -193,7 +213,7 @@ class SyncHost(private val context: Context, val environment: SyncEnvironment) {
         SyncWorker.cancelAll(context)
         Notifier.clearProblem(context)
         syncStore.clear()
-        sentMeals.clear()
+        forgetSent()
         sharedRoutes.clear()
         appState.clear()
     }

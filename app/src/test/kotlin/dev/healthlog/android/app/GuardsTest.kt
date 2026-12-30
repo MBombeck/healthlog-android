@@ -103,6 +103,16 @@ class GuardsTest {
         assertEquals("missing in configChanges", emptyList<String>(), changes - handled.toSet())
     }
 
+    /** A picked film read whole ends the app: no `catch` for a failed read holds a lack of memory. */
+    @Test
+    fun `what another app hands over is read with a limit`() {
+        val opening = File("..").walkTopDown().onEnter { it.name != "build" && it.name != "test" }
+            .filter { it.extension == "kt" && "/src/main/" in it.path && "openInputStream(" in it.readText() }.toList()
+        assertTrue("$opening", opening.size >= 3)
+        val whole = Regex("""openInputStream\([^)]*\)[^\n]*(readBytes|readAllBytes|readText|source\(\))""")
+        assertEquals(emptyList<String>(), opening.filter { whole.containsMatchIn(it.readText()) }.map { it.name })
+    }
+
     /** `PrivacyCoverPolicy`: the phone always covers the app in the overview. */
     @Test
     fun `the overview of the running apps shows nothing`() {

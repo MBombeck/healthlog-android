@@ -62,6 +62,7 @@ import dev.healthlog.android.repositories.DocumentsRepository
 import dev.healthlog.android.screens.documents.DocumentFormat
 import dev.healthlog.android.screens.documents.DocumentKindMeta
 import dev.healthlog.android.screens.documents.DocumentUploadSheet
+import dev.healthlog.android.screens.documents.PickedDrafts
 import dev.healthlog.android.services.LogSanitizer
 import dev.healthlog.android.services.RecordFiling
 import dev.healthlog.android.stores.AppContainer
@@ -70,14 +71,16 @@ import dev.healthlog.android.stores.documentsStore
 import dev.healthlog.android.stores.imagingStore
 import dev.healthlog.android.stores.uploadReturningId
 import dev.healthlog.android.util.Calendar
+import dev.healthlog.android.util.FileTooLarge
 import dev.healthlog.android.util.ProfileDay
 import dev.healthlog.android.util.Task
 import dev.healthlog.android.util.localized
+import dev.healthlog.android.util.readWithin
 import dev.healthlog.android.util.tryOrNull
+import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 import okio.ByteString
-import okio.ByteString.Companion.toByteString
 
 /** The `@State` of the form. */
 internal class ImagingExamState(private val container: AppContainer, val exam: ImagingExam?, val permissions: ImagingPermissions) {
@@ -125,14 +128,13 @@ internal class ImagingExamState(private val container: AppContainer, val exam: I
     /** Into the vault as a part of this exam, on its day. No model reads it by itself. */
     suspend fun upload(files: List<PickedFile>) = uploading {
         val preset = DocumentUploadPreset.imaging(day = draft.dayKey(calendar))
-        val drafts = files.mapNotNull { file -> file.read()?.let { preset.draft(it, file.name, file.mimeType) } }
-        uploadAll(drafts, unreadable = files.size - drafts.size)
+        uploadAll(PickedDrafts.of(files, container.documentsStore.usage) { file, data -> preset.draft(data, file.name, file.mimeType) })
     }
 
     /** Exactly what was refused. */
     suspend fun retry() {
         val drafts = refused
-        uploading { uploadAll(drafts, unreadable = 0) }
+        uploading { uploadAll(PickedDrafts(drafts)) }
     }
 
     private suspend fun uploading(work: suspend () -> Unit) {
@@ -147,11 +149,12 @@ internal class ImagingExamState(private val container: AppContainer, val exam: I
     }
 
     /** Stores every file, then says what happened to all of them, the unreadable ones too. */
-    private suspend fun uploadAll(drafts: List<DocumentUploadDraft>, unreadable: Int) {
-        if (drafts.isEmpty() && unreadable == 0) return
+    private suspend fun uploadAll(picked: PickedDrafts) {
+        if (picked.isEmpty) return
+        val (drafts, unreadable, tooLarge) = picked
         uploadError = null
         refused = emptyList()
-        val failures = mutableListOf<DocumentOperationError>()
+        val failures = tooLarge.toMutableList<DocumentOperationError>()
         val again = mutableListOf<DocumentUploadDraft>()
         for (file in drafts) {
             container.documentsStore.uploadReturningId(file).fold(
@@ -166,7 +169,7 @@ internal class ImagingExamState(private val container: AppContainer, val exam: I
                 },
             )
         }
-        val outcome = DocumentImportOutcome(selected = drafts.size + unreadable, uploaded = drafts.size - again.size, unreadable = unreadable, failures = failures)
+        val outcome = DocumentImportOutcome(selected = picked.selected, uploaded = drafts.size - again.size, unreadable = unreadable, failures = failures)
         refused = again
         uploadError = if (outcome.failedCount == 0) null else uploadSentence(outcome)
     }
@@ -236,15 +239,31 @@ internal fun uploadSentence(outcome: DocumentImportOutcome): String = when {
 internal fun uploadSentence(error: Throwable): String = (error as? DocumentOperationError)?.let { DocumentUploadSheet.message(it) } ?: localized("documents.error.generic")
 
 /** A file chosen in the picker of the system, read when it goes out. */
-internal class PickedFile(val name: String, val mimeType: String, val read: suspend () -> ByteString?) {
+internal class PickedFile(
+    val name: String,
+    val mimeType: String,
+    /** Throws [FileTooLarge] for more than so many bytes. Null when it cannot be read. */
+    val read: suspend (limit: Long) -> ByteString?,
+) {
     companion object {
         fun of(resolver: ContentResolver, uri: Uri): PickedFile {
             val mimeType = resolver.getType(uri) ?: "application/octet-stream"
             val name = tryOrNull {
                 resolver.query(uri, arrayOf(OpenableColumns.DISPLAY_NAME), null, null, null)?.use { if (it.moveToFirst()) it.getString(0) else null }
             }
-            return PickedFile(name ?: uri.lastPathSegment ?: "file", mimeType) {
-                withContext(Dispatchers.IO) { tryOrNull { resolver.openInputStream(uri)?.use { it.readBytes().toByteString() } } }
+            return PickedFile(name ?: uri.lastPathSegment ?: "file", mimeType) { limit -> read(resolver, uri, limit) }
+        }
+
+        /** The one way a picked file comes into the app: as far as [limit] and no further. */
+        suspend fun read(resolver: ContentResolver, uri: Uri, limit: Long): ByteString? = withContext(Dispatchers.IO) {
+            try {
+                resolver.openInputStream(uri)?.readWithin(limit)
+            } catch (cancellation: CancellationException) {
+                throw cancellation
+            } catch (tooLarge: FileTooLarge) {
+                throw tooLarge
+            } catch (_: Exception) {
+                null
             }
         }
 

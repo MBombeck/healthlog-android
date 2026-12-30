@@ -24,7 +24,6 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.hapticfeedback.HapticFeedbackType
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.ui.platform.testTag
@@ -37,6 +36,7 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import dev.healthlog.android.designsystem.Font
 import dev.healthlog.android.designsystem.HLColor
+import dev.healthlog.android.designsystem.HLHaptic
 import dev.healthlog.android.designsystem.HLRadius
 import dev.healthlog.android.designsystem.HLSpace
 import dev.healthlog.android.designsystem.HLSurface
@@ -66,10 +66,10 @@ fun CelebrationOverlay(record: PersonalRecord, units: UnitPreferences, onDismiss
     val haptics = LocalHapticFeedback.current
     val dismiss by rememberUpdatedState(onDismiss)
     LaunchedEffect(record.id) {
-        haptics.performHapticFeedback(HapticFeedbackType.Confirm)
+        haptics.performHapticFeedback(HLHaptic.success)
         repeat(2) {
             delay(80.milliseconds)
-            haptics.performHapticFeedback(HapticFeedbackType.LongPress)
+            haptics.performHapticFeedback(HLHaptic.lift)
         }
         delay(2340.milliseconds)
         dismiss()

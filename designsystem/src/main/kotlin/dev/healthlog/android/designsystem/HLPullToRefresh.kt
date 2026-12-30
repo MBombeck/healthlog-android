@@ -23,7 +23,6 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.graphicsLayer
-import androidx.compose.ui.hapticfeedback.HapticFeedbackType
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.ui.semantics.clearAndSetSemantics
@@ -91,7 +90,7 @@ fun HlPullToRefresh(
         if (done && (isRefreshing || showsConfirmation)) {
             isRefreshing = false
             showsConfirmation = true
-            haptics.performHapticFeedback(HapticFeedbackType.Confirm)
+            haptics.performHapticFeedback(HLHaptic.success)
         } else if (!done) {
             showsConfirmation = false
         }

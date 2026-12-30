@@ -40,7 +40,6 @@ import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.TransformOrigin
 import androidx.compose.ui.graphics.graphicsLayer
-import androidx.compose.ui.hapticfeedback.HapticFeedbackType
 import androidx.compose.ui.input.pointer.PointerEventPass
 import androidx.compose.ui.input.pointer.PointerEventTimeoutCancellationException
 import androidx.compose.ui.input.pointer.changedToUp
@@ -160,7 +159,7 @@ internal fun ContextMenu(speaksEntries: Boolean, menu: MenuContent.() -> Unit, m
     var isPresented by remember { mutableStateOf(false) }
     val haptics = LocalHapticFeedback.current
     val open by rememberUpdatedState {
-        haptics.performHapticFeedback(HapticFeedbackType.LongPress)
+        haptics.performHapticFeedback(HLHaptic.lift)
         isPresented = true
     }
     val entries = MenuContent().apply(menu).items.filterIsInstance<MenuContent.Entry>()

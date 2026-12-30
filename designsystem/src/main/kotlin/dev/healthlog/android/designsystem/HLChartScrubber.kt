@@ -41,7 +41,7 @@ object HLChartScrubber {
     /** Area of the chosen point, in square points, as Swift Charts counts it. */
     internal const val selectionSymbolSize = 120f
 
-    internal val haptic: HapticFeedbackType get() = HapticFeedbackType.SegmentTick
+    internal val haptic: HapticFeedbackType get() = HLHaptic.selection
 
     /** The reading nearest to [to]. */
     fun <P> nearest(to: Instant, points: List<P>, date: (P) -> Instant): P? = points.minByOrNull { abs(date(it).timeIntervalSince(to)) }

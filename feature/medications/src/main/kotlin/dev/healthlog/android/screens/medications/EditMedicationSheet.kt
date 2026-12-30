@@ -18,7 +18,6 @@ import androidx.compose.ui.focus.FocusManager
 import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.focus.onFocusChanged
-import androidx.compose.ui.hapticfeedback.HapticFeedbackType
 import androidx.compose.ui.platform.LocalFocusManager
 import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.ui.platform.testTag
@@ -33,6 +32,7 @@ import dev.healthlog.android.designsystem.HLForm
 import dev.healthlog.android.designsystem.HLFormErrorText
 import dev.healthlog.android.designsystem.HLFormField
 import dev.healthlog.android.designsystem.HLFormPicker
+import dev.healthlog.android.designsystem.HLHaptic
 import dev.healthlog.android.designsystem.HLRowTitle
 import dev.healthlog.android.designsystem.HLSectionHeader
 import dev.healthlog.android.designsystem.HLSettingsToggleRow
@@ -367,8 +367,8 @@ fun EditMedicationSheet(
             lifecycleSection()
             saveError?.let { Section { HLFormErrorText(it.userFacingDescription, font = Font.hlSubhead) } }
         }
-        OnChange(saveTick) { _, _ -> haptics.performHapticFeedback(HapticFeedbackType.Confirm) }
-        OnChange(saveErrorTick) { _, _ -> haptics.performHapticFeedback(HapticFeedbackType.Reject) }
+        OnChange(saveTick) { _, _ -> haptics.performHapticFeedback(HLHaptic.success) }
+        OnChange(saveErrorTick) { _, _ -> haptics.performHapticFeedback(HLHaptic.failure) }
         LaunchedEffect(Unit) {
             delay(HLSheet.focusDelay)
             val anchor = landing.scrollAnchor

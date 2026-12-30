@@ -12,7 +12,6 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.hapticfeedback.HapticFeedbackType
 import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.ui.platform.testTag
 import dev.healthlog.android.designsystem.DatePicker
@@ -25,6 +24,7 @@ import dev.healthlog.android.designsystem.HLDeleteAction
 import dev.healthlog.android.designsystem.HLDeleteButton
 import dev.healthlog.android.designsystem.HLFormErrorText
 import dev.healthlog.android.designsystem.HLFormPicker
+import dev.healthlog.android.designsystem.HLHaptic
 import dev.healthlog.android.designsystem.HLLinkButton
 import dev.healthlog.android.designsystem.HLNumberField
 import dev.healthlog.android.designsystem.HLPage
@@ -222,7 +222,7 @@ fun MedicationSupplyEditorSheet(
             }
         }
         HlClosingAction(state.closing)
-        OnChange(state.writeErrorTick) { _, _ -> haptics.performHapticFeedback(HapticFeedbackType.Reject) }
+        OnChange(state.writeErrorTick) { _, _ -> haptics.performHapticFeedback(HLHaptic.failure) }
     }
 }
 

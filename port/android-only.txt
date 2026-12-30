@@ -38,6 +38,7 @@ designsystem/src/main/**/Gestures.kt: gestures a control of SwiftUI has on its o
 designsystem/src/main/**/HLAppearance.kt: ColorScheme and the system colours
 designsystem/src/main/**/HLColorAssets.kt: the colour sets of the asset catalogue, written by port/tokens.py
 designsystem/src/main/**/HLEnvironment.kt: the values SwiftUI hands down
+designsystem/src/main/**/HLHaptic.kt: the kinds of .sensoryFeedback, by their meaning
 designsystem/src/main/**/HLLayout+Insets.kt: EdgeInsets of the tokens
 designsystem/src/main/**/IcuFormats.kt: the formats of Foundation with ICU
 designsystem/src/main/**/Image.kt: Image(systemName:)

@@ -13,7 +13,6 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.hapticfeedback.HapticFeedbackType
 import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.semantics.Role
@@ -32,6 +31,7 @@ import dev.healthlog.android.designsystem.HLCard
 import dev.healthlog.android.designsystem.HLCardLayout
 import dev.healthlog.android.designsystem.HLColor
 import dev.healthlog.android.designsystem.HLEmptyState
+import dev.healthlog.android.designsystem.HLHaptic
 import dev.healthlog.android.designsystem.HLHitTarget
 import dev.healthlog.android.designsystem.HLIconSize
 import dev.healthlog.android.designsystem.HLPage
@@ -89,7 +89,7 @@ fun AnstehendeEinnahmenSheet(store: MedicationsStore, doors: DashboardDoors = Da
     val snapshot = AnstehendeEinnahmenSheet.makeSnapshot(store.derivedTodayIntakes, store.medications, now = now())
     val markTaken = { intakeId: String, site: InjectionSite? ->
         Task {
-            if (store.markIntakeQuickUndoable(intakeId, IntakeStatus.taken, injectionSite = site) !is WriteOutcome.Failed) haptics.performHapticFeedback(HapticFeedbackType.Confirm)
+            if (store.markIntakeQuickUndoable(intakeId, IntakeStatus.taken, injectionSite = site) !is WriteOutcome.Failed) haptics.performHapticFeedback(HLHaptic.success)
         }
         Unit
     }

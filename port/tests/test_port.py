@@ -393,6 +393,18 @@ class Forbidden(unittest.TestCase):
         self.assertFalse(self.kotlin("import androidx.compose.runtime.State", path="core/src/main/kotlin/A.kt"))
         self.assertTrue(self.kotlin("import androidx.compose.ui.Modifier", path="core/src/main/kotlin/A.kt"))
 
+    def test_haptics_go_by_their_meaning(self):
+        raw = "haptics.performHapticFeedback(HapticFeedbackType.Confirm)"
+        self.assertTrue(self.kotlin(raw))
+        self.assertFalse(self.kotlin("haptics.performHapticFeedback(HLHaptic.success)"))
+        self.assertFalse(self.kotlin(raw, path="designsystem/src/main/kotlin/HLHaptic.kt"))
+        self.assertTrue(self.kotlin(raw, path="designsystem/src/main/kotlin/DatePicker.kt"))
+
+    def test_the_files_that_still_name_a_raw_haptic_get_fewer(self):
+        for name in forbidden.RAW_HAPTICS:
+            found = list(forbidden.ROOT.glob(f"*/**/src/main/**/{name}"))
+            self.assertTrue(any("HapticFeedbackType." in path.read_text() for path in found), f"{name} names no raw type any more; take it off the list")
+
     def font(self, family):
         name = family.encode("utf-16-be")
         table = struct.pack(">HHH", 0, 1, 18) + struct.pack(">6H", 3, 1, 1033, 1, len(name), 0) + name

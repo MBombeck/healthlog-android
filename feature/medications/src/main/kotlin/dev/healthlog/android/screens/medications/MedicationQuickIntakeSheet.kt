@@ -14,7 +14,6 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.hapticfeedback.HapticFeedbackType
 import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.semantics.onClick
@@ -28,6 +27,7 @@ import dev.healthlog.android.designsystem.HLEmptyNote
 import dev.healthlog.android.designsystem.HLEmptyNoteAlignment
 import dev.healthlog.android.designsystem.HLFactGroup
 import dev.healthlog.android.designsystem.HLFactRow
+import dev.healthlog.android.designsystem.HLHaptic
 import dev.healthlog.android.designsystem.HLIconSize
 import dev.healthlog.android.designsystem.HLInlineProgress
 import dev.healthlog.android.designsystem.HLLayout
@@ -265,9 +265,9 @@ fun MedicationQuickIntakeConfirm(
                 recentSites = store.recentInjectionSites(medicationID = medication.id)
             }
             failedError = error
-            haptics.performHapticFeedback(HapticFeedbackType.Reject)
+            haptics.performHapticFeedback(HLHaptic.failure)
         } else {
-            if (outcome is MedicationsStore.WriteOutcome.Success) haptics.performHapticFeedback(HapticFeedbackType.Confirm)
+            if (outcome is MedicationsStore.WriteOutcome.Success) haptics.performHapticFeedback(HLHaptic.success)
             onCommitOutcome(outcome)
         }
     }

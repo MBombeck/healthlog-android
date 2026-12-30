@@ -15,7 +15,6 @@ import dev.healthlog.android.designsystem.HLCard
 import dev.healthlog.android.designsystem.HLDeleteAction
 import dev.healthlog.android.designsystem.HLEmptyState
 import dev.healthlog.android.designsystem.HLErrorState
-import dev.healthlog.android.designsystem.HLInsightProse
 import dev.healthlog.android.designsystem.HLLoadMoreRow
 import dev.healthlog.android.designsystem.HLLoadPhase
 import dev.healthlog.android.designsystem.HLPage
@@ -34,6 +33,7 @@ import dev.healthlog.android.models.CoachConversationDetailDTO
 import dev.healthlog.android.models.CoachConversationMessageDTO
 import dev.healthlog.android.models.CoachConversationSummaryDTO
 import dev.healthlog.android.screens.coach.CoachBubble
+import dev.healthlog.android.screens.coach.CoachProse
 import dev.healthlog.android.screens.coach.CoachUnavailableCard
 import dev.healthlog.android.screens.settings.CenteredProgress
 import dev.healthlog.android.screens.settings.rememberPush
@@ -124,8 +124,8 @@ private fun Transcript(detail: CoachConversationDetailDTO) = Column(Modifier.fil
 @Composable
 private fun MessageBubble(message: CoachConversationMessageDTO) {
     val isUser = message.role == CoachChatRole.user
-    val spoken = localizedString(if (isUser) "You: %@" else "Coach: %@", message.content)
-    CoachBubble(HLInsightProse.attributed(message.content), isUser, Modifier.clearAndSetSemantics { contentDescription = spoken })
+    val spoken = localizedString(if (isUser) "You: %@" else "Coach: %@", if (isUser) message.content else CoachProse.spoken(message.content))
+    CoachBubble(message.content, isUser, Modifier.clearAndSetSemantics { contentDescription = spoken })
 }
 
 // inlined: connectedBody, content, loading, emptyState, conversationsList, summaryCard: the parts above

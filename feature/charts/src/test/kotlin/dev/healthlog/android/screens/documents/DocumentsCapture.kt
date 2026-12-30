@@ -186,12 +186,16 @@ class DocumentsCapture(variant: CaptureVariant) : FiledRecordsCapture(variant) {
 
     @Test fun detailRead() {
         val world = vault(assist = true).readsDocuments()
-        page("document-read", DocumentRoute(world.document("d5")), world, "documents.detail.summary")
+        page("document-read", DocumentRoute(world.document("d5")), world, "documents.detail.summary") { waitFor("documents.detail.preview.pdf") }
     }
 
     @Test fun detailBelow() {
         val world = vault(assist = true).readsDocuments()
-        page("document-read-below", DocumentRoute(world.document("d5")), world, "documents.detail.summary") { show("related.row.medication") }
+        page("document-read-below", DocumentRoute(world.document("d5")), world, "documents.detail.summary") {
+            // It is taller than what stands there while it loads, and would push the page on.
+            waitFor("documents.detail.preview.pdf")
+            show("related.row.medication")
+        }
     }
 
     @Test fun detailMenu() {
@@ -207,6 +211,7 @@ class DocumentsCapture(variant: CaptureVariant) : FiledRecordsCapture(variant) {
     @Test fun review() {
         val world = vault(assist = true).readsDocuments()
         page("document-review", DocumentRoute(world.document("d5")), world, "documents.detail.summary") {
+            waitFor("documents.detail.preview.pdf")
             show("documents.detail.reviewFacts")
             tap("documents.detail.reviewFacts")
             waitFor("documents.review.fact")

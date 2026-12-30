@@ -18,6 +18,7 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.derivedStateOf
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.referentialEqualityPolicy
@@ -191,6 +192,8 @@ fun MedicationDetailScreen(
     LaunchedEffect(store.medication.id) { state.loadRelated() }
     // A dose that waited was refused: the page still shows it as done.
     OnChange(state.medicationsStore.dosesSettledByOutbox) { _, _ -> Task { state.reloadHistory() } }
+    // The next dose and the last take in the head are the list's, whoever read it again.
+    OnChange(state.medicationsStore.medications.firstOrNull { it.id == store.medication.id }) { _, listed -> listed?.let(store::updateMedication) }
     // inlined: reconcileLowSupplyAlert: the reminders do it with every change of the list
 
     HLNavigationPage(onBack, title = store.medication.name, actions = state.lifecycleMenu()) {
@@ -221,7 +224,7 @@ fun MedicationDetailScreen(
 
     Sheet(state.asksFor, { state.asksFor = null }) { target ->
         MedicationIntakeForm(
-            state.medicationsStore, preselectedMedicationID = target.medicationID, startsWithSkip = target.isSkip, cameFor = target.slot, onDone = { Task { state.reloadHistory() } },
+            state.medicationsStore, preselectedMedicationID = target.medicationID, startsWithSkip = target.isSkip, cameFor = target.slot, onDone = { Task { state.reloadAfterDose() } },
         )
     }
     val question = MedicationEndQuestion(store.medication)
@@ -268,7 +271,7 @@ private fun Sections(state: MedicationDetailScreenState, isHistoryExpanded: Bool
     val display = store.compliance?.complianceDisplay
     val medications = state.medicationsStore
     // A dose that waits for the network stands in the store and not yet in the history of this page.
-    val settled = remember(medications.todayIntakes, medications.doseConfirmation) { medications.settledDoses() }
+    val settled by remember(medications) { derivedStateOf { medications.settledDoses() } }
     MedicationHeroSection(
         medications.settlingNextDose(listOf(store.medication), settled).single(),
         drug = store.drug,

@@ -3,8 +3,8 @@
 32 163 270 18	role=staticText label=What changed since your last panel heading=True
 326 148 44 44	id=labs.clinicalSignals.dismiss role=button label=Dismiss actionable=True
 32 204 249 18	role=staticText label=Latest Nov 18, 2026 vs Oct 28, 2026
-32 242 338 44	role=staticText label=LDL-Cholesterin. 131 mg/dl. ↑ +7, before 124. Above range, Above range
-32 302 338 44	role=staticText label=TSH. 0.034 mIU/l. ↓ -0.005, before 0.039. Below range, Below range
+32 242 338 44	role=other label=LDL-Cholesterin. 131 mg/dl. ↑ +7, before 124. Above range
+32 302 338 44	role=other label=TSH. 0.034 mIU/l. ↓ -0.005, before 0.039. Below range
 16 378 370 32	id=labs.screen.sortModeSwitch role=other
 16 378 370 32	role=other label=Sort labs
 16 378 185 32	role=button label=By type actionable=True selected=True
@@ -63,8 +63,8 @@
 32 148 338 104	role=staticText label=Was sich seit deinem letzten Befund geändert hat heading=True
 32 260 64 64	id=labs.clinicalSignals.dismiss role=button label=Ausblenden actionable=True
 32 336 338 68	role=staticText label=Aktuell 18. Nov. 2026 vs. 28. Okt. 2026
-32 425 338 130	role=staticText label=LDL-Cholesterin. 131 mg/dl. ↑ +7, vorher 124. Über Bereich, Über Bereich
-32 571 338 130	role=staticText label=TSH. 0,034 mIU/l. ↓ -0,005, vorher 0,039. Unter Bereich, Unter Bereich
+32 425 338 130	role=other label=LDL-Cholesterin. 131 mg/dl. ↑ +7, vorher 124. Über Bereich
+32 571 338 130	role=other label=TSH. 0,034 mIU/l. ↓ -0,005, vorher 0,039. Unter Bereich
 16 733 370 32	id=labs.screen.sortModeSwitch role=other
 16 733 370 32	role=other label=Laborwerte sortieren
 16 733 185 32	role=button label=Nach Typ actionable=True selected=True
@@ -98,8 +98,8 @@
 32 165 270 15	role=staticText label=Was sich seit deinem letzten Befund geändert hat heading=True
 326 148 44 44	id=labs.clinicalSignals.dismiss role=button label=Ausblenden actionable=True
 32 204 266 18	role=staticText label=Aktuell 18. Nov. 2026 vs. 28. Okt. 2026
-32 242 338 44	role=staticText label=LDL-Cholesterin. 131 mg/dl. ↑ +7, vorher 124. Über Bereich, Über Bereich
-32 302 338 44	role=staticText label=TSH. 0,034 mIU/l. ↓ -0,005, vorher 0,039. Unter Bereich, Unter Bereich
+32 242 338 44	role=other label=LDL-Cholesterin. 131 mg/dl. ↑ +7, vorher 124. Über Bereich
+32 302 338 44	role=other label=TSH. 0,034 mIU/l. ↓ -0,005, vorher 0,039. Unter Bereich
 16 378 370 32	id=labs.screen.sortModeSwitch role=other
 16 378 370 32	role=other label=Laborwerte sortieren
 16 378 185 32	role=button label=Nach Typ actionable=True selected=True
@@ -158,8 +158,8 @@
 32 160 270 22	role=staticText label=지난 검사 이후 달라진 점 heading=True
 326 148 44 44	id=labs.clinicalSignals.dismiss role=button label=닫기 actionable=True
 32 204 284 22	role=staticText label=최근 2026년 11월 18일 vs 2026년 10월 28일
-32 246 338 44	role=staticText label=LDL-Cholesterin. 131 mg/dl. ↑ +7, 이전 124. 범위 위, 범위 위
-32 306 338 44	role=staticText label=TSH. 0.034 mIU/l. ↓ -0.005, 이전 0.039. 범위 아래, 범위 아래
+32 246 338 44	role=other label=LDL-Cholesterin. 131 mg/dl. ↑ +7, 이전 124. 범위 위
+32 306 338 44	role=other label=TSH. 0.034 mIU/l. ↓ -0.005, 이전 0.039. 범위 아래
 16 382 370 32	id=labs.screen.sortModeSwitch role=other
 16 382 370 32	role=other label=검사 정렬
 16 382 185 32	role=button label=유형별 actionable=True selected=True

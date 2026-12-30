@@ -1,13 +1,13 @@
 # englishDark
-16 128 370 515	id=mentalHealth.intro role=other
+16 128 370 467	id=mentalHealth.intro role=other
 16 128 216 18	role=staticText label=Depression screen, 9 questions
 32 186 338 38	id=mentalHealth.wording.originalNote role=staticText label=The questions keep their validated original wording.
 32 236 338 98	id=mentalHealth.form.disclaimer role=staticText label=This is a screening self-assessment, not a diagnosis. A high or low score does not mean you do or do not have a condition. Only a qualified health professional can diagnose. If you have concerns, please talk to your doctor.
 32 346 338 58	id=mentalHealth.intro.optInNote role=staticText label=Opt-in and private: your individual answers are encrypted, kept out of the AI Coach and exports, and never shared.
 16 444 335 18	id=mentalHealth.intro.stem role=staticText label=Erfundener Satz, den jede Frage zu Ende führt:
 16 486 370 48	id=mentalHealth.intro.continue role=button label=Next actionable=True
-16 558 370 62	role=staticText label=Source and license: Developed by Drs. Robert L. Spitzer, Janet B.W. Williams, Kurt Kroenke and colleagues, with an educational grant from Pfizer Inc. No permission required to reproduce, translate, display or distribute.
-16 620 60 22	id=sources.mentalHealth.PHQ9 role=button label=Sources and method actionable=True
+16 558 293 14	role=staticText label=Source and license: Erfundene Angabe des Servers
+16 572 60 22	id=sources.mentalHealth.PHQ9 role=button label=Sources and method actionable=True
 143 74 116 20	role=staticText label=PHQ-9 (mood) heading=True
 16 62 44 44	id=mentalHealth.abort role=button label=Cancel actionable=True
 16 128 216 18	text=Depression screen, 9 questions lines=1
@@ -16,19 +16,19 @@
 32 346 338 58	text=Opt-in and private: your individual answers are encrypted, kept out of the AI Coach and exports, and never shared. lines=3
 16 444 335 18	text=Erfundener Satz, den jede Frage zu Ende führt: lines=1
 182 500 38 20	text=Next lines=1
-16 558 370 62	text=Source and license: Developed by Drs. Robert L. Spitzer, Janet B.W. Williams, Kurt Kroenke and colleagues, with an educational grant from Pfizer Inc. No permission required to reproduce, translate, display or distribute. lines=4
-30 624 46 14	text=Sources lines=1
+16 558 293 14	text=Source and license: Erfundene Angabe des Servers lines=1
+30 576 46 14	text=Sources lines=1
 143 74 116 20	text=PHQ-9 (mood) lines=1
 # germanLargestFont
-16 128 370 1267	id=mentalHealth.intro role=other
+16 128 370 1107	id=mentalHealth.intro role=other
 16 128 370 68	role=staticText label=Depressions-Screening, 9 Fragen
 32 236 338 68	id=mentalHealth.wording.originalNote role=staticText label=Die Fragen stehen im geprüften Originalwortlaut.
 32 317 338 392	id=mentalHealth.form.disclaimer role=staticText label=Dies ist ein Screening-Selbsttest, keine Diagnose. Ein hoher oder niedriger Wert bedeutet nicht, dass eine Erkrankung vorliegt oder nicht. Nur eine qualifizierte Fachperson kann eine Diagnose stellen. Bei Sorgen sprich bitte mit deiner Ärztin oder deinem Arzt.
 32 721 338 212	id=mentalHealth.intro.optInNote role=staticText label=Freiwillig und privat: Deine einzelnen Antworten sind verschlüsselt, bleiben aus dem KI-Coach und aus Exporten heraus und werden nie geteilt.
 16 973 370 68	id=mentalHealth.intro.stem role=staticText label=Erfundener Satz, den jede Frage zu Ende führt:
 16 1066 370 48	id=mentalHealth.intro.continue role=button label=Weiter actionable=True
-16 1138 370 221	role=staticText label=Quelle und Lizenz im Original: Developed by Drs. Robert L. Spitzer, Janet B.W. Williams, Kurt Kroenke and colleagues, with an educational grant from Pfizer Inc. No permission required to reproduce, translate, display or distribute.
-16 1358 105 37	id=sources.mentalHealth.PHQ9 role=button label=Quellen und Methode actionable=True
+16 1138 370 61	role=staticText label=Quelle und Lizenz im Original: Erfundene Angabe des Servers
+16 1198 105 37	id=sources.mentalHealth.PHQ9 role=button label=Quellen und Methode actionable=True
 126 74 150 20	role=staticText label=PHQ-9 (Stimmung) heading=True
 16 62 44 44	id=mentalHealth.abort role=button label=Abbrechen actionable=True
 16 128 370 68	text=Depressions-Screening, 9 Fragen lines=2
@@ -37,19 +37,19 @@
 32 721 338 212	text=Freiwillig und privat: Deine einzelnen Antworten sind verschlüsselt, bleiben aus dem KI-Coach und aus Exporten heraus und werden nie geteilt. lines=6
 16 973 370 68	text=Erfundener Satz, den jede Frage zu Ende führt: lines=2
 158 1072 86 35	text=Weiter lines=1
-16 1138 370 221	text=Quelle und Lizenz im Original: Developed by Drs. Robert L. Spitzer, Janet B.W. Williams, Kurt Kroenke and colleagues, with an educational grant from Pfizer Inc. No permission required to reproduce, translate, display or distribute. lines=7
-42 1362 79 29	text=Quellen lines=1
+16 1138 370 61	text=Quelle und Lizenz im Original: Erfundene Angabe des Servers lines=2
+42 1202 79 29	text=Quellen lines=1
 126 74 150 20	text=PHQ-9 (Stimmung) lines=1
 # germanLight
-16 128 370 515	id=mentalHealth.intro role=other
+16 128 370 467	id=mentalHealth.intro role=other
 16 128 229 18	role=staticText label=Depressions-Screening, 9 Fragen
 32 186 338 18	id=mentalHealth.wording.originalNote role=staticText label=Die Fragen stehen im geprüften Originalwortlaut.
 32 216 338 118	id=mentalHealth.form.disclaimer role=staticText label=Dies ist ein Screening-Selbsttest, keine Diagnose. Ein hoher oder niedriger Wert bedeutet nicht, dass eine Erkrankung vorliegt oder nicht. Nur eine qualifizierte Fachperson kann eine Diagnose stellen. Bei Sorgen sprich bitte mit deiner Ärztin oder deinem Arzt.
 32 346 338 58	id=mentalHealth.intro.optInNote role=staticText label=Freiwillig und privat: Deine einzelnen Antworten sind verschlüsselt, bleiben aus dem KI-Coach und aus Exporten heraus und werden nie geteilt.
 16 444 335 18	id=mentalHealth.intro.stem role=staticText label=Erfundener Satz, den jede Frage zu Ende führt:
 16 486 370 48	id=mentalHealth.intro.continue role=button label=Weiter actionable=True
-16 558 370 62	role=staticText label=Quelle und Lizenz im Original: Developed by Drs. Robert L. Spitzer, Janet B.W. Williams, Kurt Kroenke and colleagues, with an educational grant from Pfizer Inc. No permission required to reproduce, translate, display or distribute.
-16 620 57 22	id=sources.mentalHealth.PHQ9 role=button label=Quellen und Methode actionable=True
+16 558 351 14	role=staticText label=Quelle und Lizenz im Original: Erfundene Angabe des Servers
+16 572 57 22	id=sources.mentalHealth.PHQ9 role=button label=Quellen und Methode actionable=True
 126 74 150 20	role=staticText label=PHQ-9 (Stimmung) heading=True
 16 62 44 44	id=mentalHealth.abort role=button label=Abbrechen actionable=True
 16 128 229 18	text=Depressions-Screening, 9 Fragen lines=1
@@ -58,19 +58,19 @@
 32 346 338 58	text=Freiwillig und privat: Deine einzelnen Antworten sind verschlüsselt, bleiben aus dem KI-Coach und aus Exporten heraus und werden nie geteilt. lines=3
 16 444 335 18	text=Erfundener Satz, den jede Frage zu Ende führt: lines=1
 175 500 52 20	text=Weiter lines=1
-16 558 370 62	text=Quelle und Lizenz im Original: Developed by Drs. Robert L. Spitzer, Janet B.W. Williams, Kurt Kroenke and colleagues, with an educational grant from Pfizer Inc. No permission required to reproduce, translate, display or distribute. lines=4
-30 624 43 14	text=Quellen lines=1
+16 558 351 14	text=Quelle und Lizenz im Original: Erfundene Angabe des Servers lines=1
+30 576 43 14	text=Quellen lines=1
 126 74 150 20	text=PHQ-9 (Stimmung) lines=1
 # koreanLight
-16 128 370 478	id=mentalHealth.intro role=other
+16 128 370 430	id=mentalHealth.intro role=other
 16 128 103 22	role=staticText label=우울 선별, 9문항
 32 190 338 22	id=mentalHealth.wording.originalNote role=staticText label=질문은 검증된 원문 그대로입니다.
 32 224 338 82	id=mentalHealth.form.disclaimer role=staticText label=이 검사는 선별용 자가 평가이며 진단이 아니에요. 점수가 높거나 낮다고 해서 어떤 질환이 있거나 없다는 뜻은 아니에요. 진단은 자격을 갖춘 의료 전문가만 할 수 있어요. 걱정되는 점이 있다면 의사와 상담해 주세요.
 32 318 338 42	id=mentalHealth.intro.optInNote role=staticText label=선택 사항이며 비공개예요. 개별 답변은 암호화되고, AI 코치와 내보내기에서 제외되며, 절대 공유되지 않아요.
 16 400 335 18	id=mentalHealth.intro.stem role=staticText label=Erfundener Satz, den jede Frage zu Ende führt:
 16 442 370 48	id=mentalHealth.intro.continue role=button label=다음 actionable=True
-16 514 370 66	role=staticText label=출처 및 라이선스(원문): Developed by Drs. Robert L. Spitzer, Janet B.W. Williams, Kurt Kroenke and colleagues, with an educational grant from Pfizer Inc. No permission required to reproduce, translate, display or distribute.
-16 580 36 26	id=sources.mentalHealth.PHQ9 role=button label=출처 및 방법 actionable=True
+16 514 299 18	role=staticText label=출처 및 라이선스(원문): Erfundene Angabe des Servers
+16 532 36 26	id=sources.mentalHealth.PHQ9 role=button label=출처 및 방법 actionable=True
 150 71 102 25	role=staticText label=PHQ-9 (기분) heading=True
 16 62 44 44	id=mentalHealth.abort role=button label=취소 actionable=True
 16 128 103 22	text=우울 선별, 9문항 lines=1
@@ -79,6 +79,6 @@
 32 318 338 42	text=선택 사항이며 비공개예요. 개별 답변은 암호화되고, AI 코치와 내보내기에서 제외되며, 절대 공유되지 않아요. lines=2
 16 400 335 18	text=Erfundener Satz, den jede Frage zu Ende führt: lines=1
 185 454 32 25	text=다음 lines=1
-16 514 370 66	text=출처 및 라이선스(원문): Developed by Drs. Robert L. Spitzer, Janet B.W. Williams, Kurt Kroenke and colleagues, with an educational grant from Pfizer Inc. No permission required to reproduce, translate, display or distribute. lines=4
-30 584 23 18	text=출처 lines=1
+16 514 299 18	text=출처 및 라이선스(원문): Erfundene Angabe des Servers lines=1
+30 536 23 18	text=출처 lines=1
 150 71 102 25	text=PHQ-9 (기분) lines=1

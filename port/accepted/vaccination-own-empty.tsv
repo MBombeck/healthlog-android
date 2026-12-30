@@ -1,0 +1,47 @@
+# englishDark
+0 0 402 874	id=vaccinations.custom role=other
+119 371 164 20	role=staticText label=No own vaccines yet heading=True
+57 399 288 18	role=staticText label=For vaccines that are missing from the list.
+41 429 320 48	id=vaccinations.custom.empty.add role=button label=Add own vaccine actionable=True
+145 74 112 20	role=staticText label=Own vaccines heading=True
+16 62 44 44	id=BackButton role=button label=Back actionable=True
+119 371 164 20	text=No own vaccines yet lines=1
+57 399 288 18	text=For vaccines that are missing from the list. lines=1
+146 443 136 20	text=Add own vaccine lines=1
+145 74 112 20	text=Own vaccines lines=1
+# germanLargestFont
+0 0 402 874	id=vaccinations.custom role=other
+32 305 338 72	role=staticText label=Noch keine eigenen Impfstoffe heading=True
+32 385 338 68	role=staticText label=Für Impfstoffe, die in der Liste fehlen.
+41 466 320 77	id=vaccinations.custom.empty.add role=button label=Eigenen Impfstoff anlegen actionable=True
+131 74 139 20	role=staticText label=Eigene Impfstoffe heading=True
+16 62 44 44	id=BackButton role=button label=Zurück actionable=True
+32 305 338 72	text=Noch keine eigenen Impfstoffe lines=2
+32 385 338 68	text=Für Impfstoffe, die in der Liste fehlen. lines=2
+57 470 288 69	text=Eigenen Impfstoff anlegen
+85 470 106 35	text=Eigenen lines=1
+198 470 120 35	text=Impfstoff lines=1
+149 504 104 35	text=anlegen lines=1
+131 74 139 20	text=Eigene Impfstoffe lines=1
+# germanLight
+0 0 402 874	id=vaccinations.custom role=other
+80 371 242 20	role=staticText label=Noch keine eigenen Impfstoffe heading=True
+74 399 255 18	role=staticText label=Für Impfstoffe, die in der Liste fehlen.
+41 429 320 48	id=vaccinations.custom.empty.add role=button label=Eigenen Impfstoff anlegen actionable=True
+131 74 139 20	role=staticText label=Eigene Impfstoffe heading=True
+16 62 44 44	id=BackButton role=button label=Zurück actionable=True
+80 371 242 20	text=Noch keine eigenen Impfstoffe lines=1
+74 399 255 18	text=Für Impfstoffe, die in der Liste fehlen. lines=1
+111 443 207 20	text=Eigenen Impfstoff anlegen lines=1
+131 74 139 20	text=Eigene Impfstoffe lines=1
+# koreanLight
+0 0 402 874	id=vaccinations.custom role=other
+91 367 220 25	role=staticText label=아직 직접 추가한 백신이 없어요 heading=True
+95 400 211 22	role=staticText label=목록에 없는 백신을 위한 곳이에요.
+41 434 320 48	id=vaccinations.custom.empty.add role=button label=백신 직접 추가 actionable=True
+142 71 118 25	role=staticText label=직접 추가한 백신 heading=True
+16 62 44 44	id=BackButton role=button label=뒤로 actionable=True
+91 367 220 25	text=아직 직접 추가한 백신이 없어요 lines=1
+95 400 211 22	text=목록에 없는 백신을 위한 곳이에요. lines=1
+163 445 102 25	text=백신 직접 추가 lines=1
+142 71 118 25	text=직접 추가한 백신 lines=1

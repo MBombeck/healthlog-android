@@ -1,6 +1,6 @@
 # englishDark
 20 130 362 4	id=onboarding.progress role=other label=Welcome value=Step 1 of 7
-107 278 188 82	role=staticText label=Your health.\nYour pace.
+107 278 188 82	role=staticText label=Your health.\nYour pace. heading=True
 20 372 362 42	role=staticText label=Values, medications, mood: in one place, at your pace.
 20 430 362 38	id=onboarding.welcome.serverRequired role=staticText label=Next, connect HealthLog to your own server. Your health data stays under your control.
 20 484 362 34	role=staticText label=Log your vitals, Blood pressure, weight, glucose, pulse: fast and painless.
@@ -19,7 +19,7 @@
 133 792 104 24	text=Get started lines=1
 # germanLargestFont
 20 130 362 4	id=onboarding.progress role=other label=Willkommen value=Schritt 1 von 7
-27 278 349 100	role=staticText label=Deine Gesundheit.\nDein Tempo.
+27 278 349 100	role=staticText label=Deine Gesundheit.\nDein Tempo. heading=True
 20 390 362 110	role=staticText label=Werte, Medikamente, Stimmung: an einer Stelle, in deinem Rhythmus.
 20 516 362 176	id=onboarding.welcome.serverRequired role=staticText label=Gleich verbindest du HealthLog mit deinem eigenen Server. Deine Gesundheitsdaten bleiben unter deiner Kontrolle.
 20 708 362 127	role=staticText label=Vitalwerte erfassen, Blutdruck, Gewicht, Glukose, Puls: schnell und schmerzfrei.
@@ -38,7 +38,7 @@
 107 784 139 41	text=Loslegen lines=1
 # germanLight
 20 130 362 4	id=onboarding.progress role=other label=Willkommen value=Schritt 1 von 7
-56 278 289 82	role=staticText label=Deine Gesundheit.\nDein Tempo.
+56 278 289 82	role=staticText label=Deine Gesundheit.\nDein Tempo. heading=True
 20 372 362 42	role=staticText label=Werte, Medikamente, Stimmung: an einer Stelle, in deinem Rhythmus.
 20 430 362 58	id=onboarding.welcome.serverRequired role=staticText label=Gleich verbindest du HealthLog mit deinem eigenen Server. Deine Gesundheitsdaten bleiben unter deiner Kontrolle.
 20 504 362 50	role=staticText label=Vitalwerte erfassen, Blutdruck, Gewicht, Glukose, Puls: schnell und schmerzfrei.
@@ -57,7 +57,7 @@
 143 792 84 24	text=Loslegen lines=1
 # koreanLight
 20 130 362 4	id=onboarding.progress role=other label=환영 value=7단계 중 1단계
-129 278 144 91	role=staticText label=나의 건강.\n나의 속도.
+129 278 144 91	role=staticText label=나의 건강.\n나의 속도. heading=True
 65 381 273 25	role=staticText label=측정값, 약, 기분: 한곳에서 내 속도대로.
 20 422 362 42	id=onboarding.welcome.serverRequired role=staticText label=이제 HealthLog를 내 서버에 연결해요. 건강 데이터는 계속 내가 관리해요.
 20 480 362 42	role=staticText label=바이탈 기록, 혈압, 체중, 혈당, 맥박: 빠르고 간편하게.

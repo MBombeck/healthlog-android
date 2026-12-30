@@ -118,12 +118,12 @@ func bodyDataFlows() async {
         for row in try await repo.biomarkers().biomarkers { say(row.id, row.name, row.lowerBound ?? -1, row.upperBound ?? -1, row.aliases.joined(separator: ","), row.context ?? "-") }
         try await say(repo.labDetail(id: "lab-1").note ?? "-")
         _ = try await repo.biomarker(id: "bio-1")
-        _ = try await repo.createLab(LabResultCreate(biomarkerId: "bio-1", value: 21.5, takenAt: "2026-12-01", note: "after a cold"), idempotencyKey: key)
-        _ = try await repo.createLab(LabResultCreate(panel: "Iron", analyte: "Transferrin", valueText: "negative", unit: "g/L", referenceLow: 2, referenceHigh: 3.6, takenAt: "2026-12-01", source: "OCR"))
+        _ = try await repo.createLab(LabResultCreate(biomarkerId: "bio-1", value: 21.5, takenAt: "2026-12-01", note: "after a cold"), idempotencyKey: key, clientEntityId: "new-1")
+        _ = try await repo.createLab(LabResultCreate(panel: "Iron", analyte: "Transferrin", valueText: "negative", unit: "g/L", referenceLow: 2, referenceHigh: 3.6, takenAt: "2026-12-01", source: "OCR"), clientEntityId: "new-1")
         _ = try await repo.updateLab(id: "lab-1", LabResultPatch(panel: .clear, value: 22, referenceLow: .set(25), takenAt: "2026-12-02", note: .clear))
         try await repo.deleteLab(id: "lab-1")
         try await say(repo.restoreLabs(ids: ["lab-1", "lab-2"]))
-        _ = try await repo.createBiomarker(BiomarkerCreate(name: "Ferritin", unit: "µg/L", lowerBound: 30, context: "fasting", panel: "Iron"))
+        _ = try await repo.createBiomarker(BiomarkerCreate(name: "Ferritin", unit: "µg/L", lowerBound: 30, context: "fasting", panel: "Iron"), clientEntityId: "new-1")
         _ = try await repo.updateBiomarker(id: "bio-1", BiomarkerPatch(name: "Ferritin", upperBound: .clear, context: .set("sober"), hidden: true, aliases: ["Ferritin (S)"]))
         let merge = try await repo.mergeBiomarkers(into: "bio-1", sourceIds: ["bio-2"], dryRun: true)
         say(merge.movedReadings, merge.sources.first?.conversion.rawValue ?? "-", merge.aliasesAdded.joined(separator: ","))
@@ -177,9 +177,9 @@ func bodyDataFlows() async {
         _ = try await repo.customMetric(id: "metric-1")
         let page = try await repo.entries(metricID: "metric-1")
         say(page.meta.total, page.entries.first?.note ?? "-")
-        _ = try await repo.createMetric(CustomMetricCreate(name: "Back pain", unit: "points", targetLow: 0, targetHigh: 3, decimals: 0, description: "in the evening", correlationEnabled: true))
+        _ = try await repo.createMetric(CustomMetricCreate(name: "Back pain", unit: "points", targetLow: 0, targetHigh: 3, decimals: 0, description: "in the evening", correlationEnabled: true), clientEntityId: "new-1")
         _ = try await repo.updateMetric(id: "metric-1", CustomMetricPatch(name: "Back", targetLow: .clear, targetHigh: .set(4), decimals: .set(1), description: .clear, correlationEnabled: false))
-        _ = try await repo.createEntry(metricID: "metric-1", CustomMetricEntryCreate(value: 2, measuredAt: "2026-12-20T08:00:00Z", note: "evening"))
+        _ = try await repo.createEntry(metricID: "metric-1", CustomMetricEntryCreate(value: 2, measuredAt: "2026-12-20T08:00:00Z", note: "evening"), clientEntityId: "new-1")
         _ = try await repo.updateEntry(metricID: "metric-1", entryID: "entry-1", CustomMetricEntryPatch(value: 3, note: .clear))
         try await repo.deleteEntry(metricID: "metric-1", entryID: "entry-1")
         try await repo.deleteMetric(id: "metric-1")
@@ -284,7 +284,7 @@ func bodyDataFlows() async {
         draft.prescriberId = "doc-a"
         draft.episodeId = "ep-1"
         draft.note = " mornings "
-        _ = try await repo.create(draft.createBody())
+        _ = try await repo.create(draft.createBody(), idempotencyKey: key)
         var change = TreatmentSeriesDraft(editing: series, today: now)
         change.title = "Shoulder"
         change.plannedSessions = nil
@@ -308,8 +308,8 @@ func bodyDataFlows() async {
 
         let reminders = MeasurementReminderRepository(api: w.api)
         for row in try await reminders.list() { say(row.id, row.label, row.intervalDays ?? -1, row.origin.rawValue, wire(row.nextDueAt), row.skipCount, row.enabled) }
-        _ = try await reminders.create(MeasurementReminderCreate(label: "Teeth", measurementType: nil, cadence: .interval(180), anchorDate: slot, notifyHour: 9, location: " ", enabled: true))
-        _ = try await reminders.create(MeasurementReminderCreate(label: "Blood", measurementType: "WEIGHT", cadence: .rrule("FREQ=YEARLY"), anchorDate: nil, notifyHour: 8, location: " Clinic ", enabled: false))
+        _ = try await reminders.create(MeasurementReminderCreate(label: "Teeth", measurementType: nil, cadence: .interval(180), anchorDate: slot, notifyHour: 9, location: " ", enabled: true), idempotencyKey: key)
+        _ = try await reminders.create(MeasurementReminderCreate(label: "Blood", measurementType: "WEIGHT", cadence: .rrule("FREQ=YEARLY"), anchorDate: nil, notifyHour: 8, location: " Clinic ", enabled: false), idempotencyKey: key)
         _ = try await reminders.update(id: "rem-1", patch: MeasurementReminderUpdate(label: "Teeth", intervalDays: .clear, rrule: .set("FREQ=YEARLY"), anchorDate: .set(slot), location: .clear))
         _ = try await reminders.satisfy(id: "rem-1")
         try await say(reminders.complete(id: "rem-1").completed)

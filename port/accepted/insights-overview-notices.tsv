@@ -53,8 +53,9 @@
 256 134 74 34	id=insights.tabStrip.pill.weight role=button label=Weight actionable=True
 339 134 80 34	id=insights.tabStrip.pill.group.heart role=button label=Heart actionable=True
 427 134 64 34	id=insights.tabStrip.pill.sleep role=button label=Sleep actionable=True
-499 134 65 34	id=insights.tabStrip.pill.steps role=button label=Steps actionable=True
-572 135 43 32	id=insights.tabStrip.customize role=button label=Customize tab strip actionable=True
+499 134 112 34	id=insights.tabStrip.pill.medications role=button label=Medications actionable=True
+619 134 65 34	id=insights.tabStrip.pill.steps role=button label=Steps actionable=True
+691 135 43 32	id=insights.tabStrip.customize role=button label=Customize tab strip actionable=True
 16 74 125 41	text=Insights
 16 74 125 41	text=Insights lines=1
 16 -205 370 20	text=Scores lines=1
@@ -124,13 +125,15 @@
 268 142 50 18	text=Weight lines=1
 351 142 40 18	text=Heart lines=1
 439 142 40 18	text=Sleep lines=1
-511 142 41 18	text=Steps lines=1
+511 142 88 18	text=Medications lines=1
+631 142 41 18	text=Steps lines=1
 28 142 68 18	text=Overview lines=1
 128 142 108 18	text=Blood pressure lines=1
 268 142 50 18	text=Weight lines=1
 351 142 40 18	text=Heart lines=1
 439 142 40 18	text=Sleep lines=1
-511 142 41 18	text=Steps lines=1
+511 142 88 18	text=Medications lines=1
+631 142 41 18	text=Steps lines=1
 # germanLargestFont
 0 0 402 874	id=insights.page.overview role=other
 16 74 151 49	id=insights.page.header.title.overview role=staticText label=Insights heading=True
@@ -458,8 +461,9 @@
 136 140 52 38	id=insights.tabStrip.pill.weight role=button label=체중 actionable=True
 196 140 68 38	id=insights.tabStrip.pill.group.heart role=button label=심장 actionable=True
 272 140 52 38	id=insights.tabStrip.pill.sleep role=button label=수면 actionable=True
-332 140 70 38	id=insights.tabStrip.pill.steps role=button label=걸음 수 actionable=True
-410 143 43 32	id=insights.tabStrip.customize role=button label=탭 막대 맞춤 설정 actionable=True
+332 140 52 38	id=insights.tabStrip.pill.medications role=button label=복약 actionable=True
+392 140 70 38	id=insights.tabStrip.pill.steps role=button label=걸음 수 actionable=True
+470 143 43 32	id=insights.tabStrip.customize role=button label=탭 막대 맞춤 설정 actionable=True
 16 74 126 50	text=인사이트
 16 74 126 50	text=인사이트 lines=1
 16 -209 370 25	text=점수 lines=1
@@ -529,10 +533,12 @@
 148 148 28 22	text=체중 lines=1
 208 148 28 22	text=심장 lines=1
 284 148 28 22	text=수면 lines=1
-344 148 46 22	text=걸음 수 lines=1
+344 148 28 22	text=복약 lines=1
+404 148 46 22	text=걸음 수 lines=1
 28 148 28 22	text=개요 lines=1
 88 148 28 22	text=혈압 lines=1
 148 148 28 22	text=체중 lines=1
 208 148 28 22	text=심장 lines=1
 284 148 28 22	text=수면 lines=1
-344 148 46 22	text=걸음 수 lines=1
+344 148 28 22	text=복약 lines=1
+404 148 46 22	text=걸음 수 lines=1

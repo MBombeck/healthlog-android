@@ -123,11 +123,13 @@ internal fun DocumentDetailModel.LabValuesSection(openLabs: () -> Unit) {
     HLCard {
         Column(Modifier.fillMaxWidth(), Arrangement.spacedBy(HLSpace.sm)) {
             if (showsRead) {
-                HLButton(
-                    localizedString("documents.labValues.readLocally"), Modifier.testTag("documents.detail.readLabValues"), systemImage = "text.viewfinder", variant = HLButton.Variant.secondary,
-                    isLoading = isReadingLabValues,
-                ) { Task { findLabValues() } }
-                Text(localizedString("documents.labValues.readLocally.hint"), HLTextRole.footnote)
+                Column(verticalArrangement = Arrangement.spacedBy(HLSpace.xs)) {
+                    HLButton(
+                        localizedString("documents.labValues.readLocally"), Modifier.testTag("documents.detail.readLabValues"), systemImage = "text.viewfinder", variant = HLButton.Variant.secondary,
+                        isLoading = isReadingLabValues,
+                    ) { Task { findLabValues() } }
+                    Text(localizedString("documents.labValues.readLocally.hint"), HLTextRole.footnote)
+                }
             }
             if (message != null) Text(message, HLTextRole.rowSubtitle, Modifier.testTag("documents.detail.labValuesMessage"))
             if (showsNote) HLEmptyNote(localizedString("documents.detail.extractIncomplete"), Modifier.testTag("documents.detail.extractIncomplete"))
@@ -278,4 +280,4 @@ fun DocumentFilingDateRow(day: LocalDate, onChange: (LocalDate) -> Unit) = DateP
 // inlined: labValuesReadAction, openFactsReview: LabValuesSection
 // inlined: linkedEpisodeIds: ConditionPicker gets the chosen ones
 // inlined: LabsScreen: MoreRoute.labs, the stack belongs to the shell
-// inlined: HLSpace.xs 2 of 5: the gap of HLRow
+// inlined: HLSpace.xs 3 of 5: the gap of HLRow

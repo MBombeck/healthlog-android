@@ -14,6 +14,8 @@ import dev.healthlog.android.util.InMemoryUserDefaults
 import dev.healthlog.android.util.ProfileTimeZoneBox
 import java.time.Instant
 import java.time.ZoneId
+import java.util.concurrent.CountDownLatch
+import java.util.concurrent.TimeUnit
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.runBlocking
 import org.junit.After
@@ -78,13 +80,16 @@ class AccountZoneOnceTest {
     /** Forms wait for the attempt, so it has an end, and after it the word of the server counts. */
     @Test
     fun `without an answer the attempt ends after five seconds`() {
+        // Let go once the attempt is over: a server still holding an answer does not shut down in time on a busy machine.
+        val isOver = CountDownLatch(1)
         val began = System.nanoTime()
         val slow = load("""{"timezone":"Europe/Berlin","timezoneSet":false}""") {
             duringAttempt = ProfileTimeZoneBox.shared.isBeingNamed.value
-            Thread.sleep(9_000)
+            isOver.await(9, TimeUnit.SECONDS)
             Answer.data("""{"timezone":"Asia/Tokyo"}""")
         }
         val seconds = (System.nanoTime() - began) / 1e9
+        isOver.countDown()
         assertEquals("Europe/Berlin", slow.second)
         assertTrue("$seconds", seconds in 4.5..8.5)
         assertTrue("forms wait meanwhile", duringAttempt)

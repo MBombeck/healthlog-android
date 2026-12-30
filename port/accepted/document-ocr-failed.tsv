@@ -1,0 +1,184 @@
+# englishDark
+0 0 402 874	id=documents.detail role=other
+16 128 370 198	id=documents.detail.preview.image role=image label=Document preview
+16 342 370 110	id=documents.detail.ocrFailed role=staticText label=The text recognition on this server could not finish this document. It took too long or needed too much memory, or it failed. The file itself is fine.
+16 476 370 20	role=staticText label=Details heading=True
+32 520 24 14	role=staticText label=Title
+44 550 314 20	id=documents.detail.title role=textField label=Title value=Befund Knie actionable=True
+32 595 338 44	id=documents.detail.kind role=other
+32 608 35 18	role=staticText label=Type
+293 607 77 20	role=button label=Type value=Imaging actionable=True
+32 651 338 34	id=documents.detail.date role=other
+32 659 107 18	role=staticText label=Document date
+245 651 125 34	role=button label=Nov 12, 2026 actionable=True
+32 697 160 14	role=staticText label=Added Nov 12, 2026, 180 KB
+32 759 338 18	role=staticText label=Linked conditions heading=True
+32 801 122 22	role=other label=Kniebeschwerden
+32 832 338 44	id=documents.detail.linkCondition role=button label=Link actionable=True
+32 916 338 44	id=visits.suggestion role=other
+32 929 107 18	role=staticText label=Belongs to visit
+312 928 58 20	role=button label=Belongs to visit value=None actionable=True
+152 74 97 20	role=staticText label=Befund Knie heading=True
+16 62 44 44	id=BackButton role=button label=Back actionable=True
+342 62 44 44	id=documents.detail.menu role=button label=More actionable=True
+146 120 250 44	id=documents.detail.download role=button label=Download actionable=True
+146 164 250 44	id=documents.detail.share role=button label=Share actionable=True
+146 208 250 44	id=documents.detail.openInSource role=button label=Open in Paperless-ngx actionable=True
+146 252 250 44	role=button label=Delete actionable=True
+32 358 338 78	text=The text recognition on this server could not finish this document. It took too long or needed too much memory, or it failed. The file itself is fine. lines=4
+16 476 370 20	text=Details lines=1
+32 520 24 14	text=Title lines=1
+44 550 314 20	text=Befund Knie lines=1
+32 608 35 18	text=Type lines=1
+293 607 61 20	text=Imaging lines=1
+32 659 107 18	text=Document date lines=1
+257 658 101 20	text=Nov 12, 2026 lines=1
+32 697 160 14	text=Added Nov 12, 2026, 180 KB lines=1
+32 759 338 18	text=Linked conditions lines=1
+40 805 106 14	text=Kniebeschwerden lines=1
+70 845 29 18	text=Link lines=1
+32 929 107 18	text=Belongs to visit lines=1
+312 928 42 20	text=None lines=1
+152 74 97 20	text=Befund Knie lines=1
+198 132 77 20	text=Download lines=1
+198 176 45 20	text=Share lines=1
+198 220 175 20	text=Open in Paperless-ngx lines=1
+198 264 50 20	text=Delete lines=1
+# germanLargestFont
+0 0 402 874	id=documents.detail role=other
+16 128 370 198	id=documents.detail.preview.image role=image label=Dokumentvorschau
+16 342 370 280	id=documents.detail.ocrFailed role=staticText label=Die Texterkennung auf diesem Server konnte dieses Dokument nicht fertig lesen. Sie brauchte zu lange oder zu viel Speicher, oder sie schlug fehl. Die Datei selbst ist in Ordnung.
+16 646 370 35	role=staticText label=Details heading=True
+32 705 45 29	role=staticText label=Titel
+44 750 314 35	id=documents.detail.title role=textField label=Titel value=Befund Knie actionable=True
+32 808 338 69	id=documents.detail.kind role=other
+32 808 44 32	role=staticText label=Typ
+32 845 168 32	role=button label=Typ value=Bildgebung actionable=True
+32 889 338 79	id=documents.detail.date role=other
+32 889 201 32	role=staticText label=Dokumentdatum
+32 925 193 43	role=button label=12. Nov. 2026 actionable=True
+32 980 338 61	role=staticText label=Hinzugefügt am 12. Nov. 2026, 180 KB
+32 1089 313 32	role=staticText label=Verknüpfte Erkrankungen heading=True
+32 1145 213 37	role=other label=Kniebeschwerden
+32 1190 338 83	id=documents.detail.linkCondition role=button label=Verknüpfen actionable=True
+32 1313 338 69	id=visits.suggestion role=other
+32 1313 206 32	role=staticText label=Gehört zu Termin
+32 1349 107 32	role=button label=Gehört zu Termin value=Keiner actionable=True
+152 74 97 20	role=staticText label=Befund Knie heading=True
+16 62 44 44	id=BackButton role=button label=Zurück actionable=True
+342 62 44 44	id=documents.detail.menu role=button label=Mehr actionable=True
+146 120 250 54	id=documents.detail.download role=button label=Herunterladen actionable=True
+146 174 250 55	id=documents.detail.share role=button label=Teilen actionable=True
+146 229 250 88	id=documents.detail.openInSource role=button label=In Paperless-ngx öffnen actionable=True
+146 317 250 53	role=button label=Löschen actionable=True
+32 358 338 248	text=Die Texterkennung auf diesem Server konnte dieses Dokument nicht fertig lesen. Sie brauchte zu lange oder zu viel Speicher, oder sie schlug fehl. Die Datei selbst ist in Ordnung. lines=7
+16 646 370 35	text=Details lines=1
+32 705 45 29	text=Titel lines=1
+44 750 314 35	text=Befund Knie lines=1
+32 808 44 32	text=Typ lines=1
+32 845 140 32	text=Bildgebung lines=1
+32 889 201 32	text=Dokumentdatum lines=1
+44 929 169 35	text=12. Nov. 2026 lines=1
+32 980 338 61	text=Hinzugefügt am 12. Nov. 2026, 180 KB lines=2
+32 1089 313 32	text=Verknüpfte Erkrankungen lines=1
+40 1149 197 29	text=Kniebeschwerden lines=1
+32 1241 138 32	text=Verknüpfen lines=1
+32 1313 206 32	text=Gehört zu Termin lines=1
+32 1349 79 32	text=Keiner lines=1
+152 74 97 20	text=Befund Knie lines=1
+198 130 177 35	text=Herunterladen lines=1
+198 184 73 35	text=Teilen lines=1
+198 237 182 72	text=In Paperless-ngx öffnen lines=2
+198 326 107 35	text=Löschen lines=1
+# germanLight
+0 0 402 874	id=documents.detail role=other
+16 128 370 198	id=documents.detail.preview.image role=image label=Dokumentvorschau
+16 342 370 110	id=documents.detail.ocrFailed role=staticText label=Die Texterkennung auf diesem Server konnte dieses Dokument nicht fertig lesen. Sie brauchte zu lange oder zu viel Speicher, oder sie schlug fehl. Die Datei selbst ist in Ordnung.
+16 476 370 20	role=staticText label=Details heading=True
+32 520 24 14	role=staticText label=Titel
+44 550 314 20	id=documents.detail.title role=textField label=Titel value=Befund Knie actionable=True
+32 595 338 44	id=documents.detail.kind role=other
+32 608 26 18	role=staticText label=Typ
+267 607 103 20	role=button label=Typ value=Bildgebung actionable=True
+32 651 338 34	id=documents.detail.date role=other
+32 659 116 18	role=staticText label=Dokumentdatum
+241 651 129 34	role=button label=12. Nov. 2026 actionable=True
+32 697 217 14	role=staticText label=Hinzugefügt am 12. Nov. 2026, 180 KB
+32 759 338 18	role=staticText label=Verknüpfte Erkrankungen heading=True
+32 801 122 22	role=other label=Kniebeschwerden
+32 832 338 44	id=documents.detail.linkCondition role=button label=Verknüpfen actionable=True
+32 916 338 44	id=visits.suggestion role=other
+32 929 122 18	role=staticText label=Gehört zu Termin
+305 928 65 20	role=button label=Gehört zu Termin value=Keiner actionable=True
+152 74 97 20	role=staticText label=Befund Knie heading=True
+16 62 44 44	id=BackButton role=button label=Zurück actionable=True
+342 62 44 44	id=documents.detail.menu role=button label=Mehr actionable=True
+146 120 250 44	id=documents.detail.download role=button label=Herunterladen actionable=True
+146 164 250 44	id=documents.detail.share role=button label=Teilen actionable=True
+146 208 250 58	id=documents.detail.openInSource role=button label=In Paperless-ngx öffnen actionable=True
+146 266 250 44	role=button label=Löschen actionable=True
+32 358 338 78	text=Die Texterkennung auf diesem Server konnte dieses Dokument nicht fertig lesen. Sie brauchte zu lange oder zu viel Speicher, oder sie schlug fehl. Die Datei selbst ist in Ordnung. lines=4
+16 476 370 20	text=Details lines=1
+32 520 24 14	text=Titel lines=1
+44 550 314 20	text=Befund Knie lines=1
+32 608 26 18	text=Typ lines=1
+267 607 86 20	text=Bildgebung lines=1
+32 659 116 18	text=Dokumentdatum lines=1
+253 658 105 20	text=12. Nov. 2026 lines=1
+32 697 217 14	text=Hinzugefügt am 12. Nov. 2026, 180 KB lines=1
+32 759 338 18	text=Verknüpfte Erkrankungen lines=1
+40 805 106 14	text=Kniebeschwerden lines=1
+70 845 82 18	text=Verknüpfen lines=1
+32 929 122 18	text=Gehört zu Termin lines=1
+305 928 49 20	text=Keiner lines=1
+152 74 97 20	text=Befund Knie lines=1
+198 132 110 20	text=Herunterladen lines=1
+198 176 46 20	text=Teilen lines=1
+198 216 182 42	text=In Paperless-ngx öffnen lines=2
+198 278 66 20	text=Löschen lines=1
+# koreanLight
+0 0 402 874	id=documents.detail role=other
+16 128 370 198	id=documents.detail.preview.image role=image label=문서 미리보기
+16 342 370 94	id=documents.detail.ocrFailed role=staticText label=이 서버의 문자 인식이 이 문서를 끝까지 읽지 못했어요. 시간이 너무 오래 걸렸거나 메모리가 부족했거나 오류가 났어요. 파일 자체는 괜찮아요.
+16 460 370 25	role=staticText label=세부 정보 heading=True
+32 509 23 18	role=staticText label=제목
+44 543 314 20	id=documents.detail.title role=textField label=제목 value=Befund Knie actionable=True
+32 587 338 44	id=documents.detail.kind role=other
+32 598 28 22	role=staticText label=종류
+287 597 83 25	role=button label=종류 value=영상 검사 actionable=True
+32 643 338 34	id=documents.detail.date role=other
+32 649 59 22	role=staticText label=문서 날짜
+221 643 149 34	role=button label=2026년 11월 12일 actionable=True
+32 689 167 18	role=staticText label=추가: 2026년 11월 12일, 180 KB
+32 755 338 22	role=staticText label=연결된 질환 heading=True
+32 801 122 22	role=other label=Kniebeschwerden
+32 832 338 44	id=documents.detail.linkCondition role=button label=연결 actionable=True
+32 916 338 44	id=visits.suggestion role=other
+32 927 59 22	role=staticText label=관련 진료
+322 925 48 25	role=button label=관련 진료 value=없음 actionable=True
+152 74 97 20	role=staticText label=Befund Knie heading=True
+16 62 44 44	id=BackButton role=button label=뒤로 actionable=True
+342 62 44 44	id=documents.detail.menu role=button label=더 보기 actionable=True
+146 120 250 44	id=documents.detail.download role=button label=다운로드 actionable=True
+146 164 250 44	id=documents.detail.share role=button label=공유 actionable=True
+146 208 250 44	id=documents.detail.openInSource role=button label=Paperless-ngx에서 열기 actionable=True
+146 252 250 44	role=button label=삭제 actionable=True
+32 358 338 62	text=이 서버의 문자 인식이 이 문서를 끝까지 읽지 못했어요. 시간이 너무 오래 걸렸거나 메모리가 부족했거나 오류가 났어요. 파일 자체는 괜찮아요. lines=3
+16 460 370 25	text=세부 정보 lines=1
+32 509 23 18	text=제목 lines=1
+44 543 314 20	text=Befund Knie lines=1
+32 598 28 22	text=종류 lines=1
+287 597 67 25	text=영상 검사 lines=1
+32 649 59 22	text=문서 날짜 lines=1
+233 648 125 25	text=2026년 11월 12일 lines=1
+32 689 167 18	text=추가: 2026년 11월 12일, 180 KB lines=1
+32 755 338 22	text=연결된 질환 lines=1
+40 805 106 14	text=Kniebeschwerden lines=1
+70 843 28 22	text=연결 lines=1
+32 927 59 22	text=관련 진료 lines=1
+322 925 32 25	text=없음 lines=1
+152 74 97 20	text=Befund Knie lines=1
+198 130 63 25	text=다운로드 lines=1
+198 174 32 25	text=공유 lines=1
+198 218 178 25	text=Paperless-ngx에서 열기 lines=1
+198 262 32 25	text=삭제 lines=1

@@ -1,0 +1,48 @@
+# englishDark
+0 0 402 874	id=vaccinations.custom role=other
+32 136 338 44	id=vaccinations.custom.row role=button label=Reiseimpfung, Typhoid and Cholera actionable=True actions=['Delete', 'Edit']
+32 196 256 15	role=staticText label=For vaccines that are missing from the list.
+16 227 370 44	id=vaccinations.custom.add role=button label=Add own vaccine actionable=True
+145 74 112 20	role=staticText label=Own vaccines heading=True
+16 62 44 44	id=BackButton role=button label=Back actionable=True
+70 141 97 18	text=Reiseimpfung lines=1
+70 161 118 14	text=Typhoid and Cholera lines=1
+32 196 256 15	text=For vaccines that are missing from the list. lines=1
+34 240 123 18	text=Add own vaccine lines=1
+145 74 112 20	text=Own vaccines lines=1
+# germanLargestFont
+0 0 402 874	id=vaccinations.custom role=other
+32 136 338 103	id=vaccinations.custom.row role=button label=Reiseimpfung, Typhus und Cholera actionable=True actions=['Löschen', 'Bearbeiten']
+32 255 338 64	role=staticText label=Für Impfstoffe, die in der Liste fehlen.
+16 336 370 44	id=vaccinations.custom.add role=button label=Eigenen Impfstoff anlegen actionable=True
+131 74 139 20	role=staticText label=Eigene Impfstoffe heading=True
+16 62 44 44	id=BackButton role=button label=Zurück actionable=True
+32 176 164 32	text=Reiseimpfung lines=1
+32 211 207 29	text=Typhus und Cholera lines=1
+32 255 338 64	text=Für Impfstoffe, die in der Liste fehlen. lines=2
+47 342 320 32	text=Eigenen Impfstoff anlegen lines=1
+131 74 139 20	text=Eigene Impfstoffe lines=1
+# germanLight
+0 0 402 874	id=vaccinations.custom role=other
+32 136 338 44	id=vaccinations.custom.row role=button label=Reiseimpfung, Typhus und Cholera actionable=True actions=['Löschen', 'Bearbeiten']
+32 196 225 15	role=staticText label=Für Impfstoffe, die in der Liste fehlen.
+16 227 370 44	id=vaccinations.custom.add role=button label=Eigenen Impfstoff anlegen actionable=True
+131 74 139 20	role=staticText label=Eigene Impfstoffe heading=True
+16 62 44 44	id=BackButton role=button label=Zurück actionable=True
+70 141 97 18	text=Reiseimpfung lines=1
+70 161 114 14	text=Typhus und Cholera lines=1
+32 196 225 15	text=Für Impfstoffe, die in der Liste fehlen. lines=1
+34 240 188 18	text=Eigenen Impfstoff anlegen lines=1
+131 74 139 20	text=Eigene Impfstoffe lines=1
+# koreanLight
+0 0 402 874	id=vaccinations.custom role=other
+32 136 338 44	id=vaccinations.custom.row role=button label=Reiseimpfung, 장티푸스 및 콜레라 actionable=True actions=['삭제', '편집']
+32 196 189 19	role=staticText label=목록에 없는 백신을 위한 곳이에요.
+16 231 370 44	id=vaccinations.custom.add role=button label=백신 직접 추가 actionable=True
+142 71 118 25	role=staticText label=직접 추가한 백신 heading=True
+16 62 44 44	id=BackButton role=button label=뒤로 actionable=True
+70 139 97 18	text=Reiseimpfung lines=1
+70 159 97 18	text=장티푸스 및 콜레라 lines=1
+32 196 189 19	text=목록에 없는 백신을 위한 곳이에요. lines=1
+34 242 91 22	text=백신 직접 추가 lines=1
+142 71 118 25	text=직접 추가한 백신 lines=1

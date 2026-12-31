@@ -47,6 +47,10 @@ internal object UnmeasuredMotion {
     /** A sheet that rises, settles or goes, and a full screen cover. In pixels. */
     fun sheet(): SpringSpec<Float> = swiftUISpring(response = 0.42, dampingFraction = 0.92, visibilityThreshold = 0.5f)
 
+    /** How much of its way a sheet, and how much of its size a cover gives to the back gesture. */
+    const val sheetFollowsBack = 0.18f
+    const val coverFollowsBack = 0.1f
+
     /** A page pushed inside a sheet, from 1 (beside it) to 0 (in its place). */
     fun push(): SpringSpec<Float> = swiftUISmooth(duration = 0.35, visibilityThreshold = 0.0005f)
 

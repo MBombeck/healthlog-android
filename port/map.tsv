@@ -249,7 +249,7 @@ HealthLog/DesignSystem/HLSettingsStatRow.swift	3b7fb5f61479abdb	1.8.0	designsyst
 HealthLog/DesignSystem/HLSettingsToggleRow.swift	cbb25bc8a947b0e4	1.8.0	designsystem/src/main/kotlin/dev/healthlog/android/designsystem/HLSettingsToggleRow.kt	ported	designsystem		
 HealthLog/DesignSystem/HLSheet.swift	a0f01c6784fb4e73	1.8.0	designsystem/src/main/kotlin/dev/healthlog/android/designsystem/HLSheet.kt	ported	designsystem		
 HealthLog/DesignSystem/HLSheetPresence.swift	6b66f34d943eeb43	1.8.0		dropped	designsystem		iPad and the open Duo only: the phone keeps one column, as Android does on every device. Keeps the layout of a wide window while a sheet is open; there is one layout here
-HealthLog/DesignSystem/HLSheetScaffold.swift	8f1834620c62f1a2	1.8.0	designsystem/src/main/kotlin/dev/healthlog/android/designsystem/HLSheetScaffold.kt,designsystem/src/main/kotlin/dev/healthlog/android/designsystem/HLForm.kt	ported	designsystem		
+HealthLog/DesignSystem/HLSheetScaffold.swift	031773a7c3a25572	1.8.0	designsystem/src/main/kotlin/dev/healthlog/android/designsystem/HLSheetScaffold.kt,designsystem/src/main/kotlin/dev/healthlog/android/designsystem/HLForm.kt	ported	designsystem		
 HealthLog/DesignSystem/HLSkeleton.swift	409d7122f9c5bd34	1.8.0	designsystem/src/main/kotlin/dev/healthlog/android/designsystem/HLSkeleton.kt	ported	designsystem		iOS 1.8.0 needs no change here: the light was cut to the shape here from the start
 HealthLog/DesignSystem/HLSleepRatingFaces.swift	809873a1693ebd8c	1.8.0	designsystem/src/main/kotlin/dev/healthlog/android/designsystem/HLSleepRatingFaces.kt	ported	designsystem		
 HealthLog/DesignSystem/HLSparkline.swift	42ae363dc615a70d	1.8.0	designsystem/src/main/kotlin/dev/healthlog/android/designsystem/HLSparkline.kt	ported	designsystem		

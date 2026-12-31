@@ -233,7 +233,8 @@ fun HLSheetScaffold(
     val currentClose by rememberUpdatedState(close)
     DisposableEffect(host) {
         host?.requestClose = { if (stack.pages.isEmpty()) currentClose() else stack.back() }
-        onDispose { host?.requestClose = null }
+        host?.isLeftByBack = { stack.pages.isEmpty() }
+        onDispose { host?.requestClose = null; host?.isLeftByBack = { true } }
     }
     HlDiscardGuard(isDirty || stack.holdsInput, asksBeforeDiscard, { asksBeforeDiscard = false }, isSaving = isWorking, onDiscard = leave)
 
@@ -438,3 +439,4 @@ fun HLConfirmPage(
 // omitted: hlFormRowSurface: every Section of HLForm has it
 // omitted: closeBeside, besideMenu, column, go, hasCross, sheet: a column beside the page and a popover, both on an iPad only
 // omitted: hasUnsavedChanges: a list beside its page asks for it
+// inlined: hlConfirmBarOnceChanged: HlConfirmBar with hidesUntilChanged and rememberAskingBack

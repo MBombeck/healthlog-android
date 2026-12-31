@@ -1,8 +1,11 @@
 package dev.healthlog.android.designsystem
 
 import android.view.WindowManager
+import androidx.activity.compose.PredictiveBackHandler
 import androidx.compose.animation.core.AnimationSpec
+import androidx.compose.animation.core.EaseOut
 import androidx.compose.animation.core.animate
+import androidx.compose.animation.core.tween
 import androidx.compose.foundation.background
 import androidx.compose.foundation.gestures.Orientation
 import androidx.compose.foundation.gestures.detectTapGestures
@@ -60,6 +63,8 @@ import androidx.compose.ui.window.DialogWindowProvider
 import dev.healthlog.android.util.ProfileTimeZoneBox
 import kotlin.math.abs
 import kotlin.math.roundToInt
+import kotlinx.coroutines.CancellationException
+import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.coroutineScope
 import kotlinx.coroutines.launch
@@ -83,6 +88,9 @@ class HLSheetHost internal constructor(internal val dismiss: () -> Unit) {
 
     /** What the system's back does: what the cross of the sheet does, if it has one. */
     internal var requestClose: (() -> Unit)? = null
+
+    /** Whether back leaves the sheet, and not only the page that was opened in it. */
+    internal var isLeftByBack: () -> Boolean = { true }
 
     /** What the status bar covers of the content: nothing in a sheet, its height in a cover. */
     internal var topInset: Dp by mutableStateOf(0.dp)
@@ -148,8 +156,9 @@ private fun SheetWindow(isClosing: Boolean, onClosed: () -> Unit, content: @Comp
     val isCover = host.size == HLSheetSize.Cover
     val canBePulled = !isCover && !isClosing && !travel.isLeaving
     SideEffect { host.topInset = if (isCover) statusBar + NavigationBarMetrics.air(under = statusBar) else 0.dp }
+    val goBack = { host.requestClose?.invoke() ?: if (host.interactiveDismissDisabled) Unit else host.dismiss() }
     SteadyDialog(
-        onDismissRequest = { host.requestClose?.invoke() ?: if (host.interactiveDismissDisabled) Unit else host.dismiss() },
+        onDismissRequest = goBack,
         properties = DialogProperties(dismissOnClickOutside = false, usePlatformDefaultWidth = false, decorFitsSystemWindows = false),
     ) {
         val window = (LocalView.current.parent as? DialogWindowProvider)?.window
@@ -158,6 +167,20 @@ private fun SheetWindow(isClosing: Boolean, onClosed: () -> Unit, content: @Comp
             window?.clearFlags(WindowManager.LayoutParams.FLAG_DIM_BEHIND)
             window?.setWindowAnimations(0)
             window?.setLayout(WindowManager.LayoutParams.MATCH_PARENT, WindowManager.LayoutParams.MATCH_PARENT)
+        }
+        val reduceMotion = LocalAccessibilityReduceMotion.current
+        // Before the content, whose own ways back come first.
+        PredictiveBackHandler(!isClosing && !travel.isLeaving) { gesture ->
+            val follows = !reduceMotion && !host.interactiveDismissDisabled && host.isLeftByBack()
+            try {
+                gesture.collect { if (follows) travel.followBack(EaseOut.transform(it.progress), isCover) }
+                goBack()
+                // It may have asked first, or have closed a page of its own.
+                if (follows && !travel.isLeaving) travel.comeBack(scope, slide)
+            } catch (cancelled: CancellationException) {
+                if (follows) travel.comeBack(scope, slide)
+                throw cancelled
+            }
         }
         BoxWithConstraints(Modifier.fillMaxSize().semantics { testTagsAsResourceId = true }, contentAlignment = Alignment.TopCenter) {
             val total = with(density) { maxHeight.toPx() }
@@ -208,7 +231,9 @@ private fun SheetWindow(isClosing: Boolean, onClosed: () -> Unit, content: @Comp
                     // At its full height a sheet runs square into the lower edge of the screen. The lower corners are round only while it floats.
                     .graphicsLayer {
                         clip = true
-                        shape = if (isCover) RectangleShape else UnevenRoundedRectangle(SheetMetrics.cornerRadius, SheetMetrics.cornerRadius * travel.floating(top))
+                        scaleX = 1f - UnmeasuredMotion.coverFollowsBack * travel.pulled
+                        scaleY = scaleX
+                        shape = if (isCover) if (travel.pulled > 0f) RoundedRectangle(SheetMetrics.cornerRadius) else RectangleShape else UnevenRoundedRectangle(SheetMetrics.cornerRadius, SheetMetrics.cornerRadius * travel.floating(top))
                     }
                     .background(HLSurface.primary)
                     .draggable(
@@ -283,6 +308,11 @@ private class SheetTravel(private val catchable: Float) {
     /** Closed by a button, by back or by its content, and not to be stopped. */
     var isLeaving by mutableStateOf(false)
 
+    /** How far the back gesture has gone on a cover, which shrinks under it. */
+    var pulled by mutableFloatStateOf(0f)
+        private set
+    private var rest: Float? = null
+
     /** Pixels a second of the flight. */
     var speed = 0f
         private set
@@ -332,6 +362,25 @@ private class SheetTravel(private val catchable: Float) {
         val resisted = if (!mayClose && delta > 0 && offset >= lowest) delta * 0.15f else delta
         offset = (offset + resisted).coerceIn(highest, closed)
         return if (offset == before) 0f else delta
+    }
+
+    /** The back gesture takes a sheet a part of its way down. */
+    fun followBack(progress: Float, isCover: Boolean) {
+        if (isCover) {
+            pulled = progress
+            return
+        }
+        val from = rest ?: nearest(offset).also { rest = it }
+        hold()
+        offset = from + (closed - from) * UnmeasuredMotion.sheetFollowsBack * progress
+    }
+
+    /** Let go of: back to where it stood. */
+    fun comeBack(scope: CoroutineScope, spec: AnimationSpec<Float>) {
+        val from = rest
+        rest = null
+        if (from != null) scope.launch { moveTo(from, spec) }
+        if (pulled > 0f) scope.launch { animate(pulled, 0f, animationSpec = tween(200, easing = EaseOut)) { value, _ -> pulled = value } }
     }
 
     fun target(velocity: Float, mayClose: Boolean): Float {

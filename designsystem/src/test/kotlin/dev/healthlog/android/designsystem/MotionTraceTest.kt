@@ -1,5 +1,8 @@
 package dev.healthlog.android.designsystem
 
+import androidx.activity.BackEventCompat
+import androidx.activity.OnBackPressedDispatcher
+import androidx.activity.findViewTreeOnBackPressedDispatcherOwner
 import androidx.compose.foundation.ScrollState
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -15,6 +18,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.layout.boundsInRoot
 import androidx.compose.ui.layout.positionInRoot
+import androidx.compose.ui.platform.ViewRootForTest
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.test.junit4.ComposeContentTestRule
 import androidx.compose.ui.test.onAllNodesWithTag
@@ -167,6 +171,59 @@ class MotionTraceTest(private val variant: CaptureVariant) : ScreenCapture(varia
             onNodeWithTag("sheet").assertDoesNotExist()
         }
         assertEquals(1, dismissals)
+    }
+
+    // MARK: The back gesture
+
+    private fun ComposeContentTestRule.back(): OnBackPressedDispatcher =
+        checkNotNull((onNodeWithTag("sheet").fetchSemanticsNode().root as ViewRootForTest).view.findViewTreeOnBackPressedDispatcherOwner()).onBackPressedDispatcher
+
+    private fun swipe(progress: Float) = BackEventCompat(0f, 0f, progress, BackEventCompat.EDGE_LEFT)
+
+    private fun ComposeContentTestRule.pullBack(back: OnBackPressedDispatcher) {
+        runOnUiThread { back.dispatchOnBackStarted(swipe(0f)) }
+        record(2) {}
+        runOnUiThread { back.dispatchOnBackProgressed(swipe(0.6f)) }
+        record(3) {}
+    }
+
+    @Test
+    fun `a sheet sinks under the back gesture, comes back from it, or goes`() {
+        sheet("sheet-back") {
+            present()
+            frameByFrame {
+                val back = back()
+                pullBack(back)
+                assertTrue("it follows: ${y("sheet")}", y("sheet") in standing + 60f..closed / 2)
+                runOnUiThread { back.dispatchOnBackCancelled() }
+                record(60) {}
+                assertEquals(standing, y("sheet"), 1f)
+                pullBack(back)
+                val from = y("sheet")
+                runOnUiThread { back.onBackPressed() }
+                val seen = record(6) { y("sheet") }
+                assertTrue("it goes on from where it was: $from then $seen", seen.first() >= from - 1f && seen.zipWithNext().all { (a, b) -> b >= a })
+            }
+            waitForIdle()
+            onNodeWithTag("sheet").assertDoesNotExist()
+        }
+        assertEquals(1, dismissals)
+    }
+
+    @Test
+    fun `a cover shrinks under the back gesture and fills the screen again`() {
+        capture("motion-cover-back", before = {
+            frameByFrame {
+                fun width() = coordinates("sheet").boundsInRoot().width
+                val whole = width()
+                val back = back()
+                pullBack(back)
+                assertTrue("it shrinks: ${width()} of $whole", width() in whole * 0.88f..whole * 0.98f)
+                runOnUiThread { back.dispatchOnBackCancelled() }
+                record(30) {}
+                assertEquals(whole, width(), 0.5f)
+            }
+        }) { Sheet(true, {}) { HlSheetPresentation(HLSheetSize.Cover); Box(Modifier.fillMaxSize().testTag("sheet")) { Text("Inhalt") } } }
     }
 
     // MARK: Pages in a sheet

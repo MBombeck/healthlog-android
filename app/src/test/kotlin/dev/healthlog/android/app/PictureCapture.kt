@@ -76,7 +76,8 @@ class PictureCapture(private val variant: CaptureVariant) : ScreenCapture(varian
     private fun container(): AppContainer {
         val context = ApplicationProvider.getApplicationContext<Context>()
         val server = "https://health.example.org"
-        val defaults = InMemoryUserDefaults()
+        // The first sync is over, else its strip lifts the bar when the answers take longer than half a second.
+        val defaults = InMemoryUserDefaults(mapOf(FirstLoginSyncBanner.completedDefaultsKey to true))
         UserDefaults.standard = defaults
         return AppContainer(
             environment = AppEnvironment(baseURL = checkNotNull(url(server)), bundleID = "dev.healthlog.app", appVersion = "1.7.0", buildNumber = "1"),

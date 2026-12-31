@@ -20,6 +20,7 @@ import dev.healthlog.android.screens.waitForText
 import dev.healthlog.android.stores.MoreRoute
 import dev.healthlog.android.testing.capture.CaptureVariant
 import org.junit.After
+import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue
 import org.junit.Test
 
@@ -50,6 +51,32 @@ class VaccinationsCapture(variant: CaptureVariant) : HealthRecordCapture(variant
             press("vaccinations.settings")
             waitForTag("vaccinations.settings.byDate")
         }
+    }
+
+    /** The choice in the menu goes to the account, and the list follows it. */
+    @Test
+    fun dosesByDateFromTheMenu() {
+        val world = worldThatGroups()
+        var chosen = "category"
+        world.handler = { method, path, sent ->
+            if (path != "/api/settings/module-list-layout") {
+                null
+            } else {
+                if (method == "PUT") chosen = if ("none" in sent) "none" else "category"
+                200 to """{"data":{"version":1,"lists":{"vaccinations":{"groupBy":"$chosen"}}},"error":null}"""
+            }
+        }
+        page("vaccinations-by-date", route, world) {
+            waitForTag("vaccinations.list.row")
+            press("vaccinations.settings")
+            waitForTag("vaccinations.settings.byDate")
+            press("vaccinations.settings.byDate")
+            waitFor { world.container.vaccinationsStore.isByVaccine == false && chosen == "none" }
+        }
+        assertEquals(
+            """{"version":1,"list":"vaccinations","groupBy":"none"}""",
+            world.asked.last { it.method == "PUT" && it.path == "/api/settings/module-list-layout" }.body,
+        )
     }
 
     @Test

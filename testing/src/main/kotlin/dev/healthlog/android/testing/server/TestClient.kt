@@ -18,7 +18,8 @@ private val answering = ConcurrentHashMap<Thread, String>()
  * meant to be seen without it.
  */
 fun answersUnderWay(): List<String> {
-    val answers = answering.toMap()
+    // Not toMap(): it asks for the size first, and the last answer may be gone by then.
+    val answers = HashMap(answering)
     val threads = arrayOfNulls<Thread>(Thread.activeCount() + 64).also(Thread::enumerate).filterNotNull()
     val readers = threads.filter { thread -> thread !in answers && workers.any(thread.name::startsWith) && thread.isBusy }.map { "work on ${it.name}" }
     return (answers.filterKeys { it.isBusy }.values + readers).sorted()

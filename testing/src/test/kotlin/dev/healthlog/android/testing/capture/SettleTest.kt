@@ -7,9 +7,11 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.test.onNodeWithText
+import dev.healthlog.android.testing.server.answersUnderWay
 import dev.healthlog.android.testing.server.testClient
 import java.util.concurrent.CountDownLatch
 import java.util.concurrent.atomic.AtomicBoolean
+import kotlin.concurrent.thread
 import kotlin.time.Duration
 import kotlin.time.Duration.Companion.milliseconds
 import kotlin.time.Duration.Companion.seconds
@@ -71,6 +73,20 @@ class SettleTest(private val variant: CaptureVariant) : ScreenCapture(variant) {
             while (System.nanoTime() < end) Thread.onSpinWait()
         },
     ) {}
+
+    /** The page looks from its own thread, while answers begin and end on others. */
+    @Test
+    fun `an answer that ends during a look does no harm`() {
+        val client = testClient().addInterceptor { Response.Builder().request(it.request()).protocol(Protocol.HTTP_1_1).code(200).message("").body("".toResponseBody()).build() }.build()
+        val isOver = AtomicBoolean()
+        val asking = thread { while (!isOver.get()) client.newCall(Request.Builder().url("https://world/quick").build()).execute().close() }
+        try {
+            repeat(50_000) { answersUnderWay() }
+        } finally {
+            isOver.set(true)
+            asking.join()
+        }
+    }
 
     @Test
     fun `an answer held back on purpose is not waited for`() {

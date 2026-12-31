@@ -142,7 +142,7 @@ enum class BulkAheadSlotPolicy {
 object OwnDoseWrite {
     data class Dose(
         val medicationId: String,
-        /** Every moment that names the dose: the answered slot, the pin, the planned time. */
+        /** Every moment that names the dose: the answered slot, the pin, the planned time. None for an extra take: the planned one is still open. */
         val slots: List<Instant>,
         /** False for a skip. */
         val taken: Boolean,
@@ -164,11 +164,10 @@ object OwnDoseWrite {
     @Volatile
     var onEdited: (suspend (String, MedicationIntake, Instant?) -> Unit)? = null
 
-    /** Null for an extra dose: the planned one is still open. */
+    /** Null for a skip without a slot: it changes nothing. */
     fun dose(medicationId: String, sent: Instant?, pin: Instant?, answered: IntakeAnsweredSlot, skipped: Boolean): Dose? {
-        if (answered == IntakeAnsweredSlot.NoSlot) return null
-        val slots = listOfNotNull(answered.resolved(sent = null), pin, sent).distinct()
-        if (slots.isEmpty()) return null
+        val slots = if (answered == IntakeAnsweredSlot.NoSlot) emptyList() else listOfNotNull(answered.resolved(sent = null), pin, sent).distinct()
+        if (slots.isEmpty() && skipped) return null
         return Dose(medicationId = medicationId, slots = slots, taken = !skipped)
     }
 

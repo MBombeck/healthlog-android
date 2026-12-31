@@ -3,6 +3,7 @@ package dev.healthlog.android.stores
 import dev.healthlog.android.cache.MedicationDayKey
 import dev.healthlog.android.models.IntakeStatus
 import dev.healthlog.android.models.Medication
+import dev.healthlog.android.models.MedicationIntake
 import dev.healthlog.android.models.MedicationNextDose
 import dev.healthlog.android.models.MedicationSettledDose
 import dev.healthlog.android.util.Calendar
@@ -44,11 +45,34 @@ internal fun MedicationsStore.listEnds(now: Instant): Instant? {
 /** Every dose known to be taken or skipped: the rows of the list, and what only the ledger holds. */
 fun MedicationsStore.settledDoses(): List<MedicationSettledDose> =
     todayIntakes.mapNotNull { MedicationSettledDose.of(it) } +
-        ledgerOnlyResolvedDoses.map { MedicationSettledDose(it.medicationId, slotAt = it.slotAt, takenAt = it.takenAt, wasTaken = it.wasTaken) }
+        (ledgerOnlyResolvedDoses + ledgerOnlyExtraTakes).map(MedicationSettledDose::of)
+
+/** The takes without a slot no row of today shows: of another day, or still waiting to be sent. */
+private val MedicationsStore.ledgerOnlyExtraTakes: List<ResolvedDose>
+    get() = resolvedDoseLedger.extraTakes(recordedAfter = doseConfirmation.asOf, listAsOf = contract.todayListAsOf).filter { take ->
+        !isBeingTakenBack(take) && todayIntakes.none { row ->
+            row.status == IntakeStatus.taken && (row.id == take.intakeId || row.takenAt?.let { take.isSameSlot(row.medicationId, it) } == true)
+        }
+    }
 
 /** The whole list with the next dose of each medication settled. */
 val MedicationsStore.dueMedications: List<Medication>
     get() = settlingNextDose(medications)
+
+/** The rows of today without those a plan counted from the last dose left behind. One taken back on this device is open again. */
+internal val MedicationsStore.listedIntakes: List<MedicationIntake>
+    get() {
+        val left = todayIntakes.filter { row ->
+            !row.isSettled && !row.isSynthesizedPlaceholder &&
+                medications.any { it.id == row.medicationId && MedicationNextDose.isLeftBehind(row.slot, it) }
+        }
+        if (left.isEmpty()) return todayIntakes
+        val reopened = resolvedDoseLedger.reopenings()
+        val gone = left.filter { row ->
+            reopened.none { row.isOn(it) } && contract.reopenedSlots.none { row.isDose(of = it.medicationId, at = it.slotAt) }
+        }
+        return todayIntakes - gone.toSet()
+    }
 
 fun MedicationsStore.settlingNextDose(
     medications: List<Medication>,
@@ -57,7 +81,7 @@ fun MedicationsStore.settlingNextDose(
     now: Instant = HLClock.now(),
 ): List<Medication> {
     // A placeholder of the app is the plan's word, not the server's.
-    val open = todayIntakes.filter { (it.status == IntakeStatus.pending || it.status == IntakeStatus.snoozed) && !it.isSynthesizedPlaceholder }
+    val open = listedIntakes.filter { (it.status == IntakeStatus.pending || it.status == IntakeStatus.snoozed) && !it.isSynthesizedPlaceholder }
     return medications.map { medication ->
         val slots = open.filter { it.medicationId == medication.id }.map { it.slot } + reopenedSlots(medication, now, doses)
         MedicationNextDose.settling(medication, doses, openSlots = slots, timeZone = profileTimeZone, now = now)

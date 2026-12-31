@@ -174,11 +174,13 @@ internal fun MedicationsRepository.noteOwnWrite(
     intakeId: String? = null,
 ) {
     ownDoseLedger.settleOwnWrite(writeKey = writeKey, landed = false)
-    if (slotAt == null) return
+    // Without a slot a take is noted under its own moment: a plan counted from the last dose goes on from it.
+    val at = slotAt ?: takenAt?.takeIf { !skipped } ?: return
     ownDoseLedger.record(
         ResolvedDose(
             medicationId = medicationId,
-            slotAt = slotAt,
+            slotAt = at,
+            extra = if (slotAt == null) true else null,
             takenAt = takenAt,
             // iOS writes "IOS" here. Read only on this device.
             source = "ANDROID",
@@ -216,14 +218,6 @@ internal suspend fun MedicationsRepository.noteTakeHeld(already: MedicationAlrea
     OwnDoseWrite.announce(OwnDoseWrite.Dose(medicationId = medicationId, slots = listOf(slotAt), taken = true))
 }
 
-/** The extra doses that wait to be sent, by medication, with the time they were taken. */
-internal suspend fun MedicationsRepository.waitingExtraTakes(): List<Pair<String, Instant>> {
-    val owner = outbox.currentOwnerProvider()
-    return outbox.snapshot().filter { it.kind == OutboxKind.logMedicationIntake && !it.delivered && it.ownerUserID == owner }
-        .mapNotNull { op -> tryOrNull { OutboxQueue.Payloads.decode<OutboxQueue.Payloads.LogMedicationIntake>(op.payload) } }
-        .filter { it.body.extraDose == true && !it.body.skipped }
-        .mapNotNull { waiting -> waiting.body.takenAt?.let { waiting.medicationId to it } }
-}
 /**
  * The doses that wait and the notes about them belong together. The process may
  * have ended between the two: then a dose that waits would show as open, and
@@ -235,7 +229,7 @@ suspend fun MedicationsRepository.reconcileOwnDoseNotes(owner: String?) {
     val waiting = rows.leavingOutTakenBack().filter { it in takes }
     // One that is taken back must not stand as taken until its undo is through.
     (takes - waiting.toSet()).forEach { ownDoseLedger.settleOwnWrite(writeKey = it.idempotencyKey, landed = false) }
-    val noted = ownDoseLedger.read().mapNotNull { it.writeKey }.toSet()
+    val noted = ownDoseLedger.notes().mapNotNull { it.writeKey }.toSet()
     for (op in waiting.filter { it.idempotencyKey !in noted }) {
         tryOrNull { OutboxQueue.Payloads.decode<OutboxQueue.Payloads.ReminderIntake>(op.payload).entry }
             ?.let { noteOwnDose(it, answered = IntakeAnsweredSlot.Unstated, writeKey = op.idempotencyKey, awaitsUpload = true) }
@@ -243,7 +237,7 @@ suspend fun MedicationsRepository.reconcileOwnDoseNotes(owner: String?) {
             ?.let { noteOwnWrite(it.medicationId, it.body.namedSlot, it.body.takenAt, it.body.skipped, op.idempotencyKey, awaitsUpload = true) }
     }
     val keys = waiting.map { it.idempotencyKey }.toSet()
-    val without = ownDoseLedger.read().filter { it.isAwaitingUpload && it.writeKey !in keys }.mapNotNull { it.writeKey }
+    val without = ownDoseLedger.notes().filter { it.isAwaitingUpload && it.writeKey !in keys }.mapNotNull { it.writeKey }
     when (outbox.gap()) {
         OutboxGap.unknown -> Unit
         OutboxGap.landed -> without.forEach { settleOwnDose(writeKey = it, landed = true) }
@@ -261,11 +255,11 @@ suspend fun MedicationsRepository.settleOwnDose(
     /** The take the write was to change into a skip. */
     replacedTake: SeenIntake? = null,
 ) {
-    val noted = ownDoseLedger.read().firstOrNull { it.writeKey == writeKey }
+    val noted = ownDoseLedger.notes().firstOrNull { it.writeKey == writeKey }
     ownDoseLedger.settleOwnWrite(writeKey = writeKey, landed = landed)
     if (noted == null || landed) return
     val standing = replacedTake?.let { MedicationAlreadyTaken(takenAt = it.takenAt, source = null) }
-    OwnDoseWrite.onGivenUp?.invoke(OwnDoseWrite.Dose(medicationId = noted.medicationId, slots = listOf(noted.slotAt), taken = noted.wasTaken), standing)
+    OwnDoseWrite.onGivenUp?.invoke(OwnDoseWrite.Dose(medicationId = noted.medicationId, slots = listOfNotNull(noted.slotAt.takeIf { !noted.isExtra }), taken = noted.wasTaken), standing)
 }
 
 /**

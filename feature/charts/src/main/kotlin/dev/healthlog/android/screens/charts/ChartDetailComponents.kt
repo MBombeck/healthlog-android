@@ -38,6 +38,7 @@ import androidx.compose.ui.semantics.onClick
 import androidx.compose.ui.semantics.role
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.semantics.stateDescription
+import androidx.compose.ui.semantics.testTag
 import androidx.compose.ui.unit.Dp
 import dev.healthlog.android.designsystem.DynamicTypeSize
 import dev.healthlog.android.designsystem.Font
@@ -78,8 +79,8 @@ import dev.healthlog.android.models.UnitPreferences
 import dev.healthlog.android.screens.insights.MetricRangeDelta
 import dev.healthlog.android.screens.measurements.SleepSplitCaption
 import dev.healthlog.android.stores.ChartDetailStore
-import dev.healthlog.android.stores.chartAgeCaption
 import dev.healthlog.android.stores.avg30LastYear
+import dev.healthlog.android.stores.chartAgeCaption
 import dev.healthlog.android.stores.chartCardAccessibilitySeries
 import dev.healthlog.android.stores.chartCardHasError
 import dev.healthlog.android.stores.chartCardIsLoading
@@ -350,7 +351,7 @@ private fun CardLine(text: String, identifier: String) = Text(text, HLTextRole.n
 /** "It is working", over the dimmed chart. */
 @Composable
 private fun ReloadAffordance() =
-    Box(Modifier.clearAndSetSemantics {}.hlGlassEffect(fallback = HLSurface.secondary).padding(HLSpace.md)) { ProgressView() }
+    Box(Modifier.clearAndSetSemantics { testTag = "chart.card.loading" }.hlGlassEffect(fallback = HLSurface.secondary).padding(HLSpace.md)) { ProgressView() }
 
 /**
  * The chart itself, the same in the card and on the whole screen: what

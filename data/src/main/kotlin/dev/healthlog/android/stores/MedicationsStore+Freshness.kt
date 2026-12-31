@@ -33,9 +33,6 @@ internal class MedicationContractState(val capabilityDefaults: UserDefaults) {
     /** Slots whose take was taken back on this device, see [reopenedSlots]. */
     var reopenedSlots: List<ReopenedSlot> by mutableStateOf(emptyList())
 
-    /** When an extra dose was taken that waits to be sent, by medication. It settles no slot, so neither the list nor the ledger has it. */
-    var waitingExtraTakes: List<Pair<String, Instant>> = emptyList()
-
     /** The writes that are being taken back, see [knownDoses]. */
     var undoingWriteKeys: Set<String> by mutableStateOf(emptySet())
 

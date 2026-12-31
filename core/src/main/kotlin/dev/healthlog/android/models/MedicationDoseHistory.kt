@@ -72,9 +72,20 @@ data class MedicationDoseHistoryRow(
     val id: String
         get() = intake?.id ?: "slot-${(at.toEpochMilli() / 1000.0).swiftDescription()}-${timeOfDay ?: ""}"
 
-    /** Null for a status this app does not know; the row stays. */
+    /**
+     * Null for a status this app does not know; the row stays. An entry on no slot without a time taken is a skipped
+     * or missed dose. An older server calls it `ad_hoc` like an extra dose.
+     */
     val status: MedicationDoseHistoryStatus?
-        get() = MedicationDoseHistoryStatus.entries.fromRawValue(statusRaw)
+        get() {
+            val said = MedicationDoseHistoryStatus.entries.fromRawValue(statusRaw)
+            val entry = intake
+            return when {
+                said != MedicationDoseHistoryStatus.adHoc || entry == null || entry.takenAt != null -> said
+                entry.skipped -> MedicationDoseHistoryStatus.skipped
+                else -> MedicationDoseHistoryStatus.missed
+            }
+        }
 
     val isAdHoc: Boolean
         get() = kind == "ad_hoc"

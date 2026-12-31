@@ -200,8 +200,12 @@ object DoseAlarmPlan {
     /**
      * The list as it is after the doses taken on this phone. A plan that counts
      * from the last dose would otherwise stand still until the server answers.
+     * It goes on by the rule of the pages, so the phone rings on the day they name.
      */
-    fun applyingOwnTakes(medications: List<Medication>, takes: List<ResolvedDose>): List<Medication> = medications.map { medication ->
+    fun applyingOwnTakes(medications: List<Medication>, takes: List<ResolvedDose>, accountTimeZone: ZoneId, now: Instant): List<Medication> = medications.map { medication ->
+        if (MedicationNextDose.countsFromTheLastDose(medication)) {
+            return@map MedicationNextDose.settling(medication, takes.map(MedicationSettledDose::of), timeZone = accountTimeZone, now = now)
+        }
         val last = takes.filter { it.medicationId == medication.id && it.wasTaken }.mapNotNull { it.takenAt }.maxOrNull() ?: return@map medication
         if (medication.lastTakenAt != null && medication.lastTakenAt >= last) medication else medication.copy(lastTakenAt = last)
     }

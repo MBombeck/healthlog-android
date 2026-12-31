@@ -47,6 +47,7 @@ import dev.healthlog.android.util.LocaleFormats
 import dev.healthlog.android.util.ProfileTimeZoneBox
 import dev.healthlog.android.widgetshared.ExternalTakeLog
 import dev.healthlog.android.widgetshared.MedicationCapabilities
+import dev.healthlog.android.widgetshared.ResolvedDose
 import dev.healthlog.android.widgetshared.ResolvedDoseLedger
 import java.io.File
 import java.time.Duration
@@ -1418,6 +1419,42 @@ class DoseSafetyTest {
             assertEquals(name, taken, doses.at(evening)?.takenAt)
             assertEquals(name, 1, doses.live.count { it.takenAt != null })
             assertEquals(name, emptyList<OutboxKind>(), phone.waiting())
+        }
+    }
+
+    /** Three days without a connection, and the app ended in between: the dose stays known, and goes out once, at its own time. */
+    @Test
+    fun `a dose that waited for days is still known and is sent once`() = onMain {
+        for (isExtra in listOf(false, true)) {
+            val what = "extra $isExtra"
+            now = start
+            begin()
+            val phone = Phone().open()
+            isDown = true
+            val taken = now
+            val outcome = if (isExtra) {
+                phone.store.logIntakeFree("med-1", takenAt = taken, skipped = false, extraDose = true)
+            } else {
+                phone.store.markIntakeQuick(phone.row(morning).id, IntakeStatus.taken, taken)
+            }
+            assertEquals(what, WriteOutcome.Queued, outcome)
+
+            now = now.plus(Duration.ofDays(3))
+            // Something else is noted, which clears the old notes away.
+            phone.ledger.record(ResolvedDose("med-2", slotAt = now, takenAt = now), now = now)
+            assertEquals("kept, $what", listOf(taken), phone.ledger.notes().filter { it.medicationId == "med-1" }.map { it.takenAt })
+            val repo = phone.repository(phone.ledger)
+            repo.reconcileOwnDoseNotes(owner = "hermetic-user")
+            assertEquals(what, listOf(taken), phone.ledger.notes().filter { it.medicationId == "med-1" }.map { it.takenAt })
+            val store = phone.pages(repo, phone.ledger)
+            store.load(force = true)
+            assertTrue("$what: the page knows it", store.settledDoses().any { it.medicationId == "med-1" && it.takenAt == taken && it.isExtra == isExtra })
+
+            isDown = false
+            val replay = OutboxReplayService(outbox = phone.world.outbox, medicationsRepo = repo, currentUserProvider = { "hermetic-user" }, clock = { now }, pause = {})
+            repeat(2) { replay.runOnce() }
+            assertEquals(what, listOf(taken), doses.live.mapNotNull { it.takenAt })
+            assertEquals(what, emptyList<OutboxKind>(), phone.waiting())
         }
     }
 

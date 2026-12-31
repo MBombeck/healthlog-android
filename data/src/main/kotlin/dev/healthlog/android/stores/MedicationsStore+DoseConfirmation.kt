@@ -165,7 +165,6 @@ internal fun MedicationsStore.resetDoseConfirmation() {
     contract.droppedTodayAnswer = false
     dayBefore = null
     contract.reopenedSlots = emptyList()
-    contract.waitingExtraTakes = emptyList()
     contract.undoingWriteKeys = emptySet()
     doseConfirmation = DoseStateConfirmation()
     forgetTodayRead()

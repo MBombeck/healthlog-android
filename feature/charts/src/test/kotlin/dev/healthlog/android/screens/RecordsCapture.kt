@@ -65,6 +65,7 @@ import dev.healthlog.android.stores.labsStore
 import dev.healthlog.android.testing.capture.CaptureVariant
 import dev.healthlog.android.testing.capture.CapturedScreen
 import dev.healthlog.android.testing.capture.ScreenCapture
+import dev.healthlog.android.testing.capture.settle
 import dev.healthlog.android.util.Task
 import dev.healthlog.android.util.hlJson
 import dev.healthlog.android.util.localized
@@ -241,6 +242,7 @@ class RecordsCapture(private val variant: CaptureVariant) : ScreenCapture(varian
         page("lab-history", MoreRoute.labs, settled = "labs.byType.item") {
             tap("labs.byType.item")
             waitFor("biomarker.detail.showAll")
+            settle()
             onNodeWithTag("biomarker.detail.showAll", useUnmergedTree = true).performScrollTo()
             tap("biomarker.detail.showAll")
         }
@@ -342,6 +344,7 @@ class RecordsCapture(private val variant: CaptureVariant) : ScreenCapture(varian
             onNodeWithTag("labs.merge.check", useUnmergedTree = true).performScrollTo()
             tap("labs.merge.check")
             waitFor("labs.merge.confirm")
+            settle()
             onNodeWithTag("labs.merge.confirm", useUnmergedTree = true).performScrollTo()
             tap("labs.merge.confirm")
             world.instead["biomarkers/ldl/merge"] = 200 to """{"dryRun":false,"sources":[],"movedReadings":3,"convertedReadings":0,"aliasesAdded":["LDL direkt"],"mergeId":"m1","adoptedPanel":"Hausarzt"}"""
@@ -382,6 +385,7 @@ class RecordsCapture(private val variant: CaptureVariant) : ScreenCapture(varian
             onNodeWithTag("labs.add.value", useUnmergedTree = true).performTextInput("2")
             onNodeWithTag("hl.sheet.confirm", useUnmergedTree = true).performClick()
             waitFor("labs.add.setMarkerUnit")
+            settle()
             onNodeWithTag("labs.add.setMarkerUnit", useUnmergedTree = true).performScrollTo()
         }) { AddLabResultSheet(world.container.labsStore) { VisitSuggestions(emptyList(), null) } }
     }
@@ -629,6 +633,7 @@ class RecordsCapture(private val variant: CaptureVariant) : ScreenCapture(varian
             synchronized(world.uploads) { world.uploads.clear(); world.uploads += listOf(201, 429) }
             runOnIdle { Task { state.upload(files(true, true, false)) } }
             waitFor("documents.upload.retry")
+            settle()
             onNodeWithTag("documents.upload.retry", useUnmergedTree = true).performScrollTo()
             assertEquals(localized("documents.upload.partial", 1, 3), state.uploadError)
             assertEquals(1, state.refused.size)

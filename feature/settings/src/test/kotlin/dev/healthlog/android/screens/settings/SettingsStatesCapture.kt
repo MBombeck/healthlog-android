@@ -203,6 +203,7 @@ class SettingsStatesCapture(private val variant: CaptureVariant) : ScreenCapture
             until { world.container.settingsStore.profile != null }
             onNodeWithTag("editProfile.heightCm").performScrollTo().performTextReplacement("240")
             waitForTag("profile.rejectedFields")
+            settle()
             onNodeWithTag("profile.rejectedFields").performScrollTo()
         }) { ProfileSheet(world) }
     }
@@ -466,6 +467,7 @@ class SettingsStatesCapture(private val variant: CaptureVariant) : ScreenCapture
     @Test
     fun exportPassphrase() = page("settings-export-passphrase", SettingsRoute.export, world()) {
         waitForTag("export.encrypted.passphrase")
+        settle()
         onNodeWithTag("export.encrypted.passphrase").performScrollTo().performTextInput("too short")
         onNodeWithTag("export.encrypted.confirm").performScrollTo().performTextInput("another")
         waitForTag("export.encrypted.tooShort")

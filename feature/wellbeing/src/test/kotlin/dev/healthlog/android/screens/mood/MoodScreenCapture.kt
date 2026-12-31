@@ -19,6 +19,7 @@ import dev.healthlog.android.screens.waitForTag
 import dev.healthlog.android.screens.waitForText
 import dev.healthlog.android.stores.WellbeingRoute
 import dev.healthlog.android.testing.capture.CaptureVariant
+import dev.healthlog.android.testing.capture.settle
 import dev.healthlog.android.util.localized
 import org.junit.Test
 
@@ -69,6 +70,7 @@ class MoodScreenCapture(variant: CaptureVariant) : WellbeingCapture(variant) {
     fun loggedEnd() = sheet("40-mood-after-end") {
         tap("mood.face.4")
         waitForTag("mood.annotate.done")
+        settle()
         onNodeWithTag("mood.annotate.done").performScrollTo()
     }
 

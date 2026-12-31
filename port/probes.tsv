@@ -35,6 +35,7 @@ unshown	*	onboarding.auth.mfaEnrollButton	a state without a capture since the fi
 unshown	*	onboarding.serverurl.notice	a state without a capture since the first screens; still to be taken
 unshown	*	onboarding.serverURLContinueAnyway	a state without a capture since the first screens; still to be taken
 unshown	*	onboarding.serverURLRetry	a state without a capture since the first screens; still to be taken
+nameless	*	medications.card.compliance.*	the server says "not applicable" and sends a rate of 0 all the same: an empty button without height, on iOS as well
 silent	mfa-enrollment-gate	Button mfaEnroll.recheckButton	the capture shows the gate alone; the root view behind it asks the server again
 silent	onboarding-server-headers	Button serverAccessHeaders.preset.cloudflare	the capture has added its names already, and a preset is not added twice, as on iOS
 silent	disclaimer-ack	Button disclaimer.ack.*	the capture shows the notice alone; SignInFlowTest walks through both ways out of it

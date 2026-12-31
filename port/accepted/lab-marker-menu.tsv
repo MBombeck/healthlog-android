@@ -146,11 +146,11 @@
 32 2030 338 63	id=biomarker.detail.showAll role=button label=Alle Messungen anzeigen, 3 Einträge im Zeitraum actionable=True
 128 789 146 35	role=button label=Zeitraum value=6 Monate actionable=True
 16 62 44 44	id=BackButton role=button label=Zurück actionable=True
-146 263 250 88	role=button label=Referenzbereich bearbeiten actionable=True
-146 352 250 88	role=button label=Schreibweisen bearbeiten actionable=True
-146 440 250 88	id=labs.units.edit role=button label=Einheiten bearbeiten actionable=True
-146 528 250 88	role=button label=Zusammenführen actionable=True
-146 625 250 53	id=biomarker.detail.delete role=button label=Löschen actionable=True
+108 263 288 88	role=button label=Referenzbereich bearbeiten actionable=True
+108 352 288 88	role=button label=Schreibweisen bearbeiten actionable=True
+108 440 288 88	id=labs.units.edit role=button label=Einheiten bearbeiten actionable=True
+108 528 288 51	role=button label=Zusammenführen actionable=True
+108 587 288 53	id=biomarker.detail.delete role=button label=Löschen actionable=True
 16 128 310 49	text=LDL-Cholesterin
 16 128 310 49	text=LDL-Cholesterin lines=1
 16 273 370 35	text=Letzte Messung lines=1
@@ -204,11 +204,11 @@
 32 2030 305 32	text=Alle Messungen anzeigen lines=1
 32 2064 234 29	text=3 Einträge im Zeitraum lines=1
 128 789 118 35	text=6 Monate lines=1
-198 271 182 72	text=Referenzbereich bearbeiten lines=2
-198 360 182 72	text=Schreibweisen bearbeiten lines=2
-198 448 182 72	text=Einheiten bearbeiten lines=2
-198 536 182 72	text=Zusammenführen lines=2
-198 634 107 35	text=Löschen lines=1
+160 271 220 72	text=Referenzbereich bearbeiten lines=2
+160 360 220 72	text=Schreibweisen bearbeiten lines=2
+160 448 220 72	text=Einheiten bearbeiten lines=2
+160 536 220 35	text=Zusammenführen lines=1
+160 596 107 35	text=Löschen lines=1
 # germanLight
 16 128 225 36	id=insights.page.header.title.biomarker role=staticText label=LDL-Cholesterin heading=True
 254 128 44 44	id=biomarker.detail.info role=button label=Info zu LDL-Cholesterin actionable=True

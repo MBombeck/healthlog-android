@@ -5,7 +5,7 @@
 32 196 338 44	id=documents.outcome.banner role=other
 51 211 282 14	role=staticText label=That didn't work just now. Try again later.
 337 196 33 44	role=button label=Hide actionable=True
-32 281 338 25	role=other label=81.1 MB of 95.4 MB used
+32 281 338 25	id=documents.usage role=other label=81.1 MB of 95.4 MB used
 32 348 338 44	id=documents.list.row role=button label=Laborbericht, scan-d5.pdf, Nov 18, 2026, 180 KB actionable=True actions=['Delete', 'Share']
 32 408 338 44	id=documents.list.row role=button label=Befund Knie, scan-d1.pdf, Nov 12, 2026, 180 KB actionable=True actions=['Delete', 'Share']
 32 468 338 44	id=documents.list.row role=button label=Bericht der Orthopädie mit Verlauf seit dem Frühjahr und Empfehlung zur Physiotherapie, scan-d4.pdf, Oct 2, 2026, 180 KB actionable=True actions=['Delete', 'Share']
@@ -38,7 +38,7 @@
 32 196 338 189	id=documents.outcome.banner role=other
 65 196 154 189	role=staticText label=Das hat gerade nicht geklappt. Versuch es später noch einmal.
 223 268 147 44	role=button label=Ausblenden actionable=True
-32 419 338 76	role=other label=81,1 MB von 95,4 MB belegt
+32 419 338 76	id=documents.usage role=other label=81,1 MB von 95,4 MB belegt
 32 529 338 161	id=documents.list.row role=button label=Laborbericht, scan-d5.pdf, 18. Nov. 2026, 180 KB actionable=True actions=['Löschen', 'Teilen']
 32 706 338 161	id=documents.list.row role=button label=Befund Knie, scan-d1.pdf, 12. Nov. 2026, 180 KB actionable=True actions=['Löschen', 'Teilen']
 142 71 117 27	role=staticText label=Dokumente heading=True
@@ -63,7 +63,7 @@
 32 196 338 44	id=documents.outcome.banner role=other
 51 203 229 30	role=staticText label=Das hat gerade nicht geklappt. Versuch es später noch einmal.
 284 196 86 44	role=button label=Ausblenden actionable=True
-32 281 338 25	role=other label=81,1 MB von 95,4 MB belegt
+32 281 338 25	id=documents.usage role=other label=81,1 MB von 95,4 MB belegt
 32 348 338 44	id=documents.list.row role=button label=Laborbericht, scan-d5.pdf, 18. Nov. 2026, 180 KB actionable=True actions=['Löschen', 'Teilen']
 32 408 338 44	id=documents.list.row role=button label=Befund Knie, scan-d1.pdf, 12. Nov. 2026, 180 KB actionable=True actions=['Löschen', 'Teilen']
 32 468 338 44	id=documents.list.row role=button label=Bericht der Orthopädie mit Verlauf seit dem Frühjahr und Empfehlung zur Physiotherapie, scan-d4.pdf, 2. Okt. 2026, 180 KB actionable=True actions=['Löschen', 'Teilen']
@@ -96,7 +96,7 @@
 32 196 338 44	id=documents.outcome.banner role=other
 51 209 274 18	role=staticText label=지금은 되지 않았어요. 나중에 다시 시도해 주세요.
 328 196 42 44	role=button label=숨기기 actionable=True
-32 279 338 29	role=other label=95.4 MB 중 81.1 MB 사용
+32 279 338 29	id=documents.usage role=other label=95.4 MB 중 81.1 MB 사용
 32 348 338 44	id=documents.list.row role=button label=Laborbericht, scan-d5.pdf, 2026년 11월 18일, 180 KB actionable=True actions=['삭제', '공유']
 32 408 338 44	id=documents.list.row role=button label=Befund Knie, scan-d1.pdf, 2026년 11월 12일, 180 KB actionable=True actions=['삭제', '공유']
 32 468 338 44	id=documents.list.row role=button label=Bericht der Orthopädie mit Verlauf seit dem Frühjahr und Empfehlung zur Physiotherapie, scan-d4.pdf, 2026년 10월 2일, 180 KB actionable=True actions=['삭제', '공유']

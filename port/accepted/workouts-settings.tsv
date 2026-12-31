@@ -72,13 +72,13 @@
 16 62 44 44	id=BackButton role=button label=Zurück actionable=True
 298 62 44 44	id=workouts.settings role=button label=Seite anpassen actionable=True
 342 62 44 44	id=workouts.filter role=button label=Nach Sportart filtern actionable=True
-146 120 250 88	id=workouts.settings.summary role=button label=Zusammenfassung actionable=True selected=True
-162 221 218 64	role=staticText label=Zusammenfassung zeigt heading=True
-146 289 250 51	id=workouts.settings.measure.steps role=button label=Schritte actionable=True selected=True
-146 340 250 88	id=workouts.settings.measure.activeMinutes role=button label=Aktive Minuten actionable=True
-146 428 250 51	id=workouts.settings.measure.load role=button label=Trainingslast actionable=True
-162 491 87 30	role=staticText label=Quellen heading=True
-146 525 250 164	role=button label=Apple Health, Garmin, Withings und Manuell actionable=True
+90 120 306 51	id=workouts.settings.summary role=button label=Zusammenfassung actionable=True selected=True
+106 183 274 64	role=staticText label=Zusammenfassung zeigt heading=True
+90 251 306 51	id=workouts.settings.measure.steps role=button label=Schritte actionable=True selected=True
+90 302 306 51	id=workouts.settings.measure.activeMinutes role=button label=Aktive Minuten actionable=True
+90 353 306 51	id=workouts.settings.measure.load role=button label=Trainingslast actionable=True
+106 416 87 30	role=staticText label=Quellen heading=True
+90 449 306 126	role=button label=Apple Health, Garmin, Withings und Manuell actionable=True
 16 152 370 30	text=Dieser Monat lines=1
 32 198 93 32	text=Schritte lines=1
 32 232 279 29	text=12 % über deinem Üblichen lines=1
@@ -97,13 +97,13 @@
 32 909 84 29	text=24. Nov. lines=1
 32 942 76 32	text=30:00 lines=1
 154 71 93 27	text=Trainings lines=1
-198 128 182 72	text=Zusammenfassung lines=2
-162 221 218 64	text=Zusammenfassung zeigt lines=2
-198 297 96 35	text=Schritte lines=1
-198 348 182 72	text=Aktive Minuten lines=2
-198 436 155 35	text=Trainingslast lines=1
-162 491 87 30	text=Quellen lines=1
-198 533 182 148	text=Apple Health, Garmin, Withings und Manuell lines=4
+142 128 238 35	text=Zusammenfassung lines=1
+106 183 274 64	text=Zusammenfassung zeigt lines=2
+142 259 96 35	text=Schritte lines=1
+142 310 186 35	text=Aktive Minuten lines=1
+142 361 155 35	text=Trainingslast lines=1
+106 416 87 30	text=Quellen lines=1
+142 457 238 110	text=Apple Health, Garmin, Withings und Manuell lines=3
 # germanLight
 16 152 370 15	role=staticText label=Dieser Monat heading=True
 32 183 338 44	id=workouts.summary role=staticText label=Schritte, 12 % über deinem Üblichen, 214.380

@@ -17,7 +17,6 @@ HealthLog/DesignSystem/HLErrorBanner.swift	4ad01644d260fc3a	c5c03c0a4fa4fc62	cha
 HealthLog/DesignSystem/HLFormErrorText.swift	72ea654754a9d02f	6a4a2414a396d2cd	changed since iOS 1.8.0, reference is iOS 1.8.0 (ported)
 HealthLog/DesignSystem/HLNumberField.swift	0594942bc23d6c6a	b7da05b2f9539a21	changed since iOS 1.8.0, reference is iOS 1.8.0 (ported)
 HealthLog/DesignSystem/HLRing.swift	34838c4f0822b2c2	93857fd76bbc5161	changed since iOS 1.8.0, reference is iOS 1.8.0 (ported)
-HealthLog/DesignSystem/HLRowGlyph.swift	22a117bd91553294	5e6f276e012cf067	changed since iOS 1.8.0, reference is iOS 1.8.0 (ported)
 HealthLog/DesignSystem/HLScoreRing.swift	a914212497139b3a	b4bcd64a4c8ce9f0	changed since iOS 1.8.0, reference is iOS 1.8.0 (ported)
 HealthLog/DesignSystem/HLSeriesPointCallout.swift	d249cd48d3a371ad	7298a04fbe52faf6	changed since iOS 1.8.0, reference is iOS 1.8.0 (ported)
 HealthLog/DesignSystem/HLSheet.swift	26c208f8ebcb7661	ab6c56c96ff68413	changed since iOS 1.8.0, reference is iOS 1.8.0 (ported)

@@ -229,7 +229,7 @@ HealthLog/DesignSystem/HLRing.swift	5f1b438edf7dcd54	1.8.0	designsystem/src/main
 HealthLog/DesignSystem/HLRow+Kinds.swift	cf6e03cbd86c5aa8	1.8.0	designsystem/src/main/kotlin/dev/healthlog/android/designsystem/HLRow+Kinds.kt	ported	designsystem		
 HealthLog/DesignSystem/HLRow.swift	e9f7bd2ba049cab8	1.8.0	designsystem/src/main/kotlin/dev/healthlog/android/designsystem/HLRow.kt	ported	designsystem		
 HealthLog/DesignSystem/HLRowActions.swift	2521d1a18b7d9dc7	1.8.0	designsystem/src/main/kotlin/dev/healthlog/android/designsystem/HLRowActions.kt	ported	designsystem		
-HealthLog/DesignSystem/HLRowGlyph.swift	3ed9e9fad82aff90	1.8.0	designsystem/src/main/kotlin/dev/healthlog/android/designsystem/HLRowGlyph.kt	ported	designsystem		
+HealthLog/DesignSystem/HLRowGlyph.swift	03c5f1cc4d0594cc	1.8.0	designsystem/src/main/kotlin/dev/healthlog/android/designsystem/HLRowGlyph.kt	ported	designsystem		
 HealthLog/DesignSystem/HLRowLayout.swift	ef8c07d36750abf2	1.8.0	designsystem/src/main/kotlin/dev/healthlog/android/designsystem/HLRowLayout.kt	ported	designsystem		iOS 1.8.0 needs no change here: another specimen in a preview
 HealthLog/DesignSystem/HLRowValue.swift	3c9ae193d42f6cf5	1.8.0	designsystem/src/main/kotlin/dev/healthlog/android/designsystem/HLRowValue.kt	ported	designsystem		
 HealthLog/DesignSystem/HLScoreBand.swift	3552bc614f9646d1	1.8.0	designsystem/src/main/kotlin/dev/healthlog/android/designsystem/HLScoreBand.kt	ported	designsystem		

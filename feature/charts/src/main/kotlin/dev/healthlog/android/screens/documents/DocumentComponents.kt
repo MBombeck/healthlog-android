@@ -45,6 +45,7 @@ import dev.healthlog.android.designsystem.opacity
 import dev.healthlog.android.designsystem.year
 import dev.healthlog.android.models.documents.DocumentConditionLink
 import dev.healthlog.android.models.documents.DocumentServingClass
+import dev.healthlog.android.models.documents.DocumentUploadError
 import dev.healthlog.android.models.documents.DocumentUsage
 import dev.healthlog.android.models.documents.InboundDocument
 import dev.healthlog.android.repositories.DocumentListFilter
@@ -61,15 +62,23 @@ object DocumentUsageBar {
     const val full = 0.95
 }
 
-/** How full the vault is, from four fifths on. */
+/** How full the vault is, from four fifths on. [isFull]: nothing more fits, also when it was one large file that said so. */
 @Composable
-fun DocumentUsageBar(usage: DocumentUsage) {
-    if (usage.usedFraction < DocumentUsageBar.nearFull) return
+fun DocumentUsageBar(usage: DocumentUsage, isFull: Boolean = usage.remainingBytes <= 0) {
+    if (!isFull && usage.usedFraction < DocumentUsageBar.nearFull) return
     val used = localizedString("documents.upload.quotaUsed", DocumentFormat.bytes(usage.usedBytes), DocumentFormat.bytes(usage.quotaBytes))
-    Column(Modifier.padding(vertical = HLSpace.xxs).clearAndSetSemantics { contentDescription = used }.testTag("documents.usage"), Arrangement.spacedBy(HLSpace.xs)) {
-        HLFlowLayout(Modifier.fillMaxWidth()) {
-            Text(localizedString("documents.upload.quotaAlmostFull"), font = HLTextRole.groupHeader.font, foregroundStyle = HLColor.statusWarn)
-            Text(used, font = Font.hlCaption.monospacedDigit(), foregroundStyle = HLText.secondary)
+    val full = DocumentUploadSheet.message(DocumentUploadError.QuotaExceeded(quotaBytes = usage.quotaBytes, usedBytes = usage.usedBytes))
+    Column(
+        Modifier.padding(vertical = HLSpace.xxs).clearAndSetSemantics { contentDescription = if (isFull) full else used }.testTag("documents.usage"),
+        Arrangement.spacedBy(HLSpace.xs),
+    ) {
+        if (isFull) {
+            Text(full, font = HLTextRole.groupHeader.font, foregroundStyle = HLColor.statusBad)
+        } else {
+            HLFlowLayout(Modifier.fillMaxWidth()) {
+                Text(localizedString("documents.upload.quotaAlmostFull"), font = HLTextRole.groupHeader.font, foregroundStyle = HLColor.statusWarn)
+                Text(used, font = Font.hlCaption.monospacedDigit(), foregroundStyle = HLText.secondary)
+            }
         }
         ProgressView(usage.usedFraction, Modifier.fillMaxWidth(), tint = if (usage.usedFraction >= DocumentUsageBar.full) HLColor.statusBad else HLColor.statusWarn)
     }

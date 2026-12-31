@@ -351,7 +351,8 @@ class DocumentsCapture(variant: CaptureVariant) : FiledRecordsCapture(variant) {
         val world = vault(used = 100_000_000)
         page("documents-upload-full", MoreRoute.documents, world, "documents.list.row", intake(world)) {
             tap("documents.toolbar.upload")
-            waitFor("documents.upload.error")
+            waitFor { onAllNodes(hasTestTag("documents.usage") and hasAnyAncestor(hasTestTag("documents.upload.sheet"))).fetchSemanticsNodes().isNotEmpty() }
+            onNodeWithTag("documents.upload.error").assertDoesNotExist()
         }
     }
 

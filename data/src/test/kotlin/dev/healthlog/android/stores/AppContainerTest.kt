@@ -186,6 +186,7 @@ class AppContainerTest {
         assertFalse(container.moduleGate.isEnabled("labs"))
         assertEquals("Asia/Seoul", ProfileTimeZoneBox.shared.current.id)
         waitUntil("the answers are stored") { shelf.rowCount() > 0 }
+        keychain.setString("key", KeychainKey.storedAnswersKey)
 
         container.authStore.logout()
         container.auth.revokeTask?.join()
@@ -542,6 +543,8 @@ class AppContainerTest {
         container.loadEverything()
         isDown = true
         container.medicationsStore.mark("intake-a", IntakeStatus.taken)
+        waitUntil("the answers are stored") { shelf.rowCount() > 0 }
+        keychain.setString("key", KeychainKey.storedAnswersKey)
         container.switchServer(to = otherServer.baseURL)
         assertEquals(0, container.outbox.pendingCount())
         assertEquals(0, shelf.rowCount())

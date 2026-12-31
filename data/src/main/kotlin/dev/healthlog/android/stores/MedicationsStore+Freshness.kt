@@ -1,5 +1,8 @@
 package dev.healthlog.android.stores
 
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.setValue
 import dev.healthlog.android.models.IntakeStatus
 import dev.healthlog.android.models.ServerSyncStateDTO
 import dev.healthlog.android.util.HLError
@@ -16,10 +19,10 @@ internal class MedicationContractState(val capabilityDefaults: UserDefaults) {
     var doseHold: Job? = null
 
     /** The server's moment of the rows on screen. Null for stored ones. */
-    var todayListAsOf: Instant? = null
+    var todayListAsOf: Instant? by mutableStateOf(null)
 
     /** The day of the account the rows of today were read for; null before the first list, see [hasListOfToday]. */
-    var todayListDay: String? = null
+    var todayListDay: String? by mutableStateOf(null)
 
     /** A mark outran the answer for today, which was dropped. */
     var droppedTodayAnswer = false
@@ -28,13 +31,13 @@ internal class MedicationContractState(val capabilityDefaults: UserDefaults) {
     var lastQuickMark: QuickMark? = null
 
     /** Slots whose take was taken back on this device, see [reopenedSlots]. */
-    var reopenedSlots: List<ReopenedSlot> = emptyList()
+    var reopenedSlots: List<ReopenedSlot> by mutableStateOf(emptyList())
 
     /** When an extra dose was taken that waits to be sent, by medication. It settles no slot, so neither the list nor the ledger has it. */
     var waitingExtraTakes: List<Pair<String, Instant>> = emptyList()
 
     /** The writes that are being taken back, see [knownDoses]. */
-    var undoingWriteKeys: Set<String> = emptySet()
+    var undoingWriteKeys: Set<String> by mutableStateOf(emptySet())
 
     /** Why a dose was refused, while the list is read again because of it. A load that lands takes every other error away. */
     var refusal: HLError? = null
@@ -93,3 +96,4 @@ internal suspend fun MedicationsStore.reconcileFreshness(serverStamp: Medication
 // `checkMedicationFreshness`, `startMedicationFreshnessCheck` and `revalidateDoseStateOnOpen` of `AppContainer` stand beside it.
 // inlined: dayBefore: in the store itself, the cards watch it
 // omitted: doseDays, adoptedDoseDays: see MedicationsStore+TodayList.kt
+// omitted: changeAwaitsList: a change is not held until the list is there, the reminders plan again with every list

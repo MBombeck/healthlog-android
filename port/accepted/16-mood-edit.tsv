@@ -1,10 +1,10 @@
 # englishDark
 16 152 370 15	role=staticText label=Mood heading=True
-32 187 61 66	role=button label=Very bad value=1 of 5 actionable=True
+32 187 61 66	role=button label=Awful value=1 of 5 actionable=True
 101 187 61 66	role=button label=Bad value=2 of 5 actionable=True selected=True
-170 187 61 66	role=button label=Neutral value=3 of 5 actionable=True
+170 187 61 66	role=button label=OK value=3 of 5 actionable=True
 239 187 61 66	role=button label=Good value=4 of 5 actionable=True
-309 187 61 66	role=button label=Very good value=5 of 5 actionable=True
+309 187 61 66	role=button label=Great value=5 of 5 actionable=True
 16 290 370 15	role=staticText label=Rate factors heading=True
 32 323 338 83	role=slider label=Sleep quality value=not rated actionable=True
 32 422 338 85	role=slider label=Stress value=75% actionable=True
@@ -63,11 +63,11 @@
 186 90 31 20	text=Edit lines=1
 # germanLargestFont
 16 152 370 30	role=staticText label=Stimmung heading=True
-32 202 338 48	role=button label=Sehr schlecht value=1 von 5 actionable=True
+32 202 338 48	role=button label=Lausig value=1 von 5 actionable=True
 32 254 338 48	role=button label=Schlecht value=2 von 5 actionable=True selected=True
-32 306 338 48	role=button label=Neutral value=3 von 5 actionable=True
+32 306 338 48	role=button label=OK value=3 von 5 actionable=True
 32 358 338 48	role=button label=Gut value=4 von 5 actionable=True
-32 410 338 48	role=button label=Sehr gut value=5 von 5 actionable=True
+32 410 338 48	role=button label=Super value=5 von 5 actionable=True
 16 494 370 30	role=staticText label=Faktoren bewerten heading=True
 32 541 338 111	role=slider label=Schlafqualität value=nicht bewertet actionable=True
 32 668 338 111	role=slider label=Stress value=75 % actionable=True
@@ -126,11 +126,11 @@
 158 90 87 20	text=Bearbeiten lines=1
 # germanLight
 16 152 370 15	role=staticText label=Stimmung heading=True
-32 187 61 66	role=button label=Sehr schlecht value=1 von 5 actionable=True
+32 187 61 66	role=button label=Lausig value=1 von 5 actionable=True
 101 187 61 66	role=button label=Schlecht value=2 von 5 actionable=True selected=True
-170 187 61 66	role=button label=Neutral value=3 von 5 actionable=True
+170 187 61 66	role=button label=OK value=3 von 5 actionable=True
 239 187 61 66	role=button label=Gut value=4 von 5 actionable=True
-309 187 61 66	role=button label=Sehr gut value=5 von 5 actionable=True
+309 187 61 66	role=button label=Super value=5 von 5 actionable=True
 16 290 370 15	role=staticText label=Faktoren bewerten heading=True
 32 323 338 83	role=slider label=Schlafqualität value=nicht bewertet actionable=True
 32 422 338 85	role=slider label=Stress value=75 % actionable=True
@@ -189,11 +189,11 @@
 158 90 87 20	text=Bearbeiten lines=1
 # koreanLight
 16 152 370 19	role=staticText label=기분 heading=True
-32 191 61 70	role=button label=매우 나쁨 value=1 / 5 actionable=True
+32 191 61 70	role=button label=아주 나쁨 value=1 / 5 actionable=True
 101 191 61 70	role=button label=나쁨 value=2 / 5 actionable=True selected=True
-170 191 61 70	role=button label=중립 value=3 / 5 actionable=True
+170 191 61 70	role=button label=보통 value=3 / 5 actionable=True
 239 191 61 70	role=button label=좋음 value=4 / 5 actionable=True
-309 191 61 70	role=button label=매우 좋음 value=5 / 5 actionable=True
+309 191 61 70	role=button label=아주 좋음 value=5 / 5 actionable=True
 16 297 370 19	role=staticText label=요인 평가 heading=True
 32 333 338 90	role=slider label=수면의 질 value=평가 안 함 actionable=True
 32 440 338 90	role=slider label=스트레스 value=75% actionable=True

@@ -112,10 +112,10 @@ func settingsFlows() async {
     }
     await flow("settings.integrations", answers: settingsAnswers) { w in
         for row in try await IntegrationOverviewRepository(api: w.api).overview().items { say(row.key, row.setUp, row.status ?? "-", wire(row.lastAt), row.offered) }
-        let withings = WithingsRepository(api: w.api)
+        let withings = ConnectionRepository(api: w.api, provider: .withings)
         let status = try await withings.status()
         say(status.connected, wire(status.lastSyncedAt), status.health.map { "\($0.state.wireValue) \($0.reason.wireValue)" } ?? "-")
-        try await withings.sync()
+        _ = try await withings.sync()
         try await withings.resume()
         try await withings.disconnect()
         let whoop = WhoopRepository(api: w.api)
@@ -126,14 +126,14 @@ func settingsFlows() async {
         _ = try await whoop.resume()
         try await whoop.disconnect()
         try await whoop.deleteCredentials()
-        let oura = OAuthIntegrationRepository(api: w.api, provider: .oura)
-        say(wire(try await oura.status().lastSync), try await oura.credentialsStatus().hasCredentials)
+        let oura = ConnectionRepository(api: w.api, provider: .oura)
+        say(wire(try await oura.status().lastSync))
         try await oura.saveCredentials(clientId: "id", clientSecret: "secret")
         say(try await oura.sync().imported, try await oura.test().ok)
         try await oura.disconnect()
         try await oura.deleteCredentials()
-        let nightscout = NightscoutRepository(api: w.api)
-        try await nightscout.connect(url: "https://glucose.example.org", token: "t", allowPrivateHost: true)
+        let nightscout = ConnectionRepository(api: w.api, provider: .nightscout)
+        try await nightscout.connect(ConnectionDetails(address: "https://glucose.example.org", key: "t"))
         say(try await nightscout.status().connected, try await nightscout.sync().outcome, try await nightscout.test().ok)
         try await nightscout.disconnect()
     }

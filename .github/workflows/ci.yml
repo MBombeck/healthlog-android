@@ -55,6 +55,40 @@ jobs:
         if: github.ref != 'refs/heads/main'
         run: echo "BASE=--base $(git merge-base origin/main HEAD)" >> "$GITHUB_ENV"
 
+      - name: Guards
+        run: |
+          tools/ci/all.sh <<'CHECKS'
+          python3 -m unittest discover -s port/tests
+          python3 port/examples.py --check
+          python3 port/forbidden.py
+          python3 port/symbols/build.py --check
+          python3 port/licenses.py --check
+          python3 port/wiring.py
+          CHECKS
+
+      - name: What there is to build
+        id: plan
+        # BASE is two words or none.
+        run: |
+          set -o pipefail
+          # shellcheck disable=SC2086
+          python3 tools/ci/plan.py "$WHAT" $BASE | tee -a "$GITHUB_OUTPUT"
+
+  # Held against the iOS source. On its own, so a reference that cannot be read
+  # fails here and does not keep the build and the tests from running.
+  reference:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+
+      - name: Where the branch left main
+        if: github.ref != 'refs/heads/main'
+        run: echo "BASE=--base $(git merge-base origin/main HEAD)" >> "$GITHUB_ENV"
+
       - name: Read the iOS reference
         id: ios
         run: grep -E '^(commit|repository)=' port/ios-ref >> "$GITHUB_OUTPUT"
@@ -73,25 +107,11 @@ jobs:
       - name: Guards
         run: |
           tools/ci/all.sh <<'CHECKS'
-          python3 -m unittest discover -s port/tests
-          python3 port/examples.py --check
-          python3 port/forbidden.py
           python3 port/portmap.py --ios .ios check $BASE
           python3 port/tokens.py --ios .ios --check
           python3 port/strings.py --ios .ios --check
           python3 port/swift_tests.py --ios .ios --check
-          python3 port/symbols/build.py --check
-          python3 port/licenses.py --check
-          python3 port/wiring.py
           CHECKS
-
-      - name: What there is to build
-        id: plan
-        # BASE is two words or none.
-        run: |
-          set -o pipefail
-          # shellcheck disable=SC2086
-          python3 tools/ci/plan.py "$WHAT" $BASE | tee -a "$GITHUB_OUTPUT"
 
       - name: The app in one table
         run: python3 port/appmap.py --ios .ios >> "$GITHUB_STEP_SUMMARY"
@@ -141,6 +161,7 @@ jobs:
         run: grep -E '^(commit|repository)=' port/ios-ref >> "$GITHUB_OUTPUT"
 
       - name: Fetch the iOS source
+        id: source
         if: ${{ !cancelled() && needs.guards.outputs.tests == 'true' }}
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -159,8 +180,15 @@ jobs:
           tools/ci/all.sh <<'CHECKS'
           python3 port/accepted.py check $PARTLY
           python3 port/treediff.py check
-          python3 port/expected.py --ios .ios check
           python3 port/probes.py check
+          CHECKS
+
+      # Without the source they would call every exception superfluous. The fetch has failed the job already.
+      - name: Judge the captures against iOS
+        if: ${{ !cancelled() && steps.source.outcome == 'success' }}
+        run: |
+          tools/ci/all.sh <<'CHECKS'
+          python3 port/expected.py --ios .ios check
           python3 port/shown.py --ios .ios check
           python3 port/flows.py --ios .ios
           CHECKS

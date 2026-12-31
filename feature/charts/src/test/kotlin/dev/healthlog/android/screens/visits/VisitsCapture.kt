@@ -74,8 +74,7 @@ class VisitsCapture(variant: CaptureVariant) : FiledRecordsCapture(variant) {
         page("visit", MoreRoute.visits, visits(), "visits.list.row") {
             tap("visits.list.row")
             waitFor("related.row.document")
-            tap("visits.questions.row")
-            waitUntil(TIMEOUT) { waitForIdle(); true }
+            waitFor("visits.questions.row")
         }
     }
 

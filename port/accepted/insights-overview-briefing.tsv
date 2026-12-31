@@ -48,8 +48,9 @@
 256 134 74 34	id=insights.tabStrip.pill.weight role=button label=Weight actionable=True
 339 134 80 34	id=insights.tabStrip.pill.group.heart role=button label=Heart actionable=True
 427 134 64 34	id=insights.tabStrip.pill.sleep role=button label=Sleep actionable=True
-499 134 65 34	id=insights.tabStrip.pill.steps role=button label=Steps actionable=True
-572 135 43 32	id=insights.tabStrip.customize role=button label=Customize tab strip actionable=True
+499 134 112 34	id=insights.tabStrip.pill.medications role=button label=Medications actionable=True
+619 134 65 34	id=insights.tabStrip.pill.steps role=button label=Steps actionable=True
+691 135 43 32	id=insights.tabStrip.customize role=button label=Customize tab strip actionable=True
 16 74 125 41	text=Insights
 16 74 125 41	text=Insights lines=1
 16 196 370 20	text=Scores lines=1
@@ -110,13 +111,15 @@
 268 142 50 18	text=Weight lines=1
 351 142 40 18	text=Heart lines=1
 439 142 40 18	text=Sleep lines=1
-511 142 41 18	text=Steps lines=1
+511 142 88 18	text=Medications lines=1
+631 142 41 18	text=Steps lines=1
 28 142 68 18	text=Overview lines=1
 128 142 108 18	text=Blood pressure lines=1
 268 142 50 18	text=Weight lines=1
 351 142 40 18	text=Heart lines=1
 439 142 40 18	text=Sleep lines=1
-511 142 41 18	text=Steps lines=1
+511 142 88 18	text=Medications lines=1
+631 142 41 18	text=Steps lines=1
 # germanLargestFont
 0 0 402 874	id=insights.page.overview role=other
 16 74 151 49	id=insights.page.header.title.overview role=staticText label=Insights heading=True
@@ -291,8 +294,9 @@
 218 134 83 34	id=insights.tabStrip.pill.weight role=button label=Gewicht actionable=True
 309 134 75 34	id=insights.tabStrip.pill.group.heart role=button label=Herz actionable=True
 391 134 69 34	id=insights.tabStrip.pill.sleep role=button label=Schlaf actionable=True
-469 134 80 34	id=insights.tabStrip.pill.steps role=button label=Schritte actionable=True
-556 135 43 32	id=insights.tabStrip.customize role=button label=Tab-Leiste anpassen actionable=True
+469 134 121 34	id=insights.tabStrip.pill.medications role=button label=Medikamente actionable=True
+598 134 80 34	id=insights.tabStrip.pill.steps role=button label=Schritte actionable=True
+686 135 43 32	id=insights.tabStrip.customize role=button label=Tab-Leiste anpassen actionable=True
 16 74 125 41	text=Insights
 16 74 125 41	text=Insights lines=1
 16 196 370 20	text=Scores lines=1
@@ -353,13 +357,15 @@
 230 142 59 18	text=Gewicht lines=1
 321 142 34 18	text=Herz lines=1
 403 142 45 18	text=Schlaf lines=1
-481 142 56 18	text=Schritte lines=1
+481 142 97 18	text=Medikamente lines=1
+610 142 56 18	text=Schritte lines=1
 28 142 69 18	text=Überblick lines=1
 129 142 69 18	text=Blutdruck lines=1
 230 142 59 18	text=Gewicht lines=1
 321 142 34 18	text=Herz lines=1
 403 142 45 18	text=Schlaf lines=1
-481 142 56 18	text=Schritte lines=1
+481 142 97 18	text=Medikamente lines=1
+610 142 56 18	text=Schritte lines=1
 # koreanLight
 0 0 402 874	id=insights.page.overview role=other
 16 74 126 50	id=insights.page.header.title.overview role=staticText label=인사이트 heading=True

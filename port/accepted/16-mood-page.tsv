@@ -19,394 +19,393 @@
 354 757 32 14	role=staticText label=Ø 3.5
 31 782 6 6	role=other label=Dec 1, 2025: no entry
 38 782 6 6	role=other label=Dec 8, 2025: no entry
-45 782 6 6	role=other label=Dec 15, 2025: no entry
-52 782 6 6	role=other label=Dec 22, 2025: no entry
-59 782 6 6	role=other label=Dec 29, 2025: no entry
-66 782 6 6	role=other label=Jan 5: no entry
-73 782 6 6	role=other label=Jan 12: no entry
-80 782 6 6	role=other label=Jan 19: no entry
-87 782 6 6	role=other label=Jan 26: no entry
-94 782 6 6	role=other label=Feb 2: no entry
-100 782 6 6	role=other label=Feb 9: no entry
-107 782 6 6	role=other label=Feb 16: no entry
-114 782 6 6	role=other label=Feb 23: no entry
-120 782 6 6	role=other label=Mar 2: no entry
-127 782 6 6	role=other label=Mar 9: no entry
-134 782 6 6	role=other label=Mar 16: no entry
-140 782 6 6	role=other label=Mar 23: no entry
-147 782 6 6	role=other label=Mar 30: no entry
-154 782 6 6	role=other label=Apr 6: no entry
-160 782 6 6	role=other label=Apr 13: no entry
-167 782 6 6	role=other label=Apr 20: no entry
-174 782 6 6	role=other label=Apr 27: no entry
-180 782 6 6	role=other label=May 4: no entry
-187 782 6 6	role=other label=May 11: no entry
-194 782 6 6	role=other label=May 18: no entry
-200 782 6 6	role=other label=May 25: no entry
-207 782 6 6	role=other label=Jun 1: no entry
-214 782 6 6	role=other label=Jun 8: no entry
-220 782 6 6	role=other label=Jun 15: no entry
-227 782 6 6	role=other label=Jun 22: no entry
-234 782 6 6	role=other label=Jun 29: no entry
-240 782 6 6	role=other label=Jul 6: no entry
-247 782 6 6	role=other label=Jul 13: no entry
-254 782 6 6	role=other label=Jul 20: no entry
-260 782 6 6	role=other label=Jul 27: no entry
-267 782 6 6	role=other label=Aug 3: no entry
-274 782 6 6	role=other label=Aug 10: no entry
+44 782 6 6	role=other label=Dec 15, 2025: no entry
+51 782 6 6	role=other label=Dec 22, 2025: no entry
+58 782 6 6	role=other label=Dec 29, 2025: no entry
+65 782 6 6	role=other label=Jan 5: no entry
+71 782 6 6	role=other label=Jan 12: no entry
+78 782 6 6	role=other label=Jan 19: no entry
+85 782 6 6	role=other label=Jan 26: no entry
+91 782 6 6	role=other label=Feb 2: no entry
+98 782 6 6	role=other label=Feb 9: no entry
+105 782 6 6	role=other label=Feb 16: no entry
+112 782 6 6	role=other label=Feb 23: no entry
+118 782 6 6	role=other label=Mar 2: no entry
+125 782 6 6	role=other label=Mar 9: no entry
+132 782 6 6	role=other label=Mar 16: no entry
+138 782 6 6	role=other label=Mar 23: no entry
+145 782 6 6	role=other label=Mar 30: no entry
+152 782 6 6	role=other label=Apr 6: no entry
+159 782 6 6	role=other label=Apr 13: no entry
+165 782 6 6	role=other label=Apr 20: no entry
+172 782 6 6	role=other label=Apr 27: no entry
+179 782 6 6	role=other label=May 4: no entry
+186 782 6 6	role=other label=May 11: no entry
+192 782 6 6	role=other label=May 18: no entry
+199 782 6 6	role=other label=May 25: no entry
+206 782 6 6	role=other label=Jun 1: no entry
+212 782 6 6	role=other label=Jun 8: no entry
+219 782 6 6	role=other label=Jun 15: no entry
+226 782 6 6	role=other label=Jun 22: no entry
+233 782 6 6	role=other label=Jun 29: no entry
+239 782 6 6	role=other label=Jul 6: no entry
+246 782 6 6	role=other label=Jul 13: no entry
+253 782 6 6	role=other label=Jul 20: no entry
+259 782 6 6	role=other label=Jul 27: no entry
+266 782 6 6	role=other label=Aug 3: no entry
+273 782 6 6	role=other label=Aug 10: no entry
 280 782 6 6	role=other label=Aug 17: no entry
-287 782 6 6	role=other label=Aug 24: no entry
-294 782 6 6	role=other label=Aug 31: Bad
+286 782 6 6	role=other label=Aug 24: no entry
+293 782 6 6	role=other label=Aug 31: Bad
 300 782 6 6	role=other label=Sep 7: Good
-307 782 6 6	role=other label=Sep 14: Great
-314 782 6 6	role=other label=Sep 21: OK
+306 782 6 6	role=other label=Sep 14: Great
+313 782 6 6	role=other label=Sep 21: OK
 320 782 6 6	role=other label=Sep 28: Great
 327 782 6 6	role=other label=Oct 5: OK
-334 782 6 6	role=other label=Oct 12: no entry
+333 782 6 6	role=other label=Oct 12: no entry
 340 782 6 6	role=other label=Oct 19: OK
 347 782 6 6	role=other label=Oct 26: Good
-354 782 6 6	role=other label=Nov 2: Bad
+353 782 6 6	role=other label=Nov 2: Bad
 360 782 6 6	role=other label=Nov 9: Good
 367 782 6 6	role=other label=Nov 16: Bad
 374 782 6 6	role=other label=Nov 23: Good
 380 782 6 6	role=other label=Nov 30: Bad
 31 789 6 6	role=other label=Dec 2, 2025: no entry
 38 789 6 6	role=other label=Dec 9, 2025: no entry
-45 789 6 6	role=other label=Dec 16, 2025: no entry
-52 789 6 6	role=other label=Dec 23, 2025: no entry
-59 789 6 6	role=other label=Dec 30, 2025: no entry
-66 789 6 6	role=other label=Jan 6: no entry
-73 789 6 6	role=other label=Jan 13: no entry
-80 789 6 6	role=other label=Jan 20: no entry
-87 789 6 6	role=other label=Jan 27: no entry
-94 789 6 6	role=other label=Feb 3: no entry
-100 789 6 6	role=other label=Feb 10: no entry
-107 789 6 6	role=other label=Feb 17: no entry
-114 789 6 6	role=other label=Feb 24: no entry
-120 789 6 6	role=other label=Mar 3: no entry
-127 789 6 6	role=other label=Mar 10: no entry
-134 789 6 6	role=other label=Mar 17: no entry
-140 789 6 6	role=other label=Mar 24: no entry
-147 789 6 6	role=other label=Mar 31: no entry
-154 789 6 6	role=other label=Apr 7: no entry
-160 789 6 6	role=other label=Apr 14: no entry
-167 789 6 6	role=other label=Apr 21: no entry
-174 789 6 6	role=other label=Apr 28: no entry
-180 789 6 6	role=other label=May 5: no entry
-187 789 6 6	role=other label=May 12: no entry
-194 789 6 6	role=other label=May 19: no entry
-200 789 6 6	role=other label=May 26: no entry
-207 789 6 6	role=other label=Jun 2: no entry
-214 789 6 6	role=other label=Jun 9: no entry
-220 789 6 6	role=other label=Jun 16: no entry
-227 789 6 6	role=other label=Jun 23: no entry
-234 789 6 6	role=other label=Jun 30: no entry
-240 789 6 6	role=other label=Jul 7: no entry
-247 789 6 6	role=other label=Jul 14: no entry
-254 789 6 6	role=other label=Jul 21: no entry
-260 789 6 6	role=other label=Jul 28: no entry
-267 789 6 6	role=other label=Aug 4: no entry
-274 789 6 6	role=other label=Aug 11: no entry
+44 789 6 6	role=other label=Dec 16, 2025: no entry
+51 789 6 6	role=other label=Dec 23, 2025: no entry
+58 789 6 6	role=other label=Dec 30, 2025: no entry
+65 789 6 6	role=other label=Jan 6: no entry
+71 789 6 6	role=other label=Jan 13: no entry
+78 789 6 6	role=other label=Jan 20: no entry
+85 789 6 6	role=other label=Jan 27: no entry
+91 789 6 6	role=other label=Feb 3: no entry
+98 789 6 6	role=other label=Feb 10: no entry
+105 789 6 6	role=other label=Feb 17: no entry
+112 789 6 6	role=other label=Feb 24: no entry
+118 789 6 6	role=other label=Mar 3: no entry
+125 789 6 6	role=other label=Mar 10: no entry
+132 789 6 6	role=other label=Mar 17: no entry
+138 789 6 6	role=other label=Mar 24: no entry
+145 789 6 6	role=other label=Mar 31: no entry
+152 789 6 6	role=other label=Apr 7: no entry
+159 789 6 6	role=other label=Apr 14: no entry
+165 789 6 6	role=other label=Apr 21: no entry
+172 789 6 6	role=other label=Apr 28: no entry
+179 789 6 6	role=other label=May 5: no entry
+186 789 6 6	role=other label=May 12: no entry
+192 789 6 6	role=other label=May 19: no entry
+199 789 6 6	role=other label=May 26: no entry
+206 789 6 6	role=other label=Jun 2: no entry
+212 789 6 6	role=other label=Jun 9: no entry
+219 789 6 6	role=other label=Jun 16: no entry
+226 789 6 6	role=other label=Jun 23: no entry
+233 789 6 6	role=other label=Jun 30: no entry
+239 789 6 6	role=other label=Jul 7: no entry
+246 789 6 6	role=other label=Jul 14: no entry
+253 789 6 6	role=other label=Jul 21: no entry
+259 789 6 6	role=other label=Jul 28: no entry
+266 789 6 6	role=other label=Aug 4: no entry
+273 789 6 6	role=other label=Aug 11: no entry
 280 789 6 6	role=other label=Aug 18: no entry
-287 789 6 6	role=other label=Aug 25: no entry
-294 789 6 6	role=other label=Sep 1: OK
+286 789 6 6	role=other label=Aug 25: no entry
+293 789 6 6	role=other label=Sep 1: OK
 300 789 6 6	role=other label=Sep 8: Good
-307 789 6 6	role=other label=Sep 15: no entry
-314 789 6 6	role=other label=Sep 22: Good
+306 789 6 6	role=other label=Sep 15: no entry
+313 789 6 6	role=other label=Sep 22: Good
 320 789 6 6	role=other label=Sep 29: Bad
 327 789 6 6	role=other label=Oct 6: Good
-334 789 6 6	role=other label=Oct 13: Bad
+333 789 6 6	role=other label=Oct 13: Bad
 340 789 6 6	role=other label=Oct 20: OK
 347 789 6 6	role=other label=Oct 27: Great
-354 789 6 6	role=other label=Nov 3: OK
+353 789 6 6	role=other label=Nov 3: OK
 360 789 6 6	role=other label=Nov 10: Great
 367 789 6 6	role=other label=Nov 17: no entry
 374 789 6 6	role=other label=Nov 24: Great
 31 796 6 6	role=other label=Dec 3, 2025: no entry
 38 796 6 6	role=other label=Dec 10, 2025: no entry
-45 796 6 6	role=other label=Dec 17, 2025: no entry
-52 796 6 6	role=other label=Dec 24, 2025: no entry
-59 796 6 6	role=other label=Dec 31, 2025: no entry
-66 796 6 6	role=other label=Jan 7: no entry
-73 796 6 6	role=other label=Jan 14: no entry
-80 796 6 6	role=other label=Jan 21: no entry
-87 796 6 6	role=other label=Jan 28: no entry
-94 796 6 6	role=other label=Feb 4: no entry
-100 796 6 6	role=other label=Feb 11: no entry
-107 796 6 6	role=other label=Feb 18: no entry
-114 796 6 6	role=other label=Feb 25: no entry
-120 796 6 6	role=other label=Mar 4: no entry
-127 796 6 6	role=other label=Mar 11: no entry
-134 796 6 6	role=other label=Mar 18: no entry
-140 796 6 6	role=other label=Mar 25: no entry
-147 796 6 6	role=other label=Apr 1: no entry
-154 796 6 6	role=other label=Apr 8: no entry
-160 796 6 6	role=other label=Apr 15: no entry
-167 796 6 6	role=other label=Apr 22: no entry
-174 796 6 6	role=other label=Apr 29: no entry
-180 796 6 6	role=other label=May 6: no entry
-187 796 6 6	role=other label=May 13: no entry
-194 796 6 6	role=other label=May 20: no entry
-200 796 6 6	role=other label=May 27: no entry
-207 796 6 6	role=other label=Jun 3: no entry
-214 796 6 6	role=other label=Jun 10: no entry
-220 796 6 6	role=other label=Jun 17: no entry
-227 796 6 6	role=other label=Jun 24: no entry
-234 796 6 6	role=other label=Jul 1: no entry
-240 796 6 6	role=other label=Jul 8: no entry
-247 796 6 6	role=other label=Jul 15: no entry
-254 796 6 6	role=other label=Jul 22: no entry
-260 796 6 6	role=other label=Jul 29: no entry
-267 796 6 6	role=other label=Aug 5: no entry
-274 796 6 6	role=other label=Aug 12: no entry
+44 796 6 6	role=other label=Dec 17, 2025: no entry
+51 796 6 6	role=other label=Dec 24, 2025: no entry
+58 796 6 6	role=other label=Dec 31, 2025: no entry
+65 796 6 6	role=other label=Jan 7: no entry
+71 796 6 6	role=other label=Jan 14: no entry
+78 796 6 6	role=other label=Jan 21: no entry
+85 796 6 6	role=other label=Jan 28: no entry
+91 796 6 6	role=other label=Feb 4: no entry
+98 796 6 6	role=other label=Feb 11: no entry
+105 796 6 6	role=other label=Feb 18: no entry
+112 796 6 6	role=other label=Feb 25: no entry
+118 796 6 6	role=other label=Mar 4: no entry
+125 796 6 6	role=other label=Mar 11: no entry
+132 796 6 6	role=other label=Mar 18: no entry
+138 796 6 6	role=other label=Mar 25: no entry
+145 796 6 6	role=other label=Apr 1: no entry
+152 796 6 6	role=other label=Apr 8: no entry
+159 796 6 6	role=other label=Apr 15: no entry
+165 796 6 6	role=other label=Apr 22: no entry
+172 796 6 6	role=other label=Apr 29: no entry
+179 796 6 6	role=other label=May 6: no entry
+186 796 6 6	role=other label=May 13: no entry
+192 796 6 6	role=other label=May 20: no entry
+199 796 6 6	role=other label=May 27: no entry
+206 796 6 6	role=other label=Jun 3: no entry
+212 796 6 6	role=other label=Jun 10: no entry
+219 796 6 6	role=other label=Jun 17: no entry
+226 796 6 6	role=other label=Jun 24: no entry
+233 796 6 6	role=other label=Jul 1: no entry
+239 796 6 6	role=other label=Jul 8: no entry
+246 796 6 6	role=other label=Jul 15: no entry
+253 796 6 6	role=other label=Jul 22: no entry
+259 796 6 6	role=other label=Jul 29: no entry
+266 796 6 6	role=other label=Aug 5: no entry
+273 796 6 6	role=other label=Aug 12: no entry
 280 796 6 6	role=other label=Aug 19: no entry
-287 796 6 6	role=other label=Aug 26: no entry
-294 796 6 6	role=other label=Sep 2: OK
+286 796 6 6	role=other label=Aug 26: no entry
+293 796 6 6	role=other label=Sep 2: OK
 300 796 6 6	role=other label=Sep 9: Great
-307 796 6 6	role=other label=Sep 16: OK
-314 796 6 6	role=other label=Sep 23: Great
+306 796 6 6	role=other label=Sep 16: OK
+313 796 6 6	role=other label=Sep 23: Great
 320 796 6 6	role=other label=Sep 30: OK
 327 796 6 6	role=other label=Oct 7: Great
-334 796 6 6	role=other label=Oct 14: Bad
+333 796 6 6	role=other label=Oct 14: Bad
 340 796 6 6	role=other label=Oct 21: no entry
 347 796 6 6	role=other label=Oct 28: Bad
-354 796 6 6	role=other label=Nov 4: Good
+353 796 6 6	role=other label=Nov 4: Good
 360 796 6 6	role=other label=Nov 11: Bad
 367 796 6 6	role=other label=Nov 18: Good
 374 796 6 6	role=other label=Nov 25: Great
-31 803 6 6	role=other label=Dec 4, 2025: no entry
-38 803 6 6	role=other label=Dec 11, 2025: no entry
-45 803 6 6	role=other label=Dec 18, 2025: no entry
-52 803 6 6	role=other label=Dec 25, 2025: no entry
-59 803 6 6	role=other label=Jan 1: no entry
-66 803 6 6	role=other label=Jan 8: no entry
-73 803 6 6	role=other label=Jan 15: no entry
-80 803 6 6	role=other label=Jan 22: no entry
-87 803 6 6	role=other label=Jan 29: no entry
-94 803 6 6	role=other label=Feb 5: no entry
-100 803 6 6	role=other label=Feb 12: no entry
-107 803 6 6	role=other label=Feb 19: no entry
-114 803 6 6	role=other label=Feb 26: no entry
-120 803 6 6	role=other label=Mar 5: no entry
-127 803 6 6	role=other label=Mar 12: no entry
-134 803 6 6	role=other label=Mar 19: no entry
-140 803 6 6	role=other label=Mar 26: no entry
-147 803 6 6	role=other label=Apr 2: no entry
-154 803 6 6	role=other label=Apr 9: no entry
-160 803 6 6	role=other label=Apr 16: no entry
-167 803 6 6	role=other label=Apr 23: no entry
-174 803 6 6	role=other label=Apr 30: no entry
-180 803 6 6	role=other label=May 7: no entry
-187 803 6 6	role=other label=May 14: no entry
-194 803 6 6	role=other label=May 21: no entry
-200 803 6 6	role=other label=May 28: no entry
-207 803 6 6	role=other label=Jun 4: no entry
-214 803 6 6	role=other label=Jun 11: no entry
-220 803 6 6	role=other label=Jun 18: no entry
-227 803 6 6	role=other label=Jun 25: no entry
-234 803 6 6	role=other label=Jul 2: no entry
-240 803 6 6	role=other label=Jul 9: no entry
-247 803 6 6	role=other label=Jul 16: no entry
-254 803 6 6	role=other label=Jul 23: no entry
-260 803 6 6	role=other label=Jul 30: no entry
-267 803 6 6	role=other label=Aug 6: no entry
-274 803 6 6	role=other label=Aug 13: no entry
-280 803 6 6	role=other label=Aug 20: no entry
-287 803 6 6	role=other label=Aug 27: Bad
-294 803 6 6	role=other label=Sep 3: Good
-300 803 6 6	role=other label=Sep 10: Bad
-307 803 6 6	role=other label=Sep 17: Good
-314 803 6 6	role=other label=Sep 24: no entry
-320 803 6 6	role=other label=Oct 1: Good
-327 803 6 6	role=other label=Oct 8: Great
-334 803 6 6	role=other label=Oct 15: OK
-340 803 6 6	role=other label=Oct 22: Great
-347 803 6 6	role=other label=Oct 29: OK
-354 803 6 6	role=other label=Nov 5: Great
-360 803 6 6	role=other label=Nov 12: OK
-367 803 6 6	role=other label=Nov 19: Good
-374 803 6 6	role=other label=Nov 26: no entry
-31 810 6 6	role=other label=Dec 5, 2025: no entry
-38 810 6 6	role=other label=Dec 12, 2025: no entry
-45 810 6 6	role=other label=Dec 19, 2025: no entry
-52 810 6 6	role=other label=Dec 26, 2025: no entry
-59 810 6 6	role=other label=Jan 2: no entry
-66 810 6 6	role=other label=Jan 9: no entry
-73 810 6 6	role=other label=Jan 16: no entry
-80 810 6 6	role=other label=Jan 23: no entry
-87 810 6 6	role=other label=Jan 30: no entry
-94 810 6 6	role=other label=Feb 6: no entry
-100 810 6 6	role=other label=Feb 13: no entry
-107 810 6 6	role=other label=Feb 20: no entry
-114 810 6 6	role=other label=Feb 27: no entry
-120 810 6 6	role=other label=Mar 6: no entry
-127 810 6 6	role=other label=Mar 13: no entry
-134 810 6 6	role=other label=Mar 20: no entry
-140 810 6 6	role=other label=Mar 27: no entry
-147 810 6 6	role=other label=Apr 3: no entry
-154 810 6 6	role=other label=Apr 10: no entry
-160 810 6 6	role=other label=Apr 17: no entry
-167 810 6 6	role=other label=Apr 24: no entry
-174 810 6 6	role=other label=May 1: no entry
-180 810 6 6	role=other label=May 8: no entry
-187 810 6 6	role=other label=May 15: no entry
-194 810 6 6	role=other label=May 22: no entry
-200 810 6 6	role=other label=May 29: no entry
-207 810 6 6	role=other label=Jun 5: no entry
-214 810 6 6	role=other label=Jun 12: no entry
-220 810 6 6	role=other label=Jun 19: no entry
-227 810 6 6	role=other label=Jun 26: no entry
-234 810 6 6	role=other label=Jul 3: no entry
-240 810 6 6	role=other label=Jul 10: no entry
-247 810 6 6	role=other label=Jul 17: no entry
-254 810 6 6	role=other label=Jul 24: no entry
-260 810 6 6	role=other label=Jul 31: no entry
-267 810 6 6	role=other label=Aug 7: no entry
-274 810 6 6	role=other label=Aug 14: no entry
-280 810 6 6	role=other label=Aug 21: no entry
-287 810 6 6	role=other label=Aug 28: no entry
-294 810 6 6	role=other label=Sep 4: Great
-300 810 6 6	role=other label=Sep 11: OK
-307 810 6 6	role=other label=Sep 18: Great
-314 810 6 6	role=other label=Sep 25: OK
-320 810 6 6	role=other label=Oct 2: Good
-327 810 6 6	role=other label=Oct 9: Bad
-334 810 6 6	role=other label=Oct 16: Good
-340 810 6 6	role=other label=Oct 23: Bad
-347 810 6 6	role=other label=Oct 30: no entry
-354 810 6 6	role=other label=Nov 6: Bad
-360 810 6 6	role=other label=Nov 13: OK
-367 810 6 6	role=other label=Nov 20: Great
-374 810 6 6	role=other label=Nov 27: OK
-31 817 6 6	role=other label=Dec 6, 2025: no entry
-38 817 6 6	role=other label=Dec 13, 2025: no entry
-45 817 6 6	role=other label=Dec 20, 2025: no entry
-52 817 6 6	role=other label=Dec 27, 2025: no entry
-59 817 6 6	role=other label=Jan 3: no entry
-66 817 6 6	role=other label=Jan 10: no entry
-73 817 6 6	role=other label=Jan 17: no entry
-80 817 6 6	role=other label=Jan 24: no entry
-87 817 6 6	role=other label=Jan 31: no entry
-94 817 6 6	role=other label=Feb 7: no entry
-100 817 6 6	role=other label=Feb 14: no entry
-107 817 6 6	role=other label=Feb 21: no entry
-114 817 6 6	role=other label=Feb 28: no entry
-120 817 6 6	role=other label=Mar 7: no entry
-127 817 6 6	role=other label=Mar 14: no entry
-134 817 6 6	role=other label=Mar 21: no entry
-140 817 6 6	role=other label=Mar 28: no entry
-147 817 6 6	role=other label=Apr 4: no entry
-154 817 6 6	role=other label=Apr 11: no entry
-160 817 6 6	role=other label=Apr 18: no entry
-167 817 6 6	role=other label=Apr 25: no entry
-174 817 6 6	role=other label=May 2: no entry
-180 817 6 6	role=other label=May 9: no entry
-187 817 6 6	role=other label=May 16: no entry
-194 817 6 6	role=other label=May 23: no entry
-200 817 6 6	role=other label=May 30: no entry
-207 817 6 6	role=other label=Jun 6: no entry
-214 817 6 6	role=other label=Jun 13: no entry
-220 817 6 6	role=other label=Jun 20: no entry
-227 817 6 6	role=other label=Jun 27: no entry
-234 817 6 6	role=other label=Jul 4: no entry
-240 817 6 6	role=other label=Jul 11: no entry
-247 817 6 6	role=other label=Jul 18: no entry
-254 817 6 6	role=other label=Jul 25: no entry
-260 817 6 6	role=other label=Aug 1: no entry
-267 817 6 6	role=other label=Aug 8: no entry
-274 817 6 6	role=other label=Aug 15: no entry
-280 817 6 6	role=other label=Aug 22: no entry
-287 817 6 6	role=other label=Aug 29: Good
-294 817 6 6	role=other label=Sep 5: Bad
-300 817 6 6	role=other label=Sep 12: Good
-307 817 6 6	role=other label=Sep 19: Bad
-314 817 6 6	role=other label=Sep 26: OK
-320 817 6 6	role=other label=Oct 3: no entry
-327 817 6 6	role=other label=Oct 10: OK
-334 817 6 6	role=other label=Oct 17: Great
-340 817 6 6	role=other label=Oct 24: OK
-347 817 6 6	role=other label=Oct 31: Great
-354 817 6 6	role=other label=Nov 7: Bad
-360 817 6 6	role=other label=Nov 14: Good
-367 817 6 6	role=other label=Nov 21: Bad
-374 817 6 6	role=other label=Nov 28: Good
-31 824 6 6	role=other label=Dec 7, 2025: no entry
-38 824 6 6	role=other label=Dec 14, 2025: no entry
-45 824 6 6	role=other label=Dec 21, 2025: no entry
-52 824 6 6	role=other label=Dec 28, 2025: no entry
-59 824 6 6	role=other label=Jan 4: no entry
-66 824 6 6	role=other label=Jan 11: no entry
-73 824 6 6	role=other label=Jan 18: no entry
-80 824 6 6	role=other label=Jan 25: no entry
-87 824 6 6	role=other label=Feb 1: no entry
-94 824 6 6	role=other label=Feb 8: no entry
-100 824 6 6	role=other label=Feb 15: no entry
-107 824 6 6	role=other label=Feb 22: no entry
-114 824 6 6	role=other label=Mar 1: no entry
-120 824 6 6	role=other label=Mar 8: no entry
-127 824 6 6	role=other label=Mar 15: no entry
-134 824 6 6	role=other label=Mar 22: no entry
-140 824 6 6	role=other label=Mar 29: no entry
-147 824 6 6	role=other label=Apr 5: no entry
-154 824 6 6	role=other label=Apr 12: no entry
-160 824 6 6	role=other label=Apr 19: no entry
-167 824 6 6	role=other label=Apr 26: no entry
-174 824 6 6	role=other label=May 3: no entry
-180 824 6 6	role=other label=May 10: no entry
-187 824 6 6	role=other label=May 17: no entry
-194 824 6 6	role=other label=May 24: no entry
-200 824 6 6	role=other label=May 31: no entry
-207 824 6 6	role=other label=Jun 7: no entry
-214 824 6 6	role=other label=Jun 14: no entry
-220 824 6 6	role=other label=Jun 21: no entry
-227 824 6 6	role=other label=Jun 28: no entry
-234 824 6 6	role=other label=Jul 5: no entry
-240 824 6 6	role=other label=Jul 12: no entry
-247 824 6 6	role=other label=Jul 19: no entry
-254 824 6 6	role=other label=Jul 26: no entry
-260 824 6 6	role=other label=Aug 2: no entry
-267 824 6 6	role=other label=Aug 9: no entry
-274 824 6 6	role=other label=Aug 16: no entry
-280 824 6 6	role=other label=Aug 23: no entry
-287 824 6 6	role=other label=Aug 30: Great
-294 824 6 6	role=other label=Sep 6: no entry
-300 824 6 6	role=other label=Sep 13: Great
-307 824 6 6	role=other label=Sep 20: Bad
-314 824 6 6	role=other label=Sep 27: Good
-320 824 6 6	role=other label=Oct 4: Bad
-327 824 6 6	role=other label=Oct 11: Good
-334 824 6 6	role=other label=Oct 18: Bad
-340 824 6 6	role=other label=Oct 25: Good
-347 824 6 6	role=other label=Nov 1: Great
-354 824 6 6	role=other label=Nov 8: no entry
-360 824 6 6	role=other label=Nov 15: Great
-367 824 6 6	role=other label=Nov 22: OK
-374 824 6 6	role=other label=Nov 29: Great
-16 840 30 13	role=staticText label=Awful
-118 840 29 13	role=staticText label=Great
-16 869 370 328	id=mood.patterns role=other
-16 877 370 20	role=staticText label=Patterns in your mood heading=True
-32 921 338 69	id=mood.pattern.weekend role=other label=Weekends value=Your mood tends to be higher at the weekend (4.1 against 3.3 on weekdays). Moderate, 12 and 30 days
-32 1006 338 69	id=mood.pattern.best_weekday role=other label=Weekdays value=Saturday tends to be your best day (4.1 against 3.3 on the other days). Moderate, 12 and 30 days
-32 1091 338 91	id=mood.pattern.delayed_tag role=other label=Next day value=The day after “Gut geschlafen”, your mood tends to be higher (4.1 against 3.3 otherwise). Moderate, 12 and 30 days
-16 1221 370 20	role=staticText label=What shapes your mood heading=True
-16 1249 370 214	id=insights.mood.influence role=other
-32 1265 338 18	role=staticText label=Influence on your mood heading=True
-32 1295 315 18	role=staticText label=Average mood on days with and without a tag.
-32 1338 338 20	role=other label=slept poorly value=Mood 2.6 on days with slept poorly, 3.7 without. −1.1 difference, based on 14 days each side. Medium confidence.
-32 1365 338 20	role=other label=happy value=Mood 4.3 on days with happy, 3.2 without. +1.1 difference, based on 14 days each side. High confidence.
-32 1393 338 20	role=other label=slept well value=Mood 4.0 on days with slept well, 3.3 without. +0.7 difference, based on 14 days each side. Medium confidence.
-32 1425 60 22	id=sources.mood role=button label=Sources and method actionable=True
-16 1479 370 121	id=insights.mood.betterDays role=other
-32 1495 338 18	role=staticText label=On better days heading=True
-32 1537 338 19	role=other label=slept well value=Tends to go with higher mood, based on 14 days. High confidence.
-32 1564 338 20	role=other label=Steps value=Tends to go with higher mood, based on 41 days. Medium confidence.
-16 1616 370 174	id=insights.mood.factorCrosstab role=other
-32 1632 338 18	role=staticText label=What your ratings show heading=True
-32 1662 338 38	role=staticText label=How a tracked value compared on the days you rated a factor better and worse.
-32 1725 338 49	role=other label=Stress value=On worse Stress days your sleep duration averaged 7.4; on better days 6.3. Based on 10 days each side. Medium confidence.
-16 1806 370 60	id=insights.mood.showAll role=other
-32 1814 338 44	role=button label=Show all entries, 85 entries in the period actionable=True
+31 802 6 6	role=other label=Dec 4, 2025: no entry
+38 802 6 6	role=other label=Dec 11, 2025: no entry
+44 802 6 6	role=other label=Dec 18, 2025: no entry
+51 802 6 6	role=other label=Dec 25, 2025: no entry
+58 802 6 6	role=other label=Jan 1: no entry
+65 802 6 6	role=other label=Jan 8: no entry
+71 802 6 6	role=other label=Jan 15: no entry
+78 802 6 6	role=other label=Jan 22: no entry
+85 802 6 6	role=other label=Jan 29: no entry
+91 802 6 6	role=other label=Feb 5: no entry
+98 802 6 6	role=other label=Feb 12: no entry
+105 802 6 6	role=other label=Feb 19: no entry
+112 802 6 6	role=other label=Feb 26: no entry
+118 802 6 6	role=other label=Mar 5: no entry
+125 802 6 6	role=other label=Mar 12: no entry
+132 802 6 6	role=other label=Mar 19: no entry
+138 802 6 6	role=other label=Mar 26: no entry
+145 802 6 6	role=other label=Apr 2: no entry
+152 802 6 6	role=other label=Apr 9: no entry
+159 802 6 6	role=other label=Apr 16: no entry
+165 802 6 6	role=other label=Apr 23: no entry
+172 802 6 6	role=other label=Apr 30: no entry
+179 802 6 6	role=other label=May 7: no entry
+186 802 6 6	role=other label=May 14: no entry
+192 802 6 6	role=other label=May 21: no entry
+199 802 6 6	role=other label=May 28: no entry
+206 802 6 6	role=other label=Jun 4: no entry
+212 802 6 6	role=other label=Jun 11: no entry
+219 802 6 6	role=other label=Jun 18: no entry
+226 802 6 6	role=other label=Jun 25: no entry
+233 802 6 6	role=other label=Jul 2: no entry
+239 802 6 6	role=other label=Jul 9: no entry
+246 802 6 6	role=other label=Jul 16: no entry
+253 802 6 6	role=other label=Jul 23: no entry
+259 802 6 6	role=other label=Jul 30: no entry
+266 802 6 6	role=other label=Aug 6: no entry
+273 802 6 6	role=other label=Aug 13: no entry
+280 802 6 6	role=other label=Aug 20: no entry
+286 802 6 6	role=other label=Aug 27: Bad
+293 802 6 6	role=other label=Sep 3: Good
+300 802 6 6	role=other label=Sep 10: Bad
+306 802 6 6	role=other label=Sep 17: Good
+313 802 6 6	role=other label=Sep 24: no entry
+320 802 6 6	role=other label=Oct 1: Good
+327 802 6 6	role=other label=Oct 8: Great
+333 802 6 6	role=other label=Oct 15: OK
+340 802 6 6	role=other label=Oct 22: Great
+347 802 6 6	role=other label=Oct 29: OK
+353 802 6 6	role=other label=Nov 5: Great
+360 802 6 6	role=other label=Nov 12: OK
+367 802 6 6	role=other label=Nov 19: Good
+374 802 6 6	role=other label=Nov 26: no entry
+31 809 6 6	role=other label=Dec 5, 2025: no entry
+38 809 6 6	role=other label=Dec 12, 2025: no entry
+44 809 6 6	role=other label=Dec 19, 2025: no entry
+51 809 6 6	role=other label=Dec 26, 2025: no entry
+58 809 6 6	role=other label=Jan 2: no entry
+65 809 6 6	role=other label=Jan 9: no entry
+71 809 6 6	role=other label=Jan 16: no entry
+78 809 6 6	role=other label=Jan 23: no entry
+85 809 6 6	role=other label=Jan 30: no entry
+91 809 6 6	role=other label=Feb 6: no entry
+98 809 6 6	role=other label=Feb 13: no entry
+105 809 6 6	role=other label=Feb 20: no entry
+112 809 6 6	role=other label=Feb 27: no entry
+118 809 6 6	role=other label=Mar 6: no entry
+125 809 6 6	role=other label=Mar 13: no entry
+132 809 6 6	role=other label=Mar 20: no entry
+138 809 6 6	role=other label=Mar 27: no entry
+145 809 6 6	role=other label=Apr 3: no entry
+152 809 6 6	role=other label=Apr 10: no entry
+159 809 6 6	role=other label=Apr 17: no entry
+165 809 6 6	role=other label=Apr 24: no entry
+172 809 6 6	role=other label=May 1: no entry
+179 809 6 6	role=other label=May 8: no entry
+186 809 6 6	role=other label=May 15: no entry
+192 809 6 6	role=other label=May 22: no entry
+199 809 6 6	role=other label=May 29: no entry
+206 809 6 6	role=other label=Jun 5: no entry
+212 809 6 6	role=other label=Jun 12: no entry
+219 809 6 6	role=other label=Jun 19: no entry
+226 809 6 6	role=other label=Jun 26: no entry
+233 809 6 6	role=other label=Jul 3: no entry
+239 809 6 6	role=other label=Jul 10: no entry
+246 809 6 6	role=other label=Jul 17: no entry
+253 809 6 6	role=other label=Jul 24: no entry
+259 809 6 6	role=other label=Jul 31: no entry
+266 809 6 6	role=other label=Aug 7: no entry
+273 809 6 6	role=other label=Aug 14: no entry
+280 809 6 6	role=other label=Aug 21: no entry
+286 809 6 6	role=other label=Aug 28: no entry
+293 809 6 6	role=other label=Sep 4: Great
+300 809 6 6	role=other label=Sep 11: OK
+306 809 6 6	role=other label=Sep 18: Great
+313 809 6 6	role=other label=Sep 25: OK
+320 809 6 6	role=other label=Oct 2: Good
+327 809 6 6	role=other label=Oct 9: Bad
+333 809 6 6	role=other label=Oct 16: Good
+340 809 6 6	role=other label=Oct 23: Bad
+347 809 6 6	role=other label=Oct 30: no entry
+353 809 6 6	role=other label=Nov 6: Bad
+360 809 6 6	role=other label=Nov 13: OK
+367 809 6 6	role=other label=Nov 20: Great
+374 809 6 6	role=other label=Nov 27: OK
+31 816 6 6	role=other label=Dec 6, 2025: no entry
+38 816 6 6	role=other label=Dec 13, 2025: no entry
+44 816 6 6	role=other label=Dec 20, 2025: no entry
+51 816 6 6	role=other label=Dec 27, 2025: no entry
+58 816 6 6	role=other label=Jan 3: no entry
+65 816 6 6	role=other label=Jan 10: no entry
+71 816 6 6	role=other label=Jan 17: no entry
+78 816 6 6	role=other label=Jan 24: no entry
+85 816 6 6	role=other label=Jan 31: no entry
+91 816 6 6	role=other label=Feb 7: no entry
+98 816 6 6	role=other label=Feb 14: no entry
+105 816 6 6	role=other label=Feb 21: no entry
+112 816 6 6	role=other label=Feb 28: no entry
+118 816 6 6	role=other label=Mar 7: no entry
+125 816 6 6	role=other label=Mar 14: no entry
+132 816 6 6	role=other label=Mar 21: no entry
+138 816 6 6	role=other label=Mar 28: no entry
+145 816 6 6	role=other label=Apr 4: no entry
+152 816 6 6	role=other label=Apr 11: no entry
+159 816 6 6	role=other label=Apr 18: no entry
+165 816 6 6	role=other label=Apr 25: no entry
+172 816 6 6	role=other label=May 2: no entry
+179 816 6 6	role=other label=May 9: no entry
+186 816 6 6	role=other label=May 16: no entry
+192 816 6 6	role=other label=May 23: no entry
+199 816 6 6	role=other label=May 30: no entry
+206 816 6 6	role=other label=Jun 6: no entry
+212 816 6 6	role=other label=Jun 13: no entry
+219 816 6 6	role=other label=Jun 20: no entry
+226 816 6 6	role=other label=Jun 27: no entry
+233 816 6 6	role=other label=Jul 4: no entry
+239 816 6 6	role=other label=Jul 11: no entry
+246 816 6 6	role=other label=Jul 18: no entry
+253 816 6 6	role=other label=Jul 25: no entry
+259 816 6 6	role=other label=Aug 1: no entry
+266 816 6 6	role=other label=Aug 8: no entry
+273 816 6 6	role=other label=Aug 15: no entry
+280 816 6 6	role=other label=Aug 22: no entry
+286 816 6 6	role=other label=Aug 29: Good
+293 816 6 6	role=other label=Sep 5: Bad
+300 816 6 6	role=other label=Sep 12: Good
+306 816 6 6	role=other label=Sep 19: Bad
+313 816 6 6	role=other label=Sep 26: OK
+320 816 6 6	role=other label=Oct 3: no entry
+327 816 6 6	role=other label=Oct 10: OK
+333 816 6 6	role=other label=Oct 17: Great
+340 816 6 6	role=other label=Oct 24: OK
+347 816 6 6	role=other label=Oct 31: Great
+353 816 6 6	role=other label=Nov 7: Bad
+360 816 6 6	role=other label=Nov 14: Good
+367 816 6 6	role=other label=Nov 21: Bad
+374 816 6 6	role=other label=Nov 28: Good
+31 823 6 6	role=other label=Dec 7, 2025: no entry
+38 823 6 6	role=other label=Dec 14, 2025: no entry
+44 823 6 6	role=other label=Dec 21, 2025: no entry
+51 823 6 6	role=other label=Dec 28, 2025: no entry
+58 823 6 6	role=other label=Jan 4: no entry
+65 823 6 6	role=other label=Jan 11: no entry
+71 823 6 6	role=other label=Jan 18: no entry
+78 823 6 6	role=other label=Jan 25: no entry
+85 823 6 6	role=other label=Feb 1: no entry
+91 823 6 6	role=other label=Feb 8: no entry
+98 823 6 6	role=other label=Feb 15: no entry
+105 823 6 6	role=other label=Feb 22: no entry
+112 823 6 6	role=other label=Mar 1: no entry
+118 823 6 6	role=other label=Mar 8: no entry
+125 823 6 6	role=other label=Mar 15: no entry
+132 823 6 6	role=other label=Mar 22: no entry
+138 823 6 6	role=other label=Mar 29: no entry
+145 823 6 6	role=other label=Apr 5: no entry
+152 823 6 6	role=other label=Apr 12: no entry
+159 823 6 6	role=other label=Apr 19: no entry
+165 823 6 6	role=other label=Apr 26: no entry
+172 823 6 6	role=other label=May 3: no entry
+179 823 6 6	role=other label=May 10: no entry
+186 823 6 6	role=other label=May 17: no entry
+192 823 6 6	role=other label=May 24: no entry
+199 823 6 6	role=other label=May 31: no entry
+206 823 6 6	role=other label=Jun 7: no entry
+212 823 6 6	role=other label=Jun 14: no entry
+219 823 6 6	role=other label=Jun 21: no entry
+226 823 6 6	role=other label=Jun 28: no entry
+233 823 6 6	role=other label=Jul 5: no entry
+239 823 6 6	role=other label=Jul 12: no entry
+246 823 6 6	role=other label=Jul 19: no entry
+253 823 6 6	role=other label=Jul 26: no entry
+259 823 6 6	role=other label=Aug 2: no entry
+266 823 6 6	role=other label=Aug 9: no entry
+273 823 6 6	role=other label=Aug 16: no entry
+280 823 6 6	role=other label=Aug 23: no entry
+286 823 6 6	role=other label=Aug 30: Great
+293 823 6 6	role=other label=Sep 6: no entry
+300 823 6 6	role=other label=Sep 13: Great
+306 823 6 6	role=other label=Sep 20: Bad
+313 823 6 6	role=other label=Sep 27: Good
+320 823 6 6	role=other label=Oct 4: Bad
+327 823 6 6	role=other label=Oct 11: Good
+333 823 6 6	role=other label=Oct 18: Bad
+340 823 6 6	role=other label=Oct 25: Good
+347 823 6 6	role=other label=Nov 1: Great
+353 823 6 6	role=other label=Nov 8: no entry
+360 823 6 6	role=other label=Nov 15: Great
+367 823 6 6	role=other label=Nov 22: OK
+374 823 6 6	role=other label=Nov 29: Great
+16 838 159 16	role=staticText label=Awful, Great
+16 870 370 328	id=mood.patterns role=other
+16 878 370 20	role=staticText label=Patterns in your mood heading=True
+32 922 338 69	id=mood.pattern.weekend role=other label=Weekends value=Your mood tends to be higher at the weekend (4.1 against 3.3 on weekdays). Moderate, 12 and 30 days
+32 1007 338 69	id=mood.pattern.best_weekday role=other label=Weekdays value=Saturday tends to be your best day (4.1 against 3.3 on the other days). Moderate, 12 and 30 days
+32 1092 338 91	id=mood.pattern.delayed_tag role=other label=Next day value=The day after “Gut geschlafen”, your mood tends to be higher (4.1 against 3.3 otherwise). Moderate, 12 and 30 days
+16 1222 370 20	role=staticText label=What shapes your mood heading=True
+16 1250 370 214	id=insights.mood.influence role=other
+32 1266 338 18	role=staticText label=Influence on your mood heading=True
+32 1296 315 18	role=staticText label=Average mood on days with and without a tag.
+32 1339 338 20	role=other label=slept poorly value=Mood 2.6 on days with slept poorly, 3.7 without. −1.1 difference, based on 14 days each side. Medium confidence.
+32 1366 338 20	role=other label=happy value=Mood 4.3 on days with happy, 3.2 without. +1.1 difference, based on 14 days each side. High confidence.
+32 1394 338 20	role=other label=slept well value=Mood 4.0 on days with slept well, 3.3 without. +0.7 difference, based on 14 days each side. Medium confidence.
+32 1426 60 22	id=sources.mood role=button label=Sources and method actionable=True
+16 1480 370 121	id=insights.mood.betterDays role=other
+32 1496 338 18	role=staticText label=On better days heading=True
+32 1538 338 19	role=other label=slept well value=Tends to go with higher mood, based on 14 days. High confidence.
+32 1565 338 20	role=other label=Steps value=Tends to go with higher mood, based on 41 days. Medium confidence.
+16 1617 370 174	id=insights.mood.factorCrosstab role=other
+32 1633 338 18	role=staticText label=What your ratings show heading=True
+32 1663 338 38	role=staticText label=How a tracked value compared on the days you rated a factor better and worse.
+32 1726 338 49	role=other label=Stress value=On worse Stress days your sleep duration averaged 7.4; on better days 6.3. Based on 10 days each side. Medium confidence.
+16 1807 370 60	id=insights.mood.showAll role=other
+32 1815 338 44	role=button label=Show all entries, 85 entries in the period actionable=True
 45 788 312 44	id=hl.periodBar role=other label=Select time range
 45 788 52 44	role=button label=Day actionable=True
 97 788 52 44	role=button label=Week actionable=True
@@ -435,50 +434,43 @@
 283 700 23 14	text=Nov lines=1
 16 754 330 20	text=Mood calendar lines=1
 354 757 32 14	text=Ø 3.5 lines=1
-17 779 10 13	text=M lines=1
-27 786 0 13	lines=1
-16 793 11 13	text=W lines=1
-27 800 0 13	lines=1
-20 807 7 13	text=F lines=1
-27 814 0 13	lines=1
-20 821 7 13	text=S lines=1
-16 840 30 13	text=Awful lines=1
-118 840 29 13	text=Great lines=1
-16 877 370 20	text=Patterns in your mood lines=1
-60 925 65 15	text=Weekends lines=1
-210 925 152 14	text=Moderate, 12 and 30 days lines=1
-32 948 338 42	text=Your mood tends to be higher at the weekend (4.1 against 3.3 on weekdays). lines=2
-60 1010 64 15	text=Weekdays lines=1
-210 1010 152 14	text=Moderate, 12 and 30 days lines=1
-32 1032 338 42	text=Saturday tends to be your best day (4.1 against 3.3 on the other days). lines=2
-60 1094 55 15	text=Next day lines=1
-210 1095 152 14	text=Moderate, 12 and 30 days lines=1
-32 1117 338 64	text=The day after “Gut geschlafen”, your mood tends to be higher (4.1 against 3.3 otherwise). lines=3
-16 1221 370 20	text=What shapes your mood lines=1
-32 1265 338 18	text=Influence on your mood lines=1
-32 1295 315 18	text=Average mood on days with and without a tag. lines=1
-66 1339 81 18	text=slept poorly lines=1
-282 1339 33 18	text=−1.1 lines=1
-323 1340 47 14	text=Medium lines=1
-66 1366 43 18	text=happy lines=1
-301 1366 33 18	text=+1.1 lines=1
-343 1368 27 14	text=High lines=1
-66 1394 65 18	text=slept well lines=1
-282 1394 33 18	text=+0.7 lines=1
-323 1396 47 14	text=Medium lines=1
-46 1429 46 14	text=Sources lines=1
-32 1495 338 18	text=On better days lines=1
-66 1538 65 18	text=slept well lines=1
-343 1540 27 14	text=High lines=1
-66 1565 39 18	text=Steps lines=1
-323 1567 47 14	text=Medium lines=1
-32 1632 338 18	text=What your ratings show lines=1
-32 1662 338 38	text=How a tracked value compared on the days you rated a factor better and worse. lines=2
-66 1725 43 18	text=Stress lines=1
-66 1744 249 30	text=On your worse stress days, your sleep duration tended to run higher. lines=2
-323 1725 47 14	text=Medium lines=1
-32 1819 112 18	text=Show all entries lines=1
-32 1839 131 14	text=85 entries in the period lines=1
+16 839 32 14	text=Awful lines=1
+144 839 31 14	text=Great lines=1
+16 878 370 20	text=Patterns in your mood lines=1
+60 926 65 15	text=Weekends lines=1
+210 926 152 14	text=Moderate, 12 and 30 days lines=1
+32 949 338 42	text=Your mood tends to be higher at the weekend (4.1 against 3.3 on weekdays). lines=2
+60 1011 64 15	text=Weekdays lines=1
+210 1011 152 14	text=Moderate, 12 and 30 days lines=1
+32 1033 338 42	text=Saturday tends to be your best day (4.1 against 3.3 on the other days). lines=2
+60 1095 55 15	text=Next day lines=1
+210 1096 152 14	text=Moderate, 12 and 30 days lines=1
+32 1118 338 64	text=The day after “Gut geschlafen”, your mood tends to be higher (4.1 against 3.3 otherwise). lines=3
+16 1222 370 20	text=What shapes your mood lines=1
+32 1266 338 18	text=Influence on your mood lines=1
+32 1296 315 18	text=Average mood on days with and without a tag. lines=1
+66 1340 81 18	text=slept poorly lines=1
+282 1340 33 18	text=−1.1 lines=1
+323 1341 47 14	text=Medium lines=1
+66 1367 43 18	text=happy lines=1
+301 1367 33 18	text=+1.1 lines=1
+343 1369 27 14	text=High lines=1
+66 1395 65 18	text=slept well lines=1
+282 1395 33 18	text=+0.7 lines=1
+323 1397 47 14	text=Medium lines=1
+46 1430 46 14	text=Sources lines=1
+32 1496 338 18	text=On better days lines=1
+66 1539 65 18	text=slept well lines=1
+343 1541 27 14	text=High lines=1
+66 1566 39 18	text=Steps lines=1
+323 1568 47 14	text=Medium lines=1
+32 1633 338 18	text=What your ratings show lines=1
+32 1663 338 38	text=How a tracked value compared on the days you rated a factor better and worse. lines=2
+66 1726 43 18	text=Stress lines=1
+66 1745 249 30	text=On your worse stress days, your sleep duration tended to run higher. lines=2
+323 1726 47 14	text=Medium lines=1
+32 1820 112 18	text=Show all entries lines=1
+32 1840 131 14	text=85 entries in the period lines=1
 66 801 11 18	text=D lines=1
 116 801 15 18	text=W lines=1
 168 801 14 18	text=M lines=1
@@ -868,31 +860,30 @@
 359 1059 6 6	role=other label=15. Nov.: Super
 366 1059 6 6	role=other label=22. Nov.: OK
 373 1059 6 6	role=other label=29. Nov.: Super
-16 1075 63 26	role=staticText label=Lausig
-151 1075 57 26	role=staticText label=Super
-16 1117 370 738	id=mood.patterns role=other
-16 1125 370 35	role=staticText label=Muster in deiner Stimmung heading=True
-32 1184 338 220	id=mood.pattern.weekend role=other label=Wochenende value=Am Wochenende ist deine Stimmung meist besser (4,1 gegenüber 3,3 unter der Woche). Mittel, 12 und 30 Tage
-32 1420 338 183	id=mood.pattern.best_weekday role=other label=Wochentage value=Samstag ist meist dein bester Tag (4,1 gegenüber 3,3 an den übrigen Tagen). Mittel, 12 und 30 Tage
-32 1619 338 220	id=mood.pattern.delayed_tag role=other label=Folgetag value=Am Tag nach „Gut geschlafen“ ist deine Stimmung meist besser (4,1 gegenüber 3,3 sonst). Mittel, 12 und 30 Tage
-16 1879 370 35	role=staticText label=Was deine Stimmung prägt heading=True
-16 1922 370 437	id=insights.mood.influence role=other
-32 1938 338 68	role=staticText label=Einfluss auf deine Stimmung heading=True
-32 2018 338 68	role=staticText label=Durchschnittliche Stimmung an Tagen mit und ohne Tag.
-32 2111 338 66	role=other label=schlecht geschlafen value=Stimmung 2,6 an Tagen mit schlecht geschlafen, 3,7 ohne. −1,1 Unterschied, basierend auf je 14 Tagen. Konfidenz: Mittel.
-32 2185 338 36	role=other label=glücklich value=Stimmung 4,3 an Tagen mit glücklich, 3,2 ohne. +1,1 Unterschied, basierend auf je 14 Tagen. Konfidenz: Hoch.
-32 2228 338 66	role=other label=gut geschlafen value=Stimmung 4,0 an Tagen mit gut geschlafen, 3,3 ohne. +0,7 Unterschied, basierend auf je 14 Tagen. Konfidenz: Mittel.
-32 2306 105 37	id=sources.mood role=button label=Quellen und Methode actionable=True
-16 2375 370 167	id=insights.mood.betterDays role=other
-32 2391 234 32	role=staticText label=An besseren Tagen heading=True
-32 2447 338 34	role=other label=gut geschlafen value=Geht tendenziell mit besserer Stimmung einher, basierend auf 14 Tagen. Konfidenz: Hoch.
-32 2489 338 37	role=other label=Schritte value=Geht tendenziell mit besserer Stimmung einher, basierend auf 41 Tagen. Konfidenz: Mittel.
-16 2558 370 499	id=insights.mood.factorCrosstab role=other
-32 2574 338 68	role=staticText label=Was deine Bewertungen zeigen heading=True
-32 2654 338 140	role=staticText label=Wie ein erfasster Wert an Tagen mit besserer und schlechterer Bewertung eines Faktors ausfiel.
-32 2819 338 222	role=other label=Stress value=An Tagen mit schlechterer Bewertung für Stress lag der Wert für Schlafdauer im Schnitt bei 7,4, an besseren Tagen bei 6,3. Basierend auf je 10 Tagen. Konfidenz: Mittel.
-16 3072 370 79	id=insights.mood.showAll role=other
-32 3080 338 63	role=button label=Alle Einträge anzeigen, 85 Einträge im Zeitraum actionable=True
+16 1075 306 32	role=staticText label=Lausig, Super
+16 1123 370 738	id=mood.patterns role=other
+16 1131 370 35	role=staticText label=Muster in deiner Stimmung heading=True
+32 1190 338 220	id=mood.pattern.weekend role=other label=Wochenende value=Am Wochenende ist deine Stimmung meist besser (4,1 gegenüber 3,3 unter der Woche). Mittel, 12 und 30 Tage
+32 1426 338 183	id=mood.pattern.best_weekday role=other label=Wochentage value=Samstag ist meist dein bester Tag (4,1 gegenüber 3,3 an den übrigen Tagen). Mittel, 12 und 30 Tage
+32 1625 338 220	id=mood.pattern.delayed_tag role=other label=Folgetag value=Am Tag nach „Gut geschlafen“ ist deine Stimmung meist besser (4,1 gegenüber 3,3 sonst). Mittel, 12 und 30 Tage
+16 1885 370 35	role=staticText label=Was deine Stimmung prägt heading=True
+16 1928 370 437	id=insights.mood.influence role=other
+32 1944 338 68	role=staticText label=Einfluss auf deine Stimmung heading=True
+32 2024 338 68	role=staticText label=Durchschnittliche Stimmung an Tagen mit und ohne Tag.
+32 2117 338 66	role=other label=schlecht geschlafen value=Stimmung 2,6 an Tagen mit schlecht geschlafen, 3,7 ohne. −1,1 Unterschied, basierend auf je 14 Tagen. Konfidenz: Mittel.
+32 2190 338 36	role=other label=glücklich value=Stimmung 4,3 an Tagen mit glücklich, 3,2 ohne. +1,1 Unterschied, basierend auf je 14 Tagen. Konfidenz: Hoch.
+32 2234 338 66	role=other label=gut geschlafen value=Stimmung 4,0 an Tagen mit gut geschlafen, 3,3 ohne. +0,7 Unterschied, basierend auf je 14 Tagen. Konfidenz: Mittel.
+32 2312 105 37	id=sources.mood role=button label=Quellen und Methode actionable=True
+16 2380 370 167	id=insights.mood.betterDays role=other
+32 2396 234 32	role=staticText label=An besseren Tagen heading=True
+32 2453 338 34	role=other label=gut geschlafen value=Geht tendenziell mit besserer Stimmung einher, basierend auf 14 Tagen. Konfidenz: Hoch.
+32 2495 338 37	role=other label=Schritte value=Geht tendenziell mit besserer Stimmung einher, basierend auf 41 Tagen. Konfidenz: Mittel.
+16 2563 370 499	id=insights.mood.factorCrosstab role=other
+32 2579 338 68	role=staticText label=Was deine Bewertungen zeigen heading=True
+32 2660 338 140	role=staticText label=Wie ein erfasster Wert an Tagen mit besserer und schlechterer Bewertung eines Faktors ausfiel.
+32 2824 338 222	role=other label=Stress value=An Tagen mit schlechterer Bewertung für Stress lag der Wert für Schlafdauer im Schnitt bei 7,4, an besseren Tagen bei 6,3. Basierend auf je 10 Tagen. Konfidenz: Mittel.
+16 3078 370 79	id=insights.mood.showAll role=other
+32 3086 338 63	role=button label=Alle Einträge anzeigen, 85 Einträge im Zeitraum actionable=True
 159 789 83 35	role=button label=Zeitraum value=Jahr actionable=True
 16 62 44 44	id=BackButton role=button label=Zurück actionable=True
 16 128 196 49	text=Stimmung
@@ -914,43 +905,43 @@
 209 873 37 29	text=Okt lines=1
 16 942 370 35	text=Stimmungskalender lines=1
 16 980 59 29	text=Ø 3,5 lines=1
-16 1075 63 26	text=Lausig lines=1
-151 1075 57 26	text=Super lines=1
-16 1125 370 35	text=Muster in deiner Stimmung lines=1
-60 1204 150 30	text=Wochenende lines=1
-226 1188 136 61	text=Mittel, 12 und 30 Tage lines=2
-32 1257 338 148	text=Am Wochenende ist deine Stimmung meist besser (4,1 gegenüber 3,3 unter der Woche). lines=4
-60 1440 144 30	text=Wochentage lines=1
-220 1424 142 61	text=Mittel, 12 und 30 Tage lines=2
-32 1493 338 110	text=Samstag ist meist dein bester Tag (4,1 gegenüber 3,3 an den übrigen Tagen). lines=3
-60 1639 99 30	text=Folgetag lines=1
-175 1623 187 61	text=Mittel, 12 und 30 Tage lines=2
-32 1692 338 148	text=Am Tag nach „Gut geschlafen“ ist deine Stimmung meist besser (4,1 gegenüber 3,3 sonst). lines=4
-16 1879 370 35	text=Was deine Stimmung prägt lines=1
-32 1938 338 68	text=Einfluss auf deine Stimmung lines=2
-32 2018 338 68	text=Durchschnittliche Stimmung an Tagen mit und ohne Tag. lines=2
-87 2111 121 66	text=schlecht geschlafen lines=2
-244 2128 58 32	text=−1,1 lines=1
-310 2130 60 29	text=Mittel lines=1
-87 2187 102 32	text=glücklich lines=1
-247 2186 58 32	text=+1,1 lines=1
-313 2188 57 29	text=Hoch lines=1
-87 2228 121 66	text=gut geschlafen lines=2
-244 2245 58 32	text=+0,7 lines=1
-310 2247 60 29	text=Mittel lines=1
-58 2310 79 29	text=Quellen lines=1
-32 2391 234 32	text=An besseren Tagen lines=1
-87 2448 170 32	text=gut geschlafen lines=1
-313 2450 57 29	text=Hoch lines=1
-87 2491 88 32	text=Schritte lines=1
-310 2493 60 29	text=Mittel lines=1
-32 2574 338 68	text=Was deine Bewertungen zeigen lines=2
-32 2654 338 140	text=Wie ein erfasster Wert an Tagen mit besserer und schlechterer Bewertung eines Faktors ausfiel. lines=4
-87 2819 72 32	text=Stress lines=1
-87 2852 215 189	text=An Tagen mit schlechterer Bewertung für Stress lag der Wert für Schlafdauer meist höher. lines=6
-310 2819 60 29	text=Mittel lines=1
-32 3080 265 32	text=Alle Einträge anzeigen lines=1
-32 3115 247 29	text=85 Einträge im Zeitraum lines=1
+16 1077 68 29	text=Lausig lines=1
+260 1077 62 29	text=Super lines=1
+16 1131 370 35	text=Muster in deiner Stimmung lines=1
+60 1209 150 30	text=Wochenende lines=1
+226 1194 136 61	text=Mittel, 12 und 30 Tage lines=2
+32 1262 338 148	text=Am Wochenende ist deine Stimmung meist besser (4,1 gegenüber 3,3 unter der Woche). lines=4
+60 1446 144 30	text=Wochentage lines=1
+220 1430 142 61	text=Mittel, 12 und 30 Tage lines=2
+32 1499 338 110	text=Samstag ist meist dein bester Tag (4,1 gegenüber 3,3 an den übrigen Tagen). lines=3
+60 1644 99 30	text=Folgetag lines=1
+175 1629 187 61	text=Mittel, 12 und 30 Tage lines=2
+32 1697 338 148	text=Am Tag nach „Gut geschlafen“ ist deine Stimmung meist besser (4,1 gegenüber 3,3 sonst). lines=4
+16 1885 370 35	text=Was deine Stimmung prägt lines=1
+32 1944 338 68	text=Einfluss auf deine Stimmung lines=2
+32 2024 338 68	text=Durchschnittliche Stimmung an Tagen mit und ohne Tag. lines=2
+87 2117 121 66	text=schlecht geschlafen lines=2
+244 2133 58 32	text=−1,1 lines=1
+310 2135 60 29	text=Mittel lines=1
+87 2192 102 32	text=glücklich lines=1
+247 2192 58 32	text=+1,1 lines=1
+313 2194 57 29	text=Hoch lines=1
+87 2234 121 66	text=gut geschlafen lines=2
+244 2251 58 32	text=+0,7 lines=1
+310 2253 60 29	text=Mittel lines=1
+58 2316 79 29	text=Quellen lines=1
+32 2396 234 32	text=An besseren Tagen lines=1
+87 2454 170 32	text=gut geschlafen lines=1
+313 2456 57 29	text=Hoch lines=1
+87 2497 88 32	text=Schritte lines=1
+310 2499 60 29	text=Mittel lines=1
+32 2579 338 68	text=Was deine Bewertungen zeigen lines=2
+32 2660 338 140	text=Wie ein erfasster Wert an Tagen mit besserer und schlechterer Bewertung eines Faktors ausfiel. lines=4
+87 2824 72 32	text=Stress lines=1
+87 2857 215 189	text=An Tagen mit schlechterer Bewertung für Stress lag der Wert für Schlafdauer meist höher. lines=6
+310 2824 60 29	text=Mittel lines=1
+32 3086 265 32	text=Alle Einträge anzeigen lines=1
+32 3120 247 29	text=85 Einträge im Zeitraum lines=1
 159 789 55 35	text=Jahr lines=1
 # germanLight
 16 128 161 41	id=insights.page.header.title.mood role=staticText label=Stimmung heading=True
@@ -974,52 +965,52 @@
 30 782 6 6	role=other label=1. Dez. 2025: kein Eintrag
 37 782 6 6	role=other label=8. Dez. 2025: kein Eintrag
 44 782 6 6	role=other label=15. Dez. 2025: kein Eintrag
-51 782 6 6	role=other label=22. Dez. 2025: kein Eintrag
-58 782 6 6	role=other label=29. Dez. 2025: kein Eintrag
-65 782 6 6	role=other label=5. Jan.: kein Eintrag
-72 782 6 6	role=other label=12. Jan.: kein Eintrag
-79 782 6 6	role=other label=19. Jan.: kein Eintrag
-86 782 6 6	role=other label=26. Jan.: kein Eintrag
-93 782 6 6	role=other label=2. Feb.: kein Eintrag
-100 782 6 6	role=other label=9. Feb.: kein Eintrag
-107 782 6 6	role=other label=16. Feb.: kein Eintrag
-114 782 6 6	role=other label=23. Feb.: kein Eintrag
-120 782 6 6	role=other label=2. März: kein Eintrag
-127 782 6 6	role=other label=9. März: kein Eintrag
-134 782 6 6	role=other label=16. März: kein Eintrag
-140 782 6 6	role=other label=23. März: kein Eintrag
-147 782 6 6	role=other label=30. März: kein Eintrag
-154 782 6 6	role=other label=6. Apr.: kein Eintrag
-160 782 6 6	role=other label=13. Apr.: kein Eintrag
-167 782 6 6	role=other label=20. Apr.: kein Eintrag
-174 782 6 6	role=other label=27. Apr.: kein Eintrag
-180 782 6 6	role=other label=4. Mai: kein Eintrag
-187 782 6 6	role=other label=11. Mai: kein Eintrag
-194 782 6 6	role=other label=18. Mai: kein Eintrag
-200 782 6 6	role=other label=25. Mai: kein Eintrag
-207 782 6 6	role=other label=1. Juni: kein Eintrag
-214 782 6 6	role=other label=8. Juni: kein Eintrag
-220 782 6 6	role=other label=15. Juni: kein Eintrag
-227 782 6 6	role=other label=22. Juni: kein Eintrag
-234 782 6 6	role=other label=29. Juni: kein Eintrag
-240 782 6 6	role=other label=6. Juli: kein Eintrag
-247 782 6 6	role=other label=13. Juli: kein Eintrag
-254 782 6 6	role=other label=20. Juli: kein Eintrag
-260 782 6 6	role=other label=27. Juli: kein Eintrag
-267 782 6 6	role=other label=3. Aug.: kein Eintrag
-274 782 6 6	role=other label=10. Aug.: kein Eintrag
-280 782 6 6	role=other label=17. Aug.: kein Eintrag
-287 782 6 6	role=other label=24. Aug.: kein Eintrag
-294 782 6 6	role=other label=31. Aug.: Schlecht
-300 782 6 6	role=other label=7. Sept.: Gut
-307 782 6 6	role=other label=14. Sept.: Super
-314 782 6 6	role=other label=21. Sept.: OK
+50 782 6 6	role=other label=22. Dez. 2025: kein Eintrag
+57 782 6 6	role=other label=29. Dez. 2025: kein Eintrag
+64 782 6 6	role=other label=5. Jan.: kein Eintrag
+70 782 6 6	role=other label=12. Jan.: kein Eintrag
+77 782 6 6	role=other label=19. Jan.: kein Eintrag
+84 782 6 6	role=other label=26. Jan.: kein Eintrag
+91 782 6 6	role=other label=2. Feb.: kein Eintrag
+97 782 6 6	role=other label=9. Feb.: kein Eintrag
+104 782 6 6	role=other label=16. Feb.: kein Eintrag
+111 782 6 6	role=other label=23. Feb.: kein Eintrag
+118 782 6 6	role=other label=2. März: kein Eintrag
+124 782 6 6	role=other label=9. März: kein Eintrag
+131 782 6 6	role=other label=16. März: kein Eintrag
+138 782 6 6	role=other label=23. März: kein Eintrag
+145 782 6 6	role=other label=30. März: kein Eintrag
+151 782 6 6	role=other label=6. Apr.: kein Eintrag
+158 782 6 6	role=other label=13. Apr.: kein Eintrag
+165 782 6 6	role=other label=20. Apr.: kein Eintrag
+171 782 6 6	role=other label=27. Apr.: kein Eintrag
+178 782 6 6	role=other label=4. Mai: kein Eintrag
+185 782 6 6	role=other label=11. Mai: kein Eintrag
+192 782 6 6	role=other label=18. Mai: kein Eintrag
+198 782 6 6	role=other label=25. Mai: kein Eintrag
+205 782 6 6	role=other label=1. Juni: kein Eintrag
+212 782 6 6	role=other label=8. Juni: kein Eintrag
+219 782 6 6	role=other label=15. Juni: kein Eintrag
+225 782 6 6	role=other label=22. Juni: kein Eintrag
+232 782 6 6	role=other label=29. Juni: kein Eintrag
+239 782 6 6	role=other label=6. Juli: kein Eintrag
+246 782 6 6	role=other label=13. Juli: kein Eintrag
+252 782 6 6	role=other label=20. Juli: kein Eintrag
+259 782 6 6	role=other label=27. Juli: kein Eintrag
+266 782 6 6	role=other label=3. Aug.: kein Eintrag
+273 782 6 6	role=other label=10. Aug.: kein Eintrag
+279 782 6 6	role=other label=17. Aug.: kein Eintrag
+286 782 6 6	role=other label=24. Aug.: kein Eintrag
+293 782 6 6	role=other label=31. Aug.: Schlecht
+299 782 6 6	role=other label=7. Sept.: Gut
+306 782 6 6	role=other label=14. Sept.: Super
+313 782 6 6	role=other label=21. Sept.: OK
 320 782 6 6	role=other label=28. Sept.: Super
-327 782 6 6	role=other label=5. Okt.: OK
-334 782 6 6	role=other label=12. Okt.: kein Eintrag
+326 782 6 6	role=other label=5. Okt.: OK
+333 782 6 6	role=other label=12. Okt.: kein Eintrag
 340 782 6 6	role=other label=19. Okt.: OK
 347 782 6 6	role=other label=26. Okt.: Gut
-354 782 6 6	role=other label=2. Nov.: Schlecht
+353 782 6 6	role=other label=2. Nov.: Schlecht
 360 782 6 6	role=other label=9. Nov.: Gut
 367 782 6 6	role=other label=16. Nov.: Schlecht
 374 782 6 6	role=other label=23. Nov.: Gut
@@ -1027,340 +1018,339 @@
 30 789 6 6	role=other label=2. Dez. 2025: kein Eintrag
 37 789 6 6	role=other label=9. Dez. 2025: kein Eintrag
 44 789 6 6	role=other label=16. Dez. 2025: kein Eintrag
-51 789 6 6	role=other label=23. Dez. 2025: kein Eintrag
-58 789 6 6	role=other label=30. Dez. 2025: kein Eintrag
-65 789 6 6	role=other label=6. Jan.: kein Eintrag
-72 789 6 6	role=other label=13. Jan.: kein Eintrag
-79 789 6 6	role=other label=20. Jan.: kein Eintrag
-86 789 6 6	role=other label=27. Jan.: kein Eintrag
-93 789 6 6	role=other label=3. Feb.: kein Eintrag
-100 789 6 6	role=other label=10. Feb.: kein Eintrag
-107 789 6 6	role=other label=17. Feb.: kein Eintrag
-114 789 6 6	role=other label=24. Feb.: kein Eintrag
-120 789 6 6	role=other label=3. März: kein Eintrag
-127 789 6 6	role=other label=10. März: kein Eintrag
-134 789 6 6	role=other label=17. März: kein Eintrag
-140 789 6 6	role=other label=24. März: kein Eintrag
-147 789 6 6	role=other label=31. März: kein Eintrag
-154 789 6 6	role=other label=7. Apr.: kein Eintrag
-160 789 6 6	role=other label=14. Apr.: kein Eintrag
-167 789 6 6	role=other label=21. Apr.: kein Eintrag
-174 789 6 6	role=other label=28. Apr.: kein Eintrag
-180 789 6 6	role=other label=5. Mai: kein Eintrag
-187 789 6 6	role=other label=12. Mai: kein Eintrag
-194 789 6 6	role=other label=19. Mai: kein Eintrag
-200 789 6 6	role=other label=26. Mai: kein Eintrag
-207 789 6 6	role=other label=2. Juni: kein Eintrag
-214 789 6 6	role=other label=9. Juni: kein Eintrag
-220 789 6 6	role=other label=16. Juni: kein Eintrag
-227 789 6 6	role=other label=23. Juni: kein Eintrag
-234 789 6 6	role=other label=30. Juni: kein Eintrag
-240 789 6 6	role=other label=7. Juli: kein Eintrag
-247 789 6 6	role=other label=14. Juli: kein Eintrag
-254 789 6 6	role=other label=21. Juli: kein Eintrag
-260 789 6 6	role=other label=28. Juli: kein Eintrag
-267 789 6 6	role=other label=4. Aug.: kein Eintrag
-274 789 6 6	role=other label=11. Aug.: kein Eintrag
-280 789 6 6	role=other label=18. Aug.: kein Eintrag
-287 789 6 6	role=other label=25. Aug.: kein Eintrag
-294 789 6 6	role=other label=1. Sept.: OK
-300 789 6 6	role=other label=8. Sept.: Gut
-307 789 6 6	role=other label=15. Sept.: kein Eintrag
-314 789 6 6	role=other label=22. Sept.: Gut
+50 789 6 6	role=other label=23. Dez. 2025: kein Eintrag
+57 789 6 6	role=other label=30. Dez. 2025: kein Eintrag
+64 789 6 6	role=other label=6. Jan.: kein Eintrag
+70 789 6 6	role=other label=13. Jan.: kein Eintrag
+77 789 6 6	role=other label=20. Jan.: kein Eintrag
+84 789 6 6	role=other label=27. Jan.: kein Eintrag
+91 789 6 6	role=other label=3. Feb.: kein Eintrag
+97 789 6 6	role=other label=10. Feb.: kein Eintrag
+104 789 6 6	role=other label=17. Feb.: kein Eintrag
+111 789 6 6	role=other label=24. Feb.: kein Eintrag
+118 789 6 6	role=other label=3. März: kein Eintrag
+124 789 6 6	role=other label=10. März: kein Eintrag
+131 789 6 6	role=other label=17. März: kein Eintrag
+138 789 6 6	role=other label=24. März: kein Eintrag
+145 789 6 6	role=other label=31. März: kein Eintrag
+151 789 6 6	role=other label=7. Apr.: kein Eintrag
+158 789 6 6	role=other label=14. Apr.: kein Eintrag
+165 789 6 6	role=other label=21. Apr.: kein Eintrag
+171 789 6 6	role=other label=28. Apr.: kein Eintrag
+178 789 6 6	role=other label=5. Mai: kein Eintrag
+185 789 6 6	role=other label=12. Mai: kein Eintrag
+192 789 6 6	role=other label=19. Mai: kein Eintrag
+198 789 6 6	role=other label=26. Mai: kein Eintrag
+205 789 6 6	role=other label=2. Juni: kein Eintrag
+212 789 6 6	role=other label=9. Juni: kein Eintrag
+219 789 6 6	role=other label=16. Juni: kein Eintrag
+225 789 6 6	role=other label=23. Juni: kein Eintrag
+232 789 6 6	role=other label=30. Juni: kein Eintrag
+239 789 6 6	role=other label=7. Juli: kein Eintrag
+246 789 6 6	role=other label=14. Juli: kein Eintrag
+252 789 6 6	role=other label=21. Juli: kein Eintrag
+259 789 6 6	role=other label=28. Juli: kein Eintrag
+266 789 6 6	role=other label=4. Aug.: kein Eintrag
+273 789 6 6	role=other label=11. Aug.: kein Eintrag
+279 789 6 6	role=other label=18. Aug.: kein Eintrag
+286 789 6 6	role=other label=25. Aug.: kein Eintrag
+293 789 6 6	role=other label=1. Sept.: OK
+299 789 6 6	role=other label=8. Sept.: Gut
+306 789 6 6	role=other label=15. Sept.: kein Eintrag
+313 789 6 6	role=other label=22. Sept.: Gut
 320 789 6 6	role=other label=29. Sept.: Schlecht
-327 789 6 6	role=other label=6. Okt.: Gut
-334 789 6 6	role=other label=13. Okt.: Schlecht
+326 789 6 6	role=other label=6. Okt.: Gut
+333 789 6 6	role=other label=13. Okt.: Schlecht
 340 789 6 6	role=other label=20. Okt.: OK
 347 789 6 6	role=other label=27. Okt.: Super
-354 789 6 6	role=other label=3. Nov.: OK
+353 789 6 6	role=other label=3. Nov.: OK
 360 789 6 6	role=other label=10. Nov.: Super
 367 789 6 6	role=other label=17. Nov.: kein Eintrag
 374 789 6 6	role=other label=24. Nov.: Super
 30 796 6 6	role=other label=3. Dez. 2025: kein Eintrag
 37 796 6 6	role=other label=10. Dez. 2025: kein Eintrag
 44 796 6 6	role=other label=17. Dez. 2025: kein Eintrag
-51 796 6 6	role=other label=24. Dez. 2025: kein Eintrag
-58 796 6 6	role=other label=31. Dez. 2025: kein Eintrag
-65 796 6 6	role=other label=7. Jan.: kein Eintrag
-72 796 6 6	role=other label=14. Jan.: kein Eintrag
-79 796 6 6	role=other label=21. Jan.: kein Eintrag
-86 796 6 6	role=other label=28. Jan.: kein Eintrag
-93 796 6 6	role=other label=4. Feb.: kein Eintrag
-100 796 6 6	role=other label=11. Feb.: kein Eintrag
-107 796 6 6	role=other label=18. Feb.: kein Eintrag
-114 796 6 6	role=other label=25. Feb.: kein Eintrag
-120 796 6 6	role=other label=4. März: kein Eintrag
-127 796 6 6	role=other label=11. März: kein Eintrag
-134 796 6 6	role=other label=18. März: kein Eintrag
-140 796 6 6	role=other label=25. März: kein Eintrag
-147 796 6 6	role=other label=1. Apr.: kein Eintrag
-154 796 6 6	role=other label=8. Apr.: kein Eintrag
-160 796 6 6	role=other label=15. Apr.: kein Eintrag
-167 796 6 6	role=other label=22. Apr.: kein Eintrag
-174 796 6 6	role=other label=29. Apr.: kein Eintrag
-180 796 6 6	role=other label=6. Mai: kein Eintrag
-187 796 6 6	role=other label=13. Mai: kein Eintrag
-194 796 6 6	role=other label=20. Mai: kein Eintrag
-200 796 6 6	role=other label=27. Mai: kein Eintrag
-207 796 6 6	role=other label=3. Juni: kein Eintrag
-214 796 6 6	role=other label=10. Juni: kein Eintrag
-220 796 6 6	role=other label=17. Juni: kein Eintrag
-227 796 6 6	role=other label=24. Juni: kein Eintrag
-234 796 6 6	role=other label=1. Juli: kein Eintrag
-240 796 6 6	role=other label=8. Juli: kein Eintrag
-247 796 6 6	role=other label=15. Juli: kein Eintrag
-254 796 6 6	role=other label=22. Juli: kein Eintrag
-260 796 6 6	role=other label=29. Juli: kein Eintrag
-267 796 6 6	role=other label=5. Aug.: kein Eintrag
-274 796 6 6	role=other label=12. Aug.: kein Eintrag
-280 796 6 6	role=other label=19. Aug.: kein Eintrag
-287 796 6 6	role=other label=26. Aug.: kein Eintrag
-294 796 6 6	role=other label=2. Sept.: OK
-300 796 6 6	role=other label=9. Sept.: Super
-307 796 6 6	role=other label=16. Sept.: OK
-314 796 6 6	role=other label=23. Sept.: Super
+50 796 6 6	role=other label=24. Dez. 2025: kein Eintrag
+57 796 6 6	role=other label=31. Dez. 2025: kein Eintrag
+64 796 6 6	role=other label=7. Jan.: kein Eintrag
+70 796 6 6	role=other label=14. Jan.: kein Eintrag
+77 796 6 6	role=other label=21. Jan.: kein Eintrag
+84 796 6 6	role=other label=28. Jan.: kein Eintrag
+91 796 6 6	role=other label=4. Feb.: kein Eintrag
+97 796 6 6	role=other label=11. Feb.: kein Eintrag
+104 796 6 6	role=other label=18. Feb.: kein Eintrag
+111 796 6 6	role=other label=25. Feb.: kein Eintrag
+118 796 6 6	role=other label=4. März: kein Eintrag
+124 796 6 6	role=other label=11. März: kein Eintrag
+131 796 6 6	role=other label=18. März: kein Eintrag
+138 796 6 6	role=other label=25. März: kein Eintrag
+145 796 6 6	role=other label=1. Apr.: kein Eintrag
+151 796 6 6	role=other label=8. Apr.: kein Eintrag
+158 796 6 6	role=other label=15. Apr.: kein Eintrag
+165 796 6 6	role=other label=22. Apr.: kein Eintrag
+171 796 6 6	role=other label=29. Apr.: kein Eintrag
+178 796 6 6	role=other label=6. Mai: kein Eintrag
+185 796 6 6	role=other label=13. Mai: kein Eintrag
+192 796 6 6	role=other label=20. Mai: kein Eintrag
+198 796 6 6	role=other label=27. Mai: kein Eintrag
+205 796 6 6	role=other label=3. Juni: kein Eintrag
+212 796 6 6	role=other label=10. Juni: kein Eintrag
+219 796 6 6	role=other label=17. Juni: kein Eintrag
+225 796 6 6	role=other label=24. Juni: kein Eintrag
+232 796 6 6	role=other label=1. Juli: kein Eintrag
+239 796 6 6	role=other label=8. Juli: kein Eintrag
+246 796 6 6	role=other label=15. Juli: kein Eintrag
+252 796 6 6	role=other label=22. Juli: kein Eintrag
+259 796 6 6	role=other label=29. Juli: kein Eintrag
+266 796 6 6	role=other label=5. Aug.: kein Eintrag
+273 796 6 6	role=other label=12. Aug.: kein Eintrag
+279 796 6 6	role=other label=19. Aug.: kein Eintrag
+286 796 6 6	role=other label=26. Aug.: kein Eintrag
+293 796 6 6	role=other label=2. Sept.: OK
+299 796 6 6	role=other label=9. Sept.: Super
+306 796 6 6	role=other label=16. Sept.: OK
+313 796 6 6	role=other label=23. Sept.: Super
 320 796 6 6	role=other label=30. Sept.: OK
-327 796 6 6	role=other label=7. Okt.: Super
-334 796 6 6	role=other label=14. Okt.: Schlecht
+326 796 6 6	role=other label=7. Okt.: Super
+333 796 6 6	role=other label=14. Okt.: Schlecht
 340 796 6 6	role=other label=21. Okt.: kein Eintrag
 347 796 6 6	role=other label=28. Okt.: Schlecht
-354 796 6 6	role=other label=4. Nov.: Gut
+353 796 6 6	role=other label=4. Nov.: Gut
 360 796 6 6	role=other label=11. Nov.: Schlecht
 367 796 6 6	role=other label=18. Nov.: Gut
 374 796 6 6	role=other label=25. Nov.: Super
 30 803 6 6	role=other label=4. Dez. 2025: kein Eintrag
 37 803 6 6	role=other label=11. Dez. 2025: kein Eintrag
 44 803 6 6	role=other label=18. Dez. 2025: kein Eintrag
-51 803 6 6	role=other label=25. Dez. 2025: kein Eintrag
-58 803 6 6	role=other label=1. Jan.: kein Eintrag
-65 803 6 6	role=other label=8. Jan.: kein Eintrag
-72 803 6 6	role=other label=15. Jan.: kein Eintrag
-79 803 6 6	role=other label=22. Jan.: kein Eintrag
-86 803 6 6	role=other label=29. Jan.: kein Eintrag
-93 803 6 6	role=other label=5. Feb.: kein Eintrag
-100 803 6 6	role=other label=12. Feb.: kein Eintrag
-107 803 6 6	role=other label=19. Feb.: kein Eintrag
-114 803 6 6	role=other label=26. Feb.: kein Eintrag
-120 803 6 6	role=other label=5. März: kein Eintrag
-127 803 6 6	role=other label=12. März: kein Eintrag
-134 803 6 6	role=other label=19. März: kein Eintrag
-140 803 6 6	role=other label=26. März: kein Eintrag
-147 803 6 6	role=other label=2. Apr.: kein Eintrag
-154 803 6 6	role=other label=9. Apr.: kein Eintrag
-160 803 6 6	role=other label=16. Apr.: kein Eintrag
-167 803 6 6	role=other label=23. Apr.: kein Eintrag
-174 803 6 6	role=other label=30. Apr.: kein Eintrag
-180 803 6 6	role=other label=7. Mai: kein Eintrag
-187 803 6 6	role=other label=14. Mai: kein Eintrag
-194 803 6 6	role=other label=21. Mai: kein Eintrag
-200 803 6 6	role=other label=28. Mai: kein Eintrag
-207 803 6 6	role=other label=4. Juni: kein Eintrag
-214 803 6 6	role=other label=11. Juni: kein Eintrag
-220 803 6 6	role=other label=18. Juni: kein Eintrag
-227 803 6 6	role=other label=25. Juni: kein Eintrag
-234 803 6 6	role=other label=2. Juli: kein Eintrag
-240 803 6 6	role=other label=9. Juli: kein Eintrag
-247 803 6 6	role=other label=16. Juli: kein Eintrag
-254 803 6 6	role=other label=23. Juli: kein Eintrag
-260 803 6 6	role=other label=30. Juli: kein Eintrag
-267 803 6 6	role=other label=6. Aug.: kein Eintrag
-274 803 6 6	role=other label=13. Aug.: kein Eintrag
-280 803 6 6	role=other label=20. Aug.: kein Eintrag
-287 803 6 6	role=other label=27. Aug.: Schlecht
-294 803 6 6	role=other label=3. Sept.: Gut
-300 803 6 6	role=other label=10. Sept.: Schlecht
-307 803 6 6	role=other label=17. Sept.: Gut
-314 803 6 6	role=other label=24. Sept.: kein Eintrag
+50 803 6 6	role=other label=25. Dez. 2025: kein Eintrag
+57 803 6 6	role=other label=1. Jan.: kein Eintrag
+64 803 6 6	role=other label=8. Jan.: kein Eintrag
+70 803 6 6	role=other label=15. Jan.: kein Eintrag
+77 803 6 6	role=other label=22. Jan.: kein Eintrag
+84 803 6 6	role=other label=29. Jan.: kein Eintrag
+91 803 6 6	role=other label=5. Feb.: kein Eintrag
+97 803 6 6	role=other label=12. Feb.: kein Eintrag
+104 803 6 6	role=other label=19. Feb.: kein Eintrag
+111 803 6 6	role=other label=26. Feb.: kein Eintrag
+118 803 6 6	role=other label=5. März: kein Eintrag
+124 803 6 6	role=other label=12. März: kein Eintrag
+131 803 6 6	role=other label=19. März: kein Eintrag
+138 803 6 6	role=other label=26. März: kein Eintrag
+145 803 6 6	role=other label=2. Apr.: kein Eintrag
+151 803 6 6	role=other label=9. Apr.: kein Eintrag
+158 803 6 6	role=other label=16. Apr.: kein Eintrag
+165 803 6 6	role=other label=23. Apr.: kein Eintrag
+171 803 6 6	role=other label=30. Apr.: kein Eintrag
+178 803 6 6	role=other label=7. Mai: kein Eintrag
+185 803 6 6	role=other label=14. Mai: kein Eintrag
+192 803 6 6	role=other label=21. Mai: kein Eintrag
+198 803 6 6	role=other label=28. Mai: kein Eintrag
+205 803 6 6	role=other label=4. Juni: kein Eintrag
+212 803 6 6	role=other label=11. Juni: kein Eintrag
+219 803 6 6	role=other label=18. Juni: kein Eintrag
+225 803 6 6	role=other label=25. Juni: kein Eintrag
+232 803 6 6	role=other label=2. Juli: kein Eintrag
+239 803 6 6	role=other label=9. Juli: kein Eintrag
+246 803 6 6	role=other label=16. Juli: kein Eintrag
+252 803 6 6	role=other label=23. Juli: kein Eintrag
+259 803 6 6	role=other label=30. Juli: kein Eintrag
+266 803 6 6	role=other label=6. Aug.: kein Eintrag
+273 803 6 6	role=other label=13. Aug.: kein Eintrag
+279 803 6 6	role=other label=20. Aug.: kein Eintrag
+286 803 6 6	role=other label=27. Aug.: Schlecht
+293 803 6 6	role=other label=3. Sept.: Gut
+299 803 6 6	role=other label=10. Sept.: Schlecht
+306 803 6 6	role=other label=17. Sept.: Gut
+313 803 6 6	role=other label=24. Sept.: kein Eintrag
 320 803 6 6	role=other label=1. Okt.: Gut
-327 803 6 6	role=other label=8. Okt.: Super
-334 803 6 6	role=other label=15. Okt.: OK
+326 803 6 6	role=other label=8. Okt.: Super
+333 803 6 6	role=other label=15. Okt.: OK
 340 803 6 6	role=other label=22. Okt.: Super
 347 803 6 6	role=other label=29. Okt.: OK
-354 803 6 6	role=other label=5. Nov.: Super
+353 803 6 6	role=other label=5. Nov.: Super
 360 803 6 6	role=other label=12. Nov.: OK
 367 803 6 6	role=other label=19. Nov.: Gut
 374 803 6 6	role=other label=26. Nov.: kein Eintrag
-30 810 6 6	role=other label=5. Dez. 2025: kein Eintrag
-37 810 6 6	role=other label=12. Dez. 2025: kein Eintrag
-44 810 6 6	role=other label=19. Dez. 2025: kein Eintrag
-51 810 6 6	role=other label=26. Dez. 2025: kein Eintrag
-58 810 6 6	role=other label=2. Jan.: kein Eintrag
-65 810 6 6	role=other label=9. Jan.: kein Eintrag
-72 810 6 6	role=other label=16. Jan.: kein Eintrag
-79 810 6 6	role=other label=23. Jan.: kein Eintrag
-86 810 6 6	role=other label=30. Jan.: kein Eintrag
-93 810 6 6	role=other label=6. Feb.: kein Eintrag
-100 810 6 6	role=other label=13. Feb.: kein Eintrag
-107 810 6 6	role=other label=20. Feb.: kein Eintrag
-114 810 6 6	role=other label=27. Feb.: kein Eintrag
-120 810 6 6	role=other label=6. März: kein Eintrag
-127 810 6 6	role=other label=13. März: kein Eintrag
-134 810 6 6	role=other label=20. März: kein Eintrag
-140 810 6 6	role=other label=27. März: kein Eintrag
-147 810 6 6	role=other label=3. Apr.: kein Eintrag
-154 810 6 6	role=other label=10. Apr.: kein Eintrag
-160 810 6 6	role=other label=17. Apr.: kein Eintrag
-167 810 6 6	role=other label=24. Apr.: kein Eintrag
-174 810 6 6	role=other label=1. Mai: kein Eintrag
-180 810 6 6	role=other label=8. Mai: kein Eintrag
-187 810 6 6	role=other label=15. Mai: kein Eintrag
-194 810 6 6	role=other label=22. Mai: kein Eintrag
-200 810 6 6	role=other label=29. Mai: kein Eintrag
-207 810 6 6	role=other label=5. Juni: kein Eintrag
-214 810 6 6	role=other label=12. Juni: kein Eintrag
-220 810 6 6	role=other label=19. Juni: kein Eintrag
-227 810 6 6	role=other label=26. Juni: kein Eintrag
-234 810 6 6	role=other label=3. Juli: kein Eintrag
-240 810 6 6	role=other label=10. Juli: kein Eintrag
-247 810 6 6	role=other label=17. Juli: kein Eintrag
-254 810 6 6	role=other label=24. Juli: kein Eintrag
-260 810 6 6	role=other label=31. Juli: kein Eintrag
-267 810 6 6	role=other label=7. Aug.: kein Eintrag
-274 810 6 6	role=other label=14. Aug.: kein Eintrag
-280 810 6 6	role=other label=21. Aug.: kein Eintrag
-287 810 6 6	role=other label=28. Aug.: kein Eintrag
-294 810 6 6	role=other label=4. Sept.: Super
-300 810 6 6	role=other label=11. Sept.: OK
-307 810 6 6	role=other label=18. Sept.: Super
-314 810 6 6	role=other label=25. Sept.: OK
-320 810 6 6	role=other label=2. Okt.: Gut
-327 810 6 6	role=other label=9. Okt.: Schlecht
-334 810 6 6	role=other label=16. Okt.: Gut
-340 810 6 6	role=other label=23. Okt.: Schlecht
-347 810 6 6	role=other label=30. Okt.: kein Eintrag
-354 810 6 6	role=other label=6. Nov.: Schlecht
-360 810 6 6	role=other label=13. Nov.: OK
-367 810 6 6	role=other label=20. Nov.: Super
-374 810 6 6	role=other label=27. Nov.: OK
-30 817 6 6	role=other label=6. Dez. 2025: kein Eintrag
-37 817 6 6	role=other label=13. Dez. 2025: kein Eintrag
-44 817 6 6	role=other label=20. Dez. 2025: kein Eintrag
-51 817 6 6	role=other label=27. Dez. 2025: kein Eintrag
-58 817 6 6	role=other label=3. Jan.: kein Eintrag
-65 817 6 6	role=other label=10. Jan.: kein Eintrag
-72 817 6 6	role=other label=17. Jan.: kein Eintrag
-79 817 6 6	role=other label=24. Jan.: kein Eintrag
-86 817 6 6	role=other label=31. Jan.: kein Eintrag
-93 817 6 6	role=other label=7. Feb.: kein Eintrag
-100 817 6 6	role=other label=14. Feb.: kein Eintrag
-107 817 6 6	role=other label=21. Feb.: kein Eintrag
-114 817 6 6	role=other label=28. Feb.: kein Eintrag
-120 817 6 6	role=other label=7. März: kein Eintrag
-127 817 6 6	role=other label=14. März: kein Eintrag
-134 817 6 6	role=other label=21. März: kein Eintrag
-140 817 6 6	role=other label=28. März: kein Eintrag
-147 817 6 6	role=other label=4. Apr.: kein Eintrag
-154 817 6 6	role=other label=11. Apr.: kein Eintrag
-160 817 6 6	role=other label=18. Apr.: kein Eintrag
-167 817 6 6	role=other label=25. Apr.: kein Eintrag
-174 817 6 6	role=other label=2. Mai: kein Eintrag
-180 817 6 6	role=other label=9. Mai: kein Eintrag
-187 817 6 6	role=other label=16. Mai: kein Eintrag
-194 817 6 6	role=other label=23. Mai: kein Eintrag
-200 817 6 6	role=other label=30. Mai: kein Eintrag
-207 817 6 6	role=other label=6. Juni: kein Eintrag
-214 817 6 6	role=other label=13. Juni: kein Eintrag
-220 817 6 6	role=other label=20. Juni: kein Eintrag
-227 817 6 6	role=other label=27. Juni: kein Eintrag
-234 817 6 6	role=other label=4. Juli: kein Eintrag
-240 817 6 6	role=other label=11. Juli: kein Eintrag
-247 817 6 6	role=other label=18. Juli: kein Eintrag
-254 817 6 6	role=other label=25. Juli: kein Eintrag
-260 817 6 6	role=other label=1. Aug.: kein Eintrag
-267 817 6 6	role=other label=8. Aug.: kein Eintrag
-274 817 6 6	role=other label=15. Aug.: kein Eintrag
-280 817 6 6	role=other label=22. Aug.: kein Eintrag
-287 817 6 6	role=other label=29. Aug.: Gut
-294 817 6 6	role=other label=5. Sept.: Schlecht
-300 817 6 6	role=other label=12. Sept.: Gut
-307 817 6 6	role=other label=19. Sept.: Schlecht
-314 817 6 6	role=other label=26. Sept.: OK
-320 817 6 6	role=other label=3. Okt.: kein Eintrag
-327 817 6 6	role=other label=10. Okt.: OK
-334 817 6 6	role=other label=17. Okt.: Super
-340 817 6 6	role=other label=24. Okt.: OK
-347 817 6 6	role=other label=31. Okt.: Super
-354 817 6 6	role=other label=7. Nov.: Schlecht
-360 817 6 6	role=other label=14. Nov.: Gut
-367 817 6 6	role=other label=21. Nov.: Schlecht
-374 817 6 6	role=other label=28. Nov.: Gut
-30 824 6 6	role=other label=7. Dez. 2025: kein Eintrag
-37 824 6 6	role=other label=14. Dez. 2025: kein Eintrag
-44 824 6 6	role=other label=21. Dez. 2025: kein Eintrag
-51 824 6 6	role=other label=28. Dez. 2025: kein Eintrag
-58 824 6 6	role=other label=4. Jan.: kein Eintrag
-65 824 6 6	role=other label=11. Jan.: kein Eintrag
-72 824 6 6	role=other label=18. Jan.: kein Eintrag
-79 824 6 6	role=other label=25. Jan.: kein Eintrag
-86 824 6 6	role=other label=1. Feb.: kein Eintrag
-93 824 6 6	role=other label=8. Feb.: kein Eintrag
-100 824 6 6	role=other label=15. Feb.: kein Eintrag
-107 824 6 6	role=other label=22. Feb.: kein Eintrag
-114 824 6 6	role=other label=1. März: kein Eintrag
-120 824 6 6	role=other label=8. März: kein Eintrag
-127 824 6 6	role=other label=15. März: kein Eintrag
-134 824 6 6	role=other label=22. März: kein Eintrag
-140 824 6 6	role=other label=29. März: kein Eintrag
-147 824 6 6	role=other label=5. Apr.: kein Eintrag
-154 824 6 6	role=other label=12. Apr.: kein Eintrag
-160 824 6 6	role=other label=19. Apr.: kein Eintrag
-167 824 6 6	role=other label=26. Apr.: kein Eintrag
-174 824 6 6	role=other label=3. Mai: kein Eintrag
-180 824 6 6	role=other label=10. Mai: kein Eintrag
-187 824 6 6	role=other label=17. Mai: kein Eintrag
-194 824 6 6	role=other label=24. Mai: kein Eintrag
-200 824 6 6	role=other label=31. Mai: kein Eintrag
-207 824 6 6	role=other label=7. Juni: kein Eintrag
-214 824 6 6	role=other label=14. Juni: kein Eintrag
-220 824 6 6	role=other label=21. Juni: kein Eintrag
-227 824 6 6	role=other label=28. Juni: kein Eintrag
-234 824 6 6	role=other label=5. Juli: kein Eintrag
-240 824 6 6	role=other label=12. Juli: kein Eintrag
-247 824 6 6	role=other label=19. Juli: kein Eintrag
-254 824 6 6	role=other label=26. Juli: kein Eintrag
-260 824 6 6	role=other label=2. Aug.: kein Eintrag
-267 824 6 6	role=other label=9. Aug.: kein Eintrag
-274 824 6 6	role=other label=16. Aug.: kein Eintrag
-280 824 6 6	role=other label=23. Aug.: kein Eintrag
-287 824 6 6	role=other label=30. Aug.: Super
-294 824 6 6	role=other label=6. Sept.: kein Eintrag
-300 824 6 6	role=other label=13. Sept.: Super
-307 824 6 6	role=other label=20. Sept.: Schlecht
-314 824 6 6	role=other label=27. Sept.: Gut
-320 824 6 6	role=other label=4. Okt.: Schlecht
-327 824 6 6	role=other label=11. Okt.: Gut
-334 824 6 6	role=other label=18. Okt.: Schlecht
-340 824 6 6	role=other label=25. Okt.: Gut
-347 824 6 6	role=other label=1. Nov.: Super
-354 824 6 6	role=other label=8. Nov.: kein Eintrag
-360 824 6 6	role=other label=15. Nov.: Super
-367 824 6 6	role=other label=22. Nov.: OK
-374 824 6 6	role=other label=29. Nov.: Super
-16 840 35 13	role=staticText label=Lausig
-123 840 32 13	role=staticText label=Super
-16 869 370 350	id=mood.patterns role=other
-16 877 370 20	role=staticText label=Muster in deiner Stimmung heading=True
-32 921 338 91	id=mood.pattern.weekend role=other label=Wochenende value=Am Wochenende ist deine Stimmung meist besser (4,1 gegenüber 3,3 unter der Woche). Mittel, 12 und 30 Tage
-32 1028 338 69	id=mood.pattern.best_weekday role=other label=Wochentage value=Samstag ist meist dein bester Tag (4,1 gegenüber 3,3 an den übrigen Tagen). Mittel, 12 und 30 Tage
-32 1113 338 91	id=mood.pattern.delayed_tag role=other label=Folgetag value=Am Tag nach „Gut geschlafen“ ist deine Stimmung meist besser (4,1 gegenüber 3,3 sonst). Mittel, 12 und 30 Tage
-16 1243 370 20	role=staticText label=Was deine Stimmung prägt heading=True
-16 1271 370 234	id=insights.mood.influence role=other
-32 1287 338 18	role=staticText label=Einfluss auf deine Stimmung heading=True
-32 1317 338 38	role=staticText label=Durchschnittliche Stimmung an Tagen mit und ohne Tag.
-32 1380 338 20	role=other label=schlecht geschlafen value=Stimmung 2,6 an Tagen mit schlecht geschlafen, 3,7 ohne. −1,1 Unterschied, basierend auf je 14 Tagen. Konfidenz: Mittel.
-32 1407 338 20	role=other label=glücklich value=Stimmung 4,3 an Tagen mit glücklich, 3,2 ohne. +1,1 Unterschied, basierend auf je 14 Tagen. Konfidenz: Hoch.
-32 1435 338 20	role=other label=gut geschlafen value=Stimmung 4,0 an Tagen mit gut geschlafen, 3,3 ohne. +0,7 Unterschied, basierend auf je 14 Tagen. Konfidenz: Mittel.
-32 1467 57 22	id=sources.mood role=button label=Quellen und Methode actionable=True
-16 1521 370 121	id=insights.mood.betterDays role=other
-32 1537 338 18	role=staticText label=An besseren Tagen heading=True
-32 1579 338 19	role=other label=gut geschlafen value=Geht tendenziell mit besserer Stimmung einher, basierend auf 14 Tagen. Konfidenz: Hoch.
-32 1606 338 20	role=other label=Schritte value=Geht tendenziell mit besserer Stimmung einher, basierend auf 41 Tagen. Konfidenz: Mittel.
-16 1658 370 190	id=insights.mood.factorCrosstab role=other
-32 1674 338 18	role=staticText label=Was deine Bewertungen zeigen heading=True
-32 1704 338 38	role=staticText label=Wie ein erfasster Wert an Tagen mit besserer und schlechterer Bewertung eines Faktors ausfiel.
-32 1767 338 65	role=other label=Stress value=An Tagen mit schlechterer Bewertung für Stress lag der Wert für Schlafdauer im Schnitt bei 7,4, an besseren Tagen bei 6,3. Basierend auf je 10 Tagen. Konfidenz: Mittel.
-16 1864 370 60	id=insights.mood.showAll role=other
-32 1872 338 44	role=button label=Alle Einträge anzeigen, 85 Einträge im Zeitraum actionable=True
+30 809 6 6	role=other label=5. Dez. 2025: kein Eintrag
+37 809 6 6	role=other label=12. Dez. 2025: kein Eintrag
+44 809 6 6	role=other label=19. Dez. 2025: kein Eintrag
+50 809 6 6	role=other label=26. Dez. 2025: kein Eintrag
+57 809 6 6	role=other label=2. Jan.: kein Eintrag
+64 809 6 6	role=other label=9. Jan.: kein Eintrag
+70 809 6 6	role=other label=16. Jan.: kein Eintrag
+77 809 6 6	role=other label=23. Jan.: kein Eintrag
+84 809 6 6	role=other label=30. Jan.: kein Eintrag
+91 809 6 6	role=other label=6. Feb.: kein Eintrag
+97 809 6 6	role=other label=13. Feb.: kein Eintrag
+104 809 6 6	role=other label=20. Feb.: kein Eintrag
+111 809 6 6	role=other label=27. Feb.: kein Eintrag
+118 809 6 6	role=other label=6. März: kein Eintrag
+124 809 6 6	role=other label=13. März: kein Eintrag
+131 809 6 6	role=other label=20. März: kein Eintrag
+138 809 6 6	role=other label=27. März: kein Eintrag
+145 809 6 6	role=other label=3. Apr.: kein Eintrag
+151 809 6 6	role=other label=10. Apr.: kein Eintrag
+158 809 6 6	role=other label=17. Apr.: kein Eintrag
+165 809 6 6	role=other label=24. Apr.: kein Eintrag
+171 809 6 6	role=other label=1. Mai: kein Eintrag
+178 809 6 6	role=other label=8. Mai: kein Eintrag
+185 809 6 6	role=other label=15. Mai: kein Eintrag
+192 809 6 6	role=other label=22. Mai: kein Eintrag
+198 809 6 6	role=other label=29. Mai: kein Eintrag
+205 809 6 6	role=other label=5. Juni: kein Eintrag
+212 809 6 6	role=other label=12. Juni: kein Eintrag
+219 809 6 6	role=other label=19. Juni: kein Eintrag
+225 809 6 6	role=other label=26. Juni: kein Eintrag
+232 809 6 6	role=other label=3. Juli: kein Eintrag
+239 809 6 6	role=other label=10. Juli: kein Eintrag
+246 809 6 6	role=other label=17. Juli: kein Eintrag
+252 809 6 6	role=other label=24. Juli: kein Eintrag
+259 809 6 6	role=other label=31. Juli: kein Eintrag
+266 809 6 6	role=other label=7. Aug.: kein Eintrag
+273 809 6 6	role=other label=14. Aug.: kein Eintrag
+279 809 6 6	role=other label=21. Aug.: kein Eintrag
+286 809 6 6	role=other label=28. Aug.: kein Eintrag
+293 809 6 6	role=other label=4. Sept.: Super
+299 809 6 6	role=other label=11. Sept.: OK
+306 809 6 6	role=other label=18. Sept.: Super
+313 809 6 6	role=other label=25. Sept.: OK
+320 809 6 6	role=other label=2. Okt.: Gut
+326 809 6 6	role=other label=9. Okt.: Schlecht
+333 809 6 6	role=other label=16. Okt.: Gut
+340 809 6 6	role=other label=23. Okt.: Schlecht
+347 809 6 6	role=other label=30. Okt.: kein Eintrag
+353 809 6 6	role=other label=6. Nov.: Schlecht
+360 809 6 6	role=other label=13. Nov.: OK
+367 809 6 6	role=other label=20. Nov.: Super
+374 809 6 6	role=other label=27. Nov.: OK
+30 816 6 6	role=other label=6. Dez. 2025: kein Eintrag
+37 816 6 6	role=other label=13. Dez. 2025: kein Eintrag
+44 816 6 6	role=other label=20. Dez. 2025: kein Eintrag
+50 816 6 6	role=other label=27. Dez. 2025: kein Eintrag
+57 816 6 6	role=other label=3. Jan.: kein Eintrag
+64 816 6 6	role=other label=10. Jan.: kein Eintrag
+70 816 6 6	role=other label=17. Jan.: kein Eintrag
+77 816 6 6	role=other label=24. Jan.: kein Eintrag
+84 816 6 6	role=other label=31. Jan.: kein Eintrag
+91 816 6 6	role=other label=7. Feb.: kein Eintrag
+97 816 6 6	role=other label=14. Feb.: kein Eintrag
+104 816 6 6	role=other label=21. Feb.: kein Eintrag
+111 816 6 6	role=other label=28. Feb.: kein Eintrag
+118 816 6 6	role=other label=7. März: kein Eintrag
+124 816 6 6	role=other label=14. März: kein Eintrag
+131 816 6 6	role=other label=21. März: kein Eintrag
+138 816 6 6	role=other label=28. März: kein Eintrag
+145 816 6 6	role=other label=4. Apr.: kein Eintrag
+151 816 6 6	role=other label=11. Apr.: kein Eintrag
+158 816 6 6	role=other label=18. Apr.: kein Eintrag
+165 816 6 6	role=other label=25. Apr.: kein Eintrag
+171 816 6 6	role=other label=2. Mai: kein Eintrag
+178 816 6 6	role=other label=9. Mai: kein Eintrag
+185 816 6 6	role=other label=16. Mai: kein Eintrag
+192 816 6 6	role=other label=23. Mai: kein Eintrag
+198 816 6 6	role=other label=30. Mai: kein Eintrag
+205 816 6 6	role=other label=6. Juni: kein Eintrag
+212 816 6 6	role=other label=13. Juni: kein Eintrag
+219 816 6 6	role=other label=20. Juni: kein Eintrag
+225 816 6 6	role=other label=27. Juni: kein Eintrag
+232 816 6 6	role=other label=4. Juli: kein Eintrag
+239 816 6 6	role=other label=11. Juli: kein Eintrag
+246 816 6 6	role=other label=18. Juli: kein Eintrag
+252 816 6 6	role=other label=25. Juli: kein Eintrag
+259 816 6 6	role=other label=1. Aug.: kein Eintrag
+266 816 6 6	role=other label=8. Aug.: kein Eintrag
+273 816 6 6	role=other label=15. Aug.: kein Eintrag
+279 816 6 6	role=other label=22. Aug.: kein Eintrag
+286 816 6 6	role=other label=29. Aug.: Gut
+293 816 6 6	role=other label=5. Sept.: Schlecht
+299 816 6 6	role=other label=12. Sept.: Gut
+306 816 6 6	role=other label=19. Sept.: Schlecht
+313 816 6 6	role=other label=26. Sept.: OK
+320 816 6 6	role=other label=3. Okt.: kein Eintrag
+326 816 6 6	role=other label=10. Okt.: OK
+333 816 6 6	role=other label=17. Okt.: Super
+340 816 6 6	role=other label=24. Okt.: OK
+347 816 6 6	role=other label=31. Okt.: Super
+353 816 6 6	role=other label=7. Nov.: Schlecht
+360 816 6 6	role=other label=14. Nov.: Gut
+367 816 6 6	role=other label=21. Nov.: Schlecht
+374 816 6 6	role=other label=28. Nov.: Gut
+30 823 6 6	role=other label=7. Dez. 2025: kein Eintrag
+37 823 6 6	role=other label=14. Dez. 2025: kein Eintrag
+44 823 6 6	role=other label=21. Dez. 2025: kein Eintrag
+50 823 6 6	role=other label=28. Dez. 2025: kein Eintrag
+57 823 6 6	role=other label=4. Jan.: kein Eintrag
+64 823 6 6	role=other label=11. Jan.: kein Eintrag
+70 823 6 6	role=other label=18. Jan.: kein Eintrag
+77 823 6 6	role=other label=25. Jan.: kein Eintrag
+84 823 6 6	role=other label=1. Feb.: kein Eintrag
+91 823 6 6	role=other label=8. Feb.: kein Eintrag
+97 823 6 6	role=other label=15. Feb.: kein Eintrag
+104 823 6 6	role=other label=22. Feb.: kein Eintrag
+111 823 6 6	role=other label=1. März: kein Eintrag
+118 823 6 6	role=other label=8. März: kein Eintrag
+124 823 6 6	role=other label=15. März: kein Eintrag
+131 823 6 6	role=other label=22. März: kein Eintrag
+138 823 6 6	role=other label=29. März: kein Eintrag
+145 823 6 6	role=other label=5. Apr.: kein Eintrag
+151 823 6 6	role=other label=12. Apr.: kein Eintrag
+158 823 6 6	role=other label=19. Apr.: kein Eintrag
+165 823 6 6	role=other label=26. Apr.: kein Eintrag
+171 823 6 6	role=other label=3. Mai: kein Eintrag
+178 823 6 6	role=other label=10. Mai: kein Eintrag
+185 823 6 6	role=other label=17. Mai: kein Eintrag
+192 823 6 6	role=other label=24. Mai: kein Eintrag
+198 823 6 6	role=other label=31. Mai: kein Eintrag
+205 823 6 6	role=other label=7. Juni: kein Eintrag
+212 823 6 6	role=other label=14. Juni: kein Eintrag
+219 823 6 6	role=other label=21. Juni: kein Eintrag
+225 823 6 6	role=other label=28. Juni: kein Eintrag
+232 823 6 6	role=other label=5. Juli: kein Eintrag
+239 823 6 6	role=other label=12. Juli: kein Eintrag
+246 823 6 6	role=other label=19. Juli: kein Eintrag
+252 823 6 6	role=other label=26. Juli: kein Eintrag
+259 823 6 6	role=other label=2. Aug.: kein Eintrag
+266 823 6 6	role=other label=9. Aug.: kein Eintrag
+273 823 6 6	role=other label=16. Aug.: kein Eintrag
+279 823 6 6	role=other label=23. Aug.: kein Eintrag
+286 823 6 6	role=other label=30. Aug.: Super
+293 823 6 6	role=other label=6. Sept.: kein Eintrag
+299 823 6 6	role=other label=13. Sept.: Super
+306 823 6 6	role=other label=20. Sept.: Schlecht
+313 823 6 6	role=other label=27. Sept.: Gut
+320 823 6 6	role=other label=4. Okt.: Schlecht
+326 823 6 6	role=other label=11. Okt.: Gut
+333 823 6 6	role=other label=18. Okt.: Schlecht
+340 823 6 6	role=other label=25. Okt.: Gut
+347 823 6 6	role=other label=1. Nov.: Super
+353 823 6 6	role=other label=8. Nov.: kein Eintrag
+360 823 6 6	role=other label=15. Nov.: Super
+367 823 6 6	role=other label=22. Nov.: OK
+374 823 6 6	role=other label=29. Nov.: Super
+16 838 167 16	role=staticText label=Lausig, Super
+16 870 370 350	id=mood.patterns role=other
+16 878 370 20	role=staticText label=Muster in deiner Stimmung heading=True
+32 922 338 91	id=mood.pattern.weekend role=other label=Wochenende value=Am Wochenende ist deine Stimmung meist besser (4,1 gegenüber 3,3 unter der Woche). Mittel, 12 und 30 Tage
+32 1029 338 69	id=mood.pattern.best_weekday role=other label=Wochentage value=Samstag ist meist dein bester Tag (4,1 gegenüber 3,3 an den übrigen Tagen). Mittel, 12 und 30 Tage
+32 1114 338 91	id=mood.pattern.delayed_tag role=other label=Folgetag value=Am Tag nach „Gut geschlafen“ ist deine Stimmung meist besser (4,1 gegenüber 3,3 sonst). Mittel, 12 und 30 Tage
+16 1244 370 20	role=staticText label=Was deine Stimmung prägt heading=True
+16 1272 370 234	id=insights.mood.influence role=other
+32 1288 338 18	role=staticText label=Einfluss auf deine Stimmung heading=True
+32 1318 338 38	role=staticText label=Durchschnittliche Stimmung an Tagen mit und ohne Tag.
+32 1381 338 20	role=other label=schlecht geschlafen value=Stimmung 2,6 an Tagen mit schlecht geschlafen, 3,7 ohne. −1,1 Unterschied, basierend auf je 14 Tagen. Konfidenz: Mittel.
+32 1408 338 20	role=other label=glücklich value=Stimmung 4,3 an Tagen mit glücklich, 3,2 ohne. +1,1 Unterschied, basierend auf je 14 Tagen. Konfidenz: Hoch.
+32 1436 338 20	role=other label=gut geschlafen value=Stimmung 4,0 an Tagen mit gut geschlafen, 3,3 ohne. +0,7 Unterschied, basierend auf je 14 Tagen. Konfidenz: Mittel.
+32 1468 57 22	id=sources.mood role=button label=Quellen und Methode actionable=True
+16 1522 370 121	id=insights.mood.betterDays role=other
+32 1538 338 18	role=staticText label=An besseren Tagen heading=True
+32 1580 338 19	role=other label=gut geschlafen value=Geht tendenziell mit besserer Stimmung einher, basierend auf 14 Tagen. Konfidenz: Hoch.
+32 1607 338 20	role=other label=Schritte value=Geht tendenziell mit besserer Stimmung einher, basierend auf 41 Tagen. Konfidenz: Mittel.
+16 1659 370 190	id=insights.mood.factorCrosstab role=other
+32 1675 338 18	role=staticText label=Was deine Bewertungen zeigen heading=True
+32 1705 338 38	role=staticText label=Wie ein erfasster Wert an Tagen mit besserer und schlechterer Bewertung eines Faktors ausfiel.
+32 1768 338 65	role=other label=Stress value=An Tagen mit schlechterer Bewertung für Stress lag der Wert für Schlafdauer im Schnitt bei 7,4, an besseren Tagen bei 6,3. Basierend auf je 10 Tagen. Konfidenz: Mittel.
+16 1865 370 60	id=insights.mood.showAll role=other
+32 1873 338 44	role=button label=Alle Einträge anzeigen, 85 Einträge im Zeitraum actionable=True
 45 788 312 44	id=hl.periodBar role=other label=Zeitraum auswählen
 45 788 52 44	role=button label=Tag actionable=True
 97 788 52 44	role=button label=Woche actionable=True
@@ -1389,50 +1379,43 @@
 285 700 23 14	text=Nov lines=1
 16 754 330 20	text=Stimmungskalender lines=1
 354 757 32 14	text=Ø 3,5 lines=1
-16 779 10 13	text=M lines=1
-26 786 0 13	lines=1
-16 793 10 13	text=M lines=1
-26 800 0 13	lines=1
-19 807 7 13	text=F lines=1
-26 814 0 13	lines=1
-19 821 7 13	text=S lines=1
-16 840 35 13	text=Lausig lines=1
-123 840 32 13	text=Super lines=1
-16 877 370 20	text=Muster in deiner Stimmung lines=1
-60 925 82 15	text=Wochenende lines=1
-232 925 130 14	text=Mittel, 12 und 30 Tage lines=1
-32 948 338 64	text=Am Wochenende ist deine Stimmung meist besser (4,1 gegenüber 3,3 unter der Woche). lines=3
-60 1032 78 15	text=Wochentage lines=1
-232 1032 130 14	text=Mittel, 12 und 30 Tage lines=1
-32 1054 338 42	text=Samstag ist meist dein bester Tag (4,1 gegenüber 3,3 an den übrigen Tagen). lines=2
-60 1116 54 15	text=Folgetag lines=1
-232 1117 130 14	text=Mittel, 12 und 30 Tage lines=1
-32 1139 338 64	text=Am Tag nach „Gut geschlafen“ ist deine Stimmung meist besser (4,1 gegenüber 3,3 sonst). lines=3
-16 1243 370 20	text=Was deine Stimmung prägt lines=1
-32 1287 338 18	text=Einfluss auf deine Stimmung lines=1
-32 1317 338 38	text=Durchschnittliche Stimmung an Tagen mit und ohne Tag. lines=2
-66 1381 138 18	text=schlecht geschlafen lines=1
-296 1381 33 18	text=−1,1 lines=1
-337 1382 33 14	text=Mittel lines=1
-66 1408 62 18	text=glücklich lines=1
-298 1408 33 18	text=+1,1 lines=1
-339 1410 31 14	text=Hoch lines=1
-66 1436 102 18	text=gut geschlafen lines=1
-296 1436 33 18	text=+0,7 lines=1
-337 1438 33 14	text=Mittel lines=1
-46 1471 43 14	text=Quellen lines=1
-32 1537 338 18	text=An besseren Tagen lines=1
-66 1580 102 18	text=gut geschlafen lines=1
-339 1582 31 14	text=Hoch lines=1
-66 1607 53 18	text=Schritte lines=1
-337 1609 33 14	text=Mittel lines=1
-32 1674 338 18	text=Was deine Bewertungen zeigen lines=1
-32 1704 338 38	text=Wie ein erfasster Wert an Tagen mit besserer und schlechterer Bewertung eines Faktors ausfiel. lines=2
-66 1767 43 18	text=Stress lines=1
-66 1786 263 46	text=An Tagen mit schlechterer Bewertung für Stress lag der Wert für Schlafdauer meist höher. lines=3
-337 1767 33 14	text=Mittel lines=1
-32 1877 157 18	text=Alle Einträge anzeigen lines=1
-32 1897 135 14	text=85 Einträge im Zeitraum lines=1
+16 839 37 14	text=Lausig lines=1
+149 839 33 14	text=Super lines=1
+16 878 370 20	text=Muster in deiner Stimmung lines=1
+60 926 82 15	text=Wochenende lines=1
+232 926 130 14	text=Mittel, 12 und 30 Tage lines=1
+32 949 338 64	text=Am Wochenende ist deine Stimmung meist besser (4,1 gegenüber 3,3 unter der Woche). lines=3
+60 1033 78 15	text=Wochentage lines=1
+232 1033 130 14	text=Mittel, 12 und 30 Tage lines=1
+32 1055 338 42	text=Samstag ist meist dein bester Tag (4,1 gegenüber 3,3 an den übrigen Tagen). lines=2
+60 1117 54 15	text=Folgetag lines=1
+232 1118 130 14	text=Mittel, 12 und 30 Tage lines=1
+32 1140 338 64	text=Am Tag nach „Gut geschlafen“ ist deine Stimmung meist besser (4,1 gegenüber 3,3 sonst). lines=3
+16 1244 370 20	text=Was deine Stimmung prägt lines=1
+32 1288 338 18	text=Einfluss auf deine Stimmung lines=1
+32 1318 338 38	text=Durchschnittliche Stimmung an Tagen mit und ohne Tag. lines=2
+66 1382 138 18	text=schlecht geschlafen lines=1
+296 1382 33 18	text=−1,1 lines=1
+337 1383 33 14	text=Mittel lines=1
+66 1409 62 18	text=glücklich lines=1
+298 1409 33 18	text=+1,1 lines=1
+339 1411 31 14	text=Hoch lines=1
+66 1437 102 18	text=gut geschlafen lines=1
+296 1437 33 18	text=+0,7 lines=1
+337 1439 33 14	text=Mittel lines=1
+46 1472 43 14	text=Quellen lines=1
+32 1538 338 18	text=An besseren Tagen lines=1
+66 1581 102 18	text=gut geschlafen lines=1
+339 1583 31 14	text=Hoch lines=1
+66 1608 53 18	text=Schritte lines=1
+337 1610 33 14	text=Mittel lines=1
+32 1675 338 18	text=Was deine Bewertungen zeigen lines=1
+32 1705 338 38	text=Wie ein erfasster Wert an Tagen mit besserer und schlechterer Bewertung eines Faktors ausfiel. lines=2
+66 1768 43 18	text=Stress lines=1
+66 1787 263 46	text=An Tagen mit schlechterer Bewertung für Stress lag der Wert für Schlafdauer meist höher. lines=3
+337 1768 33 14	text=Mittel lines=1
+32 1878 157 18	text=Alle Einträge anzeigen lines=1
+32 1898 135 14	text=85 Einträge im Zeitraum lines=1
 66 801 10 18	text=T lines=1
 116 801 15 18	text=W lines=1
 168 801 14 18	text=M lines=1
@@ -1462,51 +1445,51 @@
 37 826 6 6	role=other label=2025년 12월 8일: 기록 없음
 44 826 6 6	role=other label=2025년 12월 15일: 기록 없음
 51 826 6 6	role=other label=2025년 12월 22일: 기록 없음
-58 826 6 6	role=other label=2025년 12월 29일: 기록 없음
-65 826 6 6	role=other label=1월 5일: 기록 없음
-72 826 6 6	role=other label=1월 12일: 기록 없음
-79 826 6 6	role=other label=1월 19일: 기록 없음
-86 826 6 6	role=other label=1월 26일: 기록 없음
-93 826 6 6	role=other label=2월 2일: 기록 없음
-100 826 6 6	role=other label=2월 9일: 기록 없음
-107 826 6 6	role=other label=2월 16일: 기록 없음
-114 826 6 6	role=other label=2월 23일: 기록 없음
-120 826 6 6	role=other label=3월 2일: 기록 없음
-127 826 6 6	role=other label=3월 9일: 기록 없음
-134 826 6 6	role=other label=3월 16일: 기록 없음
-140 826 6 6	role=other label=3월 23일: 기록 없음
-147 826 6 6	role=other label=3월 30일: 기록 없음
-154 826 6 6	role=other label=4월 6일: 기록 없음
-160 826 6 6	role=other label=4월 13일: 기록 없음
-167 826 6 6	role=other label=4월 20일: 기록 없음
-174 826 6 6	role=other label=4월 27일: 기록 없음
-180 826 6 6	role=other label=5월 4일: 기록 없음
-187 826 6 6	role=other label=5월 11일: 기록 없음
-194 826 6 6	role=other label=5월 18일: 기록 없음
-200 826 6 6	role=other label=5월 25일: 기록 없음
-207 826 6 6	role=other label=6월 1일: 기록 없음
-214 826 6 6	role=other label=6월 8일: 기록 없음
-220 826 6 6	role=other label=6월 15일: 기록 없음
-227 826 6 6	role=other label=6월 22일: 기록 없음
-234 826 6 6	role=other label=6월 29일: 기록 없음
-240 826 6 6	role=other label=7월 6일: 기록 없음
-247 826 6 6	role=other label=7월 13일: 기록 없음
-254 826 6 6	role=other label=7월 20일: 기록 없음
-260 826 6 6	role=other label=7월 27일: 기록 없음
-267 826 6 6	role=other label=8월 3일: 기록 없음
-274 826 6 6	role=other label=8월 10일: 기록 없음
-280 826 6 6	role=other label=8월 17일: 기록 없음
-287 826 6 6	role=other label=8월 24일: 기록 없음
-294 826 6 6	role=other label=8월 31일: 나쁨
+57 826 6 6	role=other label=2025년 12월 29일: 기록 없음
+64 826 6 6	role=other label=1월 5일: 기록 없음
+71 826 6 6	role=other label=1월 12일: 기록 없음
+77 826 6 6	role=other label=1월 19일: 기록 없음
+84 826 6 6	role=other label=1월 26일: 기록 없음
+91 826 6 6	role=other label=2월 2일: 기록 없음
+98 826 6 6	role=other label=2월 9일: 기록 없음
+104 826 6 6	role=other label=2월 16일: 기록 없음
+111 826 6 6	role=other label=2월 23일: 기록 없음
+118 826 6 6	role=other label=3월 2일: 기록 없음
+125 826 6 6	role=other label=3월 9일: 기록 없음
+131 826 6 6	role=other label=3월 16일: 기록 없음
+138 826 6 6	role=other label=3월 23일: 기록 없음
+145 826 6 6	role=other label=3월 30일: 기록 없음
+151 826 6 6	role=other label=4월 6일: 기록 없음
+158 826 6 6	role=other label=4월 13일: 기록 없음
+165 826 6 6	role=other label=4월 20일: 기록 없음
+172 826 6 6	role=other label=4월 27일: 기록 없음
+178 826 6 6	role=other label=5월 4일: 기록 없음
+185 826 6 6	role=other label=5월 11일: 기록 없음
+192 826 6 6	role=other label=5월 18일: 기록 없음
+199 826 6 6	role=other label=5월 25일: 기록 없음
+205 826 6 6	role=other label=6월 1일: 기록 없음
+212 826 6 6	role=other label=6월 8일: 기록 없음
+219 826 6 6	role=other label=6월 15일: 기록 없음
+226 826 6 6	role=other label=6월 22일: 기록 없음
+232 826 6 6	role=other label=6월 29일: 기록 없음
+239 826 6 6	role=other label=7월 6일: 기록 없음
+246 826 6 6	role=other label=7월 13일: 기록 없음
+252 826 6 6	role=other label=7월 20일: 기록 없음
+259 826 6 6	role=other label=7월 27일: 기록 없음
+266 826 6 6	role=other label=8월 3일: 기록 없음
+273 826 6 6	role=other label=8월 10일: 기록 없음
+279 826 6 6	role=other label=8월 17일: 기록 없음
+286 826 6 6	role=other label=8월 24일: 기록 없음
+293 826 6 6	role=other label=8월 31일: 나쁨
 300 826 6 6	role=other label=9월 7일: 좋음
-307 826 6 6	role=other label=9월 14일: 아주 좋음
-314 826 6 6	role=other label=9월 21일: 보통
+306 826 6 6	role=other label=9월 14일: 아주 좋음
+313 826 6 6	role=other label=9월 21일: 보통
 320 826 6 6	role=other label=9월 28일: 아주 좋음
-327 826 6 6	role=other label=10월 5일: 보통
-334 826 6 6	role=other label=10월 12일: 기록 없음
+326 826 6 6	role=other label=10월 5일: 보통
+333 826 6 6	role=other label=10월 12일: 기록 없음
 340 826 6 6	role=other label=10월 19일: 보통
 347 826 6 6	role=other label=10월 26일: 좋음
-354 826 6 6	role=other label=11월 2일: 나쁨
+353 826 6 6	role=other label=11월 2일: 나쁨
 360 826 6 6	role=other label=11월 9일: 좋음
 367 826 6 6	role=other label=11월 16일: 나쁨
 374 826 6 6	role=other label=11월 23일: 좋음
@@ -1515,51 +1498,51 @@
 37 833 6 6	role=other label=2025년 12월 9일: 기록 없음
 44 833 6 6	role=other label=2025년 12월 16일: 기록 없음
 51 833 6 6	role=other label=2025년 12월 23일: 기록 없음
-58 833 6 6	role=other label=2025년 12월 30일: 기록 없음
-65 833 6 6	role=other label=1월 6일: 기록 없음
-72 833 6 6	role=other label=1월 13일: 기록 없음
-79 833 6 6	role=other label=1월 20일: 기록 없음
-86 833 6 6	role=other label=1월 27일: 기록 없음
-93 833 6 6	role=other label=2월 3일: 기록 없음
-100 833 6 6	role=other label=2월 10일: 기록 없음
-107 833 6 6	role=other label=2월 17일: 기록 없음
-114 833 6 6	role=other label=2월 24일: 기록 없음
-120 833 6 6	role=other label=3월 3일: 기록 없음
-127 833 6 6	role=other label=3월 10일: 기록 없음
-134 833 6 6	role=other label=3월 17일: 기록 없음
-140 833 6 6	role=other label=3월 24일: 기록 없음
-147 833 6 6	role=other label=3월 31일: 기록 없음
-154 833 6 6	role=other label=4월 7일: 기록 없음
-160 833 6 6	role=other label=4월 14일: 기록 없음
-167 833 6 6	role=other label=4월 21일: 기록 없음
-174 833 6 6	role=other label=4월 28일: 기록 없음
-180 833 6 6	role=other label=5월 5일: 기록 없음
-187 833 6 6	role=other label=5월 12일: 기록 없음
-194 833 6 6	role=other label=5월 19일: 기록 없음
-200 833 6 6	role=other label=5월 26일: 기록 없음
-207 833 6 6	role=other label=6월 2일: 기록 없음
-214 833 6 6	role=other label=6월 9일: 기록 없음
-220 833 6 6	role=other label=6월 16일: 기록 없음
-227 833 6 6	role=other label=6월 23일: 기록 없음
-234 833 6 6	role=other label=6월 30일: 기록 없음
-240 833 6 6	role=other label=7월 7일: 기록 없음
-247 833 6 6	role=other label=7월 14일: 기록 없음
-254 833 6 6	role=other label=7월 21일: 기록 없음
-260 833 6 6	role=other label=7월 28일: 기록 없음
-267 833 6 6	role=other label=8월 4일: 기록 없음
-274 833 6 6	role=other label=8월 11일: 기록 없음
-280 833 6 6	role=other label=8월 18일: 기록 없음
-287 833 6 6	role=other label=8월 25일: 기록 없음
-294 833 6 6	role=other label=9월 1일: 보통
+57 833 6 6	role=other label=2025년 12월 30일: 기록 없음
+64 833 6 6	role=other label=1월 6일: 기록 없음
+71 833 6 6	role=other label=1월 13일: 기록 없음
+77 833 6 6	role=other label=1월 20일: 기록 없음
+84 833 6 6	role=other label=1월 27일: 기록 없음
+91 833 6 6	role=other label=2월 3일: 기록 없음
+98 833 6 6	role=other label=2월 10일: 기록 없음
+104 833 6 6	role=other label=2월 17일: 기록 없음
+111 833 6 6	role=other label=2월 24일: 기록 없음
+118 833 6 6	role=other label=3월 3일: 기록 없음
+125 833 6 6	role=other label=3월 10일: 기록 없음
+131 833 6 6	role=other label=3월 17일: 기록 없음
+138 833 6 6	role=other label=3월 24일: 기록 없음
+145 833 6 6	role=other label=3월 31일: 기록 없음
+151 833 6 6	role=other label=4월 7일: 기록 없음
+158 833 6 6	role=other label=4월 14일: 기록 없음
+165 833 6 6	role=other label=4월 21일: 기록 없음
+172 833 6 6	role=other label=4월 28일: 기록 없음
+178 833 6 6	role=other label=5월 5일: 기록 없음
+185 833 6 6	role=other label=5월 12일: 기록 없음
+192 833 6 6	role=other label=5월 19일: 기록 없음
+199 833 6 6	role=other label=5월 26일: 기록 없음
+205 833 6 6	role=other label=6월 2일: 기록 없음
+212 833 6 6	role=other label=6월 9일: 기록 없음
+219 833 6 6	role=other label=6월 16일: 기록 없음
+226 833 6 6	role=other label=6월 23일: 기록 없음
+232 833 6 6	role=other label=6월 30일: 기록 없음
+239 833 6 6	role=other label=7월 7일: 기록 없음
+246 833 6 6	role=other label=7월 14일: 기록 없음
+252 833 6 6	role=other label=7월 21일: 기록 없음
+259 833 6 6	role=other label=7월 28일: 기록 없음
+266 833 6 6	role=other label=8월 4일: 기록 없음
+273 833 6 6	role=other label=8월 11일: 기록 없음
+279 833 6 6	role=other label=8월 18일: 기록 없음
+286 833 6 6	role=other label=8월 25일: 기록 없음
+293 833 6 6	role=other label=9월 1일: 보통
 300 833 6 6	role=other label=9월 8일: 좋음
-307 833 6 6	role=other label=9월 15일: 기록 없음
-314 833 6 6	role=other label=9월 22일: 좋음
+306 833 6 6	role=other label=9월 15일: 기록 없음
+313 833 6 6	role=other label=9월 22일: 좋음
 320 833 6 6	role=other label=9월 29일: 나쁨
-327 833 6 6	role=other label=10월 6일: 좋음
-334 833 6 6	role=other label=10월 13일: 나쁨
+326 833 6 6	role=other label=10월 6일: 좋음
+333 833 6 6	role=other label=10월 13일: 나쁨
 340 833 6 6	role=other label=10월 20일: 보통
 347 833 6 6	role=other label=10월 27일: 아주 좋음
-354 833 6 6	role=other label=11월 3일: 보통
+353 833 6 6	role=other label=11월 3일: 보통
 360 833 6 6	role=other label=11월 10일: 아주 좋음
 367 833 6 6	role=other label=11월 17일: 기록 없음
 374 833 6 6	role=other label=11월 24일: 아주 좋음
@@ -1567,51 +1550,51 @@
 37 840 6 6	role=other label=2025년 12월 10일: 기록 없음
 44 840 6 6	role=other label=2025년 12월 17일: 기록 없음
 51 840 6 6	role=other label=2025년 12월 24일: 기록 없음
-58 840 6 6	role=other label=2025년 12월 31일: 기록 없음
-65 840 6 6	role=other label=1월 7일: 기록 없음
-72 840 6 6	role=other label=1월 14일: 기록 없음
-79 840 6 6	role=other label=1월 21일: 기록 없음
-86 840 6 6	role=other label=1월 28일: 기록 없음
-93 840 6 6	role=other label=2월 4일: 기록 없음
-100 840 6 6	role=other label=2월 11일: 기록 없음
-107 840 6 6	role=other label=2월 18일: 기록 없음
-114 840 6 6	role=other label=2월 25일: 기록 없음
-120 840 6 6	role=other label=3월 4일: 기록 없음
-127 840 6 6	role=other label=3월 11일: 기록 없음
-134 840 6 6	role=other label=3월 18일: 기록 없음
-140 840 6 6	role=other label=3월 25일: 기록 없음
-147 840 6 6	role=other label=4월 1일: 기록 없음
-154 840 6 6	role=other label=4월 8일: 기록 없음
-160 840 6 6	role=other label=4월 15일: 기록 없음
-167 840 6 6	role=other label=4월 22일: 기록 없음
-174 840 6 6	role=other label=4월 29일: 기록 없음
-180 840 6 6	role=other label=5월 6일: 기록 없음
-187 840 6 6	role=other label=5월 13일: 기록 없음
-194 840 6 6	role=other label=5월 20일: 기록 없음
-200 840 6 6	role=other label=5월 27일: 기록 없음
-207 840 6 6	role=other label=6월 3일: 기록 없음
-214 840 6 6	role=other label=6월 10일: 기록 없음
-220 840 6 6	role=other label=6월 17일: 기록 없음
-227 840 6 6	role=other label=6월 24일: 기록 없음
-234 840 6 6	role=other label=7월 1일: 기록 없음
-240 840 6 6	role=other label=7월 8일: 기록 없음
-247 840 6 6	role=other label=7월 15일: 기록 없음
-254 840 6 6	role=other label=7월 22일: 기록 없음
-260 840 6 6	role=other label=7월 29일: 기록 없음
-267 840 6 6	role=other label=8월 5일: 기록 없음
-274 840 6 6	role=other label=8월 12일: 기록 없음
-280 840 6 6	role=other label=8월 19일: 기록 없음
-287 840 6 6	role=other label=8월 26일: 기록 없음
-294 840 6 6	role=other label=9월 2일: 보통
+57 840 6 6	role=other label=2025년 12월 31일: 기록 없음
+64 840 6 6	role=other label=1월 7일: 기록 없음
+71 840 6 6	role=other label=1월 14일: 기록 없음
+77 840 6 6	role=other label=1월 21일: 기록 없음
+84 840 6 6	role=other label=1월 28일: 기록 없음
+91 840 6 6	role=other label=2월 4일: 기록 없음
+98 840 6 6	role=other label=2월 11일: 기록 없음
+104 840 6 6	role=other label=2월 18일: 기록 없음
+111 840 6 6	role=other label=2월 25일: 기록 없음
+118 840 6 6	role=other label=3월 4일: 기록 없음
+125 840 6 6	role=other label=3월 11일: 기록 없음
+131 840 6 6	role=other label=3월 18일: 기록 없음
+138 840 6 6	role=other label=3월 25일: 기록 없음
+145 840 6 6	role=other label=4월 1일: 기록 없음
+151 840 6 6	role=other label=4월 8일: 기록 없음
+158 840 6 6	role=other label=4월 15일: 기록 없음
+165 840 6 6	role=other label=4월 22일: 기록 없음
+172 840 6 6	role=other label=4월 29일: 기록 없음
+178 840 6 6	role=other label=5월 6일: 기록 없음
+185 840 6 6	role=other label=5월 13일: 기록 없음
+192 840 6 6	role=other label=5월 20일: 기록 없음
+199 840 6 6	role=other label=5월 27일: 기록 없음
+205 840 6 6	role=other label=6월 3일: 기록 없음
+212 840 6 6	role=other label=6월 10일: 기록 없음
+219 840 6 6	role=other label=6월 17일: 기록 없음
+226 840 6 6	role=other label=6월 24일: 기록 없음
+232 840 6 6	role=other label=7월 1일: 기록 없음
+239 840 6 6	role=other label=7월 8일: 기록 없음
+246 840 6 6	role=other label=7월 15일: 기록 없음
+252 840 6 6	role=other label=7월 22일: 기록 없음
+259 840 6 6	role=other label=7월 29일: 기록 없음
+266 840 6 6	role=other label=8월 5일: 기록 없음
+273 840 6 6	role=other label=8월 12일: 기록 없음
+279 840 6 6	role=other label=8월 19일: 기록 없음
+286 840 6 6	role=other label=8월 26일: 기록 없음
+293 840 6 6	role=other label=9월 2일: 보통
 300 840 6 6	role=other label=9월 9일: 아주 좋음
-307 840 6 6	role=other label=9월 16일: 보통
-314 840 6 6	role=other label=9월 23일: 아주 좋음
+306 840 6 6	role=other label=9월 16일: 보통
+313 840 6 6	role=other label=9월 23일: 아주 좋음
 320 840 6 6	role=other label=9월 30일: 보통
-327 840 6 6	role=other label=10월 7일: 아주 좋음
-334 840 6 6	role=other label=10월 14일: 나쁨
+326 840 6 6	role=other label=10월 7일: 아주 좋음
+333 840 6 6	role=other label=10월 14일: 나쁨
 340 840 6 6	role=other label=10월 21일: 기록 없음
 347 840 6 6	role=other label=10월 28일: 나쁨
-354 840 6 6	role=other label=11월 4일: 좋음
+353 840 6 6	role=other label=11월 4일: 좋음
 360 840 6 6	role=other label=11월 11일: 나쁨
 367 840 6 6	role=other label=11월 18일: 좋음
 374 840 6 6	role=other label=11월 25일: 아주 좋음
@@ -1619,214 +1602,213 @@
 37 847 6 6	role=other label=2025년 12월 11일: 기록 없음
 44 847 6 6	role=other label=2025년 12월 18일: 기록 없음
 51 847 6 6	role=other label=2025년 12월 25일: 기록 없음
-58 847 6 6	role=other label=1월 1일: 기록 없음
-65 847 6 6	role=other label=1월 8일: 기록 없음
-72 847 6 6	role=other label=1월 15일: 기록 없음
-79 847 6 6	role=other label=1월 22일: 기록 없음
-86 847 6 6	role=other label=1월 29일: 기록 없음
-93 847 6 6	role=other label=2월 5일: 기록 없음
-100 847 6 6	role=other label=2월 12일: 기록 없음
-107 847 6 6	role=other label=2월 19일: 기록 없음
-114 847 6 6	role=other label=2월 26일: 기록 없음
-120 847 6 6	role=other label=3월 5일: 기록 없음
-127 847 6 6	role=other label=3월 12일: 기록 없음
-134 847 6 6	role=other label=3월 19일: 기록 없음
-140 847 6 6	role=other label=3월 26일: 기록 없음
-147 847 6 6	role=other label=4월 2일: 기록 없음
-154 847 6 6	role=other label=4월 9일: 기록 없음
-160 847 6 6	role=other label=4월 16일: 기록 없음
-167 847 6 6	role=other label=4월 23일: 기록 없음
-174 847 6 6	role=other label=4월 30일: 기록 없음
-180 847 6 6	role=other label=5월 7일: 기록 없음
-187 847 6 6	role=other label=5월 14일: 기록 없음
-194 847 6 6	role=other label=5월 21일: 기록 없음
-200 847 6 6	role=other label=5월 28일: 기록 없음
-207 847 6 6	role=other label=6월 4일: 기록 없음
-214 847 6 6	role=other label=6월 11일: 기록 없음
-220 847 6 6	role=other label=6월 18일: 기록 없음
-227 847 6 6	role=other label=6월 25일: 기록 없음
-234 847 6 6	role=other label=7월 2일: 기록 없음
-240 847 6 6	role=other label=7월 9일: 기록 없음
-247 847 6 6	role=other label=7월 16일: 기록 없음
-254 847 6 6	role=other label=7월 23일: 기록 없음
-260 847 6 6	role=other label=7월 30일: 기록 없음
-267 847 6 6	role=other label=8월 6일: 기록 없음
-274 847 6 6	role=other label=8월 13일: 기록 없음
-280 847 6 6	role=other label=8월 20일: 기록 없음
-287 847 6 6	role=other label=8월 27일: 나쁨
-294 847 6 6	role=other label=9월 3일: 좋음
+57 847 6 6	role=other label=1월 1일: 기록 없음
+64 847 6 6	role=other label=1월 8일: 기록 없음
+71 847 6 6	role=other label=1월 15일: 기록 없음
+77 847 6 6	role=other label=1월 22일: 기록 없음
+84 847 6 6	role=other label=1월 29일: 기록 없음
+91 847 6 6	role=other label=2월 5일: 기록 없음
+98 847 6 6	role=other label=2월 12일: 기록 없음
+104 847 6 6	role=other label=2월 19일: 기록 없음
+111 847 6 6	role=other label=2월 26일: 기록 없음
+118 847 6 6	role=other label=3월 5일: 기록 없음
+125 847 6 6	role=other label=3월 12일: 기록 없음
+131 847 6 6	role=other label=3월 19일: 기록 없음
+138 847 6 6	role=other label=3월 26일: 기록 없음
+145 847 6 6	role=other label=4월 2일: 기록 없음
+151 847 6 6	role=other label=4월 9일: 기록 없음
+158 847 6 6	role=other label=4월 16일: 기록 없음
+165 847 6 6	role=other label=4월 23일: 기록 없음
+172 847 6 6	role=other label=4월 30일: 기록 없음
+178 847 6 6	role=other label=5월 7일: 기록 없음
+185 847 6 6	role=other label=5월 14일: 기록 없음
+192 847 6 6	role=other label=5월 21일: 기록 없음
+199 847 6 6	role=other label=5월 28일: 기록 없음
+205 847 6 6	role=other label=6월 4일: 기록 없음
+212 847 6 6	role=other label=6월 11일: 기록 없음
+219 847 6 6	role=other label=6월 18일: 기록 없음
+226 847 6 6	role=other label=6월 25일: 기록 없음
+232 847 6 6	role=other label=7월 2일: 기록 없음
+239 847 6 6	role=other label=7월 9일: 기록 없음
+246 847 6 6	role=other label=7월 16일: 기록 없음
+252 847 6 6	role=other label=7월 23일: 기록 없음
+259 847 6 6	role=other label=7월 30일: 기록 없음
+266 847 6 6	role=other label=8월 6일: 기록 없음
+273 847 6 6	role=other label=8월 13일: 기록 없음
+279 847 6 6	role=other label=8월 20일: 기록 없음
+286 847 6 6	role=other label=8월 27일: 나쁨
+293 847 6 6	role=other label=9월 3일: 좋음
 300 847 6 6	role=other label=9월 10일: 나쁨
-307 847 6 6	role=other label=9월 17일: 좋음
-314 847 6 6	role=other label=9월 24일: 기록 없음
+306 847 6 6	role=other label=9월 17일: 좋음
+313 847 6 6	role=other label=9월 24일: 기록 없음
 320 847 6 6	role=other label=10월 1일: 좋음
-327 847 6 6	role=other label=10월 8일: 아주 좋음
-334 847 6 6	role=other label=10월 15일: 보통
+326 847 6 6	role=other label=10월 8일: 아주 좋음
+333 847 6 6	role=other label=10월 15일: 보통
 340 847 6 6	role=other label=10월 22일: 아주 좋음
 347 847 6 6	role=other label=10월 29일: 보통
-354 847 6 6	role=other label=11월 5일: 아주 좋음
+353 847 6 6	role=other label=11월 5일: 아주 좋음
 360 847 6 6	role=other label=11월 12일: 보통
 367 847 6 6	role=other label=11월 19일: 좋음
 374 847 6 6	role=other label=11월 26일: 기록 없음
-30 854 6 6	role=other label=2025년 12월 5일: 기록 없음
-37 854 6 6	role=other label=2025년 12월 12일: 기록 없음
-44 854 6 6	role=other label=2025년 12월 19일: 기록 없음
-51 854 6 6	role=other label=2025년 12월 26일: 기록 없음
-58 854 6 6	role=other label=1월 2일: 기록 없음
-65 854 6 6	role=other label=1월 9일: 기록 없음
-72 854 6 6	role=other label=1월 16일: 기록 없음
-79 854 6 6	role=other label=1월 23일: 기록 없음
-86 854 6 6	role=other label=1월 30일: 기록 없음
-93 854 6 6	role=other label=2월 6일: 기록 없음
-100 854 6 6	role=other label=2월 13일: 기록 없음
-107 854 6 6	role=other label=2월 20일: 기록 없음
-114 854 6 6	role=other label=2월 27일: 기록 없음
-120 854 6 6	role=other label=3월 6일: 기록 없음
-127 854 6 6	role=other label=3월 13일: 기록 없음
-134 854 6 6	role=other label=3월 20일: 기록 없음
-140 854 6 6	role=other label=3월 27일: 기록 없음
-147 854 6 6	role=other label=4월 3일: 기록 없음
-154 854 6 6	role=other label=4월 10일: 기록 없음
-160 854 6 6	role=other label=4월 17일: 기록 없음
-167 854 6 6	role=other label=4월 24일: 기록 없음
-174 854 6 6	role=other label=5월 1일: 기록 없음
-180 854 6 6	role=other label=5월 8일: 기록 없음
-187 854 6 6	role=other label=5월 15일: 기록 없음
-194 854 6 6	role=other label=5월 22일: 기록 없음
-200 854 6 6	role=other label=5월 29일: 기록 없음
-207 854 6 6	role=other label=6월 5일: 기록 없음
-214 854 6 6	role=other label=6월 12일: 기록 없음
-220 854 6 6	role=other label=6월 19일: 기록 없음
-227 854 6 6	role=other label=6월 26일: 기록 없음
-234 854 6 6	role=other label=7월 3일: 기록 없음
-240 854 6 6	role=other label=7월 10일: 기록 없음
-247 854 6 6	role=other label=7월 17일: 기록 없음
-254 854 6 6	role=other label=7월 24일: 기록 없음
-260 854 6 6	role=other label=7월 31일: 기록 없음
-267 854 6 6	role=other label=8월 7일: 기록 없음
-274 854 6 6	role=other label=8월 14일: 기록 없음
-280 854 6 6	role=other label=8월 21일: 기록 없음
-287 854 6 6	role=other label=8월 28일: 기록 없음
-294 854 6 6	role=other label=9월 4일: 아주 좋음
-300 854 6 6	role=other label=9월 11일: 보통
-307 854 6 6	role=other label=9월 18일: 아주 좋음
-314 854 6 6	role=other label=9월 25일: 보통
-320 854 6 6	role=other label=10월 2일: 좋음
-327 854 6 6	role=other label=10월 9일: 나쁨
-334 854 6 6	role=other label=10월 16일: 좋음
-340 854 6 6	role=other label=10월 23일: 나쁨
-347 854 6 6	role=other label=10월 30일: 기록 없음
-354 854 6 6	role=other label=11월 6일: 나쁨
-360 854 6 6	role=other label=11월 13일: 보통
-367 854 6 6	role=other label=11월 20일: 아주 좋음
-374 854 6 6	role=other label=11월 27일: 보통
-30 861 6 6	role=other label=2025년 12월 6일: 기록 없음
-37 861 6 6	role=other label=2025년 12월 13일: 기록 없음
-44 861 6 6	role=other label=2025년 12월 20일: 기록 없음
-51 861 6 6	role=other label=2025년 12월 27일: 기록 없음
-58 861 6 6	role=other label=1월 3일: 기록 없음
-65 861 6 6	role=other label=1월 10일: 기록 없음
-72 861 6 6	role=other label=1월 17일: 기록 없음
-79 861 6 6	role=other label=1월 24일: 기록 없음
-86 861 6 6	role=other label=1월 31일: 기록 없음
-93 861 6 6	role=other label=2월 7일: 기록 없음
-100 861 6 6	role=other label=2월 14일: 기록 없음
-107 861 6 6	role=other label=2월 21일: 기록 없음
-114 861 6 6	role=other label=2월 28일: 기록 없음
-120 861 6 6	role=other label=3월 7일: 기록 없음
-127 861 6 6	role=other label=3월 14일: 기록 없음
-134 861 6 6	role=other label=3월 21일: 기록 없음
-140 861 6 6	role=other label=3월 28일: 기록 없음
-147 861 6 6	role=other label=4월 4일: 기록 없음
-154 861 6 6	role=other label=4월 11일: 기록 없음
-160 861 6 6	role=other label=4월 18일: 기록 없음
-167 861 6 6	role=other label=4월 25일: 기록 없음
-174 861 6 6	role=other label=5월 2일: 기록 없음
-180 861 6 6	role=other label=5월 9일: 기록 없음
-187 861 6 6	role=other label=5월 16일: 기록 없음
-194 861 6 6	role=other label=5월 23일: 기록 없음
-200 861 6 6	role=other label=5월 30일: 기록 없음
-207 861 6 6	role=other label=6월 6일: 기록 없음
-214 861 6 6	role=other label=6월 13일: 기록 없음
-220 861 6 6	role=other label=6월 20일: 기록 없음
-227 861 6 6	role=other label=6월 27일: 기록 없음
-234 861 6 6	role=other label=7월 4일: 기록 없음
-240 861 6 6	role=other label=7월 11일: 기록 없음
-247 861 6 6	role=other label=7월 18일: 기록 없음
-254 861 6 6	role=other label=7월 25일: 기록 없음
-260 861 6 6	role=other label=8월 1일: 기록 없음
-267 861 6 6	role=other label=8월 8일: 기록 없음
-274 861 6 6	role=other label=8월 15일: 기록 없음
-280 861 6 6	role=other label=8월 22일: 기록 없음
-287 861 6 6	role=other label=8월 29일: 좋음
-294 861 6 6	role=other label=9월 5일: 나쁨
-300 861 6 6	role=other label=9월 12일: 좋음
-307 861 6 6	role=other label=9월 19일: 나쁨
-314 861 6 6	role=other label=9월 26일: 보통
-320 861 6 6	role=other label=10월 3일: 기록 없음
-327 861 6 6	role=other label=10월 10일: 보통
-334 861 6 6	role=other label=10월 17일: 아주 좋음
-340 861 6 6	role=other label=10월 24일: 보통
-347 861 6 6	role=other label=10월 31일: 아주 좋음
-354 861 6 6	role=other label=11월 7일: 나쁨
-360 861 6 6	role=other label=11월 14일: 좋음
-367 861 6 6	role=other label=11월 21일: 나쁨
-374 861 6 6	role=other label=11월 28일: 좋음
-30 868 6 6	role=other label=2025년 12월 7일: 기록 없음
-37 868 6 6	role=other label=2025년 12월 14일: 기록 없음
-44 868 6 6	role=other label=2025년 12월 21일: 기록 없음
-51 868 6 6	role=other label=2025년 12월 28일: 기록 없음
-58 868 6 6	role=other label=1월 4일: 기록 없음
-65 868 6 6	role=other label=1월 11일: 기록 없음
-72 868 6 6	role=other label=1월 18일: 기록 없음
-79 868 6 6	role=other label=1월 25일: 기록 없음
-86 868 6 6	role=other label=2월 1일: 기록 없음
-93 868 6 6	role=other label=2월 8일: 기록 없음
-100 868 6 6	role=other label=2월 15일: 기록 없음
-107 868 6 6	role=other label=2월 22일: 기록 없음
-114 868 6 6	role=other label=3월 1일: 기록 없음
-120 868 6 6	role=other label=3월 8일: 기록 없음
-127 868 6 6	role=other label=3월 15일: 기록 없음
-134 868 6 6	role=other label=3월 22일: 기록 없음
-140 868 6 6	role=other label=3월 29일: 기록 없음
-147 868 6 6	role=other label=4월 5일: 기록 없음
-154 868 6 6	role=other label=4월 12일: 기록 없음
-160 868 6 6	role=other label=4월 19일: 기록 없음
-167 868 6 6	role=other label=4월 26일: 기록 없음
-174 868 6 6	role=other label=5월 3일: 기록 없음
-180 868 6 6	role=other label=5월 10일: 기록 없음
-187 868 6 6	role=other label=5월 17일: 기록 없음
-194 868 6 6	role=other label=5월 24일: 기록 없음
-200 868 6 6	role=other label=5월 31일: 기록 없음
-207 868 6 6	role=other label=6월 7일: 기록 없음
-214 868 6 6	role=other label=6월 14일: 기록 없음
-220 868 6 6	role=other label=6월 21일: 기록 없음
-227 868 6 6	role=other label=6월 28일: 기록 없음
-234 868 6 6	role=other label=7월 5일: 기록 없음
-240 868 6 6	role=other label=7월 12일: 기록 없음
-247 868 6 6	role=other label=7월 19일: 기록 없음
-254 868 6 6	role=other label=7월 26일: 기록 없음
-260 868 6 6	role=other label=8월 2일: 기록 없음
-267 868 6 6	role=other label=8월 9일: 기록 없음
-274 868 6 6	role=other label=8월 16일: 기록 없음
-280 868 6 6	role=other label=8월 23일: 기록 없음
-287 868 6 6	role=other label=8월 30일: 아주 좋음
-294 868 6 6	role=other label=9월 6일: 기록 없음
-300 868 6 6	role=other label=9월 13일: 아주 좋음
-307 868 6 6	role=other label=9월 20일: 나쁨
-314 868 6 6	role=other label=9월 27일: 좋음
-320 868 6 6	role=other label=10월 4일: 나쁨
-327 868 6 6	role=other label=10월 11일: 좋음
-334 868 6 6	role=other label=10월 18일: 나쁨
-340 868 6 6	role=other label=10월 25일: 좋음
-347 868 6 6	role=other label=11월 1일: 아주 좋음
-354 868 6 6	role=other label=11월 8일: 기록 없음
-360 868 6 6	role=other label=11월 15일: 아주 좋음
-367 868 6 6	role=other label=11월 22일: 보통
-374 868 6 6	role=other label=11월 29일: 아주 좋음
-16 884 44 16	role=staticText label=아주 나쁨
-132 884 44 16	role=staticText label=아주 좋음
-16 917 370 336	id=mood.patterns role=other
-16 925 370 25	role=staticText label=기분 패턴 heading=True
+30 853 6 6	role=other label=2025년 12월 5일: 기록 없음
+37 853 6 6	role=other label=2025년 12월 12일: 기록 없음
+44 853 6 6	role=other label=2025년 12월 19일: 기록 없음
+51 853 6 6	role=other label=2025년 12월 26일: 기록 없음
+57 853 6 6	role=other label=1월 2일: 기록 없음
+64 853 6 6	role=other label=1월 9일: 기록 없음
+71 853 6 6	role=other label=1월 16일: 기록 없음
+77 853 6 6	role=other label=1월 23일: 기록 없음
+84 853 6 6	role=other label=1월 30일: 기록 없음
+91 853 6 6	role=other label=2월 6일: 기록 없음
+98 853 6 6	role=other label=2월 13일: 기록 없음
+104 853 6 6	role=other label=2월 20일: 기록 없음
+111 853 6 6	role=other label=2월 27일: 기록 없음
+118 853 6 6	role=other label=3월 6일: 기록 없음
+125 853 6 6	role=other label=3월 13일: 기록 없음
+131 853 6 6	role=other label=3월 20일: 기록 없음
+138 853 6 6	role=other label=3월 27일: 기록 없음
+145 853 6 6	role=other label=4월 3일: 기록 없음
+151 853 6 6	role=other label=4월 10일: 기록 없음
+158 853 6 6	role=other label=4월 17일: 기록 없음
+165 853 6 6	role=other label=4월 24일: 기록 없음
+172 853 6 6	role=other label=5월 1일: 기록 없음
+178 853 6 6	role=other label=5월 8일: 기록 없음
+185 853 6 6	role=other label=5월 15일: 기록 없음
+192 853 6 6	role=other label=5월 22일: 기록 없음
+199 853 6 6	role=other label=5월 29일: 기록 없음
+205 853 6 6	role=other label=6월 5일: 기록 없음
+212 853 6 6	role=other label=6월 12일: 기록 없음
+219 853 6 6	role=other label=6월 19일: 기록 없음
+226 853 6 6	role=other label=6월 26일: 기록 없음
+232 853 6 6	role=other label=7월 3일: 기록 없음
+239 853 6 6	role=other label=7월 10일: 기록 없음
+246 853 6 6	role=other label=7월 17일: 기록 없음
+252 853 6 6	role=other label=7월 24일: 기록 없음
+259 853 6 6	role=other label=7월 31일: 기록 없음
+266 853 6 6	role=other label=8월 7일: 기록 없음
+273 853 6 6	role=other label=8월 14일: 기록 없음
+279 853 6 6	role=other label=8월 21일: 기록 없음
+286 853 6 6	role=other label=8월 28일: 기록 없음
+293 853 6 6	role=other label=9월 4일: 아주 좋음
+300 853 6 6	role=other label=9월 11일: 보통
+306 853 6 6	role=other label=9월 18일: 아주 좋음
+313 853 6 6	role=other label=9월 25일: 보통
+320 853 6 6	role=other label=10월 2일: 좋음
+326 853 6 6	role=other label=10월 9일: 나쁨
+333 853 6 6	role=other label=10월 16일: 좋음
+340 853 6 6	role=other label=10월 23일: 나쁨
+347 853 6 6	role=other label=10월 30일: 기록 없음
+353 853 6 6	role=other label=11월 6일: 나쁨
+360 853 6 6	role=other label=11월 13일: 보통
+367 853 6 6	role=other label=11월 20일: 아주 좋음
+374 853 6 6	role=other label=11월 27일: 보통
+30 860 6 6	role=other label=2025년 12월 6일: 기록 없음
+37 860 6 6	role=other label=2025년 12월 13일: 기록 없음
+44 860 6 6	role=other label=2025년 12월 20일: 기록 없음
+51 860 6 6	role=other label=2025년 12월 27일: 기록 없음
+57 860 6 6	role=other label=1월 3일: 기록 없음
+64 860 6 6	role=other label=1월 10일: 기록 없음
+71 860 6 6	role=other label=1월 17일: 기록 없음
+77 860 6 6	role=other label=1월 24일: 기록 없음
+84 860 6 6	role=other label=1월 31일: 기록 없음
+91 860 6 6	role=other label=2월 7일: 기록 없음
+98 860 6 6	role=other label=2월 14일: 기록 없음
+104 860 6 6	role=other label=2월 21일: 기록 없음
+111 860 6 6	role=other label=2월 28일: 기록 없음
+118 860 6 6	role=other label=3월 7일: 기록 없음
+125 860 6 6	role=other label=3월 14일: 기록 없음
+131 860 6 6	role=other label=3월 21일: 기록 없음
+138 860 6 6	role=other label=3월 28일: 기록 없음
+145 860 6 6	role=other label=4월 4일: 기록 없음
+151 860 6 6	role=other label=4월 11일: 기록 없음
+158 860 6 6	role=other label=4월 18일: 기록 없음
+165 860 6 6	role=other label=4월 25일: 기록 없음
+172 860 6 6	role=other label=5월 2일: 기록 없음
+178 860 6 6	role=other label=5월 9일: 기록 없음
+185 860 6 6	role=other label=5월 16일: 기록 없음
+192 860 6 6	role=other label=5월 23일: 기록 없음
+199 860 6 6	role=other label=5월 30일: 기록 없음
+205 860 6 6	role=other label=6월 6일: 기록 없음
+212 860 6 6	role=other label=6월 13일: 기록 없음
+219 860 6 6	role=other label=6월 20일: 기록 없음
+226 860 6 6	role=other label=6월 27일: 기록 없음
+232 860 6 6	role=other label=7월 4일: 기록 없음
+239 860 6 6	role=other label=7월 11일: 기록 없음
+246 860 6 6	role=other label=7월 18일: 기록 없음
+252 860 6 6	role=other label=7월 25일: 기록 없음
+259 860 6 6	role=other label=8월 1일: 기록 없음
+266 860 6 6	role=other label=8월 8일: 기록 없음
+273 860 6 6	role=other label=8월 15일: 기록 없음
+279 860 6 6	role=other label=8월 22일: 기록 없음
+286 860 6 6	role=other label=8월 29일: 좋음
+293 860 6 6	role=other label=9월 5일: 나쁨
+300 860 6 6	role=other label=9월 12일: 좋음
+306 860 6 6	role=other label=9월 19일: 나쁨
+313 860 6 6	role=other label=9월 26일: 보통
+320 860 6 6	role=other label=10월 3일: 기록 없음
+326 860 6 6	role=other label=10월 10일: 보통
+333 860 6 6	role=other label=10월 17일: 아주 좋음
+340 860 6 6	role=other label=10월 24일: 보통
+347 860 6 6	role=other label=10월 31일: 아주 좋음
+353 860 6 6	role=other label=11월 7일: 나쁨
+360 860 6 6	role=other label=11월 14일: 좋음
+367 860 6 6	role=other label=11월 21일: 나쁨
+374 860 6 6	role=other label=11월 28일: 좋음
+30 867 6 6	role=other label=2025년 12월 7일: 기록 없음
+37 867 6 6	role=other label=2025년 12월 14일: 기록 없음
+44 867 6 6	role=other label=2025년 12월 21일: 기록 없음
+51 867 6 6	role=other label=2025년 12월 28일: 기록 없음
+57 867 6 6	role=other label=1월 4일: 기록 없음
+64 867 6 6	role=other label=1월 11일: 기록 없음
+71 867 6 6	role=other label=1월 18일: 기록 없음
+77 867 6 6	role=other label=1월 25일: 기록 없음
+84 867 6 6	role=other label=2월 1일: 기록 없음
+91 867 6 6	role=other label=2월 8일: 기록 없음
+98 867 6 6	role=other label=2월 15일: 기록 없음
+104 867 6 6	role=other label=2월 22일: 기록 없음
+111 867 6 6	role=other label=3월 1일: 기록 없음
+118 867 6 6	role=other label=3월 8일: 기록 없음
+125 867 6 6	role=other label=3월 15일: 기록 없음
+131 867 6 6	role=other label=3월 22일: 기록 없음
+138 867 6 6	role=other label=3월 29일: 기록 없음
+145 867 6 6	role=other label=4월 5일: 기록 없음
+151 867 6 6	role=other label=4월 12일: 기록 없음
+158 867 6 6	role=other label=4월 19일: 기록 없음
+165 867 6 6	role=other label=4월 26일: 기록 없음
+172 867 6 6	role=other label=5월 3일: 기록 없음
+178 867 6 6	role=other label=5월 10일: 기록 없음
+185 867 6 6	role=other label=5월 17일: 기록 없음
+192 867 6 6	role=other label=5월 24일: 기록 없음
+199 867 6 6	role=other label=5월 31일: 기록 없음
+205 867 6 6	role=other label=6월 7일: 기록 없음
+212 867 6 6	role=other label=6월 14일: 기록 없음
+219 867 6 6	role=other label=6월 21일: 기록 없음
+226 867 6 6	role=other label=6월 28일: 기록 없음
+232 867 6 6	role=other label=7월 5일: 기록 없음
+239 867 6 6	role=other label=7월 12일: 기록 없음
+246 867 6 6	role=other label=7월 19일: 기록 없음
+252 867 6 6	role=other label=7월 26일: 기록 없음
+259 867 6 6	role=other label=8월 2일: 기록 없음
+266 867 6 6	role=other label=8월 9일: 기록 없음
+273 867 6 6	role=other label=8월 16일: 기록 없음
+279 867 6 6	role=other label=8월 23일: 기록 없음
+286 867 6 6	role=other label=8월 30일: 아주 좋음
+293 867 6 6	role=other label=9월 6일: 기록 없음
+300 867 6 6	role=other label=9월 13일: 아주 좋음
+306 867 6 6	role=other label=9월 20일: 나쁨
+313 867 6 6	role=other label=9월 27일: 좋음
+320 867 6 6	role=other label=10월 4일: 나쁨
+326 867 6 6	role=other label=10월 11일: 좋음
+333 867 6 6	role=other label=10월 18일: 나쁨
+340 867 6 6	role=other label=10월 25일: 좋음
+347 867 6 6	role=other label=11월 1일: 아주 좋음
+353 867 6 6	role=other label=11월 8일: 기록 없음
+360 867 6 6	role=other label=11월 15일: 아주 좋음
+367 867 6 6	role=other label=11월 22일: 보통
+374 867 6 6	role=other label=11월 29일: 아주 좋음
+16 882 193 18	role=staticText label=아주 나쁨, 아주 좋음
+16 916 370 336	id=mood.patterns role=other
+16 924 370 25	role=staticText label=기분 패턴 heading=True
 32 973 338 77	id=mood.pattern.weekend role=other label=주말 value=주말에 기분이 더 좋은 경향이 있어요 (주중 3.3 대비 4.1). 보통, 12일 및 30일
 32 1066 338 77	id=mood.pattern.best_weekday role=other label=요일 value=토요일이(가) 가장 기분 좋은 요일인 경향이 있어요 (다른 요일 3.3 대비 4.1). 보통, 12일 및 30일
 32 1159 338 77	id=mood.pattern.delayed_tag role=other label=다음 날 value=“Gut geschlafen” 다음 날에는 기분이 더 좋은 경향이 있어요 (그 외 3.3 대비 4.1). 보통, 12일 및 30일
@@ -1840,11 +1822,11 @@
 32 1499 36 26	id=sources.mood role=button label=출처 및 방법 actionable=True
 16 1557 370 130	id=insights.mood.betterDays role=other
 32 1573 338 22	role=staticText label=기분이 좋았던 날 heading=True
-32 1620 338 22	role=other label=숙면 value=기분이 좋은 날과 함께 나타나는 경향이 있어요, 14일 기준. 신뢰도 높음.
-32 1650 338 22	role=other label=걸음 수 value=기분이 좋은 날과 함께 나타나는 경향이 있어요, 41일 기준. 신뢰도 보통.
-16 1704 370 189	id=insights.mood.factorCrosstab role=other
-32 1720 338 22	role=staticText label=내 평가로 본 경향 heading=True
-32 1754 338 42	role=staticText label=요인을 더 좋게 평가한 날과 더 나쁘게 평가한 날에 기록한 수치가 어떻게 달랐는지 보여줘요.
+32 1619 338 22	role=other label=숙면 value=기분이 좋은 날과 함께 나타나는 경향이 있어요, 14일 기준. 신뢰도 높음.
+32 1649 338 22	role=other label=걸음 수 value=기분이 좋은 날과 함께 나타나는 경향이 있어요, 41일 기준. 신뢰도 보통.
+16 1703 370 189	id=insights.mood.factorCrosstab role=other
+32 1719 338 22	role=staticText label=내 평가로 본 경향 heading=True
+32 1753 338 42	role=staticText label=요인을 더 좋게 평가한 날과 더 나쁘게 평가한 날에 기록한 수치가 어떻게 달랐는지 보여줘요.
 32 1820 338 57	role=other label=스트레스 value=스트레스이(가) 나쁜 날에는 수면 시간 평균이 7.4, 좋은 날에는 6.3였어요. 각각 10일 기준. 신뢰도 보통.
 16 1909 370 60	id=insights.mood.showAll role=other
 32 1917 338 44	role=button label=모든 기록 보기, 기간 내 기록 85개 actionable=True
@@ -1876,16 +1858,9 @@
 288 736 21 18	text=11월 lines=1
 16 794 317 25	text=기분 달력 lines=1
 341 797 45 18	text=평균 3.5 lines=1
-16 821 10 16	text=월 lines=1
-26 830 0 13	lines=1
-16 835 10 16	text=수 lines=1
-26 844 0 13	lines=1
-16 849 10 16	text=금 lines=1
-26 858 0 13	lines=1
-16 863 10 16	text=일 lines=1
-16 884 44 16	text=아주 나쁨 lines=1
-132 884 44 16	text=아주 좋음 lines=1
-16 925 370 25	text=기분 패턴 lines=1
+16 882 48 18	text=아주 나쁨 lines=1
+160 882 48 18	text=아주 좋음 lines=1
+16 924 370 25	text=기분 패턴 lines=1
 60 977 24 19	text=주말 lines=1
 263 977 99 18	text=보통, 12일 및 30일 lines=1
 32 1003 338 47	text=주말에 기분이 더 좋은 경향이 있어요 (주중 3.3 대비 4.1). lines=2
@@ -1909,12 +1884,12 @@
 347 1467 23 18	text=보통 lines=1
 46 1503 23 18	text=출처 lines=1
 32 1573 338 22	text=기분이 좋았던 날 lines=1
-66 1620 28 22	text=숙면 lines=1
-347 1622 23 18	text=높음 lines=1
-66 1650 45 22	text=걸음 수 lines=1
-347 1652 23 18	text=보통 lines=1
-32 1720 338 22	text=내 평가로 본 경향 lines=1
-32 1754 338 42	text=요인을 더 좋게 평가한 날과 더 나쁘게 평가한 날에 기록한 수치가 어떻게 달랐는지 보여줘요. lines=2
+66 1619 28 22	text=숙면 lines=1
+347 1621 23 18	text=높음 lines=1
+66 1649 45 22	text=걸음 수 lines=1
+347 1651 23 18	text=보통 lines=1
+32 1719 338 22	text=내 평가로 본 경향 lines=1
+32 1753 338 42	text=요인을 더 좋게 평가한 날과 더 나쁘게 평가한 날에 기록한 수치가 어떻게 달랐는지 보여줘요. lines=2
 66 1820 55 22	text=스트레스 lines=1
 66 1843 273 34	text=스트레스이(가) 나쁜 날에는 수면 시간이(가) 더 높은 경향이 있었어요. lines=2
 347 1820 23 18	text=보통 lines=1

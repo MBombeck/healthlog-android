@@ -692,7 +692,7 @@
     }
   ],
   "flow" : "insights.derived",
-  "moment" : "2026-12-24T23:25:59Z",
+  "moment" : "2026-12-30T19:18:29Z",
   "said" : [
 
   ],
@@ -974,6 +974,7 @@
       "told" : {
         "band" : "green",
         "components[0].key" : "duration",
+        "components[0].label" : "nil",
         "components[0].observed.asOf" : "2026-12-20",
         "components[0].observed.label" : "7 h 11 min",
         "components[0].observed.unit" : "min",
@@ -983,6 +984,7 @@
         "components[0].valuesRoute" : "/insights/sleep",
         "components[0].weight" : "0.4",
         "components[1].key" : "timing",
+        "components[1].label" : "nil",
         "components[1].observed" : "nil",
         "components[1].usual" : "nil",
         "components[1].value" : "nil",
@@ -998,6 +1000,7 @@
         "method.criteria[0].max" : "100.0",
         "method.criteria[0].min" : "70.0",
         "method.inputs[0].key" : "duration",
+        "method.inputs[0].label" : "nil",
         "method.inputs[0].weight" : "0.4",
         "method.inputs[0].window.against" : "90",
         "method.inputs[0].window.count" : "30",

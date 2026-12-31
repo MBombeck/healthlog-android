@@ -1,20 +1,20 @@
 # englishDark
-16 -712 193 41	role=staticText label=Medications heading=True
-298 -712 44 44	id=medications.header.customizeButton role=button label=Customize actionable=True
-342 -712 44 44	id=medications.header.addButton role=button label=Add medication actionable=True
-16 -644 370 15	role=staticText label=Active medications heading=True
-16 -621 370 254	id=medications.card.lis role=button label=Lisinopril 10 mg. Blood pressure. 8:00 AM. 30-day compliance: 93 percent, Last intake: today, 8:05 AM, Next intake: tomorrow, 8:00 AM actionable=True heading=True actions=['Record with a different dose…']
-32 -471 338 28	id=medications.card.compliance.lis role=button label=30-day compliance: 93 percent actionable=True
-32 -427 165 44	role=button label=Take, Lisinopril 10 mg actionable=True
-205 -427 165 44	role=button label=Skip, Lisinopril 10 mg actionable=True
-16 -351 370 255	id=medications.card.nap role=button label=Naproxen 250 mg. Pain relief. Overdue. 8:00 AM, 8:00 PM. 30-day compliance: 58 percent, Last intake: yesterday, 8:10 PM, Next intake: today, 8:00 AM actionable=True heading=True actions=['Record with a different dose…']
-32 -200 338 28	id=medications.card.compliance.nap role=button label=30-day compliance: 58 percent actionable=True
-32 -156 165 44	role=button label=Take, Naproxen 250 mg actionable=True
-205 -156 165 44	role=button label=Skip, Naproxen 250 mg actionable=True
-16 -80 370 254	id=medications.card.tru role=button label=Trulicity 1,5 mg. Diabetes. 10:00 AM. 30-day compliance: 100 percent, Last intake: Mon, Nov 23, 9:05 AM, Next intake: Due actionable=True heading=True actions=['Record with a different dose…']
-32 70 338 28	id=medications.card.compliance.tru role=button label=30-day compliance: 100 percent actionable=True
-32 114 165 44	role=button label=Take, Trulicity 1,5 mg actionable=True
-205 114 165 44	role=button label=Skip, Trulicity 1,5 mg actionable=True
+16 -740 193 41	role=staticText label=Medications heading=True
+298 -740 44 44	id=medications.header.customizeButton role=button label=Customize actionable=True
+342 -740 44 44	id=medications.header.addButton role=button label=Add medication actionable=True
+16 -672 370 15	role=staticText label=Active medications heading=True
+16 -648 370 254	id=medications.card.lis role=button label=Lisinopril 10 mg. Blood pressure. 8:00 AM. 30-day compliance: 93 percent, Last intake: today, 8:05 AM, Next intake: tomorrow, 8:00 AM actionable=True heading=True actions=['Record with a different dose…']
+32 -498 338 28	id=medications.card.compliance.lis role=button label=30-day compliance: 93 percent actionable=True
+32 -454 165 44	role=button label=Take, Lisinopril 10 mg actionable=True
+205 -454 165 44	role=button label=Skip, Lisinopril 10 mg actionable=True
+16 -378 370 255	id=medications.card.nap role=button label=Naproxen 250 mg. Pain relief. Overdue. 8:00 AM, 8:00 PM. 30-day compliance: 58 percent, Last intake: yesterday, 8:10 PM, Next intake: today, 8:00 AM actionable=True heading=True actions=['Record with a different dose…']
+32 -227 338 28	id=medications.card.compliance.nap role=button label=30-day compliance: 58 percent actionable=True
+32 -183 165 44	role=button label=Take, Naproxen 250 mg, For the 8:00 AM dose actionable=True
+205 -183 165 44	role=button label=Skip, Naproxen 250 mg, For the 8:00 AM dose actionable=True
+16 -107 370 282	id=medications.card.tru role=button label=Trulicity 1,5 mg. Diabetes. 10:00 AM. 30-day compliance: 100 percent, Last intake: Mon, Nov 23, 9:05 AM, Next intake: Due actionable=True heading=True actions=['Record with a different dose…']
+32 43 338 28	id=medications.card.compliance.tru role=button label=30-day compliance: 100 percent actionable=True
+32 114 165 44	role=button label=Take, Trulicity 1,5 mg, For the 10:00 AM dose actionable=True
+205 114 165 44	role=button label=Skip, Trulicity 1,5 mg, For the 10:00 AM dose actionable=True
 16 190 370 170	id=medications.card.ibu role=button label=Ibuprofen 400 mg, Last intake: none recorded yet actionable=True heading=True actions=['Record with a different dose…']
 32 284 338 0	id=medications.card.compliance.ibu role=button actionable=True
 32 300 338 44	role=button label=Take, Ibuprofen 400 mg actionable=True
@@ -30,38 +30,39 @@
 16 770 370 44	role=button label=Collapse list actionable=True
 16 830 370 44	role=staticText label=Amoxicillin, 500 mg
 342 830 44 44	id=medications.archived.restore.old role=button label=Restore Amoxicillin actionable=True
-16 -712 193 41	text=Medications
-16 -712 193 41	text=Medications lines=1
-16 -644 370 15	text=Active medications lines=1
-32 -602 290 20	text=Lisinopril 10 mg lines=1
-40 -553 89 14	text=Blood pressure lines=1
-32 -523 77 18	text=Last intake lines=1
-261 -523 109 18	text=today, 8:05 AM lines=1
-32 -501 80 18	text=Next intake lines=1
-232 -501 138 18	text=tomorrow, 8:00 AM lines=1
-32 -471 136 18	text=30-day compliance lines=1
-336 -471 34 18	text=93% lines=1
-112 -414 33 18	text=Take lines=1
-285 -414 30 18	text=Skip lines=1
-32 -332 290 20	text=Naproxen 250 mg lines=1
-40 -283 59 14	text=Pain relief lines=1
-136 -282 50 14	text=Overdue lines=1
-32 -252 77 18	text=Last intake lines=1
-231 -252 139 18	text=yesterday, 8:10 PM lines=1
-32 -230 80 18	text=Next intake lines=1
-261 -230 109 18	text=today, 8:00 AM lines=1
-32 -200 136 18	text=30-day compliance lines=1
-336 -200 34 18	text=58% lines=1
-112 -143 33 18	text=Take lines=1
-285 -143 30 18	text=Skip lines=1
-32 -61 290 20	text=Trulicity 1,5 mg lines=1
-40 -12 52 14	text=Diabetes lines=1
-32 18 77 18	text=Last intake lines=1
-208 18 162 18	text=Mon, Nov 23, 9:05 AM lines=1
-32 40 80 18	text=Next intake lines=1
-341 40 29 18	text=Due lines=1
-32 70 136 18	text=30-day compliance lines=1
-326 70 44 18	text=100% lines=1
+16 -740 193 41	text=Medications
+16 -740 193 41	text=Medications lines=1
+16 -672 370 15	text=Active medications lines=1
+32 -630 290 20	text=Lisinopril 10 mg lines=1
+40 -580 89 14	text=Blood pressure lines=1
+32 -550 77 18	text=Last intake lines=1
+261 -550 109 18	text=today, 8:05 AM lines=1
+32 -528 80 18	text=Next intake lines=1
+232 -528 138 18	text=tomorrow, 8:00 AM lines=1
+32 -498 136 18	text=30-day compliance lines=1
+336 -498 34 18	text=93% lines=1
+112 -441 33 18	text=Take lines=1
+285 -441 30 18	text=Skip lines=1
+32 -359 290 20	text=Naproxen 250 mg lines=1
+40 -310 59 14	text=Pain relief lines=1
+136 -310 50 14	text=Overdue lines=1
+32 -279 77 18	text=Last intake lines=1
+231 -279 139 18	text=yesterday, 8:10 PM lines=1
+32 -257 80 18	text=Next intake lines=1
+261 -257 109 18	text=today, 8:00 AM lines=1
+32 -227 136 18	text=30-day compliance lines=1
+336 -227 34 18	text=58% lines=1
+112 -170 33 18	text=Take lines=1
+285 -170 30 18	text=Skip lines=1
+32 -89 290 20	text=Trulicity 1,5 mg lines=1
+40 -39 52 14	text=Diabetes lines=1
+32 -9 77 18	text=Last intake lines=1
+208 -9 162 18	text=Mon, Nov 23, 9:05 AM lines=1
+32 13 80 18	text=Next intake lines=1
+341 13 29 18	text=Due lines=1
+32 43 136 18	text=30-day compliance lines=1
+326 43 44 18	text=100% lines=1
+32 83 136 15	text=For the 10:00 AM dose lines=1
 112 127 33 18	text=Take lines=1
 285 127 30 18	text=Skip lines=1
 32 209 290 20	text=Ibuprofen 400 mg lines=1
@@ -85,22 +86,22 @@
 16 835 76 18	text=Amoxicillin lines=1
 16 855 44 14	text=500 mg lines=1
 # germanLargestFont
-16 -2127 259 49	role=staticText label=Medikamente heading=True
-258 -2070 64 64	id=medications.header.customizeButton role=button label=Anpassen actionable=True
-322 -2070 64 64	id=medications.header.addButton role=button label=Medikament hinzufügen actionable=True
-16 -1982 370 30	role=staticText label=Aktive Medikamente heading=True
-16 -1944 370 509	id=medications.card.lis role=button label=Lisinopril 10 mg. Blutdrucksenker. 08:00. 30-Tage-Therapietreue: 93 Prozent, Letzte Einnahme: heute, 08:05, Nächste Einnahme: morgen, 08:00 actionable=True heading=True actions=['Mit abweichender Dosis erfassen…']
-32 -1639 338 77	id=medications.card.compliance.lis role=button label=30-Tage-Therapietreue: 93 Prozent actionable=True
-32 -1547 338 44	role=button label=Einnehmen, Lisinopril 10 mg actionable=True
-32 -1495 338 44	role=button label=Überspringen, Lisinopril 10 mg actionable=True
-16 -1419 370 510	id=medications.card.nap role=button label=Naproxen 250 mg. Schmerzmittel. Überfällig. 08:00, 20:00. 30-Tage-Therapietreue: 58 Prozent, Letzte Einnahme: gestern, 20:10, Nächste Einnahme: heute, 08:00 actionable=True heading=True actions=['Mit abweichender Dosis erfassen…']
-32 -1113 338 77	id=medications.card.compliance.nap role=button label=30-Tage-Therapietreue: 58 Prozent actionable=True
-32 -1021 338 44	role=button label=Einnehmen, Naproxen 250 mg actionable=True
-32 -969 338 44	role=button label=Überspringen, Naproxen 250 mg actionable=True
-16 -893 370 509	id=medications.card.tru role=button label=Trulicity 1,5 mg. Diabetes. 10:00. 30-Tage-Therapietreue: 100 Prozent, Letzte Einnahme: Mo., 23. Nov., 09:05, Nächste Einnahme: Fällig actionable=True heading=True actions=['Mit abweichender Dosis erfassen…']
-32 -588 338 77	id=medications.card.compliance.tru role=button label=30-Tage-Therapietreue: 100 Prozent actionable=True
-32 -495 338 44	role=button label=Einnehmen, Trulicity 1,5 mg actionable=True
-32 -443 338 44	role=button label=Überspringen, Trulicity 1,5 mg actionable=True
+16 -2169 259 49	role=staticText label=Medikamente heading=True
+258 -2111 64 64	id=medications.header.customizeButton role=button label=Anpassen actionable=True
+322 -2111 64 64	id=medications.header.addButton role=button label=Medikament hinzufügen actionable=True
+16 -2023 370 30	role=staticText label=Aktive Medikamente heading=True
+16 -1986 370 509	id=medications.card.lis role=button label=Lisinopril 10 mg. Blutdrucksenker. 08:00. 30-Tage-Therapietreue: 93 Prozent, Letzte Einnahme: heute, 08:05, Nächste Einnahme: morgen, 08:00 actionable=True heading=True actions=['Mit abweichender Dosis erfassen…']
+32 -1681 338 77	id=medications.card.compliance.lis role=button label=30-Tage-Therapietreue: 93 Prozent actionable=True
+32 -1588 338 44	role=button label=Einnehmen, Lisinopril 10 mg actionable=True
+32 -1536 338 44	role=button label=Überspringen, Lisinopril 10 mg actionable=True
+16 -1460 370 510	id=medications.card.nap role=button label=Naproxen 250 mg. Schmerzmittel. Überfällig. 08:00, 20:00. 30-Tage-Therapietreue: 58 Prozent, Letzte Einnahme: gestern, 20:10, Nächste Einnahme: heute, 08:00 actionable=True heading=True actions=['Mit abweichender Dosis erfassen…']
+32 -1155 338 77	id=medications.card.compliance.nap role=button label=30-Tage-Therapietreue: 58 Prozent actionable=True
+32 -1062 338 44	role=button label=Einnehmen, Naproxen 250 mg, Für die Dosis um 08:00 actionable=True
+32 -1010 338 44	role=button label=Überspringen, Naproxen 250 mg, Für die Dosis um 08:00 actionable=True
+16 -934 370 551	id=medications.card.tru role=button label=Trulicity 1,5 mg. Diabetes. 10:00. 30-Tage-Therapietreue: 100 Prozent, Letzte Einnahme: Mo., 23. Nov., 09:05, Nächste Einnahme: Fällig actionable=True heading=True actions=['Mit abweichender Dosis erfassen…']
+32 -630 338 77	id=medications.card.compliance.tru role=button label=30-Tage-Therapietreue: 100 Prozent actionable=True
+32 -495 338 44	role=button label=Einnehmen, Trulicity 1,5 mg, Für die Dosis um 10:00 actionable=True
+32 -443 338 44	role=button label=Überspringen, Trulicity 1,5 mg, Für die Dosis um 10:00 actionable=True
 16 -367 370 261	id=medications.card.ibu role=button label=Ibuprofen 400 mg, Letzte Einnahme: noch keine erfasst actionable=True heading=True actions=['Mit abweichender Dosis erfassen…']
 32 -182 338 0	id=medications.card.compliance.ibu role=button actionable=True
 32 -166 338 44	role=button label=Einnehmen, Ibuprofen 400 mg actionable=True
@@ -116,42 +117,43 @@
 16 683 370 44	role=button label=Liste zuklappen actionable=True
 16 743 370 131	role=staticText label=Amoxicillin, 500 mg
 16 810 64 64	id=medications.archived.restore.old role=button label=Amoxicillin wiederherstellen actionable=True
-16 -2127 259 49	text=Medikamente
-16 -2127 259 49	text=Medikamente lines=1
-16 -1982 370 30	text=Aktive Medikamente lines=1
-32 -1928 203 35	text=Lisinopril 10 mg lines=1
-40 -1833 179 29	text=Blutdrucksenker lines=1
-32 -1789 200 32	text=Letzte Einnahme lines=1
-32 -1754 159 32	text=heute, 08:05 lines=1
-32 -1718 225 32	text=Nächste Einnahme lines=1
-32 -1684 183 32	text=morgen, 08:00 lines=1
-32 -1639 278 32	text=30-Tage-Therapietreue lines=1
-32 -1605 63 32	text=93 % lines=1
-156 -1541 131 32	text=Einnehmen
-156 -1541 131 32	text=Einnehmen lines=1
-141 -1489 158 32	text=Überspringen
-141 -1489 158 32	text=Überspringen lines=1
-32 -1403 233 35	text=Naproxen 250 mg lines=1
-40 -1308 158 29	text=Schmerzmittel lines=1
-248 -1307 106 29	text=Überfällig lines=1
-32 -1263 200 32	text=Letzte Einnahme lines=1
-32 -1228 183 32	text=gestern, 20:10 lines=1
-32 -1192 225 32	text=Nächste Einnahme lines=1
-32 -1158 159 32	text=heute, 08:00 lines=1
-32 -1113 278 32	text=30-Tage-Therapietreue lines=1
-32 -1079 63 32	text=58 % lines=1
-156 -1015 131 32	text=Einnehmen
-156 -1015 131 32	text=Einnehmen lines=1
-141 -963 158 32	text=Überspringen
-141 -963 158 32	text=Überspringen lines=1
-32 -877 197 35	text=Trulicity 1,5 mg lines=1
-40 -782 96 29	text=Diabetes lines=1
-32 -737 200 32	text=Letzte Einnahme lines=1
-32 -703 249 32	text=Mo., 23. Nov., 09:05 lines=1
-32 -667 225 32	text=Nächste Einnahme lines=1
-32 -632 65 32	text=Fällig lines=1
-32 -588 278 32	text=30-Tage-Therapietreue lines=1
-32 -554 80 32	text=100 % lines=1
+16 -2169 259 49	text=Medikamente
+16 -2169 259 49	text=Medikamente lines=1
+16 -2023 370 30	text=Aktive Medikamente lines=1
+32 -1970 203 35	text=Lisinopril 10 mg lines=1
+40 -1875 179 29	text=Blutdrucksenker lines=1
+32 -1830 200 32	text=Letzte Einnahme lines=1
+32 -1796 159 32	text=heute, 08:05 lines=1
+32 -1760 225 32	text=Nächste Einnahme lines=1
+32 -1725 183 32	text=morgen, 08:00 lines=1
+32 -1681 278 32	text=30-Tage-Therapietreue lines=1
+32 -1647 63 32	text=93 % lines=1
+156 -1582 131 32	text=Einnehmen
+156 -1582 131 32	text=Einnehmen lines=1
+141 -1530 158 32	text=Überspringen
+141 -1530 158 32	text=Überspringen lines=1
+32 -1444 233 35	text=Naproxen 250 mg lines=1
+40 -1350 158 29	text=Schmerzmittel lines=1
+248 -1349 106 29	text=Überfällig lines=1
+32 -1304 200 32	text=Letzte Einnahme lines=1
+32 -1270 183 32	text=gestern, 20:10 lines=1
+32 -1234 225 32	text=Nächste Einnahme lines=1
+32 -1199 159 32	text=heute, 08:00 lines=1
+32 -1155 278 32	text=30-Tage-Therapietreue lines=1
+32 -1121 63 32	text=58 % lines=1
+156 -1056 131 32	text=Einnehmen
+156 -1056 131 32	text=Einnehmen lines=1
+141 -1004 158 32	text=Überspringen
+141 -1004 158 32	text=Überspringen lines=1
+32 -918 197 35	text=Trulicity 1,5 mg lines=1
+40 -824 96 29	text=Diabetes lines=1
+32 -779 200 32	text=Letzte Einnahme lines=1
+32 -745 249 32	text=Mo., 23. Nov., 09:05 lines=1
+32 -708 225 32	text=Nächste Einnahme lines=1
+32 -674 65 32	text=Fällig lines=1
+32 -630 278 32	text=30-Tage-Therapietreue lines=1
+32 -595 80 32	text=100 % lines=1
+32 -541 246 30	text=Für die Dosis um 10:00 lines=1
 156 -489 131 32	text=Einnehmen
 156 -489 131 32	text=Einnehmen lines=1
 141 -437 158 32	text=Überspringen
@@ -178,22 +180,22 @@
 16 743 130 32	text=Amoxicillin lines=1
 16 777 82 29	text=500 mg lines=1
 # germanLight
-16 -728 214 41	role=staticText label=Medikamente heading=True
-298 -728 44 44	id=medications.header.customizeButton role=button label=Anpassen actionable=True
-342 -728 44 44	id=medications.header.addButton role=button label=Medikament hinzufügen actionable=True
-16 -660 370 15	role=staticText label=Aktive Medikamente heading=True
-16 -637 370 254	id=medications.card.lis role=button label=Lisinopril 10 mg. Blutdrucksenker. 08:00. 30-Tage-Therapietreue: 93 Prozent, Letzte Einnahme: heute, 08:05, Nächste Einnahme: morgen, 08:00 actionable=True heading=True actions=['Mit abweichender Dosis erfassen…']
-32 -487 338 28	id=medications.card.compliance.lis role=button label=30-Tage-Therapietreue: 93 Prozent actionable=True
-32 -443 165 44	role=button label=Einnehmen, Lisinopril 10 mg actionable=True
-205 -443 165 44	role=button label=Überspringen, Lisinopril 10 mg actionable=True
-16 -367 370 255	id=medications.card.nap role=button label=Naproxen 250 mg. Schmerzmittel. Überfällig. 08:00, 20:00. 30-Tage-Therapietreue: 58 Prozent, Letzte Einnahme: gestern, 20:10, Nächste Einnahme: heute, 08:00 actionable=True heading=True actions=['Mit abweichender Dosis erfassen…']
-32 -216 338 28	id=medications.card.compliance.nap role=button label=30-Tage-Therapietreue: 58 Prozent actionable=True
-32 -172 165 44	role=button label=Einnehmen, Naproxen 250 mg actionable=True
-205 -172 165 44	role=button label=Überspringen, Naproxen 250 mg actionable=True
-16 -96 370 254	id=medications.card.tru role=button label=Trulicity 1,5 mg. Diabetes. 10:00. 30-Tage-Therapietreue: 100 Prozent, Letzte Einnahme: Mo., 23. Nov., 09:05, Nächste Einnahme: Fällig actionable=True heading=True actions=['Mit abweichender Dosis erfassen…']
-32 54 338 28	id=medications.card.compliance.tru role=button label=30-Tage-Therapietreue: 100 Prozent actionable=True
-32 98 165 44	role=button label=Einnehmen, Trulicity 1,5 mg actionable=True
-205 98 165 44	role=button label=Überspringen, Trulicity 1,5 mg actionable=True
+16 -756 214 41	role=staticText label=Medikamente heading=True
+298 -756 44 44	id=medications.header.customizeButton role=button label=Anpassen actionable=True
+342 -756 44 44	id=medications.header.addButton role=button label=Medikament hinzufügen actionable=True
+16 -688 370 15	role=staticText label=Aktive Medikamente heading=True
+16 -664 370 254	id=medications.card.lis role=button label=Lisinopril 10 mg. Blutdrucksenker. 08:00. 30-Tage-Therapietreue: 93 Prozent, Letzte Einnahme: heute, 08:05, Nächste Einnahme: morgen, 08:00 actionable=True heading=True actions=['Mit abweichender Dosis erfassen…']
+32 -514 338 28	id=medications.card.compliance.lis role=button label=30-Tage-Therapietreue: 93 Prozent actionable=True
+32 -470 165 44	role=button label=Einnehmen, Lisinopril 10 mg actionable=True
+205 -470 165 44	role=button label=Überspringen, Lisinopril 10 mg actionable=True
+16 -394 370 255	id=medications.card.nap role=button label=Naproxen 250 mg. Schmerzmittel. Überfällig. 08:00, 20:00. 30-Tage-Therapietreue: 58 Prozent, Letzte Einnahme: gestern, 20:10, Nächste Einnahme: heute, 08:00 actionable=True heading=True actions=['Mit abweichender Dosis erfassen…']
+32 -243 338 28	id=medications.card.compliance.nap role=button label=30-Tage-Therapietreue: 58 Prozent actionable=True
+32 -199 165 44	role=button label=Einnehmen, Naproxen 250 mg, Für die Dosis um 08:00 actionable=True
+205 -199 165 44	role=button label=Überspringen, Naproxen 250 mg, Für die Dosis um 08:00 actionable=True
+16 -123 370 282	id=medications.card.tru role=button label=Trulicity 1,5 mg. Diabetes. 10:00. 30-Tage-Therapietreue: 100 Prozent, Letzte Einnahme: Mo., 23. Nov., 09:05, Nächste Einnahme: Fällig actionable=True heading=True actions=['Mit abweichender Dosis erfassen…']
+32 27 338 28	id=medications.card.compliance.tru role=button label=30-Tage-Therapietreue: 100 Prozent actionable=True
+32 98 165 44	role=button label=Einnehmen, Trulicity 1,5 mg, Für die Dosis um 10:00 actionable=True
+205 98 165 44	role=button label=Überspringen, Trulicity 1,5 mg, Für die Dosis um 10:00 actionable=True
 16 174 370 170	id=medications.card.ibu role=button label=Ibuprofen 400 mg, Letzte Einnahme: noch keine erfasst actionable=True heading=True actions=['Mit abweichender Dosis erfassen…']
 32 268 338 0	id=medications.card.compliance.ibu role=button actionable=True
 32 284 338 44	role=button label=Einnehmen, Ibuprofen 400 mg actionable=True
@@ -209,38 +211,39 @@
 16 770 370 44	role=button label=Liste zuklappen actionable=True
 16 830 370 44	role=staticText label=Amoxicillin, 500 mg
 342 830 44 44	id=medications.archived.restore.old role=button label=Amoxicillin wiederherstellen actionable=True
-16 -728 214 41	text=Medikamente
-16 -728 214 41	text=Medikamente lines=1
-16 -660 370 15	text=Aktive Medikamente lines=1
-32 -618 290 20	text=Lisinopril 10 mg lines=1
-40 -569 97 14	text=Blutdrucksenker lines=1
-32 -539 117 18	text=Letzte Einnahme lines=1
-277 -539 93 18	text=heute, 08:05 lines=1
-32 -517 131 18	text=Nächste Einnahme lines=1
-263 -517 107 18	text=morgen, 08:00 lines=1
-32 -487 164 18	text=30-Tage-Therapietreue lines=1
-333 -487 37 18	text=93 % lines=1
-90 -430 77 18	text=Einnehmen lines=1
-253 -430 94 18	text=Überspringen lines=1
-32 -348 290 20	text=Naproxen 250 mg lines=1
-40 -299 85 14	text=Schmerzmittel lines=1
-162 -298 58 14	text=Überfällig lines=1
-32 -268 117 18	text=Letzte Einnahme lines=1
-263 -268 107 18	text=gestern, 20:10 lines=1
-32 -246 131 18	text=Nächste Einnahme lines=1
-277 -246 93 18	text=heute, 08:00 lines=1
-32 -216 164 18	text=30-Tage-Therapietreue lines=1
-333 -216 37 18	text=58 % lines=1
-90 -159 77 18	text=Einnehmen lines=1
-253 -159 94 18	text=Überspringen lines=1
-32 -77 290 20	text=Trulicity 1,5 mg lines=1
-40 -28 52 14	text=Diabetes lines=1
-32 2 117 18	text=Letzte Einnahme lines=1
-221 2 149 18	text=Mo., 23. Nov., 09:05 lines=1
-32 24 131 18	text=Nächste Einnahme lines=1
-332 24 38 18	text=Fällig lines=1
-32 54 164 18	text=30-Tage-Therapietreue lines=1
-324 54 46 18	text=100 % lines=1
+16 -756 214 41	text=Medikamente
+16 -756 214 41	text=Medikamente lines=1
+16 -688 370 15	text=Aktive Medikamente lines=1
+32 -646 290 20	text=Lisinopril 10 mg lines=1
+40 -596 97 14	text=Blutdrucksenker lines=1
+32 -566 117 18	text=Letzte Einnahme lines=1
+277 -566 93 18	text=heute, 08:05 lines=1
+32 -544 131 18	text=Nächste Einnahme lines=1
+263 -544 107 18	text=morgen, 08:00 lines=1
+32 -514 164 18	text=30-Tage-Therapietreue lines=1
+333 -514 37 18	text=93 % lines=1
+90 -457 77 18	text=Einnehmen lines=1
+253 -457 94 18	text=Überspringen lines=1
+32 -375 290 20	text=Naproxen 250 mg lines=1
+40 -326 85 14	text=Schmerzmittel lines=1
+162 -326 58 14	text=Überfällig lines=1
+32 -295 117 18	text=Letzte Einnahme lines=1
+263 -295 107 18	text=gestern, 20:10 lines=1
+32 -273 131 18	text=Nächste Einnahme lines=1
+277 -273 93 18	text=heute, 08:00 lines=1
+32 -243 164 18	text=30-Tage-Therapietreue lines=1
+333 -243 37 18	text=58 % lines=1
+90 -186 77 18	text=Einnehmen lines=1
+253 -186 94 18	text=Überspringen lines=1
+32 -105 290 20	text=Trulicity 1,5 mg lines=1
+40 -55 52 14	text=Diabetes lines=1
+32 -25 117 18	text=Letzte Einnahme lines=1
+221 -25 149 18	text=Mo., 23. Nov., 09:05 lines=1
+32 -3 131 18	text=Nächste Einnahme lines=1
+332 -3 38 18	text=Fällig lines=1
+32 27 164 18	text=30-Tage-Therapietreue lines=1
+324 27 46 18	text=100 % lines=1
+32 67 138 15	text=Für die Dosis um 10:00 lines=1
 90 111 77 18	text=Einnehmen lines=1
 253 111 94 18	text=Überspringen lines=1
 32 193 290 20	text=Ibuprofen 400 mg lines=1
@@ -264,22 +267,22 @@
 16 835 76 18	text=Amoxicillin lines=1
 16 855 44 14	text=500 mg lines=1
 # koreanLight
-16 -795 63 50	role=staticText label=복약 heading=True
-298 -795 44 44	id=medications.header.customizeButton role=button label=사용자화 actionable=True
-342 -795 44 44	id=medications.header.addButton role=button label=약 추가 actionable=True
-16 -721 370 19	role=staticText label=복용 중인 약 heading=True
-16 -694 370 270	id=medications.card.lis role=button label=Lisinopril 10 mg. 혈압. 오전 8:00. 30일 복약 순응도: 93퍼센트, 마지막 복용: 오늘, 오전 8:05, 다음 복용: 내일, 오전 8:00 actionable=True heading=True actions=['다른 용량으로 기록…']
-32 -532 338 32	id=medications.card.compliance.lis role=button label=30일 복약 순응도: 93퍼센트 actionable=True
-32 -484 165 44	role=button label=복용, Lisinopril 10 mg actionable=True
-205 -484 165 44	role=button label=건너뛰기, Lisinopril 10 mg actionable=True
-16 -408 370 271	id=medications.card.nap role=button label=Naproxen 250 mg. 진통. 시간 지남. 오전 8:00, 오후 8:00. 30일 복약 순응도: 58퍼센트, 마지막 복용: 어제, 오후 8:10, 다음 복용: 오늘, 오전 8:00 actionable=True heading=True actions=['다른 용량으로 기록…']
-32 -245 338 32	id=medications.card.compliance.nap role=button label=30일 복약 순응도: 58퍼센트 actionable=True
-32 -197 165 44	role=button label=복용, Naproxen 250 mg actionable=True
-205 -197 165 44	role=button label=건너뛰기, Naproxen 250 mg actionable=True
-16 -121 370 270	id=medications.card.tru role=button label=Trulicity 1,5 mg. 당뇨. 오전 10:00. 30일 복약 순응도: 100퍼센트, 마지막 복용: 11월 23일 (월), 오전 9:05, 다음 복용: 복용 시간 actionable=True heading=True actions=['다른 용량으로 기록…']
-32 41 338 32	id=medications.card.compliance.tru role=button label=30일 복약 순응도: 100퍼센트 actionable=True
-32 89 165 44	role=button label=복용, Trulicity 1,5 mg actionable=True
-205 89 165 44	role=button label=건너뛰기, Trulicity 1,5 mg actionable=True
+16 -826 63 50	role=staticText label=복약 heading=True
+298 -826 44 44	id=medications.header.customizeButton role=button label=사용자화 actionable=True
+342 -826 44 44	id=medications.header.addButton role=button label=약 추가 actionable=True
+16 -752 370 19	role=staticText label=복용 중인 약 heading=True
+16 -725 370 270	id=medications.card.lis role=button label=Lisinopril 10 mg. 혈압. 오전 8:00. 30일 복약 순응도: 93퍼센트, 마지막 복용: 오늘, 오전 8:05, 다음 복용: 내일, 오전 8:00 actionable=True heading=True actions=['다른 용량으로 기록…']
+32 -563 338 32	id=medications.card.compliance.lis role=button label=30일 복약 순응도: 93퍼센트 actionable=True
+32 -515 165 44	role=button label=복용, Lisinopril 10 mg actionable=True
+205 -515 165 44	role=button label=건너뛰기, Lisinopril 10 mg actionable=True
+16 -439 370 271	id=medications.card.nap role=button label=Naproxen 250 mg. 진통. 시간 지남. 오전 8:00, 오후 8:00. 30일 복약 순응도: 58퍼센트, 마지막 복용: 어제, 오후 8:10, 다음 복용: 오늘, 오전 8:00 actionable=True heading=True actions=['다른 용량으로 기록…']
+32 -276 338 32	id=medications.card.compliance.nap role=button label=30일 복약 순응도: 58퍼센트 actionable=True
+32 -228 165 44	role=button label=복용, Naproxen 250 mg, 오전 8:00 복용분 actionable=True
+205 -228 165 44	role=button label=건너뛰기, Naproxen 250 mg, 오전 8:00 복용분 actionable=True
+16 -152 370 301	id=medications.card.tru role=button label=Trulicity 1,5 mg. 당뇨. 오전 10:00. 30일 복약 순응도: 100퍼센트, 마지막 복용: 11월 23일 (월), 오전 9:05, 다음 복용: 복용 시간 actionable=True heading=True actions=['다른 용량으로 기록…']
+32 10 338 32	id=medications.card.compliance.tru role=button label=30일 복약 순응도: 100퍼센트 actionable=True
+32 89 165 44	role=button label=복용, Trulicity 1,5 mg, 오전 10:00 복용분 actionable=True
+205 89 165 44	role=button label=건너뛰기, Trulicity 1,5 mg, 오전 10:00 복용분 actionable=True
 16 165 370 174	id=medications.card.ibu role=button label=Ibuprofen 400 mg, 마지막 복용: 아직 기록 없음 actionable=True heading=True actions=['다른 용량으로 기록…']
 32 263 338 0	id=medications.card.compliance.ibu role=button actionable=True
 32 279 338 44	role=button label=복용, Ibuprofen 400 mg actionable=True
@@ -295,38 +298,39 @@
 16 770 370 44	role=button label=목록 접기 actionable=True
 16 830 370 44	role=staticText label=Amoxicillin, 500 mg
 342 830 44 44	id=medications.archived.restore.old role=button label=Amoxicillin 복원 actionable=True
-16 -795 63 50	text=복약
-16 -795 63 50	text=복약 lines=1
-16 -721 370 19	text=복용 중인 약 lines=1
-32 -676 290 20	text=Lisinopril 10 mg lines=1
-40 -626 23 18	text=혈압 lines=1
-32 -592 73 22	text=마지막 복용 lines=1
-269 -592 101 22	text=오늘, 오전 8:05 lines=1
-32 -566 59 22	text=다음 복용 lines=1
-269 -566 101 22	text=내일, 오전 8:00 lines=1
-32 -532 109 22	text=30일 복약 순응도 lines=1
-336 -529 34 18	text=93% lines=1
-114 -473 28 22	text=복용 lines=1
-273 -473 55 22	text=건너뛰기 lines=1
-32 -390 290 20	text=Naproxen 250 mg lines=1
-40 -340 23 18	text=진통 lines=1
-100 -339 49 18	text=시간 지남 lines=1
-32 -305 73 22	text=마지막 복용 lines=1
-269 -305 101 22	text=어제, 오후 8:10 lines=1
-32 -279 59 22	text=다음 복용 lines=1
-269 -279 101 22	text=오늘, 오전 8:00 lines=1
-32 -245 109 22	text=30일 복약 순응도 lines=1
-336 -242 34 18	text=58% lines=1
-114 -186 28 22	text=복용 lines=1
-273 -186 55 22	text=건너뛰기 lines=1
-32 -103 290 20	text=Trulicity 1,5 mg lines=1
-40 -53 23 18	text=당뇨 lines=1
-32 -19 73 22	text=마지막 복용 lines=1
-198 -19 172 22	text=11월 23일 (월), 오전 9:05 lines=1
-32 7 59 22	text=다음 복용 lines=1
-310 7 60 22	text=복용 시간 lines=1
-32 41 109 22	text=30일 복약 순응도 lines=1
-326 44 44 18	text=100% lines=1
+16 -826 63 50	text=복약
+16 -826 63 50	text=복약 lines=1
+16 -752 370 19	text=복용 중인 약 lines=1
+32 -707 290 20	text=Lisinopril 10 mg lines=1
+40 -657 23 18	text=혈압 lines=1
+32 -623 73 22	text=마지막 복용 lines=1
+269 -623 101 22	text=오늘, 오전 8:05 lines=1
+32 -597 59 22	text=다음 복용 lines=1
+269 -597 101 22	text=내일, 오전 8:00 lines=1
+32 -563 109 22	text=30일 복약 순응도 lines=1
+336 -560 34 18	text=93% lines=1
+114 -504 28 22	text=복용 lines=1
+273 -504 55 22	text=건너뛰기 lines=1
+32 -421 290 20	text=Naproxen 250 mg lines=1
+40 -371 23 18	text=진통 lines=1
+100 -370 49 18	text=시간 지남 lines=1
+32 -336 73 22	text=마지막 복용 lines=1
+269 -336 101 22	text=어제, 오후 8:10 lines=1
+32 -310 59 22	text=다음 복용 lines=1
+269 -310 101 22	text=오늘, 오전 8:00 lines=1
+32 -276 109 22	text=30일 복약 순응도 lines=1
+336 -273 34 18	text=58% lines=1
+114 -217 28 22	text=복용 lines=1
+273 -217 55 22	text=건너뛰기 lines=1
+32 -134 290 20	text=Trulicity 1,5 mg lines=1
+40 -84 23 18	text=당뇨 lines=1
+32 -50 73 22	text=마지막 복용 lines=1
+198 -50 172 22	text=11월 23일 (월), 오전 9:05 lines=1
+32 -24 59 22	text=다음 복용 lines=1
+310 -24 60 22	text=복용 시간 lines=1
+32 10 109 22	text=30일 복약 순응도 lines=1
+326 13 44 18	text=100% lines=1
+32 54 102 19	text=오전 10:00 복용분 lines=1
 114 100 28 22	text=복용 lines=1
 273 100 55 22	text=건너뛰기 lines=1
 32 183 290 20	text=Ibuprofen 400 mg lines=1

@@ -18,6 +18,7 @@ import dev.healthlog.android.services.AuthenticatedSessionLeaseRegistry
 import dev.healthlog.android.util.HLClock
 import dev.healthlog.android.util.HLError
 import dev.healthlog.android.util.StoreEffectDiagnostics
+import dev.healthlog.android.util.addingTimeInterval
 import dev.healthlog.android.util.trimmingWhitespacesAndNewlines
 import java.time.Instant
 import java.time.ZoneId
@@ -46,9 +47,21 @@ class DashboardStore(
     var error: HLError? by mutableStateOf(null)
         private set
     var isShowingStaleCache by mutableStateOf(false)
-        private set
+        internal set
     var lastUpdatedAt: Instant? by mutableStateOf(null)
-        private set
+        internal set
+
+    /** When the shown summary was stored, null for one that is current. */
+    var summaryStoredAt: Instant? by mutableStateOf(null)
+        internal set
+
+    /** The same for the readings behind the tiles. */
+    var readingsStoredAt: Instant? by mutableStateOf(null)
+        internal set
+
+    /** The shown summary is one of an earlier day: it has the tiles and nothing that speaks of today. */
+    var showsEarlierDay by mutableStateOf(false)
+        internal set
 
     /** Filled by [refreshMetricStates]. Until then the summary alone says what a tile has. */
     var metricStates: Map<MetricKind, MetricDataState> by mutableStateOf(emptyMap())
@@ -75,7 +88,7 @@ class DashboardStore(
 
     data class TileNames(val title: String, val unit: String)
 
-    internal val dashboardSummaryKey: CacheKey
+    internal val dashboardSummaryKey: CacheKey.DashboardSummary
         get() = CacheKey.DashboardSummary(day = MedicationDayKey.string(timeZone = profileTimeZoneProvider()))
 
     /** Who is signed in when some work begins. Null: nobody, and the work does not start. */
@@ -113,16 +126,19 @@ class DashboardStore(
                 is SWRState.Empty -> {
                     isLoading = true
                     error = null
+                    // Without a network the request waits for one. The page does not.
+                    if (!swr.isOnline() && showEarlierDay(swr, sessionLease)) isLoading = false
                 }
                 is SWRState.Cached -> {
-                    assignSummaryIfChanged(state.value)
-                    lastUpdatedAt = HLClock.now()
+                    showStored(state.value, storedAt = HLClock.now().addingTimeInterval(-state.age))
                     isShowingStaleCache = true
                     isLoading = false
                 }
                 is SWRState.Fresh -> {
                     assignSummaryIfChanged(state.value)
                     lastUpdatedAt = HLClock.now()
+                    summaryStoredAt = null
+                    showsEarlierDay = false
                     isShowingStaleCache = false
                     isLoading = false
                     error = null
@@ -134,7 +150,11 @@ class DashboardStore(
                     }
                     if (!state.error.isUnanswered) {
                         summary = null
+                        summaryStoredAt = null
+                        showsEarlierDay = false
                         isShowingStaleCache = false
+                    } else if (state.lastKnown == null) {
+                        showEarlierDay(swr, sessionLease)
                     }
                     isLoading = false
                     error = state.error
@@ -144,7 +164,7 @@ class DashboardStore(
     }
 
     /** The same answer draws nothing anew, so the page keeps its place. */
-    private fun assignSummaryIfChanged(value: DashboardSummary) {
+    internal fun assignSummaryIfChanged(value: DashboardSummary) {
         val merged = withSynthesisedTiles(value)
         if (summary != merged) summary = merged
     }
@@ -177,6 +197,9 @@ class DashboardStore(
         error = null
         isLoading = false
         lastUpdatedAt = null
+        summaryStoredAt = null
+        readingsStoredAt = null
+        showsEarlierDay = false
         isShowingStaleCache = false
         fanOutSettledAt = null
         scheduledPolicyTickAt = null

@@ -37,8 +37,10 @@ import dev.healthlog.android.designsystem.IcuFormats
 import dev.healthlog.android.designsystem.LocalHLDrawsBlur
 import dev.healthlog.android.designsystem.ResourceCatalogue
 import dev.healthlog.android.util.HLClock
+import dev.healthlog.android.util.InMemoryUserDefaults
 import dev.healthlog.android.util.LocaleFormats
 import dev.healthlog.android.util.Localized
+import dev.healthlog.android.util.ProfileTimeZoneBox
 import java.io.File
 import java.time.Instant
 import java.time.ZoneId
@@ -260,6 +262,14 @@ private class Phone(private val variant: CaptureVariant, private val size: IntSi
     private val zone = TimeZone.getDefault()
     private val formats = LocaleFormats.current
     private val catalogue = Localized.catalogue
+    private val account = ProfileTimeZoneBox.shared
+
+    // Not in before(): a class derived from ScreenCapture builds its world first. An account that has named no zone
+    // takes the one of the machine, and keeps it for every capture after it.
+    init {
+        TimeZone.setDefault(TimeZone.getTimeZone(ScreenCapture.ZONE))
+        ProfileTimeZoneBox.shared = ProfileTimeZoneBox(InMemoryUserDefaults())
+    }
 
     override fun before() {
         RuntimeEnvironment.setQualifiers(variant.qualifiers(size))
@@ -282,6 +292,7 @@ private class Phone(private val variant: CaptureVariant, private val size: IntSi
         LocaleFormats.current = formats
         Localized.catalogue = catalogue
         TimeZone.setDefault(zone)
+        ProfileTimeZoneBox.shared = account
         HLClock.release()
     }
 }

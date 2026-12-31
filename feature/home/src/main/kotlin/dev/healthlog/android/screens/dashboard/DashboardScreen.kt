@@ -106,6 +106,7 @@ fun DashboardScreen(
                     TodayTopHost(container, doors, onShowIntakes = { showsIntakes = true })
                     // Only when the watch has reported some.
                     rhythmEventsSummary(area.rhythmEventsStore)?.let { RhythmEventsTile(it, onOpen = doors.openRhythmEvents) }
+                    StoredValuesLine(store, isOnline = container.backendAvailability.isOnline)
                     DashboardMetricsLead(container, onShowIntakes = { showsIntakes = true })
                     DashboardMetricsHost(container, doors, onTap = openDetail)
                     DashboardSyncFooterHost(store)

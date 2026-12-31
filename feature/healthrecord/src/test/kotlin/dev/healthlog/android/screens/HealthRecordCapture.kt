@@ -6,6 +6,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.semantics.SemanticsActions
 import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.assertIsEnabled
+import androidx.compose.ui.test.isDisplayed
 import androidx.compose.ui.test.junit4.ComposeContentTestRule
 import androidx.compose.ui.test.onAllNodesWithContentDescription
 import androidx.compose.ui.test.onAllNodesWithTag
@@ -85,11 +86,16 @@ internal fun ComposeContentTestRule.press(tag: String) {
     waitForIdle()
 }
 
+/** Until it stands there: an answer that comes after [settle] pushes the row out again. */
 internal fun ComposeContentTestRule.show(tag: String) {
     waitForTag(tag)
-    settle()
-    onAllNodesWithTag(tag).onFirst().performScrollTo()
-    waitForIdle()
+    waitFor {
+        settle()
+        val row = onAllNodesWithTag(tag).onFirst()
+        row.performScrollTo()
+        settle()
+        row.isDisplayed()
+    }
 }
 
 /** With a finger, on the place where it stands: for a page whose answers have all come. Each page has one of these. */
@@ -109,11 +115,16 @@ internal fun ComposeContentTestRule.tap(tag: String) {
     waitForIdle()
 }
 
+/** As [show]. */
 internal fun ComposeContentTestRule.scrollToText(text: String) {
     waitForText(text)
-    settle()
-    onAllNodesWithText(text, substring = true).onFirst().performScrollTo()
-    waitForIdle()
+    waitFor {
+        settle()
+        val row = onAllNodesWithText(text, substring = true).onFirst()
+        row.performScrollTo()
+        settle()
+        row.isDisplayed()
+    }
 }
 
 /** A page that no row of the record leads to. */

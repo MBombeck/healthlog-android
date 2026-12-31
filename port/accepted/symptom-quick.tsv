@@ -1,10 +1,12 @@
 # englishDark
-32 136 284 98	id=symptoms.edit.symptom role=other
+32 136 305 98	id=symptoms.edit.symptom role=other
 32 136 67 18	role=staticText label=Symptom
 32 162 115 32	id=symptoms.chip.headache role=button label=Kopfschmerz actionable=True
 155 162 73 32	id=symptoms.chip.coughing role=button label=Husten actionable=True
 236 162 80 32	id=symptoms.chip.nausea role=button label=Übelkeit actionable=True
 32 202 92 32	id=symptoms.chip.tired role=button label=Müdigkeit actionable=True
+132 202 56 32	id=symptoms.chip.aura role=button label=Aura actionable=True
+196 202 141 32	id=symptoms.chip.add role=button label=Own symptom actionable=True
 32 250 338 44	id=symptoms.edit.intensity role=other
 32 263 61 18	role=staticText label=Intensity
 298 262 72 20	role=button label=Intensity value=Not set actionable=True
@@ -27,6 +29,8 @@
 167 169 49 18	text=Husten lines=1
 248 169 56 18	text=Übelkeit lines=1
 44 209 68 18	text=Müdigkeit lines=1
+144 209 32 18	text=Aura lines=1
+226 209 99 18	text=Own symptom lines=1
 32 263 61 18	text=Intensity lines=1
 298 262 55 20	text=Not set lines=1
 32 310 209 15	text=Pick several if they came together. lines=1
@@ -41,26 +45,28 @@
 32 548 338 20	text=Anything else? lines=1
 140 74 121 20	text=Log a symptom lines=1
 # germanLargestFont
-32 136 293 129	id=symptoms.edit.symptom role=other
+32 136 293 226	id=symptoms.edit.symptom role=other
 32 136 116 32	role=staticText label=Symptom
 32 176 177 40	id=symptoms.chip.headache role=button label=Kopfschmerz actionable=True
 217 176 108 40	id=symptoms.chip.coughing role=button label=Husten actionable=True
 32 225 120 40	id=symptoms.chip.nausea role=button label=Übelkeit actionable=True
 160 225 139 40	id=symptoms.chip.tired role=button label=Müdigkeit actionable=True
-32 281 338 69	id=symptoms.edit.intensity role=other
-32 281 78 32	role=staticText label=Stärke
-32 317 191 32	role=button label=Stärke value=Nicht gesetzt actionable=True
-32 366 338 64	id=symptoms.edit.severalHint role=staticText label=Wähle mehrere, wenn sie zusammen kamen.
-32 434 338 64	role=staticText label=0 heißt keine, 10 die stärkste vorstellbare.
-32 522 338 79	id=symptoms.edit.when role=other
-32 522 69 32	role=staticText label=Wann
-32 559 200 43	role=button label=30. Nov. 2026 actionable=True
-236 559 86 43	role=button label=10:41 actionable=True
-32 617 338 69	id=symptoms.edit.episode role=other
-32 617 317 32	role=staticText label=Während einer Erkrankung
-32 654 217 32	role=button label=Während einer Erkrankung value=Nicht verknüpft actionable=True
-16 718 370 30	role=staticText label=Notiz heading=True
-32 764 338 72	id=symptoms.edit.note role=textField label=Was war sonst noch? actionable=True
+32 273 79 40	id=symptoms.chip.aura role=button label=Aura actionable=True
+32 321 266 40	id=symptoms.chip.add role=button label=Eigenes Symptom actionable=True
+32 378 338 69	id=symptoms.edit.intensity role=other
+32 378 78 32	role=staticText label=Stärke
+32 414 191 32	role=button label=Stärke value=Nicht gesetzt actionable=True
+32 462 338 64	id=symptoms.edit.severalHint role=staticText label=Wähle mehrere, wenn sie zusammen kamen.
+32 531 338 64	role=staticText label=0 heißt keine, 10 die stärkste vorstellbare.
+32 619 338 79	id=symptoms.edit.when role=other
+32 619 69 32	role=staticText label=Wann
+32 655 200 43	role=button label=30. Nov. 2026 actionable=True
+236 655 86 43	role=button label=10:41 actionable=True
+32 714 338 69	id=symptoms.edit.episode role=other
+32 714 317 32	role=staticText label=Während einer Erkrankung
+32 750 217 32	role=button label=Während einer Erkrankung value=Nicht verknüpft actionable=True
+16 815 370 30	role=staticText label=Notiz heading=True
+32 860 338 72	id=symptoms.edit.note role=textField label=Was war sonst noch? actionable=True
 126 74 149 20	role=staticText label=Symptom erfassen heading=True
 16 62 44 44	id=BackButton role=button label=Zurück actionable=True
 342 62 44 44	id=symptoms.edit.save role=button label=Speichern actionable=True
@@ -69,26 +75,30 @@
 229 180 84 32	text=Husten lines=1
 44 229 96 32	text=Übelkeit lines=1
 172 229 115 32	text=Müdigkeit lines=1
-32 281 78 32	text=Stärke lines=1
-32 317 163 32	text=Nicht gesetzt lines=1
-32 366 338 64	text=Wähle mehrere, wenn sie zusammen kamen. lines=2
-32 434 338 64	text=0 heißt keine, 10 die stärkste vorstellbare. lines=2
-32 522 69 32	text=Wann lines=1
-44 563 176 35	text=30. Nov. 2026 lines=1
-248 563 62 35	text=10:41 lines=1
-32 617 317 32	text=Während einer Erkrankung lines=1
-32 654 189 32	text=Nicht verknüpft lines=1
-16 718 370 30	text=Notiz lines=1
-32 764 338 72	lines=1
-32 783 338 35	text=Was war sonst noch? lines=1
+44 277 55 32	text=Aura lines=1
+75 325 211 32	text=Eigenes Symptom lines=1
+32 378 78 32	text=Stärke lines=1
+32 414 163 32	text=Nicht gesetzt lines=1
+32 462 338 64	text=Wähle mehrere, wenn sie zusammen kamen. lines=2
+32 531 338 64	text=0 heißt keine, 10 die stärkste vorstellbare. lines=2
+32 619 69 32	text=Wann lines=1
+44 659 176 35	text=30. Nov. 2026 lines=1
+248 659 62 35	text=10:41 lines=1
+32 714 317 32	text=Während einer Erkrankung lines=1
+32 750 189 32	text=Nicht verknüpft lines=1
+16 815 370 30	text=Notiz lines=1
+32 860 338 72	lines=1
+32 879 338 35	text=Was war sonst noch? lines=1
 126 74 149 20	text=Symptom erfassen lines=1
 # germanLight
-32 136 284 98	id=symptoms.edit.symptom role=other
+32 136 329 98	id=symptoms.edit.symptom role=other
 32 136 67 18	role=staticText label=Symptom
 32 162 115 32	id=symptoms.chip.headache role=button label=Kopfschmerz actionable=True
 155 162 73 32	id=symptoms.chip.coughing role=button label=Husten actionable=True
 236 162 80 32	id=symptoms.chip.nausea role=button label=Übelkeit actionable=True
 32 202 92 32	id=symptoms.chip.tired role=button label=Müdigkeit actionable=True
+132 202 56 32	id=symptoms.chip.aura role=button label=Aura actionable=True
+196 202 165 32	id=symptoms.chip.add role=button label=Eigenes Symptom actionable=True
 32 250 338 44	id=symptoms.edit.intensity role=other
 32 263 46 18	role=staticText label=Stärke
 253 262 117 20	role=button label=Stärke value=Nicht gesetzt actionable=True
@@ -111,6 +121,8 @@
 167 169 49 18	text=Husten lines=1
 248 169 56 18	text=Übelkeit lines=1
 44 209 68 18	text=Müdigkeit lines=1
+144 209 32 18	text=Aura lines=1
+226 209 123 18	text=Eigenes Symptom lines=1
 32 263 46 18	text=Stärke lines=1
 253 262 101 20	text=Nicht gesetzt lines=1
 32 310 269 15	text=Wähle mehrere, wenn sie zusammen kamen. lines=1
@@ -131,6 +143,8 @@
 155 166 73 32	id=symptoms.chip.coughing role=button label=Husten actionable=True
 236 166 80 32	id=symptoms.chip.nausea role=button label=Übelkeit actionable=True
 32 206 92 32	id=symptoms.chip.tired role=button label=Müdigkeit actionable=True
+132 206 56 32	id=symptoms.chip.aura role=button label=Aura actionable=True
+196 206 119 32	id=symptoms.chip.add role=button label=내 증상 추가 actionable=True
 32 254 338 44	id=symptoms.edit.intensity role=other
 32 265 28 22	role=staticText label=강도
 307 264 63 25	role=button label=강도 value=미설정 actionable=True
@@ -153,6 +167,8 @@
 167 173 49 18	text=Husten lines=1
 248 173 56 18	text=Übelkeit lines=1
 44 213 68 18	text=Müdigkeit lines=1
+144 213 32 18	text=Aura lines=1
+226 211 77 22	text=내 증상 추가 lines=1
 32 265 28 22	text=강도 lines=1
 307 264 47 25	text=미설정 lines=1
 32 314 201 19	text=함께 나타났다면 여러 개를 고르세요. lines=1

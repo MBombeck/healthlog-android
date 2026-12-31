@@ -27,12 +27,12 @@ rest() { # <name of the page>
 
 python3 "$here/drive.py" tap pills || failed=1
 rest medications
-python3 "$here/drive.py" tap sparkles insights.bloodPressure || failed=1
+python3 "$here/drive.py" tap sparkles insights.tabStrip.pill.bloodPressure || failed=1
 rest blood-pressure
 adb shell input swipe 540 1600 540 900 400
 sleep 3
 adb exec-out screencap -p > "$out/release-blood-pressure-scrolled.png"
-adb shell input keyevent KEYCODE_BACK
+# A page of the strip, not one on top of it: Back would leave the app here.
 python3 "$here/drive.py" tap ellipsis || failed=1
 rest more
 

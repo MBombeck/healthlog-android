@@ -127,7 +127,8 @@ class ShellCapture(variant: CaptureVariant) : ScreenCapture(variant) {
             waitUntil(20_000) { onAllNodes(pill).fetchSemanticsNodes().isNotEmpty() }
             onNode(pill).performClick()
             waitUntil(20_000) { onAllNodes(hasTestTag("insights.page.header.title.bloodPressure"), useUnmergedTree = true).fetchSemanticsNodes().isNotEmpty() }
-            waitForIdle()
+            // The rest is not found here, which this page and the overview beside it say each on their own.
+            waitUntil(20_000) { waitForIdle(); onAllNodes(hasTestTag("hl.errorBanner")).fetchSemanticsNodes().size == 2 }
         }) { AuthenticatedShell(remember { container(tab = AppRouter.TabIdentifier.insights, httpClient = oneReading(), session = signedIn).also { runBlocking { it.authStore.bootstrap() } } }) }
         // At the largest text size a menu stands there instead.
         val period = screen.elements.singleOrNull { it.id == "hl.periodBar" }?.frame ?: return
@@ -153,6 +154,8 @@ class ShellCapture(variant: CaptureVariant) : ScreenCapture(variant) {
             }
             onNode(pill).performScrollTo().performClick()
             waitUntil(20_000) { waitForIdle(); onAllNodes(hasTestTag("insights.page.header.title.${page.name}"), useUnmergedTree = true).fetchSemanticsNodes().isNotEmpty() }
+            // The overview stands beside the first page and says what is not found here.
+            if (page == InsightsSpecialPage.mood) waitUntil(20_000) { onAllNodes(hasTestTag("hl.errorBanner")).fetchSemanticsNodes().isNotEmpty() }
             waitForIdle()
         }) {
             AuthenticatedShell(remember {

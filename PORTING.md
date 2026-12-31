@@ -952,6 +952,8 @@ Five checks look at the captures of a run. The first needs somebody who has look
 | `probes.py` | a control does nothing when it is touched, has no words for TalkBack, or something composes in every frame of a motion | `port/probes.tsv`, kind `silent`, `nameless`, `restless`, `unseen` |
 | `shown.py` | an identifier of a ported view is in no accepted capture: a state nobody has looked at | take the capture, or `port/probes.tsv`, kind `unshown` |
 
+A run of some modules gives the first, the third and the fourth `--partly`: they then say nothing that needs the captures of the others.
+
 `flows.py` names the requests of a transferred repository that no recorded flow sends (kind `unasked`). `wiring.py` runs before the build: a callback with a default that no caller passes, and an `attach…` nobody calls, are controls and results that lead nowhere (`port/probes.tsv`, kind `unwired`).
 
 **The iPhone's side** are the trees in `port/reference`, taken from a recorded sweep of its UI tests; its README describes the form and how a run is taken in. To be compared, a capture of ours has to show the same person at the same moment: `HermeticWorld` in `:testing` gives the answers the iPhone got before its picture was taken, and until there is such a recording those of the iOS fixtures. `SweepCapture` in `:app` walks through that world under the names of the iOS sweep. A page that is new here gets its line there, named as in `QASweepScreenshotsTest`, and then `reference.py import` runs once more. What nobody could answer stands in `probe/unanswered.txt` beside the capture; add the path to `tools/requests/questions.txt` and run `tools/requests/generate.sh <checkout> world`.

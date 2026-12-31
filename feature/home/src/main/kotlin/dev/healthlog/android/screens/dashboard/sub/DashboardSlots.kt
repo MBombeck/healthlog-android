@@ -67,7 +67,8 @@ fun DashboardMetricsLead(container: AppContainer, onShowIntakes: () -> Unit) {
         homeD = ServerFeatureKeys.isOpen(ServerFeatureKey.dailyAsks),
         heroNamesMedications = heroNames,
     )
-    if (!isShown) return
+    // The doses of an earlier day say nothing about today's.
+    if (!isShown || container.overview.dashboardStore.showsEarlierDay) return
     val medications = container.medicationsStore
     val today = medications.todayState
     ComplianceRingCard(

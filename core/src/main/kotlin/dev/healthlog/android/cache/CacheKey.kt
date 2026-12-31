@@ -1,6 +1,7 @@
 package dev.healthlog.android.cache
 
 import dev.healthlog.android.models.MetricKind
+import dev.healthlog.android.util.AppLanguage
 import dev.healthlog.android.util.sha256Hex
 
 /**
@@ -88,7 +89,17 @@ sealed class CacheKey(
 
     /** Under which the row is stored. */
     val persistentHash: String
-        get() = sha256Hex(canonicalString)
+        get() = persistentHash(AppLanguage.current)
+
+    /**
+     * The server words its answers in the interface language, so every row
+     * belongs to one, whatever the key. Null is a row that does not say which.
+     */
+    fun persistentHash(language: AppLanguage?): String = sha256Hex(if (language == null) canonicalString else "$canonicalString|${language.rawValue}")
+
+    /** Where else a row of this key can lie. */
+    val hashesInOtherLanguages: List<String>
+        get() = (listOf(null) + AppLanguage.entries.filter { it != AppLanguage.current }).map(::persistentHash)
 
     /**
      * A metric without readings is not asked for every 30 seconds, an unusable briefing not only tomorrow. Scores that

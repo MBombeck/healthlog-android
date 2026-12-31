@@ -32,10 +32,10 @@
 32 849 338 48	id=documents.episodeCard.link role=button label=Verknüpfen actionable=True
 32 28 141 32	text=Dokumente lines=1
 32 68 15 29	text=4 lines=1
-32 159 152 32	text=Laborbericht lines=1
-32 193 338 61	text=scan-d5.pdf, 18. Nov. 2026, 180 KB lines=2
-32 319 147 32	text=Befund Knie lines=1
-32 354 338 61	text=scan-d1.pdf, 12. Nov. 2026, 180 KB lines=2
+32 188 152 32	text=Laborbericht lines=1
+32 222 338 61	text=scan-d5.pdf, 18. Nov. 2026, 180 KB lines=2
+32 349 147 32	text=Befund Knie lines=1
+32 383 338 61	text=scan-d1.pdf, 12. Nov. 2026, 180 KB lines=2
 32 482 338 140	text=Bericht der Orthopädie mit Verlauf seit dem Frühjahr und Empfehlung zur Physiotherapie lines=4
 32 624 338 61	text=scan-d4.pdf, 2. Okt. 2026, 180 KB lines=2
 32 722 146 32	text=scan-d6.pdf lines=1

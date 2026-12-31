@@ -26,7 +26,7 @@
 32 448 261 29	id=connection.guide role=button label=Einrichtungsanleitung actionable=True
 32 489 338 48	id=connection.details.save role=button label=Verbinden actionable=True
 32 553 338 93	role=staticText label=Deine Angaben werden verschlüsselt gespeichert und nie wieder angezeigt.
-157 74 87 20	role=staticText label=Nightscout heading=True
+145 71 112 27	role=staticText label=Nightscout heading=True
 16 62 44 44	id=BackButton role=button label=Zurück actionable=True
 32 144 79 32	text=Status lines=1
 70 188 181 29	text=Nicht verbunden lines=1
@@ -37,7 +37,7 @@
 32 448 240 29	text=Einrichtungsanleitung lines=1
 134 495 134 35	text=Verbinden lines=1
 32 553 338 93	text=Deine Angaben werden verschlüsselt gespeichert und nie wieder angezeigt. lines=3
-157 74 87 20	text=Nightscout lines=1
+145 71 112 27	text=Nightscout lines=1
 # germanLight
 32 145 183 18	role=staticText label=Status heading=True
 239 144 131 22	role=other label=Nicht verbunden

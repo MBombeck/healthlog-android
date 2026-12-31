@@ -49,7 +49,7 @@
 16 752 370 30	role=staticText label=Auswertung heading=True
 32 798 338 104	id=customMetric.editor.correlation role=switch label=In die Zusammenhangs-Analyse einbeziehen value=0 actionable=True
 32 918 338 203	role=staticText label=Eingeschaltet legt HealthLog die Werte neben deine übrigen Gesundheitsdaten und sucht nach Zusammenhängen. Ausgeschaltet bleibt es beim Erfassen und beim Diagramm.
-142 90 118 20	role=staticText label=Metrik anlegen heading=True
+125 87 151 27	role=staticText label=Metrik anlegen heading=True
 16 78 44 44	id=hl.sheet.close role=button label=Abbrechen actionable=True
 342 78 44 44	id=hl.sheet.confirm role=button label=Hinzufügen actionable=True
 16 152 370 30	text=Metrik lines=1
@@ -71,7 +71,7 @@
 16 752 370 30	text=Auswertung lines=1
 32 798 269 104	text=In die Zusammenhangs-Analyse einbeziehen lines=3
 32 918 338 203	text=Eingeschaltet legt HealthLog die Werte neben deine übrigen Gesundheitsdaten und sucht nach Zusammenhängen. Ausgeschaltet bleibt es beim Erfassen und beim Diagramm. lines=6
-142 90 118 20	text=Metrik anlegen lines=1
+125 87 151 27	text=Metrik anlegen lines=1
 # germanLight
 16 152 370 15	role=staticText label=Metrik heading=True
 32 195 338 20	id=customMetric.editor.name role=textField label=Name actionable=True

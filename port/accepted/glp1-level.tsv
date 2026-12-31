@@ -276,7 +276,7 @@
 72 4844 220 32	role=staticText label=≈ 3 Wochen Vorrat
 16 4917 370 35	role=staticText label=Notizen heading=True
 32 4975 151 32	role=staticText label=Erster Schritt
-168 74 65 20	role=staticText label=Trulicity heading=True
+160 71 82 27	role=staticText label=Trulicity heading=True
 16 62 44 44	id=BackButton role=button label=Zurück actionable=True
 342 62 44 44	id=MedicationDetail.menu role=button label=Mehr actionable=True
 32 -838 106 35	text=Trulicity lines=1
@@ -384,7 +384,7 @@
 72 4844 220 32	text=≈ 3 Wochen Vorrat lines=1
 16 4917 370 35	text=Notizen lines=1
 32 4975 151 32	text=Erster Schritt lines=1
-168 74 65 20	text=Trulicity lines=1
+160 71 82 27	text=Trulicity lines=1
 # germanLight
 88 -227 65 20	role=staticText label=Trulicity
 88 -204 45 18	role=staticText label=1,5 mg

@@ -68,7 +68,7 @@
 32 529 338 141	id=workouts.row.strength role=button label=Krafttraining, 28. Nov., 318 kcal, 52:00 actionable=True
 32 686 338 134	id=workouts.row.ride role=button label=Radfahren, 26. Nov., 26,4 km, 540 kcal, 1:14:00 actionable=True
 32 836 338 138	id=workouts.row.yoga role=button label=Yoga, 24. Nov., 30:00 actionable=True
-164 74 74 20	role=staticText label=Trainings heading=True
+154 71 93 27	role=staticText label=Trainings heading=True
 16 62 44 44	id=BackButton role=button label=Zurück actionable=True
 298 62 44 44	id=workouts.settings role=button label=Seite anpassen actionable=True
 342 62 44 44	id=workouts.filter role=button label=Nach Sportart filtern actionable=True
@@ -96,7 +96,7 @@
 32 875 60 32	text=Yoga lines=1
 32 909 84 29	text=24. Nov. lines=1
 32 942 76 32	text=30:00 lines=1
-164 74 74 20	text=Trainings lines=1
+154 71 93 27	text=Trainings lines=1
 198 128 182 72	text=Zusammenfassung lines=2
 162 221 218 64	text=Zusammenfassung zeigt lines=2
 198 297 96 35	text=Schritte lines=1

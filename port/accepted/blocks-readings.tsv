@@ -80,7 +80,7 @@
 290 1314 44 44	role=button label=Diktieren actionable=True
 338 1314 44 44	id=blocks.composer.send role=button label=Senden actionable=True
 16 1378 238 29	id=blocks.end role=staticText label=Ende der Bausteinseite
-136 74 130 20	role=staticText label=Werte und Texte heading=True
+118 71 165 27	role=staticText label=Werte und Texte heading=True
 16 62 44 44	id=BackButton role=button label=Zurück actionable=True
 16 136 370 30	text=Letzter Wert lines=1
 32 190 151 49	text=128/82 lines=1
@@ -101,7 +101,7 @@
 32 1203 350 35	text=Frag etwas … lines=1
 32 1278 254 72	text=Wie war mein Schlaf? lines=2
 16 1378 238 29	text=Ende der Bausteinseite lines=1
-136 74 130 20	text=Werte und Texte lines=1
+118 71 165 27	text=Werte und Texte lines=1
 # germanLight
 0 0 402 874	id=blocks.ready role=other
 16 136 370 15	role=staticText label=Letzter Wert heading=True

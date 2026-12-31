@@ -1,12 +1,12 @@
 # englishDark
-16 -580 370 254	id=visit.next role=other
-32 -564 338 18	role=staticText label=Next visit heading=True
-32 -522 338 44	id=visit.next.when role=staticText label=Dec 8, 2026 at 10:30 AM, Praxis A, Innere Medizin
-32 -470 256 14	id=visit.next.since role=staticText label=Since your last visit with Dr. A on Aug 1, 2026
-32 -446 338 103	id=visit.next.notable role=other
-32 -438 338 15	role=staticText label=Notable since then heading=True
-32 -430 338 44	role=other label=Nov 2, 2026, Dose of Lisinopril changed
-32 -386 338 44	role=other label=Nov 12, 2026, Blood pressure: highest daily value since August 2026
+16 -607 370 280	id=visit.next role=other
+32 -591 338 18	role=staticText label=Next visit heading=True
+32 -548 338 44	id=visit.next.when role=staticText label=Dec 8, 2026 at 10:30 AM, Praxis A, Innere Medizin
+32 -496 256 14	id=visit.next.since role=staticText label=Since your last visit with Dr. A on Aug 1, 2026
+32 -472 338 130	id=visit.next.notable role=other
+32 -464 338 15	role=staticText label=Notable since then heading=True
+32 -441 338 44	role=other label=Nov 2, 2026, Dose of Lisinopril changed
+32 -397 338 54	role=other label=Nov 12, 2026, Blood pressure: highest daily value since August 2026
 32 -294 338 107	id=vorsorge.card.openDetail.weight role=button label=Every 7 days actionable=True
 32 -172 338 44	id=vorsorge.card.measureNow role=button label=Measure now, Weight actionable=True
 32 -112 165 44	id=vorsorge.card.action.skip role=button label=Skip, Weight actionable=True
@@ -29,15 +29,15 @@
 182 74 38 20	role=staticText label=Care heading=True
 16 62 44 44	id=BackButton role=button label=Back actionable=True
 342 62 44 44	id=MeasurementRemindersScreen.create role=button label=Create reminder actionable=True
-32 -564 338 18	text=Next visit lines=1
-32 -517 172 18	text=Dec 8, 2026 at 10:30 AM lines=1
-32 -497 136 14	text=Praxis A, Innere Medizin lines=1
-32 -470 256 14	text=Since your last visit with Dr. A on Aug 1, 2026 lines=1
-32 -438 338 15	text=Notable since then lines=1
-32 -425 187 18	text=Dose of Lisinopril changed lines=1
-32 -405 70 14	text=Nov 2, 2026 lines=1
-32 -381 338 18	text=Blood pressure: highest daily value since August 2026 lines=1
-32 -361 75 14	text=Nov 12, 2026 lines=1
+32 -591 338 18	text=Next visit lines=1
+32 -543 172 18	text=Dec 8, 2026 at 10:30 AM lines=1
+32 -523 136 14	text=Praxis A, Innere Medizin lines=1
+32 -496 256 14	text=Since your last visit with Dr. A on Aug 1, 2026 lines=1
+32 -464 338 15	text=Notable since then lines=1
+32 -436 187 18	text=Dose of Lisinopril changed lines=1
+32 -416 70 14	text=Nov 2, 2026 lines=1
+32 -397 338 38	text=Blood pressure: highest daily value since August 2026 lines=2
+32 -357 75 14	text=Nov 12, 2026 lines=1
 32 -294 56 20	text=Weight lines=1
 40 -258 76 14	text=Every 7 days lines=1
 32 -228 64 18	text=Next due lines=1
@@ -83,12 +83,12 @@
 32 840 93 18	text=Sessions: 12 lines=1
 182 74 38 20	text=Care lines=1
 # germanLargestFont
-16 -1701 370 458	id=visit.next role=other
-32 -1685 202 32	role=staticText label=Nächster Termin heading=True
-32 -1628 338 63	id=visit.next.when role=staticText label=8. Dez. 2026, 10:30, Praxis A, Innere Medizin
-32 -1557 338 61	id=visit.next.since role=staticText label=Seit deinem letzten Termin bei Dr. A am 1. Aug. 2026
-32 -1487 338 228	id=visit.next.notable role=other
-32 -1479 338 30	role=staticText label=Auffälliges seither heading=True
+16 -1717 370 474	id=visit.next role=other
+32 -1701 202 32	role=staticText label=Nächster Termin heading=True
+32 -1644 338 63	id=visit.next.when role=staticText label=8. Dez. 2026, 10:30, Praxis A, Innere Medizin
+32 -1573 338 61	id=visit.next.since role=staticText label=Seit deinem letzten Termin bei Dr. A am 1. Aug. 2026
+32 -1503 338 244	id=visit.next.notable role=other
+32 -1495 338 30	role=staticText label=Auffälliges seither heading=True
 32 -1457 338 99	role=other label=2. Nov. 2026, Dosis von Lisinopril geändert
 32 -1358 338 99	role=other label=12. Nov. 2026, Blutdruck: höchster Tageswert seit August 2026
 32 -1211 338 233	id=vorsorge.card.openDetail.weight role=button label=Gewicht, Alle 7 Tage actionable=True
@@ -110,14 +110,14 @@
 16 445 370 245	id=series.card.series-1 role=button label=Läuft actionable=True heading=True
 136 578 234 6	role=progressIndicator label=2 von 6 value=0.33333334
 16 706 370 168	id=series.card.series-2 role=button label=Abgeschlossen actionable=True heading=True
-164 74 73 20	role=staticText label=Vorsorge heading=True
+155 71 92 27	role=staticText label=Vorsorge heading=True
 16 62 44 44	id=BackButton role=button label=Zurück actionable=True
 342 62 44 44	id=MeasurementRemindersScreen.create role=button label=Erinnerung anlegen actionable=True
-32 -1685 202 32	text=Nächster Termin lines=1
-32 -1628 229 32	text=8. Dez. 2026, 10:30 lines=1
-32 -1594 247 29	text=Praxis A, Innere Medizin lines=1
-32 -1557 338 61	text=Seit deinem letzten Termin bei Dr. A am 1. Aug. 2026 lines=2
-32 -1479 338 30	text=Auffälliges seither lines=1
+32 -1701 202 32	text=Nächster Termin lines=1
+32 -1644 229 32	text=8. Dez. 2026, 10:30 lines=1
+32 -1610 247 29	text=Praxis A, Innere Medizin lines=1
+32 -1573 338 61	text=Seit deinem letzten Termin bei Dr. A am 1. Aug. 2026 lines=2
+32 -1495 338 30	text=Auffälliges seither lines=1
 32 -1457 338 68	text=Dosis von Lisinopril geändert lines=2
 32 -1387 131 29	text=2. Nov. 2026 lines=1
 32 -1358 338 68	text=Blutdruck: höchster Tageswert seit August 2026 lines=2
@@ -179,16 +179,16 @@
 32 722 202 35	text=Lymphdrainage lines=1
 40 769 168 29	text=Abgeschlossen lines=1
 32 826 172 32	text=Sitzungen: 12 lines=1
-164 74 73 20	text=Vorsorge lines=1
+155 71 92 27	text=Vorsorge lines=1
 # germanLight
-16 -580 370 254	id=visit.next role=other
-32 -564 338 18	role=staticText label=Nächster Termin heading=True
-32 -522 338 44	id=visit.next.when role=staticText label=8. Dez. 2026, 10:30, Praxis A, Innere Medizin
-32 -470 296 14	id=visit.next.since role=staticText label=Seit deinem letzten Termin bei Dr. A am 1. Aug. 2026
-32 -446 338 103	id=visit.next.notable role=other
-32 -438 338 15	role=staticText label=Auffälliges seither heading=True
-32 -430 338 44	role=other label=2. Nov. 2026, Dosis von Lisinopril geändert
-32 -386 338 44	role=other label=12. Nov. 2026, Blutdruck: höchster Tageswert seit August 2026
+16 -607 370 280	id=visit.next role=other
+32 -591 338 18	role=staticText label=Nächster Termin heading=True
+32 -548 338 44	id=visit.next.when role=staticText label=8. Dez. 2026, 10:30, Praxis A, Innere Medizin
+32 -496 296 14	id=visit.next.since role=staticText label=Seit deinem letzten Termin bei Dr. A am 1. Aug. 2026
+32 -472 338 130	id=visit.next.notable role=other
+32 -464 338 15	role=staticText label=Auffälliges seither heading=True
+32 -441 338 44	role=other label=2. Nov. 2026, Dosis von Lisinopril geändert
+32 -397 338 54	role=other label=12. Nov. 2026, Blutdruck: höchster Tageswert seit August 2026
 32 -294 338 107	id=vorsorge.card.openDetail.weight role=button label=Gewicht, Alle 7 Tage actionable=True
 32 -172 338 44	id=vorsorge.card.measureNow role=button label=Jetzt messen, Weight actionable=True
 32 -112 165 44	id=vorsorge.card.action.skip role=button label=Überspringen, Weight actionable=True
@@ -211,15 +211,15 @@
 164 74 73 20	role=staticText label=Vorsorge heading=True
 16 62 44 44	id=BackButton role=button label=Zurück actionable=True
 342 62 44 44	id=MeasurementRemindersScreen.create role=button label=Erinnerung anlegen actionable=True
-32 -564 338 18	text=Nächster Termin lines=1
-32 -517 136 18	text=8. Dez. 2026, 10:30 lines=1
-32 -497 136 14	text=Praxis A, Innere Medizin lines=1
-32 -470 296 14	text=Seit deinem letzten Termin bei Dr. A am 1. Aug. 2026 lines=1
-32 -438 338 15	text=Auffälliges seither lines=1
-32 -425 204 18	text=Dosis von Lisinopril geändert lines=1
-32 -405 73 14	text=2. Nov. 2026 lines=1
-32 -381 338 18	text=Blutdruck: höchster Tageswert seit August 2026 lines=1
-32 -361 78 14	text=12. Nov. 2026 lines=1
+32 -591 338 18	text=Nächster Termin lines=1
+32 -543 136 18	text=8. Dez. 2026, 10:30 lines=1
+32 -523 136 14	text=Praxis A, Innere Medizin lines=1
+32 -496 296 14	text=Seit deinem letzten Termin bei Dr. A am 1. Aug. 2026 lines=1
+32 -464 338 15	text=Auffälliges seither lines=1
+32 -436 204 18	text=Dosis von Lisinopril geändert lines=1
+32 -416 73 14	text=2. Nov. 2026 lines=1
+32 -397 338 38	text=Blutdruck: höchster Tageswert seit August 2026 lines=2
+32 -357 78 14	text=12. Nov. 2026 lines=1
 32 -294 56 20	text=Weight lines=1
 40 -258 48 14	text=Gewicht lines=1
 108 -258 65 14	text=Alle 7 Tage lines=1
@@ -266,12 +266,12 @@
 32 840 101 18	text=Sitzungen: 12 lines=1
 164 74 73 20	text=Vorsorge lines=1
 # koreanLight
-16 -655 370 265	id=visit.next role=other
-32 -639 338 22	role=staticText label=다음 예약 heading=True
-32 -593 338 44	id=visit.next.when role=staticText label=2026년 12월 8일 오전 10:30, Praxis A, Innere Medizin
-32 -541 202 18	id=visit.next.since role=staticText label=2026년 8월 1일 Dr. A 마지막 방문 이후
-32 -513 338 107	id=visit.next.notable role=other
-32 -505 338 19	role=staticText label=그 이후 눈에 띈 점 heading=True
+16 -671 370 281	id=visit.next role=other
+32 -655 338 22	role=staticText label=다음 예약 heading=True
+32 -609 338 44	id=visit.next.when role=staticText label=2026년 12월 8일 오전 10:30, Praxis A, Innere Medizin
+32 -557 202 18	id=visit.next.since role=staticText label=2026년 8월 1일 Dr. A 마지막 방문 이후
+32 -529 338 123	id=visit.next.notable role=other
+32 -521 338 19	role=staticText label=그 이후 눈에 띈 점 heading=True
 32 -494 338 44	role=other label=2026년 11월 2일, Lisinopril 용량 변경
 32 -450 338 44	role=other label=2026년 11월 12일, 혈압: 2026년 8월 이후 가장 높은 일일 값
 32 -358 338 118	id=vorsorge.card.openDetail.weight role=button label=체중, 7일마다 actionable=True
@@ -296,11 +296,11 @@
 152 71 98 25	role=staticText label=건강검진 알림 heading=True
 16 62 44 44	id=BackButton role=button label=뒤로 actionable=True
 342 62 44 44	id=MeasurementRemindersScreen.create role=button label=알림 만들기 actionable=True
-32 -639 338 22	text=다음 예약 lines=1
-32 -590 184 22	text=2026년 12월 8일 오전 10:30 lines=1
-32 -566 136 14	text=Praxis A, Innere Medizin lines=1
-32 -541 202 18	text=2026년 8월 1일 Dr. A 마지막 방문 이후 lines=1
-32 -505 338 19	text=그 이후 눈에 띈 점 lines=1
+32 -655 338 22	text=다음 예약 lines=1
+32 -606 184 22	text=2026년 12월 8일 오전 10:30 lines=1
+32 -582 136 14	text=Praxis A, Innere Medizin lines=1
+32 -557 202 18	text=2026년 8월 1일 Dr. A 마지막 방문 이후 lines=1
+32 -521 338 19	text=그 이후 눈에 띈 점 lines=1
 32 -493 127 22	text=Lisinopril 용량 변경 lines=1
 32 -469 87 18	text=2026년 11월 2일 lines=1
 32 -449 257 22	text=혈압: 2026년 8월 이후 가장 높은 일일 값 lines=1

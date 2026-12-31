@@ -105,7 +105,7 @@
 225 710 48 30	role=staticText label=Puls heading=True
 225 744 100 35	role=staticText label=62 /min
 16 845 238 29	id=blocks.end role=staticText label=Ende der Bausteinseite
-154 74 94 20	role=staticText label=Kennzahlen heading=True
+141 71 119 27	role=staticText label=Kennzahlen heading=True
 16 62 44 44	id=BackButton role=button label=Zurück actionable=True
 16 -520 370 30	text=Therapietreue, Statistik lines=1
 32 -467 278 32	text=30-Tage-Therapietreue lines=1
@@ -151,7 +151,7 @@
 225 710 48 30	text=Puls lines=1
 225 744 100 35	text=62 /min lines=1
 16 845 238 29	text=Ende der Bausteinseite lines=1
-154 74 94 20	text=Kennzahlen lines=1
+141 71 119 27	text=Kennzahlen lines=1
 # germanLight
 0 0 402 874	id=blocks.ready role=other
 16 80 370 15	role=staticText label=Therapietreue, Statistik heading=True

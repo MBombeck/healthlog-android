@@ -45,7 +45,7 @@
 32 509 338 134	id=workouts.row.ride role=button label=Radfahren, 26. Nov., 26,4 km, 540 kcal, 1:14:00 actionable=True
 32 659 338 138	id=workouts.row.yoga role=button label=Yoga, 24. Nov., 30:00 actionable=True
 32 813 338 140	id=workouts.row.walk role=button label=Gehen, 23. Nov., 3,2 km, 164 kcal, 38:00 actionable=True
-164 74 74 20	role=staticText label=Trainings heading=True
+154 71 93 27	role=staticText label=Trainings heading=True
 16 62 44 44	id=BackButton role=button label=Zurück actionable=True
 16 152 370 30	text=8 Trainings lines=1
 32 236 83 32	text=Laufen lines=1
@@ -63,7 +63,7 @@
 32 854 79 32	text=Gehen lines=1
 32 888 261 29	text=23. Nov., 3,2 km, 164 kcal lines=1
 32 921 76 32	text=38:00 lines=1
-164 74 74 20	text=Trainings lines=1
+154 71 93 27	text=Trainings lines=1
 # germanLight
 16 128 370 47	id=workouts.count role=other label=8 Trainings
 16 152 370 15	role=staticText label=8 Trainings heading=True

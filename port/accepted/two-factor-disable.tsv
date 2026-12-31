@@ -26,16 +26,16 @@
 16 423 218 29	role=staticText label=6-stelliger App-Code
 28 468 346 35	role=textField label=6-stelliger App-Code actionable=True
 16 526 370 48	role=button label=Mit App-Code bestätigen actionable=True
-103 90 196 20	role=staticText label=Zwei-Faktor ausschalten heading=True
+75 87 251 27	role=staticText label=Zwei-Faktor ausschalten heading=True
 16 78 44 44	id=hl.sheet.close role=button label=Schließen actionable=True
 16 144 370 140	text=Bestätige mit einem aktuellen Code und deiner Identität, um die Zwei-Faktor-Anmeldung zu entfernen. lines=4
-78 309 61 15	text=App-Code lines=1
-221 309 145 15	text=Wiederherstellungscode lines=1
+67 306 82 20	text=App-Code lines=1
+207 307 173 19	text=Wiederherstellungscode lines=1
 28 360 346 35	lines=1
 16 423 218 29	text=6-stelliger App-Code lines=1
 28 468 346 35	lines=1
 35 533 332 35	text=Mit App-Code bestätigen lines=1
-103 90 196 20	text=Zwei-Faktor ausschalten lines=1
+75 87 251 27	text=Zwei-Faktor ausschalten lines=1
 # germanLight
 16 144 370 58	role=staticText label=Bestätige mit einem aktuellen Code und deiner Identität, um die Zwei-Faktor-Anmeldung zu entfernen.
 16 218 370 32	role=other label=Code-Art

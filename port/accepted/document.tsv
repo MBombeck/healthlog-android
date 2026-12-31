@@ -53,7 +53,7 @@
 32 1017 338 69	id=visits.suggestion role=other
 32 1017 206 32	role=staticText label=Gehört zu Termin
 32 1053 107 32	role=button label=Gehört zu Termin value=Keiner actionable=True
-152 74 97 20	role=staticText label=Befund Knie heading=True
+139 71 124 27	role=staticText label=Befund Knie heading=True
 16 62 44 44	id=BackButton role=button label=Zurück actionable=True
 342 62 44 44	id=documents.detail.menu role=button label=Mehr actionable=True
 16 350 370 35	text=Details lines=1
@@ -69,7 +69,7 @@
 32 944 138 32	text=Verknüpfen lines=1
 32 1017 206 32	text=Gehört zu Termin lines=1
 32 1053 79 32	text=Keiner lines=1
-152 74 97 20	text=Befund Knie lines=1
+139 71 124 27	text=Befund Knie lines=1
 # germanLight
 0 0 402 874	id=documents.detail role=other
 16 128 370 198	id=documents.detail.preview.image role=image label=Dokumentvorschau

@@ -115,7 +115,7 @@
 40 575 322 148	id=dashboard.intakesSheet.row.t-nap-1 role=button label=Naproxen, 250 mg, 08:00, Noch nicht genommen, antippen zum Markieren actionable=True
 40 739 322 148	id=dashboard.intakesSheet.row.t-nap-2 role=button label=Naproxen, 250 mg, 20:00, Noch nicht genommen, antippen zum Markieren actionable=True
 40 903 322 148	id=dashboard.intakesSheet.row.t-lis role=staticText label=Lisinopril, 10 mg, 08:00, Genommen
-122 465 158 20	role=staticText label=Nächste Einnahmen heading=True
+99 462 203 27	role=staticText label=Nächste Einnahmen heading=True
 24 453 44 44	id=hl.sheet.close role=button label=Schließen actionable=True
 16 -282 97 50	text=Hallo lines=1
 16 -231 197 32	text=Montag, 30. Nov. lines=1
@@ -173,7 +173,7 @@
 40 811 154 29	text=250 mg, 20:00 lines=1
 40 940 108 32	text=Lisinopril lines=1
 40 975 136 29	text=10 mg, 08:00 lines=1
-122 465 158 20	text=Nächste Einnahmen lines=1
+99 462 203 27	text=Nächste Einnahmen lines=1
 # germanLight
 0 0 402 874	id=dashboard.page role=other
 16 74 80 41	id=dashboard.greeting role=staticText label=Hallo heading=True

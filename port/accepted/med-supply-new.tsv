@@ -241,7 +241,7 @@
 32 1455 121 32	role=staticText label=Verknüpft heading=True
 32 1508 338 101	id=related.row.medication role=button label=Medikament, Naproxen, 11. Mai 2026 actionable=True
 32 1625 338 101	id=related.row.encounter role=staticText label=Termin, Hausarzt, 3. Nov. 2026
-164 74 73 20	role=staticText label=Lisinopril heading=True
+155 71 91 27	role=staticText label=Lisinopril heading=True
 16 62 44 44	id=BackButton role=button label=Zurück actionable=True
 342 62 44 44	id=MedicationDetail.menu role=button label=Mehr actionable=True
 58 519 185 32	role=staticText label=Lisinopril, 10 mg
@@ -251,7 +251,7 @@
 40 700 322 71	id=med.inventory.editor.units role=other
 40 736 0 35	role=textField label=Einheiten gesamt actionable=True
 40 819 322 32	id=med.inventory.editor.expiry role=switch label=Verfallsdatum value=0 actionable=True
-121 465 159 20	role=staticText label=Bestand hinzufügen heading=True
+99 462 203 27	role=staticText label=Bestand hinzufügen heading=True
 24 453 44 44	id=hl.sheet.close role=button label=Abbrechen actionable=True
 334 453 44 44	id=hl.sheet.confirm role=button label=Hinzufügen actionable=True
 32 -2858 119 35	text=Lisinopril lines=1
@@ -347,13 +347,13 @@
 32 1580 128 29	text=11. Mai 2026 lines=1
 32 1663 107 32	text=Hausarzt lines=1
 32 1697 131 29	text=3. Nov. 2026 lines=1
-164 74 73 20	text=Lisinopril lines=1
+155 71 91 27	text=Lisinopril lines=1
 58 519 185 32	text=Lisinopril, 10 mg lines=1
 40 583 100 32	text=Behälter lines=1
 40 620 108 32	text=Sonstige lines=1
 40 736 0 35	lines=1
 40 819 165 32	text=Verfallsdatum lines=1
-121 465 159 20	text=Bestand hinzufügen lines=1
+99 462 203 27	text=Bestand hinzufügen lines=1
 # germanLight
 88 -1303 73 20	role=staticText label=Lisinopril
 88 -1281 41 18	role=staticText label=10 mg

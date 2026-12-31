@@ -29,7 +29,7 @@
 16 773 370 299	id=labs.scan.failure role=other
 16 773 370 72	role=staticText label=Bericht konnte nicht gelesen werden
 16 850 370 223	role=other label=Fehler: Das Lesen wurde abgebrochen, bevor ein einziger Wert vollständig war. Versuch es mit einem Dokument mit weniger Seiten.
-114 90 174 20	role=staticText label=Laborbericht scannen heading=True
+90 87 222 27	role=staticText label=Laborbericht scannen heading=True
 16 78 44 44	id=hl.sheet.close role=button label=Schließen actionable=True
 16 144 334 41	text=Laborbericht scannen lines=1
 16 189 370 176	text=Fotografiere einen Laborbericht, um mehrere Werte auf einmal zu erfassen. Du prüfst jeden Wert, bevor etwas gespeichert wird. lines=5
@@ -39,7 +39,7 @@
 143 716 155 35	text=PDF wählen lines=1
 16 773 370 72	text=Bericht konnte nicht gelesen werden lines=2
 60 850 326 223	text=Das Lesen wurde abgebrochen, bevor ein einziger Wert vollständig war. Versuch es mit einem Dokument mit weniger Seiten. lines=6
-114 90 174 20	text=Laborbericht scannen lines=1
+90 87 222 27	text=Laborbericht scannen lines=1
 # germanLight
 16 144 201 24	role=staticText label=Laborbericht scannen
 16 172 370 58	role=staticText label=Fotografiere einen Laborbericht, um mehrere Werte auf einmal zu erfassen. Du prüfst jeden Wert, bevor etwas gespeichert wird.

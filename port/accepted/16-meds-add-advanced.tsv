@@ -102,7 +102,7 @@
 193 824 74 32	role=staticText label=1.440
 276 824 47 32	role=button label=Verringern actionable=True
 323 824 47 32	role=button label=Erhöhen actionable=True
-152 90 99 20	role=staticText label=Medikament heading=True
+138 87 126 27	role=staticText label=Medikament heading=True
 16 78 44 44	id=hl.sheet.close role=button label=Abbrechen actionable=True
 342 78 44 44	id=hl.sheet.confirm role=button label=Hinzufügen actionable=True
 32 -653 338 35	lines=1
@@ -137,7 +137,7 @@
 32 721 269 68	text=Eigene Erinnerungstoleranz lines=2
 32 806 153 68	text=Toleranz (Minuten) lines=2
 193 824 74 32	text=1.440 lines=1
-152 90 99 20	text=Medikament lines=1
+138 87 126 27	text=Medikament lines=1
 # germanLight
 32 -302 338 20	role=textField label=z. B. Ozempic actionable=True
 32 -242 338 20	role=textField label=z. B. 1,0 mg actionable=True

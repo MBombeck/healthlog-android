@@ -63,7 +63,7 @@
 326 742 44 44	role=button label=Entfernen actionable=True
 32 830 338 44	id=imaging.documents.pick role=button label=Dokumente wählen actionable=True
 32 890 338 44	id=imaging.documents.upload role=button label=Hochladen actionable=True
-100 90 202 20	role=staticText label=Untersuchung bearbeiten heading=True
+71 87 259 27	role=staticText label=Untersuchung bearbeiten heading=True
 16 78 44 44	id=hl.sheet.close role=button label=Abbrechen actionable=True
 342 78 44 44	id=hl.sheet.confirm role=button label=Speichern actionable=True
 32 -332 37 32	text=Art lines=1
@@ -83,7 +83,7 @@
 32 785 140 29	text=12. Nov. 2026 lines=1
 32 836 231 32	text=Dokumente wählen lines=1
 32 896 129 32	text=Hochladen lines=1
-100 90 202 20	text=Untersuchung bearbeiten lines=1
+71 87 259 27	text=Untersuchung bearbeiten lines=1
 # germanLight
 0 62 402 812	id=imaging.sheet role=other
 32 102 338 44	id=imaging.field.modality role=other

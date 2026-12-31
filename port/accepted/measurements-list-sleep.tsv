@@ -41,7 +41,7 @@
 16 624 370 30	role=staticText label=Letzte Woche heading=True
 32 670 338 99	role=staticText label=Gestern, 14:10, Apple Health, Nur Nickerchen, 50 Min. actions=['Löschen', 'Bearbeiten']
 32 785 338 99	role=staticText label=Samstag, 06:30, Apple Health, 7 Std. 5 Min. actions=['Löschen', 'Bearbeiten']
-176 74 51 20	role=staticText label=Schlaf heading=True
+169 71 65 27	role=staticText label=Schlaf heading=True
 16 62 44 44	id=BackButton role=button label=Zurück actionable=True
 342 62 44 44	id=measurements.list.select role=button label=Auswählen actionable=True
 70 133 304 35	lines=1
@@ -61,7 +61,7 @@
 32 785 191 32	text=Samstag, 06:30 lines=1
 32 819 134 29	text=Apple Health lines=1
 32 852 154 32	text=7 Std. 5 Min. lines=1
-176 74 51 20	text=Schlaf lines=1
+169 71 65 27	text=Schlaf lines=1
 # germanLight
 56 140 318 20	id=measurements.list.search role=textField label=Suche Messung actionable=True
 16 180 50 32	role=button label=Alle actionable=True selected=True

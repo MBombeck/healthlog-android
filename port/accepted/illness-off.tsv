@@ -21,7 +21,7 @@
 87 567 283 248	role=staticText label=Sieh, wie sich deine Vitalwerte rund um eine Erkrankung gegenüber deinem Ausgangswert verändert haben, berechnet auf dem Server.
 87 824 283 104	role=staticText label=Blickt zurück auf das Geschehene. Es sagt nichts voraus.
 16 960 370 48	id=illness.optIn.enable role=button label=Krankheit aktivieren actionable=True
-163 74 77 20	role=staticText label=Krankheit heading=True
+152 71 98 27	role=staticText label=Krankheit heading=True
 16 62 44 44	id=BackButton role=button label=Zurück actionable=True
 32 186 338 72	text=Beschwerden & Symptome festhalten lines=2
 32 267 338 140	text=Halte Erkrankungen, Verletzungen und anhaltende Beschwerden privat fest. lines=4
@@ -29,7 +29,7 @@
 87 567 283 248	text=Sieh, wie sich deine Vitalwerte rund um eine Erkrankung gegenüber deinem Ausgangswert verändert haben, berechnet auf dem Server. lines=7
 87 824 283 104	text=Blickt zurück auf das Geschehene. Es sagt nichts voraus. lines=3
 91 967 263 35	text=Krankheit aktivieren lines=1
-163 74 77 20	text=Krankheit lines=1
+152 71 98 27	text=Krankheit lines=1
 # germanLight
 53 186 296 20	role=staticText label=Beschwerden & Symptome festhalten heading=True
 32 215 338 38	role=staticText label=Halte Erkrankungen, Verletzungen und anhaltende Beschwerden privat fest.

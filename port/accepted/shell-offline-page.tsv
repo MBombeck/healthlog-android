@@ -17,7 +17,7 @@
 16 98 44 44	id=BackButton role=button label=Back actionable=True
 25 795 77 53	id=house role=button label=Home actionable=True
 94 795 77 53	id=pills role=button label=Meds actionable=True
-163 795 77 53	id=plus.circle role=button label=Add measurement actionable=True
+173 794 56 56	id=plus.circle role=button label=Add measurement actionable=True
 231 795 77 53	id=sparkles role=button label=Insights actionable=True
 300 795 77 53	id=ellipsis role=button label=More actionable=True selected=True
 12 70 378 20	role=other label=Offline. You see the values loaded last.
@@ -70,7 +70,7 @@
 16 139 44 44	id=BackButton role=button label=Zurück actionable=True
 25 795 77 53	id=house role=button label=Dashboard actionable=True
 94 795 77 53	id=pills role=button label=Medikamente actionable=True
-163 795 77 53	id=plus.circle role=button label=Messwert erfassen actionable=True
+173 794 56 56	id=plus.circle role=button label=Messwert erfassen actionable=True
 231 795 77 53	id=sparkles role=button label=Insights actionable=True
 300 795 77 53	id=ellipsis role=button label=Mehr actionable=True selected=True
 12 70 378 61	role=other label=Offline. Du siehst die zuletzt geladenen Werte.
@@ -123,7 +123,7 @@
 16 98 44 44	id=BackButton role=button label=Zurück actionable=True
 25 795 77 53	id=house role=button label=Dashboard actionable=True
 94 795 77 53	id=pills role=button label=Medikamente actionable=True
-163 795 77 53	id=plus.circle role=button label=Messwert erfassen actionable=True
+173 794 56 56	id=plus.circle role=button label=Messwert erfassen actionable=True
 231 795 77 53	id=sparkles role=button label=Insights actionable=True
 300 795 77 53	id=ellipsis role=button label=Mehr actionable=True selected=True
 12 70 378 20	role=other label=Offline. Du siehst die zuletzt geladenen Werte.
@@ -176,7 +176,7 @@
 16 98 44 44	id=BackButton role=button label=뒤로 actionable=True
 25 795 77 53	id=house role=button label=홈 actionable=True
 94 795 77 53	id=pills role=button label=약 actionable=True
-163 795 77 53	id=plus.circle role=button label=측정값 추가 actionable=True
+173 794 56 56	id=plus.circle role=button label=측정값 추가 actionable=True
 231 795 77 53	id=sparkles role=button label=인사이트 actionable=True
 300 795 77 53	id=ellipsis role=button label=더 보기 actionable=True selected=True
 12 70 378 20	role=other label=오프라인이에요. 마지막으로 불러온 값을 보여드려요.

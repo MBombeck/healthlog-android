@@ -1,0 +1,52 @@
+# englishDark
+0 0 402 874	id=dashboard.page role=other
+16 74 33 41	id=dashboard.greeting role=staticText label=Hi heading=True
+16 117 112 18	role=staticText label=Monday, Nov 30
+342 74 44 44	id=dashboard.profile.avatar role=button label=Open account actionable=True
+16 151 370 106	id=dashboard.todayHero.error role=other
+32 167 221 18	role=staticText label=Couldn't load today's overview.
+32 193 338 48	role=button label=Try again actionable=True
+16 74 33 41	text=Hi lines=1
+16 117 112 18	text=Monday, Nov 30 lines=1
+359 85 11 22	text=? lines=1
+32 167 221 18	text=Couldn't load today's overview. lines=1
+164 207 74 20	text=Try again lines=1
+# germanLargestFont
+0 0 402 874	id=dashboard.page role=other
+16 74 40 50	id=dashboard.greeting role=staticText label=Hi heading=True
+16 126 197 32	role=staticText label=Montag, 30. Nov.
+320 166 66 66	id=dashboard.profile.avatar role=button label=Konto öffnen actionable=True
+16 248 370 156	id=dashboard.todayHero.error role=other
+32 264 338 68	role=staticText label=Der Tagesüberblick konnte nicht geladen werden.
+32 340 338 48	role=button label=Erneut versuchen actionable=True
+16 74 40 50	text=Hi lines=1
+16 126 197 32	text=Montag, 30. Nov. lines=1
+345 183 15 33	text=? lines=1
+32 264 338 68	text=Der Tagesüberblick konnte nicht geladen werden. lines=2
+85 347 231 35	text=Erneut versuchen lines=1
+# germanLight
+0 0 402 874	id=dashboard.page role=other
+16 74 33 41	id=dashboard.greeting role=staticText label=Hi heading=True
+16 117 117 18	role=staticText label=Montag, 30. Nov.
+342 74 44 44	id=dashboard.profile.avatar role=button label=Konto öffnen actionable=True
+16 151 370 126	id=dashboard.todayHero.error role=other
+32 167 338 38	role=staticText label=Der Tagesüberblick konnte nicht geladen werden.
+32 213 338 48	role=button label=Erneut versuchen actionable=True
+16 74 33 41	text=Hi lines=1
+16 117 117 18	text=Montag, 30. Nov. lines=1
+359 85 11 22	text=? lines=1
+32 167 338 38	text=Der Tagesüberblick konnte nicht geladen werden. lines=2
+131 227 140 20	text=Erneut versuchen lines=1
+# koreanLight
+0 0 402 874	id=dashboard.page role=other
+16 74 159 50	id=dashboard.greeting role=staticText label=안녕하세요 heading=True
+16 126 106 22	role=staticText label=11월 30일 월요일
+342 74 44 44	id=dashboard.profile.avatar role=button label=계정 열기 actionable=True
+16 164 370 110	id=dashboard.todayHero.error role=other
+32 180 209 22	role=staticText label=오늘의 개요를 불러오지 못했어요.
+32 210 338 48	role=button label=다시 시도 actionable=True
+16 74 159 50	text=안녕하세요 lines=1
+16 126 106 22	text=11월 30일 월요일 lines=1
+359 85 11 22	text=? lines=1
+32 180 209 22	text=오늘의 개요를 불러오지 못했어요. lines=1
+168 222 67 25	text=다시 시도 lines=1

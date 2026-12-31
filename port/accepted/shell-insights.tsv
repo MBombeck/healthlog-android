@@ -27,7 +27,7 @@
 179 142 306 18	role=staticText label=Sections could not be loaded. Pull to refresh.
 25 795 77 53	id=house role=button label=Home actionable=True
 94 795 77 53	id=pills role=button label=Meds actionable=True
-163 795 77 53	id=plus.circle role=button label=Add measurement actionable=True
+173 794 56 56	id=plus.circle role=button label=Add measurement actionable=True
 231 795 77 53	id=sparkles role=button label=Insights actionable=True selected=True
 300 795 77 53	id=ellipsis role=button label=More actionable=True
 16 74 125 41	text=Insights
@@ -66,7 +66,7 @@
 244 147 770 32	role=staticText label=Bereiche konnten nicht geladen werden. Zum Aktualisieren ziehen.
 25 795 77 53	id=house role=button label=Dashboard actionable=True
 94 795 77 53	id=pills role=button label=Medikamente actionable=True
-163 795 77 53	id=plus.circle role=button label=Messwert erfassen actionable=True
+173 794 56 56	id=plus.circle role=button label=Messwert erfassen actionable=True
 231 795 77 53	id=sparkles role=button label=Insights actionable=True selected=True
 300 795 77 53	id=ellipsis role=button label=Mehr actionable=True
 16 74 151 49	text=Insights
@@ -105,7 +105,7 @@
 180 142 455 18	role=staticText label=Bereiche konnten nicht geladen werden. Zum Aktualisieren ziehen.
 25 795 77 53	id=house role=button label=Dashboard actionable=True
 94 795 77 53	id=pills role=button label=Medikamente actionable=True
-163 795 77 53	id=plus.circle role=button label=Messwert erfassen actionable=True
+173 794 56 56	id=plus.circle role=button label=Messwert erfassen actionable=True
 231 795 77 53	id=sparkles role=button label=Insights actionable=True selected=True
 300 795 77 53	id=ellipsis role=button label=Mehr actionable=True
 16 74 125 41	text=Insights
@@ -144,7 +144,7 @@
 139 148 364 22	role=staticText label=섹션을 불러오지 못했어요. 아래로 당겨 새로 고침해 주세요.
 25 795 77 53	id=house role=button label=홈 actionable=True
 94 795 77 53	id=pills role=button label=약 actionable=True
-163 795 77 53	id=plus.circle role=button label=측정값 추가 actionable=True
+173 794 56 56	id=plus.circle role=button label=측정값 추가 actionable=True
 231 795 77 53	id=sparkles role=button label=인사이트 actionable=True selected=True
 300 795 77 53	id=ellipsis role=button label=더 보기 actionable=True
 16 74 126 50	text=인사이트

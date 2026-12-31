@@ -21,7 +21,6 @@ class TimelineAcrossCapture(variant: CaptureVariant) : HomeCapture(variant, acro
     fun page() = screen("timeline-across", HomeWorld(), content = { TimelineStack(it.container) }) {
         waitForTag("timeline.board")
         settle()
-        assertEquals("it is held across already", 0, onAllNodesWithText(localized("timeline.rotateHint")).fetchSemanticsNodes().size)
     }
 
     /** The board takes the whole screen, not the width of a sheet. */
@@ -31,6 +30,7 @@ class TimelineAcrossCapture(variant: CaptureVariant) : HomeCapture(variant, acro
         onNodeWithTag("timeline.fullChart.open").performClick()
         waitForTag("timeline.fullChart")
         settle()
+        assertEquals("it is held across already", 0, onAllNodesWithText(localized("timeline.rotateHint")).fetchSemanticsNodes().size)
         val board = onNodeWithTag("timeline.fullChart").fetchSemanticsNode()
         val width = with(board.layoutInfo.density) { board.size.width.toDp().value }
         assertTrue("$width of ${across.width}", width > across.width * 0.9)

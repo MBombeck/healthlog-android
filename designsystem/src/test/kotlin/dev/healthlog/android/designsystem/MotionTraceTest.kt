@@ -1,11 +1,10 @@
 package dev.healthlog.android.designsystem
 
+import android.graphics.Canvas
+import android.view.View
 import androidx.activity.BackEventCompat
 import androidx.activity.OnBackPressedDispatcher
 import androidx.activity.findViewTreeOnBackPressedDispatcherOwner
-||||||| 9a56aa2f
-import android.graphics.Canvas
-import android.view.View
 import androidx.compose.foundation.ScrollState
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
@@ -25,10 +24,9 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.layout.boundsInRoot
 import androidx.compose.ui.layout.findRootCoordinates
 import androidx.compose.ui.layout.positionInRoot
-import androidx.compose.ui.platform.ViewRootForTest
-||||||| 9a56aa2f
 import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.LocalView
+import androidx.compose.ui.platform.ViewRootForTest
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.test.junit4.ComposeContentTestRule
 import androidx.compose.ui.test.onAllNodesWithTag
@@ -433,6 +431,31 @@ class MotionTraceTest(private val variant: CaptureVariant) : ScreenCapture(varia
         }) {
             view = LocalView.current
             TabPages(listOf("a", "b"), tab) { Box(Modifier.fillMaxSize().background(Color.Black)) }
+        }
+    }
+
+    @Test
+    fun `the page of a tile grows out of it, over the page it stands on`() {
+        var tab by mutableStateOf("home")
+        fun ComposeContentTestRule.box(tag: String) = onAllNodesWithTag(tag).fetchSemanticsNodes().firstOrNull()?.layoutInfo?.coordinates?.boundsInRoot()
+        capture("motion-tile-grows", before = {
+            val tile = coordinates("tile").boundsInRoot()
+            frameByFrame {
+                onNodeWithTag("tile").performClick()
+                val grows = record(60) { box("insights") }.filterNotNull()
+                assertTrue("it begins as wide as the tile $tile: $grows", grows.first().width < tile.width * 1.3f)
+                assertTrue("and grows: $grows", grows.map { it.width }.distinct().size > 8 && grows.zipWithNext().all { (a, b) -> b.width >= a.width - 1f })
+                assertEquals(0f, grows.last().left, 0f)
+                assertEquals("the page below is gone", 0, onAllNodesWithTag("tile").fetchSemanticsNodes().size)
+                runOnUiThread { tab = "home" }
+                assertTrue("back by the bar nothing grows", record(20) { box("tile") }.filterNotNull().let { stands -> stands.size > 15 && stands.all { abs(it.width - tile.width) < 1f } })
+            }
+        }) {
+            TabPages(listOf("home", "insights"), tab) {
+                Box(Modifier.fillMaxSize().testTag(it)) {
+                    if (it == "home") Button({ tab = "insights" }, Modifier.testTag("tile").hlZoomSource(HLZoomTransitionRule.tile)) { Box(Modifier.size(180.dp, 120.dp)) }
+                }
+            }
         }
     }
 

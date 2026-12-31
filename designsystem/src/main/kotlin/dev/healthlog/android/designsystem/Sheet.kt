@@ -298,8 +298,8 @@ private fun SheetWindow(isClosing: Boolean, onClosed: () -> Unit, content: @Comp
     }
 }
 
-/** Draws the sheet, which stands at [left] and [top], [grown] of the way from [source] to its own place: as wide as there, and no higher. */
-private fun GraphicsLayerScope.growsFrom(source: Rect, grown: Float, left: Float, top: Float, corners: Pair<Dp, Dp>) {
+/** Draws a sheet or a page, which stands at [left] and [top], [grown] of the way from [source] to its own place: as wide as there, and no higher. */
+internal fun GraphicsLayerScope.growsFrom(source: Rect, grown: Float, left: Float, top: Float, corners: Pair<Dp, Dp>) {
     val scale = lerp(source.width / size.width, 1f, grown)
     val height = (lerp(source.height, size.height, grown) / scale).coerceAtLeast(1f)
     val round = minOf(source.height / 2, SheetMetrics.cornerRadius.toPx())

@@ -1,15 +1,17 @@
 package dev.healthlog.android.designsystem
 
 import androidx.compose.animation.ContentTransform
-import androidx.compose.animation.core.Animatable
+import androidx.compose.animation.core.AnimationSpec
 import androidx.compose.animation.core.Easing
 import androidx.compose.animation.core.LinearEasing
 import androidx.compose.animation.core.PathEasing
+import androidx.compose.animation.core.animate
 import androidx.compose.animation.core.tween
 import androidx.compose.animation.slideInHorizontally
 import androidx.compose.animation.slideOutHorizontally
 import androidx.compose.animation.unveilIn
 import androidx.compose.animation.veilOut
+import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
@@ -17,6 +19,7 @@ import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.compositionLocalOf
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.key
+import androidx.compose.runtime.mutableFloatStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberUpdatedState
@@ -24,8 +27,11 @@ import androidx.compose.runtime.saveable.rememberSaveableStateHolder
 import androidx.compose.runtime.setValue
 import androidx.compose.runtime.snapshots.SnapshotStateList
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.geometry.Rect
 import androidx.compose.ui.graphics.Path
 import androidx.compose.ui.graphics.graphicsLayer
+import androidx.compose.ui.semantics.clearAndSetSemantics
+import androidx.compose.ui.unit.dp
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewmodel.ViewModelStoreProvider
 import androidx.lifecycle.viewmodel.compose.rememberViewModelStoreProvider
@@ -121,17 +127,64 @@ internal val LocalPageStores = compositionLocalOf<ViewModelStoreProvider?> { nul
 fun <Value : Any> TabPages(tabs: List<Value>, selection: Value, content: @Composable (Value) -> Unit) {
     val states = rememberSaveableStateHolder()
     val stores = tabs.associateWith { tab -> key(tab) { rememberViewModelStoreProvider(key = "tab $tab") } }
-    // Only a change fades: the first page is simply there.
-    val first = remember { selection }
     val reduceMotion = LocalAccessibilityReduceMotion.current
-    var hasChanged by remember { mutableStateOf(false) }
-    if (selection != first) hasChanged = true
-    val shown = remember(selection) { Animatable(if (hasChanged && !reduceMotion) 0f else 1f) }
-    LaunchedEffect(shown) { shown.animateTo(1f, UnmeasuredMotion.tab()) }
-    CompositionLocalProvider(LocalPageStores provides stores[selection]) {
-        Box(Modifier.graphicsLayer { alpha = shown.value }, propagateMinConstraints = true) {
-            states.SaveableStateProvider("$selection") { content(selection) }
+    val change = remember { TabChange(selection) }
+    if (change.to != selection) change.begin(selection, zooms = HLZoomTransitionRule.zooms(reduceMotion))
+    LaunchedEffect(selection) { change.run(if (change.source == null) UnmeasuredMotion.tab() else UnmeasuredMotion.push(), jumps = reduceMotion) }
+    // What a page grows out of stays below it on the way.
+    val below = change.from.takeIf { change.source != null && change.isRunning }
+    for (tab in listOfNotNull(below, selection)) key(tab) {
+        val isBelow = tab == below
+        CompositionLocalProvider(LocalPageStores provides stores[tab]) {
+            Box(
+                Modifier
+                    .then(if (isBelow) Modifier.clearAndSetSemantics {} else Modifier)
+                    .graphicsLayer {
+                        val source = change.source
+                        when {
+                            isBelow || !change.isRunning -> {}
+                            source == null -> alpha = change.shown
+                            else -> {
+                                clip = true
+                                growsFrom(source, change.shown, left = 0f, top = 0f, corners = 0.dp to 0.dp)
+                            }
+                        }
+                    }
+                    .then(if (change.isRunning && !isBelow) Modifier.background(HLSurface.primary) else Modifier),
+                propagateMinConstraints = true,
+            ) { states.SaveableStateProvider("$tab") { content(tab) } }
         }
+    }
+}
+
+/** How the page of another tab comes: it fades in where it stands, or grows out of the tile that led to it. The first page is simply there. */
+private class TabChange<Value : Any>(first: Value) {
+    var from: Value? = null
+        private set
+    var to: Value = first
+        private set
+
+    /** Where the tile stood when it was touched. */
+    var source: Rect? = null
+        private set
+    var shown by mutableFloatStateOf(1f)
+        private set
+    var isRunning by mutableStateOf(false)
+        private set
+
+    fun begin(next: Value, zooms: Boolean) {
+        from = to
+        to = next
+        source = if (zooms) TouchedSource.take(HLZoomTransitionRule.tile)?.bounds else null
+        shown = 0f
+        isRunning = true
+    }
+
+    suspend fun run(spec: AnimationSpec<Float>, jumps: Boolean) {
+        if (!isRunning) return
+        if (!jumps) animate(0f, 1f, animationSpec = spec) { value, _ -> shown = value }
+        shown = 1f
+        isRunning = false
     }
 }
 

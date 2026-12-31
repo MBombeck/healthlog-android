@@ -20,6 +20,9 @@ object HLZoomTransitionRule {
     /** The card of a chart, for the chart on the whole screen. */
     const val chart = "chart"
 
+    /** A tile, for the page it leads to on another tab. */
+    const val tile = "tile"
+
     /** How long after the touch a sheet still counts as opened by it. */
     internal const val answersWithin = 1_000L
 }

@@ -23,6 +23,7 @@ import dev.healthlog.android.widgetshared.MedicationCapability
 import java.time.Instant
 import java.util.concurrent.CopyOnWriteArrayList
 import java.util.concurrent.CountDownLatch
+import java.util.concurrent.atomic.AtomicInteger
 import kotlinx.coroutines.runBlocking
 import okhttp3.Interceptor
 import okhttp3.MediaType.Companion.toMediaType
@@ -62,6 +63,9 @@ class MedicationsWorld(
     @Volatile
     var mode = mode
     val asked = CopyOnWriteArrayList<Asked>()
+
+    /** Requests that have no answer yet. */
+    val open = AtomicInteger()
 
     /** Set: the morning dose of Naproxen was taken at 10:30 from there, and the server answers every write to it with that. */
     @Volatile
@@ -124,6 +128,15 @@ class MedicationsWorld(
     fun close() = never.countDown()
 
     private fun answer(chain: Interceptor.Chain): Response {
+        open.incrementAndGet()
+        return try {
+            respond(chain)
+        } finally {
+            open.decrementAndGet()
+        }
+    }
+
+    private fun respond(chain: Interceptor.Chain): Response {
         val request = chain.request()
         val body = Buffer().also { request.body?.writeTo(it) }.readUtf8()
         val path = request.url.encodedPath

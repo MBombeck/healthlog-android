@@ -11,11 +11,11 @@
 16 268 370 262	id=achievements.empty role=other
 77 332 248 35	role=staticText label=Noch keine Erfolge heading=True
 32 374 338 140	role=staticText label=Erfasse Werte oder nimm deine Medikamente ein, dann kommen die ersten Erfolge.
-172 74 58 20	role=staticText label=Erfolge heading=True
+164 71 73 27	role=staticText label=Erfolge heading=True
 16 62 44 44	id=BackButton role=button label=Zurück actionable=True
 77 332 248 35	text=Noch keine Erfolge lines=1
 32 374 338 140	text=Erfasse Werte oder nimm deine Medikamente ein, dann kommen die ersten Erfolge. lines=4
-172 74 58 20	text=Erfolge lines=1
+164 71 73 27	text=Erfolge lines=1
 # germanLight
 16 327 370 146	id=achievements.empty role=other
 126 390 150 20	role=staticText label=Noch keine Erfolge heading=True

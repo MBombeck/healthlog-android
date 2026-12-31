@@ -6,10 +6,10 @@
 135 74 133 20	text=Recently deleted lines=1
 # germanLargestFont
 32 387 338 72	role=staticText label=Nichts unter Zuletzt gelöscht heading=True
-137 74 128 20	role=staticText label=Zuletzt gelöscht heading=True
+119 71 164 27	role=staticText label=Zuletzt gelöscht heading=True
 16 62 44 44	id=BackButton role=button label=Zurück actionable=True
 32 387 338 72	text=Nichts unter Zuletzt gelöscht lines=2
-137 74 128 20	text=Zuletzt gelöscht lines=1
+119 71 164 27	text=Zuletzt gelöscht lines=1
 # germanLight
 87 413 229 20	role=staticText label=Nichts unter Zuletzt gelöscht heading=True
 137 74 128 20	role=staticText label=Zuletzt gelöscht heading=True

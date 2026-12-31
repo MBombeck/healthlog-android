@@ -21,7 +21,7 @@
 39 544 347 110	role=staticText label=Diese Aktion kann nicht rückgängig gemacht werden.
 16 670 370 104	id=deleteAccount.consentToggle role=switch label=Ich verstehe, dass alle Daten unwiderruflich gelöscht werden. value=0 actionable=True
 16 790 370 48	id=deleteAccount.continueButton role=button label=Weiter actionable=True
-84 90 233 20	role=staticText label=Konto unwiderruflich löschen heading=True
+68 88 266 24	role=staticText label=Konto unwiderruflich löschen heading=True
 16 78 44 44	id=hl.sheet.close role=button label=Schließen actionable=True
 16 144 370 148	text=Wenn du fortfährst, werden alle deine Daten unwiderruflich vom Server entfernt: lines=4
 39 308 347 72	text=Alle deine Messwerte, Insights und Medikamente. lines=2
@@ -29,7 +29,7 @@
 39 544 347 110	text=Diese Aktion kann nicht rückgängig gemacht werden. lines=3
 16 670 297 104	text=Ich verstehe, dass alle Daten unwiderruflich gelöscht werden. lines=3
 143 797 86 35	text=Weiter lines=1
-84 90 233 20	text=Konto unwiderruflich löschen lines=1
+68 88 266 24	text=Konto unwiderruflich löschen lines=1
 # germanLight
 16 144 370 42	role=staticText label=Wenn du fortfährst, werden alle deine Daten unwiderruflich vom Server entfernt:
 34 202 352 42	role=staticText label=Alle deine Messwerte, Insights und Medikamente.

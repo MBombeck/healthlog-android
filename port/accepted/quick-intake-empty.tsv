@@ -22,7 +22,7 @@
 35 509 332 35	role=staticText label=Noch keine Medikamente heading=True
 40 594 322 72	role=staticText label=Noch keine Medikamente heading=True
 41 678 320 77	id=meds.empty.addMedication role=button label=Medikament hinzufügen actionable=True
-125 465 152 20	role=staticText label=Einnahme erfassen heading=True
+104 462 194 27	role=staticText label=Einnahme erfassen heading=True
 24 453 44 44	id=hl.sheet.close role=button label=Schließen actionable=True
 16 74 259 49	text=Medikamente
 16 74 259 49	text=Medikamente lines=1
@@ -31,7 +31,7 @@
 57 682 288 69	text=Medikament hinzufügen
 119 682 164 35	text=Medikament lines=1
 127 717 148 35	text=hinzufügen lines=1
-125 465 152 20	text=Einnahme erfassen lines=1
+104 462 194 27	text=Einnahme erfassen lines=1
 # germanLight
 16 74 214 41	role=staticText label=Medikamente heading=True
 298 74 44 44	id=medications.header.customizeButton role=button label=Anpassen actionable=True

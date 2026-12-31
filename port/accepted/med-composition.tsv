@@ -117,7 +117,7 @@
 32 691 338 67	id=medications.composition.row.magnesium role=staticText label=Magnesium, 100 mg
 32 765 338 93	role=staticText label=Pro Tablette oder Kapsel; jede genommene Dosis zählt in die Mikronährstoffe des Tages.
 16 882 370 68	id=medications.composition.edit role=button label=Zusammensetzung bearbeiten actionable=True
-157 74 87 20	role=staticText label=Vitamin D3 heading=True
+145 71 112 27	role=staticText label=Vitamin D3 heading=True
 16 62 44 44	id=BackButton role=button label=Zurück actionable=True
 342 62 44 44	id=MedicationDetail.menu role=button label=Mehr actionable=True
 32 -1489 146 35	text=Vitamin D3 lines=1
@@ -171,7 +171,7 @@
 32 725 97 32	text=100 mg lines=1
 32 765 338 93	text=Pro Tablette oder Kapsel; jede genommene Dosis zählt in die Mikronährstoffe des Tages. lines=3
 16 882 370 68	text=Zusammensetzung bearbeiten lines=2
-157 74 87 20	text=Vitamin D3 lines=1
+145 71 112 27	text=Vitamin D3 lines=1
 # germanLight
 88 -409 87 20	role=staticText label=Vitamin D3
 88 -387 50 18	role=staticText label=1000 IE

@@ -171,7 +171,7 @@
 131 761 70 29	role=staticText label=9. Nov.
 306 761 84 29	role=staticText label=23. Nov.
 147 823 107 35	role=button label=Zeitraum value=Monat actionable=True
-138 74 126 20	role=staticText label=Griffkraft rechts heading=True
+121 71 161 27	role=staticText label=Griffkraft rechts heading=True
 16 62 44 44	id=chartDetail.fullscreen.dismiss role=button label=Schließen actionable=True
 16 -65 304 49	text=Griffkraft rechts
 16 -65 173 49	text=Griffkraft lines=1
@@ -228,7 +228,7 @@
 131 761 70 29	text=9. Nov. lines=1
 306 761 84 29	text=23. Nov. lines=1
 147 823 79 35	text=Monat lines=1
-138 74 126 20	text=Griffkraft rechts lines=1
+121 71 161 27	text=Griffkraft rechts lines=1
 # germanLight
 16 128 225 36	id=insights.page.header.title.customMetric role=staticText label=Griffkraft rechts heading=True
 254 128 44 44	id=hl.tabHeader.more role=button label=Mehr actionable=True

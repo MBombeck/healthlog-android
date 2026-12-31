@@ -139,7 +139,7 @@
 32 596 338 72	id=lifeEvents.field.note role=textField label=Optional actionable=True
 32 684 304 30	role=staticText label=Titel und Notiz liest keine KI.
 32 738 338 44	id=lifeEvents.delete role=button label=Lebensereignis löschen actionable=True
-95 90 211 20	role=staticText label=Lebensereignis bearbeiten heading=True
+69 87 264 26	role=staticText label=Lebensereignis bearbeiten heading=True
 16 78 44 44	id=hl.sheet.close role=button label=Abbrechen actionable=True
 342 78 44 44	id=hl.sheet.confirm role=button label=Speichern actionable=True
 16 -169 177 49	text=Zeitleiste
@@ -180,9 +180,9 @@
 32 183 338 35	text=Weniger Stunden lines=1
 32 233 37 32	text=Art lines=1
 32 270 75 32	text=Arbeit lines=1
-77 349 22 15	text=Tag lines=1
-182 349 38 15	text=Monat lines=1
-300 349 27 15	text=Jahr lines=1
+73 346 30 20	text=Tag lines=1
+176 346 50 20	text=Monat lines=1
+296 346 35 20	text=Jahr lines=1
 32 394 69 32	text=Wann lines=1
 44 434 170 35	text=10. Nov. 2026 lines=1
 32 495 235 32	text=Es war ein Zeitraum lines=1
@@ -190,7 +190,7 @@
 32 615 338 35	text=Optional lines=1
 32 684 304 30	text=Titel und Notiz liest keine KI. lines=1
 32 744 282 32	text=Lebensereignis löschen lines=1
-95 90 211 20	text=Lebensereignis bearbeiten lines=1
+69 87 264 26	text=Lebensereignis bearbeiten lines=1
 # germanLight
 0 0 402 874	id=timeline.screen role=other
 16 128 147 41	role=staticText label=Zeitleiste heading=True

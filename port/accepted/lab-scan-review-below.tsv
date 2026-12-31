@@ -168,7 +168,7 @@
 32 1113 338 44	id=labs.unit.none role=switch label=Keine Einheit value=0 actionable=True
 32 1203 338 35	id=labs.scan.review.referenceLow role=textField label=Referenz unten value=0,85 actionable=True
 32 1285 338 35	id=labs.scan.review.referenceHigh role=textField label=Referenz oben value=1,15 actionable=True
-149 90 104 20	role=staticText label=Werte prüfen heading=True
+134 87 133 27	role=staticText label=Werte prüfen heading=True
 16 78 44 44	id=hl.sheet.close role=button label=Abbrechen actionable=True
 342 78 44 44	id=hl.sheet.confirm role=button label=Speichern actionable=True
 16 -1676 370 30	text=Bericht lines=1
@@ -181,16 +181,16 @@
 32 -1108 269 68	text=Diesen Wert speichern lines=2
 32 -1023 122 32	text=Biomarker lines=1
 32 -987 199 32	text=LDL-Cholesterin lines=1
-84 -924 65 15	text=Numerisch lines=1
-258 -924 56 15	text=Qualitativ lines=1
+73 -927 87 20	text=Numerisch lines=1
+249 -927 74 20	text=Qualitativ lines=1
 32 -848 338 35	text=128 lines=1
 32 -797 278 29	text=Referenz laut Bericht: < 116 lines=1
 24 -741 127 29	text=Bitte prüfen lines=1
 32 -692 269 68	text=Diesen Wert speichern lines=2
 32 -608 122 32	text=Biomarker lines=1
 32 -571 111 32	text=Kreatinin lines=1
-84 -508 65 15	text=Numerisch lines=1
-258 -508 56 15	text=Qualitativ lines=1
+73 -511 87 20	text=Numerisch lines=1
+249 -511 74 20	text=Qualitativ lines=1
 32 -432 338 35	text=84 lines=1
 63 -382 307 68	text=µmol/l zu Kreatinin hinzufügen lines=2
 32 -297 312 29	text=Referenz laut Bericht: 62 - 106 lines=1
@@ -198,8 +198,8 @@
 32 -130 338 35	text=Nitrit lines=1
 32 -79 122 32	text=Biomarker lines=1
 32 -43 196 32	text=Keiner (Freitext) lines=1
-84 20 64 15	text=Numerisch lines=1
-257 20 58 15	text=Qualitativ lines=1
+74 18 85 20	text=Numerisch lines=1
+248 18 75 20	text=Qualitativ lines=1
 32 70 338 35	text=negativ lines=1
 44 130 86 32	text=negativ lines=1
 162 130 76 32	text=positiv lines=1
@@ -217,15 +217,15 @@
 32 755 338 35	text=INR lines=1
 32 805 122 32	text=Biomarker lines=1
 32 842 196 32	text=Keiner (Freitext) lines=1
-84 905 65 15	text=Numerisch lines=1
-258 905 56 15	text=Qualitativ lines=1
+73 902 87 20	text=Numerisch lines=1
+249 902 74 20	text=Qualitativ lines=1
 32 981 338 35	text=1,02 lines=1
 32 1062 338 35	lines=1
 32 1062 338 35	text=Einheit lines=1
 32 1119 155 32	text=Keine Einheit lines=1
 32 1203 338 35	text=0,85 lines=1
 32 1285 338 35	text=1,15 lines=1
-149 90 104 20	text=Werte prüfen lines=1
+134 87 133 27	text=Werte prüfen lines=1
 # germanLight
 16 -909 370 15	role=staticText label=Bericht heading=True
 32 -873 338 34	id=labs.scan.review.batchDate role=other

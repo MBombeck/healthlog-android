@@ -198,7 +198,7 @@
 241 656 64 75	id=sleep.rating.face.2 role=button label=Schlecht actionable=True
 314 656 64 75	id=sleep.rating.face.1 role=button label=Sehr schlecht actionable=True
 24 743 354 99	id=sleep.rating.error role=staticText label=Die Bewertung konnte nicht gespeichert werden. Versuch es gleich noch einmal.
-151 602 101 20	role=staticText label=Letzte Nacht heading=True
+136 599 130 27	role=staticText label=Letzte Nacht heading=True
 24 590 44 44	id=hl.sheet.close role=button label=Schließen actionable=True
 16 74 97 50	text=Hallo lines=1
 16 126 197 32	text=Montag, 30. Nov. lines=1
@@ -283,7 +283,7 @@
 32 3739 6 29	text=  lines=1
 32 3840 252 32	text=Dashboard anpassen lines=1
 24 743 354 99	text=Die Bewertung konnte nicht gespeichert werden. Versuch es gleich noch einmal. lines=3
-151 602 101 20	text=Letzte Nacht lines=1
+136 599 130 27	text=Letzte Nacht lines=1
 # germanLight
 0 0 402 874	id=dashboard.page role=other
 16 74 80 41	id=dashboard.greeting role=staticText label=Hallo heading=True

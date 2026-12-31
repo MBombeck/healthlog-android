@@ -17,7 +17,7 @@
 32 196 338 44	id=settings.security.passkeysRow role=button label=Passkeys actionable=True
 32 256 338 199	id=settings.security.twoFactorManageRow role=button label=Zwei-Faktor-Authentifizierung, Noch 7 Wiederherstellungscodes übrig, An actionable=True
 32 471 338 44	id=settings.security.sessionsRow role=button label=Aktive Sitzungen actionable=True
-160 74 81 20	role=staticText label=Sicherheit heading=True
+149 71 103 27	role=staticText label=Sicherheit heading=True
 16 62 44 44	id=BackButton role=button label=Zurück actionable=True
 32 142 201 32	text=Passwort ändern lines=1
 32 202 111 32	text=Passkeys lines=1
@@ -25,7 +25,7 @@
 32 326 307 93	text=Noch 7 Wiederherstellungscodes übrig lines=3
 32 423 34 32	text=An lines=1
 32 477 203 32	text=Aktive Sitzungen lines=1
-160 74 81 20	text=Sicherheit lines=1
+149 71 103 27	text=Sicherheit lines=1
 # germanLight
 32 136 338 44	id=settings.security.changePasswordRow role=button label=Passwort ändern actionable=True
 32 196 338 44	id=settings.security.passkeysRow role=button label=Passkeys actionable=True

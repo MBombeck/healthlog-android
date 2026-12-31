@@ -23,13 +23,13 @@
 16 176 370 167	id=measurements.chrono.empty role=other
 48 233 306 35	role=staticText label=Noch keine Messungen heading=True
 41 279 320 48	id=measurements.chrono.empty.log role=button label=Messwert erfassen actionable=True
-154 74 93 20	role=staticText label=Messungen heading=True
+142 71 118 27	role=staticText label=Messungen heading=True
 16 62 44 44	id=BackButton role=button label=Zurück actionable=True
-80 137 56 15	text=Nach Typ lines=1
-250 137 87 15	text=Chronologisch lines=1
+71 134 75 20	text=Nach Typ lines=1
+236 134 116 20	text=Chronologisch lines=1
 48 233 306 35	text=Noch keine Messungen lines=1
 76 286 250 35	text=Messwert erfassen lines=1
-154 74 93 20	text=Messungen lines=1
+142 71 118 27	text=Messungen lines=1
 # germanLight
 16 128 370 32	id=measurements.picker.modeSwitch role=other
 16 128 370 32	role=other label=Anzeigemodus

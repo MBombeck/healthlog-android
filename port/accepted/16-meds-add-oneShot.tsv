@@ -46,7 +46,7 @@
 32 840 136 32	role=staticText label=Beginnt am
 32 877 200 43	role=button label=30. Nov. 2026 actionable=True
 16 943 370 44	id=med.add.advanced role=button label=Erweitert value=Eingeklappt actionable=True
-152 90 99 20	role=staticText label=Medikament heading=True
+138 87 126 27	role=staticText label=Medikament heading=True
 16 78 44 44	id=hl.sheet.close role=button label=Abbrechen actionable=True
 342 78 44 44	id=hl.sheet.confirm role=button label=Hinzufügen actionable=True
 32 183 338 35	text=Ozempic lines=1
@@ -63,7 +63,7 @@
 32 840 136 32	text=Beginnt am lines=1
 44 881 176 35	text=30. Nov. 2026 lines=1
 129 949 112 32	text=Erweitert lines=1
-152 90 99 20	text=Medikament lines=1
+138 87 126 27	text=Medikament lines=1
 # germanLight
 32 172 338 20	role=textField label=z. B. Ozempic value=Ozempic actionable=True
 32 232 338 20	role=textField label=z. B. 1,0 mg value=1.0 mg actionable=True

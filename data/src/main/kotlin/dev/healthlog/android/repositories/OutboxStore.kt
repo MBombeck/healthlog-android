@@ -7,13 +7,26 @@ import dev.healthlog.android.util.HLClock
 import dev.healthlog.android.util.fromRawValue
 import dev.healthlog.android.util.timeIntervalSince
 import dev.healthlog.android.util.tryOrNull
+import java.io.File
+import java.io.IOException
 import java.time.Instant
 import java.util.UUID
 import okio.ByteString
 import okio.ByteString.Companion.toByteString
 
 /** The rows of the outbox. Only [OutboxQueue] touches it. */
-class OutboxStore internal constructor(database: OutboxDatabase, private val cipher: OutboxPayloadCiphering) {
+class OutboxStore internal constructor(
+    database: OutboxDatabase,
+    private val cipher: OutboxPayloadCiphering,
+    /**
+     * False when the file could not be opened and memory stands in for it. Such
+     * a store takes no row: it would be gone with the process, and the write
+     * counts as saved once it has one. iOS takes it all the same.
+     */
+    internal val isLasting: Boolean = true,
+    /** Lies next to the file from the moment a broken one is moved aside until the doses in it are settled. */
+    internal val lossMark: File? = null,
+) {
     internal val operations = database.operations()
 
     /** Rows that could not be opened and were deleted, until the replay has said so. */
@@ -50,19 +63,22 @@ class OutboxStore internal constructor(database: OutboxDatabase, private val cip
         ownerUserID: String? = null,
         clientEntityId: String? = null,
         lastError: String? = null,
-    ) = operations.insert(
-        OutboxOperation(
-            id = id.toString(),
-            kindRaw = kindRaw,
-            payload = cipher.encrypt(payload).toByteArray(),
-            idempotencyKey = idempotencyKey,
-            createdAt = createdAt.toEpochMilli(),
-            attempts = attempts,
-            lastError = lastError,
-            ownerUserID = ownerUserID,
-            clientEntityId = clientEntityId,
-        ),
-    )
+    ) {
+        if (!isLasting) throw IOException("the outbox file is not open")
+        operations.insert(
+            OutboxOperation(
+                id = id.toString(),
+                kindRaw = kindRaw,
+                payload = cipher.encrypt(payload).toByteArray(),
+                idempotencyKey = idempotencyKey,
+                createdAt = createdAt.toEpochMilli(),
+                attempts = attempts,
+                lastError = lastError,
+                ownerUserID = ownerUserID,
+                clientEntityId = clientEntityId,
+            ),
+        )
+    }
 
     /** Id, key, age and attempts stay. False when no waiting row has this id. */
     suspend fun replacePayload(id: UUID, payload: ByteString): Boolean =
@@ -124,11 +140,16 @@ class OutboxStore internal constructor(database: OutboxDatabase, private val cip
         const val storeName = "HealthLogOutbox"
 
         fun makePersistent(context: Context, cipher: OutboxPayloadCiphering): OutboxStore =
-            OutboxStore(Room.databaseBuilder(context.applicationContext, OutboxDatabase::class.java, storeName).build(), cipher)
+            OutboxStore(
+                Room.databaseBuilder(context.applicationContext, OutboxDatabase::class.java, storeName).openHelperFactory(KeepsBrokenFile).build(),
+                cipher, lossMark = lossMark(context),
+            )
+
+        internal fun lossMark(context: Context): File = context.getDatabasePath("$storeName.lost")
 
         /** For tests, and when the file cannot be opened. */
-        fun makeInMemory(context: Context, cipher: OutboxPayloadCiphering): OutboxStore =
-            OutboxStore(Room.inMemoryDatabaseBuilder(context.applicationContext, OutboxDatabase::class.java).build(), cipher)
+        fun makeInMemory(context: Context, cipher: OutboxPayloadCiphering, isLasting: Boolean = true): OutboxStore =
+            OutboxStore(Room.inMemoryDatabaseBuilder(context.applicationContext, OutboxDatabase::class.java).build(), cipher, isLasting)
     }
 }
 

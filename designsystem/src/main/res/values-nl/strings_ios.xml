@@ -2101,7 +2101,7 @@
     <string name="clinicalsignals_labs_dismiss">Sluiten</string>
     <string name="clinicalsignals_labs_previous">eerder</string>
     <string name="clinicalsignals_labs_since">Laatste %1$s t.o.v. %2$s</string>
-    <string name="clinicalsignals_labs_title">Wat er is veranderd sinds je vorige labpanel</string>
+    <string name="clinicalsignals_labs_title">Veranderd sinds je vorige labpanel</string>
     <string name="t_cm_b503">cm</string>
     <string name="coach_aigeneratednote">Gegenereerd door AI, geen medisch advies. Antwoorden kunnen onjuist zijn.</string>
     <string name="coach_bubble_prefix">"Coach: "</string>

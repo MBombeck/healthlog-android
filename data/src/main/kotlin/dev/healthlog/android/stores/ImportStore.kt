@@ -5,10 +5,11 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 import dev.healthlog.android.models.CSVImportResult
 import dev.healthlog.android.services.ImportService
+import dev.healthlog.android.util.FileTooLarge
 import dev.healthlog.android.util.HLError
 import dev.healthlog.android.util.localized
+import dev.healthlog.android.util.readWithin
 import java.io.InputStream
-import java.nio.ByteBuffer
 import java.nio.charset.CharacterCodingException
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Dispatchers
@@ -34,13 +35,16 @@ class ImportStore(private val service: ImportService) : LogoutClearable {
         phase = Phase.Previewing
         val csv = try {
             withContext(Dispatchers.IO) {
-                val data = (open() ?: throw java.io.IOException("no stream")).use { it.readBytes() }
-                Charsets.UTF_8.newDecoder().decode(ByteBuffer.wrap(data)).toString()
+                val data = (open() ?: throw java.io.IOException("no stream")).readWithin(maxBytes)
+                Charsets.UTF_8.newDecoder().decode(data.asByteBuffer()).toString()
             }
         } catch (cancellation: CancellationException) {
             throw cancellation
         } catch (_: CharacterCodingException) {
             phase = Phase.Failed(localized("import.error.not_utf8"))
+            return
+        } catch (_: FileTooLarge) {
+            phase = Phase.Failed(localized("documents.error.fileTooLarge", "16 MB"))
             return
         } catch (_: Exception) {
             phase = Phase.Failed(localized("import.error.read_failed"))
@@ -84,4 +88,9 @@ class ImportStore(private val service: ImportService) : LogoutClearable {
     }
 
     override fun clearOnLogout() = reset()
+
+    private companion object {
+        /** The server takes no more (`MAX_CSV_BYTES`). */
+        const val maxBytes = 16L * 1024 * 1024
+    }
 }

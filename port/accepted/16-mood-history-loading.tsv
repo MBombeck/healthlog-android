@@ -29,7 +29,7 @@
 32 387 175 32	role=button label=Quelle value=Alle Quellen actionable=True
 238 436 132 44	role=button label=Anwenden actionable=True
 32 512 338 240	role=other label=Wird geladen
-172 74 58 20	role=staticText label=Verlauf heading=True
+165 71 72 27	role=staticText label=Verlauf heading=True
 16 62 44 44	id=BackButton role=button label=Zurück actionable=True
 16 136 370 30	text=Filter lines=1
 32 182 107 32	text=Zeitraum lines=1
@@ -39,7 +39,7 @@
 32 351 77 32	text=Quelle lines=1
 32 387 147 32	text=Alle Quellen lines=1
 238 442 132 32	text=Anwenden lines=1
-172 74 58 20	text=Verlauf lines=1
+165 71 72 27	text=Verlauf lines=1
 # germanLight
 16 136 370 15	role=staticText label=Filter heading=True
 32 180 63 18	role=staticText label=Zeitraum

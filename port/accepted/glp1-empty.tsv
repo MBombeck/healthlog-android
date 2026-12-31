@@ -181,7 +181,7 @@
 16 2324 370 299	id=medications.detail.inventory role=other
 32 2332 338 134	id=medications.detail.inventory.item.box-1 role=button label=In Gebrauch actionable=True
 32 2481 338 134	id=medications.detail.inventory.item.box-2 role=button label=Abgelaufen actionable=True
-168 74 65 20	role=staticText label=Trulicity heading=True
+160 71 82 27	role=staticText label=Trulicity heading=True
 16 62 44 44	id=BackButton role=button label=Zurück actionable=True
 342 62 44 44	id=MedicationDetail.menu role=button label=Mehr actionable=True
 32 -1385 106 35	text=Trulicity lines=1
@@ -251,7 +251,7 @@
 32 2519 142 32	text=4/30 Dosen lines=1
 32 2554 138 29	text=31. Okt. 2026 lines=1
 32 2586 123 29	text=Abgelaufen lines=1
-168 74 65 20	text=Trulicity lines=1
+160 71 82 27	text=Trulicity lines=1
 # germanLight
 88 -533 65 20	role=staticText label=Trulicity
 88 -511 45 18	role=staticText label=1,5 mg

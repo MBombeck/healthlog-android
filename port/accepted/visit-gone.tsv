@@ -10,10 +10,10 @@
 0 0 402 874	id=visits.detail role=other
 16 324 370 151	id=visits.detail.notFound role=other
 32 387 338 72	role=staticText label=Dieser Termin ist nicht mehr da. heading=True
-168 74 65 20	role=staticText label=Termine heading=True
+160 71 82 27	role=staticText label=Termine heading=True
 16 62 44 44	id=BackButton role=button label=Zurück actionable=True
 32 387 338 72	text=Dieser Termin ist nicht mehr da. lines=2
-168 74 65 20	text=Termine lines=1
+160 71 82 27	text=Termine lines=1
 # germanLight
 0 0 402 874	id=visits.detail role=other
 16 350 370 99	id=visits.detail.notFound role=other

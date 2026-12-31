@@ -12,12 +12,12 @@
 32 160 254 32	role=staticText label=Daten zurückgesetzt heading=True
 32 216 338 212	role=staticText label=Deine Gesundheitsdaten wurden gelöscht. Ein Admin kann sie bis zum 30. Dez. 2026 wiederherstellen. Dein Konto und deine Anmeldung bestehen weiter.
 32 445 338 48	id=resetData.doneButton role=button label=Fertig actionable=True
-122 90 158 20	role=staticText label=Daten zurücksetzen heading=True
+100 87 203 27	role=staticText label=Daten zurücksetzen heading=True
 16 78 44 44	id=hl.sheet.close role=button label=Schließen actionable=True
 32 160 254 32	text=Daten zurückgesetzt lines=1
 32 216 338 212	text=Deine Gesundheitsdaten wurden gelöscht. Ein Admin kann sie bis zum 30. Dez. 2026 wiederherstellen. Dein Konto und deine Anmeldung bestehen weiter. lines=6
 162 451 77 35	text=Fertig lines=1
-122 90 158 20	text=Daten zurücksetzen lines=1
+100 87 203 27	text=Daten zurücksetzen lines=1
 # germanLight
 32 160 338 18	role=staticText label=Daten zurückgesetzt heading=True
 32 202 338 78	role=staticText label=Deine Gesundheitsdaten wurden gelöscht. Ein Admin kann sie bis zum 30. Dez. 2026 wiederherstellen. Dein Konto und deine Anmeldung bestehen weiter.

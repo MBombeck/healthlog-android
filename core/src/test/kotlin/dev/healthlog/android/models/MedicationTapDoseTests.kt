@@ -322,4 +322,22 @@ class MedicationTapDoseTests {
         val said = row(at("2026-12-24T23:30")).copy(doseState = ServerDoseState(state = "overdue", missedAfter = at("2026-12-25T05:00")))
         assertEquals(at("2026-12-25T05:00"), MedicationTapDose.takeableUntil(said, medication("23:30"), berlin, at("2026-12-25T00:10")))
     }
+
+    /** The server's `cadence-family.ts`. The weekdays of the older field were taken for a daily plan, and a weekly dose went after four hours. */
+    @Test
+    fun `days in a row are taken by the hour, days apart by the day`() {
+        val (monday, weekend) = setOf(Weekday.mon) to setOf(Weekday.sat, Weekday.sun)
+        val apart = setOf(Weekday.mon, Weekday.wed, Weekday.fri)
+        val workdays = apart + Weekday.tue + Weekday.thu
+        val days = listOf(
+            Cadence.Legacy(monday, 1), Cadence.Legacy(apart, 1), Cadence.Legacy(monday, 2), Cadence.Legacy(weekend, 2), Cadence.Weekdays(monday), Cadence.Weekdays(apart),
+            Cadence.EveryNWeeks(2, monday), Cadence.EveryNWeeks(2, weekend), Cadence.Rolling(2), Cadence.Monthly(1),
+        )
+        val hours = listOf(
+            Cadence.Daily, Cadence.Legacy(null, 1), Cadence.Legacy(workdays, 1), Cadence.Legacy(weekend, 1), Cadence.Weekdays(workdays), Cadence.Weekdays(weekend),
+            Cadence.EveryNWeeks(2, workdays), Cadence.Rolling(1), Cadence.OneShot,
+        )
+        assertEquals(emptyList<Cadence>(), days.filterNot(MedicationTapDose::isSparse))
+        assertEquals(emptyList<Cadence>(), hours.filter(MedicationTapDose::isSparse))
+    }
 }

@@ -15,7 +15,14 @@ data class MedicationTodayCount(
     /** Neither taken nor skipped. */
     val open: Int,
     val openMedicationIds: Set<String>,
+    /** With a dose of a day before that can still be taken. It is not one of today's, and it waits all the same. */
+    val earlierMedicationIds: Set<String> = emptySet(),
 ) {
+    val isAnythingOpen: Boolean get() = open > 0 || earlierMedicationIds.isNotEmpty()
+
+    /** Whose dose waits, of today or of before. */
+    val waitingMedicationIds: Set<String> get() = openMedicationIds + earlierMedicationIds
+
     val snapshot: ComplianceSnapshot
         get() = ComplianceSnapshot(scheduledToday = scheduled, takenToday = taken)
 
@@ -48,7 +55,7 @@ val MedicationsStore.todayState: MedicationTodayState
         return when {
             isDoseStateUnconfirmed -> MedicationTodayState.Unconfirmed(count.scheduled)
             doseConfirmation.asOf == null -> MedicationTodayState.Unknown
-            else -> MedicationTodayState.Confirmed(count)
+            else -> MedicationTodayState.Confirmed(count.copy(earlierMedicationIds = openDosesOverMidnight().map { it.medicationId }.toSet()))
         }
     }
 
@@ -66,13 +73,13 @@ object MedicationDigestFilter {
             ?.firstOrNull { it.startsWith("highlight=") }?.substringAfter('=')?.ifEmpty { null }
     }
 
-    /** Unknown keeps the hint, unconfirmed drops it, and confirmed asks today's rows. */
+    /** Unknown keeps the hint, unconfirmed drops it, and confirmed asks the rows, and what is open from before. */
     fun visible(items: List<DailyPriorityItem>, state: MedicationTodayState): List<DailyPriorityItem> = items.filter { item ->
         if (!isDoseHint(item)) return@filter true
         when (state) {
             MedicationTodayState.Unknown -> true
             is MedicationTodayState.Unconfirmed -> false
-            is MedicationTodayState.Confirmed -> medicationId(of = item)?.let { it in state.count.openMedicationIds } ?: (state.count.open > 0)
+            is MedicationTodayState.Confirmed -> medicationId(of = item)?.let { it in state.count.waitingMedicationIds } ?: state.count.isAnythingOpen
         }
     }
 

@@ -70,12 +70,13 @@ class DoseReminders(
         val known = Known(before)
         val ringing = before.armed.filter { it.alarm.ringsAt <= now.plusSeconds(1) }
         val rang = ringing.mapNotNull { ring(it, known, cause, now) }
+        val past = ringLate(before.rung, known, cause, now)
         val shade = notification.shadeID
         val shown = notification.shown()
         // A restart and an update empty the shade without a word. What somebody wiped away stays away.
         val wasEmptied = before.shade != null && before.shade != shade
         fun stood(rung: Rung) = rung.alarm.doseKey in shown || rung in rang && rung.stands || wasEmptied && rung.stands
-        val (remembered, gone) = (before.rung + rang).partition {
+        val (remembered, gone) = (past + rang).partition {
             // What rang far ahead of now did so on a clock that was wrong. The dose is still to come.
             it.at <= now.addingTimeInterval(sameDoseWithin) && (it.at > now.addingTimeInterval(-rungKeptFor) || stood(it))
         }
@@ -137,7 +138,22 @@ class DoseReminders(
         if (!rangLocked) note(alarm.ringsAt, now, armed.way, cause, outcome, alarm)
         if (medication == null || outcome == ReminderLog.Outcome.settled) return null
         if (outcome == ReminderLog.Outcome.shown) notification.show(alarm, medication, quietly = rangLocked)
-        return Rung(alarm, now, stands = outcome == ReminderLog.Outcome.shown)
+        return Rung(alarm, now, stands = outcome == ReminderLog.Outcome.shown, missed = outcome == ReminderLog.Outcome.missed)
+    }
+
+    /**
+     * A dose the phone was off for rings once more, when the server was heard since and still names it. One for each
+     * medication, however many were missed. Without an answer nothing rings: it may have been taken elsewhere.
+     */
+    private fun ringLate(rung: List<Rung>, known: Known, cause: ReminderLog.Cause, now: Instant): List<Rung> {
+        val late = rung.filter { it.missed && known.isNamedSince(it.at, it.alarm) && notification.isAllowed(it.alarm) }.distinctBy { it.alarm.medicationId }
+        for (dose in late) {
+            note(dose.alarm.ringsAt, now, null, cause, ReminderLog.Outcome.shown, dose.alarm)
+            notification.show(dose.alarm, checkNotNull(known.medication(dose.alarm)), quietly = false)
+        }
+        return rung.map { past ->
+            if (late.none { it.alarm.medicationId == past.alarm.medicationId }) past else past.copy(missed = false, stands = past.stands || past in late, at = if (past in late) now else past.at)
+        }
     }
 
     /**
@@ -177,6 +193,7 @@ class DoseReminders(
     /** What is known when the network says nothing: the last list, and what this phone recorded since. */
     private inner class Known(state: State) {
         val accountTimeZone: ZoneId = state.accountTimeZone?.let { tryOrNull { ZoneId.of(it) } } ?: HLClock.deviceZone()
+        private val heardAt: Instant? = state.resolvedAt
         private val own = ledger.entries(recordedAfter = state.resolvedAt)
         private val reopened = ledger.reopenings().filter { it.speaks(after = state.resolvedAt) }
         val medications: List<Medication> = DoseAlarmPlan.applyingOwnTakes(state.medications, own)
@@ -188,6 +205,12 @@ class DoseReminders(
             medications.firstOrNull { it.id == alarm.medicationId && MedicationReminderDeliveryPolicy.plansLocalReminder(it) }
 
         fun isSettled(alarm: DoseAlarm): Boolean = DoseAlarmPlan.isResolved(alarm, resolved, HLClock.deviceZone(), accountTimeZone)
+
+        /** The server was read after [at] and names this dose as the one that is open. */
+        fun isNamedSince(at: Instant, alarm: DoseAlarm): Boolean {
+            val due = medication(alarm)?.nextDueAt ?: return false
+            return heardAt != null && heardAt >= at && due.epochSecond / 60 == (alarm.slot ?: alarm.occurrence).epochSecond / 60 && !isSettled(alarm)
+        }
 
         /** Somebody still has to answer it. */
         fun isOpen(alarm: DoseAlarm): Boolean = !isSettled(alarm) && medication(alarm) != null

@@ -88,6 +88,18 @@ class HomeDTests : RuleTest() {
         assertEquals(TodayAskRoute.Navigate(TodayHeroActionRoute.Insights("weight")), route("future.intent", "/insights/weight"))
     }
 
+    /** A dose of days ago has no row in the list of the day, and only a row can wait. */
+    @Test
+    fun `a dose that cannot wait is asked for without a later`() {
+        val asks = HomeDFixtures.asks(HomeDFixtures.asksJSON)
+        val dose = asks.first { it.kind == "dose_window" }
+        assertEquals(dose, TodayAskRoute.offered(dose) { it == "med-1" })
+        val bare = TodayAskRoute.offered(dose) { false }
+        assertEquals(dose.primaryAction to null, bare.primaryAction to bare.secondaryAction)
+        assertNull(TodayAskRoute.laterAction(bare))
+        for (other in asks - dose) assertEquals(other, TodayAskRoute.offered(other) { false })
+    }
+
     @Test
     fun `a pull runs the later of the row, and a consent has none`() {
         for (ask in HomeDFixtures.asks(HomeDFixtures.asksJSON)) {

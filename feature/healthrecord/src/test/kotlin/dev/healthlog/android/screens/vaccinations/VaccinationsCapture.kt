@@ -30,6 +30,9 @@ class VaccinationsCapture(variant: CaptureVariant) : HealthRecordCapture(variant
     @After
     fun forget() = ServerFeatureKeys.record(emptyList())
 
+    /** The world names its server when it is made, and that one lists nothing. */
+    private fun worldThatGroups() = HealthRecordWorld().also { ServerFeatureKeys.record(listOf(ServerFeatureKey.vaccinationsGroupBy.rawValue)) }
+
     @Test
     fun doses() {
         page("vaccinations", route) { waitForTag("vaccinations.list.row") }
@@ -37,14 +40,12 @@ class VaccinationsCapture(variant: CaptureVariant) : HealthRecordCapture(variant
 
     @Test
     fun dosesByVaccine() {
-        ServerFeatureKeys.record(listOf(ServerFeatureKey.vaccinationsGroupBy.rawValue))
-        page("vaccinations-by-vaccine", route) { waitForTag("vaccinations.list.row") }
+        page("vaccinations-by-vaccine", route, worldThatGroups()) { waitForTag("vaccinations.list.row") }
     }
 
     @Test
     fun dosesMenu() {
-        ServerFeatureKeys.record(listOf(ServerFeatureKey.vaccinationsGroupBy.rawValue))
-        page("vaccinations-menu", route) {
+        page("vaccinations-menu", route, worldThatGroups()) {
             waitForTag("vaccinations.list.row")
             press("vaccinations.settings")
             waitForTag("vaccinations.settings.byDate")

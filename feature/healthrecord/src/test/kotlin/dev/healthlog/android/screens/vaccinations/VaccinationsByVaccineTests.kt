@@ -33,9 +33,9 @@ class VaccinationsByVaccineTests : HealthRecordTest() {
             when {
                 path != LAYOUT -> null
                 method == "GET" && groupBy == null -> 500 to "{}"
-                method == "GET" -> 200 to """{"data":{"version":1,"lists":{"labs":{"groupBy":"flat"},"vaccinations":{"groupBy":"$groupBy"}}},"error":null}"""
+                method == "GET" -> 200 to """{"data":{"version":1,"lists":{"labs":{"groupBy":"none"},"vaccinations":{"groupBy":"$groupBy"}}},"error":null}"""
                 saves != 200 -> saves to """{"data":null,"error":"no"}"""
-                else -> 200 to """{"data":{"version":1,"lists":{"vaccinations":{"groupBy":"${if ("flat" in sent) "flat" else "category"}"}}},"error":null}"""
+                else -> 200 to """{"data":{"version":1,"lists":{"vaccinations":{"groupBy":"${if ("none" in sent) "none" else "category"}"}}},"error":null}"""
             }
         }
         val store = world.container.vaccinationsStore
@@ -53,13 +53,13 @@ class VaccinationsByVaccineTests : HealthRecordTest() {
     @Test
     fun `the choice of the account is read, a missing one is by vaccine`() {
         fun read(json: String) = hlJson.decodeFromString(VaccinationsListLayout.serializer(), json).isByVaccine
-        assertEquals(false, read("""{"version":1,"lists":{"vaccinations":{"groupBy":"flat"}}}"""))
-        for (json in listOf("""{"lists":{"vaccinations":{"groupBy":"category"}}}""", """{"lists":{"labs":{"groupBy":"flat"}}}""", "{}")) assertTrue(json, read(json))
+        assertEquals(false, read("""{"version":1,"lists":{"vaccinations":{"groupBy":"none"}}}"""))
+        for (json in listOf("""{"lists":{"vaccinations":{"groupBy":"category"}}}""", """{"lists":{"labs":{"groupBy":"none"}}}""", "{}")) assertTrue(json, read(json))
     }
 
     @Test
     fun `only this list goes out, so the choice of another one stays`() {
-        assertEquals("""{"version":1,"list":"vaccinations","groupBy":"flat"}""", hlJson.encodeToString(VaccinationsListLayoutPut.serializer(), VaccinationsListLayoutPut(isByVaccine = false)))
+        assertEquals("""{"version":1,"list":"vaccinations","groupBy":"none"}""", hlJson.encodeToString(VaccinationsListLayoutPut.serializer(), VaccinationsListLayoutPut(isByVaccine = false)))
     }
 
     @Test

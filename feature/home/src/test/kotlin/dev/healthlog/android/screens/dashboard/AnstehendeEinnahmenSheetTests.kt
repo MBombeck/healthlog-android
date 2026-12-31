@@ -2,6 +2,7 @@ package dev.healthlog.android.screens.dashboard
 
 import androidx.compose.ui.graphics.Color
 import dev.healthlog.android.designsystem.HLColor
+import dev.healthlog.android.designsystem.HLDateFormat
 import dev.healthlog.android.models.IntakeStatus
 import dev.healthlog.android.models.Medication
 import dev.healthlog.android.models.MedicationIntake
@@ -39,6 +40,19 @@ class AnstehendeEinnahmenSheetTests : RuleTest() {
         assertEquals(0 to 0, snapshot().let { it.totalCount to it.pendingCount })
         assertEquals(listOf("today"), snapshot(intake("yesterday", at(8, day = 29)), intake("today", at(8)), intake("tomorrow", at(8, day = 30).plusSeconds(86_400))).ids)
         assertTrue(snapshot(intake("a", at(8)), medication = medication(active = false)).rows.isEmpty())
+    }
+
+    /** Today's list knows nothing of a weekly dose from last week; the medication names it. */
+    @Test
+    fun `a dose that has been due for days stands first, with its day`() {
+        val since = at(8, day = 26)
+        val sheet = AnstehendeEinnahmenSheet.makeSnapshot(
+            listOf(intake("today", at(18))), listOf(medication(overdueAt = since)), now, Calendar(berlin), serverDoseState = false, earlier = listOf(intake("since", since)),
+        )
+        assertEquals(listOf("since", "today"), sheet.ids)
+        assertTrue(sheet.rows.first().isOverdue)
+        assertEquals("${HLDateFormat.dayMonth(since, relativeTo = now, calendar = Calendar(berlin))}, ${sheet.rows.first().scheduledLabel.substringAfterLast(", ")}", sheet.rows.first().scheduledLabel)
+        assertFalse(", " in sheet.rows.last().scheduledLabel)
     }
 
     @Test

@@ -70,6 +70,8 @@ sealed interface IntakeSlotAttribution {
          */
         val yieldsAfter: Instant? = null,
         val dose: SlotDoseAnswer = SlotDoseAnswer.unsaid,
+        /** Of days ago and open still, by the word of the server. A dose taken any time since may be for it. */
+        val staysOpenForDays: Boolean = false,
     )
 
     /** What is known of the open doses of a day. An empty list is an answer, the other two are none. */
@@ -221,9 +223,10 @@ sealed interface IntakeSlotAttribution {
             return start.addingTimeInterval(-reach) to calendar.dateByAddingDays(1, to = start).addingTimeInterval(reach - 1)
         }
 
-        /** Those a dose at [takenAt] may be for: of its day, and of the evening before or the morning after when near enough. */
+        /** Those a dose at [takenAt] may be for: of its day, and of the evening before or the morning after when near enough, and one open for days. */
         fun inReach(slots: List<DaySlot>, takenAt: Instant, calendar: Calendar): List<DaySlot> = slots.filter {
-            calendar.isDate(it.instant, inSameDayAs = takenAt) || abs(it.instant.timeIntervalSince(takenAt)) <= nearSlotCeilingMinutes * 60
+            calendar.isDate(it.instant, inSameDayAs = takenAt) || abs(it.instant.timeIntervalSince(takenAt)) <= nearSlotCeilingMinutes * 60 ||
+                it.staysOpenForDays && it.instant <= takenAt
         }
 
         private fun slot(of: DaySlot, takenAt: Instant) =

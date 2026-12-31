@@ -26,7 +26,7 @@ import dev.healthlog.android.widgetshared.ResolvedDose
 import java.time.Instant
 import kotlinx.serialization.serializer
 
-// The dose of last evening, which stands in no list of today, and which dose a
+// The dose of last evening or of days ago, which stands in no list of today, and which dose a
 // tap means, see [MedicationTapDose].
 
 /** What is known of the doses of the day before. */
@@ -64,8 +64,44 @@ private fun MedicationIntake.asOpen(): MedicationIntake = MedicationIntake(
     doseState = doseState?.missedAfter?.let { ServerDoseState(state = "due", slotInstant = slotAt, missedAfter = it) },
 )
 
-/** The doses of the day before that are open and can still be taken. */
-fun MedicationsStore.openDosesOverMidnight(now: Instant = HLClock.now()): List<MedicationIntake> {
+/** The doses of the days before that are open and can still be taken: last evening's, and one that has been due for days. */
+fun MedicationsStore.openDosesOverMidnight(now: Instant = HLClock.now()): List<MedicationIntake> =
+    (dosesOpenForDays(now) + openDosesOfDayBefore(now)).distinctBy { it.id }.sortedBy { it.scheduledAt }
+
+/**
+ * A dose that comes every few days or weekly stays open for days, and no list of a day carries it then: the
+ * medication names it with `nextDueAt`. How long it stays open the server says, by naming it until then. The
+ * card's read of the same dose has the moment, for an answer that has grown old. Without it the answer holds
+ * until the plan has had another dose.
+ */
+internal fun MedicationsStore.dosesOpenForDays(now: Instant): List<MedicationIntake> {
+    val dayBefore = dayBeforeSpan(now)
+    fun isMeant(slot: Instant, medication: Medication) = slot < dayBefore.start ||
+        // One of yesterday that is open for hours only is known from yesterday's list and the plan.
+        slot < dayBefore.end && medication.schedule.entries.all { MedicationTapDose.isSparse(it.cadence) || it.unreadRule != null }
+    val named = medications.filter { medication -> medication.countsAsActive && medication.offersIntakeActions && medication.nextDueAt?.let { isMeant(it, medication) } == true }
+    if (named.isEmpty()) return emptyList()
+    return settlingNextDose(named, now = now).mapNotNull { medication ->
+        val slot = medication.nextDueAt?.takeIf { isMeant(it, medication) } ?: return@mapNotNull null
+        val said = complianceCardSnapshots[medication.id]?.currentDose?.takeIf { it.targetAt == slot }
+        if (said?.missedAfter?.let { now >= it } ?: hasPlannedSince(medication, slot, now)) return@mapNotNull null
+        val state = ServerDoseState(
+            state = if (medication.hasOpenOverdueDose) "overdue" else "due",
+            dueAt = said?.dueAt, overdueSince = said?.overdueSince, slotInstant = slot, missedAfter = said?.missedAfter,
+        )
+        val row = MedicationIntake(id = "", medicationId = medication.id, scheduledAt = slot, status = IntakeStatus.pending, doseState = state, slotDose = medication.nextDose)
+        row.copy(id = row.slotKey)
+    }
+}
+
+/** A rolling plan has no other dose before this one is answered, and of a rule the app reads only in part it knows none. */
+private fun MedicationsStore.hasPlannedSince(medication: Medication, slot: Instant, now: Instant): Boolean {
+    val context = MedicationRecurrenceEngine.Context(medication, profileTimeZone, now).copy(serverNextDueAt = null)
+    return medication.schedule.entries.filter { it.cadence !is Cadence.Rolling && it.unreadRule == null }
+        .any { MedicationRecurrenceEngine.occurrences(slot.plusSeconds(60)..now, it, context).isNotEmpty() }
+}
+
+private fun MedicationsStore.openDosesOfDayBefore(now: Instant): List<MedicationIntake> {
     val span = dayBeforeSpan(now)
     val isListOnHand = contract.todayListDay == span.key
     val held = dayBefore?.takeIf { it.day == span.key }
@@ -198,7 +234,7 @@ internal suspend fun MedicationsStore.recheckDayBefore(now: Instant = HLClock.no
     val sessionLease = captureAuthenticatedSessionLease() ?: return
     val span = dayBeforeSpan(now)
     val held = dayBefore?.takeIf { it.day == span.key } ?: DayBefore(span.key)
-    val due = openDosesOverMidnight(now).filter { dose ->
+    val due = openDosesOfDayBefore(now).filter { dose ->
         held.checkedAt[dose.id]?.let { now.timeIntervalSince(it) >= MedicationsStore.doseConfirmationWindow } != false
     }
     if (due.isEmpty()) return

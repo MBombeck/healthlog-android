@@ -46,7 +46,6 @@ HealthLog/Models/MeasurementReminderRow.swift	7b966a0c69961e7e	1773116c4a898ec5	
 HealthLog/Models/Medication+Ingredients.swift	5d1279171a8a6bd0	00152c15ab1a9115	changed since iOS 1.8.0, reference is iOS 1.8.0 (ported)
 HealthLog/Models/MedicationIntake.swift	8577b7bfca6bc126	1d88f5e61fd553a0	ported without withoutVersion; transfer them, write '// omitted: name: reason', or '// inlined: name: where' for a name whose body is here
 HealthLog/Models/MedicationPlanHistory.swift	f3e2978dc311eb94	28d4128154c62295	changed since iOS 1.8.0, reference is iOS 1.8.0 (ported)
-HealthLog/Models/MedicationRecurrenceEngine.swift	2f8bf976f4055b1c	5bc1df397a1e4b57	changed since iOS 1.8.0, reference is iOS 1.8.0 (ported)
 HealthLog/Models/MedicationSideEffectDTO.swift	b0dee953bfede364	afe3a15169d12ce5	changed since iOS 1.8.0, reference is iOS 1.8.0 (ported)
 HealthLog/Models/MetricKindDescriptor+ShortTitle.swift	558be7b293d1ed7c	90429526eb26976f	changed since iOS 1.8.0, reference is iOS 1.8.0 (ported)
 HealthLog/Models/RelatedLink.swift	d20d57105da5616c	b0627af696ac0123	changed since iOS 1.8.0, reference is iOS 1.8.0 (ported)
@@ -195,7 +194,6 @@ HealthLog/Services/APIClient+CredentialCheck.swift	7f068b623106c7cd	bb81e98d9c4e
 HealthLog/Services/APIClient.swift	2fe459b050224ff5	b1679ea257092574	changed since iOS 1.8.0, reference is iOS 1.8.0 (ported)
 HealthLog/Services/APIRequest.swift	d0963f42bd2fc35a	768327e20269d3ac	changed since iOS 1.8.0, reference is iOS 1.8.0 (ported)
 HealthLog/Services/AuthService+RefreshDeviceID.swift	c582fe1768865caa	8c5c988313c6a886	ported without /api/auth/refresh; transfer them, write '// omitted: name: reason', or '// inlined: name: where' for a name whose body is here
-HealthLog/Services/CriticalMedAlarmRouting.swift	c6f7af6577237209	ab9e19969f8a1bdf	changed since iOS 1.8.0, reference is iOS 1.8.0 (adapter)
 HealthLog/Services/DoctorReportService.swift	a8a53b4b59c2f00d	f3e6e8dca82f1252	changed since iOS 1.8.0, reference is iOS 1.8.0 (ported)
 HealthLog/Services/PDF/ReportLocale+Language.swift	5d69980c58f7fdfa	45ef37cc1d0a2103	changed since iOS 1.8.0, reference is iOS 1.8.0 (ported)
 HealthLog/Stores/AllergiesStore.swift	89251983b5c23716	75bea0471d697d49	changed since iOS 1.8.0, reference is iOS 1.8.0 (ported)
@@ -231,13 +229,10 @@ HealthLog/Stores/LogoutClearable.swift	770dc94249a71778	56d793546c71d2b1	changed
 HealthLog/Stores/MeasurementRemindersStore.swift	a62d170af72b70df	bad4bc0378eec9e5	changed since iOS 1.8.0, reference is iOS 1.8.0 (ported)
 HealthLog/Stores/MeasurementsStore.swift	d63901dc2501adb6	3c3c8625316d76d0	changed since iOS 1.8.0, reference is iOS 1.8.0 (ported)
 HealthLog/Stores/MedicationDetailStore+IntakeMutations.swift	32a953c16f3358b6	4494afc53be1ea52	ported without settleHistory; transfer them, write '// omitted: name: reason', or '// inlined: name: where' for a name whose body is here
-HealthLog/Stores/MedicationsStore+CardCompliance.swift	6c8ea9d4e783145d	8a9a44d298cf3322	ported without startCardComplianceFanout; transfer them, write '// omitted: name: reason', or '// inlined: name: where' for a name whose body is here
 HealthLog/Stores/MedicationsStore+EditedDose.swift	0a9cf46fd2f6e88d	19f86774fad58adb	ported without settleOwnDose; transfer them, write '// omitted: name: reason', or '// inlined: name: where' for a name whose body is here
-HealthLog/Stores/MedicationsStore+IntakeUndoTypes.swift	7210233cc1ad945a	fec3ff49933673c3	ported without marked, queuedOperationID, serverEventID; transfer them, write '// omitted: name: reason', or '// inlined: name: where' for a name whose body is here
 HealthLog/Stores/MedicationsStore+LateSkip.swift	8c136252317cd7d4	8893545c7d94fe5c	ported without recordBySlot; transfer them, write '// omitted: name: reason', or '// inlined: name: where' for a name whose body is here
 HealthLog/Stores/MedicationsStore+LocalPlanning.swift	84048baff8954099	c9d48a25e860aff6	ported without hasListForChange, hasMedicationList, knowsDoses, mayReplacePlans, tellHeldChange; transfer them, write '// omitted: name: reason', or '// inlined: name: where' for a name whose body is here
 HealthLog/Stores/MedicationsStore+RealIntakeMark.swift	a0b2567aa38634ff	bf96034347f105c4	ported without completedForUndo; transfer them, write '// omitted: name: reason', or '// inlined: name: where' for a name whose body is here
-HealthLog/Stores/MedicationsStore.swift	0810b317bbf20c33	0044815bb959073c	ported without complianceFreshness; transfer them, write '// omitted: name: reason', or '// inlined: name: where' for a name whose body is here
 HealthLog/Stores/ModuleGate.swift	a09a4dda874a20c2	8d66c52eaade9bd0	changed since iOS 1.8.0, reference is iOS 1.8.0 (ported)
 HealthLog/Stores/MoreRoute.swift	71d128fa2c5b3c9e	2c8fa6f1c96ebdcf	changed since iOS 1.8.0, reference is iOS 1.8.0 (ported)
 HealthLog/Stores/ReportSelectionStore.swift	047bac66ba6b14dc	435d66292d747189	changed since iOS 1.8.0, reference is iOS 1.8.0 (ported)
@@ -257,7 +252,6 @@ HealthLog/Util/JSONDecoder+HLDefault.swift	7d0ab14cf593dbf8	caaa4e7a01cf06ca	cha
 HealthLog/Util/LoadFreshness.swift	0decec121514b2c8	96fc365279fd54bf	changed since iOS 1.8.0, reference is iOS 1.8.0 (ported)
 HealthLog/Util/SeriesDayStats.swift	3c168bca0963f28c	3af09ae2500e8977	changed since iOS 1.8.0, reference is iOS 1.8.0 (ported)
 HealthLog/WidgetShared/ExternalTakeLog.swift	b252284bd22c9e33	2a4f3640c7a69a00	ported without mark; transfer them, write '// omitted: name: reason', or '// inlined: name: where' for a name whose body is here
-HealthLog/WidgetShared/ResolvedDose.swift	c1e940e98f8b1e9a	f8bf83e38bb27777	ported without recordedAtMs; transfer them, write '// omitted: name: reason', or '// inlined: name: where' for a name whose body is here
 data/src/test/resources/requests/intake.correct.json	60b0943d7c3e4b5b	1c13f4d9b2376193	computed from the source of iOS 1.8.0, not from the checkout of iOS 1.8.0; generate it again
 data/src/test/resources/requests/store.corrections.json	60b0943d7c3e4b5b	88dd42129d8142b4	computed from the source of iOS 1.8.0, not from the checkout of iOS 1.8.0; generate it again
 data/src/test/resources/requests/store.doses.json	60b0943d7c3e4b5b	d51a8ea1a93ddfbc	computed from the source of iOS 1.8.0, not from the checkout of iOS 1.8.0; generate it again

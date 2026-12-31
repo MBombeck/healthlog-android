@@ -81,6 +81,17 @@ class HomeFeedbackTests : RuleTest() {
     }
 
     @Test
+    fun `with every dose of today taken one that has been due for days is still named`() {
+        val due = now.minusSeconds(4 * 86_400)
+        val waiting = listOf(candidate("Semaglutide", nextDueAt = due, overdue = true).copy(medicationId = "m2"))
+        for (state in listOf(state(3, 3, 0, emptySet()), state(0, 0, 0, emptySet()))) {
+            val earlier = MedicationTodayState.Confirmed(state.count.copy(earlierMedicationIds = setOf("m2")))
+            assertEquals(TodayMedicationLine.Overdue("Semaglutide", due, openToday = 1), TodayMedicationLine.resolve(waiting, earlier, now))
+            assertEquals("m2", TodayMedicationLine.medicationId(waiting, earlier, now))
+        }
+    }
+
+    @Test
     fun `how many are open is said from two on`() {
         fun text(open: Int) = TodayMedicationLine.Due("Ramipril", at, openToday = open).text { "08:00" }
         val base = localized("daily.morning.toDo.medication.dueAt %@ %@", "Ramipril", "08:00")

@@ -33,19 +33,22 @@ internal class ServerStreamRender {
 /** Reading a long answer against every row takes a while, so not where the page is drawn. */
 internal suspend fun containsForbiddenPattern(`in`: String): Boolean = withContext(Dispatchers.Default) { MDRSafetyFilter.containsForbiddenPattern(`in`) }
 
-/** What the model wrote, or the neutral sentence in its place. */
-internal suspend fun filteredReply(text: String): String = if (containsForbiddenPattern(text)) localized("coach.filtered.refusal") else text
+/** What the model wrote, or the neutral sentence in its place. That one names no number, so the card stands below it when the answer named an emergency. */
+internal suspend fun CoachConversationStore.filteredReply(text: String): String {
+    if (!containsForbiddenPattern(text)) return text
+    CrisisGateNotice.forWithheldAnswer(text)?.let { crisisNotice = it }
+    return localized("coach.filtered.refusal")
+}
+
+/** In the profile of a child this phone keeps what the server keeps, and no more. Null: nothing of the turn. [model] is what the filter left of the model's part. */
+internal fun keptReply(reply: CoachServerService.Reply, model: String?): String? = when {
+    reply.messageId == null -> null
+    reply.fixedIsUnsaved -> model
+    else -> shownReply(reply, model)
+}
 
 /** The filter judges the model alone: the numbers that help stand under a refused answer too. */
-internal suspend fun shownReply(reply: CoachServerService.Reply): String =
-    listOfNotNull(reply.text.ifEmpty { null }?.let { filteredReply(it) }, reply.fixedText).joinToString("\n\n")
-
-/** In the profile of a child this phone keeps what the server keeps, and no more. Null: nothing of the turn. */
-internal suspend fun keptReply(reply: CoachServerService.Reply): String? = when {
-    reply.messageId == null -> null
-    reply.fixedIsUnsaved -> reply.text.ifEmpty { null }?.let { filteredReply(it) }
-    else -> shownReply(reply)
-}
+internal fun shownReply(reply: CoachServerService.Reply, model: String?): String = listOfNotNull(model, reply.fixedText).joinToString("\n\n")
 
 internal fun CoachConversationStore.upsertStreamingAssistant(text: String, isFirstPartial: Boolean) {
     val last = chat.lastOrNull()

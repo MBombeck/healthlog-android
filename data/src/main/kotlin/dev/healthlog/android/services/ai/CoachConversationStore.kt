@@ -147,7 +147,8 @@ class CoachConversationStore(
         val render = ServerStreamRender()
         try {
             val reply = respondOnServer(userText = userText, conversationID = prior, scope = if (prior == null) launchScope?.wireScope else null, render = render)
-            val replyText = shownReply(reply)
+            val model = reply.text.ifEmpty { null }?.let { filteredReply(it) }
+            val replyText = shownReply(reply, model)
             serverConversationID = reply.conversationId?.ifEmpty { null } ?: prior
             rememberConversationID(serverConversationID)
             upsertStreamingAssistant(replyText, isFirstPartial = !render.didAppend)
@@ -160,7 +161,7 @@ class CoachConversationStore(
                 reply.usage?.takeIf { it.totalTokens != null }?.let { usageByEntity = usageByEntity + (entityID to it) }
                 live.settle(reply, entityID = entityID)
             }
-            val kept = if (isOwn) replyText else keptReply(reply)
+            val kept = if (isOwn) replyText else keptReply(reply, model)
             if (kept != null) {
                 if (!isOwn) persistMessage(CoachChatRole.user, userText, userID = userID)
                 persistMessage(CoachChatRole.assistant, kept, userID = userID)

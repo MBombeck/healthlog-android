@@ -269,6 +269,20 @@ class CoachConversationStoreTests : StoreTest() {
         }
     }
 
+    /** The sentence in place of the answer names no number. */
+    @Test
+    fun `an emergency named in a refused answer stays as the card below it`() = onMain {
+        val store = store()
+        answers(token("Call 911 and take two tablets."), done())
+        store.send("What does this value mean?")
+        assertEquals(localized("coach.filtered.refusal"), store.chat.last().content)
+        assertEquals(CrisisGate.Kind.emergency, store.crisisNotice?.kind)
+        answers(token(dose), done())
+        store.send("And now?")
+        assertEquals(localized("coach.filtered.refusal"), store.chat.last().content)
+        assertNull("no emergency in this one", store.crisisNotice)
+    }
+
     @Test
     fun `in the profile of a child the phone keeps what the server keeps`() = onMain {
         val calm = "Calm."

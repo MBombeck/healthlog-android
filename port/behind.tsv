@@ -178,9 +178,7 @@ HealthLog/Screens/Settings/Sub/SourcePriorityEditorScreen.swift	444b68a87d49f773
 HealthLog/Screens/Settings/TwoFactorManagementScreen.swift	e36b0cd612987ea7	79612e76195dbeb8	changed since iOS 1.8.0, reference is iOS 1.8.0 (ported)
 HealthLog/Screens/Settings/WhoopIntegrationScreen.swift	bf2c2af04d3c27d5	3953d63e4e7923e5	changed since iOS 1.7.3, reference is iOS 1.8.0 (ported)
 HealthLog/Screens/Shared/HistoryLineChart.swift	4abe8fc5f677752a	14fd4b8ed152de68	changed since iOS 1.7.3, reference is iOS 1.8.0 (ported)
-HealthLog/Services/AI/CoachConversationStore+Helpers.swift	a123af56c1d95d72	25c61c0dbd16e30b	changed since iOS 1.8.0, reference is iOS 1.8.0 (ported)
 HealthLog/Services/AI/CoachConversationStore+Reasoning.swift	dd0af758b9d55af9	b7b6884606c4cc33	changed since iOS 1.8.0, reference is iOS 1.8.0 (ported)
-HealthLog/Services/AI/CrisisGateNotice.swift	adc51b1cc4be2dff	a427ad6887080a68	changed since iOS 1.8.0, reference is iOS 1.8.0 (ported)
 HealthLog/Services/AI/MDRSafetyFilter+Clauses.swift	598031ee958c1a36	93fb18b9e9fcb511	ported without fold; transfer them, write '// omitted: name: reason', or '// inlined: name: where' for a name whose body is here
 HealthLog/Services/AI/MDRSafetyFilter+Dutch.swift	3fd4d0aea9a5c607	42a4f0ef12b6bee6	changed since iOS 1.8.0, reference is iOS 1.8.0 (ported)
 HealthLog/Services/AI/MDRSafetyFilter+Exemptions.swift	6aa078c727c931b8	535428a7fccaa733	changed since iOS 1.8.0, reference is iOS 1.8.0 (ported)

@@ -7,6 +7,7 @@ import struct
 import sys
 import tempfile
 import unittest
+from unittest import mock
 
 PORT = pathlib.Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(PORT))
@@ -366,6 +367,21 @@ class Expected(unittest.TestCase):
         self.assertEqual({(kind, what, wanted, here) for kind, what, wanted, here, _ in expected.problems_in(screen, "englishDark", self.reader, found)}, {
             ("font", "Take now", "15/500", "15/600"), ("gap", "Take now | Later", "8", "12.0"), ("height", "page.save", "minHeight 56", "44")})
 
+    def test_a_run_of_some_modules_leaves_the_words_of_the_others(self):
+        self.said()
+        rows = {"Page.swift": {"status": "ported", "kotlin": "feature/a/src/main/kotlin/Page.kt"}}
+
+        def words(modules):
+            with mock.patch.object(expected, "Reader", lambda *_: self.reader), mock.patch.object(expected.portmap, "read_rows", lambda _: rows):
+                return sorted(what for kind, what in expected.read(self.reader.ios, modules=modules)[1] if kind == "font")
+
+        self.assertEqual(words(None), ["Later", "Take now"])
+        self.assertEqual(words({"feature/a"}), ["Later", "Take now"])
+        self.assertEqual(words({"feature/b"}), [])
+        self.reader.android = {"later.of.another.page": {"de": "Later", "en": "Later"}}
+        self.assertEqual(words({"feature/a"}), ["Take now"])
+        self.assertEqual(words(None), ["Later", "Take now"])
+
 
 class Probes(Folder):
     def test_dead_nameless_and_restless(self):
@@ -380,6 +396,14 @@ class Probes(Folder):
         self.assertEqual(probes.check(self.root, rows)[0], [])
         rows.append({"kind": "nameless", "capture": "*", "what": "gone", "reason": "is meant to be so"})
         self.assertIn("no longer needed", probes.check(self.root, rows)[0][0])
+        self.assertEqual(probes.check(self.root, rows, partly=True)[0], [])
+        self.assertEqual(len(probes.check(self.root, [], partly=True)[0]), 4)
+
+    def test_a_touch_that_finds_nothing_this_time_keeps_its_line(self):
+        for n in range(101):
+            self.write(f"app/build/outputs/captures/page-{n}/probe/touch.json", {"name": f"page-{n}", "frames": 20, "scroll": {}, "touches": []})
+        rows = [{"kind": kind, "capture": capture, "what": "x", "reason": "is meant to be so"} for kind in ("silent", "unseen") for capture in ("page-1*", "gone")]
+        self.assertEqual([line.split(":")[1] for line in probes.check(self.root, rows)[0]], [" silent gone x", " unseen gone x"])
 
     def test_a_reason_is_required(self):
         path = self.write("probes.tsv", "kind\tcapture\twhat\treason\nsilent\t*\tx\tok\n")

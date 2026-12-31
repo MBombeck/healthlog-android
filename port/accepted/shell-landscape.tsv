@@ -1,0 +1,256 @@
+# englishDark
+77 74 81 41	role=staticText label=More heading=True
+665 74 44 44	id=more.toolbar.search role=button label=Search actionable=True
+709 74 44 44	id=more.toolbar.share role=button label=Share with your doctor actionable=True
+753 74 44 44	id=more.toolbar.gear role=button label=Open Settings actionable=True
+77 142 720 15	role=staticText label=Health & care heading=True
+93 173 688 44	id=more.row.about_me role=button label=About me, Profile, conditions, allergies, family actionable=True
+93 233 688 44	id=more.row.labs role=button label=Lab results, Blood panels, biomarkers actionable=True
+93 293 688 44	id=more.row.visits role=button label=Visits, Doctor visits, upcoming and past actionable=True
+93 353 688 44	id=more.row.illness role=button label=Illness, Illnesses, injuries, symptoms actionable=True
+93 413 688 44	id=more.row.vaccinations role=button label=Vaccinations, Vaccine, date and lot actionable=True
+93 473 688 44	id=more.row.documents role=button label=Documents, Doctor's letters, reports, scans actionable=True
+93 533 688 44	id=more.row.nutrition role=button label=Nutrition, Vitamins, minerals, water actionable=True
+93 593 688 44	id=more.row.environment role=button label=Environment, Weather, location context actionable=True
+93 653 688 44	id=more.row.mental_wellbeing role=button label=Mental wellbeing, PHQ-9, GAD-7, WHO-5, SCI actionable=True
+93 713 688 44	id=more.row.vorsorge role=button label=Care, Check-up reminders, visits actionable=True
+93 773 688 44	id=more.row.medical_sources role=button label=Medical sources, Guidelines, reference ranges, methods actionable=True
+77 849 720 15	role=staticText label=Records & achievements heading=True
+93 881 688 44	id=more.row.timeline role=button label=Timeline, Conditions, medications and values over time actionable=True
+93 941 688 44	id=more.row.personal_records role=button label=Personal records, Best values, streaks, milestones actionable=True
+93 1001 688 44	id=more.row.achievements role=button label=Achievements, Badges, milestones actionable=True
+93 1061 688 44	id=more.row.workouts role=button label=Workouts, Workouts from Health Connect actionable=True
+93 1121 688 44	id=more.row.measurements role=button label=Measurements, Every reading, newest first actionable=True
+242 323 84 53	id=house role=button label=Home actionable=True
+319 323 84 53	id=pills role=button label=Meds actionable=True
+409 322 56 56	id=plus.circle role=button label=Add measurement actionable=True
+471 323 84 53	id=sparkles role=button label=Insights actionable=True
+547 323 84 53	id=ellipsis role=button label=More actionable=True selected=True
+77 74 81 41	text=More
+77 74 81 41	text=More lines=1
+77 142 720 15	text=Health & care lines=1
+131 178 68 18	text=About me lines=1
+131 198 196 14	text=Profile, conditions, allergies, family lines=1
+131 238 78 18	text=Lab results lines=1
+131 258 143 14	text=Blood panels, biomarkers lines=1
+131 298 39 18	text=Visits lines=1
+131 318 185 14	text=Doctor visits, upcoming and past lines=1
+131 358 45 18	text=Illness lines=1
+131 378 161 14	text=Illnesses, injuries, symptoms lines=1
+131 418 90 18	text=Vaccinations lines=1
+131 438 119 14	text=Vaccine, date and lot lines=1
+131 478 80 18	text=Documents lines=1
+131 498 173 14	text=Doctor's letters, reports, scans lines=1
+131 538 61 18	text=Nutrition lines=1
+131 558 142 14	text=Vitamins, minerals, water lines=1
+131 598 88 18	text=Environment lines=1
+131 618 144 14	text=Weather, location context lines=1
+131 658 120 18	text=Mental wellbeing lines=1
+131 678 156 14	text=PHQ-9, GAD-7, WHO-5, SCI lines=1
+131 718 34 18	text=Care lines=1
+131 738 151 14	text=Check-up reminders, visits lines=1
+131 778 116 18	text=Medical sources lines=1
+131 798 218 14	text=Guidelines, reference ranges, methods lines=1
+77 849 720 15	text=Records & achievements lines=1
+131 886 60 18	text=Timeline lines=1
+131 906 256 14	text=Conditions, medications and values over time lines=1
+131 946 119 18	text=Personal records lines=1
+131 966 180 14	text=Best values, streaks, milestones lines=1
+131 1006 100 18	text=Achievements lines=1
+131 1026 109 14	text=Badges, milestones lines=1
+131 1066 67 18	text=Workouts lines=1
+131 1086 174 14	text=Workouts from Health Connect lines=1
+131 1126 105 18	text=Measurements lines=1
+131 1146 151 14	text=Every reading, newest first lines=1
+# germanLargestFont
+77 74 99 49	role=staticText label=Mehr heading=True
+605 131 64 64	id=more.toolbar.search role=button label=Suche actionable=True
+669 131 64 64	id=more.toolbar.share role=button label=Mit dem Arzt teilen actionable=True
+733 131 64 64	id=more.toolbar.gear role=button label=Einstellungen öffnen actionable=True
+77 219 720 30	role=staticText label=Gesundheit & Vorsorge heading=True
+93 265 688 114	id=more.row.about_me role=button label=Über mich, Profil, Vorerkrankungen, Allergien, Familie actionable=True
+93 395 688 114	id=more.row.labs role=button label=Laborwerte, Blutbilder, Biomarker actionable=True
+93 524 688 114	id=more.row.visits role=button label=Termine, Anstehende und vergangene Termine actionable=True
+93 654 688 114	id=more.row.illness role=button label=Krankheit, Erkrankungen, Verletzungen, Symptome actionable=True
+93 784 688 114	id=more.row.vaccinations role=button label=Impfungen, Impfstoff, Datum und Charge actionable=True
+93 913 688 114	id=more.row.documents role=button label=Dokumente, Arztbriefe, Befunde, Scans actionable=True
+93 1043 688 114	id=more.row.nutrition role=button label=Ernährung, Vitamine, Mineralstoffe, Wasser actionable=True
+93 1173 688 114	id=more.row.environment role=button label=Umwelt, Wetter, Standortkontext actionable=True
+93 1302 688 114	id=more.row.mental_wellbeing role=button label=Seelisches Wohlbefinden, PHQ-9, GAD-7, WHO-5, SCI actionable=True
+93 1432 688 114	id=more.row.vorsorge role=button label=Vorsorge, Vorsorge-Erinnerungen, Termine actionable=True
+93 1562 688 114	id=more.row.medical_sources role=button label=Medizinische Quellen, Leitlinien, Referenzbereiche, Methoden actionable=True
+77 1707 720 30	role=staticText label=Rekorde & Erfolge heading=True
+93 1753 688 114	id=more.row.timeline role=button label=Zeitleiste, Erkrankungen, Medikamente und Werte im Verlauf actionable=True
+93 1883 688 114	id=more.row.personal_records role=button label=Persönliche Rekorde, Bestwerte, Serien, Meilensteine actionable=True
+93 2012 688 114	id=more.row.achievements role=button label=Erfolge, Abzeichen, Meilensteine actionable=True
+93 2142 688 114	id=more.row.workouts role=button label=Trainings, Trainings aus Health Connect actionable=True
+93 2272 688 114	id=more.row.measurements role=button label=Messungen, Alle Messwerte, neueste zuerst actionable=True
+242 323 84 53	id=house role=button label=Dashboard actionable=True
+319 323 84 53	id=pills role=button label=Medikamente actionable=True
+409 322 56 56	id=plus.circle role=button label=Messwert erfassen actionable=True
+471 323 84 53	id=sparkles role=button label=Insights actionable=True
+547 323 84 53	id=ellipsis role=button label=Mehr actionable=True selected=True
+77 74 99 49	text=Mehr
+77 74 99 49	text=Mehr lines=1
+77 219 720 30	text=Gesundheit & Vorsorge lines=1
+93 316 123 32	text=Über mich lines=1
+93 350 425 29	text=Profil, Vorerkrankungen, Allergien, Familie lines=1
+93 445 137 32	text=Laborwerte lines=1
+93 480 213 29	text=Blutbilder, Biomarker lines=1
+93 575 96 32	text=Termine lines=1
+93 609 388 29	text=Anstehende und vergangene Termine lines=1
+93 705 115 32	text=Krankheit lines=1
+93 739 415 29	text=Erkrankungen, Verletzungen, Symptome lines=1
+93 834 130 32	text=Impfungen lines=1
+93 869 298 29	text=Impfstoff, Datum und Charge lines=1
+93 964 139 32	text=Dokumente lines=1
+93 998 275 29	text=Arztbriefe, Befunde, Scans lines=1
+93 1094 124 32	text=Ernährung lines=1
+93 1128 325 29	text=Vitamine, Mineralstoffe, Wasser lines=1
+93 1223 92 32	text=Umwelt lines=1
+93 1258 244 29	text=Wetter, Standortkontext lines=1
+93 1353 301 32	text=Seelisches Wohlbefinden lines=1
+93 1387 289 29	text=PHQ-9, GAD-7, WHO-5, SCI lines=1
+93 1483 108 32	text=Vorsorge lines=1
+93 1517 335 29	text=Vorsorge-Erinnerungen, Termine lines=1
+93 1612 256 32	text=Medizinische Quellen lines=1
+93 1647 401 29	text=Leitlinien, Referenzbereiche, Methoden lines=1
+77 1707 720 30	text=Rekorde & Erfolge lines=1
+93 1804 110 32	text=Zeitleiste lines=1
+93 1838 518 29	text=Erkrankungen, Medikamente und Werte im Verlauf lines=1
+93 1933 244 32	text=Persönliche Rekorde lines=1
+93 1968 325 29	text=Bestwerte, Serien, Meilensteine lines=1
+93 2063 85 32	text=Erfolge lines=1
+93 2097 251 29	text=Abzeichen, Meilensteine lines=1
+93 2193 109 32	text=Trainings lines=1
+93 2227 304 29	text=Trainings aus Health Connect lines=1
+93 2322 140 32	text=Messungen lines=1
+93 2357 323 29	text=Alle Messwerte, neueste zuerst lines=1
+# germanLight
+77 74 81 41	role=staticText label=Mehr heading=True
+665 74 44 44	id=more.toolbar.search role=button label=Suche actionable=True
+709 74 44 44	id=more.toolbar.share role=button label=Mit dem Arzt teilen actionable=True
+753 74 44 44	id=more.toolbar.gear role=button label=Einstellungen öffnen actionable=True
+77 142 720 15	role=staticText label=Gesundheit & Vorsorge heading=True
+93 173 688 44	id=more.row.about_me role=button label=Über mich, Profil, Vorerkrankungen, Allergien, Familie actionable=True
+93 233 688 44	id=more.row.labs role=button label=Laborwerte, Blutbilder, Biomarker actionable=True
+93 293 688 44	id=more.row.visits role=button label=Termine, Anstehende und vergangene Termine actionable=True
+93 353 688 44	id=more.row.illness role=button label=Krankheit, Erkrankungen, Verletzungen, Symptome actionable=True
+93 413 688 44	id=more.row.vaccinations role=button label=Impfungen, Impfstoff, Datum und Charge actionable=True
+93 473 688 44	id=more.row.documents role=button label=Dokumente, Arztbriefe, Befunde, Scans actionable=True
+93 533 688 44	id=more.row.nutrition role=button label=Ernährung, Vitamine, Mineralstoffe, Wasser actionable=True
+93 593 688 44	id=more.row.environment role=button label=Umwelt, Wetter, Standortkontext actionable=True
+93 653 688 44	id=more.row.mental_wellbeing role=button label=Seelisches Wohlbefinden, PHQ-9, GAD-7, WHO-5, SCI actionable=True
+93 713 688 44	id=more.row.vorsorge role=button label=Vorsorge, Vorsorge-Erinnerungen, Termine actionable=True
+93 773 688 44	id=more.row.medical_sources role=button label=Medizinische Quellen, Leitlinien, Referenzbereiche, Methoden actionable=True
+77 849 720 15	role=staticText label=Rekorde & Erfolge heading=True
+93 881 688 44	id=more.row.timeline role=button label=Zeitleiste, Erkrankungen, Medikamente und Werte im Verlauf actionable=True
+93 941 688 44	id=more.row.personal_records role=button label=Persönliche Rekorde, Bestwerte, Serien, Meilensteine actionable=True
+93 1001 688 44	id=more.row.achievements role=button label=Erfolge, Abzeichen, Meilensteine actionable=True
+93 1061 688 44	id=more.row.workouts role=button label=Trainings, Trainings aus Health Connect actionable=True
+93 1121 688 44	id=more.row.measurements role=button label=Messungen, Alle Messwerte, neueste zuerst actionable=True
+242 323 84 53	id=house role=button label=Dashboard actionable=True
+319 323 84 53	id=pills role=button label=Medikamente actionable=True
+409 322 56 56	id=plus.circle role=button label=Messwert erfassen actionable=True
+471 323 84 53	id=sparkles role=button label=Insights actionable=True
+547 323 84 53	id=ellipsis role=button label=Mehr actionable=True selected=True
+77 74 81 41	text=Mehr
+77 74 81 41	text=Mehr lines=1
+77 142 720 15	text=Gesundheit & Vorsorge lines=1
+131 178 73 18	text=Über mich lines=1
+131 198 236 14	text=Profil, Vorerkrankungen, Allergien, Familie lines=1
+131 238 81 18	text=Laborwerte lines=1
+131 258 117 14	text=Blutbilder, Biomarker lines=1
+131 298 58 18	text=Termine lines=1
+131 318 212 14	text=Anstehende und vergangene Termine lines=1
+131 358 68 18	text=Krankheit lines=1
+131 378 228 14	text=Erkrankungen, Verletzungen, Symptome lines=1
+131 418 76 18	text=Impfungen lines=1
+131 438 163 14	text=Impfstoff, Datum und Charge lines=1
+131 478 81 18	text=Dokumente lines=1
+131 498 152 14	text=Arztbriefe, Befunde, Scans lines=1
+131 538 73 18	text=Ernährung lines=1
+131 558 178 14	text=Vitamine, Mineralstoffe, Wasser lines=1
+131 598 54 18	text=Umwelt lines=1
+131 618 133 14	text=Wetter, Standortkontext lines=1
+131 658 178 18	text=Seelisches Wohlbefinden lines=1
+131 678 156 14	text=PHQ-9, GAD-7, WHO-5, SCI lines=1
+131 718 64 18	text=Vorsorge lines=1
+131 738 185 14	text=Vorsorge-Erinnerungen, Termine lines=1
+131 778 151 18	text=Medizinische Quellen lines=1
+131 798 219 14	text=Leitlinien, Referenzbereiche, Methoden lines=1
+77 849 720 15	text=Rekorde & Erfolge lines=1
+131 886 65 18	text=Zeitleiste lines=1
+131 906 284 14	text=Erkrankungen, Medikamente und Werte im Verlauf lines=1
+131 946 144 18	text=Persönliche Rekorde lines=1
+131 966 177 14	text=Bestwerte, Serien, Meilensteine lines=1
+131 1006 51 18	text=Erfolge lines=1
+131 1026 137 14	text=Abzeichen, Meilensteine lines=1
+131 1066 65 18	text=Trainings lines=1
+131 1086 167 14	text=Trainings aus Health Connect lines=1
+131 1126 82 18	text=Messungen lines=1
+131 1146 176 14	text=Alle Messwerte, neueste zuerst lines=1
+# koreanLight
+77 74 102 50	role=staticText label=더 보기 heading=True
+665 74 44 44	id=more.toolbar.search role=button label=검색 actionable=True
+709 74 44 44	id=more.toolbar.share role=button label=의사와 공유 actionable=True
+753 74 44 44	id=more.toolbar.gear role=button label=설정 열기 actionable=True
+77 148 720 19	role=staticText label=건강 및 관리 heading=True
+93 182 688 44	id=more.row.about_me role=button label=나에 대해, 프로필, 질환, 알레르기, 가족력 actionable=True
+93 242 688 44	id=more.row.labs role=button label=검사 결과, 혈액 검사, 바이오마커 actionable=True
+93 302 688 44	id=more.row.visits role=button label=진료, 예정된 진료와 지난 진료 actionable=True
+93 362 688 44	id=more.row.illness role=button label=아픈 날, 질병, 부상, 증상 actionable=True
+93 422 688 44	id=more.row.vaccinations role=button label=예방접종, 백신, 날짜, 로트 actionable=True
+93 482 688 44	id=more.row.documents role=button label=문서, 진료 소견서, 보고서, 영상 자료 actionable=True
+93 542 688 44	id=more.row.nutrition role=button label=영양, 비타민, 미네랄, 수분 actionable=True
+93 602 688 44	id=more.row.environment role=button label=환경, 날씨, 위치 정보 actionable=True
+93 662 688 44	id=more.row.mental_wellbeing role=button label=정신 건강, PHQ-9, GAD-7, WHO-5, SCI actionable=True
+93 722 688 44	id=more.row.vorsorge role=button label=건강검진, 건강검진 알림, 진료 actionable=True
+93 782 688 44	id=more.row.medical_sources role=button label=의학 출처, 가이드라인, 참고 범위, 방법 actionable=True
+77 858 720 19	role=staticText label=기록 및 업적 heading=True
+93 893 688 44	id=more.row.timeline role=button label=타임라인, 질환, 약, 수치의 흐름 actionable=True
+93 953 688 44	id=more.row.personal_records role=button label=개인 기록, 최고 기록, 연속 기록, 마일스톤 actionable=True
+93 1013 688 44	id=more.row.achievements role=button label=업적, 배지, 마일스톤 actionable=True
+93 1073 688 44	id=more.row.workouts role=button label=운동, Health Connect의 운동 actionable=True
+93 1133 688 44	id=more.row.measurements role=button label=측정, 모든 측정값, 최신순 actionable=True
+242 323 84 53	id=house role=button label=홈 actionable=True
+319 323 84 53	id=pills role=button label=약 actionable=True
+409 322 56 56	id=plus.circle role=button label=측정값 추가 actionable=True
+471 323 84 53	id=sparkles role=button label=인사이트 actionable=True
+547 323 84 53	id=ellipsis role=button label=더 보기 actionable=True selected=True
+77 74 102 50	text=더 보기
+77 74 102 50	text=더 보기 lines=1
+77 148 720 19	text=건강 및 관리 lines=1
+131 183 59 22	text=나에 대해 lines=1
+131 207 155 18	text=프로필, 질환, 알레르기, 가족력 lines=1
+131 243 59 22	text=검사 결과 lines=1
+131 267 111 18	text=혈액 검사, 바이오마커 lines=1
+131 303 28 22	text=진료 lines=1
+131 327 122 18	text=예정된 진료와 지난 진료 lines=1
+131 363 46 22	text=아픈 날 lines=1
+131 387 81 18	text=질병, 부상, 증상 lines=1
+131 423 55 22	text=예방접종 lines=1
+131 447 81 18	text=백신, 날짜, 로트 lines=1
+131 483 28 22	text=문서 lines=1
+131 507 155 18	text=진료 소견서, 보고서, 영상 자료 lines=1
+131 543 28 22	text=영양 lines=1
+131 567 104 18	text=비타민, 미네랄, 수분 lines=1
+131 603 28 22	text=환경 lines=1
+131 627 78 18	text=날씨, 위치 정보 lines=1
+131 665 59 22	text=정신 건강 lines=1
+131 689 156 14	text=PHQ-9, GAD-7, WHO-5, SCI lines=1
+131 723 55 22	text=건강검진 lines=1
+131 747 100 18	text=건강검진 알림, 진료 lines=1
+131 783 59 22	text=의학 출처 lines=1
+131 807 141 18	text=가이드라인, 참고 범위, 방법 lines=1
+77 858 720 19	text=기록 및 업적 lines=1
+131 894 55 22	text=타임라인 lines=1
+131 918 107 18	text=질환, 약, 수치의 흐름 lines=1
+131 954 59 22	text=개인 기록 lines=1
+131 978 155 18	text=최고 기록, 연속 기록, 마일스톤 lines=1
+131 1014 28 22	text=업적 lines=1
+131 1038 74 18	text=배지, 마일스톤 lines=1
+131 1074 28 22	text=운동 lines=1
+131 1098 125 18	text=Health Connect의 운동 lines=1
+131 1134 28 22	text=측정 lines=1
+131 1158 100 18	text=모든 측정값, 최신순 lines=1

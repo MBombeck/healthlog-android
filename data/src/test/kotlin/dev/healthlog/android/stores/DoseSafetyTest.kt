@@ -1,5 +1,6 @@
 package dev.healthlog.android.stores
 
+import androidx.compose.runtime.derivedStateOf
 import dev.healthlog.android.Answer
 import dev.healthlog.android.TestServer
 import dev.healthlog.android.World
@@ -52,9 +53,10 @@ import java.time.Duration
 import java.time.Instant
 import java.time.ZoneId
 import java.util.UUID
-import java.util.concurrent.CountDownLatch
 import java.util.concurrent.ConcurrentHashMap
+import java.util.concurrent.CountDownLatch
 import java.util.concurrent.Executors
+import java.util.concurrent.TimeUnit
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.ExperimentalCoroutinesApi
@@ -69,6 +71,7 @@ import mockwebserver3.RecordedRequest
 import org.junit.After
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
+import org.junit.Assert.assertNotEquals
 import org.junit.Assert.assertNotNull
 import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
@@ -360,6 +363,56 @@ class DoseSafetyTest {
             if ("reminder" !in name) assertEquals("$what: the reason is still there to read", told, phone.store.error)
             assertNull("$what: nothing of this phone to undo", phone.undo.current)
             assertEquals("$what: by its slot", emptyList<String>(), byRow())
+        }
+    }
+
+    /** The refusal tells the phone of the dose. Neither the stored list nor an answer from before may offer it once more. */
+    @Test
+    fun `a dose the refusal told of is not open again before the server is read`() = onMain {
+        for (since in listOf(0L, 60L)) for ((name, way) in allWays) {
+            if ("reminder" in name) continue
+            val what = "$name, $since s after the list"
+            begin()
+            val phone = Phone().open()
+            val earlier = morning.plusSeconds(600)
+            doses.takenElsewhere(morning, earlier)
+            now = start.plusSeconds(since)
+            // The write is answered, the read after it is not.
+            instead = { if (it.method == "GET" && server.requests.any { sent -> sent.method != "GET" }) Answer(503) else null }
+            phone.way(morning)
+            assertEquals(what, "taken $earlier", phone.shows(morning))
+        }
+    }
+
+    @Test
+    fun `nor does a list that was asked for before the refusal open it`() = onMain {
+        for (late in listOf(0L, 60L)) {
+            begin()
+            val phone = Phone().open()
+            val earlier = morning.plusSeconds(600)
+            val arrives = CountDownLatch(1)
+            val isAsked = CountDownLatch(1)
+            val old = doses.answer("GET", "/api/medications/intake", mapOf("scope" to "today"), "")!!
+            instead = {
+                if (it.method != "GET" || it.url.queryParameter("scope") != "today") {
+                    null
+                } else if (isAsked.count == 1L) {
+                    isAsked.countDown()
+                    arrives.await(20, TimeUnit.SECONDS)
+                    Answer(old.status, old.body)
+                } else {
+                    Answer(503)
+                }
+            }
+            val load = async { phone.store.load(force = true) }
+            withContext(Dispatchers.IO) { isAsked.await(20, TimeUnit.SECONDS) }
+            doses.takenElsewhere(morning, earlier)
+            now = start.plusSeconds(5)
+            phone.store.markIntakeQuick(phone.row(morning).id, IntakeStatus.skipped, now)
+            now = now.plusSeconds(late)
+            arrives.countDown()
+            load.await()
+            assertEquals("the list came $late s after the refusal", "taken $earlier", phone.shows(morning))
         }
     }
 
@@ -1443,6 +1496,29 @@ class DoseSafetyTest {
         phone.store.logIntakeFree("med-1", takenAt = now, skipped = false, scheduledFor = morning)
         phone.repo.recordFromReminder("med-1", noon, IntakeStatus.taken, takenAt = noon)
         assertEquals("for the reminders and for every page", listOf(true), noted.distinct())
+    }
+
+    /**
+     * A page keeps what is settled until something it read changes. A dose of tomorrow stands in the ledger alone, and
+     * the page went on naming the dose that had just been skipped.
+     */
+    @Test
+    fun `however a dose is written, an open page knows it at once`() = onMain {
+        val (tomorrow, later) = listOf(1L, 2L).map { morning.plus(Duration.ofDays(it)) }
+        begin(slots = listOf(morning, noon, tomorrow, later))
+        val phone = Phone().open()
+        val page = derivedStateOf { phone.store.settledDoses() }
+        suspend fun writes(what: String, write: suspend () -> Unit) {
+            val before = page.value
+            write()
+            assertEquals(what, phone.store.settledDoses().toSet(), page.value.toSet())
+            assertNotEquals(what, before.toSet(), page.value.toSet())
+        }
+        writes("skipped in the form") { phone.store.logIntakeFree("med-1", takenAt = now, skipped = true, scheduledFor = tomorrow) }
+        writes("a tap") { phone.store.markIntakeQuick(phone.row(morning).id, IntakeStatus.taken, now) }
+        isDown = true
+        writes("a tap that waits") { phone.store.markIntakeQuick(phone.row(noon).id, IntakeStatus.skipped, now) }
+        writes("the form, and it waits") { phone.store.logIntakeFree("med-1", takenAt = now, skipped = true, scheduledFor = later) }
     }
 
     @Test

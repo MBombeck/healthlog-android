@@ -38,6 +38,7 @@ import dev.healthlog.android.screens.withoutSummary
 import dev.healthlog.android.stores.MoreRoute
 import dev.healthlog.android.stores.delete
 import dev.healthlog.android.stores.documentsStore
+import dev.healthlog.android.stores.thumbnail
 import dev.healthlog.android.testing.capture.CaptureVariant
 import dev.healthlog.android.testing.capture.ScreenCapture
 import dev.healthlog.android.util.Task
@@ -56,7 +57,13 @@ import org.robolectric.annotation.Config
 @Config(sdk = [ScreenCapture.SDK], shadows = [PaperPdfRenderer::class, PaperPdfRenderer.Page::class])
 class DocumentsCapture(variant: CaptureVariant) : FiledRecordsCapture(variant) {
     private val context get() = ApplicationProvider.getApplicationContext<Context>()
-    private fun vault(assist: Boolean = false, used: Long = 41_000_000, change: RecordsWorld.() -> Unit = {}) = world { withVault(assist, used).withVisits().change() }
+    /** The small pictures are there from the start: one that comes later moves the words of its row. */
+    private fun vault(assist: Boolean = false, used: Long = 41_000_000, change: RecordsWorld.() -> Unit = {}) = world { withVault(assist, used).withVisits().change() }.also {
+        runBlocking {
+            it.container.documentsStore.load()
+            for (document in it.container.documentsStore.documents) it.container.documentsStore.thumbnail(document)
+        }
+    }
     private fun RecordsWorld.document(id: String): InboundDocument {
         runBlocking { container.documentsStore.load() }
         return container.documentsStore.documents.first { it.id == id }
@@ -186,12 +193,16 @@ class DocumentsCapture(variant: CaptureVariant) : FiledRecordsCapture(variant) {
 
     @Test fun detailRead() {
         val world = vault(assist = true).readsDocuments()
-        page("document-read", DocumentRoute(world.document("d5")), world, "documents.detail.summary")
+        page("document-read", DocumentRoute(world.document("d5")), world, "documents.detail.summary") { waitFor("documents.detail.preview.pdf") }
     }
 
     @Test fun detailBelow() {
         val world = vault(assist = true).readsDocuments()
-        page("document-read-below", DocumentRoute(world.document("d5")), world, "documents.detail.summary") { show("related.row.medication") }
+        page("document-read-below", DocumentRoute(world.document("d5")), world, "documents.detail.summary") {
+            // It is taller than what stands there while it loads, and would push the page on.
+            waitFor("documents.detail.preview.pdf")
+            show("related.row.medication")
+        }
     }
 
     @Test fun detailMenu() {
@@ -207,6 +218,7 @@ class DocumentsCapture(variant: CaptureVariant) : FiledRecordsCapture(variant) {
     @Test fun review() {
         val world = vault(assist = true).readsDocuments()
         page("document-review", DocumentRoute(world.document("d5")), world, "documents.detail.summary") {
+            waitFor("documents.detail.preview.pdf")
             show("documents.detail.reviewFacts")
             tap("documents.detail.reviewFacts")
             waitFor("documents.review.fact")
@@ -219,6 +231,7 @@ class DocumentsCapture(variant: CaptureVariant) : FiledRecordsCapture(variant) {
             instead["$DOCUMENTS/d5/confirm"] = 200 to """{"approved":[],"rejected":[],"needsReview":[],"failed":[{"factId":"f1","reason":"observation.unitMismatch"}]}"""
         }.readsDocuments()
         page("document-review-edit", DocumentRoute(world.document("d5")), world, "documents.detail.summary") {
+            waitFor("documents.detail.preview.pdf")
             show("documents.detail.reviewFacts")
             tap("documents.detail.reviewFacts")
             waitFor("documents.review.decision")
@@ -253,6 +266,7 @@ class DocumentsCapture(variant: CaptureVariant) : FiledRecordsCapture(variant) {
         }.readsDocuments()
         UserDefaults.standard.set(UserDefaults.standard.string(ServerFeatureKeys.defaultsKey) + "\n" + ServerFeatureKey.documentLabValues.rawValue, forKey = ServerFeatureKeys.defaultsKey)
         page("document-lab-values", DocumentRoute(world.document("d5")), world, "documents.detail.readLabValues") {
+            waitFor("documents.detail.preview.pdf")
             show("documents.detail.readLabValues")
             tap("documents.detail.readLabValues")
             show("documents.detail.labValuesMessage")
@@ -262,6 +276,7 @@ class DocumentsCapture(variant: CaptureVariant) : FiledRecordsCapture(variant) {
     @Test fun conditions() {
         val world = vault()
         page("document-conditions", DocumentRoute(world.document("d1")), world, "documents.detail.linkCondition") {
+            waitFor("documents.detail.preview.image")
             show("documents.detail.linkCondition")
             tap("documents.detail.linkCondition")
             waitForText("documents.detail.conditionsSheetTitle")
@@ -274,6 +289,7 @@ class DocumentsCapture(variant: CaptureVariant) : FiledRecordsCapture(variant) {
             instead["$DOCUMENTS/d5/suggest"] = 200 to """{"suggestions":{"title":"Blutbild November","kind":"LAB_RESULT","documentDate":"2026-11-17"}}"""
         }.withoutSummary().readsDocuments()
         page("document-suggestion", DocumentRoute(world.document("d5")), world, "documents.assist.section") {
+            waitFor("documents.detail.preview.pdf")
             show("documents.assist.suggest")
             tap("documents.assist.suggest")
             show("documents.assist.review")
@@ -283,8 +299,10 @@ class DocumentsCapture(variant: CaptureVariant) : FiledRecordsCapture(variant) {
     @Test fun printedText() {
         val world = vault(assist = true) { instead["$DOCUMENTS/d5/summary"] = 200 to """{"text":"LDL-Cholesterin 131 mg/dl. TSH 1,2 mIU/l."}""" }.withoutSummary().readsDocuments()
         page("document-text", DocumentRoute(world.document("d5")), world, "documents.assist.section") {
+            waitFor("documents.detail.preview.pdf")
             show("documents.summary.showText")
             tap("documents.summary.showText")
+            waitForText("LDL-Cholesterin 131")
             show("documents.summary.panel")
         }
     }

@@ -6694,10 +6694,11 @@
     <string name="settings_dashboard_scorerowvisible">Показывать баллы</string>
     <string name="settings_dashboard_todaycardvisible">Показывать верхнюю карточку</string>
     <string name="settings_date_format_auto">Автоматически</string>
-    <string name="settings_date_format_dmy">День/Месяц/Год</string>
-    <string name="settings_date_format_mdy">Месяц/День/Год</string>
+    <string name="settings_date_format_dmy">ДД.ММ.ГГГГ</string>
+    <string name="settings_date_format_dmy_slash">ДД/ММ/ГГГГ</string>
+    <string name="settings_date_format_mdy">ММ/ДД/ГГГГ</string>
     <string name="settings_date_format_title">Формат даты</string>
-    <string name="settings_date_format_ymd">Год/Месяц/День</string>
+    <string name="settings_date_format_ymd">ГГГГ-ММ-ДД</string>
     <string name="settings_diabetes_title">Целевые показатели глюкозы</string>
     <string name="settings_diabetes_toggle_caption">Использует более строгие целевые показатели ADA.</string>
     <string name="settings_diabetes_toggle_label">У меня диабет</string>

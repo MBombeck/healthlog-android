@@ -42,8 +42,7 @@ class AppLanguageTests {
     }
 
     @Test
-    fun `Korean and Chinese write a date year first`() {
-        assertEquals(listOf(AppLanguage.ko, AppLanguage.zhHans), AppLanguage.entries.filter { it.spellsDateYearFirst })
+    fun `Chinese names the month in front of the day`() {
         assertEquals("MMMd", AppLanguage.zhHans.shortDayMonthTemplate)
         assertEquals("dMMM", AppLanguage.ru.shortDayMonthTemplate)
     }

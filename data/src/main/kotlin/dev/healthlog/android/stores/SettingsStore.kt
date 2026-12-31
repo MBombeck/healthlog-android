@@ -231,7 +231,7 @@ class SettingsStore(
 
     /** [format] is the raw value of `HLDateFormat`, which this module does not see. */
     suspend fun setDateFormat(format: String): Boolean =
-        profile?.dateFormat == format || changeProfile({ it.replacingDateFormat(format) }, ProfilePatch(dateFormat = RecordPatchField.Set(format)))
+        profile?.let { it.dateFormatExact ?: it.dateFormat } == format || changeProfile({ it.replacingDateFormat(format) }, ProfilePatch(dateFormat = RecordPatchField.Set(format)))
 
     /** The evening question about the mood. The reminders of this phone hear of it with every change of [profile]. */
     suspend fun updateMoodReminderEnabled(enabled: Boolean): Boolean =
@@ -254,7 +254,7 @@ class SettingsStore(
 
     /** Read by `HLDateFormat.current` wherever a date is written. A value nobody knows reads as "by language" there. */
     private fun mirrorDateFormatPreference(profile: UserProfile) =
-        defaults.set(profile.dateFormat ?: dateFormatAuto, forKey = dateFormatDefaultsKey)
+        defaults.set(profile.shownDateFormat ?: dateFormatAuto, forKey = dateFormatDefaultsKey)
 
     /**
      * From `SettingsStore+ServerPrefs.swift`: an account that never picked a

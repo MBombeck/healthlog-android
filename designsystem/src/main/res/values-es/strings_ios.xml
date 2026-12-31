@@ -6694,10 +6694,11 @@
     <string name="settings_dashboard_scorerowvisible">Mostrar las puntuaciones</string>
     <string name="settings_dashboard_todaycardvisible">Mostrar la tarjeta superior</string>
     <string name="settings_date_format_auto">Automático</string>
-    <string name="settings_date_format_dmy">Día/Mes/Año</string>
-    <string name="settings_date_format_mdy">Mes/Día/Año</string>
+    <string name="settings_date_format_dmy">DD.MM.AAAA</string>
+    <string name="settings_date_format_dmy_slash">DD/MM/AAAA</string>
+    <string name="settings_date_format_mdy">MM/DD/AAAA</string>
     <string name="settings_date_format_title">Formato de fecha</string>
-    <string name="settings_date_format_ymd">Año/Mes/Día</string>
+    <string name="settings_date_format_ymd">AAAA-MM-DD</string>
     <string name="settings_diabetes_title">Objetivos de glucosa</string>
     <string name="settings_diabetes_toggle_caption">Usa los objetivos de glucosa más estrictos de la ADA.</string>
     <string name="settings_diabetes_toggle_label">Tengo diabetes</string>

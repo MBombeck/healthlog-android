@@ -6694,10 +6694,11 @@
     <string name="settings_dashboard_scorerowvisible">显示评分</string>
     <string name="settings_dashboard_todaycardvisible">显示顶部卡片</string>
     <string name="settings_date_format_auto">自动</string>
-    <string name="settings_date_format_dmy">日/月/年</string>
-    <string name="settings_date_format_mdy">月/日/年</string>
+    <string name="settings_date_format_dmy">DD.MM.YYYY</string>
+    <string name="settings_date_format_dmy_slash">DD/MM/YYYY</string>
+    <string name="settings_date_format_mdy">MM/DD/YYYY</string>
     <string name="settings_date_format_title">日期格式</string>
-    <string name="settings_date_format_ymd">年/月/日</string>
+    <string name="settings_date_format_ymd">YYYY-MM-DD</string>
     <string name="settings_diabetes_title">血糖目标</string>
     <string name="settings_diabetes_toggle_caption">使用更严格的 ADA 血糖目标。</string>
     <string name="settings_diabetes_toggle_label">我有糖尿病</string>

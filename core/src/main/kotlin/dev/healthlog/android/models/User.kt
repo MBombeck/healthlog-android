@@ -260,7 +260,10 @@ data class UserProfile(
     val insuranceNumber: String? = null,
     val insurerIkNumber: String? = null,
     val timeFormat: String? = null,
+    /** The date format in the four values older apps know. */
     val dateFormat: String? = null,
+    /** The date format as chosen, since server 1.51. */
+    val dateFormatExact: String? = null,
     val insuranceNumberCountry: String? = null,
     val insuranceGroupNumber: String? = null,
     /** The number in the form of its country, worded by the server. */
@@ -285,7 +288,16 @@ data class UserProfile(
 
     fun replacingTimeFormat(value: String): UserProfile = copy(timeFormat = value)
     fun replacingLocale(value: String): UserProfile = copy(locale = value)
-    fun replacingDateFormat(value: String): UserProfile = copy(dateFormat = value)
+    fun replacingDateFormat(value: String): UserProfile = copy(dateFormat = value, dateFormatExact = value)
+
+    /** The choice to show: a value this app does not know yet reads as the nearest one the server names beside it. */
+    val shownDateFormat: String?
+        get() = dateFormatExact?.takeIf { it in dateFormats } ?: dateFormat
+
+    companion object {
+        /** The values of `HLDateFormat`, which this module does not see. */
+        val dateFormats = setOf("AUTO", "DMY", "DMY_SLASH", "MDY", "YMD")
+    }
 }
 
 @Serializable

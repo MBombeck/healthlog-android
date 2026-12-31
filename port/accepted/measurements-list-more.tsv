@@ -14,7 +14,6 @@
 32 644 338 44	role=button label=November 2025, average 80.9 kg, 30 entries, min 79.8, max 82.0 actionable=True
 32 704 338 44	role=button label=October 2025, average 81.5 kg, 25 entries, min 80.4, max 82.6 actionable=True
 16 756 370 44	id=measurements.list.loadMore role=button label=Load more actionable=True
-32 -37 338 44	role=staticText label=Wed, Sep 2, 8:30 AM, Manual, 75.7 kg actions=['Delete', 'Edit']
 173 74 56 20	role=staticText label=Weight heading=True
 16 62 44 44	id=BackButton role=button label=Back actionable=True
 342 62 44 44	id=measurements.list.select role=button label=Select actionable=True
@@ -68,7 +67,6 @@
 32 533 338 99	role=button label=November 2025, Ø 80,9 kg, 30 Einträge, Min 79,8, Max 82,0 actionable=True
 32 649 338 99	role=button label=Oktober 2025, Ø 81,5 kg, 25 Einträge, Min 80,4, Max 82,6 actionable=True
 16 756 370 44	id=measurements.list.loadMore role=button label=Mehr laden actionable=True
-32 -45 338 99	role=button label=Mai 2026, Ø 77,2 kg, 31 Einträge, Min 76,2, Max 78,4 actionable=True
 159 71 84 27	role=staticText label=Gewicht heading=True
 16 62 44 44	id=BackButton role=button label=Zurück actionable=True
 342 62 44 44	id=measurements.list.select role=button label=Auswählen actionable=True
@@ -172,8 +170,6 @@
 32 644 338 44	role=button label=2025년 11월, 평균 80.9 kg, 항목 30개, 최소 79.8, 최대 82.0 actionable=True
 32 704 338 44	role=button label=2025년 10월, 평균 81.5 kg, 항목 25개, 최소 80.4, 최대 82.6 actionable=True
 16 756 370 44	id=measurements.list.loadMore role=button label=더 불러오기 actionable=True
-32 -9 338 44	role=staticText label=9월 2일 (수), 오전 8:30, 직접 입력, 75.7 kg actions=['삭제', '편집']
-32 51 338 44	role=staticText label=9월 1일 (화), 오전 8:30, 직접 입력, 76.0 kg actions=['삭제', '편집']
 185 71 32 25	role=staticText label=체중 heading=True
 16 62 44 44	id=BackButton role=button label=뒤로 actionable=True
 342 62 44 44	id=measurements.list.select role=button label=선택 actionable=True

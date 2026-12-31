@@ -123,7 +123,12 @@ class WorkoutsCapture(variant: CaptureVariant) : MovementCapture(variant) {
 
     @Test
     fun runEnd() {
-        detail("workout-run-end") { showText(localized("Data source")) }
+        detail("workout-run-end") {
+            // The row stands before the answer. What the answer adds above it pushes it off the page again.
+            waitForTag("workout.route")
+            waitForTag("workout.hr")
+            showText(localized("Data source"))
+        }
     }
 
     /** No curve, no way and no figures of a watch. */

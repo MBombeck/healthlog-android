@@ -5,6 +5,7 @@ import android.graphics.Paint
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.isSystemInDarkTheme
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.fillMaxSize
@@ -13,12 +14,18 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.safeDrawing
+import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.windowInsetsPadding
+import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.selection.toggleable
 import androidx.compose.foundation.text.BasicText
+import androidx.compose.foundation.verticalScroll
+import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.layout.Layout
 import androidx.compose.ui.platform.LocalConfiguration
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.contentDescription
@@ -114,6 +121,34 @@ class ScreenCaptureTest(private val variant: CaptureVariant) : ScreenCapture(var
         assertEquals("1", reminders.value)
         assertFalse(reminders.enabled)
         assertFalse(screen.elements.single { it.id == "below" }.visible)
+    }
+
+    /** What is measured and never placed is not drawn. Everything that is placed counts, also where nobody can see or press it. */
+    @Test
+    fun `a control that is placed nowhere is left out and every other one stays`() {
+        val screen = capture("harness-placed") {
+            @Composable fun Control(id: String, modifier: Modifier = Modifier, enabled: Boolean = true) =
+                BasicText(id, modifier.testTag(id).size(100.dp, 44.dp).clickable(enabled = enabled, role = Role.Button) {})
+            Column {
+                Layout({ Control("unplaced") }) { controls, constraints ->
+                    controls.forEach { it.measure(constraints) }
+                    layout(100, 100) {}
+                }
+                Box {
+                    Control("covered")
+                    Box(Modifier.size(200.dp).background(Color.Red).testTag("cover"))
+                }
+                Column(Modifier.height(66.dp).verticalScroll(rememberScrollState(initial = with(LocalDensity.current) { 22.dp.roundToPx() }))) {
+                    for (id in listOf("half above", "whole", "scrolled away")) Control(id)
+                }
+                Control("disabled", enabled = false)
+            }
+        }
+        val there = screen.elements.associateBy { it.id }
+        assertEquals(setOf("covered", "cover", "half above", "whole", "scrolled away", "disabled"), there.keys)
+        assertEquals("the upper half is scrolled away", there.getValue("whole").frame.y - 44, there.getValue("half above").frame.y, 0.4)
+        assertFalse(there.getValue("scrolled away").visible)
+        assertFalse(there.getValue("disabled").enabled)
     }
 
     @Test

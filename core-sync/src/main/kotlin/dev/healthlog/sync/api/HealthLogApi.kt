@@ -2,7 +2,10 @@ package dev.healthlog.sync.api
 
 import kotlinx.coroutines.Dispatchers
 import kotlinx.serialization.KSerializer
+import kotlinx.coroutines.suspendCancellableCoroutine
 import kotlinx.coroutines.withContext
+import okhttp3.Call
+import okhttp3.Callback
 import okhttp3.HttpUrl
 import okhttp3.HttpUrl.Companion.toHttpUrlOrNull
 import okhttp3.MediaType.Companion.toMediaType
@@ -22,6 +25,7 @@ import java.time.ZonedDateTime
 import java.time.format.DateTimeFormatter
 import java.util.concurrent.TimeUnit
 import javax.net.ssl.SSLPeerUnverifiedException
+import kotlin.coroutines.resumeWithException
 
 /** Why a call to the server did not succeed, in the terms the worker acts on. */
 sealed class ApiException(message: String, cause: Throwable? = null) : Exception(message, cause) {
@@ -111,23 +115,20 @@ class HealthLogApi(
         asked: String = "",
     ): BatchResponse {
         val body = encodeBatch(request)
-        val builder = Request.Builder()
+        val call = Request.Builder()
             .url(server.resolve(BATCH)!!)
             .header("Authorization", "Bearer $token")
             .header("Idempotency-Key", idempotencyKey(asked + body) + again?.let { ":$it" }.orEmpty())
-        if (gzip) {
-            builder.header("Content-Encoding", "gzip").post(gzipped(body).toRequestBody(JSON))
-        } else {
-            builder.post(body.toRequestBody(JSON))
-        }
-        val call = builder.build()
+            .apply {
+                if (gzip) header("Content-Encoding", "gzip").post(gzipped(body).toRequestBody(JSON)) else post(body.toRequestBody(JSON))
+            }
+            .build()
         return execute(call) { data(BatchResponse.serializer(), it) ?: BatchResponse() }
     }
 
     private suspend fun <T> execute(request: Request, parse: (String) -> T): T = withContext(Dispatchers.IO) {
-        val (response: Response, text) = try {
-            // The body still comes over the network, so it belongs to the call.
-            http.newCall(request).execute().use { it to it.body.string() }
+        val (response, text) = try {
+            answer(http.newCall(request))
         } catch (e: IOException) {
             throw ApiException.Offline(e)
         }
@@ -147,6 +148,18 @@ class HealthLogApi(
         }
     }
 
+    /** The answer with its body. Ends [call] when the caller is cancelled: a paused import must not wait out a slow server. */
+    private suspend fun answer(call: Call): Pair<Response, String> = suspendCancellableCoroutine { waiting ->
+        waiting.invokeOnCancellation { call.cancel() }
+        call.enqueue(object : Callback {
+            override fun onFailure(call: Call, e: IOException) = waiting.resumeWithException(e)
+
+            // The body still comes over the network, so it belongs to the call.
+            override fun onResponse(call: Call, response: Response) =
+                waiting.resumeWith(runCatching { response.use { it to it.body.string() } })
+        })
+    }
+
     companion object {
         /** [json] as one gzip stream. */
         fun gzipped(json: String): ByteArray {
@@ -159,7 +172,6 @@ class HealthLogApi(
         const val PAIR = "api/health-connect/pair"
         const val STATE = "api/health-connect/state"
         const val BATCH = "api/health-connect/batch"
-
         /**
          * Codes that end a pairing, a run or an item for good, and so count only
          * in HealthLog's own words, see [isRefusal]. Not 413: a proxy that
@@ -168,7 +180,11 @@ class HealthLogApi(
         private val ONLY_FROM_HEALTHLOG = setOf(401, 403, 404, 410, 422)
         private val JSON = "application/json; charset=utf-8".toMediaType()
 
+
         fun defaultClient(): OkHttpClient = OkHttpClient.Builder()
+            // Health data and the pairing code go to the address the user
+            // entered and to no other, whatever answers there.
+            .followRedirects(false)
             .connectTimeout(20, TimeUnit.SECONDS)
             .readTimeout(60, TimeUnit.SECONDS)
             .writeTimeout(60, TimeUnit.SECONDS)

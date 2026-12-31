@@ -3,6 +3,7 @@ package dev.healthlog.sync
 import android.app.Notification
 import android.app.PendingIntent
 import android.content.ComponentName
+import android.content.Context
 import android.content.IntentFilter
 import android.content.pm.ApplicationInfo
 import android.content.pm.PackageInfo
@@ -72,7 +73,7 @@ class SyncWorkerTest {
     fun pairedWithItsHistoryIn() {
         Security.addProvider(FakeKeystore)
         WorkManagerTestInitHelper.initializeTestWorkManager(context)
-        installHealthConnect()
+        installHealthConnect(context)
         server.start()
         SyncHost.install(host)
         runBlocking {
@@ -89,23 +90,6 @@ class SyncWorkerTest {
         SyncHost.install(null)
         server.close()
         Security.removeProvider(FakeKeystore.name)
-    }
-
-    private fun installHealthConnect() {
-        val shadow = shadowOf(context.packageManager)
-        shadow.installPackage(
-            PackageInfo().apply {
-                packageName = HealthConnectGate.PROVIDER
-                longVersionCode = Int.MAX_VALUE.toLong()
-                applicationInfo = ApplicationInfo().apply {
-                    packageName = HealthConnectGate.PROVIDER
-                    enabled = true
-                }
-            },
-        )
-        val service = ComponentName(HealthConnectGate.PROVIDER, "${HealthConnectGate.PROVIDER}.HealthDataService")
-        shadow.addServiceIfNotPresent(service)
-        shadow.addIntentFilterForService(service, IntentFilter("androidx.health.ACTION_BIND_HEALTH_DATA_SERVICE"))
     }
 
     private fun answers(body: String) = server.enqueue(MockResponse.Builder().body(body).build())
@@ -244,8 +228,25 @@ class SyncWorkerTest {
     }
 }
 
+internal fun installHealthConnect(context: Context) {
+    val shadow = shadowOf(context.packageManager)
+    shadow.installPackage(
+        PackageInfo().apply {
+            packageName = HealthConnectGate.PROVIDER
+            longVersionCode = Int.MAX_VALUE.toLong()
+            applicationInfo = ApplicationInfo().apply {
+                packageName = HealthConnectGate.PROVIDER
+                enabled = true
+            }
+        },
+    )
+    val service = ComponentName(HealthConnectGate.PROVIDER, "${HealthConnectGate.PROVIDER}.HealthDataService")
+    shadow.addServiceIfNotPresent(service)
+    shadow.addIntentFilterForService(service, IntentFilter("androidx.health.ACTION_BIND_HEALTH_DATA_SERVICE"))
+}
+
 /** The app around the sync, which has nothing to say here. */
-private object World : SyncEnvironment {
+internal object World : SyncEnvironment {
     override val appVersion = "1"
     override val allowsHttp = true
     override fun httpClient() = HealthLogApi.defaultClient()
@@ -253,6 +254,7 @@ private object World : SyncEnvironment {
     override fun historyFrom(): Instant? = null
     override suspend fun afterRun() = Unit
     override fun progressNotification(stop: PendingIntent) = Notification()
+    override fun hearsProblems() = true
     override fun showProblem(code: String) = Unit
     override fun clearProblem() = Unit
 }
@@ -263,7 +265,7 @@ private val weight = WeightRecord(
 )
 
 /** Everything is allowed, and the change log has [changes]. With [broken] it cannot be read. */
-private fun healthConnect(changes: List<Change>, broken: Exception? = null): HealthConnectClient {
+internal fun healthConnect(changes: List<Change>, broken: Exception? = null, next: String = "next", hasMore: Boolean = false): HealthConnectClient {
     val permissions = fake<PermissionController> { name ->
         if (name == "getGrantedPermissions") RecordKinds.permissions(RecordKinds.all) else error(name)
     }
@@ -275,7 +277,7 @@ private fun healthConnect(changes: List<Change>, broken: Exception? = null): Hea
             "getPermissionController" -> permissions
             "getFeatures" -> features
             "getChangesToken" -> "token"
-            "getChanges" -> if (broken != null) throw broken else ChangesResponse(changes, "next", hasMore = false, changesTokenExpired = false)
+            "getChanges" -> if (broken != null) throw broken else ChangesResponse(changes, next, hasMore = hasMore, changesTokenExpired = false)
             "aggregateGroupByDuration", "aggregateGroupByPeriod" -> emptyList<Any>()
             "readRecords" -> ReadRecordsResponse(emptyList<Record>(), null)
             else -> error(name)
@@ -287,7 +289,7 @@ private inline fun <reified T : Any> fake(crossinline answer: (String) -> Any?):
     Proxy.newProxyInstance(T::class.java.classLoader, arrayOf(T::class.java)) { _, method, _ -> answer(method.name) } as T
 
 /** Robolectric has no Android keystore. This one holds the app's one key. */
-private object FakeKeystore : Provider("AndroidKeyStore", 1.0, "for tests") {
+internal object FakeKeystore : Provider("AndroidKeyStore", 1.0, "for tests") {
     private fun readResolve(): Any = FakeKeystore
     private val key = SecretKeySpec(ByteArray(32) { 7 }, "AES")
 

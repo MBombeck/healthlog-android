@@ -19,8 +19,8 @@ data class Tally(val stored: Long = 0, val skipped: Map<String, Long> = emptyMap
     )
 
     companion object {
-        internal val STORED = setOf("inserted", "updated", "unchanged")
-        internal val NOT_STORED = setOf("skipped", "rejected")
+        private val STORED = setOf("inserted", "updated", "unchanged")
+        private val NOT_STORED = setOf("skipped", "rejected")
         private val REFUSED = setOf(SkipGroup.NOT_SAVED, SkipGroup.NOT_USABLE)
 
         /**

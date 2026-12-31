@@ -11,16 +11,18 @@ import kotlinx.serialization.builtins.serializer
 import kotlinx.serialization.json.Json
 
 /**
- * What this phone sent for one meal. [acked] is the mark the server gave it
- * last, and [open] the content that went out after that without an answer.
+ * What this phone sent for one day total or one meal. [acked] is what the
+ * server confirmed last: a total as a number, a meal as the mark the server
+ * gave it. [open] went out after that without an answer, oldest first: totals,
+ * or a meal's content.
  */
 data class Sent(val acked: String? = null, val open: List<String> = emptyList())
 
 /**
- * What this phone sent, by kind (the meals' record type) and id. The server
- * lets only the phone that sent a meal make it smaller, so this must never
- * reach another phone: the app leaves all its data out of backups and
- * transfers. The day totals have a store of their own ([SentTotals]).
+ * What this phone sent, by kind (a day total's metric, or the meals' record
+ * type) and id (the day, or the record's id). The server lets only the phone
+ * that sent a total or a meal make it smaller, so this must never reach
+ * another phone: the app leaves all its data out of backups and transfers.
  */
 interface SentLedger {
     suspend fun load(kind: String, ids: Collection<String>): Map<String, Sent>
@@ -45,10 +47,10 @@ class InMemorySentLedger : SentLedger {
 }
 
 /**
- * One row per meal. Years of them add up to thousands, and a DataStore writes
- * its whole file on every change. A damaged file is deleted by Android and
- * starts empty, which only means that nothing can be made smaller until it was
- * sent again.
+ * One row per day total and meal. Years of them add up to tens of thousands,
+ * and a DataStore writes its whole file on every change. A damaged file is
+ * deleted by Android and starts empty, which only means that nothing can be
+ * made smaller until it was sent again.
  */
 class SentDatabase(context: Context) : SQLiteOpenHelper(context, "sent.db", null, 1) {
     override fun onCreate(db: SQLiteDatabase) = db.execSQL(

@@ -121,17 +121,17 @@ data class StateResponse(
     /** Which requests to send something again are standing, without where each reads from: that moves with the clock. */
     val rereadKeys: String get() = rereads.toSortedMap().entries.joinToString("") { "${it.key}=${it.value.key};" }
 
-    /** This answer with the history starting no earlier than [own], what the person chose on this phone. */
-    fun readFrom(own: Instant?): StateResponse {
-        val server = historyFrom?.let { runCatching { Instant.parse(it) }.getOrNull() }
-        return if (own == null || (server != null && server >= own)) this else copy(historyFrom = own.toString())
-    }
-
     /** Records may carry `device`. */
     val takesOrigin: Boolean get() = RECORD_ORIGIN in capabilities
 
     /** Records may carry `recordingMethod`, and sessions `title` and `notes`. */
     val takesDetail: Boolean get() = RECORD_DETAIL in capabilities
+
+    /** This answer with the history starting no earlier than [own], what the person chose on this phone. */
+    fun readFrom(own: Instant?): StateResponse {
+        val server = historyFrom?.let { runCatching { Instant.parse(it) }.getOrNull() }
+        return if (own == null || (server != null && server >= own)) this else copy(historyFrom = own.toString())
+    }
 
     /** Batches may go gzip-compressed. */
     val takesGzip: Boolean get() = GZIP in capabilities
@@ -142,22 +142,22 @@ data class StateResponse(
     /** An exercise session may carry `totals`, `samples` and `route`. */
     val takesWorkoutDetail: Boolean get() = WORKOUT_DETAIL in capabilities
 
-    /** A day total may say which number of this phone it stands in for ([WireAggregate.replaces]). */
-    val takesReplaces: Boolean get() = DAY_TOTAL_REPLACES in capabilities
-
-    /** The same for a meal ([WireRecord.replaces]). */
-    val takesMealReplaces: Boolean get() = MEAL_REPLACES in capabilities
-
     /** GPS tracks sent are kept, so they are worth fetching, and worth asking the user for. */
     val takesRoutes: Boolean get() = takesWorkoutDetail && storesRoutes == true
+
+    /** A day total may carry `replaces`; the server then makes it smaller only for the phone that sent it. */
+    val takesDayTotalReplaces: Boolean get() = DAY_TOTAL_REPLACES in capabilities
+
+    /** The same for a meal. */
+    val takesMealReplaces: Boolean get() = MEAL_REPLACES in capabilities
 
     companion object {
         const val RECORD_ORIGIN = "record-origin"
         const val RECORD_DETAIL = "record-detail"
-        const val DAY_TOTAL_REPLACES = "day-total-replaces"
-        const val MEAL_REPLACES = "meal-replaces"
         const val GZIP = "gzip"
         const val WORKOUT_DETAIL = "workout-detail"
+        const val DAY_TOTAL_REPLACES = "day-total-replaces"
+        const val MEAL_REPLACES = "meal-replaces"
     }
 }
 
@@ -246,8 +246,6 @@ data class WireRecord(
     val name: String? = null,
     /** `NutritionRecord.mealType` as Health Connect codes it. */
     val mealType: Int? = null,
-    /** A meal: the mark the server gave this phone for it last, JSON null without one. Only with [StateResponse.MEAL_REPLACES]. */
-    val replaces: JsonElement? = null,
     /** `BasalBodyTemperatureRecord.temperature` in °C. */
     val temperature: Double? = null,
     /** `OvulationTestRecord.result`: 1 positive, 2 high, 3 negative, 0 inconclusive. */
@@ -268,6 +266,8 @@ data class WireRecord(
     val totals: WireWorkoutTotals? = null,
     /** An exercise session's GPS track. Only with [StateResponse.WORKOUT_DETAIL]. */
     val route: List<WireRoutePoint>? = null,
+    /** A meal: the mark the server gave this phone for it last, JSON null without one. Only with [StateResponse.MEAL_REPLACES]. */
+    val replaces: JsonElement? = null,
 )
 
 /**
@@ -320,11 +320,6 @@ data class WireAggregate(
     val value: Double? = null,
     /** A total computed earlier than the stored one is answered `stale`. */
     val computedAt: String? = null,
-    /**
-     * Day totals: what this phone sent for the day before ([dev.healthlog.sync.sync.SentTotals]),
-     * a JSON null when it never did. Left out for a server that does not know it.
-     */
-    val replaces: JsonElement? = null,
     /** The local hour, `YYYY-MM-DDTHH`. */
     val hour: String? = null,
     val zoneOffsetSeconds: Int? = null,
@@ -342,10 +337,13 @@ data class WireAggregate(
     /** False tells the server to hold no per-app data for the day, and `apps` is left out. */
     val appLevel: Boolean? = null,
     val apps: List<WireApp>? = null,
+    /**
+     * A day total: what this phone sent for the day last, a list when it does
+     * not know which of several arrived, JSON null when it never sent one.
+     * Only with [StateResponse.DAY_TOTAL_REPLACES].
+     */
+    val replaces: JsonElement? = null,
 ) {
-    /** The sum of a whole local day, not a day of phone use and not an hour. */
-    val isDayTotal: Boolean get() = day != null && value != null
-
     companion object {
         const val STEPS = "STEPS_COUNT_TOTAL"
         const val ACTIVE_CALORIES = "ACTIVE_CALORIES_TOTAL"

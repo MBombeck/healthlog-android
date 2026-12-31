@@ -21,7 +21,7 @@ import kotlinx.coroutines.delay
 @Composable
 fun MedicationLandingConsumer(router: AppRouter, store: MedicationsStore, landing: MedicationReminderLanding?, onLanding: (MedicationReminderLanding?) -> Unit) {
     LaunchedEffect(router.pendingMedicationLanding) {
-        if (router.pendingMedicationLanding != null) onLanding(router.consumeMedicationLanding())
+        router.consumeMedicationLanding()?.let(onLanding)
     }
     LaunchedEffect(landing?.sequence, store.hasLoadedMedications) {
         if (landing == null || !store.hasLoadedMedications) return@LaunchedEffect

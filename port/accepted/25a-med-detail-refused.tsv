@@ -301,7 +301,7 @@
 32 390 55 26	role=other label=활성
 16 448 370 182	id=MedicationDetail.today role=other
 32 464 338 22	role=staticText label=오늘 heading=True
-32 510 338 22	id=MedicationDetail.dose.state role=staticText label=오전 8:00, 복용함 오전 10:30
+32 510 338 22	id=MedicationDetail.dose.state role=staticText label=오전 8:00, 늦게 복용함 오전 10:30
 32 536 338 22	id=MedicationDetail.dose.state role=staticText label=오후 8:00, 예정
 32 570 165 44	id=MedicationDetail.dose.take role=button label=복용 actionable=True
 205 570 165 44	id=MedicationDetail.dose.skip role=button label=건너뛰기 actionable=True
@@ -343,7 +343,7 @@
 56 394 23 18	text=활성 lines=1
 32 464 338 22	text=오늘 lines=1
 32 510 64 22	text=오전 8:00 lines=1
-250 510 120 22	text=복용함 오전 10:30 lines=1
+218 510 152 22	text=늦게 복용함 오전 10:30 lines=1
 32 536 64 22	text=오후 8:00 lines=1
 342 536 28 22	text=예정 lines=1
 114 581 28 22	text=복용 lines=1

@@ -4,6 +4,7 @@ import dev.healthlog.android.models.InjectionSite
 import dev.healthlog.android.models.IntakeSlotAttribution
 import dev.healthlog.android.models.IntakeStatus
 import dev.healthlog.android.models.Medication
+import dev.healthlog.android.models.TimeOfDay
 import dev.healthlog.android.repositories.IntakeAnsweredSlot
 import dev.healthlog.android.repositories.IntakeWriteRefusal
 import dev.healthlog.android.repositories.MedicationAlreadyTaken
@@ -74,11 +75,16 @@ suspend fun MedicationsStore.daySlots(medicationId: String, day: Instant): List<
     val ledger = tryOrNull { repo.doseHistory(medicationID = medicationId, from = from, to = to, withEarlierSlots = true) } ?: return null
     val medication = medications.firstOrNull { it.id == medicationId } ?: return IntakeSlotAttribution.openDaySlots(ledger.slotsToEnter)
     val (start, now) = calendar.startOfDay(day) to HLClock.now()
-    return IntakeSlotAttribution.openDaySlots(ledger.slotsToEnter) { row ->
+    val slots = IntakeSlotAttribution.openDaySlots(ledger.slotsToEnter) { row ->
         if (row.at >= start) return@openDaySlots null
         val known = (dayBefore?.rows.orEmpty() + todayIntakes).firstOrNull { it.isDose(of = medicationId, at = row.at) }
         IntakeSlotAttribution.eveningYieldsAfter(row, medication, profileTimeZone, now, missedAfter = known?.doseState?.missedAfter)
     }
+    val forDays = dosesOpenForDays(now).filter { it.medicationId == medicationId }.map {
+        val local = it.scheduledAt.atZone(profileTimeZone)
+        IntakeSlotAttribution.DaySlot(it.scheduledAt, TimeOfDay(local.hour, local.minute), yieldsAfter = it.doseState?.missedAfter, dose = it.slotDose, staysOpenForDays = true)
+    }
+    return slots.filter { slot -> forDays.none { it.instant == slot.instant } } + forDays
 }
 
 /** The same for the form, which has to tell "none" from "not known". Nobody waits for it longer than two seconds. */

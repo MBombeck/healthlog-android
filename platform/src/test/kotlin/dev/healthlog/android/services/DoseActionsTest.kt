@@ -310,6 +310,8 @@ class DoseActionsTest {
         DoseAlarmReceiver().onReceive(world.context, DoseAlarmScheduler.intent(world.context, "any"))
         until("the evening dose") { world.shown.size == 2 }
         assertEquals(Cause.alarm, world.log.read().last().cause)
+        // The notifications stand before the alarm has written down what it did, and no phone restarts under a process that lives on.
+        runBlocking { reminders.openDoses() }
         world.restart()
         ReminderRestoreReceiver().onReceive(world.context, Intent(Intent.ACTION_BOOT_COMPLETED))
         until("both again") { world.shown.size == 2 && world.set.isNotEmpty() }

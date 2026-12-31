@@ -72,6 +72,7 @@ import dev.healthlog.android.stores.measurementsStore
 import dev.healthlog.android.testing.capture.CaptureVariant
 import dev.healthlog.android.testing.capture.CapturedScreen
 import dev.healthlog.android.testing.capture.ScreenCapture
+import dev.healthlog.android.testing.capture.settle
 import dev.healthlog.android.util.HLClock
 import dev.healthlog.android.util.InMemoryUserDefaults
 import dev.healthlog.android.util.ProfileTimeZoneBox
@@ -582,6 +583,7 @@ class MeasurementsCapture(private val variant: CaptureVariant) : ScreenCapture(v
             waitFor("customMetrics.row.grip")
             tap("customMetrics.row.grip")
             waitFor("customMetric.detail.allValues")
+            settle()
             onNodeWithTag("customMetric.detail.allValues", useUnmergedTree = true).performScrollTo()
             tap("customMetric.detail.allValues")
             waitFor("customMetric.values.row.e0")

@@ -30,7 +30,7 @@ class SettleTest(private val variant: CaptureVariant) : ScreenCapture(variant) {
     @Before
     fun once() = assumeTrue(variant == CaptureVariant.englishDark)
 
-    private fun page(shows: String, limit: Duration = 30.seconds, answer: () -> Unit) {
+    private fun page(shows: String, limit: Duration = 30.seconds, read: () -> Unit = {}, answer: () -> Unit) {
         val isAsked = AtomicBoolean()
         var asks by mutableStateOf(false)
         val client = testClient().addInterceptor { chain ->
@@ -41,7 +41,7 @@ class SettleTest(private val variant: CaptureVariant) : ScreenCapture(variant) {
         drive({
             var text by remember { mutableStateOf("asking") }
             LaunchedEffect(asks) {
-                if (asks) text = withContext(Dispatchers.IO) { client.newCall(Request.Builder().url("https://world/slow").build()).execute().use { it.body.string() } }
+                if (asks) text = withContext(Dispatchers.IO) { client.newCall(Request.Builder().url("https://world/slow").build()).execute().use { it.body.string() }.also { read() } }
             }
             BasicText(text)
         }) {
@@ -61,6 +61,16 @@ class SettleTest(private val variant: CaptureVariant) : ScreenCapture(variant) {
         val end = System.nanoTime() + 500_000_000
         while (System.nanoTime() < end) Thread.onSpinWait()
     }
+
+    /** The answer has come, and the app still reads it on a thread of its own. */
+    @Test
+    fun `a page is quiet once its answer is read`() = page(
+        shows = "answered",
+        read = {
+            val end = System.nanoTime() + 500_000_000
+            while (System.nanoTime() < end) Thread.onSpinWait()
+        },
+    ) {}
 
     @Test
     fun `an answer held back on purpose is not waited for`() {

@@ -71,6 +71,9 @@ class MedicationsWorld(
     @Volatile
     var writeGate: CountDownLatch? = null
 
+    @Volatile
+    private var lisinoprilIsSkippedTomorrow = false
+
     private val never = CountDownLatch(1)
     private val taken = CopyOnWriteArrayList<String>()
     private val defaults = InMemoryUserDefaults()
@@ -149,6 +152,7 @@ class MedicationsWorld(
             val slot = body.substringAfter("\"scheduledFor\":\"").substringBefore('"')
             return 200 to """{"data":{"entries":[{"index":0,"status":"alreadyTaken","id":"t-nap-1","takenAt":"$elsewhere","takenVia":"$via","slotInstant":"$slot"}]},"error":null}"""
         }
+        if ("\"scheduledFor\":\"2026-12-01T07:00:00Z\"" in body) lisinoprilIsSkippedTomorrow = true
         val isMorning = """"medicationId":"nap","scheduledFor":"2026-11-30T07:00:00Z"""" in body
         if (isMorning) taken += "nap"
         if (method == "DELETE" && path.endsWith("/t-nap-1")) taken -= "nap"
@@ -165,6 +169,7 @@ class MedicationsWorld(
     private fun read(path: String, scope: String?): Pair<Int, String> {
         val data = when {
             mode == Mode.empty -> if (path == "/api/medications/layout") """{"version":1,"order":[]}""" else "[]"
+            path == "/api/medications" && lisinoprilIsSkippedTomorrow -> medications.replace(""""nextDueAt":"2026-12-01T07:00:00Z"""", """"nextDueAt":"2026-12-02T07:00:00Z"""")
             path == "/api/medications" -> if (mode == Mode.courses) courseStates else medications
             path == "/api/medications/layout" -> """{"version":1,"order":["lis","nap","tru","ibu","vit"],"updatedAt":"2026-11-01T08:00:00Z"}"""
             path == "/api/medications/intake" -> if (scope == "today") today else "[]"

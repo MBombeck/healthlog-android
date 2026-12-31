@@ -115,11 +115,16 @@ internal fun ComposeContentTestRule.tap(tag: String) {
     waitForIdle()
 }
 
+/** As [show]. */
 internal fun ComposeContentTestRule.scrollToText(text: String) {
     waitForText(text)
-    settle()
-    onAllNodesWithText(text, substring = true).onFirst().performScrollTo()
-    waitForIdle()
+    waitFor {
+        settle()
+        val row = onAllNodesWithText(text, substring = true).onFirst()
+        row.performScrollTo()
+        settle()
+        row.isDisplayed()
+    }
 }
 
 /** A page that no row of the record leads to. */

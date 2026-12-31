@@ -6,7 +6,6 @@ import androidx.compose.foundation.lazy.LazyListScope
 import androidx.compose.foundation.lazy.LazyListState
 import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.testTag
@@ -96,14 +95,8 @@ internal fun WorkoutsEmptyState(modifier: Modifier = Modifier, actions: (@Compos
 )
 
 @Composable
-private fun WorkoutsList(store: WorkoutsStore, list: LazyListState, openWorkout: (WorkoutListEntryDTO) -> Unit) {
-    // A lazy list holds on to the row it shows first. What comes in above it would stay out of sight, and the list would open at its end.
-    DisposableEffect(store.shownSummary != null, store.workouts.firstOrNull()?.id) {
-        if (!list.canScrollBackward) list.requestScrollToItem(0)
-        onDispose {}
-    }
+private fun WorkoutsList(store: WorkoutsStore, list: LazyListState, openWorkout: (WorkoutListEntryDTO) -> Unit) =
     HLLazyPage(state = list) { workouts(store, openWorkout) }
-}
 
 private fun LazyListScope.workouts(store: WorkoutsStore, openWorkout: (WorkoutListEntryDTO) -> Unit) {
     val summary = store.shownSummary

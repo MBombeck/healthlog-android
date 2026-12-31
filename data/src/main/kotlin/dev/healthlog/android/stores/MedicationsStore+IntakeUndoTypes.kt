@@ -22,7 +22,8 @@ import dev.healthlog.android.widgetshared.MedicationDoseWords
 import java.time.Instant
 import kotlin.math.abs
 
-// inlined: ownWriteKey: the mark of IntakeMarkUndo
+// inlined: ownWriteKey, serverEventID, queuedOperationID: the mark of IntakeMarkUndo
+// omitted: marked: "Later" has no undo here, so an undo is always one of a take or a skip
 
 /** Marks a dose and offers to take it back. */
 suspend fun MedicationsStore.markIntakeQuickUndoable(

@@ -242,10 +242,27 @@ class DoseAlarmPlanTest {
         val now = at("2026-12-22T08:10")
         assertEquals("the old one lies behind", emptyList<DoseAlarm>(), plan(listOf(rolling), now))
         val taken = ResolvedDose("a", slotAt = at("2026-12-22T08:00"), takenAt = at("2026-12-22T08:05"), outcome = MedicationIntakeOutcome.taken)
-        val moved = DoseAlarmPlan.applyingOwnTakes(listOf(rolling), listOf(taken))
+        val moved = DoseAlarmPlan.applyingOwnTakes(listOf(rolling), listOf(taken), berlin, now)
         assertEquals("2026-12-24T08:00", clock(plan(moved, now).single().occurrence))
         val skipped = taken.copy(outcome = MedicationIntakeOutcome.skipped)
-        assertEquals("a skip moves nothing", listOf(rolling), DoseAlarmPlan.applyingOwnTakes(listOf(rolling), listOf(skipped)))
+        assertEquals("a skip moves nothing", listOf(rolling), DoseAlarmPlan.applyingOwnTakes(listOf(rolling), listOf(skipped), berlin, now))
+    }
+
+    /** Every second day from the last dose, and one more kind of entry: the last dose may be one of the other. */
+    @Test
+    fun `beside another plan a dose counted from the last one rings only when the server names it`() {
+        val rows = listOf(
+            ScheduleEntry(cadence = Cadence.Rolling(2), timesOfDay = listOf(evening), windowStart = evening),
+            ScheduleEntry(cadence = Cadence.Weekdays(setOf(Weekday.mon)), timesOfDay = listOf(morning), windowStart = morning),
+        )
+        val mixed = medication("a", times = arrayOf(morning)) { it.copy(schedule = MedicationSchedule(rows), lastTakenAt = at("2026-12-23T08:00")) }
+        val now = at("2026-12-23T09:00")
+        fun rings(medication: Medication) = plan(listOf(medication), now).map { clock(it.ringsAt) }
+        assertEquals("not two days after the last dose", listOf("2026-12-28T08:00"), rings(mixed))
+        assertEquals(listOf("2026-12-24T20:00", "2026-12-28T08:00"), rings(mixed.copy(nextDueAt = at("2026-12-24T20:00"))))
+        val take = MedicationSettledDose("a", slotAt = at("2026-12-23T08:30"), takenAt = at("2026-12-23T08:30"), isExtra = true)
+        val named = mixed.copy(nextDueAt = at("2026-12-24T20:00"))
+        assertEquals("a take does not move it", named.nextDueAt, MedicationNextDose.settling(named, listOf(take), timeZone = berlin, now = now).nextDueAt)
     }
 
     @Test

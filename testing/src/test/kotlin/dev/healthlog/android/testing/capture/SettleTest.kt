@@ -7,9 +7,11 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.test.onNodeWithText
+import dev.healthlog.android.testing.server.answersUnderWay
 import dev.healthlog.android.testing.server.testClient
 import java.util.concurrent.CountDownLatch
 import java.util.concurrent.atomic.AtomicBoolean
+import kotlin.concurrent.thread
 import kotlin.time.Duration
 import kotlin.time.Duration.Companion.milliseconds
 import kotlin.time.Duration.Companion.seconds
@@ -30,7 +32,7 @@ class SettleTest(private val variant: CaptureVariant) : ScreenCapture(variant) {
     @Before
     fun once() = assumeTrue(variant == CaptureVariant.englishDark)
 
-    private fun page(shows: String, limit: Duration = 30.seconds, answer: () -> Unit) {
+    private fun page(shows: String, limit: Duration = 30.seconds, read: () -> Unit = {}, answer: () -> Unit) {
         val isAsked = AtomicBoolean()
         var asks by mutableStateOf(false)
         val client = testClient().addInterceptor { chain ->
@@ -41,7 +43,7 @@ class SettleTest(private val variant: CaptureVariant) : ScreenCapture(variant) {
         drive({
             var text by remember { mutableStateOf("asking") }
             LaunchedEffect(asks) {
-                if (asks) text = withContext(Dispatchers.IO) { client.newCall(Request.Builder().url("https://world/slow").build()).execute().use { it.body.string() } }
+                if (asks) text = withContext(Dispatchers.IO) { client.newCall(Request.Builder().url("https://world/slow").build()).execute().use { it.body.string() }.also { read() } }
             }
             BasicText(text)
         }) {
@@ -60,6 +62,30 @@ class SettleTest(private val variant: CaptureVariant) : ScreenCapture(variant) {
     fun `a page is quiet once its answer is there`() = page(shows = "answered") {
         val end = System.nanoTime() + 500_000_000
         while (System.nanoTime() < end) Thread.onSpinWait()
+    }
+
+    /** The answer has come, and the app still reads it on a thread of its own. */
+    @Test
+    fun `a page is quiet once its answer is read`() = page(
+        shows = "answered",
+        read = {
+            val end = System.nanoTime() + 500_000_000
+            while (System.nanoTime() < end) Thread.onSpinWait()
+        },
+    ) {}
+
+    /** The page looks from its own thread, while answers begin and end on others. */
+    @Test
+    fun `an answer that ends during a look does no harm`() {
+        val client = testClient().addInterceptor { Response.Builder().request(it.request()).protocol(Protocol.HTTP_1_1).code(200).message("").body("".toResponseBody()).build() }.build()
+        val isOver = AtomicBoolean()
+        val asking = thread { while (!isOver.get()) client.newCall(Request.Builder().url("https://world/quick").build()).execute().close() }
+        try {
+            repeat(50_000) { answersUnderWay() }
+        } finally {
+            isOver.set(true)
+            asking.join()
+        }
     }
 
     @Test

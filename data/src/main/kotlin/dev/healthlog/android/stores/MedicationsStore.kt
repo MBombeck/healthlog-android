@@ -216,7 +216,6 @@ class MedicationsStore(
         val day = accountDayKey
         beginDoseHoldIfUnknown()
         adoptDayBefore(swr)
-        noteWaitingExtraTakes()
         coroutineScope {
             launch {
                 consumeMeds(
@@ -639,4 +638,5 @@ internal fun Exception.asHLError(): HLError = this as? HLError ?: HLError.Unknow
 // omitted: beyondToday, beyondTodayLedger, localPlanningGate: LocalReminderFeed holds what only the reminders read
 // omitted: onMedicationsListSettled: the search index of iOS
 // omitted: _testForceSet, _testSetCriticalAlarmFailureIDs: tests go through the server
+// inlined: complianceFreshness: lastComplianceFanoutAt, given back when a card is left without an answer
 // omitted: wakeRemovesOnly: a wake in the background makes the whole plan anew

@@ -136,5 +136,5 @@ enum class AppLanguage(override val rawValue: String) : RawRepresentable {
 }
 
 // omitted: pinnedPreferredLanguage: a test pins `Locale.getDefault()` instead
-// omitted: dayMonthYearLocale, spellsDateYearFirst: the choice turns the numbers and the language writes the words, see `HLDateFormat.locale`
+// omitted: dayMonthYearLocale, spellsDateYearFirst: which locale writes a chosen order stands in `HLDateFormat.locale`
 // omitted: onDevicePromptCopyReady: the app asks no model on the phone

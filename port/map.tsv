@@ -502,7 +502,7 @@ HealthLog/Models/MedicationInventoryDTO.swift	50bcea840405c971	1.8.0	core/src/ma
 HealthLog/Models/MedicationListLayout.swift	1e45b574fd961de6	1.8.0	core/src/main/kotlin/dev/healthlog/android/models/MedicationListLayout.kt	ported	core		
 HealthLog/Models/MedicationPlanHistory.swift	0515baf0679f18fd	1.8.0	core/src/main/kotlin/dev/healthlog/android/models/MedicationPlanHistory.kt	ported	core		
 HealthLog/Models/MedicationRecurrenceEngine+CalendarDays.swift	9d4a1ac78eda5ca1	1.8.0	core/src/main/kotlin/dev/healthlog/android/models/MedicationRecurrenceEngine+CalendarDays.kt	ported	core		
-HealthLog/Models/MedicationRecurrenceEngine.swift	945e39c052408934	1.8.0	core/src/main/kotlin/dev/healthlog/android/models/MedicationRecurrenceEngine.kt	ported	core		a course that is over has no next dose; iOS 1.7.0 stops with a range error there
+HealthLog/Models/MedicationRecurrenceEngine.swift	f21909ea784317ca	1.8.0	core/src/main/kotlin/dev/healthlog/android/models/MedicationRecurrenceEngine.kt	ported	core		a course that is over has no next dose; iOS 1.7.0 stops with a range error there
 HealthLog/Models/MedicationReminderClock+Plan.swift	d36b1d23112bfbd5	1.8.0	core/src/main/kotlin/dev/healthlog/android/models/MedicationReminderClock+Plan.kt	ported	core		
 HealthLog/Models/MedicationReminderDelivery.swift	49fbf96fc4a6adf0	1.8.0	core/src/main/kotlin/dev/healthlog/android/models/MedicationReminderDelivery.kt	ported	core		this app never claims clientManaged: it silences the push of the iPhone; iOS 1.8.0 needs no change here: the clock of the reminders comes from DoseReminders; this file asks for none
 HealthLog/Models/MedicationReminderRunway.swift	b23ec6beab401832	1.8.0		dropped	core		shares the 64 requests of iOS; DoseAlarmPlan sets every dose of two days
@@ -1689,7 +1689,7 @@ HealthLog/Services/CoachStreamTimeoutPolicy.swift	74907bf550a1ec0a	1.8.0	core/sr
 HealthLog/Services/ConfiguredServerSnapshot.swift	c06071a0c2340eac	1.8.0	data/src/main/kotlin/dev/healthlog/android/services/ConfiguredServerSnapshot.kt	ported	data		
 HealthLog/Services/CreateAttempt.swift	489807003fff22b2	1.8.0	data/src/main/kotlin/dev/healthlog/android/services/CreateAttempt.kt	ported	data		
 HealthLog/Services/CredentialHostBinding.swift	a74a959fa0220028	1.8.0	data/src/main/kotlin/dev/healthlog/android/services/CredentialHostBinding.kt	ported	data		
-HealthLog/Services/CriticalMedAlarmRouting.swift	d4e144db14845e63	1.8.0	core/src/main/kotlin/dev/healthlog/android/models/DoseAlarmPlan.kt	adapter	core		AlarmKit repeats by weekday; here a critical dose is one of the planned alarms and is set as an alarm clock
+HealthLog/Services/CriticalMedAlarmRouting.swift	a8ffb20cd40ce454	1.8.0	core/src/main/kotlin/dev/healthlog/android/models/DoseAlarmPlan.kt	adapter	core		AlarmKit repeats by weekday; here a critical dose is one of the planned alarms and is set as an alarm clock
 HealthLog/Services/CriticalMedAlarmService.swift	90435d54d73a930b	1.8.0	platform/src/main/kotlin/dev/healthlog/android/services/DoseAlarmScheduler.kt,platform/src/main/kotlin/dev/healthlog/android/services/DoseReminders.kt	adapter	platform		AlarmKit
 HealthLog/Services/CycleGate.swift	09c770a64a69a1e6	1.8.0	data/src/main/kotlin/dev/healthlog/android/services/CycleGate.kt	ported	data		
 HealthLog/Services/DeviceProfile.swift	3903f99bc177664e	1.8.0	data/src/main/kotlin/dev/healthlog/android/services/DeviceProfile.kt,platform/src/main/kotlin/dev/healthlog/android/services/AndroidDeviceProfile.kt	ported	data		

@@ -32,6 +32,11 @@ object MedicationRecurrenceEngine {
         val timeZone: ZoneId,
         /** The server's own next dose. Wins in [nextOccurrence] for a plan with one dose ahead. */
         val serverNextDueAt: Instant? = null,
+        /**
+         * A rolling entry beside another kind. The last dose taken may be one of the other entry, so nothing here says
+         * when the rolling one is due: only the server's date does.
+         */
+        val rollingIsTheServers: Boolean = false,
     ) {
         /** Without a creation date the plan starts now, never with a backlog. */
         constructor(medication: Medication, timeZone: ZoneId, now: Instant = HLClock.now()) : this(
@@ -42,6 +47,7 @@ object MedicationRecurrenceEngine {
             lastIntakeAt = medication.lastTakenAt,
             timeZone = timeZone,
             serverNextDueAt = medication.nextDueAt,
+            rollingIsTheServers = medication.schedule.entries.let { all -> all.any { it.cadence is Cadence.Rolling } && all.any { it.cadence !is Cadence.Rolling } },
         )
     }
 
@@ -133,7 +139,7 @@ object MedicationRecurrenceEngine {
     // MARK: Rolling
 
     private fun expandRolling(entry: ScheduleEntry, intervalDays: Int, context: Context, from: Instant, to: Instant): List<Occurrence> {
-        if (intervalDays <= 0) return emptyList()
+        if (intervalDays <= 0 || context.rollingIsTheServers) return emptyList()
         val calendar = profileCalendar(context)
         // Days on the clock after the local day of the last dose, not N times
         // 24 hours: a late dose must not slip to the neighbouring day when the

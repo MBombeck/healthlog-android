@@ -48,8 +48,8 @@ enum class HLDateFormat(override val rawValue: String) : RawRepresentable {
             yearMonthDay -> localized("settings.date_format.ymd")
         }
 
-    /** The locale that writes a date in numbers the way this choice says, the same one the web app takes. */
-    private val numericLocale: Locale
+    /** The locale that writes a date in the order of this choice, the same one the web app takes for numbers. */
+    private val orderLocale: Locale
         get() = when (this) {
             auto -> DeviceLocale.current
             dayMonthYear -> Locale.GERMANY
@@ -61,8 +61,13 @@ enum class HLDateFormat(override val rawValue: String) : RawRepresentable {
     fun formatDate(date: Instant, style: Style = Style.abbreviated, timeZone: ZoneId = HLClock.zone()): String =
         LocaleFormats.current.date(date, style.skeleton, locale(style), timeZone)
 
-    /** The choice turns the numbers. A month in words is written as the language of the app writes it. */
-    internal fun locale(style: Style): Locale = if (this == auto || style == Style.numeric) numericLocale else AppLanguage.current.formattingLocale
+    /** The choice turns the numbers. Words are always those of the app's language, and of all languages only English writes them in more than one order. */
+    internal fun locale(style: Style): Locale = when {
+        this == auto || style == Style.numeric -> orderLocale
+        AppLanguage.current != AppLanguage.en -> AppLanguage.current.formattingLocale
+        this == dayMonthYear -> dayMonthYearSlashes.orderLocale
+        else -> orderLocale
+    }
 
     fun formatDateTime(date: Instant, style: Style = Style.abbreviated, timeFormat: HLTimeFormat = HLTimeFormat.auto, timeZone: ZoneId = HLClock.zone()): String =
         LocaleFormats.current.date(date, style.skeleton + timeFormat.skeleton, dateTimeLocale(locale(style), timeFormat), timeZone)

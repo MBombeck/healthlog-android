@@ -15,7 +15,7 @@ import org.junit.runner.RunWith
 import org.robolectric.RobolectricTestRunner
 import org.robolectric.annotation.Config
 
-/** The choice of the account turns the numbers, the language of the app writes the words. */
+/** The account chooses the order, the language of the app writes the words. */
 @RunWith(RobolectricTestRunner::class)
 @Config(sdk = [36])
 class HLDateFormatTest {
@@ -44,13 +44,30 @@ class HLDateFormatTest {
         }
     }
 
-    @Test
-    fun `a month in words is written in the language of the app, whatever was chosen`() {
-        for ((locale, text) in listOf(Locale.GERMANY to "30. November 2026", Locale.US to "November 30, 2026", Locale.UK to "30 November 2026", Locale.KOREA to "2026년 11월 30일")) {
-            Locale.setDefault(locale)
-            assertEquals("$locale", chosen.associateWith { text }, chosen.associateWith { it.formatDate(day, HLDateFormat.Style.long) })
-        }
+    private fun long(format: HLDateFormat, locale: Locale): String {
+        Locale.setDefault(locale)
+        return format.formatDate(day, HLDateFormat.Style.long)
     }
+
+    @Test
+    fun `a German account never reads an English month, nor does any other language`() {
+        for ((locale, text) in listOf(
+            Locale.GERMANY to "30. November 2026", Locale.forLanguageTag("nl-NL") to "30 november 2026",
+            Locale.forLanguageTag("es-ES") to "30 de noviembre de 2026", Locale.KOREA to "2026년 11월 30일",
+        )) {
+            for (format in chosen) assertEquals("$locale $format", text, long(format, locale))
+        }
+        Locale.setDefault(Locale.GERMANY)
+        for (format in chosen) assertEquals("$format", "1. Dez. 2026", format.formatDate(Instant.parse("2026-12-01T12:00:00Z")))
+    }
+
+    @Test
+    fun `English with the day first`() {
+        for (format in listOf(HLDateFormat.dayMonthYear, HLDateFormat.dayMonthYearSlashes)) assertEquals("$format", "30 November 2026", long(format, Locale.US))
+    }
+
+    @Test
+    fun `English with the month first`() = assertEquals("November 30, 2026", long(HLDateFormat.monthDayYear, Locale.UK))
 
     @Test
     fun `the slashes are offered by a server that takes them, or while they are the choice`() {

@@ -1,5 +1,6 @@
 package dev.healthlog.android.models
 
+import dev.healthlog.android.screens.medications.MedicationHeroSection
 import dev.healthlog.android.util.hlJson
 import java.time.Instant
 import kotlinx.serialization.json.jsonObject
@@ -115,6 +116,24 @@ class MedicationDoseHistoryWireTests {
         assertEquals("taken_with_food", envelope.rows[0].statusRaw)
         assertNull(envelope.family)
         assertNull(envelope.hasExpectedSlots)
+    }
+
+    /** A server before 1.51 says `ad_hoc` for each of them. */
+    @Test
+    fun `an entry on no slot without a take is no extra dose`() {
+        fun row(status: String, intake: String) = hlJson.decodeFromString<MedicationDoseHistoryRow>(
+            """{"kind":"ad_hoc","at":"2026-06-01T06:00:00.000Z","status":"$status","intake":{"id":"e","scheduledFor":"2026-06-01T06:00:00.000Z",$intake}}""",
+        )
+        val taken = "2026-06-01T06:05:00.000Z"
+        assertEquals(MedicationDoseHistoryStatus.adHoc, row("ad_hoc", """"takenAt":"$taken","skipped":false""").status)
+        for (status in listOf("ad_hoc", "skipped")) {
+            val skipped = row(status, """"takenAt":null,"skipped":true""")
+            assertEquals(MedicationDoseHistoryStatus.skipped, skipped.status)
+            assertNull(MedicationHeroSection.latestTake(listOf(skipped), emptyList()))
+        }
+        for (status in listOf("ad_hoc", "missed")) {
+            assertEquals(MedicationDoseHistoryStatus.missed, row(status, """"takenAt":null,"skipped":false,"autoMissed":true""").status)
+        }
     }
 
     @Test

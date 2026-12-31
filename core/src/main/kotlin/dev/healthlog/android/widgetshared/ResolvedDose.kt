@@ -34,12 +34,17 @@ data class ResolvedDose(
     val writeKey: String? = null,
     /** The write is still in the outbox: no answer of the server can know the dose. */
     val awaitsUpload: Boolean? = null,
+    /** A take no slot was named for, filed under the moment it was taken. It closes no slot; a plan counted from the last dose goes on from it. */
+    val extra: Boolean? = null,
     /** [asOf] in milliseconds. */
     internal val asOfMs: Long? = null,
 ) {
     /** The moment the server recorded it. Held against the list's own, it orders push and list on one clock. */
     val asOf: Instant?
         get() = asOfMs?.let { Instant.ofEpochMilli(it) }
+
+    val isExtra: Boolean
+        get() = extra == true
 
     val isAwaitingUpload: Boolean
         get() = awaitsUpload == true
@@ -66,9 +71,9 @@ data class ResolvedDose(
     val isReopened: Boolean
         get() = outcome == MedicationIntakeOutcome.reopened
 
-    /** The same medication, and a slot no further away than [ResolvedReminderPlan.driftTolerance]. */
+    /** The same medication, and a slot no further away than [ResolvedReminderPlan.driftTolerance]. An extra take is on no slot, so only its own moment names it. */
     fun isSameSlot(medicationId: String, slotAt: Instant): Boolean =
-        this.medicationId == medicationId && abs(this.slotAt.timeIntervalSince(slotAt)) <= ResolvedReminderPlan.driftTolerance
+        this.medicationId == medicationId && abs(this.slotAt.timeIntervalSince(slotAt)) <= (if (isExtra) 1.0 else ResolvedReminderPlan.driftTolerance)
 
     companion object {
         const val ownWriteOrigin = "own"
@@ -120,3 +125,5 @@ object MedicationIntakeRecordedGate {
     fun isOpen(defaults: UserDefaults): Boolean =
         MedicationCapabilities.isOpen(MedicationCapability.intakeRecordedPush, defaults = defaults)
 }
+
+// inlined: recordedAtMs: recordedAt is written to the millisecond

@@ -271,16 +271,21 @@ internal suspend fun MedicationsStore.markSynthesizedPlaceholderReturningReceipt
     (claimMark(intakeId, status) as? MarkClaim.Settled)?.let { return SynthesizedMarkReceipt(it.outcome) }
     var receipt: SynthesizedMarkReceipt? = null
     try {
-        receipt = if (authenticatedEffectIsCurrent(sessionLease)) {
-            writeSynthesizedPlaceholder(intakeId, parsed, status, now, injectionSite, sessionLease)
-        } else {
-            SynthesizedMarkReceipt(canceled)
+        receipt = when {
+            !authenticatedEffectIsCurrent(sessionLease) -> SynthesizedMarkReceipt(canceled)
+            waitsAlready(parsed, status, now) -> SynthesizedMarkReceipt(WriteOutcome.Queued)
+            else -> writeSynthesizedPlaceholder(intakeId, parsed, status, now, injectionSite, sessionLease)
         }
         return receipt
     } finally {
         endMark(intakeId, outcome = receipt?.outcome)
     }
 }
+
+/** The same answer for this slot lies in the queue. Under a key of its own a second one would be a second dose. One without a slot is a dose each time. */
+private fun MedicationsStore.waitsAlready(slot: SynthesizedPlaceholder, status: IntakeStatus, now: Instant): Boolean =
+    (status == IntakeStatus.taken || status == IntakeStatus.skipped) && !MedicationsStore.isTapMoment(slot.scheduledAt, now) &&
+        knownDoses().any { it.isAwaitingUpload && !it.isReopened && it.wasTaken == (status == IntakeStatus.taken) && it.isSameSlot(slot.medicationId, slot.scheduledAt) }
 
 private suspend fun MedicationsStore.writeSynthesizedPlaceholder(
     intakeId: String,

@@ -1690,7 +1690,7 @@ HealthLog/Services/ConfiguredServerSnapshot.swift	c06071a0c2340eac	1.8.0	data/sr
 HealthLog/Services/CreateAttempt.swift	489807003fff22b2	1.8.0	data/src/main/kotlin/dev/healthlog/android/services/CreateAttempt.kt	ported	data		
 HealthLog/Services/CredentialHostBinding.swift	a74a959fa0220028	1.8.0	data/src/main/kotlin/dev/healthlog/android/services/CredentialHostBinding.kt	ported	data		
 HealthLog/Services/CriticalMedAlarmRouting.swift	d4e144db14845e63	1.8.0	core/src/main/kotlin/dev/healthlog/android/models/DoseAlarmPlan.kt	adapter	core		AlarmKit repeats by weekday; here a critical dose is one of the planned alarms and is set as an alarm clock
-HealthLog/Services/CriticalMedAlarmService.swift	f028c312f8acfa6c	1.8.0	platform/src/main/kotlin/dev/healthlog/android/services/DoseAlarmScheduler.kt,platform/src/main/kotlin/dev/healthlog/android/services/DoseReminders.kt	adapter	platform		AlarmKit
+HealthLog/Services/CriticalMedAlarmService.swift	90435d54d73a930b	1.8.0	platform/src/main/kotlin/dev/healthlog/android/services/DoseAlarmScheduler.kt,platform/src/main/kotlin/dev/healthlog/android/services/DoseReminders.kt	adapter	platform		AlarmKit
 HealthLog/Services/CycleGate.swift	09c770a64a69a1e6	1.8.0	data/src/main/kotlin/dev/healthlog/android/services/CycleGate.kt	ported	data		
 HealthLog/Services/DeviceProfile.swift	3903f99bc177664e	1.8.0	data/src/main/kotlin/dev/healthlog/android/services/DeviceProfile.kt,platform/src/main/kotlin/dev/healthlog/android/services/AndroidDeviceProfile.kt	ported	data		
 HealthLog/Services/DoctorReportService.swift	71e28dc22d07195c	1.8.0	data/src/main/kotlin/dev/healthlog/android/services/DoctorReportService.kt	ported			

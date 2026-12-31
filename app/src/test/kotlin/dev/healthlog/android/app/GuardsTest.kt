@@ -142,7 +142,7 @@ class GuardsTest {
     }
 
     /**
-     * The totals this phone sent belong to it alone (`SentTotals`): carried to a
+     * The totals this phone sent belong to it alone (`SentLedger`): carried to a
      * new phone, they would let it lower the days another one counted. Neither a
      * backup nor a device transfer takes anything of the app along.
      */

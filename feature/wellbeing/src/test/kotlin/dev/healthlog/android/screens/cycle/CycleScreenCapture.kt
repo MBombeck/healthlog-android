@@ -123,6 +123,7 @@ class CycleScreenCapture(variant: CaptureVariant) : WellbeingCapture(variant) {
         val start = CyclePeriodRequest(CyclePeriodAction.start, date = "2026-11-30", loggedAt = "2026-11-30T08:41:00Z", externalId = "cycle-period:start:2026-11-30")
         runOnIdle { Task { store.setPeriod(start) } }
         waitForTag("cycle.startNotice")
+        settle()
         onNodeWithTag("cycle.startNotice").performScrollTo()
     }
 

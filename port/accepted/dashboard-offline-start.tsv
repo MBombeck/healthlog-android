@@ -1,232 +1,52 @@
 # englishDark
 0 0 402 874	id=dashboard.page role=other
 16 74 33 41	id=dashboard.greeting role=staticText label=Hi heading=True
-16 117 102 18	role=staticText label=Tuesday, Dec 1
+16 117 112 18	role=staticText label=Monday, Nov 30
 342 74 44 44	id=dashboard.profile.avatar role=button label=Open account actionable=True
-16 151 370 75	id=dashboard.rhythmEvents.tile role=button label=Device notifications, Your watch sent 2 notifications. actionable=True
-16 242 370 15	id=metric.storedState role=staticText label=As of Nov 30, 2026 at 10:41 AM
-16 273 370 1370	id=dashboard.tiles role=other
-16 273 370 157	id=dashboard.tile.bloodPressure role=button label=Blood pressure: 128/82 mmHg. Trend stable. actionable=True
-16 446 370 157	id=dashboard.tile.weight role=button label=Weight: 78.4 kg. Trend falling, a good direction for you. actionable=True
-16 619 370 158	id=dashboard.tile.sleep role=button label=Sleep: 6h 6m Trend falling actionable=True
-16 793 370 155	id=dashboard.tile.pulse role=button label=Pulse: 64 bpm. Trend stable. actionable=True
-16 964 370 159	id=dashboard.tile.steps role=button label=Steps: 4,210 Steps. Trend rising. Yesterday. actionable=True
-16 1139 370 156	id=dashboard.tile.mood role=button label=Mood: 4.0 . Trend rising. actionable=True
-16 1311 370 158	id=dashboard.tile.bodyMassIndex role=button label=Body mass index: 24.2 kg/m². Trend stable. actionable=True
-16 1485 370 158	id=dashboard.tile.bodyFat role=button label=Body fat: 19.4 %. Trend stable. actionable=True
-16 1659 370 44	id=dashboard.tiles.allValues role=button label=All values value=Expanded actionable=True
-32 1727 338 44	id=dashboard.quickAction.customize role=button label=Customize dashboard actionable=True
+16 151 370 106	id=dashboard.todayHero.error role=other
+32 167 221 18	role=staticText label=Couldn't load today's overview.
+32 193 338 48	role=button label=Try again actionable=True
 16 74 33 41	text=Hi lines=1
-16 117 102 18	text=Tuesday, Dec 1 lines=1
+16 117 112 18	text=Monday, Nov 30 lines=1
 359 85 11 22	text=? lines=1
-53 168 317 14	text=Device notifications lines=1
-32 192 222 18	text=Your watch sent 2 notifications. lines=1
-16 242 370 15	text=As of Nov 30, 2026 at 10:41 AM lines=1
-53 290 309 14	text=Blood pressure lines=1
-32 314 103 33	text=128/82 lines=1
-139 326 45 18	text=mmHg lines=1
-32 399 4 14	text=  lines=1
-54 463 293 14	text=Weight lines=1
-32 487 63 33	text=78.4 lines=1
-99 500 17 18	text=kg lines=1
-32 573 4 14	text=  lines=1
-52 637 294 14	text=Sleep lines=1
-32 662 45 33	text=6.1 lines=1
-81 674 9 18	text=h lines=1
-32 747 4 14	text=  lines=1
-54 810 308 14	text=Pulse lines=1
-32 833 37 33	text=64 lines=1
-73 845 31 18	text=bpm lines=1
-32 918 4 14	text=  lines=1
-50 983 297 14	text=Steps lines=1
-32 1007 82 33	text=4,210 lines=1
-118 1020 39 18	text=Steps lines=1
-32 1093 56 14	text=Yesterday lines=1
-53 1156 294 14	text=Mood lines=1
-32 1180 45 33	text=4.0 lines=1
-81 1192 0 18	lines=1
-32 1265 4 14	text=  lines=1
-49 1329 313 14	text=Body mass index lines=1
-32 1353 63 33	text=24.2 lines=1
-99 1366 41 18	text=kg/m² lines=1
-32 1439 4 14	text=  lines=1
-46 1503 316 14	text=Body fat lines=1
-32 1527 63 33	text=19.4 lines=1
-99 1539 15 18	text=% lines=1
-32 1612 4 14	text=  lines=1
-157 1672 69 18	text=All values lines=1
-70 1740 153 18	text=Customize dashboard lines=1
+32 167 221 18	text=Couldn't load today's overview. lines=1
+164 207 74 20	text=Try again lines=1
 # germanLargestFont
 0 0 402 874	id=dashboard.page role=other
 16 74 40 50	id=dashboard.greeting role=staticText label=Hi heading=True
-16 126 190 32	role=staticText label=Dienstag, 1. Dez.
+16 126 197 32	role=staticText label=Montag, 30. Nov.
 320 166 66 66	id=dashboard.profile.avatar role=button label=Konto öffnen actionable=True
-16 248 370 137	id=dashboard.rhythmEvents.tile role=button label=Gerätehinweise, Deine Uhr hat 2 Hinweise gesendet. actionable=True
-16 401 370 30	id=metric.storedState role=staticText label=Stand 30. Nov. 2026, 10:41
-16 446 370 1659	id=dashboard.tiles role=other
-16 446 370 193	id=dashboard.tile.bloodPressure role=button label=Blutdruck: 128/82 mmHg. Trend stabil. actionable=True
-16 656 370 193	id=dashboard.tile.weight role=button label=Gewicht: 78,4 kg. Trend fallend, gute Richtung für dich. actionable=True
-16 865 370 193	id=dashboard.tile.sleep role=button label=Schlaf: 6 Std. 6 Min. Trend fallend actionable=True
-16 1074 370 193	id=dashboard.tile.pulse role=button label=Puls: 64 bpm. Trend stabil. actionable=True
-16 1284 370 193	id=dashboard.tile.steps role=button label=Schritte: 4.210 Schritte. Trend steigend. Gestern. actionable=True
-16 1493 370 193	id=dashboard.tile.mood role=button label=Stimmung: 4,0 . Trend steigend. actionable=True
-16 1702 370 193	id=dashboard.tile.bodyMassIndex role=button label=Body-Mass-Index: 24,2 kg/m². Trend stabil. actionable=True
-16 1912 370 193	id=dashboard.tile.bodyFat role=button label=Körperfett: 19,4 %. Trend stabil. actionable=True
-16 2121 370 44	id=dashboard.tiles.allValues role=button label=Alle Werte value=Ausgeklappt actionable=True
-32 2189 338 65	id=dashboard.quickAction.customize role=button label=Dashboard anpassen actionable=True
+16 248 370 156	id=dashboard.todayHero.error role=other
+32 264 338 68	role=staticText label=Der Tagesüberblick konnte nicht geladen werden.
+32 340 338 48	role=button label=Erneut versuchen actionable=True
 16 74 40 50	text=Hi lines=1
-16 126 190 32	text=Dienstag, 1. Dez. lines=1
+16 126 197 32	text=Montag, 30. Nov. lines=1
 345 183 15 33	text=? lines=1
-60 264 310 28	text=Gerätehinweise lines=1
-32 300 338 68	text=Deine Uhr hat 2 Hinweise gesendet. lines=2
-16 401 370 30	text=Stand 30. Nov. 2026, 10:41 lines=1
-60 462 302 28	text=Blutdruck lines=1
-32 499 137 44	text=128/82 lines=1
-173 508 78 32	text=mmHg lines=1
-32 595 6 29	text=  lines=1
-61 672 286 28	text=Gewicht lines=1
-32 708 84 44	text=78,4 lines=1
-120 718 29 32	text=kg lines=1
-32 804 6 29	text=  lines=1
-59 881 287 28	text=Schlaf lines=1
-32 917 60 44	text=6,1 lines=1
-96 927 15 32	text=h lines=1
-32 1014 6 29	text=  lines=1
-61 1090 301 28	text=Puls lines=1
-32 1127 49 44	text=64 lines=1
-85 1136 52 32	text=bpm lines=1
-32 1223 6 29	text=  lines=1
-55 1300 291 28	text=Schritte lines=1
-32 1336 108 44	text=4.210 lines=1
-144 1346 90 32	text=Schritte lines=1
-32 1432 82 29	text=Gestern lines=1
-60 1509 287 28	text=Stimmung lines=1
-32 1545 60 44	text=4,0 lines=1
-96 1555 0 32	lines=1
-32 1642 6 29	text=  lines=1
-55 1718 307 28	text=Body-Mass-Index lines=1
-32 1755 84 44	text=24,2 lines=1
-120 1764 70 32	text=kg/m² lines=1
-32 1851 6 29	text=  lines=1
-51 1928 311 28	text=Körperfett lines=1
-32 1964 84 44	text=19,4 lines=1
-120 1974 23 32	text=% lines=1
-32 2060 6 29	text=  lines=1
-122 2127 127 32	text=Alle Werte lines=1
-32 2221 252 32	text=Dashboard anpassen lines=1
+32 264 338 68	text=Der Tagesüberblick konnte nicht geladen werden. lines=2
+85 347 231 35	text=Erneut versuchen lines=1
 # germanLight
 0 0 402 874	id=dashboard.page role=other
 16 74 33 41	id=dashboard.greeting role=staticText label=Hi heading=True
-16 117 114 18	role=staticText label=Dienstag, 1. Dez.
+16 117 117 18	role=staticText label=Montag, 30. Nov.
 342 74 44 44	id=dashboard.profile.avatar role=button label=Konto öffnen actionable=True
-16 151 370 75	id=dashboard.rhythmEvents.tile role=button label=Gerätehinweise, Deine Uhr hat 2 Hinweise gesendet. actionable=True
-16 242 370 15	id=metric.storedState role=staticText label=Stand 30. Nov. 2026, 10:41
-16 273 370 1370	id=dashboard.tiles role=other
-16 273 370 157	id=dashboard.tile.bloodPressure role=button label=Blutdruck: 128/82 mmHg. Trend stabil. actionable=True
-16 446 370 157	id=dashboard.tile.weight role=button label=Gewicht: 78,4 kg. Trend fallend, gute Richtung für dich. actionable=True
-16 619 370 158	id=dashboard.tile.sleep role=button label=Schlaf: 6 Std. 6 Min. Trend fallend actionable=True
-16 793 370 155	id=dashboard.tile.pulse role=button label=Puls: 64 bpm. Trend stabil. actionable=True
-16 964 370 159	id=dashboard.tile.steps role=button label=Schritte: 4.210 Schritte. Trend steigend. Gestern. actionable=True
-16 1139 370 156	id=dashboard.tile.mood role=button label=Stimmung: 4,0 . Trend steigend. actionable=True
-16 1311 370 158	id=dashboard.tile.bodyMassIndex role=button label=Body-Mass-Index: 24,2 kg/m². Trend stabil. actionable=True
-16 1485 370 158	id=dashboard.tile.bodyFat role=button label=Körperfett: 19,4 %. Trend stabil. actionable=True
-16 1659 370 44	id=dashboard.tiles.allValues role=button label=Alle Werte value=Ausgeklappt actionable=True
-32 1727 338 44	id=dashboard.quickAction.customize role=button label=Dashboard anpassen actionable=True
+16 151 370 126	id=dashboard.todayHero.error role=other
+32 167 338 38	role=staticText label=Der Tagesüberblick konnte nicht geladen werden.
+32 213 338 48	role=button label=Erneut versuchen actionable=True
 16 74 33 41	text=Hi lines=1
-16 117 114 18	text=Dienstag, 1. Dez. lines=1
+16 117 117 18	text=Montag, 30. Nov. lines=1
 359 85 11 22	text=? lines=1
-53 168 317 14	text=Gerätehinweise lines=1
-32 192 252 18	text=Deine Uhr hat 2 Hinweise gesendet. lines=1
-16 242 370 15	text=Stand 30. Nov. 2026, 10:41 lines=1
-53 290 309 14	text=Blutdruck lines=1
-32 314 103 33	text=128/82 lines=1
-139 326 45 18	text=mmHg lines=1
-32 399 4 14	text=  lines=1
-54 463 293 14	text=Gewicht lines=1
-32 487 63 33	text=78,4 lines=1
-99 500 17 18	text=kg lines=1
-32 573 4 14	text=  lines=1
-52 637 294 14	text=Schlaf lines=1
-32 662 45 33	text=6,1 lines=1
-81 674 9 18	text=h lines=1
-32 747 4 14	text=  lines=1
-54 810 308 14	text=Puls lines=1
-32 833 37 33	text=64 lines=1
-73 845 31 18	text=bpm lines=1
-32 918 4 14	text=  lines=1
-50 983 297 14	text=Schritte lines=1
-32 1007 82 33	text=4.210 lines=1
-118 1020 53 18	text=Schritte lines=1
-32 1093 45 14	text=Gestern lines=1
-53 1156 294 14	text=Stimmung lines=1
-32 1180 45 33	text=4,0 lines=1
-81 1192 0 18	lines=1
-32 1265 4 14	text=  lines=1
-49 1329 313 14	text=Body-Mass-Index lines=1
-32 1353 63 33	text=24,2 lines=1
-99 1366 41 18	text=kg/m² lines=1
-32 1439 4 14	text=  lines=1
-46 1503 316 14	text=Körperfett lines=1
-32 1527 63 33	text=19,4 lines=1
-99 1539 15 18	text=% lines=1
-32 1612 4 14	text=  lines=1
-155 1672 74 18	text=Alle Werte lines=1
-70 1740 148 18	text=Dashboard anpassen lines=1
+32 167 338 38	text=Der Tagesüberblick konnte nicht geladen werden. lines=2
+131 227 140 20	text=Erneut versuchen lines=1
 # koreanLight
 0 0 402 874	id=dashboard.page role=other
 16 74 159 50	id=dashboard.greeting role=staticText label=안녕하세요 heading=True
-16 126 97 22	role=staticText label=12월 1일 화요일
+16 126 106 22	role=staticText label=11월 30일 월요일
 342 74 44 44	id=dashboard.profile.avatar role=button label=계정 열기 actionable=True
-16 164 370 79	id=dashboard.rhythmEvents.tile role=button label=기기 알림, 워치가 알림 2건을 보냈어요. actionable=True
-16 260 370 19	id=metric.storedState role=staticText label=2026년 11월 30일 오전 10:41 기준
-16 295 370 1376	id=dashboard.tiles role=other
-16 295 370 157	id=dashboard.tile.bloodPressure role=button label=혈압: 128/82 mmHg. 추이 유지. actionable=True
-16 468 370 157	id=dashboard.tile.weight role=button label=체중: 78.4 kg. 추이 하락, 나에게 좋은 방향. actionable=True
-16 641 370 158	id=dashboard.tile.sleep role=button label=수면: 6시간 6분 추이 하락 actionable=True
-16 815 370 157	id=dashboard.tile.pulse role=button label=맥박: 64 bpm. 추이 유지. actionable=True
-16 988 370 162	id=dashboard.tile.steps role=button label=걸음 수: 4,210 걸음 수. 추이 상승. 어제. actionable=True
-16 1167 370 157	id=dashboard.tile.mood role=button label=기분: 4.0 . 추이 상승. actionable=True
-16 1340 370 158	id=dashboard.tile.bodyMassIndex role=button label=체질량지수: 24.2 kg/m². 추이 유지. actionable=True
-16 1513 370 158	id=dashboard.tile.bodyFat role=button label=체지방: 19.4 %. 추이 유지. actionable=True
-16 1687 370 44	id=dashboard.tiles.allValues role=button label=모든 값 value=펼침 actionable=True
-32 1755 338 44	id=dashboard.quickAction.customize role=button label=대시보드 맞춤 설정 actionable=True
+16 164 370 110	id=dashboard.todayHero.error role=other
+32 180 209 22	role=staticText label=오늘의 개요를 불러오지 못했어요.
+32 210 338 48	role=button label=다시 시도 actionable=True
 16 74 159 50	text=안녕하세요 lines=1
-16 126 97 22	text=12월 1일 화요일 lines=1
+16 126 106 22	text=11월 30일 월요일 lines=1
 359 85 11 22	text=? lines=1
-53 180 317 17	text=기기 알림 lines=1
-32 206 177 22	text=워치가 알림 2건을 보냈어요. lines=1
-16 260 370 19	text=2026년 11월 30일 오전 10:41 기준 lines=1
-53 311 309 17	text=혈압 lines=1
-32 336 103 33	text=128/82 lines=1
-139 348 45 18	text=mmHg lines=1
-32 421 4 14	text=  lines=1
-54 484 293 17	text=체중 lines=1
-32 509 63 33	text=78.4 lines=1
-99 522 17 18	text=kg lines=1
-32 595 4 14	text=  lines=1
-52 658 294 17	text=수면 lines=1
-32 684 45 33	text=6.1 lines=1
-81 696 9 18	text=h lines=1
-32 769 4 14	text=  lines=1
-54 831 308 17	text=맥박 lines=1
-32 857 37 33	text=64 lines=1
-73 869 31 18	text=bpm lines=1
-32 942 4 14	text=  lines=1
-50 1005 297 17	text=걸음 수 lines=1
-32 1031 82 33	text=4,210 lines=1
-118 1041 45 22	text=걸음 수 lines=1
-32 1117 23 18	text=어제 lines=1
-53 1183 294 17	text=기분 lines=1
-32 1208 45 33	text=4.0 lines=1
-81 1220 0 18	lines=1
-32 1293 4 14	text=  lines=1
-49 1356 313 17	text=체질량지수 lines=1
-32 1382 63 33	text=24.2 lines=1
-99 1394 41 18	text=kg/m² lines=1
-32 1467 4 14	text=  lines=1
-46 1530 316 17	text=체지방 lines=1
-32 1555 63 33	text=19.4 lines=1
-99 1568 15 18	text=% lines=1
-32 1641 4 14	text=  lines=1
-169 1698 46 22	text=모든 값 lines=1
-70 1766 118 22	text=대시보드 맞춤 설정 lines=1
+32 180 209 22	text=오늘의 개요를 불러오지 못했어요. lines=1
+168 222 67 25	text=다시 시도 lines=1

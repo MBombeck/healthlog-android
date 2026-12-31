@@ -17,7 +17,7 @@
 224 797 184 44	role=button label=Skip, Trulicity 1.5 mg actionable=True
 25 877 84 53	id=house role=button label=Home actionable=True
 102 877 84 53	id=pills role=button label=Meds actionable=True selected=True
-178 877 84 53	id=plus.circle role=button label=Add measurement actionable=True
+192 876 56 56	id=plus.circle role=button label=Add measurement actionable=True
 254 877 84 53	id=sparkles role=button label=Insights actionable=True
 330 877 84 53	id=ellipsis role=button label=More actionable=True
 16 74 193 41	text=Medications

@@ -296,7 +296,7 @@ fun InsightsVitalsSlot(container: AppContainer, doors: InsightsDoors) {
         InsightsVitalsDashboard.tiles(
             from = store.summary?.metrics.orEmpty(),
             units = container.settingsStore.unitPreferences,
-            verdicts = TileTrendVerdicts(container.insightsTargetsStore.response, container.overview.dailyBriefingStore.snapshotBriefing),
+            verdicts = TileTrendVerdicts(container.insightsTargetsStore.response, container.overview.dailyBriefingStore.snapshotBriefing, container.insightsStore.digest, container.settingsStore.unitPreferences),
             hrvMeasure = DashboardHRVTileSource.measure(
                 family = container.overview.recoveryInsightsStore.family, rmssdState = store.metricStates[MetricKind.hrvRMSSD], blocked = blocked,
             ),

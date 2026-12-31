@@ -116,6 +116,7 @@ class TimelineScreenCapture(variant: CaptureVariant) : HomeCapture(variant) {
         goToLifeEvent()
         onNodeWithTag("timeline.summary.lifeEvent").performScrollTo().performClick()
         waitForTag("lifeEvents.delete")
+        settle()
         onNodeWithTag("lifeEvents.delete").performScrollTo()
         settle()
     }

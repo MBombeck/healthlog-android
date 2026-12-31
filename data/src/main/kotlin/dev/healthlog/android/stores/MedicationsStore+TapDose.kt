@@ -53,10 +53,10 @@ private fun MedicationsStore.dayBeforeSpan(now: Instant): DaySpan {
 private val MedicationIntake.slotKey: String
     get() = MedicationIntake.synthesizedPlaceholderID(medicationId, slotAt)
 
-private val MedicationIntake.isSettled: Boolean
+internal val MedicationIntake.isSettled: Boolean
     get() = status == IntakeStatus.taken || status == IntakeStatus.skipped
 
-private fun MedicationIntake.isOn(dose: ResolvedDose): Boolean = isDose(of = dose.medicationId, at = dose.slotAt)
+internal fun MedicationIntake.isOn(dose: ResolvedDose): Boolean = isDose(of = dose.medicationId, at = dose.slotAt)
 
 /** The row under the id that names its slot: a mark by it books that slot and no other. Until when it can be taken stays the server's word. */
 private fun MedicationIntake.asOpen(): MedicationIntake = MedicationIntake(
@@ -151,8 +151,7 @@ fun MedicationsStore.tapDose(
     }
     val rows = (earlier + reopened + dosesPastMidnight(medication, now)).filter { dose -> today.none { it.isDose(of = dose.medicationId, at = dose.slotAt) } } + today
     val takes = (settledDoses() + dayBefore?.rows.orEmpty().mapNotNull { MedicationSettledDose.of(it) })
-        .filter { it.medicationId == medication.id && it.wasTaken }.mapNotNull { it.takenAt } +
-        contract.waitingExtraTakes.filter { it.first == medication.id }.map { it.second }
+        .filter { it.medicationId == medication.id && it.wasTaken }.mapNotNull { it.takenAt }
     fun resolve(rows: List<MedicationIntake>) = MedicationTapDose.resolve(medication.id, rows, now, medication.createdAt, takes)
     return when (val meant = resolve(rows)) {
         MedicationTapDose.None -> resolve(listOfNotNull(nextDoseOnceTodayIsDone(medication, now)))
@@ -177,7 +176,7 @@ private fun MedicationsStore.dosesPastMidnight(medication: Medication, now: Inst
  * the same rule holds for it. Booked for "now" it would be asked for again.
  */
 private fun MedicationsStore.nextDoseOnceTodayIsDone(medication: Medication, now: Instant): MedicationIntake? {
-    val isDone = hasListOfToday && todayIntakes.none { it.medicationId == medication.id && !it.isSettled }
+    val isDone = hasListOfToday && listedIntakes.none { it.medicationId == medication.id && !it.isSettled }
     if (!isDone || !IntakeSlotAttribution.hasPlan(medication)) return null
     val next = settlingNextDose(listOf(medication), now = now).single().nextDueAt?.takeIf { it > now } ?: return null
     return MedicationIntake(id = "", medicationId = medication.id, scheduledAt = next, status = IntakeStatus.pending).asOpen()

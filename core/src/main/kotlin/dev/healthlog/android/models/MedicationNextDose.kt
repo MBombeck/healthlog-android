@@ -7,6 +7,7 @@ import dev.healthlog.android.util.addingTimeInterval
 import dev.healthlog.android.util.timeIntervalSince
 import dev.healthlog.android.widgetshared.MedicationCapabilities
 import dev.healthlog.android.widgetshared.MedicationCapability
+import dev.healthlog.android.widgetshared.ResolvedDose
 import dev.healthlog.android.widgetshared.ResolvedReminderPlan
 import java.time.Instant
 import java.time.ZoneId
@@ -19,10 +20,13 @@ data class MedicationSettledDose(
     val slotAt: Instant,
     val takenAt: Instant? = null,
     val wasTaken: Boolean = true,
-    /** A take no slot was named for. It settles a slot only when it stands on it to the minute. */
+    /** A take or a skip no slot was named for. It settles a slot only when it stands on it to the minute. */
     val isExtra: Boolean = false,
 ) {
     companion object {
+        fun of(dose: ResolvedDose) =
+            MedicationSettledDose(dose.medicationId, slotAt = dose.slotAt, takenAt = dose.takenAt, wasTaken = dose.wasTaken, isExtra = dose.isExtra)
+
         /** A taken or skipped row of today's list; null for an open one. */
         fun of(row: MedicationIntake): MedicationSettledDose? {
             if (row.status != IntakeStatus.taken && row.status != IntakeStatus.skipped) return null
@@ -34,9 +38,9 @@ data class MedicationSettledDose(
     }
 }
 
-/** The shape of a take without a slot: filed under the moment it was taken, and no slot named. */
+/** The shape of a take or a skip without a slot: filed under the moment it was recorded, and no slot named. */
 val MedicationIntake.namesNoSlot: Boolean
-    get() = status == IntakeStatus.taken && doseState?.slotInstant == null && takenAt == scheduledAt
+    get() = doseState?.slotInstant == null && (status == IntakeStatus.skipped || status == IntakeStatus.taken && takenAt == scheduledAt)
 
 /**
  * **The one rule for a medication's next dose.**
@@ -46,8 +50,12 @@ val MedicationIntake.namesNoSlot: Boolean
  *    also while the write still waits in the outbox.
  * 2. If it is settled, or the server names none, the next dose is the first one
  *    of the plan after now that is not settled.
- * 3. A settled dose stands for one slot, the nearest within five minutes; an
- *    extra dose for none. Taking it back opens the slot, and the server's word
+ * 3. A plan counted from the last dose goes on from a take the server's answer
+ *    does not know yet, on a slot or not. That only ever makes the date later:
+ *    an earlier one would be a dose too many. With another kind of entry beside
+ *    it the last take says nothing about it, and only the server names it.
+ * 4. A settled dose stands for one slot, the nearest within five minutes; an
+ *    extra dose for none, and neither does a skip the server puts on none. Taking it back opens the slot, and the server's word
  *    counts again.
  *
  * Every surface reads its medications through [settling], so none of them finds
@@ -110,13 +118,30 @@ object MedicationNextDose {
         )
         val due = medication.nextDueAt ?: return result
         val done = settling(due, medication, own, timeZone, now)
+        // A take the answer was read without. Once it knows the take, its word counts.
+        val unseen = take?.takeIf { medication.lastTakenAt == null || it.timeIntervalSince(medication.lastTakenAt) > 1 }
         if (done != null) {
-            val next = planned(now, result, own, timeZone, now, anchor = done.takenAt.takeIf { done.wasTaken }, settledSlot = due)
+            val next = planned(now, result, own, timeZone, now, take = unseen ?: done.takenAt.takeIf { done.wasTaken }, skipped = due.takeIf { !done.wasTaken || done.takenAt == null })
             return result.copy(nextDueAt = next, nextDose = SlotDoseAnswer.unsaid, nextDueOverdue = false)
+        }
+        if (unseen != null && countsFromTheLastDose(medication)) {
+            val next = planned(now, result, own, timeZone, now, take = unseen)
+            if (next == null || next > due) return result.copy(nextDueAt = next, nextDose = SlotDoseAnswer.unsaid, nextDueOverdue = false)
         }
         val open = openSlots.filter { it > now && it < due.addingTimeInterval(-sameSlot) }.minOrNull()
         return if (due > now && open != null && !isSettled(open, medication, own, timeZone, now)) result.copy(nextDueAt = open, nextDose = SlotDoseAnswer.unsaid) else result
     }
+
+    /** Every entry of the plan, so a take moves all there is. */
+    fun countsFromTheLastDose(medication: Medication): Boolean =
+        medication.schedule.entries.isNotEmpty() && medication.schedule.entries.all { it.cadence is Cadence.Rolling && it.unreadRule == null }
+
+    /**
+     * A plan counted from the last dose has one open dose, the one the server names. An open row from before that
+     * was answered on another row. A server before 1.51 goes on listing it for the rest of the day.
+     */
+    fun isLeftBehind(slot: Instant, medication: Medication): Boolean =
+        medication.nextDueAt?.let { slot < it.addingTimeInterval(-sameSlot) } == true && countsFromTheLastDose(medication)
 
     /** Of a rule the app cannot read only the server knows the day, and it holds until the server names another. An answer without one names none. */
     fun keepingTheNamedDay(medication: Medication, before: List<Medication>): Medication {
@@ -160,8 +185,9 @@ object MedicationNextDose {
      * The plan's first dose after [after] that is not settled. A rule the app
      * reads only in part names none: a wrong time is worse than no time.
      *
-     * With [settledSlot] (the server's own, now done) a rolling plan counts on
-     * from the take ([anchor]), or from the slot itself after a skip.
+     * A rolling plan counts on from the [take], or from the slot that was
+     * [skipped], whichever is later. Its dose after a take may lie behind [after]
+     * on a phone that was long without a connection: then it is the one that is due.
      */
     private fun planned(
         after: Instant,
@@ -169,14 +195,15 @@ object MedicationNextDose {
         settled: List<MedicationSettledDose>,
         timeZone: ZoneId,
         now: Instant,
-        anchor: Instant? = null,
-        settledSlot: Instant? = null,
+        take: Instant? = null,
+        skipped: Instant? = null,
     ): Instant? {
         val base = Context(medication, timeZone, now).copy(serverNextDueAt = null)
         return medication.schedule.entries.filter { it.unreadRule == null }.mapNotNull { entry ->
             val isRolling = entry.cadence is Cadence.Rolling
-            var context = if (isRolling && settledSlot != null) base.copy(lastIntakeAt = anchor ?: settledSlot) else base
-            var cursor = after
+            val anchor = listOfNotNull(take, skipped).maxOrNull().takeIf { isRolling }
+            var context = if (anchor != null) base.copy(lastIntakeAt = anchor) else base
+            var cursor = if (anchor != null && anchor == take) minOf(after, take) else after
             repeat(maxSettledAhead) {
                 val slot = MedicationRecurrenceEngine.nextOccurrence(after = cursor, entry = entry, context = context)?.at ?: return@mapNotNull null
                 if (!isSettled(slot, medication, settled, timeZone, now)) return@mapNotNull slot

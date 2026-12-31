@@ -15,6 +15,7 @@ import dev.healthlog.android.models.IntakeStatus
 import dev.healthlog.android.models.Medication
 import dev.healthlog.android.models.slotAt
 import dev.healthlog.android.repositories.MedicationsRepository
+import dev.healthlog.android.repositories.settleOwnDose
 import dev.healthlog.android.services.ReachabilityProviding
 import dev.healthlog.android.stores.MedicationsStore.WriteOutcome
 import dev.healthlog.android.testing.server.DoseServer
@@ -23,6 +24,7 @@ import dev.healthlog.android.util.HLClock
 import dev.healthlog.android.util.InMemoryUserDefaults
 import dev.healthlog.android.util.LocaleFormats
 import dev.healthlog.android.widgetshared.MedicationCapabilities
+import dev.healthlog.android.widgetshared.ResolvedDose
 import dev.healthlog.android.widgetshared.ResolvedDoseLedger
 import java.time.Duration
 import java.time.Instant
@@ -76,11 +78,19 @@ class OverdueForDaysTest {
     private var case = Case("08:00", weekly, 7, Duration.ofDays(2), berlin)
     private var isDown = false
 
+    /** What the server names instead of its own reckoning. */
+    private var named: Instant? = null
+
+    /** Today's list instead of the one the server of the test keeps. */
+    private var today: String? = null
+
     private object Online : ReachabilityProviding {
         override val isOnlineStream = MutableStateFlow(true)
         override suspend fun isCurrentlyOnline() = true
     }
 
+    private lateinit var swr: SWRCoordinator
+    private lateinit var ledger: ResolvedDoseLedger
     private val world by lazy { World(server) }
     private val defaults = InMemoryUserDefaults().also { MedicationCapabilities.record(MedicationCapabilities.flags(DoseServer.ALL.toList()), it) }
 
@@ -102,6 +112,7 @@ class OverdueForDaysTest {
     private fun answer(request: RecordedRequest): Answer {
         if (isDown) return Answer(503)
         val url = request.url
+        today?.takeIf { request.method == "GET" && url.queryParameter("scope") == "today" }?.let { return Answer.data(it) }
         val reply = doses.answer(request.method, url.encodedPath, url.queryParameterNames.associateWith { url.queryParameter(it) }, request.body?.utf8().orEmpty())
         if (reply != null) return Answer(reply.status, reply.body)
         if (url.encodedPath != "/api/medications") return Answer.data("[]")
@@ -109,7 +120,7 @@ class OverdueForDaysTest {
         val taken = doses.live.mapNotNull { it.takenAt }.maxOrNull()
         return Answer.data(
             """[{"id":"med-1","name":"Semaglutide","dose":"1 mg","active":true,"createdAt":"2026-01-01T00:00:00Z",""" +
-                """"nextDueAt":${next?.let { "\"$it\"" }},"nextDueOverdue":${next != null && now > next + Duration.ofDays(1)},""" +
+                """"nextDueAt":${(named ?: next)?.let { "\"$it\"" }},"nextDueOverdue":${next != null && now > next + Duration.ofDays(1)},""" +
                 """"lastTakenAt":${taken?.let { "\"$it\"" } ?: "\"${case.due - Duration.ofDays(case.every)}\""},""" +
                 """"schedules":[{"windowStart":"${case.time}",${case.plan},"timesOfDay":["${case.time}"]}]}]""",
         )
@@ -120,14 +131,20 @@ class OverdueForDaysTest {
     private suspend fun open(case: Case): MedicationsStore {
         this.case = case
         isDown = false
+        named = null
+        today = null
         advance(case.due + case.after)
         doses = DoseServer(slots = listOf(case.due, case.due + Duration.ofDays(case.every)), now = { now }, counts = openFor)
-        val swr = SWRCoordinator(SWRCache.makeInMemory(context), Online)
-        val ledger = ResolvedDoseLedger(folder.newFile().also { it.delete() })
-        return MedicationsStore(MedicationsRepository(world.api, world.outbox, swr, ledger, defaults), swr, resolvedDoseLedger = ledger, capabilityDefaults = defaults)
+        swr = SWRCoordinator(SWRCache.makeInMemory(context), Online)
+        ledger = ResolvedDoseLedger(folder.newFile().also { it.delete() })
+        return start()
+    }
+
+    /** The app as after a restart: what it knew lies in its files. */
+    private suspend fun start() =
+        MedicationsStore(MedicationsRepository(world.api, world.outbox, swr, ledger, defaults), swr, resolvedDoseLedger = ledger, capabilityDefaults = defaults)
             .also { it.profileTimeZoneProvider = { berlin } }
             .also { it.load(force = true) }
-    }
 
     private fun advance(to: Instant) {
         now = to
@@ -242,6 +259,172 @@ class OverdueForDaysTest {
             assertEquals(sent, listOf(key), listOf("scheduledFor", "forceSlotInstant").filter { "\"$it\":\"2026-12-07T07:00:00" in sent })
             assertEquals(now, doses.at(case.due)?.takenAt)
             store.clearOnLogout()
+        }
+    }
+
+    private val MedicationsStore.next: Instant? get() = dueMedications.single().nextDueAt
+
+    /** The time of the plan, so many days after the local day of [take]. */
+    private fun dayAfter(take: Instant, days: Long): Instant =
+        take.atZone(berlin).toLocalDate().plusDays(days).atTime(if (case.time == "08:00") 8 else 23, if (case.time == "08:00") 0 else 30).atZone(berlin).toInstant()
+
+    private val rollingCases = listOf(7L, 14L).flatMap { every ->
+        listOf(Duration.ofDays(2), Duration.ofDays(4)).flatMap { after ->
+            listOf("08:00", "23:30").map { Case(it, """"rollingIntervalDays":$every""", every, after, berlin) }
+        }
+    }
+
+    /** Skipped in the morning, taken in the evening after all. The form files that take as an extra one, and the plan counts from it. */
+    @Test
+    fun `on a plan counted from the last dose a take that waits is the last dose`() = onMain {
+        for (case in rollingCases) for (skipWaits in listOf(false, true)) {
+            val what = "$case, skip waits: $skipWaits"
+            var store = open(case)
+            isDown = skipWaits
+            store.markIntakeQuick(checkNotNull(store.tapDose(store.medication).recorded).id, IntakeStatus.skipped)
+            if (!skipWaits) store.load(force = true)
+            val beforeTheTake = store.next
+            assertEquals(what, dayAfter(case.due, case.every), beforeTheTake)
+            isDown = true
+            advance(now + Duration.ofHours(11))
+            val take = now
+            assertEquals(what, WriteOutcome.Queued, store.logIntakeFree("med-1", takenAt = take, skipped = false, extraDose = true))
+            val expected = dayAfter(take, case.every)
+            assertEquals(what, expected, store.next)
+
+            store = start()
+            assertEquals("after a restart, $what", expected, store.next)
+
+            // Three days on, and another dose is noted: what waits is not forgotten.
+            advance(now + Duration.ofDays(3))
+            ledger.record(ResolvedDose("med-2", slotAt = now, takenAt = now))
+            store = start()
+            assertEquals("three days later, $what", expected, store.next)
+
+            // Past the day it names the dose. An older one or none would be wrong.
+            advance(expected + Duration.ofHours(1))
+            assertEquals("once it is due, $what", expected, start().next)
+
+            advance(take + Duration.ofHours(1))
+            val key = checkNotNull(ledger.notes().single { it.isExtra }.writeKey)
+            store.repo.settleOwnDose(writeKey = key, landed = false)
+            assertEquals("taken back, $what", beforeTheTake, store.next)
+            store.clearOnLogout()
+            world.outbox.snapshot().forEach { world.outbox.remove(it.id) }
+        }
+    }
+
+    @Test
+    fun `a dose taken without a connection and taken back is open as before`() = onMain {
+        for (case in rollingCases) {
+            val store = open(case)
+            isDown = true
+            val (outcome, undo) = store.markIntakeQuickReturningUndo(checkNotNull(store.tapDose(store.medication).recorded).id, IntakeStatus.taken)
+            assertEquals("$case", WriteOutcome.Queued, outcome)
+            assertEquals("$case", dayAfter(now, case.every), store.next)
+            store.undoIntakeMark(checkNotNull(undo))
+            assertEquals("$case", case.due, store.next)
+            assertEquals("$case", case.due, store.tapDose(store.medication).recorded?.slotAt)
+            store.clearOnLogout()
+            world.outbox.snapshot().forEach { world.outbox.remove(it.id) }
+        }
+    }
+
+    /** Its own reckoning gives way to an answer that knows the take, and only a date about a dose that is done is replaced. */
+    @Test
+    fun `an answer that knows the take has the last word`() = onMain {
+        for (case in rollingCases) {
+            val store = open(case)
+            store.markIntakeQuick(checkNotNull(store.tapDose(store.medication).recorded).id, IntakeStatus.skipped)
+            advance(now + Duration.ofHours(11))
+            val take = now
+            assertEquals("$case", WriteOutcome.Success, store.logIntakeFree("med-1", takenAt = take, skipped = false, extraDose = true))
+            named = take
+            store.load(force = true)
+            assertEquals("the moment of the take is no dose to come, $case", dayAfter(take, case.every), store.next)
+            named = dayAfter(take, case.every - 1)
+            store.load(force = true)
+            assertEquals("a later dose is its word, $case", named, store.next)
+            store.clearOnLogout()
+        }
+    }
+
+    /** Before 1.51 the open row stays on the list of the day although the dose was answered on another row, and it has no state. */
+    @Test
+    fun `the row an answered dose left behind is not open`() = onMain {
+        for (every in listOf(7L, 14L)) for (isOlder in listOf(true, false)) {
+            val case = Case("08:00", """"rollingIntervalDays":$every""", every, Duration.ofHours(3), berlin)
+            val what = "$case, older $isOlder"
+            var store = open(case)
+            fun row(state: String) =
+                """{"id":"row-1","medicationId":"med-1","scheduledAt":"${case.due}","takenAt":null,"status":"pending","snoozedUntil":null,"syncVersion":1$state}"""
+            today = "[${row(if (isOlder) "" else ""","state":"overdue","slotInstant":"${case.due}"""")}]"
+            store = start()
+            assertEquals("open, $what", case.due, store.tapDose(store.medication).recorded?.slotAt)
+            assertEquals("open, $what", 1, store.derivedTodayIntakes.count { it.status == IntakeStatus.pending })
+
+            // Another phone took it an hour ago, and the server filed that under its own time.
+            val take = now - Duration.ofHours(1)
+            val taken = """{"id":"row-9","medicationId":"med-1","scheduledAt":"$take","takenAt":"$take","status":"taken","snoozedUntil":null,"syncVersion":1,"state":"taken"}"""
+            today = if (isOlder) "[${row("")},$taken]" else "[$taken]"
+            named = dayAfter(take, every)
+            store.load(force = true)
+            assertEquals("answered, $what", emptyList<Instant>(), store.derivedTodayIntakes.filter { it.status != IntakeStatus.taken }.map { it.scheduledAt })
+            assertEquals("answered, $what", named, store.next)
+            assertNotEquals("answered, $what", case.due, store.tapDose(store.medication).named?.slotAt)
+
+            // Taken back there: the server names the dose again.
+            today = "[${row("")}]"
+            named = case.due
+            store.load(force = true)
+            assertEquals("taken back, $what", case.due, store.tapDose(store.medication).recorded?.slotAt)
+        }
+    }
+
+    /** Every seven days from the last take, at 20:00, and daily at 08:00. The daily takes do not move the weekly dose. */
+    @Test
+    fun `beside a fixed plan the dose counted from the last one is the server's to name`() = onMain {
+        val both = """"timesOfDay":["20:00"],"rollingIntervalDays":7},{"windowStart":"08:00","daysOfWeek":"0,1,2,3,4,5,6""""
+        for (isWeeklyNamed in listOf(true, false)) {
+            var store = open(Case("08:00", both, 1, Duration.ofHours(13), berlin))
+            val what = "weekly named $isWeeklyNamed"
+            val evening = case.due + Duration.ofHours(12)
+            val tomorrow = case.due + Duration.ofDays(1)
+            named = if (isWeeklyNamed) evening else tomorrow
+            today = "[]"
+            store = start()
+            assertEquals("the server's word, $what", named, store.next)
+
+            // An extra dose without a connection: no date of the app's own, neither a week later nor the old one gone.
+            isDown = true
+            assertEquals(WriteOutcome.Queued, store.logIntakeFree("med-1", takenAt = now, skipped = false, extraDose = true))
+            assertEquals("still its word, $what", named, store.next)
+            assertEquals("after a restart, $what", named, start().next)
+        }
+        // The named weekly dose itself is taken: then the daily one of tomorrow is all the phone knows.
+        val store = open(Case("08:00", both, 1, Duration.ofHours(13), berlin))
+        named = case.due + Duration.ofHours(12)
+        today = """[{"id":"row-1","medicationId":"med-1","scheduledAt":"$named","takenAt":null,"status":"pending","snoozedUntil":null,"syncVersion":1,"state":"due","slotInstant":"$named"}]"""
+        store.load(force = true)
+        isDown = true
+        assertEquals(WriteOutcome.Queued, store.markIntakeQuick(checkNotNull(store.tapDose(store.medication).recorded).id, IntakeStatus.taken))
+        assertEquals(case.due + Duration.ofDays(1), store.next)
+        isDown = false
+        named = case.due + Duration.ofDays(1)
+        today = "[]"
+        store.load(force = true)
+        assertEquals("the server's word again", named, store.next)
+    }
+
+    @Test
+    fun `a weekly plan keeps its day whatever was taken beside it`() = onMain {
+        for (case in cases.filter { it.plan == weekly }) {
+            val store = open(case)
+            isDown = true
+            store.logIntakeFree("med-1", takenAt = now, skipped = false, extraDose = true)
+            assertEquals("$case", case.due, store.next)
+            store.clearOnLogout()
+            world.outbox.snapshot().forEach { world.outbox.remove(it.id) }
         }
     }
 

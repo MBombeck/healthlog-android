@@ -6,7 +6,7 @@
 125 421 152 20	role=staticText label=No medications yet heading=True
 25 795 77 53	id=house role=button label=Home actionable=True
 94 795 77 53	id=pills role=button label=Meds actionable=True selected=True
-163 795 77 53	id=plus.circle role=button label=Add measurement actionable=True
+173 794 56 56	id=plus.circle role=button label=Add measurement actionable=True
 231 795 77 53	id=sparkles role=button label=Insights actionable=True
 300 795 77 53	id=ellipsis role=button label=More actionable=True
 0 62 402 96	id=med.alreadyTaken.notice role=staticText label=Already taken, Already taken at 10:30 AM (web)
@@ -23,7 +23,7 @@
 35 491 332 35	role=staticText label=Noch keine Medikamente heading=True
 25 795 77 53	id=house role=button label=Dashboard actionable=True
 94 795 77 53	id=pills role=button label=Medikamente actionable=True selected=True
-163 795 77 53	id=plus.circle role=button label=Messwert erfassen actionable=True
+173 794 56 56	id=plus.circle role=button label=Messwert erfassen actionable=True
 231 795 77 53	id=sparkles role=button label=Insights actionable=True
 300 795 77 53	id=ellipsis role=button label=Mehr actionable=True
 0 62 402 157	id=med.alreadyTaken.notice role=staticText label=Bereits genommen, Bereits um 10:30 genommen (Web)
@@ -40,7 +40,7 @@
 101 421 201 20	role=staticText label=Noch keine Medikamente heading=True
 25 795 77 53	id=house role=button label=Dashboard actionable=True
 94 795 77 53	id=pills role=button label=Medikamente actionable=True selected=True
-163 795 77 53	id=plus.circle role=button label=Messwert erfassen actionable=True
+173 794 56 56	id=plus.circle role=button label=Messwert erfassen actionable=True
 231 795 77 53	id=sparkles role=button label=Insights actionable=True
 300 795 77 53	id=ellipsis role=button label=Mehr actionable=True
 0 62 402 96	id=med.alreadyTaken.notice role=staticText label=Bereits genommen, Bereits um 10:30 genommen (Web)
@@ -57,7 +57,7 @@
 142 424 118 25	role=staticText label=아직 약이 없어요 heading=True
 25 795 77 53	id=house role=button label=홈 actionable=True
 94 795 77 53	id=pills role=button label=약 actionable=True selected=True
-163 795 77 53	id=plus.circle role=button label=측정값 추가 actionable=True
+173 794 56 56	id=plus.circle role=button label=측정값 추가 actionable=True
 231 795 77 53	id=sparkles role=button label=인사이트 actionable=True
 300 795 77 53	id=ellipsis role=button label=더 보기 actionable=True
 0 62 402 104	id=med.alreadyTaken.notice role=staticText label=이미 복용함, 오전 10:30에 이미 복용함 (웹)

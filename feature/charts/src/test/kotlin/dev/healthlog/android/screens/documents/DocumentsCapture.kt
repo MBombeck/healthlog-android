@@ -201,6 +201,7 @@ class DocumentsCapture(variant: CaptureVariant) : FiledRecordsCapture(variant) {
         page("document-read-below", DocumentRoute(world.document("d5")), world, "documents.detail.summary") {
             // It is taller than what stands there while it loads, and would push the page on.
             waitFor("documents.detail.preview.pdf")
+            waitFor("visits.suggestion")
             show("related.row.medication")
         }
     }

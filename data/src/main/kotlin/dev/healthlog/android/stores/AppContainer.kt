@@ -60,6 +60,7 @@ import dev.healthlog.android.repositories.WhoopRepository
 import dev.healthlog.android.repositories.attachDeadLetterSink
 import dev.healthlog.android.repositories.attachDiscardSink
 import dev.healthlog.android.repositories.reconcileOwnDoseNotes
+import dev.healthlog.android.repositories.reportUnreadableRows
 import dev.healthlog.android.repositories.runOnce
 import dev.healthlog.android.repositories.setAlreadyTakenNotifier
 import dev.healthlog.android.repositories.setDosesSettledNotifier
@@ -441,6 +442,8 @@ class AppContainer(
             outbox.prepareStore()
             // Before anything is sent and before a dose that waits can show as open.
             medicationsRepo.reconcileOwnDoseNotes(owner = ownerIDProvider())
+            // A dose that was lost is open again from here on, also without a network.
+            outboxReplay.reportUnreadableRows()
             withContext(Dispatchers.Main) { medicationsStore.foldResolvedDoseLedger() }
             // iOS 1.8.0 asks once. A VPN that comes up after the network then leaves everything waiting until the app is opened anew.
             reachability.isOnlineStream.collectLatest { online ->

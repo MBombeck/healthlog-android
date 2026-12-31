@@ -32,7 +32,7 @@
 32 948 338 32	role=staticText label=Tief, 1 Std. 12 Min.
 32 988 338 32	role=staticText label=Kern, 4 Std. 3 Min.
 16 1052 238 29	id=blocks.end role=staticText label=Ende der Bausteinseite
-107 74 189 20	role=staticText label=Kalender und Legenden heading=True
+80 71 241 27	role=staticText label=Kalender und Legenden heading=True
 16 62 44 44	id=BackButton role=button label=Zurück actionable=True
 16 136 370 64	text=Kalender in Punkten: 5, 12, 26, 53 Wochen lines=2
 16 698 370 30	text=Legenden lines=1
@@ -47,7 +47,7 @@
 72 988 136 32	text=Kern lines=1
 216 988 154 32	text=4 Std. 3 Min. lines=1
 16 1052 238 29	text=Ende der Bausteinseite lines=1
-107 74 189 20	text=Kalender und Legenden lines=1
+80 71 241 27	text=Kalender und Legenden lines=1
 # germanLight
 0 0 402 874	id=blocks.ready role=other
 16 136 370 15	role=staticText label=Kalender in Punkten: 5, 12, 26, 53 Wochen heading=True

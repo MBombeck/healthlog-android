@@ -113,7 +113,7 @@
 32 1901 338 150	id=life.section.habits.header role=button label=Schlaf, Ernährung und Koffein, Noch nicht beantwortet value=Eingeklappt actionable=True
 32 2067 338 114	id=life.section.goals role=other
 32 2067 338 114	id=life.section.goals.header role=button label=Ziele, Noch nicht beantwortet value=Eingeklappt actionable=True
-133 74 137 20	role=staticText label=Lebensumstände heading=True
+113 71 176 27	role=staticText label=Lebensumstände heading=True
 16 62 44 44	id=BackButton role=button label=Zurück actionable=True
 32 187 248 32	text=Rauchen und Nikotin lines=1
 32 221 243 29	text=Noch nicht beantwortet lines=1
@@ -151,7 +151,7 @@
 32 2022 243 29	text=Noch nicht beantwortet lines=1
 32 2118 58 32	text=Ziele lines=1
 32 2152 243 29	text=Noch nicht beantwortet lines=1
-133 74 137 20	text=Lebensumstände lines=1
+113 71 176 27	text=Lebensumstände lines=1
 # germanLight
 0 0 402 874	id=life.screen role=other
 32 136 338 44	id=life.section.tobacco role=other

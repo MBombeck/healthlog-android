@@ -16,12 +16,12 @@
 32 281 338 110	role=staticText label=Deine Lebensumstände konnten nicht geladen werden. heading=True
 32 399 338 104	role=staticText label=Das hat gerade nicht geklappt. Versuch es später noch einmal.
 41 515 320 48	id=life.retry role=button label=Erneut versuchen actionable=True
-133 74 137 20	role=staticText label=Lebensumstände heading=True
+113 71 176 27	role=staticText label=Lebensumstände heading=True
 16 62 44 44	id=BackButton role=button label=Zurück actionable=True
 32 281 338 110	text=Deine Lebensumstände konnten nicht geladen werden. lines=3
 32 399 338 104	text=Das hat gerade nicht geklappt. Versuch es später noch einmal. lines=3
 105 522 231 35	text=Erneut versuchen lines=1
-133 74 137 20	text=Lebensumstände lines=1
+113 71 176 27	text=Lebensumstände lines=1
 # germanLight
 0 0 402 874	id=life.screen role=other
 16 287 370 226	id=life.loadFailed role=other

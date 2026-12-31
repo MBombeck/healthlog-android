@@ -57,7 +57,7 @@
 32 568 338 140	id=workouts.row.hike role=button label=Wandern, 15. Nov., 11,8 km, 1240 kcal, 3:05:00 actionable=True
 16 728 370 61	role=staticText label=Weitere Trainings konnten nicht geladen werden.
 16 797 370 48	id=workouts.paging.retry role=button label=Erneut versuchen actionable=True
-164 74 74 20	role=staticText label=Trainings heading=True
+154 71 93 27	role=staticText label=Trainings heading=True
 16 62 44 44	id=BackButton role=button label=Zurück actionable=True
 298 62 44 44	id=workouts.settings role=button label=Seite anpassen actionable=True
 342 62 44 44	id=workouts.filter role=button label=Nach Sportart filtern actionable=True
@@ -78,7 +78,7 @@
 32 676 100 32	text=3:05:00 lines=1
 16 728 370 61	text=Weitere Trainings konnten nicht geladen werden. lines=2
 105 804 231 35	text=Erneut versuchen lines=1
-164 74 74 20	text=Trainings lines=1
+154 71 93 27	text=Trainings lines=1
 # germanLight
 16 152 370 15	role=staticText label=Dieser Monat heading=True
 32 183 338 44	id=workouts.summary role=staticText label=Schritte, 12 % über deinem Üblichen, 214.380

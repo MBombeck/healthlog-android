@@ -115,7 +115,7 @@
 32 603 121 32	role=staticText label=Verknüpft heading=True
 32 656 338 101	id=related.row.medication role=button label=Medikament, Naproxen, 26. Nov. 2026 actionable=True
 32 773 338 101	id=related.row.encounter role=button label=Termin, Hausarzt, 27. Nov. 2026 actionable=True
-163 74 76 20	role=staticText label=Erkältung heading=True
+152 71 98 27	role=staticText label=Erkältung heading=True
 16 62 44 44	id=BackButton role=button label=Zurück actionable=True
 342 62 44 44	id=illness.detail.menu role=button label=Mehr actionable=True
 76 -2114 96 29	text=Infektion lines=1
@@ -165,7 +165,7 @@
 32 728 144 29	text=26. Nov. 2026 lines=1
 32 811 107 32	text=Hausarzt lines=1
 32 845 141 29	text=27. Nov. 2026 lines=1
-163 74 76 20	text=Erkältung lines=1
+152 71 98 27	text=Erkältung lines=1
 # germanLight
 32 -696 88 24	role=other label=Infektion
 124 -695 43 22	role=other label=Akut

@@ -23,7 +23,7 @@
 16 452 370 30	role=staticText label=Passkey hinzufügen heading=True
 32 497 338 44	id=settings.passkeys.webLink role=button label=Im Browser öffnen actionable=True
 32 557 338 134	role=staticText label=Passkeys fügst du im Browser hinzu. Danach genügt zum Anmelden dort Fingerabdruck oder Gesicht.
-163 74 75 20	role=staticText label=Passkeys heading=True
+154 71 95 27	role=staticText label=Passkeys heading=True
 16 62 44 44	id=BackButton role=button label=Zurück actionable=True
 16 136 370 30	text=Registrierte Passkeys lines=1
 32 182 84 32	text=Laptop lines=1
@@ -33,7 +33,7 @@
 16 452 370 30	text=Passkey hinzufügen lines=1
 32 503 218 32	text=Im Browser öffnen lines=1
 32 557 338 134	text=Passkeys fügst du im Browser hinzu. Danach genügt zum Anmelden dort Fingerabdruck oder Gesicht. lines=4
-163 74 75 20	text=Passkeys lines=1
+154 71 95 27	text=Passkeys lines=1
 # germanLight
 16 136 370 15	role=staticText label=Registrierte Passkeys heading=True
 32 167 338 50	role=staticText label=Laptop, Erstellt: 1. Juni 2026, Zwischen deinen Geräten synchronisiert, Zuletzt benutzt: 28. Nov. 2026 actions=['Löschen', 'Umbenennen']

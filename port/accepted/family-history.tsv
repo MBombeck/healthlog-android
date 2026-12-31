@@ -12,14 +12,14 @@
 # germanLargestFont
 32 136 338 63	role=button label=Mutter: Bluthochdruck actionable=True actions=['Löschen', 'Bearbeiten']
 32 215 338 63	role=button label=Großvater (väterlich): Diabetes Typ 2 actionable=True actions=['Löschen', 'Bearbeiten']
-127 74 148 20	role=staticText label=Familienanamnese heading=True
+106 71 189 27	role=staticText label=Familienanamnese heading=True
 16 62 44 44	id=BackButton role=button label=Zurück actionable=True
 342 62 44 44	id=familyHistory.toolbar.add role=button label=Eintrag hinzufügen actionable=True
 32 136 176 32	text=Bluthochdruck lines=1
 32 170 299 29	text=Mutter, Beginn mit 52 Jahren lines=1
 32 215 177 32	text=Diabetes Typ 2 lines=1
 32 249 211 29	text=Großvater (väterlich) lines=1
-127 74 148 20	text=Familienanamnese lines=1
+106 71 189 27	text=Familienanamnese lines=1
 # germanLight
 32 136 338 44	role=button label=Mutter: Bluthochdruck actionable=True actions=['Löschen', 'Bearbeiten']
 32 196 338 44	role=button label=Großvater (väterlich): Diabetes Typ 2 actionable=True actions=['Löschen', 'Bearbeiten']

@@ -57,7 +57,7 @@
 16 673 177 179	id=achievements.badge.compliance-80-30 role=button label=Erfolg, Zuverlässig, 42 Prozent Fortschritt actionable=True
 209 673 177 179	id=achievements.badge.intake-total-150 role=button label=Erfolg, Einhundertfünfzig, 50 Prozent Fortschritt actionable=True
 16 868 177 147	id=achievements.badge.hidden-night-owl role=button label=Geheimer Erfolg actionable=True
-172 74 58 20	role=staticText label=Erfolge heading=True
+164 71 73 27	role=staticText label=Erfolge heading=True
 16 62 44 44	id=BackButton role=button label=Zurück actionable=True
 0 62 402 812	role=other label=Erfolg. Ruhiger Druck. Noch nicht freigeschaltet. 160 Punkte
 16 331 370 32	role=staticText label=Noch nicht freigeschaltet
@@ -68,7 +68,7 @@
 28 485 137 29	role=staticText label=18 / 30 Tage
 60 553 77 29	role=staticText label=Punkte
 60 584 58 35	role=other label=160
-144 90 113 20	role=staticText label=Ruhiger Druck heading=True
+129 87 145 27	role=staticText label=Ruhiger Druck heading=True
 16 78 44 44	id=hl.sheet.close role=button label=Schließen actionable=True
 16 136 370 35	text=Fortschritt lines=1
 16 175 64 45	text=3/7 lines=1
@@ -81,7 +81,7 @@
 44 791 121 28	text=Zuverlässig lines=1
 209 791 177 27	text=Einhundertfünfzig lines=1
 64 987 82 28	text=Geheim lines=1
-172 74 58 20	text=Erfolge lines=1
+164 71 73 27	text=Erfolge lines=1
 16 331 370 32	text=Noch nicht freigeschaltet lines=1
 16 379 370 35	text=30 Tage im Zielbereich. lines=1
 28 442 113 29	text=Fortschritt lines=1
@@ -89,7 +89,7 @@
 28 485 137 29	text=18 / 30 Tage lines=1
 60 553 77 29	text=Punkte lines=1
 60 584 58 35	text=160 lines=1
-144 90 113 20	text=Ruhiger Druck lines=1
+129 87 145 27	text=Ruhiger Druck lines=1
 # germanLight
 16 136 370 20	role=staticText label=Fortschritt heading=True
 16 160 48 33	role=other label=3/7

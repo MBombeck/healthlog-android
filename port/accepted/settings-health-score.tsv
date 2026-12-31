@@ -37,7 +37,7 @@
 32 893 338 44	id=settings.healthScore.pillar.LIPIDS role=switch label=Blutfette value=0 actionable=True
 32 953 105 37	id=sources.healthScore role=button label=Quellen und Methode actionable=True
 16 1022 370 134	id=settings.healthScore.comparability role=staticText label=Ein Wert aus einer anderen Zusammenstellung misst etwas anderes, deshalb lassen sich die beiden Zahlen nicht vergleichen.
-129 74 144 20	role=staticText label=Gesundheitsscore heading=True
+109 71 184 27	role=staticText label=Gesundheitsscore heading=True
 16 62 44 44	id=BackButton role=button label=Zurück actionable=True
 342 62 44 44	id=settings.healthScore.save role=button label=Speichern actionable=True
 32 144 221 32	text=Säulen, die zählen lines=1
@@ -51,7 +51,7 @@
 32 899 101 32	text=Blutfette lines=1
 58 957 79 29	text=Quellen lines=1
 16 1022 370 134	text=Ein Wert aus einer anderen Zusammenstellung misst etwas anderes, deshalb lassen sich die beiden Zahlen nicht vergleichen. lines=4
-129 74 144 20	text=Gesundheitsscore lines=1
+109 71 184 27	text=Gesundheitsscore lines=1
 # germanLight
 32 144 338 18	role=staticText label=Säulen, die zählen heading=True
 32 174 338 118	role=staticText label=Drei Felder der Gesundheit sind die Empfehlung, keine Bedingung: Jede Auswahl mit mindestens einem Bereich lässt sich speichern. Ein schmalerer Score wird genauso berechnet und nennt auf der Karte, auf wie vielen Feldern er beruht.

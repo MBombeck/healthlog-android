@@ -61,7 +61,7 @@
 32 621 290 29	role=staticText label=Passwort (mind. 12 Zeichen)
 44 666 314 35	role=secureTextField label=Passwort (mind. 12 Zeichen) actionable=True
 16 745 370 56	id=onboarding.registrationSubmit role=button label=Konto erstellen actionable=True
-150 90 102 20	role=staticText label=Neues Konto heading=True
+136 87 130 27	role=staticText label=Neues Konto heading=True
 16 78 44 44	id=hl.sheet.close role=button label=Schließen actionable=True
 20 86 195 50	text=Anmelden lines=1
 20 144 362 72	text=Verbinde dich mit deinem HealthLog-Konto. lines=2
@@ -83,7 +83,7 @@
 32 621 290 29	text=Passwort (mind. 12 Zeichen) lines=1
 44 666 314 35	lines=1
 86 752 230 41	text=Konto erstellen lines=1
-150 90 102 20	text=Neues Konto lines=1
+136 87 130 27	text=Neues Konto lines=1
 # germanLight
 20 86 161 41	role=staticText label=Anmelden heading=True
 20 135 333 20	role=staticText label=Verbinde dich mit deinem HealthLog-Konto.

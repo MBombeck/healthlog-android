@@ -296,7 +296,7 @@
 72 3719 220 32	role=staticText label=≈ 3 Wochen Vorrat
 16 3791 370 35	role=staticText label=Notizen heading=True
 32 3850 151 32	role=staticText label=Erster Schritt
-168 74 65 20	role=staticText label=Trulicity heading=True
+160 71 82 27	role=staticText label=Trulicity heading=True
 16 62 44 44	id=BackButton role=button label=Zurück actionable=True
 342 62 44 44	id=MedicationDetail.menu role=button label=Mehr actionable=True
 16 152 370 30	role=staticText label=Wirksam ab heading=True
@@ -306,7 +306,7 @@
 32 359 338 35	id=glp1.titration.dose role=textField label=z. B. 7,5 actionable=True
 16 430 370 30	role=staticText label=Notiz heading=True
 32 476 338 110	role=textField label=Optional actionable=True
-148 90 105 20	role=staticText label=Neuer Schritt heading=True
+134 87 134 27	role=staticText label=Neuer Schritt heading=True
 16 78 44 44	id=hl.sheet.close role=button label=Abbrechen actionable=True
 342 78 44 44	id=glp1.sheet.save role=button label=Hinzufügen actionable=True
 32 -1963 106 35	text=Trulicity lines=1
@@ -414,7 +414,7 @@
 72 3719 220 32	text=≈ 3 Wochen Vorrat lines=1
 16 3791 370 35	text=Notizen lines=1
 32 3850 151 32	text=Erster Schritt lines=1
-168 74 65 20	text=Trulicity lines=1
+160 71 82 27	text=Trulicity lines=1
 16 152 370 30	text=Wirksam ab lines=1
 32 198 80 32	text=Datum lines=1
 44 238 176 35	text=30. Nov. 2026 lines=1
@@ -424,7 +424,7 @@
 16 430 370 30	text=Notiz lines=1
 32 476 338 110	lines=1
 32 514 338 35	text=Optional lines=1
-148 90 105 20	text=Neuer Schritt lines=1
+134 87 134 27	text=Neuer Schritt lines=1
 # germanLight
 88 -864 65 20	role=staticText label=Trulicity
 88 -841 45 18	role=staticText label=1,5 mg

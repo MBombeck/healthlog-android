@@ -20,14 +20,14 @@
 16 317 370 83	id=series.section role=other
 16 325 370 35	role=staticText label=Behandlungsserien heading=True
 16 364 370 44	id=series.add role=button label=Neue Serie actionable=True
-164 74 73 20	role=staticText label=Vorsorge heading=True
+155 71 92 27	role=staticText label=Vorsorge heading=True
 16 62 44 44	id=BackButton role=button label=Zurück actionable=True
 342 62 44 44	id=MeasurementRemindersScreen.create role=button label=Erinnerung anlegen actionable=True
 36 191 330 35	text=Noch keine Erinnerungen lines=1
 73 244 255 35	text=Erinnerung anlegen lines=1
 16 325 370 35	text=Behandlungsserien lines=1
 150 370 134 32	text=Neue Serie lines=1
-164 74 73 20	text=Vorsorge lines=1
+155 71 92 27	text=Vorsorge lines=1
 # germanLight
 16 128 370 159	id=MeasurementRemindersScreen.empty role=other
 101 191 200 20	role=staticText label=Noch keine Erinnerungen heading=True

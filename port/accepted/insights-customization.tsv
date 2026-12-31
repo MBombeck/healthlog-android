@@ -74,7 +74,7 @@
 32 1586 282 68	id=settings.insights.section.breathing role=switch label=Atmung im Schlaf value=1 actionable=True
 32 1670 282 68	id=settings.insights.section.labs-changes role=switch label=Laborveränderungen value=1 actionable=True
 32 1770 338 44	role=button label=Auf Standard zurücksetzen actionable=True
-131 74 141 20	role=staticText label=Insights-Bereiche heading=True
+111 71 179 27	role=staticText label=Insights-Bereiche heading=True
 16 62 44 44	id=BackButton role=button label=Zurück actionable=True
 16 136 370 30	text=Bereiche lines=1
 32 188 115 32	text=Überblick lines=1
@@ -99,7 +99,7 @@
 32 1586 209 68	text=Atmung im Schlaf lines=2
 32 1670 209 68	text=Laborveränderungen lines=2
 32 1776 325 32	text=Auf Standard zurücksetzen lines=1
-131 74 141 20	text=Insights-Bereiche lines=1
+111 71 179 27	text=Insights-Bereiche lines=1
 # germanLight
 0 0 402 874	id=settings.insights.customize role=other
 16 136 370 15	role=staticText label=Bereiche heading=True

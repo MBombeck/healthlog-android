@@ -8,10 +8,10 @@
 # germanLargestFont
 16 348 370 104	id=customMetric.values.empty role=other
 85 401 233 35	role=staticText label=Noch keine Werte heading=True
-160 74 82 20	role=staticText label=Alle Werte heading=True
+149 71 104 27	role=staticText label=Alle Werte heading=True
 16 62 44 44	id=BackButton role=button label=Zurück actionable=True
 85 401 233 35	text=Noch keine Werte lines=1
-160 74 82 20	text=Alle Werte lines=1
+149 71 104 27	text=Alle Werte lines=1
 # germanLight
 16 355 370 90	id=customMetric.values.empty role=other
 131 408 141 20	role=staticText label=Noch keine Werte heading=True

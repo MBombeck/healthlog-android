@@ -65,7 +65,7 @@
 32 1761 338 69	id=visits.suggestion role=other
 32 1761 206 32	role=staticText label=Gehört zu Termin
 32 1797 107 32	role=button label=Gehört zu Termin value=Keiner actionable=True
-150 74 102 20	role=staticText label=Laborbericht heading=True
+136 71 131 27	role=staticText label=Laborbericht heading=True
 16 62 44 44	id=BackButton role=button label=Zurück actionable=True
 342 62 44 44	id=documents.detail.menu role=button label=Mehr actionable=True
 48 507 306 69	text=Werte ohne KI auslesen
@@ -89,7 +89,7 @@
 32 1689 138 32	text=Verknüpfen lines=1
 32 1761 206 32	text=Gehört zu Termin lines=1
 32 1797 79 32	text=Keiner lines=1
-150 74 102 20	text=Laborbericht lines=1
+136 71 131 27	text=Laborbericht lines=1
 # germanLight
 0 0 402 874	id=documents.detail role=other
 16 128 370 420	id=documents.detail.preview.pdf role=other label=Dokumentvorschau

@@ -24,7 +24,7 @@
 32 258 338 68	id=sessions.signOutAll.keepShareLinks role=switch label=Freigabelinks behalten value=0 actionable=True
 32 342 338 44	id=sessions.signOutAllButton role=button label=Überall abmelden actionable=True
 32 402 338 203	role=staticText label=Meldet alle Browser-Sitzungen und alle anderen Apps ab und beendet verbundene KI-Assistenten, API-Tokens und Freigabelinks. Dieses Gerät bleibt angemeldet.
-134 74 134 20	role=staticText label=Aktive Sitzungen heading=True
+115 71 172 27	role=staticText label=Aktive Sitzungen heading=True
 16 62 44 44	id=BackButton role=button label=Zurück actionable=True
 65 44 82 35	role=staticText label=Fehler heading=True
 65 83 88 32	role=staticText label=refused
@@ -34,7 +34,7 @@
 32 258 265 68	text=Freigabelinks behalten lines=2
 32 348 209 32	text=Überall abmelden lines=1
 32 402 338 203	text=Meldet alle Browser-Sitzungen und alle anderen Apps ab und beendet verbundene KI-Assistenten, API-Tokens und Freigabelinks. Dieses Gerät bleibt angemeldet. lines=6
-134 74 134 20	text=Aktive Sitzungen lines=1
+115 71 172 27	text=Aktive Sitzungen lines=1
 65 44 82 35	text=Fehler lines=1
 65 83 88 32	text=refused lines=1
 181 139 39 35	text=OK lines=1

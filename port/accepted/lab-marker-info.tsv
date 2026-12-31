@@ -172,7 +172,7 @@
 32 819 338 227	id=sources.ref.esc/eas-2019-dyslipidaemias role=button label=Quelle öffnen value=ESC/EAS 2019 Dyslipidaemias actionable=True
 16 1082 370 60	id=learnMore.understanding-your-health-metrics role=button label=Mehr erfahren: Deine Gesundheitswerte im Zusammenspiel actionable=True
 16 1162 370 221	role=staticText label=Allgemeine Informationen aus veröffentlichten Leitlinien und Studien, keine ärztliche Beurteilung deiner Person. Referenzbereiche sind Richtwerte; dein Labor, deine Ärztin oder dein Arzt und deine Vorgeschichte gehen vor.
-137 90 129 20	role=staticText label=LDL-Cholesterin heading=True
+118 87 165 27	role=staticText label=LDL-Cholesterin heading=True
 16 78 44 44	id=hl.sheet.close role=button label=Schließen actionable=True
 16 128 310 49	text=LDL-Cholesterin
 16 128 310 49	text=LDL-Cholesterin lines=1
@@ -238,7 +238,7 @@
 32 890 313 157	text=LDL-Ziele hängen vom individuellen Herz-Kreislauf-Risiko ab; das vorausgefüllte ≤ 116 mg/dL ist das Ziel bei niedrigem Risiko. lines=5
 64 1096 281 32	text=Mehr erfahren lines=1
 16 1162 370 221	text=Allgemeine Informationen aus veröffentlichten Leitlinien und Studien, keine ärztliche Beurteilung deiner Person. Referenzbereiche sind Richtwerte; dein Labor, deine Ärztin oder dein Arzt und deine Vorgeschichte gehen vor. lines=7
-137 90 129 20	text=LDL-Cholesterin lines=1
+118 87 165 27	text=LDL-Cholesterin lines=1
 # germanLight
 16 128 225 36	id=insights.page.header.title.biomarker role=staticText label=LDL-Cholesterin heading=True
 254 128 44 44	id=biomarker.detail.info role=button label=Info zu LDL-Cholesterin actionable=True

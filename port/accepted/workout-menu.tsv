@@ -203,7 +203,7 @@
 32 3363 172 32	role=staticText label=Start, Ziel
 32 3443 78 32	role=staticText label=Quelle heading=True
 32 3499 338 67	role=staticText label=Datenquelle, Apple Health
-174 74 55 20	role=staticText label=Laufen heading=True
+166 71 70 27	role=staticText label=Laufen heading=True
 16 62 44 44	id=BackButton role=button label=Zurück actionable=True
 342 62 44 44	id=workouts.detail.menu role=button label=Mehr actionable=True
 146 120 250 53	role=button label=Löschen actionable=True
@@ -294,7 +294,7 @@
 32 3443 78 32	text=Quelle lines=1
 32 3499 143 32	text=Datenquelle lines=1
 32 3534 158 32	text=Apple Health lines=1
-174 74 55 20	text=Laufen lines=1
+166 71 70 27	text=Laufen lines=1
 198 129 107 35	text=Löschen lines=1
 # germanLight
 32 144 99 41	id=workout.duration role=staticText label=Dauer 45:00

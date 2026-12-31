@@ -146,7 +146,7 @@
 32 509 338 69	id=editProfile.timeZoneRow role=button label=Zeitzone, Berlin actionable=True
 32 594 338 99	role=staticText label=Erinnerungen, Tagesgrenzen und Berichte folgen dieser Zeitzone.
 32 717 338 157	id=profile.rejectedFields role=staticText label=Nicht alles wurde gespeichert., Körpergröße wurde nicht gespeichert: Der Wert ist zu hoch.
-135 90 132 20	role=staticText label=Profil bearbeiten heading=True
+117 87 167 27	role=staticText label=Profil bearbeiten heading=True
 16 78 44 44	id=hl.sheet.close role=button label=Schließen actionable=True
 16 -1537 370 30	text=Foto lines=1
 47 -1471 35 32	text=RE lines=1
@@ -175,8 +175,8 @@
 32 -237 338 35	text=101575519 lines=1
 32 -186 338 64	text=Steht auf dem Arztbericht und in den FHIR-Daten. lines=2
 16 -98 370 30	text=Einheiten lines=1
-90 -37 53 15	text=Metrisch lines=1
-262 -37 47 15	text=Imperial lines=1
+81 -40 71 20	text=Metrisch lines=1
+254 -40 63 20	text=Imperial lines=1
 32 8 99 32	text=Gewicht lines=1
 32 44 30 32	text=kg lines=1
 32 93 116 32	text=Blutdruck lines=1
@@ -193,7 +193,7 @@
 32 594 338 99	text=Erinnerungen, Tagesgrenzen und Berichte folgen dieser Zeitzone. lines=3
 70 717 300 61	text=Nicht alles wurde gespeichert. lines=2
 32 781 338 93	text=Körpergröße wurde nicht gespeichert: Der Wert ist zu hoch. lines=3
-135 90 132 20	text=Profil bearbeiten lines=1
+117 87 167 27	text=Profil bearbeiten lines=1
 # germanLight
 16 -660 370 15	role=staticText label=Foto heading=True
 108 -601 117 18	id=editProfile.avatarPicker role=button label=Foto hinzufügen actionable=True

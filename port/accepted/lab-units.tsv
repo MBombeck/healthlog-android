@@ -23,7 +23,7 @@
 32 374 338 35	id=labs.units.unitField role=textField label=z. B. mil/mm3 actionable=True
 32 455 338 35	id=labs.units.factorField role=textField label=Faktor actionable=True
 32 506 338 83	id=labs.units.add role=button label=Einheit hinzufügen actionable=True
-137 90 129 20	role=staticText label=LDL-Cholesterin heading=True
+118 87 165 27	role=staticText label=LDL-Cholesterin heading=True
 16 78 44 44	id=hl.sheet.close role=button label=Abbrechen actionable=True
 342 78 44 44	id=hl.sheet.confirm role=button label=Speichern actionable=True
 32 152 338 99	text=Werte in einer dieser Einheiten werden in mg/dl umgerechnet gespeichert. lines=3
@@ -33,7 +33,7 @@
 32 455 338 35	lines=1
 32 455 338 35	text=Faktor lines=1
 32 556 223 32	text=Einheit hinzufügen lines=1
-137 90 129 20	text=LDL-Cholesterin lines=1
+118 87 165 27	text=LDL-Cholesterin lines=1
 # germanLight
 32 152 338 33	role=staticText label=Werte in einer dieser Einheiten werden in mg/dl umgerechnet gespeichert. heading=True
 32 213 286 20	role=staticText label=1 mmol/l = 38,67 mg/dl

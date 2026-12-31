@@ -8,6 +8,7 @@
 32 411 338 44	id=imaging.list.row role=button label=Other imaging, Feb 10, 2025 actionable=True actions=['Delete', 'Edit exam']
 169 74 64 20	role=staticText label=Imaging heading=True
 16 62 44 44	id=BackButton role=button label=Back actionable=True
+298 62 44 44	id=imaging.toolbar.filter role=button label=Filters actionable=True
 342 62 44 44	id=imaging.toolbar.add role=button label=New exam actionable=True
 16 152 370 15	text=2026 lines=1
 70 188 103 18	text=MRI, Knie right lines=1
@@ -32,6 +33,7 @@
 32 706 338 98	id=imaging.list.row role=button label=Sonstige Bildgebung, 10. Feb. 2025 actionable=True actions=['Löschen', 'Untersuchung bearbeiten']
 143 71 115 27	role=staticText label=Bildgebung heading=True
 16 62 44 44	id=BackButton role=button label=Zurück actionable=True
+298 62 44 44	id=imaging.toolbar.filter role=button label=Filter actionable=True
 342 62 44 44	id=imaging.toolbar.add role=button label=Neue Untersuchung actionable=True
 16 152 370 30	text=2026 lines=1
 32 233 203 32	text=MRT, Knie rechts lines=1
@@ -56,6 +58,7 @@
 32 411 338 44	id=imaging.list.row role=button label=Sonstige Bildgebung, 10. Feb. 2025 actionable=True actions=['Löschen', 'Untersuchung bearbeiten']
 155 74 91 20	role=staticText label=Bildgebung heading=True
 16 62 44 44	id=BackButton role=button label=Zurück actionable=True
+298 62 44 44	id=imaging.toolbar.filter role=button label=Filter actionable=True
 342 62 44 44	id=imaging.toolbar.add role=button label=Neue Untersuchung actionable=True
 16 152 370 15	text=2026 lines=1
 70 188 120 18	text=MRT, Knie rechts lines=1
@@ -80,6 +83,7 @@
 32 411 338 44	id=imaging.list.row role=button label=기타 영상 검사, 2025년 2월 10일 actionable=True actions=['삭제', '검사 편집']
 167 71 67 25	role=staticText label=영상 검사 heading=True
 16 62 44 44	id=BackButton role=button label=뒤로 actionable=True
+298 62 44 44	id=imaging.toolbar.filter role=button label=필터 actionable=True
 342 62 44 44	id=imaging.toolbar.add role=button label=새 검사 actionable=True
 16 152 370 15	text=2026 lines=1
 70 184 112 22	text=MRI, Knie 오른쪽 lines=1

@@ -12,11 +12,13 @@ import androidx.compose.runtime.toMutableStateList
 import androidx.compose.ui.semantics.SemanticsProperties
 import androidx.compose.ui.test.ComposeTimeoutException
 import androidx.compose.ui.test.SemanticsMatcher
+import androidx.compose.ui.test.hasAnyAncestor
 import androidx.compose.ui.test.hasClickAction
 import androidx.compose.ui.test.hasContentDescription
 import androidx.compose.ui.test.hasScrollToNodeAction
 import androidx.compose.ui.test.hasTestTag
 import androidx.compose.ui.test.hasText
+import androidx.compose.ui.test.isPopup
 import androidx.compose.ui.test.junit4.ComposeContentTestRule
 import androidx.compose.ui.test.longClick
 import androidx.compose.ui.test.onAllNodesWithTag
@@ -497,6 +499,16 @@ class RecordsCapture(private val variant: CaptureVariant) : ScreenCapture(varian
 
     @Test fun imaging() {
         page("imaging", MoreRoute.imaging, settled = "imaging.list.row")
+    }
+
+    /** One kind chosen: the other exams are gone, and the button of the filter is lit. */
+    @Test fun imagingFiltered() {
+        page("imaging-filter", MoreRoute.imaging, settled = "imaging.list.row") {
+            tap("imaging.toolbar.filter")
+            onNode(hasText(localized("imaging.modality.MRI")) and hasAnyAncestor(isPopup())).performClick()
+            waitForIdle()
+            tap("imaging.toolbar.filter")
+        }
     }
 
     @Test fun imagingEmpty() {

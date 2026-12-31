@@ -294,6 +294,8 @@ data class AuthSession(
     val refreshToken: String? = null,
     /** The end of a window of 60 days that moves with every rotation. */
     val refreshTokenExpiresAt: WireDate? = null,
+    /** When the sign-in ends for good. No rotation moves it. Null before server 1.51. */
+    val sessionEndsAt: WireDate? = null,
     val user: User,
     val expiresAt: WireDate? = null,
 )

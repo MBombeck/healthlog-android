@@ -51,10 +51,10 @@
 223 274 147 32	text=Ausblenden lines=1
 32 419 195 30	text=Speicher fast voll lines=1
 32 456 304 29	text=81,1 MB von 95,4 MB belegt lines=1
-32 566 152 32	text=Laborbericht lines=1
-32 601 338 61	text=scan-d5.pdf, 18. Nov. 2026, 180 KB lines=2
-32 743 147 32	text=Befund Knie lines=1
-32 777 338 61	text=scan-d1.pdf, 12. Nov. 2026, 180 KB lines=2
+32 595 152 32	text=Laborbericht lines=1
+32 630 338 61	text=scan-d5.pdf, 18. Nov. 2026, 180 KB lines=2
+32 773 147 32	text=Befund Knie lines=1
+32 807 338 61	text=scan-d1.pdf, 12. Nov. 2026, 180 KB lines=2
 155 74 91 20	text=Dokumente lines=1
 # germanLight
 0 0 402 874	id=documents.screen role=other

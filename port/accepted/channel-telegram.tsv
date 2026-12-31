@@ -219,114 +219,114 @@
 32 3209 338 93	text=Erinnerungen zeigen dann eine allgemeine Bezeichnung statt des Medikamentennamens. lines=3
 151 74 99 20	text=Mitteilungen lines=1
 # germanLight
-32 144 338 18	role=staticText label=Kanäle heading=True
-32 186 338 44	id=notifications.channel.c1.state role=staticText label=Aktiv
-16 262 370 418	id=notifications.ntfy.card role=other
-32 278 338 18	role=staticText label=ntfy heading=True
-32 321 338 44	id=notifications.ntfy.enableToggle role=switch label=ntfy aktivieren value=1 actionable=True
-32 381 65 14	role=staticText label=Server-URL
-44 411 314 20	id=notifications.ntfy.serverField role=textField label=Server-URL value=https://ntfy.example.org actionable=True
-32 459 31 14	role=staticText label=Topic
-44 490 314 20	id=notifications.ntfy.topicField role=textField label=Topic value=healthlog actionable=True
-32 538 132 14	role=staticText label=Zugriffstoken (optional)
-44 568 314 20	id=notifications.ntfy.tokenField role=secureTextField label=Zugriffstoken (optional) actionable=True
-32 617 165 48	id=notifications.ntfy.testButton role=button label=Test senden actionable=True
-205 617 165 48	id=notifications.ntfy.saveButton role=button label=Speichern actionable=True
-16 697 370 356	id=notifications.telegram.card role=other
-32 713 338 18	role=staticText label=Telegram heading=True
-32 755 338 60	id=notifications.telegram.enableToggle role=switch label=Telegram aktivieren, Nur Senden: Antworten brauchen eine öffentliche Adresse value=1 actionable=True
-32 831 58 14	role=staticText label=Bot-Token
-44 862 314 20	id=notifications.telegram.tokenField role=secureTextField label=Bot-Token actionable=True
-32 910 44 14	role=staticText label=Chat-ID
-44 940 314 20	id=notifications.telegram.chatIdField role=textField label=Chat-ID value=1001 actionable=True
-32 989 165 48	id=notifications.telegram.testButton role=button label=Test senden actionable=True
-205 989 165 48	id=notifications.telegram.saveButton role=button label=Speichern actionable=True
-16 1069 370 215	id=notifications.webhook.card role=other
-32 1085 338 18	role=staticText label=Webhook heading=True
-32 1127 338 76	id=notifications.webhook.enableToggle role=switch label=Webhook aktivieren, An eine eigene URL, etwa Gotify, Discord, Slack oder Home Assistant. value=0 actionable=True
-32 1219 338 48	id=notifications.webhook.saveButton role=button label=Speichern actionable=True
-16 1299 370 261	id=notifications.email.card role=other
-32 1315 338 18	role=staticText label=E-Mail heading=True
-32 1358 338 44	id=notifications.email.enableToggle role=switch label=E-Mail aktivieren value=1 actionable=True
-32 1418 87 14	role=staticText label=E-Mail-Adresse
-44 1448 314 20	id=notifications.email.recipientField role=textField label=E-Mail-Adresse value=robin@example.org actionable=True
-32 1496 165 48	id=notifications.email.testButton role=button label=Test senden actionable=True
-205 1496 165 48	id=notifications.email.saveButton role=button label=Speichern actionable=True
-32 1592 338 18	role=staticText label=Stimmungs-Erinnerung heading=True
-32 1635 338 44	id=NotificationsScreen.moodReminderToggle role=switch label=Tägliche Erinnerung value=0 actionable=True
-32 1727 338 18	role=staticText label=Bestandswarnung heading=True
-32 1769 338 44	id=NotificationsScreen.lowStockToggle role=switch label=Bestandswarnung value=1 actionable=True
-32 1829 338 44	id=NotificationsScreen.lowStockThreshold role=other
-32 1842 181 18	role=staticText label=Warnen ab
-221 1842 47 18	role=staticText label=7 Tage
-276 1835 47 32	role=button label=Verringern actionable=True
-323 1835 47 32	role=button label=Erhöhen actionable=True
-32 1921 338 18	role=staticText label=Vorsorge-Erinnerung heading=True
-32 1959 338 44	id=NotificationsScreen.manageReminders role=button label=Erinnerungen verwalten actionable=True
-32 2043 338 18	role=staticText label=Bereichs-Hinweise heading=True
-32 2086 338 44	id=NotificationsScreen.outOfRangeNudgeToggle role=switch label=Hinweis außerhalb des Bereichs value=0 actionable=True
-32 2146 338 69	id=NotificationsScreen.outOfRangeNudgeDisclaimer role=staticText label=Keine medizinische Beratung. HealthLog vergleicht Werte nur mit den Referenz- oder Zielbereichen aus deinen Laborwerten und den von dir festgelegten Markern. Eigene Grenzwerte legt die App nie fest.
-32 2263 338 18	role=staticText label=Ereignisse heading=True
-32 2305 338 44	id=notifications.event.c1.MEDICATION_REMINDER role=switch label=Medikamenten-Erinnerung value=1 actionable=True
-32 2397 338 18	role=staticText label=Sperrbildschirm-Privatsphäre heading=True
-32 2440 338 44	id=NotificationsScreen.hideMedicationNameToggle role=switch label=Medikamentenname verbergen value=0 actionable=True
-32 2500 338 92	id=NotificationsScreen.hideNotificationContentToggle role=switch label=Inhalt in Mitteilungen ausblenden, Mitteilungen zeigen nur einen neutralen Text. Weder Medikamente noch Werte landen im Benachrichtigungsverlauf des Telefons. value=0 actionable=True
-32 2608 338 30	role=staticText label=Erinnerungen zeigen dann eine allgemeine Bezeichnung statt des Medikamentennamens.
+32 -35 338 18	role=staticText label=Kanäle heading=True
+32 8 338 44	id=notifications.channel.c1.state role=staticText label=Aktiv
+16 84 370 418	id=notifications.ntfy.card role=other
+32 100 338 18	role=staticText label=ntfy heading=True
+32 142 338 44	id=notifications.ntfy.enableToggle role=switch label=ntfy aktivieren value=1 actionable=True
+32 202 65 14	role=staticText label=Server-URL
+44 232 314 20	id=notifications.ntfy.serverField role=textField label=Server-URL value=https://ntfy.example.org actionable=True
+32 281 31 14	role=staticText label=Topic
+44 311 314 20	id=notifications.ntfy.topicField role=textField label=Topic value=healthlog actionable=True
+32 359 132 14	role=staticText label=Zugriffstoken (optional)
+44 390 314 20	id=notifications.ntfy.tokenField role=secureTextField label=Zugriffstoken (optional) actionable=True
+32 438 165 48	id=notifications.ntfy.testButton role=button label=Test senden actionable=True
+205 438 165 48	id=notifications.ntfy.saveButton role=button label=Speichern actionable=True
+16 518 370 356	id=notifications.telegram.card role=other
+32 534 338 18	role=staticText label=Telegram heading=True
+32 576 338 60	id=notifications.telegram.enableToggle role=switch label=Telegram aktivieren, Nur Senden: Antworten brauchen eine öffentliche Adresse value=1 actionable=True
+32 653 58 14	role=staticText label=Bot-Token
+44 683 314 20	id=notifications.telegram.tokenField role=secureTextField label=Bot-Token actionable=True
+32 731 44 14	role=staticText label=Chat-ID
+44 762 314 20	id=notifications.telegram.chatIdField role=textField label=Chat-ID value=1001 actionable=True
+32 810 165 48	id=notifications.telegram.testButton role=button label=Test senden actionable=True
+205 810 165 48	id=notifications.telegram.saveButton role=button label=Speichern actionable=True
+16 890 370 215	id=notifications.webhook.card role=other
+32 906 338 18	role=staticText label=Webhook heading=True
+32 948 338 76	id=notifications.webhook.enableToggle role=switch label=Webhook aktivieren, An eine eigene URL, etwa Gotify, Discord, Slack oder Home Assistant. value=0 actionable=True
+32 1041 338 48	id=notifications.webhook.saveButton role=button label=Speichern actionable=True
+16 1121 370 261	id=notifications.email.card role=other
+32 1137 338 18	role=staticText label=E-Mail heading=True
+32 1179 338 44	id=notifications.email.enableToggle role=switch label=E-Mail aktivieren value=1 actionable=True
+32 1239 87 14	role=staticText label=E-Mail-Adresse
+44 1269 314 20	id=notifications.email.recipientField role=textField label=E-Mail-Adresse value=robin@example.org actionable=True
+32 1318 165 48	id=notifications.email.testButton role=button label=Test senden actionable=True
+205 1318 165 48	id=notifications.email.saveButton role=button label=Speichern actionable=True
+32 1414 338 18	role=staticText label=Stimmungs-Erinnerung heading=True
+32 1456 338 44	id=NotificationsScreen.moodReminderToggle role=switch label=Tägliche Erinnerung value=0 actionable=True
+32 1548 338 18	role=staticText label=Bestandswarnung heading=True
+32 1590 338 44	id=NotificationsScreen.lowStockToggle role=switch label=Bestandswarnung value=1 actionable=True
+32 1650 338 44	id=NotificationsScreen.lowStockThreshold role=other
+32 1663 181 18	role=staticText label=Warnen ab
+221 1663 47 18	role=staticText label=7 Tage
+276 1656 47 32	role=button label=Verringern actionable=True
+323 1656 47 32	role=button label=Erhöhen actionable=True
+32 1742 338 18	role=staticText label=Vorsorge-Erinnerung heading=True
+32 1781 338 44	id=NotificationsScreen.manageReminders role=button label=Erinnerungen verwalten actionable=True
+32 1865 338 18	role=staticText label=Bereichs-Hinweise heading=True
+32 1907 338 44	id=NotificationsScreen.outOfRangeNudgeToggle role=switch label=Hinweis außerhalb des Bereichs value=0 actionable=True
+32 1967 338 69	id=NotificationsScreen.outOfRangeNudgeDisclaimer role=staticText label=Keine medizinische Beratung. HealthLog vergleicht Werte nur mit den Referenz- oder Zielbereichen aus deinen Laborwerten und den von dir festgelegten Markern. Eigene Grenzwerte legt die App nie fest.
+32 2084 338 18	role=staticText label=Ereignisse heading=True
+32 2127 338 44	id=notifications.event.c1.MEDICATION_REMINDER role=switch label=Medikamenten-Erinnerung value=1 actionable=True
+32 2219 338 18	role=staticText label=Sperrbildschirm-Privatsphäre heading=True
+32 2261 338 44	id=NotificationsScreen.hideMedicationNameToggle role=switch label=Medikamentenname verbergen value=0 actionable=True
+32 2321 338 92	id=NotificationsScreen.hideNotificationContentToggle role=switch label=Inhalt in Mitteilungen ausblenden, Mitteilungen zeigen nur einen neutralen Text. Weder Medikamente noch Werte landen im Benachrichtigungsverlauf des Telefons. value=0 actionable=True
+32 2429 338 30	role=staticText label=Erinnerungen zeigen dann eine allgemeine Bezeichnung statt des Medikamentennamens.
 151 74 99 20	role=staticText label=Mitteilungen heading=True
 16 62 44 44	id=BackButton role=button label=Zurück actionable=True
 342 62 44 44	id=notifications.info role=button label=Info zu Mitteilungen actionable=True
-32 144 338 18	text=Kanäle lines=1
-32 199 28 18	text=ntfy lines=1
-340 201 30 14	text=Aktiv lines=1
-32 278 338 18	text=ntfy lines=1
-32 334 101 18	text=ntfy aktivieren lines=1
-32 381 65 14	text=Server-URL lines=1
-44 411 314 20	text=https://ntfy.example.org lines=1
-32 459 31 14	text=Topic lines=1
-44 490 314 20	text=healthlog lines=1
-32 538 132 14	text=Zugriffstoken (optional) lines=1
-44 568 314 20	lines=1
-44 568 314 20	text=•••••••• (gespeichert) lines=1
-81 631 97 20	text=Test senden lines=1
-247 631 81 20	text=Speichern lines=1
-32 713 338 18	text=Telegram lines=1
-32 768 139 18	text=Telegram aktivieren lines=1
-32 801 338 14	text=Nur Senden: Antworten brauchen eine öffentliche Adresse lines=1
-32 831 58 14	text=Bot-Token lines=1
-44 862 314 20	lines=1
-44 862 314 20	text=•••••••• (gespeichert) lines=1
-32 910 44 14	text=Chat-ID lines=1
-44 940 314 20	text=1001 lines=1
-81 1003 97 20	text=Test senden lines=1
-247 1003 81 20	text=Speichern lines=1
-32 1085 338 18	text=Webhook lines=1
-32 1140 140 18	text=Webhook aktivieren lines=1
-32 1173 338 30	text=An eine eigene URL, etwa Gotify, Discord, Slack oder Home Assistant. lines=2
-160 1233 81 20	text=Speichern lines=1
-32 1315 338 18	text=E-Mail lines=1
-32 1371 118 18	text=E-Mail aktivieren lines=1
-32 1418 87 14	text=E-Mail-Adresse lines=1
-44 1448 314 20	text=robin@example.org lines=1
-81 1510 97 20	text=Test senden lines=1
-247 1510 81 20	text=Speichern lines=1
-32 1592 338 18	text=Stimmungs-Erinnerung lines=1
-32 1648 141 18	text=Tägliche Erinnerung lines=1
-32 1727 338 18	text=Bestandswarnung lines=1
-32 1782 127 18	text=Bestandswarnung lines=1
-32 1842 181 18	text=Warnen ab lines=1
-221 1842 47 18	text=7 Tage lines=1
-32 1921 338 18	text=Vorsorge-Erinnerung lines=1
-70 1972 168 18	text=Erinnerungen verwalten lines=1
-32 2043 338 18	text=Bereichs-Hinweise lines=1
-32 2099 225 18	text=Hinweis außerhalb des Bereichs lines=1
-32 2146 338 69	text=Keine medizinische Beratung. HealthLog vergleicht Werte nur mit den Referenz- oder Zielbereichen aus deinen Laborwerten und den von dir festgelegten Markern. Eigene Grenzwerte legt die App nie fest. lines=4
-32 2263 338 18	text=Ereignisse lines=1
-32 2318 188 18	text=Medikamenten-Erinnerung lines=1
-32 2397 338 18	text=Sperrbildschirm-Privatsphäre lines=1
-32 2453 220 18	text=Medikamentenname verbergen lines=1
-32 2513 233 18	text=Inhalt in Mitteilungen ausblenden lines=1
-32 2546 338 46	text=Mitteilungen zeigen nur einen neutralen Text. Weder Medikamente noch Werte landen im Benachrichtigungsverlauf des Telefons. lines=3
-32 2608 338 30	text=Erinnerungen zeigen dann eine allgemeine Bezeichnung statt des Medikamentennamens. lines=2
+32 -35 338 18	text=Kanäle lines=1
+32 21 28 18	text=ntfy lines=1
+340 22 30 14	text=Aktiv lines=1
+32 100 338 18	text=ntfy lines=1
+32 155 101 18	text=ntfy aktivieren lines=1
+32 202 65 14	text=Server-URL lines=1
+44 232 314 20	text=https://ntfy.example.org lines=1
+32 281 31 14	text=Topic lines=1
+44 311 314 20	text=healthlog lines=1
+32 359 132 14	text=Zugriffstoken (optional) lines=1
+44 390 314 20	lines=1
+44 390 314 20	text=•••••••• (gespeichert) lines=1
+81 452 97 20	text=Test senden lines=1
+247 452 81 20	text=Speichern lines=1
+32 534 338 18	text=Telegram lines=1
+32 589 139 18	text=Telegram aktivieren lines=1
+32 622 338 14	text=Nur Senden: Antworten brauchen eine öffentliche Adresse lines=1
+32 653 58 14	text=Bot-Token lines=1
+44 683 314 20	lines=1
+44 683 314 20	text=•••••••• (gespeichert) lines=1
+32 731 44 14	text=Chat-ID lines=1
+44 762 314 20	text=1001 lines=1
+81 824 97 20	text=Test senden lines=1
+247 824 81 20	text=Speichern lines=1
+32 906 338 18	text=Webhook lines=1
+32 961 140 18	text=Webhook aktivieren lines=1
+32 994 338 30	text=An eine eigene URL, etwa Gotify, Discord, Slack oder Home Assistant. lines=2
+160 1055 81 20	text=Speichern lines=1
+32 1137 338 18	text=E-Mail lines=1
+32 1192 118 18	text=E-Mail aktivieren lines=1
+32 1239 87 14	text=E-Mail-Adresse lines=1
+44 1269 314 20	text=robin@example.org lines=1
+81 1332 97 20	text=Test senden lines=1
+247 1332 81 20	text=Speichern lines=1
+32 1414 338 18	text=Stimmungs-Erinnerung lines=1
+32 1469 141 18	text=Tägliche Erinnerung lines=1
+32 1548 338 18	text=Bestandswarnung lines=1
+32 1603 127 18	text=Bestandswarnung lines=1
+32 1663 181 18	text=Warnen ab lines=1
+221 1663 47 18	text=7 Tage lines=1
+32 1742 338 18	text=Vorsorge-Erinnerung lines=1
+70 1794 168 18	text=Erinnerungen verwalten lines=1
+32 1865 338 18	text=Bereichs-Hinweise lines=1
+32 1920 225 18	text=Hinweis außerhalb des Bereichs lines=1
+32 1967 338 69	text=Keine medizinische Beratung. HealthLog vergleicht Werte nur mit den Referenz- oder Zielbereichen aus deinen Laborwerten und den von dir festgelegten Markern. Eigene Grenzwerte legt die App nie fest. lines=4
+32 2084 338 18	text=Ereignisse lines=1
+32 2140 188 18	text=Medikamenten-Erinnerung lines=1
+32 2219 338 18	text=Sperrbildschirm-Privatsphäre lines=1
+32 2274 220 18	text=Medikamentenname verbergen lines=1
+32 2334 233 18	text=Inhalt in Mitteilungen ausblenden lines=1
+32 2367 338 46	text=Mitteilungen zeigen nur einen neutralen Text. Weder Medikamente noch Werte landen im Benachrichtigungsverlauf des Telefons. lines=3
+32 2429 338 30	text=Erinnerungen zeigen dann eine allgemeine Bezeichnung statt des Medikamentennamens. lines=2
 151 74 99 20	text=Mitteilungen lines=1
 # koreanLight
 32 -70 338 22	role=staticText label=채널 heading=True

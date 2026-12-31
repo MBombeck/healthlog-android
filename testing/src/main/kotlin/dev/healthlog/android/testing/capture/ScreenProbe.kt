@@ -92,7 +92,7 @@ internal class ScreenProber(
 
     private fun touch(node: SemanticsNode, control: Control): Touch {
         val action = node.config[SemanticsActions.OnClick].action ?: return Touch(control.name, control.role, "none")
-        val before = Trace()
+        val before = trace()
         val failures = mutableListOf<Throwable>()
         val runs = counter.during(compose.mainClock) {
             runCatching {
@@ -100,7 +100,14 @@ internal class ScreenProber(
                 compose.waitForIdle()
             }.onFailure { failures += it }
         }
-        val after = Trace()
+        var after = trace()
+        // An answer that comes over another thread is not there at once.
+        repeat(LATE_LOOKS) {
+            if (failures.isNotEmpty() || runs.isNotEmpty() || after != before) return@repeat
+            Thread.sleep(50)
+            compose.waitForIdle()
+            after = trace()
+        }
         val effect = when {
             failures.isNotEmpty() -> "failed: ${failures[0].toString().lineSequence().first()}"
             after.addresses != before.addresses -> "address"
@@ -115,13 +122,15 @@ internal class ScreenProber(
     }
 
     /** Everything a touch can change that a person or another app sees. */
-    private inner class Trace {
-        val found: List<CapturedElement> = elements(roots(merged = true), density)
-        val written: List<CapturedText> = texts(roots(merged = false), density)
-        val addresses: Int = opened()
-        val activity: String? = shadowOf(this@ScreenProber.activity).peekNextStartedActivity()?.toString()
-        val clip: String? = (this@ScreenProber.activity.getSystemService(Context.CLIPBOARD_SERVICE) as ClipboardManager).primaryClip?.toString()
-    }
+    private data class Trace(val found: List<CapturedElement>, val written: List<CapturedText>, val addresses: Int, val activity: String?, val clip: String?)
+
+    private fun trace() = Trace(
+        found = elements(roots(merged = true), density),
+        written = texts(roots(merged = false), density),
+        addresses = opened(),
+        activity = shadowOf(activity).peekNextStartedActivity()?.toString(),
+        clip = (activity.getSystemService(Context.CLIPBOARD_SERVICE) as ClipboardManager).primaryClip?.toString(),
+    )
 
     private fun roots(merged: Boolean): List<SemanticsNode> =
         compose.onAllNodes(isRoot(), useUnmergedTree = !merged).fetchSemanticsNodes(atLeastOneRootRequired = false)
@@ -162,6 +171,7 @@ internal class ScreenProber(
 
     private companion object {
         const val FRAMES = 20
+        const val LATE_LOOKS = 10
         const val BUDGET_SECONDS = 90L
 
         /** A button is the same on every page, and one touch says what it does. */

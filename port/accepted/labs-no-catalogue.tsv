@@ -130,69 +130,53 @@
 16 890 370 15	text=Schilddrüse lines=1
 155 74 91 20	text=Laborwerte lines=1
 # koreanLight
-16 -118 370 226	id=labs.clinicalSignals.changes role=other
-32 -90 270 22	role=staticText label=지난 검사 이후 달라진 점 heading=True
-326 -102 44 44	id=labs.clinicalSignals.dismiss role=button label=닫기 actionable=True
-32 -46 284 22	role=staticText label=최근 2026년 11월 18일 vs 2026년 10월 28일
-32 -4 338 44	role=other label=LDL-Cholesterin. 131 mg/dl. ↑ +7, 이전 124. 범위 위
-32 56 338 44	role=other label=TSH. 0.034 mIU/l. ↓ -0.005, 이전 0.039. 범위 아래
-16 128 370 210	id=labs.biomarkerCatalogErrorState role=other
-152 187 98 25	role=staticText label=불러오지 못함 heading=True
-32 220 338 42	role=staticText label=검사 결과는 최신 상태예요. 다만 지금은 새 측정값을 바이오마커에 연결할 수 없어요.
-41 274 320 48	id=async.list.error.retry role=button label=다시 시도 actionable=True
-16 358 370 32	id=labs.screen.sortModeSwitch role=other
-16 358 370 32	role=other label=검사 정렬
-16 358 185 32	role=button label=유형별 actionable=True selected=True
-201 358 185 32	role=button label=시간순 actionable=True
-16 418 370 15	role=staticText label=Fettstoffwechsel heading=True
-32 449 338 44	id=labs.byType.item role=button label=LDL-Cholesterin, 131 mg/dl, 범위 위, 범위 위 actionable=True
-16 525 370 15	role=staticText label=Niere heading=True
-32 557 338 44	id=labs.byType.item role=button label=Kreatinin, 0.93 mg/dl, 범위 내, 범위 내 actionable=True
-16 633 370 15	role=staticText label=Schilddrüse heading=True
-32 664 338 44	id=labs.byType.item role=button label=TSH, 0.034 mIU/l, 범위 아래, 범위 아래 actionable=True
-32 740 338 44	id=labs.byType.item role=button label=INR, 1.02, 범위 내, 범위 내 actionable=True
-32 800 338 44	id=labs.byType.item role=button label=Nitrit im Urin, negativ, 범위 없음 actionable=True
-16 876 370 19	role=staticText label=기타 heading=True
+16 132 370 226	id=labs.clinicalSignals.changes role=other
+32 160 270 22	role=staticText label=지난 검사 이후 달라진 점 heading=True
+326 148 44 44	id=labs.clinicalSignals.dismiss role=button label=닫기 actionable=True
+32 204 284 22	role=staticText label=최근 2026년 11월 18일 vs 2026년 10월 28일
+32 246 338 44	role=other label=LDL-Cholesterin. 131 mg/dl. ↑ +7, 이전 124. 범위 위
+32 306 338 44	role=other label=TSH. 0.034 mIU/l. ↓ -0.005, 이전 0.039. 범위 아래
+16 378 370 210	id=labs.biomarkerCatalogErrorState role=other
+152 437 98 25	role=staticText label=불러오지 못함 heading=True
+32 470 338 42	role=staticText label=검사 결과는 최신 상태예요. 다만 지금은 새 측정값을 바이오마커에 연결할 수 없어요.
+41 524 320 48	id=async.list.error.retry role=button label=다시 시도 actionable=True
+16 608 370 32	id=labs.screen.sortModeSwitch role=other
+16 608 370 32	role=other label=검사 정렬
+16 608 185 32	role=button label=유형별 actionable=True selected=True
+201 608 185 32	role=button label=시간순 actionable=True
+16 668 370 15	role=staticText label=Fettstoffwechsel heading=True
+32 700 338 44	id=labs.byType.item role=button label=LDL-Cholesterin, 131 mg/dl, 범위 위, 범위 위 actionable=True
+16 776 370 15	role=staticText label=Niere heading=True
+32 807 338 44	id=labs.byType.item role=button label=Kreatinin, 0.93 mg/dl, 범위 내, 범위 내 actionable=True
+16 883 370 15	role=staticText label=Schilddrüse heading=True
 167 71 67 25	role=staticText label=검사 결과 heading=True
 16 62 44 44	id=BackButton role=button label=뒤로 actionable=True
 298 62 44 44	id=labs.toolbar.more role=button label=더 보기 actionable=True
 342 62 44 44	id=labs.toolbar.add role=button label=결과 추가 actionable=True
-32 -90 270 22	text=지난 검사 이후 달라진 점 lines=1
-32 -46 284 22	text=최근 2026년 11월 18일 vs 2026년 10월 28일 lines=1
-32 -1 114 18	text=LDL-Cholesterin lines=1
-32 19 79 18	text=↑ +7, 이전 124 lines=1
-296 -1 74 18	text=131 mg/dl lines=1
-333 19 37 18	text=범위 위 lines=1
-32 59 30 18	text=TSH lines=1
-32 79 117 18	text=↓ -0.005, 이전 0.039 lines=1
-286 59 84 18	text=0.034 mIU/l lines=1
-322 79 48 18	text=범위 아래 lines=1
-152 187 98 25	text=불러오지 못함 lines=1
-32 220 338 42	text=검사 결과는 최신 상태예요. 다만 지금은 새 측정값을 바이오마커에 연결할 수 없어요. lines=2
-181 286 67 25	text=다시 시도 lines=1
-91 365 36 19	text=유형별 lines=1
-276 365 36 19	text=시간순 lines=1
-16 418 370 15	text=Fettstoffwechsel lines=1
-32 452 114 18	text=LDL-Cholesterin lines=1
-32 472 132 18	text=값 6개, 2026년 11월 18일 lines=1
-296 452 74 18	text=131 mg/dl lines=1
-333 472 37 18	text=범위 위 lines=1
-16 525 370 15	text=Niere lines=1
-32 560 63 18	text=Kreatinin lines=1
-32 580 130 18	text=값 1개, 2026년 11월 18일 lines=1
-291 560 79 18	text=0.93 mg/dl lines=1
-333 580 37 18	text=범위 내 lines=1
-16 633 370 15	text=Schilddrüse lines=1
-32 667 30 18	text=TSH lines=1
-32 687 130 18	text=값 1개, 2026년 11월 18일 lines=1
-286 667 84 18	text=0.034 mIU/l lines=1
-322 687 48 18	text=범위 아래 lines=1
-32 743 25 18	text=INR lines=1
-32 763 130 18	text=값 1개, 2026년 11월 18일 lines=1
-336 743 34 18	text=1.02 lines=1
-333 763 37 18	text=범위 내 lines=1
-32 803 89 18	text=Nitrit im Urin lines=1
-32 823 130 18	text=값 1개, 2026년 11월 18일 lines=1
-316 813 54 18	text=negativ lines=1
-16 876 370 19	text=기타 lines=1
+32 160 270 22	text=지난 검사 이후 달라진 점 lines=1
+32 204 284 22	text=최근 2026년 11월 18일 vs 2026년 10월 28일 lines=1
+32 249 114 18	text=LDL-Cholesterin lines=1
+32 269 79 18	text=↑ +7, 이전 124 lines=1
+296 249 74 18	text=131 mg/dl lines=1
+333 269 37 18	text=범위 위 lines=1
+32 309 30 18	text=TSH lines=1
+32 329 117 18	text=↓ -0.005, 이전 0.039 lines=1
+286 309 84 18	text=0.034 mIU/l lines=1
+322 329 48 18	text=범위 아래 lines=1
+152 437 98 25	text=불러오지 못함 lines=1
+32 470 338 42	text=검사 결과는 최신 상태예요. 다만 지금은 새 측정값을 바이오마커에 연결할 수 없어요. lines=2
+181 536 67 25	text=다시 시도 lines=1
+91 615 36 19	text=유형별 lines=1
+276 615 36 19	text=시간순 lines=1
+16 668 370 15	text=Fettstoffwechsel lines=1
+32 703 114 18	text=LDL-Cholesterin lines=1
+32 723 132 18	text=값 6개, 2026년 11월 18일 lines=1
+296 703 74 18	text=131 mg/dl lines=1
+333 723 37 18	text=범위 위 lines=1
+16 776 370 15	text=Niere lines=1
+32 810 63 18	text=Kreatinin lines=1
+32 830 130 18	text=값 1개, 2026년 11월 18일 lines=1
+291 810 79 18	text=0.93 mg/dl lines=1
+333 830 37 18	text=범위 내 lines=1
+16 883 370 15	text=Schilddrüse lines=1
 167 71 67 25	text=검사 결과 lines=1

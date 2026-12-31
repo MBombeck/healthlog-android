@@ -4,10 +4,10 @@
 16 82 181 48	id=sharing.unified.clear role=button label=Clear selection actionable=True
 205 82 181 48	id=sharing.unified.selectAll role=button label=Select everything actionable=True
 16 142 370 44	id=sharing.unified.disclose role=button label=Choose individually value=Collapsed actionable=True
-16 202 370 165	id=healthExport.disclaimer role=other
+16 202 370 157	id=healthExport.disclaimer role=other
 32 218 338 18	role=staticText label=Not a medical device heading=True
 32 260 338 30	role=staticText label=Informational export to share with your doctor. Not a certified medical document and not for diagnostic use.
-32 306 338 44	id=export.disclaimer.sourcesLink role=button label=Medical sources & references actionable=True
+32 298 338 44	id=export.disclaimer.sourcesLink role=button label=Medical sources & references actionable=True
 16 12 88 15	text=1 of 6 selected lines=1
 16 39 358 30	text=1 entry was removed because this output form may not carry it.\nInsurer and insurance number lines=2
 47 96 118 20	text=Clear selection lines=1
@@ -15,17 +15,17 @@
 16 155 137 18	text=Choose individually lines=1
 32 218 338 18	text=Not a medical device lines=1
 32 260 338 30	text=Informational export to share with your doctor. Not a certified medical document and not for diagnostic use. lines=2
-32 319 209 18	text=Medical sources & references lines=1
+32 311 209 18	text=Medical sources & references lines=1
 # germanLargestFont
 16 12 205 30	id=sharing.unified.summary role=staticText label=1 von 6 ausgewählt
 16 54 370 125	id=sharing.unified.dropped role=staticText label=1 Eintrag wurde entfernt, weil diese Ausgabeform ihn nicht tragen darf.\nKrankenkasse und Versichertennummer
 16 190 370 48	id=sharing.unified.selectAll role=button label=Alles auswählen actionable=True
 16 246 370 48	id=sharing.unified.clear role=button label=Auswahl leeren actionable=True
 16 306 370 44	id=sharing.unified.disclose role=button label=Einzeln auswählen value=Eingeklappt actionable=True
-16 366 370 398	id=healthExport.disclaimer role=other
+16 366 370 390	id=healthExport.disclaimer role=other
 32 382 338 68	role=staticText label=Kein medizinisches Hilfsmittel heading=True
 32 475 338 189	role=staticText label=Informativer Export zum Teilen mit deiner Ärztin oder deinem Arzt. Kein zertifiziertes medizinisches Dokument und nicht für die Diagnosestellung bestimmt.
-32 680 338 68	id=export.disclaimer.sourcesLink role=button label=Medizinische Quellen & Referenzen actionable=True
+32 672 338 68	id=export.disclaimer.sourcesLink role=button label=Medizinische Quellen & Referenzen actionable=True
 16 12 205 30	text=1 von 6 ausgewählt lines=1
 16 54 370 125	text=1 Eintrag wurde entfernt, weil diese Ausgabeform ihn nicht tragen darf.\nKrankenkasse und Versichertennummer lines=4
 95 197 212 35	text=Alles auswählen lines=1
@@ -33,17 +33,17 @@
 16 312 221 32	text=Einzeln auswählen lines=1
 32 382 338 68	text=Kein medizinisches Hilfsmittel lines=2
 32 475 338 189	text=Informativer Export zum Teilen mit deiner Ärztin oder deinem Arzt. Kein zertifiziertes medizinisches Dokument und nicht für die Diagnosestellung bestimmt. lines=6
-32 680 307 68	text=Medizinische Quellen & Referenzen lines=2
+32 672 307 68	text=Medizinische Quellen & Referenzen lines=2
 # germanLight
 16 12 115 15	id=sharing.unified.summary role=staticText label=1 von 6 ausgewählt
 16 39 370 46	id=sharing.unified.dropped role=staticText label=1 Eintrag wurde entfernt, weil diese Ausgabeform ihn nicht tragen darf.\nKrankenkasse und Versichertennummer
 16 98 181 48	id=sharing.unified.clear role=button label=Auswahl leeren actionable=True
 205 98 181 48	id=sharing.unified.selectAll role=button label=Alles auswählen actionable=True
 16 158 370 44	id=sharing.unified.disclose role=button label=Einzeln auswählen value=Eingeklappt actionable=True
-16 218 370 181	id=healthExport.disclaimer role=other
+16 218 370 173	id=healthExport.disclaimer role=other
 32 234 338 18	role=staticText label=Kein medizinisches Hilfsmittel heading=True
 32 276 338 46	role=staticText label=Informativer Export zum Teilen mit deiner Ärztin oder deinem Arzt. Kein zertifiziertes medizinisches Dokument und nicht für die Diagnosestellung bestimmt.
-32 338 338 44	id=export.disclaimer.sourcesLink role=button label=Medizinische Quellen & Referenzen actionable=True
+32 330 338 44	id=export.disclaimer.sourcesLink role=button label=Medizinische Quellen & Referenzen actionable=True
 16 12 115 15	text=1 von 6 ausgewählt lines=1
 16 39 370 46	text=1 Eintrag wurde entfernt, weil diese Ausgabeform ihn nicht tragen darf.\nKrankenkasse und Versichertennummer lines=3
 46 112 122 20	text=Auswahl leeren lines=1
@@ -51,17 +51,17 @@
 16 171 130 18	text=Einzeln auswählen lines=1
 32 234 338 18	text=Kein medizinisches Hilfsmittel lines=1
 32 276 338 46	text=Informativer Export zum Teilen mit deiner Ärztin oder deinem Arzt. Kein zertifiziertes medizinisches Dokument und nicht für die Diagnosestellung bestimmt. lines=3
-32 351 248 18	text=Medizinische Quellen & Referenzen lines=1
+32 343 248 18	text=Medizinische Quellen & Referenzen lines=1
 # koreanLight
 16 12 97 19	id=sharing.unified.summary role=staticText label=6개 중 1개 선택됨
 16 43 271 34	id=sharing.unified.dropped role=staticText label=이 출력 형식에는 포함할 수 없어서 항목 1개를 뺐어요.\n보험사 및 보험 번호
 16 89 181 48	id=sharing.unified.clear role=button label=선택 해제 actionable=True
 205 89 181 48	id=sharing.unified.selectAll role=button label=전체 선택 actionable=True
 16 149 370 44	id=sharing.unified.disclose role=button label=개별 선택 value=접힘 actionable=True
-16 209 370 172	id=healthExport.disclaimer role=other
+16 209 370 164	id=healthExport.disclaimer role=other
 32 225 338 22	role=staticText label=의료기기 아님 heading=True
 32 271 338 34	role=staticText label=의사와 공유하기 위한 참고용 내보내기예요. 인증된 의료 문서가 아니며 진단 용도로 쓸 수 없어요.
-32 321 338 44	id=export.disclaimer.sourcesLink role=button label=의학 출처 및 참고 문헌 actionable=True
+32 313 338 44	id=export.disclaimer.sourcesLink role=button label=의학 출처 및 참고 문헌 actionable=True
 16 12 97 19	text=6개 중 1개 선택됨 lines=1
 16 43 271 34	text=이 출력 형식에는 포함할 수 없어서 항목 1개를 뺐어요.\n보험사 및 보험 번호 lines=2
 73 101 67 25	text=선택 해제 lines=1
@@ -69,4 +69,4 @@
 16 160 59 22	text=개별 선택 lines=1
 32 225 338 22	text=의료기기 아님 lines=1
 32 271 338 34	text=의사와 공유하기 위한 참고용 내보내기예요. 인증된 의료 문서가 아니며 진단 용도로 쓸 수 없어요. lines=2
-32 332 140 22	text=의학 출처 및 참고 문헌 lines=1
+32 324 140 22	text=의학 출처 및 참고 문헌 lines=1

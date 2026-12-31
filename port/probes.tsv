@@ -60,7 +60,6 @@ restless	insights-metric-*	screens.charts.*	a line glides to its new points by c
 restless	insights-metric-*	designsystem.HLChart*	a line glides to its new points by composing the chart with those of each frame; to be drawn instead when the metric pages of the next iOS version are transferred
 restless	insights-metric-*	designsystem.hlChartScrub*	a line glides to its new points by composing the chart with those of each frame; to be drawn instead when the metric pages of the next iOS version are transferred
 restless	insights-metric-*	designsystem.Text (*	a line glides to its new points by composing the chart with those of each frame; to be drawn instead when the metric pages of the next iOS version are transferred
-restless	*	screens.medications.MedicationLandingScroll*	it only asks how high the banner is, and draws nothing
 unasked	*	/api/auth/me/documents-auto-ai-read	AICoachSettingsStoreTests sends it; a flow beside iOS is still to be recorded
 unasked	*	/api/insights/settings	AICoachSettingsStoreTests sends it; a flow beside iOS is still to be recorded
 unasked	*	/api/auth/me/disable-coach	AICoachSettingsStoreTests sends it; a flow beside iOS is still to be recorded
@@ -207,8 +206,6 @@ unshown	*	DashboardTileRouter	it chooses the tile and has no words of its own; d
 unshown	*	TodayHomeDHost	its words belong to the views it is made of, which the captures show
 unshown	*	TodayLeadSentence	the sentence comes from the server; its own words are a hint, which no tree carries
 silent	dashboard*	Button dashboard.scores.*	it reads the score first and then opens its page, or the overview without one; TodayScoreDetailTest asks where it leads
-silent	dashboard*	Button dashboard.morning.card.night	it reads the score first and then opens its page, or the overview without one
-unseen	dashboard-tile-row	the rest of the screen	the page of a score that was asked for comes over the page when it is shown again
 unshown	*	dashboard.compliance.nextDoses	the card is one button and says its line as part of it; dashboard-cards shows the next dose
 unshown	*	SleepNightSplit+Presentation	its words come with a value; measurements-list-sleep shows them
 unshown	*	InsightsPageHead	it holds the head of each page; every insights-* capture shows it
@@ -240,7 +237,6 @@ unshown	*	insights.page.workouts	the page is in feature/movement; the insights-w
 unshown	*	WorkoutDetailHRZones	its only words are spoken and count the zones, which the search does not match; workout-run-zones shows it
 silent	search-hits	Button search.hit.*	the capture shows the page without the app around it; RecordSearchCapture taps a hit and names the page it opens
 silent	search-hits	Button hl.loadMore	the server of the capture gives the same hits again; RecordSearchTests asks for more
-silent	coach-suggestion	Button *	the server of the capture keeps no reminder; coach-suggestion-accepted takes the same button to its end
 unseen	coach-seeded	the rest of the screen	its question is offered once, and the second walk waits for it; coach-empty touches the same controls
 unseen	coach-answered*	the rest of the screen	its steps open the trail below an answer, which is open the second time; ServerAuthoritativeParityTests and CoachReasoning in :data hold what stands in it
 unseen	coach-trail-refused	the rest of the screen	its steps open the trail below an answer, which is open the second time
@@ -345,7 +341,6 @@ silent	dose-site	Button meds.quick.site.skip	the capture shows the step alone; t
 silent	quick-intake-confirm	Button meds.quick.confirm.cancel	the capture shows the step alone; the sheet around it takes the answer
 silent	insights-bp-week-start	Button bpWeek.option.start	the sheet it opens is open already
 silent	insights-metric-lab-choice	Button insights.labOverlay.choice	the menu it opens is open already
-silent	glp1-titration	Button glp1.site.clearOnLastInjection	the server of the capture answers with the same injection, so the page looks the same
 silent	sharing-*	Button sharing.unified.result.share	shares a file through the provider of the app, which a module on its own has not
 restless	insights-metric-sleep	designsystem.SheetWindow*	the sheet takes the height of its words, which come in while it opens
 restless	insights-*	screens.insights.sub.ScoreTimelineBars*	the sheet of the score grows to the full width while it opens, and the chart and the period bar measure themselves anew with it
@@ -360,6 +355,7 @@ unseen	dashboard-offline	the rest of the screen	its steps cut the connection, wh
 unseen	insights-coach-reengage	the rest of the screen	the card is dismissed for good by the first walk; insights-overview touches the same controls
 unseen	insights-coach-suggestion	the rest of the screen	the suggestion is answered by the first walk; insights-overview touches the same controls
 unseen	25a-meds-refused	the rest of the screen	the dose its steps take is refused once; 25a-meds-top touches the same controls
+unseen	25a-med-detail-refused	the rest of the screen	the server refuses the dose once; shown again, the page knows the dose is settled and offers no button to be refused
 unasked	*	/api/integrations/fitbit-removal-notice/dismiss	transferred without a recorded flow; its method, query and body are still to be compared
 unasked	*	/api/documents/inbound/{id}/facts/{id}	transferred without a recorded flow; its method, query and body are still to be compared
 unasked	*	/api/documents/inbound/{id}/confirm	transferred without a recorded flow; its method, query and body are still to be compared

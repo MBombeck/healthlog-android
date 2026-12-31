@@ -16,6 +16,9 @@ import time
 import xml.etree.ElementTree as ElementTree
 
 
+OWN_PAGES = ("onboarding.healthKit.skip", "onboarding.notifications.skip")
+
+
 def adb(*command):
     return subprocess.run(["adb", *command], capture_output=True, text=True).stdout
 
@@ -96,7 +99,9 @@ def sign_in(address, email, password):
         type_into(lambda: fields()[index], text)
         hide_keyboard()
     tap(wait("onboarding.passwordLoginCTA"))
-    wait("house")
+    # The account is set up, this phone may still owe its own pages. Which ones depends on what the server offers.
+    while not (page := wait("house", *OWN_PAGES)).get("resource-id", "").endswith("house"):
+        tap(page)
 
 
 if __name__ == "__main__":

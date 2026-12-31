@@ -1,5 +1,8 @@
 package dev.healthlog.android.widgetshared
 
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableIntStateOf
+import androidx.compose.runtime.setValue
 import dev.healthlog.android.util.HLClock
 import dev.healthlog.android.util.hlJson
 import dev.healthlog.android.util.timeIntervalSince
@@ -153,6 +156,8 @@ class ResolvedDoseLedger(private val url: File?) {
 
     private fun stored(): Stored {
         val url = url ?: return Stored()
+        // Whoever shows a dose reads again when any writer changed the file. Nothing observes a file.
+        revision
         val entries = tryOrNull { hlJson.decodeFromString<List<ResolvedDose>>(url.readText()) } ?: emptyList()
         val milliseconds = tryOrNull { listInstantURL(url).readText() }?.trimmingWhitespacesAndNewlines()?.toLongOrNull()
         return Stored(entries = entries, listAsOf = milliseconds?.let { Instant.ofEpochMilli(it) })
@@ -161,6 +166,7 @@ class ResolvedDoseLedger(private val url: File?) {
     private fun write(entries: List<ResolvedDose>) {
         val url = url ?: return
         write(hlJson.encodeToString(entries), to = url)
+        synchronized(locks) { revision += 1 }
     }
 
     /** Milliseconds as text; without a moment there is no file. */
@@ -183,6 +189,9 @@ class ResolvedDoseLedger(private val url: File?) {
         const val maxAge = 36.0 * 60 * 60
 
         private val locks = ConcurrentHashMap<String, Any>()
+
+        /** One for all ledgers: the reminders and the pages hold one each on the same file. */
+        private var revision by mutableIntStateOf(0)
 
         private fun listInstantURL(url: File): File = File(url.path + ".asof")
 
@@ -235,3 +244,4 @@ object ResolvedReminderPlan {
 }
 // omitted: carryHorizonDays, carryMaximumDays, pendingRequestLimit, pendingReserve, carryBudget, carryTailBody, carryDates: replace a repeating request within iOS's limit of 64; Android plans each alarm on its own
 // omitted: ResolvedReminderWithdrawal, PendingScope, includingScheduler, outsideScheduler, request, trigger, schedulerPrefix, withdraw, replacePending, Carried, tailContent: notifications belong to platform
+// omitted: plannedSlot, plannedSlotKey, accountTimeZoneKey: what a planned notification of iOS carries; an alarm here is planned with its slot

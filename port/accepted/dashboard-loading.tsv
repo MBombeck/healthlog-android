@@ -3,134 +3,146 @@
 16 74 33 41	id=dashboard.greeting role=staticText label=Hi heading=True
 16 117 112 18	role=staticText label=Monday, Nov 30
 342 74 44 44	id=dashboard.profile.avatar role=button label=Open account actionable=True
-16 151 370 116	id=dashboard.scores.skeleton role=other
-16 283 370 568	id=dashboard.skeleton role=other
-32 299 92 92	id=skeleton.circle role=other label=Loading
-140 310 140 14	id=skeleton.capsule role=other label=Loading
-140 332 100 28	id=skeleton.capsule role=other label=Loading
-140 368 180 12	id=skeleton.capsule role=other label=Loading
-32 447 28 28	id=skeleton.circle role=other label=Loading
-72 439 90 12	id=skeleton.capsule role=other label=Loading
-72 459 130 24	id=skeleton.capsule role=other label=Loading
-326 455 44 12	id=skeleton.capsule role=other label=Loading
-32 535 28 28	id=skeleton.circle role=other label=Loading
-72 527 90 12	id=skeleton.capsule role=other label=Loading
-72 547 130 24	id=skeleton.capsule role=other label=Loading
-326 543 44 12	id=skeleton.capsule role=other label=Loading
-32 623 28 28	id=skeleton.circle role=other label=Loading
-72 615 90 12	id=skeleton.capsule role=other label=Loading
-72 635 130 24	id=skeleton.capsule role=other label=Loading
-326 631 44 12	id=skeleton.capsule role=other label=Loading
-32 711 28 28	id=skeleton.circle role=other label=Loading
-72 703 90 12	id=skeleton.capsule role=other label=Loading
-72 723 130 24	id=skeleton.capsule role=other label=Loading
-326 719 44 12	id=skeleton.capsule role=other label=Loading
-32 799 28 28	id=skeleton.circle role=other label=Loading
-72 791 90 12	id=skeleton.capsule role=other label=Loading
-72 811 130 24	id=skeleton.capsule role=other label=Loading
-326 807 44 12	id=skeleton.capsule role=other label=Loading
+16 151 370 142	id=dashboard.scores.skeleton role=other
+16 309 370 568	id=dashboard.skeleton role=other
+32 325 92 92	id=skeleton.circle role=other label=Loading
+140 336 140 14	id=skeleton.capsule role=other label=Loading
+140 358 100 28	id=skeleton.capsule role=other label=Loading
+140 394 180 12	id=skeleton.capsule role=other label=Loading
+32 473 28 28	id=skeleton.circle role=other label=Loading
+72 465 90 12	id=skeleton.capsule role=other label=Loading
+72 485 130 24	id=skeleton.capsule role=other label=Loading
+326 481 44 12	id=skeleton.capsule role=other label=Loading
+32 561 28 28	id=skeleton.circle role=other label=Loading
+72 553 90 12	id=skeleton.capsule role=other label=Loading
+72 573 130 24	id=skeleton.capsule role=other label=Loading
+326 569 44 12	id=skeleton.capsule role=other label=Loading
+32 649 28 28	id=skeleton.circle role=other label=Loading
+72 641 90 12	id=skeleton.capsule role=other label=Loading
+72 661 130 24	id=skeleton.capsule role=other label=Loading
+326 657 44 12	id=skeleton.capsule role=other label=Loading
+32 737 28 28	id=skeleton.circle role=other label=Loading
+72 729 90 12	id=skeleton.capsule role=other label=Loading
+72 749 130 24	id=skeleton.capsule role=other label=Loading
+326 745 44 12	id=skeleton.capsule role=other label=Loading
+32 825 28 28	id=skeleton.circle role=other label=Loading
+72 817 90 12	id=skeleton.capsule role=other label=Loading
+72 837 130 24	id=skeleton.capsule role=other label=Loading
+326 833 44 12	id=skeleton.capsule role=other label=Loading
 16 74 33 41	text=Hi lines=1
 16 117 112 18	text=Monday, Nov 30 lines=1
 359 85 11 22	text=? lines=1
+84 259 4 18	text=  lines=1
+199 259 4 18	text=  lines=1
+314 259 4 18	text=  lines=1
 # germanLargestFont
 0 0 402 874	id=dashboard.page role=other
 16 74 40 50	id=dashboard.greeting role=staticText label=Hi heading=True
 16 126 197 32	role=staticText label=Montag, 30. Nov.
 320 166 66 66	id=dashboard.profile.avatar role=button label=Konto öffnen actionable=True
-16 248 370 116	id=dashboard.scores.skeleton role=other
-16 380 370 568	id=dashboard.skeleton role=other
-32 396 92 92	id=skeleton.circle role=other label=Wird geladen
-140 407 140 14	id=skeleton.capsule role=other label=Wird geladen
-140 429 100 28	id=skeleton.capsule role=other label=Wird geladen
-140 465 180 12	id=skeleton.capsule role=other label=Wird geladen
-32 544 28 28	id=skeleton.circle role=other label=Wird geladen
-72 536 90 12	id=skeleton.capsule role=other label=Wird geladen
-72 556 130 24	id=skeleton.capsule role=other label=Wird geladen
-326 552 44 12	id=skeleton.capsule role=other label=Wird geladen
-32 632 28 28	id=skeleton.circle role=other label=Wird geladen
-72 624 90 12	id=skeleton.capsule role=other label=Wird geladen
-72 644 130 24	id=skeleton.capsule role=other label=Wird geladen
-326 640 44 12	id=skeleton.capsule role=other label=Wird geladen
-32 720 28 28	id=skeleton.circle role=other label=Wird geladen
-72 712 90 12	id=skeleton.capsule role=other label=Wird geladen
-72 732 130 24	id=skeleton.capsule role=other label=Wird geladen
-326 728 44 12	id=skeleton.capsule role=other label=Wird geladen
-32 808 28 28	id=skeleton.circle role=other label=Wird geladen
-72 800 90 12	id=skeleton.capsule role=other label=Wird geladen
-72 820 130 24	id=skeleton.capsule role=other label=Wird geladen
-326 816 44 12	id=skeleton.capsule role=other label=Wird geladen
-32 896 28 28	id=skeleton.circle role=other label=Wird geladen
-72 888 90 12	id=skeleton.capsule role=other label=Wird geladen
-72 908 130 24	id=skeleton.capsule role=other label=Wird geladen
-326 904 44 12	id=skeleton.capsule role=other label=Wird geladen
+16 248 370 280	id=dashboard.scores.skeleton role=other
+16 544 370 568	id=dashboard.skeleton role=other
+32 560 92 92	id=skeleton.circle role=other label=Wird geladen
+140 571 140 14	id=skeleton.capsule role=other label=Wird geladen
+140 593 100 28	id=skeleton.capsule role=other label=Wird geladen
+140 629 180 12	id=skeleton.capsule role=other label=Wird geladen
+32 708 28 28	id=skeleton.circle role=other label=Wird geladen
+72 700 90 12	id=skeleton.capsule role=other label=Wird geladen
+72 720 130 24	id=skeleton.capsule role=other label=Wird geladen
+326 716 44 12	id=skeleton.capsule role=other label=Wird geladen
+32 796 28 28	id=skeleton.circle role=other label=Wird geladen
+72 788 90 12	id=skeleton.capsule role=other label=Wird geladen
+72 808 130 24	id=skeleton.capsule role=other label=Wird geladen
+326 804 44 12	id=skeleton.capsule role=other label=Wird geladen
+32 884 28 28	id=skeleton.circle role=other label=Wird geladen
+72 876 90 12	id=skeleton.capsule role=other label=Wird geladen
+72 896 130 24	id=skeleton.capsule role=other label=Wird geladen
+326 892 44 12	id=skeleton.capsule role=other label=Wird geladen
+32 972 28 28	id=skeleton.circle role=other label=Wird geladen
+72 964 90 12	id=skeleton.capsule role=other label=Wird geladen
+72 984 130 24	id=skeleton.capsule role=other label=Wird geladen
+326 980 44 12	id=skeleton.capsule role=other label=Wird geladen
+32 1060 28 28	id=skeleton.circle role=other label=Wird geladen
+72 1052 90 12	id=skeleton.capsule role=other label=Wird geladen
+72 1072 130 24	id=skeleton.capsule role=other label=Wird geladen
+326 1068 44 12	id=skeleton.capsule role=other label=Wird geladen
 16 74 40 50	text=Hi lines=1
 16 126 197 32	text=Montag, 30. Nov. lines=1
 345 183 15 33	text=? lines=1
+145 284 7 32	text=  lines=1
+145 372 7 32	text=  lines=1
+145 460 7 32	text=  lines=1
 # germanLight
 0 0 402 874	id=dashboard.page role=other
 16 74 33 41	id=dashboard.greeting role=staticText label=Hi heading=True
 16 117 117 18	role=staticText label=Montag, 30. Nov.
 342 74 44 44	id=dashboard.profile.avatar role=button label=Konto öffnen actionable=True
-16 151 370 116	id=dashboard.scores.skeleton role=other
-16 283 370 568	id=dashboard.skeleton role=other
-32 299 92 92	id=skeleton.circle role=other label=Wird geladen
-140 310 140 14	id=skeleton.capsule role=other label=Wird geladen
-140 332 100 28	id=skeleton.capsule role=other label=Wird geladen
-140 368 180 12	id=skeleton.capsule role=other label=Wird geladen
-32 447 28 28	id=skeleton.circle role=other label=Wird geladen
-72 439 90 12	id=skeleton.capsule role=other label=Wird geladen
-72 459 130 24	id=skeleton.capsule role=other label=Wird geladen
-326 455 44 12	id=skeleton.capsule role=other label=Wird geladen
-32 535 28 28	id=skeleton.circle role=other label=Wird geladen
-72 527 90 12	id=skeleton.capsule role=other label=Wird geladen
-72 547 130 24	id=skeleton.capsule role=other label=Wird geladen
-326 543 44 12	id=skeleton.capsule role=other label=Wird geladen
-32 623 28 28	id=skeleton.circle role=other label=Wird geladen
-72 615 90 12	id=skeleton.capsule role=other label=Wird geladen
-72 635 130 24	id=skeleton.capsule role=other label=Wird geladen
-326 631 44 12	id=skeleton.capsule role=other label=Wird geladen
-32 711 28 28	id=skeleton.circle role=other label=Wird geladen
-72 703 90 12	id=skeleton.capsule role=other label=Wird geladen
-72 723 130 24	id=skeleton.capsule role=other label=Wird geladen
-326 719 44 12	id=skeleton.capsule role=other label=Wird geladen
-32 799 28 28	id=skeleton.circle role=other label=Wird geladen
-72 791 90 12	id=skeleton.capsule role=other label=Wird geladen
-72 811 130 24	id=skeleton.capsule role=other label=Wird geladen
-326 807 44 12	id=skeleton.capsule role=other label=Wird geladen
+16 151 370 142	id=dashboard.scores.skeleton role=other
+16 309 370 568	id=dashboard.skeleton role=other
+32 325 92 92	id=skeleton.circle role=other label=Wird geladen
+140 336 140 14	id=skeleton.capsule role=other label=Wird geladen
+140 358 100 28	id=skeleton.capsule role=other label=Wird geladen
+140 394 180 12	id=skeleton.capsule role=other label=Wird geladen
+32 473 28 28	id=skeleton.circle role=other label=Wird geladen
+72 465 90 12	id=skeleton.capsule role=other label=Wird geladen
+72 485 130 24	id=skeleton.capsule role=other label=Wird geladen
+326 481 44 12	id=skeleton.capsule role=other label=Wird geladen
+32 561 28 28	id=skeleton.circle role=other label=Wird geladen
+72 553 90 12	id=skeleton.capsule role=other label=Wird geladen
+72 573 130 24	id=skeleton.capsule role=other label=Wird geladen
+326 569 44 12	id=skeleton.capsule role=other label=Wird geladen
+32 649 28 28	id=skeleton.circle role=other label=Wird geladen
+72 641 90 12	id=skeleton.capsule role=other label=Wird geladen
+72 661 130 24	id=skeleton.capsule role=other label=Wird geladen
+326 657 44 12	id=skeleton.capsule role=other label=Wird geladen
+32 737 28 28	id=skeleton.circle role=other label=Wird geladen
+72 729 90 12	id=skeleton.capsule role=other label=Wird geladen
+72 749 130 24	id=skeleton.capsule role=other label=Wird geladen
+326 745 44 12	id=skeleton.capsule role=other label=Wird geladen
+32 825 28 28	id=skeleton.circle role=other label=Wird geladen
+72 817 90 12	id=skeleton.capsule role=other label=Wird geladen
+72 837 130 24	id=skeleton.capsule role=other label=Wird geladen
+326 833 44 12	id=skeleton.capsule role=other label=Wird geladen
 16 74 33 41	text=Hi lines=1
 16 117 117 18	text=Montag, 30. Nov. lines=1
 359 85 11 22	text=? lines=1
+84 259 4 18	text=  lines=1
+199 259 4 18	text=  lines=1
+314 259 4 18	text=  lines=1
 # koreanLight
 0 0 402 874	id=dashboard.page role=other
 16 74 159 50	id=dashboard.greeting role=staticText label=안녕하세요 heading=True
 16 126 106 22	role=staticText label=11월 30일 월요일
 342 74 44 44	id=dashboard.profile.avatar role=button label=계정 열기 actionable=True
-16 164 370 116	id=dashboard.scores.skeleton role=other
-16 296 370 568	id=dashboard.skeleton role=other
-32 312 92 92	id=skeleton.circle role=other label=불러오는 중
-140 323 140 14	id=skeleton.capsule role=other label=불러오는 중
-140 345 100 28	id=skeleton.capsule role=other label=불러오는 중
-140 381 180 12	id=skeleton.capsule role=other label=불러오는 중
-32 460 28 28	id=skeleton.circle role=other label=불러오는 중
-72 452 90 12	id=skeleton.capsule role=other label=불러오는 중
-72 472 130 24	id=skeleton.capsule role=other label=불러오는 중
-326 468 44 12	id=skeleton.capsule role=other label=불러오는 중
-32 548 28 28	id=skeleton.circle role=other label=불러오는 중
-72 540 90 12	id=skeleton.capsule role=other label=불러오는 중
-72 560 130 24	id=skeleton.capsule role=other label=불러오는 중
-326 556 44 12	id=skeleton.capsule role=other label=불러오는 중
-32 636 28 28	id=skeleton.circle role=other label=불러오는 중
-72 628 90 12	id=skeleton.capsule role=other label=불러오는 중
-72 648 130 24	id=skeleton.capsule role=other label=불러오는 중
-326 644 44 12	id=skeleton.capsule role=other label=불러오는 중
-32 724 28 28	id=skeleton.circle role=other label=불러오는 중
-72 716 90 12	id=skeleton.capsule role=other label=불러오는 중
-72 736 130 24	id=skeleton.capsule role=other label=불러오는 중
-326 732 44 12	id=skeleton.capsule role=other label=불러오는 중
-32 812 28 28	id=skeleton.circle role=other label=불러오는 중
-72 804 90 12	id=skeleton.capsule role=other label=불러오는 중
-72 824 130 24	id=skeleton.capsule role=other label=불러오는 중
-326 820 44 12	id=skeleton.capsule role=other label=불러오는 중
+16 164 370 142	id=dashboard.scores.skeleton role=other
+16 322 370 568	id=dashboard.skeleton role=other
+32 338 92 92	id=skeleton.circle role=other label=불러오는 중
+140 349 140 14	id=skeleton.capsule role=other label=불러오는 중
+140 371 100 28	id=skeleton.capsule role=other label=불러오는 중
+140 407 180 12	id=skeleton.capsule role=other label=불러오는 중
+32 486 28 28	id=skeleton.circle role=other label=불러오는 중
+72 478 90 12	id=skeleton.capsule role=other label=불러오는 중
+72 498 130 24	id=skeleton.capsule role=other label=불러오는 중
+326 494 44 12	id=skeleton.capsule role=other label=불러오는 중
+32 574 28 28	id=skeleton.circle role=other label=불러오는 중
+72 566 90 12	id=skeleton.capsule role=other label=불러오는 중
+72 586 130 24	id=skeleton.capsule role=other label=불러오는 중
+326 582 44 12	id=skeleton.capsule role=other label=불러오는 중
+32 662 28 28	id=skeleton.circle role=other label=불러오는 중
+72 654 90 12	id=skeleton.capsule role=other label=불러오는 중
+72 674 130 24	id=skeleton.capsule role=other label=불러오는 중
+326 670 44 12	id=skeleton.capsule role=other label=불러오는 중
+32 750 28 28	id=skeleton.circle role=other label=불러오는 중
+72 742 90 12	id=skeleton.capsule role=other label=불러오는 중
+72 762 130 24	id=skeleton.capsule role=other label=불러오는 중
+326 758 44 12	id=skeleton.capsule role=other label=불러오는 중
+32 838 28 28	id=skeleton.circle role=other label=불러오는 중
+72 830 90 12	id=skeleton.capsule role=other label=불러오는 중
+72 850 130 24	id=skeleton.capsule role=other label=불러오는 중
+326 846 44 12	id=skeleton.capsule role=other label=불러오는 중
 16 74 159 50	text=안녕하세요 lines=1
 16 126 106 22	text=11월 30일 월요일 lines=1
 359 85 11 22	text=? lines=1
+84 272 4 18	text=  lines=1
+199 272 4 18	text=  lines=1
+314 272 4 18	text=  lines=1

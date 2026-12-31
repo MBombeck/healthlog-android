@@ -11,11 +11,11 @@
 16 128 370 263	id=personalRecords.empty role=other
 70 192 261 35	role=staticText label=Noch keine Rekorde heading=True
 32 235 338 140	role=staticText label=Sobald genug Daten vorliegen, schalten wir hier deine Bestleistungen pro Metrik frei.
-119 74 163 20	role=staticText label=Persönliche Rekorde heading=True
+97 71 207 27	role=staticText label=Persönliche Rekorde heading=True
 16 62 44 44	id=BackButton role=button label=Zurück actionable=True
 70 192 261 35	text=Noch keine Rekorde lines=1
 32 235 338 140	text=Sobald genug Daten vorliegen, schalten wir hier deine Bestleistungen pro Metrik frei. lines=4
-119 74 163 20	text=Persönliche Rekorde lines=1
+97 71 207 27	text=Persönliche Rekorde lines=1
 # germanLight
 16 128 370 146	id=personalRecords.empty role=other
 122 192 158 20	role=staticText label=Noch keine Rekorde heading=True

@@ -201,7 +201,7 @@
 32 2661 172 32	role=staticText label=Start, Ziel
 32 2741 78 32	role=staticText label=Quelle heading=True
 32 2797 338 67	role=staticText label=Datenquelle, Apple Health
-174 74 55 20	role=staticText label=Laufen heading=True
+166 71 70 27	role=staticText label=Laufen heading=True
 16 62 44 44	id=BackButton role=button label=Zurück actionable=True
 342 62 44 44	id=workouts.detail.menu role=button label=Mehr actionable=True
 32 -558 121 50	text=45:00 lines=1
@@ -291,7 +291,7 @@
 32 2741 78 32	text=Quelle lines=1
 32 2797 143 32	text=Datenquelle lines=1
 32 2832 158 32	text=Apple Health lines=1
-174 74 55 20	text=Laufen lines=1
+166 71 70 27	text=Laufen lines=1
 # germanLight
 32 -105 99 41	id=workout.duration role=staticText label=Dauer 45:00
 32 -62 259 18	role=staticText label=Sonntag, 29. November 2026 um 9:10

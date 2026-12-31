@@ -134,7 +134,7 @@
 32 2684 338 133	role=staticText label=42 von 30 Dosen übrig, Dazu 4 Einheiten in abgelaufenen Packungen
 32 2833 338 134	id=medications.detail.inventory.item.box-1 role=button label=In Gebrauch actionable=True
 32 2982 338 134	id=medications.detail.inventory.item.box-2 role=button label=Abgelaufen actionable=True
-162 74 77 20	role=staticText label=Naproxen heading=True
+152 71 98 27	role=staticText label=Naproxen heading=True
 16 62 44 44	id=BackButton role=button label=Zurück actionable=True
 342 62 44 44	id=MedicationDetail.menu role=button label=Mehr actionable=True
 32 222 126 35	text=Naproxen lines=1
@@ -195,7 +195,7 @@
 32 3020 142 32	text=4/30 Dosen lines=1
 32 3055 138 29	text=31. Okt. 2026 lines=1
 32 3087 123 29	text=Abgelaufen lines=1
-162 74 77 20	text=Naproxen lines=1
+152 71 98 27	text=Naproxen lines=1
 # germanLight
 88 146 77 20	role=staticText label=Naproxen
 88 168 53 18	role=staticText label=250 mg

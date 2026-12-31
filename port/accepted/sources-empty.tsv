@@ -14,14 +14,14 @@
 32 184 338 72	role=staticText label=Noch keine Quellen-Priorität heading=True
 32 265 338 68	role=staticText label=Lege fest, welche Quelle bei doppelten Werten zählt.
 41 345 320 77	id=settings.sources.priority.edit role=button label=Reihenfolge bearbeiten actionable=True
-135 74 132 20	role=staticText label=Quellen-Priorität heading=True
+117 71 169 27	role=staticText label=Quellen-Priorität heading=True
 16 62 44 44	id=BackButton role=button label=Zurück actionable=True
 32 184 338 72	text=Noch keine Quellen-Priorität lines=2
 32 265 338 68	text=Lege fest, welche Quelle bei doppelten Werten zählt. lines=2
 57 349 288 69	text=Reihenfolge bearbeiten
 123 349 155 35	text=Reihenfolge lines=1
 130 384 141 35	text=bearbeiten lines=1
-135 74 132 20	text=Quellen-Priorität lines=1
+117 71 169 27	text=Quellen-Priorität lines=1
 # germanLight
 16 128 370 199	id=settings.sources.priority.empty role=other
 89 184 224 20	role=staticText label=Noch keine Quellen-Priorität heading=True

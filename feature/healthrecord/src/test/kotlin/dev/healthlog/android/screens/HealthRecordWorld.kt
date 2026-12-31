@@ -204,6 +204,7 @@ class HealthRecordWorld(
         "/api/vaccinations/dose-1" -> tetanus.dropLast(1) + ""","documents":[{"id":"doc-1","label":"Impfpass Seite 3","date":"2026-09-14","mimeType":"image/jpeg"}]}"""
         "/api/vaccinations/dose-2" -> travel
         "/api/vaccinations/dose-3" -> influenza
+        "/api/settings/module-list-layout" -> """{"version":1,"lists":{"labs":{"groupBy":"category"},"vaccinations":{"groupBy":"category"}}}"""
         "/api/anamnesis/emergency" ->
             """{"bloodType":"A_POS","organDonor":"YES","advanceDirective":null,"contacts":"Alex, 0151 000000","contactsUnreadable":false,"implants":null,"implantsUnreadable":false,"note":null,"noteUnreadable":true}"""
         "/api/vaccinations/custom" -> """[{"id":"own-1","name":"Reiseimpfung","components":["typhoid","cholera"],"typicalSeriesDoses":2,"boosterIntervalMonths":36}]"""

@@ -84,7 +84,7 @@
 32 370 338 114	id=labs.add.saveAndNext role=button label=Speichern & nächster Wert, Das Probendatum bleibt stehen. actionable=True
 32 516 338 223	role=other label=Fehler: Dieser Marker hat Werte ohne Einheit. Lege zuerst die Einheit des Markers fest und speichere den Wert dann erneut.
 32 755 338 119	id=labs.add.setMarkerUnit role=button label=Einheit des Markers festlegen actionable=True
-155 90 91 20	role=staticText label=Neuer Wert heading=True
+143 87 116 27	role=staticText label=Neuer Wert heading=True
 16 78 44 44	id=hl.sheet.close role=button label=Abbrechen actionable=True
 342 78 44 44	id=hl.sheet.confirm role=button label=Hinzufügen actionable=True
 16 -731 370 30	text=Biomarker lines=1
@@ -102,8 +102,8 @@
 32 -123 338 35	lines=1
 32 -123 338 35	text=Referenz oben lines=1
 16 -56 370 30	text=Messwert lines=1
-84 4 65 15	text=Numerisch lines=1
-258 4 56 15	text=Qualitativ lines=1
+73 1 87 20	text=Numerisch lines=1
+249 1 74 20	text=Qualitativ lines=1
 32 54 338 35	text=2 lines=1
 32 109 144 32	text=Erhoben am lines=1
 44 150 176 35	text=30. Nov. 2026 lines=1
@@ -115,7 +115,7 @@
 32 455 331 29	text=Das Probendatum bleibt stehen. lines=1
 76 516 294 223	text=Dieser Marker hat Werte ohne Einheit. Lege zuerst die Einheit des Markers fest und speichere den Wert dann erneut. lines=6
 32 806 307 68	text=Einheit des Markers festlegen lines=2
-155 90 91 20	text=Neuer Wert lines=1
+143 87 116 27	text=Neuer Wert lines=1
 # germanLight
 16 -176 370 15	role=staticText label=Biomarker heading=True
 32 -144 338 44	id=labs.add.biomarker role=other

@@ -41,7 +41,7 @@
 32 2088 338 70	id=disclaimer.ack.sourcesLink role=button label=Quellen ansehen actionable=True
 16 2193 370 29	role=staticText label=Im Notfall wähle den lokalen Notruf.
 16 776 370 56	id=disclaimer.ack.confirm role=button label=Verstanden actionable=True
-132 74 137 20	role=staticText label=Bevor du loslegst heading=True
+114 71 174 27	role=staticText label=Bevor du loslegst heading=True
 81 148 289 72	text=Kurz erklärt, was HealthLog ist lines=2
 32 228 338 374	text=HealthLog ist ein privates Tracking-Werkzeug, keine klinische Bewertung oder Diagnose. Wenn du dir Sorgen machst, sprich mit deiner Ärztin oder deinem Arzt, nicht mit dieser App. Bitte lies dies einmal; du findest es jederzeit wieder unter Einstellungen > Über. lines=10
 16 638 370 72	text=Kein medizinisches Hilfsmittel lines=2
@@ -55,7 +55,7 @@
 32 2125 200 32	text=Quellen ansehen lines=1
 16 2193 370 29	text=Im Notfall wähle den lokalen Notruf. lines=1
 137 784 176 41	text=Verstanden lines=1
-132 74 137 20	text=Bevor du loslegst lines=1
+114 71 174 27	text=Bevor du loslegst lines=1
 # germanLight
 66 150 242 20	role=staticText label=Kurz erklärt, was HealthLog ist
 32 180 338 152	role=staticText label=HealthLog ist ein privates Tracking-Werkzeug, keine klinische Bewertung oder Diagnose. Wenn du dir Sorgen machst, sprich mit deiner Ärztin oder deinem Arzt, nicht mit dieser App. Bitte lies dies einmal; du findest es jederzeit wieder unter Einstellungen > Über.

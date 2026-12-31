@@ -21,7 +21,7 @@
 32 477 338 104	role=staticText label=HealthLog holt die Messungen aus Health Connect.
 32 630 338 119	id=settings.vendorMonitor.healthLink role=button label=Zugriff auf Health Connect actionable=True
 32 765 338 157	role=staticText label=Zum Beispiel OMRON connect, Withings oder Beurer HealthManager Pro. Jede App, die Blutdruck in Health Connect schreibt, funktioniert.
-142 74 117 20	role=staticText label=Hersteller-App heading=True
+127 71 148 27	role=staticText label=Hersteller-App heading=True
 16 62 44 44	id=BackButton role=button label=Zurück actionable=True
 32 144 338 68	text=So kommen deine Messungen an lines=2
 91 237 279 104	text=Miss mit deinem Gerät und seiner eigenen App. lines=3
@@ -29,7 +29,7 @@
 91 477 279 104	text=HealthLog holt die Messungen aus Health Connect. lines=3
 32 680 307 68	text=Zugriff auf Health Connect lines=2
 32 765 338 157	text=Zum Beispiel OMRON connect, Withings oder Beurer HealthManager Pro. Jede App, die Blutdruck in Health Connect schreibt, funktioniert. lines=5
-142 74 117 20	text=Hersteller-App lines=1
+127 71 148 27	text=Hersteller-App lines=1
 # germanLight
 32 144 338 18	role=staticText label=So kommen deine Messungen an heading=True
 32 186 338 38	role=staticText label=Miss mit deinem Gerät und seiner eigenen App.

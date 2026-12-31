@@ -4,7 +4,7 @@ HealthLogTests/App/ForegroundCoordinatorTests.swift	HealthLog/App/ForegroundCoor
 HealthLogTests/App/HLSceneDelegateTests.swift	HealthLog/App/HLSceneDelegate.swift	6	open
 HealthLogTests/App/LaunchSessionActivationTests.swift	HealthLog/App/HealthLogApp+LaunchSession.swift	22	open
 HealthLogTests/App/RootPrivacyShieldHeartTests.swift	HealthLog/App/RootPrivacyShield.swift	8	open
-HealthLogTests/Cache/CacheLanguageTests.swift	HealthLog/DesignSystem/HLAdaptiveGrid.swift	6	open
+HealthLogTests/Cache/CacheLanguageTests.swift	HealthLog/DesignSystem/HLAdaptiveGrid.swift	6	transferred
 HealthLogTests/Cache/InsightsDailyCacheTests.swift	HealthLog/Models/Insight.swift	11	open
 HealthLogTests/Cache/ReachabilityBannerTests.swift	HealthLog/DesignSystem/ReachabilityBanner.swift	5	open
 HealthLogTests/Cache/SWRCacheContentionTests.swift	HealthLog/Cache/SWRCache.swift	1	open
@@ -815,7 +815,7 @@ HealthLogTests/Stores/DashboardLoadingTruthTests.swift	HealthLog/Models/Dashboar
 HealthLogTests/Stores/DashboardStoreMetricStatesTests.swift	HealthLog/Stores/DashboardStore.swift	4	open
 HealthLogTests/Stores/DashboardStoreMoodBmiTileTests.swift	HealthLog/Stores/DashboardStore.swift	13	open
 HealthLogTests/Stores/DashboardStorePolicyTickTests.swift	HealthLog/Stores/DashboardStore.swift	4	open
-HealthLogTests/Stores/DashboardStoreSeriesFallbackTests.swift	HealthLog/Stores/DashboardStore.swift	7	open
+HealthLogTests/Stores/DashboardStoreSeriesFallbackTests.swift	HealthLog/Stores/DashboardStore.swift	7	transferred
 HealthLogTests/Stores/DashboardStoreSettleStabilityTests.swift	HealthLog/Stores/DashboardStore.swift	4	transferred
 HealthLogTests/Stores/DashboardStoreSparklineHydrationTests.swift	HealthLog/Stores/DashboardStore.swift	8	open
 HealthLogTests/Stores/DashboardStoreStickyStateTests.swift	HealthLog/Stores/DashboardStore.swift	10	transferred

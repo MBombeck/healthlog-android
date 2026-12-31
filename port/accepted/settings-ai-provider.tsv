@@ -96,7 +96,7 @@
 32 999 146 32	role=staticText label=Reihenfolge heading=True
 32 1055 338 32	role=staticText label=1, Primär: OpenAI
 32 1126 338 68	role=staticText label=2, Sonst: feste Textvorlage ohne KI
-164 74 74 20	role=staticText label=Assistent heading=True
+154 71 95 27	role=staticText label=Assistent heading=True
 16 62 44 44	id=BackButton role=button label=Zurück actionable=True
 32 -1593 204 32	text=Assistent-Quelle lines=1
 44 -1472 187 35	text=Kein Assistent lines=1
@@ -137,7 +137,7 @@
 72 1055 298 32	text=Primär: OpenAI lines=1
 39 1146 14 28	text=2 lines=1
 72 1126 298 68	text=Sonst: feste Textvorlage ohne KI lines=2
-164 74 74 20	text=Assistent lines=1
+154 71 95 27	text=Assistent lines=1
 # germanLight
 32 -512 338 18	role=staticText label=Assistent-Quelle heading=True
 32 -470 338 106	id=aiSourceChoice.none role=button label=Kein Assistent, Keine KI-Funktionen. Deine Daten bleiben Zahlen und Diagramme. actionable=True selected=True

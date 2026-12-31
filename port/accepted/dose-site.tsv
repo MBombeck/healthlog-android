@@ -150,7 +150,7 @@
 90 1078 223 68	role=staticText label=Empfohlen, Zuletzt verwendet
 24 1178 354 48	id=meds.quick.site.skip role=button label=Ohne Stelle markieren actionable=True
 24 1242 354 48	id=meds.quick.site.manage role=button label=Stellen verwalten actionable=True
-141 465 119 20	role=staticText label=Injektionsstelle heading=True
+125 462 152 27	role=staticText label=Injektionsstelle heading=True
 24 453 44 44	id=hl.sheet.close role=button label=Abbrechen actionable=True
 334 453 44 44	id=meds.quick.site.commit role=button label=Als genommen markieren actionable=True
 16 74 259 49	text=Medikamente
@@ -226,7 +226,7 @@
 126 1115 187 29	text=Zuletzt verwendet lines=1
 56 1184 290 35	text=Ohne Stelle markieren lines=1
 111 1248 227 35	text=Stellen verwalten lines=1
-141 465 119 20	text=Injektionsstelle lines=1
+125 462 152 27	text=Injektionsstelle lines=1
 # germanLight
 16 74 214 41	role=staticText label=Medikamente heading=True
 298 74 44 44	id=medications.header.customizeButton role=button label=Anpassen actionable=True

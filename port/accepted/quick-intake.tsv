@@ -143,7 +143,7 @@
 24 1137 354 30	role=staticText label=Später heute heading=True
 40 1183 322 99	id=meds.quick.later.row.nap role=staticText label=Naproxen, 250 mg, 20:00
 24 1306 354 48	id=meds.quick.freelog role=button label=Einnahme erfassen actionable=True
-125 465 152 20	role=staticText label=Einnahme erfassen heading=True
+104 462 194 27	role=staticText label=Einnahme erfassen heading=True
 24 453 44 44	id=hl.sheet.close role=button label=Schließen actionable=True
 16 74 259 49	text=Medikamente
 16 74 259 49	text=Medikamente lines=1
@@ -228,7 +228,7 @@
 40 1217 81 29	text=250 mg lines=1
 40 1250 76 32	text=20:00 lines=1
 98 1313 251 35	text=Einnahme erfassen lines=1
-125 465 152 20	text=Einnahme erfassen lines=1
+104 462 194 27	text=Einnahme erfassen lines=1
 # germanLight
 16 74 214 41	role=staticText label=Medikamente heading=True
 298 74 44 44	id=medications.header.customizeButton role=button label=Anpassen actionable=True

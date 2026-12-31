@@ -50,28 +50,19 @@ import org.robolectric.Shadows.shadowOf
 
 /** The bar, the picker behind it, and what lies over every page. */
 class ShellCapture(variant: CaptureVariant) : ScreenCapture(variant) {
-    private fun container(online: Boolean = true, tab: AppRouter.TabIdentifier = AppRouter.TabIdentifier.more, httpClient: OkHttpClient = OkHttpClient(), session: Map<String, String> = emptyMap()): AppContainer {
-        val context = ApplicationProvider.getApplicationContext<Context>()
-        val keychain = InMemoryKeychain(mapOf(KeychainKey.serverURL to "https://health.example.org") + session)
-        return AppContainer(
-            environment = AppEnvironment.resolve(keychain),
-            keychain = keychain,
-            // The first sync is over, see SyncNoticesCapture for it.
-            defaults = InMemoryUserDefaults(mapOf(FirstLoginSyncBanner.completedDefaultsKey to true)),
-            networkPathMonitor = { it(NetworkPath(online)) },
-            openOutboxStore = { OutboxStore.makeInMemory(context, PlainOutboxPayloads()) },
-            openCache = { SWRCache.makeInMemory(context) },
-            webAuthenticationDriver = null,
-            httpClient = httpClient,
-        ).apply { appRouter.selectedTab = tab }
-    }
-
     @Test
     fun more() {
         val screen = capture("shell-more") { AuthenticatedShell(remember { container() }) }
         val tabs = screen.elements.filter { it.id in listOf("house", "pills", "plus.circle", "sparkles", "ellipsis") }
         assertEquals(listOf("house", "pills", "plus.circle", "sparkles", "ellipsis"), tabs.sortedBy { it.frame.x }.map { it.id })
         assertTrue("$tabs", tabs.all { it.frame.width >= 48 && it.frame.height >= 48 })
+        // The plus is the disc of the web app, says its name to a screen reader and has no word on the bar.
+        val plus = tabs.single { it.id == "plus.circle" }
+        assertEquals(TabBarMetrics.actionDiameter.value.toDouble(), plus.frame.width, 0.5)
+        assertEquals(TabBarMetrics.actionDiameter.value.toDouble(), plus.frame.height, 0.5)
+        assertEquals(localized("Add measurement"), plus.label)
+        assertEquals("button", plus.role.lowercase())
+        assertTrue("a word under the plus", screen.texts.none { it.text == localized("Log") })
     }
 
     /** A letter shared from another app: the vault opens over whatever stood there, and nothing goes out before a yes. */
@@ -127,7 +118,8 @@ class ShellCapture(variant: CaptureVariant) : ScreenCapture(variant) {
             waitUntil(20_000) { onAllNodes(pill).fetchSemanticsNodes().isNotEmpty() }
             onNode(pill).performClick()
             waitUntil(20_000) { onAllNodes(hasTestTag("insights.page.header.title.bloodPressure"), useUnmergedTree = true).fetchSemanticsNodes().isNotEmpty() }
-            waitForIdle()
+            // The rest is not found here, which this page and the overview beside it say each on their own.
+            waitUntil(20_000) { waitForIdle(); onAllNodes(hasTestTag("hl.errorBanner")).fetchSemanticsNodes().size == 2 }
         }) { AuthenticatedShell(remember { container(tab = AppRouter.TabIdentifier.insights, httpClient = oneReading(), session = signedIn).also { runBlocking { it.authStore.bootstrap() } } }) }
         // At the largest text size a menu stands there instead.
         val period = screen.elements.singleOrNull { it.id == "hl.periodBar" }?.frame ?: return
@@ -153,6 +145,8 @@ class ShellCapture(variant: CaptureVariant) : ScreenCapture(variant) {
             }
             onNode(pill).performScrollTo().performClick()
             waitUntil(20_000) { waitForIdle(); onAllNodes(hasTestTag("insights.page.header.title.${page.name}"), useUnmergedTree = true).fetchSemanticsNodes().isNotEmpty() }
+            // The overview stands beside the first page and says what is not found here.
+            if (page == InsightsSpecialPage.mood) waitUntil(20_000) { onAllNodes(hasTestTag("hl.errorBanner")).fetchSemanticsNodes().isNotEmpty() }
             waitForIdle()
         }) {
             AuthenticatedShell(remember {
@@ -278,5 +272,23 @@ class ShellCapture(variant: CaptureVariant) : ScreenCapture(variant) {
     @Test
     fun loading() {
         capture("root-loading") { Box(Modifier.background(HLColor.background)) { LoadingScreen() } }
+    }
+
+    companion object {
+        internal fun container(online: Boolean = true, tab: AppRouter.TabIdentifier = AppRouter.TabIdentifier.more, httpClient: OkHttpClient = OkHttpClient(), session: Map<String, String> = emptyMap()): AppContainer {
+            val context = ApplicationProvider.getApplicationContext<Context>()
+            val keychain = InMemoryKeychain(mapOf(KeychainKey.serverURL to "https://health.example.org") + session)
+            return AppContainer(
+                environment = AppEnvironment.resolve(keychain),
+                keychain = keychain,
+                // The first sync is over, see SyncNoticesCapture for it.
+                defaults = InMemoryUserDefaults(mapOf(FirstLoginSyncBanner.completedDefaultsKey to true)),
+                networkPathMonitor = { it(NetworkPath(online)) },
+                openOutboxStore = { OutboxStore.makeInMemory(context, PlainOutboxPayloads()) },
+                openCache = { SWRCache.makeInMemory(context) },
+                webAuthenticationDriver = null,
+                httpClient = httpClient,
+            ).apply { appRouter.selectedTab = tab }
+        }
     }
 }

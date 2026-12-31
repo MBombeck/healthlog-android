@@ -61,6 +61,13 @@ import java.time.Instant
 import java.time.ZoneId
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.serialization.json.Json
+import kotlinx.serialization.json.JsonArray
+import kotlinx.serialization.json.JsonObject
+import kotlinx.serialization.json.JsonPrimitive
+import kotlinx.serialization.json.jsonArray
+import kotlinx.serialization.json.jsonObject
+import kotlinx.serialization.json.jsonPrimitive
 import org.junit.Before
 import org.junit.Rule
 import org.junit.Test
@@ -145,7 +152,7 @@ class StoreReplayTest : ReplayTest() {
     }
 
     @Test
-    fun `taking, skipping and undoing doses`() = flow("store.doses", bySlot = true, said = ::skippedAsSent) { w, _ ->
+    fun `taking, skipping and undoing doses`() = flow("store.doses", bySlot = true, looksAt = ::rowOfTheLastDose, said = ::skippedAsSent) { w, _ ->
         val (store, undo) = makeStore(w)
         store.load()
         store.awaitAuthenticatedSessionQuiescence()
@@ -171,6 +178,14 @@ class StoreReplayTest : ReplayTest() {
 
     @Test
     fun `writes the server never answers`() = writesThatFail("store.unreachable")
+
+    /** The server of the recording checks no version, so an undo reads its row first: the one the dose before it made. */
+    private fun rowOfTheLastDose(): String {
+        val sent = server.requests.last { it.url.encodedPath == "/api/medications/intake/bulk" }.body!!.utf8()
+        val dose = Json.parseToJsonElement(sent).jsonObject.getValue("entries").jsonArray.single().jsonObject
+        val id = if (dose.getValue("medicationId").jsonPrimitive.content == "med-3") "intake-9" else "intake-3"
+        return JsonArray(listOf(JsonObject(dose + ("id" to JsonPrimitive(id))))).toString()
+    }
 
     /** The stub of iOS answers the skip with a dose that was taken. An answer by the slot names no outcome, so here the page shows what was sent. */
     private fun skippedAsSent(lines: List<String>): List<String> {

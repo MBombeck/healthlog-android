@@ -90,7 +90,7 @@
 32 136 338 103	id=vaccinations.custom.row role=button label=Reiseimpfung, Typhus und Cholera actionable=True actions=['Löschen', 'Bearbeiten']
 32 255 338 64	role=staticText label=Für Impfstoffe, die in der Liste fehlen.
 16 336 370 44	id=vaccinations.custom.add role=button label=Eigenen Impfstoff anlegen actionable=True
-131 74 139 20	role=staticText label=Eigene Impfstoffe heading=True
+112 71 178 27	role=staticText label=Eigene Impfstoffe heading=True
 16 62 44 44	id=BackButton role=button label=Zurück actionable=True
 0 62 402 812	id=vaccinations.custom.sheet role=other
 32 183 338 35	id=vaccinations.custom.field.name role=textField value=Reiseimpfung actionable=True
@@ -128,14 +128,14 @@
 32 2195 338 44	role=button label=Tuberkulose actionable=True
 32 2255 338 68	role=button label=Windpocken (Varizellen) actionable=True
 32 2339 338 64	role=staticText label=Alle Krankheiten wählen, vor denen er schützt.
-86 90 230 20	role=staticText label=Eigenen Impfstoff bearbeiten heading=True
+68 88 266 25	role=staticText label=Eigenen Impfstoff bearbeiten heading=True
 16 78 44 44	id=hl.sheet.close role=button label=Abbrechen actionable=True
 342 78 44 44	id=hl.sheet.confirm role=button label=Speichern actionable=True
 32 176 164 32	text=Reiseimpfung lines=1
 32 211 207 29	text=Typhus und Cholera lines=1
 32 255 338 64	text=Für Impfstoffe, die in der Liste fehlen. lines=2
 47 342 320 32	text=Eigenen Impfstoff anlegen lines=1
-131 74 139 20	text=Eigene Impfstoffe lines=1
+112 71 178 27	text=Eigene Impfstoffe lines=1
 32 183 338 35	text=Reiseimpfung lines=1
 32 233 172 32	text=Dosen in Serie lines=1
 32 270 16 32	text=2 lines=1
@@ -171,7 +171,7 @@
 84 2201 147 32	text=Tuberkulose lines=1
 84 2255 286 68	text=Windpocken (Varizellen) lines=2
 32 2339 338 64	text=Alle Krankheiten wählen, vor denen er schützt. lines=2
-86 90 230 20	text=Eigenen Impfstoff bearbeiten lines=1
+68 88 266 25	text=Eigenen Impfstoff bearbeiten lines=1
 # germanLight
 0 0 402 874	id=vaccinations.custom role=other
 32 136 338 44	id=vaccinations.custom.row role=button label=Reiseimpfung, Typhus und Cholera actionable=True actions=['Löschen', 'Bearbeiten']

@@ -26,7 +26,7 @@
 32 267 199 43	role=button label=20. Dez. 2025 actionable=True
 32 326 338 61	role=staticText label=Was du in dieser Zeit erfasst hast, bleibt im Verlauf.
 32 411 338 44	id=med.courses.edit.delete role=button label=Phase löschen actionable=True
-132 74 139 20	role=staticText label=Phase bearbeiten heading=True
+112 71 177 27	role=staticText label=Phase bearbeiten heading=True
 16 62 44 44	id=BackButton role=button label=Zurück actionable=True
 342 62 44 44	id=med.courses.edit.save role=button label=Speichern actionable=True
 32 136 136 32	text=Beginnt am lines=1
@@ -35,7 +35,7 @@
 44 271 175 35	text=20. Dez. 2025 lines=1
 32 326 338 61	text=Was du in dieser Zeit erfasst hast, bleibt im Verlauf. lines=2
 32 417 174 32	text=Phase löschen lines=1
-132 74 139 20	text=Phase bearbeiten lines=1
+112 71 177 27	text=Phase bearbeiten lines=1
 # germanLight
 32 141 338 34	id=med.courses.edit.startsOn role=other
 32 149 80 18	role=staticText label=Beginnt am

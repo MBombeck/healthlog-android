@@ -11,11 +11,11 @@
 16 128 370 167	id=measurements.list.empty role=other
 48 185 306 35	role=staticText label=Noch keine Messungen heading=True
 41 231 320 48	id=measurements.list.empty.log role=button label=Messwert erfassen actionable=True
-162 74 77 20	role=staticText label=Blutdruck heading=True
+152 71 98 27	role=staticText label=Blutdruck heading=True
 16 62 44 44	id=BackButton role=button label=Zurück actionable=True
 48 185 306 35	text=Noch keine Messungen lines=1
 76 238 250 35	text=Messwert erfassen lines=1
-162 74 77 20	text=Blutdruck lines=1
+152 71 98 27	text=Blutdruck lines=1
 # germanLight
 16 128 370 153	id=measurements.list.empty role=other
 108 185 186 20	role=staticText label=Noch keine Messungen heading=True

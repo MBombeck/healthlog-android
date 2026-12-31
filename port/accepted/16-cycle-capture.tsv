@@ -452,7 +452,7 @@
 16 1742 370 35	role=staticText label=Was gerade passiert heading=True
 32 1801 338 261	role=staticText label=Tag 12, Follikelphase
 32 2078 105 37	id=sources.cycle role=button label=Quellen und Methode actionable=True
-174 74 53 20	role=staticText label=Zyklus heading=True
+167 71 67 27	role=staticText label=Zyklus heading=True
 16 62 44 44	id=BackButton role=button label=Zurück actionable=True
 298 62 44 44	id=cycle.info role=button label=Info zu Zyklus actionable=True
 342 62 44 44	id=cycle.home.advancedSettings role=button label=Einstellungen actionable=True
@@ -525,7 +525,7 @@
 32 3351 185 32	role=button label=Verhütungsmethode value=Nicht erfasst actionable=True
 16 3415 370 30	role=staticText label=Notiz heading=True
 32 3461 338 72	role=textField label=Optional (max. 500 Zeichen) value=Schlecht geschlafen actionable=True
-162 90 79 20	role=staticText label=Zyklustag heading=True
+150 87 101 27	role=staticText label=Zyklustag heading=True
 16 78 44 44	id=hl.sheet.close role=button label=Abbrechen actionable=True
 342 78 44 44	id=hl.sheet.confirm role=button label=Speichern actionable=True
 149 -1925 104 89	text=in 17 Tagen
@@ -642,7 +642,7 @@
 70 1941 222 29	text=Tag 12, Follikelphase lines=1
 32 1990 338 72	text=Die Energie kehrt zurück. Ein frischer Start. lines=2
 58 2082 79 29	text=Quellen lines=1
-174 74 53 20	text=Zyklus lines=1
+167 71 67 27	text=Zyklus lines=1
 16 152 370 30	text=Periode lines=1
 32 198 80 32	text=Datum lines=1
 44 238 176 35	text=30. Nov. 2026 lines=1
@@ -652,17 +652,17 @@
 32 479 70 35	text=Keine lines=1
 16 550 370 30	text=Körperlich lines=1
 32 596 102 32	text=Krämpfe lines=1
-49 641 33 15	text=Keine lines=1
-131 641 5 15	text=1 lines=1
-197 641 8 15	text=2 lines=1
-265 641 8 15	text=3 lines=1
-332 641 8 15	text=4 lines=1
+44 638 44 20	text=Keine lines=1
+130 638 7 20	text=1 lines=1
+196 638 11 20	text=2 lines=1
+264 638 11 20	text=3 lines=1
+331 638 11 20	text=4 lines=1
 32 680 188 32	text=Kopfschmerzen lines=1
-49 725 34 15	text=Keine lines=1
-131 725 5 15	text=1 lines=1
-197 725 8 15	text=2 lines=1
-265 725 8 15	text=3 lines=1
-332 725 8 15	text=4 lines=1
+43 723 45 20	text=Keine lines=1
+130 723 7 20	text=1 lines=1
+196 723 10 20	text=2 lines=1
+264 723 11 20	text=3 lines=1
+331 723 11 20	text=4 lines=1
 32 770 128 32	text=Blähbauch lines=1
 32 830 62 32	text=Akne lines=1
 32 890 167 32	text=Brustspannen lines=1
@@ -710,7 +710,7 @@
 32 3351 157 32	text=Nicht erfasst lines=1
 16 3415 370 30	text=Notiz lines=1
 32 3461 338 72	text=Schlecht geschlafen lines=1
-162 90 79 20	text=Zyklustag lines=1
+150 87 101 27	text=Zyklustag lines=1
 # germanLight
 21 -1148 360 360	role=other label=Zyklus value=in 17 Tagen, Zyklustag 12
 16 -764 370 20	role=staticText label=Vorhersage heading=True

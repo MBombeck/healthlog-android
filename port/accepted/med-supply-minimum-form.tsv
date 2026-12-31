@@ -1,0 +1,392 @@
+# englishDark
+88 -489 73 20	role=staticText label=Lisinopril
+88 -467 41 18	role=staticText label=10 mg
+32 -435 338 18	role=staticText label=Plan, Daily 8:00 AM
+32 -413 338 18	role=staticText label=Last intake, today, 8:05 AM
+32 -391 338 18	role=staticText label=Next intake, tomorrow, 8:00 AM
+32 -361 70 22	role=other label=Active
+16 -307 370 120	id=MedicationDetail.today role=other
+32 -291 338 18	role=staticText label=Today heading=True
+32 -248 338 18	id=MedicationDetail.dose.state role=staticText label=8:00 AM, Taken 8:05 AM
+32 -218 162 15	id=MedicationDetail.today.sentence role=staticText label=No dose is left open today.
+16 -171 370 188	id=med.reminders.section role=other
+32 -155 338 18	role=staticText label=Reminders heading=True
+32 -113 338 58	id=med.reminders.words role=staticText label=Reminder for the dose at 8:00 AM. Current dose 8:00 AM: due from 7:00 AM, overdue from 9:00 AM, missed from 3:00 PM.
+32 -47 338 48	id=med.reminders.adjust role=button label=Adjust actionable=True
+16 41 370 20	role=staticText label=Compliance over 30 days heading=True
+32 85 338 50	role=button label=93%, You missed 2 doses in 30 days. actionable=True
+32 139 60 22	id=sources.medicationCompliance role=button label=Sources and method actionable=True
+16 201 370 20	role=staticText label=Side effects heading=True
+32 237 338 44	id=glp1.sideEffect.add role=button label=Log side effect actionable=True
+16 313 370 20	role=staticText label=History heading=True
+32 349 338 44	role=staticText label=Taken
+32 409 338 44	role=staticText label=Taken late
+32 469 338 44	role=staticText label=Unscheduled
+32 529 338 44	role=staticText label=Missed
+32 589 338 44	role=staticText label=Skipped
+32 649 338 44	id=med.history.showAll role=button label=Show all entries, 7 entries in the period actionable=True
+16 725 315 20	role=staticText label=Supply heading=True
+339 713 47 44	id=medications.detail.inventory.register role=button label=Add actionable=True
+16 753 370 249	id=medications.detail.inventory role=other
+32 761 338 53	role=staticText label=Time to restock
+32 830 338 44	id=medications.detail.inventory.minimum role=button label=Minimum stock (doses), 10 actionable=True
+32 890 338 44	id=medications.detail.inventory.item.box-1 role=button label=In use actionable=True
+32 950 338 44	id=medications.detail.inventory.item.box-2 role=button label=Expired actionable=True
+164 74 73 20	role=staticText label=Lisinopril heading=True
+16 62 44 44	id=BackButton role=button label=Back actionable=True
+342 62 44 44	id=MedicationDetail.menu role=button label=More actionable=True
+40 535 322 44	id=med.inventory.minimum.doses role=other
+211 547 151 20	role=textField label=Minimum stock (doses) value=10 actionable=True
+140 465 121 20	role=staticText label=Minimum stock heading=True
+24 453 44 44	id=hl.sheet.close role=button label=Cancel actionable=True
+334 453 44 44	id=hl.sheet.confirm role=button label=Save actionable=True
+88 -489 73 20	text=Lisinopril lines=1
+88 -467 41 18	text=10 mg lines=1
+32 -435 31 18	text=Plan lines=1
+270 -435 100 18	text=Daily 8:00 AM lines=1
+32 -413 77 18	text=Last intake lines=1
+261 -413 109 18	text=today, 8:05 AM lines=1
+32 -391 80 18	text=Next intake lines=1
+232 -391 138 18	text=tomorrow, 8:00 AM lines=1
+56 -357 37 14	text=Active lines=1
+32 -291 338 18	text=Today lines=1
+32 -248 59 18	text=8:00 AM lines=1
+262 -248 108 18	text=Taken 8:05 AM lines=1
+32 -218 162 15	text=No dose is left open today. lines=1
+32 -155 338 18	text=Reminders lines=1
+32 -113 338 58	text=Reminder for the dose at 8:00 AM. Current dose 8:00 AM: due from 7:00 AM, overdue from 9:00 AM, missed from 3:00 PM. lines=3
+175 -33 51 20	text=Adjust lines=1
+16 41 370 20	text=Compliance over 30 days lines=1
+32 85 61 33	text=93% lines=1
+32 121 180 14	text=You missed 2 doses in 30 days. lines=1
+46 143 46 14	text=Sources lines=1
+16 201 370 20	text=Side effects lines=1
+70 250 105 18	text=Log side effect lines=1
+16 313 370 20	text=History lines=1
+32 354 117 18	text=Nov 30, 8:05 AM lines=1
+32 374 25 14	text=Web lines=1
+312 364 35 14	text=Taken lines=1
+32 414 120 18	text=Nov 29, 11:20 AM lines=1
+32 434 153 14	text=For the 8:00 AM dose, Web lines=1
+288 424 59 14	text=Taken late lines=1
+32 474 116 18	text=Nov 28, 5:00 PM lines=1
+32 494 163 14	text=Was due: 8:00 AM, Reminder lines=1
+311 474 36 18	text=5 mg lines=1
+270 494 77 14	text=Unscheduled lines=1
+32 542 117 18	text=Nov 28, 8:00 AM lines=1
+305 544 42 14	text=Missed lines=1
+32 594 115 18	text=Nov 27, 8:00 AM lines=1
+32 614 25 14	text=Web lines=1
+299 604 48 14	text=Skipped lines=1
+32 654 112 18	text=Show all entries lines=1
+32 674 123 14	text=7 entries in the period lines=1
+16 725 315 20	text=Supply lines=1
+357 726 29 18	text=Add lines=1
+70 761 123 18	text=9 of 30 doses left lines=1
+70 781 187 14	text=Plus 4 units in expired containers lines=1
+50 800 89 14	text=Time to restock lines=1
+70 843 163 18	text=Minimum stock (doses) lines=1
+351 843 19 18	text=10 lines=1
+70 895 79 18	text=9/30 doses lines=1
+70 915 75 14	text=Jun 30, 2027 lines=1
+335 905 35 14	text=In use lines=1
+70 955 80 18	text=4/30 doses lines=1
+70 975 72 14	text=Oct 31, 2026 lines=1
+326 965 44 14	text=Expired lines=1
+164 74 73 20	text=Lisinopril lines=1
+211 547 151 20	text=10 lines=1
+140 465 121 20	text=Minimum stock lines=1
+# germanLargestFont
+32 -1590 119 35	role=staticText label=Lisinopril
+32 -1553 70 32	role=staticText label=10 mg
+32 -1509 338 67	role=staticText label=Plan, Täglich 08:00
+32 -1438 338 67	role=staticText label=Letzte Einnahme, heute, 08:05
+32 -1368 338 67	role=staticText label=Nächste Einnahme, morgen, 08:00
+32 -1289 102 37	role=other label=Aktiv
+16 -1220 370 232	id=MedicationDetail.today role=other
+32 -1204 74 32	role=staticText label=Heute heading=True
+32 -1148 338 67	id=MedicationDetail.dose.state role=staticText label=08:00, Genommen 08:05
+32 -1069 338 64	id=MedicationDetail.today.sentence role=staticText label=Für heute ist keine Dosis mehr offen.
+16 -973 370 285	id=med.reminders.section role=other
+32 -957 166 32	role=staticText label=Erinnerungen heading=True
+32 -900 338 140	id=med.reminders.words role=staticText label=Erinnerung für die Dosis um 08:00. Aktuelle Dosis 08:00: fällig ab 07:00, überfällig ab 09:00, verpasst ab 15:00.
+32 -752 338 48	id=med.reminders.adjust role=button label=Anpassen actionable=True
+16 -664 370 35	role=staticText label=Therapietreue über 30 Tage heading=True
+32 -605 338 107	role=button label=93 %, In 30 Tagen hast du 2 Dosen verpasst. actionable=True
+32 -494 105 37	id=sources.medicationCompliance role=button label=Quellen und Methode actionable=True
+16 -417 370 35	role=staticText label=Nebenwirkungen heading=True
+32 -366 338 83	id=glp1.sideEffect.add role=button label=Nebenwirkung erfassen actionable=True
+16 -251 370 35	role=staticText label=Verlauf heading=True
+32 -201 338 96	role=staticText label=Genommen
+32 -89 338 96	role=staticText label=Verspätet genommen
+32 23 338 162	role=staticText label=Außerplanmäßig
+32 201 338 65	role=staticText label=Verpasst
+32 282 338 96	role=staticText label=Übersprungen
+32 393 338 63	id=med.history.showAll role=button label=Alle Einträge anzeigen, 7 Einträge im Zeitraum actionable=True
+16 488 370 35	role=staticText label=Bestand heading=True
+16 527 370 44	id=medications.detail.inventory.register role=button label=Hinzufügen actionable=True
+16 579 370 602	id=medications.detail.inventory role=other
+32 587 338 166	role=staticText label=Zeit zum Nachfüllen
+32 769 338 105	id=medications.detail.inventory.minimum role=button label=Mindestmenge (Dosen), 10 actionable=True
+32 890 338 134	id=medications.detail.inventory.item.box-1 role=button label=In Gebrauch actionable=True
+32 1040 338 134	id=medications.detail.inventory.item.box-2 role=button label=Abgelaufen actionable=True
+164 74 73 20	role=staticText label=Lisinopril heading=True
+16 62 44 44	id=BackButton role=button label=Zurück actionable=True
+342 62 44 44	id=MedicationDetail.menu role=button label=Mehr actionable=True
+40 535 322 71	id=med.inventory.minimum.doses role=other
+40 571 36 35	role=textField label=Mindestmenge (Dosen) value=10 actionable=True
+142 465 119 20	role=staticText label=Mindestmenge heading=True
+24 453 44 44	id=hl.sheet.close role=button label=Abbrechen actionable=True
+334 453 44 44	id=hl.sheet.confirm role=button label=Speichern actionable=True
+32 -1590 119 35	text=Lisinopril lines=1
+32 -1553 70 32	text=10 mg lines=1
+32 -1509 52 32	text=Plan lines=1
+32 -1475 171 32	text=Täglich 08:00 lines=1
+32 -1438 200 32	text=Letzte Einnahme lines=1
+32 -1404 159 32	text=heute, 08:05 lines=1
+32 -1368 225 32	text=Nächste Einnahme lines=1
+32 -1333 183 32	text=morgen, 08:00 lines=1
+69 -1285 57 29	text=Aktiv lines=1
+32 -1204 74 32	text=Heute lines=1
+32 -1148 72 32	text=08:00 lines=1
+32 -1113 224 32	text=Genommen 08:05 lines=1
+32 -1069 338 64	text=Für heute ist keine Dosis mehr offen. lines=2
+32 -957 166 32	text=Erinnerungen lines=1
+32 -900 338 140	text=Erinnerung für die Dosis um 08:00. Aktuelle Dosis 08:00: fällig ab 07:00, überfällig ab 09:00, verpasst ab 15:00. lines=4
+136 -745 131 35	text=Anpassen lines=1
+16 -664 370 35	text=Therapietreue über 30 Tage lines=1
+32 -605 86 45	text=93 % lines=1
+32 -558 307 61	text=In 30 Tagen hast du 2 Dosen verpasst. lines=2
+58 -490 79 29	text=Quellen lines=1
+16 -417 370 35	text=Nebenwirkungen lines=1
+32 -316 284 32	text=Nebenwirkung erfassen lines=1
+16 -251 370 35	text=Verlauf lines=1
+32 -201 182 32	text=30. Nov., 08:05 lines=1
+32 -166 48 29	text=Web lines=1
+32 -134 125 29	text=Genommen lines=1
+32 -89 168 32	text=29. Nov., 11:20 lines=1
+32 -55 299 29	text=Für die Dosis um 08:00, Web lines=1
+32 -22 230 29	text=Verspätet genommen lines=1
+32 23 173 32	text=28. Nov., 17:00 lines=1
+32 57 338 61	text=Fällig gewesen: 08:00, Erinnerung lines=2
+32 122 63 32	text=5 mg lines=1
+32 156 177 29	text=Außerplanmäßig lines=1
+32 201 182 32	text=28. Nov., 08:00 lines=1
+32 237 94 29	text=Verpasst lines=1
+32 282 177 32	text=27. Nov., 08:00 lines=1
+32 316 48 29	text=Web lines=1
+32 349 153 29	text=Übersprungen lines=1
+32 393 265 32	text=Alle Einträge anzeigen lines=1
+32 428 233 29	text=7 Einträge im Zeitraum lines=1
+16 488 370 35	text=Bestand lines=1
+145 533 142 32	text=Hinzufügen lines=1
+32 625 257 32	text=9 von 30 Dosen übrig lines=1
+32 659 338 61	text=Dazu 4 Einheiten in abgelaufenen Packungen lines=2
+63 724 214 29	text=Zeit zum Nachfüllen lines=1
+32 805 279 32	text=Mindestmenge (Dosen) lines=1
+32 842 35 32	text=10 lines=1
+32 928 141 32	text=9/30 Dosen lines=1
+32 962 143 29	text=30. Juni 2027 lines=1
+32 995 130 29	text=In Gebrauch lines=1
+32 1078 142 32	text=4/30 Dosen lines=1
+32 1112 138 29	text=31. Okt. 2026 lines=1
+32 1145 123 29	text=Abgelaufen lines=1
+164 74 73 20	text=Lisinopril lines=1
+40 571 36 35	text=10 lines=1
+142 465 119 20	text=Mindestmenge lines=1
+# germanLight
+88 -502 73 20	role=staticText label=Lisinopril
+88 -479 41 18	role=staticText label=10 mg
+32 -448 338 18	role=staticText label=Plan, Täglich 08:00
+32 -426 338 18	role=staticText label=Letzte Einnahme, heute, 08:05
+32 -404 338 18	role=staticText label=Nächste Einnahme, morgen, 08:00
+32 -374 63 22	role=other label=Aktiv
+16 -319 370 120	id=MedicationDetail.today role=other
+32 -303 338 18	role=staticText label=Heute heading=True
+32 -261 338 18	id=MedicationDetail.dose.state role=staticText label=08:00, Genommen 08:05
+32 -231 221 15	id=MedicationDetail.today.sentence role=staticText label=Für heute ist keine Dosis mehr offen.
+16 -184 370 188	id=med.reminders.section role=other
+32 -168 338 18	role=staticText label=Erinnerungen heading=True
+32 -125 338 58	id=med.reminders.words role=staticText label=Erinnerung für die Dosis um 08:00. Aktuelle Dosis 08:00: fällig ab 07:00, überfällig ab 09:00, verpasst ab 15:00.
+32 -59 338 48	id=med.reminders.adjust role=button label=Anpassen actionable=True
+16 29 370 20	role=staticText label=Therapietreue über 30 Tage heading=True
+32 73 338 50	role=button label=93 %, In 30 Tagen hast du 2 Dosen verpasst. actionable=True
+32 126 57 22	id=sources.medicationCompliance role=button label=Quellen und Methode actionable=True
+16 189 370 20	role=staticText label=Nebenwirkungen heading=True
+32 225 338 44	id=glp1.sideEffect.add role=button label=Nebenwirkung erfassen actionable=True
+16 301 370 20	role=staticText label=Verlauf heading=True
+32 337 338 44	role=staticText label=Genommen
+32 397 338 50	role=staticText label=Verspätet genommen
+32 463 338 50	role=staticText label=Außerplanmäßig
+32 529 338 44	role=staticText label=Verpasst
+32 589 338 44	role=staticText label=Übersprungen
+32 649 338 44	id=med.history.showAll role=button label=Alle Einträge anzeigen, 7 Einträge im Zeitraum actionable=True
+16 725 260 20	role=staticText label=Bestand heading=True
+284 713 102 44	id=medications.detail.inventory.register role=button label=Hinzufügen actionable=True
+16 753 370 249	id=medications.detail.inventory role=other
+32 761 338 53	role=staticText label=Zeit zum Nachfüllen
+32 830 338 44	id=medications.detail.inventory.minimum role=button label=Mindestmenge (Dosen), 10 actionable=True
+32 890 338 44	id=medications.detail.inventory.item.box-1 role=button label=In Gebrauch actionable=True
+32 950 338 44	id=medications.detail.inventory.item.box-2 role=button label=Abgelaufen actionable=True
+164 74 73 20	role=staticText label=Lisinopril heading=True
+16 62 44 44	id=BackButton role=button label=Zurück actionable=True
+342 62 44 44	id=MedicationDetail.menu role=button label=Mehr actionable=True
+40 535 322 44	id=med.inventory.minimum.doses role=other
+212 547 150 20	role=textField label=Mindestmenge (Dosen) value=10 actionable=True
+142 465 119 20	role=staticText label=Mindestmenge heading=True
+24 453 44 44	id=hl.sheet.close role=button label=Abbrechen actionable=True
+334 453 44 44	id=hl.sheet.confirm role=button label=Speichern actionable=True
+88 -502 73 20	text=Lisinopril lines=1
+88 -479 41 18	text=10 mg lines=1
+32 -448 31 18	text=Plan lines=1
+271 -448 99 18	text=Täglich 08:00 lines=1
+32 -426 117 18	text=Letzte Einnahme lines=1
+277 -426 93 18	text=heute, 08:05 lines=1
+32 -404 131 18	text=Nächste Einnahme lines=1
+263 -404 107 18	text=morgen, 08:00 lines=1
+56 -370 30 14	text=Aktiv lines=1
+32 -303 338 18	text=Heute lines=1
+32 -261 42 18	text=08:00 lines=1
+240 -261 130 18	text=Genommen 08:05 lines=1
+32 -231 221 15	text=Für heute ist keine Dosis mehr offen. lines=1
+32 -168 338 18	text=Erinnerungen lines=1
+32 -125 338 58	text=Erinnerung für die Dosis um 08:00. Aktuelle Dosis 08:00: fällig ab 07:00, überfällig ab 09:00, verpasst ab 15:00. lines=3
+161 -45 80 20	text=Anpassen lines=1
+16 29 370 20	text=Therapietreue über 30 Tage lines=1
+32 73 64 33	text=93 % lines=1
+32 108 219 14	text=In 30 Tagen hast du 2 Dosen verpasst. lines=1
+46 130 43 14	text=Quellen lines=1
+16 189 370 20	text=Nebenwirkungen lines=1
+70 238 169 18	text=Nebenwirkung erfassen lines=1
+16 301 370 20	text=Verlauf lines=1
+32 342 108 18	text=30. Nov., 08:05 lines=1
+32 362 25 14	text=Web lines=1
+281 352 66 14	text=Genommen lines=1
+32 397 102 18	text=29. Nov., 11:20 lines=1
+32 417 159 30	text=Für die Dosis um 08:00, Web lines=2
+223 415 124 14	text=Verspätet genommen lines=1
+32 463 104 18	text=28. Nov., 17:00 lines=1
+32 483 187 30	text=Fällig gewesen: 08:00, Erinnerung lines=2
+311 471 36 18	text=5 mg lines=1
+251 491 96 14	text=Außerplanmäßig lines=1
+32 542 109 18	text=28. Nov., 08:00 lines=1
+295 544 52 14	text=Verpasst lines=1
+32 594 106 18	text=27. Nov., 08:00 lines=1
+32 614 25 14	text=Web lines=1
+264 604 83 14	text=Übersprungen lines=1
+32 654 157 18	text=Alle Einträge anzeigen lines=1
+32 674 127 14	text=7 Einträge im Zeitraum lines=1
+16 725 260 20	text=Bestand lines=1
+302 726 84 18	text=Hinzufügen lines=1
+70 761 151 18	text=9 von 30 Dosen übrig lines=1
+70 781 256 14	text=Dazu 4 Einheiten in abgelaufenen Packungen lines=1
+50 800 115 14	text=Zeit zum Nachfüllen lines=1
+70 843 164 18	text=Mindestmenge (Dosen) lines=1
+351 843 19 18	text=10 lines=1
+70 895 82 18	text=9/30 Dosen lines=1
+70 915 78 14	text=30. Juni 2027 lines=1
+300 905 70 14	text=In Gebrauch lines=1
+70 955 82 18	text=4/30 Dosen lines=1
+70 975 75 14	text=31. Okt. 2026 lines=1
+303 965 67 14	text=Abgelaufen lines=1
+164 74 73 20	text=Lisinopril lines=1
+212 547 150 20	text=10 lines=1
+142 465 119 20	text=Mindestmenge lines=1
+# koreanLight
+88 -562 73 20	role=staticText label=Lisinopril
+88 -539 41 18	role=staticText label=10 mg
+32 -508 338 22	role=staticText label=계획, 매일 오전 8:00
+32 -482 338 22	role=staticText label=마지막 복용, 오늘, 오전 8:05
+32 -456 338 22	role=staticText label=다음 복용, 내일, 오전 8:00
+32 -422 55 26	role=other label=활성
+16 -364 370 131	id=MedicationDetail.today role=other
+32 -348 338 22	role=staticText label=오늘 heading=True
+32 -301 338 22	id=MedicationDetail.dose.state role=staticText label=오전 8:00, 복용함 오전 8:05
+32 -267 136 19	id=MedicationDetail.today.sentence role=staticText label=오늘 남은 용량이 없어요.
+16 -216 370 196	id=med.reminders.section role=other
+32 -200 338 22	role=staticText label=알림 heading=True
+32 -154 338 62	id=med.reminders.words role=staticText label=오전 8:00 복용 알림이 와요. 현재 복용 오전 8:00: 오전 7:00부터 복용 시간, 오전 9:00부터 시간 지남, 오후 3:00부터 놓침.
+32 -84 338 48	id=med.reminders.adjust role=button label=조정 actionable=True
+16 4 370 25	role=staticText label=30일 복약 순응도 heading=True
+32 53 338 53	role=button label=93%, 30일 동안 2회 놓쳤어요. actionable=True
+32 110 36 26	id=sources.medicationCompliance role=button label=출처 및 방법 actionable=True
+16 176 370 25	role=staticText label=부작용 heading=True
+32 217 338 44	id=glp1.sideEffect.add role=button label=부작용 기록 actionable=True
+16 293 370 25	role=staticText label=기록 heading=True
+32 333 338 44	role=staticText label=복용함
+32 393 338 44	role=staticText label=늦게 복용함
+32 453 338 44	role=staticText label=일정 외
+32 513 338 44	role=staticText label=놓침
+32 573 338 44	role=staticText label=건너뜀
+32 633 338 44	id=med.history.showAll role=button label=모든 기록 보기, 기간 내 기록 7개 actionable=True
+16 709 316 25	role=staticText label=재고 heading=True
+340 700 46 44	id=medications.detail.inventory.register role=button label=추가 actionable=True
+16 742 370 260	id=medications.detail.inventory role=other
+32 750 338 64	role=staticText label=보충할 때예요
+32 830 338 44	id=medications.detail.inventory.minimum role=button label=최소 재고 (회분), 10 actionable=True
+32 890 338 44	id=medications.detail.inventory.item.box-1 role=button label=사용 중 actionable=True
+32 950 338 44	id=medications.detail.inventory.item.box-2 role=button label=만료됨 actionable=True
+164 74 73 20	role=staticText label=Lisinopril heading=True
+16 62 44 44	id=BackButton role=button label=뒤로 actionable=True
+342 62 44 44	id=MedicationDetail.menu role=button label=더 보기 actionable=True
+40 535 322 44	id=med.inventory.minimum.doses role=other
+150 547 212 20	role=textField label=최소 재고 (회분) value=10 actionable=True
+167 462 67 25	role=staticText label=최소 재고 heading=True
+24 453 44 44	id=hl.sheet.close role=button label=취소 actionable=True
+334 453 44 44	id=hl.sheet.confirm role=button label=저장 actionable=True
+88 -562 73 20	text=Lisinopril lines=1
+88 -539 41 18	text=10 mg lines=1
+32 -508 28 22	text=계획 lines=1
+273 -508 97 22	text=매일 오전 8:00 lines=1
+32 -482 73 22	text=마지막 복용 lines=1
+269 -482 101 22	text=오늘, 오전 8:05 lines=1
+32 -456 59 22	text=다음 복용 lines=1
+269 -456 101 22	text=내일, 오전 8:00 lines=1
+56 -418 23 18	text=활성 lines=1
+32 -348 338 22	text=오늘 lines=1
+32 -301 64 22	text=오전 8:00 lines=1
+259 -301 111 22	text=복용함 오전 8:05 lines=1
+32 -267 136 19	text=오늘 남은 용량이 없어요. lines=1
+32 -200 338 22	text=알림 lines=1
+32 -154 338 62	text=오전 8:00 복용 알림이 와요. 현재 복용 오전 8:00: 오전 7:00부터 복용 시간, 오전 9:00부터 시간 지남, 오후 3:00부터 놓침. lines=3
+185 -72 32 25	text=조정 lines=1
+16 4 370 25	text=30일 복약 순응도 lines=1
+32 53 61 33	text=93% lines=1
+32 88 127 18	text=30일 동안 2회 놓쳤어요. lines=1
+46 114 23 18	text=출처 lines=1
+16 176 370 25	text=부작용 lines=1
+70 228 73 22	text=부작용 기록 lines=1
+16 293 370 25	text=기록 lines=1
+32 334 134 22	text=11월 30일, 오전 8:05 lines=1
+32 358 11 18	text=웹 lines=1
+313 346 34 18	text=복용함 lines=1
+32 394 137 22	text=11월 29일, 오전 11:20 lines=1
+32 418 107 18	text=오전 8:00 복용분, 웹 lines=1
+287 406 60 18	text=늦게 복용함 lines=1
+32 454 134 22	text=11월 28일, 오후 5:00 lines=1
+32 478 136 18	text=원래 예정: 오전 8:00, 알림 lines=1
+311 456 36 18	text=5 mg lines=1
+310 476 37 18	text=일정 외 lines=1
+32 524 134 22	text=11월 28일, 오전 8:00 lines=1
+324 526 23 18	text=놓침 lines=1
+32 574 134 22	text=11월 27일, 오전 8:00 lines=1
+32 598 11 18	text=웹 lines=1
+313 586 34 18	text=건너뜀 lines=1
+32 634 91 22	text=모든 기록 보기 lines=1
+32 658 85 18	text=기간 내 기록 7개 lines=1
+16 709 316 25	text=재고 lines=1
+358 711 28 22	text=추가 lines=1
+70 750 136 22	text=30회분 중 9회분 남음 lines=1
+70 774 182 18	text=그 외 유효기간이 지난 용기에 4단위 lines=1
+50 796 71 18	text=보충할 때예요 lines=1
+70 841 102 22	text=최소 재고 (회분) lines=1
+351 843 19 18	text=10 lines=1
+70 891 61 22	text=9/30회분 lines=1
+70 915 92 18	text=2027년 6월 30일 lines=1
+333 903 37 18	text=사용 중 lines=1
+70 951 61 22	text=4/30회분 lines=1
+70 975 95 18	text=2026년 10월 31일 lines=1
+336 963 34 18	text=만료됨 lines=1
+164 74 73 20	text=Lisinopril lines=1
+150 547 212 20	text=10 lines=1
+167 462 67 25	text=최소 재고 lines=1

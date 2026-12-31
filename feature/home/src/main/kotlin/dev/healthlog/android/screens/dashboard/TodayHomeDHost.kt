@@ -108,13 +108,12 @@ private suspend fun snooze(medicationId: String, store: MedicationsStore): Boole
 @Composable
 fun TodayScoreRowHost(container: AppContainer, doors: DashboardDoors, modifier: Modifier = Modifier) {
     val store = container.overview.dailyDigestStore
-    val digest = store.digest
-    when {
-        // The health score and the scores of the night come from two reads. The row waits for both, so it stands whole at once.
-        !store.hasLoadedOnce || digest == null && store.isLoading -> TodayScoreRowSkeleton(modifier)
-        digest == null && store.error != null -> TodayHeroHost.RetryCard(modifier) { Task { store.refresh() } }
-        else -> TodayTimedScoreRow(
-            TodayScoreRowPresentation.tiles(digest = digest, morning = store.morning, isModuleEnabled = { container.moduleGate.isEnabled(it) }),
+    // The health score and the scores of the night come from two reads. The row waits for both, so it stands whole at once.
+    when (TodayFirstRead.of(store, isOnline = container.backendAvailability.isOnline)) {
+        TodayFirstRead.waits -> TodayScoreRowSkeleton(modifier)
+        TodayFirstRead.failed -> TodayHeroHost.RetryCard(modifier, isLoading = store.isLoading && container.backendAvailability.isOnline) { Task { store.refresh() } }
+        TodayFirstRead.here -> TodayTimedScoreRow(
+            TodayScoreRowPresentation.tiles(digest = store.digest, morning = store.morning, isModuleEnabled = { container.moduleGate.isEnabled(it) }),
             store, container.overview.dashboardLayoutStore,
             onOpen = { TodayScoreDetail.open(it.id, container, doors) },
             modifier = modifier,
@@ -137,7 +136,8 @@ fun TodayHomeDReads(container: AppContainer) {
     val isOn = TodayHomeD.isOn(featureKeys = ServerFeatureKeys.storedValue())
     val reads = TodayHomeDReads.readsDigest(isOn = isOn, topCardVisible = container.overview.dashboardLayoutStore.todayCardVisible)
     val lifecycle = LocalLifecycleOwner.current.lifecycle
-    LaunchedEffect(reads, lifecycle) {
+    // A new look when the connection comes back. A read that still waits for the one that is gone ends with it.
+    LaunchedEffect(reads, lifecycle, container.backendAvailability.isOnline) {
         if (!reads) return@LaunchedEffect
         // Midnight while the page is open: the store looks at the day of the profile itself.
         lifecycle.repeatOnLifecycle(Lifecycle.State.STARTED) {

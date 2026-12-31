@@ -52,9 +52,9 @@ internal suspend fun OutboxReplayService.settleOwnDose(op: OutboxQueue.Operation
     }
 }
 
-/** Rows whose key stayed on the old phone. */
-internal suspend fun OutboxReplayService.reportUnreadableRows() {
-    val user = currentUserProvider() ?: return
+/** Rows whose key stayed on the old phone, and doses that lay in a broken file. */
+internal suspend fun OutboxReplayService.reportUnreadableRows() = withContext(isolation) {
+    val user = currentUserProvider() ?: return@withContext
     for (row in tryOrNull { outbox.takeUnreadableDiscards(ownedBy = user) }.orEmpty()) {
         publishDiscard(OutboxDiscardNotice(row.kindRaw, OutboxDiscardNotice.Reason.payloadUnreadable))
     }

@@ -18,14 +18,14 @@
 32 297 338 44	id=settings.mcp.reveal.copy role=button label=Token kopieren actionable=True
 32 389 99 32	role=staticText label=Läuft ab heading=True
 32 445 138 32	role=staticText label=1. Jan. 2027
-131 90 141 20	role=staticText label=Dein neues Token heading=True
+112 87 178 27	role=staticText label=Dein neues Token heading=True
 16 78 44 44	id=hl.sheet.close role=button label=Schließen actionable=True
 32 160 238 32	text=Nur einmal sichtbar lines=1
 32 217 338 64	text=example-​only-​shown-​once lines=2
 32 303 182 32	text=Token kopieren lines=1
 32 389 99 32	text=Läuft ab lines=1
 32 445 138 32	text=1. Jan. 2027 lines=1
-131 90 141 20	text=Dein neues Token lines=1
+112 87 178 27	text=Dein neues Token lines=1
 # germanLight
 32 160 338 18	role=staticText label=Nur einmal sichtbar heading=True
 32 202 338 15	id=settings.mcp.reveal.token role=staticText label=example-only-shown-once

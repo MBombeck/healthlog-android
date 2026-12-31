@@ -1,24 +1,25 @@
 package dev.healthlog.android.screens
 
 import androidx.compose.runtime.Composable
-import androidx.compose.ui.test.hasScrollToNodeAction
-import androidx.compose.ui.test.hasTestTag
-import androidx.compose.ui.test.hasText
 import androidx.compose.ui.semantics.SemanticsProperties
 import androidx.compose.ui.test.ComposeTimeoutException
 import androidx.compose.ui.test.SemanticsMatcher
+import androidx.compose.ui.test.hasScrollToNodeAction
+import androidx.compose.ui.test.hasTestTag
+import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.junit4.ComposeContentTestRule
 import androidx.compose.ui.test.onAllNodesWithTag
 import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performScrollTo
+import androidx.compose.ui.unit.IntSize
 import dev.healthlog.android.testing.capture.CaptureVariant
 import dev.healthlog.android.testing.capture.ScreenCapture
 import dev.healthlog.android.testing.capture.settle
 import org.junit.After
 
 /** A capture with a [HomeWorld] behind it. */
-abstract class HomeCapture(variant: CaptureVariant) : ScreenCapture(variant) {
+abstract class HomeCapture(variant: CaptureVariant, size: IntSize = IntSize(CaptureVariant.WIDTH, CaptureVariant.HEIGHT)) : ScreenCapture(variant, size = size) {
     private var world: HomeWorld? = null
 
     @After

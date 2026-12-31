@@ -35,7 +35,7 @@
 16 807 370 59	id=coach.composer role=other
 32 819 302 35	id=coach.composer.field role=textField label=Frag mich etwas … actionable=True
 338 818 44 44	id=coach.composer.mic role=button label=Frage diktieren actionable=True
-139 90 125 20	role=staticText label=Frag den Coach heading=True
+121 87 160 27	role=staticText label=Frag den Coach heading=True
 16 78 44 44	id=hl.sheet.close role=button label=Schließen actionable=True
 322 78 64 44	role=button label=Coach-Optionen actionable=True
 54 152 320 35	text=Wie habe ich geschlafen? lines=1
@@ -47,7 +47,7 @@
 133 611 136 35	text=Verwerfen lines=1
 32 819 302 35	lines=1
 32 819 302 35	text=Frag mich etwas … lines=1
-139 90 125 20	text=Frag den Coach lines=1
+121 87 160 27	text=Frag den Coach lines=1
 # germanLight
 16 144 370 36	role=other label=Du: Wie habe ich geschlafen?
 16 192 370 80	role=other label=Coach: You slept 7 h 10 min on average over the last 30 days, a little more than in the month before.

@@ -31,7 +31,7 @@
 40 645 322 44	id=settings.heroItems.tension_window role=button label=Anspannungsphasen actionable=True
 40 705 322 68	id=settings.heroItems.same_time_baseline role=button label=Aktivität zur gleichen Tageszeit actionable=True
 24 805 354 61	id=settings.heroItems.emptyNote role=staticText label=Ohne Auswahl zeigt das Dashboard gar keine Highlights.
-161 198 81 20	role=staticText label=Highlights heading=True
+150 195 103 27	role=staticText label=Highlights heading=True
 24 187 44 44	id=hl.sheet.close role=button label=Abbrechen actionable=True
 334 187 44 44	id=hl.sheet.confirm role=button label=Speichern actionable=True
 92 267 213 32	text=Coach-Check-ins lines=1
@@ -43,7 +43,7 @@
 92 651 253 32	text=Anspannungsphasen lines=1
 92 705 270 68	text=Aktivität zur gleichen Tageszeit lines=2
 24 805 354 61	text=Ohne Auswahl zeigt das Dashboard gar keine Highlights. lines=2
-161 198 81 20	text=Highlights lines=1
+150 195 103 27	text=Highlights lines=1
 # germanLight
 40 356 322 44	id=settings.heroItems.coach_checkin role=button label=Coach-Check-ins actionable=True
 40 416 322 44	id=settings.heroItems.dose_window role=button label=Medikamentendosen actionable=True

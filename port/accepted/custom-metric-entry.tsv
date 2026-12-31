@@ -36,7 +36,7 @@
 235 393 93 43	role=button label=18:00 actionable=True
 16 468 370 30	role=staticText label=Notiz heading=True
 32 514 338 72	id=customMetric.entry.note role=textField label=Notiz (optional) value=linke Hand verbunden actionable=True
-152 90 98 20	role=staticText label=Wert ändern heading=True
+138 87 126 27	role=staticText label=Wert ändern heading=True
 16 78 44 44	id=hl.sheet.close role=button label=Abbrechen actionable=True
 342 78 44 44	id=hl.sheet.confirm role=button label=Speichern actionable=True
 16 152 370 30	text=Wert lines=1
@@ -49,7 +49,7 @@
 247 397 69 35	text=18:00 lines=1
 16 468 370 30	text=Notiz lines=1
 32 514 338 72	text=linke Hand verbunden lines=1
-152 90 98 20	text=Wert ändern lines=1
+138 87 126 27	text=Wert ändern lines=1
 # germanLight
 16 152 370 15	role=staticText label=Wert heading=True
 32 195 313 20	id=customMetric.entry.value role=textField label=Wert value=46,2 actionable=True

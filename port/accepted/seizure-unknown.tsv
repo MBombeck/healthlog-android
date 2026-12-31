@@ -10,10 +10,10 @@
 0 0 402 874	id=seizures.detail role=other
 16 343 370 113	id=seizures.detail.notFound role=other
 61 405 280 35	role=staticText label=Anfall nicht gefunden heading=True
-178 74 46 20	role=staticText label=Anfall heading=True
+172 71 58 27	role=staticText label=Anfall heading=True
 16 62 44 44	id=BackButton role=button label=Zurück actionable=True
 61 405 280 35	text=Anfall nicht gefunden lines=1
-178 74 46 20	text=Anfall lines=1
+172 71 58 27	text=Anfall lines=1
 # germanLight
 0 0 402 874	id=seizures.detail role=other
 16 350 370 98	id=seizures.detail.notFound role=other

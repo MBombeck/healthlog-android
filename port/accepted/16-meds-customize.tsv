@@ -138,7 +138,7 @@
 326 554 44 44	id=medications.layout.handle.ibu role=other
 32 634 286 100	role=staticText label=Vitamin D3 actions=['Nach oben', 'Nach unten']
 326 662 44 44	id=medications.layout.handle.vit role=other
-161 90 80 20	role=staticText label=Anpassen heading=True
+150 87 101 27	role=staticText label=Anpassen heading=True
 16 78 44 44	id=hl.sheet.close role=button label=Schließen actionable=True
 16 74 259 49	text=Medikamente
 16 74 259 49	text=Medikamente lines=1
@@ -208,7 +208,7 @@
 32 597 83 29	text=400 mg lines=1
 32 671 133 32	text=Vitamin D3 lines=1
 32 705 78 29	text=1000 IE lines=1
-161 90 80 20	text=Anpassen lines=1
+150 87 101 27	text=Anpassen lines=1
 # germanLight
 16 74 214 41	role=staticText label=Medikamente heading=True
 298 74 44 44	id=medications.header.customizeButton role=button label=Anpassen actionable=True

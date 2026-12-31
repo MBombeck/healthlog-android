@@ -13,13 +13,13 @@
 16 144 370 153	role=staticText label=Hi! Was möchtest du heute wissen? heading=True
 32 329 274 32	role=staticText label=Coach nicht verfügbar heading=True
 32 385 338 68	role=staticText label=Der Coach ist auf deinem Server ausgeschaltet.
-139 90 125 20	role=staticText label=Frag den Coach heading=True
+121 87 160 27	role=staticText label=Frag den Coach heading=True
 16 78 44 44	id=hl.sheet.close role=button label=Schließen actionable=True
 322 78 64 44	role=button label=Coach-Optionen actionable=True
 32 208 338 72	text=Hi! Was möchtest du heute wissen? lines=2
 32 329 274 32	text=Coach nicht verfügbar lines=1
 32 385 338 68	text=Der Coach ist auf deinem Server ausgeschaltet. lines=2
-139 90 125 20	text=Frag den Coach lines=1
+121 87 160 27	text=Frag den Coach lines=1
 # germanLight
 16 144 370 101	role=staticText label=Hi! Was möchtest du heute wissen? heading=True
 32 277 338 18	role=staticText label=Coach nicht verfügbar heading=True

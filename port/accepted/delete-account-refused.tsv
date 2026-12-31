@@ -18,14 +18,14 @@
 16 290 370 48	id=deleteAccount.deleteButton role=button label=Konto endgültig löschen actionable=True
 16 346 370 48	role=button label=Zurück actionable=True
 16 410 370 61	role=other label=Fehler: Löschen fehlgeschlagen: refused
-84 90 233 20	role=staticText label=Konto unwiderruflich löschen heading=True
+68 88 266 24	role=staticText label=Konto unwiderruflich löschen heading=True
 16 78 44 44	id=hl.sheet.close role=button label=Schließen actionable=True
 16 144 370 72	text=Tippe LÖSCHEN um zu bestätigen. lines=2
 16 232 370 42	text=LÖSCHEN lines=1
 42 297 318 35	text=Konto endgültig löschen lines=1
 155 353 93 35	text=Zurück lines=1
 53 410 333 61	text=Löschen fehlgeschlagen: refused lines=2
-84 90 233 20	text=Konto unwiderruflich löschen lines=1
+68 88 266 24	text=Konto unwiderruflich löschen lines=1
 # germanLight
 16 144 265 20	role=staticText label=Tippe LÖSCHEN um zu bestätigen.
 16 180 370 34	id=deleteAccount.confirmField role=textField label=LÖSCHEN value=LÖSCHEN actionable=True

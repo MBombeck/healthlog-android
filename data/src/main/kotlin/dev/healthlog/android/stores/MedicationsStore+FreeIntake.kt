@@ -10,7 +10,6 @@ import dev.healthlog.android.repositories.IntakeAnsweredSlot
 import dev.healthlog.android.repositories.IntakeWriteRefusal
 import dev.healthlog.android.repositories.MedicationAlreadyTaken
 import dev.healthlog.android.repositories.logIntakeReturningSlot
-import dev.healthlog.android.repositories.waitingExtraTakes
 import dev.healthlog.android.stores.MedicationsStore.WriteOutcome
 import dev.healthlog.android.util.Calendar
 import dev.healthlog.android.util.HLClock
@@ -61,15 +60,8 @@ suspend fun MedicationsStore.logIntakeFree(
         // The lists still show the slot as open.
         if (already != null) readTodayAfterRefusal()
         if (!err.shouldPersistToOutbox) return WriteOutcome.Failed(err)
-        noteWaitingExtraTakes()
         WriteOutcome.Queued
     }
-}
-
-/** From the outbox itself, so an app that was closed meanwhile knows them too. One that was sent since still counts. */
-internal suspend fun MedicationsStore.noteWaitingExtraTakes() {
-    val waiting = repo.waitingExtraTakes()
-    contract.waitingExtraTakes = (contract.waitingExtraTakes + waiting).distinct()
 }
 
 /** The open slots of a day and of the hours beside it. Null when the server could not be asked: that says nothing about the day. */

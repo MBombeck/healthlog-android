@@ -196,15 +196,26 @@ class DoseReminders(
         private val heardAt: Instant? = state.resolvedAt
         private val own = ledger.entries(recordedAfter = state.resolvedAt)
         private val reopened = ledger.reopenings().filter { it.speaks(after = state.resolvedAt) }
-        val medications: List<Medication> = DoseAlarmPlan.applyingOwnTakes(state.medications, own)
+        val medications: List<Medication> =
+            DoseAlarmPlan.applyingOwnTakes(state.medications, own + ledger.extraTakes(recordedAfter = state.resolvedAt), accountTimeZone, HLClock.now())
+
+        /** The doses a plan counted from the last one has moved on from. */
+        private val passed = state.medications.zip(medications) { old, new -> old.nextDueAt?.takeIf { it != new.nextDueAt }?.let { ResolvedSlot(old.id, it) } }.filterNotNull()
         val resolved: List<ResolvedSlot> =
-            (state.resolved + state.resolvedBeyondToday).filter { slot -> reopened.none { it.isSameSlot(slot.medicationId, slot.scheduledAt) } } + own.map { ResolvedSlot(it.medicationId, it.slotAt) }
+            (state.resolved + state.resolvedBeyondToday).filter { slot -> reopened.none { it.isSameSlot(slot.medicationId, slot.scheduledAt) } } + own.map { ResolvedSlot(it.medicationId, it.slotAt) } + passed
 
         /** Null: the medication is gone, or reminds of nothing any more. */
         fun medication(alarm: DoseAlarm): Medication? =
             medications.firstOrNull { it.id == alarm.medicationId && MedicationReminderDeliveryPolicy.plansLocalReminder(it) }
 
-        fun isSettled(alarm: DoseAlarm): Boolean = DoseAlarmPlan.isResolved(alarm, resolved, HLClock.deviceZone(), accountTimeZone)
+        fun isSettled(alarm: DoseAlarm): Boolean = DoseAlarmPlan.isResolved(alarm, resolved, HLClock.deviceZone(), accountTimeZone) || isLeftBehind(alarm)
+
+        /** Answered elsewhere on another row, which names no slot. */
+        private fun isLeftBehind(alarm: DoseAlarm): Boolean {
+            val slot = alarm.slot ?: alarm.occurrence
+            return reopened.none { it.isSameSlot(alarm.medicationId, slot) } &&
+                medications.any { it.id == alarm.medicationId && MedicationNextDose.isLeftBehind(slot, it) }
+        }
 
         /** The server was read after [at] and names this dose as the one that is open. */
         fun isNamedSince(at: Instant, alarm: DoseAlarm): Boolean {

@@ -189,6 +189,7 @@ class DashboardScreenCapture(variant: CaptureVariant) : HomeCapture(variant) {
     @Test
     fun tileRow() = page("dashboard-tile-row", HomeWorld(HomeWorld.Mode.morning, isFull = true).apply { layout = layout.replace("\"tilesExpanded\":true", "\"tilesExpanded\":false") }) {
         waitForTag("dashboard.tiles.allValues")
+        settle()
         onNodeWithTag("dashboard.tiles.allValues").performScrollTo()
     }
 

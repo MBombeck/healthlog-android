@@ -27,6 +27,8 @@ import dev.healthlog.android.stores.SyncAttention
 import dev.healthlog.android.stores.SyncSlotGlyph
 import dev.healthlog.android.testing.capture.CaptureVariant
 import dev.healthlog.android.testing.capture.settle
+import dev.healthlog.android.util.HLClock
+import dev.healthlog.android.util.Task
 import dev.healthlog.android.util.UserDefaults
 import dev.healthlog.android.util.localized
 import dev.healthlog.android.widgetshared.MedicationCapabilities
@@ -84,6 +86,20 @@ class DashboardScreenCapture(variant: CaptureVariant) : HomeCapture(variant) {
         world.goOffline()
         runBlocking { world.container.overview.dashboardStore.refresh(force = true) }
         settle()
+    }
+
+    /** Opened in the morning without a connection: the tiles of yesterday with their time, and no doses. */
+    @Test
+    fun offlineStart() = page("dashboard-offline-start", HomeWorld(HomeWorld.Mode.older, isFull = true).apply { layout = layout.replace("\"todayCardVisible\":true", "\"todayCardVisible\":false").replace("\"widgets\":[", "\"widgets\":[$DOSES_TILE,") }) { world ->
+        waitForTag("dashboard.complianceRing.tap")
+        world.goOffline()
+        HLClock.hold(HLClock.now().plusSeconds(21 * 3600), HLClock.zone())
+        // The request itself goes on waiting for a network.
+        Task { world.container.overview.dashboardStore.refresh() }
+        waitForTag("metric.storedState")
+        settle()
+        assertEquals("yesterday's doses", 0, onAllNodesWithTag("dashboard.complianceRing.tap").fetchSemanticsNodes().size)
+        onNodeWithTag("metric.storedState").performScrollTo()
     }
 
     /** More to do than the card shows at once. */

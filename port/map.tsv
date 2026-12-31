@@ -103,16 +103,16 @@ HealthLog/App/StandaloneRetirement.swift	e60c49d4c94b4759	1.8.0		dropped	app		th
 HealthLog/App/WeekStartCalendarModifier.swift	9b509c42810628d4	1.8.0	app/src/main/kotlin/dev/healthlog/android/app/WeekStartCalendarModifier.kt	ported	app		
 HealthLog/Cache/BerlinDayKey.swift	d2403d9415764918	1.8.0	core/src/main/kotlin/dev/healthlog/android/cache/BerlinDayKey.kt	ported	core		the caller names the account zone, no default
 HealthLog/Cache/CacheInvalidator.swift	06ef7f339770b283	1.8.0	data/src/main/kotlin/dev/healthlog/android/cache/CacheInvalidator.kt	ported	data		
-HealthLog/Cache/CacheKey.swift	b77ac92a97cd9b2e	1.8.0	core/src/main/kotlin/dev/healthlog/android/cache/CacheKey.kt	ported	core		
-HealthLog/Cache/CachedSnapshot.swift	5d0483658efdac5e	1.8.0	core/src/main/kotlin/dev/healthlog/android/cache/EmptyCacheAnswer.kt,data/src/main/kotlin/dev/healthlog/android/cache/CachedSnapshot.kt	adapter	data		SwiftData becomes Room
+HealthLog/Cache/CacheKey.swift	e1122350e856f327	1.8.0	core/src/main/kotlin/dev/healthlog/android/cache/CacheKey.kt	ported	core		
+HealthLog/Cache/CachedSnapshot.swift	a22e86b91e3faed0	1.8.0	core/src/main/kotlin/dev/healthlog/android/cache/EmptyCacheAnswer.kt,data/src/main/kotlin/dev/healthlog/android/cache/CachedSnapshot.kt	adapter	data		SwiftData becomes Room
 HealthLog/Cache/MeasurementRecentLimits.swift	06ef292ba1359eae	1.8.0	data/src/main/kotlin/dev/healthlog/android/cache/MeasurementRecentLimits.kt	ported	data		
 HealthLog/Cache/MeasurementSeriesWindows.swift	d7f7a4074774fb19	1.8.0	data/src/main/kotlin/dev/healthlog/android/cache/MeasurementSeriesWindows.kt	ported	data		
 HealthLog/Cache/MedicationDayKey.swift	4e4c7902c02df4bf	1.8.0	core/src/main/kotlin/dev/healthlog/android/cache/MedicationDayKey.kt	ported	core		
-HealthLog/Cache/SWRCache.swift	376ffc89b4596580	1.8.0	data/src/main/kotlin/dev/healthlog/android/cache/SWRCache.kt	ported	data		
+HealthLog/Cache/SWRCache.swift	5223e77254bd47ac	1.8.0	data/src/main/kotlin/dev/healthlog/android/cache/SWRCache.kt	ported	data		
 HealthLog/Cache/SWRCacheFactory.swift	73e3fc5ddb6e03cb	1.8.0	data/src/main/kotlin/dev/healthlog/android/cache/SWRCacheFactory.kt	adapter	data		SwiftData becomes Room
 HealthLog/Cache/SWRCoordinator+BoundedAttach.swift	1ed49cfc0264bb19	1.8.0	data/src/main/kotlin/dev/healthlog/android/cache/SWRCoordinator+BoundedAttach.kt	ported	data		
 HealthLog/Cache/SWRCoordinator+Persist.swift	9fb09f9d5392e71c	1.8.0	data/src/main/kotlin/dev/healthlog/android/cache/SWRCoordinator+Persist.kt	ported	data		
-HealthLog/Cache/SWRCoordinator.swift	884afa797007ecdb	1.8.0	data/src/main/kotlin/dev/healthlog/android/cache/SWRCoordinator.kt	ported	data		
+HealthLog/Cache/SWRCoordinator.swift	c6c6c97c798d5f63	1.8.0	data/src/main/kotlin/dev/healthlog/android/cache/SWRCoordinator.kt	ported	data		
 HealthLog/Cache/SWRSignpost.swift	9f33cd23503127eb	1.8.0	core/src/main/kotlin/dev/healthlog/android/cache/SWRSignpost.kt	deferred	core		diagnostics or another area, no flow of the proof needs it
 HealthLog/Components/AccountNoticeCards.swift	36949c682d82deed	1.8.0	feature/home/src/main/kotlin/dev/healthlog/android/components/AccountNoticeCards.kt	ported	home		
 HealthLog/Components/HealthKitConnectBanner.swift	f372e0a6ebd52bbc	1.7.3	app/src/main/kotlin/dev/healthlog/android/components/HealthKitConnectBanner.kt	adapter	app	health-connect-banner	Health Connect says itself what it allows, so no kind is counted as missing. It heads the start page, and until that is here the notices in its place

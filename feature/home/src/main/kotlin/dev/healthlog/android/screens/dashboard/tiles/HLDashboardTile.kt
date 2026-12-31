@@ -113,7 +113,7 @@ data class HLDashboardTile(
             val outside = (dataState as? MetricDataState.Empty)?.reason as? EmptyReason.OutsideRange ?: return localized("%@: No data yet", title)
             return localized("%@: Last measurement %lld days ago", title, MetricDisplay.daysSince(outside.latestAt, HLClock.now(), Calendar.current))
         }
-        val trend = (metric.dashboardTrend.spokenDirection ?: localized("Trend unknown")) + metric.spokenVerdictSuffix(trendVerdicts)
+        val trend = (trendVerdicts.trend(metric).spokenDirection ?: localized("Trend unknown")) + metric.spokenVerdictSuffix(trendVerdicts)
         val context = contextLine(display)?.let { " $it." }.orEmpty()
         return "$title: ${display.valueText} ${metric.unitSuffix(units)}. $trend.$context$deviationSpokenClause$statsSpokenClause"
     }
@@ -156,7 +156,7 @@ fun HLDashboardTile(tile: HLDashboardTile, modifier: Modifier = Modifier) {
         testTag = tag
     }
     val header = @Composable {
-        HLTileHeaderRow(kind.descriptor.sfSymbol, kind.descriptor.titleCompact) { TrendChip(tile.metric.dashboardTrend, mode = tile.trendVerdicts.mode(tile.metric)) }
+        HLTileHeaderRow(kind.descriptor.sfSymbol, kind.descriptor.titleCompact) { TrendChip(tile.trendVerdicts.trend(tile.metric), mode = tile.trendVerdicts.mode(tile.metric)) }
     }
     val deviationLine = @Composable {
         if (!display.isEmptyForDisplay) tile.deviation.line?.let { Text(it, HLTextRole.rowSubtitle, status = tile.deviation.lineBand?.color ?: HLText.secondary, lineLimit = 2) }

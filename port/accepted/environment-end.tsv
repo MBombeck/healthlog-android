@@ -93,7 +93,7 @@
 16 779 370 95	id=environment.attribution role=other
 16 783 275 61	id=environment.attribution.link role=button label=Wetterdaten von Open-Meteo.com actionable=True
 16 845 215 29	role=button label=Lizenz: CC BY 4.0 actionable=True
-171 74 60 20	role=staticText label=Umwelt heading=True
+162 71 78 27	role=staticText label=Umwelt heading=True
 16 62 44 44	id=BackButton role=button label=Zurück actionable=True
 16 -883 370 30	text=Standort lines=1
 32 -837 130 32	text=Springfield lines=1
@@ -133,7 +133,7 @@
 32 716 338 32	text=Viel Pollen: Birke lines=1
 16 783 349 61	text=Wetterdaten von Open-Meteo.com lines=2
 16 845 194 29	text=Lizenz: CC BY 4.0 lines=1
-171 74 60 20	text=Umwelt lines=1
+162 71 78 27	text=Umwelt lines=1
 # germanLight
 16 -271 370 15	role=staticText label=Standort heading=True
 32 -239 338 44	id=environment.home role=staticText label=Springfield, Aktiv seit 1. Jan. 2026

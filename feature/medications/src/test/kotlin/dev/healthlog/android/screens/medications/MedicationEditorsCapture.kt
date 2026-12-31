@@ -125,6 +125,20 @@ class MedicationEditorsCapture(variant: CaptureVariant) : ScreenCapture(variant)
         waitForTag("med.inventory.editor.units")
     }
 
+    @Test fun supplyMinimum() = page("med-supply-minimum", "lis", MedicationsWorld.Mode.supply) { show("medications.detail.inventory.item.box-2") }
+
+    @Test fun supplyMinimumForm() = page("med-supply-minimum-form", "lis", MedicationsWorld.Mode.supply) {
+        tap("medications.detail.inventory.minimum")
+        waitForTag("med.inventory.minimum.doses")
+    }
+
+    @Test fun supplyUncounted() = page("med-supply-uncounted", "cre", MedicationsWorld.Mode.supply) { show("medications.detail.inventory.item.tube-2") }
+
+    @Test fun supplyUsedUp() = page("med-supply-used-up", "cre", MedicationsWorld.Mode.supply) {
+        tap("medications.detail.inventory.item.tube-2")
+        waitForTag("med.inventory.editor.notusedup")
+    }
+
     @Test fun supplyNew() = page("med-supply-new", "lis") {
         tap("medications.detail.inventory.register")
         waitForTag("med.inventory.editor.type")

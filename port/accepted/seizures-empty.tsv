@@ -36,7 +36,7 @@
 16 1106 370 30	role=staticText label=Erfasste Anfälle heading=True
 32 1152 338 64	id=seizures.list.empty role=staticText label=In den letzten 90 Tagen wurde kein Anfall erfasst.
 16 1240 370 44	id=seizures.list.loadOlder role=button label=Mehr laden actionable=True
-139 74 124 20	role=staticText label=Anfallskalender heading=True
+122 71 157 27	role=staticText label=Anfallskalender heading=True
 16 62 44 44	id=BackButton role=button label=Zurück actionable=True
 298 62 44 44	id=seizures.toolbar.more role=button label=Mehr actionable=True
 342 62 44 44	id=seizures.toolbar.add role=button label=Anfall erfassen actionable=True
@@ -49,7 +49,7 @@
 16 1106 370 30	text=Erfasste Anfälle lines=1
 32 1152 338 64	text=In den letzten 90 Tagen wurde kein Anfall erfasst. lines=2
 132 1246 138 32	text=Mehr laden lines=1
-139 74 124 20	text=Anfallskalender lines=1
+122 71 157 27	text=Anfallskalender lines=1
 # germanLight
 0 0 402 874	id=seizures.screen role=other
 16 136 370 15	role=staticText label=Schnell erfassen heading=True

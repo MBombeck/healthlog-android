@@ -4,10 +4,10 @@
 342 62 44 44	id=workouts.settings role=button label=Customize page actionable=True
 163 74 77 20	text=Workouts lines=1
 # germanLargestFont
-164 74 74 20	role=staticText label=Trainings heading=True
+154 71 93 27	role=staticText label=Trainings heading=True
 16 62 44 44	id=BackButton role=button label=Zurück actionable=True
 342 62 44 44	id=workouts.settings role=button label=Seite anpassen actionable=True
-164 74 74 20	text=Trainings lines=1
+154 71 93 27	text=Trainings lines=1
 # germanLight
 164 74 74 20	role=staticText label=Trainings heading=True
 16 62 44 44	id=BackButton role=button label=Zurück actionable=True

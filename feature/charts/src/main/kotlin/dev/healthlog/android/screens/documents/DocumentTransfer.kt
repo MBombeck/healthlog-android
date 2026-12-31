@@ -4,8 +4,8 @@ import android.content.Context
 import android.webkit.MimeTypeMap
 import androidx.compose.foundation.layout.size
 import dev.healthlog.android.designsystem.ShareLink
-import dev.healthlog.android.models.documents.DocumentUploadDraft
 import dev.healthlog.android.models.documents.DocumentUploadPreset
+import dev.healthlog.android.models.documents.DocumentUsage
 import dev.healthlog.android.models.documents.InboundDocument
 import dev.healthlog.android.screens.imaging.PickedFile
 import dev.healthlog.android.services.ReportFiles
@@ -75,21 +75,15 @@ object DocumentDropIntake {
     /** The name of a picture that was made anew. */
     fun jpegName(filename: String): String = fileStem(filename).ifEmpty { "photo" } + ".jpg"
 
-    /** The uploads, and how many of the files could not be read. */
     internal suspend fun drafts(
         files: List<PickedFile>,
+        usage: DocumentUsage?,
         acceptedExtensions: List<String>,
         episodeId: String?,
         preset: DocumentUploadPreset = DocumentUploadPreset.vault,
-    ): Pair<List<DocumentUploadDraft>, Int> {
-        val drafts = files.mapNotNull { draft(it, acceptedExtensions, episodeId, preset) }
-        return drafts to files.size - drafts.size
-    }
-
-    private suspend fun draft(file: PickedFile, acceptedExtensions: List<String>, episodeId: String?, preset: DocumentUploadPreset): DocumentUploadDraft? {
-        val data = file.read() ?: return null
+    ): PickedDrafts = PickedDrafts.of(files, usage) { file, data ->
         val episodeIds = listOfNotNull(episodeId)
-        return when (val form = form(file.name, acceptedExtensions, file.mimeType)) {
+        when (val form = form(file.name, acceptedExtensions, file.mimeType)) {
             is Form.Original -> preset.draft(data, file.name, form.mimeType, episodeIds)
             Form.Jpeg -> DocumentImageEncoder.jpeg(data)?.let { preset.draft(it, jpegName(file.name), "image/jpeg", episodeIds) }
         }

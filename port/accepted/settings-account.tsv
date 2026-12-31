@@ -23,7 +23,7 @@
 32 475 338 146	id=more.row.sign_out role=button label=Abmelden, Daten auf dem Server bleiben erhalten actionable=True
 32 637 338 150	id=settings.account.resetDataRow role=button label=Gesundheitsdaten zurücksetzen, Konto und Anmeldung bleiben actionable=True
 32 803 338 146	id=more.row.delete_account role=button label=Konto löschen, Entfernt dein Konto und alle Daten actionable=True
-177 74 47 20	role=staticText label=Konto heading=True
+171 71 60 27	role=staticText label=Konto heading=True
 16 62 44 44	id=BackButton role=button label=Zurück actionable=True
 32 187 62 32	text=Profil lines=1
 32 221 307 61	text=Anzeigename, Geburtsdatum, Größe, Zeitzone lines=2
@@ -35,7 +35,7 @@
 32 758 312 29	text=Konto und Anmeldung bleiben lines=1
 32 853 171 32	text=Konto löschen lines=1
 32 888 338 61	text=Entfernt dein Konto und alle Daten lines=2
-177 74 47 20	text=Konto lines=1
+171 71 60 27	text=Konto lines=1
 # germanLight
 32 136 338 44	id=settings.account.profileRow role=button label=Profil, Anzeigename, Geburtsdatum, Größe, Zeitzone actionable=True
 32 196 338 44	id=settings.account.securityRow role=button label=Sicherheit, Passwort, Passkeys, Zwei-Faktor-Schutz actionable=True

@@ -14,6 +14,7 @@ import androidx.compose.ui.platform.LocalLocale
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.contentDescription
+import dev.healthlog.android.designsystem.Button
 import dev.healthlog.android.designsystem.HLAsyncListErrorRow
 import dev.healthlog.android.designsystem.HLAsyncListSkeletonRows
 import dev.healthlog.android.designsystem.HLButton
@@ -35,12 +36,14 @@ import dev.healthlog.android.designsystem.HlPullToRefresh
 import dev.healthlog.android.designsystem.HlRowActions
 import dev.healthlog.android.designsystem.HlRowLink
 import dev.healthlog.android.designsystem.HlStateFreeArea
+import dev.healthlog.android.designsystem.Section
 import dev.healthlog.android.designsystem.Sheet
 import dev.healthlog.android.designsystem.hlSection
 import dev.healthlog.android.designsystem.localizedString
 import dev.healthlog.android.designsystem.pop
 import dev.healthlog.android.models.RelatedLink
 import dev.healthlog.android.models.imaging.ImagingExam
+import dev.healthlog.android.models.imaging.ImagingModality
 import dev.healthlog.android.models.imaging.ImagingPermissions
 import dev.healthlog.android.stores.AppContainer
 import dev.healthlog.android.stores.AuthStore
@@ -48,6 +51,7 @@ import dev.healthlog.android.stores.ImagingStore
 import dev.healthlog.android.stores.MoreRoute
 import dev.healthlog.android.stores.imagingStore
 import dev.healthlog.android.util.LocaleFormats
+import dev.healthlog.android.util.localized
 
 /** What the signed-in person may do in the record that is open. */
 internal val AppContainer.imagingPermissions: ImagingPermissions
@@ -68,9 +72,19 @@ fun ImagingScreen(container: AppContainer, onBack: () -> Unit, open: (Any) -> Un
     val permissions = container.imagingPermissions
     var showAdd by remember { mutableStateOf(false) }
     var editing: ImagingExam? by remember { mutableStateOf(null) }
+    var chosen: ImagingModality? by remember { mutableStateOf(null) }
     LaunchedEffect(store) { store.load() }
+    val kinds = ImagingPresentation.kinds(store.exams)
+    // The last exam of a kind can go while the list shows only that kind.
+    val kind = chosen?.takeIf { it in kinds && kinds.size > 1 }
     val add = HLTabHeaderAction.add(localizedString("imaging.createTitle"), "imaging.toolbar.add") { showAdd = true }
-    val actions = if (permissions.canAdd && store.phase == HLLoadPhase.Loaded) HLTabHeaderActions(add) else HLTabHeaderActions.none
+    val filter = HLTabHeaderAction.filter(identifier = "imaging.toolbar.filter", isSelected = kind != null) {
+        Section(localized("imaging.form.modality")) {
+            Button(localized("All"), isSelected = kind == null) { chosen = null }
+            for (each in kinds) Button(each.label, isSelected = kind == each) { chosen = each }
+        }
+    }
+    val actions = if (store.phase == HLLoadPhase.Loaded) HLTabHeaderActions(listOfNotNull(filter.takeIf { kinds.size > 1 }, add.takeIf { permissions.canAdd })) else HLTabHeaderActions.none
     HLNavigationPage(onBack, Modifier.testTag("imaging.screen"), title = localizedString("imaging.title"), actions = actions) {
         HlPullToRefresh(action = { store.load() }) {
             HLLazyPage {
@@ -79,7 +93,7 @@ fun ImagingScreen(container: AppContainer, onBack: () -> Unit, open: (Any) -> Un
                     is HLLoadPhase.Error -> item(key = "error") { HLLazyBlock { HLAsyncListErrorRow(phase.retry) } }
                     HLLoadPhase.Empty -> item(key = "empty") { HLLazyBlock { EmptyRows(permissions) { showAdd = true } } }
                     HLLoadPhase.Loaded -> {
-                        for (group in ImagingPresentation.yearGroups(store.exams)) {
+                        for (group in ImagingPresentation.yearGroups(ImagingPresentation.exams(store.exams, of = kind))) {
                             hlSection(group.exams, key = { it.id }, headerKey = "year.${group.id}", header = { HLSectionHeader(group.title, rank = HLSectionRank.group) }) { exam ->
                                 ExamRow(exam, permissions, store, edit = { editing = exam }, open)
                             }

@@ -107,7 +107,7 @@
 326 729 44 44	id=seizures.rescue.remove role=button label=Dosis entfernen actionable=True
 32 797 338 77	id=seizures.rescue.add role=button label=Notfalldosis hinzufügen actionable=True
 32 886 338 125	role=staticText label=Die Dosis wird auch beim Medikament erfasst. Bedarfsmedikation zählt nicht zur Therapietreue.
-172 74 59 20	role=staticText label=Starren heading=True
+163 71 76 27	role=staticText label=Starren heading=True
 16 62 44 44	id=BackButton role=button label=Zurück actionable=True
 342 62 44 44	id=seizures.detail.menu role=button label=Mehr actionable=True
 16 152 370 30	role=staticText label=Medikament heading=True
@@ -123,7 +123,7 @@
 32 586 101 32	role=staticText label=Wirkung
 32 622 199 32	role=button label=Wirkung value=Nicht bekannt actionable=True
 32 670 338 134	role=staticText label=Die Dosis wird auch beim Medikament erfasst. Bedarfsmedikation zählt nicht zur Therapietreue.
-107 90 188 20	role=staticText label=Notfalldosis hinzufügen heading=True
+81 87 239 27	role=staticText label=Notfalldosis hinzufügen heading=True
 16 78 44 44	id=hl.sheet.close role=button label=Abbrechen actionable=True
 342 78 44 44	id=hl.sheet.confirm role=button label=Hinzufügen actionable=True
 32 -483 84 32	text=Beginn lines=1
@@ -157,7 +157,7 @@
 124 801 155 35	text=Notfalldosis lines=1
 127 835 148 35	text=hinzufügen lines=1
 32 886 338 125	text=Die Dosis wird auch beim Medikament erfasst. Bedarfsmedikation zählt nicht zur Therapietreue. lines=4
-172 74 59 20	text=Starren lines=1
+163 71 76 27	text=Starren lines=1
 16 152 370 30	text=Medikament lines=1
 32 202 338 35	text=Midazolam lines=1
 32 262 163 35	text=7,5 lines=1
@@ -171,7 +171,7 @@
 32 586 101 32	text=Wirkung lines=1
 32 622 171 32	text=Nicht bekannt lines=1
 32 670 338 134	text=Die Dosis wird auch beim Medikament erfasst. Bedarfsmedikation zählt nicht zur Therapietreue. lines=4
-107 90 188 20	text=Notfalldosis hinzufügen lines=1
+81 87 239 27	text=Notfalldosis hinzufügen lines=1
 # germanLight
 0 0 402 874	id=seizures.detail role=other
 32 144 338 18	role=staticText label=Beginn, 29. Nov. 2026, 11:00

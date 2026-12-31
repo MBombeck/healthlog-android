@@ -1,5 +1,7 @@
 package dev.healthlog.android.repositories
 
+import dev.healthlog.android.util.tryOrNull
+
 /** Why the replay holds a row back instead of sending it by itself. */
 sealed interface OutboxHoldReason {
     data class ServerRefused(val status: Int) : OutboxHoldReason
@@ -85,6 +87,18 @@ suspend fun OutboxQueue.rearmHeld(maxAttempts: Int = OutboxReplayService.default
 }
 internal suspend fun OutboxQueue.takeUnreadableDiscards(ownedBy: String): List<OutboxUnreadableDiscard> =
     kotlinx.coroutines.withContext(isolation) { resolvedStore().takeUnreadableDiscards(ownedBy) }
+
+internal suspend fun OutboxQueue.gap(): OutboxGap = kotlinx.coroutines.withContext(isolation) {
+    val store = resolvedStore()
+    when {
+        !store.isLasting || tryOrNull { store.snapshot() } == null -> OutboxGap.unknown
+        store.lossMark?.exists() == true -> OutboxGap.lost
+        else -> OutboxGap.landed
+    }
+}
+
+internal suspend fun OutboxQueue.noteLostDoses(count: Int, ownerUserID: String) =
+    kotlinx.coroutines.withContext(isolation) { resolvedStore().noteLostDoses(count, ownerUserID) }
 
 internal suspend fun OutboxQueue.resetAttempts(ownedBy: String): Int = kotlinx.coroutines.withContext(isolation) {
     val markers = listOf(OutboxHoldReason.parkedPrefix, OutboxReplayService.unconfirmedPrefix)

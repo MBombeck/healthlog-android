@@ -14,12 +14,12 @@
 58 369 287 35	role=staticText label=Laborbericht scannen heading=True
 16 411 370 140	role=staticText label=Zum Lesen eines Berichts fehlt deine Einwilligung zur KI. Du kannst sie in den Einstellungen geben.
 41 564 320 48	id=labs.scan.settings role=button label=Einstellungen actionable=True
-114 90 174 20	role=staticText label=Laborbericht scannen heading=True
+90 87 222 27	role=staticText label=Laborbericht scannen heading=True
 16 78 44 44	id=hl.sheet.close role=button label=Schließen actionable=True
 58 369 287 35	text=Laborbericht scannen lines=1
 16 411 370 140	text=Zum Lesen eines Berichts fehlt deine Einwilligung zur KI. Du kannst sie in den Einstellungen geben. lines=4
 134 570 177 35	text=Einstellungen lines=1
-114 90 174 20	text=Laborbericht scannen lines=1
+90 87 222 27	text=Laborbericht scannen lines=1
 # germanLight
 0 62 402 812	id=labs.scan.refusal role=other
 114 427 174 20	role=staticText label=Laborbericht scannen heading=True

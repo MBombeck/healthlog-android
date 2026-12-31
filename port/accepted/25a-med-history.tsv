@@ -42,7 +42,7 @@
 32 669 338 96	role=staticText label=Übersprungen
 32 781 338 96	role=staticText label=Genommen
 32 892 338 96	role=staticText label=Genommen
-172 74 58 20	role=staticText label=Verlauf heading=True
+165 71 72 27	role=staticText label=Verlauf heading=True
 16 62 44 44	id=BackButton role=button label=Zurück actionable=True
 342 62 44 44	role=button label=Verlauf filtern actionable=True
 16 136 370 35	text=Verlauf lines=1
@@ -67,7 +67,7 @@
 32 892 175 32	text=25. Nov., 08:01 lines=1
 32 927 48 29	text=Web lines=1
 32 959 125 29	text=Genommen lines=1
-172 74 58 20	text=Verlauf lines=1
+165 71 72 27	text=Verlauf lines=1
 # germanLight
 16 136 370 20	role=staticText label=Verlauf heading=True
 32 172 338 44	role=staticText label=Genommen

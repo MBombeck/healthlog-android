@@ -121,7 +121,7 @@
 32 842 39 32	role=button label=Einheiten pro Dosis value=1 actionable=True
 32 896 338 32	role=switch label=Mitteilungen value=1 actionable=True
 32 950 338 68	role=switch label=Eigene Erinnerungstoleranz value=0 actionable=True
-152 90 99 20	role=staticText label=Medikament heading=True
+138 87 126 27	role=staticText label=Medikament heading=True
 16 78 44 44	id=hl.sheet.close role=button label=Abbrechen actionable=True
 342 78 44 44	id=hl.sheet.confirm role=button label=Hinzufügen actionable=True
 32 -1077 338 35	lines=1
@@ -163,7 +163,7 @@
 32 842 11 32	text=1 lines=1
 32 896 149 32	text=Mitteilungen lines=1
 32 950 269 68	text=Eigene Erinnerungstoleranz lines=2
-152 90 99 20	text=Medikament lines=1
+138 87 126 27	text=Medikament lines=1
 # germanLight
 32 -735 338 20	role=textField label=z. B. Ozempic actionable=True
 32 -675 338 20	role=textField label=z. B. 1,0 mg actionable=True

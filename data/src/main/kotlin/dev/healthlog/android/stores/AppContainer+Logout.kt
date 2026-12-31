@@ -78,6 +78,8 @@ private suspend fun AppContainer.wipeEverything(reason: LogoutReason) {
     if (reason.clearsOutbox) healthSync?.disconnect(tellsServer = reason == LogoutReason.switchServer)
     // Before the stores: a store that is asked again would paint the stored rows, and no load of the leaving account writes into one.
     endReadsAndPurgeCaches()
+    // What the file may still hold of the emptied rows stays shut.
+    tryOrNull { keychain.remove(KeychainKey.storedAnswersKey) } ?: HLLog.security.error("logout cache-key wipe failed, key may survive for the next session")
     overview.sweepReportFiles(all = true)
     api.purgeCachedResponses()
     if (reason.clearsOutbox) {

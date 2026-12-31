@@ -8,10 +8,10 @@
 # germanLargestFont
 16 136 370 35	role=staticText label=Check-in auswählen heading=True
 32 191 338 140	role=other label=Wird geladen
-101 74 201 20	role=staticText label=Seelisches Wohlbefinden heading=True
+74 71 255 27	role=staticText label=Seelisches Wohlbefinden heading=True
 16 62 44 44	id=BackButton role=button label=Zurück actionable=True
 16 136 370 35	text=Check-in auswählen lines=1
-101 74 201 20	text=Seelisches Wohlbefinden lines=1
+74 71 255 27	text=Seelisches Wohlbefinden lines=1
 # germanLight
 16 136 370 20	role=staticText label=Check-in auswählen heading=True
 32 176 338 140	role=other label=Wird geladen

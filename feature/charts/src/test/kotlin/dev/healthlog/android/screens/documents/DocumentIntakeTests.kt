@@ -10,8 +10,10 @@ import dev.healthlog.android.screens.jpeg
 import dev.healthlog.android.screens.paper
 import dev.healthlog.android.screens.withVault
 import dev.healthlog.android.stores.documentsStore
+import dev.healthlog.android.util.localized
 import java.io.ByteArrayOutputStream
 import java.io.File
+import java.io.InputStream
 import kotlinx.coroutines.runBlocking
 import org.junit.After
 import org.junit.Assert.assertEquals
@@ -182,6 +184,32 @@ class DocumentIntakeTests {
         assertEquals(1, uploads().size)
         assertNotNull(intake.error)
         assertEquals(0, intake.completed)
+    }
+
+    /** Read whole, it took the memory of the app before anybody looked at its size. */
+    @Test
+    fun `a file larger than the server takes says so, and the others are stored`() {
+        accepts()
+        runBlocking { world.container.documentsStore.load() }
+        intake.opened(DocumentIntake.Target())
+        val film = Uri.parse("content://other.app/film.pdf")
+        var read = 0L
+        shadowOf(context.contentResolver).registerInputStreamSupplier(film) {
+            object : InputStream() {
+                override fun read(): Int = 0.also { read += 1 }
+                override fun read(into: ByteArray, off: Int, len: Int): Int = len.also { read += it }
+            }
+        }
+        intake.filesArrived(sharedFiles(context, "a.pdf") + film)
+        idle()
+        assertEquals(1, uploads().size)
+        val limit = world.container.documentsStore.usage!!.maxFileBytes
+        assertTrue("$read bytes for a limit of $limit", read < limit + 1_000_000)
+        assertEquals(localized("documents.upload.partial", 1, 2), intake.error)
+        assertEquals("another try would not make it smaller", 0, intake.refused.size)
+        intake.filesArrived(listOf(film))
+        idle()
+        assertEquals("alone it says why", localized("documents.error.fileTooLarge", DocumentFormat.bytes(limit)), intake.error)
     }
 
     @Test

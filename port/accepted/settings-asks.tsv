@@ -60,7 +60,7 @@
 32 607 338 63	id=settings.dashboard.heroRingsRow role=button label=Ringe, Bis zu drei für die Insights actionable=True
 32 686 338 127	id=settings.dashboard.heroItemsRow role=button label=Heute zu tun, Wähle aus, welche Eintragstypen unter „Heute zu tun“ erscheinen. actionable=True
 32 829 338 44	id=settings.dashboard.insightsCustomizeRow role=button label=Insights-Bereiche actionable=True
-161 74 80 20	role=staticText label=Aussehen heading=True
+151 71 101 27	role=staticText label=Aussehen heading=True
 16 62 44 44	id=BackButton role=button label=Zurück actionable=True
 40 527 322 44	id=settings.heroItems.dose_window role=button label=Medikamentendosen actionable=True selected=True
 40 587 322 44	id=settings.heroItems.preventive_care role=button label=Vorsorge actionable=True selected=True
@@ -69,7 +69,7 @@
 40 767 322 44	id=settings.heroItems.sync_issue role=button label=Verbindungsprobleme actionable=True selected=True
 40 827 322 44	id=settings.heroItems.feature_offer role=button label=Funktionen actionable=True selected=True
 24 903 354 61	id=settings.heroItems.alwaysShownNote role=staticText label=Überfällige Dosen und Fragen zum Server erscheinen immer.
-151 465 100 20	role=staticText label=Heute zu tun heading=True
+136 462 129 27	role=staticText label=Heute zu tun heading=True
 24 453 44 44	id=hl.sheet.close role=button label=Abbrechen actionable=True
 334 453 44 44	id=hl.sheet.confirm role=button label=Speichern actionable=True
 32 144 204 32	text=Personalisierung lines=1
@@ -85,7 +85,7 @@
 32 686 153 32	text=Heute zu tun lines=1
 32 721 307 93	text=Wähle aus, welche Eintragstypen unter „Heute zu tun“ erscheinen. lines=3
 32 835 211 32	text=Insights-Bereiche lines=1
-161 74 80 20	text=Aussehen lines=1
+151 71 101 27	text=Aussehen lines=1
 92 533 252 32	text=Medikamentendosen lines=1
 92 593 108 32	text=Vorsorge lines=1
 92 653 96 32	text=Termine lines=1
@@ -93,7 +93,7 @@
 92 773 264 32	text=Verbindungsprobleme lines=1
 92 833 134 32	text=Funktionen lines=1
 24 903 354 61	text=Überfällige Dosen und Fragen zum Server erscheinen immer. lines=2
-151 465 100 20	text=Heute zu tun lines=1
+136 462 129 27	text=Heute zu tun lines=1
 # germanLight
 32 144 338 18	role=staticText label=Personalisierung heading=True
 32 186 338 34	id=settings.dashboard.appearancePicker role=other

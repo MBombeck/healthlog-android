@@ -4,6 +4,8 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 import dev.healthlog.android.models.CustomVaccineWrite
+import dev.healthlog.android.models.ServerFeatureKey
+import dev.healthlog.android.models.ServerFeatureKeys
 import dev.healthlog.android.models.Vaccination
 import dev.healthlog.android.models.VaccinationBoosterPlan
 import dev.healthlog.android.models.VaccinationCreate
@@ -26,6 +28,8 @@ import dev.healthlog.android.util.localized
 import dev.healthlog.android.util.localizedStandardCompare
 import dev.healthlog.android.util.tryOrNull
 import kotlinx.coroutines.CancellationException
+import kotlinx.coroutines.async
+import kotlinx.coroutines.coroutineScope
 
 /** The doses. A write shows at once and goes back when the server refuses. */
 class VaccinationsStore(private val repository: VaccinationsRepository, private val undo: UndoCoordinator? = null) : LogoutClearable {
@@ -35,6 +39,10 @@ class VaccinationsStore(private val repository: VaccinationsRepository, private 
 
     /** The boosters already planned, null when the grant does not show them. */
     var renewals: List<VaccinationRenewal>? by mutableStateOf(null)
+        private set
+
+    /** By vaccine, or by date. Null from a server without the choice: then they stand by date. */
+    var isByVaccine: Boolean? by mutableStateOf(null)
         private set
 
     /** The documents filed against a dose, by its id; a dose without an entry is one whose documents are not known. */
@@ -73,8 +81,12 @@ class VaccinationsStore(private val repository: VaccinationsRepository, private 
         val started = generation
         isLoading = true
         try {
-            val fetched = repository.list(forceRevalidate = forceRevalidate)
+            val (fetched, layout) = coroutineScope {
+                val layout = async { readLayout(forceRevalidate) }
+                repository.list(forceRevalidate = forceRevalidate) to layout.await()
+            }
             if (started != generation) return
+            isByVaccine = layout
             vaccinations = sorted(fetched.vaccinations)
             renewals = fetched.renewals
             hasLoaded = true
@@ -95,6 +107,30 @@ class VaccinationsStore(private val repository: VaccinationsRepository, private 
             lastError = HLError.userFacingText(error)
         } finally {
             if (started == generation) isLoading = false
+        }
+    }
+
+    /** One that cannot be read leaves the list as it stands, at first as the server lays it out by default. */
+    private suspend fun readLayout(forceRevalidate: Boolean): Boolean? =
+        if (!offersGrouping) null else tryOrNull { repository.layout(forceRevalidate) }?.isByVaccine ?: isByVaccine ?: true
+
+    private val offersGrouping: Boolean get() = ServerFeatureKeys.isOpen(ServerFeatureKey.vaccinationsGroupBy)
+
+    /** The page follows at once, and a failure puts the old choice back. */
+    suspend fun group(byVaccine: Boolean) {
+        val before = isByVaccine
+        if (before == null || before == byVaccine) return
+        val started = generation
+        isByVaccine = byVaccine
+        lastError = null
+        try {
+            repository.saveLayout(byVaccine)
+        } catch (cancellation: CancellationException) {
+            throw cancellation
+        } catch (error: Exception) {
+            if (started != generation) return
+            isByVaccine = before
+            lastError = HLError.userFacingText(error)
         }
     }
 
@@ -315,6 +351,7 @@ class VaccinationsStore(private val repository: VaccinationsRepository, private 
         generation += 1
         vaccinations = emptyList()
         renewals = null
+        isByVaccine = null
         documents = emptyMap()
         opened = emptyMap()
         customVaccines = emptyList()

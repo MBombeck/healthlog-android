@@ -9,11 +9,11 @@
 # germanLargestFont
 32 144 79 32	role=staticText label=Status heading=True
 32 201 338 110	id=connection.error role=other label=Fehler: Withings ließ sich damit nicht verbinden. Prüfe deine Angaben.
-166 74 71 20	role=staticText label=Withings heading=True
+156 71 90 27	role=staticText label=Withings heading=True
 16 62 44 44	id=BackButton role=button label=Zurück actionable=True
 32 144 79 32	text=Status lines=1
 76 201 294 110	text=Withings ließ sich damit nicht verbinden. Prüfe deine Angaben. lines=3
-166 74 71 20	text=Withings lines=1
+156 71 90 27	text=Withings lines=1
 # germanLight
 32 144 314 18	role=staticText label=Status heading=True
 32 186 338 42	id=connection.error role=other label=Fehler: Withings ließ sich damit nicht verbinden. Prüfe deine Angaben.

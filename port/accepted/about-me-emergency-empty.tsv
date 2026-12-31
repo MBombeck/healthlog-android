@@ -105,7 +105,7 @@
 32 1481 105 37	id=sources.glucoseTargets role=button label=Quellen und Methode actionable=True
 32 1565 163 32	role=staticText label=Versicherung heading=True
 32 1618 338 69	role=staticText label=Krankenkasse, Fehlt
-160 74 82 20	role=staticText label=Über mich heading=True
+149 71 104 27	role=staticText label=Über mich heading=True
 16 62 44 44	id=BackButton role=button label=Zurück actionable=True
 32 -847 64 32	text=Profil lines=1
 32 -795 71 32	text=Name lines=1
@@ -151,7 +151,7 @@
 32 1565 163 32	text=Versicherung lines=1
 32 1618 168 32	text=Krankenkasse lines=1
 32 1654 61 32	text=Fehlt lines=1
-160 74 82 20	text=Über mich lines=1
+149 71 104 27	text=Über mich lines=1
 # germanLight
 0 0 402 874	id=aboutMe.screen role=other
 32 -15 338 18	role=staticText label=Profil heading=True

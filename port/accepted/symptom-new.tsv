@@ -78,7 +78,7 @@
 32 938 146 32	role=button label=Während einer Erkrankung value=Erkältung actionable=True
 16 1002 370 30	role=staticText label=Notiz heading=True
 32 1048 338 72	id=symptoms.edit.note role=textField label=Was war sonst noch? actionable=True
-126 74 149 20	role=staticText label=Symptom erfassen heading=True
+105 71 192 27	role=staticText label=Symptom erfassen heading=True
 16 62 44 44	id=symptoms.edit.back role=button label=Abbrechen actionable=True
 342 62 44 44	id=symptoms.edit.save role=button label=Speichern actionable=True
 32 136 116 32	text=Symptom lines=1
@@ -103,7 +103,7 @@
 16 1002 370 30	text=Notiz lines=1
 32 1048 338 72	lines=1
 32 1067 338 35	text=Was war sonst noch? lines=1
-126 74 149 20	text=Symptom erfassen lines=1
+105 71 192 27	text=Symptom erfassen lines=1
 # germanLight
 32 136 329 98	id=symptoms.edit.symptom role=other
 32 136 67 18	role=staticText label=Symptom

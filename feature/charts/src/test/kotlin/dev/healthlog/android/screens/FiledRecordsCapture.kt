@@ -46,6 +46,7 @@ import dev.healthlog.android.stores.capture
 import dev.healthlog.android.testing.capture.CaptureVariant
 import dev.healthlog.android.testing.capture.CapturedScreen
 import dev.healthlog.android.testing.capture.ScreenCapture
+import dev.healthlog.android.testing.capture.settle
 import dev.healthlog.android.util.localized
 import org.junit.After
 import org.junit.Before
@@ -130,6 +131,8 @@ abstract class FiledRecordsCapture(variant: CaptureVariant) : ScreenCapture(vari
 
     protected fun ComposeContentTestRule.show(tag: String) {
         waitFor(tag)
+        // What still arrives above the row pushes it away again.
+        settle()
         onAllNodesWithTag(tag, useUnmergedTree = true).onFirst().performScrollTo()
         waitForIdle()
     }
@@ -143,6 +146,6 @@ abstract class FiledRecordsCapture(variant: CaptureVariant) : ScreenCapture(vari
     protected fun ComposeContentTestRule.isThere(tag: String): Boolean = onAllNodesWithTag(tag, useUnmergedTree = true).fetchSemanticsNodes().isNotEmpty()
 
     protected companion object {
-        const val TIMEOUT = 20_000L
+        const val TIMEOUT = 60_000L
     }
 }

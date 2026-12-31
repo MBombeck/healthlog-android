@@ -146,6 +146,8 @@ class InsightsPagerModel {
             page != null -> InsightsTabSelection.Special(page)
             else -> null
         }
+        // The page joins the strip at once and says itself when there is nothing, whatever is still being read.
+        if (kind != null) seenKinds = seenKinds + kind
         if (pendingMetricTarget == null) {
             // What the wearable reports was one page once; its address opens the first of the group.
             if (InsightsLayoutTileId.normalize(slug) != InsightsLayoutTileId.recovery) return jumpToOverview()

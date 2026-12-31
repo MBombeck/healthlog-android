@@ -63,7 +63,7 @@
 32 2140 338 114	id=settings.hub.advanced role=button label=Datenschutz & Sicherheit, Biometrische App-Sperre actionable=True
 32 2270 338 114	id=settings.hub.about role=button label=Über diese App, Version, Datenschutz, Doku actionable=True
 16 132 370 100	id=hl.errorBanner role=other label=Fehler value=refused actions=['Erneut versuchen']
-147 74 107 20	role=staticText label=Einstellungen heading=True
+132 71 137 27	role=staticText label=Einstellungen heading=True
 16 62 44 44	id=BackButton role=button label=Zurück actionable=True
 32 311 71 32	text=Konto lines=1
 32 345 160 29	text=Profil, Passkeys lines=1
@@ -95,7 +95,7 @@
 32 2355 285 29	text=Version, Datenschutz, Doku lines=1
 72 140 78 29	text=refused lines=1
 105 188 192 29	text=Erneut versuchen lines=1
-147 74 107 20	text=Einstellungen lines=1
+132 71 137 27	text=Einstellungen lines=1
 # germanLight
 32 198 338 44	id=settings.hub.account role=button label=Konto, Profil, Passkeys actionable=True
 32 258 338 44	id=settings.hub.notifications role=button label=Mitteilungen, Erinnerungen, Kanäle, Zustellung actionable=True

@@ -77,7 +77,7 @@
 326 858 44 44	role=button label=Entfernen actionable=True
 32 946 338 44	id=imaging.documents.pick role=button label=Dokumente wählen actionable=True
 32 1006 338 44	id=imaging.documents.upload role=button label=Hochladen actionable=True
-122 90 159 20	role=staticText label=Neue Untersuchung heading=True
+100 87 203 27	role=staticText label=Neue Untersuchung heading=True
 16 78 44 44	id=hl.sheet.close role=button label=Abbrechen actionable=True
 342 78 44 44	id=hl.sheet.confirm role=button label=Hinzufügen actionable=True
 0 62 402 812	id=imaging.picker role=other
@@ -86,7 +86,7 @@
 32 359 338 172	id=imaging.picker.row role=button label=Mammografie, Vorbefund aus einer anderen Praxis mit langem Namen, 2. Juni 2024 actionable=True
 32 547 338 100	id=imaging.picker.row role=button label=Laborbericht, 18. Nov. 2026 actionable=True
 32 663 338 100	id=imaging.picker.row role=button label=Entlassbrief, 1. Mai 2024 actionable=True
-125 90 152 20	role=staticText label=Dokumente wählen heading=True
+103 87 195 27	role=staticText label=Dokumente wählen heading=True
 16 78 44 44	id=BackButton role=button label=Zurück actionable=True
 32 125 37 32	text=Art lines=1
 32 161 136 32	text=Auswählen lines=1
@@ -104,7 +104,7 @@
 32 901 140 29	text=12. Nov. 2026 lines=1
 32 952 231 32	text=Dokumente wählen lines=1
 32 1012 129 32	text=Hochladen lines=1
-122 90 159 20	text=Neue Untersuchung lines=1
+100 87 203 27	text=Neue Untersuchung lines=1
 70 149 304 35	lines=1
 70 149 304 35	text=Nach Titel oder Dateiname suchen lines=1
 32 249 147 32	text=Befund Knie lines=1
@@ -115,7 +115,7 @@
 32 619 140 29	text=18. Nov. 2026 lines=1
 32 701 141 32	text=Entlassbrief lines=1
 32 735 120 29	text=1. Mai 2024 lines=1
-125 90 152 20	text=Dokumente wählen lines=1
+103 87 195 27	text=Dokumente wählen lines=1
 # germanLight
 0 62 402 812	id=imaging.sheet role=other
 32 152 338 44	id=imaging.field.modality role=other

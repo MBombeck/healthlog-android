@@ -50,6 +50,10 @@ data class MedicationWireDTO(
     val reorderLeadDays: Int? = null,
     /** The runway at which the medication is low on stock, resolved by the server. */
     val lowStockTriggerDays: Int? = null,
+    /** The fewest doses the person wants to have at hand. */
+    val minimumStockDoses: Int? = null,
+    /** The server's own answer, never worked out here. */
+    val belowMinimumStock: Boolean? = null,
     val schedules: List<MedicationScheduleDTO>? = null,
     val lastTakenAt: WireDate? = null,
     val todayEventCount: Int? = null,
@@ -67,7 +71,7 @@ data class MedicationWireDTO(
     /** `YYYY-MM-DD`, like [endsOn]. */
     val startsOn: String? = null,
     val endsOn: String? = null,
-    /** `ORAL`, `INJECTION` or `OTHER`. */
+    /** `ORAL`, `INJECTION`, `TOPICAL` or `OTHER`. */
     val deliveryForm: String? = null,
     val pausedAt: WireDate? = null,
     val snoozedUntil: WireDate? = null,
@@ -156,11 +160,20 @@ data class Medication(
     val previousCourseEndedOn: String? = null,
     val reorderLeadDays: Int? = null,
     val lowStockTriggerDays: Int? = null,
+    val minimumStockDoses: Int? = null,
+    val belowMinimumStock: Boolean? = null,
     val note: String? = null,
 ) {
     /** A GLP-1 is an injection even when the server does not name the form. */
     val isInjection: Boolean
         get() = deliveryForm?.uppercase() == "INJECTION" || treatmentClass?.uppercase() == "GLP1"
+
+    /**
+     * A dose in applications: nobody weighs a cream, so it takes nothing from the
+     * supply and a pack is there or used up. The rule of the server.
+     */
+    val isUnmeasured: Boolean
+        get() = unmeasuredDose.matches(dose)
 
     /** The flag alone is not enough: without a time nothing is claimed. */
     val hasOpenOverdueDose: Boolean
@@ -232,3 +245,5 @@ enum class Weekday(val rawValue: Int) {
         fun fromRawValue(rawValue: Int): Weekday? = entries.firstOrNull { it.rawValue == rawValue }
     }
 }
+
+private val unmeasuredDose = Regex("""\s*(\d+([.,]\d+)?)?\s*applications\s*""", RegexOption.IGNORE_CASE)

@@ -12,10 +12,10 @@
 70 143 232 35	id=search.field role=textField label=Suche value=Schulter actionable=True
 310 128 64 64	role=button label=Text löschen actionable=True
 16 208 370 360	role=other label=Wird geladen
-176 74 50 20	role=staticText label=Suche heading=True
+169 71 65 27	role=staticText label=Suche heading=True
 16 62 44 44	id=BackButton role=button label=Zurück actionable=True
 70 143 232 35	text=Schulter lines=1
-176 74 50 20	text=Suche lines=1
+169 71 65 27	text=Suche lines=1
 # germanLight
 0 0 402 874	id=search.screen role=other
 56 140 266 20	id=search.field role=textField label=Suche value=Schulter actionable=True

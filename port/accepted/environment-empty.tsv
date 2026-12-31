@@ -26,7 +26,7 @@
 16 615 370 95	id=environment.attribution role=other
 63 619 275 61	id=environment.attribution.link role=button label=Wetterdaten von Open-Meteo.com actionable=True
 93 681 215 29	role=button label=Lizenz: CC BY 4.0 actionable=True
-171 74 60 20	role=staticText label=Umwelt heading=True
+162 71 78 27	role=staticText label=Umwelt heading=True
 16 62 44 44	id=BackButton role=button label=Zurück actionable=True
 37 190 329 35	text=Noch keine Umweltdaten lines=1
 32 232 338 140	text=Lege in den Web-Einstellungen einen Standort fest, damit Wetterdaten erfasst werden. lines=4
@@ -35,7 +35,7 @@
 32 553 245 32	text=Dawarich verbinden lines=1
 63 619 349 61	text=Wetterdaten von Open-Meteo.com lines=2
 93 681 194 29	text=Lizenz: CC BY 4.0 lines=1
-171 74 60 20	text=Umwelt lines=1
+162 71 78 27	text=Umwelt lines=1
 # germanLight
 102 190 197 20	role=staticText label=Noch keine Umweltdaten heading=True
 32 218 338 38	role=staticText label=Lege in den Web-Einstellungen einen Standort fest, damit Wetterdaten erfasst werden.

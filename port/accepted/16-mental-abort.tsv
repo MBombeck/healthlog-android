@@ -43,7 +43,7 @@
 32 486 338 44	id=mentalHealth.item.2.option.1 role=button label=An einzelnen Tagen actionable=True
 32 546 338 44	id=mentalHealth.item.2.option.2 role=button label=An vielen Tagen actionable=True
 32 606 338 44	id=mentalHealth.item.2.option.3 role=button label=An fast allen Tagen actionable=True
-126 74 150 20	role=staticText label=PHQ-9 (Stimmung) heading=True
+104 71 194 27	role=staticText label=PHQ-9 (Stimmung) heading=True
 16 62 44 44	id=mentalHealth.abort role=button label=Abbrechen actionable=True
 65 44 218 35	role=staticText label=Test abbrechen? heading=True
 65 83 272 140	role=staticText label=Wenn du jetzt abbrichst, gehen deine bisherigen Antworten verloren.
@@ -63,7 +63,7 @@
 32 552 190 32	text=An vielen Tagen lines=1
 32 606 338 44	text=An fast allen Tagen
 32 612 227 32	text=An fast allen Tagen lines=1
-126 74 150 20	text=PHQ-9 (Stimmung) lines=1
+104 71 194 27	text=PHQ-9 (Stimmung) lines=1
 65 44 218 35	text=Test abbrechen? lines=1
 65 83 272 140	text=Wenn du jetzt abbrichst, gehen deine bisherigen Antworten verloren. lines=4
 109 247 184 35	text=Test fortsetzen lines=1

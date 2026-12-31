@@ -26,6 +26,7 @@ import dev.healthlog.android.cache.SWRCache
 import dev.healthlog.android.designsystem.HLEnvironment
 import dev.healthlog.android.designsystem.HLSheetBar
 import dev.healthlog.android.designsystem.IcuFormats
+import dev.healthlog.android.designsystem.ResourceCatalogue
 import dev.healthlog.android.repositories.OutboxStore
 import dev.healthlog.android.repositories.PlainOutboxPayloads
 import dev.healthlog.android.services.InMemoryKeychain
@@ -40,6 +41,7 @@ import dev.healthlog.android.util.Bundle
 import dev.healthlog.android.util.HLClock
 import dev.healthlog.android.util.InMemoryUserDefaults
 import dev.healthlog.android.util.LocaleFormats
+import dev.healthlog.android.util.Localized
 import dev.healthlog.android.util.localized
 import java.util.concurrent.CopyOnWriteArrayList
 import java.util.concurrent.TimeUnit
@@ -95,9 +97,13 @@ class SignInFlowTest {
     @Volatile
     private var versionDelay = 0L
 
+    private val catalogue = Localized.catalogue
+
     @Before
     fun start() {
         LocaleFormats.current = IcuFormats
+        // Its own texts, not the ones a class before this one in the same process left in another language.
+        Localized.catalogue = ResourceCatalogue { ApplicationProvider.getApplicationContext<Context>().resources }
         // As in a debug build: a server without a certificate is allowed.
         Bundle.main = Bundle(bundleIdentifier = "dev.healthlog.android.debug", isDebug = true)
         server.dispatcher = object : Dispatcher() {
@@ -113,6 +119,7 @@ class SignInFlowTest {
     fun stop() {
         server.close()
         Bundle.main = Bundle()
+        Localized.catalogue = catalogue
     }
 
     private fun json(status: Int, body: String) = MockResponse.Builder().code(status).setHeader("Content-Type", "application/json").body(body).build()

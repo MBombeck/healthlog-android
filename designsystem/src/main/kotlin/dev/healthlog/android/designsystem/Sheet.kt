@@ -194,7 +194,7 @@ private fun SheetWindow(isClosing: Boolean, onClosed: () -> Unit, content: @Comp
             Box(
                 Modifier
                     .offset { IntOffset(0, (if (isCover) travel.offset.coerceAtLeast(0f) else travel.offset).roundToInt()) }
-                    .widthIn(max = HLLayout.readableWidth)
+                    .then(if (isCover) Modifier else Modifier.widthIn(max = HLLayout.readableWidth))
                     .fillMaxWidth()
                     // Read in the layout: while the sheet moves nothing in it is composed again.
                     .layout { measurable, constraints ->

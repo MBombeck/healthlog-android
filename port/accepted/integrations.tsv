@@ -50,7 +50,7 @@
 32 1291 338 140	id=integration.fitbit.retired.notice role=staticText label=Google hat die Fitbit-Anbindung abgeschaltet. Über diese Verbindung kommen keine Daten mehr.
 32 1439 338 157	role=staticText label=Alles bereits Importierte bleibt erhalten. Google Health liest dieselben Fitbit- und Pixel-Geräte und lässt sich unter Integrationen verbinden.
 32 1604 288 61	id=integration.fitbit.retired.guide role=button label=So verbindest du Google Health actionable=True
-148 74 106 20	role=staticText label=Integrationen heading=True
+133 71 136 27	role=staticText label=Integrationen heading=True
 16 62 44 44	id=BackButton role=button label=Zurück actionable=True
 32 144 194 32	text=Weitere Dienste lines=1
 32 251 106 32	text=Withings lines=1
@@ -71,7 +71,7 @@
 32 1291 338 140	text=Google hat die Fitbit-Anbindung abgeschaltet. Über diese Verbindung kommen keine Daten mehr. lines=4
 32 1439 338 157	text=Alles bereits Importierte bleibt erhalten. Google Health liest dieselben Fitbit- und Pixel-Geräte und lässt sich unter Integrationen verbinden. lines=5
 32 1604 317 61	text=So verbindest du Google Health lines=2
-148 74 106 20	text=Integrationen lines=1
+133 71 136 27	text=Integrationen lines=1
 # germanLight
 32 144 338 18	role=staticText label=Weitere Dienste heading=True
 32 186 338 44	id=settings.integrations.withingsRow role=button label=Handeln nötig actionable=True

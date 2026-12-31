@@ -24,7 +24,7 @@
 32 282 338 130	id=customMetrics.row.ferritin role=button label=Trinkmenge, letzter Wert 1,4 l actionable=True actions=['Löschen', 'Bearbeiten']
 32 428 338 99	id=customMetrics.row.empty role=button label=Schulterbeweglichkeit, noch keine Werte actionable=True actions=['Löschen', 'Bearbeiten']
 16 543 370 157	role=staticText label=Eigene Metriken werden nicht mit Health Connect synchronisiert. In die Zusammenhangs-Analyse fließen sie nur ein, wenn du das bei der Metrik einschaltest.
-137 74 128 20	role=staticText label=Eigene Metriken heading=True
+119 71 164 27	role=staticText label=Eigene Metriken heading=True
 16 62 44 44	id=BackButton role=button label=Zurück actionable=True
 342 62 44 44	id=customMetric.list.add role=button label=Metrik anlegen actionable=True
 32 136 188 32	text=Griffkraft rechts lines=1
@@ -39,7 +39,7 @@
 32 462 74 29	text=≥ 120 ° lines=1
 32 495 26 32	text=— lines=1
 16 543 370 157	text=Eigene Metriken werden nicht mit Health Connect synchronisiert. In die Zusammenhangs-Analyse fließen sie nur ein, wenn du das bei der Metrik einschaltest. lines=5
-137 74 128 20	text=Eigene Metriken lines=1
+119 71 164 27	text=Eigene Metriken lines=1
 # germanLight
 32 136 338 44	id=customMetrics.row.grip role=button label=Griffkraft rechts, letzter Wert 47,5 kg actionable=True actions=['Löschen', 'Bearbeiten']
 32 196 338 44	id=customMetrics.row.ferritin role=button label=Trinkmenge, letzter Wert 1,4 l actionable=True actions=['Löschen', 'Bearbeiten']

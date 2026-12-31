@@ -1,9 +1,15 @@
 package dev.healthlog.android.screens.dashboard
 
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
 import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.layout.onSizeChanged
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.SemanticsActions
 import androidx.compose.ui.semantics.SemanticsProperties
+import androidx.compose.ui.semantics.getOrNull
+import androidx.compose.ui.test.SemanticsMatcher
 import androidx.compose.ui.test.junit4.ComposeContentTestRule
 import androidx.compose.ui.test.onAllNodesWithContentDescription
 import androidx.compose.ui.test.onAllNodesWithTag
@@ -11,6 +17,7 @@ import androidx.compose.ui.test.onAllNodesWithText
 import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performScrollTo
+import dev.healthlog.android.designsystem.HLScoreRingTone
 import dev.healthlog.android.designsystem.HLSyncActivityGlyph
 import dev.healthlog.android.designsystem.Sheet
 import dev.healthlog.android.models.SleepRatingLevel
@@ -27,11 +34,14 @@ import dev.healthlog.android.stores.SyncAttention
 import dev.healthlog.android.stores.SyncSlotGlyph
 import dev.healthlog.android.testing.capture.CaptureVariant
 import dev.healthlog.android.testing.capture.settle
+import dev.healthlog.android.util.HLClock
+import dev.healthlog.android.util.Task
 import dev.healthlog.android.util.UserDefaults
 import dev.healthlog.android.util.localized
 import dev.healthlog.android.widgetshared.MedicationCapabilities
 import dev.healthlog.android.widgetshared.MedicationCapability
 import dev.healthlog.android.widgetshared.MedicationDosePhase
+import java.util.concurrent.CountDownLatch
 import kotlinx.coroutines.runBlocking
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue
@@ -84,6 +94,91 @@ class DashboardScreenCapture(variant: CaptureVariant) : HomeCapture(variant) {
         world.goOffline()
         runBlocking { world.container.overview.dashboardStore.refresh(force = true) }
         settle()
+    }
+
+    /** Opened in the morning without a connection: the tiles of yesterday with their time, and no doses. */
+    @Test
+    fun offlineStart() = page("dashboard-offline-last-values", HomeWorld(HomeWorld.Mode.older, isFull = true).apply { layout = layout.replace("\"todayCardVisible\":true", "\"todayCardVisible\":false").replace("\"widgets\":[", "\"widgets\":[$DOSES_TILE,") }) { world ->
+        waitForTag("dashboard.complianceRing.tap")
+        world.goOffline()
+        HLClock.hold(HLClock.now().plusSeconds(21 * 3600), HLClock.zone())
+        // The request itself goes on waiting for a network.
+        Task { world.container.overview.dashboardStore.refresh() }
+        waitForTag("metric.storedState")
+        settle()
+        assertEquals("yesterday's doses", 0, onAllNodesWithTag("dashboard.complianceRing.tap").fetchSemanticsNodes().size)
+        onNodeWithTag("metric.storedState").performScrollTo()
+    }
+
+    /** No connection from the first moment on, and requests that wait for one: nothing is on its way, so no outline says so. */
+    @Test
+    fun offlineFromTheStart() = page("dashboard-offline-start", HomeWorld(HomeWorld.Mode.silent)) { world ->
+        waitForTag("dashboard.scores.skeleton")
+        world.container.backendAvailability.start(world.container.reachability)
+        world.goOffline()
+        waitForTag("dashboard.todayHero.error")
+        for (outline in listOf("dashboard.scores.skeleton", "dashboard.skeleton")) assertEquals(outline, 0, onAllNodesWithTag(outline).fetchSemanticsNodes().size)
+    }
+
+    /** The outline of the scores takes the room of the scores: what stands below does not move when they come. */
+    @Test
+    fun scoresTakeThePlaceOfTheirOutline() {
+        val tiles = listOf(TodayScoreTile.Score.health, TodayScoreTile.Score.sleep, TodayScoreTile.Score.readiness).map {
+            TodayScoreTile(it, "Score", "Score", "78", 0.78, HLScoreRingTone.Neutral, isStale = false, lastValueLine = null, href = null, spokenBase = "Score")
+        }
+        val heights = mutableMapOf<String, Int>()
+        drive({
+            Column {
+                Box(Modifier.onSizeChanged { heights["outline"] = it.height }) { TodayScoreRowSkeleton() }
+                Box(Modifier.onSizeChanged { heights["scores"] = it.height }) { TodayScoreRow(tiles, onOpen = {}) }
+            }
+        }) { waitForIdle() }
+        assertEquals(heights["scores"], heights["outline"])
+    }
+
+    /** The saved order comes after the values. The tiles wait for it, so none changes its place. */
+    @Test
+    fun tilesStandStillFromTheFirstMoment() {
+        val order = CountDownLatch(1)
+        val world = HomeWorld(isFull = true) { path, _ ->
+            if (path == "/api/dashboard/snapshot" || path == "/api/dashboard/widgets") order.await()
+            null
+        }
+        fun ComposeContentTestRule.kinds() = onAllNodes(SemanticsMatcher("a tile") { "dashboard.tile." in it.config.getOrNull(SemanticsProperties.TestTag).orEmpty() })
+            .fetchSemanticsNodes().sortedWith(compareBy({ it.positionInRoot.y }, { it.positionInRoot.x })).map { it.config[SemanticsProperties.TestTag] }
+        drive({ HomeStack(world.container) }) {
+            try {
+                waitFor { world.container.overview.dashboardStore.summary != null }
+                mainClock.advanceTimeBy(500)
+                val early = kinds()
+                order.countDown()
+                waitFor { world.container.overview.run { dailyBriefingStore.snapshotBriefing != null && dashboardLayoutStore.lastUpdatedAt != null } }
+                waitFor { kinds().isNotEmpty() }
+                assertEquals("tiles before their order was known", emptyList<String>(), early)
+                assertEquals(listOf("dashboard.tile.bloodPressure", "dashboard.tile.weight"), kinds().take(2))
+            } finally {
+                order.countDown()
+                world.close()
+            }
+        }
+    }
+
+    /** A server that never says the order does not keep the values back. */
+    @Test
+    fun tilesDoNotWaitForever() {
+        val never = CountDownLatch(1)
+        val world = HomeWorld { path, _ ->
+            if (path == "/api/dashboard/snapshot") never.await()
+            null
+        }
+        drive({ HomeStack(world.container) }) {
+            try {
+                waitForTag("dashboard.tile.weight")
+            } finally {
+                never.countDown()
+                world.close()
+            }
+        }
     }
 
     /** More to do than the card shows at once. */

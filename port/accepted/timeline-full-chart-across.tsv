@@ -1,0 +1,375 @@
+# englishDark
+0 0 874 402	id=timeline.screen role=other
+16 128 842 291	id=timeline.board role=other
+16 152 842 44	role=other label=Illness value=Bluthochdruck, since Feb 1, 2024; Bronchitis, Oct 12, 2026 to Oct 30, 2026
+16 196 842 22	role=other label=Allergies value=Birkenpollen, since Feb 1, 2024
+16 218 842 22	role=other label=Medications value=Lisinopril 10 mg, since May 4, 2026
+16 240 842 22	role=other label=Vaccinations value=Influenza, Oct 2, 2026
+16 262 842 38	role=other label=Doctor and procedures value=Kardiologie, Sep 17, 2026
+16 300 842 22	role=other label=Lab results value=Lab results, 9 values, Nov 3, 2026
+16 330 842 34	role=other label=Weight value=78.6 kg, steady
+16 365 842 54	role=other label=Resting heart rate value=65 bpm, falling
+16 435 264 15	role=staticText label=Tap a moment on the timeline to see it here.
+16 458 842 74	id=timeline.summary role=other
+16 458 205 18	id=timeline.summary.title role=staticText label=Week of November 23, 2026 heading=True actions=['Next', 'Previous']
+16 486 720 20	role=staticText label=Weight, avg of 6, 78.6 kg
+16 510 720 20	role=staticText label=Resting heart rate, avg of 6, 65 bpm
+16 548 842 44	id=timeline.gaps role=button label=What is still missing value=Collapsed actionable=True
+16 62 44 44	id=BackButton role=button label=Back actionable=True
+726 62 44 44	id=timeline.choices role=button label=Show actionable=True
+770 62 44 44	id=timeline.fullChart.open role=button label=Full Screen actionable=True
+814 62 44 44	id=timeline.addLifeEvent role=button label=Add life event actionable=True
+0 0 874 402	id=timeline.fullChart role=other
+16 60 842 342	id=timeline.fullChart.board role=other
+16 84 842 44	role=other label=Illness value=Bluthochdruck, since Feb 1, 2024; Bronchitis, Oct 12, 2026 to Oct 30, 2026
+16 128 842 22	role=other label=Allergies value=Birkenpollen, since Feb 1, 2024
+16 150 842 22	role=other label=Medications value=Lisinopril 10 mg, since May 4, 2026
+16 172 842 22	role=other label=Vaccinations value=Influenza, Oct 2, 2026
+16 194 842 38	role=other label=Doctor and procedures value=Kardiologie, Sep 17, 2026
+16 232 842 22	role=other label=Lab results value=Lab results, 9 values, Nov 3, 2026
+16 262 842 77	role=other label=Weight value=78.6 kg, steady
+16 339 842 63	role=other label=Resting heart rate value=65 bpm, falling
+16 16 44 44	id=timeline.fullChart.close role=button label=Close actionable=True
+281 16 312 44	id=hl.periodBar role=other label=Select time range
+281 16 52 44	role=button label=1 week actionable=True
+333 16 52 44	role=button label=1 month actionable=True
+385 16 52 44	role=button label=3 months actionable=True selected=True
+437 16 52 44	role=button label=6 months actionable=True
+489 16 52 44	role=button label=12 months actionable=True
+541 16 52 44	role=button label=Everything actionable=True
+814 16 44 44	id=timeline.fullChart.choices role=button label=Show actionable=True
+337 128 53 14	text=Oct 2026 lines=1
+577 128 23 14	text=Nov lines=1
+788 128 33 13	text=Today lines=1
+34 152 45 18	text=Illness lines=1
+156 154 78 13	text=Bluthochdruck lines=1
+418 176 54 13	text=Bronchitis lines=1
+41 196 62 18	text=Allergies lines=1
+156 198 67 13	text=Birkenpollen lines=1
+41 218 86 18	text=Medications lines=1
+156 220 84 13	text=Lisinopril 10 mg lines=1
+41 240 90 18	text=Vaccinations lines=1
+342 240 50 12	text=Influenza lines=1
+42 262 102 38	text=Doctor and procedures lines=2
+226 262 61 12	text=Kardiologie lines=1
+40 300 78 18	text=Lab results lines=1
+589 300 111 12	text=Lab results, 9 values lines=1
+34 330 50 18	text=Weight lines=1
+34 350 42 14	text=78.6 kg lines=1
+34 365 110 38	text=Resting heart rate lines=2
+34 405 43 14	text=65 bpm lines=1
+16 435 264 15	text=Tap a moment on the timeline to see it here. lines=1
+16 458 205 18	text=Week of November 23, 2026 lines=1
+34 486 48 18	text=Weight lines=1
+90 489 583 14	text=avg of 6 lines=1
+681 486 55 18	text=78.6 kg lines=1
+34 510 121 18	text=Resting heart rate lines=1
+163 513 511 14	text=avg of 6 lines=1
+681 510 55 18	text=65 bpm lines=1
+357 561 141 18	text=What is still missing lines=1
+337 60 53 14	text=Oct 2026 lines=1
+577 60 23 14	text=Nov lines=1
+788 60 33 13	text=Today lines=1
+34 84 45 18	text=Illness lines=1
+156 86 78 13	text=Bluthochdruck lines=1
+418 108 54 13	text=Bronchitis lines=1
+41 128 62 18	text=Allergies lines=1
+156 130 67 13	text=Birkenpollen lines=1
+41 150 86 18	text=Medications lines=1
+156 152 84 13	text=Lisinopril 10 mg lines=1
+41 172 90 18	text=Vaccinations lines=1
+342 172 50 12	text=Influenza lines=1
+42 194 102 38	text=Doctor and procedures lines=2
+226 194 61 12	text=Kardiologie lines=1
+40 232 78 18	text=Lab results lines=1
+589 232 111 12	text=Lab results, 9 values lines=1
+34 284 50 18	text=Weight lines=1
+34 304 42 14	text=78.6 kg lines=1
+34 355 108 16	text=Resting heart rate lines=1
+34 373 43 14	text=65 bpm lines=1
+300 29 15 18	text=W lines=1
+352 29 14 18	text=M lines=1
+399 29 23 18	text=3M lines=1
+451 29 23 18	text=6M lines=1
+510 29 10 18	text=Y lines=1
+558 29 18 18	text=All lines=1
+# germanLargestFont
+0 0 874 402	id=timeline.screen role=other
+16 128 842 673	id=timeline.board role=other
+0 152 874 104	role=other label=Krankheit value=Bluthochdruck, seit 1. Feb. 2024; Bronchitis, 12. Okt. 2026 bis 30. Okt. 2026
+0 256 874 75	role=other label=Allergien value=Birkenpollen, seit 1. Feb. 2024
+0 331 874 72	role=other label=Medikamente value=Lisinopril 10 mg, seit 4. Mai 2026
+0 403 874 72	role=other label=Impfungen value=Influenza, 2. Okt. 2026
+0 476 874 72	role=other label=Arzt und Eingriffe value=Kardiologie, 17. Sept. 2026
+0 548 874 72	role=other label=Laborwerte value=Labor, 9 Werte, 3. Nov. 2026
+0 629 874 86	role=other label=Gewicht value=78,6 kg, gleichbleibend
+0 715 874 86	role=other label=Ruhepuls value=65 bpm, fallend
+16 817 516 30	role=staticText label=Tippe auf einen Zeitpunkt, um ihn hier zu sehen.
+16 854 842 120	id=timeline.summary role=other
+16 854 392 32	id=timeline.summary.title role=staticText label=Woche vom 23. November 2026 heading=True actions=['Weiter', 'Zurück']
+16 897 720 36	role=staticText label=Gewicht, Ø aus 6, 78,6 kg
+16 937 720 36	role=staticText label=Ruhepuls, Ø aus 6, 65 bpm
+16 991 842 44	id=timeline.gaps role=button label=Was hier noch fehlt value=Eingeklappt actionable=True
+16 62 44 44	id=BackButton role=button label=Zurück actionable=True
+726 62 44 44	id=timeline.choices role=button label=Anzeigen actionable=True
+770 62 44 44	id=timeline.fullChart.open role=button label=Vollbild actionable=True
+814 62 44 44	id=timeline.addLifeEvent role=button label=Lebensereignis eintragen actionable=True
+0 0 874 402	id=timeline.fullChart role=other
+16 80 842 645	id=timeline.fullChart.board role=other
+0 104 874 104	role=other label=Krankheit value=Bluthochdruck, seit 1. Feb. 2024; Bronchitis, 12. Okt. 2026 bis 30. Okt. 2026
+0 208 874 75	role=other label=Allergien value=Birkenpollen, seit 1. Feb. 2024
+0 283 874 72	role=other label=Medikamente value=Lisinopril 10 mg, seit 4. Mai 2026
+0 355 874 72	role=other label=Impfungen value=Influenza, 2. Okt. 2026
+0 428 874 72	role=other label=Arzt und Eingriffe value=Kardiologie, 17. Sept. 2026
+0 500 874 72	role=other label=Laborwerte value=Labor, 9 Werte, 3. Nov. 2026
+0 581 874 72	role=other label=Gewicht value=78,6 kg, gleichbleibend
+0 653 874 72	role=other label=Ruhepuls value=65 bpm, fallend
+16 10 64 64	id=timeline.fullChart.close role=button label=Schließen actionable=True
+364 25 147 35	role=button label=Zeitraum value=3 Monate actionable=True
+794 10 64 64	id=timeline.fullChart.choices role=button label=Anzeigen actionable=True
+62 128 88 24	text=14. Sept. lines=1
+196 128 92 24	text=28. Sept. lines=1
+331 128 76 24	text=12. Okt. lines=1
+465 128 80 24	text=26. Okt. lines=1
+599 128 70 24	text=9. Nov. lines=1
+777 128 59 24	text=Heute lines=1
+43 156 115 32	text=Krankheit lines=1
+16 188 142 25	text=Bluthochdruck lines=1
+327 220 97 25	text=Bronchitis lines=1
+59 262 105 32	text=Allergien lines=1
+16 295 120 25	text=Birkenpollen lines=1
+59 335 163 32	text=Medikamente lines=1
+16 367 150 25	text=Lisinopril 10 mg lines=1
+58 407 130 32	text=Impfungen lines=1
+232 440 89 22	text=Influenza lines=1
+61 480 207 32	text=Arzt und Eingriffe lines=1
+88 512 109 22	text=Kardiologie lines=1
+56 552 137 32	text=Laborwerte lines=1
+540 584 142 22	text=Labor, 9 Werte lines=1
+356 633 98 32	text=Gewicht lines=1
+462 635 75 29	text=78,6 kg lines=1
+347 719 111 32	text=Ruhepuls lines=1
+465 721 80 29	text=65 bpm lines=1
+16 817 516 30	text=Tippe auf einen Zeitpunkt, um ihn hier zu sehen. lines=1
+16 854 392 32	text=Woche vom 23. November 2026 lines=1
+34 897 96 32	text=Gewicht lines=1
+138 899 495 29	text=Ø aus 6 lines=1
+641 897 95 32	text=78,6 kg lines=1
+34 937 109 32	text=Ruhepuls lines=1
+151 939 482 29	text=Ø aus 6 lines=1
+640 937 96 32	text=65 bpm lines=1
+304 997 235 32	text=Was hier noch fehlt lines=1
+62 80 88 24	text=14. Sept. lines=1
+196 80 92 24	text=28. Sept. lines=1
+331 80 76 24	text=12. Okt. lines=1
+465 80 80 24	text=26. Okt. lines=1
+599 80 70 24	text=9. Nov. lines=1
+777 80 59 24	text=Heute lines=1
+43 108 115 32	text=Krankheit lines=1
+16 140 142 25	text=Bluthochdruck lines=1
+327 172 97 25	text=Bronchitis lines=1
+59 214 105 32	text=Allergien lines=1
+16 247 120 25	text=Birkenpollen lines=1
+59 287 163 32	text=Medikamente lines=1
+16 319 150 25	text=Lisinopril 10 mg lines=1
+58 359 130 32	text=Impfungen lines=1
+232 392 89 22	text=Influenza lines=1
+61 432 207 32	text=Arzt und Eingriffe lines=1
+88 464 109 22	text=Kardiologie lines=1
+56 504 137 32	text=Laborwerte lines=1
+540 536 142 22	text=Labor, 9 Werte lines=1
+356 585 98 32	text=Gewicht lines=1
+462 587 75 29	text=78,6 kg lines=1
+347 657 111 32	text=Ruhepuls lines=1
+465 659 80 29	text=65 bpm lines=1
+364 25 119 35	text=3 Monate lines=1
+# germanLight
+0 0 874 402	id=timeline.screen role=other
+16 128 842 271	id=timeline.board role=other
+16 152 842 44	role=other label=Krankheit value=Bluthochdruck, seit 1. Feb. 2024; Bronchitis, 12. Okt. 2026 bis 30. Okt. 2026
+16 196 842 22	role=other label=Allergien value=Birkenpollen, seit 1. Feb. 2024
+16 218 842 22	role=other label=Medikamente value=Lisinopril 10 mg, seit 4. Mai 2026
+16 240 842 22	role=other label=Impfungen value=Influenza, 2. Okt. 2026
+16 262 842 38	role=other label=Arzt und Eingriffe value=Kardiologie, 17. Sept. 2026
+16 300 842 22	role=other label=Laborwerte value=Labor, 9 Werte, 3. Nov. 2026
+16 330 842 34	role=other label=Gewicht value=78,6 kg, gleichbleibend
+16 365 842 34	role=other label=Ruhepuls value=65 bpm, fallend
+16 415 291 15	role=staticText label=Tippe auf einen Zeitpunkt, um ihn hier zu sehen.
+16 438 842 74	id=timeline.summary role=other
+16 438 230 18	id=timeline.summary.title role=staticText label=Woche vom 23. November 2026 heading=True actions=['Weiter', 'Zurück']
+16 466 720 20	role=staticText label=Gewicht, Ø aus 6, 78,6 kg
+16 490 720 20	role=staticText label=Ruhepuls, Ø aus 6, 65 bpm
+16 528 842 44	id=timeline.gaps role=button label=Was hier noch fehlt value=Eingeklappt actionable=True
+16 62 44 44	id=BackButton role=button label=Zurück actionable=True
+726 62 44 44	id=timeline.choices role=button label=Anzeigen actionable=True
+770 62 44 44	id=timeline.fullChart.open role=button label=Vollbild actionable=True
+814 62 44 44	id=timeline.addLifeEvent role=button label=Lebensereignis eintragen actionable=True
+0 0 874 402	id=timeline.fullChart role=other
+16 60 842 342	id=timeline.fullChart.board role=other
+16 84 842 44	role=other label=Krankheit value=Bluthochdruck, seit 1. Feb. 2024; Bronchitis, 12. Okt. 2026 bis 30. Okt. 2026
+16 128 842 22	role=other label=Allergien value=Birkenpollen, seit 1. Feb. 2024
+16 150 842 22	role=other label=Medikamente value=Lisinopril 10 mg, seit 4. Mai 2026
+16 172 842 22	role=other label=Impfungen value=Influenza, 2. Okt. 2026
+16 194 842 38	role=other label=Arzt und Eingriffe value=Kardiologie, 17. Sept. 2026
+16 232 842 22	role=other label=Laborwerte value=Labor, 9 Werte, 3. Nov. 2026
+16 262 842 77	role=other label=Gewicht value=78,6 kg, gleichbleibend
+16 339 842 63	role=other label=Ruhepuls value=65 bpm, fallend
+16 16 44 44	id=timeline.fullChart.close role=button label=Schließen actionable=True
+281 16 312 44	id=hl.periodBar role=other label=Zeitraum auswählen
+281 16 52 44	role=button label=1 Woche actionable=True
+333 16 52 44	role=button label=1 Monat actionable=True
+385 16 52 44	role=button label=3 Monate actionable=True selected=True
+437 16 52 44	role=button label=6 Monate actionable=True
+489 16 52 44	role=button label=12 Monate actionable=True
+541 16 52 44	role=button label=Alles actionable=True
+814 16 44 44	id=timeline.fullChart.choices role=button label=Anzeigen actionable=True
+337 128 56 14	text=Okt. 2026 lines=1
+577 128 23 14	text=Nov lines=1
+788 128 32 13	text=Heute lines=1
+34 152 68 18	text=Krankheit lines=1
+156 154 78 13	text=Bluthochdruck lines=1
+418 176 54 13	text=Bronchitis lines=1
+41 196 63 18	text=Allergien lines=1
+156 198 67 13	text=Birkenpollen lines=1
+41 218 96 18	text=Medikamente lines=1
+156 220 84 13	text=Lisinopril 10 mg lines=1
+41 240 76 18	text=Impfungen lines=1
+342 240 50 12	text=Influenza lines=1
+42 262 102 38	text=Arzt und Eingriffe lines=2
+226 262 61 12	text=Kardiologie lines=1
+40 300 81 18	text=Laborwerte lines=1
+589 300 79 12	text=Labor, 9 Werte lines=1
+34 330 58 18	text=Gewicht lines=1
+34 350 42 14	text=78,6 kg lines=1
+34 365 65 18	text=Ruhepuls lines=1
+34 385 43 14	text=65 bpm lines=1
+16 415 291 15	text=Tippe auf einen Zeitpunkt, um ihn hier zu sehen. lines=1
+16 438 230 18	text=Woche vom 23. November 2026 lines=1
+34 466 57 18	text=Gewicht lines=1
+99 469 574 14	text=Ø aus 6 lines=1
+681 466 55 18	text=78,6 kg lines=1
+34 490 64 18	text=Ruhepuls lines=1
+106 493 567 14	text=Ø aus 6 lines=1
+681 490 55 18	text=65 bpm lines=1
+359 541 138 18	text=Was hier noch fehlt lines=1
+337 60 56 14	text=Okt. 2026 lines=1
+577 60 23 14	text=Nov lines=1
+788 60 32 13	text=Heute lines=1
+34 84 68 18	text=Krankheit lines=1
+156 86 78 13	text=Bluthochdruck lines=1
+418 108 54 13	text=Bronchitis lines=1
+41 128 63 18	text=Allergien lines=1
+156 130 67 13	text=Birkenpollen lines=1
+41 150 96 18	text=Medikamente lines=1
+156 152 84 13	text=Lisinopril 10 mg lines=1
+41 172 76 18	text=Impfungen lines=1
+342 172 50 12	text=Influenza lines=1
+42 194 102 38	text=Arzt und Eingriffe lines=2
+226 194 61 12	text=Kardiologie lines=1
+40 232 81 18	text=Laborwerte lines=1
+589 232 79 12	text=Labor, 9 Werte lines=1
+34 284 58 18	text=Gewicht lines=1
+34 304 42 14	text=78,6 kg lines=1
+34 354 65 18	text=Ruhepuls lines=1
+34 374 43 14	text=65 bpm lines=1
+300 29 15 18	text=W lines=1
+352 29 14 18	text=M lines=1
+399 29 23 18	text=3M lines=1
+451 29 23 18	text=6M lines=1
+511 29 9 18	text=J lines=1
+554 29 27 18	text=Alle lines=1
+# koreanLight
+0 0 874 402	id=timeline.screen role=other
+16 128 842 263	id=timeline.board role=other
+16 152 842 44	role=other label=아픈 날 value=Bluthochdruck, 2024년 2월 1일부터; Bronchitis, 2026년 10월 12일~2026년 10월 30일
+16 196 842 22	role=other label=알레르기 value=Birkenpollen, 2024년 2월 1일부터
+16 218 842 22	role=other label=복약 value=Lisinopril 10 mg, 2026년 5월 4일부터
+16 240 842 22	role=other label=예방접종 value=Influenza, 2026년 10월 2일
+16 262 842 22	role=other label=진료 및 시술 value=Kardiologie, 2026년 9월 17일
+16 284 842 22	role=other label=검사 결과 value=검사, 9개 수치, 2026년 11월 3일
+16 314 842 38	role=other label=체중 value=78.6 kg, 유지
+16 353 842 38	role=other label=안정 시 심박수 value=65 bpm, 하락
+16 407 249 19	role=staticText label=타임라인의 시점을 탭하면 여기에 표시됩니다.
+16 434 842 82	id=timeline.summary role=other
+16 434 135 22	id=timeline.summary.title role=staticText label=2026년 11월 23일 주 heading=True actions=['다음', '이전']
+16 466 720 22	role=staticText label=체중, 6회 평균, 78.6 kg
+16 492 720 22	role=staticText label=안정 시 심박수, 6회 평균, 65 bpm
+16 532 842 44	id=timeline.gaps role=button label=아직 비어 있는 것 value=접힘 actionable=True
+16 62 44 44	id=BackButton role=button label=뒤로 actionable=True
+726 62 44 44	id=timeline.choices role=button label=표시 actionable=True
+770 62 44 44	id=timeline.fullChart.open role=button label=전체 화면 actionable=True
+814 62 44 44	id=timeline.addLifeEvent role=button label=삶의 사건 추가 actionable=True
+0 0 874 402	id=timeline.fullChart role=other
+16 60 842 340	id=timeline.fullChart.board role=other
+16 84 842 44	role=other label=아픈 날 value=Bluthochdruck, 2024년 2월 1일부터; Bronchitis, 2026년 10월 12일~2026년 10월 30일
+16 128 842 22	role=other label=알레르기 value=Birkenpollen, 2024년 2월 1일부터
+16 150 842 22	role=other label=복약 value=Lisinopril 10 mg, 2026년 5월 4일부터
+16 172 842 22	role=other label=예방접종 value=Influenza, 2026년 10월 2일
+16 194 842 22	role=other label=진료 및 시술 value=Kardiologie, 2026년 9월 17일
+16 216 842 22	role=other label=검사 결과 value=검사, 9개 수치, 2026년 11월 3일
+16 246 842 77	role=other label=체중 value=78.6 kg, 유지
+16 323 842 77	role=other label=안정 시 심박수 value=65 bpm, 하락
+16 16 44 44	id=timeline.fullChart.close role=button label=닫기 actionable=True
+281 16 312 44	id=hl.periodBar role=other label=기간 선택
+281 16 52 44	role=button label=1주 actionable=True
+333 16 52 44	role=button label=1개월 actionable=True
+385 16 52 44	role=button label=3개월 actionable=True selected=True
+437 16 52 44	role=button label=6개월 actionable=True
+489 16 52 44	role=button label=12개월 actionable=True
+541 16 52 44	role=button label=전체 actionable=True
+814 16 44 44	id=timeline.fullChart.choices role=button label=표시 actionable=True
+337 128 68 18	text=2026년 10월 lines=1
+577 128 21 18	text=11월 lines=1
+794 128 21 16	text=오늘 lines=1
+34 152 46 22	text=아픈 날 lines=1
+156 154 78 13	text=Bluthochdruck lines=1
+418 176 54 13	text=Bronchitis lines=1
+41 196 55 22	text=알레르기 lines=1
+156 198 67 13	text=Birkenpollen lines=1
+41 218 28 22	text=복약 lines=1
+156 220 84 13	text=Lisinopril 10 mg lines=1
+41 240 55 22	text=예방접종 lines=1
+342 240 50 12	text=Influenza lines=1
+42 262 77 22	text=진료 및 시술 lines=1
+226 262 61 12	text=Kardiologie lines=1
+40 284 59 22	text=검사 결과 lines=1
+589 284 68 12	text=검사, 9개 수치 lines=1
+34 314 28 22	text=체중 lines=1
+34 338 42 14	text=78.6 kg lines=1
+34 353 91 22	text=안정 시 심박수 lines=1
+34 377 43 14	text=65 bpm lines=1
+16 407 249 19	text=타임라인의 시점을 탭하면 여기에 표시됩니다. lines=1
+16 434 135 22	text=2026년 11월 23일 주 lines=1
+34 466 28 22	text=체중 lines=1
+70 469 603 18	text=6회 평균 lines=1
+681 466 55 18	text=78.6 kg lines=1
+34 492 90 22	text=안정 시 심박수 lines=1
+132 495 541 18	text=6회 평균 lines=1
+681 492 55 18	text=65 bpm lines=1
+374 543 108 22	text=아직 비어 있는 것 lines=1
+337 60 68 18	text=2026년 10월 lines=1
+577 60 21 18	text=11월 lines=1
+794 60 21 16	text=오늘 lines=1
+34 84 46 22	text=아픈 날 lines=1
+156 86 78 13	text=Bluthochdruck lines=1
+418 108 54 13	text=Bronchitis lines=1
+41 128 55 22	text=알레르기 lines=1
+156 130 67 13	text=Birkenpollen lines=1
+41 150 28 22	text=복약 lines=1
+156 152 84 13	text=Lisinopril 10 mg lines=1
+41 172 55 22	text=예방접종 lines=1
+342 172 50 12	text=Influenza lines=1
+42 194 77 22	text=진료 및 시술 lines=1
+226 194 61 12	text=Kardiologie lines=1
+40 216 59 22	text=검사 결과 lines=1
+589 216 68 12	text=검사, 9개 수치 lines=1
+34 266 28 22	text=체중 lines=1
+34 290 42 14	text=78.6 kg lines=1
+34 343 91 22	text=안정 시 심박수 lines=1
+34 367 43 14	text=65 bpm lines=1
+295 27 24 22	text=1주 lines=1
+340 27 37 22	text=1개월 lines=1
+392 27 38 22	text=3개월 lines=1
+444 27 37 22	text=6개월 lines=1
+503 27 24 22	text=1년 lines=1
+553 27 28 22	text=전체 lines=1

@@ -11,7 +11,7 @@ import org.junit.Test
 
 /** The names of server 1.51: declared in one place, never shown raw. What a page does with them is tested with the page. */
 class NewNamesForOlderAppsTests {
-    private val names = listOf("insights.readiness-night-parts", "nutrients.meal-codes", "sleep.pap-nights", "health-connect.screen-time")
+    private val names = listOf("insights.readiness-night-parts", "nutrients.meal-codes", "medication.topical", "sleep.pap-nights", "health-connect.screen-time")
     private val keys = ServerFeatureKeys.joined(names)
 
     @Test

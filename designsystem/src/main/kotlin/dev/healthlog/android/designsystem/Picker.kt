@@ -86,13 +86,12 @@ fun <T> SegmentedPicker(
                         .padding(horizontal = HLSpace.xs),
                     contentAlignment = Alignment.Center,
                 ) {
-                    // A segment keeps its type at every text size, as the system's does.
                     Text(
                         label(option),
-                        font = Font.system(13.dp, if (isSelected) Font.Weight.semibold else Font.Weight.medium),
+                        font = Font.system(LocalDynamicTypeSize.current.inBar(13.dp), if (isSelected) Font.Weight.semibold else Font.Weight.medium),
                         foregroundStyle = SystemColor.label,
                         lineLimit = 1,
-                        minimumScaleFactor = 0.7f,
+                        minimumScaleFactor = 0.7f * LocalDynamicTypeSize.current.minimumScaleInBar,
                         multilineTextAlignment = TextAlign.Center,
                     )
                 }

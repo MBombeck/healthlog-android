@@ -16,10 +16,10 @@
 24 715 354 56	id=mood.face.3 role=button label=OK value=3 von 5 actionable=True
 24 779 354 56	id=mood.face.2 role=button label=Schlecht value=2 von 5 actionable=True
 24 843 354 56	id=mood.face.1 role=button label=Lausig value=1 von 5 actionable=True
-141 465 119 20	role=staticText label=Wie geht's dir? heading=True
+125 462 151 27	role=staticText label=Wie geht's dir? heading=True
 24 453 44 44	id=hl.sheet.close role=button label=Schließen actionable=True
 79 525 280 32	text=Montag, 30. Nov., 10:41 lines=1
-141 465 119 20	text=Wie geht's dir? lines=1
+125 462 151 27	text=Wie geht's dir? lines=1
 # germanLight
 24 519 354 44	role=button label=Datum wählen value=Montag, 30. Nov., 10:41 actionable=True
 24 587 61 74	id=mood.face.5 role=button label=Super value=5 von 5 actionable=True

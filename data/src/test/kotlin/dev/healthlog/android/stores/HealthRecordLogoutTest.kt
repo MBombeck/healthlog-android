@@ -4,6 +4,8 @@ import dev.healthlog.android.Answer
 import dev.healthlog.android.TestServer
 import dev.healthlog.android.World
 import dev.healthlog.android.context
+import dev.healthlog.android.models.ServerFeatureKey
+import dev.healthlog.android.models.ServerFeatureKeys
 import dev.healthlog.android.models.Vaccination
 import dev.healthlog.android.models.VaccinationCreate
 import dev.healthlog.android.models.records.AllergyPatch
@@ -129,6 +131,7 @@ class HealthRecordLogoutTest {
 
     @Test
     fun vaccinationsStore() {
+        ServerFeatureKeys.record(listOf(ServerFeatureKey.vaccinationsGroupBy.rawValue))
         server.answer = {
             when {
                 it.method != "GET" -> Answer.refusal(422, "vaccination.invalid")
@@ -153,6 +156,7 @@ class HealthRecordLogoutTest {
             clear = { it.clearOnLogout() },
             kept = mapOf("isLoading" to running, "generation" to counter, "isRouteMissing" to exclusive),
         )
+        ServerFeatureKeys.record(emptyList())
         server.answer = { Answer(404) }
         val store = VaccinationsStore(VaccinationsRepository(World(server).api))
         main.run { store.load() }

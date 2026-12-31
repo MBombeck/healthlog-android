@@ -6,6 +6,7 @@ import dev.healthlog.android.designsystem.HLRowDetail
 import dev.healthlog.android.designsystem.calendarDate
 import dev.healthlog.android.models.imaging.ImagingExam
 import dev.healthlog.android.models.imaging.ImagingExamDocument
+import dev.healthlog.android.models.imaging.ImagingModality
 import dev.healthlog.android.screens.documents.DocumentFormat
 import dev.healthlog.android.util.Calendar
 import dev.healthlog.android.util.CalendarDate
@@ -26,6 +27,13 @@ object ImagingPresentation {
     fun visibleDocuments(exam: ImagingExam): List<ImagingExamDocument> = exam.documents.filter { it.isVisible }
 
     fun fileCount(exam: ImagingExam): String? = visibleDocuments(exam).size.takeIf { it > 0 }?.let { localized("imaging.fileCount %lld", it) }
+
+    /** The kinds the exams are of, in the order of the form. */
+    fun kinds(exams: List<ImagingExam>): List<ImagingModality> = ImagingModality.known.filter { exams(exams, of = it).isNotEmpty() }
+
+    /** A kind this app does not know reads as other imaging, and is found under that. */
+    fun exams(exams: List<ImagingExam>, of: ImagingModality?): List<ImagingExam> =
+        if (of == null) exams else exams.filter { (if (it.modality is ImagingModality.Unrecognized) ImagingModality.Other else it.modality) == of }
 
     /** Newest first as they came, one group a year, those without a readable day at the end. */
     fun yearGroups(exams: List<ImagingExam>): List<ImagingYearGroup> {

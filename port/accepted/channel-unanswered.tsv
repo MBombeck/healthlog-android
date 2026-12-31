@@ -112,7 +112,7 @@
 32 2440 338 68	id=NotificationsScreen.hideMedicationNameToggle role=switch label=Medikamentenname verbergen value=0 actionable=True
 32 2525 338 259	id=NotificationsScreen.hideNotificationContentToggle role=switch label=Inhalt in Mitteilungen ausblenden, Mitteilungen zeigen nur einen neutralen Text. Weder Medikamente noch Werte landen im Benachrichtigungsverlauf des Telefons. value=0 actionable=True
 32 2800 338 93	role=staticText label=Erinnerungen zeigen dann eine allgemeine Bezeichnung statt des Medikamentennamens.
-151 74 99 20	role=staticText label=Mitteilungen heading=True
+138 71 126 27	role=staticText label=Mitteilungen heading=True
 16 62 44 44	id=BackButton role=button label=Zurück actionable=True
 342 62 44 44	id=notifications.info role=button label=Info zu Mitteilungen actionable=True
 32 144 84 32	text=Kanäle lines=1
@@ -149,7 +149,7 @@
 32 2525 265 68	text=Inhalt in Mitteilungen ausblenden lines=2
 32 2595 338 189	text=Mitteilungen zeigen nur einen neutralen Text. Weder Medikamente noch Werte landen im Benachrichtigungsverlauf des Telefons. lines=6
 32 2800 338 93	text=Erinnerungen zeigen dann eine allgemeine Bezeichnung statt des Medikamentennamens. lines=3
-151 74 99 20	text=Mitteilungen lines=1
+138 71 126 27	text=Mitteilungen lines=1
 # germanLight
 32 144 338 18	role=staticText label=Kanäle heading=True
 32 186 338 44	id=notifications.channel.c1.state role=staticText label=Aktiv

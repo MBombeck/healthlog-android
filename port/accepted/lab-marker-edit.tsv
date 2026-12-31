@@ -45,7 +45,7 @@
 32 1007 338 72	id=biomarker.editor.context role=textField label=Notizen zu diesem Biomarker (optional) actionable=True
 32 1117 338 32	id=biomarker.editor.hidden role=switch label=Ausgeblendet value=0 actionable=True
 32 1171 338 134	role=staticText label=Ein ausgeblendeter Marker wird beim Erfassen nicht mehr angeboten. Seine bisherigen Werte bleiben erhalten.
-160 90 82 20	role=staticText label=Biomarker heading=True
+149 87 104 27	role=staticText label=Biomarker heading=True
 16 78 44 44	id=hl.sheet.close role=button label=Abbrechen actionable=True
 342 78 44 44	id=hl.sheet.confirm role=button label=Speichern actionable=True
 16 152 370 30	text=Bezeichnung lines=1
@@ -63,7 +63,7 @@
 32 1007 338 72	text=Notizen zu diesem Biomarker (optional) lines=2
 32 1117 166 32	text=Ausgeblendet lines=1
 32 1171 338 134	text=Ein ausgeblendeter Marker wird beim Erfassen nicht mehr angeboten. Seine bisherigen Werte bleiben erhalten. lines=4
-160 90 82 20	text=Biomarker lines=1
+149 87 104 27	text=Biomarker lines=1
 # germanLight
 16 152 370 15	role=staticText label=Bezeichnung heading=True
 32 203 338 20	id=biomarker.editor.name role=textField label=Name value=LDL-Cholesterin actionable=True

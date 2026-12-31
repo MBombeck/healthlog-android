@@ -18,7 +18,8 @@ import java.util.Locale
 object DeclaredNewNames {
     /** The keys whose names this build shows. */
     val readable: List<ServerFeatureKey> = listOf(
-        ServerFeatureKey.readinessNightParts, ServerFeatureKey.nutrientMealCodes, ServerFeatureKey.sleepPapNights, ServerFeatureKey.healthConnectScreenTime,
+        ServerFeatureKey.readinessNightParts, ServerFeatureKey.nutrientMealCodes, ServerFeatureKey.topical,
+        ServerFeatureKey.sleepPapNights, ServerFeatureKey.healthConnectScreenTime,
     )
 
     /** The line a read carries, null while the server lists no key that reads it. */

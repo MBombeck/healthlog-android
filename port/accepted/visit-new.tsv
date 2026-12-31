@@ -72,7 +72,7 @@
 32 493 338 101	id=visits.list.row role=button label=Praxis am Park, 18. Nov. 2026, 8:00, Orthopädie actionable=True actions=['Löschen', 'Termin bearbeiten']
 32 609 338 173	id=visits.list.row role=button label=Hausarztpraxis Dr. Muster und Dr. Beispiel am Marktplatz, Abgesagt, 16. Nov. 2026, 11:30 actionable=True actions=['Löschen', 'Termin bearbeiten']
 32 798 338 101	id=visits.list.row role=button label=Praxis am Park, 20. Juni 2025, 8:00, Orthopädie actionable=True actions=['Löschen', 'Termin bearbeiten']
-168 74 65 20	role=staticText label=Termine heading=True
+160 71 82 27	role=staticText label=Termine heading=True
 16 62 44 44	id=BackButton role=button label=Zurück actionable=True
 342 62 44 44	id=visits.toolbar.add role=button label=Termin erfassen actionable=True
 0 62 402 812	id=visits.sheet role=other
@@ -91,7 +91,7 @@
 32 792 338 44	id=visits.form.links.labResults role=button label=Laborwerte actionable=True
 32 852 338 44	id=visits.form.links.medications role=button label=Medikamente actionable=True
 32 912 338 44	id=visits.form.links.conditions role=button label=Erkrankungen actionable=True
-136 90 129 20	role=staticText label=Termin erfassen heading=True
+120 87 162 27	role=staticText label=Termin erfassen heading=True
 16 78 44 44	id=hl.sheet.close role=button label=Abbrechen actionable=True
 342 78 44 44	id=hl.sheet.confirm role=button label=Hinzufügen actionable=True
 16 152 370 30	text=Anstehend lines=1
@@ -106,7 +106,7 @@
 32 753 312 29	text=Abgesagt, 16. Nov. 2026, 11:30 lines=1
 32 836 176 32	text=Praxis am Park lines=1
 32 870 328 29	text=20. Juni 2025, 8:00, Orthopädie lines=1
-168 74 65 20	text=Termine lines=1
+160 71 82 27	text=Termine lines=1
 32 152 224 32	text=Datum und Uhrzeit lines=1
 44 192 176 35	text=30. Nov. 2026 lines=1
 248 192 62 35	text=10:41 lines=1
@@ -123,7 +123,7 @@
 32 798 137 32	text=Laborwerte lines=1
 32 858 163 32	text=Medikamente lines=1
 32 918 167 32	text=Erkrankungen lines=1
-136 90 129 20	text=Termin erfassen lines=1
+120 87 162 27	text=Termin erfassen lines=1
 # germanLight
 0 0 402 874	id=visits.screen role=other
 16 152 370 15	role=staticText label=Anstehend heading=True

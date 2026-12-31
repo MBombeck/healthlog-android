@@ -243,8 +243,14 @@ suspend fun MedicationsRepository.reconcileOwnDoseNotes(owner: String?) {
             ?.let { noteOwnWrite(it.medicationId, it.body.namedSlot, it.body.takenAt, it.body.skipped, op.idempotencyKey, awaitsUpload = true) }
     }
     val keys = waiting.map { it.idempotencyKey }.toSet()
-    for (dose in ownDoseLedger.read().filter { it.isAwaitingUpload && it.writeKey !in keys }) {
-        dose.writeKey?.let { settleOwnDose(writeKey = it, landed = true) }
+    val without = ownDoseLedger.read().filter { it.isAwaitingUpload && it.writeKey !in keys }.mapNotNull { it.writeKey }
+    when (outbox.gap()) {
+        OutboxGap.unknown -> Unit
+        OutboxGap.landed -> without.forEach { settleOwnDose(writeKey = it, landed = true) }
+        OutboxGap.lost -> if (owner != null) {
+            without.forEach { settleOwnDose(writeKey = it, landed = false) }
+            outbox.noteLostDoses(without.size, ownerUserID = owner)
+        }
     }
 }
 

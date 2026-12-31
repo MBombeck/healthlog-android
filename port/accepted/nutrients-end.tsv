@@ -82,7 +82,7 @@
 32 659 338 99	id=nutrients.row.iron role=button label=Eisen, 19 Tage mit Daten, 11 mg actionable=True
 32 775 338 99	id=nutrients.row.caffeine role=button label=Koffein, 27 Tage mit Daten, 180 mg actionable=True
 32 890 338 99	id=nutrients.row.green_tea_extract role=staticText label=Grüntee-Extrakt, 3 Tage mit Daten, 40 mg
-159 74 83 20	role=staticText label=Ernährung heading=True
+148 71 107 27	role=staticText label=Ernährung heading=True
 16 62 44 44	id=BackButton role=button label=Zurück actionable=True
 16 -727 370 30	text=Wasser lines=1
 32 -677 110 45	text=1.850 lines=1
@@ -127,7 +127,7 @@
 32 890 193 32	text=Grüntee-Extrakt lines=1
 32 924 177 29	text=3 Tage mit Daten lines=1
 32 957 80 32	text=40 mg lines=1
-159 74 83 20	text=Ernährung lines=1
+148 71 107 27	text=Ernährung lines=1
 # germanLight
 16 26 370 15	role=staticText label=Wasser heading=True
 32 61 101 33	id=nutrients.water.total role=other label=1.850 ml

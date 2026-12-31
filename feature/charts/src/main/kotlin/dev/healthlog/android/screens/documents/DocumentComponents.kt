@@ -69,7 +69,7 @@ fun DocumentUsageBar(usage: DocumentUsage, isFull: Boolean = usage.remainingByte
     val used = localizedString("documents.upload.quotaUsed", DocumentFormat.bytes(usage.usedBytes), DocumentFormat.bytes(usage.quotaBytes))
     val full = DocumentUploadSheet.message(DocumentUploadError.QuotaExceeded(quotaBytes = usage.quotaBytes, usedBytes = usage.usedBytes))
     Column(
-        Modifier.padding(vertical = HLSpace.xxs).clearAndSetSemantics { contentDescription = if (isFull) full else used }.testTag("documents.usage"),
+        Modifier.padding(vertical = HLSpace.xxs).testTag("documents.usage").clearAndSetSemantics { contentDescription = if (isFull) full else used },
         Arrangement.spacedBy(HLSpace.xs),
     ) {
         if (isFull) {

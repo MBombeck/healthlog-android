@@ -213,8 +213,9 @@ class OverdueForDaysTest {
     }
 
     private suspend fun MedicationsStore.takeInTheForm() {
-        val known = formDaySlots(medication, day = now) as IntakeSlotAttribution.DaySlots.Known
-        val reach = IntakeSlotAttribution.DaySlots.Known(IntakeSlotAttribution.inReach(known.slots, takenAt = now, Calendar(berlin)))
+        val day = formDaySlots(medication, day = now)
+        // Without a connection the doses of the day are not known, and the server finds the slot.
+        val reach = if (day is IntakeSlotAttribution.DaySlots.Known) IntakeSlotAttribution.DaySlots.Known(IntakeSlotAttribution.inReach(day.slots, takenAt = now, Calendar(berlin))) else day
         val write = IntakeFormWrite(IntakeSlotAttribution.resolve(now, reach, skipped = false, countNear = true), now, skipped = false, dose = "", configuredDose = "")
         logIntakeFree("med-1", write.takenAt, write.skipped, write.scheduledFor, forceSlotInstant = write.forceSlotInstant, extraDose = write.extraDose)
     }

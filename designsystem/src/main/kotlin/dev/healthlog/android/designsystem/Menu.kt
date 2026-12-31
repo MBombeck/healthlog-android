@@ -323,6 +323,8 @@ private fun Modifier.shadowRoom(windowWidth: Int, beside: (Int) -> Unit): Modifi
 private fun MenuCard(content: MenuContent.() -> Unit, onDismiss: () -> Unit, shown: Animatable<Float, *>, beside: (Int) -> Unit = {}, origin: () -> TransformOrigin) {
     val shape = RoundedRectangle(HLRadius.xxl)
     val windowWidth = LocalWindowInfo.current.containerSize.width
+    // Only then: a text that was asked for its narrowest width gets extra room above and below Korean letters.
+    val isLargeText = LocalDensity.current.fontScale > 1f
     Column(
         Modifier
             .closesBeside(onDismiss)
@@ -339,8 +341,7 @@ private fun MenuCard(content: MenuContent.() -> Unit, onDismiss: () -> Unit, sho
             .background(hlGlassSolid)
             .strokeBorder(HLColor.separator.opacity(0.6), 0.5.dp, shape)
             .closesBeside {}
-            .widthIn(min = 250.dp)
-            .width(IntrinsicSize.Min)
+            .then(if (isLargeText) Modifier.widthIn(min = 250.dp).width(IntrinsicSize.Min) else Modifier.width(250.dp))
             .heightIn(max = 480.dp)
             .verticalScroll(rememberScrollState())
             .padding(vertical = HLSpace.sm),

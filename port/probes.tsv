@@ -358,6 +358,7 @@ unseen	insights-coach-reengage	the rest of the screen	the card is dismissed for 
 unseen	insights-coach-suggestion	the rest of the screen	the suggestion is answered by the first walk; insights-overview touches the same controls
 unseen	25a-meds-refused	the rest of the screen	the dose its steps take is refused once; 25a-meds-top touches the same controls
 unseen	25a-med-detail-refused	the rest of the screen	the server refuses the dose once; shown again, the page knows the dose is settled and offers no button to be refused
+unseen	vaccinations-menu	the rest of the screen	a menu lies over the page; vaccinations-by-date opens it and chooses, vaccinations-by-vaccine touches the page below it
 unasked	*	/api/integrations/fitbit-removal-notice/dismiss	transferred without a recorded flow; its method, query and body are still to be compared
 unasked	*	/api/documents/inbound/{id}/facts/{id}	transferred without a recorded flow; its method, query and body are still to be compared
 unasked	*	/api/documents/inbound/{id}/confirm	transferred without a recorded flow; its method, query and body are still to be compared

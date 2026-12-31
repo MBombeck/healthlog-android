@@ -1,6 +1,5 @@
 package dev.healthlog.android.screens.dashboard
 
-import dev.healthlog.android.designsystem.HLTimeFormat
 import dev.healthlog.android.models.ComplianceCurrentDose
 import dev.healthlog.android.models.MedicationIntake
 import dev.healthlog.android.models.MedicationNextDose
@@ -12,7 +11,6 @@ import dev.healthlog.android.stores.settledDoses
 import dev.healthlog.android.stores.tapDose
 import dev.healthlog.android.stores.todayState
 import dev.healthlog.android.util.HLClock
-import dev.healthlog.android.util.UserDefaults
 import dev.healthlog.android.util.localized
 import dev.healthlog.android.widgetshared.MedicationDosePhase
 import java.time.Instant
@@ -42,7 +40,7 @@ sealed interface TodayMedicationLine {
     )
 
     /** The words, null for [None]. How many are open is said only while more than one is. */
-    fun text(time: (Instant) -> String = { HLTimeFormat.time(it, UserDefaults.standard) }): String? = when (this) {
+    fun text(time: (Instant) -> String = { AnstehendeEinnahmenSheet.time(it, HLClock.now()) }): String? = when (this) {
         is Due -> withRest(localized("daily.morning.toDo.medication.dueAt %@ %@", name, time(at)), openToday)
         is Overdue -> withRest(localized("daily.morning.toDo.medication.overdueSince %@ %@", name, time(since)), openToday)
         AllTaken -> localized("daily.morning.toDo.medication.allTaken")
@@ -54,16 +52,17 @@ sealed interface TodayMedicationLine {
     companion object {
         /** An overdue dose comes first, the earliest one, else the earliest that is due or coming. */
         fun resolve(candidates: List<Candidate>, state: MedicationTodayState, now: Instant): TodayMedicationLine {
-            val count = (state as? MedicationTodayState.Confirmed)?.count?.takeIf { it.scheduled > 0 } ?: return None
-            if (count.open <= 0) return AllTaken
+            val count = (state as? MedicationTodayState.Confirmed)?.count?.takeIf { it.scheduled > 0 || it.isAnythingOpen } ?: return None
+            if (!count.isAnythingOpen) return AllTaken
             val slot = pick(candidates, now) ?: return None
-            return if (slot.overdue) Overdue(slot.candidate.name, slot.time, count.open) else Due(slot.candidate.name, slot.time, count.open)
+            val open = count.open + count.earlierMedicationIds.size
+            return if (slot.overdue) Overdue(slot.candidate.name, slot.time, open) else Due(slot.candidate.name, slot.time, open)
         }
 
         /** The medication the line names, by the same choice, so "Taken" takes the dose the row shows. */
         fun medicationId(candidates: List<Candidate>, state: MedicationTodayState, now: Instant): String? {
             val count = (state as? MedicationTodayState.Confirmed)?.count ?: return null
-            if (count.scheduled <= 0 || count.open <= 0) return null
+            if (!count.isAnythingOpen) return null
             return pick(candidates, now)?.candidate?.medicationId
         }
 
@@ -91,13 +90,13 @@ sealed interface TodayMedicationLine {
     }
 }
 
-/** The medications with an open dose today, with what the server said about their next one. */
+/** The medications with an open dose, of today or of before, with what the server said about their next one. */
 val MedicationsStore.todayMedicationCandidates: List<TodayMedicationLine.Candidate>
     get() {
         val count = (todayState as? MedicationTodayState.Confirmed)?.count ?: return emptyList()
         val settled = settledDoses()
         val now = HLClock.now()
-        return medications.filter { it.id in count.openMedicationIds }.map { medication ->
+        return medications.filter { it.id in count.waitingMedicationIds }.map { medication ->
             val currentDose = complianceCardSnapshots[medication.id]?.currentDose
             TodayMedicationLine.Candidate(
                 name = medication.name,

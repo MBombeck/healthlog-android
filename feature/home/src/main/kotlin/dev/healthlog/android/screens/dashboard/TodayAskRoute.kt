@@ -78,6 +78,10 @@ sealed interface TodayAskRoute {
         fun laterAction(of: DailyAsk): DailyPriorityItem.Action? =
             if (of.kindToken == DailyAsk.Kind.bloodPressureWeekOffer) null else of.actions.firstOrNull { resolve(it).takesRowAway }
 
+        /** The ask with the buttons that do something: a dose waits on its row in the list of the day, and one of days ago has none. */
+        fun offered(ask: DailyAsk, canSnooze: (String) -> Boolean): DailyAsk =
+            ask.copy(actions = ask.actions.filter { action -> (resolve(action) as? SnoozeDose)?.let { canSnooze(it.medicationId) } ?: true })
+
         /** The night an ask is about: the day its key names, else today in the zone of the account. */
         fun sleepRatingDay(of: DailyAsk, now: Instant = HLClock.now(), timeZone: ZoneId = ProfileDay.timeZone): String =
             suffix(of = of.itemKey, after = DailyAsk.Kind.sleepRating.rawValue + ":")?.takeIf { SleepNightRepository.date(fromDayKey = it) != null }

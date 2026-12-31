@@ -1,6 +1,7 @@
 package dev.healthlog.android.designsystem
 
 import androidx.compose.animation.ContentTransform
+import androidx.compose.animation.core.Animatable
 import androidx.compose.animation.core.Easing
 import androidx.compose.animation.core.LinearEasing
 import androidx.compose.animation.core.PathEasing
@@ -9,16 +10,22 @@ import androidx.compose.animation.slideInHorizontally
 import androidx.compose.animation.slideOutHorizontally
 import androidx.compose.animation.unveilIn
 import androidx.compose.animation.veilOut
+import androidx.compose.foundation.layout.Box
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.compositionLocalOf
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.key
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.runtime.saveable.rememberSaveableStateHolder
+import androidx.compose.runtime.setValue
 import androidx.compose.runtime.snapshots.SnapshotStateList
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Path
+import androidx.compose.ui.graphics.graphicsLayer
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewmodel.ViewModelStoreProvider
 import androidx.lifecycle.viewmodel.compose.rememberViewModelStoreProvider
@@ -114,8 +121,17 @@ internal val LocalPageStores = compositionLocalOf<ViewModelStoreProvider?> { nul
 fun <Value : Any> TabPages(tabs: List<Value>, selection: Value, content: @Composable (Value) -> Unit) {
     val states = rememberSaveableStateHolder()
     val stores = tabs.associateWith { tab -> key(tab) { rememberViewModelStoreProvider(key = "tab $tab") } }
+    // Only a change fades: the first page is simply there.
+    val first = remember { selection }
+    val reduceMotion = LocalAccessibilityReduceMotion.current
+    var hasChanged by remember { mutableStateOf(false) }
+    if (selection != first) hasChanged = true
+    val shown = remember(selection) { Animatable(if (hasChanged && !reduceMotion) 0f else 1f) }
+    LaunchedEffect(shown) { shown.animateTo(1f, UnmeasuredMotion.tab()) }
     CompositionLocalProvider(LocalPageStores provides stores[selection]) {
-        states.SaveableStateProvider("$selection") { content(selection) }
+        Box(Modifier.graphicsLayer { alpha = shown.value }, propagateMinConstraints = true) {
+            states.SaveableStateProvider("$selection") { content(selection) }
+        }
     }
 }
 

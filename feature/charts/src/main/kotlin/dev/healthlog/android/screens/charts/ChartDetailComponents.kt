@@ -53,6 +53,7 @@ import dev.healthlog.android.designsystem.HLSeriesPointCallout
 import dev.healthlog.android.designsystem.HLSpace
 import dev.healthlog.android.designsystem.HLSurface
 import dev.healthlog.android.designsystem.HLTextRole
+import dev.healthlog.android.designsystem.HLZoomTransitionRule
 import dev.healthlog.android.designsystem.Image
 import dev.healthlog.android.designsystem.LocalAccessibilityReduceMotion
 import dev.healthlog.android.designsystem.LocalDynamicTypeSize
@@ -64,6 +65,7 @@ import dev.healthlog.android.designsystem.chartTicks
 import dev.healthlog.android.designsystem.hlAnimation
 import dev.healthlog.android.designsystem.hlChartScrub
 import dev.healthlog.android.designsystem.hlGlassEffect
+import dev.healthlog.android.designsystem.hlZoomSource
 import dev.healthlog.android.designsystem.localizedString
 import dev.healthlog.android.designsystem.swiftUISnappy
 import dev.healthlog.android.models.BPDerivedReadout
@@ -287,7 +289,7 @@ fun ChartCard(
         ChartCardPhase.chart -> {
             val open by rememberUpdatedState(onTapChart)
             var plotSpan by remember { mutableStateOf<ChartPlotSpan?>(null) }
-            HLCard(localizedString("Trend"), modifier.testTag("chart.card").pointerInput(Unit) { detectTapGestures { open() } }) {
+            HLCard(localizedString("Trend"), modifier.testTag("chart.card").hlZoomSource(HLZoomTransitionRule.chart).pointerInput(Unit) { detectTapGestures { open() } }) {
                 Column(verticalArrangement = Arrangement.spacedBy(HLSpace.sm)) {
                     if (summary != null) MetricPeriodSummary(summary)
                     if (headline != null) {
@@ -483,6 +485,6 @@ private fun entry(symbol: String, tint: Color, title: String) {
 }
 
 // omitted: ChartDescriptor, makeChartDescriptor, updateChartDescriptor: a wrapper UIKit asks for; the chart speaks the descriptor itself
-// omitted: zoomNamespace, zoomSourceID: the whole screen is a window of its own here, nothing can grow from the card into it
+// inlined: zoomNamespace, zoomSourceID: HLZoomTransitionRule.chart
 // inlined: hlMeasurePlotSpan: HLChart hands its proxy to what lies over it
 // inlined: HLReadingHero: HeroCard

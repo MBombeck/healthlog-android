@@ -185,7 +185,7 @@ internal fun HLTabHeaderActionGroup(actions: HLTabHeaderActions) {
 
 @Composable
 private fun HeaderSymbol(item: HLTabHeaderAction) {
-    val modifier = Modifier.hlOptionalIdentifier(item.identifier)
+    val modifier = Modifier.hlOptionalIdentifier(item.identifier).hlZoomSource(item.role)
     when (val kind = item.kind) {
         is HLTabHeaderAction.Kind.Button ->
             HLIconButton(item.systemImage, item.label, modifier, HLIconButtonStyle.bar, item.isSelected, action = kind.action)
@@ -263,3 +263,4 @@ internal fun HLBarSymbol(systemImage: String, filled: Boolean = false) = Box(Mod
 // omitted: font hlTitle3 0 of 1: the size of a foreign control; Share is one of ours
 // inlined: symbol: HLBarSymbol
 // omitted: HLAnchoredAction, HLAnchoredActionModifier, anchored, isPresented, onDismiss, hlAnchored: a popover at the symbol; the page shows the sheet the action asks for
+// omitted: anchored, HLAnchoredAction, HLAnchoredActionModifier, isPresented, onDismiss: a popover at the symbol in a regular window of an iPad; here the page opens its sheet

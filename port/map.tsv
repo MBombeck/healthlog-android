@@ -263,7 +263,7 @@ HealthLog/DesignSystem/HLSyncActivityGlyph.swift	3e39772645ad31b8	1.8.0	designsy
 HealthLog/DesignSystem/HLSyncBanner.swift	b3c4d7f18ea3bbb9	1.8.0	designsystem/src/main/kotlin/dev/healthlog/android/designsystem/HLSyncBanner.kt	ported	designsystem	first-sync-banner	
 HealthLog/DesignSystem/HLSyncStatusFooter.swift	9c0da5951d569b03	1.8.0	designsystem/src/main/kotlin/dev/healthlog/android/designsystem/HLSyncStatusFooter.kt	ported	designsystem		
 HealthLog/DesignSystem/HLTabHeader.swift	682b158c1e9c6452	1.8.0	designsystem/src/main/kotlin/dev/healthlog/android/designsystem/HLTabHeader.kt	ported	designsystem		
-HealthLog/DesignSystem/HLTabHeaderActions.swift	7e6adbc83c326a29	1.8.0	designsystem/src/main/kotlin/dev/healthlog/android/designsystem/HLTabHeaderActions.kt	ported	designsystem		
+HealthLog/DesignSystem/HLTabHeaderActions.swift	252d8547cff21881	1.8.0	designsystem/src/main/kotlin/dev/healthlog/android/designsystem/HLTabHeaderActions.kt	ported	designsystem		
 HealthLog/DesignSystem/HLTextField.swift	1ab3a15c5b2bce08	1.8.0	designsystem/src/main/kotlin/dev/healthlog/android/designsystem/HLTextField.kt	ported	designsystem		
 HealthLog/DesignSystem/HLTextLink.swift	1433ff9faea3fcc9	1.8.0	designsystem/src/main/kotlin/dev/healthlog/android/designsystem/HLTextLink.kt	ported	designsystem		
 HealthLog/DesignSystem/HLTextRole.swift	85e30edec088ad0a	1.8.0	designsystem/src/main/kotlin/dev/healthlog/android/designsystem/HLTextRole.kt,designsystem/src/main/kotlin/dev/healthlog/android/designsystem/HLTextRole+Spec.kt	ported	designsystem		

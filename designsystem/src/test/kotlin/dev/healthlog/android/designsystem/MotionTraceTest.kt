@@ -226,6 +226,35 @@ class MotionTraceTest(private val variant: CaptureVariant) : ScreenCapture(varia
         }) { Sheet(true, {}) { HlSheetPresentation(HLSheetSize.Cover); Box(Modifier.fillMaxSize().testTag("sheet")) { Text("Inhalt") } } }
     }
 
+    @Test
+    fun `a sheet grows out of its button and goes back into it`() {
+        fun ComposeContentTestRule.seen() = onAllNodesWithTag("sheet").fetchSemanticsNodes().firstOrNull()?.layoutInfo?.coordinates?.boundsInRoot()
+        capture("motion-sheet-grows", before = {
+            val button = coordinates("button").boundsInRoot()
+            frameByFrame {
+                onNodeWithTag("button").performClick()
+                val grows = record(60) { seen() }.filterNotNull()
+                assertTrue("it begins small: $grows", grows.first().width < button.width * 3)
+                assertTrue("it grows: $grows", grows.map { it.width }.distinct().size > 8 && grows.zipWithNext().all { (a, b) -> b.width >= a.width - 1f })
+                assertEquals("it stands where every sheet stands", standing, grows.last().top, 1f)
+                onNodeWithTag(HLSheetBar.closeIdentifier).performClick()
+                val goes = record(60) { seen() }
+                val small = goes.filterNotNull().last()
+                assertTrue("it ends at the button $button: $small", small.width < button.width * 1.5f && abs(small.center.x - button.center.x) < button.width)
+                assertEquals("then it is gone", null, goes.last())
+            }
+        }) {
+            Box(Modifier.fillMaxSize()) {
+                Button({ isShown = true }, Modifier.testTag("button").hlZoomSource("info")) { Box(Modifier.size(44.dp)) }
+                Sheet(isShown, { isShown = false }) {
+                    HlZoomTransition("info")
+                    HLSheetScaffold("Titel", Modifier.testTag("sheet")) { Text("Inhalt") }
+                }
+            }
+        }
+        assertEquals(false, isShown)
+    }
+
     // MARK: Pages in a sheet
 
     private fun pages(name: String, gesture: ComposeContentTestRule.(HLSheetStack) -> Unit) {

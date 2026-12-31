@@ -31,17 +31,26 @@ class SettleTest(private val variant: CaptureVariant) : ScreenCapture(variant) {
     fun once() = assumeTrue(variant == CaptureVariant.englishDark)
 
     private fun page(shows: String, limit: Duration = 30.seconds, answer: () -> Unit) {
+        val isAsked = AtomicBoolean()
+        var asks by mutableStateOf(false)
         val client = testClient().addInterceptor { chain ->
+            isAsked.set(true)
             answer()
             Response.Builder().request(chain.request()).protocol(Protocol.HTTP_1_1).code(200).message("").body("answered".toResponseBody()).build()
         }.build()
         drive({
             var text by remember { mutableStateOf("asking") }
-            LaunchedEffect(Unit) {
-                text = withContext(Dispatchers.IO) { client.newCall(Request.Builder().url("https://world/slow").build()).execute().use { it.body.string() } }
+            LaunchedEffect(asks) {
+                if (asks) text = withContext(Dispatchers.IO) { client.newCall(Request.Builder().url("https://world/slow").build()).execute().use { it.body.string() } }
             }
             BasicText(text)
         }) {
+            // Only now: the page has settled once before it was shown here, and that wait has the usual limit.
+            runOnUiThread { asks = true }
+            waitUntil(10_000) {
+                waitForIdle()
+                isAsked.get()
+            }
             settle(limit)
             onNodeWithText(shows).assertExists()
         }

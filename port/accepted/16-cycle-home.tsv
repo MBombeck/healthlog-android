@@ -298,7 +298,7 @@
 16 3896 370 35	role=staticText label=Was gerade passiert heading=True
 32 3955 338 261	role=staticText label=Tag 12, Follikelphase
 32 4232 105 37	id=sources.cycle role=button label=Quellen und Methode actionable=True
-174 74 53 20	role=staticText label=Zyklus heading=True
+167 71 67 27	role=staticText label=Zyklus heading=True
 16 62 44 44	id=BackButton role=button label=Zurück actionable=True
 298 62 44 44	id=cycle.info role=button label=Info zu Zyklus actionable=True
 342 62 44 44	id=cycle.home.advancedSettings role=button label=Einstellungen actionable=True
@@ -416,7 +416,7 @@
 70 4095 222 29	text=Tag 12, Follikelphase lines=1
 32 4144 338 72	text=Die Energie kehrt zurück. Ein frischer Start. lines=2
 58 4236 79 29	text=Quellen lines=1
-174 74 53 20	text=Zyklus lines=1
+167 71 67 27	text=Zyklus lines=1
 # germanLight
 21 128 360 360	role=other label=Zyklus value=in 17 Tagen, Zyklustag 12
 16 512 370 20	role=staticText label=Vorhersage heading=True

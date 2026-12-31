@@ -108,18 +108,19 @@
 32 819 338 42	text=Nüchtern abgenommen, am Vortag kein Sport. lines=2
 161 90 80 20	text=Edit result lines=1
 # germanLargestFont
-16 132 370 577	id=labs.clinicalSignals.changes role=other
-32 148 338 104	role=staticText label=Was sich seit deinem letzten Befund geändert hat heading=True
-32 260 64 64	id=labs.clinicalSignals.dismiss role=button label=Ausblenden actionable=True
-32 336 338 68	role=staticText label=Aktuell 18. Nov. 2026 vs. 28. Okt. 2026
-32 425 338 130	role=other label=LDL-Cholesterin. 131 mg/dl. ↑ +7, vorher 124. Über Bereich
-32 571 338 130	role=other label=TSH. 0,034 mIU/l. ↓ -0,005, vorher 0,039. Unter Bereich
-16 733 370 32	id=labs.screen.sortModeSwitch role=other
-16 733 370 32	role=other label=Laborwerte sortieren
-16 733 185 32	role=button label=Nach Typ actionable=True
-201 733 185 32	role=button label=Chronologisch actionable=True selected=True
-32 793 338 99	id=labs.chronological.item role=button label=Nitrit im Urin, negativ, Kein Bereich actionable=True actions=['Löschen', 'Bearbeiten']
-155 74 91 20	role=staticText label=Laborwerte heading=True
+16 132 370 541	id=labs.clinicalSignals.changes role=other
+32 148 338 68	role=staticText label=Änderungen seit dem letzten Befund heading=True
+32 224 64 64	id=labs.clinicalSignals.dismiss role=button label=Ausblenden actionable=True
+32 300 338 68	role=staticText label=Aktuell 18. Nov. 2026 vs. 28. Okt. 2026
+32 389 338 130	role=other label=LDL-Cholesterin. 131 mg/dl. ↑ +7, vorher 124. Über Bereich
+32 535 338 130	role=other label=TSH. 0,034 mIU/l. ↓ -0,005, vorher 0,039. Unter Bereich
+16 697 370 32	id=labs.screen.sortModeSwitch role=other
+16 697 370 32	role=other label=Laborwerte sortieren
+16 697 185 32	role=button label=Nach Typ actionable=True
+201 697 185 32	role=button label=Chronologisch actionable=True selected=True
+32 757 338 99	id=labs.chronological.item role=button label=Nitrit im Urin, negativ, Kein Bereich actionable=True actions=['Löschen', 'Bearbeiten']
+32 872 338 130	id=labs.chronological.item role=button label=LDL-Cholesterin, 131 mg/dl, Über Bereich, Über Bereich actionable=True actions=['Löschen', 'Bearbeiten']
+142 71 117 27	role=staticText label=Laborwerte heading=True
 16 62 44 44	id=BackButton role=button label=Zurück actionable=True
 298 62 44 44	id=labs.toolbar.more role=button label=Mehr actionable=True
 342 62 44 44	id=labs.toolbar.add role=button label=Wert hinzufügen actionable=True
@@ -141,25 +142,29 @@
 229 927 92 43	role=button label=12:00 actionable=True
 16 1002 370 30	role=staticText label=Notiz heading=True
 32 1047 338 72	id=labs.add.note role=textField label=Notiz (optional) value=Nüchtern abgenommen, am Vortag kein Sport. actionable=True
-152 90 98 20	role=staticText label=Wert ändern heading=True
+138 87 126 27	role=staticText label=Wert ändern heading=True
 16 78 44 44	id=hl.sheet.close role=button label=Abbrechen actionable=True
 342 78 44 44	id=hl.sheet.confirm role=button label=Speichern actionable=True
-32 148 338 104	text=Was sich seit deinem letzten Befund geändert hat lines=3
-32 336 338 68	text=Aktuell 18. Nov. 2026 vs. 28. Okt. 2026 lines=2
-32 425 195 32	text=LDL-Cholesterin lines=1
-32 459 168 29	text=↑ +7, vorher 124 lines=1
-32 492 129 32	text=131 mg/dl lines=1
-58 526 139 29	text=Über Bereich lines=1
-32 571 52 32	text=TSH lines=1
-32 605 239 29	text=↓ -0,005, vorher 0,039 lines=1
-32 638 146 32	text=0,034 mIU/l lines=1
-58 672 147 29	text=Unter Bereich lines=1
-80 742 56 15	text=Nach Typ lines=1
-250 742 87 15	text=Chronologisch lines=1
-32 793 150 32	text=Nitrit im Urin lines=1
-32 827 140 29	text=18. Nov. 2026 lines=1
-32 860 91 32	text=negativ lines=1
-155 74 91 20	text=Laborwerte lines=1
+32 148 338 68	text=Änderungen seit dem letzten Befund lines=2
+32 300 338 68	text=Aktuell 18. Nov. 2026 vs. 28. Okt. 2026 lines=2
+32 389 195 32	text=LDL-Cholesterin lines=1
+32 423 168 29	text=↑ +7, vorher 124 lines=1
+32 456 129 32	text=131 mg/dl lines=1
+58 490 139 29	text=Über Bereich lines=1
+32 535 52 32	text=TSH lines=1
+32 569 239 29	text=↓ -0,005, vorher 0,039 lines=1
+32 602 146 32	text=0,034 mIU/l lines=1
+58 636 147 29	text=Unter Bereich lines=1
+71 703 75 20	text=Nach Typ lines=1
+236 703 116 20	text=Chronologisch lines=1
+32 757 150 32	text=Nitrit im Urin lines=1
+32 791 140 29	text=18. Nov. 2026 lines=1
+32 824 91 32	text=negativ lines=1
+32 872 195 32	text=LDL-Cholesterin lines=1
+32 907 140 29	text=18. Nov. 2026 lines=1
+32 939 129 32	text=131 mg/dl lines=1
+58 974 139 29	text=Über Bereich lines=1
+142 71 117 27	text=Laborwerte lines=1
 16 152 370 30	text=Details lines=1
 32 228 338 35	text=Nitrit im Urin lines=1
 32 310 338 35	lines=1
@@ -180,10 +185,10 @@
 241 931 68 35	text=12:00 lines=1
 16 1002 370 30	text=Notiz lines=1
 32 1047 338 72	text=Nüchtern abgenommen, am Vortag kein Sport. lines=2
-152 90 98 20	text=Wert ändern lines=1
+138 87 126 27	text=Wert ändern lines=1
 # germanLight
 16 132 370 222	id=labs.clinicalSignals.changes role=other
-32 165 270 15	role=staticText label=Was sich seit deinem letzten Befund geändert hat heading=True
+32 163 270 18	role=staticText label=Änderungen seit dem letzten Befund heading=True
 326 148 44 44	id=labs.clinicalSignals.dismiss role=button label=Ausblenden actionable=True
 32 204 266 18	role=staticText label=Aktuell 18. Nov. 2026 vs. 28. Okt. 2026
 32 242 338 44	role=other label=LDL-Cholesterin. 131 mg/dl. ↑ +7, vorher 124. Über Bereich
@@ -225,7 +230,7 @@
 152 90 98 20	role=staticText label=Wert ändern heading=True
 16 78 44 44	id=hl.sheet.close role=button label=Abbrechen actionable=True
 342 78 44 44	id=hl.sheet.confirm role=button label=Speichern actionable=True
-32 165 270 15	text=Was sich seit deinem letzten Befund geändert hat lines=1
+32 163 270 18	text=Änderungen seit dem letzten Befund lines=1
 32 204 266 18	text=Aktuell 18. Nov. 2026 vs. 28. Okt. 2026 lines=1
 32 247 114 18	text=LDL-Cholesterin lines=1
 32 267 94 14	text=↑ +7, vorher 124 lines=1

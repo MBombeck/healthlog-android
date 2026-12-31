@@ -64,7 +64,7 @@
 32 1313 338 69	id=visits.suggestion role=other
 32 1313 206 32	role=staticText label=Gehört zu Termin
 32 1349 107 32	role=button label=Gehört zu Termin value=Keiner actionable=True
-152 74 97 20	role=staticText label=Befund Knie heading=True
+139 71 124 27	role=staticText label=Befund Knie heading=True
 16 62 44 44	id=BackButton role=button label=Zurück actionable=True
 342 62 44 44	id=documents.detail.menu role=button label=Mehr actionable=True
 146 120 250 54	id=documents.detail.download role=button label=Herunterladen actionable=True
@@ -85,7 +85,7 @@
 32 1241 138 32	text=Verknüpfen lines=1
 32 1313 206 32	text=Gehört zu Termin lines=1
 32 1349 79 32	text=Keiner lines=1
-152 74 97 20	text=Befund Knie lines=1
+139 71 124 27	text=Befund Knie lines=1
 198 130 177 35	text=Herunterladen lines=1
 198 184 73 35	text=Teilen lines=1
 198 237 182 72	text=In Paperless-ngx öffnen lines=2

@@ -43,7 +43,7 @@
 32 557 64 29	role=staticText label=Leicht
 16 617 370 30	role=staticText label=Notiz heading=True
 32 663 338 110	id=glp1.sideEffect.note role=textField label=Optional actionable=True
-146 90 109 20	role=staticText label=Neuer Eintrag heading=True
+131 87 139 27	role=staticText label=Neuer Eintrag heading=True
 16 78 44 44	id=hl.sheet.close role=button label=Abbrechen actionable=True
 342 78 44 44	id=glp1.sheet.save role=button label=Hinzufügen actionable=True
 16 152 370 30	text=Wann lines=1
@@ -59,7 +59,7 @@
 16 617 370 30	text=Notiz lines=1
 32 663 338 110	lines=1
 32 701 338 35	text=Optional lines=1
-146 90 109 20	text=Neuer Eintrag lines=1
+131 87 139 27	text=Neuer Eintrag lines=1
 # germanLight
 16 152 370 15	role=staticText label=Wann heading=True
 32 191 46 18	role=staticText label=Datum

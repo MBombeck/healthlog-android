@@ -4,6 +4,7 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.padding
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.key
 import androidx.compose.runtime.mutableIntStateOf
@@ -13,6 +14,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.unit.dp
 import dev.healthlog.android.designsystem.FeatureDisabledCard
 import dev.healthlog.android.designsystem.HLBlockFailure
 import dev.healthlog.android.designsystem.HLCard
@@ -23,6 +25,7 @@ import dev.healthlog.android.designsystem.HLRowDetail
 import dev.healthlog.android.designsystem.HLSectionHeader
 import dev.healthlog.android.designsystem.HLSpace
 import dev.healthlog.android.designsystem.HLTextRole
+import dev.healthlog.android.designsystem.LocalHlContainerGap
 import dev.healthlog.android.designsystem.Text
 import dev.healthlog.android.designsystem.localizedString
 import dev.healthlog.android.designsystem.monthYear
@@ -70,11 +73,12 @@ fun NextVisitCard(next: NextVisitModel.NextVisit) {
             visit.preparation?.let { Text(NextVisitFormat.sinceLine(it), HLTextRole.rowSubtitle, Modifier.testTag("visit.next.since")) }
             if (next.notable.isNotEmpty()) {
                 Column(Modifier.padding(top = HLSpace.xxs).testTag("visit.next.notable")) {
-                    HLSectionHeader(localizedString("visit.next.notable.title"))
+                    // The rows follow without a gap of their own, the header brings it.
+                    CompositionLocalProvider(LocalHlContainerGap provides LocalHlContainerGap.current.copy(after = 0.dp)) { HLSectionHeader(localizedString("visit.next.notable.title")) }
                     for (row in next.notable) {
                         key(row.id) {
                             val date = NextVisitFormat.day(row.date)
-                            HLRow(row.text, Modifier.clearAndSetSemantics { contentDescription = "$date, ${row.text}" }, detail = date)
+                            HLRow(row.text, Modifier.clearAndSetSemantics { contentDescription = "$date, ${row.text}" }, detail = date, wraps = true)
                         }
                     }
                 }

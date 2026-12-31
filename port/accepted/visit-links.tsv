@@ -74,13 +74,13 @@
 32 661 338 44	id=visits.form.links.labResults role=button label=Laborwerte actionable=True
 32 721 338 69	id=visits.form.links.medications role=button label=Medikamente, 1 actionable=True
 32 805 338 69	id=visits.form.links.conditions role=button label=Erkrankungen, 1 actionable=True
-128 90 145 20	role=staticText label=Termin bearbeiten heading=True
+109 87 184 27	role=staticText label=Termin bearbeiten heading=True
 16 78 44 44	id=hl.sheet.close role=button label=Abbrechen actionable=True
 342 78 44 44	id=hl.sheet.confirm role=button label=Speichern actionable=True
 0 62 402 812	id=visits.link.picker role=other
 32 152 338 44	id=visits.link.option role=button label=Kniebeschwerden actionable=True selected=True
 32 212 338 44	id=visits.link.option role=button label=Heuschnupfen actionable=True
-145 90 112 20	role=staticText label=Erkrankungen heading=True
+130 87 142 27	role=staticText label=Erkrankungen heading=True
 16 78 44 44	id=BackButton role=button label=Zurück actionable=True
 32 -92 224 32	text=Datum und Uhrzeit lines=1
 44 -52 159 35	text=4. Dez. 2026 lines=1
@@ -102,10 +102,10 @@
 32 757 11 32	text=1 lines=1
 32 805 167 32	text=Erkrankungen lines=1
 32 842 11 32	text=1 lines=1
-128 90 145 20	text=Termin bearbeiten lines=1
+109 87 184 27	text=Termin bearbeiten lines=1
 84 158 215 32	text=Kniebeschwerden lines=1
 84 218 176 32	text=Heuschnupfen lines=1
-145 90 112 20	text=Erkrankungen lines=1
+130 87 142 27	text=Erkrankungen lines=1
 # germanLight
 0 62 402 812	id=visits.sheet role=other
 32 157 338 34	id=visits.form.date role=other

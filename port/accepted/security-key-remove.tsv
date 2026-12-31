@@ -15,13 +15,13 @@
 16 264 218 29	role=staticText label=6-stelliger App-Code
 28 309 346 35	role=textField label=6-stelliger App-Code actionable=True
 16 368 370 48	role=button label=Mit App-Code bestätigen actionable=True
-162 90 77 20	role=staticText label=Entfernen heading=True
+151 87 99 27	role=staticText label=Entfernen heading=True
 16 78 44 44	id=hl.sheet.close role=button label=Schließen actionable=True
 16 144 370 104	text=„Blue key“ als zweiten Faktor entfernen? Bestätige mit deiner Identität. lines=3
 16 264 218 29	text=6-stelliger App-Code lines=1
 28 309 346 35	lines=1
 35 374 332 35	text=Mit App-Code bestätigen lines=1
-162 90 77 20	text=Entfernen lines=1
+151 87 99 27	text=Entfernen lines=1
 # germanLight
 16 144 370 38	role=staticText label=„Blue key“ als zweiten Faktor entfernen? Bestätige mit deiner Identität.
 16 198 118 14	role=staticText label=6-stelliger App-Code

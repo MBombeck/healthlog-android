@@ -59,7 +59,7 @@
 32 1064 338 35	id=biomarker.editor.upperBound role=textField label=Referenz oben actionable=True
 16 1131 370 30	role=staticText label=Kontext heading=True
 32 1176 338 72	id=biomarker.editor.context role=textField label=Notizen zu diesem Biomarker (optional) actionable=True
-160 90 82 20	role=staticText label=Biomarker heading=True
+149 87 104 27	role=staticText label=Biomarker heading=True
 16 78 44 44	id=hl.sheet.close role=button label=Abbrechen actionable=True
 342 78 44 44	id=hl.sheet.confirm role=button label=Hinzufügen actionable=True
 16 152 370 30	text=Vorlage lines=1
@@ -83,7 +83,7 @@
 16 1131 370 30	text=Kontext lines=1
 32 1176 338 72	lines=1
 32 1176 338 72	text=Notizen zu diesem Biomarker (optional) lines=2
-160 90 82 20	text=Biomarker lines=1
+149 87 104 27	text=Biomarker lines=1
 # germanLight
 16 152 370 15	role=staticText label=Vorlage heading=True
 32 183 338 44	id=biomarker.editor.seed role=button label=Häufiger Marker, Selbst definieren actionable=True

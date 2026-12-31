@@ -19,13 +19,13 @@
 79 267 245 35	role=staticText label=Konnte nicht laden heading=True
 32 310 338 140	role=staticText label=Beim Laden ist etwas schiefgelaufen. Prüfe deine Verbindung und versuche es erneut.
 41 462 320 48	id=async.list.error.retry role=button label=Erneut versuchen actionable=True
-176 74 50 20	role=staticText label=Suche heading=True
+169 71 65 27	role=staticText label=Suche heading=True
 16 62 44 44	id=BackButton role=button label=Zurück actionable=True
 70 143 232 35	text=Schulter lines=1
 79 267 245 35	text=Konnte nicht laden lines=1
 32 310 338 140	text=Beim Laden ist etwas schiefgelaufen. Prüfe deine Verbindung und versuche es erneut. lines=4
 105 469 231 35	text=Erneut versuchen lines=1
-176 74 50 20	text=Suche lines=1
+169 71 65 27	text=Suche lines=1
 # germanLight
 0 0 402 874	id=search.screen role=other
 56 140 266 20	id=search.field role=textField label=Suche value=Schulter actionable=True

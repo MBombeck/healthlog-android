@@ -1,31 +1,31 @@
 # englishDark
-16 128 370 254	id=visit.next role=other
+16 128 370 280	id=visit.next role=other
 32 144 338 18	role=staticText label=Next visit heading=True
 32 186 338 44	id=visit.next.when role=staticText label=Dec 8, 2026 at 10:30 AM, Praxis A, Innere Medizin
 32 238 256 14	id=visit.next.since role=staticText label=Since your last visit with Dr. A on Aug 1, 2026
-32 263 338 103	id=visit.next.notable role=other
+32 263 338 130	id=visit.next.notable role=other
 32 271 338 15	role=staticText label=Notable since then heading=True
-32 278 338 44	role=other label=Nov 2, 2026, Dose of Lisinopril changed
-32 322 338 44	role=other label=Nov 12, 2026, Blood pressure: highest daily value since August 2026
-32 414 338 107	id=vorsorge.card.openDetail.weight role=button label=Every 7 days actionable=True
-32 537 338 44	id=vorsorge.card.measureNow role=button label=Measure now, Weight actionable=True
-32 597 165 44	id=vorsorge.card.action.skip role=button label=Skip, Weight actionable=True
-205 597 165 44	id=vorsorge.card.action.snooze role=button label=Postpone, Weight actionable=True
-32 689 338 107	id=vorsorge.card.openDetail.teeth role=button label=Every 180 days, 2× skipped actionable=True
-32 811 338 44	id=vorsorge.card.markDone role=button label=Mark done, Zahnkontrolle actionable=True
-32 871 165 44	id=vorsorge.card.action.skip role=button label=Skip, Zahnkontrolle actionable=True
-205 871 165 44	id=vorsorge.card.action.snooze role=button label=Postpone, Zahnkontrolle actionable=True
-32 963 338 133	id=vorsorge.card.openDetail.mood role=button label=PHQ-9 screening, Custom schedule, Coach, Postponed until Dec 10, Disabled actionable=True
-32 1112 338 44	id=vorsorge.card.checkIn role=button label=Start check-in, PHQ-9 actionable=True
-32 1172 165 44	id=vorsorge.card.action.skip role=button label=Skip, PHQ-9 actionable=True
-205 1172 165 44	id=vorsorge.card.action.snooze role=button label=Postpone, PHQ-9 actionable=True
-16 1248 60 22	id=sources.vorsorge role=button label=Sources and method actionable=True
-16 1287 370 296	id=series.section role=other
-16 1295 264 20	role=staticText label=Treatment series heading=True
-288 1283 98 44	id=series.add role=button label=New series actionable=True
-16 1323 370 146	id=series.card.series-1 role=button label=Running actionable=True heading=True
-86 1392 284 6	role=progressIndicator label=2 of 6 value=0.33333334
-16 1485 370 98	id=series.card.series-2 role=button label=Completed actionable=True heading=True
+32 294 338 44	role=other label=Nov 2, 2026, Dose of Lisinopril changed
+32 338 338 54	role=other label=Nov 12, 2026, Blood pressure: highest daily value since August 2026
+32 440 338 107	id=vorsorge.card.openDetail.weight role=button label=Every 7 days actionable=True
+32 563 338 44	id=vorsorge.card.measureNow role=button label=Measure now, Weight actionable=True
+32 623 165 44	id=vorsorge.card.action.skip role=button label=Skip, Weight actionable=True
+205 623 165 44	id=vorsorge.card.action.snooze role=button label=Postpone, Weight actionable=True
+32 715 338 107	id=vorsorge.card.openDetail.teeth role=button label=Every 180 days, 2× skipped actionable=True
+32 838 338 44	id=vorsorge.card.markDone role=button label=Mark done, Zahnkontrolle actionable=True
+32 898 165 44	id=vorsorge.card.action.skip role=button label=Skip, Zahnkontrolle actionable=True
+205 898 165 44	id=vorsorge.card.action.snooze role=button label=Postpone, Zahnkontrolle actionable=True
+32 990 338 133	id=vorsorge.card.openDetail.mood role=button label=PHQ-9 screening, Custom schedule, Coach, Postponed until Dec 10, Disabled actionable=True
+32 1139 338 44	id=vorsorge.card.checkIn role=button label=Start check-in, PHQ-9 actionable=True
+32 1199 165 44	id=vorsorge.card.action.skip role=button label=Skip, PHQ-9 actionable=True
+205 1199 165 44	id=vorsorge.card.action.snooze role=button label=Postpone, PHQ-9 actionable=True
+16 1275 60 22	id=sources.vorsorge role=button label=Sources and method actionable=True
+16 1313 370 296	id=series.section role=other
+16 1321 264 20	role=staticText label=Treatment series heading=True
+288 1309 98 44	id=series.add role=button label=New series actionable=True
+16 1349 370 146	id=series.card.series-1 role=button label=Running actionable=True heading=True
+86 1419 284 6	role=progressIndicator label=2 of 6 value=0.33333334
+16 1511 370 98	id=series.card.series-2 role=button label=Completed actionable=True heading=True
 182 74 38 20	role=staticText label=Care heading=True
 16 62 44 44	id=BackButton role=button label=Back actionable=True
 342 62 44 44	id=MeasurementRemindersScreen.create role=button label=Create reminder actionable=True
@@ -46,53 +46,53 @@
 32 211 136 14	text=Praxis A, Innere Medizin lines=1
 32 238 256 14	text=Since your last visit with Dr. A on Aug 1, 2026 lines=1
 32 271 338 15	text=Notable since then lines=1
-32 283 187 18	text=Dose of Lisinopril changed lines=1
-32 303 70 14	text=Nov 2, 2026 lines=1
-32 327 338 18	text=Blood pressure: highest daily value since August 2026 lines=1
-32 347 75 14	text=Nov 12, 2026 lines=1
-32 414 56 20	text=Weight lines=1
-40 450 76 14	text=Every 7 days lines=1
-32 481 64 18	text=Next due lines=1
-305 481 65 18	text=In 2 days lines=1
-32 503 69 18	text=Last done lines=1
-271 503 99 18	text=Nov 25, 2026 lines=1
-168 550 92 18	text=Measure now lines=1
-112 610 30 18	text=Skip lines=1
-269 610 65 18	text=Postpone lines=1
-32 689 109 20	text=Zahnkontrolle lines=1
-40 725 90 14	text=Every 180 days lines=1
-150 725 66 14	text=2× skipped lines=1
-32 755 64 18	text=Next due lines=1
-226 755 144 18	text=Overdue by 10 days lines=1
-32 777 69 18	text=Last done lines=1
-269 777 101 18	text=May 20, 2026 lines=1
-178 824 73 18	text=Mark done lines=1
-112 884 30 18	text=Skip lines=1
-269 884 65 18	text=Postpone lines=1
-32 963 54 20	text=PHQ-9 lines=1
-40 1000 101 14	text=PHQ-9 screening lines=1
-161 1000 102 14	text=Custom schedule lines=1
-299 1000 38 14	text=Coach lines=1
-40 1026 134 14	text=Postponed until Dec 10 lines=1
-194 1026 51 14	text=Disabled lines=1
-32 1056 64 18	text=Next due lines=1
-295 1056 75 18	text=In 10 days lines=1
-32 1078 69 18	text=Last done lines=1
-355 1078 15 18	text=— lines=1
-167 1125 96 18	text=Start check-in lines=1
-112 1185 30 18	text=Skip lines=1
-269 1185 65 18	text=Postpone lines=1
-30 1252 46 14	text=Sources lines=1
-16 1295 264 20	text=Treatment series lines=1
-306 1296 80 18	text=New series lines=1
-32 1339 250 20	text=Rücken lines=1
-314 1344 48 14	text=Running lines=1
-32 1386 42 18	text=2 of 6 lines=1
-32 1412 57 18	text=Praxis B lines=1
-32 1438 168 14	text=Next Dec 2, 2026 at 10:30 AM lines=1
-32 1501 234 20	text=Lymphdrainage lines=1
-298 1506 64 14	text=Completed lines=1
-32 1548 93 18	text=Sessions: 12 lines=1
+32 299 187 18	text=Dose of Lisinopril changed lines=1
+32 319 70 14	text=Nov 2, 2026 lines=1
+32 338 338 38	text=Blood pressure: highest daily value since August 2026 lines=2
+32 378 75 14	text=Nov 12, 2026 lines=1
+32 440 56 20	text=Weight lines=1
+40 477 76 14	text=Every 7 days lines=1
+32 507 64 18	text=Next due lines=1
+305 507 65 18	text=In 2 days lines=1
+32 529 69 18	text=Last done lines=1
+271 529 99 18	text=Nov 25, 2026 lines=1
+168 576 92 18	text=Measure now lines=1
+112 636 30 18	text=Skip lines=1
+269 636 65 18	text=Postpone lines=1
+32 715 109 20	text=Zahnkontrolle lines=1
+40 751 90 14	text=Every 180 days lines=1
+150 751 66 14	text=2× skipped lines=1
+32 782 64 18	text=Next due lines=1
+226 782 144 18	text=Overdue by 10 days lines=1
+32 804 69 18	text=Last done lines=1
+269 804 101 18	text=May 20, 2026 lines=1
+178 851 73 18	text=Mark done lines=1
+112 911 30 18	text=Skip lines=1
+269 911 65 18	text=Postpone lines=1
+32 990 54 20	text=PHQ-9 lines=1
+40 1026 101 14	text=PHQ-9 screening lines=1
+161 1026 102 14	text=Custom schedule lines=1
+299 1026 38 14	text=Coach lines=1
+40 1052 134 14	text=Postponed until Dec 10 lines=1
+194 1052 51 14	text=Disabled lines=1
+32 1083 64 18	text=Next due lines=1
+295 1083 75 18	text=In 10 days lines=1
+32 1105 69 18	text=Last done lines=1
+355 1105 15 18	text=— lines=1
+167 1152 96 18	text=Start check-in lines=1
+112 1212 30 18	text=Skip lines=1
+269 1212 65 18	text=Postpone lines=1
+30 1279 46 14	text=Sources lines=1
+16 1321 264 20	text=Treatment series lines=1
+306 1322 80 18	text=New series lines=1
+32 1365 250 20	text=Rücken lines=1
+314 1370 48 14	text=Running lines=1
+32 1413 42 18	text=2 of 6 lines=1
+32 1439 57 18	text=Praxis B lines=1
+32 1465 168 14	text=Next Dec 2, 2026 at 10:30 AM lines=1
+32 1527 234 20	text=Lymphdrainage lines=1
+298 1532 64 14	text=Completed lines=1
+32 1575 93 18	text=Sessions: 12 lines=1
 182 74 38 20	text=Care lines=1
 24 519 64 18	text=Next due lines=1
 234 519 144 18	text=Overdue by 10 days lines=1
@@ -114,12 +114,12 @@
 271 874 91 18	text=May 1, 2026 lines=1
 146 465 109 20	text=Zahnkontrolle lines=1
 # germanLargestFont
-16 -342 370 458	id=visit.next role=other
-32 -326 202 32	role=staticText label=Nächster Termin heading=True
-32 -269 338 63	id=visit.next.when role=staticText label=8. Dez. 2026, 10:30, Praxis A, Innere Medizin
-32 -198 338 61	id=visit.next.since role=staticText label=Seit deinem letzten Termin bei Dr. A am 1. Aug. 2026
-32 -128 338 228	id=visit.next.notable role=other
-32 -120 338 30	role=staticText label=Auffälliges seither heading=True
+16 -358 370 474	id=visit.next role=other
+32 -342 202 32	role=staticText label=Nächster Termin heading=True
+32 -285 338 63	id=visit.next.when role=staticText label=8. Dez. 2026, 10:30, Praxis A, Innere Medizin
+32 -214 338 61	id=visit.next.since role=staticText label=Seit deinem letzten Termin bei Dr. A am 1. Aug. 2026
+32 -144 338 244	id=visit.next.notable role=other
+32 -136 338 30	role=staticText label=Auffälliges seither heading=True
 32 -98 338 99	role=other label=2. Nov. 2026, Dosis von Lisinopril geändert
 32 1 338 99	role=other label=12. Nov. 2026, Blutdruck: höchster Tageswert seit August 2026
 32 148 338 233	id=vorsorge.card.openDetail.weight role=button label=Gewicht, Alle 7 Tage actionable=True
@@ -141,7 +141,7 @@
 16 1804 370 245	id=series.card.series-1 role=button label=Läuft actionable=True heading=True
 136 1937 234 6	role=progressIndicator label=2 von 6 value=0.33333334
 16 2065 370 168	id=series.card.series-2 role=button label=Abgeschlossen actionable=True heading=True
-164 74 73 20	role=staticText label=Vorsorge heading=True
+155 71 92 27	role=staticText label=Vorsorge heading=True
 16 62 44 44	id=BackButton role=button label=Zurück actionable=True
 342 62 44 44	id=MeasurementRemindersScreen.create role=button label=Erinnerung anlegen actionable=True
 24 519 354 67	role=staticText label=Nächste Fälligkeit, Überfällig seit 10 Tagen
@@ -155,12 +155,12 @@
 40 1026 88 32	role=staticText label=Verlauf heading=True
 40 1082 322 99	role=staticText label=Erledigt, Manuell erfasst, Pünktlich, 20. Mai 2026
 40 1182 322 131	role=staticText label=Übersprungen, In der App übersprungen, Verspätet, 1. Mai 2026
-146 465 109 20	role=staticText label=Zahnkontrolle heading=True
-32 -326 202 32	text=Nächster Termin lines=1
-32 -269 229 32	text=8. Dez. 2026, 10:30 lines=1
-32 -235 247 29	text=Praxis A, Innere Medizin lines=1
-32 -198 338 61	text=Seit deinem letzten Termin bei Dr. A am 1. Aug. 2026 lines=2
-32 -120 338 30	text=Auffälliges seither lines=1
+131 462 140 27	role=staticText label=Zahnkontrolle heading=True
+32 -342 202 32	text=Nächster Termin lines=1
+32 -285 229 32	text=8. Dez. 2026, 10:30 lines=1
+32 -251 247 29	text=Praxis A, Innere Medizin lines=1
+32 -214 338 61	text=Seit deinem letzten Termin bei Dr. A am 1. Aug. 2026 lines=2
+32 -136 338 30	text=Auffälliges seither lines=1
 32 -98 338 68	text=Dosis von Lisinopril geändert lines=2
 32 -28 131 29	text=2. Nov. 2026 lines=1
 32 1 338 68	text=Blutdruck: höchster Tageswert seit August 2026 lines=2
@@ -222,7 +222,7 @@
 32 2081 202 35	text=Lymphdrainage lines=1
 40 2128 168 29	text=Abgeschlossen lines=1
 32 2185 172 32	text=Sitzungen: 12 lines=1
-164 74 73 20	text=Vorsorge lines=1
+155 71 92 27	text=Vorsorge lines=1
 24 519 212 32	text=Nächste Fälligkeit lines=1
 24 553 291 32	text=Überfällig seit 10 Tagen lines=1
 24 590 180 32	text=Zuletzt erledigt lines=1
@@ -241,35 +241,35 @@
 40 1182 171 32	text=Übersprungen lines=1
 40 1216 322 61	text=In der App übersprungen, Verspätet lines=2
 40 1281 150 32	text=1. Mai 2026 lines=1
-146 465 109 20	text=Zahnkontrolle lines=1
+131 462 140 27	text=Zahnkontrolle lines=1
 # germanLight
-16 128 370 254	id=visit.next role=other
+16 128 370 280	id=visit.next role=other
 32 144 338 18	role=staticText label=Nächster Termin heading=True
 32 186 338 44	id=visit.next.when role=staticText label=8. Dez. 2026, 10:30, Praxis A, Innere Medizin
 32 238 296 14	id=visit.next.since role=staticText label=Seit deinem letzten Termin bei Dr. A am 1. Aug. 2026
-32 263 338 103	id=visit.next.notable role=other
+32 263 338 130	id=visit.next.notable role=other
 32 271 338 15	role=staticText label=Auffälliges seither heading=True
-32 278 338 44	role=other label=2. Nov. 2026, Dosis von Lisinopril geändert
-32 322 338 44	role=other label=12. Nov. 2026, Blutdruck: höchster Tageswert seit August 2026
-32 414 338 107	id=vorsorge.card.openDetail.weight role=button label=Gewicht, Alle 7 Tage actionable=True
-32 537 338 44	id=vorsorge.card.measureNow role=button label=Jetzt messen, Weight actionable=True
-32 597 165 44	id=vorsorge.card.action.skip role=button label=Überspringen, Weight actionable=True
-205 597 165 44	id=vorsorge.card.action.snooze role=button label=Verschieben, Weight actionable=True
-32 689 338 107	id=vorsorge.card.openDetail.teeth role=button label=Alle 180 Tage, 2× übersprungen actionable=True
-32 811 338 44	id=vorsorge.card.markDone role=button label=Als erledigt markieren, Zahnkontrolle actionable=True
-32 871 165 44	id=vorsorge.card.action.skip role=button label=Überspringen, Zahnkontrolle actionable=True
-205 871 165 44	id=vorsorge.card.action.snooze role=button label=Verschieben, Zahnkontrolle actionable=True
-32 963 338 133	id=vorsorge.card.openDetail.mood role=button label=PHQ-9-Screening, Eigener Rhythmus, Coach, Verschoben bis 10. Dez., Deaktiviert actionable=True
-32 1112 338 44	id=vorsorge.card.checkIn role=button label=Check-in starten, PHQ-9 actionable=True
-32 1172 165 44	id=vorsorge.card.action.skip role=button label=Überspringen, PHQ-9 actionable=True
-205 1172 165 44	id=vorsorge.card.action.snooze role=button label=Verschieben, PHQ-9 actionable=True
-16 1248 57 22	id=sources.vorsorge role=button label=Quellen und Methode actionable=True
-16 1287 370 296	id=series.section role=other
-16 1295 265 20	role=staticText label=Behandlungsserien heading=True
-289 1283 97 44	id=series.add role=button label=Neue Serie actionable=True
-16 1323 370 146	id=series.card.series-1 role=button label=Läuft actionable=True heading=True
-98 1392 272 6	role=progressIndicator label=2 von 6 value=0.33333334
-16 1485 370 98	id=series.card.series-2 role=button label=Abgeschlossen actionable=True heading=True
+32 294 338 44	role=other label=2. Nov. 2026, Dosis von Lisinopril geändert
+32 338 338 54	role=other label=12. Nov. 2026, Blutdruck: höchster Tageswert seit August 2026
+32 440 338 107	id=vorsorge.card.openDetail.weight role=button label=Gewicht, Alle 7 Tage actionable=True
+32 563 338 44	id=vorsorge.card.measureNow role=button label=Jetzt messen, Weight actionable=True
+32 623 165 44	id=vorsorge.card.action.skip role=button label=Überspringen, Weight actionable=True
+205 623 165 44	id=vorsorge.card.action.snooze role=button label=Verschieben, Weight actionable=True
+32 715 338 107	id=vorsorge.card.openDetail.teeth role=button label=Alle 180 Tage, 2× übersprungen actionable=True
+32 838 338 44	id=vorsorge.card.markDone role=button label=Als erledigt markieren, Zahnkontrolle actionable=True
+32 898 165 44	id=vorsorge.card.action.skip role=button label=Überspringen, Zahnkontrolle actionable=True
+205 898 165 44	id=vorsorge.card.action.snooze role=button label=Verschieben, Zahnkontrolle actionable=True
+32 990 338 133	id=vorsorge.card.openDetail.mood role=button label=PHQ-9-Screening, Eigener Rhythmus, Coach, Verschoben bis 10. Dez., Deaktiviert actionable=True
+32 1139 338 44	id=vorsorge.card.checkIn role=button label=Check-in starten, PHQ-9 actionable=True
+32 1199 165 44	id=vorsorge.card.action.skip role=button label=Überspringen, PHQ-9 actionable=True
+205 1199 165 44	id=vorsorge.card.action.snooze role=button label=Verschieben, PHQ-9 actionable=True
+16 1275 57 22	id=sources.vorsorge role=button label=Quellen und Methode actionable=True
+16 1313 370 296	id=series.section role=other
+16 1321 265 20	role=staticText label=Behandlungsserien heading=True
+289 1309 97 44	id=series.add role=button label=Neue Serie actionable=True
+16 1349 370 146	id=series.card.series-1 role=button label=Läuft actionable=True heading=True
+98 1419 272 6	role=progressIndicator label=2 von 6 value=0.33333334
+16 1511 370 98	id=series.card.series-2 role=button label=Abgeschlossen actionable=True heading=True
 164 74 73 20	role=staticText label=Vorsorge heading=True
 16 62 44 44	id=BackButton role=button label=Zurück actionable=True
 342 62 44 44	id=MeasurementRemindersScreen.create role=button label=Erinnerung anlegen actionable=True
@@ -290,54 +290,54 @@
 32 211 136 14	text=Praxis A, Innere Medizin lines=1
 32 238 296 14	text=Seit deinem letzten Termin bei Dr. A am 1. Aug. 2026 lines=1
 32 271 338 15	text=Auffälliges seither lines=1
-32 283 204 18	text=Dosis von Lisinopril geändert lines=1
-32 303 73 14	text=2. Nov. 2026 lines=1
-32 327 338 18	text=Blutdruck: höchster Tageswert seit August 2026 lines=1
-32 347 78 14	text=12. Nov. 2026 lines=1
-32 414 56 20	text=Weight lines=1
-40 450 48 14	text=Gewicht lines=1
-108 450 65 14	text=Alle 7 Tage lines=1
-32 481 125 18	text=Nächste Fälligkeit lines=1
-295 481 75 18	text=In 2 Tagen lines=1
-32 503 107 18	text=Zuletzt erledigt lines=1
-267 503 103 18	text=25. Nov. 2026 lines=1
-168 550 91 18	text=Jetzt messen lines=1
-80 610 94 18	text=Überspringen lines=1
-259 610 86 18	text=Verschieben lines=1
-32 689 109 20	text=Zahnkontrolle lines=1
-40 725 79 14	text=Alle 180 Tage lines=1
-139 725 102 14	text=2× übersprungen lines=1
-32 755 125 18	text=Nächste Fälligkeit lines=1
-199 755 171 18	text=Überfällig seit 10 Tagen lines=1
-32 777 107 18	text=Zuletzt erledigt lines=1
-274 777 96 18	text=20. Mai 2026 lines=1
-140 824 150 18	text=Als erledigt markieren lines=1
-80 884 94 18	text=Überspringen lines=1
-259 884 86 18	text=Verschieben lines=1
-32 963 54 20	text=PHQ-9 lines=1
-40 1000 104 14	text=PHQ-9-Screening lines=1
-164 1000 107 14	text=Eigener Rhythmus lines=1
-308 1000 38 14	text=Coach lines=1
-40 1026 141 14	text=Verschoben bis 10. Dez. lines=1
-201 1026 65 14	text=Deaktiviert lines=1
-32 1056 125 18	text=Nächste Fälligkeit lines=1
-285 1056 85 18	text=In 10 Tagen lines=1
-32 1078 107 18	text=Zuletzt erledigt lines=1
-355 1078 15 18	text=— lines=1
-159 1125 114 18	text=Check-in starten lines=1
-80 1185 94 18	text=Überspringen lines=1
-259 1185 86 18	text=Verschieben lines=1
-30 1252 43 14	text=Quellen lines=1
-16 1295 265 20	text=Behandlungsserien lines=1
-307 1296 79 18	text=Neue Serie lines=1
-32 1339 268 20	text=Rücken lines=1
-332 1344 30 14	text=Läuft lines=1
-32 1386 54 18	text=2 von 6 lines=1
-32 1412 57 18	text=Praxis B lines=1
-32 1438 160 14	text=Nächste 2. Dez. 2026, 10:30 lines=1
-32 1501 207 20	text=Lymphdrainage lines=1
-271 1506 91 14	text=Abgeschlossen lines=1
-32 1548 101 18	text=Sitzungen: 12 lines=1
+32 299 204 18	text=Dosis von Lisinopril geändert lines=1
+32 319 73 14	text=2. Nov. 2026 lines=1
+32 338 338 38	text=Blutdruck: höchster Tageswert seit August 2026 lines=2
+32 378 78 14	text=12. Nov. 2026 lines=1
+32 440 56 20	text=Weight lines=1
+40 477 48 14	text=Gewicht lines=1
+108 477 65 14	text=Alle 7 Tage lines=1
+32 507 125 18	text=Nächste Fälligkeit lines=1
+295 507 75 18	text=In 2 Tagen lines=1
+32 529 107 18	text=Zuletzt erledigt lines=1
+267 529 103 18	text=25. Nov. 2026 lines=1
+168 576 91 18	text=Jetzt messen lines=1
+80 636 94 18	text=Überspringen lines=1
+259 636 86 18	text=Verschieben lines=1
+32 715 109 20	text=Zahnkontrolle lines=1
+40 751 79 14	text=Alle 180 Tage lines=1
+139 751 102 14	text=2× übersprungen lines=1
+32 782 125 18	text=Nächste Fälligkeit lines=1
+199 782 171 18	text=Überfällig seit 10 Tagen lines=1
+32 804 107 18	text=Zuletzt erledigt lines=1
+274 804 96 18	text=20. Mai 2026 lines=1
+140 851 150 18	text=Als erledigt markieren lines=1
+80 911 94 18	text=Überspringen lines=1
+259 911 86 18	text=Verschieben lines=1
+32 990 54 20	text=PHQ-9 lines=1
+40 1026 104 14	text=PHQ-9-Screening lines=1
+164 1026 107 14	text=Eigener Rhythmus lines=1
+308 1026 38 14	text=Coach lines=1
+40 1052 141 14	text=Verschoben bis 10. Dez. lines=1
+201 1052 65 14	text=Deaktiviert lines=1
+32 1083 125 18	text=Nächste Fälligkeit lines=1
+285 1083 85 18	text=In 10 Tagen lines=1
+32 1105 107 18	text=Zuletzt erledigt lines=1
+355 1105 15 18	text=— lines=1
+159 1152 114 18	text=Check-in starten lines=1
+80 1212 94 18	text=Überspringen lines=1
+259 1212 86 18	text=Verschieben lines=1
+30 1279 43 14	text=Quellen lines=1
+16 1321 265 20	text=Behandlungsserien lines=1
+307 1322 79 18	text=Neue Serie lines=1
+32 1365 268 20	text=Rücken lines=1
+332 1370 30 14	text=Läuft lines=1
+32 1413 54 18	text=2 von 6 lines=1
+32 1439 57 18	text=Praxis B lines=1
+32 1465 160 14	text=Nächste 2. Dez. 2026, 10:30 lines=1
+32 1527 207 20	text=Lymphdrainage lines=1
+271 1532 91 14	text=Abgeschlossen lines=1
+32 1575 101 18	text=Sitzungen: 12 lines=1
 164 74 73 20	text=Vorsorge lines=1
 24 519 125 18	text=Nächste Fälligkeit lines=1
 207 519 171 18	text=Überfällig seit 10 Tagen lines=1
@@ -359,33 +359,33 @@
 276 874 86 18	text=1. Mai 2026 lines=1
 146 465 109 20	text=Zahnkontrolle lines=1
 # koreanLight
-16 128 370 265	id=visit.next role=other
+16 128 370 281	id=visit.next role=other
 32 144 338 22	role=staticText label=다음 예약 heading=True
 32 190 338 44	id=visit.next.when role=staticText label=2026년 12월 8일 오전 10:30, Praxis A, Innere Medizin
 32 242 202 18	id=visit.next.since role=staticText label=2026년 8월 1일 Dr. A 마지막 방문 이후
-32 270 338 107	id=visit.next.notable role=other
+32 270 338 123	id=visit.next.notable role=other
 32 278 338 19	role=staticText label=그 이후 눈에 띈 점 heading=True
-32 289 338 44	role=other label=2026년 11월 2일, Lisinopril 용량 변경
-32 333 338 44	role=other label=2026년 11월 12일, 혈압: 2026년 8월 이후 가장 높은 일일 값
-32 425 338 118	id=vorsorge.card.openDetail.weight role=button label=체중, 7일마다 actionable=True
-32 559 338 44	id=vorsorge.card.measureNow role=button label=지금 측정, Weight actionable=True
-32 619 165 44	id=vorsorge.card.action.skip role=button label=건너뛰기, Weight actionable=True
-205 619 165 44	id=vorsorge.card.action.snooze role=button label=미루기, Weight actionable=True
-32 711 338 118	id=vorsorge.card.openDetail.teeth role=button label=180일마다, 2회 건너뜀 actionable=True
-32 846 338 44	id=vorsorge.card.markDone role=button label=완료로 표시, Zahnkontrolle actionable=True
-32 906 165 44	id=vorsorge.card.action.skip role=button label=건너뛰기, Zahnkontrolle actionable=True
-205 906 165 44	id=vorsorge.card.action.snooze role=button label=미루기, Zahnkontrolle actionable=True
-32 998 338 148	id=vorsorge.card.openDetail.mood role=button label=PHQ-9 선별 검사, 사용자 지정 일정, 코치, 12월 10일까지 미룸, 사용 안 함 actionable=True
-32 1162 338 44	id=vorsorge.card.checkIn role=button label=점검 시작, PHQ-9 actionable=True
-32 1222 165 44	id=vorsorge.card.action.skip role=button label=건너뛰기, PHQ-9 actionable=True
-205 1222 165 44	id=vorsorge.card.action.snooze role=button label=미루기, PHQ-9 actionable=True
-16 1298 36 26	id=sources.vorsorge role=button label=출처 및 방법 actionable=True
-16 1340 370 317	id=series.section role=other
-16 1348 267 25	role=staticText label=치료 과정 heading=True
-291 1338 95 44	id=series.add role=button label=새 치료 과정 actionable=True
-16 1381 370 156	id=series.card.series-1 role=button label=진행 중 actionable=True heading=True
-113 1455 257 6	role=progressIndicator label=6회 중 2회 value=0.33333334
-16 1553 370 104	id=series.card.series-2 role=button label=완료 actionable=True heading=True
+32 305 338 44	role=other label=2026년 11월 2일, Lisinopril 용량 변경
+32 349 338 44	role=other label=2026년 11월 12일, 혈압: 2026년 8월 이후 가장 높은 일일 값
+32 441 338 118	id=vorsorge.card.openDetail.weight role=button label=체중, 7일마다 actionable=True
+32 575 338 44	id=vorsorge.card.measureNow role=button label=지금 측정, Weight actionable=True
+32 635 165 44	id=vorsorge.card.action.skip role=button label=건너뛰기, Weight actionable=True
+205 635 165 44	id=vorsorge.card.action.snooze role=button label=미루기, Weight actionable=True
+32 727 338 118	id=vorsorge.card.openDetail.teeth role=button label=180일마다, 2회 건너뜀 actionable=True
+32 862 338 44	id=vorsorge.card.markDone role=button label=완료로 표시, Zahnkontrolle actionable=True
+32 922 165 44	id=vorsorge.card.action.skip role=button label=건너뛰기, Zahnkontrolle actionable=True
+205 922 165 44	id=vorsorge.card.action.snooze role=button label=미루기, Zahnkontrolle actionable=True
+32 1014 338 148	id=vorsorge.card.openDetail.mood role=button label=PHQ-9 선별 검사, 사용자 지정 일정, 코치, 12월 10일까지 미룸, 사용 안 함 actionable=True
+32 1178 338 44	id=vorsorge.card.checkIn role=button label=점검 시작, PHQ-9 actionable=True
+32 1238 165 44	id=vorsorge.card.action.skip role=button label=건너뛰기, PHQ-9 actionable=True
+205 1238 165 44	id=vorsorge.card.action.snooze role=button label=미루기, PHQ-9 actionable=True
+16 1314 36 26	id=sources.vorsorge role=button label=출처 및 방법 actionable=True
+16 1356 370 317	id=series.section role=other
+16 1364 267 25	role=staticText label=치료 과정 heading=True
+291 1354 95 44	id=series.add role=button label=새 치료 과정 actionable=True
+16 1397 370 156	id=series.card.series-1 role=button label=진행 중 actionable=True heading=True
+113 1471 257 6	role=progressIndicator label=6회 중 2회 value=0.33333334
+16 1569 370 104	id=series.card.series-2 role=button label=완료 actionable=True heading=True
 152 71 98 25	role=staticText label=건강검진 알림 heading=True
 16 62 44 44	id=BackButton role=button label=뒤로 actionable=True
 342 62 44 44	id=MeasurementRemindersScreen.create role=button label=알림 만들기 actionable=True
@@ -406,54 +406,54 @@
 32 217 136 14	text=Praxis A, Innere Medizin lines=1
 32 242 202 18	text=2026년 8월 1일 Dr. A 마지막 방문 이후 lines=1
 32 278 338 19	text=그 이후 눈에 띈 점 lines=1
-32 290 127 22	text=Lisinopril 용량 변경 lines=1
-32 314 87 18	text=2026년 11월 2일 lines=1
-32 334 257 22	text=혈압: 2026년 8월 이후 가장 높은 일일 값 lines=1
-32 358 92 18	text=2026년 11월 12일 lines=1
-32 425 56 20	text=Weight lines=1
-40 461 23 18	text=체중 lines=1
-83 461 41 18	text=7일마다 lines=1
-32 495 59 22	text=다음 예정 lines=1
-329 495 41 22	text=2일 후 lines=1
-32 521 73 22	text=마지막 완료 lines=1
-244 521 126 22	text=2026년 11월 25일 lines=1
-185 570 59 22	text=지금 측정 lines=1
-100 630 55 22	text=건너뛰기 lines=1
-281 630 41 22	text=미루기 lines=1
-32 711 109 20	text=Zahnkontrolle lines=1
-40 748 55 18	text=180일마다 lines=1
-115 748 56 18	text=2회 건너뜀 lines=1
-32 782 59 22	text=다음 예정 lines=1
-305 782 65 22	text=10일 지남 lines=1
-32 808 73 22	text=마지막 완료 lines=1
-254 808 116 22	text=2026년 5월 20일 lines=1
-178 857 73 22	text=완료로 표시 lines=1
-100 917 55 22	text=건너뛰기 lines=1
-281 917 41 22	text=미루기 lines=1
-32 998 54 20	text=PHQ-9 lines=1
-40 1034 91 18	text=PHQ-9 선별 검사 lines=1
-151 1034 86 18	text=사용자 지정 일정 lines=1
-273 1034 23 18	text=코치 lines=1
-40 1064 101 18	text=12월 10일까지 미룸 lines=1
-161 1064 52 18	text=사용 안 함 lines=1
-32 1098 59 22	text=다음 예정 lines=1
-319 1098 51 22	text=10일 후 lines=1
-32 1124 73 22	text=마지막 완료 lines=1
-355 1127 15 18	text=— lines=1
-186 1173 59 22	text=점검 시작 lines=1
-100 1233 55 22	text=건너뛰기 lines=1
-281 1233 41 22	text=미루기 lines=1
-30 1302 23 18	text=출처 lines=1
-16 1348 267 25	text=치료 과정 lines=1
-309 1349 77 22	text=새 치료 과정 lines=1
-32 1398 261 20	text=Rücken lines=1
-325 1401 37 18	text=진행 중 lines=1
-32 1447 69 22	text=6회 중 2회 lines=1
-32 1477 57 18	text=Praxis B lines=1
-32 1503 175 18	text=다음 2026년 12월 2일 오전 10:30 lines=1
-32 1571 275 20	text=Lymphdrainage lines=1
-339 1573 23 18	text=완료 lines=1
-32 1619 33 22	text=12회 lines=1
+32 306 127 22	text=Lisinopril 용량 변경 lines=1
+32 330 87 18	text=2026년 11월 2일 lines=1
+32 350 257 22	text=혈압: 2026년 8월 이후 가장 높은 일일 값 lines=1
+32 374 92 18	text=2026년 11월 12일 lines=1
+32 441 56 20	text=Weight lines=1
+40 477 23 18	text=체중 lines=1
+83 477 41 18	text=7일마다 lines=1
+32 511 59 22	text=다음 예정 lines=1
+329 511 41 22	text=2일 후 lines=1
+32 537 73 22	text=마지막 완료 lines=1
+244 537 126 22	text=2026년 11월 25일 lines=1
+185 586 59 22	text=지금 측정 lines=1
+100 646 55 22	text=건너뛰기 lines=1
+281 646 41 22	text=미루기 lines=1
+32 727 109 20	text=Zahnkontrolle lines=1
+40 764 55 18	text=180일마다 lines=1
+115 764 56 18	text=2회 건너뜀 lines=1
+32 798 59 22	text=다음 예정 lines=1
+305 798 65 22	text=10일 지남 lines=1
+32 824 73 22	text=마지막 완료 lines=1
+254 824 116 22	text=2026년 5월 20일 lines=1
+178 873 73 22	text=완료로 표시 lines=1
+100 933 55 22	text=건너뛰기 lines=1
+281 933 41 22	text=미루기 lines=1
+32 1014 54 20	text=PHQ-9 lines=1
+40 1050 91 18	text=PHQ-9 선별 검사 lines=1
+151 1050 86 18	text=사용자 지정 일정 lines=1
+273 1050 23 18	text=코치 lines=1
+40 1080 101 18	text=12월 10일까지 미룸 lines=1
+161 1080 52 18	text=사용 안 함 lines=1
+32 1114 59 22	text=다음 예정 lines=1
+319 1114 51 22	text=10일 후 lines=1
+32 1140 73 22	text=마지막 완료 lines=1
+355 1143 15 18	text=— lines=1
+186 1189 59 22	text=점검 시작 lines=1
+100 1249 55 22	text=건너뛰기 lines=1
+281 1249 41 22	text=미루기 lines=1
+30 1318 23 18	text=출처 lines=1
+16 1364 267 25	text=치료 과정 lines=1
+309 1365 77 22	text=새 치료 과정 lines=1
+32 1414 261 20	text=Rücken lines=1
+325 1417 37 18	text=진행 중 lines=1
+32 1463 69 22	text=6회 중 2회 lines=1
+32 1493 57 18	text=Praxis B lines=1
+32 1519 175 18	text=다음 2026년 12월 2일 오전 10:30 lines=1
+32 1587 275 20	text=Lymphdrainage lines=1
+339 1589 23 18	text=완료 lines=1
+32 1635 33 22	text=12회 lines=1
 152 71 98 25	text=건강검진 알림 lines=1
 24 519 59 22	text=다음 예정 lines=1
 313 519 65 22	text=10일 지남 lines=1

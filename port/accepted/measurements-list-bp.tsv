@@ -62,7 +62,7 @@
 32 638 338 99	role=staticText label=Gestern, 06:45, Manuell, 119/77 mmHg actions=['Löschen', 'Bearbeiten']
 32 753 338 99	role=staticText label=Samstag, 06:45, Manuell, 120/78 mmHg actions=['Löschen', 'Bearbeiten']
 32 868 338 99	role=staticText label=Freitag, 06:45, Manuell, 121/79 mmHg actions=['Löschen', 'Bearbeiten']
-162 74 77 20	role=staticText label=Blutdruck heading=True
+152 71 98 27	role=staticText label=Blutdruck heading=True
 16 62 44 44	id=BackButton role=button label=Zurück actionable=True
 342 62 44 44	id=measurements.list.select role=button label=Auswählen actionable=True
 70 133 304 35	lines=1
@@ -85,7 +85,7 @@
 32 868 168 32	text=Freitag, 06:45 lines=1
 32 903 82 29	text=Manuell lines=1
 32 935 183 32	text=121/79 mmHg lines=1
-162 74 77 20	text=Blutdruck lines=1
+152 71 98 27	text=Blutdruck lines=1
 # germanLight
 56 140 318 20	id=measurements.list.search role=textField label=Suche Messung actionable=True
 16 180 50 32	role=button label=Alle actionable=True selected=True

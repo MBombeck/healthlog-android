@@ -6,10 +6,10 @@
 140 74 121 20	text=Log a symptom lines=1
 # germanLargestFont
 16 128 370 104	id=symptoms.quick.disabled role=staticText label=Diese Funktion ist deaktiviert
-126 74 149 20	role=staticText label=Symptom erfassen heading=True
+105 71 192 27	role=staticText label=Symptom erfassen heading=True
 16 62 44 44	id=BackButton role=button label=Zurück actionable=True
 83 144 287 72	text=Diese Funktion ist deaktiviert lines=2
-126 74 149 20	text=Symptom erfassen lines=1
+105 71 192 27	text=Symptom erfassen lines=1
 # germanLight
 16 128 370 60	id=symptoms.quick.disabled role=staticText label=Diese Funktion ist deaktiviert
 126 74 149 20	role=staticText label=Symptom erfassen heading=True

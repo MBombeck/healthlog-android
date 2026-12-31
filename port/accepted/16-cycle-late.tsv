@@ -273,7 +273,7 @@
 32 3487 132 32	role=staticText label=Krämpfe
 172 3490 198 29	role=staticText label=Menstruation: 75 %
 32 3524 338 10	role=other label=Verteilung über Zyklusphasen value=Menstruation: 6, Follikelphase: 0, Eisprung: 0, Lutealphase: 2
-174 74 53 20	role=staticText label=Zyklus heading=True
+167 71 67 27	role=staticText label=Zyklus heading=True
 16 62 44 44	id=BackButton role=button label=Zurück actionable=True
 298 62 44 44	id=cycle.info role=button label=Info zu Zyklus actionable=True
 342 62 44 44	id=cycle.home.advancedSettings role=button label=Einstellungen actionable=True
@@ -380,7 +380,7 @@
 16 3429 370 35	text=Symptome nach Phase lines=1
 32 3487 132 32	text=Krämpfe lines=1
 172 3490 198 29	text=Menstruation: 75 % lines=1
-174 74 53 20	text=Zyklus lines=1
+167 71 67 27	text=Zyklus lines=1
 # germanLight
 21 128 360 360	role=other label=Zyklus value=9 Tage überfällig, Zyklusbeginn 24. Okt.
 16 512 370 20	role=staticText label=Vorhersage heading=True

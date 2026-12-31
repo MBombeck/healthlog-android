@@ -13,11 +13,11 @@
 16 313 370 173	id=visits.empty role=other
 38 376 326 35	role=staticText label=Noch kein Termin erfasst heading=True
 41 422 320 48	id=visits.empty.add role=button label=Termin erfassen actionable=True
-168 74 65 20	role=staticText label=Termine heading=True
+160 71 82 27	role=staticText label=Termine heading=True
 16 62 44 44	id=BackButton role=button label=Zurück actionable=True
 38 376 326 35	text=Noch kein Termin erfasst lines=1
 116 429 210 35	text=Termin erfassen lines=1
-168 74 65 20	text=Termine lines=1
+160 71 82 27	text=Termine lines=1
 # germanLight
 0 0 402 874	id=visits.screen role=other
 16 320 370 159	id=visits.empty role=other

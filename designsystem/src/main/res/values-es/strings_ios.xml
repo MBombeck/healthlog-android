@@ -2101,7 +2101,7 @@
     <string name="clinicalsignals_labs_dismiss">Descartar</string>
     <string name="clinicalsignals_labs_previous">antes</string>
     <string name="clinicalsignals_labs_since">Último %1$s frente a %2$s</string>
-    <string name="clinicalsignals_labs_title">Qué ha cambiado desde tu último análisis</string>
+    <string name="clinicalsignals_labs_title">Cambios desde tu último análisis</string>
     <string name="t_cm_b503">cm</string>
     <string name="coach_aigeneratednote">Generado por IA, no es consejo médico. Las respuestas pueden ser incorrectas.</string>
     <string name="coach_bubble_prefix">"Coach: "</string>

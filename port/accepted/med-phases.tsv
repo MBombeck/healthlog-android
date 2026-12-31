@@ -285,7 +285,7 @@
 32 3967 121 32	role=staticText label=Verknüpft heading=True
 32 4019 338 101	id=related.row.medication role=button label=Medikament, Naproxen, 11. Mai 2026 actionable=True
 32 4136 338 101	id=related.row.encounter role=staticText label=Termin, Hausarzt, 3. Nov. 2026
-164 74 73 20	role=staticText label=Lisinopril heading=True
+155 71 91 27	role=staticText label=Lisinopril heading=True
 16 62 44 44	id=BackButton role=button label=Zurück actionable=True
 342 62 44 44	id=MedicationDetail.menu role=button label=Mehr actionable=True
 16 144 370 93	role=staticText label=Wann welche Erinnerung kommt und wann eine Dosis als verpasst zählt.
@@ -322,7 +322,7 @@
 32 1318 338 71	id=med.phases.missed.value role=other
 32 1354 54 35	role=textField label=Wert value=240 Min. actionable=True
 16 1421 370 77	id=med.phases.reset role=button label=Auf Standard zurücksetzen actionable=True
-87 90 227 20	role=staticText label=Zeitpunkte der Erinnerungen heading=True
+69 88 263 25	role=staticText label=Zeitpunkte der Erinnerungen heading=True
 16 78 44 44	id=hl.sheet.close role=button label=Abbrechen actionable=True
 342 78 44 44	id=med.phases.save role=button label=Speichern actionable=True
 32 -346 119 35	text=Lisinopril lines=1
@@ -418,33 +418,33 @@
 32 4092 128 29	text=11. Mai 2026 lines=1
 32 4174 107 32	text=Hausarzt lines=1
 32 4209 131 29	text=3. Nov. 2026 lines=1
-164 74 73 20	text=Lisinopril lines=1
+155 71 91 27	text=Lisinopril lines=1
 16 144 370 93	text=Wann welche Erinnerung kommt und wann eine Dosis als verpasst zählt. lines=3
 32 269 63 32	text=Fällig lines=1
 32 309 338 93	text=Erste Erinnerung, so lange vor dem Ende des Einnahmefensters. lines=3
-92 418 49 15	text=Minuten lines=1
-240 418 91 15	text=% des Fensters lines=1
+84 416 65 20	text=Minuten lines=1
+225 416 121 20	text=% des Fensters lines=1
 32 486 36 35	text=60 lines=1
 32 569 128 32	text=Noch fällig lines=1
 32 609 338 93	text=Weitere Erinnerung, so lange vor dem Ende des Einnahmefensters. lines=3
-92 718 48 15	text=Minuten lines=1
-239 718 92 15	text=% des Fensters lines=1
+85 716 64 20	text=Minuten lines=1
+225 716 122 20	text=% des Fensters lines=1
 32 786 36 35	text=50 lines=1
 32 869 115 32	text=Überfällig lines=1
 32 909 338 93	text=Erinnerung, dass die Dosis überfällig ist, so lange nach dem Ende des Fensters. lines=3
-92 1018 49 15	text=Minuten lines=1
-240 1018 91 15	text=% des Fensters lines=1
+84 1016 65 20	text=Minuten lines=1
+225 1016 121 20	text=% des Fensters lines=1
 32 1086 18 35	text=0 lines=1
 32 1169 105 32	text=Verpasst lines=1
 32 1209 338 61	text=So lange nach dem Fenster zählt die Dosis als verpasst. lines=2
-92 1286 49 15	text=Minuten lines=1
-240 1286 91 15	text=% des Fensters lines=1
+84 1284 65 20	text=Minuten lines=1
+225 1284 121 20	text=% des Fensters lines=1
 32 1354 54 35	text=240 lines=1
 32 1425 338 69	text=Auf Standard zurücksetzen
 114 1425 47 35	text=Auf lines=1
 168 1425 121 35	text=Standard lines=1
 112 1459 177 35	text=zurücksetzen lines=1
-87 90 227 20	text=Zeitpunkte der Erinnerungen lines=1
+69 88 263 25	text=Zeitpunkte der Erinnerungen lines=1
 # germanLight
 88 146 73 20	role=staticText label=Lisinopril
 88 168 41 18	role=staticText label=10 mg

@@ -233,7 +233,7 @@
 16 260 43 29	role=staticText label=500
 157 829 70 29	role=staticText label=9. Nov.
 306 829 84 29	role=staticText label=23. Nov.
-154 74 93 20	role=staticText label=Magnesium heading=True
+142 71 119 27	role=staticText label=Magnesium heading=True
 16 62 44 44	id=chartDetail.fullscreen.dismiss role=button label=Schließen actionable=True
 16 128 222 49	text=Magnesium
 16 128 222 49	text=Magnesium lines=1
@@ -327,7 +327,7 @@
 16 260 43 29	text=500 lines=1
 157 829 70 29	text=9. Nov. lines=1
 306 829 84 29	text=23. Nov. lines=1
-154 74 93 20	text=Magnesium lines=1
+142 71 119 27	text=Magnesium lines=1
 # germanLight
 16 128 183 41	id=insights.page.header.title.nutrient role=staticText label=Magnesium heading=True
 254 128 44 44	id=nutrients.detail.info role=button label=Info zu Magnesium actionable=True

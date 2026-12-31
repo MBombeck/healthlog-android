@@ -30,7 +30,7 @@
 16 1321 370 623	role=staticText label=Diese Daten verlassen dein Gerät., Die Daten gehen an OpenAI als Unterauftragsverarbeiter., Die Verarbeitung erfolgt in den USA. Anbieter nennen ein Speicherfenster von typischerweise bis zu 30 Tagen zur Missbrauchsüberwachung; die genaue Dauer richtet sich nach der Police des Anbieters., Mit „Akzeptieren“ erteilst du deine ausdrückliche Einwilligung nach Art. 9 (2) (a) DSGVO in die Verarbeitung dieser besonderen Kategorien personenbezogener Daten (Gesundheitsdaten). Du kannst sie jederzeit widerrufen.
 16 762 370 48	role=button label=Akzeptieren actionable=True
 16 818 370 48	role=button label=Ablehnen actionable=True
-129 90 144 20	role=staticText label=Assistent-Insights heading=True
+109 87 184 27	role=staticText label=Assistent-Insights heading=True
 16 78 44 44	id=hl.sheet.close role=button label=Schließen actionable=True
 16 144 370 336	text=HealthLog sendet Auszüge deiner Gesundheitsdaten (aktuelle Messwerte, Medikamente, Schlaf und Stimmung) an deinen Server. Dein Server leitet sie an OpenAI weiter, um persönliche Einblicke zu erstellen. lines=9
 64 512 306 104	text=Dein Name, deine E-Mail und deine Geräte-ID werden nie gesendet. lines=3
@@ -43,7 +43,7 @@
 32 1708 338 221	text=Mit „Akzeptieren“ erteilst du deine ausdrückliche Einwilligung nach Art. 9 (2) (a) DSGVO in die Verarbeitung dieser besonderen Kategorien personenbezogener Daten (Gesundheitsdaten). Du kannst sie jederzeit widerrufen. lines=7
 122 769 158 35	text=Akzeptieren lines=1
 138 825 125 35	text=Ablehnen lines=1
-129 90 144 20	text=Assistent-Insights lines=1
+109 87 184 27	text=Assistent-Insights lines=1
 # germanLight
 16 144 370 108	role=staticText label=HealthLog sendet Auszüge deiner Gesundheitsdaten (aktuelle Messwerte, Medikamente, Schlaf und Stimmung) an deinen Server. Dein Server leitet sie an OpenAI weiter, um persönliche Einblicke zu erstellen.
 32 284 338 38	role=staticText label=Dein Name, deine E-Mail und deine Geräte-ID werden nie gesendet.

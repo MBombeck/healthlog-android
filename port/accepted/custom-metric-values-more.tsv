@@ -69,7 +69,7 @@
 32 533 338 99	id=customMetric.values.row.e38 role=button label=Im Zielbereich actionable=True actions=['Löschen', 'Bearbeiten']
 32 649 338 99	id=customMetric.values.row.e39 role=button label=Im Zielbereich actionable=True actions=['Löschen', 'Bearbeiten']
 16 756 370 44	id=customMetric.values.loadMore role=button label=Mehr laden actionable=True
-160 74 82 20	role=staticText label=Alle Werte heading=True
+149 71 104 27	role=staticText label=Alle Werte heading=True
 16 62 44 44	id=BackButton role=button label=Zurück actionable=True
 32 -43 247 32	text=22. Aug. 2026, 19:00 lines=1
 32 -7 95 32	text=42,8 kg lines=1
@@ -93,7 +93,7 @@
 32 685 95 32	text=43,8 kg lines=1
 32 719 151 29	text=Im Zielbereich lines=1
 132 762 138 32	text=Mehr laden lines=1
-160 74 82 20	text=Alle Werte lines=1
+149 71 104 27	text=Alle Werte lines=1
 # germanLight
 32 -5 338 44	id=customMetric.values.row.e26 role=button label=Im Zielbereich actionable=True actions=['Löschen', 'Bearbeiten']
 32 55 338 44	id=customMetric.values.row.e27 role=button label=Im Zielbereich actionable=True actions=['Löschen', 'Bearbeiten']

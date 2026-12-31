@@ -664,7 +664,6 @@
     <string name="t_healthlog_2e40">HealthLog</string>
     <string name="t_healthlog_can_add_findings_and_a_coach_p_c37f">HealthLog kan bevindingen en een coach toevoegen. Kies hoe: online via je provider, met een eigen sleutel of helemaal niet. Je kunt dit altijd wijzigen in Instellingen.</string>
     <string name="t_healthlog_can_remind_you_of_your_medicat_3c1e">HealthLog kan je aan je medicijnen herinneren. Je kunt dit altijd wijzigen in Instellingen.</string>
-    <string name="t_healthlog_can_t_read_your_apple_health_d_1069">HealthLog kan je gegevens in Health Connect niet lezen. Tik om te verbinden.</string>
     <string name="t_healthlog_reads_values_from_apple_health_8a2e">HealthLog leest waarden uit Health Connect. Je houdt per gegevenstype zelf de controle.</string>
     <string name="t_healthlog_sends_excerpts_of_your_health_8e0a">HealthLog stuurt fragmenten van je gezondheidsgegevens (recente metingen, medicijnen, slaap en stemming) met de API-sleutel die je hebt opgegeven rechtstreeks naar %1$s om persoonlijke inzichten te maken.</string>
     <string name="t_healthlog_sends_excerpts_of_your_health_098f">HealthLog stuurt fragmenten van je gezondheidsgegevens (recente metingen, medicijnen, slaap en stemming) naar %1$s om persoonlijke inzichten te maken.</string>
@@ -1654,7 +1653,6 @@
     <string name="t_yoga_b49d">Yoga</string>
     <string name="t_you_can_disable_transmission_at_any_time_f48e">Je kunt het verzenden altijd uitschakelen in Instellingen &gt; Assistent.</string>
     <string name="t_you_can_remove_your_key_at_any_time_in_s_e1a4">Je kunt je sleutel altijd verwijderen in Instellingen &gt; Assistent.</string>
-    <string name="t_you_declined_apple_health_tap_to_allow_i_c1d0">Je hebt Health Connect geweigerd. Tik om het toe te staan in de instellingen.</string>
     <string name="t_you_have_no_doses_scheduled_for_today_60e4">Je hebt vandaag geen doses gepland.</string>
     <string name="t_you_have_turned_off_these_notifications_cf6c">Je hebt deze meldingen uitgeschakeld</string>
     <string name="t_you_need_to_be_signed_in_if_you_re_signe_1b3c">Je moet ingelogd zijn. Als je bent uitgelogd, vraagt Siri je eerst HealthLog te openen.</string>

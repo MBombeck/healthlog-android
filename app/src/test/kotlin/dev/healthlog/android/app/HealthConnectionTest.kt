@@ -47,6 +47,7 @@ import dev.healthlog.android.stores.AppContainer
 import dev.healthlog.android.stores.AppRouter
 import dev.healthlog.android.stores.HKReadiness
 import dev.healthlog.android.stores.connectHealthSync
+import dev.healthlog.android.testing.AppWords
 import dev.healthlog.android.util.AppEnvironment
 import dev.healthlog.android.util.Bundle
 import dev.healthlog.android.util.HLClock
@@ -88,7 +89,7 @@ class HealthConnectionTest {
     private val compose = createAndroidComposeRule<ComponentActivity>()
 
     @get:Rule
-    val rules: RuleChain = RuleChain.outerRule(EmptyActivity).around(compose)
+    val rules: RuleChain = RuleChain.outerRule(EmptyActivity).around(AppWords()).around(compose)
 
     private val server = MockWebServer()
     private val requests = CopyOnWriteArrayList<String>()

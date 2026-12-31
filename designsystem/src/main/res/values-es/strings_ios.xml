@@ -664,7 +664,6 @@
     <string name="t_healthlog_2e40">HealthLog</string>
     <string name="t_healthlog_can_add_findings_and_a_coach_p_c37f">HealthLog puede añadir hallazgos y un coach. Elige cómo: en línea a través de tu proveedor, con tu propia clave o de ninguna forma. Puedes cambiarlo cuando quieras en Ajustes.</string>
     <string name="t_healthlog_can_remind_you_of_your_medicat_3c1e">HealthLog puede recordarte tus medicamentos. Puedes cambiarlo en Ajustes en cualquier momento.</string>
-    <string name="t_healthlog_can_t_read_your_apple_health_d_1069">HealthLog no puede leer tus datos de Health Connect. Toca para conectar.</string>
     <string name="t_healthlog_reads_values_from_apple_health_8a2e">HealthLog lee valores de Health Connect. Tú decides para cada tipo de datos.</string>
     <string name="t_healthlog_sends_excerpts_of_your_health_8e0a">HealthLog envía extractos de tus datos de salud (mediciones recientes, medicamentos, sueño y estado de ánimo) directamente a %1$s, con la clave de API que has proporcionado, para generar análisis personales.</string>
     <string name="t_healthlog_sends_excerpts_of_your_health_098f">HealthLog envía extractos de tus datos de salud (mediciones recientes, medicamentos, sueño y estado de ánimo) a %1$s para generar análisis personales.</string>
@@ -1654,7 +1653,6 @@
     <string name="t_yoga_b49d">Yoga</string>
     <string name="t_you_can_disable_transmission_at_any_time_f48e">Puedes desactivar el envío en cualquier momento en Ajustes &gt; Asistente.</string>
     <string name="t_you_can_remove_your_key_at_any_time_in_s_e1a4">Puedes eliminar tu clave en cualquier momento en Ajustes &gt; Asistente.</string>
-    <string name="t_you_declined_apple_health_tap_to_allow_i_c1d0">Rechazaste Health Connect. Toca para permitirlo en Ajustes.</string>
     <string name="t_you_have_no_doses_scheduled_for_today_60e4">No tienes dosis programadas para hoy.</string>
     <string name="t_you_have_turned_off_these_notifications_cf6c">Has desactivado estas notificaciones</string>
     <string name="t_you_need_to_be_signed_in_if_you_re_signe_1b3c">Necesitas haber iniciado sesión. Si has cerrado sesión, Siri te pedirá que abras HealthLog primero.</string>

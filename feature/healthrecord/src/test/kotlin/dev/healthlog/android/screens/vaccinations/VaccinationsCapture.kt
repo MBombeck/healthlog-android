@@ -66,7 +66,7 @@ class VaccinationsCapture(variant: CaptureVariant) : HealthRecordCapture(variant
                 200 to """{"data":{"version":1,"lists":{"vaccinations":{"groupBy":"$chosen"}}},"error":null}"""
             }
         }
-        page("vaccinations-by-date", route, world) {
+        walk(route, world) {
             waitForTag("vaccinations.list.row")
             press("vaccinations.settings")
             waitForTag("vaccinations.settings.byDate")

@@ -42,6 +42,12 @@ abstract class HealthRecordCapture(variant: CaptureVariant) : ScreenCapture(vari
         return capture(name, before = { before(world) }) { HealthRecordStack(world, route) }
     }
 
+    /** The same without a picture, for a walk that ends somewhere a capture stands already. */
+    protected fun walk(route: Any, world: HealthRecordWorld, steps: ComposeContentTestRule.(HealthRecordWorld) -> Unit) {
+        this.world = world
+        drive({ HealthRecordStack(world, route) }) { steps(world) }
+    }
+
     /**
      * The same in a tab. [before] gets a function that puts another tab in front and comes back. Such a run tests what
      * stays; its picture is that of the page.

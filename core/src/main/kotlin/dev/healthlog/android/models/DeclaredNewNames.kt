@@ -10,17 +10,17 @@ import java.util.Locale
 /**
  * The newer names this build can show, told to the server in one place.
  *
- * Server 1.51 holds back the parts of the readiness and the nutrients that no
- * older app has a word for, until a read names their key in
+ * Server 1.51 holds back the parts of the readiness, the nutrients and the kinds
+ * of readings that no older app has a word for, until a read names their key in
  * `X-HealthLog-Hero-Item-Kinds`. The client puts the line on every read; an
  * entry a route does not know is ignored there.
- *
- * `health-connect.screen-time` is missing on purpose: without a page for these
- * types naming the key would fill the list of readings with rows without a name.
  */
 object DeclaredNewNames {
     /** The keys whose names this build shows. */
-    val readable: List<ServerFeatureKey> = listOf(ServerFeatureKey.readinessNightParts, ServerFeatureKey.nutrientMealCodes, ServerFeatureKey.topical)
+    val readable: List<ServerFeatureKey> = listOf(
+        ServerFeatureKey.readinessNightParts, ServerFeatureKey.nutrientMealCodes, ServerFeatureKey.topical,
+        ServerFeatureKey.sleepPapNights, ServerFeatureKey.healthConnectScreenTime,
+    )
 
     /** The line a read carries, null while the server lists no key that reads it. */
     fun readValue(featureKeys: String?): String? {

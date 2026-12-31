@@ -1072,6 +1072,69 @@
       "ru": "Возможно, токен уже создан. Проверьте список.",
       "zh-Hans": "令牌可能已经创建，请查看列表。"
     },
+    "measurements.typePapUsage": {
+      "en": "CPAP usage",
+      "de": "CPAP-Nutzung",
+      "es": "Uso de la CPAP",
+      "ko": "CPAP 사용 시간",
+      "nl": "CPAP-gebruik",
+      "ru": "Использование СИПАП",
+      "zh-Hans": "CPAP 使用时长"
+    },
+    "measurements.typePapAhi": {
+      "en": "AHI (CPAP device)",
+      "de": "AHI (CPAP-Gerät)",
+      "es": "IAH (equipo CPAP)",
+      "ko": "AHI (CPAP 기기)",
+      "nl": "AHI (CPAP-apparaat)",
+      "ru": "ИАГ (аппарат СИПАП)",
+      "zh-Hans": "AHI（CPAP 设备）"
+    },
+    "measurements.typePapLeak": {
+      "en": "CPAP leak",
+      "de": "CPAP-Leckage",
+      "es": "Fuga de la CPAP",
+      "ko": "CPAP 누출",
+      "nl": "CPAP-lekkage",
+      "ru": "Утечка СИПАП",
+      "zh-Hans": "CPAP 漏气量"
+    },
+    "measurements.typePapPressure": {
+      "en": "CPAP pressure",
+      "de": "CPAP-Druck",
+      "es": "Presión de la CPAP",
+      "ko": "CPAP 압력",
+      "nl": "CPAP-druk",
+      "ru": "Давление СИПАП",
+      "zh-Hans": "CPAP 压力"
+    },
+    "measurements.typeScreenTime": {
+      "en": "Screen time",
+      "de": "Bildschirmzeit",
+      "es": "Tiempo de pantalla",
+      "ko": "스크린 타임",
+      "nl": "Schermtijd",
+      "ru": "Экранное время",
+      "zh-Hans": "屏幕使用时间"
+    },
+    "measurements.typeScreenTimeEvening": {
+      "en": "Screen time after 21:00",
+      "de": "Bildschirmzeit nach 21 Uhr",
+      "es": "Tiempo de pantalla después de las 21:00",
+      "ko": "21시 이후 스크린 타임",
+      "nl": "Schermtijd na 21:00",
+      "ru": "Экранное время после 21:00",
+      "zh-Hans": "21:00 后的屏幕使用时间"
+    },
+    "measurements.typePhoneUnlocks": {
+      "en": "Phone unlocks",
+      "de": "Entsperrungen",
+      "es": "Desbloqueos del móvil",
+      "ko": "휴대폰 잠금 해제",
+      "nl": "Telefoon ontgrendeld",
+      "ru": "Разблокировки телефона",
+      "zh-Hans": "手机解锁次数"
+    },
     "vaccinations.view.byVaccine": {
       "en": "By vaccine",
       "de": "Nach Impfstoff",

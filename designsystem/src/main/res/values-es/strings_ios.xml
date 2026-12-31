@@ -4668,9 +4668,16 @@
     <string name="measurements_shorttypewristtemperature">Temp. de muñeca</string>
     <string name="measurements_typebodymassindex">Índice de masa corporal</string>
     <string name="measurements_typeheartratevariability">Variabilidad de la frecuencia cardiaca (SDNN)</string>
+    <string name="measurements_typepapahi">IAH (equipo CPAP)</string>
+    <string name="measurements_typepapleak">Fuga de la CPAP</string>
+    <string name="measurements_typepappressure">Presión de la CPAP</string>
+    <string name="measurements_typepapusage">Uso de la CPAP</string>
+    <string name="measurements_typephoneunlocks">Desbloqueos del móvil</string>
     <string name="measurements_typerecoveryscoreoura">Oura Readiness</string>
     <string name="measurements_typerecoveryscorepolar">Polar Nightly Recharge</string>
     <string name="measurements_typerecoveryscorewhoop">WHOOP Recovery</string>
+    <string name="measurements_typescreentime">Tiempo de pantalla</string>
+    <string name="measurements_typescreentimeevening">Tiempo de pantalla después de las 21:00</string>
     <string name="measurements_typesleepqualityself">Calidad del sueño (valoración propia)</string>
     <string name="measurements_typesleepscoregarmin">Puntuación de sueño Garmin</string>
     <string name="measurements_typesleepscoreoura">Puntuación de sueño Oura</string>

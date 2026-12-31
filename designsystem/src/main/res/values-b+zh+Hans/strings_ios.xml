@@ -4668,9 +4668,16 @@
     <string name="measurements_shorttypewristtemperature">腕部温度</string>
     <string name="measurements_typebodymassindex">身体质量指数</string>
     <string name="measurements_typeheartratevariability">心率变异性（SDNN）</string>
+    <string name="measurements_typepapahi">AHI（CPAP 设备）</string>
+    <string name="measurements_typepapleak">CPAP 漏气量</string>
+    <string name="measurements_typepappressure">CPAP 压力</string>
+    <string name="measurements_typepapusage">CPAP 使用时长</string>
+    <string name="measurements_typephoneunlocks">手机解锁次数</string>
     <string name="measurements_typerecoveryscoreoura">Oura 准备度</string>
     <string name="measurements_typerecoveryscorepolar">Polar 夜间恢复</string>
     <string name="measurements_typerecoveryscorewhoop">WHOOP 恢复</string>
+    <string name="measurements_typescreentime">屏幕使用时间</string>
+    <string name="measurements_typescreentimeevening">21:00 后的屏幕使用时间</string>
     <string name="measurements_typesleepqualityself">睡眠质量（自评）</string>
     <string name="measurements_typesleepscoregarmin">Garmin 睡眠评分</string>
     <string name="measurements_typesleepscoreoura">Oura 睡眠评分</string>

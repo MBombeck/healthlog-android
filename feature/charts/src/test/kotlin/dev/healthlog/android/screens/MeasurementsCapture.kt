@@ -151,6 +151,19 @@ class MeasurementsCapture(private val variant: CaptureVariant) : ScreenCapture(v
         waitFor("measurements.chrono.strip")
     }
 
+    /** What a sleep apnea device and a phone sent stands under its name. */
+    @Test fun pickerDevices() {
+        val screen = page("measurements-picker-devices", MeasurementsRoute.picker, MeasurementsWorld(hasDevices = true), "measurements.picker.row.weight") {
+            onAllNodes(hasScrollToNodeAction()).onLast().performScrollToNode(hasTestTag("measurements.picker.row.papUsage"))
+        }
+        if (variant == CaptureVariant.germanLight) assertTrue("${screen.elements.map { it.label }}", screen.elements.any { "CPAP-Nutzung" in it.label.orEmpty() })
+    }
+
+    /** A night without a row is missing from the list and not a night of zero minutes. */
+    @Test fun papList() {
+        page("measurements-list-pap", MeasurementListRoute(MetricKind.papUsage), MeasurementsWorld(hasDevices = true), "measurements.list.search")
+    }
+
     // MARK: - Every reading of one kind
 
     @Test fun weightList() {

@@ -4668,9 +4668,16 @@
     <string name="measurements_shorttypewristtemperature">Handgelenktemp.</string>
     <string name="measurements_typebodymassindex">Body-Mass-Index</string>
     <string name="measurements_typeheartratevariability">Herzfrequenzvariabilität (SDNN)</string>
+    <string name="measurements_typepapahi">AHI (CPAP-Gerät)</string>
+    <string name="measurements_typepapleak">CPAP-Leckage</string>
+    <string name="measurements_typepappressure">CPAP-Druck</string>
+    <string name="measurements_typepapusage">CPAP-Nutzung</string>
+    <string name="measurements_typephoneunlocks">Entsperrungen</string>
     <string name="measurements_typerecoveryscoreoura">Oura Readiness</string>
     <string name="measurements_typerecoveryscorepolar">Polar Nightly Recharge</string>
     <string name="measurements_typerecoveryscorewhoop">WHOOP Recovery</string>
+    <string name="measurements_typescreentime">Bildschirmzeit</string>
+    <string name="measurements_typescreentimeevening">Bildschirmzeit nach 21 Uhr</string>
     <string name="measurements_typesleepqualityself">Schlafqualität (eigene Bewertung)</string>
     <string name="measurements_typesleepscoregarmin">Garmin Schlafscore</string>
     <string name="measurements_typesleepscoreoura">Oura Schlafscore</string>

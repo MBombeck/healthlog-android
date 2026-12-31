@@ -133,13 +133,13 @@
     },
     "notif.lockscreen.hideName.footer": {
       "ios": "Reminders, widgets and the Live Activity then show a generic label instead of the medication name.",
-      "en": "Reminders then show a generic label instead of the medication name.",
-      "de": "Erinnerungen zeigen dann eine allgemeine Bezeichnung statt des Medikamentennamens.",
-      "es": "Los recordatorios muestran entonces una etiqueta genérica en lugar del nombre del medicamento.",
-      "ko": "그러면 알림에 약 이름 대신 일반적인 문구가 표시돼요.",
-      "nl": "Herinneringen tonen dan een algemene aanduiding in plaats van de naam van het medicijn.",
-      "ru": "Тогда в напоминаниях вместо названия лекарства стоит общее обозначение.",
-      "zh-Hans": "提醒中将显示通用文字，而不是药物名称。"
+      "en": "Reminders and the widget then show a generic label instead of the medication name.",
+      "de": "Erinnerungen und das Widget zeigen dann eine allgemeine Bezeichnung statt des Medikamentennamens.",
+      "es": "Los recordatorios y el widget muestran entonces una etiqueta genérica en lugar del nombre del medicamento.",
+      "ko": "그러면 알림과 위젯에 약 이름 대신 일반적인 문구가 표시돼요.",
+      "nl": "Herinneringen en de widget tonen dan een algemene aanduiding in plaats van de naam van het medicijn.",
+      "ru": "Тогда в напоминаниях и виджете вместо названия лекарства стоит общее обозначение.",
+      "zh-Hans": "提醒和小组件中将显示通用文字，而不是药物名称。"
     },
     "notif.privacy.hideContent.description": {
       "ios": "Notifications show a neutral text only. No medication names or readings end up in the iPhone's notification store.",
@@ -1263,6 +1263,15 @@
       "nl": "DD/MM/JJJJ",
       "ru": "ДД/ММ/ГГГГ",
       "zh-Hans": "DD/MM/YYYY"
+    },
+    "widget.dose.tap_again": {
+      "en": "Tap again",
+      "de": "Nochmal tippen",
+      "es": "Toca otra vez",
+      "ko": "한 번 더 탭",
+      "nl": "Tik nog een keer",
+      "ru": "Нажмите ещё раз",
+      "zh-Hans": "再点一次"
     }
   },
   "leaving": {

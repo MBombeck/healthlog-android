@@ -5562,7 +5562,7 @@
     <string name="more_nutrients_subtitle">비타민, 미네랄, 수분</string>
     <string name="t_ms_f785">ms</string>
     <string name="t_near_peak_d875">최고점 근처</string>
-    <string name="notif_lockscreen_hidename_footer">그러면 알림에 약 이름 대신 일반적인 문구가 표시돼요.</string>
+    <string name="notif_lockscreen_hidename_footer">그러면 알림과 위젯에 약 이름 대신 일반적인 문구가 표시돼요.</string>
     <string name="notif_lockscreen_hidename_label">약 이름 숨기기</string>
     <string name="notif_lockscreen_privacy_title">잠금 화면 개인정보 보호</string>
     <string name="notif_med_runwaytail_hint">다음 알림이 예약되도록 HealthLog를 열어 주세요.</string>
@@ -7959,6 +7959,7 @@
     <string name="t_weak_481b">약함</string>
     <string name="t_weight_0844">체중</string>
     <string name="whoop_status_credentialssaved">자격 증명을 저장했어요.</string>
+    <string name="widget_dose_tap_again">한 번 더 탭</string>
     <string name="widget_health_score_configured">내 선택</string>
     <string name="widget_latest_measurement_empty">아직 측정값 없음</string>
     <string name="widget_latest_measurement_header">측정</string>

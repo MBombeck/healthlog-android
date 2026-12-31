@@ -5562,7 +5562,7 @@
     <string name="more_nutrients_subtitle">Vitaminen, mineralen, water</string>
     <string name="t_ms_f785">ms</string>
     <string name="t_near_peak_d875">bijna maximaal</string>
-    <string name="notif_lockscreen_hidename_footer">Herinneringen tonen dan een algemene aanduiding in plaats van de naam van het medicijn.</string>
+    <string name="notif_lockscreen_hidename_footer">Herinneringen en de widget tonen dan een algemene aanduiding in plaats van de naam van het medicijn.</string>
     <string name="notif_lockscreen_hidename_label">Naam van medicijn verbergen</string>
     <string name="notif_lockscreen_privacy_title">Privacy op toegangsscherm</string>
     <string name="notif_med_runwaytail_hint">Open HealthLog zodat je volgende herinneringen worden ingepland.</string>
@@ -7959,6 +7959,7 @@
     <string name="t_weak_481b">zwak</string>
     <string name="t_weight_0844">gewicht</string>
     <string name="whoop_status_credentialssaved">Inloggegevens opgeslagen.</string>
+    <string name="widget_dose_tap_again">Tik nog een keer</string>
     <string name="widget_health_score_configured">Eigen selectie</string>
     <string name="widget_latest_measurement_empty">Nog geen meting</string>
     <string name="widget_latest_measurement_header">Meting</string>

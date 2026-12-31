@@ -38,6 +38,19 @@
             </intent-filter>
         </activity>
 
+        <!-- The next reminder on the home screen. Only the system and the widget itself send to it. -->
+        <receiver
+            android:name=".app.NextDoseWidget"
+            android:exported="false"
+            android:label="@string/android_reminders_log_next">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/next_dose_widget" />
+        </receiver>
+
         <!-- An exported file for the app someone shares it with, and nothing else of the cache. -->
         <provider
             android:name="androidx.core.content.FileProvider"

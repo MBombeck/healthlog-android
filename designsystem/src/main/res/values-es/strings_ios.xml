@@ -5562,7 +5562,7 @@
     <string name="more_nutrients_subtitle">Vitaminas, minerales, agua</string>
     <string name="t_ms_f785">ms</string>
     <string name="t_near_peak_d875">cerca del máximo</string>
-    <string name="notif_lockscreen_hidename_footer">Los recordatorios muestran entonces una etiqueta genérica en lugar del nombre del medicamento.</string>
+    <string name="notif_lockscreen_hidename_footer">Los recordatorios y el widget muestran entonces una etiqueta genérica en lugar del nombre del medicamento.</string>
     <string name="notif_lockscreen_hidename_label">Ocultar nombre del medicamento</string>
     <string name="notif_lockscreen_privacy_title">Privacidad en la pantalla bloqueada</string>
     <string name="notif_med_runwaytail_hint">Abre HealthLog para que se programen tus próximos recordatorios.</string>
@@ -7959,6 +7959,7 @@
     <string name="t_weak_481b">débil</string>
     <string name="t_weight_0844">peso</string>
     <string name="whoop_status_credentialssaved">Credenciales guardadas.</string>
+    <string name="widget_dose_tap_again">Toca otra vez</string>
     <string name="widget_health_score_configured">Tu selección</string>
     <string name="widget_latest_measurement_empty">Aún no hay mediciones</string>
     <string name="widget_latest_measurement_header">Medición</string>

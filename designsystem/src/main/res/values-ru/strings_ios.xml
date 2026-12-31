@@ -5562,7 +5562,7 @@
     <string name="more_nutrients_subtitle">Витамины, минералы, вода</string>
     <string name="t_ms_f785">мс</string>
     <string name="t_near_peak_d875">близко к пику</string>
-    <string name="notif_lockscreen_hidename_footer">Тогда в напоминаниях вместо названия лекарства стоит общее обозначение.</string>
+    <string name="notif_lockscreen_hidename_footer">Тогда в напоминаниях и виджете вместо названия лекарства стоит общее обозначение.</string>
     <string name="notif_lockscreen_hidename_label">Скрывать название лекарства</string>
     <string name="notif_lockscreen_privacy_title">Приватность на экране блокировки</string>
     <string name="notif_med_runwaytail_hint">Откройте HealthLog, чтобы запланировать следующие напоминания.</string>
@@ -7959,6 +7959,7 @@
     <string name="t_weak_481b">Слабая</string>
     <string name="t_weight_0844">Вес</string>
     <string name="whoop_status_credentialssaved">Данные для входа сохранены.</string>
+    <string name="widget_dose_tap_again">Нажмите ещё раз</string>
     <string name="widget_health_score_configured">Ваш выбор</string>
     <string name="widget_latest_measurement_empty">Измерений пока нет</string>
     <string name="widget_latest_measurement_header">Измерение</string>

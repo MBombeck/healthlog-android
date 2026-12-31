@@ -5562,7 +5562,7 @@
     <string name="more_nutrients_subtitle">Vitamins, minerals, water</string>
     <string name="t_ms_f785">ms</string>
     <string name="t_near_peak_d875">near peak</string>
-    <string name="notif_lockscreen_hidename_footer">Reminders then show a generic label instead of the medication name.</string>
+    <string name="notif_lockscreen_hidename_footer">Reminders and the widget then show a generic label instead of the medication name.</string>
     <string name="notif_lockscreen_hidename_label">Hide medication name</string>
     <string name="notif_lockscreen_privacy_title">Lock screen privacy</string>
     <string name="notif_med_runwaytail_hint">Open HealthLog so your next reminders get scheduled.</string>
@@ -7959,6 +7959,7 @@
     <string name="t_weak_481b">weak</string>
     <string name="t_weight_0844">weight</string>
     <string name="whoop_status_credentialssaved">Credentials saved.</string>
+    <string name="widget_dose_tap_again">Tap again</string>
     <string name="widget_health_score_configured">Your selection</string>
     <string name="widget_latest_measurement_empty">No reading yet</string>
     <string name="widget_latest_measurement_header">Measurement</string>

@@ -39,6 +39,8 @@ class HealthLogApplication : Application(), HealthLogHost {
 
     override val mainActivity: Class<out Activity> = MainActivity::class.java
 
+    override fun dosesChanged() = NextDoseWidget.refresh(this)
+
     override fun onCreate() {
         super.onCreate()
         LocaleFormats.current = IcuFormats

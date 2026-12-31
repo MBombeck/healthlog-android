@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- HLSurface.primary, HLText.primary and HLText.secondary: the launcher draws the widget and has no tokens. -->
+    <color name="widget_background">#FFF2F0EB</color>
+    <color name="widget_primary">#E62E2B27</color>
+    <color name="widget_secondary">#B82E2B27</color>
+    <dimen name="widget_corner">24dp</dimen>
+</resources>

@@ -5562,7 +5562,7 @@
     <string name="more_nutrients_subtitle">维生素、矿物质与水分</string>
     <string name="t_ms_f785">毫秒</string>
     <string name="t_near_peak_d875">接近峰值</string>
-    <string name="notif_lockscreen_hidename_footer">提醒中将显示通用文字，而不是药物名称。</string>
+    <string name="notif_lockscreen_hidename_footer">提醒和小组件中将显示通用文字，而不是药物名称。</string>
     <string name="notif_lockscreen_hidename_label">隐藏药品名称</string>
     <string name="notif_lockscreen_privacy_title">锁屏隐私</string>
     <string name="notif_med_runwaytail_hint">打开 HealthLog，以便安排接下来的提醒。</string>
@@ -7959,6 +7959,7 @@
     <string name="t_weak_481b">弱</string>
     <string name="t_weight_0844">体重</string>
     <string name="whoop_status_credentialssaved">凭据已保存</string>
+    <string name="widget_dose_tap_again">再点一次</string>
     <string name="widget_health_score_configured">你的选择</string>
     <string name="widget_latest_measurement_empty">还没有读数</string>
     <string name="widget_latest_measurement_header">测量</string>

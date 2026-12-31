@@ -163,3 +163,5 @@ feature/charts/src/main/**/documents/DocumentIntake.kt: the camera, the photo pi
 feature/settings/src/main/**/coach/CoachProse.kt: the tables in an answer of the coach, which the 1.51 server lets it write; iOS shows their bars
 core/src/main/**/models/VaccinationsListLayout.kt: the vaccinations by vaccine or by date, as the web app offers it; iOS lists them by date
 feature/medications/src/main/**/screens/medications/MedicationMinimumStockSheet.kt: the minimum a person sets for a medication; iOS 1.8.0 has no place for it
+platform/src/main/**/services/NextDose.kt: what the widget of the next reminder shows; the widgets of iOS stand outside of the app and of the map
+app/src/main/**/app/NextDoseWidget.kt: the widget itself, a view of the launcher

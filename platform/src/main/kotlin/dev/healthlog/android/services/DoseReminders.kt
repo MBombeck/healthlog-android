@@ -58,11 +58,18 @@ class DoseReminders(
     private val scheduler: DoseAlarmScheduler = DoseAlarmScheduler(context),
     internal val notification: DoseNotification = DoseNotification(context),
     private val background: ReminderBackground = ReminderBackground.none,
+    /** After every change of what is planned or answered. */
+    private val changed: () -> Unit = {},
     private val isUnlocked: () -> Boolean = { context.getSystemService(UserManager::class.java).isUserUnlocked },
 ) : LocalReminders {
     // MARK: - The one function
 
-    fun rearm(cause: ReminderLog.Cause): Unit = synchronized(lock) {
+    fun rearm(cause: ReminderLog.Cause) {
+        synchronized(lock) { arm(cause) }
+        changed()
+    }
+
+    private fun arm(cause: ReminderLog.Cause) {
         if (!isUnlocked()) return rearmLocked(cause)
         val now = HLClock.now()
         val before = store.readOrNull() ?: return rearmUnread(cause)
@@ -116,7 +123,7 @@ class DoseReminders(
         (before.armed.map { it.id } + standing).distinct().filter { it !in kept }.forEach(scheduler::cancel)
         val ways = moments.associate { it.id to scheduler.set(it.id, it.at, isCritical = it.doses.any(DoseAlarm::isCritical)) }
         store.write(after.copy(armed = armed.map { it.copy(way = ways.getValue(it.id)) }))
-        val asksAt = mood?.armedAt ?: return@synchronized
+        val asksAt = mood?.armedAt ?: return
         // A dose of the same minute rings for both: an older phone that sleeps would hold the second alarm back for nine minutes, and that could be the dose.
         if (moments.any { it.at == asksAt }) scheduler.cancel(MoodReminderAlert.id) else scheduler.set(MoodReminderAlert.id, asksAt, isCritical = false)
     }
@@ -304,7 +311,19 @@ class DoseReminders(
         }
     }
 
+    /** What the widget shows: the dose that waits for an answer, or else the next one to come. Only of medications this phone reminds of. */
+    fun nextDose(): NextDose? = synchronized(lock) {
+        if (!isUnlocked()) return null
+        val state = store.readOrNull() ?: return null
+        val known = Known(state)
+        // Wiped from the shade it is as open as before.
+        val due = state.rung.filter { it.stands || HLClock.now() < it.alarm.closesAt }.map { it.alarm }.filter(known::isOpen)
+        val alarm = (due + state.armed.map { it.alarm }.filter(known::isOpen)).minByOrNull { it.occurrence } ?: return null
+        NextDose(alarm, notification.words(alarm, known.medication(alarm) ?: return null), isDue = due.any { it.doseKey == alarm.doseKey }, notification)
+    }
+
     override suspend fun wordingChanged() = withContext(Dispatchers.Default) {
+        changed()
         synchronized(lock) {
             val state = store.read()
             val known = Known(state)
@@ -321,6 +340,7 @@ class DoseReminders(
 
     override suspend fun clear() = withContext(Dispatchers.Default) {
         synchronized(lock) { forget() }
+        changed()
         background.keepRefreshing(false)
     }
 
@@ -448,6 +468,7 @@ class DoseReminders(
             log = LockedReminderStore.log(context),
             ledger = ResolvedDoseLedger(directory(context).resolve(ResolvedDoseLedger.filename)),
             background = WorkManagerReminders(context),
+            changed = { (context as? HealthLogHost)?.dosesChanged() },
         )
 
         private fun directory(context: Context) = SensitiveDataBackupExclusion.prepareDirectory(context)

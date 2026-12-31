@@ -114,6 +114,7 @@ dependencies {
     implementation(libs.lifecycle.runtime.compose)
 
     testImplementation(project(":testing"))
+    testImplementation(libs.work.testing)
     testImplementation(libs.okhttp.mockwebserver)
 
     // Against a real server, see .github/workflows/server.yml.

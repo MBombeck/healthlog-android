@@ -180,15 +180,17 @@ jobs:
           tools/ci/all.sh <<'CHECKS'
           python3 port/accepted.py check $PARTLY
           python3 port/treediff.py check
-          python3 port/probes.py check
+          python3 port/probes.py check $PARTLY
           CHECKS
 
       # Without the source they would call every exception superfluous. The fetch has failed the job already.
       - name: Judge the captures against iOS
         if: ${{ !cancelled() && steps.source.outcome == 'success' }}
+        env:
+          PARTLY: ${{ needs.guards.outputs.full != 'true' && '--partly' || '' }}
         run: |
           tools/ci/all.sh <<'CHECKS'
-          python3 port/expected.py --ios .ios check
+          python3 port/expected.py --ios .ios check $PARTLY
           python3 port/shown.py --ios .ios check
           python3 port/flows.py --ios .ios
           CHECKS

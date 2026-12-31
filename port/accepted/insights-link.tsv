@@ -1,0 +1,390 @@
+# englishDark
+-402 0 402 874	id=insights.page.steps role=other
+-386 74 91 41	id=insights.page.header.title.steps role=staticText label=Steps heading=True
+-60 74 44 44	id=insights.metric.info.steps role=button label=About Steps actionable=True
+-386 250 370 72	id=insights.metric.statusCard.steps role=other label=Steps. 64
+-370 266 34 14	role=staticText label=Steps
+-370 289 338 18	role=staticText label=30-day average, 64
+-386 339 370 233	id=chart.card.failed role=other
+-254 414 105 20	role=staticText label=Couldn’t load heading=True
+-354 442 306 38	role=staticText label=Something went wrong while loading. Check your connection and try again.
+-354 492 306 48	id=async.list.error.retry role=button label=Try again actionable=True
+-370 596 338 44	role=button label=Show all measurements, No entries actionable=True
+-386 192 370 38	id=hl.errorBanner role=other label=Error value=not found actions=['Try again']
+-357 788 312 44	id=hl.periodBar role=other label=Select time range
+-357 788 52 44	role=button label=Day actionable=True
+-305 788 52 44	role=button label=Week actionable=True
+-253 788 52 44	role=button label=Month actionable=True selected=True
+-201 788 52 44	role=button label=6 months actionable=True
+-149 788 52 44	role=button label=Year actionable=True
+-97 788 52 44	role=button label=All data actionable=True
+0 0 402 874	id=insights.page.weight role=other
+16 74 111 41	id=insights.page.header.title.weight role=staticText label=Weight heading=True
+298 74 44 44	id=insights.metric.info.weight role=button label=About Weight actionable=True
+342 74 44 44	id=insights.metric.targetEdit.weight role=button label=Adjust target range actionable=True
+16 250 370 141	id=insights.metric.statusCard.weight role=other label=Weight. Im Zielbereich. 64 kg
+32 270 42 14	role=staticText label=Weight
+270 266 100 22	role=other label=Im Zielbereich
+32 297 338 18	role=staticText label=30-day average, 64 kg
+32 323 338 30	role=other label=90 percent of measurements in range over 30d
+32 361 107 14	role=staticText label=Target: 70 to 80 kg
+16 407 370 233	id=chart.card.failed role=other
+148 482 105 20	role=staticText label=Couldn’t load heading=True
+48 510 306 38	role=staticText label=Something went wrong while loading. Check your connection and try again.
+48 560 306 48	id=async.list.error.retry role=button label=Try again actionable=True
+32 664 338 44	role=button label=Show all measurements, No entries actionable=True
+16 192 370 38	id=hl.errorBanner role=other label=Error value=not found actions=['Try again']
+45 788 312 44	id=hl.periodBar role=other label=Select time range
+45 788 52 44	role=button label=Day actionable=True
+97 788 52 44	role=button label=Week actionable=True
+149 788 52 44	role=button label=Month actionable=True selected=True
+201 788 52 44	role=button label=6 months actionable=True
+253 788 52 44	role=button label=Year actionable=True
+305 788 52 44	role=button label=All data actionable=True
+0 126 402 50	id=insights.tabStrip role=other
+-190 134 92 34	id=insights.tabStrip.pill.overview role=button label=Overview actionable=True
+-89 134 132 34	id=insights.tabStrip.pill.bloodPressure role=button label=Blood pressure actionable=True
+51 134 64 34	id=insights.tabStrip.pill.sleep role=button label=Sleep actionable=True
+123 134 80 34	id=insights.tabStrip.pill.group.heart role=button label=Heart actionable=True
+211 134 65 34	id=insights.tabStrip.pill.steps role=button label=Steps actionable=True
+284 134 74 34	id=insights.tabStrip.pill.weight role=button label=Weight actionable=True selected=True
+366 135 43 32	id=insights.tabStrip.customize role=button label=Customize tab strip actionable=True
+-386 74 91 41	text=Steps
+-386 74 91 41	text=Steps lines=1
+-370 266 34 14	text=Steps lines=1
+-370 289 112 18	text=30-day average lines=1
+-51 289 19 18	text=64 lines=1
+-254 414 105 20	text=Couldn’t load lines=1
+-354 442 306 38	text=Something went wrong while loading. Check your connection and try again. lines=2
+-225 506 74 20	text=Try again lines=1
+-370 601 167 18	text=Show all measurements lines=1
+-370 621 58 14	text=No entries lines=1
+-345 200 55 14	text=not found lines=1
+-91 204 55 14	text=Try again lines=1
+-336 801 11 18	text=D lines=1
+-286 801 15 18	text=W lines=1
+-234 801 14 18	text=M lines=1
+-187 801 23 18	text=6M lines=1
+-128 801 10 18	text=Y lines=1
+-80 801 18 18	text=All lines=1
+16 74 111 41	text=Weight
+16 74 111 41	text=Weight lines=1
+32 270 42 14	text=Weight lines=1
+278 270 84 14	text=Im Zielbereich lines=1
+32 297 112 18	text=30-day average lines=1
+329 297 41 18	text=64 kg lines=1
+32 323 296 18	text=In range (30d) lines=1
+336 323 34 18	text=90% lines=1
+32 361 107 14	text=Target: 70 to 80 kg lines=1
+148 482 105 20	text=Couldn’t load lines=1
+48 510 306 38	text=Something went wrong while loading. Check your connection and try again. lines=2
+177 574 74 20	text=Try again lines=1
+32 669 167 18	text=Show all measurements lines=1
+32 689 58 14	text=No entries lines=1
+57 200 55 14	text=not found lines=1
+311 204 55 14	text=Try again lines=1
+66 801 11 18	text=D lines=1
+116 801 15 18	text=W lines=1
+168 801 14 18	text=M lines=1
+215 801 23 18	text=6M lines=1
+274 801 10 18	text=Y lines=1
+322 801 18 18	text=All lines=1
+-178 142 68 18	text=Overview lines=1
+-77 142 108 18	text=Blood pressure lines=1
+63 142 40 18	text=Sleep lines=1
+135 142 40 18	text=Heart lines=1
+223 142 41 18	text=Steps lines=1
+296 142 50 18	text=Weight lines=1
+-178 142 68 18	text=Overview lines=1
+-77 142 108 18	text=Blood pressure lines=1
+63 142 40 18	text=Sleep lines=1
+135 142 40 18	text=Heart lines=1
+223 142 41 18	text=Steps lines=1
+296 142 50 18	text=Weight lines=1
+# germanLargestFont
+-402 0 402 874	id=insights.page.steps role=other
+-386 74 151 49	id=insights.page.header.title.steps role=staticText label=Schritte heading=True
+-80 131 64 64	id=insights.metric.info.steps role=button label=Info zu Schritte actionable=True
+-386 404 370 135	id=insights.metric.statusCard.steps role=other label=Schritte. 64
+-370 420 86 29	role=staticText label=Schritte
+-370 456 338 67	role=staticText label=30 Tage Durchschnitt, 64
+-386 555 370 350	id=chart.card.failed role=other
+-323 630 245 35	role=staticText label=Konnte nicht laden heading=True
+-354 673 306 140	role=staticText label=Beim Laden ist etwas schiefgelaufen. Prüfe deine Verbindung und versuche es erneut.
+-354 825 306 48	id=async.list.error.retry role=button label=Erneut versuchen actionable=True
+-370 929 338 63	role=button label=Alle Messungen anzeigen, Keine Einträge actionable=True
+-386 284 370 100	id=hl.errorBanner role=other label=Fehler value=not found actions=['Erneut versuchen']
+-255 789 107 35	role=button label=Zeitraum value=Monat actionable=True
+0 0 402 874	id=insights.page.weight role=other
+16 74 157 49	id=insights.page.header.title.weight role=staticText label=Gewicht heading=True
+258 131 64 64	id=insights.metric.info.weight role=button label=Info zu Gewicht actionable=True
+322 131 64 64	id=insights.metric.targetEdit.weight role=button label=Zielbereich anpassen actionable=True
+16 404 370 267	id=insights.metric.statusCard.weight role=other label=Gewicht. Im Zielbereich. 64 kg
+32 424 90 29	role=staticText label=Gewicht
+200 420 170 37	role=other label=Im Zielbereich
+32 464 338 67	role=staticText label=30 Tage Durchschnitt, 64 kg
+32 539 338 79	role=other label=90 Prozent der Messungen im Zielbereich über 30 T
+32 626 176 29	role=staticText label=Ziel: 70 bis 80 kg
+16 686 370 350	id=chart.card.failed role=other
+79 761 245 35	role=staticText label=Konnte nicht laden heading=True
+48 804 306 140	role=staticText label=Beim Laden ist etwas schiefgelaufen. Prüfe deine Verbindung und versuche es erneut.
+48 956 306 48	id=async.list.error.retry role=button label=Erneut versuchen actionable=True
+32 1060 338 63	role=button label=Alle Messungen anzeigen, Keine Einträge actionable=True
+16 284 370 100	id=hl.errorBanner role=other label=Fehler value=not found actions=['Erneut versuchen']
+147 789 107 35	role=button label=Zeitraum value=Monat actionable=True
+0 203 402 64	id=insights.tabStrip role=other
+-423 211 142 48	id=insights.tabStrip.pill.overview role=button label=Überblick actionable=True
+-274 211 143 48	id=insights.tabStrip.pill.bloodPressure role=button label=Blutdruck actionable=True
+-123 211 102 48	id=insights.tabStrip.pill.sleep role=button label=Schlaf actionable=True
+-13 211 110 48	id=insights.tabStrip.pill.group.heart role=button label=Herz actionable=True
+105 211 120 48	id=insights.tabStrip.pill.steps role=button label=Schritte actionable=True
+233 211 125 48	id=insights.tabStrip.pill.weight role=button label=Gewicht actionable=True selected=True
+366 213 58 44	id=insights.tabStrip.customize role=button label=Tab-Leiste anpassen actionable=True
+-386 74 151 49	text=Schritte
+-386 74 151 49	text=Schritte lines=1
+-370 420 86 29	text=Schritte lines=1
+-370 456 257 32	text=30 Tage Durchschnitt lines=1
+-370 491 35 32	text=64 lines=1
+-323 630 245 35	text=Konnte nicht laden lines=1
+-354 673 306 140	text=Beim Laden ist etwas schiefgelaufen. Prüfe deine Verbindung und versuche es erneut. lines=4
+-297 832 231 35	text=Erneut versuchen lines=1
+-370 929 305 32	text=Alle Messungen anzeigen lines=1
+-370 963 149 29	text=Keine Einträge lines=1
+-330 292 99 29	text=not found lines=1
+-297 339 192 29	text=Erneut versuchen lines=1
+-255 789 79 35	text=Monat lines=1
+16 74 157 49	text=Gewicht
+16 74 157 49	text=Gewicht lines=1
+32 424 90 29	text=Gewicht lines=1
+208 424 154 29	text=Im Zielbereich lines=1
+32 464 257 32	text=30 Tage Durchschnitt lines=1
+32 499 71 32	text=64 kg lines=1
+32 539 248 32	text=Im Zielbereich (30 T) lines=1
+32 573 63 32	text=90 % lines=1
+32 626 176 29	text=Ziel: 70 bis 80 kg lines=1
+79 761 245 35	text=Konnte nicht laden lines=1
+48 804 306 140	text=Beim Laden ist etwas schiefgelaufen. Prüfe deine Verbindung und versuche es erneut. lines=4
+105 963 231 35	text=Erneut versuchen lines=1
+32 1060 305 32	text=Alle Messungen anzeigen lines=1
+32 1095 149 29	text=Keine Einträge lines=1
+72 292 99 29	text=not found lines=1
+105 339 192 29	text=Erneut versuchen lines=1
+147 789 79 35	text=Monat lines=1
+-411 219 118 32	text=Überblick lines=1
+-262 219 119 32	text=Blutdruck lines=1
+-111 219 78 32	text=Schlaf lines=1
+-1 219 58 32	text=Herz lines=1
+117 219 96 32	text=Schritte lines=1
+245 219 101 32	text=Gewicht lines=1
+-411 219 118 32	text=Überblick lines=1
+-262 219 119 32	text=Blutdruck lines=1
+-111 219 78 32	text=Schlaf lines=1
+-1 219 58 32	text=Herz lines=1
+117 219 96 32	text=Schritte lines=1
+245 219 101 32	text=Gewicht lines=1
+# germanLight
+-402 0 402 874	id=insights.page.steps role=other
+-386 74 124 41	id=insights.page.header.title.steps role=staticText label=Schritte heading=True
+-60 74 44 44	id=insights.metric.info.steps role=button label=Info zu Schritte actionable=True
+-386 250 370 72	id=insights.metric.statusCard.steps role=other label=Schritte. 64
+-370 266 46 14	role=staticText label=Schritte
+-370 289 338 18	role=staticText label=30 Tage Durchschnitt, 64
+-386 339 370 233	id=chart.card.failed role=other
+-275 414 147 20	role=staticText label=Konnte nicht laden heading=True
+-354 442 306 38	role=staticText label=Beim Laden ist etwas schiefgelaufen. Prüfe deine Verbindung und versuche es erneut.
+-354 492 306 48	id=async.list.error.retry role=button label=Erneut versuchen actionable=True
+-370 596 338 44	role=button label=Alle Messungen anzeigen, Keine Einträge actionable=True
+-386 192 370 38	id=hl.errorBanner role=other label=Fehler value=not found actions=['Erneut versuchen']
+-357 788 312 44	id=hl.periodBar role=other label=Zeitraum auswählen
+-357 788 52 44	role=button label=Tag actionable=True
+-305 788 52 44	role=button label=Woche actionable=True
+-253 788 52 44	role=button label=Monat actionable=True selected=True
+-201 788 52 44	role=button label=6 Monate actionable=True
+-149 788 52 44	role=button label=Jahr actionable=True
+-97 788 52 44	role=button label=Alle Daten actionable=True
+0 0 402 874	id=insights.page.weight role=other
+16 74 130 41	id=insights.page.header.title.weight role=staticText label=Gewicht heading=True
+298 74 44 44	id=insights.metric.info.weight role=button label=Info zu Gewicht actionable=True
+342 74 44 44	id=insights.metric.targetEdit.weight role=button label=Zielbereich anpassen actionable=True
+16 250 370 141	id=insights.metric.statusCard.weight role=other label=Gewicht. Im Zielbereich. 64 kg
+32 270 48 14	role=staticText label=Gewicht
+270 266 100 22	role=other label=Im Zielbereich
+32 297 338 18	role=staticText label=30 Tage Durchschnitt, 64 kg
+32 323 338 30	role=other label=90 Prozent der Messungen im Zielbereich über 30 T
+32 361 96 14	role=staticText label=Ziel: 70 bis 80 kg
+16 407 370 233	id=chart.card.failed role=other
+127 482 147 20	role=staticText label=Konnte nicht laden heading=True
+48 510 306 38	role=staticText label=Beim Laden ist etwas schiefgelaufen. Prüfe deine Verbindung und versuche es erneut.
+48 560 306 48	id=async.list.error.retry role=button label=Erneut versuchen actionable=True
+32 664 338 44	role=button label=Alle Messungen anzeigen, Keine Einträge actionable=True
+16 192 370 38	id=hl.errorBanner role=other label=Fehler value=not found actions=['Erneut versuchen']
+45 788 312 44	id=hl.periodBar role=other label=Zeitraum auswählen
+45 788 52 44	role=button label=Tag actionable=True
+97 788 52 44	role=button label=Woche actionable=True
+149 788 52 44	role=button label=Monat actionable=True selected=True
+201 788 52 44	role=button label=6 Monate actionable=True
+253 788 52 44	role=button label=Jahr actionable=True
+305 788 52 44	role=button label=Alle Daten actionable=True
+0 126 402 50	id=insights.tabStrip role=other
+-174 134 93 34	id=insights.tabStrip.pill.overview role=button label=Überblick actionable=True
+-74 134 93 34	id=insights.tabStrip.pill.bloodPressure role=button label=Blutdruck actionable=True
+27 134 69 34	id=insights.tabStrip.pill.sleep role=button label=Schlaf actionable=True
+105 134 75 34	id=insights.tabStrip.pill.group.heart role=button label=Herz actionable=True
+187 134 80 34	id=insights.tabStrip.pill.steps role=button label=Schritte actionable=True
+275 134 83 34	id=insights.tabStrip.pill.weight role=button label=Gewicht actionable=True selected=True
+366 135 43 32	id=insights.tabStrip.customize role=button label=Tab-Leiste anpassen actionable=True
+-386 74 124 41	text=Schritte
+-386 74 124 41	text=Schritte lines=1
+-370 266 46 14	text=Schritte lines=1
+-370 289 151 18	text=30 Tage Durchschnitt lines=1
+-51 289 19 18	text=64 lines=1
+-275 414 147 20	text=Konnte nicht laden lines=1
+-354 442 306 38	text=Beim Laden ist etwas schiefgelaufen. Prüfe deine Verbindung und versuche es erneut. lines=2
+-258 506 140 20	text=Erneut versuchen lines=1
+-370 601 181 18	text=Alle Messungen anzeigen lines=1
+-370 621 81 14	text=Keine Einträge lines=1
+-345 200 55 14	text=not found lines=1
+-140 204 104 14	text=Erneut versuchen lines=1
+-336 801 10 18	text=T lines=1
+-286 801 15 18	text=W lines=1
+-234 801 14 18	text=M lines=1
+-187 801 23 18	text=6M lines=1
+-127 801 9 18	text=J lines=1
+-84 801 27 18	text=Alle lines=1
+16 74 130 41	text=Gewicht
+16 74 130 41	text=Gewicht lines=1
+32 270 48 14	text=Gewicht lines=1
+278 270 84 14	text=Im Zielbereich lines=1
+32 297 151 18	text=30 Tage Durchschnitt lines=1
+329 297 41 18	text=64 kg lines=1
+32 323 293 18	text=Im Zielbereich (30 T) lines=1
+333 323 37 18	text=90 % lines=1
+32 361 96 14	text=Ziel: 70 bis 80 kg lines=1
+127 482 147 20	text=Konnte nicht laden lines=1
+48 510 306 38	text=Beim Laden ist etwas schiefgelaufen. Prüfe deine Verbindung und versuche es erneut. lines=2
+144 574 140 20	text=Erneut versuchen lines=1
+32 669 181 18	text=Alle Messungen anzeigen lines=1
+32 689 81 14	text=Keine Einträge lines=1
+57 200 55 14	text=not found lines=1
+262 204 104 14	text=Erneut versuchen lines=1
+66 801 10 18	text=T lines=1
+116 801 15 18	text=W lines=1
+168 801 14 18	text=M lines=1
+215 801 23 18	text=6M lines=1
+275 801 9 18	text=J lines=1
+318 801 27 18	text=Alle lines=1
+-162 142 69 18	text=Überblick lines=1
+-62 142 69 18	text=Blutdruck lines=1
+39 142 45 18	text=Schlaf lines=1
+117 142 34 18	text=Herz lines=1
+199 142 56 18	text=Schritte lines=1
+287 142 59 18	text=Gewicht lines=1
+-162 142 69 18	text=Überblick lines=1
+-62 142 69 18	text=Blutdruck lines=1
+39 142 45 18	text=Schlaf lines=1
+117 142 34 18	text=Herz lines=1
+199 142 56 18	text=Schritte lines=1
+287 142 59 18	text=Gewicht lines=1
+# koreanLight
+-402 0 402 874	id=insights.page.steps role=other
+-386 74 102 50	id=insights.page.header.title.steps role=staticText label=걸음 수 heading=True
+-60 74 44 44	id=insights.metric.info.steps role=button label=걸음 수 정보 actionable=True
+-386 264 370 80	id=insights.metric.statusCard.steps role=other label=걸음 수. 64
+-370 280 37 18	role=staticText label=걸음 수
+-370 306 338 22	role=staticText label=30일 평균, 64
+-386 360 370 242	id=chart.card.failed role=other
+-250 435 98 25	role=staticText label=불러오지 못함 heading=True
+-354 468 306 42	role=staticText label=불러오는 중에 문제가 발생했어요. 연결을 확인하고 다시 시도해 주세요.
+-354 522 306 48	id=async.list.error.retry role=button label=다시 시도 actionable=True
+-370 626 338 44	role=button label=모든 측정값 보기, 기록 없음 actionable=True
+-386 202 370 42	id=hl.errorBanner role=other label=오류 value=not found actions=['다시 시도']
+-357 788 312 44	id=hl.periodBar role=other label=기간 선택
+-357 788 52 44	role=button label=일 actionable=True
+-305 788 52 44	role=button label=주 actionable=True
+-253 788 52 44	role=button label=월 actionable=True selected=True
+-201 788 52 44	role=button label=6개월 actionable=True
+-149 788 52 44	role=button label=연도 actionable=True
+-97 788 52 44	role=button label=전체 데이터 actionable=True
+0 0 402 874	id=insights.page.weight role=other
+16 74 63 50	id=insights.page.header.title.weight role=staticText label=체중 heading=True
+298 74 44 44	id=insights.metric.info.weight role=button label=체중 정보 actionable=True
+342 74 44 44	id=insights.metric.targetEdit.weight role=button label=목표 범위 조정 actionable=True
+16 264 370 152	id=insights.metric.statusCard.weight role=other label=체중. Im Zielbereich. 64 kg
+32 281 23 18	role=staticText label=체중
+270 280 100 22	role=other label=Im Zielbereich
+32 310 338 22	role=staticText label=30일 평균, 64 kg
+32 340 338 34	role=other label=30일 동안 측정값의 90퍼센트가 범위 내
+32 382 83 18	role=staticText label=목표: 70~80 kg
+16 432 370 242	id=chart.card.failed role=other
+152 507 98 25	role=staticText label=불러오지 못함 heading=True
+48 540 306 42	role=staticText label=불러오는 중에 문제가 발생했어요. 연결을 확인하고 다시 시도해 주세요.
+48 594 306 48	id=async.list.error.retry role=button label=다시 시도 actionable=True
+32 698 338 44	role=button label=모든 측정값 보기, 기록 없음 actionable=True
+16 202 370 42	id=hl.errorBanner role=other label=오류 value=not found actions=['다시 시도']
+45 788 312 44	id=hl.periodBar role=other label=기간 선택
+45 788 52 44	role=button label=일 actionable=True
+97 788 52 44	role=button label=주 actionable=True
+149 788 52 44	role=button label=월 actionable=True selected=True
+201 788 52 44	role=button label=6개월 actionable=True
+253 788 52 44	role=button label=연도 actionable=True
+305 788 52 44	role=button label=전체 데이터 actionable=True
+0 132 402 54	id=insights.tabStrip role=other
+-28 140 52 38	id=insights.tabStrip.pill.overview role=button label=개요 actionable=True
+32 140 52 38	id=insights.tabStrip.pill.bloodPressure role=button label=혈압 actionable=True
+92 140 52 38	id=insights.tabStrip.pill.sleep role=button label=수면 actionable=True
+152 140 68 38	id=insights.tabStrip.pill.group.heart role=button label=심장 actionable=True
+228 140 70 38	id=insights.tabStrip.pill.steps role=button label=걸음 수 actionable=True
+306 140 52 38	id=insights.tabStrip.pill.weight role=button label=체중 actionable=True selected=True
+366 143 43 32	id=insights.tabStrip.customize role=button label=탭 막대 맞춤 설정 actionable=True
+-386 74 102 50	text=걸음 수
+-386 74 102 50	text=걸음 수 lines=1
+-370 280 37 18	text=걸음 수 lines=1
+-370 306 64 22	text=30일 평균 lines=1
+-51 309 19 18	text=64 lines=1
+-250 435 98 25	text=불러오지 못함 lines=1
+-354 468 306 42	text=불러오는 중에 문제가 발생했어요. 연결을 확인하고 다시 시도해 주세요. lines=2
+-221 533 67 25	text=다시 시도 lines=1
+-370 627 105 22	text=모든 측정값 보기 lines=1
+-370 651 48 18	text=기록 없음 lines=1
+-345 210 55 14	text=not found lines=1
+-85 214 49 18	text=다시 시도 lines=1
+-338 799 14 22	text=일 lines=1
+-286 801 15 18	text=W lines=1
+-234 801 14 18	text=M lines=1
+-187 801 23 18	text=6M lines=1
+-130 799 14 22	text=년 lines=1
+-85 799 28 22	text=전체 lines=1
+16 74 63 50	text=체중
+16 74 63 50	text=체중 lines=1
+32 281 23 18	text=체중 lines=1
+278 284 84 14	text=Im Zielbereich lines=1
+32 310 64 22	text=30일 평균 lines=1
+329 313 41 18	text=64 kg lines=1
+32 340 296 22	text=목표 범위 (30일) lines=1
+336 343 34 18	text=90% lines=1
+32 382 83 18	text=목표: 70~80 kg lines=1
+152 507 98 25	text=불러오지 못함 lines=1
+48 540 306 42	text=불러오는 중에 문제가 발생했어요. 연결을 확인하고 다시 시도해 주세요. lines=2
+181 606 67 25	text=다시 시도 lines=1
+32 699 105 22	text=모든 측정값 보기 lines=1
+32 723 48 18	text=기록 없음 lines=1
+57 210 55 14	text=not found lines=1
+317 214 49 18	text=다시 시도 lines=1
+64 799 14 22	text=일 lines=1
+116 801 15 18	text=W lines=1
+168 801 14 18	text=M lines=1
+215 801 23 18	text=6M lines=1
+272 799 14 22	text=년 lines=1
+317 799 28 22	text=전체 lines=1
+-16 148 28 22	text=개요 lines=1
+44 148 28 22	text=혈압 lines=1
+104 148 28 22	text=수면 lines=1
+164 148 28 22	text=심장 lines=1
+240 148 46 22	text=걸음 수 lines=1
+318 148 28 22	text=체중 lines=1
+-16 148 28 22	text=개요 lines=1
+44 148 28 22	text=혈압 lines=1
+104 148 28 22	text=수면 lines=1
+164 148 28 22	text=심장 lines=1
+240 148 46 22	text=걸음 수 lines=1
+318 148 28 22	text=체중 lines=1

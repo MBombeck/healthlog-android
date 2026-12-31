@@ -69,7 +69,6 @@
 32 533 338 99	id=customMetric.values.row.e38 role=button label=Im Zielbereich actionable=True actions=['Löschen', 'Bearbeiten']
 32 649 338 99	id=customMetric.values.row.e39 role=button label=Im Zielbereich actionable=True actions=['Löschen', 'Bearbeiten']
 16 756 370 44	id=customMetric.values.loadMore role=button label=Mehr laden actionable=True
-32 -62 338 99	id=customMetric.values.row.e32 role=button label=Im Zielbereich actionable=True actions=['Löschen', 'Bearbeiten']
 160 74 82 20	role=staticText label=Alle Werte heading=True
 16 62 44 44	id=BackButton role=button label=Zurück actionable=True
 32 -43 247 32	text=22. Aug. 2026, 19:00 lines=1

@@ -53,7 +53,6 @@
 32 308 338 161	id=documents.list.row role=button label=Laborbericht, scan-d5.pdf, 18. Nov. 2026, 180 KB actionable=True actions=['Löschen', 'Teilen']
 32 486 338 161	id=documents.list.row role=button label=Befund Knie, scan-d1.pdf, 12. Nov. 2026, 180 KB actionable=True actions=['Löschen', 'Teilen']
 32 663 338 241	id=documents.list.row role=button label=Bericht der Orthopädie mit Verlauf seit dem Frühjahr und Empfehlung zur Physiotherapie, scan-d4.pdf, 2. Okt. 2026, 180 KB actionable=True actions=['Löschen', 'Teilen']
-32 858 338 100	id=documents.list.row role=button label=scan-d6.pdf, 1. Mai 2024, 180 KB actionable=True actions=['Löschen', 'Teilen']
 155 74 91 20	role=staticText label=Dokumente heading=True
 16 62 44 44	id=BackButton role=button label=Zurück actionable=True
 298 62 44 44	id=documents.toolbar.filter role=button label=Dokumente filtern actionable=True

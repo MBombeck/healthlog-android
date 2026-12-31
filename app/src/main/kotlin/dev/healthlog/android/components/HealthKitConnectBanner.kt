@@ -28,6 +28,7 @@ import dev.healthlog.android.designsystem.Font
 import dev.healthlog.android.designsystem.HLAccent
 import dev.healthlog.android.designsystem.HLCard
 import dev.healthlog.android.designsystem.HLCardStyle
+import dev.healthlog.android.designsystem.HLFlowLayout
 import dev.healthlog.android.designsystem.HLIconSize
 import dev.healthlog.android.designsystem.HLRadius
 import dev.healthlog.android.designsystem.HLSpace
@@ -71,7 +72,7 @@ fun HealthKitConnectBanner(isShown: Boolean, isRequesting: Boolean, isDeclined: 
                 Column(Modifier.weight(1f), Arrangement.spacedBy(HLSpace.xs)) {
                     Text(localizedString("Apple Health not connected"), Modifier.semantics { heading() }, Font.hlHeadline, HLText.primary)
                     Text(localizedString(HealthKitConnectBanner.subtitle(isDeclined, hasFailed)), font = Font.hlSubhead, foregroundStyle = HLText.secondary)
-                    Row(Modifier.padding(top = HLSpace.xs), Arrangement.spacedBy(HLSpace.sm), Alignment.CenterVertically) {
+                    HLFlowLayout(Modifier.padding(top = HLSpace.xs)) {
                         Button(onConnect, Modifier.testTag(HealthKitConnectBanner.connectButtonIdentifier), enabled = !isRequesting) {
                             Row(horizontalArrangement = Arrangement.spacedBy(HLSpace.xs), verticalAlignment = Alignment.CenterVertically) {
                                 // `.scaleEffect(0.7)`: drawn smaller, and as wide as before.

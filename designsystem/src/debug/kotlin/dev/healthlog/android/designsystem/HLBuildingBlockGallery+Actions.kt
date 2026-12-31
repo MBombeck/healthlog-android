@@ -61,7 +61,7 @@ internal fun actionBlocks() {
             HLIconButton("sparkles", "Ask the coach", isLoading = true) {}
             HLIconButton("sparkles", "Ask the coach") {}
             HLIconButton("sparkles", "Ask the coach", isSelected = true) {}
-            Text("Kopfschmerz", Modifier.weight(1f), Font.hlBody, HLText.primary)
+            Text("Puls", Modifier.weight(1f), Font.hlBody, HLText.primary)
             HLIconButton("xmark.circle.fill", "Remove", size = HLIconButtonSize.`inline`) {}
         }
     }

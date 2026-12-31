@@ -71,7 +71,7 @@ enum class ServerFeatureKey(override val rawValue: String) : RawRepresentable {
     /** The practices and specialties the address book already holds, offered while an entry is added. */
     practitionerSuggestions("practitioners.suggestions"),
 
-    /** Questions on a visit. The name is the app's proposal: no server lists it yet, so the card stays away, see [VisitQuestionsContract]. */
+    /** Questions on a visit, the routes for one of them and their part of the report. Without the key the card stays away, see [VisitQuestionsContract]. */
     encounterQuestions("encounters.questions"),
 
     /**
@@ -88,6 +88,12 @@ enum class ServerFeatureKey(override val rawValue: String) : RawRepresentable {
 
     /** Deleting a workout of any source, for good. Without the key only those entered by hand go, and the page offers nothing. */
     workoutsDeleteAnySource("workouts.delete-any-source"),
+
+    /** `minimumStockDoses` and `belowMinimumStock` of a medication. Without the key nothing about them shows. */
+    minimumStock("medication.minimum-stock"),
+
+    /** The delivery form `TOPICAL` and the dose unit `applications`, held back like [readinessNightParts] and named on the writes as well. */
+    topical("medication.topical"),
 }
 
 /** The keys of the last answer, as one text with a line for each. */

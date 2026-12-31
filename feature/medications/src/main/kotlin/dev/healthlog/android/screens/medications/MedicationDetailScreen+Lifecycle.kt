@@ -5,7 +5,10 @@ import dev.healthlog.android.designsystem.HLControlWord
 import dev.healthlog.android.designsystem.HLTabHeaderAction
 import dev.healthlog.android.designsystem.HLTabHeaderActions
 import dev.healthlog.android.designsystem.localizedString
+import dev.healthlog.android.repositories.MedicationsRepository
 import dev.healthlog.android.stores.MedicationsStore
+import dev.healthlog.android.stores.update
+import dev.healthlog.android.util.HLError
 import dev.healthlog.android.util.Task
 
 /** The menu in the bar of the page: edit, then pause, resume, end and start by the rule of [MedicationLifecycleAction]. */
@@ -48,8 +51,23 @@ internal fun MedicationDetailScreenState.runLifecycle(action: MedicationLifecycl
 
 /** The list again, the medication in its place on this page, then the intakes and the adherence. */
 internal suspend fun MedicationDetailScreenState.reloadAfterWrite() {
+    refreshMedication()
+    store.load()
+}
+
+/** The list again and the medication in its place on this page. */
+internal suspend fun MedicationDetailScreenState.refreshMedication() {
     val medicationID = store.medication.id
     medicationsStore.load(force = true)
     medicationsStore.medications.firstOrNull { it.id == medicationID }?.let(store::updateMedication)
-    store.load()
+}
+
+/** Null takes the minimum away. The refusal, or null when it is saved or waits for the connection. */
+internal suspend fun MedicationDetailScreenState.saveMinimumStock(doses: Int?): HLError? {
+    val patch = MedicationsRepository.MedicationPatch(minimumStockDoses = doses, clearsMinimumStock = doses == null)
+    val outcome = medicationsStore.update(store.medication.id, patch)
+    if (outcome is MedicationsStore.WriteOutcome.Failed) return outcome.error
+    editsMinimumStock = false
+    refreshMedication()
+    return null
 }

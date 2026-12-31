@@ -56,14 +56,15 @@
 32 2040 338 44	id=med.history.showAll role=button label=Show all entries, 7 entries in the period actionable=True
 16 2116 315 20	role=staticText label=Supply heading=True
 339 2104 47 44	id=medications.detail.inventory.register role=button label=Add actionable=True
-16 2144 370 186	id=medications.detail.inventory role=other
+16 2144 370 246	id=medications.detail.inventory role=other
 32 2152 338 50	role=staticText label=Lasts ≈ 9 more days
-32 2218 338 44	id=medications.detail.inventory.item.box-1 role=button label=In use actionable=True
-32 2278 338 44	id=medications.detail.inventory.item.box-2 role=button label=Expired actionable=True
-16 2346 370 44	id=med.courses.advanced role=button label=Advanced value=Collapsed actionable=True
-32 2422 338 18	role=staticText label=Related heading=True
-32 2460 338 44	id=related.row.medication role=button label=Medication, Naproxen, May 11, 2026 actionable=True
-32 2520 338 44	id=related.row.encounter role=staticText label=Visit, Hausarzt, Nov 3, 2026
+32 2218 338 44	id=medications.detail.inventory.minimum role=button label=No minimum stock set actionable=True
+32 2278 338 44	id=medications.detail.inventory.item.box-1 role=button label=In use actionable=True
+32 2338 338 44	id=medications.detail.inventory.item.box-2 role=button label=Expired actionable=True
+16 2406 370 44	id=med.courses.advanced role=button label=Advanced value=Collapsed actionable=True
+32 2482 338 18	role=staticText label=Related heading=True
+32 2520 338 44	id=related.row.medication role=button label=Medication, Naproxen, May 11, 2026 actionable=True
+32 2580 338 44	id=related.row.encounter role=staticText label=Visit, Hausarzt, Nov 3, 2026
 164 74 73 20	role=staticText label=Lisinopril heading=True
 16 62 44 44	id=BackButton role=button label=Back actionable=True
 342 62 44 44	id=MedicationDetail.menu role=button label=More actionable=True
@@ -147,18 +148,19 @@
 70 2152 123 18	text=9 of 30 doses left lines=1
 70 2172 134 30	text=Plus 4 units in expired containers lines=2
 254 2170 116 14	text=Lasts ≈ 9 more days lines=1
-70 2223 79 18	text=9/30 doses lines=1
-70 2243 75 14	text=Jun 30, 2027 lines=1
-335 2233 35 14	text=In use lines=1
-70 2283 80 18	text=4/30 doses lines=1
-70 2303 72 14	text=Oct 31, 2026 lines=1
-326 2293 44 14	text=Expired lines=1
-155 2359 73 18	text=Advanced lines=1
-32 2422 338 18	text=Related lines=1
-70 2465 68 18	text=Naproxen lines=1
-70 2485 74 14	text=May 11, 2026 lines=1
-70 2525 63 18	text=Hausarzt lines=1
-70 2545 70 14	text=Nov 3, 2026 lines=1
+70 2231 156 18	text=No minimum stock set lines=1
+70 2283 79 18	text=9/30 doses lines=1
+70 2303 75 14	text=Jun 30, 2027 lines=1
+335 2293 35 14	text=In use lines=1
+70 2343 80 18	text=4/30 doses lines=1
+70 2363 72 14	text=Oct 31, 2026 lines=1
+326 2353 44 14	text=Expired lines=1
+155 2419 73 18	text=Advanced lines=1
+32 2482 338 18	text=Related lines=1
+70 2525 68 18	text=Naproxen lines=1
+70 2545 74 14	text=May 11, 2026 lines=1
+70 2585 63 18	text=Hausarzt lines=1
+70 2605 70 14	text=Nov 3, 2026 lines=1
 164 74 73 20	text=Lisinopril lines=1
 # germanLargestFont
 32 -744 119 35	role=staticText label=Lisinopril
@@ -217,14 +219,15 @@
 32 2810 338 63	id=med.history.showAll role=button label=Alle Einträge anzeigen, 7 Einträge im Zeitraum actionable=True
 16 2905 370 35	role=staticText label=Bestand heading=True
 16 2944 370 44	id=medications.detail.inventory.register role=button label=Hinzufügen actionable=True
-16 2996 370 481	id=medications.detail.inventory role=other
+16 2996 370 602	id=medications.detail.inventory role=other
 32 3004 338 166	role=staticText label=Reicht noch ≈ 9 Tage
-32 3186 338 134	id=medications.detail.inventory.item.box-1 role=button label=In Gebrauch actionable=True
-32 3335 338 134	id=medications.detail.inventory.item.box-2 role=button label=Abgelaufen actionable=True
-16 3493 370 44	id=med.courses.advanced role=button label=Erweitert value=Eingeklappt actionable=True
-32 3569 121 32	role=staticText label=Verknüpft heading=True
-32 3622 338 101	id=related.row.medication role=button label=Medikament, Naproxen, 11. Mai 2026 actionable=True
-32 3739 338 101	id=related.row.encounter role=staticText label=Termin, Hausarzt, 3. Nov. 2026
+32 3186 338 105	id=medications.detail.inventory.minimum role=button label=Keine Mindestmenge festgelegt actionable=True
+32 3307 338 134	id=medications.detail.inventory.item.box-1 role=button label=In Gebrauch actionable=True
+32 3456 338 134	id=medications.detail.inventory.item.box-2 role=button label=Abgelaufen actionable=True
+16 3614 370 44	id=med.courses.advanced role=button label=Erweitert value=Eingeklappt actionable=True
+32 3690 121 32	role=staticText label=Verknüpft heading=True
+32 3743 338 101	id=related.row.medication role=button label=Medikament, Naproxen, 11. Mai 2026 actionable=True
+32 3860 338 101	id=related.row.encounter role=staticText label=Termin, Hausarzt, 3. Nov. 2026
 155 71 91 27	role=staticText label=Lisinopril heading=True
 16 62 44 44	id=BackButton role=button label=Zurück actionable=True
 342 62 44 44	id=MedicationDetail.menu role=button label=Mehr actionable=True
@@ -309,18 +312,19 @@
 32 3042 257 32	text=9 von 30 Dosen übrig lines=1
 32 3076 338 61	text=Dazu 4 Einheiten in abgelaufenen Packungen lines=2
 63 3141 226 29	text=Reicht noch ≈ 9 Tage lines=1
-32 3224 141 32	text=9/30 Dosen lines=1
-32 3258 143 29	text=30. Juni 2027 lines=1
-32 3291 130 29	text=In Gebrauch lines=1
-32 3373 142 32	text=4/30 Dosen lines=1
-32 3408 138 29	text=31. Okt. 2026 lines=1
-32 3440 123 29	text=Abgelaufen lines=1
-129 3499 112 32	text=Erweitert lines=1
-32 3569 121 32	text=Verknüpft lines=1
-32 3660 115 32	text=Naproxen lines=1
-32 3694 128 29	text=11. Mai 2026 lines=1
-32 3777 107 32	text=Hausarzt lines=1
-32 3811 131 29	text=3. Nov. 2026 lines=1
+32 3222 338 68	text=Keine Mindestmenge festgelegt lines=2
+32 3345 141 32	text=9/30 Dosen lines=1
+32 3379 143 29	text=30. Juni 2027 lines=1
+32 3412 130 29	text=In Gebrauch lines=1
+32 3494 142 32	text=4/30 Dosen lines=1
+32 3529 138 29	text=31. Okt. 2026 lines=1
+32 3561 123 29	text=Abgelaufen lines=1
+129 3620 112 32	text=Erweitert lines=1
+32 3690 121 32	text=Verknüpft lines=1
+32 3781 115 32	text=Naproxen lines=1
+32 3815 128 29	text=11. Mai 2026 lines=1
+32 3898 107 32	text=Hausarzt lines=1
+32 3932 131 29	text=3. Nov. 2026 lines=1
 155 71 91 27	text=Lisinopril lines=1
 # germanLight
 88 -17 73 20	role=staticText label=Lisinopril
@@ -380,14 +384,15 @@
 32 2052 338 44	id=med.history.showAll role=button label=Alle Einträge anzeigen, 7 Einträge im Zeitraum actionable=True
 16 2128 260 20	role=staticText label=Bestand heading=True
 284 2116 102 44	id=medications.detail.inventory.register role=button label=Hinzufügen actionable=True
-16 2156 370 186	id=medications.detail.inventory role=other
+16 2156 370 246	id=medications.detail.inventory role=other
 32 2164 338 50	role=staticText label=Reicht noch ≈ 9 Tage
-32 2231 338 44	id=medications.detail.inventory.item.box-1 role=button label=In Gebrauch actionable=True
-32 2291 338 44	id=medications.detail.inventory.item.box-2 role=button label=Abgelaufen actionable=True
-16 2359 370 44	id=med.courses.advanced role=button label=Erweitert value=Eingeklappt actionable=True
-32 2435 338 18	role=staticText label=Verknüpft heading=True
-32 2473 338 44	id=related.row.medication role=button label=Medikament, Naproxen, 11. Mai 2026 actionable=True
-32 2533 338 44	id=related.row.encounter role=staticText label=Termin, Hausarzt, 3. Nov. 2026
+32 2231 338 44	id=medications.detail.inventory.minimum role=button label=Keine Mindestmenge festgelegt actionable=True
+32 2291 338 44	id=medications.detail.inventory.item.box-1 role=button label=In Gebrauch actionable=True
+32 2351 338 44	id=medications.detail.inventory.item.box-2 role=button label=Abgelaufen actionable=True
+16 2419 370 44	id=med.courses.advanced role=button label=Erweitert value=Eingeklappt actionable=True
+32 2495 338 18	role=staticText label=Verknüpft heading=True
+32 2533 338 44	id=related.row.medication role=button label=Medikament, Naproxen, 11. Mai 2026 actionable=True
+32 2593 338 44	id=related.row.encounter role=staticText label=Termin, Hausarzt, 3. Nov. 2026
 164 74 73 20	role=staticText label=Lisinopril heading=True
 16 62 44 44	id=BackButton role=button label=Zurück actionable=True
 342 62 44 44	id=MedicationDetail.menu role=button label=Mehr actionable=True
@@ -471,18 +476,19 @@
 70 2164 134 18	text=9 von 30 Dosen übrig lines=1
 70 2184 134 30	text=Dazu 4 Einheiten in abgelaufenen Packungen lines=2
 254 2174 116 30	text=Reicht noch ≈ 9 Tage lines=2
-70 2236 82 18	text=9/30 Dosen lines=1
-70 2256 78 14	text=30. Juni 2027 lines=1
-300 2246 70 14	text=In Gebrauch lines=1
-70 2296 82 18	text=4/30 Dosen lines=1
-70 2316 75 14	text=31. Okt. 2026 lines=1
-303 2306 67 14	text=Abgelaufen lines=1
-159 2372 65 18	text=Erweitert lines=1
-32 2435 338 18	text=Verknüpft lines=1
-70 2478 68 18	text=Naproxen lines=1
-70 2498 70 14	text=11. Mai 2026 lines=1
-70 2538 63 18	text=Hausarzt lines=1
-70 2558 73 14	text=3. Nov. 2026 lines=1
+70 2244 224 18	text=Keine Mindestmenge festgelegt lines=1
+70 2296 82 18	text=9/30 Dosen lines=1
+70 2316 78 14	text=30. Juni 2027 lines=1
+300 2306 70 14	text=In Gebrauch lines=1
+70 2356 82 18	text=4/30 Dosen lines=1
+70 2376 75 14	text=31. Okt. 2026 lines=1
+303 2366 67 14	text=Abgelaufen lines=1
+159 2432 65 18	text=Erweitert lines=1
+32 2495 338 18	text=Verknüpft lines=1
+70 2538 68 18	text=Naproxen lines=1
+70 2558 70 14	text=11. Mai 2026 lines=1
+70 2598 63 18	text=Hausarzt lines=1
+70 2618 73 14	text=3. Nov. 2026 lines=1
 164 74 73 20	text=Lisinopril lines=1
 # koreanLight
 88 -84 73 20	role=staticText label=Lisinopril
@@ -542,14 +548,15 @@
 32 2079 338 44	id=med.history.showAll role=button label=모든 기록 보기, 기간 내 기록 7개 actionable=True
 16 2155 316 25	role=staticText label=재고 heading=True
 340 2146 46 44	id=medications.detail.inventory.register role=button label=추가 actionable=True
-16 2188 370 194	id=medications.detail.inventory role=other
+16 2188 370 254	id=medications.detail.inventory role=other
 32 2196 338 58	role=staticText label=약 9일 더 쓸 수 있어요
-32 2270 338 44	id=medications.detail.inventory.item.box-1 role=button label=사용 중 actionable=True
-32 2330 338 44	id=medications.detail.inventory.item.box-2 role=button label=만료됨 actionable=True
-16 2398 370 44	id=med.courses.advanced role=button label=고급 value=접힘 actionable=True
-32 2474 338 22	role=staticText label=관련 항목 heading=True
-32 2516 338 44	id=related.row.medication role=button label=약, Naproxen, 2026년 5월 11일 actionable=True
-32 2576 338 44	id=related.row.encounter role=staticText label=진료, Hausarzt, 2026년 11월 3일
+32 2270 338 44	id=medications.detail.inventory.minimum role=button label=최소 재고를 설정하지 않았어요 actionable=True
+32 2330 338 44	id=medications.detail.inventory.item.box-1 role=button label=사용 중 actionable=True
+32 2390 338 44	id=medications.detail.inventory.item.box-2 role=button label=만료됨 actionable=True
+16 2458 370 44	id=med.courses.advanced role=button label=고급 value=접힘 actionable=True
+32 2534 338 22	role=staticText label=관련 항목 heading=True
+32 2576 338 44	id=related.row.medication role=button label=약, Naproxen, 2026년 5월 11일 actionable=True
+32 2636 338 44	id=related.row.encounter role=staticText label=진료, Hausarzt, 2026년 11월 3일
 164 74 73 20	role=staticText label=Lisinopril heading=True
 16 62 44 44	id=BackButton role=button label=뒤로 actionable=True
 342 62 44 44	id=MedicationDetail.menu role=button label=더 보기 actionable=True
@@ -633,16 +640,17 @@
 70 2196 136 22	text=30회분 중 9회분 남음 lines=1
 70 2220 136 34	text=그 외 유효기간이 지난 용기에 4단위 lines=2
 256 2216 114 18	text=약 9일 더 쓸 수 있어요 lines=1
-70 2271 61 22	text=9/30회분 lines=1
-70 2295 92 18	text=2027년 6월 30일 lines=1
-333 2283 37 18	text=사용 중 lines=1
-70 2331 61 22	text=4/30회분 lines=1
-70 2355 95 18	text=2026년 10월 31일 lines=1
-336 2343 34 18	text=만료됨 lines=1
-178 2409 28 22	text=고급 lines=1
-32 2474 338 22	text=관련 항목 lines=1
-70 2519 68 18	text=Naproxen lines=1
-70 2539 87 18	text=2026년 5월 11일 lines=1
-70 2579 63 18	text=Hausarzt lines=1
-70 2599 87 18	text=2026년 11월 3일 lines=1
+70 2281 191 22	text=최소 재고를 설정하지 않았어요 lines=1
+70 2331 61 22	text=9/30회분 lines=1
+70 2355 92 18	text=2027년 6월 30일 lines=1
+333 2343 37 18	text=사용 중 lines=1
+70 2391 61 22	text=4/30회분 lines=1
+70 2415 95 18	text=2026년 10월 31일 lines=1
+336 2403 34 18	text=만료됨 lines=1
+178 2469 28 22	text=고급 lines=1
+32 2534 338 22	text=관련 항목 lines=1
+70 2579 68 18	text=Naproxen lines=1
+70 2599 87 18	text=2026년 5월 11일 lines=1
+70 2639 63 18	text=Hausarzt lines=1
+70 2659 87 18	text=2026년 11월 3일 lines=1
 164 74 73 20	text=Lisinopril lines=1

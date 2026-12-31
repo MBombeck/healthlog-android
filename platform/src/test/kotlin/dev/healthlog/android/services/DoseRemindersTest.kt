@@ -717,6 +717,31 @@ class DoseRemindersTest {
     }
 
     @Test
+    fun `below the minimum is said once, and the days still after it`() {
+        LowStockRunwayPrefStore.setDays(7)
+        fun load(isBelow: Boolean, days: Int? = null) = world.load(world.process(), world.medication { it.copy(belowMinimumStock = isBelow, runwayDays = days) })
+        load(false)
+        assertEquals(0, world.shown.size)
+        load(true)
+        assertEquals(NotificationChannels.lowSupply.id, world.shown.single().channelId)
+        world.swipeAway("low-supply-local.med-1")
+        load(true)
+        assertEquals("not again while it drains", 0, world.shown.size)
+        load(true, days = 5)
+        assertEquals("the days say more", 1, world.shown.size)
+        world.swipeAway("low-supply-local.med-1")
+        load(true, days = 30)
+        assertEquals(0, world.shown.size)
+        load(false, days = 60)
+        load(true, days = 30)
+        assertEquals("filled up in between", 1, world.shown.size)
+        load(false, days = 60)
+        LowStockRunwayPrefStore.setDays(null)
+        load(true, days = 30)
+        assertEquals("the account switched the alert off", 0, world.shown.size)
+    }
+
+    @Test
     fun `a reading out of its range is a quiet note that leads to the laboratory`() {
         val content = ThresholdNudgeContent("Out of range", "Glucose 250", "healthlog://labs")
         assertTrue(world.process().sayOutOfRange(content, "bm-1#above"))

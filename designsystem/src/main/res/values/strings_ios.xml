@@ -4852,6 +4852,7 @@
     <string name="med_inventory_editor_firstuse_clear_cta">Mark as unopened</string>
     <string name="med_inventory_editor_firstuse_cta">Mark as opened</string>
     <string name="med_inventory_editor_lifecycle_label">Condition</string>
+    <string name="med_inventory_editor_notusedup_cta">Mark as not used up</string>
     <string name="med_inventory_editor_title_add">Add supply</string>
     <string name="med_inventory_editor_title_edit">Correct supply</string>
     <string name="med_inventory_editor_type_label">Container</string>
@@ -4862,6 +4863,10 @@
     <string name="med_inventory_expiry_rule_firstuseclock">Pens and ampoules expire on the printed date or 30 days after opening, whichever comes first.</string>
     <string name="med_inventory_expiry_rule_printedonly">This container expires on the printed date only.</string>
     <string name="med_inventory_item_doses">%1$s/%2$s doses</string>
+    <string name="med_inventory_minimum_below">Time to restock</string>
+    <string name="med_inventory_minimum_label">Minimum stock (doses)</string>
+    <string name="med_inventory_minimum_none">No minimum stock set</string>
+    <string name="med_inventory_minimum_title">Minimum stock</string>
     <string name="med_inventory_register_cta">Add</string>
     <plurals name="med_inventory_runway"><item quantity="one">Lasts ≈ %1$s more day</item><item quantity="other">Lasts ≈ %1$s more days</item></plurals>
     <string name="med_inventory_section_header">Supply</string>
@@ -4992,6 +4997,7 @@
     <string name="med_schedule_deliveryform_injection">Injection</string>
     <string name="med_schedule_deliveryform_oral">Oral</string>
     <string name="med_schedule_deliveryform_other">Other</string>
+    <string name="med_schedule_deliveryform_topical">On the skin</string>
     <string name="med_schedule_dose_window">Intake window %1$s to %2$s</string>
     <string name="med_schedule_nextdose_label">Next intake</string>
     <string name="med_schedule_row_fallbacklabel">Schedule %1$s</string>
@@ -5141,6 +5147,8 @@
     <string name="medications_course_ended_badge">Ended</string>
     <string name="t_medications_course_upcoming_badge_20cb">Starts on %1$s</string>
     <string name="medications_deeplink_notfound_reason">It may have been archived or deleted.</string>
+    <string name="medications_dose_unit_applications_one">application</string>
+    <string name="medications_dose_unit_applications_other">applications</string>
     <string name="medications_dose_unit_capsules_one">capsule</string>
     <string name="medications_dose_unit_capsules_other">capsules</string>
     <string name="medications_dose_unit_drops_one">drop</string>

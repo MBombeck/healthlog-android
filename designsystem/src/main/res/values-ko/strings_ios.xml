@@ -4852,6 +4852,7 @@
     <string name="med_inventory_editor_firstuse_clear_cta">미개봉으로 표시</string>
     <string name="med_inventory_editor_firstuse_cta">개봉으로 표시</string>
     <string name="med_inventory_editor_lifecycle_label">사용 상태</string>
+    <string name="med_inventory_editor_notusedup_cta">남아 있음으로 표시</string>
     <string name="med_inventory_editor_title_add">재고 추가</string>
     <string name="med_inventory_editor_title_edit">재고 수정</string>
     <string name="med_inventory_editor_type_label">용기</string>
@@ -4862,6 +4863,10 @@
     <string name="med_inventory_expiry_rule_firstuseclock">펜과 앰플은 표기된 날짜와 개봉 후 30일 중 먼저 오는 날에 만료돼요.</string>
     <string name="med_inventory_expiry_rule_printedonly">이 용기는 표기된 날짜에만 만료돼요.</string>
     <string name="med_inventory_item_doses">%1$s/%2$s회분</string>
+    <string name="med_inventory_minimum_below">보충할 때예요</string>
+    <string name="med_inventory_minimum_label">최소 재고 (회분)</string>
+    <string name="med_inventory_minimum_none">최소 재고를 설정하지 않았어요</string>
+    <string name="med_inventory_minimum_title">최소 재고</string>
     <string name="med_inventory_register_cta">추가</string>
     <plurals name="med_inventory_runway"><item quantity="other">약 %1$s일 더 쓸 수 있어요</item></plurals>
     <string name="med_inventory_section_header">재고</string>
@@ -4992,6 +4997,7 @@
     <string name="med_schedule_deliveryform_injection">주사</string>
     <string name="med_schedule_deliveryform_oral">경구</string>
     <string name="med_schedule_deliveryform_other">기타</string>
+    <string name="med_schedule_deliveryform_topical">피부에 바름</string>
     <string name="med_schedule_dose_window">복용 가능 시간 %1$s~%2$s</string>
     <string name="med_schedule_nextdose_label">다음 복용</string>
     <string name="med_schedule_row_fallbacklabel">일정 %1$s</string>
@@ -5141,6 +5147,8 @@
     <string name="medications_course_ended_badge">종료</string>
     <string name="t_medications_course_upcoming_badge_20cb">%1$s 시작</string>
     <string name="medications_deeplink_notfound_reason">보관되었거나 삭제되었을 수 있어요.</string>
+    <string name="medications_dose_unit_applications_one">회 도포</string>
+    <string name="medications_dose_unit_applications_other">회 도포</string>
     <string name="medications_dose_unit_capsules_one">캡슐</string>
     <string name="medications_dose_unit_capsules_other">캡슐</string>
     <string name="medications_dose_unit_drops_one">방울</string>

@@ -24,6 +24,9 @@ enum class MedicationDoseUnit(override val rawValue: String) : RawRepresentable 
     pieces("pieces"),
     sachets("sachets"),
     pumps("pumps"),
+
+    /** Of something nobody weighs, see [Medication.isUnmeasured]. */
+    applications("applications"),
     ;
 
     /** The unit in the reader's language, for one or for several. */
@@ -39,6 +42,7 @@ enum class MedicationDoseUnit(override val rawValue: String) : RawRepresentable 
             pieces -> "medications.dose.unit.pieces.one" to "medications.dose.unit.pieces.other"
             sachets -> "medications.dose.unit.sachets.one" to "medications.dose.unit.sachets.other"
             pumps -> "medications.dose.unit.pumps.one" to "medications.dose.unit.pumps.other"
+            applications -> "medications.dose.unit.applications.one" to "medications.dose.unit.applications.other"
         }
 }
 
@@ -75,3 +79,5 @@ object MedicationDoseText {
 /** The dose in the reader's language, for the medication as a whole. That of one time of its plan is [plannedDose]. */
 val Medication.shownDose: String
     get() = plannedDose(slot = null).text
+
+// omitted: bundle: only the doctor's report of iOS words a dose in another language than the app's; here the server writes the report

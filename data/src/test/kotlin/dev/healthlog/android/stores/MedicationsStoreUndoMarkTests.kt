@@ -125,6 +125,17 @@ class MedicationsStoreUndoMarkTests {
     }
 
     @Test
+    fun `a server that checks nothing is read first, and a dose of somebody else stands`() = onMain {
+        val store = store()
+        val undo = store.markIntakeQuickReturningUndo("intake-1", IntakeStatus.taken, now).second
+        // The row of this server names another write than the one of this tap.
+        store.undoIntakeMark(checkNotNull(undo))
+        assertEquals(0, sent("DELETE").size)
+        assertTrue(sent("GET").any { it.url.encodedPath == "/api/medications/med-1/intake" })
+        assertEquals(listOf(IntakeStatus.taken), store.states())
+    }
+
+    @Test
     fun `the undo of a dose that got no answer takes it out of the queue, and asks the server for it later`() = onMain {
         val store = store()
         reachable = false
@@ -173,6 +184,7 @@ class MedicationsStoreUndoMarkTests {
 
     @Test
     fun `a mark that failed cannot be undone`() = onMain {
+        MedicationCapabilities.record(setOf(MedicationCapability.undoPrecondition), defaults)
         val store = store()
         store.markIntakeQuickReturningUndo("intake-1", IntakeStatus.taken, now).second?.let { store.undoIntakeMark(it) }
         // The second write is refused by this server.

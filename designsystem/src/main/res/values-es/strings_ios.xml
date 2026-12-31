@@ -4852,6 +4852,7 @@
     <string name="med_inventory_editor_firstuse_clear_cta">Marcar como sin abrir</string>
     <string name="med_inventory_editor_firstuse_cta">Marcar como abierto</string>
     <string name="med_inventory_editor_lifecycle_label">Situación</string>
+    <string name="med_inventory_editor_notusedup_cta">Marcar como no agotado</string>
     <string name="med_inventory_editor_title_add">Añadir existencias</string>
     <string name="med_inventory_editor_title_edit">Corregir existencias</string>
     <string name="med_inventory_editor_type_label">Envase</string>
@@ -4862,6 +4863,10 @@
     <string name="med_inventory_expiry_rule_firstuseclock">Las plumas y ampollas caducan en la fecha impresa o 30 días después de abrirlas, lo que ocurra primero.</string>
     <string name="med_inventory_expiry_rule_printedonly">Este envase solo caduca en la fecha impresa.</string>
     <string name="med_inventory_item_doses">%1$s/%2$s dosis</string>
+    <string name="med_inventory_minimum_below">Toca reponer</string>
+    <string name="med_inventory_minimum_label">Reserva mínima (dosis)</string>
+    <string name="med_inventory_minimum_none">Sin reserva mínima</string>
+    <string name="med_inventory_minimum_title">Reserva mínima</string>
     <string name="med_inventory_register_cta">Añadir</string>
     <plurals name="med_inventory_runway"><item quantity="many">Dura ≈ %1$s días más</item><item quantity="one">Dura ≈ %1$s día más</item><item quantity="other">Dura ≈ %1$s días más</item></plurals>
     <string name="med_inventory_section_header">Existencias</string>
@@ -4992,6 +4997,7 @@
     <string name="med_schedule_deliveryform_injection">Inyección</string>
     <string name="med_schedule_deliveryform_oral">Oral</string>
     <string name="med_schedule_deliveryform_other">Otra</string>
+    <string name="med_schedule_deliveryform_topical">Sobre la piel</string>
     <string name="med_schedule_dose_window">Franja de toma de %1$s a %2$s</string>
     <string name="med_schedule_nextdose_label">Próxima toma</string>
     <string name="med_schedule_row_fallbacklabel">Horario %1$s</string>
@@ -5141,6 +5147,8 @@
     <string name="medications_course_ended_badge">Finalizado</string>
     <string name="t_medications_course_upcoming_badge_20cb">Empieza el %1$s</string>
     <string name="medications_deeplink_notfound_reason">Puede que se haya archivado o eliminado.</string>
+    <string name="medications_dose_unit_applications_one">aplicación</string>
+    <string name="medications_dose_unit_applications_other">aplicaciones</string>
     <string name="medications_dose_unit_capsules_one">cápsula</string>
     <string name="medications_dose_unit_capsules_other">cápsulas</string>
     <string name="medications_dose_unit_drops_one">gota</string>

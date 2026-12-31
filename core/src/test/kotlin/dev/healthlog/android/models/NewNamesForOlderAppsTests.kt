@@ -11,7 +11,7 @@ import org.junit.Test
 
 /** The names of server 1.51: declared in one place, never shown raw. What a page does with them is tested with the page. */
 class NewNamesForOlderAppsTests {
-    private val names = listOf("insights.readiness-night-parts", "nutrients.meal-codes")
+    private val names = listOf("insights.readiness-night-parts", "nutrients.meal-codes", "medication.topical")
     private val keys = ServerFeatureKeys.joined(names)
 
     @Test
@@ -19,7 +19,7 @@ class NewNamesForOlderAppsTests {
         assertNull(DeclaredNewNames.readValue(null))
         assertNull(DeclaredNewNames.readValue("daily.asks"))
         val named = DeclaredNewNames.readValue(keys)!!.split(',')
-        assertEquals(names, named.takeLast(2))
+        assertEquals(names, named.takeLast(3))
         assertFalse("sleep_rating" in named || "bp_week_offer" in named)
         assertFalse(ServerFeatureKey.entries.any { it.rawValue == "health-connect.screen-time" })
         val one = DeclaredNewNames.readValue("nutrients.meal-codes")!!

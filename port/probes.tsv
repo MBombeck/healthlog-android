@@ -35,7 +35,6 @@ unshown	*	onboarding.auth.mfaEnrollButton	a state without a capture since the fi
 unshown	*	onboarding.serverurl.notice	a state without a capture since the first screens; still to be taken
 unshown	*	onboarding.serverURLContinueAnyway	a state without a capture since the first screens; still to be taken
 unshown	*	onboarding.serverURLRetry	a state without a capture since the first screens; still to be taken
-nameless	*	medications.card.compliance.*	the server says "not applicable" and sends a rate of 0 all the same: an empty button without height, on iOS as well
 silent	mfa-enrollment-gate	Button mfaEnroll.recheckButton	the capture shows the gate alone; the root view behind it asks the server again
 silent	onboarding-server-headers	Button serverAccessHeaders.preset.cloudflare	the capture has added its names already, and a preset is not added twice, as on iOS
 silent	disclaimer-ack	Button disclaimer.ack.*	the capture shows the notice alone; SignInFlowTest walks through both ways out of it
@@ -72,7 +71,7 @@ unasked	*	/api/auth/me/timezone	transferred without a recorded flow; its method,
 unasked	*	/api/settings/account	transferred without a recorded flow; its method, query and body are still to be compared
 unasked	*	/api/settings/privacy-summary	transferred without a recorded flow; its method, query and body are still to be compared
 silent	app-lock*	Button lockOverlay.*	the capture shows the lock alone; AppLock in the root view takes both answers
-silent	health-connect-banner	Button healthkitConnectBanner.*	the capture shows the notice alone; the shell opens what it asks for
+silent	health-connect-banner	Button hl.compactAction.primary	the capture shows the notice alone; the shell opens what it asks for
 silent	health-sync-*	Button home.healthSync.*	the capture shows the notices alone; the shell opens what they ask for
 silent	about-me*	Button aboutMe.*	both rows leave to another area; about-me-doors counts that they do
 silent	seizure-type	Button seizures.types.row	the sheet it opens is open already

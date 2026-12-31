@@ -22,7 +22,7 @@ import dev.healthlog.android.util.RecentFailureLog
 
 // Swift: HLActionBlockGallery, a page of its own. Here its sections are pages of HLBuildingBlockGallery.
 // inlined: draft: readings, with the composer
-// omitted: launchArgument, HLActionBlockGallery, single, multiple, filterOn, sourceURL: the choices are not transferred yet
+// omitted: launchArgument, HLActionBlockGallery, single, multiple, filterOn, sourceURL: the stepper, the choices, the figure rows and the bar of a page are in the captures of the pages that use them
 
 @Composable
 internal fun actionBlocks() {
@@ -30,7 +30,7 @@ internal fun actionBlocks() {
     HLSectionHeader("Schnellaktionen einer Objektkarte")
     HLCard {
         Column(Modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(HLSpace.md)) {
-            Text("Ramipril 5 mg", font = Font.hlHeadline, foregroundStyle = HLText.primary)
+            Text("Lisinopril 5 mg", font = Font.hlHeadline, foregroundStyle = HLText.primary)
             HLTileActions(
                 listOf(
                     HLTileActionItem(localizedString("med.card.action.taken"), icon = "checkmark") {},

@@ -14,8 +14,12 @@ import androidx.activity.result.ActivityResultRegistryOwner
 import androidx.activity.result.contract.ActivityResultContract
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.ui.semantics.SemanticsActions
+import androidx.compose.ui.test.SemanticsMatcher
 import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.assertIsEnabled
+import androidx.compose.ui.test.hasAnyAncestor
+import androidx.compose.ui.test.hasContentDescription
+import androidx.compose.ui.test.hasTestTag
 import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.junit4.v2.createAndroidComposeRule
 import androidx.compose.ui.test.onAllNodesWithTag
@@ -50,6 +54,7 @@ import dev.healthlog.android.util.InMemoryUserDefaults
 import dev.healthlog.android.util.KnownServerVersion
 import dev.healthlog.android.util.LocaleFormats
 import dev.healthlog.android.util.UserDefaults
+import dev.healthlog.android.util.localized
 import java.util.concurrent.CopyOnWriteArrayList
 import kotlinx.coroutines.CompletableDeferred
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -169,19 +174,26 @@ class HealthConnectionTest {
         condition()
     }
 
+    /** The button of this one notice; the asks of the start page have such a button too. */
+    private val notice = hasTestTag("dashboard.asks.row.${HealthKitConnectBanner.kind}")
+    private val connectButton = hasTestTag("hl.compactAction.primary") and hasAnyAncestor(notice)
+
+    private fun waitForNode(node: SemanticsMatcher) =
+        waitFor("${node.description}; the phone: ${phone.calls}, the server: $requests") { compose.onAllNodes(node).fetchSemanticsNodes().isNotEmpty() }
+
     private fun waitForTag(tag: String) = waitFor("$tag; the phone: ${phone.calls}, the server: $requests") { compose.onAllNodesWithTag(tag).fetchSemanticsNodes().isNotEmpty() }
 
     /** On the button itself, not on the place where it stood: the other answers of the start page move it away from under the finger. */
-    private fun tap(tag: String) {
-        waitForTag(tag)
+    private fun tap(node: SemanticsMatcher) {
+        waitForNode(node)
         // The action itself would also work below another page or on a button that is off.
-        compose.onNodeWithTag(tag).performScrollTo().assertIsDisplayed().assertIsEnabled().performSemanticsAction(SemanticsActions.OnClick)
+        compose.onNode(node).performScrollTo().assertIsDisplayed().assertIsEnabled().performSemanticsAction(SemanticsActions.OnClick)
     }
 
     /** With a finger, on the place where it stands: for a page whose answers have all come. */
-    private fun touch(tag: String) {
-        waitForTag(tag)
-        compose.onNodeWithTag(tag).performScrollTo().assertIsDisplayed().assertIsEnabled().performClick()
+    private fun touch(node: SemanticsMatcher) {
+        waitForNode(node)
+        compose.onNode(node).performScrollTo().assertIsDisplayed().assertIsEnabled().performClick()
     }
 
     private fun leaveAndComeBack(seconds: Long) {
@@ -198,7 +210,7 @@ class HealthConnectionTest {
     fun `whoever stays in the browser longer than the lock waits is asked once the app is open again`() {
         phone.browser = CompletableDeferred()
         val container = open()
-        tap(HealthKitConnectBanner.connectButtonIdentifier)
+        tap(connectButton)
         waitFor("the browser") { "connect" in phone.calls }
         container.settingsStore.biometricLockEnabled = true
         leaveAndComeBack(seconds = 31)
@@ -219,10 +231,10 @@ class HealthConnectionTest {
     fun `a try that came to nothing is said on the card, and the next one may work`() {
         phone.connection = HealthSync.Connection.cancelled
         open()
-        tap(HealthKitConnectBanner.connectButtonIdentifier)
+        tap(connectButton)
         waitFor("the word") { compose.onAllNodes(hasText("couldn't be connected", substring = true)).fetchSemanticsNodes().isNotEmpty() }
         phone.connection = HealthSync.Connection.connected
-        touch(HealthKitConnectBanner.connectButtonIdentifier)
+        touch(connectButton)
         waitFor("the first run") { "begin" in phone.calls }
     }
 
@@ -234,8 +246,8 @@ class HealthConnectionTest {
         phone.progress.value = HealthSyncProgress(isPaired = true)
         phone.granted = setOf("steps", "background")
         open()
-        waitFor("the button") { compose.onAllNodes(hasText("Open settings")).fetchSemanticsNodes().isNotEmpty() }
-        tap(HealthKitConnectBanner.connectButtonIdentifier)
+        waitFor("the button") { compose.onAllNodes(connectButton and hasContentDescription(localized("daily.action.open"), substring = true)).fetchSemanticsNodes().isNotEmpty() }
+        tap(connectButton)
         waitFor("the first run") { "begin" in phone.calls }
         assertEquals(listOf("page settings"), shown)
         assertTrue("the key is there", "connect" !in phone.calls)
@@ -249,7 +261,7 @@ class HealthConnectionTest {
         allows = setOf("steps")
         phone.granted = setOf("steps", "background")
         open()
-        tap("home.healthSync.connect")
+        tap(hasTestTag("home.healthSync.connect"))
         waitFor("the first run") { "begin" in phone.calls }
         assertEquals(listOf("dialog", "page settings"), shown)
     }
@@ -258,7 +270,7 @@ class HealthConnectionTest {
     @Test
     fun `whoever comes back to the start page finds the setup card asked anew`() {
         val container = open()
-        tap("setup.card.task.source")
+        tap(hasTestTag("setup.card.task.source"))
         waitFor("the settings") { container.appRouter.selectedTab == AppRouter.TabIdentifier.more }
         compose.waitForIdle()
         val before = requests.count { it == "GET /api/setup" }

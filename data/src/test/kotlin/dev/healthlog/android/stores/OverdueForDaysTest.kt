@@ -41,6 +41,7 @@ import org.junit.After
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNotEquals
 import org.junit.Assert.assertNull
+import org.junit.Assert.assertTrue
 import org.junit.Before
 import org.junit.Rule
 import org.junit.Test
@@ -192,6 +193,41 @@ class OverdueForDaysTest {
         assertNotEquals(case.due, store.tapDose(store.medication).named?.slotAt)
         val waiting = world.outbox.snapshot().single().payload.utf8()
         assertEquals(waiting, true, "2026-12-07T07:00:00" in waiting)
+    }
+
+    private suspend fun MedicationsStore.takeInTheForm() {
+        val known = formDaySlots(medication, day = now) as IntakeSlotAttribution.DaySlots.Known
+        val reach = IntakeSlotAttribution.DaySlots.Known(IntakeSlotAttribution.inReach(known.slots, takenAt = now, Calendar(berlin)))
+        val write = IntakeFormWrite(IntakeSlotAttribution.resolve(now, reach, skipped = false, countNear = true), now, skipped = false, dose = "", configuredDose = "")
+        logIntakeFree("med-1", write.takenAt, write.skipped, write.scheduledFor, forceSlotInstant = write.forceSlotInstant, extraDose = write.extraDose)
+    }
+
+    /** Skipped in the morning, taken in the evening after all: neither the slot nor the take itself is open then. */
+    @Test
+    fun `skipped and then taken it is not open, with a connection or without`() = onMain {
+        for (plan in listOf(weekly, rolling)) for (days in listOf(0L, 2L)) for (offlineFrom in 0..2) {
+            val name = "$plan, $days days late, offline from step $offlineFrom"
+            val store = open(case.copy(plan = plan, after = Duration.ofDays(days).plusHours(1)))
+            fun assertDone(step: String) {
+                val shown = store.dueMedications.single()
+                assertTrue("$name, $step: ${shown.nextDueAt}", checkNotNull(shown.nextDueAt) > now)
+                assertNotEquals("$name, $step", true, shown.nextDueOverdue)
+                assertNull("$name, $step", store.tapDose(store.medication).recorded)
+            }
+            isDown = offlineFrom == 0
+            store.markIntakeQuick(checkNotNull(store.tapDose(store.medication).recorded).id, IntakeStatus.skipped)
+            store.load(force = true)
+            assertDone("skipped")
+            advance(now + Duration.ofHours(11))
+            isDown = offlineFrom <= 1
+            store.takeInTheForm()
+            assertDone("taken")
+            store.load(force = true)
+            assertDone("read again")
+            advance(now + Duration.ofHours(26))
+            assertDone("the evening after")
+            store.clearOnLogout()
+        }
     }
 
     /** The list on hand is from last week. What became of that dose nobody knows, and this week's is due. */

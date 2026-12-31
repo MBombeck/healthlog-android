@@ -186,7 +186,9 @@ class OverdueForDaysTest {
     fun `without a connection the queue holds its slot`() = onMain {
         val store = open(case.copy(after = Duration.ofDays(4)))
         isDown = true
-        assertEquals(WriteOutcome.Queued, store.markIntakeQuick(checkNotNull(store.tapDose(store.medication).recorded).id, IntakeStatus.taken))
+        val tapped = checkNotNull(store.tapDose(store.medication).recorded).id
+        // The second tap lands on the button of the first, and is no second dose.
+        repeat(2) { assertEquals(WriteOutcome.Queued, store.markIntakeQuick(tapped, IntakeStatus.taken)) }
         assertNotEquals(case.due, store.tapDose(store.medication).named?.slotAt)
         val waiting = world.outbox.snapshot().single().payload.utf8()
         assertEquals(waiting, true, "2026-12-07T07:00:00" in waiting)
@@ -226,6 +228,19 @@ class OverdueForDaysTest {
             // The day before it was due it is not meant.
             val before = IntakeSlotAttribution.inReach(known.slots, takenAt = case.due - Duration.ofDays(1), Calendar(berlin))
             assertEquals("$case", emptyList<Any>(), before)
+            store.clearOnLogout()
+        }
+    }
+
+    /** 1.51 answers 422 to a pin on the open dose of a rolling plan and books the one that names it. */
+    @Test
+    fun `the form names the slot of a rolling plan, and pins that of a weekly one`() = onMain {
+        for ((plan, key) in listOf(rolling to "scheduledFor", weekly to "forceSlotInstant")) {
+            val store = open(case.copy(plan = plan, after = Duration.ofDays(4)))
+            assertEquals(WriteOutcome.Success, store.logIntakeFree("med-1", takenAt = now, skipped = false, forceSlotInstant = case.due))
+            val sent = checkNotNull(server.requests.last { it.method == "POST" }.body).utf8()
+            assertEquals(sent, listOf(key), listOf("scheduledFor", "forceSlotInstant").filter { "\"$it\":\"2026-12-07T07:00:00" in sent })
+            assertEquals(now, doses.at(case.due)?.takenAt)
             store.clearOnLogout()
         }
     }

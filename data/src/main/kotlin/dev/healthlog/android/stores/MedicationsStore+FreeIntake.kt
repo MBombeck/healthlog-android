@@ -1,5 +1,6 @@
 package dev.healthlog.android.stores
 
+import dev.healthlog.android.models.Cadence
 import dev.healthlog.android.models.InjectionSite
 import dev.healthlog.android.models.IntakeSlotAttribution
 import dev.healthlog.android.models.IntakeStatus
@@ -34,9 +35,12 @@ suspend fun MedicationsStore.logIntakeFree(
     val sessionLease = captureAuthenticatedSessionLease() ?: return WriteOutcome.Failed(HLError.Canceled)
     val pin = scheduledFor?.takeIf { forceSlotInstant == null && !extraDose }
         ?.let { pinBeforeTheWindow(medicationId, it, if (skipped) IntakeStatus.skipped else IntakeStatus.taken, takenAt) }
+    // The past slots of a rolling plan are its takes, so the server refuses a pin on the open one. By its name it takes the dose.
+    val isRolling = medications.firstOrNull { it.id == medicationId }?.schedule?.entries.orEmpty().any { it.cadence is Cadence.Rolling }
+    val named = forceSlotInstant?.takeIf { isRolling && it <= takenAt }
     return try {
         repo.logIntakeReturningSlot(
-            medicationId, scheduledFor.takeIf { pin == null }, takenAt, skipped, doseTaken, injectionSite, forceSlotInstant ?: pin, extraDose,
+            medicationId, named ?: scheduledFor.takeIf { pin == null }, takenAt, skipped, doseTaken, injectionSite, (forceSlotInstant ?: pin).takeIf { named == null }, extraDose,
         )
         sessionLease.requireCurrent()
         // It may belong to another day, so the lists are read again and not patched.

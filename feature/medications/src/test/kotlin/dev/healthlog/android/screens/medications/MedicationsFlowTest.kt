@@ -47,6 +47,7 @@ import dev.healthlog.android.models.TimeOfDay
 import dev.healthlog.android.stores.MedicationDetailRoute
 import dev.healthlog.android.stores.openMedicationsList
 import dev.healthlog.android.testing.capture.ScreenCapture
+import dev.healthlog.android.testing.capture.settle
 import dev.healthlog.android.util.HLClock
 import dev.healthlog.android.util.LocaleFormats
 import dev.healthlog.android.util.Localized
@@ -106,7 +107,7 @@ class MedicationsFlowTest {
 
     private fun settle() {
         compose.waitFor { !store.isLoading }
-        compose.waitForIdle()
+        compose.settle()
     }
 
     private fun openPage(id: String, focus: MedicationDetailRoute.Focus = MedicationDetailRoute.Focus.overview) {

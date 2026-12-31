@@ -42,19 +42,20 @@ import dev.healthlog.android.stores.load
 import dev.healthlog.android.testing.capture.CaptureVariant
 import dev.healthlog.android.testing.capture.CapturedScreen
 import dev.healthlog.android.testing.capture.ScreenCapture
+import dev.healthlog.android.testing.capture.settle
 import dev.healthlog.android.util.HLClock
 import dev.healthlog.android.util.InMemoryUserDefaults
 import dev.healthlog.android.util.localized
-import org.junit.Assert.assertEquals
-import org.junit.Assert.assertFalse
-import org.junit.Assert.assertTrue
-import org.junit.Test
 import java.time.Instant
 import java.time.LocalDate
 import java.util.concurrent.CountDownLatch
 import kotlin.math.exp
 import kotlin.math.sin
 import kotlinx.coroutines.runBlocking
+import org.junit.Assert.assertEquals
+import org.junit.Assert.assertFalse
+import org.junit.Assert.assertTrue
+import org.junit.Test
 
 /** The pages of the insights beside the blood pressure: the day of the pulse, the night, the recordings of the heart, and the week of readings. */
 class InsightsPagesCapture(variant: CaptureVariant) : ScreenCapture(variant) {
@@ -105,10 +106,7 @@ class InsightsPagesCapture(variant: CaptureVariant) : ScreenCapture(variant) {
             waitForIdle()
             onAllNodes(hasTestTag(tag), useUnmergedTree = true).fetchSemanticsNodes().isNotEmpty()
         }
-        repeat(10) {
-            Thread.sleep(30)
-            waitForIdle()
-        }
+        settle()
         runCatching { onAllNodes(hasTestTag(tag), useUnmergedTree = true)[0].performScrollTo() }
         waitForIdle()
     }

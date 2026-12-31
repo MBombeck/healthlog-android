@@ -33,9 +33,11 @@ fun MedicationLandingConsumer(router: AppRouter, store: MedicationsStore, landin
 /** Scrolls to the topmost marked card. A second tap on the same reminder scrolls again. */
 @Composable
 fun MedicationLandingScroll(scroll: ScrollViewProxy, cardID: String?, sequence: Int?) {
-    val topInset = with(LocalDensity.current) { LocalSafeAreaInsets.current.calculateTopPadding().toPx() }
+    // Read when it scrolls: below a banner that comes in, the inset is another one in every frame.
+    val insets = LocalSafeAreaInsets.current
+    val density = LocalDensity.current
     val animation = hlAnimation<Float>(swiftUISmooth())
     LaunchedEffect(cardID, sequence) {
-        if (cardID != null) scroll.scrollTo(cardID, ScrollViewProxy.Anchor.center, topInset, animation)
+        if (cardID != null) scroll.scrollTo(cardID, ScrollViewProxy.Anchor.center, with(density) { insets.calculateTopPadding().toPx() }, animation)
     }
 }

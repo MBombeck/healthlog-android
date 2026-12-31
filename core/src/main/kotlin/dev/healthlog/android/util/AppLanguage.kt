@@ -39,9 +39,14 @@ enum class AppLanguage(override val rawValue: String) : RawRepresentable {
     fun chatServerCode(defaults: UserDefaults = UserDefaults.standard): String? =
         chatServerCode(serverAcceptsEveryLanguage = KnownServerVersion.isAtLeast(chatAllLanguagesMinimumServerVersion, defaults = defaults))
 
-    /** The `Accept-Language` of every request. The server reads `zh-Hans` there itself. */
+    /**
+     * The `Accept-Language` of every request: `en-US, en;q=0.9`. In a crisis the server takes the country of the emergency
+     * numbers from the first tag. The plain language behind it keeps the language where it does not know the pair (`zh-Hans-DE`).
+     */
     val acceptLanguageHeader: String
-        get() = rawValue
+        get() = acceptLanguageHeader(region = deviceRegion)
+
+    internal fun acceptLanguageHeader(region: String?): String = if (region.isNullOrEmpty()) rawValue else "${regionTag(region)}, $rawValue;q=0.9"
 
     /** `nl-BE`, `de-AT`, `zh-Hans-CN`; the language alone without a region. */
     val regionTag: String

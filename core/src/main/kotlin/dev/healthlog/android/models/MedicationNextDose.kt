@@ -20,7 +20,7 @@ data class MedicationSettledDose(
     val slotAt: Instant,
     val takenAt: Instant? = null,
     val wasTaken: Boolean = true,
-    /** A take no slot was named for. It settles a slot only when it stands on it to the minute. */
+    /** A take or a skip no slot was named for. It settles a slot only when it stands on it to the minute. */
     val isExtra: Boolean = false,
 ) {
     companion object {
@@ -38,9 +38,9 @@ data class MedicationSettledDose(
     }
 }
 
-/** The shape of a take without a slot: filed under the moment it was taken, and no slot named. */
+/** The shape of a take or a skip without a slot: filed under the moment it was recorded, and no slot named. */
 val MedicationIntake.namesNoSlot: Boolean
-    get() = status == IntakeStatus.taken && doseState?.slotInstant == null && takenAt == scheduledAt
+    get() = doseState?.slotInstant == null && (status == IntakeStatus.skipped || status == IntakeStatus.taken && takenAt == scheduledAt)
 
 /**
  * **The one rule for a medication's next dose.**
@@ -55,7 +55,7 @@ val MedicationIntake.namesNoSlot: Boolean
  *    an earlier one would be a dose too many. With another kind of entry beside
  *    it the last take says nothing about it, and only the server names it.
  * 4. A settled dose stands for one slot, the nearest within five minutes; an
- *    extra dose for none. Taking it back opens the slot, and the server's word
+ *    extra dose for none, and neither does a skip the server puts on none. Taking it back opens the slot, and the server's word
  *    counts again.
  *
  * Every surface reads its medications through [settling], so none of them finds

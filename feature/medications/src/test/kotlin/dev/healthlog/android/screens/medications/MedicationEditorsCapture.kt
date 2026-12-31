@@ -61,14 +61,17 @@ class MedicationEditorsCapture(variant: CaptureVariant) : ScreenCapture(variant)
     }
 
     /** The journals come after the page and push what is below them down. */
-    private fun ComposeContentTestRule.settle(world: MedicationsWorld) {
-        waitFor { world.asked.any { it.path.substringBefore('?').endsWith("/side-effects") } }
+    private fun ComposeContentTestRule.settle(world: MedicationsWorld, from: Int) {
+        waitFor { world.asked.drop(from).any { it.path.substringBefore('?').endsWith("/side-effects") } }
+        // Not asleep: the page needs this thread to draw the last answer.
         var seen = -1
+        var since = 0L
         waitFor {
-            val quiet = seen == world.asked.size
-            seen = world.asked.size
-            if (!quiet) Thread.sleep(300)
-            quiet
+            if (seen != world.asked.size || world.open.get() > 0) {
+                seen = world.asked.size
+                since = System.nanoTime()
+            }
+            System.nanoTime() - since > 300_000_000
         }
     }
 
@@ -76,8 +79,10 @@ class MedicationEditorsCapture(variant: CaptureVariant) : ScreenCapture(variant)
         val world = open(mode)
         capture(name, before = {
             waitFor { world.container.medicationsStore.hasLoadedMedications && !world.container.medicationsStore.isLoading }
+            // The page is shown more than once, and what an earlier showing asked says nothing about this one.
+            val from = world.asked.size
             runOnIdle { world.container.appRouter.openMedicationDetail(MedicationDetailRoute(id, MedicationDetailRoute.Focus.overview)) }
-            settle(world)
+            settle(world, from)
             before()
         }) { MedicationsTab(world.container) }
     }

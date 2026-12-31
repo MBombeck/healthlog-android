@@ -20,11 +20,13 @@ internal data class NativeLoginResponse(
     val tokenExpiresAt: WireDate? = null,
     val refreshToken: String? = null,
     val refreshTokenExpiresAt: WireDate? = null,
+    val sessionEndsAt: WireDate? = null,
 ) {
     fun asAuthSession(): AuthSession = AuthSession(
         token = token ?: throw HLError.Unknown(localized("auth.error.incompleteResponse")),
         refreshToken = refreshToken,
         refreshTokenExpiresAt = refreshTokenExpiresAt,
+        sessionEndsAt = sessionEndsAt,
         user = user ?: User(id = ""),
         expiresAt = tokenExpiresAt,
     )

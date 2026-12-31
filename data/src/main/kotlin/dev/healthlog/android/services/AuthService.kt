@@ -255,8 +255,9 @@ class AuthService(
         removeStalledExpiryMarker(unlessWrittenIn = pendingWrites)
     }
 
-    /** One entry when a rotation handed back the expiry it replaced: the session nears its end. */
+    /** The end the server says. An older one does not: there a rotation that hands back the expiry it replaced tells it. */
     private fun stalledExpiryWrites(session: AuthSession, isRotation: Boolean): List<Pair<String, String>> {
+        session.sessionEndsAt?.let { return listOf(KeychainKey.refreshTokenExpiryStalled to iso8601(it)) }
         val next = session.refreshTokenExpiresAt ?: return emptyList()
         if (!isRotation || !expiryStalled(previous = keychain.getString(KeychainKey.refreshTokenExpiresAt), next = next)) return emptyList()
         return listOf(KeychainKey.refreshTokenExpiryStalled to iso8601(next))
@@ -348,11 +349,12 @@ class AuthService(
             return next.timeIntervalSince(before) < 1
         }
 
-        /** When the session ends for good, once that is less than two weeks away and the server stopped moving it. */
+        /** When the session ends for good, once that is less than two weeks away. An end before the expiry is left from an earlier pair. */
         fun sessionEndingSoon(keychain: KeychainStoring, now: Instant = HLClock.now()): Instant? {
             val stored = keychain.getString(KeychainKey.refreshTokenExpiresAt) ?: return null
-            if (keychain.getString(KeychainKey.refreshTokenExpiryStalled) != stored) return null
-            return iso8601WithFractional(stored)?.takeIf { it > now && it.timeIntervalSince(now) <= sessionEndNoticeLead }
+            val expiry = iso8601WithFractional(stored) ?: return null
+            val end = keychain.getString(KeychainKey.refreshTokenExpiryStalled)?.let(::iso8601WithFractional) ?: return null
+            return end.takeIf { it >= expiry && it > now && it.timeIntervalSince(now) <= sessionEndNoticeLead }
         }
 
         /** Fourteen days, in seconds. */

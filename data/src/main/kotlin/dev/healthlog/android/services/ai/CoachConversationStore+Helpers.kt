@@ -33,8 +33,19 @@ internal class ServerStreamRender {
 /** Reading a long answer against every row takes a while, so not where the page is drawn. */
 internal suspend fun containsForbiddenPattern(`in`: String): Boolean = withContext(Dispatchers.Default) { MDRSafetyFilter.containsForbiddenPattern(`in`) }
 
-/** The answer, or the neutral sentence in its place. */
+/** What the model wrote, or the neutral sentence in its place. */
 internal suspend fun filteredReply(text: String): String = if (containsForbiddenPattern(text)) localized("coach.filtered.refusal") else text
+
+/** The filter judges the model alone: the numbers that help stand under a refused answer too. */
+internal suspend fun shownReply(reply: CoachServerService.Reply): String =
+    listOfNotNull(reply.text.ifEmpty { null }?.let { filteredReply(it) }, reply.fixedText).joinToString("\n\n")
+
+/** In the profile of a child this phone keeps what the server keeps, and no more. Null: nothing of the turn. */
+internal suspend fun keptReply(reply: CoachServerService.Reply): String? = when {
+    reply.messageId == null -> null
+    reply.fixedIsUnsaved -> reply.text.ifEmpty { null }?.let { filteredReply(it) }
+    else -> shownReply(reply)
+}
 
 internal fun CoachConversationStore.upsertStreamingAssistant(text: String, isFirstPartial: Boolean) {
     val last = chat.lastOrNull()

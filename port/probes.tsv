@@ -372,3 +372,4 @@ unasked	*	/api/settings/telegram/test	transferred without a recorded flow; its m
 unasked	*	/api/settings/webhook	transferred without a recorded flow; its method, query and body are still to be compared
 unasked	*	/api/settings/webhook/test	transferred without a recorded flow; its method, query and body are still to be compared
 unasked	*	/api/settings/global-services	transferred without a recorded flow; its method, query and body are still to be compared
+unseen	med-supply-used-up	the rest of the screen	the pack is put back by the walk and no longer used up the second time; MedicationSupplyFlowTest puts it back

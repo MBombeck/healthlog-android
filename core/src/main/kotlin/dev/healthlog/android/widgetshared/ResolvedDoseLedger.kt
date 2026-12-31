@@ -18,7 +18,8 @@ import kotlinx.serialization.encodeToString
 /**
  * The doses that are settled, as this device learned them: by its own write,
  * or by a push. The card, the reminders and the widget read it. An entry older
- * than a day and a half goes with the next write.
+ * than a day and a half goes with the next write, unless its own write still waits:
+ * a phone can be without a connection for days.
  *
  * [listAsOf] is the server's moment of the newest list the app applied. What
  * the server recorded before it is in that list already.
@@ -42,7 +43,7 @@ class ResolvedDoseLedger(private val url: File?) {
     fun record(dose: ResolvedDose, now: Instant = HLClock.now()): RecordOutcome {
         var outcome: RecordOutcome = RecordOutcome.Recorded
         mutate { before ->
-            val stored = before.copy(entries = before.entries.filter { now.timeIntervalSince(it.recordedAt) <= maxAge })
+            val stored = before.copy(entries = before.entries.filter { (it.isAwaitingUpload && !it.isReopened) || now.timeIntervalSince(it.recordedAt) <= maxAge })
             val sameSlot = { entry: ResolvedDose -> entry.isSameSlot(medicationId = dose.medicationId, slotAt = dose.slotAt) }
             val asOf = dose.asOf
             if (asOf != null) {
@@ -63,8 +64,8 @@ class ResolvedDoseLedger(private val url: File?) {
                 stored.entries.filterNot { sameSlot(it) && !it.isAwaitingUpload }
             } else {
                 stored.entries.filterNot { entry ->
-                    if (entry.isReopened) return@filterNot sameSlot(entry)
-                    entry.medicationId == dose.medicationId && abs(entry.slotAt.timeIntervalSince(dose.slotAt)) < 1
+                    if (entry.isReopened) return@filterNot !dose.isExtra && sameSlot(entry)
+                    entry.medicationId == dose.medicationId && entry.isExtra == dose.isExtra && abs(entry.slotAt.timeIntervalSince(dose.slotAt)) < 1
                 }
             }
             stored.copy(entries = remaining + dose)
@@ -105,8 +106,15 @@ class ResolvedDoseLedger(private val url: File?) {
         stored.copy(entries = stored.entries.filterNot { !it.isReopened && it.isSameSlot(medicationId = medicationId, slotAt = slotAt) })
     }
 
-    /** The settled doses, never a slot that is open again. */
-    fun read(): List<ResolvedDose> = stored().entries.filter { !it.isReopened }
+    /** The settled doses, never a slot that is open again, and no extra take. */
+    fun read(): List<ResolvedDose> = notes().filter { !it.isExtra }
+
+    /** Every take and skip, on a slot or not: for who asks what became of a write. */
+    fun notes(): List<ResolvedDose> = stored().entries.filter { !it.isReopened }
+
+    /** The takes without a slot that a list from [recordedAfter] does not know yet. */
+    fun extraTakes(recordedAfter: Instant?, listAsOf: Instant? = null): List<ResolvedDose> =
+        notes().filter { it.isExtra && it.speaks(after = recordedAfter, listAsOf = listAsOf) }
 
     /** The slots a push reported open again. */
     fun reopenings(): List<ResolvedDose> = stored().entries.filter { it.isReopened }

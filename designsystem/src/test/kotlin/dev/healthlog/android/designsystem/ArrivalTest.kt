@@ -211,4 +211,21 @@ class ArrivalTest(private val variant: CaptureVariant) : ScreenCapture(variant) 
             }
         }
     }
+
+    @Test
+    fun `the rows below one that goes glide up`() {
+        var rows by mutableStateOf(listOf("a", "b", "c"))
+        capture("motion-rows", before = {
+            frameByFrame {
+                val from = bounds("c").top
+                runOnUiThread { rows = listOf("a", "c") }
+                val seen = record(30) { bounds("c").top }
+                assertTrue("it glides: $seen", seen.distinct().size >= 5 && seen.zipWithNext().all { (a, b) -> b <= a + 0.5f })
+                assertTrue("by one row: from $from to ${seen.last()}", from - seen.last() > 100)
+            }
+        }) {
+            view = LocalView.current
+            HLFormList(rows, key = { it }) { Text(it, Modifier.testTag(it)) }
+        }
+    }
 }

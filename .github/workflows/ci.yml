@@ -180,7 +180,7 @@ jobs:
           tools/ci/all.sh <<'CHECKS'
           python3 port/accepted.py check $PARTLY
           python3 port/treediff.py check
-          python3 port/probes.py check
+          python3 port/probes.py check $PARTLY
           CHECKS
 
       # Without the source they would call every exception superfluous. The fetch has failed the job already.

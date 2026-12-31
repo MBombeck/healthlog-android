@@ -1,6 +1,7 @@
 package dev.healthlog.android.designsystem
 
 import android.content.res.Resources
+import android.graphics.Bitmap
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Spacer
@@ -10,8 +11,12 @@ import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.drawBehind
+import androidx.compose.ui.geometry.Size
+import androidx.compose.ui.graphics.Canvas
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.Path
+import androidx.compose.ui.graphics.asImageBitmap
+import androidx.compose.ui.graphics.drawscope.CanvasDrawScope
 import androidx.compose.ui.graphics.drawscope.DrawScope
 import androidx.compose.ui.graphics.drawscope.withTransform
 import androidx.compose.ui.graphics.vector.PathParser
@@ -24,8 +29,11 @@ import androidx.compose.ui.layout.MeasureResult
 import androidx.compose.ui.layout.MeasureScope
 import androidx.compose.ui.platform.LocalResources
 import androidx.compose.ui.unit.Constraints
+import androidx.compose.ui.unit.Density
 import androidx.compose.ui.unit.Dp
+import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
+import androidx.core.graphics.createBitmap
 import dev.healthlog.android.services.HLLog
 import java.util.concurrent.ConcurrentHashMap
 import kotlin.math.min
@@ -67,6 +75,18 @@ fun ResizableImage(systemName: String, modifier: Modifier = Modifier, foreground
     val resources = LocalResources.current
     val symbol = remember(systemName) { HLSymbols.find(resources, systemName, Font.Weight.regular) } ?: return
     Spacer(modifier.drawBehind { draw(symbol, min(size.width / symbol.width, size.height / symbol.height).toDp(), foregroundStyle) })
+}
+
+/** The drawing as a picture for the system, which draws outside of the app: a square of [side] pixels, the symbol as large as [share] of it. */
+fun symbolBitmap(resources: Resources, systemName: String, side: Int, share: Float, ink: Color, ground: Color): Bitmap {
+    val bitmap = createBitmap(side, side)
+    val symbol = HLSymbols.find(resources, systemName, Font.Weight.regular) ?: return bitmap
+    val points = side * share / maxOf(symbol.width, symbol.height)
+    CanvasDrawScope().draw(Density(1f), LayoutDirection.Ltr, Canvas(bitmap.asImageBitmap()), Size(side.toFloat(), side.toFloat())) {
+        drawRect(ground)
+        draw(symbol, points.toDp(), ink)
+    }
+    return bitmap
 }
 
 private class SymbolMeasurePolicy(private val symbol: HLSymbol, private val size: Dp) : MeasurePolicy {

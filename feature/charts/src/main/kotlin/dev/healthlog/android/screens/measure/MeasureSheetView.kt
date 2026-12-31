@@ -101,6 +101,10 @@ object MeasureSheetView {
     internal const val recentKindsKey = "measure.recentKinds"
     internal const val recentKindLimit = 5
 
+    /** What was logged last on this phone, and the blood pressure before the first time. */
+    fun lastKind(defaults: UserDefaults): MetricKind =
+        defaults.string(forKey = lastKindKey)?.let { MetricKind.entries.fromRawValue(it) }?.takeIf { it in supportedKinds } ?: MetricKind.bloodPressure
+
     /** The example in the unit that is typed. */
     internal fun placeholder(kind: MetricKind, units: UnitPreferences): String {
         val transform = units.transform(kind)
@@ -122,8 +126,7 @@ class MeasureSheetState(
     initialKind: MetricKind? = null,
 ) {
     var kind by mutableStateOf(
-        listOf(initialKind, defaults.string(forKey = MeasureSheetView.lastKindKey)?.let { MetricKind.entries.fromRawValue(it) })
-            .firstOrNull { it in MeasureSheetView.supportedKinds } ?: MetricKind.bloodPressure,
+        initialKind?.takeIf { it in MeasureSheetView.supportedKinds } ?: MeasureSheetView.lastKind(defaults),
     )
     var systolic by mutableStateOf("")
     var diastolic by mutableStateOf("")

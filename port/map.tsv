@@ -90,7 +90,7 @@ HealthLog/App/HitchProbe.swift	bddf62490089cd10	1.8.0		dropped	app		a measuremen
 HealthLog/App/InheritedSessionRevoker.swift	f5f95f68789561b6	1.8.0		dropped	app		the Keychain of iOS outlives the app; Android removes everything with it
 HealthLog/App/ModuleOffBanner.swift	bfebce7809cdb42a	1.8.0		deferred	app		the notice an area that is off leaves on the first page; its rule is AppRouter+ModuleOff, the banner comes with the page
 HealthLog/App/PrivacyCoverView.swift	c8e291a114a79e7d	1.8.0	app/src/main/kotlin/dev/healthlog/android/app/MainActivity.kt	adapter	app		the system leaves the picture out of the overview, so there is no page to draw
-HealthLog/App/QuickActions.swift	6ab9c90574fea673	1.8.0		deferred	app		shortcuts of the launcher are their own package
+HealthLog/App/QuickActions.swift	6ab9c90574fea673	1.8.0	app/src/main/kotlin/dev/healthlog/android/app/QuickActions.kt	ported	app		
 HealthLog/App/ReviewPromptHost.swift	ec9704d663a5dac1	1.8.0		deferred	app		the store is its own package
 HealthLog/App/RootPrivacyShield.swift	d8ce27c57d4f168a	1.8.0	app/src/main/kotlin/dev/healthlog/android/app/RootPrivacyShield.kt,app/src/main/kotlin/dev/healthlog/android/app/AppLock.kt,app/src/main/kotlin/dev/healthlog/android/app/MainActivity.kt	ported	app	app-lock	
 HealthLog/App/RootView+DisclaimerGate.swift	97f85a210348770e	1.8.0	app/src/main/kotlin/dev/healthlog/android/app/RootView.kt	adapter	app		part of RootView.kt

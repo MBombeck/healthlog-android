@@ -91,7 +91,7 @@ class CoachConversationStore(
         val kept = persistence.fetch(userID = userID)
         if (chat.isNotEmpty() || userIDProvider() != userID) return
         chat = kept.map { CoachChatEntry(role = it.role, content = it.text) }
-        serverConversationID = if (kept.isEmpty()) null else conversationIDDefaults.string(forKey = conversationIDKey(userID))
+        serverConversationID = if (kept.isEmpty()) null else conversationIDDefaults.string(forKey = conversationIDKey(userID))?.ifEmpty { null }
     }
 
     fun cancelInFlightTurn() {
@@ -144,7 +144,7 @@ class CoachConversationStore(
         try {
             val reply = respondOnServer(userText = userText, conversationID = prior, scope = if (prior == null) launchScope?.wireScope else null, render = render)
             val replyText = filteredReply(reply.text)
-            serverConversationID = reply.conversationId ?: prior
+            serverConversationID = reply.conversationId?.ifEmpty { null } ?: prior
             rememberConversationID(serverConversationID)
             upsertStreamingAssistant(replyText, isFirstPartial = !render.didAppend)
             render.markAppended()

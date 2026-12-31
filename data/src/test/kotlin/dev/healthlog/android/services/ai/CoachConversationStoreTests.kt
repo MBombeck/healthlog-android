@@ -95,6 +95,32 @@ class CoachConversationStoreTests : StoreTest() {
         assertEquals("the second turn goes to the same conversation", listOf(null, "c1"), sent().map { it["conversationId"]?.jsonPrimitive?.content })
     }
 
+    /** The answer to a crisis is kept in no thread. An empty id sent back is refused with a 422. */
+    @Test
+    fun `an answer without a conversation leaves the thread as it is`() = onMain {
+        val store = store(kept())
+        for (none in listOf("""{"type":"done"}""", done(conversation = ""))) {
+            answers(token("Please talk to someone."), none)
+            store.send("one")
+            assertNull(defaults.string(forKey = CoachConversationStore.conversationIDKey(user)))
+        }
+        answers(token("Calm."), done())
+        store.send("two")
+        for (none in listOf("""{"type":"done"}""", done(conversation = ""))) {
+            answers(token("Please talk to someone."), none)
+            store.send("three")
+            assertEquals("c1", defaults.string(forKey = CoachConversationStore.conversationIDKey(user)))
+        }
+        store.send("four")
+        assertEquals(listOf(null, null, null, "c1", "c1", "c1"), sent().map { it["conversationId"]?.jsonPrimitive?.content })
+
+        defaults.set("", forKey = CoachConversationStore.conversationIDKey(user))
+        val again = store(kept())
+        again.hydrate()
+        again.send("five")
+        assertNull("an empty id of an earlier version", sent().last()["conversationId"])
+    }
+
     @Test
     fun `nothing is sent for nothing, and no more than the server takes`() = onMain {
         answers(token("x"), done())

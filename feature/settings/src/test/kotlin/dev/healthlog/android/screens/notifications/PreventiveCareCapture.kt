@@ -52,6 +52,12 @@ class PreventiveCareCapture(private val variant: CaptureVariant) : ScreenCapture
         waitForIdle()
     }
 
+    /** The next visit stands above the cards and comes with an answer of its own. A tap at that moment hits what has moved under it. */
+    private fun ComposeContentTestRule.openDetail(id: String) {
+        waitForTag("visit.next")
+        tap("vorsorge.card.openDetail.$id")
+    }
+
     /** Stands in the bar, which does not scroll. */
     private fun ComposeContentTestRule.openForm() {
         onNodeWithTag("MeasurementRemindersScreen.create").performClick()
@@ -100,13 +106,13 @@ class PreventiveCareCapture(private val variant: CaptureVariant) : ScreenCapture
 
     @Test
     fun detailHistory() = page("checkups-detail-history") {
-        tap("vorsorge.card.openDetail.teeth")
+        openDetail("teeth")
         waitForTag("vorsorge.detail.history")
         onNodeWithTag("vorsorge.detail.history").performScrollTo()
     }.discard()
 
     private fun detail(id: String) = page("checkups-detail-$id") {
-        tap("vorsorge.card.openDetail.$id")
+        openDetail("$id")
         waitForTag("vorsorge.detail.skip")
     }.discard()
 
@@ -125,7 +131,7 @@ class PreventiveCareCapture(private val variant: CaptureVariant) : ScreenCapture
     @Test
     fun `marked as done is one write to that check-up and no other`() {
         val (_, world) = page("checkups-done") {
-            tap("vorsorge.card.openDetail.teeth")
+            openDetail("teeth")
             waitForTag("vorsorge.detail.markDone")
             tap("vorsorge.detail.markDone")
         }
@@ -146,7 +152,7 @@ class PreventiveCareCapture(private val variant: CaptureVariant) : ScreenCapture
         try {
             val (_, world) = page("checkups-postpone", answers = answered + inNewYork, moment = Instant.parse("2026-11-30T02:00:00Z")) { world ->
                 world.container.profileTimeZoneBox.update(ZoneId.of("America/New_York"))
-                tap("vorsorge.card.openDetail.teeth")
+                openDetail("teeth")
                 waitForTag("vorsorge.detail.snooze")
                 tap("vorsorge.detail.snooze")
                 tap("vorsorge.detail.snooze.confirm")

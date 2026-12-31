@@ -36,7 +36,6 @@
 32 373 338 161	id=documents.list.row role=button label=Befund Knie, scan-d1.pdf, 12. Nov. 2026, 180 KB actionable=True
 32 551 338 241	id=documents.list.row role=button label=Bericht der Orthopädie mit Verlauf seit dem Frühjahr und Empfehlung zur Physiotherapie, scan-d4.pdf, 2. Okt. 2026, 180 KB actionable=True
 32 808 338 100	id=documents.list.row role=button label=scan-d6.pdf, 1. Mai 2024, 180 KB actionable=True
-16 854 370 44	id=documents.trash.link role=button label=Zuletzt gelöscht (2) actionable=True
 16 736 370 32	role=staticText label=1 ausgewählt
 126 768 64 64	id=documents.bulk.setKind role=button label=Typ ändern actionable=True
 198 768 64 64	id=documents.bulk.linkCondition role=button label=Erkrankung verknüpfen actionable=True

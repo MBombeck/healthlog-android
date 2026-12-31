@@ -29,7 +29,7 @@
 16 1066 370 48	id=mentalHealth.intro.continue role=button label=Weiter actionable=True
 16 1138 370 61	role=staticText label=Quelle und Lizenz im Original: Erfundene Angabe des Servers
 16 1198 105 37	id=sources.mentalHealth.PHQ9 role=button label=Quellen und Methode actionable=True
-126 74 150 20	role=staticText label=PHQ-9 (Stimmung) heading=True
+104 71 194 27	role=staticText label=PHQ-9 (Stimmung) heading=True
 16 62 44 44	id=mentalHealth.abort role=button label=Abbrechen actionable=True
 16 128 370 68	text=Depressions-Screening, 9 Fragen lines=2
 32 236 338 68	text=Die Fragen stehen im geprüften Originalwortlaut. lines=2
@@ -39,7 +39,7 @@
 158 1072 86 35	text=Weiter lines=1
 16 1138 370 61	text=Quelle und Lizenz im Original: Erfundene Angabe des Servers lines=2
 42 1202 79 29	text=Quellen lines=1
-126 74 150 20	text=PHQ-9 (Stimmung) lines=1
+104 71 194 27	text=PHQ-9 (Stimmung) lines=1
 # germanLight
 16 128 370 467	id=mentalHealth.intro role=other
 16 128 229 18	role=staticText label=Depressions-Screening, 9 Fragen

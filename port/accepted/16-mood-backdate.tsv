@@ -88,7 +88,7 @@
 24 715 354 56	id=mood.face.3 role=button label=OK value=3 von 5 actionable=True
 24 779 354 56	id=mood.face.2 role=button label=Schlecht value=2 von 5 actionable=True
 24 843 354 56	id=mood.face.1 role=button label=Lausig value=1 von 5 actionable=True
-141 465 119 20	role=staticText label=Wie geht's dir? heading=True
+125 462 151 27	role=staticText label=Wie geht's dir? heading=True
 24 453 44 44	id=hl.sheet.close role=button label=Schließen actionable=True
 24 519 243 44	role=button label=November 2026 actionable=True
 290 519 44 44	role=button label=Vorheriger Monat actionable=True
@@ -125,10 +125,10 @@
 24 849 50 40	role=button label=Montag, 30. November actionable=True selected=True
 24 935 86 43	role=button label=Uhrzeit value=10:41 actionable=True
 24 994 354 44	role=button label=Heute actionable=True
-121 465 161 20	role=staticText label=Eintrag rückdatieren heading=True
+98 462 206 27	role=staticText label=Eintrag rückdatieren heading=True
 24 453 44 44	id=hl.sheet.close role=button label=Schließen actionable=True
 79 525 280 32	text=Montag, 30. Nov., 10:41 lines=1
-141 465 119 20	text=Wie geht's dir? lines=1
+125 462 151 27	text=Wie geht's dir? lines=1
 32 524 212 35	text=November 2026 lines=1
 348 617 8 23	text=1 lines=1
 44 665 12 23	text=2 lines=1
@@ -163,7 +163,7 @@
 24 897 89 35	text=Uhrzeit lines=1
 36 939 62 35	text=10:41 lines=1
 182 1000 74 32	text=Heute lines=1
-121 465 161 20	text=Eintrag rückdatieren lines=1
+98 462 206 27	text=Eintrag rückdatieren lines=1
 # germanLight
 24 519 354 44	role=button label=Datum wählen value=Montag, 30. Nov., 10:41 actionable=True
 24 587 61 74	id=mood.face.5 role=button label=Super value=5 von 5 actionable=True

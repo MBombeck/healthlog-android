@@ -10,12 +10,12 @@
 # germanLargestFont
 66 196 269 35	role=staticText label=Noch keine Allergien heading=True
 32 239 338 104	role=staticText label=Erfasse eine Allergie oder Unverträglichkeit, um sie mit deinem Arzt zu teilen.
-165 74 71 20	role=staticText label=Allergien heading=True
+156 71 89 27	role=staticText label=Allergien heading=True
 16 62 44 44	id=BackButton role=button label=Zurück actionable=True
 342 62 44 44	id=allergies.toolbar.add role=button label=Allergie hinzufügen actionable=True
 66 196 269 35	text=Noch keine Allergien lines=1
 32 239 338 104	text=Erfasse eine Allergie oder Unverträglichkeit, um sie mit deinem Arzt zu teilen. lines=3
-165 74 71 20	text=Allergien lines=1
+156 71 89 27	text=Allergien lines=1
 # germanLight
 119 196 164 20	role=staticText label=Noch keine Allergien heading=True
 32 224 338 38	role=staticText label=Erfasse eine Allergie oder Unverträglichkeit, um sie mit deinem Arzt zu teilen.

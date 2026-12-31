@@ -16,12 +16,12 @@
 32 193 338 72	role=staticText label=Noch keine Impfung erfasst heading=True
 32 273 338 104	role=staticText label=Übertrage deinen Impfpass Zeile für Zeile. Datum und Impfstoff genügen.
 41 390 320 48	id=vaccinations.empty.add role=button label=Impfung erfassen actionable=True
-158 74 86 20	role=staticText label=Impfungen heading=True
+146 71 110 27	role=staticText label=Impfungen heading=True
 16 62 44 44	id=BackButton role=button label=Zurück actionable=True
 32 193 338 72	text=Noch keine Impfung erfasst lines=2
 32 273 338 104	text=Übertrage deinen Impfpass Zeile für Zeile. Datum und Impfstoff genügen. lines=3
 106 396 230 35	text=Impfung erfassen lines=1
-158 74 86 20	text=Impfungen lines=1
+146 71 110 27	text=Impfungen lines=1
 # germanLight
 0 0 402 874	id=vaccinations.screen role=other
 16 128 370 207	id=vaccinations.empty role=other

@@ -21,7 +21,7 @@
 32 245 338 253	role=staticText label=Lege unter developer.whoop.com eine WHOOP-Entwickler-App an und füge hier deren Client-ID und Client-Secret ein. Sie werden verschlüsselt auf deinem Server gespeichert, nie auf diesem Telefon.
 44 522 314 35	id=settings.whoop.clientIdField role=textField label=Client-ID actionable=True
 44 593 314 35	id=settings.whoop.clientSecretField role=secureTextField label=Client-Secret actionable=True
-168 74 65 20	role=staticText label=WHOOP heading=True
+159 71 85 27	role=staticText label=WHOOP heading=True
 16 62 44 44	id=BackButton role=button label=Zurück actionable=True
 342 62 44 44	id=settings.whoop.saveCredentialsButton role=button label=Speichern actionable=True
 32 144 79 32	text=Status lines=1
@@ -31,7 +31,7 @@
 44 522 314 35	text=Client-ID lines=1
 44 593 314 35	lines=1
 44 593 314 35	text=Client-Secret lines=1
-168 74 65 20	text=WHOOP lines=1
+159 71 85 27	text=WHOOP lines=1
 # germanLight
 32 145 177 18	role=staticText label=Status heading=True
 233 144 137 22	role=other label=Nicht konfiguriert

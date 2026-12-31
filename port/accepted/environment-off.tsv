@@ -14,12 +14,12 @@
 16 248 370 95	id=environment.attribution role=other
 63 252 275 61	id=environment.attribution.link role=button label=Wetterdaten von Open-Meteo.com actionable=True
 93 315 215 29	role=button label=Lizenz: CC BY 4.0 actionable=True
-171 74 60 20	role=staticText label=Umwelt heading=True
+162 71 78 27	role=staticText label=Umwelt heading=True
 16 62 44 44	id=BackButton role=button label=Zurück actionable=True
 86 144 284 72	text=Diese Funktion ist deaktiviert lines=2
 63 252 349 61	text=Wetterdaten von Open-Meteo.com lines=2
 93 315 194 29	text=Lizenz: CC BY 4.0 lines=1
-171 74 60 20	text=Umwelt lines=1
+162 71 78 27	text=Umwelt lines=1
 # germanLight
 16 128 370 68	role=staticText label=Diese Funktion ist deaktiviert
 16 212 370 35	id=environment.attribution role=other

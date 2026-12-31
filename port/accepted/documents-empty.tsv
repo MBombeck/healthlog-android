@@ -25,7 +25,7 @@
 32 370 338 212	role=staticText label=Bewahre Arztbriefe, Laborbefunde, Bildgebung, Rezepte und Impfnachweise auf: verschlüsselt und durchsuchbar nach Typ, Erkrankung und Jahr.
 41 594 320 77	id=documents.empty.add role=button label=Dokument hinzufügen actionable=True
 16 731 370 44	id=documents.trash.link role=button label=Zuletzt gelöscht (2) actionable=True
-155 74 91 20	role=staticText label=Dokumente heading=True
+142 71 117 27	role=staticText label=Dokumente heading=True
 16 62 44 44	id=BackButton role=button label=Zurück actionable=True
 298 62 44 44	id=documents.toolbar.filter role=button label=Dokumente filtern actionable=True
 342 62 44 44	id=documents.toolbar.upload role=button label=Hochladen actionable=True
@@ -37,7 +37,7 @@
 133 598 136 35	text=Dokument lines=1
 127 633 148 35	text=hinzufügen lines=1
 98 737 238 32	text=Zuletzt gelöscht (2) lines=1
-155 74 91 20	text=Dokumente lines=1
+142 71 117 27	text=Dokumente lines=1
 # germanLight
 0 0 402 874	id=documents.screen role=other
 0 0 402 874	id=documents.list role=other

@@ -24,7 +24,7 @@
 16 382 95 29	role=staticText label=Passwort
 28 427 346 35	role=secureTextField label=Passwort actionable=True
 16 485 370 48	role=button label=Mit Passwort bestätigen actionable=True
-148 90 106 20	role=staticText label=Umbenennen heading=True
+133 87 136 27	role=staticText label=Umbenennen heading=True
 16 78 44 44	id=hl.sheet.close role=button label=Schließen actionable=True
 28 156 346 35	text=Blue key lines=1
 16 219 218 29	text=6-stelliger App-Code lines=1
@@ -33,7 +33,7 @@
 16 382 95 29	text=Passwort lines=1
 28 427 346 35	lines=1
 42 492 318 35	text=Mit Passwort bestätigen lines=1
-148 90 106 20	text=Umbenennen lines=1
+133 87 136 27	text=Umbenennen lines=1
 # germanLight
 28 156 346 20	role=textField label=Umbenennen value=Blue key actionable=True
 16 204 118 14	role=staticText label=6-stelliger App-Code

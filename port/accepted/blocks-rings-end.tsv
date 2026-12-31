@@ -60,7 +60,7 @@
 239 757 24 24	role=other value=60 Prozent
 275 725 88 88	role=other label=Einnahmen heute value=11/11
 16 845 238 29	id=blocks.end role=staticText label=Ende der Bausteinseite
-178 74 45 20	role=staticText label=Ringe heading=True
+172 71 58 27	role=staticText label=Ringe heading=True
 16 62 44 44	id=BackButton role=button label=Zurück actionable=True
 16 75 370 30	text=Ring ohne Wort lines=1
 126 159 39 35	text=72 lines=1
@@ -81,7 +81,7 @@
 285 741 68 27	text=11/11 lines=1
 290 769 59 29	text=heute lines=1
 16 845 238 29	text=Ende der Bausteinseite lines=1
-178 74 45 20	text=Ringe lines=1
+172 71 58 27	text=Ringe lines=1
 # germanLight
 0 0 402 874	id=blocks.ready role=other
 16 136 370 15	role=staticText label=Ring ohne Wort heading=True

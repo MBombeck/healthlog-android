@@ -66,7 +66,7 @@
 48 650 322 133	role=button label=Schub im Herbst, Chronisch. Seit 2. Okt. 2026 actionable=True actions=['Löschen', 'Bearbeiten']
 16 815 370 30	role=staticText label=Abgeschlossen heading=True
 32 861 338 166	role=button label=Knöchel verstaucht, Verletzung. 1. Juni 2026 bis 20. Juni 2026 actionable=True actions=['Löschen', 'Bearbeiten']
-163 74 77 20	role=staticText label=Krankheit heading=True
+152 71 98 27	role=staticText label=Krankheit heading=True
 16 62 44 44	id=BackButton role=button label=Zurück actionable=True
 298 62 44 44	id=illness.toolbar.more role=button label=Mehr actionable=True
 342 62 44 44	id=illness.toolbar.add role=button label=Neue Episode actionable=True
@@ -83,7 +83,7 @@
 32 589 338 32	role=switch label=Episode ist beendet value=0 actionable=True
 16 660 370 30	role=staticText label=Notiz heading=True
 32 705 338 72	role=textField label=Optionale Notiz actionable=True
-146 90 110 20	role=staticText label=Neue Episode heading=True
+131 87 139 27	role=staticText label=Neue Episode heading=True
 16 78 44 44	id=hl.sheet.close role=button label=Abbrechen actionable=True
 342 78 44 44	id=hl.sheet.confirm role=button label=Hinzufügen actionable=True
 32 136 269 68	text=Abgeschlossene anzeigen lines=2
@@ -101,7 +101,7 @@
 32 899 232 32	text=Knöchel verstaucht lines=1
 32 934 338 61	text=Verletzung, 1. Juni 2026 bis 20. Juni 2026 lines=2
 32 998 50 29	text=Akut lines=1
-163 74 77 20	text=Krankheit lines=1
+152 71 98 27	text=Krankheit lines=1
 16 152 370 30	text=Allgemein lines=1
 32 202 338 35	lines=1
 32 202 338 35	text=Bezeichnung lines=1
@@ -117,7 +117,7 @@
 16 660 370 30	text=Notiz lines=1
 32 705 338 72	lines=1
 32 724 338 35	text=Optionale Notiz lines=1
-146 90 110 20	text=Neue Episode lines=1
+131 87 139 27	text=Neue Episode lines=1
 # germanLight
 32 144 338 28	id=illness.journal.showResolvedToggle role=switch label=Abgeschlossene anzeigen value=1 actionable=True
 16 212 370 15	role=staticText label=Aktiv heading=True

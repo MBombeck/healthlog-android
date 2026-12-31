@@ -30,7 +30,7 @@
 32 511 338 34	id=connection.testResult role=staticText label=Verbindung ok
 32 557 338 48	id=integration.disconnect.button role=button label=Verbindung trennen actionable=True
 16 637 370 44	id=connection.advanced role=button label=Erweitert value=Eingeklappt actionable=True
-175 74 51 20	role=staticText label=Strava heading=True
+168 71 66 27	role=staticText label=Strava heading=True
 16 62 44 44	id=BackButton role=button label=Zurück actionable=True
 32 144 79 32	text=Status lines=1
 70 188 120 29	text=Verbunden lines=1
@@ -41,7 +41,7 @@
 78 512 292 32	text=Verbindung ok lines=1
 71 563 260 35	text=Verbindung trennen lines=1
 129 643 112 32	text=Erweitert lines=1
-175 74 51 20	text=Strava lines=1
+168 71 66 27	text=Strava lines=1
 # germanLight
 32 145 216 18	role=staticText label=Status heading=True
 272 144 98 22	role=other label=Verbunden

@@ -50,6 +50,8 @@ import dev.healthlog.android.models.Glp1Plateau
 import dev.healthlog.android.models.IntakeStatus
 import dev.healthlog.android.models.Medication
 import dev.healthlog.android.models.RelatedLink
+import dev.healthlog.android.models.ServerFeatureKey
+import dev.healthlog.android.models.ServerFeatureKeys
 import dev.healthlog.android.models.canManageMedications
 import dev.healthlog.android.repositories.glp1Plateau
 import dev.healthlog.android.repositories.setEfficacyTarget
@@ -99,6 +101,7 @@ class MedicationDetailScreenState(medication: Medication, internal val container
     /** What the editor is open with; "Change dose" opens it at the packaging. */
     internal var editing: MedicationEditRequest? by mutableStateOf(null)
     internal var supplyEditor: MedicationSupplyEditorSheet.Target? by mutableStateOf(null)
+    internal var editsMinimumStock by mutableStateOf(false)
     internal var showEndConfirm by mutableStateOf(false)
 
     /** The form for a dose hours ahead, which no tap books by itself. */
@@ -138,7 +141,11 @@ class MedicationDetailScreenState(medication: Medication, internal val container
     /** One supply write. The editor closes unless the server refused it. */
     internal suspend fun closeSupplyEditor(after: suspend () -> Unit): HLError? {
         val error = MedicationSupplyEditorSheet.writeOutcome(after)
-        if (error == null) supplyEditor = null
+        if (error == null) {
+            supplyEditor = null
+            // How many doses are left, and whether they are enough, stands with the medication.
+            Task { refreshMedication() }
+        }
         return error
     }
 
@@ -252,6 +259,7 @@ fun MedicationDetailScreen(
             onDelete = { state.closeSupplyEditor { store.deleteContainer(itemID) } },
         )
     }
+    Sheet(state.editsMinimumStock, { state.editsMinimumStock = false }) { MedicationMinimumStockSheet(state.store.medication.minimumStockDoses, state::saveMinimumStock) }
 }
 
 /** In the order of every page with a value: the thing itself, how it goes, the history, then supply, notes and links. */
@@ -347,6 +355,7 @@ private fun Sections(state: MedicationDetailScreenState, isHistoryExpanded: Bool
             ),
             onEdit = { state.supplyEditor = MedicationSupplyEditorSheet.Target(it) },
             onRegister = { state.supplyEditor = MedicationSupplyEditorSheet.Target() },
+            onEditMinimum = if (ServerFeatureKeys.isOpen(ServerFeatureKey.minimumStock)) ({ state.editsMinimumStock = true }) else null,
         )
     }
     store.details?.inventory?.let { InventorySection(it) }

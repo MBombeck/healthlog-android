@@ -2101,7 +2101,7 @@
     <string name="clinicalsignals_labs_dismiss">Ausblenden</string>
     <string name="clinicalsignals_labs_previous">vorher</string>
     <string name="clinicalsignals_labs_since">Aktuell %1$s vs. %2$s</string>
-    <string name="clinicalsignals_labs_title">Was sich seit deinem letzten Befund geändert hat</string>
+    <string name="clinicalsignals_labs_title">Änderungen seit dem letzten Befund</string>
     <string name="t_cm_b503">cm</string>
     <string name="coach_aigeneratednote">KI-generiert, kein medizinischer Rat. Antworten können falsch sein.</string>
     <string name="coach_bubble_prefix">"Coach: "</string>
@@ -4852,6 +4852,7 @@
     <string name="med_inventory_editor_firstuse_clear_cta">Als ungeöffnet markieren</string>
     <string name="med_inventory_editor_firstuse_cta">Als geöffnet markieren</string>
     <string name="med_inventory_editor_lifecycle_label">Zustand</string>
+    <string name="med_inventory_editor_notusedup_cta">Als nicht aufgebraucht markieren</string>
     <string name="med_inventory_editor_title_add">Bestand hinzufügen</string>
     <string name="med_inventory_editor_title_edit">Bestand korrigieren</string>
     <string name="med_inventory_editor_type_label">Behälter</string>
@@ -4862,6 +4863,10 @@
     <string name="med_inventory_expiry_rule_firstuseclock">Pen und Ampulle verfallen am aufgedruckten Datum oder 30 Tage nach dem Anbruch, je nachdem, was zuerst eintritt.</string>
     <string name="med_inventory_expiry_rule_printedonly">Dieser Behälter verfällt ausschließlich am aufgedruckten Datum.</string>
     <string name="med_inventory_item_doses">%1$s/%2$s Dosen</string>
+    <string name="med_inventory_minimum_below">Zeit zum Nachfüllen</string>
+    <string name="med_inventory_minimum_label">Mindestmenge (Dosen)</string>
+    <string name="med_inventory_minimum_none">Keine Mindestmenge festgelegt</string>
+    <string name="med_inventory_minimum_title">Mindestmenge</string>
     <string name="med_inventory_register_cta">Hinzufügen</string>
     <plurals name="med_inventory_runway"><item quantity="one">Reicht noch ≈ %1$s Tag</item><item quantity="other">Reicht noch ≈ %1$s Tage</item></plurals>
     <string name="med_inventory_section_header">Bestand</string>
@@ -4992,6 +4997,7 @@
     <string name="med_schedule_deliveryform_injection">Injektion</string>
     <string name="med_schedule_deliveryform_oral">Oral</string>
     <string name="med_schedule_deliveryform_other">Sonstiges</string>
+    <string name="med_schedule_deliveryform_topical">Auf die Haut</string>
     <string name="med_schedule_dose_window">Einnahmefenster %1$s bis %2$s</string>
     <string name="med_schedule_nextdose_label">Nächste Einnahme</string>
     <string name="med_schedule_row_fallbacklabel">Zeitplan %1$s</string>
@@ -5141,6 +5147,8 @@
     <string name="medications_course_ended_badge">Beendet</string>
     <string name="t_medications_course_upcoming_badge_20cb">Beginnt am %1$s</string>
     <string name="medications_deeplink_notfound_reason">Es wurde vielleicht archiviert oder gelöscht.</string>
+    <string name="medications_dose_unit_applications_one">Anwendung</string>
+    <string name="medications_dose_unit_applications_other">Anwendungen</string>
     <string name="medications_dose_unit_capsules_one">Kapsel</string>
     <string name="medications_dose_unit_capsules_other">Kapseln</string>
     <string name="medications_dose_unit_drops_one">Tropfen</string>
@@ -7812,6 +7820,8 @@
     <string name="vaccinations_site_right_thigh">Rechter Oberschenkel</string>
     <string name="vaccinations_title">Impfungen</string>
     <string name="vaccinations_unnamed">Impfung</string>
+    <string name="vaccinations_view_bydate">Nach Datum</string>
+    <string name="vaccinations_view_byvaccine">Nach Impfstoff</string>
     <string name="visit_form_createtitle">Termin erfassen</string>
     <string name="visit_form_date">Datum und Uhrzeit</string>
     <string name="visit_form_edittitle">Termin bearbeiten</string>

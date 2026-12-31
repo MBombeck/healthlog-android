@@ -348,7 +348,7 @@ private fun AddMedicationSheetState.advancedRows(repo: MedicationsRepository) {
     MedicationCategoryPicker(category, { category = it }, categories, repo)
     HLFormPicker(stringResource(R.string.t_class_4f3a), treatmentClass, { treatmentClass = it }, MedicationTreatmentClassOption.entries) { it.displayName }
     HLFormPicker(
-        stringResource(R.string.med_schedule_advanced_deliveryform_label), deliveryForm, { deliveryForm = it }, MedicationDeliveryFormOption.entries,
+        stringResource(R.string.med_schedule_advanced_deliveryform_label), deliveryForm, { deliveryForm = it }, MedicationDeliveryFormOption.offered(stored = deliveryForm),
     ) { it.labelKey }
     InjectionSiteTrackingSection(
         isInjection = deliveryForm == MedicationDeliveryFormOption.injection,

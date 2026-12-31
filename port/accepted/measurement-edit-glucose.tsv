@@ -44,7 +44,7 @@
 235 566 95 43	role=button label=07:20 actionable=True
 16 640 370 30	role=staticText label=Notiz heading=True
 32 686 338 72	id=edit-measurement.note role=textField label=Optional actionable=True
-158 90 87 20	role=staticText label=Bearbeiten heading=True
+146 87 111 27	role=staticText label=Bearbeiten heading=True
 16 78 44 44	id=hl.sheet.close role=button label=Abbrechen actionable=True
 342 78 44 44	id=hl.sheet.confirm role=button label=Speichern actionable=True
 16 152 370 30	text=Wert lines=1
@@ -61,7 +61,7 @@
 16 640 370 30	text=Notiz lines=1
 32 686 338 72	lines=1
 32 705 338 35	text=Optional lines=1
-158 90 87 20	text=Bearbeiten lines=1
+146 87 111 27	text=Bearbeiten lines=1
 # germanLight
 16 152 370 15	role=staticText label=Wert heading=True
 44 212 265 33	id=edit-measurement.scalar.field role=textField label=Blutzucker, mg/dL value=97 actionable=True

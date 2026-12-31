@@ -53,5 +53,5 @@ object DashboardEmptyTilePolicy {
     }
 
     /** The mark `DashboardStore.placeholder` writes. A tile of the server never has it. */
-    internal fun isSynthPlaceholder(metric: DashboardMetric): Boolean = metric.id.startsWith("synth-")
+    fun isSynthPlaceholder(metric: DashboardMetric): Boolean = metric.id.startsWith("synth-")
 }

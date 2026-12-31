@@ -121,7 +121,7 @@
 32 1413 338 232	id=life.screening.lung_ldct role=staticText label=Lungenkrebs-Früherkennung mit Niedrigdosis-CT, Gilt nicht für dich, Weniger als 15 Packungsjahre.
 32 1584 337 61	role=button label=Quelle: G-BA, Beschluss vom 18.06.2025 (Deutschland) actionable=True
 32 1661 338 61	role=staticText label=Nur ein Hinweis; eine Erinnerung legst du bei Bedarf selbst an.
-133 74 137 20	role=staticText label=Lebensumstände heading=True
+113 71 176 27	role=staticText label=Lebensumstände heading=True
 16 62 44 44	id=BackButton role=button label=Zurück actionable=True
 32 -889 248 32	text=Rauchen und Nikotin lines=1
 32 -854 307 61	text=Zuletzt bestätigt am 1. März 2026 lines=2
@@ -163,7 +163,7 @@
 32 1554 312 29	text=Weniger als 15 Packungsjahre. lines=1
 32 1584 317 61	text=Quelle: G-BA, Beschluss vom 18.06.2025 (Deutschland) lines=2
 32 1661 338 61	text=Nur ein Hinweis; eine Erinnerung legst du bei Bedarf selbst an. lines=2
-133 74 137 20	text=Lebensumstände lines=1
+113 71 176 27	text=Lebensumstände lines=1
 # germanLight
 0 0 402 874	id=life.screen role=other
 32 73 338 44	id=life.section.tobacco role=other

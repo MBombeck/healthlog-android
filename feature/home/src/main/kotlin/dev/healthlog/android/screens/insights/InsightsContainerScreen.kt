@@ -156,7 +156,9 @@ private fun Follow(model: InsightsPagerModel, pager: PagerState, order: List<Ins
         val source = if (model.pendingDeepLinkJump) InsightsPagerModel.PageSelectionSource.deepLink else InsightsPagerModel.PageSelectionSource.interactive
         model.pendingDeepLinkJump = false
         val target = order.indexOf(model.selection)
-        if (target < 0 || target == pager.currentPage && !pager.isScrollInProgress) return@LaunchedEffect
+        if (target < 0) return@LaunchedEffect
+        // Already there: the jump that led here may have been called off before the capsule could follow.
+        if (target == pager.currentPage && !pager.isScrollInProgress) return@LaunchedEffect indicator.travel()
         val distance = InsightsPagerModel.pageDistance(from = order.getOrElse(pager.currentPage) { model.selection }, to = model.selection, `in` = order)
         onDrive(true)
         try {

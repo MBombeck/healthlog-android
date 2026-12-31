@@ -28,7 +28,11 @@ internal class InsightsOrdering(
 
     /** Every kind the account has a reading of. */
     val liveAvailableKinds: Set<MetricKind>
-        get() = container.bodyData.measurementsStore.let { store -> InsightsContainerScreen.pageKinds(store.availableKinds + store.recent.map { it.kind }) }
+        get() = container.bodyData.measurementsStore.let { store -> InsightsContainerScreen.pageKinds(store.availableKinds + store.recent.map { it.kind } + shownKinds) }
+
+    /** What the start page has a value of. In the first session a tile is tapped before the readings and the counts are here. */
+    private val shownKinds: List<MetricKind>
+        get() = container.overview.dashboardStore.summary?.metrics.orEmpty().filter { it.latestValue != null }.map { it.kind }
 
     /** Without the kinds of a module that is switched off. */
     private val availableKinds: Set<MetricKind>

@@ -75,10 +75,12 @@ class HealthConnectSync private constructor(private val context: Context) : Heal
 
     override fun readiness(): HealthSync.Readiness = when (val readiness = HealthConnectGate.check(context)) {
         Readiness.READY -> HealthSync.Readiness.ready
-        else -> if (HealthConnectGate.storeCanFix(readiness)) HealthSync.Readiness.needsStore else HealthSync.Readiness.unsupported
+        // From Android 14 on it is part of the system, and its update comes from there, see [storePages].
+        Readiness.INSTALL_OR_UPDATE, Readiness.FEATURES_MISSING -> HealthSync.Readiness.needsStore
+        Readiness.UNSUPPORTED -> HealthSync.Readiness.unsupported
     }
 
-    override fun storePages(): List<Intent> = listOf(HealthConnectGate.storeIntent(context), HealthConnectGate.storeWebIntent())
+    override fun storePages(): List<Intent> = HealthConnectGate.updateIntents(context)
 
     override suspend fun isConnected(ownerID: String?): Boolean =
         ownerID != null && defaults.string(forKey = ownerKey) == ownerID && host.appState.pairing()?.server == server()?.toString() && isKeyTaken(host.appState.lastError())
@@ -151,7 +153,7 @@ class HealthConnectSync private constructor(private val context: Context) : Heal
 
     override suspend fun syncNow() = SyncWorker.syncNow(context)
 
-    override suspend fun stop() = SyncWorker.stop(context)
+    override suspend fun stop() = SyncWorker.pauseImport(context)
 
     override suspend fun groups(): List<HealthSync.Group> {
         val status = host.appState.status.first()
@@ -334,6 +336,8 @@ class HealthConnectSync private constructor(private val context: Context) : Heal
         override suspend fun afterRun() {
             DoseReminders.of(context).rearm(ReminderLog.Cause.refresh)
         }
+
+        override fun hearsProblems(): Boolean = notification.isHeard
 
         override fun progressNotification(stop: PendingIntent): Notification = notification.progress(stop)
 

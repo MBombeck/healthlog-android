@@ -38,7 +38,7 @@
 32 627 158 32	role=button label=Ort value=Festgelegt actionable=True
 32 675 338 61	role=staticText label=Von hier aus wird deine Zeit außer Haus gemessen.
 16 768 370 44	id=connection.advanced role=button label=Erweitert value=Eingeklappt actionable=True
-163 74 75 20	role=staticText label=Dawarich heading=True
+153 71 96 27	role=staticText label=Dawarich heading=True
 16 62 44 44	id=BackButton role=button label=Zurück actionable=True
 32 144 79 32	text=Status lines=1
 70 188 120 29	text=Verbunden lines=1
@@ -51,7 +51,7 @@
 32 627 130 32	text=Festgelegt lines=1
 32 675 338 61	text=Von hier aus wird deine Zeit außer Haus gemessen. lines=2
 129 774 112 32	text=Erweitert lines=1
-163 74 75 20	text=Dawarich lines=1
+153 71 96 27	text=Dawarich lines=1
 # germanLight
 32 145 216 18	role=staticText label=Status heading=True
 272 144 98 22	role=other label=Verbunden

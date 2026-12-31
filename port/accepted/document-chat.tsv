@@ -93,7 +93,7 @@
 32 2048 107 32	role=button label=Gehört zu Termin value=Keiner actionable=True
 32 2121 121 32	role=staticText label=Verknüpft heading=True
 32 2173 338 70	id=related.row.medication role=button label=Medikament, Vitamin D3 actionable=True
-150 74 102 20	role=staticText label=Laborbericht heading=True
+136 71 131 27	role=staticText label=Laborbericht heading=True
 16 62 44 44	id=BackButton role=button label=Zurück actionable=True
 298 62 44 44	id=documents.chat.open role=button label=Fragen actionable=True
 342 62 44 44	id=documents.detail.menu role=button label=Mehr actionable=True
@@ -104,7 +104,7 @@
 28 285 322 148	role=other label=Assistent: Das LDL-Cholesterin mit 131 mg/dl. Der Bericht nennt als Grenze 116 mg/dl.
 16 770 370 96	id=documents.chat.composer role=other
 32 782 350 72	id=documents.chat.composer.field role=textField label=Frag etwas zu diesem Dokument … actionable=True
-150 74 102 20	role=staticText label=Laborbericht heading=True
+136 71 131 27	role=staticText label=Laborbericht heading=True
 16 62 44 44	id=hl.sheet.close role=button label=Schließen actionable=True
 16 572 370 35	text=KI-Zusammenfassung lines=1
 32 631 338 248	text=Ein Blutbild mit Fettwerten vom November. Das LDL-Cholesterin liegt über dem Bereich des Labors, die übrigen Werte sind unauffällig. lines=6
@@ -127,11 +127,11 @@
 32 2048 79 32	text=Keiner lines=1
 32 2121 121 32	text=Verknüpft lines=1
 32 2211 133 32	text=Vitamin D3 lines=1
-150 74 102 20	text=Laborbericht lines=1
+136 71 131 27	text=Laborbericht lines=1
 46 126 340 29	text=Nur auf Basis dieses Dokuments lines=1
 32 782 350 72	lines=1
 32 782 350 72	text=Frag etwas zu diesem Dokument … lines=2
-150 74 102 20	text=Laborbericht lines=1
+136 71 131 27	text=Laborbericht lines=1
 # germanLight
 0 0 402 874	id=documents.detail role=other
 16 128 370 420	id=documents.detail.preview.pdf role=other label=Dokumentvorschau

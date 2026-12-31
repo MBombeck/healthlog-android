@@ -12,12 +12,12 @@
 79 203 245 35	role=staticText label=Konnte nicht laden heading=True
 32 246 338 140	role=staticText label=Beim Laden ist etwas schiefgelaufen. Prüfe deine Verbindung und versuche es erneut.
 41 398 320 48	id=async.list.error.retry role=button label=Erneut versuchen actionable=True
-128 90 145 20	role=staticText label=Termin bearbeiten heading=True
+109 87 184 27	role=staticText label=Termin bearbeiten heading=True
 16 78 44 44	id=hl.sheet.close role=button label=Schließen actionable=True
 79 203 245 35	text=Konnte nicht laden lines=1
 32 246 338 140	text=Beim Laden ist etwas schiefgelaufen. Prüfe deine Verbindung und versuche es erneut. lines=4
 105 405 231 35	text=Erneut versuchen lines=1
-128 90 145 20	text=Termin bearbeiten lines=1
+109 87 184 27	text=Termin bearbeiten lines=1
 # germanLight
 127 203 147 20	role=staticText label=Konnte nicht laden heading=True
 32 231 338 38	role=staticText label=Beim Laden ist etwas schiefgelaufen. Prüfe deine Verbindung und versuche es erneut.

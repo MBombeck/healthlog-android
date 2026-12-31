@@ -10,12 +10,12 @@
 # germanLargestFont
 32 193 338 72	role=staticText label=Noch keine Familienanamnese heading=True
 32 273 338 104	role=staticText label=Erfasse Erkrankungen in deiner Familie, um sie mit deinem Arzt zu teilen.
-127 74 148 20	role=staticText label=Familienanamnese heading=True
+106 71 189 27	role=staticText label=Familienanamnese heading=True
 16 62 44 44	id=BackButton role=button label=Zurück actionable=True
 342 62 44 44	id=familyHistory.toolbar.add role=button label=Eintrag hinzufügen actionable=True
 32 193 338 72	text=Noch keine Familienanamnese lines=2
 32 273 338 104	text=Erfasse Erkrankungen in deiner Familie, um sie mit deinem Arzt zu teilen. lines=3
-127 74 148 20	text=Familienanamnese lines=1
+106 71 189 27	text=Familienanamnese lines=1
 # germanLight
 81 193 240 20	role=staticText label=Noch keine Familienanamnese heading=True
 32 221 338 38	role=staticText label=Erfasse Erkrankungen in deiner Familie, um sie mit deinem Arzt zu teilen.

@@ -44,7 +44,7 @@
 16 675 370 35	role=staticText label=Ergebnis heading=True
 16 717 370 64	id=visits.detail.outcome role=other
 32 733 338 32	role=staticText label=Ohne Komplikationen.
-142 74 117 20	role=staticText label=Praxis am Park heading=True
+126 71 150 27	role=staticText label=Praxis am Park heading=True
 16 62 44 44	id=BackButton role=button label=Zurück actionable=True
 342 62 44 44	id=visits.detail.menu role=button label=Mehr actionable=True
 32 144 224 32	text=Datum und Uhrzeit lines=1
@@ -63,7 +63,7 @@
 32 602 176 32	text=Stattgefunden lines=1
 16 675 370 35	text=Ergebnis lines=1
 32 733 338 32	text=Ohne Komplikationen. lines=1
-142 74 117 20	text=Praxis am Park lines=1
+126 71 150 27	text=Praxis am Park lines=1
 # germanLight
 0 0 402 874	id=visits.detail role=other
 16 128 370 182	id=visits.detail.facts role=other

@@ -12,12 +12,12 @@
 16 216 370 367	id=customMetrics.empty role=other
 32 275 338 72	role=staticText label=Noch keine eigenen Metriken heading=True
 32 355 338 212	role=staticText label=Lege eine eigene Metrik an, um Werte zu erfassen, die es als Standardtyp nicht gibt, etwa Griffkraft, Trainingsgewicht oder einen persönlichen Score.
-137 74 128 20	role=staticText label=Eigene Metriken heading=True
+119 71 164 27	role=staticText label=Eigene Metriken heading=True
 16 62 44 44	id=BackButton role=button label=Zurück actionable=True
 342 62 44 44	id=customMetric.list.add role=button label=Metrik anlegen actionable=True
 32 275 338 72	text=Noch keine eigenen Metriken lines=2
 32 355 338 212	text=Lege eine eigene Metrik an, um Werte zu erfassen, die es als Standardtyp nicht gibt, etwa Griffkraft, Trainingsgewicht oder einen persönlichen Score. lines=6
-137 74 128 20	text=Eigene Metriken lines=1
+119 71 164 27	text=Eigene Metriken lines=1
 # germanLight
 16 309 370 181	id=customMetrics.empty role=other
 86 368 231 20	role=staticText label=Noch keine eigenen Metriken heading=True

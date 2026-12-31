@@ -64,7 +64,7 @@
 32 678 338 44	id=imaging.documents.upload role=button label=Hochladen actionable=True
 32 738 338 72	id=documents.upload.error role=other label=Fehler: 1 von 3 Dateien hinzugefügt.
 32 826 338 48	id=documents.upload.retry role=button label=Erneut versuchen actionable=True
-122 90 159 20	role=staticText label=Neue Untersuchung heading=True
+100 87 203 27	role=staticText label=Neue Untersuchung heading=True
 16 78 44 44	id=hl.sheet.close role=button label=Abbrechen actionable=True
 342 78 44 44	id=hl.sheet.confirm role=button label=Hinzufügen actionable=True
 32 -203 37 32	text=Art lines=1
@@ -85,7 +85,7 @@
 32 684 129 32	text=Hochladen lines=1
 76 738 294 72	text=1 von 3 Dateien hinzugefügt. lines=2
 105 833 231 35	text=Erneut versuchen lines=1
-122 90 159 20	text=Neue Untersuchung lines=1
+100 87 203 27	text=Neue Untersuchung lines=1
 # germanLight
 0 62 402 812	id=imaging.sheet role=other
 32 88 338 44	id=imaging.field.modality role=other

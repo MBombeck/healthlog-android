@@ -107,6 +107,8 @@ class LabsOCRRepository(
         /** The server takes no larger file. */
         const val maxUploadBytes = 12 * 1024 * 1024
 
+        fun tooLarge() = HLError.Server(413, code = "labs.ocr.fileTooLarge", message = "file too large")
+
         /** Without credentials. */
         fun extractRequest(`for`: Upload): APIRequest<ByteArray> {
             val path = "/api/labs/ocr/extract"
@@ -118,7 +120,7 @@ class LabsOCRRepository(
                 is Upload.Jpeg -> `for`.data to false
                 is Upload.Pdf -> `for`.data to true
             }
-            if (data.size > maxUploadBytes) throw HLError.Server(413, code = "labs.ocr.fileTooLarge", message = "file too large")
+            if (data.size > maxUploadBytes) throw tooLarge()
             val boundary = "HLLabReport-${UUID.randomUUID().toString().uppercase(Locale.ROOT)}"
             val form = MultipartForm(boundary)
             form.file("file", if (isPDF) "report.pdf" else "report.jpg", if (isPDF) "application/pdf" else "image/jpeg", data)

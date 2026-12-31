@@ -34,7 +34,7 @@
 32 359 338 105	role=other label=Schlaf: WHOOP, Apple Health
 32 476 338 147	role=other label=Gewicht: Withings, Apple Health, Manuell
 32 635 338 83	id=settings.sources.priority.edit role=button label=Reihenfolge bearbeiten actionable=True
-135 74 132 20	role=staticText label=Quellen-Priorität heading=True
+117 71 169 27	role=staticText label=Quellen-Priorität heading=True
 16 62 44 44	id=BackButton role=button label=Zurück actionable=True
 32 144 204 32	text=Quellen-Priorität lines=1
 32 201 93 32	text=Schritte lines=1
@@ -57,7 +57,7 @@
 32 589 24 32	text=3. lines=1
 119 589 251 32	text=Manuell lines=1
 32 686 276 32	text=Reihenfolge bearbeiten lines=1
-135 74 132 20	text=Quellen-Priorität lines=1
+117 71 169 27	text=Quellen-Priorität lines=1
 # germanLight
 32 144 338 18	role=staticText label=Quellen-Priorität heading=True
 32 186 338 87	role=other label=Schritte: Apple Health, Withings, Manuell

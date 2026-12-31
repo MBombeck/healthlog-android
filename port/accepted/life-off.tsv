@@ -8,10 +8,10 @@
 # germanLargestFont
 0 0 402 874	id=life.screen role=other
 16 128 370 104	id=life.disabled role=staticText label=Diese Funktion ist deaktiviert
-133 74 137 20	role=staticText label=Lebensumstände heading=True
+113 71 176 27	role=staticText label=Lebensumstände heading=True
 16 62 44 44	id=BackButton role=button label=Zurück actionable=True
 86 144 284 72	text=Diese Funktion ist deaktiviert lines=2
-133 74 137 20	text=Lebensumstände lines=1
+113 71 176 27	text=Lebensumstände lines=1
 # germanLight
 0 0 402 874	id=life.screen role=other
 16 128 370 68	id=life.disabled role=staticText label=Diese Funktion ist deaktiviert

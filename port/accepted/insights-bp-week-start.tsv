@@ -299,7 +299,7 @@
 32 584 92 32	role=staticText label=Abends
 32 621 96 32	role=button label=Abends value=19:00 actionable=True
 32 669 338 64	role=staticText label=Miss morgens vor deinen Tabletten.
-132 90 138 20	role=staticText label=Blutdruck-Woche heading=True
+113 87 177 27	role=staticText label=Blutdruck-Woche heading=True
 16 78 44 44	id=hl.sheet.close role=button label=Abbrechen actionable=True
 342 78 44 44	id=hl.sheet.confirm role=button label=Starten actionable=True
 16 -1707 184 49	text=Blutdruck
@@ -403,8 +403,8 @@
 32 2333 249 29	text=30 Einträge im Zeitraum lines=1
 147 789 79 35	text=Monat lines=1
 16 152 370 30	text=Erster Tag lines=1
-99 212 36 15	text=Heute lines=1
-263 212 46 15	text=Morgen lines=1
+93 210 47 20	text=Heute lines=1
+255 210 61 20	text=Morgen lines=1
 32 258 338 134	text=Miss sieben Tage lang morgens und abends je zweimal. Setz dich vorher fünf Minuten ruhig hin. lines=4
 32 415 265 68	text=Zweimal am Tag erinnern lines=2
 32 500 106 32	text=Morgens lines=1
@@ -412,7 +412,7 @@
 32 584 92 32	text=Abends lines=1
 32 621 68 32	text=19:00 lines=1
 32 669 338 64	text=Miss morgens vor deinen Tabletten. lines=2
-132 90 138 20	text=Blutdruck-Woche lines=1
+113 87 177 27	text=Blutdruck-Woche lines=1
 # germanLight
 16 -585 151 41	id=insights.page.header.title.bloodPressure role=staticText label=Blutdruck heading=True
 342 -585 44 44	id=insights.metric.info.bloodPressure role=button label=Info zu Blutdruck actionable=True

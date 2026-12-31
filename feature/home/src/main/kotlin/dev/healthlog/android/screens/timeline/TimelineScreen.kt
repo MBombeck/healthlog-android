@@ -317,8 +317,7 @@ private fun Loaded(
         Gaps(services, store, openGap)
         return
     }
-    val isUpright = LocalConfiguration.current.orientation != Configuration.ORIENTATION_LANDSCAPE
-    if (showsRotateHint && isUpright) TimelineRotateHint()
+    if (showsRotateHint && density != TimelineDensity.short) TimelineRotateHint()
     TimelineBoardView(content, store, wording, Modifier.testTag("timeline.board").refreshOpacity(store), density = density)
     TimelineSummaryCard(
         store, read, wording,

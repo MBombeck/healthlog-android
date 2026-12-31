@@ -55,7 +55,7 @@
 32 770 338 44	id=imaging.documents.pick role=button label=Dokumente wählen actionable=True
 32 830 338 44	id=imaging.documents.upload role=button label=Hochladen actionable=True
 32 897 236 30	role=other label=Wird hochgeladen…
-122 90 159 20	role=staticText label=Neue Untersuchung heading=True
+100 87 203 27	role=staticText label=Neue Untersuchung heading=True
 16 78 44 44	id=hl.sheet.close role=button label=Abbrechen actionable=True
 342 78 44 44	id=hl.sheet.confirm role=button label=Hinzufügen actionable=True
 32 65 37 32	text=Art lines=1
@@ -73,7 +73,7 @@
 32 776 231 32	text=Dokumente wählen lines=1
 32 836 129 32	text=Hochladen lines=1
 54 897 214 30	text=Wird hochgeladen… lines=1
-122 90 159 20	text=Neue Untersuchung lines=1
+100 87 203 27	text=Neue Untersuchung lines=1
 # germanLight
 0 62 402 812	id=imaging.sheet role=other
 32 152 338 44	id=imaging.field.modality role=other

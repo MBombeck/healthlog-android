@@ -81,7 +81,7 @@
 32 1780 338 44	id=labs.unit.none role=switch label=Keine Einheit value=0 actionable=True
 32 1871 338 35	id=labs.scan.review.referenceLow role=textField label=Referenz unten value=0,85 actionable=True
 32 1952 338 35	id=labs.scan.review.referenceHigh role=textField label=Referenz oben value=1,15 actionable=True
-149 90 104 20	role=staticText label=Werte prüfen heading=True
+134 87 133 27	role=staticText label=Werte prüfen heading=True
 16 78 44 44	id=hl.sheet.close role=button label=Abbrechen actionable=True
 342 78 44 44	id=hl.sheet.confirm role=button label=Speichern actionable=True
 16 152 370 30	text=Bericht lines=1
@@ -101,15 +101,15 @@
 32 1422 338 35	text=INR lines=1
 32 1473 122 32	text=Biomarker lines=1
 32 1509 196 32	text=Keiner (Freitext) lines=1
-84 1572 65 15	text=Numerisch lines=1
-258 1572 56 15	text=Qualitativ lines=1
+73 1570 87 20	text=Numerisch lines=1
+249 1570 74 20	text=Qualitativ lines=1
 32 1648 338 35	text=1,02 lines=1
 32 1730 338 35	lines=1
 32 1730 338 35	text=Einheit lines=1
 32 1786 155 32	text=Keine Einheit lines=1
 32 1871 338 35	text=0,85 lines=1
 32 1952 338 35	text=1,15 lines=1
-149 90 104 20	text=Werte prüfen lines=1
+134 87 133 27	text=Werte prüfen lines=1
 # germanLight
 16 152 370 15	role=staticText label=Bericht heading=True
 32 188 338 34	id=labs.scan.review.batchDate role=other

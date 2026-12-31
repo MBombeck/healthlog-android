@@ -14,14 +14,14 @@
 32 186 338 110	role=staticText label=Noch keine Erkrankung, Verletzung oder Beschwerde heading=True
 32 304 338 104	role=staticText label=Halte fest, wann es anfing, wie es verlief und was geholfen hat.
 41 421 320 48	id=illness.empty.add role=button label=Neue Episode actionable=True
-163 74 77 20	role=staticText label=Krankheit heading=True
+152 71 98 27	role=staticText label=Krankheit heading=True
 16 62 44 44	id=BackButton role=button label=Zurück actionable=True
 298 62 44 44	id=illness.toolbar.more role=button label=Mehr actionable=True
 342 62 44 44	id=illness.toolbar.add role=button label=Neue Episode actionable=True
 32 186 338 110	text=Noch keine Erkrankung, Verletzung oder Beschwerde lines=3
 32 304 338 104	text=Halte fest, wann es anfing, wie es verlief und was geholfen hat. lines=3
 130 427 181 35	text=Neue Episode lines=1
-163 74 77 20	text=Krankheit lines=1
+152 71 98 27	text=Krankheit lines=1
 # germanLight
 32 186 338 42	role=staticText label=Noch keine Erkrankung, Verletzung oder Beschwerde heading=True
 32 237 338 38	role=staticText label=Halte fest, wann es anfing, wie es verlief und was geholfen hat.

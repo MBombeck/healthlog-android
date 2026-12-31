@@ -22,6 +22,11 @@ internal class HealthSyncNotification(private val context: Context) {
         .addAction(Notification.Action.Builder(null as Icon?, localized("Cancel"), stop).build())
         .build()
 
+    /** Whether [show] shows anything: the person can switch off the notifications of the app, or this channel alone. */
+    val isHeard: Boolean
+        get() = notifications.areNotificationsEnabled() &&
+            notifications.getNotificationChannel(NotificationChannels.notices.id)?.importance != NotificationManager.IMPORTANCE_NONE
+
     fun show(problem: HealthSyncProgress.Problem) = notifications.notify(
         tag, problemID,
         Notification.Builder(context, NotificationChannels.notices.id)

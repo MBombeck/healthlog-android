@@ -24,7 +24,7 @@
 32 378 338 48	id=settings.whoop.testButton role=button label=Verbindung testen actionable=True
 32 438 338 48	id=settings.whoop.disconnectButton role=button label=Verbindung trennen actionable=True
 32 498 338 44	id=settings.whoop.removeCredentialsButton role=button label=Zugangsdaten entfernen actionable=True
-168 74 65 20	role=staticText label=WHOOP heading=True
+159 71 85 27	role=staticText label=WHOOP heading=True
 16 62 44 44	id=BackButton role=button label=Zurück actionable=True
 32 144 79 32	text=Status lines=1
 70 188 120 29	text=Verbunden lines=1
@@ -33,7 +33,7 @@
 100 385 241 35	text=Verbindung testen lines=1
 71 445 260 35	text=Verbindung trennen lines=1
 32 504 295 32	text=Zugangsdaten entfernen lines=1
-168 74 65 20	text=WHOOP lines=1
+159 71 85 27	text=WHOOP lines=1
 # germanLight
 32 145 216 18	role=staticText label=Status heading=True
 272 144 98 22	role=other label=Verbunden

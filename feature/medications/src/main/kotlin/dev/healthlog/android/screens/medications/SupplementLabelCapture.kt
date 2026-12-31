@@ -25,21 +25,34 @@ import dev.healthlog.android.designsystem.Text
 import dev.healthlog.android.designsystem.localizedString
 import dev.healthlog.android.repositories.MedicationIngredientsRepository
 import dev.healthlog.android.repositories.SupplementLabelReadFailure
-import dev.healthlog.android.util.tryOrNull
+import dev.healthlog.android.util.FileTooLarge
+import dev.healthlog.android.util.readWithin
 import java.io.File
+import java.io.IOException
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 
 object SupplementLabelCapture {
+    /** The largest picture a phone takes, unpacked by nobody. It is made smaller before it goes out. */
+    private const val maxPhotoBytes = 64L * 1024 * 1024
+
     /** The picture of the camera, in the one folder of the cache another app may be handed. */
     internal fun photoFile(context: Context): File = File(context.cacheDir, "exports").apply { mkdirs() }.resolve("label.jpg")
 
     /** A JPEG of the picture that fits, made away from the main thread; the shot itself is gone afterwards. */
     internal suspend fun jpeg(context: Context, uri: Uri): ByteArray = withContext(Dispatchers.IO) {
         try {
-            val bytes = tryOrNull { context.contentResolver.openInputStream(uri)?.use { it.readBytes() } } ?: throw SupplementLabelReadFailure.unreadable
-            MedicationIngredientsRepository.labelJPEG(bytes)
+            val bytes = try {
+                context.contentResolver.openInputStream(uri)?.readWithin(maxPhotoBytes)
+            } catch (_: FileTooLarge) {
+                throw SupplementLabelReadFailure.fileTooLarge
+            } catch (_: IOException) {
+                null
+            } catch (_: SecurityException) {
+                null
+            }
+            MedicationIngredientsRepository.labelJPEG(bytes?.toByteArray() ?: throw SupplementLabelReadFailure.unreadable)
         } finally {
             photoFile(context).delete()
         }

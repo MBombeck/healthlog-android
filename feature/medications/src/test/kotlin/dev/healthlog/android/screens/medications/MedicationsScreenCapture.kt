@@ -213,6 +213,7 @@ class MedicationsScreenCapture(variant: CaptureVariant) : ScreenCapture(variant)
     fun course() = page("25a-med-course") {
         onNodeWithTag("med.courses.advanced").performScrollTo().performClick()
         waitForTag("med.courses.row.c1")
+        settle()
         onNodeWithTag("med.courses.row.c1").performScrollTo().performClick()
         waitForTag("med.courses.edit.delete")
     }

@@ -14,6 +14,7 @@ import dev.healthlog.android.screens.waitForTag
 import dev.healthlog.android.screens.waitForText
 import dev.healthlog.android.stores.WellbeingRoute
 import dev.healthlog.android.testing.capture.CaptureVariant
+import dev.healthlog.android.testing.capture.settle
 import dev.healthlog.android.util.localized
 import org.junit.Test
 
@@ -112,6 +113,7 @@ class MentalWellbeingCapture(variant: CaptureVariant) : WellbeingCapture(variant
         answer(phq9, List(9) { 1 })
         tap("mentalHealth.submit")
         waitForTag("mentalHealth.result.history")
+        settle()
         onNodeWithTag("mentalHealth.result.history").performScrollTo()
     }
 

@@ -228,6 +228,7 @@ unshown	*	insights.sameTimeBaseline.dayTrack	part of a line read as one; insight
 silent	documents-episode-card	Button documents.episodeCard.row	the capture shows the card alone, the page around it opens the document
 silent	documents-upload	Button documents.upload.*	the camera, the photos and the files are other apps, the capture has a stand-in for them; DocumentIntakeTests asks what comes back
 silent	visit-question-refused	Button visits.questions.refused	the capture has opened its menu already
+silent	checkups-create	Button MeasurementRemindersScreen.create	its steps opened the sheet this button opens
 silent	sharing-selection*	Button export.disclaimer.sourcesLink	the capture shows the parts of the page alone, the page that holds them opens the sources
 unseen	documents-no-match	the rest of the screen	the store of the test keeps the search that found nothing
 unseen	documents-selection	the rest of the screen	the store of the test keeps the selection, a second touch of the row takes it back

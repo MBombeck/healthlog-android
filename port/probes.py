@@ -99,10 +99,14 @@ def check(folder, exceptions):
             wrong.setdefault((kind, what, detail if kind != "restless" else ""), []).append(capture)
     lines = [f"{kind}: {what}: {detail or 'runs again in every other frame while something moves'} ({places[0]}{f' and {len(places) - 1} more' if len(places) > 1 else ''})"
              for (kind, what, detail), places in wrong.items()]
-    # Whether a line is still needed only a run with every module and every probe can say.
-    touched = len(list(pathlib.Path(folder).glob("**/captures/*/probe/touch.json")))
+    # A name is the same in every run. What a touch does is not: a control is tried once, on the first capture that shows
+    # it, and which that is depends on the order and the speed of the tests. So such a line goes when its captures are gone,
+    # which only a run with every module and every probe can say.
+    touches = list(pathlib.Path(folder).glob("**/captures/*/probe/touch.json"))
+    touched, names = len(touches), {path.parent.parent.name for path in touches}
     stale = [f"probes.tsv: {row['kind']} {row['capture']} {row['what']}: no longer needed, take the line out"
-             for n, row in enumerate(exceptions) if n not in used and (row["kind"] == "nameless" or touched > 100)]
+             for n, row in enumerate(exceptions) if n not in used
+             and (row["kind"] == "nameless" or touched > 100 and not fnmatch.filter(names, row["capture"]))]
     counts = collections.Counter(kind for kind, *_ in found)
     return lines + stale, f"{touched} screens touched, " + ", ".join(f"{counts[kind]} {kind}" for kind in KINDS)
 

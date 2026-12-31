@@ -24,9 +24,10 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.layout.boundsInRoot
 import androidx.compose.ui.layout.findRootCoordinates
 import androidx.compose.ui.layout.positionInRoot
-import androidx.compose.ui.platform.LocalConfiguration
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalView
 import androidx.compose.ui.platform.ViewRootForTest
+import androidx.compose.ui.platform.LocalWindowInfo
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.test.junit4.ComposeContentTestRule
 import androidx.compose.ui.test.onAllNodesWithTag
@@ -474,7 +475,7 @@ class MotionTraceTest(private val variant: CaptureVariant) : ScreenCapture(varia
             assertTrue("$sizes", sizes.filter { it.first > UnmeasuredMotion.scrollEntranceDistance.value + 2 }.let { clear -> clear.isNotEmpty() && clear.all { it.second == 1f } })
             assertTrue("it grows with the finger: $sizes", sizes.zipWithNext().all { (a, b) -> b.second >= a.second })
         }) {
-            val height = LocalConfiguration.current.screenHeightDp.dp
+            val height = with(LocalDensity.current) { LocalWindowInfo.current.containerSize.height.toDp() }
             Column(Modifier.fillMaxSize().verticalScroll(scroll)) {
                 Box(Modifier.size(100.dp, height + 60.dp))
                 Box(Modifier.hlScrollEntrance().testTag("tile").size(200.dp, 100.dp))

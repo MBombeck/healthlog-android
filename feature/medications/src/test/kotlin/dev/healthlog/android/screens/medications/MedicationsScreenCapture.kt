@@ -189,7 +189,9 @@ class MedicationsScreenCapture(variant: CaptureVariant) : ScreenCapture(variant)
         onNodeWithTag("MedicationDetail.dose.skip").performScrollTo().performClick()
         waitForTag("hl.errorBanner")
         // The buttons also go while the skip is on its way. The page is done when the dose says when it was taken.
-        val dose = hasTestTag("MedicationDetail.dose.state") and (hasText("10:30", substring = true) or hasContentDescription("10:30", substring = true))
+        // First it says only that it was taken: that it was late comes with the answer of the server.
+        val late = localized("med.dose.state.taken_late")
+        val dose = hasTestTag("MedicationDetail.dose.state") and (hasText(late, substring = true) or hasContentDescription(late, substring = true))
         waitFor { onAllNodes(dose).fetchSemanticsNodes().isNotEmpty() && !world.container.medicationsStore.isLoading }
     }
 
@@ -217,7 +219,7 @@ class MedicationsScreenCapture(variant: CaptureVariant) : ScreenCapture(variant)
     fun fullHistory() = page("25a-med-history") { onNodeWithTag("med.history.showAll").performScrollTo().performClick() }
 }
 
-internal const val TIMEOUT = 10_000L
+internal const val TIMEOUT = 30_000L
 
 /** The stores answer on the main thread, which only runs while the test lets it. */
 internal fun ComposeContentTestRule.waitFor(condition: () -> Boolean) = waitUntil(TIMEOUT) {

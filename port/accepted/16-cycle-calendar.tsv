@@ -47,36 +47,36 @@
 227 958 45 14	role=staticText label=F
 276 958 45 14	role=staticText label=S
 325 958 45 14	role=staticText label=S
-325 984 45 40	role=button label=Sunday, November 1, intercourse logged, Basal body temperature actionable=True
-32 1032 45 40	role=button label=Monday, November 2, fertile window actionable=True
-81 1032 45 40	role=button label=Tuesday, November 3, fertile window, Basal body temperature actionable=True
-129 1032 45 40	role=button label=Wednesday, November 4, fertile window, Basal body temperature actionable=True
-178 1032 45 40	role=button label=Thursday, November 5, fertile window, Basal body temperature actionable=True
-227 1032 45 40	role=button label=Friday, November 6, fertile window, Basal body temperature actionable=True
-276 1032 45 40	role=button label=Saturday, November 7, fertile window, Basal body temperature actionable=True
-325 1032 45 40	role=button label=Sunday, November 8, fertile window, Basal body temperature actionable=True
-32 1080 45 40	role=button label=Monday, November 9 actionable=True
-81 1080 45 40	role=button label=Tuesday, November 10, Basal body temperature actionable=True
-129 1080 45 40	role=button label=Wednesday, November 11, Basal body temperature actionable=True
-178 1080 45 40	role=button label=Thursday, November 12, Basal body temperature actionable=True
-227 1080 45 40	role=button label=Friday, November 13, Basal body temperature actionable=True
-276 1080 45 40	role=button label=Saturday, November 14, Basal body temperature actionable=True
-325 1080 45 40	role=button label=Sunday, November 15, Basal body temperature actionable=True
-32 1128 45 40	role=button label=Monday, November 16 actionable=True
-81 1128 45 40	role=button label=Tuesday, November 17, Basal body temperature actionable=True
-129 1128 45 40	role=button label=Wednesday, November 18, Basal body temperature actionable=True
-178 1128 45 40	role=button label=Thursday, November 19, period logged, symptoms logged, Basal body temperature actionable=True
-227 1128 45 40	role=button label=Friday, November 20, period logged, symptoms logged, Basal body temperature actionable=True
-276 1128 45 40	role=button label=Saturday, November 21, period logged, symptoms logged actionable=True
-325 1128 45 40	role=button label=Sunday, November 22, period logged, Basal body temperature actionable=True
-32 1176 45 40	role=button label=Monday, November 23, period logged, Basal body temperature actionable=True
-81 1176 45 40	role=button label=Tuesday, November 24, Basal body temperature, Note actionable=True
-129 1176 45 40	role=button label=Wednesday, November 25, Basal body temperature actionable=True
-178 1176 45 40	role=button label=Thursday, November 26, Basal body temperature actionable=True
-227 1176 45 40	role=button label=Friday, November 27, intercourse logged, Basal body temperature actionable=True
-276 1176 45 40	role=button label=Saturday, November 28, fertile window actionable=True
-325 1176 45 40	role=button label=Sunday, November 29, fertile window, Basal body temperature actionable=True
-32 1224 45 40	role=button label=Today, Monday, November 30, fertile window, Basal body temperature actionable=True
+325 984 45 40	role=button label=Sunday, Nov 1, intercourse logged, Basal body temperature actionable=True
+32 1032 45 40	role=button label=Monday, Nov 2, fertile window actionable=True
+81 1032 45 40	role=button label=Tuesday, Nov 3, fertile window, Basal body temperature actionable=True
+129 1032 45 40	role=button label=Wednesday, Nov 4, fertile window, Basal body temperature actionable=True
+178 1032 45 40	role=button label=Thursday, Nov 5, fertile window, Basal body temperature actionable=True
+227 1032 45 40	role=button label=Friday, Nov 6, fertile window, Basal body temperature actionable=True
+276 1032 45 40	role=button label=Saturday, Nov 7, fertile window, Basal body temperature actionable=True
+325 1032 45 40	role=button label=Sunday, Nov 8, fertile window, Basal body temperature actionable=True
+32 1080 45 40	role=button label=Monday, Nov 9 actionable=True
+81 1080 45 40	role=button label=Tuesday, Nov 10, Basal body temperature actionable=True
+129 1080 45 40	role=button label=Wednesday, Nov 11, Basal body temperature actionable=True
+178 1080 45 40	role=button label=Thursday, Nov 12, Basal body temperature actionable=True
+227 1080 45 40	role=button label=Friday, Nov 13, Basal body temperature actionable=True
+276 1080 45 40	role=button label=Saturday, Nov 14, Basal body temperature actionable=True
+325 1080 45 40	role=button label=Sunday, Nov 15, Basal body temperature actionable=True
+32 1128 45 40	role=button label=Monday, Nov 16 actionable=True
+81 1128 45 40	role=button label=Tuesday, Nov 17, Basal body temperature actionable=True
+129 1128 45 40	role=button label=Wednesday, Nov 18, Basal body temperature actionable=True
+178 1128 45 40	role=button label=Thursday, Nov 19, period logged, symptoms logged, Basal body temperature actionable=True
+227 1128 45 40	role=button label=Friday, Nov 20, period logged, symptoms logged, Basal body temperature actionable=True
+276 1128 45 40	role=button label=Saturday, Nov 21, period logged, symptoms logged actionable=True
+325 1128 45 40	role=button label=Sunday, Nov 22, period logged, Basal body temperature actionable=True
+32 1176 45 40	role=button label=Monday, Nov 23, period logged, Basal body temperature actionable=True
+81 1176 45 40	role=button label=Tuesday, Nov 24, Basal body temperature, Note actionable=True
+129 1176 45 40	role=button label=Wednesday, Nov 25, Basal body temperature actionable=True
+178 1176 45 40	role=button label=Thursday, Nov 26, Basal body temperature actionable=True
+227 1176 45 40	role=button label=Friday, Nov 27, intercourse logged, Basal body temperature actionable=True
+276 1176 45 40	role=button label=Saturday, Nov 28, fertile window actionable=True
+325 1176 45 40	role=button label=Sunday, Nov 29, fertile window, Basal body temperature actionable=True
+32 1224 45 40	role=button label=Monday, Nov 30, Today, fertile window, Basal body temperature actionable=True
 32 1284 338 88	role=staticText label=Period, Period (predicted), Fertile, Ovulation, Symptoms, Intercourse, Other entries, Today
 16 1412 370 20	role=staticText label=Phase × vitals heading=True
 32 1448 338 50	role=staticText label=Sleep duration, Luteal phase 6.7 hr, follicular phase 7.3 hr, 34 / 31 days, -0.6 hr
@@ -210,19 +210,19 @@
 46 1972 46 14	text=Sources lines=1
 178 74 45 20	text=Cycle lines=1
 # germanLargestFont
-21 -1745 360 360	role=other label=Zyklus value=in 17 Tagen, Zyklustag 12
-16 -1361 370 35	role=staticText label=Vorhersage heading=True
-32 -1303 338 67	role=staticText label=Nächste Periode, 15. Dez. bis 19. Dez.
-32 -1232 338 67	role=staticText label=Fruchtbares Fenster, 28. Nov. bis 4. Dez.
-32 -1161 338 67	role=staticText label=Eisprung, 3. Dez.
-32 -1079 338 93	id=cycle.prediction.disclaimer role=staticText label=Eine Schätzung. Keine Verhütung, kein medizinischer Rat.
-32 -974 105 37	id=sources.cycle role=button label=Quellen und Methode actionable=True
-16 -897 370 35	role=staticText label=Kommende Zyklen heading=True
-16 -855 370 623	id=cycle.upcoming role=other
-32 -839 338 103	id=cycle.upcoming.row.2 role=staticText label=Um den 14. Jan. 2027, 12. Jan. 2027 bis 16. Jan. 2027
-32 -732 338 103	id=cycle.upcoming.row.3 role=staticText label=Um den 11. Feb. 2027, 8. Feb. 2027 bis 14. Feb. 2027
-32 -625 338 103	id=cycle.upcoming.row.4 role=staticText label=Um den 11. März 2027, 7. März 2027 bis 15. März 2027
-32 -519 338 103	id=cycle.upcoming.row.5 role=staticText label=Um den 8. Apr. 2027, 3. Apr. 2027 bis 13. Apr. 2027
+21 -1601 360 360	role=other label=Zyklus value=in 17 Tagen, Zyklustag 12
+16 -1217 370 35	role=staticText label=Vorhersage heading=True
+32 -1159 338 67	role=staticText label=Nächste Periode, 15. bis 19. Dez.
+32 -1088 338 67	role=staticText label=Fruchtbares Fenster, 28. Nov. bis 4. Dez.
+32 -1017 338 67	role=staticText label=Eisprung, 3. Dez.
+32 -935 338 93	id=cycle.prediction.disclaimer role=staticText label=Eine Schätzung. Keine Verhütung, kein medizinischer Rat.
+32 -830 105 37	id=sources.cycle role=button label=Quellen und Methode actionable=True
+16 -753 370 35	role=staticText label=Kommende Zyklen heading=True
+16 -711 370 479	id=cycle.upcoming role=other
+32 -695 338 67	id=cycle.upcoming.row.2 role=staticText label=Um den 14. Jan. 2027, 12. bis 16. Jan. 2027
+32 -624 338 67	id=cycle.upcoming.row.3 role=staticText label=Um den 11. Feb. 2027, 8. bis 14. Feb. 2027
+32 -553 338 67	id=cycle.upcoming.row.4 role=staticText label=Um den 11. März 2027, 7. bis 15. März 2027
+32 -483 338 67	id=cycle.upcoming.row.5 role=staticText label=Um den 8. Apr. 2027, 3. bis 13. Apr. 2027
 32 -404 338 157	role=staticText label=Jede Zeile nennt den wahrscheinlichsten ersten Tag und das Zeitfenster, in das er fallen kann. Je weiter voraus, desto breiter das Fenster.
 16 -207 370 35	role=staticText label=Deine Zyklen heading=True
 32 -141 165 96	role=other label=Ø Länge 28 Tage
@@ -257,76 +257,76 @@
 227 978 45 29	role=staticText label=F
 276 978 45 29	role=staticText label=S
 325 978 45 29	role=staticText label=S
-325 1019 45 40	role=button label=Sonntag, 1. November, Geschlechtsverkehr erfasst, Basaltemperatur actionable=True
-32 1067 45 40	role=button label=Montag, 2. November, fruchtbares Fenster actionable=True
-81 1067 45 40	role=button label=Dienstag, 3. November, fruchtbares Fenster, Basaltemperatur actionable=True
-129 1067 45 40	role=button label=Mittwoch, 4. November, fruchtbares Fenster, Basaltemperatur actionable=True
-178 1067 45 40	role=button label=Donnerstag, 5. November, fruchtbares Fenster, Basaltemperatur actionable=True
-227 1067 45 40	role=button label=Freitag, 6. November, fruchtbares Fenster, Basaltemperatur actionable=True
-276 1067 45 40	role=button label=Samstag, 7. November, fruchtbares Fenster, Basaltemperatur actionable=True
-325 1067 45 40	role=button label=Sonntag, 8. November, fruchtbares Fenster, Basaltemperatur actionable=True
-32 1115 45 40	role=button label=Montag, 9. November actionable=True
-81 1115 45 40	role=button label=Dienstag, 10. November, Basaltemperatur actionable=True
-129 1115 45 40	role=button label=Mittwoch, 11. November, Basaltemperatur actionable=True
-178 1115 45 40	role=button label=Donnerstag, 12. November, Basaltemperatur actionable=True
-227 1115 45 40	role=button label=Freitag, 13. November, Basaltemperatur actionable=True
-276 1115 45 40	role=button label=Samstag, 14. November, Basaltemperatur actionable=True
-325 1115 45 40	role=button label=Sonntag, 15. November, Basaltemperatur actionable=True
-32 1163 45 40	role=button label=Montag, 16. November actionable=True
-81 1163 45 40	role=button label=Dienstag, 17. November, Basaltemperatur actionable=True
-129 1163 45 40	role=button label=Mittwoch, 18. November, Basaltemperatur actionable=True
-178 1163 45 40	role=button label=Donnerstag, 19. November, Periode erfasst, Symptome erfasst, Basaltemperatur actionable=True
-227 1163 45 40	role=button label=Freitag, 20. November, Periode erfasst, Symptome erfasst, Basaltemperatur actionable=True
-276 1163 45 40	role=button label=Samstag, 21. November, Periode erfasst, Symptome erfasst actionable=True
-325 1163 45 40	role=button label=Sonntag, 22. November, Periode erfasst, Basaltemperatur actionable=True
-32 1211 45 40	role=button label=Montag, 23. November, Periode erfasst, Basaltemperatur actionable=True
-81 1211 45 40	role=button label=Dienstag, 24. November, Basaltemperatur, Notiz actionable=True
-129 1211 45 40	role=button label=Mittwoch, 25. November, Basaltemperatur actionable=True
-178 1211 45 40	role=button label=Donnerstag, 26. November, Basaltemperatur actionable=True
-227 1211 45 40	role=button label=Freitag, 27. November, Geschlechtsverkehr erfasst, Basaltemperatur actionable=True
-276 1211 45 40	role=button label=Samstag, 28. November, fruchtbares Fenster actionable=True
-325 1211 45 40	role=button label=Sonntag, 29. November, fruchtbares Fenster, Basaltemperatur actionable=True
-32 1259 45 40	role=button label=Heute, Montag, 30. November, fruchtbares Fenster, Basaltemperatur actionable=True
-32 1319 338 235	role=staticText label=Periode, Periode (Prognose), Fruchtbar, Eisprung, Symptome, Geschlechtsverkehr, Weitere Einträge, Heute
-16 1593 370 35	role=staticText label=Phase × Vitalwerte heading=True
-32 1644 338 163	role=staticText label=Schlafdauer, Lutealphase 6,7 Std., Follikelphase 7,3 Std., 34 / 31 Tage, -0,6 Std.
-32 1823 338 163	role=staticText label=Ruhepuls, Lutealphase 63,0 bpm, Follikelphase 60,0 bpm, 30 / 29 Tage, +3,0 bpm
-16 2019 370 35	role=staticText label=Symptome nach Phase heading=True
-32 2077 132 32	role=staticText label=Krämpfe
-172 2080 198 29	role=staticText label=Menstruation: 75 %
-32 2114 338 10	role=other label=Verteilung über Zyklusphasen value=Menstruation: 6, Follikelphase: 0, Eisprung: 0, Lutealphase: 2
-16 2164 370 35	role=staticText label=Was gerade passiert heading=True
-32 2222 338 261	role=staticText label=Tag 12, Follikelphase
-32 2499 105 37	id=sources.cycle role=button label=Quellen und Methode actionable=True
+325 1019 45 40	role=button label=Sonntag, 1. Nov., Geschlechtsverkehr erfasst, Basaltemperatur actionable=True
+32 1067 45 40	role=button label=Montag, 2. Nov., fruchtbares Fenster actionable=True
+81 1067 45 40	role=button label=Dienstag, 3. Nov., fruchtbares Fenster, Basaltemperatur actionable=True
+129 1067 45 40	role=button label=Mittwoch, 4. Nov., fruchtbares Fenster, Basaltemperatur actionable=True
+178 1067 45 40	role=button label=Donnerstag, 5. Nov., fruchtbares Fenster, Basaltemperatur actionable=True
+227 1067 45 40	role=button label=Freitag, 6. Nov., fruchtbares Fenster, Basaltemperatur actionable=True
+276 1067 45 40	role=button label=Samstag, 7. Nov., fruchtbares Fenster, Basaltemperatur actionable=True
+325 1067 45 40	role=button label=Sonntag, 8. Nov., fruchtbares Fenster, Basaltemperatur actionable=True
+32 1115 45 40	role=button label=Montag, 9. Nov. actionable=True
+81 1115 45 40	role=button label=Dienstag, 10. Nov., Basaltemperatur actionable=True
+129 1115 45 40	role=button label=Mittwoch, 11. Nov., Basaltemperatur actionable=True
+178 1115 45 40	role=button label=Donnerstag, 12. Nov., Basaltemperatur actionable=True
+227 1115 45 40	role=button label=Freitag, 13. Nov., Basaltemperatur actionable=True
+276 1115 45 40	role=button label=Samstag, 14. Nov., Basaltemperatur actionable=True
+325 1115 45 40	role=button label=Sonntag, 15. Nov., Basaltemperatur actionable=True
+32 1163 45 40	role=button label=Montag, 16. Nov. actionable=True
+81 1163 45 40	role=button label=Dienstag, 17. Nov., Basaltemperatur actionable=True
+129 1163 45 40	role=button label=Mittwoch, 18. Nov., Basaltemperatur actionable=True
+178 1163 45 40	role=button label=Donnerstag, 19. Nov., Periode erfasst, Symptome erfasst, Basaltemperatur actionable=True
+227 1163 45 40	role=button label=Freitag, 20. Nov., Periode erfasst, Symptome erfasst, Basaltemperatur actionable=True
+276 1163 45 40	role=button label=Samstag, 21. Nov., Periode erfasst, Symptome erfasst actionable=True
+325 1163 45 40	role=button label=Sonntag, 22. Nov., Periode erfasst, Basaltemperatur actionable=True
+32 1211 45 40	role=button label=Montag, 23. Nov., Periode erfasst, Basaltemperatur actionable=True
+81 1211 45 40	role=button label=Dienstag, 24. Nov., Basaltemperatur, Notiz actionable=True
+129 1211 45 40	role=button label=Mittwoch, 25. Nov., Basaltemperatur actionable=True
+178 1211 45 40	role=button label=Donnerstag, 26. Nov., Basaltemperatur actionable=True
+227 1211 45 40	role=button label=Freitag, 27. Nov., Geschlechtsverkehr erfasst, Basaltemperatur actionable=True
+276 1211 45 40	role=button label=Samstag, 28. Nov., fruchtbares Fenster actionable=True
+325 1211 45 40	role=button label=Sonntag, 29. Nov., fruchtbares Fenster, Basaltemperatur actionable=True
+32 1259 45 40	role=button label=Montag, 30. Nov., Heute, fruchtbares Fenster, Basaltemperatur actionable=True
+32 1319 338 238	role=staticText label=Periode, Periode (Prognose), Fruchtbar, Eisprung, Symptome, Geschlechtsverkehr, Weitere Einträge, Heute
+16 1597 370 35	role=staticText label=Phase × Vitalwerte heading=True
+32 1647 338 163	role=staticText label=Schlafdauer, Lutealphase 6,7 Std., Follikelphase 7,3 Std., 34 / 31 Tage, -0,6 Std.
+32 1827 338 163	role=staticText label=Ruhepuls, Lutealphase 63,0 bpm, Follikelphase 60,0 bpm, 30 / 29 Tage, +3,0 bpm
+16 2022 370 35	role=staticText label=Symptome nach Phase heading=True
+32 2081 132 32	role=staticText label=Krämpfe
+172 2083 198 29	role=staticText label=Menstruation: 75 %
+32 2117 338 10	role=other label=Verteilung über Zyklusphasen value=Menstruation: 6, Follikelphase: 0, Eisprung: 0, Lutealphase: 2
+16 2167 370 35	role=staticText label=Was gerade passiert heading=True
+32 2226 338 261	role=staticText label=Tag 12, Follikelphase
+32 2503 105 37	id=sources.cycle role=button label=Quellen und Methode actionable=True
 174 74 53 20	role=staticText label=Zyklus heading=True
 16 62 44 44	id=BackButton role=button label=Zurück actionable=True
 298 62 44 44	id=cycle.info role=button label=Info zu Zyklus actionable=True
 342 62 44 44	id=cycle.home.advancedSettings role=button label=Einstellungen actionable=True
-149 -1644 104 89	text=in 17 Tagen
-160 -1644 35 44	text=in lines=1
-205 -1644 37 44	text=17 lines=1
-149 -1600 104 40	text=Tagen lines=1
-149 -1551 104 65	text=Zyklustag 12
-149 -1551 103 29	text=Zyklustag lines=1
-189 -1519 25 32	text=12 lines=1
-16 -1361 370 35	text=Vorhersage lines=1
-32 -1303 197 32	text=Nächste Periode lines=1
-32 -1268 251 32	text=15. Dez. bis 19. Dez. lines=1
-32 -1232 241 32	text=Fruchtbares Fenster lines=1
-32 -1198 234 32	text=28. Nov. bis 4. Dez. lines=1
-32 -1161 106 32	text=Eisprung lines=1
-32 -1127 84 32	text=3. Dez. lines=1
-32 -1079 338 93	text=Eine Schätzung. Keine Verhütung, kein medizinischer Rat. lines=3
-58 -970 79 29	text=Quellen lines=1
-16 -897 370 35	text=Kommende Zyklen lines=1
-32 -839 257 32	text=Um den 14. Jan. 2027 lines=1
-32 -804 338 68	text=12. Jan. 2027 bis 16. Jan. 2027 lines=2
-32 -732 253 32	text=Um den 11. Feb. 2027 lines=1
-32 -698 338 68	text=8. Feb. 2027 bis 14. Feb. 2027 lines=2
-32 -625 261 32	text=Um den 11. März 2027 lines=1
-32 -591 338 68	text=7. März 2027 bis 15. März 2027 lines=2
-32 -519 244 32	text=Um den 8. Apr. 2027 lines=1
-32 -484 338 68	text=3. Apr. 2027 bis 13. Apr. 2027 lines=2
+149 -1500 104 89	text=in 17 Tagen
+160 -1500 35 44	text=in lines=1
+205 -1500 37 44	text=17 lines=1
+149 -1456 104 40	text=Tagen lines=1
+149 -1407 104 65	text=Zyklustag 12
+149 -1407 103 29	text=Zyklustag lines=1
+189 -1375 25 32	text=12 lines=1
+16 -1217 370 35	text=Vorhersage lines=1
+32 -1159 197 32	text=Nächste Periode lines=1
+32 -1124 191 32	text=15. bis 19. Dez. lines=1
+32 -1088 241 32	text=Fruchtbares Fenster lines=1
+32 -1054 234 32	text=28. Nov. bis 4. Dez. lines=1
+32 -1017 106 32	text=Eisprung lines=1
+32 -983 84 32	text=3. Dez. lines=1
+32 -935 338 93	text=Eine Schätzung. Keine Verhütung, kein medizinischer Rat. lines=3
+58 -826 79 29	text=Quellen lines=1
+16 -753 370 35	text=Kommende Zyklen lines=1
+32 -695 257 32	text=Um den 14. Jan. 2027 lines=1
+32 -660 264 32	text=12. bis 16. Jan. 2027 lines=1
+32 -624 253 32	text=Um den 11. Feb. 2027 lines=1
+32 -590 247 32	text=8. bis 14. Feb. 2027 lines=1
+32 -553 261 32	text=Um den 11. März 2027 lines=1
+32 -519 257 32	text=7. bis 15. März 2027 lines=1
+32 -483 244 32	text=Um den 8. Apr. 2027 lines=1
+32 -448 245 32	text=3. bis 13. Apr. 2027 lines=1
 32 -404 338 157	text=Jede Zeile nennt den wahrscheinlichsten ersten Tag und das Zeitfenster, in das er fallen kann. Je weiter voraus, desto breiter das Fenster. lines=5
 16 -207 370 35	text=Deine Zyklen lines=1
 70 -141 90 28	text=Ø Länge lines=1
@@ -394,43 +394,43 @@
 286 1214 26 24	text=28 lines=1
 335 1214 26 24	text=29 lines=1
 42 1262 26 24	text=30 lines=1
-52 1319 79 29	text=Periode lines=1
-225 1319 145 61	text=Periode (Prognose) lines=2
-52 1387 100 29	text=Fruchtbar lines=1
-225 1387 91 29	text=Eisprung lines=1
-52 1424 112 29	text=Symptome lines=1
-225 1424 145 61	text=Geschlechtsverkehr lines=2
-52 1493 145 61	text=Weitere Einträge lines=2
-225 1493 63 29	text=Heute lines=1
-16 1593 370 35	text=Phase × Vitalwerte lines=1
-32 1644 144 32	text=Schlafdauer lines=1
-32 1678 338 93	text=Lutealphase 6,7 Std., Follikelphase 7,3 Std., 34 / 31 Tage lines=3
-32 1775 108 32	text=-0,6 Std. lines=1
-32 1823 112 32	text=Ruhepuls lines=1
-32 1858 338 93	text=Lutealphase 63,0 bpm, Follikelphase 60,0 bpm, 30 / 29 Tage lines=3
-32 1954 120 32	text=+3,0 bpm lines=1
-16 2019 370 35	text=Symptome nach Phase lines=1
-32 2077 132 32	text=Krämpfe lines=1
-172 2080 198 29	text=Menstruation: 75 % lines=1
-16 2164 370 35	text=Was gerade passiert lines=1
-70 2362 222 29	text=Tag 12, Follikelphase lines=1
-32 2411 338 72	text=Die Energie kehrt zurück. Ein frischer Start. lines=2
-58 2503 79 29	text=Quellen lines=1
+68 1335 79 29	text=Periode lines=1
+241 1319 129 61	text=Periode (Prognose) lines=2
+68 1389 100 29	text=Fruchtbar lines=1
+241 1389 91 29	text=Eisprung lines=1
+68 1443 112 29	text=Symptome lines=1
+241 1427 129 61	text=Geschlechtsverkehr lines=2
+68 1496 129 61	text=Weitere Einträge lines=2
+241 1512 63 29	text=Heute lines=1
+16 1597 370 35	text=Phase × Vitalwerte lines=1
+32 1647 144 32	text=Schlafdauer lines=1
+32 1682 338 93	text=Lutealphase 6,7 Std., Follikelphase 7,3 Std., 34 / 31 Tage lines=3
+32 1778 108 32	text=-0,6 Std. lines=1
+32 1827 112 32	text=Ruhepuls lines=1
+32 1861 338 93	text=Lutealphase 63,0 bpm, Follikelphase 60,0 bpm, 30 / 29 Tage lines=3
+32 1958 120 32	text=+3,0 bpm lines=1
+16 2022 370 35	text=Symptome nach Phase lines=1
+32 2081 132 32	text=Krämpfe lines=1
+172 2083 198 29	text=Menstruation: 75 % lines=1
+16 2167 370 35	text=Was gerade passiert lines=1
+70 2366 222 29	text=Tag 12, Follikelphase lines=1
+32 2414 338 72	text=Die Energie kehrt zurück. Ein frischer Start. lines=2
+58 2507 79 29	text=Quellen lines=1
 174 74 53 20	text=Zyklus lines=1
 # germanLight
-21 -838 360 360	role=other label=Zyklus value=in 17 Tagen, Zyklustag 12
-16 -454 370 20	role=staticText label=Vorhersage heading=True
-32 -410 338 18	role=staticText label=Nächste Periode, 15. Dez. bis 19. Dez.
-32 -388 338 18	role=staticText label=Fruchtbares Fenster, 28. Nov. bis 4. Dez.
-32 -366 338 18	role=staticText label=Eisprung, 3. Dez.
-32 -332 325 14	id=cycle.prediction.disclaimer role=staticText label=Eine Schätzung. Keine Verhütung, kein medizinischer Rat.
-32 -306 57 22	id=sources.cycle role=button label=Quellen und Methode actionable=True
-16 -243 370 20	role=staticText label=Kommende Zyklen heading=True
-16 -215 370 254	id=cycle.upcoming role=other
-32 -199 338 38	id=cycle.upcoming.row.2 role=staticText label=Um den 14. Jan. 2027, 12. Jan. 2027 bis 16. Jan. 2027
-32 -157 338 38	id=cycle.upcoming.row.3 role=staticText label=Um den 11. Feb. 2027, 8. Feb. 2027 bis 14. Feb. 2027
-32 -115 338 38	id=cycle.upcoming.row.4 role=staticText label=Um den 11. März 2027, 7. März 2027 bis 15. März 2027
-32 -73 338 38	id=cycle.upcoming.row.5 role=staticText label=Um den 8. Apr. 2027, 3. Apr. 2027 bis 13. Apr. 2027
+21 -758 360 360	role=other label=Zyklus value=in 17 Tagen, Zyklustag 12
+16 -374 370 20	role=staticText label=Vorhersage heading=True
+32 -330 338 18	role=staticText label=Nächste Periode, 15. bis 19. Dez.
+32 -308 338 18	role=staticText label=Fruchtbares Fenster, 28. Nov. bis 4. Dez.
+32 -286 338 18	role=staticText label=Eisprung, 3. Dez.
+32 -252 325 14	id=cycle.prediction.disclaimer role=staticText label=Eine Schätzung. Keine Verhütung, kein medizinischer Rat.
+32 -226 57 22	id=sources.cycle role=button label=Quellen und Methode actionable=True
+16 -163 370 20	role=staticText label=Kommende Zyklen heading=True
+16 -135 370 174	id=cycle.upcoming role=other
+32 -119 338 18	id=cycle.upcoming.row.2 role=staticText label=Um den 14. Jan. 2027, 12. bis 16. Jan. 2027
+32 -97 338 18	id=cycle.upcoming.row.3 role=staticText label=Um den 11. Feb. 2027, 8. bis 14. Feb. 2027
+32 -75 338 18	id=cycle.upcoming.row.4 role=staticText label=Um den 11. März 2027, 7. bis 15. März 2027
+32 -53 338 18	id=cycle.upcoming.row.5 role=staticText label=Um den 8. Apr. 2027, 3. bis 13. Apr. 2027
 32 -23 338 46	role=staticText label=Jede Zeile nennt den wahrscheinlichsten ersten Tag und das Zeitfenster, in das er fallen kann. Je weiter voraus, desto breiter das Fenster.
 16 63 370 20	role=staticText label=Deine Zyklen heading=True
 32 115 107 53	role=other label=Ø Länge 28 Tage
@@ -466,36 +466,36 @@
 227 958 45 14	role=staticText label=F
 276 958 45 14	role=staticText label=S
 325 958 45 14	role=staticText label=S
-325 984 45 40	role=button label=Sonntag, 1. November, Geschlechtsverkehr erfasst, Basaltemperatur actionable=True
-32 1032 45 40	role=button label=Montag, 2. November, fruchtbares Fenster actionable=True
-81 1032 45 40	role=button label=Dienstag, 3. November, fruchtbares Fenster, Basaltemperatur actionable=True
-129 1032 45 40	role=button label=Mittwoch, 4. November, fruchtbares Fenster, Basaltemperatur actionable=True
-178 1032 45 40	role=button label=Donnerstag, 5. November, fruchtbares Fenster, Basaltemperatur actionable=True
-227 1032 45 40	role=button label=Freitag, 6. November, fruchtbares Fenster, Basaltemperatur actionable=True
-276 1032 45 40	role=button label=Samstag, 7. November, fruchtbares Fenster, Basaltemperatur actionable=True
-325 1032 45 40	role=button label=Sonntag, 8. November, fruchtbares Fenster, Basaltemperatur actionable=True
-32 1080 45 40	role=button label=Montag, 9. November actionable=True
-81 1080 45 40	role=button label=Dienstag, 10. November, Basaltemperatur actionable=True
-129 1080 45 40	role=button label=Mittwoch, 11. November, Basaltemperatur actionable=True
-178 1080 45 40	role=button label=Donnerstag, 12. November, Basaltemperatur actionable=True
-227 1080 45 40	role=button label=Freitag, 13. November, Basaltemperatur actionable=True
-276 1080 45 40	role=button label=Samstag, 14. November, Basaltemperatur actionable=True
-325 1080 45 40	role=button label=Sonntag, 15. November, Basaltemperatur actionable=True
-32 1128 45 40	role=button label=Montag, 16. November actionable=True
-81 1128 45 40	role=button label=Dienstag, 17. November, Basaltemperatur actionable=True
-129 1128 45 40	role=button label=Mittwoch, 18. November, Basaltemperatur actionable=True
-178 1128 45 40	role=button label=Donnerstag, 19. November, Periode erfasst, Symptome erfasst, Basaltemperatur actionable=True
-227 1128 45 40	role=button label=Freitag, 20. November, Periode erfasst, Symptome erfasst, Basaltemperatur actionable=True
-276 1128 45 40	role=button label=Samstag, 21. November, Periode erfasst, Symptome erfasst actionable=True
-325 1128 45 40	role=button label=Sonntag, 22. November, Periode erfasst, Basaltemperatur actionable=True
-32 1176 45 40	role=button label=Montag, 23. November, Periode erfasst, Basaltemperatur actionable=True
-81 1176 45 40	role=button label=Dienstag, 24. November, Basaltemperatur, Notiz actionable=True
-129 1176 45 40	role=button label=Mittwoch, 25. November, Basaltemperatur actionable=True
-178 1176 45 40	role=button label=Donnerstag, 26. November, Basaltemperatur actionable=True
-227 1176 45 40	role=button label=Freitag, 27. November, Geschlechtsverkehr erfasst, Basaltemperatur actionable=True
-276 1176 45 40	role=button label=Samstag, 28. November, fruchtbares Fenster actionable=True
-325 1176 45 40	role=button label=Sonntag, 29. November, fruchtbares Fenster, Basaltemperatur actionable=True
-32 1224 45 40	role=button label=Heute, Montag, 30. November, fruchtbares Fenster, Basaltemperatur actionable=True
+325 984 45 40	role=button label=Sonntag, 1. Nov., Geschlechtsverkehr erfasst, Basaltemperatur actionable=True
+32 1032 45 40	role=button label=Montag, 2. Nov., fruchtbares Fenster actionable=True
+81 1032 45 40	role=button label=Dienstag, 3. Nov., fruchtbares Fenster, Basaltemperatur actionable=True
+129 1032 45 40	role=button label=Mittwoch, 4. Nov., fruchtbares Fenster, Basaltemperatur actionable=True
+178 1032 45 40	role=button label=Donnerstag, 5. Nov., fruchtbares Fenster, Basaltemperatur actionable=True
+227 1032 45 40	role=button label=Freitag, 6. Nov., fruchtbares Fenster, Basaltemperatur actionable=True
+276 1032 45 40	role=button label=Samstag, 7. Nov., fruchtbares Fenster, Basaltemperatur actionable=True
+325 1032 45 40	role=button label=Sonntag, 8. Nov., fruchtbares Fenster, Basaltemperatur actionable=True
+32 1080 45 40	role=button label=Montag, 9. Nov. actionable=True
+81 1080 45 40	role=button label=Dienstag, 10. Nov., Basaltemperatur actionable=True
+129 1080 45 40	role=button label=Mittwoch, 11. Nov., Basaltemperatur actionable=True
+178 1080 45 40	role=button label=Donnerstag, 12. Nov., Basaltemperatur actionable=True
+227 1080 45 40	role=button label=Freitag, 13. Nov., Basaltemperatur actionable=True
+276 1080 45 40	role=button label=Samstag, 14. Nov., Basaltemperatur actionable=True
+325 1080 45 40	role=button label=Sonntag, 15. Nov., Basaltemperatur actionable=True
+32 1128 45 40	role=button label=Montag, 16. Nov. actionable=True
+81 1128 45 40	role=button label=Dienstag, 17. Nov., Basaltemperatur actionable=True
+129 1128 45 40	role=button label=Mittwoch, 18. Nov., Basaltemperatur actionable=True
+178 1128 45 40	role=button label=Donnerstag, 19. Nov., Periode erfasst, Symptome erfasst, Basaltemperatur actionable=True
+227 1128 45 40	role=button label=Freitag, 20. Nov., Periode erfasst, Symptome erfasst, Basaltemperatur actionable=True
+276 1128 45 40	role=button label=Samstag, 21. Nov., Periode erfasst, Symptome erfasst actionable=True
+325 1128 45 40	role=button label=Sonntag, 22. Nov., Periode erfasst, Basaltemperatur actionable=True
+32 1176 45 40	role=button label=Montag, 23. Nov., Periode erfasst, Basaltemperatur actionable=True
+81 1176 45 40	role=button label=Dienstag, 24. Nov., Basaltemperatur, Notiz actionable=True
+129 1176 45 40	role=button label=Mittwoch, 25. Nov., Basaltemperatur actionable=True
+178 1176 45 40	role=button label=Donnerstag, 26. Nov., Basaltemperatur actionable=True
+227 1176 45 40	role=button label=Freitag, 27. Nov., Geschlechtsverkehr erfasst, Basaltemperatur actionable=True
+276 1176 45 40	role=button label=Samstag, 28. Nov., fruchtbares Fenster actionable=True
+325 1176 45 40	role=button label=Sonntag, 29. Nov., fruchtbares Fenster, Basaltemperatur actionable=True
+32 1224 45 40	role=button label=Montag, 30. Nov., Heute, fruchtbares Fenster, Basaltemperatur actionable=True
 32 1284 338 88	role=staticText label=Periode, Periode (Prognose), Fruchtbar, Eisprung, Symptome, Geschlechtsverkehr, Weitere Einträge, Heute
 16 1412 370 20	role=staticText label=Phase × Vitalwerte heading=True
 32 1448 338 50	role=staticText label=Schlafdauer, Lutealphase 6,7 Std., Follikelphase 7,3 Std., 34 / 31 Tage, -0,6 Std.
@@ -511,31 +511,31 @@
 16 62 44 44	id=BackButton role=button label=Zurück actionable=True
 298 62 44 44	id=cycle.info role=button label=Info zu Zyklus actionable=True
 342 62 44 44	id=cycle.home.advancedSettings role=button label=Einstellungen actionable=True
-149 -702 104 67	text=in 17 Tagen
-170 -702 27 33	text=in lines=1
-204 -702 28 33	text=17 lines=1
-157 -669 88 33	text=Tagen lines=1
-149 -632 104 18	text=Zyklustag 12
-158 -632 67 18	text=Zyklustag lines=1
-229 -632 15 18	text=12 lines=1
-16 -454 370 20	text=Vorhersage lines=1
-32 -410 117 18	text=Nächste Periode lines=1
-221 -410 149 18	text=15. Dez. bis 19. Dez. lines=1
-32 -388 142 18	text=Fruchtbares Fenster lines=1
-229 -388 141 18	text=28. Nov. bis 4. Dez. lines=1
-32 -366 62 18	text=Eisprung lines=1
-319 -366 51 18	text=3. Dez. lines=1
-32 -332 325 14	text=Eine Schätzung. Keine Verhütung, kein medizinischer Rat. lines=1
-46 -302 43 14	text=Quellen lines=1
-16 -243 370 20	text=Kommende Zyklen lines=1
-32 -199 153 18	text=Um den 14. Jan. 2027 lines=1
-197 -199 173 38	text=12. Jan. 2027 bis 16. Jan. 2027 lines=2
-32 -157 150 18	text=Um den 11. Feb. 2027 lines=1
-194 -157 176 38	text=8. Feb. 2027 bis 14. Feb. 2027 lines=2
-32 -115 155 18	text=Um den 11. März 2027 lines=1
-199 -115 171 38	text=7. März 2027 bis 15. März 2027 lines=2
-32 -73 145 18	text=Um den 8. Apr. 2027 lines=1
-189 -73 181 38	text=3. Apr. 2027 bis 13. Apr. 2027 lines=2
+149 -622 104 67	text=in 17 Tagen
+170 -622 27 33	text=in lines=1
+204 -622 28 33	text=17 lines=1
+157 -589 88 33	text=Tagen lines=1
+149 -552 104 18	text=Zyklustag 12
+158 -552 67 18	text=Zyklustag lines=1
+229 -552 15 18	text=12 lines=1
+16 -374 370 20	text=Vorhersage lines=1
+32 -330 117 18	text=Nächste Periode lines=1
+257 -330 113 18	text=15. bis 19. Dez. lines=1
+32 -308 142 18	text=Fruchtbares Fenster lines=1
+229 -308 141 18	text=28. Nov. bis 4. Dez. lines=1
+32 -286 62 18	text=Eisprung lines=1
+319 -286 51 18	text=3. Dez. lines=1
+32 -252 325 14	text=Eine Schätzung. Keine Verhütung, kein medizinischer Rat. lines=1
+46 -222 43 14	text=Quellen lines=1
+16 -163 370 20	text=Kommende Zyklen lines=1
+32 -119 153 18	text=Um den 14. Jan. 2027 lines=1
+216 -119 154 18	text=12. bis 16. Jan. 2027 lines=1
+32 -97 150 18	text=Um den 11. Feb. 2027 lines=1
+226 -97 144 18	text=8. bis 14. Feb. 2027 lines=1
+32 -75 155 18	text=Um den 11. März 2027 lines=1
+220 -75 150 18	text=7. bis 15. März 2027 lines=1
+32 -53 145 18	text=Um den 8. Apr. 2027 lines=1
+227 -53 143 18	text=3. bis 13. Apr. 2027 lines=1
 32 -23 338 46	text=Jede Zeile nennt den wahrscheinlichsten ersten Tag und das Zeitfenster, in das er fallen kann. Je weiter voraus, desto breiter das Fenster. lines=3
 16 63 370 20	text=Deine Zyklen lines=1
 62 115 47 14	text=Ø Länge lines=1
@@ -705,7 +705,7 @@
 227 1180 45 40	role=button label=11월 27일 금요일, 성관계 기록됨, 기초 체온 actionable=True
 276 1180 45 40	role=button label=11월 28일 토요일, 가임기 actionable=True
 325 1180 45 40	role=button label=11월 29일 일요일, 가임기, 기초 체온 actionable=True
-32 1228 45 40	role=button label=오늘, 11월 30일 월요일, 가임기, 기초 체온 actionable=True
+32 1228 45 40	role=button label=11월 30일 월요일, 오늘, 가임기, 기초 체온 actionable=True
 32 1288 338 96	role=staticText label=생리, 생리 (예상), 가임기, 배란, 증상, 성관계, 기타 기록, 오늘
 16 1424 370 25	role=staticText label=단계별 활력 징후 heading=True
 32 1465 338 44	role=staticText label=수면 시간, 황체기 6.7시간, 난포기 7.3시간, 34 / 31일, -0.6시간

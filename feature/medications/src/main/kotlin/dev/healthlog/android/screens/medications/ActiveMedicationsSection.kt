@@ -13,6 +13,8 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.derivedStateOf
+import androidx.compose.runtime.getValue
 import androidx.compose.runtime.key
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
@@ -86,7 +88,7 @@ fun ActiveMedicationsSection(
             } else {
                 MedicationReminderLanding.markedIDs(landing.medicationId, landing.slot, todayIntakes, medications.map { it.id }, now)
             }
-            val settled = remember(todayIntakes, store.doseConfirmation) { store.settledDoses() }
+            val settled by remember(store) { derivedStateOf { store.settledDoses() } }
             val earlier = store.openDosesOverMidnight(now)
             CardStack(store.settlingNextDose(medications, settled, now)) { medication ->
                 // What the buttons name is what they record.
@@ -187,3 +189,5 @@ private fun CardStack(medications: List<Medication>, card: @Composable (Medicati
 /** `.hlAnimation(.smooth(duration: 0.3), value: medications.map(\.id))` */
 @Composable
 private fun <T> stackAnimation(): FiniteAnimationSpec<T> = hlAnimation(swiftUISmooth(0.3))
+// omitted: grid: cards stand beside each other on an iPad
+// inlined: resolveDispatchDose: MedicationsStore.tapDose, which also asks instead of guessing between two doses

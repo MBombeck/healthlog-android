@@ -35,6 +35,8 @@ A Kotlin file without a row is an error too: it has no counterpart in Swift only
 5. Run `tools/values.sh <checkout>`: every value from Swift, computed again. Then `check`. A stub that no longer compiles there names a dependency that is new.
 6. Look at the captures `accepted.py check` names, and at no others.
 
+What a release changed and Android does not have yet stands in `port/behind.tsv`, one line a file, each with its exact path and the checksum of both sides. The list says what is missing, it settles nothing. `check` fails when a file is behind and not listed, when a listed file changes on either side, when a settled one is still listed, and when a line is new or altered against `main`: the list only gets shorter. So whoever touches a listed file transfers what is missing there first, settles it with `done`, and runs `behind`, which takes the settled lines out. Colours, strings and the names of the Swift tests are never listed.
+
 A row is `open`, `ported`, `adapter` (same interface, written for Android), `deferred` (a later package) or `dropped` (no counterpart). The last three need a reason. `<checkout>` is the iOS repository at the commit in `port/ios-ref`.
 
 ## Where a file goes
@@ -950,6 +952,8 @@ Five checks look at the captures of a run. The first needs somebody who has look
 | `probes.py` | a control does nothing when it is touched, has no words for TalkBack, or something composes in every frame of a motion | `port/probes.tsv`, kind `silent`, `nameless`, `restless`, `unseen` |
 | `shown.py` | an identifier of a ported view is in no accepted capture: a state nobody has looked at | take the capture, or `port/probes.tsv`, kind `unshown` |
 
+A run of some modules gives the first, the third and the fourth `--partly`: they then say nothing that needs the captures of the others.
+
 `flows.py` names the requests of a transferred repository that no recorded flow sends (kind `unasked`). `wiring.py` runs before the build: a callback with a default that no caller passes, and an `attach…` nobody calls, are controls and results that lead nowhere (`port/probes.tsv`, kind `unwired`).
 
 **The iPhone's side** are the trees in `port/reference`, taken from a recorded sweep of its UI tests; its README describes the form and how a run is taken in. To be compared, a capture of ours has to show the same person at the same moment: `HermeticWorld` in `:testing` gives the answers the iPhone got before its picture was taken, and until there is such a recording those of the iOS fixtures. `SweepCapture` in `:app` walks through that world under the names of the iOS sweep. A page that is new here gets its line there, named as in `QASweepScreenshotsTest`, and then `reference.py import` runs once more. What nobody could answer stands in `probe/unanswered.txt` beside the capture; add the path to `tools/requests/questions.txt` and run `tools/requests/generate.sh <checkout> world`.
@@ -967,7 +971,7 @@ The repository has 2,000 minutes a month, and each job counts as a full one. In 
 | `gh workflow run CI --ref <branch> -f what=everything` | all modules, all four variants, every control touched, lint | about 23 |
 | every push to main | the same | about 23 |
 
-A branch compiles until it does, then becomes a pull request, and runs everything once before it is merged. Accept the captures of that run, not of a quick one: only it holds the Korean and the large ones. The guards need no machine at all, `python3 -m unittest discover -s port/tests` and `python3 port/portmap.py --ios <checkout> check` answer in seconds. The caches come from main, so a branch that is behind main compiles more than it has to. The shrunk release is built at night.
+A branch compiles until it does, then becomes a pull request, and runs everything once before it is merged. Accept the captures of that run, not of a quick one: only it holds the Korean and the large ones. What needs the iOS source runs in a job of its own, `reference`: a commit the mirror does not have fails there, and the build and the tests run all the same. The guards need no machine at all, `python3 -m unittest discover -s port/tests` and `python3 port/portmap.py --ios <checkout> check` answer in seconds. The caches come from main, so a branch that is behind main compiles more than it has to. The shrunk release is built at night.
 
 A row speaks as the control it is: inside a `Button` nothing merges its own words, the button reads them all. A card with buttons on it takes `containsChildren = true`, which is `.accessibilityElement(children: .contain)`.
 

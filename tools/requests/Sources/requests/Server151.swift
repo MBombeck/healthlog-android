@@ -63,7 +63,6 @@ private func visitFlows() async {
         patch.laterality = .set(.both)
         patch.labResultIds = []
         _ = try await repo.update(id: "visit-1", patch)
-        _ = try await repo.saveQuestions(id: "visit-1", VisitQuestionList.adding(" What else? ", to: [VisitQuestion(text: "How long?", done: true)]))
         try await repo.link(id: "visit-1", kind: .document, ids: ["doc-1", "doc-2"])
         try await repo.link(id: "visit-1", kind: .labResult, ids: ["lab-1"], isLinked: false)
         try await repo.link(id: "visit-1", kind: .document, ids: [])

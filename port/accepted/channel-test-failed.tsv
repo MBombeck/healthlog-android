@@ -44,12 +44,15 @@
 323 1865 47 32	role=button label=Increment actionable=True
 32 1951 338 18	role=staticText label=Check-up reminder heading=True
 32 1990 338 44	id=NotificationsScreen.manageReminders role=button label=Manage reminders actionable=True
-32 2074 338 18	role=staticText label=Events heading=True
-32 2116 338 44	id=notifications.event.c1.MEDICATION_REMINDER role=switch label=Medication reminder value=1 actionable=True
-32 2208 338 18	role=staticText label=Lock screen privacy heading=True
-32 2250 338 44	id=NotificationsScreen.hideMedicationNameToggle role=switch label=Hide medication name value=0 actionable=True
-32 2310 338 76	id=NotificationsScreen.hideNotificationContentToggle role=switch label=Hide content in notifications, Notifications show a neutral text only. No medication names or readings end up in the phone's notification history. value=0 actionable=True
-32 2403 338 30	role=staticText label=Reminders then show a generic label instead of the medication name.
+32 2074 338 18	role=staticText label=Range reminders heading=True
+32 2116 338 44	id=NotificationsScreen.outOfRangeNudgeToggle role=switch label=Out-of-range reminder value=0 actionable=True
+32 2176 338 69	id=NotificationsScreen.outOfRangeNudgeDisclaimer role=staticText label=Not medical advice. HealthLog only checks readings against the reference or target ranges from your lab results and the markers you define. It never sets its own.
+32 2293 338 18	role=staticText label=Events heading=True
+32 2336 338 44	id=notifications.event.c1.MEDICATION_REMINDER role=switch label=Medication reminder value=1 actionable=True
+32 2428 338 18	role=staticText label=Lock screen privacy heading=True
+32 2470 338 44	id=NotificationsScreen.hideMedicationNameToggle role=switch label=Hide medication name value=0 actionable=True
+32 2530 338 76	id=NotificationsScreen.hideNotificationContentToggle role=switch label=Hide content in notifications, Notifications show a neutral text only. No medication names or readings end up in the phone's notification history. value=0 actionable=True
+32 2622 338 30	role=staticText label=Reminders then show a generic label instead of the medication name.
 150 74 102 20	role=staticText label=Notifications heading=True
 16 62 44 44	id=BackButton role=button label=Back actionable=True
 342 62 44 44	id=notifications.info role=button label=About Notifications actionable=True
@@ -96,13 +99,16 @@
 222 1872 46 18	text=7 days lines=1
 32 1951 338 18	text=Check-up reminder lines=1
 70 2003 132 18	text=Manage reminders lines=1
-32 2074 338 18	text=Events lines=1
-32 2129 146 18	text=Medication reminder lines=1
-32 2208 338 18	text=Lock screen privacy lines=1
-32 2263 158 18	text=Hide medication name lines=1
-32 2323 197 18	text=Hide content in notifications lines=1
-32 2356 338 30	text=Notifications show a neutral text only. No medication names or readings end up in the phone's notification history. lines=2
-32 2403 338 30	text=Reminders then show a generic label instead of the medication name. lines=2
+32 2074 338 18	text=Range reminders lines=1
+32 2129 160 18	text=Out-of-range reminder lines=1
+32 2176 338 69	text=Not medical advice. HealthLog only checks readings against the reference or target ranges from your lab results and the markers you define. It never sets its own. lines=4
+32 2293 338 18	text=Events lines=1
+32 2349 146 18	text=Medication reminder lines=1
+32 2428 338 18	text=Lock screen privacy lines=1
+32 2483 158 18	text=Hide medication name lines=1
+32 2543 197 18	text=Hide content in notifications lines=1
+32 2576 338 30	text=Notifications show a neutral text only. No medication names or readings end up in the phone's notification history. lines=2
+32 2622 338 30	text=Reminders then show a generic label instead of the medication name. lines=2
 150 74 102 20	text=Notifications lines=1
 # germanLargestFont
 32 144 84 32	role=staticText label=Kanäle heading=True
@@ -150,12 +156,15 @@
 323 2482 47 32	role=button label=Erhöhen actionable=True
 32 2568 258 32	role=staticText label=Vorsorge-Erinnerung heading=True
 32 2620 338 83	id=NotificationsScreen.manageReminders role=button label=Erinnerungen verwalten actionable=True
-32 2743 127 32	role=staticText label=Ereignisse heading=True
-32 2800 338 68	id=notifications.event.c1.MEDICATION_REMINDER role=switch label=Medikamenten-Erinnerung value=1 actionable=True
-32 2916 338 68	role=staticText label=Sperrbildschirm-Privatsphäre heading=True
-32 3009 338 68	id=NotificationsScreen.hideMedicationNameToggle role=switch label=Medikamentenname verbergen value=0 actionable=True
-32 3093 338 259	id=NotificationsScreen.hideNotificationContentToggle role=switch label=Inhalt in Mitteilungen ausblenden, Mitteilungen zeigen nur einen neutralen Text. Weder Medikamente noch Werte landen im Benachrichtigungsverlauf des Telefons. value=0 actionable=True
-32 3368 338 93	role=staticText label=Erinnerungen zeigen dann eine allgemeine Bezeichnung statt des Medikamentennamens.
+32 2743 231 32	role=staticText label=Bereichs-Hinweise heading=True
+32 2800 338 68	id=NotificationsScreen.outOfRangeNudgeToggle role=switch label=Hinweis außerhalb des Bereichs value=0 actionable=True
+32 2884 338 272	id=NotificationsScreen.outOfRangeNudgeDisclaimer role=staticText label=Keine medizinische Beratung. HealthLog vergleicht Werte nur mit den Referenz- oder Zielbereichen aus deinen Laborwerten und den von dir festgelegten Markern. Eigene Grenzwerte legt die App nie fest.
+32 3205 127 32	role=staticText label=Ereignisse heading=True
+32 3261 338 68	id=notifications.event.c1.MEDICATION_REMINDER role=switch label=Medikamenten-Erinnerung value=1 actionable=True
+32 3378 338 68	role=staticText label=Sperrbildschirm-Privatsphäre heading=True
+32 3470 338 68	id=NotificationsScreen.hideMedicationNameToggle role=switch label=Medikamentenname verbergen value=0 actionable=True
+32 3555 338 259	id=NotificationsScreen.hideNotificationContentToggle role=switch label=Inhalt in Mitteilungen ausblenden, Mitteilungen zeigen nur einen neutralen Text. Weder Medikamente noch Werte landen im Benachrichtigungsverlauf des Telefons. value=0 actionable=True
+32 3830 338 93	role=staticText label=Erinnerungen zeigen dann eine allgemeine Bezeichnung statt des Medikamentennamens.
 151 74 99 20	role=staticText label=Mitteilungen heading=True
 16 62 44 44	id=BackButton role=button label=Zurück actionable=True
 342 62 44 44	id=notifications.info role=button label=Info zu Mitteilungen actionable=True
@@ -202,13 +211,16 @@
 187 2482 80 32	text=7 Tage lines=1
 32 2568 258 32	text=Vorsorge-Erinnerung lines=1
 32 2671 284 32	text=Erinnerungen verwalten lines=1
-32 2743 127 32	text=Ereignisse lines=1
-32 2800 269 68	text=Medikamenten-Erinnerung lines=2
-32 2916 338 68	text=Sperrbildschirm-Privatsphäre lines=2
-32 3009 265 68	text=Medikamentenname verbergen lines=2
-32 3093 265 68	text=Inhalt in Mitteilungen ausblenden lines=2
-32 3164 338 189	text=Mitteilungen zeigen nur einen neutralen Text. Weder Medikamente noch Werte landen im Benachrichtigungsverlauf des Telefons. lines=6
-32 3368 338 93	text=Erinnerungen zeigen dann eine allgemeine Bezeichnung statt des Medikamentennamens. lines=3
+32 2743 231 32	text=Bereichs-Hinweise lines=1
+32 2800 265 68	text=Hinweis außerhalb des Bereichs lines=2
+32 2884 338 272	text=Keine medizinische Beratung. HealthLog vergleicht Werte nur mit den Referenz- oder Zielbereichen aus deinen Laborwerten und den von dir festgelegten Markern. Eigene Grenzwerte legt die App nie fest. lines=8
+32 3205 127 32	text=Ereignisse lines=1
+32 3261 269 68	text=Medikamenten-Erinnerung lines=2
+32 3378 338 68	text=Sperrbildschirm-Privatsphäre lines=2
+32 3470 265 68	text=Medikamentenname verbergen lines=2
+32 3555 265 68	text=Inhalt in Mitteilungen ausblenden lines=2
+32 3625 338 189	text=Mitteilungen zeigen nur einen neutralen Text. Weder Medikamente noch Werte landen im Benachrichtigungsverlauf des Telefons. lines=6
+32 3830 338 93	text=Erinnerungen zeigen dann eine allgemeine Bezeichnung statt des Medikamentennamens. lines=3
 151 74 99 20	text=Mitteilungen lines=1
 # germanLight
 32 144 338 18	role=staticText label=Kanäle heading=True
@@ -256,12 +268,15 @@
 323 1865 47 32	role=button label=Erhöhen actionable=True
 32 1951 338 18	role=staticText label=Vorsorge-Erinnerung heading=True
 32 1990 338 44	id=NotificationsScreen.manageReminders role=button label=Erinnerungen verwalten actionable=True
-32 2074 338 18	role=staticText label=Ereignisse heading=True
-32 2116 338 44	id=notifications.event.c1.MEDICATION_REMINDER role=switch label=Medikamenten-Erinnerung value=1 actionable=True
-32 2208 338 18	role=staticText label=Sperrbildschirm-Privatsphäre heading=True
-32 2250 338 44	id=NotificationsScreen.hideMedicationNameToggle role=switch label=Medikamentenname verbergen value=0 actionable=True
-32 2310 338 92	id=NotificationsScreen.hideNotificationContentToggle role=switch label=Inhalt in Mitteilungen ausblenden, Mitteilungen zeigen nur einen neutralen Text. Weder Medikamente noch Werte landen im Benachrichtigungsverlauf des Telefons. value=0 actionable=True
-32 2419 338 30	role=staticText label=Erinnerungen zeigen dann eine allgemeine Bezeichnung statt des Medikamentennamens.
+32 2074 338 18	role=staticText label=Bereichs-Hinweise heading=True
+32 2116 338 44	id=NotificationsScreen.outOfRangeNudgeToggle role=switch label=Hinweis außerhalb des Bereichs value=0 actionable=True
+32 2176 338 69	id=NotificationsScreen.outOfRangeNudgeDisclaimer role=staticText label=Keine medizinische Beratung. HealthLog vergleicht Werte nur mit den Referenz- oder Zielbereichen aus deinen Laborwerten und den von dir festgelegten Markern. Eigene Grenzwerte legt die App nie fest.
+32 2293 338 18	role=staticText label=Ereignisse heading=True
+32 2336 338 44	id=notifications.event.c1.MEDICATION_REMINDER role=switch label=Medikamenten-Erinnerung value=1 actionable=True
+32 2428 338 18	role=staticText label=Sperrbildschirm-Privatsphäre heading=True
+32 2470 338 44	id=NotificationsScreen.hideMedicationNameToggle role=switch label=Medikamentenname verbergen value=0 actionable=True
+32 2530 338 92	id=NotificationsScreen.hideNotificationContentToggle role=switch label=Inhalt in Mitteilungen ausblenden, Mitteilungen zeigen nur einen neutralen Text. Weder Medikamente noch Werte landen im Benachrichtigungsverlauf des Telefons. value=0 actionable=True
+32 2638 338 30	role=staticText label=Erinnerungen zeigen dann eine allgemeine Bezeichnung statt des Medikamentennamens.
 151 74 99 20	role=staticText label=Mitteilungen heading=True
 16 62 44 44	id=BackButton role=button label=Zurück actionable=True
 342 62 44 44	id=notifications.info role=button label=Info zu Mitteilungen actionable=True
@@ -308,13 +323,16 @@
 221 1872 47 18	text=7 Tage lines=1
 32 1951 338 18	text=Vorsorge-Erinnerung lines=1
 70 2003 168 18	text=Erinnerungen verwalten lines=1
-32 2074 338 18	text=Ereignisse lines=1
-32 2129 188 18	text=Medikamenten-Erinnerung lines=1
-32 2208 338 18	text=Sperrbildschirm-Privatsphäre lines=1
-32 2263 220 18	text=Medikamentenname verbergen lines=1
-32 2323 233 18	text=Inhalt in Mitteilungen ausblenden lines=1
-32 2356 338 46	text=Mitteilungen zeigen nur einen neutralen Text. Weder Medikamente noch Werte landen im Benachrichtigungsverlauf des Telefons. lines=3
-32 2419 338 30	text=Erinnerungen zeigen dann eine allgemeine Bezeichnung statt des Medikamentennamens. lines=2
+32 2074 338 18	text=Bereichs-Hinweise lines=1
+32 2129 225 18	text=Hinweis außerhalb des Bereichs lines=1
+32 2176 338 69	text=Keine medizinische Beratung. HealthLog vergleicht Werte nur mit den Referenz- oder Zielbereichen aus deinen Laborwerten und den von dir festgelegten Markern. Eigene Grenzwerte legt die App nie fest. lines=4
+32 2293 338 18	text=Ereignisse lines=1
+32 2349 188 18	text=Medikamenten-Erinnerung lines=1
+32 2428 338 18	text=Sperrbildschirm-Privatsphäre lines=1
+32 2483 220 18	text=Medikamentenname verbergen lines=1
+32 2543 233 18	text=Inhalt in Mitteilungen ausblenden lines=1
+32 2576 338 46	text=Mitteilungen zeigen nur einen neutralen Text. Weder Medikamente noch Werte landen im Benachrichtigungsverlauf des Telefons. lines=3
+32 2638 338 30	text=Erinnerungen zeigen dann eine allgemeine Bezeichnung statt des Medikamentennamens. lines=2
 151 74 99 20	text=Mitteilungen lines=1
 # koreanLight
 32 144 338 22	role=staticText label=채널 heading=True
@@ -362,12 +380,15 @@
 323 1908 47 32	role=button label=증가 actionable=True
 32 1994 338 22	role=staticText label=건강검진 알림 heading=True
 32 2036 338 44	id=NotificationsScreen.manageReminders role=button label=알림 관리 actionable=True
-32 2120 338 22	role=staticText label=이벤트 heading=True
-32 2167 338 44	id=notifications.event.c1.MEDICATION_REMINDER role=switch label=복약 알림 value=1 actionable=True
-32 2259 338 22	role=staticText label=잠금 화면 개인정보 보호 heading=True
-32 2305 338 44	id=NotificationsScreen.hideMedicationNameToggle role=switch label=약 이름 숨기기 value=0 actionable=True
-32 2365 338 80	id=NotificationsScreen.hideNotificationContentToggle role=switch label=알림 내용 숨기기, 알림에는 중립적인 문구만 표시돼요. 약 이름이나 측정값이 휴대폰의 알림 기록에 남지 않아요. value=0 actionable=True
-32 2461 274 18	role=staticText label=그러면 알림에 약 이름 대신 일반적인 문구가 표시돼요.
+32 2120 338 22	role=staticText label=범위 알림 heading=True
+32 2167 338 44	id=NotificationsScreen.outOfRangeNudgeToggle role=switch label=범위 이탈 알림 value=0 actionable=True
+32 2227 338 55	id=NotificationsScreen.outOfRangeNudgeDisclaimer role=staticText label=의학적 조언이 아니에요. HealthLog는 검사 결과의 참고 범위나 목표 범위, 직접 정의한 마커의 범위와 측정값을 비교할 뿐이며, 자체적으로 범위를 정하지 않아요.
+32 2330 338 22	role=staticText label=이벤트 heading=True
+32 2376 338 44	id=notifications.event.c1.MEDICATION_REMINDER role=switch label=복약 알림 value=1 actionable=True
+32 2468 338 22	role=staticText label=잠금 화면 개인정보 보호 heading=True
+32 2514 338 44	id=NotificationsScreen.hideMedicationNameToggle role=switch label=약 이름 숨기기 value=0 actionable=True
+32 2574 338 80	id=NotificationsScreen.hideNotificationContentToggle role=switch label=알림 내용 숨기기, 알림에는 중립적인 문구만 표시돼요. 약 이름이나 측정값이 휴대폰의 알림 기록에 남지 않아요. value=0 actionable=True
+32 2670 274 18	role=staticText label=그러면 알림에 약 이름 대신 일반적인 문구가 표시돼요.
 185 71 32 25	role=staticText label=알림 heading=True
 16 62 44 44	id=BackButton role=button label=뒤로 actionable=True
 342 62 44 44	id=notifications.info role=button label=알림 정보 actionable=True
@@ -414,11 +435,14 @@
 244 1913 23 22	text=7일 lines=1
 32 1994 338 22	text=건강검진 알림 lines=1
 70 2047 59 22	text=알림 관리 lines=1
-32 2120 338 22	text=이벤트 lines=1
-32 2178 59 22	text=복약 알림 lines=1
-32 2259 338 22	text=잠금 화면 개인정보 보호 lines=1
-32 2316 91 22	text=약 이름 숨기기 lines=1
-32 2376 105 22	text=알림 내용 숨기기 lines=1
-32 2411 338 34	text=알림에는 중립적인 문구만 표시돼요. 약 이름이나 측정값이 휴대폰의 알림 기록에 남지 않아요. lines=2
-32 2461 274 18	text=그러면 알림에 약 이름 대신 일반적인 문구가 표시돼요. lines=1
+32 2120 338 22	text=범위 알림 lines=1
+32 2178 91 22	text=범위 이탈 알림 lines=1
+32 2227 338 55	text=의학적 조언이 아니에요. HealthLog는 검사 결과의 참고 범위나 목표 범위, 직접 정의한 마커의 범위와 측정값을 비교할 뿐이며, 자체적으로 범위를 정하지 않아요. lines=3
+32 2330 338 22	text=이벤트 lines=1
+32 2387 59 22	text=복약 알림 lines=1
+32 2468 338 22	text=잠금 화면 개인정보 보호 lines=1
+32 2525 91 22	text=약 이름 숨기기 lines=1
+32 2585 105 22	text=알림 내용 숨기기 lines=1
+32 2620 338 34	text=알림에는 중립적인 문구만 표시돼요. 약 이름이나 측정값이 휴대폰의 알림 기록에 남지 않아요. lines=2
+32 2670 274 18	text=그러면 알림에 약 이름 대신 일반적인 문구가 표시돼요. lines=1
 185 71 32 25	text=알림 lines=1

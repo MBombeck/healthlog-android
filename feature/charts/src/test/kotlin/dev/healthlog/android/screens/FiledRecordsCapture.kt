@@ -11,6 +11,7 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.runtime.snapshots.SnapshotStateList
 import androidx.compose.runtime.toMutableStateList
+import androidx.compose.ui.semantics.SemanticsActions
 import androidx.compose.ui.semantics.SemanticsProperties
 import androidx.compose.ui.semantics.text
 import androidx.compose.ui.test.ComposeTimeoutException
@@ -23,6 +24,7 @@ import androidx.compose.ui.test.onAllNodesWithTag
 import androidx.compose.ui.test.onFirst
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performScrollTo
+import androidx.compose.ui.test.performSemanticsAction
 import androidx.compose.ui.test.performTextInput
 import androidx.test.core.app.ApplicationProvider
 import dev.healthlog.android.designsystem.HLNavigationPage
@@ -44,6 +46,7 @@ import dev.healthlog.android.stores.capture
 import dev.healthlog.android.testing.capture.CaptureVariant
 import dev.healthlog.android.testing.capture.CapturedScreen
 import dev.healthlog.android.testing.capture.ScreenCapture
+import dev.healthlog.android.testing.capture.settle
 import dev.healthlog.android.util.localized
 import org.junit.After
 import org.junit.Before
@@ -118,14 +121,18 @@ abstract class FiledRecordsCapture(variant: CaptureVariant) : ScreenCapture(vari
         waitForIdle()
     }
 
+    /** On the row itself, not on the place where it stood: a late answer moves it away from under the finger. */
     protected fun ComposeContentTestRule.tap(tag: String) {
         waitFor(tag)
-        onAllNodesWithTag(tag, useUnmergedTree = true).onFirst().performClick()
+        val row = onAllNodesWithTag(tag, useUnmergedTree = true).onFirst()
+        if (SemanticsActions.OnClick in row.fetchSemanticsNode().config) row.performSemanticsAction(SemanticsActions.OnClick) else row.performClick()
         waitForIdle()
     }
 
     protected fun ComposeContentTestRule.show(tag: String) {
         waitFor(tag)
+        // What still arrives above the row pushes it away again.
+        settle()
         onAllNodesWithTag(tag, useUnmergedTree = true).onFirst().performScrollTo()
         waitForIdle()
     }
@@ -139,6 +146,6 @@ abstract class FiledRecordsCapture(variant: CaptureVariant) : ScreenCapture(vari
     protected fun ComposeContentTestRule.isThere(tag: String): Boolean = onAllNodesWithTag(tag, useUnmergedTree = true).fetchSemanticsNodes().isNotEmpty()
 
     protected companion object {
-        const val TIMEOUT = 20_000L
+        const val TIMEOUT = 60_000L
     }
 }

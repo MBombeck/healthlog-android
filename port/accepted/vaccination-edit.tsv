@@ -1,6 +1,6 @@
 # englishDark
 0 0 402 874	id=vaccinations.detail role=other
-16 128 370 196	id=vaccinations.detail.facts role=other
+16 128 370 218	id=vaccinations.detail.facts role=other
 32 144 338 18	role=staticText label=Date, Sep 14, 2026
 32 166 338 18	role=staticText label=Free text, Boostrix
 32 188 338 18	role=staticText label=Series, Dose 2 of 3
@@ -8,28 +8,37 @@
 32 232 338 18	role=staticText label=Lot expiry date, Mar 31, 2027
 32 254 338 32	role=staticText label=Practice or doctor, Dr. Beispiel, Praxis am Markt
 32 290 338 18	role=staticText label=Injection site, Left upper arm
-16 348 370 20	role=staticText label=Note heading=True
-16 376 370 50	id=vaccinations.detail.note role=other
-32 392 338 18	role=staticText label=Arm war zwei Tage schwer
+32 312 338 18	role=staticText label=Next booster, Sep 14, 2036
+16 370 370 20	role=staticText label=Note heading=True
+16 398 370 50	id=vaccinations.detail.note role=other
+32 414 338 18	role=staticText label=Arm war zwei Tage schwer
+16 472 370 20	role=staticText label=Documents heading=True
+16 500 370 60	id=vaccinations.detail.documents role=other
+32 508 338 44	role=button label=Impfpass Seite 3, Sep 14, 2026 actionable=True
 169 74 64 20	role=staticText label=Tetanus heading=True
 16 62 44 44	id=BackButton role=button label=Back actionable=True
 342 62 44 44	id=vaccinations.detail.menu role=button label=More actionable=True
 0 62 402 812	id=vaccinations.sheet role=other
-32 85 338 44	id=vaccinations.field.vaccine role=button label=Vaccine, Tetanus actionable=True
-32 165 338 20	id=vaccinations.field.name role=textField label=as written on the record value=Boostrix actionable=True
-32 210 338 34	id=vaccinations.field.date role=other
-32 218 33 18	role=staticText label=Date
-246 210 124 34	role=button label=Sep 14, 2026 actionable=True
-32 281 338 44	id=vaccinations.field.doseNumber role=other
-32 294 62 18	role=staticText label=Dose no.
-343 293 27 20	role=button label=Dose no. value=2 actionable=True
-32 361 338 20	id=vaccinations.field.lot role=textField value=AC52B123 actionable=True
-32 401 338 44	id=vaccinations.field.hasLotExpiry role=switch label=Lot expiry date value=1 actionable=True
-32 466 338 34	id=vaccinations.field.lotExpiry role=other
-32 474 73 18	role=staticText label=Expires on
-246 466 124 34	role=button label=Mar 31, 2027 actionable=True
-32 521 338 44	role=staticText label=Practice or doctor, Dr. Beispiel
-32 614 338 64	id=vaccinations.field.note role=textField value=Arm war zwei Tage schwer actionable=True
+32 -120 338 44	id=vaccinations.field.vaccine role=button label=Vaccine, Tetanus actionable=True
+32 -40 338 20	id=vaccinations.field.name role=textField label=as written on the record value=Boostrix actionable=True
+32 5 338 34	id=vaccinations.field.date role=other
+32 13 33 18	role=staticText label=Date
+246 5 124 34	role=button label=Sep 14, 2026 actionable=True
+32 76 338 44	id=vaccinations.field.doseNumber role=other
+32 89 62 18	role=staticText label=Dose no.
+343 88 27 20	role=button label=Dose no. value=2 actionable=True
+32 156 338 20	id=vaccinations.field.lot role=textField value=AC52B123 actionable=True
+32 196 338 44	id=vaccinations.field.hasLotExpiry role=switch label=Lot expiry date value=1 actionable=True
+32 261 338 34	id=vaccinations.field.lotExpiry role=other
+32 269 73 18	role=staticText label=Expires on
+246 261 124 34	role=button label=Mar 31, 2027 actionable=True
+32 316 338 44	role=staticText label=Practice or doctor, Dr. Beispiel
+32 408 338 42	id=vaccinations.field.note role=textField label=Optional value=Arm war zwei Tage schwer actionable=True
+16 483 370 15	role=staticText label=Documents heading=True
+32 514 286 44	id=imaging.document.row role=staticText label=Impfpass Seite 3, Sep 14, 2026
+326 514 44 44	role=button label=Remove actionable=True
+32 574 338 44	id=vaccinations.documents.pick role=button label=Pick documents actionable=True
+32 634 338 44	id=vaccinations.documents.upload role=button label=Upload actionable=True
 16 702 370 44	id=vaccinations.advanced role=button label=Advanced value=Expanded actionable=True
 32 770 338 44	id=vaccinations.field.seriesDoses role=other
 32 783 107 18	role=staticText label=Doses in series
@@ -37,6 +46,7 @@
 32 830 338 44	id=vaccinations.field.site role=other
 32 843 90 18	role=staticText label=Injection site
 241 842 129 20	role=button label=Injection site value=Left upper arm actionable=True
+32 890 338 44	id=vaccinations.custom.open role=button label=Own vaccines actionable=True
 138 90 126 20	role=staticText label=Edit vaccination heading=True
 16 78 44 44	id=hl.sheet.close role=button label=Cancel actionable=True
 342 78 44 44	id=hl.sheet.confirm role=button label=Save actionable=True
@@ -55,32 +65,43 @@
 279 272 91 14	text=Praxis am Markt lines=1
 32 290 90 18	text=Injection site lines=1
 264 290 106 18	text=Left upper arm lines=1
-16 348 370 20	text=Note lines=1
-32 392 338 18	text=Arm war zwei Tage schwer lines=1
+32 312 91 18	text=Next booster lines=1
+273 312 97 18	text=Sep 14, 2036 lines=1
+16 370 370 20	text=Note lines=1
+32 414 338 18	text=Arm war zwei Tage schwer lines=1
+16 472 370 20	text=Documents lines=1
+70 513 118 18	text=Impfpass Seite 3 lines=1
+70 533 74 14	text=Sep 14, 2026 lines=1
 169 74 64 20	text=Tetanus lines=1
-32 98 56 18	text=Vaccine lines=1
-289 98 58 18	text=Tetanus lines=1
-32 165 338 20	text=Boostrix lines=1
-32 218 33 18	text=Date lines=1
-258 217 100 20	text=Sep 14, 2026 lines=1
-32 294 62 18	text=Dose no. lines=1
-343 293 10 20	text=2 lines=1
-32 361 338 20	text=AC52B123 lines=1
-32 414 105 18	text=Lot expiry date lines=1
-32 474 73 18	text=Expires on lines=1
-258 473 100 20	text=Mar 31, 2027 lines=1
-32 534 126 18	text=Practice or doctor lines=1
-289 534 81 18	text=Dr. Beispiel lines=1
-32 614 338 64	text=Arm war zwei Tage schwer lines=1
+32 -107 56 18	text=Vaccine lines=1
+289 -107 58 18	text=Tetanus lines=1
+32 -40 338 20	text=Boostrix lines=1
+32 13 33 18	text=Date lines=1
+258 12 100 20	text=Sep 14, 2026 lines=1
+32 89 62 18	text=Dose no. lines=1
+343 88 10 20	text=2 lines=1
+32 156 338 20	text=AC52B123 lines=1
+32 209 105 18	text=Lot expiry date lines=1
+32 269 73 18	text=Expires on lines=1
+258 268 100 20	text=Mar 31, 2027 lines=1
+32 329 126 18	text=Practice or doctor lines=1
+289 329 81 18	text=Dr. Beispiel lines=1
+32 408 338 42	text=Arm war zwei Tage schwer lines=1
+16 483 370 15	text=Documents lines=1
+70 519 118 18	text=Impfpass Seite 3 lines=1
+70 539 74 14	text=Sep 14, 2026 lines=1
+32 587 112 18	text=Pick documents lines=1
+32 647 50 18	text=Upload lines=1
 155 715 73 18	text=Advanced lines=1
 32 783 107 18	text=Doses in series lines=1
 343 782 11 20	text=3 lines=1
 32 843 90 18	text=Injection site lines=1
 241 842 113 20	text=Left upper arm lines=1
+32 903 99 18	text=Own vaccines lines=1
 138 90 126 20	text=Edit vaccination lines=1
 # germanLargestFont
 0 0 402 874	id=vaccinations.detail role=other
-16 128 370 551	id=vaccinations.detail.facts role=other
+16 128 370 622	id=vaccinations.detail.facts role=other
 32 144 338 67	role=staticText label=Datum, 14. Sept. 2026
 32 215 338 67	role=staticText label=Freitext, Boostrix
 32 285 338 67	role=staticText label=Serie, Dosis 2 von 3
@@ -88,28 +109,37 @@
 32 427 338 67	role=staticText label=Ablaufdatum der Charge, 31. März 2027
 32 497 338 95	role=staticText label=Praxis oder Arzt, Dr. Beispiel, Praxis am Markt
 32 597 338 67	role=staticText label=Impfstelle, Linker Oberarm
-16 703 370 35	role=staticText label=Notiz heading=True
-16 746 370 64	id=vaccinations.detail.note role=other
-32 762 338 32	role=staticText label=Arm war zwei Tage schwer
+32 667 338 67	role=staticText label=Nächste Auffrischung, 14. Sept. 2036
+16 774 370 35	role=staticText label=Notiz heading=True
+16 817 370 64	id=vaccinations.detail.note role=other
+32 833 338 32	role=staticText label=Arm war zwei Tage schwer
+16 905 370 35	role=staticText label=Dokumente heading=True
+16 948 370 119	id=vaccinations.detail.documents role=other
+32 956 338 103	role=button label=Impfpass Seite 3, 14. Sept. 2026 actionable=True
 91 74 220 20	role=staticText label=Tetanus (Wundstarrkrampf) heading=True
 16 62 44 44	id=BackButton role=button label=Zurück actionable=True
 342 62 44 44	id=vaccinations.detail.menu role=button label=Mehr actionable=True
 0 62 402 812	id=vaccinations.sheet role=other
-32 -235 338 69	id=vaccinations.field.vaccine role=button label=Impfstoff, Tetanus (Wundstarrkrampf) actionable=True
-32 -120 338 35	id=vaccinations.field.name role=textField label=wie im Impfpass angegeben value=Boostrix actionable=True
-32 -69 338 79	id=vaccinations.field.date role=other
-32 -69 80 32	role=staticText label=Datum
-32 -33 203 43	role=button label=14. Sept. 2026 actionable=True
-32 42 338 69	id=vaccinations.field.doseNumber role=other
-32 42 111 32	role=staticText label=Dosis-Nr.
-32 78 44 32	role=button label=Dosis-Nr. value=2 actionable=True
-32 157 338 35	id=vaccinations.field.lot role=textField value=AC52B123 actionable=True
-32 208 338 68	id=vaccinations.field.hasLotExpiry role=switch label=Ablaufdatum der Charge value=1 actionable=True
-32 292 338 79	id=vaccinations.field.lotExpiry role=other
-32 292 141 32	role=staticText label=Läuft ab am
-32 329 199 43	role=button label=31. März 2027 actionable=True
-32 387 338 69	role=staticText label=Praxis oder Arzt, Dr. Beispiel
-32 519 338 110	id=vaccinations.field.note role=textField value=Arm war zwei Tage schwer actionable=True
+32 -498 338 69	id=vaccinations.field.vaccine role=button label=Impfstoff, Tetanus (Wundstarrkrampf) actionable=True
+32 -383 338 35	id=vaccinations.field.name role=textField label=wie im Impfpass angegeben value=Boostrix actionable=True
+32 -332 338 79	id=vaccinations.field.date role=other
+32 -332 80 32	role=staticText label=Datum
+32 -296 203 43	role=button label=14. Sept. 2026 actionable=True
+32 -221 338 69	id=vaccinations.field.doseNumber role=other
+32 -221 111 32	role=staticText label=Dosis-Nr.
+32 -185 44 32	role=button label=Dosis-Nr. value=2 actionable=True
+32 -106 338 35	id=vaccinations.field.lot role=textField value=AC52B123 actionable=True
+32 -55 338 68	id=vaccinations.field.hasLotExpiry role=switch label=Ablaufdatum der Charge value=1 actionable=True
+32 29 338 79	id=vaccinations.field.lotExpiry role=other
+32 29 141 32	role=staticText label=Läuft ab am
+32 65 199 43	role=button label=31. März 2027 actionable=True
+32 124 338 69	role=staticText label=Praxis oder Arzt, Dr. Beispiel
+32 255 338 72	id=vaccinations.field.note role=textField label=Optional value=Arm war zwei Tage schwer actionable=True
+16 360 370 30	role=staticText label=Dokumente heading=True
+32 405 286 103	id=imaging.document.row role=staticText label=Impfpass Seite 3, 14. Sept. 2026
+326 435 44 44	role=button label=Entfernen actionable=True
+32 525 338 44	id=vaccinations.documents.pick role=button label=Dokumente wählen actionable=True
+32 585 338 44	id=vaccinations.documents.upload role=button label=Hochladen actionable=True
 16 653 370 44	id=vaccinations.advanced role=button label=Erweitert value=Ausgeklappt actionable=True
 32 721 338 69	id=vaccinations.field.seriesDoses role=other
 32 721 172 32	role=staticText label=Dosen in Serie
@@ -117,6 +147,7 @@
 32 805 338 69	id=vaccinations.field.site role=other
 32 805 117 32	role=staticText label=Impfstelle
 32 842 218 32	role=button label=Impfstelle value=Linker Oberarm actionable=True
+32 890 338 44	id=vaccinations.custom.open role=button label=Eigene Impfstoffe actionable=True
 123 90 156 20	role=staticText label=Impfung bearbeiten heading=True
 16 78 44 44	id=hl.sheet.close role=button label=Abbrechen actionable=True
 342 78 44 44	id=hl.sheet.confirm role=button label=Speichern actionable=True
@@ -135,32 +166,43 @@
 32 564 167 29	text=Praxis am Markt lines=1
 32 597 117 32	text=Impfstelle lines=1
 32 631 190 32	text=Linker Oberarm lines=1
-16 703 370 35	text=Notiz lines=1
-32 762 338 32	text=Arm war zwei Tage schwer lines=1
+32 667 260 32	text=Nächste Auffrischung lines=1
+32 702 186 32	text=14. Sept. 2036 lines=1
+16 774 370 35	text=Notiz lines=1
+32 833 338 32	text=Arm war zwei Tage schwer lines=1
+16 905 370 35	text=Dokumente lines=1
+32 996 200 32	text=Impfpass Seite 3 lines=1
+32 1030 148 29	text=14. Sept. 2026 lines=1
 91 74 220 20	text=Tetanus (Wundstarrkrampf) lines=1
-32 -235 108 32	text=Impfstoff lines=1
-32 -199 338 32	text=Tetanus (Wundstarrkrampf) lines=1
-32 -120 338 35	text=Boostrix lines=1
-32 -69 80 32	text=Datum lines=1
-44 -29 179 35	text=14. Sept. 2026 lines=1
-32 42 111 32	text=Dosis-Nr. lines=1
-32 78 16 32	text=2 lines=1
-32 157 338 35	text=AC52B123 lines=1
-32 208 265 68	text=Ablaufdatum der Charge lines=2
-32 292 141 32	text=Läuft ab am lines=1
-44 333 175 35	text=31. März 2027 lines=1
-32 387 189 32	text=Praxis oder Arzt lines=1
-32 424 136 32	text=Dr. Beispiel lines=1
-32 519 338 110	text=Arm war zwei Tage schwer lines=1
+32 -498 108 32	text=Impfstoff lines=1
+32 -462 338 32	text=Tetanus (Wundstarrkrampf) lines=1
+32 -383 338 35	text=Boostrix lines=1
+32 -332 80 32	text=Datum lines=1
+44 -292 179 35	text=14. Sept. 2026 lines=1
+32 -221 111 32	text=Dosis-Nr. lines=1
+32 -185 16 32	text=2 lines=1
+32 -106 338 35	text=AC52B123 lines=1
+32 -55 265 68	text=Ablaufdatum der Charge lines=2
+32 29 141 32	text=Läuft ab am lines=1
+44 69 175 35	text=31. März 2027 lines=1
+32 124 189 32	text=Praxis oder Arzt lines=1
+32 160 136 32	text=Dr. Beispiel lines=1
+32 255 338 72	text=Arm war zwei Tage schwer lines=1
+16 360 370 30	text=Dokumente lines=1
+32 446 200 32	text=Impfpass Seite 3 lines=1
+32 480 148 29	text=14. Sept. 2026 lines=1
+32 531 231 32	text=Dokumente wählen lines=1
+32 591 129 32	text=Hochladen lines=1
 129 659 112 32	text=Erweitert lines=1
 32 721 172 32	text=Dosen in Serie lines=1
 32 757 16 32	text=3 lines=1
 32 805 117 32	text=Impfstelle lines=1
 32 842 190 32	text=Linker Oberarm lines=1
+32 896 210 32	text=Eigene Impfstoffe lines=1
 123 90 156 20	text=Impfung bearbeiten lines=1
 # germanLight
 0 0 402 874	id=vaccinations.detail role=other
-16 128 370 196	id=vaccinations.detail.facts role=other
+16 128 370 218	id=vaccinations.detail.facts role=other
 32 144 338 18	role=staticText label=Datum, 14. Sept. 2026
 32 166 338 18	role=staticText label=Freitext, Boostrix
 32 188 338 18	role=staticText label=Serie, Dosis 2 von 3
@@ -168,28 +210,37 @@
 32 232 338 18	role=staticText label=Ablaufdatum der Charge, 31. März 2027
 32 254 338 32	role=staticText label=Praxis oder Arzt, Dr. Beispiel, Praxis am Markt
 32 290 338 18	role=staticText label=Impfstelle, Linker Oberarm
-16 348 370 20	role=staticText label=Notiz heading=True
-16 376 370 50	id=vaccinations.detail.note role=other
-32 392 338 18	role=staticText label=Arm war zwei Tage schwer
+32 312 338 18	role=staticText label=Nächste Auffrischung, 14. Sept. 2036
+16 370 370 20	role=staticText label=Notiz heading=True
+16 398 370 50	id=vaccinations.detail.note role=other
+32 414 338 18	role=staticText label=Arm war zwei Tage schwer
+16 472 370 20	role=staticText label=Dokumente heading=True
+16 500 370 60	id=vaccinations.detail.documents role=other
+32 508 338 44	role=button label=Impfpass Seite 3, 14. Sept. 2026 actionable=True
 91 74 220 20	role=staticText label=Tetanus (Wundstarrkrampf) heading=True
 16 62 44 44	id=BackButton role=button label=Zurück actionable=True
 342 62 44 44	id=vaccinations.detail.menu role=button label=Mehr actionable=True
 0 62 402 812	id=vaccinations.sheet role=other
-32 85 338 44	id=vaccinations.field.vaccine role=button label=Impfstoff, Tetanus (Wundstarrkrampf) actionable=True
-32 165 338 20	id=vaccinations.field.name role=textField label=wie im Impfpass angegeben value=Boostrix actionable=True
-32 210 338 34	id=vaccinations.field.date role=other
-32 218 46 18	role=staticText label=Datum
-236 210 134 34	role=button label=14. Sept. 2026 actionable=True
-32 281 338 44	id=vaccinations.field.doseNumber role=other
-32 294 66 18	role=staticText label=Dosis-Nr.
-343 293 27 20	role=button label=Dosis-Nr. value=2 actionable=True
-32 361 338 20	id=vaccinations.field.lot role=textField value=AC52B123 actionable=True
-32 401 338 44	id=vaccinations.field.hasLotExpiry role=switch label=Ablaufdatum der Charge value=1 actionable=True
-32 466 338 34	id=vaccinations.field.lotExpiry role=other
-32 474 83 18	role=staticText label=Läuft ab am
-238 466 132 34	role=button label=31. März 2027 actionable=True
-32 521 338 44	role=staticText label=Praxis oder Arzt, Dr. Beispiel
-32 614 338 64	id=vaccinations.field.note role=textField value=Arm war zwei Tage schwer actionable=True
+32 -120 338 44	id=vaccinations.field.vaccine role=button label=Impfstoff, Tetanus (Wundstarrkrampf) actionable=True
+32 -40 338 20	id=vaccinations.field.name role=textField label=wie im Impfpass angegeben value=Boostrix actionable=True
+32 5 338 34	id=vaccinations.field.date role=other
+32 13 46 18	role=staticText label=Datum
+236 5 134 34	role=button label=14. Sept. 2026 actionable=True
+32 76 338 44	id=vaccinations.field.doseNumber role=other
+32 89 66 18	role=staticText label=Dosis-Nr.
+343 88 27 20	role=button label=Dosis-Nr. value=2 actionable=True
+32 156 338 20	id=vaccinations.field.lot role=textField value=AC52B123 actionable=True
+32 196 338 44	id=vaccinations.field.hasLotExpiry role=switch label=Ablaufdatum der Charge value=1 actionable=True
+32 261 338 34	id=vaccinations.field.lotExpiry role=other
+32 269 83 18	role=staticText label=Läuft ab am
+238 261 132 34	role=button label=31. März 2027 actionable=True
+32 316 338 44	role=staticText label=Praxis oder Arzt, Dr. Beispiel
+32 408 338 42	id=vaccinations.field.note role=textField label=Optional value=Arm war zwei Tage schwer actionable=True
+16 483 370 15	role=staticText label=Dokumente heading=True
+32 514 286 44	id=imaging.document.row role=staticText label=Impfpass Seite 3, 14. Sept. 2026
+326 514 44 44	role=button label=Entfernen actionable=True
+32 574 338 44	id=vaccinations.documents.pick role=button label=Dokumente wählen actionable=True
+32 634 338 44	id=vaccinations.documents.upload role=button label=Hochladen actionable=True
 16 702 370 44	id=vaccinations.advanced role=button label=Erweitert value=Ausgeklappt actionable=True
 32 770 338 44	id=vaccinations.field.seriesDoses role=other
 32 783 102 18	role=staticText label=Dosen in Serie
@@ -197,6 +248,7 @@
 32 830 338 44	id=vaccinations.field.site role=other
 32 843 70 18	role=staticText label=Impfstelle
 235 842 135 20	role=button label=Impfstelle value=Linker Oberarm actionable=True
+32 890 338 44	id=vaccinations.custom.open role=button label=Eigene Impfstoffe actionable=True
 123 90 156 20	role=staticText label=Impfung bearbeiten heading=True
 16 78 44 44	id=hl.sheet.close role=button label=Abbrechen actionable=True
 342 78 44 44	id=hl.sheet.confirm role=button label=Speichern actionable=True
@@ -215,32 +267,43 @@
 279 272 91 14	text=Praxis am Markt lines=1
 32 290 70 18	text=Impfstelle lines=1
 259 290 111 18	text=Linker Oberarm lines=1
-16 348 370 20	text=Notiz lines=1
-32 392 338 18	text=Arm war zwei Tage schwer lines=1
+32 312 153 18	text=Nächste Auffrischung lines=1
+263 312 107 18	text=14. Sept. 2036 lines=1
+16 370 370 20	text=Notiz lines=1
+32 414 338 18	text=Arm war zwei Tage schwer lines=1
+16 472 370 20	text=Dokumente lines=1
+70 513 118 18	text=Impfpass Seite 3 lines=1
+70 533 81 14	text=14. Sept. 2026 lines=1
 91 74 220 20	text=Tetanus (Wundstarrkrampf) lines=1
-32 98 64 18	text=Impfstoff lines=1
-148 98 199 18	text=Tetanus (Wundstarrkrampf) lines=1
-32 165 338 20	text=Boostrix lines=1
-32 218 46 18	text=Datum lines=1
-248 217 110 20	text=14. Sept. 2026 lines=1
-32 294 66 18	text=Dosis-Nr. lines=1
-343 293 10 20	text=2 lines=1
-32 361 338 20	text=AC52B123 lines=1
-32 414 173 18	text=Ablaufdatum der Charge lines=1
-32 474 83 18	text=Läuft ab am lines=1
-250 473 108 20	text=31. März 2027 lines=1
-32 534 113 18	text=Praxis oder Arzt lines=1
-289 534 81 18	text=Dr. Beispiel lines=1
-32 614 338 64	text=Arm war zwei Tage schwer lines=1
+32 -107 64 18	text=Impfstoff lines=1
+148 -107 199 18	text=Tetanus (Wundstarrkrampf) lines=1
+32 -40 338 20	text=Boostrix lines=1
+32 13 46 18	text=Datum lines=1
+248 12 110 20	text=14. Sept. 2026 lines=1
+32 89 66 18	text=Dosis-Nr. lines=1
+343 88 10 20	text=2 lines=1
+32 156 338 20	text=AC52B123 lines=1
+32 209 173 18	text=Ablaufdatum der Charge lines=1
+32 269 83 18	text=Läuft ab am lines=1
+250 268 108 20	text=31. März 2027 lines=1
+32 329 113 18	text=Praxis oder Arzt lines=1
+289 329 81 18	text=Dr. Beispiel lines=1
+32 408 338 42	text=Arm war zwei Tage schwer lines=1
+16 483 370 15	text=Dokumente lines=1
+70 519 118 18	text=Impfpass Seite 3 lines=1
+70 539 81 14	text=14. Sept. 2026 lines=1
+32 587 135 18	text=Dokumente wählen lines=1
+32 647 76 18	text=Hochladen lines=1
 159 715 65 18	text=Erweitert lines=1
 32 783 102 18	text=Dosen in Serie lines=1
 343 782 11 20	text=3 lines=1
 32 843 70 18	text=Impfstelle lines=1
 235 842 119 20	text=Linker Oberarm lines=1
+32 903 124 18	text=Eigene Impfstoffe lines=1
 123 90 156 20	text=Impfung bearbeiten lines=1
 # koreanLight
 0 0 402 874	id=vaccinations.detail role=other
-16 128 370 223	id=vaccinations.detail.facts role=other
+16 128 370 249	id=vaccinations.detail.facts role=other
 32 144 338 22	role=staticText label=날짜, 2026년 9월 14일
 32 170 338 22	role=staticText label=직접 입력, Boostrix
 32 196 338 22	role=staticText label=접종 순서, 3회 중 2회차
@@ -248,28 +311,37 @@
 32 248 338 22	role=staticText label=로트 유효기간, 2027년 3월 31일
 32 274 338 35	role=staticText label=의료기관 또는 의사, Dr. Beispiel, Praxis am Markt
 32 313 338 22	role=staticText label=접종 부위, 왼쪽 위팔
-16 375 370 25	role=staticText label=메모 heading=True
-16 408 370 50	id=vaccinations.detail.note role=other
-32 424 338 18	role=staticText label=Arm war zwei Tage schwer
+32 339 338 22	role=staticText label=다음 추가 접종, 2036년 9월 14일
+16 401 370 25	role=staticText label=메모 heading=True
+16 434 370 50	id=vaccinations.detail.note role=other
+32 450 338 18	role=staticText label=Arm war zwei Tage schwer
+16 508 370 25	role=staticText label=문서 heading=True
+16 541 370 60	id=vaccinations.detail.documents role=other
+32 549 338 44	role=button label=Impfpass Seite 3, 2026년 9월 14일 actionable=True
 177 71 47 25	role=staticText label=파상풍 heading=True
 16 62 44 44	id=BackButton role=button label=뒤로 actionable=True
 342 62 44 44	id=vaccinations.detail.menu role=button label=더 보기 actionable=True
 0 62 402 812	id=vaccinations.sheet role=other
-32 82 338 44	id=vaccinations.field.vaccine role=button label=백신, 파상풍 actionable=True
-32 163 338 20	id=vaccinations.field.name role=textField label=기록에 적힌 그대로 value=Boostrix actionable=True
-32 207 338 34	id=vaccinations.field.date role=other
-32 213 28 22	role=staticText label=날짜
-223 207 147 34	role=button label=2026년 9월 14일 actionable=True
-32 278 338 44	id=vaccinations.field.doseNumber role=other
-32 289 59 22	role=staticText label=접종 차수
-343 290 27 20	role=button label=접종 차수 value=2 actionable=True
-32 359 338 20	id=vaccinations.field.lot role=textField value=AC52B123 actionable=True
-32 398 338 44	id=vaccinations.field.hasLotExpiry role=switch label=로트 유효기간 value=1 actionable=True
-32 463 338 34	id=vaccinations.field.lotExpiry role=other
-32 469 42 22	role=staticText label=만료일
-224 463 146 34	role=button label=2027년 3월 31일 actionable=True
-32 518 338 44	role=staticText label=의료기관 또는 의사, Dr. Beispiel
-32 614 338 64	id=vaccinations.field.note role=textField value=Arm war zwei Tage schwer actionable=True
+32 -127 338 44	id=vaccinations.field.vaccine role=button label=백신, 파상풍 actionable=True
+32 -45 338 20	id=vaccinations.field.name role=textField label=기록에 적힌 그대로 value=Boostrix actionable=True
+32 -2 338 34	id=vaccinations.field.date role=other
+32 4 28 22	role=staticText label=날짜
+223 -2 147 34	role=button label=2026년 9월 14일 actionable=True
+32 69 338 44	id=vaccinations.field.doseNumber role=other
+32 80 59 22	role=staticText label=접종 차수
+343 81 27 20	role=button label=접종 차수 value=2 actionable=True
+32 151 338 20	id=vaccinations.field.lot role=textField value=AC52B123 actionable=True
+32 189 338 44	id=vaccinations.field.hasLotExpiry role=switch label=로트 유효기간 value=1 actionable=True
+32 254 338 34	id=vaccinations.field.lotExpiry role=other
+32 260 42 22	role=staticText label=만료일
+224 254 146 34	role=button label=2027년 3월 31일 actionable=True
+32 309 338 44	role=staticText label=의료기관 또는 의사, Dr. Beispiel
+32 405 338 42	id=vaccinations.field.note role=textField label=선택 사항 value=Arm war zwei Tage schwer actionable=True
+16 479 370 19	role=staticText label=문서 heading=True
+32 514 286 44	id=imaging.document.row role=staticText label=Impfpass Seite 3, 2026년 9월 14일
+326 514 44 44	role=button label=삭제 actionable=True
+32 574 338 44	id=vaccinations.documents.pick role=button label=문서에서 선택 actionable=True
+32 634 338 44	id=vaccinations.documents.upload role=button label=올리기 actionable=True
 16 702 370 44	id=vaccinations.advanced role=button label=고급 value=펼침 actionable=True
 32 770 338 44	id=vaccinations.field.seriesDoses role=other
 32 781 77 22	role=staticText label=총 접종 횟수
@@ -277,6 +349,7 @@
 32 830 338 44	id=vaccinations.field.site role=other
 32 841 59 22	role=staticText label=접종 부위
 287 840 83 25	role=button label=접종 부위 value=왼쪽 위팔 actionable=True
+32 890 338 44	id=vaccinations.custom.open role=button label=직접 추가한 백신 actionable=True
 134 87 134 25	role=staticText label=예방접종 기록 편집 heading=True
 16 78 44 44	id=hl.sheet.close role=button label=취소 actionable=True
 342 78 44 44	id=hl.sheet.confirm role=button label=저장 actionable=True
@@ -295,26 +368,37 @@
 279 295 91 14	text=Praxis am Markt lines=1
 32 313 59 22	text=접종 부위 lines=1
 310 313 60 22	text=왼쪽 위팔 lines=1
-16 375 370 25	text=메모 lines=1
-32 424 338 18	text=Arm war zwei Tage schwer lines=1
+32 339 91 22	text=다음 추가 접종 lines=1
+254 339 116 22	text=2036년 9월 14일 lines=1
+16 401 370 25	text=메모 lines=1
+32 450 338 18	text=Arm war zwei Tage schwer lines=1
+16 508 370 25	text=문서 lines=1
+70 552 118 18	text=Impfpass Seite 3 lines=1
+70 572 90 18	text=2026년 9월 14일 lines=1
 177 71 47 25	text=파상풍 lines=1
-32 93 28 22	text=백신 lines=1
-305 93 42 22	text=파상풍 lines=1
-32 163 338 20	text=Boostrix lines=1
-32 213 28 22	text=날짜 lines=1
-235 211 123 25	text=2026년 9월 14일 lines=1
-32 289 59 22	text=접종 차수 lines=1
-343 290 10 20	text=2 lines=1
-32 359 338 20	text=AC52B123 lines=1
-32 409 87 22	text=로트 유효기간 lines=1
-32 469 42 22	text=만료일 lines=1
-236 467 122 25	text=2027년 3월 31일 lines=1
-32 529 118 22	text=의료기관 또는 의사 lines=1
-289 531 81 18	text=Dr. Beispiel lines=1
-32 614 338 64	text=Arm war zwei Tage schwer lines=1
+32 -116 28 22	text=백신 lines=1
+305 -116 42 22	text=파상풍 lines=1
+32 -45 338 20	text=Boostrix lines=1
+32 4 28 22	text=날짜 lines=1
+235 3 123 25	text=2026년 9월 14일 lines=1
+32 80 59 22	text=접종 차수 lines=1
+343 81 10 20	text=2 lines=1
+32 151 338 20	text=AC52B123 lines=1
+32 200 87 22	text=로트 유효기간 lines=1
+32 260 42 22	text=만료일 lines=1
+236 259 122 25	text=2027년 3월 31일 lines=1
+32 320 118 22	text=의료기관 또는 의사 lines=1
+289 322 81 18	text=Dr. Beispiel lines=1
+32 405 338 42	text=Arm war zwei Tage schwer lines=1
+16 479 370 19	text=문서 lines=1
+70 517 118 18	text=Impfpass Seite 3 lines=1
+70 537 90 18	text=2026년 9월 14일 lines=1
+32 585 87 22	text=문서에서 선택 lines=1
+32 645 42 22	text=올리기 lines=1
 178 713 28 22	text=고급 lines=1
 32 781 77 22	text=총 접종 횟수 lines=1
 343 782 11 20	text=3 lines=1
 32 841 59 22	text=접종 부위 lines=1
 287 840 67 25	text=왼쪽 위팔 lines=1
+32 901 105 22	text=직접 추가한 백신 lines=1
 134 87 134 25	text=예방접종 기록 편집 lines=1

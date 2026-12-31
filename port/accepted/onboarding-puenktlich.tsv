@@ -1,36 +1,36 @@
 # englishDark
-20 346 242 33	role=staticText label=Reminders on time
-20 391 362 64	role=staticText label=To save battery, Android holds apps back. Allow HealthLog to remind you at the exact minute, also while the phone sleeps.
-20 700 362 56	id=onboarding.onTime.allow role=button label=Allow actionable=True
-20 764 362 44	id=onboarding.onTime.skip role=button label=Later actionable=True
-20 346 242 33	text=Reminders on time lines=1
-20 391 362 64	text=To save battery, Android holds apps back. Allow HealthLog to remind you at the exact minute, also while the phone sleeps. lines=3
-175 716 51 24	text=Allow lines=1
-183 777 37 18	text=Later lines=1
+20 141 293 41	role=staticText label=Reminders on time heading=True
+20 194 362 64	role=staticText label=To save battery, Android holds apps back. Allow HealthLog to remind you at the exact minute, also while the phone sleeps.
+16 724 370 56	id=onboarding.onTime.allow role=button label=Allow actionable=True
+16 788 370 44	id=onboarding.onTime.skip role=button label=Later actionable=True
+20 141 293 41	text=Reminders on time lines=1
+20 194 362 64	text=To save battery, Android holds apps back. Allow HealthLog to remind you at the exact minute, also while the phone sleeps. lines=3
+175 740 51 24	text=Allow lines=1
+183 801 37 18	text=Later lines=1
 # germanLargestFont
-20 280 315 45	role=staticText label=Pünktlich erinnern
-20 336 362 185	role=staticText label=Um Akku zu sparen, bremst Android Apps aus. Erlaube HealthLog, auf die Minute zu erinnern, auch wenn das Telefon schläft.
-20 700 362 56	id=onboarding.onTime.allow role=button label=Erlauben actionable=True
-20 764 362 44	id=onboarding.onTime.skip role=button label=Später actionable=True
-20 280 315 45	text=Pünktlich erinnern lines=1
-20 336 362 185	text=Um Akku zu sparen, bremst Android Apps aus. Erlaube HealthLog, auf die Minute zu erinnern, auch wenn das Telefon schläft. lines=5
-133 708 135 41	text=Erlauben lines=1
-160 770 81 32	text=Später lines=1
+20 141 348 50	role=staticText label=Pünktlich erinnern heading=True
+20 203 362 185	role=staticText label=Um Akku zu sparen, bremst Android Apps aus. Erlaube HealthLog, auf die Minute zu erinnern, auch wenn das Telefon schläft.
+16 724 370 56	id=onboarding.onTime.allow role=button label=Erlauben actionable=True
+16 788 370 44	id=onboarding.onTime.skip role=button label=Später actionable=True
+20 141 348 50	text=Pünktlich erinnern lines=1
+20 203 362 185	text=Um Akku zu sparen, bremst Android Apps aus. Erlaube HealthLog, auf die Minute zu erinnern, auch wenn das Telefon schläft. lines=5
+133 732 135 41	text=Erlauben lines=1
+160 794 81 32	text=Später lines=1
 # germanLight
-20 346 238 33	role=staticText label=Pünktlich erinnern
-20 391 362 64	role=staticText label=Um Akku zu sparen, bremst Android Apps aus. Erlaube HealthLog, auf die Minute zu erinnern, auch wenn das Telefon schläft.
-20 700 362 56	id=onboarding.onTime.allow role=button label=Erlauben actionable=True
-20 764 362 44	id=onboarding.onTime.skip role=button label=Später actionable=True
-20 346 238 33	text=Pünktlich erinnern lines=1
-20 391 362 64	text=Um Akku zu sparen, bremst Android Apps aus. Erlaube HealthLog, auf die Minute zu erinnern, auch wenn das Telefon schläft. lines=3
-160 716 82 24	text=Erlauben lines=1
-178 777 47 18	text=Später lines=1
+20 141 290 41	role=staticText label=Pünktlich erinnern heading=True
+20 194 362 64	role=staticText label=Um Akku zu sparen, bremst Android Apps aus. Erlaube HealthLog, auf die Minute zu erinnern, auch wenn das Telefon schläft.
+16 724 370 56	id=onboarding.onTime.allow role=button label=Erlauben actionable=True
+16 788 370 44	id=onboarding.onTime.skip role=button label=Später actionable=True
+20 141 290 41	text=Pünktlich erinnern lines=1
+20 194 362 64	text=Um Akku zu sparen, bremst Android Apps aus. Erlaube HealthLog, auf die Minute zu erinnern, auch wenn das Telefon schläft. lines=3
+160 740 82 24	text=Erlauben lines=1
+178 801 47 18	text=Später lines=1
 # koreanLight
-20 339 163 41	role=staticText label=제시간에 알림
-20 393 362 69	role=staticText label=배터리를 아끼기 위해 Android는 앱을 제한해요. 휴대폰이 잠자기 상태일 때도 HealthLog가 정확한 시각에 알릴 수 있도록 허용해 주세요.
-20 700 362 56	id=onboarding.onTime.allow role=button label=허용 actionable=True
-20 764 362 44	id=onboarding.onTime.skip role=button label=나중에 actionable=True
-20 339 163 41	text=제시간에 알림 lines=1
-20 393 362 69	text=배터리를 아끼기 위해 Android는 앱을 제한해요. 휴대폰이 잠자기 상태일 때도 HealthLog가 정확한 시각에 알릴 수 있도록 허용해 주세요. lines=3
-182 713 37 30	text=허용 lines=1
-180 775 42 22	text=나중에 lines=1
+20 141 198 50	role=staticText label=제시간에 알림 heading=True
+20 203 362 69	role=staticText label=배터리를 아끼기 위해 Android는 앱을 제한해요. 휴대폰이 잠자기 상태일 때도 HealthLog가 정확한 시각에 알릴 수 있도록 허용해 주세요.
+16 724 370 56	id=onboarding.onTime.allow role=button label=허용 actionable=True
+16 788 370 44	id=onboarding.onTime.skip role=button label=나중에 actionable=True
+20 141 198 50	text=제시간에 알림 lines=1
+20 203 362 69	text=배터리를 아끼기 위해 Android는 앱을 제한해요. 휴대폰이 잠자기 상태일 때도 HealthLog가 정확한 시각에 알릴 수 있도록 허용해 주세요. lines=3
+182 737 37 30	text=허용 lines=1
+180 799 42 22	text=나중에 lines=1

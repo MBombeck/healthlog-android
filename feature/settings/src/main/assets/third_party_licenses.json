@@ -17,6 +17,14 @@
       "text": "licenses/material-symbols-Apache-2.0.txt"
     },
     {
+      "identity": "androidx-camerax",
+      "name": "AndroidX CameraX",
+      "version": "1.6.2",
+      "license": "Apache-2.0",
+      "source": "https://android.googlesource.com/platform/frameworks/support",
+      "text": "licenses/material-symbols-Apache-2.0.txt"
+    },
+    {
       "identity": "androidx-core",
       "name": "AndroidX Core",
       "version": "1.17.0",

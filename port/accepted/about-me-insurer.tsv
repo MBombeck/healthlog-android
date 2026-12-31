@@ -1,18 +1,27 @@
 # englishDark
 0 0 402 874	id=aboutMe.screen role=other
-32 -189 338 18	role=staticText label=Profile heading=True
-32 -150 338 18	role=staticText label=Name, Eine Person
-32 -116 338 18	role=staticText label=Email, person@example.org
-32 -58 338 18	role=staticText label=Body data heading=True
-32 -20 338 18	role=staticText label=Height, 176 cm
-32 14 338 18	role=staticText label=Biological sex, Female
-32 48 338 18	role=staticText label=Date of birth, April 12, 1985
-32 82 338 18	role=staticText label=Age, 41 years
-32 116 338 44	id=aboutMe.body.editInProfile role=button label=Edit in profile actionable=True
-32 192 338 44	id=aboutMe.injectionSitesRow role=button label=Injection sites actionable=True
-32 276 338 18	role=staticText label=Medical history heading=True
-32 318 338 44	id=more.row.allergies role=button label=Allergies, Substances and reactions actionable=True
-32 378 338 44	id=more.row.family_history role=button label=Family history actionable=True
+32 -535 338 18	role=staticText label=Profile heading=True
+32 -497 338 18	role=staticText label=Name, Eine Person
+32 -463 338 18	role=staticText label=Email, person@example.org
+32 -405 338 18	role=staticText label=Body data heading=True
+32 -366 338 18	role=staticText label=Height, 176 cm
+32 -332 338 18	role=staticText label=Biological sex, Female
+32 -298 338 18	role=staticText label=Date of birth, April 12, 1985
+32 -264 338 18	role=staticText label=Age, 41 years
+32 -230 338 44	id=aboutMe.body.editInProfile role=button label=Edit in profile actionable=True
+32 -154 338 44	id=aboutMe.injectionSitesRow role=button label=Injection sites actionable=True
+32 -70 338 18	role=staticText label=Medical history heading=True
+32 -28 338 44	id=more.row.allergies role=button label=Allergies, Substances and reactions actionable=True
+32 32 338 44	id=more.row.family_history role=button label=Family history actionable=True
+16 108 370 330	id=aboutMe.emergencyProfile role=other
+32 124 338 18	role=staticText label=Emergency details heading=True
+32 162 338 18	id=aboutMe.emergencyProfile.bloodType role=staticText label=Blood type, A positive
+32 196 338 18	id=aboutMe.emergencyProfile.organDonor role=staticText label=Organ donor, Yes
+32 230 338 18	id=aboutMe.emergencyProfile.advanceDirective role=staticText label=Advance directive, Not entered
+32 264 338 38	id=aboutMe.emergencyProfile.contacts role=staticText label=Emergency contacts, Alex, 0151 000000
+32 318 338 18	id=aboutMe.emergencyProfile.implants role=staticText label=Implants and devices, Not entered
+32 352 338 18	id=aboutMe.emergencyProfile.note role=staticText label=Additional notes, Not readable
+32 386 338 44	id=aboutMe.emergencyProfile.edit role=button label=Edit emergency details actionable=True
 32 470 338 44	id=aboutMe.row.anamnesis role=button label=Medical history, Smoking, alcohol, shift work actionable=True
 32 530 338 50	id=aboutMe.row.lifeCircumstances role=button label=Life circumstances, Smoking, alcohol, activity, work, habits and goals actionable=True
 32 629 338 18	role=staticText label=Glucose targets heading=True
@@ -22,26 +31,40 @@
 32 856 338 18	role=staticText label=Health insurer, Musterkasse
 163 74 77 20	role=staticText label=About me heading=True
 16 62 44 44	id=BackButton role=button label=Back actionable=True
-32 -189 338 18	text=Profile lines=1
-32 -150 42 18	text=Name lines=1
-285 -150 85 18	text=Eine Person lines=1
-32 -116 38 18	text=Email lines=1
-215 -116 155 18	text=person@example.org lines=1
-32 -58 338 18	text=Body data lines=1
-32 -20 46 18	text=Height lines=1
-293 -20 54 18	text=176 cm lines=1
-32 14 97 18	text=Biological sex lines=1
-295 14 52 18	text=Female lines=1
-32 48 88 18	text=Date of birth lines=1
-243 48 104 18	text=April 12, 1985 lines=1
-32 82 29 18	text=Age lines=1
-284 82 63 18	text=41 years lines=1
-70 129 93 18	text=Edit in profile lines=1
-32 205 97 18	text=Injection sites lines=1
-32 276 338 18	text=Medical history lines=1
-70 323 62 18	text=Allergies lines=1
-70 343 146 14	text=Substances and reactions lines=1
-70 391 99 18	text=Family history lines=1
+32 -535 338 18	text=Profile lines=1
+32 -497 42 18	text=Name lines=1
+285 -497 85 18	text=Eine Person lines=1
+32 -463 38 18	text=Email lines=1
+215 -463 155 18	text=person@example.org lines=1
+32 -405 338 18	text=Body data lines=1
+32 -366 46 18	text=Height lines=1
+293 -366 54 18	text=176 cm lines=1
+32 -332 97 18	text=Biological sex lines=1
+295 -332 52 18	text=Female lines=1
+32 -298 88 18	text=Date of birth lines=1
+243 -298 104 18	text=April 12, 1985 lines=1
+32 -264 29 18	text=Age lines=1
+284 -264 63 18	text=41 years lines=1
+70 -217 93 18	text=Edit in profile lines=1
+32 -141 97 18	text=Injection sites lines=1
+32 -70 338 18	text=Medical history lines=1
+70 -23 62 18	text=Allergies lines=1
+70 -3 146 14	text=Substances and reactions lines=1
+70 45 99 18	text=Family history lines=1
+32 124 338 18	text=Emergency details lines=1
+32 162 76 18	text=Blood type lines=1
+275 162 72 18	text=A positive lines=1
+32 196 88 18	text=Organ donor lines=1
+321 196 26 18	text=Yes lines=1
+32 230 128 18	text=Advance directive lines=1
+262 230 85 18	text=Not entered lines=1
+32 264 143 38	text=Emergency contacts lines=2
+207 264 140 18	text=Alex, 0151 000000 lines=1
+32 318 149 18	text=Implants and devices lines=1
+262 318 85 18	text=Not entered lines=1
+32 352 114 18	text=Additional notes lines=1
+255 352 92 18	text=Not readable lines=1
+70 399 161 18	text=Edit emergency details lines=1
 70 475 108 18	text=Medical history lines=1
 70 495 159 14	text=Smoking, alcohol, shift work lines=1
 70 530 133 18	text=Life circumstances lines=1
@@ -56,19 +79,28 @@
 163 74 77 20	text=About me lines=1
 # germanLargestFont
 0 0 402 874	id=aboutMe.screen role=other
-32 -1052 64 32	role=staticText label=Profil heading=True
-32 -1000 338 69	role=staticText label=Name, Eine Person
-32 -915 338 69	role=staticText label=E-Mail, person@example.org
-32 -806 152 32	role=staticText label=Körperdaten heading=True
-32 -754 338 69	role=staticText label=Größe, 176 cm
-32 -669 338 69	role=staticText label=Biologisches Geschlecht, Weiblich
-32 -584 338 69	role=staticText label=Geburtsdatum, 12. April 1985
-32 -500 338 69	role=staticText label=Alter, 41 Jahre
-32 -415 338 83	id=aboutMe.body.editInProfile role=button label=Im Profil bearbeiten actionable=True
-32 -300 338 44	id=aboutMe.injectionSitesRow role=button label=Injektionsstellen actionable=True
-32 -216 237 32	role=staticText label=Krankengeschichte heading=True
-32 -159 338 114	id=more.row.allergies role=button label=Allergien, Stoffe und Reaktionen actionable=True
-32 -30 338 83	id=more.row.family_history role=button label=Familienanamnese actionable=True
+32 -1736 64 32	role=staticText label=Profil heading=True
+32 -1683 338 69	role=staticText label=Name, Eine Person
+32 -1599 338 69	role=staticText label=E-Mail, person@example.org
+32 -1490 152 32	role=staticText label=Körperdaten heading=True
+32 -1437 338 69	role=staticText label=Größe, 176 cm
+32 -1353 338 69	role=staticText label=Biologisches Geschlecht, Weiblich
+32 -1268 338 69	role=staticText label=Geburtsdatum, 12. April 1985
+32 -1183 338 69	role=staticText label=Alter, 41 Jahre
+32 -1099 338 83	id=aboutMe.body.editInProfile role=button label=Im Profil bearbeiten actionable=True
+32 -984 338 44	id=aboutMe.injectionSitesRow role=button label=Injektionsstellen actionable=True
+32 -900 237 32	role=staticText label=Krankengeschichte heading=True
+32 -843 338 114	id=more.row.allergies role=button label=Allergien, Stoffe und Reaktionen actionable=True
+32 -713 338 83	id=more.row.family_history role=button label=Familienanamnese actionable=True
+16 -598 370 668	id=aboutMe.emergencyProfile role=other
+32 -582 150 32	role=staticText label=Notfalldaten heading=True
+32 -530 338 69	id=aboutMe.emergencyProfile.bloodType role=staticText label=Blutgruppe, A positiv
+32 -445 338 69	id=aboutMe.emergencyProfile.organDonor role=staticText label=Organspender, Ja
+32 -360 338 69	id=aboutMe.emergencyProfile.advanceDirective role=staticText label=Patientenverfügung, Nicht eingetragen
+32 -276 338 69	id=aboutMe.emergencyProfile.contacts role=staticText label=Notfallkontakte, Alex, 0151 000000
+32 -191 338 69	id=aboutMe.emergencyProfile.implants role=staticText label=Implantate und Geräte, Nicht eingetragen
+32 -106 338 69	id=aboutMe.emergencyProfile.note role=staticText label=Weitere Hinweise, Nicht lesbar
+32 -22 338 83	id=aboutMe.emergencyProfile.edit role=button label=Notfalldaten bearbeiten actionable=True
 32 101 338 146	id=aboutMe.row.anamnesis role=button label=Anamnese, Rauchen, Alkohol, Schichtarbeit actionable=True
 32 263 338 178	id=aboutMe.row.lifeCircumstances role=button label=Lebensumstände, Rauchen, Alkohol, Bewegung, Arbeit, Gewohnheiten und Ziele actionable=True
 32 489 226 32	role=staticText label=Glukose-Zielwerte heading=True
@@ -78,26 +110,40 @@
 32 805 338 69	role=staticText label=Krankenkasse, Musterkasse
 160 74 82 20	role=staticText label=Über mich heading=True
 16 62 44 44	id=BackButton role=button label=Zurück actionable=True
-32 -1052 64 32	text=Profil lines=1
-32 -1000 71 32	text=Name lines=1
-32 -963 144 32	text=Eine Person lines=1
-32 -915 77 32	text=E-Mail lines=1
-32 -879 262 32	text=person@example.org lines=1
-32 -806 152 32	text=Körperdaten lines=1
-32 -754 74 32	text=Größe lines=1
-32 -717 96 32	text=176 cm lines=1
-32 -669 294 32	text=Biologisches Geschlecht lines=1
-32 -633 105 32	text=Weiblich lines=1
-32 -584 173 32	text=Geburtsdatum lines=1
-32 -548 180 32	text=12. April 1985 lines=1
-32 -500 57 32	text=Alter lines=1
-32 -463 110 32	text=41 Jahre lines=1
-32 -364 232 32	text=Im Profil bearbeiten lines=1
-32 -294 193 32	text=Injektionsstellen lines=1
-32 -216 237 32	text=Krankengeschichte lines=1
-32 -109 105 32	text=Allergien lines=1
-32 -74 228 29	text=Stoffe und Reaktionen lines=1
-32 21 224 32	text=Familienanamnese lines=1
+32 -1736 64 32	text=Profil lines=1
+32 -1683 71 32	text=Name lines=1
+32 -1647 144 32	text=Eine Person lines=1
+32 -1599 77 32	text=E-Mail lines=1
+32 -1562 262 32	text=person@example.org lines=1
+32 -1490 152 32	text=Körperdaten lines=1
+32 -1437 74 32	text=Größe lines=1
+32 -1401 96 32	text=176 cm lines=1
+32 -1353 294 32	text=Biologisches Geschlecht lines=1
+32 -1316 105 32	text=Weiblich lines=1
+32 -1268 173 32	text=Geburtsdatum lines=1
+32 -1232 180 32	text=12. April 1985 lines=1
+32 -1183 57 32	text=Alter lines=1
+32 -1147 110 32	text=41 Jahre lines=1
+32 -1048 232 32	text=Im Profil bearbeiten lines=1
+32 -978 193 32	text=Injektionsstellen lines=1
+32 -900 237 32	text=Krankengeschichte lines=1
+32 -792 105 32	text=Allergien lines=1
+32 -758 228 29	text=Stoffe und Reaktionen lines=1
+32 -663 224 32	text=Familienanamnese lines=1
+32 -582 150 32	text=Notfalldaten lines=1
+32 -530 133 32	text=Blutgruppe lines=1
+32 -493 107 32	text=A positiv lines=1
+32 -445 171 32	text=Organspender lines=1
+32 -409 30 32	text=Ja lines=1
+32 -360 236 32	text=Patientenverfügung lines=1
+32 -324 219 32	text=Nicht eingetragen lines=1
+32 -276 182 32	text=Notfallkontakte lines=1
+32 -239 245 32	text=Alex, 0151 000000 lines=1
+32 -191 266 32	text=Implantate und Geräte lines=1
+32 -155 219 32	text=Nicht eingetragen lines=1
+32 -106 207 32	text=Weitere Hinweise lines=1
+32 -70 147 32	text=Nicht lesbar lines=1
+32 29 280 32	text=Notfalldaten bearbeiten lines=1
 32 152 128 32	text=Anamnese lines=1
 32 186 307 61	text=Rauchen, Alkohol, Schichtarbeit lines=2
 32 314 207 32	text=Lebensumstände lines=1
@@ -112,19 +158,28 @@
 160 74 82 20	text=Über mich lines=1
 # germanLight
 0 0 402 874	id=aboutMe.screen role=other
-32 -189 338 18	role=staticText label=Profil heading=True
-32 -150 338 18	role=staticText label=Name, Eine Person
-32 -116 338 18	role=staticText label=E-Mail, person@example.org
-32 -58 338 18	role=staticText label=Körperdaten heading=True
-32 -20 338 18	role=staticText label=Größe, 176 cm
-32 14 338 18	role=staticText label=Biologisches Geschlecht, Weiblich
-32 48 338 18	role=staticText label=Geburtsdatum, 12. April 1985
-32 82 338 18	role=staticText label=Alter, 41 Jahre
-32 116 338 44	id=aboutMe.body.editInProfile role=button label=Im Profil bearbeiten actionable=True
-32 192 338 44	id=aboutMe.injectionSitesRow role=button label=Injektionsstellen actionable=True
-32 276 338 18	role=staticText label=Krankengeschichte heading=True
-32 318 338 44	id=more.row.allergies role=button label=Allergien, Stoffe und Reaktionen actionable=True
-32 378 338 44	id=more.row.family_history role=button label=Familienanamnese actionable=True
+32 -535 338 18	role=staticText label=Profil heading=True
+32 -497 338 18	role=staticText label=Name, Eine Person
+32 -463 338 18	role=staticText label=E-Mail, person@example.org
+32 -405 338 18	role=staticText label=Körperdaten heading=True
+32 -366 338 18	role=staticText label=Größe, 176 cm
+32 -332 338 18	role=staticText label=Biologisches Geschlecht, Weiblich
+32 -298 338 18	role=staticText label=Geburtsdatum, 12. April 1985
+32 -264 338 18	role=staticText label=Alter, 41 Jahre
+32 -230 338 44	id=aboutMe.body.editInProfile role=button label=Im Profil bearbeiten actionable=True
+32 -154 338 44	id=aboutMe.injectionSitesRow role=button label=Injektionsstellen actionable=True
+32 -70 338 18	role=staticText label=Krankengeschichte heading=True
+32 -28 338 44	id=more.row.allergies role=button label=Allergien, Stoffe und Reaktionen actionable=True
+32 32 338 44	id=more.row.family_history role=button label=Familienanamnese actionable=True
+16 108 370 330	id=aboutMe.emergencyProfile role=other
+32 124 338 18	role=staticText label=Notfalldaten heading=True
+32 162 338 18	id=aboutMe.emergencyProfile.bloodType role=staticText label=Blutgruppe, A positiv
+32 196 338 18	id=aboutMe.emergencyProfile.organDonor role=staticText label=Organspender, Ja
+32 230 338 18	id=aboutMe.emergencyProfile.advanceDirective role=staticText label=Patientenverfügung, Nicht eingetragen
+32 264 338 18	id=aboutMe.emergencyProfile.contacts role=staticText label=Notfallkontakte, Alex, 0151 000000
+32 298 338 38	id=aboutMe.emergencyProfile.implants role=staticText label=Implantate und Geräte, Nicht eingetragen
+32 352 338 18	id=aboutMe.emergencyProfile.note role=staticText label=Weitere Hinweise, Nicht lesbar
+32 386 338 44	id=aboutMe.emergencyProfile.edit role=button label=Notfalldaten bearbeiten actionable=True
 32 470 338 44	id=aboutMe.row.anamnesis role=button label=Anamnese, Rauchen, Alkohol, Schichtarbeit actionable=True
 32 530 338 50	id=aboutMe.row.lifeCircumstances role=button label=Lebensumstände, Rauchen, Alkohol, Bewegung, Arbeit, Gewohnheiten und Ziele actionable=True
 32 629 338 18	role=staticText label=Glukose-Zielwerte heading=True
@@ -134,26 +189,40 @@
 32 856 338 18	role=staticText label=Krankenkasse, Musterkasse
 160 74 82 20	role=staticText label=Über mich heading=True
 16 62 44 44	id=BackButton role=button label=Zurück actionable=True
-32 -189 338 18	text=Profil lines=1
-32 -150 42 18	text=Name lines=1
-285 -150 85 18	text=Eine Person lines=1
-32 -116 45 18	text=E-Mail lines=1
-215 -116 155 18	text=person@example.org lines=1
-32 -58 338 18	text=Körperdaten lines=1
-32 -20 43 18	text=Größe lines=1
-293 -20 54 18	text=176 cm lines=1
-32 14 173 18	text=Biologisches Geschlecht lines=1
-285 14 62 18	text=Weiblich lines=1
-32 48 101 18	text=Geburtsdatum lines=1
-243 48 104 18	text=12. April 1985 lines=1
-32 82 34 18	text=Alter lines=1
-283 82 64 18	text=41 Jahre lines=1
-70 129 139 18	text=Im Profil bearbeiten lines=1
-32 205 114 18	text=Injektionsstellen lines=1
-32 276 338 18	text=Krankengeschichte lines=1
-70 323 63 18	text=Allergien lines=1
-70 343 125 14	text=Stoffe und Reaktionen lines=1
-70 391 131 18	text=Familienanamnese lines=1
+32 -535 338 18	text=Profil lines=1
+32 -497 42 18	text=Name lines=1
+285 -497 85 18	text=Eine Person lines=1
+32 -463 45 18	text=E-Mail lines=1
+215 -463 155 18	text=person@example.org lines=1
+32 -405 338 18	text=Körperdaten lines=1
+32 -366 43 18	text=Größe lines=1
+293 -366 54 18	text=176 cm lines=1
+32 -332 173 18	text=Biologisches Geschlecht lines=1
+285 -332 62 18	text=Weiblich lines=1
+32 -298 101 18	text=Geburtsdatum lines=1
+243 -298 104 18	text=12. April 1985 lines=1
+32 -264 34 18	text=Alter lines=1
+283 -264 64 18	text=41 Jahre lines=1
+70 -217 139 18	text=Im Profil bearbeiten lines=1
+32 -141 114 18	text=Injektionsstellen lines=1
+32 -70 338 18	text=Krankengeschichte lines=1
+70 -23 63 18	text=Allergien lines=1
+70 -3 125 14	text=Stoffe und Reaktionen lines=1
+70 45 131 18	text=Familienanamnese lines=1
+32 124 338 18	text=Notfalldaten lines=1
+32 162 78 18	text=Blutgruppe lines=1
+284 162 63 18	text=A positiv lines=1
+32 196 101 18	text=Organspender lines=1
+330 196 17 18	text=Ja lines=1
+32 230 139 18	text=Patientenverfügung lines=1
+218 230 129 18	text=Nicht eingetragen lines=1
+32 264 107 18	text=Notfallkontakte lines=1
+207 264 140 18	text=Alex, 0151 000000 lines=1
+32 298 154 38	text=Implantate und Geräte lines=2
+218 298 129 18	text=Nicht eingetragen lines=1
+32 352 123 18	text=Weitere Hinweise lines=1
+260 352 87 18	text=Nicht lesbar lines=1
+70 399 166 18	text=Notfalldaten bearbeiten lines=1
 70 475 75 18	text=Anamnese lines=1
 70 495 179 14	text=Rauchen, Alkohol, Schichtarbeit lines=1
 70 530 121 18	text=Lebensumstände lines=1
@@ -168,19 +237,28 @@
 160 74 82 20	text=Über mich lines=1
 # koreanLight
 0 0 402 874	id=aboutMe.screen role=other
-32 -238 338 22	role=staticText label=프로필 heading=True
-32 -195 338 22	role=staticText label=이름, Eine Person
-32 -157 338 22	role=staticText label=이메일, person@example.org
-32 -95 338 22	role=staticText label=신체 정보 heading=True
-32 -53 338 22	role=staticText label=키, 176 cm
-32 -15 338 22	role=staticText label=생물학적 성별, 여성
-32 23 338 22	role=staticText label=생년월일, 1985년 4월 12일
-32 61 338 22	role=staticText label=나이, 41세
-32 99 338 44	id=aboutMe.body.editInProfile role=button label=프로필에서 편집 actionable=True
-32 175 338 44	id=aboutMe.injectionSitesRow role=button label=주사 부위 actionable=True
-32 259 338 22	role=staticText label=병력 heading=True
-32 305 338 44	id=more.row.allergies role=button label=알레르기, 물질과 반응 actionable=True
-32 365 338 44	id=more.row.family_history role=button label=가족력 actionable=True
+32 -592 338 22	role=staticText label=프로필 heading=True
+32 -550 338 22	role=staticText label=이름, Eine Person
+32 -512 338 22	role=staticText label=이메일, person@example.org
+32 -450 338 22	role=staticText label=신체 정보 heading=True
+32 -407 338 22	role=staticText label=키, 176 cm
+32 -369 338 22	role=staticText label=생물학적 성별, 여성
+32 -331 338 22	role=staticText label=생년월일, 1985년 4월 12일
+32 -293 338 22	role=staticText label=나이, 41세
+32 -255 338 44	id=aboutMe.body.editInProfile role=button label=프로필에서 편집 actionable=True
+32 -179 338 44	id=aboutMe.injectionSitesRow role=button label=주사 부위 actionable=True
+32 -95 338 22	role=staticText label=병력 heading=True
+32 -49 338 44	id=more.row.allergies role=button label=알레르기, 물질과 반응 actionable=True
+32 11 338 44	id=more.row.family_history role=button label=가족력 actionable=True
+16 87 370 338	id=aboutMe.emergencyProfile role=other
+32 103 338 22	role=staticText label=응급 정보 heading=True
+32 145 338 22	id=aboutMe.emergencyProfile.bloodType role=staticText label=혈액형, A형 Rh 양성
+32 183 338 22	id=aboutMe.emergencyProfile.organDonor role=staticText label=장기 기증, 예
+32 221 338 22	id=aboutMe.emergencyProfile.advanceDirective role=staticText label=사전의향서, 입력 안 함
+32 259 338 22	id=aboutMe.emergencyProfile.contacts role=staticText label=비상 연락처, Alex, 0151 000000
+32 297 338 22	id=aboutMe.emergencyProfile.implants role=staticText label=삽입물 및 의료기기, 입력 안 함
+32 335 338 22	id=aboutMe.emergencyProfile.note role=staticText label=추가 메모, 읽을 수 없음
+32 373 338 44	id=aboutMe.emergencyProfile.edit role=button label=응급 정보 편집 actionable=True
 32 457 338 44	id=aboutMe.row.anamnesis role=button label=병력, 흡연, 음주, 교대 근무 actionable=True
 32 517 338 44	id=aboutMe.row.lifeCircumstances role=button label=생활 환경, 흡연, 음주, 활동, 일, 습관과 목표 actionable=True
 32 609 338 22	role=staticText label=혈당 목표 heading=True
@@ -190,26 +268,40 @@
 32 852 338 22	role=staticText label=건강보험사, Musterkasse
 167 71 67 25	role=staticText label=나에 대해 heading=True
 16 62 44 44	id=BackButton role=button label=뒤로 actionable=True
-32 -238 338 22	text=프로필 lines=1
-32 -195 28 22	text=이름 lines=1
-285 -192 85 18	text=Eine Person lines=1
-32 -157 42 22	text=이메일 lines=1
-215 -154 155 18	text=person@example.org lines=1
-32 -95 338 22	text=신체 정보 lines=1
-32 -53 14 22	text=키 lines=1
-293 -50 54 18	text=176 cm lines=1
-32 -15 87 22	text=생물학적 성별 lines=1
-319 -15 28 22	text=여성 lines=1
-32 23 55 22	text=생년월일 lines=1
-231 23 116 22	text=1985년 4월 12일 lines=1
-32 61 28 22	text=나이 lines=1
-314 61 33 22	text=41세 lines=1
-70 110 101 22	text=프로필에서 편집 lines=1
-32 186 59 22	text=주사 부위 lines=1
-32 259 338 22	text=병력 lines=1
-70 306 55 22	text=알레르기 lines=1
-70 330 60 18	text=물질과 반응 lines=1
-70 376 42 22	text=가족력 lines=1
+32 -592 338 22	text=프로필 lines=1
+32 -550 28 22	text=이름 lines=1
+285 -547 85 18	text=Eine Person lines=1
+32 -512 42 22	text=이메일 lines=1
+215 -509 155 18	text=person@example.org lines=1
+32 -450 338 22	text=신체 정보 lines=1
+32 -407 14 22	text=키 lines=1
+293 -404 54 18	text=176 cm lines=1
+32 -369 87 22	text=생물학적 성별 lines=1
+319 -369 28 22	text=여성 lines=1
+32 -331 55 22	text=생년월일 lines=1
+231 -331 116 22	text=1985년 4월 12일 lines=1
+32 -293 28 22	text=나이 lines=1
+314 -293 33 22	text=41세 lines=1
+70 -244 101 22	text=프로필에서 편집 lines=1
+32 -168 59 22	text=주사 부위 lines=1
+32 -95 338 22	text=병력 lines=1
+70 -48 55 22	text=알레르기 lines=1
+70 -24 60 18	text=물질과 반응 lines=1
+70 22 42 22	text=가족력 lines=1
+32 103 338 22	text=응급 정보 lines=1
+32 145 42 22	text=혈액형 lines=1
+268 145 79 22	text=A형 Rh 양성 lines=1
+32 183 59 22	text=장기 기증 lines=1
+333 183 14 22	text=예 lines=1
+32 221 69 22	text=사전의향서 lines=1
+284 221 63 22	text=입력 안 함 lines=1
+32 259 73 22	text=비상 연락처 lines=1
+207 262 140 18	text=Alex, 0151 000000 lines=1
+32 297 118 22	text=삽입물 및 의료기기 lines=1
+284 297 63 22	text=입력 안 함 lines=1
+32 335 59 22	text=추가 메모 lines=1
+270 335 77 22	text=읽을 수 없음 lines=1
+70 384 91 22	text=응급 정보 편집 lines=1
 70 458 28 22	text=병력 lines=1
 70 482 107 18	text=흡연, 음주, 교대 근무 lines=1
 70 518 59 22	text=생활 환경 lines=1

@@ -323,7 +323,7 @@
         "artefact" : "seen",
         "confirm" : true,
         "kind" : "ai_full",
-        "signedAt" : "2026-12-25T18:10:51Z"
+        "signedAt" : "2026-12-30T19:17:06Z"
       },
       "headers" : {
         "Accept" : "application/json",
@@ -376,7 +376,7 @@
     }
   ],
   "flow" : "settings.assistant",
-  "moment" : "2026-12-25T18:10:49Z",
+  "moment" : "2026-12-30T19:17:03Z",
   "said" : [
     "openai|true|f7a1",
     "frugal|1",

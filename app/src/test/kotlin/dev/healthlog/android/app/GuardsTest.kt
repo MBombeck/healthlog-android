@@ -103,6 +103,19 @@ class GuardsTest {
         assertEquals("missing in configChanges", emptyList<String>(), changes - handled.toSet())
     }
 
+    /**
+     * What is settled comes out of the store, the ledger and the queue. A page that remembers it under keys of its own
+     * misses the writer nobody thought of, and names a dose that is done as the next one.
+     */
+    @Test
+    fun `no page keeps the settled doses under keys of its own`() {
+        val pages = File("../feature").walk().filter { it.extension == "kt" && "/src/main/" in it.path }.filter { "settledDoses()" in it.readText() }.toList()
+        assertTrue("the guard looks at nothing", pages.size > 3)
+        val kept = Regex("""remember\([^)]*\)\s*\{(?!\s*derivedStateOf)[^}]*settledDoses\(\)""")
+        assertEquals(emptyList<String>(), pages.filter { kept.containsMatchIn(it.readText()) }.map { it.name })
+        assertTrue(kept.containsMatchIn("remember(a.b, c) { store.settledDoses() }"))
+    }
+
     /** `PrivacyCoverPolicy`: the phone always covers the app in the overview. */
     @Test
     fun `the overview of the running apps shows nothing`() {

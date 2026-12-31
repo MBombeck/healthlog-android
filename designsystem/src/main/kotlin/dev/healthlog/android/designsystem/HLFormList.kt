@@ -4,6 +4,7 @@ import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.PaddingValues
+import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.heightIn
@@ -28,6 +29,10 @@ import androidx.compose.ui.unit.dp
 /**
  * A page like [HLPage] whose elements are made as they come into view, for the
  * few lists with hundreds of rows. [spacing] stands between two elements.
+ *
+ * A lazy list holds on to the element it shows first, so what comes in above it
+ * later, a card or a new row, stays out of sight. The first element here is an
+ * empty one that never changes: a page that stands at its top stays there.
  */
 @Composable
 fun HLLazyPage(modifier: Modifier = Modifier, state: LazyListState = rememberLazyListState(), spacing: Dp = 0.dp, content: LazyListScope.() -> Unit) {
@@ -37,18 +42,22 @@ fun HLLazyPage(modifier: Modifier = Modifier, state: LazyListState = rememberLaz
         CompositionLocalProvider(LocalHLGlassState provides null, LocalHlContainerGap provides HLContainerGap(before = spacing, after = 0.dp)) {
             LazyColumn(
                 Modifier.imePadding().fillMaxSize().scrollDismissesKeyboard(), state,
-                contentPadding = remember(safeArea, page) { SummedPadding(safeArea, page) },
+                contentPadding = remember(safeArea, page, spacing) { SummedPadding(safeArea, page, spacing) },
                 verticalArrangement = Arrangement.spacedBy(spacing),
                 horizontalAlignment = Alignment.CenterHorizontally,
-                content = content,
-            )
+            ) {
+                item(key = TOP) { Spacer(Modifier) }
+                content()
+            }
         }
     }
 }
 
-/** Both together, asked for in the layout: a banner that pushes the page down does not compose it again in every frame. */
-private class SummedPadding(private val outer: PaddingValues, private val inner: PaddingValues) : PaddingValues {
-    override fun calculateTopPadding() = outer.calculateTopPadding() + inner.calculateTopPadding()
+private const val TOP = "HLLazyPage.top"
+
+/** Both together without the gap after the empty first element, asked for in the layout: a banner that pushes the page down does not compose it again in every frame. */
+private class SummedPadding(private val outer: PaddingValues, private val inner: PaddingValues, private val spacing: Dp) : PaddingValues {
+    override fun calculateTopPadding() = (outer.calculateTopPadding() + inner.calculateTopPadding() - spacing).coerceAtLeast(0.dp)
     override fun calculateBottomPadding() = outer.calculateBottomPadding() + inner.calculateBottomPadding()
     override fun calculateLeftPadding(layoutDirection: LayoutDirection) = inner.calculateLeftPadding(layoutDirection)
     override fun calculateRightPadding(layoutDirection: LayoutDirection) = inner.calculateRightPadding(layoutDirection)

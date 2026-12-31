@@ -428,8 +428,9 @@
 136 140 52 38	id=insights.tabStrip.pill.weight role=button label=체중 actionable=True
 196 140 68 38	id=insights.tabStrip.pill.group.heart role=button label=심장 actionable=True
 272 140 52 38	id=insights.tabStrip.pill.sleep role=button label=수면 actionable=True
-332 140 70 38	id=insights.tabStrip.pill.steps role=button label=걸음 수 actionable=True
-410 143 43 32	id=insights.tabStrip.customize role=button label=탭 막대 맞춤 설정 actionable=True
+332 140 52 38	id=insights.tabStrip.pill.medications role=button label=복약 actionable=True
+392 140 70 38	id=insights.tabStrip.pill.steps role=button label=걸음 수 actionable=True
+470 143 43 32	id=insights.tabStrip.customize role=button label=탭 막대 맞춤 설정 actionable=True
 16 74 126 50	text=인사이트
 16 74 126 50	text=인사이트 lines=1
 16 206 370 25	text=점수 lines=1
@@ -492,10 +493,12 @@
 148 148 28 22	text=체중 lines=1
 208 148 28 22	text=심장 lines=1
 284 148 28 22	text=수면 lines=1
-344 148 46 22	text=걸음 수 lines=1
+344 148 28 22	text=복약 lines=1
+404 148 46 22	text=걸음 수 lines=1
 28 148 28 22	text=개요 lines=1
 88 148 28 22	text=혈압 lines=1
 148 148 28 22	text=체중 lines=1
 208 148 28 22	text=심장 lines=1
 284 148 28 22	text=수면 lines=1
-344 148 46 22	text=걸음 수 lines=1
+344 148 28 22	text=복약 lines=1
+404 148 46 22	text=걸음 수 lines=1

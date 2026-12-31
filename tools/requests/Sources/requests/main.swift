@@ -177,7 +177,7 @@ func medicationFlows() async {
         _ = try await repo.updateIntake(medicationId: "med-1", eventId: "intake-1", patch: .init(takenAtField: .value(now)))
         _ = try await repo.updateIntake(medicationId: "med-1", eventId: "intake-1", patch: .init(forceSlotInstant: .value(slot)))
         _ = try await repo.updateIntake(medicationId: "med-1", eventId: "intake-1", patch: .init(forceSlotInstant: .null))
-        try await repo.deleteIntake(medicationId: "med-1", eventId: "intake-1")
+        try await repo.deleteIntake(medicationId: "med-1", eventId: "intake-1", proof: .seen(SeenIntake(takenAt: slot, skipped: false, syncVersion: 1)))
     }
     await flow("medication.edit", answers: writes) { w in
         let repo = medicationsRepository(w)

@@ -1,40 +1,40 @@
 # englishDark
 16 12 183 15	role=other label=Loading the selection list…
-16 43 370 165	id=healthExport.disclaimer role=other
+16 43 370 157	id=healthExport.disclaimer role=other
 32 59 338 18	role=staticText label=Not a medical device heading=True
 32 102 338 30	role=staticText label=Informational export to share with your doctor. Not a certified medical document and not for diagnostic use.
-32 148 338 44	id=export.disclaimer.sourcesLink role=button label=Medical sources & references actionable=True
+32 140 338 44	id=export.disclaimer.sourcesLink role=button label=Medical sources & references actionable=True
 38 12 161 15	text=Loading the selection list… lines=1
 32 59 338 18	text=Not a medical device lines=1
 32 102 338 30	text=Informational export to share with your doctor. Not a certified medical document and not for diagnostic use. lines=2
-32 161 209 18	text=Medical sources & references lines=1
+32 153 209 18	text=Medical sources & references lines=1
 # germanLargestFont
 16 12 325 30	role=other label=Auswahlliste wird geladen …
-16 58 370 398	id=healthExport.disclaimer role=other
+16 58 370 390	id=healthExport.disclaimer role=other
 32 74 338 68	role=staticText label=Kein medizinisches Hilfsmittel heading=True
 32 166 338 189	role=staticText label=Informativer Export zum Teilen mit deiner Ärztin oder deinem Arzt. Kein zertifiziertes medizinisches Dokument und nicht für die Diagnosestellung bestimmt.
-32 371 338 68	id=export.disclaimer.sourcesLink role=button label=Medizinische Quellen & Referenzen actionable=True
+32 363 338 68	id=export.disclaimer.sourcesLink role=button label=Medizinische Quellen & Referenzen actionable=True
 38 12 303 30	text=Auswahlliste wird geladen … lines=1
 32 74 338 68	text=Kein medizinisches Hilfsmittel lines=2
 32 166 338 189	text=Informativer Export zum Teilen mit deiner Ärztin oder deinem Arzt. Kein zertifiziertes medizinisches Dokument und nicht für die Diagnosestellung bestimmt. lines=6
-32 371 307 68	text=Medizinische Quellen & Referenzen lines=2
+32 363 307 68	text=Medizinische Quellen & Referenzen lines=2
 # germanLight
 16 12 194 15	role=other label=Auswahlliste wird geladen …
-16 43 370 181	id=healthExport.disclaimer role=other
+16 43 370 173	id=healthExport.disclaimer role=other
 32 59 338 18	role=staticText label=Kein medizinisches Hilfsmittel heading=True
 32 102 338 46	role=staticText label=Informativer Export zum Teilen mit deiner Ärztin oder deinem Arzt. Kein zertifiziertes medizinisches Dokument und nicht für die Diagnosestellung bestimmt.
-32 164 338 44	id=export.disclaimer.sourcesLink role=button label=Medizinische Quellen & Referenzen actionable=True
+32 156 338 44	id=export.disclaimer.sourcesLink role=button label=Medizinische Quellen & Referenzen actionable=True
 38 12 172 15	text=Auswahlliste wird geladen … lines=1
 32 59 338 18	text=Kein medizinisches Hilfsmittel lines=1
 32 102 338 46	text=Informativer Export zum Teilen mit deiner Ärztin oder deinem Arzt. Kein zertifiziertes medizinisches Dokument und nicht für die Diagnosestellung bestimmt. lines=3
-32 177 248 18	text=Medizinische Quellen & Referenzen lines=1
+32 169 248 18	text=Medizinische Quellen & Referenzen lines=1
 # koreanLight
 16 12 166 19	role=other label=선택 목록을 불러오는 중…
-16 47 370 172	id=healthExport.disclaimer role=other
+16 47 370 164	id=healthExport.disclaimer role=other
 32 63 338 22	role=staticText label=의료기기 아님 heading=True
 32 109 338 34	role=staticText label=의사와 공유하기 위한 참고용 내보내기예요. 인증된 의료 문서가 아니며 진단 용도로 쓸 수 없어요.
-32 159 338 44	id=export.disclaimer.sourcesLink role=button label=의학 출처 및 참고 문헌 actionable=True
+32 151 338 44	id=export.disclaimer.sourcesLink role=button label=의학 출처 및 참고 문헌 actionable=True
 38 12 144 19	text=선택 목록을 불러오는 중… lines=1
 32 63 338 22	text=의료기기 아님 lines=1
 32 109 338 34	text=의사와 공유하기 위한 참고용 내보내기예요. 인증된 의료 문서가 아니며 진단 용도로 쓸 수 없어요. lines=2
-32 170 140 22	text=의학 출처 및 참고 문헌 lines=1
+32 162 140 22	text=의학 출처 및 참고 문헌 lines=1

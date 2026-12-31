@@ -1,0 +1,170 @@
+# englishDark
+0 0 402 874	id=documents.screen role=other
+0 0 402 874	id=documents.list role=other
+56 140 318 20	role=textField label=Search actionable=True
+32 196 338 44	id=documents.list.row role=button label=Laborbericht, scan-d5.pdf, Nov 18, 2026, 180 KB actionable=True actions=['Delete', 'Share']
+32 256 338 44	id=documents.list.row role=button label=Befund Knie, scan-d1.pdf, Nov 12, 2026, 180 KB actionable=True actions=['Delete', 'Share']
+32 316 338 44	id=documents.list.row role=button label=Bericht der Orthopädie mit Verlauf seit dem Frühjahr und Empfehlung zur Physiotherapie, scan-d4.pdf, Oct 2, 2026, 180 KB actionable=True actions=['Delete', 'Share']
+32 376 338 44	id=documents.list.row role=button label=scan-d6.pdf, May 1, 2024, 180 KB actionable=True actions=['Delete', 'Share']
+16 428 370 44	id=documents.trash.link role=button label=Recently deleted (2) actionable=True
+156 74 91 20	role=staticText label=Documents heading=True
+16 62 44 44	id=BackButton role=button label=Back actionable=True
+298 62 44 44	id=documents.toolbar.filter role=button label=Filter documents actionable=True
+342 62 44 44	id=documents.toolbar.upload role=button label=Upload actionable=True
+0 62 402 812	id=documents.upload.sheet role=other
+16 144 151 24	role=staticText label=Add a document
+16 172 100 18	role=staticText label=.pdf, .jpg, .png
+16 206 370 48	id=documents.upload.browse role=button label=Choose a file actionable=True
+16 262 370 48	id=documents.upload.scan role=button label=Scan documents actionable=True
+16 318 370 48	id=documents.upload.photos role=button label=Choose photos actionable=True
+16 382 265 20	id=documents.upload.error role=other label=Error: Upload failed. Please try again.
+16 418 370 48	id=documents.upload.retry role=button label=Try again actionable=True
+173 90 57 20	role=staticText label=Upload heading=True
+16 78 44 44	id=hl.sheet.close role=button label=Close actionable=True
+56 140 318 20	lines=1
+56 140 318 20	text=Search lines=1
+70 201 91 18	text=Laborbericht lines=1
+70 221 195 14	text=scan-d5.pdf, Nov 18, 2026, 180 KB lines=1
+70 261 86 18	text=Befund Knie lines=1
+70 281 193 14	text=scan-d1.pdf, Nov 12, 2026, 180 KB lines=1
+70 321 300 18	text=Bericht der Orthopädie mit Verlauf seit dem Frühjahr und Empfehlung zur Physiotherapie lines=1
+70 341 188 14	text=scan-d4.pdf, Oct 2, 2026, 180 KB lines=1
+70 381 86 18	text=scan-d6.pdf lines=1
+70 401 115 14	text=May 1, 2024, 180 KB lines=1
+139 441 144 18	text=Recently deleted (2) lines=1
+156 74 91 20	text=Documents lines=1
+16 144 151 24	text=Add a document lines=1
+16 172 100 18	text=.pdf, .jpg, .png lines=1
+165 220 103 20	text=Choose a file lines=1
+149 276 133 20	text=Scan documents lines=1
+158 332 120 20	text=Choose photos lines=1
+45 382 236 20	text=Upload failed. Please try again. lines=1
+177 432 74 20	text=Try again lines=1
+173 90 57 20	text=Upload lines=1
+# germanLargestFont
+0 0 402 874	id=documents.screen role=other
+0 0 402 874	id=documents.list role=other
+70 133 304 35	role=textField label=Suchen actionable=True
+32 196 338 161	id=documents.list.row role=button label=Laborbericht, scan-d5.pdf, 18. Nov. 2026, 180 KB actionable=True actions=['Löschen', 'Teilen']
+32 373 338 161	id=documents.list.row role=button label=Befund Knie, scan-d1.pdf, 12. Nov. 2026, 180 KB actionable=True actions=['Löschen', 'Teilen']
+32 551 338 241	id=documents.list.row role=button label=Bericht der Orthopädie mit Verlauf seit dem Frühjahr und Empfehlung zur Physiotherapie, scan-d4.pdf, 2. Okt. 2026, 180 KB actionable=True actions=['Löschen', 'Teilen']
+32 808 338 100	id=documents.list.row role=button label=scan-d6.pdf, 1. Mai 2024, 180 KB actionable=True actions=['Löschen', 'Teilen']
+155 74 91 20	role=staticText label=Dokumente heading=True
+16 62 44 44	id=BackButton role=button label=Zurück actionable=True
+298 62 44 44	id=documents.toolbar.filter role=button label=Dokumente filtern actionable=True
+342 62 44 44	id=documents.toolbar.upload role=button label=Hochladen actionable=True
+0 62 402 812	id=documents.upload.sheet role=other
+16 144 338 41	role=staticText label=Dokument hinzufügen
+16 189 161 32	role=staticText label=.pdf, .jpg, .png
+16 237 370 48	id=documents.upload.browse role=button label=Datei auswählen actionable=True
+16 293 370 48	id=documents.upload.scan role=button label=Dokumente scannen actionable=True
+16 349 370 48	id=documents.upload.photos role=button label=Fotos auswählen actionable=True
+16 413 370 72	id=documents.upload.error role=other label=Fehler: Upload fehlgeschlagen. Bitte erneut versuchen.
+16 501 370 48	id=documents.upload.retry role=button label=Erneut versuchen actionable=True
+158 90 86 20	role=staticText label=Hochladen heading=True
+16 78 44 44	id=hl.sheet.close role=button label=Schließen actionable=True
+70 133 304 35	lines=1
+70 133 304 35	text=Suchen lines=1
+32 262 152 32	text=Laborbericht lines=1
+32 297 338 61	text=scan-d5.pdf, 18. Nov. 2026, 180 KB lines=2
+32 440 147 32	text=Befund Knie lines=1
+32 474 338 61	text=scan-d1.pdf, 12. Nov. 2026, 180 KB lines=2
+32 589 338 140	text=Bericht der Orthopädie mit Verlauf seit dem Frühjahr und Empfehlung zur Physiotherapie lines=4
+32 731 338 61	text=scan-d4.pdf, 2. Okt. 2026, 180 KB lines=2
+32 845 146 32	text=scan-d6.pdf lines=1
+32 879 203 29	text=1. Mai 2024, 180 KB lines=1
+155 74 91 20	text=Dokumente lines=1
+16 144 338 41	text=Dokument hinzufügen lines=1
+16 189 161 32	text=.pdf, .jpg, .png lines=1
+117 244 216 35	text=Datei auswählen lines=1
+88 300 270 35	text=Dokumente scannen lines=1
+116 356 221 35	text=Fotos auswählen lines=1
+60 413 326 72	text=Upload fehlgeschlagen. Bitte erneut versuchen. lines=2
+105 508 231 35	text=Erneut versuchen lines=1
+158 90 86 20	text=Hochladen lines=1
+# germanLight
+0 0 402 874	id=documents.screen role=other
+0 0 402 874	id=documents.list role=other
+56 140 318 20	role=textField label=Suchen actionable=True
+32 196 338 44	id=documents.list.row role=button label=Laborbericht, scan-d5.pdf, 18. Nov. 2026, 180 KB actionable=True actions=['Löschen', 'Teilen']
+32 256 338 44	id=documents.list.row role=button label=Befund Knie, scan-d1.pdf, 12. Nov. 2026, 180 KB actionable=True actions=['Löschen', 'Teilen']
+32 316 338 44	id=documents.list.row role=button label=Bericht der Orthopädie mit Verlauf seit dem Frühjahr und Empfehlung zur Physiotherapie, scan-d4.pdf, 2. Okt. 2026, 180 KB actionable=True actions=['Löschen', 'Teilen']
+32 376 338 44	id=documents.list.row role=button label=scan-d6.pdf, 1. Mai 2024, 180 KB actionable=True actions=['Löschen', 'Teilen']
+16 428 370 44	id=documents.trash.link role=button label=Zuletzt gelöscht (2) actionable=True
+155 74 91 20	role=staticText label=Dokumente heading=True
+16 62 44 44	id=BackButton role=button label=Zurück actionable=True
+298 62 44 44	id=documents.toolbar.filter role=button label=Dokumente filtern actionable=True
+342 62 44 44	id=documents.toolbar.upload role=button label=Hochladen actionable=True
+0 62 402 812	id=documents.upload.sheet role=other
+16 144 204 24	role=staticText label=Dokument hinzufügen
+16 172 100 18	role=staticText label=.pdf, .jpg, .png
+16 206 370 48	id=documents.upload.browse role=button label=Datei auswählen actionable=True
+16 262 370 48	id=documents.upload.scan role=button label=Dokumente scannen actionable=True
+16 318 370 48	id=documents.upload.photos role=button label=Fotos auswählen actionable=True
+16 382 370 42	id=documents.upload.error role=other label=Fehler: Upload fehlgeschlagen. Bitte erneut versuchen.
+16 440 370 48	id=documents.upload.retry role=button label=Erneut versuchen actionable=True
+158 90 86 20	role=staticText label=Hochladen heading=True
+16 78 44 44	id=hl.sheet.close role=button label=Schließen actionable=True
+56 140 318 20	lines=1
+56 140 318 20	text=Suchen lines=1
+70 201 91 18	text=Laborbericht lines=1
+70 221 198 14	text=scan-d5.pdf, 18. Nov. 2026, 180 KB lines=1
+70 261 86 18	text=Befund Knie lines=1
+70 281 196 14	text=scan-d1.pdf, 12. Nov. 2026, 180 KB lines=1
+70 321 300 18	text=Bericht der Orthopädie mit Verlauf seit dem Frühjahr und Empfehlung zur Physiotherapie lines=1
+70 341 192 14	text=scan-d4.pdf, 2. Okt. 2026, 180 KB lines=1
+70 381 86 18	text=scan-d6.pdf lines=1
+70 401 111 14	text=1. Mai 2024, 180 KB lines=1
+141 441 139 18	text=Zuletzt gelöscht (2) lines=1
+155 74 91 20	text=Dokumente lines=1
+16 144 204 24	text=Dokument hinzufügen lines=1
+16 172 100 18	text=.pdf, .jpg, .png lines=1
+152 220 130 20	text=Datei auswählen lines=1
+134 276 163 20	text=Dokumente scannen lines=1
+151 332 133 20	text=Fotos auswählen lines=1
+45 382 341 42	text=Upload fehlgeschlagen. Bitte erneut versuchen. lines=2
+144 454 140 20	text=Erneut versuchen lines=1
+158 90 86 20	text=Hochladen lines=1
+# koreanLight
+0 0 402 874	id=documents.screen role=other
+0 0 402 874	id=documents.list role=other
+56 138 318 25	role=textField label=검색 actionable=True
+32 196 338 44	id=documents.list.row role=button label=Laborbericht, scan-d5.pdf, 2026년 11월 18일, 180 KB actionable=True actions=['삭제', '공유']
+32 256 338 44	id=documents.list.row role=button label=Befund Knie, scan-d1.pdf, 2026년 11월 12일, 180 KB actionable=True actions=['삭제', '공유']
+32 316 338 44	id=documents.list.row role=button label=Bericht der Orthopädie mit Verlauf seit dem Frühjahr und Empfehlung zur Physiotherapie, scan-d4.pdf, 2026년 10월 2일, 180 KB actionable=True actions=['삭제', '공유']
+32 376 338 44	id=documents.list.row role=button label=scan-d6.pdf, 2024년 5월 1일, 180 KB actionable=True actions=['삭제', '공유']
+16 428 370 44	id=documents.trash.link role=button label=최근 삭제됨 (2) actionable=True
+185 71 32 25	role=staticText label=문서 heading=True
+16 62 44 44	id=BackButton role=button label=뒤로 actionable=True
+298 62 44 44	id=documents.toolbar.filter role=button label=문서 필터 actionable=True
+342 62 44 44	id=documents.toolbar.upload role=button label=업로드 actionable=True
+0 62 402 812	id=documents.upload.sheet role=other
+16 144 79 30	role=staticText label=문서 추가
+16 178 100 18	role=staticText label=.pdf, .jpg, .png
+16 212 370 48	id=documents.upload.browse role=button label=파일 선택 actionable=True
+16 268 370 48	id=documents.upload.scan role=button label=문서 스캔 actionable=True
+16 324 370 48	id=documents.upload.photos role=button label=사진 선택 actionable=True
+16 388 319 25	id=documents.upload.error role=other label=오류: 업로드하지 못했어요. 다시 시도해 주세요.
+16 429 370 48	id=documents.upload.retry role=button label=다시 시도 actionable=True
+177 87 47 25	role=staticText label=업로드 heading=True
+16 78 44 44	id=hl.sheet.close role=button label=닫기 actionable=True
+56 138 318 25	lines=1
+56 138 318 25	text=검색 lines=1
+70 199 91 18	text=Laborbericht lines=1
+70 219 213 18	text=scan-d5.pdf, 2026년 11월 18일, 180 KB lines=1
+70 259 86 18	text=Befund Knie lines=1
+70 279 211 18	text=scan-d1.pdf, 2026년 11월 12일, 180 KB lines=1
+70 319 300 18	text=Bericht der Orthopädie mit Verlauf seit dem Frühjahr und Empfehlung zur Physiotherapie lines=1
+70 339 211 18	text=scan-d4.pdf, 2026년 10월 2일, 180 KB lines=1
+70 379 86 18	text=scan-d6.pdf lines=1
+70 399 128 18	text=2024년 5월 1일, 180 KB lines=1
+162 439 97 22	text=최근 삭제됨 (2) lines=1
+185 71 32 25	text=문서 lines=1
+16 144 79 30	text=문서 추가 lines=1
+16 178 100 18	text=.pdf, .jpg, .png lines=1
+183 223 67 25	text=파일 선택 lines=1
+182 279 67 25	text=문서 스캔 lines=1
+184 335 67 25	text=사진 선택 lines=1
+45 388 290 25	text=업로드하지 못했어요. 다시 시도해 주세요. lines=1
+181 440 67 25	text=다시 시도 lines=1
+177 87 47 25	text=업로드 lines=1

@@ -3,17 +3,17 @@
 16 39 181 48	id=sharing.unified.clear role=button label=Clear selection actionable=True
 205 39 181 48	id=sharing.unified.selectAll role=button label=Select everything actionable=True
 16 91 370 30	id=sharing.unified.selectAll.consequence role=staticText label=Everything is selected, sensitive entries too, such as mood, cycle and family history.
-16 134 370 44	id=sharing.unified.disclose role=button label=Choose individually actionable=True
+16 134 370 44	id=sharing.unified.disclose role=button label=Choose individually value=Expanded actionable=True
 16 190 370 44	id=sharing.unified.leaf.WEIGHT role=button label=Weight actionable=True selected=True
 16 238 370 44	id=sharing.unified.leaf.BLOOD_PRESSURE_SYS role=button label=Blood pressure sys. actionable=True selected=True
 16 286 370 44	id=sharing.unified.leaf.LAB_RESULTS role=button label=Lab results actionable=True selected=True
 16 334 370 44	id=sharing.unified.leaf.MEDICATION_LIST role=button label=Medication list actionable=True selected=True
 16 382 370 44	id=sharing.unified.leaf.SLEEP_DIARY_EXTENDED role=button label=Ausführliches Schlaftagebuch mit allen Nächten des Zeitraums actionable=True selected=True
 16 430 370 44	id=sharing.unified.leaf.NEW_PART role=button label=New part actionable=True selected=True
-16 490 370 165	id=healthExport.disclaimer role=other
+16 490 370 157	id=healthExport.disclaimer role=other
 32 506 338 18	role=staticText label=Not a medical device heading=True
 32 548 338 30	role=staticText label=Informational export to share with your doctor. Not a certified medical document and not for diagnostic use.
-32 594 338 44	id=export.disclaimer.sourcesLink role=button label=Medical sources & references actionable=True
+32 586 338 44	id=export.disclaimer.sourcesLink role=button label=Medical sources & references actionable=True
 16 12 91 15	text=6 of 6 selected lines=1
 47 53 118 20	text=Clear selection lines=1
 226 53 139 20	text=Select everything lines=1
@@ -23,27 +23,27 @@
 52 251 138 18	text=Blood pressure sys. lines=1
 52 299 78 18	text=Lab results lines=1
 52 347 103 18	text=Medication list lines=1
-52 395 334 18	text=Ausführliches Schlaftagebuch mit allen Nächten des Zeitraums lines=1
+52 385 334 38	text=Ausführliches Schlaftagebuch mit allen Nächten des Zeitraums lines=2
 52 443 65 18	text=New part lines=1
 32 506 338 18	text=Not a medical device lines=1
 32 548 338 30	text=Informational export to share with your doctor. Not a certified medical document and not for diagnostic use. lines=2
-32 607 209 18	text=Medical sources & references lines=1
+32 599 209 18	text=Medical sources & references lines=1
 # germanLargestFont
 16 12 210 30	id=sharing.unified.summary role=staticText label=6 von 6 ausgewählt
 16 54 370 48	id=sharing.unified.selectAll role=button label=Alles auswählen actionable=True
 16 110 370 48	id=sharing.unified.clear role=button label=Auswahl leeren actionable=True
 16 162 370 93	id=sharing.unified.selectAll.consequence role=staticText label=Alles ist ausgewählt, auch sensible Einträge wie Stimmung, Zyklus und Familiengeschichte.
-16 266 370 44	id=sharing.unified.disclose role=button label=Einzeln auswählen actionable=True
+16 266 370 44	id=sharing.unified.disclose role=button label=Einzeln auswählen value=Ausgeklappt actionable=True
 16 322 370 44	id=sharing.unified.leaf.WEIGHT role=button label=Gewicht actionable=True selected=True
 16 370 370 44	id=sharing.unified.leaf.BLOOD_PRESSURE_SYS role=button label=Blutdruck sys. actionable=True selected=True
 16 418 370 44	id=sharing.unified.leaf.LAB_RESULTS role=button label=Laborwerte actionable=True selected=True
 16 466 370 44	id=sharing.unified.leaf.MEDICATION_LIST role=button label=Medikamentenliste actionable=True selected=True
 16 514 370 104	id=sharing.unified.leaf.SLEEP_DIARY_EXTENDED role=button label=Ausführliches Schlaftagebuch mit allen Nächten des Zeitraums actionable=True selected=True
 16 623 370 44	id=sharing.unified.leaf.NEW_PART role=button label=New part actionable=True selected=True
-16 683 370 398	id=healthExport.disclaimer role=other
+16 683 370 390	id=healthExport.disclaimer role=other
 32 699 338 68	role=staticText label=Kein medizinisches Hilfsmittel heading=True
 32 791 338 189	role=staticText label=Informativer Export zum Teilen mit deiner Ärztin oder deinem Arzt. Kein zertifiziertes medizinisches Dokument und nicht für die Diagnosestellung bestimmt.
-32 996 338 68	id=export.disclaimer.sourcesLink role=button label=Medizinische Quellen & Referenzen actionable=True
+32 988 338 68	id=export.disclaimer.sourcesLink role=button label=Medizinische Quellen & Referenzen actionable=True
 16 12 210 30	text=6 von 6 ausgewählt lines=1
 95 60 212 35	text=Alles auswählen lines=1
 101 116 201 35	text=Auswahl leeren lines=1
@@ -57,23 +57,23 @@
 68 629 109 32	text=New part lines=1
 32 699 338 68	text=Kein medizinisches Hilfsmittel lines=2
 32 791 338 189	text=Informativer Export zum Teilen mit deiner Ärztin oder deinem Arzt. Kein zertifiziertes medizinisches Dokument und nicht für die Diagnosestellung bestimmt. lines=6
-32 996 307 68	text=Medizinische Quellen & Referenzen lines=2
+32 988 307 68	text=Medizinische Quellen & Referenzen lines=2
 # germanLight
 16 12 118 15	id=sharing.unified.summary role=staticText label=6 von 6 ausgewählt
 16 39 181 48	id=sharing.unified.clear role=button label=Auswahl leeren actionable=True
 205 39 181 48	id=sharing.unified.selectAll role=button label=Alles auswählen actionable=True
 16 91 370 30	id=sharing.unified.selectAll.consequence role=staticText label=Alles ist ausgewählt, auch sensible Einträge wie Stimmung, Zyklus und Familiengeschichte.
-16 134 370 44	id=sharing.unified.disclose role=button label=Einzeln auswählen actionable=True
+16 134 370 44	id=sharing.unified.disclose role=button label=Einzeln auswählen value=Ausgeklappt actionable=True
 16 190 370 44	id=sharing.unified.leaf.WEIGHT role=button label=Gewicht actionable=True selected=True
 16 238 370 44	id=sharing.unified.leaf.BLOOD_PRESSURE_SYS role=button label=Blutdruck sys. actionable=True selected=True
 16 286 370 44	id=sharing.unified.leaf.LAB_RESULTS role=button label=Laborwerte actionable=True selected=True
 16 334 370 44	id=sharing.unified.leaf.MEDICATION_LIST role=button label=Medikamentenliste actionable=True selected=True
 16 382 370 44	id=sharing.unified.leaf.SLEEP_DIARY_EXTENDED role=button label=Ausführliches Schlaftagebuch mit allen Nächten des Zeitraums actionable=True selected=True
 16 430 370 44	id=sharing.unified.leaf.NEW_PART role=button label=New part actionable=True selected=True
-16 490 370 181	id=healthExport.disclaimer role=other
+16 490 370 173	id=healthExport.disclaimer role=other
 32 506 338 18	role=staticText label=Kein medizinisches Hilfsmittel heading=True
 32 548 338 46	role=staticText label=Informativer Export zum Teilen mit deiner Ärztin oder deinem Arzt. Kein zertifiziertes medizinisches Dokument und nicht für die Diagnosestellung bestimmt.
-32 610 338 44	id=export.disclaimer.sourcesLink role=button label=Medizinische Quellen & Referenzen actionable=True
+32 602 338 44	id=export.disclaimer.sourcesLink role=button label=Medizinische Quellen & Referenzen actionable=True
 16 12 118 15	text=6 von 6 ausgewählt lines=1
 46 53 122 20	text=Auswahl leeren lines=1
 231 53 129 20	text=Alles auswählen lines=1
@@ -83,27 +83,27 @@
 52 251 100 18	text=Blutdruck sys. lines=1
 52 299 81 18	text=Laborwerte lines=1
 52 347 134 18	text=Medikamentenliste lines=1
-52 395 334 18	text=Ausführliches Schlaftagebuch mit allen Nächten des Zeitraums lines=1
+52 385 334 38	text=Ausführliches Schlaftagebuch mit allen Nächten des Zeitraums lines=2
 52 443 65 18	text=New part lines=1
 32 506 338 18	text=Kein medizinisches Hilfsmittel lines=1
 32 548 338 46	text=Informativer Export zum Teilen mit deiner Ärztin oder deinem Arzt. Kein zertifiziertes medizinisches Dokument und nicht für die Diagnosestellung bestimmt. lines=3
-32 623 248 18	text=Medizinische Quellen & Referenzen lines=1
+32 615 248 18	text=Medizinische Quellen & Referenzen lines=1
 # koreanLight
 16 12 100 19	id=sharing.unified.summary role=staticText label=6개 중 6개 선택됨
 16 43 181 48	id=sharing.unified.clear role=button label=선택 해제 actionable=True
 205 43 181 48	id=sharing.unified.selectAll role=button label=전체 선택 actionable=True
 16 95 307 18	id=sharing.unified.selectAll.consequence role=staticText label=기분, 생리 주기, 가족력 같은 민감한 항목까지 모두 선택돼요.
-16 125 370 44	id=sharing.unified.disclose role=button label=개별 선택 actionable=True
+16 125 370 44	id=sharing.unified.disclose role=button label=개별 선택 value=펼침 actionable=True
 16 181 370 44	id=sharing.unified.leaf.WEIGHT role=button label=체중 actionable=True selected=True
 16 229 370 44	id=sharing.unified.leaf.BLOOD_PRESSURE_SYS role=button label=수축기 혈압 actionable=True selected=True
 16 277 370 44	id=sharing.unified.leaf.LAB_RESULTS role=button label=검사 결과 actionable=True selected=True
 16 325 370 44	id=sharing.unified.leaf.MEDICATION_LIST role=button label=약 목록 actionable=True selected=True
 16 373 370 44	id=sharing.unified.leaf.SLEEP_DIARY_EXTENDED role=button label=Ausführliches Schlaftagebuch mit allen Nächten des Zeitraums actionable=True selected=True
 16 421 370 44	id=sharing.unified.leaf.NEW_PART role=button label=New part actionable=True selected=True
-16 481 370 172	id=healthExport.disclaimer role=other
+16 481 370 164	id=healthExport.disclaimer role=other
 32 497 338 22	role=staticText label=의료기기 아님 heading=True
 32 543 338 34	role=staticText label=의사와 공유하기 위한 참고용 내보내기예요. 인증된 의료 문서가 아니며 진단 용도로 쓸 수 없어요.
-32 593 338 44	id=export.disclaimer.sourcesLink role=button label=의학 출처 및 참고 문헌 actionable=True
+32 585 338 44	id=export.disclaimer.sourcesLink role=button label=의학 출처 및 참고 문헌 actionable=True
 16 12 100 19	text=6개 중 6개 선택됨 lines=1
 73 55 67 25	text=선택 해제 lines=1
 262 55 67 25	text=전체 선택 lines=1
@@ -113,8 +113,8 @@
 52 240 73 22	text=수축기 혈압 lines=1
 52 288 59 22	text=검사 결과 lines=1
 52 336 46 22	text=약 목록 lines=1
-52 386 334 18	text=Ausführliches Schlaftagebuch mit allen Nächten des Zeitraums lines=1
+52 376 334 38	text=Ausführliches Schlaftagebuch mit allen Nächten des Zeitraums lines=2
 52 434 65 18	text=New part lines=1
 32 497 338 22	text=의료기기 아님 lines=1
 32 543 338 34	text=의사와 공유하기 위한 참고용 내보내기예요. 인증된 의료 문서가 아니며 진단 용도로 쓸 수 없어요. lines=2
-32 604 140 22	text=의학 출처 및 참고 문헌 lines=1
+32 596 140 22	text=의학 출처 및 참고 문헌 lines=1

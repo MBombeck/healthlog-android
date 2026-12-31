@@ -1,0 +1,140 @@
+# englishDark
+0 0 402 874	id=symptoms.manage role=other
+32 144 338 18	role=staticText label=Symptoms and order heading=True
+32 194 338 44	id=symptoms.manage.row.headache role=other
+70 207 244 18	role=staticText label=Kopfschmerz
+326 194 44 44	role=button label=Kopfschmerz actionable=True
+32 254 338 44	id=symptoms.manage.row.coughing role=other
+70 267 244 18	role=staticText label=Husten
+326 254 44 44	role=button label=Husten actionable=True
+32 314 338 44	id=symptoms.manage.row.nausea role=other
+70 327 244 18	role=staticText label=Übelkeit
+326 314 44 44	role=button label=Übelkeit actionable=True
+32 374 338 44	id=symptoms.manage.row.tired role=other
+70 387 244 18	role=staticText label=Müdigkeit
+326 374 44 44	role=button label=Müdigkeit actionable=True
+32 434 338 44	id=symptoms.manage.row.aura role=other
+70 447 244 18	role=staticText label=Aura
+326 434 44 44	role=button label=Aura actionable=True
+32 486 338 44	id=symptoms.manage.add role=button label=New symptom actionable=True
+32 578 338 18	role=staticText label=Hidden heading=True
+32 629 338 44	id=symptoms.manage.row.old role=other
+70 642 244 18	role=staticText label=Nicht mehr
+326 629 44 44	role=button label=Nicht mehr actionable=True
+139 74 124 20	role=staticText label=Your symptoms heading=True
+16 62 44 44	id=BackButton role=button label=Back actionable=True
+32 144 338 18	text=Symptoms and order lines=1
+70 207 244 18	text=Kopfschmerz lines=1
+70 267 244 18	text=Husten lines=1
+70 327 244 18	text=Übelkeit lines=1
+70 387 244 18	text=Müdigkeit lines=1
+70 447 244 18	text=Aura lines=1
+70 499 101 18	text=New symptom lines=1
+32 578 338 18	text=Hidden lines=1
+70 642 244 18	text=Nicht mehr lines=1
+139 74 124 20	text=Your symptoms lines=1
+# germanLargestFont
+0 0 402 874	id=symptoms.manage role=other
+32 144 338 32	role=staticText label=Symptome und Reihenfolge heading=True
+32 209 338 64	id=symptoms.manage.row.headache role=other
+91 225 203 32	role=staticText label=Kopfschmerz
+306 209 64 64	role=button label=Kopfschmerz actionable=True
+32 289 338 64	id=symptoms.manage.row.coughing role=other
+91 305 203 32	role=staticText label=Husten
+306 289 64 64	role=button label=Husten actionable=True
+32 369 338 64	id=symptoms.manage.row.nausea role=other
+91 385 203 32	role=staticText label=Übelkeit
+306 369 64 64	role=button label=Übelkeit actionable=True
+32 449 338 64	id=symptoms.manage.row.tired role=other
+91 465 203 32	role=staticText label=Müdigkeit
+306 449 64 64	role=button label=Müdigkeit actionable=True
+32 529 338 64	id=symptoms.manage.row.aura role=other
+91 545 203 32	role=staticText label=Aura
+306 529 64 64	role=button label=Aura actionable=True
+32 601 338 83	id=symptoms.manage.add role=button label=Neues Symptom actionable=True
+32 732 171 32	role=staticText label=Ausgeblendet heading=True
+32 796 338 64	id=symptoms.manage.row.old role=other
+91 812 203 32	role=staticText label=Nicht mehr
+306 796 64 64	role=button label=Nicht mehr actionable=True
+133 74 135 20	role=staticText label=Deine Symptome heading=True
+16 62 44 44	id=BackButton role=button label=Zurück actionable=True
+32 144 338 32	text=Symptome und Reihenfolge lines=1
+91 225 203 32	text=Kopfschmerz lines=1
+91 305 203 32	text=Husten lines=1
+91 385 203 32	text=Übelkeit lines=1
+91 465 203 32	text=Müdigkeit lines=1
+91 545 203 32	text=Aura lines=1
+32 651 199 32	text=Neues Symptom lines=1
+32 732 171 32	text=Ausgeblendet lines=1
+91 812 203 32	text=Nicht mehr lines=1
+133 74 135 20	text=Deine Symptome lines=1
+# germanLight
+0 0 402 874	id=symptoms.manage role=other
+32 144 338 18	role=staticText label=Symptome und Reihenfolge heading=True
+32 194 338 44	id=symptoms.manage.row.headache role=other
+70 207 244 18	role=staticText label=Kopfschmerz
+326 194 44 44	role=button label=Kopfschmerz actionable=True
+32 254 338 44	id=symptoms.manage.row.coughing role=other
+70 267 244 18	role=staticText label=Husten
+326 254 44 44	role=button label=Husten actionable=True
+32 314 338 44	id=symptoms.manage.row.nausea role=other
+70 327 244 18	role=staticText label=Übelkeit
+326 314 44 44	role=button label=Übelkeit actionable=True
+32 374 338 44	id=symptoms.manage.row.tired role=other
+70 387 244 18	role=staticText label=Müdigkeit
+326 374 44 44	role=button label=Müdigkeit actionable=True
+32 434 338 44	id=symptoms.manage.row.aura role=other
+70 447 244 18	role=staticText label=Aura
+326 434 44 44	role=button label=Aura actionable=True
+32 486 338 44	id=symptoms.manage.add role=button label=Neues Symptom actionable=True
+32 578 338 18	role=staticText label=Ausgeblendet heading=True
+32 629 338 44	id=symptoms.manage.row.old role=other
+70 642 244 18	role=staticText label=Nicht mehr
+326 629 44 44	role=button label=Nicht mehr actionable=True
+133 74 135 20	role=staticText label=Deine Symptome heading=True
+16 62 44 44	id=BackButton role=button label=Zurück actionable=True
+32 144 338 18	text=Symptome und Reihenfolge lines=1
+70 207 244 18	text=Kopfschmerz lines=1
+70 267 244 18	text=Husten lines=1
+70 327 244 18	text=Übelkeit lines=1
+70 387 244 18	text=Müdigkeit lines=1
+70 447 244 18	text=Aura lines=1
+70 499 116 18	text=Neues Symptom lines=1
+32 578 338 18	text=Ausgeblendet lines=1
+70 642 244 18	text=Nicht mehr lines=1
+133 74 135 20	text=Deine Symptome lines=1
+# koreanLight
+0 0 402 874	id=symptoms.manage role=other
+32 144 338 22	role=staticText label=증상 및 순서 heading=True
+32 198 338 44	id=symptoms.manage.row.headache role=other
+70 211 244 18	role=staticText label=Kopfschmerz
+326 198 44 44	role=button label=Kopfschmerz actionable=True
+32 258 338 44	id=symptoms.manage.row.coughing role=other
+70 271 244 18	role=staticText label=Husten
+326 258 44 44	role=button label=Husten actionable=True
+32 318 338 44	id=symptoms.manage.row.nausea role=other
+70 331 244 18	role=staticText label=Übelkeit
+326 318 44 44	role=button label=Übelkeit actionable=True
+32 378 338 44	id=symptoms.manage.row.tired role=other
+70 391 244 18	role=staticText label=Müdigkeit
+326 378 44 44	role=button label=Müdigkeit actionable=True
+32 438 338 44	id=symptoms.manage.row.aura role=other
+70 451 244 18	role=staticText label=Aura
+326 438 44 44	role=button label=Aura actionable=True
+32 490 338 44	id=symptoms.manage.add role=button label=새 증상 actionable=True
+32 582 338 22	role=staticText label=숨김 heading=True
+32 637 338 44	id=symptoms.manage.row.old role=other
+70 650 244 18	role=staticText label=Nicht mehr
+326 637 44 44	role=button label=Nicht mehr actionable=True
+175 71 51 25	role=staticText label=내 증상 heading=True
+16 62 44 44	id=BackButton role=button label=뒤로 actionable=True
+32 144 338 22	text=증상 및 순서 lines=1
+70 211 244 18	text=Kopfschmerz lines=1
+70 271 244 18	text=Husten lines=1
+70 331 244 18	text=Übelkeit lines=1
+70 391 244 18	text=Müdigkeit lines=1
+70 451 244 18	text=Aura lines=1
+70 501 46 22	text=새 증상 lines=1
+32 582 338 22	text=숨김 lines=1
+70 650 244 18	text=Nicht mehr lines=1
+175 71 51 25	text=내 증상 lines=1

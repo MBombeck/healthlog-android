@@ -112,7 +112,7 @@ private func illnessFlows() async {
     await flow("illness.write", answers: answers) { w in
         let repo = IllnessRepository(api: w.api, outbox: w.outbox)
         let body = IllnessEpisodeCreate(label: "Cold", type: .infection, lifecycle: .acute, onsetAt: "2026-12-18T08:00:00Z", note: "Since the weekend")
-        tell(try await repo.createEpisode(body))
+        tell(try await repo.createEpisode(body, clientEntityId: "new-1"))
         try await repo.replayCreateEpisode(body, idempotencyKey: key.raw)
         let patch = IllnessEpisodePatch(label: "Flu", resolvedAt: "2026-12-22T08:00:00Z")
         tell(try await repo.updateEpisode(id: "episode-1", patch))

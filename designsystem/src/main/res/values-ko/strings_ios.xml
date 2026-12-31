@@ -7820,6 +7820,8 @@
     <string name="vaccinations_site_right_thigh">오른쪽 허벅지</string>
     <string name="vaccinations_title">예방접종</string>
     <string name="vaccinations_unnamed">예방접종</string>
+    <string name="vaccinations_view_bydate">날짜별</string>
+    <string name="vaccinations_view_byvaccine">백신별</string>
     <string name="visit_form_createtitle">진료 기록하기</string>
     <string name="visit_form_date">날짜와 시간</string>
     <string name="visit_form_edittitle">진료 편집</string>

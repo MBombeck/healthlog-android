@@ -7820,6 +7820,8 @@
     <string name="vaccinations_site_right_thigh">Muslo derecho</string>
     <string name="vaccinations_title">Vacunas</string>
     <string name="vaccinations_unnamed">Vacuna</string>
+    <string name="vaccinations_view_bydate">Por fecha</string>
+    <string name="vaccinations_view_byvaccine">Por vacuna</string>
     <string name="visit_form_createtitle">Registrar una cita</string>
     <string name="visit_form_date">Fecha y hora</string>
     <string name="visit_form_edittitle">Editar la cita</string>

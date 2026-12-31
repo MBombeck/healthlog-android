@@ -11,6 +11,8 @@ import dev.healthlog.android.models.VaccinationCreate
 import dev.healthlog.android.models.VaccinationDetail
 import dev.healthlog.android.models.VaccinationList
 import dev.healthlog.android.models.VaccinationPatch
+import dev.healthlog.android.models.VaccinationsListLayout
+import dev.healthlog.android.models.VaccinationsListLayoutPut
 import dev.healthlog.android.services.APIClientProtocol
 import dev.healthlog.android.services.APIRequest
 import dev.healthlog.android.services.IdempotencyKey
@@ -24,6 +26,15 @@ class VaccinationsRepository(private val api: APIClientProtocol, private val swr
         val swr = swr ?: return fetch()
         return swr.fetchCachingFirst(CacheKey.Vaccinations, forceRevalidate = forceRevalidate) { fetch() }
     }
+
+    suspend fun layout(forceRevalidate: Boolean = false): VaccinationsListLayout {
+        suspend fun fetch(): VaccinationsListLayout = api.send(APIRequest.get<VaccinationsListLayout>(layoutPath))
+        val swr = swr ?: return fetch()
+        return swr.fetchCachingFirst(CacheKey.VaccinationsLayout, forceRevalidate = forceRevalidate) { fetch() }
+    }
+
+    suspend fun saveLayout(isByVaccine: Boolean): VaccinationsListLayout =
+        api.send(APIRequest.put<VaccinationsListLayout, _>(layoutPath, VaccinationsListLayoutPut(isByVaccine))).also { swr?.writeThrough(CacheKey.VaccinationsLayout, it) }
 
     /** One dose with its documents; the list leaves those out. */
     suspend fun detail(id: String): VaccinationDetail = api.send(APIRequest.get<VaccinationDetail>(path(id)))
@@ -79,6 +90,7 @@ class VaccinationsRepository(private val api: APIClientProtocol, private val swr
 
     companion object {
         internal const val path = "/api/vaccinations"
+        private const val layoutPath = "/api/settings/module-list-layout"
         internal const val customPath = "/api/vaccinations/custom"
 
         /** Every write of a dose may move the reminder of a booster on the server. */

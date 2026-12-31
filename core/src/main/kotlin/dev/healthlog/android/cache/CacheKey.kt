@@ -74,6 +74,7 @@ sealed class CacheKey(
     data object Allergies : CacheKey("allergies", 60.0)
     data object FamilyHistory : CacheKey("familyHistory", 60.0)
     data object Vaccinations : CacheKey("vaccinations", 60.0)
+    data object VaccinationsLayout : CacheKey("vaccinationsLayout", 60.0)
 
     /** What the server offers to log as a side effect, in the language it was worded in. */
     data class SideEffectTaxonomy(val medicationID: String, val language: String) : CacheKey("sideEffectTaxonomy:$medicationID:$language", 60.0)

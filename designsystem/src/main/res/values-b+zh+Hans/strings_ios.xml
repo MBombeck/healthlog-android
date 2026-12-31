@@ -7820,6 +7820,8 @@
     <string name="vaccinations_site_right_thigh">右大腿</string>
     <string name="vaccinations_title">疫苗接种</string>
     <string name="vaccinations_unnamed">接种记录</string>
+    <string name="vaccinations_view_bydate">按日期</string>
+    <string name="vaccinations_view_byvaccine">按疫苗</string>
     <string name="visit_form_createtitle">记录一次就诊</string>
     <string name="visit_form_date">日期与时间</string>
     <string name="visit_form_edittitle">编辑就诊</string>

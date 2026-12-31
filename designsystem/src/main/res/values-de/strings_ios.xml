@@ -7820,6 +7820,8 @@
     <string name="vaccinations_site_right_thigh">Rechter Oberschenkel</string>
     <string name="vaccinations_title">Impfungen</string>
     <string name="vaccinations_unnamed">Impfung</string>
+    <string name="vaccinations_view_bydate">Nach Datum</string>
+    <string name="vaccinations_view_byvaccine">Nach Impfstoff</string>
     <string name="visit_form_createtitle">Termin erfassen</string>
     <string name="visit_form_date">Datum und Uhrzeit</string>
     <string name="visit_form_edittitle">Termin bearbeiten</string>

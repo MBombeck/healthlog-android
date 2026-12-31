@@ -25,9 +25,11 @@
 16 1079 370 44	id=insights.correlations.discovery role=other
 16 1079 370 44	id=insights.correlations.discovery.disclosure role=button label=Relationships in your data value=Collapsed actionable=True
 16 1139 370 82	id=insights.timeline.entry role=button label=Timeline, Conditions, medications and values on one time axis actionable=True
+402 0 402 874	id=insights.page.medications role=other
 0 126 402 50	id=insights.tabStrip role=other
 16 134 92 34	id=insights.tabStrip.pill.overview role=button label=Overview actionable=True selected=True
-116 135 43 32	id=insights.tabStrip.customize role=button label=Customize tab strip actionable=True
+116 134 112 34	id=insights.tabStrip.pill.medications role=button label=Medications actionable=True
+236 135 43 32	id=insights.tabStrip.customize role=button label=Customize tab strip actionable=True
 16 74 125 41	text=Insights
 16 74 125 41	text=Insights lines=1
 16 332 370 20	text=Vitals lines=1
@@ -60,7 +62,9 @@
 70 1155 60 18	text=Timeline lines=1
 70 1175 277 30	text=Conditions, medications and values on one time axis lines=2
 28 142 68 18	text=Overview lines=1
+128 142 88 18	text=Medications lines=1
 28 142 68 18	text=Overview lines=1
+128 142 88 18	text=Medications lines=1
 # germanLargestFont
 0 0 402 874	id=insights.page.overview role=other
 16 74 151 49	id=insights.page.header.title.overview role=staticText label=Insights heading=True
@@ -88,9 +92,11 @@
 16 1910 370 72	id=insights.correlations.discovery role=other
 16 1910 370 72	id=insights.correlations.discovery.disclosure role=button label=Zusammenhänge in deinen Daten value=Eingeklappt actionable=True
 16 1998 370 210	id=insights.timeline.entry role=button label=Zeitleiste, Erkrankungen, Medikamente und Werte auf einer Zeitachse actionable=True
+402 0 402 874	id=insights.page.medications role=other
 0 203 402 64	id=insights.tabStrip role=other
 16 211 142 48	id=insights.tabStrip.pill.overview role=button label=Überblick actionable=True selected=True
-166 213 58 44	id=insights.tabStrip.customize role=button label=Tab-Leiste anpassen actionable=True
+166 211 192 48	id=insights.tabStrip.pill.medications role=button label=Medikamente actionable=True
+365 213 58 44	id=insights.tabStrip.customize role=button label=Tab-Leiste anpassen actionable=True
 16 74 151 49	text=Insights
 16 74 151 49	text=Insights lines=1
 16 424 370 35	text=Vitalwerte lines=1
@@ -123,7 +129,9 @@
 32 2065 110 32	text=Zeitleiste lines=1
 32 2099 307 93	text=Erkrankungen, Medikamente und Werte auf einer Zeitachse lines=3
 28 219 118 32	text=Überblick lines=1
+178 219 168 32	text=Medikamente lines=1
 28 219 118 32	text=Überblick lines=1
+178 219 168 32	text=Medikamente lines=1
 # germanLight
 0 0 402 874	id=insights.page.overview role=other
 16 74 125 41	id=insights.page.header.title.overview role=staticText label=Insights heading=True
@@ -151,9 +159,11 @@
 16 1079 370 44	id=insights.correlations.discovery role=other
 16 1079 370 44	id=insights.correlations.discovery.disclosure role=button label=Zusammenhänge in deinen Daten value=Eingeklappt actionable=True
 16 1139 370 82	id=insights.timeline.entry role=button label=Zeitleiste, Erkrankungen, Medikamente und Werte auf einer Zeitachse actionable=True
+402 0 402 874	id=insights.page.medications role=other
 0 126 402 50	id=insights.tabStrip role=other
 16 134 93 34	id=insights.tabStrip.pill.overview role=button label=Überblick actionable=True selected=True
-117 135 43 32	id=insights.tabStrip.customize role=button label=Tab-Leiste anpassen actionable=True
+117 134 121 34	id=insights.tabStrip.pill.medications role=button label=Medikamente actionable=True
+246 135 43 32	id=insights.tabStrip.customize role=button label=Tab-Leiste anpassen actionable=True
 16 74 125 41	text=Insights
 16 74 125 41	text=Insights lines=1
 16 332 370 20	text=Vitalwerte lines=1
@@ -186,7 +196,9 @@
 70 1155 65 18	text=Zeitleiste lines=1
 70 1175 277 30	text=Erkrankungen, Medikamente und Werte auf einer Zeitachse lines=2
 28 142 69 18	text=Überblick lines=1
+129 142 97 18	text=Medikamente lines=1
 28 142 69 18	text=Überblick lines=1
+129 142 97 18	text=Medikamente lines=1
 # koreanLight
 0 0 402 874	id=insights.page.overview role=other
 16 74 126 50	id=insights.page.header.title.overview role=staticText label=인사이트 heading=True
@@ -214,9 +226,11 @@
 16 1120 370 44	id=insights.correlations.discovery role=other
 16 1120 370 44	id=insights.correlations.discovery.disclosure role=button label=내 데이터 속 관계 value=접힘 actionable=True
 16 1180 370 76	id=insights.timeline.entry role=button label=타임라인, 질환, 약, 수치를 하나의 시간 축에 actionable=True
+402 0 402 874	id=insights.page.medications role=other
 0 132 402 54	id=insights.tabStrip role=other
 16 140 52 38	id=insights.tabStrip.pill.overview role=button label=개요 actionable=True selected=True
-76 143 43 32	id=insights.tabStrip.customize role=button label=탭 막대 맞춤 설정 actionable=True
+76 140 52 38	id=insights.tabStrip.pill.medications role=button label=복약 actionable=True
+136 143 43 32	id=insights.tabStrip.customize role=button label=탭 막대 맞춤 설정 actionable=True
 16 74 126 50	text=인사이트
 16 74 126 50	text=인사이트 lines=1
 16 342 370 25	text=바이탈 lines=1
@@ -249,4 +263,6 @@
 70 1197 55 22	text=타임라인 lines=1
 70 1221 170 18	text=질환, 약, 수치를 하나의 시간 축에 lines=1
 28 148 28 22	text=개요 lines=1
+88 148 28 22	text=복약 lines=1
 28 148 28 22	text=개요 lines=1
+88 148 28 22	text=복약 lines=1

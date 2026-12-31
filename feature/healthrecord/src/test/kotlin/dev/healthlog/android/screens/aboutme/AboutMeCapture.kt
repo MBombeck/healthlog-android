@@ -1,5 +1,6 @@
 package dev.healthlog.android.screens.aboutme
 
+import androidx.compose.ui.test.junit4.ComposeContentTestRule
 import dev.healthlog.android.screens.HealthRecordCapture
 import dev.healthlog.android.screens.HealthRecordWorld
 import dev.healthlog.android.screens.scrollToText
@@ -18,6 +19,12 @@ import org.junit.Test
 class AboutMeCapture(variant: CaptureVariant) : HealthRecordCapture(variant) {
     private val route = MoreRoute.aboutMe
 
+    /** The rows whose answers come one by one: what arrives above a row pushes it away again. */
+    private fun ComposeContentTestRule.waitForAll(world: HealthRecordWorld) {
+        waitFor { world.container.settingsStore.profile != null && world.container.diabetesStore.hasDiabetes == true }
+        waitForTag("aboutMe.injectionSitesRow")
+    }
+
     @Test
     fun filled() {
         val screen = page("about-me", route) { world ->
@@ -32,7 +39,7 @@ class AboutMeCapture(variant: CaptureVariant) : HealthRecordCapture(variant) {
     @Test
     fun filledEnd() {
         page("about-me-end", route) { world ->
-            waitFor { world.container.settingsStore.profile != null && world.container.diabetesStore.hasDiabetes == true }
+            waitForAll(world)
             show("aboutMe.diabetesToggle")
         }
     }
@@ -40,8 +47,7 @@ class AboutMeCapture(variant: CaptureVariant) : HealthRecordCapture(variant) {
     @Test
     fun lifeCircumstancesRow() {
         page("about-me-life", route) { world ->
-            // What still loads above the row would push it away again.
-            waitFor { world.container.settingsStore.profile != null && world.container.diabetesStore.hasDiabetes == true }
+            waitForAll(world)
             show("aboutMe.row.lifeCircumstances")
         }
     }
@@ -49,7 +55,7 @@ class AboutMeCapture(variant: CaptureVariant) : HealthRecordCapture(variant) {
     @Test
     fun insurer() {
         page("about-me-insurer", route) { world ->
-            waitFor { world.container.settingsStore.profile != null && world.container.diabetesStore.hasDiabetes == true }
+            waitForAll(world)
             scrollToText("Musterkasse")
         }
     }
@@ -61,7 +67,8 @@ class AboutMeCapture(variant: CaptureVariant) : HealthRecordCapture(variant) {
 
     @Test
     fun anamnesis() {
-        page("anamnesis", route) {
+        page("anamnesis", route) { world ->
+            waitForAll(world)
             tap("aboutMe.row.anamnesis")
             waitForTag("anamnesis.state.recorded.SMOKING_STATUS")
         }
@@ -100,7 +107,10 @@ class AboutMeCapture(variant: CaptureVariant) : HealthRecordCapture(variant) {
 
     @Test
     fun emergencyProfile() {
-        page("about-me-emergency", route) { show("aboutMe.emergencyProfile.edit") }
+        page("about-me-emergency", route) { world ->
+            waitForAll(world)
+            show("aboutMe.emergencyProfile.edit")
+        }
     }
 
     @Test
@@ -116,7 +126,8 @@ class AboutMeCapture(variant: CaptureVariant) : HealthRecordCapture(variant) {
 
     @Test
     fun emergencyProfileEdit() {
-        page("emergency-profile-edit", route) {
+        page("emergency-profile-edit", route) { world ->
+            waitForAll(world)
             tap("aboutMe.emergencyProfile.edit")
             waitForTag("hl.sheet.confirm")
         }

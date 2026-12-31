@@ -10,7 +10,7 @@
 342 62 44 44	id=documents.toolbar.upload role=button label=Upload actionable=True
 25 795 77 53	id=house role=button label=Home actionable=True
 94 795 77 53	id=pills role=button label=Meds actionable=True
-163 795 77 53	id=plus.circle role=button label=Add measurement actionable=True
+173 794 56 56	id=plus.circle role=button label=Add measurement actionable=True
 231 795 77 53	id=sparkles role=button label=Insights actionable=True
 300 795 77 53	id=ellipsis role=button label=More actionable=True selected=True
 0 62 402 812	id=documents.upload.sheet role=other
@@ -40,7 +40,7 @@
 342 62 44 44	id=documents.toolbar.upload role=button label=Hochladen actionable=True
 25 795 77 53	id=house role=button label=Dashboard actionable=True
 94 795 77 53	id=pills role=button label=Medikamente actionable=True
-163 795 77 53	id=plus.circle role=button label=Messwert erfassen actionable=True
+173 794 56 56	id=plus.circle role=button label=Messwert erfassen actionable=True
 231 795 77 53	id=sparkles role=button label=Insights actionable=True
 300 795 77 53	id=ellipsis role=button label=Mehr actionable=True selected=True
 0 62 402 812	id=documents.upload.sheet role=other
@@ -70,7 +70,7 @@
 342 62 44 44	id=documents.toolbar.upload role=button label=Hochladen actionable=True
 25 795 77 53	id=house role=button label=Dashboard actionable=True
 94 795 77 53	id=pills role=button label=Medikamente actionable=True
-163 795 77 53	id=plus.circle role=button label=Messwert erfassen actionable=True
+173 794 56 56	id=plus.circle role=button label=Messwert erfassen actionable=True
 231 795 77 53	id=sparkles role=button label=Insights actionable=True
 300 795 77 53	id=ellipsis role=button label=Mehr actionable=True selected=True
 0 62 402 812	id=documents.upload.sheet role=other
@@ -100,7 +100,7 @@
 342 62 44 44	id=documents.toolbar.upload role=button label=업로드 actionable=True
 25 795 77 53	id=house role=button label=홈 actionable=True
 94 795 77 53	id=pills role=button label=약 actionable=True
-163 795 77 53	id=plus.circle role=button label=측정값 추가 actionable=True
+173 794 56 56	id=plus.circle role=button label=측정값 추가 actionable=True
 231 795 77 53	id=sparkles role=button label=인사이트 actionable=True
 300 795 77 53	id=ellipsis role=button label=더 보기 actionable=True selected=True
 0 62 402 812	id=documents.upload.sheet role=other

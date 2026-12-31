@@ -3,6 +3,7 @@ package dev.healthlog.android.screens.insights
 import android.graphics.BitmapFactory
 import android.graphics.Color
 import androidx.compose.ui.test.junit4.ComposeContentTestRule
+import androidx.compose.ui.test.onAllNodesWithTag
 import dev.healthlog.android.models.MetricKind
 import dev.healthlog.android.screens.HomeWorld
 import dev.healthlog.android.stores.loadAvailability
@@ -38,7 +39,11 @@ class InsightsLinkCapture(private val variant: CaptureVariant) : ScreenCapture(v
         }
         world.container.appRouter.selectInsightsMetric(MetricKind.weight)
         val model = InsightsPagerModel()
-        val screen = capture("insights-link", before = { waitUntilShown(model) }) { InsightsStack(world.container, model) }
+        val screen = capture("insights-link", before = {
+            waitUntilShown(model)
+            // The page says what this world has no answer for, once it has asked.
+            waitUntil(20_000) { onAllNodesWithTag("hl.errorBanner").fetchSemanticsNodes().isNotEmpty() }
+        }) { InsightsStack(world.container, model) }
         val pill = screen.elements.single { it.id == "insights.tabStrip.pill.weight" }.frame
         val picture = BitmapFactory.decodeFile(File("build/outputs/captures/insights-link/${variant.name}.png").path)
         val scale = picture.width / screen.width.toDouble()

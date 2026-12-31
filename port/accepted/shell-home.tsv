@@ -31,7 +31,7 @@
 326 1048 44 12	id=skeleton.capsule role=other label=Loading
 25 795 77 53	id=house role=button label=Home actionable=True selected=True
 94 795 77 53	id=pills role=button label=Meds actionable=True
-163 795 77 53	id=plus.circle role=button label=Add measurement actionable=True
+173 794 56 56	id=plus.circle role=button label=Add measurement actionable=True
 231 795 77 53	id=sparkles role=button label=Insights actionable=True
 300 795 77 53	id=ellipsis role=button label=More actionable=True
 16 74 33 41	text=Hi lines=1
@@ -80,7 +80,7 @@
 326 1463 44 12	id=skeleton.capsule role=other label=Wird geladen
 25 795 77 53	id=house role=button label=Dashboard actionable=True selected=True
 94 795 77 53	id=pills role=button label=Medikamente actionable=True
-163 795 77 53	id=plus.circle role=button label=Messwert erfassen actionable=True
+173 794 56 56	id=plus.circle role=button label=Messwert erfassen actionable=True
 231 795 77 53	id=sparkles role=button label=Insights actionable=True
 300 795 77 53	id=ellipsis role=button label=Mehr actionable=True
 16 74 40 50	text=Hi lines=1
@@ -129,7 +129,7 @@
 326 1048 44 12	id=skeleton.capsule role=other label=Wird geladen
 25 795 77 53	id=house role=button label=Dashboard actionable=True selected=True
 94 795 77 53	id=pills role=button label=Medikamente actionable=True
-163 795 77 53	id=plus.circle role=button label=Messwert erfassen actionable=True
+173 794 56 56	id=plus.circle role=button label=Messwert erfassen actionable=True
 231 795 77 53	id=sparkles role=button label=Insights actionable=True
 300 795 77 53	id=ellipsis role=button label=Mehr actionable=True
 16 74 33 41	text=Hi lines=1
@@ -178,7 +178,7 @@
 326 1066 44 12	id=skeleton.capsule role=other label=불러오는 중
 25 795 77 53	id=house role=button label=홈 actionable=True selected=True
 94 795 77 53	id=pills role=button label=약 actionable=True
-163 795 77 53	id=plus.circle role=button label=측정값 추가 actionable=True
+173 794 56 56	id=plus.circle role=button label=측정값 추가 actionable=True
 231 795 77 53	id=sparkles role=button label=인사이트 actionable=True
 300 795 77 53	id=ellipsis role=button label=더 보기 actionable=True
 16 74 159 50	text=안녕하세요 lines=1

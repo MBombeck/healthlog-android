@@ -56,10 +56,10 @@
 32 497 338 114	id=measurements.picker.row.sleep role=button label=Schlaf, Std. actionable=True
 32 627 338 114	id=measurements.picker.row.papUsage role=button label=CPAP-Nutzung, Min. actionable=True
 32 756 338 114	id=measurements.picker.row.papAhi role=button label=AHI (CPAP-Gerät), /h actionable=True
-154 74 93 20	role=staticText label=Messungen heading=True
+142 71 118 27	role=staticText label=Messungen heading=True
 16 62 44 44	id=BackButton role=button label=Zurück actionable=True
-80 137 57 15	text=Nach Typ lines=1
-250 137 86 15	text=Chronologisch lines=1
+71 134 76 20	text=Nach Typ lines=1
+236 134 114 20	text=Chronologisch lines=1
 16 192 370 30	text=Allgemein lines=1
 32 288 99 32	text=Gewicht lines=1
 32 323 25 29	text=kg lines=1
@@ -71,7 +71,7 @@
 32 712 44 29	text=Min. lines=1
 32 807 211 32	text=AHI (CPAP-Gerät) lines=1
 32 841 21 29	text=/h lines=1
-154 74 93 20	text=Messungen lines=1
+142 71 118 27	text=Messungen lines=1
 # germanLight
 16 128 370 32	id=measurements.picker.modeSwitch role=other
 16 128 370 32	role=other label=Anzeigemodus

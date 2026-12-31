@@ -50,7 +50,7 @@
 32 638 338 99	role=staticText label=Gestern, 06:50, Import, 403 min actions=['Löschen', 'Bearbeiten']
 32 753 338 99	role=staticText label=Freitag, 06:50, Import, 385 min actions=['Löschen', 'Bearbeiten']
 32 868 338 99	role=staticText label=Donnerstag, 06:50, Import, 376 min actions=['Löschen', 'Bearbeiten']
-141 74 119 20	role=staticText label=CPAP-Nutzung heading=True
+124 71 153 27	role=staticText label=CPAP-Nutzung heading=True
 16 62 44 44	id=BackButton role=button label=Zurück actionable=True
 342 62 44 44	id=measurements.list.select role=button label=Auswählen actionable=True
 70 133 304 35	lines=1
@@ -73,7 +73,7 @@
 32 868 224 32	text=Donnerstag, 06:50 lines=1
 32 903 68 29	text=Import lines=1
 32 935 103 32	text=376 min lines=1
-141 74 119 20	text=CPAP-Nutzung lines=1
+124 71 153 27	text=CPAP-Nutzung lines=1
 # germanLight
 56 140 318 20	id=measurements.list.search role=textField label=Suche Messung actionable=True
 16 180 50 32	role=button label=Alle actionable=True selected=True

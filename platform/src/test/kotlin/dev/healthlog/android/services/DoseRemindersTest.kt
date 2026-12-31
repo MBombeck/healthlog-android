@@ -399,6 +399,48 @@ class DoseRemindersTest {
         assertEquals(1, world.shown.size)
     }
 
+    /** A weekly dose stays open for days. The phone comes back on the third, and only the server knows whether somebody took it. */
+    @Test
+    fun `a dose the phone was off for rings once, as soon as the server still names it`() {
+        val slot = world.at("2026-12-23T08:00")
+        val weekly = world.medication(times = intArrayOf(8)) { medication ->
+            val entry = medication.schedule.entries.single().copy(cadence = Cadence.Legacy(setOf(Weekday.wed), 1))
+            medication.copy(schedule = MedicationSchedule(listOf(entry)), nextDueAt = slot)
+        }
+        world.load(world.process(), weekly)
+        world.now("2026-12-25T10:00")
+        world.process().rearm(Cause.boot)
+        world.process().rearm(Cause.launch)
+        assertEquals("the list on hand is from before", emptyList<String>(), world.titles)
+        world.now("2026-12-25T10:05")
+        repeat(3) { world.load(world.process(), weekly.copy(nextDueOverdue = true)) }
+        assertEquals(listOf("Secretin"), world.titles)
+        assertEquals(listOf(Outcome.missed, Outcome.shown), world.outcomes)
+        world.load(world.process(), weekly.copy(nextDueAt = world.at("2026-12-30T08:00")), resolved = listOf(ResolvedSlot("med-1", slot)))
+        assertEquals(0, world.shown.size)
+    }
+
+    @Test
+    fun `a dose the phone was off for stays silent once the server names another`() {
+        world.load(world.process(), world.medication(times = intArrayOf(8)))
+        world.now("2026-12-23T12:00")
+        world.process().rearm(Cause.boot)
+        world.load(world.process(), world.medication(times = intArrayOf(8)) { it.copy(nextDueAt = world.at("2026-12-24T08:00")) })
+        assertEquals(emptyList<String>(), world.titles)
+    }
+
+    @Test
+    fun `of all the doses the phone was off for one rings`() {
+        world.load(world.process(), world.medication(times = intArrayOf(8, 9, 10)))
+        world.now("2026-12-23T14:00")
+        world.process().rearm(Cause.boot)
+        assertEquals(List(3) { Outcome.missed }, world.outcomes)
+        for (hour in listOf("08", "09", "10")) {
+            world.load(world.process(), world.medication(times = intArrayOf(8, 9, 10)) { it.copy(nextDueAt = world.at("2026-12-23T$hour:00")) })
+        }
+        assertEquals(1, world.outcomes.count { it == Outcome.shown })
+    }
+
     @Test
     fun `a dose recorded elsewhere takes its notification and its alarm along`() {
         val reminders = world.process()

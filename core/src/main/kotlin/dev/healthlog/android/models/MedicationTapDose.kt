@@ -96,7 +96,7 @@ sealed interface MedicationTapDose {
 
         /**
          * The last moment a take of this dose counts. The server's own word when
-         * the row carries it, else its default: four hours, four days for a dose
+         * the row carries it, else its default: four hours, five days for a dose
          * that comes weekly or less often, and never into the time of the next
          * one. How long the person wants to be reminded says nothing about it. A
          * snooze gives the dose its grace again.
@@ -117,7 +117,7 @@ sealed interface MedicationTapDose {
                     val beforeNext = it.addingTimeInterval(-hour)
                     if (isSparse) maxOf(it.addingTimeInterval(-24 * hour), minOf(beforeNext, at.addingTimeInterval(4 * hour))) else maxOf(beforeNext, onTimeEnd)
                 }
-                val usual = if (isSparse) at.addingTimeInterval(4 * 24 * hour) else onTimeEnd.addingTimeInterval(3 * hour)
+                val usual = if (isSparse) at.addingTimeInterval(5 * 24 * hour) else onTimeEnd.addingTimeInterval(3 * hour)
                 row.doseState?.missedAfter ?: usual.notAfter(limit)
             }.maxOrNull()
             val end = planned ?: row.doseState?.missedAfter ?: at.addingTimeInterval(DoseTakeRule.pinReach)
@@ -129,11 +129,20 @@ sealed interface MedicationTapDose {
 
         private fun Instant.notAfter(limit: Instant?): Instant = if (limit == null) this else minOf(this, limit)
 
-        /** Whether the server grants a dose of this cadence days instead of hours. */
-        internal fun isSparse(cadence: Cadence): Boolean = when (cadence) {
-            is Cadence.Weekdays, is Cadence.EveryNWeeks, is Cadence.Monthly, is Cadence.EveryNMonths, is Cadence.Yearly -> true
+        /** Whether the server grants a dose of this cadence days instead of hours (`fieldShapeFamily`). On two days in a row it does not. */
+        fun isSparse(cadence: Cadence): Boolean = when (cadence) {
+            is Cadence.Monthly, is Cadence.EveryNMonths, is Cadence.Yearly -> true
+            is Cadence.Weekdays -> !hasNeighbours(cadence.days, 1)
+            is Cadence.EveryNWeeks -> !hasNeighbours(cadence.days, cadence.interval)
+            is Cadence.Legacy -> !cadence.days.isNullOrEmpty() && !hasNeighbours(cadence.days, cadence.intervalWeeks)
             is Cadence.Rolling -> cadence.intervalDays >= 2
-            is Cadence.Daily, is Cadence.Legacy, is Cadence.Cyclic, is Cadence.OneShot, is Cadence.AsNeeded -> false
+            is Cadence.Daily, is Cadence.Cyclic, is Cadence.OneShot, is Cadence.AsNeeded -> false
+        }
+
+        /** Saturday and Sunday are neighbours only when every week counts. */
+        private fun hasNeighbours(days: Set<Weekday>, intervalWeeks: Int): Boolean {
+            val numbers = days.map { it.rawValue }
+            return numbers.any { it + 1 in numbers || (it == 6 && intervalWeeks == 1 && 0 in numbers) }
         }
 
         /** Seconds from the time of a dose to the end of its window, an hour without one. */

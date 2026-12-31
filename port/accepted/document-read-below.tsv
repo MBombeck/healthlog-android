@@ -108,57 +108,57 @@
 150 74 102 20	text=Laborbericht lines=1
 # germanLight
 0 0 402 874	id=documents.detail role=other
-16 -522 370 420	id=documents.detail.preview.pdf role=other label=Dokumentvorschau
-16 -78 370 20	role=staticText label=KI-Zusammenfassung heading=True
-16 -50 370 134	id=documents.detail.summary role=other
-32 -34 338 102	role=staticText label=Ein Blutbild mit Fettwerten vom November. Das LDL-Cholesterin liegt über dem Bereich des Labors, die übrigen Werte sind unauffällig.
-32 116 338 44	id=documents.detail.reviewFacts role=button label=2 erkannte Angaben prüfen actionable=True
-32 168 338 44	id=documents.detail.labValues role=button label=1 Laborwert ansehen actionable=True
-16 252 370 20	role=staticText label=Details heading=True
-32 296 24 14	role=staticText label=Titel
-44 326 314 20	id=documents.detail.title role=textField label=Titel value=Laborbericht actionable=True
-32 371 338 44	id=documents.detail.kind role=other
-32 384 26 18	role=staticText label=Typ
-255 383 115 20	role=button label=Typ value=Laborbefund actionable=True
-32 427 338 34	id=documents.detail.date role=other
-32 435 116 18	role=staticText label=Dokumentdatum
-241 427 129 34	role=button label=18. Nov. 2026 actionable=True
-32 473 217 14	role=staticText label=Hinzugefügt am 18. Nov. 2026, 180 KB
-32 535 338 18	role=staticText label=Verknüpfte Erkrankungen heading=True
-32 577 338 44	id=documents.detail.linkCondition role=button label=Verknüpfen actionable=True
-16 653 370 106	id=documents.detail.imagingExams role=other
-32 669 338 18	role=staticText label=Bildgebende Untersuchungen heading=True
-32 708 338 44	id=documents.detail.imagingExam role=button label=MRT, Knie rechts, 12. Nov. 2026 actionable=True
-32 784 338 44	id=visits.suggestion role=other
-32 797 122 18	role=staticText label=Gehört zu Termin
-305 796 65 20	role=button label=Gehört zu Termin value=Keiner actionable=True
-32 868 338 18	role=staticText label=Verknüpft heading=True
-32 906 338 44	id=related.row.medication role=button label=Medikament, Vitamin D3 actionable=True
+16 -598 370 420	id=documents.detail.preview.pdf role=other label=Dokumentvorschau
+16 -154 370 20	role=staticText label=KI-Zusammenfassung heading=True
+16 -126 370 134	id=documents.detail.summary role=other
+32 -110 338 102	role=staticText label=Ein Blutbild mit Fettwerten vom November. Das LDL-Cholesterin liegt über dem Bereich des Labors, die übrigen Werte sind unauffällig.
+32 40 338 44	id=documents.detail.reviewFacts role=button label=2 erkannte Angaben prüfen actionable=True
+32 92 338 44	id=documents.detail.labValues role=button label=1 Laborwert ansehen actionable=True
+16 176 370 20	role=staticText label=Details heading=True
+32 220 24 14	role=staticText label=Titel
+44 250 314 20	id=documents.detail.title role=textField label=Titel value=Laborbericht actionable=True
+32 295 338 44	id=documents.detail.kind role=other
+32 308 26 18	role=staticText label=Typ
+255 307 115 20	role=button label=Typ value=Laborbefund actionable=True
+32 351 338 34	id=documents.detail.date role=other
+32 359 116 18	role=staticText label=Dokumentdatum
+241 351 129 34	role=button label=18. Nov. 2026 actionable=True
+32 397 217 14	role=staticText label=Hinzugefügt am 18. Nov. 2026, 180 KB
+32 459 338 18	role=staticText label=Verknüpfte Erkrankungen heading=True
+32 501 338 44	id=documents.detail.linkCondition role=button label=Verknüpfen actionable=True
+16 577 370 106	id=documents.detail.imagingExams role=other
+32 593 338 18	role=staticText label=Bildgebende Untersuchungen heading=True
+32 632 338 44	id=documents.detail.imagingExam role=button label=MRT, Knie rechts, 12. Nov. 2026 actionable=True
+32 708 338 44	id=visits.suggestion role=other
+32 721 122 18	role=staticText label=Gehört zu Termin
+305 720 65 20	role=button label=Gehört zu Termin value=Keiner actionable=True
+32 792 338 18	role=staticText label=Verknüpft heading=True
+32 830 338 44	id=related.row.medication role=button label=Medikament, Vitamin D3 actionable=True
 150 74 102 20	role=staticText label=Laborbericht heading=True
 16 62 44 44	id=BackButton role=button label=Zurück actionable=True
 298 62 44 44	id=documents.chat.open role=button label=Fragen actionable=True
 342 62 44 44	id=documents.detail.menu role=button label=Mehr actionable=True
-16 -78 370 20	text=KI-Zusammenfassung lines=1
-32 -34 338 102	text=Ein Blutbild mit Fettwerten vom November. Das LDL-Cholesterin liegt über dem Bereich des Labors, die übrigen Werte sind unauffällig. lines=4
-70 129 193 18	text=2 erkannte Angaben prüfen lines=1
-70 181 146 18	text=1 Laborwert ansehen lines=1
-16 252 370 20	text=Details lines=1
-32 296 24 14	text=Titel lines=1
-44 326 314 20	text=Laborbericht lines=1
-32 384 26 18	text=Typ lines=1
-255 383 99 20	text=Laborbefund lines=1
-32 435 116 18	text=Dokumentdatum lines=1
-253 434 105 20	text=18. Nov. 2026 lines=1
-32 473 217 14	text=Hinzugefügt am 18. Nov. 2026, 180 KB lines=1
-32 535 338 18	text=Verknüpfte Erkrankungen lines=1
-70 590 82 18	text=Verknüpfen lines=1
-32 669 338 18	text=Bildgebende Untersuchungen lines=1
-70 713 120 18	text=MRT, Knie rechts lines=1
-70 733 78 14	text=12. Nov. 2026 lines=1
-32 797 122 18	text=Gehört zu Termin lines=1
-305 796 49 20	text=Keiner lines=1
-32 868 338 18	text=Verknüpft lines=1
-70 919 77 18	text=Vitamin D3 lines=1
+16 -154 370 20	text=KI-Zusammenfassung lines=1
+32 -110 338 102	text=Ein Blutbild mit Fettwerten vom November. Das LDL-Cholesterin liegt über dem Bereich des Labors, die übrigen Werte sind unauffällig. lines=4
+70 53 193 18	text=2 erkannte Angaben prüfen lines=1
+70 105 146 18	text=1 Laborwert ansehen lines=1
+16 176 370 20	text=Details lines=1
+32 220 24 14	text=Titel lines=1
+44 250 314 20	text=Laborbericht lines=1
+32 308 26 18	text=Typ lines=1
+255 307 99 20	text=Laborbefund lines=1
+32 359 116 18	text=Dokumentdatum lines=1
+253 358 105 20	text=18. Nov. 2026 lines=1
+32 397 217 14	text=Hinzugefügt am 18. Nov. 2026, 180 KB lines=1
+32 459 338 18	text=Verknüpfte Erkrankungen lines=1
+70 514 82 18	text=Verknüpfen lines=1
+32 593 338 18	text=Bildgebende Untersuchungen lines=1
+70 637 120 18	text=MRT, Knie rechts lines=1
+70 657 78 14	text=12. Nov. 2026 lines=1
+32 721 122 18	text=Gehört zu Termin lines=1
+305 720 49 20	text=Keiner lines=1
+32 792 338 18	text=Verknüpft lines=1
+70 843 77 18	text=Vitamin D3 lines=1
 150 74 102 20	text=Laborbericht lines=1
 # koreanLight
 0 0 402 874	id=documents.detail role=other

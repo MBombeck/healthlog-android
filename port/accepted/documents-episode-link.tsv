@@ -39,15 +39,15 @@
 70 417 69 14	text=May 1, 2024 lines=1
 138 90 126 20	text=Link documents lines=1
 # germanLargestFont
-16 12 370 901	id=documents.episodeCard role=other
-32 28 141 32	role=staticText label=Dokumente heading=True
-32 68 15 29	role=staticText label=4
-32 121 338 161	id=documents.episodeCard.row role=button label=Laborbericht, scan-d5.pdf, 18. Nov. 2026, 180 KB actionable=True
-32 283 338 161	id=documents.episodeCard.row role=button label=Befund Knie, scan-d1.pdf, 12. Nov. 2026, 180 KB actionable=True
-32 444 338 241	id=documents.episodeCard.row role=button label=Bericht der Orthopädie mit Verlauf seit dem Frühjahr und Empfehlung zur Physiotherapie, scan-d4.pdf, 2. Okt. 2026, 180 KB actionable=True
-32 685 338 100	id=documents.episodeCard.row role=button label=scan-d6.pdf, 1. Mai 2024, 180 KB actionable=True
-32 793 338 48	id=documents.episodeCard.upload role=button label=Hochladen actionable=True
-32 849 338 48	id=documents.episodeCard.link role=button label=Verknüpfen actionable=True
+16 -11 370 901	id=documents.episodeCard role=other
+32 5 141 32	role=staticText label=Dokumente heading=True
+32 45 15 29	role=staticText label=4
+32 98 338 161	id=documents.episodeCard.row role=button label=Laborbericht, scan-d5.pdf, 18. Nov. 2026, 180 KB actionable=True
+32 259 338 161	id=documents.episodeCard.row role=button label=Befund Knie, scan-d1.pdf, 12. Nov. 2026, 180 KB actionable=True
+32 421 338 241	id=documents.episodeCard.row role=button label=Bericht der Orthopädie mit Verlauf seit dem Frühjahr und Empfehlung zur Physiotherapie, scan-d4.pdf, 2. Okt. 2026, 180 KB actionable=True
+32 662 338 100	id=documents.episodeCard.row role=button label=scan-d6.pdf, 1. Mai 2024, 180 KB actionable=True
+32 770 338 48	id=documents.episodeCard.upload role=button label=Hochladen actionable=True
+32 826 338 48	id=documents.episodeCard.link role=button label=Verknüpfen actionable=True
 70 149 304 35	role=textField label=Nach Titel oder Dateiname suchen actionable=True
 32 212 338 129	id=documents.linkPicker.row role=button label=Laborbericht, 18. Nov. 2026 actionable=True
 32 357 338 161	id=documents.linkPicker.row role=button label=Befund Knie, 12. Nov. 2026 actionable=True selected=True
@@ -55,18 +55,18 @@
 32 759 338 100	id=documents.linkPicker.row role=button label=scan-d6.pdf, 1. Mai 2024 actionable=True
 108 90 186 20	role=staticText label=Dokumente verknüpfen heading=True
 16 78 44 44	id=hl.sheet.close role=button label=Schließen actionable=True
-32 28 141 32	text=Dokumente lines=1
-32 68 15 29	text=4 lines=1
-32 159 152 32	text=Laborbericht lines=1
-32 193 338 61	text=scan-d5.pdf, 18. Nov. 2026, 180 KB lines=2
-32 319 147 32	text=Befund Knie lines=1
-32 354 338 61	text=scan-d1.pdf, 12. Nov. 2026, 180 KB lines=2
-32 482 338 140	text=Bericht der Orthopädie mit Verlauf seit dem Frühjahr und Empfehlung zur Physiotherapie lines=4
-32 624 338 61	text=scan-d4.pdf, 2. Okt. 2026, 180 KB lines=2
-32 722 146 32	text=scan-d6.pdf lines=1
-32 757 203 29	text=1. Mai 2024, 180 KB lines=1
-150 800 141 35	text=Hochladen lines=1
-148 856 152 35	text=Verknüpfen lines=1
+32 5 141 32	text=Dokumente lines=1
+32 45 15 29	text=4 lines=1
+32 164 152 32	text=Laborbericht lines=1
+32 199 338 61	text=scan-d5.pdf, 18. Nov. 2026, 180 KB lines=2
+32 326 147 32	text=Befund Knie lines=1
+32 360 338 61	text=scan-d1.pdf, 12. Nov. 2026, 180 KB lines=2
+32 459 338 140	text=Bericht der Orthopädie mit Verlauf seit dem Frühjahr und Empfehlung zur Physiotherapie lines=4
+32 601 338 61	text=scan-d4.pdf, 2. Okt. 2026, 180 KB lines=2
+32 699 146 32	text=scan-d6.pdf lines=1
+32 733 203 29	text=1. Mai 2024, 180 KB lines=1
+150 777 141 35	text=Hochladen lines=1
+148 833 152 35	text=Verknüpfen lines=1
 70 149 304 35	lines=1
 70 149 304 35	text=Nach Titel oder Dateiname suchen lines=1
 32 278 152 32	text=Laborbericht lines=1

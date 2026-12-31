@@ -41,19 +41,19 @@
 253 788 52 44	role=button label=Year actionable=True
 305 788 52 44	role=button label=All data actionable=True
 16 62 44 44	id=BackButton role=button label=Back actionable=True
-4 92 395 730	id=biomarker.detail.info.sheet role=other
-36 198 92 18	role=staticText label=What is this? heading=True
-36 224 331 86	role=staticText label=LDL cholesterol transports cholesterol to the tissues. Higher values are commonly associated with increased cardiovascular risk.
-36 362 65 18	role=staticText label=Spellings heading=True
-36 388 233 20	role=staticText label=Also written as LDL and LDL-C
-36 461 79 18	role=staticText label=Other units heading=True
-36 487 174 20	role=staticText label=1 mmol/l = 38.67 mg/dl
-36 559 81 18	role=staticText label=References heading=True
-36 589 331 50	id=sources.ref.esc/eas-2019-dyslipidaemias role=button label=Open source value=ESC/EAS 2019 Dyslipidaemias actionable=True
-20 675 363 60	id=learnMore.understanding-your-health-metrics role=button label=Learn more: Your health metrics, connected actionable=True
-20 755 363 46	role=staticText label=General information from published guidelines and studies, not a medical assessment of you. Reference ranges are orientation values; your lab, doctor and personal history come first.
-137 120 129 20	role=staticText label=LDL-Cholesterin heading=True
-20 108 44 44	id=hl.sheet.close role=button label=Close actionable=True
+2 76 399 730	id=biomarker.detail.info.sheet role=other
+34 182 92 18	role=staticText label=What is this? heading=True
+34 208 335 86	role=staticText label=LDL cholesterol transports cholesterol to the tissues. Higher values are commonly associated with increased cardiovascular risk.
+34 346 65 18	role=staticText label=Spellings heading=True
+34 372 233 20	role=staticText label=Also written as LDL and LDL-C
+34 445 79 18	role=staticText label=Other units heading=True
+34 471 174 20	role=staticText label=1 mmol/l = 38.67 mg/dl
+34 543 81 18	role=staticText label=References heading=True
+34 573 335 50	id=sources.ref.esc/eas-2019-dyslipidaemias role=button label=Open source value=ESC/EAS 2019 Dyslipidaemias actionable=True
+18 659 367 60	id=learnMore.understanding-your-health-metrics role=button label=Learn more: Your health metrics, connected actionable=True
+18 739 367 46	role=staticText label=General information from published guidelines and studies, not a medical assessment of you. Reference ranges are orientation values; your lab, doctor and personal history come first.
+137 104 129 20	role=staticText label=LDL-Cholesterin heading=True
+18 92 44 44	id=hl.sheet.close role=button label=Close actionable=True
 16 128 225 36	text=LDL-Cholesterin
 16 128 225 36	text=LDL-Cholesterin lines=1
 16 196 370 20	text=Latest measurement lines=1
@@ -113,18 +113,18 @@
 215 801 23 18	text=6M lines=1
 274 801 10 18	text=Y lines=1
 322 801 18 18	text=All lines=1
-36 198 92 18	text=What is this? lines=1
-36 224 331 86	text=LDL cholesterol transports cholesterol to the tissues. Higher values are commonly associated with increased cardiovascular risk. lines=4
-36 362 65 18	text=Spellings lines=1
-36 388 233 20	text=Also written as LDL and LDL-C lines=1
-36 461 79 18	text=Other units lines=1
-36 487 174 20	text=1 mmol/l = 38.67 mg/dl lines=1
-36 559 81 18	text=References lines=1
-36 589 211 18	text=ESC/EAS 2019 Dyslipidaemias lines=1
-36 609 306 30	text=LDL goals depend on individual cardiovascular risk; the pre-filled ≤ 116 mg/dL is the low-risk goal. lines=2
-68 696 274 18	text=Learn more lines=1
-20 755 363 46	text=General information from published guidelines and studies, not a medical assessment of you. Reference ranges are orientation values; your lab, doctor and personal history come first. lines=3
-137 120 129 20	text=LDL-Cholesterin lines=1
+34 182 92 18	text=What is this? lines=1
+34 208 335 86	text=LDL cholesterol transports cholesterol to the tissues. Higher values are commonly associated with increased cardiovascular risk. lines=4
+34 346 65 18	text=Spellings lines=1
+34 372 233 20	text=Also written as LDL and LDL-C lines=1
+34 445 79 18	text=Other units lines=1
+34 471 174 20	text=1 mmol/l = 38.67 mg/dl lines=1
+34 543 81 18	text=References lines=1
+34 573 211 18	text=ESC/EAS 2019 Dyslipidaemias lines=1
+34 593 310 30	text=LDL goals depend on individual cardiovascular risk; the pre-filled ≤ 116 mg/dL is the low-risk goal. lines=2
+66 680 278 18	text=Learn more lines=1
+18 739 367 46	text=General information from published guidelines and studies, not a medical assessment of you. Reference ranges are orientation values; your lab, doctor and personal history come first. lines=3
+137 104 129 20	text=LDL-Cholesterin lines=1
 # germanLargestFont
 16 128 310 49	id=insights.page.header.title.biomarker role=staticText label=LDL-Cholesterin heading=True
 194 185 64 64	id=biomarker.detail.info role=button label=Info zu LDL-Cholesterin actionable=True

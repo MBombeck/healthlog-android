@@ -130,12 +130,12 @@
 32 769 338 105	id=medications.detail.inventory.minimum role=button label=Mindestmenge (Dosen), 10 actionable=True
 32 890 338 134	id=medications.detail.inventory.item.box-1 role=button label=In Gebrauch actionable=True
 32 1040 338 134	id=medications.detail.inventory.item.box-2 role=button label=Abgelaufen actionable=True
-164 74 73 20	role=staticText label=Lisinopril heading=True
+155 71 91 27	role=staticText label=Lisinopril heading=True
 16 62 44 44	id=BackButton role=button label=Zurück actionable=True
 342 62 44 44	id=MedicationDetail.menu role=button label=Mehr actionable=True
 40 535 322 71	id=med.inventory.minimum.doses role=other
 40 571 36 35	role=textField label=Mindestmenge (Dosen) value=10 actionable=True
-142 465 119 20	role=staticText label=Mindestmenge heading=True
+125 462 152 27	role=staticText label=Mindestmenge heading=True
 24 453 44 44	id=hl.sheet.close role=button label=Abbrechen actionable=True
 334 453 44 44	id=hl.sheet.confirm role=button label=Speichern actionable=True
 32 -1590 119 35	text=Lisinopril lines=1
@@ -191,9 +191,9 @@
 32 1078 142 32	text=4/30 Dosen lines=1
 32 1112 138 29	text=31. Okt. 2026 lines=1
 32 1145 123 29	text=Abgelaufen lines=1
-164 74 73 20	text=Lisinopril lines=1
+155 71 91 27	text=Lisinopril lines=1
 40 571 36 35	text=10 lines=1
-142 465 119 20	text=Mindestmenge lines=1
+125 462 152 27	text=Mindestmenge lines=1
 # germanLight
 88 -502 73 20	role=staticText label=Lisinopril
 88 -479 41 18	role=staticText label=10 mg

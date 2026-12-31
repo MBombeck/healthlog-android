@@ -256,7 +256,7 @@
 32 2777 121 32	role=staticText label=Verknüpft heading=True
 32 2830 338 101	id=related.row.medication role=button label=Medikament, Naproxen, 11. Mai 2026 actionable=True
 32 2947 338 101	id=related.row.encounter role=staticText label=Termin, Hausarzt, 3. Nov. 2026
-164 74 73 20	role=staticText label=Lisinopril heading=True
+155 71 91 27	role=staticText label=Lisinopril heading=True
 16 62 44 44	id=BackButton role=button label=Zurück actionable=True
 342 62 44 44	id=MedicationDetail.menu role=button label=Mehr actionable=True
 16 152 370 30	role=staticText label=Wann heading=True
@@ -271,7 +271,7 @@
 32 524 64 29	role=staticText label=Leicht
 16 585 370 30	role=staticText label=Notiz heading=True
 32 630 338 110	id=glp1.sideEffect.note role=textField label=Optional actionable=True
-146 90 109 20	role=staticText label=Neuer Eintrag heading=True
+131 87 139 27	role=staticText label=Neuer Eintrag heading=True
 16 78 44 44	id=hl.sheet.close role=button label=Abbrechen actionable=True
 342 78 44 44	id=glp1.sheet.save role=button label=Hinzufügen actionable=True
 32 -1657 119 35	text=Lisinopril lines=1
@@ -368,7 +368,7 @@
 32 2902 128 29	text=11. Mai 2026 lines=1
 32 2985 107 32	text=Hausarzt lines=1
 32 3019 131 29	text=3. Nov. 2026 lines=1
-164 74 73 20	text=Lisinopril lines=1
+155 71 91 27	text=Lisinopril lines=1
 16 152 370 30	text=Wann lines=1
 32 198 80 32	text=Datum lines=1
 44 238 176 35	text=30. Nov. 2026 lines=1
@@ -381,7 +381,7 @@
 16 585 370 30	text=Notiz lines=1
 32 630 338 110	lines=1
 32 668 338 35	text=Optional lines=1
-146 90 109 20	text=Neuer Eintrag lines=1
+131 87 139 27	text=Neuer Eintrag lines=1
 # germanLight
 88 -600 73 20	role=staticText label=Lisinopril
 88 -577 41 18	role=staticText label=10 mg

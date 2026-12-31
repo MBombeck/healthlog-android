@@ -103,6 +103,23 @@ class MedicationNextDoseTests {
 
     // MARK: Extra dose
 
+    /** Beside a dose that was taken the server keeps a skip as an entry of its own, with no slot and no state. */
+    @Test
+    fun `a skip on no slot answers no dose near it`() {
+        val now = at(25, 20, 10)
+        fun skip(state: ServerDoseState?) =
+            MedicationIntake(id = "s", medicationId = "m1", scheduledAt = at(25, 19, 57), status = IntakeStatus.skipped, doseState = state)
+        val free = skip(null)
+        val list = medication(TimeOfDay(20, 0), TimeOfDay(21, 0), nextDueAt = at(25, 20), overdue = true)
+        fun next(row: MedicationIntake) = settling(list, now, listOfNotNull(MedicationSettledDose.of(row))).nextDueAt
+        assertEquals(at(25, 20), next(free))
+        assertEquals("one with its slot does", at(25, 21), next(skip(ServerDoseState(state = "skipped", slotInstant = at(25, 20)))))
+        assertEquals("one a phone wrote on the slot itself does", at(25, 21), next(free.copy(scheduledAt = at(25, 20))))
+        fun silences(row: MedicationIntake) = MedicationReminderCompletion.occurrenceIsResolved("m1", at(25, 20), MedicationReminderCompletion.resolvedSlots(listOf(row)), berlin, berlin)
+        assertFalse("its reminder still rings", silences(free))
+        assertTrue(silences(free.copy(scheduledAt = at(25, 20))))
+    }
+
     @Test
     fun `an extra dose stands for no slot, three minutes before it too`() {
         val list = medication(nextDueAt = at(25, 20))

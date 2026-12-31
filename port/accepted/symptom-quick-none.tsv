@@ -14,12 +14,12 @@
 53 317 296 35	role=staticText label=Noch keine Symptome heading=True
 32 360 338 104	role=staticText label=Sobald du Symptome angelegt hast, erfasst du sie hier mit einem Tipp.
 41 476 320 48	id=symptoms.quick.none.add role=button label=Neues Symptom actionable=True
-126 74 149 20	role=staticText label=Symptom erfassen heading=True
+105 71 192 27	role=staticText label=Symptom erfassen heading=True
 16 62 44 44	id=BackButton role=button label=Zurück actionable=True
 53 317 296 35	text=Noch keine Symptome lines=1
 32 360 338 104	text=Sobald du Symptome angelegt hast, erfasst du sie hier mit einem Tipp. lines=3
 112 483 217 35	text=Neues Symptom lines=1
-126 74 149 20	text=Symptom erfassen lines=1
+105 71 192 27	text=Symptom erfassen lines=1
 # germanLight
 16 299 370 201	id=symptoms.quick.none role=other
 112 358 178 20	role=staticText label=Noch keine Symptome heading=True

@@ -77,7 +77,7 @@
 32 1238 338 100	id=related.row.document role=button label=Dokument, Befund Knie, 12. Nov. 2026 actionable=True
 32 1354 338 71	id=related.row.conditionEpisode role=button label=Erkrankung, Kniebeschwerden actionable=True
 32 1441 338 70	id=related.row.medication role=button label=Medikament, Ibuprofen 400 actionable=True
-142 74 117 20	role=staticText label=Praxis am Park heading=True
+126 71 150 27	role=staticText label=Praxis am Park heading=True
 16 62 44 44	id=BackButton role=button label=Zurück actionable=True
 342 62 44 44	id=visits.detail.menu role=button label=Mehr actionable=True
 146 120 250 88	id=visits.detail.edit role=button label=Termin bearbeiten actionable=True
@@ -109,7 +109,7 @@
 32 1310 140 29	text=12. Nov. 2026 lines=1
 32 1393 215 32	text=Kniebeschwerden lines=1
 32 1479 172 32	text=Ibuprofen 400 lines=1
-142 74 117 20	text=Praxis am Park lines=1
+126 71 150 27	text=Praxis am Park lines=1
 198 128 182 72	text=Termin bearbeiten lines=2
 198 217 107 35	text=Löschen lines=1
 # germanLight

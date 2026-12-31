@@ -67,7 +67,7 @@
 32 1182 338 69	role=staticText label=07:05, 126/80 mmHg
 32 1267 338 69	role=staticText label=20:03, 124/78 mmHg
 32 1352 338 69	role=staticText label=20:05, 122/78 mmHg
-132 74 138 20	role=staticText label=Blutdruck-Woche heading=True
+113 71 177 27	role=staticText label=Blutdruck-Woche heading=True
 16 62 44 44	id=BackButton role=button label=Zurück actionable=True
 16 136 370 30	text=Sonntag lines=1
 32 182 69 32	text=07:00 lines=1
@@ -99,7 +99,7 @@
 32 1303 183 32	text=124/78 mmHg lines=1
 32 1352 71 32	text=20:05 lines=1
 32 1388 183 32	text=122/78 mmHg lines=1
-132 74 138 20	text=Blutdruck-Woche lines=1
+113 71 177 27	text=Blutdruck-Woche lines=1
 # germanLight
 0 0 402 874	id=bpWeek.readingsPage role=other
 16 136 370 15	role=staticText label=Sonntag heading=True

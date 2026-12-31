@@ -154,7 +154,7 @@
 32 2867 121 32	role=staticText label=Verknüpft heading=True
 32 2920 338 101	id=related.row.medication role=button label=Medikament, Naproxen, 26. Nov. 2026 actionable=True
 32 3037 338 101	id=related.row.encounter role=button label=Termin, Hausarzt, 27. Nov. 2026 actionable=True
-163 74 76 20	role=staticText label=Erkältung heading=True
+152 71 98 27	role=staticText label=Erkältung heading=True
 16 62 44 44	id=BackButton role=button label=Zurück actionable=True
 342 62 44 44	id=illness.detail.menu role=button label=Mehr actionable=True
 32 152 80 32	role=staticText label=Datum
@@ -174,7 +174,7 @@
 32 957 338 32	role=switch label=Erschöpfung value=0 actionable=True
 16 1027 370 30	role=staticText label=Notiz heading=True
 32 1073 338 72	role=textField label=Optionale Notiz actionable=True
-149 90 103 20	role=staticText label=Tag erfassen heading=True
+136 87 130 27	role=staticText label=Tag erfassen heading=True
 16 78 44 44	id=hl.sheet.close role=button label=Abbrechen actionable=True
 342 78 44 44	id=hl.sheet.confirm role=button label=Speichern actionable=True
 76 150 96 29	text=Infektion lines=1
@@ -224,7 +224,7 @@
 32 2992 144 29	text=26. Nov. 2026 lines=1
 32 3075 107 32	text=Hausarzt lines=1
 32 3109 141 29	text=27. Nov. 2026 lines=1
-163 74 76 20	text=Erkältung lines=1
+152 71 98 27	text=Erkältung lines=1
 32 152 80 32	text=Datum lines=1
 44 192 176 35	text=30. Nov. 2026 lines=1
 32 263 205 32	text=Beeinträchtigung lines=1
@@ -243,7 +243,7 @@
 16 1027 370 30	text=Notiz lines=1
 32 1073 338 72	lines=1
 32 1092 338 35	text=Optionale Notiz lines=1
-149 90 103 20	text=Tag erfassen lines=1
+136 87 130 27	text=Tag erfassen lines=1
 # germanLight
 32 144 88 24	role=other label=Infektion
 124 145 43 22	role=other label=Akut

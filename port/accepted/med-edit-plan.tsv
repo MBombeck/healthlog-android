@@ -227,7 +227,7 @@
 32 1824 338 83	id=med.edit.lifecycle.end role=button label=Behandlung beenden actionable=True
 32 1923 338 119	id=med.edit.lifecycle.start role=button label=Neue Einnahmephase starten actionable=True
 32 2058 338 61	role=staticText label=Pausierte Einnahmen zählen nicht als verpasst.
-158 90 87 20	role=staticText label=Bearbeiten heading=True
+146 87 111 27	role=staticText label=Bearbeiten heading=True
 16 78 44 44	id=hl.sheet.close role=button label=Abbrechen actionable=True
 342 78 44 44	id=hl.sheet.confirm role=button label=Speichern actionable=True
 16 74 259 49	text=Medikamente
@@ -332,7 +332,7 @@
 32 1874 255 32	text=Behandlung beenden lines=1
 32 1973 338 68	text=Neue Einnahmephase starten lines=2
 32 2058 338 61	text=Pausierte Einnahmen zählen nicht als verpasst. lines=2
-158 90 87 20	text=Bearbeiten lines=1
+146 87 111 27	text=Bearbeiten lines=1
 # germanLight
 16 74 214 41	role=staticText label=Medikamente heading=True
 298 74 44 44	id=medications.header.customizeButton role=button label=Anpassen actionable=True

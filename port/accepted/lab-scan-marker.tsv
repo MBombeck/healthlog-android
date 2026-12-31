@@ -189,7 +189,7 @@
 32 2941 338 44	id=labs.unit.none role=switch label=Keine Einheit value=0 actionable=True
 32 3031 338 35	id=labs.scan.review.referenceLow role=textField label=Referenz unten value=0,85 actionable=True
 32 3113 338 35	id=labs.scan.review.referenceHigh role=textField label=Referenz oben value=1,15 actionable=True
-149 90 104 20	role=staticText label=Werte prüfen heading=True
+134 87 133 27	role=staticText label=Werte prüfen heading=True
 16 78 44 44	id=hl.sheet.close role=button label=Abbrechen actionable=True
 342 78 44 44	id=hl.sheet.confirm role=button label=Speichern actionable=True
 0 62 402 812	id=labs.scan.marker.picker role=other
@@ -199,7 +199,7 @@
 32 351 338 63	id=labs.scan.marker.row role=button label=LDL direkt, Lipide, mg/dl actionable=True
 32 430 338 63	id=labs.scan.marker.row role=button label=TSH, Lipide, mIU/l actionable=True
 32 509 338 63	id=labs.scan.marker.row role=button label=Kreatinin, Lipide, mg/dl actionable=True
-160 90 82 20	role=staticText label=Biomarker heading=True
+149 87 104 27	role=staticText label=Biomarker heading=True
 16 78 44 44	id=BackButton role=button label=Zurück actionable=True
 16 152 370 30	text=Bericht lines=1
 32 198 175 32	text=Berichtsdatum lines=1
@@ -211,16 +211,16 @@
 32 720 269 68	text=Diesen Wert speichern lines=2
 32 805 122 32	text=Biomarker lines=1
 32 841 199 32	text=LDL-Cholesterin lines=1
-84 904 65 15	text=Numerisch lines=1
-258 904 56 15	text=Qualitativ lines=1
+73 901 87 20	text=Numerisch lines=1
+249 901 74 20	text=Qualitativ lines=1
 32 980 338 35	text=128 lines=1
 32 1031 278 29	text=Referenz laut Bericht: < 116 lines=1
 24 1087 127 29	text=Bitte prüfen lines=1
 32 1136 269 68	text=Diesen Wert speichern lines=2
 32 1220 122 32	text=Biomarker lines=1
 32 1257 111 32	text=Kreatinin lines=1
-84 1320 65 15	text=Numerisch lines=1
-258 1320 56 15	text=Qualitativ lines=1
+73 1317 87 20	text=Numerisch lines=1
+249 1317 74 20	text=Qualitativ lines=1
 32 1396 338 35	text=84 lines=1
 63 1446 307 68	text=µmol/l zu Kreatinin hinzufügen lines=2
 32 1531 312 29	text=Referenz laut Bericht: 62 - 106 lines=1
@@ -228,8 +228,8 @@
 32 1698 338 35	text=Nitrit lines=1
 32 1749 122 32	text=Biomarker lines=1
 32 1785 196 32	text=Keiner (Freitext) lines=1
-84 1848 64 15	text=Numerisch lines=1
-257 1848 58 15	text=Qualitativ lines=1
+74 1846 85 20	text=Numerisch lines=1
+248 1846 75 20	text=Qualitativ lines=1
 32 1898 338 35	text=negativ lines=1
 44 1958 86 32	text=negativ lines=1
 162 1958 76 32	text=positiv lines=1
@@ -247,15 +247,15 @@
 32 2583 338 35	text=INR lines=1
 32 2633 122 32	text=Biomarker lines=1
 32 2670 196 32	text=Keiner (Freitext) lines=1
-84 2733 65 15	text=Numerisch lines=1
-258 2733 56 15	text=Qualitativ lines=1
+73 2730 87 20	text=Numerisch lines=1
+249 2730 74 20	text=Qualitativ lines=1
 32 2809 338 35	text=1,02 lines=1
 32 2890 338 35	lines=1
 32 2890 338 35	text=Einheit lines=1
 32 2947 155 32	text=Keine Einheit lines=1
 32 3031 338 35	text=0,85 lines=1
 32 3113 338 35	text=1,15 lines=1
-149 90 104 20	text=Werte prüfen lines=1
+134 87 133 27	text=Werte prüfen lines=1
 70 149 304 35	lines=1
 70 149 304 35	text=Biomarker suchen lines=1
 32 218 189 32	text=Keiner (Freitext) lines=1
@@ -267,7 +267,7 @@
 32 464 128 29	text=Lipide, mIU/l lines=1
 32 509 107 32	text=Kreatinin lines=1
 32 543 133 29	text=Lipide, mg/dl lines=1
-160 90 82 20	text=Biomarker lines=1
+149 87 104 27	text=Biomarker lines=1
 # germanLight
 16 152 370 15	role=staticText label=Bericht heading=True
 32 188 338 34	id=labs.scan.review.batchDate role=other

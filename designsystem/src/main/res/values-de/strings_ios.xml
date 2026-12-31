@@ -2101,7 +2101,7 @@
     <string name="clinicalsignals_labs_dismiss">Ausblenden</string>
     <string name="clinicalsignals_labs_previous">vorher</string>
     <string name="clinicalsignals_labs_since">Aktuell %1$s vs. %2$s</string>
-    <string name="clinicalsignals_labs_title">Was sich seit deinem letzten Befund geändert hat</string>
+    <string name="clinicalsignals_labs_title">Änderungen seit dem letzten Befund</string>
     <string name="t_cm_b503">cm</string>
     <string name="coach_aigeneratednote">KI-generiert, kein medizinischer Rat. Antworten können falsch sein.</string>
     <string name="coach_bubble_prefix">"Coach: "</string>

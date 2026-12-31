@@ -24,7 +24,6 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.selection.selectable
 import androidx.compose.foundation.selection.selectableGroup
-import androidx.compose.foundation.text.BasicText
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.LaunchedEffect
@@ -155,13 +154,13 @@ private fun <Value> TabBar(tabs: List<Tab<Value>>, selection: Value, onSelect: (
                         .semantics { contentDescription = tab.accessibilityLabel },
                     contentAlignment = Alignment.TopCenter,
                 ) {
-                    // Neither grows with the text size, as on iOS.
                     Box(Modifier.offset(y = TabBarMetrics.iconTop).size(TabBarMetrics.iconWidth, TabBarMetrics.iconHeight), Alignment.Center) {
                         Image(tab.systemImage, font = Font.system(TabBarMetrics.iconSize, Font.Weight.medium), foregroundStyle = ink, filled = true)
                     }
-                    BasicText(
+                    Text(
                         tab.title, Modifier.offset(y = TabBarMetrics.titleTop).clearAndSetSemantics {},
-                        Font.system(10.dp, Font.Weight.medium).textStyle().copy(color = ink), maxLines = 1,
+                        Font.system(LocalDynamicTypeSize.current.inBar(10.dp), Font.Weight.medium), ink,
+                        lineLimit = 1, minimumScaleFactor = LocalDynamicTypeSize.current.minimumScaleInBar,
                     )
                 }
             }

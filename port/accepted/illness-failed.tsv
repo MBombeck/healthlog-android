@@ -14,14 +14,14 @@
 79 187 245 35	role=staticText label=Konnte nicht laden heading=True
 32 230 338 140	role=staticText label=Beim Laden ist etwas schiefgelaufen. Prüfe deine Verbindung und versuche es erneut.
 41 382 320 48	id=async.list.error.retry role=button label=Erneut versuchen actionable=True
-163 74 77 20	role=staticText label=Krankheit heading=True
+152 71 98 27	role=staticText label=Krankheit heading=True
 16 62 44 44	id=BackButton role=button label=Zurück actionable=True
 298 62 44 44	id=illness.toolbar.more role=button label=Mehr actionable=True
 342 62 44 44	id=illness.toolbar.add role=button label=Neue Episode actionable=True
 79 187 245 35	text=Konnte nicht laden lines=1
 32 230 338 140	text=Beim Laden ist etwas schiefgelaufen. Prüfe deine Verbindung und versuche es erneut. lines=4
 105 389 231 35	text=Erneut versuchen lines=1
-163 74 77 20	text=Krankheit lines=1
+152 71 98 27	text=Krankheit lines=1
 # germanLight
 127 187 147 20	role=staticText label=Konnte nicht laden heading=True
 32 215 338 38	role=staticText label=Beim Laden ist etwas schiefgelaufen. Prüfe deine Verbindung und versuche es erneut.

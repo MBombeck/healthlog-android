@@ -157,14 +157,14 @@
 24 1137 354 30	role=staticText label=Später heute heading=True
 40 1183 322 99	id=meds.quick.later.row.nap role=staticText label=Naproxen, 250 mg, 20:00
 24 1306 354 48	id=meds.quick.freelog role=button label=Einnahme erfassen actionable=True
-125 465 152 20	role=staticText label=Einnahme erfassen heading=True
+104 462 194 27	role=staticText label=Einnahme erfassen heading=True
 24 453 44 44	id=hl.sheet.close role=button label=Schließen actionable=True
 99 535 126 35	role=staticText label=Naproxen
 99 572 90 32	role=staticText label=250 mg
 40 616 322 67	role=staticText label=Geplant um, 08:00
 24 715 354 77	id=meds.quick.commit role=button label=Als genommen markieren actionable=True
 24 800 354 48	id=meds.quick.confirm.cancel role=button label=Abbrechen actionable=True
-158 465 85 20	role=staticText label=Bestätigen heading=True
+146 462 109 27	role=staticText label=Bestätigen heading=True
 24 453 44 44	id=BackButton role=button label=Zurück actionable=True
 16 74 259 49	text=Medikamente
 16 74 259 49	text=Medikamente lines=1
@@ -249,7 +249,7 @@
 40 1217 81 29	text=250 mg lines=1
 40 1250 76 32	text=20:00 lines=1
 98 1313 251 35	text=Einnahme erfassen lines=1
-125 465 152 20	text=Einnahme erfassen lines=1
+104 462 194 27	text=Einnahme erfassen lines=1
 99 535 126 35	text=Naproxen lines=1
 99 572 90 32	text=250 mg lines=1
 40 616 138 32	text=Geplant um lines=1
@@ -259,7 +259,7 @@
 151 719 148 35	text=genommen lines=1
 135 753 132 35	text=markieren lines=1
 129 807 145 35	text=Abbrechen lines=1
-158 465 85 20	text=Bestätigen lines=1
+146 462 109 27	text=Bestätigen lines=1
 # germanLight
 16 74 214 41	role=staticText label=Medikamente heading=True
 298 74 44 44	id=medications.header.customizeButton role=button label=Anpassen actionable=True

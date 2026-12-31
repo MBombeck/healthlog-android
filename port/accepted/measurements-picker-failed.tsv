@@ -17,13 +17,13 @@
 16 128 185 32	role=button label=Nach Typ actionable=True selected=True
 201 128 185 32	role=button label=Chronologisch actionable=True
 32 192 338 146	id=measurements.picker.customMetrics role=button label=Eigene Metriken, Selbst definierte Werte erfassen actionable=True
-154 74 93 20	role=staticText label=Messungen heading=True
+142 71 118 27	role=staticText label=Messungen heading=True
 16 62 44 44	id=BackButton role=button label=Zurück actionable=True
-80 137 57 15	text=Nach Typ lines=1
-250 137 86 15	text=Chronologisch lines=1
+71 134 76 20	text=Nach Typ lines=1
+236 134 114 20	text=Chronologisch lines=1
 32 243 193 32	text=Eigene Metriken lines=1
 32 277 307 61	text=Selbst definierte Werte erfassen lines=2
-154 74 93 20	text=Messungen lines=1
+142 71 118 27	text=Messungen lines=1
 # germanLight
 16 128 370 32	id=measurements.picker.modeSwitch role=other
 16 128 370 32	role=other label=Anzeigemodus

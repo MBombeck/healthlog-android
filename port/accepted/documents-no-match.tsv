@@ -23,7 +23,7 @@
 32 436 338 72	role=staticText label=Keine passenden Dokumente heading=True
 41 520 320 48	role=button label=Filter zurücksetzen actionable=True
 16 751 370 44	id=documents.trash.link role=button label=Zuletzt gelöscht (2) actionable=True
-155 74 91 20	role=staticText label=Dokumente heading=True
+142 71 117 27	role=staticText label=Dokumente heading=True
 16 62 44 44	id=BackButton role=button label=Zurück actionable=True
 298 62 44 44	id=documents.toolbar.filter role=button label=Dokumente filtern actionable=True selected=True
 342 62 44 44	id=documents.toolbar.upload role=button label=Hochladen actionable=True
@@ -31,7 +31,7 @@
 32 436 338 72	text=Keine passenden Dokumente lines=2
 76 527 251 35	text=Filter zurücksetzen lines=1
 98 757 238 32	text=Zuletzt gelöscht (2) lines=1
-155 74 91 20	text=Dokumente lines=1
+142 71 117 27	text=Dokumente lines=1
 # germanLight
 0 0 402 874	id=documents.screen role=other
 0 0 402 874	id=documents.list role=other

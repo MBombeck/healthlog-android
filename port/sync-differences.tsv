@@ -1,0 +1,26 @@
+file	here	there	reason
+main/kotlin/dev/healthlog/sync/SyncApp.kt	-	b6b2423f140efc2d	the Application of the sync app; SyncHost here
+main/kotlin/dev/healthlog/sync/SyncHost.kt	cbf3caf99356d033	-	stands in for the Application of the sync app, and names what the app around it answers
+main/kotlin/dev/healthlog/sync/api/HealthLogApi.kt	408dffe46a830b5b	ee9125b84372aaf2	only a refusal in the words of HealthLog counts, a login page in front of the server does not; the client of the app sets the User-Agent
+main/kotlin/dev/healthlog/sync/api/Wire.kt	0574e186a991ea67	6ba075272c29687f	the history starts where the person said, and a refusal has to carry the envelope of HealthLog
+main/kotlin/dev/healthlog/sync/screen/UsageAccess.kt	b47f138d0dea41a1	-	the variant without phone use, which the sync app has in src/play
+main/kotlin/dev/healthlog/sync/sync/EarlierTotals.kt	e9402b4c5a282c29	-	takes over the day totals that this app kept in a file of its own up to 0.1.0
+main/kotlin/dev/healthlog/sync/sync/Notifier.kt	834b24e7221aed68	9a4071d7ef647174	words, icon and channels belong to the app
+main/kotlin/dev/healthlog/sync/sync/SyncReceiver.kt	1ff3458a2ca69957	23d0ffc82a93b103	asks SyncHost instead of the Application
+main/kotlin/dev/healthlog/sync/sync/SyncWorker.kt	ceeaab1fc6eec648	db5128874cf8be5e	asks SyncHost, waits while the separate sync app is installed, tells the app after a run, and says so when the server did not save an item
+main/kotlin/dev/healthlog/sync/ui/DataScreen.kt	-	9bfa217bf62b7fb6	a screen or a text of the sync app; this app has its own
+main/kotlin/dev/healthlog/sync/ui/DontKillMyApp.kt	-	85fb9283fb6064a7	a screen or a text of the sync app; this app has its own
+main/kotlin/dev/healthlog/sync/ui/ErrorText.kt	-	1abd8ea7682e396f	a screen or a text of the sync app; this app has its own
+main/kotlin/dev/healthlog/sync/ui/HistoryActivity.kt	-	e3c2e468ce671b73	a screen or a text of the sync app; this app has its own
+main/kotlin/dev/healthlog/sync/ui/MainActivity.kt	-	882742e6b1657591	a screen or a text of the sync app; this app has its own
+main/kotlin/dev/healthlog/sync/ui/MainScreen.kt	-	5a6c93734f0c7609	a screen or a text of the sync app; this app has its own
+main/kotlin/dev/healthlog/sync/ui/PrivacyActivity.kt	-	d44ffe64d131d5b5	a screen or a text of the sync app; this app has its own
+main/kotlin/dev/healthlog/sync/ui/RelativeTime.kt	-	5ccddbf07dce03b3	a screen or a text of the sync app; this app has its own
+main/kotlin/dev/healthlog/sync/ui/Samples.kt	-	4df26b36787524c7	a screen or a text of the sync app; this app has its own
+main/kotlin/dev/healthlog/sync/ui/Standing.kt	-	665572a9e8a98e0c	a screen or a text of the sync app; this app has its own
+main/kotlin/dev/healthlog/sync/ui/TypeNames.kt	-	0b18b37409438b78	a screen or a text of the sync app; this app has its own
+main/kotlin/dev/healthlog/sync/ui/theme/Colors.kt	-	c035476f6215e79b	a screen or a text of the sync app; this app has its own
+main/kotlin/dev/healthlog/sync/ui/theme/Components.kt	-	4c4fda0fb787ed25	a screen or a text of the sync app; this app has its own
+main/kotlin/dev/healthlog/sync/ui/theme/Theme.kt	-	cd6d5b30f1ddab11	a screen or a text of the sync app; this app has its own
+test/kotlin/dev/healthlog/sync/BackgroundReliabilityTest.kt	781ae2ca5ddb6839	ee775ceba09bc0b5	without the check of the manifest, which :app has
+test/kotlin/dev/healthlog/sync/SyncWorkerTest.kt	ceba927786acb621	f7632631aa77f6e6	runs the worker through SyncHost, and the reasons to wait that only this app has

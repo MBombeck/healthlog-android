@@ -24,7 +24,7 @@
 16 557 370 140	role=staticText label=Dein Konto bleibt bestehen: Anmeldung, Passkeys und Einstellungen sind nicht betroffen.
 16 713 370 140	id=resetData.consentToggle role=switch label=Ich verstehe, dass alle Gesundheitsdaten dauerhaft gelöscht werden. value=0 actionable=True
 16 869 370 48	id=resetData.continueButton role=button label=Weiter actionable=True
-122 90 158 20	role=staticText label=Daten zurücksetzen heading=True
+100 87 203 27	role=staticText label=Daten zurücksetzen heading=True
 16 78 44 44	id=hl.sheet.close role=button label=Schließen actionable=True
 16 144 370 110	text=Wenn du fortfährst, werden diese Daten dauerhaft vom Server gelöscht: lines=3
 39 270 347 110	text=Alle Messwerte, Medikamente, Einnahmen und Stimmungseinträge. lines=3
@@ -33,7 +33,7 @@
 16 557 370 140	text=Dein Konto bleibt bestehen: Anmeldung, Passkeys und Einstellungen sind nicht betroffen. lines=4
 16 713 297 140	text=Ich verstehe, dass alle Gesundheitsdaten dauerhaft gelöscht werden. lines=4
 143 876 86 35	text=Weiter lines=1
-122 90 158 20	text=Daten zurücksetzen lines=1
+100 87 203 27	text=Daten zurücksetzen lines=1
 # germanLight
 16 144 370 42	role=staticText label=Wenn du fortfährst, werden diese Daten dauerhaft vom Server gelöscht:
 34 202 352 42	role=staticText label=Alle Messwerte, Medikamente, Einnahmen und Stimmungseinträge.

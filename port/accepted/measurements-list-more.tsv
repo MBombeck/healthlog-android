@@ -69,7 +69,7 @@
 32 649 338 99	role=button label=Oktober 2025, Ø 81,5 kg, 25 Einträge, Min 80,4, Max 82,6 actionable=True
 16 756 370 44	id=measurements.list.loadMore role=button label=Mehr laden actionable=True
 32 -45 338 99	role=button label=Mai 2026, Ø 77,2 kg, 31 Einträge, Min 76,2, Max 78,4 actionable=True
-168 74 65 20	role=staticText label=Gewicht heading=True
+159 71 84 27	role=staticText label=Gewicht heading=True
 16 62 44 44	id=BackButton role=button label=Zurück actionable=True
 342 62 44 44	id=measurements.list.select role=button label=Auswählen actionable=True
 32 -105 125 32	text=April 2026 lines=1
@@ -95,7 +95,7 @@
 32 683 295 29	text=25 Einträge, 80,4 bis 82,6 kg lines=1
 32 716 95 32	text=81,5 kg lines=1
 132 762 138 32	text=Mehr laden lines=1
-168 74 65 20	text=Gewicht lines=1
+159 71 84 27	text=Gewicht lines=1
 # germanLight
 16 -8 370 15	role=staticText label=August 2026 heading=True
 32 23 338 44	role=button label=KW 36, Ø 75,2 kg, 6 Einträge, Min 74,4, Max 76,0 actionable=True

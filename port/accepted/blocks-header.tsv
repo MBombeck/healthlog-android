@@ -64,7 +64,7 @@
 16 802 181 96	role=other label=Max 66 bpm
 205 802 181 96	role=other label=Median 58 bpm
 16 922 238 29	id=blocks.end role=staticText label=Ende der Bausteinseite
-131 74 140 20	role=staticText label=Kopf und Statistik heading=True
+110 71 181 27	role=staticText label=Kopf und Statistik heading=True
 16 62 44 44	id=BackButton role=button label=Zurück actionable=True
 16 128 178 49	text=Ruhepuls
 16 128 178 49	text=Ruhepuls lines=1
@@ -89,7 +89,7 @@
 276 832 39 35	text=58 lines=1
 272 869 47 29	text=bpm lines=1
 16 922 238 29	text=Ende der Bausteinseite lines=1
-131 74 140 20	text=Kopf und Statistik lines=1
+110 71 181 27	text=Kopf und Statistik lines=1
 # germanLight
 0 0 402 874	id=blocks.ready role=other
 16 128 146 41	id=chartBlocks.ready role=staticText label=Ruhepuls heading=True

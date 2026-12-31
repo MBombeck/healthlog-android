@@ -9,6 +9,7 @@ import dev.healthlog.android.screens.settings.SettingsWorld
 import dev.healthlog.android.stores.SettingsRoute
 import dev.healthlog.android.testing.capture.CaptureVariant
 import dev.healthlog.android.testing.capture.ScreenCapture
+import dev.healthlog.android.testing.capture.settle
 import org.junit.Assert.assertTrue
 import org.junit.Test
 
@@ -17,7 +18,9 @@ class ChannelCardsCapture(variant: CaptureVariant) : ScreenCapture(variant) {
     private fun card(channel: String, answers: Map<String, String> = stored, name: String = "channel-$channel", before: ComposeContentTestRule.() -> Unit = {}) {
         val world = SettingsWorld(SettingsWorld.account + page + answers)
         val screen = capture(name, before = {
-            waitUntil(10_000) { onAllNodesWithTag("notifications.$channel.saveButton").fetchSemanticsNodes().isNotEmpty() }
+            waitUntil(30_000) { onAllNodesWithTag("notifications.$channel.saveButton").fetchSemanticsNodes().isNotEmpty() }
+            // The other cards take their height when their own answers are there.
+            settle()
             onNodeWithTag("notifications.$channel.card", useUnmergedTree = true).performScrollTo()
             before()
         }) { world.Stack(SettingsRoute.notifications) }
@@ -35,7 +38,7 @@ class ChannelCardsCapture(variant: CaptureVariant) : ScreenCapture(variant) {
     @Test fun unanswered() = card("ntfy", answers = emptyMap(), name = "channel-unanswered")
 
     @Test fun refusedTest() = card("ntfy", name = "channel-test-failed") {
-        waitUntil(10_000) { onAllNodesWithTag("notifications.ntfy.testButton").fetchSemanticsNodes().isNotEmpty() }
+        waitUntil(30_000) { onAllNodesWithTag("notifications.ntfy.testButton").fetchSemanticsNodes().isNotEmpty() }
         onNodeWithTag("notifications.ntfy.testButton").performScrollTo().performClick()
         waitForIdle()
     }

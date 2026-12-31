@@ -36,7 +36,7 @@
 79 571 245 35	role=staticText label=Konnte nicht laden heading=True
 48 613 306 104	role=staticText label=Das hat gerade nicht geklappt. Versuch es später noch einmal.
 48 730 306 48	id=async.list.error.retry role=button label=Erneut versuchen actionable=True
-172 74 58 20	role=staticText label=Verlauf heading=True
+165 71 72 27	role=staticText label=Verlauf heading=True
 16 62 44 44	id=BackButton role=button label=Zurück actionable=True
 16 136 370 30	text=Filter lines=1
 32 182 107 32	text=Zeitraum lines=1
@@ -49,7 +49,7 @@
 79 571 245 35	text=Konnte nicht laden lines=1
 48 613 306 104	text=Das hat gerade nicht geklappt. Versuch es später noch einmal. lines=3
 105 736 231 35	text=Erneut versuchen lines=1
-172 74 58 20	text=Verlauf lines=1
+165 71 72 27	text=Verlauf lines=1
 # germanLight
 16 136 370 15	role=staticText label=Filter heading=True
 32 180 63 18	role=staticText label=Zeitraum

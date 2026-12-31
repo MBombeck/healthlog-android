@@ -24,7 +24,7 @@
 32 487 338 68	role=staticText label=Physische WebAuthn-Schlüssel als zweiten Faktor.
 32 579 338 61	role=staticText label=Keine Sicherheitsschlüssel registriert.
 32 656 338 44	id=settings.security.twoFactor.securityKeys.addLink role=button label=Im Browser hinzufügen actionable=True
-81 74 240 20	role=staticText label=Zwei-Faktor-Authentifizierung heading=True
+70 73 261 23	role=staticText label=Zwei-Faktor-Authentifizierung heading=True
 16 62 44 44	id=BackButton role=button label=Zurück actionable=True
 32 144 288 32	text=Authentifizierungs-App lines=1
 32 188 338 104	text=Einmalcodes aus einer App wie 1Password oder Google Authenticator. lines=3
@@ -35,7 +35,7 @@
 32 487 338 68	text=Physische WebAuthn-Schlüssel als zweiten Faktor. lines=2
 32 579 338 61	text=Keine Sicherheitsschlüssel registriert. lines=2
 32 662 275 32	text=Im Browser hinzufügen lines=1
-81 74 240 20	text=Zwei-Faktor-Authentifizierung lines=1
+70 73 261 23	text=Zwei-Faktor-Authentifizierung lines=1
 # germanLight
 32 144 338 18	role=staticText label=Authentifizierungs-App heading=True
 32 174 338 38	role=staticText label=Einmalcodes aus einer App wie 1Password oder Google Authenticator.

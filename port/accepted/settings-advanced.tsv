@@ -7,11 +7,11 @@
 129 74 144 20	text=Privacy & security lines=1
 # germanLargestFont
 32 136 338 171	id=settings.advanced.biometricLockToggle role=switch label=App-Sperre, Verlangt Fingerabdruck, Gesicht oder den Code des Telefons bei jedem Öffnen oder Zurückkehren in die App. value=1 actionable=True
-101 74 200 20	role=staticText label=Datenschutz & Sicherheit heading=True
+73 71 256 27	role=staticText label=Datenschutz & Sicherheit heading=True
 16 62 44 44	id=BackButton role=button label=Zurück actionable=True
 32 142 140 32	text=App-Sperre lines=1
 32 182 338 125	text=Verlangt Fingerabdruck, Gesicht oder den Code des Telefons bei jedem Öffnen oder Zurückkehren in die App. lines=4
-101 74 200 20	text=Datenschutz & Sicherheit lines=1
+73 71 256 27	text=Datenschutz & Sicherheit lines=1
 # germanLight
 32 136 338 76	id=settings.advanced.biometricLockToggle role=switch label=App-Sperre, Verlangt Fingerabdruck, Gesicht oder den Code des Telefons bei jedem Öffnen oder Zurückkehren in die App. value=1 actionable=True
 101 74 200 20	role=staticText label=Datenschutz & Sicherheit heading=True

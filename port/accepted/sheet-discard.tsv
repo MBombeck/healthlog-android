@@ -28,7 +28,7 @@
 32 342 338 83	role=button label=Token anlegen actionable=True
 32 441 44 44	role=button label=Entfernen actionable=True
 84 441 286 44	role=staticText label=08:00
-123 90 156 20	role=staticText label=Blutdruck eintragen heading=True
+101 87 200 27	role=staticText label=Blutdruck eintragen heading=True
 16 78 44 44	id=hl.sheet.close role=button label=Abbrechen actionable=True
 342 78 44 44	id=hl.sheet.confirm role=button label=Speichern actionable=True
 65 44 272 72	role=staticText label=Änderungen verwerfen? heading=True
@@ -41,7 +41,7 @@
 32 275 124 35	text=82 mmHg lines=1
 32 393 174 32	text=Token anlegen lines=1
 84 447 72 32	text=08:00 lines=1
-123 90 156 20	text=Blutdruck eintragen lines=1
+101 87 200 27	text=Blutdruck eintragen lines=1
 65 44 272 72	text=Änderungen verwerfen? lines=2
 65 120 272 140	text=Deine nicht gespeicherten Eingaben gehen verloren. lines=4
 91 285 221 35	text=Weiter bearbeiten lines=1

@@ -117,7 +117,7 @@
 32 2162 338 63	id=settings.licenses.package.okio role=button label=Okio, Apache-2.0, 3.18.1 actionable=True
 32 2241 338 63	id=settings.licenses.package.protocol-buffers role=button label=Protocol Buffers, BSD-3-Clause actionable=True
 32 2320 338 63	id=settings.licenses.package.zxing role=button label=ZXing, Apache-2.0, 3.5.3 actionable=True
-165 74 71 20	role=staticText label=Lizenzen heading=True
+156 71 90 27	role=staticText label=Lizenzen heading=True
 16 62 44 44	id=BackButton role=button label=Zurück actionable=True
 32 144 126 32	text=HealthLog lines=1
 32 197 338 104	text=HealthLog steht unter der PolyForm Noncommercial License 1.0.0. lines=3
@@ -171,7 +171,7 @@
 32 2275 151 29	text=BSD-3-Clause lines=1
 32 2320 71 32	text=ZXing lines=1
 32 2354 183 29	text=Apache-2.0, 3.5.3 lines=1
-165 74 71 20	text=Lizenzen lines=1
+156 71 90 27	text=Lizenzen lines=1
 # germanLight
 0 0 402 874	id=settings.licenses role=other
 32 144 338 18	role=staticText label=HealthLog heading=True

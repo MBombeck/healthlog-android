@@ -116,7 +116,7 @@
 16 905 370 35	role=staticText label=Dokumente heading=True
 16 948 370 119	id=vaccinations.detail.documents role=other
 32 956 338 103	role=button label=Impfpass Seite 3, 14. Sept. 2026 actionable=True
-91 74 220 20	role=staticText label=Tetanus (Wundstarrkrampf) heading=True
+70 71 261 25	role=staticText label=Tetanus (Wundstarrkrampf) heading=True
 16 62 44 44	id=BackButton role=button label=Zurück actionable=True
 342 62 44 44	id=vaccinations.detail.menu role=button label=Mehr actionable=True
 0 62 402 812	id=vaccinations.sheet role=other
@@ -148,7 +148,7 @@
 32 805 117 32	role=staticText label=Impfstelle
 32 842 218 32	role=button label=Impfstelle value=Linker Oberarm actionable=True
 32 890 338 44	id=vaccinations.custom.open role=button label=Eigene Impfstoffe actionable=True
-123 90 156 20	role=staticText label=Impfung bearbeiten heading=True
+101 87 200 27	role=staticText label=Impfung bearbeiten heading=True
 16 78 44 44	id=hl.sheet.close role=button label=Abbrechen actionable=True
 342 78 44 44	id=hl.sheet.confirm role=button label=Speichern actionable=True
 32 144 80 32	text=Datum lines=1
@@ -173,7 +173,7 @@
 16 905 370 35	text=Dokumente lines=1
 32 996 200 32	text=Impfpass Seite 3 lines=1
 32 1030 148 29	text=14. Sept. 2026 lines=1
-91 74 220 20	text=Tetanus (Wundstarrkrampf) lines=1
+70 71 261 25	text=Tetanus (Wundstarrkrampf) lines=1
 32 -498 108 32	text=Impfstoff lines=1
 32 -462 338 32	text=Tetanus (Wundstarrkrampf) lines=1
 32 -383 338 35	text=Boostrix lines=1
@@ -199,7 +199,7 @@
 32 805 117 32	text=Impfstelle lines=1
 32 842 190 32	text=Linker Oberarm lines=1
 32 896 210 32	text=Eigene Impfstoffe lines=1
-123 90 156 20	text=Impfung bearbeiten lines=1
+101 87 200 27	text=Impfung bearbeiten lines=1
 # germanLight
 0 0 402 874	id=vaccinations.detail role=other
 16 128 370 218	id=vaccinations.detail.facts role=other

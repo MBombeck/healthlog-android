@@ -104,7 +104,7 @@
 40 447 322 146	id=capture.picker.row.measurement role=button label=Messwert erfassen, Gewicht, Blutdruck, Puls und mehr actionable=True
 40 609 322 114	id=capture.picker.row.medication role=button label=Einnahme erfassen, Heutige Einnahme abhaken actionable=True
 40 738 322 114	id=capture.picker.row.mood role=button label=Stimmung erfassen, Wie geht es dir gerade? actionable=True
-166 385 70 20	role=staticText label=Erfassen heading=True
+156 382 89 27	role=staticText label=Erfassen heading=True
 16 74 99 49	text=Mehr
 16 74 99 49	text=Mehr lines=1
 16 219 370 30	text=Gesundheit & Vorsorge lines=1
@@ -147,7 +147,7 @@
 40 694 284 29	text=Heutige Einnahme abhaken lines=1
 40 789 233 32	text=Stimmung erfassen lines=1
 40 823 245 29	text=Wie geht es dir gerade? lines=1
-166 385 70 20	text=Erfassen lines=1
+156 382 89 27	text=Erfassen lines=1
 # germanLight
 16 74 81 41	role=staticText label=Mehr heading=True
 254 74 44 44	id=more.toolbar.search role=button label=Suche actionable=True

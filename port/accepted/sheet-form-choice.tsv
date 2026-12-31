@@ -61,7 +61,7 @@
 32 784 200 43	role=button label=30. Nov. 2026 actionable=True
 236 784 86 43	role=button label=10:41 actionable=True
 32 843 338 44	role=button label=Löschen actionable=True
-165 90 71 20	role=staticText label=Formular heading=True
+155 87 91 27	role=staticText label=Formular heading=True
 16 78 44 44	id=hl.sheet.close role=button label=Abbrechen actionable=True
 342 78 44 44	id=hl.sheet.confirm role=button label=Hinzufügen actionable=True
 6 524 250 51	role=button label=mg actionable=True selected=True
@@ -82,7 +82,7 @@
 44 788 176 35	text=30. Nov. 2026 lines=1
 248 788 62 35	text=10:41 lines=1
 32 849 102 32	text=Löschen lines=1
-165 90 71 20	text=Formular lines=1
+155 87 91 27	text=Formular lines=1
 58 532 40 35	text=mg lines=1
 58 583 32 35	text=µg lines=1
 58 634 30 35	text=ml lines=1

@@ -54,7 +54,7 @@
 32 674 338 44	id=visits.form.links.medications role=button label=Medikamente actionable=True
 32 734 338 44	id=visits.form.links.conditions role=button label=Erkrankungen actionable=True
 16 802 370 72	id=visits.form.error role=other label=Fehler: Termin konnte nicht gespeichert werden.
-136 90 129 20	role=staticText label=Termin erfassen heading=True
+120 87 162 27	role=staticText label=Termin erfassen heading=True
 16 78 44 44	id=hl.sheet.close role=button label=Abbrechen actionable=True
 342 78 44 44	id=hl.sheet.confirm role=button label=Hinzufügen actionable=True
 32 -26 224 32	text=Datum und Uhrzeit lines=1
@@ -73,7 +73,7 @@
 32 680 163 32	text=Medikamente lines=1
 32 740 167 32	text=Erkrankungen lines=1
 60 802 326 72	text=Termin konnte nicht gespeichert werden. lines=2
-136 90 129 20	text=Termin erfassen lines=1
+120 87 162 27	text=Termin erfassen lines=1
 # germanLight
 0 62 402 812	id=visits.sheet role=other
 32 157 338 34	id=visits.form.date role=other

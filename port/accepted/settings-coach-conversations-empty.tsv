@@ -9,11 +9,11 @@
 # germanLargestFont
 32 193 338 72	role=staticText label=Noch keine Unterhaltungen heading=True
 32 273 338 104	role=staticText label=Deine Unterhaltungen mit dem Coach findest du hier, auf jedem Gerät.
-145 74 112 20	role=staticText label=Frühere Chats heading=True
+129 71 144 27	role=staticText label=Frühere Chats heading=True
 16 62 44 44	id=BackButton role=button label=Zurück actionable=True
 32 193 338 72	text=Noch keine Unterhaltungen lines=2
 32 273 338 104	text=Deine Unterhaltungen mit dem Coach findest du hier, auf jedem Gerät. lines=3
-145 74 112 20	text=Frühere Chats lines=1
+129 71 144 27	text=Frühere Chats lines=1
 # germanLight
 93 193 216 20	role=staticText label=Noch keine Unterhaltungen heading=True
 32 221 338 38	role=staticText label=Deine Unterhaltungen mit dem Coach findest du hier, auf jedem Gerät.

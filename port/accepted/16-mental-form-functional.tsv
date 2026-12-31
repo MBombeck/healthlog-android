@@ -36,7 +36,7 @@
 32 501 338 44	id=mentalHealth.functional.option.2 role=button label=Schwer actionable=True
 32 561 338 44	id=mentalHealth.functional.option.3 role=button label=Sehr schwer actionable=True
 16 625 370 48	id=mentalHealth.submit role=button label=Ergebnis ansehen actionable=True
-126 74 150 20	role=staticText label=PHQ-9 (Stimmung) heading=True
+104 71 194 27	role=staticText label=PHQ-9 (Stimmung) heading=True
 16 62 44 44	id=mentalHealth.abort role=button label=Abbrechen actionable=True
 84 143 234 35	text=Zusatzfrage
 122 143 158 35	text=Zusatzfrage lines=1
@@ -50,7 +50,7 @@
 32 561 338 44	text=Sehr schwer
 32 567 149 32	text=Sehr schwer lines=1
 84 632 233 35	text=Ergebnis ansehen lines=1
-126 74 150 20	text=PHQ-9 (Stimmung) lines=1
+104 71 194 27	text=PHQ-9 (Stimmung) lines=1
 # germanLight
 16 128 44 44	id=mentalHealth.step.previous role=button label=Zurück actionable=True
 64 140 274 20	role=staticText label=Zusatzfrage heading=True

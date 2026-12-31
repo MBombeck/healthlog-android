@@ -37,7 +37,10 @@ val MedicationsStore.derivedTodayIntakes: List<MedicationIntake>
     get() {
         val calendar = Calendar(profileTimeZone)
         if (derivedIntakeSynthesisEnabledProvider()) {
-            return MedicationsStore.deriveTodayIntakes(todayIntakes, medications, now = HLClock.now(), calendar = calendar)
+            val now = HLClock.now()
+            // An open dose of a day before is [openDosesOverMidnight]'s to name: that one knows when it is settled or over.
+            return MedicationsStore.deriveTodayIntakes(todayIntakes, settlingNextDose(medications, now = now), now = now, calendar = calendar)
+                .filter { !it.isSynthesizedPlaceholder || it.scheduledAt >= calendar.startOfDay(now) }
         }
         // The server lists them all.
         val startOfToday = calendar.startOfDay(HLClock.now())

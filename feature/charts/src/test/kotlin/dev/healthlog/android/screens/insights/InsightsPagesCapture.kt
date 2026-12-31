@@ -392,6 +392,7 @@ class InsightsPagesCapture(variant: CaptureVariant) : ScreenCapture(variant) {
     @Test fun labChoiceEmpty() = labs("insights-metric-lab-choice-none", "insights.metric.advanced", { """{"availableLabs":[],"labSeries":[]}""" }, chosen = false) {
         onNodeWithTag("insights.metric.advanced").performTouchInput { click() }
         waitUntil(20_000L) { onAllNodes(hasText(localized("insights.labOverlay.noMarkers"))).fetchSemanticsNodes().isNotEmpty() }
+        settle()
         lift()
     }
 

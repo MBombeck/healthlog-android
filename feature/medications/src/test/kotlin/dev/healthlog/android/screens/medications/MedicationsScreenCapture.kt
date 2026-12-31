@@ -20,6 +20,7 @@ import dev.healthlog.android.screens.insights.InsightsMedicationsPage
 import dev.healthlog.android.stores.MedicationDetailRoute
 import dev.healthlog.android.testing.capture.CaptureVariant
 import dev.healthlog.android.testing.capture.ScreenCapture
+import dev.healthlog.android.testing.capture.settle
 import dev.healthlog.android.util.localized
 import java.time.Instant
 import org.junit.After
@@ -204,6 +205,7 @@ class MedicationsScreenCapture(variant: CaptureVariant) : ScreenCapture(variant)
     fun detailEnd() = page("25a-med-detail-end") {
         onNodeWithTag("med.courses.advanced").performScrollTo().performClick()
         waitForTag("med.courses.start")
+        settle()
         onNodeWithTag("related.row.medication").performScrollTo()
     }
 

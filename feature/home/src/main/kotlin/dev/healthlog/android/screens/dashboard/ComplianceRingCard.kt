@@ -43,6 +43,7 @@ import dev.healthlog.android.stores.MedicationsStore
 import dev.healthlog.android.stores.derivedTodayIntakes
 import dev.healthlog.android.stores.doseStateAsOfLabel
 import dev.healthlog.android.stores.isDoseStateUnconfirmed
+import dev.healthlog.android.stores.openDosesOverMidnight
 import dev.healthlog.android.util.HLClock
 import dev.healthlog.android.util.HLNumberFormat
 import dev.healthlog.android.util.UserDefaults
@@ -92,7 +93,7 @@ fun ComplianceRingCard(
             }
             ComplianceRingCard.subtitle(snapshot, openToday, unconfirmed)?.let { subtitle ->
                 val overdue = !unconfirmed && asOf == null &&
-                    AnstehendeEinnahmenSheet.overdueCount(todayIntakes = store.derivedTodayIntakes, medications = store.medications, now = now) > 0
+                    AnstehendeEinnahmenSheet.overdueCount(todayIntakes = store.derivedTodayIntakes, medications = store.medications, now = now, earlier = store.openDosesOverMidnight(now)) > 0
                 Row(horizontalArrangement = Arrangement.spacedBy(HLSpace.xs), verticalAlignment = Alignment.CenterVertically) {
                     Text(ComplianceRingCard.subtitleText(subtitle, overdue = overdue, asOf = asOf), HLTextRole.rowSubtitle, Modifier.testTag("dashboard.compliance.subtitle"))
                     if (overdue) HLBadge(localizedString("overdue"), tone = HLBadge.Tone.critical, form = HLBadge.Form.text)

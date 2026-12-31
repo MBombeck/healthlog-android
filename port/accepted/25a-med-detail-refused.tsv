@@ -3,39 +3,37 @@
 88 231 53 18	role=staticText label=250 mg
 32 262 75 22	role=other label=Pain relief
 32 297 338 18	role=staticText label=Plan, Daily 8:00 AM, 8:00 PM
-32 319 338 18	role=staticText label=Last intake, today, 8:05 AM
-32 341 338 18	role=staticText label=Next intake, Overdue, 8:00 AM
+32 319 338 18	role=staticText label=Last intake, today, 10:30 AM
+32 341 338 18	role=staticText label=Next intake, today, 8:00 PM
 32 371 70 22	role=other label=Active
-16 425 370 254	id=MedicationDetail.today role=other
+16 425 370 170	id=MedicationDetail.today role=other
 32 441 338 18	role=staticText label=Today heading=True
-32 483 338 18	id=MedicationDetail.dose.state role=staticText label=8:00 AM, Overdue
+32 483 338 18	id=MedicationDetail.dose.state role=staticText label=8:00 AM, Taken late 10:30 AM
 32 505 338 18	id=MedicationDetail.dose.state role=staticText label=8:00 PM, Pending
-32 535 130 15	id=MedicationDetail.dose.named role=staticText label=For the 8:00 AM dose
-32 563 165 44	id=MedicationDetail.dose.take role=button label=Take, For the 8:00 AM dose actionable=True
-205 563 165 44	id=MedicationDetail.dose.skip role=button label=Skip, For the 8:00 AM dose actionable=True
-32 619 338 44	id=MedicationDetail.dose.snooze role=button label=Remind me later (30 min) actionable=True
-16 695 370 188	id=med.reminders.section role=other
-32 711 338 18	role=staticText label=Reminders heading=True
-32 753 338 58	id=med.reminders.words role=staticText label=Reminders for the doses at 8:00 AM and 8:00 PM. Current dose 8:00 AM: due from 7:00 AM, overdue from 9:00 AM, missed from 3:00 PM.
-32 819 338 48	id=med.reminders.adjust role=button label=Adjust actionable=True
-16 907 370 20	role=staticText label=Compliance over 30 days heading=True
-32 951 338 50	role=button label=58%, You missed 25 doses in 30 days. actionable=True
-32 1005 60 22	id=sources.medicationCompliance role=button label=Sources and method actionable=True
-16 1067 370 20	role=staticText label=Side effects heading=True
-32 1103 338 44	id=glp1.sideEffect.add role=button label=Log side effect actionable=True
-16 1179 370 20	role=staticText label=History heading=True
-32 1215 338 44	role=staticText label=Taken
-32 1275 338 44	role=staticText label=Taken late
-32 1335 338 44	role=staticText label=Unscheduled
-32 1395 338 44	role=staticText label=Missed
-32 1455 338 44	role=staticText label=Skipped
-32 1515 338 44	id=med.history.showAll role=button label=Show all entries, 7 entries in the period actionable=True
-16 1591 315 20	role=staticText label=Supply heading=True
-339 1579 47 44	id=medications.detail.inventory.register role=button label=Add actionable=True
-16 1619 370 180	id=medications.detail.inventory role=other
-32 1627 338 44	role=staticText label=42 of 30 doses left, Plus 4 units in expired containers
-32 1687 338 44	id=medications.detail.inventory.item.box-1 role=button label=In use actionable=True
-32 1747 338 44	id=medications.detail.inventory.item.box-2 role=button label=Expired actionable=True
+32 535 165 44	id=MedicationDetail.dose.take role=button label=Take actionable=True
+205 535 165 44	id=MedicationDetail.dose.skip role=button label=Skip actionable=True
+16 611 370 188	id=med.reminders.section role=other
+32 627 338 18	role=staticText label=Reminders heading=True
+32 670 338 58	id=med.reminders.words role=staticText label=Reminders for the doses at 8:00 AM and 8:00 PM. Current dose 8:00 AM: due from 7:00 AM, overdue from 9:00 AM, missed from 3:00 PM.
+32 736 338 48	id=med.reminders.adjust role=button label=Adjust actionable=True
+16 824 370 20	role=staticText label=Compliance over 30 days heading=True
+32 868 338 50	role=button label=58%, You missed 25 doses in 30 days. actionable=True
+32 921 60 22	id=sources.medicationCompliance role=button label=Sources and method actionable=True
+16 984 370 20	role=staticText label=Side effects heading=True
+32 1020 338 44	id=glp1.sideEffect.add role=button label=Log side effect actionable=True
+16 1096 370 20	role=staticText label=History heading=True
+32 1132 338 44	role=staticText label=Taken
+32 1192 338 44	role=staticText label=Taken late
+32 1252 338 44	role=staticText label=Unscheduled
+32 1312 338 44	role=staticText label=Missed
+32 1372 338 44	role=staticText label=Skipped
+32 1432 338 44	id=med.history.showAll role=button label=Show all entries, 7 entries in the period actionable=True
+16 1508 315 20	role=staticText label=Supply heading=True
+339 1496 47 44	id=medications.detail.inventory.register role=button label=Add actionable=True
+16 1536 370 180	id=medications.detail.inventory role=other
+32 1544 338 44	role=staticText label=42 of 30 doses left, Plus 4 units in expired containers
+32 1604 338 44	id=medications.detail.inventory.item.box-1 role=button label=In use actionable=True
+32 1664 338 44	id=medications.detail.inventory.item.box-2 role=button label=Expired actionable=True
 16 132 370 38	id=hl.errorBanner role=other label=Error value=Already taken at 10:30 AM (web) actions=['Try again']
 162 74 77 20	role=staticText label=Naproxen heading=True
 16 62 44 44	id=BackButton role=button label=Back actionable=True
@@ -46,56 +44,54 @@
 32 297 31 18	text=Plan lines=1
 202 297 168 18	text=Daily 8:00 AM, 8:00 PM lines=1
 32 319 77 18	text=Last intake lines=1
-261 319 109 18	text=today, 8:05 AM lines=1
+251 319 119 18	text=today, 10:30 AM lines=1
 32 341 80 18	text=Next intake lines=1
-239 341 131 18	text=Overdue, 8:00 AM lines=1
+262 341 108 18	text=today, 8:00 PM lines=1
 56 375 37 14	text=Active lines=1
 32 441 338 18	text=Today lines=1
 32 483 59 18	text=8:00 AM lines=1
-308 483 62 18	text=Overdue lines=1
+223 483 147 18	text=Taken late 10:30 AM lines=1
 32 505 58 18	text=8:00 PM lines=1
 311 505 59 18	text=Pending lines=1
-32 535 130 15	text=For the 8:00 AM dose lines=1
-112 576 33 18	text=Take lines=1
-285 576 30 18	text=Skip lines=1
-112 632 178 18	text=Remind me later (30 min) lines=1
-32 711 338 18	text=Reminders lines=1
-32 753 338 58	text=Reminders for the doses at 8:00 AM and 8:00 PM. Current dose 8:00 AM: due from 7:00 AM, overdue from 9:00 AM, missed from 3:00 PM. lines=3
-175 833 51 20	text=Adjust lines=1
-16 907 370 20	text=Compliance over 30 days lines=1
-32 951 61 33	text=58% lines=1
-32 986 187 14	text=You missed 25 doses in 30 days. lines=1
-46 1009 46 14	text=Sources lines=1
-16 1067 370 20	text=Side effects lines=1
-70 1116 105 18	text=Log side effect lines=1
-16 1179 370 20	text=History lines=1
-32 1220 117 18	text=Nov 30, 8:05 AM lines=1
-32 1240 25 14	text=Web lines=1
-312 1230 35 14	text=Taken lines=1
-32 1280 120 18	text=Nov 29, 11:20 AM lines=1
-32 1300 153 14	text=For the 8:00 AM dose, Web lines=1
-288 1290 59 14	text=Taken late lines=1
-32 1340 116 18	text=Nov 28, 5:00 PM lines=1
-32 1360 163 14	text=Was due: 8:00 AM, Reminder lines=1
-311 1340 36 18	text=5 mg lines=1
-270 1360 77 14	text=Unscheduled lines=1
-32 1408 117 18	text=Nov 28, 8:00 AM lines=1
-305 1410 42 14	text=Missed lines=1
-32 1460 115 18	text=Nov 27, 8:00 AM lines=1
-32 1480 25 14	text=Web lines=1
-299 1470 48 14	text=Skipped lines=1
-32 1520 112 18	text=Show all entries lines=1
-32 1540 123 14	text=7 entries in the period lines=1
-16 1591 315 20	text=Supply lines=1
-357 1592 29 18	text=Add lines=1
-70 1632 133 18	text=42 of 30 doses left lines=1
-70 1652 187 14	text=Plus 4 units in expired containers lines=1
-70 1692 79 18	text=9/30 doses lines=1
-70 1712 75 14	text=Jun 30, 2027 lines=1
-335 1702 35 14	text=In use lines=1
-70 1752 80 18	text=4/30 doses lines=1
-70 1772 72 14	text=Oct 31, 2026 lines=1
-326 1762 44 14	text=Expired lines=1
+112 548 33 18	text=Take lines=1
+285 548 30 18	text=Skip lines=1
+32 627 338 18	text=Reminders lines=1
+32 670 338 58	text=Reminders for the doses at 8:00 AM and 8:00 PM. Current dose 8:00 AM: due from 7:00 AM, overdue from 9:00 AM, missed from 3:00 PM. lines=3
+175 750 51 20	text=Adjust lines=1
+16 824 370 20	text=Compliance over 30 days lines=1
+32 868 61 33	text=58% lines=1
+32 903 187 14	text=You missed 25 doses in 30 days. lines=1
+46 925 46 14	text=Sources lines=1
+16 984 370 20	text=Side effects lines=1
+70 1033 105 18	text=Log side effect lines=1
+16 1096 370 20	text=History lines=1
+32 1137 117 18	text=Nov 30, 8:05 AM lines=1
+32 1157 25 14	text=Web lines=1
+312 1147 35 14	text=Taken lines=1
+32 1197 120 18	text=Nov 29, 11:20 AM lines=1
+32 1217 153 14	text=For the 8:00 AM dose, Web lines=1
+288 1207 59 14	text=Taken late lines=1
+32 1257 116 18	text=Nov 28, 5:00 PM lines=1
+32 1277 163 14	text=Was due: 8:00 AM, Reminder lines=1
+311 1257 36 18	text=5 mg lines=1
+270 1277 77 14	text=Unscheduled lines=1
+32 1325 117 18	text=Nov 28, 8:00 AM lines=1
+305 1326 42 14	text=Missed lines=1
+32 1377 115 18	text=Nov 27, 8:00 AM lines=1
+32 1397 25 14	text=Web lines=1
+299 1387 48 14	text=Skipped lines=1
+32 1437 112 18	text=Show all entries lines=1
+32 1457 123 14	text=7 entries in the period lines=1
+16 1508 315 20	text=Supply lines=1
+357 1509 29 18	text=Add lines=1
+70 1549 133 18	text=42 of 30 doses left lines=1
+70 1569 187 14	text=Plus 4 units in expired containers lines=1
+70 1609 79 18	text=9/30 doses lines=1
+70 1629 75 14	text=Jun 30, 2027 lines=1
+335 1619 35 14	text=In use lines=1
+70 1669 80 18	text=4/30 doses lines=1
+70 1689 72 14	text=Oct 31, 2026 lines=1
+326 1679 44 14	text=Expired lines=1
 57 140 183 14	text=Already taken at 10:30 AM (web) lines=1
 311 144 55 14	text=Try again lines=1
 162 74 77 20	text=Naproxen lines=1
@@ -107,34 +103,34 @@
 32 449 338 67	role=staticText label=Letzte Einnahme, heute, 10:30
 32 520 338 67	role=staticText label=Nächste Einnahme, heute, 20:00
 32 598 102 37	role=other label=Aktiv
-16 667 370 334	id=MedicationDetail.today role=other
+16 667 370 370	id=MedicationDetail.today role=other
 32 683 74 32	role=staticText label=Heute heading=True
-32 740 338 67	id=MedicationDetail.dose.state role=staticText label=08:00, Genommen 10:30
-32 810 338 67	id=MedicationDetail.dose.state role=staticText label=20:00, Ausstehend
-32 889 338 44	id=MedicationDetail.dose.take role=button label=Einnehmen actionable=True
-32 941 338 44	id=MedicationDetail.dose.skip role=button label=Überspringen actionable=True
-16 1017 370 321	id=med.reminders.section role=other
-32 1033 166 32	role=staticText label=Erinnerungen heading=True
-32 1090 338 176	id=med.reminders.words role=staticText label=Erinnerungen für die Dosen um 08:00 und 20:00. Aktuelle Dosis 08:00: fällig ab 07:00, überfällig ab 09:00, verpasst ab 15:00.
-32 1274 338 48	id=med.reminders.adjust role=button label=Anpassen actionable=True
-16 1362 370 35	role=staticText label=Therapietreue über 30 Tage heading=True
-32 1421 338 107	role=button label=58 %, In 30 Tagen hast du 25 Dosen verpasst. actionable=True
-32 1532 105 37	id=sources.medicationCompliance role=button label=Quellen und Methode actionable=True
-16 1609 370 35	role=staticText label=Nebenwirkungen heading=True
-32 1659 338 83	id=glp1.sideEffect.add role=button label=Nebenwirkung erfassen actionable=True
-16 1774 370 35	role=staticText label=Verlauf heading=True
-32 1825 338 96	role=staticText label=Genommen
-32 1937 338 96	role=staticText label=Verspätet genommen
-32 2048 338 162	role=staticText label=Außerplanmäßig
-32 2226 338 65	role=staticText label=Verpasst
-32 2307 338 96	role=staticText label=Übersprungen
-32 2419 338 63	id=med.history.showAll role=button label=Alle Einträge anzeigen, 7 Einträge im Zeitraum actionable=True
-16 2514 370 35	role=staticText label=Bestand heading=True
-16 2553 370 44	id=medications.detail.inventory.register role=button label=Hinzufügen actionable=True
-16 2605 370 448	id=medications.detail.inventory role=other
-32 2613 338 133	role=staticText label=42 von 30 Dosen übrig, Dazu 4 Einheiten in abgelaufenen Packungen
-32 2762 338 134	id=medications.detail.inventory.item.box-1 role=button label=In Gebrauch actionable=True
-32 2911 338 134	id=medications.detail.inventory.item.box-2 role=button label=Abgelaufen actionable=True
+32 740 338 103	id=MedicationDetail.dose.state role=staticText label=08:00, Verspätet genommen 10:30
+32 846 338 67	id=MedicationDetail.dose.state role=staticText label=20:00, Ausstehend
+32 925 338 44	id=MedicationDetail.dose.take role=button label=Einnehmen actionable=True
+32 977 338 44	id=MedicationDetail.dose.skip role=button label=Überspringen actionable=True
+16 1053 370 321	id=med.reminders.section role=other
+32 1069 166 32	role=staticText label=Erinnerungen heading=True
+32 1126 338 176	id=med.reminders.words role=staticText label=Erinnerungen für die Dosen um 08:00 und 20:00. Aktuelle Dosis 08:00: fällig ab 07:00, überfällig ab 09:00, verpasst ab 15:00.
+32 1310 338 48	id=med.reminders.adjust role=button label=Anpassen actionable=True
+16 1398 370 35	role=staticText label=Therapietreue über 30 Tage heading=True
+32 1457 338 107	role=button label=58 %, In 30 Tagen hast du 25 Dosen verpasst. actionable=True
+32 1568 105 37	id=sources.medicationCompliance role=button label=Quellen und Methode actionable=True
+16 1645 370 35	role=staticText label=Nebenwirkungen heading=True
+32 1695 338 83	id=glp1.sideEffect.add role=button label=Nebenwirkung erfassen actionable=True
+16 1810 370 35	role=staticText label=Verlauf heading=True
+32 1861 338 96	role=staticText label=Genommen
+32 1973 338 96	role=staticText label=Verspätet genommen
+32 2084 338 162	role=staticText label=Außerplanmäßig
+32 2262 338 65	role=staticText label=Verpasst
+32 2343 338 96	role=staticText label=Übersprungen
+32 2455 338 63	id=med.history.showAll role=button label=Alle Einträge anzeigen, 7 Einträge im Zeitraum actionable=True
+16 2550 370 35	role=staticText label=Bestand heading=True
+16 2589 370 44	id=medications.detail.inventory.register role=button label=Hinzufügen actionable=True
+16 2641 370 448	id=medications.detail.inventory role=other
+32 2649 338 133	role=staticText label=42 von 30 Dosen übrig, Dazu 4 Einheiten in abgelaufenen Packungen
+32 2798 338 134	id=medications.detail.inventory.item.box-1 role=button label=In Gebrauch actionable=True
+32 2947 338 134	id=medications.detail.inventory.item.box-2 role=button label=Abgelaufen actionable=True
 16 132 370 129	id=hl.errorBanner role=other label=Fehler value=Bereits um 10:30 genommen (Web) actions=['Erneut versuchen']
 162 74 77 20	role=staticText label=Naproxen heading=True
 16 62 44 44	id=BackButton role=button label=Zurück actionable=True
@@ -151,50 +147,50 @@
 69 602 57 29	text=Aktiv lines=1
 32 683 74 32	text=Heute lines=1
 32 740 72 32	text=08:00 lines=1
-32 774 224 32	text=Genommen 10:30 lines=1
-32 810 72 32	text=20:00 lines=1
-32 845 147 32	text=Ausstehend lines=1
-156 895 131 32	text=Einnehmen
-156 895 131 32	text=Einnehmen lines=1
-141 947 158 32	text=Überspringen
-141 947 158 32	text=Überspringen lines=1
-32 1033 166 32	text=Erinnerungen lines=1
-32 1090 338 176	text=Erinnerungen für die Dosen um 08:00 und 20:00. Aktuelle Dosis 08:00: fällig ab 07:00, überfällig ab 09:00, verpasst ab 15:00. lines=5
-136 1281 131 35	text=Anpassen lines=1
-16 1362 370 35	text=Therapietreue über 30 Tage lines=1
-32 1421 86 45	text=58 % lines=1
-32 1467 307 61	text=In 30 Tagen hast du 25 Dosen verpasst. lines=2
-58 1536 79 29	text=Quellen lines=1
-16 1609 370 35	text=Nebenwirkungen lines=1
-32 1710 284 32	text=Nebenwirkung erfassen lines=1
-16 1774 370 35	text=Verlauf lines=1
-32 1825 182 32	text=30. Nov., 08:05 lines=1
-32 1859 48 29	text=Web lines=1
-32 1892 125 29	text=Genommen lines=1
-32 1937 168 32	text=29. Nov., 11:20 lines=1
-32 1971 299 29	text=Für die Dosis um 08:00, Web lines=1
-32 2004 230 29	text=Verspätet genommen lines=1
-32 2048 173 32	text=28. Nov., 17:00 lines=1
-32 2083 338 61	text=Fällig gewesen: 08:00, Erinnerung lines=2
-32 2147 63 32	text=5 mg lines=1
-32 2182 177 29	text=Außerplanmäßig lines=1
-32 2226 182 32	text=28. Nov., 08:00 lines=1
-32 2263 94 29	text=Verpasst lines=1
-32 2307 177 32	text=27. Nov., 08:00 lines=1
-32 2342 48 29	text=Web lines=1
-32 2374 153 29	text=Übersprungen lines=1
-32 2419 265 32	text=Alle Einträge anzeigen lines=1
-32 2453 233 29	text=7 Einträge im Zeitraum lines=1
-16 2514 370 35	text=Bestand lines=1
-145 2559 142 32	text=Hinzufügen lines=1
-32 2651 273 32	text=42 von 30 Dosen übrig lines=1
-32 2685 338 61	text=Dazu 4 Einheiten in abgelaufenen Packungen lines=2
-32 2800 141 32	text=9/30 Dosen lines=1
-32 2834 143 29	text=30. Juni 2027 lines=1
-32 2867 130 29	text=In Gebrauch lines=1
-32 2949 142 32	text=4/30 Dosen lines=1
-32 2984 138 29	text=31. Okt. 2026 lines=1
-32 3016 123 29	text=Abgelaufen lines=1
+32 774 338 68	text=Verspätet genommen 10:30 lines=2
+32 846 72 32	text=20:00 lines=1
+32 881 147 32	text=Ausstehend lines=1
+156 931 131 32	text=Einnehmen
+156 931 131 32	text=Einnehmen lines=1
+141 983 158 32	text=Überspringen
+141 983 158 32	text=Überspringen lines=1
+32 1069 166 32	text=Erinnerungen lines=1
+32 1126 338 176	text=Erinnerungen für die Dosen um 08:00 und 20:00. Aktuelle Dosis 08:00: fällig ab 07:00, überfällig ab 09:00, verpasst ab 15:00. lines=5
+136 1317 131 35	text=Anpassen lines=1
+16 1398 370 35	text=Therapietreue über 30 Tage lines=1
+32 1457 86 45	text=58 % lines=1
+32 1503 307 61	text=In 30 Tagen hast du 25 Dosen verpasst. lines=2
+58 1572 79 29	text=Quellen lines=1
+16 1645 370 35	text=Nebenwirkungen lines=1
+32 1746 284 32	text=Nebenwirkung erfassen lines=1
+16 1810 370 35	text=Verlauf lines=1
+32 1861 182 32	text=30. Nov., 08:05 lines=1
+32 1895 48 29	text=Web lines=1
+32 1928 125 29	text=Genommen lines=1
+32 1973 168 32	text=29. Nov., 11:20 lines=1
+32 2007 299 29	text=Für die Dosis um 08:00, Web lines=1
+32 2040 230 29	text=Verspätet genommen lines=1
+32 2084 173 32	text=28. Nov., 17:00 lines=1
+32 2119 338 61	text=Fällig gewesen: 08:00, Erinnerung lines=2
+32 2183 63 32	text=5 mg lines=1
+32 2218 177 29	text=Außerplanmäßig lines=1
+32 2262 182 32	text=28. Nov., 08:00 lines=1
+32 2299 94 29	text=Verpasst lines=1
+32 2343 177 32	text=27. Nov., 08:00 lines=1
+32 2378 48 29	text=Web lines=1
+32 2410 153 29	text=Übersprungen lines=1
+32 2455 265 32	text=Alle Einträge anzeigen lines=1
+32 2489 233 29	text=7 Einträge im Zeitraum lines=1
+16 2550 370 35	text=Bestand lines=1
+145 2595 142 32	text=Hinzufügen lines=1
+32 2687 273 32	text=42 von 30 Dosen übrig lines=1
+32 2721 338 61	text=Dazu 4 Einheiten in abgelaufenen Packungen lines=2
+32 2836 141 32	text=9/30 Dosen lines=1
+32 2870 143 29	text=30. Juni 2027 lines=1
+32 2903 130 29	text=In Gebrauch lines=1
+32 2985 142 32	text=4/30 Dosen lines=1
+32 3020 138 29	text=31. Okt. 2026 lines=1
+32 3052 123 29	text=Abgelaufen lines=1
 72 140 302 61	text=Bereits um 10:30 genommen (Web) lines=2
 105 216 192 29	text=Erneut versuchen lines=1
 162 74 77 20	text=Naproxen lines=1
@@ -305,7 +301,7 @@
 32 390 55 26	role=other label=활성
 16 448 370 182	id=MedicationDetail.today role=other
 32 464 338 22	role=staticText label=오늘 heading=True
-32 510 338 22	id=MedicationDetail.dose.state role=staticText label=오전 8:00, 늦게 복용함 오전 10:30
+32 510 338 22	id=MedicationDetail.dose.state role=staticText label=오전 8:00, 복용함 오전 10:30
 32 536 338 22	id=MedicationDetail.dose.state role=staticText label=오후 8:00, 예정
 32 570 165 44	id=MedicationDetail.dose.take role=button label=복용 actionable=True
 205 570 165 44	id=MedicationDetail.dose.skip role=button label=건너뛰기 actionable=True
@@ -347,7 +343,7 @@
 56 394 23 18	text=활성 lines=1
 32 464 338 22	text=오늘 lines=1
 32 510 64 22	text=오전 8:00 lines=1
-218 510 152 22	text=늦게 복용함 오전 10:30 lines=1
+250 510 120 22	text=복용함 오전 10:30 lines=1
 32 536 64 22	text=오후 8:00 lines=1
 342 536 28 22	text=예정 lines=1
 114 581 28 22	text=복용 lines=1

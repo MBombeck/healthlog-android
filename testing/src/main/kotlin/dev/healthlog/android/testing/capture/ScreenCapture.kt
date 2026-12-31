@@ -172,9 +172,9 @@ abstract class ScreenCapture(
                 compose, compose.activity, density,
                 showAgain = {
                     compose.runOnUiThread { showing += 1 }
-                    compose.waitForIdle()
+                    compose.settle()
                     compose.before()
-                    compose.waitForIdle()
+                    compose.settle()
                 },
                 opened = { openedAddresses.size },
             )
@@ -219,7 +219,8 @@ abstract class ScreenCapture(
             }
         }
         compose.runOnUiThread { ViewCompat.dispatchApplyWindowInsets(window, WindowInsetsCompat.CONSUMED) }
-        compose.waitForIdle()
+        // Before the first step: a page that still grows moves what a tap or a scroll is about to reach.
+        compose.settle()
         return window
     }
 

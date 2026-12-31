@@ -1,0 +1,168 @@
+# englishDark
+16 128 370 32	id=measurements.picker.modeSwitch role=other
+16 128 370 32	role=other label=Browse mode
+16 128 185 32	role=button label=By type actionable=True selected=True
+201 128 185 32	role=button label=Recent actionable=True
+16 192 370 15	role=staticText label=General heading=True
+32 223 338 44	id=measurements.picker.row.weight role=button label=Weight, kg actionable=True
+32 283 338 44	id=measurements.picker.row.bloodPressure role=button label=Blood pressure, mmHg actionable=True
+32 343 338 44	id=measurements.picker.row.sleep role=button label=Sleep, h actionable=True
+32 403 338 44	id=measurements.picker.row.papUsage role=button label=CPAP usage, min actionable=True
+32 463 338 44	id=measurements.picker.row.papAhi role=button label=AHI (CPAP device), /h actionable=True
+32 523 338 44	id=measurements.picker.row.papLeak role=button label=CPAP leak, L/min actionable=True
+32 583 338 44	id=measurements.picker.row.papPressure role=button label=CPAP pressure, cmH2O actionable=True
+32 643 338 44	id=measurements.picker.row.screenTime role=button label=Screen time, min actionable=True
+32 703 338 44	id=measurements.picker.row.screenTimeEvening role=button label=Screen time after 21:00, min actionable=True
+32 763 338 44	id=measurements.picker.row.phoneUnlocks role=button label=Phone unlocks,  actionable=True
+16 839 370 15	role=staticText label=Vitals heading=True
+32 871 338 44	id=measurements.picker.row.oxygenSaturation role=button label=Oxygen saturation, % actionable=True
+142 74 118 20	role=staticText label=Measurements heading=True
+16 62 44 44	id=BackButton role=button label=Back actionable=True
+85 136 47 15	text=By type lines=1
+272 136 43 15	text=Recent lines=1
+16 192 370 15	text=General lines=1
+70 228 50 18	text=Weight lines=1
+70 248 14 14	text=kg lines=1
+70 288 106 18	text=Blood pressure lines=1
+70 308 37 14	text=mmHg lines=1
+70 348 40 18	text=Sleep lines=1
+70 368 7 14	text=h lines=1
+70 408 86 18	text=CPAP usage lines=1
+70 428 21 14	text=min lines=1
+70 468 130 18	text=AHI (CPAP device) lines=1
+70 488 12 14	text=/h lines=1
+70 528 72 18	text=CPAP leak lines=1
+70 548 32 14	text=L/min lines=1
+70 588 105 18	text=CPAP pressure lines=1
+70 608 43 14	text=cmH2O lines=1
+70 648 85 18	text=Screen time lines=1
+70 668 21 14	text=min lines=1
+70 708 164 18	text=Screen time after 21:00 lines=1
+70 728 21 14	text=min lines=1
+70 768 103 18	text=Phone unlocks lines=1
+70 788 0 14	lines=1
+16 839 370 15	text=Vitals lines=1
+70 876 129 18	text=Oxygen saturation lines=1
+70 896 12 14	text=% lines=1
+142 74 118 20	text=Measurements lines=1
+# germanLargestFont
+16 128 370 32	id=measurements.picker.modeSwitch role=other
+16 128 370 32	role=other label=Anzeigemodus
+16 128 185 32	role=button label=Nach Typ actionable=True selected=True
+201 128 185 32	role=button label=Chronologisch actionable=True
+16 192 370 30	role=staticText label=Allgemein heading=True
+32 238 338 114	id=measurements.picker.row.weight role=button label=Gewicht, kg actionable=True
+32 367 338 114	id=measurements.picker.row.bloodPressure role=button label=Blutdruck, mmHg actionable=True
+32 497 338 114	id=measurements.picker.row.sleep role=button label=Schlaf, Std. actionable=True
+32 627 338 114	id=measurements.picker.row.papUsage role=button label=CPAP-Nutzung, Min. actionable=True
+32 756 338 114	id=measurements.picker.row.papAhi role=button label=AHI (CPAP-Gerät), /h actionable=True
+154 74 93 20	role=staticText label=Messungen heading=True
+16 62 44 44	id=BackButton role=button label=Zurück actionable=True
+80 137 57 15	text=Nach Typ lines=1
+250 137 86 15	text=Chronologisch lines=1
+16 192 370 30	text=Allgemein lines=1
+32 288 99 32	text=Gewicht lines=1
+32 323 25 29	text=kg lines=1
+32 418 116 32	text=Blutdruck lines=1
+32 452 70 29	text=mmHg lines=1
+32 548 76 32	text=Schlaf lines=1
+32 582 41 29	text=Std. lines=1
+32 677 181 32	text=CPAP-Nutzung lines=1
+32 712 44 29	text=Min. lines=1
+32 807 211 32	text=AHI (CPAP-Gerät) lines=1
+32 841 21 29	text=/h lines=1
+154 74 93 20	text=Messungen lines=1
+# germanLight
+16 128 370 32	id=measurements.picker.modeSwitch role=other
+16 128 370 32	role=other label=Anzeigemodus
+16 128 185 32	role=button label=Nach Typ actionable=True selected=True
+201 128 185 32	role=button label=Chronologisch actionable=True
+16 192 370 15	role=staticText label=Allgemein heading=True
+32 223 338 44	id=measurements.picker.row.weight role=button label=Gewicht, kg actionable=True
+32 283 338 44	id=measurements.picker.row.bloodPressure role=button label=Blutdruck, mmHg actionable=True
+32 343 338 44	id=measurements.picker.row.sleep role=button label=Schlaf, Std. actionable=True
+32 403 338 44	id=measurements.picker.row.papUsage role=button label=CPAP-Nutzung, Min. actionable=True
+32 463 338 44	id=measurements.picker.row.papAhi role=button label=AHI (CPAP-Gerät), /h actionable=True
+32 523 338 44	id=measurements.picker.row.papLeak role=button label=CPAP-Leckage, L/min actionable=True
+32 583 338 44	id=measurements.picker.row.papPressure role=button label=CPAP-Druck, cmH2O actionable=True
+32 643 338 44	id=measurements.picker.row.screenTime role=button label=Bildschirmzeit, Min. actionable=True
+32 703 338 44	id=measurements.picker.row.screenTimeEvening role=button label=Bildschirmzeit nach 21 Uhr, Min. actionable=True
+32 763 338 44	id=measurements.picker.row.phoneUnlocks role=button label=Entsperrungen,  actionable=True
+16 839 370 15	role=staticText label=Vitalwerte heading=True
+32 871 338 44	id=measurements.picker.row.oxygenSaturation role=button label=Sauerstoffsättigung, % actionable=True
+154 74 93 20	role=staticText label=Messungen heading=True
+16 62 44 44	id=BackButton role=button label=Zurück actionable=True
+79 136 58 15	text=Nach Typ lines=1
+250 136 87 15	text=Chronologisch lines=1
+16 192 370 15	text=Allgemein lines=1
+70 228 58 18	text=Gewicht lines=1
+70 248 14 14	text=kg lines=1
+70 288 68 18	text=Blutdruck lines=1
+70 308 37 14	text=mmHg lines=1
+70 348 45 18	text=Schlaf lines=1
+70 368 22 14	text=Std. lines=1
+70 408 105 18	text=CPAP-Nutzung lines=1
+70 428 24 14	text=Min. lines=1
+70 468 124 18	text=AHI (CPAP-Gerät) lines=1
+70 488 12 14	text=/h lines=1
+70 528 105 18	text=CPAP-Leckage lines=1
+70 548 32 14	text=L/min lines=1
+70 588 87 18	text=CPAP-Druck lines=1
+70 608 43 14	text=cmH2O lines=1
+70 648 100 18	text=Bildschirmzeit lines=1
+70 668 24 14	text=Min. lines=1
+70 708 186 18	text=Bildschirmzeit nach 21 Uhr lines=1
+70 728 24 14	text=Min. lines=1
+70 768 104 18	text=Entsperrungen lines=1
+70 788 0 14	lines=1
+16 839 370 15	text=Vitalwerte lines=1
+70 876 139 18	text=Sauerstoffsättigung lines=1
+70 896 12 14	text=% lines=1
+154 74 93 20	text=Messungen lines=1
+# koreanLight
+16 128 370 32	id=measurements.picker.modeSwitch role=other
+16 128 370 32	role=other label=탐색 방식
+16 128 185 32	role=button label=유형별 actionable=True selected=True
+201 128 185 32	role=button label=최근 actionable=True
+16 192 370 19	role=staticText label=일반 heading=True
+32 227 338 44	id=measurements.picker.row.weight role=button label=체중, kg actionable=True
+32 287 338 44	id=measurements.picker.row.bloodPressure role=button label=혈압, mmHg actionable=True
+32 347 338 44	id=measurements.picker.row.sleep role=button label=수면, 시간 actionable=True
+32 407 338 44	id=measurements.picker.row.papUsage role=button label=CPAP 사용 시간, min actionable=True
+32 467 338 44	id=measurements.picker.row.papAhi role=button label=AHI (CPAP 기기), /h actionable=True
+32 527 338 44	id=measurements.picker.row.papLeak role=button label=CPAP 누출, L/min actionable=True
+32 587 338 44	id=measurements.picker.row.papPressure role=button label=CPAP 압력, cmH2O actionable=True
+32 647 338 44	id=measurements.picker.row.screenTime role=button label=스크린 타임, min actionable=True
+32 707 338 44	id=measurements.picker.row.screenTimeEvening role=button label=21시 이후 스크린 타임, min actionable=True
+32 767 338 44	id=measurements.picker.row.phoneUnlocks role=button label=휴대폰 잠금 해제,  actionable=True
+16 843 370 19	role=staticText label=바이탈 heading=True
+32 877 338 44	id=measurements.picker.row.oxygenSaturation role=button label=산소포화도, % actionable=True
+185 71 32 25	role=staticText label=측정 heading=True
+16 62 44 44	id=BackButton role=button label=뒤로 actionable=True
+91 135 36 19	text=유형별 lines=1
+282 135 24 19	text=최근 lines=1
+16 192 370 19	text=일반 lines=1
+70 230 28 22	text=체중 lines=1
+70 254 14 14	text=kg lines=1
+70 290 28 22	text=혈압 lines=1
+70 314 37 14	text=mmHg lines=1
+70 348 28 22	text=수면 lines=1
+70 372 23 18	text=시간 lines=1
+70 410 102 22	text=CPAP 사용 시간 lines=1
+70 434 21 14	text=min lines=1
+70 470 111 22	text=AHI (CPAP 기기) lines=1
+70 494 12 14	text=/h lines=1
+70 530 71 22	text=CPAP 누출 lines=1
+70 554 32 14	text=L/min lines=1
+70 590 71 22	text=CPAP 압력 lines=1
+70 614 43 14	text=cmH2O lines=1
+70 650 73 22	text=스크린 타임 lines=1
+70 674 21 14	text=min lines=1
+70 710 138 22	text=21시 이후 스크린 타임 lines=1
+70 734 21 14	text=min lines=1
+70 770 105 22	text=휴대폰 잠금 해제 lines=1
+70 794 0 14	lines=1
+16 843 370 19	text=바이탈 lines=1
+70 880 69 22	text=산소포화도 lines=1
+70 904 12 14	text=% lines=1
+185 71 32 25	text=측정 lines=1

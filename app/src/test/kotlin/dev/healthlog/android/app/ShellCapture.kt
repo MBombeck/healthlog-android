@@ -172,7 +172,7 @@ class ShellCapture(variant: CaptureVariant) : ScreenCapture(variant) {
             "lead":"I","sampleCount":1500,"samplingFrequency":50,"source":"APPLE_HEALTH"}]}""",
     )
 
-    private fun answering(answers: Map<String, String>) = OkHttpClient.Builder().addInterceptor { chain ->
+    private fun answering(answers: Map<String, String>) = testClient().addInterceptor { chain ->
         val answer = answers[chain.request().url.encodedPath]
         Response.Builder().request(chain.request()).protocol(Protocol.HTTP_1_1).code(if (answer != null) 200 else 404).message("answer")
             .body((if (answer != null) """{"data":$answer,"error":null}""" else """{"data":null,"error":"not found"}""").toResponseBody("application/json".toMediaType())).build()

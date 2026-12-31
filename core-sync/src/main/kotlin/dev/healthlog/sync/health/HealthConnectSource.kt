@@ -26,6 +26,7 @@ import androidx.health.connect.client.units.Volume
 import dev.healthlog.sync.api.WireAggregate
 import dev.healthlog.sync.api.WireSample
 import dev.healthlog.sync.api.WireWorkoutTotals
+import kotlinx.coroutines.CancellationException
 import java.time.Duration
 import java.time.Instant
 import java.time.LocalDate
@@ -141,15 +142,11 @@ class HealthConnectSource(
         val end = w.endTime?.let(Instant::parse) ?: return session
         if (!end.isAfter(start)) return session
         val range = TimeRangeFilter.between(start, end)
-        // One request per type: a type the user did not allow fails alone.
+        // One request per type: a type the user did not allow, or with a broken record, fails alone.
         suspend fun <T : Any> sum(type: KClass<out Record>, vararg metrics: AggregateMetric<T>): Map<AggregateMetric<T>, T> {
             if (type in leftOut) return emptyMap()
-            return try {
-                val result = client.aggregate(AggregateRequest(metrics.toSet(), range))
-                metrics.mapNotNull { m -> result[m]?.let { m to it } }.toMap()
-            } catch (e: SecurityException) {
-                emptyMap()
-            }
+            val result = ifReadable { client.aggregate(AggregateRequest(metrics.toSet(), range)) } ?: return emptyMap()
+            return metrics.mapNotNull { m -> result[m]?.let { m to it } }.toMap()
         }
         val energy = sum(ActiveCaloriesBurnedRecord::class, ActiveCaloriesBurnedRecord.ACTIVE_CALORIES_TOTAL).values.firstOrNull()
         val distance = sum(DistanceRecord::class, DistanceRecord.DISTANCE_TOTAL).values.firstOrNull()
@@ -165,16 +162,27 @@ class HealthConnectSource(
             heartRateAvg = heart[HeartRateRecord.BPM_AVG]?.toDouble(),
             heartRateMax = heart[HeartRateRecord.BPM_MAX]?.toDouble(),
         )
-        val curve = try {
-            if (HeartRateRecord::class in leftOut) emptyList() else heartRateCurve(range, start, end)
-        } catch (e: SecurityException) {
-            emptyList()
-        }
-        val samples = RecordEncoder.thin(curve, RecordEncoder.MAX_WORKOUT_POINTS)
+        val curve = if (HeartRateRecord::class in leftOut) null else ifReadable { heartRateCurve(range, start, end) }
+        val samples = RecordEncoder.thin(curve.orEmpty(), RecordEncoder.MAX_WORKOUT_POINTS)
         return session.copy(
             wire = w.copy(totals = totals.takeUnless { it == WireWorkoutTotals() }, samples = samples.takeIf { it.isNotEmpty() }),
             samples = session.samples + samples.size,
         )
+    }
+
+    /**
+     * [read], or null when Health Connect refuses it or cannot read what is
+     * there: a workout goes out without that part of its detail, not at all
+     * for one broken record of another type. A spent quota or a Health Connect
+     * that does not answer is passed on.
+     */
+    private suspend fun <T> ifReadable(read: suspend () -> T): T? = try {
+        read()
+    } catch (e: CancellationException) {
+        throw e
+    } catch (e: Exception) {
+        if (HealthConnectErrors.classify(e) != null) throw e
+        null
     }
 
     /** Every heart-rate sample inside the session, in time order. */

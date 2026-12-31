@@ -7,6 +7,7 @@ import kotlinx.serialization.json.JsonArray
 import kotlinx.serialization.json.JsonElement
 import kotlinx.serialization.json.JsonNull
 import kotlinx.serialization.json.JsonPrimitive
+import java.time.LocalDate
 
 /**
  * What this phone sent as the total of one day: the number the server confirmed,
@@ -49,12 +50,23 @@ data class SentTotal(val confirmed: Double? = null, val open: List<Double> = emp
 internal class SentTotals(private val store: SyncStore) {
     suspend fun of(metric: String, day: String): SentTotal? = store.load(key(metric)).totals[day]
 
-    /** Notes every day total of [batch] as on its way, and names in each what the server may hold from this phone when it takes that ([tells]). */
-    suspend fun sending(batch: Batch, tells: Boolean): Batch {
+    /**
+     * Notes every day total of [batch] as on its way, and names in each what the
+     * server may hold from this phone when it takes that ([tells]). Before
+     * [wholeFrom] Health Connect may keep part of a day back, because the history
+     * permission is missing: such a total can raise a day and never lower it.
+     */
+    suspend fun sending(batch: Batch, tells: Boolean, wholeFrom: LocalDate? = null): Batch {
         val before = batch.aggregates.map { a -> if (a.isDayTotal) of(a.metric, a.day!!) ?: SentTotal() else null }
         note(batch.aggregates.zip(before) { a, known -> known?.let { a to it.sending(a.value!!) } }.filterNotNull())
         if (!tells) return batch
-        return batch.copy(aggregates = batch.aggregates.zip(before) { a, known -> if (known == null) a else a.copy(replaces = known.wire()) })
+        return batch.copy(aggregates = batch.aggregates.zip(before) { a, known ->
+            when {
+                known == null -> a
+                wholeFrom != null && LocalDate.parse(a.day) < wholeFrom -> a.copy(replaces = JsonNull)
+                else -> a.copy(replaces = known.wire())
+            }
+        })
     }
 
     /**

@@ -1,10 +1,12 @@
 package dev.healthlog.sync
 
 import androidx.health.connect.client.HealthConnectClient
+import androidx.health.connect.client.aggregate.AggregationResult
 import androidx.health.connect.client.records.ExerciseRoute
 import androidx.health.connect.client.records.ExerciseRouteResult
 import androidx.health.connect.client.records.ExerciseSegment
 import androidx.health.connect.client.records.ExerciseSessionRecord
+import androidx.health.connect.client.records.StepsRecord
 import androidx.health.connect.client.records.metadata.Device
 import androidx.health.connect.client.records.metadata.Metadata
 import androidx.health.connect.client.units.Length
@@ -90,6 +92,22 @@ class WorkoutDetailTest {
         asked.clear()
         HealthConnectSource(refusing, leftOut = RecordKinds.all.filter { it.inWorkouts }.map { it.type }.toSet()).workoutDetail(session)
         assertEquals(emptyList<String>(), asked)
+    }
+
+    @Test
+    fun `a heart-rate record that cannot be read costs the workout its curve and nothing else, a spent quota ends the run`() = runTest {
+        val sums = AggregationResult::class.java.constructors.first { it.parameterCount == 3 }
+            .newInstance(mapOf(StepsRecord.COUNT_TOTAL.metricKey to 900L), emptyMap<String, Double>(), emptySet<Any>())
+        fun client(failure: Exception) = Proxy.newProxyInstance(javaClass.classLoader, arrayOf(HealthConnectClient::class.java)) { _, method, _ ->
+            if (method.name == "aggregate") sums else throw failure
+        } as HealthConnectClient
+        val session = SourceRecord(RecordEncoder.encode(exercise, run())!!)
+        val full = HealthConnectSource(client(IllegalArgumentException("bpm must not be less than 1"))).workoutDetail(session)
+        assertEquals(900L, full.wire.totals!!.steps)
+        assertNull(full.wire.samples)
+
+        val spent = IllegalStateException("API call quota exceeded")
+        assertEquals(spent, runCatching { HealthConnectSource(client(spent)).workoutDetail(session) }.exceptionOrNull())
     }
 
     @Test

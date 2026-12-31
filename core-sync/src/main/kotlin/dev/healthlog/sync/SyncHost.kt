@@ -5,6 +5,7 @@ import android.app.Notification
 import android.app.PendingIntent
 import android.content.Context
 import android.os.Build
+import androidx.health.connect.client.HealthConnectClient
 import dev.healthlog.sync.api.ApiException
 import dev.healthlog.sync.api.HealthLogApi
 import dev.healthlog.sync.api.PairRequest
@@ -19,6 +20,7 @@ import dev.healthlog.sync.sync.DataStoreSyncStore
 import dev.healthlog.sync.sync.ImportProgress
 import dev.healthlog.sync.sync.Notifier
 import dev.healthlog.sync.sync.ScopedSyncStore
+import dev.healthlog.sync.sync.SentDatabase
 import dev.healthlog.sync.sync.SyncStore
 import dev.healthlog.sync.sync.SyncWorker
 import dev.healthlog.sync.sync.TypeProgress
@@ -64,7 +66,13 @@ class SyncHost(private val context: Context, val environment: SyncEnvironment) {
     val appState = AppState(context)
     private val dataStoreSyncStore = DataStoreSyncStore(context)
     val syncStore: SyncStore get() = dataStoreSyncStore
+
+    /** The meals this phone sent, cleared with [syncStore]. */
+    internal val sentMeals by lazy { SentDatabase(context) }
     val api: HealthLogApi get() = HealthLogApi(environment.httpClient())
+
+    /** What a run reads from. A test puts its own in here. */
+    internal var healthConnect: () -> HealthConnectClient = { HealthConnectClient.getOrCreate(context) }
 
     /** GPS tracks somebody gave for a single workout. This app does not ask for one yet. */
     val sharedRoutes: MutableMap<String, List<WireRoutePoint>> = ConcurrentHashMap()
@@ -104,7 +112,9 @@ class SyncHost(private val context: Context, val environment: SyncEnvironment) {
         return try {
             if (VersionInfo.SYNC_FEATURE !in api.version(server).features) return PairResult.NotSupported
             fun request(installId: String) = PairRequest(
-                code = code.trim(), installId = installId, deviceModel = deviceModel, appVersion = environment.appVersion.take(32),
+                // HealthLog shows it in groups, and a server before 1.51 takes only the bare code.
+                code = code.filterNot(Char::isWhitespace).lowercase(),
+                installId = installId, deviceModel = deviceModel, appVersion = environment.appVersion.take(32),
             )
             val response = try {
                 api.pair(server, request(appState.installId()))
@@ -119,6 +129,7 @@ class SyncHost(private val context: Context, val environment: SyncEnvironment) {
                 // A run of the previous pairing must not carry on under the new one.
                 SyncWorker.cancelAll(context)
                 syncStore.clear()
+                sentMeals.clear()
                 sharedRoutes.clear()
                 appState.savePairing(server.toString(), sealed)
                 Notifier.clearProblem(context)
@@ -129,8 +140,13 @@ class SyncHost(private val context: Context, val environment: SyncEnvironment) {
         } catch (_: ApiException.Unauthorized) {
             PairResult.CodeInvalid
         } catch (e: ApiException.Failed) {
-            // 2xx: something answers there, but not HealthLog.
-            if (e.code == 403 || e.code == 404 || e.code in 200..299) PairResult.NotSupported else PairResult.ServerError(e.code)
+            when (e.code) {
+                // 2xx: something answers there, but not HealthLog.
+                403, 404, in 200..299 -> PairResult.NotSupported
+                // Everything else in the request is the app's own, so it is the code that has another form.
+                422 -> PairResult.CodeInvalid
+                else -> PairResult.ServerError(e.code)
+            }
         } catch (e: ApiException.RetryLater) {
             // An address without a HealthLog, for instance.
             if (e.foreign && (e.code == 403 || e.code == 404)) PairResult.NotSupported else PairResult.ServerError(e.code)
@@ -177,6 +193,7 @@ class SyncHost(private val context: Context, val environment: SyncEnvironment) {
         SyncWorker.cancelAll(context)
         Notifier.clearProblem(context)
         syncStore.clear()
+        sentMeals.clear()
         sharedRoutes.clear()
         appState.clear()
     }

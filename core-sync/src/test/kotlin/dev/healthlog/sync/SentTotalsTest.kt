@@ -67,7 +67,7 @@ class SentTotalsTest {
     private var status: (WireAggregate) -> Pair<String, String?> = { "updated" to null }
     private var losesAnswer = false
 
-    private suspend fun run(kind: RecordKind = steps, capabilities: List<String> = listOf("day-total-replaces")) {
+    private suspend fun run(kind: RecordKind = steps, capabilities: List<String> = listOf("day-total-replaces"), history: Boolean = true) {
         sent.clear()
         if (store.load(kind.name) == TypeState()) {
             store.save(kind.name, TypeState(changesToken = "t0", backfillDone = true, backfillFloor = Instant.parse("2026-01-01T00:00:00Z").toEpochMilli()))
@@ -78,7 +78,7 @@ class SentTotalsTest {
             BatchResponse(results = batch.aggregates.mapIndexed { i, a -> status(a).let { ItemResult("aggregate", i, it.first, it.second) } })
         }
         val server = StateResponse(capabilities = capabilities)
-        runCatching { SyncEngine(source, store, answer, { now }, ZoneOffset.UTC).run(listOf(kind), server, now.plus(Duration.ofDays(1))) }
+        runCatching { SyncEngine(source, store, answer, { now }, ZoneOffset.UTC).run(listOf(kind), server, now.plus(Duration.ofDays(1)), history) }
             .onFailure { if (!losesAnswer) throw it }
     }
 
@@ -147,6 +147,24 @@ class SentTotalsTest {
         source.change()
         run()
         assertEquals(listOf("900.0"), sent.map(::wire))
+    }
+
+    @Test
+    fun `a day that may be half hidden is never lowered`() = runTest {
+        val old = LocalDate.parse("2026-10-20")
+        source.totals[old] = 9000.0
+        source.change(old)
+        run()
+        source.totals[old] = 12.0
+        source.change(old)
+        run(history = false)
+        assertEquals("without the history permission part of it may be missing", listOf("null"), sent.map(::wire))
+        source.totals[day] = 700.0
+        source.change()
+        run()
+        source.change()
+        run(history = false)
+        assertEquals("a day it can read whole", listOf("700.0"), sent.map(::wire))
     }
 
     @Test

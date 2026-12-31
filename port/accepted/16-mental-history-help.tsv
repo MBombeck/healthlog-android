@@ -85,7 +85,7 @@
 32 461 338 130	id=mentalHealth.history.resources role=button label=Mittelgradig actionable=True
 32 607 338 99	role=staticText label=Leicht
 32 722 338 99	role=staticText label=Mittelgradig
-172 74 58 20	role=staticText label=Verlauf heading=True
+165 71 72 27	role=staticText label=Verlauf heading=True
 16 62 44 44	id=BackButton role=button label=Zurück actionable=True
 40 465 322 68	role=staticText label=Du musst das nicht allein durchstehen heading=True
 40 558 322 248	role=staticText label=Du hast Gedanken angegeben, lieber tot zu sein oder dir etwas anzutun. Es gibt jetzt sofort Unterstützung, und sich zu melden ist ein Zeichen von Stärke.
@@ -123,7 +123,7 @@
 32 722 171 32	text=14. Sept. 2026 lines=1
 32 758 35 32	text=13 lines=1
 32 793 127 29	text=Mittelgradig lines=1
-172 74 58 20	text=Verlauf lines=1
+165 71 72 27	text=Verlauf lines=1
 40 465 322 68	text=Du musst das nicht allein durchstehen lines=2
 40 558 322 248	text=Du hast Gedanken angegeben, lieber tot zu sein oder dir etwas anzutun. Es gibt jetzt sofort Unterstützung, und sich zu melden ist ein Zeichen von Stärke. lines=7
 40 818 322 104	text=Wenn du in unmittelbarer Gefahr bist, ruf jetzt 112 an. lines=3

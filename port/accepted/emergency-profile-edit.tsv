@@ -142,7 +142,7 @@
 32 1481 105 37	id=sources.glucoseTargets role=button label=Quellen und Methode actionable=True
 32 1565 163 32	role=staticText label=Versicherung heading=True
 32 1618 338 69	role=staticText label=Krankenkasse, Musterkasse
-160 74 82 20	role=staticText label=Über mich heading=True
+149 71 104 27	role=staticText label=Über mich heading=True
 16 62 44 44	id=BackButton role=button label=Zurück actionable=True
 32 152 133 32	role=staticText label=Blutgruppe
 32 188 135 32	role=button label=Blutgruppe value=A positiv actionable=True
@@ -158,7 +158,7 @@
 16 829 370 30	role=staticText label=Weitere Hinweise heading=True
 32 875 338 72	role=textField label=Weitere Hinweise actionable=True
 32 963 338 134	role=staticText label=Hier ist etwas gespeichert, das sich nicht lesen lässt. Schreibst du etwas Neues, ersetzt es den alten Eintrag.
-153 90 97 20	role=staticText label=Notfalldaten heading=True
+139 87 124 27	role=staticText label=Notfalldaten heading=True
 16 78 44 44	id=hl.sheet.close role=button label=Abbrechen actionable=True
 342 78 44 44	id=hl.sheet.confirm role=button label=Speichern actionable=True
 32 -923 64 32	text=Profil lines=1
@@ -206,7 +206,7 @@
 32 1565 163 32	text=Versicherung lines=1
 32 1618 168 32	text=Krankenkasse lines=1
 32 1654 158 32	text=Musterkasse lines=1
-160 74 82 20	text=Über mich lines=1
+149 71 104 27	text=Über mich lines=1
 32 152 133 32	text=Blutgruppe lines=1
 32 188 107 32	text=A positiv lines=1
 32 237 171 32	text=Organspender lines=1
@@ -223,7 +223,7 @@
 32 875 338 72	lines=1
 32 875 338 72	text=Alles, was im Notfall wichtig sein könnte lines=2
 32 963 338 134	text=Hier ist etwas gespeichert, das sich nicht lesen lässt. Schreibst du etwas Neues, ersetzt es den alten Eintrag. lines=4
-153 90 97 20	text=Notfalldaten lines=1
+139 87 124 27	text=Notfalldaten lines=1
 # germanLight
 0 0 402 874	id=aboutMe.screen role=other
 32 -91 338 18	role=staticText label=Profil heading=True

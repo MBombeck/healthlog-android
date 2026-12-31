@@ -14,14 +14,14 @@
 49 301 304 35	role=staticText label=Noch keine Laborwerte heading=True
 32 344 338 140	role=staticText label=Erfasse einen Wert, um ihn im Vergleich zum Referenzbereich zu verfolgen.
 41 496 320 48	id=labs.empty.add role=button label=Wert hinzufügen actionable=True
-155 74 91 20	role=staticText label=Laborwerte heading=True
+142 71 117 27	role=staticText label=Laborwerte heading=True
 16 62 44 44	id=BackButton role=button label=Zurück actionable=True
 298 62 44 44	id=labs.toolbar.more role=button label=Mehr actionable=True
 342 62 44 44	id=labs.toolbar.add role=button label=Wert hinzufügen actionable=True
 49 301 304 35	text=Noch keine Laborwerte lines=1
 32 344 338 140	text=Erfasse einen Wert, um ihn im Vergleich zum Referenzbereich zu verfolgen. lines=4
 112 503 218 35	text=Wert hinzufügen lines=1
-155 74 91 20	text=Laborwerte lines=1
+142 71 117 27	text=Laborwerte lines=1
 # germanLight
 109 359 184 20	role=staticText label=Noch keine Laborwerte heading=True
 32 388 338 38	role=staticText label=Erfasse einen Wert, um ihn im Vergleich zum Referenzbereich zu verfolgen.

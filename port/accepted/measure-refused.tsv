@@ -66,7 +66,7 @@
 32 780 338 72	id=measure-sheet.note role=textField label=Optional actionable=True
 32 884 338 114	id=measure-sheet.save-and-next role=button label=Speichern und weiter, Weiter mit Blutzucker actionable=True
 16 148 370 100	id=hl.errorBanner role=other label=Fehler value=refused actions=['Erneut versuchen']
-161 90 79 20	role=staticText label=Messwert heading=True
+151 87 100 27	role=staticText label=Messwert heading=True
 16 78 44 44	id=hl.sheet.close role=button label=Abbrechen actionable=True
 342 78 44 44	id=hl.sheet.confirm role=button label=Speichern actionable=True
 32 -95 99 32	text=Gewicht lines=1
@@ -93,7 +93,7 @@
 32 969 221 29	text=Weiter mit Blutzucker lines=1
 72 156 78 29	text=refused lines=1
 105 204 192 29	text=Erneut versuchen lines=1
-161 90 79 20	text=Messwert lines=1
+151 87 100 27	text=Messwert lines=1
 # germanLight
 0 62 402 812	id=measure-sheet.save-error.banner role=other
 32 214 338 44	id=measure-sheet.recent-row.weight role=button label=Gewicht, 72,4 kg actionable=True selected=True

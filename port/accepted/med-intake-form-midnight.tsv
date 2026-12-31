@@ -41,13 +41,13 @@
 32 517 338 134	role=staticText label=Vorbelegt mit der geplanten Dosis. Ändere sie nur, wenn du eine andere Menge genommen hast.
 32 675 338 104	id=med.intake_form.count_near role=switch label=Für die Dosis um 22:00 (29. Nov.) zählen value=1 actionable=True
 32 795 338 64	id=med.intake_form.counts_for role=staticText label=Zählt für die Dosis um 22:00 (29. Nov.), als verspätet.
-125 90 152 20	role=staticText label=Einnahme erfassen heading=True
+104 87 194 27	role=staticText label=Einnahme erfassen heading=True
 16 78 44 44	id=hl.sheet.close role=button label=Abbrechen actionable=True
 342 78 44 44	id=med.intake_form.save role=button label=Einnehmen actionable=True
 32 152 149 32	text=Medikament lines=1
 32 188 338 29	text=Naproxen lines=1
-82 264 68 15	text=Genommen lines=1
-243 264 85 15	text=Übersprungen lines=1
+71 261 91 20	text=Genommen lines=1
+229 261 114 20	text=Übersprungen lines=1
 32 325 115 32	text=Zeitpunkt lines=1
 44 365 176 35	text=30. Nov. 2026 lines=1
 248 365 69 35	text=00:10 lines=1
@@ -55,7 +55,7 @@
 32 517 338 134	text=Vorbelegt mit der geplanten Dosis. Ändere sie nur, wenn du eine andere Menge genommen hast. lines=4
 32 675 265 104	text=Für die Dosis um 22:00 (29. Nov.) zählen lines=3
 32 795 338 64	text=Zählt für die Dosis um 22:00 (29. Nov.), als verspätet. lines=2
-125 90 152 20	text=Einnahme erfassen lines=1
+104 87 194 27	text=Einnahme erfassen lines=1
 # germanLight
 32 165 87 18	role=staticText label=Medikament
 127 167 243 14	role=staticText label=Naproxen

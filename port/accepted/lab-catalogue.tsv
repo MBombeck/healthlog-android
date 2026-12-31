@@ -27,7 +27,7 @@
 32 373 338 63	id=biomarker.catalog.row role=button label=TSH, Lipide, mIU/l, 0,4 bis 4 actionable=True actions=['Löschen']
 16 468 370 30	role=staticText label=Ausgeblendet heading=True
 32 514 338 63	id=biomarker.catalog.row role=button label=Visus, rechtes Auge, Lipide actionable=True actions=['Löschen']
-160 74 82 20	role=staticText label=Biomarker heading=True
+149 71 104 27	role=staticText label=Biomarker heading=True
 16 62 44 44	id=BackButton role=button label=Zurück actionable=True
 342 62 44 44	id=biomarker.toolbar.add role=button label=Biomarker hinzufügen actionable=True
 32 136 107 32	text=Kreatinin lines=1
@@ -41,7 +41,7 @@
 16 468 370 30	text=Ausgeblendet lines=1
 32 514 237 32	text=Visus, rechtes Auge lines=1
 32 548 63 29	text=Lipide lines=1
-160 74 82 20	text=Biomarker lines=1
+149 71 104 27	text=Biomarker lines=1
 # germanLight
 32 136 338 44	id=biomarker.catalog.row role=button label=Kreatinin, Lipide, mg/dl, 0,7 bis 1,2 actionable=True actions=['Löschen']
 32 196 338 44	id=biomarker.catalog.row role=button label=LDL-Cholesterin, Lipide, mg/dl, ≤ 116 actionable=True actions=['Löschen']

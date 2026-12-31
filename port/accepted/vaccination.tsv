@@ -58,7 +58,7 @@
 16 905 370 35	role=staticText label=Dokumente heading=True
 16 948 370 119	id=vaccinations.detail.documents role=other
 32 956 338 103	role=button label=Impfpass Seite 3, 14. Sept. 2026 actionable=True
-91 74 220 20	role=staticText label=Tetanus (Wundstarrkrampf) heading=True
+70 71 261 25	role=staticText label=Tetanus (Wundstarrkrampf) heading=True
 16 62 44 44	id=BackButton role=button label=Zurück actionable=True
 342 62 44 44	id=vaccinations.detail.menu role=button label=Mehr actionable=True
 32 144 80 32	text=Datum lines=1
@@ -83,7 +83,7 @@
 16 905 370 35	text=Dokumente lines=1
 32 996 200 32	text=Impfpass Seite 3 lines=1
 32 1030 148 29	text=14. Sept. 2026 lines=1
-91 74 220 20	text=Tetanus (Wundstarrkrampf) lines=1
+70 71 261 25	text=Tetanus (Wundstarrkrampf) lines=1
 # germanLight
 0 0 402 874	id=vaccinations.detail role=other
 16 128 370 218	id=vaccinations.detail.facts role=other

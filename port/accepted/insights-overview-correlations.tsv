@@ -136,34 +136,34 @@
 16 74 151 49	id=insights.page.header.title.overview role=staticText label=Insights heading=True
 322 131 64 64	id=insights.header.customiseMenu role=button label=Insights anpassen actionable=True
 0 268 402 606	id=insights.page role=other
-16 -1937 370 35	role=staticText label=Scores heading=True
-16 -1894 370 602	id=insights.scoreHead role=other label=Deine Scores
-16 -1894 181 195	id=insights.scoreCard.READINESS role=button label=Bereitschaft 81 von 100, gut actionable=True
-205 -1894 181 195	id=insights.scoreCard.SLEEP_SCORE role=button label=Schlafscore 64 von 100, mittel actionable=True
-16 -1691 181 195	id=insights.scoreCard.HEALTH_SCORE role=button label=Gesundheitsscore 78 von 100, gut actionable=True
-205 -1691 181 195	id=insights.scoreCard.RECOVERY_SCORE role=button label=Erholung, Gerätewert, nicht von heute. Zuletzt 77 am 28.11. actionable=True
-16 -1487 181 195	id=insights.scoreCard.STRESS_SCORE role=button label=Stress (Schätzwert) 38 von 100, niedrig actionable=True
-205 -1487 181 195	id=insights.scoreCard.STRAIN_SCORE role=button label=Belastung, Gerätewert. Tagesbelastung deines Geräts: 12,4 von 21 actionable=True
-16 -1276 370 264	id=insights.scoreCards role=other
-16 -1268 370 35	role=staticText label=Deine Gesundheitswerte heading=True
-16 -1229 64 64	id=insights.scoreCards.edit role=button label=Auswählen, welche Werte angezeigt werden actionable=True
-16 -1157 370 145	id=insights.scoreCard.FITNESS_AGE role=button label=Cardiofitness, Ausdauer wie ~3 J. jünger actionable=True
-16 -996 370 194	id=insights.vitals role=other
-16 -988 370 35	role=staticText label=Vitalwerte heading=True
-16 -946 370 143	id=insights.vital.weight role=button label=Gewicht, 78,4 kg, Trend fallend, gute Richtung für dich actionable=True
-16 -779 370 35	role=staticText label=Signale des Tages heading=True
-16 -736 370 201	id=insights.scoreCard.COINCIDENT_DEVIATION role=staticText label=2 deiner Vitalwerte liegen heute außerhalb des gewohnten Bereichs., Mögliche Faktoren: Ruhepuls, Atemfrequenz
-16 -519 370 367	id=insights.clinicalSignals.healthStatus role=other
-32 -503 338 68	role=staticText label=Abweichung von deiner Norm heading=True
-32 -410 338 95	role=staticText label=Puls, 92, Über deinem üblichen Bereich, Üblich 56 bis 74
-32 -307 338 95	role=staticText label=Gewicht, 80, Über deinem üblichen Bereich, Üblich 77 bis 79
-32 -204 105 37	id=sources.healthStatus role=button label=Quellen und Methode actionable=True
-16 -136 370 328	id=insights.clinicalSignals.breathing role=other
-32 -120 217 32	role=staticText label=Atmung im Schlaf heading=True
-32 -63 338 195	role=staticText label=Erhöhte Ereignisse markiert, Erfasste Nächte: 21, Markierte Ereignisse: 2, Tendenz steigend, laut deinem Gerät
-32 140 105 37	id=sources.breathing role=button label=Quellen und Methode actionable=True
-16 209 370 577	id=labs.clinicalSignals.changes role=other
-32 225 338 104	role=staticText label=Was sich seit deinem letzten Befund geändert hat heading=True
+16 -1901 370 35	role=staticText label=Scores heading=True
+16 -1858 370 602	id=insights.scoreHead role=other label=Deine Scores
+16 -1858 181 195	id=insights.scoreCard.READINESS role=button label=Bereitschaft 81 von 100, gut actionable=True
+205 -1858 181 195	id=insights.scoreCard.SLEEP_SCORE role=button label=Schlafscore 64 von 100, mittel actionable=True
+16 -1655 181 195	id=insights.scoreCard.HEALTH_SCORE role=button label=Gesundheitsscore 78 von 100, gut actionable=True
+205 -1655 181 195	id=insights.scoreCard.RECOVERY_SCORE role=button label=Erholung, Gerätewert, nicht von heute. Zuletzt 77 am 28.11. actionable=True
+16 -1451 181 195	id=insights.scoreCard.STRESS_SCORE role=button label=Stress (Schätzwert) 38 von 100, niedrig actionable=True
+205 -1451 181 195	id=insights.scoreCard.STRAIN_SCORE role=button label=Belastung, Gerätewert. Tagesbelastung deines Geräts: 12,4 von 21 actionable=True
+16 -1240 370 264	id=insights.scoreCards role=other
+16 -1232 370 35	role=staticText label=Deine Gesundheitswerte heading=True
+16 -1193 64 64	id=insights.scoreCards.edit role=button label=Auswählen, welche Werte angezeigt werden actionable=True
+16 -1121 370 145	id=insights.scoreCard.FITNESS_AGE role=button label=Cardiofitness, Ausdauer wie ~3 J. jünger actionable=True
+16 -960 370 194	id=insights.vitals role=other
+16 -952 370 35	role=staticText label=Vitalwerte heading=True
+16 -910 370 143	id=insights.vital.weight role=button label=Gewicht, 78,4 kg, Trend fallend, gute Richtung für dich actionable=True
+16 -743 370 35	role=staticText label=Signale des Tages heading=True
+16 -700 370 201	id=insights.scoreCard.COINCIDENT_DEVIATION role=staticText label=2 deiner Vitalwerte liegen heute außerhalb des gewohnten Bereichs., Mögliche Faktoren: Ruhepuls, Atemfrequenz
+16 -483 370 367	id=insights.clinicalSignals.healthStatus role=other
+32 -467 338 68	role=staticText label=Abweichung von deiner Norm heading=True
+32 -374 338 95	role=staticText label=Puls, 92, Über deinem üblichen Bereich, Üblich 56 bis 74
+32 -271 338 95	role=staticText label=Gewicht, 80, Über deinem üblichen Bereich, Üblich 77 bis 79
+32 -168 105 37	id=sources.healthStatus role=button label=Quellen und Methode actionable=True
+16 -100 370 328	id=insights.clinicalSignals.breathing role=other
+32 -84 217 32	role=staticText label=Atmung im Schlaf heading=True
+32 -27 338 195	role=staticText label=Erhöhte Ereignisse markiert, Erfasste Nächte: 21, Markierte Ereignisse: 2, Tendenz steigend, laut deinem Gerät
+32 176 105 37	id=sources.breathing role=button label=Quellen und Methode actionable=True
+16 245 370 541	id=labs.clinicalSignals.changes role=other
+32 261 338 68	role=staticText label=Änderungen seit dem letzten Befund heading=True
 32 337 64 64	id=labs.clinicalSignals.dismiss role=button label=Ausblenden actionable=True
 32 413 338 68	role=staticText label=Aktuell 20. Nov. 2026 vs. 5. Juni 2026
 32 502 338 130	role=other label=HbA1c. 5,6 %. ↓ -0,3, vorher 5,9. Im Bereich
@@ -192,45 +192,45 @@
 1005 213 58 44	id=insights.tabStrip.customize role=button label=Tab-Leiste anpassen actionable=True
 16 74 151 49	text=Insights
 16 74 151 49	text=Insights lines=1
-16 -1937 370 35	text=Scores lines=1
-87 -1847 39 35	text=81 lines=1
-75 -1774 64 28	text=Bereit lines=1
-276 -1847 39 35	text=64 lines=1
-261 -1774 68 28	text=Schlaf lines=1
-87 -1644 39 35	text=78 lines=1
-21 -1571 171 25	text=Gesundheitsscore lines=1
-283 -1644 25 35	text=— lines=1
-248 -1571 96 28	text=Erholung lines=1
-217 -1540 158 28	text=nicht von heute lines=1
-87 -1441 39 35	text=38 lines=1
-72 -1367 69 28	text=Stress lines=1
-265 -1439 61 32	text=12,4 lines=1
-242 -1367 108 28	text=Belastung lines=1
-239 -1337 114 28	text=Gerätewert lines=1
-16 -1268 370 35	text=Deine Gesundheitswerte lines=1
-68 -1141 294 28	text=Cardiofitness lines=1
-32 -1105 25 44	text=3 lines=1
-32 -1061 100 32	text=J. jünger lines=1
-16 -988 370 35	text=Vitalwerte lines=1
-61 -930 89 28	text=Gewicht lines=1
-32 -897 66 35	text=78,4 lines=1
-98 -893 29 29	text= kg lines=1
-16 -779 370 35	text=Signale des Tages lines=1
-32 -720 338 104	text=2 deiner Vitalwerte liegen heute außerhalb des gewohnten Bereichs. lines=3
-32 -612 338 61	text=Mögliche Faktoren: Ruhepuls, Atemfrequenz lines=2
-32 -503 338 68	text=Abweichung von deiner Norm lines=2
-64 -410 267 32	text=Puls lines=1
-335 -410 35 32	text=92 lines=1
-64 -376 306 61	text=Über deinem üblichen Bereich, Üblich 56 bis 74 lines=2
-64 -307 267 32	text=Gewicht lines=1
-335 -307 35 32	text=80 lines=1
-64 -273 306 61	text=Über deinem üblichen Bereich, Üblich 77 bis 79 lines=2
-58 -200 79 29	text=Quellen lines=1
-32 -120 217 32	text=Atmung im Schlaf lines=1
-82 -63 288 68	text=Erhöhte Ereignisse markiert lines=2
-82 7 288 125	text=Erfasste Nächte: 21, Markierte Ereignisse: 2, Tendenz steigend, laut deinem Gerät lines=4
-58 144 79 29	text=Quellen lines=1
-32 225 338 104	text=Was sich seit deinem letzten Befund geändert hat lines=3
+16 -1901 370 35	text=Scores lines=1
+87 -1811 39 35	text=81 lines=1
+75 -1738 64 28	text=Bereit lines=1
+276 -1811 39 35	text=64 lines=1
+261 -1738 68 28	text=Schlaf lines=1
+87 -1608 39 35	text=78 lines=1
+21 -1535 171 25	text=Gesundheitsscore lines=1
+283 -1608 25 35	text=— lines=1
+248 -1535 96 28	text=Erholung lines=1
+217 -1504 158 28	text=nicht von heute lines=1
+87 -1405 39 35	text=38 lines=1
+72 -1331 69 28	text=Stress lines=1
+265 -1403 61 32	text=12,4 lines=1
+242 -1331 108 28	text=Belastung lines=1
+239 -1301 114 28	text=Gerätewert lines=1
+16 -1232 370 35	text=Deine Gesundheitswerte lines=1
+68 -1105 294 28	text=Cardiofitness lines=1
+32 -1069 25 44	text=3 lines=1
+32 -1025 100 32	text=J. jünger lines=1
+16 -952 370 35	text=Vitalwerte lines=1
+61 -894 89 28	text=Gewicht lines=1
+32 -861 66 35	text=78,4 lines=1
+98 -857 29 29	text= kg lines=1
+16 -743 370 35	text=Signale des Tages lines=1
+32 -684 338 104	text=2 deiner Vitalwerte liegen heute außerhalb des gewohnten Bereichs. lines=3
+32 -576 338 61	text=Mögliche Faktoren: Ruhepuls, Atemfrequenz lines=2
+32 -467 338 68	text=Abweichung von deiner Norm lines=2
+64 -374 267 32	text=Puls lines=1
+335 -374 35 32	text=92 lines=1
+64 -340 306 61	text=Über deinem üblichen Bereich, Üblich 56 bis 74 lines=2
+64 -271 267 32	text=Gewicht lines=1
+335 -271 35 32	text=80 lines=1
+64 -237 306 61	text=Über deinem üblichen Bereich, Üblich 77 bis 79 lines=2
+58 -164 79 29	text=Quellen lines=1
+32 -84 217 32	text=Atmung im Schlaf lines=1
+82 -27 288 68	text=Erhöhte Ereignisse markiert lines=2
+82 43 288 125	text=Erfasste Nächte: 21, Markierte Ereignisse: 2, Tendenz steigend, laut deinem Gerät lines=4
+58 180 79 29	text=Quellen lines=1
+32 261 338 68	text=Änderungen seit dem letzten Befund lines=2
 32 413 338 68	text=Aktuell 20. Nov. 2026 vs. 5. Juni 2026 lines=2
 32 502 75 32	text=HbA1c lines=1
 32 536 182 29	text=↓ -0,3, vorher 5,9 lines=1
@@ -296,7 +296,7 @@
 32 479 338 50	role=staticText label=Erhöhte Ereignisse markiert, Erfasste Nächte: 21, Markierte Ereignisse: 2, Tendenz steigend, laut deinem Gerät
 32 537 57 22	id=sources.breathing role=button label=Quellen und Methode actionable=True
 16 592 370 222	id=labs.clinicalSignals.changes role=other
-32 625 270 15	role=staticText label=Was sich seit deinem letzten Befund geändert hat heading=True
+32 623 270 18	role=staticText label=Änderungen seit dem letzten Befund heading=True
 326 608 44 44	id=labs.clinicalSignals.dismiss role=button label=Ausblenden actionable=True
 32 664 261 18	role=staticText label=Aktuell 20. Nov. 2026 vs. 5. Juni 2026
 32 702 338 44	role=other label=HbA1c. 5,6 %. ↓ -0,3, vorher 5,9. Im Bereich
@@ -363,7 +363,7 @@
 63 479 194 18	text=Erhöhte Ereignisse markiert lines=1
 63 499 307 30	text=Erfasste Nächte: 21, Markierte Ereignisse: 2, Tendenz steigend, laut deinem Gerät lines=2
 46 541 43 14	text=Quellen lines=1
-32 625 270 15	text=Was sich seit deinem letzten Befund geändert hat lines=1
+32 623 270 18	text=Änderungen seit dem letzten Befund lines=1
 32 664 261 18	text=Aktuell 20. Nov. 2026 vs. 5. Juni 2026 lines=1
 32 707 44 18	text=HbA1c lines=1
 32 727 102 14	text=↓ -0,3, vorher 5,9 lines=1

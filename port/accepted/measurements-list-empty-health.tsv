@@ -17,13 +17,13 @@
 32 227 338 104	role=staticText label=Auch jedes Gerät, dessen App in Health Connect schreibt, erscheint hier.
 41 344 320 48	id=measurements.list.empty.log role=button label=Messwert erfassen actionable=True
 86 400 230 72	id=measurements.list.empty.vendorApp role=button label=Zugriff auf Health Connect actionable=True
-162 74 77 20	role=staticText label=Blutdruck heading=True
+152 71 98 27	role=staticText label=Blutdruck heading=True
 16 62 44 44	id=BackButton role=button label=Zurück actionable=True
 48 185 306 35	text=Noch keine Messungen lines=1
 32 227 338 104	text=Auch jedes Gerät, dessen App in Health Connect schreibt, erscheint hier. lines=3
 76 350 250 35	text=Messwert erfassen lines=1
 86 400 320 72	text=Zugriff auf Health Connect lines=2
-162 74 77 20	text=Blutdruck lines=1
+152 71 98 27	text=Blutdruck lines=1
 # germanLight
 16 128 370 227	id=measurements.list.empty role=other
 108 185 186 20	role=staticText label=Noch keine Messungen heading=True

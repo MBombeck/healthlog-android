@@ -55,10 +55,10 @@
 16 309 370 104	text=Danach richten sich Tage, Uhrzeiten und Einheiten in der ganzen App. lines=3
 32 445 142 29	text=Anzeigename lines=1
 44 490 314 35	lines=1
-86 561 62 15	text=kg und cm lines=1
-253 561 64 15	text=lb und ft/in lines=1
-98 609 38 15	text=mg/dL lines=1
-264 609 44 15	text=mmol/L lines=1
+76 559 82 20	text=kg und cm lines=1
+244 559 84 20	text=lb und ft/in lines=1
+91 607 51 20	text=mg/dL lines=1
+256 607 59 20	text=mmol/L lines=1
 32 673 104 32	text=Zeitzone lines=1
 32 709 167 32	text=Europe/Berlin lines=1
 32 757 334 29	text=Von diesem Gerät übernommen. lines=1

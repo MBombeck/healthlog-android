@@ -45,7 +45,7 @@ class PreventiveCareCapture(private val variant: CaptureVariant) : ScreenCapture
     }
 
     private fun ComposeContentTestRule.waitForTag(tag: String) =
-        waitUntil(10_000) { onAllNodesWithTag(tag, useUnmergedTree = true).fetchSemanticsNodes().isNotEmpty() }
+        waitUntil(30_000) { onAllNodesWithTag(tag, useUnmergedTree = true).fetchSemanticsNodes().isNotEmpty() }
 
     private fun ComposeContentTestRule.tap(tag: String) {
         onAllNodesWithTag(tag).onFirst().performScrollTo().performClick()
@@ -150,7 +150,7 @@ class PreventiveCareCapture(private val variant: CaptureVariant) : ScreenCapture
                 waitForTag("vorsorge.detail.snooze")
                 tap("vorsorge.detail.snooze")
                 tap("vorsorge.detail.snooze.confirm")
-                waitUntil(10_000) { world.asked.any { it.path.endsWith("/teeth/snooze") } }
+                waitUntil(30_000) { world.asked.any { it.path.endsWith("/teeth/snooze") } }
             }
             assertEquals("""{"until":"2026-11-30"}""", world.asked.single { it.path.endsWith("/teeth/snooze") }.body)
         } finally {

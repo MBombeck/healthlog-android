@@ -11,11 +11,11 @@
 0 62 402 812	id=labs.scan.refusal role=other
 58 429 287 35	role=staticText label=Laborbericht scannen heading=True
 16 471 370 68	role=staticText label=Das Lesen eines Berichts ist gerade nicht verfügbar.
-114 90 174 20	role=staticText label=Laborbericht scannen heading=True
+90 87 222 27	role=staticText label=Laborbericht scannen heading=True
 16 78 44 44	id=hl.sheet.close role=button label=Schließen actionable=True
 58 429 287 35	text=Laborbericht scannen lines=1
 16 471 370 68	text=Das Lesen eines Berichts ist gerade nicht verfügbar. lines=2
-114 90 174 20	text=Laborbericht scannen lines=1
+90 87 222 27	text=Laborbericht scannen lines=1
 # germanLight
 0 62 402 812	id=labs.scan.refusal role=other
 114 461 174 20	role=staticText label=Laborbericht scannen heading=True

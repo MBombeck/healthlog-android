@@ -63,13 +63,13 @@
 32 1312 338 44	id=settings.export.csv.mood role=button label=CSV herunterladen actionable=True
 32 1404 246 32	role=staticText label=Medikamente (CSV) heading=True
 32 1461 338 44	id=settings.export.csv.medications role=button label=CSV herunterladen actionable=True
-175 74 53 20	role=staticText label=Export heading=True
+167 71 68 27	role=staticText label=Export heading=True
 16 62 44 44	id=BackButton role=button label=Zurück actionable=True
 32 136 261 32	text=Mit deinem Arzt teilen lines=1
 32 170 252 29	text=PDF, FHIR, Link oder ZIP lines=1
 32 239 320 32	text=Voll-Backup (JSON / CSV) lines=1
-100 304 34 15	text=JSON lines=1
-273 304 26 15	text=CSV lines=1
+94 302 46 20	text=JSON lines=1
+268 302 35 20	text=CSV lines=1
 118 347 207 35	text=Export erstellen lines=1
 32 436 292 32	text=Verschlüsseltes Backup lines=1
 32 480 338 68	text=Ein passwortgeschütztes Archiv all deiner Daten. lines=2
@@ -90,7 +90,7 @@
 32 1318 227 32	text=CSV herunterladen lines=1
 32 1404 246 32	text=Medikamente (CSV) lines=1
 32 1467 227 32	text=CSV herunterladen lines=1
-175 74 53 20	text=Export lines=1
+167 71 68 27	text=Export lines=1
 # germanLight
 32 136 338 44	id=settings.export.shareWithDoctorRow role=button label=Mit deinem Arzt teilen, PDF, FHIR, Link oder ZIP actionable=True
 32 220 338 18	role=staticText label=Voll-Backup (JSON / CSV) heading=True

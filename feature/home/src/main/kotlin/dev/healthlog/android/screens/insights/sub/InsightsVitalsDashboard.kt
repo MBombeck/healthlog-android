@@ -146,7 +146,7 @@ object InsightsVitalsDashboard {
                 displayValue = transform.display(latest).takeIf { it.isFinite() },
                 unit = HLUnit.of(unit),
                 fractionDigits = transform.fractionDigits?.let { it..it } ?: HLValueFormat.defaultFractionDigits,
-                trend = metric.trend,
+                trend = verdicts.trend(metric),
                 mode = verdicts.mode(metric),
                 series = metric.sparkline,
                 accessibilityLabel = listOfNotNull(descriptor.title, valueText, metric.spokenTrendWithVerdict(verdicts)).joinToString(", "),

@@ -43,12 +43,12 @@
 32 621 96 32	role=button label=Abends value=19:00 actionable=True
 32 669 338 64	role=staticText label=Miss morgens vor deinen Tabletten.
 32 757 338 110	role=other label=Fehler: Speichern fehlgeschlagen. Bitte erneut versuchen.
-132 90 138 20	role=staticText label=Blutdruck-Woche heading=True
+113 87 177 27	role=staticText label=Blutdruck-Woche heading=True
 16 78 44 44	id=hl.sheet.close role=button label=Abbrechen actionable=True
 342 78 44 44	id=hl.sheet.confirm role=button label=Starten actionable=True
 16 152 370 30	text=Erster Tag lines=1
-99 212 36 15	text=Heute lines=1
-263 212 46 15	text=Morgen lines=1
+93 210 47 20	text=Heute lines=1
+255 210 61 20	text=Morgen lines=1
 32 258 338 134	text=Miss sieben Tage lang morgens und abends je zweimal. Setz dich vorher fünf Minuten ruhig hin. lines=4
 32 415 265 68	text=Zweimal am Tag erinnern lines=2
 32 500 106 32	text=Morgens lines=1
@@ -57,7 +57,7 @@
 32 621 68 32	text=19:00 lines=1
 32 669 338 64	text=Miss morgens vor deinen Tabletten. lines=2
 76 757 294 110	text=Speichern fehlgeschlagen. Bitte erneut versuchen. lines=3
-132 90 138 20	text=Blutdruck-Woche lines=1
+113 87 177 27	text=Blutdruck-Woche lines=1
 # germanLight
 0 62 402 812	id=bpWeek.startSheet role=other
 16 152 370 15	role=staticText label=Erster Tag heading=True

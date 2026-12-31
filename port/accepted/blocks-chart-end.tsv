@@ -85,15 +85,15 @@
 16 732 370 30	role=staticText label=Auf Glas heading=True
 44 778 107 35	role=button label=Zeitraum value=Monat actionable=True
 16 845 238 29	id=blocks.end role=staticText label=Ende der Bausteinseite
-160 74 81 20	role=staticText label=Diagramm heading=True
+148 71 105 27	role=staticText label=Diagramm heading=True
 16 62 44 44	id=BackButton role=button label=Zurück actionable=True
 16 86 370 64	text=Zeitraum, abgetastet, mit Zielbereich lines=2
-43 167 8 15	text=T lines=1
-102 167 12 15	text=W lines=1
-165 167 11 15	text=M lines=1
-222 167 19 15	text=6M lines=1
-290 167 7 15	text=J lines=1
-344 167 22 15	text=Alle lines=1
+41 165 11 20	text=T lines=1
+100 165 17 20	text=W lines=1
+162 165 16 20	text=M lines=1
+219 165 26 20	text=6M lines=1
+289 165 10 20	text=J lines=1
+340 165 30 20	text=Alle lines=1
 32 223 49 29	text=bpm lines=1
 218 231 80 29	text=14. Nov. lines=1
 218 261 45 41	text=58 lines=1
@@ -108,7 +108,7 @@
 16 732 370 30	text=Auf Glas lines=1
 44 778 79 35	text=Monat lines=1
 16 845 238 29	text=Ende der Bausteinseite lines=1
-160 74 81 20	text=Diagramm lines=1
+148 71 105 27	text=Diagramm lines=1
 # germanLight
 0 0 402 874	id=blocks.ready role=other
 16 136 370 15	role=staticText label=Zeitraum, abgetastet, mit Zielbereich heading=True

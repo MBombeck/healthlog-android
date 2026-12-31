@@ -16,14 +16,14 @@
 32 201 338 30	id=settings.apiTokens.error role=staticText label=refused
 32 278 171 32	role=staticText label=Aktive Tokens heading=True
 32 335 338 32	id=settings.apiTokens.empty role=staticText label=Keine aktiven API-Tokens.
-155 74 91 20	role=staticText label=API-Tokens heading=True
+143 71 115 27	role=staticText label=API-Tokens heading=True
 16 62 44 44	id=BackButton role=button label=Zurück actionable=True
 342 62 44 44	id=settings.apiTokens.info role=button label=Info zu API-Tokens actionable=True
 32 144 298 32	text=Etwas ist schiefgelaufen lines=1
 32 201 338 30	text=refused lines=1
 32 278 171 32	text=Aktive Tokens lines=1
 32 335 338 32	text=Keine aktiven API-Tokens. lines=1
-155 74 91 20	text=API-Tokens lines=1
+143 71 115 27	text=API-Tokens lines=1
 # germanLight
 32 144 338 18	role=staticText label=Etwas ist schiefgelaufen heading=True
 32 186 338 15	id=settings.apiTokens.error role=staticText label=refused

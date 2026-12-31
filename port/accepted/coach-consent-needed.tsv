@@ -13,7 +13,7 @@
 16 144 370 153	role=staticText label=Coach über deinen Server heading=True
 16 313 370 223	role=staticText label=Der auf deinem Server konfigurierte Anbieter antwortet. Dafür verlassen deine Werte das Gerät. Stimme einmalig zu, um den Coach zu nutzen.
 16 789 370 77	id=coach.source.commit role=button label=Zustimmen und fortfahren actionable=True
-139 90 125 20	role=staticText label=Frag den Coach heading=True
+121 87 160 27	role=staticText label=Frag den Coach heading=True
 16 78 44 44	id=hl.sheet.close role=button label=Schließen actionable=True
 322 78 64 44	role=button label=Coach-Optionen actionable=True
 32 208 338 72	text=Coach über deinen Server lines=2
@@ -22,7 +22,7 @@
 98 793 149 35	text=Zustimmen lines=1
 254 793 50 35	text=und lines=1
 135 827 131 35	text=fortfahren lines=1
-139 90 125 20	text=Frag den Coach lines=1
+121 87 160 27	text=Frag den Coach lines=1
 # germanLight
 16 144 370 101	role=staticText label=Coach über deinen Server heading=True
 16 261 370 86	role=staticText label=Der auf deinem Server konfigurierte Anbieter antwortet. Dafür verlassen deine Werte das Gerät. Stimme einmalig zu, um den Coach zu nutzen.

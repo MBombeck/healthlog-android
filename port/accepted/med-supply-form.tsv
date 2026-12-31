@@ -256,7 +256,7 @@
 32 1124 121 32	role=staticText label=Verknüpft heading=True
 32 1176 338 101	id=related.row.medication role=button label=Medikament, Naproxen, 11. Mai 2026 actionable=True
 32 1293 338 101	id=related.row.encounter role=staticText label=Termin, Hausarzt, 3. Nov. 2026
-164 74 73 20	role=staticText label=Lisinopril heading=True
+155 71 91 27	role=staticText label=Lisinopril heading=True
 16 62 44 44	id=BackButton role=button label=Zurück actionable=True
 342 62 44 44	id=MedicationDetail.menu role=button label=Mehr actionable=True
 58 519 185 32	role=staticText label=Lisinopril, 10 mg
@@ -272,7 +272,7 @@
 40 1032 322 44	id=med.inventory.editor.firstuse role=button label=Als geöffnet markieren actionable=True
 40 1088 322 68	id=med.inventory.editor.usedup role=button label=Als aufgebraucht markieren actionable=True
 24 1188 354 48	id=med.inventory.editor.delete role=button label=Behälter löschen actionable=True
-123 465 156 20	role=staticText label=Bestand korrigieren heading=True
+101 462 199 27	role=staticText label=Bestand korrigieren heading=True
 24 453 44 44	id=hl.sheet.close role=button label=Abbrechen actionable=True
 334 453 44 44	id=hl.sheet.confirm role=button label=Speichern actionable=True
 32 -3310 119 35	text=Lisinopril lines=1
@@ -369,7 +369,7 @@
 32 1249 128 29	text=11. Mai 2026 lines=1
 32 1331 107 32	text=Hausarzt lines=1
 32 1366 131 29	text=3. Nov. 2026 lines=1
-164 74 73 20	text=Lisinopril lines=1
+155 71 91 27	text=Lisinopril lines=1
 58 519 185 32	text=Lisinopril, 10 mg lines=1
 40 583 95 30	text=Behälter lines=1
 88 621 77 35	text=Blister lines=1
@@ -381,7 +381,7 @@
 74 1038 278 32	text=Als geöffnet markieren lines=1
 74 1088 288 68	text=Als aufgebraucht markieren lines=2
 91 1195 219 35	text=Behälter löschen lines=1
-123 465 156 20	text=Bestand korrigieren lines=1
+101 462 199 27	text=Bestand korrigieren lines=1
 # germanLight
 88 -1477 73 20	role=staticText label=Lisinopril
 88 -1455 41 18	role=staticText label=10 mg

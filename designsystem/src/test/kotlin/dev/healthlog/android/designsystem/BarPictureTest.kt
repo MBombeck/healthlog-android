@@ -6,6 +6,9 @@ import android.graphics.Color as PixelColor
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.offset
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
@@ -91,6 +94,16 @@ class BarPictureTest(private val variant: CaptureVariant) : ScreenCapture(varian
     }
 
     private fun hex(colour: Int) = Integer.toHexString(colour)
+
+    /** Dashboard, Medications and More carry their title in the page. Its words scrolled through the clock. */
+    @Test
+    fun `under the status bar stands the page, on a page without a bar too`() {
+        capture("harness-status-bar") { HLNavigationPage(onBack = null) { HLPage { Box(Modifier.fillMaxWidth().height(2000.dp).offset(y = (-200).dp).background(Color.Red)) } } }
+        val picture = picture("harness-status-bar")
+        val page = HLSurface.primary.toArgb()
+        for (y in listOf(4.0, CaptureVariant.TOP_INSET / 2.0, CaptureVariant.TOP_INSET - 4.0)) assertEquals("at $y stands ${hex(picture.at(200.0, y))}", hex(page), hex(picture.at(200.0, y)))
+        assertEquals("the page itself is red", hex(Color.Red.toArgb()), hex(picture.at(200.0, 300.0)))
+    }
 
     /** The frame of the system's text field. */
     @Test

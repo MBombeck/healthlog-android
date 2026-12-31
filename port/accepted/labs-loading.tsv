@@ -7,11 +7,11 @@
 157 74 87 20	text=Lab results lines=1
 # germanLargestFont
 16 128 370 360	role=other label=Wird geladen
-155 74 91 20	role=staticText label=Laborwerte heading=True
+142 71 117 27	role=staticText label=Laborwerte heading=True
 16 62 44 44	id=BackButton role=button label=Zurück actionable=True
 298 62 44 44	id=labs.toolbar.more role=button label=Mehr actionable=True
 342 62 44 44	id=labs.toolbar.add role=button label=Wert hinzufügen actionable=True
-155 74 91 20	text=Laborwerte lines=1
+142 71 117 27	text=Laborwerte lines=1
 # germanLight
 16 128 370 360	role=other label=Wird geladen
 155 74 91 20	role=staticText label=Laborwerte heading=True

@@ -13,6 +13,7 @@ import dev.healthlog.android.repositories.OutboxKind
 import dev.healthlog.android.repositories.OutboxQueue
 import dev.healthlog.android.repositories.OutboxStore
 import dev.healthlog.android.repositories.PlainOutboxPayloads
+import dev.healthlog.android.repositories.recoverOrDegradeStore
 import dev.healthlog.android.repositories.runOnce
 import dev.healthlog.android.services.CredentialHostBinding
 import dev.healthlog.android.services.DocumentUploads
@@ -36,6 +37,9 @@ import dev.healthlog.android.util.absoluteString
 import dev.healthlog.android.util.queryItems
 import dev.healthlog.android.util.url
 import dev.healthlog.android.widgetshared.ExternalTakeLog
+import dev.healthlog.android.widgetshared.MedicationIntakeOutcome
+import dev.healthlog.android.widgetshared.ResolvedDose
+import dev.healthlog.android.widgetshared.ResolvedDoseLedger
 import java.io.File
 import java.time.Instant
 import java.util.concurrent.Executors
@@ -140,12 +144,12 @@ class AppContainerTest {
         """{"token":"bearer-$who","refreshToken":"refresh-$who","user":{"id":"user-$who","username":"user-$who","displayName":"Person $who"}}""",
     )
 
-    private fun container(keychain: InMemoryKeychain, browser: OidcAuthenticating? = null, files: File? = null) = AppContainer(
+    private fun container(keychain: InMemoryKeychain, browser: OidcAuthenticating? = null, files: File? = null, isOnline: Boolean = true, store: OutboxStore = rows) = AppContainer(
         environment = environment(server),
         keychain = keychain,
         defaults = defaults,
-        networkPathMonitor = { onUpdate -> onUpdate(NetworkPath(true)) },
-        openOutboxStore = { rows },
+        networkPathMonitor = { onUpdate -> onUpdate(NetworkPath(isOnline)) },
+        openOutboxStore = { store },
         openCache = { shelf },
         webAuthenticationDriver = browser,
         filesDirectory = files,
@@ -259,6 +263,27 @@ class AppContainerTest {
         assertEquals(SyncAttention.FailedWrites(1), container.syncStateStore.attention(HLClock.now()))
         assertFalse(container.syncStateStore.showsDrainConfirmation)
         assertTrue("told by the shell", container.outboxReplay.alreadyTakenNotifier != null)
+    }
+
+    @Test
+    fun `a dose that lay in a broken file is told at the start, also without a network`() = onMain {
+        val files = folder.newFolder()
+        val slot = Instant.parse("2026-12-23T06:00:00Z")
+        val ledger = ResolvedDoseLedger(files.resolve(ResolvedDoseLedger.filename))
+        ledger.record(
+            ResolvedDose(
+                medicationId = "med-a", slotAt = slot, takenAt = HLClock.now(), source = "ANDROID", outcome = MedicationIntakeOutcome.taken,
+                origin = ResolvedDose.ownWriteOrigin, writeKey = "key-1", awaitsUpload = true,
+            ),
+        )
+        val file = context.getDatabasePath(OutboxStore.storeName).also { it.parentFile!!.mkdirs() }
+        file.writeBytes(ByteArray(8192) { 7 })
+        val store = OutboxStore.recoverOrDegradeStore(context, PlainOutboxPayloads())
+        val container = container(keychain(server), files = files, isOnline = false, store = store)
+        container.start()
+        waitUntil("the loss is told") { container.syncStateStore.showsFailedDrop }
+        assertEquals(SyncAttention.FailedWrites(1), container.syncStateStore.attention(HLClock.now()))
+        assertFalse(ledger.contains("med-a", slot))
     }
 
     @Test

@@ -18,14 +18,14 @@
 298 363 88 37	role=other label=0 %
 16 412 370 6	role=progressIndicator label=0 von 0 Punkten erreicht value=0.0
 16 132 370 161	id=hl.errorBanner role=other label=Fehler value=Das hat gerade nicht geklappt. Versuch es später noch einmal. actions=['Erneut versuchen']
-172 74 58 20	role=staticText label=Erfolge heading=True
+164 71 73 27	role=staticText label=Erfolge heading=True
 16 62 44 44	id=BackButton role=button label=Zurück actionable=True
 16 321 370 35	text=Fortschritt lines=1
 16 359 64 45	text=0/0 lines=1
 337 367 41 29	text=0 % lines=1
 72 140 302 93	text=Das hat gerade nicht geklappt. Versuch es später noch einmal. lines=3
 105 248 192 29	text=Erneut versuchen lines=1
-172 74 58 20	text=Erfolge lines=1
+164 71 73 27	text=Erfolge lines=1
 # germanLight
 16 206 370 20	role=staticText label=Fortschritt heading=True
 16 230 48 33	role=other label=0/0

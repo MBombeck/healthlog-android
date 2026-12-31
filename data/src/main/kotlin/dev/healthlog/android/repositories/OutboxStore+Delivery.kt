@@ -19,6 +19,24 @@ suspend fun OutboxStore.setLastError(note: String?, id: UUID) = operations.setLa
 /** What was lost: the kind and whose it was, nothing of what it held. */
 data class OutboxUnreadableDiscard(val kindRaw: String, val ownerUserID: String?)
 
+/** What became of a dose that is noted as waiting and has no row. */
+internal enum class OutboxGap {
+    /** It was sent, and the row went before the note. */
+    landed,
+
+    /** It lay in a file that broke. It was never sent. */
+    lost,
+
+    /** The rows cannot be read now. */
+    unknown,
+}
+
+/** The doses that lay in a broken file, [count] of them, are settled. The person hears of them like of rows nobody can open. */
+internal fun OutboxStore.noteLostDoses(count: Int, ownerUserID: String) {
+    repeat(count) { unreadableDiscards += OutboxUnreadableDiscard(OutboxKind.logMedicationIntake.rawValue, ownerUserID) }
+    lossMark?.delete()
+}
+
 /** Deletes a row nobody can open any more, and remembers it so the person hears of it. */
 internal suspend fun OutboxStore.discardUnreadable(row: OutboxOperation) {
     // A row the server has loses nothing.

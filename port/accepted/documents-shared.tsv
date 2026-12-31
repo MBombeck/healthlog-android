@@ -48,7 +48,7 @@
 32 551 338 241	id=documents.list.row role=button label=Bericht der Orthopädie mit Verlauf seit dem Frühjahr und Empfehlung zur Physiotherapie, scan-d4.pdf, 2. Okt. 2026, 180 KB actionable=True actions=['Löschen', 'Teilen']
 32 808 338 100	id=documents.list.row role=button label=scan-d6.pdf, 1. Mai 2024, 180 KB actionable=True actions=['Löschen', 'Teilen']
 16 854 370 44	id=documents.trash.link role=button label=Zuletzt gelöscht (2) actionable=True
-155 74 91 20	role=staticText label=Dokumente heading=True
+142 71 117 27	role=staticText label=Dokumente heading=True
 16 62 44 44	id=BackButton role=button label=Zurück actionable=True
 298 62 44 44	id=documents.toolbar.filter role=button label=Dokumente filtern actionable=True
 342 62 44 44	id=documents.toolbar.upload role=button label=Hochladen actionable=True
@@ -60,7 +60,7 @@
 32 331 286 70	id=documents.upload.waiting role=staticText label=Blatt 2.pdf
 326 344 44 44	role=button label=Entfernen actionable=True
 16 424 370 48	id=documents.upload.confirm role=button label=Hochladen actionable=True
-158 90 86 20	role=staticText label=Hochladen heading=True
+146 87 110 27	role=staticText label=Hochladen heading=True
 16 78 44 44	id=hl.sheet.close role=button label=Schließen actionable=True
 70 133 304 35	lines=1
 70 133 304 35	text=Suchen lines=1
@@ -72,13 +72,13 @@
 32 731 338 61	text=scan-d4.pdf, 2. Okt. 2026, 180 KB lines=2
 32 845 146 32	text=scan-d6.pdf lines=1
 32 879 203 29	text=1. Mai 2024, 180 KB lines=1
-155 74 91 20	text=Dokumente lines=1
+142 71 117 27	text=Dokumente lines=1
 16 144 338 41	text=Dokument hinzufügen lines=1
 16 189 161 32	text=.pdf, .jpg, .png lines=1
 32 282 149 32	text=Arztbrief.pdf lines=1
 32 368 123 32	text=Blatt 2.pdf lines=1
 150 431 141 35	text=Hochladen lines=1
-158 90 86 20	text=Hochladen lines=1
+146 87 110 27	text=Hochladen lines=1
 # germanLight
 0 0 402 874	id=documents.screen role=other
 0 0 402 874	id=documents.list role=other

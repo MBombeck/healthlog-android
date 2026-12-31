@@ -62,7 +62,7 @@
 32 1059 261 29	id=connection.guide role=button label=Einrichtungsanleitung actionable=True
 32 1099 338 77	id=connection.details.save role=button label=Zugangsdaten speichern actionable=True
 32 1193 338 93	role=staticText label=Deine Angaben werden verschlüsselt gespeichert und nie wieder angezeigt.
-172 74 58 20	role=staticText label=Garmin heading=True
+164 71 74 27	role=staticText label=Garmin heading=True
 16 62 44 44	id=BackButton role=button label=Zurück actionable=True
 32 144 79 32	text=Status lines=1
 70 188 120 29	text=Verbunden lines=1
@@ -85,7 +85,7 @@
 106 1103 190 35	text=Zugangsdaten lines=1
 136 1138 130 35	text=speichern lines=1
 32 1193 338 93	text=Deine Angaben werden verschlüsselt gespeichert und nie wieder angezeigt. lines=3
-172 74 58 20	text=Garmin lines=1
+164 71 74 27	text=Garmin lines=1
 # germanLight
 32 145 216 18	role=staticText label=Status heading=True
 272 144 98 22	role=other label=Verbunden

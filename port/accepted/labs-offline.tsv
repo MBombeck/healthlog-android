@@ -58,12 +58,12 @@
 16 607 370 30	role=staticText label=Schilddrüse heading=True
 32 653 338 130	id=labs.byType.item role=button label=TSH, 0,034 mIU/l, Unter Bereich, Unter Bereich actionable=True
 32 815 338 130	id=labs.byType.item role=button label=INR, 1,02, Im Bereich, Im Bereich actionable=True
-155 74 91 20	role=staticText label=Laborwerte heading=True
+142 71 117 27	role=staticText label=Laborwerte heading=True
 16 62 44 44	id=BackButton role=button label=Zurück actionable=True
 298 62 44 44	id=labs.toolbar.more role=button label=Mehr actionable=True
 342 62 44 44	id=labs.toolbar.add role=button label=Wert hinzufügen actionable=True
-80 141 57 15	text=Nach Typ lines=1
-250 141 86 15	text=Chronologisch lines=1
+71 138 76 20	text=Nach Typ lines=1
+236 138 114 20	text=Chronologisch lines=1
 16 192 370 30	text=Fettstoffwechsel lines=1
 32 238 195 32	text=LDL-Cholesterin lines=1
 32 272 233 29	text=6 Werte, 18. Nov. 2026 lines=1
@@ -83,7 +83,7 @@
 32 849 215 29	text=1 Wert, 18. Nov. 2026 lines=1
 32 882 59 32	text=1,02 lines=1
 61 916 113 29	text=Im Bereich lines=1
-155 74 91 20	text=Laborwerte lines=1
+142 71 117 27	text=Laborwerte lines=1
 # germanLight
 16 132 370 32	id=labs.screen.sortModeSwitch role=other
 16 132 370 32	role=other label=Laborwerte sortieren

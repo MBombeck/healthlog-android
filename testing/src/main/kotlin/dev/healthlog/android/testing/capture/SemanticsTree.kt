@@ -66,8 +66,9 @@ data class CapturedText(
 @Serializable
 data class Frame(val x: Double, val y: Double, val width: Double, val height: Double)
 
-/** Elements below merged [roots], without containers that say nothing. */
+/** Elements below merged [roots], without containers that say nothing. A list keeps a row it no longer shows for a while, and that one stands nowhere. */
 fun elements(roots: List<SemanticsNode>, density: Float): List<CapturedElement> = roots.flatMap { it.subtree() }
+    .filter { it.layoutInfo.isPlaced }
     .filterNot { it[SemanticsProperties.HideFromAccessibility] != null }
     .map { element(it, density) }
     .filter { it.id != null || it.label != null || it.value != null || it.actionable }

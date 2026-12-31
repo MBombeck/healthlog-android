@@ -46,6 +46,7 @@ import java.time.Instant
 import java.time.ZoneId
 import java.util.Locale
 import java.util.TimeZone
+import kotlin.concurrent.thread
 import kotlin.coroutines.CoroutineContext
 import kotlin.coroutines.EmptyCoroutineContext
 import kotlin.time.Duration
@@ -92,7 +93,7 @@ abstract class ScreenCapture(
     private var keyboard = 0
 
     @get:Rule
-    val rules: RuleChain = RuleChain.outerRule(Phone(variant, size)).around(compose).around(TestRule { test, _ -> Probed(test) })
+    val rules: RuleChain = RuleChain.outerRule { test, _ -> Watched(test) }.around(Phone(variant, size)).around(compose).around(TestRule { test, _ -> Probed(test) })
 
     /** Every address the screen opened in the browser. */
     protected val openedAddresses = mutableListOf<String>()
@@ -138,6 +139,21 @@ abstract class ScreenCapture(
         File(target.path.removeSuffix("png") + "json").writeText(json.encodeToString(CapturedScreen.serializer(), screen) + "\n")
         last = name to before
         return screen
+    }
+
+    /** Compose gives a page a minute to come to rest and then says only that it did not. Shortly before, this prints what every thread is doing. */
+    private class Watched(private val test: Statement) : Statement() {
+        override fun evaluate() {
+            val watch = thread(isDaemon = true) {
+                runCatching {
+                    repeat(3) {
+                        Thread.sleep(if (it == 0) 50_000 else 2_000)
+                        System.err.println(Thread.getAllStackTraces().entries.joinToString("\n\n", "still not at rest:\n") { (thread, stack) -> "$thread ${thread.state}\n    " + stack.joinToString("\n    ") })
+                    }
+                }
+            }
+            try { test.evaluate() } finally { watch.interrupt() }
+        }
     }
 
     /**

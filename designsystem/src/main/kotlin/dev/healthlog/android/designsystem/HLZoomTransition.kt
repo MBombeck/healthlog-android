@@ -73,7 +73,7 @@ fun Modifier.hlZoomSource(id: Any): Modifier = composed {
 fun HlZoomTransition(id: Any) {
     val host = LocalHLSheetHost.current ?: return
     val zooms = HLZoomTransitionRule.zooms(LocalAccessibilityReduceMotion.current)
-    remember(host) { if (zooms) host.source.place = TouchedSource.take(id) }
+    remember(host) { (if (zooms) TouchedSource.take(id) else null).also { host.source.place = it } }
 }
 
 // inlined: hlActionZoomNamespace, HLActionZoomSource, role: the actions of a header are marked with their role

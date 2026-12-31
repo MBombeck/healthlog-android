@@ -1,6 +1,6 @@
 # englishDark
 16 144 370 36	role=other label=You: How did I sleep?
-16 192 370 80	role=other label=Coach: You slept **7 h 10 min** on average over the last 30 days, a little more than in the month before.
+16 192 370 80	role=other label=Coach: You slept 7 h 10 min on average over the last 30 days, a little more than in the month before.
 28 277 60 22	id=sources.aiAssistant role=button label=Sources and method actionable=True
 16 303 370 209	id=coach.proposal role=other
 32 319 98 14	role=staticText label=A suggested plan
@@ -29,7 +29,7 @@
 145 90 112 20	text=Ask the coach lines=1
 # germanLargestFont
 16 144 370 51	role=other label=Du: Wie habe ich geschlafen?
-16 207 370 164	role=other label=Coach: You slept **7 h 10 min** on average over the last 30 days, a little more than in the month before.
+16 207 370 164	role=other label=Coach: You slept 7 h 10 min on average over the last 30 days, a little more than in the month before.
 28 374 105 37	id=sources.aiAssistant role=button label=Quellen und Methode actionable=True
 16 415 370 376	id=coach.proposal role=other
 32 431 250 29	role=staticText label=Vorschlag für einen Plan
@@ -58,7 +58,7 @@
 139 90 125 20	text=Frag den Coach lines=1
 # germanLight
 16 144 370 36	role=other label=Du: Wie habe ich geschlafen?
-16 192 370 80	role=other label=Coach: You slept **7 h 10 min** on average over the last 30 days, a little more than in the month before.
+16 192 370 80	role=other label=Coach: You slept 7 h 10 min on average over the last 30 days, a little more than in the month before.
 28 277 57 22	id=sources.aiAssistant role=button label=Quellen und Methode actionable=True
 16 303 370 209	id=coach.proposal role=other
 32 319 138 14	role=staticText label=Vorschlag für einen Plan
@@ -87,7 +87,7 @@
 139 90 125 20	text=Frag den Coach lines=1
 # koreanLight
 16 144 370 36	role=other label=나: How did I sleep?
-16 192 370 80	role=other label=코치: You slept **7 h 10 min** on average over the last 30 days, a little more than in the month before.
+16 192 370 80	role=other label=코치: You slept 7 h 10 min on average over the last 30 days, a little more than in the month before.
 28 277 36 26	id=sources.aiAssistant role=button label=출처 및 방법 actionable=True
 16 307 370 227	id=coach.proposal role=other
 32 323 48 18	role=staticText label=계획 제안

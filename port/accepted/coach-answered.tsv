@@ -1,6 +1,6 @@
 # englishDark
 16 144 370 36	role=other label=You: How did I sleep?
-16 192 370 80	role=other label=Coach: You slept **7 h 10 min** on average over the last 30 days, a little more than in the month before.
+16 192 370 80	role=other label=Coach: You slept 7 h 10 min on average over the last 30 days, a little more than in the month before.
 28 288 60 22	id=sources.aiAssistant role=button label=Sources and method actionable=True
 100 277 181 44	id=coach.trail.link role=button label=How this answer came about value=Expanded actionable=True
 29 325 166 22	role=other label=Sleep, last 30 days, n=28
@@ -26,7 +26,7 @@
 145 90 112 20	text=Ask the coach lines=1
 # germanLargestFont
 16 144 370 51	role=other label=Du: Wie habe ich geschlafen?
-16 207 370 164	role=other label=Coach: You slept **7 h 10 min** on average over the last 30 days, a little more than in the month before.
+16 207 370 164	role=other label=Coach: You slept 7 h 10 min on average over the last 30 days, a little more than in the month before.
 28 374 105 37	id=sources.aiAssistant role=button label=Quellen und Methode actionable=True
 28 411 335 44	id=coach.trail.link role=button label=So kam die Antwort zustande value=Ausgeklappt actionable=True
 29 459 319 37	role=other label=Schlaf, letzte 30 Tage, n=28
@@ -52,7 +52,7 @@
 139 90 125 20	text=Frag den Coach lines=1
 # germanLight
 16 144 370 36	role=other label=Du: Wie habe ich geschlafen?
-16 192 370 80	role=other label=Coach: You slept **7 h 10 min** on average over the last 30 days, a little more than in the month before.
+16 192 370 80	role=other label=Coach: You slept 7 h 10 min on average over the last 30 days, a little more than in the month before.
 28 288 57 22	id=sources.aiAssistant role=button label=Quellen und Methode actionable=True
 97 277 182 44	id=coach.trail.link role=button label=So kam die Antwort zustande value=Ausgeklappt actionable=True
 29 325 182 22	role=other label=Schlaf, letzte 30 Tage, n=28
@@ -78,7 +78,7 @@
 139 90 125 20	text=Frag den Coach lines=1
 # koreanLight
 16 144 370 36	role=other label=나: How did I sleep?
-16 192 370 80	role=other label=코치: You slept **7 h 10 min** on average over the last 30 days, a little more than in the month before.
+16 192 370 80	role=other label=코치: You slept 7 h 10 min on average over the last 30 days, a little more than in the month before.
 28 286 36 26	id=sources.aiAssistant role=button label=출처 및 방법 actionable=True
 76 277 117 44	id=coach.trail.link role=button label=이 답변이 나온 과정 value=펼침 actionable=True
 29 325 136 26	role=other label=수면, 최근 30일, n=28

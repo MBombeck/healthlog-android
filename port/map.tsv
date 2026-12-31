@@ -582,7 +582,7 @@ HealthLog/Models/Seizures/SeizureDTO.swift	e58fab327923ce45	1.8.0	core/src/main/
 HealthLog/Models/Seizures/SeizureVocabulary.swift	26f4f0b03e8d5fc3	1.8.0	core/src/main/kotlin/dev/healthlog/android/models/seizures/SeizureVocabulary.kt	ported	core		
 HealthLog/Models/Seizures/SeizureWriteBodies.swift	30a018478233b911	1.8.0	core/src/main/kotlin/dev/healthlog/android/models/seizures/SeizureWriteBodies.kt	ported	core		
 HealthLog/Models/ServerCapabilities.swift	77a7b1c9ee03ae4b	1.8.0	core/src/main/kotlin/dev/healthlog/android/models/ServerCapabilities.kt	ported			
-HealthLog/Models/ServerFeatureKeys.swift	aebee74525cd7570	1.8.0	core/src/main/kotlin/dev/healthlog/android/models/ServerFeatureKeys.kt	ported	core		
+HealthLog/Models/ServerFeatureKeys.swift	cf051a7f9bb4c7b7	1.8.0	core/src/main/kotlin/dev/healthlog/android/models/ServerFeatureKeys.kt	ported	core		
 HealthLog/Models/ServerFeatures.swift	71e4cc0fdad1b9c8	1.8.0	core/src/main/kotlin/dev/healthlog/android/models/ServerFeatures.kt	ported	core		
 HealthLog/Models/ServerMoodLevel+Unknown.swift	0a7cbbd35166d888	1.8.0	core/src/main/kotlin/dev/healthlog/android/models/ServerMoodLevel+Unknown.kt	ported	core		
 HealthLog/Models/SetupAnswers.swift	39b6e41ca0875255	1.8.0	core/src/main/kotlin/dev/healthlog/android/models/SetupAnswers.kt	ported	core		

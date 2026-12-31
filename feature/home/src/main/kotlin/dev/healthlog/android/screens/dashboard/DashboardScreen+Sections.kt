@@ -41,6 +41,7 @@ import dev.healthlog.android.designsystem.font
 import dev.healthlog.android.designsystem.foregroundStyle
 import dev.healthlog.android.designsystem.hlAnimation
 import dev.healthlog.android.designsystem.hlPressable
+import dev.healthlog.android.designsystem.hlScrollEntrance
 import dev.healthlog.android.designsystem.localizedString
 import dev.healthlog.android.models.ComprehensiveDigest
 import dev.healthlog.android.models.DashboardMetric
@@ -145,7 +146,7 @@ fun MetricsGrid(
                     shownKind = metric.kind,
                     offersRowPin = rowPinning,
                 ) {
-                    Button({ onTap(metric.kind) }, Modifier.fillMaxSize().testTag("dashboard.tile.${metric.kind.rawValue}"), style = hlPressable(HLPressableButtonStyle.Hover.lift)) {
+                    Button({ onTap(metric.kind) }, Modifier.fillMaxSize().hlScrollEntrance().testTag("dashboard.tile.${metric.kind.rawValue}"), style = hlPressable(HLPressableButtonStyle.Hover.lift)) {
                         DashboardTileRouter(
                             metric = metric,
                             dataState = context.states[metric.kind] ?: MetricDataState.Unknown,
@@ -167,6 +168,7 @@ fun MetricsGrid(
         HLAdaptiveGrid(minimumTileWidth = 1.dp, maximumColumns = closedRowColumns, modifier = modifier, maximumTileWidth = null, spacing = DashboardTileRow.ruleGap, content = tiles)
     }
 }
-// omitted: zoomNamespace, matchedNamespace, transitionPrefix, transitionID, allowsMotion: a tile opens on the tab of the insights, so nothing zooms between the two, and the tiles stand still while the page scrolls
+// omitted: zoomNamespace, matchedNamespace, transitionPrefix, transitionID: a tile opens on the tab of the insights, so nothing zooms between the two
+// inlined: allowsMotion: hlScrollEntrance
 // omitted: liveTodayStepsOverride: Health Connect hands its steps to the server; the page reads them there
 // omitted: hlSignpostFirstPaint: a mark for Instruments

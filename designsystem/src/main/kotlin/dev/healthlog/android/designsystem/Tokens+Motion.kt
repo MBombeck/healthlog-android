@@ -44,6 +44,13 @@ object HLOpacity {
  * replaces them, never a guess by eye. All of them stand here.
  */
 internal object UnmeasuredMotion {
+    /** The page of another tab, which comes up in place. */
+    fun tab(): FiniteAnimationSpec<Float> = tween(durationMillis = 160, easing = EaseOut)
+
+    /** A tile that scrolls in: from this size, and whole once it is this far clear of the tab bar. */
+    const val scrollEntranceScale = 0.96f
+    val scrollEntranceDistance: Dp = 40.dp
+
     /** A sheet that rises, settles or goes, and a full screen cover. In pixels. */
     fun sheet(): SpringSpec<Float> = swiftUISpring(response = 0.42, dampingFraction = 0.92, visibilityThreshold = 0.5f)
 

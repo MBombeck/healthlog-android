@@ -3,7 +3,11 @@ package dev.healthlog.android.designsystem
 import androidx.activity.BackEventCompat
 import androidx.activity.OnBackPressedDispatcher
 import androidx.activity.findViewTreeOnBackPressedDispatcherOwner
+||||||| 9a56aa2f
+import android.graphics.Canvas
+import android.view.View
 import androidx.compose.foundation.ScrollState
+import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxSize
@@ -11,20 +15,28 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.layout.boundsInRoot
+import androidx.compose.ui.layout.findRootCoordinates
 import androidx.compose.ui.layout.positionInRoot
 import androidx.compose.ui.platform.ViewRootForTest
+||||||| 9a56aa2f
+import androidx.compose.ui.platform.LocalConfiguration
+import androidx.compose.ui.platform.LocalView
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.test.junit4.ComposeContentTestRule
 import androidx.compose.ui.test.onAllNodesWithTag
 import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.unit.dp
+import androidx.core.graphics.alpha
+import androidx.core.graphics.createBitmap
 import dev.healthlog.android.testing.capture.CaptureVariant
 import dev.healthlog.android.testing.capture.ScreenCapture
 import kotlin.math.abs
@@ -399,6 +411,51 @@ class MotionTraceTest(private val variant: CaptureVariant) : ScreenCapture(varia
                 val held = record(12) { y("content") }
                 assertTrue("it stays under the finger: $held", held.all { abs(it - held.first()) < 1f })
                 letGoAtRest("page")
+            }
+        }
+    }
+
+    // MARK: Tabs and tiles
+
+    @Test
+    fun `the page of another tab comes up in place, the first one is simply there`() {
+        var tab by mutableStateOf("a")
+        lateinit var view: View
+        capture("motion-tab", before = {
+            fun ink() = createBitmap(view.width, view.height).also { view.draw(Canvas(it)) }.getPixel(view.width / 2, view.height / 2).alpha
+            assertEquals(255, ink())
+            frameByFrame {
+                runOnUiThread { tab = "b" }
+                val shown = record(20) { ink() }
+                assertTrue("it begins faint and only grows: $shown", shown.min() < 60 && shown.dropWhile { it > 60 }.zipWithNext().all { (a, b) -> b >= a })
+                assertEquals(255, shown.last())
+            }
+        }) {
+            view = LocalView.current
+            TabPages(listOf("a", "b"), tab) { Box(Modifier.fillMaxSize().background(Color.Black)) }
+        }
+    }
+
+    @Test
+    fun `a tile comes up as it scrolls in, and stands once it is clear of the bar`() {
+        val scroll = ScrollState(0)
+        capture("motion-tile", before = {
+            val tile = coordinates("tile")
+            val window = tile.findRootCoordinates().size.height
+            val sizes = (0..400 step 20).map { by ->
+                runOnUiThread { scroll.dispatchRawDelta(by * pixelsPerDp - scroll.value) }
+                waitForIdle()
+                (window - tile.positionInRoot().y) / pixelsPerDp to tile.scale()
+            }
+            assertTrue("$sizes", sizes.filter { it.first <= 0 }.all { it.second < 0.965f })
+            assertTrue("$sizes", sizes.filter { it.first > UnmeasuredMotion.scrollEntranceDistance.value + 2 }.let { clear -> clear.isNotEmpty() && clear.all { it.second == 1f } })
+            assertTrue("it grows with the finger: $sizes", sizes.zipWithNext().all { (a, b) -> b.second >= a.second })
+        }) {
+            val height = LocalConfiguration.current.screenHeightDp.dp
+            Column(Modifier.fillMaxSize().verticalScroll(scroll)) {
+                Box(Modifier.size(100.dp, height + 60.dp))
+                Box(Modifier.hlScrollEntrance().testTag("tile").size(200.dp, 100.dp))
+                Box(Modifier.size(100.dp, height))
             }
         }
     }

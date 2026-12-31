@@ -13,9 +13,10 @@ class NextDoseGuardTests {
     /** The rule, the engine, and the plan of the alarms, which leaves out every settled dose. */
     private val mayAskThePlan = setOf("MedicationNextDose.kt", "MedicationRecurrenceEngine.kt", "MedicationReminderClock+Plan.kt", "DoseAlarmPlan.kt")
 
-    /** The rule and what grades by the date. The last two get the medication after [MedicationNextDose.settling]. */
+    /** The rule and what grades by the date. The last three get the medication after [MedicationNextDose.settling]. */
     private val mayReadTheDate = setOf(
         "MedicationNextDose.kt", "MedicationsStore+NextDose.kt", "MedicationRecurrenceEngine.kt", "MedicationWindowStatus.kt", "MedicationHeroNextDose.kt",
+        "MedicationsStore+TapDose.kt",
     )
 
     private val sources: List<Pair<String, String>> by lazy {

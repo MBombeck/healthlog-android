@@ -203,7 +203,6 @@ HealthLog/Services/APIClient.swift	2fe459b050224ff5	b1679ea257092574	changed sin
 HealthLog/Services/APIRequest.swift	d0963f42bd2fc35a	768327e20269d3ac	changed since iOS 1.8.0, reference is iOS 1.8.0 (ported)
 HealthLog/Services/AuthService+RefreshDeviceID.swift	c582fe1768865caa	8c5c988313c6a886	ported without /api/auth/refresh; transfer them, write '// omitted: name: reason', or '// inlined: name: where' for a name whose body is here
 HealthLog/Services/CriticalMedAlarmRouting.swift	c6f7af6577237209	ab9e19969f8a1bdf	changed since iOS 1.8.0, reference is iOS 1.8.0 (adapter)
-HealthLog/Services/CriticalMedAlarmService.swift	6a8397e0618adbdb	ac573b27f1449b08	changed since iOS 1.8.0, reference is iOS 1.8.0 (adapter)
 HealthLog/Services/DoctorReportService.swift	a8a53b4b59c2f00d	f3e6e8dca82f1252	changed since iOS 1.8.0, reference is iOS 1.8.0 (ported)
 HealthLog/Services/PDF/ReportLocale+Language.swift	5d69980c58f7fdfa	45ef37cc1d0a2103	changed since iOS 1.8.0, reference is iOS 1.8.0 (ported)
 HealthLog/Stores/AllergiesStore.swift	89251983b5c23716	75bea0471d697d49	changed since iOS 1.8.0, reference is iOS 1.8.0 (ported)

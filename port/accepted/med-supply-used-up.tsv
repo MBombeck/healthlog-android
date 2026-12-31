@@ -107,7 +107,7 @@
 16 613 370 269	id=medications.detail.inventory role=other
 32 621 338 134	id=medications.detail.inventory.item.tube-1 role=button label=In Gebrauch actionable=True
 32 771 338 103	id=medications.detail.inventory.item.tube-2 role=button label=Aufgebraucht actionable=True
-162 74 77 20	role=staticText label=Zinksalbe heading=True
+152 71 98 27	role=staticText label=Zinksalbe heading=True
 16 62 44 44	id=BackButton role=button label=Zurück actionable=True
 342 62 44 44	id=MedicationDetail.menu role=button label=Mehr actionable=True
 58 519 281 32	role=staticText label=Zinksalbe, 1 Anwendung
@@ -119,7 +119,7 @@
 40 827 322 44	id=med.inventory.editor.firstuse role=button label=Als geöffnet markieren actionable=True
 40 883 322 68	id=med.inventory.editor.notusedup role=button label=Als nicht aufgebraucht markieren actionable=True
 24 984 354 48	id=med.inventory.editor.delete role=button label=Behälter löschen actionable=True
-123 465 156 20	role=staticText label=Bestand korrigieren heading=True
+101 462 199 27	role=staticText label=Bestand korrigieren heading=True
 24 453 44 44	id=hl.sheet.close role=button label=Abbrechen actionable=True
 334 453 44 44	id=hl.sheet.confirm role=button label=Speichern actionable=True
 32 -936 127 35	text=Zinksalbe lines=1
@@ -160,7 +160,7 @@
 32 726 130 29	text=In Gebrauch lines=1
 32 809 106 32	text=Sonstige lines=1
 32 845 147 29	text=Aufgebraucht lines=1
-162 74 77 20	text=Zinksalbe lines=1
+152 71 98 27	text=Zinksalbe lines=1
 58 519 281 32	text=Zinksalbe, 1 Anwendung lines=1
 40 583 95 30	text=Behälter lines=1
 84 622 109 35	text=Sonstige lines=1
@@ -169,7 +169,7 @@
 74 833 278 32	text=Als geöffnet markieren lines=1
 74 883 288 68	text=Als nicht aufgebraucht markieren lines=2
 91 990 219 35	text=Behälter löschen lines=1
-123 465 156 20	text=Bestand korrigieren lines=1
+101 462 199 27	text=Bestand korrigieren lines=1
 # germanLight
 88 -131 77 20	role=staticText label=Zinksalbe
 88 -109 93 18	role=staticText label=1 Anwendung

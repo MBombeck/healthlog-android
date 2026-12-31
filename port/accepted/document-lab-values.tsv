@@ -2,50 +2,50 @@
 0 0 402 874	id=documents.detail role=other
 16 128 370 420	id=documents.detail.preview.pdf role=other label=Document preview
 32 580 338 48	id=documents.detail.readLabValues role=button label=Read values without AI actionable=True
-32 636 338 46	role=staticText label=Reads the table rows from the text this server already read, with no AI and nothing sent anywhere. Check each value before you save it.
-32 690 293 14	id=documents.detail.labValuesMessage role=staticText label=The values could not be read. Please try again later.
-32 713 338 58	id=documents.detail.extractIncomplete role=staticText label=Part of the document was not read in full, so some values may be missing. Check them against the document.
-16 811 370 20	role=staticText label=Details heading=True
-32 855 24 14	role=staticText label=Title
-44 885 314 20	id=documents.detail.title role=textField label=Title value=Laborbericht actionable=True
-32 929 338 44	id=documents.detail.kind role=other
-32 942 35 18	role=staticText label=Type
-278 941 92 20	role=button label=Type value=Lab result actionable=True
-32 985 338 34	id=documents.detail.date role=other
-32 993 107 18	role=staticText label=Document date
-245 985 125 34	role=button label=Nov 18, 2026 actionable=True
-32 1031 137 14	id=documents.detail.scheduledReport role=staticText label=Scheduled doctor report
-32 1058 160 14	role=staticText label=Added Nov 18, 2026, 180 KB
-32 1120 338 18	role=staticText label=Linked conditions heading=True
-32 1162 338 44	id=documents.detail.linkCondition role=button label=Link actionable=True
-32 1246 338 44	id=visits.suggestion role=other
-32 1259 107 18	role=staticText label=Belongs to visit
-312 1258 58 20	role=button label=Belongs to visit value=None actionable=True
+32 632 338 46	role=staticText label=Reads the table rows from the text this server already read, with no AI and nothing sent anywhere. Check each value before you save it.
+32 686 293 14	id=documents.detail.labValuesMessage role=staticText label=The values could not be read. Please try again later.
+32 709 338 58	id=documents.detail.extractIncomplete role=staticText label=Part of the document was not read in full, so some values may be missing. Check them against the document.
+16 807 370 20	role=staticText label=Details heading=True
+32 851 24 14	role=staticText label=Title
+44 881 314 20	id=documents.detail.title role=textField label=Title value=Laborbericht actionable=True
+32 925 338 44	id=documents.detail.kind role=other
+32 938 35 18	role=staticText label=Type
+278 937 92 20	role=button label=Type value=Lab result actionable=True
+32 981 338 34	id=documents.detail.date role=other
+32 989 107 18	role=staticText label=Document date
+245 981 125 34	role=button label=Nov 18, 2026 actionable=True
+32 1027 137 14	id=documents.detail.scheduledReport role=staticText label=Scheduled doctor report
+32 1054 160 14	role=staticText label=Added Nov 18, 2026, 180 KB
+32 1116 338 18	role=staticText label=Linked conditions heading=True
+32 1158 338 44	id=documents.detail.linkCondition role=button label=Link actionable=True
+32 1242 338 44	id=visits.suggestion role=other
+32 1255 107 18	role=staticText label=Belongs to visit
+312 1254 58 20	role=button label=Belongs to visit value=None actionable=True
 150 74 102 20	role=staticText label=Laborbericht heading=True
 16 62 44 44	id=BackButton role=button label=Back actionable=True
 342 62 44 44	id=documents.detail.menu role=button label=More actionable=True
 126 594 180 20	text=Read values without AI lines=1
-32 636 338 46	text=Reads the table rows from the text this server already read, with no AI and nothing sent anywhere. Check each value before you save it. lines=3
-32 690 293 14	text=The values could not be read. Please try again later. lines=1
-32 713 338 58	text=Part of the document was not read in full, so some values may be missing. Check them against the document. lines=3
-16 811 370 20	text=Details lines=1
-32 855 24 14	text=Title lines=1
-44 885 314 20	text=Laborbericht lines=1
-32 942 35 18	text=Type lines=1
-278 941 76 20	text=Lab result lines=1
-32 993 107 18	text=Document date lines=1
-257 992 101 20	text=Nov 18, 2026 lines=1
-32 1031 137 14	text=Scheduled doctor report lines=1
-32 1058 160 14	text=Added Nov 18, 2026, 180 KB lines=1
-32 1120 338 18	text=Linked conditions lines=1
-70 1175 29 18	text=Link lines=1
-32 1259 107 18	text=Belongs to visit lines=1
-312 1258 42 20	text=None lines=1
+32 632 338 46	text=Reads the table rows from the text this server already read, with no AI and nothing sent anywhere. Check each value before you save it. lines=3
+32 686 293 14	text=The values could not be read. Please try again later. lines=1
+32 709 338 58	text=Part of the document was not read in full, so some values may be missing. Check them against the document. lines=3
+16 807 370 20	text=Details lines=1
+32 851 24 14	text=Title lines=1
+44 881 314 20	text=Laborbericht lines=1
+32 938 35 18	text=Type lines=1
+278 937 76 20	text=Lab result lines=1
+32 989 107 18	text=Document date lines=1
+257 988 101 20	text=Nov 18, 2026 lines=1
+32 1027 137 14	text=Scheduled doctor report lines=1
+32 1054 160 14	text=Added Nov 18, 2026, 180 KB lines=1
+32 1116 338 18	text=Linked conditions lines=1
+70 1171 29 18	text=Link lines=1
+32 1255 107 18	text=Belongs to visit lines=1
+312 1254 42 20	text=None lines=1
 150 74 102 20	text=Laborbericht lines=1
 # germanLargestFont
 0 0 402 874	id=documents.detail role=other
-16 47 370 420	id=documents.detail.preview.pdf role=other label=Dokumentvorschau
-32 499 338 77	id=documents.detail.readLabValues role=button label=Werte ohne KI auslesen actionable=True
+16 51 370 420	id=documents.detail.preview.pdf role=other label=Dokumentvorschau
+32 503 338 77	id=documents.detail.readLabValues role=button label=Werte ohne KI auslesen actionable=True
 32 585 338 189	role=staticText label=Liest die Tabellenzeilen aus dem Text, den dieser Server schon gelesen hat, ohne KI und ohne dass etwas den Server verlässt. Prüfe jeden Wert, bevor du ihn speicherst.
 32 781 338 93	id=documents.detail.labValuesMessage role=staticText label=Die Werte konnten nicht ausgelesen werden. Versuch es später noch einmal.
 32 882 338 176	id=documents.detail.extractIncomplete role=staticText label=Ein Teil des Dokuments wurde nicht vollständig gelesen, deshalb können Werte fehlen. Vergleich sie mit dem Dokument.
@@ -68,11 +68,11 @@
 150 74 102 20	role=staticText label=Laborbericht heading=True
 16 62 44 44	id=BackButton role=button label=Zurück actionable=True
 342 62 44 44	id=documents.detail.menu role=button label=Mehr actionable=True
-48 503 306 69	text=Werte ohne KI auslesen
-108 503 79 35	text=Werte lines=1
-194 503 66 35	text=ohne lines=1
-267 503 27 35	text=KI lines=1
-143 538 117 35	text=auslesen lines=1
+48 507 306 69	text=Werte ohne KI auslesen
+108 507 79 35	text=Werte lines=1
+194 507 66 35	text=ohne lines=1
+267 507 27 35	text=KI lines=1
+143 542 117 35	text=auslesen lines=1
 32 585 338 189	text=Liest die Tabellenzeilen aus dem Text, den dieser Server schon gelesen hat, ohne KI und ohne dass etwas den Server verlässt. Prüfe jeden Wert, bevor du ihn speicherst. lines=6
 32 781 338 93	text=Die Werte konnten nicht ausgelesen werden. Versuch es später noch einmal. lines=3
 32 882 338 176	text=Ein Teil des Dokuments wurde nicht vollständig gelesen, deshalb können Werte fehlen. Vergleich sie mit dem Dokument. lines=5
@@ -94,87 +94,87 @@
 0 0 402 874	id=documents.detail role=other
 16 128 370 420	id=documents.detail.preview.pdf role=other label=Dokumentvorschau
 32 580 338 48	id=documents.detail.readLabValues role=button label=Werte ohne KI auslesen actionable=True
-32 636 338 46	role=staticText label=Liest die Tabellenzeilen aus dem Text, den dieser Server schon gelesen hat, ohne KI und ohne dass etwas den Server verlässt. Prüfe jeden Wert, bevor du ihn speicherst.
-32 690 338 30	id=documents.detail.labValuesMessage role=staticText label=Die Werte konnten nicht ausgelesen werden. Versuch es später noch einmal.
-32 729 338 58	id=documents.detail.extractIncomplete role=staticText label=Ein Teil des Dokuments wurde nicht vollständig gelesen, deshalb können Werte fehlen. Vergleich sie mit dem Dokument.
-16 827 370 20	role=staticText label=Details heading=True
-32 871 24 14	role=staticText label=Titel
-44 901 314 20	id=documents.detail.title role=textField label=Titel value=Laborbericht actionable=True
-32 945 338 44	id=documents.detail.kind role=other
-32 958 26 18	role=staticText label=Typ
-255 957 115 20	role=button label=Typ value=Laborbefund actionable=True
-32 1001 338 34	id=documents.detail.date role=other
-32 1009 116 18	role=staticText label=Dokumentdatum
-241 1001 129 34	role=button label=18. Nov. 2026 actionable=True
-32 1047 121 14	id=documents.detail.scheduledReport role=staticText label=Geplanter Arztbericht
-32 1074 217 14	role=staticText label=Hinzugefügt am 18. Nov. 2026, 180 KB
-32 1136 338 18	role=staticText label=Verknüpfte Erkrankungen heading=True
-32 1178 338 44	id=documents.detail.linkCondition role=button label=Verknüpfen actionable=True
-32 1262 338 44	id=visits.suggestion role=other
-32 1275 122 18	role=staticText label=Gehört zu Termin
-305 1274 65 20	role=button label=Gehört zu Termin value=Keiner actionable=True
+32 632 338 46	role=staticText label=Liest die Tabellenzeilen aus dem Text, den dieser Server schon gelesen hat, ohne KI und ohne dass etwas den Server verlässt. Prüfe jeden Wert, bevor du ihn speicherst.
+32 686 338 30	id=documents.detail.labValuesMessage role=staticText label=Die Werte konnten nicht ausgelesen werden. Versuch es später noch einmal.
+32 725 338 58	id=documents.detail.extractIncomplete role=staticText label=Ein Teil des Dokuments wurde nicht vollständig gelesen, deshalb können Werte fehlen. Vergleich sie mit dem Dokument.
+16 823 370 20	role=staticText label=Details heading=True
+32 867 24 14	role=staticText label=Titel
+44 897 314 20	id=documents.detail.title role=textField label=Titel value=Laborbericht actionable=True
+32 941 338 44	id=documents.detail.kind role=other
+32 954 26 18	role=staticText label=Typ
+255 953 115 20	role=button label=Typ value=Laborbefund actionable=True
+32 997 338 34	id=documents.detail.date role=other
+32 1005 116 18	role=staticText label=Dokumentdatum
+241 997 129 34	role=button label=18. Nov. 2026 actionable=True
+32 1043 121 14	id=documents.detail.scheduledReport role=staticText label=Geplanter Arztbericht
+32 1070 217 14	role=staticText label=Hinzugefügt am 18. Nov. 2026, 180 KB
+32 1132 338 18	role=staticText label=Verknüpfte Erkrankungen heading=True
+32 1174 338 44	id=documents.detail.linkCondition role=button label=Verknüpfen actionable=True
+32 1258 338 44	id=visits.suggestion role=other
+32 1271 122 18	role=staticText label=Gehört zu Termin
+305 1270 65 20	role=button label=Gehört zu Termin value=Keiner actionable=True
 150 74 102 20	role=staticText label=Laborbericht heading=True
 16 62 44 44	id=BackButton role=button label=Zurück actionable=True
 342 62 44 44	id=documents.detail.menu role=button label=Mehr actionable=True
 122 594 186 20	text=Werte ohne KI auslesen lines=1
-32 636 338 46	text=Liest die Tabellenzeilen aus dem Text, den dieser Server schon gelesen hat, ohne KI und ohne dass etwas den Server verlässt. Prüfe jeden Wert, bevor du ihn speicherst. lines=3
-32 690 338 30	text=Die Werte konnten nicht ausgelesen werden. Versuch es später noch einmal. lines=2
-32 729 338 58	text=Ein Teil des Dokuments wurde nicht vollständig gelesen, deshalb können Werte fehlen. Vergleich sie mit dem Dokument. lines=3
-16 827 370 20	text=Details lines=1
-32 871 24 14	text=Titel lines=1
-44 901 314 20	text=Laborbericht lines=1
-32 958 26 18	text=Typ lines=1
-255 957 99 20	text=Laborbefund lines=1
-32 1009 116 18	text=Dokumentdatum lines=1
-253 1008 105 20	text=18. Nov. 2026 lines=1
-32 1047 121 14	text=Geplanter Arztbericht lines=1
-32 1074 217 14	text=Hinzugefügt am 18. Nov. 2026, 180 KB lines=1
-32 1136 338 18	text=Verknüpfte Erkrankungen lines=1
-70 1191 82 18	text=Verknüpfen lines=1
-32 1275 122 18	text=Gehört zu Termin lines=1
-305 1274 49 20	text=Keiner lines=1
+32 632 338 46	text=Liest die Tabellenzeilen aus dem Text, den dieser Server schon gelesen hat, ohne KI und ohne dass etwas den Server verlässt. Prüfe jeden Wert, bevor du ihn speicherst. lines=3
+32 686 338 30	text=Die Werte konnten nicht ausgelesen werden. Versuch es später noch einmal. lines=2
+32 725 338 58	text=Ein Teil des Dokuments wurde nicht vollständig gelesen, deshalb können Werte fehlen. Vergleich sie mit dem Dokument. lines=3
+16 823 370 20	text=Details lines=1
+32 867 24 14	text=Titel lines=1
+44 897 314 20	text=Laborbericht lines=1
+32 954 26 18	text=Typ lines=1
+255 953 99 20	text=Laborbefund lines=1
+32 1005 116 18	text=Dokumentdatum lines=1
+253 1004 105 20	text=18. Nov. 2026 lines=1
+32 1043 121 14	text=Geplanter Arztbericht lines=1
+32 1070 217 14	text=Hinzugefügt am 18. Nov. 2026, 180 KB lines=1
+32 1132 338 18	text=Verknüpfte Erkrankungen lines=1
+70 1187 82 18	text=Verknüpfen lines=1
+32 1271 122 18	text=Gehört zu Termin lines=1
+305 1270 49 20	text=Keiner lines=1
 150 74 102 20	text=Laborbericht lines=1
 # koreanLight
 0 0 402 874	id=documents.detail role=other
 16 128 370 420	id=documents.detail.preview.pdf role=other label=문서 미리보기
 32 580 338 48	id=documents.detail.readLabValues role=button label=AI 없이 수치 읽기 actionable=True
-32 636 338 50	role=staticText label=이 서버가 이미 읽은 텍스트에서 표의 행을 읽어요. AI를 쓰지 않고 아무것도 밖으로 보내지 않아요. 저장하기 전에 값을 하나씩 확인하세요.
-32 694 251 18	id=documents.detail.labValuesMessage role=staticText label=수치를 읽지 못했어요. 나중에 다시 시도해 주세요.
-32 720 338 42	id=documents.detail.extractIncomplete role=staticText label=문서의 일부를 끝까지 읽지 못해 일부 값이 빠져 있을 수 있어요. 문서와 대조해 확인해 주세요.
-16 802 370 25	role=staticText label=세부 정보 heading=True
-32 851 23 18	role=staticText label=제목
-44 885 314 20	id=documents.detail.title role=textField label=제목 value=Laborbericht actionable=True
-32 929 338 44	id=documents.detail.kind role=other
-32 940 28 22	role=staticText label=종류
-287 939 83 25	role=button label=종류 value=검사 결과 actionable=True
-32 985 338 34	id=documents.detail.date role=other
-32 991 59 22	role=staticText label=문서 날짜
-221 985 149 34	role=button label=2026년 11월 18일 actionable=True
-32 1031 108 18	id=documents.detail.scheduledReport role=staticText label=예약된 진료용 리포트
-32 1061 167 18	role=staticText label=추가: 2026년 11월 18일, 180 KB
-32 1127 338 22	role=staticText label=연결된 질환 heading=True
-32 1173 338 44	id=documents.detail.linkCondition role=button label=연결 actionable=True
-32 1257 338 44	id=visits.suggestion role=other
-32 1268 59 22	role=staticText label=관련 진료
-322 1267 48 25	role=button label=관련 진료 value=없음 actionable=True
+32 632 338 50	role=staticText label=이 서버가 이미 읽은 텍스트에서 표의 행을 읽어요. AI를 쓰지 않고 아무것도 밖으로 보내지 않아요. 저장하기 전에 값을 하나씩 확인하세요.
+32 690 251 18	id=documents.detail.labValuesMessage role=staticText label=수치를 읽지 못했어요. 나중에 다시 시도해 주세요.
+32 716 338 42	id=documents.detail.extractIncomplete role=staticText label=문서의 일부를 끝까지 읽지 못해 일부 값이 빠져 있을 수 있어요. 문서와 대조해 확인해 주세요.
+16 798 370 25	role=staticText label=세부 정보 heading=True
+32 847 23 18	role=staticText label=제목
+44 881 314 20	id=documents.detail.title role=textField label=제목 value=Laborbericht actionable=True
+32 925 338 44	id=documents.detail.kind role=other
+32 936 28 22	role=staticText label=종류
+287 935 83 25	role=button label=종류 value=검사 결과 actionable=True
+32 981 338 34	id=documents.detail.date role=other
+32 987 59 22	role=staticText label=문서 날짜
+221 981 149 34	role=button label=2026년 11월 18일 actionable=True
+32 1027 108 18	id=documents.detail.scheduledReport role=staticText label=예약된 진료용 리포트
+32 1057 167 18	role=staticText label=추가: 2026년 11월 18일, 180 KB
+32 1123 338 22	role=staticText label=연결된 질환 heading=True
+32 1169 338 44	id=documents.detail.linkCondition role=button label=연결 actionable=True
+32 1253 338 44	id=visits.suggestion role=other
+32 1264 59 22	role=staticText label=관련 진료
+322 1263 48 25	role=button label=관련 진료 value=없음 actionable=True
 150 74 102 20	role=staticText label=Laborbericht heading=True
 16 62 44 44	id=BackButton role=button label=뒤로 actionable=True
 342 62 44 44	id=documents.detail.menu role=button label=더 보기 actionable=True
 154 592 123 25	text=AI 없이 수치 읽기 lines=1
-32 636 338 50	text=이 서버가 이미 읽은 텍스트에서 표의 행을 읽어요. AI를 쓰지 않고 아무것도 밖으로 보내지 않아요. 저장하기 전에 값을 하나씩 확인하세요. lines=3
-32 694 251 18	text=수치를 읽지 못했어요. 나중에 다시 시도해 주세요. lines=1
-32 720 338 42	text=문서의 일부를 끝까지 읽지 못해 일부 값이 빠져 있을 수 있어요. 문서와 대조해 확인해 주세요. lines=2
-16 802 370 25	text=세부 정보 lines=1
-32 851 23 18	text=제목 lines=1
-44 885 314 20	text=Laborbericht lines=1
-32 940 28 22	text=종류 lines=1
-287 939 67 25	text=검사 결과 lines=1
-32 991 59 22	text=문서 날짜 lines=1
-233 990 125 25	text=2026년 11월 18일 lines=1
-32 1031 108 18	text=예약된 진료용 리포트 lines=1
-32 1061 167 18	text=추가: 2026년 11월 18일, 180 KB lines=1
-32 1127 338 22	text=연결된 질환 lines=1
-70 1184 28 22	text=연결 lines=1
-32 1268 59 22	text=관련 진료 lines=1
-322 1267 32 25	text=없음 lines=1
+32 632 338 50	text=이 서버가 이미 읽은 텍스트에서 표의 행을 읽어요. AI를 쓰지 않고 아무것도 밖으로 보내지 않아요. 저장하기 전에 값을 하나씩 확인하세요. lines=3
+32 690 251 18	text=수치를 읽지 못했어요. 나중에 다시 시도해 주세요. lines=1
+32 716 338 42	text=문서의 일부를 끝까지 읽지 못해 일부 값이 빠져 있을 수 있어요. 문서와 대조해 확인해 주세요. lines=2
+16 798 370 25	text=세부 정보 lines=1
+32 847 23 18	text=제목 lines=1
+44 881 314 20	text=Laborbericht lines=1
+32 936 28 22	text=종류 lines=1
+287 935 67 25	text=검사 결과 lines=1
+32 987 59 22	text=문서 날짜 lines=1
+233 986 125 25	text=2026년 11월 18일 lines=1
+32 1027 108 18	text=예약된 진료용 리포트 lines=1
+32 1057 167 18	text=추가: 2026년 11월 18일, 180 KB lines=1
+32 1123 338 22	text=연결된 질환 lines=1
+70 1180 28 22	text=연결 lines=1
+32 1264 59 22	text=관련 진료 lines=1
+322 1263 32 25	text=없음 lines=1
 150 74 102 20	text=Laborbericht lines=1

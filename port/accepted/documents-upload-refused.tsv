@@ -65,10 +65,10 @@
 16 78 44 44	id=hl.sheet.close role=button label=Schließen actionable=True
 70 133 304 35	lines=1
 70 133 304 35	text=Suchen lines=1
-32 233 152 32	text=Laborbericht lines=1
-32 268 338 61	text=scan-d5.pdf, 18. Nov. 2026, 180 KB lines=2
-32 410 147 32	text=Befund Knie lines=1
-32 444 338 61	text=scan-d1.pdf, 12. Nov. 2026, 180 KB lines=2
+32 262 152 32	text=Laborbericht lines=1
+32 297 338 61	text=scan-d5.pdf, 18. Nov. 2026, 180 KB lines=2
+32 440 147 32	text=Befund Knie lines=1
+32 474 338 61	text=scan-d1.pdf, 12. Nov. 2026, 180 KB lines=2
 32 589 338 140	text=Bericht der Orthopädie mit Verlauf seit dem Frühjahr und Empfehlung zur Physiotherapie lines=4
 32 731 338 61	text=scan-d4.pdf, 2. Okt. 2026, 180 KB lines=2
 32 845 146 32	text=scan-d6.pdf lines=1

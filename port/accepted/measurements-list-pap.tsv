@@ -1,0 +1,156 @@
+# englishDark
+56 140 318 20	id=measurements.list.search role=textField label=Search measurement actionable=True
+16 180 44 32	role=button label=All actionable=True selected=True
+68 180 69 32	role=button label=Import actionable=True
+32 228 338 44	id=measurements.list.valueRange.toggle role=button label=Value range actionable=True
+32 288 338 44	id=measurements.list.dateRange.toggle role=button label=Date range actionable=True
+16 364 370 15	role=staticText label=This week heading=True
+32 395 338 44	role=staticText label=Today, 6:50 AM, Import, 412 min actions=['Delete', 'Edit']
+32 455 338 44	role=staticText label=Yesterday, 6:50 AM, Import, 403 min actions=['Delete', 'Edit']
+16 531 370 15	role=staticText label=Last week heading=True
+32 563 338 44	role=staticText label=Friday, 6:50 AM, Import, 385 min actions=['Delete', 'Edit']
+32 623 338 44	role=staticText label=Thursday, 6:50 AM, Import, 376 min actions=['Delete', 'Edit']
+32 683 338 44	role=staticText label=Wednesday, 6:50 AM, Import, 367 min actions=['Delete', 'Edit']
+153 74 97 20	role=staticText label=CPAP usage heading=True
+16 62 44 44	id=BackButton role=button label=Back actionable=True
+342 62 44 44	id=measurements.list.select role=button label=Select actionable=True
+56 140 318 20	lines=1
+56 140 318 20	text=Search measurement lines=1
+29 187 18 18	text=All lines=1
+80 187 45 18	text=Import lines=1
+70 241 84 18	text=Value range lines=1
+70 301 78 18	text=Date range lines=1
+16 364 370 15	text=This week lines=1
+32 400 109 18	text=Today, 6:50 AM lines=1
+32 420 37 14	text=Import lines=1
+311 408 59 18	text=412 min lines=1
+32 460 136 18	text=Yesterday, 6:50 AM lines=1
+32 480 37 14	text=Import lines=1
+311 468 59 18	text=403 min lines=1
+16 531 370 15	text=Last week lines=1
+32 568 110 18	text=Friday, 6:50 AM lines=1
+32 588 37 14	text=Import lines=1
+311 576 59 18	text=385 min lines=1
+32 628 132 18	text=Thursday, 6:50 AM lines=1
+32 648 37 14	text=Import lines=1
+311 636 59 18	text=376 min lines=1
+32 688 149 18	text=Wednesday, 6:50 AM lines=1
+32 708 37 14	text=Import lines=1
+311 696 59 18	text=367 min lines=1
+153 74 97 20	text=CPAP usage lines=1
+# germanLargestFont
+70 133 304 35	id=measurements.list.search role=textField label=Suche Messung actionable=True
+16 180 67 40	role=button label=Alle actionable=True selected=True
+91 180 100 40	role=button label=Import actionable=True
+32 236 338 65	id=measurements.list.valueRange.toggle role=button label=Wertebereich actionable=True
+32 317 338 66	id=measurements.list.dateRange.toggle role=button label=Zeitraum actionable=True
+16 415 370 30	role=staticText label=Diese Woche heading=True
+32 461 338 99	role=staticText label=Heute, 06:50, Import, 412 min actions=['Löschen', 'Bearbeiten']
+16 592 370 30	role=staticText label=Letzte Woche heading=True
+32 638 338 99	role=staticText label=Gestern, 06:50, Import, 403 min actions=['Löschen', 'Bearbeiten']
+32 753 338 99	role=staticText label=Freitag, 06:50, Import, 385 min actions=['Löschen', 'Bearbeiten']
+32 868 338 99	role=staticText label=Donnerstag, 06:50, Import, 376 min actions=['Löschen', 'Bearbeiten']
+141 74 119 20	role=staticText label=CPAP-Nutzung heading=True
+16 62 44 44	id=BackButton role=button label=Zurück actionable=True
+342 62 44 44	id=measurements.list.select role=button label=Auswählen actionable=True
+70 133 304 35	lines=1
+70 133 304 35	text=Suche Messung lines=1
+28 184 43 32	text=Alle lines=1
+103 184 76 32	text=Import lines=1
+32 269 161 32	text=Wertebereich lines=1
+32 351 107 32	text=Zeitraum lines=1
+16 415 370 30	text=Diese Woche lines=1
+32 461 156 32	text=Heute, 06:50 lines=1
+32 495 68 29	text=Import lines=1
+32 528 103 32	text=412 min lines=1
+16 592 370 30	text=Letzte Woche lines=1
+32 638 179 32	text=Gestern, 06:50 lines=1
+32 672 68 29	text=Import lines=1
+32 705 103 32	text=403 min lines=1
+32 753 167 32	text=Freitag, 06:50 lines=1
+32 787 68 29	text=Import lines=1
+32 820 103 32	text=385 min lines=1
+32 868 224 32	text=Donnerstag, 06:50 lines=1
+32 903 68 29	text=Import lines=1
+32 935 103 32	text=376 min lines=1
+141 74 119 20	text=CPAP-Nutzung lines=1
+# germanLight
+56 140 318 20	id=measurements.list.search role=textField label=Suche Messung actionable=True
+16 180 50 32	role=button label=Alle actionable=True selected=True
+74 180 69 32	role=button label=Import actionable=True
+32 228 338 44	id=measurements.list.valueRange.toggle role=button label=Wertebereich actionable=True
+32 288 338 44	id=measurements.list.dateRange.toggle role=button label=Zeitraum actionable=True
+16 364 370 15	role=staticText label=Diese Woche heading=True
+32 395 338 44	role=staticText label=Heute, 06:50, Import, 412 min actions=['Löschen', 'Bearbeiten']
+16 471 370 15	role=staticText label=Letzte Woche heading=True
+32 503 338 44	role=staticText label=Gestern, 06:50, Import, 403 min actions=['Löschen', 'Bearbeiten']
+32 563 338 44	role=staticText label=Freitag, 06:50, Import, 385 min actions=['Löschen', 'Bearbeiten']
+32 623 338 44	role=staticText label=Donnerstag, 06:50, Import, 376 min actions=['Löschen', 'Bearbeiten']
+32 683 338 44	role=staticText label=Mittwoch, 06:50, Import, 367 min actions=['Löschen', 'Bearbeiten']
+141 74 119 20	role=staticText label=CPAP-Nutzung heading=True
+16 62 44 44	id=BackButton role=button label=Zurück actionable=True
+342 62 44 44	id=measurements.list.select role=button label=Auswählen actionable=True
+56 140 318 20	lines=1
+56 140 318 20	text=Suche Messung lines=1
+28 187 26 18	text=Alle lines=1
+86 187 45 18	text=Import lines=1
+70 241 96 18	text=Wertebereich lines=1
+70 301 63 18	text=Zeitraum lines=1
+16 364 370 15	text=Diese Woche lines=1
+32 400 92 18	text=Heute, 06:50 lines=1
+32 420 37 14	text=Import lines=1
+311 408 59 18	text=412 min lines=1
+16 471 370 15	text=Letzte Woche lines=1
+32 508 106 18	text=Gestern, 06:50 lines=1
+32 528 37 14	text=Import lines=1
+311 516 59 18	text=403 min lines=1
+32 568 99 18	text=Freitag, 06:50 lines=1
+32 588 37 14	text=Import lines=1
+311 576 59 18	text=385 min lines=1
+32 628 131 18	text=Donnerstag, 06:50 lines=1
+32 648 37 14	text=Import lines=1
+311 636 59 18	text=376 min lines=1
+32 688 115 18	text=Mittwoch, 06:50 lines=1
+32 708 37 14	text=Import lines=1
+311 696 59 18	text=367 min lines=1
+141 74 119 20	text=CPAP-Nutzung lines=1
+# koreanLight
+56 138 318 25	id=measurements.list.search role=textField label=측정값 검색 actionable=True
+16 180 52 32	role=button label=전체 actionable=True selected=True
+76 180 79 32	role=button label=가져오기 actionable=True
+32 228 338 44	id=measurements.list.valueRange.toggle role=button label=값 범위 actionable=True
+32 288 338 44	id=measurements.list.dateRange.toggle role=button label=기간 actionable=True
+16 364 370 19	role=staticText label=이번 주 heading=True
+32 399 338 44	role=staticText label=오늘, 오전 6:50, 가져오기, 412 min actions=['삭제', '편집']
+32 459 338 44	role=staticText label=어제, 오전 6:50, 가져오기, 403 min actions=['삭제', '편집']
+16 535 370 19	role=staticText label=지난주 heading=True
+32 569 338 44	role=staticText label=금요일, 오전 6:50, 가져오기, 385 min actions=['삭제', '편집']
+32 629 338 44	role=staticText label=목요일, 오전 6:50, 가져오기, 376 min actions=['삭제', '편집']
+32 689 338 44	role=staticText label=수요일, 오전 6:50, 가져오기, 367 min actions=['삭제', '편집']
+143 71 115 25	role=staticText label=CPAP 사용 시간 heading=True
+16 62 44 44	id=BackButton role=button label=뒤로 actionable=True
+342 62 44 44	id=measurements.list.select role=button label=선택 actionable=True
+56 138 318 25	lines=1
+56 138 318 25	text=측정값 검색 lines=1
+28 185 28 22	text=전체 lines=1
+88 185 55 22	text=가져오기 lines=1
+70 239 46 22	text=값 범위 lines=1
+70 299 28 22	text=기간 lines=1
+16 364 370 19	text=이번 주 lines=1
+32 400 99 22	text=오늘, 오전 6:50 lines=1
+32 424 45 18	text=가져오기 lines=1
+311 412 59 18	text=412 min lines=1
+32 460 99 22	text=어제, 오전 6:50 lines=1
+32 484 45 18	text=가져오기 lines=1
+311 472 59 18	text=403 min lines=1
+16 535 370 19	text=지난주 lines=1
+32 570 113 22	text=금요일, 오전 6:50 lines=1
+32 594 45 18	text=가져오기 lines=1
+311 582 59 18	text=385 min lines=1
+32 630 113 22	text=목요일, 오전 6:50 lines=1
+32 654 45 18	text=가져오기 lines=1
+311 642 59 18	text=376 min lines=1
+32 690 113 22	text=수요일, 오전 6:50 lines=1
+32 714 45 18	text=가져오기 lines=1
+311 702 59 18	text=367 min lines=1
+143 71 115 25	text=CPAP 사용 시간 lines=1

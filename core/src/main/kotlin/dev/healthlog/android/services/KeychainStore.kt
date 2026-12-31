@@ -77,6 +77,9 @@ object KeychainKey {
 
     /** The key of the files on their way to the server and of the journals the phone keeps. Goes with a deleted account. */
     const val localFilesKey = "local.files.key"
+
+    /** The key of the stored answers. Goes with every session. */
+    const val storedAnswersKey = "stored.answers.key"
 }
 
 /** Everything in memory. For tests and captures. */

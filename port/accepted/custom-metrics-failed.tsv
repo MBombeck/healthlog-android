@@ -13,13 +13,13 @@
 79 300 245 35	role=staticText label=Konnte nicht laden heading=True
 32 342 338 140	role=staticText label=Beim Laden ist etwas schiefgelaufen. Prüfe deine Verbindung und versuche es erneut.
 41 495 320 48	id=async.list.error.retry role=button label=Erneut versuchen actionable=True
-137 74 128 20	role=staticText label=Eigene Metriken heading=True
+119 71 164 27	role=staticText label=Eigene Metriken heading=True
 16 62 44 44	id=BackButton role=button label=Zurück actionable=True
 342 62 44 44	id=customMetric.list.add role=button label=Metrik anlegen actionable=True
 79 300 245 35	text=Konnte nicht laden lines=1
 32 342 338 140	text=Beim Laden ist etwas schiefgelaufen. Prüfe deine Verbindung und versuche es erneut. lines=4
 105 501 231 35	text=Erneut versuchen lines=1
-137 74 128 20	text=Eigene Metriken lines=1
+119 71 164 27	text=Eigene Metriken lines=1
 # germanLight
 127 358 147 20	role=staticText label=Konnte nicht laden heading=True
 32 386 338 38	role=staticText label=Beim Laden ist etwas schiefgelaufen. Prüfe deine Verbindung und versuche es erneut.

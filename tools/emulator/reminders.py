@@ -245,10 +245,15 @@ class Server(http.server.BaseHTTPRequestHandler):
         self.answer({})
 
     def do_GET(self):
-        self.answer([] if self.path.startswith("/api/medications/intake") else {})
+        path = self.path.split("?")[0]
+        if re.fullmatch(r"/api/medications/[^/]+/intake", path):
+            # Read before a dose goes to a server that has not said it refuses a second one. Unreadable, the dose waits.
+            return self.answer({"events": [], "meta": {"total": 0, "limit": 200, "offset": 0}})
+        self.answer([] if path == "/api/medications/intake" else {})
 
     def log_message(self, *arguments):
-        pass
+        """What was asked stands in the log of the run, or a dose that waits looks like one that is lost."""
+        print("asked:", self.requestline, flush=True)
 
 
 threading.Thread(target=http.server.ThreadingHTTPServer(("0.0.0.0", PORT), Server).serve_forever, daemon=True).start()
@@ -466,7 +471,8 @@ def spring():
 
 @case("D10 the night the clocks go back")
 def autumn():
-    return night("Europe/Berlin", "2027-10-30 20:00", "2027-10-31 01:30", "2027-10-31T01:30:00Z")
+    """The clock shows half past two twice. The dose is due at the first, as on the server."""
+    return night("Europe/Berlin", "2027-10-30 20:00", "2027-10-31 00:30", "2027-10-31T00:30:00Z")
 
 
 @case("D10 another time zone, the dose stays at its time on the clock")

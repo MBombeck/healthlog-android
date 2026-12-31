@@ -49,7 +49,7 @@
 32 1080 338 44	id=mentalHealth.history.who5 role=button label=Verlauf, WHO-5 (Wohlbefinden) actionable=True
 32 1168 338 71	id=mentalHealth.card.sci role=staticText label=SCI (Schlaf), Schlaf-Check, 8 Fragen heading=True
 32 1251 338 44	id=mentalHealth.choose.sci role=button label=Ausfüllen, SCI (Schlaf) actionable=True
-101 74 201 20	role=staticText label=Seelisches Wohlbefinden heading=True
+74 71 255 27	role=staticText label=Seelisches Wohlbefinden heading=True
 16 62 44 44	id=BackButton role=button label=Zurück actionable=True
 16 136 370 35	text=Check-in auswählen lines=1
 32 191 251 35	text=PHQ-9 (Stimmung) lines=1
@@ -80,7 +80,7 @@
 32 1206 274 32	text=Schlaf-Check, 8 Fragen lines=1
 165 1257 108 32	text=Ausfüllen
 165 1257 108 32	text=Ausfüllen lines=1
-101 74 201 20	text=Seelisches Wohlbefinden lines=1
+74 71 255 27	text=Seelisches Wohlbefinden lines=1
 # germanLight
 16 136 370 20	role=staticText label=Check-in auswählen heading=True
 32 176 338 72	id=mentalHealth.card.phq9 role=button label=PHQ-9 (Stimmung), Depressions-Screening, 9 Fragen, Zuletzt ausgefüllt, 16. Nov. 2026 actionable=True heading=True

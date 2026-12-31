@@ -70,7 +70,7 @@
 32 1012 338 44	id=visits.form.links.labResults role=button label=Laborwerte actionable=True
 32 1072 338 44	id=visits.form.links.medications role=button label=Medikamente actionable=True
 32 1132 338 44	id=visits.form.links.conditions role=button label=Erkrankungen actionable=True
-128 90 145 20	role=staticText label=Termin bearbeiten heading=True
+109 87 184 27	role=staticText label=Termin bearbeiten heading=True
 16 78 44 44	id=hl.sheet.close role=button label=Abbrechen actionable=True
 342 78 44 44	id=hl.sheet.confirm role=button label=Speichern actionable=True
 32 121 224 32	text=Datum und Uhrzeit lines=1
@@ -93,7 +93,7 @@
 32 1018 137 32	text=Laborwerte lines=1
 32 1078 163 32	text=Medikamente lines=1
 32 1138 167 32	text=Erkrankungen lines=1
-128 90 145 20	text=Termin bearbeiten lines=1
+109 87 184 27	text=Termin bearbeiten lines=1
 # germanLight
 0 62 402 812	id=visits.sheet role=other
 32 155 338 38	id=visits.form.date role=other

@@ -4668,9 +4668,16 @@
     <string name="measurements_shorttypewristtemperature">Температура запястья</string>
     <string name="measurements_typebodymassindex">Индекс массы тела</string>
     <string name="measurements_typeheartratevariability">Вариабельность сердечного ритма (SDNN)</string>
+    <string name="measurements_typepapahi">ИАГ (аппарат СИПАП)</string>
+    <string name="measurements_typepapleak">Утечка СИПАП</string>
+    <string name="measurements_typepappressure">Давление СИПАП</string>
+    <string name="measurements_typepapusage">Использование СИПАП</string>
+    <string name="measurements_typephoneunlocks">Разблокировки телефона</string>
     <string name="measurements_typerecoveryscoreoura">Oura Readiness</string>
     <string name="measurements_typerecoveryscorepolar">Polar Nightly Recharge</string>
     <string name="measurements_typerecoveryscorewhoop">WHOOP Recovery</string>
+    <string name="measurements_typescreentime">Экранное время</string>
+    <string name="measurements_typescreentimeevening">Экранное время после 21:00</string>
     <string name="measurements_typesleepqualityself">Качество сна (своя оценка)</string>
     <string name="measurements_typesleepscoregarmin">Балл сна Garmin</string>
     <string name="measurements_typesleepscoreoura">Балл сна Oura</string>
@@ -4852,6 +4859,7 @@
     <string name="med_inventory_editor_firstuse_clear_cta">Отметить как неоткрытую</string>
     <string name="med_inventory_editor_firstuse_cta">Отметить как открытую</string>
     <string name="med_inventory_editor_lifecycle_label">Состояние</string>
+    <string name="med_inventory_editor_notusedup_cta">Отметить как неизрасходованную</string>
     <string name="med_inventory_editor_title_add">Добавить запас</string>
     <string name="med_inventory_editor_title_edit">Исправить запас</string>
     <string name="med_inventory_editor_type_label">Упаковка</string>
@@ -4862,6 +4870,10 @@
     <string name="med_inventory_expiry_rule_firstuseclock">Ручки и ампулы годны до указанной даты или 30 дней после открытия, в зависимости от того, что наступит раньше.</string>
     <string name="med_inventory_expiry_rule_printedonly">Эта упаковка годна только до указанной даты.</string>
     <string name="med_inventory_item_doses">%1$s/%2$s доз</string>
+    <string name="med_inventory_minimum_below">Пора пополнить запас</string>
+    <string name="med_inventory_minimum_label">Минимальный запас (дозы)</string>
+    <string name="med_inventory_minimum_none">Минимальный запас не задан</string>
+    <string name="med_inventory_minimum_title">Минимальный запас</string>
     <string name="med_inventory_register_cta">Добавить</string>
     <plurals name="med_inventory_runway"><item quantity="one">Хватит ещё ≈ %1$s день</item><item quantity="few">Хватит ещё ≈ %1$s дня</item><item quantity="many">Хватит ещё ≈ %1$s дней</item><item quantity="other">Хватит ещё ≈ %1$s дня</item></plurals>
     <string name="med_inventory_section_header">Запас</string>
@@ -4992,6 +5004,7 @@
     <string name="med_schedule_deliveryform_injection">Инъекция</string>
     <string name="med_schedule_deliveryform_oral">Перорально</string>
     <string name="med_schedule_deliveryform_other">Другое</string>
+    <string name="med_schedule_deliveryform_topical">На кожу</string>
     <string name="med_schedule_dose_window">Окно приёма с %1$s до %2$s</string>
     <string name="med_schedule_nextdose_label">Следующий приём</string>
     <string name="med_schedule_row_fallbacklabel">Расписание %1$s</string>
@@ -5141,6 +5154,8 @@
     <string name="medications_course_ended_badge">Завершено</string>
     <string name="t_medications_course_upcoming_badge_20cb">Начало %1$s</string>
     <string name="medications_deeplink_notfound_reason">Возможно, оно было архивировано или удалено.</string>
+    <string name="medications_dose_unit_applications_one">нанес.</string>
+    <string name="medications_dose_unit_applications_other">нанес.</string>
     <string name="medications_dose_unit_capsules_one">капс.</string>
     <string name="medications_dose_unit_capsules_other">капс.</string>
     <string name="medications_dose_unit_drops_one">кап.</string>
@@ -7812,6 +7827,8 @@
     <string name="vaccinations_site_right_thigh">Правое бедро</string>
     <string name="vaccinations_title">Вакцинации</string>
     <string name="vaccinations_unnamed">Вакцинация</string>
+    <string name="vaccinations_view_bydate">По дате</string>
+    <string name="vaccinations_view_byvaccine">По вакцине</string>
     <string name="visit_form_createtitle">Записать визит</string>
     <string name="visit_form_date">Дата и время</string>
     <string name="visit_form_edittitle">Изменить визит</string>

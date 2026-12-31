@@ -72,7 +72,7 @@
 32 638 338 99	role=staticText label=Donnerstag, 07:30, Withings, 73,7 kg actions=['Löschen', 'Bearbeiten']
 32 753 338 99	role=staticText label=Mittwoch, 07:30, Manuell, 74,0 kg actions=['Löschen', 'Bearbeiten']
 32 868 338 99	role=staticText label=Dienstag, 07:30, Manuell, 74,3 kg actions=['Löschen', 'Bearbeiten']
-168 74 65 20	role=staticText label=Gewicht heading=True
+159 71 84 27	role=staticText label=Gewicht heading=True
 16 62 44 44	id=BackButton role=button label=Zurück actionable=True
 342 62 44 44	id=measurements.list.select role=button label=Auswählen actionable=True
 16 -26 370 30	text=Diese Woche lines=1
@@ -99,7 +99,7 @@
 32 868 188 32	text=Dienstag, 07:30 lines=1
 32 903 82 29	text=Manuell lines=1
 32 935 95 32	text=74,3 kg lines=1
-168 74 65 20	text=Gewicht lines=1
+159 71 84 27	text=Gewicht lines=1
 # germanLight
 16 -18 370 15	role=staticText label=Letzte Woche heading=True
 32 14 338 60	id=measurement.background role=button label=Gestern, 07:20, Apple Health, 72,6 kg value=Ausgeklappt. Withings, Body+, automatisch aufgezeichnet actionable=True actions=['Löschen', 'Bearbeiten']

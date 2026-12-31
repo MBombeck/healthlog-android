@@ -52,7 +52,7 @@
 16 811 370 30	role=staticText label=Befund und Bilder heading=True
 32 857 338 44	id=imaging.documents.pick role=button label=Dokumente wählen actionable=True
 32 917 338 44	id=imaging.documents.upload role=button label=Hochladen actionable=True
-122 90 159 20	role=staticText label=Neue Untersuchung heading=True
+100 87 203 27	role=staticText label=Neue Untersuchung heading=True
 16 78 44 44	id=hl.sheet.close role=button label=Abbrechen actionable=True
 342 78 44 44	id=hl.sheet.confirm role=button label=Hinzufügen actionable=True
 32 152 37 32	text=Art lines=1
@@ -69,7 +69,7 @@
 16 811 370 30	text=Befund und Bilder lines=1
 32 863 231 32	text=Dokumente wählen lines=1
 32 923 129 32	text=Hochladen lines=1
-122 90 159 20	text=Neue Untersuchung lines=1
+100 87 203 27	text=Neue Untersuchung lines=1
 # germanLight
 0 62 402 812	id=imaging.sheet role=other
 32 152 338 44	id=imaging.field.modality role=other

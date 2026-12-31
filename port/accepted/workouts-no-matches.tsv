@@ -16,7 +16,7 @@
 16 152 370 30	role=staticText label=Dieser Monat heading=True
 32 198 338 99	id=workouts.summary role=staticText label=Schritte, 12 % über deinem Üblichen, 214.380
 32 329 338 69	id=workouts.filter.noMatches role=button label=Keine Treffer, Filter zurücksetzen actionable=True
-164 74 74 20	role=staticText label=Trainings heading=True
+154 71 93 27	role=staticText label=Trainings heading=True
 16 62 44 44	id=BackButton role=button label=Zurück actionable=True
 342 62 44 44	id=workouts.settings role=button label=Seite anpassen actionable=True
 16 152 370 30	text=Dieser Monat lines=1
@@ -25,7 +25,7 @@
 32 265 110 32	text=214.380 lines=1
 32 329 152 32	text=Keine Treffer lines=1
 32 365 234 32	text=Filter zurücksetzen lines=1
-164 74 74 20	text=Trainings lines=1
+154 71 93 27	text=Trainings lines=1
 # germanLight
 16 152 370 15	role=staticText label=Dieser Monat heading=True
 32 183 338 44	id=workouts.summary role=staticText label=Schritte, 12 % über deinem Üblichen, 214.380

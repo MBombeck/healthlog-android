@@ -345,7 +345,7 @@
 16 3896 370 35	role=staticText label=Was gerade passiert heading=True
 32 3955 338 261	role=staticText label=Tag 12, Follikelphase
 32 4232 105 37	id=sources.cycle role=button label=Quellen und Methode actionable=True
-174 74 53 20	role=staticText label=Zyklus heading=True
+167 71 67 27	role=staticText label=Zyklus heading=True
 16 62 44 44	id=BackButton role=button label=Zurück actionable=True
 298 62 44 44	id=cycle.info role=button label=Info zu Zyklus actionable=True
 342 62 44 44	id=cycle.home.advancedSettings role=button label=Einstellungen actionable=True
@@ -370,7 +370,7 @@
 32 1050 338 68	role=switch label=Sensible Kategorien verschlüsseln value=0 actionable=True
 32 1140 338 32	role=switch label=Diskrete Mitteilungen value=1 actionable=True
 32 1210 338 182	id=cycle.settings.calendar role=button label=Zyklus im Kalender anzeigen, Das richtest du im Browser ein. actionable=True
-147 90 107 20	role=staticText label=Einstellungen heading=True
+132 87 137 27	role=staticText label=Einstellungen heading=True
 16 78 44 44	id=hl.sheet.close role=button label=Abbrechen actionable=True
 342 78 44 44	id=hl.sheet.confirm role=button label=Speichern actionable=True
 149 229 104 89	text=in 17 Tagen
@@ -487,7 +487,7 @@
 70 4095 222 29	text=Tag 12, Follikelphase lines=1
 32 4144 338 72	text=Die Energie kehrt zurück. Ein frischer Start. lines=2
 58 4236 79 29	text=Quellen lines=1
-174 74 53 20	text=Zyklus lines=1
+167 71 67 27	text=Zyklus lines=1
 16 152 370 30	text=Tracking-Ziel lines=1
 32 198 44 32	text=Ziel lines=1
 32 234 285 32	text=Allgemeine Gesundheit lines=1
@@ -502,15 +502,15 @@
 32 638 146 32	text=Lutealphase lines=1
 32 674 338 35	text=14 lines=1
 16 741 370 30	text=Sekundäres Zeichen lines=1
-93 801 47 15	text=Schleim lines=1
-236 801 99 15	text=Gebärmutterhals lines=1
+85 799 64 20	text=Schleim lines=1
+220 799 132 20	text=Gebärmutterhals lines=1
 32 847 338 134	text=Die symptothermale Doppelkontrolle kombiniert deine Temperatur mit diesem sekundären Zeichen. lines=4
 16 1004 370 30	text=Privatsphäre lines=1
 32 1050 269 68	text=Sensible Kategorien verschlüsseln lines=2
 32 1140 253 32	text=Diskrete Mitteilungen lines=1
 32 1261 301 68	text=Zyklus im Kalender anzeigen lines=2
 32 1331 301 61	text=Das richtest du im Browser ein. lines=2
-147 90 107 20	text=Einstellungen lines=1
+132 87 137 27	text=Einstellungen lines=1
 # germanLight
 21 128 360 360	role=other label=Zyklus value=in 17 Tagen, Zyklustag 12
 16 512 370 20	role=staticText label=Vorhersage heading=True

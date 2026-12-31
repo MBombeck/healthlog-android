@@ -49,6 +49,8 @@ internal suspend fun MeasurementsRepository.recentKindScoped(
     limit: Int,
     groupByDay: Boolean = false,
     sourceEq: MeasurementSource? = null,
+    /** The page of all kinds answers when this one cannot. */
+    orPage: Boolean = true,
 ): List<Measurement> {
     val fetch: suspend () -> List<Measurement> = {
         val query = mutableListOf("limit" to "$limit", "type" to typeKey)
@@ -63,7 +65,8 @@ internal suspend fun MeasurementsRepository.recentKindScoped(
         listCache(limit)?.fetchCachingFirst(CacheKey.MeasurementsRecentKind(cacheType, limit), fetch = fetch) ?: fetch()
     } catch (cancellation: CancellationException) {
         throw cancellation
-    } catch (_: Exception) {
+    } catch (failure: Exception) {
+        if (!orPage) throw failure
         // An older server that does not know the filter must not leave the page empty.
         recent(limit)
     }

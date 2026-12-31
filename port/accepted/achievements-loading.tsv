@@ -5,9 +5,9 @@
 144 74 113 20	text=Achievements lines=1
 # germanLargestFont
 16 128 370 560	role=other label=Erfolge werden geladen
-172 74 58 20	role=staticText label=Erfolge heading=True
+164 71 73 27	role=staticText label=Erfolge heading=True
 16 62 44 44	id=BackButton role=button label=Zurück actionable=True
-172 74 58 20	text=Erfolge lines=1
+164 71 73 27	text=Erfolge lines=1
 # germanLight
 16 128 370 356	role=other label=Erfolge werden geladen
 172 74 58 20	role=staticText label=Erfolge heading=True

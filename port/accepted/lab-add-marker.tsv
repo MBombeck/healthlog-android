@@ -79,7 +79,7 @@
 16 929 370 30	role=staticText label=Notiz heading=True
 32 975 338 72	id=labs.add.note role=textField label=Notiz (optional) actionable=True
 32 1079 338 114	id=labs.add.saveAndNext role=button label=Speichern & nächster Wert, Das Probendatum bleibt stehen. actionable=True
-155 90 91 20	role=staticText label=Neuer Wert heading=True
+143 87 116 27	role=staticText label=Neuer Wert heading=True
 16 78 44 44	id=hl.sheet.close role=button label=Abbrechen actionable=True
 342 78 44 44	id=hl.sheet.confirm role=button label=Hinzufügen actionable=True
 16 152 370 30	text=Biomarker lines=1
@@ -93,8 +93,8 @@
 32 549 173 32	text=Referenz oben lines=1
 32 586 38 35	text=116 lines=1
 16 652 370 30	text=Messwert lines=1
-84 713 65 15	text=Numerisch lines=1
-258 713 56 15	text=Qualitativ lines=1
+73 710 87 20	text=Numerisch lines=1
+249 710 74 20	text=Qualitativ lines=1
 32 763 245 35	text=3 lines=1
 285 763 85 35	text=mmol/l lines=1
 32 818 144 32	text=Erhoben am lines=1
@@ -105,7 +105,7 @@
 32 994 338 35	text=Notiz (optional) lines=1
 32 1130 319 32	text=Speichern & nächster Wert lines=1
 32 1164 331 29	text=Das Probendatum bleibt stehen. lines=1
-155 90 91 20	text=Neuer Wert lines=1
+143 87 116 27	text=Neuer Wert lines=1
 # germanLight
 16 152 370 15	role=staticText label=Biomarker heading=True
 32 183 338 44	id=labs.add.biomarker role=other

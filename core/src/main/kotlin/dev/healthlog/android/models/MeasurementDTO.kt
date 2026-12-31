@@ -191,6 +191,13 @@ enum class ServerMeasurementType(override val rawValue: String) : RawRepresentab
     moderateActivityMinutes("MODERATE_ACTIVITY_MINUTES"),
     vigorousActivityMinutes("VIGOROUS_ACTIVITY_MINUTES"),
     sleepQualitySelf("SLEEP_QUALITY_SELF"),
+    papUsage("PAP_USAGE"),
+    papAhi("PAP_AHI"),
+    papLeak("PAP_LEAK"),
+    papPressure("PAP_PRESSURE"),
+    screenTime("SCREEN_TIME"),
+    screenTimeEvening("SCREEN_TIME_EVENING"),
+    phoneUnlocks("PHONE_UNLOCKS"),
 
     /** A type newer than this app. Never sent. */
     unknown("__UNKNOWN__"),
@@ -320,6 +327,13 @@ enum class ServerMeasurementType(override val rawValue: String) : RawRepresentab
             moderateActivityMinutes -> MetricKind.moderateActivityMinutes
             vigorousActivityMinutes -> MetricKind.vigorousActivityMinutes
             sleepQualitySelf -> MetricKind.sleepQualitySelf
+            papUsage -> MetricKind.papUsage
+            papAhi -> MetricKind.papAhi
+            papLeak -> MetricKind.papLeak
+            papPressure -> MetricKind.papPressure
+            screenTime -> MetricKind.screenTime
+            screenTimeEvening -> MetricKind.screenTimeEvening
+            phoneUnlocks -> MetricKind.phoneUnlocks
             unknown -> MetricKind.unknown
         }
 

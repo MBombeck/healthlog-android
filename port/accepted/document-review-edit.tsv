@@ -132,7 +132,7 @@
 32 1877 107 32	role=button label=Gehört zu Termin value=Keiner actionable=True
 32 1949 121 32	role=staticText label=Verknüpft heading=True
 32 2002 338 70	id=related.row.medication role=button label=Medikament, Vitamin D3 actionable=True
-150 74 102 20	role=staticText label=Laborbericht heading=True
+136 71 131 27	role=staticText label=Laborbericht heading=True
 16 62 44 44	id=BackButton role=button label=Zurück actionable=True
 298 62 44 44	id=documents.chat.open role=button label=Fragen actionable=True
 342 62 44 44	id=documents.detail.menu role=button label=Mehr actionable=True
@@ -163,7 +163,7 @@
 32 1074 338 69	id=documents.review.decision role=other
 32 1074 164 32	role=staticText label=Entscheidung
 32 1111 181 32	role=button label=Entscheidung value=Offen lassen actionable=True
-137 90 128 20	role=staticText label=Angaben prüfen heading=True
+119 87 164 27	role=staticText label=Angaben prüfen heading=True
 16 78 44 44	id=hl.sheet.close role=button label=Abbrechen actionable=True
 342 78 44 44	id=hl.sheet.confirm role=button label=Speichern actionable=True
 16 400 370 35	text=KI-Zusammenfassung lines=1
@@ -187,7 +187,7 @@
 32 1877 79 32	text=Keiner lines=1
 32 1949 121 32	text=Verknüpft lines=1
 32 2040 133 32	text=Vitamin D3 lines=1
-150 74 102 20	text=Laborbericht lines=1
+136 71 131 27	text=Laborbericht lines=1
 16 -88 370 93	text=Nichts wird übernommen, bevor du es hier bestätigst. Was du offen lässt, bleibt zum Prüfen stehen. lines=3
 24 33 209 29	text=Mögliches Duplikat lines=1
 32 88 122 32	text=Laborwert lines=1
@@ -195,8 +195,8 @@
 32 178 159 32	text=Übernehmen lines=1
 32 226 122 32	text=Biomarker lines=1
 32 263 199 32	text=LDL-Cholesterin lines=1
-84 326 65 15	text=Numerisch lines=1
-258 326 56 15	text=Qualitativ lines=1
+73 323 87 20	text=Numerisch lines=1
+249 323 74 20	text=Qualitativ lines=1
 32 402 338 35	text=131 lines=1
 32 483 338 35	text=mg/dl lines=1
 32 540 155 32	text=Keine Einheit lines=1
@@ -209,7 +209,7 @@
 32 1030 275 29	text=Erkrankung, 30. Nov. 2026 lines=1
 32 1074 164 32	text=Entscheidung lines=1
 32 1111 153 32	text=Offen lassen lines=1
-137 90 128 20	text=Angaben prüfen lines=1
+119 87 164 27	text=Angaben prüfen lines=1
 # germanLight
 0 0 402 874	id=documents.detail role=other
 16 128 370 420	id=documents.detail.preview.pdf role=other label=Dokumentvorschau

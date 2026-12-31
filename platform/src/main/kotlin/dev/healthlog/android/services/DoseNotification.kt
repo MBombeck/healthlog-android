@@ -136,9 +136,12 @@ class DoseNotification(private val context: Context) {
             .build(),
     )
 
-    fun showLowSupply(medication: Medication, runwayDays: Int) {
+    /** Without days it is the minimum of the person that is not reached. */
+    fun showLowSupply(medication: Medication, runwayDays: Int?) {
         val body = if (LockScreenPrivacy.hideMedicationName()) {
             localized("med.lowstock.push.body.hidden")
+        } else if (runwayDays == null) {
+            "${medication.name}: ${localized("med.inventory.minimum.below")}"
         } else {
             localized("med.lowstock.push.body", medication.name, runwayDays)
         }

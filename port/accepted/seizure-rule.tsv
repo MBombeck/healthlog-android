@@ -102,7 +102,7 @@
 32 2108 338 132	id=seizures.list.row role=button label=Notfallmed. actionable=True actions=['Löschen', 'Details bearbeiten']
 32 2255 338 168	id=seizures.list.row role=button label=Verdacht actionable=True actions=['Löschen', 'Details bearbeiten']
 16 2447 370 44	id=seizures.list.loadOlder role=button label=Mehr laden actionable=True
-139 74 124 20	role=staticText label=Anfallskalender heading=True
+122 71 157 27	role=staticText label=Anfallskalender heading=True
 16 62 44 44	id=BackButton role=button label=Zurück actionable=True
 298 62 44 44	id=seizures.toolbar.more role=button label=Mehr actionable=True
 342 62 44 44	id=seizures.toolbar.add role=button label=Anfall erfassen actionable=True
@@ -118,7 +118,7 @@
 276 276 47 32	role=button label=Verringern actionable=True
 323 276 47 32	role=button label=Erhöhen actionable=True
 32 342 338 272	role=staticText label=Eine Anfallsserie sind so viele Anfälle innerhalb so vieler Stunden. Verwende die Regel aus dem Notfallplan; NICE verwendet 3 in 24 Stunden, und die Übersicht zählt Anfallsserien nach beiden Regeln.
-111 90 180 20	role=staticText label=Regel für Anfallsserien heading=True
+87 87 227 27	role=staticText label=Regel für Anfallsserien heading=True
 16 78 44 44	id=hl.sheet.close role=button label=Abbrechen actionable=True
 342 78 44 44	id=hl.sheet.confirm role=button label=Speichern actionable=True
 16 136 370 30	text=Schnell erfassen lines=1
@@ -150,14 +150,14 @@
 32 2362 242 29	text=13. Nov. 2026, 3 Anfälle lines=1
 32 2394 96 29	text=Verdacht lines=1
 132 2453 138 32	text=Mehr laden lines=1
-139 74 124 20	text=Anfallskalender lines=1
+122 71 157 27	text=Anfallskalender lines=1
 16 152 370 30	text=2 oder mehr in 24 h lines=1
 32 203 210 32	text=Anfälle lines=1
 250 203 17 32	text=2 lines=1
 32 258 193 68	text=Zeitfenster (Std.) lines=2
 233 276 35 32	text=24 lines=1
 32 342 338 272	text=Eine Anfallsserie sind so viele Anfälle innerhalb so vieler Stunden. Verwende die Regel aus dem Notfallplan; NICE verwendet 3 in 24 Stunden, und die Übersicht zählt Anfallsserien nach beiden Regeln. lines=8
-111 90 180 20	text=Regel für Anfallsserien lines=1
+87 87 227 27	text=Regel für Anfallsserien lines=1
 # germanLight
 0 0 402 874	id=seizures.screen role=other
 16 136 370 15	role=staticText label=Schnell erfassen heading=True

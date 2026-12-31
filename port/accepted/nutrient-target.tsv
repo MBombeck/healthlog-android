@@ -228,7 +228,7 @@
 32 440 296 35	id=nutrients.target.editor.value role=textField label=Menge value=380 actionable=True
 336 443 34 29	role=staticText label=mg
 32 520 338 44	role=button label=Ziel entfernen actionable=True
-153 90 96 20	role=staticText label=Eigenes Ziel heading=True
+140 87 122 27	role=staticText label=Eigenes Ziel heading=True
 16 78 44 44	id=hl.sheet.close role=button label=Abbrechen actionable=True
 342 78 44 44	id=hl.sheet.confirm role=button label=Speichern actionable=True
 16 128 222 49	text=Magnesium
@@ -325,7 +325,7 @@
 32 440 296 35	text=380 lines=1
 336 443 34 29	text=mg lines=1
 32 526 165 32	text=Ziel entfernen lines=1
-153 90 96 20	text=Eigenes Ziel lines=1
+140 87 122 27	text=Eigenes Ziel lines=1
 # germanLight
 16 128 183 41	id=insights.page.header.title.nutrient role=staticText label=Magnesium heading=True
 254 128 44 44	id=nutrients.detail.info role=button label=Info zu Magnesium actionable=True

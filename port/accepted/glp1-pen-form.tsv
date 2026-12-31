@@ -299,7 +299,7 @@
 72 2554 220 32	role=staticText label=≈ 3 Wochen Vorrat
 16 2627 370 35	role=staticText label=Notizen heading=True
 32 2685 151 32	role=staticText label=Erster Schritt
-168 74 65 20	role=staticText label=Trulicity heading=True
+160 71 82 27	role=staticText label=Trulicity heading=True
 16 62 44 44	id=BackButton role=button label=Zurück actionable=True
 342 62 44 44	id=MedicationDetail.menu role=button label=Mehr actionable=True
 16 152 370 30	role=staticText label=Pen heading=True
@@ -311,7 +311,7 @@
 32 480 338 32	id=glp1.pen.active role=switch label=Jetzt anfangen value=0 actionable=True
 16 550 370 30	role=staticText label=Notiz heading=True
 32 596 338 110	role=textField label=Optional actionable=True
-149 90 104 20	role=staticText label=Pen erfassen heading=True
+135 87 132 27	role=staticText label=Pen erfassen heading=True
 16 78 44 44	id=hl.sheet.close role=button label=Abbrechen actionable=True
 342 78 44 44	id=glp1.sheet.save role=button label=Hinzufügen actionable=True
 32 -3128 106 35	text=Trulicity lines=1
@@ -419,7 +419,7 @@
 72 2554 220 32	text=≈ 3 Wochen Vorrat lines=1
 16 2627 370 35	text=Notizen lines=1
 32 2685 151 32	text=Erster Schritt lines=1
-168 74 65 20	text=Trulicity lines=1
+160 71 82 27	text=Trulicity lines=1
 16 152 370 30	text=Pen lines=1
 32 202 338 35	text=Trulicity lines=1
 32 262 338 35	text=1,5 mg lines=1
@@ -430,7 +430,7 @@
 16 550 370 30	text=Notiz lines=1
 32 596 338 110	lines=1
 32 634 338 35	text=Optional lines=1
-149 90 104 20	text=Pen erfassen lines=1
+135 87 132 27	text=Pen erfassen lines=1
 # germanLight
 88 -1596 65 20	role=staticText label=Trulicity
 88 -1573 45 18	role=staticText label=1,5 mg

@@ -5,6 +5,7 @@ import dev.healthlog.android.repositories.summary
 import dev.healthlog.android.screens.dashboard.tiles.RhythmEventsTileModel
 import dev.healthlog.android.stores.AppContainer
 import dev.healthlog.android.stores.RhythmEventsStore
+import dev.healthlog.android.stores.noteReadingsAge
 import dev.healthlog.android.stores.refreshMetricStates
 import dev.healthlog.android.stores.synthesiseMissingTiles
 
@@ -20,4 +21,5 @@ suspend fun refreshTileStates(container: AppContainer) {
         measurementsRepo = container.measurementsRepo,
         moodEntries = container.moodStore.entries,
     )
+    store.noteReadingsAge(container.measurementsRepo)
 }

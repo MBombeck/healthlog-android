@@ -49,8 +49,12 @@ interface HealthSource {
     /** Day totals for a [summed][RecordKind.summed] type, for local days [from, to]. */
     suspend fun dailyTotals(kind: RecordKind, from: LocalDate, to: LocalDate): List<WireAggregate>
 
-    /** Whether any record of this type lies in [start, end), also one this app cannot send. */
-    suspend fun hasRecords(kind: RecordKind, start: Instant, end: Instant): Boolean = read(kind, start, end, null).records.isNotEmpty()
+    /**
+     * Whether [day] has no record of [kind] at all, asked for the records and
+     * not the total: the total is also missing when the app that wrote them is
+     * not on the user's priority list. False when that cannot be told.
+     */
+    suspend fun isEmpty(kind: RecordKind, day: LocalDate): Boolean = false
 
     /** Hourly heart-rate mean, min and max for [start, end). */
     suspend fun hourlyHeartRate(start: Instant, end: Instant): List<WireAggregate>

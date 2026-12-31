@@ -86,7 +86,7 @@
 32 2048 107 32	role=button label=Gehört zu Termin value=Keiner actionable=True
 32 2121 121 32	role=staticText label=Verknüpft heading=True
 32 2173 338 70	id=related.row.medication role=button label=Medikament, Vitamin D3 actionable=True
-150 74 102 20	role=staticText label=Laborbericht heading=True
+136 71 131 27	role=staticText label=Laborbericht heading=True
 16 62 44 44	id=BackButton role=button label=Zurück actionable=True
 298 62 44 44	id=documents.chat.open role=button label=Fragen actionable=True
 342 62 44 44	id=documents.detail.menu role=button label=Mehr actionable=True
@@ -114,7 +114,7 @@
 32 2048 79 32	text=Keiner lines=1
 32 2121 121 32	text=Verknüpft lines=1
 32 2211 133 32	text=Vitamin D3 lines=1
-150 74 102 20	text=Laborbericht lines=1
+136 71 131 27	text=Laborbericht lines=1
 198 130 177 35	text=Herunterladen lines=1
 198 184 73 35	text=Teilen lines=1
 198 238 107 35	text=Löschen lines=1

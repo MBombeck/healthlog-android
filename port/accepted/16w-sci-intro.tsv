@@ -32,7 +32,7 @@
 16 1242 370 48	id=mentalHealth.intro.continue role=button label=Weiter actionable=True
 16 1314 370 61	role=staticText label=Quelle und Lizenz im Original: Erfundene Angabe des Servers
 16 1375 105 37	id=sources.mentalHealth.SCI role=button label=Quellen und Methode actionable=True
-154 74 94 20	role=staticText label=SCI (Schlaf) heading=True
+141 71 121 27	role=staticText label=SCI (Schlaf) heading=True
 16 62 44 44	id=mentalHealth.abort role=button label=Abbrechen actionable=True
 16 128 274 32	text=Schlaf-Check, 8 Fragen lines=1
 32 200 338 140	text=Die meisten Fragen beziehen sich auf den letzten Monat; höhere Werte bedeuten besseren Schlaf. lines=4
@@ -43,7 +43,7 @@
 158 1249 86 35	text=Weiter lines=1
 16 1314 370 61	text=Quelle und Lizenz im Original: Erfundene Angabe des Servers lines=2
 42 1379 79 29	text=Quellen lines=1
-154 74 94 20	text=SCI (Schlaf) lines=1
+141 71 121 27	text=SCI (Schlaf) lines=1
 # germanLight
 16 128 370 551	id=mentalHealth.intro role=other
 16 128 162 18	role=staticText label=Schlaf-Check, 8 Fragen

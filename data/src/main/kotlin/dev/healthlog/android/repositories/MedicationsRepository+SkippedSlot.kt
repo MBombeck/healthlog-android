@@ -55,9 +55,5 @@ private suspend fun MedicationsRepository.makeRoom(medicationId: String, slot: I
         throw MedicationAlreadyTaken(holder.takenAt, source = holder.takenVia, slot = IntakeAnsweredSlot.Slot(slot))
     }
     val seen = SeenIntake(holder.scheduledFor, holder.takenAt, holder.skipped, holder.autoRecorded, holder.syncVersion)
-    try {
-        deleteAsSeen(medicationId, holder.id, IntakeUndoPrecondition.of(holder.syncVersion, idempotencyKey = null), seen, late = false, IdempotencyKey())
-    } catch (gone: HLError.Server) {
-        if (!gone.refuses(404)) throw gone
-    }
+    deleteAsSeen(medicationId, holder.id, IntakeUndoPrecondition.of(holder.syncVersion, idempotencyKey = null), seen, IdempotencyKey())
 }

@@ -37,7 +37,7 @@
 32 727 267 32	role=staticText label=Eigene Zugangsdaten heading=True
 32 784 338 68	role=staticText label=Eigene Zugangsdaten hinterlegt
 32 868 338 77	id=integration.byo.remove role=button label=Zugangsdaten entfernen actionable=True
-181 74 39 20	role=staticText label=Oura heading=True
+176 71 50 27	role=staticText label=Oura heading=True
 16 62 44 44	id=BackButton role=button label=Zurück actionable=True
 32 144 79 32	text=Status lines=1
 74 188 157 29	text=Eingeschränkt lines=1
@@ -53,7 +53,7 @@
 48 872 306 69	text=Zugangsdaten entfernen
 106 872 190 35	text=Zugangsdaten lines=1
 137 907 127 35	text=entfernen lines=1
-181 74 39 20	text=Oura lines=1
+176 71 50 27	text=Oura lines=1
 # germanLight
 32 145 195 18	role=staticText label=Status heading=True
 251 144 119 22	role=other label=Eingeschränkt

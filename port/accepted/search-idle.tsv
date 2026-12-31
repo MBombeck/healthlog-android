@@ -15,13 +15,13 @@
 70 133 304 35	id=search.field role=textField label=Suche actionable=True
 159 248 83 35	role=staticText label=Suche heading=True
 32 291 338 104	role=staticText label=Termine, Dokumente, Krankheiten, Impfungen und mehr
-176 74 50 20	role=staticText label=Suche heading=True
+169 71 65 27	role=staticText label=Suche heading=True
 16 62 44 44	id=BackButton role=button label=Zurück actionable=True
 70 133 304 35	lines=1
 70 133 304 35	text=Suche lines=1
 159 248 83 35	text=Suche lines=1
 32 291 338 104	text=Termine, Dokumente, Krankheiten, Impfungen und mehr lines=3
-176 74 50 20	text=Suche lines=1
+169 71 65 27	text=Suche lines=1
 # germanLight
 0 0 402 874	id=search.screen role=other
 56 140 318 20	id=search.field role=textField label=Suche actionable=True

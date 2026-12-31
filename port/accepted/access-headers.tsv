@@ -46,7 +46,7 @@
 44 873 314 35	id=serverAccessHeaders.value role=secureTextField label=Wert actionable=True
 32 936 338 44	id=serverAccessHeaders.showValues role=switch label=Werte anzeigen value=0 actionable=True
 32 996 338 253	role=staticText label=Gehen nur an deinen HealthLog-Server und liegen verschlüsselt auf diesem Gerät. Die Anmeldung im Browser (SSO, Passkeys) kann sie nicht mitschicken, dafür muss dein Proxy den Browser selbst durchlassen.
-133 74 136 20	role=staticText label=Zugangs-Header heading=True
+114 71 173 27	role=staticText label=Zugangs-Header heading=True
 16 62 44 44	id=BackButton role=button label=Zurück actionable=True
 342 62 44 44	id=serverAccessHeaders.save role=button label=Speichern actionable=True
 32 144 109 32	text=Vorlagen lines=1
@@ -63,7 +63,7 @@
 44 873 314 35	text=Wert lines=1
 32 942 186 32	text=Werte anzeigen lines=1
 32 996 338 253	text=Gehen nur an deinen HealthLog-Server und liegen verschlüsselt auf diesem Gerät. Die Anmeldung im Browser (SSO, Passkeys) kann sie nicht mitschicken, dafür muss dein Proxy den Browser selbst durchlassen. lines=8
-133 74 136 20	text=Zugangs-Header lines=1
+114 71 173 27	text=Zugangs-Header lines=1
 # germanLight
 32 144 338 18	role=staticText label=Vorlagen heading=True
 32 174 338 38	role=staticText label=Trägt die Namen der Header ein. Die Werte kopierst du aus deinem Proxy.

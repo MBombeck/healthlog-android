@@ -329,8 +329,8 @@ private fun Tabs(
 ) = TabView(
     tabs.map { tab ->
         val title = localizedString(tab.titleKey)
-        // "Log" says what it does.
-        Tab(title, tab.systemImage, tab.id, if (tab.isAction) localizedString("Add measurement") else title)
+        // Without a word on it the plus says what it does.
+        Tab(title, tab.systemImage, tab.id, if (tab.isAction) localizedString("Add measurement") else title, tab.isAction)
     },
     selection,
     onSelect = { shell.select(it, displayed = selection) },

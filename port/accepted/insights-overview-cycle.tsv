@@ -153,15 +153,15 @@
 32 1565 217 32	role=staticText label=Atmung im Schlaf heading=True
 32 1622 338 195	role=staticText label=Erhöhte Ereignisse markiert, Erfasste Nächte: 21, Markierte Ereignisse: 2, Tendenz steigend, laut deinem Gerät
 32 1825 105 37	id=sources.breathing role=button label=Quellen und Methode actionable=True
-16 1893 370 577	id=labs.clinicalSignals.changes role=other
-32 1909 338 104	role=staticText label=Was sich seit deinem letzten Befund geändert hat heading=True
-32 2022 64 64	id=labs.clinicalSignals.dismiss role=button label=Ausblenden actionable=True
-32 2098 338 68	role=staticText label=Aktuell 20. Nov. 2026 vs. 5. Juni 2026
-32 2186 338 130	role=other label=HbA1c. 5,6 %. ↓ -0,3, vorher 5,9. Im Bereich
-32 2332 338 130	role=other label=LDL. 130 mg/dL. ↑ +12, vorher 118. Über Bereich
-16 2486 370 72	id=insights.correlations.discovery role=other
-16 2486 370 72	id=insights.correlations.discovery.disclosure role=button label=Zusammenhänge in deinen Daten value=Eingeklappt actionable=True
-16 2575 370 210	id=insights.timeline.entry role=button label=Zeitleiste, Erkrankungen, Medikamente und Werte auf einer Zeitachse actionable=True
+16 1893 370 541	id=labs.clinicalSignals.changes role=other
+32 1909 338 68	role=staticText label=Änderungen seit dem letzten Befund heading=True
+32 1986 64 64	id=labs.clinicalSignals.dismiss role=button label=Ausblenden actionable=True
+32 2062 338 68	role=staticText label=Aktuell 20. Nov. 2026 vs. 5. Juni 2026
+32 2150 338 130	role=other label=HbA1c. 5,6 %. ↓ -0,3, vorher 5,9. Im Bereich
+32 2296 338 130	role=other label=LDL. 130 mg/dL. ↑ +12, vorher 118. Über Bereich
+16 2450 370 72	id=insights.correlations.discovery role=other
+16 2450 370 72	id=insights.correlations.discovery.disclosure role=button label=Zusammenhänge in deinen Daten value=Eingeklappt actionable=True
+16 2539 370 210	id=insights.timeline.entry role=button label=Zeitleiste, Erkrankungen, Medikamente und Werte auf einer Zeitachse actionable=True
 402 0 402 874	id=insights.page.bloodPressure role=other
 0 203 402 64	id=insights.tabStrip role=other
 16 211 142 48	id=insights.tabStrip.pill.overview role=button label=Überblick actionable=True selected=True
@@ -215,19 +215,19 @@
 82 1622 288 68	text=Erhöhte Ereignisse markiert lines=2
 82 1692 288 125	text=Erfasste Nächte: 21, Markierte Ereignisse: 2, Tendenz steigend, laut deinem Gerät lines=4
 58 1829 79 29	text=Quellen lines=1
-32 1909 338 104	text=Was sich seit deinem letzten Befund geändert hat lines=3
-32 2098 338 68	text=Aktuell 20. Nov. 2026 vs. 5. Juni 2026 lines=2
-32 2186 75 32	text=HbA1c lines=1
-32 2221 182 29	text=↓ -0,3, vorher 5,9 lines=1
-32 2253 72 32	text=5,6 % lines=1
-61 2288 113 29	text=Im Bereich lines=1
-32 2332 48 32	text=LDL lines=1
-32 2367 176 29	text=↑ +12, vorher 118 lines=1
-32 2399 137 32	text=130 mg/dL lines=1
-58 2434 139 29	text=Über Bereich lines=1
-16 2486 343 72	text=Zusammenhänge in deinen Daten lines=2
-32 2641 110 32	text=Zeitleiste lines=1
-32 2676 307 93	text=Erkrankungen, Medikamente und Werte auf einer Zeitachse lines=3
+32 1909 338 68	text=Änderungen seit dem letzten Befund lines=2
+32 2062 338 68	text=Aktuell 20. Nov. 2026 vs. 5. Juni 2026 lines=2
+32 2150 75 32	text=HbA1c lines=1
+32 2185 182 29	text=↓ -0,3, vorher 5,9 lines=1
+32 2217 72 32	text=5,6 % lines=1
+61 2252 113 29	text=Im Bereich lines=1
+32 2296 48 32	text=LDL lines=1
+32 2331 176 29	text=↑ +12, vorher 118 lines=1
+32 2363 137 32	text=130 mg/dL lines=1
+58 2398 139 29	text=Über Bereich lines=1
+16 2450 343 72	text=Zusammenhänge in deinen Daten lines=2
+32 2605 110 32	text=Zeitleiste lines=1
+32 2640 307 93	text=Erkrankungen, Medikamente und Werte auf einer Zeitachse lines=3
 28 219 118 32	text=Überblick lines=1
 178 219 119 32	text=Blutdruck lines=1
 328 219 101 32	text=Gewicht lines=1
@@ -276,7 +276,7 @@
 32 1186 338 50	role=staticText label=Erhöhte Ereignisse markiert, Erfasste Nächte: 21, Markierte Ereignisse: 2, Tendenz steigend, laut deinem Gerät
 32 1245 57 22	id=sources.breathing role=button label=Quellen und Methode actionable=True
 16 1299 370 222	id=labs.clinicalSignals.changes role=other
-32 1332 270 15	role=staticText label=Was sich seit deinem letzten Befund geändert hat heading=True
+32 1330 270 18	role=staticText label=Änderungen seit dem letzten Befund heading=True
 326 1315 44 44	id=labs.clinicalSignals.dismiss role=button label=Ausblenden actionable=True
 32 1371 261 18	role=staticText label=Aktuell 20. Nov. 2026 vs. 5. Juni 2026
 32 1409 338 44	role=other label=HbA1c. 5,6 %. ↓ -0,3, vorher 5,9. Im Bereich
@@ -337,7 +337,7 @@
 63 1186 194 18	text=Erhöhte Ereignisse markiert lines=1
 63 1206 307 30	text=Erfasste Nächte: 21, Markierte Ereignisse: 2, Tendenz steigend, laut deinem Gerät lines=2
 46 1249 43 14	text=Quellen lines=1
-32 1332 270 15	text=Was sich seit deinem letzten Befund geändert hat lines=1
+32 1330 270 18	text=Änderungen seit dem letzten Befund lines=1
 32 1371 261 18	text=Aktuell 20. Nov. 2026 vs. 5. Juni 2026 lines=1
 32 1414 44 18	text=HbA1c lines=1
 32 1434 102 14	text=↓ -0,3, vorher 5,9 lines=1

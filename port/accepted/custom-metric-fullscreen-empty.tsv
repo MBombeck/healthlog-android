@@ -97,7 +97,7 @@
 0 124 402 682	id=chart.fullscreen.empty role=other
 16 450 370 72	role=staticText label=Keine Messungen im gewählten Zeitraum heading=True
 164 823 74 35	role=button label=Zeitraum value=Tag actionable=True
-138 74 126 20	role=staticText label=Griffkraft rechts heading=True
+121 71 161 27	role=staticText label=Griffkraft rechts heading=True
 16 62 44 44	id=chartDetail.fullscreen.dismiss role=button label=Schließen actionable=True
 16 -65 304 49	text=Griffkraft rechts
 16 -65 173 49	text=Griffkraft lines=1
@@ -130,7 +130,7 @@
 97 67 208 35	text=Griffkraft rechts lines=1
 16 450 370 72	text=Keine Messungen im gewählten Zeitraum lines=2
 164 823 46 35	text=Tag lines=1
-138 74 126 20	text=Griffkraft rechts lines=1
+121 71 161 27	text=Griffkraft rechts lines=1
 # germanLight
 16 128 225 36	id=insights.page.header.title.customMetric role=staticText label=Griffkraft rechts heading=True
 254 128 44 44	id=hl.tabHeader.more role=button label=Mehr actionable=True

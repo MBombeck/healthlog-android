@@ -8,10 +8,10 @@
 # germanLargestFont
 0 0 402 874	id=visits.procedures role=other
 36 406 330 35	role=staticText label=Noch kein Eingriff erfasst heading=True
-167 74 67 20	role=staticText label=Eingriffe heading=True
+159 71 85 27	role=staticText label=Eingriffe heading=True
 16 62 44 44	id=BackButton role=button label=Zurück actionable=True
 36 406 330 35	text=Noch kein Eingriff erfasst lines=1
-167 74 67 20	text=Eingriffe lines=1
+159 71 85 27	text=Eingriffe lines=1
 # germanLight
 0 0 402 874	id=visits.procedures role=other
 101 413 200 20	role=staticText label=Noch kein Eingriff erfasst heading=True

@@ -25,7 +25,7 @@
 20 510 362 191	id=mfa.rememberDeviceToggle role=switch label=Diesem Gerät vertrauen, 30 Tage lang wird auf diesem Gerät kein zweiter Faktor mehr abgefragt. Nur auf Geräten aktivieren, die dir gehören. value=0 actionable=True
 20 717 362 104	id=mfa.recoveryToggle role=button label=Stattdessen einen Wiederherstellungscode verwenden actionable=True
 16 837 370 56	id=mfa.verifyCTA role=button label=Bestätigen actionable=True
-124 90 153 20	role=staticText label=Identität bestätigen heading=True
+101 87 199 27	role=staticText label=Identität bestätigen heading=True
 16 78 44 44	id=hl.sheet.close role=button label=Schließen actionable=True
 20 144 362 86	text=Bestätigung in zwei Schritten lines=2
 20 238 362 110	text=Gib den 6-stelligen Code aus deiner Authenticator-App ein. lines=3
@@ -35,7 +35,7 @@
 20 544 293 157	text=30 Tage lang wird auf diesem Gerät kein zweiter Faktor mehr abgefragt. Nur auf Geräten aktivieren, die dir gehören. lines=5
 20 717 362 104	text=Stattdessen einen Wiederherstellungscode verwenden lines=3
 118 845 165 41	text=Bestätigen lines=1
-124 90 153 20	text=Identität bestätigen lines=1
+101 87 199 27	text=Identität bestätigen lines=1
 # germanLight
 20 144 300 26	role=staticText label=Bestätigung in zwei Schritten
 20 178 362 42	role=staticText label=Gib den 6-stelligen Code aus deiner Authenticator-App ein.

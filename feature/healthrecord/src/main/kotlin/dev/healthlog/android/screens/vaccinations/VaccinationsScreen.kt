@@ -30,6 +30,7 @@ import dev.healthlog.android.designsystem.HLTabHeaderActions
 import dev.healthlog.android.designsystem.HlRowLink
 import dev.healthlog.android.designsystem.HlSwipeDelete
 import dev.healthlog.android.designsystem.LocalNavigationPath
+import dev.healthlog.android.designsystem.MenuContent
 import dev.healthlog.android.designsystem.PushedPage
 import dev.healthlog.android.designsystem.Section
 import dev.healthlog.android.designsystem.Sheet
@@ -40,8 +41,10 @@ import dev.healthlog.android.models.Vaccination
 import dev.healthlog.android.models.VaccinationPermissions
 import dev.healthlog.android.stores.AppContainer
 import dev.healthlog.android.stores.VaccinationsStore
+import dev.healthlog.android.util.Task
+import dev.healthlog.android.util.localized
 
-/** The doses by year. [permissions] are those of the record that is open. */
+/** The doses by vaccine or by year. [permissions] are those of the record that is open. */
 @Composable
 fun VaccinationsScreen(container: AppContainer, permissions: VaccinationPermissions, openRelated: (RelatedLink) -> (() -> Unit)?, onBack: () -> Unit) {
     val store = container.vaccinationsStore
@@ -50,15 +53,20 @@ fun VaccinationsScreen(container: AppContainer, permissions: VaccinationPermissi
     var editing by remember { mutableStateOf<Vaccination?>(null) }
     LaunchedEffect(Unit) { store.load() }
     val phase = phase(store)
+    val settings = if (phase == HLLoadPhase.Loaded && store.isByVaccine != null) {
+        HLTabHeaderAction.settingsMenu(localizedString("workouts.settings.label"), "vaccinations.settings") { VaccinationsSettingsMenu(store) }
+    } else {
+        null
+    }
     HLNavigationPage(
         onBack,
         Modifier.testTag("vaccinations.screen"),
         title = localizedString("vaccinations.title"),
         // An empty list has the button in its middle, so there is no second one.
         actions = if (permissions.canAdd && phase == HLLoadPhase.Loaded) {
-            HLTabHeaderActions(HLTabHeaderAction.add(localizedString("vaccinations.createTitle"), "vaccinations.toolbar.add") { showAdd = true })
+            HLTabHeaderActions(listOfNotNull(settings, HLTabHeaderAction.add(localizedString("vaccinations.createTitle"), "vaccinations.toolbar.add") { showAdd = true }))
         } else {
-            HLTabHeaderActions.none
+            HLTabHeaderActions(listOfNotNull(settings))
         },
     ) {
         HLAsyncListScreen(
@@ -68,17 +76,26 @@ fun VaccinationsScreen(container: AppContainer, permissions: VaccinationPermissi
             empty = { EmptyRows(permissions) { showAdd = true } },
         ) {
             store.lastError?.let { Section { HLFormErrorText(it) } }
-            for (group in VaccinationsPresentation.yearGroups(store.vaccinations)) {
-                key(group.id) {
-                    Section(header = { HLSectionHeader(group.title, rank = HLSectionRank.group) }) {
-                        for (dose in group.doses) {
-                            key(dose.id) {
-                                DoseRow(
-                                    dose, store, canManage = permissions.canManage,
-                                    open = { path?.add(PushedPage { VaccinationDetailScreen(container, dose.id, permissions, openRelated, onBack = { path.pop() }) }) },
-                                    edit = { editing = dose },
-                                )
-                            }
+            val row = @Composable { dose: Vaccination, lines: Pair<String, String?>? ->
+                DoseRow(
+                    dose, lines, store, canManage = permissions.canManage,
+                    open = { path?.add(PushedPage { VaccinationDetailScreen(container, dose.id, permissions, openRelated, onBack = { path.pop() }) }) },
+                    edit = { editing = dose },
+                )
+            }
+            if (store.isByVaccine == true) {
+                for (group in VaccinationsPresentation.vaccineGroups(store.vaccinations)) {
+                    key(group.id) {
+                        Section(header = { HLSectionHeader(group.title, rank = HLSectionRank.group) }) {
+                            for (at in group.rows) key(at.dose.id) { row(at.dose, VaccinationsPresentation.lines(at, group.title)) }
+                        }
+                    }
+                }
+            } else {
+                for (group in VaccinationsPresentation.yearGroups(store.vaccinations)) {
+                    key(group.id) {
+                        Section(header = { HLSectionHeader(group.title, rank = HLSectionRank.group) }) {
+                            for (dose in group.doses) key(dose.id) { row(dose, null) }
                         }
                     }
                 }
@@ -88,6 +105,16 @@ fun VaccinationsScreen(container: AppContainer, permissions: VaccinationPermissi
     }
     Sheet(showAdd, { showAdd = false }) { VaccinationSheet(container, dose = null, permissions) }
     Sheet(editing, { editing = null }) { VaccinationSheet(container, it, permissions) }
+}
+
+/** By vaccine or by date. The choice counts on the web too. */
+private fun MenuContent.VaccinationsSettingsMenu(store: VaccinationsStore) {
+    for (byVaccine in listOf(true, false)) {
+        Button(
+            localized(if (byVaccine) "vaccinations.view.byVaccine" else "vaccinations.view.byDate"), isSelected = store.isByVaccine == byVaccine,
+            identifier = if (byVaccine) "vaccinations.settings.byVaccine" else "vaccinations.settings.byDate",
+        ) { Task { store.group(byVaccine) } }
+    }
 }
 
 private fun phase(store: VaccinationsStore): HLAsyncListPhase = when {
@@ -112,8 +139,8 @@ private fun EmptyRows(permissions: VaccinationPermissions, add: () -> Unit) = HL
 
 /** Who only reads has no swipe. */
 @Composable
-private fun DoseRow(dose: Vaccination, store: VaccinationsStore, canManage: Boolean, open: () -> Unit, edit: () -> Unit) {
-    val row = @Composable { modifier: Modifier -> HlRowLink(open, modifier.testTag("vaccinations.list.row")) { VaccinationRow(dose) } }
+private fun DoseRow(dose: Vaccination, lines: Pair<String, String?>?, store: VaccinationsStore, canManage: Boolean, open: () -> Unit, edit: () -> Unit) {
+    val row = @Composable { modifier: Modifier -> HlRowLink(open, modifier.testTag("vaccinations.list.row")) { VaccinationRow(dose, lines = lines) } }
     if (!canManage) return row(Modifier)
     HlSwipeDelete(
         HLDeleteAction.undoable { store.delete(dose) },
@@ -124,10 +151,10 @@ private fun DoseRow(dose: Vaccination, store: VaccinationsStore, canManage: Bool
 
 /** The vaccine over the day and its place in the series. The link around it reads them as one. */
 @Composable
-fun VaccinationRow(dose: Vaccination, modifier: Modifier = Modifier) = HLRow(
-    VaccinationsPresentation.title(dose),
+fun VaccinationRow(dose: Vaccination, modifier: Modifier = Modifier, lines: Pair<String, String?>? = null) = HLRow(
+    lines?.first ?: VaccinationsPresentation.title(dose),
     modifier,
-    detail = VaccinationsPresentation.detail(dose),
+    detail = if (lines == null) VaccinationsPresentation.detail(dose) else lines.second,
     leading = { HLRowGlyph(VaccinationsPresentation.symbol) },
 )
 // omitted: HLListDetail, HLPaneSelection, selection, showsDetailBeside, detailPane: the dose beside its list, on a window wide enough for two

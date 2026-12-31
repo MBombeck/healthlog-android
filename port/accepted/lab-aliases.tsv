@@ -23,7 +23,7 @@
 326 292 44 44	role=button label=Entfernen actionable=True
 32 357 286 35	id=labs.aliases.field role=textField label=Weitere Schreibweise actionable=True
 326 352 44 44	id=labs.aliases.add role=button label=Hinzufügen actionable=True
-137 90 129 20	role=staticText label=LDL-Cholesterin heading=True
+118 87 165 27	role=staticText label=LDL-Cholesterin heading=True
 16 78 44 44	id=hl.sheet.close role=button label=Abbrechen actionable=True
 342 78 44 44	id=hl.sheet.confirm role=button label=Speichern actionable=True
 32 152 338 64	text=Befunde, die diesen Marker anders schreiben, landen hier. lines=2
@@ -31,7 +31,7 @@
 32 297 286 35	text=LDL-C lines=1
 32 357 286 35	lines=1
 32 357 286 35	text=Weitere Schreibweise lines=1
-137 90 129 20	text=LDL-Cholesterin lines=1
+118 87 165 27	text=LDL-Cholesterin lines=1
 # germanLight
 32 152 338 33	role=staticText label=Befunde, die diesen Marker anders schreiben, landen hier. heading=True
 32 213 286 20	role=staticText label=LDL

@@ -31,7 +31,7 @@
 32 782 254 72	id=coach.composer.field role=textField label=Frag mich etwas … value=Wie habe ich geschlafen? actionable=True
 290 818 44 44	id=coach.composer.mic role=button label=Frage diktieren actionable=True
 338 818 44 44	id=coach.composer.send role=button label=Senden actionable=True
-139 90 125 20	role=staticText label=Frag den Coach heading=True
+121 87 160 27	role=staticText label=Frag den Coach heading=True
 16 78 44 44	id=hl.sheet.close role=button label=Schließen actionable=True
 322 78 64 44	role=button label=Coach-Optionen actionable=True
 32 216 338 72	text=Hi! Was möchtest du heute wissen? lines=2
@@ -41,7 +41,7 @@
 56 552 307 32	text=Bin ich heute aktiv genug? lines=1
 16 605 370 52	text=KI-generiert, kein medizinischer Rat. Antworten können falsch sein. lines=2
 32 782 254 72	text=Wie habe ich geschlafen? lines=2
-139 90 125 20	text=Frag den Coach lines=1
+121 87 160 27	text=Frag den Coach lines=1
 # germanLight
 16 152 370 101	role=staticText label=Hi! Was möchtest du heute wissen? heading=True
 16 289 370 15	role=staticText label=Vorschläge heading=True

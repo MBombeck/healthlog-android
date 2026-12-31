@@ -37,18 +37,15 @@ import dev.healthlog.android.designsystem.Text
 import dev.healthlog.android.designsystem.localizedString
 import dev.healthlog.android.models.AICapabilityKey
 import dev.healthlog.android.models.labs.LabsOCRFailure
+import dev.healthlog.android.screens.imaging.PickedFile
 import dev.healthlog.android.stores.AppContainer
 import dev.healthlog.android.stores.LabScanStore
 import dev.healthlog.android.stores.SettingsRoute
 import dev.healthlog.android.stores.documentExternalAIConsentGranted
 import dev.healthlog.android.stores.labsStore
 import dev.healthlog.android.stores.openSettings
-import dev.healthlog.android.util.tryOrNull
 import java.io.File
-import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
-import kotlinx.coroutines.withContext
-import okio.ByteString.Companion.toByteString
 
 /** The `@State` of the sheet. */
 internal class LabScanState(private val container: AppContainer) {
@@ -135,7 +132,7 @@ internal fun LabScanState.Chooser() {
         if (uris.isNotEmpty()) server.read(into = scan) { uris.mapNotNull { LabServerScanFlow.page(resolver, it) } }
     }
     val files = rememberLauncherForActivityResult(OpenDocument()) { uri ->
-        if (uri != null) server.readPDF(into = scan) { withContext(Dispatchers.IO) { tryOrNull { resolver.openInputStream(uri)?.use { it.readBytes().toByteString() } } } }
+        if (uri != null) server.readPDF(into = scan) { limit -> PickedFile.read(resolver, uri, limit) }
     }
     HLPage {
         Column(Modifier.fillMaxWidth(), Arrangement.spacedBy(HLSpace.xs)) {

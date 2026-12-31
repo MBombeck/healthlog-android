@@ -396,6 +396,8 @@ class Probes(Folder):
         self.assertEqual(probes.check(self.root, rows)[0], [])
         rows.append({"kind": "nameless", "capture": "*", "what": "gone", "reason": "is meant to be so"})
         self.assertIn("no longer needed", probes.check(self.root, rows)[0][0])
+        self.assertEqual(probes.check(self.root, rows, partly=True)[0], [])
+        self.assertEqual(len(probes.check(self.root, [], partly=True)[0]), 4)
 
     def test_a_touch_that_finds_nothing_this_time_keeps_its_line(self):
         for n in range(101):

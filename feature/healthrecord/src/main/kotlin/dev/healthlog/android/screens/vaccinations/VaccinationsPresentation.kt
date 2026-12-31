@@ -67,14 +67,16 @@ object VaccinationsPresentation {
     /** The place in the series, from the values of the server only. */
     fun seriesText(dose: Vaccination): String? {
         val first = dose.series.firstOrNull()
-        if (first != null) {
-            if (first.booster) return localized("vaccinations.series.booster")
-            val total = first.total ?: return localized("vaccinations.series.doseN %lld", first.position)
-            return localized("vaccinations.series.ofTotal %lld %lld", first.position, total)
-        }
+        if (first != null) return placeText(first)
         val number = dose.doseNumber ?: return null
         val total = dose.seriesDoses ?: return localized("vaccinations.series.doseN %lld", number)
         return localized("vaccinations.series.ofTotal %lld %lld", number, total)
+    }
+
+    private fun placeText(at: Vaccination.SeriesPosition): String {
+        if (at.booster) return localized("vaccinations.series.booster")
+        val total = at.total ?: return localized("vaccinations.series.doseN %lld", at.position)
+        return localized("vaccinations.series.ofTotal %lld %lld", at.position, total)
     }
 
     fun detail(dose: Vaccination, calendar: Calendar = Calendar.current, defaults: UserDefaults = UserDefaults.standard): String? =
@@ -110,6 +112,28 @@ object VaccinationsPresentation {
         .map { (year, doses) -> VaccinationYearGroup(year, doses) }
         .sortedByDescending { it.year }
 
+    /**
+     * One group for each antigen, so a combined dose stands under every one of
+     * its own, with its place in that series. A dose the server cannot place
+     * stands under its name. The antigens come first, both by name.
+     */
+    fun vaccineGroups(doses: List<Vaccination>): List<VaccinationGroup> {
+        val placed = doses.flatMap { dose ->
+            dose.series.mapNotNull { at -> at.antigen?.let { VaccinationGroup.Row(dose, at) to it } }.ifEmpty { listOf(VaccinationGroup.Row(dose, null) to null) }
+        }
+        return placed.groupBy { (row, antigen) -> (antigen != null) to (antigen ?: title(row.dose)) }
+            .map { (key, rows) -> VaccinationGroup("${key.first}:${key.second}", VaccineCatalog.name(key.second) ?: key.second, rows.map { it.first }) to key.first }
+            .sortedWith(compareByDescending<Pair<VaccinationGroup, Boolean>> { it.second }.thenBy(localizedCaseInsensitiveOrder()) { it.first.title })
+            .map { it.first }
+    }
+
+    /** Under the name of its vaccine a dose says its place in the series and its day, and what was given when that was more. */
+    fun lines(row: VaccinationGroup.Row, heading: String): Pair<String, String?> {
+        val given = title(row.dose).takeIf { it != heading }
+        val place = row.place?.let(::placeText) ?: return day(row.dose) to given
+        return place to HLRowDetail.joined(listOf(day(row.dose), given))
+    }
+
     /** From 1900 to today: a dose that was given is never in the future. */
     fun pickerRange(calendar: Calendar = Calendar.current, now: Instant = HLClock.now()): ClosedRange<Instant> {
         val earliest = CalendarDate.earliestAccepted(calendar)
@@ -129,6 +153,12 @@ object VaccinationsPresentation {
         val title = person ?: place ?: return null
         return title to (if (person == null || place == person) null else place)
     }
+}
+
+/** The doses against one antigen. */
+data class VaccinationGroup(val id: String, val title: String, val rows: List<Row>) {
+    /** [place] is null for a dose the server cannot place. */
+    data class Row(val dose: Vaccination, val place: Vaccination.SeriesPosition?)
 }
 
 /** The doses of one year. */

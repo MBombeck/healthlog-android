@@ -163,35 +163,47 @@ internal fun SeenIntake.asIntake(id: String, medicationId: String): MedicationIn
 
 /**
  * Deletes a row only while it is what the person saw, or what their own tap put
- * there. [expected] goes to the server, which checks it in one step; where the
- * server cannot, a [late] delete reads the row first. When the server says that
- * the row moved on, it is read as well: gone, an earlier send of this delete
- * landed and only its answer was lost; the same but for its version, a job
- * touched it. Anything else stands, and the person is told.
+ * there. [expected] goes to the server, which checks it in one step. A server
+ * that cannot is read first, whatever the page knows, and the row has to be
+ * exactly that one. When the server says that the row moved on, it is read as
+ * well: gone, an earlier send of this delete landed and only its answer was
+ * lost; the same but for its version, a job touched it. Anything else stands,
+ * and the person is told.
  */
 internal suspend fun MedicationsRepository.deleteAsSeen(
     medicationId: String,
     eventId: String,
     expected: IntakeUndoPrecondition?,
     seen: SeenIntake,
-    late: Boolean,
     idempotencyKey: IdempotencyKey,
 ) {
     val writeKey = expected?.idempotencyKey
 
-    // Null when it is gone, which is what the person asked for.
-    suspend fun rowAsSeen(): PaginatedIntakeEvent? = currentRow(medicationId, around = seen.scheduledFor) { it.id == eventId }?.also {
-        val isTheirs = writeKey == null || it.idempotencyKey == writeKey
-        if (!isTheirs || !seen.says(it.takenAt, it.skipped)) throw IntakeUndoPrecondition.changedSinceSeenNotice
+    suspend fun delete(condition: IntakeUndoPrecondition?) = deleteIntakeRequest(medicationId, eventId, condition, idempotencyKey)
+
+    suspend fun readAndDelete() {
+        // Gone is what the person asked for.
+        val row = currentRow(medicationId, around = seen.scheduledFor) { it.id == eventId } ?: return
+        val isTheirs = writeKey == null || row.idempotencyKey == writeKey
+        if (!isTheirs || !seen.says(row.takenAt, row.skipped)) throw IntakeUndoPrecondition.changedSinceSeenNotice
+        delete(IntakeUndoPrecondition.of(row.syncVersion, writeKey))
     }
 
-    val serverChecks = expected?.queryItems(capabilities = capabilityDefaults).orEmpty().isNotEmpty()
-    if (late && !serverChecks) rowAsSeen() ?: return
     try {
-        deleteIntakeRequest(medicationId, eventId, expected, idempotencyKey)
-    } catch (error: HLError) {
-        if (!IntakeUndoPrecondition.isChangedSinceSeen(error)) throw error
-        val row = rowAsSeen() ?: return
-        deleteIntakeRequest(medicationId, eventId, IntakeUndoPrecondition.of(row.syncVersion, writeKey), idempotencyKey)
+        if (expected?.queryItems(capabilities = capabilityDefaults).orEmpty().isEmpty()) return readAndDelete()
+        try {
+            delete(expected)
+        } catch (error: HLError) {
+            if (!IntakeUndoPrecondition.isChangedSinceSeen(error)) throw error
+            readAndDelete()
+        }
+    } catch (error: HLError.Server) {
+        // The row is gone already, or the medication and its intakes with it.
+        if (!error.refuses(404)) throw error
     }
 }
+
+// inlined: IntakeDeleteProof, ownWrite: every delete names what was seen, that of an own write its key and version as well
+// inlined: deleteRead: deleteAsSeen
+// inlined: intakeEvent: currentRow
+// inlined: serverChecksDeletes: IntakeUndoPrecondition.queryItems, empty where the server checks nothing

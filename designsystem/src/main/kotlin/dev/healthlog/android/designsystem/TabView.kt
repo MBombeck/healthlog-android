@@ -2,6 +2,7 @@ package dev.healthlog.android.designsystem
 
 import androidx.compose.animation.core.animateDpAsState
 import androidx.compose.foundation.ScrollState
+import androidx.compose.foundation.layout.requiredSize
 import androidx.compose.runtime.key
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.background
@@ -23,7 +24,6 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.selection.selectable
 import androidx.compose.foundation.selection.selectableGroup
-import androidx.compose.foundation.text.BasicText
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.LaunchedEffect
@@ -44,8 +44,11 @@ import androidx.compose.ui.unit.dp
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.emptyFlow
 
-/** `Tab(_:systemImage:value:)`. [accessibilityLabel] is read instead of the title. */
-data class Tab<Value>(val title: String, val systemImage: String, val value: Value, val accessibilityLabel: String = title)
+/**
+ * `Tab(_:systemImage:value:)`. [accessibilityLabel] is read instead of the title.
+ * [isAction] is a button among the tabs: a filled disc without a word under it, as in the web app.
+ */
+data class Tab<Value>(val title: String, val systemImage: String, val value: Value, val accessibilityLabel: String = title, val isAction: Boolean = false)
 
 /**
  * The measures of the tab bar the system draws on iOS, read off docs/screenshots
@@ -69,6 +72,10 @@ object TabBarMetrics {
     internal val iconHeight: Dp = 26.3.dp
     internal val iconSize: Dp = 23.dp
     internal val titleTop: Dp = 33.9.dp
+
+    /** The plus of the web app: `h-14 w-14`, and the arms of its sign. There it stands on the edge of the bar, here inside it, clear of what floats above. */
+    val actionDiameter: Dp = 56.dp
+    internal val actionIconSize: Dp = 20.dp
 
     /** What a page leaves free above the lower edge of the screen. */
     val safeArea: Dp = height + margin
@@ -125,6 +132,10 @@ private fun <Value> TabBar(tabs: List<Tab<Value>>, selection: Value, onSelect: (
         }
         Box(Modifier.fillMaxSize().selectableGroup()) {
             tabs.forEachIndexed { position, tab ->
+                if (tab.isAction) {
+                    Box(Modifier.offset(x = step * position).width(capsule).fillMaxHeight(), Alignment.Center) { ActionButton(tab) { onSelect(tab.value) } }
+                    return@forEachIndexed
+                }
                 val isSelected = position == index
                 val ink = if (isSelected) HLText.primary else SystemColor.label
                 Box(
@@ -143,17 +154,31 @@ private fun <Value> TabBar(tabs: List<Tab<Value>>, selection: Value, onSelect: (
                         .semantics { contentDescription = tab.accessibilityLabel },
                     contentAlignment = Alignment.TopCenter,
                 ) {
-                    // Neither grows with the text size, as on iOS.
                     Box(Modifier.offset(y = TabBarMetrics.iconTop).size(TabBarMetrics.iconWidth, TabBarMetrics.iconHeight), Alignment.Center) {
                         Image(tab.systemImage, font = Font.system(TabBarMetrics.iconSize, Font.Weight.medium), foregroundStyle = ink, filled = true)
                     }
-                    BasicText(
+                    Text(
                         tab.title, Modifier.offset(y = TabBarMetrics.titleTop).clearAndSetSemantics {},
-                        Font.system(10.dp, Font.Weight.medium).textStyle().copy(color = ink), maxLines = 1,
+                        Font.system(LocalDynamicTypeSize.current.inBar(10.dp), Font.Weight.medium), ink,
+                        lineLimit = 1, minimumScaleFactor = LocalDynamicTypeSize.current.minimumScaleInBar,
                     )
                 }
             }
         }
+    }
+}
+
+/** The ink and the page colour of the web app, which are those of this app. Like the other signs of the bar it does not grow with the text size. */
+@Composable
+private fun <Value> ActionButton(tab: Tab<Value>, action: () -> Unit) = Button(
+    action,
+    // Higher than the room inside the inset of the bar.
+    Modifier.requiredSize(TabBarMetrics.actionDiameter).testTag(tab.systemImage).semantics { contentDescription = tab.accessibilityLabel },
+    style = hlPressable(),
+) {
+    val ink = if (HLAppearance.colorScheme == ColorScheme.dark) HLSurface.primary else HLSurface.secondary
+    Box(Modifier.size(TabBarMetrics.actionDiameter).background(HLText.primary, Circle), Alignment.Center) {
+        Image("plus", font = Font.system(TabBarMetrics.actionIconSize, Font.Weight.semibold), foregroundStyle = ink)
     }
 }
 

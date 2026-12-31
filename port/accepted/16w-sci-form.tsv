@@ -45,7 +45,7 @@
 32 639 338 44	id=mentalHealth.item.1.option.1 role=button label=Antwort zwei actionable=True
 32 699 338 44	id=mentalHealth.item.1.option.0 role=button label=Antwort eins actionable=True
 16 775 370 44	id=mentalHealth.wording.toggle role=button label=Englischen Originaltext zeigen actionable=True
-154 74 94 20	role=staticText label=SCI (Schlaf) heading=True
+141 71 121 27	role=staticText label=SCI (Schlaf) heading=True
 16 62 44 44	id=mentalHealth.abort role=button label=Abbrechen actionable=True
 84 143 234 35	text=Frage 2 von 8
 112 143 75 35	text=Frage lines=1
@@ -65,7 +65,7 @@
 32 699 338 44	text=Antwort eins
 32 705 152 32	text=Antwort eins lines=1
 16 781 370 32	text=Englischen Originaltext zeigen lines=1
-154 74 94 20	text=SCI (Schlaf) lines=1
+141 71 121 27	text=SCI (Schlaf) lines=1
 # germanLight
 16 128 44 44	id=mentalHealth.step.previous role=button label=Zurück actionable=True
 64 140 274 20	role=staticText label=Frage 2 von 8 heading=True

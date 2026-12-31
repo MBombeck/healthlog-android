@@ -4,7 +4,9 @@ import dev.healthlog.android.cache.CacheKey
 import dev.healthlog.android.cache.MutationKind
 import dev.healthlog.android.cache.SWRCoordinator
 import dev.healthlog.android.models.ComplianceDay
+import dev.healthlog.android.models.DeclaredNewNames
 import dev.healthlog.android.models.Glp1DetailsDTO
+import dev.healthlog.android.models.HeroItemKind
 import dev.healthlog.android.models.IntakeStatus
 import dev.healthlog.android.models.Medication
 import dev.healthlog.android.models.MedicationDoseHistoryEnvelope
@@ -14,6 +16,8 @@ import dev.healthlog.android.models.MedicationListLayout
 import dev.healthlog.android.models.MedicationScheduleDTO
 import dev.healthlog.android.models.MedicationWireDTO
 import dev.healthlog.android.models.PaginatedIntakeEnvelope
+import dev.healthlog.android.models.ServerFeatureKey
+import dev.healthlog.android.models.ServerFeatureKeys
 import dev.healthlog.android.models.toDomain
 import dev.healthlog.android.services.APIClientProtocol
 import dev.healthlog.android.services.APIRequest
@@ -27,6 +31,7 @@ import dev.healthlog.android.util.KeyedDecodingContainer
 import dev.healthlog.android.util.KeyedEncodingContainer
 import dev.healthlog.android.util.SlotDateSerializer
 import dev.healthlog.android.util.UserDefaults
+import dev.healthlog.android.util.encodeJSON
 import dev.healthlog.android.util.WireDate
 import dev.healthlog.android.util.addingTimeInterval
 import dev.healthlog.android.util.iso8601
@@ -304,7 +309,7 @@ class MedicationsRepository(
         )
         val op = OutboxQueue.Operation(kind = OutboxKind.deleteIntake, payload = payload, idempotencyKey = idempotencyKey.raw)
         outbox.writeAhead(op) {
-            deleteAsSeen(medicationId, eventId, condition, seen, late = !seen.isRecent(), idempotencyKey)
+            deleteAsSeen(medicationId, eventId, condition, seen, idempotencyKey)
             swr?.dropEntries(listOf(eventId), from = storedTodayIntakes)
         }
     }
@@ -319,7 +324,7 @@ class MedicationsRepository(
     ) {
         // Queued without what it deletes, nobody can say whether the row is still that one.
         if (seen == null) throw IntakeUndoPrecondition.changedSinceSeenNotice
-        deleteAsSeen(medicationId, eventId, expected, seen, late = true, IdempotencyKey(idempotencyKey))
+        deleteAsSeen(medicationId, eventId, expected, seen, IdempotencyKey(idempotencyKey))
         swr?.dropEntries(listOf(eventId), from = storedTodayIntakes)
         invalidateAfterIntakeReplay()
     }
@@ -327,10 +332,25 @@ class MedicationsRepository(
     // MARK: - Private network primitives
 
     private suspend fun postMedication(body: MedicationCreate, idempotencyKey: IdempotencyKey): Medication =
-        api.send(APIRequest.post<MedicationWireDTO, _>("/api/medications", body, idempotencyKey = idempotencyKey)).toDomain()
+        api.send(writing(HTTPMethod.post, "/api/medications", encodeJSON(body), idempotencyKey)).toDomain()
 
     private suspend fun putMedication(id: String, patch: MedicationPatch, idempotencyKey: IdempotencyKey): Medication =
-        api.send(APIRequest.put<MedicationWireDTO, _>("/api/medications/$id", patch, idempotencyKey = idempotencyKey)).toDomain()
+        api.send(writing(HTTPMethod.put, "/api/medications/$id", encodeJSON(patch), idempotencyKey)).toDomain()
+
+    /**
+     * Names what this app can show, as every read does. Without it the server
+     * takes the form for that of an older app: it would keep "on the skin" where
+     * another one was chosen, and answer with other words than the list.
+     */
+    private fun writing(method: HTTPMethod, path: String, body: ByteArray, idempotencyKey: IdempotencyKey) = APIRequest<MedicationWireDTO>(
+        method = method,
+        path = path,
+        body = body,
+        extraHeaders = DeclaredNewNames.readValue(ServerFeatureKeys.storedValue(capabilityDefaults))
+            .takeIf { ServerFeatureKeys.isOpen(ServerFeatureKey.topical, capabilityDefaults) }
+            ?.let { mapOf(HeroItemKind.declaredHeader to it) }.orEmpty(),
+        idempotencyKey = idempotencyKey,
+    )
 
     internal suspend fun putIntake(medicationId: String, eventId: String, patch: IntakePatch, idempotencyKey: IdempotencyKey): MedicationIntake =
         api.send(
@@ -440,9 +460,11 @@ class MedicationsRepository(
         val autoMarkTaken: Boolean? = null,
         /** An empty text removes it. */
         val note: String? = null,
-        /** Null above keeps the stored value. These two send the null that clears it. */
+        val minimumStockDoses: Int? = null,
+        /** Null above keeps the stored value. These send the null that clears it. */
         val clearsEndsOn: Boolean = false,
         val clearsDosesPerUnit: Boolean = false,
+        val clearsMinimumStock: Boolean = false,
     ) {
         /** Whether this only switches the medication off, see [archive]. */
         internal val isArchive: Boolean
@@ -471,6 +493,8 @@ class MedicationsRepository(
                 trackIntake = c.decodeIfPresent<Boolean>("trackIntake"),
                 autoMarkTaken = c.decodeIfPresent<Boolean>("autoMarkTaken"),
                 note = c.decodeIfPresent<String>("note"),
+                minimumStockDoses = c.decodeIfPresent<Int>("minimumStockDoses"),
+                clearsMinimumStock = c.contains("minimumStockDoses") && c.decodeNil("minimumStockDoses"),
                 clearsEndsOn = c.contains("endsOn") && c.decodeNil("endsOn"),
                 clearsDosesPerUnit = c.contains("dosesPerUnit") && c.decodeNil("dosesPerUnit"),
             )
@@ -501,6 +525,11 @@ class MedicationsRepository(
                 c.encodeIfPresent(value.trackIntake, "trackIntake")
                 c.encodeIfPresent(value.autoMarkTaken, "autoMarkTaken")
                 c.encodeIfPresent(value.note, "note")
+                if (value.clearsMinimumStock && value.minimumStockDoses == null) {
+                    c.encodeNil("minimumStockDoses")
+                } else {
+                    c.encodeIfPresent(value.minimumStockDoses, "minimumStockDoses")
+                }
             }
         }
     }

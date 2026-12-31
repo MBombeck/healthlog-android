@@ -51,7 +51,6 @@ import dev.healthlog.android.designsystem.HLButtonPair
 import dev.healthlog.android.designsystem.HLCard
 import dev.healthlog.android.designsystem.HLCardStyle
 import dev.healthlog.android.designsystem.HLColor
-import dev.healthlog.android.designsystem.HLInsightProse
 import dev.healthlog.android.designsystem.HLLinkButton
 import dev.healthlog.android.designsystem.HLRadius
 import dev.healthlog.android.designsystem.HLSourcesLink
@@ -170,7 +169,9 @@ private fun FollowsTheTail(scroll: ScrollState, store: CoachConversationStore, c
 private fun Turn(store: CoachConversationStore, entry: CoachChatEntry, onRemember: (String) -> Unit) = Column(Modifier.fillMaxWidth(), Arrangement.spacedBy(HLSpace.xs)) {
     val isUser = entry.role == CoachChatRole.user
     val remember = localizedString("coach.remember.action")
-    ContextMenu({ if (isUser) Button(remember, "brain.head.profile") { onRemember(entry.content) } }, isEnabled = isUser && entry.content.isNotBlank()) { CoachMessageBubble(entry, isUser) }
+    ContextMenu({ if (isUser) Button(remember, "brain.head.profile") { onRemember(entry.content) } }, isEnabled = isUser && entry.content.isNotBlank()) {
+        CoachMessageBubble(entry, isUser, isArriving = !isUser && store.isResponding && entry.id == store.chat.last().id)
+    }
     if (!isUser) {
         CoachReplyActions(store, entry.id)
         CoachAnswerExtras(store, entry.id)
@@ -178,9 +179,9 @@ private fun Turn(store: CoachConversationStore, entry: CoachChatEntry, onRemembe
 }
 
 @Composable
-private fun CoachMessageBubble(entry: CoachChatEntry, isUser: Boolean) {
-    val spoken = localizedString(if (isUser) "You: " else "coach.bubble.prefix") + entry.content
-    CoachBubble(HLInsightProse.attributed(entry.content), isUser, Modifier.clearAndSetSemantics { contentDescription = spoken })
+private fun CoachMessageBubble(entry: CoachChatEntry, isUser: Boolean, isArriving: Boolean) {
+    val spoken = if (isUser) localizedString("You: ") + entry.content else localizedString("coach.bubble.prefix") + CoachProse.spoken(entry.content)
+    CoachBubble(entry.content, isUser, Modifier.clearAndSetSemantics { contentDescription = spoken }, isArriving)
 }
 
 /** Three dots, one of them lit after the other. They stand still under reduced motion. */
@@ -298,6 +299,6 @@ internal fun Modifier.readAloudWhenItAppears(): Modifier = semantics(mergeDescen
 internal fun coachTopInset(): Dp = LocalSafeAreaInsets.current.calculateTopPadding()
 
 // inlined: visibleEntries, isAssistant, canRemember, submit, offerSeed, rememberToast, accessibilityPrefix, dotOpacity, disclosure, loadTrailIfNeeded, cadenceLabel, CoachSuggestionAcceptedNote: the parts above
-// inlined: markdownAttributed: HLInsightProse.attributed
+// inlined: markdownAttributed: CoachProse
 // omitted: CoachGuardrailNotice, isShowingGuardrailNotice, canOfferExternalArm: the refusal of a model on the phone
 // inlined: HLMaterialBackground: HLSheetScaffold draws the glass of its bar, and the field stands in HlBottomBar

@@ -76,6 +76,8 @@ private fun MedicationWireDTO.foldServerFields(into: Medication): Medication = i
     previousCourseEndedOn = previousCourseEndedOn,
     reorderLeadDays = reorderLeadDays,
     lowStockTriggerDays = lowStockTriggerDays,
+    minimumStockDoses = minimumStockDoses,
+    belowMinimumStock = belowMinimumStock,
     note = MedicationWireDTO.displayNote(note),
 )
 

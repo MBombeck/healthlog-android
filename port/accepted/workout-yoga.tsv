@@ -16,14 +16,14 @@
 32 196 338 68	role=staticText label=Dienstag, 24. November 2026 um 19:00
 32 312 78 32	role=staticText label=Quelle heading=True
 32 369 338 67	role=staticText label=Datenquelle, Manuell
-181 74 40 20	role=staticText label=Yoga heading=True
+175 71 51 27	role=staticText label=Yoga heading=True
 16 62 44 44	id=BackButton role=button label=Zurück actionable=True
 32 144 121 50	text=30:00 lines=1
 32 196 338 68	text=Dienstag, 24. November 2026 um 19:00 lines=2
 32 312 78 32	text=Quelle lines=1
 32 369 143 32	text=Datenquelle lines=1
 32 403 97 32	text=Manuell lines=1
-181 74 40 20	text=Yoga lines=1
+175 71 51 27	text=Yoga lines=1
 # germanLight
 32 144 99 41	id=workout.duration role=staticText label=Dauer 30:00
 32 187 271 18	role=staticText label=Dienstag, 24. November 2026 um 19:00

@@ -4,6 +4,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.unit.Density
+import androidx.compose.ui.unit.Dp
 import kotlin.math.abs
 
 /**
@@ -52,6 +53,18 @@ fun DynamicTypeSizeLimit(largest: DynamicTypeSize, content: @Composable () -> Un
         content = content,
     )
 }
+
+/**
+ * The size of a word in a bar, a segment or a tab. These keep their height, so
+ * the word grows only as far as it has room. iOS leaves them small and shows a
+ * large copy under a long press; Android has no such copy.
+ */
+internal fun DynamicTypeSize.inBar(size: Dp): Dp = size * scale.coerceIn(1f, LARGEST_IN_BAR)
+
+/** How far such a word shrinks before its end is cut: to the size it has at the default text size. */
+internal val DynamicTypeSize.minimumScaleInBar: Float get() = 1f / scale.coerceIn(1f, LARGEST_IN_BAR)
+
+private const val LARGEST_IN_BAR = 1.35f
 
 /** Points of `.body` at the default size. */
 internal const val BODY_SIZE = 17f

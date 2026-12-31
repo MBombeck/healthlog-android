@@ -22,14 +22,14 @@
 32 328 338 68	id=coachMemory.fact.f2 role=other actions=['Löschen']
 32 328 338 68	role=staticText label=Prefers short answers with one next step.
 32 428 338 44	id=coachMemory.forgetAll role=button label=Alles vergessen actionable=True
-115 74 172 20	role=staticText label=Assistent-Gedächtnis heading=True
+91 71 220 27	role=staticText label=Assistent-Gedächtnis heading=True
 16 62 44 44	id=BackButton role=button label=Zurück actionable=True
 16 136 370 30	text=Ziele lines=1
 32 182 338 68	text=Would like to walk every evening. lines=2
 16 282 370 30	text=Vorlieben lines=1
 32 328 338 68	text=Prefers short answers with one next step. lines=2
 32 434 187 32	text=Alles vergessen lines=1
-115 74 172 20	text=Assistent-Gedächtnis lines=1
+91 71 220 27	text=Assistent-Gedächtnis lines=1
 # germanLight
 16 136 370 15	role=staticText label=Ziele heading=True
 32 167 338 44	id=coachMemory.fact.f1 role=other actions=['Löschen']

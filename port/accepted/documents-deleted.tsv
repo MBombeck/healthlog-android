@@ -14,14 +14,14 @@
 32 136 338 133	id=documents.trash.row.x1 role=staticText label=Alter Arztbrief, Gelöscht am 25. Nov., wird am 25. Dez. entfernt actions=['Endgültig löschen', 'Wiederherstellen']
 32 285 338 132	id=documents.trash.row.x2 role=staticText label=unbenannt.pdf, Gelöscht am 20. Nov., wird am 20. Dez. entfernt actions=['Endgültig löschen', 'Wiederherstellen']
 32 433 338 99	role=staticText label=Gelöschte Dokumente bleiben 30 Tage hier, danach werden sie endgültig entfernt.
-137 74 128 20	role=staticText label=Zuletzt gelöscht heading=True
+119 71 164 27	role=staticText label=Zuletzt gelöscht heading=True
 16 62 44 44	id=BackButton role=button label=Zurück actionable=True
 32 174 167 32	text=Alter Arztbrief lines=1
 32 208 338 61	text=Gelöscht am 25. Nov., wird am 25. Dez. entfernt lines=2
 32 322 176 32	text=unbenannt.pdf lines=1
 32 357 338 61	text=Gelöscht am 20. Nov., wird am 20. Dez. entfernt lines=2
 32 433 338 99	text=Gelöschte Dokumente bleiben 30 Tage hier, danach werden sie endgültig entfernt. lines=3
-137 74 128 20	text=Zuletzt gelöscht lines=1
+119 71 164 27	text=Zuletzt gelöscht lines=1
 # germanLight
 32 136 338 44	id=documents.trash.row.x1 role=staticText label=Alter Arztbrief, Gelöscht am 25. Nov., wird am 25. Dez. entfernt actions=['Endgültig löschen', 'Wiederherstellen']
 32 196 338 44	id=documents.trash.row.x2 role=staticText label=unbenannt.pdf, Gelöscht am 20. Nov., wird am 20. Dez. entfernt actions=['Endgültig löschen', 'Wiederherstellen']

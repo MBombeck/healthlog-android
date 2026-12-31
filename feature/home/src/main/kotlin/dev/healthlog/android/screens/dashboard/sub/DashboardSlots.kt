@@ -1,10 +1,12 @@
 package dev.healthlog.android.screens.dashboard.sub
 
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.layout.layout
@@ -47,6 +49,8 @@ import dev.healthlog.android.stores.DashboardLayoutStore
 import dev.healthlog.android.stores.DashboardStore
 import dev.healthlog.android.stores.todayState
 import dev.healthlog.android.util.Task
+import kotlin.time.Duration.Companion.seconds
+import kotlinx.coroutines.delay
 
 /** The line that says when the server was last asked. This is the one page that keeps it once all is settled. */
 @Composable
@@ -67,7 +71,8 @@ fun DashboardMetricsLead(container: AppContainer, onShowIntakes: () -> Unit) {
         homeD = ServerFeatureKeys.isOpen(ServerFeatureKey.dailyAsks),
         heroNamesMedications = heroNames,
     )
-    if (!isShown) return
+    // The doses of an earlier day say nothing about today's.
+    if (!isShown || container.overview.dashboardStore.showsEarlierDay) return
     val medications = container.medicationsStore
     val today = medications.todayState
     ComplianceRingCard(
@@ -93,12 +98,36 @@ fun DashboardMetricsHost(container: AppContainer, doors: DashboardDoors, onTap: 
     val summary = store.summary
     if (summary == null) {
         // A summary that failed is the banner at the top with its way to try again, not a second message and no endless outline.
-        val state = DashboardMetricsSectionState.resolve(hasSummary = false, hasError = store.error != null, isLoading = store.isLoading)
+        // Without a connection a request waits a minute for one: that is no loading either, and the card at the top says so.
+        val hasFailed = store.error != null || !container.backendAvailability.isOnline
+        val state = DashboardMetricsSectionState.resolve(hasSummary = false, hasError = hasFailed, isLoading = store.isLoading && !hasFailed)
         if (state != DashboardMetricsSectionState.error) SkeletonContent()
         return
     }
+    if (!tilesAreSettled(container)) return SkeletonContent()
     Tiles(container, summary, doors, onTap)
 }
+
+/**
+ * Which tiles stand, in which order and with which arrow comes from three more
+ * reads. Drawn before them the tiles stood in the standard order for a moment
+ * and then changed places. They wait for them, but not for long, and not
+ * without a connection.
+ */
+@Composable
+private fun tilesAreSettled(container: AppContainer): Boolean {
+    val layoutStore = container.overview.dashboardLayoutStore
+    var waited by rememberSaveable { mutableStateOf(false) }
+    LaunchedEffect(Unit) {
+        delay(tilePatience)
+        waited = true
+    }
+    val isHere = layoutStore.lastUpdatedAt != null && container.overview.dailyBriefingStore.snapshotBriefing != null &&
+        container.insightsStore.run { comprehensive != null || error != null }
+    return waited || isHere || !container.backendAvailability.isOnline
+}
+
+private val tilePatience = 1.5.seconds
 
 @Composable
 private fun Tiles(container: AppContainer, summary: DashboardSummary, doors: DashboardDoors, onTap: (MetricKind) -> Unit) {

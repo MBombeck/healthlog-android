@@ -167,14 +167,14 @@ class DocumentIntake(private val container: AppContainer, private val context: C
     /** Every picked file counts, readable or not. */
     fun filesArrived(uris: List<Uri>) {
         val files = uris.map { PickedFile.of(context.contentResolver, it) }
-        start { DocumentDropIntake.drafts(files, acceptedExtensions, target.episodeId, target.preset) }
+        start { DocumentDropIntake.drafts(files, store.usage, acceptedExtensions, target.episodeId, target.preset) }
     }
 
     fun photosArrived(uris: List<Uri>) = start {
         val drafts = uris.mapIndexedNotNull { index, uri ->
             DocumentImageEncoder.page(ImageDecoder.createSource(context.contentResolver, uri))?.let { draft(it.jpeg, "photo-${index + 1}.jpg", "image/jpeg") }
         }
-        drafts to uris.size - drafts.size
+        PickedDrafts(drafts, unreadable = uris.size - drafts.size)
     }
 
     fun photoArrived(taken: Boolean) {
@@ -225,14 +225,14 @@ class DocumentIntake(private val container: AppContainer, private val context: C
         val files = shared
         start {
             val pdf = DocumentImageEncoder.pdf(scan)?.let { draft(it, "scan.pdf", DocumentDropIntake.pdf) }
-            val (drafts, unreadable) = DocumentDropIntake.drafts(files, acceptedExtensions, target.episodeId, target.preset)
-            listOfNotNull(pdf) + drafts to unreadable
+            val picked = DocumentDropIntake.drafts(files, store.usage, acceptedExtensions, target.episodeId, target.preset)
+            picked.copy(drafts = listOfNotNull(pdf) + picked.drafts)
         }
     }
 
     fun retry() {
         val drafts = refused
-        start { drafts to 0 }
+        start { PickedDrafts(drafts) }
     }
 
     private fun draft(data: ByteString, filename: String, mimeType: String): DocumentUploadDraft =
@@ -241,7 +241,7 @@ class DocumentIntake(private val container: AppContainer, private val context: C
     private fun isOurs(): Boolean = owner != null && owner == currentOwner()
 
     /** Not bound to the page: that may be behind the lock by now. */
-    private fun start(read: suspend () -> Pair<List<DocumentUploadDraft>, Int>) {
+    private fun start(read: suspend () -> PickedDrafts) {
         if (isUploading || !isOurs()) return
         forget()
         isUploading = true
@@ -249,10 +249,10 @@ class DocumentIntake(private val container: AppContainer, private val context: C
         val onStored = target.onStored
         Task {
             try {
-                val (drafts, unreadable) = read()
+                val picked = read()
                 // Reading takes a moment, and another record may be open after it.
-                if (!isOurs() || drafts.isEmpty() && unreadable == 0) return@Task
-                show(store.importAll(drafts, unreadable, onStored))
+                if (!isOurs() || picked.isEmpty) return@Task
+                show(store.importAll(picked, onStored))
             } finally {
                 isUploading = false
             }

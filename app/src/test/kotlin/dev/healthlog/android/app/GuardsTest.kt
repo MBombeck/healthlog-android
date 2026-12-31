@@ -103,6 +103,16 @@ class GuardsTest {
         assertEquals("missing in configChanges", emptyList<String>(), changes - handled.toSet())
     }
 
+    /** A picked film read whole ends the app: no `catch` for a failed read holds a lack of memory. */
+    @Test
+    fun `what another app hands over is read with a limit`() {
+        val opening = File("..").walkTopDown().onEnter { it.name != "build" && it.name != "test" }
+            .filter { it.extension == "kt" && "/src/main/" in it.path && "openInputStream(" in it.readText() }.toList()
+        assertTrue("$opening", opening.size >= 3)
+        val whole = Regex("""openInputStream\([^)]*\)[^\n]*(readBytes|readAllBytes|readText|source\(\))""")
+        assertEquals(emptyList<String>(), opening.filter { whole.containsMatchIn(it.readText()) }.map { it.name })
+    }
+
     /**
      * What is settled comes out of the store, the ledger and the queue. A page that remembers it under keys of its own
      * misses the writer nobody thought of, and names a dose that is done as the next one.
@@ -132,7 +142,7 @@ class GuardsTest {
     }
 
     /**
-     * The totals this phone sent belong to it alone (`SentTotals`): carried to a
+     * The totals this phone sent belong to it alone (`SentLedger`): carried to a
      * new phone, they would let it lower the days another one counted. Neither a
      * backup nor a device transfer takes anything of the app along.
      */

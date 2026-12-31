@@ -94,7 +94,7 @@
 32 934 338 127	role=other label=Rang 8: Nightscout actions=['Nach oben', 'Nach unten']
 32 1077 338 127	role=other label=Rang 9: Strava actions=['Nach oben', 'Nach unten']
 32 1220 338 127	role=other label=Rang 10: Import actions=['Nach oben', 'Nach unten']
-135 74 132 20	role=staticText label=Quellen-Priorität heading=True
+117 71 169 27	role=staticText label=Quellen-Priorität heading=True
 16 62 44 44	id=BackButton role=button label=Zurück actionable=True
 342 62 44 44	role=button label=Weitere Aktionen actionable=True
 16 136 370 30	text=Schritte lines=1
@@ -125,7 +125,7 @@
 32 1267 41 32	text=10. lines=1
 140 1220 79 32	text=Import lines=1
 140 1254 154 93	text=Noch keine Werte aus dieser Quelle lines=3
-135 74 132 20	text=Quellen-Priorität lines=1
+117 71 169 27	text=Quellen-Priorität lines=1
 # germanLight
 16 136 370 15	role=staticText label=Schritte heading=True
 32 167 338 44	role=other label=Rang 1: Apple Health actions=['Nach oben', 'Nach unten']

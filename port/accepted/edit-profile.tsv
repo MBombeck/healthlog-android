@@ -142,7 +142,7 @@
 32 2134 184 32	role=button label=Datumsformat value=Automatisch actionable=True
 32 2198 338 69	id=editProfile.timeZoneRow role=button label=Zeitzone, Berlin actionable=True
 32 2283 338 99	role=staticText label=Erinnerungen, Tagesgrenzen und Berichte folgen dieser Zeitzone.
-135 90 132 20	role=staticText label=Profil bearbeiten heading=True
+117 87 167 27	role=staticText label=Profil bearbeiten heading=True
 16 78 44 44	id=hl.sheet.close role=button label=Schließen actionable=True
 16 152 370 30	text=Foto lines=1
 47 218 35 32	text=RE lines=1
@@ -171,8 +171,8 @@
 32 1453 338 35	text=101575519 lines=1
 32 1503 338 64	text=Steht auf dem Arztbericht und in den FHIR-Daten. lines=2
 16 1592 370 30	text=Einheiten lines=1
-90 1652 53 15	text=Metrisch lines=1
-262 1652 47 15	text=Imperial lines=1
+81 1649 71 20	text=Metrisch lines=1
+254 1649 63 20	text=Imperial lines=1
 32 1697 99 32	text=Gewicht lines=1
 32 1734 30 32	text=kg lines=1
 32 1782 116 32	text=Blutdruck lines=1
@@ -187,7 +187,7 @@
 32 2198 104 32	text=Zeitzone lines=1
 32 2235 71 32	text=Berlin lines=1
 32 2283 338 99	text=Erinnerungen, Tagesgrenzen und Berichte folgen dieser Zeitzone. lines=3
-135 90 132 20	text=Profil bearbeiten lines=1
+117 87 167 27	text=Profil bearbeiten lines=1
 # germanLight
 16 152 370 15	role=staticText label=Foto heading=True
 108 210 117 18	id=editProfile.avatarPicker role=button label=Foto hinzufügen actionable=True

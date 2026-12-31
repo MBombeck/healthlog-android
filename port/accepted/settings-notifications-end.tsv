@@ -174,7 +174,7 @@
 32 562 338 93	role=staticText label=Zeigt auf diesem Telefon, wie eine Erinnerung ankommt. Es wird nichts gesendet.
 32 702 270 32	role=staticText label=System-Einstellungen heading=True
 32 755 338 119	id=notifications.systemSettings role=button label=System-Einstellungen öffnen actionable=True
-151 74 99 20	role=staticText label=Mitteilungen heading=True
+138 71 126 27	role=staticText label=Mitteilungen heading=True
 16 62 44 44	id=BackButton role=button label=Zurück actionable=True
 342 62 44 44	id=notifications.info role=button label=Info zu Mitteilungen actionable=True
 32 -3789 246 32	text=Geräteberechtigung lines=1
@@ -233,7 +233,7 @@
 32 562 338 93	text=Zeigt auf diesem Telefon, wie eine Erinnerung ankommt. Es wird nichts gesendet. lines=3
 32 702 270 32	text=System-Einstellungen lines=1
 32 806 301 68	text=System-Einstellungen öffnen lines=2
-151 74 99 20	text=Mitteilungen lines=1
+138 71 126 27	text=Mitteilungen lines=1
 # germanLight
 32 -2241 338 18	role=staticText label=Geräteberechtigung heading=True
 32 -2198 338 44	role=staticText label=Mitteilungen sind an

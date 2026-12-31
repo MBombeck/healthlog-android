@@ -86,7 +86,7 @@
 32 2204 338 132	id=seizures.list.row role=button label=Notfallmed. actionable=True actions=['Löschen', 'Details bearbeiten']
 32 2352 338 168	id=seizures.list.row role=button label=Verdacht actionable=True actions=['Löschen', 'Details bearbeiten']
 16 2543 370 44	id=seizures.list.loadOlder role=button label=Mehr laden actionable=True
-139 74 124 20	role=staticText label=Anfallskalender heading=True
+122 71 157 27	role=staticText label=Anfallskalender heading=True
 16 62 44 44	id=BackButton role=button label=Zurück actionable=True
 298 62 44 44	id=seizures.toolbar.more role=button label=Mehr actionable=True
 342 62 44 44	id=seizures.toolbar.add role=button label=Anfall erfassen actionable=True
@@ -121,7 +121,7 @@
 32 2458 242 29	text=13. Nov. 2026, 3 Anfälle lines=1
 32 2491 96 29	text=Verdacht lines=1
 132 2549 138 32	text=Mehr laden lines=1
-139 74 124 20	text=Anfallskalender lines=1
+122 71 157 27	text=Anfallskalender lines=1
 # germanLight
 0 0 402 874	id=seizures.screen role=other
 16 136 370 15	role=staticText label=Schnell erfassen heading=True

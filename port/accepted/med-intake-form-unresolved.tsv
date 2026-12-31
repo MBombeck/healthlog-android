@@ -132,7 +132,7 @@
 32 391 338 35	id=med.intake_form.dose role=textField label=250 mg value=250 mg actionable=True
 32 441 338 134	role=staticText label=Vorbelegt mit der geplanten Dosis. Ändere sie nur, wenn du eine andere Menge genommen hast.
 32 579 338 99	id=med.intake_form.counts_for role=staticText label=Zählt für die passende Einnahme, sobald der Eintrag übertragen ist.
-125 90 152 20	role=staticText label=Einnahme erfassen heading=True
+104 87 194 27	role=staticText label=Einnahme erfassen heading=True
 16 78 44 44	id=hl.sheet.close role=button label=Abbrechen actionable=True
 342 78 44 44	id=med.intake_form.save role=button label=Einnehmen actionable=True
 16 -276 259 49	text=Medikamente
@@ -200,7 +200,7 @@
 32 391 338 35	text=250 mg lines=1
 32 441 338 134	text=Vorbelegt mit der geplanten Dosis. Ändere sie nur, wenn du eine andere Menge genommen hast. lines=4
 32 579 338 99	text=Zählt für die passende Einnahme, sobald der Eintrag übertragen ist. lines=3
-125 90 152 20	text=Einnahme erfassen lines=1
+104 87 194 27	text=Einnahme erfassen lines=1
 # germanLight
 16 74 214 41	role=staticText label=Medikamente heading=True
 298 74 44 44	id=medications.header.customizeButton role=button label=Anpassen actionable=True

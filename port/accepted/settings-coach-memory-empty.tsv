@@ -9,11 +9,11 @@
 # germanLargestFont
 73 194 257 35	role=staticText label=Noch nichts gelernt heading=True
 32 236 338 176	role=staticText label=Was der Assistent beim Chatten über dich aufschnappt, erscheint hier, und du kannst jeden Eintrag wieder vergessen lassen.
-115 74 172 20	role=staticText label=Assistent-Gedächtnis heading=True
+91 71 220 27	role=staticText label=Assistent-Gedächtnis heading=True
 16 62 44 44	id=BackButton role=button label=Zurück actionable=True
 73 194 257 35	text=Noch nichts gelernt lines=1
 32 236 338 176	text=Was der Assistent beim Chatten über dich aufschnappt, erscheint hier, und du kannst jeden Eintrag wieder vergessen lassen. lines=5
-115 74 172 20	text=Assistent-Gedächtnis lines=1
+91 71 220 27	text=Assistent-Gedächtnis lines=1
 # germanLight
 123 194 155 20	role=staticText label=Noch nichts gelernt heading=True
 32 222 338 58	role=staticText label=Was der Assistent beim Chatten über dich aufschnappt, erscheint hier, und du kannst jeden Eintrag wieder vergessen lassen.

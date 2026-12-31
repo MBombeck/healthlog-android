@@ -14,7 +14,7 @@ import java.time.LocalDate
 
 /** The insights as the shell puts them together. A page of another module stands there by its name. */
 @Composable
-fun InsightsStack(container: AppContainer) = Box {
+fun InsightsStack(container: AppContainer, model: InsightsPagerModel = remember { InsightsPagerModel() }) = Box {
     val path = remember { mutableStateListOf<Any>() }
     val doors = remember {
         InsightsDoors(
@@ -28,6 +28,7 @@ fun InsightsStack(container: AppContainer) = Box {
             InsightsContainerScreen(
                 container, doors, routes = { InsightsMetricRoutes(openMeasurements = { path += "readings" }) },
                 specialPage = { page -> InsightsPageHead(onBack = null, head = { HLTabHeader(page.slug) }) {} },
+                model = model,
             )
         },
         destination = { route -> HLNavigationPage(onBack = { path.removeAt(path.lastIndex) }, title = "$route") {} },

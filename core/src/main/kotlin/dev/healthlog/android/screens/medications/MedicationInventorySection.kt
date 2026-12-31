@@ -3,6 +3,7 @@ package dev.healthlog.android.screens.medications
 import dev.healthlog.android.designsystem.HLValueFormat
 import dev.healthlog.android.models.InventorySanity
 import dev.healthlog.android.models.MedicationSupplySummary
+import dev.healthlog.android.models.ServerName
 import dev.healthlog.android.util.localized
 
 /**
@@ -64,12 +65,12 @@ object MedicationInventorySection {
         return if (doses % 1.0 == 0.0) doses.toLong().toString() else HLValueFormat.number(doses, fractionDigits = 0..1)
     }
 
-    /** A state of a newer server is shown as it came. */
+    /** A state of a newer server reads as words. */
     fun stateLabel(state: String): String = when (state) {
         "ACTIVE" -> localized("med.inventory.state.active")
         "IN_USE" -> localized("med.inventory.state.in_use")
         "EXPIRED" -> localized("med.inventory.state.expired")
         "USED_UP" -> localized("med.inventory.state.used_up")
-        else -> state
+        else -> ServerName.readable(state)
     }
 }

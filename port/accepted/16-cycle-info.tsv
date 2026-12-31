@@ -326,7 +326,7 @@
 16 3896 370 35	role=staticText label=Was gerade passiert heading=True
 32 3955 338 261	role=staticText label=Tag 12, Follikelphase
 32 4232 105 37	id=sources.cycle role=button label=Quellen und Methode actionable=True
-174 74 53 20	role=staticText label=Zyklus heading=True
+167 71 67 27	role=staticText label=Zyklus heading=True
 16 62 44 44	id=BackButton role=button label=Zurück actionable=True
 298 62 44 44	id=cycle.info role=button label=Info zu Zyklus actionable=True
 342 62 44 44	id=cycle.home.advancedSettings role=button label=Einstellungen actionable=True
@@ -342,7 +342,7 @@
 32 2307 338 159	id=sources.ref.wilcox-bmj-2000 role=button label=Quelle öffnen value=Wilcox BMJ 2000 actionable=True
 16 2502 370 60	id=learnMore.the-cycle-as-a-vital-sign role=button label=Mehr erfahren: Der Menstruationszyklus als Vitalzeichen actionable=True
 16 2582 370 221	role=staticText label=Allgemeine Informationen aus veröffentlichten Leitlinien und Studien, keine ärztliche Beurteilung deiner Person. Referenzbereiche sind Richtwerte; dein Labor, deine Ärztin oder dein Arzt und deine Vorgeschichte gehen vor.
-174 90 53 20	role=staticText label=Zyklus heading=True
+167 87 67 27	role=staticText label=Zyklus heading=True
 16 78 44 44	id=hl.sheet.close role=button label=Schließen actionable=True
 149 229 104 89	text=in 17 Tagen
 160 229 35 44	text=in lines=1
@@ -458,7 +458,7 @@
 70 4095 222 29	text=Tag 12, Follikelphase lines=1
 32 4144 338 72	text=Die Energie kehrt zurück. Ein frischer Start. lines=2
 58 4236 79 29	text=Quellen lines=1
-174 74 53 20	text=Zyklus lines=1
+167 71 67 27	text=Zyklus lines=1
 32 168 160 32	text=Follikelphase lines=1
 32 208 338 750	text=Dein Östrogenspiegel steigt wieder, und viele fühlen sich jetzt klarer, leichter und motivierter. Das ist oft ein gutes Fenster für neue Ideen, Konzentration und Aktivität. Dein Körper bereitet eine Eizelle auf den Eisprung vor. Stimmung und Haut werden häufig besser. Wenn du auf eine Schwangerschaft hinarbeitest, werden die kommenden Tage fruchtbarer. Nutze den Aufschwung, aber du musst nicht alles auf einmal schaffen. lines=20
 32 1011 338 68	text=Zyklusphasen und Vorhersagen lines=2
@@ -472,7 +472,7 @@
 32 2341 313 125	text=Der Zeitpunkt des fruchtbaren Fensters schwankt stark; Kalenderschätzungen sind keine Verhütungsmethode. lines=4
 64 2516 281 32	text=Mehr erfahren lines=1
 16 2582 370 221	text=Allgemeine Informationen aus veröffentlichten Leitlinien und Studien, keine ärztliche Beurteilung deiner Person. Referenzbereiche sind Richtwerte; dein Labor, deine Ärztin oder dein Arzt und deine Vorgeschichte gehen vor. lines=7
-174 90 53 20	text=Zyklus lines=1
+167 87 67 27	text=Zyklus lines=1
 # germanLight
 21 128 360 360	role=other label=Zyklus value=in 17 Tagen, Zyklustag 12
 16 512 370 20	role=staticText label=Vorhersage heading=True

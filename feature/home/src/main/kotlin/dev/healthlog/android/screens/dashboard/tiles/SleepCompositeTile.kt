@@ -51,7 +51,7 @@ object SleepCompositeTile {
 
     fun combinedLabel(metric: DashboardMetric, stages: StagesBreakdown?, verdicts: TileTrendVerdicts): String {
         val title = MetricKind.sleep.descriptor.title
-        val trend = metric.dashboardTrend.spokenDirection?.let { it + metric.spokenVerdictSuffix(verdicts) }
+        val trend = verdicts.trend(metric).spokenDirection?.let { it + metric.spokenVerdictSuffix(verdicts) }
         val value = if (stages != null && stages.total > 0) {
             localized(
                 "dashboard.sleep.a11y.stages %@ %@ %lld %lld %lld %lld",
@@ -79,7 +79,7 @@ fun SleepCompositeTile(
         testTag = "tile.${MetricKind.sleep.rawValue}"
     }
     val header = @Composable {
-        HLTileHeaderRow(MetricKind.sleep.descriptor.sfSymbol, MetricKind.sleep.descriptor.titleCompact) { TrendChip(metric.dashboardTrend, mode = trendVerdicts.mode(metric)) }
+        HLTileHeaderRow(MetricKind.sleep.descriptor.sfSymbol, MetricKind.sleep.descriptor.titleCompact) { TrendChip(trendVerdicts.trend(metric), mode = trendVerdicts.mode(metric)) }
     }
     val hours = SleepCompositeTile.rowHours(metric.latestValue)
     when (size) {

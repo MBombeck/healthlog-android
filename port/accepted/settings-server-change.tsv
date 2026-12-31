@@ -47,13 +47,13 @@
 32 630 338 69	id=settings.server.versionRow role=staticText label=Version, v1.51.0
 32 706 338 69	id=settings.server.commitRow role=staticText label=Commit, d06ce36
 32 783 338 69	id=settings.server.builtAtRow role=staticText label=Build-Datum, 2026-12-19T09:00:00Z
-174 74 53 20	role=staticText label=Server heading=True
+167 71 67 27	role=staticText label=Server heading=True
 16 62 44 44	id=BackButton role=button label=Zurück actionable=True
 32 160 101 32	role=staticText label=Adresse heading=True
 32 204 338 68	role=staticText label=https:// wird automatisch ergänzt.
 44 309 314 35	id=settings.server.changeSheet.urlField role=textField label=z. B. meinserver.example.com value=https://health.example.org actionable=True
 16 420 370 77	id=settings.server.changeSheet.confirm role=button label=Wechseln und neu anmelden actionable=True
-135 90 133 20	role=staticText label=Server wechseln heading=True
+117 87 168 27	role=staticText label=Server wechseln heading=True
 16 78 44 44	id=settings.server.changeSheet.cancel role=button label=Abbrechen actionable=True
 32 144 198 32	text=Aktueller Server lines=1
 32 201 97 32	text=Adresse lines=1
@@ -70,7 +70,7 @@
 32 743 114 32	text=d06ce36 lines=1
 32 783 152 32	text=Build-Datum lines=1
 32 819 312 32	text=2026-12-19T09:00:00Z lines=1
-174 74 53 20	text=Server lines=1
+167 71 67 27	text=Server lines=1
 32 160 101 32	text=Adresse lines=1
 32 204 338 68	text=https:// wird automatisch ergänzt. lines=2
 44 309 314 35	text=https://health.example.org lines=1
@@ -79,7 +79,7 @@
 216 424 50 35	text=und lines=1
 273 424 49 35	text=neu lines=1
 136 458 129 35	text=anmelden lines=1
-135 90 133 20	text=Server wechseln lines=1
+117 87 168 27	text=Server wechseln lines=1
 # germanLight
 32 144 338 18	role=staticText label=Aktueller Server heading=True
 32 186 338 18	id=settings.server.hostRow role=staticText label=health.example.org

@@ -73,12 +73,12 @@
 32 453 338 130	id=labs.chronological.item role=button label=TSH, 0,034 mIU/l, Unter Bereich, Unter Bereich actionable=True actions=['Löschen', 'Bearbeiten']
 32 599 338 162	id=labs.chronological.item role=button label=Kreatinin, 0,93 mg/dl, Im Bereich, Im Bereich actionable=True actions=['Löschen', 'Bearbeiten']
 32 777 338 130	id=labs.chronological.item role=button label=INR, 1,02, Im Bereich, Im Bereich actionable=True actions=['Löschen', 'Bearbeiten']
-155 74 91 20	role=staticText label=Laborwerte heading=True
+142 71 117 27	role=staticText label=Laborwerte heading=True
 16 62 44 44	id=BackButton role=button label=Zurück actionable=True
 298 62 44 44	id=labs.toolbar.more role=button label=Mehr actionable=True
 342 62 44 44	id=labs.toolbar.add role=button label=Wert hinzufügen actionable=True
-80 141 56 15	text=Nach Typ lines=1
-250 141 87 15	text=Chronologisch lines=1
+71 138 75 20	text=Nach Typ lines=1
+236 138 116 20	text=Chronologisch lines=1
 32 192 150 32	text=Nitrit im Urin lines=1
 32 226 140 29	text=18. Nov. 2026 lines=1
 32 259 91 32	text=negativ lines=1
@@ -98,7 +98,7 @@
 32 812 140 29	text=18. Nov. 2026 lines=1
 32 844 59 32	text=1,02 lines=1
 61 879 113 29	text=Im Bereich lines=1
-155 74 91 20	text=Laborwerte lines=1
+142 71 117 27	text=Laborwerte lines=1
 # germanLight
 16 132 370 32	id=labs.screen.sortModeSwitch role=other
 16 132 370 32	role=other label=Laborwerte sortieren

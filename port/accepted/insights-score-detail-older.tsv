@@ -57,7 +57,7 @@
 32 963 338 140	role=staticText label=Wie bereit dein Körper für den Tag wirkt, zusammengefasst aus Ruhepuls, HRV und Schlaf.
 32 1111 338 93	role=staticText label=Ein Näherungswert für dein Wohlbefinden, kein Erholungs- oder klinischer Wert.
 32 1212 105 37	id=sources.derived.READINESS role=button label=Quellen und Methode actionable=True
-153 28 96 20	role=staticText label=Bereitschaft heading=True
+139 25 123 27	role=staticText label=Bereitschaft heading=True
 16 16 44 44	id=hl.sheet.close role=button label=Schließen actionable=True
 45 -163 39 35	text=81 lines=1
 16 -81 370 163	text=Du bist gut erholt. Deine Herzratenvariabilität liegt über deinem Mittel, der Schlaf war etwas kürzer. lines=4
@@ -79,7 +79,7 @@
 32 963 338 140	text=Wie bereit dein Körper für den Tag wirkt, zusammengefasst aus Ruhepuls, HRV und Schlaf. lines=4
 32 1111 338 93	text=Ein Näherungswert für dein Wohlbefinden, kein Erholungs- oder klinischer Wert. lines=3
 58 1216 79 29	text=Quellen lines=1
-153 28 96 20	text=Bereitschaft lines=1
+139 25 123 27	text=Bereitschaft lines=1
 # germanLight
 0 0 402 874	id=insights.scoreSheet.READINESS role=other
 16 82 370 96	id=insights.scoreSheet.ring role=other

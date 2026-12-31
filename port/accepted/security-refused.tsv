@@ -21,7 +21,7 @@
 32 340 338 68	role=staticText label=Zwei-Faktor-Authentifizierung heading=True
 32 433 338 32	id=settings.security.twoFactorNote role=staticText label=refused
 32 481 338 48	role=button label=Erneut versuchen actionable=True
-160 74 81 20	role=staticText label=Sicherheit heading=True
+149 71 103 27	role=staticText label=Sicherheit heading=True
 16 62 44 44	id=BackButton role=button label=Zurück actionable=True
 32 142 201 32	text=Passwort ändern lines=1
 32 202 111 32	text=Passkeys lines=1
@@ -29,7 +29,7 @@
 32 340 338 68	text=Zwei-Faktor-Authentifizierung lines=2
 32 433 338 32	text=refused lines=1
 85 488 231 35	text=Erneut versuchen lines=1
-160 74 81 20	text=Sicherheit lines=1
+149 71 103 27	text=Sicherheit lines=1
 # germanLight
 32 136 338 44	id=settings.security.changePasswordRow role=button label=Passwort ändern actionable=True
 32 196 338 44	id=settings.security.passkeysRow role=button label=Passkeys actionable=True

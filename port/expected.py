@@ -3,6 +3,8 @@
 
     expected.py --ios DIR check [CAPTURES]    what CI runs after the tests: names every text in the wrong style or
                                               colour, every block of the wrong height and every wrong gap
+        --partly                              the captures of some modules: a word whose own page belongs to another
+                                              module is left to the run that has them all
     expected.py --ios DIR list                what the source says, one line each
 
 No picture of the iPhone is needed for this. A `Text("key")` with a role or a
@@ -275,14 +277,32 @@ class Reader:
         return self.key(call) or (f"#{identifier}" if identifier else None)
 
 
-def read(ios, port=portmap.PORT):
-    """{(kind, what): [Expectation]} of every ported file. A text that is said in several styles may have any of them."""
-    reader, found = Reader(ios, port), collections.defaultdict(list)
+def read(ios, port=portmap.PORT, modules=None):
+    """{(kind, what): [Expectation]} of every ported file. A text that is said in several styles may have any of them.
+
+    With [modules] only the words all of whose pages stand in them, and that no other key says as well: on a page
+    that has no capture nobody can tell which of the two is meant.
+    """
+    reader, found, elsewhere = Reader(ios, port), collections.defaultdict(list), set()
     for path, row in portmap.read_rows(port).items():
         if row["status"] == "ported" and (ios / path).is_file():
+            away = modules is not None and not {target.split("/src/")[0] for target in row["kotlin"].split(",")} <= modules
             for expectation in reader.expectations(path):
                 found[expectation.kind, expectation.what].append(expectation)
+                if away and expectation.kind in ("font", "color"):
+                    elsewhere.add((expectation.kind, expectation.what))
+    if modules is not None:
+        for language in PLAIN.values():
+            said = collections.Counter(filter(None, (reader.texts(key, language) for key in {*reader.keys, *reader.android})))
+            elsewhere |= {word for word in found if word[0] in ("font", "color") and said[reader.texts(word[1], language)] > 1}
+    for word in elsewhere:
+        del found[word]
     return reader, found
+
+
+def modules_of(folder):
+    """The modules whose captures lie below [folder]."""
+    return {path.relative_to(folder).as_posix().split("/build/")[0] for path in pathlib.Path(folder).glob("**/build/outputs/captures")}
 
 
 def shade(text):
@@ -346,8 +366,8 @@ def problems_in(screen, variant, reader, found, fitting=None):
                     yield kind, what, " or ".join(f"{e.value[0]:g}" for e in said), f"{gap:.1f}", where
 
 
-def check(ios, folder, port=portmap.PORT):
-    reader, found = read(ios, port)
+def check(ios, folder, port=portmap.PORT, partly=False):
+    reader, found = read(ios, port, modules_of(folder) if partly else None)
     accepted, wrong, looked, fitting = treediff.table("accepted"), collections.defaultdict(list), 0, set()
     for path in sorted(pathlib.Path(folder).glob("**/captures/*/*.json")):
         if path.stem not in PLAIN or OF_NO_SCREEN.match(path.parent.name):
@@ -370,13 +390,14 @@ def main():
     parser.add_argument("--ios", type=pathlib.Path, required=True)
     parser.add_argument("command", choices=["check", "list"])
     parser.add_argument("captures", nargs="?", default=portmap.PORT.parent)
+    parser.add_argument("--partly", action="store_true")
     options = parser.parse_args()
     if options.command == "list":
         for (kind, what), said in sorted(read(options.ios)[1].items()):
             for e in said:
                 print("\t".join((kind, e.where, what, " ".join(map(str, e.value)))))
         return
-    lines, figures = check(options.ios, options.captures)
+    lines, figures = check(options.ios, options.captures, partly=options.partly)
     print("\n".join([*lines, figures]))
     sys.exit(bool(lines))
 

@@ -65,7 +65,7 @@
 32 941 338 63	id=series.detail.session.v2 role=staticText label=16. Nov. 2026, 10:30, Abgesagt
 32 1020 338 69	id=series.detail.session.v3 role=staticText label=23. Nov. 2026, 10:30, Sitzung 2 von 6
 32 1105 338 69	id=series.detail.session.v4 role=staticText label=2. Dez. 2026, 10:30, Sitzung 3 von 6
-171 74 59 20	role=staticText label=Rücken heading=True
+163 71 76 27	role=staticText label=Rücken heading=True
 16 62 44 44	id=BackButton role=button label=Zurück actionable=True
 342 62 44 44	id=series.detail.menu role=button label=Mehr actionable=True
 32 146 92 32	text=2 von 6 lines=1
@@ -93,7 +93,7 @@
 32 1056 192 32	text=Sitzung 2 von 6 lines=1
 32 1105 229 32	text=2. Dez. 2026, 10:30 lines=1
 32 1141 192 32	text=Sitzung 3 von 6 lines=1
-171 74 59 20	text=Rücken lines=1
+163 71 76 27	text=Rücken lines=1
 # germanLight
 16 128 370 251	id=series.detail.summary role=other
 32 146 54 18	role=staticText label=2 von 6

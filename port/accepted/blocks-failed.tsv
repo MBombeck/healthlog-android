@@ -17,13 +17,13 @@
 32 342 338 140	role=staticText label=Beim Laden ist etwas schiefgelaufen. Prüfe deine Verbindung und versuche es erneut.
 41 495 320 48	id=async.list.error.retry role=button label=Erneut versuchen actionable=True
 16 687 238 29	id=blocks.end role=staticText label=Ende der Bausteinseite
-176 74 50 20	role=staticText label=Fehler heading=True
+169 71 63 27	role=staticText label=Fehler heading=True
 16 62 44 44	id=BackButton role=button label=Zurück actionable=True
 79 300 245 35	text=Konnte nicht laden lines=1
 32 342 338 140	text=Beim Laden ist etwas schiefgelaufen. Prüfe deine Verbindung und versuche es erneut. lines=4
 105 501 231 35	text=Erneut versuchen lines=1
 16 687 238 29	text=Ende der Bausteinseite lines=1
-176 74 50 20	text=Fehler lines=1
+169 71 63 27	text=Fehler lines=1
 # germanLight
 0 0 402 874	id=blocks.ready role=other
 127 358 147 20	role=staticText label=Konnte nicht laden heading=True

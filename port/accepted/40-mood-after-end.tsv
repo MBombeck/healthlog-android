@@ -78,7 +78,7 @@
 314 721 44 44	role=button label=Tag hinzufügen actionable=True
 320 785 50 29	role=staticText label=0/20
 32 826 338 48	id=mood.annotate.done role=button label=Fertig actionable=True
-141 90 119 20	role=staticText label=Wie geht's dir? heading=True
+125 87 151 27	role=staticText label=Wie geht's dir? heading=True
 16 78 44 44	id=hl.sheet.close role=button label=Schließen actionable=True
 79 -672 280 32	text=Montag, 30. Nov., 10:41 lines=1
 68 -254 213 30	text=Faktoren bewerten lines=1
@@ -107,7 +107,7 @@
 32 785 280 29	lines=1
 320 785 50 29	text=0/20 lines=1
 162 833 77 35	text=Fertig lines=1
-141 90 119 20	text=Wie geht's dir? lines=1
+125 87 151 27	text=Wie geht's dir? lines=1
 # germanLight
 16 -168 370 44	role=button label=Datum wählen value=Montag, 30. Nov., 10:41 actionable=True
 16 -100 65 74	id=mood.face.5 role=button label=Super value=5 von 5 actionable=True

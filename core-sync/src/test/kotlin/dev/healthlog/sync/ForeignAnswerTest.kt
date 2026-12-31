@@ -7,6 +7,8 @@ import dev.healthlog.sync.api.HealthLogApi
 import dev.healthlog.sync.api.ItemResult
 import dev.healthlog.sync.sync.SyncWorker
 import kotlinx.coroutines.test.runTest
+import mockwebserver3.MockResponse
+import mockwebserver3.MockWebServer
 import okhttp3.HttpUrl.Companion.toHttpUrl
 import okhttp3.MediaType.Companion.toMediaType
 import okhttp3.OkHttpClient
@@ -89,5 +91,23 @@ class ForeignAnswerTest {
         assertFalse(answer(0).settled(request))
         assertTrue(answer(0, 1).settled(request))
         assertFalse(answer(0, 1).copy(results = answer(0).results + ItemResult("delete", 1, "write_later")).settled(request))
+    }
+
+    /** The token and the readings go to the address the person entered, and to no other. */
+    @Test
+    fun `a redirect is not followed`() = runTest {
+        MockWebServer().use { elsewhere ->
+            elsewhere.start()
+            MockWebServer().use { entered ->
+                entered.start()
+                for (status in listOf(301, 302, 307, 308)) {
+                    entered.enqueue(MockResponse.Builder().code(status).addHeader("Location", elsewhere.url("/api/sync/health-connect/state").toString()).build())
+                    val api = HealthLogApi()
+                    assertTrue("$status", runCatching { api.batch(entered.url("/"), "t", request) }.isFailure)
+                }
+                assertEquals(4, entered.requestCount)
+            }
+            assertEquals(0, elsewhere.requestCount)
+        }
     }
 }

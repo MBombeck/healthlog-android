@@ -131,7 +131,7 @@
 32 316 338 35	id=target-editor.WEIGHT.save role=button label=Speichern actionable=True
 32 372 333 29	id=target-editor.WEIGHT.bounds role=staticText label=Erlaubter Bereich: 30 bis 300 kg
 32 429 338 35	id=target-editor.reset role=button label=Auf Standard zurücksetzen actionable=True
-168 90 65 20	role=staticText label=Gewicht heading=True
+159 87 84 27	role=staticText label=Gewicht heading=True
 16 78 44 44	id=hl.sheet.close role=button label=Schließen actionable=True
 16 74 157 49	text=Gewicht
 16 74 157 49	text=Gewicht lines=1
@@ -166,7 +166,7 @@
 138 316 126 35	text=Speichern lines=1
 32 372 333 29	text=Erlaubter Bereich: 30 bis 300 kg lines=1
 32 429 337 35	text=Auf Standard zurücksetzen lines=1
-168 90 65 20	text=Gewicht lines=1
+159 87 84 27	text=Gewicht lines=1
 # germanLight
 16 74 130 41	id=insights.page.header.title.weight role=staticText label=Gewicht heading=True
 298 74 44 44	id=insights.metric.info.weight role=button label=Info zu Gewicht actionable=True

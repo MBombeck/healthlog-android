@@ -1,6 +1,7 @@
 package dev.healthlog.android.models
 
 import dev.healthlog.android.util.AppLanguage
+import dev.healthlog.android.util.HLClock
 import dev.healthlog.android.util.LocaleFormats
 import dev.healthlog.android.util.ProfileDay
 import dev.healthlog.android.util.addingTimeInterval
@@ -14,7 +15,8 @@ import java.time.ZoneOffset
 /**
  * Where the marks of a [ChartContext] stand on a drawn metric chart.
  *
- * Every mark is a calendar day of the record, read in the zone of the account:
+ * Every mark is a calendar day of the record and stands on that day of the axis,
+ * which runs in the zone of this device like the day values on it ([onDeviceDays]):
  * a medication change stands in the middle of its day, an illness or a phase
  * covers its days from the first midnight to the one after the last. What lies
  * outside the window is left out, what reaches past an edge is cut there, so
@@ -30,7 +32,7 @@ object ChartContextLayout {
         window: ClosedRange<Instant>,
         rangeDays: Int,
         showCycle: Boolean,
-        timeZone: ZoneId = ProfileDay.timeZone,
+        timeZone: ZoneId = HLClock.zone(),
     ): ChartContextMarks? {
         if (context == null || rangeDays <= 1 || window.start >= window.endInclusive) return null
         val days = DayReader(window, timeZone)
@@ -203,7 +205,7 @@ object ChartContextWording {
 
     private fun medicationText(mark: ChartContextMedicationMark): String {
         val name = mark.name
-        val dose = mark.dose?.ifEmpty { null }
+        val dose = mark.dose?.ifEmpty { null }?.let { MedicationDoseText.shown(it) }
         return when (mark.kind) {
             ChartContextMedicationMark.Kind.start -> when {
                 mark.estimated -> localized("chartContext.startEstimated %@", name)

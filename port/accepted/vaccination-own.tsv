@@ -15,13 +15,13 @@
 32 136 338 103	id=vaccinations.custom.row role=button label=Reiseimpfung, Typhus und Cholera actionable=True actions=['Löschen', 'Bearbeiten']
 32 255 338 64	role=staticText label=Für Impfstoffe, die in der Liste fehlen.
 16 336 370 44	id=vaccinations.custom.add role=button label=Eigenen Impfstoff anlegen actionable=True
-131 74 139 20	role=staticText label=Eigene Impfstoffe heading=True
+112 71 178 27	role=staticText label=Eigene Impfstoffe heading=True
 16 62 44 44	id=BackButton role=button label=Zurück actionable=True
 32 176 164 32	text=Reiseimpfung lines=1
 32 211 207 29	text=Typhus und Cholera lines=1
 32 255 338 64	text=Für Impfstoffe, die in der Liste fehlen. lines=2
 47 342 320 32	text=Eigenen Impfstoff anlegen lines=1
-131 74 139 20	text=Eigene Impfstoffe lines=1
+112 71 178 27	text=Eigene Impfstoffe lines=1
 # germanLight
 0 0 402 874	id=vaccinations.custom role=other
 32 136 338 44	id=vaccinations.custom.row role=button label=Reiseimpfung, Typhus und Cholera actionable=True actions=['Löschen', 'Bearbeiten']

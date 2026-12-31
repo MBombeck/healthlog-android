@@ -13,6 +13,7 @@ import dev.healthlog.android.models.labs.LabsOCRExtractResult
 import dev.healthlog.android.models.labs.LabsOCRFailure
 import dev.healthlog.android.repositories.LabsOCRRepository
 import dev.healthlog.android.stores.LabScanStore
+import dev.healthlog.android.util.FileTooLarge
 import dev.healthlog.android.util.Task
 import java.io.ByteArrayOutputStream
 import kotlinx.coroutines.CancellationException
@@ -61,7 +62,14 @@ class LabServerScanFlow(private val repository: LabsOCRRepository) {
         }
     }
 
-    fun readPDF(into: LabScanStore, load: suspend () -> ByteString?) = start(into) { repository.extract(LabsOCRRepository.Upload.Pdf(load() ?: throw LocalStop())) }
+    fun readPDF(into: LabScanStore, load: suspend (limit: Long) -> ByteString?) = start(into) {
+        val pdf = try {
+            load(LabsOCRRepository.maxUploadBytes.toLong())
+        } catch (_: FileTooLarge) {
+            throw LabsOCRRepository.tooLarge()
+        }
+        repository.extract(LabsOCRRepository.Upload.Pdf(pdf ?: throw LocalStop()))
+    }
 
     fun cancel(scan: LabScanStore) {
         stop()

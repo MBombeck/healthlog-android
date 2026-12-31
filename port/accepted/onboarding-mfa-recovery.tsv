@@ -21,7 +21,7 @@
 44 538 314 41	id=mfa.codeField role=textField label=Wiederherstellungscode actionable=True
 20 623 362 104	id=mfa.recoveryToggle role=button label=Stattdessen einen Authenticator-Code verwenden actionable=True
 16 743 370 56	id=mfa.verifyCTA role=button label=Bestätigen actionable=True
-124 90 153 20	role=staticText label=Identität bestätigen heading=True
+101 87 199 27	role=staticText label=Identität bestätigen heading=True
 16 78 44 44	id=hl.sheet.close role=button label=Schließen actionable=True
 20 144 362 86	text=Bestätigung in zwei Schritten lines=2
 20 238 362 223	text=Gib einen der Wiederherstellungscodes ein, die du beim Einrichten der Zwei-Faktor-Authentifizierung gespeichert hast. lines=6
@@ -29,7 +29,7 @@
 44 538 314 41	lines=1
 20 623 362 104	text=Stattdessen einen Authenticator-Code verwenden lines=3
 118 751 165 41	text=Bestätigen lines=1
-124 90 153 20	text=Identität bestätigen lines=1
+101 87 199 27	text=Identität bestätigen lines=1
 # germanLight
 20 144 300 26	role=staticText label=Bestätigung in zwei Schritten
 20 178 362 64	role=staticText label=Gib einen der Wiederherstellungscodes ein, die du beim Einrichten der Zwei-Faktor-Authentifizierung gespeichert hast.

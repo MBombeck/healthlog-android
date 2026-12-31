@@ -13,11 +13,11 @@
 16 305 370 190	id=visits.empty role=other
 148 367 106 35	role=staticText label=Termine heading=True
 32 410 338 68	role=staticText label=Termine sind hier nicht verfügbar.
-168 74 65 20	role=staticText label=Termine heading=True
+160 71 82 27	role=staticText label=Termine heading=True
 16 62 44 44	id=BackButton role=button label=Zurück actionable=True
 148 367 106 35	text=Termine lines=1
 32 410 338 68	text=Termine sind hier nicht verfügbar. lines=2
-168 74 65 20	text=Termine lines=1
+160 71 82 27	text=Termine lines=1
 # germanLight
 0 0 402 874	id=visits.screen role=other
 16 337 370 125	id=visits.empty role=other

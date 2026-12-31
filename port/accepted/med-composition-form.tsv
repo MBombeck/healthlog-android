@@ -45,7 +45,7 @@
 32 496 338 44	role=button label=Magnesium entfernen actionable=True
 32 558 338 83	id=medications.composition.edit.addRow role=button label=Nährstoff hinzufügen actionable=True
 32 657 338 157	role=staticText label=Trag die Mengen so ein, wie sie auf dem Etikett stehen. Jede genommene Dosis zählt danach in die Mikronährstoffe des Tages.
-125 74 152 20	role=staticText label=Zusammensetzung heading=True
+103 71 195 27	role=staticText label=Zusammensetzung heading=True
 16 62 44 44	id=BackButton role=button label=Zurück actionable=True
 342 62 44 44	id=medications.composition.edit.save role=button label=Speichern actionable=True
 16 136 370 30	text=Pro Tablette oder Kapsel lines=1
@@ -61,7 +61,7 @@
 32 502 262 32	text=Magnesium entfernen lines=1
 32 608 253 32	text=Nährstoff hinzufügen lines=1
 32 657 338 157	text=Trag die Mengen so ein, wie sie auf dem Etikett stehen. Jede genommene Dosis zählt danach in die Mikronährstoffe des Tages. lines=5
-125 74 152 20	text=Zusammensetzung lines=1
+103 71 195 27	text=Zusammensetzung lines=1
 # germanLight
 16 136 370 15	role=staticText label=Pro Tablette oder Kapsel heading=True
 32 167 338 76	id=medications.composition.edit.row.0 role=other

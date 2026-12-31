@@ -29,7 +29,7 @@
 16 353 370 173	id=MeasurementRemindersScreen.empty role=other
 36 416 330 35	role=staticText label=Noch keine Erinnerungen heading=True
 41 462 320 48	id=MeasurementRemindersScreen.empty.create role=button label=Erinnerung anlegen actionable=True
-164 74 73 20	role=staticText label=Vorsorge heading=True
+155 71 92 27	role=staticText label=Vorsorge heading=True
 16 62 44 44	id=BackButton role=button label=Zurück actionable=True
 342 62 44 44	id=MeasurementRemindersScreen.create role=button label=Erinnerung anlegen actionable=True
 65 44 82 35	role=staticText label=Fehler heading=True
@@ -40,7 +40,7 @@
 62 283 216 32	text=Erneut versuchen lines=1
 36 416 330 35	text=Noch keine Erinnerungen lines=1
 73 469 255 35	text=Erinnerung anlegen lines=1
-164 74 73 20	text=Vorsorge lines=1
+155 71 92 27	text=Vorsorge lines=1
 65 44 82 35	text=Fehler lines=1
 65 83 88 32	text=refused lines=1
 181 139 39 35	text=OK lines=1

@@ -44,7 +44,7 @@
 32 898 338 61	role=staticText label=Der Marker übernimmt das Panel „Hausarzt“.
 32 990 338 44	id=labs.merge.confirm role=button label=Jetzt zusammenführen actionable=True
 32 1050 338 64	role=staticText label=Das Zusammenführen lässt sich nicht rückgängig machen.
-89 90 224 20	role=staticText label=Biomarker zusammenführen heading=True
+71 88 260 25	role=staticText label=Biomarker zusammenführen heading=True
 16 78 44 44	id=hl.sheet.close role=button label=Schließen actionable=True
 16 152 370 64	text=Zusammenlegen in LDL-Cholesterin lines=2
 84 232 122 32	text=LDL direkt lines=1
@@ -61,7 +61,7 @@
 32 898 338 61	text=Der Marker übernimmt das Panel „Hausarzt“. lines=2
 32 996 276 32	text=Jetzt zusammenführen lines=1
 32 1050 338 64	text=Das Zusammenführen lässt sich nicht rückgängig machen. lines=2
-89 90 224 20	text=Biomarker zusammenführen lines=1
+71 88 260 25	text=Biomarker zusammenführen lines=1
 # germanLight
 16 152 370 15	role=staticText label=Zusammenlegen in LDL-Cholesterin heading=True
 32 183 338 44	id=labs.merge.candidate.ldl2 role=button label=LDL direkt, mg/dl actionable=True selected=True

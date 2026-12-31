@@ -38,7 +38,7 @@
 16 673 177 179	id=achievements.badge.compliance-80-30 role=button label=Erfolg, Zuverlässig, 42 Prozent Fortschritt actionable=True
 209 673 177 179	id=achievements.badge.intake-total-150 role=button label=Erfolg, Einhundertfünfzig, 50 Prozent Fortschritt actionable=True
 16 868 177 147	id=achievements.badge.hidden-night-owl role=button label=Geheimer Erfolg actionable=True
-172 74 58 20	role=staticText label=Erfolge heading=True
+164 71 73 27	role=staticText label=Erfolge heading=True
 16 62 44 44	id=BackButton role=button label=Zurück actionable=True
 16 136 370 35	text=Fortschritt lines=1
 16 175 64 45	text=3/7 lines=1
@@ -51,7 +51,7 @@
 44 791 121 28	text=Zuverlässig lines=1
 209 791 177 27	text=Einhundertfünfzig lines=1
 64 987 82 28	text=Geheim lines=1
-172 74 58 20	text=Erfolge lines=1
+164 71 73 27	text=Erfolge lines=1
 # germanLight
 16 136 370 20	role=staticText label=Fortschritt heading=True
 16 160 48 33	role=other label=3/7

@@ -12,12 +12,12 @@
 23 404 356 35	role=staticText label=Kein Zugriff auf die Kamera heading=True
 16 447 370 68	role=staticText label=Erlaube sie in den Einstellungen oder tippe die Adresse ein.
 41 527 320 48	role=button label=Einstellungen öffnen actionable=True
-129 90 145 20	role=staticText label=QR-Code scannen heading=True
+108 87 186 27	role=staticText label=QR-Code scannen heading=True
 16 78 44 44	id=hl.sheet.close role=button label=Schließen actionable=True
 23 404 356 35	text=Kein Zugriff auf die Kamera lines=1
 16 447 370 68	text=Erlaube sie in den Einstellungen oder tippe die Adresse ein. lines=2
 67 534 269 35	text=Einstellungen öffnen lines=1
-129 90 145 20	text=QR-Code scannen lines=1
+108 87 186 27	text=QR-Code scannen lines=1
 # germanLight
 93 427 216 20	role=staticText label=Kein Zugriff auf die Kamera heading=True
 16 455 370 38	role=staticText label=Erlaube sie in den Einstellungen oder tippe die Adresse ein.

@@ -70,7 +70,7 @@
 32 686 338 99	role=button label=Gestern, 07:20, Apple Health, 72,6 kg actionable=True
 32 801 338 131	role=button label=Samstag, 07:10, Manuell, Ortszeit New York 01:10, nach dem Sport, 72,8 kg actionable=True
 115 795 271 37	id=measurements.list.bulkDelete role=button label=0 Einträge löschen actionable=True
-168 74 65 20	role=staticText label=Gewicht heading=True
+159 71 84 27	role=staticText label=Gewicht heading=True
 16 62 44 44	id=BackButton role=button label=Zurück actionable=True
 342 62 44 44	id=measurements.list.select role=button label=Auswählen actionable=True selected=True
 70 133 304 35	lines=1
@@ -93,7 +93,7 @@
 62 836 308 61	text=Manuell, Ortszeit New York 01:10, nach dem Sport lines=2
 62 900 95 32	text=72,8 kg lines=1
 155 797 231 35	text=0 Einträge löschen lines=1
-168 74 65 20	text=Gewicht lines=1
+159 71 84 27	text=Gewicht lines=1
 # germanLight
 56 140 318 20	id=measurements.list.search role=textField label=Suche Messung actionable=True
 16 180 50 32	role=button label=Alle actionable=True selected=True

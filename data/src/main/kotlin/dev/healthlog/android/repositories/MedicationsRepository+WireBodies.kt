@@ -187,3 +187,5 @@ object IntakeWriteRefusal {
 }
 
 // omitted: replacesTake: this app writes over a dose by its slot alone, and only from the row the person marks; the server refuses the rest
+
+// omitted: RowDose, slotAt, keyIsOnRow: they tell the queue of iOS whether a dose sent by its row still stands; here a dose goes by its slot and the server says so

@@ -580,6 +580,21 @@
         "text": "{Показано последнее|Показаны последние|Показаны последние} %lld {измерение|измерения|измерений}, более старые в этом диапазоне не отрисованы."
       }
     },
+    "clinicalSignals.labs.title": {
+      "why": "the card keeps its title on one line, and the end was cut off",
+      "de": {
+        "ios": "Was sich seit deinem letzten Befund geändert hat",
+        "text": "Änderungen seit dem letzten Befund"
+      },
+      "es": {
+        "ios": "Qué ha cambiado desde tu último análisis",
+        "text": "Cambios desde tu último análisis"
+      },
+      "nl": {
+        "ios": "Wat er is veranderd sinds je vorige labpanel",
+        "text": "Veranderd sinds je vorige labpanel"
+      }
+    },
     "documents.trash.truncated": {
       "why": "the noun does not follow the number",
       "ru": {
@@ -1074,6 +1089,78 @@
       "nl": "Op datum",
       "ru": "По дате",
       "zh-Hans": "按日期"
+    },
+    "med.inventory.minimum.title": {
+      "en": "Minimum stock",
+      "de": "Mindestmenge",
+      "es": "Reserva mínima",
+      "ko": "최소 재고",
+      "nl": "Minimumvoorraad",
+      "ru": "Минимальный запас",
+      "zh-Hans": "最低库存"
+    },
+    "med.inventory.minimum.label": {
+      "en": "Minimum stock (doses)",
+      "de": "Mindestmenge (Dosen)",
+      "es": "Reserva mínima (dosis)",
+      "ko": "최소 재고 (회분)",
+      "nl": "Minimumvoorraad (doses)",
+      "ru": "Минимальный запас (дозы)",
+      "zh-Hans": "最低库存（剂）"
+    },
+    "med.inventory.minimum.none": {
+      "en": "No minimum stock set",
+      "de": "Keine Mindestmenge festgelegt",
+      "es": "Sin reserva mínima",
+      "ko": "최소 재고를 설정하지 않았어요",
+      "nl": "Geen minimumvoorraad ingesteld",
+      "ru": "Минимальный запас не задан",
+      "zh-Hans": "未设定最低库存"
+    },
+    "med.inventory.editor.notusedup.cta": {
+      "en": "Mark as not used up",
+      "de": "Als nicht aufgebraucht markieren",
+      "es": "Marcar como no agotado",
+      "ko": "남아 있음으로 표시",
+      "nl": "Markeer als niet op",
+      "ru": "Отметить как неизрасходованную",
+      "zh-Hans": "标记为未用完"
+    },
+    "med.inventory.minimum.below": {
+      "en": "Time to restock",
+      "de": "Zeit zum Nachfüllen",
+      "es": "Toca reponer",
+      "ko": "보충할 때예요",
+      "nl": "Tijd om aan te vullen",
+      "ru": "Пора пополнить запас",
+      "zh-Hans": "该补货了"
+    },
+    "med.schedule.deliveryForm.topical": {
+      "en": "On the skin",
+      "de": "Auf die Haut",
+      "es": "Sobre la piel",
+      "ko": "피부에 바름",
+      "nl": "Op de huid",
+      "ru": "На кожу",
+      "zh-Hans": "外用于皮肤"
+    },
+    "medications.dose.unit.applications.one": {
+      "en": "application",
+      "de": "Anwendung",
+      "es": "aplicación",
+      "ko": "회 도포",
+      "nl": "toepassing",
+      "ru": "нанес.",
+      "zh-Hans": "次涂抹"
+    },
+    "medications.dose.unit.applications.other": {
+      "en": "applications",
+      "de": "Anwendungen",
+      "es": "aplicaciones",
+      "ko": "회 도포",
+      "nl": "toepassingen",
+      "ru": "нанес.",
+      "zh-Hans": "次涂抹"
     }
   },
   "leaving": {

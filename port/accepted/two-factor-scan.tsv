@@ -21,7 +21,7 @@
 16 542 370 61	role=staticText label=Gib den 6-stelligen Code aus deiner App ein:
 28 627 346 35	role=textField label=Gib den 6-stelligen Code aus deiner App ein: actionable=True
 16 685 370 48	role=button label=Weiter actionable=True
-111 90 180 20	role=staticText label=Zwei-Faktor einrichten heading=True
+86 87 230 27	role=staticText label=Zwei-Faktor einrichten heading=True
 16 78 44 44	id=hl.sheet.close role=button label=Schließen actionable=True
 16 144 262 32	text=Scanne den QR-Code lines=1
 16 424 370 61	text=Oder gib diesen Schlüssel manuell ein: lines=2
@@ -29,7 +29,7 @@
 16 542 370 61	text=Gib den 6-stelligen Code aus deiner App ein: lines=2
 28 627 346 35	lines=1
 158 692 86 35	text=Weiter lines=1
-111 90 180 20	text=Zwei-Faktor einrichten lines=1
+86 87 230 27	text=Zwei-Faktor einrichten lines=1
 # germanLight
 16 144 152 18	role=staticText label=Scanne den QR-Code
 16 410 217 14	role=staticText label=Oder gib diesen Schlüssel manuell ein:

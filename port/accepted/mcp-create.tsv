@@ -67,7 +67,7 @@
 32 791 338 83	id=settings.mcp.tokens.create role=button label=Token erstellen actionable=True
 32 922 338 68	role=staticText label=Was ein Assistent sehen kann heading=True
 32 1015 338 176	role=staticText label=Deine Messwerte, Laborwerte und Medikamente, nur lesend, solange du nicht ausdrücklich mehr erlaubst.
-137 74 129 20	role=staticText label=MCP-Connector heading=True
+118 71 166 27	role=staticText label=MCP-Connector heading=True
 16 62 44 44	id=BackButton role=button label=Zurück actionable=True
 32 160 72 32	role=staticText label=Name heading=True
 32 217 338 32	id=settings.mcp.mint.name role=textField label=Name value=Kitchen display actionable=True
@@ -77,7 +77,7 @@
 32 354 169 32	role=button label=Nur lesen actionable=True selected=True
 201 354 169 32	role=button label=Lesen und schreiben actionable=True
 32 402 338 99	role=staticText label=Der Assistent kann deine Gesundheitsakte lesen. Ändern kann er nichts.
-149 90 103 20	role=staticText label=Neues Token heading=True
+136 87 130 27	role=staticText label=Neues Token heading=True
 16 78 44 44	id=hl.sheet.close role=button label=Abbrechen actionable=True
 342 78 44 44	id=settings.mcp.mint.submit role=button label=Erstellen actionable=True
 32 -166 219 32	text=Connector-Status lines=1
@@ -98,14 +98,14 @@
 32 842 181 32	text=Token erstellen lines=1
 32 922 338 68	text=Was ein Assistent sehen kann lines=2
 32 1015 338 176	text=Deine Messwerte, Laborwerte und Medikamente, nur lesend, solange du nicht ausdrücklich mehr erlaubst. lines=5
-137 74 129 20	text=MCP-Connector lines=1
+118 71 166 27	text=MCP-Connector lines=1
 32 160 72 32	text=Name lines=1
 32 217 338 32	text=Kitchen display lines=1
 32 297 83 32	text=Zugriff lines=1
-88 362 57 15	text=Nur lesen lines=1
-224 362 123 15	text=Lesen und schreiben lines=1
+79 360 76 20	text=Nur lesen lines=1
+207 360 157 20	text=Lesen und schreiben lines=1
 32 402 338 99	text=Der Assistent kann deine Gesundheitsakte lesen. Ändern kann er nichts. lines=3
-149 90 103 20	text=Neues Token lines=1
+136 87 130 27	text=Neues Token lines=1
 # germanLight
 32 144 338 18	role=staticText label=Connector-Status heading=True
 32 186 338 76	id=settings.mcp.toggle role=switch label=MCP-Connector aktivieren, Externe Assistenten können sich mit gültigen Zugangsdaten verbinden. value=1 actionable=True

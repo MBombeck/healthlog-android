@@ -82,7 +82,7 @@ class MedicationsStoreTest {
 
     private fun store(undo: UndoCoordinator? = null): MedicationsStore {
         val world = World(server)
-        val defaults = InMemoryUserDefaults().also { MedicationCapabilities.record(setOf(MedicationCapability.bulkAlreadyTaken), it) }
+        val defaults = InMemoryUserDefaults().also { MedicationCapabilities.record(setOf(MedicationCapability.bulkAlreadyTaken, MedicationCapability.undoPrecondition), it) }
         return MedicationsStore(MedicationsRepository(world.api, world.outbox, capabilityDefaults = defaults), undoCoordinator = undo, capabilityDefaults = defaults)
     }
 

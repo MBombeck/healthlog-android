@@ -1,0 +1,75 @@
+package dev.healthlog.android.testing.capture
+
+import androidx.compose.foundation.text.BasicText
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.test.onNodeWithText
+import dev.healthlog.android.testing.server.testClient
+import java.util.concurrent.CountDownLatch
+import java.util.concurrent.atomic.AtomicBoolean
+import kotlin.time.Duration
+import kotlin.time.Duration.Companion.milliseconds
+import kotlin.time.Duration.Companion.seconds
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.withContext
+import okhttp3.Protocol
+import okhttp3.Request
+import okhttp3.Response
+import okhttp3.ResponseBody.Companion.toResponseBody
+import org.junit.Assert.assertEquals
+import org.junit.Assert.assertThrows
+import org.junit.Assume.assumeTrue
+import org.junit.Before
+import org.junit.Test
+
+/** A slow machine answers late. The picture is taken after that, and not while the page still asks. */
+class SettleTest(private val variant: CaptureVariant) : ScreenCapture(variant) {
+    @Before
+    fun once() = assumeTrue(variant == CaptureVariant.englishDark)
+
+    private fun page(shows: String, limit: Duration = 30.seconds, answer: () -> Unit) {
+        val client = testClient().addInterceptor { chain ->
+            answer()
+            Response.Builder().request(chain.request()).protocol(Protocol.HTTP_1_1).code(200).message("").body("answered".toResponseBody()).build()
+        }.build()
+        drive({
+            var text by remember { mutableStateOf("asking") }
+            LaunchedEffect(Unit) {
+                text = withContext(Dispatchers.IO) { client.newCall(Request.Builder().url("https://world/slow").build()).execute().use { it.body.string() } }
+            }
+            BasicText(text)
+        }) {
+            settle(limit)
+            onNodeWithText(shows).assertExists()
+        }
+    }
+
+    @Test
+    fun `a page is quiet once its answer is there`() = page(shows = "answered") {
+        val end = System.nanoTime() + 500_000_000
+        while (System.nanoTime() < end) Thread.onSpinWait()
+    }
+
+    @Test
+    fun `an answer held back on purpose is not waited for`() {
+        val never = CountDownLatch(1)
+        try {
+            page(shows = "asking") { never.await() }
+        } finally {
+            never.countDown()
+        }
+    }
+
+    @Test
+    fun `an answer that does not come fails the test by its name`() {
+        val isOver = AtomicBoolean()
+        val failure = assertThrows(IllegalStateException::class.java) {
+            page(shows = "asking", limit = 300.milliseconds) { while (!isOver.get()) Thread.onSpinWait() }
+        }
+        isOver.set(true)
+        assertEquals("still under way after 300ms: GET /slow", failure.message)
+    }
+}

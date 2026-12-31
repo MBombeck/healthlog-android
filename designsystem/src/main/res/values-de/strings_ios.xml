@@ -6523,6 +6523,7 @@
     <string name="settings_about_support_copied">Kopiert. Füge sie in deine Support-Anfrage ein.</string>
     <string name="settings_about_support_copy">Support-Info kopieren</string>
     <string name="settings_about_support_footer">Kopiert App- und Android-Version, die Server-Version und die IDs der letzten Fehler für eine Support-Anfrage. Ohne Namen, E-Mail, Serveradresse und Gesundheitswerte.</string>
+    <string name="settings_account_managedprofiles">Betreute Profile</string>
     <string name="settings_account_resetdata_rowsubtitle">Konto und Anmeldung bleiben</string>
     <string name="settings_advanced_biometriclock_description">Verlangt Fingerabdruck, Gesicht oder den Code des Telefons bei jedem Öffnen oder Zurückkehren in die App.</string>
     <string name="settings_ai_reasoning_error">Die Denktiefe ließ sich nicht ändern. Bitte versuche es noch einmal.</string>

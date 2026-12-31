@@ -6523,6 +6523,7 @@
     <string name="settings_about_support_copied">복사했어요. 지원 요청에 붙여 넣으세요.</string>
     <string name="settings_about_support_copy">지원 정보 복사</string>
     <string name="settings_about_support_footer">지원 요청을 위해 앱 및 Android 버전, 서버 버전, 최근 오류의 ID를 복사해요. 이름, 이메일, 서버 주소, 건강 수치는 포함되지 않아요.</string>
+    <string name="settings_account_managedprofiles">돌보는 프로필</string>
     <string name="settings_account_resetdata_rowsubtitle">계정과 로그인은 유지돼요</string>
     <string name="settings_advanced_biometriclock_description">앱을 열거나 다시 돌아올 때마다 지문, 얼굴 또는 휴대전화 암호가 필요해요.</string>
     <string name="settings_ai_reasoning_error">생각 깊이를 변경하지 못했어요. 다시 시도해 주세요.</string>

@@ -163,7 +163,6 @@ HealthLog/Screens/Settings/Sub/ServerAccessHeadersEditor.swift	5ef71495a76436e3	
 HealthLog/Screens/Settings/Sub/ServerAccessHeadersScreen.swift	24852d5f430d7b3f	453ec8175df2bf9b	changed since iOS 1.8.0, reference is iOS 1.8.0 (ported)
 HealthLog/Screens/Settings/Sub/SettingsAIScreen.swift	94ed9311182058df	555f59a25e564c73	changed since iOS 1.7.3, reference is iOS 1.8.0 (ported)
 HealthLog/Screens/Settings/Sub/SettingsAboutScreen.swift	fd36024ce53fb8e5	735bfe818a5132a7	changed since iOS 1.7.3, reference is iOS 1.8.0 (ported)
-HealthLog/Screens/Settings/Sub/SettingsAccountScreen.swift	9ad63f785094f658	e2ff3898b5ae370b	changed since iOS 1.7.3, reference is iOS 1.8.0 (ported)
 HealthLog/Screens/Settings/Sub/SettingsAdvancedScreen.swift	83b77b75cb46b193	847826323e02c201	changed since iOS 1.7.3, reference is iOS 1.8.0 (ported)
 HealthLog/Screens/Settings/Sub/SettingsAnamnesisScreen.swift	5ee56198f5b3967d	7995617b082a701b	changed since iOS 1.7.3, reference is iOS 1.8.0 (ported)
 HealthLog/Screens/Settings/Sub/SettingsApiTokensScreen.swift	77d026f7b54d4db3	2fed2b42b9bacd28	changed since iOS 1.7.3, reference is iOS 1.8.0 (ported)

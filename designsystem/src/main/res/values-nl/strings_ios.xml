@@ -6523,6 +6523,7 @@
     <string name="settings_about_support_copied">Gekopieerd. Plak het in je ondersteuningsverzoek.</string>
     <string name="settings_about_support_copy">Ondersteuningsinfo kopiëren</string>
     <string name="settings_about_support_footer">Kopieert de app- en Android-versie, de serverversie en de ID\'s van de laatste fouten, voor een ondersteuningsverzoek. Geen naam, e-mailadres, serveradres of gezondheidswaarden.</string>
+    <string name="settings_account_managedprofiles">Beheerde profielen</string>
     <string name="settings_account_resetdata_rowsubtitle">Je account en inloggen blijven</string>
     <string name="settings_advanced_biometriclock_description">Vraagt om vingerafdruk, gezicht of de code van de telefoon telkens als je de app opent of ernaar terugkeert.</string>
     <string name="settings_ai_reasoning_error">De denkdiepte kon niet worden gewijzigd. Probeer het opnieuw.</string>

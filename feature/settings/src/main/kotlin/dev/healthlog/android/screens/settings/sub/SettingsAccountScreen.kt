@@ -8,6 +8,7 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalUriHandler
 import androidx.compose.ui.platform.testTag
 import dev.healthlog.android.designsystem.HLCard
 import dev.healthlog.android.designsystem.HLCardLayout
@@ -19,6 +20,7 @@ import dev.healthlog.android.designsystem.LocalNavigationPath
 import dev.healthlog.android.designsystem.LogoutConfirmationState
 import dev.healthlog.android.designsystem.Sheet
 import dev.healthlog.android.designsystem.localizedString
+import dev.healthlog.android.repositories.managesProfiles
 import dev.healthlog.android.screens.onboarding.SetupCardShowAgainRow
 import dev.healthlog.android.screens.personalsettings.EditProfileSheet
 import dev.healthlog.android.screens.settings.DeleteAccountScreen
@@ -27,14 +29,19 @@ import dev.healthlog.android.screens.settings.ResetDataScreen
 import dev.healthlog.android.stores.AppContainer
 import dev.healthlog.android.stores.SettingsRoute
 import dev.healthlog.android.util.Task
+import dev.healthlog.android.util.absoluteString
 
 /** The account itself, and under it what ends it: signing out first, deleting last. */
 @Composable
 fun SettingsAccountScreen(container: AppContainer, onBack: () -> Unit) {
     val logoutConfirmation = remember { LogoutConfirmationState() }
     val path = LocalNavigationPath.current
+    val openURL = LocalUriHandler.current
     // The card may have been hidden in the browser or on another device since the start.
     LaunchedEffect(Unit) { container.setupStore.refresh() }
+    // The account the app was started with knows its name only, so the page asks.
+    var managesProfiles by rememberSaveable { mutableStateOf(false) }
+    LaunchedEffect(Unit) { container.api.managesProfiles()?.let { managesProfiles = it } }
     var showEditProfile by rememberSaveable { mutableStateOf(false) }
     var showResetDataConfirmation by rememberSaveable { mutableStateOf(false) }
     var showDeleteConfirmation by rememberSaveable { mutableStateOf(false) }
@@ -49,6 +56,13 @@ fun SettingsAccountScreen(container: AppContainer, onBack: () -> Unit) {
                     localizedString("settings.security.title"), HLSettingsActionRow.Presents.push, Modifier.testTag("settings.account.securityRow"),
                     icon = "lock.shield.fill", subtitle = localizedString("settings.security.subtitle"),
                 ) { path?.add(SettingsRoute.security) }
+                if (managesProfiles) {
+                    HLSettingsActionRow(
+                        localizedString("settings.account.managedProfiles"), HLSettingsActionRow.Presents.external,
+                        Modifier.testTag("settings.account.managedProfilesRow"),
+                        icon = "figure.2.and.child.holdinghands", subtitle = localizedString("settings.passkeys.web.link"),
+                    ) { container.configuredServer.managedProfilesURL?.let { openURL.openUri(it.absoluteString) } }
+                }
                 val setup = container.setupStore
                 if (setup.canShowCardAgain) {
                     SetupCardShowAgainRow(isWorking = setup.isDismissing, failed = setup.dismissFailure != null) { Task { setup.setCardDismissed(false) } }
@@ -84,3 +98,4 @@ fun SettingsAccountScreen(container: AppContainer, onBack: () -> Unit) {
 // inlined: showSetupCardRow: SetupCardShowAgainRow
 // inlined: accountCard, lifecycleCard, profileRow, securityRow, signOutRow, resetDataRow, deleteAccountRow: the parts above, in the same order
 // inlined: HLSheetScaffold, t_delete_account_a2e2, resetdata_navtitle, SettingsSecurityScreen: each sheet brings its frame along, and the security page is a route
+// inlined: hlSubpageTitle: the title of the page

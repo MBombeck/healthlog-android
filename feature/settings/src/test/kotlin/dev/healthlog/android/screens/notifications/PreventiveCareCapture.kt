@@ -14,6 +14,7 @@ import dev.healthlog.android.screens.settings.SettingsWorld
 import dev.healthlog.android.stores.SettingsRoute
 import dev.healthlog.android.testing.capture.CaptureVariant
 import dev.healthlog.android.testing.capture.ScreenCapture
+import dev.healthlog.android.testing.capture.settle
 import dev.healthlog.android.util.InMemoryUserDefaults
 import dev.healthlog.android.util.ProfileTimeZoneBox
 import dev.healthlog.android.util.localized
@@ -108,6 +109,7 @@ class PreventiveCareCapture(private val variant: CaptureVariant) : ScreenCapture
     fun detailHistory() = page("checkups-detail-history") {
         openDetail("teeth")
         waitForTag("vorsorge.detail.history")
+        settle()
         onNodeWithTag("vorsorge.detail.history").performScrollTo()
     }.discard()
 

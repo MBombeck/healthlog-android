@@ -353,6 +353,7 @@ unseen	documents-upload-refused	the rest of the screen	the upload its steps wait
 unseen	measure-next	the rest of the screen	its steps save a reading, and the second save is refused by the store of the test; measure-bp touches the same controls
 unseen	dashboard-intakes-marked	the rest of the screen	the dose its steps take is settled the second time; dashboard-intakes touches the same controls
 unseen	dashboard-offline*	the rest of the screen	its steps cut the connection, which is gone already the second time; dashboard touches the same controls
+unseen	insights-link	the rest of the screen	the page a link asked for is opened once; insights-overview touches the same controls
 unseen	insights-coach-reengage	the rest of the screen	the card is dismissed for good by the first walk; insights-overview touches the same controls
 unseen	insights-coach-suggestion	the rest of the screen	the suggestion is answered by the first walk; insights-overview touches the same controls
 unseen	25a-meds-refused	the rest of the screen	the dose its steps take is refused once; 25a-meds-top touches the same controls

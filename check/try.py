@@ -438,7 +438,7 @@ def sizes():
 
 def alarms():
     """When the phone wakes the app, as the system has it written down."""
-    return sorted(set(re.findall(r"\*walarm\*:%s\S*|tag=\*walarm\*:\S*%s\S*" % (APP, APP), shell("dumpsys alarm"))))
+    return [time.strftime("%d. %H:%M", time.gmtime(int(t) / 1000)) for t in re.findall(r"type 0 when (\d+) %s\}" % re.escape(APP), shell("dumpsys alarm"))][:5]
 
 
 def notices(): return len(re.findall(r"NotificationRecord\(\S+ pkg=%s " % APP, shell("dumpsys notification --noredact")))

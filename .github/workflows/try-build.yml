@@ -106,6 +106,8 @@ jobs:
       - name: Run the test
         run: |
           mkdir -p pictures
+          # The emulator left its Wi-Fi in the middle of a run because it could not reach the page that tells it about the internet.
+          adb shell settings put global captive_portal_mode 0
           # The reminders ask for two rights with the first medication. They are given here, reminders.yml looks at the rest.
           adb install -r -g built/app-debug.apk
           adb install -r built/app-debug-androidTest.apk

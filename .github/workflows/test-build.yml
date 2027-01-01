@@ -1,0 +1,45 @@
+name: Test build
+on:
+  push:
+    branches: ["check/update-check*"]
+    paths: [check/commit]
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - run: |
+          echo "COMMIT=$(cat check/commit)" >> "$GITHUB_ENV"
+          echo "ORG_GRADLE_PROJECT_versionCode=$(cat check/code)" >> "$GITHUB_ENV"
+          echo "ORG_GRADLE_PROJECT_versionName=$(cat check/name)" >> "$GITHUB_ENV"
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ env.COMMIT }}
+          persist-credentials: false
+      - uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6.3.0
+        with:
+          distribution: temurin
+          java-version: "21"
+      - uses: gradle/actions/setup-gradle@e8fca55a592a1b6a1217db26eec54c8faaf5aceb # v6.5.0
+        with:
+          cache-read-only: true
+      - run: |
+          git rev-parse HEAD
+          ./gradlew :app:assembleRelease :app:assemblePlay :app:bundlePlay :app:assembleDebug :app:assembleDebugAndroidTest
+          mkdir out
+          cp app/build/outputs/apk/release/app-release-unsigned.apk app/build/outputs/bundle/play/app-play.aab out/
+          cp app/build/outputs/apk/debug/app-debug.apk app/build/outputs/apk/androidTest/debug/app-debug-androidTest.apk out/
+          cp app/build/outputs/apk/play/app-play-unsigned.apk out/
+          cp app/build/outputs/mapping/release/mapping.txt out/mapping-release.txt
+          git rev-parse HEAD > out/commit
+          cd out && sha256sum * | tee SHA256SUMS
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: test-build
+          path: out/
+          retention-days: 7

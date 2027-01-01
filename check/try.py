@@ -3,7 +3,7 @@ import os, pathlib, re, sqlite3, subprocess, sys, time
 sys.path.insert(0, "tools/emulator")
 import drive
 
-OLD, APK, PLAY = "apks/old.apk", "apks/new.apk", "apks/play.apk"
+OLD, PUBLIC, APK, PLAY = "apks/old.apk", "apks/public.apk", "apks/new.apk", "apks/play.apk"
 APP = "dev.healthlog.android"
 OUT = pathlib.Path("pictures"); OUT.mkdir(exist_ok=True)
 ADDRESS, EMAIL, PASSWORD = "https://10.0.2.2:3443", "tester@example.org", "correct horse battery"
@@ -163,9 +163,9 @@ def first():
     crashes("first")
 
 
-def update(path, name):
+def update(path, name, old=OLD):
     shell(f"pm uninstall {APP}"); drive.adb("logcat", "-b", "all", "-c")
-    install(OLD, "-g"); shell(f"appops set {APP} SCHEDULE_EXACT_ALARM allow")
+    install(old, "-g"); shell(f"appops set {APP} SCHEDULE_EXACT_ALARM allow")
     start(); sign_in()
     drive.tap(drive.wait("pills")); time.sleep(8)
     before = doses()
@@ -385,7 +385,33 @@ def sizes():
     crashes("sizes")
 
 
-parts = (("sizes", sizes),) if os.environ.get("MODE") == "sizes" else (("first", first), ("apk", lambda: update(APK, "apk")), ("play", lambda: update(PLAY, "play")), ("points", points))
+def alarms():
+    """When the phone wakes the app, as the system has it written down."""
+    return sorted(set(re.findall(r"\*walarm\*:%s\S*|tag=\*walarm\*:\S*%s\S*" % (APP, APP), shell("dumpsys alarm"))))
+
+
+def notices(): return len(re.findall(r"NotificationRecord\(\S+ pkg=%s " % APP, shell("dumpsys notification --noredact")))
+
+
+def reminder():
+    """A reminder that the released version planned rings after the update, with the app not opened since."""
+    shell(f"pm uninstall {APP}"); drive.adb("logcat", "-b", "all", "-c")
+    due = time.time() // 60 * 60 + 8 * 60; clock = lambda t: time.strftime("%H:%M", time.gmtime(t))
+    sql("update medication_schedules set window_start='%s', times_of_day=array['%s'], window_end='%s' where medication_id in (select id from medications where name like 'Lisinopril%%')" % (clock(due), clock(due), clock(due + 3600)))
+    sql("delete from medication_intake_events where taken_at is null")
+    install(PUBLIC, "-g"); shell(f"appops set {APP} SCHEDULE_EXACT_ALARM allow"); start(); sign_in(); time.sleep(5)
+    drive.tap(drive.wait("pills")); time.sleep(15); look("reminder-old"); shell("input keyevent KEYCODE_HOME"); time.sleep(5)
+    say(f"reminder: due {clock(due)}, before the update {alarms()}")
+    check("reminder: nothing rang before the update", notices() == 0 and time.time() < due - 30)
+    install(APK, "-r"); time.sleep(10); say(f"reminder: after the update {alarms()}")
+    while time.time() < due + 90 and not notices(): time.sleep(2)
+    rang = time.time() - due
+    check("reminder: it rings after the update, the app not opened", notices() > 0, f"{rang:.0f} s after its time")
+    shell("cmd statusbar expand-notifications"); look("reminder-rang"); shell("cmd statusbar collapse")
+    signed_in("reminder"); crashes("reminder")
+
+
+parts = (("sizes", sizes),) if os.environ.get("MODE") == "sizes" else (("first", first), ("apk", lambda: update(APK, "apk")), ("play", lambda: update(PLAY, "play")), ("points", points), ("public", lambda: update(APK, "public", PUBLIC)), ("reminder", reminder))
 for name, part in parts:
     try: part()
     except BaseException as error:

@@ -19,7 +19,7 @@ jobs:
           - {api: 34, device: pixel_tablet, mode: sizes}
           - {api: 34, device: pixel_fold, mode: sizes}
     runs-on: ubuntu-latest
-    timeout-minutes: 90
+    timeout-minutes: 120
     env:
       MODE: ${{ matrix.mode }}
       DEVICE: ${{ matrix.device }}
@@ -50,6 +50,7 @@ jobs:
           gh run download "$(cat check/run)" -n test-build -D built
           mkdir -p app/build/outputs/apk/release && cp built/app-release-unsigned.apk app/build/outputs/apk/release/
           cat built/commit built/SHA256SUMS
+          gh release download v0.1.0 -p "*.apk" -O apks/public-signed.apk
 
       # The released app only speaks to a server with a certificate. This one has
       # a certificate of its own, as many at home do, and its owner installs it.
@@ -66,7 +67,7 @@ jobs:
           docker run -d --name tls --network healthlog -p 3443:443 -v "$PWD/tls:/tls:ro" -v "$PWD/tls/default.conf:/etc/nginx/conf.d/default.conf:ro" nginx:1.29-alpine
           PASS=$(openssl rand -hex 12)
           keytool -genkeypair -keystore tls/throwaway.jks -storepass "$PASS" -keypass "$PASS" -alias app -keyalg RSA -validity 2 -dname "CN=Throwaway" 2> /dev/null
-          for f in old:apks/old-unsigned-by-us.apk new:built/app-release-unsigned.apk play:built/app-play-unsigned.apk; do
+          for f in old:apks/old-unsigned-by-us.apk public:apks/public-signed.apk new:built/app-release-unsigned.apk play:built/app-play-unsigned.apk; do
             "$(ls -d "$ANDROID_HOME"/build-tools/* | sort -V | tail -1)/apksigner" sign --ks tls/throwaway.jks --ks-pass "pass:$PASS" --out "apks/${f%%:*}.apk" "${f#*:}"
           done
 

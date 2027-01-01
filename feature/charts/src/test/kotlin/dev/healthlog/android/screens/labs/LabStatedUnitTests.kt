@@ -10,6 +10,8 @@ import dev.healthlog.android.screens.ScreensTest
 import dev.healthlog.android.stores.labsStore
 import dev.healthlog.android.util.Task
 import dev.healthlog.android.util.localized
+import java.math.BigDecimal
+import java.math.MathContext
 import org.junit.After
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
@@ -122,6 +124,26 @@ class LabStatedUnitTests : ScreensTest() {
                 assertEquals(isOpen, "\"numbersUnit\":\"mg/dl\"" in synchronized(world.writes) { world.writes.single { it.startsWith("PUT biomarkers") } })
             }
             world.writes.clear()
+        }
+    }
+
+    /** A bound the server converted has more digits than anybody reads. Saving the name alone sends it back as it was, rounded at the fifteenth. */
+    @Test
+    fun `a bound nobody touched keeps its digits`() {
+        val bounds = listOf(0.012933678758407, 1.0 / 3, 116.00928074245939, 5.17196793, 1234567.89012345)
+        val markers = bounds.mapIndexed { index, bound ->
+            """{"id":"m$index","name":"M$index","unit":"mmol/l","lowerBound":$bound,"upperBound":${bound * 3},"panel":null,"hasContext":false,"context":null,"createdAt":"","updatedAt":""}"""
+        }
+        world.instead["GET biomarkers"] = 200 to """{"biomarkers":[${markers.joinToString(",")}]}"""
+        run { store.load() }
+        for ((index, bound) in bounds.withIndex()) {
+            world.writes.clear()
+            run { BiomarkerEditorState(store, store.biomarkers.first { it.id == "m$index" }).apply { fields = fields.copy(name = "N$index") }.save() }
+            val body = synchronized(world.writes) { world.writes.single { it.startsWith("PUT biomarkers/m$index") } }
+            for ((key, stored) in listOf("lowerBound" to bound, "upperBound" to bound * 3)) {
+                val sent = Regex("\"$key\":([-0-9.Ee]+)").find(body)?.groupValues?.get(1)?.toDouble()
+                assertEquals(body, BigDecimal(stored).round(MathContext(15)).toDouble(), sent)
+            }
         }
     }
 }

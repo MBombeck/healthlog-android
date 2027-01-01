@@ -248,6 +248,8 @@ def allow():
     quiet = 0
     for _ in range(12):
         nodes = drive.screen()
+        # Something still moves behind the page: nothing was read, which does not mean nothing is asked.
+        if not nodes: time.sleep(3); continue
         ours = next((n for n in nodes if n.get("resource-id", "").endswith(("onboarding.notifications.allow", "onboarding.onTime.allow"))), None)
         asked = next((n for n in nodes if "permission_allow" in n.get("resource-id", "")), None)
         if any(n.get("package") == "com.android.settings" for n in nodes):
@@ -291,7 +293,9 @@ def point_4():
     again(); drive.tap(drive.wait("pills")); time.sleep(5); before = doses()
     drive.tap(by_text("Take")); time.sleep(1); picture("p4-tapped")
     until("the dose is on the server", lambda: doses() == before + 1)
-    look("p4-offer"); drive.tap(drive.wait("hl.undoToast.undo", seconds=15)); picture("p4-undone")
+    # Android 9 has no such setting: there every reading before the tap costs the offer.
+    if int(shell("getprop ro.build.version.sdk")) >= 29: look("p4-offer")
+    drive.tap(drive.wait("hl.undoToast.undo", seconds=15)); picture("p4-undone")
     try: until("undo takes it back", lambda: doses() == before)
     finally:
         say("rows: " + sql("select string_agg(concat_ws(' ', e.scheduled_for, e.taken_at, e.skipped, e.deleted_at), ' | ') from medication_intake_events e join medications m on m.id = e.medication_id where m.name = 'Testamin'"))

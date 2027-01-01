@@ -66,10 +66,14 @@ sealed interface MedicationTapDose {
                     (row.doseState?.let { MedicationDosePhase.of(it.state) }?.isOpen ?: true)
             }
             val meant = meant(open, now, standsBehind = { isFromBefore(createdAt, it.slotAt, now) }) { it.slotAt } ?: return None
-            val ahead = meant.slotAt.timeIntervalSince(now)
             val taken = takes + rows.filter { it.medicationId == medicationId && it.status == IntakeStatus.taken }.mapNotNull { it.takenAt }
-            val isJustTaken = taken.any { now.timeIntervalSince(it) in 0.0..askAgainWithin }
-            return if (ahead > DoseTakeRule.pinReach || (isJustTaken && ahead > DoseTakeRule.dueLead)) Ask(meant) else Dose(meant)
+            return if (asks(meant.slotAt, taken, now)) Ask(meant) else Dose(meant)
+        }
+
+        /** Whether a tap on the dose of [slot] opens the form first, also where a list names the dose itself. [takes]: when this medication was taken. */
+        fun asks(slot: Instant, takes: List<Instant>, now: Instant): Boolean {
+            val ahead = slot.timeIntervalSince(now)
+            return ahead > DoseTakeRule.pinReach || (ahead > DoseTakeRule.dueLead && takes.any { now.timeIntervalSince(it) in 0.0..askAgainWithin })
         }
 
         /** Planned for before the medication was entered at [createdAt], and looked at since. */

@@ -65,6 +65,7 @@ import dev.healthlog.android.repositories.medication
 import dev.healthlog.android.services.MedicationServerResolvedSlots
 import dev.healthlog.android.stores.MedicationsStore
 import dev.healthlog.android.stores.MedicationsStore.WriteOutcome
+import dev.healthlog.android.stores.asksBeforeTaking
 import dev.healthlog.android.stores.derivedTodayIntakes
 import dev.healthlog.android.stores.doseStateAsOfLabel
 import dev.healthlog.android.stores.isDoseStateUnconfirmed
@@ -90,6 +91,7 @@ data class QuickSiteCapture(val intakeId: String, val medication: Medication)
 fun AnstehendeEinnahmenSheet(store: MedicationsStore, doors: DashboardDoors = DashboardDoors(), now: () -> Instant = { HLClock.now() }) {
     val haptics = LocalHapticFeedback.current
     var siteCaptureTarget by remember { mutableStateOf<QuickSiteCapture?>(null) }
+    var askedAbout by remember { mutableStateOf<MedicationIntake?>(null) }
     val snapshot = AnstehendeEinnahmenSheet.makeSnapshot(store.derivedTodayIntakes, store.medications, now = now(), earlier = store.openDosesOverMidnight(now()))
     var refusal by remember { mutableStateOf<HLError?>(null) }
     val markTaken = { intakeId: String, site: InjectionSite? ->
@@ -121,25 +123,22 @@ fun AnstehendeEinnahmenSheet(store: MedicationsStore, doors: DashboardDoors = Da
                         Modifier.fillMaxWidth().testTag("dashboard.intakesSheet.subtitle"),
                     )
                     TodayDosesCard(snapshot.rows, store) { row ->
-                        if (row.medication.injectionSiteCaptureEnabled && doors.siteCapture != null) {
-                            siteCaptureTarget = QuickSiteCapture(row.intake.id, row.medication)
-                        } else {
-                            markTaken(row.intake.id, null)
+                        when {
+                            store.asksBeforeTaking(row.intake, now()) -> askedAbout = row.intake
+                            row.medication.injectionSiteCaptureEnabled && doors.siteCapture != null -> siteCaptureTarget = QuickSiteCapture(row.intake.id, row.medication)
+                            else -> markTaken(row.intake.id, null)
                         }
                     }
                 }
             }
         }
         Sheet(siteCaptureTarget, { siteCaptureTarget = null }) { target ->
-            doors.siteCapture?.invoke(
-                target.medication,
-                { site ->
-                    siteCaptureTarget = null
-                    markTaken(target.intakeId, site)
-                },
-                { siteCaptureTarget = null },
-            )
+            doors.siteCapture?.invoke(target.medication) { site ->
+                siteCaptureTarget = null
+                markTaken(target.intakeId, site)
+            }
         }
+        Sheet(askedAbout, { askedAbout = null }) { doors.intakeForm(it) }
     }
 }
 

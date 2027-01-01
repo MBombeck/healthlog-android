@@ -115,7 +115,7 @@ HealthLog/Cache/SWRCoordinator+Persist.swift	9fb09f9d5392e71c	1.8.0	data/src/mai
 HealthLog/Cache/SWRCoordinator.swift	c6c6c97c798d5f63	1.8.0	data/src/main/kotlin/dev/healthlog/android/cache/SWRCoordinator.kt	ported	data		
 HealthLog/Cache/SWRSignpost.swift	9f33cd23503127eb	1.8.0	core/src/main/kotlin/dev/healthlog/android/cache/SWRSignpost.kt	deferred	core		diagnostics or another area, no flow of the proof needs it
 HealthLog/Components/AccountNoticeCards.swift	36949c682d82deed	1.8.0	feature/home/src/main/kotlin/dev/healthlog/android/components/AccountNoticeCards.kt	ported	home		
-HealthLog/Components/HealthKitConnectBanner.swift	f372e0a6ebd52bbc	1.7.3	app/src/main/kotlin/dev/healthlog/android/components/HealthKitConnectBanner.kt	adapter	app	health-connect-banner	Health Connect says itself what it allows, so no kind is counted as missing. It heads the start page, and until that is here the notices in its place
+HealthLog/Components/HealthKitConnectBanner.swift	852951bf752b268d	1.8.0	app/src/main/kotlin/dev/healthlog/android/components/HealthKitConnectBanner.kt	adapter	app	health-connect-banner	Health Connect says itself what it allows, so no kind is counted as missing. It heads the start page, and until that is here the notices in its place
 HealthLog/Components/HomeNoticeCard.swift	f47cdf403257cfef	1.8.0	feature/home/src/main/kotlin/dev/healthlog/android/components/HomeNoticeCard.kt	ported	home		
 HealthLog/DesignSystem/AIProvider+Iconography.swift	77557e0244ab82c9	1.8.0	designsystem/src/main/kotlin/dev/healthlog/android/designsystem/AIProvider+Iconography.kt	ported	designsystem		
 HealthLog/DesignSystem/AISourceChoicePicker.swift	9551508a1bf0baac	1.8.0	designsystem/src/main/kotlin/dev/healthlog/android/designsystem/AISourceChoicePicker.kt,data/src/main/kotlin/dev/healthlog/android/designsystem/AISourceOption.kt	ported	designsystem	onboarding-ai-source	the cards know no assistant, AISourceOption makes them
@@ -141,7 +141,7 @@ HealthLog/DesignSystem/HLBadge.swift	9e49f7f56629791c	1.8.0	designsystem/src/mai
 HealthLog/DesignSystem/HLBeside.swift	45511138a7ce6809	1.8.0		dropped	designsystem		iPad and the open Duo only: the phone keeps one column, as Android does on every device. The compact shell has no place beside its pages, and there hlBeside is a sheet: Sheet(item)
 HealthLog/DesignSystem/HLBlockState.swift	185f1629b61c4974	1.8.0	designsystem/src/main/kotlin/dev/healthlog/android/designsystem/HLBlockState.kt	ported	designsystem		
 HealthLog/DesignSystem/HLBorderBeam.swift	a5229ca1c112f385	1.8.0	designsystem/src/main/kotlin/dev/healthlog/android/designsystem/HLBorderBeam.kt	ported	designsystem		
-HealthLog/DesignSystem/HLBuildingBlockGallery+Actions.swift	90cca7392277f8d4	1.8.0	designsystem/src/debug/kotlin/dev/healthlog/android/designsystem/HLBuildingBlockGallery+Actions.kt	ported	designsystem		
+HealthLog/DesignSystem/HLBuildingBlockGallery+Actions.swift	4f013fbb77e72fc4	1.8.0	designsystem/src/debug/kotlin/dev/healthlog/android/designsystem/HLBuildingBlockGallery+Actions.kt	ported	designsystem		
 HealthLog/DesignSystem/HLBuildingBlockGallery+Charts.swift	e594786fe639c546	1.8.0	designsystem/src/debug/kotlin/dev/healthlog/android/designsystem/HLBuildingBlockGallery+Charts.kt	ported	designsystem		
 HealthLog/DesignSystem/HLBuildingBlockGallery+Forms.swift	6bc71c070b05979a	1.8.0	designsystem/src/debug/kotlin/dev/healthlog/android/designsystem/HLBuildingBlockGallery+Forms.kt	ported	designsystem		iOS 1.8.0 needs no change here: another specimen name; iOS 1.8.0 needs no change here: another specimen in a preview
 HealthLog/DesignSystem/HLBuildingBlockGallery+Parts.swift	bbab86b3edf67371	1.8.0	designsystem/src/debug/kotlin/dev/healthlog/android/designsystem/HLBuildingBlockGallery+Parts.kt	ported	designsystem		iOS 1.8.0 needs no change here: another specimen in a preview
@@ -229,7 +229,7 @@ HealthLog/DesignSystem/HLRing.swift	5f1b438edf7dcd54	1.8.0	designsystem/src/main
 HealthLog/DesignSystem/HLRow+Kinds.swift	cf6e03cbd86c5aa8	1.8.0	designsystem/src/main/kotlin/dev/healthlog/android/designsystem/HLRow+Kinds.kt	ported	designsystem		
 HealthLog/DesignSystem/HLRow.swift	e9f7bd2ba049cab8	1.8.0	designsystem/src/main/kotlin/dev/healthlog/android/designsystem/HLRow.kt	ported	designsystem		
 HealthLog/DesignSystem/HLRowActions.swift	2521d1a18b7d9dc7	1.8.0	designsystem/src/main/kotlin/dev/healthlog/android/designsystem/HLRowActions.kt	ported	designsystem		
-HealthLog/DesignSystem/HLRowGlyph.swift	3ed9e9fad82aff90	1.8.0	designsystem/src/main/kotlin/dev/healthlog/android/designsystem/HLRowGlyph.kt	ported	designsystem		
+HealthLog/DesignSystem/HLRowGlyph.swift	03c5f1cc4d0594cc	1.8.0	designsystem/src/main/kotlin/dev/healthlog/android/designsystem/HLRowGlyph.kt	ported	designsystem		
 HealthLog/DesignSystem/HLRowLayout.swift	ef8c07d36750abf2	1.8.0	designsystem/src/main/kotlin/dev/healthlog/android/designsystem/HLRowLayout.kt	ported	designsystem		iOS 1.8.0 needs no change here: another specimen in a preview
 HealthLog/DesignSystem/HLRowValue.swift	3c9ae193d42f6cf5	1.8.0	designsystem/src/main/kotlin/dev/healthlog/android/designsystem/HLRowValue.kt	ported	designsystem		
 HealthLog/DesignSystem/HLScoreBand.swift	3552bc614f9646d1	1.8.0	designsystem/src/main/kotlin/dev/healthlog/android/designsystem/HLScoreBand.kt	ported	designsystem		

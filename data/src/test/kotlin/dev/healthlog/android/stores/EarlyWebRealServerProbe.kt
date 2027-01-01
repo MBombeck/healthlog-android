@@ -120,16 +120,28 @@ class EarlyWebRealServerProbe {
                 else runCatching { repo.recordFromReminderReturningReceipt(id, due, IntakeStatus.taken, tap, idempotencyKey = IdempotencyKey()) }.exceptionOrNull()?.javaClass?.simpleName
                 val rows = org.json.JSONObject(web("GET", "/api/medications/intake?scope=today")).getJSONArray("data")
                 val row = (0 until rows.length()).map { rows.getJSONObject(it) }.filter { it.getString("medicationId") == id && Instant.parse(it.optString("scheduledAt").ifEmpty { it.getString("scheduledFor") }) == due }
-                val ticked = web("POST", "/api/medications/intake", """{"intakeId":"${checkNotNull(row.singleOrNull()) { "rows of today: $rows".take(700) }.getString("id")}","status":"taken","takenAt":"$inTheWeb"}""")
-                if ("\"error\":null" !in ticked) problems += "${med.name}: the web says ${ticked.take(300)}"
-                val before = takes()
-                if (before.size != 1) problems += "${med.name}: not one dose after the web: $before"
-                if (wait == "overnight") skew = 13 * 3600L
+                val rowId = checkNotNull(row.singleOrNull()) { "rows of today: $rows".take(700) }.getString("id")
+                // On its row; a server that refuses that is asked the other ways the web has.
+                val ways = listOf(
+                    "row" to { web("POST", "/api/medications/intake", """{"intakeId":"$rowId","status":"taken","takenAt":"$inTheWeb"}""") },
+                    "row pinned" to { web("POST", "/api/medications/intake", """{"intakeId":"$rowId","status":"taken","takenAt":"$inTheWeb","forceSlotInstant":"$due"}""") },
+                    "form pinned" to { web("POST", "/api/medications/$id/intake", """{"takenAt":"$inTheWeb","forceSlotInstant":"$due"}""") },
+                    "form" to { web("POST", "/api/medications/$id/intake", """{"takenAt":"$inTheWeb","scheduledFor":"$due"}""") },
+                )
                 isDown = false
+                var ticked = ""
+                for ((by, go) in ways) {
+                    val answer = go()
+                    ticked += if ("\"error\":null" in answer) "$by ok" else "$by " + Regex("\"errorCode\":\"([^\"]*)").find(answer)?.groupValues?.get(1) + ", "
+                    if ("\"error\":null" in answer) break
+                }
+                val before = takes()
+                if (before.size != 1 || !before.single().startsWith("$due/")) problems += "${med.name}: not one dose on its slot after the web ($ticked): $before"
+                if (wait == "overnight") skew = 13 * 3600L
                 drain(); delay(1000)
                 val after = takes()
                 val held = world.outbox.unsentEntries()
-                println("PROBE ${med.name} due $due web $inTheWeb phone $tap (${Duration.between(tap, due).toMinutes()} ahead) $queued sent $sent said $said told ${told.size} given up ${givenUp.map { it.reason }} held ${held.size} doses ${after.size} $after")
+                println("PROBE ${med.name} due $due web $inTheWeb [$ticked] phone $tap (${Duration.between(tap, due).toMinutes()} ahead) $queued sent $sent said $said told ${told.size} given up ${givenUp.map { it.reason }} held ${held.size} doses ${after.size} $after")
                 if (after.size != 1) problems += "${med.name}: ${after.size} doses without a question"
                 if (held.isNotEmpty()) {
                     // The person sends it again from the list.

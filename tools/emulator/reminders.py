@@ -163,7 +163,8 @@ def wake():
 
 def skip_to(at):
     """The clock, not the wait: an alarm of the wall clock follows it."""
-    shell(f"cmd alarm set-time {int(at) * 1000}", check=True)
+    # Android 9 has the command and does not obey it. Its alarms hear of the clock of the kernel too.
+    shell(f"cmd alarm set-time {int(at) * 1000} || date @{int(at)}", check=True)
 
 
 def run_jobs():
@@ -194,7 +195,8 @@ def fresh(notifications=True, exact=True):
     shell(f"pm clear {APP}", check=True)
     shell(f"dumpsys deviceidle whitelist -{APP}")
     shell(f"am set-standby-bucket {APP} active")
-    if notifications:
+    # Before Android 13 nobody is asked.
+    if notifications and int(shell("getprop ro.build.version.sdk")) >= 33:
         # With the mark of an answer: what nobody answered Android may take back at the next start.
         shell(f"pm grant {APP} android.permission.POST_NOTIFICATIONS; pm set-permission-flags {APP} android.permission.POST_NOTIFICATIONS user-set", check=True)
     shell(f"appops set {APP} SCHEDULE_EXACT_ALARM {'allow' if exact else 'deny'}")

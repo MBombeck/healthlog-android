@@ -47,6 +47,7 @@ import dev.healthlog.android.models.TimeOfDay
 import dev.healthlog.android.stores.MedicationDetailRoute
 import dev.healthlog.android.stores.openMedicationsList
 import dev.healthlog.android.testing.capture.ScreenCapture
+import dev.healthlog.android.testing.capture.settle
 import dev.healthlog.android.util.HLClock
 import dev.healthlog.android.util.LocaleFormats
 import dev.healthlog.android.util.Localized
@@ -106,7 +107,7 @@ class MedicationsFlowTest {
 
     private fun settle() {
         compose.waitFor { !store.isLoading }
-        compose.waitForIdle()
+        compose.settle()
     }
 
     private fun openPage(id: String, focus: MedicationDetailRoute.Focus = MedicationDetailRoute.Focus.overview) {
@@ -274,8 +275,7 @@ class MedicationsFlowTest {
     /** The form over the card of Naproxen, whose 08:00 dose is open at 10:41. */
     private fun openForm() {
         open()
-        onCard("nap", localized("med.dose.action.take")).performScrollTo().performTouchInput { longClick() }
-        compose.onAllNodesWithText(localized("med.card.action.deviating_dose")).onFirst().performClick()
+        compose.openDeviatingDose()
         compose.waitForTag("med.intake_form.save")
     }
 

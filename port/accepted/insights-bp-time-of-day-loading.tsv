@@ -48,6 +48,7 @@
 16 718 370 156	id=insights.bpTimeOfDay role=other
 16 726 370 20	role=staticText label=By time of day heading=True
 16 754 370 120	id=insights.bpTimeOfDay.loading role=other
+191 804 20 20	role=progressIndicator
 16 898 370 20	role=staticText label=Relationships heading=True
 32 943 187 18	role=staticText label=Weight × blood pressure heading=True
 243 942 127 22	role=other label=Moderate, 23 days
@@ -206,6 +207,7 @@
 16 703 370 171	id=insights.bpTimeOfDay role=other
 16 711 370 35	role=staticText label=Nach Tageszeit heading=True
 16 754 370 120	id=insights.bpTimeOfDay.loading role=other
+191 804 20 20	role=progressIndicator
 16 898 370 35	role=staticText label=Zusammenhänge heading=True
 32 957 249 32	role=staticText label=Gewicht × Blutdruck heading=True
 32 997 206 37	role=other label=Moderat, 23 Tage
@@ -353,6 +355,7 @@
 16 718 370 156	id=insights.bpTimeOfDay role=other
 16 726 370 20	role=staticText label=Nach Tageszeit heading=True
 16 754 370 120	id=insights.bpTimeOfDay.loading role=other
+191 804 20 20	role=progressIndicator
 16 898 370 20	role=staticText label=Zusammenhänge heading=True
 32 943 194 18	role=staticText label=Gewicht × Blutdruck heading=True
 250 942 120 22	role=other label=Moderat, 23 Tage
@@ -514,6 +517,7 @@
 16 713 370 161	id=insights.bpTimeOfDay role=other
 16 721 370 25	role=staticText label=시간대별 heading=True
 16 754 370 120	id=insights.bpTimeOfDay.loading role=other
+191 804 20 20	role=progressIndicator
 16 898 370 25	role=staticText label=관계 heading=True
 32 947 242 22	role=staticText label=체중 × 혈압 heading=True
 298 947 72 26	role=other label=보통, 23일

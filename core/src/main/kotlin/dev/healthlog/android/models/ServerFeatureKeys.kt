@@ -106,6 +106,9 @@ enum class ServerFeatureKey(override val rawValue: String) : RawRepresentable {
 
     /** `DMY_SLASH` as a date format. A server without the key refuses it. */
     dateFormatSlashes("profile.date-format-slashes"),
+
+    /** A marker changes its unit with its readings. Without the key a correction of a linked reading that names a unit is refused. */
+    labMarkerUnitChange("labs.marker-unit-change"),
 }
 
 /** The keys of the last answer, as one text with a line for each. */

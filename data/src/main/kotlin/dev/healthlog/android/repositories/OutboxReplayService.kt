@@ -163,7 +163,7 @@ class OutboxReplayService(
             return
         }
         val envelope = decode<OutboxQueue.Payloads.ReminderIntake>(op)
-        medicationsRepo.replayReminderIntake(entry = envelope.entry, idempotencyKey = op.idempotencyKey, looksFirst = waitedLong(op))
+        medicationsRepo.replayReminderIntake(envelope.entry, idempotencyKey = op.idempotencyKey, looksFirst = waitedLong(op), resent = envelope.resent)
     }
 
     private fun provisionalCreateLanded(localID: String, `as`: String): String? {
@@ -217,7 +217,7 @@ class OutboxReplayService(
             }
             OutboxKind.logMedicationIntake -> {
                 val p = decode<OutboxQueue.Payloads.LogMedicationIntake>(op)
-                medicationsRepo.replayLogIntake(p.medicationId, p.body, idempotencyKey = op.idempotencyKey, looksFirst = waitedLong(op))
+                medicationsRepo.replayLogIntake(p.medicationId, p.body, idempotencyKey = op.idempotencyKey, looksFirst = waitedLong(op), resent = p.resent)
             }
             OutboxKind.undoUnansweredIntake ->
                 medicationsRepo.replayTakeBack(decode<UnansweredIntake>(op), queuedAt = op.createdAt, idempotencyKey = op.idempotencyKey, now = clock())
@@ -246,3 +246,4 @@ internal val MedicationsRepository.client: APIClientProtocol
 // omitted: healthKitDeliverySlot, syncTriggerGate, updatePathDefaults: Apple Health, and the way up from iOS 1.2
 // omitted: decoder, alreadyTakenSlot: hlJson, and `alreadyTakenNotifier`
 // inlined: peerRemap: landedDiastolicID
+// inlined: dosesSettledSlot: dosesSettledNotifier

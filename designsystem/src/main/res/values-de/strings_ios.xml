@@ -4299,6 +4299,7 @@
     <string name="labs_refusal_unit_unknownanalyte">HealthLog kann diesen Marker nicht in eine andere Einheit umrechnen. Gib den Wert in der Einheit des Markers ein.</string>
     <string name="labs_refusal_unit_unknownunit">Diese Einheit kennt HealthLog nicht. Prüf die Schreibweise oder gib den Wert in der Einheit des Markers ein.</string>
     <string name="labs_refusal_unitlocked">Dieser Marker hat schon Werte, deshalb kannst du seine Einheit nicht ändern. Die gespeicherten Werte würden sonst in der neuen Einheit angezeigt, ohne umgerechnet zu werden.</string>
+    <string name="labs_refusal_unitmoved">Dieser Marker hat inzwischen eine andere Einheit. Prüf den Wert und speichere noch einmal.</string>
     <string name="labs_refusal_unitunset">Dieser Marker hat Werte ohne Einheit. Lege zuerst die Einheit des Markers fest und speichere den Wert dann erneut.</string>
     <string name="labs_row_a11y">%1$s, %2$s, %3$s</string>
     <string name="labs_save_failed">Speichern fehlgeschlagen. Bitte erneut versuchen.</string>
@@ -4345,6 +4346,7 @@
     <string name="labs_specimen_saliva">Speichel</string>
     <string name="labs_specimen_stool">Stuhl</string>
     <string name="labs_specimen_urine">Urin</string>
+    <string name="labs_unit_missing">Einheit fehlt</string>
     <string name="labs_unit_none">Keine Einheit</string>
     <string name="labs_unit_nonehint">Für einen Quotienten oder Index wie INR oder Cholesterin/HDL.</string>
     <string name="labs_unit_placeholder">z. B. mg/L</string>
@@ -7546,6 +7548,15 @@
     <string name="sync_status_syncing">Wird aktualisiert…</string>
     <string name="t_sync_status_syncingcount_caf7">Wird aktualisiert… %1$s ausstehend</string>
     <string name="sync_status_transmitted">Daten übermittelt ✓</string>
+    <string name="sync_unsent_discarded">Eintrag verworfen</string>
+    <string name="sync_unsent_intakechange">Korrektur</string>
+    <string name="sync_unsent_intakeremoval">Rücknahme</string>
+    <string name="sync_unsent_removal">Löschung</string>
+    <string name="sync_unsent_restored">Wiederhergestellt</string>
+    <string name="sync_unsent_sendall">Alle erneut senden</string>
+    <string name="sync_unsent_sendanyway">Trotzdem senden</string>
+    <string name="sync_unsent_takensince">Seitdem wurde eine Einnahme eingetragen</string>
+    <string name="sync_unsent_timetaken">Für diesen Zeitpunkt gibt es schon einen Eintrag</string>
     <string name="targets_edit_resetbody">Der Bereich kehrt zum Standard zurück. Die von dir gesetzten Werte werden nirgends sonst gespeichert und lassen sich nicht wiederherstellen.</string>
     <string name="targets_edit_resetbodybp">Sowohl der systolische als auch der diastolische Bereich kehren zum Standard zurück. Die von dir gesetzten Werte werden nirgends sonst gespeichert und lassen sich nicht wiederherstellen.</string>
     <string name="targets_edit_resetconfirm">Ziel zurücksetzen</string>
@@ -7721,6 +7732,7 @@
     <string name="undo_action_undo">Rückgängig</string>
     <string name="undo_measurement_removed">Messung entfernt</string>
     <string name="undo_medication_archived">Medikament archiviert</string>
+    <string name="undo_medication_intake_changediscarded">Änderung verworfen</string>
     <string name="undo_medication_intake_deleted">Einnahme gelöscht</string>
     <string name="undo_medication_skipped">Übersprungen</string>
     <string name="undo_medication_taken">Als genommen markiert</string>

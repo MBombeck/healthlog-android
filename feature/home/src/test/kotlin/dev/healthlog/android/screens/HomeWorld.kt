@@ -53,7 +53,7 @@ fun HomeStack(container: AppContainer) = Box {
         DashboardDoors(
             openScore = { path += it }, openCycle = { path += "cycle" }, openCheckups = { path += "checkups" }, openMentalWellbeingCheckIn = { path += "check-in" },
             openRhythmEvents = { path += "rhythm events" }, openWeb = { path += it }, openAccount = { path += "account" }, openHealthSync = { path += "health sync" },
-            openCustomization = { path += "tiles" }, openCapture = { path += "capture" },
+            openCustomization = { path += "tiles" }, openCapture = { path += "capture" }, openServerSync = { path += "server" },
         )
     }
     // A tile leaves to another tab, which this stack stands in for.

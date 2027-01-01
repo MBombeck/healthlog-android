@@ -23,8 +23,8 @@ fun HLHistoryRow(date: Instant, value: String, modifier: Modifier = Modifier, de
 
 /** A date line that is already a text ("Today, 08:15"). */
 @Composable
-fun HLHistoryRow(date: String, value: String, modifier: Modifier = Modifier, detail: String? = null, status: HLRowStatus? = null) =
-    HLRow(date, modifier, detail = detail, value = value, status = status)
+fun HLHistoryRow(date: String, value: String, modifier: Modifier = Modifier, detail: String? = null, status: HLRowStatus? = null, valueNote: String? = null) =
+    HLRow(date, modifier, detail = detail, value = value, status = status, valueNote = valueNote)
 
 object HLDrillRow {
     /** What the detail line says. */

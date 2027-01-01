@@ -31,4 +31,8 @@ data class LabConversion(val converted: Boolean?, val sourceValue: Double?, val 
 object LabPrintedUnit {
     fun sent(printed: String, markerUnit: String?): String? =
         printed.trimmingWhitespaces().takeIf { it.isNotEmpty() && it != markerUnit?.trimmingWhitespaces() }
+
+    /** What a number goes out with: the printed unit, else the marker's as the form showed it. So a marker that changed its unit meanwhile does not take the number in the new one. */
+    fun stated(printed: String, markerUnit: String?): String? =
+        if (LabUnit.isUnity(markerUnit)) null else printed.trimmingWhitespaces().ifEmpty { markerUnit?.trimmingWhitespaces() }?.ifEmpty { null }
 }

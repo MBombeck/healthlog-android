@@ -26,7 +26,7 @@ internal fun LazyListScope.markerSection(section: LabMarkerSection, state: LabsS
         if (isOpen) section.entries else emptyList(), key = { it.id }, headerKey = "group.${section.id}",
         header = { if (title == null) SectionGap() else GroupHeader(title, section, isOpen, layout) { state.openGroups = state.openGroups + (section.id to !isOpen) } },
     ) { entry ->
-        HlRowLink({ open(LabMarkerRoute(entry)) }, Modifier.testTag("labs.byType.item")) { BiomarkerIndexRow(entry.name, entry.latest, entry.count) }
+        HlRowLink({ open(LabMarkerRoute(entry)) }, Modifier.testTag("labs.byType.item")) { BiomarkerIndexRow(entry.name, entry.latest, entry.count, state.store.referenceUnit(entry.latest)) }
     }
 }
 

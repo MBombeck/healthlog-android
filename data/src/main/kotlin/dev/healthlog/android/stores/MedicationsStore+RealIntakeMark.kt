@@ -23,6 +23,7 @@ import dev.healthlog.android.util.HLClock
 import dev.healthlog.android.util.HLError
 import dev.healthlog.android.util.Task
 import dev.healthlog.android.util.UserDefaults
+import dev.healthlog.android.util.localized
 import dev.healthlog.android.util.timeIntervalSince
 import java.time.Instant
 import kotlin.math.abs
@@ -35,6 +36,7 @@ import kotlinx.coroutines.CancellationException
 // meanwhile stays and is told.
 
 // inlined: markUndoRePosts: saysMoreThanOpen
+// inlined: completedForUndo: MedicationsStore+ExternalTakeUndo.kt, beside the undo that needs it
 
 /** What a mark left. */
 internal data class RealIntakeMarkReceipt(
@@ -72,8 +74,12 @@ private suspend fun MedicationsStore.writeRealIntake(
     injectionSite: InjectionSite?,
     sessionLease: AuthenticatedSessionLease,
 ): RealIntakeMarkReceipt {
-    // A reload took the row away meanwhile: nothing is recorded, and nothing may say so.
-    val original = todayIntakes.firstOrNull { it.id == intakeId } ?: return RealIntakeMarkReceipt(WriteOutcome.Failed(HLError.Canceled))
+    // A reload took the row away meanwhile: nothing is recorded, and the person has to know.
+    val original = todayIntakes.firstOrNull { it.id == intakeId } ?: run {
+        val notice = HLError.Server(409, "medications.intake.row_gone", localized("med.intake.error.notSaved"))
+        error = notice
+        return RealIntakeMarkReceipt(WriteOutcome.Failed(notice))
+    }
     // A row that shows the dose as taken is changed by somebody who sees it. One that is only behind is not.
     if ((status == IntakeStatus.skipped || status == IntakeStatus.snoozed) && original.status != IntakeStatus.taken) {
         refusedLateMark(original, status)?.let { return RealIntakeMarkReceipt(WriteOutcome.Failed(it.notice)) }

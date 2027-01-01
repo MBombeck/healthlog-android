@@ -1,4 +1,5 @@
 # englishDark
+191 309 20 20	role=progressIndicator
 55 341 292 18	role=staticText label=Reading the report. This can take a minute.
 16 371 370 48	id=labs.ocr.cancel role=button label=Stop reading actionable=True
 141 90 121 20	role=staticText label=Scan lab report heading=True
@@ -7,6 +8,7 @@
 151 385 101 20	text=Stop reading lines=1
 141 90 121 20	text=Scan lab report lines=1
 # germanLargestFont
+191 283 20 20	role=progressIndicator
 16 315 370 68	role=staticText label=Der Bericht wird gelesen. Das kann eine Minute dauern.
 16 396 370 48	id=labs.ocr.cancel role=button label=Lesen abbrechen actionable=True
 90 87 222 27	role=staticText label=Laborbericht scannen heading=True
@@ -15,6 +17,7 @@
 88 402 226 35	text=Lesen abbrechen lines=1
 90 87 222 27	text=Laborbericht scannen lines=1
 # germanLight
+191 299 20 20	role=progressIndicator
 16 331 370 38	role=staticText label=Der Bericht wird gelesen. Das kann eine Minute dauern.
 16 381 370 48	id=labs.ocr.cancel role=button label=Lesen abbrechen actionable=True
 114 90 174 20	role=staticText label=Laborbericht scannen heading=True
@@ -23,6 +26,7 @@
 133 395 137 20	text=Lesen abbrechen lines=1
 114 90 174 20	text=Laborbericht scannen lines=1
 # koreanLight
+191 307 20 20	role=progressIndicator
 57 339 288 22	role=staticText label=결과지를 읽고 있어요. 1분 정도 걸릴 수 있어요.
 16 373 370 48	id=labs.ocr.cancel role=button label=읽기 중지 actionable=True
 142 87 118 25	role=staticText label=검사 결과지 스캔 heading=True

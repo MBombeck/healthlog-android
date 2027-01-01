@@ -46,7 +46,7 @@ class SyncNoticesCapture(variant: CaptureVariant) : ScreenCapture(variant) {
             environment = AppEnvironment.resolve(keychain), keychain = keychain, defaults = InMemoryUserDefaults(), networkPathMonitor = { it(NetworkPath(true)) },
             openOutboxStore = { OutboxStore.makeInMemory(context, PlainOutboxPayloads()) }, openCache = { SWRCache.makeInMemory(context) }, webAuthenticationDriver = null,
         )
-        val screen = capture("first-sync-banner", before = {
+        val screen = capture("first-sync-banner-loading", before = {
             waitUntil(10_000) { onAllNodesWithTag("sync.firstLogin.banner").fetchSemanticsNodes().isNotEmpty() }
         }) {
             HLGlassScope {
@@ -67,7 +67,7 @@ class SyncNoticesCapture(variant: CaptureVariant) : ScreenCapture(variant) {
     /** Connecting came to nothing: the card says so, or the wheel would stop without a word. */
     @Test
     fun problemStays() {
-        val screen = capture("health-sync-problem-failed") {
+        val screen = capture("health-sync-problem-loading") {
             HLPage {
                 HealthSyncProblemCard(HealthSyncProgress.Problem.disconnected, isWorking = false, hasFailed = true, onConnect = {})
                 HealthSyncProblemCard(HealthSyncProgress.Problem.disconnected, isWorking = true, onConnect = {})

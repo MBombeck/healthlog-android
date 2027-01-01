@@ -6,6 +6,9 @@
 32 263 40 40	id=skeleton.circle role=other label=Loading
 16 335 370 180	role=other label=Loading
 16 539 370 15	role=staticText label=Fortschritt heading=True
+32 590 14 14	role=progressIndicator
+62 587 20 20	role=progressIndicator
+98 579 37 37	role=progressIndicator
 16 648 129 14	id=blocks.end role=staticText label=Ende der Bausteinseite
 176 74 49 20	role=staticText label=Laden heading=True
 16 62 44 44	id=BackButton role=button label=Back actionable=True
@@ -21,6 +24,9 @@
 32 278 40 40	id=skeleton.circle role=other label=Wird geladen
 16 350 370 180	role=other label=Wird geladen
 16 554 370 30	role=staticText label=Fortschritt heading=True
+32 619 14 14	role=progressIndicator
+62 616 20 20	role=progressIndicator
+98 607 37 37	role=progressIndicator
 16 676 238 29	id=blocks.end role=staticText label=Ende der Bausteinseite
 169 71 63 27	role=staticText label=Laden heading=True
 16 62 44 44	id=BackButton role=button label=Zurück actionable=True
@@ -36,6 +42,9 @@
 32 263 40 40	id=skeleton.circle role=other label=Wird geladen
 16 335 370 180	role=other label=Wird geladen
 16 539 370 15	role=staticText label=Fortschritt heading=True
+32 590 14 14	role=progressIndicator
+62 587 20 20	role=progressIndicator
+98 579 37 37	role=progressIndicator
 16 648 129 14	id=blocks.end role=staticText label=Ende der Bausteinseite
 176 74 49 20	role=staticText label=Laden heading=True
 16 62 44 44	id=BackButton role=button label=Zurück actionable=True
@@ -51,6 +60,9 @@
 32 263 40 40	id=skeleton.circle role=other label=불러오는 중
 16 335 370 180	role=other label=불러오는 중
 16 539 370 15	role=staticText label=Fortschritt heading=True
+32 590 14 14	role=progressIndicator
+62 587 20 20	role=progressIndicator
+98 579 37 37	role=progressIndicator
 16 648 129 14	id=blocks.end role=staticText label=Ende der Bausteinseite
 176 74 49 20	role=staticText label=Laden heading=True
 16 62 44 44	id=BackButton role=button label=뒤로 actionable=True

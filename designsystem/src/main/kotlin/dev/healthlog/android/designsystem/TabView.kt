@@ -72,6 +72,16 @@ object TabBarMetrics {
     internal val iconHeight: Dp = 26.3.dp
     internal val iconSize: Dp = 23.dp
     internal val titleTop: Dp = 33.9.dp
+    internal val titleSize: Dp = 10.dp
+
+    /** Below this a word is cut rather than shrunk. */
+    internal val smallestTitle: Dp = 7.5.dp
+
+    /** What a finger needs, less what a capsule shares with the next one. */
+    internal val smallestCell: Dp = 48.dp - overlap
+
+    /** What stays free between two words. */
+    internal val titleGap: Dp = 4.dp
 
     /** The plus of the web app: `h-14 w-14`, and the arms of its sign. There it stands on the edge of the bar, here inside it, clear of what floats above. */
     val actionDiameter: Dp = 56.dp
@@ -104,6 +114,56 @@ fun <Value> TabView(tabs: List<Tab<Value>>, selection: Value, onSelect: (Value) 
     }
 }
 
+/**
+ * Where the tabs of a bar stand. They are as wide as each other, as on iOS, while
+ * the words keep clear of one another. Where they do not, a long word takes room
+ * from the short one on its side of the action, which keeps its place in the
+ * middle. Is that not enough either, all words shrink by the same [scale].
+ */
+internal data class TabBarCells(val widths: List<Dp>, val scale: Float) {
+    fun start(index: Int): Dp = widths.take(index).fold(0.dp, Dp::plus)
+
+    companion object {
+        /** @param words how wide each word stands at its full size, null for the action */
+        fun of(words: List<Dp?>, width: Dp, smallest: Float): TabBarCells {
+            val even = width / words.size
+            val clear = words.map { it ?: TabBarMetrics.actionDiameter }
+            if (clear.all { it + TabBarMetrics.titleGap / 2 <= even } && clear.zipWithNext().all { (one, next) -> (one + next) / 2 + TabBarMetrics.titleGap <= even }) return TabBarCells(words.map { even }, 1f)
+            val action = words.indexOf(null)
+            val sides = if (action < 0) listOf(words.filterNotNull()) else listOf(words.take(action).filterNotNull(), words.drop(action + 1).filterNotNull())
+            val each = (width - if (action < 0) 0.dp else TabBarMetrics.actionDiameter) / sides.sumOf { it.size }
+            val scale = sides.minOf { fitting(it, each * it.size) }.coerceAtLeast(smallest)
+            val cells = sides.map { side -> shared(side.map { maxOf(it * scale + TabBarMetrics.titleGap, TabBarMetrics.smallestCell) }, each * side.size) }
+            return TabBarCells(if (action < 0) cells.single() else cells[0] + TabBarMetrics.actionDiameter + cells[1], scale)
+        }
+
+        /** How large the words of one side can be in [room], 1 at most. */
+        private fun fitting(words: List<Dp>, room: Dp): Float {
+            var scale = 1f
+            // Each pass finds the words that no longer fill the smallest cell.
+            repeat(words.size) {
+                val (long, short) = words.partition { it * scale + TabBarMetrics.titleGap > TabBarMetrics.smallestCell }
+                if (long.isEmpty()) return scale
+                scale = minOf(1f, (room - TabBarMetrics.smallestCell * short.size - TabBarMetrics.titleGap * long.size) / long.fold(0.dp, Dp::plus))
+            }
+            return scale
+        }
+
+        /** Every cell gets the same of [room], but none less than it needs as long as there is enough. */
+        private fun shared(needs: List<Dp>, room: Dp): List<Dp> {
+            var left = room
+            var others = needs.size
+            val fixed = arrayOfNulls<Dp>(needs.size)
+            for (index in needs.indices.sortedByDescending { needs[it] }) {
+                fixed[index] = needs[index].coerceIn(left / others, left)
+                left -= fixed[index]!!
+                others -= 1
+            }
+            return fixed.map { it!! }
+        }
+    }
+}
+
 @Composable
 private fun <Value> TabBar(tabs: List<Tab<Value>>, selection: Value, onSelect: (Value) -> Unit, modifier: Modifier) {
     val dark = HLAppearance.colorScheme == ColorScheme.dark
@@ -117,30 +177,35 @@ private fun <Value> TabBar(tabs: List<Tab<Value>>, selection: Value, onSelect: (
             .background(hlGlassSolid.opacity(HLFloatingPeriodControl.backingOpacity), Capsule)
             .padding(TabBarMetrics.inset),
     ) {
-        val capsule = (maxWidth + TabBarMetrics.overlap * (tabs.size - 1)) / tabs.size
-        val step = capsule - TabBarMetrics.overlap
+        val size = LocalDynamicTypeSize.current.inBar(TabBarMetrics.titleSize)
+        val wordWidth = rememberTextWidth(Font.system(size, Font.Weight.medium))
+        val cells = TabBarCells.of(tabs.map { if (it.isAction) null else wordWidth(it.title) }, maxWidth - TabBarMetrics.overlap, smallest = TabBarMetrics.smallestTitle / size)
         val index = tabs.indexOfFirst { it.value == selection }
         if (index >= 0) {
-            val lens by animateDpAsState(step * index, HLGlassPeriodSegments.lensAnimation(LocalAccessibilityReduceMotion.current), label = "tab lens")
+            val motion = HLGlassPeriodSegments.lensAnimation(LocalAccessibilityReduceMotion.current)
+            val lens by animateDpAsState(cells.start(index), motion, label = "tab lens")
+            val lensWidth by animateDpAsState(cells.widths[index] + TabBarMetrics.overlap, motion, label = "tab lens width")
             Box(
                 Modifier
                     .offset { IntOffset(lens.roundToPx(), 0) }
-                    .width(capsule)
+                    .width(lensWidth)
                     .fillMaxHeight()
                     .background(Color.Black.opacity(if (dark) 0.42 else 0.085), Capsule),
             )
         }
         Box(Modifier.fillMaxSize().selectableGroup()) {
             tabs.forEachIndexed { position, tab ->
+                val start = cells.start(position)
+                val capsule = cells.widths[position] + TabBarMetrics.overlap
                 if (tab.isAction) {
-                    Box(Modifier.offset(x = step * position).width(capsule).fillMaxHeight(), Alignment.Center) { ActionButton(tab) { onSelect(tab.value) } }
+                    Box(Modifier.offset(x = start).width(capsule).fillMaxHeight(), Alignment.Center) { ActionButton(tab) { onSelect(tab.value) } }
                     return@forEachIndexed
                 }
                 val isSelected = position == index
                 val ink = if (isSelected) HLText.primary else SystemColor.label
                 Box(
                     Modifier
-                        .offset(x = step * position)
+                        .offset(x = start)
                         .width(capsule)
                         .fillMaxHeight()
                         .testTag(tab.systemImage)
@@ -158,9 +223,10 @@ private fun <Value> TabBar(tabs: List<Tab<Value>>, selection: Value, onSelect: (
                         Image(tab.systemImage, font = Font.system(TabBarMetrics.iconSize, Font.Weight.medium), foregroundStyle = ink, filled = true)
                     }
                     Text(
-                        tab.title, Modifier.offset(y = TabBarMetrics.titleTop).clearAndSetSemantics {},
-                        Font.system(LocalDynamicTypeSize.current.inBar(10.dp), Font.Weight.medium), ink,
-                        lineLimit = 1, minimumScaleFactor = LocalDynamicTypeSize.current.minimumScaleInBar,
+                        tab.title, Modifier.offset(y = TabBarMetrics.titleTop).widthIn(max = cells.widths[position] - TabBarMetrics.titleGap / 2).clearAndSetSemantics {},
+                        Font.system(size * cells.scale, Font.Weight.medium), ink,
+                        // The cells have room for it. A font that does not shrink evenly is a point off.
+                        lineLimit = 1, minimumScaleFactor = 0.9f,
                     )
                 }
             }

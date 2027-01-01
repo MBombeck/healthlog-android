@@ -366,6 +366,9 @@ def sizes():
         drive.adb("emu", "fold"); time.sleep(6); shell("input keyevent KEYCODE_WAKEUP; wm dismiss-keyguard"); time.sleep(3); look("fold-closed"); closed = "Faltmin" in texts()
         drive.adb("emu", "unfold"); time.sleep(6); look("fold-open-again")
         check("folding keeps what was typed", closed and "Faltmin" in texts() and was == pid())
+        screen = list(map(int, re.findall(r"\d+", shell("dumpsys window displays | grep -m1 -o 'cur=[0-9x]*'"))))
+        root = next(list(map(int, re.findall(r"\d+", n.get("bounds")))) for n in drive.screen() if n.get("resource-id") == "android:id/content")
+        check("opened, the app has the whole width", root[0] == 0 and root[2] == screen[0], f"{root} of {screen}")
     crashes("sizes")
 
 

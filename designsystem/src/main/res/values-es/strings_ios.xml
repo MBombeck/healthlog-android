@@ -4299,6 +4299,7 @@
     <string name="labs_refusal_unit_unknownanalyte">HealthLog no puede convertir este marcador a otra unidad. Introduce el valor en la unidad del marcador.</string>
     <string name="labs_refusal_unit_unknownunit">HealthLog no conoce esta unidad. Revisa cómo está escrita o introduce el valor en la unidad del marcador.</string>
     <string name="labs_refusal_unitlocked">Este marcador ya tiene valores, así que no puedes cambiar su unidad. Los valores guardados se mostrarían en la nueva unidad sin convertirse.</string>
+    <string name="labs_refusal_unitmoved">Este marcador tiene ahora otra unidad. Comprueba el valor y vuelve a guardar.</string>
     <string name="labs_refusal_unitunset">Este marcador tiene valores guardados sin unidad. Define primero la unidad del marcador y luego vuelve a guardar el valor.</string>
     <string name="labs_row_a11y">%1$s, %2$s, %3$s</string>
     <string name="labs_save_failed">No se pudo guardar. Inténtalo de nuevo.</string>
@@ -4345,6 +4346,7 @@
     <string name="labs_specimen_saliva">saliva</string>
     <string name="labs_specimen_stool">heces</string>
     <string name="labs_specimen_urine">orina</string>
+    <string name="labs_unit_missing">Falta la unidad</string>
     <string name="labs_unit_none">Sin unidad</string>
     <string name="labs_unit_nonehint">Para un cociente o un índice como el INR o colesterol/HDL.</string>
     <string name="labs_unit_placeholder">p. ej. mg/L</string>
@@ -7546,6 +7548,15 @@
     <string name="sync_status_syncing">Actualizando…</string>
     <string name="t_sync_status_syncingcount_caf7">Actualizando… faltan %1$s</string>
     <string name="sync_status_transmitted">Datos transmitidos ✓</string>
+    <string name="sync_unsent_discarded">Entrada descartada</string>
+    <string name="sync_unsent_intakechange">Corrección</string>
+    <string name="sync_unsent_intakeremoval">Eliminación</string>
+    <string name="sync_unsent_removal">Eliminación</string>
+    <string name="sync_unsent_restored">Restaurado</string>
+    <string name="sync_unsent_sendall">Volver a enviar todo</string>
+    <string name="sync_unsent_sendanyway">Enviar de todos modos</string>
+    <string name="sync_unsent_takensince">Desde entonces se registró otra toma</string>
+    <string name="sync_unsent_timetaken">Ya hay una entrada para este momento</string>
     <string name="targets_edit_resetbody">El rango vuelve al predeterminado. Los valores que definiste no se guardan en ningún otro sitio y no se pueden recuperar.</string>
     <string name="targets_edit_resetbodybp">Tanto el rango sistólico como el diastólico vuelven al predeterminado. Los valores que definiste no se guardan en ningún otro sitio y no se pueden recuperar.</string>
     <string name="targets_edit_resetconfirm">Restablecer objetivo</string>
@@ -7721,6 +7732,7 @@
     <string name="undo_action_undo">Deshacer</string>
     <string name="undo_measurement_removed">Medición eliminada</string>
     <string name="undo_medication_archived">Medicamento archivado</string>
+    <string name="undo_medication_intake_changediscarded">Cambio descartado</string>
     <string name="undo_medication_intake_deleted">Toma eliminada</string>
     <string name="undo_medication_skipped">Omitida</string>
     <string name="undo_medication_taken">Marcada como tomada</string>

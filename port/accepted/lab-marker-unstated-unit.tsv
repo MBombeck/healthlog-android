@@ -1,0 +1,383 @@
+# englishDark
+16 128 225 36	id=insights.page.header.title.biomarker role=staticText label=LDL-Cholesterin heading=True
+254 128 44 44	id=biomarker.detail.info role=button label=About LDL-Cholesterin actionable=True
+298 128 44 44	id=biomarker.detail.fullscreen role=button label=Full Screen actionable=True
+342 128 44 44	id=biomarker.detail.gear role=button label=More actionable=True
+16 196 370 20	role=staticText label=Latest measurement heading=True
+16 224 370 95	role=other label=5.1, Unit missing, No range, Taken 5 days ago, Nov 25, 2026
+16 343 370 20	role=staticText label=Assessment heading=True
+32 387 338 18	role=staticText label=Reference range, ≤ 116 mg/dl
+32 409 338 18	role=staticText label=In range, 1 of 3
+32 439 270 14	role=staticText label=Reference range as printed on your lab report.
+310 435 60 22	id=sources.lab.ldl role=button label=Sources and method actionable=True
+16 497 86 53	role=other label=Min 112 mg/dl
+110 497 86 53	role=other label=Mean 122.3 mg/dl
+205 497 86 53	role=other label=Max 131 mg/dl
+299 497 86 53	role=other label=Median 124 mg/dl
+16 574 370 252	id=chart.card role=other
+32 590 338 220	role=button label=Trend of values over time actionable=True
+32 590 34 14	role=staticText label=mg/dl
+366 641 4 13	role=other label=Upper reference line value=116 mg/dl
+48 785 8 14	role=staticText label=0
+41 726 15 14	role=staticText label=50
+36 668 20 14	role=staticText label=100
+36 610 20 14	role=staticText label=150
+126 796 22 14	role=staticText label=Sep
+221 796 20 14	role=staticText label=Oct
+319 796 23 14	role=staticText label=Nov
+16 850 370 20	role=staticText label=Latest values heading=True
+16 878 370 360	id=biomarker.detail.latestValues role=other
+32 886 338 44	id=biomarker.detail.latest.l0 role=button label=Nov 25, 2026, 5.1 Unit missing actionable=True
+32 946 338 44	id=biomarker.detail.latest.l1 role=button label=Above range actionable=True
+32 1006 338 44	id=biomarker.detail.latest.l2 role=button label=Above range actionable=True
+32 1066 338 44	id=biomarker.detail.latest.l3 role=button label=In range actionable=True
+32 1126 338 44	id=biomarker.detail.latest.l4 role=button label=Above range actionable=True
+32 1186 338 44	id=biomarker.detail.showAll role=button label=Show all measurements, 4 entries in the period actionable=True
+45 788 312 44	id=hl.periodBar role=other label=Select time range
+45 788 52 44	role=button label=Day actionable=True
+97 788 52 44	role=button label=Week actionable=True
+149 788 52 44	role=button label=Month actionable=True
+201 788 52 44	role=button label=6 months actionable=True selected=True
+253 788 52 44	role=button label=Year actionable=True
+305 788 52 44	role=button label=All data actionable=True
+16 62 44 44	id=BackButton role=button label=Back actionable=True
+16 128 225 36	text=LDL-Cholesterin
+16 128 225 36	text=LDL-Cholesterin lines=1
+16 196 370 20	text=Latest measurement lines=1
+32 240 55 41	text=5.1 lines=1
+91 258 85 18	text=Unit missing lines=1
+32 289 183 14	text=Taken 5 days ago, Nov 25, 2026 lines=1
+16 343 370 20	text=Assessment lines=1
+32 387 117 18	text=Reference range lines=1
+282 387 88 18	text=≤ 116 mg/dl lines=1
+32 409 58 18	text=In range lines=1
+328 409 42 18	text=1 of 3 lines=1
+32 439 270 14	text=Reference range as printed on your lab report. lines=1
+324 439 46 14	text=Sources lines=1
+49 497 21 14	text=Min lines=1
+42 514 35 20	text=112 lines=1
+43 536 32 14	text=mg/dl lines=1
+138 497 32 14	text=Mean lines=1
+128 514 51 20	text=122.3 lines=1
+138 536 32 14	text=mg/dl lines=1
+236 497 24 14	text=Max lines=1
+231 514 35 20	text=131 lines=1
+232 536 32 14	text=mg/dl lines=1
+321 497 42 14	text=Median lines=1
+325 514 35 20	text=124 lines=1
+326 536 32 14	text=mg/dl lines=1
+32 590 34 14	text=mg/dl lines=1
+48 785 8 14	text=0 lines=1
+41 726 15 14	text=50 lines=1
+36 668 20 14	text=100 lines=1
+36 610 20 14	text=150 lines=1
+126 796 22 14	text=Sep lines=1
+221 796 20 14	text=Oct lines=1
+319 796 23 14	text=Nov lines=1
+16 850 370 20	text=Latest values lines=1
+32 899 95 18	text=Nov 25, 2026 lines=1
+232 899 115 18	text=5.1 Unit missing lines=1
+32 959 92 18	text=Nov 18, 2026 lines=1
+273 951 74 18	text=131 mg/dl lines=1
+274 971 73 14	text=Above range lines=1
+32 1019 92 18	text=Oct 28, 2026 lines=1
+273 1011 74 18	text=124 mg/dl lines=1
+274 1031 73 14	text=Above range lines=1
+32 1079 93 18	text=Aug 12, 2026 lines=1
+273 1071 74 18	text=112 mg/dl lines=1
+300 1091 47 14	text=In range lines=1
+32 1139 89 18	text=May 4, 2026 lines=1
+273 1131 74 18	text=118 mg/dl lines=1
+274 1151 73 14	text=Above range lines=1
+32 1191 167 18	text=Show all measurements lines=1
+32 1211 124 14	text=4 entries in the period lines=1
+66 801 11 18	text=D lines=1
+116 801 15 18	text=W lines=1
+168 801 14 18	text=M lines=1
+215 801 23 18	text=6M lines=1
+274 801 10 18	text=Y lines=1
+322 801 18 18	text=All lines=1
+# germanLargestFont
+16 128 310 49	id=insights.page.header.title.biomarker role=staticText label=LDL-Cholesterin heading=True
+194 185 64 64	id=biomarker.detail.info role=button label=Info zu LDL-Cholesterin actionable=True
+258 185 64 64	id=biomarker.detail.fullscreen role=button label=Vollbild actionable=True
+322 185 64 64	id=biomarker.detail.gear role=button label=Mehr actionable=True
+16 273 370 35	role=staticText label=Letzte Messung heading=True
+16 316 370 150	role=other label=5,1, Einheit fehlt, Kein Bereich, Erhoben vor 5 Tagen, 25. Nov. 2026
+16 490 370 35	role=staticText label=Einordnung heading=True
+32 549 338 67	role=staticText label=Referenzbereich, ≤ 116 mg/dl
+32 619 338 67	role=staticText label=Im Bereich, 1 von 3
+32 694 298 29	role=staticText label=Referenzbereich laut Befund.
+32 727 105 37	id=sources.lab.ldl role=button label=Quellen und Methode actionable=True
+16 803 181 96	role=other label=Min 112 mg/dl
+205 803 181 96	role=other label=Ø 122,3 mg/dl
+16 923 181 96	role=other label=Max 131 mg/dl
+205 923 181 96	role=other label=Median 124 mg/dl
+16 1043 370 252	id=chart.card role=other
+32 1059 338 220	role=button label=Verlauf der Werte über die Zeit actionable=True
+32 1059 64 29	role=staticText label=mg/dl
+366 1105 4 26	role=other label=Obere Referenzlinie value=116 mg/dl
+59 1232 15 29	role=staticText label=0
+46 1183 28 29	role=staticText label=50
+36 1134 38 29	role=staticText label=100
+37 1086 37 29	role=staticText label=150
+140 1251 41 29	role=staticText label=Sep
+322 1251 42 29	role=staticText label=Nov
+16 1319 370 35	role=staticText label=Letzte Werte heading=True
+16 1362 370 625	id=biomarker.detail.latestValues role=other
+32 1370 338 69	id=biomarker.detail.latest.l0 role=button label=25. Nov. 2026, 5,1 Einheit fehlt actionable=True
+32 1455 338 99	id=biomarker.detail.latest.l1 role=button label=Über Bereich actionable=True
+32 1570 338 99	id=biomarker.detail.latest.l2 role=button label=Über Bereich actionable=True
+32 1685 338 99	id=biomarker.detail.latest.l3 role=button label=Im Bereich actionable=True
+32 1801 338 99	id=biomarker.detail.latest.l4 role=button label=Über Bereich actionable=True
+32 1916 338 63	id=biomarker.detail.showAll role=button label=Alle Messungen anzeigen, 4 Einträge im Zeitraum actionable=True
+128 789 146 35	role=button label=Zeitraum value=6 Monate actionable=True
+16 62 44 44	id=BackButton role=button label=Zurück actionable=True
+16 128 310 49	text=LDL-Cholesterin
+16 128 310 49	text=LDL-Cholesterin lines=1
+16 273 370 35	text=Letzte Messung lines=1
+32 332 66 49	text=5,1 lines=1
+102 346 137 32	text=Einheit fehlt lines=1
+32 389 338 61	text=Erhoben vor 5 Tagen, 25. Nov. 2026 lines=2
+16 490 370 35	text=Einordnung lines=1
+32 549 195 32	text=Referenzbereich lines=1
+32 583 152 32	text=≤ 116 mg/dl lines=1
+32 619 127 32	text=Im Bereich lines=1
+32 654 92 32	text=1 von 3 lines=1
+32 694 298 29	text=Referenzbereich laut Befund. lines=1
+58 731 79 29	text=Quellen lines=1
+87 803 40 28	text=Min lines=1
+78 834 58 35	text=112 lines=1
+77 870 60 29	text=mg/dl lines=1
+287 803 18 28	text=Ø lines=1
+253 834 85 35	text=122,3 lines=1
+266 870 60 29	text=mg/dl lines=1
+83 923 46 28	text=Max lines=1
+78 954 58 35	text=131 lines=1
+77 990 60 29	text=mg/dl lines=1
+256 923 80 28	text=Median lines=1
+267 954 58 35	text=124 lines=1
+266 990 60 29	text=mg/dl lines=1
+32 1059 64 29	text=mg/dl lines=1
+59 1232 15 29	text=0 lines=1
+46 1183 28 29	text=50 lines=1
+36 1134 38 29	text=100 lines=1
+37 1086 37 29	text=150 lines=1
+140 1251 41 29	text=Sep lines=1
+322 1251 42 29	text=Nov lines=1
+16 1319 370 35	text=Letzte Werte lines=1
+32 1370 166 32	text=25. Nov. 2026 lines=1
+32 1406 188 32	text=5,1 Einheit fehlt lines=1
+32 1455 161 32	text=18. Nov. 2026 lines=1
+32 1491 129 32	text=131 mg/dl lines=1
+58 1525 139 29	text=Über Bereich lines=1
+32 1570 163 32	text=28. Okt. 2026 lines=1
+32 1606 129 32	text=124 mg/dl lines=1
+58 1641 139 29	text=Über Bereich lines=1
+32 1685 164 32	text=12. Aug. 2026 lines=1
+32 1722 129 32	text=112 mg/dl lines=1
+61 1756 113 29	text=Im Bereich lines=1
+32 1801 142 32	text=4. Mai 2026 lines=1
+32 1837 129 32	text=118 mg/dl lines=1
+58 1871 139 29	text=Über Bereich lines=1
+32 1916 305 32	text=Alle Messungen anzeigen lines=1
+32 1950 235 29	text=4 Einträge im Zeitraum lines=1
+128 789 118 35	text=6 Monate lines=1
+# germanLight
+16 128 225 36	id=insights.page.header.title.biomarker role=staticText label=LDL-Cholesterin heading=True
+254 128 44 44	id=biomarker.detail.info role=button label=Info zu LDL-Cholesterin actionable=True
+298 128 44 44	id=biomarker.detail.fullscreen role=button label=Vollbild actionable=True
+342 128 44 44	id=biomarker.detail.gear role=button label=Mehr actionable=True
+16 196 370 20	role=staticText label=Letzte Messung heading=True
+16 224 370 95	role=other label=5,1, Einheit fehlt, Kein Bereich, Erhoben vor 5 Tagen, 25. Nov. 2026
+16 343 370 20	role=staticText label=Einordnung heading=True
+32 387 338 18	role=staticText label=Referenzbereich, ≤ 116 mg/dl
+32 409 338 18	role=staticText label=Im Bereich, 1 von 3
+32 439 273 14	role=staticText label=Referenzbereich laut Befund.
+313 435 57 22	id=sources.lab.ldl role=button label=Quellen und Methode actionable=True
+16 497 86 53	role=other label=Min 112 mg/dl
+110 497 86 53	role=other label=Ø 122,3 mg/dl
+205 497 86 53	role=other label=Max 131 mg/dl
+299 497 86 53	role=other label=Median 124 mg/dl
+16 574 370 252	id=chart.card role=other
+32 590 338 220	role=button label=Verlauf der Werte über die Zeit actionable=True
+32 590 34 14	role=staticText label=mg/dl
+366 641 4 13	role=other label=Obere Referenzlinie value=116 mg/dl
+48 785 8 14	role=staticText label=0
+41 726 15 14	role=staticText label=50
+36 668 20 14	role=staticText label=100
+36 610 20 14	role=staticText label=150
+126 796 22 14	role=staticText label=Sep
+221 796 20 14	role=staticText label=Okt
+319 796 23 14	role=staticText label=Nov
+16 850 370 20	role=staticText label=Letzte Werte heading=True
+16 878 370 360	id=biomarker.detail.latestValues role=other
+32 886 338 44	id=biomarker.detail.latest.l0 role=button label=25. Nov. 2026, 5,1 Einheit fehlt actionable=True
+32 946 338 44	id=biomarker.detail.latest.l1 role=button label=Über Bereich actionable=True
+32 1006 338 44	id=biomarker.detail.latest.l2 role=button label=Über Bereich actionable=True
+32 1066 338 44	id=biomarker.detail.latest.l3 role=button label=Im Bereich actionable=True
+32 1126 338 44	id=biomarker.detail.latest.l4 role=button label=Über Bereich actionable=True
+32 1186 338 44	id=biomarker.detail.showAll role=button label=Alle Messungen anzeigen, 4 Einträge im Zeitraum actionable=True
+45 788 312 44	id=hl.periodBar role=other label=Zeitraum auswählen
+45 788 52 44	role=button label=Tag actionable=True
+97 788 52 44	role=button label=Woche actionable=True
+149 788 52 44	role=button label=Monat actionable=True
+201 788 52 44	role=button label=6 Monate actionable=True selected=True
+253 788 52 44	role=button label=Jahr actionable=True
+305 788 52 44	role=button label=Alle Daten actionable=True
+16 62 44 44	id=BackButton role=button label=Zurück actionable=True
+16 128 225 36	text=LDL-Cholesterin
+16 128 225 36	text=LDL-Cholesterin lines=1
+16 196 370 20	text=Letzte Messung lines=1
+32 240 55 41	text=5,1 lines=1
+91 258 81 18	text=Einheit fehlt lines=1
+32 289 205 14	text=Erhoben vor 5 Tagen, 25. Nov. 2026 lines=1
+16 343 370 20	text=Einordnung lines=1
+32 387 116 18	text=Referenzbereich lines=1
+282 387 88 18	text=≤ 116 mg/dl lines=1
+32 409 75 18	text=Im Bereich lines=1
+316 409 54 18	text=1 von 3 lines=1
+32 439 273 14	text=Referenzbereich laut Befund. lines=1
+327 439 43 14	text=Quellen lines=1
+49 497 21 14	text=Min lines=1
+42 514 35 20	text=112 lines=1
+43 536 32 14	text=mg/dl lines=1
+149 497 9 14	text=Ø lines=1
+128 514 51 20	text=122,3 lines=1
+138 536 32 14	text=mg/dl lines=1
+236 497 24 14	text=Max lines=1
+231 514 35 20	text=131 lines=1
+232 536 32 14	text=mg/dl lines=1
+321 497 42 14	text=Median lines=1
+325 514 35 20	text=124 lines=1
+326 536 32 14	text=mg/dl lines=1
+32 590 34 14	text=mg/dl lines=1
+48 785 8 14	text=0 lines=1
+41 726 15 14	text=50 lines=1
+36 668 20 14	text=100 lines=1
+36 610 20 14	text=150 lines=1
+126 796 22 14	text=Sep lines=1
+221 796 20 14	text=Okt lines=1
+319 796 23 14	text=Nov lines=1
+16 850 370 20	text=Letzte Werte lines=1
+32 899 99 18	text=25. Nov. 2026 lines=1
+236 899 111 18	text=5,1 Einheit fehlt lines=1
+32 959 96 18	text=18. Nov. 2026 lines=1
+273 951 74 18	text=131 mg/dl lines=1
+272 971 75 14	text=Über Bereich lines=1
+32 1019 96 18	text=28. Okt. 2026 lines=1
+273 1011 74 18	text=124 mg/dl lines=1
+272 1031 75 14	text=Über Bereich lines=1
+32 1079 97 18	text=12. Aug. 2026 lines=1
+273 1071 74 18	text=112 mg/dl lines=1
+286 1091 61 14	text=Im Bereich lines=1
+32 1139 84 18	text=4. Mai 2026 lines=1
+273 1131 74 18	text=118 mg/dl lines=1
+272 1151 75 14	text=Über Bereich lines=1
+32 1191 181 18	text=Alle Messungen anzeigen lines=1
+32 1211 128 14	text=4 Einträge im Zeitraum lines=1
+66 801 10 18	text=T lines=1
+116 801 15 18	text=W lines=1
+168 801 14 18	text=M lines=1
+215 801 23 18	text=6M lines=1
+275 801 9 18	text=J lines=1
+318 801 27 18	text=Alle lines=1
+# koreanLight
+16 128 225 36	id=insights.page.header.title.biomarker role=staticText label=LDL-Cholesterin heading=True
+254 128 44 44	id=biomarker.detail.info role=button label=LDL-Cholesterin 정보 actionable=True
+298 128 44 44	id=biomarker.detail.fullscreen role=button label=전체 화면 actionable=True
+342 128 44 44	id=biomarker.detail.gear role=button label=더 보기 actionable=True
+16 196 370 25	role=staticText label=최근 측정값 heading=True
+16 229 370 99	role=other label=5.1, 단위 누락, 범위 없음, 5일 전, 2026년 11월 25일 측정
+16 351 370 25	role=staticText label=평가 heading=True
+32 400 338 22	role=staticText label=참고 범위, ≤ 116 mg/dl
+32 426 338 22	role=staticText label=범위 내, 3개 중 1개
+32 460 294 18	role=staticText label=검사 결과지에 인쇄된 참고 범위예요.
+334 456 36 26	id=sources.lab.ldl role=button label=출처 및 방법 actionable=True
+16 522 86 57	role=other label=최소 112 mg/dl
+110 522 86 57	role=other label=평균 122.3 mg/dl
+205 522 86 57	role=other label=최대 131 mg/dl
+299 522 86 57	role=other label=중앙값 124 mg/dl
+16 603 370 252	id=chart.card role=other
+32 619 338 220	role=button label=시간에 따른 값의 추세 actionable=True
+32 619 34 14	role=staticText label=mg/dl
+366 669 4 13	role=other label=상한 기준선 value=116 mg/dl
+48 810 8 14	role=staticText label=0
+41 752 15 14	role=staticText label=50
+36 695 20 14	role=staticText label=100
+36 638 20 14	role=staticText label=150
+126 821 19 18	role=staticText label=9월
+221 821 24 18	role=staticText label=10월
+319 821 21 18	role=staticText label=11월
+16 879 370 25	role=staticText label=최근 값 heading=True
+16 911 370 360	id=biomarker.detail.latestValues role=other
+32 919 338 44	id=biomarker.detail.latest.l0 role=button label=2026년 11월 25일, 5.1 단위 누락 actionable=True
+32 979 338 44	id=biomarker.detail.latest.l1 role=button label=범위 위 actionable=True
+32 1039 338 44	id=biomarker.detail.latest.l2 role=button label=범위 위 actionable=True
+32 1099 338 44	id=biomarker.detail.latest.l3 role=button label=범위 내 actionable=True
+32 1159 338 44	id=biomarker.detail.latest.l4 role=button label=범위 위 actionable=True
+32 1219 338 44	id=biomarker.detail.showAll role=button label=모든 측정값 보기, 기간 내 기록 4개 actionable=True
+45 788 312 44	id=hl.periodBar role=other label=기간 선택
+45 788 52 44	role=button label=일 actionable=True
+97 788 52 44	role=button label=주 actionable=True
+149 788 52 44	role=button label=월 actionable=True
+201 788 52 44	role=button label=6개월 actionable=True selected=True
+253 788 52 44	role=button label=연도 actionable=True
+305 788 52 44	role=button label=전체 데이터 actionable=True
+16 62 44 44	id=BackButton role=button label=뒤로 actionable=True
+16 128 225 36	text=LDL-Cholesterin
+16 128 225 36	text=LDL-Cholesterin lines=1
+16 196 370 25	text=최근 측정값 lines=1
+32 245 55 41	text=5.1 lines=1
+91 260 59 22	text=단위 누락 lines=1
+32 293 160 18	text=5일 전, 2026년 11월 25일 측정 lines=1
+16 351 370 25	text=평가 lines=1
+32 400 59 22	text=참고 범위 lines=1
+282 403 88 18	text=≤ 116 mg/dl lines=1
+32 426 46 22	text=범위 내 lines=1
+301 426 69 22	text=3개 중 1개 lines=1
+32 460 294 18	text=검사 결과지에 인쇄된 참고 범위예요. lines=1
+347 460 23 18	text=출처 lines=1
+48 522 22 17	text=최소 lines=1
+42 541 35 20	text=112 lines=1
+43 563 32 14	text=mg/dl lines=1
+143 522 22 17	text=평균 lines=1
+128 541 51 20	text=122.3 lines=1
+138 563 32 14	text=mg/dl lines=1
+237 522 22 17	text=최대 lines=1
+231 541 35 20	text=131 lines=1
+232 563 32 14	text=mg/dl lines=1
+326 522 33 17	text=중앙값 lines=1
+325 541 35 20	text=124 lines=1
+326 563 32 14	text=mg/dl lines=1
+32 619 34 14	text=mg/dl lines=1
+48 810 8 14	text=0 lines=1
+41 752 15 14	text=50 lines=1
+36 695 20 14	text=100 lines=1
+36 638 20 14	text=150 lines=1
+126 821 19 18	text=9월 lines=1
+221 821 24 18	text=10월 lines=1
+319 821 21 18	text=11월 lines=1
+16 879 370 25	text=최근 값 lines=1
+32 930 116 22	text=2026년 11월 25일 lines=1
+259 930 88 22	text=5.1 단위 누락 lines=1
+32 990 114 22	text=2026년 11월 18일 lines=1
+273 982 74 18	text=131 mg/dl lines=1
+310 1002 37 18	text=범위 위 lines=1
+32 1050 120 22	text=2026년 10월 28일 lines=1
+273 1042 74 18	text=124 mg/dl lines=1
+310 1062 37 18	text=범위 위 lines=1
+32 1110 111 22	text=2026년 8월 12일 lines=1
+273 1102 74 18	text=112 mg/dl lines=1
+310 1122 37 18	text=범위 내 lines=1
+32 1170 105 22	text=2026년 5월 4일 lines=1
+273 1162 74 18	text=118 mg/dl lines=1
+310 1182 37 18	text=범위 위 lines=1
+32 1220 105 22	text=모든 측정값 보기 lines=1
+32 1244 86 18	text=기간 내 기록 4개 lines=1
+64 799 14 22	text=일 lines=1
+116 801 15 18	text=W lines=1
+168 801 14 18	text=M lines=1
+215 801 23 18	text=6M lines=1
+272 799 14 22	text=년 lines=1
+317 799 28 22	text=전체 lines=1

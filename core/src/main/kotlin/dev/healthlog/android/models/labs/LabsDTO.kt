@@ -55,6 +55,8 @@ data class LabResultDTO(
     val sourceValue: Double? = null,
     val sourceUnit: String? = null,
     val printedReferenceText: String? = null,
+    /** The server cannot say which unit the number or the bound is in. Null from a server that does not know the case. */
+    val unitMissing: Boolean? = null,
 ) {
     /** Neither a number nor a word. */
     val valueIsAbsent: Boolean
@@ -88,6 +90,7 @@ data class LabResultDTO(
             sourceValue = tryOrNull { c.decodeIfPresent<Double>("sourceValue") },
             sourceUnit = tryOrNull { c.decodeIfPresent<String>("sourceUnit") },
             printedReferenceText = tryOrNull { c.decodeIfPresent<String>("printedReferenceText") },
+            unitMissing = tryOrNull { c.decodeIfPresent<Boolean>("unitMissing") },
         )
 
         override fun encode(value: LabResultDTO, c: KeyedEncodingContainer) {
@@ -111,6 +114,7 @@ data class LabResultDTO(
             c.encodeIfPresent(value.sourceValue, "sourceValue")
             c.encodeIfPresent(value.sourceUnit, "sourceUnit")
             c.encodeIfPresent(value.printedReferenceText, "printedReferenceText")
+            c.encodeIfPresent(value.unitMissing, "unitMissing")
         }
     }
 }
@@ -137,6 +141,7 @@ data class LabResultDetailDTO(
     val sourceValue: Double? = null,
     val sourceUnit: String? = null,
     val printedReferenceText: String? = null,
+    val unitMissing: Boolean? = null,
     /** Null from an older server. */
     val related: RelatedLinks? = null,
 ) {
@@ -170,6 +175,7 @@ data class LabResultDetailDTO(
             sourceValue = tryOrNull { c.decodeIfPresent<Double>("sourceValue") },
             sourceUnit = tryOrNull { c.decodeIfPresent<String>("sourceUnit") },
             printedReferenceText = tryOrNull { c.decodeIfPresent<String>("printedReferenceText") },
+            unitMissing = tryOrNull { c.decodeIfPresent<Boolean>("unitMissing") },
             related = tryOrNull { c.decodeIfPresent<RelatedLinks>("related") },
         )
     }
@@ -426,6 +432,7 @@ fun LabResultDTO(detail: LabResultDetailDTO): LabResultDTO = LabResultDTO(
     rangeStatus = detail.rangeStatus,
     createdAt = detail.createdAt, updatedAt = detail.updatedAt, converted = detail.converted, sourceValue = detail.sourceValue, sourceUnit = detail.sourceUnit,
     printedReferenceText = detail.printedReferenceText,
+    unitMissing = detail.unitMissing,
 )
 
 // omitted: FailableMarker, FailableCategory, marker, category: `decodeLossyArray` skips what it cannot read

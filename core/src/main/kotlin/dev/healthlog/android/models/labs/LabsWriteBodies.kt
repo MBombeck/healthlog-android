@@ -113,6 +113,8 @@ data class BiomarkerPatch(
     val aliases: List<String>? = null,
     /** The whole list, 0 to 10. Null leaves it alone. */
     val units: List<BiomarkerUnitFactor>? = null,
+    /** What the bounds are in and the factors point into, see [LabUnit.ofNumbers]. Goes along with either, never alone. */
+    val numbersUnit: String? = null,
 ) {
     internal object Serializer : HandWrittenCodable<BiomarkerPatch>("BiomarkerPatch") {
         override fun init(c: KeyedDecodingContainer) = BiomarkerPatch(
@@ -125,6 +127,7 @@ data class BiomarkerPatch(
             hidden = c.decodeIfPresent<Boolean>("hidden"),
             aliases = c.decodeIfPresent<List<String>>("aliases"),
             units = c.decodeIfPresent<List<BiomarkerUnitFactor>>("units"),
+            numbersUnit = c.decodeIfPresent<String>("numbersUnit"),
         )
 
         override fun encode(value: BiomarkerPatch, c: KeyedEncodingContainer) {
@@ -137,6 +140,7 @@ data class BiomarkerPatch(
             c.encodeIfPresent(value.hidden, "hidden")
             c.encodeIfPresent(value.aliases, "aliases")
             c.encodeIfPresent(value.units, "units")
+            c.encodeIfPresent(value.numbersUnit, "numbersUnit")
         }
     }
 }

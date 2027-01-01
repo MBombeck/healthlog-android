@@ -4299,6 +4299,7 @@
     <string name="labs_refusal_unit_unknownanalyte">HealthLog kan deze marker niet naar een andere eenheid omrekenen. Voer de waarde in de eenheid van de marker in.</string>
     <string name="labs_refusal_unit_unknownunit">HealthLog kent deze eenheid niet. Controleer de spelling of voer de waarde in de eenheid van de marker in.</string>
     <string name="labs_refusal_unitlocked">Deze marker heeft al meetwaarden, dus de eenheid kan niet worden gewijzigd. De opgeslagen waarden zouden zonder omrekening in de nieuwe eenheid worden getoond.</string>
+    <string name="labs_refusal_unitmoved">Deze marker heeft intussen een andere eenheid. Controleer de waarde en sla opnieuw op.</string>
     <string name="labs_refusal_unitunset">Deze marker heeft waarden zonder eenheid. Stel eerst de eenheid van de marker in en sla de waarde daarna opnieuw op.</string>
     <string name="labs_row_a11y">%1$s, %2$s, %3$s</string>
     <string name="labs_save_failed">Opslaan is mislukt. Probeer het opnieuw.</string>
@@ -4345,6 +4346,7 @@
     <string name="labs_specimen_saliva">speeksel</string>
     <string name="labs_specimen_stool">ontlasting</string>
     <string name="labs_specimen_urine">urine</string>
+    <string name="labs_unit_missing">Eenheid ontbreekt</string>
     <string name="labs_unit_none">Geen eenheid</string>
     <string name="labs_unit_nonehint">Voor een verhouding of index zoals INR of cholesterol/HDL.</string>
     <string name="labs_unit_placeholder">bijv. mg/L</string>
@@ -7546,6 +7548,15 @@
     <string name="sync_status_syncing">Bezig met bijwerken…</string>
     <string name="t_sync_status_syncingcount_caf7">Bezig met bijwerken… nog %1$s</string>
     <string name="sync_status_transmitted">Gegevens verstuurd ✓</string>
+    <string name="sync_unsent_discarded">Invoer verwijderd</string>
+    <string name="sync_unsent_intakechange">Correctie</string>
+    <string name="sync_unsent_intakeremoval">Verwijdering</string>
+    <string name="sync_unsent_removal">Verwijdering</string>
+    <string name="sync_unsent_restored">Hersteld</string>
+    <string name="sync_unsent_sendall">Alles opnieuw versturen</string>
+    <string name="sync_unsent_sendanyway">Toch versturen</string>
+    <string name="sync_unsent_takensince">Sindsdien is een inname vastgelegd</string>
+    <string name="sync_unsent_timetaken">Er is al een item voor dit tijdstip</string>
     <string name="targets_edit_resetbody">Het bereik gaat terug naar de standaardwaarde. De waarden die je hebt ingesteld, worden nergens anders bewaard en kunnen niet worden teruggehaald.</string>
     <string name="targets_edit_resetbodybp">Zowel het systolische als het diastolische bereik gaan terug naar de standaardwaarde. De waarden die je hebt ingesteld, worden nergens anders bewaard en kunnen niet worden teruggehaald.</string>
     <string name="targets_edit_resetconfirm">Doel herstellen</string>
@@ -7721,6 +7732,7 @@
     <string name="undo_action_undo">Ongedaan maken</string>
     <string name="undo_measurement_removed">Meting verwijderd</string>
     <string name="undo_medication_archived">Medicijn gearchiveerd</string>
+    <string name="undo_medication_intake_changediscarded">Wijziging verwijderd</string>
     <string name="undo_medication_intake_deleted">Inname verwijderd</string>
     <string name="undo_medication_skipped">Overgeslagen</string>
     <string name="undo_medication_taken">Gemarkeerd als ingenomen</string>

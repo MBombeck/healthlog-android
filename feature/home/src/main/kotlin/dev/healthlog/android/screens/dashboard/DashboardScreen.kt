@@ -13,6 +13,7 @@ import androidx.compose.ui.platform.testTag
 import androidx.lifecycle.compose.LifecycleResumeEffect
 import dev.healthlog.android.components.MfaEnrollmentGraceCard
 import dev.healthlog.android.components.SessionEndingNoticeCard
+import dev.healthlog.android.components.UnsentEntriesNoticeCard
 import dev.healthlog.android.designsystem.DashboardHeader
 import dev.healthlog.android.designsystem.HLNavigationPage
 import dev.healthlog.android.designsystem.HLPage
@@ -103,6 +104,7 @@ fun DashboardScreen(
                     notices()
                     MfaEnrollmentGraceCard(container.mfaEnrollmentGateStore, container.configuredServer.baseURL, container.defaults)
                     SessionEndingNoticeCard(sessionEndsAt, container.defaults) { container.authStore.logout() }
+                    UnsentEntriesNoticeCard(container.outbox, onOpen = doors.openServerSync)
                     TodayTopHost(container, doors, onShowIntakes = { showsIntakes = true })
                     // Only when the watch has reported some.
                     rhythmEventsSummary(area.rhythmEventsStore)?.let { RhythmEventsTile(it, onOpen = doors.openRhythmEvents) }

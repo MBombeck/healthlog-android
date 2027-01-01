@@ -47,6 +47,7 @@ import dev.healthlog.android.designsystem.localizedString
 import dev.healthlog.android.designsystem.rememberPageStore
 import dev.healthlog.android.models.InsightsLabsChangesDTO
 import dev.healthlog.android.models.ModuleKey
+import dev.healthlog.android.models.labs.LabReferenceUnit
 import dev.healthlog.android.models.labs.LabResultDTO
 import dev.healthlog.android.models.labs.displayValue
 import dev.healthlog.android.screens.insights.InsightsForegroundReload
@@ -196,7 +197,7 @@ private fun LazyListScope.loadedRows(state: LabsScreenState, open: (Any) -> Unit
 @Composable
 private fun ResultRow(row: LabResultDTO, state: LabsScreenState, open: (Any) -> Unit) =
     HlRowActions(HLDeleteAction.undoable { state.delete(row) }, HLRowEdit(localizedString("labs.edit.action")) { state.editingResult = row }) { modifier ->
-        HlRowLink({ open(LabResultRoute(row)) }, modifier.testTag("labs.chronological.item")) { LabResultRow(row) }
+        HlRowLink({ open(LabResultRoute(row)) }, modifier.testTag("labs.chronological.item")) { LabResultRow(row, state.store.referenceUnit(row)) }
     }
 
 /** The module is off and the person may turn it on. */
@@ -220,23 +221,31 @@ fun LabsOptInView(onEnable: suspend () -> Unit) {
 @Composable
 internal fun SectionGap() = Spacer(Modifier.height(HLLayout.cardGap))
 
+/** The marker of a reading says it, and a reading of none is on its own scale. */
+internal fun LabsStore.referenceUnit(of: LabResultDTO): LabReferenceUnit = LabReferenceUnit.of(biomarkers.firstOrNull { it.id == of.biomarkerId }, listOf(of))
+
+/** What stands behind a number nobody can read without it. */
+internal fun LabReferenceUnit.missingNote(on: LabResultDTO): String? = if (isMissing(on)) localized("labs.unit.missing") else null
+
+internal fun LabReferenceUnit.spokenValue(of: LabResultDTO): String = listOfNotNull(of.displayValue, missingNote(of)).joinToString(", ")
+
 /** A marker: how many values and when the last one was, that value and its verdict. */
 @Composable
-fun BiomarkerIndexRow(name: String, latest: LabResultDTO, count: Int) {
-    val spoken = localizedString("labs.row.a11y", name, latest.displayValue, latest.rangeStatus.localizedLabel)
+fun BiomarkerIndexRow(name: String, latest: LabResultDTO, count: Int, reference: LabReferenceUnit) {
+    val spoken = localizedString("labs.row.a11y", name, reference.spokenValue(latest), latest.rangeStatus.localizedLabel)
     HLRow(
         name, Modifier.semantics { contentDescription = spoken }, detail = HLRowDetail.text(localizedString("%lld values", count), LabsDateFormat.labDate(latest.takenAt)),
-        value = latest.displayValue, status = latest.rangeStatus.rowStatus,
+        value = latest.displayValue, status = latest.rangeStatus.rowStatus, valueNote = reference.missingNote(latest),
     )
 }
 
 /** A reading: when it was taken, and what the report printed where the server converted. */
 @Composable
-fun LabResultRow(row: LabResultDTO) {
-    val spoken = localizedString("labs.row.a11y", row.analyte, row.displayValue, row.rangeStatus.localizedLabel)
+fun LabResultRow(row: LabResultDTO, reference: LabReferenceUnit) {
+    val spoken = localizedString("labs.row.a11y", row.analyte, reference.spokenValue(row), row.rangeStatus.localizedLabel)
     HLRow(
         row.analyte, Modifier.semantics { contentDescription = spoken }, detail = HLRowDetail.joined(LabResultRow.detailParts(row)), value = row.displayValue,
-        status = row.rangeStatus.rowStatus,
+        status = row.rangeStatus.rowStatus, valueNote = reference.missingNote(row),
     )
 }
 

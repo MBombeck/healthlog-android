@@ -125,6 +125,8 @@ internal class BiomarkerEditorState(private val store: LabsStore, private val ex
                     context = RecordPatchField.fromEditor(context),
                     panel = RecordPatchField.fromEditor(panel),
                     hidden = fields.hidden,
+                    // Beside a new unit the server knows which one the bounds are in.
+                    numbersUnit = LabUnit.ofNumbers(existing.unit).takeIf { !unitChanged },
                 ),
             )
         }

@@ -4299,6 +4299,7 @@
     <string name="labs_refusal_unit_unknownanalyte">HealthLog는 이 검사 항목을 다른 단위로 변환할 수 없어요. 검사 항목의 단위로 값을 입력해 주세요.</string>
     <string name="labs_refusal_unit_unknownunit">HealthLog가 이 단위를 알지 못해요. 철자를 확인하거나 검사 항목의 단위로 값을 입력해 주세요.</string>
     <string name="labs_refusal_unitlocked">이 지표에는 이미 기록된 값이 있어서 단위를 바꿀 수 없어요. 저장된 값이 변환되지 않은 채 새 단위로 표시되기 때문이에요.</string>
+    <string name="labs_refusal_unitmoved">이 지표의 단위가 바뀌었습니다. 값을 확인하고 다시 저장하세요.</string>
     <string name="labs_refusal_unitunset">이 지표에는 단위 없이 저장된 값이 있어요. 먼저 지표의 단위를 설정한 다음 값을 다시 저장하세요.</string>
     <string name="labs_row_a11y">%1$s, %2$s, %3$s</string>
     <string name="labs_save_failed">저장하지 못했어요. 다시 시도해 주세요.</string>
@@ -4345,6 +4346,7 @@
     <string name="labs_specimen_saliva">타액</string>
     <string name="labs_specimen_stool">대변</string>
     <string name="labs_specimen_urine">소변</string>
+    <string name="labs_unit_missing">단위 누락</string>
     <string name="labs_unit_none">단위 없음</string>
     <string name="labs_unit_nonehint">INR이나 콜레스테롤/HDL 같은 비율 또는 지수에 사용해요.</string>
     <string name="labs_unit_placeholder">예: mg/L</string>
@@ -7546,6 +7548,15 @@
     <string name="sync_status_syncing">업데이트 중…</string>
     <string name="t_sync_status_syncingcount_caf7">업데이트 중… %1$s개 남음</string>
     <string name="sync_status_transmitted">데이터 전송 완료 ✓</string>
+    <string name="sync_unsent_discarded">항목을 버렸습니다</string>
+    <string name="sync_unsent_intakechange">수정</string>
+    <string name="sync_unsent_intakeremoval">취소</string>
+    <string name="sync_unsent_removal">삭제</string>
+    <string name="sync_unsent_restored">복원</string>
+    <string name="sync_unsent_sendall">모두 다시 보내기</string>
+    <string name="sync_unsent_sendanyway">그래도 보내기</string>
+    <string name="sync_unsent_takensince">이후 다른 복용이 기록됨</string>
+    <string name="sync_unsent_timetaken">이 시각의 기록이 이미 있음</string>
     <string name="targets_edit_resetbody">범위가 기본값으로 돌아가요. 직접 설정한 값은 다른 곳에 저장되지 않아 되돌릴 수 없어요.</string>
     <string name="targets_edit_resetbodybp">수축기와 이완기 범위가 모두 기본값으로 돌아가요. 직접 설정한 값은 다른 곳에 저장되지 않아 되돌릴 수 없어요.</string>
     <string name="targets_edit_resetconfirm">목표 되돌리기</string>
@@ -7721,6 +7732,7 @@
     <string name="undo_action_undo">실행 취소</string>
     <string name="undo_measurement_removed">측정값을 삭제했어요</string>
     <string name="undo_medication_archived">약을 보관했어요</string>
+    <string name="undo_medication_intake_changediscarded">변경 내용을 버렸어요</string>
     <string name="undo_medication_intake_deleted">복용 기록을 삭제했어요</string>
     <string name="undo_medication_skipped">건너뜀</string>
     <string name="undo_medication_taken">복용함으로 표시했어요</string>

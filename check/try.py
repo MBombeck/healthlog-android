@@ -65,8 +65,30 @@ def check(what, good, more=""):
 
 
 def shell(command): return drive.adb("shell", command).replace("\r", "")
+def shot():
+    """With two screens a warning stands before the picture."""
+    data = subprocess.run(["adb", "exec-out", "screencap", "-p"], capture_output=True).stdout
+    return data[max(data.find(b"\x89PNG"), 0):]
+
+
+def bright():
+    """The corner of the page, as light as it is: raw pixels after the head."""
+    data = subprocess.run(["adb", "exec-out", "screencap"], capture_output=True).stdout
+    middle = data[len(data) // 2 - len(data) % 4: len(data) // 2 + 40000]
+    return sum(middle) / max(len(middle), 1)
+
+
+def follow_the_phone():
+    """The app is dark until someone chooses, as on iOS."""
+    drive.tap(drive.wait("ellipsis")); drive.tap(drive.wait("more.toolbar.gear")); drive.tap(drive.wait("settings.hub.dashboard")); time.sleep(3)
+    for _ in range(8):
+        if drive.find("settings.dashboard.appearancePicker") is not None: break
+        shell("input swipe 300 900 300 500 400"); time.sleep(2)
+    drive.tap(drive.wait("settings.dashboard.appearancePicker")); time.sleep(2); drive.tap(by_text("System")); time.sleep(3)
+
+
 def picture(name):
-    with open(OUT / f"{name}.png", "wb") as file: subprocess.run(["adb", "exec-out", "screencap", "-p"], stdout=file)
+    with open(OUT / f"{name}.png", "wb") as file: file.write(shot())
 
 
 def install(path, *flags):
@@ -270,8 +292,9 @@ def point_7():
 
 
 def point_9():
-    drive.tap(drive.wait("pills")); time.sleep(3); was = pid()
-    shell("cmd uimode night yes"); look("p9-dark"); shell("cmd uimode night no"); look("p9-light")
+    follow_the_phone(); again(); was = pid(); drive.tap(drive.wait("pills")); time.sleep(3)
+    shell("cmd uimode night yes"); look("p9-dark"); dark = bright(); shell("cmd uimode night no"); look("p9-light"); light = bright()
+    assert light > dark + 60, f"the look did not follow the phone: {dark:.0f} then {light:.0f}"
     assert was == pid(), "the app was started anew"
 
 
@@ -323,6 +346,7 @@ def sizes():
     shell(f"pm uninstall {APP}"); install(APK, "-g"); shell(f"appops set {APP} SCHEDULE_EXACT_ALARM allow")
     say(shell("wm size").strip() + " " + shell("wm density").strip().replace("\n", " "))
     start(); sign_in()
+    time.sleep(5); follow_the_phone()
     for language, night, font in (("de-DE", "no", "2.0"), ("de-DE", "yes", "1.0"), ("en-US", "no", "1.0"), ("en-US", "yes", "2.0")):
         name = f"{language[:2]}-{'dark' if night == 'yes' else 'light'}-{font[0]}"
         shell(f"cmd locale set-app-locales {APP} --user 0 --locales {language}; cmd uimode night {night}; settings put system font_scale {font}"); time.sleep(3)

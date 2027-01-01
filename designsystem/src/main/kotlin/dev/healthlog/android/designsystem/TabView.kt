@@ -1,5 +1,6 @@
 package dev.healthlog.android.designsystem
 
+import androidx.compose.animation.core.AnimationSpec
 import androidx.compose.animation.core.animateDpAsState
 import androidx.compose.foundation.ScrollState
 import androidx.compose.foundation.layout.requiredSize
@@ -182,7 +183,7 @@ private fun <Value> TabBar(tabs: List<Tab<Value>>, selection: Value, onSelect: (
         val cells = TabBarCells.of(tabs.map { if (it.isAction) null else wordWidth(it.title) }, maxWidth - TabBarMetrics.overlap, smallest = TabBarMetrics.smallestTitle / size)
         val index = tabs.indexOfFirst { it.value == selection }
         if (index >= 0) {
-            val motion = HLGlassPeriodSegments.lensAnimation(LocalAccessibilityReduceMotion.current)
+            val motion: AnimationSpec<Dp> = HLGlassPeriodSegments.lensAnimation(LocalAccessibilityReduceMotion.current)
             val lens by animateDpAsState(cells.start(index), motion, label = "tab lens")
             val lensWidth by animateDpAsState(cells.widths[index] + TabBarMetrics.overlap, motion, label = "tab lens width")
             Box(

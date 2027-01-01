@@ -74,11 +74,11 @@
 32 574 200 14	text=Seit gestern kommt nichts mehr an. lines=1
 234 607 29 14	text=Later lines=1
 307 607 50 14	text=Connect lines=1
-73 715 25 22	text=78 lines=1
+67 710 37 33	text=78 lines=1
 40 776 91 18	text=Health score lines=1
-189 715 25 22	text=64 lines=1
+182 710 37 33	text=64 lines=1
 178 776 46 18	text=Schlaf lines=1
-304 715 25 22	text=81 lines=1
+298 710 37 33	text=81 lines=1
 295 776 42 18	text=Bereit lines=1
 53 843 118 14	text=Blood pressure lines=1
 32 867 103 33	text=128/82 lines=1
@@ -352,11 +352,11 @@
 32 574 200 14	text=Seit gestern kommt nichts mehr an. lines=1
 230 607 37 14	text=Später lines=1
 302 607 61 14	text=Verbinden lines=1
-73 715 25 22	text=78 lines=1
+67 710 37 33	text=78 lines=1
 33 776 105 15	text=Gesundheitsscore lines=1
-189 715 25 22	text=64 lines=1
+182 710 37 33	text=64 lines=1
 178 776 46 18	text=Schlaf lines=1
-304 715 25 22	text=81 lines=1
+298 710 37 33	text=81 lines=1
 295 776 42 18	text=Bereit lines=1
 53 843 118 14	text=Blutdruck lines=1
 32 867 103 33	text=128/82 lines=1
@@ -491,11 +491,11 @@
 32 578 200 14	text=Seit gestern kommt nichts mehr an. lines=1
 231 609 34 18	text=나중에 lines=1
 308 609 49 18	text=다시 연결 lines=1
-73 719 25 22	text=78 lines=1
+67 714 37 33	text=78 lines=1
 56 780 60 22	text=건강 점수 lines=1
-189 719 25 22	text=64 lines=1
+182 714 37 33	text=64 lines=1
 178 780 46 18	text=Schlaf lines=1
-304 719 25 22	text=81 lines=1
+298 714 37 33	text=81 lines=1
 295 780 42 18	text=Bereit lines=1
 53 850 118 17	text=혈압 lines=1
 32 875 103 33	text=128/82 lines=1

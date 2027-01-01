@@ -29,7 +29,7 @@
 32 221 91 18	text=6 Std. 5 Min. lines=1
 32 251 75 14	text=Medikamente lines=1
 32 267 86 18	text=1 of 3 taken lines=1
-292 232 28 25	text=78 lines=1
+285 226 43 38	text=78 lines=1
 16 333 370 20	text=Worth a look lines=1
 70 382 107 18	text=Check-up fällig lines=1
 70 402 237 14	text=Stimmung und Sorgen einmal durchgehen lines=1
@@ -97,7 +97,7 @@
 32 339 154 32	text=6 Std. 5 Min. lines=1
 32 383 142 29	text=Medikamente lines=1
 32 414 273 32	text=1 von 3 eingenommen lines=1
-182 493 39 35	text=78 lines=1
+180 491 43 38	text=78 lines=1
 16 598 370 35	text=Einen Blick wert lines=1
 32 695 182 32	text=Check-up fällig lines=1
 32 729 338 61	text=Stimmung und Sorgen einmal durchgehen lines=2
@@ -165,7 +165,7 @@
 32 221 91 18	text=6 Std. 5 Min. lines=1
 32 251 75 14	text=Medikamente lines=1
 32 267 160 18	text=1 von 3 eingenommen lines=1
-292 232 28 25	text=78 lines=1
+285 226 43 38	text=78 lines=1
 16 333 370 20	text=Einen Blick wert lines=1
 70 382 107 18	text=Check-up fällig lines=1
 70 402 237 14	text=Stimmung und Sorgen einmal durchgehen lines=1
@@ -233,7 +233,7 @@
 32 223 91 18	text=6 Std. 5 Min. lines=1
 32 253 75 14	text=Medikamente lines=1
 32 269 100 22	text=3회 중 1회 복용 lines=1
-292 236 28 25	text=78 lines=1
+285 230 43 38	text=78 lines=1
 16 337 370 25	text=살펴볼 만한 것 lines=1
 70 390 107 18	text=Check-up fällig lines=1
 70 410 237 14	text=Stimmung und Sorgen einmal durchgehen lines=1

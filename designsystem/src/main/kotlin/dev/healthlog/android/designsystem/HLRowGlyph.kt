@@ -42,11 +42,13 @@ object HLRowPicture {
 /**
  * A small picture in the place of a row's symbol, the first page of a document:
  * as wide as the column of [HLRowGlyph] and growing with the text like it. It
- * decorates; the words of the row say what it is.
+ * decorates; the words of the row say what it is. Until the picture is there
+ * [symbol] stands in its place, as tall as the picture, so the rows below stay.
  */
 @Composable
-fun HLRowPicture(image: ImageBitmap, modifier: Modifier = Modifier) {
+fun HLRowPicture(image: ImageBitmap?, symbol: String, modifier: Modifier = Modifier) {
     val width = HLRowGlyph.columnWidth(scaledMetric(HLLayout.rowIcon, relativeTo = Font.TextStyle.subheadline))
+    if (image == null) return Box(modifier.height(width * HLRowPicture.heightRatio), Alignment.Center) { HLRowGlyph(symbol) }
     val shape = RoundedRectangle(HLRadius.xs * (width / HLSettingsIconChip.baseSide))
     // A white page on a light card needs an edge.
     androidx.compose.foundation.Image(

@@ -1275,15 +1275,6 @@
     }
   },
   "leaving": {
-    "HealthLog can't read your Apple Health data. Tap to connect.": {
-      "en": "HealthLog can't read your data in Health Connect. Tap to connect.",
-      "de": "HealthLog kann deine Daten in Health Connect nicht abrufen. Tippe zum Verbinden.",
-      "es": "HealthLog no puede leer tus datos de Health Connect. Toca para conectar.",
-      "ko": "HealthLog가 Health Connect의 데이터를 읽을 수 없어요. 탭해서 연결해 주세요.",
-      "nl": "HealthLog kan je gegevens in Health Connect niet lezen. Tik om te verbinden.",
-      "ru": "HealthLog не может прочитать ваши данные в Health Connect. Коснитесь, чтобы подключить.",
-      "zh-Hans": "HealthLog 无法读取你在 Health Connect 中的数据。轻点以连接。"
-    },
     "Open settings": {
       "de": "Einstellungen öffnen",
       "en": "Open settings",
@@ -1301,15 +1292,6 @@
       "es": "Revocar",
       "ru": "Отозвать",
       "zh-Hans": "撤销"
-    },
-    "You declined Apple Health. Tap to allow it in iPhone Settings.": {
-      "en": "You declined Health Connect. Tap to allow it in Settings.",
-      "de": "Du hast Health Connect abgelehnt. Tippe, um es in den Einstellungen freizugeben.",
-      "es": "Rechazaste Health Connect. Toca para permitirlo en Ajustes.",
-      "ko": "Health Connect 접근을 거부했어요. 탭해서 설정에서 허용하세요.",
-      "nl": "Je hebt Health Connect geweigerd. Tik om het toe te staan in de instellingen.",
-      "ru": "Вы отклонили доступ к Health Connect. Коснитесь, чтобы разрешить его в настройках.",
-      "zh-Hans": "你拒绝了 Health Connect。轻点以在设置中允许。"
     },
     "Required": {
       "en": "Required",

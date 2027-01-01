@@ -20,8 +20,9 @@ jobs:
         set: [overdue, night]
     env:
       IMAGE: ghcr.io/mbombeck/healthlog@${{ inputs.server }}
-      # Until the image holds the doses of 1.51: two takes within a minute are still two there.
-      KNOWN: "${{ inputs.server == 'sha256:4ea8c1bf03f9888bf736d928e2f3b6ec00b373c900bd2da51ec0f4cc764ffd94' && '^(online|queued)-(0|20|58):.doses' || '' }}"
+      # Until the image holds the doses of 1.51: two takes within a minute are still two there,
+      # and a late dose of a rolling plan is filed at the time it was taken.
+      KNOWN: "${{ inputs.server == 'sha256:4ea8c1bf03f9888bf736d928e2f3b6ec00b373c900bd2da51ec0f4cc764ffd94' && '^(online|queued)-(0|20|58):.doses|^(tap|form|queue|twice)-(first|rolling)-2:|^form-(first|rolling)-0:' || '' }}"
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:

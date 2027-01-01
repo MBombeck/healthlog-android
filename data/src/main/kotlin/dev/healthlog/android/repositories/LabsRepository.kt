@@ -12,6 +12,7 @@ import dev.healthlog.android.models.labs.LabResultDTO
 import dev.healthlog.android.models.labs.LabResultDetailDTO
 import dev.healthlog.android.models.labs.LabResultPatch
 import dev.healthlog.android.models.labs.LabsListLayout
+import dev.healthlog.android.models.labs.LabsRefusal
 import dev.healthlog.android.models.labs.ListBiomarkersResponse
 import dev.healthlog.android.models.labs.ListLabResultsResponse
 import dev.healthlog.android.models.labs.ModuleListLayoutResponse
@@ -105,7 +106,13 @@ class LabsRepository(
     suspend fun updateLab(id: String, patch: LabResultPatch): LabResultDTO {
         val key = IdempotencyKey()
         return writeAhead(OutboxKind.updateLab, LabsOutboxPayloads.UpdateLab(id, patch), key, clientEntityId = id) {
-            api.send(APIRequest.put<LabResultDTO, _>("/api/labs/$id", patch, idempotencyKey = key)).also { invalidate(listOf(CacheKey.LabsResults)) }
+            try {
+                api.send(APIRequest.put<LabResultDTO, _>("/api/labs/$id", patch, idempotencyKey = key)).also { invalidate(listOf(CacheKey.LabsResults)) }
+            } catch (refusal: HLError.Server) {
+                // What is kept is in the old unit.
+                if (LabsRefusal.isMarkerUnitMoved(refusal)) invalidate(listOf(CacheKey.LabsResults, CacheKey.Biomarkers))
+                throw refusal
+            }
         }
     }
 
@@ -215,8 +222,9 @@ class LabsRepository(
         }
 
         /** The person has a marker of this name already. */
-        fun isDuplicateName(error: Throwable): Boolean = (error as? HLError.Server)?.status == 409
+        fun isDuplicateName(error: Throwable): Boolean = (error as? HLError.Server)?.status == 409 && !LabsRefusal.isMarkerUnitMoved(error)
     }
 }
 
 // omitted: encoder: hlJson writes every body
+// inlined: replayCreateBiomarkerReturningServerId: replayCreateBiomarker, which answers with that id

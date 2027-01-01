@@ -87,7 +87,7 @@ internal val OutboxQueue.Operation.ownProvisionalID: String?
 internal fun OutboxQueue.Operation.depends(on: String): Boolean =
     ownProvisionalID != on && (clientEntityId == on || ProvisionalReference.names(on, payload, kind))
 
-private val creatingKinds = setOf(
+internal val creatingKinds = setOf(
     OutboxKind.createMeasurement, OutboxKind.logMood, OutboxKind.createLab, OutboxKind.createBiomarker, OutboxKind.createCustomMetric,
     OutboxKind.createCustomMetricEntry, OutboxKind.createAllergy, OutboxKind.createFamilyHistory, OutboxKind.createIllnessEpisode,
 )

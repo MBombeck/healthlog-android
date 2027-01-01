@@ -24,6 +24,7 @@ import dev.healthlog.android.models.ServerFeatureKey
 import dev.healthlog.android.models.ServerFeatureKeys
 import dev.healthlog.android.stores.MedicationDetailRoute
 import dev.healthlog.android.testing.capture.ScreenCapture
+import dev.healthlog.android.testing.capture.settle
 import dev.healthlog.android.util.HLClock
 import dev.healthlog.android.util.LocaleFormats
 import dev.healthlog.android.util.Localized
@@ -78,6 +79,7 @@ class MedicationSupplyFlowTest {
     private fun shows(tag: String) = compose.onAllNodesWithTag(tag, useUnmergedTree = true).fetchSemanticsNodes().isNotEmpty()
     private fun tap(tag: String) {
         compose.waitForTag(tag)
+        compose.settle()
         compose.onNodeWithTag(tag).performScrollTo().performClick()
         compose.waitForIdle()
     }

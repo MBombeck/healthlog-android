@@ -12,6 +12,7 @@
 32 651 338 44	id=workouts.row.swim role=button label=Swimming, Nov 19, 1.5 km, 380 kcal, 40:00 actionable=True
 32 711 338 44	id=workouts.row.hike role=button label=Hiking, Nov 15, 11.8 km, 1240 kcal, 3:05:00 actionable=True
 16 775 370 20	id=workouts.paging.loading role=staticText label=Loading more workouts…
+115 775 20 20	role=progressIndicator
 163 74 77 20	role=staticText label=Workouts heading=True
 16 62 44 44	id=BackButton role=button label=Back actionable=True
 298 62 44 44	id=workouts.settings role=button label=Customize page actionable=True
@@ -54,6 +55,7 @@
 32 433 338 126	id=workouts.row.swim role=button label=Schwimmen, 19. Nov., 1,5 km, 380 kcal, 40:00 actionable=True
 32 575 338 140	id=workouts.row.hike role=button label=Wandern, 15. Nov., 11,8 km, 1240 kcal, 3:05:00 actionable=True
 16 735 370 61	id=workouts.paging.loading role=staticText label=Weitere Trainings werden geladen …
+16 756 20 20	role=progressIndicator
 154 71 93 27	role=staticText label=Trainings heading=True
 16 62 44 44	id=BackButton role=button label=Zurück actionable=True
 298 62 44 44	id=workouts.settings role=button label=Seite anpassen actionable=True
@@ -89,6 +91,7 @@
 32 651 338 44	id=workouts.row.swim role=button label=Schwimmen, 19. Nov., 1,5 km, 380 kcal, 40:00 actionable=True
 32 711 338 44	id=workouts.row.hike role=button label=Wandern, 15. Nov., 11,8 km, 1240 kcal, 3:05:00 actionable=True
 16 775 370 20	id=workouts.paging.loading role=staticText label=Weitere Trainings werden geladen …
+85 775 20 20	role=progressIndicator
 164 74 74 20	role=staticText label=Trainings heading=True
 16 62 44 44	id=BackButton role=button label=Zurück actionable=True
 298 62 44 44	id=workouts.settings role=button label=Seite anpassen actionable=True
@@ -138,6 +141,7 @@
 32 657 338 44	id=workouts.row.swim role=button label=수영, 11월 19일, 1.5 km, 380 kcal, 40:00 actionable=True
 32 717 338 44	id=workouts.row.hike role=button label=등산, 11월 15일, 11.8 km, 1240 kcal, 3:05:00 actionable=True
 16 781 370 20	id=workouts.paging.loading role=staticText label=운동 더 불러오는 중…
+132 781 20 20	role=progressIndicator
 185 71 32 25	role=staticText label=운동 heading=True
 16 62 44 44	id=BackButton role=button label=뒤로 actionable=True
 298 62 44 44	id=workouts.settings role=button label=페이지 맞춤 설정 actionable=True

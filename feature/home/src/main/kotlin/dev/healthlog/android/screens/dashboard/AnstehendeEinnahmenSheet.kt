@@ -43,6 +43,7 @@ import dev.healthlog.android.designsystem.HLSheetSize
 import dev.healthlog.android.designsystem.HLText
 import dev.healthlog.android.designsystem.HLTextRole
 import dev.healthlog.android.designsystem.HLTimeFormat
+import dev.healthlog.android.designsystem.HlErrorBannerOverlay
 import dev.healthlog.android.designsystem.Image
 import dev.healthlog.android.designsystem.Sheet
 import dev.healthlog.android.designsystem.Text
@@ -71,6 +72,7 @@ import dev.healthlog.android.stores.markIntakeQuickUndoable
 import dev.healthlog.android.stores.openDosesOverMidnight
 import dev.healthlog.android.util.Calendar
 import dev.healthlog.android.util.HLClock
+import dev.healthlog.android.util.HLError
 import dev.healthlog.android.util.Task
 import dev.healthlog.android.util.UserDefaults
 import dev.healthlog.android.util.localized
@@ -89,35 +91,41 @@ fun AnstehendeEinnahmenSheet(store: MedicationsStore, doors: DashboardDoors = Da
     val haptics = LocalHapticFeedback.current
     var siteCaptureTarget by remember { mutableStateOf<QuickSiteCapture?>(null) }
     val snapshot = AnstehendeEinnahmenSheet.makeSnapshot(store.derivedTodayIntakes, store.medications, now = now(), earlier = store.openDosesOverMidnight(now()))
+    var refusal by remember { mutableStateOf<HLError?>(null) }
     val markTaken = { intakeId: String, site: InjectionSite? ->
+        refusal = null
         Task {
-            if (store.markIntakeQuickUndoable(intakeId, IntakeStatus.taken, injectionSite = site) !is WriteOutcome.Failed) haptics.performHapticFeedback(HLHaptic.success)
+            val outcome = store.markIntakeQuickUndoable(intakeId, IntakeStatus.taken, injectionSite = site)
+            // iOS says nothing here, and the ring just goes back.
+            if (outcome is WriteOutcome.Failed) refusal = outcome.error else haptics.performHapticFeedback(HLHaptic.success)
         }
         Unit
     }
     // It only shows something: a cross, nothing to confirm; every row records its own dose.
     HLSheetScaffold(localizedString("dashboard.intakesSheet.title"), size = HLSheetSize.Standard) {
-        HLPage {
-            if (snapshot.rows.isEmpty()) {
-                HLEmptyState(
-                    "pills.fill", localizedString("dashboard.intakesSheet.empty.title"), Modifier.testTag("dashboard.intakesSheet.empty"),
-                    message = localizedString("dashboard.intakesSheet.empty.subtitle"),
-                )
-            } else {
-                Text(
-                    when {
-                        // Before the doses of today are confirmed only how many are planned.
-                        store.isDoseStateUnconfirmed -> localizedString("dashboard.compliance.dosesToday %lld", snapshot.rows.size)
-                        else -> store.doseStateAsOfLabel ?: snapshot.subtitle
-                    },
-                    HLTextRole.factLabel,
-                    Modifier.fillMaxWidth().testTag("dashboard.intakesSheet.subtitle"),
-                )
-                TodayDosesCard(snapshot.rows, store) { row ->
-                    if (row.medication.injectionSiteCaptureEnabled && doors.siteCapture != null) {
-                        siteCaptureTarget = QuickSiteCapture(row.intake.id, row.medication)
-                    } else {
-                        markTaken(row.intake.id, null)
+        HlErrorBannerOverlay(refusal) {
+            HLPage {
+                if (snapshot.rows.isEmpty()) {
+                    HLEmptyState(
+                        "pills.fill", localizedString("dashboard.intakesSheet.empty.title"), Modifier.testTag("dashboard.intakesSheet.empty"),
+                        message = localizedString("dashboard.intakesSheet.empty.subtitle"),
+                    )
+                } else {
+                    Text(
+                        when {
+                            // Before the doses of today are confirmed only how many are planned.
+                            store.isDoseStateUnconfirmed -> localizedString("dashboard.compliance.dosesToday %lld", snapshot.rows.size)
+                            else -> store.doseStateAsOfLabel ?: snapshot.subtitle
+                        },
+                        HLTextRole.factLabel,
+                        Modifier.fillMaxWidth().testTag("dashboard.intakesSheet.subtitle"),
+                    )
+                    TodayDosesCard(snapshot.rows, store) { row ->
+                        if (row.medication.injectionSiteCaptureEnabled && doors.siteCapture != null) {
+                            siteCaptureTarget = QuickSiteCapture(row.intake.id, row.medication)
+                        } else {
+                            markTaken(row.intake.id, null)
+                        }
                     }
                 }
             }

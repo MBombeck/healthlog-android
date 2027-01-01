@@ -4,6 +4,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.snapshots.SnapshotStateList
 import dev.healthlog.android.designsystem.pop
 import dev.healthlog.android.models.RelatedLink
+import dev.healthlog.android.models.labs.LabReferenceUnit
 import dev.healthlog.android.models.labs.LabResultDTO
 import dev.healthlog.android.stores.AppContainer
 import dev.healthlog.android.stores.LabsStore
@@ -17,7 +18,7 @@ data class LabMarkerRoute(val entryID: String, val analyte: String, val biomarke
 }
 
 /** Every reading of a marker in the period that was chosen on its page. */
-data class LabHistoryRoute(val title: String, val rows: List<LabResultDTO>) {
+data class LabHistoryRoute(val title: String, val rows: List<LabResultDTO>, val reference: LabReferenceUnit) {
     /** As they are now: a corrected one shows its new value, a deleted one is gone. */
     fun liveRows(`in`: LabsStore): List<LabResultDTO> {
         val current = `in`.labs.associateBy { it.id }
@@ -51,7 +52,7 @@ fun LabsDestinations(
         is LabMarkerRoute -> BiomarkerDetailScreen(
             store, route.analyte, store.biomarkers.firstOrNull { it.id == route.biomarkerId }, route.latest, onBack = back, open = { path += it },
         )
-        is LabHistoryRoute -> BiomarkerHistoryScreen(route.title, store, { route.liveRows(`in` = store) }, onBack = back)
+        is LabHistoryRoute -> BiomarkerHistoryScreen(route.title, store, route.reference, { route.liveRows(`in` = store) }, onBack = back)
         is LabResultRoute -> LabResultDetailScreen(store, route.summary, openRelated, onBack = back)
         else -> error("no page for $route")
     }

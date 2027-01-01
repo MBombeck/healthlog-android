@@ -77,12 +77,13 @@ fun <Item : Any> HLFormList(items: List<Item>, key: (Item) -> Any, modifier: Mod
 
 /** One section of a lazy list: its header, and its rows on one card. The keys of [items] have to differ over the whole list. */
 fun <Item : Any> LazyListScope.hlSection(items: List<Item>, key: (Item) -> Any, headerKey: Any? = null, header: (@Composable () -> Unit)? = null, row: @Composable (Item) -> Unit) {
-    if (header != null) item(key = headerKey, contentType = "header") { HLLazyBlock(glides()) { header() } }
+    if (header != null) item(key = headerKey, contentType = "header") { HLLazyBlock(Modifier.glides(this)) { header() } }
     itemsIndexed(items, key = { _, item -> key(item) }, contentType = { _, _ -> "row" }) { index, item ->
         val top = if (index == 0) HLFormRowMetrics.sectionRadius else 0.dp
         val bottom = if (index == items.lastIndex) HLFormRowMetrics.sectionRadius else 0.dp
         Box(
-            glides()
+            Modifier
+                .glides(this)
                 .widthIn(max = HLLayout.readableWidth)
                 .fillMaxWidth()
                 .background(HLSurface.secondary, RoundedCornerShape(topStart = top, topEnd = top, bottomStart = bottom, bottomEnd = bottom))
@@ -95,9 +96,9 @@ fun <Item : Any> LazyListScope.hlSection(items: List<Item>, key: (Item) -> Any, 
 
 /** As in a `List`: a row that comes or goes fades, the others glide to their new place. */
 @Composable
-private fun LazyItemScope.glides(): Modifier {
-    if (LocalAccessibilityReduceMotion.current) return Modifier
-    return Modifier.animateItem(fadeInSpec = HLMotion.smooth(), placementSpec = HLMotion.smooth(), fadeOutSpec = HLMotion.smooth())
+private fun Modifier.glides(item: LazyItemScope): Modifier {
+    if (LocalAccessibilityReduceMotion.current) return this
+    return with(item) { animateItem(fadeInSpec = HLMotion.smooth(), placementSpec = HLMotion.smooth(), fadeOutSpec = HLMotion.smooth()) }
 }
 
 /** What stands in a lazy list without a row's surface, as wide as the cards. */

@@ -14,6 +14,7 @@ import dev.healthlog.android.stores.markIntakeQuickReturningUndo
 import dev.healthlog.android.stores.refreshForReminders
 import dev.healthlog.android.stores.tapDose
 import dev.healthlog.android.stores.undoIntakeMark
+import dev.healthlog.android.testing.letGoOfMainThread
 import dev.healthlog.android.testing.server.DoseServer
 import dev.healthlog.android.util.AppEnvironment
 import dev.healthlog.android.util.HLClock
@@ -25,7 +26,6 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.asCoroutineDispatcher
 import kotlinx.coroutines.runBlocking
-import kotlinx.coroutines.test.resetMain
 import kotlinx.coroutines.test.setMain
 import kotlinx.coroutines.withContext
 import mockwebserver3.Dispatcher
@@ -79,7 +79,7 @@ class EarlyDoseReminderTest {
 
     @After
     fun stop() {
-        Dispatchers.resetMain()
+        letGoOfMainThread()
         server.close()
         main.close()
     }

@@ -280,11 +280,16 @@ def point_4():
     sql("update medication_schedules set window_start='%s', times_of_day=array['%s'], window_end='%s' where medication_id in (select id from medications where name='Testamin')" % tuple(at))
     sql("update medications set created_at = created_at - interval '2 days' where name='Testamin'")
     sql("delete from medication_intake_events where taken_at is null and medication_id in (select id from medications where name='Testamin')")
+    # The offer to undo stays five seconds, and reading this screen takes as long. The phone's own setting for people who need more time keeps it.
+    shell("settings put secure accessibility_interactive_ui_timeout_ms 60000; settings put secure accessibility_non_interactive_ui_timeout_ms 60000")
     again(); drive.tap(drive.wait("pills")); time.sleep(5); before = doses()
     drive.tap(by_text("Take")); time.sleep(1); picture("p4-tapped")
     until("the dose is on the server", lambda: doses() == before + 1)
-    drive.tap(drive.wait("hl.undoToast.undo", seconds=15))
-    until("undo takes it back", lambda: doses() == before)
+    look("p4-offer"); drive.tap(drive.wait("hl.undoToast.undo", seconds=15)); picture("p4-undone")
+    try: until("undo takes it back", lambda: doses() == before)
+    finally:
+        say("rows: " + sql("select string_agg(concat_ws(' ', e.scheduled_for, e.taken_at, e.skipped, e.deleted_at), ' | ') from medication_intake_events e join medications m on m.id = e.medication_id where m.name = 'Testamin'"))
+        shell("settings delete secure accessibility_interactive_ui_timeout_ms; settings delete secure accessibility_non_interactive_ui_timeout_ms")
 
 
 def value_of(picker):

@@ -56,7 +56,11 @@ def tap(node):
 
 
 def fields():
-    return [n for n in screen() if n.get("class") == "android.widget.EditText"]
+    """While the keyboard comes up the page can be read as empty once, so an empty answer is asked again."""
+    for _ in range(10):
+        if found := [n for n in screen() if n.get("class") == "android.widget.EditText"]: return found
+        time.sleep(1)
+    return []
 
 
 def type_into(find_field, text):

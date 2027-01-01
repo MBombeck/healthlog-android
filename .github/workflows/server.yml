@@ -82,6 +82,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
+        set: [early, late]
         image: ["ghcr.io/mbombeck/healthlog:1.50.3", "ghcr.io/mbombeck/healthlog@sha256:4ea8c1bf03f9888bf736d928e2f3b6ec00b373c900bd2da51ec0f4cc764ffd94", "source"]
     env:
       IMAGE: ${{ matrix.image }}
@@ -128,7 +129,7 @@ jobs:
             h=$(TZ=$z date +%-H); if [ $h -ge 5 ] && [ $h -le 15 ]; then echo $z > zone; break; fi
           done
           export ZONE=$(cat zone); echo "zone $ZONE"
-          bash tools/doses/server.sh && bash tools/doses/early.sh
+          bash tools/doses/server.sh && bash tools/doses/${{ matrix.set }}.sh
 
       - name: The app against it
         run: |

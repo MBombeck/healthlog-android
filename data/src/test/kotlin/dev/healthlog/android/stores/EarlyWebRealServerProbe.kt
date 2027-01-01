@@ -108,12 +108,12 @@ class EarlyWebRealServerProbe {
         for (id in store.medications.sortedBy { it.name }.map { it.id }) {
             val med = store.medications.single { it.id == id }
             val (way, wait, _, minutes) = med.name.split("-")
-            val due = checkNotNull(med.nextDueAt) { med.name }
+            val due = (med.nextDueAt ?: Instant.EPOCH).let { next -> store.todayIntakes.firstOrNull { it.medicationId == id && it.status == IntakeStatus.pending }?.scheduledAt ?: next }
             suspend fun takes() = repo.intakeHistory(medicationID = id, limit = 50).events.filter { it.takenAt != null && Duration.between(it.takenAt, Instant.now()).toHours() < 30 }.map { "${it.scheduledFor}/${it.takenAt}" }.sorted()
             delay(3000)
             told.clear(); givenUp.clear(); skew = 0; sent.clear(); said.clear()
             try {
-                val tap = Instant.now()
+                val tap = if (wait.startsWith("late")) due.plusSeconds(wait.removePrefix("late").toLong() * 60) else Instant.now()
                 val inTheWeb = due.minusSeconds(minutes.toLong() * 60)
                 isDown = true
                 val queued = if (way == "form") store.logIntakeFree(id, takenAt = tap, skipped = false, scheduledFor = due).javaClass.simpleName
@@ -130,13 +130,13 @@ class EarlyWebRealServerProbe {
                 )
                 isDown = false
                 var ticked = ""
-                for ((by, go) in if (wait == "web") ways else emptyList()) {
+                for ((by, go) in if (wait != "alone") ways else emptyList()) {
                     val answer = go()
                     ticked += if ("\"error\":null" in answer) "$by ok" else "$by " + Regex("\"errorCode\":\"([^\"]*)").find(answer)?.groupValues?.get(1) + ", "
                     if ("\"error\":null" in answer) break
                 }
                 val before = takes()
-                if (wait == "web") if (before.size != 1 || !before.single().startsWith("$due/")) problems += "${med.name}: not one dose on its slot after the web ($ticked): $before"
+                if (wait != "alone") if (before.size != 1 || !before.single().startsWith("$due/")) problems += "${med.name}: not one dose on its slot after the web ($ticked): $before"
                 drain(); delay(1000)
                 val after = takes()
                 val held = world.outbox.unsentEntries()

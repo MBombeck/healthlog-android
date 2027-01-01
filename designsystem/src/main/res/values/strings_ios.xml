@@ -1872,6 +1872,7 @@
     <string name="android_reminders_log_shownlocked">Reminded before the first unlock</string>
     <string name="android_reminders_log_title">Reminder log</string>
     <string name="android_reminders_obstacle_battery">The battery use of HealthLog is restricted. Reminders may not come.</string>
+    <string name="android_reminders_obstacle_criticalsilent">Critical medication alarms make no sound on this phone.</string>
     <string name="android_reminders_obstacle_doses">Medication reminders are switched off in the system settings.</string>
     <string name="android_reminders_obstacle_notifications">Notifications are off. No reminder will appear.</string>
     <string name="android_reminders_obstacle_ontime">Reminders may come late or not at all.</string>

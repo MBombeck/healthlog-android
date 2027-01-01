@@ -311,6 +311,9 @@ class DoseAlarmPlanTest {
         val critical = ReminderAccess(showsNotifications = true, showsDoses = true, ringsOnTime = true, isBatteryRestricted = false, showsCriticalDoses = false)
         assertEquals(ReminderAccess.Obstacle.dosesOff, critical.obstacle)
         assertFalse(critical.delivers)
+        val silent = critical.copy(showsCriticalDoses = true, silencesCriticalDoses = true)
+        assertEquals(ReminderAccess.Obstacle.criticalSilent, silent.obstacle)
+        assertTrue("shown all the same", silent.delivers)
         assertFalse(MedicationReminderDeliveryPolicy.hasReminderTimes(medication("a", Cadence.AsNeeded, morning)))
         assertTrue(MedicationReminderDeliveryPolicy.hasReminderTimes(medication("a", times = arrayOf(morning))))
     }

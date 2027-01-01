@@ -688,6 +688,15 @@
       "ru": "Расход батареи для HealthLog ограничен. Напоминания могут не прийти.",
       "zh-Hans": "HealthLog 的电池用量受到限制，提醒可能不会出现。"
     },
+    "android.reminders.obstacle.criticalSilent": {
+      "en": "Critical medication alarms make no sound on this phone.",
+      "de": "Kritische Medikamentenalarme sind auf diesem Telefon stumm.",
+      "es": "Las alarmas críticas de medicación no suenan en este teléfono.",
+      "ko": "이 휴대폰에서는 중요 복용 알람 소리가 나지 않아요.",
+      "nl": "Kritieke medicatiealarmen maken geen geluid op deze telefoon.",
+      "ru": "Будильники для критически важных лекарств на этом телефоне не звучат.",
+      "zh-Hans": "关键药物闹钟在此手机上不会发出声音。"
+    },
     "android.reminders.obstacle.onTime": {
       "en": "Reminders may come late or not at all.",
       "de": "Erinnerungen können zu spät kommen oder ausfallen.",

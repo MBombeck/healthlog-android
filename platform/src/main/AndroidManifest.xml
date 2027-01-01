@@ -7,6 +7,8 @@
     <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
     <uses-permission android:name="android.permission.SCHEDULE_EXACT_ALARM" />
     <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />
+    <!-- A critical dose shakes the phone when the system stays silent. -->
+    <uses-permission android:name="android.permission.VIBRATE" />
     <!-- One question instead of a way through the settings. The build for Google Play goes without, see app/src/play. -->
     <uses-permission android:name="android.permission.REQUEST_IGNORE_BATTERY_OPTIMIZATIONS" />
 

@@ -393,25 +393,29 @@ def alarms():
 def notices(): return len(re.findall(r"NotificationRecord\(\S+ pkg=%s " % APP, shell("dumpsys notification --noredact")))
 
 
-def reminder():
-    """A reminder that the released version planned rings after the update, with the app not opened since."""
+def reminder(opened=False):
+    """A reminder that the released version planned rings after the update: with the app not opened since, or opened without a network, where its list is gone."""
+    name = "reminder-offline" if opened else "reminder"
     shell(f"pm uninstall {APP}"); drive.adb("logcat", "-b", "all", "-c")
     due = time.time() // 60 * 60 + 8 * 60; clock = lambda t: time.strftime("%H:%M", time.gmtime(t))
     sql("update medication_schedules set window_start='%s', times_of_day=array['%s'], window_end='%s' where medication_id in (select id from medications where name like 'Lisinopril%%')" % (clock(due), clock(due), clock(due + 3600)))
     sql("delete from medication_intake_events where taken_at is null")
     install(PUBLIC, "-g"); shell(f"appops set {APP} SCHEDULE_EXACT_ALARM allow"); start(); sign_in(); time.sleep(5)
-    drive.tap(drive.wait("pills")); time.sleep(15); look("reminder-old"); shell("input keyevent KEYCODE_HOME"); time.sleep(5)
-    say(f"reminder: due {clock(due)}, before the update {alarms()}")
-    check("reminder: nothing rang before the update", notices() == 0 and time.time() < due - 30)
-    install(APK, "-r"); time.sleep(10); say(f"reminder: after the update {alarms()}")
+    drive.tap(drive.wait("pills")); time.sleep(15); look(f"{name}-old"); shell("input keyevent KEYCODE_HOME"); time.sleep(5)
+    say(f"{name}: due {clock(due)}, before the update {alarms()}")
+    check(f"{name}: nothing rang before the update", notices() == 0 and time.time() < due - 30)
+    install(APK, "-r"); time.sleep(10); say(f"{name}: after the update {alarms()}")
+    if opened:
+        network(False); start(); drive.wait("house"); time.sleep(5); look(f"{name}-empty"); drive.tap(drive.wait("pills")); look(f"{name}-empty-medications")
+        shell("input keyevent KEYCODE_HOME"); say(f"{name}: after it was opened {alarms()}")
     while time.time() < due + 90 and not notices(): time.sleep(2)
     rang = time.time() - due
-    check("reminder: it rings after the update, the app not opened", notices() > 0, f"{rang:.0f} s after its time")
-    shell("cmd statusbar expand-notifications"); look("reminder-rang"); shell("cmd statusbar collapse")
-    signed_in("reminder"); crashes("reminder")
+    check(f"{name}: it rings after the update", notices() > 0, f"{rang:.0f} s after its time")
+    shell("cmd statusbar expand-notifications"); look(f"{name}-rang"); shell("cmd statusbar collapse")
+    network(True); signed_in(name); crashes(name)
 
 
-parts = (("sizes", sizes),) if os.environ.get("MODE") == "sizes" else (("first", first), ("apk", lambda: update(APK, "apk")), ("play", lambda: update(PLAY, "play")), ("points", points), ("public", lambda: update(APK, "public", PUBLIC)), ("reminder", reminder))
+parts = (("sizes", sizes),) if os.environ.get("MODE") == "sizes" else (("first", first), ("apk", lambda: update(APK, "apk")), ("play", lambda: update(PLAY, "play")), ("points", points), ("public", lambda: update(APK, "public", PUBLIC)), ("reminder", reminder), ("reminder-offline", lambda: reminder(True)))
 for name, part in parts:
     try: part()
     except BaseException as error:

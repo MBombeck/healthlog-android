@@ -112,6 +112,9 @@ class MedicationsStore(
 
     /** The marks under way, by the row they are for, see [claimMark]. */
     internal var runningMarks: Map<String, RunningMark> by mutableStateOf(emptyMap())
+
+    /** Tapped, and the list is read again before the mark is written. */
+    internal var checkedBeforeMark: Set<String> by mutableStateOf(emptySet())
     internal var complianceRefreshTask: Job? = null
     internal var inFlightComplianceFetchIDs: Set<String> = emptySet()
     internal var lastComplianceFanoutIDs: Set<String> = emptySet()
@@ -187,7 +190,7 @@ class MedicationsStore(
     // MARK: - In-flight mark guard
 
     /** True while a mark for this row waits for its answer. The buttons of the row do nothing then. */
-    fun isMarking(intakeId: String): Boolean = intakeId in runningMarks
+    fun isMarking(intakeId: String): Boolean = intakeId in runningMarks || intakeId in checkedBeforeMark
 
     /** [force] asks the server although a fresh answer is stored. */
     suspend fun load(force: Boolean = false, intent: RefreshIntent = RefreshIntent.system) {
@@ -295,6 +298,7 @@ class MedicationsStore(
     }
 
     private suspend fun consumeMeds(stream: Flow<SWRState<List<Medication>>>, loadGeneration: Long, sessionLease: AuthenticatedSessionLease) {
+        val errorBefore = error
         stream.takeWhile {
             authenticatedEffectIsCurrent(sessionLease).also { current ->
                 if (!current) {
@@ -304,12 +308,14 @@ class MedicationsStore(
                 }
             }
         }.collect { state ->
+            // A dose refused while the list was on its way: the answer about the list does not take the reason away.
+            val isToldSince = error !== errorBefore
             // Something changed here since: this answer is older than the change.
             val superseded = mutationGeneration != loadGeneration
             when (state) {
                 is SWRState.Empty -> {
                     isLoading = true
-                    error = contract.refusal
+                    if (!isToldSince) error = contract.refusal
                 }
                 is SWRState.Cached -> {
                     isLoading = false
@@ -319,7 +325,7 @@ class MedicationsStore(
                 }
                 is SWRState.Fresh -> {
                     isLoading = false
-                    error = contract.refusal
+                    if (!isToldSince) error = contract.refusal
                     if (superseded) return@collect
                     show(state.value, isStale = false)
                     reconcileSpeziSchedulerIfAvailable()

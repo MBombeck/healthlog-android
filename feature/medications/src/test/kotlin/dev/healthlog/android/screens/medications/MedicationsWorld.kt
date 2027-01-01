@@ -86,12 +86,36 @@ class MedicationsWorld(
     @Volatile
     var writeGate: CountDownLatch? = null
 
+    /** Set: today's doses are not answered before it opens. */
+    @Volatile
+    var todayGate: CountDownLatch? = null
+
+    /** Set: the list of the medications is not answered before it opens. */
+    @Volatile
+    var medicationsGate: CountDownLatch? = null
+
+    /** Set: today's doses cannot be read. */
+    @Volatile
+    var todayIsDown = false
+
+    /** Set: what happens to a write in the place of its answer. */
+    @Volatile
+    var writeFails: (() -> Pair<Int, String>)? = null
+
+    /** What the server calls the open morning dose of Naproxen. Null: it is not in its list any more. */
+    @Volatile
+    var morningRow: String? = "t-nap-1"
+
+    /** Set: the rows of Naproxen say nothing of today. An older server is asked for them before a dose is written. */
+    @Volatile
+    var hasNoRowsOfNaproxen = false
+
     @Volatile
     private var lisinoprilIsSkippedTomorrow = false
 
     private val never = CountDownLatch(1)
     private val taken = CopyOnWriteArrayList<String>()
-    private val defaults = InMemoryUserDefaults()
+    val defaults = InMemoryUserDefaults()
 
     val container: AppContainer = run {
         UserDefaults.standard = defaults
@@ -154,13 +178,16 @@ class MedicationsWorld(
         asked += Asked(request.method, path + (request.url.encodedQuery?.let { "?$it" } ?: ""), body)
         if (mode == Mode.silent) never.await()
         if (path.endsWith("/dose-history")) historyGate?.await()
+        val isToday = request.method == "GET" && request.url.queryParameter("scope") == "today"
+        if (isToday) todayGate?.await()
+        if (request.method == "GET" && path == "/api/medications") medicationsGate?.await()
         val journal = if (mode == Mode.journals && request.method == "GET") MedicationJournals.answer(path) else null
         val (status, answer) = when {
             journal != null -> 200 to """{"data":$journal,"error":null}"""
-            mode == Mode.broken || (historyIsDown && path.endsWith("/dose-history")) -> 500 to """{"data":null,"error":"down"}"""
+            mode == Mode.broken || (todayIsDown && isToday) || (historyIsDown && path.endsWith("/dose-history")) -> 500 to """{"data":null,"error":"down"}"""
             request.method != "GET" -> {
                 writeGate?.await()
-                write(request.method, path, body)
+                writeFails?.invoke() ?: write(request.method, path, body)
             }
             path == "/api/medications/nap/dose-history" && mode != Mode.olderServer && request.url.queryParameter("from").orEmpty() >= "2026-11-29" ->
                 200 to """{"data":${historyRows ?: napToday},"error":null}"""
@@ -220,6 +247,7 @@ class MedicationsWorld(
                 "/tru/" in path -> compliance(100, missed = 0)
                 else -> compliance(93, missed = 2)
             }
+            path == "/api/medications/nap/intake" && hasNoRowsOfNaproxen -> """{"events":[],"meta":{"total":0,"limit":30,"offset":0}}"""
             path.endsWith("/intake") -> events
             path.endsWith("/dose-history") -> if (mode == Mode.olderServer) return 404 to """{"data":null,"error":"not found"}""" else history
             path == "/api/medications/cre/inventory" -> creamPacks
@@ -293,7 +321,7 @@ class MedicationsWorld(
     private val today
         get() = """[
         {"id":"t-lis","medicationId":"lis","scheduledAt":"2026-11-30T07:00:00Z","status":"taken","takenAt":"2026-11-30T07:05:00Z","state":"taken"},
-        ${if ("nap" in taken) napTaken else """{"id":"t-nap-1","medicationId":"nap","scheduledAt":"2026-11-30T07:00:00Z","status":"pending","takenAt":null,"state":"overdue","dueAt":"2026-11-30T06:00:00Z","overdueSince":"2026-11-30T08:00:00Z","missedAfter":"2026-11-30T14:00:00Z"}"""},
+        ${if ("nap" in taken) napTaken + "," else if (morningRow == null) "" else """{"id":"$morningRow","medicationId":"nap","scheduledAt":"2026-11-30T07:00:00Z","status":"pending","takenAt":null,"state":"overdue","dueAt":"2026-11-30T06:00:00Z","overdueSince":"2026-11-30T08:00:00Z","missedAfter":"2026-11-30T14:00:00Z"},"""}
         {"id":"t-nap-2","medicationId":"nap","scheduledAt":"2026-11-30T19:00:00Z","status":"pending","takenAt":null,"state":"upcoming","dueAt":"2026-11-30T18:00:00Z","overdueSince":"2026-11-30T20:00:00Z","missedAfter":"2026-12-01T01:00:00Z"},
         {"id":"t-tru","medicationId":"tru","scheduledAt":"2026-11-30T09:00:00Z","status":"pending","takenAt":null,"state":"due","dueAt":"2026-11-30T08:00:00Z","overdueSince":"2026-11-30T11:00:00Z","missedAfter":"2026-12-02T09:00:00Z"}
         ]"""

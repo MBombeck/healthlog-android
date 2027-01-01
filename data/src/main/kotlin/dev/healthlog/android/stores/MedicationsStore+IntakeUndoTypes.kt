@@ -11,6 +11,7 @@ import dev.healthlog.android.stores.MedicationsStore.IntakeTakenBack
 import dev.healthlog.android.stores.MedicationsStore.WriteOutcome
 import dev.healthlog.android.util.HLClock
 import dev.healthlog.android.util.HLError
+import dev.healthlog.android.util.Task
 import dev.healthlog.android.util.UserDefaults
 import dev.healthlog.android.util.localized
 import dev.healthlog.android.util.timeIntervalSince
@@ -21,6 +22,7 @@ import dev.healthlog.android.widgetshared.MedicationCapability
 import dev.healthlog.android.widgetshared.MedicationDoseWords
 import java.time.Instant
 import kotlin.math.abs
+import kotlinx.coroutines.withTimeoutOrNull
 
 // inlined: ownWriteKey, serverEventID, queuedOperationID: the mark of IntakeMarkUndo
 // omitted: marked: "Later" has no undo here, so an undo is always one of a take or a skip
@@ -34,15 +36,24 @@ suspend fun MedicationsStore.markIntakeQuickUndoable(
 ): WriteOutcome {
     val sessionLease = captureAuthenticatedSessionLease() ?: return WriteOutcome.Failed(HLError.Canceled)
     repeatedTap(intakeId, status, now)?.let { return it }
+    var markedId = intakeId
     if (!bulkAnswersAlreadyTaken) {
-        val notice = alreadyTakenAfterReread(intakeId, now)
+        val tapped = derivedTodayIntakes.firstOrNull { it.id == intakeId }
+        checkedBeforeMark += intakeId
+        val notice = try {
+            alreadyTakenAfterReread(intakeId, now)
+        } finally {
+            checkedBeforeMark -= intakeId
+        }
         if (notice != null) {
             if (!authenticatedEffectIsCurrent(sessionLease)) return WriteOutcome.Failed(HLError.Canceled)
+            contract.lastQuickMark = null
             error = notice
             return WriteOutcome.Failed(notice)
         }
+        if (tapped != null) markedId = rowAfterReread(tapped, status)
     }
-    val (outcome, undo) = markIntakeQuickReturningUndo(intakeId, status, now, injectionSite)
+    val (outcome, undo) = markIntakeQuickReturningUndo(markedId, status, now, injectionSite)
     if (!authenticatedEffectIsCurrent(sessionLease)) return WriteOutcome.Failed(HLError.Canceled)
     // Refused, the next tap is a new try.
     if (!outcome.didLand) contract.lastQuickMark = null
@@ -121,9 +132,22 @@ internal suspend fun MedicationsStore.alreadyTakenAfterReread(intakeId: String, 
     val target = derivedTodayIntakes.firstOrNull { it.id == intakeId }?.takeIf { it.status != IntakeStatus.taken } ?: return null
     val fresh = lastFreshTodayIntakesAt
     if (fresh != null && now.timeIntervalSince(fresh) < MedicationsStore.takeRereadAfter) return null
-    load(force = true)
+    // The read goes on, but a server that does not answer must not hold the dose.
+    val reading = Task { load(force = true) }
+    withTimeoutOrNull((MedicationsStore.doseConfirmationHoldCap * 1000).toLong()) { reading.join() }
     val taken = MedicationsStore.takenSibling(of = target, `in` = derivedTodayIntakes) ?: return null
     return MedicationAlreadyTaken(takenAt = taken.takenAt, source = taken.takenVia).notice
+}
+
+/**
+ * The list that was read again may have the dose under another row, or not at
+ * all. The person tapped a slot, so a take goes to that slot. Without a row
+ * there is nothing left to skip, and [markRealIntake] says so.
+ */
+private fun MedicationsStore.rowAfterReread(tapped: MedicationIntake, status: IntakeStatus): String {
+    if (derivedTodayIntakes.any { it.id == tapped.id }) return tapped.id
+    val moved = derivedTodayIntakes.firstOrNull { it.isDose(of = tapped.medicationId, at = tapped.slot) }
+    return moved?.id ?: if (status == IntakeStatus.taken) MedicationIntake.synthesizedPlaceholderID(tapped.medicationId, tapped.slot) else tapped.id
 }
 
 internal fun MedicationsStore.Companion.takenSibling(of: MedicationIntake, `in`: List<MedicationIntake>): MedicationIntake? =

@@ -38,6 +38,7 @@ import dev.healthlog.android.stores.measurementsStore
 import dev.healthlog.android.stores.refreshDoseStateIfStale
 import dev.healthlog.android.stores.resetMetricStatesForRefresh
 import dev.healthlog.android.stores.sessionEndingSoon
+import dev.healthlog.android.util.HLError
 import dev.healthlog.android.util.HlFreshTask
 import dev.healthlog.android.util.LoadFreshness
 import dev.healthlog.android.util.Task
@@ -65,6 +66,8 @@ fun DashboardScreen(
     val scrollState = rememberScrollState()
     val tileStateFreshness = remember { LoadFreshness() }
     var showsIntakes by rememberSaveable { mutableStateOf(false) }
+    /** Nowhere else on this page would it be said that the dose of a tap was not recorded. */
+    var doseRefusal by remember { mutableStateOf<HLError?>(null) }
     var sessionEndsAt by remember { mutableStateOf<Instant?>(null) }
     val openDetail = { kind: MetricKind -> openDetail(kind, container) }
 
@@ -92,7 +95,8 @@ fun DashboardScreen(
     OnChange(area.dashboardLayoutStore.layout) { _, _ -> Task { refreshTileStates(container) } }
 
     HLNavigationPage(onBack = null, modifier = modifier) {
-        HlErrorBannerOverlay(store.error, retry = {
+        HlErrorBannerOverlay(doseRefusal ?: store.error, retry = {
+            doseRefusal = null
             Task {
                 store.refresh(force = true)
                 refreshTileStates(container)
@@ -105,7 +109,7 @@ fun DashboardScreen(
                     MfaEnrollmentGraceCard(container.mfaEnrollmentGateStore, container.configuredServer.baseURL, container.defaults)
                     SessionEndingNoticeCard(sessionEndsAt, container.defaults) { container.authStore.logout() }
                     UnsentEntriesNoticeCard(container.outbox, onOpen = doors.openServerSync)
-                    TodayTopHost(container, doors, onShowIntakes = { showsIntakes = true })
+                    TodayTopHost(container, doors, onShowIntakes = { showsIntakes = true }, onDoseRefused = { doseRefusal = it })
                     // Only when the watch has reported some.
                     rhythmEventsSummary(area.rhythmEventsStore)?.let { RhythmEventsTile(it, onOpen = doors.openRhythmEvents) }
                     StoredValuesLine(store, isOnline = container.backendAvailability.isOnline)

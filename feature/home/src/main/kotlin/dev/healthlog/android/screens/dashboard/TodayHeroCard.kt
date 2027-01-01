@@ -47,6 +47,7 @@ import dev.healthlog.android.stores.markIntakeQuickUndoable
 import dev.healthlog.android.stores.snoozeToDo
 import dev.healthlog.android.stores.todayState
 import dev.healthlog.android.util.HLClock
+import dev.healthlog.android.util.HLError
 import dev.healthlog.android.util.Task
 import dev.healthlog.android.util.localized
 import dev.healthlog.android.util.rounded
@@ -58,7 +59,14 @@ import dev.healthlog.android.util.rounded
  * cards stand in this place. Nothing here is worked out on the phone.
  */
 @Composable
-fun TodayHeroHost(container: AppContainer, doors: DashboardDoors, onShowIntakes: () -> Unit, modifier: Modifier = Modifier) {
+fun TodayHeroHost(
+    container: AppContainer,
+    doors: DashboardDoors,
+    onShowIntakes: () -> Unit,
+    modifier: Modifier = Modifier,
+    /** Why the dose taken from a card was not recorded, null with every new try. */
+    onDoseRefused: (HLError?) -> Unit = {},
+) {
     val store = container.overview.dailyDigestStore
     when (TodayFirstRead.of(store, isOnline = container.backendAvailability.isOnline)) {
         // On its way, or about to start: the outline from the first frame on.
@@ -124,7 +132,7 @@ fun TodayHeroHost(container: AppContainer, doors: DashboardDoors, onShowIntakes:
                                 is TodayToDoTap.Perform -> perform(tap.action, TodayMorningPresentation.railKind(command.entry))
                             }
                             is TodayToDoCommand.Main -> when (val main = command.main) {
-                                TodayToDoMain.TakeNextDose -> takeNextDose(medications, onShowIntakes)
+                                TodayToDoMain.TakeNextDose -> takeNextDose(medications, onShowIntakes, onDoseRefused)
                                 is TodayToDoMain.Perform -> perform(main.action, TodayMorningPresentation.railKind(command.entry))
                                 is TodayToDoMain.Hide -> Task { store.dismiss(main.itemKey) }
                             }
@@ -139,9 +147,10 @@ fun TodayHeroHost(container: AppContainer, doors: DashboardDoors, onShowIntakes:
 }
 
 /** The dose the line names is taken the way every other is, with its undo. Where that takes more than a step the sheet opens. */
-private fun takeNextDose(store: MedicationsStore, onShowIntakes: () -> Unit) {
+private fun takeNextDose(store: MedicationsStore, onShowIntakes: () -> Unit, onRefused: (HLError?) -> Unit) {
     val dose = store.nextTakeableDose() ?: return onShowIntakes()
-    Task { store.markIntakeQuickUndoable(dose.id, IntakeStatus.taken) }
+    onRefused(null)
+    Task { onRefused((store.markIntakeQuickUndoable(dose.id, IntakeStatus.taken) as? MedicationsStore.WriteOutcome.Failed)?.error) }
 }
 
 /** What stands at the top of the page until its two reads are here. */

@@ -29,7 +29,7 @@ import dev.healthlog.android.util.Task
 class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        requestedOrientation = OrientationPolicy.mask(OrientationPolicy.isPad(resources.configuration))
+        requestedOrientation = OrientationPolicy.mask(OrientationPolicy.isPad(this))
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) setRecentsScreenshotEnabled(false)
         DeviceLocale.uses24HourClock = hourSwitch()
         val app = application as HealthLogApplication
@@ -91,7 +91,7 @@ class MainActivity : ComponentActivity() {
         // A foldable that opens or closes. A chart on the whole screen keeps its freedom until it goes.
         val upright = OrientationPolicy.mask(isPad = false)
         val free = OrientationPolicy.mask(isPad = true)
-        if (requestedOrientation == upright || requestedOrientation == free) requestedOrientation = OrientationPolicy.mask(OrientationPolicy.isPad(newConfig))
+        if (requestedOrientation == upright || requestedOrientation == free) requestedOrientation = OrientationPolicy.mask(OrientationPolicy.isPad(this))
         DeviceLocale.uses24HourClock = hourSwitch()
     }
 

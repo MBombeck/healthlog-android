@@ -186,7 +186,17 @@ class DoseSafetyTest {
     private class End(val before: (RecordedRequest) -> Boolean = { false }, val after: (RecordedRequest) -> Boolean = { false }) {
         val reached = CountDownLatch(1)
         private val over = CountDownLatch(1)
-        fun hold(): Answer {
+
+        /** What the phone has on its disk, asked while the request is on its way. */
+        var onDisk: suspend () -> List<OutboxKind> = { emptyList() }
+
+        /** The request the process ended at, with what lay on the disk by then. */
+        @Volatile
+        var held = ""
+        var stored = emptyList<OutboxKind>()
+        fun hold(request: RecordedRequest): Answer {
+            stored = runBlocking { onDisk() }
+            held = "${request.method} ${request.url.encodedPath}"
             reached.countDown()
             over.await()
             return Answer.lost
@@ -198,8 +208,8 @@ class DoseSafetyTest {
     private var end: End? = null
 
     private fun answer(request: RecordedRequest): Answer {
-        end?.let { if (it.before(request)) return it.hold() }
-        return reply(request).also { _ -> end?.let { if (it.after(request)) return it.hold() } }
+        end?.let { if (it.before(request)) return it.hold(request) }
+        return reply(request).also { _ -> end?.let { if (it.after(request)) return it.hold(request) } }
     }
 
     private fun reply(request: RecordedRequest): Answer {
@@ -1336,6 +1346,35 @@ class DoseSafetyTest {
         assertEquals(2, doses.live.size)
     }
 
+    /** The sheet sends each tap, and a queue outlives the process: the server tells two taps from two doses. */
+    @Test
+    fun `two taps without a slot that waited are one dose within a minute, and nothing is left over`() = onMain {
+        for (way in listOf("a card", "the sheet", "a card and the sheet")) for (apart in listOf(0L, 20L, 59L, 60L, 1800L)) for (hours in listOf(0L, 13L)) {
+            val what = "$way, $apart s apart, $hours hours without a connection"
+            now = start
+            begin(slots = emptyList())
+            val phone = Phone().open()
+            suspend fun card() = phone.store.markIntakeQuickUndoable(MedicationIntake.synthesizedPlaceholderID("med-1", now), IntakeStatus.taken, now)
+            suspend fun sheet() = phone.store.logIntakeFree("med-1", takenAt = now, skipped = false)
+            isDown = true
+            if (way == "the sheet") sheet() else card()
+            now = now.plusSeconds(apart)
+            if (way == "a card") card() else sheet()
+            val waiting = phone.waiting().size
+            assertEquals("$what: a card knows its own double tap", if (way == "a card" && apart < 60) 1 else 2, waiting)
+            isDown = false
+            // After a night the phone looks at the history before it sends.
+            now = now.plusSeconds(hours * 3600)
+            phone.sendWhatWaits()
+            assertEquals(what, if (apart < 60) 1 else 2, doses.live.size)
+            assertEquals("$what: nothing waits", emptyList<OutboxKind>(), phone.waiting())
+            assertEquals("$what: nothing failed", emptyList<OutboxDiscardNotice>(), phone.givenUp)
+            assertEquals("$what: told once", waiting - doses.live.size, phone.told.size)
+            phone.settle()
+            if (hours == 0L) assertEquals("$what: the page shows them", doses.live.size, phone.store.todayIntakes.count { it.status == IntakeStatus.taken })
+        }
+    }
+
     @Test
     fun `an answer that is lost does not make a second dose`() = onMain {
         for ((name, way) in takes) {
@@ -1398,6 +1437,70 @@ class DoseSafetyTest {
             // A card shows it by itself. After the form, and for a dose without a row, the page reads the list again.
             if (name != "a card" && name != "a mark without an undo") phone.store.load(force = true)
             assertEquals(what, "taken $now", phone.shows(evening))
+        }
+    }
+
+    /** The page knows of the skip, as after one tapped here. Up to an hour ahead the dose names its time, further ahead it pins it. */
+    @Test
+    fun `a skip the page shows makes no extra dose of an early one`() = onMain {
+        for (replaces in listOf(false, true)) for (ahead in listOf(30L, 180L)) for (here in listOf(true, false)) for ((name, way) in pinned) {
+            val what = "$name, $ahead minutes ahead, skipped ${if (here) "here" else "elsewhere"}, replaced by the server $replaces"
+            begin()
+            doses.replacesSkips = replaces
+            val phone = Phone().open()
+            now = evening.minus(Duration.ofMinutes(ahead + 1))
+            if (here) assertNull(what, phone.run { checkNotNull(skips["a card"])(evening) }) else doses.skippedElsewhere(evening)
+            phone.store.load(force = true)
+            assertEquals(what, "skipped", phone.shows(evening))
+            now = now.plusSeconds(60)
+            assertNull(what, phone.way(evening))
+            assertEquals(what, listOf(evening to now), doses.live.filter { it.takenAt != null }.map { it.scheduledFor to it.takenAt })
+            assertEquals(what, emptyList<OutboxKind>(), phone.waiting())
+            phone.store.load(force = true)
+            assertEquals(what, "taken $now", phone.shows(evening))
+        }
+    }
+
+    /** What waits is an extra dose. The evening is still to come, on the page and for its reminder, which both go by the notes of the phone. */
+    @Test
+    fun `far ahead and without a connection the evening stays open, also after a restart`() = onMain {
+        val far = pinned - "the form" + through("the form") { said { store.logIntakeFree("med-1", takenAt = now, skipped = false, extraDose = true) } }
+        for ((name, way) in far) {
+            begin()
+            val phone = Phone().open()
+            val taken = now
+            isDown = true
+            assertNull(name, phone.way(evening))
+            assertEquals("$name: it waits", 1, phone.waiting().size)
+            assertEquals(name, "pending", phone.shows(evening))
+            assertFalse(name, phone.store.knownDoses().any { it.isSameSlot("med-1", evening) })
+            isDown = false
+            val next = phone.nextStart()
+            assertEquals("$name, after a restart", "pending", next.shows(evening))
+            assertFalse("$name, after a restart", next.store.knownDoses().any { it.isSameSlot("med-1", evening) })
+            next.sendWhatWaits()
+            assertFalse(name, checkNotNull(doses.at(evening)).holdsTake)
+            assertEquals(name, taken, doses.live.single { it.takenAt != null }.takenAt)
+            assertEquals("$name, sent", "pending", next.shows(evening))
+        }
+    }
+
+    /** Somebody corrected the dose, so it stays. The list is not read again here: what it shows is what the phone knows by itself. */
+    @Test
+    fun `a refused undo of an early dose leaves the evening in the list`() = onMain {
+        for ((ahead, shown) in listOf(8L to "pending", 3L to "taken")) for (name in listOf("a card", "a card for a dose without a row")) {
+            begin()
+            val phone = Phone().open()
+            now = evening.minus(Duration.ofHours(ahead))
+            assertNull(name, takes.getValue(name)(phone, evening))
+            phone.settle()
+            doses.changedElsewhere(doses.live.single { it.takenAt != null }.id, takenAt = now.minusSeconds(300))
+            instead = { if (it.method == "GET" && it.url.encodedPath != "/api/medications/med-1/intake") Answer(503) else null }
+            phone.undo.performUndo()
+            assertEquals("$name, $ahead h ahead: nothing waits", emptyList<OutboxKind>(), phone.waiting())
+            assertEquals("$name, $ahead h ahead", shown, phone.shows(evening).substringBefore(' '))
+            if (name == "a card") assertEquals("$ahead h ahead: once", 1, phone.store.todayIntakes.count { it.scheduledAt == evening })
+            assertEquals("$name, $ahead h ahead: refused", 1, doses.live.count { it.takenAt != null })
         }
     }
 
@@ -1471,21 +1574,26 @@ class DoseSafetyTest {
     fun `a tap is on the disk before anything else, and goes out once after the app has ended`() = onMain {
         val asks = { it: RecordedRequest -> it.method == "GET" && it.url.encodedPath == "/api/medications/med-1/intake" }
         val sends = { it: RecordedRequest -> it.method == "POST" }
-        val old = mapOf("before the first answer" to { End(before = { true }) }, "before the look" to { End(before = asks) }, "during the look" to { End(after = asks) }, "before the send" to { End(before = sends) }, "without the answer" to { End(after = sends) })
+        // The look and the send are all a tap asks of the server. The page may still ask for the figures of its cards.
+        val ofTheTap = { it: RecordedRequest -> asks(it) || it.method != "GET" }
+        val old = mapOf("before the first answer" to { End(before = ofTheTap) }, "before the look" to { End(before = asks) }, "during the look" to { End(after = asks) }, "before the send" to { End(before = sends) }, "without the answer" to { End(after = sends) })
         for ((features, ends) in listOf(emptySet<String>() to old, DoseServer.ALL to old - "before the look" - "during the look")) for (name in tapped) for ((moment, make) in ends) {
             val what = "$name, $moment, server of today ${features.isNotEmpty()}"
             now = start
             begin(features = features)
             times = listOf("08:00", "12:00", "20:00")
             val phone = Phone().open()
+            // What the page still asks for is none of the tap.
+            phone.settle()
             // The list on the page is old.
             now = now.plusSeconds(600)
             val tap = now
             val here = make()
+            here.onDisk = { phone.waiting() }
             end = here
             val job = launch { runCatching { takes.getValue(name)(phone, morning) } }
             assertTrue("$what: never got there", withContext(Dispatchers.IO) { here.reached.await(10, TimeUnit.SECONDS) })
-            assertEquals("$what: stored", 1, phone.waiting().size)
+            assertEquals("$what: stored before ${here.held}", 1, here.stored.size)
             end = null
 
             now = now.plusSeconds(300)
@@ -1499,8 +1607,9 @@ class DoseSafetyTest {
             if (features.isNotEmpty()) assertEquals("$what: when it was tapped", tap, dose.takenAt)
             assertEquals(what, emptyList<OutboxKind>(), next.waiting())
             assertEquals(what, emptyList<OutboxDiscardNotice>(), next.givenUp)
-            here.letGo()
+            // First the app is gone. Let go before that, its client sends the dose once more, and the next case finds it on its server.
             job.cancelAndJoin()
+            here.letGo()
         }
     }
 
@@ -1522,8 +1631,8 @@ class DoseSafetyTest {
         val kept = next.world.outbox.deadLetteredOperations().single()
         assertEquals(OutboxKind.takeMedication, kept.kind)
         assertTrue("with a reason", !kept.lastError.isNullOrBlank())
-        here.letGo()
         job.cancelAndJoin()
+        here.letGo()
     }
 
     /** "Take all": the last dose does not wait for the answer to the first. */

@@ -31,21 +31,21 @@
 16 734 370 651	id=dashboard.tiles role=other
 16 734 179 153	id=dashboard.tile.bloodPressure role=button label=Blood pressure: 128/82 mmHg. Trend stable. actionable=True
 207 734 179 153	id=dashboard.tile.weight role=button label=Weight: 78.4 kg. Trend falling, a good direction for you. actionable=True
-16 899 179 154	id=dashboard.tile.pulse role=button label=Pulse: 64 bpm. Trend stable. actionable=True
-207 899 179 154	id=dashboard.tile.sleep role=button label=Sleep: 6h 6m Trend falling actionable=True
-16 1065 179 154	id=dashboard.tile.steps role=button label=Steps: 4,210 Steps. Trend rising. actionable=True
-207 1065 179 154	id=dashboard.tile.mood role=button label=Mood: 4.0 . Trend rising. actionable=True
-16 1231 179 153	id=dashboard.tile.bodyMassIndex role=button label=Body mass index: 24.2 kg/m². Trend stable. actionable=True
-207 1231 179 153	id=dashboard.tile.bodyFat role=button label=Body fat: 19.4 %. Trend stable. actionable=True
+20 902 179 154	id=dashboard.tile.pulse role=button label=Pulse: 64 bpm. Trend stable. actionable=True
+211 902 179 154	id=dashboard.tile.sleep role=button label=Sleep: 6h 6m Trend falling actionable=True
+20 1068 179 154	id=dashboard.tile.steps role=button label=Steps: 4,210 Steps. Trend rising. actionable=True
+211 1068 179 154	id=dashboard.tile.mood role=button label=Mood: 4.0 . Trend rising. actionable=True
+20 1234 179 153	id=dashboard.tile.bodyMassIndex role=button label=Body mass index: 24.2 kg/m². Trend stable. actionable=True
+211 1234 179 153	id=dashboard.tile.bodyFat role=button label=Body fat: 19.4 %. Trend stable. actionable=True
 16 1401 370 1370	id=dashboard.charts role=other
-16 1401 370 157	id=dashboard.tile.bloodPressure role=button label=Blood pressure: 128/82 mmHg. Trend stable. actionable=True
-16 1573 370 157	id=dashboard.tile.weight role=button label=Weight: 78.4 kg. Trend falling, a good direction for you. actionable=True
-16 1747 370 158	id=dashboard.tile.bodyMassIndex role=button label=Body mass index: 24.2 kg/m². Trend stable. actionable=True
-16 1920 370 155	id=dashboard.tile.pulse role=button label=Pulse: 64 bpm. Trend stable. actionable=True
-16 2091 370 158	id=dashboard.tile.sleep role=button label=Sleep: 6h 6m Trend falling actionable=True
-16 2266 370 159	id=dashboard.tile.steps role=button label=Steps: 4,210 Steps. Trend rising. actionable=True
-16 2440 370 156	id=dashboard.tile.mood role=button label=Mood: 4.0 . Trend rising. actionable=True
-16 2613 370 158	id=dashboard.tile.bodyFat role=button label=Body fat: 19.4 %. Trend stable. actionable=True
+23 1404 370 157	id=dashboard.tile.bloodPressure role=button label=Blood pressure: 128/82 mmHg. Trend stable. actionable=True
+23 1576 370 157	id=dashboard.tile.weight role=button label=Weight: 78.4 kg. Trend falling, a good direction for you. actionable=True
+23 1750 370 158	id=dashboard.tile.bodyMassIndex role=button label=Body mass index: 24.2 kg/m². Trend stable. actionable=True
+23 1923 370 155	id=dashboard.tile.pulse role=button label=Pulse: 64 bpm. Trend stable. actionable=True
+23 2094 370 158	id=dashboard.tile.sleep role=button label=Sleep: 6h 6m Trend falling actionable=True
+23 2269 370 159	id=dashboard.tile.steps role=button label=Steps: 4,210 Steps. Trend rising. actionable=True
+23 2444 370 156	id=dashboard.tile.mood role=button label=Mood: 4.0 . Trend rising. actionable=True
+23 2616 370 158	id=dashboard.tile.bodyFat role=button label=Body fat: 19.4 %. Trend stable. actionable=True
 32 2794 338 44	id=dashboard.quickAction.customize role=button label=Customize dashboard actionable=True
 16 74 80 41	text=Hallo lines=1
 16 117 112 18	text=Monday, Nov 30 lines=1
@@ -66,11 +66,11 @@
 32 482 200 14	text=Seit gestern kommt nichts mehr an. lines=1
 234 515 29 14	text=Later lines=1
 307 515 50 14	text=Connect lines=1
-73 623 25 22	text=78 lines=1
+67 618 37 33	text=78 lines=1
 40 684 91 18	text=Health score lines=1
-189 623 25 22	text=64 lines=1
+182 618 37 33	text=64 lines=1
 178 684 46 18	text=Schlaf lines=1
-304 623 25 22	text=81 lines=1
+298 618 37 33	text=81 lines=1
 295 684 42 18	text=Bereit lines=1
 53 751 118 14	text=Blood pressure lines=1
 32 775 103 33	text=128/82 lines=1
@@ -78,56 +78,56 @@
 245 752 102 14	text=Weight lines=1
 223 776 63 33	text=78.4 lines=1
 223 809 17 18	text=kg lines=1
-54 916 117 14	text=Pulse lines=1
-32 938 37 33	text=64 lines=1
-32 972 31 18	text=bpm lines=1
-243 917 103 14	text=Sleep lines=1
-223 942 45 33	text=6.1 lines=1
-223 975 9 18	text=h lines=1
-50 1083 106 14	text=Steps lines=1
-32 1108 82 33	text=4,210 lines=1
-32 1141 39 18	text=Steps lines=1
-244 1082 103 14	text=Mood lines=1
-223 1106 45 33	text=4.0 lines=1
-223 1139 0 18	lines=1
-49 1249 122 14	text=Body mass index lines=1
-32 1273 63 33	text=24.2 lines=1
-32 1307 41 18	text=kg/m² lines=1
-237 1249 125 14	text=Body fat lines=1
-223 1273 63 33	text=19.4 lines=1
-223 1307 15 18	text=% lines=1
-53 1418 309 14	text=Blood pressure lines=1
-32 1442 103 33	text=128/82 lines=1
-139 1454 45 18	text=mmHg lines=1
-32 1527 4 14	text=  lines=1
-54 1591 293 14	text=Weight lines=1
-32 1615 63 33	text=78.4 lines=1
-99 1627 17 18	text=kg lines=1
-32 1700 4 14	text=  lines=1
-49 1765 313 14	text=Body mass index lines=1
-32 1789 63 33	text=24.2 lines=1
-99 1801 41 18	text=kg/m² lines=1
-32 1874 4 14	text=  lines=1
-54 1937 308 14	text=Pulse lines=1
-32 1960 37 33	text=64 lines=1
-73 1972 31 18	text=bpm lines=1
-32 2045 4 14	text=  lines=1
-52 2110 294 14	text=Sleep lines=1
-32 2134 45 33	text=6.1 lines=1
-81 2146 9 18	text=h lines=1
-32 2219 4 14	text=  lines=1
-50 2284 297 14	text=Steps lines=1
-32 2309 82 33	text=4,210 lines=1
-118 2321 39 18	text=Steps lines=1
-32 2394 4 14	text=  lines=1
-53 2458 294 14	text=Mood lines=1
-32 2481 45 33	text=4.0 lines=1
-81 2493 0 18	lines=1
-32 2566 4 14	text=  lines=1
-46 2631 316 14	text=Body fat lines=1
-32 2655 63 33	text=19.4 lines=1
-99 2667 15 18	text=% lines=1
-32 2740 4 14	text=  lines=1
+56 918 117 14	text=Pulse lines=1
+35 940 37 33	text=64 lines=1
+35 972 31 18	text=bpm lines=1
+246 920 103 14	text=Sleep lines=1
+226 943 45 33	text=6.1 lines=1
+226 975 9 18	text=h lines=1
+52 1086 106 14	text=Steps lines=1
+35 1109 82 33	text=4,210 lines=1
+35 1141 39 18	text=Steps lines=1
+246 1085 103 14	text=Mood lines=1
+226 1107 45 33	text=4.0 lines=1
+226 1139 0 18	lines=1
+51 1252 122 14	text=Body mass index lines=1
+35 1275 63 33	text=24.2 lines=1
+35 1307 41 18	text=kg/m² lines=1
+240 1252 125 14	text=Body fat lines=1
+226 1275 63 33	text=19.4 lines=1
+226 1307 15 18	text=% lines=1
+59 1420 309 14	text=Blood pressure lines=1
+39 1443 103 33	text=128/82 lines=1
+142 1455 45 18	text=mmHg lines=1
+39 1525 4 14	text=  lines=1
+60 1593 293 14	text=Weight lines=1
+39 1616 63 33	text=78.4 lines=1
+103 1628 17 18	text=kg lines=1
+39 1698 4 14	text=  lines=1
+55 1767 313 14	text=Body mass index lines=1
+39 1790 63 33	text=24.2 lines=1
+103 1802 41 18	text=kg/m² lines=1
+39 1872 4 14	text=  lines=1
+60 1939 308 14	text=Pulse lines=1
+39 1961 37 33	text=64 lines=1
+78 1973 31 18	text=bpm lines=1
+39 2043 4 14	text=  lines=1
+58 2112 294 14	text=Sleep lines=1
+39 2136 45 33	text=6.1 lines=1
+86 2147 9 18	text=h lines=1
+39 2217 4 14	text=  lines=1
+56 2286 297 14	text=Steps lines=1
+39 2310 82 33	text=4,210 lines=1
+121 2322 39 18	text=Steps lines=1
+39 2392 4 14	text=  lines=1
+59 2460 294 14	text=Mood lines=1
+39 2482 45 33	text=4.0 lines=1
+86 2494 0 18	lines=1
+39 2564 4 14	text=  lines=1
+52 2633 316 14	text=Body fat lines=1
+39 2656 63 33	text=19.4 lines=1
+103 2668 15 18	text=% lines=1
+39 2738 4 14	text=  lines=1
 70 2807 153 18	text=Customize dashboard lines=1
 # germanLargestFont
 0 0 402 874	id=dashboard.page role=other
@@ -160,23 +160,23 @@
 32 1027 338 72	id=dashboard.scores.sleep role=button label=Schlafscore 64 von 100, mittel actionable=True
 32 1115 338 72	id=dashboard.scores.readiness role=button label=Bereitschaft 81 von 100, gut actionable=True
 16 1219 370 891	id=dashboard.tiles role=other
-16 1219 179 190	id=dashboard.tile.bloodPressure role=button label=Blutdruck: 128/82 mmHg. Trend stabil. actionable=True
-207 1219 179 190	id=dashboard.tile.weight role=button label=Gewicht: 78,4 kg. Trend fallend, gute Richtung für dich. actionable=True
-16 1420 179 190	id=dashboard.tile.pulse role=button label=Puls: 64 bpm. Trend stabil. actionable=True
-207 1420 179 190	id=dashboard.tile.sleep role=button label=Schlaf: 6 Std. 6 Min. Trend fallend actionable=True
-16 1622 179 222	id=dashboard.tile.steps role=button label=Schritte: 4.210 Schritte. Trend steigend. actionable=True
-207 1622 179 222	id=dashboard.tile.mood role=button label=Stimmung: 4,0 . Trend steigend. actionable=True
-16 1856 179 254	id=dashboard.tile.bodyMassIndex role=button label=Body-Mass-Index: 24,2 kg/m². Trend stabil. actionable=True
-207 1856 179 254	id=dashboard.tile.bodyFat role=button label=Körperfett: 19,4 %. Trend stabil. actionable=True
+20 1222 179 190	id=dashboard.tile.bloodPressure role=button label=Blutdruck: 128/82 mmHg. Trend stabil. actionable=True
+211 1222 179 190	id=dashboard.tile.weight role=button label=Gewicht: 78,4 kg. Trend fallend, gute Richtung für dich. actionable=True
+20 1424 179 190	id=dashboard.tile.pulse role=button label=Puls: 64 bpm. Trend stabil. actionable=True
+211 1424 179 190	id=dashboard.tile.sleep role=button label=Schlaf: 6 Std. 6 Min. Trend fallend actionable=True
+20 1626 179 222	id=dashboard.tile.steps role=button label=Schritte: 4.210 Schritte. Trend steigend. actionable=True
+211 1626 179 222	id=dashboard.tile.mood role=button label=Stimmung: 4,0 . Trend steigend. actionable=True
+20 1861 179 254	id=dashboard.tile.bodyMassIndex role=button label=Body-Mass-Index: 24,2 kg/m². Trend stabil. actionable=True
+211 1861 179 254	id=dashboard.tile.bodyFat role=button label=Körperfett: 19,4 %. Trend stabil. actionable=True
 16 2125 370 1659	id=dashboard.charts role=other
-16 2125 370 193	id=dashboard.tile.bloodPressure role=button label=Blutdruck: 128/82 mmHg. Trend stabil. actionable=True
-16 2335 370 193	id=dashboard.tile.weight role=button label=Gewicht: 78,4 kg. Trend fallend, gute Richtung für dich. actionable=True
-16 2544 370 193	id=dashboard.tile.bodyMassIndex role=button label=Body-Mass-Index: 24,2 kg/m². Trend stabil. actionable=True
-16 2753 370 193	id=dashboard.tile.pulse role=button label=Puls: 64 bpm. Trend stabil. actionable=True
-16 2963 370 193	id=dashboard.tile.sleep role=button label=Schlaf: 6 Std. 6 Min. Trend fallend actionable=True
-16 3172 370 193	id=dashboard.tile.steps role=button label=Schritte: 4.210 Schritte. Trend steigend. actionable=True
-16 3381 370 193	id=dashboard.tile.mood role=button label=Stimmung: 4,0 . Trend steigend. actionable=True
-16 3591 370 193	id=dashboard.tile.bodyFat role=button label=Körperfett: 19,4 %. Trend stabil. actionable=True
+23 2129 370 193	id=dashboard.tile.bloodPressure role=button label=Blutdruck: 128/82 mmHg. Trend stabil. actionable=True
+23 2338 370 193	id=dashboard.tile.weight role=button label=Gewicht: 78,4 kg. Trend fallend, gute Richtung für dich. actionable=True
+23 2548 370 193	id=dashboard.tile.bodyMassIndex role=button label=Body-Mass-Index: 24,2 kg/m². Trend stabil. actionable=True
+23 2757 370 193	id=dashboard.tile.pulse role=button label=Puls: 64 bpm. Trend stabil. actionable=True
+23 2966 370 193	id=dashboard.tile.sleep role=button label=Schlaf: 6 Std. 6 Min. Trend fallend actionable=True
+23 3176 370 193	id=dashboard.tile.steps role=button label=Schritte: 4.210 Schritte. Trend steigend. actionable=True
+23 3385 370 193	id=dashboard.tile.mood role=button label=Stimmung: 4,0 . Trend steigend. actionable=True
+23 3594 370 193	id=dashboard.tile.bodyFat role=button label=Körperfett: 19,4 %. Trend stabil. actionable=True
 32 3808 338 65	id=dashboard.quickAction.customize role=button label=Dashboard anpassen actionable=True
 16 74 97 50	text=Hallo lines=1
 16 126 197 32	text=Montag, 30. Nov. lines=1
@@ -203,62 +203,62 @@
 120 1047 76 32	text=Schlaf lines=1
 49 1133 39 35	text=81 lines=1
 120 1135 70 32	text=Bereit lines=1
-60 1235 111 28	text=Blutdruck lines=1
-32 1271 137 44	text=128/82 lines=1
-32 1315 78 32	text=mmHg lines=1
-252 1235 95 28	text=Gewicht lines=1
-223 1271 84 44	text=78,4 lines=1
-223 1315 29 32	text=kg lines=1
-61 1436 110 28	text=Puls lines=1
-32 1473 49 44	text=64 lines=1
-32 1517 52 32	text=bpm lines=1
-250 1436 96 28	text=Schlaf lines=1
-223 1473 60 44	text=6,1 lines=1
-223 1517 15 32	text=h lines=1
-55 1638 100 28	text=Schritte lines=1
-32 1674 108 44	text=4.210 lines=1
-32 1719 90 32	text=Schritte lines=1
-251 1638 96 24	text=Stimmung lines=1
-223 1670 60 44	text=4,0 lines=1
-223 1715 0 32	lines=1
-55 1872 116 92	text=Body-Mass-Index lines=3
-32 1971 84 44	text=24,2 lines=1
-32 2016 70 32	text=kg/m² lines=1
-242 1872 120 28	text=Körperfett lines=1
-223 1908 84 44	text=19,4 lines=1
-223 1952 23 32	text=% lines=1
-60 2141 302 28	text=Blutdruck lines=1
-32 2178 137 44	text=128/82 lines=1
-173 2187 78 32	text=mmHg lines=1
-32 2274 6 29	text=  lines=1
-61 2351 286 28	text=Gewicht lines=1
-32 2387 84 44	text=78,4 lines=1
-120 2397 29 32	text=kg lines=1
-32 2483 6 29	text=  lines=1
-55 2560 307 28	text=Body-Mass-Index lines=1
-32 2596 84 44	text=24,2 lines=1
-120 2606 70 32	text=kg/m² lines=1
-32 2693 6 29	text=  lines=1
-61 2769 301 28	text=Puls lines=1
-32 2806 49 44	text=64 lines=1
-85 2815 52 32	text=bpm lines=1
-32 2902 6 29	text=  lines=1
-59 2979 287 28	text=Schlaf lines=1
-32 3015 60 44	text=6,1 lines=1
-96 3025 15 32	text=h lines=1
-32 3111 6 29	text=  lines=1
-55 3188 291 28	text=Schritte lines=1
-32 3224 108 44	text=4.210 lines=1
-144 3234 90 32	text=Schritte lines=1
-32 3321 6 29	text=  lines=1
-60 3397 287 28	text=Stimmung lines=1
-32 3434 60 44	text=4,0 lines=1
-96 3443 0 32	lines=1
-32 3530 6 29	text=  lines=1
-51 3607 311 28	text=Körperfett lines=1
-32 3643 84 44	text=19,4 lines=1
-120 3653 23 32	text=% lines=1
-32 3739 6 29	text=  lines=1
+62 1238 111 28	text=Blutdruck lines=1
+35 1273 137 44	text=128/82 lines=1
+35 1315 78 32	text=mmHg lines=1
+254 1238 95 28	text=Gewicht lines=1
+226 1273 84 44	text=78,4 lines=1
+226 1315 29 32	text=kg lines=1
+63 1440 110 28	text=Puls lines=1
+35 1474 49 44	text=64 lines=1
+35 1517 52 32	text=bpm lines=1
+252 1440 96 28	text=Schlaf lines=1
+226 1474 60 44	text=6,1 lines=1
+226 1517 15 32	text=h lines=1
+57 1642 100 28	text=Schritte lines=1
+35 1677 108 44	text=4.210 lines=1
+35 1719 90 32	text=Schritte lines=1
+252 1642 96 24	text=Stimmung lines=1
+226 1673 60 44	text=4,0 lines=1
+226 1715 0 32	lines=1
+57 1876 116 92	text=Body-Mass-Index lines=3
+35 1972 84 44	text=24,2 lines=1
+35 2014 70 32	text=kg/m² lines=1
+244 1876 120 28	text=Körperfett lines=1
+226 1911 84 44	text=19,4 lines=1
+226 1954 23 32	text=% lines=1
+66 2145 302 28	text=Blutdruck lines=1
+39 2179 137 44	text=128/82 lines=1
+174 2189 78 32	text=mmHg lines=1
+39 2272 6 29	text=  lines=1
+67 2354 286 28	text=Gewicht lines=1
+39 2389 84 44	text=78,4 lines=1
+123 2398 29 32	text=kg lines=1
+39 2481 6 29	text=  lines=1
+60 2563 307 28	text=Body-Mass-Index lines=1
+39 2598 84 44	text=24,2 lines=1
+123 2607 70 32	text=kg/m² lines=1
+39 2691 6 29	text=  lines=1
+67 2773 301 28	text=Puls lines=1
+39 2807 49 44	text=64 lines=1
+90 2817 52 32	text=bpm lines=1
+39 2900 6 29	text=  lines=1
+65 2982 287 28	text=Schlaf lines=1
+39 3017 60 44	text=6,1 lines=1
+100 3026 15 32	text=h lines=1
+39 3109 6 29	text=  lines=1
+61 3191 291 28	text=Schritte lines=1
+39 3226 108 44	text=4.210 lines=1
+147 3235 90 32	text=Schritte lines=1
+39 3319 6 29	text=  lines=1
+65 3401 287 28	text=Stimmung lines=1
+39 3435 60 44	text=4,0 lines=1
+100 3445 0 32	lines=1
+39 3528 6 29	text=  lines=1
+57 3610 311 28	text=Körperfett lines=1
+39 3645 84 44	text=19,4 lines=1
+123 3654 23 32	text=% lines=1
+39 3737 6 29	text=  lines=1
 32 3840 252 32	text=Dashboard anpassen lines=1
 # germanLight
 0 0 402 874	id=dashboard.page role=other
@@ -293,21 +293,21 @@
 16 734 370 651	id=dashboard.tiles role=other
 16 734 179 153	id=dashboard.tile.bloodPressure role=button label=Blutdruck: 128/82 mmHg. Trend stabil. actionable=True
 207 734 179 153	id=dashboard.tile.weight role=button label=Gewicht: 78,4 kg. Trend fallend, gute Richtung für dich. actionable=True
-16 899 179 154	id=dashboard.tile.pulse role=button label=Puls: 64 bpm. Trend stabil. actionable=True
-207 899 179 154	id=dashboard.tile.sleep role=button label=Schlaf: 6 Std. 6 Min. Trend fallend actionable=True
-16 1065 179 154	id=dashboard.tile.steps role=button label=Schritte: 4.210 Schritte. Trend steigend. actionable=True
-207 1065 179 154	id=dashboard.tile.mood role=button label=Stimmung: 4,0 . Trend steigend. actionable=True
-16 1231 179 153	id=dashboard.tile.bodyMassIndex role=button label=Body-Mass-Index: 24,2 kg/m². Trend stabil. actionable=True
-207 1231 179 153	id=dashboard.tile.bodyFat role=button label=Körperfett: 19,4 %. Trend stabil. actionable=True
+20 902 179 154	id=dashboard.tile.pulse role=button label=Puls: 64 bpm. Trend stabil. actionable=True
+211 902 179 154	id=dashboard.tile.sleep role=button label=Schlaf: 6 Std. 6 Min. Trend fallend actionable=True
+20 1068 179 154	id=dashboard.tile.steps role=button label=Schritte: 4.210 Schritte. Trend steigend. actionable=True
+211 1068 179 154	id=dashboard.tile.mood role=button label=Stimmung: 4,0 . Trend steigend. actionable=True
+20 1234 179 153	id=dashboard.tile.bodyMassIndex role=button label=Body-Mass-Index: 24,2 kg/m². Trend stabil. actionable=True
+211 1234 179 153	id=dashboard.tile.bodyFat role=button label=Körperfett: 19,4 %. Trend stabil. actionable=True
 16 1401 370 1370	id=dashboard.charts role=other
-16 1401 370 157	id=dashboard.tile.bloodPressure role=button label=Blutdruck: 128/82 mmHg. Trend stabil. actionable=True
-16 1573 370 157	id=dashboard.tile.weight role=button label=Gewicht: 78,4 kg. Trend fallend, gute Richtung für dich. actionable=True
-16 1747 370 158	id=dashboard.tile.bodyMassIndex role=button label=Body-Mass-Index: 24,2 kg/m². Trend stabil. actionable=True
-16 1920 370 155	id=dashboard.tile.pulse role=button label=Puls: 64 bpm. Trend stabil. actionable=True
-16 2091 370 158	id=dashboard.tile.sleep role=button label=Schlaf: 6 Std. 6 Min. Trend fallend actionable=True
-16 2266 370 159	id=dashboard.tile.steps role=button label=Schritte: 4.210 Schritte. Trend steigend. actionable=True
-16 2440 370 156	id=dashboard.tile.mood role=button label=Stimmung: 4,0 . Trend steigend. actionable=True
-16 2613 370 158	id=dashboard.tile.bodyFat role=button label=Körperfett: 19,4 %. Trend stabil. actionable=True
+23 1404 370 157	id=dashboard.tile.bloodPressure role=button label=Blutdruck: 128/82 mmHg. Trend stabil. actionable=True
+23 1576 370 157	id=dashboard.tile.weight role=button label=Gewicht: 78,4 kg. Trend fallend, gute Richtung für dich. actionable=True
+23 1750 370 158	id=dashboard.tile.bodyMassIndex role=button label=Body-Mass-Index: 24,2 kg/m². Trend stabil. actionable=True
+23 1923 370 155	id=dashboard.tile.pulse role=button label=Puls: 64 bpm. Trend stabil. actionable=True
+23 2094 370 158	id=dashboard.tile.sleep role=button label=Schlaf: 6 Std. 6 Min. Trend fallend actionable=True
+23 2269 370 159	id=dashboard.tile.steps role=button label=Schritte: 4.210 Schritte. Trend steigend. actionable=True
+23 2444 370 156	id=dashboard.tile.mood role=button label=Stimmung: 4,0 . Trend steigend. actionable=True
+23 2616 370 158	id=dashboard.tile.bodyFat role=button label=Körperfett: 19,4 %. Trend stabil. actionable=True
 32 2794 338 44	id=dashboard.quickAction.customize role=button label=Dashboard anpassen actionable=True
 16 74 80 41	text=Hallo lines=1
 16 117 117 18	text=Montag, 30. Nov. lines=1
@@ -328,11 +328,11 @@
 32 482 200 14	text=Seit gestern kommt nichts mehr an. lines=1
 230 515 37 14	text=Später lines=1
 302 515 61 14	text=Verbinden lines=1
-73 623 25 22	text=78 lines=1
+67 618 37 33	text=78 lines=1
 33 684 105 15	text=Gesundheitsscore lines=1
-189 623 25 22	text=64 lines=1
+182 618 37 33	text=64 lines=1
 178 684 46 18	text=Schlaf lines=1
-304 623 25 22	text=81 lines=1
+298 618 37 33	text=81 lines=1
 295 684 42 18	text=Bereit lines=1
 53 751 118 14	text=Blutdruck lines=1
 32 775 103 33	text=128/82 lines=1
@@ -340,56 +340,56 @@
 245 752 102 14	text=Gewicht lines=1
 223 776 63 33	text=78,4 lines=1
 223 809 17 18	text=kg lines=1
-54 916 117 14	text=Puls lines=1
-32 938 37 33	text=64 lines=1
-32 972 31 18	text=bpm lines=1
-243 917 103 14	text=Schlaf lines=1
-223 942 45 33	text=6,1 lines=1
-223 975 9 18	text=h lines=1
-50 1083 106 14	text=Schritte lines=1
-32 1108 82 33	text=4.210 lines=1
-32 1141 53 18	text=Schritte lines=1
-244 1082 103 14	text=Stimmung lines=1
-223 1106 45 33	text=4,0 lines=1
-223 1139 0 18	lines=1
-49 1249 122 14	text=Body-Mass-Index lines=1
-32 1273 63 33	text=24,2 lines=1
-32 1307 41 18	text=kg/m² lines=1
-237 1249 125 14	text=Körperfett lines=1
-223 1273 63 33	text=19,4 lines=1
-223 1307 15 18	text=% lines=1
-53 1418 309 14	text=Blutdruck lines=1
-32 1442 103 33	text=128/82 lines=1
-139 1454 45 18	text=mmHg lines=1
-32 1527 4 14	text=  lines=1
-54 1591 293 14	text=Gewicht lines=1
-32 1615 63 33	text=78,4 lines=1
-99 1627 17 18	text=kg lines=1
-32 1700 4 14	text=  lines=1
-49 1765 313 14	text=Body-Mass-Index lines=1
-32 1789 63 33	text=24,2 lines=1
-99 1801 41 18	text=kg/m² lines=1
-32 1874 4 14	text=  lines=1
-54 1937 308 14	text=Puls lines=1
-32 1960 37 33	text=64 lines=1
-73 1972 31 18	text=bpm lines=1
-32 2045 4 14	text=  lines=1
-52 2110 294 14	text=Schlaf lines=1
-32 2134 45 33	text=6,1 lines=1
-81 2146 9 18	text=h lines=1
-32 2219 4 14	text=  lines=1
-50 2284 297 14	text=Schritte lines=1
-32 2309 82 33	text=4.210 lines=1
-118 2321 53 18	text=Schritte lines=1
-32 2394 4 14	text=  lines=1
-53 2458 294 14	text=Stimmung lines=1
-32 2481 45 33	text=4,0 lines=1
-81 2493 0 18	lines=1
-32 2566 4 14	text=  lines=1
-46 2631 316 14	text=Körperfett lines=1
-32 2655 63 33	text=19,4 lines=1
-99 2667 15 18	text=% lines=1
-32 2740 4 14	text=  lines=1
+56 918 117 14	text=Puls lines=1
+35 940 37 33	text=64 lines=1
+35 972 31 18	text=bpm lines=1
+246 920 103 14	text=Schlaf lines=1
+226 943 45 33	text=6,1 lines=1
+226 975 9 18	text=h lines=1
+52 1086 106 14	text=Schritte lines=1
+35 1109 82 33	text=4.210 lines=1
+35 1141 53 18	text=Schritte lines=1
+246 1085 103 14	text=Stimmung lines=1
+226 1107 45 33	text=4,0 lines=1
+226 1139 0 18	lines=1
+51 1252 122 14	text=Body-Mass-Index lines=1
+35 1275 63 33	text=24,2 lines=1
+35 1307 41 18	text=kg/m² lines=1
+240 1252 125 14	text=Körperfett lines=1
+226 1275 63 33	text=19,4 lines=1
+226 1307 15 18	text=% lines=1
+59 1420 309 14	text=Blutdruck lines=1
+39 1443 103 33	text=128/82 lines=1
+142 1455 45 18	text=mmHg lines=1
+39 1525 4 14	text=  lines=1
+60 1593 293 14	text=Gewicht lines=1
+39 1616 63 33	text=78,4 lines=1
+103 1628 17 18	text=kg lines=1
+39 1698 4 14	text=  lines=1
+55 1767 313 14	text=Body-Mass-Index lines=1
+39 1790 63 33	text=24,2 lines=1
+103 1802 41 18	text=kg/m² lines=1
+39 1872 4 14	text=  lines=1
+60 1939 308 14	text=Puls lines=1
+39 1961 37 33	text=64 lines=1
+78 1973 31 18	text=bpm lines=1
+39 2043 4 14	text=  lines=1
+58 2112 294 14	text=Schlaf lines=1
+39 2136 45 33	text=6,1 lines=1
+86 2147 9 18	text=h lines=1
+39 2217 4 14	text=  lines=1
+56 2286 297 14	text=Schritte lines=1
+39 2310 82 33	text=4.210 lines=1
+121 2322 53 18	text=Schritte lines=1
+39 2392 4 14	text=  lines=1
+59 2460 294 14	text=Stimmung lines=1
+39 2482 45 33	text=4,0 lines=1
+86 2494 0 18	lines=1
+39 2564 4 14	text=  lines=1
+52 2633 316 14	text=Körperfett lines=1
+39 2656 63 33	text=19,4 lines=1
+103 2668 15 18	text=% lines=1
+39 2738 4 14	text=  lines=1
 70 2807 148 18	text=Dashboard anpassen lines=1
 # koreanLight
 0 0 402 874	id=dashboard.page role=other
@@ -424,21 +424,21 @@
 16 742 370 655	id=dashboard.tiles role=other
 16 742 179 153	id=dashboard.tile.bloodPressure role=button label=혈압: 128/82 mmHg. 추이 유지. actionable=True
 207 742 179 153	id=dashboard.tile.weight role=button label=체중: 78.4 kg. 추이 하락, 나에게 좋은 방향. actionable=True
-16 907 179 154	id=dashboard.tile.pulse role=button label=맥박: 64 bpm. 추이 유지. actionable=True
-207 907 179 154	id=dashboard.tile.sleep role=button label=수면: 6시간 6분 추이 하락 actionable=True
-16 1073 179 158	id=dashboard.tile.steps role=button label=걸음 수: 4,210 걸음 수. 추이 상승. actionable=True
-207 1073 179 158	id=dashboard.tile.mood role=button label=기분: 4.0 . 추이 상승. actionable=True
-16 1244 179 153	id=dashboard.tile.bodyMassIndex role=button label=체질량지수: 24.2 kg/m². 추이 유지. actionable=True
-207 1244 179 153	id=dashboard.tile.bodyFat role=button label=체지방: 19.4 %. 추이 유지. actionable=True
+20 910 179 154	id=dashboard.tile.pulse role=button label=맥박: 64 bpm. 추이 유지. actionable=True
+211 910 179 154	id=dashboard.tile.sleep role=button label=수면: 6시간 6분 추이 하락 actionable=True
+20 1076 179 158	id=dashboard.tile.steps role=button label=걸음 수: 4,210 걸음 수. 추이 상승. actionable=True
+211 1076 179 158	id=dashboard.tile.mood role=button label=기분: 4.0 . 추이 상승. actionable=True
+20 1247 179 153	id=dashboard.tile.bodyMassIndex role=button label=체질량지수: 24.2 kg/m². 추이 유지. actionable=True
+211 1247 179 153	id=dashboard.tile.bodyFat role=button label=체지방: 19.4 %. 추이 유지. actionable=True
 16 1413 370 1373	id=dashboard.charts role=other
-16 1413 370 157	id=dashboard.tile.bloodPressure role=button label=혈압: 128/82 mmHg. 추이 유지. actionable=True
-16 1586 370 157	id=dashboard.tile.weight role=button label=체중: 78.4 kg. 추이 하락, 나에게 좋은 방향. actionable=True
-16 1759 370 158	id=dashboard.tile.bodyMassIndex role=button label=체질량지수: 24.2 kg/m². 추이 유지. actionable=True
-16 1933 370 157	id=dashboard.tile.pulse role=button label=맥박: 64 bpm. 추이 유지. actionable=True
-16 2106 370 158	id=dashboard.tile.sleep role=button label=수면: 6시간 6분 추이 하락 actionable=True
-16 2280 370 159	id=dashboard.tile.steps role=button label=걸음 수: 4,210 걸음 수. 추이 상승. actionable=True
-16 2455 370 157	id=dashboard.tile.mood role=button label=기분: 4.0 . 추이 상승. actionable=True
-16 2628 370 158	id=dashboard.tile.bodyFat role=button label=체지방: 19.4 %. 추이 유지. actionable=True
+23 1416 370 157	id=dashboard.tile.bloodPressure role=button label=혈압: 128/82 mmHg. 추이 유지. actionable=True
+23 1589 370 157	id=dashboard.tile.weight role=button label=체중: 78.4 kg. 추이 하락, 나에게 좋은 방향. actionable=True
+23 1762 370 158	id=dashboard.tile.bodyMassIndex role=button label=체질량지수: 24.2 kg/m². 추이 유지. actionable=True
+23 1936 370 157	id=dashboard.tile.pulse role=button label=맥박: 64 bpm. 추이 유지. actionable=True
+23 2109 370 158	id=dashboard.tile.sleep role=button label=수면: 6시간 6분 추이 하락 actionable=True
+23 2284 370 159	id=dashboard.tile.steps role=button label=걸음 수: 4,210 걸음 수. 추이 상승. actionable=True
+23 2458 370 157	id=dashboard.tile.mood role=button label=기분: 4.0 . 추이 상승. actionable=True
+23 2631 370 158	id=dashboard.tile.bodyFat role=button label=체지방: 19.4 %. 추이 유지. actionable=True
 32 2810 338 44	id=dashboard.quickAction.customize role=button label=대시보드 맞춤 설정 actionable=True
 16 74 80 41	text=Hallo lines=1
 16 117 106 22	text=11월 30일 월요일 lines=1
@@ -459,11 +459,11 @@
 32 486 200 14	text=Seit gestern kommt nichts mehr an. lines=1
 231 517 34 18	text=나중에 lines=1
 308 517 49 18	text=다시 연결 lines=1
-73 627 25 22	text=78 lines=1
+67 622 37 33	text=78 lines=1
 56 688 60 22	text=건강 점수 lines=1
-189 627 25 22	text=64 lines=1
+182 622 37 33	text=64 lines=1
 178 688 46 18	text=Schlaf lines=1
-304 627 25 22	text=81 lines=1
+298 622 37 33	text=81 lines=1
 295 688 42 18	text=Bereit lines=1
 53 758 118 17	text=혈압 lines=1
 32 783 103 33	text=128/82 lines=1
@@ -471,54 +471,54 @@
 245 758 102 17	text=체중 lines=1
 223 784 63 33	text=78.4 lines=1
 223 817 17 18	text=kg lines=1
-54 923 117 17	text=맥박 lines=1
-32 949 37 33	text=64 lines=1
-32 982 31 18	text=bpm lines=1
-243 924 103 17	text=수면 lines=1
-223 950 45 33	text=6.1 lines=1
-223 983 9 18	text=h lines=1
-50 1090 106 17	text=걸음 수 lines=1
-32 1116 82 33	text=4,210 lines=1
-32 1150 45 22	text=걸음 수 lines=1
-244 1089 103 17	text=기분 lines=1
-223 1115 45 33	text=4.0 lines=1
-223 1148 0 18	lines=1
-49 1260 122 17	text=체질량지수 lines=1
-32 1286 63 33	text=24.2 lines=1
-32 1319 41 18	text=kg/m² lines=1
-237 1260 125 17	text=체지방 lines=1
-223 1286 63 33	text=19.4 lines=1
-223 1319 15 18	text=% lines=1
-53 1429 309 17	text=혈압 lines=1
-32 1454 103 33	text=128/82 lines=1
-139 1467 45 18	text=mmHg lines=1
-32 1540 4 14	text=  lines=1
-54 1602 293 17	text=체중 lines=1
-32 1628 63 33	text=78.4 lines=1
-99 1640 17 18	text=kg lines=1
-32 1713 4 14	text=  lines=1
-49 1776 313 17	text=체질량지수 lines=1
-32 1801 63 33	text=24.2 lines=1
-99 1814 41 18	text=kg/m² lines=1
-32 1887 4 14	text=  lines=1
-54 1949 308 17	text=맥박 lines=1
-32 1974 37 33	text=64 lines=1
-73 1987 31 18	text=bpm lines=1
-32 2060 4 14	text=  lines=1
-52 2123 294 17	text=수면 lines=1
-32 2149 45 33	text=6.1 lines=1
-81 2161 9 18	text=h lines=1
-32 2234 4 14	text=  lines=1
-50 2297 297 17	text=걸음 수 lines=1
-32 2323 82 33	text=4,210 lines=1
-118 2333 45 22	text=걸음 수 lines=1
-32 2409 4 14	text=  lines=1
-53 2471 294 17	text=기분 lines=1
-32 2496 45 33	text=4.0 lines=1
-81 2509 0 18	lines=1
-32 2582 4 14	text=  lines=1
-46 2644 316 17	text=체지방 lines=1
-32 2670 63 33	text=19.4 lines=1
-99 2682 15 18	text=% lines=1
-32 2755 4 14	text=  lines=1
+56 926 117 17	text=맥박 lines=1
+35 950 37 33	text=64 lines=1
+35 982 31 18	text=bpm lines=1
+246 926 103 17	text=수면 lines=1
+226 951 45 33	text=6.1 lines=1
+226 983 9 18	text=h lines=1
+52 1093 106 17	text=걸음 수 lines=1
+35 1118 82 33	text=4,210 lines=1
+35 1150 45 22	text=걸음 수 lines=1
+246 1092 103 17	text=기분 lines=1
+226 1116 45 33	text=4.0 lines=1
+226 1148 0 18	lines=1
+51 1262 122 17	text=체질량지수 lines=1
+35 1287 63 33	text=24.2 lines=1
+35 1319 41 18	text=kg/m² lines=1
+240 1262 125 17	text=체지방 lines=1
+226 1287 63 33	text=19.4 lines=1
+226 1319 15 18	text=% lines=1
+59 1432 309 17	text=혈압 lines=1
+39 1456 103 33	text=128/82 lines=1
+142 1468 45 18	text=mmHg lines=1
+39 1538 4 14	text=  lines=1
+60 1605 293 17	text=체중 lines=1
+39 1629 63 33	text=78.4 lines=1
+103 1641 17 18	text=kg lines=1
+39 1711 4 14	text=  lines=1
+55 1778 313 17	text=체질량지수 lines=1
+39 1803 63 33	text=24.2 lines=1
+103 1815 41 18	text=kg/m² lines=1
+39 1885 4 14	text=  lines=1
+60 1952 308 17	text=맥박 lines=1
+39 1976 37 33	text=64 lines=1
+78 1988 31 18	text=bpm lines=1
+39 2058 4 14	text=  lines=1
+58 2125 294 17	text=수면 lines=1
+39 2150 45 33	text=6.1 lines=1
+86 2162 9 18	text=h lines=1
+39 2232 4 14	text=  lines=1
+56 2300 297 17	text=걸음 수 lines=1
+39 2325 82 33	text=4,210 lines=1
+121 2334 45 22	text=걸음 수 lines=1
+39 2407 4 14	text=  lines=1
+59 2474 294 17	text=기분 lines=1
+39 2498 45 33	text=4.0 lines=1
+86 2510 0 18	lines=1
+39 2580 4 14	text=  lines=1
+52 2647 316 17	text=체지방 lines=1
+39 2672 63 33	text=19.4 lines=1
+103 2683 15 18	text=% lines=1
+39 2753 4 14	text=  lines=1
 70 2821 118 22	text=대시보드 맞춤 설정 lines=1

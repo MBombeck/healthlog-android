@@ -157,12 +157,12 @@
 32 575 338 44	role=staticText label=산소포화도, 읽기
 32 631 338 44	role=staticText label=체중 및 체지방, 읽기
 32 687 338 44	role=staticText label=혈당, 읽기
-32 743 338 44	role=staticText label=맥박 (심박수 + 안정 시 심박수 + HRV + VO2 Max), 읽기
-32 799 338 44	role=staticText label=걸음 수, 에너지, 거리, 오른 층수, 읽기
-32 855 338 44	role=staticText label=수면 (모든 단계), 읽기
-32 911 338 44	role=staticText label=영양 및 수분 섭취, 읽기
-32 1003 338 42	role=staticText label=언제부터의 값을 가져올까요?, 처음 한 번에만 적용돼요. 이후 새 값은 저절로 들어와요.
-32 1053 48 25	id=backfillWindowPicker role=button label=시작 날짜 value=전체 actionable=True
+32 743 338 62	role=staticText label=맥박 (심박수 + 안정 시 심박수 + HRV + VO2 Max), 읽기
+32 817 338 44	role=staticText label=걸음 수, 에너지, 거리, 오른 층수, 읽기
+32 873 338 44	role=staticText label=수면 (모든 단계), 읽기
+32 929 338 44	role=staticText label=영양 및 수분 섭취, 읽기
+32 1021 338 42	role=staticText label=언제부터의 값을 가져올까요?, 처음 한 번에만 적용돼요. 이후 새 값은 저절로 들어와요.
+32 1071 48 25	id=backfillWindowPicker role=button label=시작 날짜 value=전체 actionable=True
 16 724 370 56	id=onboarding.healthKit.connect role=button label=Health Connect에 연결 actionable=True
 16 788 370 44	id=onboarding.healthKit.skip role=button label=나중에 actionable=True
 20 130 349 50	text=Health Connect에 연결 lines=1
@@ -181,16 +181,16 @@
 70 656 23 18	text=읽기 lines=1
 70 688 28 22	text=혈당 lines=1
 70 712 23 18	text=읽기 lines=1
-70 744 300 22	text=맥박 (심박수 + 안정 시 심박수 + HRV + VO2 Max) lines=1
-70 768 23 18	text=읽기 lines=1
-70 800 199 22	text=걸음 수, 에너지, 거리, 오른 층수 lines=1
-70 824 23 18	text=읽기 lines=1
-70 856 102 22	text=수면 (모든 단계) lines=1
-70 880 23 18	text=읽기 lines=1
-70 912 109 22	text=영양 및 수분 섭취 lines=1
-70 936 23 18	text=읽기 lines=1
-70 1003 180 22	text=언제부터의 값을 가져올까요? lines=1
-70 1027 281 18	text=처음 한 번에만 적용돼요. 이후 새 값은 저절로 들어와요. lines=1
-32 1053 32 25	text=전체 lines=1
+70 743 300 42	text=맥박 (심박수 + 안정 시 심박수 + HRV + VO2 Max) lines=2
+70 787 23 18	text=읽기 lines=1
+70 818 199 22	text=걸음 수, 에너지, 거리, 오른 층수 lines=1
+70 842 23 18	text=읽기 lines=1
+70 874 102 22	text=수면 (모든 단계) lines=1
+70 898 23 18	text=읽기 lines=1
+70 930 109 22	text=영양 및 수분 섭취 lines=1
+70 954 23 18	text=읽기 lines=1
+70 1021 180 22	text=언제부터의 값을 가져올까요? lines=1
+70 1045 281 18	text=처음 한 번에만 적용돼요. 이후 새 값은 저절로 들어와요. lines=1
+32 1071 32 25	text=전체 lines=1
 116 737 204 30	text=Health Connect에 연결 lines=1
 180 799 42 22	text=나중에 lines=1

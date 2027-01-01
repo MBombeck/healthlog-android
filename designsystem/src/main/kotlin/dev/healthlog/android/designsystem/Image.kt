@@ -1,6 +1,7 @@
 package dev.healthlog.android.designsystem
 
 import android.content.res.Resources
+import android.graphics.Bitmap
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Spacer
@@ -10,8 +11,12 @@ import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.drawBehind
+import androidx.compose.ui.geometry.Size
+import androidx.compose.ui.graphics.Canvas
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.Path
+import androidx.compose.ui.graphics.asImageBitmap
+import androidx.compose.ui.graphics.drawscope.CanvasDrawScope
 import androidx.compose.ui.graphics.drawscope.DrawScope
 import androidx.compose.ui.graphics.drawscope.withTransform
 import androidx.compose.ui.graphics.vector.PathParser
@@ -24,8 +29,11 @@ import androidx.compose.ui.layout.MeasureResult
 import androidx.compose.ui.layout.MeasureScope
 import androidx.compose.ui.platform.LocalResources
 import androidx.compose.ui.unit.Constraints
+import androidx.compose.ui.unit.Density
 import androidx.compose.ui.unit.Dp
+import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
+import androidx.core.graphics.createBitmap
 import dev.healthlog.android.services.HLLog
 import java.util.concurrent.ConcurrentHashMap
 import kotlin.math.min
@@ -46,6 +54,8 @@ fun Image(
     filled: Boolean = false,
     /** `.imageScale(_:)`: 1 is medium, 0.8 small. */
     imageScale: Float = 1f,
+    /** Drawn over the symbol, in the units of its drawing: 960 to a side. */
+    over: (DrawScope.() -> Unit)? = null,
 ) {
     val resources = LocalResources.current
     val symbol = remember(systemName, font.weight, filled) {
@@ -56,7 +66,7 @@ fun Image(
     val measurePolicy = remember(symbol, size) { SymbolMeasurePolicy(symbol, size) }
     Layout(
         content = {},
-        modifier = modifier.drawBehind { draw(symbol, size, foregroundStyle) },
+        modifier = modifier.drawBehind { draw(symbol, size, foregroundStyle, over) },
         measurePolicy = measurePolicy,
     )
 }
@@ -67,6 +77,18 @@ fun ResizableImage(systemName: String, modifier: Modifier = Modifier, foreground
     val resources = LocalResources.current
     val symbol = remember(systemName) { HLSymbols.find(resources, systemName, Font.Weight.regular) } ?: return
     Spacer(modifier.drawBehind { draw(symbol, min(size.width / symbol.width, size.height / symbol.height).toDp(), foregroundStyle) })
+}
+
+/** The drawing as a picture for the system, which draws outside of the app: a square of [side] pixels, the symbol as large as [share] of it. */
+fun symbolBitmap(resources: Resources, systemName: String, side: Int, share: Float, ink: Color, ground: Color): Bitmap {
+    val bitmap = createBitmap(side, side)
+    val symbol = HLSymbols.find(resources, systemName, Font.Weight.regular) ?: return bitmap
+    val points = side * share / maxOf(symbol.width, symbol.height)
+    CanvasDrawScope().draw(Density(1f), LayoutDirection.Ltr, Canvas(bitmap.asImageBitmap()), Size(side.toFloat(), side.toFloat())) {
+        drawRect(ground)
+        draw(symbol, points.toDp(), ink)
+    }
+    return bitmap
 }
 
 private class SymbolMeasurePolicy(private val symbol: HLSymbol, private val size: Dp) : MeasurePolicy {
@@ -82,7 +104,7 @@ private class SymbolMeasurePolicy(private val symbol: HLSymbol, private val size
     private fun Constraints.constrainHeight(height: Int) = height.coerceIn(minHeight, maxHeight)
 }
 
-private fun DrawScope.draw(symbol: HLSymbol, fontSize: Dp, color: Color) {
+private fun DrawScope.draw(symbol: HLSymbol, fontSize: Dp, color: Color, over: (DrawScope.() -> Unit)? = null) {
     val points = fontSize.toPx()
     val left = (size.width - symbol.width * points) / 2 + symbol.ink[0] * points
     val top = (size.height - symbol.height * points) / 2 + symbol.ink[1] * points
@@ -94,7 +116,10 @@ private fun DrawScope.draw(symbol: HLSymbol, fontSize: Dp, color: Color) {
         translate(left + (width - (drawn[2] - drawn[0]) * factor) / 2, top + (height - (drawn[3] - drawn[1]) * factor) / 2)
         scale(factor, factor, pivot = androidx.compose.ui.geometry.Offset.Zero)
         translate(-drawn[0], -drawn[1])
-    }) { drawPath(symbol.path, color) }
+    }) {
+        drawPath(symbol.path, color)
+        over?.invoke(this)
+    }
 }
 
 /** Measures are parts of the text size, [box] and [path] units of the drawing. */

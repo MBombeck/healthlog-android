@@ -65,6 +65,7 @@ class DoseServer(
         val version: Int = 0,
         val deleted: Boolean = false,
         val snoozedUntil: Instant? = null,
+        val isExtra: Boolean = false,
     ) {
         /** `holds-take.ts`: one the server recorded by itself gives way to the person. */
         val holdsTake: Boolean get() = takenAt != null && !skipped && !autoRecorded
@@ -197,7 +198,7 @@ class DoseServer(
         snoozedUntil = snoozedUntil.takeIf { write.takenAt == null },
     )
 
-    private fun insert(at: Instant, write: Write): Row = Row(newId(), at).written(write).also { rows += it }
+    private fun insert(at: Instant, write: Write, isExtra: Boolean = false): Row = Row(newId(), at, isExtra = isExtra).written(write).also { rows += it }
 
     private fun day(instant: Instant) = instant.atZone(zone).toLocalDate()
 
@@ -241,7 +242,13 @@ class DoseServer(
         // `mayConvergeOntoSuppliedSlot`: a row on exactly this moment is meant, unless it still lies ahead of the dose.
         val existing = live.firstOrNull { it.scheduledFor == named && (takenAt == null || it.scheduledFor <= takenAt + Duration.ofMinutes(5)) }
         if (existing != null) return onto(existing.scheduledFor, write)
-        return Outcome("inserted", insert(takenAt ?: named ?: now(), write), null)
+        // `findReplayedIntake`: without a slot less than a minute apart is one dose, whatever its key and way.
+        val isExtra = entry.flag("extraDose")
+        live.firstOrNull { row ->
+            val at = row.takenAt
+            takenAt != null && at != null && at == row.scheduledFor && row.isExtra == isExtra && Duration.between(at, takenAt).abs() < Duration.ofMinutes(1)
+        }?.let { return Outcome("alreadyTaken", it, null) }
+        return Outcome("inserted", insert(takenAt ?: named ?: now(), write, isExtra), null)
     }
 
     private fun bulk(json: JsonObject): Reply {

@@ -13,12 +13,12 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.hapticfeedback.HapticFeedbackType
 import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.ui.platform.testTag
 import dev.healthlog.android.designsystem.HLAccent
 import dev.healthlog.android.designsystem.HLChip
 import dev.healthlog.android.designsystem.HLDateFormat
+import dev.healthlog.android.designsystem.HLHaptic
 import dev.healthlog.android.designsystem.HLLayout
 import dev.healthlog.android.designsystem.HLLazyBlock
 import dev.healthlog.android.designsystem.HLLazyPage
@@ -110,7 +110,7 @@ private fun CategoryStrip(chips: List<ChronoFilter>, selection: ChronoFilter, on
         for (chip in chips) {
             key(chip) {
                 HLChip(chip.label, isSelected = chip == selection, Modifier.testTag(chip.accessibilityIdentifier)) {
-                    haptics.performHapticFeedback(HapticFeedbackType.SegmentTick)
+                    haptics.performHapticFeedback(HLHaptic.selection)
                     onSelect(chip)
                 }
             }

@@ -11,7 +11,7 @@
 32 543 338 15	role=staticText label=Last 97 mg/dL, today
 16 605 370 15	role=staticText label=Context heading=True
 32 636 338 44	id=measure-sheet.glucose-context.picker role=other
-32 649 55 18	role=staticText label=Context
+32 650 55 18	role=staticText label=Context
 275 648 95 20	role=button label=Context value=After meal actionable=True
 16 712 370 15	role=staticText label=Time heading=True
 32 749 338 34	id=measure-sheet.recordedAt.picker role=other
@@ -41,7 +41,7 @@
 313 475 45 18	text=mg/dL lines=1
 32 543 127 15	text=Last 97 mg/dL, today lines=1
 16 605 370 15	text=Context lines=1
-32 649 55 18	text=Context lines=1
+32 650 55 18	text=Context lines=1
 275 648 79 20	text=After meal lines=1
 16 712 370 15	text=Time lines=1
 32 757 85 18	text=Recorded at lines=1
@@ -78,8 +78,8 @@
 16 757 370 30	role=staticText label=Notiz heading=True
 32 802 338 72	id=measure-sheet.note role=textField label=Optional actionable=True
 32 907 338 114	id=measure-sheet.save-and-next role=button label=Speichern und weiter, Weiter mit Gewicht actionable=True
-16 778 370 84	id=measure-sheet.receipt role=button label=Gewicht 72,0 kg gespeichert. Rückgängig verfügbar für 5 Sekunden. actionable=True actions=['Rückgängig']
-208 800 170 40	id=hl.undoToast.undo role=button label=Rückgängig actionable=True
+16 733 370 129	id=measure-sheet.receipt role=button label=Gewicht 72,0 kg gespeichert. Rückgängig verfügbar für 5 Sekunden. actionable=True actions=['Rückgängig']
+208 814 170 40	id=hl.undoToast.undo role=button label=Rückgängig actionable=True
 151 87 100 27	role=staticText label=Messwert heading=True
 16 78 44 44	id=hl.sheet.close role=button label=Abbrechen actionable=True
 342 78 44 44	id=hl.sheet.confirm role=button label=Speichern actionable=True
@@ -109,8 +109,8 @@
 32 821 338 35	text=Optional lines=1
 32 957 254 32	text=Speichern und weiter lines=1
 32 992 196 29	text=Weiter mit Gewicht lines=1
-74 786 126 68	text=Gewicht 72,0 kg gespeichert lines=2
-220 804 146 32	text=Rückgängig lines=1
+74 741 304 68	text=Gewicht 72,0 kg gespeichert lines=2
+220 818 146 32	text=Rückgängig lines=1
 151 87 100 27	text=Messwert lines=1
 # germanLight
 0 62 402 812	id=measure-sheet.save-error.banner role=other
@@ -125,7 +125,7 @@
 32 543 338 15	role=staticText label=Zuletzt 97 mg/dL, heute
 16 605 370 15	role=staticText label=Kontext heading=True
 32 636 338 44	id=measure-sheet.glucose-context.picker role=other
-32 649 54 18	role=staticText label=Kontext
+32 650 54 18	role=staticText label=Kontext
 245 648 125 20	role=button label=Kontext value=Nach Mahlzeit actionable=True
 16 712 370 15	role=staticText label=Zeitpunkt heading=True
 32 749 338 34	id=measure-sheet.recordedAt.picker role=other
@@ -155,7 +155,7 @@
 313 475 45 18	text=mg/dL lines=1
 32 543 144 15	text=Zuletzt 97 mg/dL, heute lines=1
 16 605 370 15	text=Kontext lines=1
-32 649 54 18	text=Kontext lines=1
+32 650 54 18	text=Kontext lines=1
 245 648 109 20	text=Nach Mahlzeit lines=1
 16 712 370 15	text=Zeitpunkt lines=1
 32 757 75 18	text=Erfasst am lines=1
@@ -182,7 +182,7 @@
 32 545 338 19	role=staticText label=최근 97 mg/dL, 오늘
 16 609 370 19	role=staticText label=상황 heading=True
 32 643 338 44	id=measure-sheet.glucose-context.picker role=other
-32 654 28 22	role=staticText label=상황
+32 655 28 22	role=staticText label=상황
 322 653 48 25	role=button label=상황 value=식후 actionable=True
 16 719 370 19	role=staticText label=시간 heading=True
 32 759 338 34	id=measure-sheet.recordedAt.picker role=other
@@ -212,7 +212,7 @@
 313 479 45 18	text=mg/dL lines=1
 32 545 117 19	text=최근 97 mg/dL, 오늘 lines=1
 16 609 370 19	text=상황 lines=1
-32 654 28 22	text=상황 lines=1
+32 655 28 22	text=상황 lines=1
 322 653 32 25	text=식후 lines=1
 16 719 370 19	text=시간 lines=1
 32 765 59 22	text=기록 시각 lines=1

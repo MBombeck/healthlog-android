@@ -5,8 +5,8 @@ import dev.healthlog.android.models.labs.LabUnit
 import dev.healthlog.android.models.labs.LabsOCRCommitRequest
 import dev.healthlog.android.models.labs.LabsOCRRow
 import dev.healthlog.android.screens.labs.BiomarkerExplainer
+import dev.healthlog.android.screens.labs.LabPrintedUnit
 import dev.healthlog.android.screens.labs.LabResultType
-import dev.healthlog.android.services.vision.LabReportParser
 import dev.healthlog.android.services.vision.LabSpecimen
 import dev.healthlog.android.util.Calendar
 import dev.healthlog.android.util.CalendarDate
@@ -175,26 +175,16 @@ internal fun LabScanRow.Companion.server(proposed: LabsOCRRow, biomarkerId: Stri
 
 /** The result is a bound ("< 0,5"): a number in all but its shape. */
 val LabScanRow.isBound: Boolean
-    get() {
-        if (resultType != LabResultType.qualitative) return false
-        val tokens = qualitativeText.split(Regex("\\s+")).filter { it.isNotEmpty() }
-        return tokens.isNotEmpty() && LabReportParser.comparatorResult(tokens, at = 0)?.nextIndex == tokens.size
-    }
+    get() = resultType == LabResultType.qualitative && LabPrintedUnit.isBound(qualitativeText)
 
 /** A number and a bound have a unit, a word ("negativ") has none. */
 val LabScanRow.takesUnit: Boolean get() = resultType == LabResultType.numeric || isBound
 
-/**
- * A result in words as it is saved. The server keeps no unit beside a text, so a
- * bound printed in another unit than that of its marker carries it along:
- * "< 0,5 mmol/l", never a bare "< 0,5" under a marker in mg/dL.
- */
+/** A result in words as it is saved, see [LabPrintedUnit.sentText]. */
 fun LabScanRow.sentText(landing: BiomarkerDTO? = null): String {
     val text = qualitativeText.trimmingWhitespaces()
     if (!isBound || (!isLinked && landing == null) || noUnit) return text
-    val printed = unit.trimmingWhitespaces()
-    val markerUnit = if (isLinked) markerUnit else landing?.unit
-    return if (printed.isEmpty() || LabUnit.sameSpelling(printed, markerUnit.orEmpty())) text else "$text $printed"
+    return LabPrintedUnit.sentText(text, printed = unit, markerUnit = if (isLinked) markerUnit else landing?.unit)
 }
 
 /** The sample a marker is kept for: what its name states, else its panel ("Urinstatus"). Null is blood. */

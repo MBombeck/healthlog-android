@@ -18,7 +18,7 @@ import androidx.compose.ui.unit.Dp
 
 object HLAccessRow {
     val configuration: HLRowConfiguration
-        get() = HLRowConfiguration(stacking = HLRowConfiguration.Stacking.always, limitsLines = false, keepsValueLine = false)
+        get() = HLRowConfiguration(stacking = HLRowConfiguration.Stacking.always, keepsValueLine = false)
 
     /** Whether the access is ending: the store says so, or the answer to the question is still being carried out. */
     fun isEnding(isRevoking: Boolean, isRunning: Boolean): Boolean = isRevoking || isRunning

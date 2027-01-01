@@ -90,7 +90,7 @@ HealthLog/App/HitchProbe.swift	bddf62490089cd10	1.8.0		dropped	app		a measuremen
 HealthLog/App/InheritedSessionRevoker.swift	f5f95f68789561b6	1.8.0		dropped	app		the Keychain of iOS outlives the app; Android removes everything with it
 HealthLog/App/ModuleOffBanner.swift	bfebce7809cdb42a	1.8.0		deferred	app		the notice an area that is off leaves on the first page; its rule is AppRouter+ModuleOff, the banner comes with the page
 HealthLog/App/PrivacyCoverView.swift	c8e291a114a79e7d	1.8.0	app/src/main/kotlin/dev/healthlog/android/app/MainActivity.kt	adapter	app		the system leaves the picture out of the overview, so there is no page to draw
-HealthLog/App/QuickActions.swift	6ab9c90574fea673	1.8.0		deferred	app		shortcuts of the launcher are their own package
+HealthLog/App/QuickActions.swift	6ab9c90574fea673	1.8.0	app/src/main/kotlin/dev/healthlog/android/app/QuickActions.kt	ported	app		
 HealthLog/App/ReviewPromptHost.swift	ec9704d663a5dac1	1.8.0		deferred	app		the store is its own package
 HealthLog/App/RootPrivacyShield.swift	d8ce27c57d4f168a	1.8.0	app/src/main/kotlin/dev/healthlog/android/app/RootPrivacyShield.kt,app/src/main/kotlin/dev/healthlog/android/app/AppLock.kt,app/src/main/kotlin/dev/healthlog/android/app/MainActivity.kt	ported	app	app-lock	
 HealthLog/App/RootView+DisclaimerGate.swift	97f85a210348770e	1.8.0	app/src/main/kotlin/dev/healthlog/android/app/RootView.kt	adapter	app		part of RootView.kt
@@ -154,7 +154,7 @@ HealthLog/DesignSystem/HLButtonRow.swift	6f06494f743080e6	1.8.0	designsystem/src
 HealthLog/DesignSystem/HLCard.swift	a6b0e61571f23c1e	1.8.0	designsystem/src/main/kotlin/dev/healthlog/android/designsystem/HLCard.kt	ported	designsystem		
 HealthLog/DesignSystem/HLCardLabel.swift	cea4773c2803e257	1.8.0	designsystem/src/main/kotlin/dev/healthlog/android/designsystem/HLCardLabel.kt	ported	designsystem		
 HealthLog/DesignSystem/HLCardMark.swift	1622d1d7fb69bd65	1.8.0	designsystem/src/main/kotlin/dev/healthlog/android/designsystem/HLCardMark.kt	ported	designsystem		
-HealthLog/DesignSystem/HLChartAxis.swift	9f830a1f594dfa07	1.8.0	designsystem/src/main/kotlin/dev/healthlog/android/designsystem/HLChartAxis.kt	ported	designsystem		a tick is written out with up to four places; iOS 1.7.0 stops at one and repeats numbers
+HealthLog/DesignSystem/HLChartAxis.swift	c148e91062b3d64d	1.8.0	designsystem/src/main/kotlin/dev/healthlog/android/designsystem/HLChartAxis.kt	ported	designsystem		a tick is written out with up to four places; iOS 1.7.0 stops at one and repeats numbers
 HealthLog/DesignSystem/HLChartDateAxis.swift	968b763b2f4dcf6a	1.8.0	designsystem/src/main/kotlin/dev/healthlog/android/designsystem/HLChartDateAxis.kt	ported	designsystem		
 HealthLog/DesignSystem/HLChartLegend.swift	6630b2a0e0ba5c6c	1.8.0	designsystem/src/main/kotlin/dev/healthlog/android/designsystem/HLChartLegend.kt	ported	designsystem		
 HealthLog/DesignSystem/HLChartReferenceLines.swift	6e9470d41db58a3a	1.8.0	designsystem/src/main/kotlin/dev/healthlog/android/designsystem/HLChartReferenceLines.kt	ported	designsystem		
@@ -225,7 +225,7 @@ HealthLog/DesignSystem/HLPushedPageHead.swift	9e1e97d07a7e8051	1.8.0	designsyste
 HealthLog/DesignSystem/HLRangeBand.swift	028a6bd9cae7128e	1.8.0	designsystem/src/main/kotlin/dev/healthlog/android/designsystem/HLRangeBand.kt	ported	designsystem		
 HealthLog/DesignSystem/HLRangePicker.swift	13c92ae57f2d8b52	1.8.0	core/src/main/kotlin/dev/healthlog/android/designsystem/HLTimeRange.kt,designsystem/src/main/kotlin/dev/healthlog/android/designsystem/HLRangePicker.kt	ported	designsystem		HLTimeRange in core, the control is a view
 HealthLog/DesignSystem/HLReadingHero.swift	4d40499e1ad5bbf3	1.8.0	designsystem/src/main/kotlin/dev/healthlog/android/designsystem/HLReadingHero.kt	ported	designsystem		
-HealthLog/DesignSystem/HLRing.swift	5f1b438edf7dcd54	1.8.0	designsystem/src/main/kotlin/dev/healthlog/android/designsystem/HLRing.kt	ported	designsystem		
+HealthLog/DesignSystem/HLRing.swift	91e2d2b69c1650c0	1.8.0	designsystem/src/main/kotlin/dev/healthlog/android/designsystem/HLRing.kt	ported	designsystem		
 HealthLog/DesignSystem/HLRow+Kinds.swift	cf6e03cbd86c5aa8	1.8.0	designsystem/src/main/kotlin/dev/healthlog/android/designsystem/HLRow+Kinds.kt	ported	designsystem		
 HealthLog/DesignSystem/HLRow.swift	e9f7bd2ba049cab8	1.8.0	designsystem/src/main/kotlin/dev/healthlog/android/designsystem/HLRow.kt	ported	designsystem		
 HealthLog/DesignSystem/HLRowActions.swift	2521d1a18b7d9dc7	1.8.0	designsystem/src/main/kotlin/dev/healthlog/android/designsystem/HLRowActions.kt	ported	designsystem		
@@ -233,7 +233,7 @@ HealthLog/DesignSystem/HLRowGlyph.swift	03c5f1cc4d0594cc	1.8.0	designsystem/src/
 HealthLog/DesignSystem/HLRowLayout.swift	ef8c07d36750abf2	1.8.0	designsystem/src/main/kotlin/dev/healthlog/android/designsystem/HLRowLayout.kt	ported	designsystem		iOS 1.8.0 needs no change here: another specimen in a preview
 HealthLog/DesignSystem/HLRowValue.swift	3c9ae193d42f6cf5	1.8.0	designsystem/src/main/kotlin/dev/healthlog/android/designsystem/HLRowValue.kt	ported	designsystem		
 HealthLog/DesignSystem/HLScoreBand.swift	3552bc614f9646d1	1.8.0	designsystem/src/main/kotlin/dev/healthlog/android/designsystem/HLScoreBand.kt	ported	designsystem		
-HealthLog/DesignSystem/HLScoreRing.swift	61982ee92147b7b4	1.8.0	designsystem/src/main/kotlin/dev/healthlog/android/designsystem/HLScoreRing.kt	ported	designsystem		
+HealthLog/DesignSystem/HLScoreRing.swift	51d1dee7b6c25f52	1.8.0	designsystem/src/main/kotlin/dev/healthlog/android/designsystem/HLScoreRing.kt	ported	designsystem		
 HealthLog/DesignSystem/HLScoreRingBand.swift	e9c57bd13c96dd60	1.8.0	designsystem/src/main/kotlin/dev/healthlog/android/designsystem/HLScoreRingBand.kt	ported	designsystem		
 HealthLog/DesignSystem/HLScoreRingLockup.swift	233fad96719bc319	1.8.0	designsystem/src/main/kotlin/dev/healthlog/android/designsystem/HLScoreRingLockup.kt	ported	designsystem		
 HealthLog/DesignSystem/HLScreenBackground.swift	1856df8216323173	1.8.0	designsystem/src/main/kotlin/dev/healthlog/android/designsystem/HLScreenBackground.kt	ported	designsystem		
@@ -249,7 +249,7 @@ HealthLog/DesignSystem/HLSettingsStatRow.swift	3b7fb5f61479abdb	1.8.0	designsyst
 HealthLog/DesignSystem/HLSettingsToggleRow.swift	cbb25bc8a947b0e4	1.8.0	designsystem/src/main/kotlin/dev/healthlog/android/designsystem/HLSettingsToggleRow.kt	ported	designsystem		
 HealthLog/DesignSystem/HLSheet.swift	a0f01c6784fb4e73	1.8.0	designsystem/src/main/kotlin/dev/healthlog/android/designsystem/HLSheet.kt	ported	designsystem		
 HealthLog/DesignSystem/HLSheetPresence.swift	6b66f34d943eeb43	1.8.0		dropped	designsystem		iPad and the open Duo only: the phone keeps one column, as Android does on every device. Keeps the layout of a wide window while a sheet is open; there is one layout here
-HealthLog/DesignSystem/HLSheetScaffold.swift	8f1834620c62f1a2	1.8.0	designsystem/src/main/kotlin/dev/healthlog/android/designsystem/HLSheetScaffold.kt,designsystem/src/main/kotlin/dev/healthlog/android/designsystem/HLForm.kt	ported	designsystem		
+HealthLog/DesignSystem/HLSheetScaffold.swift	031773a7c3a25572	1.8.0	designsystem/src/main/kotlin/dev/healthlog/android/designsystem/HLSheetScaffold.kt,designsystem/src/main/kotlin/dev/healthlog/android/designsystem/HLForm.kt	ported	designsystem		
 HealthLog/DesignSystem/HLSkeleton.swift	409d7122f9c5bd34	1.8.0	designsystem/src/main/kotlin/dev/healthlog/android/designsystem/HLSkeleton.kt	ported	designsystem		iOS 1.8.0 needs no change here: the light was cut to the shape here from the start
 HealthLog/DesignSystem/HLSleepRatingFaces.swift	809873a1693ebd8c	1.8.0	designsystem/src/main/kotlin/dev/healthlog/android/designsystem/HLSleepRatingFaces.kt	ported	designsystem		
 HealthLog/DesignSystem/HLSparkline.swift	42ae363dc615a70d	1.8.0	designsystem/src/main/kotlin/dev/healthlog/android/designsystem/HLSparkline.kt	ported	designsystem		
@@ -263,7 +263,7 @@ HealthLog/DesignSystem/HLSyncActivityGlyph.swift	3e39772645ad31b8	1.8.0	designsy
 HealthLog/DesignSystem/HLSyncBanner.swift	b3c4d7f18ea3bbb9	1.8.0	designsystem/src/main/kotlin/dev/healthlog/android/designsystem/HLSyncBanner.kt	ported	designsystem	first-sync-banner-loading	
 HealthLog/DesignSystem/HLSyncStatusFooter.swift	9c0da5951d569b03	1.8.0	designsystem/src/main/kotlin/dev/healthlog/android/designsystem/HLSyncStatusFooter.kt	ported	designsystem		
 HealthLog/DesignSystem/HLTabHeader.swift	682b158c1e9c6452	1.8.0	designsystem/src/main/kotlin/dev/healthlog/android/designsystem/HLTabHeader.kt	ported	designsystem		
-HealthLog/DesignSystem/HLTabHeaderActions.swift	7e6adbc83c326a29	1.8.0	designsystem/src/main/kotlin/dev/healthlog/android/designsystem/HLTabHeaderActions.kt	ported	designsystem		
+HealthLog/DesignSystem/HLTabHeaderActions.swift	252d8547cff21881	1.8.0	designsystem/src/main/kotlin/dev/healthlog/android/designsystem/HLTabHeaderActions.kt	ported	designsystem		
 HealthLog/DesignSystem/HLTextField.swift	1ab3a15c5b2bce08	1.8.0	designsystem/src/main/kotlin/dev/healthlog/android/designsystem/HLTextField.kt	ported	designsystem		
 HealthLog/DesignSystem/HLTextLink.swift	1433ff9faea3fcc9	1.8.0	designsystem/src/main/kotlin/dev/healthlog/android/designsystem/HLTextLink.kt	ported	designsystem		
 HealthLog/DesignSystem/HLTextRole.swift	85e30edec088ad0a	1.8.0	designsystem/src/main/kotlin/dev/healthlog/android/designsystem/HLTextRole.kt,designsystem/src/main/kotlin/dev/healthlog/android/designsystem/HLTextRole+Spec.kt	ported	designsystem		
@@ -1346,7 +1346,7 @@ HealthLog/Screens/Notifications/MeasurementRemindersScreen.swift	08676a947775196
 HealthLog/Screens/Notifications/NextVisitSection.swift	6b3156cbd71dad54	1.8.0	feature/settings/src/main/kotlin/dev/healthlog/android/screens/notifications/NextVisitSection.kt	ported	settings		
 HealthLog/Screens/Notifications/NotificationChannelPresentation.swift	cbf1d3d16a5bdcd7	1.8.0	feature/settings/src/main/kotlin/dev/healthlog/android/screens/notifications/NotificationChannelPresentation.kt	ported	settings		
 HealthLog/Screens/Notifications/NotificationDiagnosticsScreen.swift	39da2346b047834f	1.7.3	feature/settings/src/main/kotlin/dev/healthlog/android/screens/notifications/ReminderLogScreen.kt	adapter	settings	settings-reminder-log	the categories and requests of iOS have no counterpart; the log of the reminders stands in its place
-HealthLog/Screens/Notifications/NotificationsScreen+Cards.swift	76a2775b173412ee	1.7.3	feature/settings/src/main/kotlin/dev/healthlog/android/screens/notifications/NotificationsScreen+Cards.kt,feature/settings/src/main/kotlin/dev/healthlog/android/screens/notifications/ReminderAccessNotice.kt	ported	settings	settings-notifications,settings-notifications-range	
+HealthLog/Screens/Notifications/NotificationsScreen+Cards.swift	4d3126e5b14475e6	1.8.0	feature/settings/src/main/kotlin/dev/healthlog/android/screens/notifications/NotificationsScreen+Cards.kt,feature/settings/src/main/kotlin/dev/healthlog/android/screens/notifications/ReminderAccessNotice.kt	ported	settings	settings-notifications,settings-notifications-range	
 HealthLog/Screens/Notifications/NotificationsScreen+ChannelCards.swift	a8dca282a21b7164	1.8.0	feature/settings/src/main/kotlin/dev/healthlog/android/screens/notifications/NotificationsScreen+ChannelCards.kt	ported	settings	settings-notifications	
 HealthLog/Screens/Notifications/NotificationsScreen+ContentDetail.swift	a442bdfd217af2b4	1.8.0	feature/settings/src/main/kotlin/dev/healthlog/android/screens/notifications/NotificationsScreen+Cards.kt	ported	settings		
 HealthLog/Screens/Notifications/NotificationsScreen+Info.swift	525e8e48d3716f85	1.8.0	feature/settings/src/main/kotlin/dev/healthlog/android/screens/notifications/NotificationsScreen+Info.kt	ported	settings		

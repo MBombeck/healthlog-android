@@ -117,7 +117,7 @@
 32 340 338 99	text=Eine Webseite zum Weitergeben, zeitlich begrenzt und jederzeit widerrufbar. lines=3
 32 487 159 32	text=Bezeichnung lines=1
 32 543 338 35	lines=1
-32 543 338 35	text=z. B. Dr. Schmidt, Kardiologie lines=1
+32 543 338 35	text=z. B. Dr. Schmidt, Kardiologie lines=1 cut=True
 32 626 97 32	text=Läuft ab lines=1
 44 666 176 35	text=30. Dez. 2026 lines=1
 32 753 243 32	text=Erzeugen und teilen lines=1

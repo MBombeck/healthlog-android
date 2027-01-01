@@ -64,6 +64,7 @@ import dev.healthlog.android.models.ModuleKey
 import dev.healthlog.android.models.RelatedLink
 import dev.healthlog.android.models.ServerFeatureKeys
 import dev.healthlog.android.models.TimelineLaneKey
+import dev.healthlog.android.models.slotAt
 import dev.healthlog.android.repositories.MedicationAlreadyTaken
 import dev.healthlog.android.screens.HealthRecordDestinations
 import dev.healthlog.android.screens.HealthRecordDoor
@@ -97,6 +98,8 @@ import dev.healthlog.android.screens.measure.MeasureSheetState
 import dev.healthlog.android.screens.measure.MeasureSheetView
 import dev.healthlog.android.screens.measurements.MeasurementsDestinations
 import dev.healthlog.android.screens.measurements.isMeasurementsRoute
+import dev.healthlog.android.screens.medications.IntakeSiteCaptureSheet
+import dev.healthlog.android.screens.medications.MedicationIntakeForm
 import dev.healthlog.android.screens.medications.MedicationQuickIntakeSheet
 import dev.healthlog.android.screens.medications.MedicationsDestinations
 import dev.healthlog.android.screens.medications.MedicationsScreen
@@ -445,6 +448,8 @@ private fun dashboardDoors(container: AppContainer, onCapture: () -> Unit): Dash
         openHealthSync = { router.openSettings(SettingsRoute.appleHealthDetail) },
         openServerSync = { router.openSettings(SettingsRoute.serverSync) },
         openCapture = onCapture,
+        siteCapture = { medication, onConfirm -> IntakeSiteCaptureSheet(container.medicationsStore, container.injectionSitePrefsStore, medication, onConfirm = onConfirm) },
+        intakeForm = { dose -> MedicationIntakeForm(container.medicationsStore, preselectedMedicationID = dose.medicationId, cameFor = dose.slotAt, onDone = {}) },
     )
 }
 

@@ -1,16 +1,16 @@
 # englishDark
 0 0 402 874	id=seizures.types role=other
-32 136 338 50	id=seizures.types.row role=button label=Rescue: Midazolam actionable=True actions=['Delete', 'Archive']
-32 202 338 33	role=staticText label=The classification is chosen by you or the care team; HealthLog does not classify.
+32 136 338 66	id=seizures.types.row role=button label=Rescue: Midazolam actionable=True actions=['Delete', 'Archive']
+32 218 338 33	role=staticText label=The classification is chosen by you or the care team; HealthLog does not classify.
 147 74 109 20	role=staticText label=Seizure types heading=True
 16 62 44 44	id=BackButton role=button label=Back actionable=True
 342 62 44 44	id=seizures.types.add role=button label=Add a seizure type actionable=True
 32 164 338 20	id=seizures.types.label role=textField label=Your name for it value=Starren actionable=True
 32 212 299 15	role=staticText label=The word your family uses, such as “the big one”.
-32 264 42 18	role=staticText label=Onset
+32 265 42 18	role=staticText label=Onset
 265 263 105 20	role=button label=Onset value=Focal onset actionable=True
-32 324 176 18	role=staticText label=Seizure type (ILAE 2025)
-224 323 146 20	role=button label=Seizure type (ILAE 2025) value=Focal impaired consciousness seizure actionable=True
+32 314 176 18	role=staticText label=Seizure type (ILAE 2025)
+32 332 306 20	role=button label=Seizure type (ILAE 2025) value=Focal impaired consciousness seizure actionable=True
 32 371 338 33	role=staticText label=The classification is chosen by you or the care team; HealthLog does not classify.
 16 429 370 15	role=staticText label=Usual duration heading=True
 32 472 155 20	id=seizures.sheet.minutes role=textField label=Minutes value=1 actionable=True
@@ -31,16 +31,16 @@
 16 78 44 44	id=hl.sheet.close role=button label=Cancel actionable=True
 342 78 44 44	id=hl.sheet.confirm role=button label=Save actionable=True
 70 136 52 18	text=Starren lines=1
-70 156 132 30	text=Focal impaired consciousness seizure, Usual duration 1:30 lines=2
-234 154 113 14	text=Rescue: Midazolam lines=1
-32 202 338 33	text=The classification is chosen by you or the care team; HealthLog does not classify. lines=2
+70 156 132 46	text=Focal impaired consciousness seizure, Usual duration 1:30 lines=3
+234 162 113 14	text=Rescue: Midazolam lines=1
+32 218 338 33	text=The classification is chosen by you or the care team; HealthLog does not classify. lines=2
 147 74 109 20	text=Seizure types lines=1
 32 164 338 20	text=Starren lines=1
 32 212 299 15	text=The word your family uses, such as “the big one”. lines=1
-32 264 42 18	text=Onset lines=1
+32 265 42 18	text=Onset lines=1
 265 263 88 20	text=Focal onset lines=1
-32 324 176 18	text=Seizure type (ILAE 2025) lines=1
-224 323 130 20	text=Focal impaired consciousness seizure lines=1
+32 314 176 18	text=Seizure type (ILAE 2025) lines=1
+32 332 289 20	text=Focal impaired consciousness seizure lines=1
 32 371 338 33	text=The classification is chosen by you or the care team; HealthLog does not classify. lines=2
 16 429 370 15	text=Usual duration lines=1
 32 472 155 20	text=1 lines=1
@@ -118,17 +118,17 @@
 95 87 212 27	text=Anfallsart bearbeiten lines=1
 # germanLight
 0 0 402 874	id=seizures.types role=other
-32 136 338 50	id=seizures.types.row role=button label=Notfallmedikament: Midazolam actionable=True actions=['Löschen', 'Archivieren']
-32 202 338 33	role=staticText label=Die Klassifikation wählst du oder das Behandlungsteam; HealthLog klassifiziert nicht.
+32 136 338 82	id=seizures.types.row role=button label=Notfallmedikament: Midazolam actionable=True actions=['Löschen', 'Archivieren']
+32 234 338 33	role=staticText label=Die Klassifikation wählst du oder das Behandlungsteam; HealthLog klassifiziert nicht.
 153 74 97 20	role=staticText label=Anfallsarten heading=True
 16 62 44 44	id=BackButton role=button label=Zurück actionable=True
 342 62 44 44	id=seizures.types.add role=button label=Anfallsart hinzufügen actionable=True
-32 150 338 20	id=seizures.types.label role=textField label=Eigene Bezeichnung value=Starren actionable=True
-32 198 338 33	role=staticText label=Das Wort, das in deiner Familie verwendet wird, etwa „der große“.
-32 269 49 18	role=staticText label=Beginn
-240 268 130 20	role=button label=Beginn value=Fokaler Beginn actionable=True
-32 329 155 18	role=staticText label=Anfallsart (ILAE 2025)
-203 328 167 20	role=button label=Anfallsart (ILAE 2025) value=Fokaler Anfall mit beeinträchtigtem Bewusstsein actionable=True
+32 134 338 20	id=seizures.types.label role=textField label=Eigene Bezeichnung value=Starren actionable=True
+32 182 338 33	role=staticText label=Das Wort, das in deiner Familie verwendet wird, etwa „der große“.
+32 253 49 18	role=staticText label=Beginn
+240 251 130 20	role=button label=Beginn value=Fokaler Beginn actionable=True
+32 299 155 18	role=staticText label=Anfallsart (ILAE 2025)
+32 317 338 42	role=button label=Anfallsart (ILAE 2025) value=Fokaler Anfall mit beeinträchtigtem Bewusstsein actionable=True
 32 376 338 33	role=staticText label=Die Klassifikation wählst du oder das Behandlungsteam; HealthLog klassifiziert nicht.
 16 433 370 15	role=staticText label=Übliche Dauer heading=True
 32 476 155 20	id=seizures.sheet.minutes role=textField label=Minuten value=1 actionable=True
@@ -149,16 +149,16 @@
 16 78 44 44	id=hl.sheet.close role=button label=Abbrechen actionable=True
 342 78 44 44	id=hl.sheet.confirm role=button label=Speichern actionable=True
 70 136 52 18	text=Starren lines=1
-70 156 123 30	text=Fokaler Anfall mit beeinträchtigtem Bewusstsein, Übliche Dauer 1:30 lines=2
-225 146 122 30	text=Notfallmedikament: Midazolam lines=2
-32 202 338 33	text=Die Klassifikation wählst du oder das Behandlungsteam; HealthLog klassifiziert nicht. lines=2
+70 156 123 62	text=Fokaler Anfall mit beeinträchtigtem Bewusstsein, Übliche Dauer 1:30 lines=4
+225 162 122 30	text=Notfallmedikament: Midazolam lines=2
+32 234 338 33	text=Die Klassifikation wählst du oder das Behandlungsteam; HealthLog klassifiziert nicht. lines=2
 153 74 97 20	text=Anfallsarten lines=1
-32 150 338 20	text=Starren lines=1
-32 198 338 33	text=Das Wort, das in deiner Familie verwendet wird, etwa „der große“. lines=2
-32 269 49 18	text=Beginn lines=1
-240 268 113 20	text=Fokaler Beginn lines=1
-32 329 155 18	text=Anfallsart (ILAE 2025) lines=1
-203 328 151 20	text=Fokaler Anfall mit beeinträchtigtem Bewusstsein lines=1
+32 134 338 20	text=Starren lines=1
+32 182 338 33	text=Das Wort, das in deiner Familie verwendet wird, etwa „der große“. lines=2
+32 253 49 18	text=Beginn lines=1
+240 251 113 20	text=Fokaler Beginn lines=1
+32 299 155 18	text=Anfallsart (ILAE 2025) lines=1
+32 317 322 42	text=Fokaler Anfall mit beeinträchtigtem Bewusstsein lines=2
 32 376 338 33	text=Die Klassifikation wählst du oder das Behandlungsteam; HealthLog klassifiziert nicht. lines=2
 16 433 370 15	text=Übliche Dauer lines=1
 32 476 155 20	text=1 lines=1

@@ -343,9 +343,11 @@ silent	quick-intake-confirm	Button meds.quick.confirm.cancel	the capture shows t
 silent	insights-bp-week-start	Button bpWeek.option.start	the sheet it opens is open already
 silent	insights-metric-lab-choice	Button insights.labOverlay.choice	the menu it opens is open already
 silent	sharing-*	Button sharing.unified.result.share	shares a file through the provider of the app, which a module on its own has not
+silent	nothing-cut	Button hl.undoToast*	the capture lays out long texts; the toast has no dose behind it
 restless	insights-metric-sleep	designsystem.SheetWindow*	the sheet takes the height of its words, which come in while it opens
 restless	insights-*	screens.insights.sub.ScoreTimelineBars*	the sheet of the score grows to the full width while it opens, and the chart and the period bar measure themselves anew with it
 restless	insights-*	designsystem.HLChart*	the sheet of the score grows to the full width while it opens, and the chart and the period bar measure themselves anew with it
+restless	insights-*	designsystem.rememberDrawIn*	stands in the chart and runs whenever that is composed, see designsystem.HLChart*; it draws nothing and keeps its one value
 restless	insights-*	designsystem.hlChartScrub*	the sheet of the score grows to the full width while it opens, and the chart and the period bar measure themselves anew with it
 restless	insights-*	designsystem.HLGlassPeriodSegments*	the sheet of the score grows to the full width while it opens, and the chart and the period bar measure themselves anew with it
 unseen	shell-shared-file-loading	the rest of the screen	the file another app shared is taken once, and the second walk waits for it; documents-upload touches the same controls

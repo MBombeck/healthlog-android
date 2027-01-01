@@ -76,6 +76,8 @@ class DoseReminderStore(private val url: File) : LogoutClearable {
         val stands: Boolean = false,
         /** The phone was off, or its clock wrong, until its window was over. Nobody has heard of it. */
         val missed: Boolean = false,
+        /** A critical one that was told to ring then, and nobody knows yet whether the phone made a sound. */
+        val unheardSince: WireDate? = null,
     )
 
     /** The file before this one. */

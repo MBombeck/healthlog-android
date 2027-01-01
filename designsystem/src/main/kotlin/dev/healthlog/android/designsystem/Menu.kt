@@ -2,7 +2,9 @@ package dev.healthlog.android.designsystem
 
 import android.os.Build
 import android.view.WindowManager
+import androidx.activity.compose.PredictiveBackHandler
 import androidx.compose.animation.core.Animatable
+import androidx.compose.animation.core.AnimationVector1D
 import androidx.compose.foundation.background
 import androidx.compose.foundation.gestures.awaitEachGesture
 import androidx.compose.foundation.gestures.awaitFirstDown
@@ -31,6 +33,7 @@ import androidx.compose.runtime.SideEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.runtime.setValue
 import androidx.compose.runtime.staticCompositionLocalOf
@@ -42,7 +45,6 @@ import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.TransformOrigin
 import androidx.compose.ui.graphics.graphicsLayer
-import androidx.compose.ui.hapticfeedback.HapticFeedbackType
 import androidx.compose.ui.input.pointer.PointerEventPass
 import androidx.compose.ui.input.pointer.PointerEventTimeoutCancellationException
 import androidx.compose.ui.input.pointer.changedToUp
@@ -75,6 +77,8 @@ import androidx.compose.ui.window.Popup
 import androidx.compose.ui.window.PopupPositionProvider
 import androidx.compose.ui.window.PopupProperties
 import kotlin.math.roundToInt
+import kotlinx.coroutines.CancellationException
+import kotlinx.coroutines.launch
 
 /** `ButtonRole` */
 enum class ButtonRole { destructive, cancel }
@@ -164,7 +168,7 @@ internal fun ContextMenu(speaksEntries: Boolean, menu: MenuContent.() -> Unit, m
     var isPresented by remember { mutableStateOf(false) }
     val haptics = LocalHapticFeedback.current
     val open by rememberUpdatedState {
-        haptics.performHapticFeedback(HapticFeedbackType.LongPress)
+        haptics.performHapticFeedback(HLHaptic.lift)
         isPresented = true
     }
     val entries = MenuContent().apply(menu).items.filterIsInstance<MenuContent.Entry>()
@@ -209,7 +213,41 @@ internal fun ContextMenu(speaksEntries: Boolean, menu: MenuContent.() -> Unit, m
         propagateMinConstraints = true,
     ) {
         CompositionLocalProvider(LocalContextMenuGate provides gate, content)
-        if (isPresented) LiftedMenu(place, { isPresented = false }, menu, content)
+        LiftedMenu(isPresented, place, { isPresented = false }, menu, content)
+    }
+}
+
+/**
+ * From 0 to 1 as a menu opens, and back before it is gone. `null` while there
+ * is none.
+ */
+@Composable
+private fun menuShown(isPresented: Boolean): Animatable<Float, AnimationVector1D>? {
+    val shown = remember { Animatable(0f) }
+    var isThere by remember { mutableStateOf(false) }
+    val opens = hlAnimation(UnmeasuredMotion.menu())
+    val goes = hlAnimation(UnmeasuredMotion.menuGoes())
+    LaunchedEffect(isPresented) {
+        if (isPresented) isThere = true
+        shown.animateTo(if (isPresented) 1f else 0f, if (isPresented) opens else goes)
+        isThere = isPresented
+    }
+    return if (isPresented || isThere) shown else null
+}
+
+/** The back gesture takes the menu along: let go, it closes from there, or comes back. */
+@Composable
+private fun GoesWithBackGesture(shown: Animatable<Float, AnimationVector1D>, isPresented: Boolean, onDismiss: () -> Unit) {
+    val reduceMotion = LocalAccessibilityReduceMotion.current
+    val scope = rememberCoroutineScope()
+    PredictiveBackHandler(isPresented) { gesture ->
+        try {
+            gesture.collect { if (!reduceMotion) shown.snapTo(1f - UnmeasuredMotion.menuFollowsBack * it.progress) }
+            onDismiss()
+        } catch (cancelled: CancellationException) {
+            scope.launch { shown.animateTo(1f, UnmeasuredMotion.menuGoes()) }
+            throw cancelled
+        }
     }
 }
 
@@ -220,13 +258,17 @@ internal fun ContextMenu(speaksEntries: Boolean, menu: MenuContent.() -> Unit, m
  * first, so the two never lie on a neighbour that could be taken for the owner.
  */
 @Composable
-private fun LiftedMenu(place: Place, onDismiss: () -> Unit, menu: MenuContent.() -> Unit, content: @Composable () -> Unit) {
+private fun LiftedMenu(isPresented: Boolean, place: Place, onDismiss: () -> Unit, menu: MenuContent.() -> Unit, content: @Composable () -> Unit) {
+    val shown = menuShown(isPresented) ?: return
     val density = LocalDensity.current
     val above = with(density) { WindowInsets.statusBars.getTop(this) }
     val below = with(density) { WindowInsets.navigationBars.getBottom(this) }
     SteadyDialog(onDismiss, DialogProperties(usePlatformDefaultWidth = false, decorFitsSystemWindows = false)) {
         val window = (LocalView.current.parent as? DialogWindowProvider)?.window
+        GoesWithBackGesture(shown, isPresented, onDismiss)
         SideEffect {
+            // What goes no longer takes a touch, the page below has it again.
+            window?.setFlags(if (isPresented) 0 else WindowManager.LayoutParams.FLAG_NOT_TOUCHABLE, WindowManager.LayoutParams.FLAG_NOT_TOUCHABLE)
             window?.clearFlags(WindowManager.LayoutParams.FLAG_DIM_BEHIND)
             window?.setWindowAnimations(0)
             window?.setLayout(WindowManager.LayoutParams.MATCH_PARENT, WindowManager.LayoutParams.MATCH_PARENT)
@@ -235,9 +277,6 @@ private fun LiftedMenu(place: Place, onDismiss: () -> Unit, menu: MenuContent.()
                 window?.attributes = window.attributes.apply { blurBehindRadius = with(density) { UnmeasuredMotion.contextBlur.roundToPx() } }
             }
         }
-        val shown = remember { Animatable(0f) }
-        val spec = hlAnimation(UnmeasuredMotion.menu())
-        LaunchedEffect(Unit) { shown.animateTo(1f, spec) }
         Layout(
             content = {
                 Box(
@@ -255,7 +294,7 @@ private fun LiftedMenu(place: Place, onDismiss: () -> Unit, menu: MenuContent.()
                         .clearAndSetSemantics {},
                     propagateMinConstraints = true,
                 ) { content() }
-                MenuCard(menu, onDismiss, shown) { TransformOrigin(0.15f, 0.1f) }
+                MenuCard(menu, isPresented, onDismiss, shown) { TransformOrigin(0.15f, 0.1f) }
             },
             Modifier.fillMaxSize(),
         ) { (shade, card, hanging), constraints ->
@@ -286,15 +325,12 @@ private fun LiftedMenu(place: Place, onDismiss: () -> Unit, menu: MenuContent.()
 
 @Composable
 internal fun MenuPopup(isPresented: Boolean, onDismiss: () -> Unit, content: MenuContent.() -> Unit) {
-    if (!isPresented) return
+    val shown = menuShown(isPresented) ?: return
     val gap = with(LocalDensity.current) { 6.dp.roundToPx() }
     val margin = with(LocalDensity.current) { PopupShadowRoom.roundToPx() }
     val position = remember(gap, margin) { MenuPosition(gap, margin) }
-    Popup(position, onDismissRequest = onDismiss, properties = PopupProperties(focusable = true, clippingEnabled = false)) {
-        val shown = remember { Animatable(0f) }
-        val spec = hlAnimation(UnmeasuredMotion.menu())
-        LaunchedEffect(Unit) { shown.animateTo(1f, spec) }
-        MenuCard(content, onDismiss, shown, beside = { position.beside = it }) { TransformOrigin(position.originX, position.originY) }
+    Popup(position, onDismissRequest = onDismiss, properties = PopupProperties(focusable = isPresented, clippingEnabled = false)) {
+        MenuCard(content, isPresented, onDismiss, shown, beside = { position.beside = it }) { TransformOrigin(position.originX, position.originY) }
     }
 }
 
@@ -320,7 +356,9 @@ private fun Modifier.shadowRoom(windowWidth: Int, beside: (Int) -> Unit): Modifi
  * for a word that would break at a large text size.
  */
 @Composable
-private fun MenuCard(content: MenuContent.() -> Unit, onDismiss: () -> Unit, shown: Animatable<Float, *>, beside: (Int) -> Unit = {}, origin: () -> TransformOrigin) {
+private fun MenuCard(
+    content: MenuContent.() -> Unit, isPresented: Boolean, onDismiss: () -> Unit, shown: Animatable<Float, AnimationVector1D>, beside: (Int) -> Unit = {}, origin: () -> TransformOrigin,
+) {
     val shape = RoundedRectangle(HLRadius.xxl)
     val windowWidth = LocalWindowInfo.current.containerSize.width
     // Only then: a text that was asked for its narrowest width gets extra room above and below Korean letters.
@@ -328,6 +366,8 @@ private fun MenuCard(content: MenuContent.() -> Unit, onDismiss: () -> Unit, sho
     Column(
         Modifier
             .closesBeside(onDismiss)
+            // Closed, it is only a picture of itself.
+            .then(if (isPresented) Modifier else Modifier.clearAndSetSemantics {})
             .graphicsLayer {
                 alpha = shown.value.coerceIn(0f, 1f)
                 val scale = 0.7f + 0.3f * shown.value
@@ -351,6 +391,7 @@ private fun MenuCard(content: MenuContent.() -> Unit, onDismiss: () -> Unit, sho
         for (item in items) {
             when (item) {
                 is MenuContent.Entry -> MenuRow(item, hasLeading) {
+                    if (!isPresented) return@MenuRow
                     onDismiss()
                     item.action()
                 }

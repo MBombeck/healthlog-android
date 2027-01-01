@@ -2,8 +2,11 @@ package dev.healthlog.android.repositories
 
 import dev.healthlog.android.models.MedicationDoseHistoryRow
 import dev.healthlog.android.models.PaginatedIntakeEvent
+import dev.healthlog.android.stores.MedicationsStore
+import dev.healthlog.android.stores.repeatedDose
 import dev.healthlog.android.util.addingTimeInterval
 import dev.healthlog.android.util.timeIntervalSince
+import dev.healthlog.android.widgetshared.ResolvedDose
 import java.time.Instant
 import kotlin.math.abs
 
@@ -49,18 +52,29 @@ internal suspend fun MedicationsRepository.lookAfterTheWait(
 ): PaginatedIntakeEvent? {
     val around = slot ?: takenAt ?: return null
     currentRow(medicationId, around = around) { it.idempotencyKey == writeKey }?.let { return it }
-    val taken = doseHistory(medicationId, from = around.addingTimeInterval(-2 * halfADay), to = around.addingTimeInterval(2 * halfADay)).rows
-        .filter { row -> row.intake?.let { it.takenAt != null && !it.skipped && it.autoRecorded != true } == true }
+    val rows = doseHistory(medicationId, from = around.addingTimeInterval(-2 * halfADay), to = around.addingTimeInterval(2 * halfADay)).rows
+    val taken = rows.filter { row -> row.intake?.let { it.takenAt != null && !it.skipped && it.autoRecorded != true } == true }
     taken.firstOrNull { slot != null && !it.isAdHoc && abs(it.at.timeIntervalSince(slot)) < 60 }?.let {
         throw MedicationAlreadyTaken(takenAt = it.intake?.takenAt, source = it.intake?.source, slot = IntakeAnsweredSlot.Slot(it.at))
     }
     if (skipped || resent?.isConfirmed == true) return null
+    // A card names the moment of the tap where there is no slot.
+    val isOnNone = slot == null || (slot == takenAt && rows.none { !it.isAdHoc && abs(it.at.timeIntervalSince(slot)) < 60 })
+    if (isOnNone && takenAt != null) {
+        // The rule of the server, said here for one that does not have it yet: without a slot less than a minute apart is one dose.
+        taken.firstNotNullOfOrNull { row -> row.intake?.takeIf { row.isAdHoc && abs(checkNotNull(it.takenAt).timeIntervalSince(takenAt)) < MedicationsStore.repeatedDose } }
+            ?.let { throw MedicationAlreadyTaken(takenAt = it.takenAt, source = it.source, slot = IntakeAnsweredSlot.NoSlot) }
+    }
+    // What this phone wrote itself was on its page when the dose was entered, so that one is no question, see `waitedWith`.
+    val own = if (!isOnNone) emptyList() else {
+        ownDoseLedger.notes().filter { it.medicationId == medicationId && it.origin == ResolvedDose.ownWriteOrigin }.mapNotNull { it.takenAt }
+    }
     val moments = listOfNotNull(slot, takenAt)
     fun MedicationDoseHistoryRow.isWithin(reach: Double) = intake?.takenAt?.let { at ->
-        resent?.waitedWith.orEmpty().none { SeenIntake.isSameMoment(it, at) } && moments.any { abs(at.timeIntervalSince(it)) <= reach }
+        (own + resent?.waitedWith.orEmpty()).none { SeenIntake.isSameMoment(it, at) } && moments.any { abs(at.timeIntervalSince(it)) <= reach }
     } == true
     // Two doses taken as needed are often only hours apart. One that was entered again says nearly the same time.
-    val isUnclear = if (slot == null) taken.any { it.isWithin(DoseTakeRule.dueLead) } else taken.any { it.isAdHoc && it.isWithin(halfADay) }
+    val isUnclear = if (isOnNone) taken.any { it.isWithin(DoseTakeRule.dueLead) } else taken.any { it.isAdHoc && it.isWithin(halfADay) }
     if (isUnclear) throw DoseUnclear()
     return null
 }

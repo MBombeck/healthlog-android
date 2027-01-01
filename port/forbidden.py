@@ -36,10 +36,22 @@ CODE_RULES = [
     (LOGIC, r"\b(NumberFormat|DecimalFormat|SimpleDateFormat|DateTimeFormatter)\b", "formats without ICU; use LocaleFormats"),
     (MAIN, r"\bGlobalScope\b|\brunBlocking\b", "use Task { } or a suspend function"),
     (MAIN, r"\bprintln\(|\bandroid\.util\.Log\b", "use HLLog"),
+    (MAIN + r"(?!.*/HLHaptic\.kt$)", r"\bHapticFeedbackType\.\w|\bHapticFeedbackConstants\b", "name what it says with HLHaptic"),
 ]
 EXCEPTIONS = {
     "core/src/main/kotlin/dev/healthlog/android/util/HLClock.kt",
     "core/src/main/kotlin/dev/healthlog/android/util/LocaleFormats.kt",
+}
+# Kotlin files that still name the raw type of a haptic. Each has a line in behind.tsv and follows when that is
+# settled. The list only gets shorter.
+RAW_HAPTICS = {
+    "ActiveMedicationRow.kt",
+    "EditProfileScreen.kt",
+    "InsightsTargetBandEditorSheet.kt",
+    "MedicationsLayoutCustomizeSheet.kt",
+    "ScoreTimelinePage.kt",
+    "SettingsPageParts.kt",
+    "SourcePriorityEditorScreen.kt",
 }
 # Matched against build files, the version catalogue and resources, in full.
 TEXT_RULES = [
@@ -96,7 +108,7 @@ def problems_in(path, data):
             if ALLOWED.search(raw):
                 continue
             found += [f"{path}:{number}: {message}" for where, what, message in CODE_RULES
-                      if re.search(where, path) and re.search(what, line)]
+                      if re.search(where, path) and re.search(what, line) and not ("HLHaptic" in message and pathlib.PurePath(path).name in RAW_HAPTICS)]
     return found
 
 

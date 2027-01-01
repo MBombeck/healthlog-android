@@ -1,22 +1,23 @@
 package dev.healthlog.android.designsystem
 
 import androidx.compose.animation.AnimatedContent
+import androidx.compose.animation.EnterExitState
+import androidx.compose.animation.EnterTransition
+import androidx.compose.animation.ExitTransition
 import androidx.compose.animation.SizeTransform
 import androidx.compose.animation.core.FiniteAnimationSpec
-import androidx.compose.animation.fadeIn
-import androidx.compose.animation.fadeOut
-import androidx.compose.animation.slideInVertically
-import androidx.compose.animation.slideOutVertically
+import androidx.compose.animation.core.animateFloat
+import androidx.compose.animation.core.updateTransition
 import androidx.compose.animation.togetherWith
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.TransformOrigin
 import androidx.compose.ui.layout.layout
 import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.contentDescription
-import androidx.compose.ui.unit.IntOffset
 import kotlin.math.roundToInt
 
 /** Where a value stands decides how large it is set. */
@@ -132,10 +133,10 @@ private fun Stacked(parts: HLValueParts, size: HLValueSize) {
 private fun UnitText(text: String, size: HLValueSize, modifier: Modifier = Modifier) = Text(text, modifier, size.unitFont, HLText.secondary, lineLimit = 1)
 
 /**
- * `.hlNumericChange(_:)`: a shown number rolls to its new value in one beat,
- * downwards when it [countsDown]. With animations turned off the new value
- * stands there at once; iOS names a fade for that case but gives it no
- * animation to run in. iOS rolls digit by digit; here the number rolls as a whole.
+ * `.hlNumericChange(_:)`: the digits that differ roll to the new value in one
+ * beat, downwards when it [countsDown]; the others stand still. With animations
+ * turned off the new value stands there at once; iOS names a fade for that case
+ * but gives it no animation to run in.
  */
 @Composable
 fun HlNumericChange(
@@ -143,21 +144,16 @@ fun HlNumericChange(
     modifier: Modifier = Modifier,
     countsDown: Boolean = false,
     fade: FiniteAnimationSpec<Float> = swiftUISnappy(0.3),
-    slide: FiniteAnimationSpec<IntOffset> = swiftUISnappy(0.3, visibilityThreshold = IntOffset(1, 1)),
     content: @Composable (String) -> Unit,
 ) {
-    val fading = hlAnimation(fade)
-    val sliding = hlAnimation(slide)
-    val from = if (countsDown) -1 else 1
-    AnimatedContent(
-        targetState = text,
-        modifier = modifier,
-        transitionSpec = {
-            (slideInVertically(sliding) { from * it / 2 } + fadeIn(fading)) togetherWith
-                (slideOutVertically(sliding) { -from * it / 2 } + fadeOut(fading)) using SizeTransform(clip = false)
-        },
-        label = "number",
-    ) { content(it) }
+    val beat = hlAnimation(fade)
+    val number = updateTransition(text, label = "number")
+    number.AnimatedContent(modifier, transitionSpec = { EnterTransition.None togetherWith ExitTransition.None using SizeTransform(clip = false) }) { side ->
+        val share = transition.animateFloat({ beat }, label = "digits") { if (it == EnterExitState.Visible) 1f else 0f }
+        val arrives = side == number.targetState
+        val other = if (arrives) number.segment.initialState else number.targetState
+        CompositionLocalProvider(LocalRollingDigits provides RollingDigits(side, other, share, arrives, countsDown)) { content(side) }
+    }
 }
 
 // inlined: HLNumericChange: HlNumericChange

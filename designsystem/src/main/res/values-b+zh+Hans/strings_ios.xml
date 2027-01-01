@@ -1872,6 +1872,7 @@
     <string name="android_reminders_log_shownlocked">首次解锁前已提醒</string>
     <string name="android_reminders_log_title">提醒日志</string>
     <string name="android_reminders_obstacle_battery">HealthLog 的电池用量受到限制，提醒可能不会出现。</string>
+    <string name="android_reminders_obstacle_criticalsilent">关键药物闹钟在此手机上不会发出声音。</string>
     <string name="android_reminders_obstacle_doses">用药提醒已在系统设置中关闭。</string>
     <string name="android_reminders_obstacle_notifications">通知已关闭，不会出现任何提醒。</string>
     <string name="android_reminders_obstacle_ontime">提醒可能会延迟，或者根本不出现。</string>

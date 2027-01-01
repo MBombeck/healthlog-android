@@ -4,20 +4,20 @@
 16 288 370 15	role=staticText label=Intake tracking heading=True
 32 319 338 44	id=med.edit.trackIntake role=switch label=Track intake value=1 actionable=True
 16 395 370 15	role=staticText label=Schedule heading=True
-32 440 72 18	role=staticText label=How often
-120 438 250 20	role=button label=How often value=Flexible: a set number of days after each intake actionable=True
-32 500 182 18	role=staticText label=Interval
-222 500 46 18	role=staticText label=7 days
-276 493 47 32	role=button label=Decrement actionable=True
-323 493 47 32	role=button label=Increment actionable=True
-32 561 255 14	role=staticText label=Next dose about 7 days after your last intake.
-16 623 370 15	role=staticText label=Reminder times heading=True
-32 659 88 34	role=button label=Time 1 value=8:00 AM actionable=True
-16 730 370 15	role=staticText label=Course window heading=True
-32 774 64 18	role=staticText label=Starts on
-242 766 128 34	role=button label=Nov 30, 2026 actionable=True
-32 829 338 28	role=switch label=No end date value=1 actionable=True
-16 889 370 44	id=med.add.advanced role=button label=Advanced value=Collapsed actionable=True
+32 427 72 18	role=staticText label=How often
+32 445 338 42	role=button label=How often value=Flexible: a set number of days after each intake actionable=True
+32 516 182 18	role=staticText label=Interval
+222 516 46 18	role=staticText label=7 days
+276 509 47 32	role=button label=Decrement actionable=True
+323 509 47 32	role=button label=Increment actionable=True
+32 578 255 14	role=staticText label=Next dose about 7 days after your last intake.
+16 639 370 15	role=staticText label=Reminder times heading=True
+32 675 88 34	role=button label=Time 1 value=8:00 AM actionable=True
+16 746 370 15	role=staticText label=Course window heading=True
+32 791 64 18	role=staticText label=Starts on
+242 783 128 34	role=button label=Nov 30, 2026 actionable=True
+32 846 338 28	role=switch label=No end date value=1 actionable=True
+16 906 370 44	id=med.add.advanced role=button label=Advanced value=Collapsed actionable=True
 139 90 125 20	role=staticText label=Add medication heading=True
 16 78 44 44	id=hl.sheet.close role=button label=Cancel actionable=True
 342 78 44 44	id=hl.sheet.confirm role=button label=Add actionable=True
@@ -26,18 +26,18 @@
 16 288 370 15	text=Intake tracking lines=1
 32 332 86 18	text=Track intake lines=1
 16 395 370 15	text=Schedule lines=1
-32 440 72 18	text=How often lines=1
-120 438 234 20	text=Flexible: a set number of days after each intake lines=1
-32 500 182 18	text=Interval lines=1
-222 500 46 18	text=7 days lines=1
-32 561 255 14	text=Next dose about 7 days after your last intake. lines=1
-16 623 370 15	text=Reminder times lines=1
-44 666 64 20	text=8:00 AM lines=1
-16 730 370 15	text=Course window lines=1
-32 774 64 18	text=Starts on lines=1
-254 773 104 20	text=Nov 30, 2026 lines=1
-32 834 86 18	text=No end date lines=1
-155 902 73 18	text=Advanced lines=1
+32 427 72 18	text=How often lines=1
+32 445 322 42	text=Flexible: a set number of days after each intake lines=2
+32 516 182 18	text=Interval lines=1
+222 516 46 18	text=7 days lines=1
+32 578 255 14	text=Next dose about 7 days after your last intake. lines=1
+16 639 370 15	text=Reminder times lines=1
+44 682 64 20	text=8:00 AM lines=1
+16 746 370 15	text=Course window lines=1
+32 791 64 18	text=Starts on lines=1
+254 790 104 20	text=Nov 30, 2026 lines=1
+32 851 86 18	text=No end date lines=1
+155 919 73 18	text=Advanced lines=1
 139 90 125 20	text=Add medication lines=1
 # germanLargestFont
 32 183 338 35	role=textField label=z. B. Ozempic value=Ozempic actionable=True
@@ -45,20 +45,20 @@
 16 331 370 30	role=staticText label=Einnahme-Erfassung heading=True
 32 376 338 44	id=med.edit.trackIntake role=switch label=Einnahmen erfassen value=1 actionable=True
 16 452 370 30	role=staticText label=Zeitplan heading=True
-32 504 85 32	role=staticText label=Wie oft
-133 503 237 35	role=button label=Wie oft value=Flexibel: eine feste Anzahl Tage nach jeder Einnahme actionable=True
-32 564 147 32	role=staticText label=Intervall
-187 564 80 32	role=staticText label=7 Tage
-276 564 47 32	role=button label=Verringern actionable=True
-323 564 47 32	role=button label=Erhöhen actionable=True
-32 618 338 61	role=staticText label=Nächste Dosis etwa 7 Tage nach deiner letzten Einnahme.
-16 711 370 30	role=staticText label=Erinnerungszeiten heading=True
-32 757 100 43	role=button label=Zeit 1 value=08:00 actionable=True
-16 832 370 30	role=staticText label=Behandlungszeitraum heading=True
-32 878 136 32	role=staticText label=Beginnt am
-32 914 200 43	role=button label=30. Nov. 2026 actionable=True
-32 979 338 32	role=switch label=Kein Enddatum value=1 actionable=True
-16 1041 370 44	id=med.add.advanced role=button label=Erweitert value=Eingeklappt actionable=True
+32 498 85 32	role=staticText label=Wie oft
+32 530 338 110	role=button label=Wie oft value=Flexibel: eine feste Anzahl Tage nach jeder Einnahme actionable=True
+32 662 147 32	role=staticText label=Intervall
+187 662 80 32	role=staticText label=7 Tage
+276 662 47 32	role=button label=Verringern actionable=True
+323 662 47 32	role=button label=Erhöhen actionable=True
+32 716 338 61	role=staticText label=Nächste Dosis etwa 7 Tage nach deiner letzten Einnahme.
+16 809 370 30	role=staticText label=Erinnerungszeiten heading=True
+32 855 100 43	role=button label=Zeit 1 value=08:00 actionable=True
+16 931 370 30	role=staticText label=Behandlungszeitraum heading=True
+32 976 136 32	role=staticText label=Beginnt am
+32 1013 200 43	role=button label=30. Nov. 2026 actionable=True
+32 1077 338 32	role=switch label=Kein Enddatum value=1 actionable=True
+16 1139 370 44	id=med.add.advanced role=button label=Erweitert value=Eingeklappt actionable=True
 138 87 126 27	role=staticText label=Medikament heading=True
 16 78 44 44	id=hl.sheet.close role=button label=Abbrechen actionable=True
 342 78 44 44	id=hl.sheet.confirm role=button label=Hinzufügen actionable=True
@@ -67,18 +67,18 @@
 16 331 370 30	text=Einnahme-Erfassung lines=1
 32 382 243 32	text=Einnahmen erfassen lines=1
 16 452 370 30	text=Zeitplan lines=1
-32 504 85 32	text=Wie oft lines=1
-133 503 209 35	text=Flexibel: eine feste Anzahl Tage nach jeder Einnahme lines=1
-32 564 147 32	text=Intervall lines=1
-187 564 80 32	text=7 Tage lines=1
-32 618 338 61	text=Nächste Dosis etwa 7 Tage nach deiner letzten Einnahme. lines=2
-16 711 370 30	text=Erinnerungszeiten lines=1
-44 761 76 35	text=08:00 lines=1
-16 832 370 30	text=Behandlungszeitraum lines=1
-32 878 136 32	text=Beginnt am lines=1
-44 918 176 35	text=30. Nov. 2026 lines=1
-32 979 182 32	text=Kein Enddatum lines=1
-129 1047 112 32	text=Erweitert lines=1
+32 498 85 32	text=Wie oft lines=1
+32 530 310 110	text=Flexibel: eine feste Anzahl Tage nach jeder Einnahme lines=3
+32 662 147 32	text=Intervall lines=1
+187 662 80 32	text=7 Tage lines=1
+32 716 338 61	text=Nächste Dosis etwa 7 Tage nach deiner letzten Einnahme. lines=2
+16 809 370 30	text=Erinnerungszeiten lines=1
+44 859 76 35	text=08:00 lines=1
+16 931 370 30	text=Behandlungszeitraum lines=1
+32 976 136 32	text=Beginnt am lines=1
+44 1017 176 35	text=30. Nov. 2026 lines=1
+32 1077 182 32	text=Kein Enddatum lines=1
+129 1145 112 32	text=Erweitert lines=1
 138 87 126 27	text=Medikament lines=1
 # germanLight
 32 172 338 20	role=textField label=z. B. Ozempic value=Ozempic actionable=True
@@ -86,20 +86,20 @@
 16 288 370 15	role=staticText label=Einnahme-Erfassung heading=True
 32 319 338 44	id=med.edit.trackIntake role=switch label=Einnahmen erfassen value=1 actionable=True
 16 395 370 15	role=staticText label=Zeitplan heading=True
-32 440 51 18	role=staticText label=Wie oft
-99 438 271 20	role=button label=Wie oft value=Flexibel: eine feste Anzahl Tage nach jeder Einnahme actionable=True
-32 500 181 18	role=staticText label=Intervall
-221 500 47 18	role=staticText label=7 Tage
-276 493 47 32	role=button label=Verringern actionable=True
-323 493 47 32	role=button label=Erhöhen actionable=True
-32 561 327 14	role=staticText label=Nächste Dosis etwa 7 Tage nach deiner letzten Einnahme.
-16 623 370 15	role=staticText label=Erinnerungszeiten heading=True
-32 659 70 34	role=button label=Zeit 1 value=08:00 actionable=True
-16 730 370 15	role=staticText label=Behandlungszeitraum heading=True
-32 774 80 18	role=staticText label=Beginnt am
-238 766 132 34	role=button label=30. Nov. 2026 actionable=True
-32 829 338 28	role=switch label=Kein Enddatum value=1 actionable=True
-16 889 370 44	id=med.add.advanced role=button label=Erweitert value=Eingeklappt actionable=True
+32 427 51 18	role=staticText label=Wie oft
+32 445 338 42	role=button label=Wie oft value=Flexibel: eine feste Anzahl Tage nach jeder Einnahme actionable=True
+32 516 181 18	role=staticText label=Intervall
+221 516 47 18	role=staticText label=7 Tage
+276 509 47 32	role=button label=Verringern actionable=True
+323 509 47 32	role=button label=Erhöhen actionable=True
+32 578 327 14	role=staticText label=Nächste Dosis etwa 7 Tage nach deiner letzten Einnahme.
+16 639 370 15	role=staticText label=Erinnerungszeiten heading=True
+32 675 70 34	role=button label=Zeit 1 value=08:00 actionable=True
+16 746 370 15	role=staticText label=Behandlungszeitraum heading=True
+32 791 80 18	role=staticText label=Beginnt am
+238 783 132 34	role=button label=30. Nov. 2026 actionable=True
+32 846 338 28	role=switch label=Kein Enddatum value=1 actionable=True
+16 906 370 44	id=med.add.advanced role=button label=Erweitert value=Eingeklappt actionable=True
 152 90 99 20	role=staticText label=Medikament heading=True
 16 78 44 44	id=hl.sheet.close role=button label=Abbrechen actionable=True
 342 78 44 44	id=hl.sheet.confirm role=button label=Hinzufügen actionable=True
@@ -108,18 +108,18 @@
 16 288 370 15	text=Einnahme-Erfassung lines=1
 32 332 144 18	text=Einnahmen erfassen lines=1
 16 395 370 15	text=Zeitplan lines=1
-32 440 51 18	text=Wie oft lines=1
-99 438 255 20	text=Flexibel: eine feste Anzahl Tage nach jeder Einnahme lines=1
-32 500 181 18	text=Intervall lines=1
-221 500 47 18	text=7 Tage lines=1
-32 561 327 14	text=Nächste Dosis etwa 7 Tage nach deiner letzten Einnahme. lines=1
-16 623 370 15	text=Erinnerungszeiten lines=1
-44 666 46 20	text=08:00 lines=1
-16 730 370 15	text=Behandlungszeitraum lines=1
-32 774 80 18	text=Beginnt am lines=1
-250 773 108 20	text=30. Nov. 2026 lines=1
-32 834 106 18	text=Kein Enddatum lines=1
-159 902 65 18	text=Erweitert lines=1
+32 427 51 18	text=Wie oft lines=1
+32 445 322 42	text=Flexibel: eine feste Anzahl Tage nach jeder Einnahme lines=2
+32 516 181 18	text=Intervall lines=1
+221 516 47 18	text=7 Tage lines=1
+32 578 327 14	text=Nächste Dosis etwa 7 Tage nach deiner letzten Einnahme. lines=1
+16 639 370 15	text=Erinnerungszeiten lines=1
+44 682 46 20	text=08:00 lines=1
+16 746 370 15	text=Behandlungszeitraum lines=1
+32 791 80 18	text=Beginnt am lines=1
+250 790 108 20	text=30. Nov. 2026 lines=1
+32 851 106 18	text=Kein Enddatum lines=1
+159 919 65 18	text=Erweitert lines=1
 152 90 99 20	text=Medikament lines=1
 # koreanLight
 32 174 338 20	role=textField label=예: Ozempic value=Ozempic actionable=True

@@ -40,6 +40,7 @@ import dev.healthlog.android.designsystem.HLSpace
 import dev.healthlog.android.designsystem.HLTextRole
 import dev.healthlog.android.designsystem.HLTimeRange
 import dev.healthlog.android.designsystem.HLValueFormat
+import dev.healthlog.android.designsystem.HLZoomTransitionRule
 import dev.healthlog.android.designsystem.LocalDynamicTypeSize
 import dev.healthlog.android.designsystem.Sheet
 import dev.healthlog.android.designsystem.Text
@@ -47,6 +48,7 @@ import dev.healthlog.android.designsystem.accessibilityChartDescriptor
 import dev.healthlog.android.designsystem.automaticDomain
 import dev.healthlog.android.designsystem.chartTicks
 import dev.healthlog.android.designsystem.hlChartScrub
+import dev.healthlog.android.designsystem.hlZoomSource
 import dev.healthlog.android.designsystem.localizedString
 import dev.healthlog.android.designsystem.monotonePath
 import dev.healthlog.android.models.RecordedNumber
@@ -107,7 +109,7 @@ fun BiomarkerChart(
     val chart = @Composable { height: Dp, open: (() -> Unit)? -> Chart(series, unit, fractionDigits, referenceLow, referenceHigh, height, open) }
     if (hasCourse) {
         val open by rememberUpdatedState { onFullscreen(true) }
-        HLCard(modifier = modifier.testTag("chart.card").pointerInput(Unit) { detectTapGestures { open() } }) {
+        HLCard(modifier = modifier.testTag("chart.card").hlZoomSource(HLZoomTransitionRule.chart).pointerInput(Unit) { detectTapGestures { open() } }) {
             Column(verticalArrangement = Arrangement.spacedBy(HLSpace.sm)) {
                 chart(HLChartStyle.heightRegular) { open() }
                 if (caption != null) Text(caption, HLTextRole.factLabel, Modifier.testTag("chart.card.caption"))

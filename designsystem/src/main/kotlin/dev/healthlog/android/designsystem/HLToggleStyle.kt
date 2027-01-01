@@ -19,7 +19,6 @@ import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.draw.drawBehind
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.drawOutline
-import androidx.compose.ui.hapticfeedback.HapticFeedbackType
 import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.unit.IntOffset
@@ -66,7 +65,7 @@ internal fun Modifier.toggle(isOn: Boolean, isEnabled: Boolean, onChange: (Boole
         enabled = isEnabled,
         role = Role.Switch,
         onValueChange = {
-            haptics.performHapticFeedback(if (it) HapticFeedbackType.ToggleOn else HapticFeedbackType.ToggleOff)
+            haptics.performHapticFeedback(if (it) HLHaptic.on else HLHaptic.off)
             onChange(it)
         },
     )

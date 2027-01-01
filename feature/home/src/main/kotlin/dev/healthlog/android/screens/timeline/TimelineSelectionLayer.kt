@@ -15,7 +15,6 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.geometry.Offset
-import androidx.compose.ui.hapticfeedback.HapticFeedbackType
 import androidx.compose.ui.input.pointer.AwaitPointerEventScope
 import androidx.compose.ui.input.pointer.PointerEventPass
 import androidx.compose.ui.input.pointer.PointerEventTimeoutCancellationException
@@ -29,6 +28,7 @@ import androidx.compose.ui.semantics.stateDescription
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import dev.healthlog.android.designsystem.HLDateFormat
+import dev.healthlog.android.designsystem.HLHaptic
 import dev.healthlog.android.designsystem.HLRadius
 import dev.healthlog.android.designsystem.HLText
 import dev.healthlog.android.designsystem.OnChange
@@ -54,7 +54,7 @@ fun TimelineSelectionLayer(store: TimelineStore, window: TimelineWindow, bucket:
     val haptics = LocalHapticFeedback.current
     val current by rememberUpdatedState(window)
     val currentBucket by rememberUpdatedState(bucket)
-    OnChange(store.selectedDay?.let { TimelineDay.bucketStart(it, bucket) }) { _, _ -> haptics.performHapticFeedback(HapticFeedbackType.SegmentTick) }
+    OnChange(store.selectedDay?.let { TimelineDay.bucketStart(it, bucket) }) { _, _ -> haptics.performHapticFeedback(HLHaptic.selection) }
     Box(
         modifier.width(width).fillMaxHeight().clearAndSetSemantics {}.pointerInput(store) {
             timelineGestures(

@@ -34,7 +34,6 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.geometry.Rect
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.hapticfeedback.HapticFeedbackType
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.layout.boundsInParent
 import androidx.compose.ui.layout.onPlaced
@@ -102,7 +101,7 @@ fun <Option : HLRangeOption> HLFloatingPeriodControl(
                 MenuPicker(
                     accessibilityLabelText, options, selection,
                     {
-                        if (it != selection) haptics.performHapticFeedback(HapticFeedbackType.SegmentTick)
+                        if (it != selection) haptics.performHapticFeedback(HLHaptic.selection)
                         onSelect(it)
                     },
                     { it.rangeAccessibilityLabel },
@@ -179,7 +178,7 @@ fun <Option : HLRangeOption> HLGlassPeriodSegments(options: List<Option>, select
     var touched by remember(options) { mutableStateOf<Option?>(null) }
     val shown = touched ?: selection
     val choose by rememberUpdatedState({ chosen: Option -> if (chosen != selection) onSelect(chosen) })
-    OnChange(shown) { _, _ -> haptics.performHapticFeedback(HapticFeedbackType.SegmentTick) }
+    OnChange(shown) { _, _ -> haptics.performHapticFeedback(HLHaptic.selection) }
     BoxWithConstraints(
         modifier
             .fillMaxWidth()

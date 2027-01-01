@@ -24,7 +24,11 @@ class ReminderAccessReader(private val context: Context) {
         ringsOnTime = DoseAlarmScheduler(context).canBeExact,
         isBatteryRestricted = context.getSystemService(ActivityManager::class.java).isBackgroundRestricted,
         showsCriticalDoses = !remindsCritically || !NotificationChannels.criticalDose.isOff(context),
+        silencesCriticalDoses = remindsCritically && lastingSilence() != null,
     )
+
+    /** A call ends by itself. */
+    private fun lastingSilence(): CriticalSilence? = PhoneAlarmSound(context).wantedSilence().takeIf { it != CriticalSilence.call }
 
     /** Whether the system still has a question to show. From Android 13 on, and only until it was answered with no twice. */
     val asksForNotifications: Boolean
@@ -40,9 +44,10 @@ class ReminderAccessReader(private val context: Context) {
     @SuppressLint("BatteryLife", "InlinedApi") // Its manifest line is taken out of the build for Google Play; the second page exists wherever this obstacle does.
     fun fix(obstacle: ReminderAccess.Obstacle): Intent = when (obstacle) {
         ReminderAccess.Obstacle.notificationsOff -> notificationSettings()
-        ReminderAccess.Obstacle.dosesOff -> Intent(Settings.ACTION_CHANNEL_NOTIFICATION_SETTINGS)
-            .putExtra(Settings.EXTRA_APP_PACKAGE, context.packageName)
-            .putExtra(Settings.EXTRA_CHANNEL_ID, (if (NotificationChannels.dose.isOff(context)) NotificationChannels.dose else NotificationChannels.criticalDose).id)
+        ReminderAccess.Obstacle.dosesOff -> settings(if (NotificationChannels.dose.isOff(context)) NotificationChannels.dose else NotificationChannels.criticalDose)
+        // The volumes, and on the same page the way to "Do not disturb".
+        ReminderAccess.Obstacle.criticalSilent ->
+            if (lastingSilence() == CriticalSilence.soundTakenAway) settings(NotificationChannels.criticalDose) else Intent(Settings.ACTION_SOUND_SETTINGS)
         ReminderAccess.Obstacle.batteryRestricted -> Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS, page)
         ReminderAccess.Obstacle.notOnTime ->
             if (mayAskForExemption) {
@@ -51,6 +56,10 @@ class ReminderAccessReader(private val context: Context) {
                 Intent(Settings.ACTION_REQUEST_SCHEDULE_EXACT_ALARM, page)
             }
     }
+
+    private fun settings(kind: NotificationChannels): Intent = Intent(Settings.ACTION_CHANNEL_NOTIFICATION_SETTINGS)
+        .putExtra(Settings.EXTRA_APP_PACKAGE, context.packageName)
+        .putExtra(Settings.EXTRA_CHANNEL_ID, kind.id)
 
     fun notificationSettings(): Intent = Intent(Settings.ACTION_APP_NOTIFICATION_SETTINGS).putExtra(Settings.EXTRA_APP_PACKAGE, context.packageName)
 
@@ -65,7 +74,7 @@ class ReminderAccessReader(private val context: Context) {
         val version = context.packageManager.getPackageInfo(context.packageName, 0).versionName
         return listOf(
             "HealthLog $version, ${Build.MANUFACTURER} ${Build.MODEL}, Android ${Build.VERSION.RELEASE} (${Build.VERSION.SDK_INT})",
-            "notifications ${access.showsNotifications}, doses ${access.showsDoses}, critical ${access.showsCriticalDoses}, on time ${access.ringsOnTime}, " +
+            "notifications ${access.showsNotifications}, doses ${access.showsDoses}, critical ${access.showsCriticalDoses}, critical silent ${access.silencesCriticalDoses}, on time ${access.ringsOnTime}, " +
                 "battery exempt $exempt, battery restricted ${access.isBatteryRestricted}",
         )
     }

@@ -1872,6 +1872,7 @@
     <string name="android_reminders_log_shownlocked">첫 잠금 해제 전 알림 표시됨</string>
     <string name="android_reminders_log_title">알림 기록</string>
     <string name="android_reminders_obstacle_battery">HealthLog의 배터리 사용이 제한되어 있어요. 알림이 오지 않을 수 있어요.</string>
+    <string name="android_reminders_obstacle_criticalsilent">이 휴대폰에서는 중요 복용 알람 소리가 나지 않아요.</string>
     <string name="android_reminders_obstacle_doses">시스템 설정에서 복용 알림이 꺼져 있어요.</string>
     <string name="android_reminders_obstacle_notifications">알림이 꺼져 있어요. 복용 알림이 표시되지 않아요.</string>
     <string name="android_reminders_obstacle_ontime">알림이 늦거나 오지 않을 수 있어요.</string>

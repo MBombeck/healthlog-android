@@ -173,7 +173,7 @@ private fun FormCard(store: UnifiedSharingStore) = HLCard(localizedString("shari
             for (form in UnifiedSharingStore.OutputForm.entries) {
                 HLChoiceRow(
                     UnifiedSharingCopy.formTitle(form), modifier = Modifier.testTag("sharing.unified.form.${form.rawValue}"), symbol = UnifiedSharingCopy.formSymbol(form),
-                    isSelected = store.outputForm == form, mode = HLChoiceRow.Mode.singleOpen, wraps = true,
+                    isSelected = store.outputForm == form, mode = HLChoiceRow.Mode.singleOpen,
                 ) { store.setOutputForm(form) }
             }
         }

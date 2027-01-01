@@ -1872,6 +1872,7 @@
     <string name="android_reminders_log_shownlocked">Herinnerd voor de eerste ontgrendeling</string>
     <string name="android_reminders_log_title">Herinneringenlogboek</string>
     <string name="android_reminders_obstacle_battery">Het batterijgebruik van HealthLog is beperkt. Herinneringen kunnen uitblijven.</string>
+    <string name="android_reminders_obstacle_criticalsilent">Kritieke medicatiealarmen maken geen geluid op deze telefoon.</string>
     <string name="android_reminders_obstacle_doses">Medicatieherinneringen staan uit in de systeeminstellingen.</string>
     <string name="android_reminders_obstacle_notifications">Meldingen staan uit. Er verschijnt geen herinnering.</string>
     <string name="android_reminders_obstacle_ontime">Herinneringen kunnen te laat komen of uitblijven.</string>

@@ -32,8 +32,8 @@
 16 152 370 15	role=staticText label=Label heading=True
 32 195 338 20	id=MeasurementReminderCreateSheet.label role=textField label=e.g. Annual blood test actionable=True
 32 259 338 44	id=MeasurementReminderCreateSheet.type role=other
-32 272 133 18	role=staticText label=Measurement type
-181 271 189 20	role=button label=Measurement type value=Free text (no measurement) actionable=True
+32 262 133 18	role=staticText label=Measurement type
+32 280 228 20	role=button label=Measurement type value=Free text (no measurement) actionable=True
 32 319 338 33	role=staticText label=With a measurement type, the reminder resolves itself when a matching reading arrives.
 32 383 338 32	id=MeasurementReminderCreateSheet.cadenceMode role=other
 32 383 338 32	role=other label=Cadence
@@ -109,8 +109,8 @@
 16 152 370 15	text=Label lines=1
 32 195 338 20	lines=1
 32 195 338 20	text=e.g. Annual blood test lines=1
-32 272 133 18	text=Measurement type lines=1
-181 271 173 20	text=Free text (no measurement) lines=1
+32 262 133 18	text=Measurement type lines=1
+32 280 211 20	text=Free text (no measurement) lines=1
 32 319 338 33	text=With a measurement type, the reminder resolves itself when a matching reading arrives. lines=2
 93 391 47 15	text=Interval lines=1
 258 391 55 15	text=Calendar lines=1
@@ -296,7 +296,7 @@
 16 152 370 15	role=staticText label=Bezeichnung heading=True
 32 195 338 20	id=MeasurementReminderCreateSheet.label role=textField label=z. B. Jährlicher Bluttest actionable=True
 32 259 338 44	id=MeasurementReminderCreateSheet.type role=other
-32 272 70 18	role=staticText label=Messwert
+32 273 70 18	role=staticText label=Messwert
 170 271 200 20	role=button label=Messwert value=Freitext (kein Messwert) actionable=True
 32 319 338 33	role=staticText label=Mit Messwert erledigt sich die Erinnerung, sobald ein passender Wert eintrifft.
 32 383 338 32	id=MeasurementReminderCreateSheet.cadenceMode role=other
@@ -374,7 +374,7 @@
 16 152 370 15	text=Bezeichnung lines=1
 32 195 338 20	lines=1
 32 195 338 20	text=z. B. Jährlicher Bluttest lines=1
-32 272 70 18	text=Messwert lines=1
+32 273 70 18	text=Messwert lines=1
 170 271 184 20	text=Freitext (kein Messwert) lines=1
 32 319 338 33	text=Mit Messwert erledigt sich die Erinnerung, sobald ein passender Wert eintrifft. lines=2
 91 391 51 15	text=Intervall lines=1

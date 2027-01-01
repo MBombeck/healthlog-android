@@ -24,7 +24,7 @@ import androidx.compose.ui.unit.dp
  * A segmented picker that becomes a menu before it cuts a word. A segment is as
  * wide as every other one, so a long label loses its end, and then nobody can
  * read what they pick. Decided on the labels: every segment as wide as the
- * longest one plus the inset. [wraps] lets the word of the menu take a second line.
+ * longest one plus the inset.
  */
 @Composable
 fun <T> HLAdaptiveSegmentedPicker(
@@ -34,7 +34,6 @@ fun <T> HLAdaptiveSegmentedPicker(
     onSelect: (T) -> Unit,
     label: @Composable (T) -> String,
     modifier: Modifier = Modifier,
-    wraps: Boolean = false,
 ) = ViewThatFits(
     modifier,
     forms = listOf(
@@ -45,7 +44,7 @@ fun <T> HLAdaptiveSegmentedPicker(
         },
         {
             Box(Modifier.heightIn(min = HLHitTarget.minimum), contentAlignment = Alignment.CenterStart) {
-                MenuPicker(title, options, selection, onSelect, label, wraps = wraps)
+                MenuPicker(title, options, selection, onSelect, label)
             }
         },
     ),

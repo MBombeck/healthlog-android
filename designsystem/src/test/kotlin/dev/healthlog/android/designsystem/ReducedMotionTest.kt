@@ -17,6 +17,7 @@ import androidx.compose.ui.MotionDurationScale
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalView
 import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.test.onAllNodesWithTag
 import androidx.compose.ui.unit.dp
 import androidx.test.core.app.ApplicationProvider
 import dev.healthlog.android.testing.capture.CaptureVariant
@@ -94,6 +95,22 @@ class ReducedMotionTest(private val variant: CaptureVariant) : ScreenCapture(var
             // A page that has asked for the status bar before, as every page of the app has.
             HLNavigationPage(null, title = "Seite") {}
             Sheet(isShown, { isShown = false }) { HLSheetScaffold("Titel", Modifier.testTag("sheet")) { Text("Inhalt") } }
+        }
+    }
+
+    @Test
+    fun `a line stands there at once`() {
+        var isShown by mutableStateOf(false)
+        capture("reduced-line", before = {
+            frameByFrame {
+                runOnUiThread { isShown = true }
+                while (onAllNodesWithTag("line").fetchSemanticsNodes().isEmpty()) record(1) {}
+                val seen = record(20) { picture() }
+                assertTrue(seen.all { it.sameAs(seen.first()) })
+            }
+        }) {
+            view = LocalView.current
+            Box(Modifier.testTag("line").size(300.dp, 80.dp)) { if (isShown) HLSparkline(listOf(3.0, 5.0, 4.0, 7.0)) }
         }
     }
 }

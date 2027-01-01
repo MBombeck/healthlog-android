@@ -41,11 +41,11 @@
 166 211 192 48	id=insights.tabStrip.pill.medications role=button label=Medikamente actionable=True selected=True
 366 211 76 48	id=insights.tabStrip.pill.ecg role=button label=EKG actionable=True
 450 213 58 44	id=insights.tabStrip.customize role=button label=Tab-Leiste anpassen actionable=True
-25 795 77 53	id=house role=button label=Dashboard actionable=True
-94 795 77 53	id=pills role=button label=Medikamente actionable=True
+25 795 72 53	id=house role=button label=Dashboard actionable=True
+90 795 87 53	id=pills role=button label=Medikamente actionable=True
 173 794 56 56	id=plus.circle role=button label=Messwert erfassen actionable=True
-231 795 77 53	id=sparkles role=button label=Insights actionable=True selected=True
-300 795 77 53	id=ellipsis role=button label=Mehr actionable=True
+225 795 80 53	id=sparkles role=button label=Insights actionable=True selected=True
+297 795 80 53	id=ellipsis role=button label=Mehr actionable=True
 16 74 259 49	text=Medikamente
 16 74 259 49	text=Medikamente lines=1
 32 296 203 35	text=Lisinopril 10 mg lines=1
@@ -71,11 +71,11 @@
 221 134 121 34	id=insights.tabStrip.pill.medications role=button label=Medikamente actionable=True selected=True
 350 134 54 34	id=insights.tabStrip.pill.ecg role=button label=EKG actionable=True
 413 135 43 32	id=insights.tabStrip.customize role=button label=Tab-Leiste anpassen actionable=True
-25 795 77 53	id=house role=button label=Dashboard actionable=True
-94 795 77 53	id=pills role=button label=Medikamente actionable=True
+25 795 80 53	id=house role=button label=Dashboard actionable=True
+97 795 80 53	id=pills role=button label=Medikamente actionable=True
 173 794 56 56	id=plus.circle role=button label=Messwert erfassen actionable=True
-231 795 77 53	id=sparkles role=button label=Insights actionable=True selected=True
-300 795 77 53	id=ellipsis role=button label=Mehr actionable=True
+225 795 80 53	id=sparkles role=button label=Insights actionable=True selected=True
+297 795 80 53	id=ellipsis role=button label=Mehr actionable=True
 16 74 214 41	text=Medikamente
 16 74 214 41	text=Medikamente lines=1
 32 204 124 20	text=Lisinopril 10 mg lines=1

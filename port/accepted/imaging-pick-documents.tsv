@@ -24,9 +24,9 @@
 0 62 402 812	id=imaging.picker role=other
 56 156 318 20	role=textField label=Search by title or filename actionable=True
 32 212 338 44	id=imaging.picker.row role=button label=Befund Knie, Nov 12, 2026 actionable=True selected=True
-32 272 338 44	id=imaging.picker.row role=button label=Mammografie, Vorbefund aus einer anderen Praxis mit langem Namen, Jun 2, 2024 actionable=True
-32 332 338 44	id=imaging.picker.row role=button label=Laborbericht, Nov 18, 2026 actionable=True
-32 392 338 44	id=imaging.picker.row role=button label=Entlassbrief, May 1, 2024 actionable=True
+32 272 338 54	id=imaging.picker.row role=button label=Mammografie, Vorbefund aus einer anderen Praxis mit langem Namen, Jun 2, 2024 actionable=True
+32 342 338 44	id=imaging.picker.row role=button label=Laborbericht, Nov 18, 2026 actionable=True
+32 402 338 44	id=imaging.picker.row role=button label=Entlassbrief, May 1, 2024 actionable=True
 137 90 127 20	role=staticText label=Pick documents heading=True
 16 78 44 44	id=BackButton role=button label=Back actionable=True
 32 165 35 18	text=Type lines=1
@@ -50,12 +50,12 @@
 56 156 318 20	text=Search by title or filename lines=1
 70 217 86 18	text=Befund Knie lines=1
 70 237 75 14	text=Nov 12, 2026 lines=1
-70 277 300 18	text=Mammografie, Vorbefund aus einer anderen Praxis mit langem Namen lines=1
-70 297 69 14	text=Jun 2, 2024 lines=1
-70 337 91 18	text=Laborbericht lines=1
-70 357 75 14	text=Nov 18, 2026 lines=1
-70 397 84 18	text=Entlassbrief lines=1
-70 417 69 14	text=May 1, 2024 lines=1
+70 272 300 38	text=Mammografie, Vorbefund aus einer anderen Praxis mit langem Namen lines=2
+70 312 69 14	text=Jun 2, 2024 lines=1
+70 347 91 18	text=Laborbericht lines=1
+70 367 75 14	text=Nov 18, 2026 lines=1
+70 407 84 18	text=Entlassbrief lines=1
+70 427 69 14	text=May 1, 2024 lines=1
 137 90 127 20	text=Pick documents lines=1
 # germanLargestFont
 0 62 402 812	id=imaging.sheet role=other
@@ -106,7 +106,7 @@
 32 1012 129 32	text=Hochladen lines=1
 100 87 203 27	text=Neue Untersuchung lines=1
 70 149 304 35	lines=1
-70 149 304 35	text=Nach Titel oder Dateiname suchen lines=1
+70 149 304 35	text=Nach Titel oder Dateiname suchen lines=1 cut=True
 32 249 147 32	text=Befund Knie lines=1
 32 283 140 29	text=12. Nov. 2026 lines=1
 32 396 338 104	text=Mammografie, Vorbefund aus einer anderen Praxis mit langem Namen lines=3
@@ -142,9 +142,9 @@
 0 62 402 812	id=imaging.picker role=other
 56 156 318 20	role=textField label=Nach Titel oder Dateiname suchen actionable=True
 32 212 338 44	id=imaging.picker.row role=button label=Befund Knie, 12. Nov. 2026 actionable=True selected=True
-32 272 338 44	id=imaging.picker.row role=button label=Mammografie, Vorbefund aus einer anderen Praxis mit langem Namen, 2. Juni 2024 actionable=True
-32 332 338 44	id=imaging.picker.row role=button label=Laborbericht, 18. Nov. 2026 actionable=True
-32 392 338 44	id=imaging.picker.row role=button label=Entlassbrief, 1. Mai 2024 actionable=True
+32 272 338 54	id=imaging.picker.row role=button label=Mammografie, Vorbefund aus einer anderen Praxis mit langem Namen, 2. Juni 2024 actionable=True
+32 342 338 44	id=imaging.picker.row role=button label=Laborbericht, 18. Nov. 2026 actionable=True
+32 402 338 44	id=imaging.picker.row role=button label=Entlassbrief, 1. Mai 2024 actionable=True
 125 90 152 20	role=staticText label=Dokumente wählen heading=True
 16 78 44 44	id=BackButton role=button label=Zurück actionable=True
 32 165 22 18	text=Art lines=1
@@ -168,12 +168,12 @@
 56 156 318 20	text=Nach Titel oder Dateiname suchen lines=1
 70 217 86 18	text=Befund Knie lines=1
 70 237 78 14	text=12. Nov. 2026 lines=1
-70 277 300 18	text=Mammografie, Vorbefund aus einer anderen Praxis mit langem Namen lines=1
-70 297 71 14	text=2. Juni 2024 lines=1
-70 337 91 18	text=Laborbericht lines=1
-70 357 78 14	text=18. Nov. 2026 lines=1
-70 397 84 18	text=Entlassbrief lines=1
-70 417 65 14	text=1. Mai 2024 lines=1
+70 272 300 38	text=Mammografie, Vorbefund aus einer anderen Praxis mit langem Namen lines=2
+70 312 71 14	text=2. Juni 2024 lines=1
+70 347 91 18	text=Laborbericht lines=1
+70 367 78 14	text=18. Nov. 2026 lines=1
+70 407 84 18	text=Entlassbrief lines=1
+70 427 65 14	text=1. Mai 2024 lines=1
 125 90 152 20	text=Dokumente wählen lines=1
 # koreanLight
 0 62 402 812	id=imaging.sheet role=other
@@ -201,9 +201,9 @@
 0 62 402 812	id=imaging.picker role=other
 56 154 318 25	role=textField label=제목 또는 파일 이름으로 검색 actionable=True
 32 212 338 44	id=imaging.picker.row role=button label=Befund Knie, 2026년 11월 12일 actionable=True selected=True
-32 272 338 44	id=imaging.picker.row role=button label=Mammografie, Vorbefund aus einer anderen Praxis mit langem Namen, 2024년 6월 2일 actionable=True
-32 332 338 44	id=imaging.picker.row role=button label=Laborbericht, 2026년 11월 18일 actionable=True
-32 392 338 44	id=imaging.picker.row role=button label=Entlassbrief, 2024년 5월 1일 actionable=True
+32 272 338 58	id=imaging.picker.row role=button label=Mammografie, Vorbefund aus einer anderen Praxis mit langem Namen, 2024년 6월 2일 actionable=True
+32 346 338 44	id=imaging.picker.row role=button label=Laborbericht, 2026년 11월 18일 actionable=True
+32 406 338 44	id=imaging.picker.row role=button label=Entlassbrief, 2024년 5월 1일 actionable=True
 152 87 98 25	role=staticText label=문서에서 선택 heading=True
 16 78 44 44	id=BackButton role=button label=뒤로 actionable=True
 32 163 28 22	text=종류 lines=1
@@ -227,10 +227,10 @@
 56 154 318 25	text=제목 또는 파일 이름으로 검색 lines=1
 70 215 86 18	text=Befund Knie lines=1
 70 235 92 18	text=2026년 11월 12일 lines=1
-70 275 300 18	text=Mammografie, Vorbefund aus einer anderen Praxis mit langem Namen lines=1
-70 295 85 18	text=2024년 6월 2일 lines=1
-70 335 91 18	text=Laborbericht lines=1
-70 355 92 18	text=2026년 11월 18일 lines=1
-70 395 84 18	text=Entlassbrief lines=1
-70 415 82 18	text=2024년 5월 1일 lines=1
+70 272 300 38	text=Mammografie, Vorbefund aus einer anderen Praxis mit langem Namen lines=2
+70 312 85 18	text=2024년 6월 2일 lines=1
+70 349 91 18	text=Laborbericht lines=1
+70 369 92 18	text=2026년 11월 18일 lines=1
+70 409 84 18	text=Entlassbrief lines=1
+70 429 82 18	text=2024년 5월 1일 lines=1
 152 87 98 25	text=문서에서 선택 lines=1

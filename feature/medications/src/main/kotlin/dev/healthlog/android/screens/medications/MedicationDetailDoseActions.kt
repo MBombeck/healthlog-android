@@ -13,7 +13,6 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.hapticfeedback.HapticFeedbackType
 import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.ui.platform.testTag
 import dev.healthlog.android.designsystem.Disabled
@@ -21,6 +20,7 @@ import dev.healthlog.android.designsystem.HLCard
 import dev.healthlog.android.designsystem.HLColor
 import dev.healthlog.android.designsystem.HLFactGroup
 import dev.healthlog.android.designsystem.HLFactRow
+import dev.healthlog.android.designsystem.HLHaptic
 import dev.healthlog.android.designsystem.HLLinkButton
 import dev.healthlog.android.designsystem.HLSpace
 import dev.healthlog.android.designsystem.HLText
@@ -78,7 +78,7 @@ fun MedicationDetailDoseActions(
     var takePulse by remember { mutableIntStateOf(0) }
     var isWorking by remember { mutableStateOf(false) }
     val haptics = LocalHapticFeedback.current
-    OnChange(takePulse) { _, _ -> haptics.performHapticFeedback(HapticFeedbackType.Confirm) }
+    OnChange(takePulse) { _, _ -> haptics.performHapticFeedback(HLHaptic.success) }
 
     val now = HLClock.now()
     val zone = store.profileTimeZone

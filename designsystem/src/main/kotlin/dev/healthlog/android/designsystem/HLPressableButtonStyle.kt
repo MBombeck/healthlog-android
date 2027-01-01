@@ -10,7 +10,6 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.graphicsLayer
-import androidx.compose.ui.hapticfeedback.HapticFeedbackType
 import androidx.compose.ui.platform.LocalHapticFeedback
 
 /**
@@ -37,7 +36,7 @@ class HLPressableButtonStyle(val hover: Hover = Hover.highlight) : ButtonStyle {
         val isPressed by interactionSource.collectIsPressedAsState()
         val haptics = LocalHapticFeedback.current
         // Only when the finger goes down: one tap is felt once.
-        OnChange(isPressed) { _, pressed -> if (pressed) haptics.performHapticFeedback(HapticFeedbackType.SegmentTick) }
+        OnChange(isPressed) { _, pressed -> if (pressed) haptics.performHapticFeedback(HLHaptic.selection) }
         if (LocalAccessibilityReduceMotion.current) return Modifier
         val scale by animateFloatAsState(scale(isPressed), pressAnimation(isPressed), label = "press")
         return Modifier.graphicsLayer {

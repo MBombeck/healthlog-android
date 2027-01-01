@@ -30,16 +30,20 @@ data/src/main/**/services/CreateAttempt.kt: from iOS 1.8; its line in map.tsv co
 data/src/main/**/repositories/OutboxQueue+Turns.kt: two changes of one record keep their order; in iOS 1.7 a waiting older one writes over a newer one
 designsystem/src/main/**/Alert.kt: .alert
 designsystem/src/main/**/AppleRegions.kt: how iOS writes clocks and numbers per region
+designsystem/src/main/**/Arrival.kt: loaded content comes up in its card instead of replacing the skeleton in one frame
+designsystem/src/main/**/Bounce.kt: .symbolEffect(.bounce)
 designsystem/src/main/**/Button.kt: Button
 designsystem/src/main/**/ChartPath.kt: the line of LineMark
 designsystem/src/main/**/DatePicker.kt: DatePicker
 designsystem/src/main/**/DeviceClock.kt: the 24-hour switch of the phone
 designsystem/src/main/**/Divider.kt: Divider
+designsystem/src/main/**/DrawIn.kt: a series or a ring is drawn once when it is first seen; on iOS it stands there at once
 designsystem/src/main/**/DynamicTypeSize.kt: DynamicTypeSize
 designsystem/src/main/**/Gestures.kt: gestures a control of SwiftUI has on its own
 designsystem/src/main/**/HLAppearance.kt: ColorScheme and the system colours
 designsystem/src/main/**/HLColorAssets.kt: the colour sets of the asset catalogue, written by port/tokens.py
 designsystem/src/main/**/HLEnvironment.kt: the values SwiftUI hands down
+designsystem/src/main/**/HLHaptic.kt: the kinds of .sensoryFeedback, by their meaning
 designsystem/src/main/**/HLLayout+Insets.kt: EdgeInsets of the tokens
 designsystem/src/main/**/IcuFormats.kt: the formats of Foundation with ICU
 designsystem/src/main/**/Image.kt: Image(systemName:)
@@ -54,7 +58,9 @@ designsystem/src/main/**/OnChange.kt: .onChange(of:)
 designsystem/src/main/**/Overscroll.kt: the rubber band
 designsystem/src/main/**/Picker.kt: Picker
 designsystem/src/main/**/ProgressView.kt: ProgressView
+designsystem/src/main/**/RollingDigits.kt: how .contentTransition(.numericText()) draws
 designsystem/src/main/**/ScaledMetric.kt: @ScaledMetric
+designsystem/src/main/**/ScrollTransition.kt: .scrollTransition of SwiftUI
 designsystem/src/main/**/ScrollView.kt: ScrollView
 designsystem/src/main/**/Shapes.kt: RoundedRectangle, Capsule and Circle
 designsystem/src/main/**/Sheet.kt: .sheet and .fullScreenCover
@@ -69,6 +75,7 @@ data/src/main/**/cache/DoseReminderStore.kt: what an alarm needs when nothing el
 data/src/main/**/cache/ReminderLog.kt: when each reminder came, for whoever measures a phone
 data/src/main/**/stores/LocalReminders.kt: hands the stores' state to the alarms; iOS joins the same in several files of AppContainer
 platform/src/main/**/services/DoseActions.kt: take, later and skip in a notification
+platform/src/main/**/services/AlarmSound.kt: whether the phone rings, and a tone for when it does not
 platform/src/main/**/services/DoseAlarmScheduler.kt: AlarmManager
 platform/src/main/**/services/DoseNotification.kt: what a notification looks like
 platform/src/main/**/services/DoseReminderReceivers.kt: BroadcastReceiver

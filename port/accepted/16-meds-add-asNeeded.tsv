@@ -35,14 +35,14 @@
 16 331 370 30	role=staticText label=Einnahme-Erfassung heading=True
 32 376 338 44	id=med.edit.trackIntake role=switch label=Einnahmen erfassen value=1 actionable=True
 16 452 370 30	role=staticText label=Zeitplan heading=True
-32 504 85 32	role=staticText label=Wie oft
-133 503 237 35	role=button label=Wie oft value=Bei Bedarf (nur protokollieren) actionable=True
-32 558 338 93	role=staticText label=Keine Erinnerungen oder Zeitplan. Protokolliere einfach jede Dosis bei der Einnahme.
-16 683 370 30	role=staticText label=Behandlungszeitraum heading=True
-32 728 136 32	role=staticText label=Beginnt am
-32 765 200 43	role=button label=30. Nov. 2026 actionable=True
-32 829 338 32	role=switch label=Kein Enddatum value=1 actionable=True
-16 891 370 44	id=med.add.advanced role=button label=Erweitert value=Eingeklappt actionable=True
+32 498 85 32	role=staticText label=Wie oft
+32 530 338 72	role=button label=Wie oft value=Bei Bedarf (nur protokollieren) actionable=True
+32 619 338 93	role=staticText label=Keine Erinnerungen oder Zeitplan. Protokolliere einfach jede Dosis bei der Einnahme.
+16 743 370 30	role=staticText label=Behandlungszeitraum heading=True
+32 789 136 32	role=staticText label=Beginnt am
+32 825 200 43	role=button label=30. Nov. 2026 actionable=True
+32 890 338 32	role=switch label=Kein Enddatum value=1 actionable=True
+16 952 370 44	id=med.add.advanced role=button label=Erweitert value=Eingeklappt actionable=True
 138 87 126 27	role=staticText label=Medikament heading=True
 16 78 44 44	id=hl.sheet.close role=button label=Abbrechen actionable=True
 342 78 44 44	id=hl.sheet.confirm role=button label=Hinzufügen actionable=True
@@ -51,14 +51,14 @@
 16 331 370 30	text=Einnahme-Erfassung lines=1
 32 382 243 32	text=Einnahmen erfassen lines=1
 16 452 370 30	text=Zeitplan lines=1
-32 504 85 32	text=Wie oft lines=1
-133 503 209 35	text=Bei Bedarf (nur protokollieren) lines=1
-32 558 338 93	text=Keine Erinnerungen oder Zeitplan. Protokolliere einfach jede Dosis bei der Einnahme. lines=3
-16 683 370 30	text=Behandlungszeitraum lines=1
-32 728 136 32	text=Beginnt am lines=1
-44 769 176 35	text=30. Nov. 2026 lines=1
-32 829 182 32	text=Kein Enddatum lines=1
-129 897 112 32	text=Erweitert lines=1
+32 498 85 32	text=Wie oft lines=1
+32 530 310 72	text=Bei Bedarf (nur protokollieren) lines=2
+32 619 338 93	text=Keine Erinnerungen oder Zeitplan. Protokolliere einfach jede Dosis bei der Einnahme. lines=3
+16 743 370 30	text=Behandlungszeitraum lines=1
+32 789 136 32	text=Beginnt am lines=1
+44 829 176 35	text=30. Nov. 2026 lines=1
+32 890 182 32	text=Kein Enddatum lines=1
+129 958 112 32	text=Erweitert lines=1
 138 87 126 27	text=Medikament lines=1
 # germanLight
 32 172 338 20	role=textField label=z. B. Ozempic value=Ozempic actionable=True

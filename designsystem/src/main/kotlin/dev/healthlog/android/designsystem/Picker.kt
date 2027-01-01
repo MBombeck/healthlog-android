@@ -118,7 +118,7 @@ fun <T> Picker(
     enabled: Boolean = true,
     detail: (T) -> String? = { null },
     systemImage: ((T) -> String)? = null,
-) = FlowRow(modifier.fillMaxWidth(), Arrangement.SpaceBetween, itemVerticalAlignment = Alignment.CenterVertically) {
+) = FlowRow(modifier.fillMaxWidth(), Arrangement.SpaceBetween, Arrangement.Center, Alignment.CenterVertically) {
     Box(Modifier.padding(end = HLSpace.lg)) { HLRowTitle(title) }
     Box {
         MenuPicker(title, options, selection, onSelect, label, enabled = enabled, detail = detail, systemImage = systemImage)

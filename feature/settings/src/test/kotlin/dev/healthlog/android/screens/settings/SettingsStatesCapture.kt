@@ -172,9 +172,7 @@ class SettingsStatesCapture(private val variant: CaptureVariant) : ScreenCapture
     @Test
     fun heldWritesInfo() {
         val world = world()
-        runBlocking {
-            world.container.outbox.enqueue(OutboxQueue.Operation(kind = OutboxKind.createMeasurement, payload = "{}".encodeUtf8(), ownerUserID = "user-1", lastError = "parked:refused"))
-        }
+        world.holds(OutboxKind.syncHealthKitSample, "{}".encodeUtf8(), "parked:refused")
         page("settings-server-held-info", SettingsRoute.serverSync, world) {
             waitForTag("settings.server.commitRow")
             waitForTag("settings.hkdiag.info")

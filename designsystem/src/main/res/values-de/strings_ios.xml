@@ -6694,10 +6694,11 @@
     <string name="settings_dashboard_scorerowvisible">Scores anzeigen</string>
     <string name="settings_dashboard_todaycardvisible">Obere Karte anzeigen</string>
     <string name="settings_date_format_auto">Automatisch</string>
-    <string name="settings_date_format_dmy">Tag/Monat/Jahr</string>
-    <string name="settings_date_format_mdy">Monat/Tag/Jahr</string>
+    <string name="settings_date_format_dmy">TT.MM.JJJJ</string>
+    <string name="settings_date_format_dmy_slash">TT/MM/JJJJ</string>
+    <string name="settings_date_format_mdy">MM/TT/JJJJ</string>
     <string name="settings_date_format_title">Datumsformat</string>
-    <string name="settings_date_format_ymd">Jahr/Monat/Tag</string>
+    <string name="settings_date_format_ymd">JJJJ-MM-TT</string>
     <string name="settings_diabetes_title">Glukose-Zielwerte</string>
     <string name="settings_diabetes_toggle_caption">Verwendet die strengeren ADA-Glukose-Zielwerte.</string>
     <string name="settings_diabetes_toggle_label">Ich habe Diabetes</string>

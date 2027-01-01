@@ -246,7 +246,6 @@ HealthLog/Stores/UnifiedSharingStore+VisitWindow.swift	e078e96b3fc4f926	5abcc5c4
 HealthLog/Stores/UnifiedSharingStore.swift	226daa8183cf4247	03fb5e257a362f76	changed since iOS 1.8.0, reference is iOS 1.8.0 (ported)
 HealthLog/Stores/VisitsStore.swift	6a8f45db6ef2d038	82a01744d150b77d	changed since iOS 1.8.0, reference is iOS 1.8.0 (ported)
 HealthLog/Stores/WhoopIntegrationStore.swift	a9338762ca3bf233	32edeebe48e52921	changed since iOS 1.8.0, reference is iOS 1.8.0 (ported)
-HealthLog/Util/AppLanguage.swift	2805bc498a47d9e0	c4d1cb47353e957b	changed since iOS 1.8.0, reference is iOS 1.8.0 (ported)
 HealthLog/Util/HLError.swift	4bd9032d1cc54ce5	45d4c66478e342b9	changed since iOS 1.8.0, reference is iOS 1.8.0 (ported)
 HealthLog/Util/ImageThumbnail.swift	80f845552ce944de	-	no row in map.tsv
 HealthLog/Util/JSONDecoder+HLDefault.swift	7d0ab14cf593dbf8	caaa4e7a01cf06ca	changed since iOS 1.8.0, reference is iOS 1.8.0 (ported)

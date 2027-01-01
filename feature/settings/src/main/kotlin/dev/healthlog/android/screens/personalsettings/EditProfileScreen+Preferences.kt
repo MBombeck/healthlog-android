@@ -43,9 +43,10 @@ internal fun FormatsSection(settings: SettingsStore) = Section(header = { HLSect
         localizedString("settings.time_format.title"), settings.timeFormat, { Task { settings.setTimeFormat(it) } }, HLTimeFormat.entries,
         Modifier.testTag("editProfile.timeFormatPicker"),
     ) { it.label }
+    val dateFormat = HLDateFormat.entries.fromRawValue(settings.profile?.shownDateFormat) ?: HLDateFormat.auto
     HLFormPicker(
-        localizedString("settings.date_format.title"), HLDateFormat.entries.fromRawValue(settings.profile?.dateFormat) ?: HLDateFormat.auto,
-        { Task { settings.setDateFormat(it.rawValue) } }, HLDateFormat.entries, Modifier.testTag("editProfile.dateFormatPicker"),
+        localizedString("settings.date_format.title"), dateFormat,
+        { Task { settings.setDateFormat(it.rawValue) } }, HLDateFormat.choices(dateFormat), Modifier.testTag("editProfile.dateFormatPicker"),
     ) { it.label }
     // Only a server that knows the setting gets the row.
     HLWeekStart.stored(`in` = HLWeekStart.observed.value)?.let { weekStart ->

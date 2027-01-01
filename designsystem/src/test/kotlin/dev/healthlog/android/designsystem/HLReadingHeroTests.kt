@@ -46,12 +46,12 @@ class HLReadingHeroTests {
         assertEquals(listOf(HLTextRole.heroValue, HLTextRole.valueUnit, HLTextRole.rowSubtitle), listOf(HLReadingHeroStyle.numberRole, HLReadingHeroStyle.unitRole, HLReadingHeroStyle.dateRole))
 
     @Test
-    fun `the date line follows the chosen clock and order`() {
+    fun `the date line follows the chosen clock and the language`() {
         val afternoon = "2026-11-30T13:05:00Z"
         assertTrue(text(afternoon), text(afternoon).contains("14:05"))
         val twelve = text(afternoon, time = HLTimeFormat.twelveHour)
         assertTrue(twelve, twelve.contains("2:05") && !twelve.contains("14"))
-        assertTrue(text(afternoon, order = HLDateFormat.monthDayYear), text(afternoon, order = HLDateFormat.monthDayYear).contains(Regex("Nov\\.? 30")))
+        for (order in HLDateFormat.entries) assertEquals("a month in words stays German, $order", text(afternoon), text(afternoon, order = order))
     }
 
     @Test

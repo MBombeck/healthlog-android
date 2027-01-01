@@ -2006,7 +2006,7 @@ HealthLog/Stores/WorkoutPageMerge.swift	b851b31335b87ec1	1.8.0	data/src/main/kot
 HealthLog/Stores/WorkoutsStore.swift	d01f7fd167a5eea7	1.8.0	data/src/main/kotlin/dev/healthlog/android/stores/WorkoutsStore.kt	ported	data		transferred from iOS 1.7.3
 HealthLog/Util/AchievementPoints.swift	ac22cbd8742bb4df	1.8.0	core/src/main/kotlin/dev/healthlog/android/util/AchievementPoints.kt	ported	core		
 HealthLog/Util/AppEnvironment.swift	3a3667257a41843a	1.8.0	core/src/main/kotlin/dev/healthlog/android/util/AppEnvironment.kt	ported	core		iOS 1.8.0 needs no change here: no host has been retired here either
-HealthLog/Util/AppLanguage.swift	99ab1be114068224	1.8.0	core/src/main/kotlin/dev/healthlog/android/util/AppLanguage.kt	ported	core		
+HealthLog/Util/AppLanguage.swift	8652b3ee39d6ee57	1.8.0	core/src/main/kotlin/dev/healthlog/android/util/AppLanguage.kt	ported	core		
 HealthLog/Util/BatchBodyGzip.swift	bb86ffeb9e33256b	1.8.0		dropped	data		packs the two batch routes of Apple Health (measurements, workouts); the health sync of this app has routes of its own
 HealthLog/Util/CalendarDate.swift	d35c216c85dfd057	1.8.0	core/src/main/kotlin/dev/healthlog/android/util/CalendarDate.kt	ported	core		the caller names the account zone, no default; iOS 1.8.0 needs no change here: a faster parser with the same answers
 HealthLog/Util/DateOnlyInput.swift	0fbeee0748fc1732	1.8.0	core/src/main/kotlin/dev/healthlog/android/util/DateOnlyInput.kt	ported	core		

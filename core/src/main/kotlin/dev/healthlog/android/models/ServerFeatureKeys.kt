@@ -103,6 +103,9 @@ enum class ServerFeatureKey(override val rawValue: String) : RawRepresentable {
 
     /** The delivery form `TOPICAL` and the dose unit `applications`, held back like [readinessNightParts] and named on the writes as well. */
     topical("medication.topical"),
+
+    /** `DMY_SLASH` as a date format. A server without the key refuses it. */
+    dateFormatSlashes("profile.date-format-slashes"),
 }
 
 /** The keys of the last answer, as one text with a line for each. */

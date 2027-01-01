@@ -402,6 +402,52 @@ class AppContainerTest {
     }
 
     @Test
+    fun `the date format is read as chosen, and an unknown one as the server names it for older apps`() = onMain {
+        val answers = server.answer
+        var formats = ""
+        server.answer = { if (it.url.encodedPath == "/api/user/profile") Answer.data("""{"username":"user-a","locale":"de",$formats}""") else answers(it) }
+        for ((answer, shown) in listOf(
+            """"dateFormat":"DMY","dateFormatExact":"DMY_SLASH"""" to "DMY_SLASH",
+            """"dateFormat":"DMY","dateFormatExact":"DMY_DASH"""" to "DMY",
+            """"dateFormat":"MDY"""" to "MDY",
+            """"dateFormat":"QUARTERS"""" to "QUARTERS",
+        )) {
+            formats = answer
+            val container = container(keychain(server, signedIn = false))
+            container.signIn("a")
+            container.settingsStore.load()
+            assertEquals(answer, shown, defaults.string("hl.settings.dateFormat"))
+            container.authStore.logout()
+        }
+    }
+
+    @Test
+    fun `slashes go out as the date format, and dots leave them again`() = onMain {
+        val answers = server.answer
+        val sent = mutableListOf<String>()
+        var stored = "DMY_SLASH"
+        server.answer = {
+            if (it.url.encodedPath == "/api/user/profile") {
+                if (it.method == "PATCH") {
+                    sent += it.body?.utf8().orEmpty()
+                    stored = Json.parseToJsonElement(sent.last()).jsonObject.getValue("dateFormat").jsonPrimitive.content
+                }
+                Answer.data("""{"username":"user-a","locale":"de","dateFormat":"DMY","dateFormatExact":"$stored"}""")
+            } else {
+                answers(it)
+            }
+        }
+        val container = container(keychain(server, signedIn = false))
+        container.signIn("a")
+        container.settingsStore.load()
+        assertTrue(container.settingsStore.setDateFormat("DMY"))
+        assertEquals("DMY", defaults.string("hl.settings.dateFormat"))
+        assertTrue(container.settingsStore.setDateFormat("DMY_SLASH"))
+        assertEquals("DMY_SLASH", defaults.string("hl.settings.dateFormat"))
+        assertEquals(listOf("""{"dateFormat":"DMY"}""", """{"dateFormat":"DMY_SLASH"}"""), sent)
+    }
+
+    @Test
     fun `a new install is dark, whatever the phone says`() {
         assertEquals(AppearanceMode.dark, container(keychain(server)).settingsStore.appearance)
         defaults.set("system", "hl.settings.appearance")

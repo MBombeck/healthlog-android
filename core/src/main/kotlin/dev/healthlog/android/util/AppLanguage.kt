@@ -73,25 +73,6 @@ enum class AppLanguage(override val rawValue: String) : RawRepresentable {
             zhHans -> "zh_CN"
         }
 
-    /** A locale in this language that writes day, month, year in this order. No Korean and no Chinese one does. */
-    val dayMonthYearLocale: Locale
-        get() = when (this) {
-            de -> Locale.forLanguageTag("de-DE")
-            en -> Locale.forLanguageTag("en-GB")
-            nl -> Locale.forLanguageTag("nl-NL")
-            ko -> Locale.forLanguageTag("en-GB")
-            es -> Locale.forLanguageTag("es-ES")
-            ru -> Locale.forLanguageTag("ru-RU")
-            zhHans -> Locale.forLanguageTag("en-GB")
-        }
-
-    /** Whether a date is written year first, whatever order the person picked. */
-    val spellsDateYearFirst: Boolean
-        get() = when (this) {
-            ko, zhHans -> true
-            de, en, nl, es, ru -> false
-        }
-
     /** A short day without a year: German writes the month as a number, the others name it, Chinese in front of the day. */
     val shortDayMonthTemplate: String
         get() = when (this) {
@@ -155,3 +136,5 @@ enum class AppLanguage(override val rawValue: String) : RawRepresentable {
 }
 
 // omitted: pinnedPreferredLanguage: a test pins `Locale.getDefault()` instead
+// omitted: dayMonthYearLocale, spellsDateYearFirst: which locale writes a chosen order stands in `HLDateFormat.locale`
+// omitted: onDevicePromptCopyReady: the app asks no model on the phone

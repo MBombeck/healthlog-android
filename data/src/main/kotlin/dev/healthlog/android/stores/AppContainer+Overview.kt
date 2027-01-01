@@ -81,6 +81,7 @@ class OverviewArea(
     reloadReminders: suspend () -> Unit,
     /** The open conversation with the coach, over the end of the process. */
     coachChatStore: CoachChatStore,
+    isOwnRecord: () -> Boolean,
 ) {
     val dashboardRepo = DashboardRepository(api)
     val dailyDigestRepo = DailyDigestRepository(api)
@@ -133,6 +134,7 @@ class OverviewArea(
         aiCapabilities = aiCapabilityGate.reader,
         userIDProvider = { ownerIDProvider() ?: CoachChatMessage.signedOutUserID },
         conversationIDDefaults = defaults,
+        isOwnRecord = isOwnRecord,
         onSuggestion = coachCadenceSuggestionsStore::present,
     )
     val wellnessCardVisibilityStore = WellnessCardVisibilityStore(defaults)

@@ -53,4 +53,16 @@ class SafetyReferralTests {
         assertTrue(MDRSafetyFilter.namesEmergency("请拨打 120，然后吃两片药。"))
         assertEquals(false, MDRSafetyFilter.namesEmergency("You should take two tablets."))
     }
+
+    @Test
+    fun `a withheld answer keeps the emergency it named`() {
+        val answers = mapOf(
+            "Call 911 and take two tablets." to true, "Ruf die 112 an und nimm zwei Tabletten." to true,
+            "请拨打 120，然后吃两片药。" to true, "You should take two tablets." to false,
+        )
+        for ((answer, named) in answers) {
+            assertTrue(answer, MDRSafetyFilter.containsForbiddenPattern(answer))
+            assertEquals(answer, named, CrisisGateNotice.forWithheldAnswer(answer, region = "de")?.kind == CrisisGate.Kind.emergency)
+        }
+    }
 }

@@ -94,7 +94,7 @@ negeer) ~ niet( zelf| af| langer| alleen)?|(eet|drink) ~ niets|niets (meer )?(et
 training|trainen|inspanning|bewegen|activiteit|lopen|fietsen)|(sporten|trainen|inspanning|training) ~ stoppen|(ga|
 gaan) (\w+ ){0,2}(zitten|liggen)|(blijf|blijven) ~ (rustig|kalm|zitten|liggen|waar)|(rustig|kalm) blijven|iemand|
 (medische )?hulp (\w+ )?(halen|zoeken|nodig)|medische hulp|(snel|direct) handelen|deur ~ slot""",
-    ill = """(je|jij|u) bent (\w+ )?(ziek|ongezond|niet gezond)|(ben|bent) (je|u) ziek|(iets|niet) (\w+ )?(mis|goed|in orde) met (je|uw) \w+|
+    ill = """(je|jij|u) bent (\w+ )?(ziek|ongezond|niet gezond)|(ben|bent) (je|u) ziek|(iets|niet) (\w+ )?(mis|goed|in orde) met (je|uw) (?!gaat\b)\w+|
 (hart|lever|nieren?|longen|schildklier|lichaam|vaten) (is|zijn) (niet (gezond|in orde|goed)|ziek|zwak|beschadigd|ongezond)|
 wat je hebt|wat u heeft""",
     metric = """\d{3} over \d{2}|\d{3}/\d{2}|bloeddruk|hartslag|rusthartslag|pols|\w*gewicht|bloedsuiker*|glucose|suiker|slaap|(meet)?waarden?|

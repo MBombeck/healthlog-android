@@ -357,6 +357,7 @@ class AppContainer(
         briefingConsent = ::briefingConsent,
         reloadReminders = { bodyData.measurementRemindersStore.load(force = true) },
         coachChatStore = CoachChatStore(file = filesDirectory?.resolve("coach.sealed"), cipher = fileCipher),
+        isOwnRecord = { authStore.activeSharedRecord == null },
     )
 
     val coachAboutMeStore = CoachAboutMeStore(overview.coachAboutMeRepo)

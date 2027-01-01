@@ -4299,6 +4299,7 @@
     <string name="labs_refusal_unit_unknownanalyte">HealthLog не может пересчитать этот показатель в другую единицу. Введите значение в единице показателя.</string>
     <string name="labs_refusal_unit_unknownunit">HealthLog не знает эту единицу. Проверьте написание или введите значение в единице показателя.</string>
     <string name="labs_refusal_unitlocked">У этого показателя уже есть результаты, поэтому его единицу изменить нельзя. Сохранённые значения показывались бы в новой единице без пересчёта.</string>
+    <string name="labs_refusal_unitmoved">У этого показателя теперь другая единица. Проверьте значение и сохраните ещё раз.</string>
     <string name="labs_refusal_unitunset">У этого показателя есть значения, сохранённые без единицы. Сначала задайте единицу показателя, затем сохраните значение ещё раз.</string>
     <string name="labs_row_a11y">%1$s, %2$s, %3$s</string>
     <string name="labs_save_failed">Не удалось сохранить. Попробуйте ещё раз.</string>
@@ -4345,6 +4346,7 @@
     <string name="labs_specimen_saliva">слюна</string>
     <string name="labs_specimen_stool">кал</string>
     <string name="labs_specimen_urine">моча</string>
+    <string name="labs_unit_missing">Нет единицы</string>
     <string name="labs_unit_none">Без единицы</string>
     <string name="labs_unit_nonehint">Для коэффициента или индекса, например МНО или холестерин/ЛПВП.</string>
     <string name="labs_unit_placeholder">например, мг/л</string>

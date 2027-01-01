@@ -247,10 +247,23 @@ class LabsStore(internal val repository: LabsRepository, private val undo: UndoC
         }
     }
 
-    suspend fun updateLab(id: String, patch: LabResultPatch): Boolean = write(onQueued = { labs = labs.map { if (it.id == id) it.applying(patch) else it } }) {
-        repository.updateLab(id, patch)
-        it.requireCurrent()
-        load()
+    /** A marker that took another unit meanwhile is read again with its readings, so the form can show the value under the new one. */
+    suspend fun updateLab(id: String, patch: LabResultPatch): Boolean {
+        var unitMoved = false
+        val saved = write(
+            onQueued = { labs = labs.map { if (it.id == id) it.applying(patch) else it } },
+            onFailure = { unitMoved = LabsRefusal.isMarkerUnitMoved(it) },
+        ) {
+            repository.updateLab(id, patch)
+            it.requireCurrent()
+            load()
+        }
+        if (unitMoved) {
+            val said = lastError
+            load()
+            lastError = said
+        }
+        return saved
     }
 
     /**

@@ -4299,6 +4299,7 @@
     <string name="labs_refusal_unit_unknownanalyte">HealthLog 无法把该标志物换算为其他单位。请按标志物的单位输入数值。</string>
     <string name="labs_refusal_unit_unknownunit">HealthLog 不认识该单位。请检查拼写，或按标志物的单位输入数值。</string>
     <string name="labs_refusal_unitlocked">该标志物已有读数，因此单位无法更改。已存储的数值会以新单位显示而不会换算。</string>
+    <string name="labs_refusal_unitmoved">该指标的单位已更改。请检查数值后重新保存。</string>
     <string name="labs_refusal_unitunset">该标志物有未设单位保存的数值。请先设置该标志物的单位，再重新保存数值。</string>
     <string name="labs_row_a11y">%1$s，%2$s，%3$s</string>
     <string name="labs_save_failed">无法保存，请重试。</string>
@@ -4345,6 +4346,7 @@
     <string name="labs_specimen_saliva">唾液</string>
     <string name="labs_specimen_stool">粪便</string>
     <string name="labs_specimen_urine">尿液</string>
+    <string name="labs_unit_missing">缺少单位</string>
     <string name="labs_unit_none">无单位</string>
     <string name="labs_unit_nonehint">用于比值或指数，例如 INR 或胆固醇/HDL。</string>
     <string name="labs_unit_placeholder">例如 mg/L</string>

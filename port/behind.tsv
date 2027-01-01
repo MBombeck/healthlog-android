@@ -59,7 +59,6 @@ HealthLog/Repositories/BloodPressureWeekRepository.swift	6c346e3655e4bb32	7fb1cf
 HealthLog/Repositories/DerivedMetricsRepository.swift	72f756ccb8fcccf5	d3d621f2343bb6a8	changed since iOS 1.8.0, reference is iOS 1.8.0 (ported)
 HealthLog/Repositories/FamilyHistoryRepository.swift	5ca87e0c869d546a	1fd9ba80333c9a04	changed since iOS 1.8.0, reference is iOS 1.8.0 (ported)
 HealthLog/Repositories/IntegrationOverviewRepository.swift	a8864f5bd389b073	1b12024879aca974	changed since iOS 1.8.0, reference is iOS 1.8.0 (ported)
-HealthLog/Repositories/LabsRepository.swift	d34088b0850c573e	66e3bdb29ab00d6e	changed since iOS 1.8.0, reference is iOS 1.8.0 (ported)
 HealthLog/Repositories/MeasurementReminderRepository.swift	7b1d094704f6504f	c5f705638fe9b05e	changed since iOS 1.8.0, reference is iOS 1.8.0 (ported)
 HealthLog/Repositories/MeasurementsRepository+BloodPressure.swift	042765558a56df6f	e3b42a7cc7b9d402	changed since iOS 1.8.0, reference is iOS 1.8.0 (ported)
 HealthLog/Repositories/MeasurementsRepository+Changes.swift	5b85af673ede1ce5	-	no row in map.tsv

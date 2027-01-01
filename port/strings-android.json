@@ -1272,6 +1272,24 @@
       "nl": "Beheerde profielen",
       "ru": "Профили подопечных",
       "zh-Hans": "你照护的资料"
+    },
+    "labs.unit.missing": {
+      "en": "Unit missing",
+      "de": "Einheit fehlt",
+      "es": "Falta la unidad",
+      "ko": "단위 누락",
+      "nl": "Eenheid ontbreekt",
+      "ru": "Нет единицы",
+      "zh-Hans": "缺少单位"
+    },
+    "labs.refusal.unitMoved": {
+      "en": "This marker has another unit by now. Check the value and save again.",
+      "de": "Dieser Marker hat inzwischen eine andere Einheit. Prüf den Wert und speichere noch einmal.",
+      "es": "Este marcador tiene ahora otra unidad. Comprueba el valor y vuelve a guardar.",
+      "ko": "이 지표의 단위가 바뀌었습니다. 값을 확인하고 다시 저장하세요.",
+      "nl": "Deze marker heeft intussen een andere eenheid. Controleer de waarde en sla opnieuw op.",
+      "ru": "У этого показателя теперь другая единица. Проверьте значение и сохраните ещё раз.",
+      "zh-Hans": "该指标的单位已更改。请检查数值后重新保存。"
     }
   },
   "leaving": {

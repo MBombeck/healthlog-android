@@ -4299,6 +4299,7 @@
     <string name="labs_refusal_unit_unknownanalyte">HealthLog can\'t convert this marker into another unit. Enter the value in the marker\'s unit.</string>
     <string name="labs_refusal_unit_unknownunit">HealthLog doesn\'t know this unit. Check the spelling or enter the value in the marker\'s unit.</string>
     <string name="labs_refusal_unitlocked">This marker already has readings, so its unit can\'t be changed. The stored values would be shown in the new unit without being converted.</string>
+    <string name="labs_refusal_unitmoved">This marker has another unit by now. Check the value and save again.</string>
     <string name="labs_refusal_unitunset">This marker has values saved without a unit. Set the marker\'s unit first, then save the value again.</string>
     <string name="labs_row_a11y">%1$s, %2$s, %3$s</string>
     <string name="labs_save_failed">Couldn\'t save. Please try again.</string>
@@ -4345,6 +4346,7 @@
     <string name="labs_specimen_saliva">saliva</string>
     <string name="labs_specimen_stool">stool</string>
     <string name="labs_specimen_urine">urine</string>
+    <string name="labs_unit_missing">Unit missing</string>
     <string name="labs_unit_none">No unit</string>
     <string name="labs_unit_nonehint">For a ratio or an index such as INR or cholesterol/HDL.</string>
     <string name="labs_unit_placeholder">e.g. mg/L</string>

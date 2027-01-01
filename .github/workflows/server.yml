@@ -169,9 +169,14 @@ jobs:
         if: ${{ !cancelled() }}
         run: |
           ID=$(sed -n 's/^healthlog.applicationId=//p' gradle.properties).debug
-          HEALTHLOG_SERVER="http://10.0.2.2:3000 tester@example.org correct horse battery" \
-            python3 tools/emulator/reminders.py "$ID" app/build/outputs/apk/debug/app-debug.apk pictures/reminders "R1|R2" || failed=1
-          cat pictures/reminders/results.md >> "$GITHUB_STEP_SUMMARY"
+          for CASE in R1 R2; do
+            # The server takes five sign-ins in a quarter of an hour, and each case is a new phone.
+            docker exec db psql -q -U healthlog -c 'DELETE FROM rate_limits'
+            HEALTHLOG_SERVER="http://10.0.2.2:3000 tester@example.org correct horse battery" \
+              python3 tools/emulator/reminders.py "$ID" app/build/outputs/apk/debug/app-debug.apk "pictures/reminders/$CASE" "$CASE" || failed=1
+            cat "pictures/reminders/$CASE/results.md" >> "$GITHUB_STEP_SUMMARY" || true
+          done
+          docker exec db psql -q -U healthlog -c 'DELETE FROM rate_limits'
           adb shell "cmd connectivity airplane-mode disable; am force-stop $ID"
           [ -z "$failed" ]
 

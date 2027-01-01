@@ -9,6 +9,9 @@ on:
       source:
         description: Commit of HealthLog, for the dose ticked early in the web
         default: ""
+      sets:
+        description: Which of them
+        default: '["early", "late"]'
 
 permissions:
   contents: read
@@ -82,7 +85,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        set: [early, late]
+        set: ${{ fromJSON(inputs.sets) }}
         image: ["ghcr.io/mbombeck/healthlog:1.50.3", "ghcr.io/mbombeck/healthlog@sha256:4ea8c1bf03f9888bf736d928e2f3b6ec00b373c900bd2da51ec0f4cc764ffd94", "source"]
     env:
       IMAGE: ${{ matrix.image }}
@@ -140,7 +143,7 @@ jobs:
 
   # The same tests with and without the change.
   red:
-    if: inputs.source != ''
+    if: inputs.source != '' && contains(inputs.sets, 'red')
     runs-on: ubuntu-latest
     timeout-minutes: 30
     strategy:

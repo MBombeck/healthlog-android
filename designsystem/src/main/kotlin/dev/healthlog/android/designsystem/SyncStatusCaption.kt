@@ -168,7 +168,7 @@ private fun CountingLine(text: String, identifier: String) {
         },
     ) {
         piece(text.substring(0, count.range.first))
-        HlNumericChange(count.value, countsDown = true, fade = tween(250, easing = EaseOut), slide = tween(250, easing = EaseOut)) { piece(it) }
+        HlNumericChange(count.value, countsDown = true, fade = tween(250, easing = EaseOut)) { piece(it) }
         piece(text.substring(count.range.last + 1))
     }
 }

@@ -23,11 +23,11 @@
 322 208 64 64	id=medications.header.addButton role=button label=Medikament hinzufügen actionable=True
 16 476 370 113	id=medications.empty role=other
 35 539 332 35	role=staticText label=Noch keine Medikamente heading=True
-25 795 77 53	id=house role=button label=Dashboard actionable=True
-94 795 77 53	id=pills role=button label=Medikamente actionable=True selected=True
+25 795 72 53	id=house role=button label=Dashboard actionable=True
+90 795 87 53	id=pills role=button label=Medikamente actionable=True selected=True
 173 794 56 56	id=plus.circle role=button label=Messwert erfassen actionable=True
-231 795 77 53	id=sparkles role=button label=Insights actionable=True
-300 795 77 53	id=ellipsis role=button label=Mehr actionable=True
+225 795 80 53	id=sparkles role=button label=Insights actionable=True
+297 795 80 53	id=ellipsis role=button label=Mehr actionable=True
 12 70 378 61	role=other label=Offline. Du siehst die zuletzt geladenen Werte.
 0 139 402 157	id=med.alreadyTaken.notice role=staticText label=Bereits genommen, Bereits um 10:30 genommen (Web)
 16 151 259 49	text=Medikamente
@@ -42,11 +42,11 @@
 342 110 44 44	id=medications.header.addButton role=button label=Medikament hinzufügen actionable=True
 16 381 370 99	id=medications.empty role=other
 101 443 201 20	role=staticText label=Noch keine Medikamente heading=True
-25 795 77 53	id=house role=button label=Dashboard actionable=True
-94 795 77 53	id=pills role=button label=Medikamente actionable=True selected=True
+25 795 80 53	id=house role=button label=Dashboard actionable=True
+97 795 80 53	id=pills role=button label=Medikamente actionable=True selected=True
 173 794 56 56	id=plus.circle role=button label=Messwert erfassen actionable=True
-231 795 77 53	id=sparkles role=button label=Insights actionable=True
-300 795 77 53	id=ellipsis role=button label=Mehr actionable=True
+225 795 80 53	id=sparkles role=button label=Insights actionable=True
+297 795 80 53	id=ellipsis role=button label=Mehr actionable=True
 12 70 378 20	role=other label=Offline. Du siehst die zuletzt geladenen Werte.
 0 98 402 96	id=med.alreadyTaken.notice role=staticText label=Bereits genommen, Bereits um 10:30 genommen (Web)
 16 110 214 41	text=Medikamente

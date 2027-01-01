@@ -1,6 +1,12 @@
 package dev.healthlog.android.designsystem
 
+import android.graphics.Canvas
+import android.view.View
+import androidx.activity.BackEventCompat
+import androidx.activity.OnBackPressedDispatcher
+import androidx.activity.findViewTreeOnBackPressedDispatcherOwner
 import androidx.compose.foundation.ScrollState
+import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxSize
@@ -8,19 +14,28 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.layout.boundsInRoot
+import androidx.compose.ui.layout.findRootCoordinates
 import androidx.compose.ui.layout.positionInRoot
+import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.platform.LocalView
+import androidx.compose.ui.platform.LocalWindowInfo
+import androidx.compose.ui.platform.ViewRootForTest
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.test.junit4.ComposeContentTestRule
 import androidx.compose.ui.test.onAllNodesWithTag
 import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.unit.dp
+import androidx.core.graphics.alpha
+import androidx.core.graphics.createBitmap
 import dev.healthlog.android.testing.capture.CaptureVariant
 import dev.healthlog.android.testing.capture.ScreenCapture
 import kotlin.math.abs
@@ -169,6 +184,88 @@ class MotionTraceTest(private val variant: CaptureVariant) : ScreenCapture(varia
         assertEquals(1, dismissals)
     }
 
+    // MARK: The back gesture
+
+    private fun ComposeContentTestRule.back(): OnBackPressedDispatcher =
+        checkNotNull((onNodeWithTag("sheet").fetchSemanticsNode().root as ViewRootForTest).view.findViewTreeOnBackPressedDispatcherOwner()).onBackPressedDispatcher
+
+    private fun swipe(progress: Float) = BackEventCompat(0f, 0f, progress, BackEventCompat.EDGE_LEFT)
+
+    private fun ComposeContentTestRule.pullBack(back: OnBackPressedDispatcher) {
+        runOnUiThread { back.dispatchOnBackStarted(swipe(0f)) }
+        record(2) {}
+        runOnUiThread { back.dispatchOnBackProgressed(swipe(0.6f)) }
+        record(3) {}
+    }
+
+    @Test
+    fun `a sheet sinks under the back gesture, comes back from it, or goes`() {
+        sheet("sheet-back") {
+            present()
+            frameByFrame {
+                val back = back()
+                pullBack(back)
+                assertTrue("it follows: ${y("sheet")}", y("sheet") in standing + 60f..closed / 2)
+                runOnUiThread { back.dispatchOnBackCancelled() }
+                record(60) {}
+                assertEquals(standing, y("sheet"), 1f)
+                pullBack(back)
+                val from = y("sheet")
+                runOnUiThread { back.onBackPressed() }
+                val seen = record(6) { y("sheet") }
+                assertTrue("it goes on from where it was: $from then $seen", seen.first() >= from - 1f && seen.zipWithNext().all { (a, b) -> b >= a })
+            }
+            waitForIdle()
+            onNodeWithTag("sheet").assertDoesNotExist()
+        }
+        assertEquals(1, dismissals)
+    }
+
+    @Test
+    fun `a cover shrinks under the back gesture and fills the screen again`() {
+        capture("motion-cover-back", before = {
+            frameByFrame {
+                fun width() = coordinates("sheet").boundsInRoot().width
+                val whole = width()
+                val back = back()
+                pullBack(back)
+                assertTrue("it shrinks: ${width()} of $whole", width() in whole * 0.88f..whole * 0.98f)
+                runOnUiThread { back.dispatchOnBackCancelled() }
+                record(30) {}
+                assertEquals(whole, width(), 0.5f)
+            }
+        }) { Sheet(true, {}) { HlSheetPresentation(HLSheetSize.Cover); Box(Modifier.fillMaxSize().testTag("sheet")) { Text("Inhalt") } } }
+    }
+
+    @Test
+    fun `a sheet grows out of its button and goes back into it`() {
+        fun ComposeContentTestRule.seen() = onAllNodesWithTag("sheet").fetchSemanticsNodes().firstOrNull()?.layoutInfo?.coordinates?.boundsInRoot()
+        capture("motion-sheet-grows", before = {
+            val button = coordinates("button").boundsInRoot()
+            frameByFrame {
+                onNodeWithTag("button").performClick()
+                val grows = record(60) { seen() }.filterNotNull()
+                assertTrue("it begins small: $grows", grows.first().width < button.width * 3)
+                assertTrue("it grows: $grows", grows.map { it.width }.distinct().size > 8 && grows.zipWithNext().all { (a, b) -> b.width >= a.width - 1f })
+                assertEquals("it stands where every sheet stands", standing, grows.last().top, 1f)
+                onNodeWithTag(HLSheetBar.closeIdentifier).performClick()
+                val goes = record(60) { seen() }
+                val small = goes.filterNotNull().last()
+                assertTrue("it ends at the button $button: $small", small.width < button.width * 1.5f && abs(small.center.x - button.center.x) < button.width)
+                assertEquals("then it is gone", null, goes.last())
+            }
+        }) {
+            Box(Modifier.fillMaxSize()) {
+                Button({ isShown = true }, Modifier.testTag("button").hlZoomSource("info")) { Box(Modifier.size(44.dp)) }
+                Sheet(isShown, { isShown = false }) {
+                    HlZoomTransition("info")
+                    HLSheetScaffold("Titel", Modifier.testTag("sheet")) { Text("Inhalt") }
+                }
+            }
+        }
+        assertEquals(false, isShown)
+    }
+
     // MARK: Pages in a sheet
 
     private fun pages(name: String, gesture: ComposeContentTestRule.(HLSheetStack) -> Unit) {
@@ -313,6 +410,76 @@ class MotionTraceTest(private val variant: CaptureVariant) : ScreenCapture(varia
                 val held = record(12) { y("content") }
                 assertTrue("it stays under the finger: $held", held.all { abs(it - held.first()) < 1f })
                 letGoAtRest("page")
+            }
+        }
+    }
+
+    // MARK: Tabs and tiles
+
+    @Test
+    fun `the page of another tab comes up in place, the first one is simply there`() {
+        var tab by mutableStateOf("a")
+        lateinit var view: View
+        capture("motion-tab", before = {
+            fun ink() = createBitmap(view.width, view.height).also { view.draw(Canvas(it)) }.getPixel(view.width / 2, view.height / 2).alpha
+            assertEquals(255, ink())
+            frameByFrame {
+                runOnUiThread { tab = "b" }
+                val shown = record(20) { ink() }
+                assertTrue("it begins faint and only grows: $shown", shown.min() < 60 && shown.dropWhile { it > 60 }.zipWithNext().all { (a, b) -> b >= a })
+                assertEquals(255, shown.last())
+            }
+        }) {
+            view = LocalView.current
+            TabPages(listOf("a", "b"), tab) { Box(Modifier.fillMaxSize().background(Color.Black)) }
+        }
+    }
+
+    @Test
+    fun `the page of a tile grows out of it, over the page it stands on`() {
+        var tab by mutableStateOf("home")
+        fun ComposeContentTestRule.box(tag: String) = onAllNodesWithTag(tag).fetchSemanticsNodes().firstOrNull()?.layoutInfo?.coordinates?.boundsInRoot()
+        capture("motion-tile-grows", before = {
+            val tile = coordinates("tile").boundsInRoot()
+            frameByFrame {
+                onNodeWithTag("tile").performClick()
+                val grows = record(60) { box("insights") }.filterNotNull()
+                assertTrue("it begins as wide as the tile $tile: $grows", grows.first().width < tile.width * 1.3f)
+                assertTrue("and grows: $grows", grows.map { it.width }.distinct().size > 8 && grows.zipWithNext().all { (a, b) -> b.width >= a.width - 1f })
+                assertEquals(0f, grows.last().left, 0f)
+                assertEquals("the page below is gone", 0, onAllNodesWithTag("tile").fetchSemanticsNodes().size)
+                runOnUiThread { tab = "home" }
+                assertTrue("back by the bar nothing grows", record(20) { box("tile") }.filterNotNull().let { stands -> stands.size > 15 && stands.all { abs(it.width - tile.width) < 1f } })
+            }
+        }) {
+            TabPages(listOf("home", "insights"), tab) {
+                Box(Modifier.fillMaxSize().testTag(it)) {
+                    if (it == "home") Button({ tab = "insights" }, Modifier.testTag("tile").hlZoomSource(HLZoomTransitionRule.tile)) { Box(Modifier.size(180.dp, 120.dp)) }
+                }
+            }
+        }
+    }
+
+    @Test
+    fun `a tile comes up as it scrolls in, and stands once it is clear of the bar`() {
+        val scroll = ScrollState(0)
+        capture("motion-tile", before = {
+            val tile = coordinates("tile")
+            val window = tile.findRootCoordinates().size.height
+            val sizes = (0..400 step 20).map { by ->
+                runOnUiThread { scroll.dispatchRawDelta(by * pixelsPerDp - scroll.value) }
+                waitForIdle()
+                (window - tile.positionInRoot().y) / pixelsPerDp to tile.scale()
+            }
+            assertTrue("$sizes", sizes.filter { it.first <= 0 }.all { it.second < 0.965f })
+            assertTrue("$sizes", sizes.filter { it.first > UnmeasuredMotion.scrollEntranceDistance.value + 2 }.let { clear -> clear.isNotEmpty() && clear.all { it.second == 1f } })
+            assertTrue("it grows with the finger: $sizes", sizes.zipWithNext().all { (a, b) -> b.second >= a.second })
+        }) {
+            val height = with(LocalDensity.current) { LocalWindowInfo.current.containerSize.height.toDp() }
+            Column(Modifier.fillMaxSize().verticalScroll(scroll)) {
+                Box(Modifier.size(100.dp, height + 60.dp))
+                Box(Modifier.hlScrollEntrance().testTag("tile").size(200.dp, 100.dp))
+                Box(Modifier.size(100.dp, height))
             }
         }
     }

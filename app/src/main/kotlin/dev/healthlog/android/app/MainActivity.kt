@@ -36,7 +36,11 @@ class MainActivity : ComponentActivity() {
         val container = app.container
         openReminder(intent)
         // Not again for a window that is drawn anew, nor from the list of the last apps.
-        if (savedInstanceState == null && intent.flags and Intent.FLAG_ACTIVITY_LAUNCHED_FROM_HISTORY == 0) receiveFiles(intent)
+        if (savedInstanceState == null && intent.flags and Intent.FLAG_ACTIVITY_LAUNCHED_FROM_HISTORY == 0) {
+            HLQuickAction.of(intent)?.open(container)
+            receiveFiles(intent)
+        }
+        HLQuickAction.register(this)
         Task { container.localReminders?.reminders?.appOpened() }
         setContent {
             // `.preferredColorScheme(settings.appearance.colorScheme)`
@@ -54,6 +58,7 @@ class MainActivity : ComponentActivity() {
     override fun onNewIntent(intent: Intent) {
         super.onNewIntent(intent)
         openReminder(intent)
+        HLQuickAction.of(intent)?.open((application as HealthLogApplication).container)
         receiveFiles(intent)
     }
 
@@ -82,6 +87,7 @@ class MainActivity : ComponentActivity() {
 
     override fun onConfigurationChanged(newConfig: Configuration) {
         super.onConfigurationChanged(newConfig)
+        HLQuickAction.register(this)
         // A foldable that opens or closes. A chart on the whole screen keeps its freedom until it goes.
         val upright = OrientationPolicy.mask(isPad = false)
         val free = OrientationPolicy.mask(isPad = true)

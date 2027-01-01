@@ -21,7 +21,6 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusRequester
-import androidx.compose.ui.hapticfeedback.HapticFeedbackType
 import androidx.compose.ui.input.pointer.PointerEventPass
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.platform.LocalHapticFeedback
@@ -41,6 +40,7 @@ import dev.healthlog.android.designsystem.HLConfirmGlyph
 import dev.healthlog.android.designsystem.HLForm
 import dev.healthlog.android.designsystem.HLFormErrorText
 import dev.healthlog.android.designsystem.HLFormPicker
+import dev.healthlog.android.designsystem.HLHaptic
 import dev.healthlog.android.designsystem.HLIconSize
 import dev.healthlog.android.designsystem.HLRowTitle
 import dev.healthlog.android.designsystem.HLSectionHeader
@@ -101,6 +101,10 @@ object MeasureSheetView {
     internal const val recentKindsKey = "measure.recentKinds"
     internal const val recentKindLimit = 5
 
+    /** What was logged last on this phone, and the blood pressure before the first time. */
+    fun lastKind(defaults: UserDefaults): MetricKind =
+        defaults.string(forKey = lastKindKey)?.let { MetricKind.entries.fromRawValue(it) }?.takeIf { it in supportedKinds } ?: MetricKind.bloodPressure
+
     /** The example in the unit that is typed. */
     internal fun placeholder(kind: MetricKind, units: UnitPreferences): String {
         val transform = units.transform(kind)
@@ -122,8 +126,7 @@ class MeasureSheetState(
     initialKind: MetricKind? = null,
 ) {
     var kind by mutableStateOf(
-        listOf(initialKind, defaults.string(forKey = MeasureSheetView.lastKindKey)?.let { MetricKind.entries.fromRawValue(it) })
-            .firstOrNull { it in MeasureSheetView.supportedKinds } ?: MetricKind.bloodPressure,
+        initialKind?.takeIf { it in MeasureSheetView.supportedKinds } ?: MeasureSheetView.lastKind(defaults),
     )
     var systolic by mutableStateOf("")
     var diastolic by mutableStateOf("")
@@ -217,8 +220,8 @@ fun MeasureSheetView(state: MeasureSheetState) {
         }
     }
     val haptics = LocalHapticFeedback.current
-    OnChange(state.saveOk) { _, _ -> haptics.performHapticFeedback(HapticFeedbackType.Confirm) }
-    OnChange(state.saveErr) { _, _ -> haptics.performHapticFeedback(HapticFeedbackType.Reject) }
+    OnChange(state.saveOk) { _, _ -> haptics.performHapticFeedback(HLHaptic.success) }
+    OnChange(state.saveErr) { _, _ -> haptics.performHapticFeedback(HLHaptic.failure) }
     LaunchedEffect(state.kind == MetricKind.bloodPressure) { state.lookForRunningWeek() }
     // Whoever types on has moved past the failure.
     OnChange(listOf(state.systolic, state.diastolic, state.scalar, state.painScore, state.note, state.kind)) { _, _ -> state.saveError = null }

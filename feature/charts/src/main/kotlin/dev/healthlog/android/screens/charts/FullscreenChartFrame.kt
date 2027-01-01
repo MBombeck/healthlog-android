@@ -21,7 +21,9 @@ import dev.healthlog.android.designsystem.HLRangeOption
 import dev.healthlog.android.designsystem.HLSheetScaffold
 import dev.healthlog.android.designsystem.HLSheetSize
 import dev.healthlog.android.designsystem.HLSpace
+import dev.healthlog.android.designsystem.HLZoomTransitionRule
 import dev.healthlog.android.designsystem.HlPeriodBar
+import dev.healthlog.android.designsystem.HlZoomTransition
 import dev.healthlog.android.designsystem.LocalSafeAreaInsets
 import dev.healthlog.android.designsystem.OrientationPolicy
 import dev.healthlog.android.designsystem.hlGlassSource
@@ -60,6 +62,7 @@ private fun Cover(title: String, content: @Composable () -> Unit) {
         policy(true)
         onDispose { policy(false) }
     }
+    HlZoomTransition(HLZoomTransitionRule.chart)
     HLSheetScaffold(title, size = HLSheetSize.Cover, closeIdentifier = "chartDetail.fullscreen.dismiss", content = content)
 }
 
@@ -88,7 +91,8 @@ object FullscreenChartOrientation {
 }
 
 // inlined: apply: policy
-// omitted: fullscreenChartCover, opensFullscreenChart, FullscreenChartPresentation, FullscreenChartCardTap, sourceID, namespace: the cover is a window of its own and rises from below
+// omitted: fullscreenChartCover, opensFullscreenChart, FullscreenChartPresentation, FullscreenChartCardTap, namespace: the cover is a sheet of the page
+// inlined: sourceID: HLZoomTransitionRule.chart
 // inlined: fullscreenChartTap, fullscreenChartTraits, FullscreenChartTraits, fullScreenChart, FullscreenChartPeriodBar: at the card of each chart, in the page's actions and in the frame
 // inlined: HLSpace.sm 1 of 2: the padding on top is the one of the bar
 // inlined: timeline_fullchart_open: the action in the header of CustomMetricDetailScreen

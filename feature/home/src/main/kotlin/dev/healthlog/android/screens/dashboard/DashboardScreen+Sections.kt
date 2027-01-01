@@ -35,12 +35,15 @@ import dev.healthlog.android.designsystem.HLRowTitle
 import dev.healthlog.android.designsystem.HLSpace
 import dev.healthlog.android.designsystem.HLText
 import dev.healthlog.android.designsystem.HLTextRole
+import dev.healthlog.android.designsystem.HLZoomTransitionRule
 import dev.healthlog.android.designsystem.PinToHomeContextMenu
 import dev.healthlog.android.designsystem.Text
 import dev.healthlog.android.designsystem.font
 import dev.healthlog.android.designsystem.foregroundStyle
 import dev.healthlog.android.designsystem.hlAnimation
 import dev.healthlog.android.designsystem.hlPressable
+import dev.healthlog.android.designsystem.hlScrollEntrance
+import dev.healthlog.android.designsystem.hlZoomSource
 import dev.healthlog.android.designsystem.localizedString
 import dev.healthlog.android.models.ComprehensiveDigest
 import dev.healthlog.android.models.DashboardMetric
@@ -145,7 +148,7 @@ fun MetricsGrid(
                     shownKind = metric.kind,
                     offersRowPin = rowPinning,
                 ) {
-                    Button({ onTap(metric.kind) }, Modifier.fillMaxSize().testTag("dashboard.tile.${metric.kind.rawValue}"), style = hlPressable(HLPressableButtonStyle.Hover.lift)) {
+                    Button({ onTap(metric.kind) }, Modifier.fillMaxSize().hlScrollEntrance().hlZoomSource(HLZoomTransitionRule.tile).testTag("dashboard.tile.${metric.kind.rawValue}"), style = hlPressable(HLPressableButtonStyle.Hover.lift)) {
                         DashboardTileRouter(
                             metric = metric,
                             dataState = context.states[metric.kind] ?: MetricDataState.Unknown,
@@ -167,6 +170,8 @@ fun MetricsGrid(
         HLAdaptiveGrid(minimumTileWidth = 1.dp, maximumColumns = closedRowColumns, modifier = modifier, maximumTileWidth = null, spacing = DashboardTileRow.ruleGap, content = tiles)
     }
 }
-// omitted: zoomNamespace, matchedNamespace, transitionPrefix, transitionID, allowsMotion: a tile opens on the tab of the insights, so nothing zooms between the two, and the tiles stand still while the page scrolls
+// inlined: zoomNamespace, transitionPrefix, transitionID: HLZoomTransitionRule.tile, the tab of the insights grows out of it
+// omitted: matchedNamespace: the number of the tile does not travel, its page comes with the whole tab
+// inlined: allowsMotion: hlScrollEntrance
 // omitted: liveTodayStepsOverride: Health Connect hands its steps to the server; the page reads them there
 // omitted: hlSignpostFirstPaint: a mark for Instruments

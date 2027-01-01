@@ -85,11 +85,11 @@
 93 2012 688 114	id=more.row.achievements role=button label=Erfolge, Abzeichen, Meilensteine actionable=True
 93 2142 688 114	id=more.row.workouts role=button label=Trainings, Trainings aus Health Connect actionable=True
 93 2272 688 114	id=more.row.measurements role=button label=Messungen, Alle Messwerte, neueste zuerst actionable=True
-242 323 84 53	id=house role=button label=Dashboard actionable=True
-319 323 84 53	id=pills role=button label=Medikamente actionable=True
+242 323 81 53	id=house role=button label=Dashboard actionable=True
+315 323 98 53	id=pills role=button label=Medikamente actionable=True
 409 322 56 56	id=plus.circle role=button label=Messwert erfassen actionable=True
-471 323 84 53	id=sparkles role=button label=Insights actionable=True
-547 323 84 53	id=ellipsis role=button label=Mehr actionable=True selected=True
+461 323 89 53	id=sparkles role=button label=Insights actionable=True
+542 323 89 53	id=ellipsis role=button label=Mehr actionable=True selected=True
 77 74 99 49	text=Mehr
 77 74 99 49	text=Mehr lines=1
 77 219 720 30	text=Gesundheit & Vorsorge lines=1

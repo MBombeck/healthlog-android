@@ -44,7 +44,6 @@ import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.graphicsLayer
-import androidx.compose.ui.hapticfeedback.HapticFeedbackType
 import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalHapticFeedback
@@ -473,7 +472,7 @@ private fun Wheel(values: List<String>, selected: Int, width: Dp = 72.dp, name: 
         snapshotFlow { state.firstVisibleItemIndex + if (state.firstVisibleItemScrollOffset > state.layoutInfo.visibleItemsInfo.firstOrNull()?.size.orZero() / 2) 1 else 0 }
             .distinctUntilChanged()
             .filter { state.isScrollInProgress }
-            .collect { haptics.performHapticFeedback(HapticFeedbackType.SegmentFrequentTick) }
+            .collect { haptics.performHapticFeedback(HLHaptic.wheel) }
     }
     LaunchedEffect(state) {
         snapshotFlow { state.isScrollInProgress }.filter { !it }.collect {

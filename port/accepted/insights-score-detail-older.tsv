@@ -18,7 +18,7 @@
 32 834 60 22	id=sources.derived.READINESS role=button label=Sources and method actionable=True
 160 28 82 20	role=staticText label=Readiness heading=True
 16 16 44 44	id=hl.sheet.close role=button label=Close actionable=True
-52 120 23 20	text=81 lines=1
+50 117 28 25	text=81 lines=1
 16 194 370 75	text=Du bist gut erholt. Deine Herzratenvariabilität liegt über deinem Mittel, der Schlaf war etwas kürzer. lines=3
 16 293 370 20	text=What counts here lines=1
 70 334 144 18	text=Heart rate variability lines=1
@@ -100,7 +100,7 @@
 32 870 57 22	id=sources.derived.READINESS role=button label=Quellen und Methode actionable=True
 153 28 96 20	role=staticText label=Bereitschaft heading=True
 16 16 44 44	id=hl.sheet.close role=button label=Schließen actionable=True
-52 120 23 20	text=81 lines=1
+50 117 28 25	text=81 lines=1
 16 194 370 75	text=Du bist gut erholt. Deine Herzratenvariabilität liegt über deinem Mittel, der Schlaf war etwas kürzer. lines=3
 16 293 370 20	text=Was zählt hier rein lines=1
 70 334 170 18	text=Herzfrequenzvariabilität lines=1
@@ -141,7 +141,7 @@
 32 854 36 26	id=sources.derived.READINESS role=button label=출처 및 방법 actionable=True
 177 25 47 25	role=staticText label=준비도 heading=True
 16 16 44 44	id=hl.sheet.close role=button label=닫기 actionable=True
-52 120 23 20	text=81 lines=1
+50 117 28 25	text=81 lines=1
 16 194 370 75	text=Du bist gut erholt. Deine Herzratenvariabilität liegt über deinem Mittel, der Schlaf war etwas kürzer. lines=3
 16 293 370 25	text=여기에 포함되는 항목 lines=1
 70 335 69 22	text=심박변이도 lines=1

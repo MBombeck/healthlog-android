@@ -221,7 +221,7 @@ internal fun MoodDrillDownRow(count: Int, onTap: () -> Unit, hasDataOutsideRange
 }
 
 // inlined: AskCoachSheet, sheet 1 of 2, coachSeedOverride, coachScopeOverride, presentCoach, aiSurfacesVisible: the shell has the one sheet of the coach
-// omitted: hlZoomTransition, coachZoom: a sheet comes from below
+// inlined: hlZoomTransition, coachZoom: the action is marked by its role, the coach's sheet takes it from there
 // inlined: insights.mood.explainer: InsightsMoodPage.info
 // inlined: correlationBlock, moodCorrelationPanel, insightsStore, presentSettings, SettingsInsightsCustomizationScreen: the shell hands them over, see InsightsDestinations.kt in :app
 // inlined: inPager, pageHeader, headerActions: head in the page, and InsightsPageHead

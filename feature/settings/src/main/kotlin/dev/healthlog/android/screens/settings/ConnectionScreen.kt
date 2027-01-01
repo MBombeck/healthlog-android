@@ -10,7 +10,6 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.hapticfeedback.HapticFeedbackType
 import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.semantics.semantics
@@ -22,6 +21,7 @@ import dev.healthlog.android.designsystem.HLDateFormat
 import dev.healthlog.android.designsystem.HLDeleteAction
 import dev.healthlog.android.designsystem.HLDeleteButton
 import dev.healthlog.android.designsystem.HLFormErrorText
+import dev.healthlog.android.designsystem.HLHaptic
 import dev.healthlog.android.designsystem.HLLinkButton
 import dev.healthlog.android.designsystem.HLNavigationPage
 import dev.healthlog.android.designsystem.HLPage
@@ -150,7 +150,7 @@ private fun signInFooter(store: ConnectionStore, container: AppContainer): Strin
 @Composable
 private fun rememberTick(): (Boolean) -> Unit {
     val haptics = LocalHapticFeedback.current
-    return { succeeded -> if (succeeded) haptics.performHapticFeedback(HapticFeedbackType.Confirm) }
+    return { succeeded -> if (succeeded) haptics.performHapticFeedback(HLHaptic.success) }
 }
 
 @Composable

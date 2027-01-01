@@ -59,6 +59,25 @@ class LabStatedUnitTests : ScreensTest() {
         assertTrue(sent("POST"), "\"unit\":\"mg/dl\"" in sent("POST"))
     }
 
+    /** The server keeps no unit beside a text, so a bound says its own. */
+    @Test
+    fun `a bound typed by hand carries the printed unit, and a word does not`() {
+        for ((typed, printed, kept) in listOf(
+            Triple("<5", "mmol/l", "<5 mmol/l"), Triple("≥ 2,5", " mmol/l ", "≥ 2,5 mmol/l"), Triple("<5", "mg/dL", "<5"), Triple("<5", "", "<5"),
+            Triple("<5 mmol/l", "mmol/l", "<5 mmol/l"), Triple("<5mmol/l", "mmol/l", "<5mmol/l"), Triple("negativ", "mmol/l", "negativ"),
+        )) {
+            world.writes.clear()
+            run {
+                store.load()
+                val form = AddLabResultState(store) { VisitSuggestions(emptyList(), null) }
+                form.choose("ldl")
+                form.draft = form.draft.copy(resultType = LabResultType.qualitative, qualitativeText = typed, printedUnit = printed)
+                assertTrue(form.save())
+            }
+            assertTrue("$typed in $printed: ${sent("POST")}", "\"valueText\":\"$kept\"" in sent("POST") && "\"unit\"" !in sent("POST"))
+        }
+    }
+
     /** What a correction of [id] to 5.4 sends. */
     private fun corrected(id: String, unit: String = "", instead: Pair<Int, String>? = null): EditLabResultState {
         lateinit var form: EditLabResultState

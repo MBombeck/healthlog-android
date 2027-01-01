@@ -264,7 +264,7 @@ suspend fun MedicationsStore.deleteIntake(
     val named = IntakeTakenBack(medicationId = medicationId, slotAt = slotAt, eventId = eventId, writeKey = writeKey)
     val takenBack = named.copy(slotAt = MedicationsStore.slot(of = named, `in` = todayIntakes))
     return try {
-        repo.deleteIntake(medicationId, eventId, shown, expected)
+        takingBack { repo.deleteIntake(medicationId, eventId, shown, expected) }
         sessionLease.requireCurrent()
         finishIntakeTakenBack(takenBack, landed = true, sessionLease = sessionLease)
         WriteOutcome.Success
@@ -276,11 +276,15 @@ suspend fun MedicationsStore.deleteIntake(
         if (IntakeUndoPrecondition.isInvalidPrecondition(failure)) {
             val notice = IntakeUndoPrecondition.invalidPreconditionNotice
             error = notice
+            readTodayAfterRefusal()
             return WriteOutcome.Failed(notice)
         }
         val err = failure.asHLError()
         error = err
-        if (!err.shouldPersistToOutbox) return WriteOutcome.Failed(err)
+        if (!err.shouldPersistToOutbox) {
+            readTodayAfterRefusal()
+            return WriteOutcome.Failed(err)
+        }
         // It waits in the outbox, and the dose leaves every surface now.
         finishIntakeTakenBack(takenBack, landed = false, sessionLease = sessionLease)
         WriteOutcome.Queued
@@ -338,7 +342,7 @@ private suspend fun MedicationsStore.undoPlaceholderMark(mark: UnansweredIntake,
     )
     val landed = try {
         // One that never left the phone changed nothing on the server, so there is nothing to read either.
-        (repo.undo(mark) == TakeBack.done).also {
+        (takingBack { repo.undo(mark) } == TakeBack.done).also {
             sessionLease.requireCurrent()
             error = null
         }

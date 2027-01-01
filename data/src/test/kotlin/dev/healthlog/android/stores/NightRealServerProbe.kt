@@ -73,7 +73,8 @@ class NightRealServerProbe {
         val world = World(server, signedIn = false)
         val session = world.auth.login("tester@example.org", "correct horse battery")
         val berlin = ZoneId.of("Europe/Berlin")
-        val defaults = InMemoryUserDefaults().also { MedicationCapabilities.record(MedicationCapabilities.flags(DoseServer.ALL.toList()), it); KnownServerVersion.record(ServerVersionInfo("1.51.0"), it) }
+        val features = world.api.fetchServerVersion().features.also { println("PROBE the server can ${MedicationCapabilities.flags(it)}") }
+        val defaults = InMemoryUserDefaults().also { MedicationCapabilities.record(MedicationCapabilities.flags(features), it); KnownServerVersion.record(ServerVersionInfo("1.51.0"), it) }
         val swr = SWRCoordinator(SWRCache.makeInMemory(context), Online)
         val ledger = ResolvedDoseLedger(folder.newFile().also { it.delete() })
         val repo = MedicationsRepository(world.api, world.outbox, swr, ledger, defaults)

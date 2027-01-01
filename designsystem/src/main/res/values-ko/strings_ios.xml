@@ -4299,6 +4299,7 @@
     <string name="labs_refusal_unit_unknownanalyte">HealthLog는 이 검사 항목을 다른 단위로 변환할 수 없어요. 검사 항목의 단위로 값을 입력해 주세요.</string>
     <string name="labs_refusal_unit_unknownunit">HealthLog가 이 단위를 알지 못해요. 철자를 확인하거나 검사 항목의 단위로 값을 입력해 주세요.</string>
     <string name="labs_refusal_unitlocked">이 지표에는 이미 기록된 값이 있어서 단위를 바꿀 수 없어요. 저장된 값이 변환되지 않은 채 새 단위로 표시되기 때문이에요.</string>
+    <string name="labs_refusal_unitmoved">이 지표의 단위가 바뀌었습니다. 값을 확인하고 다시 저장하세요.</string>
     <string name="labs_refusal_unitunset">이 지표에는 단위 없이 저장된 값이 있어요. 먼저 지표의 단위를 설정한 다음 값을 다시 저장하세요.</string>
     <string name="labs_row_a11y">%1$s, %2$s, %3$s</string>
     <string name="labs_save_failed">저장하지 못했어요. 다시 시도해 주세요.</string>
@@ -4345,6 +4346,7 @@
     <string name="labs_specimen_saliva">타액</string>
     <string name="labs_specimen_stool">대변</string>
     <string name="labs_specimen_urine">소변</string>
+    <string name="labs_unit_missing">단위 누락</string>
     <string name="labs_unit_none">단위 없음</string>
     <string name="labs_unit_nonehint">INR이나 콜레스테롤/HDL 같은 비율 또는 지수에 사용해요.</string>
     <string name="labs_unit_placeholder">예: mg/L</string>

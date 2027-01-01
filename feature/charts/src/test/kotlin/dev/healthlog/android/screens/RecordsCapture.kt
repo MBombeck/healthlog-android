@@ -10,6 +10,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.runtime.snapshots.SnapshotStateList
 import androidx.compose.runtime.toMutableStateList
 import androidx.compose.ui.semantics.SemanticsProperties
+import androidx.compose.ui.semantics.getOrNull
 import androidx.compose.ui.test.ComposeTimeoutException
 import androidx.compose.ui.test.SemanticsMatcher
 import androidx.compose.ui.test.hasAnyAncestor
@@ -237,6 +238,24 @@ class RecordsCapture(private val variant: CaptureVariant) : ScreenCapture(varian
     @Test fun markerWithOneValue() {
         val world = world().loaded()
         page("lab-marker-single", LabMarkerRoute("name:inr", "INR", null, world.lab("i1")), world, "biomarker.detail.latestValues")
+    }
+
+    /** A number nobody can place: it is listed and no figure, chart or bar takes it. */
+    @Test fun markerWithAnUnstatedUnit() {
+        val world = world { hasUnstatedUnit = true }.loaded()
+        page("lab-marker-unstated-unit", LabMarkerRoute("ldl", "LDL-Cholesterin", "ldl", world.lab("l0")), world, "biomarker.detail.latestValues") {
+            val number = Regex("^5[.,]1$")
+            fun shown(text: Regex) = onAllNodes(SemanticsMatcher("$text") { node -> node.config.getOrNull(SemanticsProperties.Text).orEmpty().any { text.matches(it.text) } }, useUnmergedTree = true)
+                .fetchSemanticsNodes().size
+            assertEquals("large at the top and not as the least", 1, shown(number))
+            assertEquals("in the list, with what it lacks", 1, shown(Regex("^5[.,]1 ${Regex.escape(localized("labs.unit.missing"))}$")))
+        }
+    }
+
+    @Test fun labsWithAnUnstatedUnit() {
+        page("labs-unstated-unit", MoreRoute.labs, world { hasUnstatedUnit = true }, "labs.byType.item") {
+            onNode(hasContentDescription(localized("labs.unit.missing"), substring = true)).assertExists()
+        }
     }
 
     /** Down the way a person goes: from the list to the marker, to all of its values, to one of them. */

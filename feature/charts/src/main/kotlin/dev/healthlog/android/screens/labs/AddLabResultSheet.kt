@@ -123,7 +123,7 @@ internal class AddLabResultState(private val store: LabsStore, askVisits: suspen
         return if (marker != null) {
             LabResultCreate(
                 biomarkerId = marker.id, value = number, valueText = words,
-                unit = if (number == null || LabUnit.isUnity(marker.unit)) null else LabPrintedUnit.sent(draft.printedUnit, markerUnit = marker.unit),
+                unit = if (number == null) null else LabPrintedUnit.stated(draft.printedUnit, markerUnit = marker.unit),
                 takenAt = takenAt, note = note, encounterId = visits.selection,
             )
         } else {

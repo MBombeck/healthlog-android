@@ -89,7 +89,8 @@ class DoseReminders(
         }
         // The buttons of a notification this phone no longer knows would do nothing.
         gone.filter { past -> remembered.none { it.alarm.doseKey == past.alarm.doseKey } }.forEach { notification.withdraw(it.alarm) }
-        var rung = remembered.map { it.copy(stands = known.isOpen(it.alarm) && stood(it)) }
+        // Answered or wiped away once, it is never rung for again, also when the answer is refused and it comes back.
+        var rung = remembered.map { past -> (known.isOpen(past.alarm) && stood(past)).let { past.copy(stands = it, unheardSince = past.unheardSince.takeIf { _ -> it }) } }
         for ((doseKey, last) in rung.associateBy { it.alarm.doseKey }) {
             val medication = known.medication(last.alarm)
             when {
@@ -126,7 +127,7 @@ class DoseReminders(
         val ways = moments.associate { it.id to scheduler.set(it.id, it.at, isCritical = it.doses.any(DoseAlarm::isCritical)) }
         store.write(after.copy(armed = armed.map { it.copy(way = ways.getValue(it.id)) }))
         // Set before anybody listens: whatever becomes of this process, the phone tries again.
-        if (rung.any { isUnheard(it, now) }) scheduler.set(unheardID, now.plusSeconds(60), isCritical = true) else scheduler.cancel(unheardID)
+        nextTry(rung, now)?.let { scheduler.set(unheardID, it, isCritical = true) } ?: scheduler.cancel(unheardID)
         val asksAt = mood?.armedAt ?: return@synchronized
         // A dose of the same minute rings for both: an older phone that sleeps would hold the second alarm back for nine minutes, and that could be the dose.
         if (moments.any { it.at == asksAt }) scheduler.cancel(MoodReminderAlert.id) else scheduler.set(MoodReminderAlert.id, asksAt, isCritical = false)
@@ -154,30 +155,23 @@ class DoseReminders(
 
     // MARK: - Whether it is heard
 
-    private fun isUnheard(rung: Rung, now: Instant) = rung.stands && rung.unheardSince?.let { now < it.addingTimeInterval(triesToBeHeard) } == true
+    private fun isUnheard(rung: Rung, now: Instant) = rung.stands && rung.unheardSince?.let { now < it.addingTimeInterval(triesToBeHeard.last() + 60) } == true
+
+    /** When the phone tries again, later each time. Null after the last try. */
+    private fun nextTry(rung: List<Rung>, now: Instant): Instant? =
+        rung.filter { isUnheard(it, now) }.mapNotNull { one -> triesToBeHeard.map(checkNotNull(one.unheardSince)::addingTimeInterval).firstOrNull { it > now } }.minOrNull()
 
     /**
-     * A critical dose that nobody hears is the worst this app can do. The system plays the sound and does not say when it
-     * could not, so the phone listens: silent, it is shown anew, which plays the sound again, and if that does not help
-     * the app rings itself. [rearm] has set an alarm for a minute from now, which comes back here until a sound was heard,
-     * somebody answers or a quarter of an hour is over.
+     * The system plays the sound of a critical dose and does not say when it could not. So the phone listens, and the app
+     * rings itself when there is nothing to hear and nobody wanted it that way. [rearm] has set the next try already.
+     * [asked]: returns once the server was asked, so a dose recorded elsewhere does not ring.
      */
-    suspend fun makeHeard() {
-        fun waiting() = store.read().rung.filter { isUnheard(it, HLClock.now()) }
-        fun stand() = synchronized(lock) { waiting() }.any { it.alarm.doseKey in notification.shown() }
-        if (!isUnlocked() || synchronized(lock) { waiting() }.isEmpty()) return
-        // The phone needs a moment to show it as well, so what stands is asked for afterwards.
-        if (notification.isMutedByHand() || isHeard()) return heard()
-        if (!stand()) return
-        HLLog.notifications.warning("A critical dose is silent, it is shown once more")
-        synchronized(lock) {
-            val known = Known(store.read())
-            val shown = notification.shown()
-            for (last in waiting().filter { it.alarm.doseKey in shown }.distinctBy { it.alarm.doseKey }) known.medication(last.alarm)?.let { notification.show(last.alarm, it) }
-        }
-        if (isHeard()) return heard()
-        HLLog.notifications.warning("A critical dose is still silent, the app rings itself")
-        sound.ring(goesOn = ::stand)
+    suspend fun makeHeard(asked: suspend () -> Unit = {}) {
+        fun unheard() = synchronized(lock) { store.read().rung.filter { isUnheard(it, HLClock.now()) } }
+        if (!isUnlocked() || unheard().isEmpty()) return
+        if (sound.wantedSilence() != null || isHeard()) return heard()
+        withTimeoutOrNull(patience) { asked() }
+        sound.ring(goesOn = { sound.wantedSilence() == null && notification.shown().let { shown -> unheard().any { it.alarm.doseKey in shown } } })
     }
 
     private suspend fun isHeard(): Boolean = withTimeoutOrNull(patience) {
@@ -185,10 +179,12 @@ class DoseReminders(
         true
     } ?: false
 
-    private fun heard() = synchronized(lock) {
-        val state = store.read()
-        store.write(state.copy(rung = state.rung.map { it.copy(unheardSince = null) }))
-        scheduler.cancel(unheardID)
+    /** Nothing more has to ring, or not for [doseKey]. */
+    private fun heard(doseKey: String? = null) = synchronized(lock) {
+        val state = store.readOrNull() ?: return@synchronized
+        val rung = state.rung.map { if (doseKey == null || it.alarm.doseKey == doseKey) it.copy(unheardSince = null) else it }
+        if (rung != state.rung) store.write(state.copy(rung = rung))
+        if (rung.none { it.unheardSince != null }) scheduler.cancel(unheardID)
     }
 
     /**
@@ -407,7 +403,10 @@ class DoseReminders(
         DoseTakeRule.pinBeforeTheWindow(slot, takenAt, opens = known.medication(alarm)?.windowOpens(slot, known.accountTimeZone))
     }
 
-    fun withdraw(alarm: DoseAlarm) = notification.withdraw(alarm)
+    fun withdraw(alarm: DoseAlarm) {
+        notification.withdraw(alarm)
+        if (alarm.isCritical) heard(alarm.doseKey)
+    }
 
     /** The answer lies in the outbox. Whatever becomes of this process, a job sends it. */
     fun sendSoon() = background.sendSoon()
@@ -474,8 +473,8 @@ class DoseReminders(
         /** Seconds a dose may ring late when its own window is shorter: the phone was off, or its clock was wrong. */
         internal const val lateRing = 60.0 * 60
 
-        /** Seconds a critical dose goes on trying to be heard. */
-        internal const val triesToBeHeard = 15.0 * 60
+        /** Seconds after a silent critical dose at which the phone tries again. */
+        internal val triesToBeHeard = listOf(1.0, 3.0, 7.0, 15.0).map { it * 60 }
 
         /** The one alarm that stands for no dose. */
         internal const val unheardID = "unheard"

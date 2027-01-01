@@ -1872,6 +1872,7 @@
     <string name="android_reminders_log_shownlocked">Erinnert vor dem ersten Entsperren</string>
     <string name="android_reminders_log_title">Erinnerungsprotokoll</string>
     <string name="android_reminders_obstacle_battery">Der Akkuverbrauch von HealthLog ist eingeschränkt. Erinnerungen können ausbleiben.</string>
+    <string name="android_reminders_obstacle_criticalsilent">Kritische Medikamentenalarme sind auf diesem Telefon stumm.</string>
     <string name="android_reminders_obstacle_doses">Die Medikamenten-Erinnerung ist in den Systemeinstellungen ausgeschaltet.</string>
     <string name="android_reminders_obstacle_notifications">Mitteilungen sind aus. Es erscheint keine Erinnerung.</string>
     <string name="android_reminders_obstacle_ontime">Erinnerungen können zu spät kommen oder ausfallen.</string>

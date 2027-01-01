@@ -1,5 +1,6 @@
 package dev.healthlog.android.services
 
+import android.app.NotificationManager
 import android.content.Context
 import android.media.AudioAttributes
 import android.media.AudioFormat
@@ -12,8 +13,14 @@ import kotlin.math.PI
 import kotlin.math.sin
 import kotlinx.coroutines.delay
 
+/** What a person decided about the sound of a critical dose. An answer and no fault, so nothing here goes around it. */
+enum class CriticalSilence { soundTakenAway, volumeZero, doNotDisturb, call }
+
 /** Whether an alarm can be heard, and one of our own for when the system makes none. */
 interface AlarmSound {
+    /** Null: the person wants to hear it. */
+    fun wantedSilence(): CriticalSilence?
+
     /** Something on this phone rings as an alarm right now. */
     fun isRinging(): Boolean
 
@@ -31,10 +38,31 @@ class PhoneAlarmSound(private val context: Context) : AlarmSound {
     private val audio = context.getSystemService(AudioManager::class.java)
     private val asAlarm = AudioAttributes.Builder().setUsage(AudioAttributes.USAGE_ALARM).setContentType(AudioAttributes.CONTENT_TYPE_SONIFICATION).build()
 
+    override fun wantedSilence(): CriticalSilence? {
+        val notifications = context.getSystemService(NotificationManager::class.java)
+        val kind = notifications.getNotificationChannel(NotificationChannels.criticalDose.id)
+        val lettingAlarmsThrough = when (notifications.currentInterruptionFilter) {
+            NotificationManager.INTERRUPTION_FILTER_NONE -> false
+            // What cannot be read counts as a no.
+            NotificationManager.INTERRUPTION_FILTER_PRIORITY ->
+                tryOrNull { notifications.notificationPolicy.priorityCategories and NotificationManager.Policy.PRIORITY_CATEGORY_ALARMS != 0 } ?: false
+            else -> true
+        }
+        return when {
+            kind != null && (kind.sound == null || kind.importance < NotificationManager.IMPORTANCE_DEFAULT) -> CriticalSilence.soundTakenAway
+            audio.getStreamVolume(AudioManager.STREAM_ALARM) == 0 -> CriticalSilence.volumeZero
+            !lettingAlarmsThrough -> CriticalSilence.doNotDisturb
+            audio.mode != AudioManager.MODE_NORMAL -> CriticalSilence.call
+            else -> null
+        }
+    }
+
     /** Android names the players of other apps too, without saying whose they are. */
     override fun isRinging(): Boolean = audio.activePlaybackConfigurations.any { it.audioAttributes.usage == AudioAttributes.USAGE_ALARM }
 
     override suspend fun ring(goesOn: () -> Boolean) {
+        if (!goesOn()) return
+        HLLog.notifications.warning("A critical dose is silent, the app rings itself")
         val vibrator = context.getSystemService(Vibrator::class.java)
         // Each of the two has to work without the other. The sound is not asked for with a focus, so nobody can refuse it.
         val track = tryOrNull { tone().also(AudioTrack::play) }

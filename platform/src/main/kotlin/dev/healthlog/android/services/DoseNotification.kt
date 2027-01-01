@@ -59,10 +59,6 @@ class DoseNotification(private val context: Context) {
         return alarm.isCritical && !quietly
     }
 
-    /** Somebody has taken the sound away in the settings of the system. That is an answer, no fault. */
-    fun isMutedByHand(): Boolean = notifications.getNotificationChannel(NotificationChannels.criticalDose.id)
-        ?.let { it.sound == null || it.importance < NotificationManager.IMPORTANCE_DEFAULT } ?: false
-
     internal fun build(alarm: DoseAlarm, medication: Medication, quietly: Boolean = false, reason: String? = null): Notification {
         val dose = NotificationContentPrivacy.apply(named(alarm, medication), NotificationContentPrivacy.Kind.reminder)
         // The words are the server's and could name what the person wants hidden. That nothing was saved is said in any case.

@@ -56,8 +56,8 @@ class DoseAlarmReceiver : BroadcastReceiver() {
             val reminders = DoseReminders.of(context)
             reminders.rearm(ReminderLog.Cause.alarm)
             coroutineScope {
-                launch { container?.refreshForReminders() }
-                reminders.makeHeard()
+                val refresh = launch { container?.refreshForReminders() }
+                reminders.makeHeard(asked = refresh::join)
             }
         }
     }

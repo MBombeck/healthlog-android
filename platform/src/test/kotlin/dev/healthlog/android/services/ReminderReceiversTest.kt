@@ -90,6 +90,7 @@ class ReminderReceiversTest {
             mapOf(
                 ReminderAccess.Obstacle.notificationsOff to Settings.ACTION_APP_NOTIFICATION_SETTINGS, ReminderAccess.Obstacle.dosesOff to Settings.ACTION_CHANNEL_NOTIFICATION_SETTINGS,
                 ReminderAccess.Obstacle.batteryRestricted to Settings.ACTION_APPLICATION_DETAILS_SETTINGS, ReminderAccess.Obstacle.notOnTime to Settings.ACTION_REQUEST_IGNORE_BATTERY_OPTIMIZATIONS,
+                ReminderAccess.Obstacle.criticalSilent to Settings.ACTION_SOUND_SETTINGS,
             ),
             ways,
         )

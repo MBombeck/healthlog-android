@@ -216,7 +216,7 @@ def silence():
     shell(f"am start -W -a android.settings.APP_NOTIFICATION_SETTINGS --es android.provider.extra.APP_PACKAGE {APP}", check=True)
     said = lambda: re.search(rf"AppSettings: {re.escape(APP)} .*importance=NONE", shell("dumpsys notification"))
     assert not said(), "the notifications were off already"
-    drive.tap(until("the switch for notifications", lambda: next((n for n in drive.screen() if n.get("text") == "Show notifications"), None), 20))
+    drive.tap(until("the switch for notifications", lambda: next((n for n in drive.screen() if n.get("text") == "Show notifications"), None) or print([n.get("text") for n in drive.screen()]), 20))
     until("the notifications are off", said, 20)
     shell("input keyevent KEYCODE_HOME")
 
@@ -565,12 +565,24 @@ def critical():
     skip_to(moments[0] - 15)
     settle(rang(1, 90), way="alarmClock", outcome="shown", isCritical=True)
     assert insistent(), shade()[:1500]
-    # The player of the system, with or without a loudspeaker.
-    until("the alarm sounds", sounds, 20)
+    who = until("the alarm sounds", sounds, 20, every=0.5)
+    if who == "MediaPlayer":
+        nobody_but("MediaPlayer", 75)
+    return f"{who} rings"
 
 
 def sounds():
-    return re.search(r"state:started .*USAGE_ALARM", shell("dumpsys audio"))
+    """Who rings: the system has a MediaPlayer for it, the app an AudioTrack."""
+    return " and ".join(sorted(set(re.findall(r"type:android\.media\.(\w+) .*state:started .*USAGE_ALARM", shell("dumpsys audio")))))
+
+
+def nobody_but(who, seconds):
+    """Past the moment at which the app would try again."""
+    end = time.monotonic() + seconds
+    while time.monotonic() < end:
+        assert (now := sounds()) in (who, ""), now
+        time.sleep(0.5)
+    assert shade().count("channel=dose.critical.v1") <= 1 and len(log()) == 1, log()
 
 
 def heard(rest):
@@ -586,8 +598,8 @@ def heard(rest):
         settle(rang(1, 90), way="alarmClock", outcome="shown", isCritical=True)
         begin = time.monotonic()
         try:
-            until("the alarm sounds", sounds, 90, every=0.5)
-            said.append(f"{time.monotonic() - begin:.0f} s")
+            who = until("the alarm sounds", sounds, 90, every=0.5)
+            said.append(f"{who} after {time.monotonic() - begin:.0f} s")
         except AssertionError:
             said.append("SILENT")
         (OUT / f"sound-{rest}-{number}.txt").write_text(shell(
@@ -606,6 +618,49 @@ def heard_at_once():
 @case("S2 a critical dose is heard after the phone has rested, ten times")
 def heard_after_a_rest():
     return heard(180)
+
+
+@case("S3 a critical dose is heard although the system plays no sound for any notification")
+def heard_without_the_system():
+    """As on a phone nobody has set up yet: Android shows a notification there and keeps quiet, without a word to the app."""
+    shell("settings put global device_provisioned 0")
+    try:
+        restart_phone()
+        fresh()
+        moments = set_medication(5, critical=True)
+        skip_to(moments[0] - 15)
+        settle(rang(1, 90), outcome="shown", isCritical=True)
+        assert until("the app rings", sounds, 20, every=0.5) == "AudioTrack", "the system was to be silent"
+        vibration = shell("dumpsys vibrator")
+        assert APP in vibration or "usage=ALARM" in vibration or "USAGE_ALARM" in vibration, vibration[:1500]
+        until("it ends", lambda: not sounds(), 20)
+        # Nobody has answered, so it comes again within the minute.
+        until("the app rings once more", sounds, 75, every=0.5)
+        shell("cmd statusbar expand-notifications")
+        said = take()
+        until("the answer ends it", lambda: not sounds(), 4, every=0.3)
+        skip_to(moments[0] + 7 * 60 - 5)
+        nobody_but("", 30)
+        return f"twice by the app, and {said} ends it"
+    finally:
+        shell("settings put global device_provisioned 1")
+        restart_phone()
+
+
+@case("S4 a phone set to total silence stays silent, and the dose stands in the shade")
+def silence_is_kept():
+    fresh()
+    shell("cmd notification set_dnd none")
+    try:
+        # Two is total silence, alarms included.
+        assert shell("settings get global zen_mode").strip() == "2", "the phone is not silent"
+        moments = set_medication(5, critical=True)
+        skip_to(moments[0] - 15)
+        settle(rang(1, 90), outcome="shown", isCritical=True)
+        nobody_but("", 80)
+        assert "channel=dose.critical.v1" in shade(), shade()[:1500]
+    finally:
+        shell("cmd notification set_dnd off")
 
 
 # MARK: - The same with a real server

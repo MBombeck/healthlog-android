@@ -63,15 +63,19 @@ class ReminderTestWorld(private val zone: ZoneId = ZoneId.of("Europe/Berlin")) :
     /** Whether the system plays the sound of an alarm, asked again and again. */
     var systemRings: () -> Boolean = { true }
 
+    var wantedSilence: CriticalSilence? = null
+
     /** How often the app had to ring itself. */
     var ownRings = 0
     var whileItRings: () -> Unit = {}
 
     private val sound = object : AlarmSound {
+        override fun wantedSilence() = wantedSilence
+
         override fun isRinging() = systemRings()
 
         override suspend fun ring(goesOn: () -> Boolean) {
-            check(goesOn())
+            if (!goesOn()) return
             ownRings += 1
             whileItRings()
             stoppedByAnswer = !goesOn()
@@ -183,9 +187,6 @@ class ReminderTestWorld(private val zone: ZoneId = ZoneId.of("Europe/Berlin")) :
 
     val outcomes: List<ReminderLog.Outcome>
         get() = log.read().map { it.outcome }
-
-    /** What somebody does in the settings of the system. */
-    fun muteCritical() = checkNotNull(notifications.getNotificationChannel(NotificationChannels.criticalDose.id)).setSound(null, null)
 
     fun switchNotifications(on: Boolean) = shadowOf(notifications).setNotificationsEnabled(on)
 

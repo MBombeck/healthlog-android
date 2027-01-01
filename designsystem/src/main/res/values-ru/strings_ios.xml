@@ -1872,6 +1872,7 @@
     <string name="android_reminders_log_shownlocked">Напоминание показано до первой разблокировки</string>
     <string name="android_reminders_log_title">Журнал напоминаний</string>
     <string name="android_reminders_obstacle_battery">Расход батареи для HealthLog ограничен. Напоминания могут не прийти.</string>
+    <string name="android_reminders_obstacle_criticalsilent">Будильники для критически важных лекарств на этом телефоне не звучат.</string>
     <string name="android_reminders_obstacle_doses">Напоминания о лекарствах выключены в настройках системы.</string>
     <string name="android_reminders_obstacle_notifications">Уведомления выключены. Напоминания не появятся.</string>
     <string name="android_reminders_obstacle_ontime">Напоминания могут прийти с опозданием или не прийти вовсе.</string>

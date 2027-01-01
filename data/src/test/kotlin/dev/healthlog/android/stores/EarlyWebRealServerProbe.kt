@@ -144,6 +144,8 @@ class EarlyWebRealServerProbe {
                 if (after.size != 1) problems += "${med.name}: ${after.size} doses without a question"
                 if (held.isNotEmpty()) {
                     // The person sends it again from the list.
+                    val near = repo.doseHistory(id, from = due.minusSeconds(86400), to = due.plusSeconds(86400)).rows
+                    println("PROBE ${med.name} history near the slot: ${near.map { "${it.at} adHoc=${it.isAdHoc} taken=${it.intake?.takenAt} auto=${it.intake?.autoRecorded}" }}")
                     sent.clear(); said.clear(); told.clear()
                     replay.resendUnsent(held.map { it.id }); drain(); delay(1000)
                     val again = takes()

@@ -28,10 +28,10 @@
 359 85 11 22	text=? lines=1
 32 167 338 20	text=Health score lines=1
 32 199 194 78	text=Heute liegt die Sauerstoffsättigung im Mittel bei 91 %, unter deinem üblichen Bereich. lines=4
-292 234 28 25	text=78 lines=1
+285 228 43 38	text=78 lines=1
 32 343 338 20	text=Letzte Nacht lines=1
 32 375 194 38	text=Kürzer als sonst: 6 Std. 5 Min., 41 Min. weniger lines=2
-292 410 28 25	text=64 lines=1
+285 404 43 38	text=64 lines=1
 32 519 338 20	text=Heute anders lines=1
 32 551 338 38	text=Tagesmittel Sauerstoffsättigung 91 %, üblich 93 bis 97 % lines=2
 32 637 338 20	text=Heute zu tun lines=1
@@ -102,10 +102,10 @@
 345 183 15 33	text=? lines=1
 32 264 338 35	text=Gesundheitsscore lines=1
 32 311 338 140	text=Heute liegt die Sauerstoffsättigung im Mittel bei 91 %, unter deinem üblichen Bereich. lines=4
-182 498 39 35	text=78 lines=1
+180 496 43 38	text=78 lines=1
 32 611 338 35	text=Letzte Nacht lines=1
 32 658 338 68	text=Kürzer als sonst: 6 Std. 5 Min., 41 Min. weniger lines=2
-182 773 39 35	text=64 lines=1
+180 771 43 38	text=64 lines=1
 32 886 338 35	text=Heute anders lines=1
 32 933 338 104	text=Tagesmittel Sauerstoffsättigung 91 %, üblich 93 bis 97 % lines=3
 32 1085 338 35	text=Heute zu tun lines=1
@@ -176,10 +176,10 @@
 359 85 11 22	text=? lines=1
 32 167 338 20	text=Gesundheitsscore lines=1
 32 199 194 78	text=Heute liegt die Sauerstoffsättigung im Mittel bei 91 %, unter deinem üblichen Bereich. lines=4
-292 234 28 25	text=78 lines=1
+285 228 43 38	text=78 lines=1
 32 343 338 20	text=Letzte Nacht lines=1
 32 375 194 38	text=Kürzer als sonst: 6 Std. 5 Min., 41 Min. weniger lines=2
-292 410 28 25	text=64 lines=1
+285 404 43 38	text=64 lines=1
 32 519 338 20	text=Heute anders lines=1
 32 551 338 38	text=Tagesmittel Sauerstoffsättigung 91 %, üblich 93 bis 97 % lines=2
 32 637 338 20	text=Heute zu tun lines=1
@@ -250,10 +250,10 @@
 359 85 11 22	text=? lines=1
 32 171 338 25	text=건강 점수 lines=1
 32 207 194 78	text=Heute liegt die Sauerstoffsättigung im Mittel bei 91 %, unter deinem üblichen Bereich. lines=4
-292 243 28 25	text=78 lines=1
+285 236 43 38	text=78 lines=1
 32 351 338 20	text=Letzte Nacht lines=1
 32 383 194 38	text=Kürzer als sonst: 6 Std. 5 Min., 41 Min. weniger lines=2
-292 419 28 25	text=64 lines=1
+285 412 43 38	text=64 lines=1
 32 527 338 20	text=Heute anders lines=1
 32 559 338 38	text=Tagesmittel Sauerstoffsättigung 91 %, üblich 93 bis 97 % lines=2
 32 645 338 20	text=Heute zu tun lines=1

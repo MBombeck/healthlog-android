@@ -34,6 +34,9 @@
 253 739 52 44	role=button label=Year actionable=True
 305 739 52 44	role=button label=All data actionable=True
 402 0 402 874	id=insights.page.medications role=other
+418 74 193 41	id=insights.page.header.title.medications role=staticText label=Medications heading=True
+744 74 44 44	id=insights.medications.info role=button label=About Medications actionable=True
+418 188 370 79	id=insights.medications.card.lis role=button label=Lisinopril 10 mg, Adherence is not available right now. actionable=True
 0 126 402 50	id=insights.tabStrip role=other
 16 134 92 34	id=insights.tabStrip.pill.overview role=button label=Overview actionable=True
 116 134 65 34	id=insights.tabStrip.pill.mood role=button label=Mood actionable=True selected=True
@@ -76,6 +79,10 @@
 215 752 23 18	text=6M lines=1
 274 752 10 18	text=Y lines=1
 322 752 18 18	text=All lines=1
+418 74 193 41	text=Medications
+418 74 193 41	text=Medications lines=1
+434 204 124 20	text=Lisinopril 10 mg lines=1
+434 236 208 14	text=Adherence is not available right now. lines=1
 28 142 68 18	text=Overview lines=1
 128 142 41 18	text=Mood lines=1
 202 142 88 18	text=Medications lines=1
@@ -113,6 +120,9 @@
 32 1217 338 63	role=button label=Alle Einträge anzeigen, 4 Einträge im Zeitraum actionable=True
 147 740 107 35	role=button label=Zeitraum value=Monat actionable=True
 402 0 402 874	id=insights.page.medications role=other
+418 74 259 49	id=insights.page.header.title.medications role=staticText label=Medikamente heading=True
+724 131 64 64	id=insights.medications.info role=button label=Info zu Medikamente actionable=True
+418 280 370 139	id=insights.medications.card.lis role=button label=Lisinopril 10 mg, Therapietreue gerade nicht abrufbar. actionable=True
 0 203 402 64	id=insights.tabStrip role=other
 16 211 142 48	id=insights.tabStrip.pill.overview role=button label=Überblick actionable=True
 166 211 150 48	id=insights.tabStrip.pill.mood role=button label=Stimmung actionable=True selected=True
@@ -149,6 +159,10 @@
 32 1217 265 32	text=Alle Einträge anzeigen lines=1
 32 1252 235 29	text=4 Einträge im Zeitraum lines=1
 147 740 79 35	text=Monat lines=1
+418 74 259 49	text=Medikamente
+418 74 259 49	text=Medikamente lines=1
+434 296 203 35	text=Lisinopril 10 mg lines=1
+434 342 338 61	text=Therapietreue gerade nicht abrufbar. lines=2
 28 219 118 32	text=Überblick lines=1
 178 219 126 32	text=Stimmung lines=1
 336 219 168 32	text=Medikamente lines=1
@@ -193,6 +207,9 @@
 253 739 52 44	role=button label=Jahr actionable=True
 305 739 52 44	role=button label=Alle Daten actionable=True
 402 0 402 874	id=insights.page.medications role=other
+418 74 214 41	id=insights.page.header.title.medications role=staticText label=Medikamente heading=True
+744 74 44 44	id=insights.medications.info role=button label=Info zu Medikamente actionable=True
+418 188 370 79	id=insights.medications.card.lis role=button label=Lisinopril 10 mg, Therapietreue gerade nicht abrufbar. actionable=True
 0 126 402 50	id=insights.tabStrip role=other
 16 134 93 34	id=insights.tabStrip.pill.overview role=button label=Überblick actionable=True
 117 134 96 34	id=insights.tabStrip.pill.mood role=button label=Stimmung actionable=True selected=True
@@ -235,6 +252,10 @@
 215 752 23 18	text=6M lines=1
 275 752 9 18	text=J lines=1
 318 752 27 18	text=Alle lines=1
+418 74 214 41	text=Medikamente
+418 74 214 41	text=Medikamente lines=1
+434 204 124 20	text=Lisinopril 10 mg lines=1
+434 236 208 14	text=Therapietreue gerade nicht abrufbar. lines=1
 28 142 69 18	text=Überblick lines=1
 129 142 72 18	text=Stimmung lines=1
 233 142 97 18	text=Medikamente lines=1
@@ -279,6 +300,9 @@
 253 739 52 44	role=button label=연도 actionable=True
 305 739 52 44	role=button label=전체 데이터 actionable=True
 402 0 402 874	id=insights.page.medications role=other
+418 74 63 50	id=insights.page.header.title.medications role=staticText label=복약 heading=True
+744 74 44 44	id=insights.medications.info role=button label=복약 정보 actionable=True
+418 198 370 82	id=insights.medications.card.lis role=button label=Lisinopril 10 mg, 지금은 복약 순응도를 확인할 수 없어요. actionable=True
 0 132 402 54	id=insights.tabStrip role=other
 16 140 52 38	id=insights.tabStrip.pill.overview role=button label=개요 actionable=True
 76 140 52 38	id=insights.tabStrip.pill.mood role=button label=기분 actionable=True selected=True
@@ -321,6 +345,10 @@
 215 752 23 18	text=6M lines=1
 272 750 14 22	text=년 lines=1
 317 750 28 22	text=전체 lines=1
+418 74 63 50	text=복약
+418 74 63 50	text=복약 lines=1
+434 214 124 20	text=Lisinopril 10 mg lines=1
+434 246 200 18	text=지금은 복약 순응도를 확인할 수 없어요. lines=1
 28 148 28 22	text=개요 lines=1
 88 148 28 22	text=기분 lines=1
 148 148 28 22	text=복약 lines=1

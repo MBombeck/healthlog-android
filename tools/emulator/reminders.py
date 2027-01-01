@@ -8,11 +8,16 @@ page that sets a medication without a server (ReminderLabActivity). What
 happened is read from the app's own log of the reminders and from `dumpsys`, so
 the log is tested along with the alarms. CASES is a pattern such as `D6|D7`,
 all of them without it. A case that fails does not stop the
-ones after it.
+ones after it. The two R cases need a server with an account on it, named by
+HEALTHLOG_SERVER as ADDRESS EMAIL PASSWORD as the phone reaches it. They wait
+for the real clock, because the server has one of its own.
 """
 
+import calendar
+import http.cookiejar
 import http.server
 import json
+import os
 import pathlib
 import re
 import subprocess
@@ -20,8 +25,12 @@ import sys
 import threading
 import time
 import traceback
+import urllib.error
+import urllib.request
 import uuid
+from datetime import datetime, timezone
 from xml.etree import ElementTree
+from zoneinfo import ZoneInfo
 
 import drive
 
@@ -72,7 +81,8 @@ def clock():
 
 
 def on_the_clock(at):
-    return shell(f"date -d @{at} +%H:%M").strip()
+    # Not asked of the phone: with a moment to read, the `date` of Android 9 can be an hour off.
+    return datetime.fromtimestamp(at, ZoneInfo(shell("getprop persist.sys.timezone").strip() or "UTC")).strftime("%H:%M")
 
 
 def log():
@@ -89,10 +99,12 @@ def alarms():
     """The moments the system holds for the app, in milliseconds, with the way each is set."""
     dump = shell("dumpsys alarm")
     found = {}
-    for block in re.split(r"\n\s+(?=(?:RTC|ELAPSED)\w* #\d+: Alarm\{)", dump):
-        if "DOSE_ALARM" not in block or APP not in block:
+    # The next wake is named once more below the list, on Android 9 also long after it was deleted.
+    for block in re.split(r"\n\s+(?=(?:RTC|ELAPSED)\w* #\d+: Alarm\{|Next wake from idle:)", dump):
+        if block.startswith("Next wake") or "DOSE_ALARM" not in block or APP not in block:
             continue
-        at = re.search(r"origWhen[= ](\d{13}|[\d\-]+ [\d:.]+)", block)
+        # Android 9 says it in the head of the alarm alone.
+        at = re.search(r"origWhen[= ](\d{13}|[\d\-]+ [\d:.]+)", block) or re.search(r" when (\d{13}) ", block)
         way = "clock" if "Alarm clock:" in block else "exact" if re.search(r"window=0\b", block) else "inexact"
         found[at[1] if at else block[:80]] = way
     return found
@@ -156,7 +168,12 @@ def wake():
 
 def skip_to(at):
     """The clock, not the wait: an alarm of the wall clock follows it."""
-    shell(f"cmd alarm set-time {int(at) * 1000}", check=True)
+    # Android 9 has the command and does not obey it. Its alarms hear of the clock of the kernel too.
+    # In UTC and written out, because its `date @` is an hour off in some zones.
+    written = datetime.fromtimestamp(int(at), timezone.utc).strftime("%m%d%H%M%Y.%S")
+    shell(f"cmd alarm set-time {int(at) * 1000} || date -u {written}", check=True)
+    off = clock() - int(at)
+    assert 0 <= off < 30, f"the clock of the phone is {off} s off"
 
 
 def run_jobs():
@@ -181,13 +198,42 @@ def permission():
     return shell(f"dumpsys package {APP} | grep -i 'POST_NOTIFICATIONS: '").strip()
 
 
+class NotHere(Exception):
+    """The phone has nothing of what the case is about. That is no failure, and no proof either."""
+
+
+def sdk():
+    return int(shell("getprop ro.build.version.sdk"))
+
+
+def has_the_right():
+    if sdk() < 31:
+        raise NotHere("before Android 12 nobody can take the right to exact alarms away")
+
+
+def silence():
+    """Before Android 13 there is no permission to refuse, only the switch of the settings."""
+    shell(f"am start -W -a android.settings.APP_NOTIFICATION_SETTINGS --es android.provider.extra.APP_PACKAGE {APP}", check=True)
+    said = lambda: re.search(rf"AppSettings: {re.escape(APP)} .*importance=NONE", shell("dumpsys notification"))
+    assert not said(), "the notifications were off already"
+    drive.tap(until("the switch for notifications", lambda: next((n for n in drive.screen() if n.get("text") == "Show notifications"), None), 20))
+    until("the notifications are off", said, 20)
+    shell("input keyevent KEYCODE_HOME")
+
+
 def fresh(notifications=True, exact=True):
+    if not exact:
+        has_the_right()
     wake()
     shell("dumpsys deviceidle unforce; dumpsys battery reset; cmd connectivity airplane-mode disable; settings put global auto_time 0; settings put global auto_time_zone 0")
     shell(f"pm clear {APP}", check=True)
     shell(f"dumpsys deviceidle whitelist -{APP}")
     shell(f"am set-standby-bucket {APP} active")
-    if notifications:
+    if sdk() < 33:
+        # `pm clear` has put the switch back.
+        if not notifications:
+            silence()
+    elif notifications:
         # With the mark of an answer: what nobody answered Android may take back at the next start.
         shell(f"pm grant {APP} android.permission.POST_NOTIFICATIONS; pm set-permission-flags {APP} android.permission.POST_NOTIFICATIONS user-set", check=True)
     shell(f"appops set {APP} SCHEDULE_EXACT_ALARM {'allow' if exact else 'deny'}")
@@ -206,19 +252,23 @@ def settle(entries, **expected):
 
 def case(name):
     def run(body):
-        if not ONLY.search(name):
+        # The S cases take an hour and run only when they are asked for.
+        if not ONLY.search(name) or (name.startswith("S") and not ONLY.pattern):
             return
         begin = time.monotonic()
         try:
             said = body() or ""
             results.append((name, "ok", said))
+        except NotHere as reason:
+            results.append((name, "not here", str(reason)))
         except Exception as error:  # noqa: BLE001 - every case has to be tried
             traceback.print_exc()
             results.append((name, "FAILED", str(error).replace("\n", " ")[:600]))
             (OUT / f"{len(results)}-alarms.txt").write_text(shell(f"dumpsys alarm | grep -B2 -A12 {APP}"))
             (OUT / f"{len(results)}-log.txt").write_text(json.dumps(log(), indent=1) + shell(f"logcat -d -t 4000 | grep -E ' WM-|AndroidRuntime|HealthLog|{APP}' | grep -v WindowManager | tail -150"))
+            (OUT / f"{len(results)}-sound.txt").write_text(shell("settings get system alarm_alert; dumpsys audio; logcat -d -t 20000 | grep -iE 'ringtone|NotificationPlayer|NotificationService|MediaPlayer|AudioTrack|MediaScanner|MediaProvider' | tail -80"))
             subprocess.run(f"adb exec-out screencap -p > '{OUT}/{len(results)}.png'", shell=True)
-        print(f"{results[-1][1]:7} {name} ({time.monotonic() - begin:.0f} s) {results[-1][2]}", flush=True)
+        print(f"{results[-1][1]:8} {name} ({time.monotonic() - begin:.0f} s) {results[-1][2]}", flush=True)
 
     return run
 
@@ -324,6 +374,7 @@ def bucket():
 
 @case("D5 the right is taken away, the hourly job sets the alarms anew, and the phone still rings")
 def without_right():
+    has_the_right()
     fresh()
     shell("logcat -c")
     moments = set_medication(100)
@@ -381,6 +432,8 @@ def unanswered():
 
 @case("D7 a phone nobody has unlocked since its start says that something is due, and not what")
 def locked():
+    if shell("getprop ro.crypto.type").strip() != "file":
+        raise NotHere("this phone keeps nothing locked until then")
     fresh()
     shell("locksettings set-pin 1379", check=True)
     try:
@@ -513,9 +566,156 @@ def critical():
     settle(rang(1, 90), way="alarmClock", outcome="shown", isCritical=True)
     assert insistent(), shade()[:1500]
     # The player of the system, with or without a loudspeaker.
-    until("the alarm sounds", lambda: re.search(r"state:started .*USAGE_ALARM", shell("dumpsys audio")), 20)
+    until("the alarm sounds", sounds, 20)
 
 
-print("\n".join(f"{state:7} {name}: {said}" for name, state, said in results))
+def sounds():
+    return re.search(r"state:started .*USAGE_ALARM", shell("dumpsys audio"))
+
+
+def heard(rest):
+    """Ten critical doses, each after a start of the phone and `rest` seconds of peace. Every one has to be heard, so all are told."""
+    said = []
+    for number in range(1, 11):
+        restart_phone()
+        fresh()
+        time.sleep(rest)
+        moments = set_medication(3, critical=True)
+        shell("logcat -c")
+        skip_to(moments[0] - 10)
+        settle(rang(1, 90), way="alarmClock", outcome="shown", isCritical=True)
+        begin = time.monotonic()
+        try:
+            until("the alarm sounds", sounds, 90, every=0.5)
+            said.append(f"{time.monotonic() - begin:.0f} s")
+        except AssertionError:
+            said.append("SILENT")
+        (OUT / f"sound-{rest}-{number}.txt").write_text(shell(
+            "settings get system alarm_alert; dumpsys notification | grep -iE 'mInterruptionFilter|mZenMode|zen_mode|mSoundNotificationKey|mVibrateNotificationKey|mCallState|mDisableNotificationEffects'; "
+            "dumpsys vibrator | head -40; dumpsys audio; logcat -d | grep -iE 'ringtone|NotificationPlayer|NotificationService|MediaPlayer|AudioTrack|AudioFocus|MediaFocus|AudioService|MediaScanner|MediaProvider|HealthLog|ZenLog' | tail -200"))
+        print(f"  {number}: {said[-1]}", flush=True)
+    assert "SILENT" not in said, said
+    return ", ".join(said)
+
+
+@case("S1 a critical dose is heard right after the phone has started, ten times")
+def heard_at_once():
+    return heard(0)
+
+
+@case("S2 a critical dose is heard after the phone has rested, ten times")
+def heard_after_a_rest():
+    return heard(180)
+
+
+# MARK: - The same with a real server
+
+
+class Account:
+    """What the server holds, asked past the phone."""
+
+    def __init__(self):
+        self.address, self.email, self.password = os.environ["HEALTHLOG_SERVER"].split(" ", 2)
+        self.browser = urllib.request.build_opener(urllib.request.HTTPCookieProcessor(http.cookiejar.CookieJar()))
+        self.ask("POST", "/api/auth/login", {"email": self.email, "password": self.password})
+        self.zone = self.ask("GET", "/api/auth/me")["timezone"]
+
+    def ask(self, method, path, body=None):
+        here = self.address.replace("10.0.2.2", "localhost")
+        request = urllib.request.Request(here + path, json.dumps(body).encode() if body else None, {"Content-Type": "application/json", "Origin": here}, method=method)
+        try:
+            with self.browser.open(request, timeout=30) as answer:
+                return json.loads(answer.read() or b"{}").get("data")
+        except urllib.error.HTTPError as error:
+            raise AssertionError(f"{method} {path}: {error.code} {error.read()[:400]}") from error
+
+    def plan(self, minutes):
+        """One medication, due that many minutes from now and no other time. Answers its id and the moment."""
+        for medication in self.ask("GET", "/api/medications"):
+            self.ask("DELETE", f"/api/medications/{medication['id']}")
+        at = (clock() // 60 + minutes) * 60
+        time_of_day = on_the_clock(at)
+        made = self.ask("POST", "/api/medications", {
+            "name": NAME, "dose": "10 mg", "schedules": [{"windowStart": time_of_day, "windowEnd": time_of_day, "timesOfDay": [time_of_day], "rrule": "FREQ=DAILY"}],
+        })
+        return made["id"], at
+
+    def taken(self, medication):
+        moment = lambda text: calendar.timegm(time.strptime(text[:19], "%Y-%m-%dT%H:%M:%S"))
+        events = self.ask("GET", f"/api/medications/{medication}/intake?limit=50")["events"]
+        return [(moment(event["scheduledFor"]), moment(event["takenAt"])) for event in events if event["takenAt"]]
+
+
+def signed_in(minutes):
+    """A phone that has just met this account, with one dose on its way."""
+    fresh()
+    account = Account()
+    shell(f"cmd alarm set-timezone {account.zone}")
+    medication, at = account.plan(minutes)
+    shell(f"am start -W -n {APP}/dev.healthlog.android.app.MainActivity", check=True)
+    drive.sign_in(account.address, account.email, account.password)
+    until("the alarms stand", alarms, 60)
+    shell("input keyevent KEYCODE_HOME")
+    assert clock() < at - 20, "the sign-in took longer than the dose is away"
+    return account, medication, at
+
+
+def answered(account, medication, at, tapped):
+    """One dose, on its slot, at the moment of the tap. And the phone asks no more."""
+    time.sleep(20)
+    doses = account.taken(medication)
+    assert len(doses) == 1, f"{len(doses)} doses: {doses}"
+    slot, taken = doses[0]
+    assert slot == at, f"the dose of {at} lies on {slot}"
+    assert abs(taken - tapped) < 20, f"taken at {taken}, tapped at {tapped}"
+    assert NAME not in shade() and len(log()) == 1, log()
+
+
+if "HEALTHLOG_SERVER" in os.environ:
+
+    @case("R1 a sleeping phone rings for a dose of the server, and the answer from the notification is there once")
+    def answer_to_server():
+        account, medication, at = signed_in(6)
+        shell("input keyevent KEYCODE_SLEEP; dumpsys battery unplug; dumpsys deviceidle enable; dumpsys deviceidle force-idle")
+        entry = rang(1, 420)[0]
+        settle([entry], way="exact", outcome="shown")
+        assert seconds(entry) < 60, entry
+        shell("dumpsys deviceidle unforce; dumpsys battery reset")
+        wake()
+        shell("cmd statusbar expand-notifications")
+        said, tapped = take(), clock()
+        shell("cmd statusbar collapse")
+        until("the server has the dose", lambda: account.taken(medication), 90)
+        answered(account, medication, at, tapped)
+        return f"{seconds(entry):.0f} s after its time, {said}"
+
+    @case("R2 restarted and without a network it rings as well, and the answer arrives once when the network is back")
+    def answer_after_restart():
+        account, medication, at = signed_in(9)
+        before = alarms()
+        restart_phone()
+        until("after the restart", lambda: alarms() == before, 120)
+        shell("cmd connectivity airplane-mode enable; input keyevent KEYCODE_SLEEP")
+        entry = rang(1, 600)[0]
+        assert seconds(entry) < 60, entry
+        shell(f"am kill {APP}")
+        wake()
+        shell("cmd statusbar expand-notifications")
+        said, tapped = take(), clock()
+        until("the dose counts as taken on the phone", lambda: '"awaitsUpload":true' in shell(f"cat {FILES}/resolved-doses.json"), 20)
+        shell("cmd statusbar collapse")
+        time.sleep(60)
+        assert not account.taken(medication), "nothing can have arrived"
+        shell("cmd connectivity airplane-mode disable")
+        until("the server has the dose", lambda: account.taken(medication), 180)
+        answered(account, medication, at, tapped)
+        # Opened again, the page does not offer the dose once more.
+        shell(f"am start -W -n {APP}/dev.healthlog.android.app.MainActivity")
+        drive.wait("house")
+        answered(account, medication, at, tapped)
+        return f"{seconds(entry):.0f} s after its time, {said}"
+
+
+print("\n".join(f"{state:8} {name}: {said}" for name, state, said in results))
 (OUT / "results.md").write_text("| | |\n|---|---|\n" + "".join(f"| {name} | {state} {said} |\n" for name, state, said in results))
-sys.exit(any(state != "ok" for _, state, _ in results))
+sys.exit(any(state == "FAILED" for _, state, _ in results))

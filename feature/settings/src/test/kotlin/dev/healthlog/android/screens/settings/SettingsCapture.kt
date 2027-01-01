@@ -258,7 +258,7 @@ class SettingsCapture(private val variant: CaptureVariant) : ScreenCapture(varia
     @Test
     fun healthConnectImporting() {
         healthConnect(
-            "health-connect-importing", HealthSyncProgress(isConnected = true, isRunning = true, isFirstImport = true, done = 7, total = 19),
+            "health-connect-importing-loading", HealthSyncProgress(isConnected = true, isRunning = true, isFirstImport = true, done = 7, total = 19),
             HealthSync.Group.Kind.entries.map { HealthSync.Group(it, isOn = it != HealthSync.Group.Kind.cycle, isAllowed = it != HealthSync.Group.Kind.sleep) },
             isHistoryLimited = true,
         )
@@ -280,7 +280,7 @@ class SettingsCapture(private val variant: CaptureVariant) : ScreenCapture(varia
     @Test
     fun healthConnectHeldUp() {
         val screen = healthConnect(
-            "health-connect-held-up",
+            "health-connect-held-up-loading",
             HealthSyncProgress(isConnected = true, isFirstImport = true, done = 7, total = 19, lastSuccessAt = MOMENT.addingTimeInterval(-7200.0), isHeldUp = true), groups = null,
         )
         val texts = screen.texts.map { it.text }

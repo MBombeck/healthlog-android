@@ -492,7 +492,7 @@ class RecordsCapture(private val variant: CaptureVariant) : ScreenCapture(varian
     @Test fun scanRunning() {
         val world = consented()
         val state = LabScanState(world.container).apply { scan.beginServerRead() }
-        sheet("lab-scan-running", "labs.ocr.cancel") { LabScanSheet(world.container, state) }
+        sheet("lab-scan-loading", "labs.ocr.cancel") { LabScanSheet(world.container, state) }
     }
 
     private fun review(world: RecordsWorld, report: String = world.scanned): LabScanState =

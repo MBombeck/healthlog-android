@@ -229,6 +229,15 @@ def by_text(*wanted, seconds=20):
     raise AssertionError(f"none of {wanted} on the screen: {texts()}")
 
 
+def take_testamin():
+    """Its button: a due one also says for which dose."""
+    end = time.monotonic() + 20
+    while time.monotonic() < end:
+        if (node := next((n for n in drive.screen() if (n.get("content-desc") or "").startswith("Take, Testamin 5 mg")), None)) is not None: return node
+        time.sleep(1)
+    raise AssertionError(f"no button for Testamin: {texts()}")
+
+
 def sql(query): return subprocess.run(["docker", "exec", "db", "psql", "-U", "healthlog", "-tAc", query], capture_output=True, text=True).stdout.strip()
 
 
@@ -291,7 +300,7 @@ def point_4():
     # The offer to undo stays five seconds, and reading this screen takes as long. The phone's own setting for people who need more time keeps it.
     shell("settings put secure accessibility_interactive_ui_timeout_ms 60000; settings put secure accessibility_non_interactive_ui_timeout_ms 60000")
     again(); drive.tap(drive.wait("pills")); time.sleep(5); before = doses()
-    drive.tap(by_text("Take, Testamin 5 mg")); time.sleep(1); picture("p4-tapped")
+    drive.tap(take_testamin()); time.sleep(1); picture("p4-tapped")
     until("the dose is on the server", lambda: doses() == before + 1)
     # Android 9 has no such setting: there every reading before the tap costs the offer.
     if int(shell("getprop ro.build.version.sdk")) >= 29: look("p4-offer")

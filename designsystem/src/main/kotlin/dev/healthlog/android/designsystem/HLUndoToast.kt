@@ -67,7 +67,7 @@ fun HLUndoToast(message: String, ttlSeconds: Int, onUndo: () -> Unit, onDismiss:
             verticalAlignment = Alignment.CenterVertically,
         ) {
             Image("arrow.uturn.backward.circle.fill", font = Font.hlBody, foregroundStyle = Color.White.opacity(0.85))
-            Text(message, Modifier.weight(1f, fill = false), Font.hlSubhead.weight(Font.Weight.semibold), Color.White, lineLimit = 2)
+            Text(message, Modifier.weight(1f, fill = false), Font.hlSubhead.weight(Font.Weight.semibold), Color.White)
             Button(onUndo, Modifier.testTag("hl.undoToast.undo")) {
                 Text(
                     undo,

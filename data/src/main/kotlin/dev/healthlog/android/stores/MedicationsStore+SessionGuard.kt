@@ -109,6 +109,8 @@ fun MedicationsStore.readTodayAfterDelete(): Job = Task { load(force = true) }
  */
 internal suspend fun MedicationsStore.readTodayAfterOutbox() {
     dosesSettledByOutbox += 1
+    // What left before the outbox was through does not know it.
+    bumpMutationGeneration()
     repeat(3) {
         val generation = mutationGeneration
         load(force = true)

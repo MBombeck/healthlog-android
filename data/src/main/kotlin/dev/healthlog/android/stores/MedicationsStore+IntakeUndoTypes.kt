@@ -108,12 +108,14 @@ internal val MedicationsStore.bulkAnswersAlreadyTaken: Boolean
 internal fun MedicationsStore.undoPrecondition(syncVersion: Int? = null, idempotencyKey: String?): IntakeUndoPrecondition? =
     IntakeUndoPrecondition.of(syncVersion, idempotencyKey)
 
+/** Why an undo was refused. Today is read in any case: what came during the undo was dropped. */
 internal suspend fun MedicationsStore.explainIfChangedSinceSeen(error: HLError) {
-    if (IntakeUndoPrecondition.isInvalidPrecondition(error)) {
-        this.error = IntakeUndoPrecondition.invalidPreconditionNotice
-    } else if (IntakeUndoPrecondition.isChangedSinceSeen(error)) {
+    if (IntakeUndoPrecondition.isChangedSinceSeen(error)) {
         reportChangedSinceSeen()
+        return
     }
+    if (IntakeUndoPrecondition.isInvalidPrecondition(error)) this.error = IntakeUndoPrecondition.invalidPreconditionNotice
+    readTodayAfterRefusal()
 }
 
 /** Somebody changed the dose since. Nothing was removed, and the page reads it again. */

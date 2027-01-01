@@ -6,12 +6,16 @@ on:
       server:
         description: Digest of ghcr.io/mbombeck/healthlog
         default: sha256:4ea8c1bf03f9888bf736d928e2f3b6ec00b373c900bd2da51ec0f4cc764ffd94
+      source:
+        description: Commit of HealthLog, for the dose ticked early in the web
+        default: ""
 
 permissions:
   contents: read
 
 jobs:
   doses:
+    if: inputs.source == ''
     runs-on: ubuntu-latest
     timeout-minutes: 60
     strategy:
@@ -69,3 +73,66 @@ jobs:
           name: ${{ matrix.set }}
           path: run.log
           retention-days: 7
+
+  # The same dose, ticked in the web early and sent by the phone an hour later.
+  early:
+    if: inputs.source != ''
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      matrix:
+        image: ["ghcr.io/mbombeck/healthlog:1.50.3", "ghcr.io/mbombeck/healthlog@sha256:4ea8c1bf03f9888bf736d928e2f3b6ec00b373c900bd2da51ec0f4cc764ffd94", "source"]
+    env:
+      IMAGE: ${{ matrix.image }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - if: matrix.image == 'source'
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          repository: MBombeck/HealthLog
+          ref: ${{ inputs.source }}
+          path: server-source
+          persist-credentials: false
+
+      - if: matrix.image == 'source'
+        run: |
+          docker build -q -t source --build-arg NEXT_PUBLIC_APP_BUILD_SHA=${{ inputs.source }} server-source
+          rm -rf server-source
+
+      - uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6.3.0
+        with:
+          distribution: temurin
+          java-version: "21"
+
+      - uses: gradle/actions/setup-gradle@e8fca55a592a1b6a1217db26eec54c8faaf5aceb # v6.5.0
+        with:
+          cache-read-only: true
+
+      - uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: ~/.m2/repository/org/robolectric
+          key: robolectric-${{ hashFiles('gradle/libs.versions.toml') }}
+          restore-keys: robolectric-
+
+      - name: Compile
+        run: ./gradlew :data:compileDebugUnitTestKotlin
+
+      - name: The server and its medications
+        run: |
+          # Where it is morning or noon, so that every dose lies on one day.
+          for z in Europe/Berlin America/Los_Angeles Asia/Tokyo Pacific/Auckland; do
+            h=$(TZ=$z date +%-H); if [ $h -ge 5 ] && [ $h -le 15 ]; then echo $z > zone; break; fi
+          done
+          export ZONE=$(cat zone); echo "zone $ZONE"
+          bash tools/doses/server.sh && bash tools/doses/early.sh
+
+      - name: The app against it
+        run: |
+          status=0
+          ./gradlew :data:testDebugUnitTest --tests "*EarlyWebRealServerProbe*" --info > run.log 2>&1 || status=$?
+          grep -E "PROBE|^e: |tests completed|^BUILD|went wrong" run.log | cut -c1-1500
+          exit $status

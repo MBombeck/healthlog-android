@@ -12,4 +12,4 @@ docker run -d --name od-app --network od -p 127.0.0.1:55981:3000 -e DATABASE_URL
 for _ in $(seq 120); do curl -fsS $U/api/version 2> /dev/null && break; sleep 2; done; echo
 rm -f jar
 H=(-sS -b jar -c jar -H 'Content-Type: application/json' -H "Origin: $U")
-curl "${H[@]}" $U/api/auth/register -d "{\"email\":\"tester@example.org\",\"username\":\"tester\",\"password\":\"correct horse battery\",\"timezone\":\"Europe/Berlin\",\"setupToken\":\"$ST\"}" -o /dev/null -w 'account %{http_code}\n'
+curl "${H[@]}" $U/api/auth/register -d "{\"email\":\"tester@example.org\",\"username\":\"tester\",\"password\":\"correct horse battery\",\"timezone\":\"${ZONE:-Europe/Berlin}\",\"setupToken\":\"$ST\"}" -o /dev/null -w 'account %{http_code}\n'

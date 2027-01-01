@@ -7548,6 +7548,15 @@
     <string name="sync_status_syncing">Обновление…</string>
     <string name="t_sync_status_syncingcount_caf7">Обновление… осталось %1$s</string>
     <string name="sync_status_transmitted">Данные переданы ✓</string>
+    <string name="sync_unsent_discarded">Запись отклонена</string>
+    <string name="sync_unsent_intakechange">Исправление</string>
+    <string name="sync_unsent_intakeremoval">Отмена</string>
+    <string name="sync_unsent_removal">Удаление</string>
+    <string name="sync_unsent_restored">Восстановлено</string>
+    <string name="sync_unsent_sendall">Отправить все снова</string>
+    <string name="sync_unsent_sendanyway">Всё равно отправить</string>
+    <string name="sync_unsent_takensince">С тех пор записан другой приём</string>
+    <string name="sync_unsent_timetaken">Для этого времени уже есть запись</string>
     <string name="targets_edit_resetbody">Диапазон вернётся к значению по умолчанию. Заданные вами значения больше нигде не хранятся, и вернуть их нельзя.</string>
     <string name="targets_edit_resetbodybp">И систолический, и диастолический диапазоны вернутся к значениям по умолчанию. Заданные вами значения больше нигде не хранятся, и вернуть их нельзя.</string>
     <string name="targets_edit_resetconfirm">Сбросить цель</string>
@@ -7723,6 +7732,7 @@
     <string name="undo_action_undo">Отменить</string>
     <string name="undo_measurement_removed">Измерение удалено</string>
     <string name="undo_medication_archived">Лекарство в архиве</string>
+    <string name="undo_medication_intake_changediscarded">Изменение удалено</string>
     <string name="undo_medication_intake_deleted">Приём удалён</string>
     <string name="undo_medication_skipped">Пропущено</string>
     <string name="undo_medication_taken">Отмечено как принятое</string>

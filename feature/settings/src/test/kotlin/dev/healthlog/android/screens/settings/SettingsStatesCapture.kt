@@ -49,6 +49,7 @@ import dev.healthlog.android.util.localized
 import java.io.File
 import java.time.Instant
 import kotlinx.coroutines.runBlocking
+import okio.ByteString
 import okio.ByteString.Companion.encodeUtf8
 import org.junit.Assert.assertEquals
 import org.junit.Assume.assumeTrue
@@ -123,19 +124,48 @@ class SettingsStatesCapture(private val variant: CaptureVariant) : ScreenCapture
 
     // MARK: - Entries held back
 
-    /** What the app does not send by itself is named with its reason, and goes out on the word of the person. */
+    private val weighed = Measurement("optimistic-1", MetricKind.weight, Instant.parse("2026-12-24T08:00:00Z"), MeasurementValue.Scalar(80.5))
+
+    private fun SettingsWorld.holds(kind: OutboxKind, payload: ByteString, note: String, createdAt: Instant = Instant.parse("2026-12-24T08:00:00Z")) = runBlocking {
+        container.outbox.enqueue(OutboxQueue.Operation(kind = kind, payload = payload, ownerUserID = "user-1", lastError = note, createdAt = createdAt))
+    }
+
+    /** What a person typed stands there entry by entry, what the health store handed over as a number. */
     @Test
     fun heldWrites() {
         val world = world()
-        runBlocking {
-            for (note in listOf("parked:not_stored status=422", "parked:not_stored status=422", "parked:unmappable_identifier", "parked:refused")) {
-                world.container.outbox.enqueue(OutboxQueue.Operation(kind = OutboxKind.createMeasurement, payload = "{}".encodeUtf8(), ownerUserID = "user-1", lastError = note))
-            }
-        }
+        world.holds(OutboxKind.createMeasurement, OutboxQueue.Payloads.encode(weighed), "parked:not_stored status=422")
+        world.holds(
+            OutboxKind.createLab, """{"body":{"analyte":"Ferritin","value":99,"unit":"ng/mL","takenAt":"2026-12-23T07:30:00Z"}}""".encodeUtf8(),
+            "parked:refused",
+        )
+        world.holds(
+            OutboxKind.takeMedication,
+            """{"entry":{"medicationId":"med-9","scheduledFor":"2026-12-22T07:00:00Z","takenAt":"2026-12-22T07:05:00Z","skipped":false}}""".encodeUtf8(),
+            "unclear: an extra dose stands near this one",
+        )
+        repeat(2) { world.holds(OutboxKind.syncHealthKitSample, "{}".encodeUtf8(), "parked:unmappable_identifier") }
         page("settings-server-held", SettingsRoute.serverSync, world) {
-            waitForTag("settings.hkdiag.heldResend")
+            until { onAllNodes(hasTestTag("sync.unsent.row")).fetchSemanticsNodes().size == 3 }
             waitForTag("settings.server.commitRow")
         }
+    }
+
+    @Test
+    fun `an entry is discarded from its menu and comes back with undo`() {
+        val world = world()
+        world.holds(OutboxKind.createMeasurement, OutboxQueue.Payloads.encode(weighed), "parked:not_stored status=422")
+        drive({ world.Stack(SettingsRoute.serverSync) }) {
+            waitForTag("sync.unsent.row")
+            assertEquals("one entry needs no row for all", 0, onAllNodes(hasTestTag("settings.hkdiag.heldResend")).fetchSemanticsNodes().size)
+            tapTag("sync.unsent.row")
+            tapTag("sync.unsent.discard")
+            until { onAllNodes(hasTestTag("sync.unsent.row")).fetchSemanticsNodes().isEmpty() }
+            until { world.container.undoCoordinator.current != null }
+            runBlocking { world.container.undoCoordinator.performUndo() }
+            waitForTag("sync.unsent.row")
+        }
+        assertEquals("nothing was sent", 0, world.asked.count { it.method == "POST" && it.path == "/api/measurements" })
     }
 
     /** The (i) of the page says why they wait, and is there only while something does. */
@@ -163,20 +193,29 @@ class SettingsStatesCapture(private val variant: CaptureVariant) : ScreenCapture
     }
 
     @Test
-    fun `held entries go out once when the person says so`() {
+    fun `a held entry goes out once when the person says so`() = sendsHeld(1) {
+        tapTag("sync.unsent.row")
+        tapTag("sync.unsent.resend")
+    }
+
+    @Test
+    fun `all held entries go out once when the person says so`() = sendsHeld(2) {
+        tapTag("settings.hkdiag.heldResend")
+        waitFor(hasText(localized("settings.hkdiag.held_resend_result %lld", 2)))
+    }
+
+    private fun sendsHeld(count: Int, tap: ComposeContentTestRule.() -> Unit) {
         val world = world()
-        val reading = Measurement("row-1", MetricKind.weight, Instant.parse("2026-12-24T08:00:00Z"), MeasurementValue.Scalar(80.0))
-        runBlocking {
-            world.container.outbox.enqueue(
-                OutboxQueue.Operation(kind = OutboxKind.createMeasurement, payload = OutboxQueue.Payloads.encode(reading), ownerUserID = "user-1", lastError = "parked:not_stored status=422"),
-            )
+        repeat(count) {
+            val reading = weighed.copy(id = "optimistic-$it", recordedAt = weighed.recordedAt.plusSeconds(it * 86_400L))
+            world.holds(OutboxKind.createMeasurement, OutboxQueue.Payloads.encode(reading), "parked:not_stored status=422")
         }
+        fun sent() = world.asked.count { it.method == "POST" && it.path == "/api/measurements" }
         drive({ world.Stack(SettingsRoute.serverSync) }) {
-            tapTag("settings.hkdiag.heldResend")
-            waitFor(hasText(localized("settings.hkdiag.held_resend_result %lld", 1)))
-            until { world.asked.any { it.method == "POST" && it.path == "/api/measurements" } }
+            tap()
+            until { sent() == count }
         }
-        assertEquals("sent once, by the tap", 1, world.asked.count { it.method == "POST" && it.path == "/api/measurements" })
+        assertEquals("each once, by the tap", count, sent())
     }
 
     @Composable

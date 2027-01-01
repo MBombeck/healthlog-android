@@ -272,10 +272,11 @@ suspend fun MedicationsRepository.replayReminderIntake(
     idempotencyKey: String,
     /** See [lookAfterTheWait]. */
     looksFirst: Boolean = false,
+    resent: ResentDose? = null,
 ) {
     try {
         val slot = entry.forceSlotInstant ?: entry.scheduledFor
-        if (looksFirst && lookAfterTheWait(entry.medicationId, slot, entry.takenAt, entry.skipped, writeKey = idempotencyKey) != null) {
+        if (looksFirst && lookAfterTheWait(entry.medicationId, slot, entry.takenAt, entry.skipped, writeKey = idempotencyKey, resent) != null) {
             return noteOwnDose(entry, answered = IntakeAnsweredSlot.Unstated, writeKey = idempotencyKey, awaitsUpload = false)
         }
         val receipt = postBulkIntakeInternal(listOf(entry), IdempotencyKey(idempotencyKey))

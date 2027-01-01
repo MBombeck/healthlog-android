@@ -7548,6 +7548,15 @@
     <string name="sync_status_syncing">업데이트 중…</string>
     <string name="t_sync_status_syncingcount_caf7">업데이트 중… %1$s개 남음</string>
     <string name="sync_status_transmitted">데이터 전송 완료 ✓</string>
+    <string name="sync_unsent_discarded">항목을 버렸습니다</string>
+    <string name="sync_unsent_intakechange">수정</string>
+    <string name="sync_unsent_intakeremoval">취소</string>
+    <string name="sync_unsent_removal">삭제</string>
+    <string name="sync_unsent_restored">복원</string>
+    <string name="sync_unsent_sendall">모두 다시 보내기</string>
+    <string name="sync_unsent_sendanyway">그래도 보내기</string>
+    <string name="sync_unsent_takensince">이후 다른 복용이 기록됨</string>
+    <string name="sync_unsent_timetaken">이 시각의 기록이 이미 있음</string>
     <string name="targets_edit_resetbody">범위가 기본값으로 돌아가요. 직접 설정한 값은 다른 곳에 저장되지 않아 되돌릴 수 없어요.</string>
     <string name="targets_edit_resetbodybp">수축기와 이완기 범위가 모두 기본값으로 돌아가요. 직접 설정한 값은 다른 곳에 저장되지 않아 되돌릴 수 없어요.</string>
     <string name="targets_edit_resetconfirm">목표 되돌리기</string>
@@ -7723,6 +7732,7 @@
     <string name="undo_action_undo">실행 취소</string>
     <string name="undo_measurement_removed">측정값을 삭제했어요</string>
     <string name="undo_medication_archived">약을 보관했어요</string>
+    <string name="undo_medication_intake_changediscarded">변경 내용을 버렸어요</string>
     <string name="undo_medication_intake_deleted">복용 기록을 삭제했어요</string>
     <string name="undo_medication_skipped">건너뜀</string>
     <string name="undo_medication_taken">복용함으로 표시했어요</string>

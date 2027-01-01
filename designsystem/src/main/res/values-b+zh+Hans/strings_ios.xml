@@ -7548,6 +7548,15 @@
     <string name="sync_status_syncing">正在更新…</string>
     <string name="t_sync_status_syncingcount_caf7">正在更新… 还剩 %1$s 项</string>
     <string name="sync_status_transmitted">数据已传输 ✓</string>
+    <string name="sync_unsent_discarded">已放弃条目</string>
+    <string name="sync_unsent_intakechange">更正</string>
+    <string name="sync_unsent_intakeremoval">撤销</string>
+    <string name="sync_unsent_removal">删除</string>
+    <string name="sync_unsent_restored">已恢复</string>
+    <string name="sync_unsent_sendall">全部重新发送</string>
+    <string name="sync_unsent_sendanyway">仍然发送</string>
+    <string name="sync_unsent_takensince">此后已记录过一次服药</string>
+    <string name="sync_unsent_timetaken">该时间已有记录</string>
     <string name="targets_edit_resetbody">范围恢复为默认值。你设置的值不会保存在别处，也无法找回。</string>
     <string name="targets_edit_resetbodybp">收缩压与舒张压范围都会恢复默认值。你设置的值不会保存在别处，也无法找回。</string>
     <string name="targets_edit_resetconfirm">重置目标</string>
@@ -7723,6 +7732,7 @@
     <string name="undo_action_undo">撤销</string>
     <string name="undo_measurement_removed">测量已移除</string>
     <string name="undo_medication_archived">药品已归档</string>
+    <string name="undo_medication_intake_changediscarded">已放弃更改</string>
     <string name="undo_medication_intake_deleted">服药记录已删除</string>
     <string name="undo_medication_skipped">已跳过</string>
     <string name="undo_medication_taken">已标记为已服</string>

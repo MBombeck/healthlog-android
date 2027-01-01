@@ -67,8 +67,6 @@ HealthLog/Repositories/MedicationTherapyLogRepository.swift	22b71df184324b30	36a
 HealthLog/Repositories/MedicationsRepository+TakeBack.swift	4606150ff618651c	4d8bdc40250fa59f	ported without serverKeepsStatusKeys, /api/medications/; transfer them, write '// omitted: name: reason', or '// inlined: name: where' for a name whose body is here
 HealthLog/Repositories/MovementRepository.swift	3de9940abb357232	d9d9be8f66be3372	changed since iOS 1.8.0, reference is iOS 1.8.0 (ported)
 HealthLog/Repositories/OutboxQueue+PendingEntity.swift	ab97c7403428bc61	4a8ac46b5df1a2fb	ported without enqueueBehindCreate, landedEntity; transfer them, write '// omitted: name: reason', or '// inlined: name: where' for a name whose body is here
-HealthLog/Repositories/OutboxQueue.swift	d2d851df58ac3a3c	074d0d84db276f6e	ported without LandedEntity, peerID, slotAt; transfer them, write '// omitted: name: reason', or '// inlined: name: where' for a name whose body is here
-HealthLog/Repositories/OutboxReplayService.swift	95cf37ed4a719c4b	8d281d6ab4739497	ported without dosesSettledSlot; transfer them, write '// omitted: name: reason', or '// inlined: name: where' for a name whose body is here
 HealthLog/Repositories/TimelineRepository.swift	2b33d2931289af8e	b898c9118e475e94	changed since iOS 1.8.0, reference is iOS 1.8.0 (ported)
 HealthLog/Repositories/TreatmentSeriesRepository.swift	a26cd4957edc0748	54ee393c6dd86640	changed since iOS 1.8.0, reference is iOS 1.8.0 (ported)
 HealthLog/Repositories/VisitsRepository.swift	bec25f224e70a35b	92bc5100d833b465	changed since iOS 1.8.0, reference is iOS 1.8.0 (ported)

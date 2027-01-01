@@ -1,5 +1,5 @@
 """The signed files on an emulator: a first installation, and an update that keeps account and data."""
-import hashlib, pathlib, re, sqlite3, subprocess, sys, time
+import os, pathlib, re, sqlite3, subprocess, sys, time
 sys.path.insert(0, "tools/emulator")
 import drive
 
@@ -14,7 +14,8 @@ def screen():
     """As drive.py reads it, but never the tree of the page before: an older Android writes none while something moves."""
     for _ in range(4):
         drive.adb("shell", "rm", "-f", "/sdcard/screen.xml")
-        said = drive.adb("shell", "uiautomator", "dump", "/sdcard/screen.xml")
+        done = subprocess.run(["adb", "shell", "uiautomator", "dump", "/sdcard/screen.xml"], capture_output=True, text=True)
+        said = done.stdout + done.stderr
         text = drive.adb("exec-out", "cat", "/sdcard/screen.xml")
         try: return list(drive.ElementTree.fromstring(text).iter("node"))
         except drive.ElementTree.ParseError: print("no tree:", said.strip()[:120], flush=True)
@@ -90,7 +91,10 @@ def doses():
 def offline_dose():
     network(False)
     drive.tap(drive.wait("plus.circle"))
-    drive.tap(drive.wait("capture.picker.row.medication"))
+    drive.wait("capture.picker.row.medication"); time.sleep(3)
+    # The version before had the middle of this row under the three buttons.
+    left, top, right, _ = map(int, re.findall(r"\d+", drive.wait("capture.picker.row.medication").get("bounds")))
+    shell(f"input tap {(left + right) // 2} {top + 30}"); time.sleep(3)
     found = drive.wait("meds.quick.commit", "meds.quick.freelog")
     drive.tap(found)
     if found.get("resource-id").endswith("freelog"):
@@ -155,7 +159,175 @@ def update(path, name):
     crashes(name)
 
 
-for name, part in (("first", first), ("apk", lambda: update(APK, "apk")), ("play", lambda: update(PLAY, "play"))):
+def texts(nodes=None): return [n.get("text") or n.get("content-desc") for n in nodes or drive.screen() if n.get("text") or n.get("content-desc")]
+
+
+def tree(name):
+    with open(OUT / "trees.txt", "a") as file:
+        file.write(f"== {name}\n" + "".join(f"{n.get('resource-id','').split('/')[-1]} | {n.get('text')} | {n.get('content-desc')} | {n.get('bounds')}\n" for n in drive.screen() if n.get("resource-id") or n.get("text") or n.get("content-desc")))
+
+
+def look(name): time.sleep(3); picture(name); tree(name)
+
+
+def by_text(*wanted, seconds=20):
+    end = time.monotonic() + seconds
+    while time.monotonic() < end:
+        nodes = drive.screen()
+        for text in wanted:
+            if (node := next((n for n in nodes if text in (n.get("text"), n.get("content-desc"))), None)) is not None: return node
+        time.sleep(1)
+    raise AssertionError(f"none of {wanted} on the screen: {texts()}")
+
+
+def sql(query): return subprocess.run(["docker", "exec", "db", "psql", "-U", "healthlog", "-tAc", query], capture_output=True, text=True).stdout.strip()
+
+
+def until(what, look, seconds=40):
+    end = time.monotonic() + seconds
+    while time.monotonic() < end:
+        if look(): return
+        time.sleep(1)
+    raise AssertionError(what)
+
+
+def pid(): return shell(f"pidof {APP}").strip()
+
+
+def allow():
+    """What the system asks: yes, as the sheet says."""
+    for _ in range(3):
+        node = next((n for n in drive.screen() if "permission_allow" in n.get("resource-id", "")), None)
+        if node is None: return
+        drive.tap(node); time.sleep(3)
+
+
+def again():
+    """Every point starts on the start page."""
+    shell(f"am force-stop {APP}"); time.sleep(2); start(); drive.wait("house"); time.sleep(4)
+
+
+def enter(node, text): drive.type_into(lambda: node(), text); drive.hide_keyboard()
+
+
+def point_1():
+    drive.tap(drive.wait("pills")); drive.tap(drive.wait("medications.header.addButton")); drive.wait("hl.sheet.confirm"); time.sleep(2); look("p1-form")
+    enter(lambda: drive.fields()[0], "Testamin"); enter(lambda: drive.fields()[1], "5 mg")
+    drive.tap(drive.wait("hl.sheet.confirm")); time.sleep(5); look("p1-asked"); allow(); look("p1-after")
+    until("the server has it", lambda: sql("select count(*) from medications where name='Testamin'") == "1")
+
+
+def point_4():
+    drive.tap(drive.wait("pills")); time.sleep(5); before = doses()
+    drive.tap(by_text("Take")); time.sleep(1); look("p4-tapped")
+    until("the dose is on the server", lambda: doses() == before + 1)
+    drive.tap(drive.wait("hl.undoToast.undo", seconds=15))
+    until("undo takes it back", lambda: doses() == before)
+
+
+def measure(kind, *values):
+    drive.tap(drive.wait("plus.circle")); drive.tap(drive.wait("capture.picker.row.measurement")); drive.wait("hl.sheet.confirm"); time.sleep(2)
+    if len(drive.fields()) != len(values) + 1 or kind not in texts():
+        drive.tap(drive.wait("measure-sheet.kind.picker")); time.sleep(2); look(f"p6-kinds-{kind}"); drive.tap(by_text(kind)); time.sleep(2)
+    for index, value in enumerate(values): enter(lambda: drive.fields()[index], value)
+    look(f"p6-{kind}"); drive.tap(drive.wait("hl.sheet.confirm")); time.sleep(4)
+
+
+def point_6():
+    measure("Blood pressure", "131", "84"); measure("Weight", "77")
+    until("both on the server", lambda: sql("select count(*) from measurements where value in (131,84,77)") == "3")
+    drive.tap(drive.wait("house")); time.sleep(6); look("p6-home")
+    for _ in range(4):
+        if any("131/84" in t for t in texts()) and any(t.startswith("77") for t in texts()): return
+        shell("input swipe 500 1500 500 800 500"); time.sleep(3)
+    look("p6-home-below"); raise AssertionError(f"not both on the start page: {texts()}")
+
+
+def point_7():
+    drive.tap(drive.wait("ellipsis")); drive.tap(drive.wait("more.toolbar.gear")); drive.tap(drive.wait("settings.hub.integrations")); look("p7-integrations")
+    drive.tap(by_text("Health Connect")); look("p7-page")
+    drive.tap(by_text("Connect", "Allow", "Allow access", "Choose data", "Connect Health Connect", "Set up")); look("p7-asked")
+    shown = [n for n in drive.screen() if "healthconnect" in n.get("package", "")]
+    assert shown, f"the page of Health Connect did not come: {texts()}"
+
+
+def point_9():
+    drive.tap(drive.wait("pills")); time.sleep(3); was = pid()
+    shell("cmd uimode night yes"); look("p9-dark"); shell("cmd uimode night no"); look("p9-light")
+    assert was == pid(), "the app was started anew"
+
+
+def point_10():
+    shell("cmd overlay enable-exclusive --category com.android.internal.systemui.navbar.gestural"); time.sleep(6)
+    gestures = "gestural" in shell("cmd overlay list | grep '\\[x\\]'"); say(f"gesture navigation: {gestures}")
+    size = list(map(int, re.findall(r"\d+", shell("wm size").split(":")[-1])))
+    for speed in (250, 1800):
+        again(); drive.tap(drive.wait("ellipsis")); drive.tap(drive.wait("more.toolbar.gear")); drive.tap(drive.wait("settings.hub.account")); time.sleep(3)
+        for goal in ("settings.hub.account", "more.toolbar.gear"):
+            if gestures: shell(f"input swipe 1 {size[1] // 2} {size[0] * 3 // 4} {size[1] // 2} {speed}")
+            else: shell("input keyevent KEYCODE_BACK")
+            time.sleep(3); drive.wait(goal, seconds=10)
+    look("p10-more")
+
+
+def point_11():
+    drive.tap(drive.wait("pills")); drive.tap(drive.wait("medications.header.addButton")); drive.wait("hl.sheet.confirm"); time.sleep(2)
+    enter(lambda: drive.fields()[0], "Drehmin")
+    shell("settings put system accelerometer_rotation 0; settings put system user_rotation 1; cmd window user-rotation lock 1; wm user-rotation lock 1"); time.sleep(5); look("p11-across")
+    wide = max(int(re.findall(r"\d+", n.get("bounds"))[2]) for n in drive.screen()); kept = "Drehmin" in texts()
+    shell("settings put system user_rotation 0; cmd window user-rotation lock 0; wm user-rotation lock 0"); time.sleep(5); look("p11-upright")
+    assert wide > 1500, f"the phone did not turn: {wide}"
+    assert kept and "Drehmin" in texts(), "what was typed is gone"
+
+
+def point_12():
+    for page in ("house", "pills", "sparkles"):
+        drive.tap(drive.wait(page)); time.sleep(4); shell(f"dumpsys gfxinfo {APP} reset")
+        for _ in range(3): shell("input swipe 500 1600 500 500 300"); shell("input swipe 500 600 500 1700 300")
+        said = shell(f"dumpsys gfxinfo {APP}")
+        say(f"12 {page}: " + ", ".join(re.findall(r"(?:Total frames rendered|Janky frames|90th percentile): .*", said)[:3]) + " (emulator, no graphics chip)")
+
+
+def points():
+    shell(f"pm uninstall {APP}"); drive.adb("logcat", "-b", "all", "-c")
+    install(APK); start(); drive.sign_in(ADDRESS, EMAIL, PASSWORD); time.sleep(5)
+    for number, part in ((1, point_1), (4, point_4), (6, point_6), (7, point_7), (9, point_9), (10, point_10), (11, point_11), (12, point_12)):
+        try: again(); part(); check(f"point {number}", True)
+        except BaseException as error:
+            check(f"point {number}", False, repr(error)[:1500]); look(f"p{number}-stopped")
+            shell("settings put system user_rotation 0; cmd uimode night no; input keyevent KEYCODE_HOME")
+    crashes("points")
+
+
+def sizes():
+    """Every page that matters in both languages and looks, at the usual and the largest font."""
+    shell(f"pm uninstall {APP}"); install(APK, "-g"); shell(f"appops set {APP} SCHEDULE_EXACT_ALARM allow")
+    say(shell("wm size").strip() + " " + shell("wm density").strip().replace("\n", " "))
+    start(); drive.sign_in(ADDRESS, EMAIL, PASSWORD)
+    for language, night, font in (("de-DE", "no", "2.0"), ("de-DE", "yes", "1.0"), ("en-US", "no", "1.0"), ("en-US", "yes", "2.0")):
+        name = f"{language[:2]}-{'dark' if night == 'yes' else 'light'}-{font[0]}"
+        shell(f"cmd locale set-app-locales {APP} --user 0 --locales {language}; cmd uimode night {night}; settings put system font_scale {font}"); time.sleep(3)
+        try:
+            again(); time.sleep(4); look(f"{name}-1home")
+            for index, page in enumerate(("pills", "sparkles", "ellipsis"), 2): drive.tap(drive.wait(page)); look(f"{name}-{index}{page}")
+            drive.tap(drive.wait("more.toolbar.gear")); look(f"{name}-5settings")
+            drive.tap(drive.wait("settings.hub.account")); look(f"{name}-6account")
+            again(); drive.tap(drive.wait("plus.circle")); look(f"{name}-7log")
+            drive.tap(drive.wait("capture.picker.row.measurement")); look(f"{name}-8measurement")
+            again(); drive.tap(drive.wait("pills")); drive.tap(drive.wait("medications.header.addButton")); look(f"{name}-9medication")
+            check(f"{name}: all pages", True)
+        except BaseException as error: check(f"{name}: all pages", False, repr(error)[:800]); look(f"{name}-stopped")
+    if "fold" in os.environ.get("DEVICE", ""):
+        print(shell("cmd device_state print-states")); again(); drive.tap(drive.wait("pills")); drive.tap(drive.wait("medications.header.addButton")); drive.wait("hl.sheet.confirm"); time.sleep(2)
+        enter(lambda: drive.fields()[0], "Faltmin"); was = pid(); look("fold-open")
+        drive.adb("emu", "fold"); time.sleep(6); shell("input keyevent KEYCODE_WAKEUP; wm dismiss-keyguard"); time.sleep(3); look("fold-closed"); closed = "Faltmin" in texts()
+        drive.adb("emu", "unfold"); time.sleep(6); look("fold-open-again")
+        check("folding keeps what was typed", closed and "Faltmin" in texts() and was == pid())
+    crashes("sizes")
+
+
+parts = (("sizes", sizes),) if os.environ.get("MODE") == "sizes" else (("first", first), ("apk", lambda: update(APK, "apk")), ("play", lambda: update(PLAY, "play")), ("points", points))
+for name, part in parts:
     try: part()
     except BaseException as error:
         check(f"{name}: runs through", False, repr(error)); picture(f"{name}-stopped"); crashes(name)

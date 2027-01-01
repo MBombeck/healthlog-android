@@ -23,7 +23,7 @@ jobs:
     env:
       MODE: ${{ matrix.mode }}
       DEVICE: ${{ matrix.device }}
-      SERVER_IMAGE: ghcr.io/mbombeck/healthlog:latest
+      SERVER_IMAGE: ghcr.io/mbombeck/healthlog:nightly
       GH_TOKEN: ${{ github.token }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1

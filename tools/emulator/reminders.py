@@ -252,7 +252,8 @@ def settle(entries, **expected):
 
 def case(name):
     def run(body):
-        if not ONLY.search(name):
+        # The S cases take an hour and run only when they are asked for.
+        if not ONLY.search(name) or (name.startswith("S") and not ONLY.pattern):
             return
         begin = time.monotonic()
         try:
@@ -565,7 +566,46 @@ def critical():
     settle(rang(1, 90), way="alarmClock", outcome="shown", isCritical=True)
     assert insistent(), shade()[:1500]
     # The player of the system, with or without a loudspeaker.
-    until("the alarm sounds", lambda: re.search(r"state:started .*USAGE_ALARM", shell("dumpsys audio")), 20)
+    until("the alarm sounds", sounds, 20)
+
+
+def sounds():
+    return re.search(r"state:started .*USAGE_ALARM", shell("dumpsys audio"))
+
+
+def heard(rest):
+    """Ten critical doses, each after a start of the phone and `rest` seconds of peace. Every one has to be heard, so all are told."""
+    said = []
+    for number in range(1, 11):
+        restart_phone()
+        fresh()
+        time.sleep(rest)
+        moments = set_medication(3, critical=True)
+        shell("logcat -c")
+        skip_to(moments[0] - 10)
+        settle(rang(1, 90), way="alarmClock", outcome="shown", isCritical=True)
+        begin = time.monotonic()
+        try:
+            until("the alarm sounds", sounds, 90, every=0.5)
+            said.append(f"{time.monotonic() - begin:.0f} s")
+        except AssertionError:
+            said.append("SILENT")
+        (OUT / f"sound-{rest}-{number}.txt").write_text(shell(
+            "settings get system alarm_alert; dumpsys notification | grep -iE 'mInterruptionFilter|mZenMode|zen_mode|mSoundNotificationKey|mVibrateNotificationKey|mCallState|mDisableNotificationEffects'; "
+            "dumpsys vibrator | head -40; dumpsys audio; logcat -d | grep -iE 'ringtone|NotificationPlayer|NotificationService|MediaPlayer|AudioTrack|AudioFocus|MediaFocus|AudioService|MediaScanner|MediaProvider|HealthLog|ZenLog' | tail -200"))
+        print(f"  {number}: {said[-1]}", flush=True)
+    assert "SILENT" not in said, said
+    return ", ".join(said)
+
+
+@case("S1 a critical dose is heard right after the phone has started, ten times")
+def heard_at_once():
+    return heard(0)
+
+
+@case("S2 a critical dose is heard after the phone has rested, ten times")
+def heard_after_a_rest():
+    return heard(180)
 
 
 # MARK: - The same with a real server

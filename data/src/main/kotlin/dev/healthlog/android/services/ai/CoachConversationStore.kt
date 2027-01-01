@@ -39,6 +39,8 @@ class CoachConversationStore(
     internal val aiCapabilities: AICapabilityReading? = null,
     internal val userIDProvider: () -> String = { CoachChatMessage.signedOutUserID },
     private val conversationIDDefaults: UserDefaults = UserDefaults.standard,
+    /** False while somebody else's record is open. Its other guardians read it, and one day the child. */
+    private val isOwnRecord: () -> Boolean = { true },
     /** The coach proposed to measure something regularly. */
     private val onSuggestion: ((CoachCadenceSuggestion) -> Unit)? = null,
 ) : LogoutClearable {
@@ -91,7 +93,7 @@ class CoachConversationStore(
         val kept = persistence.fetch(userID = userID)
         if (chat.isNotEmpty() || userIDProvider() != userID) return
         chat = kept.map { CoachChatEntry(role = it.role, content = it.text) }
-        serverConversationID = if (kept.isEmpty()) null else conversationIDDefaults.string(forKey = conversationIDKey(userID))
+        serverConversationID = if (kept.isEmpty()) null else conversationIDDefaults.string(forKey = conversationIDKey(userID))?.ifEmpty { null }
     }
 
     fun cancelInFlightTurn() {
@@ -108,7 +110,8 @@ class CoachConversationStore(
         pendingSuggestion = null
         lastSuggestionAction = null
         chat = chat + CoachChatEntry(role = CoachChatRole.user, content = trimmed)
-        persistMessage(CoachChatRole.user, trimmed)
+        // Elsewhere the question waits for the answer: only then is it known whether the server keeps the turn.
+        if (isOwnRecord()) persistMessage(CoachChatRole.user, trimmed)
         runHeldTurn(trimmed)
     }
 
@@ -138,13 +141,15 @@ class CoachConversationStore(
     private suspend fun runServerTurn(userText: String) {
         val mine = turn
         val userID = userIDProvider()
+        val isOwn = isOwnRecord()
         isResponding = true
         val prior = serverConversationID
         val render = ServerStreamRender()
         try {
             val reply = respondOnServer(userText = userText, conversationID = prior, scope = if (prior == null) launchScope?.wireScope else null, render = render)
-            val replyText = filteredReply(reply.text)
-            serverConversationID = reply.conversationId ?: prior
+            val model = reply.text.ifEmpty { null }?.let { filteredReply(it) }
+            val replyText = shownReply(reply, model)
+            serverConversationID = reply.conversationId?.ifEmpty { null } ?: prior
             rememberConversationID(serverConversationID)
             upsertStreamingAssistant(replyText, isFirstPartial = !render.didAppend)
             render.markAppended()
@@ -156,7 +161,11 @@ class CoachConversationStore(
                 reply.usage?.takeIf { it.totalTokens != null }?.let { usageByEntity = usageByEntity + (entityID to it) }
                 live.settle(reply, entityID = entityID)
             }
-            persistMessage(CoachChatRole.assistant, replyText, userID = userID)
+            val kept = if (isOwn) replyText else keptReply(reply, model)
+            if (kept != null) {
+                if (!isOwn) persistMessage(CoachChatRole.user, userText, userID = userID)
+                persistMessage(CoachChatRole.assistant, kept, userID = userID)
+            }
         } catch (cancellation: CancellationException) {
             throw cancellation
         } catch (error: Exception) {
@@ -196,6 +205,16 @@ class CoachConversationStore(
         clearInMemory()
         rememberConversationID(null)
         persistence?.clear(userID = userIDProvider())
+    }
+
+    /** The page was closed. In somebody else's record the next look shows what was kept, and nothing that was only shown. */
+    fun pageClosed() {
+        if (isOwnRecord()) return
+        cancelInFlightTurn()
+        chat = emptyList()
+        lastError = null
+        crisisNotice = null
+        hydratedFor = null
     }
 
     private fun clearInMemory() {

@@ -96,6 +96,29 @@ class DocumentChatStoreTests : StoreTest() {
         assertTrue(store.didLoadHistory)
     }
 
+    /** The server stores no answer to a crisis, so a history that comes late does not have it. */
+    @Test
+    fun `a history that comes late leaves the shown answer alone`() = onMain {
+        val comes = CountDownLatch(1)
+        server.answer = { request ->
+            when {
+                request.method == "POST" -> stream("""{"type":"token","token":"Please talk to someone. 112"}""", """{"type":"done"}""")
+                request.url.queryParameter("conversationId") == null -> {
+                    comes.await(20, TimeUnit.SECONDS)
+                    Answer.data("""{"conversations":[{"id":"c-1","title":"t","createdAt":"z","updatedAt":"z"}],"nextCursor":null}""")
+                }
+                else -> Answer.data("""{"id":"c-1","title":"t","createdAt":"z","updatedAt":"z","summary":null,"messages":[{"id":"m1","role":"user","content":"Earlier","createdAt":"z"}]}""")
+            }
+        }
+        val store = store()
+        val reading = launch(start = CoroutineStart.UNDISPATCHED) { store.loadHistory() }
+        store.send("Help")
+        comes.countDown()
+        withTimeout(10.seconds) { reading.join() }
+        assertEquals(listOf("Help", "Please talk to someone. 112"), store.messages.map { it.text })
+        assertNull("the next question does not go to the thread nobody saw", store.conversationId)
+    }
+
     @Test
     fun `who leaves during an answer can still end it, and until then there is no second one`() = onMain {
         val goesOn = CountDownLatch(1)

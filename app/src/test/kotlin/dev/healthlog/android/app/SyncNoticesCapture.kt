@@ -94,9 +94,9 @@ class SyncNoticesCapture(variant: CaptureVariant) : ScreenCapture(variant) {
             }
         }
         val texts = screen.texts.map { it.text }
-        assertEquals("after a no the button names the way that is left", 1, texts.count { it == localized("Open settings") })
-        assertEquals(3, texts.count { it == localized("Connect") })
-        assertTrue(localized("You declined Apple Health. Tap to allow it in iPhone Settings.") in texts && localized("onboarding.permission.healthKit.failed") in texts)
+        assertEquals("after a no the button names the way that is left", 1, texts.count { it == localized("daily.action.open") })
+        assertEquals(3, texts.count { it == localized("daily.action.reconnectShort") })
+        assertTrue(localized("healthkit.notice.denied") in texts && localized("onboarding.permission.healthKit.failed") in texts)
     }
 
     /** The check mark of the end. It goes after a second and a half, so it is drawn alone. */

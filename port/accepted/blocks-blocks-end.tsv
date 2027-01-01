@@ -1,7 +1,7 @@
 # englishDark
 0 0 402 874	id=blocks.ready role=other
 16 91 370 15	role=staticText label=Schnellaktionen einer Objektkarte heading=True
-32 130 108 20	role=staticText label=Ramipril 5 mg
+32 130 116 20	role=staticText label=Lisinopril 5 mg
 32 163 165 44	role=button label=Taken actionable=True
 205 163 165 44	role=button label=Skipped actionable=True
 16 247 370 15	role=staticText label=F4 Textlink: unter der Karte, in der Karte, im Fließtext heading=True
@@ -17,7 +17,7 @@
 32 664 44 44	role=button label=Ask the coach actionable=True
 88 664 44 44	role=button label=Ask the coach actionable=True
 144 664 44 44	role=button label=Ask the coach actionable=True selected=True
-200 676 114 20	role=staticText label=Kopfschmerz
+200 676 114 20	role=staticText label=Puls
 326 664 44 44	role=button label=Remove actionable=True
 16 748 370 15	role=staticText label=Chipleiste mit Randblende heading=True
 16 772 91 32	role=button label=Übersicht actionable=True
@@ -30,7 +30,7 @@
 165 74 71 20	role=staticText label=Aktionen heading=True
 16 62 44 44	id=BackButton role=button label=Back actionable=True
 16 91 370 15	text=Schnellaktionen einer Objektkarte lines=1
-32 130 108 20	text=Ramipril 5 mg lines=1
+32 130 116 20	text=Lisinopril 5 mg lines=1
 107 176 41 18	text=Taken lines=1
 272 176 57 18	text=Skipped lines=1
 16 247 370 15	text=F4 Textlink: unter der Karte, in der Karte, im Fließtext lines=1
@@ -42,7 +42,7 @@
 16 474 370 15	text=Mehr laden: Link und Laden lines=1
 163 510 76 18	text=Load more lines=1
 16 625 370 15	text=F5 Symbolknopf lines=1
-200 676 114 20	text=Kopfschmerz lines=1
+200 676 114 20	text=Puls lines=1
 16 748 370 15	text=Chipleiste mit Randblende lines=1
 28 779 67 18	text=Übersicht lines=1
 127 779 30 18	text=Puls lines=1
@@ -54,25 +54,25 @@
 165 74 71 20	text=Aktionen lines=1
 # germanLargestFont
 0 0 402 874	id=blocks.ready role=other
-16 -352 370 64	role=staticText label=Schnellaktionen einer Objektkarte heading=True
-32 -264 179 35	role=staticText label=Ramipril 5 mg
-32 -217 338 44	role=button label=Genommen actionable=True
-32 -165 338 44	role=button label=Übersprungen actionable=True
-16 -81 370 64	role=staticText label=F4 Textlink: unter der Karte, in der Karte, im Fließtext heading=True
-16 -9 370 44	role=button label=Erweitert value=Eingeklappt actionable=True
-32 67 338 72	role=staticText label=Schlaf und Ruhepuls hängen zusammen.
-32 144 338 44	role=button label=Den Coach fragen actionable=True
-32 192 178 30	role=staticText label=Wetterdaten von
-214 192 149 64	role=button label=Open-Meteo.com actionable=True
-16 296 370 30	role=staticText label=Mehr laden: Link und Laden heading=True
-16 334 370 44	id=hl.loadMore role=button label=Mehr laden actionable=True
-194 409 14 14	id=hl.loadMore role=other label=Wird geladen
-16 462 370 30	role=staticText label=F5 Symbolknopf heading=True
-32 557 64 64	role=button label=Ask the coach actionable=True
-108 557 64 64	role=button label=Ask the coach actionable=True
-184 557 64 64	role=button label=Ask the coach actionable=True selected=True
-260 515 54 148	role=staticText label=Kopfschmerz
-326 567 44 44	role=button label=Remove actionable=True
+16 -268 370 64	role=staticText label=Schnellaktionen einer Objektkarte heading=True
+32 -180 191 35	role=staticText label=Lisinopril 5 mg
+32 -133 338 44	role=button label=Genommen actionable=True
+32 -81 338 44	role=button label=Übersprungen actionable=True
+16 3 370 64	role=staticText label=F4 Textlink: unter der Karte, in der Karte, im Fließtext heading=True
+16 75 370 44	role=button label=Erweitert value=Eingeklappt actionable=True
+32 151 338 72	role=staticText label=Schlaf und Ruhepuls hängen zusammen.
+32 227 338 44	role=button label=Den Coach fragen actionable=True
+32 275 178 30	role=staticText label=Wetterdaten von
+214 275 149 64	role=button label=Open-Meteo.com actionable=True
+16 380 370 30	role=staticText label=Mehr laden: Link und Laden heading=True
+16 417 370 44	id=hl.loadMore role=button label=Mehr laden actionable=True
+194 492 14 14	id=hl.loadMore role=other label=Wird geladen
+16 545 370 30	role=staticText label=F5 Symbolknopf heading=True
+32 599 64 64	role=button label=Ask the coach actionable=True
+108 599 64 64	role=button label=Ask the coach actionable=True
+184 599 64 64	role=button label=Ask the coach actionable=True selected=True
+260 614 54 35	role=staticText label=Puls
+326 609 44 44	role=button label=Remove actionable=True
 16 703 370 30	role=staticText label=Chipleiste mit Randblende heading=True
 16 741 136 40	role=button label=Übersicht actionable=True
 160 741 73 40	role=button label=Puls actionable=True selected=True
@@ -83,22 +83,22 @@
 16 845 238 29	id=blocks.end role=staticText label=Ende der Bausteinseite
 155 71 91 27	role=staticText label=Aktionen heading=True
 16 62 44 44	id=BackButton role=button label=Zurück actionable=True
-16 -352 370 64	text=Schnellaktionen einer Objektkarte lines=2
-32 -264 179 35	text=Ramipril 5 mg lines=1
-153 -211 136 32	text=Genommen
-153 -211 136 32	text=Genommen lines=1
-136 -159 167 32	text=Übersprungen
-136 -159 167 32	text=Übersprungen lines=1
-16 -81 370 64	text=F4 Textlink: unter der Karte, in der Karte, im Fließtext lines=2
-129 -3 112 32	text=Erweitert lines=1
-32 67 338 72	text=Schlaf und Ruhepuls hängen zusammen. lines=2
-64 150 221 32	text=Den Coach fragen lines=1
-32 192 178 30	text=Wetterdaten von lines=1
-214 192 134 64	text=Open-Meteo.com lines=2
-16 296 370 30	text=Mehr laden: Link und Laden lines=1
-132 340 138 32	text=Mehr laden lines=1
-16 462 370 30	text=F5 Symbolknopf lines=1
-260 515 54 148	text=Kopfschmerz lines=4
+16 -268 370 64	text=Schnellaktionen einer Objektkarte lines=2
+32 -180 191 35	text=Lisinopril 5 mg lines=1
+153 -127 136 32	text=Genommen
+153 -127 136 32	text=Genommen lines=1
+136 -75 167 32	text=Übersprungen
+136 -75 167 32	text=Übersprungen lines=1
+16 3 370 64	text=F4 Textlink: unter der Karte, in der Karte, im Fließtext lines=2
+129 81 112 32	text=Erweitert lines=1
+32 151 338 72	text=Schlaf und Ruhepuls hängen zusammen. lines=2
+64 233 221 32	text=Den Coach fragen lines=1
+32 275 178 30	text=Wetterdaten von lines=1
+214 275 134 64	text=Open-Meteo.com lines=2
+16 380 370 30	text=Mehr laden: Link und Laden lines=1
+132 423 138 32	text=Mehr laden lines=1
+16 545 370 30	text=F5 Symbolknopf lines=1
+260 614 54 35	text=Puls lines=1
 16 703 370 30	text=Chipleiste mit Randblende lines=1
 28 745 112 32	text=Übersicht lines=1
 172 745 49 32	text=Puls lines=1
@@ -111,7 +111,7 @@
 # germanLight
 0 0 402 874	id=blocks.ready role=other
 16 91 370 15	role=staticText label=Schnellaktionen einer Objektkarte heading=True
-32 130 108 20	role=staticText label=Ramipril 5 mg
+32 130 116 20	role=staticText label=Lisinopril 5 mg
 32 163 165 44	role=button label=Genommen actionable=True
 205 163 165 44	role=button label=Übersprungen actionable=True
 16 247 370 15	role=staticText label=F4 Textlink: unter der Karte, in der Karte, im Fließtext heading=True
@@ -127,7 +127,7 @@
 32 664 44 44	role=button label=Ask the coach actionable=True
 88 664 44 44	role=button label=Ask the coach actionable=True
 144 664 44 44	role=button label=Ask the coach actionable=True selected=True
-200 676 114 20	role=staticText label=Kopfschmerz
+200 676 114 20	role=staticText label=Puls
 326 664 44 44	role=button label=Remove actionable=True
 16 748 370 15	role=staticText label=Chipleiste mit Randblende heading=True
 16 772 91 32	role=button label=Übersicht actionable=True
@@ -140,7 +140,7 @@
 165 74 71 20	role=staticText label=Aktionen heading=True
 16 62 44 44	id=BackButton role=button label=Zurück actionable=True
 16 91 370 15	text=Schnellaktionen einer Objektkarte lines=1
-32 130 108 20	text=Ramipril 5 mg lines=1
+32 130 116 20	text=Lisinopril 5 mg lines=1
 88 176 79 18	text=Genommen lines=1
 251 176 99 18	text=Übersprungen lines=1
 16 247 370 15	text=F4 Textlink: unter der Karte, in der Karte, im Fließtext lines=1
@@ -152,7 +152,7 @@
 16 474 370 15	text=Mehr laden: Link und Laden lines=1
 161 510 81 18	text=Mehr laden lines=1
 16 625 370 15	text=F5 Symbolknopf lines=1
-200 676 114 20	text=Kopfschmerz lines=1
+200 676 114 20	text=Puls lines=1
 16 748 370 15	text=Chipleiste mit Randblende lines=1
 28 779 67 18	text=Übersicht lines=1
 127 779 30 18	text=Puls lines=1
@@ -165,7 +165,7 @@
 # koreanLight
 0 0 402 874	id=blocks.ready role=other
 16 91 370 15	role=staticText label=Schnellaktionen einer Objektkarte heading=True
-32 130 108 20	role=staticText label=Ramipril 5 mg
+32 130 116 20	role=staticText label=Lisinopril 5 mg
 32 163 165 44	role=button label=복용함 actionable=True
 205 163 165 44	role=button label=건너뜀 actionable=True
 16 247 370 15	role=staticText label=F4 Textlink: unter der Karte, in der Karte, im Fließtext heading=True
@@ -181,7 +181,7 @@
 32 664 44 44	role=button label=Ask the coach actionable=True
 88 664 44 44	role=button label=Ask the coach actionable=True
 144 664 44 44	role=button label=Ask the coach actionable=True selected=True
-200 676 114 20	role=staticText label=Kopfschmerz
+200 676 114 20	role=staticText label=Puls
 326 664 44 44	role=button label=Remove actionable=True
 16 748 370 15	role=staticText label=Chipleiste mit Randblende heading=True
 16 772 91 32	role=button label=Übersicht actionable=True
@@ -194,7 +194,7 @@
 165 74 71 20	role=staticText label=Aktionen heading=True
 16 62 44 44	id=BackButton role=button label=뒤로 actionable=True
 16 91 370 15	text=Schnellaktionen einer Objektkarte lines=1
-32 130 108 20	text=Ramipril 5 mg lines=1
+32 130 116 20	text=Lisinopril 5 mg lines=1
 107 174 41 22	text=복용함 lines=1
 279 174 41 22	text=건너뜀 lines=1
 16 247 370 15	text=F4 Textlink: unter der Karte, in der Karte, im Fließtext lines=1
@@ -206,7 +206,7 @@
 16 474 370 15	text=Mehr laden: Link und Laden lines=1
 165 508 73 22	text=더 불러오기 lines=1
 16 625 370 15	text=F5 Symbolknopf lines=1
-200 676 114 20	text=Kopfschmerz lines=1
+200 676 114 20	text=Puls lines=1
 16 748 370 15	text=Chipleiste mit Randblende lines=1
 28 779 67 18	text=Übersicht lines=1
 127 779 30 18	text=Puls lines=1

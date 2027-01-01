@@ -664,7 +664,6 @@
     <string name="t_healthlog_2e40">HealthLog</string>
     <string name="t_healthlog_can_add_findings_and_a_coach_p_c37f">HealthLog может добавить выводы и коуча. Выберите как: онлайн у вашего провайдера с собственным ключом или никак. Это можно изменить в настройках в любое время.</string>
     <string name="t_healthlog_can_remind_you_of_your_medicat_3c1e">HealthLog может напоминать о лекарствах. Это можно изменить в настройках в любое время.</string>
-    <string name="t_healthlog_can_t_read_your_apple_health_d_1069">HealthLog не может прочитать ваши данные в Health Connect. Коснитесь, чтобы подключить.</string>
     <string name="t_healthlog_reads_values_from_apple_health_8a2e">HealthLog читает значения из Health Connect. Вы сами решаете по каждому типу данных.</string>
     <string name="t_healthlog_sends_excerpts_of_your_health_8e0a">HealthLog отправляет фрагменты ваших данных о здоровье (недавние измерения, лекарства, сон и настроение) напрямую в %1$s, используя указанный вами ключ API, чтобы создать персональную аналитику.</string>
     <string name="t_healthlog_sends_excerpts_of_your_health_098f">HealthLog отправляет фрагменты ваших данных о здоровье (недавние измерения, лекарства, сон и настроение) в %1$s, чтобы создать персональную аналитику.</string>
@@ -1654,7 +1653,6 @@
     <string name="t_yoga_b49d">Йога</string>
     <string name="t_you_can_disable_transmission_at_any_time_f48e">Передачу можно отключить в любой момент в Настройках &gt; Ассистент.</string>
     <string name="t_you_can_remove_your_key_at_any_time_in_s_e1a4">Ключ можно удалить в любой момент в Настройках &gt; Ассистент.</string>
-    <string name="t_you_declined_apple_health_tap_to_allow_i_c1d0">Вы отклонили доступ к Health Connect. Коснитесь, чтобы разрешить его в настройках.</string>
     <string name="t_you_have_no_doses_scheduled_for_today_60e4">На сегодня дозы не запланированы.</string>
     <string name="t_you_have_turned_off_these_notifications_cf6c">Вы отключили эти уведомления</string>
     <string name="t_you_need_to_be_signed_in_if_you_re_signe_1b3c">Нужно войти в аккаунт. Если вы вышли, Siri попросит сначала открыть HealthLog.</string>
@@ -6523,6 +6521,7 @@
     <string name="settings_about_support_copied">Скопировано. Вставьте в обращение в поддержку.</string>
     <string name="settings_about_support_copy">Копировать сведения для поддержки</string>
     <string name="settings_about_support_footer">Копирует версии приложения, Android и сервера и ID последних ошибок для обращения в поддержку. Без имени, почты, адреса сервера и показателей здоровья.</string>
+    <string name="settings_account_managedprofiles">Профили подопечных</string>
     <string name="settings_account_resetdata_rowsubtitle">Аккаунт и вход сохраняются</string>
     <string name="settings_advanced_biometriclock_description">Требует отпечаток пальца, лицо или код телефона при каждом открытии приложения и возврате в него.</string>
     <string name="settings_ai_reasoning_error">Не удалось изменить глубину размышлений. Попробуйте ещё раз.</string>

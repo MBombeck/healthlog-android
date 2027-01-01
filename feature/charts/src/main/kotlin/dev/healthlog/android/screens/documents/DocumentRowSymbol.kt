@@ -23,5 +23,6 @@ fun DocumentRowSymbol(document: InboundDocument, store: DocumentsStore) {
     var picture by remember(document.id) { mutableStateOf(store.thumbnails.image(document.id)) }
     LaunchedEffect(document.id, document.hasThumbnail) { if (picture == null) store.thumbnail(document)?.let { picture = it } }
     val shown = picture
-    if (shown != null) HLRowPicture(remember(shown) { shown.asImageBitmap() }) else HLRowGlyph(DocumentKindMeta.icon(document.kind))
+    val symbol = DocumentKindMeta.icon(document.kind)
+    if (shown != null || document.hasThumbnail) HLRowPicture(remember(shown) { shown?.asImageBitmap() }, symbol) else HLRowGlyph(symbol)
 }

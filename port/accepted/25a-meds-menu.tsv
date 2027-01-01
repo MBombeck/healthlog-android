@@ -120,10 +120,10 @@
 16 2602 370 30	role=staticText label=Archiviert heading=True
 16 2635 15 29	role=staticText label=1 archivierte Einträge
 16 2672 370 44	role=button label=Liste aufklappen actionable=True
-16 583 250 88	role=button label=Einnahmeverlauf öffnen actionable=True
-16 671 250 51	role=button label=Bearbeiten actionable=True
-16 722 250 51	role=button label=Ausblenden actionable=True
-16 773 250 51	role=button label=Archivieren actionable=True
+16 583 282 88	role=button label=Einnahmeverlauf öffnen actionable=True
+16 671 282 51	role=button label=Bearbeiten actionable=True
+16 722 282 51	role=button label=Ausblenden actionable=True
+16 773 282 51	role=button label=Archivieren actionable=True
 16 74 259 49	text=Medikamente
 16 74 259 49	text=Medikamente lines=1
 16 219 370 30	text=Aktive Medikamente lines=1
@@ -193,7 +193,7 @@
 155 476 131 32	text=Einnehmen lines=1
 140 529 158 32	text=Überspringen
 140 529 158 32	text=Überspringen lines=1
-68 591 182 72	text=Einnahmeverlauf öffnen lines=2
+68 591 214 72	text=Einnahmeverlauf öffnen lines=2
 68 679 135 35	text=Bearbeiten lines=1
 68 730 149 35	text=Ausblenden lines=1
 68 781 141 35	text=Archivieren lines=1

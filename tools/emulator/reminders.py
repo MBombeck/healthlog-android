@@ -99,7 +99,8 @@ def alarms():
     for block in re.split(r"\n\s+(?=(?:RTC|ELAPSED)\w* #\d+: Alarm\{)", dump):
         if "DOSE_ALARM" not in block or APP not in block:
             continue
-        at = re.search(r"origWhen[= ](\d{13}|[\d\-]+ [\d:.]+)", block)
+        # Android 9 says it in the head of the alarm alone.
+        at = re.search(r"origWhen[= ](\d{13}|[\d\-]+ [\d:.]+)", block) or re.search(r" when (\d{13}) ", block)
         way = "clock" if "Alarm clock:" in block else "exact" if re.search(r"window=0\b", block) else "inexact"
         found[at[1] if at else block[:80]] = way
     return found
@@ -390,6 +391,8 @@ def unanswered():
 
 @case("D7 a phone nobody has unlocked since its start says that something is due, and not what")
 def locked():
+    if shell("getprop ro.crypto.type").strip() != "file":
+        return "not looked at: this phone keeps nothing locked until then"
     fresh()
     shell("locksettings set-pin 1379", check=True)
     try:

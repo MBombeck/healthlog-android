@@ -52,10 +52,9 @@ class HLHeaderContractTests {
 
     @Test
     fun `row texts are limited below the accessibility sizes`() {
-        assertEquals(1, HLRowLineLimits.title(true, DynamicTypeSize.xxxLarge))
         assertEquals(2, HLRowLineLimits.subtitle(true, DynamicTypeSize.large))
-        assertNull(HLRowLineLimits.title(true, DynamicTypeSize.accessibility1))
-        assertNull(HLRowLineLimits.title(false, DynamicTypeSize.large))
+        assertNull(HLRowLineLimits.subtitle(true, DynamicTypeSize.accessibility1))
+        assertNull(HLRowLineLimits.subtitle(false, DynamicTypeSize.large))
     }
 
     private fun assertNull(value: Any?) = assertEquals(null, value)

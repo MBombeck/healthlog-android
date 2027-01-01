@@ -214,6 +214,8 @@ class HomeWorld(mode: Mode = Mode.asks, private val isFull: Boolean = false, pri
             lifeEvents += """{"id":"new-${lifeEvents.size}","kind":"lifeEvent","start":"${field("startDate")}","end":null,"open":false,"startKnown":true,"label":"${field("title")}"}"""
             """{"id":"new-${lifeEvents.lastIndex}","category":"${field("category")}","startDate":"${field("startDate")}","precision":"${field("precision") ?: "DAY"}","title":"${field("title")}"}"""
         }
+        // A reading, answered with what was sent.
+        path == "/api/measurements" -> body.replaceFirst("{", """{"id":"new-reading",""")
         path.endsWith("/bulk") -> {
             isTaken = true
             """{"entries":[{"index":0,"status":"inserted","intake":{"id":"t-nap-1","syncVersion":2}}]}"""

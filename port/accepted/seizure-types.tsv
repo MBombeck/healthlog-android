@@ -1,14 +1,14 @@
 # englishDark
 0 0 402 874	id=seizures.types role=other
-32 136 338 50	id=seizures.types.row role=button label=Rescue: Midazolam actionable=True actions=['Delete', 'Archive']
-32 202 338 33	role=staticText label=The classification is chosen by you or the care team; HealthLog does not classify.
+32 136 338 66	id=seizures.types.row role=button label=Rescue: Midazolam actionable=True actions=['Delete', 'Archive']
+32 218 338 33	role=staticText label=The classification is chosen by you or the care team; HealthLog does not classify.
 147 74 109 20	role=staticText label=Seizure types heading=True
 16 62 44 44	id=BackButton role=button label=Back actionable=True
 342 62 44 44	id=seizures.types.add role=button label=Add a seizure type actionable=True
 70 136 52 18	text=Starren lines=1
-70 156 132 30	text=Focal impaired consciousness seizure, Usual duration 1:30 lines=2
-234 154 113 14	text=Rescue: Midazolam lines=1
-32 202 338 33	text=The classification is chosen by you or the care team; HealthLog does not classify. lines=2
+70 156 132 46	text=Focal impaired consciousness seizure, Usual duration 1:30 lines=3
+234 162 113 14	text=Rescue: Midazolam lines=1
+32 218 338 33	text=The classification is chosen by you or the care team; HealthLog does not classify. lines=2
 147 74 109 20	text=Seizure types lines=1
 # germanLargestFont
 0 0 402 874	id=seizures.types role=other
@@ -24,15 +24,15 @@
 139 71 123 27	text=Anfallsarten lines=1
 # germanLight
 0 0 402 874	id=seizures.types role=other
-32 136 338 50	id=seizures.types.row role=button label=Notfallmedikament: Midazolam actionable=True actions=['Löschen', 'Archivieren']
-32 202 338 33	role=staticText label=Die Klassifikation wählst du oder das Behandlungsteam; HealthLog klassifiziert nicht.
+32 136 338 82	id=seizures.types.row role=button label=Notfallmedikament: Midazolam actionable=True actions=['Löschen', 'Archivieren']
+32 234 338 33	role=staticText label=Die Klassifikation wählst du oder das Behandlungsteam; HealthLog klassifiziert nicht.
 153 74 97 20	role=staticText label=Anfallsarten heading=True
 16 62 44 44	id=BackButton role=button label=Zurück actionable=True
 342 62 44 44	id=seizures.types.add role=button label=Anfallsart hinzufügen actionable=True
 70 136 52 18	text=Starren lines=1
-70 156 123 30	text=Fokaler Anfall mit beeinträchtigtem Bewusstsein, Übliche Dauer 1:30 lines=2
-225 146 122 30	text=Notfallmedikament: Midazolam lines=2
-32 202 338 33	text=Die Klassifikation wählst du oder das Behandlungsteam; HealthLog klassifiziert nicht. lines=2
+70 156 123 62	text=Fokaler Anfall mit beeinträchtigtem Bewusstsein, Übliche Dauer 1:30 lines=4
+225 162 122 30	text=Notfallmedikament: Midazolam lines=2
+32 234 338 33	text=Die Klassifikation wählst du oder das Behandlungsteam; HealthLog klassifiziert nicht. lines=2
 153 74 97 20	text=Anfallsarten lines=1
 # koreanLight
 0 0 402 874	id=seizures.types role=other

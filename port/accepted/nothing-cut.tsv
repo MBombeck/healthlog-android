@@ -1,0 +1,112 @@
+# englishDark
+32 24 296 106	role=staticText label=Metoprololsuccinat retard 47,5 mg Tabletten, Dazu 4 Einheiten in abgelaufenen Packungen, Bis 15. Jan. 2027
+32 146 296 44	role=staticText label=Dosis geändert, Mo., 30. Nov. 2026, 08:00
+32 206 51 18	role=staticText label=Wie oft
+32 224 296 42	role=button label=Wie oft value=Alle paar Wochen an bestimmten Tagen actionable=True
+32 283 296 42	role=button label=Wie oft value=Alle paar Wochen an bestimmten Tagen actionable=True
+32 341 65 38	role=staticText label=Zeitpunkt
+105 343 128 34	role=button label=Nov 30, 2026 actionable=True
+237 343 91 34	role=button label=10:41 AM actionable=True
+16 399 328 74	id=hl.undoToast role=button label=Metoprololsuccinat retard 47,5 mg als genommen erfasst. Undo available for 5 seconds. actionable=True actions=['Undo']
+273 423 63 26	id=hl.undoToast.undo role=button label=Undo actionable=True
+84 487 192 41	role=staticText label=Zeitpunkte der Erinnerungen heading=True
+32 485 44 44	id=BackButton role=button label=Back actionable=True
+284 485 44 44	id=BackButton role=button label=Back actionable=True
+32 24 137 58	text=Metoprololsuccinat retard 47,5 mg Tabletten lines=3
+32 84 137 46	text=Dazu 4 Einheiten in abgelaufenen Packungen lines=3
+201 68 127 18	text=Bis 15. Jan. 2027 lines=1
+70 159 107 18	text=Dosis geändert lines=1
+209 149 119 38	text=Mo., 30. Nov. 2026, 08:00 lines=2
+32 206 51 18	text=Wie oft lines=1
+32 224 280 42	text=Alle paar Wochen an bestimmten Tagen lines=2
+32 283 280 42	text=Alle paar Wochen an bestimmten Tagen lines=2
+32 341 65 38	text=Zeitpunkt lines=2
+117 350 104 20	text=Nov 30, 2026 lines=1
+249 350 67 20	text=10:41 AM lines=1
+60 407 205 58	text=Metoprololsuccinat retard 47,5 mg als genommen erfasst lines=3
+285 427 39 18	text=Undo lines=1
+84 487 192 41	text=Zeitpunkte der Erinnerungen lines=2
+# germanLargestFont
+32 24 296 167	role=staticText label=Metoprololsuccinat retard 47,5 mg Tabletten, Dazu 4 Einheiten in abgelaufenen Packungen, Bis 15. Jan. 2027
+32 207 296 155	role=staticText label=Dosis geändert, Mo., 30. Nov. 2026, 08:00
+32 379 85 32	role=staticText label=Wie oft
+32 411 296 72	role=button label=Wie oft value=Alle paar Wochen an bestimmten Tagen actionable=True
+32 499 296 72	role=button label=Wie oft value=Alle paar Wochen an bestimmten Tagen actionable=True
+32 588 115 32	role=staticText label=Zeitpunkt
+32 624 200 43	role=button label=30. Nov. 2026 actionable=True
+236 624 86 43	role=button label=10:41 actionable=True
+16 687 328 165	id=hl.undoToast role=button label=Metoprololsuccinat retard 47,5 mg als genommen erfasst. Rückgängig verfügbar für 5 Sekunden. actionable=True actions=['Rückgängig']
+166 803 170 40	id=hl.undoToast.undo role=button label=Rückgängig actionable=True
+84 863 192 44	role=staticText label=Zeitpunkte der Erinnerungen heading=True
+32 863 44 44	id=BackButton role=button label=Zurück actionable=True
+284 863 44 44	id=BackButton role=button label=Zurück actionable=True
+32 24 296 68	text=Metoprololsuccinat retard 47,5 mg Tabletten lines=2
+32 94 296 61	text=Dazu 4 Einheiten in abgelaufenen Packungen lines=2
+32 159 218 32	text=Bis 15. Jan. 2027 lines=1
+32 258 181 32	text=Dosis geändert lines=1
+32 294 296 68	text=Mo., 30. Nov. 2026, 08:00 lines=2
+32 379 85 32	text=Wie oft lines=1
+32 411 268 72	text=Alle paar Wochen an bestimmten Tagen lines=2
+32 499 268 72	text=Alle paar Wochen an bestimmten Tagen lines=2
+32 588 115 32	text=Zeitpunkt lines=1
+44 628 176 35	text=30. Nov. 2026 lines=1
+248 628 62 35	text=10:41 lines=1
+74 695 262 104	text=Metoprololsuccinat retard 47,5 mg als genommen erfasst lines=3
+178 807 146 32	text=Rückgängig lines=1
+84 863 192 44	text=Zeitpunkte der Erinnerungen lines=2
+# germanLight
+32 24 296 106	role=staticText label=Metoprololsuccinat retard 47,5 mg Tabletten, Dazu 4 Einheiten in abgelaufenen Packungen, Bis 15. Jan. 2027
+32 146 296 44	role=staticText label=Dosis geändert, Mo., 30. Nov. 2026, 08:00
+32 206 51 18	role=staticText label=Wie oft
+32 224 296 42	role=button label=Wie oft value=Alle paar Wochen an bestimmten Tagen actionable=True
+32 283 296 42	role=button label=Wie oft value=Alle paar Wochen an bestimmten Tagen actionable=True
+32 349 67 18	role=staticText label=Zeitpunkt
+129 341 132 34	role=button label=30. Nov. 2026 actionable=True
+266 341 62 34	role=button label=10:41 actionable=True
+16 395 328 74	id=hl.undoToast role=button label=Metoprololsuccinat retard 47,5 mg als genommen erfasst. Rückgängig verfügbar für 5 Sekunden. actionable=True actions=['Rückgängig']
+228 419 108 26	id=hl.undoToast.undo role=button label=Rückgängig actionable=True
+84 483 192 41	role=staticText label=Zeitpunkte der Erinnerungen heading=True
+32 481 44 44	id=BackButton role=button label=Zurück actionable=True
+284 481 44 44	id=BackButton role=button label=Zurück actionable=True
+32 24 137 58	text=Metoprololsuccinat retard 47,5 mg Tabletten lines=3
+32 84 137 46	text=Dazu 4 Einheiten in abgelaufenen Packungen lines=3
+201 68 127 18	text=Bis 15. Jan. 2027 lines=1
+70 159 107 18	text=Dosis geändert lines=1
+209 149 119 38	text=Mo., 30. Nov. 2026, 08:00 lines=2
+32 206 51 18	text=Wie oft lines=1
+32 224 280 42	text=Alle paar Wochen an bestimmten Tagen lines=2
+32 283 280 42	text=Alle paar Wochen an bestimmten Tagen lines=2
+32 349 67 18	text=Zeitpunkt lines=1
+141 348 108 20	text=30. Nov. 2026 lines=1
+278 348 38 20	text=10:41 lines=1
+60 403 160 58	text=Metoprololsuccinat retard 47,5 mg als genommen erfasst lines=3
+240 423 84 18	text=Rückgängig lines=1
+84 483 192 41	text=Zeitpunkte der Erinnerungen lines=2
+# koreanLight
+32 24 296 106	role=staticText label=Metoprololsuccinat retard 47,5 mg Tabletten, Dazu 4 Einheiten in abgelaufenen Packungen, Bis 15. Jan. 2027
+32 146 296 44	role=staticText label=Dosis geändert, Mo., 30. Nov. 2026, 08:00
+32 206 51 18	role=staticText label=Wie oft
+32 224 296 42	role=button label=Wie oft value=Alle paar Wochen an bestimmten Tagen actionable=True
+32 283 296 42	role=button label=Wie oft value=Alle paar Wochen an bestimmten Tagen actionable=True
+32 341 33 58	role=staticText label=Zeitpunkt
+73 353 153 34	role=button label=2026년 11월 30일 actionable=True
+230 353 98 34	role=button label=오전 10:41 actionable=True
+16 419 328 74	id=hl.undoToast role=button label=Metoprololsuccinat retard 47,5 mg als genommen erfasst. 5초 동안 실행 취소할 수 있어요. actionable=True actions=['실행 취소']
+253 441 83 30	id=hl.undoToast.undo role=button label=실행 취소 actionable=True
+84 507 192 41	role=staticText label=Zeitpunkte der Erinnerungen heading=True
+32 505 44 44	id=BackButton role=button label=뒤로 actionable=True
+284 505 44 44	id=BackButton role=button label=뒤로 actionable=True
+32 24 137 58	text=Metoprololsuccinat retard 47,5 mg Tabletten lines=3
+32 84 137 46	text=Dazu 4 Einheiten in abgelaufenen Packungen lines=3
+201 68 127 18	text=Bis 15. Jan. 2027 lines=1
+70 159 107 18	text=Dosis geändert lines=1
+209 149 119 38	text=Mo., 30. Nov. 2026, 08:00 lines=2
+32 206 51 18	text=Wie oft lines=1
+32 224 280 42	text=Alle paar Wochen an bestimmten Tagen lines=2
+32 283 280 42	text=Alle paar Wochen an bestimmten Tagen lines=2
+32 341 33 58	text=Zeitpunkt lines=3
+85 358 129 25	text=2026년 11월 30일 lines=1
+242 358 74 25	text=오전 10:41 lines=1
+60 427 185 58	text=Metoprololsuccinat retard 47,5 mg als genommen erfasst lines=3
+265 445 59 22	text=실행 취소 lines=1
+84 507 192 41	text=Zeitpunkte der Erinnerungen lines=2

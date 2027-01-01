@@ -52,7 +52,6 @@ internal fun SetupWhoStep(answered: String?, isWorking: Boolean, onContinue: (St
                         Modifier.testTag("setup.who.$target"),
                         isSelected = selection == target,
                         mode = HLChoiceRow.Mode.singleOpen,
-                        wraps = true,
                     ) { selection = target }
                 }
             }

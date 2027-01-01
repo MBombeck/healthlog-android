@@ -37,7 +37,7 @@
 16 74 33 41	text=Hi lines=1
 16 117 112 18	text=Monday, Nov 30 lines=1
 359 85 11 22	text=? lines=1
-32 167 338 58	text=Placeholder lead of the day that runs long enough to wrap over three full lines of the card, like the sentence the server sends on most mornings. lines=3
+32 167 338 58	text=Placeholder lead of the day that runs long enough to wrap over three full lines of the card, like the sentence the server sends on most mornings. lines=3 cut=True
 32 237 65 14	text=Placeholder lines=1
 32 253 129 18	text=Placeholder value lines=1
 32 283 65 14	text=Placeholder lines=1
@@ -86,7 +86,7 @@
 16 74 40 50	text=Hi lines=1
 16 126 197 32	text=Montag, 30. Nov. lines=1
 345 183 15 33	text=? lines=1
-32 264 338 104	text=Placeholder lead of the day that runs long enough to wrap over three full lines of the card, like the sentence the server sends on most mornings. lines=3
+32 264 338 104	text=Placeholder lead of the day that runs long enough to wrap over three full lines of the card, like the sentence the server sends on most mornings. lines=3 cut=True
 32 380 122 29	text=Placeholder lines=1
 32 411 217 32	text=Placeholder value lines=1
 32 455 122 29	text=Placeholder lines=1
@@ -135,7 +135,7 @@
 16 74 33 41	text=Hi lines=1
 16 117 117 18	text=Montag, 30. Nov. lines=1
 359 85 11 22	text=? lines=1
-32 167 338 58	text=Placeholder lead of the day that runs long enough to wrap over three full lines of the card, like the sentence the server sends on most mornings. lines=3
+32 167 338 58	text=Placeholder lead of the day that runs long enough to wrap over three full lines of the card, like the sentence the server sends on most mornings. lines=3 cut=True
 32 237 65 14	text=Placeholder lines=1
 32 253 129 18	text=Placeholder value lines=1
 32 283 65 14	text=Placeholder lines=1
@@ -184,7 +184,7 @@
 16 74 159 50	text=안녕하세요 lines=1
 16 126 106 22	text=11월 30일 월요일 lines=1
 359 85 11 22	text=? lines=1
-32 180 338 58	text=Placeholder lead of the day that runs long enough to wrap over three full lines of the card, like the sentence the server sends on most mornings. lines=3
+32 180 338 58	text=Placeholder lead of the day that runs long enough to wrap over three full lines of the card, like the sentence the server sends on most mornings. lines=3 cut=True
 32 250 65 14	text=Placeholder lines=1
 32 267 129 18	text=Placeholder value lines=1
 32 297 65 14	text=Placeholder lines=1

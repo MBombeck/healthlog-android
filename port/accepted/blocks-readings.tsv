@@ -40,7 +40,7 @@
 32 312 30 41	text=— lines=1
 32 361 87 14	text=Noch kein Wert lines=1
 16 415 370 15	text=Text vom Server lines=1
-32 455 338 58	text=Dein Blutdruck lag in den letzten vier Wochen meist im Zielbereich. An Tagen mit wenig Schlaf war der obere Wert im Schnitt sechs Punkte höher. Die Werte am Abend schwanken stärker als die am Morgen, vor allem an den Wochenenden. lines=3
+32 455 338 58	text=Dein Blutdruck lag in den letzten vier Wochen meist im Zielbereich. An Tagen mit wenig Schlaf war der obere Wert im Schnitt sechs Punkte höher. Die Werte am Abend schwanken stärker als die am Morgen, vor allem an den Wochenenden. lines=3 cut=True
 32 526 81 18	text=Show more lines=1
 16 597 370 15	text=Wie war die Nacht? lines=1
 16 720 370 15	text=Kleine Linien und Balken lines=1
@@ -92,7 +92,7 @@
 32 439 36 49	text=— lines=1
 32 496 159 29	text=Noch kein Wert lines=1
 16 565 370 30	text=Text vom Server lines=1
-32 619 338 104	text=Dein Blutdruck lag in den letzten vier Wochen meist im Zielbereich. An Tagen mit wenig Schlaf war der obere Wert im Schnitt sechs Punkte höher. Die Werte am Abend schwanken stärker als die am Morgen, vor allem an den Wochenenden. lines=3
+32 619 338 104	text=Dein Blutdruck lag in den letzten vier Wochen meist im Zielbereich. An Tagen mit wenig Schlaf war der obere Wert im Schnitt sechs Punkte höher. Die Werte am Abend schwanken stärker als die am Morgen, vor allem an den Wochenenden. lines=3 cut=True
 32 729 181 32	text=Mehr anzeigen lines=1
 16 807 370 30	text=Wie war die Nacht? lines=1
 16 976 370 30	text=Kleine Linien und Balken lines=1
@@ -144,7 +144,7 @@
 32 312 30 41	text=— lines=1
 32 361 87 14	text=Noch kein Wert lines=1
 16 415 370 15	text=Text vom Server lines=1
-32 455 338 58	text=Dein Blutdruck lag in den letzten vier Wochen meist im Zielbereich. An Tagen mit wenig Schlaf war der obere Wert im Schnitt sechs Punkte höher. Die Werte am Abend schwanken stärker als die am Morgen, vor allem an den Wochenenden. lines=3
+32 455 338 58	text=Dein Blutdruck lag in den letzten vier Wochen meist im Zielbereich. An Tagen mit wenig Schlaf war der obere Wert im Schnitt sechs Punkte höher. Die Werte am Abend schwanken stärker als die am Morgen, vor allem an den Wochenenden. lines=3 cut=True
 32 526 107 18	text=Mehr anzeigen lines=1
 16 597 370 15	text=Wie war die Nacht? lines=1
 16 720 370 15	text=Kleine Linien und Balken lines=1
@@ -196,7 +196,7 @@
 32 316 30 41	text=— lines=1
 32 365 87 14	text=Noch kein Wert lines=1
 16 419 370 15	text=Text vom Server lines=1
-32 458 338 58	text=Dein Blutdruck lag in den letzten vier Wochen meist im Zielbereich. An Tagen mit wenig Schlaf war der obere Wert im Schnitt sechs Punkte höher. Die Werte am Abend schwanken stärker als die am Morgen, vor allem an den Wochenenden. lines=3
+32 458 338 58	text=Dein Blutdruck lag in den letzten vier Wochen meist im Zielbereich. An Tagen mit wenig Schlaf war der obere Wert im Schnitt sechs Punkte höher. Die Werte am Abend schwanken stärker als die am Morgen, vor allem an den Wochenenden. lines=3 cut=True
 32 527 46 22	text=더 보기 lines=1
 16 600 370 15	text=Wie war die Nacht? lines=1
 16 724 370 15	text=Kleine Linien und Balken lines=1

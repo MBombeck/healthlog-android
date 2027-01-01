@@ -291,7 +291,7 @@ private suspend fun MedicationsStore.takeBackOwnMark(mark: UnansweredIntake, sna
     val stoodBeside = rowID != shown.id && todayIntakes.any { it.id == shown.id }
     try {
         showTakenBack(rowID, shown, stoodBeside)
-        undone = repo.undo(mark)
+        undone = takingBack { repo.undo(mark) }
         sessionLease.requireCurrent()
         if (undone == TakeBack.done) outcome = WriteOutcome.Success
         error = null

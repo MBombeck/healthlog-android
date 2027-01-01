@@ -15,12 +15,12 @@ import dev.healthlog.android.designsystem.color
 import dev.healthlog.android.designsystem.font
 import dev.healthlog.android.designsystem.localizedString
 
-/** The note of a medication ("30 minutes before food") where a dose is logged, two lines at most. Its page shows it in full. */
+/** The note of a medication ("30 minutes before food") where a dose is logged. In full: what it says can matter for this dose. */
 @Composable
 fun MedicationNoteLine(note: String, modifier: Modifier = Modifier) {
     val spoken = localizedString("med.note.accessibility %@", note)
     Row(modifier.fillMaxWidth().clearAndSetSemantics { contentDescription = spoken }, horizontalArrangement = Arrangement.spacedBy(HLSpace.xs)) {
         Image("text.bubble", Modifier.alignByBaseline(), HLTextRole.factLabel.font, HLTextRole.factLabel.color)
-        Text(note, HLTextRole.factLabel, Modifier.alignByBaseline().weight(1f), lineLimit = 2)
+        Text(note, HLTextRole.factLabel, Modifier.alignByBaseline().weight(1f))
     }
 }

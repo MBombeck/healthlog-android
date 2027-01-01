@@ -32,7 +32,7 @@
 123 74 156 20	role=staticText label=Kacheln und Karten heading=True
 16 62 44 44	id=BackButton role=button label=Back actionable=True
 16 136 370 15	text=Kachelkopf lines=1
-53 178 100 11	text=Herzfrequenzvariabilität lines=1
+53 178 100 11	text=Herzfrequenzvariabilität lines=1 cut=True
 32 200 58 24	text=48 ms lines=1
 243 178 103 14	text=Schritte lines=1
 225 202 49 24	text=8.412 lines=1
@@ -144,7 +144,7 @@
 123 74 156 20	role=staticText label=Kacheln und Karten heading=True
 16 62 44 44	id=BackButton role=button label=Zurück actionable=True
 16 136 370 15	text=Kachelkopf lines=1
-53 178 100 11	text=Herzfrequenzvariabilität lines=1
+53 178 100 11	text=Herzfrequenzvariabilität lines=1 cut=True
 32 200 58 24	text=48 ms lines=1
 243 178 103 14	text=Schritte lines=1
 225 202 49 24	text=8.412 lines=1
@@ -200,7 +200,7 @@
 123 74 156 20	role=staticText label=Kacheln und Karten heading=True
 16 62 44 44	id=BackButton role=button label=뒤로 actionable=True
 16 136 370 15	text=Kachelkopf lines=1
-53 178 100 11	text=Herzfrequenzvariabilität lines=1
+53 178 100 11	text=Herzfrequenzvariabilität lines=1 cut=True
 32 200 58 24	text=48 ms lines=1
 243 178 103 14	text=Schritte lines=1
 225 202 49 24	text=8.412 lines=1

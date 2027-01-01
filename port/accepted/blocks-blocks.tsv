@@ -15,6 +15,7 @@
 194 617 14 14	id=hl.loadMore role=other label=Loading
 16 670 370 15	role=staticText label=F5 Symbolknopf heading=True
 32 709 44 44	role=button label=Ask the coach actionable=True
+47 724 14 14	role=progressIndicator
 88 709 44 44	role=button label=Ask the coach actionable=True
 144 709 44 44	role=button label=Ask the coach actionable=True selected=True
 200 721 114 20	role=staticText label=Puls
@@ -69,6 +70,7 @@
 194 897 14 14	id=hl.loadMore role=other label=Wird geladen
 16 950 370 30	role=staticText label=F5 Symbolknopf heading=True
 32 1003 64 64	role=button label=Ask the coach actionable=True
+57 1028 14 14	role=progressIndicator
 108 1003 64 64	role=button label=Ask the coach actionable=True
 184 1003 64 64	role=button label=Ask the coach actionable=True selected=True
 260 1018 54 35	role=staticText label=Puls
@@ -125,6 +127,7 @@
 194 617 14 14	id=hl.loadMore role=other label=Wird geladen
 16 670 370 15	role=staticText label=F5 Symbolknopf heading=True
 32 709 44 44	role=button label=Ask the coach actionable=True
+47 724 14 14	role=progressIndicator
 88 709 44 44	role=button label=Ask the coach actionable=True
 144 709 44 44	role=button label=Ask the coach actionable=True selected=True
 200 721 114 20	role=staticText label=Puls
@@ -179,6 +182,7 @@
 194 617 14 14	id=hl.loadMore role=other label=불러오는 중
 16 670 370 15	role=staticText label=F5 Symbolknopf heading=True
 32 709 44 44	role=button label=Ask the coach actionable=True
+47 724 14 14	role=progressIndicator
 88 709 44 44	role=button label=Ask the coach actionable=True
 144 709 44 44	role=button label=Ask the coach actionable=True selected=True
 200 721 114 20	role=staticText label=Puls

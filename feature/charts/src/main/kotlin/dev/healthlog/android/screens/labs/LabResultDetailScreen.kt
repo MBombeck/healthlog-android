@@ -100,10 +100,11 @@ fun LabResultDetailScreen(store: LabsStore, summary: LabResultDTO, openRelated: 
     HLNavigationPage(onBack, title = state.shown.analyte, actions = HLTabHeaderActions(state.more(delete))) {
         HLPage {
             val shown = state.shown
+            val reference = store.referenceUnit(shown)
             HLSectionHeader(localizedString("Measurement"), rank = HLSectionRank.area)
             LabReadingHero(
-                LabReadingHero.Reading(shown.value, shown.valueText, shown.unit, printed = shown.sourceValue), shown.rangeStatus,
-                caption = LabsDateFormat.labDateTime(shown.takenAt), conversion = state.conversion, range = LabReadingHero.Range(shown.referenceLow, shown.referenceHigh),
+                LabReadingHero.Reading(shown, reference), shown.rangeStatus,
+                caption = LabsDateFormat.labDateTime(shown.takenAt), conversion = state.conversion, range = LabReadingHero.Range.of(shown, reference, LabRangeScale.Bounds(shown.referenceLow, shown.referenceHigh)),
             )
             LabAssessment(BiomarkerSeries.referenceText(shown.referenceLow, shown.referenceHigh, shown.unit), shown.rangeStatus, MedicalSourceTopic.LabReferenceRanges)
             state.Background(shown)

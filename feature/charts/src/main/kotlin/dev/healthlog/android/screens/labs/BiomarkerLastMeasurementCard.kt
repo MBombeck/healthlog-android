@@ -12,6 +12,7 @@ import dev.healthlog.android.designsystem.relativeTime
 import dev.healthlog.android.designsystem.spoken
 import dev.healthlog.android.models.RecordedNumber
 import dev.healthlog.android.models.labs.LabRangeStatus
+import dev.healthlog.android.models.labs.LabReferenceUnit
 import dev.healthlog.android.models.labs.LabResultDTO
 import dev.healthlog.android.models.labs.LabUnit
 import dev.healthlog.android.models.labs.LabValueDisplay
@@ -19,9 +20,9 @@ import dev.healthlog.android.util.localized
 
 /** The newest reading of a marker on its reference range, with the earlier values as faint points. */
 @Composable
-fun BiomarkerLastMeasurementCard(latest: LabResultDTO, previous: List<Double> = emptyList(), referenceLow: Double? = null, referenceHigh: Double? = null) = LabReadingHero(
-    LabReadingHero.Reading(latest.value, latest.valueText, latest.unit, printed = latest.sourceValue), latest.rangeStatus,
-    caption = BiomarkerLastMeasurementCard.takenCaption(latest.takenAt), conversion = LabConversion(latest), range = LabReadingHero.Range(referenceLow, referenceHigh, previous),
+fun BiomarkerLastMeasurementCard(latest: LabResultDTO, reference: LabReferenceUnit, previous: List<Double>, bounds: LabRangeScale.Bounds) = LabReadingHero(
+    LabReadingHero.Reading(latest, reference), latest.rangeStatus,
+    caption = BiomarkerLastMeasurementCard.takenCaption(latest.takenAt), conversion = LabConversion(latest), range = LabReadingHero.Range.of(latest, reference, bounds, previous),
 )
 
 object BiomarkerLastMeasurementCard {
@@ -51,19 +52,27 @@ fun LabReadingHero(reading: LabReadingHero.Reading, status: LabRangeStatus, capt
 
 object LabReadingHero {
     /** What the reading says, as the server delivered it; [printed] is the figure of the report when the server converted it. */
-    data class Reading(val value: Double?, val valueText: String?, val unit: String, val printed: Double?) {
+    data class Reading(val value: Double?, val valueText: String?, val unit: String, val printed: Double?, val unitNote: String? = null) {
+        constructor(row: LabResultDTO, reference: LabReferenceUnit) : this(row.value, row.valueText, row.unit, row.sourceValue, reference.missingNote(row))
+
         /** Figure and unit apart. Words have no unit, and the unity "1" never prints. */
         val parts: Pair<String, String?>
             get() = when {
-                value != null -> RecordedNumber.text(value, printed = printed) to LabUnit.suffix(unit)
-                !valueText.isNullOrEmpty() -> valueText to null
+                value != null -> RecordedNumber.text(value, printed = printed) to (LabUnit.suffix(unit) ?: unitNote)
+                !valueText.isNullOrEmpty() -> valueText to unitNote
                 else -> LabValueDisplay.absentPlaceholder to null
             }
 
-        val spoken: String get() = LabValueDisplay.text(value, valueText, unit, printed = printed)
+        val spoken: String get() = listOfNotNull(LabValueDisplay.text(value, valueText, unit, printed = printed), unitNote).joinToString(", ")
     }
 
-    data class Range(val low: Double? = null, val high: Double? = null, val previous: List<Double> = emptyList())
+    data class Range(val low: Double? = null, val high: Double? = null, val previous: List<Double> = emptyList()) {
+        companion object {
+            /** A reading in another unit has no place on the range. */
+            fun of(row: LabResultDTO, reference: LabReferenceUnit, bounds: LabRangeScale.Bounds, previous: List<Double> = emptyList()): Range =
+                if (reference.covers(row)) Range(bounds.low, bounds.high, previous) else Range()
+        }
+    }
 
     internal fun spoken(reading: Reading, status: LabRangeStatus, caption: String, range: Range): String {
         val text = localized("biomarker.detail.lastMeasurement.a11y", reading.spoken, status.localizedLabel) + ", $caption"
@@ -71,3 +80,5 @@ object LabReadingHero {
         return "$text, ${localized("labs.detail.reference")} $reference"
     }
 }
+
+// inlined: referenceLow, referenceHigh: LabRangeScale.Bounds

@@ -112,6 +112,9 @@ class VisitsCapture(variant: CaptureVariant) : FiledRecordsCapture(variant) {
         page("visit-question-refused", VisitRoute("v1"), world, "visits.questions.add") {
             onNodeWithTag("visits.questions.add", useUnmergedTree = true).performScrollTo().performTextInput("Brauche ich eine Überweisung?")
             onNodeWithTag("visits.questions.add", useUnmergedTree = true).performImeAction()
+            waitFor("visits.questions.refused")
+            // Typing moved the page, how far depends on when the answer came: from the top the way is always the same.
+            show("visits.detail.facts")
             show("visits.questions.refused")
             tap("visits.questions.refused")
             waitForText("settings.hkdiag.held_resend")

@@ -121,7 +121,7 @@ class SetupCapture(variant: CaptureVariant) : ScreenCapture(variant) {
     fun healthConnectUnderWay() {
         val permissions = FakeOnboardingPermissions(health = null)
         val container = container()
-        capture("onboarding-health-connect-laeuft", before = {
+        capture("onboarding-health-connect-loading", before = {
             waitForTheOrder(of = container)
             onNodeWithTag("onboarding.healthKit.connect").performClick()
             waitUntil(10_000) {
@@ -328,7 +328,7 @@ class SetupCapture(variant: CaptureVariant) : ScreenCapture(variant) {
     /** Before the first page is known. */
     @Test
     fun flowWithoutAPage() {
-        capture("setup-laden") { Flow(SetupFlowModel(Transport(SetupLedger()), includesHealthKit = true)) }
+        capture("setup-loading") { Flow(SetupFlowModel(Transport(SetupLedger()), includesHealthKit = true)) }
     }
 
     @Test

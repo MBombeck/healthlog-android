@@ -10,6 +10,9 @@ import androidx.compose.ui.semantics.SemanticsActions
 import androidx.compose.ui.semantics.SemanticsProperties
 import androidx.compose.ui.semantics.getOrNull
 import androidx.compose.ui.test.SemanticsMatcher
+import androidx.compose.ui.test.hasAnyAncestor
+import androidx.compose.ui.test.hasTestTag
+import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.junit4.ComposeContentTestRule
 import androidx.compose.ui.test.onAllNodesWithContentDescription
 import androidx.compose.ui.test.onAllNodesWithTag
@@ -21,6 +24,9 @@ import dev.healthlog.android.designsystem.HLScoreRingTone
 import dev.healthlog.android.designsystem.HLSyncActivityGlyph
 import dev.healthlog.android.designsystem.Sheet
 import dev.healthlog.android.models.SleepRatingLevel
+import dev.healthlog.android.repositories.OutboxKind
+import dev.healthlog.android.repositories.OutboxQueue
+import dev.healthlog.android.repositories.discardUnsent
 import dev.healthlog.android.screens.HomeCapture
 import dev.healthlog.android.screens.HomeStack
 import dev.healthlog.android.screens.HomeWorld
@@ -41,8 +47,10 @@ import dev.healthlog.android.util.localized
 import dev.healthlog.android.widgetshared.MedicationCapabilities
 import dev.healthlog.android.widgetshared.MedicationCapability
 import dev.healthlog.android.widgetshared.MedicationDosePhase
+import java.util.UUID
 import java.util.concurrent.CountDownLatch
 import kotlinx.coroutines.runBlocking
+import okio.ByteString.Companion.encodeUtf8
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue
 import org.junit.Test
@@ -68,6 +76,35 @@ class DashboardScreenCapture(variant: CaptureVariant) : HomeCapture(variant) {
     fun tiles() = page("dashboard-tiles") {
         waitForTag("dashboard.scores")
         onNodeWithTag("dashboard.quickAction.customize").performScrollTo()
+    }
+
+    /** While an entry is given up the page says so, and a tap leads to the card that lists it. */
+    @Test
+    fun unsentEntries() = page("dashboard-unsent-entries", HomeWorld().apply { holdUnsent() }) { waitForTag("home.unsentEntries") }
+
+    @Test
+    fun `the line about unsent entries leads to the server page and goes with the last one`() {
+        val world = HomeWorld()
+        val id = world.holdUnsent()
+        drive({ HomeStack(world.container) }) {
+            waitForTag("home.unsentEntries")
+            onNode(hasText(localized("daily.action.open")) and hasAnyAncestor(hasTestTag("home.unsentEntries"))).performScrollTo().performClick()
+            waitForText("server")
+            runBlocking { world.container.outboxReplay.discardUnsent(id) }
+            onNodeWithTag("BackButton").performClick()
+            waitForTag("dashboard.scores")
+            waitFor { onAllNodesWithTag("home.unsentEntries").fetchSemanticsNodes().isEmpty() }
+        }
+        world.close()
+    }
+
+    private fun HomeWorld.holdUnsent(): UUID = runBlocking {
+        val row = OutboxQueue.Operation(
+            kind = OutboxKind.takeMedication, lastError = "parked:refused",
+            payload = """{"entry":{"medicationId":"med-1","scheduledFor":"2026-11-30T07:00:00Z","takenAt":"2026-11-30T07:05:00Z","skipped":false}}""".encodeUtf8(),
+        )
+        container.outbox.enqueue(row)
+        row.id
     }
 
     /** A server with the morning and without the asks. */

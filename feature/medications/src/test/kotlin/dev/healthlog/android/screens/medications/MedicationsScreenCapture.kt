@@ -140,9 +140,7 @@ class MedicationsScreenCapture(variant: CaptureVariant) : ScreenCapture(variant)
 
     @Test
     fun intakeForm() = list("16-meds-quick-form") {
-        onNode(hasContentDescription("${localized("med.dose.action.take")},", substring = true).and(hasClickAction()).and(hasAnyAncestor(hasTestTag("medications.card.nap"))))
-            .performScrollTo().performTouchInput { longClick() }
-        onNode(hasText(localized("med.card.action.deviating_dose"))).performClick()
+        openDeviatingDose()
         waitForTag("med.intake_form.dose")
         waitForTag("med.intake_form.outcome")
     }
@@ -151,9 +149,7 @@ class MedicationsScreenCapture(variant: CaptureVariant) : ScreenCapture(variant)
     @Test
     fun intakeFormUnresolved() = list("med-intake-form-unresolved") { world ->
         world.historyIsDown = true
-        onNode(hasContentDescription("${localized("med.dose.action.take")},", substring = true).and(hasClickAction()).and(hasAnyAncestor(hasTestTag("medications.card.nap"))))
-            .performScrollTo().performTouchInput { longClick() }
-        onNode(hasText(localized("med.card.action.deviating_dose"))).performClick()
+        openDeviatingDose()
         waitFor { onAllNodes(hasText(localized("med.intake_form.unresolved"))).fetchSemanticsNodes().isNotEmpty() }
     }
 
@@ -205,6 +201,7 @@ class MedicationsScreenCapture(variant: CaptureVariant) : ScreenCapture(variant)
     fun detailEnd() = page("25a-med-detail-end") {
         onNodeWithTag("med.courses.advanced").performScrollTo().performClick()
         waitForTag("med.courses.start")
+        settle()
         onNodeWithTag("related.row.medication").performScrollTo()
     }
 
@@ -227,6 +224,16 @@ internal const val TIMEOUT = 30_000L
 internal fun ComposeContentTestRule.waitFor(condition: () -> Boolean) = waitUntil(TIMEOUT) {
     waitForIdle()
     condition()
+}
+
+/** The long press on "Take" of Naproxen and the other dose in its menu. An answer that moves the list takes the button from under the finger. */
+internal fun ComposeContentTestRule.openDeviatingDose() {
+    val other = hasText(localized("med.card.action.deviating_dose"))
+    settle()
+    onNode(hasContentDescription("${localized("med.dose.action.take")},", substring = true).and(hasClickAction()).and(hasAnyAncestor(hasTestTag("medications.card.nap"))))
+        .performScrollTo().performTouchInput { longClick() }
+    waitFor { onAllNodes(other).fetchSemanticsNodes().isNotEmpty() }
+    onAllNodes(other).onFirst().performClick()
 }
 
 internal fun ComposeContentTestRule.waitForTag(tag: String) = waitFor { onAllNodesWithTag(tag).fetchSemanticsNodes().isNotEmpty() }

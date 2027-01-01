@@ -247,10 +247,23 @@ class LabsStore(internal val repository: LabsRepository, private val undo: UndoC
         }
     }
 
-    suspend fun updateLab(id: String, patch: LabResultPatch): Boolean = write(onQueued = { labs = labs.map { if (it.id == id) it.applying(patch) else it } }) {
-        repository.updateLab(id, patch)
-        it.requireCurrent()
-        load()
+    /** A marker that took another unit meanwhile is read again with its readings, so the form can show the value under the new one. */
+    suspend fun updateLab(id: String, patch: LabResultPatch): Boolean {
+        var unitMoved = false
+        val saved = write(
+            onQueued = { labs = labs.map { if (it.id == id) it.applying(patch) else it } },
+            onFailure = { unitMoved = LabsRefusal.isMarkerUnitMoved(it) },
+        ) {
+            repository.updateLab(id, patch)
+            it.requireCurrent()
+            load()
+        }
+        if (unitMoved) {
+            val said = lastError
+            load()
+            lastError = said
+        }
+        return saved
     }
 
     /**
@@ -492,12 +505,12 @@ class LabsStore(internal val repository: LabsRepository, private val undo: UndoC
     // MARK: - Further units, read afresh
 
     /** Applied to what the server holds right now, so a unit added elsewhere meanwhile stays. */
-    suspend fun setUnits(edited: List<BiomarkerUnitFactor>, editedFrom: List<BiomarkerUnitFactor>, `for`: String): Boolean {
+    suspend fun setUnits(edited: List<BiomarkerUnitFactor>, editedFrom: List<BiomarkerUnitFactor>, `for`: String, into: String? = null): Boolean {
         val sessionLease = captureAuthenticatedSessionLease() ?: return false
         val fresh = tryOrNull { repository.biomarker(id = `for`) }?.units
         val units = if (fresh == null) edited else BiomarkerUnitFactor.applying(edited, from = editedFrom, onto = fresh)
         if (!sessionLease.isCurrent()) return false
-        return setUnits(units, `for` = `for`)
+        return setUnits(units, `for` = `for`, into = into)
     }
 
     companion object {

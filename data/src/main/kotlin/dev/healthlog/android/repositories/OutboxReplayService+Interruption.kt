@@ -54,7 +54,7 @@ internal suspend fun OutboxReplayService.holdingDependents(op: OutboxQueue.Opera
 
 internal fun OutboxReplayService.Companion.unconfirmedSince(lastError: String?): Instant? {
     if (lastError?.startsWith(unconfirmedPrefix) != true) return null
-    return lastError.removePrefix(unconfirmedPrefix).toDoubleOrNull()?.let { Instant.ofEpochSecond(it.toLong()) }
+    return lastError.removePrefix(unconfirmedPrefix).substringBefore(' ').toDoubleOrNull()?.let { Instant.ofEpochSecond(it.toLong()) }
 }
 
 /** The server may have it and has forgotten its key. */

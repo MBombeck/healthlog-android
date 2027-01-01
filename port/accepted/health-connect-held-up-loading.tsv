@@ -9,6 +9,7 @@
 32 336 338 48	id=settings.applehealth.history.syncAll role=button label=Sync everything now actionable=True
 32 432 338 18	role=staticText label=Health Connect data types heading=True
 32 482 338 20	id=settings.integrations.appleHealth.dataTypes.loading role=other
+191 482 20 20	role=progressIndicator
 32 558 338 18	role=staticText label=Transparency & diagnostics heading=True
 32 601 338 44	id=settings.integrations.healthAccessRow role=button label=Show Health Connect access actionable=True
 32 29 217 18	text=Health Connect lines=1
@@ -33,6 +34,7 @@
 32 619 338 77	id=settings.applehealth.history.syncAll role=button label=Alles jetzt synchronisieren actionable=True
 32 744 338 68	role=staticText label=Health-Connect-Datentypen heading=True
 32 845 338 20	id=settings.integrations.appleHealth.dataTypes.loading role=other
+191 845 20 20	role=progressIndicator
 32 921 297 32	role=staticText label=Transparenz & Diagnose heading=True
 32 978 338 68	id=settings.integrations.healthAccessRow role=button label=Health-Connect-Zugriff anzeigen actionable=True
 32 28 191 32	text=Health Connect lines=1
@@ -60,6 +62,7 @@
 32 336 338 48	id=settings.applehealth.history.syncAll role=button label=Alles jetzt synchronisieren actionable=True
 32 432 338 18	role=staticText label=Health-Connect-Datentypen heading=True
 32 482 338 20	id=settings.integrations.appleHealth.dataTypes.loading role=other
+191 482 20 20	role=progressIndicator
 32 558 338 18	role=staticText label=Transparenz & Diagnose heading=True
 32 601 338 44	id=settings.integrations.healthAccessRow role=button label=Health-Connect-Zugriff anzeigen actionable=True
 32 29 216 18	text=Health Connect lines=1
@@ -84,6 +87,7 @@
 32 340 338 48	id=settings.applehealth.history.syncAll role=button label=지금 모두 동기화 actionable=True
 32 436 338 22	role=staticText label=Health Connect 데이터 유형 heading=True
 32 490 338 20	id=settings.integrations.appleHealth.dataTypes.loading role=other
+191 490 20 20	role=progressIndicator
 32 566 338 22	role=staticText label=투명성 및 진단 heading=True
 32 612 338 44	id=settings.integrations.healthAccessRow role=button label=Health Connect 접근 권한 보기 actionable=True
 32 31 247 18	text=Health Connect lines=1

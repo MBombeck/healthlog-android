@@ -1,12 +1,16 @@
 # englishDark
 20 818 362 14	id=sync.firstLogin.banner role=staticText label=Updating… 12 to go
+20 818 14 14	role=progressIndicator
 42 818 340 14	text=Updating… 12 to go lines=1
 # germanLargestFont
 20 803 362 29	id=sync.firstLogin.banner role=staticText label=Wird aktualisiert… 12 ausstehend
+20 811 14 14	role=progressIndicator
 42 803 340 29	text=Wird aktualisiert… 12 ausstehend lines=1
 # germanLight
 20 818 362 14	id=sync.firstLogin.banner role=staticText label=Wird aktualisiert… 12 ausstehend
+20 818 14 14	role=progressIndicator
 42 818 340 14	text=Wird aktualisiert… 12 ausstehend lines=1
 # koreanLight
 20 814 362 18	id=sync.firstLogin.banner role=staticText label=업데이트 중… 12개 남음
+20 816 14 14	role=progressIndicator
 42 814 340 18	text=업데이트 중… 12개 남음 lines=1

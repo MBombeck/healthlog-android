@@ -19,6 +19,9 @@ object LabsRefusal {
     /** A reading for a marker without a unit that already holds numbers: first the unit of the marker, then the reading. */
     const val unitUnset = "labs.unit.unset"
 
+    /** The marker took another unit since the reading was opened. Nothing was written. */
+    const val unitMoved = "biomarkers.unit.moved"
+
     /** Further units need a unit of the marker to point into. */
     const val unitsMarkerUnitUnset = "biomarkers.units.marker_unit_unset"
     const val unitsSameAsMarker = "biomarkers.units.same_as_marker_unit"
@@ -37,6 +40,7 @@ object LabsRefusal {
             mergeInvalid -> localized("labs.refusal.mergeInvalid")
             unitLocked -> localized("labs.refusal.unitLocked")
             unitUnset -> localized("labs.refusal.unitUnset")
+            unitMoved -> localized("labs.refusal.unitMoved")
             else -> unitsSentence(`for` = error)
         }
         else -> null
@@ -71,6 +75,8 @@ object LabsRefusal {
         "unknown_biomarker" -> localized("labs.refusal.merged")
         else -> null
     }
+
+    fun isMarkerUnitMoved(error: Throwable): Boolean = (error as? HLError.Server)?.code == unitMoved
 
     fun isMarkerUnitUnset(error: Throwable): Boolean = (error as? HLError.Server)?.code == unitUnset
 

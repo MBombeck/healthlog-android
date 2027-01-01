@@ -4,14 +4,19 @@ import android.content.Context
 import android.content.pm.PackageManager
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.key
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.runtime.snapshots.SnapshotStateList
 import androidx.compose.runtime.toMutableStateList
+import androidx.compose.ui.graphics.toPixelMap
+import androidx.compose.ui.semantics.SemanticsActions
 import androidx.compose.ui.semantics.SemanticsProperties
+import androidx.compose.ui.semantics.getOrNull
 import androidx.compose.ui.test.ComposeTimeoutException
 import androidx.compose.ui.test.SemanticsMatcher
+import androidx.compose.ui.test.captureToImage
 import androidx.compose.ui.test.hasAnyAncestor
 import androidx.compose.ui.test.hasClickAction
 import androidx.compose.ui.test.hasContentDescription
@@ -28,6 +33,7 @@ import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performScrollTo
 import androidx.compose.ui.test.performScrollToNode
+import androidx.compose.ui.test.performSemanticsAction
 import androidx.compose.ui.test.performTextInput
 import androidx.compose.ui.test.performTextReplacement
 import androidx.compose.ui.test.performTouchInput
@@ -72,11 +78,13 @@ import dev.healthlog.android.util.Task
 import dev.healthlog.android.util.hlJson
 import dev.healthlog.android.util.localized
 import java.util.concurrent.CountDownLatch
+import kotlin.math.abs
 import kotlinx.coroutines.runBlocking
 import okio.ByteString.Companion.encodeUtf8
 import org.junit.After
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue
+import org.junit.Assume.assumeTrue
 import org.junit.Before
 import org.junit.Test
 import org.robolectric.Shadows.shadowOf
@@ -237,6 +245,61 @@ class RecordsCapture(private val variant: CaptureVariant) : ScreenCapture(varian
     @Test fun markerWithOneValue() {
         val world = world().loaded()
         page("lab-marker-single", LabMarkerRoute("name:inr", "INR", null, world.lab("i1")), world, "biomarker.detail.latestValues")
+    }
+
+    /** A number nobody can place: it is listed and no figure, chart or bar takes it. */
+    @Test fun markerWithAnUnstatedUnit() {
+        val world = world { hasUnstatedUnit = true }.loaded()
+        page("lab-marker-unstated-unit", LabMarkerRoute("ldl", "LDL-Cholesterin", "ldl", world.lab("l0")), world, "biomarker.detail.latestValues") {
+            val number = Regex("^5[.,]1$")
+            fun shown(text: Regex) = onAllNodes(SemanticsMatcher("$text") { node -> node.config.getOrNull(SemanticsProperties.Text).orEmpty().any { text.matches(it.text) } }, useUnmergedTree = true)
+                .fetchSemanticsNodes().size
+            assertEquals("large at the top and not as the least", 1, shown(number))
+            assertEquals("in the list, with what it lacks", 1, shown(Regex("^5[.,]1 ${Regex.escape(localized("labs.unit.missing"))}$")))
+        }
+    }
+
+    /** The same marker with and without such a number: what is drawn and worked out stays the same. */
+    @Test fun aNumberWithoutAUnitChangesNoChartAndNoFigure() {
+        assumeTrue(variant == CaptureVariant.englishDark)
+        val stated = world().loaded()
+        val unstated = world { hasUnstatedUnit = true }.loaded()
+        var shown by mutableStateOf(stated to "l1")
+        drive({
+            key(shown) { NavigationStack(path, root = { Destination(LabMarkerRoute("ldl", "LDL-Cholesterin", "ldl", shown.first.lab(shown.second)), shown.first.container) }) {} }
+        }) {
+            fun said(what: Regex): List<String> = onAllNodes(SemanticsMatcher("$what") { node -> node.config.getOrNull(SemanticsProperties.ContentDescription).orEmpty().any(what::containsMatchIn) })
+                .fetchSemanticsNodes().flatMap { it.config[SemanticsProperties.ContentDescription] }
+            fun page(): Pair<List<String>, IntArray> {
+                waitFor("chart.card")
+                settle()
+                val figures = said(Regex("^(Min|Mean|Max|Median) "))
+                // Away from the bar that floats over the lower edge, and to the same height on both pages.
+                val above = onNodeWithTag("chart.card").fetchSemanticsNode().boundsInRoot.top - 400
+                onAllNodes(SemanticsMatcher.keyIsDefined(SemanticsActions.ScrollBy)).onFirst().performSemanticsAction(SemanticsActions.ScrollBy) { it(0f, above) }
+                settle()
+                assertEquals(400f, onNodeWithTag("chart.card").fetchSemanticsNode().boundsInRoot.top, 1f)
+                return figures to onNodeWithTag("chart.card").captureToImage().toPixelMap().buffer
+            }
+            val (figures, chart) = page()
+            assertEquals("$figures", 4, figures.size)
+            runOnUiThread { shown = unstated to "l0" }
+            waitUntil(TIMEOUT) { said(Regex("^5[.,]1, ${Regex.escape(localized("labs.unit.missing"))}")).isNotEmpty() }
+            val (figuresBeside, chartBeside) = page()
+            assertEquals(figures, figuresBeside)
+            assertEquals(chart.size, chartBeside.size)
+            // The ground below the card runs by a shade.
+            fun Int.channels() = listOf(this shr 16 and 0xFF, this shr 8 and 0xFF, this and 0xFF)
+            val drawn = chart.indices.count { at -> chart[at].channels().zip(chartBeside[at].channels()).any { (one, other) -> abs(one - other) > 8 } }
+            assertEquals("pixels of the chart that changed", 0, drawn)
+            assertEquals("the unit of the marker is not put behind it", emptyList<String>(), said(Regex("5[.,]1 ?mg/dl")))
+        }
+    }
+
+    @Test fun labsWithAnUnstatedUnit() {
+        page("labs-unstated-unit", MoreRoute.labs, world { hasUnstatedUnit = true }, "labs.byType.item") {
+            onNode(hasContentDescription(localized("labs.unit.missing"), substring = true)).assertExists()
+        }
     }
 
     /** Down the way a person goes: from the list to the marker, to all of its values, to one of them. */
@@ -429,7 +492,7 @@ class RecordsCapture(private val variant: CaptureVariant) : ScreenCapture(varian
     @Test fun scanRunning() {
         val world = consented()
         val state = LabScanState(world.container).apply { scan.beginServerRead() }
-        sheet("lab-scan-running", "labs.ocr.cancel") { LabScanSheet(world.container, state) }
+        sheet("lab-scan-loading", "labs.ocr.cancel") { LabScanSheet(world.container, state) }
     }
 
     private fun review(world: RecordsWorld, report: String = world.scanned): LabScanState =

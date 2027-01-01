@@ -289,7 +289,7 @@ class DocumentsCapture(variant: CaptureVariant) : FiledRecordsCapture(variant) {
         val world = vault(assist = true) {
             instead["$DOCUMENTS/d5/suggest"] = 200 to """{"suggestions":{"title":"Blutbild November","kind":"LAB_RESULT","documentDate":"2026-11-17"}}"""
         }.withoutSummary().readsDocuments()
-        page("document-suggestion", DocumentRoute(world.document("d5")), world, "documents.assist.section") {
+        page("document-suggestion-loading", DocumentRoute(world.document("d5")), world, "documents.assist.section") {
             waitFor("documents.detail.preview.pdf")
             show("documents.assist.suggest")
             tap("documents.assist.suggest")
@@ -299,7 +299,7 @@ class DocumentsCapture(variant: CaptureVariant) : FiledRecordsCapture(variant) {
 
     @Test fun printedText() {
         val world = vault(assist = true) { instead["$DOCUMENTS/d5/summary"] = 200 to """{"text":"LDL-Cholesterin 131 mg/dl. TSH 1,2 mIU/l."}""" }.withoutSummary().readsDocuments()
-        page("document-text", DocumentRoute(world.document("d5")), world, "documents.assist.section") {
+        page("document-text-loading", DocumentRoute(world.document("d5")), world, "documents.assist.section") {
             waitFor("documents.detail.preview.pdf")
             show("documents.summary.showText")
             tap("documents.summary.showText")

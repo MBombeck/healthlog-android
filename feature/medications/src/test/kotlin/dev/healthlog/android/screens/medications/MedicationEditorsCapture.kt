@@ -8,7 +8,6 @@ import androidx.compose.ui.test.onFirst
 import androidx.compose.ui.test.onLast
 import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.performClick
-import androidx.compose.ui.test.performScrollTo
 import dev.healthlog.android.designsystem.HLLayout
 import dev.healthlog.android.designsystem.HLSheetScaffold
 import dev.healthlog.android.designsystem.Sheet
@@ -23,6 +22,8 @@ import dev.healthlog.android.stores.MedicationDetailRoute
 import dev.healthlog.android.stores.injectionSitePrefsStore
 import dev.healthlog.android.testing.capture.CaptureVariant
 import dev.healthlog.android.testing.capture.ScreenCapture
+import dev.healthlog.android.testing.capture.scrollTo
+import dev.healthlog.android.testing.capture.settle
 import org.junit.After
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue
@@ -50,13 +51,14 @@ class MedicationEditorsCapture(variant: CaptureVariant) : ScreenCapture(variant)
 
     private fun ComposeContentTestRule.tap(tag: String) {
         waitForTag(tag)
-        onAllNodesWithTag(tag).onLast().performScrollTo().performClick()
+        scrollTo(onAllNodesWithTag(tag).onLast())
+        onAllNodesWithTag(tag).onLast().performClick()
         waitForIdle()
     }
 
     private fun ComposeContentTestRule.show(tag: String) {
         waitForTag(tag)
-        onAllNodesWithTag(tag, useUnmergedTree = true).onFirst().performScrollTo()
+        scrollTo(onAllNodesWithTag(tag, useUnmergedTree = true).onFirst())
         waitForIdle()
     }
 

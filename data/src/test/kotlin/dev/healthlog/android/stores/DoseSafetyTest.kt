@@ -1481,14 +1481,16 @@ class DoseSafetyTest {
     fun `a tap is on the disk before anything else, and goes out once after the app has ended`() = onMain {
         val asks = { it: RecordedRequest -> it.method == "GET" && it.url.encodedPath == "/api/medications/med-1/intake" }
         val sends = { it: RecordedRequest -> it.method == "POST" }
-        val old = mapOf("before the first answer" to { End(before = { true }) }, "before the look" to { End(before = asks) }, "during the look" to { End(after = asks) }, "before the send" to { End(before = sends) }, "without the answer" to { End(after = sends) })
+        // The look and the send are all a tap asks of the server. The page may still ask for the figures of its cards.
+        val ofTheTap = { it: RecordedRequest -> asks(it) || it.method != "GET" }
+        val old = mapOf("before the first answer" to { End(before = ofTheTap) }, "before the look" to { End(before = asks) }, "during the look" to { End(after = asks) }, "before the send" to { End(before = sends) }, "without the answer" to { End(after = sends) })
         for ((features, ends) in listOf(emptySet<String>() to old, DoseServer.ALL to old - "before the look" - "during the look")) for (name in tapped) for ((moment, make) in ends) {
             val what = "$name, $moment, server of today ${features.isNotEmpty()}"
             now = start
             begin(features = features)
             times = listOf("08:00", "12:00", "20:00")
             val phone = Phone().open()
-            // The page goes on asking for the figures of its cards. None of that is the tap.
+            // What the page still asks for is none of the tap.
             phone.settle()
             // The list on the page is old.
             now = now.plusSeconds(600)

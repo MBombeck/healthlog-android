@@ -20,8 +20,8 @@
 32 741 338 33	role=staticText label=Recorded seizures, likely an undercount, especially for seizures from sleep.
 16 799 370 15	role=staticText label=Recorded seizures heading=True
 32 830 338 44	id=seizures.list.row role=button label=Rescue actionable=True actions=['Delete', 'Edit details']
-32 890 338 44	id=seizures.list.row role=button label=Suspected actionable=True actions=['Delete', 'Edit details']
-16 958 370 44	id=seizures.list.loadOlder role=button label=Load more actionable=True
+32 890 338 54	id=seizures.list.row role=button label=Suspected actionable=True actions=['Delete', 'Edit details']
+16 968 370 44	id=seizures.list.loadOlder role=button label=Load more actionable=True
 149 74 105 20	role=staticText label=Seizure diary heading=True
 16 62 44 44	id=BackButton role=button label=Back actionable=True
 298 62 44 44	id=seizures.toolbar.more role=button label=More actionable=True
@@ -51,10 +51,10 @@
 70 835 52 18	text=Starren lines=1
 70 855 176 14	text=Nov 29, 2026 at 11:00 AM, 6:07 lines=1
 327 845 43 14	text=Rescue lines=1
-70 895 206 18	text=Seizure, unknown whether focal or generalized lines=1
-70 915 139 14	text=Nov 13, 2026, 3 seizures lines=1
-308 905 62 14	text=Suspected lines=1
-163 971 76 18	text=Load more lines=1
+70 890 206 38	text=Seizure, unknown whether focal or generalized lines=2
+70 930 139 14	text=Nov 13, 2026, 3 seizures lines=1
+308 910 62 14	text=Suspected lines=1
+163 981 76 18	text=Load more lines=1
 149 74 105 20	text=Seizure diary lines=1
 # germanLargestFont
 0 0 402 874	id=seizures.screen role=other
@@ -136,8 +136,8 @@
 32 741 338 33	role=staticText label=Erfasste Anfälle, wahrscheinlich zu wenige, insbesondere bei Anfällen aus dem Schlaf.
 16 799 370 15	role=staticText label=Erfasste Anfälle heading=True
 32 830 338 44	id=seizures.list.row role=button label=Notfallmed. actionable=True actions=['Löschen', 'Details bearbeiten']
-32 890 338 44	id=seizures.list.row role=button label=Verdacht actionable=True actions=['Löschen', 'Details bearbeiten']
-16 958 370 44	id=seizures.list.loadOlder role=button label=Mehr laden actionable=True
+32 890 338 54	id=seizures.list.row role=button label=Verdacht actionable=True actions=['Löschen', 'Details bearbeiten']
+16 968 370 44	id=seizures.list.loadOlder role=button label=Mehr laden actionable=True
 139 74 124 20	role=staticText label=Anfallskalender heading=True
 16 62 44 44	id=BackButton role=button label=Zurück actionable=True
 298 62 44 44	id=seizures.toolbar.more role=button label=Mehr actionable=True
@@ -167,10 +167,10 @@
 70 835 52 18	text=Starren lines=1
 70 855 146 14	text=29. Nov. 2026, 11:00, 6:07 lines=1
 303 845 67 14	text=Notfallmed. lines=1
-70 895 216 18	text=Anfall, unklar ob fokal oder generalisiert lines=1
-70 915 134 14	text=13. Nov. 2026, 3 Anfälle lines=1
-318 905 52 14	text=Verdacht lines=1
-161 971 81 18	text=Mehr laden lines=1
+70 890 216 38	text=Anfall, unklar ob fokal oder generalisiert lines=2
+70 930 134 14	text=13. Nov. 2026, 3 Anfälle lines=1
+318 910 52 14	text=Verdacht lines=1
+161 981 81 18	text=Mehr laden lines=1
 139 74 124 20	text=Anfallskalender lines=1
 # koreanLight
 0 0 402 874	id=seizures.screen role=other

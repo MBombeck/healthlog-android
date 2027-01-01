@@ -20,8 +20,8 @@
 32 984 338 33	role=staticText label=Recorded seizures, likely an undercount, especially for seizures from sleep.
 16 1042 370 15	role=staticText label=Recorded seizures heading=True
 32 1073 338 44	id=seizures.list.row role=button label=Rescue actionable=True actions=['Delete', 'Edit details']
-32 1133 338 44	id=seizures.list.row role=button label=Suspected actionable=True actions=['Delete', 'Edit details']
-16 1201 370 44	id=seizures.list.loadOlder role=button label=Load more actionable=True
+32 1133 338 54	id=seizures.list.row role=button label=Suspected actionable=True actions=['Delete', 'Edit details']
+16 1211 370 44	id=seizures.list.loadOlder role=button label=Load more actionable=True
 149 74 105 20	role=staticText label=Seizure diary heading=True
 16 62 44 44	id=BackButton role=button label=Back actionable=True
 298 62 44 44	id=seizures.toolbar.more role=button label=More actionable=True
@@ -79,7 +79,7 @@
 216 1361 57 32	role=button label=Burn actionable=True
 281 1361 81 32	role=button label=Fracture actionable=True
 32 1401 62 32	role=button label=Other actionable=True
-32 1478 115 18	role=staticText label=Emergency care
+32 1479 115 18	role=staticText label=Emergency care
 312 1477 58 20	role=button label=Emergency care value=None actionable=True
 16 1541 370 15	role=staticText label=Suspected triggers heading=True
 32 1573 111 32	role=button label=Missed dose actionable=True
@@ -125,10 +125,10 @@
 70 1078 52 18	text=Starren lines=1
 70 1098 176 14	text=Nov 29, 2026 at 11:00 AM, 6:07 lines=1
 327 1088 43 14	text=Rescue lines=1
-70 1138 206 18	text=Seizure, unknown whether focal or generalized lines=1
-70 1158 139 14	text=Nov 13, 2026, 3 seizures lines=1
-308 1148 62 14	text=Suspected lines=1
-163 1214 76 18	text=Load more lines=1
+70 1133 206 38	text=Seizure, unknown whether focal or generalized lines=2
+70 1173 139 14	text=Nov 13, 2026, 3 seizures lines=1
+308 1153 62 14	text=Suspected lines=1
+163 1224 76 18	text=Load more lines=1
 149 74 105 20	text=Seizure diary lines=1
 32 165 89 18	text=Seizure type lines=1
 297 164 57 20	text=Starren lines=1
@@ -182,7 +182,7 @@
 228 1368 33 18	text=Burn lines=1
 293 1368 57 18	text=Fracture lines=1
 44 1408 38 18	text=Other lines=1
-32 1478 115 18	text=Emergency care lines=1
+32 1479 115 18	text=Emergency care lines=1
 312 1477 42 20	text=None lines=1
 16 1541 370 15	text=Suspected triggers lines=1
 44 1580 87 18	text=Missed dose lines=1
@@ -428,8 +428,8 @@
 32 1018 338 33	role=staticText label=Erfasste Anfälle, wahrscheinlich zu wenige, insbesondere bei Anfällen aus dem Schlaf.
 16 1076 370 15	role=staticText label=Erfasste Anfälle heading=True
 32 1107 338 44	id=seizures.list.row role=button label=Notfallmed. actionable=True actions=['Löschen', 'Details bearbeiten']
-32 1167 338 44	id=seizures.list.row role=button label=Verdacht actionable=True actions=['Löschen', 'Details bearbeiten']
-16 1235 370 44	id=seizures.list.loadOlder role=button label=Mehr laden actionable=True
+32 1167 338 54	id=seizures.list.row role=button label=Verdacht actionable=True actions=['Löschen', 'Details bearbeiten']
+16 1245 370 44	id=seizures.list.loadOlder role=button label=Mehr laden actionable=True
 139 74 124 20	role=staticText label=Anfallskalender heading=True
 16 62 44 44	id=BackButton role=button label=Zurück actionable=True
 298 62 44 44	id=seizures.toolbar.more role=button label=Mehr actionable=True
@@ -440,8 +440,8 @@
 32 225 49 18	role=staticText label=Beginn
 171 217 132 34	role=button label=30. Nov. 2026 actionable=True
 308 217 62 34	role=button label=10:41 actionable=True
-32 285 184 18	role=staticText label=Wie sicher ist die Startzeit
-232 284 138 20	role=button label=Wie sicher ist die Startzeit value=Ungefähr um diese Zeit actionable=True
+32 275 184 18	role=staticText label=Wie sicher ist die Startzeit
+32 293 195 20	role=button label=Wie sicher ist die Startzeit value=Ungefähr um diese Zeit actionable=True
 32 332 290 15	role=staticText label=Nur der Beginn ist nötig. Ergänze, was du weißt.
 16 371 370 15	role=staticText label=Dauer heading=True
 32 414 155 20	id=seizures.sheet.minutes role=textField label=Minuten actionable=True
@@ -487,7 +487,7 @@
 32 1499 113 32	role=button label=Verbrennung actionable=True
 153 1499 125 32	role=button label=Knochenbruch actionable=True
 32 1539 92 32	role=button label=Sonstiges actionable=True
-32 1616 126 18	role=staticText label=Notfallversorgung
+32 1617 126 18	role=staticText label=Notfallversorgung
 311 1615 59 20	role=button label=Notfallversorgung value=Keine actionable=True
 16 1679 370 15	role=staticText label=Vermutete Auslöser heading=True
 32 1711 176 32	role=button label=Vergessene Einnahme actionable=True
@@ -501,8 +501,8 @@
 32 1831 92 32	role=button label=Sonstiges actionable=True
 132 1831 141 32	role=button label=Keiner erkennbar actionable=True
 32 1879 338 33	role=staticText label=Deine eigene Vermutung, im Bericht als vermutet gekennzeichnet.
-32 1949 220 18	role=staticText label=Hat jemand den Anfall gesehen
-268 1948 102 20	role=button label=Hat jemand den Anfall gesehen value=Nicht erfasst actionable=True
+32 1939 220 18	role=staticText label=Hat jemand den Anfall gesehen
+32 1957 114 20	role=button label=Hat jemand den Anfall gesehen value=Nicht erfasst actionable=True
 16 2012 370 15	role=staticText label=Notiz heading=True
 32 2044 338 42	id=seizures.sheet.note role=textField label=Notiz actionable=True
 141 90 120 20	role=staticText label=Anfall erfassen heading=True
@@ -533,18 +533,18 @@
 70 1112 52 18	text=Starren lines=1
 70 1132 146 14	text=29. Nov. 2026, 11:00, 6:07 lines=1
 303 1122 67 14	text=Notfallmed. lines=1
-70 1172 216 18	text=Anfall, unklar ob fokal oder generalisiert lines=1
-70 1192 134 14	text=13. Nov. 2026, 3 Anfälle lines=1
-318 1182 52 14	text=Verdacht lines=1
-161 1248 81 18	text=Mehr laden lines=1
+70 1167 216 38	text=Anfall, unklar ob fokal oder generalisiert lines=2
+70 1207 134 14	text=13. Nov. 2026, 3 Anfälle lines=1
+318 1187 52 14	text=Verdacht lines=1
+161 1258 81 18	text=Mehr laden lines=1
 139 74 124 20	text=Anfallskalender lines=1
 32 165 68 18	text=Anfallsart lines=1
 297 164 57 20	text=Starren lines=1
 32 225 49 18	text=Beginn lines=1
 183 224 108 20	text=30. Nov. 2026 lines=1
 320 224 38 20	text=10:41 lines=1
-32 285 184 18	text=Wie sicher ist die Startzeit lines=1
-232 284 121 20	text=Ungefähr um diese Zeit lines=1
+32 275 184 18	text=Wie sicher ist die Startzeit lines=1
+32 293 178 20	text=Ungefähr um diese Zeit lines=1
 32 332 290 15	text=Nur der Beginn ist nötig. Ergänze, was du weißt. lines=1
 16 371 370 15	text=Dauer lines=1
 32 414 155 20	lines=1
@@ -590,7 +590,7 @@
 44 1506 89 18	text=Verbrennung lines=1
 165 1506 101 18	text=Knochenbruch lines=1
 44 1546 68 18	text=Sonstiges lines=1
-32 1616 126 18	text=Notfallversorgung lines=1
+32 1617 126 18	text=Notfallversorgung lines=1
 311 1615 43 20	text=Keine lines=1
 16 1679 370 15	text=Vermutete Auslöser lines=1
 44 1718 152 18	text=Vergessene Einnahme lines=1
@@ -604,8 +604,8 @@
 44 1838 68 18	text=Sonstiges lines=1
 144 1838 117 18	text=Keiner erkennbar lines=1
 32 1879 338 33	text=Deine eigene Vermutung, im Bericht als vermutet gekennzeichnet. lines=2
-32 1949 220 18	text=Hat jemand den Anfall gesehen lines=1
-268 1948 86 20	text=Nicht erfasst lines=1
+32 1939 220 18	text=Hat jemand den Anfall gesehen lines=1
+32 1957 97 20	text=Nicht erfasst lines=1
 16 2012 370 15	text=Notiz lines=1
 32 2044 338 42	lines=1
 32 2055 338 20	text=Notiz lines=1
@@ -705,7 +705,7 @@
 32 1640 52 32	role=button label=기타 actionable=True
 92 1640 83 32	role=button label=찾지 못함 actionable=True
 32 1688 333 19	role=staticText label=본인이 짐작한 내용이며, 리포트에는 의심 요인으로 표시돼요.
-32 1742 87 22	role=staticText label=누군가 봤나요
+32 1743 87 22	role=staticText label=누군가 봤나요
 287 1741 83 25	role=button label=누군가 봤나요 value=기록 없음 actionable=True
 16 1807 370 19	role=staticText label=메모 heading=True
 32 1843 338 42	id=seizures.sheet.note role=textField label=메모 actionable=True
@@ -808,7 +808,7 @@
 44 1645 28 22	text=기타 lines=1
 104 1645 59 22	text=찾지 못함 lines=1
 32 1688 333 19	text=본인이 짐작한 내용이며, 리포트에는 의심 요인으로 표시돼요. lines=1
-32 1742 87 22	text=누군가 봤나요 lines=1
+32 1743 87 22	text=누군가 봤나요 lines=1
 287 1741 67 25	text=기록 없음 lines=1
 16 1807 370 19	text=메모 lines=1
 32 1843 338 42	lines=1

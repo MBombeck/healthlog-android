@@ -51,24 +51,24 @@
 16 331 370 30	role=staticText label=Einnahme-Erfassung heading=True
 32 376 338 44	id=med.edit.trackIntake role=switch label=Einnahmen erfassen value=1 actionable=True
 16 452 370 30	role=staticText label=Zeitplan heading=True
-32 504 85 32	role=staticText label=Wie oft
-133 503 237 35	role=button label=Wie oft value=Alle paar Monate an einem Tag actionable=True
-32 564 115 32	role=staticText label=Intervall
-155 564 112 32	role=staticText label=3 Monate
-276 564 47 32	role=button label=Verringern actionable=True
-323 564 47 32	role=button label=Erhöhen actionable=True
-32 624 210 32	role=staticText label=Tag im Monat
-250 624 17 32	role=staticText label=1
-276 624 47 32	role=button label=Verringern actionable=True
-323 624 47 32	role=button label=Erhöhen actionable=True
-16 694 370 30	role=staticText label=Erinnerungszeiten heading=True
-32 740 100 43	role=button label=Zeit 1 value=08:00 actionable=True
-32 800 338 83	role=button label=Zeit hinzufügen actionable=True
-16 915 370 30	role=staticText label=Behandlungszeitraum heading=True
-32 960 136 32	role=staticText label=Beginnt am
-32 997 200 43	role=button label=30. Nov. 2026 actionable=True
-32 1061 338 32	role=switch label=Kein Enddatum value=1 actionable=True
-16 1123 370 44	id=med.add.advanced role=button label=Erweitert value=Eingeklappt actionable=True
+32 498 85 32	role=staticText label=Wie oft
+32 530 338 72	role=button label=Wie oft value=Alle paar Monate an einem Tag actionable=True
+32 624 115 32	role=staticText label=Intervall
+155 624 112 32	role=staticText label=3 Monate
+276 625 47 32	role=button label=Verringern actionable=True
+323 625 47 32	role=button label=Erhöhen actionable=True
+32 684 210 32	role=staticText label=Tag im Monat
+250 684 17 32	role=staticText label=1
+276 685 47 32	role=button label=Verringern actionable=True
+323 685 47 32	role=button label=Erhöhen actionable=True
+16 755 370 30	role=staticText label=Erinnerungszeiten heading=True
+32 801 100 43	role=button label=Zeit 1 value=08:00 actionable=True
+32 860 338 83	role=button label=Zeit hinzufügen actionable=True
+16 975 370 30	role=staticText label=Behandlungszeitraum heading=True
+32 1021 136 32	role=staticText label=Beginnt am
+32 1057 200 43	role=button label=30. Nov. 2026 actionable=True
+32 1122 338 32	role=switch label=Kein Enddatum value=1 actionable=True
+16 1184 370 44	id=med.add.advanced role=button label=Erweitert value=Eingeklappt actionable=True
 138 87 126 27	role=staticText label=Medikament heading=True
 16 78 44 44	id=hl.sheet.close role=button label=Abbrechen actionable=True
 342 78 44 44	id=hl.sheet.confirm role=button label=Hinzufügen actionable=True
@@ -77,20 +77,20 @@
 16 331 370 30	text=Einnahme-Erfassung lines=1
 32 382 243 32	text=Einnahmen erfassen lines=1
 16 452 370 30	text=Zeitplan lines=1
-32 504 85 32	text=Wie oft lines=1
-133 503 209 35	text=Alle paar Monate an einem Tag lines=1
-32 564 115 32	text=Intervall lines=1
-155 564 112 32	text=3 Monate lines=1
-32 624 210 32	text=Tag im Monat lines=1
-250 624 17 32	text=1 lines=1
-16 694 370 30	text=Erinnerungszeiten lines=1
-44 744 76 35	text=08:00 lines=1
-32 850 187 32	text=Zeit hinzufügen lines=1
-16 915 370 30	text=Behandlungszeitraum lines=1
-32 960 136 32	text=Beginnt am lines=1
-44 1001 176 35	text=30. Nov. 2026 lines=1
-32 1061 182 32	text=Kein Enddatum lines=1
-129 1129 112 32	text=Erweitert lines=1
+32 498 85 32	text=Wie oft lines=1
+32 530 310 72	text=Alle paar Monate an einem Tag lines=2
+32 624 115 32	text=Intervall lines=1
+155 624 112 32	text=3 Monate lines=1
+32 684 210 32	text=Tag im Monat lines=1
+250 684 17 32	text=1 lines=1
+16 755 370 30	text=Erinnerungszeiten lines=1
+44 805 76 35	text=08:00 lines=1
+32 911 187 32	text=Zeit hinzufügen lines=1
+16 975 370 30	text=Behandlungszeitraum lines=1
+32 1021 136 32	text=Beginnt am lines=1
+44 1061 176 35	text=30. Nov. 2026 lines=1
+32 1122 182 32	text=Kein Enddatum lines=1
+129 1190 112 32	text=Erweitert lines=1
 138 87 126 27	text=Medikament lines=1
 # germanLight
 32 172 338 20	role=textField label=z. B. Ozempic value=Ozempic actionable=True

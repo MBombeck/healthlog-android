@@ -95,7 +95,7 @@
 322 205 48 18	text=8.4 cm lines=1
 32 265 144 18	text=Ground contact time lines=1
 317 265 53 18	text=246 ms lines=1
-32 325 167 18	text=Ground contact balance lines=1
+32 315 167 38	text=Ground contact balance lines=2
 231 325 139 18	text=49.5 % L, 50.5 % R lines=1
 32 396 338 18	text=Heart-rate zones lines=1
 44 460 290 14	text=Z1 lines=1
@@ -389,7 +389,7 @@
 322 205 48 18	text=8,4 cm lines=1
 32 265 123 18	text=Bodenkontaktzeit lines=1
 317 265 53 18	text=246 ms lines=1
-32 325 167 18	text=Bodenkontaktzeit-Balance lines=1
+32 315 167 38	text=Bodenkontaktzeit-Balance lines=2
 231 325 139 18	text=49,5 % L, 50,5 % R lines=1
 32 396 338 18	text=Herzfrequenz-Zonen lines=1
 44 460 290 14	text=Z1 lines=1

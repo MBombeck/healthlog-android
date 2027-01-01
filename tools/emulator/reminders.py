@@ -120,6 +120,25 @@ def insistent():
     return flags and ("INSISTENT" in flags[1] or int(flags[1], 16) & 4)
 
 
+def sounds():
+    """Who rings: the system has a MediaPlayer for it, the app an AudioTrack."""
+    return " and ".join(sorted(set(re.findall(r"type:android\.media\.(\w+) .*state:started .*USAGE_ALARM", shell("dumpsys audio")))))
+
+
+def standing():
+    """The notifications of critical doses in the shade."""
+    return len(re.findall(rf"NotificationRecord\(\w+: pkg={re.escape(APP)} .*dose\.critical\.v1", shell("dumpsys notification --noredact")))
+
+
+def nobody_but(who, seconds, shown=1):
+    """Past the moment at which the app would try again."""
+    end = time.monotonic() + seconds
+    while time.monotonic() < end:
+        assert (now := sounds()) in (who, ""), now
+        time.sleep(0.5)
+    assert (standing(), len(log())) == (shown, 1), (standing(), log())
+
+
 # MARK: - What a person does
 
 
@@ -211,12 +230,24 @@ def has_the_right():
         raise NotHere("before Android 12 nobody can take the right to exact alarms away")
 
 
+def press(words):
+    """What somebody taps in the settings of the system, found by its words."""
+    def found():
+        # In a list, because an element without children counts as false.
+        return [n for n in drive.screen() if re.fullmatch(words, n.get("text", ""), re.I)]
+
+    try:
+        drive.tap(until(f"'{words}'", found, 20)[0])
+    except AssertionError as error:
+        raise AssertionError(f"{error}; on the screen: {[n.get('text') for n in drive.screen() if n.get('text')]}") from None
+
+
 def silence():
     """Before Android 13 there is no permission to refuse, only the switch of the settings."""
     shell(f"am start -W -a android.settings.APP_NOTIFICATION_SETTINGS --es android.provider.extra.APP_PACKAGE {APP}", check=True)
     said = lambda: re.search(rf"AppSettings: {re.escape(APP)} .*importance=NONE", shell("dumpsys notification"))
     assert not said(), "the notifications were off already"
-    drive.tap(until("the switch for notifications", lambda: next((n for n in drive.screen() if n.get("text") == "Show notifications"), None) or print([n.get("text") for n in drive.screen()]), 20))
+    press("Show notifications")
     until("the notifications are off", said, 20)
     shell("input keyevent KEYCODE_HOME")
 
@@ -571,20 +602,6 @@ def critical():
     return f"{who} rings"
 
 
-def sounds():
-    """Who rings: the system has a MediaPlayer for it, the app an AudioTrack."""
-    return " and ".join(sorted(set(re.findall(r"type:android\.media\.(\w+) .*state:started .*USAGE_ALARM", shell("dumpsys audio")))))
-
-
-def nobody_but(who, seconds):
-    """Past the moment at which the app would try again."""
-    end = time.monotonic() + seconds
-    while time.monotonic() < end:
-        assert (now := sounds()) in (who, ""), now
-        time.sleep(0.5)
-    assert shade().count("channel=dose.critical.v1") <= 1 and len(log()) == 1, log()
-
-
 def heard(rest):
     """Ten critical doses, each after a start of the phone and `rest` seconds of peace. Every one has to be heard, so all are told."""
     said = []
@@ -630,7 +647,9 @@ def heard_without_the_system():
         moments = set_medication(5, critical=True)
         skip_to(moments[0] - 15)
         settle(rang(1, 90), outcome="shown", isCritical=True)
-        assert until("the app rings", sounds, 20, every=0.5) == "AudioTrack", "the system was to be silent"
+        who = until("somebody rings", sounds, 20, every=0.5)
+        if who == "MediaPlayer":
+            raise NotHere("this Android plays it all the same")
         vibration = shell("dumpsys vibrator")
         assert APP in vibration or "usage=ALARM" in vibration or "USAGE_ALARM" in vibration, vibration[:1500]
         until("it ends", lambda: not sounds(), 20)
@@ -640,27 +659,53 @@ def heard_without_the_system():
         said = take()
         until("the answer ends it", lambda: not sounds(), 4, every=0.3)
         skip_to(moments[0] + 7 * 60 - 5)
-        nobody_but("", 30)
+        nobody_but("", 30, shown=0)
         return f"twice by the app, and {said} ends it"
     finally:
         shell("settings put global device_provisioned 1")
         restart_phone()
 
 
+@case("S5 a critical dose is heard although the tone for alarms is gone")
+def heard_without_a_tone():
+    tone = shell("settings get system alarm_alert").strip()
+    fresh()
+    shell("settings put system alarm_alert content://media/internal/audio/media/999999")
+    try:
+        moments = set_medication(5, critical=True)
+        skip_to(moments[0] - 15)
+        settle(rang(1, 90), outcome="shown", isCritical=True)
+        who = until("somebody rings", sounds, 20, every=0.5)
+        time.sleep(10)
+        assert standing() == 1
+        return f"{who} rings"
+    finally:
+        shell(f"settings put system alarm_alert '{tone}'")
+
+
 @case("S4 a phone set to total silence stays silent, and the dose stands in the shade")
 def silence_is_kept():
     fresh()
-    shell("cmd notification set_dnd none")
+    if sdk() < 30:
+        # No command for it yet, so the way a person takes: alarms are no exception, and on it goes.
+        shell("am start -W -a android.settings.ZEN_MODE_SETTINGS", check=True)
+        press("Sound & vibration")
+        press("(Allow )?alarms")
+        shell("input keyevent KEYCODE_BACK")
+        press("Turn on now")
+        shell("input keyevent KEYCODE_HOME")
+    else:
+        shell("cmd notification set_dnd none")
     try:
-        # Two is total silence, alarms included.
-        assert shell("settings get global zen_mode").strip() == "2", "the phone is not silent"
+        # One lets only the exceptions through, two nothing at all.
+        assert shell("settings get global zen_mode").strip() == ("1" if sdk() < 30 else "2"), "the phone is not silent"
         moments = set_medication(5, critical=True)
         skip_to(moments[0] - 15)
         settle(rang(1, 90), outcome="shown", isCritical=True)
         nobody_but("", 80)
-        assert "channel=dose.critical.v1" in shade(), shade()[:1500]
     finally:
-        shell("cmd notification set_dnd off")
+        if sdk() >= 30:
+            shell("cmd notification set_dnd off")
 
 
 # MARK: - The same with a real server

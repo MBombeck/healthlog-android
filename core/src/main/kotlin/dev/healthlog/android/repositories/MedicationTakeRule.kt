@@ -78,13 +78,14 @@ object DoseTakeRule {
 
     data class SingleRouteFields(val scheduledFor: Instant?, val forceSlotInstant: Instant?, val extraDose: Boolean)
 
-    /** What the single route is sent. A skip and a pin go out as they are; "extra" never travels with a slot. */
+    /** What the single route is sent. A skip and a pin go out as they are; "extra" never travels with a slot. [byNameAlone]: never turned into a pin, however far ahead. */
     fun singleRouteFields(
         scheduledFor: Instant?,
         forceSlotInstant: Instant?,
         takenAt: Instant?,
         skipped: Boolean,
         extraDose: Boolean,
+        byNameAlone: Boolean = false,
     ): SingleRouteFields {
         if (skipped) return SingleRouteFields(scheduledFor = scheduledFor, forceSlotInstant = null, extraDose = false)
         if (forceSlotInstant != null && isOnTheMinute(forceSlotInstant, takenAt)) {
@@ -95,7 +96,7 @@ object DoseTakeRule {
         }
         if (scheduledFor == null) return SingleRouteFields(scheduledFor = null, forceSlotInstant = null, extraDose = extraDose)
         // The server stamps the time itself, the slot goes out as named.
-        if (takenAt == null) return SingleRouteFields(scheduledFor = scheduledFor, forceSlotInstant = null, extraDose = false)
+        if (takenAt == null || byNameAlone) return SingleRouteFields(scheduledFor = scheduledFor, forceSlotInstant = null, extraDose = false)
         return when (binding(slot = scheduledFor, takenAt = takenAt)) {
             Binding.scheduledFor -> SingleRouteFields(scheduledFor = scheduledFor, forceSlotInstant = null, extraDose = false)
             Binding.pinned -> SingleRouteFields(scheduledFor = null, forceSlotInstant = scheduledFor, extraDose = false)

@@ -35,12 +35,13 @@ suspend fun MedicationsRepository.logIntakeReturningSlot(
     injectionSite: InjectionSite? = null,
     forceSlotInstant: Instant? = null,
     extraDose: Boolean = false,
+    byNameAlone: Boolean = false,
     operationID: UUID = UUID.randomUUID(),
     idempotencyKey: IdempotencyKey = IdempotencyKey(),
     /** As in [recordFromReminderReturningReceipt]. */
     onPersisted: suspend () -> Unit = {},
 ): LoggedIntake {
-    val fields = DoseTakeRule.singleRouteFields(scheduledFor, forceSlotInstant, takenAt, skipped, extraDose)
+    val fields = DoseTakeRule.singleRouteFields(scheduledFor, forceSlotInstant, takenAt, skipped, extraDose, byNameAlone)
     val body = MedicationsRepository.MedicationIdIntakeBody(
         scheduledFor = fields.scheduledFor,
         takenAt = if (skipped) null else takenAt,

@@ -590,16 +590,18 @@ def blocked():
 
 @case("D15 a critical dose is an alarm clock and sounds as one")
 def critical():
+    # Android 9 in CI counts as not set up until its second start, see S3.
+    shell("settings put global device_provisioned 1; settings put secure user_setup_complete 1")
+    restart_phone()
     fresh()
     moments = set_medication(5, critical=True)
     assert set(alarms().values()) == {"clock"}, alarms()
     skip_to(moments[0] - 15)
     settle(rang(1, 90), way="alarmClock", outcome="shown", isCritical=True)
     assert insistent(), shade()[:1500]
-    who = until("the alarm sounds", sounds, 20, every=0.5)
-    if who == "MediaPlayer":
-        nobody_but("MediaPlayer", 75)
-    return f"{who} rings"
+    assert until("the alarm sounds", sounds, 20, every=0.5) == "MediaPlayer", "the system rings here, not the app"
+    nobody_but("MediaPlayer", 75)
+    return "the system rings, and nobody else"
 
 
 def heard(rest):
@@ -644,7 +646,8 @@ def heard_without_the_system():
     try:
         restart_phone()
         fresh()
-        moments = set_medication(5, critical=True)
+        # Somebody is signed in, or the answer below is refused and the dose stays open.
+        moments = set_medication(5, critical=True, server=True)
         skip_to(moments[0] - 15)
         settle(rang(1, 90), outcome="shown", isCritical=True)
         who = until("somebody rings", sounds, 20, every=0.5)

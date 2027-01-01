@@ -229,7 +229,7 @@ def allow():
     """Whatever the app or the system asks for the reminders: yes, as the sheet says."""
     for _ in range(8):
         nodes = drive.screen()
-        ours = next((n for n in nodes if n.get("resource-id", "").endswith("onboarding.notifications.allow")), None)
+        ours = next((n for n in nodes if n.get("resource-id", "").endswith(("onboarding.notifications.allow", "onboarding.onTime.allow"))), None)
         asked = next((n for n in nodes if "permission_allow" in n.get("resource-id", "")), None)
         if any(n.get("package") == "com.android.settings" for n in nodes):
             switch = next((n for n in nodes if n.get("checkable") == "true"), None)
@@ -243,7 +243,7 @@ def allow():
 
 def again():
     """Every point starts on the start page."""
-    shell(f"am force-stop {APP}"); time.sleep(2); start(); drive.wait("house"); time.sleep(4)
+    shell(f"am force-stop {APP}"); time.sleep(2); start(); drive.wait("house", "onboarding.onTime.allow"); time.sleep(3); allow(); drive.wait("house"); time.sleep(2)
 
 
 def enter(node, text): drive.type_into(lambda: node(), text); drive.hide_keyboard()

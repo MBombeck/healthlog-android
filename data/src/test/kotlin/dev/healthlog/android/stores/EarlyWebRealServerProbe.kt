@@ -119,8 +119,8 @@ class EarlyWebRealServerProbe {
                 val queued = if (way == "form") store.logIntakeFree(id, takenAt = tap, skipped = false, scheduledFor = due).javaClass.simpleName
                 else runCatching { repo.recordFromReminderReturningReceipt(id, due, IntakeStatus.taken, tap, idempotencyKey = IdempotencyKey()) }.exceptionOrNull()?.javaClass?.simpleName
                 val rows = org.json.JSONObject(web("GET", "/api/medications/intake?scope=today")).getJSONArray("data")
-                val row = (0 until rows.length()).map { rows.getJSONObject(it) }.filter { it.getString("medicationId") == id && Instant.parse(it.getString("scheduledFor")) == due }
-                val ticked = web("POST", "/api/medications/intake", """{"intakeId":"${row.single().getString("id")}","status":"taken","takenAt":"$inTheWeb"}""")
+                val row = (0 until rows.length()).map { rows.getJSONObject(it) }.filter { it.getString("medicationId") == id && Instant.parse(it.optString("scheduledAt").ifEmpty { it.getString("scheduledFor") }) == due }
+                val ticked = web("POST", "/api/medications/intake", """{"intakeId":"${checkNotNull(row.singleOrNull()) { "rows of today: $rows".take(700) }.getString("id")}","status":"taken","takenAt":"$inTheWeb"}""")
                 if ("\"error\":null" !in ticked) problems += "${med.name}: the web says ${ticked.take(300)}"
                 val before = takes()
                 if (before.size != 1) problems += "${med.name}: not one dose after the web: $before"

@@ -25,7 +25,7 @@ fun HLSettingsRow(
 /** The trailing part of a row that shows one value: "Height, 175 cm". */
 @Composable
 fun HLSettingsRowValueText(value: String, modifier: Modifier = Modifier) =
-    Text(value, modifier, HLRowValue.Emphasis.setting.font, HLRowValue.Emphasis.setting.tint, lineLimit = 1)
+    Text(value, modifier, HLRowValue.Emphasis.setting.font, HLRowValue.Emphasis.setting.tint)
 
 object HLSettingsActionRow {
     enum class Role { standard, destructive }

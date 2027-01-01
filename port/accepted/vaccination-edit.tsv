@@ -120,7 +120,7 @@
 16 62 44 44	id=BackButton role=button label=Zurück actionable=True
 342 62 44 44	id=vaccinations.detail.menu role=button label=Mehr actionable=True
 0 62 402 812	id=vaccinations.sheet role=other
-32 -498 338 69	id=vaccinations.field.vaccine role=button label=Impfstoff, Tetanus (Wundstarrkrampf) actionable=True
+32 -534 338 105	id=vaccinations.field.vaccine role=button label=Impfstoff, Tetanus (Wundstarrkrampf) actionable=True
 32 -383 338 35	id=vaccinations.field.name role=textField label=wie im Impfpass angegeben value=Boostrix actionable=True
 32 -332 338 79	id=vaccinations.field.date role=other
 32 -332 80 32	role=staticText label=Datum
@@ -174,8 +174,8 @@
 32 996 200 32	text=Impfpass Seite 3 lines=1
 32 1030 148 29	text=14. Sept. 2026 lines=1
 70 71 261 25	text=Tetanus (Wundstarrkrampf) lines=1
-32 -498 108 32	text=Impfstoff lines=1
-32 -462 338 32	text=Tetanus (Wundstarrkrampf) lines=1
+32 -534 108 32	text=Impfstoff lines=1
+32 -498 338 68	text=Tetanus (Wundstarrkrampf) lines=2
 32 -383 338 35	text=Boostrix lines=1
 32 -332 80 32	text=Datum lines=1
 44 -292 179 35	text=14. Sept. 2026 lines=1

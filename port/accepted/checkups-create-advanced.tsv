@@ -32,8 +32,8 @@
 16 79 370 15	role=staticText label=Label heading=True
 32 122 338 20	id=MeasurementReminderCreateSheet.label role=textField label=e.g. Annual blood test actionable=True
 32 187 338 44	id=MeasurementReminderCreateSheet.type role=other
-32 200 133 18	role=staticText label=Measurement type
-181 199 189 20	role=button label=Measurement type value=Free text (no measurement) actionable=True
+32 190 133 18	role=staticText label=Measurement type
+32 208 228 20	role=button label=Measurement type value=Free text (no measurement) actionable=True
 32 247 338 33	role=staticText label=With a measurement type, the reminder resolves itself when a matching reading arrives.
 32 310 338 32	id=MeasurementReminderCreateSheet.cadenceMode role=other
 32 310 338 32	role=other label=Cadence
@@ -111,8 +111,8 @@
 16 79 370 15	text=Label lines=1
 32 122 338 20	lines=1
 32 122 338 20	text=e.g. Annual blood test lines=1
-32 200 133 18	text=Measurement type lines=1
-181 199 173 20	text=Free text (no measurement) lines=1
+32 190 133 18	text=Measurement type lines=1
+32 208 211 20	text=Free text (no measurement) lines=1
 32 247 338 33	text=With a measurement type, the reminder resolves itself when a matching reading arrives. lines=2
 94 318 46 15	text=Interval lines=1
 258 318 56 15	text=Calendar lines=1
@@ -267,7 +267,7 @@
 129 218 112 32	text=Erweitert lines=1
 16 280 370 30	text=Eigene Regel lines=1
 32 330 338 35	lines=1
-32 330 338 35	text=z. B. FREQ=YEARLY;BYMONTH=3 lines=1
+32 330 338 35	text=z. B. FREQ=YEARLY;BYMONTH=3 lines=1 cut=True
 32 385 338 203	text=Für Abstände, die oben fehlen. Die Regel folgt dem Kalenderstandard iCalendar, zum Beispiel FREQ=MONTHLY;INTERVAL=2 für alle zwei Monate. lines=6
 32 618 253 32	text=Startdatum festlegen lines=1
 32 688 86 32	text=Uhrzeit lines=1
@@ -443,7 +443,7 @@
 16 60 370 19	role=staticText label=이름 heading=True
 32 104 338 25	id=MeasurementReminderCreateSheet.label role=textField label=예: 연례 혈액 검사 actionable=True
 32 170 338 44	id=MeasurementReminderCreateSheet.type role=other
-32 181 59 22	role=staticText label=측정 유형
+32 182 59 22	role=staticText label=측정 유형
 204 180 166 25	role=button label=측정 유형 value=자유 입력 (측정 없음) actionable=True
 32 230 338 37	role=staticText label=측정 유형을 지정하면 해당 측정값이 들어올 때 알림이 자동으로 완료돼요.
 32 297 338 32	id=MeasurementReminderCreateSheet.cadenceMode role=other
@@ -451,7 +451,7 @@
 32 297 169 32	role=button label=간격 actionable=True
 201 297 169 32	role=button label=달력 actionable=True selected=True
 32 351 338 44	id=MeasurementReminderCreateSheet.rrulePreset role=other
-32 362 28 22	role=staticText label=반복
+32 363 28 22	role=staticText label=반복
 236 361 134 25	role=button label=반복 value=사용자 지정 규칙 actionable=True
 32 411 338 44	id=MeasurementReminderCreateSheet.advanced role=button label=고급 value=펼침 actionable=True
 16 479 370 19	role=staticText label=사용자 지정 규칙 heading=True
@@ -523,12 +523,12 @@
 16 60 370 19	text=이름 lines=1
 32 104 338 25	lines=1
 32 104 338 25	text=예: 연례 혈액 검사 lines=1
-32 181 59 22	text=측정 유형 lines=1
+32 182 59 22	text=측정 유형 lines=1
 204 180 149 25	text=자유 입력 (측정 없음) lines=1
 32 230 338 37	text=측정 유형을 지정하면 해당 측정값이 들어올 때 알림이 자동으로 완료돼요. lines=2
 105 304 24 19	text=간격 lines=1
 274 304 24 19	text=달력 lines=1
-32 362 28 22	text=반복 lines=1
+32 363 28 22	text=반복 lines=1
 236 361 118 25	text=사용자 지정 규칙 lines=1
 178 422 28 22	text=고급 lines=1
 16 479 370 19	text=사용자 지정 규칙 lines=1

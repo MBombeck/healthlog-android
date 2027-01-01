@@ -33,8 +33,8 @@ object HLRowValue {
 /**
  * The value at the right edge of a row, for values that arrive as text: as
  * large as the row title and one weight heavier, with digits of equal width. A
- * status stands under it as text. Each takes one line; at the accessibility
- * sizes, where the row puts them under its title, they wrap.
+ * status stands under it as text. Where a phone is narrow it wraps: a date, a
+ * dose or a time is never cut.
  */
 @Composable
 fun HLRowValue(
@@ -58,7 +58,6 @@ fun HLRowValue(
                 if (note == null) spoken(value, language) else spoken(value, language) + AnnotatedString(" $note", quiet),
                 font = emphasis.font.monospacedDigit(),
                 foregroundStyle = tint,
-                lineLimit = if (leading) null else 1,
                 multilineTextAlignment = if (leading) TextAlign.Start else TextAlign.End,
             )
         }

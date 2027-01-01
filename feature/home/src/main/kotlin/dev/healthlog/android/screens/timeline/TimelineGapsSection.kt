@@ -47,7 +47,7 @@ fun TimelineGapsSection(gaps: List<TimelineGap>, modifier: Modifier = Modifier, 
                 for (gap in gaps) {
                     key(gap.id) {
                         HLRowButton({ open(gap) }, Modifier.testTag("timeline.gaps.${gap.rawValue}")) {
-                            HLRow(gap.sentence, detail = gap.step, accessory = HLRowAccessory.Chevron, wraps = true) { HLRowGlyph(gap.symbol) }
+                            HLRow(gap.sentence, detail = gap.step, accessory = HLRowAccessory.Chevron) { HLRowGlyph(gap.symbol) }
                         }
                     }
                 }

@@ -39,7 +39,7 @@
 20 216 362 72	text=Gib die Adresse ein, unter der dein HealthLog läuft. lines=2
 32 320 84 29	text=Adresse lines=1
 44 369 314 35	lines=1
-44 369 314 35	text=z.B. meinserver.example.com lines=1
+44 369 314 35	text=z.B. meinserver.example.com lines=1 cut=True
 32 423 338 125	text=https:// wird automatisch ergänzt. Installiere eine eigene Zertifizierungsstelle vorher in den Android-Einstellungen. lines=4
 16 576 338 68	text=Link einfügen oder QR-Code scannen lines=2
 165 659 117 35	text=Einfügen lines=1

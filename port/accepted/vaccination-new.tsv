@@ -16,7 +16,7 @@
 242 277 128 34	role=button label=Nov 30, 2026 actionable=True
 32 332 338 33	role=staticText label=Pick a vaccine from the list or type it in below. Either is enough.
 32 389 338 44	id=vaccinations.field.doseNumber role=other
-32 402 62 18	role=staticText label=Dose no.
+32 403 62 18	role=staticText label=Dose no.
 252 401 118 20	role=button label=Dose no. value=Not specified actionable=True
 32 469 338 20	id=vaccinations.field.lot role=textField actionable=True
 32 509 338 44	id=vaccinations.field.hasLotExpiry role=switch label=Lot expiry date value=0 actionable=True
@@ -45,7 +45,7 @@
 32 285 33 18	text=Date lines=1
 254 284 104 20	text=Nov 30, 2026 lines=1
 32 332 338 33	text=Pick a vaccine from the list or type it in below. Either is enough. lines=2
-32 402 62 18	text=Dose no. lines=1
+32 403 62 18	text=Dose no. lines=1
 252 401 102 20	text=Not specified lines=1
 32 469 338 20	lines=1
 32 522 105 18	text=Lot expiry date lines=1
@@ -100,7 +100,7 @@
 32 152 108 32	text=Impfstoff lines=1
 32 188 205 32	text=Impfstoff wählen lines=1
 32 267 338 35	lines=1
-32 267 338 35	text=wie im Impfpass angegeben lines=1
+32 267 338 35	text=wie im Impfpass angegeben lines=1 cut=True
 32 318 80 32	text=Datum lines=1
 44 358 176 35	text=30. Nov. 2026 lines=1
 32 413 338 99	text=Aus der Liste wählen oder unten frei eintragen. Eins genügt. lines=3
@@ -134,7 +134,7 @@
 238 277 132 34	role=button label=30. Nov. 2026 actionable=True
 32 332 338 33	role=staticText label=Aus der Liste wählen oder unten frei eintragen. Eins genügt.
 32 389 338 44	id=vaccinations.field.doseNumber role=other
-32 402 66 18	role=staticText label=Dosis-Nr.
+32 403 66 18	role=staticText label=Dosis-Nr.
 247 401 123 20	role=button label=Dosis-Nr. value=Keine Angabe actionable=True
 32 469 338 20	id=vaccinations.field.lot role=textField actionable=True
 32 509 338 44	id=vaccinations.field.hasLotExpiry role=switch label=Ablaufdatum der Charge value=0 actionable=True
@@ -163,7 +163,7 @@
 32 285 46 18	text=Datum lines=1
 250 284 108 20	text=30. Nov. 2026 lines=1
 32 332 338 33	text=Aus der Liste wählen oder unten frei eintragen. Eins genügt. lines=2
-32 402 66 18	text=Dosis-Nr. lines=1
+32 403 66 18	text=Dosis-Nr. lines=1
 247 401 106 20	text=Keine Angabe lines=1
 32 469 338 20	lines=1
 32 522 173 18	text=Ablaufdatum der Charge lines=1

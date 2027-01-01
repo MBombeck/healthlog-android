@@ -1,33 +1,33 @@
 # englishDark
 0 0 402 874	id=blocks.ready role=other
 16 136 370 15	role=staticText label=Listenzeile: Datenzeilen ohne Pfeil, Menüzeile mit Pfeil heading=True
-32 167 338 50	role=button label=Befund Hausarztpraxis Dr. Mustermann, Blutbild und Urin, 12.11.2026, PDF, 240 KB, Hausarzt, verknüpft mit Besuch actionable=True
-32 234 338 44	role=staticText label=Über Bereich
-32 294 338 44	role=staticText label=Magnesium, Heute, Ziel 350 mg, 212 mg
-32 354 338 44	role=staticText label=iPhone von Alex, Diese Sitzung, Berlin
-32 414 338 44	role=staticText label=Benachrichtigungen, Medikamente, Messungen, Wochenbericht
-32 474 338 44	role=staticText label=Wochenbericht, Montags, 08:00
-309 482 61 28	role=switch label=Wochenbericht value=1 actionable=True
-16 542 129 14	id=blocks.end role=staticText label=Ende der Bausteinseite
+32 167 338 70	role=button label=Befund Hausarztpraxis Dr. Mustermann, Blutbild und Urin, 12.11.2026, PDF, 240 KB, Hausarzt, verknüpft mit Besuch actionable=True
+32 254 338 44	role=staticText label=Über Bereich
+32 314 338 44	role=staticText label=Magnesium, Heute, Ziel 350 mg, 212 mg
+32 374 338 44	role=staticText label=iPhone von Alex, Diese Sitzung, Berlin
+32 434 338 44	role=staticText label=Benachrichtigungen, Medikamente, Messungen, Wochenbericht
+32 494 338 44	role=staticText label=Wochenbericht, Montags, 08:00
+309 502 61 28	role=switch label=Wochenbericht value=1 actionable=True
+16 562 129 14	id=blocks.end role=staticText label=Ende der Bausteinseite
 153 74 95 20	role=staticText label=Listenzeilen heading=True
 16 62 44 44	id=BackButton role=button label=Back actionable=True
 16 136 370 15	text=Listenzeile: Datenzeilen ohne Pfeil, Menüzeile mit Pfeil lines=1
-70 167 277 18	text=Befund Hausarztpraxis Dr. Mustermann, Blutbild und Urin lines=1
-70 187 277 30	text=12.11.2026, PDF, 240 KB, Hausarzt, verknüpft mit Besuch lines=2
-32 239 25 18	text=INR lines=1
-32 259 122 14	text=2 Werte, zuletzt 03.11. lines=1
-323 239 24 18	text=1,3 lines=1
-272 259 75 14	text=Über Bereich lines=1
-32 299 82 18	text=Magnesium lines=1
-32 319 107 14	text=Heute, Ziel 350 mg lines=1
-292 307 55 18	text=212 mg lines=1
-70 359 113 18	text=iPhone von Alex lines=1
-70 379 116 14	text=Diese Sitzung, Berlin lines=1
-70 419 142 18	text=Benachrichtigungen lines=1
-70 439 240 14	text=Medikamente, Messungen, Wochenbericht lines=1
-32 479 107 18	text=Wochenbericht lines=1
-32 499 90 14	text=Montags, 08:00 lines=1
-16 542 129 14	text=Ende der Bausteinseite lines=1
+70 167 277 38	text=Befund Hausarztpraxis Dr. Mustermann, Blutbild und Urin lines=2
+70 207 277 30	text=12.11.2026, PDF, 240 KB, Hausarzt, verknüpft mit Besuch lines=2
+32 259 25 18	text=INR lines=1
+32 279 122 14	text=2 Werte, zuletzt 03.11. lines=1
+323 259 24 18	text=1,3 lines=1
+272 279 75 14	text=Über Bereich lines=1
+32 319 82 18	text=Magnesium lines=1
+32 339 107 14	text=Heute, Ziel 350 mg lines=1
+292 327 55 18	text=212 mg lines=1
+70 379 113 18	text=iPhone von Alex lines=1
+70 399 116 14	text=Diese Sitzung, Berlin lines=1
+70 439 142 18	text=Benachrichtigungen lines=1
+70 459 240 14	text=Medikamente, Messungen, Wochenbericht lines=1
+32 499 107 18	text=Wochenbericht lines=1
+32 519 90 14	text=Montags, 08:00 lines=1
+16 562 129 14	text=Ende der Bausteinseite lines=1
 153 74 95 20	text=Listenzeilen lines=1
 # germanLargestFont
 0 0 402 874	id=blocks.ready role=other
@@ -63,62 +63,62 @@
 # germanLight
 0 0 402 874	id=blocks.ready role=other
 16 136 370 15	role=staticText label=Listenzeile: Datenzeilen ohne Pfeil, Menüzeile mit Pfeil heading=True
-32 167 338 50	role=button label=Befund Hausarztpraxis Dr. Mustermann, Blutbild und Urin, 12.11.2026, PDF, 240 KB, Hausarzt, verknüpft mit Besuch actionable=True
-32 234 338 44	role=staticText label=Über Bereich
-32 294 338 44	role=staticText label=Magnesium, Heute, Ziel 350 mg, 212 mg
-32 354 338 44	role=staticText label=iPhone von Alex, Diese Sitzung, Berlin
-32 414 338 44	role=staticText label=Benachrichtigungen, Medikamente, Messungen, Wochenbericht
-32 474 338 44	role=staticText label=Wochenbericht, Montags, 08:00
-309 482 61 28	role=switch label=Wochenbericht value=1 actionable=True
-16 542 129 14	id=blocks.end role=staticText label=Ende der Bausteinseite
+32 167 338 70	role=button label=Befund Hausarztpraxis Dr. Mustermann, Blutbild und Urin, 12.11.2026, PDF, 240 KB, Hausarzt, verknüpft mit Besuch actionable=True
+32 254 338 44	role=staticText label=Über Bereich
+32 314 338 44	role=staticText label=Magnesium, Heute, Ziel 350 mg, 212 mg
+32 374 338 44	role=staticText label=iPhone von Alex, Diese Sitzung, Berlin
+32 434 338 44	role=staticText label=Benachrichtigungen, Medikamente, Messungen, Wochenbericht
+32 494 338 44	role=staticText label=Wochenbericht, Montags, 08:00
+309 502 61 28	role=switch label=Wochenbericht value=1 actionable=True
+16 562 129 14	id=blocks.end role=staticText label=Ende der Bausteinseite
 153 74 95 20	role=staticText label=Listenzeilen heading=True
 16 62 44 44	id=BackButton role=button label=Zurück actionable=True
 16 136 370 15	text=Listenzeile: Datenzeilen ohne Pfeil, Menüzeile mit Pfeil lines=1
-70 167 277 18	text=Befund Hausarztpraxis Dr. Mustermann, Blutbild und Urin lines=1
-70 187 277 30	text=12.11.2026, PDF, 240 KB, Hausarzt, verknüpft mit Besuch lines=2
-32 239 25 18	text=INR lines=1
-32 259 122 14	text=2 Werte, zuletzt 03.11. lines=1
-323 239 24 18	text=1,3 lines=1
-272 259 75 14	text=Über Bereich lines=1
-32 299 82 18	text=Magnesium lines=1
-32 319 107 14	text=Heute, Ziel 350 mg lines=1
-292 307 55 18	text=212 mg lines=1
-70 359 113 18	text=iPhone von Alex lines=1
-70 379 116 14	text=Diese Sitzung, Berlin lines=1
-70 419 142 18	text=Benachrichtigungen lines=1
-70 439 240 14	text=Medikamente, Messungen, Wochenbericht lines=1
-32 479 107 18	text=Wochenbericht lines=1
-32 499 90 14	text=Montags, 08:00 lines=1
-16 542 129 14	text=Ende der Bausteinseite lines=1
+70 167 277 38	text=Befund Hausarztpraxis Dr. Mustermann, Blutbild und Urin lines=2
+70 207 277 30	text=12.11.2026, PDF, 240 KB, Hausarzt, verknüpft mit Besuch lines=2
+32 259 25 18	text=INR lines=1
+32 279 122 14	text=2 Werte, zuletzt 03.11. lines=1
+323 259 24 18	text=1,3 lines=1
+272 279 75 14	text=Über Bereich lines=1
+32 319 82 18	text=Magnesium lines=1
+32 339 107 14	text=Heute, Ziel 350 mg lines=1
+292 327 55 18	text=212 mg lines=1
+70 379 113 18	text=iPhone von Alex lines=1
+70 399 116 14	text=Diese Sitzung, Berlin lines=1
+70 439 142 18	text=Benachrichtigungen lines=1
+70 459 240 14	text=Medikamente, Messungen, Wochenbericht lines=1
+32 499 107 18	text=Wochenbericht lines=1
+32 519 90 14	text=Montags, 08:00 lines=1
+16 562 129 14	text=Ende der Bausteinseite lines=1
 153 74 95 20	text=Listenzeilen lines=1
 # koreanLight
 0 0 402 874	id=blocks.ready role=other
 16 136 370 15	role=staticText label=Listenzeile: Datenzeilen ohne Pfeil, Menüzeile mit Pfeil heading=True
-32 167 338 50	role=button label=Befund Hausarztpraxis Dr. Mustermann, Blutbild und Urin, 12.11.2026, PDF, 240 KB, Hausarzt, verknüpft mit Besuch actionable=True
-32 234 338 44	role=staticText label=Über Bereich
-32 294 338 44	role=staticText label=Magnesium, Heute, Ziel 350 mg, 212 mg
-32 354 338 44	role=staticText label=iPhone von Alex, Diese Sitzung, Berlin
-32 414 338 44	role=staticText label=Benachrichtigungen, Medikamente, Messungen, Wochenbericht
-32 474 338 44	role=staticText label=Wochenbericht, Montags, 08:00
-309 482 61 28	role=switch label=Wochenbericht value=1 actionable=True
-16 542 129 14	id=blocks.end role=staticText label=Ende der Bausteinseite
+32 167 338 70	role=button label=Befund Hausarztpraxis Dr. Mustermann, Blutbild und Urin, 12.11.2026, PDF, 240 KB, Hausarzt, verknüpft mit Besuch actionable=True
+32 254 338 44	role=staticText label=Über Bereich
+32 314 338 44	role=staticText label=Magnesium, Heute, Ziel 350 mg, 212 mg
+32 374 338 44	role=staticText label=iPhone von Alex, Diese Sitzung, Berlin
+32 434 338 44	role=staticText label=Benachrichtigungen, Medikamente, Messungen, Wochenbericht
+32 494 338 44	role=staticText label=Wochenbericht, Montags, 08:00
+309 502 61 28	role=switch label=Wochenbericht value=1 actionable=True
+16 562 129 14	id=blocks.end role=staticText label=Ende der Bausteinseite
 153 74 95 20	role=staticText label=Listenzeilen heading=True
 16 62 44 44	id=BackButton role=button label=뒤로 actionable=True
 16 136 370 15	text=Listenzeile: Datenzeilen ohne Pfeil, Menüzeile mit Pfeil lines=1
-70 167 277 18	text=Befund Hausarztpraxis Dr. Mustermann, Blutbild und Urin lines=1
-70 187 277 30	text=12.11.2026, PDF, 240 KB, Hausarzt, verknüpft mit Besuch lines=2
-32 239 25 18	text=INR lines=1
-32 259 122 14	text=2 Werte, zuletzt 03.11. lines=1
-323 239 24 18	text=1,3 lines=1
-272 259 75 14	text=Über Bereich lines=1
-32 299 82 18	text=Magnesium lines=1
-32 319 107 14	text=Heute, Ziel 350 mg lines=1
-292 307 55 18	text=212 mg lines=1
-70 359 113 18	text=iPhone von Alex lines=1
-70 379 116 14	text=Diese Sitzung, Berlin lines=1
-70 419 142 18	text=Benachrichtigungen lines=1
-70 439 240 14	text=Medikamente, Messungen, Wochenbericht lines=1
-32 479 107 18	text=Wochenbericht lines=1
-32 499 90 14	text=Montags, 08:00 lines=1
-16 542 129 14	text=Ende der Bausteinseite lines=1
+70 167 277 38	text=Befund Hausarztpraxis Dr. Mustermann, Blutbild und Urin lines=2
+70 207 277 30	text=12.11.2026, PDF, 240 KB, Hausarzt, verknüpft mit Besuch lines=2
+32 259 25 18	text=INR lines=1
+32 279 122 14	text=2 Werte, zuletzt 03.11. lines=1
+323 259 24 18	text=1,3 lines=1
+272 279 75 14	text=Über Bereich lines=1
+32 319 82 18	text=Magnesium lines=1
+32 339 107 14	text=Heute, Ziel 350 mg lines=1
+292 327 55 18	text=212 mg lines=1
+70 379 113 18	text=iPhone von Alex lines=1
+70 399 116 14	text=Diese Sitzung, Berlin lines=1
+70 439 142 18	text=Benachrichtigungen lines=1
+70 459 240 14	text=Medikamente, Messungen, Wochenbericht lines=1
+32 499 107 18	text=Wochenbericht lines=1
+32 519 90 14	text=Montags, 08:00 lines=1
+16 562 129 14	text=Ende der Bausteinseite lines=1
 153 74 95 20	text=Listenzeilen lines=1

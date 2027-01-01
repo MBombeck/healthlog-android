@@ -84,7 +84,7 @@ object FullscreenChartOrientation {
     /** Lets the phone turn while the chart has the whole screen, and gives the direction back afterwards. */
     fun policy(activity: Activity?): (allowed: Boolean) -> Unit {
         if (activity == null) return {}
-        return { allowed -> activity.requestedOrientation = OrientationPolicy.mask(OrientationPolicy.isPad(activity.resources.configuration), allowsLandscape = allowed) }
+        return { allowed -> activity.requestedOrientation = OrientationPolicy.mask(OrientationPolicy.isPad(activity), allowsLandscape = allowed) }
     }
 
     fun activity(context: Context): Activity? = generateSequence(context) { (it as? ContextWrapper)?.baseContext }.filterIsInstance<Activity>().firstOrNull()

@@ -69,15 +69,15 @@
 322 801 18 18	text=All lines=1
 # germanLargestFont
 0 0 402 874	id=timeline.screen role=other
-16 -169 177 49	role=staticText label=Zeitleiste heading=True
-16 -104 370 809	id=timeline.board role=other
-0 -80 402 80	role=other label=Leben value=Weniger Stunden, 10. Nov. 2026
-0 1 402 120	role=other label=Krankheit value=Bluthochdruck, seit 1. Feb. 2024; Bronchitis, 12. Okt. 2026 bis 30. Okt. 2026
-0 121 402 83	role=other label=Allergien value=Birkenpollen, seit 1. Feb. 2024
-0 204 402 80	role=other label=Medikamente value=Lisinopril 10 mg, seit 4. Mai 2026
-0 284 402 80	role=other label=Impfungen value=Influenza, 2. Okt. 2026
-0 364 402 80	role=other label=Arzt und Eingriffe value=Kardiologie, 17. Sept. 2026
-0 445 402 80	role=other label=Laborwerte value=Labor, 9 Werte, 3. Nov. 2026
+16 -193 177 49	role=staticText label=Zeitleiste heading=True
+16 -128 370 833	id=timeline.board role=other
+0 -104 402 83	role=other label=Leben value=Weniger Stunden, 10. Nov. 2026
+0 -20 402 126	role=other label=Krankheit value=Bluthochdruck, seit 1. Feb. 2024; Bronchitis, 12. Okt. 2026 bis 30. Okt. 2026
+0 106 402 86	role=other label=Allergien value=Birkenpollen, seit 1. Feb. 2024
+0 192 402 83	role=other label=Medikamente value=Lisinopril 10 mg, seit 4. Mai 2026
+0 275 402 83	role=other label=Impfungen value=Influenza, 2. Okt. 2026
+0 358 402 83	role=other label=Arzt und Eingriffe value=Kardiologie, 17. Sept. 2026
+0 442 402 83	role=other label=Laborwerte value=Labor, 9 Werte, 3. Nov. 2026
 0 533 402 86	role=other label=Gewicht value=78,6 kg, gleichbleibend
 0 619 402 86	role=other label=Ruhepuls value=65 bpm, fallend
 16 721 370 241	id=timeline.summary role=other
@@ -92,25 +92,25 @@
 254 62 44 44	id=timeline.choices role=button label=Anzeigen actionable=True
 298 62 44 44	id=timeline.fullChart.open role=button label=Vollbild actionable=True
 342 62 44 44	id=timeline.addLifeEvent role=button label=Lebensereignis eintragen actionable=True
-16 -169 177 49	text=Zeitleiste
-16 -169 177 49	text=Zeitleiste lines=1
-106 -104 103 24	text=Okt. 2026 lines=1
-243 -104 42 24	text=Nov lines=1
-342 -104 59 24	text=Heute lines=1
-55 -76 74 32	text=Leben lines=1
-116 -40 167 26	text=Weniger Stunden lines=1
-43 5 115 32	text=Krankheit lines=1
-16 44 142 26	text=Bluthochdruck lines=1
-150 84 97 26	text=Bronchitis lines=1
-59 126 105 32	text=Allergien lines=1
-16 166 120 26	text=Birkenpollen lines=1
-59 208 163 32	text=Medikamente lines=1
-16 247 150 26	text=Lisinopril 10 mg lines=1
-58 288 130 32	text=Impfungen lines=1
-105 324 89 26	text=Influenza lines=1
-61 368 207 32	text=Arzt und Eingriffe lines=1
-39 404 109 26	text=Kardiologie lines=1
-56 449 137 32	text=Laborwerte lines=1
+16 -193 177 49	text=Zeitleiste
+16 -193 177 49	text=Zeitleiste lines=1
+106 -128 103 29	text=Okt. 2026 lines=1
+243 -128 42 29	text=Nov lines=1
+342 -128 59 26	text=Heute lines=1
+55 -100 74 32	text=Leben lines=1
+116 -61 167 26	text=Weniger Stunden lines=1
+43 -16 115 32	text=Krankheit lines=1
+16 26 142 26	text=Bluthochdruck lines=1
+150 69 97 26	text=Bronchitis lines=1
+59 111 105 32	text=Allergien lines=1
+16 154 120 26	text=Birkenpollen lines=1
+59 196 163 32	text=Medikamente lines=1
+16 238 150 26	text=Lisinopril 10 mg lines=1
+58 279 130 32	text=Impfungen lines=1
+105 318 89 26	text=Influenza lines=1
+61 362 207 32	text=Arzt und Eingriffe lines=1
+39 401 109 26	text=Kardiologie lines=1
+56 446 137 32	text=Laborwerte lines=1
 247 485 142 26	text=Labor, 9 Werte lines=1
 119 537 98 32	text=Gewicht lines=1
 225 540 77 29	text=79,4 kg lines=1

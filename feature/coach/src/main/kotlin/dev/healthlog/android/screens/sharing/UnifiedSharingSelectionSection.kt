@@ -90,7 +90,7 @@ private fun SelectionBody(store: UnifiedSharingStore) {
                 key(leaf) {
                     HLChoiceRow(
                         ReportLeafDisplay.label(`for` = leaf, labels = store.profile.labels), modifier = Modifier.testTag("sharing.unified.leaf.$leaf"),
-                        isSelected = store.isChosen(leaf), mode = HLChoiceRow.Mode.multiple, wraps = true,
+                        isSelected = store.isChosen(leaf), mode = HLChoiceRow.Mode.multiple,
                     ) { store.toggle(leaf) }
                 }
             }

@@ -8,11 +8,16 @@ page that sets a medication without a server (ReminderLabActivity). What
 happened is read from the app's own log of the reminders and from `dumpsys`, so
 the log is tested along with the alarms. CASES is a pattern such as `D6|D7`,
 all of them without it. A case that fails does not stop the
-ones after it.
+ones after it. The two R cases need a server with an account on it, named by
+HEALTHLOG_SERVER as ADDRESS EMAIL PASSWORD as the phone reaches it. They wait
+for the real clock, because the server has one of its own.
 """
 
+import calendar
+import http.cookiejar
 import http.server
 import json
+import os
 import pathlib
 import re
 import subprocess
@@ -20,6 +25,8 @@ import sys
 import threading
 import time
 import traceback
+import urllib.error
+import urllib.request
 import uuid
 from xml.etree import ElementTree
 
@@ -514,6 +521,114 @@ def critical():
     assert insistent(), shade()[:1500]
     # The player of the system, with or without a loudspeaker.
     until("the alarm sounds", lambda: re.search(r"state:started .*USAGE_ALARM", shell("dumpsys audio")), 20)
+
+
+# MARK: - The same with a real server
+
+
+class Account:
+    """What the server holds, asked past the phone."""
+
+    def __init__(self):
+        self.address, self.email, self.password = os.environ["HEALTHLOG_SERVER"].split(" ", 2)
+        self.browser = urllib.request.build_opener(urllib.request.HTTPCookieProcessor(http.cookiejar.CookieJar()))
+        self.ask("POST", "/api/auth/login", {"email": self.email, "password": self.password})
+        self.zone = self.ask("GET", "/api/auth/me")["timezone"]
+
+    def ask(self, method, path, body=None):
+        here = self.address.replace("10.0.2.2", "localhost")
+        request = urllib.request.Request(here + path, json.dumps(body).encode() if body else None, {"Content-Type": "application/json", "Origin": here}, method=method)
+        try:
+            with self.browser.open(request, timeout=30) as answer:
+                return json.loads(answer.read() or b"{}").get("data")
+        except urllib.error.HTTPError as error:
+            raise AssertionError(f"{method} {path}: {error.code} {error.read()[:400]}") from error
+
+    def plan(self, minutes):
+        """One medication, due that many minutes from now and no other time. Answers its id and the moment."""
+        for medication in self.ask("GET", "/api/medications"):
+            self.ask("DELETE", f"/api/medications/{medication['id']}")
+        at = (clock() // 60 + minutes) * 60
+        time_of_day = on_the_clock(at)
+        made = self.ask("POST", "/api/medications", {
+            "name": NAME, "dose": "10 mg", "schedules": [{"windowStart": time_of_day, "windowEnd": time_of_day, "timesOfDay": [time_of_day], "rrule": "FREQ=DAILY"}],
+        })
+        return made["id"], at
+
+    def taken(self, medication):
+        moment = lambda text: calendar.timegm(time.strptime(text[:19], "%Y-%m-%dT%H:%M:%S"))
+        events = self.ask("GET", f"/api/medications/{medication}/intake?limit=50")["events"]
+        return [(moment(event["scheduledFor"]), moment(event["takenAt"])) for event in events if event["takenAt"]]
+
+
+def signed_in(minutes):
+    """A phone that has just met this account, with one dose on its way."""
+    fresh()
+    account = Account()
+    shell(f"cmd alarm set-timezone {account.zone}")
+    medication, at = account.plan(minutes)
+    shell(f"am start -W -n {APP}/dev.healthlog.android.app.MainActivity", check=True)
+    drive.sign_in(account.address, account.email, account.password)
+    until("the alarms stand", alarms, 60)
+    shell("input keyevent KEYCODE_HOME")
+    assert clock() < at - 20, "the sign-in took longer than the dose is away"
+    return account, medication, at
+
+
+def answered(account, medication, at, tapped):
+    """One dose, on its slot, at the moment of the tap. And the phone asks no more."""
+    time.sleep(20)
+    doses = account.taken(medication)
+    assert len(doses) == 1, f"{len(doses)} doses: {doses}"
+    slot, taken = doses[0]
+    assert slot == at, f"the dose of {at} lies on {slot}"
+    assert abs(taken - tapped) < 20, f"taken at {taken}, tapped at {tapped}"
+    assert NAME not in shade() and len(log()) == 1, log()
+
+
+if "HEALTHLOG_SERVER" in os.environ:
+
+    @case("R1 a sleeping phone rings for a dose of the server, and the answer from the notification is there once")
+    def answer_to_server():
+        account, medication, at = signed_in(6)
+        shell("input keyevent KEYCODE_SLEEP; dumpsys battery unplug; dumpsys deviceidle enable; dumpsys deviceidle force-idle")
+        entry = rang(1, 420)[0]
+        settle([entry], way="exact", outcome="shown")
+        assert seconds(entry) < 60, entry
+        shell("dumpsys deviceidle unforce; dumpsys battery reset")
+        wake()
+        shell("cmd statusbar expand-notifications")
+        said, tapped = take(), clock()
+        shell("cmd statusbar collapse")
+        until("the server has the dose", lambda: account.taken(medication), 90)
+        answered(account, medication, at, tapped)
+        return f"{seconds(entry):.0f} s after its time, {said}"
+
+    @case("R2 restarted and without a network it rings as well, and the answer arrives once when the network is back")
+    def answer_after_restart():
+        account, medication, at = signed_in(9)
+        before = alarms()
+        restart_phone()
+        until("after the restart", lambda: alarms() == before, 120)
+        shell("cmd connectivity airplane-mode enable; input keyevent KEYCODE_SLEEP")
+        entry = rang(1, 600)[0]
+        assert seconds(entry) < 60, entry
+        shell(f"am kill {APP}")
+        wake()
+        shell("cmd statusbar expand-notifications")
+        said, tapped = take(), clock()
+        until("the dose counts as taken on the phone", lambda: '"awaitsUpload":true' in shell(f"cat {FILES}/resolved-doses.json"), 20)
+        shell("cmd statusbar collapse")
+        time.sleep(60)
+        assert not account.taken(medication), "nothing can have arrived"
+        shell("cmd connectivity airplane-mode disable")
+        until("the server has the dose", lambda: account.taken(medication), 180)
+        answered(account, medication, at, tapped)
+        # Opened again, the page does not offer the dose once more.
+        shell(f"am start -W -n {APP}/dev.healthlog.android.app.MainActivity")
+        drive.wait("house")
+        answered(account, medication, at, tapped)
+        return f"{seconds(entry):.0f} s after its time, {said}"
 
 
 print("\n".join(f"{state:7} {name}: {said}" for name, state, said in results))

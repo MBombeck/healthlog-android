@@ -6521,6 +6521,7 @@
     <string name="settings_about_support_copied">已复制。粘贴到你的支持请求里即可。</string>
     <string name="settings_about_support_copy">复制支持信息</string>
     <string name="settings_about_support_footer">复制应用和 Android 版本、服务器版本以及最近错误的 ID，用于支持请求。不含姓名、邮箱、服务器地址或健康数值。</string>
+    <string name="settings_account_managedprofiles">你照护的资料</string>
     <string name="settings_account_resetdata_rowsubtitle">账户与登录状态保留</string>
     <string name="settings_advanced_biometriclock_description">每次打开或返回应用时，都要求使用指纹、面容或手机密码。</string>
     <string name="settings_ai_reasoning_error">无法更改思考深度，请重试。</string>

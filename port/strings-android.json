@@ -1263,6 +1263,15 @@
       "nl": "DD/MM/JJJJ",
       "ru": "ДД/ММ/ГГГГ",
       "zh-Hans": "DD/MM/YYYY"
+    },
+    "settings.account.managedProfiles": {
+      "en": "Managed profiles",
+      "de": "Betreute Profile",
+      "es": "Perfiles gestionados",
+      "ko": "돌보는 프로필",
+      "nl": "Beheerde profielen",
+      "ru": "Профили подопечных",
+      "zh-Hans": "你照护的资料"
     }
   },
   "leaving": {

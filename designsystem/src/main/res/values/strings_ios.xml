@@ -6521,6 +6521,7 @@
     <string name="settings_about_support_copied">Copied. Paste it into your support request.</string>
     <string name="settings_about_support_copy">Copy support info</string>
     <string name="settings_about_support_footer">Copies app and Android version, the server version and the IDs of the last errors, for a support request. No name, email, server address or health values.</string>
+    <string name="settings_account_managedprofiles">Managed profiles</string>
     <string name="settings_account_resetdata_rowsubtitle">Your account and sign-in stay</string>
     <string name="settings_advanced_biometriclock_description">Asks for fingerprint, face or the code of the phone every time you open or return to the app.</string>
     <string name="settings_ai_reasoning_error">Couldn\'t change the thinking depth. Please try again.</string>

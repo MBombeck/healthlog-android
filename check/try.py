@@ -245,7 +245,8 @@ def pid(): return shell(f"pidof {APP}").strip()
 
 def allow():
     """Whatever the app or the system asks for the reminders: yes, as the sheet says."""
-    for _ in range(8):
+    quiet = 0
+    for _ in range(12):
         nodes = drive.screen()
         ours = next((n for n in nodes if n.get("resource-id", "").endswith(("onboarding.notifications.allow", "onboarding.onTime.allow"))), None)
         asked = next((n for n in nodes if "permission_allow" in n.get("resource-id", "")), None)
@@ -255,7 +256,12 @@ def allow():
             shell("input keyevent KEYCODE_BACK"); time.sleep(3)
         elif asked is not None: finger(asked); time.sleep(3)
         elif ours is not None: drive.tap(ours); time.sleep(4)
-        else: return
+        else:
+            # While a page is on its way the screen can be read without it.
+            quiet += 1
+            if quiet == 2: return
+            time.sleep(3); continue
+        quiet = 0
     say(f"still asked: {texts()}")
 
 

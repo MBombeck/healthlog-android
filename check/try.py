@@ -167,7 +167,7 @@ def due_now(name):
     """One dose of it is due since five minutes, and none of it is taken yet."""
     now = time.time(); at = tuple(time.strftime("%H:%M", time.gmtime(now + 60 * shift)) for shift in (-5, -5, 60))
     sql(f"update medication_schedules set window_start='{at[0]}', times_of_day=array['{at[1]}'], window_end='{at[2]}' where medication_id in (select id from medications where name like '{name}')")
-    sql(f"delete from medication_intake_events where medication_id in (select id from medications where name like '{name}')")
+    sql(f"delete from medication_intake_events where medication_id in (select id from medications where name like '{name}')"); forget()
 
 
 def twice():
@@ -241,6 +241,15 @@ def take_testamin():
 def sql(query): return subprocess.run(["docker", "exec", "db", "psql", "-U", "healthlog", "-tAc", query], capture_output=True, text=True).stdout.strip()
 
 
+def forget():
+    """A plan changed behind the server's back: its stored list of medications would go to the phone with the old time for up to ten minutes. No change through the app or the browser does that."""
+    subprocess.run(["docker", "restart", "app"], capture_output=True)
+    for _ in range(60):
+        if subprocess.run(["curl", "-fsS", "-o", "/dev/null", "http://localhost:3000/api/version"], capture_output=True).returncode == 0: return
+        time.sleep(1)
+    raise AssertionError("the server did not come back")
+
+
 def until(what, look, seconds=40):
     end = time.monotonic() + seconds
     while time.monotonic() < end:
@@ -296,7 +305,7 @@ def point_4():
     now = time.time(); at = [time.strftime("%H:%M", time.gmtime(now + 60 * shift)) for shift in (-5, -5, 60)]
     sql("update medication_schedules set window_start='%s', times_of_day=array['%s'], window_end='%s' where medication_id in (select id from medications where name='Testamin')" % tuple(at))
     sql("update medications set created_at = created_at - interval '2 days' where name='Testamin'")
-    sql("delete from medication_intake_events where taken_at is null and medication_id in (select id from medications where name='Testamin')")
+    sql("delete from medication_intake_events where taken_at is null and medication_id in (select id from medications where name='Testamin')"); forget()
     # The offer to undo stays five seconds, and reading this screen takes as long. The phone's own setting for people who need more time keeps it.
     shell("settings put secure accessibility_interactive_ui_timeout_ms 60000; settings put secure accessibility_non_interactive_ui_timeout_ms 60000")
     again(); drive.tap(drive.wait("pills")); time.sleep(5); before = doses()
@@ -343,6 +352,7 @@ def point_7():
     drive.tap(by_text("Health Connect")); look("p7-page")
     page = texts(); drive.tap(by_text("Connect to Health Connect")); time.sleep(10); look("p7-asked")
     say(f"point 7: the page says {page}, after the button {sorted(set(n.get('package') for n in drive.screen()))}: {texts()[:12]}")
+    shell("am force-stop org.chromium.webview_shell; am force-stop com.android.chrome")
 
 
 def point_9():
@@ -440,9 +450,10 @@ def reminder(opened=False):
     shell(f"pm uninstall {APP}"); drive.adb("logcat", "-b", "all", "-c")
     due = time.time() // 60 * 60 + 8 * 60; clock = lambda t: time.strftime("%H:%M", time.gmtime(t))
     sql("update medication_schedules set window_start='%s', times_of_day=array['%s'], window_end='%s' where medication_id in (select id from medications where name like 'Lisinopril%%')" % (clock(due), clock(due), clock(due + 3600)))
-    sql("delete from medication_intake_events where taken_at is null")
+    sql("delete from medication_intake_events where taken_at is null"); forget()
     install(PUBLIC, "-g"); shell(f"appops set {APP} SCHEDULE_EXACT_ALARM allow"); start(); sign_in(); time.sleep(5)
-    drive.tap(drive.wait("pills")); time.sleep(15); look(f"{name}-old"); shell("input keyevent KEYCODE_HOME"); time.sleep(5)
+    drive.tap(drive.wait("pills")); time.sleep(15); look(f"{name}-old"); card = [t for t in texts() if t.startswith("Lisinopril 10 mg. ")]; shell("input keyevent KEYCODE_HOME"); time.sleep(5)
+    told = time.strftime("%-I:%M", time.gmtime(due)); check(f"{name}: the phone has the plan with the new time", any(f". {told}" in t for t in card), f"{told} in {card}")
     say(f"{name}: due {clock(due)}, before the update {alarms()}")
     check(f"{name}: nothing rang before the update", notices() == 0 and time.time() < due - 30)
     install(APK, "-r"); time.sleep(10); say(f"{name}: after the update {alarms()}")

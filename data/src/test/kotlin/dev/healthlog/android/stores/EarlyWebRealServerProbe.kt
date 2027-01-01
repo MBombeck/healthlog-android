@@ -104,10 +104,10 @@ class EarlyWebRealServerProbe {
         store.load(force = true)
         println("PROBE loaded ${store.medications.size}")
         val problems = mutableListOf<String>()
-        // name: way-wait-minutes
+        // name: way, with or without the web, days between, minutes early
         for (id in store.medications.sortedBy { it.name }.map { it.id }) {
             val med = store.medications.single { it.id == id }
-            val (way, wait, minutes) = med.name.split("-")
+            val (way, wait, _, minutes) = med.name.split("-")
             val due = checkNotNull(med.nextDueAt) { med.name }
             suspend fun takes() = repo.intakeHistory(medicationID = id, limit = 50).events.filter { it.takenAt != null && Duration.between(it.takenAt, Instant.now()).toHours() < 30 }.map { "${it.scheduledFor}/${it.takenAt}" }.sorted()
             delay(3000)
@@ -130,14 +130,13 @@ class EarlyWebRealServerProbe {
                 )
                 isDown = false
                 var ticked = ""
-                for ((by, go) in ways) {
+                for ((by, go) in if (wait == "web") ways else emptyList()) {
                     val answer = go()
                     ticked += if ("\"error\":null" in answer) "$by ok" else "$by " + Regex("\"errorCode\":\"([^\"]*)").find(answer)?.groupValues?.get(1) + ", "
                     if ("\"error\":null" in answer) break
                 }
                 val before = takes()
-                if (before.size != 1 || !before.single().startsWith("$due/")) problems += "${med.name}: not one dose on its slot after the web ($ticked): $before"
-                if (wait == "overnight") skew = 13 * 3600L
+                if (wait == "web") if (before.size != 1 || !before.single().startsWith("$due/")) problems += "${med.name}: not one dose on its slot after the web ($ticked): $before"
                 drain(); delay(1000)
                 val after = takes()
                 val held = world.outbox.unsentEntries()

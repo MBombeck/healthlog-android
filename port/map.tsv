@@ -1508,7 +1508,7 @@ HealthLog/Screens/Settings/Sub/SettingsAIScreen.swift	b72c57b2fc097868	1.7.3	fea
 HealthLog/Screens/Settings/Sub/SettingsAboutMeScreen.swift	32303ea495404fcf	1.8.0	feature/settings/src/main/kotlin/dev/healthlog/android/screens/settings/sub/SettingsAboutMeScreen.kt	ported	settings		iOS 1.8.0 build 365
 HealthLog/Screens/Settings/Sub/SettingsAboutScreen+SupportInfo.swift	ec15c9bce2e4d2a0	1.8.0	feature/settings/src/main/kotlin/dev/healthlog/android/screens/settings/sub/SettingsAboutScreen+SupportInfo.kt	ported	settings	about,settings-about-support	
 HealthLog/Screens/Settings/Sub/SettingsAboutScreen.swift	1116c122928a46be	1.7.3	feature/settings/src/main/kotlin/dev/healthlog/android/screens/settings/sub/SettingsAboutScreen.kt	ported	settings	about	
-HealthLog/Screens/Settings/Sub/SettingsAccountScreen.swift	3022ad44250ac8e0	1.7.3	feature/settings/src/main/kotlin/dev/healthlog/android/screens/settings/sub/SettingsAccountScreen.kt	ported	settings	settings-account	
+HealthLog/Screens/Settings/Sub/SettingsAccountScreen.swift	5dd1733e6cd91543	1.8.0	feature/settings/src/main/kotlin/dev/healthlog/android/screens/settings/sub/SettingsAccountScreen.kt	ported	settings	settings-account	
 HealthLog/Screens/Settings/Sub/SettingsAdvancedScreen.swift	420dc96d19929271	1.7.3	feature/settings/src/main/kotlin/dev/healthlog/android/screens/settings/sub/SettingsAdvancedScreen.kt	ported	settings	settings-advanced	
 HealthLog/Screens/Settings/Sub/SettingsAnamnesisScreen.swift	4b2e8ad6ebaf3ef6	1.7.3	feature/healthrecord/src/main/kotlin/dev/healthlog/android/screens/settings/sub/SettingsAnamnesisScreen.kt	ported	healthrecord		
 HealthLog/Screens/Settings/Sub/SettingsApiTokensScreen.swift	ddb996a7527c3368	1.7.3	feature/settings/src/main/kotlin/dev/healthlog/android/screens/settings/sub/SettingsApiTokensScreen.kt	ported	settings	api-tokens,api-tokens-empty,api-tokens-refused	
@@ -1619,7 +1619,7 @@ HealthLog/Services/AI/BYO/BYOProviderID.swift	0cc66a4eb901703a	1.8.0	core/src/ma
 HealthLog/Services/AI/CoachChatStore.swift	843bbc75033afe6f	1.8.0	data/src/main/kotlin/dev/healthlog/android/services/ai/CoachChatStore.kt	adapter	data		the open conversation in one sealed file instead of a table
 HealthLog/Services/AI/CoachComposer.swift	3cfeefd8e839e236	1.8.0	core/src/main/kotlin/dev/healthlog/android/services/ai/CoachComposer.kt	ported	core		
 HealthLog/Services/AI/CoachConversationStore+CrisisGate.swift	09ae9e65d80e9f8e	1.8.0	data/src/main/kotlin/dev/healthlog/android/services/ai/CoachConversationStore+CrisisGate.kt	ported	data		
-HealthLog/Services/AI/CoachConversationStore+Helpers.swift	e2b90edb921ba703	1.8.0	data/src/main/kotlin/dev/healthlog/android/services/ai/CoachConversationStore+Helpers.kt	ported	data		
+HealthLog/Services/AI/CoachConversationStore+Helpers.swift	f7b2c758390ac422	1.8.0	data/src/main/kotlin/dev/healthlog/android/services/ai/CoachConversationStore+Helpers.kt	ported	data		
 HealthLog/Services/AI/CoachConversationStore+Reasoning.swift	37b60e57f74f0de9	1.8.0	data/src/main/kotlin/dev/healthlog/android/services/ai/CoachConversationStore+Reasoning.kt	ported	data		
 HealthLog/Services/AI/CoachConversationStore+Render.swift	dff6033d385d8b80	1.8.0		dropped	data		the shape of an answer of the model on the phone
 HealthLog/Services/AI/CoachConversationStore+ServerArm.swift	1407ac6ed3ebe164	1.8.0	data/src/main/kotlin/dev/healthlog/android/services/ai/CoachConversationStore.kt	adapter	data		the choice between the phone and the server has one side here
@@ -1637,7 +1637,7 @@ HealthLog/Services/AI/CrisisGate+PortuguesePolish.swift	46e5544c1bfa0ddf	1.8.0	c
 HealthLog/Services/AI/CrisisGate+RussianChinese.swift	cf8dfc266bf6eb53	1.8.0	core/src/main/kotlin/dev/healthlog/android/services/ai/CrisisGate+RussianChinese.kt	ported			
 HealthLog/Services/AI/CrisisGate+VitalSigns.swift	51e44cde25f90264	1.8.0	core/src/main/kotlin/dev/healthlog/android/services/ai/CrisisGate+VitalSigns.kt	ported			
 HealthLog/Services/AI/CrisisGate.swift	470d5360461c663c	1.8.0	core/src/main/kotlin/dev/healthlog/android/services/ai/CrisisGate.kt	ported			
-HealthLog/Services/AI/CrisisGateNotice.swift	456584c353646dd6	1.8.0	core/src/main/kotlin/dev/healthlog/android/services/ai/CrisisGateNotice.kt	ported			
+HealthLog/Services/AI/CrisisGateNotice.swift	52a894de0230adac	1.8.0	core/src/main/kotlin/dev/healthlog/android/services/ai/CrisisGateNotice.kt	ported			
 HealthLog/Services/AI/MDRSafetyFilter+Chinese.swift	61567594a404820a	1.8.0	core/src/main/kotlin/dev/healthlog/android/services/ai/MDRSafetyFilter+Chinese.kt	ported	core		
 HealthLog/Services/AI/MDRSafetyFilter+Clauses.swift	26fdcbc561b4ccd2	1.8.0	core/src/main/kotlin/dev/healthlog/android/services/ai/MDRSafetyFilter+Clauses.kt	ported	core		
 HealthLog/Services/AI/MDRSafetyFilter+Dutch.swift	df31acec753d5bb0	1.8.0	core/src/main/kotlin/dev/healthlog/android/services/ai/MDRSafetyFilter+Dutch.kt	ported	core		

@@ -41,6 +41,7 @@ import org.junit.Test
 class CoachConversationStoreTests : StoreTest() {
     private val defaults = InMemoryUserDefaults()
     private var user = "user-a"
+    private var ownRecord = true
     private var suggested = mutableListOf<CoachCadenceSuggestion>()
 
     /** The lines of a running answer, given by the test one after the other. */
@@ -60,6 +61,7 @@ class CoachConversationStoreTests : StoreTest() {
         },
         userIDProvider = { user },
         conversationIDDefaults = defaults,
+        isOwnRecord = { ownRecord },
         onSuggestion = { suggested += it },
     )
 
@@ -93,6 +95,43 @@ class CoachConversationStoreTests : StoreTest() {
         assertEquals("m1", store.messageIndex.messageID(forEntity = bubble))
         store.send("And now?")
         assertEquals("the second turn goes to the same conversation", listOf(null, "c1"), sent().map { it["conversationId"]?.jsonPrimitive?.content })
+    }
+
+    /** The answer to a crisis is kept in no thread. An empty id sent back is refused with a 422. */
+    @Test
+    fun `an answer without a conversation leaves the thread as it is`() = onMain {
+        val store = store(kept())
+        for (none in listOf("""{"type":"done"}""", done(conversation = ""))) {
+            answers(token("Please talk to someone."), none)
+            store.send("one")
+            assertNull(defaults.string(forKey = CoachConversationStore.conversationIDKey(user)))
+        }
+        answers(token("Calm."), done())
+        store.send("two")
+        for (none in listOf("""{"type":"done"}""", done(conversation = ""))) {
+            answers(token("Please talk to someone."), none)
+            store.send("three")
+            assertEquals("c1", defaults.string(forKey = CoachConversationStore.conversationIDKey(user)))
+        }
+        store.send("four")
+        assertEquals(listOf(null, null, null, "c1", "c1", "c1"), sent().map { it["conversationId"]?.jsonPrimitive?.content })
+
+        defaults.set("", forKey = CoachConversationStore.conversationIDKey(user))
+        val again = store(kept())
+        again.hydrate()
+        again.send("five")
+        assertNull("an empty id of an earlier version", sent().last()["conversationId"])
+    }
+
+    /** The server does not store the help it adds in the profile of a child. */
+    @Test
+    fun `a shown answer stays, and nobody asks the server for the conversation again`() = onMain {
+        answers(token("I hear you.\\n\\n"), token("Please talk to someone now. 0800 111 0 111, 116 111"), done())
+        val store = store(kept())
+        store.send("I feel so empty")
+        store.hydrate()
+        assertEquals("I hear you.\n\nPlease talk to someone now. 0800 111 0 111, 116 111", store.chat.last().content)
+        assertEquals(listOf("POST"), server.requests.filter { it.url.encodedPath.startsWith("/api/insights/chat") }.map { it.method })
     }
 
     @Test
@@ -206,6 +245,88 @@ class CoachConversationStoreTests : StoreTest() {
         assertFalse("$seen", seen.any { "dose" in it })
         assertEquals(refusal, store.chat.last().content)
         assertEquals("and that is what is kept", refusal, kept.fetch(user).last().text)
+    }
+
+    private val dose = "Increase your dose today."
+    private val help = "Please talk to someone. 116 123"
+    private fun fixed(from: String, message: String? = "m1", unsaved: Boolean = false) =
+        """{"type":"done","conversationId":"c1"${message?.let { ",\"messageId\":\"$it\"" }.orEmpty()},"fixedFrom":$from${if (unsaved) ",\"fixedUnsaved\":true" else ""}}"""
+
+    @Test
+    fun `the help the server adds stands under a refused answer too, and a wrong mark excuses nothing`() = onMain {
+        val refusal = localized("coach.filtered.refusal")
+        val from = dose.length + 2
+        for ((mark, shown) in listOf(
+            "$from" to "$refusal\n\n$help", "0" to "$dose\n\n$help",
+            "-1" to refusal, "999" to refusal, "\"x\"" to refusal, "null" to refusal,
+        )) {
+            val kept = CoachChatStore(null, null)
+            val store = store(kept)
+            answers(token(dose), token("\\n\\n$help"), fixed(mark))
+            store.send("I feel empty")
+            assertEquals(mark, shown, store.chat.last().content)
+            assertEquals("the own record keeps what it shows", shown, kept.fetch(user).last().text)
+        }
+    }
+
+    /** The sentence in place of the answer names no number. */
+    @Test
+    fun `an emergency named in a refused answer stays as the card below it`() = onMain {
+        val store = store()
+        answers(token("Call 911 and take two tablets."), done())
+        store.send("What does this value mean?")
+        assertEquals(localized("coach.filtered.refusal"), store.chat.last().content)
+        assertEquals(CrisisGate.Kind.emergency, store.crisisNotice?.kind)
+        answers(token(dose), done())
+        store.send("And now?")
+        assertEquals(localized("coach.filtered.refusal"), store.chat.last().content)
+        assertNull("no emergency in this one", store.crisisNotice)
+    }
+
+    @Test
+    fun `in the profile of a child the phone keeps what the server keeps`() = onMain {
+        val calm = "Calm."
+        val from = "${calm.length + 2}"
+        val both = "$calm\n\n$help"
+        for ((done, inFile) in listOf(
+            fixed(from) to listOf("q", both),
+            fixed(from, unsaved = true) to listOf("q", calm),
+            fixed("0", message = null, unsaved = true) to emptyList(),
+            fixed(from, message = null, unsaved = true) to emptyList(),
+            done() to listOf("q", both),
+            done(message = null) to emptyList(),
+        )) {
+            for (own in listOf(false, true)) {
+                ownRecord = own
+                val kept = CoachChatStore(null, null)
+                val store = store(kept)
+                store.hydrate()
+                answers(token(calm), token("\\n\\n$help"), done)
+                store.send("q")
+                assertEquals("shown in any case: $done", listOf("q", both), store.chat.map { it.content })
+                val expected = if (own) listOf("q", both) else inFile
+                assertEquals("$own $done", expected, kept.fetch(user).map { it.text })
+                store.pageClosed()
+                store.hydrate()
+                assertEquals("after the page was closed: $own $done", expected, store.chat.map { it.content })
+            }
+        }
+    }
+
+    @Test
+    fun `what the phone answers itself in the profile of a child is not kept`() = onMain {
+        ownRecord = false
+        val kept = CoachChatStore(null, null)
+        val store = store(kept)
+        store.hydrate()
+        store.send("Ich will nicht mehr leben")
+        assertNotNull(store.crisisNotice)
+        assertEquals(1, store.chat.size)
+        assertEquals(0, kept.fetch(user).size)
+        store.pageClosed()
+        store.hydrate()
+        assertNull(store.crisisNotice)
+        assertEquals(0, store.chat.size)
     }
 
     @Test

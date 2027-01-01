@@ -6521,6 +6521,7 @@
     <string name="settings_about_support_copied">Copiado. Pégalo en tu solicitud de soporte.</string>
     <string name="settings_about_support_copy">Copiar información de soporte</string>
     <string name="settings_about_support_footer">Copia la versión de la app y de Android, la versión del servidor y los ID de los últimos errores, para una solicitud de soporte. Sin nombre, correo electrónico, dirección del servidor ni valores de salud.</string>
+    <string name="settings_account_managedprofiles">Perfiles gestionados</string>
     <string name="settings_account_resetdata_rowsubtitle">Tu cuenta y tu inicio de sesión se mantienen</string>
     <string name="settings_advanced_biometriclock_description">Pide la huella, el rostro o el código del teléfono cada vez que abres la app o vuelves a ella.</string>
     <string name="settings_ai_reasoning_error">No se ha podido cambiar la profundidad de razonamiento. Inténtalo de nuevo.</string>

@@ -99,6 +99,8 @@ class DocumentChatStore(internal val repository: DocumentsRepository, internal v
         try {
             val newest = repository.chatHistory(id = documentId).conversations.firstOrNull() ?: return
             val thread = repository.chatHistory(id = documentId, conversationId = newest.id).detail ?: return
+            // Whoever was faster than the read keeps what stands there. An answer the server does not store, as the help in a crisis, would be gone.
+            if (messages.isNotEmpty()) return
             conversationId = thread.id
             messages = thread.messages.map { Turn(id = it.id, role = it.role, text = it.content) }
         } catch (cancellation: CancellationException) {

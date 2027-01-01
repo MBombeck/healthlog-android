@@ -27,11 +27,17 @@ class AppLanguageTests {
     }
 
     @Test
-    fun `the server has its own name for Chinese, the header keeps ours`() {
+    fun `the server has its own name for Chinese`() {
         assertEquals("zh-CN", AppLanguage.zhHans.serverCode)
-        assertEquals("zh-Hans", AppLanguage.zhHans.acceptLanguageHeader)
         assertEquals("zh-Hans-CN", AppLanguage.zhHans.regionTag(region = "cn"))
         for (language in AppLanguage.entries - AppLanguage.zhHans) assertEquals(language.rawValue, language.serverCode)
+    }
+
+    @Test
+    fun `a request names the region first and the plain language behind it`() {
+        assertEquals("en-US, en;q=0.9", AppLanguage.en.acceptLanguageHeader(region = "US"))
+        assertEquals("zh-Hans-DE, zh-Hans;q=0.9", AppLanguage.zhHans.acceptLanguageHeader(region = "de"))
+        assertEquals("a phone that names no country", "de", AppLanguage.de.acceptLanguageHeader(region = null))
     }
 
     @Test

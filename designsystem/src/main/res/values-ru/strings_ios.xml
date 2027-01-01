@@ -6521,6 +6521,7 @@
     <string name="settings_about_support_copied">Скопировано. Вставьте в обращение в поддержку.</string>
     <string name="settings_about_support_copy">Копировать сведения для поддержки</string>
     <string name="settings_about_support_footer">Копирует версии приложения, Android и сервера и ID последних ошибок для обращения в поддержку. Без имени, почты, адреса сервера и показателей здоровья.</string>
+    <string name="settings_account_managedprofiles">Профили подопечных</string>
     <string name="settings_account_resetdata_rowsubtitle">Аккаунт и вход сохраняются</string>
     <string name="settings_advanced_biometriclock_description">Требует отпечаток пальца, лицо или код телефона при каждом открытии приложения и возврате в него.</string>
     <string name="settings_ai_reasoning_error">Не удалось изменить глубину размышлений. Попробуйте ещё раз.</string>

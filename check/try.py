@@ -117,7 +117,7 @@ def files():
 
 
 def doses():
-    return int(subprocess.run(["docker", "exec", "db", "psql", "-U", "healthlog", "-tAc", "select count(*) from medication_intake_events where taken_at is not null"], capture_output=True, text=True).stdout)
+    return int(subprocess.run(["docker", "exec", "db", "psql", "-U", "healthlog", "-tAc", "select count(*) from medication_intake_events where taken_at is not null and deleted_at is null"], capture_output=True, text=True).stdout)
 
 
 def offline_dose():

@@ -261,7 +261,7 @@ def allow():
 
 def again():
     """Every point starts on the start page."""
-    shell(f"am force-stop {APP}"); time.sleep(2); start(); drive.wait("house", "onboarding.onTime.allow"); time.sleep(3); allow(); drive.wait("house"); time.sleep(2)
+    shell(f"am force-stop {APP}"); time.sleep(2); start(); drive.wait("house", "onboarding.onTime.allow", "onboarding.notifications.allow"); time.sleep(3); allow(); drive.wait("house"); time.sleep(2)
 
 
 def enter(node, text): drive.type_into(lambda: node(), text); drive.hide_keyboard()

@@ -23,6 +23,7 @@ import java.time.Instant
 import kotlin.math.abs
 
 // inlined: ownWriteKey, serverEventID, queuedOperationID: the mark of IntakeMarkUndo
+// omitted: alreadyTakenAfterReread, takeRereadAfter, takenSibling: nothing is asked before the dose is stored. `lookBeforeWriting` asks an old server after that
 // omitted: marked: "Later" has no undo here, so an undo is always one of a take or a skip
 
 /** Marks a dose and offers to take it back. */
@@ -34,14 +35,6 @@ suspend fun MedicationsStore.markIntakeQuickUndoable(
 ): WriteOutcome {
     val sessionLease = captureAuthenticatedSessionLease() ?: return WriteOutcome.Failed(HLError.Canceled)
     repeatedTap(intakeId, status, now)?.let { return it }
-    if (!bulkAnswersAlreadyTaken) {
-        val notice = alreadyTakenAfterReread(intakeId, now)
-        if (notice != null) {
-            if (!authenticatedEffectIsCurrent(sessionLease)) return WriteOutcome.Failed(HLError.Canceled)
-            error = notice
-            return WriteOutcome.Failed(notice)
-        }
-    }
     val (outcome, undo) = markIntakeQuickReturningUndo(intakeId, status, now, injectionSite)
     if (!authenticatedEffectIsCurrent(sessionLease)) return WriteOutcome.Failed(HLError.Canceled)
     // Refused, the next tap is a new try.
@@ -110,26 +103,6 @@ internal fun MedicationsStore.Companion.markToast(status: IntakeStatus, name: St
 /** Then the server refuses a second dose by itself. */
 internal val MedicationsStore.bulkAnswersAlreadyTaken: Boolean
     get() = MedicationCapabilities.isOpen(MedicationCapability.bulkAlreadyTaken, contract.capabilityDefaults)
-
-/** Seconds after which today is read again before a dose is taken. */
-internal val MedicationsStore.Companion.takeRereadAfter: Double
-    get() = 3.0 * 60
-
-/** Somebody may have taken the dose since the list was read. A second one must not follow, and a skip must not take its place. */
-internal suspend fun MedicationsStore.alreadyTakenAfterReread(intakeId: String, now: Instant): HLError? {
-    if (swr == null) return null
-    val target = derivedTodayIntakes.firstOrNull { it.id == intakeId }?.takeIf { it.status != IntakeStatus.taken } ?: return null
-    val fresh = lastFreshTodayIntakesAt
-    if (fresh != null && now.timeIntervalSince(fresh) < MedicationsStore.takeRereadAfter) return null
-    load(force = true)
-    val taken = MedicationsStore.takenSibling(of = target, `in` = derivedTodayIntakes) ?: return null
-    return MedicationAlreadyTaken(takenAt = taken.takenAt, source = taken.takenVia).notice
-}
-
-internal fun MedicationsStore.Companion.takenSibling(of: MedicationIntake, `in`: List<MedicationIntake>): MedicationIntake? =
-    `in`.firstOrNull {
-        it.medicationId == of.medicationId && it.status == IntakeStatus.taken && abs(it.scheduledAt.timeIntervalSince(of.scheduledAt)) < 60
-    }
 
 /** The dose the person saw, by its version or by the key it went out under. */
 internal fun MedicationsStore.undoPrecondition(syncVersion: Int? = null, idempotencyKey: String?): IntakeUndoPrecondition? =

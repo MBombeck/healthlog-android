@@ -43,14 +43,12 @@ EXCEPTIONS = {
     "core/src/main/kotlin/dev/healthlog/android/util/LocaleFormats.kt",
 }
 # Kotlin files that still name the raw type of a haptic. Each has a line in behind.tsv and follows when that is
-# settled, Picker.kt after the change it is in now. The list only gets shorter.
+# settled. The list only gets shorter.
 RAW_HAPTICS = {
     "ActiveMedicationRow.kt",
-    "AddMedicationSheet.kt",
     "EditProfileScreen.kt",
     "InsightsTargetBandEditorSheet.kt",
     "MedicationsLayoutCustomizeSheet.kt",
-    "Picker.kt",
     "ScoreTimelinePage.kt",
     "SettingsPageParts.kt",
     "SourcePriorityEditorScreen.kt",

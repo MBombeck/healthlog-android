@@ -75,7 +75,7 @@ def follow_the_phone():
     for _ in range(8):
         if drive.find("settings.dashboard.appearancePicker") is not None: break
         shell("input swipe 300 900 300 500 400"); time.sleep(2)
-    drive.tap(drive.wait("settings.dashboard.appearancePicker")); time.sleep(2); drive.tap(by_text("System")); time.sleep(3)
+    drive.wait("settings.dashboard.appearancePicker"); drive.tap(by_text("Dark")); time.sleep(2); drive.tap(by_text("System")); time.sleep(3)
 
 
 def picture(name):

@@ -110,7 +110,7 @@ internal fun HeldWritesCard(container: AppContainer, onShown: (Boolean) -> Unit)
                     )
                 }
             }
-            for (group in heldGroups) HLSettingsStatRow(UnsentEntryText.reason(group.reason), "${group.count}", wrapsLabel = true)
+            for (group in heldGroups) HLSettingsStatRow(UnsentEntryText.reason(group.reason), "${group.count}")
             if (entries.size > 1 || heldGroups.isNotEmpty()) {
                 HLSettingsActionRow(
                     localizedString(if (entries.isEmpty()) "settings.hkdiag.held_resend" else "sync.unsent.sendAll"), HLSettingsActionRow.Presents.confirm,
@@ -138,7 +138,7 @@ private fun UnsentEntryRow(title: String, detail: String?, asksAgain: Boolean, e
                 HLDeleteMenuItem(delete, identifier = "sync.unsent.discard")
             },
             row.testTag("sync.unsent.row"), enabled,
-        ) { HLRow(title, detail = detail, accessory = HLRowAccessory.Menu, wraps = true) }
+        ) { HLRow(title, detail = detail, accessory = HLRowAccessory.Menu) }
     }
 }
 

@@ -52,7 +52,7 @@ private fun Card(profile: EmergencyProfile, edit: () -> Unit) = HLCard(
         key(row.id) {
             HLSettingsStatRow(
                 localizedString(row.label), row.value ?: localizedString("emergencyProfile.value.none"), Modifier.testTag("aboutMe.${row.label}"),
-                tint = if (row.value == null) HLText.tertiary else HLText.secondary, wrapsLabel = true,
+                tint = if (row.value == null) HLText.tertiary else HLText.secondary,
             )
         }
     }

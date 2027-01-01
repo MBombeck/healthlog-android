@@ -12,6 +12,7 @@ import androidx.compose.animation.slideOutVertically
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.heightIn
@@ -56,18 +57,16 @@ fun HLUndoToast(message: String, ttlSeconds: Int, onUndo: () -> Unit, onDismiss:
             )
         },
     ) {
-        Row(
-            Modifier
-                .hlShadow(HLShadow.card, Capsule)
-                .background(HLColor.inkScrim, Capsule)
-                .strokeBorder(Color.White.opacity(0.12), 0.5.dp, Capsule)
-                .heightIn(min = 52.dp)
-                .padding(start = HLSpace.lg, end = HLSpace.sm, top = HLSpace.sm, bottom = HLSpace.sm),
-            horizontalArrangement = Arrangement.spacedBy(HLSpace.sm),
-            verticalAlignment = Alignment.CenterVertically,
-        ) {
-            Image("arrow.uturn.backward.circle.fill", font = Font.hlBody, foregroundStyle = Color.White.opacity(0.85))
-            Text(message, Modifier.weight(1f, fill = false), Font.hlSubhead.weight(Font.Weight.semibold), Color.White)
+        // Beside large words the button leaves no room for them, so it goes under them.
+        val stacked = HLAdaptiveStack.isStacked(at = LocalDynamicTypeSize.current)
+        val shape = if (stacked) RoundedRectangle(26.dp) else Capsule
+        val words = @Composable {
+            Row(horizontalArrangement = Arrangement.spacedBy(HLSpace.sm), verticalAlignment = Alignment.CenterVertically) {
+                Image("arrow.uturn.backward.circle.fill", font = Font.hlBody, foregroundStyle = Color.White.opacity(0.85))
+                Text(message, font = Font.hlSubhead.weight(Font.Weight.semibold), foregroundStyle = Color.White)
+            }
+        }
+        val button = @Composable {
             Button(onUndo, Modifier.testTag("hl.undoToast.undo")) {
                 Text(
                     undo,
@@ -75,6 +74,23 @@ fun HLUndoToast(message: String, ttlSeconds: Int, onUndo: () -> Unit, onDismiss:
                     Font.hlSubhead.weight(Font.Weight.semibold),
                     Color.White,
                 )
+            }
+        }
+        val pill = Modifier
+            .hlShadow(HLShadow.card, shape)
+            .background(HLColor.inkScrim, shape)
+            .strokeBorder(Color.White.opacity(0.12), 0.5.dp, shape)
+            .heightIn(min = 52.dp)
+            .padding(start = HLSpace.lg, end = HLSpace.sm, top = HLSpace.sm, bottom = HLSpace.sm)
+        if (stacked) {
+            Column(pill, Arrangement.spacedBy(HLSpace.xs), Alignment.End) {
+                words()
+                button()
+            }
+        } else {
+            Row(pill, Arrangement.spacedBy(HLSpace.sm), Alignment.CenterVertically) {
+                Box(Modifier.weight(1f, fill = false)) { words() }
+                button()
             }
         }
     }

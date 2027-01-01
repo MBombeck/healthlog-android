@@ -120,8 +120,6 @@ data class HLRowConfiguration(
     val stacking: Stacking = Stacking.accessibilitySizes,
     val trailingFit: TrailingFit = TrailingFit.shared,
     val minHeight: Dp? = HLRowMetrics.minHeight,
-    /** A list row keeps to two lines for the detail. An explanation wraps at every size. */
-    val limitsLines: Boolean = true,
     /** Whether the row keeps the glyph slot of its group although it shows no glyph. */
     val keepsValueLine: Boolean = true,
 ) {
@@ -168,7 +166,7 @@ data class HLRowConfiguration(
 
         /** A row that ends in a switch. */
         val toggle: HLRowConfiguration
-            get() = HLRowConfiguration(stacking = Stacking.never, trailingFit = TrailingFit.intrinsic, limitsLines = false, keepsValueLine = false)
+            get() = HLRowConfiguration(stacking = Stacking.never, trailingFit = TrailingFit.intrinsic, keepsValueLine = false)
 
         /** Label and figure of a table of facts. Not a control, so it keeps the height of its text. */
         val stat: HLRowConfiguration get() = HLRowConfiguration(alignment = VerticalAlignment.firstTextBaseline, minHeight = null)
@@ -182,7 +180,6 @@ data class HLRowConfiguration(
                 stacking = Stacking.never,
                 trailingFit = TrailingFit.intrinsic,
                 minHeight = null,
-                limitsLines = false,
                 keepsValueLine = false,
             )
     }
@@ -294,9 +291,10 @@ private fun HLRowParts.stacked() {
     }
 }
 
+// omitted: HLRowLineLimits, hlRowTitleLines, limitsLines: no line of a row is limited, the next comment says why
+/** Neither line is cut: the title is often the name of a medication, and the detail may end in a date. */
 @Composable
 private fun HLRowParts.labels() {
-    val typeSize = LocalDynamicTypeSize.current
     val halfCapHeight = HLRowLayoutAlignment.titleCapHeight / 2
     Column(verticalArrangement = Arrangement.spacedBy(HLRowMetrics.labelSpacing)) {
         Text(
@@ -309,7 +307,7 @@ private fun HLRowParts.labels() {
             configuration.titleTint,
         )
         if (subtitle != null) {
-            Text(subtitle, font = HLTextRole.rowSubtitle.font, foregroundStyle = HLTextRole.rowSubtitle.color, lineLimit = HLRowLineLimits.subtitle(configuration.limitsLines, typeSize))
+            Text(subtitle, font = HLTextRole.rowSubtitle.font, foregroundStyle = HLTextRole.rowSubtitle.color)
         }
     }
 }
@@ -440,12 +438,3 @@ object HLRowTitle {
 /** The title of a row on its own, for a picker or a date field that brings the rest of the row. */
 @Composable
 fun HLRowTitle(title: String, modifier: Modifier = Modifier) = Text(title, modifier, HLRowTitle.font, HLText.primary)
-
-/**
- * The line limit of a row's detail: two, and none at the accessibility sizes.
- * The title has none, because it is often the name of a medication.
- */
-object HLRowLineLimits {
-    // omitted: hlRowTitleLines, titleLines: two lines in a list that stands narrow beside its detail on an iPad
-    fun subtitle(limitsLines: Boolean, dynamicTypeSize: DynamicTypeSize): Int? = if (limitsLines && !dynamicTypeSize.isAccessibilitySize) 2 else null
-}

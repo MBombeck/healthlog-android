@@ -198,14 +198,43 @@ def permission():
     return shell(f"dumpsys package {APP} | grep -i 'POST_NOTIFICATIONS: '").strip()
 
 
+class NotHere(Exception):
+    """The phone has nothing of what the case is about. That is no failure, and no proof either."""
+
+
+def sdk():
+    return int(shell("getprop ro.build.version.sdk"))
+
+
+def has_the_right():
+    if sdk() < 31:
+        raise NotHere("before Android 12 nobody can take the right to exact alarms away")
+
+
+def silence():
+    """Before Android 13 there is no permission to refuse, only the switch of the settings."""
+    shell(f"am start -W -a android.settings.APP_NOTIFICATION_SETTINGS --es android.provider.extra.APP_PACKAGE {APP}", check=True)
+    switch = lambda: next((n for n in drive.screen() if n.get("class") == "android.widget.Switch"), None)
+    node = until("the switch for notifications", switch, 20)
+    assert node.get("checked") == "true", "the notifications were off already"
+    drive.tap(node)
+    until("the notifications are off", lambda: (now := switch()) is not None and now.get("checked") == "false", 20)
+    shell("input keyevent KEYCODE_HOME")
+
+
 def fresh(notifications=True, exact=True):
+    if not exact:
+        has_the_right()
     wake()
     shell("dumpsys deviceidle unforce; dumpsys battery reset; cmd connectivity airplane-mode disable; settings put global auto_time 0; settings put global auto_time_zone 0")
     shell(f"pm clear {APP}", check=True)
     shell(f"dumpsys deviceidle whitelist -{APP}")
     shell(f"am set-standby-bucket {APP} active")
-    # Before Android 13 nobody is asked.
-    if notifications and int(shell("getprop ro.build.version.sdk")) >= 33:
+    if sdk() < 33:
+        # `pm clear` has put the switch back.
+        if not notifications:
+            silence()
+    elif notifications:
         # With the mark of an answer: what nobody answered Android may take back at the next start.
         shell(f"pm grant {APP} android.permission.POST_NOTIFICATIONS; pm set-permission-flags {APP} android.permission.POST_NOTIFICATIONS user-set", check=True)
     shell(f"appops set {APP} SCHEDULE_EXACT_ALARM {'allow' if exact else 'deny'}")
@@ -230,13 +259,15 @@ def case(name):
         try:
             said = body() or ""
             results.append((name, "ok", said))
+        except NotHere as reason:
+            results.append((name, "not here", str(reason)))
         except Exception as error:  # noqa: BLE001 - every case has to be tried
             traceback.print_exc()
             results.append((name, "FAILED", str(error).replace("\n", " ")[:600]))
             (OUT / f"{len(results)}-alarms.txt").write_text(shell(f"dumpsys alarm | grep -B2 -A12 {APP}"))
             (OUT / f"{len(results)}-log.txt").write_text(json.dumps(log(), indent=1) + shell(f"logcat -d -t 4000 | grep -E ' WM-|AndroidRuntime|HealthLog|{APP}' | grep -v WindowManager | tail -150"))
             subprocess.run(f"adb exec-out screencap -p > '{OUT}/{len(results)}.png'", shell=True)
-        print(f"{results[-1][1]:7} {name} ({time.monotonic() - begin:.0f} s) {results[-1][2]}", flush=True)
+        print(f"{results[-1][1]:8} {name} ({time.monotonic() - begin:.0f} s) {results[-1][2]}", flush=True)
 
     return run
 
@@ -342,6 +373,7 @@ def bucket():
 
 @case("D5 the right is taken away, the hourly job sets the alarms anew, and the phone still rings")
 def without_right():
+    has_the_right()
     fresh()
     shell("logcat -c")
     moments = set_medication(100)
@@ -400,7 +432,7 @@ def unanswered():
 @case("D7 a phone nobody has unlocked since its start says that something is due, and not what")
 def locked():
     if shell("getprop ro.crypto.type").strip() != "file":
-        return "not looked at: this phone keeps nothing locked until then"
+        raise NotHere("this phone keeps nothing locked until then")
     fresh()
     shell("locksettings set-pin 1379", check=True)
     try:
@@ -644,6 +676,6 @@ if "HEALTHLOG_SERVER" in os.environ:
         return f"{seconds(entry):.0f} s after its time, {said}"
 
 
-print("\n".join(f"{state:7} {name}: {said}" for name, state, said in results))
+print("\n".join(f"{state:8} {name}: {said}" for name, state, said in results))
 (OUT / "results.md").write_text("| | |\n|---|---|\n" + "".join(f"| {name} | {state} {said} |\n" for name, state, said in results))
-sys.exit(any(state != "ok" for _, state, _ in results))
+sys.exit(any(state == "FAILED" for _, state, _ in results))

@@ -15,6 +15,15 @@ sealed interface OutboxHoldReason {
     /** Its first send is without an answer for longer than the server knows its key. Only the person can say that it should go out. */
     data object UnconfirmedTooLong : OutboxHoldReason
 
+    /** The server has an entry for the same moment. */
+    data object TimeTaken : OutboxHoldReason
+
+    /** A take stands near this dose that was entered after it. Only the person knows whether it is the same one. */
+    data object TakenSince : OutboxHoldReason
+
+    /** Set aside without an answer of the server: the app could not read its own row, or could not send it. */
+    data object Unsendable : OutboxHoldReason
+
     companion object {
         internal const val parkedPrefix = "parked:"
 
@@ -61,11 +70,11 @@ internal fun OutboxQueue.waitingCount(ops: List<OutboxQueue.Operation>): Int {
     return ops.count { it.id !in liveSendIDs && it.belongs(to = user) }
 }
 
-/** The held rows of the account by reason, the largest group first. */
-suspend fun OutboxQueue.heldGroups(maxAttempts: Int = OutboxReplayService.defaultMaxAttempts): List<OutboxHeldGroup> {
+/** The held rows of the account by reason, the largest group first. [among] leaves out the kinds that are shown one by one. */
+suspend fun OutboxQueue.heldGroups(maxAttempts: Int = OutboxReplayService.defaultMaxAttempts, among: (OutboxKind) -> Boolean = { true }): List<OutboxHeldGroup> {
     val user = currentOwnerProvider()
-    val reasons = snapshot().filter { it.belongs(to = user) }.mapNotNull { it.holdReason(maxAttempts) } +
-        unconfirmedSetAside(user).map { OutboxHoldReason.UnconfirmedTooLong }
+    val reasons = snapshot().filter { it.belongs(to = user) && among(it.kind) }.mapNotNull { it.holdReason(maxAttempts) } +
+        unconfirmedSetAside(user).filter { among(it.kind) }.map { OutboxHoldReason.UnconfirmedTooLong }
     return reasons
         .groupingBy { it }.eachCount().map { OutboxHeldGroup(it.key, it.value) }
         .sortedWith(compareByDescending<OutboxHeldGroup> { it.count }.thenBy { it.reason.toString() })
@@ -76,10 +85,10 @@ internal suspend fun OutboxQueue.unconfirmedSetAside(user: String?): List<Outbox
     deadLetteredOperations().filter { it.belongs(to = user) && OutboxReplayService.unconfirmedSince(it.lastError) != null }
 
 /** "Send again": what the server still refuses is held again with its reason. What was written on a record set aside comes along with it. */
-suspend fun OutboxQueue.rearmHeld(maxAttempts: Int = OutboxReplayService.defaultMaxAttempts): Int {
+suspend fun OutboxQueue.rearmHeld(maxAttempts: Int = OutboxReplayService.defaultMaxAttempts, among: (OutboxKind) -> Boolean = { true }): Int {
     val user = currentOwnerProvider()
-    val held = snapshot().filter { it.belongs(to = user) && it.holdReason(maxAttempts) != null }
-    val setAside = unconfirmedSetAside(user)
+    val held = snapshot().filter { it.belongs(to = user) && among(it.kind) && it.holdReason(maxAttempts) != null }
+    val setAside = unconfirmedSetAside(user).filter { among(it.kind) }
     if (held.isEmpty() && setAside.isEmpty()) return 0
     return kotlinx.coroutines.withContext(isolation) {
         (held.count { resolvedStore().rearm(it.id) } + setAside.count { resolvedStore().resubmit(it.id) }).also { broadcast() }

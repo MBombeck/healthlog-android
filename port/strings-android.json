@@ -1290,6 +1290,96 @@
       "nl": "Deze marker heeft intussen een andere eenheid. Controleer de waarde en sla opnieuw op.",
       "ru": "У этого показателя теперь другая единица. Проверьте значение и сохраните ещё раз.",
       "zh-Hans": "该指标的单位已更改。请检查数值后重新保存。"
+    },
+    "sync.unsent.sendAll": {
+      "en": "Send all again",
+      "de": "Alle erneut senden",
+      "es": "Volver a enviar todo",
+      "ko": "모두 다시 보내기",
+      "nl": "Alles opnieuw versturen",
+      "ru": "Отправить все снова",
+      "zh-Hans": "全部重新发送"
+    },
+    "sync.unsent.sendAnyway": {
+      "en": "Send anyway",
+      "de": "Trotzdem senden",
+      "es": "Enviar de todos modos",
+      "ko": "그래도 보내기",
+      "nl": "Toch versturen",
+      "ru": "Всё равно отправить",
+      "zh-Hans": "仍然发送"
+    },
+    "sync.unsent.timeTaken": {
+      "en": "There is already an entry for this time",
+      "de": "Für diesen Zeitpunkt gibt es schon einen Eintrag",
+      "es": "Ya hay una entrada para este momento",
+      "ko": "이 시각의 기록이 이미 있음",
+      "nl": "Er is al een item voor dit tijdstip",
+      "ru": "Для этого времени уже есть запись",
+      "zh-Hans": "该时间已有记录"
+    },
+    "sync.unsent.takenSince": {
+      "en": "Another intake was recorded since",
+      "de": "Seitdem wurde eine Einnahme eingetragen",
+      "es": "Desde entonces se registró otra toma",
+      "ko": "이후 다른 복용이 기록됨",
+      "nl": "Sindsdien is een inname vastgelegd",
+      "ru": "С тех пор записан другой приём",
+      "zh-Hans": "此后已记录过一次服药"
+    },
+    "sync.unsent.intakeChange": {
+      "en": "Correction",
+      "de": "Korrektur",
+      "es": "Corrección",
+      "ko": "수정",
+      "nl": "Correctie",
+      "ru": "Исправление",
+      "zh-Hans": "更正"
+    },
+    "sync.unsent.intakeRemoval": {
+      "en": "Removal",
+      "de": "Rücknahme",
+      "es": "Eliminación",
+      "ko": "취소",
+      "nl": "Verwijdering",
+      "ru": "Отмена",
+      "zh-Hans": "撤销"
+    },
+    "sync.unsent.removal": {
+      "en": "Deletion",
+      "de": "Löschung",
+      "es": "Eliminación",
+      "ko": "삭제",
+      "nl": "Verwijdering",
+      "ru": "Удаление",
+      "zh-Hans": "删除"
+    },
+    "sync.unsent.restored": {
+      "en": "Restored",
+      "de": "Wiederhergestellt",
+      "es": "Restaurado",
+      "ko": "복원",
+      "nl": "Hersteld",
+      "ru": "Восстановлено",
+      "zh-Hans": "已恢复"
+    },
+    "sync.unsent.discarded": {
+      "en": "Entry discarded",
+      "de": "Eintrag verworfen",
+      "es": "Entrada descartada",
+      "ko": "항목을 버렸습니다",
+      "nl": "Invoer verwijderd",
+      "ru": "Запись отклонена",
+      "zh-Hans": "已放弃条目"
+    },
+    "undo.medication.intake.changeDiscarded": {
+      "en": "Change discarded",
+      "de": "Änderung verworfen",
+      "es": "Cambio descartado",
+      "ko": "변경 내용을 버렸어요",
+      "nl": "Wijziging verwijderd",
+      "ru": "Изменение удалено",
+      "zh-Hans": "已放弃更改"
     }
   },
   "leaving": {

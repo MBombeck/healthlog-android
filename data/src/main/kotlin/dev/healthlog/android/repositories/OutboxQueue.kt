@@ -110,7 +110,7 @@ class OutboxQueue(
 
         /** `takeMedication` over the bulk route. */
         @Serializable
-        data class ReminderIntake(val entry: MedicationsRepository.BulkIntakeEntry)
+        data class ReminderIntake(val entry: MedicationsRepository.BulkIntakeEntry, val resent: ResentDose? = null)
 
         @Serializable
         data class UpdateMood(val id: String, val patch: MoodEntryPatch)
@@ -132,7 +132,7 @@ class OutboxQueue(
 
         /** `logMedicationIntake` over the route of one medication. */
         @Serializable
-        data class LogMedicationIntake(val medicationId: String, val body: MedicationsRepository.MedicationIdIntakeBody)
+        data class LogMedicationIntake(val medicationId: String, val body: MedicationsRepository.MedicationIdIntakeBody, val resent: ResentDose? = null)
 
         inline fun <reified T> encode(payload: T): ByteString = encodeJSON(payload).toByteString()
         inline fun <reified T> decode(payload: ByteString): T = decodeJSON(payload.toByteArray())
@@ -355,3 +355,5 @@ class OutboxQueue(
 // inlined: landedPeerIDs, withDiastolicId: diastolicLanded keeps the id of the second row and writes it into a waiting correction
 // omitted: replacesTake: see MedicationsRepository+WireBodies.kt
 // inlined: replayTrigger: onTurnWaiting
+// inlined: LandedEntity, peerID: landedEntityIDs keeps the id alone, landedDiastolicID the one of the lower value
+// inlined: slotAt: `seen` of UpdateIntake and DeleteIntake names the dose as its scheduledFor

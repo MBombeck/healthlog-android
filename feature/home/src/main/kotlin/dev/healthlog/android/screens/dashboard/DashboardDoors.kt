@@ -23,6 +23,8 @@ class DashboardDoors(
     val openAccount: () -> Unit = {},
     /** The page of the health data of the phone. */
     val openHealthSync: () -> Unit = {},
+    /** The page of the server, with the entries that are not on it. */
+    val openServerSync: () -> Unit = {},
     val openCustomization: () -> Unit = {},
     /** The form of a new entry. */
     val openCapture: () -> Unit = {},

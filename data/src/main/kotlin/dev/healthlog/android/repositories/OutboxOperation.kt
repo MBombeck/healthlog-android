@@ -92,6 +92,9 @@ internal interface OutboxOperationDao {
     @Query("SELECT COUNT(*) FROM outbox_operations WHERE id = :id")
     suspend fun count(id: String): Int
 
+    @Query("UPDATE outbox_operations SET idempotencyKey = :key WHERE id = :id")
+    suspend fun setKey(id: String, key: String)
+
     @Query("UPDATE outbox_operations SET lastError = :note WHERE id = :id")
     suspend fun setLastError(id: String, note: String?)
 

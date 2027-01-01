@@ -63,6 +63,7 @@ class OutboxStore internal constructor(
         ownerUserID: String? = null,
         clientEntityId: String? = null,
         lastError: String? = null,
+        isSetAside: Boolean = false,
     ) {
         if (!isLasting) throw IOException("the outbox file is not open")
         operations.insert(
@@ -76,9 +77,14 @@ class OutboxStore internal constructor(
                 lastError = lastError,
                 ownerUserID = ownerUserID,
                 clientEntityId = clientEntityId,
+                deadLettered = isSetAside,
+                deadLetteredAt = HLClock.now().toEpochMilli().takeIf { isSetAside },
             ),
         )
     }
+
+    /** For a row that is set aside as well. */
+    internal suspend fun rewritePayload(id: UUID, payload: ByteString) = operations.rewritePayload(id.toString(), cipher.encrypt(payload).toByteArray())
 
     /** Id, key, age and attempts stay. False when no waiting row has this id. */
     suspend fun replacePayload(id: UUID, payload: ByteString): Boolean =

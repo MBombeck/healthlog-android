@@ -7548,6 +7548,15 @@
     <string name="sync_status_syncing">Bezig met bijwerken…</string>
     <string name="t_sync_status_syncingcount_caf7">Bezig met bijwerken… nog %1$s</string>
     <string name="sync_status_transmitted">Gegevens verstuurd ✓</string>
+    <string name="sync_unsent_discarded">Invoer verwijderd</string>
+    <string name="sync_unsent_intakechange">Correctie</string>
+    <string name="sync_unsent_intakeremoval">Verwijdering</string>
+    <string name="sync_unsent_removal">Verwijdering</string>
+    <string name="sync_unsent_restored">Hersteld</string>
+    <string name="sync_unsent_sendall">Alles opnieuw versturen</string>
+    <string name="sync_unsent_sendanyway">Toch versturen</string>
+    <string name="sync_unsent_takensince">Sindsdien is een inname vastgelegd</string>
+    <string name="sync_unsent_timetaken">Er is al een item voor dit tijdstip</string>
     <string name="targets_edit_resetbody">Het bereik gaat terug naar de standaardwaarde. De waarden die je hebt ingesteld, worden nergens anders bewaard en kunnen niet worden teruggehaald.</string>
     <string name="targets_edit_resetbodybp">Zowel het systolische als het diastolische bereik gaan terug naar de standaardwaarde. De waarden die je hebt ingesteld, worden nergens anders bewaard en kunnen niet worden teruggehaald.</string>
     <string name="targets_edit_resetconfirm">Doel herstellen</string>
@@ -7723,6 +7732,7 @@
     <string name="undo_action_undo">Ongedaan maken</string>
     <string name="undo_measurement_removed">Meting verwijderd</string>
     <string name="undo_medication_archived">Medicijn gearchiveerd</string>
+    <string name="undo_medication_intake_changediscarded">Wijziging verwijderd</string>
     <string name="undo_medication_intake_deleted">Inname verwijderd</string>
     <string name="undo_medication_skipped">Overgeslagen</string>
     <string name="undo_medication_taken">Gemarkeerd als ingenomen</string>

@@ -7548,6 +7548,15 @@
     <string name="sync_status_syncing">Wird aktualisiert…</string>
     <string name="t_sync_status_syncingcount_caf7">Wird aktualisiert… %1$s ausstehend</string>
     <string name="sync_status_transmitted">Daten übermittelt ✓</string>
+    <string name="sync_unsent_discarded">Eintrag verworfen</string>
+    <string name="sync_unsent_intakechange">Korrektur</string>
+    <string name="sync_unsent_intakeremoval">Rücknahme</string>
+    <string name="sync_unsent_removal">Löschung</string>
+    <string name="sync_unsent_restored">Wiederhergestellt</string>
+    <string name="sync_unsent_sendall">Alle erneut senden</string>
+    <string name="sync_unsent_sendanyway">Trotzdem senden</string>
+    <string name="sync_unsent_takensince">Seitdem wurde eine Einnahme eingetragen</string>
+    <string name="sync_unsent_timetaken">Für diesen Zeitpunkt gibt es schon einen Eintrag</string>
     <string name="targets_edit_resetbody">Der Bereich kehrt zum Standard zurück. Die von dir gesetzten Werte werden nirgends sonst gespeichert und lassen sich nicht wiederherstellen.</string>
     <string name="targets_edit_resetbodybp">Sowohl der systolische als auch der diastolische Bereich kehren zum Standard zurück. Die von dir gesetzten Werte werden nirgends sonst gespeichert und lassen sich nicht wiederherstellen.</string>
     <string name="targets_edit_resetconfirm">Ziel zurücksetzen</string>
@@ -7723,6 +7732,7 @@
     <string name="undo_action_undo">Rückgängig</string>
     <string name="undo_measurement_removed">Messung entfernt</string>
     <string name="undo_medication_archived">Medikament archiviert</string>
+    <string name="undo_medication_intake_changediscarded">Änderung verworfen</string>
     <string name="undo_medication_intake_deleted">Einnahme gelöscht</string>
     <string name="undo_medication_skipped">Übersprungen</string>
     <string name="undo_medication_taken">Als genommen markiert</string>

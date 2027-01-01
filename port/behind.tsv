@@ -122,7 +122,6 @@ HealthLog/Screens/Medications/MedicationScheduleSection.swift	e10ccfa1d4bd07d5	5
 HealthLog/Screens/Medications/MedicationsLayoutCustomizeSheet.swift	79074aea27cdea0e	9115788f622a4495	changed since iOS 1.7.3, reference is iOS 1.8.0 (ported)
 HealthLog/Screens/Medications/MedicationsScreen+EmptyStates.swift	659c08015b1877b4	a67b93437b070bc9	changed since iOS 1.7.3, reference is iOS 1.8.0 (ported)
 HealthLog/Screens/Notifications/NotificationDiagnosticsScreen.swift	87e4b7866712bcb3	3ccde3a7ad601012	changed since iOS 1.7.3, reference is iOS 1.8.0 (adapter)
-HealthLog/Screens/Notifications/NotificationsScreen+Cards.swift	cf41c939c45abba8	a925d0ec2e9e8b3a	changed since iOS 1.7.3, reference is iOS 1.8.0 (ported)
 HealthLog/Screens/Notifications/NotificationsScreen.swift	11051de58d21c89c	381a1464c36045a7	changed since iOS 1.7.3, reference is iOS 1.8.0 (ported)
 HealthLog/Screens/PersonalSettings/EditProfileFormValidator.swift	b3d57a9a814f28f6	30299599897e1a59	changed since iOS 1.8.0, reference is iOS 1.8.0 (ported)
 HealthLog/Screens/PersonalSettings/EditProfileScreen+InsuranceNumber.swift	0f94050d23a2aab5	087d43c23dc4ead8	changed since iOS 1.8.0, reference is iOS 1.8.0 (ported)

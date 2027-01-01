@@ -88,6 +88,7 @@ fun HLSparkline(
         progress.snapTo(0f)
         progress.animateTo(1f, spring)
     }
+    val drawn = rememberDrawIn()
     Spacer(
         modifier
             .fillMaxSize()
@@ -101,8 +102,8 @@ fun HLSparkline(
                 val domain = HLSparkline.yDomain(shown, minimumSpan)
                 fun y(value: Double) = (size.height * (1 - (value - domain.start) / (domain.endInclusive - domain.start))).toFloat()
                 when (mode) {
-                    HLSparkline.Mode.line -> drawSeries(shown.mapIndexed { index, value -> Offset(size.width * index / (shown.size - 1), y(value)) }, tint, smoothing)
-                    HLSparkline.Mode.bar -> drawBars(shown.map(::y), tint)
+                    HLSparkline.Mode.line -> drawnIn(drawn.value) { drawSeries(shown.mapIndexed { index, value -> Offset(size.width * index / (shown.size - 1), y(value)) }, tint, smoothing) }
+                    HLSparkline.Mode.bar -> drawnIn(drawn.value) { drawBars(shown.map(::y), tint) }
                 }
             },
     )

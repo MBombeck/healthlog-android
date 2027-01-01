@@ -20,7 +20,6 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.hapticfeedback.HapticFeedbackType
 import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.ui.layout.Layout
 import androidx.compose.ui.semantics.Role
@@ -78,7 +77,7 @@ fun <T> SegmentedPicker(
                             enabled = isEnabled,
                             role = Role.Tab,
                             onClick = {
-                                if (!isSelected) haptics.performHapticFeedback(HapticFeedbackType.SegmentTick)
+                                if (!isSelected) haptics.performHapticFeedback(HLHaptic.selection)
                                 onSelect(option)
                             },
                         )
@@ -179,7 +178,7 @@ fun <T> MenuPicker(
                 Section(group.title) {
                     group.options.forEachIndexed { index, option ->
                         Button(titles[place][index], systemImage?.invoke(option), isSelected = option == selection, subtitle = detail(option)) {
-                            if (option != selection) haptics.performHapticFeedback(HapticFeedbackType.SegmentTick)
+                            if (option != selection) haptics.performHapticFeedback(HLHaptic.selection)
                             onSelect(option)
                         }
                     }

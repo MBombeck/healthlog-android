@@ -12,7 +12,6 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.hapticfeedback.HapticFeedbackType
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.ui.platform.testTag
@@ -25,6 +24,7 @@ import dev.healthlog.android.designsystem.HLButton
 import dev.healthlog.android.designsystem.HLCard
 import dev.healthlog.android.designsystem.HLCardStyle
 import dev.healthlog.android.designsystem.HLColor
+import dev.healthlog.android.designsystem.HLHaptic
 import dev.healthlog.android.designsystem.HLIconSize
 import dev.healthlog.android.designsystem.HLLayout
 import dev.healthlog.android.designsystem.HLSpace
@@ -115,7 +115,7 @@ private fun CopyButton(word: String, done: String, identifier: String, secret: S
         localizedString(if (didCopy) done else word), Modifier.testTag(identifier), systemImage = if (didCopy) "checkmark.circle.fill" else "doc.on.doc", variant = HLButton.Variant.secondary,
     ) {
         copySensitive(context, lifecycle, secret)
-        haptics.performHapticFeedback(HapticFeedbackType.Confirm)
+        haptics.performHapticFeedback(HLHaptic.success)
         didCopy = true
     }
 }

@@ -2,7 +2,6 @@ package dev.healthlog.android.screens.notifications
 
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.hapticfeedback.HapticFeedbackType
 import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.semantics.semantics
@@ -10,6 +9,7 @@ import dev.healthlog.android.designsystem.HLButton
 import dev.healthlog.android.designsystem.HLButtonPair
 import dev.healthlog.android.designsystem.HLCard
 import dev.healthlog.android.designsystem.HLColor
+import dev.healthlog.android.designsystem.HLHaptic
 import dev.healthlog.android.designsystem.HLIconTextRow
 import dev.healthlog.android.designsystem.HLSettingsToggleRow
 import dev.healthlog.android.designsystem.HLTextRole
@@ -62,7 +62,7 @@ internal fun ServiceChannelCard(
                     HLButton(
                         localizedString("notifications.channel.test"), Modifier.testTag("notifications.$channel.testButton"), systemImage = "paperplane",
                         variant = HLButton.Variant.secondary, isLoading = isWorking, enabled = !isWorking && canTest,
-                    ) { Task { if (onTest()) haptics.performHapticFeedback(HapticFeedbackType.Confirm) } }
+                    ) { Task { if (onTest()) haptics.performHapticFeedback(HLHaptic.success) } }
                 },
             )
         } else {

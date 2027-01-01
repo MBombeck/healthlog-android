@@ -28,7 +28,6 @@ import androidx.compose.runtime.withFrameNanos
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.hapticfeedback.HapticFeedbackType
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.layout.onGloballyPositioned
 import androidx.compose.ui.layout.onSizeChanged
@@ -155,13 +154,13 @@ private fun <Item : Any> Handle(state: ReorderState<Item>, item: Item, scope: Co
             detectVerticalDragGestures(
                 onDragStart = {
                     state.held = item
-                    haptics.performHapticFeedback(HapticFeedbackType.LongPress)
+                    haptics.performHapticFeedback(HLHaptic.lift)
                 },
                 onDragEnd = ::drop,
                 onDragCancel = ::drop,
             ) { change, amount ->
                 change.consume()
-                if (state.drag(item, amount, scope, glide)) haptics.performHapticFeedback(HapticFeedbackType.SegmentTick)
+                if (state.drag(item, amount, scope, glide)) haptics.performHapticFeedback(HLHaptic.selection)
             }
         },
         Alignment.Center,

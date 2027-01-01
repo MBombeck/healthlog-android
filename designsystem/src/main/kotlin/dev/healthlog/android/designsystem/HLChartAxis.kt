@@ -143,6 +143,7 @@ fun HLChart(
     val format = HLChartDateAxis.step(dates.endInclusive.timeIntervalSince(dates.start)).format
     val grid = HLChartTints.series.opacity(HLChartGrid.lineOpacity)
     val tick = HLText.tertiary
+    val drawn = rememberDrawIn()
     var plotSize by remember { mutableStateOf<Size?>(null) }
     var origin by remember { mutableStateOf(Offset.Zero) }
     fun proxy(size: Size) = HLChartProxy(size, shownDates.start, shownDates.endInclusive, shownDomain.start, shownDomain.endInclusive, origin)
@@ -169,7 +170,7 @@ fun HLChart(
                 },
             ) {
                 plotSize?.let { underlay?.invoke(this, proxy(it)) }
-                Spacer(Modifier.fillMaxSize().drawBehind { plot(proxy(size)) })
+                Spacer(Modifier.fillMaxSize().drawBehind { drawnIn(drawn.value) { plot(proxy(size)) } })
                 plotSize?.let { overlay?.invoke(proxy(it)) }
             }
             for (value in ticks) Text(HLChartAxis.valueLabel(value, label), HLTextRole.chartAxis)

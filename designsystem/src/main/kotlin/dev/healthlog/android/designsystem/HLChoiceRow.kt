@@ -4,7 +4,6 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.alpha
-import androidx.compose.ui.hapticfeedback.HapticFeedbackType
 import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.selected
@@ -57,7 +56,7 @@ fun HLChoiceRow(
     action: () -> Unit,
 ) {
     val haptics = LocalHapticFeedback.current
-    OnChange(isSelected) { _, _ -> haptics.performHapticFeedback(HapticFeedbackType.SegmentTick) }
+    OnChange(isSelected) { _, _ -> haptics.performHapticFeedback(HLHaptic.selection) }
     val leads = HLChoiceRow.edge(mode) == HLChoiceRow.Edge.leading
     HLRowButton(action, modifier.semantics { if (isSelected) selected = true }, enabled) {
         // The mark keeps its side at every size: under the title it would read as a second line, not as the choice.

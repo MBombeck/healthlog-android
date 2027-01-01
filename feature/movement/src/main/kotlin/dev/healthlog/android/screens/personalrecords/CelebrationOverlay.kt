@@ -24,7 +24,6 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.hapticfeedback.HapticFeedbackType
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.ui.platform.testTag
@@ -37,6 +36,7 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import dev.healthlog.android.designsystem.Font
 import dev.healthlog.android.designsystem.HLColor
+import dev.healthlog.android.designsystem.HLHaptic
 import dev.healthlog.android.designsystem.HLRadius
 import dev.healthlog.android.designsystem.HLSpace
 import dev.healthlog.android.designsystem.HLSurface
@@ -45,6 +45,7 @@ import dev.healthlog.android.designsystem.HLValueFormat
 import dev.healthlog.android.designsystem.Image
 import dev.healthlog.android.designsystem.LocalAccessibilityReduceMotion
 import dev.healthlog.android.designsystem.Text
+import dev.healthlog.android.designsystem.hlBounces
 import dev.healthlog.android.designsystem.hlGlassBackground
 import dev.healthlog.android.designsystem.localizedString
 import dev.healthlog.android.designsystem.opacity
@@ -66,10 +67,10 @@ fun CelebrationOverlay(record: PersonalRecord, units: UnitPreferences, onDismiss
     val haptics = LocalHapticFeedback.current
     val dismiss by rememberUpdatedState(onDismiss)
     LaunchedEffect(record.id) {
-        haptics.performHapticFeedback(HapticFeedbackType.Confirm)
+        haptics.performHapticFeedback(HLHaptic.success)
         repeat(2) {
             delay(80.milliseconds)
-            haptics.performHapticFeedback(HapticFeedbackType.LongPress)
+            haptics.performHapticFeedback(HLHaptic.lift)
         }
         delay(2340.milliseconds)
         dismiss()
@@ -96,7 +97,7 @@ fun CelebrationOverlay(record: PersonalRecord, units: UnitPreferences, onDismiss
             Arrangement.spacedBy(HLSpace.sm),
             Alignment.CenterHorizontally,
         ) {
-            Image("rosette", font = Font.system(64.dp, Font.Weight.bold))
+            Image("rosette", Modifier.hlBounces(), Font.system(64.dp, Font.Weight.bold))
             Text(localizedString("New record!"), font = Font.hlTitle1, foregroundStyle = ink)
             Text(MetricTypeLocalisation.label(forType = record.base.metricType), font = Font.hlSubhead.weight(Font.Weight.semibold), foregroundStyle = ink.opacity(0.9), multilineTextAlignment = TextAlign.Center)
             Text(CelebrationOverlay.valueText(record.base, units), font = Font.hlTitle3.monospacedDigit(), foregroundStyle = ink, multilineTextAlignment = TextAlign.Center)
@@ -158,5 +159,6 @@ internal data class Particle(val id: Int, val origin: Offset, val velocity: Offs
 }
 
 // inlined: confettiCanvas, maxParticleLifespan, burstFinished, start, celebrate, celebrationTask, successTick, heavyTick, t, announcement: in the overlay and in Confetti
-// omitted: symbolEffect, snappy 0.18: the sign bounces once; symbols here have no such effect
+// inlined: symbolEffect: hlBounces
+// omitted: snappy 0.18: turns the bounce on; here it begins with the overlay
 // inlined: size 8: a radius of 4 dp in Confetti

@@ -14,7 +14,6 @@ import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.hapticfeedback.HapticFeedbackType
 import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.text.input.KeyboardType
@@ -30,6 +29,7 @@ import dev.healthlog.android.designsystem.HLColor
 import dev.healthlog.android.designsystem.HLDateFormat
 import dev.healthlog.android.designsystem.HLEmptyState
 import dev.healthlog.android.designsystem.HLFlowLayout
+import dev.healthlog.android.designsystem.HLHaptic
 import dev.healthlog.android.designsystem.HLHitTarget
 import dev.healthlog.android.designsystem.HLIconButton
 import dev.healthlog.android.designsystem.HLIconButtonSize
@@ -195,7 +195,7 @@ internal fun ValueRangeFilterControl(
                 HLIconButton("xmark.circle.fill", localizedString("Clear value range"), size = HLIconButtonSize.inline) {
                     onMin("")
                     onMax("")
-                    haptics.performHapticFeedback(HapticFeedbackType.SegmentTick)
+                    haptics.performHapticFeedback(HLHaptic.selection)
                 }
             }
         }
@@ -238,7 +238,7 @@ internal fun DateRangeFilterControl(isExpanded: Boolean, onToggle: () -> Unit, f
             ) {
                 onFrom(null)
                 onTo(null)
-                haptics.performHapticFeedback(HapticFeedbackType.SegmentTick)
+                haptics.performHapticFeedback(HLHaptic.selection)
             }
         }
     }

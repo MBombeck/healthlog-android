@@ -13,7 +13,6 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.hapticfeedback.HapticFeedbackType
 import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.semantics.Role
@@ -33,6 +32,7 @@ import dev.healthlog.android.designsystem.HLCardLayout
 import dev.healthlog.android.designsystem.HLColor
 import dev.healthlog.android.designsystem.HLDateFormat
 import dev.healthlog.android.designsystem.HLEmptyState
+import dev.healthlog.android.designsystem.HLHaptic
 import dev.healthlog.android.designsystem.HLHitTarget
 import dev.healthlog.android.designsystem.HLIconSize
 import dev.healthlog.android.designsystem.HLPage
@@ -97,7 +97,7 @@ fun AnstehendeEinnahmenSheet(store: MedicationsStore, doors: DashboardDoors = Da
         Task {
             val outcome = store.markIntakeQuickUndoable(intakeId, IntakeStatus.taken, injectionSite = site)
             // iOS says nothing here, and the ring just goes back.
-            if (outcome is WriteOutcome.Failed) refusal = outcome.error else haptics.performHapticFeedback(HapticFeedbackType.Confirm)
+            if (outcome is WriteOutcome.Failed) refusal = outcome.error else haptics.performHapticFeedback(HLHaptic.success)
         }
         Unit
     }

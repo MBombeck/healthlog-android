@@ -214,11 +214,10 @@ def has_the_right():
 def silence():
     """Before Android 13 there is no permission to refuse, only the switch of the settings."""
     shell(f"am start -W -a android.settings.APP_NOTIFICATION_SETTINGS --es android.provider.extra.APP_PACKAGE {APP}", check=True)
-    switch = lambda: next((n for n in drive.screen() if n.get("class") == "android.widget.Switch"), None)
-    node = until("the switch for notifications", switch, 20)
-    assert node.get("checked") == "true", "the notifications were off already"
-    drive.tap(node)
-    until("the notifications are off", lambda: (now := switch()) is not None and now.get("checked") == "false", 20)
+    said = lambda: re.search(rf"AppSettings: {re.escape(APP)} .*importance=NONE", shell("dumpsys notification"))
+    assert not said(), "the notifications were off already"
+    drive.tap(until("the switch for notifications", lambda: next((n for n in drive.screen() if n.get("text") == "Show notifications"), None), 20))
+    until("the notifications are off", said, 20)
     shell("input keyevent KEYCODE_HOME")
 
 
@@ -266,6 +265,7 @@ def case(name):
             results.append((name, "FAILED", str(error).replace("\n", " ")[:600]))
             (OUT / f"{len(results)}-alarms.txt").write_text(shell(f"dumpsys alarm | grep -B2 -A12 {APP}"))
             (OUT / f"{len(results)}-log.txt").write_text(json.dumps(log(), indent=1) + shell(f"logcat -d -t 4000 | grep -E ' WM-|AndroidRuntime|HealthLog|{APP}' | grep -v WindowManager | tail -150"))
+            (OUT / f"{len(results)}-sound.txt").write_text(shell("settings get system alarm_alert; dumpsys audio; logcat -d -t 20000 | grep -iE 'ringtone|NotificationPlayer|NotificationService|MediaPlayer|AudioTrack|MediaScanner|MediaProvider' | tail -80"))
             subprocess.run(f"adb exec-out screencap -p > '{OUT}/{len(results)}.png'", shell=True)
         print(f"{results[-1][1]:8} {name} ({time.monotonic() - begin:.0f} s) {results[-1][2]}", flush=True)
 

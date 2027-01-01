@@ -1,11 +1,16 @@
 package dev.healthlog.android.testing.capture
 
+import androidx.compose.ui.semantics.SemanticsActions
 import androidx.compose.ui.semantics.SemanticsNode
 import androidx.compose.ui.semantics.SemanticsProperties
 import androidx.compose.ui.semantics.SemanticsPropertyKey
 import androidx.compose.ui.semantics.getOrNull
+import androidx.compose.ui.test.SemanticsMatcher
+import androidx.compose.ui.test.SemanticsNodeInteraction
 import androidx.compose.ui.test.isRoot
 import androidx.compose.ui.test.junit4.ComposeContentTestRule
+import androidx.compose.ui.test.performScrollTo
+import androidx.compose.ui.test.performSemanticsAction
 import dev.healthlog.android.testing.server.answersUnderWay
 import kotlin.time.Duration
 import kotlin.time.Duration.Companion.seconds
@@ -32,6 +37,31 @@ fun ComposeContentTestRule.settle(limit: Duration = 30.seconds) {
         Thread.sleep(20)
     }
 }
+
+/**
+ * Brings [node] into view once the page is quiet. An answer that asks the next question leaves a moment in which none is
+ * under way. What comes after it moves the page under the scroll, and then the way is gone once more from the top.
+ */
+fun ComposeContentTestRule.scrollTo(node: SemanticsNodeInteraction) {
+    settle()
+    repeat(5) {
+        val length = lengths()
+        node.performScrollTo()
+        val before = look()
+        settle()
+        if (look() == before && lengths() == length) return
+        val pages = onAllNodes(SemanticsMatcher.keyIsDefined(SemanticsActions.ScrollBy))
+        for (index in pages.fetchSemanticsNodes().indices) pages[index].performSemanticsAction(SemanticsActions.ScrollBy) { it(0f, -FAR) }
+        settle()
+    }
+}
+
+/** How far each page can be scrolled. A lazy list only guesses it, and its guess changes with the place. */
+private fun ComposeContentTestRule.lengths(): List<Float> =
+    onAllNodes(SemanticsMatcher.keyIsDefined(SemanticsProperties.VerticalScrollAxisRange)).fetchSemanticsNodes()
+        .filter { it.config.getOrNull(SemanticsActions.ScrollToIndex) == null }.map { it.config[SemanticsProperties.VerticalScrollAxisRange].maxValue() }
+
+private const val FAR = 100_000f
 
 /** Everything a person would see change, as one text. */
 fun ComposeContentTestRule.look(): String = buildString {

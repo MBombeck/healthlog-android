@@ -15,6 +15,7 @@ import dev.healthlog.android.screens.lifecircumstances.text
 import dev.healthlog.android.screens.shared.RelatedRecordDestination
 import dev.healthlog.android.stores.MoreRoute
 import dev.healthlog.android.testing.capture.CaptureVariant
+import dev.healthlog.android.testing.capture.settle
 import dev.healthlog.android.util.localized
 import java.util.concurrent.CountDownLatch
 import org.junit.Assert.assertEquals
@@ -103,6 +104,7 @@ class LeavingAPageTest(private val variant: CaptureVariant) : HealthRecordCaptur
         val screen = tab("harness-related-stays", MoreRoute.vaccinations) { world, leaveAndReturn ->
             push(world, PushedPage { RelatedRecordDestination(link, world.container, world.routes, openRelated = { null }, onBack = { world.container.appRouter.morePath.pop() }) })
             waitForTag("illness.detail.logDay")
+            settle()
             world.mode = HealthRecordWorld.Mode.broken
             leaveAndReturn()
         }

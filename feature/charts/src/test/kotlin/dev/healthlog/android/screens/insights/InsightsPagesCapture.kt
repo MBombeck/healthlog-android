@@ -19,7 +19,6 @@ import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.junit4.ComposeContentTestRule
 import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.performClick
-import androidx.compose.ui.test.performScrollTo
 import androidx.compose.ui.test.performSemanticsAction
 import androidx.compose.ui.test.performTextReplacement
 import androidx.compose.ui.test.performTouchInput
@@ -42,6 +41,7 @@ import dev.healthlog.android.stores.load
 import dev.healthlog.android.testing.capture.CaptureVariant
 import dev.healthlog.android.testing.capture.CapturedScreen
 import dev.healthlog.android.testing.capture.ScreenCapture
+import dev.healthlog.android.testing.capture.scrollTo
 import dev.healthlog.android.testing.capture.settle
 import dev.healthlog.android.util.HLClock
 import dev.healthlog.android.util.InMemoryUserDefaults
@@ -106,8 +106,7 @@ class InsightsPagesCapture(variant: CaptureVariant) : ScreenCapture(variant) {
             waitForIdle()
             onAllNodes(hasTestTag(tag), useUnmergedTree = true).fetchSemanticsNodes().isNotEmpty()
         }
-        settle()
-        runCatching { onAllNodes(hasTestTag(tag), useUnmergedTree = true)[0].performScrollTo() }
+        runCatching { scrollTo(onAllNodes(hasTestTag(tag), useUnmergedTree = true)[0]) }
         waitForIdle()
     }
 

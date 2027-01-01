@@ -275,8 +275,7 @@ class MedicationsFlowTest {
     /** The form over the card of Naproxen, whose 08:00 dose is open at 10:41. */
     private fun openForm() {
         open()
-        onCard("nap", localized("med.dose.action.take")).performScrollTo().performTouchInput { longClick() }
-        compose.onAllNodesWithText(localized("med.card.action.deviating_dose")).onFirst().performClick()
+        compose.openDeviatingDose()
         compose.waitForTag("med.intake_form.save")
     }
 

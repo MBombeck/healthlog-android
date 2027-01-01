@@ -106,6 +106,10 @@ class MedicationsWorld(
     @Volatile
     var morningRow: String? = "t-nap-1"
 
+    /** Set: today's list names no dose of Naproxen, and the medication no next one, as on a server that sends none. */
+    @Volatile
+    var todayLeavesNaproxenOut = false
+
     /** Set: the rows of Naproxen say nothing of today. An older server is asked for them before a dose is written. */
     @Volatile
     var hasNoRowsOfNaproxen = false
@@ -147,6 +151,10 @@ class MedicationsWorld(
         runBlocking { container.authStore.bootstrap() }
     }
 
+    /** Set: the intakes of Naproxen are not answered before it opens. */
+    @Volatile
+    var intakesGate: CountDownLatch? = null
+
     /** Set: the history of the doses is not answered before it opens. */
     @Volatile
     var historyGate: CountDownLatch? = null
@@ -181,6 +189,7 @@ class MedicationsWorld(
         val isToday = request.method == "GET" && request.url.queryParameter("scope") == "today"
         if (isToday) todayGate?.await()
         if (request.method == "GET" && path == "/api/medications") medicationsGate?.await()
+        if (request.method == "GET" && path == "/api/medications/nap/intake") intakesGate?.await()
         val journal = if (mode == Mode.journals && request.method == "GET") MedicationJournals.answer(path) else null
         val (status, answer) = when {
             journal != null -> 200 to """{"data":$journal,"error":null}"""
@@ -273,7 +282,8 @@ class MedicationsWorld(
         "schedules":[{"scheduleType":"SCHEDULED","rrule":"FREQ=DAILY","timesOfDay":["08:00"],"windowStart":"08:00","doseWindows":[{"timeOfDay":"08:00","start":"07:00","end":"09:00"}]}],
         "note":"Mit einem Glas Wasser","courseCount":2,"canEndCourse":true,"canStartCourse":true,"stockDosesRemaining":9,"runwayDays":9,"lowStockTriggerDays":11""",
     )
-    private val naproxen = medication(
+    private val naproxen get() = if (todayLeavesNaproxenOut) plannedNaproxen.replace(""""nextDueAt":"2026-11-30T07:00:00Z","nextDueOverdue":true,""", "") else plannedNaproxen
+    private val plannedNaproxen = medication(
         "nap", "Naproxen", "250 mg", """"category":"PAIN_RELIEF","lastTakenAt":"2026-11-29T19:10:00Z","nextDueAt":"2026-11-30T07:00:00Z","nextDueOverdue":true,
         "schedules":[{"scheduleType":"SCHEDULED","rrule":"FREQ=DAILY","timesOfDay":["08:00","20:00"],"windowStart":"08:00"}],"stockDosesRemaining":42,"runwayDays":21""",
     )
@@ -292,7 +302,7 @@ class MedicationsWorld(
         {"id":"tube-1","userId":"user-1","medicationId":"cre","state":"IN_USE","containerType":"OTHER","unitsTotal":null,"unitsRemaining":null,"printedExpiry":"2027-06-30T00:00:00Z"},
         {"id":"tube-2","userId":"user-1","medicationId":"cre","state":"${if (isTubeBack) "ACTIVE" else "USED_UP"}","containerType":"OTHER","unitsTotal":null,"unitsRemaining":${if (isTubeBack) "null" else "0"}}
     ],"summary":null,"meta":{"total":2}}"""
-    private val medications = listOf(
+    private val medications get() = listOf(
         lisinopril,
         naproxen,
         medication(
@@ -324,7 +334,7 @@ class MedicationsWorld(
         ${if ("nap" in taken) napTaken + "," else if (morningRow == null) "" else """{"id":"$morningRow","medicationId":"nap","scheduledAt":"2026-11-30T07:00:00Z","status":"pending","takenAt":null,"state":"overdue","dueAt":"2026-11-30T06:00:00Z","overdueSince":"2026-11-30T08:00:00Z","missedAfter":"2026-11-30T14:00:00Z"},"""}
         {"id":"t-nap-2","medicationId":"nap","scheduledAt":"2026-11-30T19:00:00Z","status":"pending","takenAt":null,"state":"upcoming","dueAt":"2026-11-30T18:00:00Z","overdueSince":"2026-11-30T20:00:00Z","missedAfter":"2026-12-01T01:00:00Z"},
         {"id":"t-tru","medicationId":"tru","scheduledAt":"2026-11-30T09:00:00Z","status":"pending","takenAt":null,"state":"due","dueAt":"2026-11-30T08:00:00Z","overdueSince":"2026-11-30T11:00:00Z","missedAfter":"2026-12-02T09:00:00Z"}
-        ]"""
+        ]""".lines().filterNot { todayLeavesNaproxenOut && "\"nap\"" in it }.joinToString("\n")
     private val elsewhere = "2026-11-30T09:30:00Z"
     private val napTaken
         get() = """{"id":"t-nap-1","medicationId":"nap","scheduledAt":"2026-11-30T07:00:00Z","status":"taken","takenAt":"${if (takenElsewhereVia == null) "2026-11-30T09:41:00Z" else elsewhere}","takenVia":"${takenElsewhereVia ?: "APP"}","state":"taken","takenLate":true}"""

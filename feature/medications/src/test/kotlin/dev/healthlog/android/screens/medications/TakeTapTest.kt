@@ -7,9 +7,11 @@ import androidx.compose.ui.test.SemanticsNodeInteraction
 import androidx.compose.ui.test.assertIsEnabled
 import androidx.compose.ui.test.assertIsNotEnabled
 import androidx.compose.ui.test.hasAnyAncestor
+import androidx.compose.ui.test.hasAnyDescendant
 import androidx.compose.ui.test.hasClickAction
 import androidx.compose.ui.test.hasContentDescription
 import androidx.compose.ui.test.hasTestTag
+import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.junit4.v2.createAndroidComposeRule
 import androidx.compose.ui.test.onAllNodesWithTag
 import androidx.compose.ui.test.onNodeWithTag
@@ -79,6 +81,8 @@ class TakeTapTest {
         world.todayGate?.countDown()
         world.writeGate?.countDown()
         world.medicationsGate?.countDown()
+        world.intakesGate?.countDown()
+        world.historyGate?.countDown()
         HLClock.release()
     }
 
@@ -141,61 +145,54 @@ class TakeTapTest {
         assertTaken()
     }
 
+    /** An old server is asked first whether somebody was before. The dose is stored by then, and shows as taken. */
     @Test
-    fun `with an old list the buttons rest until the answer, and the dose is sent once`() {
+    fun `with an old server the dose is stored before it is asked, and sent once`() {
         open()
         letTheListGrowOld()
         world.todayGate = CountDownLatch(1)
+        world.intakesGate = CountDownLatch(1)
         tap()
         compose.waitFor { world.open.get() > 0 }
+        assertEquals(listOf(OutboxKind.takeMedication), waiting.map { it.kind })
+        assertEquals(IntakeStatus.taken, morning)
         take.assertIsNotEnabled()
         later(5)
         tap()
         world.todayGate?.countDown()
+        world.intakesGate?.countDown()
         assertTaken()
     }
 
-    /** A dose must not hang on a read that never comes. */
+    /** Today's list leaves the card's dose out. The plan on the phone names the dose, and nobody is asked for it first. */
     @Test
-    fun `a list that does not answer does not hold the dose`() {
+    fun `without a row the dose is stored by the plan, before the first answer`() {
+        world.todayLeavesNaproxenOut = true
+        world.hasNoRowsOfNaproxen = true
         open()
-        letTheListGrowOld()
-        world.todayGate = CountDownLatch(1)
+        MedicationCapabilities.record(emptySet(), world.defaults)
+        world.historyGate = CountDownLatch(1)
+        world.intakesGate = CountDownLatch(1)
         tap()
+        compose.waitFor { world.open.get() > 0 }
+        assertEquals(listOf(OutboxKind.takeMedication), waiting.map { it.kind })
+        world.intakesGate?.countDown()
         waitForSent()
-        world.todayGate?.countDown()
-        assertTaken()
+        compose.waitFor { waiting.isEmpty() }
+        assertEquals("one write for one dose", 1, sent.size)
     }
 
+    /** Whatever became of today's list: the tap meant the slot. */
     @Test
-    fun `a list that cannot be read does not hold the dose`() {
+    fun `an old list, one that is down and one without the dose do not matter to it`() {
         open()
         letTheListGrowOld()
         world.todayIsDown = true
-        tap()
-        waitForSent()
-        compose.waitFor { shows("hl.undoToast") }
-        assertEquals(IntakeStatus.taken, morning)
-    }
-
-    @Test
-    fun `a dose that got another row meanwhile is taken all the same`() {
-        open()
-        letTheListGrowOld()
-        world.morningRow = "t-nap-new"
-        tap()
-        waitForSent()
-        assertTaken()
-    }
-
-    @Test
-    fun `a dose the list does not name any more is taken all the same`() {
-        open()
-        letTheListGrowOld()
         world.morningRow = null
         tap()
         waitForSent()
         compose.waitFor { shows("hl.undoToast") }
+        assertEquals(IntakeStatus.taken, morning)
     }
 
     /** The finger is down when the list brings the dose under another row. */
@@ -315,6 +312,8 @@ class TakeTapTest {
         val before = world.asked.count { it.method != "GET" }
         tap()
         compose.waitForTag("med.intake_form.save")
+        // Not only the card behind it says whose dose it is.
+        compose.onNode(hasText("Naproxen").and(hasAnyAncestor(hasAnyDescendant(hasTestTag("med.intake_form.save"))))).assertExists()
         compose.runOnUiThread { take.fetchSemanticsNode().config[SemanticsActions.OnClick].action!!() }
         compose.waitForIdle()
         assertEquals(1, compose.onAllNodesWithTag("med.intake_form.save").fetchSemanticsNodes().size)

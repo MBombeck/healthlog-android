@@ -65,11 +65,14 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.asCoroutineDispatcher
 import kotlinx.coroutines.async
+import kotlinx.coroutines.cancelAndJoin
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.launch
 import kotlinx.coroutines.runBlocking
 import kotlinx.coroutines.test.setMain
 import kotlinx.coroutines.withContext
+import kotlinx.coroutines.withTimeoutOrNull
 import mockwebserver3.RecordedRequest
 import org.junit.After
 import org.junit.Assert.assertEquals
@@ -179,7 +182,27 @@ class DoseSafetyTest {
         server.requests.clear()
     }
 
+    /** The process ends at this request, before the server has read it or before its answer is back. */
+    private class End(val before: (RecordedRequest) -> Boolean = { false }, val after: (RecordedRequest) -> Boolean = { false }) {
+        val reached = CountDownLatch(1)
+        private val over = CountDownLatch(1)
+        fun hold(): Answer {
+            reached.countDown()
+            over.await()
+            return Answer.lost
+        }
+        fun letGo() = over.countDown()
+    }
+
+    @Volatile
+    private var end: End? = null
+
     private fun answer(request: RecordedRequest): Answer {
+        end?.let { if (it.before(request)) return it.hold() }
+        return reply(request).also { _ -> end?.let { if (it.after(request)) return it.hold() } }
+    }
+
+    private fun reply(request: RecordedRequest): Answer {
         whenAsked(request)
         if (isDown) return Answer(503)
         instead(request)?.let { return it }
@@ -1424,6 +1447,105 @@ class DoseSafetyTest {
         }
     }
 
+    /**
+     * The phone as the next start finds it: only what lay on the disk. The
+     * notes are left out, as if the process had ended right after the row.
+     */
+    private suspend fun Phone.nextStart(): Phone {
+        val stored = world.outbox.snapshot()
+        return Phone().also { next ->
+            stored.forEach { next.world.outbox.enqueue(it) }
+            next.repo.reconcileOwnDoseNotes(owner = "hermetic-user")
+            next.open()
+        }
+    }
+
+    private val tapped = listOf("a card", "a card for a dose without a row", "a mark without an undo", "the form", "a reminder")
+
+    /**
+     * The app ends after a tap: before the server is asked whether somebody was
+     * first, while it is, before the dose is sent and after, without the answer.
+     * Each time the dose lies on the disk and is sent once, with the time of the tap.
+     */
+    @Test
+    fun `a tap is on the disk before anything else, and goes out once after the app has ended`() = onMain {
+        val asks = { it: RecordedRequest -> it.method == "GET" && it.url.encodedPath == "/api/medications/med-1/intake" }
+        val sends = { it: RecordedRequest -> it.method == "POST" }
+        val old = mapOf("before the first answer" to { End(before = { true }) }, "before the look" to { End(before = asks) }, "during the look" to { End(after = asks) }, "before the send" to { End(before = sends) }, "without the answer" to { End(after = sends) })
+        for ((features, ends) in listOf(emptySet<String>() to old, DoseServer.ALL to old - "before the look" - "during the look")) for (name in tapped) for ((moment, make) in ends) {
+            val what = "$name, $moment, server of today ${features.isNotEmpty()}"
+            now = start
+            begin(features = features)
+            times = listOf("08:00", "12:00", "20:00")
+            val phone = Phone().open()
+            // The list on the page is old.
+            now = now.plusSeconds(600)
+            val tap = now
+            val here = make()
+            end = here
+            val job = launch { runCatching { takes.getValue(name)(phone, morning) } }
+            assertTrue("$what: never got there", withContext(Dispatchers.IO) { here.reached.await(10, TimeUnit.SECONDS) })
+            assertEquals("$what: stored", 1, phone.waiting().size)
+            end = null
+
+            now = now.plusSeconds(300)
+            val next = phone.nextStart()
+            val shown = next.store.todayIntakes.first { it.scheduledAt == morning }.status
+            assertEquals("$what: nobody is asked to take it again", IntakeStatus.taken, shown)
+            repeat(2) { next.sendWhatWaits() }
+            assertEquals("$what: one dose", 1, doses.live.count { it.holdsTake })
+            val dose = checkNotNull(doses.at(morning)) { what }
+            assertTrue("$what: on its slot", dose.holdsTake)
+            if (features.isNotEmpty()) assertEquals("$what: when it was tapped", tap, dose.takenAt)
+            assertEquals(what, emptyList<OutboxKind>(), next.waiting())
+            assertEquals(what, emptyList<OutboxDiscardNotice>(), next.givenUp)
+            here.letGo()
+            job.cancelAndJoin()
+        }
+    }
+
+    /** Refused after the next start, when nobody looks at the button any more: it stays on the phone among the entries that were not sent. */
+    @Test
+    fun `a tap the server will not take after the next start is kept and told`() = onMain {
+        val here = End(before = { it.method == "POST" })
+        val phone = Phone().open()
+        end = here
+        val job = launch { runCatching { takes.getValue("a card")(phone, morning) } }
+        assertTrue(withContext(Dispatchers.IO) { here.reached.await(10, TimeUnit.SECONDS) })
+        end = null
+        instead = { if (it.method == "POST") Answer(404, """{"data":null,"error":"Medication not found"}""") else null }
+        now = now.plusSeconds(300)
+        val next = phone.nextStart()
+        next.sendWhatWaits()
+        assertEquals("nothing was written", 0, doses.live.count { it.holdsTake })
+        assertEquals("told", 1, next.givenUp.size)
+        val kept = next.world.outbox.deadLetteredOperations().single()
+        assertEquals(OutboxKind.takeMedication, kept.kind)
+        assertTrue("with a reason", !kept.lastError.isNullOrBlank())
+        here.letGo()
+        job.cancelAndJoin()
+    }
+
+    /** "Take all": the last dose does not wait for the answer to the first. */
+    @Test
+    fun `all doses taken at once are on the disk before the first answer`() = onMain {
+        now = noon
+        val here = End(before = { it.method == "POST" })
+        val phone = Phone().open()
+        end = here
+        val marks = async { phone.store.markAllDueQuick(listOf(phone.row(morning).id, phone.row(noon).id), now) }
+        assertTrue(withContext(Dispatchers.IO) { here.reached.await(10, TimeUnit.SECONDS) })
+        withTimeoutOrNull(2_000) { while (phone.waiting().size < 2) delay(20) }
+        assertEquals(2, phone.waiting().size)
+        end = null
+        val next = phone.nextStart()
+        repeat(2) { next.sendWhatWaits() }
+        assertEquals(listOf(morning, noon), listOf(morning, noon).filter { doses.at(it)?.holdsTake == true })
+        assertEquals(2, doses.live.count { it.holdsTake })
+        here.letGo()
+        marks.await()
+    }
+
     /** Three days without a connection, and the app ended in between: the dose stays known, and goes out once, at its own time. */
     @Test
     fun `a dose that waited for days is still known and is sent once`() = onMain {
@@ -1836,7 +1958,7 @@ class DoseSafetyTest {
         now = Instant.parse("2026-12-23T23:10:00Z")
         val phone = Phone().open()
         val medication = phone.store.medications.single()
-        suspend fun meantByATap() = ActiveMedicationsSection.resolveAdHocScheduledFor(medication, now, berlin, phone.store.adHocDaySlots(medication, now))
+        fun meantByATap() = phone.store.tapDose(medication, now).named?.scheduledAt
         assertEquals(late, meantByATap())
 
         val known = phone.store.formDaySlots(medication, day = now) as IntakeSlotAttribution.DaySlots.Known

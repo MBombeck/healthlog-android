@@ -90,19 +90,10 @@ suspend fun MedicationsStore.formDaySlots(`for`: Medication, day: Instant): Inta
     return IntakeSlotAttribution.DaySlots.Known(slots)
 }
 
-/**
- * The open slots a tap on Taken without an open row may be for. Null for one taken
- * as needed, and when the read fails or takes longer than two seconds.
- */
-suspend fun MedicationsStore.adHocDaySlots(`for`: Medication, now: Instant = HLClock.now()): List<IntakeSlotAttribution.DaySlot>? {
-    if (!IntakeSlotAttribution.hasPlan(`for`)) return null
-    return withTimeoutOrNull(2.seconds) { daySlots(medicationId = `for`.id, day = now) }
-        ?.let { IntakeSlotAttribution.inReach(it, takenAt = now, Calendar(profileTimeZone)) }
-}
-
 fun MedicationsStore.Companion.resolvedSlot(answered: IntakeAnsweredSlot, namedSlot: Boolean, rowScheduledAt: Instant): Instant? =
     answered.resolved(sent = if (namedSlot) rowScheduledAt else null)
 
+// omitted: adHocDaySlots: a tap is stored at once, by what the phone knows. Without a dose it opens the form, which asks the server
 // omitted: noteResolvedSlot, noteAnsweredSlot, refreshResolvedSlotsAfterWrite, refreshResolvedBeyondToday: silence reminders of other days, which LocalReminderFeed does
 // omitted: refreshResolvedSlotsBeyondToday: silences the reminders of other days, in LocalReminderFeed; port/request-differences.tsv names its request
 // inlined: dayRead: formDaySlots

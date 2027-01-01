@@ -14,6 +14,7 @@ import dev.healthlog.android.models.IntakeFormWrite
 import dev.healthlog.android.models.IntakeSlotAttribution
 import dev.healthlog.android.models.IntakeStatus
 import dev.healthlog.android.models.MedicationIntake
+import dev.healthlog.android.repositories.IntakeAnsweredSlot
 import dev.healthlog.android.repositories.IntakeUndoPrecondition
 import dev.healthlog.android.repositories.IntakeWriteRefusal
 import dev.healthlog.android.repositories.MedicationAlreadyTaken
@@ -23,12 +24,14 @@ import dev.healthlog.android.repositories.OutboxKind
 import dev.healthlog.android.repositories.OutboxQueue
 import dev.healthlog.android.repositories.OutboxReplayService
 import dev.healthlog.android.repositories.SeenIntake
+import dev.healthlog.android.repositories.about
 import dev.healthlog.android.repositories.attachDiscardSink
 import dev.healthlog.android.repositories.intakeMark
 import dev.healthlog.android.repositories.logIntakeReturningSlot
 import dev.healthlog.android.repositories.reconcileOwnDoseNotes
 import dev.healthlog.android.repositories.recordFromReminder
 import dev.healthlog.android.repositories.recordFromReminderReturningReceipt
+import dev.healthlog.android.repositories.resendUnsent
 import dev.healthlog.android.repositories.runOnce
 import dev.healthlog.android.repositories.setAlreadyTakenNotifier
 import dev.healthlog.android.repositories.setDosesSettledNotifier
@@ -80,6 +83,7 @@ import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNotEquals
 import org.junit.Assert.assertNotNull
 import org.junit.Assert.assertNull
+import org.junit.Assert.assertSame
 import org.junit.Assert.assertTrue
 import org.junit.Before
 import org.junit.Rule
@@ -706,6 +710,57 @@ class DoseSafetyTest {
         assertTrue(other.mark(other.row(morning).id, IntakeStatus.skipped, morning) is WriteOutcome.Failed)
         assertTrue("that skip stands", doses.at(nine)?.skipped == true)
         assertFalse(checkNotNull(doses.at(morning)).holdsAnswer)
+    }
+
+    /**
+     * A plan every three days on a server before 1.51: it finds the dose before, which was taken, and stores nothing.
+     * The entry stays on the phone, and once the server is updated "send again" stores it.
+     */
+    @Test
+    fun `a take the server puts on the dose of an earlier day does not count as taken`() = onMain {
+        for (waits in listOf(false, true)) for ((name, way) in takes) {
+            val what = "$name, waited $waits"
+            begin()
+            val phone = Phone().open()
+            val before = morning.minus(Duration.ofDays(3))
+            val found = """"takenAt":"$before","takenVia":"APP","slotInstant":"$before""""
+            instead = { request ->
+                when {
+                    request.method != "POST" -> null
+                    request.url.encodedPath.endsWith("/bulk") ->
+                        Answer.data("""{"processed":1,"entries":[{"index":0,"status":"alreadyTaken","id":"row-0","syncVersion":1,$found}]}""")
+                    else -> Answer.data("""{"id":"row-0","medicationId":"med-1","scheduledFor":"$before","skipped":false,"syncVersion":1,"alreadyTaken":true,$found}""")
+                }
+            }
+            isDown = waits
+            val told = phone.way(morning)
+            if (waits) {
+                assertNull("$what: it waits", told)
+                isDown = false
+                phone.sendWhatWaits()
+                assertEquals("$what: told", 1, phone.givenUp.size)
+                assertEquals("$what: not as a dose that was taken", 0, phone.told.size)
+            } else {
+                assertEquals("$what: told", IntakeWriteRefusal.onAnotherDoseCode, (told as? HLError.Server)?.code)
+            }
+            if ("reminder" in name) phone.store.load(force = true)
+            assertEquals("$what: shown as open", "pending", phone.shows(morning))
+            assertFalse("$what: no note of it", phone.ledger.contains("med-1", morning))
+            if (!waits) continue
+            val kept = phone.world.outbox.deadLetteredOperations().single()
+            instead = { null }
+            phone.replay.resendUnsent(listOf(kept.id))
+            phone.sendWhatWaits()
+            assertEquals("$what: stored after the update", 1, doses.live.count { it.holdsTake })
+            assertTrue(what, checkNotNull(doses.at(morning)).holdsTake)
+        }
+    }
+
+    /** Early and on the web, on a plan that counts from the last dose: the server files it when it was taken. That is this dose. */
+    @Test
+    fun `a dose taken elsewhere some hours early is the one that was tapped`() {
+        val early = MedicationAlreadyTaken(takenAt = morning, source = "WEB", slot = IntakeAnsweredSlot.Slot(morning))
+        assertSame(early, early.about(named = morning.plusSeconds(400 * 60), skipped = false))
     }
 
     /** The server finds the dose of nine and says that it was taken. That is not said about the one of eight, and an old server would erase it. */

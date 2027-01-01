@@ -28,7 +28,9 @@ import traceback
 import urllib.error
 import urllib.request
 import uuid
+from datetime import datetime, timezone
 from xml.etree import ElementTree
+from zoneinfo import ZoneInfo
 
 import drive
 
@@ -79,7 +81,8 @@ def clock():
 
 
 def on_the_clock(at):
-    return shell(f"date -d @{at} +%H:%M").strip()
+    # Not asked of the phone: with a moment to read, the `date` of Android 9 can be an hour off.
+    return datetime.fromtimestamp(at, ZoneInfo(shell("getprop persist.sys.timezone").strip() or "UTC")).strftime("%H:%M")
 
 
 def log():
@@ -96,8 +99,9 @@ def alarms():
     """The moments the system holds for the app, in milliseconds, with the way each is set."""
     dump = shell("dumpsys alarm")
     found = {}
-    for block in re.split(r"\n\s+(?=(?:RTC|ELAPSED)\w* #\d+: Alarm\{)", dump):
-        if "DOSE_ALARM" not in block or APP not in block:
+    # The next wake is named once more below the list, on Android 9 also long after it was deleted.
+    for block in re.split(r"\n\s+(?=(?:RTC|ELAPSED)\w* #\d+: Alarm\{|Next wake from idle:)", dump):
+        if block.startswith("Next wake") or "DOSE_ALARM" not in block or APP not in block:
             continue
         # Android 9 says it in the head of the alarm alone.
         at = re.search(r"origWhen[= ](\d{13}|[\d\-]+ [\d:.]+)", block) or re.search(r" when (\d{13}) ", block)
@@ -165,7 +169,11 @@ def wake():
 def skip_to(at):
     """The clock, not the wait: an alarm of the wall clock follows it."""
     # Android 9 has the command and does not obey it. Its alarms hear of the clock of the kernel too.
-    shell(f"cmd alarm set-time {int(at) * 1000} || date @{int(at)}", check=True)
+    # In UTC and written out, because its `date @` is an hour off in some zones.
+    written = datetime.fromtimestamp(int(at), timezone.utc).strftime("%m%d%H%M%Y.%S")
+    shell(f"cmd alarm set-time {int(at) * 1000} || date -u {written}", check=True)
+    off = clock() - int(at)
+    assert 0 <= off < 30, f"the clock of the phone is {off} s off"
 
 
 def run_jobs():

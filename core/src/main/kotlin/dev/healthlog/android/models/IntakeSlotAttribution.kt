@@ -1,5 +1,6 @@
 package dev.healthlog.android.models
 
+import dev.healthlog.android.repositories.DoseTakeRule
 import dev.healthlog.android.util.Calendar
 import dev.healthlog.android.util.HLClock
 import dev.healthlog.android.util.addingTimeInterval
@@ -72,6 +73,10 @@ sealed interface IntakeSlotAttribution {
         val dose: SlotDoseAnswer = SlotDoseAnswer.unsaid,
         /** Of days ago and open still, by the word of the server. A dose taken any time since may be for it. */
         val staysOpenForDays: Boolean = false,
+        /** It stands on no row of the day, so after [yieldsAfter] it is no dose of the day either. */
+        val isNamedAsOpenOnly: Boolean = false,
+        /** On fixed days, beside a plan counted from the last dose. It goes before one that is due from two hours ahead, as on the server. */
+        val isFixedBesideRolling: Boolean = false,
     )
 
     /** What is known of the open doses of a day. An empty list is an answer, the other two are none. */
@@ -120,6 +125,9 @@ sealed interface IntakeSlotAttribution {
          */
         const val nearSlotCeilingMinutes = 360.0
 
+        /** At 06:30 the daily 08:00 tablet is meant, not the weekly dose due since yesterday. Seconds. */
+        private const val fixedLead = 2 * 60.0 * 60
+
         // MARK: Dose times
 
         /** Each time once, sorted. */
@@ -165,7 +173,25 @@ sealed interface IntakeSlotAttribution {
         fun openDaySlots(
             ledger: MedicationDoseHistoryEnvelope,
             yieldsAfter: (MedicationDoseHistoryRow) -> Instant? = { null },
-        ): List<DaySlot> = openDaySlots(ledger.slotsToEnter, yieldsAfter).distinctBy { it.instant }
+        ): List<DaySlot> {
+            val listed = openDaySlots(ledger.slotsToEnter, yieldsAfter).distinctBy { it.instant }
+            val open = ledger.openDoses.orEmpty().associateBy { it.at }
+            val rows = ledger.slotsToEnter.map { it.at }.toSet()
+            return (listed.map { if (it.instant in open) it.copy(staysOpenForDays = true) else it } + open.values.filter { it.at !in rows }.map(::openOnly)).sortedBy { it.instant }
+        }
+
+        private fun openOnly(dose: MedicationDoseHistoryEnvelope.EarlierSlot) = DaySlot(
+            instant = dose.at, time = dose.timeOfDay?.let { parseTime(it) } ?: TimeOfDay(hour = 0, minute = 0), yieldsAfter = dose.missedAfter, dose = dose.slotDose,
+            staysOpenForDays = true, isNamedAsOpenOnly = true,
+        )
+
+        /** Marks the doses on fixed days where another plan is counted from the last dose. */
+        fun besideRolling(slots: List<DaySlot>, medication: Medication): List<DaySlot> {
+            val (rolling, fixed) = medication.schedule.entries.filter { it.cadence != Cadence.AsNeeded }.partition { it.cadence is Cadence.Rolling }
+            if (rolling.isEmpty() || fixed.isEmpty()) return slots
+            val times = slotTimes(rolling)
+            return slots.map { if (it.time in times) it else it.copy(isFixedBesideRolling = true) }
+        }
 
         /** Neither taken nor skipped, by `state`, or by `status` on an older server. [yieldsAfter] says it of each slot, see [DaySlot]. */
         fun openDaySlots(
@@ -223,10 +249,14 @@ sealed interface IntakeSlotAttribution {
             return start.addingTimeInterval(-reach) to calendar.dateByAddingDays(1, to = start).addingTimeInterval(reach - 1)
         }
 
-        /** Those a dose at [takenAt] may be for: of its day, and of the evening before or the morning after when near enough, and one open for days. */
+        /** Those a dose at [takenAt] may be for: of its day, and of the evening before or the morning after when near enough, and one open for days while it is. */
         fun inReach(slots: List<DaySlot>, takenAt: Instant, calendar: Calendar): List<DaySlot> = slots.filter {
-            calendar.isDate(it.instant, inSameDayAs = takenAt) || abs(it.instant.timeIntervalSince(takenAt)) <= nearSlotCeilingMinutes * 60 ||
-                it.staysOpenForDays && it.instant <= takenAt
+            val isOver = it.yieldsAfter?.let { end -> end < takenAt } == true
+            when {
+                isOver && it.isNamedAsOpenOnly -> false
+                calendar.isDate(it.instant, inSameDayAs = takenAt) || abs(it.instant.timeIntervalSince(takenAt)) <= nearSlotCeilingMinutes * 60 -> true
+                else -> it.staysOpenForDays && !isOver && it.instant <= takenAt
+            }
         }
 
         private fun slot(of: DaySlot, takenAt: Instant) =
@@ -241,6 +271,7 @@ sealed interface IntakeSlotAttribution {
         fun meantSlot(takenAt: Instant, daySlots: List<DaySlot>, createdAt: Instant? = null): Slot? = MedicationTapDose.meant(
             daySlots, takenAt,
             standsBehind = { MedicationTapDose.isFromBefore(createdAt, it.instant, takenAt) || it.yieldsAfter?.let { end -> end < takenAt } == true },
+            lead = { if (it.isFixedBesideRolling) fixedLead else DoseTakeRule.dueLead },
         ) { it.instant }?.let { slot(it, takenAt) }
 
         /**

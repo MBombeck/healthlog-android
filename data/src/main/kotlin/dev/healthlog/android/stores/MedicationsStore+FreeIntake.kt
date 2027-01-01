@@ -32,14 +32,17 @@ suspend fun MedicationsStore.logIntakeFree(
     extraDose: Boolean = false,
 ): WriteOutcome {
     val sessionLease = captureAuthenticatedSessionLease() ?: return WriteOutcome.Failed(HLError.Canceled)
-    val pin = scheduledFor?.takeIf { forceSlotInstant == null && !extraDose }
+    val plans = medications.firstOrNull { it.id == medicationId }?.schedule?.entries.orEmpty()
+    // The one plan, counted from the last dose: every dose is the open one, and after a skipped one the server knows no slot to pin.
+    val isOnlyRolling = plans.singleOrNull()?.cadence is Cadence.Rolling
+    val pin = scheduledFor?.takeIf { forceSlotInstant == null && !extraDose && !isOnlyRolling }
         ?.let { pinBeforeTheWindow(medicationId, it, if (skipped) IntakeStatus.skipped else IntakeStatus.taken, takenAt) }
     // The past slots of a rolling plan are its takes, so the server refuses a pin on the open one. By its name it takes the dose.
-    val isRolling = medications.firstOrNull { it.id == medicationId }?.schedule?.entries.orEmpty().any { it.cadence is Cadence.Rolling }
-    val named = forceSlotInstant?.takeIf { isRolling && it <= takenAt }
+    val named = forceSlotInstant?.takeIf { slot -> isOnlyRolling || plans.any { it.cadence is Cadence.Rolling } && slot <= takenAt }
     return try {
         repo.logIntakeReturningSlot(
             medicationId, named ?: scheduledFor.takeIf { pin == null }, takenAt, skipped, doseTaken, injectionSite, (forceSlotInstant ?: pin).takeIf { named == null }, extraDose,
+            byNameAlone = isOnlyRolling,
         )
         sessionLease.requireCurrent()
         // It may belong to another day, so the lists are read again and not patched.
@@ -69,18 +72,20 @@ suspend fun MedicationsStore.daySlots(medicationId: String, day: Instant): List<
     val calendar = Calendar(profileTimeZone)
     val (from, to) = IntakeSlotAttribution.window(day, calendar)
     val ledger = tryOrNull { repo.doseHistory(medicationID = medicationId, from = from, to = to, withEarlierSlots = true) } ?: return null
-    val medication = medications.firstOrNull { it.id == medicationId } ?: return IntakeSlotAttribution.openDaySlots(ledger.slotsToEnter)
+    val medication = medications.firstOrNull { it.id == medicationId } ?: return IntakeSlotAttribution.openDaySlots(ledger)
     val (start, now) = calendar.startOfDay(day) to HLClock.now()
-    val slots = IntakeSlotAttribution.openDaySlots(ledger.slotsToEnter) { row ->
+    val slots = IntakeSlotAttribution.openDaySlots(ledger) { row ->
         if (row.at >= start) return@openDaySlots null
         val known = (dayBefore?.rows.orEmpty() + todayIntakes).firstOrNull { it.isDose(of = medicationId, at = row.at) }
         IntakeSlotAttribution.eveningYieldsAfter(row, medication, profileTimeZone, now, missedAfter = known?.doseState?.missedAfter)
     }
+    if (ledger.openDoses != null) return IntakeSlotAttribution.besideRolling(slots, medication)
+    // An older server names a dose of days ago with the medication only.
     val forDays = dosesOpenForDays(now).filter { it.medicationId == medicationId }.map {
         val local = it.scheduledAt.atZone(profileTimeZone)
         IntakeSlotAttribution.DaySlot(it.scheduledAt, TimeOfDay(local.hour, local.minute), yieldsAfter = it.doseState?.missedAfter, dose = it.slotDose, staysOpenForDays = true)
     }
-    return slots.filter { slot -> forDays.none { it.instant == slot.instant } } + forDays
+    return IntakeSlotAttribution.besideRolling(slots.filter { slot -> forDays.none { it.instant == slot.instant } } + forDays, medication)
 }
 
 /** The same for the form, which has to tell "none" from "not known". Nobody waits for it longer than two seconds. */

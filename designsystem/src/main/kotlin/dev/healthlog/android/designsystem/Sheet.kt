@@ -15,12 +15,14 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.WindowInsets
+import androidx.compose.foundation.layout.asPaddingValues
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.statusBars
+import androidx.compose.foundation.layout.tappableElement
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
@@ -151,6 +153,7 @@ private fun SheetWindow(isClosing: Boolean, onClosed: () -> Unit, content: @Comp
     val density = LocalDensity.current
     // Read outside the new window, which has no insets of its own before it is laid out.
     val statusBar = with(density) { WindowInsets.statusBars.getTop(this).toDp() }
+    val buttons = WindowInsets.tappableElement.asPaddingValues().calculateBottomPadding()
     val scope = rememberCoroutineScope()
     val source = remember { SheetSource() }
     val travel = remember { SheetTravel(catchable = with(density) { 8.dp.toPx() }, source) }
@@ -204,7 +207,7 @@ private fun SheetWindow(isClosing: Boolean, onClosed: () -> Unit, content: @Comp
             val total = with(density) { maxHeight.toPx() }
             val top = if (isCover) 0f else with(density) { statusBar.toPx() }
             val detents = host.size.detents
-            travel.lay(detents.associateWith { with(density) { it.top(total.toDp(), top.toDp()).toPx() } }, total, top)
+            travel.lay(detents.associateWith { with(density) { it.top(total.toDp(), top.toDp(), buttons).toPx() } }, total, top)
 
             LaunchedEffect(isClosing) {
                 if (isClosing) {
@@ -328,10 +331,11 @@ internal object SheetMetrics {
     val cornerRadius: Dp = 38.dp
 }
 
-private fun PresentationDetent.top(total: Dp, top: Dp): Dp = when (this) {
+/** A height is that of the content: the strip of the three buttons of older Android versions comes on top of it, as on iOS the safe area does. */
+private fun PresentationDetent.top(total: Dp, top: Dp, buttons: Dp): Dp = when (this) {
     PresentationDetent.Large -> top
     PresentationDetent.Medium -> maxOf(top, total / 2)
-    is PresentationDetent.Height -> maxOf(top, total - height)
+    is PresentationDetent.Height -> maxOf(top, total - height - buttons)
 }
 
 /**

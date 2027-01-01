@@ -646,8 +646,9 @@ def heard_without_the_system():
     try:
         restart_phone()
         fresh()
-        # Somebody is signed in, or the answer below is refused and the dose stays open.
+        # Somebody is signed in, which the app learns when it starts anew. Without an account the answer below is refused and the dose stays open.
         moments = set_medication(5, critical=True, server=True)
+        shell(f"am kill {APP}")
         skip_to(moments[0] - 15)
         settle(rang(1, 90), outcome="shown", isCritical=True)
         who = until("somebody rings", sounds, 20, every=0.5)

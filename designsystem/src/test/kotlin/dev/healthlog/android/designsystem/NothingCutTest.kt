@@ -18,9 +18,9 @@ import org.junit.Test
 class NothingCutTest(variant: CaptureVariant) : ScreenCapture(variant, size = IntSize(360, 740)) {
     @Test
     fun `names, doses, dates and times are shown in full`() {
-        val now = HLClock.now()
         val kinds = listOf("Alle paar Wochen an bestimmten Tagen", "Täglich")
         val screen = capture("nothing-cut") {
+            val now = HLClock.now()
             Column(Modifier.verticalScroll(rememberScrollState()).padding(HLLayout.pageMargin), Arrangement.spacedBy(HLSpace.md)) {
                 HLCard(layout = HLCardLayout.rows) {
                     HLRow("Metoprololsuccinat retard 47,5 mg Tabletten", detail = "Dazu 4 Einheiten in abgelaufenen Packungen", value = "Bis 15. Jan. 2027")

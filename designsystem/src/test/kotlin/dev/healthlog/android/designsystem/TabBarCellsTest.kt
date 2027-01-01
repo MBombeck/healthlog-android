@@ -46,7 +46,9 @@ abstract class TabBarWords(variant: CaptureVariant, size: IntSize, private val w
             val drawn = words.mapIndexed { index, word -> if (index == 2) word else word * cells.scale }
             for (index in 1..words.lastIndex) {
                 val free = middles[index] - middles[index - 1] - (drawn[index] + drawn[index - 1]) / 2
-                assertTrue("$index of $words in $cells: $free", free >= TabBarMetrics.titleGap - 0.1.dp)
+                // Beside the plus half of it does: a word stands below its middle, where the circle has turned away.
+                val asked = if (index == 2 || index == 3) TabBarMetrics.titleGap / 2 else TabBarMetrics.titleGap
+                assertTrue("$index of $words in $cells: $free", free >= asked - 0.1.dp)
             }
             assertEquals("the plus stays in the middle", (cells.start(4) + cells.widths[4]).value / 2, middles[2].value, 0.1f)
             assertTrue("every tab can be hit: $cells", cells.widths.all { it + TabBarMetrics.overlap >= 48.dp })

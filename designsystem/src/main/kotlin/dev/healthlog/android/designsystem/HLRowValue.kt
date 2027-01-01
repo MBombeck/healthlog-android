@@ -6,6 +6,9 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.text.AnnotatedString
+import androidx.compose.ui.text.SpanStyle
+import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 
 object HLRowValue {
@@ -40,6 +43,7 @@ fun HLRowValue(
     emphasis: HLRowValue.Emphasis = HLRowValue.Emphasis.reading,
     status: HLRowStatus? = null,
     tint: Color = emphasis.tint,
+    note: String? = null,
 ) {
     val leading = LocalDynamicTypeSize.current.isAccessibilitySize
     Column(
@@ -48,8 +52,10 @@ fun HLRowValue(
         horizontalAlignment = if (leading) Alignment.Start else Alignment.End,
     ) {
         if (value != null) {
+            val language = LocalSpokenLanguage.current
+            val quiet = SpanStyle(HLText.secondary, fontWeight = FontWeight.Normal)
             Text(
-                value,
+                if (note == null) spoken(value, language) else spoken(value, language) + AnnotatedString(" $note", quiet),
                 font = emphasis.font.monospacedDigit(),
                 foregroundStyle = tint,
                 lineLimit = if (leading) null else 1,

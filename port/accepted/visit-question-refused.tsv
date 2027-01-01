@@ -62,66 +62,66 @@
 128 769 50 20	text=Delete lines=1
 # germanLargestFont
 0 0 402 874	id=visits.detail role=other
-16 -222 370 551	id=visits.detail.facts role=other
-32 -206 338 67	role=staticText label=Datum und Uhrzeit, 4. Dez. 2026, 9:30
-32 -135 338 67	role=staticText label=Praxis, Praxis am Park
-32 -65 338 67	role=staticText label=Arzt, Dr. Beispiel
-32 6 338 67	role=staticText label=Fachrichtung, Orthopädie
-32 77 338 67	role=staticText label=Art, Facharzttermin
-32 147 338 67	role=staticText label=Status, Geplant
-32 218 338 95	role=staticText label=Behandlungsserie, Physiotherapie Knie, Sitzung 3 von 6
-16 353 370 35	role=staticText label=Anlass heading=True
-16 396 370 136	id=visits.detail.reason role=other
-32 412 338 104	role=staticText label=Kontrolle nach dem MRT\n\nBefund mitbringen
-16 556 370 35	role=staticText label=Fragen für den Termin heading=True
-16 599 370 319	id=visits.detail.questions role=other
-32 607 338 44	id=visits.questions.row role=button label=Darf ich wieder laufen? actionable=True selected=True
-32 667 338 68	id=visits.questions.row role=button label=Wie lange noch die Schiene, auch nachts? actionable=True
-32 751 338 99	id=visits.questions.refused role=button label=Brauche ich eine Überweisung?, Nicht gespeichert actionable=True
-32 872 338 32	id=visits.questions.add role=textField label=Frage hinzufügen actionable=True
-32 950 121 32	role=staticText label=Verknüpft heading=True
-32 1003 338 100	id=related.row.document role=button label=Dokument, Befund Knie, 12. Nov. 2026 actionable=True
-32 1119 338 71	id=related.row.conditionEpisode role=button label=Erkrankung, Kniebeschwerden actionable=True
-32 1206 338 70	id=related.row.medication role=button label=Medikament, Ibuprofen 400 actionable=True
-16 1300 370 72	role=other label=Fehler: Deine Fragen konnten nicht gespeichert werden.
+16 -198 370 551	id=visits.detail.facts role=other
+32 -182 338 67	role=staticText label=Datum und Uhrzeit, 4. Dez. 2026, 9:30
+32 -112 338 67	role=staticText label=Praxis, Praxis am Park
+32 -41 338 67	role=staticText label=Arzt, Dr. Beispiel
+32 30 338 67	role=staticText label=Fachrichtung, Orthopädie
+32 100 338 67	role=staticText label=Art, Facharzttermin
+32 171 338 67	role=staticText label=Status, Geplant
+32 242 338 95	role=staticText label=Behandlungsserie, Physiotherapie Knie, Sitzung 3 von 6
+16 377 370 35	role=staticText label=Anlass heading=True
+16 420 370 136	id=visits.detail.reason role=other
+32 436 338 104	role=staticText label=Kontrolle nach dem MRT\n\nBefund mitbringen
+16 580 370 35	role=staticText label=Fragen für den Termin heading=True
+16 623 370 319	id=visits.detail.questions role=other
+32 631 338 44	id=visits.questions.row role=button label=Darf ich wieder laufen? actionable=True selected=True
+32 691 338 68	id=visits.questions.row role=button label=Wie lange noch die Schiene, auch nachts? actionable=True
+32 775 338 99	id=visits.questions.refused role=button label=Brauche ich eine Überweisung?, Nicht gespeichert actionable=True
+32 896 338 32	id=visits.questions.add role=textField label=Frage hinzufügen actionable=True
+32 974 121 32	role=staticText label=Verknüpft heading=True
+32 1027 338 100	id=related.row.document role=button label=Dokument, Befund Knie, 12. Nov. 2026 actionable=True
+32 1143 338 71	id=related.row.conditionEpisode role=button label=Erkrankung, Kniebeschwerden actionable=True
+32 1230 338 70	id=related.row.medication role=button label=Medikament, Ibuprofen 400 actionable=True
+16 1324 370 72	role=other label=Fehler: Deine Fragen konnten nicht gespeichert werden.
 126 71 150 27	role=staticText label=Praxis am Park heading=True
 16 62 44 44	id=BackButton role=button label=Zurück actionable=True
 342 62 44 44	id=visits.detail.menu role=button label=Mehr actionable=True
-76 625 250 51	role=button label=Erneut senden actionable=True
-76 685 250 53	role=button label=Löschen actionable=True
-32 -206 224 32	text=Datum und Uhrzeit lines=1
-32 -172 231 32	text=4. Dez. 2026, 9:30 lines=1
-32 -135 73 32	text=Praxis lines=1
-32 -101 180 32	text=Praxis am Park lines=1
-32 -65 50 32	text=Arzt lines=1
-32 -30 136 32	text=Dr. Beispiel lines=1
-32 6 158 32	text=Fachrichtung lines=1
-32 40 138 32	text=Orthopädie lines=1
-32 77 37 32	text=Art lines=1
-32 111 185 32	text=Facharzttermin lines=1
-32 147 78 32	text=Status lines=1
-32 182 96 32	text=Geplant lines=1
-32 218 214 32	text=Behandlungsserie lines=1
-32 252 243 32	text=Physiotherapie Knie lines=1
-32 285 162 29	text=Sitzung 3 von 6 lines=1
-16 353 370 35	text=Anlass lines=1
-32 412 338 104	text=Kontrolle nach dem MRT\n\nBefund mitbringen lines=3
-16 556 370 35	text=Fragen für den Termin lines=1
-84 613 276 32	text=Darf ich wieder laufen? lines=1
-84 667 286 68	text=Wie lange noch die Schiene, auch nachts? lines=2
-32 751 338 68	text=Brauche ich eine Überweisung? lines=2
-32 822 183 29	text=Nicht gespeichert lines=1
-32 872 338 32	lines=1
-32 872 338 32	text=Frage hinzufügen lines=1
-32 950 121 32	text=Verknüpft lines=1
-32 1040 147 32	text=Befund Knie lines=1
-32 1075 140 29	text=12. Nov. 2026 lines=1
-32 1158 215 32	text=Kniebeschwerden lines=1
-32 1244 172 32	text=Ibuprofen 400 lines=1
-60 1300 326 72	text=Deine Fragen konnten nicht gespeichert werden. lines=2
+76 649 250 51	role=button label=Erneut senden actionable=True
+76 708 250 53	role=button label=Löschen actionable=True
+32 -182 224 32	text=Datum und Uhrzeit lines=1
+32 -148 231 32	text=4. Dez. 2026, 9:30 lines=1
+32 -112 73 32	text=Praxis lines=1
+32 -77 180 32	text=Praxis am Park lines=1
+32 -41 50 32	text=Arzt lines=1
+32 -7 136 32	text=Dr. Beispiel lines=1
+32 30 158 32	text=Fachrichtung lines=1
+32 64 138 32	text=Orthopädie lines=1
+32 100 37 32	text=Art lines=1
+32 135 185 32	text=Facharzttermin lines=1
+32 171 78 32	text=Status lines=1
+32 205 96 32	text=Geplant lines=1
+32 242 214 32	text=Behandlungsserie lines=1
+32 276 243 32	text=Physiotherapie Knie lines=1
+32 308 162 29	text=Sitzung 3 von 6 lines=1
+16 377 370 35	text=Anlass lines=1
+32 436 338 104	text=Kontrolle nach dem MRT\n\nBefund mitbringen lines=3
+16 580 370 35	text=Fragen für den Termin lines=1
+84 637 276 32	text=Darf ich wieder laufen? lines=1
+84 691 286 68	text=Wie lange noch die Schiene, auch nachts? lines=2
+32 775 338 68	text=Brauche ich eine Überweisung? lines=2
+32 845 183 29	text=Nicht gespeichert lines=1
+32 896 338 32	lines=1
+32 896 338 32	text=Frage hinzufügen lines=1
+32 974 121 32	text=Verknüpft lines=1
+32 1064 147 32	text=Befund Knie lines=1
+32 1098 140 29	text=12. Nov. 2026 lines=1
+32 1181 215 32	text=Kniebeschwerden lines=1
+32 1268 172 32	text=Ibuprofen 400 lines=1
+60 1324 326 72	text=Deine Fragen konnten nicht gespeichert werden. lines=2
 126 71 150 27	text=Praxis am Park lines=1
-128 633 181 35	text=Erneut senden lines=1
-128 694 107 35	text=Löschen lines=1
+128 657 181 35	text=Erneut senden lines=1
+128 717 107 35	text=Löschen lines=1
 # germanLight
 0 0 402 874	id=visits.detail role=other
 16 128 370 196	id=visits.detail.facts role=other

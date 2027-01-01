@@ -349,7 +349,7 @@ restless	insights-*	designsystem.HLChart*	the sheet of the score grows to the fu
 restless	insights-*	designsystem.rememberDrawIn*	stands in the chart and runs whenever that is composed, see designsystem.HLChart*; it draws nothing and keeps its one value
 restless	insights-*	designsystem.hlChartScrub*	the sheet of the score grows to the full width while it opens, and the chart and the period bar measure themselves anew with it
 restless	insights-*	designsystem.HLGlassPeriodSegments*	the sheet of the score grows to the full width while it opens, and the chart and the period bar measure themselves anew with it
-unseen	shell-shared-file	the rest of the screen	the file another app shared is taken once, and the second walk waits for it; documents-upload touches the same controls
+unseen	shell-shared-file-loading	the rest of the screen	the file another app shared is taken once, and the second walk waits for it; documents-upload touches the same controls
 unseen	documents-upload-refused	the rest of the screen	the upload its steps wait for is over the second time; documents-upload touches the same controls
 unseen	measure-next	the rest of the screen	its steps save a reading, and the second save is refused by the store of the test; measure-bp touches the same controls
 unseen	dashboard-intakes-marked	the rest of the screen	the dose its steps take is settled the second time; dashboard-intakes touches the same controls

@@ -443,6 +443,7 @@ private fun dashboardDoors(container: AppContainer, onCapture: () -> Unit): Dash
         openAccount = { router.openSettings(SettingsRoute.account) },
         openCustomization = { router.openSettings(SettingsRoute.dashboardCustomization) },
         openHealthSync = { router.openSettings(SettingsRoute.appleHealthDetail) },
+        openServerSync = { router.openSettings(SettingsRoute.serverSync) },
         openCapture = onCapture,
     )
 }

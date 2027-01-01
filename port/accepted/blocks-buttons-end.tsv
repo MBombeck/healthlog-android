@@ -7,6 +7,7 @@
 16 77 370 48	role=button label=Sichern actionable=True
 16 141 370 48	role=button label=Weiter actionable=True
 16 205 370 48	role=button label=Sichern actionable=True
+159 222 14 14	role=progressIndicator
 16 277 370 15	role=staticText label=Knopfpaar und kleine Knöpfe heading=True
 16 300 181 48	role=button label=Auswahl leeren actionable=True
 205 300 181 48	role=button label=Alles auswählen actionable=True
@@ -50,6 +51,7 @@
 16 -22 370 48	role=button label=Sichern actionable=True
 16 42 370 48	role=button label=Weiter actionable=True
 16 106 370 48	role=button label=Sichern actionable=True
+140 123 14 14	role=progressIndicator
 16 178 370 30	role=staticText label=Knopfpaar und kleine Knöpfe heading=True
 16 216 370 48	role=button label=Auswahl leeren actionable=True
 16 272 370 48	role=button label=Alles auswählen actionable=True
@@ -93,6 +95,7 @@
 16 77 370 48	role=button label=Sichern actionable=True
 16 141 370 48	role=button label=Weiter actionable=True
 16 205 370 48	role=button label=Sichern actionable=True
+159 222 14 14	role=progressIndicator
 16 277 370 15	role=staticText label=Knopfpaar und kleine Knöpfe heading=True
 16 300 181 48	role=button label=Auswahl leeren actionable=True
 205 300 181 48	role=button label=Alles auswählen actionable=True
@@ -136,6 +139,7 @@
 16 77 370 48	role=button label=Sichern actionable=True
 16 141 370 48	role=button label=Weiter actionable=True
 16 205 370 48	role=button label=Sichern actionable=True
+159 222 14 14	role=progressIndicator
 16 277 370 15	role=staticText label=Knopfpaar und kleine Knöpfe heading=True
 16 300 181 48	role=button label=Auswahl leeren actionable=True
 205 300 181 48	role=button label=Alles auswählen actionable=True

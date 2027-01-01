@@ -386,6 +386,24 @@ class Accepted(unittest.TestCase):
             self.assertEqual(capture(90, 5), [])
             self.assertEqual(capture(31, 2), [])
 
+    def test_a_page_that_still_loads_is_named_so(self):
+        def capture(name, **element):
+            with tempfile.TemporaryDirectory() as folder:
+                root = pathlib.Path(folder)
+                place = root / "app/build/outputs/captures" / name
+                place.mkdir(parents=True)
+                row = {"role": "other", "frame": {"x": 0, "y": 0, "width": 9, "height": 9}} | element
+                (place / "englishDark.json").write_text(json.dumps({"elements": [row], "texts": []}))
+                return len(accepted.loading(root))
+
+        self.assertEqual(capture("labs", label="Loading"), 1)
+        self.assertEqual(capture("labs", id="skeleton.rect"), 1)
+        self.assertEqual(capture("labs", role="progressIndicator"), 1)
+        self.assertEqual(capture("labs", role="progressIndicator", value="0.4"), 0)
+        self.assertEqual(capture("labs", id="insights.mood.loading"), 1)
+        self.assertEqual(capture("labs-loading", label="Loading"), 0)
+        self.assertEqual(capture("labs", label="Could not be loaded"), 0)
+
 
 class Forbidden(unittest.TestCase):
     def kotlin(self, line, path="feature/medications/src/main/kotlin/A.kt"):

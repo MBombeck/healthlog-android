@@ -19,7 +19,7 @@ internal fun OutboxReplayService.isOnHoldThisPass(op: OutboxQueue.Operation, now
  * stood as taken on the phone while the server never heard of it.
  */
 internal fun OutboxReplayService.pauseAfterAnAttempt(op: OutboxQueue.Operation): Double =
-    if (op.attempts >= maxAttempts || op.lastError == DoseUnclear.note) maxOf(heldBackoff, attemptBackoff) else attemptBackoff
+    if (op.attempts >= maxAttempts || DoseUnclear.isNoted(op.lastError)) maxOf(heldBackoff, attemptBackoff) else attemptBackoff
 
 internal fun OutboxReplayService.isDelivered(op: OutboxQueue.Operation): Boolean = op.delivered || op.id in deliveredIDs
 
@@ -96,7 +96,7 @@ internal suspend fun OutboxReplayService.onNonRetriable(op: OutboxQueue.Operatio
         return false
     }
     if (error is DoseUnclear) {
-        tryOrNull { outbox.touchAttempt(op.id, lastError = OutboxReplayService.lastErrorKeepingUnconfirmed(op, DoseUnclear.note)) }
+        tryOrNull { outbox.touchAttempt(op.id, lastError = DoseUnclear.noteOn(op.lastError)) }
         HLLog.outbox.warning("Op ${op.kind.rawValue} may have been entered by hand meanwhile, neither sent nor dropped")
         return true
     }

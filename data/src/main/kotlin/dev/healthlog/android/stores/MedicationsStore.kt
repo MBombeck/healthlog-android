@@ -295,6 +295,7 @@ class MedicationsStore(
     }
 
     private suspend fun consumeMeds(stream: Flow<SWRState<List<Medication>>>, loadGeneration: Long, sessionLease: AuthenticatedSessionLease) {
+        val errorBefore = error
         stream.takeWhile {
             authenticatedEffectIsCurrent(sessionLease).also { current ->
                 if (!current) {
@@ -304,12 +305,14 @@ class MedicationsStore(
                 }
             }
         }.collect { state ->
+            // A dose refused while the list was on its way: the answer about the list does not take the reason away.
+            val isToldSince = error !== errorBefore
             // Something changed here since: this answer is older than the change.
             val superseded = mutationGeneration != loadGeneration
             when (state) {
                 is SWRState.Empty -> {
                     isLoading = true
-                    error = contract.refusal
+                    if (!isToldSince) error = contract.refusal
                 }
                 is SWRState.Cached -> {
                     isLoading = false
@@ -319,7 +322,7 @@ class MedicationsStore(
                 }
                 is SWRState.Fresh -> {
                     isLoading = false
-                    error = contract.refusal
+                    if (!isToldSince) error = contract.refusal
                     if (superseded) return@collect
                     show(state.value, isStale = false)
                     reconcileSpeziSchedulerIfAvailable()

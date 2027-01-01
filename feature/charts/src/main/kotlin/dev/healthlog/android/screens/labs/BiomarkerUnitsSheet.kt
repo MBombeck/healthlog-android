@@ -65,7 +65,7 @@ internal class BiomarkerUnitsState(private val store: LabsStore, val marker: Bio
     /** True closes the sheet. */
     suspend fun save(): Boolean {
         inlineError = null
-        val saved = store.setUnits(units, editedFrom = stored, `for` = marker.id)
+        val saved = store.setUnits(units, editedFrom = stored, `for` = marker.id, into = marker.unit)
         if (!saved) inlineError = store.lastError ?: localized("labs.units.saveError")
         return saved
     }

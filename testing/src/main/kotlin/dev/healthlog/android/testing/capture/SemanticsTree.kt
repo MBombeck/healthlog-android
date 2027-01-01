@@ -71,7 +71,7 @@ fun elements(roots: List<SemanticsNode>, density: Float): List<CapturedElement> 
     .filter { it.layoutInfo.isPlaced }
     .filterNot { it[SemanticsProperties.HideFromAccessibility] != null }
     .map { element(it, density) }
-    .filter { it.id != null || it.label != null || it.value != null || it.actionable }
+    .filter { it.id != null || it.label != null || it.value != null || it.actionable || it.role == "progressIndicator" }
 
 /** Texts below unmerged [roots]. A form that was measured and left out, see `ViewThatFits`, stands nowhere. */
 fun texts(roots: List<SemanticsNode>, density: Float): List<CapturedText> = roots.flatMap { it.subtree() }.filter { it.layoutInfo.isPlaced }.mapNotNull { node ->

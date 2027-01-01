@@ -38,7 +38,6 @@ import dev.healthlog.android.stores.AppContainer
 import dev.healthlog.android.stores.MedicationDetailRoute
 import dev.healthlog.android.stores.MedicationReminderLanding
 import dev.healthlog.android.stores.MedicationsStore
-import dev.healthlog.android.stores.adHocDaySlots
 import dev.healthlog.android.stores.archive
 import dev.healthlog.android.stores.archivedMedications
 import dev.healthlog.android.stores.derivedTodayIntakes
@@ -258,8 +257,9 @@ private fun dispatchQuickMark(store: MedicationsStore, intakeId: String, status:
 }
 
 /**
- * Without a dose the card could name, the tap books the slot that the server
- * counts as due. One that is not due yet is asked about, and so is a planned
+ * Without a dose the card could name, the tap books the slot that is due by
+ * the plan, at once: a dose that waits for an answer of the server is gone with
+ * the app. One that is not due yet is asked about, and so is a planned
  * medication without any: a dose "for now" stands on no slot. Taken as needed it is for now.
  */
 private fun markAdHoc(
@@ -269,21 +269,19 @@ private fun markAdHoc(
     askSite: (QuickSiteCapture) -> Unit,
     ask: (Medication, IntakeStatus, Instant?) -> Unit,
 ) {
-    Task {
-        val now = HLClock.now()
-        val scheduledFor = ActiveMedicationsSection.resolveAdHocScheduledFor(
-            medication,
-            now = now,
-            timeZone = store.profileTimeZone,
-            daySlots = store.adHocDaySlots(medication),
-            settled = store.settledDoses(),
-        )
-        val standsOnNoSlot = scheduledFor == now && IntakeSlotAttribution.hasPlan(medication)
-        if (standsOnNoSlot || scheduledFor.timeIntervalSince(now) > DoseTakeRule.dueLead) return@Task ask(medication, status, scheduledFor.takeUnless { standsOnNoSlot })
-        dispatchQuickMark(store, MedicationIntake.synthesizedPlaceholderID(medication.id, scheduledFor), status, medication, askSite)
-    }
+    val now = HLClock.now()
+    val scheduledFor = ActiveMedicationsSection.resolveAdHocScheduledFor(
+        medication,
+        now = now,
+        timeZone = store.profileTimeZone,
+        settled = store.settledDoses(),
+    )
+    val standsOnNoSlot = scheduledFor == now && IntakeSlotAttribution.hasPlan(medication)
+    if (standsOnNoSlot || scheduledFor.timeIntervalSince(now) > DoseTakeRule.dueLead) return ask(medication, status, scheduledFor.takeUnless { standsOnNoSlot })
+    dispatchQuickMark(store, MedicationIntake.synthesizedPlaceholderID(medication.id, scheduledFor), status, medication, askSite)
 }
 
+// omitted: MedicationsDaySection: the day beside the list on the wide window of the iPad; the phone has one column
 // omitted: CriticalAlarmFailureBanner: says that an alarm could not be set; on Android one obstacle stands before every alarm, and `notice` names it
 // omitted: PushRelayDegradedLine: there is no relay on Android
 // omitted: font hlTitle2 0 of 3: the page without a container, which there always is

@@ -186,7 +186,17 @@ class DoseSafetyTest {
     private class End(val before: (RecordedRequest) -> Boolean = { false }, val after: (RecordedRequest) -> Boolean = { false }) {
         val reached = CountDownLatch(1)
         private val over = CountDownLatch(1)
-        fun hold(): Answer {
+
+        /** What the phone has on its disk, asked while the request is on its way. */
+        var onDisk: suspend () -> List<OutboxKind> = { emptyList() }
+
+        /** The request the process ended at, with what lay on the disk by then. */
+        @Volatile
+        var held = ""
+        var stored = emptyList<OutboxKind>()
+        fun hold(request: RecordedRequest): Answer {
+            stored = runBlocking { onDisk() }
+            held = "${request.method} ${request.url.encodedPath}"
             reached.countDown()
             over.await()
             return Answer.lost
@@ -198,8 +208,8 @@ class DoseSafetyTest {
     private var end: End? = null
 
     private fun answer(request: RecordedRequest): Answer {
-        end?.let { if (it.before(request)) return it.hold() }
-        return reply(request).also { _ -> end?.let { if (it.after(request)) return it.hold() } }
+        end?.let { if (it.before(request)) return it.hold(request) }
+        return reply(request).also { _ -> end?.let { if (it.after(request)) return it.hold(request) } }
     }
 
     private fun reply(request: RecordedRequest): Answer {
@@ -1478,14 +1488,17 @@ class DoseSafetyTest {
             begin(features = features)
             times = listOf("08:00", "12:00", "20:00")
             val phone = Phone().open()
+            // The page goes on asking for the figures of its cards. None of that is the tap.
+            phone.settle()
             // The list on the page is old.
             now = now.plusSeconds(600)
             val tap = now
             val here = make()
+            here.onDisk = { phone.waiting() }
             end = here
             val job = launch { runCatching { takes.getValue(name)(phone, morning) } }
             assertTrue("$what: never got there", withContext(Dispatchers.IO) { here.reached.await(10, TimeUnit.SECONDS) })
-            assertEquals("$what: stored", 1, phone.waiting().size)
+            assertEquals("$what: stored before ${here.held}", 1, here.stored.size)
             end = null
 
             now = now.plusSeconds(300)

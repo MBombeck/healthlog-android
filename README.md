@@ -100,6 +100,12 @@ The app is available in English, German, Dutch, Korean, Spanish, Russian, and Si
 
 ## What is still missing
 
+Known limits of this version:
+
+- It has never run on a real phone so far, only on emulators.
+- After an update from 0.1.0, the start page can be empty once if the phone has no network. Reminders that are already set still ring, and the page fills as soon as the server is reachable.
+- Record a dose left open from the day before with the button on its card. Entered through the form, it can count as an extra dose for now, and the app reminds you of the open one again.
+
 The iOS app and the web app can do a few things this app cannot do yet:
 
 - Push messages from your server. Reminders come from the phone itself, so a dose you took on another device is known here only after the next sync.

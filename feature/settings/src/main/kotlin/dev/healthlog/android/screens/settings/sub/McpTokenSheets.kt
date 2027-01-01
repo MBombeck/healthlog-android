@@ -14,7 +14,6 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.hapticfeedback.HapticFeedbackType
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.ui.platform.testTag
@@ -28,6 +27,7 @@ import dev.healthlog.android.designsystem.Font
 import dev.healthlog.android.designsystem.HLAdaptiveSegmentedPicker
 import dev.healthlog.android.designsystem.HLCard
 import dev.healthlog.android.designsystem.HLDateFormat
+import dev.healthlog.android.designsystem.HLHaptic
 import dev.healthlog.android.designsystem.HLIdentifierText
 import dev.healthlog.android.designsystem.HLPage
 import dev.healthlog.android.designsystem.HLRow
@@ -111,7 +111,7 @@ fun McpTokenRevealSheet(fresh: ApiTokenMintResponse) {
                 HLRowButton(
                     {
                         copySensitive(context, lifecycle, fresh.token)
-                        haptics.performHapticFeedback(HapticFeedbackType.Confirm)
+                        haptics.performHapticFeedback(HLHaptic.success)
                         didCopy = true
                         Task {
                             delay(2_000)

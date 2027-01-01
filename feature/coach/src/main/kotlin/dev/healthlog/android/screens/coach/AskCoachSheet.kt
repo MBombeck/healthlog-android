@@ -33,8 +33,10 @@ import dev.healthlog.android.designsystem.HLRadius
 import dev.healthlog.android.designsystem.HLSectionHeader
 import dev.healthlog.android.designsystem.HLSheetScaffold
 import dev.healthlog.android.designsystem.HLSpace
+import dev.healthlog.android.designsystem.HLTabHeaderAction
 import dev.healthlog.android.designsystem.HLText
 import dev.healthlog.android.designsystem.HlContainerGap
+import dev.healthlog.android.designsystem.HlZoomTransition
 import dev.healthlog.android.designsystem.Image
 import dev.healthlog.android.designsystem.LocalDismiss
 import dev.healthlog.android.designsystem.LocalHlSheetStack
@@ -60,6 +62,7 @@ import dev.healthlog.android.util.Task
  */
 @Composable
 fun AskCoachSheet(container: AppContainer, launch: CoachLaunch, openAssistantSettings: () -> Unit) {
+    HlZoomTransition(HLTabHeaderAction.Role.coach)
     val store = container.overview.coachConversationStore
     var asks by remember { mutableStateOf<CoachConsentStep?>(null) }
     LaunchedEffect(store) { store.hydrate() }

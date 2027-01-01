@@ -13,13 +13,14 @@ class HLRingStrokeTests {
     }
 
     @Test
-    fun `the value grows with the text until the inner diameter caps it, and the longest one still fits`() {
-        val stroke = HLRing.derivedStroke(92.dp)
-        val inner = HLRing.innerDiameter(92.dp, stroke)
-        val (standard, larger, largest) = listOf(0.22f, 0.30f, 0.456f).map { HLRing.valueFontSize(92.dp, stroke, it) }
-        assertEquals(20.24f, standard.value, 0.01f)
-        assertTrue(larger > standard)
-        assertEquals((inner * HLRing.valueFontCap).value, largest.value, 0.001f)
-        assertTrue("five digits at the floor", largest * (5 * 0.55f * HLRing.valueMinimumScale) < inner)
+    fun `the value grows with the ring until the inner diameter caps it, and the longest one still fits`() {
+        for (side in listOf(60.dp, 92.dp, 140.dp, 200.dp)) {
+            val stroke = HLRing.derivedStroke(side)
+            val inner = HLRing.innerDiameter(side, stroke)
+            val size = HLRing.valueFontSize(side, stroke)
+            assertEquals("$side", minOf(side / 3, inner * 0.42f).value, size.value, 0.001f)
+            assertTrue("a ring of $side sets its value in $size", size > side * 0.3f)
+            if (side == 92.dp) assertTrue("five digits at the floor", size * (5 * 0.55f * HLRing.valueMinimumScale) < inner)
+        }
     }
 }

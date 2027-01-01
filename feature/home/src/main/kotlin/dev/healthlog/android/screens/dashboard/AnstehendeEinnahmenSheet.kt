@@ -13,7 +13,6 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.hapticfeedback.HapticFeedbackType
 import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.semantics.Role
@@ -33,6 +32,7 @@ import dev.healthlog.android.designsystem.HLCardLayout
 import dev.healthlog.android.designsystem.HLColor
 import dev.healthlog.android.designsystem.HLDateFormat
 import dev.healthlog.android.designsystem.HLEmptyState
+import dev.healthlog.android.designsystem.HLHaptic
 import dev.healthlog.android.designsystem.HLHitTarget
 import dev.healthlog.android.designsystem.HLIconSize
 import dev.healthlog.android.designsystem.HLPage
@@ -65,6 +65,7 @@ import dev.healthlog.android.repositories.medication
 import dev.healthlog.android.services.MedicationServerResolvedSlots
 import dev.healthlog.android.stores.MedicationsStore
 import dev.healthlog.android.stores.MedicationsStore.WriteOutcome
+import dev.healthlog.android.stores.asksBeforeTaking
 import dev.healthlog.android.stores.derivedTodayIntakes
 import dev.healthlog.android.stores.doseStateAsOfLabel
 import dev.healthlog.android.stores.isDoseStateUnconfirmed
@@ -90,6 +91,7 @@ data class QuickSiteCapture(val intakeId: String, val medication: Medication)
 fun AnstehendeEinnahmenSheet(store: MedicationsStore, doors: DashboardDoors = DashboardDoors(), now: () -> Instant = { HLClock.now() }) {
     val haptics = LocalHapticFeedback.current
     var siteCaptureTarget by remember { mutableStateOf<QuickSiteCapture?>(null) }
+    var askedAbout by remember { mutableStateOf<MedicationIntake?>(null) }
     val snapshot = AnstehendeEinnahmenSheet.makeSnapshot(store.derivedTodayIntakes, store.medications, now = now(), earlier = store.openDosesOverMidnight(now()))
     var refusal by remember { mutableStateOf<HLError?>(null) }
     val markTaken = { intakeId: String, site: InjectionSite? ->
@@ -97,7 +99,7 @@ fun AnstehendeEinnahmenSheet(store: MedicationsStore, doors: DashboardDoors = Da
         Task {
             val outcome = store.markIntakeQuickUndoable(intakeId, IntakeStatus.taken, injectionSite = site)
             // iOS says nothing here, and the ring just goes back.
-            if (outcome is WriteOutcome.Failed) refusal = outcome.error else haptics.performHapticFeedback(HapticFeedbackType.Confirm)
+            if (outcome is WriteOutcome.Failed) refusal = outcome.error else haptics.performHapticFeedback(HLHaptic.success)
         }
         Unit
     }
@@ -121,25 +123,22 @@ fun AnstehendeEinnahmenSheet(store: MedicationsStore, doors: DashboardDoors = Da
                         Modifier.fillMaxWidth().testTag("dashboard.intakesSheet.subtitle"),
                     )
                     TodayDosesCard(snapshot.rows, store) { row ->
-                        if (row.medication.injectionSiteCaptureEnabled && doors.siteCapture != null) {
-                            siteCaptureTarget = QuickSiteCapture(row.intake.id, row.medication)
-                        } else {
-                            markTaken(row.intake.id, null)
+                        when {
+                            store.asksBeforeTaking(row.intake, now()) -> askedAbout = row.intake
+                            row.medication.injectionSiteCaptureEnabled && doors.siteCapture != null -> siteCaptureTarget = QuickSiteCapture(row.intake.id, row.medication)
+                            else -> markTaken(row.intake.id, null)
                         }
                     }
                 }
             }
         }
         Sheet(siteCaptureTarget, { siteCaptureTarget = null }) { target ->
-            doors.siteCapture?.invoke(
-                target.medication,
-                { site ->
-                    siteCaptureTarget = null
-                    markTaken(target.intakeId, site)
-                },
-                { siteCaptureTarget = null },
-            )
+            doors.siteCapture?.invoke(target.medication) { site ->
+                siteCaptureTarget = null
+                markTaken(target.intakeId, site)
+            }
         }
+        Sheet(askedAbout, { askedAbout = null }) { doors.intakeForm(it) }
     }
 }
 

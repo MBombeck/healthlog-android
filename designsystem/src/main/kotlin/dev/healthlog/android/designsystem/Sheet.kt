@@ -1,8 +1,11 @@
 package dev.healthlog.android.designsystem
 
 import android.view.WindowManager
+import androidx.activity.compose.PredictiveBackHandler
 import androidx.compose.animation.core.AnimationSpec
+import androidx.compose.animation.core.EaseOut
 import androidx.compose.animation.core.animate
+import androidx.compose.animation.core.tween
 import androidx.compose.foundation.background
 import androidx.compose.foundation.gestures.Orientation
 import androidx.compose.foundation.gestures.detectTapGestures
@@ -12,12 +15,14 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.WindowInsets
+import androidx.compose.foundation.layout.asPaddingValues
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.statusBars
+import androidx.compose.foundation.layout.tappableElement
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
@@ -36,9 +41,17 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.ExperimentalComposeUiApi
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.drawBehind
+import androidx.compose.ui.geometry.CornerRadius
 import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.geometry.Rect
+import androidx.compose.ui.geometry.RoundRect
+import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.GraphicsLayerScope
+import androidx.compose.ui.graphics.Outline
 import androidx.compose.ui.graphics.RectangleShape
+import androidx.compose.ui.graphics.Shape
+import androidx.compose.ui.graphics.TransformOrigin
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.input.nestedscroll.NestedScrollConnection
 import androidx.compose.ui.input.nestedscroll.NestedScrollSource
@@ -51,15 +64,20 @@ import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.semantics.testTagsAsResourceId
 import androidx.compose.ui.unit.Constraints
+import androidx.compose.ui.unit.Density
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.IntOffset
+import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.Velocity
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.util.lerp
 import androidx.compose.ui.window.DialogProperties
 import androidx.compose.ui.window.DialogWindowProvider
 import dev.healthlog.android.util.ProfileTimeZoneBox
 import kotlin.math.abs
 import kotlin.math.roundToInt
+import kotlinx.coroutines.CancellationException
+import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.coroutineScope
 import kotlinx.coroutines.launch
@@ -72,7 +90,7 @@ sealed interface PresentationDetent {
 }
 
 /** What a sheet and its content tell each other. `.hlSheetPresentation(_:)` sets [size], `@Environment(\.dismiss)` is [dismiss]. */
-class HLSheetHost internal constructor(internal val dismiss: () -> Unit) {
+class HLSheetHost internal constructor(internal val source: SheetSource, internal val dismiss: () -> Unit) {
     var size: HLSheetSize by mutableStateOf(HLSheetSize.Form)
 
     /** The detent a sheet moves to on its own. */
@@ -84,8 +102,17 @@ class HLSheetHost internal constructor(internal val dismiss: () -> Unit) {
     /** What the system's back does: what the cross of the sheet does, if it has one. */
     internal var requestClose: (() -> Unit)? = null
 
+    /** Whether back leaves the sheet, and not only the page that was opened in it. */
+    internal var isLeftByBack: () -> Boolean = { true }
+
     /** What the status bar covers of the content: nothing in a sheet, its height in a cover. */
     internal var topInset: Dp by mutableStateOf(0.dp)
+}
+
+/** What a sheet grows out of and goes back into, see [HlZoomTransition]. */
+internal class SheetSource {
+    var place: SourcePlace? = null
+    val bounds: Rect? get() = place?.bounds
 }
 
 internal val LocalHLSheetHost = compositionLocalOf<HLSheetHost?> { null }
@@ -126,19 +153,21 @@ private fun SheetWindow(isClosing: Boolean, onClosed: () -> Unit, content: @Comp
     val density = LocalDensity.current
     // Read outside the new window, which has no insets of its own before it is laid out.
     val statusBar = with(density) { WindowInsets.statusBars.getTop(this).toDp() }
+    val buttons = WindowInsets.tappableElement.asPaddingValues().calculateBottomPadding()
     val scope = rememberCoroutineScope()
-    val travel = remember { SheetTravel(catchable = with(density) { 8.dp.toPx() }) }
+    val source = remember { SheetSource() }
+    val travel = remember { SheetTravel(catchable = with(density) { 8.dp.toPx() }, source) }
     val whenClosed by rememberUpdatedState(onClosed)
     val slide by rememberUpdatedState(hlAnimation(UnmeasuredMotion.sheet()))
     val slideAway = { speed: Float ->
         scope.launch {
-            travel.moveTo(travel.closed, slide, speed)
+            travel.leave(slide, speed)
             whenClosed()
         }
     }
     // Asked to go it goes. Only a sheet that was thrown down can still be caught.
     val host = remember {
-        HLSheetHost(dismiss = {
+        HLSheetHost(source, dismiss = {
             if (!travel.isLeaving) {
                 travel.isLeaving = true
                 slideAway(travel.speed)
@@ -146,10 +175,11 @@ private fun SheetWindow(isClosing: Boolean, onClosed: () -> Unit, content: @Comp
         })
     }
     val isCover = host.size == HLSheetSize.Cover
-    val canBePulled = !isCover && !isClosing && !travel.isLeaving
+    val canBePulled = !isCover && !isClosing && !travel.isLeaving && !travel.isGrowing
     SideEffect { host.topInset = if (isCover) statusBar + NavigationBarMetrics.air(under = statusBar) else 0.dp }
+    val goBack = { host.requestClose?.invoke() ?: if (host.interactiveDismissDisabled) Unit else host.dismiss() }
     SteadyDialog(
-        onDismissRequest = { host.requestClose?.invoke() ?: if (host.interactiveDismissDisabled) Unit else host.dismiss() },
+        onDismissRequest = goBack,
         properties = DialogProperties(dismissOnClickOutside = false, usePlatformDefaultWidth = false, decorFitsSystemWindows = false),
     ) {
         val window = (LocalView.current.parent as? DialogWindowProvider)?.window
@@ -159,23 +189,39 @@ private fun SheetWindow(isClosing: Boolean, onClosed: () -> Unit, content: @Comp
             window?.setWindowAnimations(0)
             window?.setLayout(WindowManager.LayoutParams.MATCH_PARENT, WindowManager.LayoutParams.MATCH_PARENT)
         }
+        val reduceMotion = LocalAccessibilityReduceMotion.current
+        // Before the content, whose own ways back come first.
+        PredictiveBackHandler(!isClosing && !travel.isLeaving) { gesture ->
+            val follows = !reduceMotion && !host.interactiveDismissDisabled && host.isLeftByBack()
+            try {
+                gesture.collect { if (follows) travel.followBack(EaseOut.transform(it.progress), isCover) }
+                goBack()
+                // It may have asked first, or have closed a page of its own.
+                if (follows && !travel.isLeaving) travel.comeBack(scope, slide)
+            } catch (cancelled: CancellationException) {
+                if (follows) travel.comeBack(scope, slide)
+                throw cancelled
+            }
+        }
         BoxWithConstraints(Modifier.fillMaxSize().semantics { testTagsAsResourceId = true }, contentAlignment = Alignment.TopCenter) {
             val total = with(density) { maxHeight.toPx() }
             val top = if (isCover) 0f else with(density) { statusBar.toPx() }
             val detents = host.size.detents
-            travel.lay(detents.associateWith { with(density) { it.top(total.toDp(), top.toDp()).toPx() } }, total, top)
+            travel.lay(detents.associateWith { with(density) { it.top(total.toDp(), top.toDp(), buttons).toPx() } }, total, top)
 
             LaunchedEffect(isClosing) {
                 if (isClosing) {
-                    travel.moveTo(travel.closed, slide)
+                    travel.leave(slide, travel.speed)
                     onClosed()
+                } else if (source.bounds != null) {
+                    travel.grow(slide)
                 } else {
                     travel.moveTo(travel.first, slide)
                 }
             }
             // A size that changes while the sheet stands (its content was measured, the window turned) moves it there.
             LaunchedEffect(detents, host.detent, total, top) {
-                if (travel.isOpen) travel.moveTo(host.detent?.let(travel::place) ?: travel.nearest(travel.offset), slide)
+                if (travel.isOpen) travel.settle(host.detent?.let(travel::place) ?: travel.nearest(travel.offset), slide)
             }
 
             Box(
@@ -208,7 +254,14 @@ private fun SheetWindow(isClosing: Boolean, onClosed: () -> Unit, content: @Comp
                     // At its full height a sheet runs square into the lower edge of the screen. The lower corners are round only while it floats.
                     .graphicsLayer {
                         clip = true
-                        shape = if (isCover) RectangleShape else UnevenRoundedRectangle(SheetMetrics.cornerRadius, SheetMetrics.cornerRadius * travel.floating(top))
+                        val from = if (travel.grown < 1f) source.bounds else null
+                        if (from != null) return@graphicsLayer growsFrom(
+                            from, travel.grown, left = (constraints.maxWidth - size.width) / 2, top = travel.offset,
+                            corners = if (isCover) 0.dp to 0.dp else SheetMetrics.cornerRadius to SheetMetrics.cornerRadius * travel.floating(top),
+                        )
+                        scaleX = 1f - UnmeasuredMotion.coverFollowsBack * travel.pulled
+                        scaleY = scaleX
+                        shape = if (isCover) if (travel.pulled > 0f) RoundedRectangle(SheetMetrics.cornerRadius) else RectangleShape else UnevenRoundedRectangle(SheetMetrics.cornerRadius, SheetMetrics.cornerRadius * travel.floating(top))
                     }
                     .background(HLSurface.primary)
                     .draggable(
@@ -248,6 +301,27 @@ private fun SheetWindow(isClosing: Boolean, onClosed: () -> Unit, content: @Comp
     }
 }
 
+/** Draws a sheet or a page, which stands at [left] and [top], [grown] of the way from [source] to its own place: as wide as there, and no higher. */
+internal fun GraphicsLayerScope.growsFrom(source: Rect, grown: Float, left: Float, top: Float, corners: Pair<Dp, Dp>) {
+    val scale = lerp(source.width / size.width, 1f, grown)
+    val height = (lerp(source.height, size.height, grown) / scale).coerceAtLeast(1f)
+    val round = minOf(source.height / 2, SheetMetrics.cornerRadius.toPx())
+    // Round on the way, and in its own shape once it stands.
+    val upper = CornerRadius(lerp(round, corners.first.toPx(), grown) / scale)
+    val lower = CornerRadius(lerp(round, corners.second.toPx(), grown) / scale)
+    transformOrigin = TransformOrigin(0f, 0f)
+    scaleX = scale
+    scaleY = scale
+    translationX = lerp(source.left, left, grown) - left
+    translationY = lerp(source.top, top, grown) - top
+    // What it grows out of shows through at the very beginning, and again at the end.
+    alpha = (grown * 5).coerceIn(0f, 1f)
+    shape = object : Shape {
+        override fun createOutline(size: Size, layoutDirection: LayoutDirection, density: Density) =
+            Outline.Rounded(RoundRect(Rect(0f, 0f, size.width, height), upper, upper, lower, lower))
+    }
+}
+
 /** Measures of the sheet the system draws on iOS. At its full height its upper edge is that of the status bar. */
 internal object SheetMetrics {
     val grabberTop: Dp = 6.dp
@@ -257,10 +331,11 @@ internal object SheetMetrics {
     val cornerRadius: Dp = 38.dp
 }
 
-private fun PresentationDetent.top(total: Dp, top: Dp): Dp = when (this) {
+/** A height is that of the content: the strip of the three buttons of older Android versions comes on top of it, as on iOS the safe area does. */
+private fun PresentationDetent.top(total: Dp, top: Dp, buttons: Dp): Dp = when (this) {
     PresentationDetent.Large -> top
     PresentationDetent.Medium -> maxOf(top, total / 2)
-    is PresentationDetent.Height -> maxOf(top, total - height)
+    is PresentationDetent.Height -> maxOf(top, total - height - buttons)
 }
 
 /**
@@ -268,7 +343,7 @@ private fun PresentationDetent.top(total: Dp, top: Dp): Dp = when (this) {
  * window. Nearer to its rest than [catchable] it counts as standing: there a
  * tap is meant for what is in the sheet, not for the sheet.
  */
-private class SheetTravel(private val catchable: Float) {
+private class SheetTravel(private val catchable: Float, private val source: SheetSource) {
     var offset by mutableFloatStateOf(Float.MAX_VALUE)
         private set
     var closed by mutableFloatStateOf(0f)
@@ -283,6 +358,11 @@ private class SheetTravel(private val catchable: Float) {
     /** Closed by a button, by back or by its content, and not to be stopped. */
     var isLeaving by mutableStateOf(false)
 
+    /** How far the back gesture has gone on a cover, which shrinks under it. */
+    var pulled by mutableFloatStateOf(0f)
+        private set
+    private var rest: Float? = null
+
     /** Pixels a second of the flight. */
     var speed = 0f
         private set
@@ -294,8 +374,16 @@ private class SheetTravel(private val catchable: Float) {
     private val highest: Float get() = places.values.min()
     val lowest: Float get() = places.values.max()
 
+    /** How far the sheet has grown out of what opened it. One that rises from below is grown from the start. */
+    var grown by mutableFloatStateOf(1f)
+        private set
+
+    /** Not to be pulled meanwhile. */
+    var isGrowing by mutableStateOf(false)
+        private set
+
     /** 0 closed, 1 open. */
-    val shade: Float get() = if (closed <= highest) 0f else ((closed - offset) / (closed - lowest).coerceAtLeast(1f)).coerceIn(0f, 1f)
+    val shade: Float get() = if (closed <= highest) 0f else grown.coerceIn(0f, 1f) * ((closed - offset) / (closed - lowest).coerceAtLeast(1f)).coerceIn(0f, 1f)
 
     fun place(detent: PresentationDetent): Float? = places[detent]
 
@@ -332,6 +420,64 @@ private class SheetTravel(private val catchable: Float) {
         val resisted = if (!mayClose && delta > 0 && offset >= lowest) delta * 0.15f else delta
         offset = (offset + resisted).coerceIn(highest, closed)
         return if (offset == before) 0f else delta
+    }
+
+    /** The back gesture takes a sheet a part of its way down. */
+    fun followBack(progress: Float, isCover: Boolean) {
+        if (source.bounds != null) {
+            hold()
+            grown = 1f - UnmeasuredMotion.sheetFollowsBack * progress
+            return
+        }
+        if (isCover) {
+            pulled = progress
+            return
+        }
+        val from = rest ?: nearest(offset).also { rest = it }
+        hold()
+        offset = from + (closed - from) * UnmeasuredMotion.sheetFollowsBack * progress
+    }
+
+    /** Grows out of its source into the place where it is to stand. */
+    suspend fun grow(spec: AnimationSpec<Float>) {
+        grown = 0f
+        offset = first
+        isOpen = true
+        growTo(1f, spec)
+    }
+
+    private suspend fun growTo(share: Float, spec: AnimationSpec<Float>) {
+        hold()
+        isGrowing = true
+        try {
+            coroutineScope {
+                flight = coroutineContext[Job]
+                // The spring is made for pixels, so it runs over the height of the window.
+                animate(grown * closed, share * closed, animationSpec = spec) { value, _ -> grown = value / closed }
+            }
+            grown = share
+        } finally {
+            isGrowing = false
+        }
+    }
+
+    /** A new height: a sheet that still grows takes it at once. */
+    suspend fun settle(target: Float, spec: AnimationSpec<Float>) {
+        if (isGrowing) offset = target else moveTo(target, spec)
+    }
+
+    /** Back into its source, where that is still on the screen, else down. A sheet that a finger threw or moved keeps its way. */
+    suspend fun leave(spec: AnimationSpec<Float>, speed: Float) {
+        if (source.bounds != null && speed == 0f && offset <= lowest) growTo(0f, spec) else moveTo(closed, spec, speed)
+    }
+
+    /** Let go of: back to where it stood. */
+    fun comeBack(scope: CoroutineScope, spec: AnimationSpec<Float>) {
+        val from = rest
+        rest = null
+        if (from != null) scope.launch { moveTo(from, spec) }
+        if (grown < 1f) scope.launch { growTo(1f, spec) }
+        if (pulled > 0f) scope.launch { animate(pulled, 0f, animationSpec = tween(200, easing = EaseOut)) { value, _ -> pulled = value } }
     }
 
     fun target(velocity: Float, mayClose: Boolean): Float {

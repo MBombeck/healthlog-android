@@ -4,6 +4,11 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.SideEffect
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalDensity
@@ -46,7 +51,8 @@ enum class HLStatePlacement {
 
 /**
  * Shows the loading, empty, failed or loaded form of some content, inside the
- * scrolling root of a screen. Only the block of the current state runs.
+ * scrolling root of a screen. Only the block of the current state runs. What
+ * comes after a wait comes up softly, see [HlArrival].
  */
 @Composable
 fun HLStateContainer(
@@ -56,11 +62,18 @@ fun HLStateContainer(
     placement: HLStatePlacement = HLStatePlacement.page,
     content: @Composable () -> Unit,
 ) {
-    when (phase) {
-        HLLoadPhase.Loading -> skeleton()
-        HLLoadPhase.Empty -> if (placement == HLStatePlacement.page) HlStateFreeArea { empty() } else empty()
-        is HLLoadPhase.Error -> if (placement == HLStatePlacement.page) HlStateFreeArea { HLErrorState(phase.retry) } else HLAsyncListErrorRow(phase.retry)
-        HLLoadPhase.Loaded -> content()
+    var hasWaited by remember { mutableStateOf(phase == HLLoadPhase.Loading) }
+    if (phase == HLLoadPhase.Loading) {
+        SideEffect { hasWaited = true }
+        return skeleton()
+    }
+    HlArrival(afterWaiting = hasWaited) {
+        when (phase) {
+            HLLoadPhase.Loading -> Unit
+            HLLoadPhase.Empty -> if (placement == HLStatePlacement.page) HlStateFreeArea { empty() } else empty()
+            is HLLoadPhase.Error -> if (placement == HLStatePlacement.page) HlStateFreeArea { HLErrorState(phase.retry) } else HLAsyncListErrorRow(phase.retry)
+            HLLoadPhase.Loaded -> content()
+        }
     }
 }
 
@@ -70,7 +83,7 @@ fun HlStateFreeArea(lockup: @Composable () -> Unit) {
     val visible = with(LocalDensity.current) { LocalWindowInfo.current.containerSize.height.toDp() }
     val safeArea = LocalSafeAreaInsets.current
     val length = visible - safeArea.calculateTopPadding() - safeArea.calculateBottomPadding()
-    Box(Modifier.fillMaxWidth().heightIn(min = length * HLStateLayout.freeAreaShare), contentAlignment = Alignment.Center) { lockup() }
+    Box(Modifier.fillMaxWidth().heightIn(min = length * HLStateLayout.freeAreaShare), contentAlignment = Alignment.Center) { Arriving(Modifier) { lockup() } }
 }
 
 /** The one form of "this could not be loaded": symbol, title, one sentence and the button that tries again, unless nothing can be repeated. */

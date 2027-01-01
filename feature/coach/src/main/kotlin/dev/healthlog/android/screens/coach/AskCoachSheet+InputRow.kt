@@ -30,7 +30,6 @@ import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.CompositingStrategy
 import androidx.compose.ui.graphics.graphicsLayer
-import androidx.compose.ui.hapticfeedback.HapticFeedbackType
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.ui.platform.testTag
@@ -43,6 +42,7 @@ import dev.healthlog.android.designsystem.DynamicTypeSizeLimit
 import dev.healthlog.android.designsystem.Font
 import dev.healthlog.android.designsystem.HLComposerBar
 import dev.healthlog.android.designsystem.HLComposerDisc
+import dev.healthlog.android.designsystem.HLHaptic
 import dev.healthlog.android.designsystem.HLLayout
 import dev.healthlog.android.designsystem.HLSpace
 import dev.healthlog.android.designsystem.HLText
@@ -73,7 +73,7 @@ internal fun CoachInputRow(
     OnChange(isResponding) { _, responding ->
         if (responding) {
             dictation.stop()
-            haptics.performHapticFeedback(HapticFeedbackType.ContextClick)
+            haptics.performHapticFeedback(HLHaptic.start)
         }
     }
     OnChange(draft) { _, _ -> if (!dictation.isActive) dictation.clearHint() }
@@ -108,7 +108,7 @@ private fun MicButton(dictation: CoachDictationModel, enabled: Boolean, draft: (
     val haptics = LocalHapticFeedback.current
     val spoken = localizedString(if (dictation.isActive) "Stop dictation" else "Dictate your question")
     val tap = {
-        haptics.performHapticFeedback(HapticFeedbackType.ContextClick)
+        haptics.performHapticFeedback(HLHaptic.start)
         // Refused for good: only the settings of the phone can change that.
         if (dictation.availability == CoachDictationModel.Availability.denied && !dictation.isAuthorized) {
             val page = Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS, Uri.fromParts("package", context.packageName, null))

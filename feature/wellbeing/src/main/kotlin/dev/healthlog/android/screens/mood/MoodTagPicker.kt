@@ -40,7 +40,6 @@ import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.drawscope.Stroke
-import androidx.compose.ui.hapticfeedback.HapticFeedbackType
 import androidx.compose.ui.input.pointer.changedToUp
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.platform.LocalHapticFeedback
@@ -68,6 +67,7 @@ import dev.healthlog.android.designsystem.HLCardLabel
 import dev.healthlog.android.designsystem.HLChip
 import dev.healthlog.android.designsystem.HLColor
 import dev.healthlog.android.designsystem.HLFlowLayout
+import dev.healthlog.android.designsystem.HLHaptic
 import dev.healthlog.android.designsystem.HLHitTarget
 import dev.healthlog.android.designsystem.HLIconButton
 import dev.healthlog.android.designsystem.HLIconButtonSize
@@ -210,7 +210,7 @@ fun MoodRatedFactorRow(factor: MoodTagDTO, rating: Int?, onChange: (Int) -> Unit
     fun commit(position: Double) = onChange(model.rating(forPosition = position.coerceIn(0.0, 1.0), twoState = isTwoState))
     val spoken = if (rating == null) localizedString("mood.ratedFactor.notRated") else HLNumberFormat.percent((position * 100).rounded().toInt())
     val haptics = LocalHapticFeedback.current
-    OnChange(rating) { _, _ -> haptics.performHapticFeedback(HapticFeedbackType.SegmentTick) }
+    OnChange(rating) { _, _ -> haptics.performHapticFeedback(HLHaptic.selection) }
 
     Column(
         modifier.fillMaxWidth().clearAndSetSemantics {

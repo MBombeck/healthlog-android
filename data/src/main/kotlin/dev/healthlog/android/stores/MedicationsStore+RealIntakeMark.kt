@@ -287,8 +287,10 @@ private suspend fun MedicationsStore.takeBackOwnMark(mark: UnansweredIntake, sna
     var outcome: WriteOutcome = WriteOutcome.Queued
     val rowID = mark.rowId ?: shown.id
     val marked = todayIntakes.firstOrNull { it.id == rowID }
+    // An extra dose has a row of its own, and the planned one is open beside it.
+    val stoodBeside = rowID != shown.id && todayIntakes.any { it.id == shown.id }
     try {
-        showTakenBack(rowID, shown)
+        showTakenBack(rowID, shown, stoodBeside)
         undone = repo.undo(mark)
         sessionLease.requireCurrent()
         if (undone == TakeBack.done) outcome = WriteOutcome.Success
@@ -301,7 +303,7 @@ private suspend fun MedicationsStore.takeBackOwnMark(mark: UnansweredIntake, sna
         error = err
         if (!err.shouldPersistToOutbox) {
             outcome = WriteOutcome.Failed(err)
-            if (marked != null) todayIntakes = todayIntakes.map { if (it.id == shown.id) marked else it }
+            if (marked != null) todayIntakes = if (stoodBeside) todayIntakes + marked else todayIntakes.map { if (it.id == shown.id) marked else it }
             onIntakesDidChange?.invoke()
             explainIfChangedSinceSeen(err)
             return refreshCardComplianceSnapshot(shown.medicationId, sessionLease)
@@ -363,8 +365,7 @@ private suspend fun MedicationsStore.skipAgain(row: MedicationIntake, sessionLea
 }
 
 /** The open dose in the place of the mark. A dose the server gave a row of its own leaves the list. */
-private fun MedicationsStore.showTakenBack(rowID: String, open: MedicationIntake) {
-    val stoodBeside = rowID != open.id && todayIntakes.any { it.id == open.id }
+private fun MedicationsStore.showTakenBack(rowID: String, open: MedicationIntake, stoodBeside: Boolean) {
     bumpMutationGeneration()
     todayIntakes = if (stoodBeside) {
         todayIntakes.filter { it.id != rowID }.map { if (it.id == open.id) open else it }

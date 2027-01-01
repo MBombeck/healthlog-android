@@ -96,18 +96,18 @@
 16 74 125 41	text=Insights
 16 74 125 41	text=Insights lines=1
 16 196 370 20	text=Scores lines=1
-59 260 23 20	text=81 lines=1
+58 258 27 24	text=81 lines=1
 54 308 34 14	text=Bereit lines=1
-177 260 23 20	text=64 lines=1
+175 258 27 24	text=64 lines=1
 170 308 37 14	text=Schlaf lines=1
-295 260 23 20	text=78 lines=1
+293 258 27 24	text=78 lines=1
 270 308 73 14	text=Health score lines=1
-416 260 16 20	text=— lines=1
+415 258 18 24	text=— lines=1
 397 308 54 14	text=Recovery lines=1
 383 340 81 14	text=not from today lines=1
-530 260 23 20	text=38 lines=1
+528 258 27 24	text=38 lines=1
 523 308 37 14	text=Stress lines=1
-640 260 38 20	text=12.4 lines=1
+640 260 39 20	text=12.4 lines=1
 631 308 56 14	text=Daily load lines=1
 624 340 71 14	text=Device value lines=1
 16 395 318 20	text=Your health scores lines=1
@@ -164,7 +164,7 @@
 143 78 54 20	text=Today, lines=1
 201 78 32 20	text=Nov lines=1
 237 78 22 20	text=30 lines=1
-52 164 23 20	text=81 lines=1
+50 161 28 25	text=81 lines=1
 108 157 91 18	text=4 of 5 values lines=1
 108 177 83 14	text=30-day avg 76 lines=1
 41 312 15 14	text=50 lines=1
@@ -314,18 +314,18 @@
 16 74 151 49	text=Insights
 16 74 151 49	text=Insights lines=1
 16 288 370 35	text=Scores lines=1
-87 377 39 35	text=81 lines=1
+85 375 43 38	text=81 lines=1
 75 450 64 28	text=Bereit lines=1
-276 377 39 35	text=64 lines=1
+274 375 43 38	text=64 lines=1
 261 450 68 28	text=Schlaf lines=1
-87 580 39 35	text=78 lines=1
+85 579 43 38	text=78 lines=1
 21 654 171 25	text=Gesundheitsscore lines=1
-283 580 25 35	text=— lines=1
+282 579 28 38	text=— lines=1
 248 654 96 28	text=Erholung lines=1
 217 684 158 28	text=nicht von heute lines=1
-87 784 39 35	text=38 lines=1
+85 782 43 38	text=38 lines=1
 72 857 69 28	text=Stress lines=1
-265 785 61 32	text=12,4 lines=1
+265 785 61 33	text=12,4 lines=1
 242 857 108 28	text=Belastung lines=1
 239 888 114 28	text=Gerätewert lines=1
 16 956 370 35	text=Deine Gesundheitswerte lines=1
@@ -533,18 +533,18 @@
 16 74 125 41	text=Insights
 16 74 125 41	text=Insights lines=1
 16 196 370 20	text=Scores lines=1
-59 260 23 20	text=81 lines=1
+58 258 27 24	text=81 lines=1
 54 308 34 14	text=Bereit lines=1
-177 260 23 20	text=64 lines=1
+175 258 27 24	text=64 lines=1
 170 308 37 14	text=Schlaf lines=1
-295 260 23 20	text=78 lines=1
+293 258 27 24	text=78 lines=1
 256 308 101 14	text=Gesundheitsscore lines=1
-416 260 16 20	text=— lines=1
+415 258 18 24	text=— lines=1
 398 308 52 14	text=Erholung lines=1
 381 324 85 14	text=nicht von heute lines=1
-530 260 23 20	text=38 lines=1
+528 258 27 24	text=38 lines=1
 523 308 37 14	text=Stress lines=1
-640 260 38 20	text=12,4 lines=1
+640 260 39 20	text=12,4 lines=1
 631 308 57 14	text=Belastung lines=1
 628 324 62 14	text=Gerätewert lines=1
 16 379 318 20	text=Deine Gesundheitswerte lines=1
@@ -601,7 +601,7 @@
 139 78 53 20	text=Heute, lines=1
 196 78 27 20	text=30. lines=1
 226 78 37 20	text=Nov. lines=1
-52 164 23 20	text=81 lines=1
+50 161 28 25	text=81 lines=1
 108 157 108 18	text=4 von 5 Werten lines=1
 108 177 77 14	text=Ø 30 Tage 76 lines=1
 41 312 15 14	text=50 lines=1
@@ -754,18 +754,18 @@
 16 74 126 50	text=인사이트
 16 74 126 50	text=인사이트 lines=1
 16 206 370 25	text=점수 lines=1
-59 274 23 20	text=81 lines=1
+58 273 27 24	text=81 lines=1
 54 322 34 14	text=Bereit lines=1
-177 274 23 20	text=64 lines=1
+175 273 27 24	text=64 lines=1
 170 322 37 14	text=Schlaf lines=1
-295 274 23 20	text=78 lines=1
+293 273 27 24	text=78 lines=1
 283 322 47 17	text=건강 점수 lines=1
-416 274 16 20	text=— lines=1
+415 273 18 24	text=— lines=1
 413 322 22 17	text=회복 lines=1
 393 355 61 17	text=오늘 값 아님 lines=1
-530 274 23 20	text=38 lines=1
+528 273 27 24	text=38 lines=1
 520 322 44 17	text=스트레스 lines=1
-640 275 38 20	text=12.4 lines=1
+640 274 39 20	text=12.4 lines=1
 636 322 47 17	text=하루 부하 lines=1
 641 355 36 17	text=기기 값 lines=1
 16 413 318 25	text=내 건강 점수 lines=1
@@ -822,7 +822,7 @@
 145 71 36 25	text=오늘, lines=1
 186 71 30 25	text=11월 lines=1
 220 71 37 25	text=30일 lines=1
-52 159 23 20	text=81 lines=1
+50 157 28 25	text=81 lines=1
 108 148 86 22	text=5개 중 4개 값 lines=1
 108 172 70 18	text=30일 평균 76 lines=1
 41 305 15 14	text=50 lines=1

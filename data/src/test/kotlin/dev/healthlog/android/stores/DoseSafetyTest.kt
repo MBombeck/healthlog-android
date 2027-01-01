@@ -1411,6 +1411,70 @@ class DoseSafetyTest {
         }
     }
 
+    /** The page knows of the skip, as after one tapped here. Up to an hour ahead the dose names its time, further ahead it pins it. */
+    @Test
+    fun `a skip the page shows makes no extra dose of an early one`() = onMain {
+        for (replaces in listOf(false, true)) for (ahead in listOf(30L, 180L)) for (here in listOf(true, false)) for ((name, way) in pinned) {
+            val what = "$name, $ahead minutes ahead, skipped ${if (here) "here" else "elsewhere"}, replaced by the server $replaces"
+            begin()
+            doses.replacesSkips = replaces
+            val phone = Phone().open()
+            now = evening.minus(Duration.ofMinutes(ahead + 1))
+            if (here) assertNull(what, phone.run { checkNotNull(skips["a card"])(evening) }) else doses.skippedElsewhere(evening)
+            phone.store.load(force = true)
+            assertEquals(what, "skipped", phone.shows(evening))
+            now = now.plusSeconds(60)
+            assertNull(what, phone.way(evening))
+            assertEquals(what, listOf(evening to now), doses.live.filter { it.takenAt != null }.map { it.scheduledFor to it.takenAt })
+            assertEquals(what, emptyList<OutboxKind>(), phone.waiting())
+            phone.store.load(force = true)
+            assertEquals(what, "taken $now", phone.shows(evening))
+        }
+    }
+
+    /** What waits is an extra dose. The evening is still to come, on the page and for its reminder, which both go by the notes of the phone. */
+    @Test
+    fun `far ahead and without a connection the evening stays open, also after a restart`() = onMain {
+        val far = pinned - "the form" + through("the form") { said { store.logIntakeFree("med-1", takenAt = now, skipped = false, extraDose = true) } }
+        for ((name, way) in far) {
+            begin()
+            val phone = Phone().open()
+            val taken = now
+            isDown = true
+            assertNull(name, phone.way(evening))
+            assertEquals("$name: it waits", 1, phone.waiting().size)
+            assertEquals(name, "pending", phone.shows(evening))
+            assertFalse(name, phone.store.knownDoses().any { it.isSameSlot("med-1", evening) })
+            isDown = false
+            val next = phone.nextStart()
+            assertEquals("$name, after a restart", "pending", next.shows(evening))
+            assertFalse("$name, after a restart", next.store.knownDoses().any { it.isSameSlot("med-1", evening) })
+            next.sendWhatWaits()
+            assertFalse(name, checkNotNull(doses.at(evening)).holdsTake)
+            assertEquals(name, taken, doses.live.single { it.takenAt != null }.takenAt)
+            assertEquals("$name, sent", "pending", next.shows(evening))
+        }
+    }
+
+    /** Somebody corrected the dose, so it stays. The list is not read again here: what it shows is what the phone knows by itself. */
+    @Test
+    fun `a refused undo of an early dose leaves the evening in the list`() = onMain {
+        for ((ahead, shown) in listOf(8L to "pending", 3L to "taken")) for (name in listOf("a card", "a card for a dose without a row")) {
+            begin()
+            val phone = Phone().open()
+            now = evening.minus(Duration.ofHours(ahead))
+            assertNull(name, takes.getValue(name)(phone, evening))
+            phone.settle()
+            doses.changedElsewhere(doses.live.single { it.takenAt != null }.id, takenAt = now.minusSeconds(300))
+            instead = { if (it.method == "GET" && it.url.encodedPath != "/api/medications/med-1/intake") Answer(503) else null }
+            phone.undo.performUndo()
+            assertEquals("$name, $ahead h ahead: nothing waits", emptyList<OutboxKind>(), phone.waiting())
+            assertEquals("$name, $ahead h ahead", shown, phone.shows(evening).substringBefore(' '))
+            if (name == "a card") assertEquals("$ahead h ahead: once", 1, phone.store.todayIntakes.count { it.scheduledAt == evening })
+            assertEquals("$name, $ahead h ahead: refused", 1, doses.live.count { it.takenAt != null })
+        }
+    }
+
     @Test
     fun `a dose that waited is not lost to a slot that was missed meanwhile`() = onMain {
         for ((kind, skip) in skipping) for ((name, way) in pinned) {
@@ -1514,8 +1578,9 @@ class DoseSafetyTest {
             if (features.isNotEmpty()) assertEquals("$what: when it was tapped", tap, dose.takenAt)
             assertEquals(what, emptyList<OutboxKind>(), next.waiting())
             assertEquals(what, emptyList<OutboxDiscardNotice>(), next.givenUp)
-            here.letGo()
+            // First the app is gone. Let go before that, its client sends the dose once more, and the next case finds it on its server.
             job.cancelAndJoin()
+            here.letGo()
         }
     }
 
@@ -1537,8 +1602,8 @@ class DoseSafetyTest {
         val kept = next.world.outbox.deadLetteredOperations().single()
         assertEquals(OutboxKind.takeMedication, kept.kind)
         assertTrue("with a reason", !kept.lastError.isNullOrBlank())
-        here.letGo()
         job.cancelAndJoin()
+        here.letGo()
     }
 
     /** "Take all": the last dose does not wait for the answer to the first. */

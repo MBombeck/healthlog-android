@@ -18,11 +18,11 @@
 322 131 64 64	id=medications.header.addButton role=button label=Medikament hinzufügen actionable=True
 16 428 370 113	id=medications.empty role=other
 35 491 332 35	role=staticText label=Noch keine Medikamente heading=True
-25 795 77 53	id=house role=button label=Dashboard actionable=True
-94 795 77 53	id=pills role=button label=Medikamente actionable=True selected=True
+25 795 72 53	id=house role=button label=Dashboard actionable=True
+90 795 87 53	id=pills role=button label=Medikamente actionable=True selected=True
 173 794 56 56	id=plus.circle role=button label=Messwert erfassen actionable=True
-231 795 77 53	id=sparkles role=button label=Insights actionable=True
-300 795 77 53	id=ellipsis role=button label=Mehr actionable=True
+225 795 80 53	id=sparkles role=button label=Insights actionable=True
+297 795 80 53	id=ellipsis role=button label=Mehr actionable=True
 16 74 259 49	text=Medikamente
 16 74 259 49	text=Medikamente lines=1
 35 491 332 35	text=Noch keine Medikamente lines=1
@@ -32,11 +32,11 @@
 342 74 44 44	id=medications.header.addButton role=button label=Medikament hinzufügen actionable=True
 16 358 370 99	id=medications.empty role=other
 101 421 201 20	role=staticText label=Noch keine Medikamente heading=True
-25 795 77 53	id=house role=button label=Dashboard actionable=True
-94 795 77 53	id=pills role=button label=Medikamente actionable=True selected=True
+25 795 80 53	id=house role=button label=Dashboard actionable=True
+97 795 80 53	id=pills role=button label=Medikamente actionable=True selected=True
 173 794 56 56	id=plus.circle role=button label=Messwert erfassen actionable=True
-231 795 77 53	id=sparkles role=button label=Insights actionable=True
-300 795 77 53	id=ellipsis role=button label=Mehr actionable=True
+225 795 80 53	id=sparkles role=button label=Insights actionable=True
+297 795 80 53	id=ellipsis role=button label=Mehr actionable=True
 16 74 214 41	text=Medikamente
 16 74 214 41	text=Medikamente lines=1
 101 421 201 20	text=Noch keine Medikamente lines=1

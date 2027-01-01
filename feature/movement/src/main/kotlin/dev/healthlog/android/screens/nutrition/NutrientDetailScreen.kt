@@ -60,6 +60,7 @@ import dev.healthlog.android.designsystem.HLTabHeader
 import dev.healthlog.android.designsystem.HLTabHeaderAction
 import dev.healthlog.android.designsystem.HLTabHeaderActions
 import dev.healthlog.android.designsystem.HLValueFormat
+import dev.healthlog.android.designsystem.HLZoomTransitionRule
 import dev.healthlog.android.designsystem.HlPullToRefresh
 import dev.healthlog.android.designsystem.LocalDynamicTypeSize
 import dev.healthlog.android.designsystem.ProgressView
@@ -69,6 +70,7 @@ import dev.healthlog.android.designsystem.automaticDomain
 import dev.healthlog.android.designsystem.chartTicks
 import dev.healthlog.android.designsystem.height
 import dev.healthlog.android.designsystem.hlChartScrub
+import dev.healthlog.android.designsystem.hlZoomSource
 import dev.healthlog.android.designsystem.localizedString
 import dev.healthlog.android.medicalsources.MedicalSourceTopic
 import dev.healthlog.android.models.NutrientCode
@@ -248,7 +250,7 @@ private fun WindowSection(name: String, series: NutrientDailySeriesDTO, target: 
         ),
     )
     val open by rememberUpdatedState { onFullscreen(true) }
-    HLCard(modifier = Modifier.testTag("chart.card").pointerInput(Unit) { detectTapGestures { open() } }) {
+    HLCard(modifier = Modifier.testTag("chart.card").hlZoomSource(HLZoomTransitionRule.chart).pointerInput(Unit) { detectTapGestures { open() } }) {
         NutrientDetailChart(days, unit, line, HLChartStyle.height(HLChartRole.side)) { open() }
     }
     Sheet(isFullscreen, { onFullscreen(false) }) {

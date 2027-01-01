@@ -13,7 +13,6 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.hapticfeedback.HapticFeedbackType
 import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.semantics.clearAndSetSemantics
@@ -23,6 +22,7 @@ import androidx.compose.ui.unit.dp
 import dev.healthlog.android.designsystem.Font
 import dev.healthlog.android.designsystem.HLBadge
 import dev.healthlog.android.designsystem.HLEmptyState
+import dev.healthlog.android.designsystem.HLHaptic
 import dev.healthlog.android.designsystem.HLIconSize
 import dev.healthlog.android.designsystem.HLLoadPhase
 import dev.healthlog.android.designsystem.HLNavigationPage
@@ -58,7 +58,7 @@ fun AchievementsScreen(store: AchievementsStore, onBack: () -> Unit) {
     var selected: Achievement? by remember { mutableStateOf(null) }
     val haptics = LocalHapticFeedback.current
     LaunchedEffect(store) { store.revalidateIfStale() }
-    OnChange(selected?.id) { _, _ -> haptics.performHapticFeedback(HapticFeedbackType.SegmentTick) }
+    OnChange(selected?.id) { _, _ -> haptics.performHapticFeedback(HLHaptic.selection) }
     HLNavigationPage(onBack, title = localizedString("achievements.title")) {
         HlErrorBannerOverlay(store.error, retry = { Task { store.load() } }) {
             HlPullToRefresh({ store.load() }) {

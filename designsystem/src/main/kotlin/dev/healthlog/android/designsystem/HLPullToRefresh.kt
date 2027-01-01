@@ -23,7 +23,6 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.graphicsLayer
-import androidx.compose.ui.hapticfeedback.HapticFeedbackType
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.ui.semantics.clearAndSetSemantics
@@ -91,7 +90,7 @@ fun HlPullToRefresh(
         if (done && (isRefreshing || showsConfirmation)) {
             isRefreshing = false
             showsConfirmation = true
-            haptics.performHapticFeedback(HapticFeedbackType.Confirm)
+            haptics.performHapticFeedback(HLHaptic.success)
         } else if (!done) {
             showsConfirmation = false
         }
@@ -139,7 +138,7 @@ fun HlPullToRefresh(
                 when (glyph) {
                     Glyph.none -> Unit
                     Glyph.spinner -> ProgressView(tint = HLText.secondary)
-                    Glyph.confirmation -> Image("checkmark.circle.fill", font = Font.system(22.dp, Font.Weight.semibold), foregroundStyle = HLColor.statusOK)
+                    Glyph.confirmation -> Image("checkmark.circle.fill", Modifier.hlBounces(), Font.system(22.dp, Font.Weight.semibold), foregroundStyle = HLColor.statusOK)
                     Glyph.pull -> {
                         val isArmed by remember(threshold) { derivedStateOf { pullDistance >= threshold } }
                         val armed by animateFloatAsState(if (isArmed) 1f else 0f, hlAnimation(HLMotion.smooth()), label = "armed")
@@ -183,4 +182,4 @@ enum class HLRefreshHost {
 }
 
 // omitted: hlRefresh: HlPullToRefresh for both hosts
-// omitted: symbolEffect: the check comes on without the bounce, whose size iOS decides and nobody has measured
+// inlined: symbolEffect: hlBounces

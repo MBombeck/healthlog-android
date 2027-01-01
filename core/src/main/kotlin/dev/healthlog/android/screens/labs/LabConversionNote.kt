@@ -4,6 +4,7 @@ import dev.healthlog.android.models.RecordedNumber
 import dev.healthlog.android.models.labs.LabResultDTO
 import dev.healthlog.android.models.labs.LabResultDetailDTO
 import dev.healthlog.android.models.labs.LabUnit
+import dev.healthlog.android.services.vision.LabReportParser
 import dev.healthlog.android.util.localized
 import dev.healthlog.android.util.trimmingWhitespaces
 import dev.healthlog.android.util.trimmingWhitespacesAndNewlines
@@ -35,4 +36,20 @@ object LabPrintedUnit {
     /** What a number goes out with: the printed unit, else the marker's as the form showed it. So a marker that changed its unit meanwhile does not take the number in the new one. */
     fun stated(printed: String, markerUnit: String?): String? =
         if (LabUnit.isUnity(markerUnit)) null else printed.trimmingWhitespaces().ifEmpty { markerUnit?.trimmingWhitespaces() }?.ifEmpty { null }
+
+    /**
+     * A result in words as it is saved. The server keeps no unit beside a text, so a
+     * bound printed in another unit than that of its marker carries it along:
+     * "< 0,5 mmol/l", never a bare "< 0,5" under a marker in mg/dL.
+     */
+    fun sentText(text: String, printed: String, markerUnit: String?): String {
+        val unit = printed.trimmingWhitespaces()
+        return if (!isBound(text) || unit.isEmpty() || LabUnit.sameSpelling(unit, markerUnit.orEmpty())) text else "$text $unit"
+    }
+
+    /** "< 0,5": a number in all but its shape. */
+    fun isBound(text: String): Boolean {
+        val tokens = text.split(Regex("\\s+")).filter { it.isNotEmpty() }
+        return tokens.isNotEmpty() && LabReportParser.comparatorResult(tokens, at = 0)?.nextIndex == tokens.size
+    }
 }

@@ -18,6 +18,7 @@ import dev.healthlog.android.designsystem.IcuFormats
 import dev.healthlog.android.designsystem.ResourceCatalogue
 import dev.healthlog.android.designsystem.Sheet
 import dev.healthlog.android.models.IntakeStatus
+import dev.healthlog.android.models.MedicationIntake
 import dev.healthlog.android.screens.HomeStack
 import dev.healthlog.android.screens.HomeWorld
 import dev.healthlog.android.screens.waitFor
@@ -97,6 +98,22 @@ class RefusedDoseTest {
         world.writeStatus = 422
         compose.onNodeWithTag("dashboard.intakesSheet.action.t-nap-1", useUnmergedTree = true).performClick()
         assertToldAndOpen()
+    }
+
+    /** Nine hours ahead it would be an extra dose. The card of the medication asks first, and so does this list. */
+    @Test
+    fun `a dose hours ahead opens the form and records nothing`() {
+        var asked: MedicationIntake? = null
+        open {
+            LaunchedEffect(Unit) { store.load() }
+            Sheet(true, {}) { AnstehendeEinnahmenSheet(store, DashboardDoors(intakeForm = { asked = it })) }
+        }
+        compose.waitFor { tags("dashboard.intakesSheet.action.t-nap-2").isNotEmpty() }
+        compose.settle()
+        compose.onNodeWithTag("dashboard.intakesSheet.action.t-nap-2", useUnmergedTree = true).performClick()
+        compose.settle()
+        assertEquals("t-nap-2", asked?.id)
+        assertTrue(world.asked.none { it.method != "GET" && it.path.startsWith("/api/medications") })
     }
 
     @Test

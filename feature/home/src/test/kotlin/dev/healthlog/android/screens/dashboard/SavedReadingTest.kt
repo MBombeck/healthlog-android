@@ -7,6 +7,7 @@ import dev.healthlog.android.repositories.create
 import dev.healthlog.android.screens.HomeCapture
 import dev.healthlog.android.screens.HomeStack
 import dev.healthlog.android.screens.HomeWorld
+import dev.healthlog.android.screens.waitFor
 import dev.healthlog.android.testing.capture.CaptureVariant
 import dev.healthlog.android.util.HLClock
 import dev.healthlog.android.util.Task

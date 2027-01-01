@@ -38,6 +38,7 @@ class OverdueRealServerProbe {
     private var isDown = false
     private var losesAnswers = false
     private var writes = 0
+    private var tells = false
     @Volatile private var skew = 0L
 
     private object Online : ReachabilityProviding {
@@ -54,6 +55,7 @@ class OverdueRealServerProbe {
         if (body != null && body.size > 0) { c.doOutput = true; c.outputStream.use { it.write(body.toByteArray()) } }
         val status = c.responseCode
         val text = (if (status < 400) c.inputStream else c.errorStream)?.use { it.readBytes().decodeToString() }.orEmpty()
+        if (tells && (request.method != "GET" || "dose-history" in request.target)) println("PROBE   ${request.method} ${request.target} ${body?.toByteArray()?.decodeToString().orEmpty()} -> $status ${text.take(1500)}")
         if (request.method != "GET") { writes += 1; if (losesAnswers) return Answer.lost }
         return Answer(status, text)
     }
@@ -103,10 +105,12 @@ class OverdueRealServerProbe {
                 }
                 "form" -> {
                     val now = Instant.now()
+                    tells = true
                     val known = store.formDaySlots(med(), day = now) as IntakeSlotAttribution.DaySlots.Known
                     val reach = IntakeSlotAttribution.DaySlots.Known(IntakeSlotAttribution.inReach(known.slots, takenAt = now, Calendar(berlin)))
                     val w = IntakeFormWrite(IntakeSlotAttribution.resolve(now, reach, skipped = false, countNear = true), now, skipped = false, dose = "", configuredDose = "")
-                    "${store.logIntakeFree(id, w.takenAt, w.skipped, w.scheduledFor, w.doseTaken, null, w.forceSlotInstant, w.extraDose)}"
+                    println("PROBE   $name known=${known.slots} reach=${reach.slots.map { it.instant }} sends=$w")
+                    "${store.logIntakeFree(id, w.takenAt, w.skipped, w.scheduledFor, w.doseTaken, null, w.forceSlotInstant, w.extraDose)}".also { tells = false }
                 }
                 "queue" -> {
                     isDown = true

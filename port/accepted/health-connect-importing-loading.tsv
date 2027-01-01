@@ -5,6 +5,7 @@
 32 101 338 30	id=settings.integrations.appleHealth.limitedHistory role=other
 50 101 320 30	role=staticText label=Health Connect shares only the last 30 days with HealthLog. Older values in HealthLog are kept.
 32 143 338 48	id=settings.integrations.appleHealthManualSync role=button label=Sync now actionable=True
+151 161 14 14	role=progressIndicator
 32 239 338 18	role=staticText label=History from Health Connect heading=True
 32 282 244 42	id=settings.applehealth.history.status role=staticText label=7 of 19 data types complete\nRunning. You can close the app.
 32 336 338 6	role=progressIndicator value=0.36842105
@@ -43,6 +44,7 @@
 32 170 338 125	id=settings.integrations.appleHealth.limitedHistory role=other
 64 170 306 125	role=staticText label=Health Connect teilt nur die letzten 30 Tage mit HealthLog. Ältere Werte in HealthLog bleiben erhalten.
 32 307 338 48	id=settings.integrations.appleHealthManualSync role=button label=Jetzt synchronisieren actionable=True
+49 324 14 14	role=progressIndicator
 32 403 334 32	role=staticText label=Verlauf aus Health Connect heading=True
 32 459 338 148	id=settings.applehealth.history.status role=staticText label=7 von 19 Datentypen vollständig\nLäuft. Du kannst die App schließen.
 32 619 338 6	role=progressIndicator value=0.36842105
@@ -81,6 +83,7 @@
 32 101 338 30	id=settings.integrations.appleHealth.limitedHistory role=other
 50 101 320 30	role=staticText label=Health Connect teilt nur die letzten 30 Tage mit HealthLog. Ältere Werte in HealthLog bleiben erhalten.
 32 143 338 48	id=settings.integrations.appleHealthManualSync role=button label=Jetzt synchronisieren actionable=True
+104 161 14 14	role=progressIndicator
 32 239 338 18	role=staticText label=Verlauf aus Health Connect heading=True
 32 282 268 42	id=settings.applehealth.history.status role=staticText label=7 von 19 Datentypen vollständig\nLäuft. Du kannst die App schließen.
 32 336 338 6	role=progressIndicator value=0.36842105
@@ -119,6 +122,7 @@
 32 108 338 34	id=settings.integrations.appleHealth.limitedHistory role=other
 50 108 320 34	role=staticText label=Health Connect는 최근 30일의 데이터만 HealthLog와 공유해요. HealthLog에 있는 이전 값은 그대로 유지돼요.
 32 154 338 48	id=settings.integrations.appleHealthManualSync role=button label=지금 동기화 actionable=True
+149 172 14 14	role=progressIndicator
 32 250 338 22	role=staticText label=Health Connect의 이전 기록 heading=True
 32 297 228 47	id=settings.applehealth.history.status role=staticText label=데이터 유형 19개 중 7개 완료\n실행 중이에요. 앱을 닫아도 돼요.
 32 356 338 6	role=progressIndicator value=0.36842105

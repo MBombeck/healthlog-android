@@ -7,6 +7,7 @@
 16 351 370 48	role=button label=Sichern actionable=True
 16 415 370 48	role=button label=Weiter actionable=True
 16 479 370 48	role=button label=Sichern actionable=True
+159 497 14 14	role=progressIndicator
 16 551 370 15	role=staticText label=Knopfpaar und kleine Knöpfe heading=True
 16 575 181 48	role=button label=Auswahl leeren actionable=True
 205 575 181 48	role=button label=Alles auswählen actionable=True
@@ -50,6 +51,7 @@
 16 400 370 48	role=button label=Sichern actionable=True
 16 464 370 48	role=button label=Weiter actionable=True
 16 528 370 48	role=button label=Sichern actionable=True
+140 545 14 14	role=progressIndicator
 16 600 370 30	role=staticText label=Knopfpaar und kleine Knöpfe heading=True
 16 638 370 48	role=button label=Auswahl leeren actionable=True
 16 694 370 48	role=button label=Alles auswählen actionable=True
@@ -93,6 +95,7 @@
 16 351 370 48	role=button label=Sichern actionable=True
 16 415 370 48	role=button label=Weiter actionable=True
 16 479 370 48	role=button label=Sichern actionable=True
+159 497 14 14	role=progressIndicator
 16 551 370 15	role=staticText label=Knopfpaar und kleine Knöpfe heading=True
 16 575 181 48	role=button label=Auswahl leeren actionable=True
 205 575 181 48	role=button label=Alles auswählen actionable=True
@@ -136,6 +139,7 @@
 16 351 370 48	role=button label=Sichern actionable=True
 16 415 370 48	role=button label=Weiter actionable=True
 16 479 370 48	role=button label=Sichern actionable=True
+159 497 14 14	role=progressIndicator
 16 551 370 15	role=staticText label=Knopfpaar und kleine Knöpfe heading=True
 16 575 181 48	role=button label=Auswahl leeren actionable=True
 205 575 181 48	role=button label=Alles auswählen actionable=True

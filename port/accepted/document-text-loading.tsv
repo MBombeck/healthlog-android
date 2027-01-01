@@ -3,6 +3,7 @@
 16 67 370 420	id=documents.detail.preview.pdf role=other label=Document preview
 16 511 370 20	role=staticText label=AI summary heading=True
 16 539 370 50	id=documents.detail.summary.pending role=staticText label=The summary is being prepared.
+32 557 14 14	role=progressIndicator
 16 605 370 269	id=documents.assist.section role=other
 32 621 165 48	id=documents.summary.summarise role=button label=Summarize actionable=True
 205 621 165 48	id=documents.assist.suggest role=button label=Suggest actionable=True
@@ -69,6 +70,7 @@
 16 -171 370 420	id=documents.detail.preview.pdf role=other label=Dokumentvorschau
 16 273 370 35	role=staticText label=KI-Zusammenfassung heading=True
 16 316 370 100	id=documents.detail.summary.pending role=staticText label=Die Zusammenfassung wird erstellt.
+32 359 14 14	role=progressIndicator
 16 432 370 442	id=documents.assist.section role=other
 32 448 338 48	id=documents.assist.suggest role=button label=Vorschlagen actionable=True
 32 504 338 48	id=documents.summary.summarise role=button label=Zusammenfassen actionable=True
@@ -135,6 +137,7 @@
 16 11 370 420	id=documents.detail.preview.pdf role=other label=Dokumentvorschau
 16 455 370 20	role=staticText label=KI-Zusammenfassung heading=True
 16 483 370 50	id=documents.detail.summary.pending role=staticText label=Die Zusammenfassung wird erstellt.
+32 501 14 14	role=progressIndicator
 16 549 370 325	id=documents.assist.section role=other
 32 565 338 48	id=documents.assist.suggest role=button label=Vorschlagen actionable=True
 32 621 338 48	id=documents.summary.summarise role=button label=Zusammenfassen actionable=True
@@ -201,6 +204,7 @@
 16 59 370 420	id=documents.detail.preview.pdf role=other label=문서 미리보기
 16 503 370 25	role=staticText label=AI 요약 heading=True
 16 535 370 54	id=documents.detail.summary.pending role=staticText label=요약을 준비하고 있어요.
+32 555 14 14	role=progressIndicator
 16 605 370 269	id=documents.assist.section role=other
 32 621 165 48	id=documents.summary.summarise role=button label=요약하기 actionable=True
 205 621 165 48	id=documents.assist.suggest role=button label=추천 actionable=True

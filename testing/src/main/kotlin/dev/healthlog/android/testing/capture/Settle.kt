@@ -50,9 +50,21 @@ fun ComposeContentTestRule.scrollTo(node: SemanticsNodeInteraction) {
         val before = look()
         settle()
         if (look() == before && lengths() == length) return
-        val pages = onAllNodes(SemanticsMatcher.keyIsDefined(SemanticsActions.ScrollBy))
-        for (index in pages.fetchSemanticsNodes().indices) pages[index].performSemanticsAction(SemanticsActions.ScrollBy) { it(0f, -FAR) }
+        toTheTop()
         settle()
+    }
+}
+
+/** Exactly as far as each page stands: a sheet takes what goes beyond its top as the pull that closes it. */
+private fun ComposeContentTestRule.toTheTop() {
+    val pages = onAllNodes(SemanticsMatcher.keyIsDefined(SemanticsProperties.VerticalScrollAxisRange))
+    for ((index, page) in pages.fetchSemanticsNodes().withIndex()) {
+        if (page.config.getOrNull(SemanticsActions.ScrollToIndex) != null) {
+            pages[index].performSemanticsAction(SemanticsActions.ScrollToIndex) { it(0) }
+        } else {
+            val value = page.config[SemanticsProperties.VerticalScrollAxisRange].value()
+            if (value > 0) pages[index].performSemanticsAction(SemanticsActions.ScrollBy) { it(0f, -value) }
+        }
     }
 }
 
@@ -60,8 +72,6 @@ fun ComposeContentTestRule.scrollTo(node: SemanticsNodeInteraction) {
 private fun ComposeContentTestRule.lengths(): List<Float> =
     onAllNodes(SemanticsMatcher.keyIsDefined(SemanticsProperties.VerticalScrollAxisRange)).fetchSemanticsNodes()
         .filter { it.config.getOrNull(SemanticsActions.ScrollToIndex) == null }.map { it.config[SemanticsProperties.VerticalScrollAxisRange].maxValue() }
-
-private const val FAR = 100_000f
 
 /** Everything a person would see change, as one text. */
 fun ComposeContentTestRule.look(): String = buildString {

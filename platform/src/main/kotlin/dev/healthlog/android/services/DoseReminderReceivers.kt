@@ -14,6 +14,7 @@ import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
+import kotlinx.coroutines.coroutineScope
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withTimeoutOrNull
 
@@ -52,8 +53,12 @@ class DoseAlarmReceiver : BroadcastReceiver() {
         if (intent.action != DoseAlarmScheduler.action) return
         val container = context.openContainer()
         finishing {
-            DoseReminders.of(context).rearm(ReminderLog.Cause.alarm)
-            container?.refreshForReminders()
+            val reminders = DoseReminders.of(context)
+            reminders.rearm(ReminderLog.Cause.alarm)
+            coroutineScope {
+                launch { container?.refreshForReminders() }
+                reminders.makeHeard()
+            }
         }
     }
 }
@@ -67,7 +72,11 @@ class ReminderRestoreReceiver : BroadcastReceiver() {
         val cause = cause(intent.action) ?: return
         // The buttons of a notification read the settings of the app, so it has to be there first.
         context.openContainer()
-        finishing { DoseReminders.of(context).rearm(cause) }
+        finishing {
+            val reminders = DoseReminders.of(context)
+            reminders.rearm(cause)
+            reminders.makeHeard()
+        }
     }
 
     companion object {

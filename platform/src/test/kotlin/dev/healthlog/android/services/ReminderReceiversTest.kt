@@ -99,7 +99,7 @@ class ReminderReceiversTest {
     @Test
     fun `the reminders ask for nothing beyond what they need`() {
         val asked = packages.getPackageInfo(context.packageName, PackageManager.GET_PERMISSIONS).requestedPermissions.orEmpty().toSet()
-        val needed = listOf(Manifest.permission.POST_NOTIFICATIONS, Manifest.permission.SCHEDULE_EXACT_ALARM, Manifest.permission.RECEIVE_BOOT_COMPLETED, Manifest.permission.REQUEST_IGNORE_BATTERY_OPTIMIZATIONS)
+        val needed = listOf(Manifest.permission.POST_NOTIFICATIONS, Manifest.permission.SCHEDULE_EXACT_ALARM, Manifest.permission.RECEIVE_BOOT_COMPLETED, Manifest.permission.VIBRATE, Manifest.permission.REQUEST_IGNORE_BATTERY_OPTIMIZATIONS)
         assertEquals("missing", emptyList<String>(), needed - asked)
         val forbidden = listOf(
             Manifest.permission.USE_EXACT_ALARM, Manifest.permission.USE_FULL_SCREEN_INTENT, Manifest.permission.ACCESS_NOTIFICATION_POLICY,

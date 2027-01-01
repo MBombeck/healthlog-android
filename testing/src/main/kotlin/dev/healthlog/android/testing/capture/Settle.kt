@@ -1,5 +1,6 @@
 package dev.healthlog.android.testing.capture
 
+import androidx.compose.ui.semantics.ProgressBarRangeInfo
 import androidx.compose.ui.semantics.SemanticsActions
 import androidx.compose.ui.semantics.SemanticsNode
 import androidx.compose.ui.semantics.SemanticsProperties
@@ -35,6 +36,19 @@ fun ComposeContentTestRule.settle(limit: Duration = 30.seconds) {
         last = now
         if (open.isEmpty()) looks += 1 else check(start.elapsedNow() < limit) { "still under way after $limit: ${open.joinToString()}" }
         Thread.sleep(20)
+    }
+}
+
+/**
+ * Waits for what the app still does with an answer that is there: on a slow machine the mark that says "loading" stands
+ * longer than three looks. One that stays is left to `port/accepted.py`, which refuses it in the picture.
+ */
+fun ComposeContentTestRule.finishLoading(limit: Duration = 5.seconds) {
+    val loads = SemanticsMatcher.expectValue(SemanticsProperties.ProgressBarRangeInfo, ProgressBarRangeInfo.Indeterminate)
+    val start = TimeSource.Monotonic.markNow()
+    while (onAllNodes(loads, useUnmergedTree = true).fetchSemanticsNodes().isNotEmpty() && start.elapsedNow() < limit) {
+        Thread.sleep(20)
+        settle()
     }
 }
 

@@ -16,6 +16,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.unit.dp
+import dev.healthlog.android.designsystem.ProgressView
 import dev.healthlog.android.testing.server.answersUnderWay
 import dev.healthlog.android.testing.server.testClient
 import java.util.concurrent.CountDownLatch
@@ -121,6 +122,19 @@ class SettleTest(private val variant: CaptureVariant) : ScreenCapture(variant) {
             scrollTo(onNodeWithText("the place"))
             onNodeWithText("the place").assertIsDisplayed()
         }
+    }
+
+    @Test
+    fun `a picture waits until what has come is shown`() {
+        val screen = capture("example-read-slowly") {
+            var isRead by remember { mutableStateOf(false) }
+            LaunchedEffect(Unit) {
+                withContext(Dispatchers.IO) { Thread.sleep(500) }
+                isRead = true
+            }
+            if (isRead) BasicText("read") else ProgressView()
+        }
+        assertEquals(listOf("read"), screen.texts.map { it.text })
     }
 
     @Test

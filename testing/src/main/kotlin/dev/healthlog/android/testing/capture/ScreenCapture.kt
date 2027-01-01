@@ -117,6 +117,7 @@ abstract class ScreenCapture(
         val window = show(moment, zone, content)
         compose.before()
         compose.settle()
+        if (!name.endsWith("-loading")) compose.finishLoading()
 
         val density = window.resources.displayMetrics.density
         val screen = CapturedScreen(

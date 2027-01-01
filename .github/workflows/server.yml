@@ -137,3 +137,41 @@ jobs:
           ./gradlew :data:testDebugUnitTest --tests "*EarlyWebRealServerProbe*" --info > run.log 2>&1 || status=$?
           grep -E "PROBE|^e: |tests completed|^BUILD|went wrong" run.log | cut -c1-1500
           exit $status
+
+  # The same tests with and without the change.
+  red:
+    if: inputs.source != ''
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        change: [with, without]
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6.3.0
+        with:
+          distribution: temurin
+          java-version: "21"
+
+      - uses: gradle/actions/setup-gradle@e8fca55a592a1b6a1217db26eec54c8faaf5aceb # v6.5.0
+        with:
+          cache-read-only: true
+
+      - uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: ~/.m2/repository/org/robolectric
+          key: robolectric-${{ hashFiles('gradle/libs.versions.toml') }}
+          restore-keys: robolectric-
+
+      - name: Test
+        run: |
+          [ ${{ matrix.change }} = with ] || sed -i 's/if (skipped) 60.0 else anotherDay/if (skipped) 60.0 else 1e12/' "data/src/main/kotlin/dev/healthlog/android/repositories/MedicationsRepository+ReminderIntake.kt"
+          git diff --stat
+          status=0
+          ./gradlew :data:testDebugUnitTest --tests "*DoseSafetyTest*" --tests "*MedicationAlreadyTaken*" > run.log 2>&1 || status=$?
+          grep -E "FAILED|Error:|^e: |tests completed|^BUILD|went wrong" run.log | cut -c1-400 | sed 's/^/PROBE /'
+          exit $status

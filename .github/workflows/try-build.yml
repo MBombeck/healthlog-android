@@ -129,6 +129,7 @@ jobs:
           adb shell mkdir -p /data/misc/user/0/cacerts-added
           adb push tls/ca.pem "/data/misc/user/0/cacerts-added/$HASH.0"
           adb shell "chown -R system:system /data/misc/user/0/cacerts-added; chmod 755 /data/misc/user/0/cacerts-added; chmod 644 /data/misc/user/0/cacerts-added/$HASH.0; restorecon -R /data/misc/user/0/cacerts-added"
+          if [ "${{ matrix.api }}" = 28 ]; then bash check/tree/build.sh; fi
           python3 check/try.py
 
       - name: What the app and the server said

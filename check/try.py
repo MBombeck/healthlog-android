@@ -10,29 +10,20 @@ ADDRESS, EMAIL, PASSWORD = "https://10.0.2.2:3443", "tester@example.org", "corre
 failed = []
 
 
+OLD_PHONE = pathlib.Path("tree.jar").exists()
+
+
 def screen():
     """As drive.py reads it, but never the tree of the page before: an older Android writes none while something moves."""
     for _ in range(4):
-        drive.adb("shell", "rm", "-f", "/sdcard/screen.xml")
-        done = subprocess.run(["adb", "shell", "uiautomator", "dump", "/sdcard/screen.xml"], capture_output=True, text=True)
-        said = done.stdout + done.stderr
-        text = drive.adb("exec-out", "cat", "/sdcard/screen.xml")
+        place = "/data/local/tmp/tree.xml" if OLD_PHONE else "/sdcard/screen.xml"
+        drive.adb("shell", "rm", "-f", place)
+        read = ("runtest", "tree.jar", "-c", "Tree") if OLD_PHONE else ("dump", place)
+        done = subprocess.run(["adb", "shell", "uiautomator", *read], capture_output=True, text=True)
+        text = drive.adb("exec-out", "cat", place)
         try: return list(drive.ElementTree.fromstring(text).iter("node"))
-        except drive.ElementTree.ParseError: print("no tree:", said.strip()[:120], flush=True)
-        if "idle" in said: restless()
+        except drive.ElementTree.ParseError: print("no tree:", (done.stdout + done.stderr).strip()[:600 if OLD_PHONE else 120], flush=True)
     return []
-
-
-quiet = []
-
-
-def restless():
-    """Who keeps the screen moving, said once. Then the keyboard goes: typing from outside needs none."""
-    if quiet: return
-    quiet.append(True)
-    try: subprocess.run(["adb", "shell", "uiautomator", "events"], capture_output=True, text=True, timeout=6)
-    except subprocess.TimeoutExpired as ended: print("EVENTS", (ended.stdout or b"").decode()[-3500:], flush=True)
-    for keyboard in drive.adb("shell", "ime list -s").split(): print(drive.adb("shell", f"ime disable {keyboard}"), flush=True)
 
 
 drive.screen, finger = screen, drive.tap
@@ -235,11 +226,19 @@ def pid(): return shell(f"pidof {APP}").strip()
 
 
 def allow():
-    """What the system asks: yes, as the sheet says."""
-    for _ in range(3):
-        node = next((n for n in drive.screen() if "permission_allow" in n.get("resource-id", "")), None)
-        if node is None: return
-        drive.tap(node); time.sleep(3)
+    """Whatever the app or the system asks for the reminders: yes, as the sheet says."""
+    for _ in range(8):
+        nodes = drive.screen()
+        ours = next((n for n in nodes if n.get("resource-id", "").endswith("onboarding.notifications.allow")), None)
+        asked = next((n for n in nodes if "permission_allow" in n.get("resource-id", "")), None)
+        if any(n.get("package") == "com.android.settings" for n in nodes):
+            switch = next((n for n in nodes if n.get("checkable") == "true"), None)
+            if switch is not None and switch.get("checked") == "false": finger(switch); time.sleep(2); look("p1-alarms")
+            shell("input keyevent KEYCODE_BACK"); time.sleep(3)
+        elif asked is not None: finger(asked); time.sleep(3)
+        elif ours is not None: drive.tap(ours); time.sleep(4)
+        else: return
+    say(f"still asked: {texts()}")
 
 
 def again():

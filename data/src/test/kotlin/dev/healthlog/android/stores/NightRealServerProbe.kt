@@ -154,7 +154,7 @@ class NightRealServerProbe {
                     // As needed: under a minute one dose, from a minute on two, whatever key and way.
                     else -> {
                         val apart = name.substringAfter('-').toLong()
-                        val first = Instant.now().minusSeconds(300)
+                        val first = Instant.now().minusSeconds(3600)
                         isDown = name.startsWith("queued") || name.startsWith("overnight")
                         val said = if (name.startsWith("samekey")) {
                             val key = IdempotencyKey()

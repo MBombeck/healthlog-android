@@ -1,16 +1,16 @@
 # englishDark
 0 0 402 874	id=seizures.types role=other
-32 136 338 50	id=seizures.types.row role=button label=Rescue: Midazolam actionable=True actions=['Delete', 'Archive']
-32 202 338 33	role=staticText label=The classification is chosen by you or the care team; HealthLog does not classify.
+32 136 338 66	id=seizures.types.row role=button label=Rescue: Midazolam actionable=True actions=['Delete', 'Archive']
+32 218 338 33	role=staticText label=The classification is chosen by you or the care team; HealthLog does not classify.
 147 74 109 20	role=staticText label=Seizure types heading=True
 16 62 44 44	id=BackButton role=button label=Back actionable=True
 342 62 44 44	id=seizures.types.add role=button label=Add a seizure type actionable=True
 32 164 338 20	id=seizures.types.label role=textField label=Your name for it value=Starren actionable=True
 32 212 299 15	role=staticText label=The word your family uses, such as “the big one”.
-32 264 42 18	role=staticText label=Onset
+32 265 42 18	role=staticText label=Onset
 265 263 105 20	role=button label=Onset value=Focal onset actionable=True
-32 324 176 18	role=staticText label=Seizure type (ILAE 2025)
-224 323 146 20	role=button label=Seizure type (ILAE 2025) value=Focal impaired consciousness seizure actionable=True
+32 314 176 18	role=staticText label=Seizure type (ILAE 2025)
+32 332 306 20	role=button label=Seizure type (ILAE 2025) value=Focal impaired consciousness seizure actionable=True
 32 371 338 33	role=staticText label=The classification is chosen by you or the care team; HealthLog does not classify.
 16 429 370 15	role=staticText label=Usual duration heading=True
 32 472 155 20	id=seizures.sheet.minutes role=textField label=Minutes value=1 actionable=True
@@ -31,16 +31,16 @@
 16 78 44 44	id=hl.sheet.close role=button label=Cancel actionable=True
 342 78 44 44	id=hl.sheet.confirm role=button label=Save actionable=True
 70 136 52 18	text=Starren lines=1
-70 156 132 30	text=Focal impaired consciousness seizure, Usual duration 1:30 lines=2
-234 154 113 14	text=Rescue: Midazolam lines=1
-32 202 338 33	text=The classification is chosen by you or the care team; HealthLog does not classify. lines=2
+70 156 132 46	text=Focal impaired consciousness seizure, Usual duration 1:30 lines=3
+234 162 113 14	text=Rescue: Midazolam lines=1
+32 218 338 33	text=The classification is chosen by you or the care team; HealthLog does not classify. lines=2
 147 74 109 20	text=Seizure types lines=1
 32 164 338 20	text=Starren lines=1
 32 212 299 15	text=The word your family uses, such as “the big one”. lines=1
-32 264 42 18	text=Onset lines=1
+32 265 42 18	text=Onset lines=1
 265 263 88 20	text=Focal onset lines=1
-32 324 176 18	text=Seizure type (ILAE 2025) lines=1
-224 323 130 20	text=Focal impaired consciousness seizure lines=1
+32 314 176 18	text=Seizure type (ILAE 2025) lines=1
+32 332 289 20	text=Focal impaired consciousness seizure lines=1
 32 371 338 33	text=The classification is chosen by you or the care team; HealthLog does not classify. lines=2
 16 429 370 15	text=Usual duration lines=1
 32 472 155 20	text=1 lines=1
@@ -118,62 +118,62 @@
 95 87 212 27	text=Anfallsart bearbeiten lines=1
 # germanLight
 0 0 402 874	id=seizures.types role=other
-32 136 338 50	id=seizures.types.row role=button label=Notfallmedikament: Midazolam actionable=True actions=['Löschen', 'Archivieren']
-32 202 338 33	role=staticText label=Die Klassifikation wählst du oder das Behandlungsteam; HealthLog klassifiziert nicht.
+32 136 338 82	id=seizures.types.row role=button label=Notfallmedikament: Midazolam actionable=True actions=['Löschen', 'Archivieren']
+32 234 338 33	role=staticText label=Die Klassifikation wählst du oder das Behandlungsteam; HealthLog klassifiziert nicht.
 153 74 97 20	role=staticText label=Anfallsarten heading=True
 16 62 44 44	id=BackButton role=button label=Zurück actionable=True
 342 62 44 44	id=seizures.types.add role=button label=Anfallsart hinzufügen actionable=True
 32 164 338 20	id=seizures.types.label role=textField label=Eigene Bezeichnung value=Starren actionable=True
 32 212 338 33	role=staticText label=Das Wort, das in deiner Familie verwendet wird, etwa „der große“.
-32 282 49 18	role=staticText label=Beginn
+32 283 49 18	role=staticText label=Beginn
 240 281 130 20	role=button label=Beginn value=Fokaler Beginn actionable=True
-32 342 155 18	role=staticText label=Anfallsart (ILAE 2025)
-203 341 167 20	role=button label=Anfallsart (ILAE 2025) value=Fokaler Anfall mit beeinträchtigtem Bewusstsein actionable=True
-32 389 338 33	role=staticText label=Die Klassifikation wählst du oder das Behandlungsteam; HealthLog klassifiziert nicht.
-16 447 370 15	role=staticText label=Übliche Dauer heading=True
-32 490 155 20	id=seizures.sheet.minutes role=textField label=Minuten value=1 actionable=True
-215 490 155 20	id=seizures.sheet.seconds role=textField label=Sekunden value=30 actionable=True
-32 538 338 33	role=staticText label=Damit wird der Notfallplan angezeigt, wenn ein Anfall 2 Minuten länger dauert als üblich (NICE).
-16 595 370 15	role=staticText label=Notfallplan heading=True
-32 627 338 64	id=seizures.types.plan role=textField label=Notfallplan value=Nach fünf Minuten Midazolam in die Wangentasche. actionable=True
-32 707 338 33	role=staticText label=Die mit dem Behandlungsteam vereinbarten Schritte, angezeigt, sobald der Timer die Schwelle überschreitet.
-16 764 370 15	role=staticText label=Notfallmedikation heading=True
-32 796 338 44	id=seizures.types.rescueMedication role=other
-32 809 87 18	role=staticText label=Medikament
-270 808 100 20	role=button label=Medikament value=Midazolam actionable=True
-32 867 163 20	id=seizures.types.rescueDose role=textField label=Dosis value=7,5 actionable=True
-207 867 163 20	role=textField label=Einheit value=mg actionable=True
-32 929 79 18	role=staticText label=Applikation
-303 928 67 20	role=button label=Applikation value=Bukkal actionable=True
+32 329 155 18	role=staticText label=Anfallsart (ILAE 2025)
+32 347 338 42	role=button label=Anfallsart (ILAE 2025) value=Fokaler Anfall mit beeinträchtigtem Bewusstsein actionable=True
+32 406 338 33	role=staticText label=Die Klassifikation wählst du oder das Behandlungsteam; HealthLog klassifiziert nicht.
+16 463 370 15	role=staticText label=Übliche Dauer heading=True
+32 506 155 20	id=seizures.sheet.minutes role=textField label=Minuten value=1 actionable=True
+215 506 155 20	id=seizures.sheet.seconds role=textField label=Sekunden value=30 actionable=True
+32 554 338 33	role=staticText label=Damit wird der Notfallplan angezeigt, wenn ein Anfall 2 Minuten länger dauert als üblich (NICE).
+16 612 370 15	role=staticText label=Notfallplan heading=True
+32 643 338 64	id=seizures.types.plan role=textField label=Notfallplan value=Nach fünf Minuten Midazolam in die Wangentasche. actionable=True
+32 723 338 33	role=staticText label=Die mit dem Behandlungsteam vereinbarten Schritte, angezeigt, sobald der Timer die Schwelle überschreitet.
+16 781 370 15	role=staticText label=Notfallmedikation heading=True
+32 812 338 44	id=seizures.types.rescueMedication role=other
+32 825 87 18	role=staticText label=Medikament
+270 824 100 20	role=button label=Medikament value=Midazolam actionable=True
+32 884 163 20	id=seizures.types.rescueDose role=textField label=Dosis value=7,5 actionable=True
+207 884 163 20	role=textField label=Einheit value=mg actionable=True
+32 945 79 18	role=staticText label=Applikation
+303 944 67 20	role=button label=Applikation value=Bukkal actionable=True
 118 90 167 20	role=staticText label=Anfallsart bearbeiten heading=True
 16 78 44 44	id=hl.sheet.close role=button label=Abbrechen actionable=True
 342 78 44 44	id=hl.sheet.confirm role=button label=Speichern actionable=True
 70 136 52 18	text=Starren lines=1
-70 156 123 30	text=Fokaler Anfall mit beeinträchtigtem Bewusstsein, Übliche Dauer 1:30 lines=2
-225 146 122 30	text=Notfallmedikament: Midazolam lines=2
-32 202 338 33	text=Die Klassifikation wählst du oder das Behandlungsteam; HealthLog klassifiziert nicht. lines=2
+70 156 123 62	text=Fokaler Anfall mit beeinträchtigtem Bewusstsein, Übliche Dauer 1:30 lines=4
+225 162 122 30	text=Notfallmedikament: Midazolam lines=2
+32 234 338 33	text=Die Klassifikation wählst du oder das Behandlungsteam; HealthLog klassifiziert nicht. lines=2
 153 74 97 20	text=Anfallsarten lines=1
 32 164 338 20	text=Starren lines=1
 32 212 338 33	text=Das Wort, das in deiner Familie verwendet wird, etwa „der große“. lines=2
-32 282 49 18	text=Beginn lines=1
+32 283 49 18	text=Beginn lines=1
 240 281 113 20	text=Fokaler Beginn lines=1
-32 342 155 18	text=Anfallsart (ILAE 2025) lines=1
-203 341 151 20	text=Fokaler Anfall mit beeinträchtigtem Bewusstsein lines=1
-32 389 338 33	text=Die Klassifikation wählst du oder das Behandlungsteam; HealthLog klassifiziert nicht. lines=2
-16 447 370 15	text=Übliche Dauer lines=1
-32 490 155 20	text=1 lines=1
-215 490 155 20	text=30 lines=1
-32 538 338 33	text=Damit wird der Notfallplan angezeigt, wenn ein Anfall 2 Minuten länger dauert als üblich (NICE). lines=2
-16 595 370 15	text=Notfallplan lines=1
-32 627 338 64	text=Nach fünf Minuten Midazolam in die Wangentasche. lines=2
-32 707 338 33	text=Die mit dem Behandlungsteam vereinbarten Schritte, angezeigt, sobald der Timer die Schwelle überschreitet. lines=2
-16 764 370 15	text=Notfallmedikation lines=1
-32 809 87 18	text=Medikament lines=1
-270 808 84 20	text=Midazolam lines=1
-32 867 163 20	text=7,5 lines=1
-207 867 163 20	text=mg lines=1
-32 929 79 18	text=Applikation lines=1
-303 928 51 20	text=Bukkal lines=1
+32 329 155 18	text=Anfallsart (ILAE 2025) lines=1
+32 347 322 42	text=Fokaler Anfall mit beeinträchtigtem Bewusstsein lines=2
+32 406 338 33	text=Die Klassifikation wählst du oder das Behandlungsteam; HealthLog klassifiziert nicht. lines=2
+16 463 370 15	text=Übliche Dauer lines=1
+32 506 155 20	text=1 lines=1
+215 506 155 20	text=30 lines=1
+32 554 338 33	text=Damit wird der Notfallplan angezeigt, wenn ein Anfall 2 Minuten länger dauert als üblich (NICE). lines=2
+16 612 370 15	text=Notfallplan lines=1
+32 643 338 64	text=Nach fünf Minuten Midazolam in die Wangentasche. lines=2
+32 723 338 33	text=Die mit dem Behandlungsteam vereinbarten Schritte, angezeigt, sobald der Timer die Schwelle überschreitet. lines=2
+16 781 370 15	text=Notfallmedikation lines=1
+32 825 87 18	text=Medikament lines=1
+270 824 84 20	text=Midazolam lines=1
+32 884 163 20	text=7,5 lines=1
+207 884 163 20	text=mg lines=1
+32 945 79 18	text=Applikation lines=1
+303 944 51 20	text=Bukkal lines=1
 118 90 167 20	text=Anfallsart bearbeiten lines=1
 # koreanLight
 0 0 402 874	id=seizures.types role=other
@@ -202,7 +202,7 @@
 270 796 100 20	role=button label=약 value=Midazolam actionable=True
 32 856 163 20	id=seizures.types.rescueDose role=textField label=용량 value=7.5 actionable=True
 207 856 163 20	role=textField label=단위 value=mg actionable=True
-32 915 59 22	role=staticText label=투여 경로
+32 916 59 22	role=staticText label=투여 경로
 260 914 110 25	role=button label=투여 경로 value=볼 점막(협측) actionable=True
 150 87 102 25	role=staticText label=발작 유형 수정 heading=True
 16 78 44 44	id=hl.sheet.close role=button label=취소 actionable=True
@@ -231,6 +231,6 @@
 270 796 84 20	text=Midazolam lines=1
 32 856 163 20	text=7.5 lines=1
 207 856 163 20	text=mg lines=1
-32 915 59 22	text=투여 경로 lines=1
+32 916 59 22	text=투여 경로 lines=1
 260 914 94 25	text=볼 점막(협측) lines=1
 150 87 102 25	text=발작 유형 수정 lines=1

@@ -1346,6 +1346,35 @@ class DoseSafetyTest {
         assertEquals(2, doses.live.size)
     }
 
+    /** The sheet sends each tap, and a queue outlives the process: the server tells two taps from two doses. */
+    @Test
+    fun `two taps without a slot that waited are one dose within a minute, and nothing is left over`() = onMain {
+        for (way in listOf("a card", "the sheet", "a card and the sheet")) for (apart in listOf(0L, 20L, 59L, 60L, 1800L)) for (hours in listOf(0L, 13L)) {
+            val what = "$way, $apart s apart, $hours hours without a connection"
+            now = start
+            begin(slots = emptyList())
+            val phone = Phone().open()
+            suspend fun card() = phone.store.markIntakeQuickUndoable(MedicationIntake.synthesizedPlaceholderID("med-1", now), IntakeStatus.taken, now)
+            suspend fun sheet() = phone.store.logIntakeFree("med-1", takenAt = now, skipped = false)
+            isDown = true
+            if (way == "the sheet") sheet() else card()
+            now = now.plusSeconds(apart)
+            if (way == "a card") card() else sheet()
+            val waiting = phone.waiting().size
+            assertEquals("$what: a card knows its own double tap", if (way == "a card" && apart < 60) 1 else 2, waiting)
+            isDown = false
+            // After a night the phone looks at the history before it sends.
+            now = now.plusSeconds(hours * 3600)
+            phone.sendWhatWaits()
+            assertEquals(what, if (apart < 60) 1 else 2, doses.live.size)
+            assertEquals("$what: nothing waits", emptyList<OutboxKind>(), phone.waiting())
+            assertEquals("$what: nothing failed", emptyList<OutboxDiscardNotice>(), phone.givenUp)
+            assertEquals("$what: told once", waiting - doses.live.size, phone.told.size)
+            phone.settle()
+            if (hours == 0L) assertEquals("$what: the page shows them", doses.live.size, phone.store.todayIntakes.count { it.status == IntakeStatus.taken })
+        }
+    }
+
     @Test
     fun `an answer that is lost does not make a second dose`() = onMain {
         for ((name, way) in takes) {

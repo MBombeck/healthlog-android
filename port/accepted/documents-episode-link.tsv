@@ -1,18 +1,18 @@
 # englishDark
-16 12 370 306	id=documents.episodeCard role=other
+16 12 370 337	id=documents.episodeCard role=other
 32 28 306 18	role=staticText label=Documents heading=True
 362 31 8 14	role=staticText label=4
 32 70 338 44	id=documents.episodeCard.row role=button label=Laborbericht, scan-d5.pdf, Nov 18, 2026, 180 KB actionable=True
 32 114 338 44	id=documents.episodeCard.row role=button label=Befund Knie, scan-d1.pdf, Nov 12, 2026, 180 KB actionable=True
-32 158 338 44	id=documents.episodeCard.row role=button label=Bericht der Orthopädie mit Verlauf seit dem Frühjahr und Empfehlung zur Physiotherapie, scan-d4.pdf, Oct 2, 2026, 180 KB actionable=True
-32 202 338 44	id=documents.episodeCard.row role=button label=scan-d6.pdf, May 1, 2024, 180 KB actionable=True
-32 254 165 48	id=documents.episodeCard.link role=button label=Link actionable=True
-205 254 165 48	id=documents.episodeCard.upload role=button label=Upload actionable=True
+32 158 338 74	id=documents.episodeCard.row role=button label=Bericht der Orthopädie mit Verlauf seit dem Frühjahr und Empfehlung zur Physiotherapie, scan-d4.pdf, Oct 2, 2026, 180 KB actionable=True
+32 233 338 44	id=documents.episodeCard.row role=button label=scan-d6.pdf, May 1, 2024, 180 KB actionable=True
+32 285 165 48	id=documents.episodeCard.link role=button label=Link actionable=True
+205 285 165 48	id=documents.episodeCard.upload role=button label=Upload actionable=True
 56 156 318 20	role=textField label=Search by title or filename actionable=True
 32 212 338 44	id=documents.linkPicker.row role=button label=Laborbericht, Nov 18, 2026 actionable=True
 32 272 338 44	id=documents.linkPicker.row role=button label=Befund Knie, Nov 12, 2026 actionable=True selected=True
-32 332 338 44	id=documents.linkPicker.row role=button label=Bericht der Orthopädie mit Verlauf seit dem Frühjahr und Empfehlung zur Physiotherapie, Oct 2, 2026 actionable=True
-32 392 338 44	id=documents.linkPicker.row role=button label=scan-d6.pdf, May 1, 2024 actionable=True
+32 332 338 74	id=documents.linkPicker.row role=button label=Bericht der Orthopädie mit Verlauf seit dem Frühjahr und Empfehlung zur Physiotherapie, Oct 2, 2026 actionable=True
+32 422 338 44	id=documents.linkPicker.row role=button label=scan-d6.pdf, May 1, 2024 actionable=True
 138 90 126 20	role=staticText label=Link documents heading=True
 16 78 44 44	id=hl.sheet.close role=button label=Close actionable=True
 32 28 306 18	text=Documents lines=1
@@ -21,22 +21,22 @@
 70 95 195 14	text=scan-d5.pdf, Nov 18, 2026, 180 KB lines=1
 70 119 86 18	text=Befund Knie lines=1
 70 139 193 14	text=scan-d1.pdf, Nov 12, 2026, 180 KB lines=1
-70 163 300 18	text=Bericht der Orthopädie mit Verlauf seit dem Frühjahr und Empfehlung zur Physiotherapie lines=1
-70 183 188 14	text=scan-d4.pdf, Oct 2, 2026, 180 KB lines=1
-70 207 86 18	text=scan-d6.pdf lines=1
-70 227 115 14	text=May 1, 2024, 180 KB lines=1
-113 268 33 20	text=Link lines=1
-273 268 57 20	text=Upload lines=1
+70 158 300 58	text=Bericht der Orthopädie mit Verlauf seit dem Frühjahr und Empfehlung zur Physiotherapie lines=3
+70 218 188 14	text=scan-d4.pdf, Oct 2, 2026, 180 KB lines=1
+70 238 86 18	text=scan-d6.pdf lines=1
+70 258 115 14	text=May 1, 2024, 180 KB lines=1
+113 299 33 20	text=Link lines=1
+273 299 57 20	text=Upload lines=1
 56 156 318 20	lines=1
 56 156 318 20	text=Search by title or filename lines=1
 70 217 91 18	text=Laborbericht lines=1
 70 237 75 14	text=Nov 18, 2026 lines=1
 70 277 86 18	text=Befund Knie lines=1
 70 297 75 14	text=Nov 12, 2026 lines=1
-70 337 300 18	text=Bericht der Orthopädie mit Verlauf seit dem Frühjahr und Empfehlung zur Physiotherapie lines=1
-70 357 67 14	text=Oct 2, 2026 lines=1
-70 397 86 18	text=scan-d6.pdf lines=1
-70 417 69 14	text=May 1, 2024 lines=1
+70 332 300 58	text=Bericht der Orthopädie mit Verlauf seit dem Frühjahr und Empfehlung zur Physiotherapie lines=3
+70 392 67 14	text=Oct 2, 2026 lines=1
+70 427 86 18	text=scan-d6.pdf lines=1
+70 447 69 14	text=May 1, 2024 lines=1
 138 90 126 20	text=Link documents lines=1
 # germanLargestFont
 16 -11 370 901	id=documents.episodeCard role=other
@@ -68,7 +68,7 @@
 150 777 141 35	text=Hochladen lines=1
 148 833 152 35	text=Verknüpfen lines=1
 70 149 304 35	lines=1
-70 149 304 35	text=Nach Titel oder Dateiname suchen lines=1
+70 149 304 35	text=Nach Titel oder Dateiname suchen lines=1 cut=True
 32 278 152 32	text=Laborbericht lines=1
 32 313 140 29	text=18. Nov. 2026 lines=1
 32 424 147 32	text=Befund Knie lines=1
@@ -79,20 +79,20 @@
 32 831 120 29	text=1. Mai 2024 lines=1
 82 87 238 27	text=Dokumente verknüpfen lines=1
 # germanLight
-16 12 370 306	id=documents.episodeCard role=other
+16 12 370 337	id=documents.episodeCard role=other
 32 28 306 18	role=staticText label=Dokumente heading=True
 362 31 8 14	role=staticText label=4
 32 70 338 44	id=documents.episodeCard.row role=button label=Laborbericht, scan-d5.pdf, 18. Nov. 2026, 180 KB actionable=True
 32 114 338 44	id=documents.episodeCard.row role=button label=Befund Knie, scan-d1.pdf, 12. Nov. 2026, 180 KB actionable=True
-32 158 338 44	id=documents.episodeCard.row role=button label=Bericht der Orthopädie mit Verlauf seit dem Frühjahr und Empfehlung zur Physiotherapie, scan-d4.pdf, 2. Okt. 2026, 180 KB actionable=True
-32 202 338 44	id=documents.episodeCard.row role=button label=scan-d6.pdf, 1. Mai 2024, 180 KB actionable=True
-32 254 165 48	id=documents.episodeCard.link role=button label=Verknüpfen actionable=True
-205 254 165 48	id=documents.episodeCard.upload role=button label=Hochladen actionable=True
+32 158 338 74	id=documents.episodeCard.row role=button label=Bericht der Orthopädie mit Verlauf seit dem Frühjahr und Empfehlung zur Physiotherapie, scan-d4.pdf, 2. Okt. 2026, 180 KB actionable=True
+32 233 338 44	id=documents.episodeCard.row role=button label=scan-d6.pdf, 1. Mai 2024, 180 KB actionable=True
+32 285 165 48	id=documents.episodeCard.link role=button label=Verknüpfen actionable=True
+205 285 165 48	id=documents.episodeCard.upload role=button label=Hochladen actionable=True
 56 156 318 20	role=textField label=Nach Titel oder Dateiname suchen actionable=True
 32 212 338 44	id=documents.linkPicker.row role=button label=Laborbericht, 18. Nov. 2026 actionable=True
 32 272 338 44	id=documents.linkPicker.row role=button label=Befund Knie, 12. Nov. 2026 actionable=True selected=True
-32 332 338 44	id=documents.linkPicker.row role=button label=Bericht der Orthopädie mit Verlauf seit dem Frühjahr und Empfehlung zur Physiotherapie, 2. Okt. 2026 actionable=True
-32 392 338 44	id=documents.linkPicker.row role=button label=scan-d6.pdf, 1. Mai 2024 actionable=True
+32 332 338 74	id=documents.linkPicker.row role=button label=Bericht der Orthopädie mit Verlauf seit dem Frühjahr und Empfehlung zur Physiotherapie, 2. Okt. 2026 actionable=True
+32 422 338 44	id=documents.linkPicker.row role=button label=scan-d6.pdf, 1. Mai 2024 actionable=True
 108 90 186 20	role=staticText label=Dokumente verknüpfen heading=True
 16 78 44 44	id=hl.sheet.close role=button label=Schließen actionable=True
 32 28 306 18	text=Dokumente lines=1
@@ -101,38 +101,38 @@
 70 95 198 14	text=scan-d5.pdf, 18. Nov. 2026, 180 KB lines=1
 70 119 86 18	text=Befund Knie lines=1
 70 139 196 14	text=scan-d1.pdf, 12. Nov. 2026, 180 KB lines=1
-70 163 300 18	text=Bericht der Orthopädie mit Verlauf seit dem Frühjahr und Empfehlung zur Physiotherapie lines=1
-70 183 192 14	text=scan-d4.pdf, 2. Okt. 2026, 180 KB lines=1
-70 207 86 18	text=scan-d6.pdf lines=1
-70 227 111 14	text=1. Mai 2024, 180 KB lines=1
-83 268 93 20	text=Verknüpfen lines=1
-258 268 86 20	text=Hochladen lines=1
+70 158 300 58	text=Bericht der Orthopädie mit Verlauf seit dem Frühjahr und Empfehlung zur Physiotherapie lines=3
+70 218 192 14	text=scan-d4.pdf, 2. Okt. 2026, 180 KB lines=1
+70 238 86 18	text=scan-d6.pdf lines=1
+70 258 111 14	text=1. Mai 2024, 180 KB lines=1
+83 299 93 20	text=Verknüpfen lines=1
+258 299 86 20	text=Hochladen lines=1
 56 156 318 20	lines=1
 56 156 318 20	text=Nach Titel oder Dateiname suchen lines=1
 70 217 91 18	text=Laborbericht lines=1
 70 237 78 14	text=18. Nov. 2026 lines=1
 70 277 86 18	text=Befund Knie lines=1
 70 297 78 14	text=12. Nov. 2026 lines=1
-70 337 300 18	text=Bericht der Orthopädie mit Verlauf seit dem Frühjahr und Empfehlung zur Physiotherapie lines=1
-70 357 70 14	text=2. Okt. 2026 lines=1
-70 397 86 18	text=scan-d6.pdf lines=1
-70 417 65 14	text=1. Mai 2024 lines=1
+70 332 300 58	text=Bericht der Orthopädie mit Verlauf seit dem Frühjahr und Empfehlung zur Physiotherapie lines=3
+70 392 70 14	text=2. Okt. 2026 lines=1
+70 427 86 18	text=scan-d6.pdf lines=1
+70 447 65 14	text=1. Mai 2024 lines=1
 108 90 186 20	text=Dokumente verknüpfen lines=1
 # koreanLight
-16 12 370 310	id=documents.episodeCard role=other
+16 12 370 344	id=documents.episodeCard role=other
 32 28 306 22	role=staticText label=문서 heading=True
 362 34 8 14	role=staticText label=4
 32 74 338 44	id=documents.episodeCard.row role=button label=Laborbericht, scan-d5.pdf, 2026년 11월 18일, 180 KB actionable=True
 32 118 338 44	id=documents.episodeCard.row role=button label=Befund Knie, scan-d1.pdf, 2026년 11월 12일, 180 KB actionable=True
-32 162 338 44	id=documents.episodeCard.row role=button label=Bericht der Orthopädie mit Verlauf seit dem Frühjahr und Empfehlung zur Physiotherapie, scan-d4.pdf, 2026년 10월 2일, 180 KB actionable=True
-32 206 338 44	id=documents.episodeCard.row role=button label=scan-d6.pdf, 2024년 5월 1일, 180 KB actionable=True
-32 258 165 48	id=documents.episodeCard.link role=button label=연결 actionable=True
-205 258 165 48	id=documents.episodeCard.upload role=button label=업로드 actionable=True
+32 162 338 78	id=documents.episodeCard.row role=button label=Bericht der Orthopädie mit Verlauf seit dem Frühjahr und Empfehlung zur Physiotherapie, scan-d4.pdf, 2026년 10월 2일, 180 KB actionable=True
+32 240 338 44	id=documents.episodeCard.row role=button label=scan-d6.pdf, 2024년 5월 1일, 180 KB actionable=True
+32 292 165 48	id=documents.episodeCard.link role=button label=연결 actionable=True
+205 292 165 48	id=documents.episodeCard.upload role=button label=업로드 actionable=True
 56 154 318 25	role=textField label=제목 또는 파일 이름으로 검색 actionable=True
 32 212 338 44	id=documents.linkPicker.row role=button label=Laborbericht, 2026년 11월 18일 actionable=True
 32 272 338 44	id=documents.linkPicker.row role=button label=Befund Knie, 2026년 11월 12일 actionable=True selected=True
-32 332 338 44	id=documents.linkPicker.row role=button label=Bericht der Orthopädie mit Verlauf seit dem Frühjahr und Empfehlung zur Physiotherapie, 2026년 10월 2일 actionable=True
-32 392 338 44	id=documents.linkPicker.row role=button label=scan-d6.pdf, 2024년 5월 1일 actionable=True
+32 332 338 78	id=documents.linkPicker.row role=button label=Bericht der Orthopädie mit Verlauf seit dem Frühjahr und Empfehlung zur Physiotherapie, 2026년 10월 2일 actionable=True
+32 426 338 44	id=documents.linkPicker.row role=button label=scan-d6.pdf, 2024년 5월 1일 actionable=True
 167 87 67 25	role=staticText label=문서 연결 heading=True
 16 78 44 44	id=hl.sheet.close role=button label=닫기 actionable=True
 32 28 306 22	text=문서 lines=1
@@ -141,20 +141,20 @@
 70 97 213 18	text=scan-d5.pdf, 2026년 11월 18일, 180 KB lines=1
 70 121 86 18	text=Befund Knie lines=1
 70 141 211 18	text=scan-d1.pdf, 2026년 11월 12일, 180 KB lines=1
-70 165 300 18	text=Bericht der Orthopädie mit Verlauf seit dem Frühjahr und Empfehlung zur Physiotherapie lines=1
-70 185 211 18	text=scan-d4.pdf, 2026년 10월 2일, 180 KB lines=1
-70 209 86 18	text=scan-d6.pdf lines=1
-70 229 128 18	text=2024년 5월 1일, 180 KB lines=1
-114 270 32 25	text=연결 lines=1
-277 270 47 25	text=업로드 lines=1
+70 162 300 58	text=Bericht der Orthopädie mit Verlauf seit dem Frühjahr und Empfehlung zur Physiotherapie lines=3
+70 222 211 18	text=scan-d4.pdf, 2026년 10월 2일, 180 KB lines=1
+70 243 86 18	text=scan-d6.pdf lines=1
+70 263 128 18	text=2024년 5월 1일, 180 KB lines=1
+114 304 32 25	text=연결 lines=1
+277 304 47 25	text=업로드 lines=1
 56 154 318 25	lines=1
 56 154 318 25	text=제목 또는 파일 이름으로 검색 lines=1
 70 215 91 18	text=Laborbericht lines=1
 70 235 92 18	text=2026년 11월 18일 lines=1
 70 275 86 18	text=Befund Knie lines=1
 70 295 92 18	text=2026년 11월 12일 lines=1
-70 335 300 18	text=Bericht der Orthopädie mit Verlauf seit dem Frühjahr und Empfehlung zur Physiotherapie lines=1
-70 355 90 18	text=2026년 10월 2일 lines=1
-70 395 86 18	text=scan-d6.pdf lines=1
-70 415 82 18	text=2024년 5월 1일 lines=1
+70 332 300 58	text=Bericht der Orthopädie mit Verlauf seit dem Frühjahr und Empfehlung zur Physiotherapie lines=3
+70 392 90 18	text=2026년 10월 2일 lines=1
+70 429 86 18	text=scan-d6.pdf lines=1
+70 449 82 18	text=2024년 5월 1일 lines=1
 167 87 67 25	text=문서 연결 lines=1

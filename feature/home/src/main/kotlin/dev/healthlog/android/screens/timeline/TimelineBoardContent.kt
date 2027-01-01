@@ -120,7 +120,8 @@ data class TimelineDensity(
                 DynamicTypeSize.xLarge -> 13
                 DynamicTypeSize.xxLarge -> 15
                 DynamicTypeSize.xxxLarge -> 17
-                DynamicTypeSize.accessibility1 -> 20
+                // The largest font of Android shows them at twice their size.
+                DynamicTypeSize.accessibility1 -> 22
                 DynamicTypeSize.accessibility2 -> 24
                 DynamicTypeSize.accessibility3 -> 29
                 DynamicTypeSize.accessibility4 -> 34

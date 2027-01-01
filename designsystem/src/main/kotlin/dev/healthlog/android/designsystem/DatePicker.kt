@@ -8,6 +8,7 @@ import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
@@ -207,7 +208,8 @@ private fun DateCapsules(
         if (latest != null && next > latest) next = latest
         onChange(next)
     }
-    Row(horizontalArrangement = Arrangement.spacedBy(HLSpace.xs)) {
+    // On a narrow phone and in a large font the time goes under the date.
+    FlowRow(horizontalArrangement = Arrangement.spacedBy(HLSpace.xs), verticalArrangement = Arrangement.spacedBy(HLSpace.xs)) {
         if (DatePickerComponent.date in components) {
             DateCapsule(LocaleFormats.current.date(selection, "yMMMd", locale, zone), enabled, spokenLabel) {
                 CalendarMonth(shown.toLocalDate(), earliest?.atZone(zone)?.toLocalDate(), latest?.atZone(zone)?.toLocalDate(), HLClock.now().atZone(zone).toLocalDate(), locale) {

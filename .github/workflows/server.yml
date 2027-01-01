@@ -70,7 +70,7 @@ jobs:
   emulator:
     needs: build
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    timeout-minutes: 60
     env:
       SERVER_IMAGE: ghcr.io/mbombeck/healthlog:${{ inputs.server || 'latest' }}
     steps:
@@ -163,6 +163,22 @@ jobs:
           adb exec-out screencap -p > pictures/debug-end.png
           adb shell am force-stop "$ID"
           grep -q '^OK (' result.txt
+
+      # By the account the test has made. reminders.yml looks at the alarms alone, this at what reaches the server.
+      - name: Answer a reminder
+        if: ${{ !cancelled() }}
+        run: |
+          ID=$(sed -n 's/^healthlog.applicationId=//p' gradle.properties).debug
+          for CASE in R1 R2; do
+            # The server takes five sign-ins in a quarter of an hour, and each case is a new phone.
+            docker exec db psql -q -U healthlog -c 'DELETE FROM rate_limits'
+            HEALTHLOG_SERVER="http://10.0.2.2:3000 tester@example.org correct horse battery" \
+              python3 tools/emulator/reminders.py "$ID" app/build/outputs/apk/debug/app-debug.apk "pictures/reminders/$CASE" "$CASE" || failed=1
+            cat "pictures/reminders/$CASE/results.md" >> "$GITHUB_STEP_SUMMARY" || true
+          done
+          docker exec db psql -q -U healthlog -c 'DELETE FROM rate_limits'
+          adb shell "cmd connectivity airplane-mode disable; am force-stop $ID"
+          [ -z "$failed" ]
 
       - name: Measure the release
         if: ${{ !cancelled() }}

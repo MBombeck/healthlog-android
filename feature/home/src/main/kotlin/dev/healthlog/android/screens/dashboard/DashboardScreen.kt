@@ -23,6 +23,7 @@ import dev.healthlog.android.designsystem.HlPullToRefresh
 import dev.healthlog.android.designsystem.OnChange
 import dev.healthlog.android.designsystem.Sheet
 import dev.healthlog.android.models.MetricKind
+import dev.healthlog.android.repositories.ReadingChanges
 import dev.healthlog.android.repositories.recent
 import dev.healthlog.android.repositories.series
 import dev.healthlog.android.repositories.summary
@@ -91,6 +92,13 @@ fun DashboardScreen(
         // A first read that failed is asked again the next time, and at once when the network returns.
         DashboardScreen.hasArrived(container).also { if (it) tileStateFreshness.stamp("foreground") }
     }
+    // The form for a value is a sheet over this page, so nobody comes back to it. iOS 1.8.0 shows the old figure until the next pull.
+    OnChange(ReadingChanges.count) { _, _ ->
+        Task {
+            store.refresh()
+            refreshTileStates(container)
+        }
+    }
     // A tile that was just put on the page works out its values at once.
     OnChange(area.dashboardLayoutStore.layout) { _, _ -> Task { refreshTileStates(container) } }
 
@@ -139,7 +147,8 @@ object DashboardScreen {
     suspend fun load(container: AppContainer) {
         val area = container.overview
         coroutineScope {
-            if (area.dashboardStore.summary == null) launch { area.dashboardStore.load() }
+            // Asks the server only after a change or when the stored answer is old.
+            launch { area.dashboardStore.load() }
             if (container.insightsStore.comprehensive == null) launch { container.insightsStore.load() }
             launch { area.dashboardLayoutStore.load() }
             if (area.healthScoreStore.score == null) launch { area.healthScoreStore.load() }

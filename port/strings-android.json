@@ -603,6 +603,48 @@
     }
   },
   "corrected": {
+    "Connect a wearable to see your sleep debt": {
+      "why": "iOS still has the English text here",
+      "ru": {
+        "ios": "Connect a wearable to see your sleep debt",
+        "text": "Подключите носимое устройство, чтобы увидеть дефицит сна"
+      }
+    },
+    "Extracellular water": {
+      "why": "iOS still has the English text here",
+      "ru": {
+        "ios": "Extracellular water",
+        "text": "Внеклеточная вода"
+      }
+    },
+    "Intracellular water": {
+      "why": "iOS still has the English text here",
+      "ru": {
+        "ios": "Intracellular water",
+        "text": "Внутриклеточная вода"
+      }
+    },
+    "Moderate activity": {
+      "why": "iOS still has the English text here",
+      "ru": {
+        "ios": "Moderate activity",
+        "text": "Умеренная активность"
+      }
+    },
+    "Sleep debt": {
+      "why": "iOS still has the English text here",
+      "ru": {
+        "ios": "Sleep debt",
+        "text": "Дефицит сна"
+      }
+    },
+    "Vigorous activity": {
+      "why": "iOS still has the English text here",
+      "ru": {
+        "ios": "Vigorous activity",
+        "text": "Интенсивная активность"
+      }
+    },
     "chart.card.rawCapped %lld": {
       "why": "the noun does not follow the number",
       "ru": {
@@ -625,11 +667,109 @@
         "text": "Veranderd sinds je vorige labpanel"
       }
     },
+    "coach.noAssistant.title": {
+      "why": "iOS still has the English text here",
+      "ru": {
+        "ios": "No assistant set up",
+        "text": "Помощник не настроен"
+      }
+    },
     "documents.trash.truncated": {
       "why": "the noun does not follow the number",
       "ru": {
         "ios": "Показаны %lld последних удалённых документов, более старые не перечислены.",
         "text": "{Показан последний удалённый|Показаны последние удалённые|Показаны последние удалённые} %lld {документ|документа|документов}, более старые не перечислены."
+      }
+    },
+    "med.courses.edit.title": {
+      "why": "iOS still has the English text here",
+      "ru": {
+        "ios": "Edit course",
+        "text": "Изменить курс"
+      }
+    },
+    "med.lifecycle.start": {
+      "why": "iOS still has the English text here",
+      "ru": {
+        "ios": "Start a new course",
+        "text": "Начать новый курс"
+      }
+    },
+    "medications.appleHealth.scheduleHint": {
+      "why": "iOS still has the English text here",
+      "ru": {
+        "ios": "Apple Health doesn't share the schedule. Set it up once in HealthLog to track adherence.",
+        "text": "Apple Health не передаёт расписание. Настройте его один раз в HealthLog, чтобы видеть соблюдение приёма."
+      }
+    },
+    "medications.appleHealth.scheduleHint.setUp": {
+      "why": "iOS still has the English text here",
+      "ru": {
+        "ios": "Set up schedule",
+        "text": "Настроить расписание"
+      }
+    },
+    "medications.archived.open_a11y %@": {
+      "why": "iOS still has the English text here",
+      "ru": {
+        "ios": "Open %@",
+        "text": "Открыть %@"
+      }
+    },
+    "medications.course.changeDose": {
+      "why": "iOS still has the English text here",
+      "ru": {
+        "ios": "Change dose",
+        "text": "Изменить дозу"
+      }
+    },
+    "mentalHealth.card.fill": {
+      "why": "iOS still has the English text here",
+      "ru": {
+        "ios": "Fill in",
+        "text": "Заполнить"
+      }
+    },
+    "mentalHealth.card.history": {
+      "why": "iOS still has the English text here",
+      "ru": {
+        "ios": "History",
+        "text": "История"
+      }
+    },
+    "mentalHealth.card.lastTaken": {
+      "why": "iOS still has the English text here",
+      "ru": {
+        "ios": "Last filled in",
+        "text": "Последнее заполнение"
+      }
+    },
+    "sleep.hypnogram.timelineSource %@": {
+      "why": "iOS still has the English text here",
+      "ru": {
+        "ios": "Timeline from %@",
+        "text": "Данные о ходе сна: %@"
+      }
+    },
+    "symptoms.field.intensityFor %@": {
+      "why": "iOS still has the English text here",
+      "ru": {
+        "ios": "Intensity: %@",
+        "text": "Интенсивность: %@"
+      }
+    },
+    "symptoms.field.severalHint": {
+      "why": "iOS still has the English text here",
+      "ru": {
+        "ios": "Pick several if they came together.",
+        "text": "Выберите несколько, если они появились вместе."
+      }
+    },
+    "symptoms.save.partly %lld %lld": {
+      "why": "iOS still has the English text here",
+      "ru": {
+        "ios": "%1$lld of %2$lld saved, the rest is still picked.",
+        "text": "Сохранено: %1$lld из %2$lld, остальные ещё выбраны."
       }
     }
   },
@@ -687,6 +827,15 @@
       "nl": "Het batterijgebruik van HealthLog is beperkt. Herinneringen kunnen uitblijven.",
       "ru": "Расход батареи для HealthLog ограничен. Напоминания могут не прийти.",
       "zh-Hans": "HealthLog 的电池用量受到限制，提醒可能不会出现。"
+    },
+    "android.reminders.obstacle.criticalSilent": {
+      "en": "Critical medication alarms make no sound on this phone.",
+      "de": "Kritische Medikamentenalarme sind auf diesem Telefon stumm.",
+      "es": "Las alarmas críticas de medicación no suenan en este teléfono.",
+      "ko": "이 휴대폰에서는 중요 복용 알람 소리가 나지 않아요.",
+      "nl": "Kritieke medicatiealarmen maken geen geluid op deze telefoon.",
+      "ru": "Будильники для критически важных лекарств на этом телефоне не звучат.",
+      "zh-Hans": "关键药物闹钟在此手机上不会发出声音。"
     },
     "android.reminders.obstacle.onTime": {
       "en": "Reminders may come late or not at all.",

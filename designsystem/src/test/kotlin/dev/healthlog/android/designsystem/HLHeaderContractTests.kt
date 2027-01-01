@@ -49,14 +49,4 @@ class HLHeaderContractTests {
         assertEquals(inset, HLRowMetrics.valueTrailingInset(HLRowIndicator.Hidden, groupHasIndicator = true, slot = 20.dp))
         assertEquals(0.dp, HLRowMetrics.valueTrailingInset(HLRowIndicator.Hidden, groupHasIndicator = false, slot = 20.dp))
     }
-
-    @Test
-    fun `row texts are limited below the accessibility sizes`() {
-        assertEquals(1, HLRowLineLimits.title(true, DynamicTypeSize.xxxLarge))
-        assertEquals(2, HLRowLineLimits.subtitle(true, DynamicTypeSize.large))
-        assertNull(HLRowLineLimits.title(true, DynamicTypeSize.accessibility1))
-        assertNull(HLRowLineLimits.title(false, DynamicTypeSize.large))
-    }
-
-    private fun assertNull(value: Any?) = assertEquals(null, value)
 }

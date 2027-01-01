@@ -4,8 +4,8 @@
 16 288 370 15	role=staticText label=Intake tracking heading=True
 32 319 338 44	id=med.edit.trackIntake role=switch label=Track intake value=1 actionable=True
 16 395 370 15	role=staticText label=Schedule heading=True
-32 440 72 18	role=staticText label=How often
-120 438 250 20	role=button label=How often value=Every few weeks on certain days actionable=True
+32 429 72 18	role=staticText label=How often
+32 447 268 20	role=button label=How often value=Every few weeks on certain days actionable=True
 32 500 171 18	role=staticText label=Interval
 211 500 57 18	role=staticText label=2 weeks
 276 493 47 32	role=button label=Decrement actionable=True
@@ -34,8 +34,8 @@
 16 288 370 15	text=Intake tracking lines=1
 32 332 86 18	text=Track intake lines=1
 16 395 370 15	text=Schedule lines=1
-32 440 72 18	text=How often lines=1
-120 438 234 20	text=Every few weeks on certain days lines=1
+32 429 72 18	text=How often lines=1
+32 447 251 20	text=Every few weeks on certain days lines=1
 32 500 171 18	text=Interval lines=1
 211 500 57 18	text=2 weeks lines=1
 43 560 22 18	text=Mo lines=1
@@ -60,28 +60,28 @@
 16 331 370 30	role=staticText label=Einnahme-Erfassung heading=True
 32 376 338 44	id=med.edit.trackIntake role=switch label=Einnahmen erfassen value=1 actionable=True
 16 452 370 30	role=staticText label=Zeitplan heading=True
-32 504 85 32	role=staticText label=Wie oft
-133 503 237 35	role=button label=Wie oft value=Alle paar Wochen an bestimmten Tagen actionable=True
-32 564 108 32	role=staticText label=Intervall
-148 564 120 32	role=staticText label=2 Wochen
-276 564 47 32	role=button label=Verringern actionable=True
-323 564 47 32	role=button label=Erhöhen actionable=True
-32 618 299 89	role=other label=Wochentage
-32 618 62 40	role=button label=Montag actionable=True selected=True
-102 618 48 40	role=button label=Dienstag actionable=True
-158 618 53 40	role=button label=Mittwoch actionable=True
-219 618 57 40	role=button label=Donnerstag actionable=True
-284 618 47 40	role=button label=Freitag actionable=True
-32 666 54 40	role=button label=Samstag actionable=True
-94 666 55 40	role=button label=Sonntag actionable=True
-16 739 370 30	role=staticText label=Erinnerungszeiten heading=True
-32 785 100 43	role=button label=Zeit 1 value=08:00 actionable=True
-32 844 338 83	role=button label=Zeit hinzufügen actionable=True
-16 959 370 30	role=staticText label=Behandlungszeitraum heading=True
-32 1005 136 32	role=staticText label=Beginnt am
-32 1041 200 43	role=button label=30. Nov. 2026 actionable=True
-32 1106 338 32	role=switch label=Kein Enddatum value=1 actionable=True
-16 1168 370 44	id=med.add.advanced role=button label=Erweitert value=Eingeklappt actionable=True
+32 498 85 32	role=staticText label=Wie oft
+32 530 338 72	role=button label=Wie oft value=Alle paar Wochen an bestimmten Tagen actionable=True
+32 624 108 32	role=staticText label=Intervall
+148 624 120 32	role=staticText label=2 Wochen
+276 625 47 32	role=button label=Verringern actionable=True
+323 625 47 32	role=button label=Erhöhen actionable=True
+32 679 299 89	role=other label=Wochentage
+32 679 62 40	role=button label=Montag actionable=True selected=True
+102 679 48 40	role=button label=Dienstag actionable=True
+158 679 53 40	role=button label=Mittwoch actionable=True
+219 679 57 40	role=button label=Donnerstag actionable=True
+284 679 47 40	role=button label=Freitag actionable=True
+32 727 54 40	role=button label=Samstag actionable=True
+94 727 55 40	role=button label=Sonntag actionable=True
+16 799 370 30	role=staticText label=Erinnerungszeiten heading=True
+32 846 100 43	role=button label=Zeit 1 value=08:00 actionable=True
+32 905 338 83	role=button label=Zeit hinzufügen actionable=True
+16 1020 370 30	role=staticText label=Behandlungszeitraum heading=True
+32 1066 136 32	role=staticText label=Beginnt am
+32 1102 200 43	role=button label=30. Nov. 2026 actionable=True
+32 1166 338 32	role=switch label=Kein Enddatum value=1 actionable=True
+16 1229 370 44	id=med.add.advanced role=button label=Erweitert value=Eingeklappt actionable=True
 138 87 126 27	role=staticText label=Medikament heading=True
 16 78 44 44	id=hl.sheet.close role=button label=Abbrechen actionable=True
 342 78 44 44	id=hl.sheet.confirm role=button label=Hinzufügen actionable=True
@@ -90,25 +90,25 @@
 16 331 370 30	text=Einnahme-Erfassung lines=1
 32 382 243 32	text=Einnahmen erfassen lines=1
 16 452 370 30	text=Zeitplan lines=1
-32 504 85 32	text=Wie oft lines=1
-133 503 209 35	text=Alle paar Wochen an bestimmten Tagen lines=1
-32 564 108 32	text=Intervall lines=1
-148 564 120 32	text=2 Wochen lines=1
-44 622 38 32	text=Mo lines=1
-114 622 24 32	text=Di lines=1
-170 622 29 32	text=Mi lines=1
-231 622 33 32	text=Do lines=1
-296 622 23 32	text=Fr lines=1
-44 670 30 32	text=Sa lines=1
-106 670 31 32	text=So lines=1
-16 739 370 30	text=Erinnerungszeiten lines=1
-44 789 76 35	text=08:00 lines=1
-32 895 187 32	text=Zeit hinzufügen lines=1
-16 959 370 30	text=Behandlungszeitraum lines=1
-32 1005 136 32	text=Beginnt am lines=1
-44 1045 176 35	text=30. Nov. 2026 lines=1
-32 1106 182 32	text=Kein Enddatum lines=1
-129 1174 112 32	text=Erweitert lines=1
+32 498 85 32	text=Wie oft lines=1
+32 530 310 72	text=Alle paar Wochen an bestimmten Tagen lines=2
+32 624 108 32	text=Intervall lines=1
+148 624 120 32	text=2 Wochen lines=1
+44 683 38 32	text=Mo lines=1
+114 683 24 32	text=Di lines=1
+170 683 29 32	text=Mi lines=1
+231 683 33 32	text=Do lines=1
+296 683 23 32	text=Fr lines=1
+44 731 30 32	text=Sa lines=1
+106 731 31 32	text=So lines=1
+16 799 370 30	text=Erinnerungszeiten lines=1
+44 850 76 35	text=08:00 lines=1
+32 956 187 32	text=Zeit hinzufügen lines=1
+16 1020 370 30	text=Behandlungszeitraum lines=1
+32 1066 136 32	text=Beginnt am lines=1
+44 1106 176 35	text=30. Nov. 2026 lines=1
+32 1166 182 32	text=Kein Enddatum lines=1
+129 1235 112 32	text=Erweitert lines=1
 138 87 126 27	text=Medikament lines=1
 # germanLight
 32 172 338 20	role=textField label=z. B. Ozempic value=Ozempic actionable=True
@@ -116,8 +116,8 @@
 16 288 370 15	role=staticText label=Einnahme-Erfassung heading=True
 32 319 338 44	id=med.edit.trackIntake role=switch label=Einnahmen erfassen value=1 actionable=True
 16 395 370 15	role=staticText label=Zeitplan heading=True
-32 440 51 18	role=staticText label=Wie oft
-99 438 271 20	role=button label=Wie oft value=Alle paar Wochen an bestimmten Tagen actionable=True
+32 429 51 18	role=staticText label=Wie oft
+32 447 319 20	role=button label=Wie oft value=Alle paar Wochen an bestimmten Tagen actionable=True
 32 500 158 18	role=staticText label=Intervall
 198 500 69 18	role=staticText label=2 Wochen
 276 493 47 32	role=button label=Verringern actionable=True
@@ -146,8 +146,8 @@
 16 288 370 15	text=Einnahme-Erfassung lines=1
 32 332 144 18	text=Einnahmen erfassen lines=1
 16 395 370 15	text=Zeitplan lines=1
-32 440 51 18	text=Wie oft lines=1
-99 438 255 20	text=Alle paar Wochen an bestimmten Tagen lines=1
+32 429 51 18	text=Wie oft lines=1
+32 447 303 20	text=Alle paar Wochen an bestimmten Tagen lines=1
 32 500 158 18	text=Intervall lines=1
 198 500 69 18	text=2 Wochen lines=1
 43 560 22 18	text=Mo lines=1

@@ -5,6 +5,7 @@ import androidx.compose.foundation.background
 import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.RowScope
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -28,7 +29,6 @@ import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.semantics.stateDescription
 import androidx.compose.ui.text.style.TextAlign
-import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Constraints
 import androidx.compose.ui.unit.dp
 import kotlin.math.roundToInt
@@ -106,7 +106,7 @@ fun <T> SegmentedPicker(
     }
 }
 
-/** `Picker(selection:) { } label: { HLRowTitle(…) }` in a form: the title at the left, the chosen value in the room it leaves. */
+/** `Picker(selection:) { } label: { HLRowTitle(…) }` in a form: the title at the left and the chosen value at the right, or under it where both do not fit on a line. */
 @Composable
 fun <T> Picker(
     title: String,
@@ -118,9 +118,9 @@ fun <T> Picker(
     enabled: Boolean = true,
     detail: (T) -> String? = { null },
     systemImage: ((T) -> String)? = null,
-) = Row(modifier.fillMaxWidth(), Arrangement.SpaceBetween, Alignment.CenterVertically) {
-    HLRowTitle(title)
-    Box(Modifier.weight(1f, fill = false).padding(start = HLSpace.lg)) {
+) = FlowRow(modifier.fillMaxWidth(), Arrangement.SpaceBetween, Arrangement.Center, Alignment.CenterVertically) {
+    Box(Modifier.padding(end = HLSpace.lg)) { HLRowTitle(title) }
+    Box {
         MenuPicker(title, options, selection, onSelect, label, enabled = enabled, detail = detail, systemImage = systemImage)
     }
 }
@@ -142,12 +142,11 @@ fun <T> MenuPicker(
     font: Font = Font.hlBody,
     foregroundStyle: Color = HLText.primary,
     /** The system's picker keeps its value on one line and cuts it in the middle. */
-    wraps: Boolean = false,
     /** A second line of a choice, only in the menu. */
     detail: (T) -> String? = { null },
     /** `Label(_:systemImage:)` as the choice: its symbol stands in the list, not at the value. */
     systemImage: ((T) -> String)? = null,
-) = MenuPicker(title, listOf(MenuPickerGroup(null, options)), selection, onSelect, label, modifier, enabled, font, foregroundStyle, wraps, detail, systemImage)
+) = MenuPicker(title, listOf(MenuPickerGroup(null, options)), selection, onSelect, label, modifier, enabled, font, foregroundStyle, detail, systemImage)
 
 /** `Section` inside a picker: choices under a small title of their own. */
 class MenuPickerGroup<T>(val title: String?, val options: List<T>)
@@ -165,7 +164,6 @@ fun <T> MenuPicker(
     enabled: Boolean = true,
     font: Font = Font.hlBody,
     foregroundStyle: Color = HLText.primary,
-    wraps: Boolean = false,
     detail: (T) -> String? = { null },
     systemImage: ((T) -> String)? = null,
 ) {
@@ -191,13 +189,13 @@ fun <T> MenuPicker(
         },
         enabled = enabled,
     ) {
-        Row(horizontalArrangement = Arrangement.spacedBy(HLSpace.xs), verticalAlignment = Alignment.CenterVertically) { MenuPickerLabel(value, font, foregroundStyle, wraps) }
+        Row(horizontalArrangement = Arrangement.spacedBy(HLSpace.xs), verticalAlignment = Alignment.CenterVertically) { MenuPickerLabel(value, font, foregroundStyle) }
     }
 }
 
 /** The words and the sign of a menu that chooses. */
 @Composable
-private fun RowScope.MenuPickerLabel(value: String, font: Font, foregroundStyle: Color, wraps: Boolean) {
-    Text(value, Modifier.weight(1f, fill = false).alignByBaseline(), font, foregroundStyle, if (wraps) null else 1, truncationMode = TextOverflow.MiddleEllipsis)
+private fun RowScope.MenuPickerLabel(value: String, font: Font, foregroundStyle: Color) {
+    Text(value, Modifier.weight(1f, fill = false).alignByBaseline(), font, foregroundStyle)
     HLMenuSign(Modifier.alignByBaseline(), ink = foregroundStyle)
 }

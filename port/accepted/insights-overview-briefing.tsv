@@ -196,7 +196,7 @@
 32 550 25 44	text=3 lines=1
 32 595 100 32	text=J. jünger lines=1
 16 667 370 35	text=Tagesbriefing lines=1
-32 726 338 104	text=Dein Blutdruck liegt diese Woche bei 128/82 mmHg und damit nah an deinem Mittel. Der Ruhepuls ist mit 64 Schlägen unverändert. lines=3
+32 726 338 104	text=Dein Blutdruck liegt diese Woche bei 128/82 mmHg und damit nah an deinem Mittel. Der Ruhepuls ist mit 64 Schlägen unverändert. lines=3 cut=True
 32 836 181 32	text=Mehr anzeigen lines=1
 16 914 370 35	text=Vitalwerte lines=1
 61 973 89 28	text=Gewicht lines=1

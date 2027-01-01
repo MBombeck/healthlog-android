@@ -37,7 +37,7 @@ fun <Value> HLFormPicker(
             HLRowTitle(title)
             MenuPicker(
                 title, options, selection, onSelect, label, enabled = enabled, font = HLRowValue.Emphasis.setting.font,
-                foregroundStyle = HLRowValue.Emphasis.setting.tint, wraps = true, detail = detail, systemImage = systemImage,
+                foregroundStyle = HLRowValue.Emphasis.setting.tint, detail = detail, systemImage = systemImage,
             )
         }
     } else {

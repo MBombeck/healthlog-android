@@ -1872,6 +1872,7 @@
     <string name="android_reminders_log_shownlocked">Recordado antes del primer desbloqueo</string>
     <string name="android_reminders_log_title">Registro de recordatorios</string>
     <string name="android_reminders_obstacle_battery">El uso de batería de HealthLog está restringido. Es posible que los recordatorios no lleguen.</string>
+    <string name="android_reminders_obstacle_criticalsilent">Las alarmas críticas de medicación no suenan en este teléfono.</string>
     <string name="android_reminders_obstacle_doses">Los recordatorios de medicación están desactivados en los ajustes del sistema.</string>
     <string name="android_reminders_obstacle_notifications">Las notificaciones están desactivadas. No aparecerá ningún recordatorio.</string>
     <string name="android_reminders_obstacle_ontime">Los recordatorios pueden llegar tarde o no llegar.</string>

@@ -36,7 +36,6 @@ HealthLog/Models/MeasurementDTO+ListPage.swift	8c7da64295bf54f0	5ef60a1921f27f4d
 HealthLog/Models/MeasurementDTO+Patch.swift	15a3453bcee6d88c	0e402f980833bfa4	changed since iOS 1.8.0, reference is iOS 1.8.0 (ported)
 HealthLog/Models/MeasurementReminderRow.swift	7b966a0c69961e7e	1773116c4a898ec5	changed since iOS 1.8.0, reference is iOS 1.8.0 (ported)
 HealthLog/Models/Medication+Ingredients.swift	5d1279171a8a6bd0	00152c15ab1a9115	changed since iOS 1.8.0, reference is iOS 1.8.0 (ported)
-HealthLog/Models/MedicationIntake.swift	8577b7bfca6bc126	1d88f5e61fd553a0	ported without withoutVersion; transfer them, write '// omitted: name: reason', or '// inlined: name: where' for a name whose body is here
 HealthLog/Models/MedicationPlanHistory.swift	f3e2978dc311eb94	28d4128154c62295	changed since iOS 1.8.0, reference is iOS 1.8.0 (ported)
 HealthLog/Models/MedicationSideEffectDTO.swift	b0dee953bfede364	afe3a15169d12ce5	changed since iOS 1.8.0, reference is iOS 1.8.0 (ported)
 HealthLog/Models/MetricKindDescriptor+ShortTitle.swift	558be7b293d1ed7c	90429526eb26976f	changed since iOS 1.8.0, reference is iOS 1.8.0 (ported)

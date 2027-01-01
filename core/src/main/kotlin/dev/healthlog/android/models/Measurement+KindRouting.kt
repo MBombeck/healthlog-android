@@ -177,4 +177,11 @@ private val availabilityKeyTable: Map<MetricKind, String> = mapOf(
     MetricKind.vigorousActivityMinutes to "VIGOROUS_ACTIVITY_MINUTES",
     // Written by the rating of a night, not measured.
     MetricKind.sleepQualitySelf to "SLEEP_QUALITY_SELF",
+    MetricKind.papUsage to "PAP_USAGE",
+    MetricKind.papAhi to "PAP_AHI",
+    MetricKind.papLeak to "PAP_LEAK",
+    MetricKind.papPressure to "PAP_PRESSURE",
+    MetricKind.screenTime to "SCREEN_TIME",
+    MetricKind.screenTimeEvening to "SCREEN_TIME_EVENING",
+    MetricKind.phoneUnlocks to "PHONE_UNLOCKS",
 )

@@ -19,6 +19,7 @@ import dev.healthlog.android.models.Medication
 import dev.healthlog.android.models.MedicationSchedule
 import dev.healthlog.android.models.NamedDoses
 import dev.healthlog.android.models.ReminderAccess
+import dev.healthlog.android.models.ScheduleEntry
 import dev.healthlog.android.models.TimeOfDay
 import dev.healthlog.android.models.Weekday
 import dev.healthlog.android.services.MedicationReminderCompletion.ResolvedSlot
@@ -399,6 +400,48 @@ class DoseRemindersTest {
         assertEquals(1, world.shown.size)
     }
 
+    /** A weekly dose stays open for days. The phone comes back on the third, and only the server knows whether somebody took it. */
+    @Test
+    fun `a dose the phone was off for rings once, as soon as the server still names it`() {
+        val slot = world.at("2026-12-23T08:00")
+        val weekly = world.medication(times = intArrayOf(8)) { medication ->
+            val entry = medication.schedule.entries.single().copy(cadence = Cadence.Legacy(setOf(Weekday.wed), 1))
+            medication.copy(schedule = MedicationSchedule(listOf(entry)), nextDueAt = slot)
+        }
+        world.load(world.process(), weekly)
+        world.now("2026-12-25T10:00")
+        world.process().rearm(Cause.boot)
+        world.process().rearm(Cause.launch)
+        assertEquals("the list on hand is from before", emptyList<String>(), world.titles)
+        world.now("2026-12-25T10:05")
+        repeat(3) { world.load(world.process(), weekly.copy(nextDueOverdue = true)) }
+        assertEquals(listOf("Secretin"), world.titles)
+        assertEquals(listOf(Outcome.missed, Outcome.shown), world.outcomes)
+        world.load(world.process(), weekly.copy(nextDueAt = world.at("2026-12-30T08:00")), resolved = listOf(ResolvedSlot("med-1", slot)))
+        assertEquals(0, world.shown.size)
+    }
+
+    @Test
+    fun `a dose the phone was off for stays silent once the server names another`() {
+        world.load(world.process(), world.medication(times = intArrayOf(8)))
+        world.now("2026-12-23T12:00")
+        world.process().rearm(Cause.boot)
+        world.load(world.process(), world.medication(times = intArrayOf(8)) { it.copy(nextDueAt = world.at("2026-12-24T08:00")) })
+        assertEquals(emptyList<String>(), world.titles)
+    }
+
+    @Test
+    fun `of all the doses the phone was off for one rings`() {
+        world.load(world.process(), world.medication(times = intArrayOf(8, 9, 10)))
+        world.now("2026-12-23T14:00")
+        world.process().rearm(Cause.boot)
+        assertEquals(List(3) { Outcome.missed }, world.outcomes)
+        for (hour in listOf("08", "09", "10")) {
+            world.load(world.process(), world.medication(times = intArrayOf(8, 9, 10)) { it.copy(nextDueAt = world.at("2026-12-23T$hour:00")) })
+        }
+        assertEquals(1, world.outcomes.count { it == Outcome.shown })
+    }
+
     @Test
     fun `a dose recorded elsewhere takes its notification and its alarm along`() {
         val reminders = world.process()
@@ -674,6 +717,31 @@ class DoseRemindersTest {
     }
 
     @Test
+    fun `below the minimum is said once, and the days still after it`() {
+        LowStockRunwayPrefStore.setDays(7)
+        fun load(isBelow: Boolean, days: Int? = null) = world.load(world.process(), world.medication { it.copy(belowMinimumStock = isBelow, runwayDays = days) })
+        load(false)
+        assertEquals(0, world.shown.size)
+        load(true)
+        assertEquals(NotificationChannels.lowSupply.id, world.shown.single().channelId)
+        world.swipeAway("low-supply-local.med-1")
+        load(true)
+        assertEquals("not again while it drains", 0, world.shown.size)
+        load(true, days = 5)
+        assertEquals("the days say more", 1, world.shown.size)
+        world.swipeAway("low-supply-local.med-1")
+        load(true, days = 30)
+        assertEquals(0, world.shown.size)
+        load(false, days = 60)
+        load(true, days = 30)
+        assertEquals("filled up in between", 1, world.shown.size)
+        load(false, days = 60)
+        LowStockRunwayPrefStore.setDays(null)
+        load(true, days = 30)
+        assertEquals("the account switched the alert off", 0, world.shown.size)
+    }
+
+    @Test
     fun `a reading out of its range is a quiet note that leads to the laboratory`() {
         val content = ThresholdNudgeContent("Out of range", "Glucose 250", "healthlog://labs")
         assertTrue(world.process().sayOutOfRange(content, "bm-1#above"))
@@ -708,5 +776,62 @@ class DoseRemindersTest {
         assertTrue(text, "2026-12-23T07:00:00Z | 2026-12-23T07:00:00Z | 0 s | exact | alarm | shown" in text)
         assertTrue(text, "on time true" in text)
         assertFalse(text, "Secretin" in text || "med-1" in text || "user-1" in text)
+    }
+
+    /** Skipped, then taken after all without a connection: the list still names the day counted from the skip. */
+    @Test
+    fun `a take that waits moves the alarm of a plan counted from the last dose`() {
+        for (days in listOf(7, 14)) {
+            world.now("2026-12-23T07:00")
+            val named = world.at("2026-12-26T08:00")
+            val rolling = world.medication("med-$days", 8) {
+                it.copy(
+                    schedule = MedicationSchedule(listOf(ScheduleEntry(cadence = Cadence.Rolling(days), timesOfDay = listOf(TimeOfDay(8, 0)), windowStart = TimeOfDay(8, 0)))),
+                    lastTakenAt = world.at("2026-12-12T08:00"), nextDueAt = named,
+                )
+            }
+            val reminders = world.process()
+            world.load(reminders, rolling)
+            assertEquals(named, runBlocking { reminders.next() })
+            world.now("2026-12-23T21:39")
+            world.ledger.record(
+                ResolvedDose(rolling.id, slotAt = HLClock.now(), takenAt = HLClock.now(), extra = true, origin = ResolvedDose.ownWriteOrigin, writeKey = "k$days", awaitsUpload = true),
+            )
+            val expected = world.at("2026-12-23T08:00").atZone(ZoneId.of("Europe/Berlin")).plusDays(days.toLong()).toInstant()
+            runBlocking { reminders.replan() }
+            assertEquals(expected, runBlocking { reminders.next() })
+            // The process ends, and two days later something else is noted.
+            world.now("2026-12-25T21:39")
+            world.ledger.record(ResolvedDose("other", slotAt = HLClock.now(), takenAt = HLClock.now()))
+            world.restart()
+            world.process().rearm(Cause.change)
+            assertEquals(expected, runBlocking { world.process().next() })
+            world.ledger.settleOwnWrite("k$days", landed = false)
+            world.process().rearm(Cause.change)
+            assertEquals("taken back", named, runBlocking { world.process().next() })
+        }
+    }
+
+    /** The server files such a take under its own time, so no resolved slot says that the dose is done. The date it names does. */
+    @Test
+    fun `a dose of a plan counted from the last one goes with an answer from elsewhere`() {
+        world.now("2026-12-23T07:00")
+        val rolling = world.medication("med-7", 8) {
+            it.copy(
+                schedule = MedicationSchedule(listOf(ScheduleEntry(cadence = Cadence.Rolling(7), timesOfDay = listOf(TimeOfDay(8, 0)), windowStart = TimeOfDay(8, 0)))),
+                lastTakenAt = world.at("2026-12-16T08:00"), nextDueAt = world.at("2026-12-23T08:00"),
+            )
+        }
+        val reminders = world.process()
+        world.load(reminders, rolling)
+        world.now("2026-12-23T08:00")
+        reminders.rearm(Cause.alarm)
+        assertEquals(1, world.shown.size)
+        world.now("2026-12-23T09:00")
+        world.load(reminders, rolling)
+        assertEquals("still open", 1, world.shown.size)
+        world.load(reminders, rolling.copy(lastTakenAt = world.at("2026-12-23T08:50"), nextDueAt = world.at("2026-12-30T08:00")))
+        assertEquals(0, world.shown.size)
+        assertEquals(world.at("2026-12-30T08:00"), runBlocking { reminders.next() })
     }
 }

@@ -14,7 +14,7 @@
 32 305 338 72	role=staticText label=Noch keine eigenen Impfstoffe heading=True
 32 385 338 68	role=staticText label=Für Impfstoffe, die in der Liste fehlen.
 41 466 320 77	id=vaccinations.custom.empty.add role=button label=Eigenen Impfstoff anlegen actionable=True
-131 74 139 20	role=staticText label=Eigene Impfstoffe heading=True
+112 71 178 27	role=staticText label=Eigene Impfstoffe heading=True
 16 62 44 44	id=BackButton role=button label=Zurück actionable=True
 32 305 338 72	text=Noch keine eigenen Impfstoffe lines=2
 32 385 338 68	text=Für Impfstoffe, die in der Liste fehlen. lines=2
@@ -22,7 +22,7 @@
 85 470 106 35	text=Eigenen lines=1
 198 470 120 35	text=Impfstoff lines=1
 149 504 104 35	text=anlegen lines=1
-131 74 139 20	text=Eigene Impfstoffe lines=1
+112 71 178 27	text=Eigene Impfstoffe lines=1
 # germanLight
 0 0 402 874	id=vaccinations.custom role=other
 80 371 242 20	role=staticText label=Noch keine eigenen Impfstoffe heading=True

@@ -78,15 +78,15 @@
 16 574 370 35	role=staticText label=Vergleich heading=True
 16 617 370 257	id=records.comparison.rhr role=button label=Ruhepuls Vergleich. Dein Wert: 52 bpm. Typischer Bereich: 55 bis 72 bpm. Dein Bestwert liegt unterhalb des typischen Bereichs. actionable=True
 16 890 370 257	id=records.comparison.vo2 role=button label=VO₂max Vergleich. Dein Wert: 44,6 mL/(kg·min). Typischer Bereich: 34 bis 42 mL/(kg·min). Dein Bestwert liegt oberhalb des typischen Bereichs. actionable=True
-119 74 163 20	role=staticText label=Persönliche Rekorde heading=True
+97 71 207 27	role=staticText label=Persönliche Rekorde heading=True
 16 62 44 44	id=BackButton role=button label=Zurück actionable=True
 342 62 44 44	id=records.hero.share role=button label=Rekord teilen actionable=True
 36 -972 54 49	text=52 lines=1
 36 -921 52 32	text=bpm lines=1
 36 -839 256 29	text=Bestleistung seit 27. Nov. lines=1
-38 -766 80 15	text=Dieser Monat lines=1
-166 -766 70 15	text=Dieses Jahr lines=1
-306 -766 36 15	text=Allzeit lines=1
+25 -769 106 20	text=Dieser Monat lines=1
+155 -769 92 20	text=Dieses Jahr lines=1
+300 -769 48 20	text=Allzeit lines=1
 60 -711 105 30	text=Ruhepuls lines=1
 32 -673 50 45	text=52 lines=1
 82 -663 56 32	text= bpm lines=1
@@ -121,7 +121,7 @@
 32 970 338 68	text=Dein Bestwert liegt oberhalb des typischen Bereichs. lines=2
 32 1040 338 61	text=Typischer Bereich: 34 bis 42 mL/(kg·min) lines=2
 32 1103 190 29	text=Beispielnorm 2021 lines=1
-119 74 163 20	text=Persönliche Rekorde lines=1
+97 71 207 27	text=Persönliche Rekorde lines=1
 # germanLight
 16 -309 370 280	role=other label=Persönlicher Rekord Ruhepuls: 52 bpm, erreicht am 27. November 2026 heading=True
 16 -13 370 32	role=other label=Zeitraum

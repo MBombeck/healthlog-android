@@ -664,7 +664,6 @@
     <string name="t_healthlog_2e40">HealthLog</string>
     <string name="t_healthlog_can_add_findings_and_a_coach_p_c37f">HealthLog 可以提供分析结论和教练。请选择方式：使用你自己的密钥连接在线服务商，或完全不用。你随时可以在设置中更改。</string>
     <string name="t_healthlog_can_remind_you_of_your_medicat_3c1e">HealthLog 可以提醒你用药。你随时可以在设置中更改。</string>
-    <string name="t_healthlog_can_t_read_your_apple_health_d_1069">HealthLog 无法读取你在 Health Connect 中的数据。轻点以连接。</string>
     <string name="t_healthlog_reads_values_from_apple_health_8a2e">HealthLog 从 Health Connect 读取数值。每种数据类型都由你决定。</string>
     <string name="t_healthlog_sends_excerpts_of_your_health_8e0a">HealthLog 使用你提供的 API 密钥，把你的健康数据摘录（近期测量、用药、睡眠与心情）直接发送到 %1$s，以生成个人洞察。</string>
     <string name="t_healthlog_sends_excerpts_of_your_health_098f">HealthLog 会把你的健康数据摘录（近期测量、用药、睡眠与心情）发送到 %1$s 以生成个人洞察。</string>
@@ -1654,7 +1653,6 @@
     <string name="t_yoga_b49d">瑜伽</string>
     <string name="t_you_can_disable_transmission_at_any_time_f48e">你随时可以在“设置 &gt; 助手”中关闭传输。</string>
     <string name="t_you_can_remove_your_key_at_any_time_in_s_e1a4">你随时可以在“设置 &gt; 助手”中移除密钥。</string>
-    <string name="t_you_declined_apple_health_tap_to_allow_i_c1d0">你拒绝了 Health Connect。轻点以在设置中允许。</string>
     <string name="t_you_have_no_doses_scheduled_for_today_60e4">你今天没有排期的剂量。</string>
     <string name="t_you_have_turned_off_these_notifications_cf6c">你已关闭这些通知</string>
     <string name="t_you_need_to_be_signed_in_if_you_re_signe_1b3c">你需要已登录。若已退出，Siri 会先请你打开 HealthLog。</string>
@@ -4668,9 +4666,16 @@
     <string name="measurements_shorttypewristtemperature">腕部温度</string>
     <string name="measurements_typebodymassindex">身体质量指数</string>
     <string name="measurements_typeheartratevariability">心率变异性（SDNN）</string>
+    <string name="measurements_typepapahi">AHI（CPAP 设备）</string>
+    <string name="measurements_typepapleak">CPAP 漏气量</string>
+    <string name="measurements_typepappressure">CPAP 压力</string>
+    <string name="measurements_typepapusage">CPAP 使用时长</string>
+    <string name="measurements_typephoneunlocks">手机解锁次数</string>
     <string name="measurements_typerecoveryscoreoura">Oura 准备度</string>
     <string name="measurements_typerecoveryscorepolar">Polar 夜间恢复</string>
     <string name="measurements_typerecoveryscorewhoop">WHOOP 恢复</string>
+    <string name="measurements_typescreentime">屏幕使用时间</string>
+    <string name="measurements_typescreentimeevening">21:00 后的屏幕使用时间</string>
     <string name="measurements_typesleepqualityself">睡眠质量（自评）</string>
     <string name="measurements_typesleepscoregarmin">Garmin 睡眠评分</string>
     <string name="measurements_typesleepscoreoura">Oura 睡眠评分</string>
@@ -4852,6 +4857,7 @@
     <string name="med_inventory_editor_firstuse_clear_cta">标记为未开封</string>
     <string name="med_inventory_editor_firstuse_cta">标记为已开封</string>
     <string name="med_inventory_editor_lifecycle_label">使用情况</string>
+    <string name="med_inventory_editor_notusedup_cta">标记为未用完</string>
     <string name="med_inventory_editor_title_add">添加库存</string>
     <string name="med_inventory_editor_title_edit">修正库存</string>
     <string name="med_inventory_editor_type_label">包装</string>
@@ -4862,6 +4868,10 @@
     <string name="med_inventory_expiry_rule_firstuseclock">注射笔与安瓿在印刷有效期或开封后 30 天中较早的日期失效。</string>
     <string name="med_inventory_expiry_rule_printedonly">该包装只按印刷有效期失效。</string>
     <string name="med_inventory_item_doses">%1$s/%2$s 剂</string>
+    <string name="med_inventory_minimum_below">该补货了</string>
+    <string name="med_inventory_minimum_label">最低库存（剂）</string>
+    <string name="med_inventory_minimum_none">未设定最低库存</string>
+    <string name="med_inventory_minimum_title">最低库存</string>
     <string name="med_inventory_register_cta">添加</string>
     <plurals name="med_inventory_runway"><item quantity="other">还可用约 %1$s 天</item></plurals>
     <string name="med_inventory_section_header">库存</string>
@@ -4992,6 +5002,7 @@
     <string name="med_schedule_deliveryform_injection">注射</string>
     <string name="med_schedule_deliveryform_oral">口服</string>
     <string name="med_schedule_deliveryform_other">其他</string>
+    <string name="med_schedule_deliveryform_topical">外用于皮肤</string>
     <string name="med_schedule_dose_window">服药窗口 %1$s 至 %2$s</string>
     <string name="med_schedule_nextdose_label">下次服药：</string>
     <string name="med_schedule_row_fallbacklabel">日程 %1$s</string>
@@ -5141,6 +5152,8 @@
     <string name="medications_course_ended_badge">已结束</string>
     <string name="t_medications_course_upcoming_badge_20cb">开始于 %1$s</string>
     <string name="medications_deeplink_notfound_reason">它可能已被归档或删除。</string>
+    <string name="medications_dose_unit_applications_one">次涂抹</string>
+    <string name="medications_dose_unit_applications_other">次涂抹</string>
     <string name="medications_dose_unit_capsules_one">粒</string>
     <string name="medications_dose_unit_capsules_other">粒</string>
     <string name="medications_dose_unit_drops_one">滴</string>
@@ -6508,6 +6521,7 @@
     <string name="settings_about_support_copied">已复制。粘贴到你的支持请求里即可。</string>
     <string name="settings_about_support_copy">复制支持信息</string>
     <string name="settings_about_support_footer">复制应用和 Android 版本、服务器版本以及最近错误的 ID，用于支持请求。不含姓名、邮箱、服务器地址或健康数值。</string>
+    <string name="settings_account_managedprofiles">你照护的资料</string>
     <string name="settings_account_resetdata_rowsubtitle">账户与登录状态保留</string>
     <string name="settings_advanced_biometriclock_description">每次打开或返回应用时，都要求使用指纹、面容或手机密码。</string>
     <string name="settings_ai_reasoning_error">无法更改思考深度，请重试。</string>
@@ -6679,10 +6693,11 @@
     <string name="settings_dashboard_scorerowvisible">显示评分</string>
     <string name="settings_dashboard_todaycardvisible">显示顶部卡片</string>
     <string name="settings_date_format_auto">自动</string>
-    <string name="settings_date_format_dmy">日/月/年</string>
-    <string name="settings_date_format_mdy">月/日/年</string>
+    <string name="settings_date_format_dmy">DD.MM.YYYY</string>
+    <string name="settings_date_format_dmy_slash">DD/MM/YYYY</string>
+    <string name="settings_date_format_mdy">MM/DD/YYYY</string>
     <string name="settings_date_format_title">日期格式</string>
-    <string name="settings_date_format_ymd">年/月/日</string>
+    <string name="settings_date_format_ymd">YYYY-MM-DD</string>
     <string name="settings_diabetes_title">血糖目标</string>
     <string name="settings_diabetes_toggle_caption">使用更严格的 ADA 血糖目标。</string>
     <string name="settings_diabetes_toggle_label">我有糖尿病</string>
@@ -7812,6 +7827,8 @@
     <string name="vaccinations_site_right_thigh">右大腿</string>
     <string name="vaccinations_title">疫苗接种</string>
     <string name="vaccinations_unnamed">接种记录</string>
+    <string name="vaccinations_view_bydate">按日期</string>
+    <string name="vaccinations_view_byvaccine">按疫苗</string>
     <string name="visit_form_createtitle">记录一次就诊</string>
     <string name="visit_form_date">日期与时间</string>
     <string name="visit_form_edittitle">编辑就诊</string>

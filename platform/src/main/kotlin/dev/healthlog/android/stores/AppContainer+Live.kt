@@ -46,7 +46,7 @@ fun makeAppContainer(context: Context, bundle: Bundle): AppContainer {
         defaults = defaults,
         networkPathMonitor = AndroidNetworkPathMonitor(context),
         openOutboxStore = { OutboxStore.recoverOrDegradeStore(context, cipher) },
-        openCache = { SWRCache.makeWithRecovery(context) },
+        openCache = { SWRCache.makeWithRecovery(context, OutboxPayloadCipher(keychain, keyAccount = KeychainKey.storedAnswersKey)) },
         webAuthenticationDriver = browser,
         filesDirectory = SensitiveDataBackupExclusion.prepareDirectory(context),
         fileCipher = OutboxPayloadCipher(keychain, keyAccount = KeychainKey.localFilesKey),

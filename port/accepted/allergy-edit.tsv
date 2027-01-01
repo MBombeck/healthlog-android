@@ -61,7 +61,7 @@
 32 212 338 63	role=button label=Penicillin. Medikament. Allergie actionable=True actions=['Löschen', 'Bearbeiten']
 32 291 338 63	role=button label=Birkenpollen. Umwelt. Allergie actionable=True actions=['Löschen', 'Bearbeiten']
 32 370 338 96	role=button label=Kuhmilch. Lebensmittel. Allergie actionable=True actions=['Löschen', 'Bearbeiten']
-165 74 71 20	role=staticText label=Allergien heading=True
+156 71 89 27	role=staticText label=Allergien heading=True
 16 62 44 44	id=BackButton role=button label=Zurück actionable=True
 342 62 44 44	id=allergies.toolbar.add role=button label=Allergie hinzufügen actionable=True
 16 152 370 30	role=staticText label=Allergie heading=True
@@ -82,7 +82,7 @@
 32 879 338 35	role=textField label=Reaktion value=Ausschlag actionable=True
 16 951 370 30	role=staticText label=Notiz heading=True
 32 996 338 72	role=textField label=Notiz actionable=True
-140 90 121 20	role=staticText label=Allergie ändern heading=True
+124 87 153 27	role=staticText label=Allergie ändern heading=True
 16 78 44 44	id=hl.sheet.close role=button label=Abbrechen actionable=True
 342 78 44 44	id=hl.sheet.confirm role=button label=Speichern actionable=True
 32 142 208 32	text=Inaktive anzeigen lines=1
@@ -93,7 +93,7 @@
 32 370 112 32	text=Kuhmilch lines=1
 32 404 221 29	text=Allergie, Lebensmittel lines=1
 32 437 142 29	text=Abgeklungen lines=1
-165 74 71 20	text=Allergien lines=1
+156 71 89 27	text=Allergien lines=1
 16 152 370 30	text=Allergie lines=1
 32 202 338 35	text=Penicillin lines=1
 32 258 116 32	text=Kategorie lines=1
@@ -113,7 +113,7 @@
 16 951 370 30	text=Notiz lines=1
 32 996 338 72	lines=1
 32 1015 338 35	text=Notiz lines=1
-140 90 121 20	text=Allergie ändern lines=1
+124 87 153 27	text=Allergie ändern lines=1
 # germanLight
 32 144 338 28	id=allergies.list.showInactiveToggle role=switch label=Inaktive anzeigen value=1 actionable=True
 32 212 338 44	role=button label=Penicillin. Medikament. Allergie actionable=True actions=['Löschen', 'Bearbeiten']

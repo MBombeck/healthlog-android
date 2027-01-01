@@ -40,7 +40,7 @@
 32 977 338 95	role=staticText label=Wochenbericht, Montags, 08:00
 32 1044 61 28	role=switch label=Wochenbericht value=1 actionable=True
 16 1096 238 29	id=blocks.end role=staticText label=Ende der Bausteinseite
-153 74 95 20	role=staticText label=Listenzeilen heading=True
+141 71 120 27	role=staticText label=Listenzeilen heading=True
 16 62 44 44	id=BackButton role=button label=Zurück actionable=True
 16 136 370 64	text=Listenzeile: Datenzeilen ohne Pfeil, Menüzeile mit Pfeil lines=2
 32 254 338 104	text=Befund Hausarztpraxis Dr. Mustermann, Blutbild und Urin lines=3
@@ -59,7 +59,7 @@
 32 977 183 32	text=Wochenbericht lines=1
 32 1011 165 29	text=Montags, 08:00 lines=1
 16 1096 238 29	text=Ende der Bausteinseite lines=1
-153 74 95 20	text=Listenzeilen lines=1
+141 71 120 27	text=Listenzeilen lines=1
 # germanLight
 0 0 402 874	id=blocks.ready role=other
 16 136 370 15	role=staticText label=Listenzeile: Datenzeilen ohne Pfeil, Menüzeile mit Pfeil heading=True

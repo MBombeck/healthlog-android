@@ -570,6 +570,36 @@
       "nl": "Verwijdert alle menstruaties, dagregistraties, voorspellingen en eigen symptomen van je server. Gegevens in Health Connect blijven ongewijzigd. Dit kan niet ongedaan worden gemaakt.",
       "ru": "Удаляет с вашего сервера все менструации, записи по дням, прогнозы и пользовательские симптомы. Данные в Health Connect не затрагиваются. Отменить это нельзя.",
       "zh-Hans": "会从你的服务器删除所有经期、每日记录、预测和自定义症状。Health Connect 中的数据不受影响。此操作无法撤销。"
+    },
+    "settings.date_format.dmy": {
+      "ios": "Day/Month/Year",
+      "en": "DD.MM.YYYY",
+      "de": "TT.MM.JJJJ",
+      "es": "DD.MM.AAAA",
+      "ko": "DD.MM.YYYY",
+      "nl": "DD.MM.JJJJ",
+      "ru": "ДД.ММ.ГГГГ",
+      "zh-Hans": "DD.MM.YYYY"
+    },
+    "settings.date_format.mdy": {
+      "ios": "Month/Day/Year",
+      "en": "MM/DD/YYYY",
+      "de": "MM/TT/JJJJ",
+      "es": "MM/DD/AAAA",
+      "ko": "MM/DD/YYYY",
+      "nl": "MM/DD/JJJJ",
+      "ru": "ММ/ДД/ГГГГ",
+      "zh-Hans": "MM/DD/YYYY"
+    },
+    "settings.date_format.ymd": {
+      "ios": "Year/Month/Day",
+      "en": "YYYY-MM-DD",
+      "de": "JJJJ-MM-TT",
+      "es": "AAAA-MM-DD",
+      "ko": "YYYY-MM-DD",
+      "nl": "JJJJ-MM-DD",
+      "ru": "ГГГГ-ММ-ДД",
+      "zh-Hans": "YYYY-MM-DD"
     }
   },
   "corrected": {
@@ -578,6 +608,21 @@
       "ru": {
         "ios": "Показаны последние %lld измерений, более старые в этом диапазоне не отрисованы.",
         "text": "{Показано последнее|Показаны последние|Показаны последние} %lld {измерение|измерения|измерений}, более старые в этом диапазоне не отрисованы."
+      }
+    },
+    "clinicalSignals.labs.title": {
+      "why": "the card keeps its title on one line, and the end was cut off",
+      "de": {
+        "ios": "Was sich seit deinem letzten Befund geändert hat",
+        "text": "Änderungen seit dem letzten Befund"
+      },
+      "es": {
+        "ios": "Qué ha cambiado desde tu último análisis",
+        "text": "Cambios desde tu último análisis"
+      },
+      "nl": {
+        "ios": "Wat er is veranderd sinds je vorige labpanel",
+        "text": "Veranderd sinds je vorige labpanel"
       }
     },
     "documents.trash.truncated": {
@@ -1056,18 +1101,180 @@
       "nl": "Misschien is er al een token aangemaakt. Kijk in de lijst.",
       "ru": "Возможно, токен уже создан. Проверьте список.",
       "zh-Hans": "令牌可能已经创建，请查看列表。"
+    },
+    "measurements.typePapUsage": {
+      "en": "CPAP usage",
+      "de": "CPAP-Nutzung",
+      "es": "Uso de la CPAP",
+      "ko": "CPAP 사용 시간",
+      "nl": "CPAP-gebruik",
+      "ru": "Использование СИПАП",
+      "zh-Hans": "CPAP 使用时长"
+    },
+    "measurements.typePapAhi": {
+      "en": "AHI (CPAP device)",
+      "de": "AHI (CPAP-Gerät)",
+      "es": "IAH (equipo CPAP)",
+      "ko": "AHI (CPAP 기기)",
+      "nl": "AHI (CPAP-apparaat)",
+      "ru": "ИАГ (аппарат СИПАП)",
+      "zh-Hans": "AHI（CPAP 设备）"
+    },
+    "measurements.typePapLeak": {
+      "en": "CPAP leak",
+      "de": "CPAP-Leckage",
+      "es": "Fuga de la CPAP",
+      "ko": "CPAP 누출",
+      "nl": "CPAP-lekkage",
+      "ru": "Утечка СИПАП",
+      "zh-Hans": "CPAP 漏气量"
+    },
+    "measurements.typePapPressure": {
+      "en": "CPAP pressure",
+      "de": "CPAP-Druck",
+      "es": "Presión de la CPAP",
+      "ko": "CPAP 압력",
+      "nl": "CPAP-druk",
+      "ru": "Давление СИПАП",
+      "zh-Hans": "CPAP 压力"
+    },
+    "measurements.typeScreenTime": {
+      "en": "Screen time",
+      "de": "Bildschirmzeit",
+      "es": "Tiempo de pantalla",
+      "ko": "스크린 타임",
+      "nl": "Schermtijd",
+      "ru": "Экранное время",
+      "zh-Hans": "屏幕使用时间"
+    },
+    "measurements.typeScreenTimeEvening": {
+      "en": "Screen time after 21:00",
+      "de": "Bildschirmzeit nach 21 Uhr",
+      "es": "Tiempo de pantalla después de las 21:00",
+      "ko": "21시 이후 스크린 타임",
+      "nl": "Schermtijd na 21:00",
+      "ru": "Экранное время после 21:00",
+      "zh-Hans": "21:00 后的屏幕使用时间"
+    },
+    "measurements.typePhoneUnlocks": {
+      "en": "Phone unlocks",
+      "de": "Entsperrungen",
+      "es": "Desbloqueos del móvil",
+      "ko": "휴대폰 잠금 해제",
+      "nl": "Telefoon ontgrendeld",
+      "ru": "Разблокировки телефона",
+      "zh-Hans": "手机解锁次数"
+    },
+    "vaccinations.view.byVaccine": {
+      "en": "By vaccine",
+      "de": "Nach Impfstoff",
+      "es": "Por vacuna",
+      "ko": "백신별",
+      "nl": "Per vaccin",
+      "ru": "По вакцине",
+      "zh-Hans": "按疫苗"
+    },
+    "vaccinations.view.byDate": {
+      "en": "By date",
+      "de": "Nach Datum",
+      "es": "Por fecha",
+      "ko": "날짜별",
+      "nl": "Op datum",
+      "ru": "По дате",
+      "zh-Hans": "按日期"
+    },
+    "med.inventory.minimum.title": {
+      "en": "Minimum stock",
+      "de": "Mindestmenge",
+      "es": "Reserva mínima",
+      "ko": "최소 재고",
+      "nl": "Minimumvoorraad",
+      "ru": "Минимальный запас",
+      "zh-Hans": "最低库存"
+    },
+    "med.inventory.minimum.label": {
+      "en": "Minimum stock (doses)",
+      "de": "Mindestmenge (Dosen)",
+      "es": "Reserva mínima (dosis)",
+      "ko": "최소 재고 (회분)",
+      "nl": "Minimumvoorraad (doses)",
+      "ru": "Минимальный запас (дозы)",
+      "zh-Hans": "最低库存（剂）"
+    },
+    "med.inventory.minimum.none": {
+      "en": "No minimum stock set",
+      "de": "Keine Mindestmenge festgelegt",
+      "es": "Sin reserva mínima",
+      "ko": "최소 재고를 설정하지 않았어요",
+      "nl": "Geen minimumvoorraad ingesteld",
+      "ru": "Минимальный запас не задан",
+      "zh-Hans": "未设定最低库存"
+    },
+    "med.inventory.editor.notusedup.cta": {
+      "en": "Mark as not used up",
+      "de": "Als nicht aufgebraucht markieren",
+      "es": "Marcar como no agotado",
+      "ko": "남아 있음으로 표시",
+      "nl": "Markeer als niet op",
+      "ru": "Отметить как неизрасходованную",
+      "zh-Hans": "标记为未用完"
+    },
+    "med.inventory.minimum.below": {
+      "en": "Time to restock",
+      "de": "Zeit zum Nachfüllen",
+      "es": "Toca reponer",
+      "ko": "보충할 때예요",
+      "nl": "Tijd om aan te vullen",
+      "ru": "Пора пополнить запас",
+      "zh-Hans": "该补货了"
+    },
+    "med.schedule.deliveryForm.topical": {
+      "en": "On the skin",
+      "de": "Auf die Haut",
+      "es": "Sobre la piel",
+      "ko": "피부에 바름",
+      "nl": "Op de huid",
+      "ru": "На кожу",
+      "zh-Hans": "外用于皮肤"
+    },
+    "medications.dose.unit.applications.one": {
+      "en": "application",
+      "de": "Anwendung",
+      "es": "aplicación",
+      "ko": "회 도포",
+      "nl": "toepassing",
+      "ru": "нанес.",
+      "zh-Hans": "次涂抹"
+    },
+    "medications.dose.unit.applications.other": {
+      "en": "applications",
+      "de": "Anwendungen",
+      "es": "aplicaciones",
+      "ko": "회 도포",
+      "nl": "toepassingen",
+      "ru": "нанес.",
+      "zh-Hans": "次涂抹"
+    },
+    "settings.date_format.dmy_slash": {
+      "en": "DD/MM/YYYY",
+      "de": "TT/MM/JJJJ",
+      "es": "DD/MM/AAAA",
+      "ko": "DD/MM/YYYY",
+      "nl": "DD/MM/JJJJ",
+      "ru": "ДД/ММ/ГГГГ",
+      "zh-Hans": "DD/MM/YYYY"
+    },
+    "settings.account.managedProfiles": {
+      "en": "Managed profiles",
+      "de": "Betreute Profile",
+      "es": "Perfiles gestionados",
+      "ko": "돌보는 프로필",
+      "nl": "Beheerde profielen",
+      "ru": "Профили подопечных",
+      "zh-Hans": "你照护的资料"
     }
   },
   "leaving": {
-    "HealthLog can't read your Apple Health data. Tap to connect.": {
-      "en": "HealthLog can't read your data in Health Connect. Tap to connect.",
-      "de": "HealthLog kann deine Daten in Health Connect nicht abrufen. Tippe zum Verbinden.",
-      "es": "HealthLog no puede leer tus datos de Health Connect. Toca para conectar.",
-      "ko": "HealthLog가 Health Connect의 데이터를 읽을 수 없어요. 탭해서 연결해 주세요.",
-      "nl": "HealthLog kan je gegevens in Health Connect niet lezen. Tik om te verbinden.",
-      "ru": "HealthLog не может прочитать ваши данные в Health Connect. Коснитесь, чтобы подключить.",
-      "zh-Hans": "HealthLog 无法读取你在 Health Connect 中的数据。轻点以连接。"
-    },
     "Open settings": {
       "de": "Einstellungen öffnen",
       "en": "Open settings",
@@ -1085,15 +1292,6 @@
       "es": "Revocar",
       "ru": "Отозвать",
       "zh-Hans": "撤销"
-    },
-    "You declined Apple Health. Tap to allow it in iPhone Settings.": {
-      "en": "You declined Health Connect. Tap to allow it in Settings.",
-      "de": "Du hast Health Connect abgelehnt. Tippe, um es in den Einstellungen freizugeben.",
-      "es": "Rechazaste Health Connect. Toca para permitirlo en Ajustes.",
-      "ko": "Health Connect 접근을 거부했어요. 탭해서 설정에서 허용하세요.",
-      "nl": "Je hebt Health Connect geweigerd. Tik om het toe te staan in de instellingen.",
-      "ru": "Вы отклонили доступ к Health Connect. Коснитесь, чтобы разрешить его в настройках.",
-      "zh-Hans": "你拒绝了 Health Connect。轻点以在设置中允许。"
     },
     "Required": {
       "en": "Required",

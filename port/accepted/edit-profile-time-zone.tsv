@@ -185,7 +185,7 @@
 32 741 184 32	role=button label=Datumsformat value=Automatisch actionable=True
 32 805 338 69	id=editProfile.timeZoneRow role=button label=Zeitzone, Berlin actionable=True
 32 890 338 99	role=staticText label=Erinnerungen, Tagesgrenzen und Berichte folgen dieser Zeitzone.
-135 90 132 20	role=staticText label=Profil bearbeiten heading=True
+117 87 167 27	role=staticText label=Profil bearbeiten heading=True
 16 78 44 44	id=hl.sheet.close role=button label=Schließen actionable=True
 0 62 402 812	id=editProfile.timeZonePicker role=other
 70 149 304 35	role=textField label=Ort suchen actionable=True
@@ -197,7 +197,7 @@
 32 639 338 63	id=editProfile.timeZonePicker.row role=button label=Asmera, Ostafrikanische Zeit actionable=True
 32 718 338 63	id=editProfile.timeZonePicker.row role=button label=Bamako, Mittlere Greenwich-Zeit actionable=True
 32 797 338 95	id=editProfile.timeZonePicker.row role=button label=Bangui, Westafrikanische Normalzeit actionable=True
-166 90 69 20	role=staticText label=Zeitzone heading=True
+157 87 88 27	role=staticText label=Zeitzone heading=True
 16 78 44 44	id=BackButton role=button label=Zurück actionable=True
 16 -1241 370 30	text=Foto lines=1
 47 -1175 35 32	text=RE lines=1
@@ -226,8 +226,8 @@
 32 60 338 35	text=101575519 lines=1
 32 110 338 64	text=Steht auf dem Arztbericht und in den FHIR-Daten. lines=2
 16 199 370 30	text=Einheiten lines=1
-90 259 53 15	text=Metrisch lines=1
-262 259 47 15	text=Imperial lines=1
+81 256 71 20	text=Metrisch lines=1
+254 256 63 20	text=Imperial lines=1
 32 304 99 32	text=Gewicht lines=1
 32 341 30 32	text=kg lines=1
 32 389 116 32	text=Blutdruck lines=1
@@ -242,7 +242,7 @@
 32 805 104 32	text=Zeitzone lines=1
 32 842 71 32	text=Berlin lines=1
 32 890 338 99	text=Erinnerungen, Tagesgrenzen und Berichte folgen dieser Zeitzone. lines=3
-135 90 132 20	text=Profil bearbeiten lines=1
+117 87 167 27	text=Profil bearbeiten lines=1
 70 149 304 35	lines=1
 70 149 304 35	text=Ort suchen lines=1
 32 212 91 32	text=Abidjan lines=1
@@ -261,7 +261,7 @@
 32 752 245 29	text=Mittlere Greenwich-Zeit lines=1
 32 797 84 32	text=Bangui lines=1
 32 831 273 61	text=Westafrikanische Normalzeit lines=2
-166 90 69 20	text=Zeitzone lines=1
+157 87 88 27	text=Zeitzone lines=1
 # germanLight
 16 -548 370 15	role=staticText label=Foto heading=True
 108 -490 117 18	id=editProfile.avatarPicker role=button label=Foto hinzufügen actionable=True

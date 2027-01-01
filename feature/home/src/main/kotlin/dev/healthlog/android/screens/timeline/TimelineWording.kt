@@ -204,7 +204,7 @@ object TimelinePalette {
         MetricKind.waistCircumference, MetricKind.bodyWater,
         -> HLColor.wellnessVascularHue
         MetricKind.sleep, MetricKind.sleepScore, MetricKind.sleepPerformance, MetricKind.sleepEfficiency, MetricKind.sleepNeed, MetricKind.sleepDebt,
-        MetricKind.sleepConsistency,
+        MetricKind.sleepConsistency, MetricKind.papUsage, MetricKind.papAhi, MetricKind.papLeak, MetricKind.papPressure,
         -> HLColor.wellnessHrvBalanceHue
         MetricKind.steps, MetricKind.activeEnergy, MetricKind.dayStrain, MetricKind.strainScore, MetricKind.flightsClimbed, MetricKind.distanceWalkingRunning,
         MetricKind.glucose,

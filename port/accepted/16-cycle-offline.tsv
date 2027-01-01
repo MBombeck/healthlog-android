@@ -285,18 +285,18 @@
 276 2872 45 40	role=button label=Samstag, 28. Nov., fruchtbares Fenster actionable=True
 325 2872 45 40	role=button label=Sonntag, 29. Nov., fruchtbares Fenster, Basaltemperatur actionable=True
 32 2920 45 40	role=button label=Montag, 30. Nov., Heute, fruchtbares Fenster, Basaltemperatur actionable=True
-32 2980 338 238	role=staticText label=Periode, Periode (Prognose), Fruchtbar, Eisprung, Symptome, Geschlechtsverkehr, Weitere Einträge, Heute
-16 3258 370 35	role=staticText label=Phase × Vitalwerte heading=True
-32 3309 338 163	role=staticText label=Schlafdauer, Lutealphase 6,7 Std., Follikelphase 7,3 Std., 34 / 31 Tage, -0,6 Std.
-32 3488 338 163	role=staticText label=Ruhepuls, Lutealphase 63,0 bpm, Follikelphase 60,0 bpm, 30 / 29 Tage, +3,0 bpm
-16 3683 370 35	role=staticText label=Symptome nach Phase heading=True
-32 3742 132 32	role=staticText label=Krämpfe
-172 3745 198 29	role=staticText label=Menstruation: 75 %
-32 3778 338 10	role=other label=Verteilung über Zyklusphasen value=Menstruation: 6, Follikelphase: 0, Eisprung: 0, Lutealphase: 2
-16 3828 370 35	role=staticText label=Was gerade passiert heading=True
-32 3887 338 261	role=staticText label=Tag 12, Follikelphase
-32 4164 105 37	id=sources.cycle role=button label=Quellen und Methode actionable=True
-174 74 53 20	role=staticText label=Zyklus heading=True
+32 2980 338 270	role=staticText label=Periode, Periode (Prognose), Fruchtbar, Eisprung, Symptome, Geschlechtsverkehr, Weitere Einträge, Heute
+16 3290 370 35	role=staticText label=Phase × Vitalwerte heading=True
+32 3341 338 163	role=staticText label=Schlafdauer, Lutealphase 6,7 Std., Follikelphase 7,3 Std., 34 / 31 Tage, -0,6 Std.
+32 3520 338 163	role=staticText label=Ruhepuls, Lutealphase 63,0 bpm, Follikelphase 60,0 bpm, 30 / 29 Tage, +3,0 bpm
+16 3715 370 35	role=staticText label=Symptome nach Phase heading=True
+32 3774 132 32	role=staticText label=Krämpfe
+172 3777 198 29	role=staticText label=Menstruation: 75 %
+32 3810 338 10	role=other label=Verteilung über Zyklusphasen value=Menstruation: 6, Follikelphase: 0, Eisprung: 0, Lutealphase: 2
+16 3860 370 35	role=staticText label=Was gerade passiert heading=True
+32 3919 338 261	role=staticText label=Tag 12, Follikelphase
+32 4196 105 37	id=sources.cycle role=button label=Quellen und Methode actionable=True
+167 71 67 27	role=staticText label=Zyklus heading=True
 16 62 44 44	id=BackButton role=button label=Zurück actionable=True
 298 62 44 44	id=cycle.info role=button label=Info zu Zyklus actionable=True
 342 62 44 44	id=cycle.home.advancedSettings role=button label=Einstellungen actionable=True
@@ -394,25 +394,25 @@
 241 2980 129 61	text=Periode (Prognose) lines=2
 68 3050 100 29	text=Fruchtbar lines=1
 241 3050 91 29	text=Eisprung lines=1
-68 3105 112 29	text=Symptome lines=1
-241 3089 129 61	text=Geschlechtsverkehr lines=2
-68 3157 129 61	text=Weitere Einträge lines=2
-241 3173 63 29	text=Heute lines=1
-16 3258 370 35	text=Phase × Vitalwerte lines=1
-32 3309 144 32	text=Schlafdauer lines=1
-32 3343 338 93	text=Lutealphase 6,7 Std., Follikelphase 7,3 Std., 34 / 31 Tage lines=3
-32 3440 108 32	text=-0,6 Std. lines=1
-32 3488 112 32	text=Ruhepuls lines=1
-32 3522 338 93	text=Lutealphase 63,0 bpm, Follikelphase 60,0 bpm, 30 / 29 Tage lines=3
-32 3619 120 32	text=+3,0 bpm lines=1
-16 3683 370 35	text=Symptome nach Phase lines=1
-32 3742 132 32	text=Krämpfe lines=1
-172 3745 198 29	text=Menstruation: 75 % lines=1
-16 3828 370 35	text=Was gerade passiert lines=1
-70 4027 222 29	text=Tag 12, Follikelphase lines=1
-32 4076 338 72	text=Die Energie kehrt zurück. Ein frischer Start. lines=2
-58 4168 79 29	text=Quellen lines=1
-174 74 53 20	text=Zyklus lines=1
+68 3121 112 29	text=Symptome lines=1
+241 3089 129 93	text=Geschlechtsverkehr lines=3
+68 3189 129 61	text=Weitere Einträge lines=2
+241 3205 63 29	text=Heute lines=1
+16 3290 370 35	text=Phase × Vitalwerte lines=1
+32 3341 144 32	text=Schlafdauer lines=1
+32 3375 338 93	text=Lutealphase 6,7 Std., Follikelphase 7,3 Std., 34 / 31 Tage lines=3
+32 3472 108 32	text=-0,6 Std. lines=1
+32 3520 112 32	text=Ruhepuls lines=1
+32 3554 338 93	text=Lutealphase 63,0 bpm, Follikelphase 60,0 bpm, 30 / 29 Tage lines=3
+32 3651 120 32	text=+3,0 bpm lines=1
+16 3715 370 35	text=Symptome nach Phase lines=1
+32 3774 132 32	text=Krämpfe lines=1
+172 3777 198 29	text=Menstruation: 75 % lines=1
+16 3860 370 35	text=Was gerade passiert lines=1
+70 4059 222 29	text=Tag 12, Follikelphase lines=1
+32 4108 338 72	text=Die Energie kehrt zurück. Ein frischer Start. lines=2
+58 4200 79 29	text=Quellen lines=1
+167 71 67 27	text=Zyklus lines=1
 # germanLight
 21 128 360 360	role=other label=Zyklus value=in 17 Tagen, Zyklustag 12
 16 496 370 14	id=cycle.home.verdictAsOf role=staticText label=Stand: heute, 10:40

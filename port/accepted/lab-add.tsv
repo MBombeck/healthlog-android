@@ -114,19 +114,19 @@
 70 1026 131 14	text=The sample date stays. lines=1
 160 90 82 20	text=Add result lines=1
 # germanLargestFont
-16 132 370 577	id=labs.clinicalSignals.changes role=other
-32 148 338 104	role=staticText label=Was sich seit deinem letzten Befund geändert hat heading=True
-32 260 64 64	id=labs.clinicalSignals.dismiss role=button label=Ausblenden actionable=True
-32 336 338 68	role=staticText label=Aktuell 18. Nov. 2026 vs. 28. Okt. 2026
-32 425 338 130	role=other label=LDL-Cholesterin. 131 mg/dl. ↑ +7, vorher 124. Über Bereich
-32 571 338 130	role=other label=TSH. 0,034 mIU/l. ↓ -0,005, vorher 0,039. Unter Bereich
-16 733 370 32	id=labs.screen.sortModeSwitch role=other
-16 733 370 32	role=other label=Laborwerte sortieren
-16 733 185 32	role=button label=Nach Typ actionable=True selected=True
-201 733 185 32	role=button label=Chronologisch actionable=True
-16 793 370 30	role=staticText label=Fettstoffwechsel heading=True
-32 839 338 130	id=labs.byType.item role=button label=LDL-Cholesterin, 131 mg/dl, Über Bereich, Über Bereich actionable=True
-155 74 91 20	role=staticText label=Laborwerte heading=True
+16 132 370 541	id=labs.clinicalSignals.changes role=other
+32 148 338 68	role=staticText label=Änderungen seit dem letzten Befund heading=True
+32 224 64 64	id=labs.clinicalSignals.dismiss role=button label=Ausblenden actionable=True
+32 300 338 68	role=staticText label=Aktuell 18. Nov. 2026 vs. 28. Okt. 2026
+32 389 338 130	role=other label=LDL-Cholesterin. 131 mg/dl. ↑ +7, vorher 124. Über Bereich
+32 535 338 130	role=other label=TSH. 0,034 mIU/l. ↓ -0,005, vorher 0,039. Unter Bereich
+16 697 370 32	id=labs.screen.sortModeSwitch role=other
+16 697 370 32	role=other label=Laborwerte sortieren
+16 697 185 32	role=button label=Nach Typ actionable=True selected=True
+201 697 185 32	role=button label=Chronologisch actionable=True
+16 757 370 30	role=staticText label=Fettstoffwechsel heading=True
+32 803 338 130	id=labs.byType.item role=button label=LDL-Cholesterin, 131 mg/dl, Über Bereich, Über Bereich actionable=True
+142 71 117 27	role=staticText label=Laborwerte heading=True
 16 62 44 44	id=BackButton role=button label=Zurück actionable=True
 298 62 44 44	id=labs.toolbar.more role=button label=Mehr actionable=True
 342 62 44 44	id=labs.toolbar.add role=button label=Wert hinzufügen actionable=True
@@ -154,27 +154,27 @@
 16 1006 370 30	role=staticText label=Notiz heading=True
 32 1051 338 72	id=labs.add.note role=textField label=Notiz (optional) actionable=True
 32 1156 338 114	id=labs.add.saveAndNext role=button label=Speichern & nächster Wert, Das Probendatum bleibt stehen. actionable=True
-155 90 91 20	role=staticText label=Neuer Wert heading=True
+143 87 116 27	role=staticText label=Neuer Wert heading=True
 16 78 44 44	id=hl.sheet.close role=button label=Abbrechen actionable=True
 342 78 44 44	id=hl.sheet.confirm role=button label=Hinzufügen actionable=True
-32 148 338 104	text=Was sich seit deinem letzten Befund geändert hat lines=3
-32 336 338 68	text=Aktuell 18. Nov. 2026 vs. 28. Okt. 2026 lines=2
-32 425 195 32	text=LDL-Cholesterin lines=1
-32 459 168 29	text=↑ +7, vorher 124 lines=1
-32 492 129 32	text=131 mg/dl lines=1
-58 526 139 29	text=Über Bereich lines=1
-32 571 52 32	text=TSH lines=1
-32 605 239 29	text=↓ -0,005, vorher 0,039 lines=1
-32 638 146 32	text=0,034 mIU/l lines=1
-58 672 147 29	text=Unter Bereich lines=1
-80 742 57 15	text=Nach Typ lines=1
-250 742 86 15	text=Chronologisch lines=1
-16 793 370 30	text=Fettstoffwechsel lines=1
-32 839 195 32	text=LDL-Cholesterin lines=1
-32 873 233 29	text=6 Werte, 18. Nov. 2026 lines=1
-32 906 129 32	text=131 mg/dl lines=1
-58 940 139 29	text=Über Bereich lines=1
-155 74 91 20	text=Laborwerte lines=1
+32 148 338 68	text=Änderungen seit dem letzten Befund lines=2
+32 300 338 68	text=Aktuell 18. Nov. 2026 vs. 28. Okt. 2026 lines=2
+32 389 195 32	text=LDL-Cholesterin lines=1
+32 423 168 29	text=↑ +7, vorher 124 lines=1
+32 456 129 32	text=131 mg/dl lines=1
+58 490 139 29	text=Über Bereich lines=1
+32 535 52 32	text=TSH lines=1
+32 569 239 29	text=↓ -0,005, vorher 0,039 lines=1
+32 602 146 32	text=0,034 mIU/l lines=1
+58 636 147 29	text=Unter Bereich lines=1
+71 703 76 20	text=Nach Typ lines=1
+236 703 114 20	text=Chronologisch lines=1
+16 757 370 30	text=Fettstoffwechsel lines=1
+32 803 195 32	text=LDL-Cholesterin lines=1
+32 837 233 29	text=6 Werte, 18. Nov. 2026 lines=1
+32 870 129 32	text=131 mg/dl lines=1
+58 904 139 29	text=Über Bereich lines=1
+142 71 117 27	text=Laborwerte lines=1
 16 54 370 30	text=Biomarker lines=1
 32 100 226 32	text=Katalog-Biomarker lines=1
 32 136 196 32	text=Keiner (Freitext) lines=1
@@ -191,8 +191,8 @@
 32 662 338 35	lines=1
 32 662 338 35	text=Referenz oben lines=1
 16 729 370 30	text=Messwert lines=1
-84 789 65 15	text=Numerisch lines=1
-258 789 56 15	text=Qualitativ lines=1
+73 787 87 20	text=Numerisch lines=1
+249 787 74 20	text=Qualitativ lines=1
 32 839 338 35	text=4,2 lines=1
 32 895 144 32	text=Erhoben am lines=1
 44 935 176 35	text=30. Nov. 2026 lines=1
@@ -202,10 +202,10 @@
 32 1070 338 35	text=Notiz (optional) lines=1
 32 1206 319 32	text=Speichern & nächster Wert lines=1
 32 1241 331 29	text=Das Probendatum bleibt stehen. lines=1
-155 90 91 20	text=Neuer Wert lines=1
+143 87 116 27	text=Neuer Wert lines=1
 # germanLight
 16 132 370 222	id=labs.clinicalSignals.changes role=other
-32 165 270 15	role=staticText label=Was sich seit deinem letzten Befund geändert hat heading=True
+32 163 270 18	role=staticText label=Änderungen seit dem letzten Befund heading=True
 326 148 44 44	id=labs.clinicalSignals.dismiss role=button label=Ausblenden actionable=True
 32 204 266 18	role=staticText label=Aktuell 18. Nov. 2026 vs. 28. Okt. 2026
 32 242 338 44	role=other label=LDL-Cholesterin. 131 mg/dl. ↑ +7, vorher 124. Über Bereich
@@ -254,7 +254,7 @@
 155 90 91 20	role=staticText label=Neuer Wert heading=True
 16 78 44 44	id=hl.sheet.close role=button label=Abbrechen actionable=True
 342 78 44 44	id=hl.sheet.confirm role=button label=Hinzufügen actionable=True
-32 165 270 15	text=Was sich seit deinem letzten Befund geändert hat lines=1
+32 163 270 18	text=Änderungen seit dem letzten Befund lines=1
 32 204 266 18	text=Aktuell 18. Nov. 2026 vs. 28. Okt. 2026 lines=1
 32 247 114 18	text=LDL-Cholesterin lines=1
 32 267 94 14	text=↑ +7, vorher 124 lines=1

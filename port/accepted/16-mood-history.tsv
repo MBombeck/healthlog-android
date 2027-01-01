@@ -378,7 +378,7 @@
 32 13773 338 146	role=staticText label=Super, vor 3 Monaten, Stress: gut, Garten actions=['Löschen', 'Bearbeiten']
 32 13935 338 146	role=staticText label=Gut, vor 3 Monaten, Stress: gut, schlecht geschlafen actions=['Löschen', 'Bearbeiten']
 32 14097 338 146	role=staticText label=Schlecht, vor 3 Monaten, Stress: gut, glücklich actions=['Löschen', 'Bearbeiten']
-172 74 58 20	role=staticText label=Verlauf heading=True
+165 71 72 27	role=staticText label=Verlauf heading=True
 16 62 44 44	id=BackButton role=button label=Zurück actionable=True
 16 136 370 30	text=Filter lines=1
 32 182 107 32	text=Zeitraum lines=1
@@ -561,7 +561,7 @@
 32 14020 338 61	text=vor 3 Monaten, Stress: gut, schlecht geschlafen lines=2
 32 14147 106 32	text=Schlecht lines=1
 32 14182 338 61	text=vor 3 Monaten, Stress: gut, glücklich lines=2
-172 74 58 20	text=Verlauf lines=1
+165 71 72 27	text=Verlauf lines=1
 # germanLight
 16 136 370 15	role=staticText label=Filter heading=True
 32 180 63 18	role=staticText label=Zeitraum

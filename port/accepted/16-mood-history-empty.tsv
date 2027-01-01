@@ -33,7 +33,7 @@
 125 443 106 29	role=staticText label=0 Einträge
 238 436 132 44	role=button label=Anwenden actionable=True
 106 597 190 35	role=staticText label=Keine Einträge heading=True
-172 74 58 20	role=staticText label=Verlauf heading=True
+165 71 72 27	role=staticText label=Verlauf heading=True
 16 62 44 44	id=BackButton role=button label=Zurück actionable=True
 16 136 370 30	text=Filter lines=1
 32 182 107 32	text=Zeitraum lines=1
@@ -45,7 +45,7 @@
 125 443 106 29	text=0 Einträge lines=1
 238 442 132 32	text=Anwenden lines=1
 106 597 190 35	text=Keine Einträge lines=1
-172 74 58 20	text=Verlauf lines=1
+165 71 72 27	text=Verlauf lines=1
 # germanLight
 16 136 370 15	role=staticText label=Filter heading=True
 32 180 63 18	role=staticText label=Zeitraum

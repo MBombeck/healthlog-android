@@ -72,7 +72,7 @@ unasked	*	/api/auth/me/timezone	transferred without a recorded flow; its method,
 unasked	*	/api/settings/account	transferred without a recorded flow; its method, query and body are still to be compared
 unasked	*	/api/settings/privacy-summary	transferred without a recorded flow; its method, query and body are still to be compared
 silent	app-lock*	Button lockOverlay.*	the capture shows the lock alone; AppLock in the root view takes both answers
-silent	health-connect-banner	Button healthkitConnectBanner.*	the capture shows the notice alone; the shell opens what it asks for
+silent	health-connect-banner	Button hl.compactAction.primary	the capture shows the notice alone; the shell opens what it asks for
 silent	health-sync-*	Button home.healthSync.*	the capture shows the notices alone; the shell opens what they ask for
 silent	about-me*	Button aboutMe.*	both rows leave to another area; about-me-doors counts that they do
 silent	seizure-type	Button seizures.types.row	the sheet it opens is open already
@@ -353,11 +353,13 @@ unseen	shell-shared-file	the rest of the screen	the file another app shared is t
 unseen	documents-upload-refused	the rest of the screen	the upload its steps wait for is over the second time; documents-upload touches the same controls
 unseen	measure-next	the rest of the screen	its steps save a reading, and the second save is refused by the store of the test; measure-bp touches the same controls
 unseen	dashboard-intakes-marked	the rest of the screen	the dose its steps take is settled the second time; dashboard-intakes touches the same controls
-unseen	dashboard-offline	the rest of the screen	its steps cut the connection, which is gone already the second time; dashboard touches the same controls
+unseen	dashboard-offline*	the rest of the screen	its steps cut the connection, which is gone already the second time; dashboard touches the same controls
+unseen	insights-link	the rest of the screen	the page a link asked for is opened once; insights-overview touches the same controls
 unseen	insights-coach-reengage	the rest of the screen	the card is dismissed for good by the first walk; insights-overview touches the same controls
 unseen	insights-coach-suggestion	the rest of the screen	the suggestion is answered by the first walk; insights-overview touches the same controls
 unseen	25a-meds-refused	the rest of the screen	the dose its steps take is refused once; 25a-meds-top touches the same controls
 unseen	25a-med-detail-refused	the rest of the screen	the server refuses the dose once; shown again, the page knows the dose is settled and offers no button to be refused
+unseen	vaccinations-menu	the rest of the screen	a menu lies over the page; VaccinationsCapture.dosesByDateFromTheMenu opens it and chooses, vaccinations-by-vaccine touches the page below it
 unasked	*	/api/integrations/fitbit-removal-notice/dismiss	transferred without a recorded flow; its method, query and body are still to be compared
 unasked	*	/api/documents/inbound/{id}/facts/{id}	transferred without a recorded flow; its method, query and body are still to be compared
 unasked	*	/api/documents/inbound/{id}/confirm	transferred without a recorded flow; its method, query and body are still to be compared
@@ -371,3 +373,4 @@ unasked	*	/api/settings/telegram/test	transferred without a recorded flow; its m
 unasked	*	/api/settings/webhook	transferred without a recorded flow; its method, query and body are still to be compared
 unasked	*	/api/settings/webhook/test	transferred without a recorded flow; its method, query and body are still to be compared
 unasked	*	/api/settings/global-services	transferred without a recorded flow; its method, query and body are still to be compared
+unseen	med-supply-used-up	the rest of the screen	the pack is put back by the walk and no longer used up the second time; MedicationSupplyFlowTest puts it back

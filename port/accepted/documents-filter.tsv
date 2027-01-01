@@ -69,30 +69,29 @@
 32 373 338 161	id=documents.list.row role=button label=Befund Knie, scan-d1.pdf, 12. Nov. 2026, 180 KB actionable=True actions=['Löschen', 'Teilen']
 32 551 338 241	id=documents.list.row role=button label=Bericht der Orthopädie mit Verlauf seit dem Frühjahr und Empfehlung zur Physiotherapie, scan-d4.pdf, 2. Okt. 2026, 180 KB actionable=True actions=['Löschen', 'Teilen']
 32 808 338 100	id=documents.list.row role=button label=scan-d6.pdf, 1. Mai 2024, 180 KB actionable=True actions=['Löschen', 'Teilen']
-16 854 370 44	id=documents.trash.link role=button label=Zuletzt gelöscht (2) actionable=True
-155 74 91 20	role=staticText label=Dokumente heading=True
+142 71 117 27	role=staticText label=Dokumente heading=True
 16 62 44 44	id=BackButton role=button label=Zurück actionable=True
 298 62 44 44	id=documents.toolbar.filter role=button label=Dokumente filtern actionable=True
 342 62 44 44	id=documents.toolbar.upload role=button label=Hochladen actionable=True
-146 120 250 51	id=documents.toolbar.select role=button label=Auswählen actionable=True
-162 183 36 30	role=staticText label=Art heading=True
-146 217 250 52	role=button label=Arztbericht actionable=True
-146 268 250 51	role=button label=Laborbefund actionable=True
-146 319 250 51	role=button label=Bildgebung actionable=True
-146 370 250 88	role=button label=Entlassungsbrief actionable=True
-146 458 250 51	role=button label=Rezept actionable=True
-146 509 250 88	role=button label=Krankschreibung actionable=True
-146 597 250 54	role=button label=Überweisung actionable=True
-146 652 250 53	role=button label=Impfung actionable=True
-146 705 250 51	role=button label=Versicherung actionable=True
-146 755 250 51	role=button label=Sonstiges actionable=True
-162 819 130 30	role=staticText label=Erkrankung heading=True
-146 853 250 88	role=button label=Alle Erkrankungen actionable=True selected=True
-146 941 250 88	role=button label=Kniebeschwerden actionable=True
-162 1042 51 30	role=staticText label=Jahr heading=True
-146 1075 250 51	role=button label=Alle Jahre actionable=True selected=True
-146 1126 250 51	role=button label=2026 actionable=True
-146 1177 250 51	role=button label=2024 actionable=True
+104 120 292 51	id=documents.toolbar.select role=button label=Auswählen actionable=True
+120 183 36 30	role=staticText label=Art heading=True
+104 217 292 52	role=button label=Arztbericht actionable=True
+104 268 292 51	role=button label=Laborbefund actionable=True
+104 319 292 51	role=button label=Bildgebung actionable=True
+104 370 292 51	role=button label=Entlassungsbrief actionable=True
+104 421 292 51	role=button label=Rezept actionable=True
+104 472 292 52	role=button label=Krankschreibung actionable=True
+104 524 292 54	role=button label=Überweisung actionable=True
+104 579 292 53	role=button label=Impfung actionable=True
+104 632 292 51	role=button label=Versicherung actionable=True
+104 682 292 51	role=button label=Sonstiges actionable=True
+120 746 130 30	role=staticText label=Erkrankung heading=True
+104 780 292 88	role=button label=Alle Erkrankungen actionable=True selected=True
+104 868 292 51	role=button label=Kniebeschwerden actionable=True
+120 931 51 30	role=staticText label=Jahr heading=True
+104 965 292 51	role=button label=Alle Jahre actionable=True selected=True
+104 1015 292 51	role=button label=2026 actionable=True
+104 1066 292 51	role=button label=2024 actionable=True
 70 133 304 35	lines=1
 70 133 304 35	text=Suchen lines=1
 32 262 152 32	text=Laborbericht lines=1
@@ -103,26 +102,26 @@
 32 731 338 61	text=scan-d4.pdf, 2. Okt. 2026, 180 KB lines=2
 32 845 146 32	text=scan-d6.pdf lines=1
 32 879 203 29	text=1. Mai 2024, 180 KB lines=1
-155 74 91 20	text=Dokumente lines=1
-198 128 137 35	text=Auswählen lines=1
-162 183 36 30	text=Art lines=1
-198 225 137 35	text=Arztbericht lines=1
-198 276 160 35	text=Laborbefund lines=1
-198 327 142 35	text=Bildgebung lines=1
-198 378 182 72	text=Entlassungsbrief lines=2
-198 466 86 35	text=Rezept lines=1
-198 517 182 72	text=Krankschreibung lines=2
-198 607 165 35	text=Überweisung lines=1
-198 661 104 35	text=Impfung lines=1
-198 713 164 35	text=Versicherung lines=1
-198 764 123 35	text=Sonstiges lines=1
-162 819 130 30	text=Erkrankung lines=1
-198 861 182 72	text=Alle Erkrankungen lines=2
-198 949 182 72	text=Kniebeschwerden lines=2
-162 1042 51 30	text=Jahr lines=1
-198 1083 124 35	text=Alle Jahre lines=1
-198 1134 66 35	text=2026 lines=1
-198 1185 67 35	text=2024 lines=1
+142 71 117 27	text=Dokumente lines=1
+156 128 137 35	text=Auswählen lines=1
+120 183 36 30	text=Art lines=1
+156 225 137 35	text=Arztbericht lines=1
+156 276 160 35	text=Laborbefund lines=1
+156 327 142 35	text=Bildgebung lines=1
+156 378 206 35	text=Entlassungsbrief lines=1
+156 429 86 35	text=Rezept lines=1
+156 481 211 35	text=Krankschreibung lines=1
+156 534 165 35	text=Überweisung lines=1
+156 588 104 35	text=Impfung lines=1
+156 640 164 35	text=Versicherung lines=1
+156 691 123 35	text=Sonstiges lines=1
+120 746 130 30	text=Erkrankung lines=1
+156 788 224 72	text=Alle Erkrankungen lines=2
+156 876 224 35	text=Kniebeschwerden lines=1
+120 931 51 30	text=Jahr lines=1
+156 973 124 35	text=Alle Jahre lines=1
+156 1023 66 35	text=2026 lines=1
+156 1074 67 35	text=2024 lines=1
 # germanLight
 0 0 402 874	id=documents.screen role=other
 0 0 402 874	id=documents.list role=other

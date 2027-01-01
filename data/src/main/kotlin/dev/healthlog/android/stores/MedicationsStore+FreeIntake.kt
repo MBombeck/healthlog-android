@@ -1,14 +1,15 @@
 package dev.healthlog.android.stores
 
+import dev.healthlog.android.models.Cadence
 import dev.healthlog.android.models.InjectionSite
 import dev.healthlog.android.models.IntakeSlotAttribution
 import dev.healthlog.android.models.IntakeStatus
 import dev.healthlog.android.models.Medication
+import dev.healthlog.android.models.TimeOfDay
 import dev.healthlog.android.repositories.IntakeAnsweredSlot
 import dev.healthlog.android.repositories.IntakeWriteRefusal
 import dev.healthlog.android.repositories.MedicationAlreadyTaken
 import dev.healthlog.android.repositories.logIntakeReturningSlot
-import dev.healthlog.android.repositories.waitingExtraTakes
 import dev.healthlog.android.stores.MedicationsStore.WriteOutcome
 import dev.healthlog.android.util.Calendar
 import dev.healthlog.android.util.HLClock
@@ -33,9 +34,12 @@ suspend fun MedicationsStore.logIntakeFree(
     val sessionLease = captureAuthenticatedSessionLease() ?: return WriteOutcome.Failed(HLError.Canceled)
     val pin = scheduledFor?.takeIf { forceSlotInstant == null && !extraDose }
         ?.let { pinBeforeTheWindow(medicationId, it, if (skipped) IntakeStatus.skipped else IntakeStatus.taken, takenAt) }
+    // The past slots of a rolling plan are its takes, so the server refuses a pin on the open one. By its name it takes the dose.
+    val isRolling = medications.firstOrNull { it.id == medicationId }?.schedule?.entries.orEmpty().any { it.cadence is Cadence.Rolling }
+    val named = forceSlotInstant?.takeIf { isRolling && it <= takenAt }
     return try {
         repo.logIntakeReturningSlot(
-            medicationId, scheduledFor.takeIf { pin == null }, takenAt, skipped, doseTaken, injectionSite, forceSlotInstant ?: pin, extraDose,
+            medicationId, named ?: scheduledFor.takeIf { pin == null }, takenAt, skipped, doseTaken, injectionSite, (forceSlotInstant ?: pin).takeIf { named == null }, extraDose,
         )
         sessionLease.requireCurrent()
         // It may belong to another day, so the lists are read again and not patched.
@@ -56,15 +60,8 @@ suspend fun MedicationsStore.logIntakeFree(
         // The lists still show the slot as open.
         if (already != null) readTodayAfterRefusal()
         if (!err.shouldPersistToOutbox) return WriteOutcome.Failed(err)
-        noteWaitingExtraTakes()
         WriteOutcome.Queued
     }
-}
-
-/** From the outbox itself, so an app that was closed meanwhile knows them too. One that was sent since still counts. */
-internal suspend fun MedicationsStore.noteWaitingExtraTakes() {
-    val waiting = repo.waitingExtraTakes()
-    contract.waitingExtraTakes = (contract.waitingExtraTakes + waiting).distinct()
 }
 
 /** The open slots of a day and of the hours beside it. Null when the server could not be asked: that says nothing about the day. */
@@ -74,11 +71,16 @@ suspend fun MedicationsStore.daySlots(medicationId: String, day: Instant): List<
     val ledger = tryOrNull { repo.doseHistory(medicationID = medicationId, from = from, to = to, withEarlierSlots = true) } ?: return null
     val medication = medications.firstOrNull { it.id == medicationId } ?: return IntakeSlotAttribution.openDaySlots(ledger.slotsToEnter)
     val (start, now) = calendar.startOfDay(day) to HLClock.now()
-    return IntakeSlotAttribution.openDaySlots(ledger.slotsToEnter) { row ->
+    val slots = IntakeSlotAttribution.openDaySlots(ledger.slotsToEnter) { row ->
         if (row.at >= start) return@openDaySlots null
         val known = (dayBefore?.rows.orEmpty() + todayIntakes).firstOrNull { it.isDose(of = medicationId, at = row.at) }
         IntakeSlotAttribution.eveningYieldsAfter(row, medication, profileTimeZone, now, missedAfter = known?.doseState?.missedAfter)
     }
+    val forDays = dosesOpenForDays(now).filter { it.medicationId == medicationId }.map {
+        val local = it.scheduledAt.atZone(profileTimeZone)
+        IntakeSlotAttribution.DaySlot(it.scheduledAt, TimeOfDay(local.hour, local.minute), yieldsAfter = it.doseState?.missedAfter, dose = it.slotDose, staysOpenForDays = true)
+    }
+    return slots.filter { slot -> forDays.none { it.instant == slot.instant } } + forDays
 }
 
 /** The same for the form, which has to tell "none" from "not known". Nobody waits for it longer than two seconds. */

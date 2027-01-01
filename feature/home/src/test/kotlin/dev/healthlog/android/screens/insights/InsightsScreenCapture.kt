@@ -36,6 +36,9 @@ import java.util.concurrent.CountDownLatch
 import java.util.concurrent.atomic.AtomicInteger
 import kotlinx.coroutines.runBlocking
 
+/** It comes with a read of its own, half a second after the page. */
+private const val LAST_PILL = "insights.tabStrip.pill.medications"
+
 /** The insights in their states. Without an AI no text of a model stands anywhere; the briefing has an account with one. */
 class InsightsScreenCapture(variant: CaptureVariant) : HomeCapture(variant) {
     private fun page(name: String, world: HomeWorld = insightsWorld(), before: ComposeContentTestRule.(HomeWorld) -> Unit = {}) =
@@ -43,8 +46,7 @@ class InsightsScreenCapture(variant: CaptureVariant) : HomeCapture(variant) {
             if (shown.mode != HomeWorld.Mode.silent) {
                 val area = shown.container.overview
                 waitFor { area.derivedInsightsStore.let { !it.isLoading } && area.clinicalSignalsStore.hasSettledOnce && !area.dashboardStore.isLoading && !area.correlationsDiscoveryStore.isLoading }
-                // The last pill comes with a read of its own, a moment after the page.
-                if (shown.mode != HomeWorld.Mode.empty && shown.mode != HomeWorld.Mode.broken) waitForTag("insights.tabStrip.pill.medications")
+                if (shown.mode != HomeWorld.Mode.empty && shown.mode != HomeWorld.Mode.broken) waitForTag(LAST_PILL)
                 settle()
             }
             before(shown)
@@ -239,6 +241,7 @@ class InsightsScreenCapture(variant: CaptureVariant) : HomeCapture(variant) {
         }
         screen("insights-overview-preparing", world, content = { InsightsStack(it.container) }) {
             waitForTag("insights.overview.derived.preparing")
+            waitForTag(LAST_PILL)
             settle()
         }
     }

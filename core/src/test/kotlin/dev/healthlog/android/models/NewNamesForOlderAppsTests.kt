@@ -11,7 +11,7 @@ import org.junit.Test
 
 /** The names of server 1.51: declared in one place, never shown raw. What a page does with them is tested with the page. */
 class NewNamesForOlderAppsTests {
-    private val names = listOf("insights.readiness-night-parts", "nutrients.meal-codes")
+    private val names = listOf("insights.readiness-night-parts", "nutrients.meal-codes", "medication.topical", "sleep.pap-nights", "health-connect.screen-time")
     private val keys = ServerFeatureKeys.joined(names)
 
     @Test
@@ -19,9 +19,8 @@ class NewNamesForOlderAppsTests {
         assertNull(DeclaredNewNames.readValue(null))
         assertNull(DeclaredNewNames.readValue("daily.asks"))
         val named = DeclaredNewNames.readValue(keys)!!.split(',')
-        assertEquals(names, named.takeLast(2))
+        assertEquals(names, named.takeLast(names.size))
         assertFalse("sleep_rating" in named || "bp_week_offer" in named)
-        assertFalse(ServerFeatureKey.entries.any { it.rawValue == "health-connect.screen-time" })
         val one = DeclaredNewNames.readValue("nutrients.meal-codes")!!
         assertTrue(one.endsWith(",nutrients.meal-codes") && "readiness" !in one)
     }
@@ -50,6 +49,7 @@ class NewNamesForOlderAppsTests {
         assertEquals("Skin load", ServerName.shown(own = "", label = "Skin load"))
         assertNull(ServerName.kind("SOME_FUTURE_NAME"))
         assertEquals(MetricKind.restingHeartRate, ServerName.kind("RESTING_HEART_RATE"))
+        for (type in listOf("PAP_USAGE", "PAP_AHI", "PAP_LEAK", "PAP_PRESSURE", "SCREEN_TIME", "SCREEN_TIME_EVENING", "PHONE_UNLOCKS")) assertEquals(type, ServerName.kind(type)?.availabilitySummaryKey)
     }
 
     @Test

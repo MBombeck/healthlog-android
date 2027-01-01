@@ -20,14 +20,14 @@
 32 323 338 72	role=staticText label=Neue Schreibweisen dieses Markers: LDL direkt
 32 412 338 72	role=staticText label=Der Marker hat das Panel „Hausarzt“ übernommen.
 32 500 338 83	id=labs.merge.done.close role=button label=Fertig actionable=True
-89 90 224 20	role=staticText label=Biomarker zusammenführen heading=True
+71 88 260 25	role=staticText label=Biomarker zusammenführen heading=True
 16 78 44 44	id=hl.sheet.close role=button label=Schließen actionable=True
 16 152 370 30	text=Zusammengelegt lines=1
 32 197 338 110	text=3 Messungen sind hierher gewandert, davon 0 umgerechnet. lines=3
 32 323 338 72	text=Neue Schreibweisen dieses Markers: LDL direkt lines=2
 32 412 338 72	text=Der Marker hat das Panel „Hausarzt“ übernommen. lines=2
 32 551 70 32	text=Fertig lines=1
-89 90 224 20	text=Biomarker zusammenführen lines=1
+71 88 260 25	text=Biomarker zusammenführen lines=1
 # germanLight
 16 144 370 271	id=labs.merge.done role=other
 16 152 370 15	role=staticText label=Zusammengelegt heading=True

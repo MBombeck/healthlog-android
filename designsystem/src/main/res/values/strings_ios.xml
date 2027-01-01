@@ -664,7 +664,6 @@
     <string name="t_healthlog_2e40">HealthLog</string>
     <string name="t_healthlog_can_add_findings_and_a_coach_p_c37f">HealthLog can add findings and a coach. Pick how: online from your provider, with a key of your own, or not at all. You can change this anytime in Settings.</string>
     <string name="t_healthlog_can_remind_you_of_your_medicat_3c1e">HealthLog can remind you of your medications. You can change this in Settings at any time.</string>
-    <string name="t_healthlog_can_t_read_your_apple_health_d_1069">HealthLog can\'t read your data in Health Connect. Tap to connect.</string>
     <string name="t_healthlog_reads_values_from_apple_health_8a2e">HealthLog reads values from Health Connect. You stay in control per data type.</string>
     <string name="t_healthlog_sends_excerpts_of_your_health_8e0a">HealthLog sends excerpts of your health data (recent measurements, medications, sleep, and mood) directly to %1$s, using the API key you provided, to generate personal insights.</string>
     <string name="t_healthlog_sends_excerpts_of_your_health_098f">HealthLog sends excerpts of your health data (recent measurements, medications, sleep, and mood) to %1$s to generate personal insights.</string>
@@ -1654,7 +1653,6 @@
     <string name="t_yoga_b49d">Yoga</string>
     <string name="t_you_can_disable_transmission_at_any_time_f48e">You can disable transmission at any time in Settings &gt; Assistant.</string>
     <string name="t_you_can_remove_your_key_at_any_time_in_s_e1a4">You can remove your key at any time in Settings &gt; Assistant.</string>
-    <string name="t_you_declined_apple_health_tap_to_allow_i_c1d0">You declined Health Connect. Tap to allow it in Settings.</string>
     <string name="t_you_have_no_doses_scheduled_for_today_60e4">You have no doses scheduled for today.</string>
     <string name="t_you_have_turned_off_these_notifications_cf6c">You have turned off these notifications</string>
     <string name="t_you_need_to_be_signed_in_if_you_re_signe_1b3c">You need to be signed in. If you’re signed out, Siri will ask you to open HealthLog first.</string>
@@ -4668,9 +4666,16 @@
     <string name="measurements_shorttypewristtemperature">Wrist temperature</string>
     <string name="measurements_typebodymassindex">Body mass index</string>
     <string name="measurements_typeheartratevariability">Heart rate variability (SDNN)</string>
+    <string name="measurements_typepapahi">AHI (CPAP device)</string>
+    <string name="measurements_typepapleak">CPAP leak</string>
+    <string name="measurements_typepappressure">CPAP pressure</string>
+    <string name="measurements_typepapusage">CPAP usage</string>
+    <string name="measurements_typephoneunlocks">Phone unlocks</string>
     <string name="measurements_typerecoveryscoreoura">Oura Readiness</string>
     <string name="measurements_typerecoveryscorepolar">Polar Nightly Recharge</string>
     <string name="measurements_typerecoveryscorewhoop">WHOOP Recovery</string>
+    <string name="measurements_typescreentime">Screen time</string>
+    <string name="measurements_typescreentimeevening">Screen time after 21:00</string>
     <string name="measurements_typesleepqualityself">Sleep quality (own rating)</string>
     <string name="measurements_typesleepscoregarmin">Garmin sleep score</string>
     <string name="measurements_typesleepscoreoura">Oura sleep score</string>
@@ -4852,6 +4857,7 @@
     <string name="med_inventory_editor_firstuse_clear_cta">Mark as unopened</string>
     <string name="med_inventory_editor_firstuse_cta">Mark as opened</string>
     <string name="med_inventory_editor_lifecycle_label">Condition</string>
+    <string name="med_inventory_editor_notusedup_cta">Mark as not used up</string>
     <string name="med_inventory_editor_title_add">Add supply</string>
     <string name="med_inventory_editor_title_edit">Correct supply</string>
     <string name="med_inventory_editor_type_label">Container</string>
@@ -4862,6 +4868,10 @@
     <string name="med_inventory_expiry_rule_firstuseclock">Pens and ampoules expire on the printed date or 30 days after opening, whichever comes first.</string>
     <string name="med_inventory_expiry_rule_printedonly">This container expires on the printed date only.</string>
     <string name="med_inventory_item_doses">%1$s/%2$s doses</string>
+    <string name="med_inventory_minimum_below">Time to restock</string>
+    <string name="med_inventory_minimum_label">Minimum stock (doses)</string>
+    <string name="med_inventory_minimum_none">No minimum stock set</string>
+    <string name="med_inventory_minimum_title">Minimum stock</string>
     <string name="med_inventory_register_cta">Add</string>
     <plurals name="med_inventory_runway"><item quantity="one">Lasts ≈ %1$s more day</item><item quantity="other">Lasts ≈ %1$s more days</item></plurals>
     <string name="med_inventory_section_header">Supply</string>
@@ -4992,6 +5002,7 @@
     <string name="med_schedule_deliveryform_injection">Injection</string>
     <string name="med_schedule_deliveryform_oral">Oral</string>
     <string name="med_schedule_deliveryform_other">Other</string>
+    <string name="med_schedule_deliveryform_topical">On the skin</string>
     <string name="med_schedule_dose_window">Intake window %1$s to %2$s</string>
     <string name="med_schedule_nextdose_label">Next intake</string>
     <string name="med_schedule_row_fallbacklabel">Schedule %1$s</string>
@@ -5141,6 +5152,8 @@
     <string name="medications_course_ended_badge">Ended</string>
     <string name="t_medications_course_upcoming_badge_20cb">Starts on %1$s</string>
     <string name="medications_deeplink_notfound_reason">It may have been archived or deleted.</string>
+    <string name="medications_dose_unit_applications_one">application</string>
+    <string name="medications_dose_unit_applications_other">applications</string>
     <string name="medications_dose_unit_capsules_one">capsule</string>
     <string name="medications_dose_unit_capsules_other">capsules</string>
     <string name="medications_dose_unit_drops_one">drop</string>
@@ -6508,6 +6521,7 @@
     <string name="settings_about_support_copied">Copied. Paste it into your support request.</string>
     <string name="settings_about_support_copy">Copy support info</string>
     <string name="settings_about_support_footer">Copies app and Android version, the server version and the IDs of the last errors, for a support request. No name, email, server address or health values.</string>
+    <string name="settings_account_managedprofiles">Managed profiles</string>
     <string name="settings_account_resetdata_rowsubtitle">Your account and sign-in stay</string>
     <string name="settings_advanced_biometriclock_description">Asks for fingerprint, face or the code of the phone every time you open or return to the app.</string>
     <string name="settings_ai_reasoning_error">Couldn\'t change the thinking depth. Please try again.</string>
@@ -6679,10 +6693,11 @@
     <string name="settings_dashboard_scorerowvisible">Show the scores</string>
     <string name="settings_dashboard_todaycardvisible">Show the top card</string>
     <string name="settings_date_format_auto">Automatic</string>
-    <string name="settings_date_format_dmy">Day/Month/Year</string>
-    <string name="settings_date_format_mdy">Month/Day/Year</string>
+    <string name="settings_date_format_dmy">DD.MM.YYYY</string>
+    <string name="settings_date_format_dmy_slash">DD/MM/YYYY</string>
+    <string name="settings_date_format_mdy">MM/DD/YYYY</string>
     <string name="settings_date_format_title">Date format</string>
-    <string name="settings_date_format_ymd">Year/Month/Day</string>
+    <string name="settings_date_format_ymd">YYYY-MM-DD</string>
     <string name="settings_diabetes_title">Glucose targets</string>
     <string name="settings_diabetes_toggle_caption">Uses the tighter ADA glucose targets.</string>
     <string name="settings_diabetes_toggle_label">I have diabetes</string>
@@ -7812,6 +7827,8 @@
     <string name="vaccinations_site_right_thigh">Right thigh</string>
     <string name="vaccinations_title">Vaccinations</string>
     <string name="vaccinations_unnamed">Vaccination</string>
+    <string name="vaccinations_view_bydate">By date</string>
+    <string name="vaccinations_view_byvaccine">By vaccine</string>
     <string name="visit_form_createtitle">Record a visit</string>
     <string name="visit_form_date">Date and time</string>
     <string name="visit_form_edittitle">Edit visit</string>

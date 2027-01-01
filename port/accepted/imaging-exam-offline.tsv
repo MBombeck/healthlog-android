@@ -44,7 +44,7 @@
 16 682 370 231	id=imaging.detail.documents role=other
 32 690 338 100	role=button label=Befund Knie, 12. Nov. 2026 actionable=True
 32 805 338 100	role=button label=Serie 4, 12. Nov. 2026 actionable=True
-133 74 136 20	role=staticText label=MRT, Knie rechts heading=True
+115 71 172 27	role=staticText label=MRT, Knie rechts heading=True
 16 62 44 44	id=BackButton role=button label=Zurück actionable=True
 342 62 44 44	id=imaging.detail.menu role=button label=Mehr actionable=True
 32 144 80 32	text=Datum lines=1
@@ -61,7 +61,7 @@
 32 761 140 29	text=12. Nov. 2026 lines=1
 32 842 85 32	text=Serie 4 lines=1
 32 876 140 29	text=12. Nov. 2026 lines=1
-133 74 136 20	text=MRT, Knie rechts lines=1
+115 71 172 27	text=MRT, Knie rechts lines=1
 # germanLight
 0 0 402 874	id=imaging.detail role=other
 16 128 370 94	id=imaging.detail.facts role=other

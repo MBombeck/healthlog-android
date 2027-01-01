@@ -664,7 +664,6 @@
     <string name="t_healthlog_2e40">HealthLog</string>
     <string name="t_healthlog_can_add_findings_and_a_coach_p_c37f">HealthLog kan bevindingen en een coach toevoegen. Kies hoe: online via je provider, met een eigen sleutel of helemaal niet. Je kunt dit altijd wijzigen in Instellingen.</string>
     <string name="t_healthlog_can_remind_you_of_your_medicat_3c1e">HealthLog kan je aan je medicijnen herinneren. Je kunt dit altijd wijzigen in Instellingen.</string>
-    <string name="t_healthlog_can_t_read_your_apple_health_d_1069">HealthLog kan je gegevens in Health Connect niet lezen. Tik om te verbinden.</string>
     <string name="t_healthlog_reads_values_from_apple_health_8a2e">HealthLog leest waarden uit Health Connect. Je houdt per gegevenstype zelf de controle.</string>
     <string name="t_healthlog_sends_excerpts_of_your_health_8e0a">HealthLog stuurt fragmenten van je gezondheidsgegevens (recente metingen, medicijnen, slaap en stemming) met de API-sleutel die je hebt opgegeven rechtstreeks naar %1$s om persoonlijke inzichten te maken.</string>
     <string name="t_healthlog_sends_excerpts_of_your_health_098f">HealthLog stuurt fragmenten van je gezondheidsgegevens (recente metingen, medicijnen, slaap en stemming) naar %1$s om persoonlijke inzichten te maken.</string>
@@ -1654,7 +1653,6 @@
     <string name="t_yoga_b49d">Yoga</string>
     <string name="t_you_can_disable_transmission_at_any_time_f48e">Je kunt het verzenden altijd uitschakelen in Instellingen &gt; Assistent.</string>
     <string name="t_you_can_remove_your_key_at_any_time_in_s_e1a4">Je kunt je sleutel altijd verwijderen in Instellingen &gt; Assistent.</string>
-    <string name="t_you_declined_apple_health_tap_to_allow_i_c1d0">Je hebt Health Connect geweigerd. Tik om het toe te staan in de instellingen.</string>
     <string name="t_you_have_no_doses_scheduled_for_today_60e4">Je hebt vandaag geen doses gepland.</string>
     <string name="t_you_have_turned_off_these_notifications_cf6c">Je hebt deze meldingen uitgeschakeld</string>
     <string name="t_you_need_to_be_signed_in_if_you_re_signe_1b3c">Je moet ingelogd zijn. Als je bent uitgelogd, vraagt Siri je eerst HealthLog te openen.</string>
@@ -2101,7 +2099,7 @@
     <string name="clinicalsignals_labs_dismiss">Sluiten</string>
     <string name="clinicalsignals_labs_previous">eerder</string>
     <string name="clinicalsignals_labs_since">Laatste %1$s t.o.v. %2$s</string>
-    <string name="clinicalsignals_labs_title">Wat er is veranderd sinds je vorige labpanel</string>
+    <string name="clinicalsignals_labs_title">Veranderd sinds je vorige labpanel</string>
     <string name="t_cm_b503">cm</string>
     <string name="coach_aigeneratednote">Gegenereerd door AI, geen medisch advies. Antwoorden kunnen onjuist zijn.</string>
     <string name="coach_bubble_prefix">"Coach: "</string>
@@ -4668,9 +4666,16 @@
     <string name="measurements_shorttypewristtemperature">Polstemperatuur</string>
     <string name="measurements_typebodymassindex">Body-mass-index</string>
     <string name="measurements_typeheartratevariability">Hartslagvariabiliteit (SDNN)</string>
+    <string name="measurements_typepapahi">AHI (CPAP-apparaat)</string>
+    <string name="measurements_typepapleak">CPAP-lekkage</string>
+    <string name="measurements_typepappressure">CPAP-druk</string>
+    <string name="measurements_typepapusage">CPAP-gebruik</string>
+    <string name="measurements_typephoneunlocks">Telefoon ontgrendeld</string>
     <string name="measurements_typerecoveryscoreoura">Oura Readiness</string>
     <string name="measurements_typerecoveryscorepolar">Polar Nightly Recharge</string>
     <string name="measurements_typerecoveryscorewhoop">WHOOP Recovery</string>
+    <string name="measurements_typescreentime">Schermtijd</string>
+    <string name="measurements_typescreentimeevening">Schermtijd na 21:00</string>
     <string name="measurements_typesleepqualityself">Slaapkwaliteit (eigen beoordeling)</string>
     <string name="measurements_typesleepscoregarmin">Garmin-slaapscore</string>
     <string name="measurements_typesleepscoreoura">Oura-slaapscore</string>
@@ -4852,6 +4857,7 @@
     <string name="med_inventory_editor_firstuse_clear_cta">Markeer als ongeopend</string>
     <string name="med_inventory_editor_firstuse_cta">Markeer als geopend</string>
     <string name="med_inventory_editor_lifecycle_label">Toestand</string>
+    <string name="med_inventory_editor_notusedup_cta">Markeer als niet op</string>
     <string name="med_inventory_editor_title_add">Voorraad toevoegen</string>
     <string name="med_inventory_editor_title_edit">Voorraad corrigeren</string>
     <string name="med_inventory_editor_type_label">Verpakking</string>
@@ -4862,6 +4868,10 @@
     <string name="med_inventory_expiry_rule_firstuseclock">Pennen en ampullen vervallen op de gedrukte datum of 30 dagen na het openen, afhankelijk van wat het eerst komt.</string>
     <string name="med_inventory_expiry_rule_printedonly">Deze verpakking vervalt alleen op de gedrukte datum.</string>
     <string name="med_inventory_item_doses">%1$s/%2$s doses</string>
+    <string name="med_inventory_minimum_below">Tijd om aan te vullen</string>
+    <string name="med_inventory_minimum_label">Minimumvoorraad (doses)</string>
+    <string name="med_inventory_minimum_none">Geen minimumvoorraad ingesteld</string>
+    <string name="med_inventory_minimum_title">Minimumvoorraad</string>
     <string name="med_inventory_register_cta">Toevoegen</string>
     <plurals name="med_inventory_runway"><item quantity="one">Nog ≈ %1$s dag voorraad</item><item quantity="other">Nog ≈ %1$s dagen voorraad</item></plurals>
     <string name="med_inventory_section_header">Voorraad</string>
@@ -4992,6 +5002,7 @@
     <string name="med_schedule_deliveryform_injection">Injectie</string>
     <string name="med_schedule_deliveryform_oral">Oraal</string>
     <string name="med_schedule_deliveryform_other">Overig</string>
+    <string name="med_schedule_deliveryform_topical">Op de huid</string>
     <string name="med_schedule_dose_window">Innamevenster %1$s tot %2$s</string>
     <string name="med_schedule_nextdose_label">Volgende inname</string>
     <string name="med_schedule_row_fallbacklabel">Schema %1$s</string>
@@ -5141,6 +5152,8 @@
     <string name="medications_course_ended_badge">Beëindigd</string>
     <string name="t_medications_course_upcoming_badge_20cb">Begint op %1$s</string>
     <string name="medications_deeplink_notfound_reason">Het is misschien gearchiveerd of verwijderd.</string>
+    <string name="medications_dose_unit_applications_one">toepassing</string>
+    <string name="medications_dose_unit_applications_other">toepassingen</string>
     <string name="medications_dose_unit_capsules_one">capsule</string>
     <string name="medications_dose_unit_capsules_other">capsules</string>
     <string name="medications_dose_unit_drops_one">druppel</string>
@@ -6508,6 +6521,7 @@
     <string name="settings_about_support_copied">Gekopieerd. Plak het in je ondersteuningsverzoek.</string>
     <string name="settings_about_support_copy">Ondersteuningsinfo kopiëren</string>
     <string name="settings_about_support_footer">Kopieert de app- en Android-versie, de serverversie en de ID\'s van de laatste fouten, voor een ondersteuningsverzoek. Geen naam, e-mailadres, serveradres of gezondheidswaarden.</string>
+    <string name="settings_account_managedprofiles">Beheerde profielen</string>
     <string name="settings_account_resetdata_rowsubtitle">Je account en inloggen blijven</string>
     <string name="settings_advanced_biometriclock_description">Vraagt om vingerafdruk, gezicht of de code van de telefoon telkens als je de app opent of ernaar terugkeert.</string>
     <string name="settings_ai_reasoning_error">De denkdiepte kon niet worden gewijzigd. Probeer het opnieuw.</string>
@@ -6679,10 +6693,11 @@
     <string name="settings_dashboard_scorerowvisible">Scores tonen</string>
     <string name="settings_dashboard_todaycardvisible">Bovenste kaart tonen</string>
     <string name="settings_date_format_auto">Automatisch</string>
-    <string name="settings_date_format_dmy">Dag/maand/jaar</string>
-    <string name="settings_date_format_mdy">Maand/dag/jaar</string>
+    <string name="settings_date_format_dmy">DD.MM.JJJJ</string>
+    <string name="settings_date_format_dmy_slash">DD/MM/JJJJ</string>
+    <string name="settings_date_format_mdy">MM/DD/JJJJ</string>
     <string name="settings_date_format_title">Datumnotatie</string>
-    <string name="settings_date_format_ymd">Jaar/maand/dag</string>
+    <string name="settings_date_format_ymd">JJJJ-MM-DD</string>
     <string name="settings_diabetes_title">Glucosedoelen</string>
     <string name="settings_diabetes_toggle_caption">Gebruikt de strengere ADA-glucosedoelen.</string>
     <string name="settings_diabetes_toggle_label">Ik heb diabetes</string>
@@ -7812,6 +7827,8 @@
     <string name="vaccinations_site_right_thigh">Rechterdij</string>
     <string name="vaccinations_title">Vaccinaties</string>
     <string name="vaccinations_unnamed">Vaccinatie</string>
+    <string name="vaccinations_view_bydate">Op datum</string>
+    <string name="vaccinations_view_byvaccine">Per vaccin</string>
     <string name="visit_form_createtitle">Bezoek vastleggen</string>
     <string name="visit_form_date">Datum en tijd</string>
     <string name="visit_form_edittitle">Bezoek bewerken</string>

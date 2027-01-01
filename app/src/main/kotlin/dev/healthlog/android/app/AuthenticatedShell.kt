@@ -329,8 +329,8 @@ private fun Tabs(
 ) = TabView(
     tabs.map { tab ->
         val title = localizedString(tab.titleKey)
-        // "Log" says what it does.
-        Tab(title, tab.systemImage, tab.id, if (tab.isAction) localizedString("Add measurement") else title)
+        // Without a word on it the plus says what it does.
+        Tab(title, tab.systemImage, tab.id, if (tab.isAction) localizedString("Add measurement") else title, tab.isAction)
     },
     selection,
     onSelect = { shell.select(it, displayed = selection) },
@@ -637,7 +637,11 @@ private fun CoachHost(shell: AuthenticatedShellState, container: AppContainer) {
     LaunchedEffect(router.askCoachRequestCount) {
         if (router.consumeAskCoachRequest()) shell.coachLaunch = CoachLaunch.fromLink(open = shell.coachLaunch)
     }
-    Sheet(shell.coachLaunch, onDismiss = { shell.coachLaunch = null }) { launch ->
+    val closed = {
+        shell.coachLaunch = null
+        container.overview.coachConversationStore.pageClosed()
+    }
+    Sheet(shell.coachLaunch, onDismiss = closed) { launch ->
         AskCoachSheet(container, launch, openAssistantSettings = { router.openSettings(SettingsRoute.assistant) })
     }
 }

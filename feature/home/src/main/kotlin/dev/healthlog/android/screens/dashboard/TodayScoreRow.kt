@@ -347,12 +347,37 @@ fun TodayScoreFace(
     }
 }
 
-/** The place of the row while its two reads are on their way. */
+/** The place of the row while its two reads are on their way: three rings with their names, as high as the row that follows. */
 @Composable
-fun TodayScoreRowSkeleton(modifier: Modifier = Modifier) = HLCard(modifier = modifier.clearAndSetSemantics { testTag = "dashboard.scores.skeleton" }) {
-    Row(horizontalArrangement = Arrangement.spacedBy(HLSpace.sm)) {
-        repeat(3) { Box(Modifier.weight(1f), contentAlignment = Alignment.Center) { HLSkeleton(HLSkeleton.Shape.circle, width = TodayScoreRowLayout.sharedRingDiameter) } }
+fun TodayScoreRowSkeleton(modifier: Modifier = Modifier) = BoxWithConstraints(modifier.fillMaxWidth().clearAndSetSemantics { testTag = "dashboard.scores.skeleton" }) {
+    val diameter = TodayScoreRowLayout.ringDiameter(maxWidth - HLLayout.cardInset * 2, count = 3)
+    HLCard {
+        when (TodayScoreRowLayout.form(LocalDynamicTypeSize.current)) {
+            TodayScoreRowLayout.Form.row -> Row(horizontalArrangement = Arrangement.spacedBy(TodayScoreRowLayout.ringSpacing)) {
+                repeat(3) {
+                    Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(HLSpace.sm), horizontalAlignment = Alignment.CenterHorizontally) {
+                        HLSkeleton(HLSkeleton.Shape.circle, width = diameter)
+                        SkeletonName(HLTextRole.rowValue)
+                    }
+                }
+            }
+            TodayScoreRowLayout.Form.lines -> Column(verticalArrangement = Arrangement.spacedBy(HLLayout.cardGap)) {
+                repeat(3) {
+                    Row(horizontalArrangement = Arrangement.spacedBy(HLLayout.cardGap), verticalAlignment = Alignment.CenterVertically) {
+                        HLSkeleton(HLSkeleton.Shape.circle, width = TodayScoreRowLayout.besideRingDiameter)
+                        SkeletonName(HLTextRole.rowTitle)
+                    }
+                }
+            }
+        }
     }
+}
+
+/** A bar in the middle of a line of text, whose height it takes at every text size. */
+@Composable
+private fun SkeletonName(role: HLTextRole) = Box(contentAlignment = Alignment.Center) {
+    Text(" ", role)
+    HLSkeleton(HLSkeleton.Shape.capsule, width = 56.dp, height = 12.dp)
 }
 // inlined: content, face, ring, staleNote, shortLine: inside TodayScoreRow and TodayScoreFace
 // omitted: insights_scores_regionlabel: a group has no name of its own for TalkBack, every ring says its score

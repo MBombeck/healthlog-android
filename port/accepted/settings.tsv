@@ -59,7 +59,7 @@
 32 1886 338 114	id=settings.hub.modules role=button label=Module, Welche Funktionen aktiv sind actionable=True
 32 2016 338 114	id=settings.hub.advanced role=button label=Datenschutz & Sicherheit, Biometrische App-Sperre actionable=True
 32 2146 338 114	id=settings.hub.about role=button label=Über diese App, Version, Datenschutz, Doku actionable=True
-147 74 107 20	role=staticText label=Einstellungen heading=True
+132 71 137 27	role=staticText label=Einstellungen heading=True
 16 62 44 44	id=BackButton role=button label=Zurück actionable=True
 32 187 71 32	text=Konto lines=1
 32 221 160 29	text=Profil, Passkeys lines=1
@@ -89,7 +89,7 @@
 32 2101 262 29	text=Biometrische App-Sperre lines=1
 32 2196 184 32	text=Über diese App lines=1
 32 2231 285 29	text=Version, Datenschutz, Doku lines=1
-147 74 107 20	text=Einstellungen lines=1
+132 71 137 27	text=Einstellungen lines=1
 # germanLight
 32 136 338 44	id=settings.hub.account role=button label=Konto, Profil, Passkeys actionable=True
 32 196 338 44	id=settings.hub.notifications role=button label=Mitteilungen, Erinnerungen, Kanäle, Zustellung actionable=True

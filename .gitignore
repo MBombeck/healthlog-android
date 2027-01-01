@@ -11,3 +11,4 @@ captures/
 __pycache__/
 # The iOS source CI checks out for the port guards.
 .ios/
+.sync/

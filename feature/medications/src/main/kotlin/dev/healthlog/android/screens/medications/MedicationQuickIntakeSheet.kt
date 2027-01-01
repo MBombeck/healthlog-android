@@ -59,6 +59,7 @@ import dev.healthlog.android.stores.BatchIntakeOutcome
 import dev.healthlog.android.stores.InjectionSitePrefsStore
 import dev.healthlog.android.stores.MedicationsStore
 import dev.healthlog.android.stores.derivedTodayIntakes
+import dev.healthlog.android.stores.openDosesOverMidnight
 import dev.healthlog.android.stores.load
 import dev.healthlog.android.stores.logIntakeFree
 import dev.healthlog.android.stores.markAllDueQuick
@@ -95,10 +96,10 @@ fun MedicationQuickIntakeSheet(store: MedicationsStore, injectionPrefs: Injectio
             stack?.push(formTitle) { MedicationIntakeForm(store, presentation = MedicationIntakeForm.Presentation.pushed, onDone = handleOutcome) }
             Unit
         }
-        val options = MedicationQuickIntakeOptions.resolve(store.medications, store.derivedTodayIntakes, now = HLClock.now(), timeZone = store.profileTimeZone)
+        val options = MedicationQuickIntakeOptions.resolve(store.medications, store.openDosesOverMidnight() + store.derivedTodayIntakes, now = HLClock.now(), timeZone = store.profileTimeZone)
         LaunchedEffect(Unit) {
             if (!store.hasLoadedMedications) store.load()
-            val due = MedicationQuickIntakeOptions.resolve(store.medications, store.derivedTodayIntakes, now = HLClock.now(), timeZone = store.profileTimeZone).due
+            val due = MedicationQuickIntakeOptions.resolve(store.medications, store.openDosesOverMidnight() + store.derivedTodayIntakes, now = HLClock.now(), timeZone = store.profileTimeZone).due
             due.singleOrNull()?.let(openOption)
         }
         val empty = MedicationLoggingEmptyState.resolve(store.hasLoadedMedications, hasActiveMedications = store.medications.any { it.countsAsActive })
@@ -162,7 +163,7 @@ private fun Chooser(
                             HLRowButton({ onOpen(option) }, Modifier.testTag("meds.quick.chooser.row.${option.medication.id}")) {
                                 val doseText = option.intake.slotDose.or { option.medication.plannedDose(option.intake.scheduledAt, store.profileTimeZone) }.text
                                 HLRowLayout(
-                                    option.medication.name, subtitle = HLRowDetail.text(doseText, option.scheduledTimeString),
+                                    option.medication.name, subtitle = HLRowDetail.text(doseText, MedicationDetailDoseActions.slotLabel(option.intake, HLClock.now(), store.profileTimeZone)),
                                     leading = { HLSettingsIconChip("pills.fill", HLText.secondary) },
                                 )
                             }
@@ -284,7 +285,7 @@ fun MedicationQuickIntakeConfirm(
                         }
                     }
                     medication.note?.let { MedicationNoteLine(it) }
-                    HLFactGroup { HLFactRow(localizedString("meds.quick.confirm.scheduled"), option.scheduledTimeString) }
+                    HLFactGroup { HLFactRow(localizedString("meds.quick.confirm.scheduled"), MedicationDetailDoseActions.slotLabel(option.intake, HLClock.now(), store.profileTimeZone)) }
                 }
             }
             if (medication.injectionSiteCaptureEnabled) {

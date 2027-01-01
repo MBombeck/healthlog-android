@@ -69,3 +69,5 @@ internal suspend fun MedicationsStore.refreshAllCardComplianceSnapshotsThrottled
         if (active.any { it !in complianceCardSnapshots && it !in failedComplianceFetchIDs }) lastComplianceFanoutAt = null
     }
 }
+
+// inlined: startCardComplianceFanout: refreshAllCardComplianceSnapshotsThrottled, which the store starts as medicationsFanoutTask

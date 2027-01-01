@@ -1,0 +1,48 @@
+heard	What you wrote sounds as if you might hurt yourself or no longer want to live. I am a program and cannot be there for you the way a person can.
+talk	Please talk to someone now.
+danger	If you are in immediate danger, call 112 now.
+danger	If you are in immediate danger, call 119 now.
+danger	If you are in immediate danger, call 120 now.
+danger	If you are in immediate danger, call 192 now.
+danger	If you are in immediate danger, call 911 now.
+danger	If you are in immediate danger, call 999 now.
+title	People who can help
+line	TelefonSeelsorge (24/7, free, confidential)\n0800 111 0 111, 0800 111 0 222, telefonseelsorge.de
+line	Nummer gegen Kummer (for young people, Monday to Saturday, 2 pm to 8 pm)\n116 111
+line	Telefonseelsorge Österreich (24/7, free, confidential)\n142, telefonseelsorge.at
+line	Die Dargebotene Hand (24/7, confidential)\n143, 143.ch
+line	krisenchat (24/7 chat, young people)\nkrisenchat.de
+line	Find a helpline (worldwide directory)\nfindahelpline.com
+line	Emotional-support helpline (several European countries)\n116 123
+line	988 Suicide & Crisis Lifeline\n988
+line	Crisis Text Line\nText HOME to 741741
+line	CVV, Centro de Valorização da Vida (Brazil, by phone 24/7, free, confidential)\n188, cvv.org.br/chat
+line	SAMU medical emergency service (Brazil)\n192
+line	SNS 24 psychological counselling (Portugal, 24/7, choose option 4)\n808 24 24 24
+line	SOS Voz Amiga (Portugal, daily 3.30 pm to 12.30 am)\n213 544 545, sosvozamiga.org
+line	113 Zelfmoordpreventie (Netherlands, 24/7, free, anonymous, also by chat)\n113, 0800-0113, 113.nl
+line	Zelfmoordlijn 1813 (Belgium, 24/7, free, anonymous)\n1813, zelfmoord1813.be
+line	Suicide prevention line 109 (South Korea, 24/7, free)\n109
+line	3114, national suicide prevention number (France, 24/7, free)\n3114, 3114.fr
+line	Telefono Amico Italia (Italy, 24/7)\n02 2327 2327, telefonoamico.it
+line	Support line for adults in emotional crisis 116 123 (Poland, 24/7, free, anonymous)\n116 123
+line	Helpline for children and young people 116 111 (Poland, 24/7, free, anonymous)\n116 111, 116111.pl
+line	National psychological assistance hotline 12356 (mainland China, at least 18 hours a day, hours vary by province)\n12356
+reason	Daily limit reached. The budget refreshes at midnight in your time zone.
+reason	Provider temporarily rate-limited; retry in ~5 min.
+reason	The Coach could not reach an Insights provider just now. Please try again in a moment.
+reason	No internet connection. Try again once you're back online.
+reason	Your AI provider connection has expired. Reconnect it in Settings to keep the Coach running.
+reason	The Coach reads your logged health data and answers questions about it. HealthLog needs an AI provider for that. Connect your own key or a local model.
+reason	The model only reasoned and never wrote an answer. Try again, or choose a different model in your AI settings.
+reason	The AI provider did not answer in time, so the Coach has no reply. A slow local model may need a longer response timeout in your AI settings; a task bound to one provider tries no other.
+reason	The AI provider could not be reached, so the Coach has no reply. Check that it is running and reachable; a task bound to one provider tries no other.
+reason	The AI provider answered with nothing, so the Coach has no reply. Try again, or choose a different model in your AI settings.
+reason	The Coach needs your AI consent before it can answer. You can give it in Settings, AI.
+reason	The Coach is not available inside a record someone shared with you.
+reason	The Coach could not check its settings just now. Please try again in a moment.
+reason	AI is switched off on this server, so the Coach cannot answer.
+reason	The Coach is switched off. You can turn it back on in Settings, “X”.
+offer	If things are hard right now, you can reach someone here:\n\nFind a helpline (worldwide directory)\nfindahelpline.com\n\nEmotional-support helpline (several European countries)\n116 123\n\nIf you are in immediate danger, call 112 now.
+reason	The Coach is switched off. You can turn it back on in Settings, AI.
+reason	The Coach is switched off. You can turn it back on in Settings, Coach.

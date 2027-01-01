@@ -163,6 +163,21 @@ enum class MetricKind(override val rawValue: String) : RawRepresentable {
     /** The person's own rating of a night, 1 very poor to 5 very good. */
     sleepQualitySelf("sleepQualitySelf"),
 
+    /** What a sleep apnea device says of a night, one value each. A night without a row is unknown, never one without the mask. */
+    papUsage("papUsage"),
+
+    /** The index the device counts itself, events an hour. */
+    papAhi("papAhi"),
+    papLeak("papLeak"),
+    papPressure("papPressure"),
+
+    /** One value a day, from the Android phone of the person. */
+    screenTime("screenTime"),
+
+    /** After 21:00. */
+    screenTimeEvening("screenTimeEvening"),
+    phoneUnlocks("phoneUnlocks"),
+
     /** Only on the start page. No measurement, no row on the wire. */
     mood("mood"),
 
@@ -203,7 +218,7 @@ enum class MetricKind(override val rawValue: String) : RawRepresentable {
             lowHeartRateEvent, walkingSteadinessEvent, breathingDisturbanceEvent, audioExposureEvent, mood, bodyBattery,
             stressLevel, trainingReadiness, acuteTrainingLoad, stateOfMindValence, workoutEffortScore,
             estimatedWorkoutEffortScore, hypertensionEvent, lowCardioFitnessEvent, bleedingAfterMenopause, menopausalState,
-            nerveResponseScore, sleepQualitySelf, wheelchairPushes, unknown,
+            nerveResponseScore, sleepQualitySelf, phoneUnlocks, wheelchairPushes, unknown,
             -> ""
             hrv, hrvRMSSD, runningGroundContactTime -> "ms"
             vo2Max -> "mL/kg·min"
@@ -214,7 +229,7 @@ enum class MetricKind(override val rawValue: String) : RawRepresentable {
             audioExposureEnvironment, audioExposureHeadphone -> "dBA"
             activeEnergy, basalEnergy -> "kcal"
             timeInDaylight, sleepNeed, sleepDebt, exerciseMinutes, standMinutes, mindfulMinutes, moderateActivityMinutes,
-            vigorousActivityMinutes,
+            vigorousActivityMinutes, papUsage, screenTime, screenTimeEvening,
             -> "min"
             vascularAge -> "years"
             waistCircumference, runningVerticalOscillation -> "cm"
@@ -222,7 +237,9 @@ enum class MetricKind(override val rawValue: String) : RawRepresentable {
             bloodKetones -> "mmol/L"
             indoorCO2 -> "ppm"
             insulinDelivery -> localized("measurements.unit.insulinUnits")
-            peakExpiratoryFlow -> "L/min"
+            peakExpiratoryFlow, papLeak -> "L/min"
+            papAhi -> "/h"
+            papPressure -> "cmH2O"
             fev1, fvc -> "L"
             inhalerUsage -> localized("measurements.unit.puffs")
             runningPower -> "W"

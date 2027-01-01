@@ -12,14 +12,14 @@
 32 187 338 72	role=staticText label=Nährstoffe sind ausgeschaltet heading=True
 32 267 338 212	role=staticText label=Solange das Nährstoff-Modul aus ist, fragt HealthLog Health Connect nicht nach Vitaminen, Mineralstoffen, Wasser und Koffein.
 41 492 320 77	id=nutrients.optIn.enable role=button label=Nährstoffe einschalten actionable=True
-159 74 83 20	role=staticText label=Ernährung heading=True
+148 71 107 27	role=staticText label=Ernährung heading=True
 16 62 44 44	id=BackButton role=button label=Zurück actionable=True
 32 187 338 72	text=Nährstoffe sind ausgeschaltet lines=2
 32 267 338 212	text=Solange das Nährstoff-Modul aus ist, fragt HealthLog Health Connect nicht nach Vitaminen, Mineralstoffen, Wasser und Koffein. lines=6
 57 496 288 69	text=Nährstoffe einschalten
 131 496 139 35	text=Nährstoffe lines=1
 125 530 151 35	text=einschalten lines=1
-159 74 83 20	text=Ernährung lines=1
+148 71 107 27	text=Ernährung lines=1
 # germanLight
 82 187 237 20	role=staticText label=Nährstoffe sind ausgeschaltet heading=True
 32 215 338 58	role=staticText label=Solange das Nährstoff-Modul aus ist, fragt HealthLog Health Connect nicht nach Vitaminen, Mineralstoffen, Wasser und Koffein.

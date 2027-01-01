@@ -71,7 +71,7 @@
 32 301 338 103	id=vaccinations.list.row role=button label=Reiseimpfung, 20. Jan. 2026 actionable=True actions=['Löschen', 'Impfung bearbeiten']
 16 436 370 30	role=staticText label=2025 heading=True
 32 482 338 103	id=vaccinations.list.row role=button label=Grippe (Influenza), 2. Okt. 2025, Auffrischung actionable=True actions=['Löschen', 'Impfung bearbeiten']
-158 74 86 20	role=staticText label=Impfungen heading=True
+146 71 110 27	role=staticText label=Impfungen heading=True
 16 62 44 44	id=BackButton role=button label=Zurück actionable=True
 342 62 44 44	id=vaccinations.toolbar.add role=button label=Impfung erfassen actionable=True
 0 62 402 812	id=vaccinations.sheet role=other
@@ -96,7 +96,7 @@
 32 770 338 44	id=vaccinations.documents.pick role=button label=Dokumente wählen actionable=True
 32 830 338 44	id=vaccinations.documents.upload role=button label=Hochladen actionable=True
 16 898 370 44	id=vaccinations.advanced role=button label=Erweitert value=Eingeklappt actionable=True
-131 90 140 20	role=staticText label=Impfung erfassen heading=True
+112 87 178 27	role=staticText label=Impfung erfassen heading=True
 16 78 44 44	id=hl.sheet.close role=button label=Abbrechen actionable=True
 342 78 44 44	id=hl.sheet.confirm role=button label=Hinzufügen actionable=True
 16 136 370 30	text=2026 lines=1
@@ -107,7 +107,7 @@
 16 436 370 30	text=2025 lines=1
 32 522 213 32	text=Grippe (Influenza) lines=1
 32 557 270 29	text=2. Okt. 2025, Auffrischung lines=1
-158 74 86 20	text=Impfungen lines=1
+146 71 110 27	text=Impfungen lines=1
 32 -306 108 32	text=Impfstoff lines=1
 32 -270 338 32	text=FSME (Frühsommer-Meningoenzephalitis) lines=1
 32 -191 338 35	lines=1
@@ -129,7 +129,7 @@
 32 776 231 32	text=Dokumente wählen lines=1
 32 836 129 32	text=Hochladen lines=1
 129 904 112 32	text=Erweitert lines=1
-131 90 140 20	text=Impfung erfassen lines=1
+112 87 178 27	text=Impfung erfassen lines=1
 # germanLight
 0 0 402 874	id=vaccinations.screen role=other
 16 136 370 15	role=staticText label=2026 heading=True

@@ -41,7 +41,7 @@
 32 705 338 67	role=staticText label=Panel, Lipide
 32 776 338 67	role=staticText label=Quelle, Von dir eingetragen
 32 850 338 72	role=other label=Fehler: Notiz konnte nicht geladen werden.
-137 74 129 20	role=staticText label=LDL-Cholesterin heading=True
+118 71 165 27	role=staticText label=LDL-Cholesterin heading=True
 16 62 44 44	id=BackButton role=button label=Zurück actionable=True
 342 62 44 44	id=labs.detail.menu role=button label=Mehr actionable=True
 16 136 370 35	text=Messwert lines=1
@@ -61,7 +61,7 @@
 32 776 77 32	text=Quelle lines=1
 32 810 240 32	text=Von dir eingetragen lines=1
 76 850 294 72	text=Notiz konnte nicht geladen werden. lines=2
-137 74 129 20	text=LDL-Cholesterin lines=1
+118 71 165 27	text=LDL-Cholesterin lines=1
 # germanLight
 16 136 370 20	role=staticText label=Messwert heading=True
 16 164 370 132	role=other label=131 mg/dl, Über Bereich, 18. Nov. 2026, 8:15, Referenzbereich ≤ 116 mg/dl

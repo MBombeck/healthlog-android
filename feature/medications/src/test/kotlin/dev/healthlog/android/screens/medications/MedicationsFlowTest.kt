@@ -482,7 +482,7 @@ class MedicationsFlowTest {
         compose.onAllNodes(hasText("10:20", substring = true).or(hasText("11:20", substring = true))).onFirst().performScrollTo().performTouchInput { longClick() }
         compose.onAllNodesWithText(localized("Delete")).onFirst().performClick()
         compose.waitFor { writes().any { it.method == "DELETE" } }
-        assertEquals("/api/medications/lis/intake/h2", writes().first { it.method == "DELETE" }.path)
+        assertEquals("the row is read first, and goes only in the state that was read", "/api/medications/lis/intake/h2?expectedSyncVersion=3", writes().single { it.method == "DELETE" }.path)
         compose.waitFor { world.container.undoCoordinator.current != null }
     }
 
@@ -530,7 +530,7 @@ class MedicationsFlowTest {
     }
 
     /** So the module needs no test manifest. */
-    private class EmptyActivity : ExternalResource() {
+    internal class EmptyActivity : ExternalResource() {
         override fun before() {
             val application = ApplicationProvider.getApplicationContext<Application>()
             shadowOf(application.packageManager).addOrUpdateActivity(

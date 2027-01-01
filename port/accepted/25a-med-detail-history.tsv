@@ -160,7 +160,7 @@
 32 1537 121 32	role=staticText label=Verknüpft heading=True
 32 1590 338 101	id=related.row.medication role=button label=Medikament, Naproxen, 11. Mai 2026 actionable=True
 32 1707 338 101	id=related.row.encounter role=staticText label=Termin, Hausarzt, 3. Nov. 2026
-164 74 73 20	role=staticText label=Lisinopril heading=True
+155 71 91 27	role=staticText label=Lisinopril heading=True
 16 62 44 44	id=BackButton role=button label=Zurück actionable=True
 342 62 44 44	id=MedicationDetail.menu role=button label=Mehr actionable=True
 32 -1756 119 35	text=Lisinopril lines=1
@@ -233,7 +233,7 @@
 32 1662 128 29	text=11. Mai 2026 lines=1
 32 1745 107 32	text=Hausarzt lines=1
 32 1779 131 29	text=3. Nov. 2026 lines=1
-164 74 73 20	text=Lisinopril lines=1
+155 71 91 27	text=Lisinopril lines=1
 # germanLight
 88 -664 73 20	role=staticText label=Lisinopril
 88 -641 41 18	role=staticText label=10 mg

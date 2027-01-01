@@ -18,14 +18,14 @@
 32 245 338 48	id=connection.signIn role=button label=Polar verbinden actionable=True
 32 309 338 125	role=staticText label=HealthLog öffnet sich im Browser. Melde dich dort mit demselben Konto an wie hier und verbinde Polar.
 16 466 370 44	id=connection.advanced role=button label=Erweitert value=Eingeklappt actionable=True
-180 74 41 20	role=staticText label=Polar heading=True
+175 71 52 27	role=staticText label=Polar heading=True
 16 62 44 44	id=BackButton role=button label=Zurück actionable=True
 32 144 79 32	text=Status lines=1
 70 188 181 29	text=Nicht verbunden lines=1
 121 252 205 35	text=Polar verbinden lines=1
 32 309 338 125	text=HealthLog öffnet sich im Browser. Melde dich dort mit demselben Konto an wie hier und verbinde Polar. lines=4
 129 472 112 32	text=Erweitert lines=1
-180 74 41 20	text=Polar lines=1
+175 71 52 27	text=Polar lines=1
 # germanLight
 32 145 183 18	role=staticText label=Status heading=True
 239 144 131 22	role=other label=Nicht verbunden

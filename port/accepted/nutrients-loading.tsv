@@ -5,9 +5,9 @@
 166 74 70 20	text=Nutrition lines=1
 # germanLargestFont
 16 128 370 360	role=other label=Wird geladen
-159 74 83 20	role=staticText label=Ernährung heading=True
+148 71 107 27	role=staticText label=Ernährung heading=True
 16 62 44 44	id=BackButton role=button label=Zurück actionable=True
-159 74 83 20	text=Ernährung lines=1
+148 71 107 27	text=Ernährung lines=1
 # germanLight
 16 128 370 360	role=other label=Wird geladen
 159 74 83 20	role=staticText label=Ernährung heading=True

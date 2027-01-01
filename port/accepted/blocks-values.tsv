@@ -100,12 +100,12 @@
 32 1167 81 30	role=staticText label=Verlauf heading=True
 32 1205 338 68	role=staticText label=Noch keine Einnahmen erfasst.
 16 1313 370 30	role=staticText label=Etikett mit langem Wort heading=True
-32 1367 145 64	role=staticText label=Herzfrequenzvariabilität heading=True
-32 1435 83 35	role=staticText label=48 ms
+32 1367 145 99	role=staticText label=Herzfrequenzvariabilität heading=True
+32 1470 83 35	role=staticText label=48 ms
 225 1367 48 30	role=staticText label=Puls heading=True
 225 1400 100 35	role=staticText label=62 /min
-16 1502 238 29	id=blocks.end role=staticText label=Ende der Bausteinseite
-154 74 94 20	role=staticText label=Kennzahlen heading=True
+16 1536 238 29	id=blocks.end role=staticText label=Ende der Bausteinseite
+141 71 119 27	role=staticText label=Kennzahlen heading=True
 16 62 44 44	id=BackButton role=button label=Zurück actionable=True
 16 136 370 30	text=Therapietreue, Statistik lines=1
 32 190 278 32	text=30-Tage-Therapietreue lines=1
@@ -146,12 +146,12 @@
 32 1167 81 30	text=Verlauf lines=1
 32 1205 338 68	text=Noch keine Einnahmen erfasst. lines=2
 16 1313 370 30	text=Etikett mit langem Wort lines=1
-32 1367 145 64	text=Herzfrequenzvariabilität lines=2
-32 1435 83 35	text=48 ms lines=1
+32 1367 145 99	text=Herzfrequenzvariabilität lines=3
+32 1470 83 35	text=48 ms lines=1
 225 1367 48 30	text=Puls lines=1
 225 1400 100 35	text=62 /min lines=1
-16 1502 238 29	text=Ende der Bausteinseite lines=1
-154 74 94 20	text=Kennzahlen lines=1
+16 1536 238 29	text=Ende der Bausteinseite lines=1
+141 71 119 27	text=Kennzahlen lines=1
 # germanLight
 0 0 402 874	id=blocks.ready role=other
 16 136 370 15	role=staticText label=Therapietreue, Statistik heading=True

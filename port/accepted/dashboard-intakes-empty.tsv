@@ -11,11 +11,11 @@
 24 519 354 298	id=dashboard.intakesSheet.empty role=other
 40 581 322 72	role=staticText label=Heute keine Einnahmen geplant heading=True
 40 661 322 140	role=staticText label=Lege im Medikamente-Tab einen Eintrag an, um Erinnerungen hier zu sehen.
-122 465 158 20	role=staticText label=Nächste Einnahmen heading=True
+99 462 203 27	role=staticText label=Nächste Einnahmen heading=True
 24 453 44 44	id=hl.sheet.close role=button label=Schließen actionable=True
 40 581 322 72	text=Heute keine Einnahmen geplant lines=2
 40 661 322 140	text=Lege im Medikamente-Tab einen Eintrag an, um Erinnerungen hier zu sehen. lines=4
-122 465 158 20	text=Nächste Einnahmen lines=1
+99 462 203 27	text=Nächste Einnahmen lines=1
 # germanLight
 24 519 354 144	id=dashboard.intakesSheet.empty role=other
 77 581 249 20	role=staticText label=Heute keine Einnahmen geplant heading=True

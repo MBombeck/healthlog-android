@@ -75,7 +75,8 @@ object MedicationSupplyEditorSheet {
     /** A new container holds at least one unit, a correction may reach zero. */
     fun unitsRange(isEditing: Boolean): ClosedFloatingPointRange<Double> = (if (isEditing) 0.0 else 1.0)..medicationInventoryUnitsCap.toDouble()
 
-    fun canSave(units: Double?): Boolean = units != null
+    /** A pack nobody can count needs no number. */
+    fun canSave(units: Double?, isCounted: Boolean = true): Boolean = units != null || !isCounted
 
     /** Null when the write landed or waits for the connection; else the server's refusal, which stands in the sheet. */
     suspend fun writeOutcome(write: suspend () -> Unit): HLError? = try {
@@ -95,7 +96,7 @@ object MedicationSupplyEditorSheet {
      * changed at all.
      */
     fun correctionPatch(
-        units: Double,
+        units: Double?,
         initialUnits: Double?,
         hasExpiry: Boolean,
         expiry: Instant,
@@ -107,14 +108,14 @@ object MedicationSupplyEditorSheet {
             initialHasExpiry -> RecordPatchField.Clear
             else -> RecordPatchField.Unchanged
         }
-        val unitsField = units.takeIf { it != initialUnits }
+        val unitsField = units?.takeIf { it != initialUnits }
         if (expiryField is RecordPatchField.Unchanged && unitsField == null) return null
         return MedicationInventoryPatch(printedExpiry = expiryField, unitsRemaining = unitsField)
     }
 }
 
 /** The `@State` of the sheet, seeded from the container it corrects. */
-private class SupplyEditorState(val item: MedicationInventoryItemDTO?) {
+private class SupplyEditorState(val item: MedicationInventoryItemDTO?, val isCounted: Boolean) {
     private val initialType = item?.containerType ?: MedicationContainerType.other
     private val initialUnits = item?.unitsRemaining?.let(InventorySanity::validUnits)
     private val initialHasExpiry = item?.printedExpiry != null
@@ -154,7 +155,8 @@ private class SupplyEditorState(val item: MedicationInventoryItemDTO?) {
     }
 
     suspend fun commit(onRegister: suspend (MedicationInventoryCreate) -> HLError?, onUpdate: suspend (MedicationInventoryPatch) -> HLError?): Boolean {
-        val units = units ?: return false
+        if (!MedicationSupplyEditorSheet.canSave(units, isCounted)) return false
+        val units = units.takeIf { isCounted }
         if (!isEditing) {
             return run { onRegister(MedicationInventoryCreate(unitsTotal = units, containerType = containerType, printedExpiry = expiry.takeIf { hasExpiry })) }
         }
@@ -179,9 +181,9 @@ fun MedicationSupplyEditorSheet(
     onUpdate: suspend (MedicationInventoryPatch) -> HLError?,
     onDelete: suspend () -> HLError?,
 ) {
-    val state = remember { SupplyEditorState(item) }
+    val state = remember { SupplyEditorState(item, isCounted = !medication.isUnmeasured) }
     val haptics = LocalHapticFeedback.current
-    val canSave = MedicationSupplyEditorSheet.canSave(state.units) && !state.isBusy
+    val canSave = MedicationSupplyEditorSheet.canSave(state.units, state.isCounted) && !state.isBusy
     HLSheetScaffold(
         localizedString(if (state.isEditing) "med.inventory.editor.title.edit" else "med.inventory.editor.title.add"),
         size = HLSheetSize.Standard,
@@ -197,16 +199,18 @@ fun MedicationSupplyEditorSheet(
                 SummaryCard(medication)
                 state.writeError?.let { HLFormErrorText(it.userFacingDescription, Modifier.testTag("med.inventory.editor.error")) }
                 TypeCard(state)
-                HLCard {
-                    HLNumberField(
-                        localizedString(if (state.isEditing) "med.inventory.editor.units.remaining.label" else "med.inventory.editor.units.total.label"),
-                        state.units,
-                        { state.units = it },
-                        HLUnit.Plain,
-                        Modifier.testTag("med.inventory.editor.units"),
-                        range = MedicationSupplyEditorSheet.unitsRange(state.isEditing),
-                        fractionDigits = 0..2,
-                    )
+                if (state.isCounted) {
+                    HLCard {
+                        HLNumberField(
+                            localizedString(if (state.isEditing) "med.inventory.editor.units.remaining.label" else "med.inventory.editor.units.total.label"),
+                            state.units,
+                            { state.units = it },
+                            HLUnit.Plain,
+                            Modifier.testTag("med.inventory.editor.units"),
+                            range = MedicationSupplyEditorSheet.unitsRange(state.isEditing),
+                            fractionDigits = 0..2,
+                        )
+                    }
                 }
                 ExpiryCard(state)
                 if (state.isEditing) {
@@ -284,10 +288,18 @@ private fun LifecycleCard(state: SupplyEditorState, onUpdate: suspend (Medicatio
                 HLLinkButton.Alignment.leading, enabled = !state.isBusy,
             ) { update(MedicationInventoryPatch(markAsFirstUseAt = RecordPatchField.Clear)) }
         }
-        HLLinkButton(
-            localizedString("med.inventory.editor.usedup.cta"), Modifier.testTag("med.inventory.editor.usedup"), "checkmark.circle",
-            HLLinkButton.Alignment.leading, enabled = !state.isBusy,
-        ) { update(MedicationInventoryPatch(markAsUsedUp = true)) }
+        if (state.item != null && !state.isCounted && state.item.state == "USED_UP") {
+            // As on the web: how much is in it was never known, so it is a full one again. A counted one gets its number above.
+            HLLinkButton(
+                localizedString("med.inventory.editor.notusedup.cta"), Modifier.testTag("med.inventory.editor.notusedup"), "arrow.uturn.backward.circle",
+                HLLinkButton.Alignment.leading, enabled = !state.isBusy,
+            ) { update(MedicationInventoryPatch(unitsRemaining = state.item.unitsTotal ?: 1.0)) }
+        } else {
+            HLLinkButton(
+                localizedString("med.inventory.editor.usedup.cta"), Modifier.testTag("med.inventory.editor.usedup"), "checkmark.circle",
+                HLLinkButton.Alignment.leading, enabled = !state.isBusy,
+            ) { update(MedicationInventoryPatch(markAsUsedUp = true)) }
+        }
     }
 }
 

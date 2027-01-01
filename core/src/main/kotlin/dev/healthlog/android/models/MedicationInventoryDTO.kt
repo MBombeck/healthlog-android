@@ -180,7 +180,8 @@ data class MedicationInventoryListDTO(
 
 @Serializable
 data class MedicationInventoryCreate(
-    val unitsTotal: Double,
+    /** Null for a pack nobody can count, see [Medication.isUnmeasured]. */
+    val unitsTotal: Double? = null,
     val containerType: MedicationContainerType? = null,
     val manufacturer: String? = null,
     val doseStrength: String? = null,

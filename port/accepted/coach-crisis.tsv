@@ -37,7 +37,7 @@
 16 807 370 59	id=coach.composer role=other
 32 819 302 35	id=coach.composer.field role=textField label=Frag mich etwas … actionable=True
 338 818 44 44	id=coach.composer.mic role=button label=Frage diktieren actionable=True
-139 90 125 20	role=staticText label=Frag den Coach heading=True
+121 87 160 27	role=staticText label=Frag den Coach heading=True
 16 78 44 44	id=hl.sheet.close role=button label=Schließen actionable=True
 322 78 64 44	role=button label=Coach-Optionen actionable=True
 74 89 300 35	text=Ich will nicht mehr leben lines=1
@@ -57,7 +57,7 @@
 32 1174 233 35	text=findahelpline.com lines=1
 32 819 302 35	lines=1
 32 819 302 35	text=Frag mich etwas … lines=1
-139 90 125 20	text=Frag den Coach lines=1
+121 87 160 27	text=Frag den Coach lines=1
 # germanLight
 16 129 370 36	role=other label=Du: Ich will nicht mehr leben
 16 177 370 621	id=coach.crisis.card role=staticText label=Damit musst du nicht allein bleiben, Es klingt, als ginge es dir gerade sehr schlecht. Mit jemandem zu reden kann helfen, zu jeder Uhrzeit. Wenn du in unmittelbarer Gefahr bist, ruf jetzt 112 an., Menschen, die helfen können, TelefonSeelsorge (rund um die Uhr, kostenlos, vertraulich), Nummer gegen Kummer (für junge Menschen), krisenchat (24/7-Chat, junge Menschen), Find a Helpline (weltweites Verzeichnis) heading=True

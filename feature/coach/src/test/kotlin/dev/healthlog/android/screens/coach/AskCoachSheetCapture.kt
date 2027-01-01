@@ -85,6 +85,17 @@ class AskCoachSheetCapture(private val variant: CaptureVariant) : ScreenCapture(
         assertEquals("one question, one request", 1, world.asked.count { it == "POST /api/insights/chat" })
     }
 
+    /** A table wider than the bubble moves sideways, the words around it stay. */
+    @Test
+    fun answeredWithTable() {
+        val table = """**Last nights**\n| Night | Sleep | Resting pulse | Note |\n| --- | ---: | ---: | --- |\n| Mon | 7 h 10 min | 58 bpm | |\n| Tue | 6 h 5 min | 63 bpm | Late dinner and a warm bedroom |\nTuesday was the shortest."""
+        val world = world("POST /api/insights/chat" to turn("""{"type":"token","token":"$table"}""", DONE))
+        sheet("coach-table", world) {
+            ask(world)
+            settled(world)
+        }
+    }
+
     @Test
     fun trailRefused() {
         val world = world("POST /api/insights/chat" to turn("""{"type":"activity","activity":{"id":"a1","phase":"reading","status":"running","label":"Sleep"}}""", WORDS, DONE))

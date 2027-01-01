@@ -74,6 +74,8 @@ class DoseReminderStore(private val url: File) : LogoutClearable {
         val at: WireDate,
         /** Its notification stood in the shade when the phone last looked. */
         val stands: Boolean = false,
+        /** The phone was off, or its clock wrong, until its window was over. Nobody has heard of it. */
+        val missed: Boolean = false,
     )
 
     /** The file before this one. */

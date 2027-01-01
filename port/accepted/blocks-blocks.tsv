@@ -1,7 +1,7 @@
 # englishDark
 0 0 402 874	id=blocks.ready role=other
 16 136 370 15	role=staticText label=Schnellaktionen einer Objektkarte heading=True
-32 175 108 20	role=staticText label=Ramipril 5 mg
+32 175 116 20	role=staticText label=Lisinopril 5 mg
 32 208 165 44	role=button label=Taken actionable=True
 205 208 165 44	role=button label=Skipped actionable=True
 16 292 370 15	role=staticText label=F4 Textlink: unter der Karte, in der Karte, im Fließtext heading=True
@@ -17,7 +17,7 @@
 32 709 44 44	role=button label=Ask the coach actionable=True
 88 709 44 44	role=button label=Ask the coach actionable=True
 144 709 44 44	role=button label=Ask the coach actionable=True selected=True
-200 721 114 20	role=staticText label=Kopfschmerz
+200 721 114 20	role=staticText label=Puls
 326 709 44 44	role=button label=Remove actionable=True
 16 793 370 15	role=staticText label=Chipleiste mit Randblende heading=True
 16 817 91 32	role=button label=Übersicht actionable=True
@@ -30,7 +30,7 @@
 165 74 71 20	role=staticText label=Aktionen heading=True
 16 62 44 44	id=BackButton role=button label=Back actionable=True
 16 136 370 15	text=Schnellaktionen einer Objektkarte lines=1
-32 175 108 20	text=Ramipril 5 mg lines=1
+32 175 116 20	text=Lisinopril 5 mg lines=1
 107 221 41 18	text=Taken lines=1
 272 221 57 18	text=Skipped lines=1
 16 292 370 15	text=F4 Textlink: unter der Karte, in der Karte, im Fließtext lines=1
@@ -42,7 +42,7 @@
 16 519 370 15	text=Mehr laden: Link und Laden lines=1
 163 555 76 18	text=Load more lines=1
 16 670 370 15	text=F5 Symbolknopf lines=1
-200 721 114 20	text=Kopfschmerz lines=1
+200 721 114 20	text=Puls lines=1
 16 793 370 15	text=Chipleiste mit Randblende lines=1
 28 824 67 18	text=Übersicht lines=1
 127 824 30 18	text=Puls lines=1
@@ -55,7 +55,7 @@
 # germanLargestFont
 0 0 402 874	id=blocks.ready role=other
 16 136 370 64	role=staticText label=Schnellaktionen einer Objektkarte heading=True
-32 224 179 35	role=staticText label=Ramipril 5 mg
+32 224 191 35	role=staticText label=Lisinopril 5 mg
 32 271 338 44	role=button label=Genommen actionable=True
 32 323 338 44	role=button label=Übersprungen actionable=True
 16 407 370 64	role=staticText label=F4 Textlink: unter der Karte, in der Karte, im Fließtext heading=True
@@ -68,23 +68,23 @@
 16 822 370 44	id=hl.loadMore role=button label=Mehr laden actionable=True
 194 897 14 14	id=hl.loadMore role=other label=Wird geladen
 16 950 370 30	role=staticText label=F5 Symbolknopf heading=True
-32 1045 64 64	role=button label=Ask the coach actionable=True
-108 1045 64 64	role=button label=Ask the coach actionable=True
-184 1045 64 64	role=button label=Ask the coach actionable=True selected=True
-260 1003 54 148	role=staticText label=Kopfschmerz
-326 1055 44 44	role=button label=Remove actionable=True
-16 1191 370 30	role=staticText label=Chipleiste mit Randblende heading=True
-16 1229 136 40	role=button label=Übersicht actionable=True
-160 1229 73 40	role=button label=Puls actionable=True selected=True
-242 1229 136 40	role=button label=Blutdruck actionable=True
-16 1277 120 40	role=button label=Gewicht actionable=True
-144 1277 97 40	role=button label=Schlaf actionable=True
-249 1277 114 40	role=button label=Schritte actionable=True
-16 1333 238 29	id=blocks.end role=staticText label=Ende der Bausteinseite
-165 74 71 20	role=staticText label=Aktionen heading=True
+32 1003 64 64	role=button label=Ask the coach actionable=True
+108 1003 64 64	role=button label=Ask the coach actionable=True
+184 1003 64 64	role=button label=Ask the coach actionable=True selected=True
+260 1018 54 35	role=staticText label=Puls
+326 1013 44 44	role=button label=Remove actionable=True
+16 1107 370 30	role=staticText label=Chipleiste mit Randblende heading=True
+16 1145 136 40	role=button label=Übersicht actionable=True
+160 1145 73 40	role=button label=Puls actionable=True selected=True
+242 1145 136 40	role=button label=Blutdruck actionable=True
+16 1193 120 40	role=button label=Gewicht actionable=True
+144 1193 97 40	role=button label=Schlaf actionable=True
+249 1193 114 40	role=button label=Schritte actionable=True
+16 1250 238 29	id=blocks.end role=staticText label=Ende der Bausteinseite
+155 71 91 27	role=staticText label=Aktionen heading=True
 16 62 44 44	id=BackButton role=button label=Zurück actionable=True
 16 136 370 64	text=Schnellaktionen einer Objektkarte lines=2
-32 224 179 35	text=Ramipril 5 mg lines=1
+32 224 191 35	text=Lisinopril 5 mg lines=1
 153 277 136 32	text=Genommen
 153 277 136 32	text=Genommen lines=1
 136 329 167 32	text=Übersprungen
@@ -98,20 +98,20 @@
 16 784 370 30	text=Mehr laden: Link und Laden lines=1
 132 828 138 32	text=Mehr laden lines=1
 16 950 370 30	text=F5 Symbolknopf lines=1
-260 1003 54 148	text=Kopfschmerz lines=4
-16 1191 370 30	text=Chipleiste mit Randblende lines=1
-28 1233 112 32	text=Übersicht lines=1
-172 1233 49 32	text=Puls lines=1
-254 1233 112 32	text=Blutdruck lines=1
-28 1281 96 32	text=Gewicht lines=1
-156 1281 73 32	text=Schlaf lines=1
-261 1281 90 32	text=Schritte lines=1
-16 1333 238 29	text=Ende der Bausteinseite lines=1
-165 74 71 20	text=Aktionen lines=1
+260 1018 54 35	text=Puls lines=1
+16 1107 370 30	text=Chipleiste mit Randblende lines=1
+28 1149 112 32	text=Übersicht lines=1
+172 1149 49 32	text=Puls lines=1
+254 1149 112 32	text=Blutdruck lines=1
+28 1197 96 32	text=Gewicht lines=1
+156 1197 73 32	text=Schlaf lines=1
+261 1197 90 32	text=Schritte lines=1
+16 1250 238 29	text=Ende der Bausteinseite lines=1
+155 71 91 27	text=Aktionen lines=1
 # germanLight
 0 0 402 874	id=blocks.ready role=other
 16 136 370 15	role=staticText label=Schnellaktionen einer Objektkarte heading=True
-32 175 108 20	role=staticText label=Ramipril 5 mg
+32 175 116 20	role=staticText label=Lisinopril 5 mg
 32 208 165 44	role=button label=Genommen actionable=True
 205 208 165 44	role=button label=Übersprungen actionable=True
 16 292 370 15	role=staticText label=F4 Textlink: unter der Karte, in der Karte, im Fließtext heading=True
@@ -127,7 +127,7 @@
 32 709 44 44	role=button label=Ask the coach actionable=True
 88 709 44 44	role=button label=Ask the coach actionable=True
 144 709 44 44	role=button label=Ask the coach actionable=True selected=True
-200 721 114 20	role=staticText label=Kopfschmerz
+200 721 114 20	role=staticText label=Puls
 326 709 44 44	role=button label=Remove actionable=True
 16 793 370 15	role=staticText label=Chipleiste mit Randblende heading=True
 16 817 91 32	role=button label=Übersicht actionable=True
@@ -140,7 +140,7 @@
 165 74 71 20	role=staticText label=Aktionen heading=True
 16 62 44 44	id=BackButton role=button label=Zurück actionable=True
 16 136 370 15	text=Schnellaktionen einer Objektkarte lines=1
-32 175 108 20	text=Ramipril 5 mg lines=1
+32 175 116 20	text=Lisinopril 5 mg lines=1
 88 221 79 18	text=Genommen lines=1
 251 221 99 18	text=Übersprungen lines=1
 16 292 370 15	text=F4 Textlink: unter der Karte, in der Karte, im Fließtext lines=1
@@ -152,7 +152,7 @@
 16 519 370 15	text=Mehr laden: Link und Laden lines=1
 161 555 81 18	text=Mehr laden lines=1
 16 670 370 15	text=F5 Symbolknopf lines=1
-200 721 114 20	text=Kopfschmerz lines=1
+200 721 114 20	text=Puls lines=1
 16 793 370 15	text=Chipleiste mit Randblende lines=1
 28 824 67 18	text=Übersicht lines=1
 127 824 30 18	text=Puls lines=1
@@ -165,7 +165,7 @@
 # koreanLight
 0 0 402 874	id=blocks.ready role=other
 16 136 370 15	role=staticText label=Schnellaktionen einer Objektkarte heading=True
-32 175 108 20	role=staticText label=Ramipril 5 mg
+32 175 116 20	role=staticText label=Lisinopril 5 mg
 32 208 165 44	role=button label=복용함 actionable=True
 205 208 165 44	role=button label=건너뜀 actionable=True
 16 292 370 15	role=staticText label=F4 Textlink: unter der Karte, in der Karte, im Fließtext heading=True
@@ -181,7 +181,7 @@
 32 709 44 44	role=button label=Ask the coach actionable=True
 88 709 44 44	role=button label=Ask the coach actionable=True
 144 709 44 44	role=button label=Ask the coach actionable=True selected=True
-200 721 114 20	role=staticText label=Kopfschmerz
+200 721 114 20	role=staticText label=Puls
 326 709 44 44	role=button label=Remove actionable=True
 16 793 370 15	role=staticText label=Chipleiste mit Randblende heading=True
 16 817 91 32	role=button label=Übersicht actionable=True
@@ -194,7 +194,7 @@
 165 74 71 20	role=staticText label=Aktionen heading=True
 16 62 44 44	id=BackButton role=button label=뒤로 actionable=True
 16 136 370 15	text=Schnellaktionen einer Objektkarte lines=1
-32 175 108 20	text=Ramipril 5 mg lines=1
+32 175 116 20	text=Lisinopril 5 mg lines=1
 107 219 41 22	text=복용함 lines=1
 279 219 41 22	text=건너뜀 lines=1
 16 292 370 15	text=F4 Textlink: unter der Karte, in der Karte, im Fließtext lines=1
@@ -206,7 +206,7 @@
 16 519 370 15	text=Mehr laden: Link und Laden lines=1
 165 553 73 22	text=더 불러오기 lines=1
 16 670 370 15	text=F5 Symbolknopf lines=1
-200 721 114 20	text=Kopfschmerz lines=1
+200 721 114 20	text=Puls lines=1
 16 793 370 15	text=Chipleiste mit Randblende lines=1
 28 824 67 18	text=Übersicht lines=1
 127 824 30 18	text=Puls lines=1

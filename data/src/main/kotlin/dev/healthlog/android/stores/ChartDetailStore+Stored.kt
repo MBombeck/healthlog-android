@@ -133,7 +133,7 @@ fun ChartDetailStore.pageAgeCaption(now: Instant = HLClock.now()): String? =
 fun ChartDetailStore.pageAgeLine(now: Instant = HLClock.now()): String? = pageAgeCaption(now = now) ?: ageCaption(storedStateGaveWayAt, now = now)
 
 /** The time, with the day once that was not today. */
-private fun ageCaption(from: Instant?, now: Instant): String? {
+internal fun ageCaption(from: Instant?, now: Instant): String? {
     if (from == null) return null
     val text = if (Calendar.current.isDate(from, inSameDayAs = now)) HLTimeFormat.time(from, UserDefaults.standard) else {
         LocaleFormats.current.date(from, "dMMMyjm", AppLanguage.current.formattingLocale, HLClock.zone())

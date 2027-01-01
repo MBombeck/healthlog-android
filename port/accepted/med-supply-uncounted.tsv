@@ -1,0 +1,260 @@
+# englishDark
+88 -118 77 20	role=staticText label=Zinksalbe
+88 -96 86 18	role=staticText label=1 application
+32 -64 338 18	role=staticText label=Last intake, today, 8:05 AM
+32 -42 338 18	role=staticText label=Next intake, tomorrow, 8:00 AM
+32 -12 70 22	role=other label=Active
+16 50 370 20	role=staticText label=Compliance over 30 days heading=True
+32 94 338 50	role=button label=93%, You missed 2 doses in 30 days. actionable=True
+32 148 60 22	id=sources.medicationCompliance role=button label=Sources and method actionable=True
+16 210 370 20	role=staticText label=Side effects heading=True
+32 246 338 44	id=glp1.sideEffect.add role=button label=Log side effect actionable=True
+16 322 370 20	role=staticText label=History heading=True
+32 358 338 44	role=staticText label=Taken
+32 418 338 44	role=staticText label=Taken late
+32 478 338 44	role=staticText label=Unscheduled
+32 538 338 44	role=staticText label=Missed
+32 598 338 44	role=staticText label=Skipped
+32 658 338 44	id=med.history.showAll role=button label=Show all entries, 7 entries in the period actionable=True
+16 734 315 20	role=staticText label=Supply heading=True
+339 722 47 44	id=medications.detail.inventory.register role=button label=Add actionable=True
+16 762 370 120	id=medications.detail.inventory role=other
+32 770 338 44	id=medications.detail.inventory.item.tube-1 role=button label=In use actionable=True
+32 830 338 44	id=medications.detail.inventory.item.tube-2 role=button label=Used up actionable=True
+162 74 77 20	role=staticText label=Zinksalbe heading=True
+16 62 44 44	id=BackButton role=button label=Back actionable=True
+342 62 44 44	id=MedicationDetail.menu role=button label=More actionable=True
+88 -118 77 20	text=Zinksalbe lines=1
+88 -96 86 18	text=1 application lines=1
+32 -64 77 18	text=Last intake lines=1
+261 -64 109 18	text=today, 8:05 AM lines=1
+32 -42 80 18	text=Next intake lines=1
+232 -42 138 18	text=tomorrow, 8:00 AM lines=1
+56 -8 37 14	text=Active lines=1
+16 50 370 20	text=Compliance over 30 days lines=1
+32 94 61 33	text=93% lines=1
+32 129 180 14	text=You missed 2 doses in 30 days. lines=1
+46 152 46 14	text=Sources lines=1
+16 210 370 20	text=Side effects lines=1
+70 259 105 18	text=Log side effect lines=1
+16 322 370 20	text=History lines=1
+32 363 117 18	text=Nov 30, 8:05 AM lines=1
+32 383 25 14	text=Web lines=1
+312 373 35 14	text=Taken lines=1
+32 423 120 18	text=Nov 29, 11:20 AM lines=1
+32 443 153 14	text=For the 8:00 AM dose, Web lines=1
+288 433 59 14	text=Taken late lines=1
+32 483 116 18	text=Nov 28, 5:00 PM lines=1
+32 503 163 14	text=Was due: 8:00 AM, Reminder lines=1
+311 483 36 18	text=5 mg lines=1
+270 503 77 14	text=Unscheduled lines=1
+32 551 117 18	text=Nov 28, 8:00 AM lines=1
+305 553 42 14	text=Missed lines=1
+32 603 115 18	text=Nov 27, 8:00 AM lines=1
+32 623 25 14	text=Web lines=1
+299 613 48 14	text=Skipped lines=1
+32 663 112 18	text=Show all entries lines=1
+32 683 123 14	text=7 entries in the period lines=1
+16 734 315 20	text=Supply lines=1
+357 735 29 18	text=Add lines=1
+70 775 40 18	text=Other lines=1
+70 795 75 14	text=Jun 30, 2027 lines=1
+335 785 35 14	text=In use lines=1
+70 843 40 18	text=Other lines=1
+322 845 48 14	text=Used up lines=1
+162 74 77 20	text=Zinksalbe lines=1
+# germanLargestFont
+32 -936 127 35	role=staticText label=Zinksalbe
+32 -900 157 32	role=staticText label=1 Anwendung
+32 -855 338 67	role=staticText label=Letzte Einnahme, heute, 08:05
+32 -785 338 67	role=staticText label=Nächste Einnahme, morgen, 08:00
+32 -706 102 37	role=other label=Aktiv
+16 -629 370 35	role=staticText label=Therapietreue über 30 Tage heading=True
+32 -571 338 107	role=button label=93 %, In 30 Tagen hast du 2 Dosen verpasst. actionable=True
+32 -459 105 37	id=sources.medicationCompliance role=button label=Quellen und Methode actionable=True
+16 -383 370 35	role=staticText label=Nebenwirkungen heading=True
+32 -332 338 83	id=glp1.sideEffect.add role=button label=Nebenwirkung erfassen actionable=True
+16 -217 370 35	role=staticText label=Verlauf heading=True
+32 -166 338 96	role=staticText label=Genommen
+32 -55 338 96	role=staticText label=Verspätet genommen
+32 57 338 162	role=staticText label=Außerplanmäßig
+32 235 338 65	role=staticText label=Verpasst
+32 316 338 96	role=staticText label=Übersprungen
+32 428 338 63	id=med.history.showAll role=button label=Alle Einträge anzeigen, 7 Einträge im Zeitraum actionable=True
+16 523 370 35	role=staticText label=Bestand heading=True
+16 561 370 44	id=medications.detail.inventory.register role=button label=Hinzufügen actionable=True
+16 613 370 269	id=medications.detail.inventory role=other
+32 621 338 134	id=medications.detail.inventory.item.tube-1 role=button label=In Gebrauch actionable=True
+32 771 338 103	id=medications.detail.inventory.item.tube-2 role=button label=Aufgebraucht actionable=True
+152 71 98 27	role=staticText label=Zinksalbe heading=True
+16 62 44 44	id=BackButton role=button label=Zurück actionable=True
+342 62 44 44	id=MedicationDetail.menu role=button label=Mehr actionable=True
+32 -936 127 35	text=Zinksalbe lines=1
+32 -900 157 32	text=1 Anwendung lines=1
+32 -855 200 32	text=Letzte Einnahme lines=1
+32 -821 159 32	text=heute, 08:05 lines=1
+32 -785 225 32	text=Nächste Einnahme lines=1
+32 -750 183 32	text=morgen, 08:00 lines=1
+69 -702 57 29	text=Aktiv lines=1
+16 -629 370 35	text=Therapietreue über 30 Tage lines=1
+32 -571 86 45	text=93 % lines=1
+32 -524 307 61	text=In 30 Tagen hast du 2 Dosen verpasst. lines=2
+58 -455 79 29	text=Quellen lines=1
+16 -383 370 35	text=Nebenwirkungen lines=1
+32 -281 284 32	text=Nebenwirkung erfassen lines=1
+16 -217 370 35	text=Verlauf lines=1
+32 -166 182 32	text=30. Nov., 08:05 lines=1
+32 -132 48 29	text=Web lines=1
+32 -99 125 29	text=Genommen lines=1
+32 -55 168 32	text=29. Nov., 11:20 lines=1
+32 -20 299 29	text=Für die Dosis um 08:00, Web lines=1
+32 12 230 29	text=Verspätet genommen lines=1
+32 57 173 32	text=28. Nov., 17:00 lines=1
+32 91 338 61	text=Fällig gewesen: 08:00, Erinnerung lines=2
+32 156 63 32	text=5 mg lines=1
+32 190 177 29	text=Außerplanmäßig lines=1
+32 235 182 32	text=28. Nov., 08:00 lines=1
+32 271 94 29	text=Verpasst lines=1
+32 316 177 32	text=27. Nov., 08:00 lines=1
+32 350 48 29	text=Web lines=1
+32 383 153 29	text=Übersprungen lines=1
+32 428 265 32	text=Alle Einträge anzeigen lines=1
+32 462 233 29	text=7 Einträge im Zeitraum lines=1
+16 523 370 35	text=Bestand lines=1
+145 567 142 32	text=Hinzufügen lines=1
+32 659 106 32	text=Sonstige lines=1
+32 694 143 29	text=30. Juni 2027 lines=1
+32 726 130 29	text=In Gebrauch lines=1
+32 809 106 32	text=Sonstige lines=1
+32 845 147 29	text=Aufgebraucht lines=1
+152 71 98 27	text=Zinksalbe lines=1
+# germanLight
+88 -131 77 20	role=staticText label=Zinksalbe
+88 -109 93 18	role=staticText label=1 Anwendung
+32 -77 338 18	role=staticText label=Letzte Einnahme, heute, 08:05
+32 -55 338 18	role=staticText label=Nächste Einnahme, morgen, 08:00
+32 -25 63 22	role=other label=Aktiv
+16 37 370 20	role=staticText label=Therapietreue über 30 Tage heading=True
+32 81 338 50	role=button label=93 %, In 30 Tagen hast du 2 Dosen verpasst. actionable=True
+32 135 57 22	id=sources.medicationCompliance role=button label=Quellen und Methode actionable=True
+16 197 370 20	role=staticText label=Nebenwirkungen heading=True
+32 233 338 44	id=glp1.sideEffect.add role=button label=Nebenwirkung erfassen actionable=True
+16 309 370 20	role=staticText label=Verlauf heading=True
+32 345 338 44	role=staticText label=Genommen
+32 405 338 50	role=staticText label=Verspätet genommen
+32 472 338 50	role=staticText label=Außerplanmäßig
+32 538 338 44	role=staticText label=Verpasst
+32 598 338 44	role=staticText label=Übersprungen
+32 658 338 44	id=med.history.showAll role=button label=Alle Einträge anzeigen, 7 Einträge im Zeitraum actionable=True
+16 734 260 20	role=staticText label=Bestand heading=True
+284 722 102 44	id=medications.detail.inventory.register role=button label=Hinzufügen actionable=True
+16 762 370 120	id=medications.detail.inventory role=other
+32 770 338 44	id=medications.detail.inventory.item.tube-1 role=button label=In Gebrauch actionable=True
+32 830 338 44	id=medications.detail.inventory.item.tube-2 role=button label=Aufgebraucht actionable=True
+162 74 77 20	role=staticText label=Zinksalbe heading=True
+16 62 44 44	id=BackButton role=button label=Zurück actionable=True
+342 62 44 44	id=MedicationDetail.menu role=button label=Mehr actionable=True
+88 -131 77 20	text=Zinksalbe lines=1
+88 -109 93 18	text=1 Anwendung lines=1
+32 -77 117 18	text=Letzte Einnahme lines=1
+277 -77 93 18	text=heute, 08:05 lines=1
+32 -55 131 18	text=Nächste Einnahme lines=1
+263 -55 107 18	text=morgen, 08:00 lines=1
+56 -21 30 14	text=Aktiv lines=1
+16 37 370 20	text=Therapietreue über 30 Tage lines=1
+32 81 64 33	text=93 % lines=1
+32 117 219 14	text=In 30 Tagen hast du 2 Dosen verpasst. lines=1
+46 139 43 14	text=Quellen lines=1
+16 197 370 20	text=Nebenwirkungen lines=1
+70 246 169 18	text=Nebenwirkung erfassen lines=1
+16 309 370 20	text=Verlauf lines=1
+32 350 108 18	text=30. Nov., 08:05 lines=1
+32 370 25 14	text=Web lines=1
+281 360 66 14	text=Genommen lines=1
+32 405 102 18	text=29. Nov., 11:20 lines=1
+32 425 159 30	text=Für die Dosis um 08:00, Web lines=2
+223 423 124 14	text=Verspätet genommen lines=1
+32 472 104 18	text=28. Nov., 17:00 lines=1
+32 492 187 30	text=Fällig gewesen: 08:00, Erinnerung lines=2
+311 480 36 18	text=5 mg lines=1
+251 500 96 14	text=Außerplanmäßig lines=1
+32 551 109 18	text=28. Nov., 08:00 lines=1
+295 553 52 14	text=Verpasst lines=1
+32 603 106 18	text=27. Nov., 08:00 lines=1
+32 623 25 14	text=Web lines=1
+264 613 83 14	text=Übersprungen lines=1
+32 663 157 18	text=Alle Einträge anzeigen lines=1
+32 683 127 14	text=7 Einträge im Zeitraum lines=1
+16 734 260 20	text=Bestand lines=1
+302 735 84 18	text=Hinzufügen lines=1
+70 775 62 18	text=Sonstige lines=1
+70 795 78 14	text=30. Juni 2027 lines=1
+300 785 70 14	text=In Gebrauch lines=1
+70 843 62 18	text=Sonstige lines=1
+291 845 79 14	text=Aufgebraucht lines=1
+162 74 77 20	text=Zinksalbe lines=1
+# koreanLight
+88 -158 77 20	role=staticText label=Zinksalbe
+88 -136 55 22	role=staticText label=1 회 도포
+32 -102 338 22	role=staticText label=마지막 복용, 오늘, 오전 8:05
+32 -76 338 22	role=staticText label=다음 복용, 내일, 오전 8:00
+32 -42 55 26	role=other label=활성
+16 24 370 25	role=staticText label=30일 복약 순응도 heading=True
+32 73 338 53	role=button label=93%, 30일 동안 2회 놓쳤어요. actionable=True
+32 130 36 26	id=sources.medicationCompliance role=button label=출처 및 방법 actionable=True
+16 196 370 25	role=staticText label=부작용 heading=True
+32 237 338 44	id=glp1.sideEffect.add role=button label=부작용 기록 actionable=True
+16 313 370 25	role=staticText label=기록 heading=True
+32 353 338 44	role=staticText label=복용함
+32 413 338 44	role=staticText label=늦게 복용함
+32 473 338 44	role=staticText label=일정 외
+32 533 338 44	role=staticText label=놓침
+32 593 338 44	role=staticText label=건너뜀
+32 653 338 44	id=med.history.showAll role=button label=모든 기록 보기, 기간 내 기록 7개 actionable=True
+16 729 316 25	role=staticText label=재고 heading=True
+340 720 46 44	id=medications.detail.inventory.register role=button label=추가 actionable=True
+16 762 370 120	id=medications.detail.inventory role=other
+32 770 338 44	id=medications.detail.inventory.item.tube-1 role=button label=사용 중 actionable=True
+32 830 338 44	id=medications.detail.inventory.item.tube-2 role=button label=다 씀 actionable=True
+162 74 77 20	role=staticText label=Zinksalbe heading=True
+16 62 44 44	id=BackButton role=button label=뒤로 actionable=True
+342 62 44 44	id=MedicationDetail.menu role=button label=더 보기 actionable=True
+88 -158 77 20	text=Zinksalbe lines=1
+88 -136 55 22	text=1 회 도포 lines=1
+32 -102 73 22	text=마지막 복용 lines=1
+269 -102 101 22	text=오늘, 오전 8:05 lines=1
+32 -76 59 22	text=다음 복용 lines=1
+269 -76 101 22	text=내일, 오전 8:00 lines=1
+56 -38 23 18	text=활성 lines=1
+16 24 370 25	text=30일 복약 순응도 lines=1
+32 73 61 33	text=93% lines=1
+32 108 127 18	text=30일 동안 2회 놓쳤어요. lines=1
+46 134 23 18	text=출처 lines=1
+16 196 370 25	text=부작용 lines=1
+70 248 73 22	text=부작용 기록 lines=1
+16 313 370 25	text=기록 lines=1
+32 354 134 22	text=11월 30일, 오전 8:05 lines=1
+32 378 11 18	text=웹 lines=1
+313 366 34 18	text=복용함 lines=1
+32 414 137 22	text=11월 29일, 오전 11:20 lines=1
+32 438 107 18	text=오전 8:00 복용분, 웹 lines=1
+287 426 60 18	text=늦게 복용함 lines=1
+32 474 134 22	text=11월 28일, 오후 5:00 lines=1
+32 498 136 18	text=원래 예정: 오전 8:00, 알림 lines=1
+311 476 36 18	text=5 mg lines=1
+310 496 37 18	text=일정 외 lines=1
+32 544 134 22	text=11월 28일, 오전 8:00 lines=1
+324 546 23 18	text=놓침 lines=1
+32 594 134 22	text=11월 27일, 오전 8:00 lines=1
+32 618 11 18	text=웹 lines=1
+313 606 34 18	text=건너뜀 lines=1
+32 654 91 22	text=모든 기록 보기 lines=1
+32 678 85 18	text=기간 내 기록 7개 lines=1
+16 729 316 25	text=재고 lines=1
+358 731 28 22	text=추가 lines=1
+70 771 28 22	text=기타 lines=1
+70 795 92 18	text=2027년 6월 30일 lines=1
+333 783 37 18	text=사용 중 lines=1
+70 841 28 22	text=기타 lines=1
+344 843 26 18	text=다 씀 lines=1
+162 74 77 20	text=Zinksalbe lines=1

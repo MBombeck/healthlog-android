@@ -90,7 +90,7 @@
 44 1698 262 35	id=mood.tags.free.input role=textField label=Freien Tag hinzufügen … actionable=True
 314 1693 44 44	role=button label=Tag hinzufügen actionable=True
 320 1757 50 29	role=staticText label=0/20
-158 90 87 20	role=staticText label=Bearbeiten heading=True
+146 87 111 27	role=staticText label=Bearbeiten heading=True
 16 78 44 44	id=hl.sheet.close role=button label=Abbrechen actionable=True
 342 78 44 44	id=hl.sheet.confirm role=button label=Speichern actionable=True
 16 152 370 30	text=Stimmung lines=1
@@ -123,7 +123,7 @@
 44 1698 262 35	text=Freien Tag hinzufügen … lines=1
 32 1757 280 29	lines=1
 320 1757 50 29	text=0/20 lines=1
-158 90 87 20	text=Bearbeiten lines=1
+146 87 111 27	text=Bearbeiten lines=1
 # germanLight
 16 152 370 15	role=staticText label=Stimmung heading=True
 32 187 61 66	role=button label=Lausig value=1 von 5 actionable=True

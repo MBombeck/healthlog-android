@@ -1,0 +1,3 @@
+# The commit of HealthLog Sync that core-sync is a copy of. Read by port/sync_copy.py and by CI.
+commit=2e9a96a549575fcecbff7e2f0d9122d825c7ef66
+repository=MBombeck/healthlog-android-sync

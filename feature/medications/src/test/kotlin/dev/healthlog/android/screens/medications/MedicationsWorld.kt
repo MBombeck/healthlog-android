@@ -23,6 +23,7 @@ import dev.healthlog.android.widgetshared.MedicationCapability
 import java.time.Instant
 import java.util.concurrent.CopyOnWriteArrayList
 import java.util.concurrent.CountDownLatch
+import java.util.concurrent.atomic.AtomicInteger
 import kotlinx.coroutines.runBlocking
 import okhttp3.Interceptor
 import okhttp3.MediaType.Companion.toMediaType
@@ -57,15 +58,29 @@ class MedicationsWorld(
     /** The dose of every medication, as the web stores it. Null leaves each its own. */
     private val storedDose: String? = null,
 ) {
-    enum class Mode { filled, empty, broken, silent, olderServer, courses, journals }
+    enum class Mode { filled, empty, broken, silent, olderServer, courses, journals, supply }
 
     @Volatile
     var mode = mode
     val asked = CopyOnWriteArrayList<Asked>()
 
+    /** Requests that have no answer yet. */
+    val open = AtomicInteger()
+
     /** Set: the morning dose of Naproxen was taken at 10:30 from there, and the server answers every write to it with that. */
     @Volatile
     var takenElsewhereVia: String? = null
+
+    /** In [Mode.supply]: the doses of Lisinopril that are left, and the fewest there should be. The server compares them. */
+    @Volatile
+    var stock = 9
+
+    @Volatile
+    var minimum: Int? = 10
+
+    /** The used up tube of the cream was put back. */
+    @Volatile
+    private var isTubeBack = false
 
     /** Set: a write is not answered before it opens. */
     @Volatile
@@ -81,7 +96,7 @@ class MedicationsWorld(
     val container: AppContainer = run {
         UserDefaults.standard = defaults
         MedicationCapabilities.record(
-            setOf(MedicationCapability.doseState, MedicationCapability.currentDoseOpenSlot, MedicationCapability.bulkAlreadyTaken), defaults,
+            setOf(MedicationCapability.doseState, MedicationCapability.currentDoseOpenSlot, MedicationCapability.bulkAlreadyTaken, MedicationCapability.undoPrecondition), defaults,
         )
         AppContainer(
             environment = AppEnvironment(baseURL = checkNotNull(url("https://healthlog.test")), bundleID = "dev.healthlog.app", appVersion = "1.7.0", buildNumber = "1"),
@@ -124,6 +139,15 @@ class MedicationsWorld(
     fun close() = never.countDown()
 
     private fun answer(chain: Interceptor.Chain): Response {
+        open.incrementAndGet()
+        return try {
+            respond(chain)
+        } finally {
+            open.decrementAndGet()
+        }
+    }
+
+    private fun respond(chain: Interceptor.Chain): Response {
         val request = chain.request()
         val body = Buffer().also { request.body?.writeTo(it) }.readUtf8()
         val path = request.url.encodedPath
@@ -140,6 +164,8 @@ class MedicationsWorld(
             }
             path == "/api/medications/nap/dose-history" && mode != Mode.olderServer && request.url.queryParameter("from").orEmpty() >= "2026-11-29" ->
                 200 to """{"data":${historyRows ?: napToday},"error":null}"""
+            // The rows behind the history, as a delete reads them before it goes out.
+            path == "/api/medications/lis/intake" && request.url.queryParameter("limit") == "200" -> 200 to """{"data":$rows,"error":null}"""
             else -> read(path, request.url.queryParameter("scope"))
         }
         return Response.Builder().request(request).protocol(Protocol.HTTP_1_1).code(status).message("answer")
@@ -158,6 +184,15 @@ class MedicationsWorld(
         if (method == "DELETE" && path.endsWith("/t-nap-1")) taken -= "nap"
         val id = if (isMorning) "t-nap-1" else "row-1"
         val row = """{"id":"$id","medicationId":"nap","scheduledFor":"2026-11-30T07:00:00Z","takenAt":"2026-11-30T09:41:00Z","skipped":false}"""
+        if (mode == Mode.supply && method == "PUT" && path == "/api/medications/lis") {
+            minimum = Regex(""""minimumStockDoses":(\d+)""").find(body)?.groupValues?.get(1)?.toInt()
+            return 200 to """{"data":$shortOfLisinopril,"error":null}"""
+        }
+        if (mode == Mode.supply && method == "POST" && path == "/api/medications/lis/inventory") stock += 30
+        if (method == "PATCH" && path == "/api/medications/cre/inventory/tube-2" && "\"unitsRemaining\":1" in body) {
+            isTubeBack = true
+            return 200 to """{"data":{"id":"tube-2","userId":"user-1","medicationId":"cre","state":"ACTIVE","containerType":"OTHER","unitsTotal":null,"unitsRemaining":null},"error":null}"""
+        }
         return when {
             path == "/api/medications/layout" -> 200 to """{"data":{"version":1,"order":["nap","lis"],"updatedAt":"2026-11-30T09:42:00Z"},"error":null}"""
             method == "DELETE" -> 200 to """{"data":{"deleted":true},"error":null}"""
@@ -170,7 +205,11 @@ class MedicationsWorld(
         val data = when {
             mode == Mode.empty -> if (path == "/api/medications/layout") """{"version":1,"order":[]}""" else "[]"
             path == "/api/medications" && lisinoprilIsSkippedTomorrow -> medications.replace(""""nextDueAt":"2026-12-01T07:00:00Z"""", """"nextDueAt":"2026-12-02T07:00:00Z"""")
-            path == "/api/medications" -> if (mode == Mode.courses) courseStates else medications
+            path == "/api/medications" -> when (mode) {
+                Mode.courses -> courseStates
+                Mode.supply -> "[$shortOfLisinopril,$cream]"
+                else -> medications
+            }
             path == "/api/medications/layout" -> """{"version":1,"order":["lis","nap","tru","ibu","vit"],"updatedAt":"2026-11-01T08:00:00Z"}"""
             path == "/api/medications/intake" -> if (scope == "today") today else "[]"
             path == "/api/medications/compliance" -> complianceSummary
@@ -183,6 +222,7 @@ class MedicationsWorld(
             }
             path.endsWith("/intake") -> events
             path.endsWith("/dose-history") -> if (mode == Mode.olderServer) return 404 to """{"data":null,"error":"not found"}""" else history
+            path == "/api/medications/cre/inventory" -> creamPacks
             path.endsWith("/inventory") -> inventory
             path.endsWith("/courses") -> courses
             path.endsWith("/schedule-revisions") -> earlierPlans
@@ -191,6 +231,8 @@ class MedicationsWorld(
             path.endsWith("/phase-config") -> """{"greenValue":60,"greenMode":"MINUTES","yellowValue":30,"yellowMode":"MINUTES","orangeValue":0,"orangeMode":"MINUTES","redValue":240,"redMode":"MINUTES"}"""
             path.endsWith("/efficacy") -> return 404 to """{"data":null,"error":"not found"}"""
             path.endsWith("/glp1") -> """{"doseChanges":[],"recentIntakes":[],"inventory":null}"""
+            path == "/api/medications/lis" && mode == Mode.supply -> shortOfLisinopril
+            path == "/api/medications/cre" -> cream
             path == "/api/medications/lis" -> lisinopril.dropLast(1) + ""","related":[{"kind":"medication","id":"nap","label":"Naproxen","date":"2026-05-11T00:00:00Z"},{"kind":"encounter","id":"v1","label":"Hausarzt","date":"2026-11-03T09:00:00Z"}]}"""
             path.startsWith("/api/medications/") -> naproxen
             else -> return 404 to """{"data":null,"error":"not found"}"""
@@ -207,6 +249,21 @@ class MedicationsWorld(
         "nap", "Naproxen", "250 mg", """"category":"PAIN_RELIEF","lastTakenAt":"2026-11-29T19:10:00Z","nextDueAt":"2026-11-30T07:00:00Z","nextDueOverdue":true,
         "schedules":[{"scheduleType":"SCHEDULED","rrule":"FREQ=DAILY","timesOfDay":["08:00","20:00"],"windowStart":"08:00"}],"stockDosesRemaining":42,"runwayDays":21""",
     )
+    private val shortOfLisinopril
+        get() = medication(
+            "lis", "Lisinopril", "10 mg", """"schedules":[{"scheduleType":"SCHEDULED","rrule":"FREQ=DAILY","timesOfDay":["08:00"],"windowStart":"08:00"}],
+            "stockDosesRemaining":$stock,"runwayDays":${stock * 9},"lowStockTriggerDays":11,"minimumStockDoses":$minimum,"belowMinimumStock":${minimum?.let { stock < it } ?: false}""",
+        )
+
+    /** Nobody weighs it: no doses left, no days, and a pack that is there or used up. */
+    private val cream = medication(
+        "cre", "Zinksalbe", "1 applications", """"asNeeded":true,"deliveryForm":"TOPICAL","schedules":[],"stockDosesRemaining":null,"runwayDays":null,"minimumStockDoses":null,"belowMinimumStock":false""",
+    )
+    private val creamPacks
+        get() = """{"items":[
+        {"id":"tube-1","userId":"user-1","medicationId":"cre","state":"IN_USE","containerType":"OTHER","unitsTotal":null,"unitsRemaining":null,"printedExpiry":"2027-06-30T00:00:00Z"},
+        {"id":"tube-2","userId":"user-1","medicationId":"cre","state":"${if (isTubeBack) "ACTIVE" else "USED_UP"}","containerType":"OTHER","unitsTotal":null,"unitsRemaining":${if (isTubeBack) "null" else "0"}}
+    ],"summary":null,"meta":{"total":2}}"""
     private val medications = listOf(
         lisinopril,
         naproxen,
@@ -286,6 +343,11 @@ class MedicationsWorld(
         ${slot("2026-11-26", "h5", "taken_on_time", "2026-11-26T07:01:00Z", ""","pinned":true""")},
         ${slot("2026-11-25", "h6", "taken_on_time", "2026-11-25T07:01:00Z")}
     ]}"""
+
+    private val rows = """{"events":[
+        {"id":"h1","scheduledFor":"2026-11-30T07:00:00Z","takenAt":"2026-11-30T07:05:00Z","skipped":false,"syncVersion":1},
+        {"id":"h2","scheduledFor":"2026-11-29T07:00:00Z","takenAt":"2026-11-29T10:20:00Z","skipped":false,"syncVersion":3}
+    ],"meta":{"total":2,"limit":200,"offset":0}}"""
 
     private val events = (0 until 9).joinToString(",", """{"events":[""", """],"meta":{"total":41,"limit":30,"offset":0}}""") { index ->
         val day = Instant.parse("2026-11-30T07:00:00Z").minusSeconds(index * 86_400L)

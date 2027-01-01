@@ -39,9 +39,14 @@ enum class AppLanguage(override val rawValue: String) : RawRepresentable {
     fun chatServerCode(defaults: UserDefaults = UserDefaults.standard): String? =
         chatServerCode(serverAcceptsEveryLanguage = KnownServerVersion.isAtLeast(chatAllLanguagesMinimumServerVersion, defaults = defaults))
 
-    /** The `Accept-Language` of every request. The server reads `zh-Hans` there itself. */
+    /**
+     * The `Accept-Language` of every request: `en-US, en;q=0.9`. In a crisis the server takes the country of the emergency
+     * numbers from the first tag. The plain language behind it keeps the language where it does not know the pair (`zh-Hans-DE`).
+     */
     val acceptLanguageHeader: String
-        get() = rawValue
+        get() = acceptLanguageHeader(region = deviceRegion)
+
+    internal fun acceptLanguageHeader(region: String?): String = if (region.isNullOrEmpty()) rawValue else "${regionTag(region)}, $rawValue;q=0.9"
 
     /** `nl-BE`, `de-AT`, `zh-Hans-CN`; the language alone without a region. */
     val regionTag: String
@@ -71,25 +76,6 @@ enum class AppLanguage(override val rawValue: String) : RawRepresentable {
             es -> "es_ES"
             ru -> "ru_RU"
             zhHans -> "zh_CN"
-        }
-
-    /** A locale in this language that writes day, month, year in this order. No Korean and no Chinese one does. */
-    val dayMonthYearLocale: Locale
-        get() = when (this) {
-            de -> Locale.forLanguageTag("de-DE")
-            en -> Locale.forLanguageTag("en-GB")
-            nl -> Locale.forLanguageTag("nl-NL")
-            ko -> Locale.forLanguageTag("en-GB")
-            es -> Locale.forLanguageTag("es-ES")
-            ru -> Locale.forLanguageTag("ru-RU")
-            zhHans -> Locale.forLanguageTag("en-GB")
-        }
-
-    /** Whether a date is written year first, whatever order the person picked. */
-    val spellsDateYearFirst: Boolean
-        get() = when (this) {
-            ko, zhHans -> true
-            de, en, nl, es, ru -> false
         }
 
     /** A short day without a year: German writes the month as a number, the others name it, Chinese in front of the day. */
@@ -155,3 +141,5 @@ enum class AppLanguage(override val rawValue: String) : RawRepresentable {
 }
 
 // omitted: pinnedPreferredLanguage: a test pins `Locale.getDefault()` instead
+// omitted: dayMonthYearLocale, spellsDateYearFirst: which locale writes a chosen order stands in `HLDateFormat.locale`
+// omitted: onDevicePromptCopyReady: the app asks no model on the phone

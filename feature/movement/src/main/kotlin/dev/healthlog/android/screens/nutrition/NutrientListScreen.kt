@@ -9,6 +9,7 @@ import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.key
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.testTag
+import dev.healthlog.android.designsystem.HLAfter
 import dev.healthlog.android.designsystem.HLAsyncListPhase
 import dev.healthlog.android.designsystem.HLAsyncListScreen
 import dev.healthlog.android.designsystem.HLButton
@@ -65,8 +66,10 @@ fun NutrientListScreen(
         ) {
             WaterSection(store)
             EnergyBalanceSection(energyBalance, openEnergyBalance)
-            Section(header = { HLSectionHeader(localizedString("nutrients.list.section.today")) }) {
-                for (row in store.rows) key(row.id) { NutrientRow(row, openNutrient) }
+            HLAfter(energyBalance.state != EnergyBalanceModel.State.Idle) {
+                Section(header = { HLSectionHeader(localizedString("nutrients.list.section.today")) }) {
+                    for (row in store.rows) key(row.id) { NutrientRow(row, openNutrient) }
+                }
             }
             HLSyncStatusFooter(screenLoading = store.isLoading)
         }

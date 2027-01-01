@@ -46,6 +46,7 @@ import java.time.Instant
 import java.time.ZoneId
 import java.util.Locale
 import java.util.TimeZone
+import kotlin.concurrent.thread
 import kotlin.coroutines.CoroutineContext
 import kotlin.coroutines.EmptyCoroutineContext
 import kotlin.time.Duration
@@ -92,7 +93,7 @@ abstract class ScreenCapture(
     private var keyboard = 0
 
     @get:Rule
-    val rules: RuleChain = RuleChain.outerRule(Phone(variant, size)).around(compose).around(TestRule { test, _ -> Probed(test) })
+    val rules: RuleChain = RuleChain.outerRule { test, _ -> Watched(test) }.around(Phone(variant, size)).around(compose).around(TestRule { test, _ -> Probed(test) })
 
     /** Every address the screen opened in the browser. */
     protected val openedAddresses = mutableListOf<String>()
@@ -140,6 +141,21 @@ abstract class ScreenCapture(
         return screen
     }
 
+    /** Compose gives a page a minute to come to rest and then says only that it did not. Shortly before, this prints what every thread is doing. */
+    private class Watched(private val test: Statement) : Statement() {
+        override fun evaluate() {
+            val watch = thread(isDaemon = true) {
+                runCatching {
+                    repeat(3) {
+                        Thread.sleep(if (it == 0) 50_000 else 2_000)
+                        System.err.println(Thread.getAllStackTraces().entries.joinToString("\n\n", "still not at rest:\n") { (thread, stack) -> "$thread ${thread.state}\n    " + stack.joinToString("\n    ") })
+                    }
+                }
+            }
+            try { test.evaluate() } finally { watch.interrupt() }
+        }
+    }
+
     /**
      * After the test, so nothing it asserts is disturbed: does everything on the
      * screen answer a finger, and does the page stay quiet while it moves? In
@@ -156,9 +172,9 @@ abstract class ScreenCapture(
                 compose, compose.activity, density,
                 showAgain = {
                     compose.runOnUiThread { showing += 1 }
-                    compose.waitForIdle()
+                    compose.settle()
                     compose.before()
-                    compose.waitForIdle()
+                    compose.settle()
                 },
                 opened = { openedAddresses.size },
             )
@@ -203,7 +219,8 @@ abstract class ScreenCapture(
             }
         }
         compose.runOnUiThread { ViewCompat.dispatchApplyWindowInsets(window, WindowInsetsCompat.CONSUMED) }
-        compose.waitForIdle()
+        // Before the first step: a page that still grows moves what a tap or a scroll is about to reach.
+        compose.settle()
         return window
     }
 

@@ -13,6 +13,7 @@ import androidx.compose.foundation.gestures.waitForUpOrCancellation
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.IntrinsicSize
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.fillMaxSize
@@ -22,6 +23,7 @@ import androidx.compose.foundation.layout.navigationBars
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.statusBars
 import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.runtime.Composable
@@ -48,11 +50,13 @@ import androidx.compose.ui.input.pointer.PointerEventTimeoutCancellationExceptio
 import androidx.compose.ui.input.pointer.changedToUp
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.layout.Layout
+import androidx.compose.ui.layout.layout
 import androidx.compose.ui.layout.onGloballyPositioned
 import androidx.compose.ui.layout.positionInWindow
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.ui.platform.LocalView
+import androidx.compose.ui.platform.LocalWindowInfo
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.semantics.CustomAccessibilityAction
 import androidx.compose.ui.semantics.clearAndSetSemantics
@@ -326,14 +330,39 @@ internal fun MenuPopup(isPresented: Boolean, onDismiss: () -> Unit, content: Men
     val margin = with(LocalDensity.current) { PopupShadowRoom.roundToPx() }
     val position = remember(gap, margin) { MenuPosition(gap, margin) }
     Popup(position, onDismissRequest = onDismiss, properties = PopupProperties(focusable = isPresented, clippingEnabled = false)) {
-        MenuCard(content, isPresented, onDismiss, shown) { TransformOrigin(position.originX, position.originY) }
+        MenuCard(content, isPresented, onDismiss, shown, beside = { position.beside = it }) { TransformOrigin(position.originX, position.originY) }
     }
 }
 
-/** The rows of a menu on the surface of glass. [origin] is where it grows from. */
+/** Between a menu and the edge of the window. */
+private val MenuEdge: Dp = 8.dp
+
+/**
+ * [PopupShadowRoom] around the card. A card that needs more of the window's width takes it from the room beside it, and
+ * [beside] hears how much is left there.
+ */
+private fun Modifier.shadowRoom(windowWidth: Int, beside: (Int) -> Unit): Modifier = layout { measurable, constraints ->
+    val room = PopupShadowRoom.roundToPx()
+    val edge = MenuEdge.roundToPx()
+    val widest = minOf(constraints.maxWidth, windowWidth) - edge * 2
+    val card = measurable.measure(Constraints(maxWidth = widest.coerceAtLeast(0), maxHeight = (constraints.maxHeight - room * 2).coerceAtLeast(0)))
+    val side = ((constraints.maxWidth - card.width) / 2).coerceIn(edge, room)
+    beside(side)
+    layout(card.width + side * 2, card.height + room * 2) { card.place(side, room) }
+}
+
+/**
+ * The rows of a menu on the surface of glass. [origin] is where it grows from. It is as wide as on iOS, and wider only
+ * for a word that would break at a large text size.
+ */
 @Composable
-private fun MenuCard(content: MenuContent.() -> Unit, isPresented: Boolean, onDismiss: () -> Unit, shown: Animatable<Float, AnimationVector1D>, origin: () -> TransformOrigin) {
+private fun MenuCard(
+    content: MenuContent.() -> Unit, isPresented: Boolean, onDismiss: () -> Unit, shown: Animatable<Float, AnimationVector1D>, beside: (Int) -> Unit = {}, origin: () -> TransformOrigin,
+) {
     val shape = RoundedRectangle(HLRadius.xxl)
+    val windowWidth = LocalWindowInfo.current.containerSize.width
+    // Only then: a text that was asked for its narrowest width gets extra room above and below Korean letters.
+    val isLargeText = LocalDensity.current.fontScale > 1f
     Column(
         Modifier
             .closesBeside(onDismiss)
@@ -346,13 +375,13 @@ private fun MenuCard(content: MenuContent.() -> Unit, isPresented: Boolean, onDi
                 scaleY = scale
                 transformOrigin = origin()
             }
-            .padding(PopupShadowRoom)
+            .shadowRoom(windowWidth, beside)
             .hlShadow(ShadowToken(Color.Black.opacity(0.18), radius = 20.dp, x = 0.dp, y = 8.dp), shape)
             .clip(shape)
             .background(hlGlassSolid)
             .strokeBorder(HLColor.separator.opacity(0.6), 0.5.dp, shape)
             .closesBeside {}
-            .width(250.dp)
+            .then(if (isLargeText) Modifier.widthIn(min = 250.dp).width(IntrinsicSize.Min) else Modifier.width(250.dp))
             .heightIn(max = 480.dp)
             .verticalScroll(rememberScrollState())
             .padding(vertical = HLSpace.sm),
@@ -420,10 +449,14 @@ private class MenuPosition(private val gap: Int, private val margin: Int) : Popu
     var originY = 0f
         private set
 
+    /** The room left and right of the card, less than [margin] around a wide one. */
+    var beside = margin
+
     override fun calculatePosition(anchorBounds: IntRect, windowSize: IntSize, layoutDirection: LayoutDirection, popupContentSize: IntSize): IntOffset {
         // The room for the shadow may reach past the window, the menu itself keeps a small distance from it.
         val reach = margin - gap
-        val x = (anchorBounds.center.x - popupContentSize.width / 2).coerceIn(-reach, maxOf(-reach, windowSize.width - popupContentSize.width + reach))
+        val reachBeside = (beside - gap).coerceAtLeast(0)
+        val x = (anchorBounds.center.x - popupContentSize.width / 2).coerceIn(-reachBeside, maxOf(-reachBeside, windowSize.width - popupContentSize.width + reachBeside))
         val below = anchorBounds.bottom + gap - margin
         val above = anchorBounds.top - gap + margin - popupContentSize.height
         val lowest = windowSize.height + reach - popupContentSize.height

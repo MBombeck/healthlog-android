@@ -8,6 +8,7 @@ core/src/main/**/util/Bundle.kt: what stands in the Info.plist
 core/src/main/**/util/Calendar.kt: Foundation's Calendar as far as the app uses it
 core/src/main/**/util/DeviceLocale.kt: Locale.current with the 24-hour switch, which Android keeps apart
 core/src/main/**/util/HLClock.kt: a clock that captures and tests can hold
+core/src/main/**/util/InputStream+Limit.kt: a picked file read as far as its reader takes it; iOS hands over a file on disk and its size
 core/src/main/**/util/JSONObject.kt: JSONSerialization
 core/src/main/**/util/LocaleFormats.kt: the formats of Foundation, behind an interface
 core/src/main/**/util/Localized.kt: String(localized:)
@@ -24,6 +25,7 @@ platform/src/main/**/services/AccessibilityReadingTime.kt: what the system recom
 platform/src/main/**/util/SharedPreferencesUserDefaults.kt: UserDefaults on the phone
 data/src/main/**/stores/AlreadyTakenNoticeStore.kt: says in the app what iOS says with a notification, one after the other and only while somebody can see it, where the phone shows no notification
 data/src/main/**/repositories/MedicationsRepository+SeenIntakes.kt: a late correction or delete goes out only while the row is what the page showed; iOS sends it either way
+data/src/main/**/repositories/ManagedProfiles.kt: whether the account cares for a profile; the app was started with the name of the account only
 data/src/main/**/services/CreateAttempt.kt: from iOS 1.8; its line in map.tsv comes when port/ios-ref moves there
 data/src/main/**/repositories/OutboxQueue+Turns.kt: two changes of one record keep their order; in iOS 1.7 a waiting older one writes over a newer one
 designsystem/src/main/**/Alert.kt: .alert
@@ -160,5 +162,11 @@ data/src/main/**/stores/MedicationsStore+NextDose.kt: the same for MedicationsSt
 data/src/main/**/stores/MedicationsStore+TapDose.kt: the same for MedicationsStore+TapDose.swift, with the day before of MedicationsStore+TodayList.swift
 core/src/main/**/models/MedicationSlotDose.kt: which plan a dose belongs to and how much it is; iOS reads the dose of the medication
 core/src/main/**/models/SlotDose.kt: how much one dose is as the server resolved it, and that it said nothing
+data/src/main/**/stores/DashboardStore+Stored.kt: the start page without a connection shows the last known values with their time; iOS shows none on the first start of a day
+feature/home/src/main/**/dashboard/StoredValuesLine.kt: the line over the tiles for it
 designsystem/src/main/**/designsystem/VisitSlots.kt: the visits and the address book stand in another module than the pages that lead to them; the app joins them
 feature/charts/src/main/**/documents/DocumentIntake.kt: the camera, the photo picker and the file picker of Android, and what another app shares
+feature/settings/src/main/**/coach/CoachProse.kt: the tables in an answer of the coach, which the 1.51 server lets it write; iOS shows their bars
+core/src/main/**/models/VaccinationsListLayout.kt: the vaccinations by vaccine or by date, as the web app offers it; iOS lists them by date
+feature/medications/src/main/**/screens/medications/MedicationMinimumStockSheet.kt: the minimum a person sets for a medication; iOS 1.8.0 has no place for it
+designsystem/src/main/**/designsystem/HLAfter.kt: keeps what stands below a section that loads by itself in its place; iOS lets the page move

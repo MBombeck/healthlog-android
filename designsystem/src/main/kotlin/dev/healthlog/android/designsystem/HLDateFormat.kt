@@ -1,5 +1,7 @@
 package dev.healthlog.android.designsystem
 
+import dev.healthlog.android.models.ServerFeatureKey
+import dev.healthlog.android.models.ServerFeatureKeys
 import dev.healthlog.android.util.AppLanguage
 import dev.healthlog.android.util.Calendar
 import dev.healthlog.android.util.DeviceLocale
@@ -18,7 +20,9 @@ import java.util.Locale
 enum class HLDateFormat(override val rawValue: String) : RawRepresentable {
     /** As the language has it. */
     auto("AUTO"),
+    /** With dots. */
     dayMonthYear("DMY"),
+    dayMonthYearSlashes("DMY_SLASH"),
     monthDayYear("MDY"),
     yearMonthDay("YMD"),
     ;
@@ -39,15 +43,17 @@ enum class HLDateFormat(override val rawValue: String) : RawRepresentable {
         get() = when (this) {
             auto -> localized("settings.date_format.auto")
             dayMonthYear -> localized("settings.date_format.dmy")
+            dayMonthYearSlashes -> localized("settings.date_format.dmy_slash")
             monthDayYear -> localized("settings.date_format.mdy")
             yearMonthDay -> localized("settings.date_format.ymd")
         }
 
-    /** A locale that writes the date in this order. */
-    val formattingLocale: Locale
+    /** The locale that writes a date in the order of this choice, the same one the web app takes for numbers. */
+    private val orderLocale: Locale
         get() = when (this) {
             auto -> DeviceLocale.current
-            dayMonthYear -> AppLanguage.current.dayMonthYearLocale
+            dayMonthYear -> Locale.GERMANY
+            dayMonthYearSlashes -> Locale.UK
             monthDayYear -> Locale.US
             yearMonthDay -> Locale.CANADA
         }
@@ -55,9 +61,13 @@ enum class HLDateFormat(override val rawValue: String) : RawRepresentable {
     fun formatDate(date: Instant, style: Style = Style.abbreviated, timeZone: ZoneId = HLClock.zone()): String =
         LocaleFormats.current.date(date, style.skeleton, locale(style), timeZone)
 
-    /** Korean and Chinese have no locale of their own for the other orders: a month in words stays as it is, only the numbers turn. */
-    internal fun locale(style: Style): Locale =
-        if (this == auto || style == Style.numeric || !AppLanguage.current.spellsDateYearFirst) formattingLocale else AppLanguage.current.formattingLocale
+    /** The choice turns the numbers. Words are always those of the app's language, and of all languages only English writes them in more than one order. */
+    internal fun locale(style: Style): Locale = when {
+        this == auto || style == Style.numeric -> orderLocale
+        AppLanguage.current != AppLanguage.en -> AppLanguage.current.formattingLocale
+        this == dayMonthYear -> dayMonthYearSlashes.orderLocale
+        else -> orderLocale
+    }
 
     fun formatDateTime(date: Instant, style: Style = Style.abbreviated, timeFormat: HLTimeFormat = HLTimeFormat.auto, timeZone: ZoneId = HLClock.zone()): String =
         LocaleFormats.current.date(date, style.skeleton + timeFormat.skeleton, dateTimeLocale(locale(style), timeFormat), timeZone)
@@ -78,6 +88,10 @@ enum class HLDateFormat(override val rawValue: String) : RawRepresentable {
 
         /** What the server said last. */
         fun current(defaults: UserDefaults = UserDefaults.standard): HLDateFormat = entries.fromRawValue(defaults.string(forKey = defaultsKey)) ?: auto
+
+        /** What the settings offer: the slashes from a server that takes them, or while they are the choice. */
+        fun choices(chosen: HLDateFormat, featureKeys: String? = ServerFeatureKeys.storedValue()): List<HLDateFormat> =
+            entries.filter { it != dayMonthYearSlashes || it == chosen || ServerFeatureKeys.isOpen(ServerFeatureKey.dateFormatSlashes, stored = featureKeys) }
 
         private fun dateTimeLocale(dateOrder: Locale, timeFormat: HLTimeFormat): Locale = when (timeFormat) {
             HLTimeFormat.auto -> dateOrder

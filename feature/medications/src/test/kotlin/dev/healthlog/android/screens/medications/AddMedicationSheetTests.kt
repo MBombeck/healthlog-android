@@ -56,7 +56,7 @@ class AddMedicationSheetFormLogicTests {
 
     @Test
     fun deliveryFormWireValues() {
-        assertEquals(listOf(null, "ORAL", "INJECTION", "OTHER"), MedicationDeliveryFormOption.entries.map { it.wireValue })
+        assertEquals(listOf(null, "ORAL", "INJECTION", "TOPICAL", "OTHER"), MedicationDeliveryFormOption.entries.map { it.wireValue })
         assertEquals(MedicationDeliveryFormOption.injection, MedicationDeliveryFormOption.from(wire = "INJECTION"))
         assertEquals(MedicationDeliveryFormOption.unspecified, MedicationDeliveryFormOption.from(wire = null))
         assertEquals(MedicationDeliveryFormOption.unspecified, MedicationDeliveryFormOption.from(wire = "FUTURE"))

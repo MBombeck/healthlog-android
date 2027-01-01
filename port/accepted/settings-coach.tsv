@@ -59,7 +59,7 @@
 32 1441 338 44	id=settings.coach.memoryRow role=button label=Assistent-Gedächtnis actionable=True
 32 1501 338 44	id=settings.coach.conversationsRow role=button label=Frühere Chats actionable=True
 32 1561 338 44	id=settings.coach.clearHistoryRow role=button label=Verlauf löschen actionable=True
-175 74 52 20	role=staticText label=Coach heading=True
+168 71 66 27	role=staticText label=Coach heading=True
 16 62 44 44	id=BackButton role=button label=Zurück actionable=True
 342 62 44 44	id=settings.coach.info role=button label=Info zu Coach actionable=True
 32 144 79 32	text=Coach lines=1
@@ -81,7 +81,7 @@
 32 1447 259 32	text=Assistent-Gedächtnis lines=1
 32 1507 169 32	text=Frühere Chats lines=1
 32 1567 185 32	text=Verlauf löschen lines=1
-175 74 52 20	text=Coach lines=1
+168 71 66 27	text=Coach lines=1
 # germanLight
 32 144 338 18	role=staticText label=Coach heading=True
 32 182 338 60	id=settings.coach.serverEnableToggle role=switch label=Coach aktivieren, Schaltet den Coach auf allen deinen Geräten ein oder aus. value=1 actionable=True

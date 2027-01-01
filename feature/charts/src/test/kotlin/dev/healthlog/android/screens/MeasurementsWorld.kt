@@ -37,6 +37,8 @@ class MeasurementsWorld(
     private val now: Instant = ScreenCapture.MOMENT,
     /** More readings than one page brings, and more values of the own metric. */
     private val isLong: Boolean = false,
+    /** The nights of a sleep apnea device and the days of a phone, what server 1.51 names newly. */
+    private val hasDevices: Boolean = false,
 ) {
     enum class State { many, none, refused, offline }
 
@@ -161,6 +163,15 @@ class MeasurementsWorld(
             add(Row("g2", "BLOOD_GLUCOSE", 128.0, ago(1, 12, 40), more = ""","glucoseContext":"POSTPRANDIAL""""))
             add(Row("o1", "OXYGEN_SATURATION", 97.0, ago(3, 21)))
             add(Row("m1", "MUSCLE_MASS", 33.4, ago(4, 6, 30), "WITHINGS"))
+            if (hasDevices) for (day in 0L until 6L) if (day != 2L) {
+                add(Row("usage$day", "PAP_USAGE", 412.0 - day * 9, ago(day, 5, 50), "IMPORT"))
+                add(Row("ahi$day", "PAP_AHI", 2.4 + day * 0.3, ago(day, 5, 50), "IMPORT"))
+                add(Row("leak$day", "PAP_LEAK", 6.0 + day, ago(day, 5, 50), "IMPORT"))
+                add(Row("pressure$day", "PAP_PRESSURE", 9.8, ago(day, 5, 50), "IMPORT"))
+                add(Row("screen$day", "SCREEN_TIME", 184.0 + day * 11, ago(day, 5), "HEALTH_CONNECT"))
+                add(Row("evening$day", "SCREEN_TIME_EVENING", 46.0, ago(day, 5), "HEALTH_CONNECT"))
+                add(Row("unlocks$day", "PHONE_UNLOCKS", 61.0 + day, ago(day, 5), "HEALTH_CONNECT"))
+            }
         }.sortedByDescending { it.at }
     }
 

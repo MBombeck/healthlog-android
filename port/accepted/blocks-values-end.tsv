@@ -77,81 +77,81 @@
 154 74 94 20	text=Kennzahlen lines=1
 # germanLargestFont
 0 0 402 874	id=blocks.ready role=other
-16 -520 370 30	role=staticText label=Therapietreue, Statistik heading=True
-32 -467 338 77	role=other label=30-Tage-Therapietreue: 92 Prozent
-32 -378 338 77	role=other label=7-Tage-Therapietreue: 64 Prozent
-32 -281 165 96	role=other label=Ø Länge 28 Tage
-205 -281 165 96	role=other label=Schwankung 1 Tage
-32 -161 165 128	role=other label=Ø Periode 5 Tage
-205 -161 165 128	role=other label=Längster Zyklus im Jahr 31 Tage
-16 15 370 30	role=staticText label=Kennzahl, Kachel, Rasterzelle heading=True
-32 68 126 50	role=other label=72,4 kg
-32 130 77 45	role=other label=83 %
-32 187 198 32	role=other label=71,2 bis 73,1 kg
-32 231 86 32	role=other label=-0,8 kg
-32 275 26 32	role=other label=Keine Daten
-32 320 96 29	role=staticText label=Minimum
-32 350 95 35	role=other label=71,2 kg
-150 320 58 29	role=staticText label=Mittel
-150 350 95 35	role=other label=72,0 kg
-268 320 102 61	role=staticText label=Maximum
-268 382 95 35	role=other label=73,1 kg
-16 457 370 30	role=staticText label=Leer in einer Karte heading=True
-32 511 81 30	role=staticText label=Verlauf heading=True
-32 548 338 68	role=staticText label=Noch keine Einnahmen erfasst.
-16 657 370 30	role=staticText label=Etikett mit langem Wort heading=True
-32 710 145 64	role=staticText label=Herzfrequenzvariabilität heading=True
+16 -555 370 30	role=staticText label=Therapietreue, Statistik heading=True
+32 -501 338 77	role=other label=30-Tage-Therapietreue: 92 Prozent
+32 -413 338 77	role=other label=7-Tage-Therapietreue: 64 Prozent
+32 -316 165 96	role=other label=Ø Länge 28 Tage
+205 -316 165 96	role=other label=Schwankung 1 Tage
+32 -196 165 128	role=other label=Ø Periode 5 Tage
+205 -196 165 128	role=other label=Längster Zyklus im Jahr 31 Tage
+16 -20 370 30	role=staticText label=Kennzahl, Kachel, Rasterzelle heading=True
+32 34 126 50	role=other label=72,4 kg
+32 95 77 45	role=other label=83 %
+32 152 198 32	role=other label=71,2 bis 73,1 kg
+32 196 86 32	role=other label=-0,8 kg
+32 241 26 32	role=other label=Keine Daten
+32 285 96 29	role=staticText label=Minimum
+32 316 95 35	role=other label=71,2 kg
+150 285 58 29	role=staticText label=Mittel
+150 316 95 35	role=other label=72,0 kg
+268 285 102 61	role=staticText label=Maximum
+268 348 95 35	role=other label=73,1 kg
+16 422 370 30	role=staticText label=Leer in einer Karte heading=True
+32 476 81 30	role=staticText label=Verlauf heading=True
+32 514 338 68	role=staticText label=Noch keine Einnahmen erfasst.
+16 622 370 30	role=staticText label=Etikett mit langem Wort heading=True
+32 676 145 99	role=staticText label=Herzfrequenzvariabilität heading=True
 32 779 83 35	role=staticText label=48 ms
-225 710 48 30	role=staticText label=Puls heading=True
-225 744 100 35	role=staticText label=62 /min
+225 676 48 30	role=staticText label=Puls heading=True
+225 709 100 35	role=staticText label=62 /min
 16 845 238 29	id=blocks.end role=staticText label=Ende der Bausteinseite
-154 74 94 20	role=staticText label=Kennzahlen heading=True
+141 71 119 27	role=staticText label=Kennzahlen heading=True
 16 62 44 44	id=BackButton role=button label=Zurück actionable=True
-16 -520 370 30	text=Therapietreue, Statistik lines=1
-32 -467 278 32	text=30-Tage-Therapietreue lines=1
-32 -432 63 32	text=92 % lines=1
-32 -378 259 32	text=7-Tage-Therapietreue lines=1
-32 -344 63 32	text=64 % lines=1
-70 -281 90 28	text=Ø Länge lines=1
-95 -251 39 35	text=28 lines=1
-89 -214 51 29	text=Tage lines=1
-218 -281 140 28	text=Schwankung lines=1
-278 -251 19 35	text=1 lines=1
-262 -214 51 29	text=Tage lines=1
-62 -161 105 28	text=Ø Periode lines=1
-105 -131 19 35	text=5 lines=1
-89 -94 51 29	text=Tage lines=1
-205 -161 165 60	text=Längster Zyklus im Jahr lines=2
-268 -99 39 35	text=31 lines=1
-262 -62 51 29	text=Tage lines=1
-16 15 370 30	text=Kennzahl, Kachel, Rasterzelle lines=1
-32 68 94 50	text=72,4 lines=1
-126 82 33 32	text= kg lines=1
-32 130 50 45	text=83 lines=1
-82 140 27 32	text= % lines=1
-32 187 165 32	text=71,2 bis 73,1 lines=1
-197 187 33 32	text= kg lines=1
-32 231 53 32	text=-0,8 lines=1
-85 231 33 32	text= kg lines=1
-32 320 96 29	text=Minimum lines=1
-32 350 66 35	text=71,2 lines=1
-98 355 29 29	text= kg lines=1
-150 320 58 29	text=Mittel lines=1
-150 350 66 35	text=72,0 lines=1
-216 355 29 29	text= kg lines=1
-268 320 102 61	text=Maximum lines=2
-268 382 66 35	text=73,1 lines=1
-334 387 29 29	text= kg lines=1
-16 457 370 30	text=Leer in einer Karte lines=1
-32 511 81 30	text=Verlauf lines=1
-32 548 338 68	text=Noch keine Einnahmen erfasst. lines=2
-16 657 370 30	text=Etikett mit langem Wort lines=1
-32 710 145 64	text=Herzfrequenzvariabilität lines=2
+16 -555 370 30	text=Therapietreue, Statistik lines=1
+32 -501 278 32	text=30-Tage-Therapietreue lines=1
+32 -467 63 32	text=92 % lines=1
+32 -413 259 32	text=7-Tage-Therapietreue lines=1
+32 -378 63 32	text=64 % lines=1
+70 -316 90 28	text=Ø Länge lines=1
+95 -286 39 35	text=28 lines=1
+89 -249 51 29	text=Tage lines=1
+218 -316 140 28	text=Schwankung lines=1
+278 -286 19 35	text=1 lines=1
+262 -249 51 29	text=Tage lines=1
+62 -196 105 28	text=Ø Periode lines=1
+105 -166 19 35	text=5 lines=1
+89 -129 51 29	text=Tage lines=1
+205 -196 165 60	text=Längster Zyklus im Jahr lines=2
+268 -134 39 35	text=31 lines=1
+262 -97 51 29	text=Tage lines=1
+16 -20 370 30	text=Kennzahl, Kachel, Rasterzelle lines=1
+32 34 94 50	text=72,4 lines=1
+126 48 33 32	text= kg lines=1
+32 95 50 45	text=83 lines=1
+82 105 27 32	text= % lines=1
+32 152 165 32	text=71,2 bis 73,1 lines=1
+197 152 33 32	text= kg lines=1
+32 196 53 32	text=-0,8 lines=1
+85 196 33 32	text= kg lines=1
+32 285 96 29	text=Minimum lines=1
+32 316 66 35	text=71,2 lines=1
+98 320 29 29	text= kg lines=1
+150 285 58 29	text=Mittel lines=1
+150 316 66 35	text=72,0 lines=1
+216 320 29 29	text= kg lines=1
+268 285 102 61	text=Maximum lines=2
+268 348 66 35	text=73,1 lines=1
+334 352 29 29	text= kg lines=1
+16 422 370 30	text=Leer in einer Karte lines=1
+32 476 81 30	text=Verlauf lines=1
+32 514 338 68	text=Noch keine Einnahmen erfasst. lines=2
+16 622 370 30	text=Etikett mit langem Wort lines=1
+32 676 145 99	text=Herzfrequenzvariabilität lines=3
 32 779 83 35	text=48 ms lines=1
-225 710 48 30	text=Puls lines=1
-225 744 100 35	text=62 /min lines=1
+225 676 48 30	text=Puls lines=1
+225 709 100 35	text=62 /min lines=1
 16 845 238 29	text=Ende der Bausteinseite lines=1
-154 74 94 20	text=Kennzahlen lines=1
+141 71 119 27	text=Kennzahlen lines=1
 # germanLight
 0 0 402 874	id=blocks.ready role=other
 16 80 370 15	role=staticText label=Therapietreue, Statistik heading=True

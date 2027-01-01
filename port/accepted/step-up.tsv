@@ -17,13 +17,13 @@
 16 336 218 29	role=staticText label=6-stelliger App-Code
 28 381 346 35	role=textField label=6-stelliger App-Code actionable=True
 16 440 370 48	role=button label=Mit App-Code bestätigen actionable=True
-124 90 153 20	role=staticText label=Identität bestätigen heading=True
+101 87 199 27	role=staticText label=Identität bestätigen heading=True
 16 78 44 44	id=hl.sheet.close role=button label=Schließen actionable=True
 16 144 370 176	text=Damit gibst du deine Gesundheitsdaten oder einen dauerhaften Zugang dazu weiter. Bestätige, dass du es bist, dann geht es weiter. lines=5
 16 336 218 29	text=6-stelliger App-Code lines=1
 28 381 346 35	lines=1
 35 446 332 35	text=Mit App-Code bestätigen lines=1
-124 90 153 20	text=Identität bestätigen lines=1
+101 87 199 27	text=Identität bestätigen lines=1
 # germanLight
 0 62 402 812	id=stepUp.record.sheet role=other
 16 144 370 58	role=staticText label=Damit gibst du deine Gesundheitsdaten oder einen dauerhaften Zugang dazu weiter. Bestätige, dass du es bist, dann geht es weiter.

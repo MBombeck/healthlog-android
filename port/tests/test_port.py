@@ -370,6 +370,22 @@ class Accepted(unittest.TestCase):
             tree.unlink()
             self.assertEqual(accepted.check(root, root / "accepted"), ["list: accepted, but no longer captured; delete port/accepted/list.tsv"])
 
+    def test_a_text_without_room_is_named_even_when_somebody_accepted_it(self):
+        with tempfile.TemporaryDirectory() as folder:
+            root = pathlib.Path(folder)
+            tree = root / "app/build/outputs/captures/list/germanLargestFont.json"
+            tree.parent.mkdir(parents=True)
+
+            def capture(width, lines):
+                text = {"text": "Not now", "frame": {"x": 0, "y": 0, "width": width, "height": 90}, "lines": lines, "size": 15}
+                tree.write_text(json.dumps({"fontScale": 2, "elements": [], "texts": [text]}))
+                accepted.accept(root, root / "accepted")
+                return accepted.check(root, root / "accepted")
+
+            self.assertEqual(capture(31, 5), ["list/germanLargestFont: 'Not now' is squeezed into 5 lines of 31 dp"])
+            self.assertEqual(capture(90, 5), [])
+            self.assertEqual(capture(31, 2), [])
+
 
 class Forbidden(unittest.TestCase):
     def kotlin(self, line, path="feature/medications/src/main/kotlin/A.kt"):

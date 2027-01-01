@@ -30,6 +30,7 @@ import dev.healthlog.android.designsystem.Font
 import dev.healthlog.android.designsystem.HLCard
 import dev.healthlog.android.designsystem.HLCardLayout
 import dev.healthlog.android.designsystem.HLColor
+import dev.healthlog.android.designsystem.HLDateFormat
 import dev.healthlog.android.designsystem.HLEmptyState
 import dev.healthlog.android.designsystem.HLHaptic
 import dev.healthlog.android.designsystem.HLHitTarget
@@ -67,6 +68,7 @@ import dev.healthlog.android.stores.derivedTodayIntakes
 import dev.healthlog.android.stores.doseStateAsOfLabel
 import dev.healthlog.android.stores.isDoseStateUnconfirmed
 import dev.healthlog.android.stores.markIntakeQuickUndoable
+import dev.healthlog.android.stores.openDosesOverMidnight
 import dev.healthlog.android.util.Calendar
 import dev.healthlog.android.util.HLClock
 import dev.healthlog.android.util.Task
@@ -86,7 +88,7 @@ data class QuickSiteCapture(val intakeId: String, val medication: Medication)
 fun AnstehendeEinnahmenSheet(store: MedicationsStore, doors: DashboardDoors = DashboardDoors(), now: () -> Instant = { HLClock.now() }) {
     val haptics = LocalHapticFeedback.current
     var siteCaptureTarget by remember { mutableStateOf<QuickSiteCapture?>(null) }
-    val snapshot = AnstehendeEinnahmenSheet.makeSnapshot(store.derivedTodayIntakes, store.medications, now = now())
+    val snapshot = AnstehendeEinnahmenSheet.makeSnapshot(store.derivedTodayIntakes, store.medications, now = now(), earlier = store.openDosesOverMidnight(now()))
     val markTaken = { intakeId: String, site: InjectionSite? ->
         Task {
             if (store.markIntakeQuickUndoable(intakeId, IntakeStatus.taken, injectionSite = site) !is WriteOutcome.Failed) haptics.performHapticFeedback(HLHaptic.success)
@@ -267,20 +269,27 @@ object AnstehendeEinnahmenSheet {
         ).joinTo(AnnotatedString.Builder(), ", ").toAnnotatedString()
     }
 
-    /** The doses of today, the overdue first, then those to come, then the settled ones. */
+    /** The time of a dose, with the day when it is not one of today. */
+    fun time(at: Instant, now: Instant, calendar: Calendar = Calendar.current): String {
+        val time = HLTimeFormat.time(at, UserDefaults.standard, calendar.timeZone)
+        return if (calendar.isDate(at, inSameDayAs = now)) time else "${HLDateFormat.dayMonth(at, relativeTo = now, calendar = calendar)}, $time"
+    }
+
+    /** The doses of today and those of [earlier] that can still be taken, the overdue first, then those to come, then the settled ones. */
     fun makeSnapshot(
         todayIntakes: List<MedicationIntake>,
         medications: List<Medication>,
         now: Instant,
         calendar: Calendar = Calendar.current,
         serverDoseState: Boolean = MedicationServerResolvedSlots.isAvailable(),
+        earlier: List<MedicationIntake> = emptyList(),
     ): Snapshot {
         val medicationById = medications.associateBy { it.id }
-        val rows = todayIntakes.filter { calendar.isDate(it.scheduledAt, inSameDayAs = now) }.mapNotNull { intake ->
+        val rows = (earlier + todayIntakes.filter { calendar.isDate(it.scheduledAt, inSameDayAs = now) }).mapNotNull { intake ->
             val medication = medicationById[intake.medicationId]?.takeIf { it.countsAsActive } ?: return@mapNotNull null
             SheetRow(
                 intake, medication,
-                scheduledLabel = HLTimeFormat.time(intake.scheduledAt, UserDefaults.standard),
+                scheduledLabel = time(intake.scheduledAt, now, calendar),
                 // The state of the row where the server resolves it, else the mark on the medication.
                 isOverdue = intake.status == IntakeStatus.pending &&
                     (intake.doseState?.takeIf { serverDoseState }?.isOverdue ?: medication.isServerFlaggedOverdueSlot(intake.scheduledAt)),
@@ -302,8 +311,13 @@ object AnstehendeEinnahmenSheet {
         )
     }
 
-    fun overdueCount(todayIntakes: List<MedicationIntake>, medications: List<Medication>, now: Instant, calendar: Calendar = Calendar.current): Int =
-        makeSnapshot(todayIntakes, medications, now, calendar).rows.count { it.isOverdue }
+    fun overdueCount(
+        todayIntakes: List<MedicationIntake>,
+        medications: List<Medication>,
+        now: Instant,
+        calendar: Calendar = Calendar.current,
+        earlier: List<MedicationIntake> = emptyList(),
+    ): Int = makeSnapshot(todayIntakes, medications, now, calendar, earlier = earlier).rows.count { it.isOverdue }
 }
 // inlined: DoseStateAgeLine, subtitle, emptyState, rows, handleMarkTaken, markTaken: inside the sheet
 // inlined: tintColor: HLTrailingTint.color

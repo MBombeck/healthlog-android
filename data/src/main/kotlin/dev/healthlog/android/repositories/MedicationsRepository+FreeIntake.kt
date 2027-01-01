@@ -82,7 +82,7 @@ suspend fun MedicationsRepository.logIntakeReturningSlot(
         throw error
     }
     noteOwnSingleRouteDose(written, body, writeKey)
-    if (written.slot is IntakeAnsweredSlot.Slot && written.isResolved) {
+    if (written.slot != IntakeAnsweredSlot.Unstated && written.isResolved) {
         OwnDoseWrite.announce(
             OwnDoseWrite.dose(
                 medicationId = written.intake.medicationId, sent = null, pin = null, answered = written.slot,

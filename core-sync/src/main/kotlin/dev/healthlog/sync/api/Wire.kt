@@ -111,18 +111,27 @@ data class StateResponse(
      * off, which is how it starts out.
      */
     val storesRoutes: Boolean? = null,
+    /**
+     * What the server asks the phone to read again, by record type or day
+     * total, because it turned the readings away or lost them. Empty before
+     * HealthLog 1.51.
+     */
+    val rereads: Map<String, WireReread> = emptyMap(),
 ) {
-    /** This answer with the history starting no earlier than [own], what the person chose on this phone. */
-    fun readFrom(own: Instant?): StateResponse {
-        val server = historyFrom?.let { runCatching { Instant.parse(it) }.getOrNull() }
-        return if (own == null || (server != null && server >= own)) this else copy(historyFrom = own.toString())
-    }
+    /** Which requests to send something again are standing, without where each reads from: that moves with the clock. */
+    val rereadKeys: String get() = rereads.toSortedMap().entries.joinToString("") { "${it.key}=${it.value.key};" }
 
     /** Records may carry `device`. */
     val takesOrigin: Boolean get() = RECORD_ORIGIN in capabilities
 
     /** Records may carry `recordingMethod`, and sessions `title` and `notes`. */
     val takesDetail: Boolean get() = RECORD_DETAIL in capabilities
+
+    /** This answer with the history starting no earlier than [own], what the person chose on this phone. */
+    fun readFrom(own: Instant?): StateResponse {
+        val server = historyFrom?.let { runCatching { Instant.parse(it) }.getOrNull() }
+        return if (own == null || (server != null && server >= own)) this else copy(historyFrom = own.toString())
+    }
 
     /** Batches may go gzip-compressed. */
     val takesGzip: Boolean get() = GZIP in capabilities
@@ -133,20 +142,28 @@ data class StateResponse(
     /** An exercise session may carry `totals`, `samples` and `route`. */
     val takesWorkoutDetail: Boolean get() = WORKOUT_DETAIL in capabilities
 
-    /** A day total may say which number of this phone it stands in for ([WireAggregate.replaces]). */
-    val takesReplaces: Boolean get() = DAY_TOTAL_REPLACES in capabilities
-
     /** GPS tracks sent are kept, so they are worth fetching, and worth asking the user for. */
     val takesRoutes: Boolean get() = takesWorkoutDetail && storesRoutes == true
+
+    /** A day total may carry `replaces`; the server then makes it smaller only for the phone that sent it. */
+    val takesDayTotalReplaces: Boolean get() = DAY_TOTAL_REPLACES in capabilities
+
+    /** The same for a meal. */
+    val takesMealReplaces: Boolean get() = MEAL_REPLACES in capabilities
 
     companion object {
         const val RECORD_ORIGIN = "record-origin"
         const val RECORD_DETAIL = "record-detail"
-        const val DAY_TOTAL_REPLACES = "day-total-replaces"
         const val GZIP = "gzip"
         const val WORKOUT_DETAIL = "workout-detail"
+        const val DAY_TOTAL_REPLACES = "day-total-replaces"
+        const val MEAL_REPLACES = "meal-replaces"
     }
 }
+
+/** [key] changes with every request; [from] is the instant to read from, null for the whole history. */
+@Serializable
+data class WireReread(val key: String = "", val from: String? = null)
 
 /** Defaults are the server's own limits. */
 @Serializable
@@ -249,6 +266,8 @@ data class WireRecord(
     val totals: WireWorkoutTotals? = null,
     /** An exercise session's GPS track. Only with [StateResponse.WORKOUT_DETAIL]. */
     val route: List<WireRoutePoint>? = null,
+    /** A meal: the mark the server gave this phone for it last, JSON null without one. Only with [StateResponse.MEAL_REPLACES]. */
+    val replaces: JsonElement? = null,
 )
 
 /**
@@ -301,11 +320,6 @@ data class WireAggregate(
     val value: Double? = null,
     /** A total computed earlier than the stored one is answered `stale`. */
     val computedAt: String? = null,
-    /**
-     * Day totals: what this phone sent for the day before ([dev.healthlog.sync.sync.SentTotals]),
-     * a JSON null when it never did. Left out for a server that does not know it.
-     */
-    val replaces: JsonElement? = null,
     /** The local hour, `YYYY-MM-DDTHH`. */
     val hour: String? = null,
     val zoneOffsetSeconds: Int? = null,
@@ -323,10 +337,13 @@ data class WireAggregate(
     /** False tells the server to hold no per-app data for the day, and `apps` is left out. */
     val appLevel: Boolean? = null,
     val apps: List<WireApp>? = null,
+    /**
+     * A day total: what this phone sent for the day last, a list when it does
+     * not know which of several arrived, JSON null when it never sent one.
+     * Only with [StateResponse.DAY_TOTAL_REPLACES].
+     */
+    val replaces: JsonElement? = null,
 ) {
-    /** The sum of a whole local day, not a day of phone use and not an hour. */
-    val isDayTotal: Boolean get() = day != null && value != null
-
     companion object {
         const val STEPS = "STEPS_COUNT_TOTAL"
         const val ACTIVE_CALORIES = "ACTIVE_CALORIES_TOTAL"
@@ -402,8 +419,16 @@ data class BatchResponse(
             answered("delete").containsAll(request.deletes.indices.toList())
     }
 
+    /**
+     * The server had trouble storing an item, and may manage it at the next
+     * try. HealthLog up to 1.50 says so in a 200, item by item; 1.51 answers
+     * 500 for the whole batch.
+     */
+    val unwritten: Boolean get() = results.any { it.reason in UNWRITTEN }
+
     companion object {
         val FINAL = setOf("inserted", "updated", "unchanged", "skipped", "rejected", "deleted", "not_found")
+        private val UNWRITTEN = setOf("write_failed", "upsert_failed")
     }
 }
 
@@ -413,7 +438,21 @@ data class ItemResult(
     val index: Int = 0,
     val status: String = "",
     val reason: String? = null,
+    /** On a stored meal that carried `replaces`: names what the server holds now. Opaque. */
+    val state: String? = null,
+    /**
+     * On an item the server keeps as several rows (a blood pressure, a night,
+     * a heart-rate series, a day of phone use): those it refused for good,
+     * also beside `inserted`. Absent before HealthLog 1.51.
+     */
+    val refusedRows: RefusedRows? = null,
+    /** The parts of an exercise session (samples, route, totals) the server could not read and stored it without. Since HealthLog 1.51. */
+    val omitted: List<String> = emptyList(),
 )
+
+/** How many rows, and why the first. Sending the item again does not store them. */
+@Serializable
+data class RefusedRows(val count: Int = 0, val reason: String = "")
 
 // ---------------------------------------------------------------- errors
 

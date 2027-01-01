@@ -15,14 +15,15 @@ import dev.healthlog.android.designsystem.OnChange
 import dev.healthlog.android.designsystem.Sheet
 import dev.healthlog.android.models.DailyAsk
 import dev.healthlog.android.models.IntakeStatus
+import dev.healthlog.android.models.MedicationIntake
 import dev.healthlog.android.models.MetricKind
 import dev.healthlog.android.models.ServerFeatureKeys
 import dev.healthlog.android.screens.insights.bloodpressureweek.BloodPressureWeekModel
 import dev.healthlog.android.screens.insights.bloodpressureweek.BloodPressureWeekStartResult
 import dev.healthlog.android.screens.insights.bloodpressureweek.BloodPressureWeekStartSheet
-import dev.healthlog.android.screens.medications.MedicationDetailDoseActions
 import dev.healthlog.android.stores.AppContainer
 import dev.healthlog.android.stores.MedicationsStore
+import dev.healthlog.android.stores.isSynthesizedPlaceholder
 import dev.healthlog.android.stores.markIntakeQuick
 import dev.healthlog.android.stores.tapDose
 import dev.healthlog.android.stores.openAboutMe
@@ -53,7 +54,8 @@ fun TodayAsksHost(container: AppContainer, doors: DashboardDoors, onShowIntakes:
         store.noteAskOpened()
         doors.openWeb(path)
     }
-    TodayAsksCard(store.shownAsks, onAction = { ask, action ->
+    val asks = store.shownAsks.map { ask -> TodayAskRoute.offered(ask) { snoozable(it, container.medicationsStore) != null } }
+    TodayAsksCard(asks, onAction = { ask, action ->
         when (val route = TodayAskRoute.resolve(action, of = ask)) {
             // The sheet is the one way to take a dose here; the digest is read again once the doses of the day change.
             TodayAskRoute.TakeDose -> onShowIntakes()
@@ -97,10 +99,13 @@ fun TodayAsksHost(container: AppContainer, doors: DashboardDoors, onShowIntakes:
     }
 }
 
+/** The open dose of the medication, when it has a row that can wait. */
+private fun snoozable(medicationId: String, store: MedicationsStore): MedicationIntake? =
+    store.medications.firstOrNull { it.id == medicationId }?.let { store.tapDose(it, now = HLClock.now()).recorded }?.takeUnless { it.isSynthesizedPlaceholder }
+
 /** The open dose of the medication waits. False when there is none any more. */
 private suspend fun snooze(medicationId: String, store: MedicationsStore): Boolean {
-    val medication = store.medications.firstOrNull { it.id == medicationId } ?: return false
-    val dose = store.tapDose(medication, now = HLClock.now()).recorded?.takeIf { it.id.isNotEmpty() } ?: return false
+    val dose = snoozable(medicationId, store) ?: return false
     return store.markIntakeQuick(intakeId = dose.id, status = IntakeStatus.snoozed).didLand
 }
 
@@ -108,13 +113,12 @@ private suspend fun snooze(medicationId: String, store: MedicationsStore): Boole
 @Composable
 fun TodayScoreRowHost(container: AppContainer, doors: DashboardDoors, modifier: Modifier = Modifier) {
     val store = container.overview.dailyDigestStore
-    val digest = store.digest
-    when {
-        // The health score and the scores of the night come from two reads. The row waits for both, so it stands whole at once.
-        !store.hasLoadedOnce || digest == null && store.isLoading -> TodayScoreRowSkeleton(modifier)
-        digest == null && store.error != null -> TodayHeroHost.RetryCard(modifier) { Task { store.refresh() } }
-        else -> TodayTimedScoreRow(
-            TodayScoreRowPresentation.tiles(digest = digest, morning = store.morning, isModuleEnabled = { container.moduleGate.isEnabled(it) }),
+    // The health score and the scores of the night come from two reads. The row waits for both, so it stands whole at once.
+    when (TodayFirstRead.of(store, isOnline = container.backendAvailability.isOnline)) {
+        TodayFirstRead.waits -> TodayScoreRowSkeleton(modifier)
+        TodayFirstRead.failed -> TodayHeroHost.RetryCard(modifier, isLoading = store.isLoading && container.backendAvailability.isOnline) { Task { store.refresh() } }
+        TodayFirstRead.here -> TodayTimedScoreRow(
+            TodayScoreRowPresentation.tiles(digest = store.digest, morning = store.morning, isModuleEnabled = { container.moduleGate.isEnabled(it) }),
             store, container.overview.dashboardLayoutStore,
             onOpen = { TodayScoreDetail.open(it.id, container, doors) },
             modifier = modifier,
@@ -137,7 +141,8 @@ fun TodayHomeDReads(container: AppContainer) {
     val isOn = TodayHomeD.isOn(featureKeys = ServerFeatureKeys.storedValue())
     val reads = TodayHomeDReads.readsDigest(isOn = isOn, topCardVisible = container.overview.dashboardLayoutStore.todayCardVisible)
     val lifecycle = LocalLifecycleOwner.current.lifecycle
-    LaunchedEffect(reads, lifecycle) {
+    // A new look when the connection comes back. A read that still waits for the one that is gone ends with it.
+    LaunchedEffect(reads, lifecycle, container.backendAvailability.isOnline) {
         if (!reads) return@LaunchedEffect
         // Midnight while the page is open: the store looks at the day of the profile itself.
         lifecycle.repeatOnLifecycle(Lifecycle.State.STARTED) {

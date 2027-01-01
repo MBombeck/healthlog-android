@@ -447,7 +447,7 @@ private fun EditMedicationSheetState.propertiesSection(packagingAnchor: Modifier
     MedicationCategoryPicker(category, { category = it }, categories, container.medicationsRepo)
     HLFormPicker(localizedString("Class"), treatmentClass, { treatmentClass = it }, MedicationTreatmentClassOption.entries) { it.displayName }
     HLFormPicker(
-        localizedString("med.schedule.advanced.deliveryForm.label"), deliveryForm, { deliveryForm = it }, MedicationDeliveryFormOption.entries,
+        localizedString("med.schedule.advanced.deliveryForm.label"), deliveryForm, { deliveryForm = it }, MedicationDeliveryFormOption.offered(stored = deliveryForm),
     ) { it.labelKey }
     InjectionSiteTrackingSection(
         isInjection = deliveryForm == MedicationDeliveryFormOption.injection,

@@ -72,6 +72,7 @@ import dev.healthlog.android.stores.measurementsStore
 import dev.healthlog.android.testing.capture.CaptureVariant
 import dev.healthlog.android.testing.capture.CapturedScreen
 import dev.healthlog.android.testing.capture.ScreenCapture
+import dev.healthlog.android.testing.capture.settle
 import dev.healthlog.android.util.HLClock
 import dev.healthlog.android.util.InMemoryUserDefaults
 import dev.healthlog.android.util.ProfileTimeZoneBox
@@ -148,6 +149,19 @@ class MeasurementsCapture(private val variant: CaptureVariant) : ScreenCapture(v
         }
         onAllNodes(hasText(localized("Recent")))[0].performClick()
         waitFor("measurements.chrono.strip")
+    }
+
+    /** What a sleep apnea device and a phone sent stands under its name. */
+    @Test fun pickerDevices() {
+        val screen = page("measurements-picker-devices", MeasurementsRoute.picker, MeasurementsWorld(hasDevices = true), "measurements.picker.row.weight") {
+            onAllNodes(hasScrollToNodeAction()).onLast().performScrollToNode(hasTestTag("measurements.picker.row.papUsage"))
+        }
+        if (variant == CaptureVariant.germanLight) assertTrue("${screen.elements.map { it.label }}", screen.elements.any { "CPAP-Nutzung" in it.label.orEmpty() })
+    }
+
+    /** A night without a row is missing from the list and not a night of zero minutes. */
+    @Test fun papList() {
+        page("measurements-list-pap", MeasurementListRoute(MetricKind.papUsage), MeasurementsWorld(hasDevices = true), "measurements.list.search")
     }
 
     // MARK: - Every reading of one kind
@@ -582,6 +596,7 @@ class MeasurementsCapture(private val variant: CaptureVariant) : ScreenCapture(v
             waitFor("customMetrics.row.grip")
             tap("customMetrics.row.grip")
             waitFor("customMetric.detail.allValues")
+            settle()
             onNodeWithTag("customMetric.detail.allValues", useUnmergedTree = true).performScrollTo()
             tap("customMetric.detail.allValues")
             waitFor("customMetric.values.row.e0")

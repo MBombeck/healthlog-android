@@ -52,14 +52,14 @@
 32 867 338 44	role=switch label=Laut erinnern value=0 actionable=True
 32 927 338 75	role=switch label=Kritische Hinweise, Vom System nicht erlaubt value=0 actionable=True
 16 1026 238 29	id=blocks.end role=staticText label=Ende der Bausteinseite
-176 74 49 20	role=staticText label=Zeilen heading=True
+170 71 62 27	role=staticText label=Zeilen heading=True
 16 62 44 44	id=BackButton role=button label=Zurück actionable=True
 32 152 338 71	role=staticText label=Systolisch, 128 mmHg
 32 239 338 71	role=staticText label=Diastolisch, 82 mmHg
 32 342 338 83	role=button label=Token anlegen actionable=True
 32 441 44 44	role=button label=Entfernen actionable=True
 84 441 286 44	role=staticText label=08:00
-123 90 156 20	role=staticText label=Blutdruck eintragen heading=True
+101 87 200 27	role=staticText label=Blutdruck eintragen heading=True
 16 78 44 44	id=hl.sheet.close role=button label=Abbrechen actionable=True
 342 78 44 44	id=hl.sheet.confirm role=button label=Speichern actionable=True
 16 136 370 64	text=Zeile mit Symbol und langem Titel lines=2
@@ -76,14 +76,14 @@
 32 933 221 32	text=Kritische Hinweise lines=1
 32 973 338 29	text=Vom System nicht erlaubt lines=1
 16 1026 238 29	text=Ende der Bausteinseite lines=1
-176 74 49 20	text=Zeilen lines=1
+170 71 62 27	text=Zeilen lines=1
 32 152 123 32	text=Systolisch lines=1
 32 188 134 35	text=128 mmHg lines=1
 32 239 131 32	text=Diastolisch lines=1
 32 275 124 35	text=82 mmHg lines=1
 32 393 174 32	text=Token anlegen lines=1
 84 447 72 32	text=08:00 lines=1
-123 90 156 20	text=Blutdruck eintragen lines=1
+101 87 200 27	text=Blutdruck eintragen lines=1
 # germanLight
 0 0 402 874	id=blocks.ready role=other
 16 136 370 15	role=staticText label=Zeile mit Symbol und langem Titel heading=True

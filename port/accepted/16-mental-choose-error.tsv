@@ -15,13 +15,13 @@
 79 234 245 35	role=staticText label=Konnte nicht laden heading=True
 32 276 338 176	role=staticText label=Das heißt nicht, dass keine Ergebnisse vorliegen. Die Liste konnte nur nicht abgerufen werden. Versuche es erneut.
 41 465 320 48	id=async.list.error.retry role=button label=Erneut versuchen actionable=True
-101 74 201 20	role=staticText label=Seelisches Wohlbefinden heading=True
+74 71 255 27	role=staticText label=Seelisches Wohlbefinden heading=True
 16 62 44 44	id=BackButton role=button label=Zurück actionable=True
 16 136 370 35	text=Check-in auswählen lines=1
 79 234 245 35	text=Konnte nicht laden lines=1
 32 276 338 176	text=Das heißt nicht, dass keine Ergebnisse vorliegen. Die Liste konnte nur nicht abgerufen werden. Versuche es erneut. lines=5
 105 471 231 35	text=Erneut versuchen lines=1
-101 74 201 20	text=Seelisches Wohlbefinden lines=1
+74 71 255 27	text=Seelisches Wohlbefinden lines=1
 # germanLight
 16 136 370 20	role=staticText label=Check-in auswählen heading=True
 127 219 147 20	role=staticText label=Konnte nicht laden heading=True

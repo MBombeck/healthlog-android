@@ -40,7 +40,7 @@
 # germanLargestFont
 32 136 338 63	role=button label=Mutter: Bluthochdruck actionable=True actions=['Löschen', 'Bearbeiten']
 32 215 338 63	role=button label=Großvater (väterlich): Diabetes Typ 2 actionable=True actions=['Löschen', 'Bearbeiten']
-127 74 148 20	role=staticText label=Familienanamnese heading=True
+106 71 189 27	role=staticText label=Familienanamnese heading=True
 16 62 44 44	id=BackButton role=button label=Zurück actionable=True
 342 62 44 44	id=familyHistory.toolbar.add role=button label=Eintrag hinzufügen actionable=True
 16 152 370 30	role=staticText label=Angehörige:r heading=True
@@ -56,14 +56,14 @@
 323 507 47 32	role=button label=Erhöhen actionable=True
 16 589 370 30	role=staticText label=Notiz heading=True
 32 634 338 72	role=textField label=Notiz actionable=True
-143 90 116 20	role=staticText label=Eintrag ändern heading=True
+126 87 149 27	role=staticText label=Eintrag ändern heading=True
 16 78 44 44	id=hl.sheet.close role=button label=Abbrechen actionable=True
 342 78 44 44	id=hl.sheet.confirm role=button label=Speichern actionable=True
 32 136 176 32	text=Bluthochdruck lines=1
 32 170 299 29	text=Mutter, Beginn mit 52 Jahren lines=1
 32 215 177 32	text=Diabetes Typ 2 lines=1
 32 249 211 29	text=Großvater (väterlich) lines=1
-127 74 148 20	text=Familienanamnese lines=1
+106 71 189 27	text=Familienanamnese lines=1
 16 152 370 30	text=Angehörige:r lines=1
 32 198 188 32	text=Verwandtschaft lines=1
 32 234 81 32	text=Mutter lines=1
@@ -75,7 +75,7 @@
 16 589 370 30	text=Notiz lines=1
 32 634 338 72	lines=1
 32 653 338 35	text=Notiz lines=1
-143 90 116 20	text=Eintrag ändern lines=1
+126 87 149 27	text=Eintrag ändern lines=1
 # germanLight
 32 136 338 44	role=button label=Mutter: Bluthochdruck actionable=True actions=['Löschen', 'Bearbeiten']
 32 196 338 44	role=button label=Großvater (väterlich): Diabetes Typ 2 actionable=True actions=['Löschen', 'Bearbeiten']

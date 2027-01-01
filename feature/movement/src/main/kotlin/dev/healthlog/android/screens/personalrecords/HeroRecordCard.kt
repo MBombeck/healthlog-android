@@ -48,6 +48,7 @@ import dev.healthlog.android.designsystem.Image
 import dev.healthlog.android.designsystem.LocalDynamicTypeSize
 import dev.healthlog.android.designsystem.RoundedRectangle
 import dev.healthlog.android.designsystem.Text
+import dev.healthlog.android.designsystem.hlBounces
 import dev.healthlog.android.designsystem.hlShadow
 import dev.healthlog.android.designsystem.localizedString
 import dev.healthlog.android.designsystem.opacity
@@ -87,7 +88,7 @@ fun HeroRecordCard(record: PersonalRecord, units: UnitPreferences, modifier: Mod
     ) {
         TrophyWatermark(ink, Modifier.matchParentSize())
         Column(Modifier.fillMaxWidth().heightIn(min = 280.dp).padding(HLSpace.xl), Arrangement.spacedBy(HLSpace.md)) {
-            Image(record.glyphName, font = Font.hlIcon(HLIconSize.cover), foregroundStyle = ink)
+            Image(record.glyphName, Modifier.hlBounces(), Font.hlIcon(HLIconSize.cover), foregroundStyle = ink)
             Column(verticalArrangement = Arrangement.spacedBy(HLSpace.xxs)) {
                 Text(value, font = HLValueSize.hero.numberFont.monospacedDigit(), foregroundStyle = ink, lineLimit = 1, minimumScaleFactor = 0.75f)
                 Text(unit, font = HLValueSize.hero.unitFont, foregroundStyle = ink.opacity(0.8))
@@ -158,6 +159,6 @@ object HeroRecordCard {
 internal val PersonalRecord.glyphName: String
     get() = kind?.descriptor?.sfSymbol ?: "rosette"
 
-// omitted: kindGlyph, hasAppeared: the sign bounces once when the card appears; symbols here have no such effect
+// inlined: kindGlyph, hasAppeared, symbolEffect: hlBounces, in the card
 // inlined: backgroundGradient, content, formattedValue, unitLabel, achievedAtLabel, numberFormatter: in the card
 // omitted: numericText: digits that roll; a record does not change while it is looked at

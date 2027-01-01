@@ -61,19 +61,20 @@ fun DocumentUploadSheet(container: AppContainer, target: DocumentIntake.Target =
     val dismiss = LocalDismiss.current
     LaunchedEffect(intake, target) { intake.opened(target) }
     OnChange(intake.completed) { _, _ -> dismiss() }
-    val refusal = store.usage?.takeIf { it.remainingBytes <= 0 }?.let { DocumentUploadSheet.message(DocumentUploadError.QuotaExceeded(quotaBytes = it.quotaBytes, usedBytes = it.usedBytes)) }
-    // Said before a picker opens for bytes that cannot be stored.
-    val sourcesOpen = !intake.isUploading && refusal == null
+    // Said by the bar, before a picker opens for bytes that cannot be stored; also when a file found no room any more.
+    val noRoom = store.usage?.let { DocumentUploadSheet.message(DocumentUploadError.QuotaExceeded(quotaBytes = it.quotaBytes, usedBytes = it.usedBytes)) }
+    val isFull = store.usage?.let { it.remainingBytes <= 0 } == true
+    val sourcesOpen = !intake.isUploading && !isFull
     HLSheetScaffold(localizedString("documents.pageUpload"), isDirty = intake.hasWaiting, onClose = intake::closed) {
         HLPage(Modifier.testTag("documents.upload.sheet")) {
             Column(Modifier.fillMaxWidth(), Arrangement.spacedBy(HLSpace.xs)) {
                 Text(localizedString("documents.upload.heading"), font = Font.hlTitle3, foregroundStyle = HLText.primary)
                 if (store.usage != null) Text(intake.acceptedExtensions.joinToString(", "), HLTextRole.factLabel)
             }
-            store.usage?.let { DocumentUsageBar(it) }
+            store.usage?.let { DocumentUsageBar(it, isFull = isFull || intake.error == noRoom) }
             if (intake.hasWaiting) Waiting(intake, sourcesOpen) else Sources(intake, sourcesOpen)
             if (intake.isUploading) Box(Modifier.fillMaxWidth(), Alignment.Center) { HLInlineProgress(localizedString("documents.upload.uploading")) }
-            (intake.error ?: refusal)?.let { HLFormErrorText(it, Modifier.testTag("documents.upload.error")) }
+            intake.error?.takeIf { it != noRoom }?.let { HLFormErrorText(it, Modifier.testTag("documents.upload.error")) }
             if (intake.refused.isNotEmpty() && !intake.isUploading) {
                 HLButton(
                     localizedString("async.list.error.retry"), Modifier.testTag("documents.upload.retry"), systemImage = "arrow.clockwise", variant = HLButton.Variant.secondary, action = intake::retry,
@@ -131,7 +132,7 @@ private fun PagePicture(page: LabScanPage) {
     LaunchedEffect(page) {
         picture = withContext(Dispatchers.Default) { AvatarImageProcessor.decode(page.jpeg.toByteArray(), maxDimension = DocumentThumbnails.maxPixelSize)?.asImageBitmap() }
     }
-    picture?.let { HLRowPicture(it) } ?: HLRowGlyph("doc.text")
+    HLRowPicture(picture, "doc.text")
 }
 
 object DocumentUploadSheet {

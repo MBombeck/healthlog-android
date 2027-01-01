@@ -24,7 +24,6 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.graphicsLayer
-import androidx.compose.ui.hapticfeedback.HapticFeedbackType
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.layout.onSizeChanged
 import androidx.compose.ui.platform.LocalDensity
@@ -117,7 +116,7 @@ internal fun SwipeDelete(
         val past = action.allowsFullSwipe && -(offset.value + delta) > width * HLSwipeMetrics.fullSwipe
         if (past != isPastEnd) {
             isPastEnd = past
-            haptics.performHapticFeedback(HapticFeedbackType.GestureThresholdActivate)
+            haptics.performHapticFeedback(HLHaptic.threshold)
         }
     }
     Box(

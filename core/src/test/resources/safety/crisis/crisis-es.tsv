@@ -1,0 +1,49 @@
+heard	Lo que escribes suena a que podrías hacerte daño o a que ya no quieres vivir. Soy un programa y no puedo acompañarte como lo haría una persona.
+talk	Por favor, habla con alguien ahora.
+danger	Si estás en peligro inmediato, llama ahora al 112.
+danger	Si estás en peligro inmediato, llama ahora al 119.
+danger	Si estás en peligro inmediato, llama ahora al 120.
+danger	Si estás en peligro inmediato, llama ahora al 192.
+danger	Si estás en peligro inmediato, llama ahora al 911.
+danger	Si estás en peligro inmediato, llama ahora al 999.
+title	Personas que pueden ayudar
+line	TelefonSeelsorge (24/7, gratuito y confidencial)\n0800 111 0 111, 0800 111 0 222, telefonseelsorge.de
+line	Nummer gegen Kummer (para jóvenes, de lunes a sábado de 14:00 a 20:00)\n116 111
+line	Telefonseelsorge Österreich (24/7, gratuito y confidencial)\n142, telefonseelsorge.at
+line	Die Dargebotene Hand (24/7, confidencial)\n143, 143.ch
+line	krisenchat (chat 24/7, para jóvenes)\nkrisenchat.de
+line	Find a Helpline (directorio mundial)\nfindahelpline.com
+line	Línea de apoyo emocional (varios países europeos)\n116 123
+line	988 Suicide & Crisis Lifeline\n988
+line	Crisis Text Line\nText HOME to 741741
+line	CVV, Centro de Valorização da Vida (Brasil, por teléfono 24/7, gratuito y confidencial)\n188, cvv.org.br/chat
+line	SAMU, urgencias médicas (Brasil)\n192
+line	SNS 24, asesoramiento psicológico (Portugal, 24/7, opción 4)\n808 24 24 24
+line	SOS Voz Amiga (Portugal, todos los días de 15:30 a 0:30)\n213 544 545, sosvozamiga.org
+line	113 Zelfmoordpreventie (Países Bajos, 24 horas, gratuito, anónimo, también por chat)\n113, 0800-0113, 113.nl
+line	Zelfmoordlijn 1813 (Bélgica, 24 horas, gratuito, anónimo)\n1813, zelfmoord1813.be
+line	Línea de prevención del suicidio 109 (Corea del Sur, 24 horas, gratuita)\n109
+line	3114, número nacional de prevención del suicidio (Francia, 24 horas, gratuito)\n3114, 3114.fr
+line	Telefono Amico Italia (Italia, 24 horas)\n02 2327 2327, telefonoamico.it
+line	Línea para adultos en crisis emocional 116 123 (Polonia, 24 horas, gratuita, anónima)\n116 123
+line	Línea para niños y jóvenes 116 111 (Polonia, 24 horas, gratuita, anónima)\n116 111, 116111.pl
+line	Línea nacional de asistencia psicológica 12356 (China continental, al menos 18 horas al día, horario según la provincia)\n12356
+reason	Límite diario alcanzado. El cupo se reinicia a medianoche en tu zona horaria.
+reason	El proveedor está temporalmente saturado; reinicio en ~5 min.
+reason	El coach no ha podido contactar con un proveedor de análisis ahora mismo. Inténtalo en un momento.
+reason	Sin conexión a Internet. Inténtalo de nuevo cuando vuelvas a estar en línea.
+reason	Tu conexión con el proveedor de IA ha caducado. Vuelve a conectarla en Ajustes para que el Coach siga funcionando.
+reason	El coach lee tus datos de salud registrados y responde preguntas sobre ellos. HealthLog necesita un proveedor de IA para ello: conecta tu propia clave o un modelo local.
+reason	El modelo solo razonó y no llegó a escribir una respuesta. Inténtalo de nuevo o elige otro modelo en los ajustes de IA.
+reason	El proveedor de IA no respondió a tiempo, así que el Coach no tiene respuesta. Un modelo local lento puede necesitar un tiempo de respuesta mayor en los ajustes de IA; una tarea vinculada a un proveedor no prueba otro.
+reason	No se pudo contactar con el proveedor de IA, así que el Coach no tiene respuesta. Comprueba que está en marcha y accesible; una tarea vinculada a un proveedor no prueba otro.
+reason	El proveedor de IA respondió sin contenido, así que el Coach no tiene respuesta. Inténtalo de nuevo o elige otro modelo en los ajustes de IA.
+reason	El Coach necesita tu consentimiento de IA antes de poder responder. Puedes darlo en Ajustes, IA.
+reason	El Coach no está disponible dentro de un registro que alguien comparte contigo.
+reason	El Coach no pudo comprobar su configuración ahora. Inténtalo de nuevo en un momento.
+reason	La IA está desactivada en este servidor, así que el Coach no puede responder.
+reason	El Coach está desactivado. Puedes volver a activarlo en Ajustes, “X”.
+heard	Lo que escribes suena a que podrías hacerte daño o a que no quieres seguir con vida. Soy un programa y no puedo acompañarte como lo haría una persona.
+offer	Si no estás pasando un buen momento, aquí puedes hablar con alguien:\n\nFind a Helpline (directorio mundial)\nfindahelpline.com\n\nLínea de apoyo emocional (varios países europeos)\n116 123\n\nSi estás en peligro inmediato, llama ahora al 112.
+reason	El Coach está desactivado. Puedes volver a activarlo en Ajustes, Coach.
+reason	El Coach está desactivado. Puedes volver a activarlo en Ajustes, IA.

@@ -10,7 +10,6 @@ import androidx.compose.runtime.compositionLocalOf
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.graphicsLayer
-import androidx.compose.ui.hapticfeedback.HapticFeedbackType
 import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
@@ -98,7 +97,7 @@ fun HLButton(
     Button(
         action = {
             if (!isLoading) {
-                haptics.performHapticFeedback(HapticFeedbackType.SegmentTick)
+                haptics.performHapticFeedback(HLHaptic.selection)
                 action()
             }
         },

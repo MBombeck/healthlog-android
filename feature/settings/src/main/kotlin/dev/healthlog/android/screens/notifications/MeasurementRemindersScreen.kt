@@ -18,6 +18,7 @@ import androidx.compose.ui.semantics.onClick
 import androidx.compose.ui.semantics.semantics
 import dev.healthlog.android.designsystem.Button
 import dev.healthlog.android.designsystem.ContextMenu
+import dev.healthlog.android.designsystem.HLAfter
 import dev.healthlog.android.designsystem.HLBadge
 import dev.healthlog.android.designsystem.HLBlockLoading
 import dev.healthlog.android.designsystem.HLButton
@@ -93,21 +94,23 @@ fun MeasurementRemindersScreen(container: AppContainer, onBack: () -> Unit) {
             HlDeleteConfirmation {
                 HLPage {
                     NextVisitSection(visit, pulls)
-                    if (VorsorgeCard.shouldShowEmptyState(store.reminders)) {
-                        if (store.isLoading) HLCard { HLBlockLoading(rows = 2) } else EmptyCard { isCreating = true }
-                    } else {
-                        for (row in store.reminders) {
-                            key(row.id) {
-                                VorsorgeReminderCardView(
-                                    row, store,
-                                    recent = { kind -> container.measurementsRepo.recent(kind, 7).map { it.primaryValue }.reversed() },
-                                    onMeasure = measure, onCheckIn = checkIn, onEdit = { editing = row }, onOpenDetail = { detail = row },
-                                )
+                    HLAfter(visit.phase != NextVisitModel.Phase.Loading) {
+                        if (VorsorgeCard.shouldShowEmptyState(store.reminders)) {
+                            if (store.isLoading) HLCard { HLBlockLoading(rows = 2) } else EmptyCard { isCreating = true }
+                        } else {
+                            for (row in store.reminders) {
+                                key(row.id) {
+                                    VorsorgeReminderCardView(
+                                        row, store,
+                                        recent = { kind -> container.measurementsRepo.recent(kind, 7).map { it.primaryValue }.reversed() },
+                                        onMeasure = measure, onCheckIn = checkIn, onEdit = { editing = row }, onOpenDetail = { detail = row },
+                                    )
+                                }
                             }
                         }
+                        if (VorsorgeCard.showsSources(store.reminders)) HLSourcesLink(MedicalSourceTopic.Vorsorge)
+                        TreatmentSeriesSection(series, pulls, container)
                     }
-                    if (VorsorgeCard.showsSources(store.reminders)) HLSourcesLink(MedicalSourceTopic.Vorsorge)
-                    TreatmentSeriesSection(series, pulls, container)
                     HLSyncStatusFooter(screenLoading = store.isLoading)
                 }
             }

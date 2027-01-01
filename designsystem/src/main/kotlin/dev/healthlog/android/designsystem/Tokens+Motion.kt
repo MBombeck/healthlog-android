@@ -26,6 +26,9 @@ object HLMotion {
     const val progressDuration = 0.28
     fun <T> progress(): FiniteAnimationSpec<T> = tween(durationMillis = 280, easing = EaseOut)
 
+    /** A series or a ring that is seen for the first time. Not from iOS, where both stand there at once. */
+    fun <T> draw(): FiniteAnimationSpec<T> = tween(durationMillis = 600, easing = EaseOut)
+
     const val parallaxRate = 1.3f
     const val parallaxFadeDistance = 80f
     const val parallaxFadeFloor = 0.6f
@@ -67,6 +70,10 @@ internal object UnmeasuredMotion {
     /** A menu that grows out of its button. */
     fun menu(): SpringSpec<Float> = swiftUISpring(response = 0.3, dampingFraction = 0.82)
 
+    /** A menu that goes is quicker than one that comes, and follows the back gesture by a part of its way. */
+    fun menuGoes(): FiniteAnimationSpec<Float> = tween(160, easing = EaseOut)
+    const val menuFollowsBack = 0.4f
+
     /** A long press: how dark and how blurred the page becomes behind what was pressed, and how much that grows. */
     const val contextShade = 0.22f
     val contextBlur: Dp = 20.dp
@@ -82,12 +89,16 @@ internal object UnmeasuredMotion {
     /** A row of a list that is swiped aside, opens or closes. In pixels. */
     fun swipe(): SpringSpec<Float> = swiftUISpring(response = 0.35, dampingFraction = 0.9, visibilityThreshold = 0.5f)
 
+    /** The bounce of a symbol: how large it becomes, the way up and the way back. */
+    const val bounceScale = 1.2f
+    fun bounceUp(): SpringSpec<Float> = swiftUISpring(response = 0.15, dampingFraction = 1.0, visibilityThreshold = 0.001f)
+    fun bounceDown(): SpringSpec<Float> = swiftUISpring(response = 0.3, dampingFraction = 0.6, visibilityThreshold = 0.001f)
+
     /** How far a plain button dims under the finger. It also dims at once, where iOS may take a moment. */
     const val plainButtonOpacity = 0.75f
 
     // Not drawn yet for the same reason: how a menu, a calendar and the wheels
-    // of a clock go, how an alert comes and goes, the bounce of a symbol, the
-    // knob of a switch under a finger that drags it.
+    // of a clock go, how an alert comes and goes, the knob of a switch under a finger that drags it.
 }
 
 /**

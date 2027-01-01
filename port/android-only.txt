@@ -25,20 +25,25 @@ platform/src/main/**/services/AccessibilityReadingTime.kt: what the system recom
 platform/src/main/**/util/SharedPreferencesUserDefaults.kt: UserDefaults on the phone
 data/src/main/**/stores/AlreadyTakenNoticeStore.kt: says in the app what iOS says with a notification, one after the other and only while somebody can see it, where the phone shows no notification
 data/src/main/**/repositories/MedicationsRepository+SeenIntakes.kt: a late correction or delete goes out only while the row is what the page showed; iOS sends it either way
+data/src/main/**/repositories/ManagedProfiles.kt: whether the account cares for a profile; the app was started with the name of the account only
 data/src/main/**/services/CreateAttempt.kt: from iOS 1.8; its line in map.tsv comes when port/ios-ref moves there
 data/src/main/**/repositories/OutboxQueue+Turns.kt: two changes of one record keep their order; in iOS 1.7 a waiting older one writes over a newer one
 designsystem/src/main/**/Alert.kt: .alert
 designsystem/src/main/**/AppleRegions.kt: how iOS writes clocks and numbers per region
+designsystem/src/main/**/Arrival.kt: loaded content comes up in its card instead of replacing the skeleton in one frame
+designsystem/src/main/**/Bounce.kt: .symbolEffect(.bounce)
 designsystem/src/main/**/Button.kt: Button
 designsystem/src/main/**/ChartPath.kt: the line of LineMark
 designsystem/src/main/**/DatePicker.kt: DatePicker
 designsystem/src/main/**/DeviceClock.kt: the 24-hour switch of the phone
 designsystem/src/main/**/Divider.kt: Divider
+designsystem/src/main/**/DrawIn.kt: a series or a ring is drawn once when it is first seen; on iOS it stands there at once
 designsystem/src/main/**/DynamicTypeSize.kt: DynamicTypeSize
 designsystem/src/main/**/Gestures.kt: gestures a control of SwiftUI has on its own
 designsystem/src/main/**/HLAppearance.kt: ColorScheme and the system colours
 designsystem/src/main/**/HLColorAssets.kt: the colour sets of the asset catalogue, written by port/tokens.py
 designsystem/src/main/**/HLEnvironment.kt: the values SwiftUI hands down
+designsystem/src/main/**/HLHaptic.kt: the kinds of .sensoryFeedback, by their meaning
 designsystem/src/main/**/HLLayout+Insets.kt: EdgeInsets of the tokens
 designsystem/src/main/**/IcuFormats.kt: the formats of Foundation with ICU
 designsystem/src/main/**/Image.kt: Image(systemName:)
@@ -53,6 +58,7 @@ designsystem/src/main/**/OnChange.kt: .onChange(of:)
 designsystem/src/main/**/Overscroll.kt: the rubber band
 designsystem/src/main/**/Picker.kt: Picker
 designsystem/src/main/**/ProgressView.kt: ProgressView
+designsystem/src/main/**/RollingDigits.kt: how .contentTransition(.numericText()) draws
 designsystem/src/main/**/ScaledMetric.kt: @ScaledMetric
 designsystem/src/main/**/ScrollTransition.kt: .scrollTransition of SwiftUI
 designsystem/src/main/**/ScrollView.kt: ScrollView
@@ -164,3 +170,4 @@ feature/charts/src/main/**/documents/DocumentIntake.kt: the camera, the photo pi
 feature/settings/src/main/**/coach/CoachProse.kt: the tables in an answer of the coach, which the 1.51 server lets it write; iOS shows their bars
 core/src/main/**/models/VaccinationsListLayout.kt: the vaccinations by vaccine or by date, as the web app offers it; iOS lists them by date
 feature/medications/src/main/**/screens/medications/MedicationMinimumStockSheet.kt: the minimum a person sets for a medication; iOS 1.8.0 has no place for it
+designsystem/src/main/**/designsystem/HLAfter.kt: keeps what stands below a section that loads by itself in its place; iOS lets the page move

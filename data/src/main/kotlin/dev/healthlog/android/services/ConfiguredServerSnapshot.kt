@@ -20,6 +20,10 @@ data class ConfiguredServerSnapshot(val baseURL: URL?) {
     val accountSecurityURL: URL?
         get() = baseURL?.appendingPathComponent("settings/security")
 
+    /** Where a guardian opens and edits the profiles in their care, which the app cannot switch to. */
+    val managedProfilesURL: URL?
+        get() = baseURL?.appendingPathComponent("settings/access")
+
     val supportsPasskeys: Boolean
         get() = AppEnvironment.supportsPasskeys(host)
 

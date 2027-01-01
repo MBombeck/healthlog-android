@@ -254,6 +254,9 @@ class OverviewReplayTest : ReplayTest() {
         }
         said("second") { service.respond(message = "Yes", conversationId = "conversation-1", locale = "de", decision = plan) }
         said("third") { service.respond(message = "No", conversationId = "conversation-1", locale = "en", decision = memory) }
+        // The recording is older than the mark for the server's own words, so there is none in it.
+        val unmarked = mapOf("fixedText" to "nil", "fixedIsUnsaved" to "false").entries
+        told.replaceAll { (step, values) -> step to values.filter { it !in unmarked } }
     }
 
     @Test

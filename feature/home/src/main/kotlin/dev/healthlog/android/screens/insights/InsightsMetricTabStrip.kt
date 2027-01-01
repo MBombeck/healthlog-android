@@ -20,7 +20,6 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Rect
-import androidx.compose.ui.hapticfeedback.HapticFeedbackType
 import androidx.compose.ui.layout.boundsInParent
 import androidx.compose.ui.layout.onGloballyPositioned
 import androidx.compose.ui.layout.onSizeChanged
@@ -39,6 +38,7 @@ import dev.healthlog.android.designsystem.Button
 import dev.healthlog.android.designsystem.Capsule
 import dev.healthlog.android.designsystem.Font
 import dev.healthlog.android.designsystem.HLEdgeFade
+import dev.healthlog.android.designsystem.HLHaptic
 import dev.healthlog.android.designsystem.HLLayout
 import dev.healthlog.android.designsystem.HLSpace
 import dev.healthlog.android.designsystem.HLSurface
@@ -93,7 +93,7 @@ fun InsightsMetricTabStrip(
     val frames = remember(entries) { mutableStateOf<List<Rect?>>(List(entries.size) { null }) }
     val chosen = entries.indexOfFirst { it.hosts(shown) }
 
-    OnChange(shown) { _, _ -> haptics.performHapticFeedback(HapticFeedbackType.SegmentTick) }
+    OnChange(shown) { _, _ -> haptics.performHapticFeedback(HLHaptic.selection) }
     // It moves only when the chosen pill is out of view. The first time it stands there at once.
     val placed = remember { booleanArrayOf(false) }
     LaunchedEffect(chosen, entries) {

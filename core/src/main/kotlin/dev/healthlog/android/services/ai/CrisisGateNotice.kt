@@ -52,6 +52,12 @@ data class CrisisGateNotice(
             return CrisisGateNotice(kind = kind, emergencyNumber = emergencyNumber(forRegion = code), crisisResources = resources)
         }
 
+        /** Beside an answer that [MDRSafetyFilter] held back: "call 911 and take two tablets" is refused as a whole, and the call must not get lost. Null when it named no emergency. */
+        fun forWithheldAnswer(answer: String, region: String? = Locale.getDefault().country): CrisisGateNotice? {
+            val kind = CrisisGate.evaluate(answer)?.kind ?: CrisisGate.Kind.emergency.takeIf { MDRSafetyFilter.namesEmergency(answer) }
+            return kind?.let { make(it, region) }
+        }
+
         fun emergencyNumber(forRegion: String): String = emergencyNumbers[forRegion] ?: "112"
 
         /** "0800 111 0 111" becomes `tel:08001110111`. */

@@ -115,7 +115,7 @@ HealthLog/Cache/SWRCoordinator+Persist.swift	9fb09f9d5392e71c	1.8.0	data/src/mai
 HealthLog/Cache/SWRCoordinator.swift	c6c6c97c798d5f63	1.8.0	data/src/main/kotlin/dev/healthlog/android/cache/SWRCoordinator.kt	ported	data		
 HealthLog/Cache/SWRSignpost.swift	9f33cd23503127eb	1.8.0	core/src/main/kotlin/dev/healthlog/android/cache/SWRSignpost.kt	deferred	core		diagnostics or another area, no flow of the proof needs it
 HealthLog/Components/AccountNoticeCards.swift	36949c682d82deed	1.8.0	feature/home/src/main/kotlin/dev/healthlog/android/components/AccountNoticeCards.kt	ported	home		
-HealthLog/Components/HealthKitConnectBanner.swift	f372e0a6ebd52bbc	1.7.3	app/src/main/kotlin/dev/healthlog/android/components/HealthKitConnectBanner.kt	adapter	app	health-connect-banner	Health Connect says itself what it allows, so no kind is counted as missing. It heads the start page, and until that is here the notices in its place
+HealthLog/Components/HealthKitConnectBanner.swift	852951bf752b268d	1.8.0	app/src/main/kotlin/dev/healthlog/android/components/HealthKitConnectBanner.kt	adapter	app	health-connect-banner	Health Connect says itself what it allows, so no kind is counted as missing. It heads the start page, and until that is here the notices in its place
 HealthLog/Components/HomeNoticeCard.swift	f47cdf403257cfef	1.8.0	feature/home/src/main/kotlin/dev/healthlog/android/components/HomeNoticeCard.kt	ported	home		
 HealthLog/DesignSystem/AIProvider+Iconography.swift	77557e0244ab82c9	1.8.0	designsystem/src/main/kotlin/dev/healthlog/android/designsystem/AIProvider+Iconography.kt	ported	designsystem		
 HealthLog/DesignSystem/AISourceChoicePicker.swift	9551508a1bf0baac	1.8.0	designsystem/src/main/kotlin/dev/healthlog/android/designsystem/AISourceChoicePicker.kt,data/src/main/kotlin/dev/healthlog/android/designsystem/AISourceOption.kt	ported	designsystem	onboarding-ai-source	the cards know no assistant, AISourceOption makes them
@@ -141,7 +141,7 @@ HealthLog/DesignSystem/HLBadge.swift	9e49f7f56629791c	1.8.0	designsystem/src/mai
 HealthLog/DesignSystem/HLBeside.swift	45511138a7ce6809	1.8.0		dropped	designsystem		iPad and the open Duo only: the phone keeps one column, as Android does on every device. The compact shell has no place beside its pages, and there hlBeside is a sheet: Sheet(item)
 HealthLog/DesignSystem/HLBlockState.swift	185f1629b61c4974	1.8.0	designsystem/src/main/kotlin/dev/healthlog/android/designsystem/HLBlockState.kt	ported	designsystem		
 HealthLog/DesignSystem/HLBorderBeam.swift	a5229ca1c112f385	1.8.0	designsystem/src/main/kotlin/dev/healthlog/android/designsystem/HLBorderBeam.kt	ported	designsystem		
-HealthLog/DesignSystem/HLBuildingBlockGallery+Actions.swift	90cca7392277f8d4	1.8.0	designsystem/src/debug/kotlin/dev/healthlog/android/designsystem/HLBuildingBlockGallery+Actions.kt	ported	designsystem		
+HealthLog/DesignSystem/HLBuildingBlockGallery+Actions.swift	4f013fbb77e72fc4	1.8.0	designsystem/src/debug/kotlin/dev/healthlog/android/designsystem/HLBuildingBlockGallery+Actions.kt	ported	designsystem		
 HealthLog/DesignSystem/HLBuildingBlockGallery+Charts.swift	e594786fe639c546	1.8.0	designsystem/src/debug/kotlin/dev/healthlog/android/designsystem/HLBuildingBlockGallery+Charts.kt	ported	designsystem		
 HealthLog/DesignSystem/HLBuildingBlockGallery+Forms.swift	6bc71c070b05979a	1.8.0	designsystem/src/debug/kotlin/dev/healthlog/android/designsystem/HLBuildingBlockGallery+Forms.kt	ported	designsystem		iOS 1.8.0 needs no change here: another specimen name; iOS 1.8.0 needs no change here: another specimen in a preview
 HealthLog/DesignSystem/HLBuildingBlockGallery+Parts.swift	bbab86b3edf67371	1.8.0	designsystem/src/debug/kotlin/dev/healthlog/android/designsystem/HLBuildingBlockGallery+Parts.kt	ported	designsystem		iOS 1.8.0 needs no change here: another specimen in a preview
@@ -154,7 +154,7 @@ HealthLog/DesignSystem/HLButtonRow.swift	6f06494f743080e6	1.8.0	designsystem/src
 HealthLog/DesignSystem/HLCard.swift	a6b0e61571f23c1e	1.8.0	designsystem/src/main/kotlin/dev/healthlog/android/designsystem/HLCard.kt	ported	designsystem		
 HealthLog/DesignSystem/HLCardLabel.swift	cea4773c2803e257	1.8.0	designsystem/src/main/kotlin/dev/healthlog/android/designsystem/HLCardLabel.kt	ported	designsystem		
 HealthLog/DesignSystem/HLCardMark.swift	1622d1d7fb69bd65	1.8.0	designsystem/src/main/kotlin/dev/healthlog/android/designsystem/HLCardMark.kt	ported	designsystem		
-HealthLog/DesignSystem/HLChartAxis.swift	9f830a1f594dfa07	1.8.0	designsystem/src/main/kotlin/dev/healthlog/android/designsystem/HLChartAxis.kt	ported	designsystem		a tick is written out with up to four places; iOS 1.7.0 stops at one and repeats numbers
+HealthLog/DesignSystem/HLChartAxis.swift	c148e91062b3d64d	1.8.0	designsystem/src/main/kotlin/dev/healthlog/android/designsystem/HLChartAxis.kt	ported	designsystem		a tick is written out with up to four places; iOS 1.7.0 stops at one and repeats numbers
 HealthLog/DesignSystem/HLChartDateAxis.swift	968b763b2f4dcf6a	1.8.0	designsystem/src/main/kotlin/dev/healthlog/android/designsystem/HLChartDateAxis.kt	ported	designsystem		
 HealthLog/DesignSystem/HLChartLegend.swift	6630b2a0e0ba5c6c	1.8.0	designsystem/src/main/kotlin/dev/healthlog/android/designsystem/HLChartLegend.kt	ported	designsystem		
 HealthLog/DesignSystem/HLChartReferenceLines.swift	6e9470d41db58a3a	1.8.0	designsystem/src/main/kotlin/dev/healthlog/android/designsystem/HLChartReferenceLines.kt	ported	designsystem		
@@ -225,15 +225,15 @@ HealthLog/DesignSystem/HLPushedPageHead.swift	9e1e97d07a7e8051	1.8.0	designsyste
 HealthLog/DesignSystem/HLRangeBand.swift	028a6bd9cae7128e	1.8.0	designsystem/src/main/kotlin/dev/healthlog/android/designsystem/HLRangeBand.kt	ported	designsystem		
 HealthLog/DesignSystem/HLRangePicker.swift	13c92ae57f2d8b52	1.8.0	core/src/main/kotlin/dev/healthlog/android/designsystem/HLTimeRange.kt,designsystem/src/main/kotlin/dev/healthlog/android/designsystem/HLRangePicker.kt	ported	designsystem		HLTimeRange in core, the control is a view
 HealthLog/DesignSystem/HLReadingHero.swift	4d40499e1ad5bbf3	1.8.0	designsystem/src/main/kotlin/dev/healthlog/android/designsystem/HLReadingHero.kt	ported	designsystem		
-HealthLog/DesignSystem/HLRing.swift	5f1b438edf7dcd54	1.8.0	designsystem/src/main/kotlin/dev/healthlog/android/designsystem/HLRing.kt	ported	designsystem		
+HealthLog/DesignSystem/HLRing.swift	91e2d2b69c1650c0	1.8.0	designsystem/src/main/kotlin/dev/healthlog/android/designsystem/HLRing.kt	ported	designsystem		
 HealthLog/DesignSystem/HLRow+Kinds.swift	cf6e03cbd86c5aa8	1.8.0	designsystem/src/main/kotlin/dev/healthlog/android/designsystem/HLRow+Kinds.kt	ported	designsystem		
 HealthLog/DesignSystem/HLRow.swift	e9f7bd2ba049cab8	1.8.0	designsystem/src/main/kotlin/dev/healthlog/android/designsystem/HLRow.kt	ported	designsystem		
 HealthLog/DesignSystem/HLRowActions.swift	2521d1a18b7d9dc7	1.8.0	designsystem/src/main/kotlin/dev/healthlog/android/designsystem/HLRowActions.kt	ported	designsystem		
-HealthLog/DesignSystem/HLRowGlyph.swift	3ed9e9fad82aff90	1.8.0	designsystem/src/main/kotlin/dev/healthlog/android/designsystem/HLRowGlyph.kt	ported	designsystem		
+HealthLog/DesignSystem/HLRowGlyph.swift	03c5f1cc4d0594cc	1.8.0	designsystem/src/main/kotlin/dev/healthlog/android/designsystem/HLRowGlyph.kt	ported	designsystem		
 HealthLog/DesignSystem/HLRowLayout.swift	ef8c07d36750abf2	1.8.0	designsystem/src/main/kotlin/dev/healthlog/android/designsystem/HLRowLayout.kt	ported	designsystem		iOS 1.8.0 needs no change here: another specimen in a preview
 HealthLog/DesignSystem/HLRowValue.swift	3c9ae193d42f6cf5	1.8.0	designsystem/src/main/kotlin/dev/healthlog/android/designsystem/HLRowValue.kt	ported	designsystem		
 HealthLog/DesignSystem/HLScoreBand.swift	3552bc614f9646d1	1.8.0	designsystem/src/main/kotlin/dev/healthlog/android/designsystem/HLScoreBand.kt	ported	designsystem		
-HealthLog/DesignSystem/HLScoreRing.swift	61982ee92147b7b4	1.8.0	designsystem/src/main/kotlin/dev/healthlog/android/designsystem/HLScoreRing.kt	ported	designsystem		
+HealthLog/DesignSystem/HLScoreRing.swift	51d1dee7b6c25f52	1.8.0	designsystem/src/main/kotlin/dev/healthlog/android/designsystem/HLScoreRing.kt	ported	designsystem		
 HealthLog/DesignSystem/HLScoreRingBand.swift	e9c57bd13c96dd60	1.8.0	designsystem/src/main/kotlin/dev/healthlog/android/designsystem/HLScoreRingBand.kt	ported	designsystem		
 HealthLog/DesignSystem/HLScoreRingLockup.swift	233fad96719bc319	1.8.0	designsystem/src/main/kotlin/dev/healthlog/android/designsystem/HLScoreRingLockup.kt	ported	designsystem		
 HealthLog/DesignSystem/HLScreenBackground.swift	1856df8216323173	1.8.0	designsystem/src/main/kotlin/dev/healthlog/android/designsystem/HLScreenBackground.kt	ported	designsystem		
@@ -1508,7 +1508,7 @@ HealthLog/Screens/Settings/Sub/SettingsAIScreen.swift	b72c57b2fc097868	1.7.3	fea
 HealthLog/Screens/Settings/Sub/SettingsAboutMeScreen.swift	32303ea495404fcf	1.8.0	feature/settings/src/main/kotlin/dev/healthlog/android/screens/settings/sub/SettingsAboutMeScreen.kt	ported	settings		iOS 1.8.0 build 365
 HealthLog/Screens/Settings/Sub/SettingsAboutScreen+SupportInfo.swift	ec15c9bce2e4d2a0	1.8.0	feature/settings/src/main/kotlin/dev/healthlog/android/screens/settings/sub/SettingsAboutScreen+SupportInfo.kt	ported	settings	about,settings-about-support	
 HealthLog/Screens/Settings/Sub/SettingsAboutScreen.swift	1116c122928a46be	1.7.3	feature/settings/src/main/kotlin/dev/healthlog/android/screens/settings/sub/SettingsAboutScreen.kt	ported	settings	about	
-HealthLog/Screens/Settings/Sub/SettingsAccountScreen.swift	3022ad44250ac8e0	1.7.3	feature/settings/src/main/kotlin/dev/healthlog/android/screens/settings/sub/SettingsAccountScreen.kt	ported	settings	settings-account	
+HealthLog/Screens/Settings/Sub/SettingsAccountScreen.swift	5dd1733e6cd91543	1.8.0	feature/settings/src/main/kotlin/dev/healthlog/android/screens/settings/sub/SettingsAccountScreen.kt	ported	settings	settings-account	
 HealthLog/Screens/Settings/Sub/SettingsAdvancedScreen.swift	420dc96d19929271	1.7.3	feature/settings/src/main/kotlin/dev/healthlog/android/screens/settings/sub/SettingsAdvancedScreen.kt	ported	settings	settings-advanced	
 HealthLog/Screens/Settings/Sub/SettingsAnamnesisScreen.swift	4b2e8ad6ebaf3ef6	1.7.3	feature/healthrecord/src/main/kotlin/dev/healthlog/android/screens/settings/sub/SettingsAnamnesisScreen.kt	ported	healthrecord		
 HealthLog/Screens/Settings/Sub/SettingsApiTokensScreen.swift	ddb996a7527c3368	1.7.3	feature/settings/src/main/kotlin/dev/healthlog/android/screens/settings/sub/SettingsApiTokensScreen.kt	ported	settings	api-tokens,api-tokens-empty,api-tokens-refused	
@@ -1619,7 +1619,7 @@ HealthLog/Services/AI/BYO/BYOProviderID.swift	0cc66a4eb901703a	1.8.0	core/src/ma
 HealthLog/Services/AI/CoachChatStore.swift	843bbc75033afe6f	1.8.0	data/src/main/kotlin/dev/healthlog/android/services/ai/CoachChatStore.kt	adapter	data		the open conversation in one sealed file instead of a table
 HealthLog/Services/AI/CoachComposer.swift	3cfeefd8e839e236	1.8.0	core/src/main/kotlin/dev/healthlog/android/services/ai/CoachComposer.kt	ported	core		
 HealthLog/Services/AI/CoachConversationStore+CrisisGate.swift	09ae9e65d80e9f8e	1.8.0	data/src/main/kotlin/dev/healthlog/android/services/ai/CoachConversationStore+CrisisGate.kt	ported	data		
-HealthLog/Services/AI/CoachConversationStore+Helpers.swift	e2b90edb921ba703	1.8.0	data/src/main/kotlin/dev/healthlog/android/services/ai/CoachConversationStore+Helpers.kt	ported	data		
+HealthLog/Services/AI/CoachConversationStore+Helpers.swift	f7b2c758390ac422	1.8.0	data/src/main/kotlin/dev/healthlog/android/services/ai/CoachConversationStore+Helpers.kt	ported	data		
 HealthLog/Services/AI/CoachConversationStore+Reasoning.swift	37b60e57f74f0de9	1.8.0	data/src/main/kotlin/dev/healthlog/android/services/ai/CoachConversationStore+Reasoning.kt	ported	data		
 HealthLog/Services/AI/CoachConversationStore+Render.swift	dff6033d385d8b80	1.8.0		dropped	data		the shape of an answer of the model on the phone
 HealthLog/Services/AI/CoachConversationStore+ServerArm.swift	1407ac6ed3ebe164	1.8.0	data/src/main/kotlin/dev/healthlog/android/services/ai/CoachConversationStore.kt	adapter	data		the choice between the phone and the server has one side here
@@ -1637,7 +1637,7 @@ HealthLog/Services/AI/CrisisGate+PortuguesePolish.swift	46e5544c1bfa0ddf	1.8.0	c
 HealthLog/Services/AI/CrisisGate+RussianChinese.swift	cf8dfc266bf6eb53	1.8.0	core/src/main/kotlin/dev/healthlog/android/services/ai/CrisisGate+RussianChinese.kt	ported			
 HealthLog/Services/AI/CrisisGate+VitalSigns.swift	51e44cde25f90264	1.8.0	core/src/main/kotlin/dev/healthlog/android/services/ai/CrisisGate+VitalSigns.kt	ported			
 HealthLog/Services/AI/CrisisGate.swift	470d5360461c663c	1.8.0	core/src/main/kotlin/dev/healthlog/android/services/ai/CrisisGate.kt	ported			
-HealthLog/Services/AI/CrisisGateNotice.swift	456584c353646dd6	1.8.0	core/src/main/kotlin/dev/healthlog/android/services/ai/CrisisGateNotice.kt	ported			
+HealthLog/Services/AI/CrisisGateNotice.swift	52a894de0230adac	1.8.0	core/src/main/kotlin/dev/healthlog/android/services/ai/CrisisGateNotice.kt	ported			
 HealthLog/Services/AI/MDRSafetyFilter+Chinese.swift	61567594a404820a	1.8.0	core/src/main/kotlin/dev/healthlog/android/services/ai/MDRSafetyFilter+Chinese.kt	ported	core		
 HealthLog/Services/AI/MDRSafetyFilter+Clauses.swift	26fdcbc561b4ccd2	1.8.0	core/src/main/kotlin/dev/healthlog/android/services/ai/MDRSafetyFilter+Clauses.kt	ported	core		
 HealthLog/Services/AI/MDRSafetyFilter+Dutch.swift	df31acec753d5bb0	1.8.0	core/src/main/kotlin/dev/healthlog/android/services/ai/MDRSafetyFilter+Dutch.kt	ported	core		

@@ -637,7 +637,11 @@ private fun CoachHost(shell: AuthenticatedShellState, container: AppContainer) {
     LaunchedEffect(router.askCoachRequestCount) {
         if (router.consumeAskCoachRequest()) shell.coachLaunch = CoachLaunch.fromLink(open = shell.coachLaunch)
     }
-    Sheet(shell.coachLaunch, onDismiss = { shell.coachLaunch = null }) { launch ->
+    val closed = {
+        shell.coachLaunch = null
+        container.overview.coachConversationStore.pageClosed()
+    }
+    Sheet(shell.coachLaunch, onDismiss = closed) { launch ->
         AskCoachSheet(container, launch, openAssistantSettings = { router.openSettings(SettingsRoute.assistant) })
     }
 }

@@ -2,7 +2,6 @@ package dev.healthlog.android.designsystem
 
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.hapticfeedback.HapticFeedbackType
 import androidx.compose.ui.platform.LocalHapticFeedback
 import dev.healthlog.android.models.DashboardWidgetId
 import dev.healthlog.android.models.MetricKind
@@ -34,7 +33,7 @@ fun PinToHomeContextMenu(
 ) {
     val widgetIds = PinToHomeContextMenu.widgetIds(kind = kind, shownKind = shownKind)
     val haptics = LocalHapticFeedback.current
-    val answer = { saved: Boolean -> haptics.performHapticFeedback(if (saved) HapticFeedbackType.Confirm else HapticFeedbackType.Reject) }
+    val answer = { saved: Boolean -> haptics.performHapticFeedback(if (saved) HLHaptic.success else HLHaptic.failure) }
     ContextMenu(
         menu = {
             // The entries are read for TalkBack as well, also where the menu is off: a kind without a place on the start page has none.

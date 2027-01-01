@@ -74,7 +74,8 @@ class HLScoreRingTests {
 
     @Test
     fun `a centre value never reads smaller than the label under the ring`() {
-        assertEquals(17.dp, HLScoreRing.centreValueSize(64.dp, 0.22f, 17.dp))
+        assertEquals(17.dp, HLScoreRing.centreValueSize(44.dp, 17.dp))
+        assertEquals(64f / 3, HLScoreRing.centreValueSize(64.dp, 17.dp).value, 0.001f)
         assertTrue(HLScoreRing.centreValueScaleFloor in 0.4f..0.667f)
     }
 }

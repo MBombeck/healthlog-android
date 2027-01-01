@@ -8,6 +8,7 @@ import dev.healthlog.android.cache.SWRCache
 import dev.healthlog.android.cache.SWRCoordinator
 import dev.healthlog.android.context
 import dev.healthlog.android.designsystem.IcuFormats
+import dev.healthlog.android.models.DailyPriorityItem
 import dev.healthlog.android.models.DoseAlarmPlan
 import dev.healthlog.android.models.IntakeFormWrite
 import dev.healthlog.android.models.IntakeSlotAttribution
@@ -45,6 +46,7 @@ import dev.healthlog.android.util.InMemoryUserDefaults
 import dev.healthlog.android.util.KnownServerVersion
 import dev.healthlog.android.util.LocaleFormats
 import dev.healthlog.android.util.ProfileTimeZoneBox
+import dev.healthlog.android.util.hlJson
 import dev.healthlog.android.widgetshared.ExternalTakeLog
 import dev.healthlog.android.widgetshared.MedicationCapabilities
 import dev.healthlog.android.widgetshared.ResolvedDose
@@ -1693,6 +1695,104 @@ class DoseSafetyTest {
             doses.takenElsewhere(answered, at = answered)
             assertEquals("$answered", listOf(first to IntakeStatus.taken), Phone().open().store.derivedTodayIntakes.map { it.scheduledAt to it.status })
         }
+    }
+
+    /** What the start page, the card and the alarms make of one night. The ask names the dose by [asked], whichever 02:30 the server means. */
+    private suspend fun night(asked: Instant, plan: List<Instant>, server: String = "1.51.0", happened: () -> Unit): Night {
+        begin(slots = plan)
+        times = plan.map { it.atZone(berlin).toLocalTime().toString() }
+        now = plan.max().plusSeconds(1800)
+        happened()
+        val phone = Phone()
+        KnownServerVersion.record(ServerVersionInfo(server), phone.defaults)
+        phone.store.derivedIntakeSynthesisEnabledProvider = { true }
+        phone.open()
+        val hint = DailyPriorityItem(
+            kind = "dose_window", itemKey = "dose_window:med-1:$asked", title = "Overdue", body = null, status = "warning",
+            actions = listOf(DailyPriorityItem.Action(labelKey = "daily.action.logDose", intent = "dose.log", href = "/medications?highlight=med-1")),
+            moduleKey = "medications",
+        )
+        val settled = MedicationReminderCompletion.resolvedSlots(phone.store.todayIntakes)
+        val evening = plan.min().minusSeconds(3600)
+        return Night(
+            asks = MedicationDigestFilter.visible(listOf(hint), phone.store.todayState).isNotEmpty(),
+            open = phone.store.derivedTodayIntakes.filter { it.status == IntakeStatus.pending }.map { it.scheduledAt },
+            rings = DoseAlarmPlan.plan(phone.store.medications, evening, deviceTimeZone = berlin, accountTimeZone = berlin, resolved = settled)
+                .map { it.ringsAt }.filter { it <= plan.max().plusSeconds(3600) },
+        )
+    }
+
+    private data class Night(val asks: Boolean, val open: List<Instant>, val rings: List<Instant>)
+
+    private val twice = listOf("2027-10-31T00:30:00Z", "2027-10-31T01:30:00Z").map(Instant::parse)
+
+    @Test
+    fun `an answered dose is not asked for by its other time`() = onMain {
+        for (stands in twice) for (asked in twice) for (skips in listOf(false, true)) {
+            val version = if (stands == twice.first()) "1.51.0" else "1.50.2"
+            val night = night(asked, plan = listOf(stands), version) { if (skips) doses.skippedElsewhere(stands) else doses.takenElsewhere(stands, at = stands.plusSeconds(300)) }
+            assertEquals("stands on $stands, asked for $asked, skipped $skips", Night(asks = false, open = emptyList(), rings = emptyList()), night)
+        }
+    }
+
+    /** An extra dose counts on its own minute alone, and that one is no dose of the plan. */
+    @Test
+    fun `an extra dose at the second of two times leaves the planned one open`() = onMain {
+        val (first, second) = twice
+        for (asked in twice) {
+            assertEquals("asked for $asked", Night(asks = true, open = listOf(first), rings = listOf(first)), night(asked, plan = listOf(first)) { doses.takenBeside(second) })
+            val old = night(asked, plan = listOf(second), server = "1.50.2") { doses.takenBeside(first) }
+            assertEquals("the other way round, asked for $asked", true to listOf(first), old.asks to old.open)
+        }
+    }
+
+    @Test
+    fun `an extra dose recorded here at the second of two times leaves the planned one open, also after a restart`() = onMain {
+        val (first, second) = twice
+        for (waits in listOf(false, true)) {
+            begin(slots = listOf(first))
+            now = second
+            val phone = Phone().open()
+            isDown = waits
+            phone.store.logIntakeFree("med-1", takenAt = second, skipped = false, extraDose = true)
+            fun open() = phone.store.derivedTodayIntakes.filter { it.status == IntakeStatus.pending }.map { it.scheduledAt }
+            assertEquals("waits $waits, at once", listOf(first), open())
+            isDown = false
+            phone.sendWhatWaits()
+            phone.store.load(force = true)
+            assertEquals("waits $waits, read again", listOf(first), open())
+            val kept = hlJson.encodeToString(phone.store.todayIntakes)
+            assertEquals("waits $waits, from the disk", phone.store.todayIntakes, hlJson.decodeFromString<List<MedicationIntake>>(kept))
+        }
+    }
+
+    /** So does 1.50 list a skip of the planned dose: on the second time and on no slot. */
+    @Test
+    fun `a skip listed on no slot at the second of two times is the planned one`() {
+        val row = """{"id":"a","medicationId":"med-1","scheduledAt":"${twice.last()}","takenAt":null,"status":"skipped","state":null,"slotInstant":null}"""
+        assertEquals(twice.first(), hlJson.decodeFromString<MedicationIntake>(row).scheduledAt)
+    }
+
+    @Test
+    fun `the doses an hour before and after the repeated one answer nothing for it`() = onMain {
+        val (first, second) = twice
+        for (other in listOf("2027-10-30T23:30:00Z", "2027-10-31T02:30:00Z").map(Instant::parse)) for (asked in twice) {
+            val night = night(asked, plan = listOf(first, other).sorted()) { doses.takenElsewhere(other, at = other) }
+            assertEquals("$other taken, asked for $asked", Night(asks = true, open = listOf(first), rings = listOf(first)), night)
+            val extra = night(asked, plan = listOf(first, other).sorted()) { doses.takenElsewhere(first, at = first); doses.takenBeside(second) }
+            assertEquals("$other open", Night(asks = true, open = listOf(other), rings = listOf(other)), extra)
+        }
+    }
+
+    /** In March 02:30 is 03:30, and half past one is another dose. */
+    @Test
+    fun `the time that never comes is the dose an hour later and no other`() = onMain {
+        val (before, moved) = listOf("2027-03-28T00:30:00Z", "2027-03-28T01:30:00Z").map(Instant::parse)
+        fun plan(vararg at: Instant) = at.toList()
+        assertEquals(Night(asks = false, open = emptyList(), rings = emptyList()), night(moved, plan(moved)) { doses.takenElsewhere(moved, at = moved) })
+        assertEquals(Night(asks = true, open = listOf(moved), rings = listOf(moved)), night(moved, plan(before, moved)) { doses.takenElsewhere(before, at = before) })
+        assertEquals(Night(asks = true, open = listOf(before), rings = listOf(before)), night(before, plan(before, moved)) { doses.takenElsewhere(moved, at = moved) })
+        assertEquals("an extra one there", Night(asks = true, open = listOf(moved), rings = listOf(moved)), night(moved, plan(moved)) { doses.takenBeside(before) })
     }
 
     // MARK: - The way by the row is closed

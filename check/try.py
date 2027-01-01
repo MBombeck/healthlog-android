@@ -291,7 +291,7 @@ def point_4():
     # The offer to undo stays five seconds, and reading this screen takes as long. The phone's own setting for people who need more time keeps it.
     shell("settings put secure accessibility_interactive_ui_timeout_ms 60000; settings put secure accessibility_non_interactive_ui_timeout_ms 60000")
     again(); drive.tap(drive.wait("pills")); time.sleep(5); before = doses()
-    drive.tap(by_text("Take")); time.sleep(1); picture("p4-tapped")
+    drive.tap(by_text("Take, Testamin 5 mg")); time.sleep(1); picture("p4-tapped")
     until("the dose is on the server", lambda: doses() == before + 1)
     # Android 9 has no such setting: there every reading before the tap costs the offer.
     if int(shell("getprop ro.build.version.sdk")) >= 29: look("p4-offer")

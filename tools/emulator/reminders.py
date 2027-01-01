@@ -648,7 +648,6 @@ def heard_without_the_system():
         fresh()
         # Somebody is signed in, which the app learns when it starts anew. Without an account the answer below is refused and the dose stays open.
         moments = set_medication(5, critical=True, server=True)
-        shell(f"am kill {APP}")
         skip_to(moments[0] - 15)
         settle(rang(1, 90), outcome="shown", isCritical=True)
         who = until("somebody rings", sounds, 20, every=0.5)
@@ -657,7 +656,9 @@ def heard_without_the_system():
         vibration = shell("dumpsys vibrator")
         assert APP in vibration or "usage=ALARM" in vibration or "USAGE_ALARM" in vibration, vibration[:1500]
         until("it ends", lambda: not sounds(), 20)
-        # Nobody has answered, so it comes again within the minute.
+        # Nobody has answered, so it comes again within the minute, even when Android has ended the app in between.
+        shell(f"am kill {APP}")
+        until("the app has ended", lambda: not shell(f"pidof {APP}").strip(), 10)
         until("the app rings once more", sounds, 75, every=0.5)
         shell("cmd statusbar expand-notifications")
         said = take()

@@ -125,7 +125,7 @@ jobs:
 
       - name: Try the signed files
         run: |
-          adb root && adb wait-for-device
+          for _ in 1 2 3 4 5 6; do adb wait-for-device && adb root && break; sleep 5; done; sleep 3; adb wait-for-device
           HASH=$(openssl x509 -subject_hash_old -noout -in tls/ca.pem)
           adb shell mkdir -p /data/misc/user/0/cacerts-added
           adb push tls/ca.pem "/data/misc/user/0/cacerts-added/$HASH.0"

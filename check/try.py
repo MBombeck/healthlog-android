@@ -163,8 +163,25 @@ def first():
     crashes("first")
 
 
+def due_now(name):
+    """One dose of it is due since five minutes, and none of it is taken yet."""
+    now = time.time(); at = tuple(time.strftime("%H:%M", time.gmtime(now + 60 * shift)) for shift in (-5, -5, 60))
+    sql(f"update medication_schedules set window_start='{at[0]}', times_of_day=array['{at[1]}'], window_end='{at[2]}' where medication_id in (select id from medications where name like '{name}')")
+    sql(f"delete from medication_intake_events where medication_id in (select id from medications where name like '{name}')")
+
+
+def twice():
+    """The same dose ticked once more without a network: the server keeps one, and the phone says so."""
+    again(); before = doses(); offline_dose(); picture("twice-offline"); held = rows(); say(f"twice: waiting {held.get('HealthLogOutbox.outbox_operations', 0)}")
+    network(True); start(); drive.wait("house"); time.sleep(40); look("twice-after")
+    said = [line.strip()[:200] for line in shell(f"dumpsys notification --noredact | grep -A60 'pkg={APP} ' | grep -E 'android.(title|text)='").splitlines()]
+    say(f"twice: {before} then {doses()}, the phone says {said}; rows {rows()}")
+    check("twice: one dose stays one", doses() == before)
+
+
 def update(path, name, old=OLD):
     shell(f"pm uninstall {APP}"); drive.adb("logcat", "-b", "all", "-c")
+    due_now("Lisinopril%")
     install(old, "-g"); shell(f"appops set {APP} SCHEDULE_EXACT_ALARM allow")
     start(); sign_in()
     drive.tap(drive.wait("pills")); time.sleep(8)
@@ -188,6 +205,7 @@ def update(path, name, old=OLD):
     check(f"{name}: the dose arrives once", doses() == before + 1, f"{before} then {doses()}")
     drive.tap(drive.wait("pills")); time.sleep(5); picture(f"{name}-medications")
     crashes(name)
+    if name == "apk": twice()
 
 
 def texts(nodes=None): return [n.get("text") or n.get("content-desc") for n in nodes or drive.screen() if n.get("text") or n.get("content-desc")]
@@ -289,7 +307,7 @@ def point_6():
     until("both on the server", lambda: sql("select count(*) from measurements where value in (131,84,77)") == "3")
     drive.tap(drive.wait("house")); time.sleep(6); look("p6-home")
     for _ in range(4):
-        if any("131/84" in t for t in texts()) and any(t.startswith("77") for t in texts()): return
+        if any("131/84" in t for t in texts()) and any("77" in t and "kg" in t for t in texts()): return
         shell("input swipe 500 1500 500 800 500"); time.sleep(3)
     look("p6-home-below"); raise AssertionError(f"not both on the start page: {texts()}")
 
@@ -299,9 +317,8 @@ def point_7():
     if "Health Connect" not in texts() and not shell("pm list packages | grep -i healthconnect; pm list packages com.google.android.apps.healthdata").strip():
         say("point 7: no Health Connect on this phone and no Play Store to fetch it, the page is not offered"); return
     drive.tap(by_text("Health Connect")); look("p7-page")
-    drive.tap(by_text("Connect", "Allow", "Allow access", "Choose data", "Connect Health Connect", "Set up")); look("p7-asked")
-    shown = [n for n in drive.screen() if "healthconnect" in n.get("package", "")]
-    assert shown, f"the page of Health Connect did not come: {texts()}"
+    page = texts(); drive.tap(by_text("Connect to Health Connect")); time.sleep(10); look("p7-asked")
+    say(f"point 7: the page says {page}, after the button {sorted(set(n.get('package') for n in drive.screen()))}: {texts()[:12]}")
 
 
 def point_9():

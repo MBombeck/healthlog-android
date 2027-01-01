@@ -7,6 +7,7 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.testTag
+import dev.healthlog.android.designsystem.HLAfter
 import dev.healthlog.android.designsystem.HLCard
 import dev.healthlog.android.designsystem.HLCardLayout
 import dev.healthlog.android.designsystem.HLDateFormat
@@ -37,6 +38,7 @@ import dev.healthlog.android.screens.records.FamilyHistoryListScreen
 import dev.healthlog.android.screens.settings.sub.SettingsAnamnesisScreen
 import dev.healthlog.android.stores.AppContainer
 import dev.healthlog.android.stores.DiabetesStore
+import dev.healthlog.android.stores.EmergencyProfileStore
 import dev.healthlog.android.stores.MoreRoute
 import dev.healthlog.android.util.Calendar
 import dev.healthlog.android.util.CalendarDate
@@ -79,6 +81,7 @@ fun AboutMeScreen(container: AppContainer, routes: HealthRecordRoutes, onBack: (
         if (medications.medications.isEmpty()) medications.load()
     }
     val profile = settings.profile
+    val emergency = rememberPageStore("aboutMe.emergencyProfile") { EmergencyProfileStore(container.emergencyProfileRepo) }
     HLNavigationPage(onBack, Modifier.testTag("aboutMe.screen"), title = localizedString("aboutMe.title")) {
         HLPage {
             HLCard(localizedString("aboutMe.profile.title"), layout = HLCardLayout.rows) {
@@ -99,17 +102,19 @@ fun AboutMeScreen(container: AppContainer, routes: HealthRecordRoutes, onBack: (
                 familyHistory = { path?.add(PushedPage { FamilyHistoryListScreen(container.familyHistoryStore, onBack = { path.pop() }) }) },
             )
             // The facts the emergency card is made of.
-            EmergencyProfileCard(container.emergencyProfileRepo)
-            HLCard {
-                HLSettingsActionRow(
-                    localizedString("anamnesis.title"), HLSettingsActionRow.Presents.push, Modifier.testTag("aboutMe.row.anamnesis"), icon = "smoke.fill",
-                    subtitle = localizedString("anamnesis.aboutMe.subtitle"),
-                ) { path?.add(PushedPage { SettingsAnamnesisScreen(container, onBack = { path.pop() }) }) }
-                LifeCircumstancesEntryRow(container.moduleGate.serverFeatures) { path?.add(MoreRoute.lifeCircumstances) }
-            }
-            GlucoseTargetsCard(container.diabetesStore)
-            HLCard(localizedString("aboutMe.insurance.title"), layout = HLCardLayout.rows) {
-                InfoRow(localizedString("Health insurer"), profile?.insurerName.nonBlank)
+            EmergencyProfileCard(emergency)
+            HLAfter(emergency.state != EmergencyProfileStore.State.Loading) {
+                HLCard {
+                    HLSettingsActionRow(
+                        localizedString("anamnesis.title"), HLSettingsActionRow.Presents.push, Modifier.testTag("aboutMe.row.anamnesis"), icon = "smoke.fill",
+                        subtitle = localizedString("anamnesis.aboutMe.subtitle"),
+                    ) { path?.add(PushedPage { SettingsAnamnesisScreen(container, onBack = { path.pop() }) }) }
+                    LifeCircumstancesEntryRow(container.moduleGate.serverFeatures) { path?.add(MoreRoute.lifeCircumstances) }
+                }
+                GlucoseTargetsCard(container.diabetesStore)
+                HLCard(localizedString("aboutMe.insurance.title"), layout = HLCardLayout.rows) {
+                    InfoRow(localizedString("Health insurer"), profile?.insurerName.nonBlank)
+                }
             }
         }
     }

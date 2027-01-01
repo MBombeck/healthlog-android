@@ -14,6 +14,7 @@ import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.contentDescription
 import dev.healthlog.android.designsystem.FeatureDisabledCard
+import dev.healthlog.android.designsystem.HLAfter
 import dev.healthlog.android.designsystem.HLBlockFailure
 import dev.healthlog.android.designsystem.HLCard
 import dev.healthlog.android.designsystem.HLCardLayout
@@ -58,10 +59,10 @@ object EpisodeSymptomsSection {
 
 /** The symptoms filed under an episode, and the way to note one more while it runs. */
 @Composable
-fun EpisodeSymptomsSection(container: AppContainer, store: IllnessStore, episode: IllnessEpisodeDTO) {
-    if (!EpisodeSymptomsSection.isAvailable(serverVersion = KnownServerVersion.observed.value)) return
+fun EpisodeSymptomsSection(container: AppContainer, store: IllnessStore, episode: IllnessEpisodeDTO, below: @Composable () -> Unit) {
+    if (!EpisodeSymptomsSection.isAvailable(serverVersion = KnownServerVersion.observed.value)) return below()
     // Nothing can be filed under an episode the server does not know yet.
-    if (OutboxQueue.isProvisionalEntityID(episode.id)) return
+    if (OutboxQueue.isProvisionalEntityID(episode.id)) return below()
     val model = rememberPageStore("illness.symptoms") { EpisodeSymptomsModel() }
     LaunchedEffect(episode.id) {
         val repo = SymptomEventsRepository(api = container.api)
@@ -86,6 +87,7 @@ fun EpisodeSymptomsSection(container: AppContainer, store: IllnessStore, episode
     }
     // Something to log, or the right to add the first symptom there.
     Content(model, episode, canLog = model.canLog || container.canManageSymptoms, openEditor)
+    HLAfter(model.state != EpisodeSymptomsModel.State.Idle, below)
 }
 
 @Composable

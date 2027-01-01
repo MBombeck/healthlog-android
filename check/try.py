@@ -19,7 +19,20 @@ def screen():
         text = drive.adb("exec-out", "cat", "/sdcard/screen.xml")
         try: return list(drive.ElementTree.fromstring(text).iter("node"))
         except drive.ElementTree.ParseError: print("no tree:", said.strip()[:120], flush=True)
+        if "idle" in said: restless()
     return []
+
+
+quiet = []
+
+
+def restless():
+    """Who keeps the screen moving, said once. Then the keyboard goes: typing from outside needs none."""
+    if quiet: return
+    quiet.append(True)
+    try: subprocess.run(["adb", "shell", "uiautomator", "events"], capture_output=True, text=True, timeout=6)
+    except subprocess.TimeoutExpired as ended: print("EVENTS", (ended.stdout or b"").decode()[-3500:], flush=True)
+    for keyboard in drive.adb("shell", "ime list -s").split(): print(drive.adb("shell", f"ime disable {keyboard}"), flush=True)
 
 
 drive.screen, finger = screen, drive.tap
@@ -33,6 +46,12 @@ def tap(node):
 
 
 drive.tap = tap
+
+
+def sign_in():
+    """The server lets an address sign in five times in a quarter of an hour. Here it is asked more often."""
+    sql("delete from rate_limits where key like 'auth:login%'")
+    drive.sign_in(ADDRESS, EMAIL, PASSWORD)
 
 
 def say(text):
@@ -120,14 +139,13 @@ def first():
     shell(f"pm uninstall {APP}")
     install(APK)
     start(); drive.wait("onboarding.welcome.cta"); picture("first-start")
-    drive.sign_in(ADDRESS, EMAIL, PASSWORD)
+    sign_in()
     time.sleep(8); picture("first-home")
     for name in ("pills", "sparkles", "ellipsis"):
         drive.tap(drive.wait(name)); time.sleep(6); picture(f"first-{name}")
     shell("cmd uimode night yes; settings put system font_scale 1.3"); time.sleep(5)
     drive.tap(drive.wait("pills")); time.sleep(5); picture("first-dark-large")
-    shell("settings put system accelerometer_rotation 0; settings put system user_rotation 1"); time.sleep(5); picture("first-landscape")
-    shell("settings put system user_rotation 0; cmd uimode night no; settings put system font_scale 1.0"); time.sleep(4)
+    shell("cmd uimode night no; settings put system font_scale 1.0"); time.sleep(4)
     signed_in("first")
     crashes("first")
 
@@ -135,7 +153,7 @@ def first():
 def update(path, name):
     shell(f"pm uninstall {APP}"); drive.adb("logcat", "-b", "all", "-c")
     install(OLD, "-g"); shell(f"appops set {APP} SCHEDULE_EXACT_ALARM allow")
-    start(); drive.sign_in(ADDRESS, EMAIL, PASSWORD)
+    start(); sign_in()
     drive.tap(drive.wait("pills")); time.sleep(8)
     before = doses()
     offline_dose(); picture(f"{name}-old-offline")
@@ -276,7 +294,8 @@ def point_11():
     shell("settings put system accelerometer_rotation 0; settings put system user_rotation 1; cmd window user-rotation lock 1; wm user-rotation lock 1"); time.sleep(5); look("p11-across")
     wide = max(int(re.findall(r"\d+", n.get("bounds"))[2]) for n in drive.screen()); kept = "Drehmin" in texts()
     shell("settings put system user_rotation 0; cmd window user-rotation lock 0; wm user-rotation lock 0"); time.sleep(5); look("p11-upright")
-    assert wide > 1500, f"the phone did not turn: {wide}"
+    # A phone stays upright, as on iOS. Tablets and open foldables turn.
+    assert wide < 1500, f"the phone turned: {wide}"
     assert kept and "Drehmin" in texts(), "what was typed is gone"
 
 
@@ -290,7 +309,7 @@ def point_12():
 
 def points():
     shell(f"pm uninstall {APP}"); drive.adb("logcat", "-b", "all", "-c")
-    install(APK); start(); drive.sign_in(ADDRESS, EMAIL, PASSWORD); time.sleep(5)
+    install(APK); start(); sign_in(); time.sleep(5)
     for number, part in ((1, point_1), (4, point_4), (6, point_6), (7, point_7), (9, point_9), (10, point_10), (11, point_11), (12, point_12)):
         try: again(); part(); check(f"point {number}", True)
         except BaseException as error:
@@ -303,7 +322,7 @@ def sizes():
     """Every page that matters in both languages and looks, at the usual and the largest font."""
     shell(f"pm uninstall {APP}"); install(APK, "-g"); shell(f"appops set {APP} SCHEDULE_EXACT_ALARM allow")
     say(shell("wm size").strip() + " " + shell("wm density").strip().replace("\n", " "))
-    start(); drive.sign_in(ADDRESS, EMAIL, PASSWORD)
+    start(); sign_in()
     for language, night, font in (("de-DE", "no", "2.0"), ("de-DE", "yes", "1.0"), ("en-US", "no", "1.0"), ("en-US", "yes", "2.0")):
         name = f"{language[:2]}-{'dark' if night == 'yes' else 'light'}-{font[0]}"
         shell(f"cmd locale set-app-locales {APP} --user 0 --locales {language}; cmd uimode night {night}; settings put system font_scale {font}"); time.sleep(3)

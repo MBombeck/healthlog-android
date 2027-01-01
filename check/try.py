@@ -257,17 +257,29 @@ def point_1():
 
 
 def point_4():
-    drive.tap(drive.wait("pills")); time.sleep(5); before = doses()
-    drive.tap(by_text("Take")); time.sleep(1); look("p4-tapped")
+    # A dose that is due now: outside its time the button asks for the details of an extra one.
+    now = time.time(); at = [time.strftime("%H:%M", time.gmtime(now + 60 * shift)) for shift in (-5, -5, 60)]
+    sql("update medication_schedules set window_start='%s', times_of_day=array['%s'], window_end='%s' where medication_id in (select id from medications where name='Testamin')" % tuple(at))
+    sql("update medications set created_at = created_at - interval '2 days' where name='Testamin'")
+    sql("delete from medication_intake_events where taken_at is null and medication_id in (select id from medications where name='Testamin')")
+    again(); drive.tap(drive.wait("pills")); time.sleep(5); before = doses()
+    drive.tap(by_text("Take")); time.sleep(1); picture("p4-tapped")
     until("the dose is on the server", lambda: doses() == before + 1)
     drive.tap(drive.wait("hl.undoToast.undo", seconds=15))
     until("undo takes it back", lambda: doses() == before)
 
 
+def value_of(picker):
+    """The word at the right of a row: only that opens the menu, as on iOS."""
+    box = lambda n: list(map(int, re.findall(r"\d+", n.get("bounds"))))
+    _, top, _, bottom = box(drive.wait(picker))
+    return max((n for n in drive.screen() if n.get("text") and top <= sum(box(n)[1::2]) / 2 <= bottom), key=lambda n: box(n)[2])
+
+
 def measure(kind, *values):
     drive.tap(drive.wait("plus.circle")); drive.tap(drive.wait("capture.picker.row.measurement")); drive.wait("hl.sheet.confirm"); time.sleep(2)
     if len(drive.fields()) != len(values) + 1 or kind not in texts():
-        drive.tap(drive.wait("measure-sheet.kind.picker")); time.sleep(2); look(f"p6-kinds-{kind}"); drive.tap(by_text(kind)); time.sleep(2)
+        finger(value_of("measure-sheet.kind.picker")); time.sleep(2); look(f"p6-kinds-{kind}"); drive.tap(by_text(kind)); time.sleep(2)
     for index, value in enumerate(values): enter(lambda: drive.fields()[index], value)
     look(f"p6-{kind}"); drive.tap(drive.wait("hl.sheet.confirm")); time.sleep(4)
 
@@ -284,6 +296,8 @@ def point_6():
 
 def point_7():
     drive.tap(drive.wait("ellipsis")); drive.tap(drive.wait("more.toolbar.gear")); drive.tap(drive.wait("settings.hub.integrations")); look("p7-integrations")
+    if "Health Connect" not in texts() and not shell("pm list packages | grep -i healthconnect; pm list packages com.google.android.apps.healthdata").strip():
+        say("point 7: no Health Connect on this phone and no Play Store to fetch it, the page is not offered"); return
     drive.tap(by_text("Health Connect")); look("p7-page")
     drive.tap(by_text("Connect", "Allow", "Allow access", "Choose data", "Connect Health Connect", "Set up")); look("p7-asked")
     shown = [n for n in drive.screen() if "healthconnect" in n.get("package", "")]

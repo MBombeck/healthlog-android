@@ -1,7 +1,7 @@
 #!/bin/bash
 # tree.jar for the phone. Only Android 9 needs it.
 set -euo pipefail
-yes | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" --install "platforms;android-28" > /dev/null
+(yes || true) | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" --install "platforms;android-28" > /dev/null
 P="$ANDROID_HOME/platforms/android-28"; mkdir -p tree-classes
 LIBS="$P/android.jar:$P/uiautomator.jar:$P/optional/android.test.base.jar"
 javac -nowarn -source 8 -target 8 -cp "$LIBS" -d tree-classes check/tree/Tree.java

@@ -131,7 +131,9 @@ def offline_dose():
     drive.tap(found)
     if found.get("resource-id").endswith("freelog"):
         drive.wait("med.intake_form.time")
-        drive.tap(drive.wait("med.intake_form.save"))
+        time.sleep(2); drive.tap(drive.wait("med.intake_form.save")); time.sleep(6)
+        if any((n.get("resource-id") or "").endswith("med.intake_form.save") for n in drive.screen()):
+            say("the form of the dose is still open, its button is tapped once more"); drive.tap(drive.wait("med.intake_form.save"))
     time.sleep(5)
 
 

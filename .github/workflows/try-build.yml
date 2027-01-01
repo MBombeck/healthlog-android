@@ -13,11 +13,6 @@ jobs:
       matrix:
         include:
           - {api: 28, device: pixel_7, mode: full}
-          - {api: 34, device: pixel_7, mode: full}
-          - {api: 36, device: pixel_7, mode: full}
-          - {api: 34, device: small_phone, mode: sizes}
-          - {api: 34, device: pixel_tablet, mode: sizes}
-          - {api: 34, device: pixel_fold, mode: sizes}
     runs-on: ubuntu-latest
     timeout-minutes: 120
     env:

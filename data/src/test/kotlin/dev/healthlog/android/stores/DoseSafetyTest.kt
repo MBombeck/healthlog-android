@@ -186,7 +186,17 @@ class DoseSafetyTest {
     private class End(val before: (RecordedRequest) -> Boolean = { false }, val after: (RecordedRequest) -> Boolean = { false }) {
         val reached = CountDownLatch(1)
         private val over = CountDownLatch(1)
-        fun hold(): Answer {
+
+        /** What the phone has on its disk, asked while the request is on its way. */
+        var onDisk: suspend () -> List<OutboxKind> = { emptyList() }
+
+        /** The request the process ended at, with what lay on the disk by then. */
+        @Volatile
+        var held = ""
+        var stored = emptyList<OutboxKind>()
+        fun hold(request: RecordedRequest): Answer {
+            stored = runBlocking { onDisk() }
+            held = "${request.method} ${request.url.encodedPath}"
             reached.countDown()
             over.await()
             return Answer.lost
@@ -198,8 +208,8 @@ class DoseSafetyTest {
     private var end: End? = null
 
     private fun answer(request: RecordedRequest): Answer {
-        end?.let { if (it.before(request)) return it.hold() }
-        return reply(request).also { _ -> end?.let { if (it.after(request)) return it.hold() } }
+        end?.let { if (it.before(request)) return it.hold(request) }
+        return reply(request).also { _ -> end?.let { if (it.after(request)) return it.hold(request) } }
     }
 
     private fun reply(request: RecordedRequest): Answer {
@@ -1471,21 +1481,26 @@ class DoseSafetyTest {
     fun `a tap is on the disk before anything else, and goes out once after the app has ended`() = onMain {
         val asks = { it: RecordedRequest -> it.method == "GET" && it.url.encodedPath == "/api/medications/med-1/intake" }
         val sends = { it: RecordedRequest -> it.method == "POST" }
-        val old = mapOf("before the first answer" to { End(before = { true }) }, "before the look" to { End(before = asks) }, "during the look" to { End(after = asks) }, "before the send" to { End(before = sends) }, "without the answer" to { End(after = sends) })
+        // The look and the send are all a tap asks of the server. The page may still ask for the figures of its cards.
+        val ofTheTap = { it: RecordedRequest -> asks(it) || it.method != "GET" }
+        val old = mapOf("before the first answer" to { End(before = ofTheTap) }, "before the look" to { End(before = asks) }, "during the look" to { End(after = asks) }, "before the send" to { End(before = sends) }, "without the answer" to { End(after = sends) })
         for ((features, ends) in listOf(emptySet<String>() to old, DoseServer.ALL to old - "before the look" - "during the look")) for (name in tapped) for ((moment, make) in ends) {
             val what = "$name, $moment, server of today ${features.isNotEmpty()}"
             now = start
             begin(features = features)
             times = listOf("08:00", "12:00", "20:00")
             val phone = Phone().open()
+            // What the page still asks for is none of the tap.
+            phone.settle()
             // The list on the page is old.
             now = now.plusSeconds(600)
             val tap = now
             val here = make()
+            here.onDisk = { phone.waiting() }
             end = here
             val job = launch { runCatching { takes.getValue(name)(phone, morning) } }
             assertTrue("$what: never got there", withContext(Dispatchers.IO) { here.reached.await(10, TimeUnit.SECONDS) })
-            assertEquals("$what: stored", 1, phone.waiting().size)
+            assertEquals("$what: stored before ${here.held}", 1, here.stored.size)
             end = null
 
             now = now.plusSeconds(300)

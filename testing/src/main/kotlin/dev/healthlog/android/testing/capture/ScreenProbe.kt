@@ -66,17 +66,32 @@ internal class ScreenProber(
                 stopped = "the time for one screen is over"
                 break
             }
-            val again = runCatching { liftFinger(); leaveSubpages(); showAgain(); liftFinger() }.exceptionOrNull()
+            val again = runCatching(::startOver).exceptionOrNull()
             if (again != null) {
                 stopped = "the screen did not come back: ${again.toString().lineSequence().first()}"
                 break
             }
-            val here = controls()
-            val node = here.getOrNull(index)?.takeIf { control(it) == control } ?: here.firstOrNull { control(it) == control }
-            touches += if (node == null) Touch(control.name, control.role, "gone") else touch(node, control)
+            val node = find(control, index)
+            var touch = if (node == null) Touch(control.name, control.role, "gone") else touch(node, control)
+            if (touch.restless.isNotEmpty()) {
+                // The answers of a page that opens compose its words too, each in a frame of its own. A motion does so every time.
+                val second = runCatching { startOver(); find(control, index)?.let { touch(it, control) } }.getOrNull()
+                if (second != null) touch = touch.copy(restless = touch.restless.filterKeys { it in second.restless })
+            }
+            touches += touch
         }
         return ScreenProbe(name, FRAMES, scroll, touches, stopped)
     }
+
+    private fun startOver() {
+        liftFinger()
+        leaveSubpages()
+        showAgain()
+        liftFinger()
+    }
+
+    private fun find(control: Control, index: Int): SemanticsNode? =
+        controls().let { here -> here.getOrNull(index)?.takeIf { control(it) == control } ?: here.firstOrNull { control(it) == control } }
 
     private fun controls(): List<SemanticsNode> = compose.onAllNodes(clickable).fetchSemanticsNodes(atLeastOneRootRequired = false).filter { node ->
         // A field takes words, and what is chosen already does not have to answer.

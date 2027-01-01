@@ -55,7 +55,7 @@ class OverdueRealServerProbe {
         if (body != null && body.size > 0) { c.doOutput = true; c.outputStream.use { it.write(body.toByteArray()) } }
         val status = c.responseCode
         val text = (if (status < 400) c.inputStream else c.errorStream)?.use { it.readBytes().decodeToString() }.orEmpty()
-        if (tells && (request.method != "GET" || "dose-history" in request.target)) println("PROBE   ${request.method} ${request.target} ${body?.toByteArray()?.decodeToString().orEmpty()} -> $status ${text.take(1500)}")
+        if (tells && (request.method != "GET" || "dose-history" in request.target)) println("PROBE   ${request.method} ${request.target} ${body?.toByteArray()?.decodeToString().orEmpty()} -> $status ${text.take(1300)}")
         if (request.method != "GET") { writes += 1; if (losesAnswers) return Answer.lost }
         return Answer(status, text)
     }
@@ -143,6 +143,13 @@ class OverdueRealServerProbe {
             val next = med().nextDueAt
             val after = store.tapDose(med()).named?.slotAt
             println("PROBE $name due=$due said=$said rows=${events.map { "${it.scheduledFor}/${if (it.skipped) "skipped" else "taken"}" }} next=$next overdue=${med().nextDueOverdue} tap=$after")
+            if (name.startsWith("form-") || (name.startsWith("tap-") && name.endsWith("-0"))) {
+                val today = store.todayIntakes.filter { it.medicationId == id }.map { "${it.scheduledAt}/${it.status}/${it.doseState?.state}/taken ${it.takenAt}" }
+                tells = true
+                repo.doseHistory(medicationID = id, from = due.minusSeconds(12 * 86400), to = Instant.now().plusSeconds(86400), withEarlierSlots = true)
+                tells = false
+                println("PROBE   $name after: today=$today adherence=${repo.compliance(medicationID = id)} row=${repo.complianceSummary().filter { id in it.toString() }}")
+            }
             if (name.startsWith("undo")) {
                 // As if nobody had tapped: no dose, the same one due, and the button means it again.
                 if (events.any { it.scheduledFor == due }) problems += "$name: still ${events.map { it.scheduledFor }}"

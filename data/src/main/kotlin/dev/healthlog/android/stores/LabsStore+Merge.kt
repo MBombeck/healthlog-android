@@ -4,6 +4,7 @@ import dev.healthlog.android.models.labs.BiomarkerDTO
 import dev.healthlog.android.models.labs.BiomarkerMergeResult
 import dev.healthlog.android.models.labs.BiomarkerPatch
 import dev.healthlog.android.models.labs.BiomarkerUnitFactor
+import dev.healthlog.android.models.labs.LabUnit
 import dev.healthlog.android.models.labs.LabsRefusal
 import dev.healthlog.android.util.trimmingWhitespacesAndNewlines
 import java.util.Locale
@@ -58,5 +59,6 @@ fun LabsStore.Companion.cleanAliases(aliases: List<String>): List<String> =
 
 // MARK: - Further units
 
-suspend fun LabsStore.setUnits(units: List<BiomarkerUnitFactor>, `for`: String): Boolean =
-    updateBiomarker(id = `for`, BiomarkerPatch(units = units.take(BiomarkerUnitFactor.limit)))
+/** [into] is the unit the factors point into, as the person saw it. */
+suspend fun LabsStore.setUnits(units: List<BiomarkerUnitFactor>, `for`: String, into: String? = null): Boolean =
+    updateBiomarker(id = `for`, BiomarkerPatch(units = units.take(BiomarkerUnitFactor.limit), numbersUnit = into?.let(LabUnit::ofNumbers)))

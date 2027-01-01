@@ -505,12 +505,12 @@ class LabsStore(internal val repository: LabsRepository, private val undo: UndoC
     // MARK: - Further units, read afresh
 
     /** Applied to what the server holds right now, so a unit added elsewhere meanwhile stays. */
-    suspend fun setUnits(edited: List<BiomarkerUnitFactor>, editedFrom: List<BiomarkerUnitFactor>, `for`: String): Boolean {
+    suspend fun setUnits(edited: List<BiomarkerUnitFactor>, editedFrom: List<BiomarkerUnitFactor>, `for`: String, into: String? = null): Boolean {
         val sessionLease = captureAuthenticatedSessionLease() ?: return false
         val fresh = tryOrNull { repository.biomarker(id = `for`) }?.units
         val units = if (fresh == null) edited else BiomarkerUnitFactor.applying(edited, from = editedFrom, onto = fresh)
         if (!sessionLease.isCurrent()) return false
-        return setUnits(units, `for` = `for`)
+        return setUnits(units, `for` = `for`, into = into)
     }
 
     companion object {

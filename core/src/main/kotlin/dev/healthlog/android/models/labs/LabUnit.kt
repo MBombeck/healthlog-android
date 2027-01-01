@@ -1,5 +1,7 @@
 package dev.healthlog.android.models.labs
 
+import dev.healthlog.android.models.ServerFeatureKey
+import dev.healthlog.android.models.ServerFeatureKeys
 import dev.healthlog.android.util.KnownServerVersion
 import dev.healthlog.android.util.UserDefaults
 import dev.healthlog.android.util.localized
@@ -65,6 +67,9 @@ object LabUnit {
 
     /** The first server where a marker made from a result in words can take a unit later. */
     const val emptyMarkerUnitMinimumServerVersion = "1.47.7"
+
+    /** [unit] as the one the bounds or factors of a marker were typed in, for a server that asks. Null where there is none to name. */
+    fun ofNumbers(unit: String): String? = unit.takeIf { !isNoUnit(it) && ServerFeatureKeys.isOpen(ServerFeatureKey.labMarkerUnitChange) }
 
     /** None chosen yet, or the unity. */
     fun isNoUnit(unit: String?): Boolean = unit?.trimmingWhitespaces().orEmpty().let { it.isEmpty() || it == unity }

@@ -4,6 +4,7 @@ import androidx.compose.runtime.snapshots.Snapshot
 import dev.healthlog.android.models.ServerFeatureKey
 import dev.healthlog.android.models.ServerFeatureKeys
 import dev.healthlog.android.models.VisitSuggestions
+import dev.healthlog.android.models.labs.BiomarkerUnitFactor
 import dev.healthlog.android.screens.RecordsWorld
 import dev.healthlog.android.screens.ScreensTest
 import dev.healthlog.android.stores.labsStore
@@ -104,5 +105,23 @@ class LabStatedUnitTests : ScreensTest() {
         assertEquals(localized("labs.refusal.unitMoved"), form.saveError)
         assertEquals("5,4", form.valueText)
         assertTrue("read again", store.labs.any { it.id == "l0" })
+    }
+
+    /** For a while after a marker changed its unit the server takes no bound and no factor that does not say its own. */
+    @Test
+    fun `the bounds and factors of a marker say what they are in`() {
+        for (isOpen in listOf(false, true)) {
+            knows(unitChange = isOpen)
+            run {
+                store.load()
+                val marker = store.biomarkers.first { it.unit == "mg/dl" }
+                BiomarkerEditorState(store, marker).apply { fields = fields.copy(upperBound = "120") }.save()
+                assertEquals(isOpen, "\"numbersUnit\":\"mg/dl\"" in synchronized(world.writes) { world.writes.single { it.startsWith("PUT biomarkers") } })
+                world.writes.clear()
+                store.setUnits(listOf(BiomarkerUnitFactor(unit = "mmol/l", factor = 38.67)), editedFrom = marker.units.orEmpty(), `for` = marker.id, into = marker.unit)
+                assertEquals(isOpen, "\"numbersUnit\":\"mg/dl\"" in synchronized(world.writes) { world.writes.single { it.startsWith("PUT biomarkers") } })
+            }
+            world.writes.clear()
+        }
     }
 }

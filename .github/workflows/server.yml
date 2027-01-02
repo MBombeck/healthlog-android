@@ -152,7 +152,7 @@ jobs:
             h=$(TZ=$z date +%-H); if [ $h -ge 5 ] && [ $h -le 15 ]; then echo $z > zone; break; fi
           done
           # For two plans where it is eleven: 00:30 is over and three hours ahead is still today.
-          if [ ${{ matrix.set }} = mixed ]; then
+          if [ ${{ matrix.set }} = mixed ] || [ ${{ matrix.set }} = exact ]; then
             for z in Pacific/Pago_Pago Pacific/Honolulu America/Anchorage America/Los_Angeles America/Denver America/Chicago America/New_York America/Halifax America/Sao_Paulo America/Noronha Atlantic/Azores Europe/London Europe/Berlin Europe/Athens Europe/Istanbul Asia/Dubai Asia/Karachi Asia/Dhaka Asia/Bangkok Asia/Singapore Asia/Tokyo Australia/Brisbane Pacific/Noumea Pacific/Fiji Pacific/Auckland; do
               if [ $(TZ=$z date +%-H) = 11 ]; then echo $z > zone; break; fi
             done
@@ -163,7 +163,7 @@ jobs:
       - name: The app against it
         run: |
           status=0
-          ./gradlew :data:testDebugUnitTest --tests "*${{ matrix.set == 'mixed' && 'MixedPlans' || 'EarlyWeb' }}RealServerProbe*" --info > run.log 2>&1 || status=$?
+          ./gradlew :data:testDebugUnitTest --tests "*${{ matrix.set == 'mixed' && 'MixedPlans' || matrix.set == 'exact' && 'ExactTime' || 'EarlyWeb' }}RealServerProbe*" --info > run.log 2>&1 || status=$?
           grep -E "PROBE|^e: |tests completed|^BUILD|went wrong" run.log | cut -c1-1500
           exit $status
 

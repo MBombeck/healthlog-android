@@ -72,8 +72,7 @@ internal val MedicationsStore.listedIntakes: List<MedicationIntake>
         val left = todayIntakes.filter { row ->
             !row.isSettled && !row.isSynthesizedPlaceholder && (
                 named.any { it.id == row.medicationId && MedicationNextDose.isLeftBehind(row.slot, it) } ||
-                    // A server before 1.51 files the dose beside the open row, also with another plan beside it.
-                    counted.any { it.id == row.medicationId } && doses.any { it.isExtra && it.medicationId == row.medicationId && MedicationNextDose.isOnTheMinute(it, row.slot) }
+                    counted.any { medication -> medication.id == row.medicationId && doses.any { MedicationNextDose.standsBeside(it, row.slot, medication) } }
                 )
         }
         if (left.isEmpty()) return todayIntakes

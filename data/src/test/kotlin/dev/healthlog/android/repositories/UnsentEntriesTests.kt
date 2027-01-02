@@ -363,6 +363,32 @@ class UnsentEntriesTests {
         assertEquals(emptyList<UnsentEntry>(), entries())
     }
 
+    /** A plan that counts from the last dose: the server may file the take at the time it was taken, and no row has the slot any more. */
+    @Test
+    fun `a dose the server filed at the time it was taken is a question, and the dose of another slot is none`() = runBlocking {
+        fun row(at: String, intake: String) = """{"kind":"slot","at":"$at","status":"upcoming","intake":$intake}"""
+        val taken = """{"id":"e-2","scheduledFor":"2026-12-22T10:00:00Z","takenAt":"2026-12-22T10:00:00Z","skipped":false}"""
+        history = row("2026-12-22T10:00:00Z", taken)
+        val id = setAside(OutboxKind.takeMedication, take("k-1", slot = start).stored(), note = unanswered, key = "k-1")
+        replay.resendUnsent(listOf(id))
+        assertEquals("not sent", 0, sentDoses().size)
+        assertEquals(listOf(OutboxHoldReason.TakenSince), entries().map { it.reason })
+        history = row("2026-12-22T08:00:00Z", "null") + "," + row("2026-12-22T10:00:00Z", taken)
+        clock = start.plusSeconds(60)
+        replay.resendUnsent(listOf(id))
+        assertEquals("its own slot is still open", 1, sentDoses().size)
+    }
+
+    /** Days late, the other take lies as far from the slot as this one. */
+    @Test
+    fun `a dose that was taken days late is looked for around the time it was taken`() = runBlocking {
+        val id = setAside(OutboxKind.takeMedication, take("k-1", at = start.plusSeconds(3 * 86_400), slot = start).stored(), note = unanswered, key = "k-1")
+        replay.resendUnsent(listOf(id))
+        val asked = server.requests.single { it.url.encodedPath.endsWith("/dose-history") }.url
+        assertTrue(Instant.parse(checkNotNull(asked.queryParameter("from"))) <= start.minusSeconds(86_400))
+        assertTrue(Instant.parse(checkNotNull(asked.queryParameter("to"))) >= start.plusSeconds(4 * 86_400))
+    }
+
     /** Both waited, and the first one is on the server by the time the second asks. */
     @Test
     fun `two doses that waited side by side are no question for one another`() = runBlocking {

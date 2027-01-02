@@ -1470,6 +1470,36 @@ class DoseSafetyTest {
         assertEquals("pending", phone.shows(evening))
     }
 
+    /** The server has the last word on which dose a take is, also when it comes hours after the tap. */
+    @Test
+    fun `a dose that waited and is filed as an extra one leaves the planned one open`() = onMain {
+        for (name in listOf("a card", "a reminder")) {
+            now = start
+            begin()
+            val phone = Phone().open()
+            isDown = true
+            assertNull(name, takes.getValue(name)(phone, morning))
+            // What an open page does after an answer in the shade.
+            phone.store.foldResolvedDoseLedger()
+            assertEquals("$name: as long as it waits", "taken $start", phone.shows(morning))
+            isDown = false
+            var asked = 0
+            instead = { request ->
+                if (request.url.encodedPath != "/api/medications/intake/bulk") null else {
+                    asked += 1
+                    doses.takenBeside(start)
+                    Answer.data("""{"processed":1,"entries":[{"index":0,"status":"inserted","id":"${doses.rows.last().id}","syncVersion":0,"slotInstant":null}]}""")
+                }
+            }
+            phone.sendWhatWaits()
+            assertEquals(name, 1, asked)
+            assertEquals("$name: still asked for", "pending", phone.shows(morning))
+            assertEquals("$name: recorded once", listOf(start), doses.live.mapNotNull { it.takenAt })
+            assertEquals("$name: nothing waits", emptyList<OutboxKind>(), phone.waiting())
+            assertEquals("$name: nothing to complain about", 0, phone.told.size + phone.givenUp.size)
+        }
+    }
+
     /** Three hours ahead both routes pin the dose to its slot. A server before 1.51 refuses that on a slot that is skipped or missed. */
     private val pinned = takes.filterKeys { it != "the history" }
 
@@ -1492,6 +1522,35 @@ class DoseSafetyTest {
             // A card shows it by itself. After the form, and for a dose without a row, the page reads the list again.
             if (name != "a card" && name != "a mark without an undo") phone.store.load(force = true)
             assertEquals(what, "taken $now", phone.shows(evening))
+        }
+    }
+
+    /** The form calls a route of its own, and that one refuses the pin where the other says "already taken". It is the same answer. */
+    @Test
+    fun `a dose ahead of its time that somebody took already is told as taken, and nothing stays behind`() = onMain {
+        for (waits in listOf(false, true)) for ((name, way) in pinned) {
+            val what = "$name, waited $waits"
+            begin()
+            val phone = Phone().open()
+            now = evening.minus(Duration.ofHours(3))
+            val earlier = now.minusSeconds(900)
+            doses.takenElsewhere(evening, earlier)
+            isDown = waits
+            val told = phone.way(evening)
+            if (waits) {
+                assertNull("$what: it waits", told)
+                isDown = false
+                phone.sendWhatWaits()
+                assertEquals("$what: told as taken", earlier, phone.told.single().takenAt)
+                assertEquals("$what: not as given up", 0, phone.givenUp.size)
+            } else {
+                assertEquals("$what: told", MedicationAlreadyTaken.errorCode, (told as? HLError.Server)?.code)
+            }
+            assertEquals("$what: nothing is held back", 0, phone.world.outbox.deadLetteredOperations().size)
+            assertEquals("$what: nothing waits", emptyList<OutboxKind>(), phone.waiting())
+            assertEquals("$what: one dose", listOf(earlier), doses.live.mapNotNull { it.takenAt })
+            phone.store.load(force = true)
+            assertEquals("$what: shown", "taken $earlier", phone.shows(evening))
         }
     }
 

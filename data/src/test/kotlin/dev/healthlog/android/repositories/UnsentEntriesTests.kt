@@ -363,20 +363,26 @@ class UnsentEntriesTests {
         assertEquals(emptyList<UnsentEntry>(), entries())
     }
 
+    private fun slotRow(at: String, intake: String) = """{"kind":"slot","at":"$at","status":"upcoming","intake":$intake}"""
+    private val filedAtTen = slotRow("2026-12-22T10:00:00Z", """{"id":"e-2","scheduledFor":"2026-12-22T10:00:00Z","takenAt":"2026-12-22T10:00:00Z","skipped":false}""")
+
     /** A plan that counts from the last dose: the server may file the take at the time it was taken, and no row has the slot any more. */
     @Test
-    fun `a dose the server filed at the time it was taken is a question, and the dose of another slot is none`() = runBlocking {
-        fun row(at: String, intake: String) = """{"kind":"slot","at":"$at","status":"upcoming","intake":$intake}"""
-        val taken = """{"id":"e-2","scheduledFor":"2026-12-22T10:00:00Z","takenAt":"2026-12-22T10:00:00Z","skipped":false}"""
-        history = row("2026-12-22T10:00:00Z", taken)
-        val id = setAside(OutboxKind.takeMedication, take("k-1", slot = start).stored(), note = unanswered, key = "k-1")
+    fun `a dose the server filed at the time it was taken is a question`() = runBlocking {
+        history = filedAtTen
+        val id = setAside(OutboxKind.takeMedication, take("k-1", at = start.plusSeconds(300), slot = start).stored(), note = unanswered, key = "k-1")
         replay.resendUnsent(listOf(id))
         assertEquals("not sent", 0, sentDoses().size)
         assertEquals(listOf(OutboxHoldReason.TakenSince), entries().map { it.reason })
-        history = row("2026-12-22T08:00:00Z", "null") + "," + row("2026-12-22T10:00:00Z", taken)
-        clock = start.plusSeconds(60)
+    }
+
+    @Test
+    fun `the dose of another slot is no question while its own is open`() = runBlocking {
+        history = slotRow("2026-12-22T08:00:00Z", "null") + "," + filedAtTen
+        val id = setAside(OutboxKind.takeMedication, take("k-1", at = start.plusSeconds(300), slot = start).stored(), note = unanswered, key = "k-1")
         replay.resendUnsent(listOf(id))
-        assertEquals("its own slot is still open", 1, sentDoses().size)
+        assertEquals(1, sentDoses().size)
+        assertEquals(emptyList<UnsentEntry>(), entries())
     }
 
     /** Days late, the other take lies as far from the slot as this one. */

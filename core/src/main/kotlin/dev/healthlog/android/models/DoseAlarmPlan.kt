@@ -112,19 +112,28 @@ object DoseAlarmPlan {
     }
 
     /**
-     * The next dose of a rule the app cannot read is the only one the medication names. With two such plans the other one
-     * stays unnamed until the first is answered, so the longer list of the server joins in.
+     * Whether only the server knows when [entry] is due: the app cannot read its rule, or it counts from the last dose
+     * beside another plan, and the last dose may have been one of that.
+     */
+    fun isTheServers(entry: ScheduleEntry, schedule: MedicationSchedule): Boolean =
+        entry.unreadRule != null || (entry.cadence is Cadence.Rolling && schedule.entries.any { it.cadence !is Cadence.Rolling })
+
+    private fun ScheduleEntry.hasATimeAt(slot: Instant, zone: ZoneId): Boolean =
+        slot.atZone(zone).let { clock -> effectiveTimes.any { it.hour == clock.hour && it.minute == clock.minute } }
+
+    /**
+     * The medication names one next dose, whichever plan it is of. That of another plan hides the dose only the server
+     * knows until the other one is answered, so the longer list of the server joins in.
      */
     private fun named(medication: Medication, named: List<NamedDoses>, now: Instant, clock: MedicationReminderClock, isCritical: Boolean): List<DoseAlarm> {
-        val (unread, readable) = medication.schedule.entries.partition { it.unreadRule != null }
+        val (unread, readable) = medication.schedule.entries.partition { isTheServers(it, medication.schedule) }
         if (unread.isEmpty()) return emptyList()
         val lastDay = medication.endsOn?.atZone(ZoneOffset.UTC)?.toLocalDate()
         return named.filter { it.medicationId == medication.id && it.schedule == medication.schedule }.flatMap { it.slots }.mapNotNull { slot ->
             val rings = clock.rings(slot)
             if (rings <= now) return@mapNotNull null
-            val accountClock = slot.atZone(clock.account)
-            if (lastDay != null && accountClock.toLocalDate() > lastDay) return@mapNotNull null
-            fun ScheduleEntry.hasIt() = effectiveTimes.any { it.hour == accountClock.hour && it.minute == accountClock.minute }
+            if (lastDay != null && slot.atZone(clock.account).toLocalDate() > lastDay) return@mapNotNull null
+            fun ScheduleEntry.hasIt() = hasATimeAt(slot, clock.account)
             // A plan the app can read rings by itself, by the clock of the phone.
             val entry = unread.firstOrNull { it.hasIt() } ?: unread.first().takeIf { readable.none { it.hasIt() } } ?: return@mapNotNull null
             DoseAlarm(
@@ -147,7 +156,9 @@ object DoseAlarmPlan {
         isCritical: Boolean,
         isSettled: (DoseAlarm) -> Boolean,
     ): List<DoseAlarm> {
-        val context = MedicationRecurrenceEngine.Context(medication = medication, timeZone = clock.account, now = now)
+        // The next dose of the server at a time only another entry has is the dose of that one.
+        val isOfAnother = medication.nextDueAt?.let { next -> !entry.hasATimeAt(next, clock.account) && medication.schedule.entries.any { it.hasATimeAt(next, clock.account) } } == true
+        val context = MedicationRecurrenceEngine.Context(medication = medication, timeZone = clock.account, now = now).let { if (isOfAnother) it.copy(serverNextDueAt = null) else it }
         if (entry.unreadRule != null) {
             // The app reads "every third day" as "daily". Only the server knows the days: it names one dose, and with it the
             // day of every later time of this entry. That holds until it names another; the days between have none.

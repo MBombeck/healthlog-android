@@ -3,6 +3,7 @@ package dev.healthlog.android.models
 import dev.healthlog.android.util.PlannedDate
 import dev.healthlog.android.util.WireDate
 import kotlinx.serialization.Serializable
+import kotlinx.serialization.Transient
 
 /** What the server keeps about a GLP-1 medication beside the plan. */
 @Serializable
@@ -54,7 +55,10 @@ data class PaginatedIntakeEvent(
     val takenVia: String? = null,
     /** What was taken, when it was not the planned dose. A deleted entry that is brought back says it again. */
     val doseTaken: String? = null,
+    /** Entered here and not sent yet, see `withWaitingDoses`. */
+    @Transient val waits: Boolean = false,
 )
 
 @Serializable
 data class PaginatedIntakeMeta(val total: Int? = null, val limit: Int? = null, val offset: Int? = null)
+// omitted: updatedAt: a delete is held against what the page showed, see SeenIntake

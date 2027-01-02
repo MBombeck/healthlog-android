@@ -289,13 +289,15 @@ private suspend fun MedicationsRepository.recordedIntake(mark: UnansweredIntake)
     if (error.refuses(404)) null else throw error
 }
 
-/** The key of a queued take or skip of this dose, the newest one. */
-internal suspend fun MedicationsRepository.waitingMark(medicationId: String, slotAt: Instant): UnansweredIntake? = withContext(isolation) {
+/** The queued take or skip of this dose, the newest one. One without a slot is known by its [writeKey] alone. */
+internal suspend fun MedicationsRepository.waitingMark(medicationId: String, slotAt: Instant, writeKey: String? = null): UnansweredIntake? = withContext(isolation) {
     val key = UnansweredIntake.doseKey(medicationId, slotAt)
-    outbox.snapshot().lastOrNull { it.kind in takeKinds && !it.delivered && key in it.doseOrderKeys }?.intakeMark
+    outbox.snapshot().lastOrNull { it.kind in takeKinds && !it.delivered && (key in it.doseOrderKeys || it.idempotencyKey == writeKey) }?.intakeMark
 }
 
 // omitted: keyIsOnRow, ownProof: a dose goes by its slot on every server here, and that route keeps the key on the row
+// omitted: serverKeepsStatusKeys: no dose is written by its row here, see above
+// inlined: /api/medications/: currentRow reads the intakes
 // inlined: undoWaits, waits: changeWaits, one question for a take that is always written by its slot
 // inlined: snoozeAgain: restore
 // inlined: isInstant: SeenIntake.isSameMoment

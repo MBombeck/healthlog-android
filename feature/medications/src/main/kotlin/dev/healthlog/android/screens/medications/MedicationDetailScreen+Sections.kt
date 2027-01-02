@@ -282,7 +282,7 @@ private fun IntakeRows(source: IntakeHistorySource, mode: LedgerHistorySection.M
             key(event.id) {
                 IntakeHistoryRow(
                     event,
-                    canRetroMark = event.scheduledFor < now,
+                    canRetroMark = event.scheduledFor < now && !event.waits,
                     onMarkTaken = { source.onMarkTaken(event) },
                     onMarkSkipped = { source.onMarkSkipped(event) },
                     onDelete = { source.onDelete(event) },
@@ -291,7 +291,7 @@ private fun IntakeRows(source: IntakeHistorySource, mode: LedgerHistorySection.M
                         // From the time it claims: a value is corrected, not a new one entered.
                         draftTime = event.takenAt ?: event.scheduledFor
                         timeEditTarget = event.id
-                    },
+                    }.takeUnless { event.waits },
                 )
                 if (timeEditTarget == event.id) {
                     TimeEditor(
@@ -397,3 +397,4 @@ fun NotesSection(text: String) {
 // omitted: drug: the catalogue of the drug level, with its own package
 // omitted: t_filter_history_68a1, t_all_a52a, t_not_taken_4b55, t_no_intakes_logged_yet_c038, t_no_missed_intakes_in_your_history_4d0f: HistoryPage and historyEmptyLabel say them for both histories
 // inlined: HLPage, hlPageActions, hlDeleteConfirmation: the page of the whole history, its filter and its question are in LedgerHistorySection.kt
+// inlined: nextDose: MedicationNextDose.next

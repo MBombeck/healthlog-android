@@ -257,6 +257,8 @@ class MedicationDetail150Tests {
         assertTrue(offers(row("ad_hoc", kind = "ad_hoc", filled = false)).pins)
         assertFalse(offers(row("ad_hoc", kind = "ad_hoc", filled = true)).pins)
         assertTrue(offers(row("taken_late", pinned = true)).unpins)
+        val waiting = row("taken_on_time").copy(waits = true)
+        assertEquals("nothing to correct on the server yet", LedgerHistoryRow.Offers(marksTaken = false, marksSkipped = false, pins = false, unpins = false, deletes = true), offers(waiting))
     }
 
     @Test

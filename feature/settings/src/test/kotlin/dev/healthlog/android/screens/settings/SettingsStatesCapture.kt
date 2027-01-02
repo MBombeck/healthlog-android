@@ -178,10 +178,10 @@ class SettingsStatesCapture(private val variant: CaptureVariant) : ScreenCapture
         )
         drive({ world.Stack(SettingsRoute.serverSync) }) {
             waitForTag("sync.unsent.row")
-            onNode(hasText("Is this the dose already recorded?", substring = true)).assertExists()
+            onNode(hasText(localized("sync.unsent.takenSince"), substring = true)).assertExists()
             tapTag("sync.unsent.row")
-            onNode(hasText("Another one")).assertExists()
-            onNode(hasText("The same one")).assertExists()
+            onNode(hasText(localized("sync.unsent.anotherOne"))).assertExists()
+            onNode(hasText(localized("sync.unsent.sameOne"))).assertExists()
             tapTag("sync.unsent.discard")
             until { onAllNodes(hasTestTag("sync.unsent.row")).fetchSemanticsNodes().isEmpty() }
         }

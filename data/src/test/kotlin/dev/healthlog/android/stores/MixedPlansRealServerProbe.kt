@@ -121,6 +121,18 @@ class MixedPlansRealServerProbe {
                 val seen = "next=${med().nextDueAt} overdue=${med().nextDueOverdue} today=${rows()}"
                 if (med().nextDueAt != due) wrong("next is ${med().nextDueAt}, not $due")
                 if (store.todayIntakes.none { it.medicationId == id && it.scheduledAt == due && it.status == IntakeStatus.pending }) wrong("$due is not open in the list of today")
+                // What rings: as the app plans it from the list of the server.
+                suspend fun rings(what: String) {
+                    val window = repo.resolvedSlots().medications.filter { it.medicationId == id }.flatMap { it.slots }
+                    val named = listOf(NamedDoses(id, med().schedule, window.map { it.slotInstant }))
+                    val settled = window.filter { it.isResolved }.map { dev.healthlog.android.services.MedicationReminderCompletion.ResolvedSlot(id, it.slotInstant) }
+                    val alarms = DoseAlarmPlan.plan(listOf(med()), Instant.now(), zone, zone, resolved = settled, named = named)
+                    println("PROBE $name $what rings ${alarms.map { "${it.occurrence} until ${it.closesAt}" }} window ${window.map { "${it.slotInstant}/${it.state}" }}")
+                    val counted = alarms.filter { it.occurrence.atZone(zone).let { c -> c.hour == t.hour && c.minute == t.minute } }.map { it.occurrence }
+                    if (what == "before" && counted.firstOrNull() != due) wrong("rings for $counted")
+                    if (what == "after" && counted.any { it < due.plusSeconds(2 * 86400) }) wrong("rings again at $counted")
+                }
+                rings("before")
                 val meant = store.tapDose(med()).recorded
                 if (meant?.slotAt != due) wrong("the button means ${meant?.slotAt}")
                 val outcome = when (name.substringBefore('-')) {
@@ -139,6 +151,7 @@ class MixedPlansRealServerProbe {
                 store.load(force = true)
                 val added = events().filter { e -> before.none { it.id == e.id } }
                 println("PROBE $name due=$due before: $seen means=${meant?.slotAt} said=$outcome sent=$sent answered=$said added=${added.map { "${it.scheduledFor}/${it.takenAt}" }} after: next=${med().nextDueAt} overdue=${med().nextDueOverdue} today=${rows()}")
+                rings("after")
                 if (added.size != 1) wrong("${added.size} new doses")
                 if (added.any { it.scheduledFor != due }) wrong("booked on ${added.map { it.scheduledFor }}")
                 if (med().nextDueOverdue == true || (med().nextDueAt ?: Instant.EPOCH) <= Instant.now()) wrong("still asks for ${med().nextDueAt}")

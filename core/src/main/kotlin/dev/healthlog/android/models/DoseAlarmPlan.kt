@@ -156,9 +156,10 @@ object DoseAlarmPlan {
         isCritical: Boolean,
         isSettled: (DoseAlarm) -> Boolean,
     ): List<DoseAlarm> {
+        val ofTheMedication = MedicationRecurrenceEngine.Context(medication = medication, timeZone = clock.account, now = now)
         // The next dose of the server at a time only another entry has is the dose of that one.
-        val isOfAnother = medication.nextDueAt?.let { next -> !entry.hasATimeAt(next, clock.account) && medication.schedule.entries.any { it.hasATimeAt(next, clock.account) } } == true
-        val context = MedicationRecurrenceEngine.Context(medication = medication, timeZone = clock.account, now = now).let { if (isOfAnother) it.copy(serverNextDueAt = null) else it }
+        val isOfAnother = ofTheMedication.serverNextDueAt?.let { next -> !entry.hasATimeAt(next, clock.account) && medication.schedule.entries.any { it.hasATimeAt(next, clock.account) } } == true
+        val context = if (isOfAnother) ofTheMedication.copy(serverNextDueAt = null) else ofTheMedication
         if (entry.unreadRule != null) {
             // The app reads "every third day" as "daily". Only the server knows the days: it names one dose, and with it the
             // day of every later time of this entry. That holds until it names another; the days between have none.

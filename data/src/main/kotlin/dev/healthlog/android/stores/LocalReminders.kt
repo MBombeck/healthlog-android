@@ -21,6 +21,7 @@ import dev.healthlog.android.repositories.OutboxHoldReason
 import dev.healthlog.android.repositories.OwnDoseWrite
 import dev.healthlog.android.repositories.ResolvedSlotsRoute
 import dev.healthlog.android.repositories.belongs
+import dev.healthlog.android.repositories.openSlotsAhead
 import dev.healthlog.android.repositories.resolvedSlots
 import dev.healthlog.android.repositories.runOnce
 import dev.healthlog.android.services.MedicationReminderCompletion
@@ -313,7 +314,7 @@ class LocalReminderFeed internal constructor(private val container: AppContainer
         val window = tryOrNull { container.medicationsRepo.resolvedSlots(from) } ?: return
         // The window leaves out the open dose of a plan counted from the last one. Null where it could not be read.
         val planned = unread.filter { medication -> medication.schedule.entries.any { it.unreadRule == null && DoseAlarmPlan.isTheServers(it, medication.schedule) } }
-            .associate { it.id to tryOrNull { container.medicationsRepo.plannedDoses(it.id, now) } }
+            .associate { it.id to tryOrNull { container.medicationsRepo.openSlotsAhead(it.id, now) } }
         if (!lease.isCurrent() || ownChanges != before) return
         beyondTodayReadAt = now
         if (!deletionWaits) takenBack = emptyList()

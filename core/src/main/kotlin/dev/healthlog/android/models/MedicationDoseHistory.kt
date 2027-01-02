@@ -22,6 +22,8 @@ data class MedicationDoseHistoryEnvelope(
     val rows: List<MedicationDoseHistoryRow>,
     /** Slots from before the medication was entered that no dose answers. None unless asked for. They never count as missed. */
     val earlierSlots: List<EarlierSlot> = emptyList(),
+    /** What a take in this window can still answer, of whatever day. Some stand in [rows] too. Null on a server that does not say it. */
+    val openDoses: List<EarlierSlot>? = null,
 ) {
     @OptIn(ExperimentalSerializationApi::class)
     @Serializable

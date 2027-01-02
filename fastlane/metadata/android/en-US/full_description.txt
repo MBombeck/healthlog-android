@@ -1,0 +1,27 @@
+HealthLog is a health diary you host yourself. This is its Android app: your readings, medications, lab results and documents on your phone, stored on your own server.
+
+You need your own HealthLog server that your phone can reach over HTTPS. HealthLog is free for private use and explained at healthlog.dev. To look around first, enter demo.healthlog.dev as the server and sign in as demo with the password demo123demo123. You see invented data there, and changes are not saved.
+
+Your day at a glance
+The home screen shows your scores, what is due today and the values you picked, with their trend over the last seven days. Tap a score to see what went into it.
+
+Medications
+Set up daily, weekly, interval or as-needed plans. The app reminds you on time, and you can mark a dose as taken or skipped right in the notification. You see how regularly you take something and when your stock runs low.
+
+Health Connect
+If you want, the app reads the data you choose from Health Connect and sends it to your server, also in the background. Cycle and sexual activity are a group of their own and stay off until you switch them on. The app only reads and never writes to Health Connect. This needs HealthLog 1.51 or newer on your server.
+
+Your record
+Lab results, visits, conditions, vaccinations, allergies, mood, cycle, workouts and documents are in one place. For an appointment you choose what to share: a link you can revoke, a PDF report or an export.
+
+Coach, if you want one
+The AI coach is off until you switch it on. It uses the provider set up on your server.
+
+Only your server
+The app talks to the server you connected. It has no ads and no analytics, and it sends nothing to its developer. Doses, readings, mood, lab results and symptoms you enter offline wait encrypted on your phone until the server is reachable again. The source is on GitHub: github.com/MBombeck/HealthLog leads you there.
+
+This is an early version. If something is wrong or missing, write to us on GitHub or by email.
+
+HealthLog is not a medical device and does not diagnose, treat, cure, or prevent any medical condition. Please ask a healthcare professional for medical advice, diagnosis or treatment.
+
+Works on Android 9 and newer. On Android 9 to 13 you also need the Health Connect app to sync from it. Health Connect is a trademark of Google LLC. This project is independent of Google.

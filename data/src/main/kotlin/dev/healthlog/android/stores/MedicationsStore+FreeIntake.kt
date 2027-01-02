@@ -6,6 +6,7 @@ import dev.healthlog.android.models.IntakeSlotAttribution
 import dev.healthlog.android.models.IntakeStatus
 import dev.healthlog.android.models.Medication
 import dev.healthlog.android.models.TimeOfDay
+import dev.healthlog.android.repositories.DoseTakeRule
 import dev.healthlog.android.repositories.IntakeAnsweredSlot
 import dev.healthlog.android.repositories.IntakeWriteRefusal
 import dev.healthlog.android.repositories.MedicationAlreadyTaken
@@ -14,8 +15,10 @@ import dev.healthlog.android.stores.MedicationsStore.WriteOutcome
 import dev.healthlog.android.util.Calendar
 import dev.healthlog.android.util.HLClock
 import dev.healthlog.android.util.HLError
+import dev.healthlog.android.util.timeIntervalSince
 import dev.healthlog.android.util.tryOrNull
 import java.time.Instant
+import kotlin.math.abs
 import kotlin.time.Duration.Companion.seconds
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.withTimeoutOrNull
@@ -43,6 +46,7 @@ suspend fun MedicationsStore.logIntakeFree(
         repo.logIntakeReturningSlot(
             medicationId, named ?: scheduledFor.takeIf { pin == null }, takenAt, skipped, doseTaken, injectionSite, (forceSlotInstant ?: pin).takeIf { named == null }, extraDose,
             byNameAlone = isOnlyRolling,
+            likelySlot = if (scheduledFor == null && forceSlotInstant == null && !extraDose && !skipped) likelySlot(medicationId, takenAt) else null,
         )
         sessionLease.requireCurrent()
         // It may belong to another day, so the lists are read again and not patched.
@@ -69,6 +73,12 @@ suspend fun MedicationsStore.logIntakeFree(
         WriteOutcome.Queued
     }
 }
+
+/** The open dose of today the server would count this one for: due from an hour before its time until four hours after it, the nearest one. */
+private fun MedicationsStore.likelySlot(medicationId: String, takenAt: Instant): Instant? = listedIntakes
+    .filter { it.medicationId == medicationId && !it.isSettled && !it.isSynthesizedPlaceholder }.map { it.slot }
+    .filter { takenAt.timeIntervalSince(it) in -DoseTakeRule.dueLead..4 * DoseTakeRule.dueLead }
+    .minByOrNull { abs(takenAt.timeIntervalSince(it)) }
 
 /** The open slots of a day and of the hours beside it. Null when the server could not be asked: that says nothing about the day. */
 suspend fun MedicationsStore.daySlots(medicationId: String, day: Instant): List<IntakeSlotAttribution.DaySlot>? {

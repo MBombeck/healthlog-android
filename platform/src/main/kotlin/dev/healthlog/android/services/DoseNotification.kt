@@ -88,6 +88,9 @@ class DoseNotification(private val context: Context) {
         }
     }
 
+    /** Name and dose, or no more than that something is due. Follows the choices for what a locked phone shows. */
+    internal fun words(alarm: DoseAlarm, medication: Medication): NotificationContentPrivacy.Text = named(alarm.copy(isCritical = false), medication)
+
     /** Name and dose. An alarm says it in one line, as on iOS. */
     private fun named(alarm: DoseAlarm, medication: Medication): NotificationContentPrivacy.Text {
         val hidesName = LockScreenPrivacy.hideMedicationName()
@@ -223,7 +226,7 @@ class DoseNotification(private val context: Context) {
     /** Appears without a sound: only the summary of its group would make one, and there is none. */
     private fun Notification.Builder.quiet(): Notification.Builder = setGroup("quiet").setGroupAlertBehavior(Notification.GROUP_ALERT_SUMMARY)
 
-    private fun answer(button: Button, alarm: DoseAlarm, answerID: String): PendingIntent = PendingIntent.getBroadcast(
+    internal fun answer(button: Button, alarm: DoseAlarm, answerID: String): PendingIntent = PendingIntent.getBroadcast(
         context, 0,
         Intent(context, DoseActionReceiver::class.java)
             .setAction(button.action)
@@ -242,7 +245,7 @@ class DoseNotification(private val context: Context) {
         PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE,
     )
 
-    private fun landing(alarm: DoseAlarm): PendingIntent = landing(alarm.medicationId, alarm.booking().scheduledFor)
+    internal fun landing(alarm: DoseAlarm): PendingIntent = landing(alarm.medicationId, alarm.booking().scheduledFor)
 
     private fun landing(medicationID: String, slot: Instant?): PendingIntent {
         val intent = appIntent(context)

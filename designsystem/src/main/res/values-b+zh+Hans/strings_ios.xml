@@ -5563,7 +5563,7 @@
     <string name="more_nutrients_subtitle">维生素、矿物质与水分</string>
     <string name="t_ms_f785">毫秒</string>
     <string name="t_near_peak_d875">接近峰值</string>
-    <string name="notif_lockscreen_hidename_footer">提醒中将显示通用文字，而不是药物名称。</string>
+    <string name="notif_lockscreen_hidename_footer">提醒和小组件中将显示通用文字，而不是药物名称。</string>
     <string name="notif_lockscreen_hidename_label">隐藏药品名称</string>
     <string name="notif_lockscreen_privacy_title">锁屏隐私</string>
     <string name="notif_med_runwaytail_hint">打开 HealthLog，以便安排接下来的提醒。</string>
@@ -7549,14 +7549,15 @@
     <string name="sync_status_syncing">正在更新…</string>
     <string name="t_sync_status_syncingcount_caf7">正在更新… 还剩 %1$s 项</string>
     <string name="sync_status_transmitted">数据已传输 ✓</string>
+    <string name="sync_unsent_anotherone">又服了一次</string>
     <string name="sync_unsent_discarded">已放弃条目</string>
     <string name="sync_unsent_intakechange">更正</string>
     <string name="sync_unsent_intakeremoval">撤销</string>
     <string name="sync_unsent_removal">删除</string>
     <string name="sync_unsent_restored">已恢复</string>
+    <string name="sync_unsent_sameone">是同一次</string>
     <string name="sync_unsent_sendall">全部重新发送</string>
-    <string name="sync_unsent_sendanyway">仍然发送</string>
-    <string name="sync_unsent_takensince">此后已记录过一次服药</string>
+    <string name="sync_unsent_takensince">这是已记录的那次服药吗？</string>
     <string name="sync_unsent_timetaken">该时间已有记录</string>
     <string name="targets_edit_resetbody">范围恢复为默认值。你设置的值不会保存在别处，也无法找回。</string>
     <string name="targets_edit_resetbodybp">收缩压与舒张压范围都会恢复默认值。你设置的值不会保存在别处，也无法找回。</string>
@@ -7971,6 +7972,7 @@
     <string name="t_weak_481b">弱</string>
     <string name="t_weight_0844">体重</string>
     <string name="whoop_status_credentialssaved">凭据已保存</string>
+    <string name="widget_dose_tap_again">再点一次</string>
     <string name="widget_health_score_configured">你的选择</string>
     <string name="widget_latest_measurement_empty">还没有读数</string>
     <string name="widget_latest_measurement_header">测量</string>

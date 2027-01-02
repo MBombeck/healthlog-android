@@ -133,13 +133,13 @@
     },
     "notif.lockscreen.hideName.footer": {
       "ios": "Reminders, widgets and the Live Activity then show a generic label instead of the medication name.",
-      "en": "Reminders then show a generic label instead of the medication name.",
-      "de": "Erinnerungen zeigen dann eine allgemeine Bezeichnung statt des Medikamentennamens.",
-      "es": "Los recordatorios muestran entonces una etiqueta genérica en lugar del nombre del medicamento.",
-      "ko": "그러면 알림에 약 이름 대신 일반적인 문구가 표시돼요.",
-      "nl": "Herinneringen tonen dan een algemene aanduiding in plaats van de naam van het medicijn.",
-      "ru": "Тогда в напоминаниях вместо названия лекарства стоит общее обозначение.",
-      "zh-Hans": "提醒中将显示通用文字，而不是药物名称。"
+      "en": "Reminders and the widget then show a generic label instead of the medication name.",
+      "de": "Erinnerungen und das Widget zeigen dann eine allgemeine Bezeichnung statt des Medikamentennamens.",
+      "es": "Los recordatorios y el widget muestran entonces una etiqueta genérica en lugar del nombre del medicamento.",
+      "ko": "그러면 알림과 위젯에 약 이름 대신 일반적인 문구가 표시돼요.",
+      "nl": "Herinneringen en de widget tonen dan een algemene aanduiding in plaats van de naam van het medicijn.",
+      "ru": "Тогда в напоминаниях и виджете вместо названия лекарства стоит общее обозначение.",
+      "zh-Hans": "提醒和小组件中将显示通用文字，而不是药物名称。"
     },
     "notif.privacy.hideContent.description": {
       "ios": "Notifications show a neutral text only. No medication names or readings end up in the iPhone's notification store.",
@@ -1449,15 +1449,6 @@
       "ru": "Отправить все снова",
       "zh-Hans": "全部重新发送"
     },
-    "sync.unsent.sendAnyway": {
-      "en": "Send anyway",
-      "de": "Trotzdem senden",
-      "es": "Enviar de todos modos",
-      "ko": "그래도 보내기",
-      "nl": "Toch versturen",
-      "ru": "Всё равно отправить",
-      "zh-Hans": "仍然发送"
-    },
     "sync.unsent.timeTaken": {
       "en": "There is already an entry for this time",
       "de": "Für diesen Zeitpunkt gibt es schon einen Eintrag",
@@ -1468,13 +1459,31 @@
       "zh-Hans": "该时间已有记录"
     },
     "sync.unsent.takenSince": {
-      "en": "Another intake was recorded since",
-      "de": "Seitdem wurde eine Einnahme eingetragen",
-      "es": "Desde entonces se registró otra toma",
-      "ko": "이후 다른 복용이 기록됨",
-      "nl": "Sindsdien is een inname vastgelegd",
-      "ru": "С тех пор записан другой приём",
-      "zh-Hans": "此后已记录过一次服药"
+      "en": "Is this the dose already recorded?",
+      "de": "Ist das die Dosis, die schon eingetragen ist?",
+      "es": "¿Es la dosis que ya está registrada?",
+      "ko": "이미 기록된 그 복용인가요?",
+      "nl": "Is dit de dosis die al is vastgelegd?",
+      "ru": "Это уже записанный приём?",
+      "zh-Hans": "这是已记录的那次服药吗？"
+    },
+    "sync.unsent.anotherOne": {
+      "en": "Another one",
+      "de": "Noch eine",
+      "es": "Otra más",
+      "ko": "추가 복용",
+      "nl": "Nog een",
+      "ru": "Ещё один",
+      "zh-Hans": "又服了一次"
+    },
+    "sync.unsent.sameOne": {
+      "en": "The same one",
+      "de": "War dieselbe",
+      "es": "La misma",
+      "ko": "같은 복용",
+      "nl": "Dezelfde",
+      "ru": "Тот же",
+      "zh-Hans": "是同一次"
     },
     "sync.unsent.intakeChange": {
       "en": "Correction",
@@ -1529,6 +1538,15 @@
       "nl": "Wijziging verwijderd",
       "ru": "Изменение удалено",
       "zh-Hans": "已放弃更改"
+    },
+    "widget.dose.tap_again": {
+      "en": "Tap again",
+      "de": "Nochmal tippen",
+      "es": "Toca otra vez",
+      "ko": "한 번 더 탭",
+      "nl": "Tik nog een keer",
+      "ru": "Нажмите ещё раз",
+      "zh-Hans": "再点一次"
     }
   },
   "leaving": {

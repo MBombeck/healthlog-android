@@ -5563,7 +5563,7 @@
     <string name="more_nutrients_subtitle">Витамины, минералы, вода</string>
     <string name="t_ms_f785">мс</string>
     <string name="t_near_peak_d875">близко к пику</string>
-    <string name="notif_lockscreen_hidename_footer">Тогда в напоминаниях вместо названия лекарства стоит общее обозначение.</string>
+    <string name="notif_lockscreen_hidename_footer">Тогда в напоминаниях и виджете вместо названия лекарства стоит общее обозначение.</string>
     <string name="notif_lockscreen_hidename_label">Скрывать название лекарства</string>
     <string name="notif_lockscreen_privacy_title">Приватность на экране блокировки</string>
     <string name="notif_med_runwaytail_hint">Откройте HealthLog, чтобы запланировать следующие напоминания.</string>
@@ -7549,14 +7549,15 @@
     <string name="sync_status_syncing">Обновление…</string>
     <string name="t_sync_status_syncingcount_caf7">Обновление… осталось %1$s</string>
     <string name="sync_status_transmitted">Данные переданы ✓</string>
+    <string name="sync_unsent_anotherone">Ещё один</string>
     <string name="sync_unsent_discarded">Запись отклонена</string>
     <string name="sync_unsent_intakechange">Исправление</string>
     <string name="sync_unsent_intakeremoval">Отмена</string>
     <string name="sync_unsent_removal">Удаление</string>
     <string name="sync_unsent_restored">Восстановлено</string>
+    <string name="sync_unsent_sameone">Тот же</string>
     <string name="sync_unsent_sendall">Отправить все снова</string>
-    <string name="sync_unsent_sendanyway">Всё равно отправить</string>
-    <string name="sync_unsent_takensince">С тех пор записан другой приём</string>
+    <string name="sync_unsent_takensince">Это уже записанный приём?</string>
     <string name="sync_unsent_timetaken">Для этого времени уже есть запись</string>
     <string name="targets_edit_resetbody">Диапазон вернётся к значению по умолчанию. Заданные вами значения больше нигде не хранятся, и вернуть их нельзя.</string>
     <string name="targets_edit_resetbodybp">И систолический, и диастолический диапазоны вернутся к значениям по умолчанию. Заданные вами значения больше нигде не хранятся, и вернуть их нельзя.</string>
@@ -7971,6 +7972,7 @@
     <string name="t_weak_481b">Слабая</string>
     <string name="t_weight_0844">Вес</string>
     <string name="whoop_status_credentialssaved">Данные для входа сохранены.</string>
+    <string name="widget_dose_tap_again">Нажмите ещё раз</string>
     <string name="widget_health_score_configured">Ваш выбор</string>
     <string name="widget_latest_measurement_empty">Измерений пока нет</string>
     <string name="widget_latest_measurement_header">Измерение</string>

@@ -5563,7 +5563,7 @@
     <string name="more_nutrients_subtitle">Vitamine, Mineralstoffe, Wasser</string>
     <string name="t_ms_f785">ms</string>
     <string name="t_near_peak_d875">nahe Maximum</string>
-    <string name="notif_lockscreen_hidename_footer">Erinnerungen zeigen dann eine allgemeine Bezeichnung statt des Medikamentennamens.</string>
+    <string name="notif_lockscreen_hidename_footer">Erinnerungen und das Widget zeigen dann eine allgemeine Bezeichnung statt des Medikamentennamens.</string>
     <string name="notif_lockscreen_hidename_label">Medikamentenname verbergen</string>
     <string name="notif_lockscreen_privacy_title">Sperrbildschirm-Privatsphäre</string>
     <string name="notif_med_runwaytail_hint">Öffne HealthLog, damit deine nächsten Erinnerungen geplant werden.</string>
@@ -7549,14 +7549,15 @@
     <string name="sync_status_syncing">Wird aktualisiert…</string>
     <string name="t_sync_status_syncingcount_caf7">Wird aktualisiert… %1$s ausstehend</string>
     <string name="sync_status_transmitted">Daten übermittelt ✓</string>
+    <string name="sync_unsent_anotherone">Noch eine</string>
     <string name="sync_unsent_discarded">Eintrag verworfen</string>
     <string name="sync_unsent_intakechange">Korrektur</string>
     <string name="sync_unsent_intakeremoval">Rücknahme</string>
     <string name="sync_unsent_removal">Löschung</string>
     <string name="sync_unsent_restored">Wiederhergestellt</string>
+    <string name="sync_unsent_sameone">War dieselbe</string>
     <string name="sync_unsent_sendall">Alle erneut senden</string>
-    <string name="sync_unsent_sendanyway">Trotzdem senden</string>
-    <string name="sync_unsent_takensince">Seitdem wurde eine Einnahme eingetragen</string>
+    <string name="sync_unsent_takensince">Ist das die Dosis, die schon eingetragen ist?</string>
     <string name="sync_unsent_timetaken">Für diesen Zeitpunkt gibt es schon einen Eintrag</string>
     <string name="targets_edit_resetbody">Der Bereich kehrt zum Standard zurück. Die von dir gesetzten Werte werden nirgends sonst gespeichert und lassen sich nicht wiederherstellen.</string>
     <string name="targets_edit_resetbodybp">Sowohl der systolische als auch der diastolische Bereich kehren zum Standard zurück. Die von dir gesetzten Werte werden nirgends sonst gespeichert und lassen sich nicht wiederherstellen.</string>
@@ -7971,6 +7972,7 @@
     <string name="t_weak_481b">schwach</string>
     <string name="t_weight_0844">Gewicht</string>
     <string name="whoop_status_credentialssaved">Zugangsdaten gespeichert.</string>
+    <string name="widget_dose_tap_again">Nochmal tippen</string>
     <string name="widget_health_score_configured">Eigene Auswahl</string>
     <string name="widget_latest_measurement_empty">Noch keine Messung</string>
     <string name="widget_latest_measurement_header">Messwert</string>

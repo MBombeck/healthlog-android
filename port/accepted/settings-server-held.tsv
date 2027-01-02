@@ -8,7 +8,7 @@
 32 406 338 18	role=staticText label=Entries held back heading=True
 32 449 338 50	id=sync.unsent.row role=button label=Weight, 80.5 kg, Dec 24, 2026 at 9:00 AM, Refused by the server (status 422) actionable=True actions=['Discard']
 32 511 338 50	id=sync.unsent.row role=button label=Ferritin, 99 ng/mL, Dec 23, 2026 at 8:30 AM, The refusal couldn't be saved on this device actionable=True actions=['Discard']
-32 573 338 50	id=sync.unsent.row role=button label=Medication, Taken, Dec 22, 2026 at 8:00 AM, Another intake was recorded since actionable=True actions=['Discard']
+32 573 338 50	id=sync.unsent.row role=button label=Medication, Taken, Dec 22, 2026 at 8:00 AM, Is this the dose already recorded? actionable=True actions=['The same one']
 32 636 338 18	role=staticText label=The server doesn't know this type yet, 2
 32 666 338 44	id=settings.hkdiag.heldResend role=button label=Send all again actionable=True
 32 758 338 18	role=staticText label=Server version heading=True
@@ -32,7 +32,7 @@
 32 511 50 18	text=Ferritin lines=1
 32 531 315 30	text=99 ng/mL, Dec 23, 2026 at 8:30 AM, The refusal couldn't be saved on this device lines=2
 32 573 79 18	text=Medication lines=1
-32 593 315 30	text=Taken, Dec 22, 2026 at 8:00 AM, Another intake was recorded since lines=2
+32 593 315 30	text=Taken, Dec 22, 2026 at 8:00 AM, Is this the dose already recorded? lines=2
 32 636 265 18	text=The server doesn't know this type yet lines=1
 337 636 10 18	text=2 lines=1
 70 679 99 18	text=Send all again lines=1
@@ -54,7 +54,7 @@
 32 573 316 32	role=staticText label=Zurückgehaltene Einträge heading=True
 32 630 338 127	id=sync.unsent.row role=button label=Gewicht, 80,5 kg, 24. Dez. 2026, 9:00, Vom Server abgelehnt (Status 422) actionable=True actions=['Verwerfen']
 32 769 338 127	id=sync.unsent.row role=button label=Ferritin, 99 ng/mL, 23. Dez. 2026, 8:30, Ablehnung konnte nicht gespeichert werden actionable=True actions=['Verwerfen']
-32 908 338 127	id=sync.unsent.row role=button label=Medikament, Genommen, 22. Dez. 2026, 8:00, Seitdem wurde eine Einnahme eingetragen actionable=True actions=['Verwerfen']
+32 908 338 127	id=sync.unsent.row role=button label=Medikament, Genommen, 22. Dez. 2026, 8:00, Ist das die Dosis, die schon eingetragen ist? actionable=True actions=['War dieselbe']
 32 1047 338 105	role=staticText label=Der Server kennt diesen Typ noch nicht, 2
 32 1163 338 83	id=settings.hkdiag.heldResend role=button label=Alle erneut senden actionable=True
 32 1294 183 32	role=staticText label=Server-Version heading=True
@@ -78,7 +78,7 @@
 32 769 85 32	text=Ferritin lines=1
 32 803 298 93	text=99 ng/mL, 23. Dez. 2026, 8:30, Ablehnung konnte nicht gespeichert werden lines=3
 32 908 149 32	text=Medikament lines=1
-32 942 298 93	text=Genommen, 22. Dez. 2026, 8:00, Seitdem wurde eine Einnahme eingetragen lines=3
+32 942 298 93	text=Genommen, 22. Dez. 2026, 8:00, Ist das die Dosis, die schon eingetragen ist? lines=3
 32 1047 338 68	text=Der Server kennt diesen Typ noch nicht lines=2
 32 1119 17 32	text=2 lines=1
 32 1214 223 32	text=Alle erneut senden lines=1
@@ -100,7 +100,7 @@
 32 406 338 18	role=staticText label=Zurückgehaltene Einträge heading=True
 32 449 338 50	id=sync.unsent.row role=button label=Gewicht, 80,5 kg, 24. Dez. 2026, 9:00, Vom Server abgelehnt (Status 422) actionable=True actions=['Verwerfen']
 32 511 338 50	id=sync.unsent.row role=button label=Ferritin, 99 ng/mL, 23. Dez. 2026, 8:30, Ablehnung konnte nicht gespeichert werden actionable=True actions=['Verwerfen']
-32 573 338 50	id=sync.unsent.row role=button label=Medikament, Genommen, 22. Dez. 2026, 8:00, Seitdem wurde eine Einnahme eingetragen actionable=True actions=['Verwerfen']
+32 573 338 50	id=sync.unsent.row role=button label=Medikament, Genommen, 22. Dez. 2026, 8:00, Ist das die Dosis, die schon eingetragen ist? actionable=True actions=['War dieselbe']
 32 636 338 38	role=staticText label=Der Server kennt diesen Typ noch nicht, 2
 32 686 338 44	id=settings.hkdiag.heldResend role=button label=Alle erneut senden actionable=True
 32 778 338 18	role=staticText label=Server-Version heading=True
@@ -124,7 +124,7 @@
 32 511 50 18	text=Ferritin lines=1
 32 531 315 30	text=99 ng/mL, 23. Dez. 2026, 8:30, Ablehnung konnte nicht gespeichert werden lines=2
 32 573 87 18	text=Medikament lines=1
-32 593 315 30	text=Genommen, 22. Dez. 2026, 8:00, Seitdem wurde eine Einnahme eingetragen lines=2
+32 593 315 30	text=Genommen, 22. Dez. 2026, 8:00, Ist das die Dosis, die schon eingetragen ist? lines=2
 32 636 273 38	text=Der Server kennt diesen Typ noch nicht lines=2
 337 636 10 18	text=2 lines=1
 70 699 133 18	text=Alle erneut senden lines=1
@@ -146,7 +146,7 @@
 32 418 338 22	role=staticText label=보류된 항목 heading=True
 32 465 338 58	id=sync.unsent.row role=button label=체중, 80.5 kg, 2026년 12월 24일 오전 9:00, 서버에서 거부됨 (상태 422) actionable=True actions=['삭제']
 32 535 338 54	id=sync.unsent.row role=button label=Ferritin, 99 ng/mL, 2026년 12월 23일 오전 8:30, 거부 내역을 이 기기에 저장하지 못함 actionable=True actions=['삭제']
-32 601 338 58	id=sync.unsent.row role=button label=약, 복용함, 2026년 12월 22일 오전 8:00, 이후 다른 복용이 기록됨 actionable=True actions=['삭제']
+32 601 338 58	id=sync.unsent.row role=button label=약, 복용함, 2026년 12월 22일 오전 8:00, 이미 기록된 그 복용인가요? actionable=True actions=['같은 복용']
 32 671 338 22	role=staticText label=서버가 아직 이 유형을 알지 못함, 2
 32 705 338 44	id=settings.hkdiag.heldResend role=button label=모두 다시 보내기 actionable=True
 32 797 338 22	role=staticText label=서버 버전 heading=True
@@ -170,7 +170,7 @@
 32 535 50 18	text=Ferritin lines=1
 32 555 315 34	text=99 ng/mL, 2026년 12월 23일 오전 8:30, 거부 내역을 이 기기에 저장하지 못함 lines=2
 32 601 14 22	text=약 lines=1
-32 625 315 34	text=복용함, 2026년 12월 22일 오전 8:00, 이후 다른 복용이 기록됨 lines=2
+32 625 315 34	text=복용함, 2026년 12월 22일 오전 8:00, 이미 기록된 그 복용인가요? lines=2
 32 671 199 22	text=서버가 아직 이 유형을 알지 못함 lines=1
 337 674 10 18	text=2 lines=1
 70 716 105 22	text=모두 다시 보내기 lines=1

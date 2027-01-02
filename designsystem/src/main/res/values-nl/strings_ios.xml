@@ -5563,7 +5563,7 @@
     <string name="more_nutrients_subtitle">Vitaminen, mineralen, water</string>
     <string name="t_ms_f785">ms</string>
     <string name="t_near_peak_d875">bijna maximaal</string>
-    <string name="notif_lockscreen_hidename_footer">Herinneringen tonen dan een algemene aanduiding in plaats van de naam van het medicijn.</string>
+    <string name="notif_lockscreen_hidename_footer">Herinneringen en de widget tonen dan een algemene aanduiding in plaats van de naam van het medicijn.</string>
     <string name="notif_lockscreen_hidename_label">Naam van medicijn verbergen</string>
     <string name="notif_lockscreen_privacy_title">Privacy op toegangsscherm</string>
     <string name="notif_med_runwaytail_hint">Open HealthLog zodat je volgende herinneringen worden ingepland.</string>
@@ -7549,14 +7549,15 @@
     <string name="sync_status_syncing">Bezig met bijwerken…</string>
     <string name="t_sync_status_syncingcount_caf7">Bezig met bijwerken… nog %1$s</string>
     <string name="sync_status_transmitted">Gegevens verstuurd ✓</string>
+    <string name="sync_unsent_anotherone">Nog een</string>
     <string name="sync_unsent_discarded">Invoer verwijderd</string>
     <string name="sync_unsent_intakechange">Correctie</string>
     <string name="sync_unsent_intakeremoval">Verwijdering</string>
     <string name="sync_unsent_removal">Verwijdering</string>
     <string name="sync_unsent_restored">Hersteld</string>
+    <string name="sync_unsent_sameone">Dezelfde</string>
     <string name="sync_unsent_sendall">Alles opnieuw versturen</string>
-    <string name="sync_unsent_sendanyway">Toch versturen</string>
-    <string name="sync_unsent_takensince">Sindsdien is een inname vastgelegd</string>
+    <string name="sync_unsent_takensince">Is dit de dosis die al is vastgelegd?</string>
     <string name="sync_unsent_timetaken">Er is al een item voor dit tijdstip</string>
     <string name="targets_edit_resetbody">Het bereik gaat terug naar de standaardwaarde. De waarden die je hebt ingesteld, worden nergens anders bewaard en kunnen niet worden teruggehaald.</string>
     <string name="targets_edit_resetbodybp">Zowel het systolische als het diastolische bereik gaan terug naar de standaardwaarde. De waarden die je hebt ingesteld, worden nergens anders bewaard en kunnen niet worden teruggehaald.</string>
@@ -7971,6 +7972,7 @@
     <string name="t_weak_481b">zwak</string>
     <string name="t_weight_0844">gewicht</string>
     <string name="whoop_status_credentialssaved">Inloggegevens opgeslagen.</string>
+    <string name="widget_dose_tap_again">Tik nog een keer</string>
     <string name="widget_health_score_configured">Eigen selectie</string>
     <string name="widget_latest_measurement_empty">Nog geen meting</string>
     <string name="widget_latest_measurement_header">Meting</string>

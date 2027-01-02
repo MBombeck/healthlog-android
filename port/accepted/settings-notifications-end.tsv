@@ -48,7 +48,7 @@
 32 242 338 18	role=staticText label=Lock screen privacy heading=True
 32 284 338 44	id=NotificationsScreen.hideMedicationNameToggle role=switch label=Hide medication name value=0 actionable=True
 32 344 338 76	id=NotificationsScreen.hideNotificationContentToggle role=switch label=Hide content in notifications, Notifications show a neutral text only. No medication names or readings end up in the phone's notification history. value=0 actionable=True
-32 437 338 30	role=staticText label=Reminders then show a generic label instead of the medication name.
+32 437 338 30	role=staticText label=Reminders and the widget then show a generic label instead of the medication name.
 32 515 338 18	role=staticText label=Diagnostics heading=True
 32 557 338 44	id=notifications.test role=button label=Send test notification actionable=True
 32 617 323 20	role=staticText label=Notification sent. It should appear shortly.
@@ -107,7 +107,7 @@
 32 297 158 18	text=Hide medication name lines=1
 32 357 197 18	text=Hide content in notifications lines=1
 32 390 338 30	text=Notifications show a neutral text only. No medication names or readings end up in the phone's notification history. lines=2
-32 437 338 30	text=Reminders then show a generic label instead of the medication name. lines=2
+32 437 338 30	text=Reminders and the widget then show a generic label instead of the medication name. lines=2
 32 515 338 18	text=Diagnostics lines=1
 70 570 150 18	text=Send test notification lines=1
 60 617 295 18	text=Notification sent. It should appear shortly. lines=1
@@ -117,56 +117,56 @@
 70 843 156 18	text=Open System Settings lines=1
 150 74 102 20	text=Notifications lines=1
 # germanLargestFont
-32 -3789 246 32	role=staticText label=Geräteberechtigung heading=True
-32 -3732 338 70	role=staticText label=Mitteilungen sind an
-32 -3614 84 32	role=staticText label=Kanäle heading=True
-32 -3558 338 65	id=notifications.channel.c1.state role=staticText label=Aktiv
-32 -3477 338 65	id=notifications.channel.c2.state role=staticText label=Nicht freigeschaltet.
-16 -3380 370 197	id=notifications.ntfy.card role=other
-32 -3364 48 32	role=staticText label=ntfy heading=True
-32 -3307 338 44	id=notifications.ntfy.enableToggle role=switch label=ntfy aktivieren value=0 actionable=True
-32 -3247 338 48	id=notifications.ntfy.saveButton role=button label=Speichern actionable=True
-16 -3167 370 197	id=notifications.telegram.card role=other
-32 -3151 114 32	role=staticText label=Telegram heading=True
-32 -3094 338 44	id=notifications.telegram.enableToggle role=switch label=Telegram aktivieren value=0 actionable=True
-32 -3034 338 48	id=notifications.telegram.saveButton role=button label=Speichern actionable=True
-16 -2954 370 291	id=notifications.webhook.card role=other
-32 -2938 116 32	role=staticText label=Webhook heading=True
-32 -2882 338 139	id=notifications.webhook.enableToggle role=switch label=Webhook aktivieren, An eine eigene URL, etwa Gotify, Discord, Slack oder Home Assistant. value=0 actionable=True
-32 -2727 338 48	id=notifications.webhook.saveButton role=button label=Speichern actionable=True
-32 -2631 287 32	role=staticText label=Stimmungs-Erinnerung heading=True
-32 -2574 338 44	id=NotificationsScreen.moodReminderToggle role=switch label=Tägliche Erinnerung value=0 actionable=True
-32 -2482 190 32	role=staticText label=Später erinnern heading=True
-32 -2426 338 69	id=NotificationsScreen.snoozeMinutes role=other
-32 -2426 257 32	role=staticText label=Wieder erinnern nach
-32 -2389 120 32	role=button label=Wieder erinnern nach value=30 Min. actionable=True
-32 -2341 338 93	role=staticText label=Gilt für jedes Medikament, in der Mitteilung, beim Alarm und in der App.
-32 -2200 223 32	role=staticText label=Bestandswarnung heading=True
-32 -2144 338 44	id=NotificationsScreen.lowStockToggle role=switch label=Bestandswarnung value=1 actionable=True
-32 -2084 338 44	id=NotificationsScreen.lowStockThreshold role=other
-32 -2078 147 32	role=staticText label=Warnen ab
-187 -2078 80 32	role=staticText label=7 Tage
-276 -2078 47 32	role=button label=Verringern actionable=True
-323 -2078 47 32	role=button label=Erhöhen actionable=True
-32 -1992 258 32	role=staticText label=Vorsorge-Erinnerung heading=True
-32 -1939 338 83	id=NotificationsScreen.manageReminders role=button label=Erinnerungen verwalten actionable=True
-32 -1816 231 32	role=staticText label=Bereichs-Hinweise heading=True
-32 -1759 338 68	id=NotificationsScreen.outOfRangeNudgeToggle role=switch label=Hinweis außerhalb des Bereichs value=0 actionable=True
-32 -1675 338 272	id=NotificationsScreen.outOfRangeNudgeDisclaimer role=staticText label=Keine medizinische Beratung. HealthLog vergleicht Werte nur mit den Referenz- oder Zielbereichen aus deinen Laborwerten und den von dir festgelegten Markern. Eigene Grenzwerte legt die App nie fest.
-32 -1355 253 32	role=staticText label=Ereignisse: Telegram heading=True
-32 -1298 338 68	id=notifications.event.c1.MEDICATION_REMINDER role=switch label=Medikamenten-Erinnerung value=1 actionable=True
-32 -1214 338 68	id=notifications.event.c1.MEDICATION_LOW_STOCK role=switch label=Medikamentenvorrat niedrig value=0 actionable=True
-32 -1129 338 159	id=notifications.event.c1.MEASUREMENT_ANOMALY role=switch label=Auffälliger Wert, Wenn sich ein Wert dauerhaft verschiebt. Höchstens einmal pro Woche. value=1 actionable=True
-32 -954 338 44	id=notifications.event.c1.SECURITY_ALERT role=switch label=Neue Anmeldung value=1 actionable=True
-32 -862 188 32	role=staticText label=Ereignisse: ntfy heading=True
-32 -806 338 68	id=notifications.event.c2.MEDICATION_REMINDER role=switch label=Medikamenten-Erinnerung value=1 actionable=True
-32 -721 338 68	id=notifications.event.c2.MEDICATION_LOW_STOCK role=switch label=Medikamentenvorrat niedrig value=1 actionable=True
-32 -637 338 159	id=notifications.event.c2.MEASUREMENT_ANOMALY role=switch label=Auffälliger Wert, Wenn sich ein Wert dauerhaft verschiebt. Höchstens einmal pro Woche. value=1 actionable=True
-32 -462 338 44	id=notifications.event.c2.SECURITY_ALERT role=switch label=Neue Anmeldung value=1 actionable=True
-32 -370 338 68	role=staticText label=Sperrbildschirm-Privatsphäre heading=True
-32 -277 338 68	id=NotificationsScreen.hideMedicationNameToggle role=switch label=Medikamentenname verbergen value=0 actionable=True
-32 -193 338 259	id=NotificationsScreen.hideNotificationContentToggle role=switch label=Inhalt in Mitteilungen ausblenden, Mitteilungen zeigen nur einen neutralen Text. Weder Medikamente noch Werte landen im Benachrichtigungsverlauf des Telefons. value=0 actionable=True
-32 82 338 93	role=staticText label=Erinnerungen zeigen dann eine allgemeine Bezeichnung statt des Medikamentennamens.
+32 -3821 246 32	role=staticText label=Geräteberechtigung heading=True
+32 -3764 338 70	role=staticText label=Mitteilungen sind an
+32 -3646 84 32	role=staticText label=Kanäle heading=True
+32 -3590 338 65	id=notifications.channel.c1.state role=staticText label=Aktiv
+32 -3509 338 65	id=notifications.channel.c2.state role=staticText label=Nicht freigeschaltet.
+16 -3412 370 197	id=notifications.ntfy.card role=other
+32 -3396 48 32	role=staticText label=ntfy heading=True
+32 -3339 338 44	id=notifications.ntfy.enableToggle role=switch label=ntfy aktivieren value=0 actionable=True
+32 -3279 338 48	id=notifications.ntfy.saveButton role=button label=Speichern actionable=True
+16 -3199 370 197	id=notifications.telegram.card role=other
+32 -3183 114 32	role=staticText label=Telegram heading=True
+32 -3126 338 44	id=notifications.telegram.enableToggle role=switch label=Telegram aktivieren value=0 actionable=True
+32 -3066 338 48	id=notifications.telegram.saveButton role=button label=Speichern actionable=True
+16 -2986 370 291	id=notifications.webhook.card role=other
+32 -2970 116 32	role=staticText label=Webhook heading=True
+32 -2914 338 139	id=notifications.webhook.enableToggle role=switch label=Webhook aktivieren, An eine eigene URL, etwa Gotify, Discord, Slack oder Home Assistant. value=0 actionable=True
+32 -2759 338 48	id=notifications.webhook.saveButton role=button label=Speichern actionable=True
+32 -2663 287 32	role=staticText label=Stimmungs-Erinnerung heading=True
+32 -2606 338 44	id=NotificationsScreen.moodReminderToggle role=switch label=Tägliche Erinnerung value=0 actionable=True
+32 -2514 190 32	role=staticText label=Später erinnern heading=True
+32 -2458 338 69	id=NotificationsScreen.snoozeMinutes role=other
+32 -2458 257 32	role=staticText label=Wieder erinnern nach
+32 -2421 120 32	role=button label=Wieder erinnern nach value=30 Min. actionable=True
+32 -2373 338 93	role=staticText label=Gilt für jedes Medikament, in der Mitteilung, beim Alarm und in der App.
+32 -2232 223 32	role=staticText label=Bestandswarnung heading=True
+32 -2176 338 44	id=NotificationsScreen.lowStockToggle role=switch label=Bestandswarnung value=1 actionable=True
+32 -2116 338 44	id=NotificationsScreen.lowStockThreshold role=other
+32 -2110 147 32	role=staticText label=Warnen ab
+187 -2110 80 32	role=staticText label=7 Tage
+276 -2110 47 32	role=button label=Verringern actionable=True
+323 -2110 47 32	role=button label=Erhöhen actionable=True
+32 -2024 258 32	role=staticText label=Vorsorge-Erinnerung heading=True
+32 -1971 338 83	id=NotificationsScreen.manageReminders role=button label=Erinnerungen verwalten actionable=True
+32 -1848 231 32	role=staticText label=Bereichs-Hinweise heading=True
+32 -1791 338 68	id=NotificationsScreen.outOfRangeNudgeToggle role=switch label=Hinweis außerhalb des Bereichs value=0 actionable=True
+32 -1707 338 272	id=NotificationsScreen.outOfRangeNudgeDisclaimer role=staticText label=Keine medizinische Beratung. HealthLog vergleicht Werte nur mit den Referenz- oder Zielbereichen aus deinen Laborwerten und den von dir festgelegten Markern. Eigene Grenzwerte legt die App nie fest.
+32 -1387 253 32	role=staticText label=Ereignisse: Telegram heading=True
+32 -1330 338 68	id=notifications.event.c1.MEDICATION_REMINDER role=switch label=Medikamenten-Erinnerung value=1 actionable=True
+32 -1246 338 68	id=notifications.event.c1.MEDICATION_LOW_STOCK role=switch label=Medikamentenvorrat niedrig value=0 actionable=True
+32 -1161 338 159	id=notifications.event.c1.MEASUREMENT_ANOMALY role=switch label=Auffälliger Wert, Wenn sich ein Wert dauerhaft verschiebt. Höchstens einmal pro Woche. value=1 actionable=True
+32 -986 338 44	id=notifications.event.c1.SECURITY_ALERT role=switch label=Neue Anmeldung value=1 actionable=True
+32 -894 188 32	role=staticText label=Ereignisse: ntfy heading=True
+32 -838 338 68	id=notifications.event.c2.MEDICATION_REMINDER role=switch label=Medikamenten-Erinnerung value=1 actionable=True
+32 -753 338 68	id=notifications.event.c2.MEDICATION_LOW_STOCK role=switch label=Medikamentenvorrat niedrig value=1 actionable=True
+32 -669 338 159	id=notifications.event.c2.MEASUREMENT_ANOMALY role=switch label=Auffälliger Wert, Wenn sich ein Wert dauerhaft verschiebt. Höchstens einmal pro Woche. value=1 actionable=True
+32 -494 338 44	id=notifications.event.c2.SECURITY_ALERT role=switch label=Neue Anmeldung value=1 actionable=True
+32 -402 338 68	role=staticText label=Sperrbildschirm-Privatsphäre heading=True
+32 -309 338 68	id=NotificationsScreen.hideMedicationNameToggle role=switch label=Medikamentenname verbergen value=0 actionable=True
+32 -225 338 259	id=NotificationsScreen.hideNotificationContentToggle role=switch label=Inhalt in Mitteilungen ausblenden, Mitteilungen zeigen nur einen neutralen Text. Weder Medikamente noch Werte landen im Benachrichtigungsverlauf des Telefons. value=0 actionable=True
+32 50 338 125	role=staticText label=Erinnerungen und das Widget zeigen dann eine allgemeine Bezeichnung statt des Medikamentennamens.
 32 223 115 32	role=staticText label=Diagnose heading=True
 32 279 338 83	id=notifications.test role=button label=Test-Mitteilung senden actionable=True
 32 378 338 68	role=staticText label=Mitteilung gesendet. Sie sollte gleich erscheinen.
@@ -177,55 +177,55 @@
 138 71 126 27	role=staticText label=Mitteilungen heading=True
 16 62 44 44	id=BackButton role=button label=Zurück actionable=True
 342 62 44 44	id=notifications.info role=button label=Info zu Mitteilungen actionable=True
-32 -3789 246 32	text=Geräteberechtigung lines=1
-32 -3695 241 32	text=Mitteilungen sind an lines=1
-32 -3614 84 32	text=Kanäle lines=1
-32 -3558 110 32	text=Telegram lines=1
-62 -3521 54 29	text=Aktiv lines=1
-32 -3477 47 32	text=ntfy lines=1
-32 -3440 215 29	text=Nicht freigeschaltet. lines=1
-32 -3364 48 32	text=ntfy lines=1
-32 -3301 170 32	text=ntfy aktivieren lines=1
-134 -3240 134 35	text=Speichern lines=1
-32 -3151 114 32	text=Telegram lines=1
-32 -3088 233 32	text=Telegram aktivieren lines=1
-134 -3028 134 35	text=Speichern lines=1
-32 -2938 116 32	text=Webhook lines=1
-32 -2876 237 32	text=Webhook aktivieren lines=1
-32 -2836 338 93	text=An eine eigene URL, etwa Gotify, Discord, Slack oder Home Assistant. lines=3
-134 -2720 134 35	text=Speichern lines=1
-32 -2631 287 32	text=Stimmungs-Erinnerung lines=1
-32 -2568 239 32	text=Tägliche Erinnerung lines=1
-32 -2482 190 32	text=Später erinnern lines=1
-32 -2426 257 32	text=Wieder erinnern nach lines=1
-32 -2389 92 32	text=30 Min. lines=1
-32 -2341 338 93	text=Gilt für jedes Medikament, in der Mitteilung, beim Alarm und in der App. lines=3
-32 -2200 223 32	text=Bestandswarnung lines=1
-32 -2138 217 32	text=Bestandswarnung lines=1
-32 -2078 147 32	text=Warnen ab lines=1
-187 -2078 80 32	text=7 Tage lines=1
-32 -1992 258 32	text=Vorsorge-Erinnerung lines=1
-32 -1888 284 32	text=Erinnerungen verwalten lines=1
-32 -1816 231 32	text=Bereichs-Hinweise lines=1
-32 -1759 265 68	text=Hinweis außerhalb des Bereichs lines=2
-32 -1675 338 272	text=Keine medizinische Beratung. HealthLog vergleicht Werte nur mit den Referenz- oder Zielbereichen aus deinen Laborwerten und den von dir festgelegten Markern. Eigene Grenzwerte legt die App nie fest. lines=8
-32 -1355 253 32	text=Ereignisse: Telegram lines=1
-32 -1298 269 68	text=Medikamenten-Erinnerung lines=2
-32 -1214 269 68	text=Medikamentenvorrat niedrig lines=2
-32 -1129 185 32	text=Auffälliger Wert lines=1
-32 -1095 269 125	text=Wenn sich ein Wert dauerhaft verschiebt. Höchstens einmal pro Woche. lines=4
-32 -948 208 32	text=Neue Anmeldung lines=1
-32 -862 188 32	text=Ereignisse: ntfy lines=1
-32 -806 269 68	text=Medikamenten-Erinnerung lines=2
-32 -721 269 68	text=Medikamentenvorrat niedrig lines=2
-32 -637 185 32	text=Auffälliger Wert lines=1
-32 -603 269 125	text=Wenn sich ein Wert dauerhaft verschiebt. Höchstens einmal pro Woche. lines=4
-32 -456 208 32	text=Neue Anmeldung lines=1
-32 -370 338 68	text=Sperrbildschirm-Privatsphäre lines=2
-32 -277 265 68	text=Medikamentenname verbergen lines=2
-32 -193 265 68	text=Inhalt in Mitteilungen ausblenden lines=2
-32 -123 338 189	text=Mitteilungen zeigen nur einen neutralen Text. Weder Medikamente noch Werte landen im Benachrichtigungsverlauf des Telefons. lines=6
-32 82 338 93	text=Erinnerungen zeigen dann eine allgemeine Bezeichnung statt des Medikamentennamens. lines=3
+32 -3821 246 32	text=Geräteberechtigung lines=1
+32 -3727 241 32	text=Mitteilungen sind an lines=1
+32 -3646 84 32	text=Kanäle lines=1
+32 -3590 110 32	text=Telegram lines=1
+62 -3553 54 29	text=Aktiv lines=1
+32 -3509 47 32	text=ntfy lines=1
+32 -3472 215 29	text=Nicht freigeschaltet. lines=1
+32 -3396 48 32	text=ntfy lines=1
+32 -3333 170 32	text=ntfy aktivieren lines=1
+134 -3272 134 35	text=Speichern lines=1
+32 -3183 114 32	text=Telegram lines=1
+32 -3120 233 32	text=Telegram aktivieren lines=1
+134 -3060 134 35	text=Speichern lines=1
+32 -2970 116 32	text=Webhook lines=1
+32 -2908 237 32	text=Webhook aktivieren lines=1
+32 -2868 338 93	text=An eine eigene URL, etwa Gotify, Discord, Slack oder Home Assistant. lines=3
+134 -2752 134 35	text=Speichern lines=1
+32 -2663 287 32	text=Stimmungs-Erinnerung lines=1
+32 -2600 239 32	text=Tägliche Erinnerung lines=1
+32 -2514 190 32	text=Später erinnern lines=1
+32 -2458 257 32	text=Wieder erinnern nach lines=1
+32 -2421 92 32	text=30 Min. lines=1
+32 -2373 338 93	text=Gilt für jedes Medikament, in der Mitteilung, beim Alarm und in der App. lines=3
+32 -2232 223 32	text=Bestandswarnung lines=1
+32 -2170 217 32	text=Bestandswarnung lines=1
+32 -2110 147 32	text=Warnen ab lines=1
+187 -2110 80 32	text=7 Tage lines=1
+32 -2024 258 32	text=Vorsorge-Erinnerung lines=1
+32 -1920 284 32	text=Erinnerungen verwalten lines=1
+32 -1848 231 32	text=Bereichs-Hinweise lines=1
+32 -1791 265 68	text=Hinweis außerhalb des Bereichs lines=2
+32 -1707 338 272	text=Keine medizinische Beratung. HealthLog vergleicht Werte nur mit den Referenz- oder Zielbereichen aus deinen Laborwerten und den von dir festgelegten Markern. Eigene Grenzwerte legt die App nie fest. lines=8
+32 -1387 253 32	text=Ereignisse: Telegram lines=1
+32 -1330 269 68	text=Medikamenten-Erinnerung lines=2
+32 -1246 269 68	text=Medikamentenvorrat niedrig lines=2
+32 -1161 185 32	text=Auffälliger Wert lines=1
+32 -1127 269 125	text=Wenn sich ein Wert dauerhaft verschiebt. Höchstens einmal pro Woche. lines=4
+32 -980 208 32	text=Neue Anmeldung lines=1
+32 -894 188 32	text=Ereignisse: ntfy lines=1
+32 -838 269 68	text=Medikamenten-Erinnerung lines=2
+32 -753 269 68	text=Medikamentenvorrat niedrig lines=2
+32 -669 185 32	text=Auffälliger Wert lines=1
+32 -635 269 125	text=Wenn sich ein Wert dauerhaft verschiebt. Höchstens einmal pro Woche. lines=4
+32 -488 208 32	text=Neue Anmeldung lines=1
+32 -402 338 68	text=Sperrbildschirm-Privatsphäre lines=2
+32 -309 265 68	text=Medikamentenname verbergen lines=2
+32 -225 265 68	text=Inhalt in Mitteilungen ausblenden lines=2
+32 -155 338 189	text=Mitteilungen zeigen nur einen neutralen Text. Weder Medikamente noch Werte landen im Benachrichtigungsverlauf des Telefons. lines=6
+32 50 338 125	text=Erinnerungen und das Widget zeigen dann eine allgemeine Bezeichnung statt des Medikamentennamens. lines=4
 32 223 115 32	text=Diagnose lines=1
 32 330 275 32	text=Test-Mitteilung senden lines=1
 74 378 296 68	text=Mitteilung gesendet. Sie sollte gleich erscheinen. lines=2
@@ -284,7 +284,7 @@
 32 208 338 18	role=staticText label=Sperrbildschirm-Privatsphäre heading=True
 32 250 338 44	id=NotificationsScreen.hideMedicationNameToggle role=switch label=Medikamentenname verbergen value=0 actionable=True
 32 310 338 92	id=NotificationsScreen.hideNotificationContentToggle role=switch label=Inhalt in Mitteilungen ausblenden, Mitteilungen zeigen nur einen neutralen Text. Weder Medikamente noch Werte landen im Benachrichtigungsverlauf des Telefons. value=0 actionable=True
-32 419 338 30	role=staticText label=Erinnerungen zeigen dann eine allgemeine Bezeichnung statt des Medikamentennamens.
+32 419 338 30	role=staticText label=Erinnerungen und das Widget zeigen dann eine allgemeine Bezeichnung statt des Medikamentennamens.
 32 497 338 18	role=staticText label=Diagnose heading=True
 32 539 338 44	id=notifications.test role=button label=Test-Mitteilung senden actionable=True
 32 599 338 38	role=staticText label=Mitteilung gesendet. Sie sollte gleich erscheinen.
@@ -343,7 +343,7 @@
 32 263 220 18	text=Medikamentenname verbergen lines=1
 32 323 233 18	text=Inhalt in Mitteilungen ausblenden lines=1
 32 356 338 46	text=Mitteilungen zeigen nur einen neutralen Text. Weder Medikamente noch Werte landen im Benachrichtigungsverlauf des Telefons. lines=3
-32 419 338 30	text=Erinnerungen zeigen dann eine allgemeine Bezeichnung statt des Medikamentennamens. lines=2
+32 419 338 30	text=Erinnerungen und das Widget zeigen dann eine allgemeine Bezeichnung statt des Medikamentennamens. lines=2
 32 497 338 18	text=Diagnose lines=1
 70 552 162 18	text=Test-Mitteilung senden lines=1
 60 599 310 38	text=Mitteilung gesendet. Sie sollte gleich erscheinen. lines=2
@@ -374,7 +374,7 @@
 32 -1202 338 44	id=NotificationsScreen.moodReminderToggle role=switch label=매일 알림 value=0 actionable=True
 32 -1110 338 22	role=staticText label=나중에 알림 heading=True
 32 -1064 338 44	id=NotificationsScreen.snoozeMinutes role=other
-32 -1053 87 22	role=staticText label=다시 알림까지
+32 -1052 87 22	role=staticText label=다시 알림까지
 317 -1054 53 25	role=button label=다시 알림까지 value=30분 actionable=True
 32 -1004 262 18	role=staticText label=모든 약에 적용돼요. 알림, 알람, 앱에서 모두 같아요.
 32 -938 338 22	role=staticText label=재고 부족 알림 heading=True
@@ -402,7 +402,7 @@
 32 233 338 22	role=staticText label=잠금 화면 개인정보 보호 heading=True
 32 279 338 44	id=NotificationsScreen.hideMedicationNameToggle role=switch label=약 이름 숨기기 value=0 actionable=True
 32 339 338 80	id=NotificationsScreen.hideNotificationContentToggle role=switch label=알림 내용 숨기기, 알림에는 중립적인 문구만 표시돼요. 약 이름이나 측정값이 휴대폰의 알림 기록에 남지 않아요. value=0 actionable=True
-32 435 274 18	role=staticText label=그러면 알림에 약 이름 대신 일반적인 문구가 표시돼요.
+32 435 311 18	role=staticText label=그러면 알림과 위젯에 약 이름 대신 일반적인 문구가 표시돼요.
 32 501 338 22	role=staticText label=진단 heading=True
 32 548 338 44	id=notifications.test role=button label=테스트 알림 보내기 actionable=True
 32 608 246 22	role=staticText label=알림을 보냈어요. 곧 표시될 거예요.
@@ -433,7 +433,7 @@
 32 -1248 338 22	text=기분 알림 lines=1
 32 -1191 59 22	text=매일 알림 lines=1
 32 -1110 338 22	text=나중에 알림 lines=1
-32 -1053 87 22	text=다시 알림까지 lines=1
+32 -1052 87 22	text=다시 알림까지 lines=1
 317 -1054 36 25	text=30분 lines=1
 32 -1004 262 18	text=모든 약에 적용돼요. 알림, 알람, 앱에서 모두 같아요. lines=1
 32 -938 338 22	text=재고 부족 알림 lines=1
@@ -461,7 +461,7 @@
 32 290 91 22	text=약 이름 숨기기 lines=1
 32 350 105 22	text=알림 내용 숨기기 lines=1
 32 385 338 34	text=알림에는 중립적인 문구만 표시돼요. 약 이름이나 측정값이 휴대폰의 알림 기록에 남지 않아요. lines=2
-32 435 274 18	text=그러면 알림에 약 이름 대신 일반적인 문구가 표시돼요. lines=1
+32 435 311 18	text=그러면 알림과 위젯에 약 이름 대신 일반적인 문구가 표시돼요. lines=1
 32 501 338 22	text=진단 lines=1
 70 559 118 22	text=테스트 알림 보내기 lines=1
 60 608 218 22	text=알림을 보냈어요. 곧 표시될 거예요. lines=1

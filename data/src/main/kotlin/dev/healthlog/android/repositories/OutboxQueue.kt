@@ -10,6 +10,7 @@ import dev.healthlog.android.services.KeychainStoring
 import dev.healthlog.android.util.HLClock
 import dev.healthlog.android.util.HLError
 import dev.healthlog.android.util.UserDefaults
+import dev.healthlog.android.util.WireDate
 import dev.healthlog.android.util.decodeJSON
 import dev.healthlog.android.util.encodeJSON
 import dev.healthlog.android.util.fromRawValue
@@ -132,7 +133,13 @@ class OutboxQueue(
 
         /** `logMedicationIntake` over the route of one medication. */
         @Serializable
-        data class LogMedicationIntake(val medicationId: String, val body: MedicationsRepository.MedicationIdIntakeBody, val resent: ResentDose? = null)
+        data class LogMedicationIntake(
+            val medicationId: String,
+            val body: MedicationsRepository.MedicationIdIntakeBody,
+            val resent: ResentDose? = null,
+            /** See [logIntakeReturningSlot]. Read by this phone alone. */
+            val likelySlot: WireDate? = null,
+        )
 
         inline fun <reified T> encode(payload: T): ByteString = encodeJSON(payload).toByteString()
         inline fun <reified T> decode(payload: ByteString): T = decodeJSON(payload.toByteArray())

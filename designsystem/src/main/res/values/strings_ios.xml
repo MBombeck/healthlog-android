@@ -5563,7 +5563,7 @@
     <string name="more_nutrients_subtitle">Vitamins, minerals, water</string>
     <string name="t_ms_f785">ms</string>
     <string name="t_near_peak_d875">near peak</string>
-    <string name="notif_lockscreen_hidename_footer">Reminders then show a generic label instead of the medication name.</string>
+    <string name="notif_lockscreen_hidename_footer">Reminders and the widget then show a generic label instead of the medication name.</string>
     <string name="notif_lockscreen_hidename_label">Hide medication name</string>
     <string name="notif_lockscreen_privacy_title">Lock screen privacy</string>
     <string name="notif_med_runwaytail_hint">Open HealthLog so your next reminders get scheduled.</string>
@@ -7549,14 +7549,15 @@
     <string name="sync_status_syncing">Updating…</string>
     <string name="t_sync_status_syncingcount_caf7">Updating… %1$s to go</string>
     <string name="sync_status_transmitted">Data transmitted ✓</string>
+    <string name="sync_unsent_anotherone">Another one</string>
     <string name="sync_unsent_discarded">Entry discarded</string>
     <string name="sync_unsent_intakechange">Correction</string>
     <string name="sync_unsent_intakeremoval">Removal</string>
     <string name="sync_unsent_removal">Deletion</string>
     <string name="sync_unsent_restored">Restored</string>
+    <string name="sync_unsent_sameone">The same one</string>
     <string name="sync_unsent_sendall">Send all again</string>
-    <string name="sync_unsent_sendanyway">Send anyway</string>
-    <string name="sync_unsent_takensince">Another intake was recorded since</string>
+    <string name="sync_unsent_takensince">Is this the dose already recorded?</string>
     <string name="sync_unsent_timetaken">There is already an entry for this time</string>
     <string name="targets_edit_resetbody">The range goes back to the default. The values you set are not stored anywhere else and cannot be brought back.</string>
     <string name="targets_edit_resetbodybp">Both the systolic and the diastolic range go back to the default. The values you set are not stored anywhere else and cannot be brought back.</string>
@@ -7971,6 +7972,7 @@
     <string name="t_weak_481b">weak</string>
     <string name="t_weight_0844">weight</string>
     <string name="whoop_status_credentialssaved">Credentials saved.</string>
+    <string name="widget_dose_tap_again">Tap again</string>
     <string name="widget_health_score_configured">Your selection</string>
     <string name="widget_latest_measurement_empty">No reading yet</string>
     <string name="widget_latest_measurement_header">Measurement</string>

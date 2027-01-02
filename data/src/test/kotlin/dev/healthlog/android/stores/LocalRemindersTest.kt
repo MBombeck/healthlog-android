@@ -421,6 +421,21 @@ class LocalRemindersTest {
         }
     }
 
+    /** The server would count it for the dose that rings, or ask whether it was that one. Until then the phone is quiet. */
+    @Test
+    fun `a dose without a slot that waits silences the one it is most likely for`() = onMain {
+        for (minutes in listOf(-60L, 20L, 240L)) {
+            val container = container(folder.newFolder())
+            container.refreshForReminders()
+            isDown = true
+            val outcome = container.medicationsStore.logIntakeFree("med-1", takenAt = eight.plusSeconds(minutes * 60), skipped = false)
+            assertEquals(MedicationsStore.WriteOutcome.Queued, outcome)
+            container.refreshForReminders()
+            container.localReminders?.settle()
+            assertEquals("$minutes", listOf(eight), phone.last?.resolved?.map { it.scheduledAt })
+        }
+    }
+
     @Test
     fun `a dose answered below an open page shows there at once, without the server`() = onMain {
         val container = container(folder.root)

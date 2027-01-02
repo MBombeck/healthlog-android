@@ -32,6 +32,7 @@ import dev.healthlog.android.util.HLClock
 import dev.healthlog.android.util.SensitiveDataBackupExclusion
 import dev.healthlog.android.util.addingTimeInterval
 import dev.healthlog.android.util.tryOrNull
+import dev.healthlog.android.widgetshared.MedicationReminderClock
 import dev.healthlog.android.widgetshared.ResolvedDoseLedger
 import java.time.Instant
 import java.time.ZoneId
@@ -62,6 +63,8 @@ class DoseReminders(
     private val scheduler: DoseAlarmScheduler = DoseAlarmScheduler(context),
     internal val notification: DoseNotification = DoseNotification(context),
     private val background: ReminderBackground = ReminderBackground.none,
+    /** After every change of what is planned or answered. */
+    private val changed: () -> Unit = {},
     private val sound: AlarmSound = PhoneAlarmSound(context),
     /** How long the phone gets to start its own sound. */
     private val patience: Duration = 2.seconds,
@@ -69,7 +72,12 @@ class DoseReminders(
 ) : LocalReminders {
     // MARK: - The one function
 
-    fun rearm(cause: ReminderLog.Cause): Unit = synchronized(lock) {
+    fun rearm(cause: ReminderLog.Cause) {
+        synchronized(lock) { arm(cause) }
+        changed()
+    }
+
+    private fun arm(cause: ReminderLog.Cause) {
         if (!isUnlocked()) return rearmLocked(cause)
         val now = HLClock.now()
         val before = store.readOrNull() ?: return rearmUnread(cause)
@@ -128,7 +136,7 @@ class DoseReminders(
         store.write(after.copy(armed = armed.map { it.copy(way = ways.getValue(it.id)) }))
         // Set before anybody listens: whatever becomes of this process, the phone tries again.
         nextTry(rung, now)?.let { scheduler.set(unheardID, it, isCritical = true) } ?: scheduler.cancel(unheardID)
-        val asksAt = mood?.armedAt ?: return@synchronized
+        val asksAt = mood?.armedAt ?: return
         // A dose of the same minute rings for both: an older phone that sleeps would hold the second alarm back for nine minutes, and that could be the dose.
         if (moments.any { it.at == asksAt }) scheduler.cancel(MoodReminderAlert.id) else scheduler.set(MoodReminderAlert.id, asksAt, isCritical = false)
     }
@@ -240,6 +248,7 @@ class DoseReminders(
     private inner class Known(state: State) {
         val accountTimeZone: ZoneId = state.accountTimeZone?.let { tryOrNull { ZoneId.of(it) } } ?: HLClock.deviceZone()
         private val heardAt: Instant? = state.resolvedAt
+        private val rung = state.rung
         private val own = ledger.entries(recordedAfter = state.resolvedAt)
         private val reopened = ledger.reopenings().filter { it.speaks(after = state.resolvedAt) }
         val medications: List<Medication> =
@@ -271,6 +280,27 @@ class DoseReminders(
 
         /** Somebody still has to answer it. */
         fun isOpen(alarm: DoseAlarm): Boolean = !isSettled(alarm) && medication(alarm) != null
+
+        /** The server names a later dose of this medication: its card no longer offers this one. */
+        fun isPassedOver(alarm: DoseAlarm): Boolean {
+            val slot = alarm.slot ?: alarm.occurrence
+            val next = medication(alarm)?.nextDueAt ?: return false
+            return slot < next.addingTimeInterval(-60.0) && reopened.none { it.isSameSlot(alarm.medicationId, slot) }
+        }
+
+        /** What the server called open after its time, as the card shows it. The phone may never have rung for it. */
+        fun overdue(): List<DoseAlarm> = medications.mapNotNull { medication ->
+            val slot = medication.nextDueAt ?: return@mapNotNull null
+            val at = MedicationReminderClock(account = accountTimeZone, device = HLClock.deviceZone()).rings(slot)
+            DoseAlarm(medication.id, occurrence = at, ringsAt = at, closesAt = at, slot = slot)
+                .takeIf { heardAt != null && isNamedSince(slot, it) && !hasRungSince(medication.id, heardAt) }
+        }
+
+        /** Without the server the phone rings on by the plan, and what was open then may be missed by now. */
+        private fun hasRungSince(medicationId: String, at: Instant) = rung.any { it.alarm.medicationId == medicationId && it.alarm.occurrence > at }
+
+        /** When the server was last heard, once that is longer ago than the hourly reading explains. */
+        val oldSince: Instant? = heardAt?.takeIf { it < HLClock.now().addingTimeInterval(-oldAfter) }
     }
 
     // MARK: - From the app
@@ -350,7 +380,21 @@ class DoseReminders(
         }
     }
 
+    /** What the widget shows: the dose that waits for an answer, or else the next one to come. Only of medications this phone reminds of. */
+    fun nextDose(): NextDose? = synchronized(lock) {
+        if (!isUnlocked()) return null
+        val state = store.readOrNull() ?: return null
+        val known = Known(state)
+        // Wiped from the shade it is as open as before.
+        val rang = state.rung.filter { it.stands || HLClock.now() < it.alarm.closesAt }.map { it.alarm }.filter(known::isOpen).filterNot(known::isPassedOver)
+        val due = rang + known.overdue()
+        val ahead = state.armed.map { it.alarm }.filter(known::isOpen).filterNot(known::isPassedOver)
+        val alarm = (due + ahead).minByOrNull { it.occurrence } ?: return null
+        NextDose(alarm, notification.words(alarm, known.medication(alarm) ?: return null), isDue = due.any { it.doseKey == alarm.doseKey }, known.oldSince, notification)
+    }
+
     override suspend fun wordingChanged() = withContext(Dispatchers.Default) {
+        changed()
         synchronized(lock) {
             val state = store.read()
             val known = Known(state)
@@ -367,6 +411,7 @@ class DoseReminders(
 
     override suspend fun clear() = withContext(Dispatchers.Default) {
         synchronized(lock) { forget() }
+        changed()
         background.keepRefreshing(false)
     }
 
@@ -394,8 +439,11 @@ class DoseReminders(
 
     // MARK: - From a button
 
-    /** The dose of a notification, or null when the account has changed since. */
-    fun rung(doseKey: String): DoseAlarm? = synchronized(lock) { store.read().rung.lastOrNull { it.alarm.doseKey == doseKey }?.alarm }
+    /** The dose of a notification or of the widget, or null when the account has changed since. */
+    fun rung(doseKey: String): DoseAlarm? = synchronized(lock) {
+        val state = store.read()
+        state.rung.lastOrNull { it.alarm.doseKey == doseKey }?.alarm ?: Known(state).overdue().firstOrNull { it.doseKey == doseKey }
+    }
 
     /** The pin of a dose taken before its own window opens, by the plan this phone reminds of. */
     fun pinBeforeTheWindow(alarm: DoseAlarm, slot: Instant, takenAt: Instant): Instant? = synchronized(lock) {
@@ -479,6 +527,9 @@ class DoseReminders(
         /** The one alarm that stands for no dose. */
         internal const val unheardID = "unheard"
 
+        /** Seconds after which the widget says how old the word of the server is. It is asked every hour. */
+        internal const val oldAfter = 3.0 * 60 * 60
+
         /** Seconds a clock may go back over a dose that rang and still mean the same dose. */
         internal const val sameDoseWithin = 2.0 * 60 * 60
 
@@ -504,6 +555,7 @@ class DoseReminders(
             log = LockedReminderStore.log(context),
             ledger = ResolvedDoseLedger(directory(context).resolve(ResolvedDoseLedger.filename)),
             background = WorkManagerReminders(context),
+            changed = { (context as? HealthLogHost)?.dosesChanged() },
         )
 
         private fun directory(context: Context) = SensitiveDataBackupExclusion.prepareDirectory(context)

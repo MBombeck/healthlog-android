@@ -1525,6 +1525,35 @@ class DoseSafetyTest {
         }
     }
 
+    /** The form calls a route of its own, and that one refuses the pin where the other says "already taken". It is the same answer. */
+    @Test
+    fun `a dose ahead of its time that somebody took already is told as taken, and nothing stays behind`() = onMain {
+        for (waits in listOf(false, true)) for ((name, way) in pinned) {
+            val what = "$name, waited $waits"
+            begin()
+            val phone = Phone().open()
+            now = evening.minus(Duration.ofHours(3))
+            val earlier = now.minusSeconds(900)
+            doses.takenElsewhere(evening, earlier)
+            isDown = waits
+            val told = phone.way(evening)
+            if (waits) {
+                assertNull("$what: it waits", told)
+                isDown = false
+                phone.sendWhatWaits()
+                assertEquals("$what: told as taken", earlier, phone.told.single().takenAt)
+                assertEquals("$what: not as given up", 0, phone.givenUp.size)
+            } else {
+                assertEquals("$what: told", MedicationAlreadyTaken.errorCode, (told as? HLError.Server)?.code)
+            }
+            assertEquals("$what: nothing is held back", 0, phone.world.outbox.deadLetteredOperations().size)
+            assertEquals("$what: nothing waits", emptyList<OutboxKind>(), phone.waiting())
+            assertEquals("$what: one dose", listOf(earlier), doses.live.mapNotNull { it.takenAt })
+            phone.store.load(force = true)
+            assertEquals("$what: shown", "taken $earlier", phone.shows(evening))
+        }
+    }
+
     /** The page knows of the skip, as after one tapped here. Up to an hour ahead the dose names its time, further ahead it pins it. */
     @Test
     fun `a skip the page shows makes no extra dose of an early one`() = onMain {

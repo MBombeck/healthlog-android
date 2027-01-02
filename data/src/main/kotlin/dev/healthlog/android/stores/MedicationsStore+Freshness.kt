@@ -36,6 +36,9 @@ internal class MedicationContractState(val capabilityDefaults: UserDefaults) {
     /** The writes that are being taken back, see [knownDoses]. */
     var undoingWriteKeys: Set<String> by mutableStateOf(emptySet())
 
+    /** The undos the server has not answered yet, see [takingBack]. */
+    var takingBack: Set<Any> = emptySet()
+
     /** Why a dose was refused, while the list is read again because of it. A load that lands takes every other error away. */
     var refusal: HLError? = null
 }

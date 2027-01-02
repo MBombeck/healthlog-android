@@ -124,11 +124,16 @@ class MixedPlansRealServerProbe {
                 // What rings: as the app plans it from the list of the server.
                 suspend fun rings(what: String) {
                     val window = repo.resolvedSlots().medications.filter { it.medicationId == id }.flatMap { it.slots }
-                    val named = listOf(NamedDoses(id, med().schedule, window.map { it.slotInstant }))
+                    val planned = repo.plannedDoses(id, Instant.now())
+                    val named = listOf(NamedDoses(id, med().schedule, window.map { it.slotInstant } + planned))
+                    println("PROBE $name $what history names $planned")
                     val settled = window.filter { it.isResolved }.map { dev.healthlog.android.services.MedicationReminderCompletion.ResolvedSlot(id, it.slotInstant) }
                     val alarms = DoseAlarmPlan.plan(listOf(med()), Instant.now(), zone, zone, resolved = settled, named = named)
                     println("PROBE $name $what rings ${alarms.map { "${it.occurrence} until ${it.closesAt}" }} window ${window.map { "${it.slotInstant}/${it.state}" }}")
                     val counted = alarms.filter { it.occurrence.atZone(zone).let { c -> c.hour == t.hour && c.minute == t.minute } }.map { it.occurrence }
+                    // As if a dose of the other plan came first and the medication named that one.
+                    val behind = DoseAlarmPlan.plan(listOf(med().copy(nextDueAt = null)), Instant.now(), zone, zone, resolved = settled, named = named).map { it.occurrence }
+                    if (what == "before" && due > Instant.now().plusSeconds(60) && due !in behind) wrong("does not ring without being the next: $behind")
                     if (what == "before" && counted.firstOrNull() != due) wrong("rings for $counted")
                     if (what == "after" && counted.any { it < due.plusSeconds(2 * 86400) }) wrong("rings again at $counted")
                 }

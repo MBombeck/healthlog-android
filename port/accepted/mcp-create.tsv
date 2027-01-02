@@ -112,15 +112,15 @@
 32 279 56 14	role=staticText label=Endpunkt
 32 297 230 15	id=settings.mcp.endpoint role=staticText label=https://health.example.org/mcp
 32 360 338 18	role=staticText label=Verbundene Assistenten heading=True
-32 403 338 50	role=staticText label=Kann auch schreiben
-32 457 338 44	id=settings.mcp.connections.revoke role=button label=Widerrufen actionable=True
-32 549 338 18	role=staticText label=Connector-Tokens heading=True
-32 579 294 18	role=staticText label=Für Assistenten, die du manuell verbindest.
-32 621 338 44	role=staticText label=My health dashboard, health:read, Erstellt: 1. Nov. 2026, Nie verwendet
-32 669 338 44	id=settings.mcp.tokens.revoke role=button label=Widerrufen actionable=True
-32 729 338 44	id=settings.mcp.tokens.create role=button label=Token erstellen actionable=True
-32 821 338 18	role=staticText label=Was ein Assistent sehen kann heading=True
-32 864 338 58	role=staticText label=Deine Messwerte, Laborwerte und Medikamente, nur lesend, solange du nicht ausdrücklich mehr erlaubst.
+32 403 338 66	role=staticText label=Kann auch schreiben
+32 473 338 44	id=settings.mcp.connections.revoke role=button label=Widerrufen actionable=True
+32 565 338 18	role=staticText label=Connector-Tokens heading=True
+32 595 294 18	role=staticText label=Für Assistenten, die du manuell verbindest.
+32 637 338 44	role=staticText label=My health dashboard, health:read, Erstellt: 1. Nov. 2026, Nie verwendet
+32 685 338 44	id=settings.mcp.tokens.revoke role=button label=Widerrufen actionable=True
+32 745 338 44	id=settings.mcp.tokens.create role=button label=Token erstellen actionable=True
+32 837 338 18	role=staticText label=Was ein Assistent sehen kann heading=True
+32 880 338 58	role=staticText label=Deine Messwerte, Laborwerte und Medikamente, nur lesend, solange du nicht ausdrücklich mehr erlaubst.
 137 74 129 20	role=staticText label=MCP-Connector heading=True
 16 62 44 44	id=BackButton role=button label=Zurück actionable=True
 32 160 338 18	role=staticText label=Name heading=True
@@ -141,17 +141,17 @@
 32 297 230 15	text=https:​/​/​health.​example.​org/​mcp lines=1
 32 360 338 18	text=Verbundene Assistenten lines=1
 32 403 102 18	text=Desk assistant lines=1
-32 423 167 30	text=health:read, health:write, Zuletzt benutzt: 30. Nov. 2026 lines=2
-248 421 122 14	text=Kann auch schreiben lines=1
-32 470 80 18	text=Widerrufen lines=1
-32 549 338 18	text=Connector-Tokens lines=1
-32 579 294 18	text=Für Assistenten, die du manuell verbindest. lines=1
-32 626 149 18	text=My health dashboard lines=1
-32 646 274 14	text=health:read, Erstellt: 1. Nov. 2026, Nie verwendet lines=1
-32 682 80 18	text=Widerrufen lines=1
-70 742 107 18	text=Token erstellen lines=1
-32 821 338 18	text=Was ein Assistent sehen kann lines=1
-32 864 338 58	text=Deine Messwerte, Laborwerte und Medikamente, nur lesend, solange du nicht ausdrücklich mehr erlaubst. lines=3
+32 423 167 46	text=health:read, health:write, Zuletzt benutzt: 30. Nov. 2026 lines=3
+248 429 122 14	text=Kann auch schreiben lines=1
+32 486 80 18	text=Widerrufen lines=1
+32 565 338 18	text=Connector-Tokens lines=1
+32 595 294 18	text=Für Assistenten, die du manuell verbindest. lines=1
+32 642 149 18	text=My health dashboard lines=1
+32 662 274 14	text=health:read, Erstellt: 1. Nov. 2026, Nie verwendet lines=1
+32 698 80 18	text=Widerrufen lines=1
+70 758 107 18	text=Token erstellen lines=1
+32 837 338 18	text=Was ein Assistent sehen kann lines=1
+32 880 338 58	text=Deine Messwerte, Laborwerte und Medikamente, nur lesend, solange du nicht ausdrücklich mehr erlaubst. lines=3
 137 74 129 20	text=MCP-Connector lines=1
 32 160 338 18	text=Name lines=1
 32 202 338 18	text=Kitchen display lines=1

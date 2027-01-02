@@ -20,7 +20,6 @@ import androidx.compose.ui.graphics.Path
 import androidx.compose.ui.graphics.StrokeCap
 import androidx.compose.ui.graphics.StrokeJoin
 import androidx.compose.ui.graphics.drawscope.Stroke
-import androidx.compose.ui.hapticfeedback.HapticFeedbackType
 import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.semantics.contentDescription
@@ -50,7 +49,7 @@ object HLSleepRatingFaces {
 fun HLSleepRatingFaces(selection: SleepRatingLevel?, modifier: Modifier = Modifier, isEnabled: Boolean = true, onSelect: (SleepRatingLevel) -> Unit) {
     val haptics = LocalHapticFeedback.current
     val name = localizedString("sleep.rating.label")
-    OnChange(selection) { _, _ -> haptics.performHapticFeedback(HapticFeedbackType.SegmentTick) }
+    OnChange(selection) { _, _ -> haptics.performHapticFeedback(HLHaptic.selection) }
     Row(
         modifier.fillMaxWidth().testTag("sleep.rating.faces").semantics {
             isTraversalGroup = true

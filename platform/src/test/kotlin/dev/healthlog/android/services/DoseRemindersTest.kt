@@ -812,6 +812,38 @@ class DoseRemindersTest {
         }
     }
 
+    /** Put off in the notification, then entered in the form without a connection: on its slot, or beside it on a plan counted from the last dose. */
+    @Test
+    fun `a dose that waits is not rung for again, also when it was put off`() {
+        for (isRolling in listOf(false, true)) {
+            world.now("2026-12-23T07:00")
+            val due = world.at("2026-12-23T08:00")
+            val cadence = if (isRolling) Cadence.Rolling(7) else Cadence.Daily
+            val dose = world.medication("med-$isRolling", 8) {
+                it.copy(schedule = MedicationSchedule(listOf(ScheduleEntry(cadence = cadence, timesOfDay = listOf(TimeOfDay(8, 0)), windowStart = TimeOfDay(8, 0)))), nextDueAt = due)
+            }
+            val reminders = world.process()
+            world.load(reminders, dose)
+            world.now("2026-12-23T08:00")
+            reminders.rearm(Cause.alarm)
+            reminders.snooze(checkNotNull(reminders.rung("${dose.id}@${due.epochSecond}")))
+            val again = runBlocking { reminders.next() }
+            assertTrue("$isRolling: put off", checkNotNull(again) < world.at("2026-12-23T12:00"))
+
+            world.now("2026-12-23T08:05")
+            val slot = if (isRolling) HLClock.now() else due
+            world.ledger.record(
+                ResolvedDose(dose.id, slotAt = slot, takenAt = HLClock.now(), extra = isRolling.takeIf { it }, origin = ResolvedDose.ownWriteOrigin, writeKey = "k$isRolling", awaitsUpload = true),
+            )
+            runBlocking { reminders.replan() }
+            assertTrue("$isRolling: today is done", checkNotNull(runBlocking { reminders.next() }) > world.at("2026-12-24T00:00"))
+            world.restart()
+            world.process().rearm(Cause.launch)
+            assertTrue("$isRolling: after a restart", checkNotNull(runBlocking { world.process().next() }) > world.at("2026-12-24T00:00"))
+            assertEquals(0, world.shown.size)
+        }
+    }
+
     /** The server files such a take under its own time, so no resolved slot says that the dose is done. The date it names does. */
     @Test
     fun `a dose of a plan counted from the last one goes with an answer from elsewhere`() {

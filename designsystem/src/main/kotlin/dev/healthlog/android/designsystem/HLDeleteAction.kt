@@ -54,8 +54,8 @@ class HLDeleteAction private constructor(
     companion object {
         const val deleteSymbol = "trash"
 
-        /** Deletes at once. [perform] removes the entry through its store, which offers the way back. */
-        fun undoable(perform: suspend () -> Unit) = HLDeleteAction(Step.Undoable, null, deleteSymbol, perform)
+        /** Deletes at once. [perform] removes the entry through its store, which offers the way back. [word] is for an entry that is discarded before it was saved. */
+        fun undoable(word: String? = null, perform: suspend () -> Unit) = HLDeleteAction(Step.Undoable, word, deleteSymbol, perform)
 
         /** Asks first, then deletes. [word] is for the few red actions that end something without deleting an entry. */
         fun confirmed(title: String, message: String? = null, word: String? = null, symbol: String = deleteSymbol, perform: suspend () -> Unit) =

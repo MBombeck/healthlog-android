@@ -13,6 +13,7 @@ import androidx.compose.ui.platform.testTag
 import androidx.lifecycle.compose.LifecycleResumeEffect
 import dev.healthlog.android.components.MfaEnrollmentGraceCard
 import dev.healthlog.android.components.SessionEndingNoticeCard
+import dev.healthlog.android.components.UnsentEntriesNoticeCard
 import dev.healthlog.android.designsystem.DashboardHeader
 import dev.healthlog.android.designsystem.HLNavigationPage
 import dev.healthlog.android.designsystem.HLPage
@@ -22,6 +23,7 @@ import dev.healthlog.android.designsystem.HlPullToRefresh
 import dev.healthlog.android.designsystem.OnChange
 import dev.healthlog.android.designsystem.Sheet
 import dev.healthlog.android.models.MetricKind
+import dev.healthlog.android.repositories.ReadingChanges
 import dev.healthlog.android.repositories.recent
 import dev.healthlog.android.repositories.series
 import dev.healthlog.android.repositories.summary
@@ -37,6 +39,7 @@ import dev.healthlog.android.stores.measurementsStore
 import dev.healthlog.android.stores.refreshDoseStateIfStale
 import dev.healthlog.android.stores.resetMetricStatesForRefresh
 import dev.healthlog.android.stores.sessionEndingSoon
+import dev.healthlog.android.util.HLError
 import dev.healthlog.android.util.HlFreshTask
 import dev.healthlog.android.util.LoadFreshness
 import dev.healthlog.android.util.Task
@@ -64,6 +67,8 @@ fun DashboardScreen(
     val scrollState = rememberScrollState()
     val tileStateFreshness = remember { LoadFreshness() }
     var showsIntakes by rememberSaveable { mutableStateOf(false) }
+    /** Nowhere else on this page would it be said that the dose of a tap was not recorded. */
+    var doseRefusal by remember { mutableStateOf<HLError?>(null) }
     var sessionEndsAt by remember { mutableStateOf<Instant?>(null) }
     val openDetail = { kind: MetricKind -> openDetail(kind, container) }
 
@@ -87,11 +92,19 @@ fun DashboardScreen(
         // A first read that failed is asked again the next time, and at once when the network returns.
         DashboardScreen.hasArrived(container).also { if (it) tileStateFreshness.stamp("foreground") }
     }
+    // The form for a value is a sheet over this page, so nobody comes back to it. iOS 1.8.0 shows the old figure until the next pull.
+    OnChange(ReadingChanges.count) { _, _ ->
+        Task {
+            store.refresh()
+            refreshTileStates(container)
+        }
+    }
     // A tile that was just put on the page works out its values at once.
     OnChange(area.dashboardLayoutStore.layout) { _, _ -> Task { refreshTileStates(container) } }
 
     HLNavigationPage(onBack = null, modifier = modifier) {
-        HlErrorBannerOverlay(store.error, retry = {
+        HlErrorBannerOverlay(doseRefusal ?: store.error, retry = {
+            doseRefusal = null
             Task {
                 store.refresh(force = true)
                 refreshTileStates(container)
@@ -103,7 +116,8 @@ fun DashboardScreen(
                     notices()
                     MfaEnrollmentGraceCard(container.mfaEnrollmentGateStore, container.configuredServer.baseURL, container.defaults)
                     SessionEndingNoticeCard(sessionEndsAt, container.defaults) { container.authStore.logout() }
-                    TodayTopHost(container, doors, onShowIntakes = { showsIntakes = true })
+                    UnsentEntriesNoticeCard(container.outbox, onOpen = doors.openServerSync)
+                    TodayTopHost(container, doors, onShowIntakes = { showsIntakes = true }, onDoseRefused = { doseRefusal = it })
                     // Only when the watch has reported some.
                     rhythmEventsSummary(area.rhythmEventsStore)?.let { RhythmEventsTile(it, onOpen = doors.openRhythmEvents) }
                     StoredValuesLine(store, isOnline = container.backendAvailability.isOnline)
@@ -133,7 +147,8 @@ object DashboardScreen {
     suspend fun load(container: AppContainer) {
         val area = container.overview
         coroutineScope {
-            if (area.dashboardStore.summary == null) launch { area.dashboardStore.load() }
+            // Asks the server only after a change or when the stored answer is old.
+            launch { area.dashboardStore.load() }
             if (container.insightsStore.comprehensive == null) launch { container.insightsStore.load() }
             launch { area.dashboardLayoutStore.load() }
             if (area.healthScoreStore.score == null) launch { area.healthScoreStore.load() }

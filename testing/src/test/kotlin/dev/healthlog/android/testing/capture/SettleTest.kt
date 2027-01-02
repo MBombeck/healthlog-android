@@ -1,12 +1,22 @@
 package dev.healthlog.android.testing.capture
 
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.text.BasicText
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.onNodeWithText
+import androidx.compose.ui.unit.dp
+import dev.healthlog.android.designsystem.ProgressView
 import dev.healthlog.android.testing.server.answersUnderWay
 import dev.healthlog.android.testing.server.testClient
 import java.util.concurrent.CountDownLatch
@@ -86,6 +96,45 @@ class SettleTest(private val variant: CaptureVariant) : ScreenCapture(variant) {
             isOver.set(true)
             asking.join()
         }
+    }
+
+    /** The next question goes out when the page already moves, and its answer lies above the place. */
+    @Test
+    fun `a page that grows after the scroll still shows the place`() {
+        val client = testClient().addInterceptor {
+            val end = System.nanoTime() + 300_000_000
+            while (System.nanoTime() < end) Thread.onSpinWait()
+            Response.Builder().request(it.request()).protocol(Protocol.HTTP_1_1).code(200).message("").body("".toResponseBody()).build()
+        }.build()
+        drive({
+            val scroll = rememberScrollState()
+            var isLonger by remember { mutableStateOf(false) }
+            if (scroll.value > 0) LaunchedEffect(Unit) {
+                withContext(Dispatchers.IO) { client.newCall(Request.Builder().url("https://world/next").build()).execute().close() }
+                isLonger = true
+            }
+            Column(Modifier.fillMaxSize().verticalScroll(scroll)) {
+                Spacer(Modifier.height(if (isLonger) 2_000.dp else 1_000.dp))
+                BasicText("the place")
+                Spacer(Modifier.height(1_000.dp))
+            }
+        }) {
+            scrollTo(onNodeWithText("the place"))
+            onNodeWithText("the place").assertIsDisplayed()
+        }
+    }
+
+    @Test
+    fun `a picture waits until what has come is shown`() {
+        val screen = capture("example-read-slowly") {
+            var isRead by remember { mutableStateOf(false) }
+            LaunchedEffect(Unit) {
+                withContext(Dispatchers.IO) { Thread.sleep(500) }
+                isRead = true
+            }
+            if (isRead) BasicText("read") else ProgressView()
+        }
+        assertEquals(listOf("read"), screen.texts.map { it.text })
     }
 
     @Test

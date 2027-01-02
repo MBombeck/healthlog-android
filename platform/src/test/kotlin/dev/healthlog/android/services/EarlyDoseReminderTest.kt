@@ -3,6 +3,7 @@ package dev.healthlog.android.services
 import dev.healthlog.android.cache.ReminderLog.Cause
 import dev.healthlog.android.cache.SWRCache
 import dev.healthlog.android.models.IntakeStatus
+import dev.healthlog.android.models.MedicationIntake
 import dev.healthlog.android.models.MedicationTapDose
 import dev.healthlog.android.repositories.OutboxStore
 import dev.healthlog.android.repositories.PlainOutboxPayloads
@@ -12,8 +13,10 @@ import dev.healthlog.android.stores.MedicationsStore.WriteOutcome
 import dev.healthlog.android.stores.connectLocalReminders
 import dev.healthlog.android.stores.markIntakeQuickReturningUndo
 import dev.healthlog.android.stores.refreshForReminders
+import dev.healthlog.android.stores.synthesizedPlaceholderID
 import dev.healthlog.android.stores.tapDose
 import dev.healthlog.android.stores.undoIntakeMark
+import dev.healthlog.android.testing.letGoOfMainThread
 import dev.healthlog.android.testing.server.DoseServer
 import dev.healthlog.android.util.AppEnvironment
 import dev.healthlog.android.util.HLClock
@@ -25,7 +28,6 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.asCoroutineDispatcher
 import kotlinx.coroutines.runBlocking
-import kotlinx.coroutines.test.resetMain
 import kotlinx.coroutines.test.setMain
 import kotlinx.coroutines.withContext
 import mockwebserver3.Dispatcher
@@ -79,7 +81,7 @@ class EarlyDoseReminderTest {
 
     @After
     fun stop() {
-        Dispatchers.resetMain()
+        letGoOfMainThread()
         server.close()
         main.close()
     }
@@ -161,6 +163,26 @@ class EarlyDoseReminderTest {
         world.now("2026-12-23T23:56")
         app.refreshForReminders()
         assertRings("taken on the web", false)
+    }
+
+    /** What waits is an extra dose, so the one of the morning is still to be taken. */
+    @Test
+    fun `taken more than six hours ahead without a connection it still rings in the morning`() = onMain {
+        world.now("2026-12-23T22:30")
+        val app = app()
+        app.refreshForReminders()
+        isDown = true
+        val id = MedicationIntake.synthesizedPlaceholderID("med-1", tomorrow)
+        assertEquals(WriteOutcome.Queued, app.medicationsStore.markIntakeQuickReturningUndo(id, IntakeStatus.taken).first)
+        app.settle()
+        assertRings("it waits", true)
+        app.refreshForReminders()
+        assertRings("the list is read again", true)
+        isDown = false
+        world.now("2026-12-23T22:40")
+        app().refreshForReminders()
+        assertRings("sent", true)
+        assertEquals(null, doses.at(tomorrow)?.takenAt)
     }
 
     @Test

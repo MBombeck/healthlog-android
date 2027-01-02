@@ -73,7 +73,7 @@ class ShellCapture(variant: CaptureVariant) : ScreenCapture(variant) {
         val letter = Uri.parse("content://other.app/Arztbrief.pdf")
         shadowOf(ApplicationProvider.getApplicationContext<Context>().contentResolver).registerInputStreamSupplier(letter) { "%PDF-1.4".byteInputStream() }
         intake.sharedArrived(listOf(letter))
-        capture("shell-shared-file", before = {
+        capture("shell-shared-file-loading", before = {
             waitUntil(20_000) {
                 waitForIdle()
                 onAllNodesWithTag("documents.upload.waiting", useUnmergedTree = true).fetchSemanticsNodes().isNotEmpty()
@@ -97,7 +97,7 @@ class ShellCapture(variant: CaptureVariant) : ScreenCapture(variant) {
 
     @Test
     fun home() {
-        capture("shell-home") { AuthenticatedShell(remember { container(tab = AppRouter.TabIdentifier.home) }) }
+        capture("shell-home-loading") { AuthenticatedShell(remember { container(tab = AppRouter.TabIdentifier.home) }) }
     }
 
     @Test
@@ -107,7 +107,7 @@ class ShellCapture(variant: CaptureVariant) : ScreenCapture(variant) {
 
     @Test
     fun insights() {
-        capture("shell-insights") { AuthenticatedShell(remember { container(tab = AppRouter.TabIdentifier.insights) }) }
+        capture("shell-insights-loading") { AuthenticatedShell(remember { container(tab = AppRouter.TabIdentifier.insights) }) }
     }
 
     /** The page of a metric inside its tab. Alone, its period bar has the whole lower edge; here it stands above the tabs, eight points as on the iPhone. */

@@ -29,14 +29,11 @@ object HLScoreRing {
     /** Centre-value scale floor: "100" fits on one line where "84" sat. */
     const val centreValueScaleFloor = 0.6f
 
-    /** The share of the ring the centre value takes at the text size "Large". It grows with the text. */
-    internal const val fontRatio = 0.22f
-
     /** The compact value role: the least the centre value is set in, so it never reads smaller than the label under the ring. */
     internal val compactValueSize: Dp = 17.dp
 
-    /** The centre value's size: it grows with the ring, but never below the compact value role. */
-    fun centreValueSize(side: Dp, scaledRatio: Float, compactSize: Dp): Dp = maxOf(compactSize, side * scaledRatio)
+    /** The centre value's size: it grows with the ring ([HLRing.valueRatio]), but never below the compact value role. */
+    fun centreValueSize(side: Dp, compactSize: Dp): Dp = maxOf(compactSize, side * HLRing.valueRatio)
 
     /** The spoken value of a ring: the centre value with the word under it, the percentage when there is neither. */
     fun composedAccessibilityValue(value: String?, label: String?, fraction: Double): String {
@@ -51,8 +48,8 @@ object HLScoreRing {
 /**
  * The ring of every 0 to 100 score. Its colour always means the band
  * ([HLScoreRingTone]); a ring takes no colour from its caller. The arc's length
- * and the number say the value. It is drawn at its value at once, without a
- * sweep, as on iOS.
+ * and the number say the value. It fills once when it is first seen; iOS had
+ * to give that up, because its canvas could keep the empty ring.
  *
  * @param side `.frame(width:height:)` on iOS; every caller names it
  * @param label the small word under the value, a unit
@@ -86,6 +83,7 @@ fun HLScoreRing(
     // The dash is a mark for the eye; the spoken label says what is missing.
     val spokenLabel = accessibilityLabel ?: value.takeUnless { tone.showsTrackOnly }.orEmpty()
     val spokenValue = if (tone.showsTrackOnly) "" else HLScoreRing.composedAccessibilityValue(shownValue, shownLabel, shownFraction)
+    val drawn = rememberDrawIn()
     Box(
         modifier
             .size(side)
@@ -93,7 +91,7 @@ fun HLScoreRing(
                 contentDescription = spokenLabel
                 if (spokenValue.isNotEmpty() && spokenValue != spokenLabel) stateDescription = spokenValue
             }
-            .drawBehind { drawScoreRing(stroke.toPx(), shownFraction, arcDegrees, ticks, segments, track, fill) },
+            .drawBehind { drawScoreRing(stroke.toPx(), shownFraction * drawn.value, arcDegrees, ticks, segments, track, fill) },
         contentAlignment = Alignment.Center,
     ) {
         // Clear of the stroke and the gap of a gauge.
@@ -105,11 +103,7 @@ fun HLScoreRing(
 private fun CentreLabel(value: String?, label: String?, side: Dp, modifier: Modifier) =
     Column(modifier, Arrangement.spacedBy(HLSpace.xxs), Alignment.CenterHorizontally) {
         if (value != null) {
-            val size = HLScoreRing.centreValueSize(
-                side,
-                scaledRatio = scaledMetric(100.dp, relativeTo = Font.TextStyle.title) / 100.dp * HLScoreRing.fontRatio,
-                compactSize = scaledMetric(HLScoreRing.compactValueSize),
-            )
+            val size = HLScoreRing.centreValueSize(side, compactSize = scaledMetric(HLScoreRing.compactValueSize))
             HlNumericChange(value, fade = swiftUISnappy(duration = 0.25)) {
                 Text(it, font = Font.hlMetric(size).monospacedDigit(), foregroundStyle = HLText.primary, lineLimit = 1, minimumScaleFactor = HLScoreRing.centreValueScaleFloor)
             }

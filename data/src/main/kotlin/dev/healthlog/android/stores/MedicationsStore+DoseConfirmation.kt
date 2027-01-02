@@ -135,7 +135,7 @@ internal suspend fun MedicationsStore.noteTodayIntakesStreamEnded() {
     if (doseConfirmation.isPending && currentCoroutineContext().isActive) settleDoseHold(reason = "stream-ended", answered = false)
 }
 
-/** False when something changed here since [loadGeneration]. */
+/** False when something changed here since [loadGeneration], or while a dose is being taken back. */
 internal fun MedicationsStore.applyTodayIntakes(
     value: List<MedicationIntake>,
     loadGeneration: Long,
@@ -145,7 +145,7 @@ internal fun MedicationsStore.applyTodayIntakes(
     /** The day of the account the list is of. */
     day: String = accountDayKey,
 ): Boolean {
-    if (mutationGeneration != loadGeneration) return false
+    if (mutationGeneration != loadGeneration || contract.takingBack.isNotEmpty()) return false
     keepDayBefore()
     contract.todayListDay = day
     contract.droppedTodayAnswer = false
@@ -166,6 +166,7 @@ internal fun MedicationsStore.resetDoseConfirmation() {
     dayBefore = null
     contract.reopenedSlots = emptyList()
     contract.undoingWriteKeys = emptySet()
+    contract.takingBack = emptySet()
     doseConfirmation = DoseStateConfirmation()
     forgetTodayRead()
 }

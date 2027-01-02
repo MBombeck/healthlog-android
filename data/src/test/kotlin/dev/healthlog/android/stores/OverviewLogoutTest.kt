@@ -79,7 +79,7 @@ class OverviewLogoutTest {
             api = world.api, swr = swr, outbox = world.outbox, defaults = InMemoryUserDefaults(),
             measurementsRepo = MeasurementsRepository(api = world.api, swr = swr), ownerIDProvider = { "hermetic-user" },
             authenticatedSessionRegistry = AuthenticatedSessionLeaseRegistry(), moduleGate = ModuleGate(), aiCapabilityGate = AICapabilityGate(), briefingConsent = { true }, reloadReminders = {},
-            coachChatStore = CoachChatStore(file = null, cipher = null),
+            coachChatStore = CoachChatStore(file = null, cipher = null), isOwnRecord = { true },
         )
     }
 

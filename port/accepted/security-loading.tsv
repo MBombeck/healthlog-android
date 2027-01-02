@@ -4,6 +4,7 @@
 32 256 338 44	id=settings.security.sessionsRow role=button label=Active sessions actionable=True
 32 340 338 18	role=staticText label=Two-factor authentication heading=True
 32 382 338 20	id=settings.security.twoFactorNote role=other
+32 382 20 20	role=progressIndicator
 60 383 114 18	role=staticText label=Loading status…
 167 74 67 20	role=staticText label=Security heading=True
 16 62 44 44	id=BackButton role=button label=Back actionable=True
@@ -19,6 +20,7 @@
 32 256 338 44	id=settings.security.sessionsRow role=button label=Aktive Sitzungen actionable=True
 32 340 338 68	role=staticText label=Zwei-Faktor-Authentifizierung heading=True
 32 433 338 32	id=settings.security.twoFactorNote role=other
+32 439 20 20	role=progressIndicator
 60 433 255 32	role=staticText label=Status wird geladen …
 149 71 103 27	role=staticText label=Sicherheit heading=True
 16 62 44 44	id=BackButton role=button label=Zurück actionable=True
@@ -34,6 +36,7 @@
 32 256 338 44	id=settings.security.sessionsRow role=button label=Aktive Sitzungen actionable=True
 32 340 338 18	role=staticText label=Zwei-Faktor-Authentifizierung heading=True
 32 382 338 20	id=settings.security.twoFactorNote role=other
+32 382 20 20	role=progressIndicator
 60 383 152 18	role=staticText label=Status wird geladen …
 160 74 81 20	role=staticText label=Sicherheit heading=True
 16 62 44 44	id=BackButton role=button label=Zurück actionable=True
@@ -49,6 +52,7 @@
 32 256 338 44	id=settings.security.sessionsRow role=button label=활성 세션 actionable=True
 32 340 338 22	role=staticText label=2단계 인증 heading=True
 32 386 338 22	id=settings.security.twoFactorNote role=other
+32 387 20 20	role=progressIndicator
 60 386 116 22	role=staticText label=상태 불러오는 중…
 185 71 32 25	role=staticText label=보안 heading=True
 16 62 44 44	id=BackButton role=button label=뒤로 actionable=True

@@ -1,0 +1,49 @@
+heard	Wat je schrijft klinkt alsof je jezelf iets zou kunnen aandoen of niet meer wilt leven. Ik ben een programma en kan er niet voor je zijn zoals een mens dat kan.
+talk	Praat alsjeblieft nu met iemand.
+danger	Ben je in direct gevaar? Bel dan nu 112.
+danger	Ben je in direct gevaar? Bel dan nu 119.
+danger	Ben je in direct gevaar? Bel dan nu 120.
+danger	Ben je in direct gevaar? Bel dan nu 192.
+danger	Ben je in direct gevaar? Bel dan nu 911.
+danger	Ben je in direct gevaar? Bel dan nu 999.
+title	Mensen die je kunnen helpen
+line	TelefonSeelsorge (dag en nacht, gratis, vertrouwelijk)\n0800 111 0 111, 0800 111 0 222, telefonseelsorge.de
+line	Nummer gegen Kummer (voor jongeren, maandag tot en met zaterdag van 14.00 tot 20.00 uur)\n116 111
+line	Telefonseelsorge Österreich (dag en nacht, gratis, vertrouwelijk)\n142, telefonseelsorge.at
+line	Die Dargebotene Hand (dag en nacht, vertrouwelijk)\n143, 143.ch
+line	krisenchat (24/7 chat, jongeren)\nkrisenchat.de
+line	Find a Helpline (wereldwijd overzicht)\nfindahelpline.com
+line	Hulplijn voor emotionele steun (in meerdere Europese landen)\n116 123
+line	988 Suicide & Crisis Lifeline\n988
+line	Crisis Text Line\nText HOME to 741741
+line	CVV, Centro de Valorização da Vida (Brazilië, telefonisch dag en nacht, gratis, vertrouwelijk)\n188, cvv.org.br/chat
+line	SAMU, medische spoedhulp (Brazilië)\n192
+line	SNS 24, psychologische hulp (Portugal, dag en nacht, keuze 4)\n808 24 24 24
+line	SOS Voz Amiga (Portugal, dagelijks van 15.30 tot 0.30 uur)\n213 544 545, sosvozamiga.org
+line	113 Zelfmoordpreventie (Nederland, dag en nacht, gratis, anoniem, ook via chat)\n113, 0800-0113, 113.nl
+line	Zelfmoordlijn 1813 (België, dag en nacht, gratis, anoniem)\n1813, zelfmoord1813.be
+line	Zelfmoordpreventielijn 109 (Zuid-Korea, dag en nacht, gratis)\n109
+line	3114, nationaal nummer voor zelfmoordpreventie (Frankrijk, dag en nacht, gratis)\n3114, 3114.fr
+line	Telefono Amico Italia (Italië, dag en nacht)\n02 2327 2327, telefonoamico.it
+line	Hulplijn voor volwassenen in emotionele crisis 116 123 (Polen, dag en nacht, gratis, anoniem)\n116 123
+line	Hulplijn voor kinderen en jongeren 116 111 (Polen, dag en nacht, gratis, anoniem)\n116 111, 116111.pl
+line	Nationale hulplijn voor psychologische hulp 12356 (vasteland van China, ten minste 18 uur per dag, tijden per provincie)\n12356
+reason	Daglimiet bereikt. Het budget wordt om middernacht in jouw tijdzone vernieuwd.
+reason	De provider begrenst tijdelijk het aantal verzoeken; probeer het over ~5 min opnieuw.
+reason	De Coach kan op dit moment geen provider voor Inzichten bereiken. Probeer het zo opnieuw.
+reason	Geen internetverbinding. Probeer het opnieuw zodra je weer online bent.
+reason	De verbinding met je AI-provider is verlopen. Maak in Instellingen opnieuw verbinding om de Coach te blijven gebruiken.
+reason	De Coach leest je vastgelegde gezondheidsgegevens en beantwoordt vragen daarover. Daarvoor heeft HealthLog een AI-provider nodig. Koppel je eigen sleutel of een lokaal model.
+reason	Het model heeft alleen nagedacht en geen antwoord geschreven. Probeer het opnieuw of kies een ander model in de AI-instellingen.
+reason	De AI-aanbieder antwoordde niet op tijd, dus de Coach heeft geen antwoord. Een traag lokaal model heeft misschien een langere antwoordtijd nodig in de AI-instellingen; een taak die aan één aanbieder is gebonden, probeert geen andere.
+reason	De AI-aanbieder was niet bereikbaar, dus de Coach heeft geen antwoord. Controleer of hij draait en bereikbaar is; een taak die aan één aanbieder is gebonden, probeert geen andere.
+reason	De AI-aanbieder antwoordde zonder inhoud, dus de Coach heeft geen antwoord. Probeer het opnieuw of kies een ander model in de AI-instellingen.
+reason	De Coach heeft je toestemming voor AI nodig voordat hij kan antwoorden. Je kunt die geven bij Instellingen, AI.
+reason	De Coach is niet beschikbaar in een dossier dat iemand met je heeft gedeeld.
+reason	De Coach kon zijn instellingen zojuist niet controleren. Probeer het zo meteen opnieuw.
+reason	AI is uitgeschakeld op deze server, dus de Coach kan niet antwoorden.
+reason	De Coach is uitgeschakeld. Je kunt hem weer inschakelen bij Instellingen, “X”.
+offer	Als het nu even niet goed met je gaat, kun je hier iemand bereiken:\n\n113 Zelfmoordpreventie (Nederland, dag en nacht, gratis, anoniem, ook via chat)\n113, 0800-0113, 113.nl\n\nZelfmoordlijn 1813 (België, dag en nacht, gratis, anoniem)\n1813, zelfmoord1813.be\n\nFind a Helpline (wereldwijd overzicht)\nfindahelpline.com\n\nBen je in direct gevaar? Bel dan nu 112.
+offer	Als je het nu moeilijk hebt, kun je hier iemand bereiken:\n\n113 Zelfmoordpreventie (Nederland, dag en nacht, gratis, anoniem, ook via chat)\n113, 0800-0113, 113.nl\n\nZelfmoordlijn 1813 (België, dag en nacht, gratis, anoniem)\n1813, zelfmoord1813.be\n\nFind a Helpline (wereldwijd overzicht)\nfindahelpline.com\n\nBen je in direct gevaar? Bel dan nu 112.
+reason	De Coach is uitgeschakeld. Je kunt hem weer inschakelen bij Instellingen, AI.
+reason	De Coach is uitgeschakeld. Je kunt hem weer inschakelen bij Instellingen, Coach.

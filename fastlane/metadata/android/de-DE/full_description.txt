@@ -1,0 +1,27 @@
+HealthLog ist ein Gesundheitstagebuch, das du selbst betreibst. Das hier ist die Android-App dazu: deine Werte, Medikamente, Laborbefunde und Dokumente auf dem Handy, gespeichert auf deinem eigenen Server.
+
+Du brauchst einen eigenen HealthLog-Server, den dein Handy über HTTPS erreicht. HealthLog ist privat kostenlos, alles Weitere steht auf healthlog.dev. Wenn du dich erst umsehen willst, gib als Server demo.healthlog.dev ein und melde dich als demo mit dem Passwort demo123demo123 an. Dort siehst du erfundene Daten, Änderungen werden nicht gespeichert.
+
+Dein Tag auf einen Blick
+Die Startseite zeigt deine Scores, was heute ansteht und die Werte, die du ausgewählt hast, mit dem Verlauf der letzten sieben Tage. Tippst du auf einen Score, siehst du, was hineingeflossen ist.
+
+Medikamente
+Lege tägliche, wöchentliche oder andere Abstände fest, oder Medikamente bei Bedarf. Die App erinnert dich pünktlich, und du kannst eine Dosis direkt in der Benachrichtigung als genommen oder ausgelassen eintragen. Du siehst, wie regelmäßig du etwas nimmst und wann der Vorrat knapp wird.
+
+Health Connect
+Wenn du möchtest, liest die App die von dir ausgewählten Daten aus Health Connect und schickt sie an deinen Server, auch im Hintergrund. Zyklus und Sexualität sind eine eigene Gruppe und bleiben aus, bis du sie einschaltest. Die App liest nur und schreibt nie in Health Connect. Dafür braucht dein Server HealthLog 1.51 oder neuer.
+
+Deine Akte
+Laborwerte, Arztbesuche, Erkrankungen, Impfungen, Allergien, Stimmung, Zyklus, Trainings und Dokumente liegen an einem Ort. Für einen Termin wählst du aus, was du teilst: einen Link, den du widerrufen kannst, einen PDF-Bericht oder einen Export.
+
+Coach, wenn du einen willst
+Der KI-Coach ist aus, bis du ihn einschaltest. Er nutzt den Anbieter, der auf deinem Server eingerichtet ist.
+
+Nur dein Server
+Die App spricht mit dem Server, mit dem du sie verbunden hast. Es gibt keine Werbung und keine Analyse, und der Entwickler bekommt von der App nichts. Einnahmen, Messwerte, Stimmung, Laborwerte und Symptome, die du ohne Netz einträgst, warten verschlüsselt auf deinem Handy, bis der Server wieder erreichbar ist. Der Quellcode liegt auf GitHub, der Weg dorthin führt über github.com/MBombeck/HealthLog.
+
+Das ist eine frühe Fassung. Wenn etwas nicht stimmt oder fehlt, schreib uns auf GitHub oder per E-Mail.
+
+HealthLog ist kein Medizinprodukt und dient nicht dazu, Krankheiten zu diagnostizieren, zu behandeln, zu heilen oder ihnen vorzubeugen. Hol dir bei gesundheitlichen Fragen bitte ärztlichen Rat.
+
+Läuft ab Android 9. Für die Übertragung aus Health Connect brauchst du unter Android 9 bis 13 zusätzlich die App Health Connect. Health Connect ist eine Marke von Google LLC. Dieses Projekt ist von Google unabhängig.

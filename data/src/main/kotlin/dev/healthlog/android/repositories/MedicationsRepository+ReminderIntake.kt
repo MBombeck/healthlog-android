@@ -234,7 +234,7 @@ suspend fun MedicationsRepository.reconcileOwnDoseNotes(owner: String?) {
         tryOrNull { OutboxQueue.Payloads.decode<OutboxQueue.Payloads.ReminderIntake>(op.payload).entry }
             ?.let { noteOwnDose(it, answered = IntakeAnsweredSlot.Unstated, writeKey = op.idempotencyKey, awaitsUpload = true) }
         tryOrNull { OutboxQueue.Payloads.decode<OutboxQueue.Payloads.LogMedicationIntake>(op.payload) }
-            ?.let { noteOwnWrite(it.medicationId, it.body.namedSlot, it.body.takenAt, it.body.skipped, op.idempotencyKey, awaitsUpload = true) }
+            ?.let { noteOwnWrite(it.medicationId, it.body.namedSlot ?: it.likelySlot, it.body.takenAt, it.body.skipped, op.idempotencyKey, awaitsUpload = true) }
     }
     val keys = waiting.map { it.idempotencyKey }.toSet()
     val without = ownDoseLedger.notes().filter { it.isAwaitingUpload && it.writeKey !in keys }.mapNotNull { it.writeKey }
@@ -272,10 +272,11 @@ suspend fun MedicationsRepository.replayReminderIntake(
     idempotencyKey: String,
     /** See [lookAfterTheWait]. */
     looksFirst: Boolean = false,
+    resent: ResentDose? = null,
 ) {
     try {
         val slot = entry.forceSlotInstant ?: entry.scheduledFor
-        if (looksFirst && lookAfterTheWait(entry.medicationId, slot, entry.takenAt, entry.skipped, writeKey = idempotencyKey) != null) {
+        if (looksFirst && lookAfterTheWait(entry.medicationId, slot, entry.takenAt, entry.skipped, writeKey = idempotencyKey, resent) != null) {
             return noteOwnDose(entry, answered = IntakeAnsweredSlot.Unstated, writeKey = idempotencyKey, awaitsUpload = false)
         }
         val receipt = postBulkIntakeInternal(listOf(entry), IdempotencyKey(idempotencyKey))
@@ -388,15 +389,21 @@ internal suspend fun MedicationsRepository.refuseStraySkip(medicationId: String,
 }
 
 /**
- * What the person is told when the server found a dose. For a skip it may be
- * another one than the one that was tapped, see [refuseStraySkip]: that one is
- * open as before and must not pass for taken.
+ * What the person is told when the server found a dose. It may be another one
+ * than the one that was tapped: that one is open as before and must not pass for
+ * taken. For a skip see [refuseStraySkip]. A server before 1.51 files the take
+ * of a plan every two to five days on the dose before, finds that one taken and
+ * stores nothing. Less than a day apart it is the same dose: a server files one
+ * taken early at the time it was taken.
  */
 internal fun MedicationAlreadyTaken.about(named: Instant?, skipped: Boolean): Exception {
     val found = (slot as? IntakeAnsweredSlot.Slot)?.instant
-    val isAnother = skipped && named != null && found != null && abs(found.timeIntervalSince(named)) >= 60
+    val isAnother = named != null && found != null && abs(found.timeIntervalSince(named)) >= if (skipped) 60.0 else anotherDay
     return if (isAnother) IntakeWriteRefusal.onAnotherDose else this
 }
+
+/** Seconds. The day the clocks go forward has an hour less. */
+internal const val anotherDay = 23.0 * 60 * 60
 
 private suspend fun MedicationsRepository.postBulkIntakeInternal(
     entries: List<MedicationsRepository.BulkIntakeEntry>,

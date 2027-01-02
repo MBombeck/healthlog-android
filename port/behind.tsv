@@ -6,23 +6,15 @@ HealthLog/App/ForegroundPassPlan+WorkOwner.swift	0db0b900a8cd9d67	-	no row in ma
 HealthLog/App/ForegroundPassPlan.swift	facd40551be44ea7	70ecff776dbb5862	changed since iOS 1.8.0, reference is iOS 1.8.0 (adapter)
 HealthLog/App/RootLaunchSequence.swift	f1a278aa0a490cda	-	no row in map.tsv
 HealthLog/App/RootView.swift	52ec4fbee96877df	af13f2e6f4e3db33	changed since iOS 1.8.0, reference is iOS 1.8.0 (adapter)
-HealthLog/Components/HealthKitConnectBanner.swift	589b6fd5394f2135	e1bd32d981d5b06f	changed since iOS 1.7.3, reference is iOS 1.8.0 (adapter)
 HealthLog/DesignSystem/CriticalAlarmFailureBanner.swift	751ee2c1b8db4739	edbcf5e21daec41d	changed since iOS 1.8.0, reference is iOS 1.8.0 (ported)
 HealthLog/DesignSystem/HLAnnouncement.swift	bb9f64aac0c72bd8	e2fa5ac4d8f924aa	ported without HLAnnouncement, post; transfer them, write '// omitted: name: reason', or '// inlined: name: where' for a name whose body is here
-HealthLog/DesignSystem/HLBuildingBlockGallery+Actions.swift	eb9e5f62123c2f6a	bf64ec45fe3a9cc4	changed since iOS 1.8.0, reference is iOS 1.8.0 (ported)
-HealthLog/DesignSystem/HLChartAxis.swift	7552e8fa94604447	6865b1a8754d1980	changed since iOS 1.8.0, reference is iOS 1.8.0 (ported)
 HealthLog/DesignSystem/HLComplianceBar.swift	35059c6b30a70fcb	3380663483c32cbc	changed since iOS 1.8.0, reference is iOS 1.8.0 (ported)
 HealthLog/DesignSystem/HLDiscardGuard.swift	4ab7eab126704b91	fef881c0f1756da3	changed since iOS 1.8.0, reference is iOS 1.8.0 (ported)
 HealthLog/DesignSystem/HLErrorBanner.swift	4ad01644d260fc3a	c5c03c0a4fa4fc62	changed since iOS 1.8.0, reference is iOS 1.8.0 (ported)
 HealthLog/DesignSystem/HLFormErrorText.swift	72ea654754a9d02f	6a4a2414a396d2cd	changed since iOS 1.8.0, reference is iOS 1.8.0 (ported)
 HealthLog/DesignSystem/HLNumberField.swift	0594942bc23d6c6a	b7da05b2f9539a21	changed since iOS 1.8.0, reference is iOS 1.8.0 (ported)
-HealthLog/DesignSystem/HLRing.swift	34838c4f0822b2c2	93857fd76bbc5161	changed since iOS 1.8.0, reference is iOS 1.8.0 (ported)
-HealthLog/DesignSystem/HLRowGlyph.swift	22a117bd91553294	5e6f276e012cf067	changed since iOS 1.8.0, reference is iOS 1.8.0 (ported)
-HealthLog/DesignSystem/HLScoreRing.swift	a914212497139b3a	b4bcd64a4c8ce9f0	changed since iOS 1.8.0, reference is iOS 1.8.0 (ported)
 HealthLog/DesignSystem/HLSeriesPointCallout.swift	d249cd48d3a371ad	7298a04fbe52faf6	changed since iOS 1.8.0, reference is iOS 1.8.0 (ported)
 HealthLog/DesignSystem/HLSheet.swift	26c208f8ebcb7661	ab6c56c96ff68413	changed since iOS 1.8.0, reference is iOS 1.8.0 (ported)
-HealthLog/DesignSystem/HLSheetScaffold.swift	bda9433a9a06ebcf	bfc2ee53ca72dec3	changed since iOS 1.8.0, reference is iOS 1.8.0 (ported)
-HealthLog/DesignSystem/HLTabHeaderActions.swift	9ec12b919b6421b0	1f9953b683adf997	changed since iOS 1.8.0, reference is iOS 1.8.0 (ported)
 HealthLog/DesignSystem/HLTileActionButton.swift	ba64fe38022d81fc	60de541e28631311	changed since iOS 1.8.0, reference is iOS 1.8.0 (ported)
 HealthLog/DesignSystem/ReachabilityBanner.swift	a464570b28c65b0c	9a597a56275eda46	changed since iOS 1.8.0, reference is iOS 1.8.0 (ported)
 HealthLog/DesignSystem/Tokens.swift	ffc7f25961ea027d	675cd47917afd548	changed since iOS 1.8.0, reference is iOS 1.8.0 (ported)
@@ -36,7 +28,6 @@ HealthLog/Models/Documents/DocumentFactDTO.swift	2252bf5df445300a	023ab32a301d7c
 HealthLog/Models/Documents/DocumentRouteAccess.swift	efd5a0619866e880	8356035d080d36c0	changed since iOS 1.8.0, reference is iOS 1.8.0 (ported)
 HealthLog/Models/Encounter+ReportWindow.swift	dd84753dac3accda	c8dc29af7ad17582	changed since iOS 1.8.0, reference is iOS 1.8.0 (ported)
 HealthLog/Models/Encounter.swift	7a92110c96a2912d	83191cac9d67f7a2	changed since iOS 1.8.0, reference is iOS 1.8.0 (ported)
-HealthLog/Models/Glp1Details.swift	3aa3774036f3913f	f049640682263933	changed since iOS 1.8.0, reference is iOS 1.8.0 (ported)
 HealthLog/Models/Glp1Plateau.swift	d434cd822cb68e80	c93fe64f7d508fdb	changed since iOS 1.8.0, reference is iOS 1.8.0 (ported)
 HealthLog/Models/HealthRecordExportRequest.swift	11c55efa5e15e08e	36c7106518ec3c1c	changed since iOS 1.8.0, reference is iOS 1.8.0 (ported)
 HealthLog/Models/ManualSyncResult.swift	7df3638aacc00ede	f3b4be47ccaea7b9	changed since iOS 1.8.0, reference is iOS 1.8.0 (ported)
@@ -44,7 +35,6 @@ HealthLog/Models/MeasurementDTO+ListPage.swift	8c7da64295bf54f0	5ef60a1921f27f4d
 HealthLog/Models/MeasurementDTO+Patch.swift	15a3453bcee6d88c	0e402f980833bfa4	changed since iOS 1.8.0, reference is iOS 1.8.0 (ported)
 HealthLog/Models/MeasurementReminderRow.swift	7b966a0c69961e7e	1773116c4a898ec5	changed since iOS 1.8.0, reference is iOS 1.8.0 (ported)
 HealthLog/Models/Medication+Ingredients.swift	5d1279171a8a6bd0	00152c15ab1a9115	changed since iOS 1.8.0, reference is iOS 1.8.0 (ported)
-HealthLog/Models/MedicationIntake.swift	8577b7bfca6bc126	1d88f5e61fd553a0	ported without withoutVersion; transfer them, write '// omitted: name: reason', or '// inlined: name: where' for a name whose body is here
 HealthLog/Models/MedicationPlanHistory.swift	f3e2978dc311eb94	28d4128154c62295	changed since iOS 1.8.0, reference is iOS 1.8.0 (ported)
 HealthLog/Models/MedicationSideEffectDTO.swift	b0dee953bfede364	afe3a15169d12ce5	changed since iOS 1.8.0, reference is iOS 1.8.0 (ported)
 HealthLog/Models/MetricKindDescriptor+ShortTitle.swift	558be7b293d1ed7c	90429526eb26976f	changed since iOS 1.8.0, reference is iOS 1.8.0 (ported)
@@ -62,18 +52,14 @@ HealthLog/Repositories/BloodPressureWeekRepository.swift	6c346e3655e4bb32	7fb1cf
 HealthLog/Repositories/DerivedMetricsRepository.swift	72f756ccb8fcccf5	d3d621f2343bb6a8	changed since iOS 1.8.0, reference is iOS 1.8.0 (ported)
 HealthLog/Repositories/FamilyHistoryRepository.swift	5ca87e0c869d546a	1fd9ba80333c9a04	changed since iOS 1.8.0, reference is iOS 1.8.0 (ported)
 HealthLog/Repositories/IntegrationOverviewRepository.swift	a8864f5bd389b073	1b12024879aca974	changed since iOS 1.8.0, reference is iOS 1.8.0 (ported)
-HealthLog/Repositories/LabsRepository.swift	d34088b0850c573e	66e3bdb29ab00d6e	changed since iOS 1.8.0, reference is iOS 1.8.0 (ported)
 HealthLog/Repositories/MeasurementReminderRepository.swift	7b1d094704f6504f	c5f705638fe9b05e	changed since iOS 1.8.0, reference is iOS 1.8.0 (ported)
 HealthLog/Repositories/MeasurementsRepository+BloodPressure.swift	042765558a56df6f	e3b42a7cc7b9d402	changed since iOS 1.8.0, reference is iOS 1.8.0 (ported)
 HealthLog/Repositories/MeasurementsRepository+Changes.swift	5b85af673ede1ce5	-	no row in map.tsv
 HealthLog/Repositories/MeasurementsRepository+Stored.swift	726d16538df14d3b	da0a510c148cd259	changed since iOS 1.8.0, reference is iOS 1.8.0 (ported)
 HealthLog/Repositories/MeasurementsRepository.swift	dfaecc525e32a217	e21547692ce0357c	changed since iOS 1.8.0, reference is iOS 1.8.0 (ported)
 HealthLog/Repositories/MedicationTherapyLogRepository.swift	22b71df184324b30	36a60bccc58a8fa5	changed since iOS 1.8.0, reference is iOS 1.8.0 (ported)
-HealthLog/Repositories/MedicationsRepository+TakeBack.swift	4606150ff618651c	4d8bdc40250fa59f	ported without serverKeepsStatusKeys, /api/medications/; transfer them, write '// omitted: name: reason', or '// inlined: name: where' for a name whose body is here
 HealthLog/Repositories/MovementRepository.swift	3de9940abb357232	d9d9be8f66be3372	changed since iOS 1.8.0, reference is iOS 1.8.0 (ported)
 HealthLog/Repositories/OutboxQueue+PendingEntity.swift	ab97c7403428bc61	4a8ac46b5df1a2fb	ported without enqueueBehindCreate, landedEntity; transfer them, write '// omitted: name: reason', or '// inlined: name: where' for a name whose body is here
-HealthLog/Repositories/OutboxQueue.swift	d2d851df58ac3a3c	074d0d84db276f6e	ported without LandedEntity, peerID, slotAt; transfer them, write '// omitted: name: reason', or '// inlined: name: where' for a name whose body is here
-HealthLog/Repositories/OutboxReplayService.swift	95cf37ed4a719c4b	8d281d6ab4739497	ported without dosesSettledSlot; transfer them, write '// omitted: name: reason', or '// inlined: name: where' for a name whose body is here
 HealthLog/Repositories/TimelineRepository.swift	2b33d2931289af8e	b898c9118e475e94	changed since iOS 1.8.0, reference is iOS 1.8.0 (ported)
 HealthLog/Repositories/TreatmentSeriesRepository.swift	a26cd4957edc0748	54ee393c6dd86640	changed since iOS 1.8.0, reference is iOS 1.8.0 (ported)
 HealthLog/Repositories/VisitsRepository.swift	bec25f224e70a35b	92bc5100d833b465	changed since iOS 1.8.0, reference is iOS 1.8.0 (ported)
@@ -120,11 +106,9 @@ HealthLog/Screens/Medications/ActiveMedicationsSection+AdHocResolution.swift	387
 HealthLog/Screens/Medications/CadencePicker.swift	11f6a141145a130c	d30082c530c2039e	changed since iOS 1.7.3, reference is iOS 1.8.0 (ported)
 HealthLog/Screens/Medications/ComplianceStatusMark.swift	9b86ea2ac01bd44e	14b9a5d23d8eb8c1	changed since iOS 1.7.3, reference is iOS 1.8.0 (ported)
 HealthLog/Screens/Medications/IntakeHistoryRow.swift	677f9dcb7ca159fb	9274a2a96b93f660	ported without dose; transfer them, write '// omitted: name: reason', or '// inlined: name: where' for a name whose body is here
-HealthLog/Screens/Medications/LedgerHistorySection.swift	92e3e635eb3f6ec8	9af82f50e6a1da96	changed since iOS 1.7.3, reference is iOS 1.8.0 (ported)
 HealthLog/Screens/Medications/MedicationCadenceLogic.swift	0341849338592f10	a12645cf819097d2	changed since iOS 1.7.3, reference is iOS 1.8.0 (ported)
 HealthLog/Screens/Medications/MedicationCourseEditPage.swift	bc5b0b583d5b13f5	38188aebc6c4c2d5	changed since iOS 1.8.0, reference is iOS 1.8.0 (ported)
 HealthLog/Screens/Medications/MedicationCoursesSection.swift	e4032a1949ee045d	961d53d64e89ff8d	changed since iOS 1.7.3, reference is iOS 1.8.0 (ported)
-HealthLog/Screens/Medications/MedicationDetailScreen+Sections.swift	4cbe13e5020fda01	80d5bb475ed193df	ported without nextDose; transfer them, write '// omitted: name: reason', or '// inlined: name: where' for a name whose body is here
 HealthLog/Screens/Medications/MedicationDetailSections.swift	f1fa6bea6ce6117f	fe6f3f438eea941b	changed since iOS 1.7.3, reference is iOS 1.8.0 (ported)
 HealthLog/Screens/Medications/MedicationLifecycleAction.swift	07055ee415eb25f1	815baa74e907a6c4	changed since iOS 1.8.0, reference is iOS 1.8.0 (ported)
 HealthLog/Screens/Medications/MedicationQuickMarkButton.swift	4111e219256832e1	1048f6744033774b	ported without hlAnnounces; transfer them, write '// omitted: name: reason', or '// inlined: name: where' for a name whose body is here
@@ -133,9 +117,7 @@ HealthLog/Screens/Medications/MedicationScheduleRows.swift	2e9db58a1629d547	021c
 HealthLog/Screens/Medications/MedicationScheduleSection.swift	e10ccfa1d4bd07d5	54e8e1ca2566062c	changed since iOS 1.7.3, reference is iOS 1.8.0 (ported)
 HealthLog/Screens/Medications/MedicationsLayoutCustomizeSheet.swift	79074aea27cdea0e	9115788f622a4495	changed since iOS 1.7.3, reference is iOS 1.8.0 (ported)
 HealthLog/Screens/Medications/MedicationsScreen+EmptyStates.swift	659c08015b1877b4	a67b93437b070bc9	changed since iOS 1.7.3, reference is iOS 1.8.0 (ported)
-HealthLog/Screens/Medications/MedicationsScreen.swift	93e5ec15ac4f7b5f	9b95d5dc7b697e23	changed since iOS 1.7.3, reference is iOS 1.8.0 (ported)
 HealthLog/Screens/Notifications/NotificationDiagnosticsScreen.swift	87e4b7866712bcb3	3ccde3a7ad601012	changed since iOS 1.7.3, reference is iOS 1.8.0 (adapter)
-HealthLog/Screens/Notifications/NotificationsScreen+Cards.swift	cf41c939c45abba8	a925d0ec2e9e8b3a	changed since iOS 1.7.3, reference is iOS 1.8.0 (ported)
 HealthLog/Screens/Notifications/NotificationsScreen.swift	11051de58d21c89c	381a1464c36045a7	changed since iOS 1.7.3, reference is iOS 1.8.0 (ported)
 HealthLog/Screens/PersonalSettings/EditProfileFormValidator.swift	b3d57a9a814f28f6	30299599897e1a59	changed since iOS 1.8.0, reference is iOS 1.8.0 (ported)
 HealthLog/Screens/PersonalSettings/EditProfileScreen+InsuranceNumber.swift	0f94050d23a2aab5	087d43c23dc4ead8	changed since iOS 1.8.0, reference is iOS 1.8.0 (ported)
@@ -163,7 +145,6 @@ HealthLog/Screens/Settings/Sub/ServerAccessHeadersEditor.swift	5ef71495a76436e3	
 HealthLog/Screens/Settings/Sub/ServerAccessHeadersScreen.swift	24852d5f430d7b3f	453ec8175df2bf9b	changed since iOS 1.8.0, reference is iOS 1.8.0 (ported)
 HealthLog/Screens/Settings/Sub/SettingsAIScreen.swift	94ed9311182058df	555f59a25e564c73	changed since iOS 1.7.3, reference is iOS 1.8.0 (ported)
 HealthLog/Screens/Settings/Sub/SettingsAboutScreen.swift	fd36024ce53fb8e5	735bfe818a5132a7	changed since iOS 1.7.3, reference is iOS 1.8.0 (ported)
-HealthLog/Screens/Settings/Sub/SettingsAccountScreen.swift	9ad63f785094f658	e2ff3898b5ae370b	changed since iOS 1.7.3, reference is iOS 1.8.0 (ported)
 HealthLog/Screens/Settings/Sub/SettingsAdvancedScreen.swift	83b77b75cb46b193	847826323e02c201	changed since iOS 1.7.3, reference is iOS 1.8.0 (ported)
 HealthLog/Screens/Settings/Sub/SettingsAnamnesisScreen.swift	5ee56198f5b3967d	7995617b082a701b	changed since iOS 1.7.3, reference is iOS 1.8.0 (ported)
 HealthLog/Screens/Settings/Sub/SettingsApiTokensScreen.swift	77d026f7b54d4db3	2fed2b42b9bacd28	changed since iOS 1.7.3, reference is iOS 1.8.0 (ported)
@@ -178,9 +159,7 @@ HealthLog/Screens/Settings/Sub/SourcePriorityEditorScreen.swift	444b68a87d49f773
 HealthLog/Screens/Settings/TwoFactorManagementScreen.swift	e36b0cd612987ea7	79612e76195dbeb8	changed since iOS 1.8.0, reference is iOS 1.8.0 (ported)
 HealthLog/Screens/Settings/WhoopIntegrationScreen.swift	bf2c2af04d3c27d5	3953d63e4e7923e5	changed since iOS 1.7.3, reference is iOS 1.8.0 (ported)
 HealthLog/Screens/Shared/HistoryLineChart.swift	4abe8fc5f677752a	14fd4b8ed152de68	changed since iOS 1.7.3, reference is iOS 1.8.0 (ported)
-HealthLog/Services/AI/CoachConversationStore+Helpers.swift	a123af56c1d95d72	25c61c0dbd16e30b	changed since iOS 1.8.0, reference is iOS 1.8.0 (ported)
 HealthLog/Services/AI/CoachConversationStore+Reasoning.swift	dd0af758b9d55af9	b7b6884606c4cc33	changed since iOS 1.8.0, reference is iOS 1.8.0 (ported)
-HealthLog/Services/AI/CrisisGateNotice.swift	adc51b1cc4be2dff	a427ad6887080a68	changed since iOS 1.8.0, reference is iOS 1.8.0 (ported)
 HealthLog/Services/AI/MDRSafetyFilter+Clauses.swift	598031ee958c1a36	93fb18b9e9fcb511	ported without fold; transfer them, write '// omitted: name: reason', or '// inlined: name: where' for a name whose body is here
 HealthLog/Services/AI/MDRSafetyFilter+Dutch.swift	3fd4d0aea9a5c607	42a4f0ef12b6bee6	changed since iOS 1.8.0, reference is iOS 1.8.0 (ported)
 HealthLog/Services/AI/MDRSafetyFilter+Exemptions.swift	6aa078c727c931b8	535428a7fccaa733	changed since iOS 1.8.0, reference is iOS 1.8.0 (ported)
@@ -232,7 +211,6 @@ HealthLog/Stores/MedicationDetailStore+IntakeMutations.swift	32a953c16f3358b6	44
 HealthLog/Stores/MedicationsStore+EditedDose.swift	0a9cf46fd2f6e88d	19f86774fad58adb	ported without settleOwnDose; transfer them, write '// omitted: name: reason', or '// inlined: name: where' for a name whose body is here
 HealthLog/Stores/MedicationsStore+LateSkip.swift	8c136252317cd7d4	8893545c7d94fe5c	ported without recordBySlot; transfer them, write '// omitted: name: reason', or '// inlined: name: where' for a name whose body is here
 HealthLog/Stores/MedicationsStore+LocalPlanning.swift	84048baff8954099	c9d48a25e860aff6	ported without hasListForChange, hasMedicationList, knowsDoses, mayReplacePlans, tellHeldChange; transfer them, write '// omitted: name: reason', or '// inlined: name: where' for a name whose body is here
-HealthLog/Stores/MedicationsStore+RealIntakeMark.swift	a0b2567aa38634ff	bf96034347f105c4	ported without completedForUndo; transfer them, write '// omitted: name: reason', or '// inlined: name: where' for a name whose body is here
 HealthLog/Stores/ModuleGate.swift	a09a4dda874a20c2	8d66c52eaade9bd0	changed since iOS 1.8.0, reference is iOS 1.8.0 (ported)
 HealthLog/Stores/MoreRoute.swift	71d128fa2c5b3c9e	2c8fa6f1c96ebdcf	changed since iOS 1.8.0, reference is iOS 1.8.0 (ported)
 HealthLog/Stores/ReportSelectionStore.swift	047bac66ba6b14dc	435d66292d747189	changed since iOS 1.8.0, reference is iOS 1.8.0 (ported)

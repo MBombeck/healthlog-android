@@ -8,30 +8,43 @@ import dev.healthlog.android.cache.SWRCache
 import dev.healthlog.android.cache.SWRCoordinator
 import dev.healthlog.android.context
 import dev.healthlog.android.designsystem.IcuFormats
+import dev.healthlog.android.models.DailyPriorityItem
 import dev.healthlog.android.models.DoseAlarmPlan
 import dev.healthlog.android.models.IntakeFormWrite
 import dev.healthlog.android.models.IntakeSlotAttribution
 import dev.healthlog.android.models.IntakeStatus
+import dev.healthlog.android.models.MedicationDoseHistoryEnvelope
+import dev.healthlog.android.models.MedicationDoseText
 import dev.healthlog.android.models.MedicationIntake
+import dev.healthlog.android.models.PaginatedIntakeEvent
+import dev.healthlog.android.models.RecordedNumber
+import dev.healthlog.android.models.entryText
+import dev.healthlog.android.repositories.IntakeAnsweredSlot
 import dev.healthlog.android.repositories.IntakeUndoPrecondition
 import dev.healthlog.android.repositories.IntakeWriteRefusal
 import dev.healthlog.android.repositories.MedicationAlreadyTaken
 import dev.healthlog.android.repositories.MedicationsRepository
 import dev.healthlog.android.repositories.OutboxDiscardNotice
+import dev.healthlog.android.repositories.OutboxHoldReason
 import dev.healthlog.android.repositories.OutboxKind
 import dev.healthlog.android.repositories.OutboxQueue
 import dev.healthlog.android.repositories.OutboxReplayService
 import dev.healthlog.android.repositories.SeenIntake
+import dev.healthlog.android.repositories.about
 import dev.healthlog.android.repositories.attachDiscardSink
+import dev.healthlog.android.repositories.discardUnsent
 import dev.healthlog.android.repositories.intakeMark
 import dev.healthlog.android.repositories.logIntakeReturningSlot
 import dev.healthlog.android.repositories.reconcileOwnDoseNotes
 import dev.healthlog.android.repositories.recordFromReminder
 import dev.healthlog.android.repositories.recordFromReminderReturningReceipt
+import dev.healthlog.android.repositories.resendUnsent
 import dev.healthlog.android.repositories.runOnce
 import dev.healthlog.android.repositories.setAlreadyTakenNotifier
 import dev.healthlog.android.repositories.setDosesSettledNotifier
+import dev.healthlog.android.repositories.unsentEntries
 import dev.healthlog.android.screens.medications.ActiveMedicationsSection
+import dev.healthlog.android.screens.medications.MedicationInventorySection
 import dev.healthlog.android.services.IdempotencyKey
 import dev.healthlog.android.services.MedicationReminderCompletion
 import dev.healthlog.android.services.ReachabilityProviding
@@ -43,8 +56,10 @@ import dev.healthlog.android.util.HLClock
 import dev.healthlog.android.util.HLError
 import dev.healthlog.android.util.InMemoryUserDefaults
 import dev.healthlog.android.util.KnownServerVersion
+import dev.healthlog.android.util.LocaleDecimalParser
 import dev.healthlog.android.util.LocaleFormats
 import dev.healthlog.android.util.ProfileTimeZoneBox
+import dev.healthlog.android.util.hlJson
 import dev.healthlog.android.widgetshared.ExternalTakeLog
 import dev.healthlog.android.widgetshared.MedicationCapabilities
 import dev.healthlog.android.widgetshared.ResolvedDose
@@ -53,6 +68,7 @@ import java.io.File
 import java.time.Duration
 import java.time.Instant
 import java.time.ZoneId
+import java.util.Locale
 import java.util.UUID
 import java.util.concurrent.ConcurrentHashMap
 import java.util.concurrent.CountDownLatch
@@ -63,11 +79,14 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.asCoroutineDispatcher
 import kotlinx.coroutines.async
+import kotlinx.coroutines.cancelAndJoin
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.launch
 import kotlinx.coroutines.runBlocking
 import kotlinx.coroutines.test.setMain
 import kotlinx.coroutines.withContext
+import kotlinx.coroutines.withTimeoutOrNull
 import mockwebserver3.RecordedRequest
 import org.junit.After
 import org.junit.Assert.assertEquals
@@ -75,6 +94,7 @@ import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNotEquals
 import org.junit.Assert.assertNotNull
 import org.junit.Assert.assertNull
+import org.junit.Assert.assertSame
 import org.junit.Assert.assertTrue
 import org.junit.Before
 import org.junit.Rule
@@ -177,7 +197,37 @@ class DoseSafetyTest {
         server.requests.clear()
     }
 
+    /** The process ends at this request, before the server has read it or before its answer is back. */
+    private class End(val before: (RecordedRequest) -> Boolean = { false }, val after: (RecordedRequest) -> Boolean = { false }) {
+        val reached = CountDownLatch(1)
+        private val over = CountDownLatch(1)
+
+        /** What the phone has on its disk, asked while the request is on its way. */
+        var onDisk: suspend () -> List<OutboxKind> = { emptyList() }
+
+        /** The request the process ended at, with what lay on the disk by then. */
+        @Volatile
+        var held = ""
+        var stored = emptyList<OutboxKind>()
+        fun hold(request: RecordedRequest): Answer {
+            stored = runBlocking { onDisk() }
+            held = "${request.method} ${request.url.encodedPath}"
+            reached.countDown()
+            over.await()
+            return Answer.lost
+        }
+        fun letGo() = over.countDown()
+    }
+
+    @Volatile
+    private var end: End? = null
+
     private fun answer(request: RecordedRequest): Answer {
+        end?.let { if (it.before(request)) return it.hold(request) }
+        return reply(request).also { _ -> end?.let { if (it.after(request)) return it.hold(request) } }
+    }
+
+    private fun reply(request: RecordedRequest): Answer {
         whenAsked(request)
         if (isDown) return Answer(503)
         instead(request)?.let { return it }
@@ -671,6 +721,57 @@ class DoseSafetyTest {
         assertTrue(other.mark(other.row(morning).id, IntakeStatus.skipped, morning) is WriteOutcome.Failed)
         assertTrue("that skip stands", doses.at(nine)?.skipped == true)
         assertFalse(checkNotNull(doses.at(morning)).holdsAnswer)
+    }
+
+    /**
+     * A plan every three days on a server before 1.51: it finds the dose before, which was taken, and stores nothing.
+     * The entry stays on the phone, and once the server is updated "send again" stores it.
+     */
+    @Test
+    fun `a take the server puts on the dose of an earlier day does not count as taken`() = onMain {
+        for (waits in listOf(false, true)) for ((name, way) in takes) {
+            val what = "$name, waited $waits"
+            begin()
+            val phone = Phone().open()
+            val before = morning.minus(Duration.ofDays(3))
+            val found = """"takenAt":"$before","takenVia":"APP","slotInstant":"$before""""
+            instead = { request ->
+                when {
+                    request.method != "POST" -> null
+                    request.url.encodedPath.endsWith("/bulk") ->
+                        Answer.data("""{"processed":1,"entries":[{"index":0,"status":"alreadyTaken","id":"row-0","syncVersion":1,$found}]}""")
+                    else -> Answer.data("""{"id":"row-0","medicationId":"med-1","scheduledFor":"$before","skipped":false,"syncVersion":1,"alreadyTaken":true,$found}""")
+                }
+            }
+            isDown = waits
+            val told = phone.way(morning)
+            if (waits) {
+                assertNull("$what: it waits", told)
+                isDown = false
+                phone.sendWhatWaits()
+                assertEquals("$what: told", 1, phone.givenUp.size)
+                assertEquals("$what: not as a dose that was taken", 0, phone.told.size)
+            } else {
+                assertEquals("$what: told", IntakeWriteRefusal.onAnotherDoseCode, (told as? HLError.Server)?.code)
+            }
+            if ("reminder" in name) phone.store.load(force = true)
+            assertEquals("$what: shown as open", "pending", phone.shows(morning))
+            assertFalse("$what: no note of it", phone.ledger.contains("med-1", morning))
+            if (!waits) continue
+            val kept = phone.world.outbox.deadLetteredOperations().single()
+            instead = { null }
+            phone.replay.resendUnsent(listOf(kept.id))
+            phone.sendWhatWaits()
+            assertEquals("$what: stored after the update", 1, doses.live.count { it.holdsTake })
+            assertTrue(what, checkNotNull(doses.at(morning)).holdsTake)
+        }
+    }
+
+    /** Early and on the web, on a plan that counts from the last dose: the server files it when it was taken. That is this dose. */
+    @Test
+    fun `a dose taken elsewhere some hours early is the one that was tapped`() {
+        val early = MedicationAlreadyTaken(takenAt = morning, source = "WEB", slot = IntakeAnsweredSlot.Slot(morning))
+        assertSame(early, early.about(named = morning.plusSeconds(400 * 60), skipped = false))
     }
 
     /** The server finds the dose of nine and says that it was taken. That is not said about the one of eight, and an old server would erase it. */
@@ -1311,6 +1412,125 @@ class DoseSafetyTest {
         assertEquals(2, doses.live.size)
     }
 
+    /** The sheet sends each tap, and a queue outlives the process: the server tells two taps from two doses. */
+    @Test
+    fun `two taps without a slot that waited are one dose within a minute, and nothing is left over`() = onMain {
+        for (way in listOf("a card", "the sheet", "a card and the sheet")) for (apart in listOf(0L, 20L, 59L, 60L, 1800L)) for (hours in listOf(0L, 13L)) {
+            val what = "$way, $apart s apart, $hours hours without a connection"
+            now = start
+            begin(slots = emptyList())
+            val phone = Phone().open()
+            suspend fun card() = phone.store.markIntakeQuickUndoable(MedicationIntake.synthesizedPlaceholderID("med-1", now), IntakeStatus.taken, now)
+            suspend fun sheet() = phone.store.logIntakeFree("med-1", takenAt = now, skipped = false)
+            isDown = true
+            if (way == "the sheet") sheet() else card()
+            now = now.plusSeconds(apart)
+            if (way == "a card") card() else sheet()
+            val waiting = phone.waiting().size
+            assertEquals("$what: a card knows its own double tap", if (way == "a card" && apart < 60) 1 else 2, waiting)
+            isDown = false
+            // After a night the phone looks at the history before it sends.
+            now = now.plusSeconds(hours * 3600)
+            phone.sendWhatWaits()
+            assertEquals(what, if (apart < 60) 1 else 2, doses.live.size)
+            assertEquals("$what: nothing waits", emptyList<OutboxKind>(), phone.waiting())
+            assertEquals("$what: nothing failed", emptyList<OutboxDiscardNotice>(), phone.givenUp)
+            assertEquals("$what: told once", waiting - doses.live.size, phone.told.size)
+            phone.settle()
+            if (hours == 0L) assertEquals("$what: the page shows them", doses.live.size, phone.store.todayIntakes.count { it.status == IntakeStatus.taken })
+        }
+    }
+
+    /**
+     * Without a connection the form knows no dose of the day and leaves the slot to the server. That one finds the dose
+     * somebody else took, answers with its time and stores nothing.
+     */
+    @Test
+    fun `a dose the server took for another one waits for the word of the person`() = onMain {
+        val entered = morning.plusSeconds(45 * 60)
+        for (answer in listOf("another one", "the same")) for (hours in listOf(0L, 13L)) {
+            val what = "$answer, $hours hours without a connection"
+            now = entered
+            begin()
+            val phone = Phone().open()
+            doses.takenElsewhere(morning, morning.plusSeconds(120))
+            isDown = true
+            assertEquals(what, WriteOutcome.Queued, phone.store.logIntakeFree("med-1", takenAt = entered, skipped = false))
+            suspend fun quiet(moment: String) = assertEquals("$what: nothing asks for the morning $moment", "taken $entered", phone.shows(morning))
+            quiet("while it waits")
+            now = now.plusSeconds(hours * 3600)
+            isDown = false
+            phone.sendWhatWaits()
+            suspend fun isAsked(moment: String) {
+                assertEquals("$what: a question $moment", listOf(OutboxHoldReason.TakenSince), phone.world.outbox.unsentEntries().map { it.reason })
+                assertEquals("$what: nobody is told it is done", 0, phone.told.size + phone.givenUp.size)
+                assertEquals(what, 1, doses.live.count { it.holdsTake })
+            }
+            isAsked("after the answer")
+            // The file of the notes may be older than the queue.
+            phone.ledger.settleOwnWrite(writeKey = phone.world.outbox.snapshot().single().idempotencyKey, landed = false)
+            phone.repo.reconcileOwnDoseNotes("hermetic-user")
+            assertEquals("$what: after a restart too", listOf(morning to true), phone.ledger.read().filter { it.isAwaitingUpload }.map { it.slotAt to it.wasTaken })
+            phone.sendWhatWaits()
+            isAsked("and it stays one")
+
+            val id = phone.world.outbox.snapshot().single().id
+            if (answer == "the same") {
+                phone.replay.discardUnsent(id)
+            } else {
+                isDown = true
+                phone.replay.resendUnsent(listOf(id), isConfirmed = true)
+                assertEquals("$what: the word is kept without a connection", 1, phone.waiting().size)
+                isDown = false
+                losesAnswers = true
+                phone.sendWhatWaits()
+                losesAnswers = false
+                repeat(2) { phone.sendWhatWaits() }
+            }
+            val times = listOfNotNull(morning.plusSeconds(120), entered.takeIf { answer != "the same" })
+            assertEquals(what, times, doses.live.filter { it.holdsTake }.mapNotNull { it.takenAt }.sorted())
+            assertEquals("$what: nothing waits", emptyList<OutboxKind>(), phone.waiting())
+            assertEquals(what, 0, phone.told.size + phone.givenUp.size)
+        }
+    }
+
+    /** The dose of the morning stood on the page when the second one was entered. */
+    @Test
+    fun `beside a dose of this phone it is another one without a question`() = onMain {
+        val phone = Phone().open()
+        now = morning
+        isDown = true
+        phone.store.markIntakeQuickUndoable(phone.row(morning).id, IntakeStatus.taken, now)
+        val later = morning.plusSeconds(45 * 60)
+        now = later
+        phone.store.logIntakeFree("med-1", takenAt = later, skipped = false)
+        isDown = false
+        phone.sendWhatWaits()
+        assertEquals(listOf(morning, later), doses.live.filter { it.holdsTake }.mapNotNull { it.takenAt }.sorted())
+        assertEquals(emptyList<OutboxKind>(), phone.waiting())
+        assertEquals(0, phone.told.size + phone.givenUp.size)
+    }
+
+    /** 1.50.3 takes the dose of a plan every three days for the one before. Asked about that, "the same one" would drop a real dose. */
+    @Test
+    fun `a dose of days ago is never the same one, and nobody is asked`() = onMain {
+        val phone = Phone().open()
+        val last = now.minus(Duration.ofDays(3))
+        instead = { request ->
+            val body = request.body?.utf8().orEmpty()
+            if (request.method != "POST" || "extraDose" in body) null else {
+                Answer.data("""{"id":"row-0","medicationId":"med-1","scheduledFor":"$last","takenAt":"$last","skipped":false,"alreadyTaken":true,"slotInstant":"$last"}""")
+            }
+        }
+        isDown = true
+        phone.store.logIntakeFree("med-1", takenAt = start, skipped = false)
+        isDown = false
+        phone.sendWhatWaits()
+        assertEquals(listOf(start), doses.live.filter { it.holdsTake }.mapNotNull { it.takenAt })
+        assertEquals(emptyList<OutboxKind>(), phone.waiting())
+        assertEquals(0, phone.told.size + phone.givenUp.size)
+    }
+
     @Test
     fun `an answer that is lost does not make a second dose`() = onMain {
         for ((name, way) in takes) {
@@ -1351,6 +1571,36 @@ class DoseSafetyTest {
         assertEquals("pending", phone.shows(evening))
     }
 
+    /** The server has the last word on which dose a take is, also when it comes hours after the tap. */
+    @Test
+    fun `a dose that waited and is filed as an extra one leaves the planned one open`() = onMain {
+        for (name in listOf("a card", "a reminder")) {
+            now = start
+            begin()
+            val phone = Phone().open()
+            isDown = true
+            assertNull(name, takes.getValue(name)(phone, morning))
+            // What an open page does after an answer in the shade.
+            phone.store.foldResolvedDoseLedger()
+            assertEquals("$name: as long as it waits", "taken $start", phone.shows(morning))
+            isDown = false
+            var asked = 0
+            instead = { request ->
+                if (request.url.encodedPath != "/api/medications/intake/bulk") null else {
+                    asked += 1
+                    doses.takenBeside(start)
+                    Answer.data("""{"processed":1,"entries":[{"index":0,"status":"inserted","id":"${doses.rows.last().id}","syncVersion":0,"slotInstant":null}]}""")
+                }
+            }
+            phone.sendWhatWaits()
+            assertEquals(name, 1, asked)
+            assertEquals("$name: still asked for", "pending", phone.shows(morning))
+            assertEquals("$name: recorded once", listOf(start), doses.live.mapNotNull { it.takenAt })
+            assertEquals("$name: nothing waits", emptyList<OutboxKind>(), phone.waiting())
+            assertEquals("$name: nothing to complain about", 0, phone.told.size + phone.givenUp.size)
+        }
+    }
+
     /** Three hours ahead both routes pin the dose to its slot. A server before 1.51 refuses that on a slot that is skipped or missed. */
     private val pinned = takes.filterKeys { it != "the history" }
 
@@ -1373,6 +1623,99 @@ class DoseSafetyTest {
             // A card shows it by itself. After the form, and for a dose without a row, the page reads the list again.
             if (name != "a card" && name != "a mark without an undo") phone.store.load(force = true)
             assertEquals(what, "taken $now", phone.shows(evening))
+        }
+    }
+
+    /** The form calls a route of its own, and that one refuses the pin where the other says "already taken". It is the same answer. */
+    @Test
+    fun `a dose ahead of its time that somebody took already is told as taken, and nothing stays behind`() = onMain {
+        for (waits in listOf(false, true)) for ((name, way) in pinned) {
+            val what = "$name, waited $waits"
+            begin()
+            val phone = Phone().open()
+            now = evening.minus(Duration.ofHours(3))
+            val earlier = now.minusSeconds(900)
+            doses.takenElsewhere(evening, earlier)
+            isDown = waits
+            val told = phone.way(evening)
+            if (waits) {
+                assertNull("$what: it waits", told)
+                isDown = false
+                phone.sendWhatWaits()
+                assertEquals("$what: told as taken", earlier, phone.told.single().takenAt)
+                assertEquals("$what: not as given up", 0, phone.givenUp.size)
+            } else {
+                assertEquals("$what: told", MedicationAlreadyTaken.errorCode, (told as? HLError.Server)?.code)
+            }
+            assertEquals("$what: nothing is held back", 0, phone.world.outbox.deadLetteredOperations().size)
+            assertEquals("$what: nothing waits", emptyList<OutboxKind>(), phone.waiting())
+            assertEquals("$what: one dose", listOf(earlier), doses.live.mapNotNull { it.takenAt })
+            phone.store.load(force = true)
+            assertEquals("$what: shown", "taken $earlier", phone.shows(evening))
+        }
+    }
+
+    /** The page knows of the skip, as after one tapped here. Up to an hour ahead the dose names its time, further ahead it pins it. */
+    @Test
+    fun `a skip the page shows makes no extra dose of an early one`() = onMain {
+        for (replaces in listOf(false, true)) for (ahead in listOf(30L, 180L)) for (here in listOf(true, false)) for ((name, way) in pinned) {
+            val what = "$name, $ahead minutes ahead, skipped ${if (here) "here" else "elsewhere"}, replaced by the server $replaces"
+            begin()
+            doses.replacesSkips = replaces
+            val phone = Phone().open()
+            now = evening.minus(Duration.ofMinutes(ahead + 1))
+            if (here) assertNull(what, phone.run { checkNotNull(skips["a card"])(evening) }) else doses.skippedElsewhere(evening)
+            phone.store.load(force = true)
+            assertEquals(what, "skipped", phone.shows(evening))
+            now = now.plusSeconds(60)
+            assertNull(what, phone.way(evening))
+            assertEquals(what, listOf(evening to now), doses.live.filter { it.takenAt != null }.map { it.scheduledFor to it.takenAt })
+            assertEquals(what, emptyList<OutboxKind>(), phone.waiting())
+            phone.store.load(force = true)
+            assertEquals(what, "taken $now", phone.shows(evening))
+        }
+    }
+
+    /** What waits is an extra dose. The evening is still to come, on the page and for its reminder, which both go by the notes of the phone. */
+    @Test
+    fun `far ahead and without a connection the evening stays open, also after a restart`() = onMain {
+        val far = pinned - "the form" + through("the form") { said { store.logIntakeFree("med-1", takenAt = now, skipped = false, extraDose = true) } }
+        for ((name, way) in far) {
+            begin()
+            val phone = Phone().open()
+            val taken = now
+            isDown = true
+            assertNull(name, phone.way(evening))
+            assertEquals("$name: it waits", 1, phone.waiting().size)
+            assertEquals(name, "pending", phone.shows(evening))
+            assertFalse(name, phone.store.knownDoses().any { it.isSameSlot("med-1", evening) })
+            isDown = false
+            val next = phone.nextStart()
+            assertEquals("$name, after a restart", "pending", next.shows(evening))
+            assertFalse("$name, after a restart", next.store.knownDoses().any { it.isSameSlot("med-1", evening) })
+            next.sendWhatWaits()
+            assertFalse(name, checkNotNull(doses.at(evening)).holdsTake)
+            assertEquals(name, taken, doses.live.single { it.takenAt != null }.takenAt)
+            assertEquals("$name, sent", "pending", next.shows(evening))
+        }
+    }
+
+    /** Somebody corrected the dose, so it stays. The list is not read again here: what it shows is what the phone knows by itself. */
+    @Test
+    fun `a refused undo of an early dose leaves the evening in the list`() = onMain {
+        for ((ahead, shown) in listOf(8L to "pending", 3L to "taken")) for (name in listOf("a card", "a card for a dose without a row")) {
+            begin()
+            val phone = Phone().open()
+            now = evening.minus(Duration.ofHours(ahead))
+            assertNull(name, takes.getValue(name)(phone, evening))
+            phone.settle()
+            doses.changedElsewhere(doses.live.single { it.takenAt != null }.id, takenAt = now.minusSeconds(300))
+            instead = { if (it.method == "GET" && it.url.encodedPath != "/api/medications/med-1/intake") Answer(503) else null }
+            phone.undo.performUndo()
+            assertEquals("$name, $ahead h ahead: nothing waits", emptyList<OutboxKind>(), phone.waiting())
+            assertEquals("$name, $ahead h ahead", shown, phone.shows(evening).substringBefore(' '))
+            if (name == "a card") assertEquals("$ahead h ahead: once", 1, phone.store.todayIntakes.count { it.scheduledAt == evening })
+            assertEquals("$name, $ahead h ahead: refused", 1, doses.live.count { it.takenAt != null })
         }
     }
 
@@ -1420,6 +1763,111 @@ class DoseSafetyTest {
             assertEquals(name, 1, doses.live.count { it.takenAt != null })
             assertEquals(name, emptyList<OutboxKind>(), phone.waiting())
         }
+    }
+
+    /**
+     * The phone as the next start finds it: only what lay on the disk. The
+     * notes are left out, as if the process had ended right after the row.
+     */
+    private suspend fun Phone.nextStart(): Phone {
+        val stored = world.outbox.snapshot()
+        return Phone().also { next ->
+            stored.forEach { next.world.outbox.enqueue(it) }
+            next.repo.reconcileOwnDoseNotes(owner = "hermetic-user")
+            next.open()
+        }
+    }
+
+    private val tapped = listOf("a card", "a card for a dose without a row", "a mark without an undo", "the form", "a reminder")
+
+    /**
+     * The app ends after a tap: before the server is asked whether somebody was
+     * first, while it is, before the dose is sent and after, without the answer.
+     * Each time the dose lies on the disk and is sent once, with the time of the tap.
+     */
+    @Test
+    fun `a tap is on the disk before anything else, and goes out once after the app has ended`() = onMain {
+        val asks = { it: RecordedRequest -> it.method == "GET" && it.url.encodedPath == "/api/medications/med-1/intake" }
+        val sends = { it: RecordedRequest -> it.method == "POST" }
+        // The look and the send are all a tap asks of the server. The page may still ask for the figures of its cards.
+        val ofTheTap = { it: RecordedRequest -> asks(it) || it.method != "GET" }
+        val old = mapOf("before the first answer" to { End(before = ofTheTap) }, "before the look" to { End(before = asks) }, "during the look" to { End(after = asks) }, "before the send" to { End(before = sends) }, "without the answer" to { End(after = sends) })
+        for ((features, ends) in listOf(emptySet<String>() to old, DoseServer.ALL to old - "before the look" - "during the look")) for (name in tapped) for ((moment, make) in ends) {
+            val what = "$name, $moment, server of today ${features.isNotEmpty()}"
+            now = start
+            begin(features = features)
+            times = listOf("08:00", "12:00", "20:00")
+            val phone = Phone().open()
+            // What the page still asks for is none of the tap.
+            phone.settle()
+            // The list on the page is old.
+            now = now.plusSeconds(600)
+            val tap = now
+            val here = make()
+            here.onDisk = { phone.waiting() }
+            end = here
+            val job = launch { runCatching { takes.getValue(name)(phone, morning) } }
+            assertTrue("$what: never got there", withContext(Dispatchers.IO) { here.reached.await(10, TimeUnit.SECONDS) })
+            assertEquals("$what: stored before ${here.held}", 1, here.stored.size)
+            end = null
+
+            now = now.plusSeconds(300)
+            val next = phone.nextStart()
+            val shown = next.store.todayIntakes.first { it.scheduledAt == morning }.status
+            assertEquals("$what: nobody is asked to take it again", IntakeStatus.taken, shown)
+            repeat(2) { next.sendWhatWaits() }
+            assertEquals("$what: one dose", 1, doses.live.count { it.holdsTake })
+            val dose = checkNotNull(doses.at(morning)) { what }
+            assertTrue("$what: on its slot", dose.holdsTake)
+            if (features.isNotEmpty()) assertEquals("$what: when it was tapped", tap, dose.takenAt)
+            assertEquals(what, emptyList<OutboxKind>(), next.waiting())
+            assertEquals(what, emptyList<OutboxDiscardNotice>(), next.givenUp)
+            // First the app is gone. Let go before that, its client sends the dose once more, and the next case finds it on its server.
+            job.cancelAndJoin()
+            here.letGo()
+        }
+    }
+
+    /** Refused after the next start, when nobody looks at the button any more: it stays on the phone among the entries that were not sent. */
+    @Test
+    fun `a tap the server will not take after the next start is kept and told`() = onMain {
+        val here = End(before = { it.method == "POST" })
+        val phone = Phone().open()
+        end = here
+        val job = launch { runCatching { takes.getValue("a card")(phone, morning) } }
+        assertTrue(withContext(Dispatchers.IO) { here.reached.await(10, TimeUnit.SECONDS) })
+        end = null
+        instead = { if (it.method == "POST") Answer(404, """{"data":null,"error":"Medication not found"}""") else null }
+        now = now.plusSeconds(300)
+        val next = phone.nextStart()
+        next.sendWhatWaits()
+        assertEquals("nothing was written", 0, doses.live.count { it.holdsTake })
+        assertEquals("told", 1, next.givenUp.size)
+        val kept = next.world.outbox.deadLetteredOperations().single()
+        assertEquals(OutboxKind.takeMedication, kept.kind)
+        assertTrue("with a reason", !kept.lastError.isNullOrBlank())
+        job.cancelAndJoin()
+        here.letGo()
+    }
+
+    /** "Take all": the last dose does not wait for the answer to the first. */
+    @Test
+    fun `all doses taken at once are on the disk before the first answer`() = onMain {
+        now = noon
+        val here = End(before = { it.method == "POST" })
+        val phone = Phone().open()
+        end = here
+        val marks = async { phone.store.markAllDueQuick(listOf(phone.row(morning).id, phone.row(noon).id), now) }
+        assertTrue(withContext(Dispatchers.IO) { here.reached.await(10, TimeUnit.SECONDS) })
+        withTimeoutOrNull(2_000) { while (phone.waiting().size < 2) delay(20) }
+        assertEquals(2, phone.waiting().size)
+        end = null
+        val next = phone.nextStart()
+        repeat(2) { next.sendWhatWaits() }
+        assertEquals(listOf(morning, noon), listOf(morning, noon).filter { doses.at(it)?.holdsTake == true })
+        assertEquals(2, doses.live.count { it.holdsTake })
+        here.letGo()
+        marks.await()
     }
 
     /** Three days without a connection, and the app ended in between: the dose stays known, and goes out once, at its own time. */
@@ -1533,6 +1981,145 @@ class DoseSafetyTest {
         phone.store.logIntakeFree("med-1", takenAt = now, skipped = false, scheduledFor = morning)
         phone.repo.recordFromReminder("med-1", noon, IntakeStatus.taken, takenAt = noon)
         assertEquals("for the reminders and for every page", listOf(true), noted.distinct())
+    }
+
+    /** The form takes the planned time as it stands, or another one. */
+    @Test
+    fun `a dose entered in the form without a connection is no longer offered`() = onMain {
+        for (takenAt in listOf(morning, morning.plusSeconds(300))) {
+            begin()
+            val phone = Phone().open()
+            assertEquals(morning, phone.store.tapDose(phone.store.medications.single(), now).recorded?.scheduledAt)
+            isDown = true
+            assertEquals(WriteOutcome.Queued, phone.store.logIntakeFree("med-1", takenAt = takenAt, skipped = false, scheduledFor = morning))
+            assertEquals("$takenAt", IntakeStatus.taken, phone.store.derivedTodayIntakes.first { it.scheduledAt == morning }.status)
+            assertNotEquals("$takenAt", morning, phone.store.tapDose(phone.store.medications.single(), now).named?.scheduledAt)
+        }
+    }
+
+    /** A server before 1.51 is told a late dose of such a plan as an extra one. */
+    @Test
+    fun `neither is the dose of a plan counted from the last one`() = onMain {
+        begin(slots = listOf(morning))
+        instead = {
+            if (it.url.encodedPath != "/api/medications") null
+            else Answer.data("""[{"id":"med-1","name":"Lisinopril","dose":"10 mg","active":true,"nextDueAt":"$morning","schedules":[{"windowStart":"08:00","timesOfDay":["08:00"],"rollingIntervalDays":3}]}]""")
+        }
+        val phone = Phone().open()
+        assertEquals(morning, phone.store.tapDose(phone.store.medications.single(), now).recorded?.scheduledAt)
+        isDown = true
+        assertEquals(WriteOutcome.Queued, phone.store.logIntakeFree("med-1", takenAt = now, skipped = false, extraDose = true))
+        assertNotEquals(morning, phone.store.tapDose(phone.store.medications.single(), now).named?.scheduledAt)
+    }
+
+    /** What every page says of the morning: the day, the button, the next dose, the history in both kinds, and what the form would file another dose under. */
+    private suspend fun Phone.offersTheMorning(): List<String> {
+        val medication = store.medications.single()
+        val (isBack, before) = isDown to instead
+        // Asked with a connection, as after a request that failed once: the server still lists the slot as open.
+        isDown = false
+        val form = store.daySlots("med-1", now).orEmpty().any { it.instant == morning }
+        isDown = isBack
+        instead = before
+        return buildList {
+            if (store.derivedTodayIntakes.any { it.scheduledAt == morning && !it.isSettled }) add("the day")
+            if (store.tapDose(medication, now).named?.scheduledAt == morning) add("the button")
+            if (store.settlingNextDose(listOf(medication), now = now).single().nextDueAt == morning) add("the next dose")
+            if ((store.todayState as? MedicationTodayState.Confirmed)?.count?.openMedicationIds?.isNotEmpty() == true) add("the count")
+            if (store.withWaitingDoses(ledgerRead, medication).rows.any { it.at == morning && it.intake?.takenAt == null }) add("the history")
+            if (store.withWaitingDoses(eventsRead, medication).any { it.scheduledFor == morning && it.takenAt == null }) add("the intakes")
+            if (form) add("the form")
+        }
+    }
+
+    private lateinit var ledgerRead: MedicationDoseHistoryEnvelope
+    private lateinit var eventsRead: List<PaginatedIntakeEvent>
+
+    /**
+     * A dose entered in the form without a connection counts as taken on every page, also after a list that could not be
+     * read and a restart. Deleted from the history it is open again everywhere, and never sent.
+     */
+    @Test
+    fun `a dose that waits counts as taken on every page until it is taken back`() = onMain {
+        val daily = """{"id":"med-1","name":"Lisinopril","dose":"10 mg","active":true,"nextDueAt":"$morning","schedules":[{"windowStart":"08:00","timesOfDay":["08:00"]}]}"""
+        val rolling = daily.replace("]}]}", """],"rollingIntervalDays":3}]}""")
+        val both = rolling.replace("}]}", """},{"windowStart":"20:00","timesOfDay":["20:00"]}]}""")
+        val cases = listOf(Triple("daily", daily, false), Triple("counted from the last dose", rolling, false), Triple("the same before 1.51", rolling, true), Triple("beside a daily one before 1.51", both, true))
+        for ((name, plan, isExtra) in cases) {
+            // On no slot and beside another plan only the planned minute says which dose it was.
+            for (takenAt in listOfNotNull(morning, morning.plusSeconds(300).takeIf { plan != both })) {
+                val what = "$name, $takenAt"
+                begin(slots = listOf(morning))
+                instead = { if (it.url.encodedPath == "/api/medications") Answer.data("[$plan]") else null }
+                val phone = Phone().open()
+                ledgerRead = phone.repo.doseHistory(medicationID = "med-1", now = now)
+                eventsRead = phone.repo.intakeHistory(medicationID = "med-1", limit = 30).events
+                val open = phone.offersTheMorning()
+                assertTrue("$what: open before, or nothing is shown by this: $open", open.containsAll(listOf("the day", "the button", "the next dose", "the history", "the form")))
+
+                isDown = true
+                assertEquals(what, WriteOutcome.Queued, phone.store.logIntakeFree("med-1", takenAt = takenAt, skipped = false, scheduledFor = morning.takeUnless { isExtra }, extraDose = isExtra))
+                assertEquals("$what: entered", emptyList<String>(), phone.offersTheMorning())
+                phone.store.load(force = true)
+                assertEquals("$what: read again in vain", emptyList<String>(), phone.offersTheMorning())
+
+                val ledger = ResolvedDoseLedger(folder.root.resolve("${UUID.randomUUID()}.json"))
+                phone.repository(ledger).let { repo ->
+                    repo.reconcileOwnDoseNotes(owner = "hermetic-user")
+                    val restarted = phone.pages(repo, ledger)
+                    isDown = false
+                    restarted.load(force = true)
+                    isDown = true
+                    val said = restarted.derivedTodayIntakes.filter { it.scheduledAt == morning && !it.isSettled }
+                    assertEquals("$what: after a restart", emptyList<MedicationIntake>(), said)
+                    assertNotEquals("$what: after a restart", morning, restarted.tapDose(restarted.medications.single(), now).named?.scheduledAt)
+                }
+
+                val row = phone.store.withWaitingDoses(ledgerRead, phone.store.medications.single()).rows.single { it.waits }
+                val intake = checkNotNull(row.intake)
+                assertEquals("$what: the time it was entered with", takenAt, intake.takenAt)
+                phone.store.deleteIntake("med-1", checkNotNull(intake.id), SeenIntake.shown(intake), slotAt = intake.scheduledFor)
+                assertEquals("$what: taken back, open as before", open, phone.offersTheMorning())
+                isDown = false
+                repeat(2) { phone.sendWhatWaits() }
+                assertFalse("$what: and never sent", doses.live.any { it.holdsTake })
+                assertEquals(what, emptyList<OutboxKind>(), phone.waiting())
+            }
+        }
+    }
+
+    /** The amount is text all the way, so no language makes another number of it. What is a number goes out with a point. */
+    @Test
+    fun `an amount typed with a comma is the same amount in every language`() = onMain {
+        val before = Locale.getDefault()
+        try {
+            for ((tag, shown) in listOf("de-DE" to "2,5", "tr-TR" to "2,5", "en-US" to "2.5")) {
+                Locale.setDefault(Locale.forLanguageTag(tag))
+                for (waits in listOf(false, true)) {
+                    begin()
+                    val phone = Phone().open()
+                    val write = IntakeFormWrite(IntakeSlotAttribution.Unresolved, morning, skipped = false, dose = "2,5 mg", configuredDose = "10 mg")
+                    isDown = waits
+                    phone.store.logIntakeFree("med-1", takenAt = morning, skipped = false, scheduledFor = morning, doseTaken = write.doseTaken)
+                    isDown = false
+                    if (waits) repeat(2) { phone.sendWhatWaits() }
+                    val sent = server.requests.last { it.method == "POST" && "doseTaken" in it.body?.utf8().orEmpty() }.body!!.utf8()
+                    assertTrue("$tag, waits $waits: $sent", "\"doseTaken\":\"2,5 mg\"" in sent)
+                    assertTrue("$tag, waits $waits: $sent", "2026-12-23T07:00:00" in sent)
+                }
+                for (typed in listOf("2,5", "2.5")) assertEquals("$tag, $typed", 2.5, LocaleDecimalParser.parse(typed))
+                assertEquals(tag, shown, RecordedNumber.entryText(2.5))
+                assertEquals(tag, "2.5", hlJson.encodeToString(LocaleDecimalParser.parse(shown)))
+                assertEquals("$tag, the supply", shown, MedicationInventorySection.doseString(2.5, unitsPerDose = 1.0))
+                // The app has no Turkish texts, so the amount stands beside an English word there.
+                val beside = if (tag == "de-DE") "2,5" else "2.5"
+                for (stored in listOf("2,5 tablets", "2.5 tablets")) assertTrue("$tag, $stored", MedicationDoseText.shown(stored).startsWith("$beside\u00A0"))
+                assertEquals(tag, 2.5, MedicationDetailStore.parseHeadlineDose("2,5 mg"))
+                assertEquals(tag, 2.5, MedicationDetailStore.parseHeadlineDose("2.5 mg"))
+            }
+        } finally {
+            Locale.setDefault(before)
+        }
     }
 
     /**
@@ -1695,6 +2282,104 @@ class DoseSafetyTest {
         }
     }
 
+    /** What the start page, the card and the alarms make of one night. The ask names the dose by [asked], whichever 02:30 the server means. */
+    private suspend fun night(asked: Instant, plan: List<Instant>, server: String = "1.51.0", happened: () -> Unit): Night {
+        begin(slots = plan)
+        times = plan.map { it.atZone(berlin).toLocalTime().toString() }
+        now = plan.max().plusSeconds(1800)
+        happened()
+        val phone = Phone()
+        KnownServerVersion.record(ServerVersionInfo(server), phone.defaults)
+        phone.store.derivedIntakeSynthesisEnabledProvider = { true }
+        phone.open()
+        val hint = DailyPriorityItem(
+            kind = "dose_window", itemKey = "dose_window:med-1:$asked", title = "Overdue", body = null, status = "warning",
+            actions = listOf(DailyPriorityItem.Action(labelKey = "daily.action.logDose", intent = "dose.log", href = "/medications?highlight=med-1")),
+            moduleKey = "medications",
+        )
+        val settled = MedicationReminderCompletion.resolvedSlots(phone.store.todayIntakes)
+        val evening = plan.min().minusSeconds(3600)
+        return Night(
+            asks = MedicationDigestFilter.visible(listOf(hint), phone.store.todayState).isNotEmpty(),
+            open = phone.store.derivedTodayIntakes.filter { it.status == IntakeStatus.pending }.map { it.scheduledAt },
+            rings = DoseAlarmPlan.plan(phone.store.medications, evening, deviceTimeZone = berlin, accountTimeZone = berlin, resolved = settled)
+                .map { it.ringsAt }.filter { it <= plan.max().plusSeconds(3600) },
+        )
+    }
+
+    private data class Night(val asks: Boolean, val open: List<Instant>, val rings: List<Instant>)
+
+    private val twice = listOf("2027-10-31T00:30:00Z", "2027-10-31T01:30:00Z").map(Instant::parse)
+
+    @Test
+    fun `an answered dose is not asked for by its other time`() = onMain {
+        for (stands in twice) for (asked in twice) for (skips in listOf(false, true)) {
+            val version = if (stands == twice.first()) "1.51.0" else "1.50.2"
+            val night = night(asked, plan = listOf(stands), version) { if (skips) doses.skippedElsewhere(stands) else doses.takenElsewhere(stands, at = stands.plusSeconds(300)) }
+            assertEquals("stands on $stands, asked for $asked, skipped $skips", Night(asks = false, open = emptyList(), rings = emptyList()), night)
+        }
+    }
+
+    /** An extra dose counts on its own minute alone, and that one is no dose of the plan. */
+    @Test
+    fun `an extra dose at the second of two times leaves the planned one open`() = onMain {
+        val (first, second) = twice
+        for (asked in twice) {
+            assertEquals("asked for $asked", Night(asks = true, open = listOf(first), rings = listOf(first)), night(asked, plan = listOf(first)) { doses.takenBeside(second) })
+            val old = night(asked, plan = listOf(second), server = "1.50.2") { doses.takenBeside(first) }
+            assertEquals("the other way round, asked for $asked", true to listOf(first), old.asks to old.open)
+        }
+    }
+
+    @Test
+    fun `an extra dose recorded here at the second of two times leaves the planned one open, also after a restart`() = onMain {
+        val (first, second) = twice
+        for (waits in listOf(false, true)) {
+            begin(slots = listOf(first))
+            now = second
+            val phone = Phone().open()
+            isDown = waits
+            phone.store.logIntakeFree("med-1", takenAt = second, skipped = false, extraDose = true)
+            fun open() = phone.store.derivedTodayIntakes.filter { it.status == IntakeStatus.pending }.map { it.scheduledAt }
+            assertEquals("waits $waits, at once", listOf(first), open())
+            isDown = false
+            phone.sendWhatWaits()
+            phone.store.load(force = true)
+            assertEquals("waits $waits, read again", listOf(first), open())
+            val kept = hlJson.encodeToString(phone.store.todayIntakes)
+            assertEquals("waits $waits, from the disk", phone.store.todayIntakes, hlJson.decodeFromString<List<MedicationIntake>>(kept))
+        }
+    }
+
+    /** So does 1.50 list a skip of the planned dose: on the second time and on no slot. */
+    @Test
+    fun `a skip listed on no slot at the second of two times is the planned one`() {
+        val row = """{"id":"a","medicationId":"med-1","scheduledAt":"${twice.last()}","takenAt":null,"status":"skipped","state":null,"slotInstant":null}"""
+        assertEquals(twice.first(), hlJson.decodeFromString<MedicationIntake>(row).scheduledAt)
+    }
+
+    @Test
+    fun `the doses an hour before and after the repeated one answer nothing for it`() = onMain {
+        val (first, second) = twice
+        for (other in listOf("2027-10-30T23:30:00Z", "2027-10-31T02:30:00Z").map(Instant::parse)) for (asked in twice) {
+            val night = night(asked, plan = listOf(first, other).sorted()) { doses.takenElsewhere(other, at = other) }
+            assertEquals("$other taken, asked for $asked", Night(asks = true, open = listOf(first), rings = listOf(first)), night)
+            val extra = night(asked, plan = listOf(first, other).sorted()) { doses.takenElsewhere(first, at = first); doses.takenBeside(second) }
+            assertEquals("$other open", Night(asks = true, open = listOf(other), rings = listOf(other)), extra)
+        }
+    }
+
+    /** In March 02:30 is 03:30, and half past one is another dose. */
+    @Test
+    fun `the time that never comes is the dose an hour later and no other`() = onMain {
+        val (before, moved) = listOf("2027-03-28T00:30:00Z", "2027-03-28T01:30:00Z").map(Instant::parse)
+        fun plan(vararg at: Instant) = at.toList()
+        assertEquals(Night(asks = false, open = emptyList(), rings = emptyList()), night(moved, plan(moved)) { doses.takenElsewhere(moved, at = moved) })
+        assertEquals(Night(asks = true, open = listOf(moved), rings = listOf(moved)), night(moved, plan(before, moved)) { doses.takenElsewhere(before, at = before) })
+        assertEquals(Night(asks = true, open = listOf(before), rings = listOf(before)), night(before, plan(before, moved)) { doses.takenElsewhere(moved, at = moved) })
+        assertEquals("an extra one there", Night(asks = true, open = listOf(moved), rings = listOf(moved)), night(moved, plan(moved)) { doses.takenBeside(before) })
+    }
+
     // MARK: - The way by the row is closed
 
     @Test
@@ -1736,7 +2421,7 @@ class DoseSafetyTest {
         now = Instant.parse("2026-12-23T23:10:00Z")
         val phone = Phone().open()
         val medication = phone.store.medications.single()
-        suspend fun meantByATap() = ActiveMedicationsSection.resolveAdHocScheduledFor(medication, now, berlin, phone.store.adHocDaySlots(medication, now))
+        fun meantByATap() = phone.store.tapDose(medication, now).named?.scheduledAt
         assertEquals(late, meantByATap())
 
         val known = phone.store.formDaySlots(medication, day = now) as IntakeSlotAttribution.DaySlots.Known

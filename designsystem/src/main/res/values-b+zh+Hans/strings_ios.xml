@@ -664,7 +664,6 @@
     <string name="t_healthlog_2e40">HealthLog</string>
     <string name="t_healthlog_can_add_findings_and_a_coach_p_c37f">HealthLog 可以提供分析结论和教练。请选择方式：使用你自己的密钥连接在线服务商，或完全不用。你随时可以在设置中更改。</string>
     <string name="t_healthlog_can_remind_you_of_your_medicat_3c1e">HealthLog 可以提醒你用药。你随时可以在设置中更改。</string>
-    <string name="t_healthlog_can_t_read_your_apple_health_d_1069">HealthLog 无法读取你在 Health Connect 中的数据。轻点以连接。</string>
     <string name="t_healthlog_reads_values_from_apple_health_8a2e">HealthLog 从 Health Connect 读取数值。每种数据类型都由你决定。</string>
     <string name="t_healthlog_sends_excerpts_of_your_health_8e0a">HealthLog 使用你提供的 API 密钥，把你的健康数据摘录（近期测量、用药、睡眠与心情）直接发送到 %1$s，以生成个人洞察。</string>
     <string name="t_healthlog_sends_excerpts_of_your_health_098f">HealthLog 会把你的健康数据摘录（近期测量、用药、睡眠与心情）发送到 %1$s 以生成个人洞察。</string>
@@ -1654,7 +1653,6 @@
     <string name="t_yoga_b49d">瑜伽</string>
     <string name="t_you_can_disable_transmission_at_any_time_f48e">你随时可以在“设置 &gt; 助手”中关闭传输。</string>
     <string name="t_you_can_remove_your_key_at_any_time_in_s_e1a4">你随时可以在“设置 &gt; 助手”中移除密钥。</string>
-    <string name="t_you_declined_apple_health_tap_to_allow_i_c1d0">你拒绝了 Health Connect。轻点以在设置中允许。</string>
     <string name="t_you_have_no_doses_scheduled_for_today_60e4">你今天没有排期的剂量。</string>
     <string name="t_you_have_turned_off_these_notifications_cf6c">你已关闭这些通知</string>
     <string name="t_you_need_to_be_signed_in_if_you_re_signe_1b3c">你需要已登录。若已退出，Siri 会先请你打开 HealthLog。</string>
@@ -1874,6 +1872,7 @@
     <string name="android_reminders_log_shownlocked">首次解锁前已提醒</string>
     <string name="android_reminders_log_title">提醒日志</string>
     <string name="android_reminders_obstacle_battery">HealthLog 的电池用量受到限制，提醒可能不会出现。</string>
+    <string name="android_reminders_obstacle_criticalsilent">关键药物闹钟在此手机上不会发出声音。</string>
     <string name="android_reminders_obstacle_doses">用药提醒已在系统设置中关闭。</string>
     <string name="android_reminders_obstacle_notifications">通知已关闭，不会出现任何提醒。</string>
     <string name="android_reminders_obstacle_ontime">提醒可能会延迟，或者根本不出现。</string>
@@ -4301,6 +4300,7 @@
     <string name="labs_refusal_unit_unknownanalyte">HealthLog 无法把该标志物换算为其他单位。请按标志物的单位输入数值。</string>
     <string name="labs_refusal_unit_unknownunit">HealthLog 不认识该单位。请检查拼写，或按标志物的单位输入数值。</string>
     <string name="labs_refusal_unitlocked">该标志物已有读数，因此单位无法更改。已存储的数值会以新单位显示而不会换算。</string>
+    <string name="labs_refusal_unitmoved">该指标的单位已更改。请检查数值后重新保存。</string>
     <string name="labs_refusal_unitunset">该标志物有未设单位保存的数值。请先设置该标志物的单位，再重新保存数值。</string>
     <string name="labs_row_a11y">%1$s，%2$s，%3$s</string>
     <string name="labs_save_failed">无法保存，请重试。</string>
@@ -4347,6 +4347,7 @@
     <string name="labs_specimen_saliva">唾液</string>
     <string name="labs_specimen_stool">粪便</string>
     <string name="labs_specimen_urine">尿液</string>
+    <string name="labs_unit_missing">缺少单位</string>
     <string name="labs_unit_none">无单位</string>
     <string name="labs_unit_nonehint">用于比值或指数，例如 INR 或胆固醇/HDL。</string>
     <string name="labs_unit_placeholder">例如 mg/L</string>
@@ -5562,7 +5563,7 @@
     <string name="more_nutrients_subtitle">维生素、矿物质与水分</string>
     <string name="t_ms_f785">毫秒</string>
     <string name="t_near_peak_d875">接近峰值</string>
-    <string name="notif_lockscreen_hidename_footer">提醒中将显示通用文字，而不是药物名称。</string>
+    <string name="notif_lockscreen_hidename_footer">提醒和小组件中将显示通用文字，而不是药物名称。</string>
     <string name="notif_lockscreen_hidename_label">隐藏药品名称</string>
     <string name="notif_lockscreen_privacy_title">锁屏隐私</string>
     <string name="notif_med_runwaytail_hint">打开 HealthLog，以便安排接下来的提醒。</string>
@@ -6523,6 +6524,7 @@
     <string name="settings_about_support_copied">已复制。粘贴到你的支持请求里即可。</string>
     <string name="settings_about_support_copy">复制支持信息</string>
     <string name="settings_about_support_footer">复制应用和 Android 版本、服务器版本以及最近错误的 ID，用于支持请求。不含姓名、邮箱、服务器地址或健康数值。</string>
+    <string name="settings_account_managedprofiles">你照护的资料</string>
     <string name="settings_account_resetdata_rowsubtitle">账户与登录状态保留</string>
     <string name="settings_advanced_biometriclock_description">每次打开或返回应用时，都要求使用指纹、面容或手机密码。</string>
     <string name="settings_ai_reasoning_error">无法更改思考深度，请重试。</string>
@@ -7547,6 +7549,16 @@
     <string name="sync_status_syncing">正在更新…</string>
     <string name="t_sync_status_syncingcount_caf7">正在更新… 还剩 %1$s 项</string>
     <string name="sync_status_transmitted">数据已传输 ✓</string>
+    <string name="sync_unsent_anotherone">又服了一次</string>
+    <string name="sync_unsent_discarded">已放弃条目</string>
+    <string name="sync_unsent_intakechange">更正</string>
+    <string name="sync_unsent_intakeremoval">撤销</string>
+    <string name="sync_unsent_removal">删除</string>
+    <string name="sync_unsent_restored">已恢复</string>
+    <string name="sync_unsent_sameone">是同一次</string>
+    <string name="sync_unsent_sendall">全部重新发送</string>
+    <string name="sync_unsent_takensince">这是已记录的那次服药吗？</string>
+    <string name="sync_unsent_timetaken">该时间已有记录</string>
     <string name="targets_edit_resetbody">范围恢复为默认值。你设置的值不会保存在别处，也无法找回。</string>
     <string name="targets_edit_resetbodybp">收缩压与舒张压范围都会恢复默认值。你设置的值不会保存在别处，也无法找回。</string>
     <string name="targets_edit_resetconfirm">重置目标</string>
@@ -7722,6 +7734,7 @@
     <string name="undo_action_undo">撤销</string>
     <string name="undo_measurement_removed">测量已移除</string>
     <string name="undo_medication_archived">药品已归档</string>
+    <string name="undo_medication_intake_changediscarded">已放弃更改</string>
     <string name="undo_medication_intake_deleted">服药记录已删除</string>
     <string name="undo_medication_skipped">已跳过</string>
     <string name="undo_medication_taken">已标记为已服</string>
@@ -7959,6 +7972,7 @@
     <string name="t_weak_481b">弱</string>
     <string name="t_weight_0844">体重</string>
     <string name="whoop_status_credentialssaved">凭据已保存</string>
+    <string name="widget_dose_tap_again">再点一次</string>
     <string name="widget_health_score_configured">你的选择</string>
     <string name="widget_latest_measurement_empty">还没有读数</string>
     <string name="widget_latest_measurement_header">测量</string>

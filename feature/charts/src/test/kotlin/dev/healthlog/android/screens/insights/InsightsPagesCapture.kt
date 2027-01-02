@@ -19,7 +19,6 @@ import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.junit4.ComposeContentTestRule
 import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.performClick
-import androidx.compose.ui.test.performScrollTo
 import androidx.compose.ui.test.performSemanticsAction
 import androidx.compose.ui.test.performTextReplacement
 import androidx.compose.ui.test.performTouchInput
@@ -42,19 +41,21 @@ import dev.healthlog.android.stores.load
 import dev.healthlog.android.testing.capture.CaptureVariant
 import dev.healthlog.android.testing.capture.CapturedScreen
 import dev.healthlog.android.testing.capture.ScreenCapture
+import dev.healthlog.android.testing.capture.scrollTo
+import dev.healthlog.android.testing.capture.settle
 import dev.healthlog.android.util.HLClock
 import dev.healthlog.android.util.InMemoryUserDefaults
 import dev.healthlog.android.util.localized
-import org.junit.Assert.assertEquals
-import org.junit.Assert.assertFalse
-import org.junit.Assert.assertTrue
-import org.junit.Test
 import java.time.Instant
 import java.time.LocalDate
 import java.util.concurrent.CountDownLatch
 import kotlin.math.exp
 import kotlin.math.sin
 import kotlinx.coroutines.runBlocking
+import org.junit.Assert.assertEquals
+import org.junit.Assert.assertFalse
+import org.junit.Assert.assertTrue
+import org.junit.Test
 
 /** The pages of the insights beside the blood pressure: the day of the pulse, the night, the recordings of the heart, and the week of readings. */
 class InsightsPagesCapture(variant: CaptureVariant) : ScreenCapture(variant) {
@@ -105,11 +106,7 @@ class InsightsPagesCapture(variant: CaptureVariant) : ScreenCapture(variant) {
             waitForIdle()
             onAllNodes(hasTestTag(tag), useUnmergedTree = true).fetchSemanticsNodes().isNotEmpty()
         }
-        repeat(10) {
-            Thread.sleep(30)
-            waitForIdle()
-        }
-        runCatching { onAllNodes(hasTestTag(tag), useUnmergedTree = true)[0].performScrollTo() }
+        runCatching { scrollTo(onAllNodes(hasTestTag(tag), useUnmergedTree = true)[0]) }
         waitForIdle()
     }
 
@@ -394,6 +391,7 @@ class InsightsPagesCapture(variant: CaptureVariant) : ScreenCapture(variant) {
     @Test fun labChoiceEmpty() = labs("insights-metric-lab-choice-none", "insights.metric.advanced", { """{"availableLabs":[],"labSeries":[]}""" }, chosen = false) {
         onNodeWithTag("insights.metric.advanced").performTouchInput { click() }
         waitUntil(20_000L) { onAllNodes(hasText(localized("insights.labOverlay.noMarkers"))).fetchSemanticsNodes().isNotEmpty() }
+        settle()
         lift()
     }
 

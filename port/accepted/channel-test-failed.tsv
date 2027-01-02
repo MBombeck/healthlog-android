@@ -52,7 +52,7 @@
 32 2428 338 18	role=staticText label=Lock screen privacy heading=True
 32 2470 338 44	id=NotificationsScreen.hideMedicationNameToggle role=switch label=Hide medication name value=0 actionable=True
 32 2530 338 76	id=NotificationsScreen.hideNotificationContentToggle role=switch label=Hide content in notifications, Notifications show a neutral text only. No medication names or readings end up in the phone's notification history. value=0 actionable=True
-32 2622 338 30	role=staticText label=Reminders then show a generic label instead of the medication name.
+32 2622 338 30	role=staticText label=Reminders and the widget then show a generic label instead of the medication name.
 150 74 102 20	role=staticText label=Notifications heading=True
 16 62 44 44	id=BackButton role=button label=Back actionable=True
 342 62 44 44	id=notifications.info role=button label=About Notifications actionable=True
@@ -108,7 +108,7 @@
 32 2483 158 18	text=Hide medication name lines=1
 32 2543 197 18	text=Hide content in notifications lines=1
 32 2576 338 30	text=Notifications show a neutral text only. No medication names or readings end up in the phone's notification history. lines=2
-32 2622 338 30	text=Reminders then show a generic label instead of the medication name. lines=2
+32 2622 338 30	text=Reminders and the widget then show a generic label instead of the medication name. lines=2
 150 74 102 20	text=Notifications lines=1
 # germanLargestFont
 32 144 84 32	role=staticText label=Kanäle heading=True
@@ -164,7 +164,7 @@
 32 3378 338 68	role=staticText label=Sperrbildschirm-Privatsphäre heading=True
 32 3470 338 68	id=NotificationsScreen.hideMedicationNameToggle role=switch label=Medikamentenname verbergen value=0 actionable=True
 32 3555 338 259	id=NotificationsScreen.hideNotificationContentToggle role=switch label=Inhalt in Mitteilungen ausblenden, Mitteilungen zeigen nur einen neutralen Text. Weder Medikamente noch Werte landen im Benachrichtigungsverlauf des Telefons. value=0 actionable=True
-32 3830 338 93	role=staticText label=Erinnerungen zeigen dann eine allgemeine Bezeichnung statt des Medikamentennamens.
+32 3830 338 125	role=staticText label=Erinnerungen und das Widget zeigen dann eine allgemeine Bezeichnung statt des Medikamentennamens.
 138 71 126 27	role=staticText label=Mitteilungen heading=True
 16 62 44 44	id=BackButton role=button label=Zurück actionable=True
 342 62 44 44	id=notifications.info role=button label=Info zu Mitteilungen actionable=True
@@ -220,7 +220,7 @@
 32 3470 265 68	text=Medikamentenname verbergen lines=2
 32 3555 265 68	text=Inhalt in Mitteilungen ausblenden lines=2
 32 3625 338 189	text=Mitteilungen zeigen nur einen neutralen Text. Weder Medikamente noch Werte landen im Benachrichtigungsverlauf des Telefons. lines=6
-32 3830 338 93	text=Erinnerungen zeigen dann eine allgemeine Bezeichnung statt des Medikamentennamens. lines=3
+32 3830 338 125	text=Erinnerungen und das Widget zeigen dann eine allgemeine Bezeichnung statt des Medikamentennamens. lines=4
 138 71 126 27	text=Mitteilungen lines=1
 # germanLight
 32 144 338 18	role=staticText label=Kanäle heading=True
@@ -276,7 +276,7 @@
 32 2428 338 18	role=staticText label=Sperrbildschirm-Privatsphäre heading=True
 32 2470 338 44	id=NotificationsScreen.hideMedicationNameToggle role=switch label=Medikamentenname verbergen value=0 actionable=True
 32 2530 338 92	id=NotificationsScreen.hideNotificationContentToggle role=switch label=Inhalt in Mitteilungen ausblenden, Mitteilungen zeigen nur einen neutralen Text. Weder Medikamente noch Werte landen im Benachrichtigungsverlauf des Telefons. value=0 actionable=True
-32 2638 338 30	role=staticText label=Erinnerungen zeigen dann eine allgemeine Bezeichnung statt des Medikamentennamens.
+32 2638 338 30	role=staticText label=Erinnerungen und das Widget zeigen dann eine allgemeine Bezeichnung statt des Medikamentennamens.
 151 74 99 20	role=staticText label=Mitteilungen heading=True
 16 62 44 44	id=BackButton role=button label=Zurück actionable=True
 342 62 44 44	id=notifications.info role=button label=Info zu Mitteilungen actionable=True
@@ -332,7 +332,7 @@
 32 2483 220 18	text=Medikamentenname verbergen lines=1
 32 2543 233 18	text=Inhalt in Mitteilungen ausblenden lines=1
 32 2576 338 46	text=Mitteilungen zeigen nur einen neutralen Text. Weder Medikamente noch Werte landen im Benachrichtigungsverlauf des Telefons. lines=3
-32 2638 338 30	text=Erinnerungen zeigen dann eine allgemeine Bezeichnung statt des Medikamentennamens. lines=2
+32 2638 338 30	text=Erinnerungen und das Widget zeigen dann eine allgemeine Bezeichnung statt des Medikamentennamens. lines=2
 151 74 99 20	text=Mitteilungen lines=1
 # koreanLight
 32 144 338 22	role=staticText label=채널 heading=True
@@ -388,7 +388,7 @@
 32 2468 338 22	role=staticText label=잠금 화면 개인정보 보호 heading=True
 32 2514 338 44	id=NotificationsScreen.hideMedicationNameToggle role=switch label=약 이름 숨기기 value=0 actionable=True
 32 2574 338 80	id=NotificationsScreen.hideNotificationContentToggle role=switch label=알림 내용 숨기기, 알림에는 중립적인 문구만 표시돼요. 약 이름이나 측정값이 휴대폰의 알림 기록에 남지 않아요. value=0 actionable=True
-32 2670 274 18	role=staticText label=그러면 알림에 약 이름 대신 일반적인 문구가 표시돼요.
+32 2670 311 18	role=staticText label=그러면 알림과 위젯에 약 이름 대신 일반적인 문구가 표시돼요.
 185 71 32 25	role=staticText label=알림 heading=True
 16 62 44 44	id=BackButton role=button label=뒤로 actionable=True
 342 62 44 44	id=notifications.info role=button label=알림 정보 actionable=True
@@ -444,5 +444,5 @@
 32 2525 91 22	text=약 이름 숨기기 lines=1
 32 2585 105 22	text=알림 내용 숨기기 lines=1
 32 2620 338 34	text=알림에는 중립적인 문구만 표시돼요. 약 이름이나 측정값이 휴대폰의 알림 기록에 남지 않아요. lines=2
-32 2670 274 18	text=그러면 알림에 약 이름 대신 일반적인 문구가 표시돼요. lines=1
+32 2670 311 18	text=그러면 알림과 위젯에 약 이름 대신 일반적인 문구가 표시돼요. lines=1
 185 71 32 25	text=알림 lines=1

@@ -127,6 +127,13 @@ class SheetTest(private val variant: CaptureVariant) : ScreenCapture(variant) {
         assertEquals(CaptureVariant.HEIGHT / 2.0 to 0, run(HLSheetSize.Standard) {})
     }
 
+    /** With the three buttons the last row of a sheet as high as its rows lay under them, and a tap on it went to the start page of the phone. */
+    @Test
+    fun `a sheet as high as its content stands above the three buttons`() {
+        buttonStrip = 48
+        assertEquals(CaptureVariant.HEIGHT - 300.0 - 48 to 0, run(HLSheetSize.Fitted(300.dp)) {})
+    }
+
     @Test
     fun `a pull up raises a sheet with two heights`() {
         assertEquals(CaptureVariant.TOP_INSET.toDouble() to 0, run(HLSheetSize.Standard) { drag(-300f) })

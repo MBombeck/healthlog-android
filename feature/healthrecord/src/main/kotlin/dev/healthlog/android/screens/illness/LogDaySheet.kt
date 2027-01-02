@@ -240,7 +240,7 @@ private fun LogDaySheetState.symptomRow(entry: IllnessSymptomCatalogEntry) = Col
     if (severity != null) {
         HLAdaptiveSegmentedPicker(
             localizedString("illness.daylog.severity"), (1..3).toList(), severity, { symptomSeverity = symptomSeverity + (entry.key to it) },
-            { localizedString("illness.daylog.severity.option", it) }, wraps = true,
+            { localizedString("illness.daylog.severity.option", it) },
         )
     }
 }

@@ -32,7 +32,7 @@
 123 74 156 20	role=staticText label=Kacheln und Karten heading=True
 16 62 44 44	id=BackButton role=button label=Back actionable=True
 16 136 370 15	text=Kachelkopf lines=1
-53 178 100 11	text=Herzfrequenzvariabilität lines=1
+53 178 100 11	text=Herzfrequenzvariabilität lines=1 cut=True
 32 200 58 24	text=48 ms lines=1
 243 178 103 14	text=Schritte lines=1
 225 202 49 24	text=8.412 lines=1
@@ -56,13 +56,13 @@
 123 74 156 20	text=Kacheln und Karten lines=1
 # germanLargestFont
 0 0 402 874	id=blocks.ready role=other
-16 -405 370 30	role=staticText label=Kachelkopf heading=True
-60 -352 81 123	role=staticText label=Herzfrequenzvariabilität
-32 -220 96 41	role=staticText label=48 ms
+16 -437 370 30	role=staticText label=Kachelkopf heading=True
+60 -384 81 155	role=staticText label=Herzfrequenzvariabilität
+32 -221 96 41	role=staticText label=48 ms
 32 -172 145 36	role=other label=Sparkline value=6 Werte, steigend von 41 auf 48
-248 -352 86 28	role=staticText label=Schritte
-225 -315 81 41	role=staticText label=8.412
-225 -267 145 36	role=other label=Sparkline value=1 Werte, steigend von 8.412 auf 8.412
+248 -384 86 28	role=staticText label=Schritte
+225 -347 81 41	role=staticText label=8.412
+225 -299 145 36	role=other label=Sparkline value=1 Werte, steigend von 8.412 auf 8.412
 16 -102 370 93	id=emptyValues.line role=staticText label=Ohne aktuelle Werte: Körperfett, VO₂max, Knochenmasse, Atemfrequenz und Größe
 16 2 370 44	id=emptyValues.log role=button label=Erfassen actionable=True
 16 70 370 30	role=staticText label=Karte der Startseite heading=True
@@ -87,11 +87,11 @@
 16 845 238 29	id=blocks.end role=staticText label=Ende der Bausteinseite
 101 71 200 27	role=staticText label=Kacheln und Karten heading=True
 16 62 44 44	id=BackButton role=button label=Zurück actionable=True
-16 -405 370 30	text=Kachelkopf lines=1
-60 -352 81 123	text=Herzfrequenzvariabilität lines=4
-32 -220 96 41	text=48 ms lines=1
-248 -352 86 28	text=Schritte lines=1
-225 -315 81 41	text=8.412 lines=1
+16 -437 370 30	text=Kachelkopf lines=1
+60 -384 81 155	text=Herzfrequenzvariabilität lines=5
+32 -221 96 41	text=48 ms lines=1
+248 -384 86 28	text=Schritte lines=1
+225 -347 81 41	text=8.412 lines=1
 16 -102 370 93	text=Ohne aktuelle Werte: Körperfett, VO₂max, Knochenmasse und 2 weitere lines=3
 16 8 108 32	text=Erfassen lines=1
 16 70 370 30	text=Karte der Startseite lines=1
@@ -144,7 +144,7 @@
 123 74 156 20	role=staticText label=Kacheln und Karten heading=True
 16 62 44 44	id=BackButton role=button label=Zurück actionable=True
 16 136 370 15	text=Kachelkopf lines=1
-53 178 100 11	text=Herzfrequenzvariabilität lines=1
+53 178 100 11	text=Herzfrequenzvariabilität lines=1 cut=True
 32 200 58 24	text=48 ms lines=1
 243 178 103 14	text=Schritte lines=1
 225 202 49 24	text=8.412 lines=1
@@ -200,7 +200,7 @@
 123 74 156 20	role=staticText label=Kacheln und Karten heading=True
 16 62 44 44	id=BackButton role=button label=뒤로 actionable=True
 16 136 370 15	text=Kachelkopf lines=1
-53 178 100 11	text=Herzfrequenzvariabilität lines=1
+53 178 100 11	text=Herzfrequenzvariabilität lines=1 cut=True
 32 200 58 24	text=48 ms lines=1
 243 178 103 14	text=Schritte lines=1
 225 202 49 24	text=8.412 lines=1

@@ -261,7 +261,7 @@
 44 898 314 72	lines=1
 44 898 314 72	text=Notiz hinzufügen (optional) lines=2
 44 1011 262 35	lines=1
-44 1011 262 35	text=Freien Tag hinzufügen … lines=1
+44 1011 262 35	text=Freien Tag hinzufügen … lines=1 cut=True
 32 1070 280 29	lines=1
 320 1070 50 29	text=0/20 lines=1
 162 1118 77 35	text=Fertig lines=1

@@ -16,7 +16,6 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.hapticfeedback.HapticFeedbackType
 import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.ui.text.input.KeyboardCapitalization
 import dev.healthlog.android.designsystem.Alert
@@ -31,6 +30,7 @@ import dev.healthlog.android.designsystem.HLDeleteMenuItem
 import dev.healthlog.android.designsystem.HLForm
 import dev.healthlog.android.designsystem.HLFormErrorText
 import dev.healthlog.android.designsystem.HLFormPicker
+import dev.healthlog.android.designsystem.HLHaptic
 import dev.healthlog.android.designsystem.HLIconMenuButton
 import dev.healthlog.android.designsystem.HLNumberEntry
 import dev.healthlog.android.designsystem.HLNumberField
@@ -269,8 +269,8 @@ fun CycleCaptureSheet(store: CycleStore, units: UnitPreferences, initialDate: In
     val dismiss = LocalDismiss.current
     val haptics = LocalHapticFeedback.current
     var customEditor by remember { mutableStateOf<CycleCustomEditorTarget?>(null) }
-    OnChange(state.saveTick) { _, _ -> haptics.performHapticFeedback(HapticFeedbackType.Confirm) }
-    OnChange(state.saveErrorTick) { _, _ -> haptics.performHapticFeedback(HapticFeedbackType.Reject) }
+    OnChange(state.saveTick) { _, _ -> haptics.performHapticFeedback(HLHaptic.success) }
+    OnChange(state.saveErrorTick) { _, _ -> haptics.performHapticFeedback(HLHaptic.failure) }
     LaunchedEffect(CycleCaptureSheet.dayKey(state.date)) {
         state.loadDay()
         store.loadCustomSymptoms()

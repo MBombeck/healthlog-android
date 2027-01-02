@@ -66,10 +66,14 @@ sealed interface MedicationTapDose {
                     (row.doseState?.let { MedicationDosePhase.of(it.state) }?.isOpen ?: true)
             }
             val meant = meant(open, now, standsBehind = { isFromBefore(createdAt, it.slotAt, now) }) { it.slotAt } ?: return None
-            val ahead = meant.slotAt.timeIntervalSince(now)
             val taken = takes + rows.filter { it.medicationId == medicationId && it.status == IntakeStatus.taken }.mapNotNull { it.takenAt }
-            val isJustTaken = taken.any { now.timeIntervalSince(it) in 0.0..askAgainWithin }
-            return if (ahead > DoseTakeRule.pinReach || (isJustTaken && ahead > DoseTakeRule.dueLead)) Ask(meant) else Dose(meant)
+            return if (asks(meant.slotAt, taken, now)) Ask(meant) else Dose(meant)
+        }
+
+        /** Whether a tap on the dose of [slot] opens the form first, also where a list names the dose itself. [takes]: when this medication was taken. */
+        fun asks(slot: Instant, takes: List<Instant>, now: Instant): Boolean {
+            val ahead = slot.timeIntervalSince(now)
+            return ahead > DoseTakeRule.pinReach || (ahead > DoseTakeRule.dueLead && takes.any { now.timeIntervalSince(it) in 0.0..askAgainWithin })
         }
 
         /** Planned for before the medication was entered at [createdAt], and looked at since. */
@@ -78,20 +82,23 @@ sealed interface MedicationTapDose {
 
         /**
          * The rules for anything with a time. One that is to come may lie further ahead than a tap records.
-         * What [standsBehind] is meant only when none of the others is in reach.
+         * What [standsBehind] is meant only when none of the others is in reach. [lead]: from how many seconds ahead a
+         * dose goes before one that is due.
          */
-        internal fun <T> meant(slots: List<T>, now: Instant, standsBehind: (T) -> Boolean = { false }, at: (T) -> Instant): T? {
+        internal fun <T> meant(
+            slots: List<T>, now: Instant, standsBehind: (T) -> Boolean = { false }, lead: (T) -> Double = { DoseTakeRule.dueLead }, at: (T) -> Instant,
+        ): T? {
             val (behind, planned) = slots.partition(standsBehind)
-            val meant = nearest(planned, now, at)
-            return if (meant != null && at(meant).timeIntervalSince(now) <= DoseTakeRule.pinReach) meant else nearest(behind, now, at) ?: meant
+            val meant = nearest(planned, now, lead, at)
+            return if (meant != null && at(meant).timeIntervalSince(now) <= DoseTakeRule.pinReach) meant else nearest(behind, now, lead, at) ?: meant
         }
 
-        private fun <T> nearest(slots: List<T>, now: Instant, at: (T) -> Instant): T? {
+        private fun <T> nearest(slots: List<T>, now: Instant, lead: (T) -> Double, at: (T) -> Instant): T? {
             val due = slots.filter { at(it) <= now }.maxByOrNull(at)
             val next = slots.filter { at(it) > now }.minByOrNull(at)
             if (due == null || next == null) return due ?: next
             val ahead = at(next).timeIntervalSince(now)
-            return if (ahead <= DoseTakeRule.dueLead && ahead < now.timeIntervalSince(at(due))) next else due
+            return if (ahead <= lead(next) && ahead < now.timeIntervalSince(at(due))) next else due
         }
 
         /**

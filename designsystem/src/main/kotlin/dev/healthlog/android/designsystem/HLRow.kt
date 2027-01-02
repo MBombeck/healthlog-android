@@ -76,8 +76,9 @@ fun HLRow(
     valueEmphasis: HLRowValue.Emphasis = HLRowValue.Emphasis.reading,
     /** `.hlScoreBand(_:)` on the value: the ink of a band. Null keeps the ink of a value. */
     valueTint: Color? = null,
+    /** What the value lacks, quiet behind it. */
+    valueNote: String? = null,
     /** A task or a question is read to its end, a name in a list may be cut. iOS cuts both. */
-    wraps: Boolean = false,
     leading: (@Composable () -> Unit)? = null,
 ) = HLRowLayout(
     title = title,
@@ -88,7 +89,7 @@ fun HLRow(
     configuration = if (accessory is HLRowAccessory.Toggle) {
         HLRowConfiguration(trailingFit = HLRowConfiguration.TrailingFit.intrinsic, keepsValueLine = false)
     } else {
-        HLRowConfiguration.standard.copy(limitsLines = !wraps)
+        HLRowConfiguration.standard
     },
     leading = leading,
     trailing = when {
@@ -96,7 +97,7 @@ fun HLRow(
             { Toggle(accessory.isOn, accessory.onChange, Modifier.semantics { contentDescription = title }) }
         }
         value != null || status != null -> {
-            { HLRowValue(value, emphasis = valueEmphasis, status = status, tint = valueTint ?: valueEmphasis.tint) }
+            { HLRowValue(value, emphasis = valueEmphasis, status = status, tint = valueTint ?: valueEmphasis.tint, note = valueNote) }
         }
         else -> null
     },

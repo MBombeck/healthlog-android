@@ -118,11 +118,12 @@ fun IllnessEpisodeDetailScreen(container: AppContainer, store: IllnessStore, epi
                     HLSectionHeader(localizedString("illness.daylog.timeline.title"), rank = HLSectionRank.area)
                     IllnessDayLogTimeline(store.dayLogTimelineState, units) { Task { store.loadDayLogs(episodeId = state.current.id) } }
                 }
-                EpisodeSymptomsSection(container, store, current)
-                IllnessCorrelationSection(store.correlation, store.isLoadingCorrelation, units)
-                routes.episodeDocuments(current.id)
-                val path = LocalNavigationPath.current
-                RelatedRecordsLoadedSection(state.related) { link -> routes.openRelated(link, container, path) }
+                EpisodeSymptomsSection(container, store, current) {
+                    IllnessCorrelationSection(store.correlation, store.isLoadingCorrelation, units)
+                    routes.episodeDocuments(current.id)
+                    val path = LocalNavigationPath.current
+                    RelatedRecordsLoadedSection(state.related) { link -> routes.openRelated(link, container, path) }
+                }
                 state.actionError?.let { HLFormErrorText(it) }
                 HLSyncStatusFooter(screenLoading = store.isLoading)
             }

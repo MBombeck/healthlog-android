@@ -13,4 +13,7 @@ interface HealthLogHost {
 
     /** The page a tap on a notification opens. */
     val mainActivity: Class<out Activity>
+
+    /** What is planned or answered has changed. Comes from any thread. */
+    fun dosesChanged() {}
 }

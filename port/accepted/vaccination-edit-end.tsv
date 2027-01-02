@@ -23,7 +23,7 @@
 32 487 338 42	id=vaccinations.field.note role=textField label=Optional actionable=True
 32 561 338 44	id=vaccinations.field.booster role=switch label=Remind me of the booster value=1 actionable=True
 32 621 338 44	id=vaccinations.field.boosterInterval role=other
-32 634 53 18	role=staticText label=Interval
+32 635 53 18	role=staticText label=Interval
 297 633 73 20	role=button label=Interval value=5 years actionable=True
 32 681 338 33	role=staticText label=This is the usual interval. Your practice knows what suits you.
 16 739 370 15	role=staticText label=Documents heading=True
@@ -56,7 +56,7 @@
 32 487 338 42	lines=1
 32 498 338 20	text=Optional lines=1
 32 574 182 18	text=Remind me of the booster lines=1
-32 634 53 18	text=Interval lines=1
+32 635 53 18	text=Interval lines=1
 297 633 57 20	text=5 years lines=1
 32 681 338 33	text=This is the usual interval. Your practice knows what suits you. lines=2
 16 739 370 15	text=Documents lines=1
@@ -75,7 +75,7 @@
 16 62 44 44	id=BackButton role=button label=Zurück actionable=True
 342 62 44 44	id=vaccinations.toolbar.add role=button label=Impfung erfassen actionable=True
 0 62 402 812	id=vaccinations.sheet role=other
-32 -306 338 69	id=vaccinations.field.vaccine role=button label=Impfstoff, FSME (Frühsommer-Meningoenzephalitis) actionable=True
+32 -342 338 105	id=vaccinations.field.vaccine role=button label=Impfstoff, FSME (Frühsommer-Meningoenzephalitis) actionable=True
 32 -191 338 35	id=vaccinations.field.name role=textField label=wie im Impfpass angegeben actionable=True
 32 -140 338 79	id=vaccinations.field.date role=other
 32 -140 80 32	role=staticText label=Datum
@@ -108,10 +108,10 @@
 32 522 213 32	text=Grippe (Influenza) lines=1
 32 557 270 29	text=2. Okt. 2025, Auffrischung lines=1
 146 71 110 27	text=Impfungen lines=1
-32 -306 108 32	text=Impfstoff lines=1
-32 -270 338 32	text=FSME (Frühsommer-Meningoenzephalitis) lines=1
+32 -342 108 32	text=Impfstoff lines=1
+32 -306 338 68	text=FSME (Frühsommer-Meningoenzephalitis) lines=2
 32 -191 338 35	lines=1
-32 -191 338 35	text=wie im Impfpass angegeben lines=1
+32 -191 338 35	text=wie im Impfpass angegeben lines=1 cut=True
 32 -140 80 32	text=Datum lines=1
 44 -100 176 35	text=30. Nov. 2026 lines=1
 32 -29 111 32	text=Dosis-Nr. lines=1
@@ -155,7 +155,7 @@
 32 487 338 42	id=vaccinations.field.note role=textField label=Optional actionable=True
 32 561 338 44	id=vaccinations.field.booster role=switch label=An die Auffrischung erinnern value=1 actionable=True
 32 621 338 44	id=vaccinations.field.boosterInterval role=other
-32 634 59 18	role=staticText label=Abstand
+32 635 59 18	role=staticText label=Abstand
 296 633 74 20	role=button label=Abstand value=5 Jahre actionable=True
 32 681 338 33	role=staticText label=Das ist der übliche Abstand. Was für dich passt, weiß deine Praxis.
 16 739 370 15	role=staticText label=Dokumente heading=True
@@ -188,7 +188,7 @@
 32 487 338 42	lines=1
 32 498 338 20	text=Optional lines=1
 32 574 203 18	text=An die Auffrischung erinnern lines=1
-32 634 59 18	text=Abstand lines=1
+32 635 59 18	text=Abstand lines=1
 296 633 58 20	text=5 Jahre lines=1
 32 681 338 33	text=Das ist der übliche Abstand. Was für dich passt, weiß deine Praxis. lines=2
 16 739 370 15	text=Dokumente lines=1
@@ -221,7 +221,7 @@
 32 498 338 42	id=vaccinations.field.note role=textField label=선택 사항 actionable=True
 32 572 338 44	id=vaccinations.field.booster role=switch label=추가 접종 알림 받기 value=1 actionable=True
 32 632 338 44	id=vaccinations.field.boosterInterval role=other
-32 643 28 22	role=staticText label=간격
+32 644 28 22	role=staticText label=간격
 328 642 42 25	role=button label=간격 value=5년 actionable=True
 32 692 333 19	role=staticText label=일반적인 간격이에요. 나에게 맞는 간격은 병원에 물어보세요.
 16 735 370 19	role=staticText label=문서 heading=True
@@ -254,7 +254,7 @@
 32 498 338 42	lines=1
 32 507 338 25	text=선택 사항 lines=1
 32 583 122 22	text=추가 접종 알림 받기 lines=1
-32 643 28 22	text=간격 lines=1
+32 644 28 22	text=간격 lines=1
 328 642 26 25	text=5년 lines=1
 32 692 333 19	text=일반적인 간격이에요. 나에게 맞는 간격은 병원에 물어보세요. lines=1
 16 735 370 19	text=문서 lines=1

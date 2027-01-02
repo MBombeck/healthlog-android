@@ -3,6 +3,7 @@ package dev.healthlog.android.screens.dashboard
 import androidx.compose.runtime.Composable
 import dev.healthlog.android.models.InjectionSite
 import dev.healthlog.android.models.Medication
+import dev.healthlog.android.models.MedicationIntake
 import dev.healthlog.android.screens.insights.InsightsScoreCardDetail
 
 /**
@@ -23,9 +24,13 @@ class DashboardDoors(
     val openAccount: () -> Unit = {},
     /** The page of the health data of the phone. */
     val openHealthSync: () -> Unit = {},
+    /** The page of the server, with the entries that are not on it. */
+    val openServerSync: () -> Unit = {},
     val openCustomization: () -> Unit = {},
     /** The form of a new entry. */
     val openCapture: () -> Unit = {},
-    /** Asks for the injection site of a dose. Null as long as no page brings the sheet: the dose is taken without one, as in the medications. */
-    val siteCapture: (@Composable (medication: Medication, onConfirm: (InjectionSite?) -> Unit, onCancel: () -> Unit) -> Unit)? = null,
+    /** Asks for the injection site of a dose. Null takes the dose without one. */
+    val siteCapture: (@Composable (medication: Medication, onConfirm: (InjectionSite?) -> Unit) -> Unit)? = null,
+    /** The form for a dose that is hours ahead. */
+    val intakeForm: @Composable (dose: MedicationIntake) -> Unit = {},
 )

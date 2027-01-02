@@ -28,7 +28,6 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.graphicsLayer
-import androidx.compose.ui.hapticfeedback.HapticFeedbackType
 import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.semantics.LiveRegionMode
@@ -51,6 +50,7 @@ import dev.healthlog.android.designsystem.HLCardLabel
 import dev.healthlog.android.designsystem.HLColor
 import dev.healthlog.android.designsystem.HLConfirmGlyph
 import dev.healthlog.android.designsystem.HLDateFormat
+import dev.healthlog.android.designsystem.HLHaptic
 import dev.healthlog.android.designsystem.HLIconSize
 import dev.healthlog.android.designsystem.HLLayout
 import dev.healthlog.android.designsystem.HLLinkButton
@@ -267,8 +267,8 @@ fun MoodScreen(store: MoodStore, catalog: MoodTagCatalogStore, management: MoodT
     val dismiss = LocalDismiss.current
     val haptics = LocalHapticFeedback.current
     LaunchedEffect(Unit) { store.revalidateIfStale() }
-    OnChange(state.tapImpactCount) { _, _ -> haptics.performHapticFeedback(HapticFeedbackType.GestureThresholdActivate) }
-    OnChange(state.tapCount) { _, _ -> haptics.performHapticFeedback(HapticFeedbackType.Confirm) }
+    OnChange(state.tapImpactCount) { _, _ -> haptics.performHapticFeedback(HLHaptic.threshold) }
+    OnChange(state.tapCount) { _, _ -> haptics.performHapticFeedback(HLHaptic.success) }
 
     HLSheetScaffold(
         localizedString("How are you?"),

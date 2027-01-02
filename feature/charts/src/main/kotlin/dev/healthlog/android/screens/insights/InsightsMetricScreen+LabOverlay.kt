@@ -212,19 +212,21 @@ private fun labPicker(model: ChartLabOverlayModel, markers: List<TimelineLabMark
 
 @Composable
 private fun optionRow(title: String, trailing: @Composable () -> Unit) {
+    // A link takes all the width it is given, and the title beside it would have none.
+    val control = @Composable { Box(Modifier.width(IntrinsicSize.Max)) { trailing() } }
     Box(Modifier.heightIn(min = 44.dp), Alignment.CenterStart) {
         ViewThatFits(
             forms = listOf<@Composable () -> Unit>(
                 {
                     Row(Modifier.fillMaxWidth(), Arrangement.spacedBy(HLSpace.sm * 3), Alignment.CenterVertically) {
                         Text(title, HLTextRole.prose, Modifier.weight(1f))
-                        trailing()
+                        control()
                     }
                 },
                 {
                     Column(Modifier.fillMaxWidth(), Arrangement.spacedBy(HLSpace.xxs)) {
                         Text(title, HLTextRole.prose)
-                        trailing()
+                        control()
                     }
                 },
             ),

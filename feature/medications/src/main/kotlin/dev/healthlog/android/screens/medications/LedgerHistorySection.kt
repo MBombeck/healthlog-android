@@ -204,6 +204,8 @@ object LedgerHistoryRow {
 
     /** A dose to come is never marked, and a planned one without a row has nothing to write to. */
     fun offers(row: MedicationDoseHistoryRow, now: Instant): Offers {
+        // The server has nothing to correct yet. Taken back it is never sent.
+        if (row.waits) return Offers(marksTaken = false, marksSkipped = false, pins = false, unpins = false, deletes = true)
         val hasIntake = row.intake?.id != null
         val canRetroMark = hasIntake && row.at <= now && row.status != MedicationDoseHistoryStatus.upcoming
         val currentlyTaken = row.status == MedicationDoseHistoryStatus.takenOnTime || row.status == MedicationDoseHistoryStatus.takenLate ||
@@ -264,3 +266,5 @@ fun LedgerHistoryRow(row: MedicationDoseHistoryRow, actions: LedgerActions, now:
         if (dose != null) HLHistoryRow(timestamp, dose, detail = detail, status = status) else HLRow(timestamp, detail = detail, status = status)
     }
 }
+
+// omitted: scheduledDose: the plan of today says nothing about that day, see shownDose

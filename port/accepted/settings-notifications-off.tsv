@@ -49,7 +49,7 @@
 32 2653 338 18	role=staticText label=Lock screen privacy heading=True
 32 2695 338 44	id=NotificationsScreen.hideMedicationNameToggle role=switch label=Hide medication name value=0 actionable=True
 32 2755 338 76	id=NotificationsScreen.hideNotificationContentToggle role=switch label=Hide content in notifications, Notifications show a neutral text only. No medication names or readings end up in the phone's notification history. value=0 actionable=True
-32 2847 338 30	role=staticText label=Reminders then show a generic label instead of the medication name.
+32 2847 338 30	role=staticText label=Reminders and the widget then show a generic label instead of the medication name.
 32 2926 338 18	role=staticText label=Diagnostics heading=True
 32 2968 338 44	id=notifications.test role=button label=Send test notification actionable=True
 32 3028 338 44	id=notifications.diagnostics.entry role=button label=Reminder log actionable=True
@@ -109,7 +109,7 @@
 32 2708 158 18	text=Hide medication name lines=1
 32 2768 197 18	text=Hide content in notifications lines=1
 32 2801 338 30	text=Notifications show a neutral text only. No medication names or readings end up in the phone's notification history. lines=2
-32 2847 338 30	text=Reminders then show a generic label instead of the medication name. lines=2
+32 2847 338 30	text=Reminders and the widget then show a generic label instead of the medication name. lines=2
 32 2926 338 18	text=Diagnostics lines=1
 70 2981 150 18	text=Send test notification lines=1
 70 3041 93 18	text=Reminder log lines=1
@@ -168,13 +168,13 @@
 32 3692 338 68	role=staticText label=Sperrbildschirm-Privatsphäre heading=True
 32 3785 338 68	id=NotificationsScreen.hideMedicationNameToggle role=switch label=Medikamentenname verbergen value=0 actionable=True
 32 3869 338 259	id=NotificationsScreen.hideNotificationContentToggle role=switch label=Inhalt in Mitteilungen ausblenden, Mitteilungen zeigen nur einen neutralen Text. Weder Medikamente noch Werte landen im Benachrichtigungsverlauf des Telefons. value=0 actionable=True
-32 4144 338 93	role=staticText label=Erinnerungen zeigen dann eine allgemeine Bezeichnung statt des Medikamentennamens.
-32 4285 115 32	role=staticText label=Diagnose heading=True
-32 4342 338 83	id=notifications.test role=button label=Test-Mitteilung senden actionable=True
-32 4441 338 83	id=notifications.diagnostics.entry role=button label=Erinnerungsprotokoll actionable=True
-32 4540 338 93	role=staticText label=Zeigt auf diesem Telefon, wie eine Erinnerung ankommt. Es wird nichts gesendet.
-32 4680 270 32	role=staticText label=System-Einstellungen heading=True
-32 4733 338 119	id=notifications.systemSettings role=button label=System-Einstellungen öffnen actionable=True
+32 4144 338 125	role=staticText label=Erinnerungen und das Widget zeigen dann eine allgemeine Bezeichnung statt des Medikamentennamens.
+32 4317 115 32	role=staticText label=Diagnose heading=True
+32 4374 338 83	id=notifications.test role=button label=Test-Mitteilung senden actionable=True
+32 4473 338 83	id=notifications.diagnostics.entry role=button label=Erinnerungsprotokoll actionable=True
+32 4572 338 93	role=staticText label=Zeigt auf diesem Telefon, wie eine Erinnerung ankommt. Es wird nichts gesendet.
+32 4712 270 32	role=staticText label=System-Einstellungen heading=True
+32 4765 338 119	id=notifications.systemSettings role=button label=System-Einstellungen öffnen actionable=True
 138 71 126 27	role=staticText label=Mitteilungen heading=True
 16 62 44 44	id=BackButton role=button label=Zurück actionable=True
 342 62 44 44	id=notifications.info role=button label=Info zu Mitteilungen actionable=True
@@ -228,13 +228,13 @@
 32 3785 265 68	text=Medikamentenname verbergen lines=2
 32 3869 265 68	text=Inhalt in Mitteilungen ausblenden lines=2
 32 3940 338 189	text=Mitteilungen zeigen nur einen neutralen Text. Weder Medikamente noch Werte landen im Benachrichtigungsverlauf des Telefons. lines=6
-32 4144 338 93	text=Erinnerungen zeigen dann eine allgemeine Bezeichnung statt des Medikamentennamens. lines=3
-32 4285 115 32	text=Diagnose lines=1
-32 4392 275 32	text=Test-Mitteilung senden lines=1
-32 4491 248 32	text=Erinnerungsprotokoll lines=1
-32 4540 338 93	text=Zeigt auf diesem Telefon, wie eine Erinnerung ankommt. Es wird nichts gesendet. lines=3
-32 4680 270 32	text=System-Einstellungen lines=1
-32 4784 301 68	text=System-Einstellungen öffnen lines=2
+32 4144 338 125	text=Erinnerungen und das Widget zeigen dann eine allgemeine Bezeichnung statt des Medikamentennamens. lines=4
+32 4317 115 32	text=Diagnose lines=1
+32 4424 275 32	text=Test-Mitteilung senden lines=1
+32 4523 248 32	text=Erinnerungsprotokoll lines=1
+32 4572 338 93	text=Zeigt auf diesem Telefon, wie eine Erinnerung ankommt. Es wird nichts gesendet. lines=3
+32 4712 270 32	text=System-Einstellungen lines=1
+32 4816 301 68	text=System-Einstellungen öffnen lines=2
 138 71 126 27	text=Mitteilungen lines=1
 # germanLight
 32 144 338 18	role=staticText label=Geräteberechtigung heading=True
@@ -287,7 +287,7 @@
 32 2653 338 18	role=staticText label=Sperrbildschirm-Privatsphäre heading=True
 32 2695 338 44	id=NotificationsScreen.hideMedicationNameToggle role=switch label=Medikamentenname verbergen value=0 actionable=True
 32 2755 338 92	id=NotificationsScreen.hideNotificationContentToggle role=switch label=Inhalt in Mitteilungen ausblenden, Mitteilungen zeigen nur einen neutralen Text. Weder Medikamente noch Werte landen im Benachrichtigungsverlauf des Telefons. value=0 actionable=True
-32 2863 338 30	role=staticText label=Erinnerungen zeigen dann eine allgemeine Bezeichnung statt des Medikamentennamens.
+32 2863 338 30	role=staticText label=Erinnerungen und das Widget zeigen dann eine allgemeine Bezeichnung statt des Medikamentennamens.
 32 2942 338 18	role=staticText label=Diagnose heading=True
 32 2984 338 44	id=notifications.test role=button label=Test-Mitteilung senden actionable=True
 32 3044 338 44	id=notifications.diagnostics.entry role=button label=Erinnerungsprotokoll actionable=True
@@ -347,7 +347,7 @@
 32 2708 220 18	text=Medikamentenname verbergen lines=1
 32 2768 233 18	text=Inhalt in Mitteilungen ausblenden lines=1
 32 2801 338 46	text=Mitteilungen zeigen nur einen neutralen Text. Weder Medikamente noch Werte landen im Benachrichtigungsverlauf des Telefons. lines=3
-32 2863 338 30	text=Erinnerungen zeigen dann eine allgemeine Bezeichnung statt des Medikamentennamens. lines=2
+32 2863 338 30	text=Erinnerungen und das Widget zeigen dann eine allgemeine Bezeichnung statt des Medikamentennamens. lines=2
 32 2942 338 18	text=Diagnose lines=1
 70 2997 162 18	text=Test-Mitteilung senden lines=1
 70 3057 146 18	text=Erinnerungsprotokoll lines=1
@@ -378,7 +378,7 @@
 32 1206 338 44	id=NotificationsScreen.moodReminderToggle role=switch label=매일 알림 value=0 actionable=True
 32 1298 338 22	role=staticText label=나중에 알림 heading=True
 32 1344 338 44	id=NotificationsScreen.snoozeMinutes role=other
-32 1355 87 22	role=staticText label=다시 알림까지
+32 1356 87 22	role=staticText label=다시 알림까지
 317 1354 53 25	role=button label=다시 알림까지 value=30분 actionable=True
 32 1404 262 18	role=staticText label=모든 약에 적용돼요. 알림, 알람, 앱에서 모두 같아요.
 32 1470 338 22	role=staticText label=재고 부족 알림 heading=True
@@ -406,7 +406,7 @@
 32 2641 338 22	role=staticText label=잠금 화면 개인정보 보호 heading=True
 32 2687 338 44	id=NotificationsScreen.hideMedicationNameToggle role=switch label=약 이름 숨기기 value=0 actionable=True
 32 2747 338 80	id=NotificationsScreen.hideNotificationContentToggle role=switch label=알림 내용 숨기기, 알림에는 중립적인 문구만 표시돼요. 약 이름이나 측정값이 휴대폰의 알림 기록에 남지 않아요. value=0 actionable=True
-32 2843 274 18	role=staticText label=그러면 알림에 약 이름 대신 일반적인 문구가 표시돼요.
+32 2843 311 18	role=staticText label=그러면 알림과 위젯에 약 이름 대신 일반적인 문구가 표시돼요.
 32 2909 338 22	role=staticText label=진단 heading=True
 32 2956 338 44	id=notifications.test role=button label=테스트 알림 보내기 actionable=True
 32 3016 338 44	id=notifications.diagnostics.entry role=button label=알림 기록 actionable=True
@@ -438,7 +438,7 @@
 32 1160 338 22	text=기분 알림 lines=1
 32 1217 59 22	text=매일 알림 lines=1
 32 1298 338 22	text=나중에 알림 lines=1
-32 1355 87 22	text=다시 알림까지 lines=1
+32 1356 87 22	text=다시 알림까지 lines=1
 317 1354 36 25	text=30분 lines=1
 32 1404 262 18	text=모든 약에 적용돼요. 알림, 알람, 앱에서 모두 같아요. lines=1
 32 1470 338 22	text=재고 부족 알림 lines=1
@@ -466,7 +466,7 @@
 32 2698 91 22	text=약 이름 숨기기 lines=1
 32 2758 105 22	text=알림 내용 숨기기 lines=1
 32 2793 338 34	text=알림에는 중립적인 문구만 표시돼요. 약 이름이나 측정값이 휴대폰의 알림 기록에 남지 않아요. lines=2
-32 2843 274 18	text=그러면 알림에 약 이름 대신 일반적인 문구가 표시돼요. lines=1
+32 2843 311 18	text=그러면 알림과 위젯에 약 이름 대신 일반적인 문구가 표시돼요. lines=1
 32 2909 338 22	text=진단 lines=1
 70 2967 118 22	text=테스트 알림 보내기 lines=1
 70 3027 59 22	text=알림 기록 lines=1

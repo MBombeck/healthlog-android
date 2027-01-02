@@ -1,0 +1,268 @@
+# englishDark
+0 0 402 874	id=documents.detail role=other
+16 67 370 420	id=documents.detail.preview.pdf role=other label=Document preview
+16 511 370 20	role=staticText label=AI summary heading=True
+16 539 370 50	id=documents.detail.summary.pending role=staticText label=The summary is being prepared.
+32 557 14 14	role=progressIndicator
+16 605 370 269	id=documents.assist.section role=other
+32 621 165 48	id=documents.summary.summarise role=button label=Summarize actionable=True
+205 621 165 48	id=documents.assist.suggest role=button label=Suggest actionable=True
+32 677 338 44	id=documents.summary.showText role=button label=Show text actionable=True
+16 753 370 121	id=documents.summary.panel role=other
+32 784 270 18	role=staticText label=Extracted text heading=True
+326 769 44 44	role=button label=Close actionable=True
+32 838 314 20	role=staticText label=LDL-Cholesterin 131 mg/dl. TSH 1,2 mIU/l.
+32 906 338 44	id=documents.detail.reviewFacts role=button label=Check 2 items read actionable=True
+32 958 338 44	id=documents.detail.labValues role=button label=View 1 lab result actionable=True
+16 1042 370 20	role=staticText label=Details heading=True
+32 1086 24 14	role=staticText label=Title
+44 1116 314 20	id=documents.detail.title role=textField label=Title value=Laborbericht actionable=True
+32 1161 338 44	id=documents.detail.kind role=other
+32 1174 35 18	role=staticText label=Type
+278 1173 92 20	role=button label=Type value=Lab result actionable=True
+32 1217 338 34	id=documents.detail.date role=other
+32 1225 107 18	role=staticText label=Document date
+245 1217 125 34	role=button label=Nov 18, 2026 actionable=True
+32 1263 160 14	role=staticText label=Added Nov 18, 2026, 180 KB
+32 1325 338 18	role=staticText label=Linked conditions heading=True
+32 1367 338 44	id=documents.detail.linkCondition role=button label=Link actionable=True
+16 1443 370 106	id=documents.detail.imagingExams role=other
+32 1459 338 18	role=staticText label=Imaging exams heading=True
+32 1498 338 44	id=documents.detail.imagingExam role=button label=MRI, Knie right, Nov 12, 2026 actionable=True
+32 1574 338 44	id=visits.suggestion role=other
+32 1587 107 18	role=staticText label=Belongs to visit
+312 1586 58 20	role=button label=Belongs to visit value=None actionable=True
+32 1658 338 18	role=staticText label=Related heading=True
+32 1696 338 44	id=related.row.medication role=button label=Medication, Vitamin D3 actionable=True
+150 74 102 20	role=staticText label=Laborbericht heading=True
+16 62 44 44	id=BackButton role=button label=Back actionable=True
+298 62 44 44	id=documents.chat.open role=button label=Ask actionable=True
+342 62 44 44	id=documents.detail.menu role=button label=More actionable=True
+16 511 370 20	text=AI summary lines=1
+54 555 316 18	text=The summary is being prepared. lines=1
+85 635 89 20	text=Summarize lines=1
+268 635 66 20	text=Suggest lines=1
+165 690 71 18	text=Show text lines=1
+32 784 270 18	text=Extracted text lines=1
+32 838 314 20	text=LDL-Cholesterin 131 mg/dl. TSH 1,2 mIU/l. lines=1
+70 919 136 18	text=Check 2 items read lines=1
+70 971 114 18	text=View 1 lab result lines=1
+16 1042 370 20	text=Details lines=1
+32 1086 24 14	text=Title lines=1
+44 1116 314 20	text=Laborbericht lines=1
+32 1174 35 18	text=Type lines=1
+278 1173 76 20	text=Lab result lines=1
+32 1225 107 18	text=Document date lines=1
+257 1224 101 20	text=Nov 18, 2026 lines=1
+32 1263 160 14	text=Added Nov 18, 2026, 180 KB lines=1
+32 1325 338 18	text=Linked conditions lines=1
+70 1380 29 18	text=Link lines=1
+32 1459 338 18	text=Imaging exams lines=1
+70 1503 103 18	text=MRI, Knie right lines=1
+70 1523 75 14	text=Nov 12, 2026 lines=1
+32 1587 107 18	text=Belongs to visit lines=1
+312 1586 42 20	text=None lines=1
+32 1658 338 18	text=Related lines=1
+70 1709 77 18	text=Vitamin D3 lines=1
+150 74 102 20	text=Laborbericht lines=1
+# germanLargestFont
+0 0 402 874	id=documents.detail role=other
+16 -171 370 420	id=documents.detail.preview.pdf role=other label=Dokumentvorschau
+16 273 370 35	role=staticText label=KI-Zusammenfassung heading=True
+16 316 370 100	id=documents.detail.summary.pending role=staticText label=Die Zusammenfassung wird erstellt.
+32 359 14 14	role=progressIndicator
+16 432 370 442	id=documents.assist.section role=other
+32 448 338 48	id=documents.assist.suggest role=button label=Vorschlagen actionable=True
+32 504 338 48	id=documents.summary.summarise role=button label=Zusammenfassen actionable=True
+32 560 338 44	id=documents.summary.showText role=button label=Text anzeigen actionable=True
+16 636 370 238	id=documents.summary.panel role=other
+32 652 178 32	role=staticText label=Erkannter Text heading=True
+32 692 64 64	role=button label=Schließen actionable=True
+32 781 338 77	role=staticText label=LDL-Cholesterin 131 mg/dl. TSH 1,2 mIU/l.
+32 906 338 119	id=documents.detail.reviewFacts role=button label=2 erkannte Angaben prüfen actionable=True
+32 1033 338 70	id=documents.detail.labValues role=button label=1 Laborwert ansehen actionable=True
+16 1143 370 35	role=staticText label=Details heading=True
+32 1201 45 29	role=staticText label=Titel
+44 1246 314 35	id=documents.detail.title role=textField label=Titel value=Laborbericht actionable=True
+32 1305 338 69	id=documents.detail.kind role=other
+32 1305 44 32	role=staticText label=Typ
+32 1341 185 32	role=button label=Typ value=Laborbefund actionable=True
+32 1385 338 79	id=documents.detail.date role=other
+32 1385 201 32	role=staticText label=Dokumentdatum
+32 1422 193 43	role=button label=18. Nov. 2026 actionable=True
+32 1476 338 61	role=staticText label=Hinzugefügt am 18. Nov. 2026, 180 KB
+32 1585 313 32	role=staticText label=Verknüpfte Erkrankungen heading=True
+32 1642 338 83	id=documents.detail.linkCondition role=button label=Verknüpfen actionable=True
+16 1757 370 211	id=documents.detail.imagingExams role=other
+32 1773 338 68	role=staticText label=Bildgebende Untersuchungen heading=True
+32 1861 338 98	id=documents.detail.imagingExam role=button label=MRT, Knie rechts, 12. Nov. 2026 actionable=True
+32 1991 338 69	id=visits.suggestion role=other
+32 1991 206 32	role=staticText label=Gehört zu Termin
+32 2028 107 32	role=button label=Gehört zu Termin value=Keiner actionable=True
+32 2100 121 32	role=staticText label=Verknüpft heading=True
+32 2153 338 70	id=related.row.medication role=button label=Medikament, Vitamin D3 actionable=True
+136 71 131 27	role=staticText label=Laborbericht heading=True
+16 62 44 44	id=BackButton role=button label=Zurück actionable=True
+298 62 44 44	id=documents.chat.open role=button label=Fragen actionable=True
+342 62 44 44	id=documents.detail.menu role=button label=Mehr actionable=True
+16 273 370 35	text=KI-Zusammenfassung lines=1
+54 332 316 68	text=Die Zusammenfassung wird erstellt. lines=2
+140 455 164 35	text=Vorschlagen lines=1
+107 511 233 35	text=Zusammenfassen lines=1
+116 566 169 32	text=Text anzeigen lines=1
+32 652 178 32	text=Erkannter Text lines=1
+32 781 338 77	text=LDL-Cholesterin 131 mg/dl. TSH 1,2 mIU/l. lines=2
+32 957 307 68	text=2 erkannte Angaben prüfen lines=2
+32 1070 247 32	text=1 Laborwert ansehen lines=1
+16 1143 370 35	text=Details lines=1
+32 1201 45 29	text=Titel lines=1
+44 1246 314 35	text=Laborbericht lines=1
+32 1305 44 32	text=Typ lines=1
+32 1341 157 32	text=Laborbefund lines=1
+32 1385 201 32	text=Dokumentdatum lines=1
+44 1426 169 35	text=18. Nov. 2026 lines=1
+32 1476 338 61	text=Hinzugefügt am 18. Nov. 2026, 180 KB lines=2
+32 1585 313 32	text=Verknüpfte Erkrankungen lines=1
+32 1692 138 32	text=Verknüpfen lines=1
+32 1773 338 68	text=Bildgebende Untersuchungen lines=2
+32 1896 203 32	text=MRT, Knie rechts lines=1
+32 1931 140 29	text=12. Nov. 2026 lines=1
+32 1991 206 32	text=Gehört zu Termin lines=1
+32 2028 79 32	text=Keiner lines=1
+32 2100 121 32	text=Verknüpft lines=1
+32 2191 133 32	text=Vitamin D3 lines=1
+136 71 131 27	text=Laborbericht lines=1
+# germanLight
+0 0 402 874	id=documents.detail role=other
+16 11 370 420	id=documents.detail.preview.pdf role=other label=Dokumentvorschau
+16 455 370 20	role=staticText label=KI-Zusammenfassung heading=True
+16 483 370 50	id=documents.detail.summary.pending role=staticText label=Die Zusammenfassung wird erstellt.
+32 501 14 14	role=progressIndicator
+16 549 370 325	id=documents.assist.section role=other
+32 565 338 48	id=documents.assist.suggest role=button label=Vorschlagen actionable=True
+32 621 338 48	id=documents.summary.summarise role=button label=Zusammenfassen actionable=True
+32 677 338 44	id=documents.summary.showText role=button label=Text anzeigen actionable=True
+16 753 370 121	id=documents.summary.panel role=other
+32 784 270 18	role=staticText label=Erkannter Text heading=True
+326 769 44 44	role=button label=Schließen actionable=True
+32 838 314 20	role=staticText label=LDL-Cholesterin 131 mg/dl. TSH 1,2 mIU/l.
+32 906 338 44	id=documents.detail.reviewFacts role=button label=2 erkannte Angaben prüfen actionable=True
+32 958 338 44	id=documents.detail.labValues role=button label=1 Laborwert ansehen actionable=True
+16 1042 370 20	role=staticText label=Details heading=True
+32 1086 24 14	role=staticText label=Titel
+44 1116 314 20	id=documents.detail.title role=textField label=Titel value=Laborbericht actionable=True
+32 1161 338 44	id=documents.detail.kind role=other
+32 1174 26 18	role=staticText label=Typ
+255 1173 115 20	role=button label=Typ value=Laborbefund actionable=True
+32 1217 338 34	id=documents.detail.date role=other
+32 1225 116 18	role=staticText label=Dokumentdatum
+241 1217 129 34	role=button label=18. Nov. 2026 actionable=True
+32 1263 217 14	role=staticText label=Hinzugefügt am 18. Nov. 2026, 180 KB
+32 1325 338 18	role=staticText label=Verknüpfte Erkrankungen heading=True
+32 1367 338 44	id=documents.detail.linkCondition role=button label=Verknüpfen actionable=True
+16 1443 370 106	id=documents.detail.imagingExams role=other
+32 1459 338 18	role=staticText label=Bildgebende Untersuchungen heading=True
+32 1498 338 44	id=documents.detail.imagingExam role=button label=MRT, Knie rechts, 12. Nov. 2026 actionable=True
+32 1574 338 44	id=visits.suggestion role=other
+32 1587 122 18	role=staticText label=Gehört zu Termin
+305 1586 65 20	role=button label=Gehört zu Termin value=Keiner actionable=True
+32 1658 338 18	role=staticText label=Verknüpft heading=True
+32 1696 338 44	id=related.row.medication role=button label=Medikament, Vitamin D3 actionable=True
+150 74 102 20	role=staticText label=Laborbericht heading=True
+16 62 44 44	id=BackButton role=button label=Zurück actionable=True
+298 62 44 44	id=documents.chat.open role=button label=Fragen actionable=True
+342 62 44 44	id=documents.detail.menu role=button label=Mehr actionable=True
+16 455 370 20	text=KI-Zusammenfassung lines=1
+54 499 316 18	text=Die Zusammenfassung wird erstellt. lines=1
+165 579 100 20	text=Vorschlagen lines=1
+145 635 141 20	text=Zusammenfassen lines=1
+151 690 100 18	text=Text anzeigen lines=1
+32 784 270 18	text=Erkannter Text lines=1
+32 838 314 20	text=LDL-Cholesterin 131 mg/dl. TSH 1,2 mIU/l. lines=1
+70 919 193 18	text=2 erkannte Angaben prüfen lines=1
+70 971 146 18	text=1 Laborwert ansehen lines=1
+16 1042 370 20	text=Details lines=1
+32 1086 24 14	text=Titel lines=1
+44 1116 314 20	text=Laborbericht lines=1
+32 1174 26 18	text=Typ lines=1
+255 1173 99 20	text=Laborbefund lines=1
+32 1225 116 18	text=Dokumentdatum lines=1
+253 1224 105 20	text=18. Nov. 2026 lines=1
+32 1263 217 14	text=Hinzugefügt am 18. Nov. 2026, 180 KB lines=1
+32 1325 338 18	text=Verknüpfte Erkrankungen lines=1
+70 1380 82 18	text=Verknüpfen lines=1
+32 1459 338 18	text=Bildgebende Untersuchungen lines=1
+70 1503 120 18	text=MRT, Knie rechts lines=1
+70 1523 78 14	text=12. Nov. 2026 lines=1
+32 1587 122 18	text=Gehört zu Termin lines=1
+305 1586 49 20	text=Keiner lines=1
+32 1658 338 18	text=Verknüpft lines=1
+70 1709 77 18	text=Vitamin D3 lines=1
+150 74 102 20	text=Laborbericht lines=1
+# koreanLight
+0 0 402 874	id=documents.detail role=other
+16 59 370 420	id=documents.detail.preview.pdf role=other label=문서 미리보기
+16 503 370 25	role=staticText label=AI 요약 heading=True
+16 535 370 54	id=documents.detail.summary.pending role=staticText label=요약을 준비하고 있어요.
+32 555 14 14	role=progressIndicator
+16 605 370 269	id=documents.assist.section role=other
+32 621 165 48	id=documents.summary.summarise role=button label=요약하기 actionable=True
+205 621 165 48	id=documents.assist.suggest role=button label=추천 actionable=True
+32 677 338 44	id=documents.summary.showText role=button label=텍스트 보기 actionable=True
+16 753 370 121	id=documents.summary.panel role=other
+32 781 270 22	role=staticText label=추출한 텍스트 heading=True
+326 769 44 44	role=button label=닫기 actionable=True
+32 838 314 20	role=staticText label=LDL-Cholesterin 131 mg/dl. TSH 1,2 mIU/l.
+32 906 338 44	id=documents.detail.reviewFacts role=button label=읽은 내용 2개 확인 actionable=True
+32 958 338 44	id=documents.detail.labValues role=button label=검사 결과 1개 보기 actionable=True
+16 1042 370 25	role=staticText label=세부 정보 heading=True
+32 1091 23 18	role=staticText label=제목
+44 1125 314 20	id=documents.detail.title role=textField label=제목 value=Laborbericht actionable=True
+32 1169 338 44	id=documents.detail.kind role=other
+32 1180 28 22	role=staticText label=종류
+287 1179 83 25	role=button label=종류 value=검사 결과 actionable=True
+32 1225 338 34	id=documents.detail.date role=other
+32 1231 59 22	role=staticText label=문서 날짜
+221 1225 149 34	role=button label=2026년 11월 18일 actionable=True
+32 1271 167 18	role=staticText label=추가: 2026년 11월 18일, 180 KB
+32 1337 338 22	role=staticText label=연결된 질환 heading=True
+32 1383 338 44	id=documents.detail.linkCondition role=button label=연결 actionable=True
+16 1459 370 110	id=documents.detail.imagingExams role=other
+32 1475 338 22	role=staticText label=영상 검사 heading=True
+32 1518 338 44	id=documents.detail.imagingExam role=button label=MRI, Knie 오른쪽, 2026년 11월 12일 actionable=True
+32 1594 338 44	id=visits.suggestion role=other
+32 1605 59 22	role=staticText label=관련 진료
+322 1603 48 25	role=button label=관련 진료 value=없음 actionable=True
+32 1678 338 22	role=staticText label=관련 항목 heading=True
+32 1720 338 44	id=related.row.medication role=button label=약, Vitamin D3 actionable=True
+150 74 102 20	role=staticText label=Laborbericht heading=True
+16 62 44 44	id=BackButton role=button label=뒤로 actionable=True
+298 62 44 44	id=documents.chat.open role=button label=질문 actionable=True
+342 62 44 44	id=documents.detail.menu role=button label=더 보기 actionable=True
+16 503 370 25	text=AI 요약 lines=1
+54 551 316 22	text=요약을 준비하고 있어요. lines=1
+98 633 63 25	text=요약하기 lines=1
+285 633 32 25	text=추천 lines=1
+165 688 73 22	text=텍스트 보기 lines=1
+32 781 270 22	text=추출한 텍스트 lines=1
+32 838 314 20	text=LDL-Cholesterin 131 mg/dl. TSH 1,2 mIU/l. lines=1
+70 917 118 22	text=읽은 내용 2개 확인 lines=1
+70 969 115 22	text=검사 결과 1개 보기 lines=1
+16 1042 370 25	text=세부 정보 lines=1
+32 1091 23 18	text=제목 lines=1
+44 1125 314 20	text=Laborbericht lines=1
+32 1180 28 22	text=종류 lines=1
+287 1179 67 25	text=검사 결과 lines=1
+32 1231 59 22	text=문서 날짜 lines=1
+233 1230 125 25	text=2026년 11월 18일 lines=1
+32 1271 167 18	text=추가: 2026년 11월 18일, 180 KB lines=1
+32 1337 338 22	text=연결된 질환 lines=1
+70 1394 28 22	text=연결 lines=1
+32 1475 338 22	text=영상 검사 lines=1
+70 1519 112 22	text=MRI, Knie 오른쪽 lines=1
+70 1543 92 18	text=2026년 11월 12일 lines=1
+32 1605 59 22	text=관련 진료 lines=1
+322 1603 32 25	text=없음 lines=1
+32 1678 338 22	text=관련 항목 lines=1
+70 1733 77 18	text=Vitamin D3 lines=1
+150 74 102 20	text=Laborbericht lines=1

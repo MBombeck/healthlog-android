@@ -15,6 +15,9 @@ import dev.healthlog.android.models.IntakeStatus
 import dev.healthlog.android.models.Medication
 import dev.healthlog.android.models.slotAt
 import dev.healthlog.android.repositories.MedicationsRepository
+import dev.healthlog.android.repositories.OutboxReplayService
+import dev.healthlog.android.repositories.recordFromReminderReturningReceipt
+import dev.healthlog.android.repositories.runOnce
 import dev.healthlog.android.repositories.settleOwnDose
 import dev.healthlog.android.services.ReachabilityProviding
 import dev.healthlog.android.stores.MedicationsStore.WriteOutcome
@@ -34,6 +37,7 @@ import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.asCoroutineDispatcher
+import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.runBlocking
 import kotlinx.coroutines.test.setMain
@@ -43,6 +47,7 @@ import org.junit.After
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNotEquals
 import org.junit.Assert.assertNull
+import org.junit.Assert.assertTrue
 import org.junit.Before
 import org.junit.Rule
 import org.junit.Test
@@ -209,6 +214,89 @@ class OverdueForDaysTest {
         assertNotEquals(case.due, store.tapDose(store.medication).named?.slotAt)
         val waiting = world.outbox.snapshot().single().payload.utf8()
         assertEquals(waiting, true, "2026-12-07T07:00:00" in waiting)
+    }
+
+    private suspend fun MedicationsStore.takeInTheForm() {
+        val day = formDaySlots(medication, day = now)
+        // Without a connection the doses of the day are not known, and the server finds the slot.
+        val reach = if (day is IntakeSlotAttribution.DaySlots.Known) IntakeSlotAttribution.DaySlots.Known(IntakeSlotAttribution.inReach(day.slots, takenAt = now, Calendar(berlin))) else day
+        val write = IntakeFormWrite(IntakeSlotAttribution.resolve(now, reach, skipped = false, countNear = true), now, skipped = false, dose = "", configuredDose = "")
+        logIntakeFree("med-1", write.takenAt, write.skipped, write.scheduledFor, forceSlotInstant = write.forceSlotInstant, extraDose = write.extraDose)
+    }
+
+    /** One of yesterday is known from the plan as well, and the take stands on another slot or on none: a reminder of before the plan was changed, an extra dose. */
+    @Test
+    fun `a plan counted from the last dose has nothing of yesterday open after any take that waits`() = onMain {
+        for (time in listOf("08:00", "23:30")) for (onSlot in listOf(true, false)) for (days in listOf(1L, 2L)) {
+            val store = open(Case(time, rolling, 7, Duration.ofDays(days).plusMinutes(40), berlin))
+            val name = "$case, on another slot: $onSlot"
+            assertEquals(name, case.due, store.tapDose(store.medication).recorded?.slotAt)
+            isDown = true
+            val slot = (case.due - Duration.ofDays(1)).takeIf { onSlot }
+            assertEquals(name, WriteOutcome.Queued, store.logIntakeFree("med-1", takenAt = now, skipped = false, scheduledFor = slot, extraDose = !onSlot))
+            assertNull(name, store.tapDose(store.medication).recorded)
+            assertEquals(name, emptyList<Any>(), store.openDosesOverMidnight(now))
+            store.load(force = true)
+            assertNull("$name, read again", store.tapDose(store.medication).recorded)
+            store.clearOnLogout()
+        }
+    }
+
+    /** The same, tapped through: whatever the card still offers is taken as well, and then the phone finds its connection. */
+    @Test
+    fun `a second tap while the first answer waits stores no second dose`() = onMain {
+        for (way in listOf("old reminder", "form without a time", "extra dose")) for (time in listOf("08:00", "23:30")) for (days in listOf(1L, 2L)) {
+            val store = open(Case(time, rolling, 7, Duration.ofDays(days).plusMinutes(40), berlin))
+            val repo = MedicationsRepository(world.api, world.outbox, swr, ledger, defaults)
+            val name = "$way, $case"
+            isDown = true
+            when (way) {
+                "old reminder" -> runCatching { repo.recordFromReminderReturningReceipt("med-1", case.due - Duration.ofDays(1), IntakeStatus.taken, now) }
+                else -> store.logIntakeFree("med-1", takenAt = now, skipped = false, extraDose = way == "extra dose")
+            }
+            store.load(force = true)
+            assertEquals(name, 1, world.outbox.snapshot().size)
+            advance(now.plusSeconds(300))
+            store.tapDose(store.medication).recorded?.takeIf { it.slotAt <= now }?.let { store.markIntakeQuick(it.id, IntakeStatus.taken) }
+            isDown = false
+            val replay = OutboxReplayService(outbox = world.outbox, medicationsRepo = repo, currentUserProvider = { "hermetic-user" }, clock = { now }, pause = {})
+            repeat(3) {
+                advance(now.plusSeconds(120))
+                replay.runOnce()
+                while (replay.isRunning) delay(20)
+            }
+            assertEquals("$name, everything was sent", 0, world.outbox.snapshot().size + world.outbox.deadLetterCount())
+            assertEquals("$name, doses stored", 1, doses.live.count { it.takenAt != null })
+            store.clearOnLogout()
+        }
+    }
+
+    /** Skipped in the morning, taken in the evening after all: neither the slot nor the take itself is open then. */
+    @Test
+    fun `skipped and then taken it is not open, with a connection or without`() = onMain {
+        for (plan in listOf(weekly, rolling)) for (days in listOf(0L, 2L)) for (offlineFrom in 0..2) {
+            val name = "$plan, $days days late, offline from step $offlineFrom"
+            val store = open(case.copy(plan = plan, after = Duration.ofDays(days).plusHours(1)))
+            fun assertDone(step: String) {
+                val shown = store.dueMedications.single()
+                assertTrue("$name, $step: ${shown.nextDueAt}", checkNotNull(shown.nextDueAt) > now)
+                assertNotEquals("$name, $step", true, shown.nextDueOverdue)
+                assertNull("$name, $step", store.tapDose(store.medication).recorded)
+            }
+            isDown = offlineFrom == 0
+            store.markIntakeQuick(checkNotNull(store.tapDose(store.medication).recorded).id, IntakeStatus.skipped)
+            store.load(force = true)
+            assertDone("skipped")
+            advance(now + Duration.ofHours(11))
+            isDown = offlineFrom <= 1
+            store.takeInTheForm()
+            assertDone("taken")
+            store.load(force = true)
+            assertDone("read again")
+            advance(now + Duration.ofHours(26))
+            assertDone("the evening after")
+            store.clearOnLogout()
+        }
     }
 
     /** The list on hand is from last week. What became of that dose nobody knows, and this week's is due. */

@@ -99,6 +99,13 @@ class LocalRemindersTest {
     /** The rule of the medication. "Every third day" is one the app cannot read. */
     @Volatile
     private var rule = "FREQ=DAILY"
+
+    /** A second plan beside it, with a comma in front. */
+    private var beside = ""
+
+    /** The rows of its history. */
+    private var planned = ""
+
     /** Holds the answers about other days. */
     @Volatile
     private var windowGate: CountDownLatch? = null
@@ -197,13 +204,14 @@ class LocalRemindersTest {
             listRefusal
         } else {
             listGate?.await(5, TimeUnit.SECONDS)
-            Answer.data("""[{"id":"med-1","name":"Lisinopril","dose":"10 mg","active":true,"schedules":[{"windowStart":"08:00","windowEnd":"09:00","timesOfDay":["08:00"],"rrule":"$rule"}]}]""")
+            Answer.data("""[{"id":"med-1","name":"Lisinopril","dose":"10 mg","active":true,"schedules":[{"windowStart":"08:00","windowEnd":"09:00","timesOfDay":["08:00"],"rrule":"$rule"}$beside]}]""")
         }
         "/api/medications/intake" -> if (request.method == "POST") {
             Answer.data("""{"id":"intake-1","medicationId":"med-1","scheduledFor":"${iso8601(eight)}","takenAt":"${iso8601(eight)}","status":"taken"}""")
         } else {
             Answer.data("""[{"id":"intake-1","medicationId":"med-1","scheduledAt":"${iso8601(eight)}","status":"$status"}]""")
         }
+        "/api/medications/med-1/dose-history" -> Answer.data("""{"from":"${iso8601(eight)}","to":"${iso8601(eight)}","rows":[$planned]}""")
         "/api/medications/resolved-slots" -> {
             // What the server knew when it was asked.
             val slots = if (settledLastNight) """{"slotInstant":"${iso8601(lastNight)}","state":"taken"}""" else ""
@@ -413,6 +421,21 @@ class LocalRemindersTest {
         }
     }
 
+    /** The server would count it for the dose that rings, or ask whether it was that one. Until then the phone is quiet. */
+    @Test
+    fun `a dose without a slot that waits silences the one it is most likely for`() = onMain {
+        for (minutes in listOf(-60L, 20L, 240L)) {
+            val container = container(folder.newFolder())
+            container.refreshForReminders()
+            isDown = true
+            val outcome = container.medicationsStore.logIntakeFree("med-1", takenAt = eight.plusSeconds(minutes * 60), skipped = false)
+            assertEquals(MedicationsStore.WriteOutcome.Queued, outcome)
+            container.refreshForReminders()
+            container.localReminders?.settle()
+            assertEquals("$minutes", listOf(eight), phone.last?.resolved?.map { it.scheduledAt })
+        }
+    }
+
     @Test
     fun `a dose answered below an open page shows there at once, without the server`() = onMain {
         val container = container(folder.root)
@@ -521,6 +544,26 @@ class LocalRemindersTest {
         container.refreshForReminders()
         assertEquals("a new rule", asked + 1, windows.size)
         assertEquals(phone.last?.medications?.single()?.schedule, phone.last?.named?.single()?.schedule)
+    }
+
+    /** Which plan the last dose was of only the server knows. */
+    @Test
+    fun `it names those of a plan counted from the last dose beside another one`() = onMain {
+        ResolvedSlotsRoute.record(listOf(ResolvedSlotsRoute.featureKey), defaults)
+        beside = """,{"windowStart":"20:00","timesOfDay":["20:00"],"rollingIntervalDays":3}"""
+        val ahead = eight.plusSeconds(12 * 3600)
+        planned = """{"kind":"slot","at":"${iso8601(ahead)}","status":"upcoming"},{"kind":"slot","at":"${iso8601(eight)}","status":"taken_on_time","intake":{"id":"intake-1","scheduledFor":"${iso8601(eight)}","skipped":false}}"""
+        container().refreshForReminders()
+        assertEquals("the window has what is settled, the history the open one", listOf(lastNight, ahead), checkNotNull(phone.last).named.single().slots)
+    }
+
+    @Test
+    fun `a history it cannot read names nothing, so what was named before stays`() = onMain {
+        ResolvedSlotsRoute.record(listOf(ResolvedSlotsRoute.featureKey), defaults)
+        beside = """,{"windowStart":"20:00","timesOfDay":["20:00"],"rollingIntervalDays":3}"""
+        planned = "{"
+        container().refreshForReminders()
+        assertEquals(emptyList<Instant>(), checkNotNull(phone.last).named.single().slots)
     }
 
     @Test

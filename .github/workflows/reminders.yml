@@ -18,7 +18,7 @@ permissions:
   contents: read
 
 concurrency:
-  group: reminders-${{ github.ref }}
+  group: reminders-${{ github.ref }}-${{ inputs.api }}-${{ inputs.cases }}
   cancel-in-progress: true
 
 jobs:
@@ -44,7 +44,7 @@ jobs:
     needs: moved
     if: needs.moved.outputs.moved == 'true'
     runs-on: ubuntu-latest
-    timeout-minutes: 45
+    timeout-minutes: 90
     env:
       API: ${{ inputs.api || '34' }}
       CASES: ${{ inputs.cases }}

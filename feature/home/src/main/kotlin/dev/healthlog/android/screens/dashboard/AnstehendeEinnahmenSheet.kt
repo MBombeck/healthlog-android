@@ -13,7 +13,6 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.hapticfeedback.HapticFeedbackType
 import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.semantics.Role
@@ -33,6 +32,7 @@ import dev.healthlog.android.designsystem.HLCardLayout
 import dev.healthlog.android.designsystem.HLColor
 import dev.healthlog.android.designsystem.HLDateFormat
 import dev.healthlog.android.designsystem.HLEmptyState
+import dev.healthlog.android.designsystem.HLHaptic
 import dev.healthlog.android.designsystem.HLHitTarget
 import dev.healthlog.android.designsystem.HLIconSize
 import dev.healthlog.android.designsystem.HLPage
@@ -43,6 +43,7 @@ import dev.healthlog.android.designsystem.HLSheetSize
 import dev.healthlog.android.designsystem.HLText
 import dev.healthlog.android.designsystem.HLTextRole
 import dev.healthlog.android.designsystem.HLTimeFormat
+import dev.healthlog.android.designsystem.HlErrorBannerOverlay
 import dev.healthlog.android.designsystem.Image
 import dev.healthlog.android.designsystem.Sheet
 import dev.healthlog.android.designsystem.Text
@@ -64,6 +65,7 @@ import dev.healthlog.android.repositories.medication
 import dev.healthlog.android.services.MedicationServerResolvedSlots
 import dev.healthlog.android.stores.MedicationsStore
 import dev.healthlog.android.stores.MedicationsStore.WriteOutcome
+import dev.healthlog.android.stores.asksBeforeTaking
 import dev.healthlog.android.stores.derivedTodayIntakes
 import dev.healthlog.android.stores.doseStateAsOfLabel
 import dev.healthlog.android.stores.isDoseStateUnconfirmed
@@ -71,6 +73,7 @@ import dev.healthlog.android.stores.markIntakeQuickUndoable
 import dev.healthlog.android.stores.openDosesOverMidnight
 import dev.healthlog.android.util.Calendar
 import dev.healthlog.android.util.HLClock
+import dev.healthlog.android.util.HLError
 import dev.healthlog.android.util.Task
 import dev.healthlog.android.util.UserDefaults
 import dev.healthlog.android.util.localized
@@ -88,50 +91,54 @@ data class QuickSiteCapture(val intakeId: String, val medication: Medication)
 fun AnstehendeEinnahmenSheet(store: MedicationsStore, doors: DashboardDoors = DashboardDoors(), now: () -> Instant = { HLClock.now() }) {
     val haptics = LocalHapticFeedback.current
     var siteCaptureTarget by remember { mutableStateOf<QuickSiteCapture?>(null) }
+    var askedAbout by remember { mutableStateOf<MedicationIntake?>(null) }
     val snapshot = AnstehendeEinnahmenSheet.makeSnapshot(store.derivedTodayIntakes, store.medications, now = now(), earlier = store.openDosesOverMidnight(now()))
+    var refusal by remember { mutableStateOf<HLError?>(null) }
     val markTaken = { intakeId: String, site: InjectionSite? ->
+        refusal = null
         Task {
-            if (store.markIntakeQuickUndoable(intakeId, IntakeStatus.taken, injectionSite = site) !is WriteOutcome.Failed) haptics.performHapticFeedback(HapticFeedbackType.Confirm)
+            val outcome = store.markIntakeQuickUndoable(intakeId, IntakeStatus.taken, injectionSite = site)
+            // iOS says nothing here, and the ring just goes back.
+            if (outcome is WriteOutcome.Failed) refusal = outcome.error else haptics.performHapticFeedback(HLHaptic.success)
         }
         Unit
     }
     // It only shows something: a cross, nothing to confirm; every row records its own dose.
     HLSheetScaffold(localizedString("dashboard.intakesSheet.title"), size = HLSheetSize.Standard) {
-        HLPage {
-            if (snapshot.rows.isEmpty()) {
-                HLEmptyState(
-                    "pills.fill", localizedString("dashboard.intakesSheet.empty.title"), Modifier.testTag("dashboard.intakesSheet.empty"),
-                    message = localizedString("dashboard.intakesSheet.empty.subtitle"),
-                )
-            } else {
-                Text(
-                    when {
-                        // Before the doses of today are confirmed only how many are planned.
-                        store.isDoseStateUnconfirmed -> localizedString("dashboard.compliance.dosesToday %lld", snapshot.rows.size)
-                        else -> store.doseStateAsOfLabel ?: snapshot.subtitle
-                    },
-                    HLTextRole.factLabel,
-                    Modifier.fillMaxWidth().testTag("dashboard.intakesSheet.subtitle"),
-                )
-                TodayDosesCard(snapshot.rows, store) { row ->
-                    if (row.medication.injectionSiteCaptureEnabled && doors.siteCapture != null) {
-                        siteCaptureTarget = QuickSiteCapture(row.intake.id, row.medication)
-                    } else {
-                        markTaken(row.intake.id, null)
+        HlErrorBannerOverlay(refusal) {
+            HLPage {
+                if (snapshot.rows.isEmpty()) {
+                    HLEmptyState(
+                        "pills.fill", localizedString("dashboard.intakesSheet.empty.title"), Modifier.testTag("dashboard.intakesSheet.empty"),
+                        message = localizedString("dashboard.intakesSheet.empty.subtitle"),
+                    )
+                } else {
+                    Text(
+                        when {
+                            // Before the doses of today are confirmed only how many are planned.
+                            store.isDoseStateUnconfirmed -> localizedString("dashboard.compliance.dosesToday %lld", snapshot.rows.size)
+                            else -> store.doseStateAsOfLabel ?: snapshot.subtitle
+                        },
+                        HLTextRole.factLabel,
+                        Modifier.fillMaxWidth().testTag("dashboard.intakesSheet.subtitle"),
+                    )
+                    TodayDosesCard(snapshot.rows, store) { row ->
+                        when {
+                            store.asksBeforeTaking(row.intake, now()) -> askedAbout = row.intake
+                            row.medication.injectionSiteCaptureEnabled && doors.siteCapture != null -> siteCaptureTarget = QuickSiteCapture(row.intake.id, row.medication)
+                            else -> markTaken(row.intake.id, null)
+                        }
                     }
                 }
             }
         }
         Sheet(siteCaptureTarget, { siteCaptureTarget = null }) { target ->
-            doors.siteCapture?.invoke(
-                target.medication,
-                { site ->
-                    siteCaptureTarget = null
-                    markTaken(target.intakeId, site)
-                },
-                { siteCaptureTarget = null },
-            )
+            doors.siteCapture?.invoke(target.medication) { site ->
+                siteCaptureTarget = null
+                markTaken(target.intakeId, site)
+            }
         }
+        Sheet(askedAbout, { askedAbout = null }) { doors.intakeForm(it) }
     }
 }
 

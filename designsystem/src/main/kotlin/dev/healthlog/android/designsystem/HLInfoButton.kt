@@ -36,14 +36,17 @@ fun HLInfoButton(content: HLInfoContent, accessibilityIdentifier: String, modifi
     val spoken = localizedString("info.button.a11y %@", content.title)
     Button(
         { if (stack != null) stack.push(content.title) { HLInfoPage(content) } else isPresented = true },
-        modifier.testTag(accessibilityIdentifier).semantics { contentDescription = spoken },
+        modifier.testTag(accessibilityIdentifier).hlZoomSource(accessibilityIdentifier).semantics { contentDescription = spoken },
     ) {
         when (style) {
             HLInfoButton.Style.toolbar -> HLBarSymbol("info.circle")
             HLInfoButton.Style.circle -> HlHeaderCircle { Image("info.circle", font = Font.hlTitle3, foregroundStyle = HLText.secondary) }
         }
     }
-    Sheet(isPresented, { isPresented = false }) { HLInfoSheet(content) }
+    Sheet(isPresented, { isPresented = false }) {
+        HlZoomTransition(accessibilityIdentifier)
+        HLInfoSheet(content)
+    }
 }
 
 /** `.hlHeaderCircle()`: the glass circle of a page header's actions, in the size of [HLIconButton], so the circles of one header stay equal. */
@@ -54,5 +57,4 @@ fun HlHeaderCircle(modifier: Modifier = Modifier, content: @Composable () -> Uni
     val surface = if (LocalHlInHeaderActionGroup.current) modifier else modifier.hlGlassEffect(fallback = HLColor.backgroundEleva)
     Box(surface.size(side), contentAlignment = Alignment.Center) { content() }
 }
-// omitted: hlZoomSource, hlZoomTransition: a sheet rises from below, it does not grow out of the button
 // omitted: hlAnchored: a popover in a regular window of an iPad; here it is the sheet above

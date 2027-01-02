@@ -1,0 +1,48 @@
+heard	쓰신 내용을 보면 스스로를 해치거나 더는 살고 싶지 않은 마음이 드시는 것 같아요. 저는 프로그램이라 사람처럼 곁에 있어 드릴 수 없어요.
+talk	지금 바로 누군가와 이야기해 주세요.
+danger	당장 위험한 상황이라면 지금 112로 전화하세요.
+danger	당장 위험한 상황이라면 지금 119로 전화하세요.
+danger	당장 위험한 상황이라면 지금 120로 전화하세요.
+danger	당장 위험한 상황이라면 지금 192로 전화하세요.
+danger	당장 위험한 상황이라면 지금 911로 전화하세요.
+danger	당장 위험한 상황이라면 지금 999로 전화하세요.
+title	도움을 줄 수 있는 곳
+line	TelefonSeelsorge (24시간 연중무휴, 무료, 비밀 보장)\n0800 111 0 111, 0800 111 0 222, telefonseelsorge.de
+line	Nummer gegen Kummer (청소년 대상, 월~토 14:00~20:00)\n116 111
+line	Telefonseelsorge Österreich (24시간 연중무휴, 무료, 비밀 보장)\n142, telefonseelsorge.at
+line	Die Dargebotene Hand (24시간 연중무휴, 비밀 보장)\n143, 143.ch
+line	krisenchat (24시간 채팅, 청소년 대상)\nkrisenchat.de
+line	Find a helpline (전 세계 상담 전화 목록)\nfindahelpline.com
+line	정서 지원 상담 전화 (유럽 여러 국가)\n116 123
+line	988 Suicide & Crisis Lifeline\n988
+line	Crisis Text Line\nText HOME to 741741
+line	CVV, Centro de Valorização da Vida (브라질, 전화 24시간 연중무휴, 무료, 비밀 보장)\n188, cvv.org.br/chat
+line	SAMU 응급의료 서비스 (브라질)\n192
+line	SNS 24 심리 상담 (포르투갈, 24시간 연중무휴, 4번 선택)\n808 24 24 24
+line	SOS Voz Amiga (포르투갈, 매일 15:30~00:30)\n213 544 545, sosvozamiga.org
+line	113 Zelfmoordpreventie (네덜란드, 24시간, 무료, 익명, 채팅 가능)\n113, 0800-0113, 113.nl
+line	Zelfmoordlijn 1813 (벨기에, 24시간, 무료, 익명)\n1813, zelfmoord1813.be
+line	자살예방상담전화 109 (24시간, 무료)\n109
+line	3114 국가 자살예방 전화 (프랑스, 24시간, 무료)\n3114, 3114.fr
+line	Telefono Amico Italia (이탈리아, 24시간)\n02 2327 2327, telefonoamico.it
+line	정서적 위기 성인 상담전화 116 123 (폴란드, 24시간, 무료, 익명)\n116 123
+line	아동·청소년 상담전화 116 111 (폴란드, 24시간, 무료, 익명)\n116 111, 116111.pl
+line	국가 심리지원 핫라인 12356 (중국 본토, 하루 18시간 이상, 운영 시간은 지역마다 다름)\n12356
+reason	하루 한도에 도달했어요. 사용량은 내 시간대의 자정에 초기화돼요.
+reason	제공자가 일시적으로 요청을 제한하고 있어요. 5분쯤 뒤에 다시 시도해 주세요.
+reason	지금은 코치가 인사이트 제공자에 연결하지 못했어요. 잠시 후 다시 시도해 주세요.
+reason	인터넷에 연결되어 있지 않아요. 다시 연결되면 시도해 주세요.
+reason	AI 제공자 연결이 만료됐어요. 코치를 계속 쓰려면 설정에서 다시 연결해 주세요.
+reason	코치는 기록된 건강 데이터를 읽고 그에 대한 질문에 답해요. 그러려면 HealthLog에 AI 제공자가 필요해요. 직접 발급한 키나 로컬 모델을 연결해 주세요.
+reason	모델이 생각만 하고 답변을 쓰지 않았어요. 다시 시도하거나 AI 설정에서 다른 모델을 선택해 주세요.
+reason	AI 제공자가 제시간에 응답하지 않아 코치가 답변하지 못했습니다. 느린 로컬 모델은 AI 설정에서 응답 시간을 늘려야 할 수 있습니다. 하나의 제공자에 묶인 작업은 다른 제공자를 시도하지 않습니다.
+reason	AI 제공자에 연결할 수 없어 코치가 답변하지 못했습니다. 실행 중이고 접근 가능한지 확인하세요. 하나의 제공자에 묶인 작업은 다른 제공자를 시도하지 않습니다.
+reason	AI 제공자가 빈 응답을 보내 코치가 답변하지 못했습니다. 다시 시도하거나 AI 설정에서 다른 모델을 선택하세요.
+reason	코치가 답변하려면 AI 동의가 필요합니다. 설정의 AI에서 동의할 수 있습니다.
+reason	다른 사람이 공유한 기록 안에서는 코치를 사용할 수 없습니다.
+reason	코치가 지금 설정을 확인하지 못했습니다. 잠시 후 다시 시도해 주세요.
+reason	이 서버에서 AI가 꺼져 있어 코치가 답변할 수 없습니다.
+reason	코치가 꺼져 있습니다. 설정의 “X”에서 다시 켤 수 있습니다.
+offer	지금 마음이 힘들다면 여기에서 누군가와 이야기할 수 있어요:\n\n자살예방상담전화 109 (24시간, 무료)\n109\n\nFind a helpline (전 세계 상담 전화 목록)\nfindahelpline.com\n\n당장 위험한 상황이라면 지금 119로 전화하세요.
+reason	코치가 꺼져 있습니다. 설정의 AI에서 다시 켤 수 있습니다.
+reason	코치가 꺼져 있습니다. 설정의 코치에서 다시 켤 수 있습니다.

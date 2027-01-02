@@ -265,7 +265,7 @@ class PastMidnightTapTests {
             val reach = IntakeSlotAttribution.inReach(known.slots, takenAt = now, Calendar(berlin))
             val form = IntakeSlotAttribution.resolve(now, IntakeSlotAttribution.DaySlots.Known(reach), skipped = false, countNear = true)
             assertEquals("$plan at $now", expected, form.scheduledFor ?: form.forceSlotInstant)
-            val card = ActiveMedicationsSection.resolveAdHocScheduledFor(store.lisinopril, now, berlin, store.adHocDaySlots(store.lisinopril))
+            val card = store.tapDose(store.lisinopril, now).named?.scheduledAt
             if (plan.size == 2) assertEquals("$plan at $now", expected, card)
             store.clearOnLogout()
         }

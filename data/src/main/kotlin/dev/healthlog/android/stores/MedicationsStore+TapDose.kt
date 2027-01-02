@@ -8,6 +8,7 @@ import dev.healthlog.android.models.IntakeSlotAttribution
 import dev.healthlog.android.models.IntakeStatus
 import dev.healthlog.android.models.Medication
 import dev.healthlog.android.models.MedicationIntake
+import dev.healthlog.android.models.MedicationNextDose
 import dev.healthlog.android.models.MedicationRecurrenceEngine
 import dev.healthlog.android.models.MedicationSettledDose
 import dev.healthlog.android.models.MedicationTapDose
@@ -114,10 +115,13 @@ private fun MedicationsStore.openDosesOfDayBefore(now: Instant): List<Medication
     } else {
         active.flatMap { plannedDoses(it, span, now) }.filter { dose -> rows.none { it.isDose(of = dose.medicationId, at = dose.slotAt) } }
     }
+    val moved = settlingNextDose(active, now = now).associateBy { it.id }
     return (rows + planned).filter { row ->
         val medication = active.firstOrNull { it.id == row.medicationId } ?: return@filter false
         val isOpen = row.status == IntakeStatus.pending || row.status == IntakeStatus.snoozed || (row.isSettled && reopened.any { row.isOn(it) })
-        isOpen && settled.none { row.isOn(it) } &&
+        // A dose that waits to be sent moved the plan on, whichever slot it stands on.
+        val isLeftBehind = reopened.none { row.isOn(it) } && moved[row.medicationId]?.let { MedicationNextDose.isLeftBehind(row.slotAt, it) } == true
+        isOpen && !isLeftBehind && settled.none { row.isOn(it) } &&
             // Before the list of today is there the old one still says what is done, and so does a mark of a moment ago.
             todayIntakes.none { it.isSettled && it.isDose(of = row.medicationId, at = row.slotAt) } &&
             now <= MedicationTapDose.takeableUntil(row, medication, profileTimeZone, now)
@@ -150,14 +154,21 @@ fun MedicationsStore.tapDose(
         MedicationIntake(id = "", medicationId = medication.id, scheduledAt = at, status = IntakeStatus.pending).asOpen()
     }
     val rows = (earlier + reopened + dosesPastMidnight(medication, now)).filter { dose -> today.none { it.isDose(of = dose.medicationId, at = dose.slotAt) } } + today
-    val takes = (settledDoses() + dayBefore?.rows.orEmpty().mapNotNull { MedicationSettledDose.of(it) })
-        .filter { it.medicationId == medication.id && it.wasTaken }.mapNotNull { it.takenAt }
+    val takes = takes(medication.id)
     fun resolve(rows: List<MedicationIntake>) = MedicationTapDose.resolve(medication.id, rows, now, medication.createdAt, takes)
     return when (val meant = resolve(rows)) {
         MedicationTapDose.None -> resolve(listOfNotNull(nextDoseOnceTodayIsDone(medication, now)))
         else -> meant
     }
 }
+
+/** Whether "Taken" on a row that names its own dose opens the form first, by the rule of the card. */
+fun MedicationsStore.asksBeforeTaking(dose: MedicationIntake, now: Instant = HLClock.now()): Boolean =
+    MedicationTapDose.asks(dose.slotAt, takes(dose.medicationId) + derivedTodayIntakes.filter { it.medicationId == dose.medicationId }.mapNotNull { it.takenAt }, now)
+
+private fun MedicationsStore.takes(medicationId: String): List<Instant> =
+    (settledDoses() + dayBefore?.rows.orEmpty().mapNotNull { MedicationSettledDose.of(it) })
+        .filter { it.medicationId == medicationId && it.wasTaken }.mapNotNull { it.takenAt }
 
 /** Shortly before midnight the next dose is of tomorrow, and nearer than one of today that was forgotten. */
 private fun MedicationsStore.dosesPastMidnight(medication: Medication, now: Instant): List<MedicationIntake> {

@@ -27,6 +27,7 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalDensity
+import dev.healthlog.android.designsystem.HLAfter
 import dev.healthlog.android.designsystem.HLNavigationPage
 import dev.healthlog.android.designsystem.HLPage
 import dev.healthlog.android.designsystem.HLSpace
@@ -73,6 +74,7 @@ import dev.healthlog.android.stores.complianceKPIState
 import dev.healthlog.android.stores.glp1LocalRepo
 import dev.healthlog.android.stores.injectionSitePrefsStore
 import dev.healthlog.android.stores.settledDoses
+import dev.healthlog.android.stores.withWaitingDoses
 import dev.healthlog.android.stores.settlingNextDose
 import dev.healthlog.android.stores.verlaufGlyphs
 import dev.healthlog.android.util.HLClock
@@ -95,6 +97,8 @@ class MedicationDetailScreenState(medication: Medication, internal val container
     internal val pens = PenInventoryStore(medicationID = medication.id, repo = journals, serverRepo = container.medicationTherapyLogRepo)
     internal val injectionSites = InjectionSiteStore(medicationID = medication.id, repo = journals)
     internal var glp1Weight: Glp1Plateau.Answer? by mutableStateOf(null)
+        private set
+    internal var hasReadJournals by mutableStateOf(false)
         private set
     internal val related = RelatedRecordsModel()
     internal val composition = MedicationCompositionModel()
@@ -136,6 +140,7 @@ class MedicationDetailScreenState(medication: Medication, internal val container
         sideEffects.load()
         if (store.isGLP1Recognised) pens.load()
         if (store.medication.treatmentClass == "GLP1") glp1Weight = container.medicationsRepo.glp1Plateau()
+        hasReadJournals = true
     }
 
     /** One supply write. The editor closes unless the server refused it. */
@@ -294,80 +299,83 @@ private fun Sections(state: MedicationDetailScreenState, isHistoryExpanded: Bool
     ComplianceKPISection(store.complianceKPIState(), verlaufAnchor, isHistoryExpanded, onToggleHistory)
     // Reached by a tap on the number, so it does not show before.
     UnfoldingHistory(isHistoryExpanded) { VerlaufGlyphTrack(store.verlaufGlyphs(days = 90), store.medication.schedule.isWeeklyCadence) }
-    store.efficacy?.takeIf { it.eligible }?.let { efficacy ->
-        MedicationEfficacySection(efficacy) { selection -> Task { store.setEfficacyTarget(selection) } }
-    }
-    val drug = store.drug?.takeIf { store.isGLP1Recognised }
-    if (drug != null) MDRGatedDrugLevelSection(store, drug)
-    Glp1WeightSection(store.medication, state.glp1Weight, state.medicationsStore.medications, state.container.settingsStore.unitPreferences)
-    val sites = state.container.injectionSitePrefsStore
-    if (drug != null) {
-        GLP1DetailStack(
-            state.titration, state.sideEffects, state.pens, state.injectionSites, sites, store.medication,
-            PenInventoryPrefill(manufacturer = drug.brands.firstOrNull(), doseStrength = store.medication.dose),
-        )
-    } else {
-        MedicationSideEffectsBlock(state.sideEffects, store.medication)
-        if (store.medication.injectionSiteCaptureEnabled) InjectionSitePicker(state.injectionSites, sites, store.medication)
-    }
-
-    val ledger = store.doseHistory
-    // Nothing logged and nothing due yet is no card.
-    if (store.intakes.isNotEmpty() || !ledger?.rows.isNullOrEmpty()) {
-        if (ledger != null) {
-            LedgerHistorySection(
-                rows = { store.doseHistory?.rows.orEmpty() },
-                siteFor = { id -> store.intakes.firstOrNull { it.id == id }?.injectionSite },
-                actions = LedgerActions(
-                    onMarkTaken = { state.ledgerRetroMark(it, IntakeStatus.taken) },
-                    onMarkSkipped = { state.ledgerRetroMark(it, IntakeStatus.skipped) },
-                    onDelete = { row -> state.deleteCandidate(row)?.let(state::deleteIntake) },
-                    onPin = state::ledgerPin,
-                    onUnpin = state::ledgerUnpin,
-                ),
+    // The journals are read last, and every card from here on may be one that was not there before.
+    HLAfter(state.hasReadJournals) {
+        store.efficacy?.takeIf { it.eligible }?.let { efficacy ->
+            MedicationEfficacySection(efficacy) { selection -> Task { store.setEfficacyTarget(selection) } }
+        }
+        val drug = store.drug?.takeIf { store.isGLP1Recognised }
+        if (drug != null) MDRGatedDrugLevelSection(store, drug)
+        Glp1WeightSection(store.medication, state.glp1Weight, state.medicationsStore.medications, state.container.settingsStore.unitPreferences)
+        val sites = state.container.injectionSitePrefsStore
+        if (drug != null) {
+            GLP1DetailStack(
+                state.titration, state.sideEffects, state.pens, state.injectionSites, sites, store.medication,
+                PenInventoryPrefill(manufacturer = drug.brands.firstOrNull(), doseStrength = store.medication.dose),
             )
         } else {
-            IntakeHistorySection(
-                IntakeHistorySource(
-                    intakes = { store.intakes },
-                    hasMore = { store.hasMoreIntakes },
-                    totalCount = { store.intakesMeta?.total },
-                    isLoading = { store.isLoading },
-                    onLoadMore = { Task { store.loadMoreIntakes() } },
-                    onMarkTaken = { state.retroMark(it, IntakeStatus.taken) },
-                    onMarkSkipped = { state.retroMark(it, IntakeStatus.skipped) },
-                    onDelete = state::deleteIntake,
-                    onEditTime = state::editIntakeTime,
+            MedicationSideEffectsBlock(state.sideEffects, store.medication)
+            if (store.medication.injectionSiteCaptureEnabled) InjectionSitePicker(state.injectionSites, sites, store.medication)
+        }
+
+        val ledger = store.doseHistory
+        // Nothing logged and nothing due yet is no card.
+        if (store.intakes.isNotEmpty() || !ledger?.rows.isNullOrEmpty()) {
+            if (ledger != null) {
+                LedgerHistorySection(
+                    rows = { store.doseHistory?.let { medications.withWaitingDoses(it, store.medication).rows }.orEmpty() },
+                    siteFor = { id -> store.intakes.firstOrNull { it.id == id }?.injectionSite },
+                    actions = LedgerActions(
+                        onMarkTaken = { state.ledgerRetroMark(it, IntakeStatus.taken) },
+                        onMarkSkipped = { state.ledgerRetroMark(it, IntakeStatus.skipped) },
+                        onDelete = { row -> state.deleteCandidate(row)?.let(state::deleteIntake) },
+                        onPin = state::ledgerPin,
+                        onUnpin = state::ledgerUnpin,
+                    ),
+                )
+            } else {
+                IntakeHistorySection(
+                    IntakeHistorySource(
+                        intakes = { medications.withWaitingDoses(store.intakes, store.medication) },
+                        hasMore = { store.hasMoreIntakes },
+                        totalCount = { store.intakesMeta?.total },
+                        isLoading = { store.isLoading },
+                        onLoadMore = { Task { store.loadMoreIntakes() } },
+                        onMarkTaken = { state.retroMark(it, IntakeStatus.taken) },
+                        onMarkSkipped = { state.retroMark(it, IntakeStatus.skipped) },
+                        onDelete = state::deleteIntake,
+                        onEditTime = state::editIntakeTime,
+                    ),
+                )
+            }
+        }
+        store.inventoryItems?.let { items ->
+            MedicationInventorySection(
+                store.medication,
+                items,
+                store.inventorySummary,
+                runwayDays = MedicationInventorySection.runwayWithinThreshold(
+                    store.medication.runwayDays,
+                    threshold = MedicationLowStockTrigger.triggerDays(
+                        store.medication, floor = LowStockRunwayPrefStore.days(), accountLeadDays = LowStockRunwayPrefStore.leadDays(),
+                    ),
                 ),
+                onEdit = { state.supplyEditor = MedicationSupplyEditorSheet.Target(it) },
+                onRegister = { state.supplyEditor = MedicationSupplyEditorSheet.Target() },
+                onEditMinimum = if (ServerFeatureKeys.isOpen(ServerFeatureKey.minimumStock)) ({ state.editsMinimumStock = true }) else null,
             )
         }
-    }
-    store.inventoryItems?.let { items ->
-        MedicationInventorySection(
-            store.medication,
-            items,
-            store.inventorySummary,
-            runwayDays = MedicationInventorySection.runwayWithinThreshold(
-                store.medication.runwayDays,
-                threshold = MedicationLowStockTrigger.triggerDays(
-                    store.medication, floor = LowStockRunwayPrefStore.days(), accountLeadDays = LowStockRunwayPrefStore.leadDays(),
-                ),
-            ),
-            onEdit = { state.supplyEditor = MedicationSupplyEditorSheet.Target(it) },
-            onRegister = { state.supplyEditor = MedicationSupplyEditorSheet.Target() },
-            onEditMinimum = if (ServerFeatureKeys.isOpen(ServerFeatureKey.minimumStock)) ({ state.editsMinimumStock = true }) else null,
-        )
-    }
-    store.details?.inventory?.let { InventorySection(it) }
-    doseChangeNote(store.details)?.let { NotesSection(it) }
-    MedicationCoursesSection(store.medication, state.container, onChangeDose = { state.editing = MedicationEditRequest.changeDose(store.medication) })
-    MedicationCompositionSection(state.composition, store.medication, state.container) { state.loadRelated() }
-    RelatedRecordsLoadedSection(state.related) { link ->
-        // Of the kinds with a page only the medication is here.
-        if (link.kind == RelatedLink.Kind.medication) {
-            { path?.add(MedicationDetailRoute(link.recordID)) }
-        } else {
-            null
+        store.details?.inventory?.let { InventorySection(it) }
+        doseChangeNote(store.details)?.let { NotesSection(it) }
+        MedicationCoursesSection(store.medication, state.container, onChangeDose = { state.editing = MedicationEditRequest.changeDose(store.medication) })
+        MedicationCompositionSection(state.composition, store.medication, state.container) { state.loadRelated() }
+        RelatedRecordsLoadedSection(state.related) { link ->
+            // Of the kinds with a page only the medication is here.
+            if (link.kind == RelatedLink.Kind.medication) {
+                { path?.add(MedicationDetailRoute(link.recordID)) }
+            } else {
+                null
+            }
         }
     }
     HLSyncStatusFooter(screenLoading = store.isLoading)

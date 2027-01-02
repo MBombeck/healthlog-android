@@ -17,13 +17,11 @@ import dev.healthlog.android.designsystem.HLSettingsStatRow
 import dev.healthlog.android.designsystem.HLText
 import dev.healthlog.android.designsystem.Sheet
 import dev.healthlog.android.designsystem.localizedString
-import dev.healthlog.android.designsystem.rememberPageStore
 import dev.healthlog.android.models.records.AdvanceDirectiveStatus
 import dev.healthlog.android.models.records.EmergencyBloodType
 import dev.healthlog.android.models.records.EmergencyProfile
 import dev.healthlog.android.models.records.EmergencyText
 import dev.healthlog.android.models.records.OrganDonorStatus
-import dev.healthlog.android.repositories.EmergencyProfileRepository
 import dev.healthlog.android.stores.EmergencyProfileStore
 import dev.healthlog.android.util.localized
 
@@ -33,8 +31,7 @@ import dev.healthlog.android.util.localized
  * and is never shown as missing.
  */
 @Composable
-fun EmergencyProfileCard(repository: EmergencyProfileRepository) {
-    val store = rememberPageStore("aboutMe.emergencyProfile") { EmergencyProfileStore(repository) }
+fun EmergencyProfileCard(store: EmergencyProfileStore) {
     var showEdit by rememberSaveable { mutableStateOf(false) }
     LaunchedEffect(Unit) { store.load() }
     when (val state = store.state) {
@@ -55,7 +52,7 @@ private fun Card(profile: EmergencyProfile, edit: () -> Unit) = HLCard(
         key(row.id) {
             HLSettingsStatRow(
                 localizedString(row.label), row.value ?: localizedString("emergencyProfile.value.none"), Modifier.testTag("aboutMe.${row.label}"),
-                tint = if (row.value == null) HLText.tertiary else HLText.secondary, wrapsLabel = true,
+                tint = if (row.value == null) HLText.tertiary else HLText.secondary,
             )
         }
     }

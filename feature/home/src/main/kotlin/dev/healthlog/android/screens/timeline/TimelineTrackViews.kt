@@ -8,6 +8,7 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.layout.wrapContentHeight
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.key
 import androidx.compose.runtime.remember
@@ -76,10 +77,10 @@ fun TimelineAxis(window: TimelineWindow, today: Int, width: Dp, modifier: Modifi
     }
     Box(modifier.width(width).height(TimelineMetrics.axisHeight).clearAndSetSemantics {}) {
         for (label in labels) {
-            key(label.day) { Text(label.text, HLTextRole.chartAxis, Modifier.offset(x = label.x + TimelineAxisLabels.lineInset), lineLimit = 1) }
+            key(label.day) { Text(label.text, HLTextRole.chartAxis, Modifier.offset(x = label.x + TimelineAxisLabels.lineInset).wrapContentHeight(Alignment.Top, unbounded = true), lineLimit = 1) }
         }
         TimelineAxisLabels.todaySpan(window, today, width, todayWidth)?.let {
-            Text(todayText, HLTextRole.chartMark, Modifier.offset(x = it.start), lineLimit = 1)
+            Text(todayText, HLTextRole.chartMark, Modifier.offset(x = it.start).wrapContentHeight(Alignment.Top, unbounded = true), lineLimit = 1)
         }
     }
 }
@@ -114,7 +115,8 @@ fun TimelineLaneRowView(
         for (label in labels) {
             // Right above its own bar or dot, so it never reads as the name of the row above.
             Box(Modifier.offset(x = label.x).width(label.width).height(if (label.isMark) rowHeight - 10.dp else barTop - 1.dp), Alignment.BottomStart) {
-                Text(label.text, HLTextRole.chartMark, lineLimit = 1)
+                // With its whole line: in a low row only the air above the letters is left out, not what hangs below them.
+                Text(label.text, HLTextRole.chartMark, Modifier.wrapContentHeight(Alignment.Bottom, unbounded = true), lineLimit = 1)
             }
         }
     }

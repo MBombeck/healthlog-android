@@ -257,7 +257,7 @@ private fun ChosenPeriod(day: Int, read: TimelineRead, store: TimelineStore, mod
             .timelineSteps(store, start, read.bucket)
             .background(HLSurface.secondary, Capsule)
             .padding(horizontal = HLSpace.md, vertical = HLSpace.sm),
-    ) { Text(it, HLTextRole.rowTitle, lineLimit = 1, minimumScaleFactor = 0.85f) }
+    ) { Text(it, HLTextRole.rowTitle) }
 }
 
 /** `.timelineFullChartCover(session:store:fromAcross:)` */

@@ -4,9 +4,9 @@
 56 140 318 20	role=textField label=Search actionable=True
 32 196 338 44	id=documents.list.row role=button label=Laborbericht, scan-d5.pdf, Nov 18, 2026, 180 KB actionable=True actions=['Delete', 'Share']
 32 256 338 44	id=documents.list.row role=button label=Befund Knie, scan-d1.pdf, Nov 12, 2026, 180 KB actionable=True actions=['Delete', 'Share']
-32 316 338 44	id=documents.list.row role=button label=Bericht der Orthopädie mit Verlauf seit dem Frühjahr und Empfehlung zur Physiotherapie, scan-d4.pdf, Oct 2, 2026, 180 KB actionable=True actions=['Delete', 'Share']
-32 376 338 44	id=documents.list.row role=button label=scan-d6.pdf, May 1, 2024, 180 KB actionable=True actions=['Delete', 'Share']
-16 428 370 44	id=documents.trash.link role=button label=Recently deleted (2) actionable=True
+32 316 338 74	id=documents.list.row role=button label=Bericht der Orthopädie mit Verlauf seit dem Frühjahr und Empfehlung zur Physiotherapie, scan-d4.pdf, Oct 2, 2026, 180 KB actionable=True actions=['Delete', 'Share']
+32 406 338 44	id=documents.list.row role=button label=scan-d6.pdf, May 1, 2024, 180 KB actionable=True actions=['Delete', 'Share']
+16 458 370 44	id=documents.trash.link role=button label=Recently deleted (2) actionable=True
 156 74 91 20	role=staticText label=Documents heading=True
 16 62 44 44	id=BackButton role=button label=Back actionable=True
 298 62 44 44	id=documents.toolbar.filter role=button label=Filter documents actionable=True
@@ -36,11 +36,11 @@
 70 221 195 14	text=scan-d5.pdf, Nov 18, 2026, 180 KB lines=1
 70 261 86 18	text=Befund Knie lines=1
 70 281 193 14	text=scan-d1.pdf, Nov 12, 2026, 180 KB lines=1
-70 321 300 18	text=Bericht der Orthopädie mit Verlauf seit dem Frühjahr und Empfehlung zur Physiotherapie lines=1
-70 341 188 14	text=scan-d4.pdf, Oct 2, 2026, 180 KB lines=1
-70 381 86 18	text=scan-d6.pdf lines=1
-70 401 115 14	text=May 1, 2024, 180 KB lines=1
-139 441 144 18	text=Recently deleted (2) lines=1
+70 316 300 58	text=Bericht der Orthopädie mit Verlauf seit dem Frühjahr und Empfehlung zur Physiotherapie lines=3
+70 376 188 14	text=scan-d4.pdf, Oct 2, 2026, 180 KB lines=1
+70 411 86 18	text=scan-d6.pdf lines=1
+70 431 115 14	text=May 1, 2024, 180 KB lines=1
+139 471 144 18	text=Recently deleted (2) lines=1
 156 74 91 20	text=Documents lines=1
 198 132 48 20	text=Select lines=1
 162 176 31 15	text=Type lines=1
@@ -73,25 +73,25 @@
 16 62 44 44	id=BackButton role=button label=Zurück actionable=True
 298 62 44 44	id=documents.toolbar.filter role=button label=Dokumente filtern actionable=True
 342 62 44 44	id=documents.toolbar.upload role=button label=Hochladen actionable=True
-146 120 250 51	id=documents.toolbar.select role=button label=Auswählen actionable=True
-162 183 36 30	role=staticText label=Art heading=True
-146 217 250 52	role=button label=Arztbericht actionable=True
-146 268 250 51	role=button label=Laborbefund actionable=True
-146 319 250 51	role=button label=Bildgebung actionable=True
-146 370 250 88	role=button label=Entlassungsbrief actionable=True
-146 458 250 51	role=button label=Rezept actionable=True
-146 509 250 88	role=button label=Krankschreibung actionable=True
-146 597 250 54	role=button label=Überweisung actionable=True
-146 652 250 53	role=button label=Impfung actionable=True
-146 705 250 51	role=button label=Versicherung actionable=True
-146 755 250 51	role=button label=Sonstiges actionable=True
-162 819 130 30	role=staticText label=Erkrankung heading=True
-146 853 250 88	role=button label=Alle Erkrankungen actionable=True selected=True
-146 941 250 88	role=button label=Kniebeschwerden actionable=True
-162 1042 51 30	role=staticText label=Jahr heading=True
-146 1075 250 51	role=button label=Alle Jahre actionable=True selected=True
-146 1126 250 51	role=button label=2026 actionable=True
-146 1177 250 51	role=button label=2024 actionable=True
+104 120 292 51	id=documents.toolbar.select role=button label=Auswählen actionable=True
+120 183 36 30	role=staticText label=Art heading=True
+104 217 292 52	role=button label=Arztbericht actionable=True
+104 268 292 51	role=button label=Laborbefund actionable=True
+104 319 292 51	role=button label=Bildgebung actionable=True
+104 370 292 51	role=button label=Entlassungsbrief actionable=True
+104 421 292 51	role=button label=Rezept actionable=True
+104 472 292 52	role=button label=Krankschreibung actionable=True
+104 524 292 54	role=button label=Überweisung actionable=True
+104 579 292 53	role=button label=Impfung actionable=True
+104 632 292 51	role=button label=Versicherung actionable=True
+104 682 292 51	role=button label=Sonstiges actionable=True
+120 746 130 30	role=staticText label=Erkrankung heading=True
+104 780 292 88	role=button label=Alle Erkrankungen actionable=True selected=True
+104 868 292 51	role=button label=Kniebeschwerden actionable=True
+120 931 51 30	role=staticText label=Jahr heading=True
+104 965 292 51	role=button label=Alle Jahre actionable=True selected=True
+104 1015 292 51	role=button label=2026 actionable=True
+104 1066 292 51	role=button label=2024 actionable=True
 70 133 304 35	lines=1
 70 133 304 35	text=Suchen lines=1
 32 262 152 32	text=Laborbericht lines=1
@@ -103,34 +103,34 @@
 32 845 146 32	text=scan-d6.pdf lines=1
 32 879 203 29	text=1. Mai 2024, 180 KB lines=1
 142 71 117 27	text=Dokumente lines=1
-198 128 137 35	text=Auswählen lines=1
-162 183 36 30	text=Art lines=1
-198 225 137 35	text=Arztbericht lines=1
-198 276 160 35	text=Laborbefund lines=1
-198 327 142 35	text=Bildgebung lines=1
-198 378 182 72	text=Entlassungsbrief lines=2
-198 466 86 35	text=Rezept lines=1
-198 517 182 72	text=Krankschreibung lines=2
-198 607 165 35	text=Überweisung lines=1
-198 661 104 35	text=Impfung lines=1
-198 713 164 35	text=Versicherung lines=1
-198 764 123 35	text=Sonstiges lines=1
-162 819 130 30	text=Erkrankung lines=1
-198 861 182 72	text=Alle Erkrankungen lines=2
-198 949 182 72	text=Kniebeschwerden lines=2
-162 1042 51 30	text=Jahr lines=1
-198 1083 124 35	text=Alle Jahre lines=1
-198 1134 66 35	text=2026 lines=1
-198 1185 67 35	text=2024 lines=1
+156 128 137 35	text=Auswählen lines=1
+120 183 36 30	text=Art lines=1
+156 225 137 35	text=Arztbericht lines=1
+156 276 160 35	text=Laborbefund lines=1
+156 327 142 35	text=Bildgebung lines=1
+156 378 206 35	text=Entlassungsbrief lines=1
+156 429 86 35	text=Rezept lines=1
+156 481 211 35	text=Krankschreibung lines=1
+156 534 165 35	text=Überweisung lines=1
+156 588 104 35	text=Impfung lines=1
+156 640 164 35	text=Versicherung lines=1
+156 691 123 35	text=Sonstiges lines=1
+120 746 130 30	text=Erkrankung lines=1
+156 788 224 72	text=Alle Erkrankungen lines=2
+156 876 224 35	text=Kniebeschwerden lines=1
+120 931 51 30	text=Jahr lines=1
+156 973 124 35	text=Alle Jahre lines=1
+156 1023 66 35	text=2026 lines=1
+156 1074 67 35	text=2024 lines=1
 # germanLight
 0 0 402 874	id=documents.screen role=other
 0 0 402 874	id=documents.list role=other
 56 140 318 20	role=textField label=Suchen actionable=True
 32 196 338 44	id=documents.list.row role=button label=Laborbericht, scan-d5.pdf, 18. Nov. 2026, 180 KB actionable=True actions=['Löschen', 'Teilen']
 32 256 338 44	id=documents.list.row role=button label=Befund Knie, scan-d1.pdf, 12. Nov. 2026, 180 KB actionable=True actions=['Löschen', 'Teilen']
-32 316 338 44	id=documents.list.row role=button label=Bericht der Orthopädie mit Verlauf seit dem Frühjahr und Empfehlung zur Physiotherapie, scan-d4.pdf, 2. Okt. 2026, 180 KB actionable=True actions=['Löschen', 'Teilen']
-32 376 338 44	id=documents.list.row role=button label=scan-d6.pdf, 1. Mai 2024, 180 KB actionable=True actions=['Löschen', 'Teilen']
-16 428 370 44	id=documents.trash.link role=button label=Zuletzt gelöscht (2) actionable=True
+32 316 338 74	id=documents.list.row role=button label=Bericht der Orthopädie mit Verlauf seit dem Frühjahr und Empfehlung zur Physiotherapie, scan-d4.pdf, 2. Okt. 2026, 180 KB actionable=True actions=['Löschen', 'Teilen']
+32 406 338 44	id=documents.list.row role=button label=scan-d6.pdf, 1. Mai 2024, 180 KB actionable=True actions=['Löschen', 'Teilen']
+16 458 370 44	id=documents.trash.link role=button label=Zuletzt gelöscht (2) actionable=True
 155 74 91 20	role=staticText label=Dokumente heading=True
 16 62 44 44	id=BackButton role=button label=Zurück actionable=True
 298 62 44 44	id=documents.toolbar.filter role=button label=Dokumente filtern actionable=True
@@ -160,11 +160,11 @@
 70 221 198 14	text=scan-d5.pdf, 18. Nov. 2026, 180 KB lines=1
 70 261 86 18	text=Befund Knie lines=1
 70 281 196 14	text=scan-d1.pdf, 12. Nov. 2026, 180 KB lines=1
-70 321 300 18	text=Bericht der Orthopädie mit Verlauf seit dem Frühjahr und Empfehlung zur Physiotherapie lines=1
-70 341 192 14	text=scan-d4.pdf, 2. Okt. 2026, 180 KB lines=1
-70 381 86 18	text=scan-d6.pdf lines=1
-70 401 111 14	text=1. Mai 2024, 180 KB lines=1
-141 441 139 18	text=Zuletzt gelöscht (2) lines=1
+70 316 300 58	text=Bericht der Orthopädie mit Verlauf seit dem Frühjahr und Empfehlung zur Physiotherapie lines=3
+70 376 192 14	text=scan-d4.pdf, 2. Okt. 2026, 180 KB lines=1
+70 411 86 18	text=scan-d6.pdf lines=1
+70 431 111 14	text=1. Mai 2024, 180 KB lines=1
+141 471 139 18	text=Zuletzt gelöscht (2) lines=1
 155 74 91 20	text=Dokumente lines=1
 198 132 84 20	text=Auswählen lines=1
 162 176 20 15	text=Art lines=1
@@ -191,9 +191,9 @@
 56 138 318 25	role=textField label=검색 actionable=True
 32 196 338 44	id=documents.list.row role=button label=Laborbericht, scan-d5.pdf, 2026년 11월 18일, 180 KB actionable=True actions=['삭제', '공유']
 32 256 338 44	id=documents.list.row role=button label=Befund Knie, scan-d1.pdf, 2026년 11월 12일, 180 KB actionable=True actions=['삭제', '공유']
-32 316 338 44	id=documents.list.row role=button label=Bericht der Orthopädie mit Verlauf seit dem Frühjahr und Empfehlung zur Physiotherapie, scan-d4.pdf, 2026년 10월 2일, 180 KB actionable=True actions=['삭제', '공유']
-32 376 338 44	id=documents.list.row role=button label=scan-d6.pdf, 2024년 5월 1일, 180 KB actionable=True actions=['삭제', '공유']
-16 428 370 44	id=documents.trash.link role=button label=최근 삭제됨 (2) actionable=True
+32 316 338 78	id=documents.list.row role=button label=Bericht der Orthopädie mit Verlauf seit dem Frühjahr und Empfehlung zur Physiotherapie, scan-d4.pdf, 2026년 10월 2일, 180 KB actionable=True actions=['삭제', '공유']
+32 410 338 44	id=documents.list.row role=button label=scan-d6.pdf, 2024년 5월 1일, 180 KB actionable=True actions=['삭제', '공유']
+16 462 370 44	id=documents.trash.link role=button label=최근 삭제됨 (2) actionable=True
 185 71 32 25	role=staticText label=문서 heading=True
 16 62 44 44	id=BackButton role=button label=뒤로 actionable=True
 298 62 44 44	id=documents.toolbar.filter role=button label=문서 필터 actionable=True
@@ -223,11 +223,11 @@
 70 219 213 18	text=scan-d5.pdf, 2026년 11월 18일, 180 KB lines=1
 70 259 86 18	text=Befund Knie lines=1
 70 279 211 18	text=scan-d1.pdf, 2026년 11월 12일, 180 KB lines=1
-70 319 300 18	text=Bericht der Orthopädie mit Verlauf seit dem Frühjahr und Empfehlung zur Physiotherapie lines=1
-70 339 211 18	text=scan-d4.pdf, 2026년 10월 2일, 180 KB lines=1
-70 379 86 18	text=scan-d6.pdf lines=1
-70 399 128 18	text=2024년 5월 1일, 180 KB lines=1
-162 439 97 22	text=최근 삭제됨 (2) lines=1
+70 316 300 58	text=Bericht der Orthopädie mit Verlauf seit dem Frühjahr und Empfehlung zur Physiotherapie lines=3
+70 376 211 18	text=scan-d4.pdf, 2026년 10월 2일, 180 KB lines=1
+70 413 86 18	text=scan-d6.pdf lines=1
+70 433 128 18	text=2024년 5월 1일, 180 KB lines=1
+162 473 97 22	text=최근 삭제됨 (2) lines=1
 185 71 32 25	text=문서 lines=1
 198 130 32 25	text=선택 lines=1
 162 176 25 19	text=종류 lines=1

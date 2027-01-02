@@ -40,19 +40,27 @@ data class MedicationIntake(
     /**
      * A new field that is missing or of another type is null and never costs
      * the row. The dose state comes flat on the row and is nested in the cache.
+     *
+     * An extra dose stands at the minute it was taken, also at the second 02:30:
+     * read as the first it would answer the dose planned there. A skip on no slot
+     * is read as planned, for that is how 1.50 lists the skip of a planned dose.
      */
     internal object Serializer : HandWrittenCodable<MedicationIntake>("MedicationIntake") {
         override fun init(c: KeyedDecodingContainer): MedicationIntake {
             val state = tryOrNull { c.decodeIfPresent<String>("state") }
+            val cached = if (state == null) tryOrNull { c.decodeIfPresent<ServerDoseState>("doseState") } else null
+            val slot = if (state != null) tryOrNull { c.decodeDateIfPresent("slotInstant") } else cached?.slotInstant
             val named = c.decodeDate("scheduledAt")
-            val scheduledAt = PlannedTime.read(named)
+            val takenAt = c.decodeDateIfPresent("takenAt")
+            val isExtra = (state != null || cached != null) && slot == null && takenAt == named
+            val scheduledAt = if (isExtra) named else PlannedTime.read(named)
             // The window moves with the slot it belongs to.
             val moved = Duration.between(named, scheduledAt)
             return MedicationIntake(
                 id = c.decode<String>("id"),
                 medicationId = c.decode<String>("medicationId"),
                 scheduledAt = scheduledAt,
-                takenAt = c.decodeDateIfPresent("takenAt"),
+                takenAt = takenAt,
                 status = c.decode<IntakeStatus>("status"),
                 snoozedUntil = c.decodeDateIfPresent("snoozedUntil"),
                 takenVia = tryOrNull { c.decodeIfPresent<String>("takenVia") },
@@ -64,11 +72,11 @@ data class MedicationIntake(
                         takenLate = tryOrNull { c.decodeIfPresent<Boolean>("takenLate") } == true,
                         dueAt = tryOrNull { c.decodeDateIfPresent("dueAt") }?.plus(moved),
                         overdueSince = tryOrNull { c.decodeDateIfPresent("overdueSince") }?.plus(moved),
-                        slotInstant = tryOrNull { c.decodeDateIfPresent("slotInstant") }?.let { PlannedTime.read(it) },
+                        slotInstant = slot?.let { PlannedTime.read(it) },
                         missedAfter = tryOrNull { c.decodeDateIfPresent("missedAfter") }?.plus(moved),
                     )
                 } else {
-                    tryOrNull { c.decodeIfPresent<ServerDoseState>("doseState") }
+                    cached
                 },
                 slotDose = SlotDoseAnswer.read(c, "slotDose"),
                 doseTaken = tryOrNull { c.decodeIfPresent<String>("doseTaken") },
@@ -152,19 +160,24 @@ data class MedicationIntakeWireDTO(
     val slot: IntakeAnsweredSlot = IntakeAnsweredSlot.Unstated,
 ) {
     internal object Serializer : HandWrittenCodable<MedicationIntakeWireDTO>("MedicationIntakeWireDTO") {
-        override fun init(c: KeyedDecodingContainer) = MedicationIntakeWireDTO(
-            id = c.decode<String>("id"),
-            medicationId = c.decode<String>("medicationId"),
-            scheduledFor = PlannedTime.read(c.decodeDate("scheduledFor")),
-            takenAt = c.decodeDateIfPresent("takenAt"),
-            skipped = c.decodeIfPresent<Boolean>("skipped") ?: false,
-            snoozedUntil = c.decodeDateIfPresent("snoozedUntil"),
-            takenVia = tryOrNull { c.decodeIfPresent<String>("takenVia") },
-            syncVersion = tryOrNull { c.decodeIfPresent<Int>("syncVersion") },
-            idempotencyKey = tryOrNull { c.decodeIfPresent<String>("idempotencyKey") },
-            alreadyTaken = tryOrNull { c.decodeIfPresent<Boolean>("alreadyTaken") } == true,
-            slot = IntakeAnsweredSlot.decode(from = c, forKey = "slotInstant"),
-        )
+        override fun init(c: KeyedDecodingContainer): MedicationIntakeWireDTO {
+            val slot = IntakeAnsweredSlot.decode(from = c, forKey = "slotInstant")
+            val named = c.decodeDate("scheduledFor")
+            val takenAt = c.decodeDateIfPresent("takenAt")
+            return MedicationIntakeWireDTO(
+                id = c.decode<String>("id"),
+                medicationId = c.decode<String>("medicationId"),
+                scheduledFor = if (slot.isExtraDose && takenAt == named) named else PlannedTime.read(named),
+                takenAt = takenAt,
+                skipped = c.decodeIfPresent<Boolean>("skipped") ?: false,
+                snoozedUntil = c.decodeDateIfPresent("snoozedUntil"),
+                takenVia = tryOrNull { c.decodeIfPresent<String>("takenVia") },
+                syncVersion = tryOrNull { c.decodeIfPresent<Int>("syncVersion") },
+                idempotencyKey = tryOrNull { c.decodeIfPresent<String>("idempotencyKey") },
+                alreadyTaken = tryOrNull { c.decodeIfPresent<Boolean>("alreadyTaken") } == true,
+                slot = slot,
+            )
+        }
 
         override fun encode(value: MedicationIntakeWireDTO, c: KeyedEncodingContainer) {
             c.encode(value.id, "id")
@@ -230,3 +243,5 @@ enum class IntakeStatus(override val rawValue: String) : RawRepresentable {
 
 /** Where an open dose stands on the server's clock. */
 enum class MedicationDosePhaseTiming { pending, due, overdue, missed }
+
+// omitted: withoutVersion: a data class has `copy`

@@ -21,23 +21,23 @@
 178 74 45 20	role=staticText label=Ringe heading=True
 16 62 44 44	id=BackButton role=button label=Back actionable=True
 16 136 370 15	text=Ring ohne Wort lines=1
-131 211 28 25	text=72 lines=1
-244 211 27 25	text=+4 lines=1
+124 204 43 38	text=72 lines=1
+237 204 40 38	text=+4 lines=1
 16 311 370 15	text=Reihe der Ringe: drei und fünf lines=1
-72 386 28 25	text=84 lines=1
-187 386 28 25	text=58 lines=1
-302 386 28 25	text=31 lines=1
-68 553 28 25	text=84 lines=1
-176 553 28 25	text=58 lines=1
-284 553 28 25	text=31 lines=1
-397 553 18 25	text=— lines=1
-493 553 42 25	text=100 lines=1
+64 380 43 38	text=84 lines=1
+180 380 43 38	text=58 lines=1
+295 380 43 38	text=31 lines=1
+61 546 43 38	text=84 lines=1
+169 546 43 38	text=58 lines=1
+277 546 43 38	text=31 lines=1
+392 546 28 38	text=— lines=1
+483 546 61 37	text=100 lines=1
 16 675 370 15	text=Bogen, Stufen, klein, Einnahmen lines=1
-61 739 44 23	text=42.1 lines=1
-55 764 56 14	text=ml/kg/min lines=1
-170 747 26 23	text=78 lines=1
-290 739 58 23	text=11/11 lines=1
-303 764 32 14	text=heute lines=1
+55 736 56 30	text=42.1 lines=1
+55 767 56 14	text=ml/kg/min lines=1
+164 741 39 35	text=78 lines=1
+285 737 69 27	text=11/11 lines=1
+303 766 32 14	text=heute lines=1
 16 835 129 14	text=Ende der Bausteinseite lines=1
 178 74 45 20	text=Ringe lines=1
 # germanLargestFont
@@ -63,23 +63,23 @@
 172 71 58 27	role=staticText label=Ringe heading=True
 16 62 44 44	id=BackButton role=button label=Zurück actionable=True
 16 136 370 30	text=Ring ohne Wort lines=1
-126 220 39 35	text=72 lines=1
-239 220 37 35	text=+4 lines=1
+124 219 43 38	text=72 lines=1
+237 219 40 38	text=+4 lines=1
 16 326 370 30	text=Reihe der Ringe: drei und fünf lines=1
-67 410 39 35	text=84 lines=1
-182 410 39 35	text=58 lines=1
-297 410 39 35	text=31 lines=1
-63 591 39 35	text=84 lines=1
-171 591 39 35	text=58 lines=1
-279 591 39 35	text=31 lines=1
-394 591 25 35	text=— lines=1
-485 591 58 35	text=100 lines=1
+65 408 43 38	text=84 lines=1
+180 408 43 38	text=58 lines=1
+295 408 43 38	text=31 lines=1
+61 589 43 38	text=84 lines=1
+169 589 43 38	text=58 lines=1
+277 589 43 38	text=31 lines=1
+392 589 28 38	text=— lines=1
+483 589 61 37	text=100 lines=1
 16 733 370 30	text=Bogen, Stufen, klein, Einnahmen lines=1
-55 807 56 30	text=42.1 lines=1
+55 808 55 29	text=42.1 lines=1
 55 839 56 14	text=ml/kg/min lines=1
 164 813 39 35	text=78 lines=1
-285 802 68 27	text=11/11 lines=1
-290 830 59 29	text=heute lines=1
+285 801 69 27	text=11/11 lines=1
+290 831 59 29	text=heute lines=1
 16 906 238 29	text=Ende der Bausteinseite lines=1
 172 71 58 27	text=Ringe lines=1
 # germanLight
@@ -105,23 +105,23 @@
 178 74 45 20	role=staticText label=Ringe heading=True
 16 62 44 44	id=BackButton role=button label=Zurück actionable=True
 16 136 370 15	text=Ring ohne Wort lines=1
-131 211 28 25	text=72 lines=1
-244 211 27 25	text=+4 lines=1
+124 204 43 38	text=72 lines=1
+237 204 40 38	text=+4 lines=1
 16 311 370 15	text=Reihe der Ringe: drei und fünf lines=1
-72 386 28 25	text=84 lines=1
-187 386 28 25	text=58 lines=1
-302 386 28 25	text=31 lines=1
-68 553 28 25	text=84 lines=1
-176 553 28 25	text=58 lines=1
-284 553 28 25	text=31 lines=1
-397 553 18 25	text=— lines=1
-493 553 42 25	text=100 lines=1
+64 380 43 38	text=84 lines=1
+180 380 43 38	text=58 lines=1
+295 380 43 38	text=31 lines=1
+61 546 43 38	text=84 lines=1
+169 546 43 38	text=58 lines=1
+277 546 43 38	text=31 lines=1
+392 546 28 38	text=— lines=1
+483 546 61 37	text=100 lines=1
 16 675 370 15	text=Bogen, Stufen, klein, Einnahmen lines=1
-61 739 44 23	text=42.1 lines=1
-55 764 56 14	text=ml/kg/min lines=1
-170 747 26 23	text=78 lines=1
-290 739 58 23	text=11/11 lines=1
-303 764 32 14	text=heute lines=1
+55 736 56 30	text=42.1 lines=1
+55 767 56 14	text=ml/kg/min lines=1
+164 741 39 35	text=78 lines=1
+285 737 69 27	text=11/11 lines=1
+303 766 32 14	text=heute lines=1
 16 835 129 14	text=Ende der Bausteinseite lines=1
 178 74 45 20	text=Ringe lines=1
 # koreanLight
@@ -147,22 +147,22 @@
 178 74 45 20	role=staticText label=Ringe heading=True
 16 62 44 44	id=BackButton role=button label=뒤로 actionable=True
 16 136 370 15	text=Ring ohne Wort lines=1
-131 211 28 25	text=72 lines=1
-244 211 27 25	text=+4 lines=1
+124 204 43 38	text=72 lines=1
+237 204 40 38	text=+4 lines=1
 16 311 370 15	text=Reihe der Ringe: drei und fünf lines=1
-72 386 28 25	text=84 lines=1
-187 386 28 25	text=58 lines=1
-302 386 28 25	text=31 lines=1
-68 553 28 25	text=84 lines=1
-176 553 28 25	text=58 lines=1
-284 553 28 25	text=31 lines=1
-397 553 18 25	text=— lines=1
-493 553 42 25	text=100 lines=1
+64 380 43 38	text=84 lines=1
+180 380 43 38	text=58 lines=1
+295 380 43 38	text=31 lines=1
+61 546 43 38	text=84 lines=1
+169 546 43 38	text=58 lines=1
+277 546 43 38	text=31 lines=1
+392 546 28 38	text=— lines=1
+483 546 61 37	text=100 lines=1
 16 675 370 15	text=Bogen, Stufen, klein, Einnahmen lines=1
-61 739 44 23	text=42.1 lines=1
-55 764 56 14	text=ml/kg/min lines=1
-170 747 26 23	text=78 lines=1
-290 739 58 23	text=11/11 lines=1
-303 764 32 14	text=heute lines=1
+55 736 56 30	text=42.1 lines=1
+55 767 56 14	text=ml/kg/min lines=1
+164 741 39 35	text=78 lines=1
+285 737 69 27	text=11/11 lines=1
+303 766 32 14	text=heute lines=1
 16 835 129 14	text=Ende der Bausteinseite lines=1
 178 74 45 20	text=Ringe lines=1

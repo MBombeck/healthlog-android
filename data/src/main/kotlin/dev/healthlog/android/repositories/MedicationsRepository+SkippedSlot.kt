@@ -26,7 +26,7 @@ internal suspend fun <T> MedicationsRepository.sendingOverSkip(
     try {
         return send(idempotencyKey)
     } catch (refusal: HLError) {
-        if (slot == null || !refusal.isSlotHeldBySkip) throw refusal
+        if (slot == null || !(refusal.isSlotHeldBySkip || refusal.isSlotHeldByTake)) throw refusal
     }
     try {
         makeRoom(medicationId, slot, writeKey = idempotencyKey.raw)
@@ -41,6 +41,10 @@ internal suspend fun <T> MedicationsRepository.sendingOverSkip(
 
 private val HLError.isSlotHeldBySkip: Boolean
     get() = this is HLError.Server && status == 422 && code == IntakeWriteRefusal.forceSlotOccupiedCode
+
+/** The route of the form refuses the pin where a card hears "already taken". [makeRoom] says it with the dose it finds. */
+private val HLError.isSlotHeldByTake: Boolean
+    get() = this is HLError.Server && status == 422 && code == IntakeWriteRefusal.forceSlotHeldByTakeCode
 
 private val HLError.saysRowMovedOn: Boolean
     get() = this is HLError.WriteConflictUnresolved || IntakeUndoPrecondition.isChangedSinceSeen(this)

@@ -29,7 +29,8 @@ internal fun LabsStore.optimisticLab(from: LabResultCreate, id: String): LabResu
         analyte = from.analyte.orEmpty(),
         value = from.value,
         valueText = from.valueText,
-        unit = from.unit.orEmpty(),
+        // The server files it under the unit of the marker.
+        unit = from.unit ?: biomarkers.firstOrNull { it.id == from.biomarkerId }?.unit.orEmpty(),
         referenceLow = from.referenceLow,
         referenceHigh = from.referenceHigh,
         takenAt = from.takenAt,
@@ -64,6 +65,7 @@ internal fun LabResultDTO.applying(patch: LabResultPatch): LabResultDTO = copy(
     value = if (patch.valueText != null) null else patch.value ?: value,
     valueText = if (patch.value != null) null else patch.valueText ?: valueText,
     unit = patch.unit ?: unit,
+    unitMissing = if (patch.unit != null) null else unitMissing,
     referenceLow = patch.referenceLow.over(referenceLow),
     referenceHigh = patch.referenceHigh.over(referenceHigh),
     takenAt = patch.takenAt ?: takenAt,

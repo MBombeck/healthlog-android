@@ -20,7 +20,6 @@ import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.hapticfeedback.HapticFeedbackType
 import androidx.compose.ui.input.pointer.changedToUp
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.platform.LocalHapticFeedback
@@ -49,7 +48,7 @@ fun Slider(value: Int, range: IntRange, onChange: (Int) -> Unit, label: String, 
     val set by rememberUpdatedState { next: Int ->
         val step = next.coerceIn(range)
         if (step != current) {
-            haptics.performHapticFeedback(HapticFeedbackType.SegmentTick)
+            haptics.performHapticFeedback(HLHaptic.selection)
             onChange(step)
         }
     }

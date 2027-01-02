@@ -132,6 +132,11 @@ object MedicationNextDose {
         return if (due > now && open != null && !isSettled(open, medication, own, timeZone, now)) result.copy(nextDueAt = open, nextDose = SlotDoseAnswer.unsaid) else result
     }
 
+    /** A server before 1.51 files the dose of a plan counted from the last one beside its open row, also with another plan beside it. */
+    fun standsBeside(dose: MedicationSettledDose, slot: Instant, medication: Medication): Boolean =
+        dose.isExtra && dose.medicationId == medication.id && abs(dose.slotAt.timeIntervalSince(slot)) < sameSlot &&
+            medication.schedule.entries.any { it.cadence is Cadence.Rolling }
+
     /** Every entry of the plan, so a take moves all there is. */
     fun countsFromTheLastDose(medication: Medication): Boolean =
         medication.schedule.entries.isNotEmpty() && medication.schedule.entries.all { it.cadence is Cadence.Rolling && it.unreadRule == null }
@@ -142,6 +147,10 @@ object MedicationNextDose {
      */
     fun isLeftBehind(slot: Instant, medication: Medication): Boolean =
         medication.nextDueAt?.let { slot < it.addingTimeInterval(-sameSlot) } == true && countsFromTheLastDose(medication)
+
+    /** The same of the one dose the [listed] answer named, once a dose since has moved the plan on to [settled]. */
+    fun isLeftBehind(slot: Instant, listed: Medication, settled: Medication): Boolean =
+        listed.nextDueAt?.let { abs(it.timeIntervalSince(slot)) <= reach } == true && isLeftBehind(slot, settled)
 
     /** Of a rule the app cannot read only the server knows the day, and it holds until the server names another. An answer without one names none. */
     fun keepingTheNamedDay(medication: Medication, before: List<Medication>): Medication {

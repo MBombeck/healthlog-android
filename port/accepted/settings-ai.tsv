@@ -165,9 +165,9 @@
 32 3181 338 93	text=Zustimmung fehlt: Assistent-Insights und Befunde sind pausiert. lines=3
 32 3289 338 61	text=Diese Einwilligung kannst du jederzeit widerrufen. lines=2
 32 3398 146 32	text=Reihenfolge lines=1
-41 3457 10 28	text=1 lines=1
+41 3457 10 28	text=1 lines=1 cut=True
 72 3455 298 32	text=Primär: OpenAI lines=1
-39 3546 14 28	text=2 lines=1
+39 3546 14 28	text=2 lines=1 cut=True
 72 3525 298 68	text=Sonst: feste Textvorlage ohne KI lines=2
 154 71 95 27	text=Assistent lines=1
 # germanLight

@@ -268,6 +268,8 @@ abstract class ReplayTest {
 
     private fun expected(exchange: JsonObject): String {
         val headers = exchange.getValue("headers").jsonObject.map { (name, value) -> name.lowercase() to value.jsonPrimitive.content }
+            // The recorded version names the language alone; the phone of this test stands in the US.
+            .map { (name, value) -> name to if (name == "accept-language") "$value-US, $value;q=0.9" else value }
         return line(address(exchange), headers, exchange.getValue("body"))
     }
 

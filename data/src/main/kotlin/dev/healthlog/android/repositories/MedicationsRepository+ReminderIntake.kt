@@ -403,7 +403,7 @@ internal fun MedicationAlreadyTaken.about(named: Instant?, skipped: Boolean): Ex
 }
 
 /** Seconds. The day the clocks go forward has an hour less. */
-private const val anotherDay = 23.0 * 60 * 60
+internal const val anotherDay = 23.0 * 60 * 60
 
 private suspend fun MedicationsRepository.postBulkIntakeInternal(
     entries: List<MedicationsRepository.BulkIntakeEntry>,

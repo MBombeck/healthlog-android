@@ -1511,6 +1511,26 @@ class DoseSafetyTest {
         assertEquals(0, phone.told.size + phone.givenUp.size)
     }
 
+    /** 1.50.3 takes the dose of a plan every three days for the one before. Asked about that, "the same one" would drop a real dose. */
+    @Test
+    fun `a dose of days ago is never the same one, and nobody is asked`() = onMain {
+        val phone = Phone().open()
+        val last = now.minus(Duration.ofDays(3))
+        instead = { request ->
+            val body = request.body?.utf8().orEmpty()
+            if (request.method != "POST" || "extraDose" in body) null else {
+                Answer.data("""{"id":"row-0","medicationId":"med-1","scheduledFor":"$last","takenAt":"$last","skipped":false,"alreadyTaken":true,"slotInstant":"$last"}""")
+            }
+        }
+        isDown = true
+        phone.store.logIntakeFree("med-1", takenAt = start, skipped = false)
+        isDown = false
+        phone.sendWhatWaits()
+        assertEquals(listOf(start), doses.live.filter { it.holdsTake }.mapNotNull { it.takenAt })
+        assertEquals(emptyList<OutboxKind>(), phone.waiting())
+        assertEquals(0, phone.told.size + phone.givenUp.size)
+    }
+
     @Test
     fun `an answer that is lost does not make a second dose`() = onMain {
         for ((name, way) in takes) {

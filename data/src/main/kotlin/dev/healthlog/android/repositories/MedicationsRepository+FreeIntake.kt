@@ -168,9 +168,12 @@ private suspend fun MedicationsRepository.postWaitingIntake(
         return postIdIntake(medicationId, body, key)
     } catch (already: MedicationAlreadyTaken) {
         val found = already.takenAt ?: throw already
-        if (!leavesItOpen || body.takenAt == null || abs(found.timeIntervalSince(body.takenAt)) < MedicationsStore.repeatedDose) throw already
-        // One this phone wrote was on its page when this one was entered.
-        if (ownTakes(medicationId, resent).none { SeenIntake.isSameMoment(it, found) }) throw DoseUnclear()
+        if (!leavesItOpen || body.takenAt == null) throw already
+        val apart = abs(found.timeIntervalSince(body.takenAt))
+        if (apart < MedicationsStore.repeatedDose) throw already
+        // One this phone wrote was on its page when this one was entered. One of another day is no question either:
+        // a server before 1.51 names the last dose of a plan every few days, which may be three days old.
+        if (apart < anotherDay && ownTakes(medicationId, resent).none { SeenIntake.isSameMoment(it, found) }) throw DoseUnclear()
         return asAnotherOne()
     }
 }

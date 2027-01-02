@@ -132,6 +132,9 @@ object MedicationNextDose {
         return if (due > now && open != null && !isSettled(open, medication, own, timeZone, now)) result.copy(nextDueAt = open, nextDose = SlotDoseAnswer.unsaid) else result
     }
 
+    /** An extra dose settles a slot only so, see rule 4. */
+    fun isOnTheMinute(dose: MedicationSettledDose, slot: Instant): Boolean = abs(dose.slotAt.timeIntervalSince(slot)) < sameSlot
+
     /** Every entry of the plan, so a take moves all there is. */
     fun countsFromTheLastDose(medication: Medication): Boolean =
         medication.schedule.entries.isNotEmpty() && medication.schedule.entries.all { it.cadence is Cadence.Rolling && it.unreadRule == null }

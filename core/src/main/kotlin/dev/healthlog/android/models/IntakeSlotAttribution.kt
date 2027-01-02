@@ -174,7 +174,9 @@ sealed interface IntakeSlotAttribution {
             ledger: MedicationDoseHistoryEnvelope,
             yieldsAfter: (MedicationDoseHistoryRow) -> Instant? = { null },
         ): List<DaySlot> {
-            val listed = openDaySlots(ledger.slotsToEnter, yieldsAfter).distinctBy { it.instant }
+            // With two plans a server before 1.51 repeats a taken slot as an open one of the other plan.
+            val taken = ledger.slotsToEnter.filter { it.intake?.takenAt != null }.map { it.at }.toSet()
+            val listed = openDaySlots(ledger.slotsToEnter, yieldsAfter).distinctBy { it.instant }.filter { it.instant !in taken }
             val open = ledger.openDoses.orEmpty().associateBy { it.at }
             val rows = ledger.slotsToEnter.map { it.at }.toSet()
             return (listed.map { if (it.instant in open) it.copy(staysOpenForDays = true) else it } + open.values.filter { it.at !in rows }.map(::openOnly)).sortedBy { it.instant }

@@ -1944,8 +1944,11 @@ class DoseSafetyTest {
     fun `a dose that waits counts as taken on every page until it is taken back`() = onMain {
         val daily = """{"id":"med-1","name":"Lisinopril","dose":"10 mg","active":true,"nextDueAt":"$morning","schedules":[{"windowStart":"08:00","timesOfDay":["08:00"]}]}"""
         val rolling = daily.replace("]}]}", """],"rollingIntervalDays":3}]}""")
-        for ((name, plan, isExtra) in listOf(Triple("daily", daily, false), Triple("counted from the last dose", rolling, false), Triple("the same before 1.51", rolling, true))) {
-            for (takenAt in listOf(morning, morning.plusSeconds(300))) {
+        val both = rolling.replace("}]}", """},{"windowStart":"20:00","timesOfDay":["20:00"]}]}""")
+        val cases = listOf(Triple("daily", daily, false), Triple("counted from the last dose", rolling, false), Triple("the same before 1.51", rolling, true), Triple("beside a daily one before 1.51", both, true))
+        for ((name, plan, isExtra) in cases) {
+            // On no slot and beside another plan only the planned minute says which dose it was.
+            for (takenAt in listOfNotNull(morning, morning.plusSeconds(300).takeIf { plan != both })) {
                 val what = "$name, $takenAt"
                 begin(slots = listOf(morning))
                 instead = { if (it.url.encodedPath == "/api/medications") Answer.data("[$plan]") else null }

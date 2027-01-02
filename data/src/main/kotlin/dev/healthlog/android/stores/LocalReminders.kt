@@ -311,13 +311,18 @@ class LocalReminderFeed internal constructor(private val container: AppContainer
         // While the deletion waits, the server still counts the dose.
         val deletionWaits = takenBack.isNotEmpty() && container.somethingWaitsToBeSent()
         val window = tryOrNull { container.medicationsRepo.resolvedSlots(from) } ?: return
+        // The window leaves out the open dose of a plan counted from the last one. Null where it could not be read.
+        val planned = unread.filter { medication -> medication.schedule.entries.any { it.unreadRule == null && DoseAlarmPlan.isTheServers(it, medication.schedule) } }
+            .associate { it.id to tryOrNull { container.medicationsRepo.plannedDoses(it.id, now) } }
         if (!lease.isCurrent() || ownChanges != before) return
         beyondTodayReadAt = now
         if (!deletionWaits) takenBack = emptyList()
         val slots = due.flatMap { medication -> window.resolvedSlots(of = medication.id).map { ResolvedSlot(medication.id, it) } }
             .filterNot { slot -> takenBack.any { it.isSlot(slot) } }
         val doses = unread.map { medication ->
-            NamedDoses(medication.id, medication.schedule, window.medications.filter { it.medicationId == medication.id }.flatMap { it.slots }.map { it.slotInstant })
+            val settled = window.medications.filter { it.medicationId == medication.id }.flatMap { it.slots }.map { it.slotInstant }
+            // Without a dose, what was named before stays.
+            NamedDoses(medication.id, medication.schedule, if (medication.id in planned) planned[medication.id]?.let { settled + it }.orEmpty() else settled)
         }
         if (slots == beyondToday && doses == named) return
         beyondToday = slots

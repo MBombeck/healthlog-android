@@ -1,10 +1,12 @@
 package dev.healthlog.android.repositories
 
+import dev.healthlog.android.models.MedicationDoseHistoryEnvelope
 import dev.healthlog.android.services.APIRequest
 import dev.healthlog.android.util.HandWrittenCodable
 import dev.healthlog.android.util.KeyedDecodingContainer
 import dev.healthlog.android.util.PlannedTime
 import dev.healthlog.android.util.UserDefaults
+import dev.healthlog.android.util.addingTimeInterval
 import dev.healthlog.android.util.iso8601
 import dev.healthlog.android.util.tryOrNull
 import java.time.Instant
@@ -78,6 +80,16 @@ data class ResolvedSlotsWindow(val medications: List<MedicationSlots>) {
 /** From two days ago to eight days ahead, the server's own window. Ten days from [from] on where it is named. */
 suspend fun MedicationsRepository.resolvedSlots(from: Instant? = null): ResolvedSlotsWindow =
     api.send(APIRequest.get<ResolvedSlotsWindow>("/api/medications/resolved-slots", query = listOfNotNull(from?.let { "from" to iso8601(it) })))
+
+/**
+ * The planned doses of the next eight days that nobody has answered. The window above lacks the dose of a plan counted
+ * from the last one until it is answered; beside another plan the history of the medication lists it.
+ */
+suspend fun MedicationsRepository.plannedDoses(medicationID: String, now: Instant): List<Instant> = api.send(
+    APIRequest.get<MedicationDoseHistoryEnvelope>(
+        "/api/medications/$medicationID/dose-history", query = listOf("from" to iso8601(now), "to" to iso8601(now.addingTimeInterval(8.0 * 24 * 60 * 60))),
+    ),
+).rows.filter { !it.isAdHoc && it.intake == null }.map { it.at }
 
 // omitted: Tolerant: `decodeLossyArray` does it
 // omitted: value: `decodeLossyArray` does it

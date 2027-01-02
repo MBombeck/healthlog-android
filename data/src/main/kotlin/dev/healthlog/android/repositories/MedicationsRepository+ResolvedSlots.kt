@@ -85,7 +85,7 @@ suspend fun MedicationsRepository.resolvedSlots(from: Instant? = null): Resolved
  * The planned doses of the next eight days that nobody has answered. The window above lacks the dose of a plan counted
  * from the last one until it is answered; beside another plan the history of the medication lists it.
  */
-suspend fun MedicationsRepository.plannedDoses(medicationID: String, now: Instant): List<Instant> = api.send(
+suspend fun MedicationsRepository.openSlotsAhead(medicationID: String, now: Instant): List<Instant> = api.send(
     APIRequest.get<MedicationDoseHistoryEnvelope>(
         "/api/medications/$medicationID/dose-history", query = listOf("from" to iso8601(now), "to" to iso8601(now.addingTimeInterval(8.0 * 24 * 60 * 60))),
     ),

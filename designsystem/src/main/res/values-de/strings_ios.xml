@@ -7549,14 +7549,15 @@
     <string name="sync_status_syncing">Wird aktualisiert…</string>
     <string name="t_sync_status_syncingcount_caf7">Wird aktualisiert… %1$s ausstehend</string>
     <string name="sync_status_transmitted">Daten übermittelt ✓</string>
+    <string name="sync_unsent_anotherone">Noch eine</string>
     <string name="sync_unsent_discarded">Eintrag verworfen</string>
     <string name="sync_unsent_intakechange">Korrektur</string>
     <string name="sync_unsent_intakeremoval">Rücknahme</string>
     <string name="sync_unsent_removal">Löschung</string>
     <string name="sync_unsent_restored">Wiederhergestellt</string>
+    <string name="sync_unsent_sameone">War dieselbe</string>
     <string name="sync_unsent_sendall">Alle erneut senden</string>
-    <string name="sync_unsent_sendanyway">Trotzdem senden</string>
-    <string name="sync_unsent_takensince">Seitdem wurde eine Einnahme eingetragen</string>
+    <string name="sync_unsent_takensince">Ist das die Dosis, die schon eingetragen ist?</string>
     <string name="sync_unsent_timetaken">Für diesen Zeitpunkt gibt es schon einen Eintrag</string>
     <string name="targets_edit_resetbody">Der Bereich kehrt zum Standard zurück. Die von dir gesetzten Werte werden nirgends sonst gespeichert und lassen sich nicht wiederherstellen.</string>
     <string name="targets_edit_resetbodybp">Sowohl der systolische als auch der diastolische Bereich kehren zum Standard zurück. Die von dir gesetzten Werte werden nirgends sonst gespeichert und lassen sich nicht wiederherstellen.</string>

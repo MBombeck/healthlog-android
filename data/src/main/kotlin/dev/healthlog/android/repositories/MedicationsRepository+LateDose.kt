@@ -71,11 +71,9 @@ internal suspend fun MedicationsRepository.lookAfterTheWait(
             ?.let { throw MedicationAlreadyTaken(takenAt = it.takenAt, source = it.source, slot = IntakeAnsweredSlot.NoSlot) }
     }
     // What this phone wrote itself was on its page when the dose was entered, so that one is no question, see `waitedWith`.
-    val own = if (!isOnNone) emptyList() else {
-        ownDoseLedger.notes().filter { it.medicationId == medicationId && it.origin == ResolvedDose.ownWriteOrigin }.mapNotNull { it.takenAt }
-    }
+    val own = if (isOnNone) ownTakes(medicationId, resent) else resent?.waitedWith.orEmpty()
     fun MedicationDoseHistoryRow.isWithin(reach: Double) = intake?.takenAt?.let { at ->
-        (own + resent?.waitedWith.orEmpty()).none { SeenIntake.isSameMoment(it, at) } && around.any { abs(at.timeIntervalSince(it)) <= reach }
+        own.none { SeenIntake.isSameMoment(it, at) } && around.any { abs(at.timeIntervalSince(it)) <= reach }
     } == true
     // Two doses taken as needed are often only hours apart. One that was entered again says nearly the same time.
     // The server may file a dose of a plan that counts from the last one at the time it was taken. The slot is on no row then.
@@ -84,3 +82,7 @@ internal suspend fun MedicationsRepository.lookAfterTheWait(
     if (isUnclear) throw DoseUnclear()
     return null
 }
+
+/** When the doses were taken that this phone wrote itself. */
+internal fun MedicationsRepository.ownTakes(medicationId: String, resent: ResentDose?): List<Instant> = resent?.waitedWith.orEmpty() +
+    ownDoseLedger.notes().filter { it.medicationId == medicationId && it.origin == ResolvedDose.ownWriteOrigin }.mapNotNull { it.takenAt }

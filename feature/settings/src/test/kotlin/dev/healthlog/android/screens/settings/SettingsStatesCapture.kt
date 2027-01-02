@@ -168,6 +168,26 @@ class SettingsStatesCapture(private val variant: CaptureVariant) : ScreenCapture
         assertEquals("nothing was sent", 0, world.asked.count { it.method == "POST" && it.path == "/api/measurements" })
     }
 
+    /** One question with two answers, and neither needs the server. */
+    @Test
+    fun `a dose that may be the one already recorded asks which it is`() {
+        val world = world()
+        world.holds(
+            OutboxKind.logMedicationIntake, """{"medicationId":"med-9","body":{"takenAt":"2026-12-22T07:05:00Z","skipped":false}}""".encodeUtf8(),
+            "unclear: an extra dose stands near this one",
+        )
+        drive({ world.Stack(SettingsRoute.serverSync) }) {
+            waitForTag("sync.unsent.row")
+            onNode(hasText("Is this the dose already recorded?", substring = true)).assertExists()
+            tapTag("sync.unsent.row")
+            onNode(hasText("Another one")).assertExists()
+            onNode(hasText("The same one")).assertExists()
+            tapTag("sync.unsent.discard")
+            until { onAllNodes(hasTestTag("sync.unsent.row")).fetchSemanticsNodes().isEmpty() }
+        }
+        assertEquals("nothing was sent", 0, world.asked.count { it.method == "POST" && it.path.startsWith("/api/medications") })
+    }
+
     /** The (i) of the page says why they wait, and is there only while something does. */
     @Test
     fun heldWritesInfo() {

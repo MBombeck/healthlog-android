@@ -7549,14 +7549,15 @@
     <string name="sync_status_syncing">Updating…</string>
     <string name="t_sync_status_syncingcount_caf7">Updating… %1$s to go</string>
     <string name="sync_status_transmitted">Data transmitted ✓</string>
+    <string name="sync_unsent_anotherone">Another one</string>
     <string name="sync_unsent_discarded">Entry discarded</string>
     <string name="sync_unsent_intakechange">Correction</string>
     <string name="sync_unsent_intakeremoval">Removal</string>
     <string name="sync_unsent_removal">Deletion</string>
     <string name="sync_unsent_restored">Restored</string>
+    <string name="sync_unsent_sameone">The same one</string>
     <string name="sync_unsent_sendall">Send all again</string>
-    <string name="sync_unsent_sendanyway">Send anyway</string>
-    <string name="sync_unsent_takensince">Another intake was recorded since</string>
+    <string name="sync_unsent_takensince">Is this the dose already recorded?</string>
     <string name="sync_unsent_timetaken">There is already an entry for this time</string>
     <string name="targets_edit_resetbody">The range goes back to the default. The values you set are not stored anywhere else and cannot be brought back.</string>
     <string name="targets_edit_resetbodybp">Both the systolic and the diastolic range go back to the default. The values you set are not stored anywhere else and cannot be brought back.</string>

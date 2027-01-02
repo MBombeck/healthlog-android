@@ -128,9 +128,9 @@ private fun isCounted(kind: OutboxKind): Boolean = !kind.isListedWhenUnsent
 /** A tap opens what can be done with the entry. */
 @Composable
 private fun UnsentEntryRow(title: String, detail: String?, asksAgain: Boolean, enabled: Boolean, resend: (Boolean) -> Unit, discard: suspend () -> Unit) {
-    val action = HLDeleteAction.undoable(word = localizedString("daily.action.discard"), perform = discard)
+    val action = HLDeleteAction.undoable(word = localizedString(if (asksAgain) "sync.unsent.sameOne" else "daily.action.discard"), perform = discard)
     val delete = rememberDeleteMenuEntry(action)
-    val send = localizedString(if (asksAgain) "sync.unsent.sendAnyway" else "settings.hkdiag.held_resend")
+    val send = localizedString(if (asksAgain) "sync.unsent.anotherOne" else "settings.hkdiag.held_resend")
     HlSwipeDelete(action) { row ->
         Menu(
             {

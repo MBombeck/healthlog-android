@@ -234,7 +234,7 @@ suspend fun MedicationsRepository.reconcileOwnDoseNotes(owner: String?) {
         tryOrNull { OutboxQueue.Payloads.decode<OutboxQueue.Payloads.ReminderIntake>(op.payload).entry }
             ?.let { noteOwnDose(it, answered = IntakeAnsweredSlot.Unstated, writeKey = op.idempotencyKey, awaitsUpload = true) }
         tryOrNull { OutboxQueue.Payloads.decode<OutboxQueue.Payloads.LogMedicationIntake>(op.payload) }
-            ?.let { noteOwnWrite(it.medicationId, it.body.namedSlot, it.body.takenAt, it.body.skipped, op.idempotencyKey, awaitsUpload = true) }
+            ?.let { noteOwnWrite(it.medicationId, it.body.namedSlot ?: it.likelySlot, it.body.takenAt, it.body.skipped, op.idempotencyKey, awaitsUpload = true) }
     }
     val keys = waiting.map { it.idempotencyKey }.toSet()
     val without = ownDoseLedger.notes().filter { it.isAwaitingUpload && it.writeKey !in keys }.mapNotNull { it.writeKey }

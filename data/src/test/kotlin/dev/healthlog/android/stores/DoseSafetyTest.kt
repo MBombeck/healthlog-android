@@ -25,12 +25,14 @@ import dev.healthlog.android.repositories.IntakeWriteRefusal
 import dev.healthlog.android.repositories.MedicationAlreadyTaken
 import dev.healthlog.android.repositories.MedicationsRepository
 import dev.healthlog.android.repositories.OutboxDiscardNotice
+import dev.healthlog.android.repositories.OutboxHoldReason
 import dev.healthlog.android.repositories.OutboxKind
 import dev.healthlog.android.repositories.OutboxQueue
 import dev.healthlog.android.repositories.OutboxReplayService
 import dev.healthlog.android.repositories.SeenIntake
 import dev.healthlog.android.repositories.about
 import dev.healthlog.android.repositories.attachDiscardSink
+import dev.healthlog.android.repositories.discardUnsent
 import dev.healthlog.android.repositories.intakeMark
 import dev.healthlog.android.repositories.logIntakeReturningSlot
 import dev.healthlog.android.repositories.reconcileOwnDoseNotes
@@ -40,6 +42,7 @@ import dev.healthlog.android.repositories.resendUnsent
 import dev.healthlog.android.repositories.runOnce
 import dev.healthlog.android.repositories.setAlreadyTakenNotifier
 import dev.healthlog.android.repositories.setDosesSettledNotifier
+import dev.healthlog.android.repositories.unsentEntries
 import dev.healthlog.android.screens.medications.ActiveMedicationsSection
 import dev.healthlog.android.screens.medications.MedicationInventorySection
 import dev.healthlog.android.services.IdempotencyKey
@@ -1436,6 +1439,76 @@ class DoseSafetyTest {
             phone.settle()
             if (hours == 0L) assertEquals("$what: the page shows them", doses.live.size, phone.store.todayIntakes.count { it.status == IntakeStatus.taken })
         }
+    }
+
+    /**
+     * Without a connection the form knows no dose of the day and leaves the slot to the server. That one finds the dose
+     * somebody else took, answers with its time and stores nothing.
+     */
+    @Test
+    fun `a dose the server took for another one waits for the word of the person`() = onMain {
+        val entered = morning.plusSeconds(45 * 60)
+        for (answer in listOf("another one", "the same")) for (hours in listOf(0L, 13L)) {
+            val what = "$answer, $hours hours without a connection"
+            now = entered
+            begin()
+            val phone = Phone().open()
+            doses.takenElsewhere(morning, morning.plusSeconds(120))
+            isDown = true
+            assertEquals(what, WriteOutcome.Queued, phone.store.logIntakeFree("med-1", takenAt = entered, skipped = false))
+            suspend fun quiet(moment: String) = assertEquals("$what: nothing asks for the morning $moment", "taken $entered", phone.shows(morning))
+            quiet("while it waits")
+            now = now.plusSeconds(hours * 3600)
+            isDown = false
+            phone.sendWhatWaits()
+            suspend fun isAsked(moment: String) {
+                assertEquals("$what: a question $moment", listOf(OutboxHoldReason.TakenSince), phone.world.outbox.unsentEntries().map { it.reason })
+                assertEquals("$what: nobody is told it is done", 0, phone.told.size + phone.givenUp.size)
+                assertEquals(what, 1, doses.live.count { it.holdsTake })
+            }
+            isAsked("after the answer")
+            // The file of the notes may be older than the queue.
+            phone.ledger.settleOwnWrite(writeKey = phone.world.outbox.snapshot().single().idempotencyKey, landed = false)
+            phone.repo.reconcileOwnDoseNotes("hermetic-user")
+            assertEquals("$what: after a restart too", listOf(morning to true), phone.ledger.read().filter { it.isAwaitingUpload }.map { it.slotAt to it.wasTaken })
+            phone.sendWhatWaits()
+            isAsked("and it stays one")
+
+            val id = phone.world.outbox.snapshot().single().id
+            if (answer == "the same") {
+                phone.replay.discardUnsent(id)
+            } else {
+                isDown = true
+                phone.replay.resendUnsent(listOf(id), isConfirmed = true)
+                assertEquals("$what: the word is kept without a connection", 1, phone.waiting().size)
+                isDown = false
+                losesAnswers = true
+                phone.sendWhatWaits()
+                losesAnswers = false
+                repeat(2) { phone.sendWhatWaits() }
+            }
+            val times = listOfNotNull(morning.plusSeconds(120), entered.takeIf { answer != "the same" })
+            assertEquals(what, times, doses.live.filter { it.holdsTake }.mapNotNull { it.takenAt }.sorted())
+            assertEquals("$what: nothing waits", emptyList<OutboxKind>(), phone.waiting())
+            assertEquals(what, 0, phone.told.size + phone.givenUp.size)
+        }
+    }
+
+    /** The dose of the morning stood on the page when the second one was entered. */
+    @Test
+    fun `beside a dose of this phone it is another one without a question`() = onMain {
+        val phone = Phone().open()
+        now = morning
+        isDown = true
+        phone.store.markIntakeQuickUndoable(phone.row(morning).id, IntakeStatus.taken, now)
+        val later = morning.plusSeconds(45 * 60)
+        now = later
+        phone.store.logIntakeFree("med-1", takenAt = later, skipped = false)
+        isDown = false
+        phone.sendWhatWaits()
+        assertEquals(listOf(morning, later), doses.live.filter { it.holdsTake }.mapNotNull { it.takenAt }.sorted())
+        assertEquals(emptyList<OutboxKind>(), phone.waiting())
+        assertEquals(0, phone.told.size + phone.givenUp.size)
     }
 
     @Test

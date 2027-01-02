@@ -7549,14 +7549,15 @@
     <string name="sync_status_syncing">Обновление…</string>
     <string name="t_sync_status_syncingcount_caf7">Обновление… осталось %1$s</string>
     <string name="sync_status_transmitted">Данные переданы ✓</string>
+    <string name="sync_unsent_anotherone">Ещё один</string>
     <string name="sync_unsent_discarded">Запись отклонена</string>
     <string name="sync_unsent_intakechange">Исправление</string>
     <string name="sync_unsent_intakeremoval">Отмена</string>
     <string name="sync_unsent_removal">Удаление</string>
     <string name="sync_unsent_restored">Восстановлено</string>
+    <string name="sync_unsent_sameone">Тот же</string>
     <string name="sync_unsent_sendall">Отправить все снова</string>
-    <string name="sync_unsent_sendanyway">Всё равно отправить</string>
-    <string name="sync_unsent_takensince">С тех пор записан другой приём</string>
+    <string name="sync_unsent_takensince">Это уже записанный приём?</string>
     <string name="sync_unsent_timetaken">Для этого времени уже есть запись</string>
     <string name="targets_edit_resetbody">Диапазон вернётся к значению по умолчанию. Заданные вами значения больше нигде не хранятся, и вернуть их нельзя.</string>
     <string name="targets_edit_resetbodybp">И систолический, и диастолический диапазоны вернутся к значениям по умолчанию. Заданные вами значения больше нигде не хранятся, и вернуть их нельзя.</string>

@@ -4,6 +4,7 @@ import android.content.Intent
 import dev.healthlog.android.cache.ReminderLog
 import dev.healthlog.android.models.Cadence
 import dev.healthlog.android.models.DoseAlarm
+import dev.healthlog.android.models.DoseAlarmPlan
 import dev.healthlog.android.models.DoseSnooze
 import dev.healthlog.android.models.IntakeSlotAttribution
 import dev.healthlog.android.models.IntakeStatus

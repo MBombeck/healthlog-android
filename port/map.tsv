@@ -412,7 +412,7 @@ HealthLog/Models/Encounter.swift	4a41d17f774de021	1.8.0	core/src/main/kotlin/dev
 HealthLog/Models/EnergyBalanceDTO.swift	7208a2f945fadc93	1.8.0	core/src/main/kotlin/dev/healthlog/android/models/EnergyBalanceDTO.kt	ported	core		
 HealthLog/Models/Environment/EnvironmentContextDTO.swift	dbb3a3b60572ee2f	1.8.0	core/src/main/kotlin/dev/healthlog/android/models/environment/EnvironmentContextDTO.kt	ported	core		
 HealthLog/Models/FitbitRetirement.swift	e4ab401ed4acc9ba	1.8.0	core/src/main/kotlin/dev/healthlog/android/models/FitbitRetirement.kt	ported	core		
-HealthLog/Models/Glp1Details.swift	6549b97d13fdfa5d	1.8.0	core/src/main/kotlin/dev/healthlog/android/models/Glp1Details.kt	ported	core		
+HealthLog/Models/Glp1Details.swift	b222a89e6b04d54d	1.8.0	core/src/main/kotlin/dev/healthlog/android/models/Glp1Details.kt	ported	core		
 HealthLog/Models/Glp1Plateau.swift	0d4b77a546080e34	1.8.0	core/src/main/kotlin/dev/healthlog/android/models/Glp1Plateau.kt	ported	core		
 HealthLog/Models/GlucoseContext.swift	676a9848154e8a5a	1.8.0	core/src/main/kotlin/dev/healthlog/android/models/GlucoseContext.kt	ported	core		without the words of iOS builds before 1.7
 HealthLog/Models/HRVMeasureRule.swift	ea6f999217dfa0a9	1.8.0	core/src/main/kotlin/dev/healthlog/android/models/HRVMeasureRule.kt	ported	core		
@@ -1245,7 +1245,7 @@ HealthLog/Screens/Medications/InjectionSiteTrackingSection.swift	aebc2a6c6ea4b69
 HealthLog/Screens/Medications/IntakeHistoryRow.swift	bc071772d2e7ec5d	1.8.0	feature/medications/src/main/kotlin/dev/healthlog/android/screens/medications/IntakeHistoryRow.kt	ported	medications		
 HealthLog/Screens/Medications/IntakeSiteCaptureSheet.swift	7fc88e458ff8e53d	1.8.0	feature/medications/src/main/kotlin/dev/healthlog/android/screens/medications/IntakeSiteCaptureSheet.kt	ported	medications		
 HealthLog/Screens/Medications/IntakeSitePickerSection.swift	531fd13794d86853	1.8.0	feature/medications/src/main/kotlin/dev/healthlog/android/screens/medications/IntakeSitePickerSection.kt,feature/medications/src/main/kotlin/dev/healthlog/android/screens/medications/IntakeSiteCaptureSheet.kt	ported	medications		
-HealthLog/Screens/Medications/LedgerHistorySection.swift	47409348aa430d2a	1.7.3	feature/medications/src/main/kotlin/dev/healthlog/android/screens/medications/LedgerHistorySection.kt	ported	medications	25a-med-detail-history,25a-med-history	
+HealthLog/Screens/Medications/LedgerHistorySection.swift	987d6ee5f8fa908e	1.8.0	feature/medications/src/main/kotlin/dev/healthlog/android/screens/medications/LedgerHistorySection.kt	ported	medications	25a-med-detail-history,25a-med-history	
 HealthLog/Screens/Medications/MDRGatedDrugLevelSection.swift	fd4cb546fc51ce6c	1.8.0	feature/medications/src/main/kotlin/dev/healthlog/android/screens/medications/MDRGatedDrugLevelSection.kt	ported	medications		
 HealthLog/Screens/Medications/MedicationCadenceLogic.swift	5d5dbcacaaf97356	1.7.3	core/src/main/kotlin/dev/healthlog/android/screens/medications/MedicationCadenceLogic.kt	ported	core		
 HealthLog/Screens/Medications/MedicationCategoryPick.swift	74d5911ee87ecb71	1.8.0	feature/medications/src/main/kotlin/dev/healthlog/android/screens/medications/MedicationCategoryPick.kt	ported	medications		

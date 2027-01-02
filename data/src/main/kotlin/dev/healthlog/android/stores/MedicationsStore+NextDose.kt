@@ -1,6 +1,7 @@
 package dev.healthlog.android.stores
 
 import dev.healthlog.android.cache.MedicationDayKey
+import dev.healthlog.android.models.Cadence
 import dev.healthlog.android.models.IntakeStatus
 import dev.healthlog.android.models.Medication
 import dev.healthlog.android.models.MedicationIntake
@@ -62,9 +63,17 @@ val MedicationsStore.dueMedications: List<Medication>
 /** The rows of today without those a plan counted from the last dose left behind. One taken back on this device is open again. */
 internal val MedicationsStore.listedIntakes: List<MedicationIntake>
     get() {
+        // A dose that waits to be sent moves the date of the plan, though the server has not said so yet.
+        val counted = medications.filter { medication -> medication.schedule.entries.any { it.cadence is Cadence.Rolling } }
+        if (counted.isEmpty()) return todayIntakes
+        val doses = settledDoses()
+        val named = counted.filter(MedicationNextDose::countsFromTheLastDose)
+            .map { MedicationNextDose.settling(it, doses, timeZone = profileTimeZone, now = HLClock.now()) }
         val left = todayIntakes.filter { row ->
-            !row.isSettled && !row.isSynthesizedPlaceholder &&
-                medications.any { it.id == row.medicationId && MedicationNextDose.isLeftBehind(row.slot, it) }
+            !row.isSettled && !row.isSynthesizedPlaceholder && (
+                named.any { it.id == row.medicationId && MedicationNextDose.isLeftBehind(row.slot, it) } ||
+                    counted.any { medication -> medication.id == row.medicationId && doses.any { MedicationNextDose.standsBeside(it, row.slot, medication) } }
+                )
         }
         if (left.isEmpty()) return todayIntakes
         val reopened = resolvedDoseLedger.reopenings()

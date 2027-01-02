@@ -4,6 +4,7 @@ import android.content.Intent
 import dev.healthlog.android.cache.ReminderLog
 import dev.healthlog.android.models.Cadence
 import dev.healthlog.android.models.DoseAlarm
+import dev.healthlog.android.models.DoseAlarmPlan
 import dev.healthlog.android.models.DoseSnooze
 import dev.healthlog.android.models.IntakeSlotAttribution
 import dev.healthlog.android.models.IntakeStatus
@@ -20,6 +21,7 @@ import dev.healthlog.android.repositories.OutboxHoldReason
 import dev.healthlog.android.repositories.OwnDoseWrite
 import dev.healthlog.android.repositories.ResolvedSlotsRoute
 import dev.healthlog.android.repositories.belongs
+import dev.healthlog.android.repositories.openSlotsAhead
 import dev.healthlog.android.repositories.resolvedSlots
 import dev.healthlog.android.repositories.runOnce
 import dev.healthlog.android.services.MedicationReminderCompletion
@@ -295,7 +297,7 @@ class LocalReminderFeed internal constructor(private val container: AppContainer
     private suspend fun readBeyondToday(now: Instant) {
         val store = container.medicationsStore
         val readAt = beyondTodayReadAt
-        val unread = store.medications.filter { medication -> MedicationReminderDeliveryPolicy.plansLocalReminder(medication) && medication.schedule.entries.any { it.unreadRule != null } }
+        val unread = store.medications.filter { medication -> MedicationReminderDeliveryPolicy.plansLocalReminder(medication) && medication.schedule.entries.any { DoseAlarmPlan.isTheServers(it, medication.schedule) } }
         val isNewPlan = unread.any { medication -> named.none { it.medicationId == medication.id && it.schedule == medication.schedule } }
         if (readAt != null && now.timeIntervalSince(readAt) < windowThrottle && !isNewPlan) return
         val zone = container.profileTimeZoneBox.account
@@ -310,13 +312,18 @@ class LocalReminderFeed internal constructor(private val container: AppContainer
         // While the deletion waits, the server still counts the dose.
         val deletionWaits = takenBack.isNotEmpty() && container.somethingWaitsToBeSent()
         val window = tryOrNull { container.medicationsRepo.resolvedSlots(from) } ?: return
+        // The window leaves out the open dose of a plan counted from the last one. Null where it could not be read.
+        val planned = unread.filter { medication -> medication.schedule.entries.any { it.unreadRule == null && DoseAlarmPlan.isTheServers(it, medication.schedule) } }
+            .associate { it.id to tryOrNull { container.medicationsRepo.openSlotsAhead(it.id, now) } }
         if (!lease.isCurrent() || ownChanges != before) return
         beyondTodayReadAt = now
         if (!deletionWaits) takenBack = emptyList()
         val slots = due.flatMap { medication -> window.resolvedSlots(of = medication.id).map { ResolvedSlot(medication.id, it) } }
             .filterNot { slot -> takenBack.any { it.isSlot(slot) } }
         val doses = unread.map { medication ->
-            NamedDoses(medication.id, medication.schedule, window.medications.filter { it.medicationId == medication.id }.flatMap { it.slots }.map { it.slotInstant })
+            val settled = window.medications.filter { it.medicationId == medication.id }.flatMap { it.slots }.map { it.slotInstant }
+            // Without a dose, what was named before stays.
+            NamedDoses(medication.id, medication.schedule, if (medication.id in planned) planned[medication.id]?.let { settled + it }.orEmpty() else settled)
         }
         if (slots == beyondToday && doses == named) return
         beyondToday = slots

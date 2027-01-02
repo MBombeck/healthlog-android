@@ -363,6 +363,48 @@ class UnsentEntriesTests {
         assertEquals(emptyList<UnsentEntry>(), entries())
     }
 
+    private fun slotRow(at: String, intake: String) = """{"kind":"slot","at":"$at","status":"upcoming","intake":$intake}"""
+    private val filedAtTen = slotRow("2026-12-22T10:00:00Z", """{"id":"e-2","scheduledFor":"2026-12-22T10:00:00Z","takenAt":"2026-12-22T10:00:00Z","skipped":false}""")
+
+    /** A plan that counts from the last dose: the server may file the take at the time it was taken, and no row has the slot any more. */
+    @Test
+    fun `a dose the server filed at the time it was taken is a question`() = runBlocking {
+        history = filedAtTen
+        val id = setAside(OutboxKind.takeMedication, take("k-1", at = start.plusSeconds(300), slot = start).stored(), note = unanswered, key = "k-1")
+        replay.resendUnsent(listOf(id))
+        assertEquals("not sent", 0, sentDoses().size)
+        assertEquals(listOf(OutboxHoldReason.TakenSince), entries().map { it.reason })
+    }
+
+    /** The form takes the planned time as it stands, a tap never meets it. */
+    @Test
+    fun `a dose entered for its very time is a planned one`() = runBlocking {
+        history = filedAtTen
+        val id = setAside(OutboxKind.takeMedication, take("k-1", at = start, slot = start).stored(), note = unanswered, key = "k-1")
+        replay.resendUnsent(listOf(id))
+        assertEquals("not sent", 0, sentDoses().size)
+        assertEquals(listOf(OutboxHoldReason.TakenSince), entries().map { it.reason })
+    }
+
+    @Test
+    fun `the dose of another slot is no question while its own is open`() = runBlocking {
+        history = slotRow("2026-12-22T08:00:00Z", "null") + "," + filedAtTen
+        val id = setAside(OutboxKind.takeMedication, take("k-1", at = start.plusSeconds(300), slot = start).stored(), note = unanswered, key = "k-1")
+        replay.resendUnsent(listOf(id))
+        assertEquals(1, sentDoses().size)
+        assertEquals(emptyList<UnsentEntry>(), entries())
+    }
+
+    /** Days late, the other take lies as far from the slot as this one. */
+    @Test
+    fun `a dose that was taken days late is looked for around the time it was taken`() = runBlocking {
+        val id = setAside(OutboxKind.takeMedication, take("k-1", at = start.plusSeconds(3 * 86_400), slot = start).stored(), note = unanswered, key = "k-1")
+        replay.resendUnsent(listOf(id))
+        val asked = server.requests.single { it.url.encodedPath.endsWith("/dose-history") }.url
+        assertTrue(Instant.parse(checkNotNull(asked.queryParameter("from"))) <= start.minusSeconds(86_400))
+        assertTrue(Instant.parse(checkNotNull(asked.queryParameter("to"))) >= start.plusSeconds(4 * 86_400))
+    }
+
     /** Both waited, and the first one is on the server by the time the second asks. */
     @Test
     fun `two doses that waited side by side are no question for one another`() = runBlocking {

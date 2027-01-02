@@ -47,6 +47,7 @@ import dev.healthlog.android.screens.dashboard.tiles.DashboardPulseTileSource
 import dev.healthlog.android.stores.AppContainer
 import dev.healthlog.android.stores.DashboardLayoutStore
 import dev.healthlog.android.stores.DashboardStore
+import dev.healthlog.android.stores.derivedTodayIntakes
 import dev.healthlog.android.stores.todayState
 import dev.healthlog.android.util.Task
 import kotlin.time.Duration.Companion.seconds
@@ -80,7 +81,7 @@ fun DashboardMetricsLead(container: AppContainer, onShowIntakes: () -> Unit) {
         medications,
         openToday = ComplianceRingCard.openToday(state = today),
         scheduledTodayAt = container.overview.dailyBriefingStore.snapshotBriefing?.scheduledTodayAt,
-        openDoses = ComplianceRingCard.openDoseSlots(medications.todayIntakes),
+        openDoses = ComplianceRingCard.openDoseSlots(medications.derivedTodayIntakes),
         onTap = onShowIntakes,
     )
 }

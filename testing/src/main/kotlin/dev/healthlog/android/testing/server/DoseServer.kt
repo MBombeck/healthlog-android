@@ -276,7 +276,11 @@ class DoseServer(
     private fun single(json: JsonObject): Reply {
         val skipped = json.flag("skipped")
         val outcome = resolve(json, if (skipped) null else json.instant("takenAt") ?: now(), skipped, via = "APP", isBulk = false)
-        if (outcome.reason != null) return refusal(422, "medications.intake.force_slot.${outcome.reason.removePrefix("force_slot_")}")
+        if (outcome.reason != null) {
+            // Since 1.49 it says which dose holds the slot.
+            val holder = outcome.row?.takeIf { it.holdsTake && !isBefore149 }?.let { ""","takenAt":${it.takenAt.json},"takenVia":${it.takenVia.json}""" }.orEmpty()
+            return refusal(422, "medications.intake.force_slot.${outcome.reason.removePrefix("force_slot_")}", holder)
+        }
         val extra = if (isBefore149) "" else ""","alreadyTaken":${outcome.status == "alreadyTaken"},"slotInstant":${outcome.slot.json}"""
         return data(bare(checkNotNull(outcome.row)).dropLast(1) + "$extra}")
     }
@@ -367,9 +371,9 @@ class DoseServer(
         if (saysMore) {
             val before = earlier.filter { it in from..to && at(it) == null }
                 .joinToString(",") { """{"at":"$it","timeOfDay":"${it.atZone(zone).toLocalTime()}",${missedAfter(it)}}""" }
-            return data("""{"from":"$from","to":"$to","hasExpectedSlots":true,"rows":[$rows],"earlierSlots":[$before]}""")
+            return data("""{"from":"$from","to":"$to","hasExpectedSlots":${(slots + earlier).isNotEmpty()},"rows":[$rows],"earlierSlots":[$before]}""")
         }
-        return data("""{"from":"$from","to":"$to","hasExpectedSlots":true,"rows":[$rows]}""")
+        return data("""{"from":"$from","to":"$to","hasExpectedSlots":${(slots + earlier).isNotEmpty()},"rows":[$rows]}""")
     }
 
     private fun missedAfter(slot: Instant) = "\"missedAfter\":\"${slot + counts}\""
@@ -394,7 +398,7 @@ class DoseServer(
             """"autoRecorded":${row.autoRecorded},"takenVia":${row.takenVia.json},"idempotencyKey":${row.key.json},"syncVersion":${row.version}}"""
 
     private fun data(json: String) = Reply(200, """{"data":$json,"error":null}""")
-    private fun refusal(status: Int, code: String) = Reply(status, """{"data":null,"error":"$code","meta":{"errorCode":"$code"}}""")
+    private fun refusal(status: Int, code: String, more: String = "") = Reply(status, """{"data":null,"error":"$code","meta":{"errorCode":"$code"$more}}""")
 
     companion object {
         /** Since 1.51. */

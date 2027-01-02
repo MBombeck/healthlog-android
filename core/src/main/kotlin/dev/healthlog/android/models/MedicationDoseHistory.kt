@@ -11,6 +11,7 @@ import kotlinx.serialization.EncodeDefault
 import kotlinx.serialization.ExperimentalSerializationApi
 import kotlinx.serialization.SerialName
 import kotlinx.serialization.Serializable
+import kotlinx.serialization.Transient
 
 /** The answer of `GET /api/medications/{id}/dose-history`. */
 @Serializable
@@ -22,6 +23,8 @@ data class MedicationDoseHistoryEnvelope(
     val rows: List<MedicationDoseHistoryRow>,
     /** Slots from before the medication was entered that no dose answers. None unless asked for. They never count as missed. */
     val earlierSlots: List<EarlierSlot> = emptyList(),
+    /** What a take in this window can still answer, of whatever day. Some stand in [rows] too. Null on a server that does not say it. */
+    val openDoses: List<EarlierSlot>? = null,
 ) {
     @OptIn(ExperimentalSerializationApi::class)
     @Serializable
@@ -67,6 +70,8 @@ data class MedicationDoseHistoryRow(
     @Serializable(with = TolerantWireDateSerializer::class) val missedAfter: Instant? = null,
     /** How much it is, as long as it can be recorded. */
     @EncodeDefault(EncodeDefault.Mode.NEVER) val slotDose: SlotDoseAnswer = SlotDoseAnswer.unsaid,
+    /** Entered here and not sent yet, see `withWaitingDoses`. */
+    @Transient val waits: Boolean = false,
 ) {
     /** The intake's id when there is one, otherwise the slot. Two rows must never share it. */
     val id: String

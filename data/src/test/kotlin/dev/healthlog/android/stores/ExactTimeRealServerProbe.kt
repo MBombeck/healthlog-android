@@ -101,6 +101,8 @@ class ExactTimeRealServerProbe {
         replay.setAlreadyTakenNotifier { told += it }
         replay.attachDiscardSink { givenUp += it }
         suspend fun drain(hours: Long) { skew += hours * 3600; repeat(3) { skew += 7200; replay.runOnce(); while (replay.isRunning) delay(20) } }
+        // As the app is wired: its own list learns of a dose at once.
+        OwnDoseWrite.onRecorded = { dose -> withContext(Dispatchers.Main) { store.showHeldTake(dose) } }
         store.load(force = true)
         println("PROBE loaded ${store.medications.size}")
         val problems = mutableListOf<String>()
@@ -115,7 +117,7 @@ class ExactTimeRealServerProbe {
             suspend fun events() = repo.intakeHistory(medicationID = id, limit = 50).events.filter { it.takenAt != null || it.skipped }
             fun wrong(what: String) { problems += "$name: $what" }
             fun looksDone(what: String) {
-                val row = store.todayIntakes.filter { it.medicationId == id }
+                val row = store.derivedTodayIntakes.filter { it.medicationId == id }
                 if (row.any { it.scheduledAt == due && it.status == IntakeStatus.pending }) wrong("$what: still open in the list of today")
                 val settled = store.settledDoses()
                 val shown = MedicationNextDose.settling(med(), settled, timeZone = zone, now = Instant.now())
@@ -148,13 +150,15 @@ class ExactTimeRealServerProbe {
                 val held = world.outbox.unsentEntries()
                 println("PROBE $name due=$due $seen wrote=${w.scheduledFor}/${w.forceSlotInstant}/${w.extraDose} said=$outcome sent=$sent answered=$said web=$web told=${told.size} given=${givenUp.size} held=${held.map { it.reason }} added=${added.map { "${it.scheduledFor}/${it.takenAt}" }} after: next=${med().nextDueAt} overdue=${med().nextDueOverdue} today=${store.todayIntakes.filter { it.medicationId == id }.map { "${it.scheduledAt}/${it.status}/${it.doseState?.slotInstant}" }}")
                 if (added.size != 1) wrong("${added.size} new doses")
-                if (added.any { it.scheduledFor != due }) wrong("booked on ${added.map { it.scheduledFor }}")
+                // Before 1.51 the dose of a plan counted from the last one is filed a millisecond beside the open row of its slot.
+                if (added.any { Duration.between(due, it.scheduledFor).abs() >= Duration.ofSeconds(1) }) wrong("booked on ${added.map { it.scheduledFor }}")
                 if (held.isNotEmpty()) wrong("held: ${held.map { it.reason }}")
                 held.forEach { replay.discardUnsent(it.id) }
             } catch (error: Throwable) { isDown = false; losesAnswers = false; wrong("$error") }
         }
         println("PROBE problems: ${problems.size}")
         problems.forEach { println("PROBE WRONG $it") }
+        OwnDoseWrite.onRecorded = null
         assertEquals(emptyList<String>(), problems)
     }
 }

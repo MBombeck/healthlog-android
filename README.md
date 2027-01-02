@@ -88,7 +88,7 @@ You can look around without setting up a server first. Enter `https://demo.healt
 
 - **Home.** Your day in one read: score rings at the top with a lead sentence from the daily briefing, "To do today" for due medications and check-ins, and the metric tiles you picked with 7-day trends. A "+" button lets you log any metric, dose, mood, or cycle entry quickly.
 - **A page for every score.** Readiness, sleep score, health score, recovery, strain, and stress each open with their own ring, the contributing factors in their bands, and 30-day, 90-day, or full history charts.
-- **Medications and exact reminders.** Daily, weekly, interval, cyclic, rolling, and as-needed (PRN) schedules, with local exact alarms and Take/Skip action buttons right inside the notification. Includes a dose ledger and compliance rate, retroactive intake corrections, low-stock runway alerts, supplement composition, and GLP-1 support (drug-level curves, titration plans, injection-site rotation, pen inventory, and side effects).
+- **Medications and exact reminders.** Daily, weekly, interval, cyclic, rolling, and as-needed (PRN) schedules, with local exact alarms and Take/Skip action buttons right inside the notification. A widget shows the next dose, and one that is due can be recorded there. Includes a dose ledger and compliance rate, retroactive intake corrections, low-stock runway alerts, supplement composition, and GLP-1 support (drug-level curves, titration plans, injection-site rotation, pen inventory, and side effects).
 - **Health Connect sync built in.** Reads 35 Health Connect data types with full history import and incremental change-log sync including deletions. Needs a server with HealthLog 1.51 or newer.
 - **Vitals, charts, and timeline.** Detail views for every tracked metric with selectable ranges, ESC/ESH and ADA reference bands, the 7-day blood pressure protocol, ECG viewer, correlations, and a unified Timeline across conditions, medications, vaccinations, visits, and measurements.
 - **Health record and document vault.** Lab results with OCR review, imaging exams, doctor visits, conditions/episodes, allergies, vaccinations, family history, preventive checkups, symptoms, mood, menstrual cycle, workouts, and validated self-checks (WHO-5, PHQ-9, GAD-7, SCI). The document vault previews PDFs and photos inline and accepts PDFs and images straight from Android's system share sheet.
@@ -104,13 +104,12 @@ Known limits of this version:
 
 - It has never run on a real phone so far, only on emulators.
 - After an update from 0.1.0, the start page can be empty once if the phone has no network. Reminders that are already set still ring, and the page fills as soon as the server is reachable.
-- Medications counted from the last dose, such as "every 3 days after the last one", need a server with HealthLog 1.51.0 or newer. An older server can store the same dose twice when you tick it both in the browser and on the phone.
-- Record a dose left open from the day before with the button on its card. Entered through the form, it can count as an extra dose for now, and the app reminds you of the open one again.
+- Medications counted from the last dose, such as "every 3 days after the last one", need a server with HealthLog 1.51.0 or newer. An older server can store the same dose twice when you tick it both in the browser and on the phone, or ask for it on a wrong day.
 
 The iOS app and the web app can do a few things this app cannot do yet:
 
 - Push messages from your server. Reminders come from the phone itself, so a dose you took on another device is known here only after the next sync.
-- Widgets on the home screen
+- More widgets for the home screen. So far there is one, with the next reminder
 - A demo without any server
 - Your own AI provider key, set up in the app
 - Reading a medication from a photo of its box

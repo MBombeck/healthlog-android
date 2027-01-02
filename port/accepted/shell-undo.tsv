@@ -89,13 +89,13 @@
 32 2268 338 114	id=more.row.achievements role=button label=Erfolge, Abzeichen, Meilensteine actionable=True
 32 2398 338 114	id=more.row.workouts role=button label=Trainings, Trainings aus Health Connect actionable=True
 32 2528 338 146	id=more.row.measurements role=button label=Messungen, Alle Messwerte, neueste zuerst actionable=True
-16 695 370 84	id=hl.undoToast role=button label=Lisinopril 10 mg. Rückgängig verfügbar für 600 Sekunden. actionable=True actions=['Rückgängig']
-208 717 170 40	id=hl.undoToast.undo role=button label=Rückgängig actionable=True
-25 795 77 53	id=house role=button label=Dashboard actionable=True
-94 795 77 53	id=pills role=button label=Medikamente actionable=True
+73 685 256 94	id=hl.undoToast role=button label=Lisinopril 10 mg. Rückgängig verfügbar für 600 Sekunden. actionable=True actions=['Rückgängig']
+151 731 170 40	id=hl.undoToast.undo role=button label=Rückgängig actionable=True
+25 795 72 53	id=house role=button label=Dashboard actionable=True
+90 795 87 53	id=pills role=button label=Medikamente actionable=True
 173 794 56 56	id=plus.circle role=button label=Messwert erfassen actionable=True
-231 795 77 53	id=sparkles role=button label=Insights actionable=True
-300 795 77 53	id=ellipsis role=button label=Mehr actionable=True selected=True
+225 795 80 53	id=sparkles role=button label=Insights actionable=True
+297 795 80 53	id=ellipsis role=button label=Mehr actionable=True selected=True
 16 74 99 49	text=Mehr
 16 74 99 49	text=Mehr lines=1
 16 219 370 30	text=Gesundheit & Vorsorge lines=1
@@ -132,8 +132,8 @@
 32 2483 304 29	text=Trainings aus Health Connect lines=1
 32 2578 140 32	text=Messungen lines=1
 32 2613 307 61	text=Alle Messwerte, neueste zuerst lines=2
-74 703 126 68	text=Lisinopril 10 mg lines=2
-220 721 146 32	text=Rückgängig lines=1
+131 694 190 32	text=Lisinopril 10 mg lines=1
+163 735 146 32	text=Rückgängig lines=1
 # germanLight
 16 74 81 41	role=staticText label=Mehr heading=True
 254 74 44 44	id=more.toolbar.search role=button label=Suche actionable=True
@@ -159,11 +159,11 @@
 32 1127 338 44	id=more.row.measurements role=button label=Messungen, Alle Messwerte, neueste zuerst actionable=True
 61 727 279 52	id=hl.undoToast role=button label=Lisinopril 10 mg. Rückgängig verfügbar für 600 Sekunden. actionable=True actions=['Rückgängig']
 224 740 108 26	id=hl.undoToast.undo role=button label=Rückgängig actionable=True
-25 795 77 53	id=house role=button label=Dashboard actionable=True
-94 795 77 53	id=pills role=button label=Medikamente actionable=True
+25 795 80 53	id=house role=button label=Dashboard actionable=True
+97 795 80 53	id=pills role=button label=Medikamente actionable=True
 173 794 56 56	id=plus.circle role=button label=Messwert erfassen actionable=True
-231 795 77 53	id=sparkles role=button label=Insights actionable=True
-300 795 77 53	id=ellipsis role=button label=Mehr actionable=True selected=True
+225 795 80 53	id=sparkles role=button label=Insights actionable=True
+297 795 80 53	id=ellipsis role=button label=Mehr actionable=True selected=True
 16 74 81 41	text=Mehr
 16 74 81 41	text=Mehr lines=1
 16 142 370 15	text=Gesundheit & Vorsorge lines=1

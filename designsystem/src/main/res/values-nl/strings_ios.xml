@@ -664,7 +664,6 @@
     <string name="t_healthlog_2e40">HealthLog</string>
     <string name="t_healthlog_can_add_findings_and_a_coach_p_c37f">HealthLog kan bevindingen en een coach toevoegen. Kies hoe: online via je provider, met een eigen sleutel of helemaal niet. Je kunt dit altijd wijzigen in Instellingen.</string>
     <string name="t_healthlog_can_remind_you_of_your_medicat_3c1e">HealthLog kan je aan je medicijnen herinneren. Je kunt dit altijd wijzigen in Instellingen.</string>
-    <string name="t_healthlog_can_t_read_your_apple_health_d_1069">HealthLog kan je gegevens in Health Connect niet lezen. Tik om te verbinden.</string>
     <string name="t_healthlog_reads_values_from_apple_health_8a2e">HealthLog leest waarden uit Health Connect. Je houdt per gegevenstype zelf de controle.</string>
     <string name="t_healthlog_sends_excerpts_of_your_health_8e0a">HealthLog stuurt fragmenten van je gezondheidsgegevens (recente metingen, medicijnen, slaap en stemming) met de API-sleutel die je hebt opgegeven rechtstreeks naar %1$s om persoonlijke inzichten te maken.</string>
     <string name="t_healthlog_sends_excerpts_of_your_health_098f">HealthLog stuurt fragmenten van je gezondheidsgegevens (recente metingen, medicijnen, slaap en stemming) naar %1$s om persoonlijke inzichten te maken.</string>
@@ -1654,7 +1653,6 @@
     <string name="t_yoga_b49d">Yoga</string>
     <string name="t_you_can_disable_transmission_at_any_time_f48e">Je kunt het verzenden altijd uitschakelen in Instellingen &gt; Assistent.</string>
     <string name="t_you_can_remove_your_key_at_any_time_in_s_e1a4">Je kunt je sleutel altijd verwijderen in Instellingen &gt; Assistent.</string>
-    <string name="t_you_declined_apple_health_tap_to_allow_i_c1d0">Je hebt Health Connect geweigerd. Tik om het toe te staan in de instellingen.</string>
     <string name="t_you_have_no_doses_scheduled_for_today_60e4">Je hebt vandaag geen doses gepland.</string>
     <string name="t_you_have_turned_off_these_notifications_cf6c">Je hebt deze meldingen uitgeschakeld</string>
     <string name="t_you_need_to_be_signed_in_if_you_re_signe_1b3c">Je moet ingelogd zijn. Als je bent uitgelogd, vraagt Siri je eerst HealthLog te openen.</string>
@@ -1874,6 +1872,7 @@
     <string name="android_reminders_log_shownlocked">Herinnerd voor de eerste ontgrendeling</string>
     <string name="android_reminders_log_title">Herinneringenlogboek</string>
     <string name="android_reminders_obstacle_battery">Het batterijgebruik van HealthLog is beperkt. Herinneringen kunnen uitblijven.</string>
+    <string name="android_reminders_obstacle_criticalsilent">Kritieke medicatiealarmen maken geen geluid op deze telefoon.</string>
     <string name="android_reminders_obstacle_doses">Medicatieherinneringen staan uit in de systeeminstellingen.</string>
     <string name="android_reminders_obstacle_notifications">Meldingen staan uit. Er verschijnt geen herinnering.</string>
     <string name="android_reminders_obstacle_ontime">Herinneringen kunnen te laat komen of uitblijven.</string>
@@ -4301,6 +4300,7 @@
     <string name="labs_refusal_unit_unknownanalyte">HealthLog kan deze marker niet naar een andere eenheid omrekenen. Voer de waarde in de eenheid van de marker in.</string>
     <string name="labs_refusal_unit_unknownunit">HealthLog kent deze eenheid niet. Controleer de spelling of voer de waarde in de eenheid van de marker in.</string>
     <string name="labs_refusal_unitlocked">Deze marker heeft al meetwaarden, dus de eenheid kan niet worden gewijzigd. De opgeslagen waarden zouden zonder omrekening in de nieuwe eenheid worden getoond.</string>
+    <string name="labs_refusal_unitmoved">Deze marker heeft intussen een andere eenheid. Controleer de waarde en sla opnieuw op.</string>
     <string name="labs_refusal_unitunset">Deze marker heeft waarden zonder eenheid. Stel eerst de eenheid van de marker in en sla de waarde daarna opnieuw op.</string>
     <string name="labs_row_a11y">%1$s, %2$s, %3$s</string>
     <string name="labs_save_failed">Opslaan is mislukt. Probeer het opnieuw.</string>
@@ -4347,6 +4347,7 @@
     <string name="labs_specimen_saliva">speeksel</string>
     <string name="labs_specimen_stool">ontlasting</string>
     <string name="labs_specimen_urine">urine</string>
+    <string name="labs_unit_missing">Eenheid ontbreekt</string>
     <string name="labs_unit_none">Geen eenheid</string>
     <string name="labs_unit_nonehint">Voor een verhouding of index zoals INR of cholesterol/HDL.</string>
     <string name="labs_unit_placeholder">bijv. mg/L</string>
@@ -6523,6 +6524,7 @@
     <string name="settings_about_support_copied">Gekopieerd. Plak het in je ondersteuningsverzoek.</string>
     <string name="settings_about_support_copy">Ondersteuningsinfo kopiëren</string>
     <string name="settings_about_support_footer">Kopieert de app- en Android-versie, de serverversie en de ID\'s van de laatste fouten, voor een ondersteuningsverzoek. Geen naam, e-mailadres, serveradres of gezondheidswaarden.</string>
+    <string name="settings_account_managedprofiles">Beheerde profielen</string>
     <string name="settings_account_resetdata_rowsubtitle">Je account en inloggen blijven</string>
     <string name="settings_advanced_biometriclock_description">Vraagt om vingerafdruk, gezicht of de code van de telefoon telkens als je de app opent of ernaar terugkeert.</string>
     <string name="settings_ai_reasoning_error">De denkdiepte kon niet worden gewijzigd. Probeer het opnieuw.</string>
@@ -7547,6 +7549,15 @@
     <string name="sync_status_syncing">Bezig met bijwerken…</string>
     <string name="t_sync_status_syncingcount_caf7">Bezig met bijwerken… nog %1$s</string>
     <string name="sync_status_transmitted">Gegevens verstuurd ✓</string>
+    <string name="sync_unsent_discarded">Invoer verwijderd</string>
+    <string name="sync_unsent_intakechange">Correctie</string>
+    <string name="sync_unsent_intakeremoval">Verwijdering</string>
+    <string name="sync_unsent_removal">Verwijdering</string>
+    <string name="sync_unsent_restored">Hersteld</string>
+    <string name="sync_unsent_sendall">Alles opnieuw versturen</string>
+    <string name="sync_unsent_sendanyway">Toch versturen</string>
+    <string name="sync_unsent_takensince">Sindsdien is een inname vastgelegd</string>
+    <string name="sync_unsent_timetaken">Er is al een item voor dit tijdstip</string>
     <string name="targets_edit_resetbody">Het bereik gaat terug naar de standaardwaarde. De waarden die je hebt ingesteld, worden nergens anders bewaard en kunnen niet worden teruggehaald.</string>
     <string name="targets_edit_resetbodybp">Zowel het systolische als het diastolische bereik gaan terug naar de standaardwaarde. De waarden die je hebt ingesteld, worden nergens anders bewaard en kunnen niet worden teruggehaald.</string>
     <string name="targets_edit_resetconfirm">Doel herstellen</string>
@@ -7722,6 +7733,7 @@
     <string name="undo_action_undo">Ongedaan maken</string>
     <string name="undo_measurement_removed">Meting verwijderd</string>
     <string name="undo_medication_archived">Medicijn gearchiveerd</string>
+    <string name="undo_medication_intake_changediscarded">Wijziging verwijderd</string>
     <string name="undo_medication_intake_deleted">Inname verwijderd</string>
     <string name="undo_medication_skipped">Overgeslagen</string>
     <string name="undo_medication_taken">Gemarkeerd als ingenomen</string>

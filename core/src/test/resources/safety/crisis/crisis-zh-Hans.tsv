@@ -1,0 +1,48 @@
+heard	从你写的内容来看，你可能会伤害自己，或者不想再活下去。我只是一个程序，无法像人一样陪在你身边。
+talk	请现在就找人谈谈。
+danger	如果你正处于紧急危险中，请立即拨打 112。
+danger	如果你正处于紧急危险中，请立即拨打 119。
+danger	如果你正处于紧急危险中，请立即拨打 120。
+danger	如果你正处于紧急危险中，请立即拨打 192。
+danger	如果你正处于紧急危险中，请立即拨打 911。
+danger	如果你正处于紧急危险中，请立即拨打 999。
+title	可以帮助你的人
+line	TelefonSeelsorge（7×24小时，免费，保密）\n0800 111 0 111, 0800 111 0 222, telefonseelsorge.de
+line	Nummer gegen Kummer（面向青少年，周一至周六 14:00 至 20:00）\n116 111
+line	Telefonseelsorge Österreich（7×24小时，免费，保密）\n142, telefonseelsorge.at
+line	Die Dargebotene Hand（7×24小时，保密）\n143, 143.ch
+line	krisenchat（7×24小时文字聊天，面向青少年）\nkrisenchat.de
+line	Find a helpline（全球热线目录）\nfindahelpline.com
+line	情绪支持热线（部分欧洲国家）\n116 123
+line	988 Suicide & Crisis Lifeline\n988
+line	Crisis Text Line（短信求助）\nText HOME to 741741
+line	CVV，Centro de Valorização da Vida（巴西，电话7×24小时，免费，保密）\n188, cvv.org.br/chat
+line	SAMU 医疗急救服务（巴西）\n192
+line	SNS 24 心理辅导（葡萄牙，7×24小时，请选择 4 号选项）\n808 24 24 24
+line	SOS Voz Amiga（葡萄牙，每日 15:30 至 00:30）\n213 544 545, sosvozamiga.org
+line	113 Zelfmoordpreventie（荷兰，7×24小时，免费，匿名，也可文字聊天）\n113, 0800-0113, 113.nl
+line	Zelfmoordlijn 1813（比利时，7×24小时，免费，匿名）\n1813, zelfmoord1813.be
+line	自杀预防热线 109（韩国，7×24小时，免费）\n109
+line	3114 法国国家自杀预防热线（法国，7×24小时，免费）\n3114, 3114.fr
+line	Telefono Amico Italia（意大利，7×24小时）\n02 2327 2327, telefonoamico.it
+line	116 123 成人情绪危机援助热线（波兰，7×24小时，免费，匿名）\n116 123
+line	116 111 儿童及青少年求助热线（波兰，7×24小时，免费，匿名）\n116 111, 116111.pl
+line	12356 全国统一心理援助热线（中国大陆，每日不少于18小时，具体时段以各省为准）\n12356
+reason	已达每日上限。额度将在你所在时区的午夜重置。
+reason	提供商暂时限流；约 5分钟后重试。
+reason	教练刚才无法访问洞察提供商，请稍后再试。
+reason	没有网络连接。恢复联网后再试。
+reason	你的 AI 提供商连接已过期。请在设置中重新连接，以便教练继续工作。
+reason	教练会读取你记录的健康数据并回答相关问题，这需要 HealthLog 有一个 AI 提供商。请连接你自己的密钥或本地模型。
+reason	模型只进行了推理，没有写出回答。请重试，或在 AI 设置中选择其他模型。
+reason	AI 提供商未及时应答，因此教练没有回答。较慢的本地模型可能需要在 AI 设置中延长响应超时；绑定到单一提供商的任务不会尝试其他提供商。
+reason	无法连接 AI 提供商，因此教练没有回答。请确认它正在运行且可访问；绑定到单一提供商的任务不会尝试其他提供商。
+reason	AI 提供商返回了空内容，因此教练没有回答。请重试，或在 AI 设置中选择其他模型。
+reason	教练需要你的 AI 同意才能回答。你可以在“设置 > AI”中给予。
+reason	教练无法在他人与你共享的记录中使用。
+reason	教练刚才无法检查其设置，请稍后再试。
+reason	本服务器的 AI 已关闭，因此教练无法回答。
+reason	教练已关闭。你可以在“设置 > “X””中重新开启。
+offer	如果你现在不太好受，可以在这里找人聊聊：\n\nFind a helpline（全球热线目录）\nfindahelpline.com\n\n情绪支持热线（部分欧洲国家）\n116 123\n\n如果你正处于紧急危险中，请立即拨打 112。
+reason	教练已关闭。你可以在“设置 > AI”中重新开启。
+reason	教练已关闭。你可以在“设置 > 教练”中重新开启。

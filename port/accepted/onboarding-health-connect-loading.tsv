@@ -13,6 +13,7 @@
 32 838 338 50	role=staticText label=How far back should values go?, Only counts for the first time. New values arrive on their own afterwards.
 32 896 98 20	id=backfillWindowPicker role=button label=Values from value=Everything actionable=True
 16 724 370 56	id=onboarding.healthKit.connect role=button label=Connect to Health Connect actionable=True
+66 745 14 14	role=progressIndicator
 16 788 370 44	id=onboarding.healthKit.skip role=button label=Later actionable=True
 20 130 362 82	text=Connect to Health Connect lines=2
 20 223 362 42	text=HealthLog reads values from Health Connect. You stay in control per data type. lines=2
@@ -54,6 +55,7 @@
 32 1547 338 163	role=staticText label=Wie weit zurück sollen Werte kommen?, Gilt nur für das erste Mal. Neue Werte kommen danach von selbst.
 32 1718 233 35	id=backfillWindowPicker role=button label=Werte ab value=Alles seit Beginn actionable=True
 16 724 370 56	id=onboarding.healthKit.connect role=button label=Mit Health Connect verbinden actionable=True
+194 745 14 14	role=progressIndicator
 16 788 370 44	id=onboarding.healthKit.skip role=button label=Später actionable=True
 20 130 362 150	text=Mit Health Connect verbinden lines=3
 20 292 362 110	text=HealthLog liest Werte aus Health Connect. Du behältst die Kontrolle pro Datentyp. lines=3
@@ -94,6 +96,7 @@
 32 838 338 50	role=staticText label=Wie weit zurück sollen Werte kommen?, Gilt nur für das erste Mal. Neue Werte kommen danach von selbst.
 32 896 142 20	id=backfillWindowPicker role=button label=Werte ab value=Alles seit Beginn actionable=True
 16 724 370 56	id=onboarding.healthKit.connect role=button label=Mit Health Connect verbinden actionable=True
+53 745 14 14	role=progressIndicator
 16 788 370 44	id=onboarding.healthKit.skip role=button label=Später actionable=True
 20 130 362 82	text=Mit Health Connect verbinden lines=2
 20 223 362 42	text=HealthLog liest Werte aus Health Connect. Du behältst die Kontrolle pro Datentyp. lines=2
@@ -128,13 +131,14 @@
 32 383 338 44	role=staticText label=산소포화도, 읽기
 32 439 338 44	role=staticText label=체중 및 체지방, 읽기
 32 495 338 44	role=staticText label=혈당, 읽기
-32 551 338 44	role=staticText label=맥박 (심박수 + 안정 시 심박수 + HRV + VO2 Max), 읽기
-32 607 338 44	role=staticText label=걸음 수, 에너지, 거리, 오른 층수, 읽기
-32 663 338 44	role=staticText label=수면 (모든 단계), 읽기
-32 719 338 44	role=staticText label=영양 및 수분 섭취, 읽기
-32 811 338 42	role=staticText label=언제부터의 값을 가져올까요?, 처음 한 번에만 적용돼요. 이후 새 값은 저절로 들어와요.
-32 861 48 25	id=backfillWindowPicker role=button label=시작 날짜 value=전체 actionable=True
+32 551 338 62	role=staticText label=맥박 (심박수 + 안정 시 심박수 + HRV + VO2 Max), 읽기
+32 625 338 44	role=staticText label=걸음 수, 에너지, 거리, 오른 층수, 읽기
+32 681 338 44	role=staticText label=수면 (모든 단계), 읽기
+32 737 338 44	role=staticText label=영양 및 수분 섭취, 읽기
+32 829 338 42	role=staticText label=언제부터의 값을 가져올까요?, 처음 한 번에만 적용돼요. 이후 새 값은 저절로 들어와요.
+32 879 48 25	id=backfillWindowPicker role=button label=시작 날짜 value=전체 actionable=True
 16 724 370 56	id=onboarding.healthKit.connect role=button label=Health Connect에 연결 actionable=True
+88 745 14 14	role=progressIndicator
 16 788 370 44	id=onboarding.healthKit.skip role=button label=나중에 actionable=True
 20 130 349 50	text=Health Connect에 연결 lines=1
 20 192 362 47	text=HealthLog는 Health Connect에서 값을 읽어요. 데이터 유형별로 직접 관리할 수 있어요. lines=2
@@ -148,16 +152,16 @@
 70 464 23 18	text=읽기 lines=1
 70 496 28 22	text=혈당 lines=1
 70 520 23 18	text=읽기 lines=1
-70 552 300 22	text=맥박 (심박수 + 안정 시 심박수 + HRV + VO2 Max) lines=1
-70 576 23 18	text=읽기 lines=1
-70 608 199 22	text=걸음 수, 에너지, 거리, 오른 층수 lines=1
-70 632 23 18	text=읽기 lines=1
-70 664 102 22	text=수면 (모든 단계) lines=1
-70 688 23 18	text=읽기 lines=1
-70 720 109 22	text=영양 및 수분 섭취 lines=1
-70 744 23 18	text=읽기 lines=1
-70 811 180 22	text=언제부터의 값을 가져올까요? lines=1
-70 835 281 18	text=처음 한 번에만 적용돼요. 이후 새 값은 저절로 들어와요. lines=1
-32 861 32 25	text=전체 lines=1
+70 551 300 42	text=맥박 (심박수 + 안정 시 심박수 + HRV + VO2 Max) lines=2
+70 595 23 18	text=읽기 lines=1
+70 626 199 22	text=걸음 수, 에너지, 거리, 오른 층수 lines=1
+70 650 23 18	text=읽기 lines=1
+70 682 102 22	text=수면 (모든 단계) lines=1
+70 706 23 18	text=읽기 lines=1
+70 738 109 22	text=영양 및 수분 섭취 lines=1
+70 762 23 18	text=읽기 lines=1
+70 829 180 22	text=언제부터의 값을 가져올까요? lines=1
+70 853 281 18	text=처음 한 번에만 적용돼요. 이후 새 값은 저절로 들어와요. lines=1
+32 879 32 25	text=전체 lines=1
 110 737 204 30	text=Health Connect에 연결 lines=1
 180 799 42 22	text=나중에 lines=1

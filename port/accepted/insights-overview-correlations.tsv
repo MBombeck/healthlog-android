@@ -60,18 +60,18 @@
 16 74 125 41	text=Insights
 16 74 125 41	text=Insights lines=1
 16 -415 370 20	text=Scores lines=1
-59 -351 23 20	text=81 lines=1
+58 -353 27 24	text=81 lines=1
 54 -303 34 14	text=Bereit lines=1
-177 -351 23 20	text=64 lines=1
+175 -353 27 24	text=64 lines=1
 170 -303 37 14	text=Schlaf lines=1
-295 -351 23 20	text=78 lines=1
+293 -353 27 24	text=78 lines=1
 270 -303 73 14	text=Health score lines=1
-416 -351 16 20	text=— lines=1
+415 -353 18 24	text=— lines=1
 397 -303 54 14	text=Recovery lines=1
 383 -271 81 14	text=not from today lines=1
-530 -351 23 20	text=38 lines=1
+528 -353 27 24	text=38 lines=1
 523 -303 37 14	text=Stress lines=1
-640 -351 38 20	text=12.4 lines=1
+640 -351 39 20	text=12.4 lines=1
 631 -303 56 14	text=Daily load lines=1
 624 -271 71 14	text=Device value lines=1
 16 -217 318 20	text=Your health scores lines=1
@@ -193,18 +193,18 @@
 16 74 151 49	text=Insights
 16 74 151 49	text=Insights lines=1
 16 -1901 370 35	text=Scores lines=1
-87 -1811 39 35	text=81 lines=1
+85 -1813 43 38	text=81 lines=1
 75 -1738 64 28	text=Bereit lines=1
-276 -1811 39 35	text=64 lines=1
+274 -1813 43 38	text=64 lines=1
 261 -1738 68 28	text=Schlaf lines=1
-87 -1608 39 35	text=78 lines=1
+85 -1610 43 38	text=78 lines=1
 21 -1535 171 25	text=Gesundheitsscore lines=1
-283 -1608 25 35	text=— lines=1
+282 -1610 28 38	text=— lines=1
 248 -1535 96 28	text=Erholung lines=1
 217 -1504 158 28	text=nicht von heute lines=1
-87 -1405 39 35	text=38 lines=1
+85 -1406 43 38	text=38 lines=1
 72 -1331 69 28	text=Stress lines=1
-265 -1403 61 32	text=12,4 lines=1
+265 -1404 61 33	text=12,4 lines=1
 242 -1331 108 28	text=Belastung lines=1
 239 -1301 114 28	text=Gerätewert lines=1
 16 -1232 370 35	text=Deine Gesundheitswerte lines=1
@@ -326,18 +326,18 @@
 16 74 125 41	text=Insights
 16 74 125 41	text=Insights lines=1
 16 -399 370 20	text=Scores lines=1
-59 -335 23 20	text=81 lines=1
+58 -337 27 24	text=81 lines=1
 54 -287 34 14	text=Bereit lines=1
-177 -335 23 20	text=64 lines=1
+175 -337 27 24	text=64 lines=1
 170 -287 37 14	text=Schlaf lines=1
-295 -335 23 20	text=78 lines=1
+293 -337 27 24	text=78 lines=1
 256 -287 101 14	text=Gesundheitsscore lines=1
-416 -335 16 20	text=— lines=1
+415 -337 18 24	text=— lines=1
 398 -287 52 14	text=Erholung lines=1
 381 -271 85 14	text=nicht von heute lines=1
-530 -335 23 20	text=38 lines=1
+528 -337 27 24	text=38 lines=1
 523 -287 37 14	text=Stress lines=1
-640 -335 38 20	text=12,4 lines=1
+640 -335 39 20	text=12,4 lines=1
 631 -287 57 14	text=Belastung lines=1
 628 -271 62 14	text=Gerätewert lines=1
 16 -217 318 20	text=Deine Gesundheitswerte lines=1
@@ -459,18 +459,18 @@
 16 74 126 50	text=인사이트
 16 74 126 50	text=인사이트 lines=1
 16 -457 370 25	text=점수 lines=1
-59 -388 23 20	text=81 lines=1
+58 -390 27 24	text=81 lines=1
 54 -340 34 14	text=Bereit lines=1
-177 -388 23 20	text=64 lines=1
+175 -390 27 24	text=64 lines=1
 170 -340 37 14	text=Schlaf lines=1
-295 -388 23 20	text=78 lines=1
+293 -390 27 24	text=78 lines=1
 283 -340 47 17	text=건강 점수 lines=1
-416 -388 16 20	text=— lines=1
+415 -390 18 24	text=— lines=1
 413 -340 22 17	text=회복 lines=1
 393 -308 61 17	text=오늘 값 아님 lines=1
-530 -388 23 20	text=38 lines=1
+528 -390 27 24	text=38 lines=1
 520 -340 44 17	text=스트레스 lines=1
-640 -388 38 20	text=12.4 lines=1
+640 -388 39 20	text=12.4 lines=1
 636 -340 47 17	text=하루 부하 lines=1
 641 -308 36 17	text=기기 값 lines=1
 16 -250 318 25	text=내 건강 점수 lines=1

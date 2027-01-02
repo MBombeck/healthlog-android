@@ -122,6 +122,21 @@ class NextDoseWidgetTest {
     }
 
     @Test
+    fun `without the server for hours the heading says of when it is, also with a large font`() {
+        load()
+        now("2026-12-23T08:00")
+        DoseReminders.of(context).rearm(ReminderLog.Cause.alarm)
+        now("2026-12-23T12:00")
+        val large = context.createConfigurationContext(Configuration(context.resources.configuration).also { it.fontScale = 2f })
+        for ((name, on) in mapOf("old" to context, "old-large" to large)) {
+            val view = shown(on = on)
+            assertEquals(View.VISIBLE, view.findViewById<View>(R.id.widget_title).visibility)
+            assertEquals("Stand Mi 07:00", view.text(R.id.widget_title).replace("Mi.", "Mi"))
+            picture(name, view)
+        }
+    }
+
+    @Test
     fun `the first touch only asks, the second one records`() {
         load()
         now("2026-12-23T08:00")

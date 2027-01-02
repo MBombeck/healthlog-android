@@ -78,7 +78,7 @@ fun NextVisitCard(next: NextVisitModel.NextVisit) {
                     for (row in next.notable) {
                         key(row.id) {
                             val date = NextVisitFormat.day(row.date)
-                            HLRow(row.text, Modifier.clearAndSetSemantics { contentDescription = "$date, ${row.text}" }, detail = date, wraps = true)
+                            HLRow(row.text, Modifier.clearAndSetSemantics { contentDescription = "$date, ${row.text}" }, detail = date)
                         }
                     }
                 }

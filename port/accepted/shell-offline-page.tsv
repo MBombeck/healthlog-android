@@ -68,11 +68,11 @@
 32 2222 338 114	id=settings.hub.about role=button label=Über diese App, Version, Datenschutz, Doku actionable=True
 132 147 137 27	role=staticText label=Einstellungen heading=True
 16 139 44 44	id=BackButton role=button label=Zurück actionable=True
-25 795 77 53	id=house role=button label=Dashboard actionable=True
-94 795 77 53	id=pills role=button label=Medikamente actionable=True
+25 795 72 53	id=house role=button label=Dashboard actionable=True
+90 795 87 53	id=pills role=button label=Medikamente actionable=True
 173 794 56 56	id=plus.circle role=button label=Messwert erfassen actionable=True
-231 795 77 53	id=sparkles role=button label=Insights actionable=True
-300 795 77 53	id=ellipsis role=button label=Mehr actionable=True selected=True
+225 795 80 53	id=sparkles role=button label=Insights actionable=True
+297 795 80 53	id=ellipsis role=button label=Mehr actionable=True selected=True
 12 70 378 61	role=other label=Offline. Du siehst die zuletzt geladenen Werte.
 32 263 71 32	text=Konto lines=1
 32 298 160 29	text=Profil, Passkeys lines=1
@@ -121,11 +121,11 @@
 32 952 338 44	id=settings.hub.about role=button label=Über diese App, Version, Datenschutz, Doku actionable=True
 147 110 107 20	role=staticText label=Einstellungen heading=True
 16 98 44 44	id=BackButton role=button label=Zurück actionable=True
-25 795 77 53	id=house role=button label=Dashboard actionable=True
-94 795 77 53	id=pills role=button label=Medikamente actionable=True
+25 795 80 53	id=house role=button label=Dashboard actionable=True
+97 795 80 53	id=pills role=button label=Medikamente actionable=True
 173 794 56 56	id=plus.circle role=button label=Messwert erfassen actionable=True
-231 795 77 53	id=sparkles role=button label=Insights actionable=True
-300 795 77 53	id=ellipsis role=button label=Mehr actionable=True selected=True
+225 795 80 53	id=sparkles role=button label=Insights actionable=True
+297 795 80 53	id=ellipsis role=button label=Mehr actionable=True selected=True
 12 70 378 20	role=other label=Offline. Du siehst die zuletzt geladenen Werte.
 70 177 41 18	text=Konto lines=1
 70 197 89 14	text=Profil, Passkeys lines=1

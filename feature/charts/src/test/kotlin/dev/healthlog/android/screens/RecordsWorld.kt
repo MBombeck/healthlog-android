@@ -68,6 +68,10 @@ class RecordsWorld(state: State = State.many, private val modules: String = """"
     @Volatile
     var hasCatalogue = true
 
+    /** The newest reading of a marker says no unit, as after a change of the marker's. */
+    @Volatile
+    var hasUnstatedUnit = false
+
     /** Whether the server keeps the layout of the list: then its categories fold. */
     @Volatile
     var hasLayout = false
@@ -180,7 +184,9 @@ class RecordsWorld(state: State = State.many, private val modules: String = """"
     private val String?.json get() = if (this == null) "null" else "\"$this\""
 
     /** Four years of one marker, one that was converted, one in words, one without a unit, one without a name. */
-    private val labs: List<String> = if (state != State.many) emptyList() else listOf(
+    private val labs: List<String> get() = if (hasUnstatedUnit) listOf(lab("l0", "LDL-Cholesterin", 5.1, "", "2026-11-25T07:15:00Z", "ldl", status = "unknown")) + stated else stated
+
+    private val stated: List<String> = if (state != State.many) emptyList() else listOf(
         lab("l1", "LDL-Cholesterin", 131.0, "mg/dl", "2026-11-18T07:15:00Z", "ldl", null, 116.0, "above"),
         lab("t1", "TSH", 0.034, "mIU/l", "2026-11-18T07:15:00Z", "tsh", 0.4, 4.0, "below"),
         lab("c1", "Kreatinin", 0.93, "mg/dl", "2026-11-18T07:15:00Z", "crea", 0.7, 1.2, more = ""","converted":true,"sourceValue":82,"sourceUnit":"µmol/l","printedReferenceText":"62 - 106""""),
@@ -208,7 +214,7 @@ class RecordsWorld(state: State = State.many, private val modules: String = """"
     private val overview: String
         get() {
             fun entry(key: String, id: String, count: Int) = """{"key":"$key","count":$count,"trend":[],"latest":${labs.first { "\"id\":\"$id\"" in it }}}"""
-            return """{"markers":[${entry("ldl", "l1", 6)},${entry("crea", "c1", 1)},${entry("tsh", "t1", 1)},${entry("name:inr", "i1", 1)},${entry("name:nitrit", "n1", 1)}],"grouped":true,"categories":[
+            return """{"markers":[${if (hasUnstatedUnit) entry("ldl", "l0", 7) else entry("ldl", "l1", 6)},${entry("crea", "c1", 1)},${entry("tsh", "t1", 1)},${entry("name:inr", "i1", 1)},${entry("name:nitrit", "n1", 1)}],"grouped":true,"categories":[
                 {"key":"lipids","label":"Fettstoffwechsel","markerKeys":["ldl"],"counts":{"above":1},"status":"above"},
                 {"key":"kidney","label":"Niere","markerKeys":["crea"],"counts":{"inRange":1},"status":"in-range"},
                 {"key":"thyroid","label":"Schilddrüse","markerKeys":["tsh"],"counts":{"below":1},"status":"below"}]}"""

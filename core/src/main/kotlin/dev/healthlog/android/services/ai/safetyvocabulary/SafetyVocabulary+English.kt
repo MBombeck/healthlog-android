@@ -8,7 +8,7 @@ internal val latinDrug = """metformin*|insulin*|aspirin*|ibuprofen*|paracetamol*
 xarelto|marcumar|coumadin|plavix|concor|euthyrox|thyrox*|levothyrox*|jardiance|forxiga|wegovy|trulicity|victoza|januvia|
 novalgin|xanax|valium|prozac|zoloft|lipitor|ventolin|\w+(xaban|grel|parin|semide?|thiazide?|cillin|mycine?|azepam|azolam|
 triptan|caine?|oxetine?|traline?|alopram|tiapine?|cumon|purinol|losine?|xostat|[iu]mab|[ti]nibe?|setron|fibrate?|pramine?|
-peridole?|peridone?|[ck]onazole?|floxacine?|[aeiou]vir|dronate?|clazide?|piride?|lukast|afil|triptyline?|barbital|epime?)[ao]?|
+peridole?|peridone?|[ck]onazole?|floxacine?|[aeiou]vir(?<!vivir)|dronate?|clazide?|piride?|lukast|afil|triptyline?|barbital|epime?)[ao]?|
 warfarin*|digoxin*|cortison*|prednis*|salbutamol*|tramadol*|metami[sz]ol*|lithium"""
 
 /** The words of English for the rows every language shares. */

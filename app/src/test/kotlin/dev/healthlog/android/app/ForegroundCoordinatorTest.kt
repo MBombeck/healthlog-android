@@ -13,6 +13,7 @@ import dev.healthlog.android.stores.AppContainer
 import dev.healthlog.android.stores.ExportStore
 import dev.healthlog.android.stores.doseStateAsOfLabel
 import dev.healthlog.android.stores.isDoseStateUnconfirmed
+import dev.healthlog.android.testing.letGoOfMainThread
 import dev.healthlog.android.util.AppEnvironment
 import dev.healthlog.android.util.Bundle
 import dev.healthlog.android.util.HLClock
@@ -30,7 +31,6 @@ import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.asCoroutineDispatcher
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.runBlocking
-import kotlinx.coroutines.test.resetMain
 import kotlinx.coroutines.test.setMain
 import kotlinx.coroutines.withContext
 import mockwebserver3.Dispatcher
@@ -95,7 +95,7 @@ class ForegroundCoordinatorTest {
         server.close()
         HLClock.release()
         Bundle.main = Bundle()
-        Dispatchers.resetMain()
+        letGoOfMainThread()
         main.close()
     }
 

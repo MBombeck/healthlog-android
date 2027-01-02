@@ -15,15 +15,18 @@ data class ReminderAccess(
     val isBatteryRestricted: Boolean,
     /** The same as [showsDoses] for critical ones, which have a kind of their own. True as well while there is none. */
     val showsCriticalDoses: Boolean = true,
+    /** There are critical ones, and the phone is set so that no alarm of theirs makes a sound. */
+    val silencesCriticalDoses: Boolean = false,
 ) {
     /** What stands in the way, the one to settle first. Never more than one at a time. */
-    enum class Obstacle { notificationsOff, dosesOff, batteryRestricted, notOnTime }
+    enum class Obstacle { notificationsOff, dosesOff, batteryRestricted, criticalSilent, notOnTime }
 
     val obstacle: Obstacle?
         get() = when {
             !showsNotifications -> Obstacle.notificationsOff
             !showsDoses || !showsCriticalDoses -> Obstacle.dosesOff
             isBatteryRestricted -> Obstacle.batteryRestricted
+            silencesCriticalDoses -> Obstacle.criticalSilent
             !ringsOnTime -> Obstacle.notOnTime
             else -> null
         }

@@ -295,7 +295,7 @@ class LocalReminderFeed internal constructor(private val container: AppContainer
     private suspend fun readBeyondToday(now: Instant) {
         val store = container.medicationsStore
         val readAt = beyondTodayReadAt
-        val unread = store.medications.filter { medication -> MedicationReminderDeliveryPolicy.plansLocalReminder(medication) && medication.schedule.entries.any { it.unreadRule != null } }
+        val unread = store.medications.filter { medication -> MedicationReminderDeliveryPolicy.plansLocalReminder(medication) && medication.schedule.entries.any { DoseAlarmPlan.isTheServers(it, medication.schedule) } }
         val isNewPlan = unread.any { medication -> named.none { it.medicationId == medication.id && it.schedule == medication.schedule } }
         if (readAt != null && now.timeIntervalSince(readAt) < windowThrottle && !isNewPlan) return
         val zone = container.profileTimeZoneBox.account

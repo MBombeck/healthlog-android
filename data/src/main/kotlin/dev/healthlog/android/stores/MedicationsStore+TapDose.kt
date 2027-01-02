@@ -150,14 +150,21 @@ fun MedicationsStore.tapDose(
         MedicationIntake(id = "", medicationId = medication.id, scheduledAt = at, status = IntakeStatus.pending).asOpen()
     }
     val rows = (earlier + reopened + dosesPastMidnight(medication, now)).filter { dose -> today.none { it.isDose(of = dose.medicationId, at = dose.slotAt) } } + today
-    val takes = (settledDoses() + dayBefore?.rows.orEmpty().mapNotNull { MedicationSettledDose.of(it) })
-        .filter { it.medicationId == medication.id && it.wasTaken }.mapNotNull { it.takenAt }
+    val takes = takes(medication.id)
     fun resolve(rows: List<MedicationIntake>) = MedicationTapDose.resolve(medication.id, rows, now, medication.createdAt, takes)
     return when (val meant = resolve(rows)) {
         MedicationTapDose.None -> resolve(listOfNotNull(nextDoseOnceTodayIsDone(medication, now)))
         else -> meant
     }
 }
+
+/** Whether "Taken" on a row that names its own dose opens the form first, by the rule of the card. */
+fun MedicationsStore.asksBeforeTaking(dose: MedicationIntake, now: Instant = HLClock.now()): Boolean =
+    MedicationTapDose.asks(dose.slotAt, takes(dose.medicationId) + derivedTodayIntakes.filter { it.medicationId == dose.medicationId }.mapNotNull { it.takenAt }, now)
+
+private fun MedicationsStore.takes(medicationId: String): List<Instant> =
+    (settledDoses() + dayBefore?.rows.orEmpty().mapNotNull { MedicationSettledDose.of(it) })
+        .filter { it.medicationId == medicationId && it.wasTaken }.mapNotNull { it.takenAt }
 
 /** Shortly before midnight the next dose is of tomorrow, and nearer than one of today that was forgotten. */
 private fun MedicationsStore.dosesPastMidnight(medication: Medication, now: Instant): List<MedicationIntake> {

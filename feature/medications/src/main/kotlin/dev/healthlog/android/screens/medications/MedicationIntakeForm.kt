@@ -12,7 +12,6 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.hapticfeedback.HapticFeedbackType
 import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.text.input.KeyboardCapitalization
@@ -23,6 +22,7 @@ import dev.healthlog.android.designsystem.HLForm
 import dev.healthlog.android.designsystem.HLFormErrorText
 import dev.healthlog.android.designsystem.HLFormField
 import dev.healthlog.android.designsystem.HLFormPicker
+import dev.healthlog.android.designsystem.HLHaptic
 import dev.healthlog.android.designsystem.HLRowTitle
 import dev.healthlog.android.designsystem.HLSettingsToggleRow
 import dev.healthlog.android.designsystem.HLSheetAction
@@ -266,8 +266,8 @@ fun MedicationIntakeForm(
 @Composable
 private fun IntakeFormState.Content() {
     val haptics = LocalHapticFeedback.current
-    OnChange(saveTick) { _, _ -> haptics.performHapticFeedback(HapticFeedbackType.Confirm) }
-    OnChange(saveErrorTick) { _, _ -> haptics.performHapticFeedback(HapticFeedbackType.Reject) }
+    OnChange(saveTick) { _, _ -> haptics.performHapticFeedback(HLHaptic.success) }
+    OnChange(saveErrorTick) { _, _ -> haptics.performHapticFeedback(HLHaptic.failure) }
     LaunchedEffect(Unit) { seedSelection() }
     OnChange(selectedMedicationID) { _, _ -> doseOverride = null }
     LaunchedEffect(selectedMedicationID, day) { loadDaySlots() }

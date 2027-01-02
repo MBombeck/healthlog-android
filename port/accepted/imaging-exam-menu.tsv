@@ -24,7 +24,7 @@
 32 188 97 18	text=Requested by lines=1
 216 188 154 18	text=Praxis für Orthopädie lines=1
 16 246 370 20	text=Conclusion lines=1
-32 290 338 58	text=Innenmeniskus im Hinterhorn mit kleinem Einriss, ohne Verlagerung. Kreuzbänder und Außenbänder regelrecht. Geringer Gelenkerguss. Kein Hinweis auf eine Fraktur. Verlaufskontrolle in sechs Monaten empfohlen, vorher bei zunehmenden Beschwerden. lines=3
+32 290 338 58	text=Innenmeniskus im Hinterhorn mit kleinem Einriss, ohne Verlagerung. Kreuzbänder und Außenbänder regelrecht. Geringer Gelenkerguss. Kein Hinweis auf eine Fraktur. Verlaufskontrolle in sechs Monaten empfohlen, vorher bei zunehmenden Beschwerden. lines=3 cut=True
 32 361 81 18	text=Show more lines=1
 16 432 370 20	text=Report and images lines=1
 70 473 86 18	text=Befund Knie lines=1
@@ -51,8 +51,8 @@
 115 71 172 27	role=staticText label=MRT, Knie rechts heading=True
 16 62 44 44	id=BackButton role=button label=Zurück actionable=True
 342 62 44 44	id=imaging.detail.menu role=button label=Mehr actionable=True
-146 120 250 88	id=imaging.detail.edit role=button label=Untersuchung bearbeiten actionable=True
-146 208 250 53	role=button label=Löschen actionable=True
+144 120 252 88	id=imaging.detail.edit role=button label=Untersuchung bearbeiten actionable=True
+144 208 252 53	role=button label=Löschen actionable=True
 32 144 80 32	text=Datum lines=1
 32 178 176 32	text=12. Nov. 2026 lines=1
 32 215 205 32	text=Praxis oder Klinik lines=1
@@ -60,7 +60,7 @@
 32 285 193 32	text=Überwiesen von lines=1
 32 320 260 32	text=Praxis für Orthopädie lines=1
 16 392 370 35	text=Ergebnis lines=1
-32 451 338 104	text=Innenmeniskus im Hinterhorn mit kleinem Einriss, ohne Verlagerung. Kreuzbänder und Außenbänder regelrecht. Geringer Gelenkerguss. Kein Hinweis auf eine Fraktur. Verlaufskontrolle in sechs Monaten empfohlen, vorher bei zunehmenden Beschwerden. lines=3
+32 451 338 104	text=Innenmeniskus im Hinterhorn mit kleinem Einriss, ohne Verlagerung. Kreuzbänder und Außenbänder regelrecht. Geringer Gelenkerguss. Kein Hinweis auf eine Fraktur. Verlaufskontrolle in sechs Monaten empfohlen, vorher bei zunehmenden Beschwerden. lines=3 cut=True
 32 561 181 32	text=Mehr anzeigen lines=1
 16 639 370 35	text=Befund und Bilder lines=1
 32 726 147 32	text=Befund Knie lines=1
@@ -68,8 +68,8 @@
 32 842 85 32	text=Serie 4 lines=1
 32 876 140 29	text=12. Nov. 2026 lines=1
 115 71 172 27	text=MRT, Knie rechts lines=1
-198 128 182 72	text=Untersuchung bearbeiten lines=2
-198 217 107 35	text=Löschen lines=1
+196 128 184 72	text=Untersuchung bearbeiten lines=2
+196 217 107 35	text=Löschen lines=1
 # germanLight
 0 0 402 874	id=imaging.detail role=other
 16 128 370 94	id=imaging.detail.facts role=other
@@ -96,7 +96,7 @@
 32 188 114 18	text=Überwiesen von lines=1
 216 188 154 18	text=Praxis für Orthopädie lines=1
 16 246 370 20	text=Ergebnis lines=1
-32 290 338 58	text=Innenmeniskus im Hinterhorn mit kleinem Einriss, ohne Verlagerung. Kreuzbänder und Außenbänder regelrecht. Geringer Gelenkerguss. Kein Hinweis auf eine Fraktur. Verlaufskontrolle in sechs Monaten empfohlen, vorher bei zunehmenden Beschwerden. lines=3
+32 290 338 58	text=Innenmeniskus im Hinterhorn mit kleinem Einriss, ohne Verlagerung. Kreuzbänder und Außenbänder regelrecht. Geringer Gelenkerguss. Kein Hinweis auf eine Fraktur. Verlaufskontrolle in sechs Monaten empfohlen, vorher bei zunehmenden Beschwerden. lines=3 cut=True
 32 361 107 18	text=Mehr anzeigen lines=1
 16 432 370 20	text=Befund und Bilder lines=1
 70 473 86 18	text=Befund Knie lines=1
@@ -132,7 +132,7 @@
 32 196 59 22	text=의뢰 의사 lines=1
 216 199 154 18	text=Praxis für Orthopädie lines=1
 16 258 370 25	text=결과 lines=1
-32 307 338 58	text=Innenmeniskus im Hinterhorn mit kleinem Einriss, ohne Verlagerung. Kreuzbänder und Außenbänder regelrecht. Geringer Gelenkerguss. Kein Hinweis auf eine Fraktur. Verlaufskontrolle in sechs Monaten empfohlen, vorher bei zunehmenden Beschwerden. lines=3
+32 307 338 58	text=Innenmeniskus im Hinterhorn mit kleinem Einriss, ohne Verlagerung. Kreuzbänder und Außenbänder regelrecht. Geringer Gelenkerguss. Kein Hinweis auf eine Fraktur. Verlaufskontrolle in sechs Monaten empfohlen, vorher bei zunehmenden Beschwerden. lines=3 cut=True
 32 376 46 22	text=더 보기 lines=1
 16 449 370 25	text=판독지와 영상 lines=1
 70 492 86 18	text=Befund Knie lines=1

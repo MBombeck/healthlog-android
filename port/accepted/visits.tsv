@@ -5,10 +5,10 @@
 32 243 338 44	id=visits.list.row role=button label=Preventive check, Jan 11, 2027 at 3:00 PM actionable=True actions=['Delete', 'Edit visit']
 16 319 370 15	role=staticText label=Past heading=True
 32 351 338 44	id=visits.list.row role=button label=Praxis am Park, Nov 18, 2026 at 8:00 AM, Orthopädie actionable=True actions=['Delete', 'Edit visit']
-32 411 338 44	id=visits.list.row role=button label=Hausarztpraxis Dr. Muster und Dr. Beispiel am Marktplatz, Canceled, Nov 16, 2026 at 11:30 AM actionable=True actions=['Delete', 'Edit visit']
-32 471 338 44	id=visits.list.row role=button label=Praxis am Park, Jun 20, 2025 at 8:00 AM, Orthopädie actionable=True actions=['Delete', 'Edit visit']
-32 547 338 44	id=visits.practitioners role=button label=Practices and doctors actionable=True
-32 607 338 44	id=visits.openProcedures role=button label=Procedures actionable=True
+32 411 338 54	id=visits.list.row role=button label=Hausarztpraxis Dr. Muster und Dr. Beispiel am Marktplatz, Canceled, Nov 16, 2026 at 11:30 AM actionable=True actions=['Delete', 'Edit visit']
+32 481 338 44	id=visits.list.row role=button label=Praxis am Park, Jun 20, 2025 at 8:00 AM, Orthopädie actionable=True actions=['Delete', 'Edit visit']
+32 557 338 44	id=visits.practitioners role=button label=Practices and doctors actionable=True
+32 617 338 44	id=visits.openProcedures role=button label=Procedures actionable=True
 179 74 45 20	role=staticText label=Visits heading=True
 16 62 44 44	id=BackButton role=button label=Back actionable=True
 342 62 44 44	id=visits.toolbar.add role=button label=Record a visit actionable=True
@@ -20,12 +20,12 @@
 16 319 370 15	text=Past lines=1
 70 356 105 18	text=Praxis am Park lines=1
 70 376 209 14	text=Nov 18, 2026 at 8:00 AM, Orthopädie lines=1
-70 416 300 18	text=Hausarztpraxis Dr. Muster und Dr. Beispiel am Marktplatz lines=1
-70 436 201 14	text=Canceled, Nov 16, 2026 at 11:30 AM lines=1
-70 476 105 18	text=Praxis am Park lines=1
-70 496 210 14	text=Jun 20, 2025 at 8:00 AM, Orthopädie lines=1
-32 560 154 18	text=Practices and doctors lines=1
-32 620 81 18	text=Procedures lines=1
+70 411 300 38	text=Hausarztpraxis Dr. Muster und Dr. Beispiel am Marktplatz lines=2
+70 451 201 14	text=Canceled, Nov 16, 2026 at 11:30 AM lines=1
+70 486 105 18	text=Praxis am Park lines=1
+70 506 210 14	text=Jun 20, 2025 at 8:00 AM, Orthopädie lines=1
+32 570 154 18	text=Practices and doctors lines=1
+32 630 81 18	text=Procedures lines=1
 179 74 45 20	text=Visits lines=1
 # germanLargestFont
 0 0 402 874	id=visits.screen role=other
@@ -59,10 +59,10 @@
 32 243 338 44	id=visits.list.row role=button label=Vorsorgetermin, 11. Jan. 2027, 15:00 actionable=True actions=['Löschen', 'Termin bearbeiten']
 16 319 370 15	role=staticText label=Vergangen heading=True
 32 351 338 44	id=visits.list.row role=button label=Praxis am Park, 18. Nov. 2026, 8:00, Orthopädie actionable=True actions=['Löschen', 'Termin bearbeiten']
-32 411 338 44	id=visits.list.row role=button label=Hausarztpraxis Dr. Muster und Dr. Beispiel am Marktplatz, Abgesagt, 16. Nov. 2026, 11:30 actionable=True actions=['Löschen', 'Termin bearbeiten']
-32 471 338 44	id=visits.list.row role=button label=Praxis am Park, 20. Juni 2025, 8:00, Orthopädie actionable=True actions=['Löschen', 'Termin bearbeiten']
-32 547 338 44	id=visits.practitioners role=button label=Praxen und Ärzte actionable=True
-32 607 338 44	id=visits.openProcedures role=button label=Eingriffe actionable=True
+32 411 338 54	id=visits.list.row role=button label=Hausarztpraxis Dr. Muster und Dr. Beispiel am Marktplatz, Abgesagt, 16. Nov. 2026, 11:30 actionable=True actions=['Löschen', 'Termin bearbeiten']
+32 481 338 44	id=visits.list.row role=button label=Praxis am Park, 20. Juni 2025, 8:00, Orthopädie actionable=True actions=['Löschen', 'Termin bearbeiten']
+32 557 338 44	id=visits.practitioners role=button label=Praxen und Ärzte actionable=True
+32 617 338 44	id=visits.openProcedures role=button label=Eingriffe actionable=True
 168 74 65 20	role=staticText label=Termine heading=True
 16 62 44 44	id=BackButton role=button label=Zurück actionable=True
 342 62 44 44	id=visits.toolbar.add role=button label=Termin erfassen actionable=True
@@ -74,12 +74,12 @@
 16 319 370 15	text=Vergangen lines=1
 70 356 105 18	text=Praxis am Park lines=1
 70 376 180 14	text=18. Nov. 2026, 8:00, Orthopädie lines=1
-70 416 300 18	text=Hausarztpraxis Dr. Muster und Dr. Beispiel am Marktplatz lines=1
-70 436 173 14	text=Abgesagt, 16. Nov. 2026, 11:30 lines=1
-70 476 105 18	text=Praxis am Park lines=1
-70 496 180 14	text=20. Juni 2025, 8:00, Orthopädie lines=1
-32 560 122 18	text=Praxen und Ärzte lines=1
-32 620 59 18	text=Eingriffe lines=1
+70 411 300 38	text=Hausarztpraxis Dr. Muster und Dr. Beispiel am Marktplatz lines=2
+70 451 173 14	text=Abgesagt, 16. Nov. 2026, 11:30 lines=1
+70 486 105 18	text=Praxis am Park lines=1
+70 506 180 14	text=20. Juni 2025, 8:00, Orthopädie lines=1
+32 570 122 18	text=Praxen und Ärzte lines=1
+32 630 59 18	text=Eingriffe lines=1
 168 74 65 20	text=Termine lines=1
 # koreanLight
 0 0 402 874	id=visits.screen role=other
@@ -88,10 +88,10 @@
 32 247 338 44	id=visits.list.row role=button label=예방 검진, 2027년 1월 11일 오후 3:00 actionable=True actions=['삭제', '진료 편집']
 16 323 370 19	role=staticText label=지난 기록 heading=True
 32 357 338 44	id=visits.list.row role=button label=Praxis am Park, 2026년 11월 18일 오전 8:00, Orthopädie actionable=True actions=['삭제', '진료 편집']
-32 417 338 44	id=visits.list.row role=button label=Hausarztpraxis Dr. Muster und Dr. Beispiel am Marktplatz, 취소됨, 2026년 11월 16일 오전 11:30 actionable=True actions=['삭제', '진료 편집']
-32 477 338 44	id=visits.list.row role=button label=Praxis am Park, 2025년 6월 20일 오전 8:00, Orthopädie actionable=True actions=['삭제', '진료 편집']
-32 553 338 44	id=visits.practitioners role=button label=병원과 의사 actionable=True
-32 613 338 44	id=visits.openProcedures role=button label=시술 및 수술 actionable=True
+32 417 338 58	id=visits.list.row role=button label=Hausarztpraxis Dr. Muster und Dr. Beispiel am Marktplatz, 취소됨, 2026년 11월 16일 오전 11:30 actionable=True actions=['삭제', '진료 편집']
+32 491 338 44	id=visits.list.row role=button label=Praxis am Park, 2025년 6월 20일 오전 8:00, Orthopädie actionable=True actions=['삭제', '진료 편집']
+32 567 338 44	id=visits.practitioners role=button label=병원과 의사 actionable=True
+32 627 338 44	id=visits.openProcedures role=button label=시술 및 수술 actionable=True
 185 71 32 25	role=staticText label=진료 heading=True
 16 62 44 44	id=BackButton role=button label=뒤로 actionable=True
 342 62 44 44	id=visits.toolbar.add role=button label=진료 기록하기 actionable=True
@@ -103,10 +103,10 @@
 16 323 370 19	text=지난 기록 lines=1
 70 360 105 18	text=Praxis am Park lines=1
 70 380 217 18	text=2026년 11월 18일 오전 8:00, Orthopädie lines=1
-70 420 300 18	text=Hausarztpraxis Dr. Muster und Dr. Beispiel am Marktplatz lines=1
-70 440 190 18	text=취소됨, 2026년 11월 16일 오전 11:30 lines=1
-70 480 105 18	text=Praxis am Park lines=1
-70 500 217 18	text=2025년 6월 20일 오전 8:00, Orthopädie lines=1
-32 564 73 22	text=병원과 의사 lines=1
-32 624 77 22	text=시술 및 수술 lines=1
+70 417 300 38	text=Hausarztpraxis Dr. Muster und Dr. Beispiel am Marktplatz lines=2
+70 457 190 18	text=취소됨, 2026년 11월 16일 오전 11:30 lines=1
+70 494 105 18	text=Praxis am Park lines=1
+70 514 217 18	text=2025년 6월 20일 오전 8:00, Orthopädie lines=1
+32 578 73 22	text=병원과 의사 lines=1
+32 638 77 22	text=시술 및 수술 lines=1
 185 71 32 25	text=진료 lines=1

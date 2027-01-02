@@ -50,10 +50,14 @@ class DoseNotification(private val context: Context) {
 
     private fun channel(alarm: DoseAlarm): NotificationChannels = if (alarm.isCritical) NotificationChannels.criticalDose else NotificationChannels.dose
 
-    /** [quietly] after the neutral one rang already, or when a refused dose is offered again. */
-    /** [reason]: why an answer did not count, for one that comes back. */
-    fun show(alarm: DoseAlarm, medication: Medication, quietly: Boolean = false, reason: String? = null) =
+    /**
+     * [quietly] after the neutral one rang already, or when a refused dose is offered again.
+     * [reason]: why an answer did not count, for one that comes back. True when it has to ring as an alarm.
+     */
+    fun show(alarm: DoseAlarm, medication: Medication, quietly: Boolean = false, reason: String? = null): Boolean {
         notifications.notify(alarm.doseKey, doseID, build(alarm, medication, quietly, reason))
+        return alarm.isCritical && !quietly
+    }
 
     internal fun build(alarm: DoseAlarm, medication: Medication, quietly: Boolean = false, reason: String? = null): Notification {
         val dose = NotificationContentPrivacy.apply(named(alarm, medication), NotificationContentPrivacy.Kind.reminder)

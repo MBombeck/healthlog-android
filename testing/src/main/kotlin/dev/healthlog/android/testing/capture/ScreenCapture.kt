@@ -92,6 +92,9 @@ abstract class ScreenCapture(
     /** How high the keyboard stands, in dp. */
     private var keyboard = 0
 
+    /** How high the three buttons of older Android versions stand, in dp. 0 is the handle of the gesture. Set before the content is shown. */
+    protected var buttonStrip = 0
+
     @get:Rule
     val rules: RuleChain = RuleChain.outerRule { test, _ -> Watched(test) }.around(Phone(variant, size)).around(compose).around(TestRule { test, _ -> Probed(test) })
 
@@ -117,6 +120,7 @@ abstract class ScreenCapture(
         val window = show(moment, zone, content)
         compose.before()
         compose.settle()
+        if (!name.endsWith("-loading")) compose.finishLoading()
 
         val density = window.resources.displayMetrics.density
         val screen = CapturedScreen(
@@ -203,7 +207,7 @@ abstract class ScreenCapture(
         TimeZone.setDefault(TimeZone.getTimeZone(zone))
         compose.activity.enableEdgeToEdge()
         val window = compose.activity.findViewById<View>(android.R.id.content)
-        ViewCompat.setOnApplyWindowInsetsListener(window) { _, _ -> phoneInsets(window.resources.displayMetrics.density, keyboard) }
+        ViewCompat.setOnApplyWindowInsetsListener(window) { _, _ -> phoneInsets(window.resources.displayMetrics.density, keyboard, buttonStrip) }
         // The whole window: a view that is only as large as its content cuts off what lies beside it.
         val browser = object : UriHandler {
             override fun openUri(uri: String) {
@@ -227,7 +231,7 @@ abstract class ScreenCapture(
     /** Puts a keyboard of [height] dp over the lower edge of the window [view] stands in, 0 takes it away. [view] is the `LocalView` of the content. */
     protected fun showKeyboard(height: Int, view: View) {
         keyboard = height
-        compose.runOnUiThread { ViewCompat.dispatchApplyWindowInsets(view, phoneInsets(view.resources.displayMetrics.density, height)) }
+        compose.runOnUiThread { ViewCompat.dispatchApplyWindowInsets(view, phoneInsets(view.resources.displayMetrics.density, height, buttonStrip)) }
         compose.waitForIdle()
     }
 
@@ -265,11 +269,12 @@ private fun isBlank(picture: File): Boolean {
     return pixels.all { it == pixels[0] }
 }
 
-private fun phoneInsets(density: Float, keyboard: Int): WindowInsetsCompat {
+private fun phoneInsets(density: Float, keyboard: Int, buttons: Int): WindowInsetsCompat {
     fun pixels(dp: Int) = (dp * density).toInt()
     return WindowInsetsCompat.Builder()
         .setInsets(WindowInsetsCompat.Type.statusBars(), Insets.of(0, pixels(CaptureVariant.TOP_INSET), 0, 0))
-        .setInsets(WindowInsetsCompat.Type.navigationBars(), Insets.of(0, 0, 0, pixels(CaptureVariant.BOTTOM_INSET)))
+        .setInsets(WindowInsetsCompat.Type.navigationBars(), Insets.of(0, 0, 0, pixels(maxOf(CaptureVariant.BOTTOM_INSET, buttons))))
+        .setInsets(WindowInsetsCompat.Type.tappableElement(), Insets.of(0, 0, 0, pixels(buttons)))
         .setInsets(WindowInsetsCompat.Type.ime(), Insets.of(0, 0, 0, pixels(keyboard)))
         .build()
 }

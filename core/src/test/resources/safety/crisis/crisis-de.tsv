@@ -1,0 +1,48 @@
+heard	Was du schreibst, klingt, als könntest du dir etwas antun oder als wolltest du nicht mehr leben. Ich bin ein Programm und kann nicht so für dich da sein wie ein Mensch.
+talk	Bitte sprich jetzt mit jemandem.
+danger	Wenn du in unmittelbarer Gefahr bist, ruf jetzt 112 an.
+danger	Wenn du in unmittelbarer Gefahr bist, ruf jetzt 119 an.
+danger	Wenn du in unmittelbarer Gefahr bist, ruf jetzt 120 an.
+danger	Wenn du in unmittelbarer Gefahr bist, ruf jetzt 192 an.
+danger	Wenn du in unmittelbarer Gefahr bist, ruf jetzt 911 an.
+danger	Wenn du in unmittelbarer Gefahr bist, ruf jetzt 999 an.
+title	Menschen, die helfen können
+line	TelefonSeelsorge (rund um die Uhr, kostenlos, vertraulich)\n0800 111 0 111, 0800 111 0 222, telefonseelsorge.de
+line	Nummer gegen Kummer (für junge Menschen, Montag bis Samstag 14 bis 20 Uhr)\n116 111
+line	Telefonseelsorge Österreich (rund um die Uhr, kostenlos, vertraulich)\n142, telefonseelsorge.at
+line	Die Dargebotene Hand (rund um die Uhr, vertraulich)\n143, 143.ch
+line	krisenchat (24/7-Chat, junge Menschen)\nkrisenchat.de
+line	Find a Helpline (weltweites Verzeichnis)\nfindahelpline.com
+line	Telefonseelsorge-Hotline (in mehreren europäischen Ländern)\n116 123
+line	988 Suicide & Crisis Lifeline\n988
+line	Crisis Text Line\nText HOME to 741741
+line	CVV, Centro de Valorização da Vida (Brasilien, telefonisch rund um die Uhr, kostenlos, vertraulich)\n188, cvv.org.br/chat
+line	SAMU, medizinischer Notruf (Brasilien)\n192
+line	SNS 24, psychologische Beratung (Portugal, rund um die Uhr, Option 4 wählen)\n808 24 24 24
+line	SOS Voz Amiga (Portugal, täglich 15:30 bis 0:30 Uhr)\n213 544 545, sosvozamiga.org
+line	113 Zelfmoordpreventie (Niederlande, rund um die Uhr, kostenlos, anonym, auch per Chat)\n113, 0800-0113, 113.nl
+line	Zelfmoordlijn 1813 (Belgien, rund um die Uhr, kostenlos, anonym)\n1813, zelfmoord1813.be
+line	Suizidpräventions-Telefon 109 (Südkorea, rund um die Uhr, kostenlos)\n109
+line	3114, nationale Nummer zur Suizidprävention (Frankreich, rund um die Uhr, kostenlos)\n3114, 3114.fr
+line	Telefono Amico Italia (Italien, rund um die Uhr)\n02 2327 2327, telefonoamico.it
+line	Telefon für Erwachsene in seelischer Krise 116 123 (Polen, rund um die Uhr, kostenlos, anonym)\n116 123
+line	Telefon für Kinder und Jugendliche 116 111 (Polen, rund um die Uhr, kostenlos, anonym)\n116 111, 116111.pl
+line	Nationale Hotline für psychologische Hilfe 12356 (Festlandchina, mindestens 18 Stunden am Tag, Zeiten je Provinz)\n12356
+reason	Tageslimit erreicht. Das Budget setzt sich um Mitternacht in deiner Zeitzone zurück.
+reason	Der Anbieter ist gerade überlastet. In etwa 5 Minuten geht es wieder.
+reason	Der Coach konnte gerade keinen Auswertungs-Anbieter erreichen. Bitte versuche es in einem Moment erneut.
+reason	Keine Internetverbindung. Versuche es erneut, sobald du online bist.
+reason	Deine Verbindung zum KI-Anbieter ist abgelaufen. Stelle sie in den Einstellungen wieder her, damit der Coach weiterläuft.
+reason	Der Coach liest deine erfassten Gesundheitsdaten und beantwortet Fragen dazu. Dafür braucht HealthLog einen KI-Anbieter. Verbinde deinen eigenen Schlüssel oder ein lokales Modell.
+reason	Das Modell hat nur nachgedacht und keine Antwort geschrieben. Versuche es noch einmal oder wähle in den KI-Einstellungen ein anderes Modell.
+reason	Der KI-Anbieter hat nicht rechtzeitig geantwortet, deshalb hat der Coach keine Antwort. Ein langsames lokales Modell braucht vielleicht eine längere Antwortzeit in den KI-Einstellungen; eine Aufgabe, die an einen Anbieter gebunden ist, versucht keinen anderen.
+reason	Der KI-Anbieter war nicht erreichbar, deshalb hat der Coach keine Antwort. Prüfe, ob er läuft und erreichbar ist; eine Aufgabe, die an einen Anbieter gebunden ist, versucht keinen anderen.
+reason	Der KI-Anbieter hat eine leere Antwort geschickt, deshalb hat der Coach keine Antwort. Versuche es noch einmal oder wähle in den KI-Einstellungen ein anderes Modell.
+reason	Der Coach braucht deine KI-Einwilligung, bevor er antworten kann. Du kannst sie unter Einstellungen, KI geben.
+reason	Der Coach ist in einer Akte, die jemand mit dir teilt, nicht verfügbar.
+reason	Der Coach konnte seine Einstellungen gerade nicht prüfen. Bitte versuch es gleich noch einmal.
+reason	KI ist auf diesem Server abgeschaltet, deshalb kann der Coach nicht antworten.
+reason	Der Coach ist ausgeschaltet. Du kannst ihn unter Einstellungen, “X” wieder einschalten.
+offer	Wenn es dir gerade nicht gut geht, erreichst du hier jemanden:\n\nTelefonSeelsorge (rund um die Uhr, kostenlos, vertraulich)\n0800 111 0 111, 0800 111 0 222, telefonseelsorge.de\n\nNummer gegen Kummer (für junge Menschen, Montag bis Samstag 14 bis 20 Uhr)\n116 111\n\nkrisenchat (24/7-Chat, junge Menschen)\nkrisenchat.de\n\nTelefonseelsorge Österreich (rund um die Uhr, kostenlos, vertraulich)\n142, telefonseelsorge.at\n\nDie Dargebotene Hand (rund um die Uhr, vertraulich)\n143, 143.ch\n\nFind a Helpline (weltweites Verzeichnis)\nfindahelpline.com\n\nWenn du in unmittelbarer Gefahr bist, ruf jetzt 112 an.
+reason	Der Coach ist ausgeschaltet. Du kannst ihn unter Einstellungen, Coach wieder einschalten.
+reason	Der Coach ist ausgeschaltet. Du kannst ihn unter Einstellungen, KI wieder einschalten.

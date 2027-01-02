@@ -44,6 +44,7 @@ import dev.healthlog.android.models.displayName
 import dev.healthlog.android.models.labs.BiomarkerDTO
 import dev.healthlog.android.models.labs.BiomarkerUnitFactor
 import dev.healthlog.android.models.labs.LabRangeStatus
+import dev.healthlog.android.models.labs.LabReferenceUnit
 import dev.healthlog.android.models.labs.LabResultDTO
 import dev.healthlog.android.models.labs.LabUnit
 import dev.healthlog.android.stores.LabsStore
@@ -93,21 +94,23 @@ fun BiomarkerDetailScreen(store: LabsStore, analyte: String, biomarker: Biomarke
     // The one it was merged into, else the entry of the catalogue as it is now.
     val marker = biomarker?.let(store::resolvedBiomarker)
     val rows = state.rows(marker)
+    val reference = remember(marker, rows) { LabReferenceUnit.of(marker, rows) }
+    val comparable = remember(reference, rows) { reference.comparable(rows) }
     val name = BiomarkerDetailScreen.displayName(marker, analyte)
     // A unit set later relabels every reading.
     LaunchedEffect(BiomarkerDetailScreen.historyKey(marker, analyte)) { state.loadHistory(marker) }
     // The delete in the menu of the bar asks here.
     HlDeleteConfirmation {
         val delete = rememberDeleteMenuEntry(BiomarkerDetailScreen.deleteAction { if (marker != null && store.deleteBiomarker(marker.id)) onBack() })
-        val fullscreen = { state.showsFullscreen = true }.takeIf { BiomarkerDetailScreen.hasCourse(rows) }
+        val fullscreen = { state.showsFullscreen = true }.takeIf { BiomarkerDetailScreen.hasCourse(comparable) }
         val actions = BiomarkerDetailScreen.markerActions(marker, analyte, open = { state.markerSheet = it }, fullscreen = fullscreen, delete = delete)
         HLNavigationPage(onBack, pushedHead = name) {
-            val range = state.chosenRange ?: BiomarkerSeries.openingRange(rows)
+            val range = state.chosenRange ?: BiomarkerSeries.openingRange(comparable)
             // One value has no period to choose.
-            HlPeriodBar(HLTimeRange.entries, range, { state.chosenRange = it }, label = localizedString("Time range"), isShown = BiomarkerDetailScreen.hasCourse(rows)) {
+            HlPeriodBar(HLTimeRange.entries, range, { state.chosenRange = it }, label = localizedString("Time range"), isShown = BiomarkerDetailScreen.hasCourse(comparable)) {
                 HLPage {
                     HLTabHeader(name, titleIdentifier = "insights.page.header.title.biomarker", actions = actions)
-                    state.Blocks(store, marker, analyte, rows, range, open)
+                    state.Blocks(marker, analyte, rows, reference, range, open)
                     HLSyncStatusFooter(screenLoading = store.isLoading)
                 }
             }
@@ -125,28 +128,29 @@ fun BiomarkerDetailScreen(store: LabsStore, analyte: String, biomarker: Biomarke
 }
 
 @Composable
-private fun BiomarkerDetailState.Blocks(store: LabsStore, marker: BiomarkerDTO?, analyte: String, rows: List<LabResultDTO>, range: HLTimeRange, open: (Any) -> Unit) {
+private fun BiomarkerDetailState.Blocks(marker: BiomarkerDTO?, analyte: String, rows: List<LabResultDTO>, reference: LabReferenceUnit, range: HLTimeRange, open: (Any) -> Unit) {
     val latest = rows.firstOrNull()
-    val windowed = remember(rows, range) { BiomarkerSeries.windowed(rows, range) }
-    // The marker's own, else those of its newest reading.
-    val unit = marker?.unit?.ifEmpty { null } ?: latest?.unit.orEmpty()
-    val bounds = LabRangeScale.bounds(marker, latest)
+    // The list shows every reading, everything that counts or compares only those in the one unit.
+    val comparable = remember(rows, reference) { reference.comparable(rows) }
+    val windowed = remember(comparable, range) { BiomarkerSeries.windowed(comparable, range) }
+    val unit = reference.unit
+    val bounds = LabRangeScale.bounds(marker, comparable.firstOrNull())
     val name = BiomarkerDetailScreen.displayName(marker, analyte)
     if (latest != null) {
         HLSectionHeader(localizedString("biomarker.detail.lastMeasurement"), rank = HLSectionRank.area)
-        BiomarkerLastMeasurementCard(latest, BiomarkerDetailScreen.earlierValues(rows), bounds.low, bounds.high)
+        BiomarkerLastMeasurementCard(latest, reference, BiomarkerDetailScreen.earlierValues(comparable), bounds)
         val share = BiomarkerSeries.inRangeShare(windowed)?.let { localizedString("biomarker.detail.inRange.count %lld %lld", it.inRange, it.judged) }
         LabAssessment(BiomarkerSeries.referenceText(bounds.low, bounds.high, unit), latest.rangeStatus, BiomarkerDetailScreen.topic(marker?.name ?: analyte), share)
     }
     BiomarkerSeries.pageStats(windowed)?.let { stats ->
         HLStatGrid(BiomarkerSeries.statCells(stats, BiomarkerSeries.median(windowed), LabUnit.suffix(unit).orEmpty(), windowed))
     }
-    if (BiomarkerDetailScreen.showsCourseCard(rows, bounds.low, bounds.high)) {
+    if (BiomarkerDetailScreen.showsCourseCard(comparable, bounds.low, bounds.high)) {
         BiomarkerChart(
             name, BiomarkerSeries.chartPoints(windowed), LabUnit.suffix(unit).orEmpty(), bounds.low, bounds.high, range, { chosenRange = it }, showsFullscreen, { showsFullscreen = it },
         )
     }
-    BiomarkerLatestValuesSection(rows, windowed, name, open)
+    BiomarkerLatestValuesSection(rows, remember(rows, range) { BiomarkerSeries.windowed(rows, range) }, name, reference, open)
 }
 
 /** The range the verdict is made against, how often the period stayed inside, and where the range comes from. */
@@ -240,18 +244,18 @@ object BiomarkerDetailScreen {
 
 /** The readings of the period, read live: a correction shows at once. */
 @Composable
-fun BiomarkerHistoryScreen(title: String, store: LabsStore, rows: () -> List<LabResultDTO>, onBack: () -> Unit) {
+fun BiomarkerHistoryScreen(title: String, store: LabsStore, reference: LabReferenceUnit, rows: () -> List<LabResultDTO>, onBack: () -> Unit) {
     var editingResult: LabResultDTO? by remember { mutableStateOf(null) }
     HLNavigationPage(onBack, title = title) {
         HLLazyPage {
-            hlSection(rows(), key = { it.id }) { row -> LabHistoryRow(row) { editingResult = row } }
+            hlSection(rows(), key = { it.id }) { row -> LabHistoryRow(row, reference) { editingResult = row } }
         }
     }
     Sheet(editingResult, onDismiss = { editingResult = null }) { EditLabResultSheet(store, it) }
 }
 
 @Composable
-fun LabHistoryRow(row: LabResultDTO, onTap: () -> Unit) = HLRowButton(onTap) { LabHistoryLine(row) }
+fun LabHistoryRow(row: LabResultDTO, reference: LabReferenceUnit, onTap: () -> Unit) = HLRowButton(onTap) { LabHistoryLine(row, reference) }
 
 // omitted: BiomarkerPageChrome, columnSubtitle, overviewCount, isEmbedded, leadsWithCourse, externalSheet, externalFullscreen, listMenu: the page beside the table of a wide window
 // inlined: lastMeasurementSection, assessmentSection, statsSection, chartSection: Blocks and LabAssessment

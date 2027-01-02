@@ -1,5 +1,6 @@
 package dev.healthlog.android.screens.labs
 
+import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
@@ -9,10 +10,13 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.text.input.ImeAction
+import androidx.compose.ui.text.input.KeyboardCapitalization
 import dev.healthlog.android.designsystem.DatePicker
 import dev.healthlog.android.designsystem.HLBlockFailure
 import dev.healthlog.android.designsystem.HLForm
 import dev.healthlog.android.designsystem.HLFormErrorText
+import dev.healthlog.android.designsystem.HLFormField
 import dev.healthlog.android.designsystem.HLRowTitle
 import dev.healthlog.android.designsystem.HLSectionHeader
 import dev.healthlog.android.designsystem.HLSheetAction
@@ -22,7 +26,10 @@ import dev.healthlog.android.designsystem.Section
 import dev.healthlog.android.designsystem.TextField
 import dev.healthlog.android.designsystem.localizedString
 import dev.healthlog.android.models.RecordedNumber
+import dev.healthlog.android.models.ServerFeatureKey
+import dev.healthlog.android.models.ServerFeatureKeys
 import dev.healthlog.android.models.entryText
+import dev.healthlog.android.models.labs.BiomarkerDTO
 import dev.healthlog.android.models.labs.LabResultDTO
 import dev.healthlog.android.models.labs.LabResultPatch
 import dev.healthlog.android.models.labs.LabUnit
@@ -40,7 +47,19 @@ import java.time.ZoneId
 import java.util.Locale
 
 /** The `@State` of the form. */
-internal class EditLabResultState(private val store: LabsStore, val result: LabResultDTO) {
+internal class EditLabResultState(private val store: LabsStore, opened: LabResultDTO) {
+    /** As it was opened, until its marker turns out to have another unit. */
+    var result by mutableStateOf(opened)
+        private set
+
+    /** Its marker, where the number says no unit and the server takes one. */
+    val markerLackingUnit: BiomarkerDTO?
+        get() = store.biomarkers.firstOrNull { it.id == result.biomarkerId }?.takeIf { sendsUnit && store.referenceUnit(result).isMissing(result) }
+
+    /** What the person says the number is in, where it said nothing. */
+    var statedUnit by mutableStateOf("")
+    private val sendsUnit: Boolean get() = isLinked && ServerFeatureKeys.isOpen(ServerFeatureKey.labMarkerUnitChange)
+
     /** Given by the reading: the server refuses to turn a number into words or back. */
     val resultType: LabResultType = if (result.isQualitative) LabResultType.qualitative else LabResultType.numeric
     val isLinked: Boolean get() = result.isLinked
@@ -83,6 +102,7 @@ internal class EditLabResultState(private val store: LabsStore, val result: LabR
 
     val isDirty: Boolean
         get() = valueText != initialValueText || qualitativeText != result.valueText.orEmpty() || takenAt != initialTakenAt || note != initialNote ||
+            statedUnit.isNotBlank() ||
             !isLinked && free.copy(unit = "", noUnit = false) != initialFree.copy(unit = "", noUnit = false) ||
             !isLinked && LabUnit.wire(typed = free.unit, noUnit = free.noUnit).orEmpty() != result.unit
 
@@ -104,15 +124,24 @@ internal class EditLabResultState(private val store: LabsStore, val result: LabR
     suspend fun save(): Boolean {
         if (!canSave) return false
         saveError = null
+        val number = if (resultType == LabResultType.numeric) EditLabResultSheet.valueToSend(valueText, initialValueText) else null
         val patch = LabResultPatch(
-            value = if (resultType == LabResultType.numeric) EditLabResultSheet.valueToSend(valueText, initialValueText) else null,
+            value = number,
             valueText = if (resultType == LabResultType.qualitative) qualitativeText.trim() else null,
             // Untouched, a reading with a date only keeps it and does not become noon of this place.
             takenAt = if (takenAt == initialTakenAt) result.takenAt else iso8601(takenAt),
             note = EditLabResultSheet.noteToSend(note, isRead = loadedNote && !noteLoadFailed),
+            unit = when {
+                !sendsUnit -> null
+                markerLackingUnit != null -> LabUnit.wire(typed = statedUnit, noUnit = false)
+                // The unit that stood beside the number, so it is not taken for one in another.
+                number != null -> result.unit.ifBlank { null }
+                else -> null
+            },
         ).let { if (isLinked) it else it.withFreeText() }
         if (store.updateLab(result.id, patch)) return true
         saveError = store.lastError ?: localized("labs.save.failed")
+        store.labs.firstOrNull { it.id == result.id }?.let { result = result.copy(unit = it.unit, unitMissing = it.unitMissing, referenceLow = it.referenceLow, referenceHigh = it.referenceHigh) }
         return false
     }
 
@@ -157,7 +186,16 @@ private fun EditLabResultState.Content() = HLForm {
     if (isLinked) {
         Section(header = { HLSectionHeader(localizedString("labs.edit.linked.section")) }) {
             LabFact(localizedString("labs.add.analyte"), result.analyte)
-            LabFact(localizedString("labs.add.unit"), LabUnit.standalone(result.unit).orEmpty())
+            val marker = markerLackingUnit
+            if (marker == null) LabFact(localizedString("labs.add.unit"), LabUnit.standalone(result.unit).orEmpty()) else {
+                HLFormField(localizedString("labs.add.unit")) {
+                    TextField(
+                        LabUnit.display(marker.unit), statedUnit, { statedUnit = it }, Modifier.testTag("labs.edit.statedUnit"),
+                        keyboardOptions = KeyboardOptions(capitalization = KeyboardCapitalization.None, imeAction = ImeAction.Next),
+                    )
+                }
+                LabMarkerUnitChoice(marker, statedUnit) { statedUnit = it }
+            }
             result.referenceLow?.let { LabFact(localizedString("labs.add.referenceLow"), RecordedNumber.limitText(it)) }
             result.referenceHigh?.let { LabFact(localizedString("labs.add.referenceHigh"), RecordedNumber.limitText(it)) }
         }
@@ -166,7 +204,7 @@ private fun EditLabResultState.Content() = HLForm {
     }
     Section(header = { HLSectionHeader(localizedString("labs.add.value.section")) }) {
         if (resultType == LabResultType.numeric) {
-            LabNumberField(valueText, { valueText = it }, LabUnit.suffix(result.unit), enabled = true, value)
+            LabNumberField(valueText, { valueText = it }, LabUnit.suffix(statedUnit.ifBlank { result.unit }), enabled = true, value)
         } else {
             LabWordsField(qualitativeText, { qualitativeText = it }, enabled = true, value)
         }

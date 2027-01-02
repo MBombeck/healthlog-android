@@ -25,23 +25,24 @@ import dev.healthlog.android.stores.AppContainer
 import dev.healthlog.android.stores.MedicationsStore
 import dev.healthlog.android.stores.isSynthesizedPlaceholder
 import dev.healthlog.android.stores.markIntakeQuick
-import dev.healthlog.android.stores.tapDose
 import dev.healthlog.android.stores.openAboutMe
+import dev.healthlog.android.stores.tapDose
 import dev.healthlog.android.util.HLClock
+import dev.healthlog.android.util.HLError
 import dev.healthlog.android.util.Task
 import kotlin.time.Duration.Companion.seconds
 import kotlinx.coroutines.delay
 
 /** The top of the page: what the server asks and the scores, on an older server the hero or its morning read. */
 @Composable
-fun TodayTopHost(container: AppContainer, doors: DashboardDoors, onShowIntakes: () -> Unit) {
+fun TodayTopHost(container: AppContainer, doors: DashboardDoors, onShowIntakes: () -> Unit, onDoseRefused: (HLError?) -> Unit = {}) {
     val showsTopCard = container.overview.dashboardLayoutStore.todayCardVisible
     if (TodayHomeD.isOn(featureKeys = ServerFeatureKeys.storedValue())) {
         // The switch of the layout takes the row of scores away; an ask shows whenever something asks.
         TodayAsksHost(container, doors, onShowIntakes)
         if (showsTopCard) TodayScoreRowHost(container, doors)
     } else if (showsTopCard) {
-        TodayHeroHost(container, doors, onShowIntakes)
+        TodayHeroHost(container, doors, onShowIntakes, onDoseRefused = onDoseRefused)
     }
 }
 

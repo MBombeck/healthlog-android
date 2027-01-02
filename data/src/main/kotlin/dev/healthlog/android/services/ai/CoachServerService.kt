@@ -51,6 +51,7 @@ class CoachServerService(internal val api: APIClientProtocol) {
     }
 
     data class Reply(
+        /** What a model wrote. Empty when the server wrote the whole answer. */
         val text: String,
         val conversationId: String?,
         /** Null on a refusal. */
@@ -61,6 +62,10 @@ class CoachServerService(internal val api: APIClientProtocol) {
         /** Something the coach remembered, or would like to. */
         val memoryNote: CoachMemoryNote? = null,
         val planProposal: CoachPlanProposal? = null,
+        /** The end of the answer in the server's own words, as the numbers that help. No model had a part in it. */
+        val fixedText: String? = null,
+        /** The server shows [fixedText] and does not keep it. */
+        val fixedIsUnsaved: Boolean = false,
     )
 
     /** What an answer drew on, in words of the contract. */
@@ -199,6 +204,8 @@ class CoachServerService(internal val api: APIClientProtocol) {
         private var usage: CoachUsage? = null
         private var memoryNote: CoachMemoryNote? = null
         private var planProposal: CoachPlanProposal? = null
+        private var fixedFrom: Int? = null
+        private var fixedIsUnsaved = false
         private var sawAnyFrame = false
         private var providerErrorCode: String? = null
 
@@ -210,6 +217,8 @@ class CoachServerService(internal val api: APIClientProtocol) {
                     conversationId = frame.conversationId
                     messageId = frame.messageId
                     usage = frame.usage ?: usage
+                    fixedFrom = frame.fixedFrom
+                    fixedIsUnsaved = frame.fixedUnsaved == true
                 }
                 "error" -> providerErrorCode = frame.code ?: frame.message ?: "coach.provider.unavailable"
                 "suggestion" -> suggestion = frame.suggestion ?: suggestion
@@ -224,9 +233,13 @@ class CoachServerService(internal val api: APIClientProtocol) {
         fun finalize(): Reply {
             providerErrorCode?.let { throw CoachServerError.Provider(it) }
             if (!sawAnyFrame) throw CoachServerError.Decode("no SSE frames in body")
-            val cleaned = reply.toString().trimmingWhitespacesAndNewlines()
-            if (cleaned.isEmpty()) throw CoachServerError.EmptyReply
-            return Reply(cleaned, conversationId, messageId, suggestion, provenance, usage, memoryNote, planProposal)
+            val whole = reply.toString()
+            // Counted before anything is trimmed. A place outside the answer marks nothing.
+            val from = fixedFrom?.takeIf { it in 0..whole.length } ?: whole.length
+            val text = whole.take(from).trimmingWhitespacesAndNewlines()
+            val fixed = whole.drop(from).trimmingWhitespacesAndNewlines().ifEmpty { null }
+            if (text.isEmpty() && fixed == null) throw CoachServerError.EmptyReply
+            return Reply(text, conversationId, messageId, suggestion, provenance, usage, memoryNote, planProposal, fixed, fixedIsUnsaved)
         }
     }
 
@@ -244,8 +257,10 @@ class CoachServerService(internal val api: APIClientProtocol) {
         val activity: CoachActivity?,
         val note: CoachMemoryNote?,
         val proposal: CoachPlanProposal?,
+        val fixedFrom: Int?,
+        val fixedUnsaved: Boolean?,
     ) {
-        /** The last three came later. A broken one of them is none and does not cost the event. */
+        /** The last five came later. A broken one of them is none and does not cost the event. */
         object Serializer : HandWrittenCodable<StreamFrame>("CoachServerService.StreamFrame") {
             override fun init(c: KeyedDecodingContainer) = StreamFrame(
                 type = c.decode<String>("type"),
@@ -260,6 +275,8 @@ class CoachServerService(internal val api: APIClientProtocol) {
                 activity = c.tryDecode<CoachActivity>("activity"),
                 note = c.tryDecode<CoachMemoryNote>("note"),
                 proposal = c.tryDecode<CoachPlanProposal>("proposal"),
+                fixedFrom = c.tryDecode<Int>("fixedFrom"),
+                fixedUnsaved = c.tryDecode<Boolean>("fixedUnsaved"),
             )
         }
     }

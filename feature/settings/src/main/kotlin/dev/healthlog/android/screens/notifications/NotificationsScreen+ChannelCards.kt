@@ -16,7 +16,6 @@ import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.key
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.hapticfeedback.HapticFeedbackType
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.ui.platform.testTag
@@ -25,6 +24,7 @@ import dev.healthlog.android.designsystem.HLButton
 import dev.healthlog.android.designsystem.HLCard
 import dev.healthlog.android.designsystem.HLCardLayout
 import dev.healthlog.android.designsystem.HLControlWord
+import dev.healthlog.android.designsystem.HLHaptic
 import dev.healthlog.android.designsystem.HLIconTextRow
 import dev.healthlog.android.designsystem.HLLayout
 import dev.healthlog.android.designsystem.HLRow
@@ -150,7 +150,7 @@ internal fun NotificationsScreenState.TestPushCard(routes: NotificationsRoutes) 
             localizedString("Send test notification"), HLSettingsActionRow.Presents.confirm, Modifier.testTag("notifications.test"),
             icon = "paperplane.fill", enabled = canSendTestPush,
         ) {
-            haptics.performHapticFeedback(HapticFeedbackType.Confirm)
+            haptics.performHapticFeedback(HLHaptic.success)
             reminders.showTest()
             showsTestConfirmation = true
         }

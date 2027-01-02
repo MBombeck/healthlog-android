@@ -12,7 +12,6 @@ import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.graphicsLayer
-import androidx.compose.ui.hapticfeedback.HapticFeedbackType
 import androidx.compose.ui.layout.onSizeChanged
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalHapticFeedback
@@ -21,6 +20,7 @@ import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import dev.healthlog.android.designsystem.HLCard
 import dev.healthlog.android.designsystem.HLCardLayout
+import dev.healthlog.android.designsystem.HLHaptic
 import dev.healthlog.android.designsystem.HLLayout
 import dev.healthlog.android.designsystem.HLSettingsActionRow
 import dev.healthlog.android.designsystem.HLSheet
@@ -112,7 +112,7 @@ private fun CapturePickerRow(action: CapturePickerSheet.CaptureAction, onTap: ()
         icon = action.systemImage,
         subtitle = localizedString(action.subtitleKey),
     ) {
-        haptics.performHapticFeedback(HapticFeedbackType.ContextClick)
+        haptics.performHapticFeedback(HLHaptic.start)
         if (!reduceMotion) {
             scope.launch {
                 hop.animateTo(1f, swiftUISpring(response = 0.15, dampingFraction = 1.0))

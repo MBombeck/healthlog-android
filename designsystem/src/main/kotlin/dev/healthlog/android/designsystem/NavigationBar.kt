@@ -132,14 +132,14 @@ internal fun NavigationBar(
             .padding(start = HLLayout.pageMargin, top = top, end = HLLayout.pageMargin, bottom = NavigationBarMetrics.below),
         title = {
             if (title != null && titleRole != null) {
-                Text(title, titleRole, Modifier.semantics { heading() }, lineLimit = 1, multilineTextAlignment = TextAlign.Center)
+                Text(title, titleRole, Modifier.semantics { heading() }, lineLimit = 2, multilineTextAlignment = TextAlign.Center)
             } else if (title != null) {
                 Text(
                     title,
                     Modifier.semantics { heading() },
                     Font.system(LocalDynamicTypeSize.current.inBar(17.dp), Font.Weight.semibold),
                     SystemColor.label,
-                    lineLimit = 1,
+                    lineLimit = 2,
                     minimumScaleFactor = LocalDynamicTypeSize.current.minimumScaleInBar,
                     multilineTextAlignment = TextAlign.Center,
                 )
@@ -154,8 +154,8 @@ internal fun NavigationBar(
 
 /**
  * The title stands in the middle of the bar, clear of a button on each side.
- * Where the buttons take more than that, it moves aside, and only then it loses
- * its end.
+ * Where the buttons take more than that, it moves aside, then it takes a second
+ * line, and only then it loses its end.
  */
 @Composable
 private fun BarRow(modifier: Modifier, title: @Composable () -> Unit, leading: @Composable () -> Unit, trailing: @Composable () -> Unit) = Layout(

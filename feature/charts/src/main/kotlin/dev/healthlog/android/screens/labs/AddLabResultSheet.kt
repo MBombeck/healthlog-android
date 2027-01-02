@@ -122,8 +122,9 @@ internal class AddLabResultState(private val store: LabsStore, askVisits: suspen
         val marker = linkedMarker
         return if (marker != null) {
             LabResultCreate(
-                biomarkerId = marker.id, value = number, valueText = words,
-                unit = if (number == null || LabUnit.isUnity(marker.unit)) null else LabPrintedUnit.sent(draft.printedUnit, markerUnit = marker.unit),
+                biomarkerId = marker.id, value = number,
+                valueText = words?.let { if (LabUnit.isUnity(marker.unit)) it else LabPrintedUnit.sentText(it, printed = draft.printedUnit, markerUnit = marker.unit) },
+                unit = if (number == null) null else LabPrintedUnit.stated(draft.printedUnit, markerUnit = marker.unit),
                 takenAt = takenAt, note = note, encounterId = visits.selection,
             )
         } else {

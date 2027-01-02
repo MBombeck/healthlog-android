@@ -96,11 +96,11 @@
 32 2268 338 114	id=more.row.achievements role=button label=Erfolge, Abzeichen, Meilensteine actionable=True
 32 2398 338 114	id=more.row.workouts role=button label=Trainings, Trainings aus Health Connect actionable=True
 32 2528 338 146	id=more.row.measurements role=button label=Messungen, Alle Messwerte, neueste zuerst actionable=True
-25 795 77 53	id=house role=button label=Dashboard actionable=True
-94 795 77 53	id=pills role=button label=Medikamente actionable=True
+25 795 72 53	id=house role=button label=Dashboard actionable=True
+90 795 87 53	id=pills role=button label=Medikamente actionable=True
 173 794 56 56	id=plus.circle role=button label=Messwert erfassen actionable=True
-231 795 77 53	id=sparkles role=button label=Insights actionable=True
-300 795 77 53	id=ellipsis role=button label=Mehr actionable=True selected=True
+225 795 80 53	id=sparkles role=button label=Insights actionable=True
+297 795 80 53	id=ellipsis role=button label=Mehr actionable=True selected=True
 40 447 322 146	id=capture.picker.row.measurement role=button label=Messwert erfassen, Gewicht, Blutdruck, Puls und mehr actionable=True
 40 609 322 114	id=capture.picker.row.medication role=button label=Einnahme erfassen, Heutige Einnahme abhaken actionable=True
 40 738 322 114	id=capture.picker.row.mood role=button label=Stimmung erfassen, Wie geht es dir gerade? actionable=True
@@ -171,11 +171,11 @@
 32 1007 338 44	id=more.row.achievements role=button label=Erfolge, Abzeichen, Meilensteine actionable=True
 32 1067 338 44	id=more.row.workouts role=button label=Trainings, Trainings aus Health Connect actionable=True
 32 1127 338 44	id=more.row.measurements role=button label=Messungen, Alle Messwerte, neueste zuerst actionable=True
-25 795 77 53	id=house role=button label=Dashboard actionable=True
-94 795 77 53	id=pills role=button label=Medikamente actionable=True
+25 795 80 53	id=house role=button label=Dashboard actionable=True
+97 795 80 53	id=pills role=button label=Medikamente actionable=True
 173 794 56 56	id=plus.circle role=button label=Messwert erfassen actionable=True
-231 795 77 53	id=sparkles role=button label=Insights actionable=True
-300 795 77 53	id=ellipsis role=button label=Mehr actionable=True selected=True
+225 795 80 53	id=sparkles role=button label=Insights actionable=True
+297 795 80 53	id=ellipsis role=button label=Mehr actionable=True selected=True
 40 688 322 44	id=capture.picker.row.measurement role=button label=Messwert erfassen, Gewicht, Blutdruck, Puls und mehr actionable=True
 40 748 322 44	id=capture.picker.row.medication role=button label=Einnahme erfassen, Heutige Einnahme abhaken actionable=True
 40 808 322 44	id=capture.picker.row.mood role=button label=Stimmung erfassen, Wie geht es dir gerade? actionable=True

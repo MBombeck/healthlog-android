@@ -507,15 +507,15 @@
 32 2215 338 44	id=med.history.showAll role=button label=Alle Einträge anzeigen, 7 Einträge im Zeitraum actionable=True
 16 2291 260 20	role=staticText label=Bestand heading=True
 284 2279 102 44	id=medications.detail.inventory.register role=button label=Hinzufügen actionable=True
-16 2319 370 246	id=medications.detail.inventory role=other
-32 2327 338 50	role=staticText label=Reicht noch ≈ 9 Tage
-32 2393 338 44	id=medications.detail.inventory.minimum role=button label=Keine Mindestmenge festgelegt actionable=True
-32 2453 338 44	id=medications.detail.inventory.item.box-1 role=button label=In Gebrauch actionable=True
-32 2513 338 44	id=medications.detail.inventory.item.box-2 role=button label=Abgelaufen actionable=True
-16 2581 370 44	id=med.courses.advanced role=button label=Erweitert value=Eingeklappt actionable=True
-32 2657 338 18	role=staticText label=Verknüpft heading=True
-32 2696 338 44	id=related.row.medication role=button label=Medikament, Naproxen, 11. Mai 2026 actionable=True
-32 2756 338 44	id=related.row.encounter role=staticText label=Termin, Hausarzt, 3. Nov. 2026
+16 2319 370 282	id=medications.detail.inventory role=other
+32 2327 338 86	role=staticText label=Reicht noch ≈ 9 Tage
+32 2429 338 44	id=medications.detail.inventory.minimum role=button label=Keine Mindestmenge festgelegt actionable=True
+32 2489 338 44	id=medications.detail.inventory.item.box-1 role=button label=In Gebrauch actionable=True
+32 2549 338 44	id=medications.detail.inventory.item.box-2 role=button label=Abgelaufen actionable=True
+16 2617 370 44	id=med.courses.advanced role=button label=Erweitert value=Eingeklappt actionable=True
+32 2693 338 18	role=staticText label=Verknüpft heading=True
+32 2732 338 44	id=related.row.medication role=button label=Medikament, Naproxen, 11. Mai 2026 actionable=True
+32 2792 338 44	id=related.row.encounter role=staticText label=Termin, Hausarzt, 3. Nov. 2026
 164 74 73 20	role=staticText label=Lisinopril heading=True
 16 62 44 44	id=BackButton role=button label=Zurück actionable=True
 342 62 44 44	id=MedicationDetail.menu role=button label=Mehr actionable=True
@@ -633,22 +633,22 @@
 32 2240 127 14	text=7 Einträge im Zeitraum lines=1
 16 2291 260 20	text=Bestand lines=1
 302 2292 84 18	text=Hinzufügen lines=1
-70 2327 134 18	text=9 von 30 Dosen übrig lines=1
-70 2347 134 30	text=Dazu 4 Einheiten in abgelaufenen Packungen lines=2
-254 2337 116 30	text=Reicht noch ≈ 9 Tage lines=2
-70 2406 224 18	text=Keine Mindestmenge festgelegt lines=1
-70 2458 82 18	text=9/30 Dosen lines=1
-70 2478 78 14	text=30. Juni 2027 lines=1
-300 2468 70 14	text=In Gebrauch lines=1
-70 2518 82 18	text=4/30 Dosen lines=1
-70 2538 75 14	text=31. Okt. 2026 lines=1
-303 2528 67 14	text=Abgelaufen lines=1
-159 2594 65 18	text=Erweitert lines=1
-32 2657 338 18	text=Verknüpft lines=1
-70 2701 68 18	text=Naproxen lines=1
-70 2721 70 14	text=11. Mai 2026 lines=1
-70 2761 63 18	text=Hausarzt lines=1
-70 2781 73 14	text=3. Nov. 2026 lines=1
+70 2327 134 38	text=9 von 30 Dosen übrig lines=2
+70 2367 134 46	text=Dazu 4 Einheiten in abgelaufenen Packungen lines=3
+254 2355 116 30	text=Reicht noch ≈ 9 Tage lines=2
+70 2442 224 18	text=Keine Mindestmenge festgelegt lines=1
+70 2494 82 18	text=9/30 Dosen lines=1
+70 2514 78 14	text=30. Juni 2027 lines=1
+300 2504 70 14	text=In Gebrauch lines=1
+70 2554 82 18	text=4/30 Dosen lines=1
+70 2574 75 14	text=31. Okt. 2026 lines=1
+303 2564 67 14	text=Abgelaufen lines=1
+159 2630 65 18	text=Erweitert lines=1
+32 2693 338 18	text=Verknüpft lines=1
+70 2737 68 18	text=Naproxen lines=1
+70 2757 70 14	text=11. Mai 2026 lines=1
+70 2797 63 18	text=Hausarzt lines=1
+70 2817 73 14	text=3. Nov. 2026 lines=1
 164 74 73 20	text=Lisinopril lines=1
 16 144 370 30	text=Wann welche Erinnerung kommt und wann eine Dosis als verpasst zählt. lines=2
 32 206 37 18	text=Fällig lines=1

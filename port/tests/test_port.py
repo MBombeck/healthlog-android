@@ -370,6 +370,40 @@ class Accepted(unittest.TestCase):
             tree.unlink()
             self.assertEqual(accepted.check(root, root / "accepted"), ["list: accepted, but no longer captured; delete port/accepted/list.tsv"])
 
+    def test_a_text_without_room_is_named_even_when_somebody_accepted_it(self):
+        with tempfile.TemporaryDirectory() as folder:
+            root = pathlib.Path(folder)
+            tree = root / "app/build/outputs/captures/list/germanLargestFont.json"
+            tree.parent.mkdir(parents=True)
+
+            def capture(width, lines):
+                text = {"text": "Not now", "frame": {"x": 0, "y": 0, "width": width, "height": 90}, "lines": lines, "size": 15}
+                tree.write_text(json.dumps({"fontScale": 2, "elements": [], "texts": [text]}))
+                accepted.accept(root, root / "accepted")
+                return accepted.check(root, root / "accepted")
+
+            self.assertEqual(capture(31, 5), ["list/germanLargestFont: 'Not now' is squeezed into 5 lines of 31 dp"])
+            self.assertEqual(capture(90, 5), [])
+            self.assertEqual(capture(31, 2), [])
+
+    def test_a_page_that_still_loads_is_named_so(self):
+        def capture(name, **element):
+            with tempfile.TemporaryDirectory() as folder:
+                root = pathlib.Path(folder)
+                place = root / "app/build/outputs/captures" / name
+                place.mkdir(parents=True)
+                row = {"role": "other", "frame": {"x": 0, "y": 0, "width": 9, "height": 9}} | element
+                (place / "englishDark.json").write_text(json.dumps({"elements": [row], "texts": []}))
+                return len(accepted.loading(root))
+
+        self.assertEqual(capture("labs", label="Loading"), 1)
+        self.assertEqual(capture("labs", id="skeleton.rect"), 1)
+        self.assertEqual(capture("labs", role="progressIndicator"), 1)
+        self.assertEqual(capture("labs", role="progressIndicator", value="0.4"), 0)
+        self.assertEqual(capture("labs", id="insights.mood.loading"), 1)
+        self.assertEqual(capture("labs-loading", label="Loading"), 0)
+        self.assertEqual(capture("labs", label="Could not be loaded"), 0)
+
 
 class Forbidden(unittest.TestCase):
     def kotlin(self, line, path="feature/medications/src/main/kotlin/A.kt"):
@@ -392,6 +426,18 @@ class Forbidden(unittest.TestCase):
         self.assertTrue(self.kotlin("import android.content.Context", path="core/src/main/kotlin/A.kt"))
         self.assertFalse(self.kotlin("import androidx.compose.runtime.State", path="core/src/main/kotlin/A.kt"))
         self.assertTrue(self.kotlin("import androidx.compose.ui.Modifier", path="core/src/main/kotlin/A.kt"))
+
+    def test_haptics_go_by_their_meaning(self):
+        raw = "haptics.performHapticFeedback(HapticFeedbackType.Confirm)"
+        self.assertTrue(self.kotlin(raw))
+        self.assertFalse(self.kotlin("haptics.performHapticFeedback(HLHaptic.success)"))
+        self.assertFalse(self.kotlin(raw, path="designsystem/src/main/kotlin/HLHaptic.kt"))
+        self.assertTrue(self.kotlin(raw, path="designsystem/src/main/kotlin/DatePicker.kt"))
+
+    def test_the_files_that_still_name_a_raw_haptic_get_fewer(self):
+        for name in forbidden.RAW_HAPTICS:
+            found = list(forbidden.ROOT.glob(f"*/**/src/main/**/{name}"))
+            self.assertTrue(any("HapticFeedbackType." in path.read_text() for path in found), f"{name} names no raw type any more; take it off the list")
 
     def font(self, family):
         name = family.encode("utf-16-be")

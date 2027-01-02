@@ -118,7 +118,7 @@ private fun <Value> StackedPickerRow(
     val besides = row?.run { Modifier.weight(1f).padding(end = HLSpace.md).alignByBaseline() } ?: Modifier
     Text(label, HLTextRole.rowTitle, besides)
     Box(row?.run { Modifier.alignByBaseline() } ?: Modifier) {
-        MenuPicker(label, options, selection, onSelect, title, Modifier.padding(StackedPickerRow.menuInsets), wraps = stacked)
+        MenuPicker(label, options, selection, onSelect, title, Modifier.padding(StackedPickerRow.menuInsets))
     }
 }
 

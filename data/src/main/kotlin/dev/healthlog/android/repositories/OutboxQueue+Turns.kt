@@ -159,6 +159,7 @@ internal fun OutboxQueue.endTurn(targets: Set<String>) {
  * other fields than [by] stays: it takes nothing back.
  */
 internal suspend fun OutboxQueue.dropSuperseded(by: OutboxQueue.Operation) = withContext(isolation) {
+    dropGivenUpDoses(before = by)
     val targets = by.targetKeys
     if (targets.isEmpty()) return@withContext
     val rows = snapshot().filter { !it.delivered && (by.erases || it.holdReason(OutboxReplayService.defaultMaxAttempts) != null || isHeldByWipe(it)) } + deadLetteredOperations()

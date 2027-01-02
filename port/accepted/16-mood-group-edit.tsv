@@ -85,7 +85,7 @@
 16 78 44 44	id=BackButton role=button label=Back actionable=True
 24 527 354 15	role=staticText label=Details heading=True
 40 570 322 20	role=textField label=e.g. Migraine actionable=True
-40 631 30 18	role=staticText label=Icon
+40 632 30 18	role=staticText label=Icon
 317 630 45 20	role=button label=Icon value=Tag actionable=True
 157 465 87 20	role=staticText label=New group heading=True
 24 453 44 44	id=hl.sheet.close role=button label=Cancel actionable=True
@@ -163,7 +163,7 @@
 24 527 354 15	text=Details lines=1
 40 570 322 20	lines=1
 40 570 322 20	text=e.g. Migraine lines=1
-40 631 30 18	text=Icon lines=1
+40 632 30 18	text=Icon lines=1
 317 630 29 20	text=Tag lines=1
 157 465 87 20	text=New group lines=1
 # germanLargestFont
@@ -281,7 +281,7 @@
 44 898 314 72	lines=1
 44 898 314 72	text=Notiz hinzufügen (optional) lines=2
 44 1011 262 35	lines=1
-44 1011 262 35	text=Freien Tag hinzufügen … lines=1
+44 1011 262 35	text=Freien Tag hinzufügen … lines=1 cut=True
 32 1070 280 29	lines=1
 320 1070 50 29	text=0/20 lines=1
 162 1118 77 35	text=Fertig lines=1
@@ -421,7 +421,7 @@
 16 78 44 44	id=BackButton role=button label=Zurück actionable=True
 24 527 354 15	role=staticText label=Details heading=True
 40 570 322 20	role=textField label=z. B. Migräne actionable=True
-40 631 53 18	role=staticText label=Symbol
+40 632 53 18	role=staticText label=Symbol
 298 630 64 20	role=button label=Symbol value=Etikett actionable=True
 148 465 105 20	role=staticText label=Neue Gruppe heading=True
 24 453 44 44	id=hl.sheet.close role=button label=Abbrechen actionable=True
@@ -499,7 +499,7 @@
 24 527 354 15	text=Details lines=1
 40 570 322 20	lines=1
 40 570 322 20	text=z. B. Migräne lines=1
-40 631 53 18	text=Symbol lines=1
+40 632 53 18	text=Symbol lines=1
 298 630 48 20	text=Etikett lines=1
 148 465 105 20	text=Neue Gruppe lines=1
 # koreanLight

@@ -108,11 +108,12 @@ internal val ReminderAccess.Obstacle.text: String
         ReminderAccess.Obstacle.notificationsOff -> localizedString("android.reminders.obstacle.notifications")
         ReminderAccess.Obstacle.dosesOff -> localizedString("android.reminders.obstacle.doses")
         ReminderAccess.Obstacle.batteryRestricted -> localizedString("android.reminders.obstacle.battery")
+        ReminderAccess.Obstacle.criticalSilent -> localizedString("android.reminders.obstacle.criticalSilent")
         ReminderAccess.Obstacle.notOnTime -> localizedString("android.reminders.obstacle.onTime")
     }
 
 internal val ReminderAccess.Obstacle.wayOut: String
     @Composable get() = when (this) {
         ReminderAccess.Obstacle.notificationsOff, ReminderAccess.Obstacle.notOnTime -> localizedString("onboarding.notifications.allow")
-        ReminderAccess.Obstacle.dosesOff, ReminderAccess.Obstacle.batteryRestricted -> localizedString("onboarding.permission.openSettings")
+        ReminderAccess.Obstacle.dosesOff, ReminderAccess.Obstacle.batteryRestricted, ReminderAccess.Obstacle.criticalSilent -> localizedString("onboarding.permission.openSettings")
     }

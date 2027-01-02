@@ -38,21 +38,25 @@ import androidx.compose.ui.semantics.onClick
 import androidx.compose.ui.semantics.role
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.semantics.stateDescription
+import androidx.compose.ui.semantics.testTag
 import androidx.compose.ui.unit.Dp
 import dev.healthlog.android.designsystem.DynamicTypeSize
 import dev.healthlog.android.designsystem.Font
 import dev.healthlog.android.designsystem.HLCard
 import dev.healthlog.android.designsystem.HLChart
 import dev.healthlog.android.designsystem.HLChartScrubber
-import dev.healthlog.android.designsystem.HLChartStyle
 import dev.healthlog.android.designsystem.HLChartTints
 import dev.healthlog.android.designsystem.HLErrorState
 import dev.healthlog.android.designsystem.HLIconSize
+import dev.healthlog.android.designsystem.HLLoadPhase
 import dev.healthlog.android.designsystem.HLScrubCallout
 import dev.healthlog.android.designsystem.HLSeriesPointCallout
+import dev.healthlog.android.designsystem.HLSkeleton
 import dev.healthlog.android.designsystem.HLSpace
+import dev.healthlog.android.designsystem.HLStateContainer
 import dev.healthlog.android.designsystem.HLSurface
 import dev.healthlog.android.designsystem.HLTextRole
+import dev.healthlog.android.designsystem.HLZoomTransitionRule
 import dev.healthlog.android.designsystem.Image
 import dev.healthlog.android.designsystem.LocalAccessibilityReduceMotion
 import dev.healthlog.android.designsystem.LocalDynamicTypeSize
@@ -64,6 +68,7 @@ import dev.healthlog.android.designsystem.chartTicks
 import dev.healthlog.android.designsystem.hlAnimation
 import dev.healthlog.android.designsystem.hlChartScrub
 import dev.healthlog.android.designsystem.hlGlassEffect
+import dev.healthlog.android.designsystem.hlZoomSource
 import dev.healthlog.android.designsystem.localizedString
 import dev.healthlog.android.designsystem.swiftUISnappy
 import dev.healthlog.android.models.BPDerivedReadout
@@ -78,8 +83,8 @@ import dev.healthlog.android.models.UnitPreferences
 import dev.healthlog.android.screens.insights.MetricRangeDelta
 import dev.healthlog.android.screens.measurements.SleepSplitCaption
 import dev.healthlog.android.stores.ChartDetailStore
-import dev.healthlog.android.stores.chartAgeCaption
 import dev.healthlog.android.stores.avg30LastYear
+import dev.healthlog.android.stores.chartAgeCaption
 import dev.healthlog.android.stores.chartCardAccessibilitySeries
 import dev.healthlog.android.stores.chartCardHasError
 import dev.healthlog.android.stores.chartCardIsLoading
@@ -283,63 +288,77 @@ fun ChartCard(
     openRecord: (RelatedLink) -> (() -> Unit)? = { null },
 ) {
     val units = store.effectiveUnits(settingsUnits)
-    when (ChartCardPhase.resolve(store.chartCardPoints.size, store.dataState, store.chartCardIsLoading, store.chartCardHasError)) {
-        ChartCardPhase.chart -> {
-            val open by rememberUpdatedState(onTapChart)
-            var plotSpan by remember { mutableStateOf<ChartPlotSpan?>(null) }
-            HLCard(localizedString("Trend"), modifier.testTag("chart.card").pointerInput(Unit) { detectTapGestures { open() } }) {
-                Column(verticalArrangement = Arrangement.spacedBy(HLSpace.sm)) {
-                    if (summary != null) MetricPeriodSummary(summary)
-                    if (headline != null) {
-                        Text(
-                            headline, HLTextRole.prose, Modifier.fillMaxWidth().testTag("chart.card.headline"),
-                            lineLimit = if (LocalDynamicTypeSize.current.isAccessibilitySize) null else 2,
-                        )
+    val phase = ChartCardPhase.resolve(store.chartCardPoints.size, store.dataState, store.chartCardIsLoading, store.chartCardHasError)
+    HLStateContainer(if (phase == ChartCardPhase.loading) HLLoadPhase.Loading else HLLoadPhase.Loaded, skeleton = { ChartCardSkeleton(modifier) }, empty = {}) {
+        when (phase) {
+            ChartCardPhase.loading -> Unit
+            ChartCardPhase.chart -> {
+                val open by rememberUpdatedState(onTapChart)
+                var plotSpan by remember { mutableStateOf<ChartPlotSpan?>(null) }
+                HLCard(localizedString("Trend"), modifier.testTag("chart.card").hlZoomSource(HLZoomTransitionRule.chart).pointerInput(Unit) { detectTapGestures { open() } }) {
+                    Column(verticalArrangement = Arrangement.spacedBy(HLSpace.sm)) {
+                        if (summary != null) MetricPeriodSummary(summary)
+                        if (headline != null) {
+                            Text(
+                                headline, HLTextRole.prose, Modifier.fillMaxWidth().testTag("chart.card.headline"),
+                                lineLimit = if (LocalDynamicTypeSize.current.isAccessibilitySize) null else 2,
+                            )
+                        }
+                        if (kind == MetricKind.bloodPressure) BloodPressureChartLegend()
+                        // Dimmed while another period loads, so it reads as "updating" and never as frozen.
+                        val dimmed by animateFloatAsState(if (store.chartCardIsLoading) 0.45f else 1f, hlAnimation(tween(200, easing = EaseInOut)), label = "reload")
+                        BoxWithConstraints(contentAlignment = Alignment.Center) {
+                            MetricChart(
+                                kind, store, units, selectedDate, onSelect, context, emphasisTint,
+                                height = chartHeight(maxWidth),
+                                modifier = Modifier.alpha(dimmed),
+                                open = open,
+                                onPlotSpan = { plotSpan = it },
+                            )
+                            // By its full name: the one of the column around it would be taken otherwise.
+                            androidx.compose.animation.AnimatedVisibility(
+                                store.chartCardIsLoading, enter = fadeIn(hlAnimation(tween(200))), exit = fadeOut(hlAnimation(tween(200))),
+                            ) { ReloadAffordance() }
+                        }
+                        ChartCard.contextMarks(context, store, units)?.let {
+                            ChartContextParts(it, plotSpan, ChartContextChoice.showCyclePhases, ChartContextChoice::set, openRecord)
+                        }
+                        when (val line = ChartCardFootLine.resolve(caption, rangeDelta)) {
+                            is ChartCardFootLine.Caption -> CardLine(line.text, "chart.card.caption")
+                            is ChartCardFootLine.Delta -> MetricRangeDelta(line.delta)
+                            // Every chart card has one height.
+                            ChartCardFootLine.Reserved -> Text(" ", HLTextRole.note, Modifier.clearAndSetSemantics {})
+                        }
+                        store.rawChartCapLimit?.let { CardLine(localizedString("chart.card.rawCapped %lld", it), "chart.card.rawCapped") }
                     }
-                    if (kind == MetricKind.bloodPressure) BloodPressureChartLegend()
-                    // Dimmed while another period loads, so it reads as "updating" and never as frozen.
-                    val dimmed by animateFloatAsState(if (store.chartCardIsLoading) 0.45f else 1f, hlAnimation(tween(200, easing = EaseInOut)), label = "reload")
-                    BoxWithConstraints(contentAlignment = Alignment.Center) {
-                        val visible = with(LocalDensity.current) { LocalWindowInfo.current.containerSize.height.toDp() }
-                        MetricChart(
-                            kind, store, units, selectedDate, onSelect, context, emphasisTint,
-                            height = MetricChartHeight.height(visibleHeight = visible, width = maxWidth),
-                            modifier = Modifier.alpha(dimmed),
-                            open = open,
-                            onPlotSpan = { plotSpan = it },
-                        )
-                        // By its full name: the one of the column around it would be taken otherwise.
-                        androidx.compose.animation.AnimatedVisibility(
-                            store.chartCardIsLoading, enter = fadeIn(hlAnimation(tween(200))), exit = fadeOut(hlAnimation(tween(200))),
-                        ) { ReloadAffordance() }
-                    }
-                    ChartCard.contextMarks(context, store, units)?.let {
-                        ChartContextParts(it, plotSpan, ChartContextChoice.showCyclePhases, ChartContextChoice::set, openRecord)
-                    }
-                    when (val line = ChartCardFootLine.resolve(caption, rangeDelta)) {
-                        is ChartCardFootLine.Caption -> CardLine(line.text, "chart.card.caption")
-                        is ChartCardFootLine.Delta -> MetricRangeDelta(line.delta)
-                        // Every chart card has one height.
-                        ChartCardFootLine.Reserved -> Text(" ", HLTextRole.note, Modifier.clearAndSetSemantics {})
-                    }
-                    store.rawChartCapLimit?.let { CardLine(localizedString("chart.card.rawCapped %lld", it), "chart.card.rawCapped") }
                 }
             }
+            ChartCardPhase.singlePoint -> InsufficientDataCard(kind, hasOnePoint = true, modifier = modifier)
+            ChartCardPhase.empty -> InsufficientDataCard(kind, hasOnePoint = false, modifier = modifier)
+            // A failed load says so instead of passing for an empty history.
+            ChartCardPhase.failed -> HLCard(modifier = modifier.testTag("chart.card.failed")) {
+                HLErrorState(
+                    retry = {
+                        store.load()
+                        store.loadPartOfDay()
+                    },
+                )
+            }
         }
-        ChartCardPhase.singlePoint -> InsufficientDataCard(kind, hasOnePoint = true, modifier = modifier)
-        ChartCardPhase.empty -> InsufficientDataCard(kind, hasOnePoint = false, modifier = modifier)
-        // A failed load says so instead of passing for an empty history.
-        ChartCardPhase.failed -> HLCard(modifier = modifier.testTag("chart.card.failed")) {
-            HLErrorState(
-                retry = {
-                    store.load()
-                    store.loadPartOfDay()
-                },
-            )
-        }
-        ChartCardPhase.loading -> HLCard(modifier = modifier) {
-            Box(Modifier.fillMaxWidth().height(HLChartStyle.heightRegular), Alignment.Center) { ProgressView() }
-        }
+    }
+}
+
+/** As tall as the chart will be on this screen, so that nothing below it moves. */
+@Composable
+private fun chartHeight(width: Dp): Dp =
+    MetricChartHeight.height(visibleHeight = with(LocalDensity.current) { LocalWindowInfo.current.containerSize.height.toDp() }, width = width)
+
+/** The card of the chart while its first load runs: iOS shows a spinner here. */
+@Composable
+private fun ChartCardSkeleton(modifier: Modifier) = HLCard(localizedString("Trend"), modifier) {
+    Column(verticalArrangement = Arrangement.spacedBy(HLSpace.sm)) {
+        BoxWithConstraints { HLSkeleton(height = chartHeight(maxWidth)) }
+        Text(" ", HLTextRole.note, Modifier.clearAndSetSemantics {})
     }
 }
 
@@ -350,7 +369,7 @@ private fun CardLine(text: String, identifier: String) = Text(text, HLTextRole.n
 /** "It is working", over the dimmed chart. */
 @Composable
 private fun ReloadAffordance() =
-    Box(Modifier.clearAndSetSemantics {}.hlGlassEffect(fallback = HLSurface.secondary).padding(HLSpace.md)) { ProgressView() }
+    Box(Modifier.clearAndSetSemantics { testTag = "chart.card.loading" }.hlGlassEffect(fallback = HLSurface.secondary).padding(HLSpace.md)) { ProgressView() }
 
 /**
  * The chart itself, the same in the card and on the whole screen: what
@@ -483,6 +502,6 @@ private fun entry(symbol: String, tint: Color, title: String) {
 }
 
 // omitted: ChartDescriptor, makeChartDescriptor, updateChartDescriptor: a wrapper UIKit asks for; the chart speaks the descriptor itself
-// omitted: zoomNamespace, zoomSourceID: the whole screen is a window of its own here, nothing can grow from the card into it
+// inlined: zoomNamespace, zoomSourceID: HLZoomTransitionRule.chart
 // inlined: hlMeasurePlotSpan: HLChart hands its proxy to what lies over it
 // inlined: HLReadingHero: HeroCard

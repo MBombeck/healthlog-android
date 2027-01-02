@@ -32,7 +32,7 @@
 123 74 156 20	role=staticText label=Kacheln und Karten heading=True
 16 62 44 44	id=BackButton role=button label=Back actionable=True
 16 136 370 15	text=Kachelkopf lines=1
-53 178 100 11	text=Herzfrequenzvariabilität lines=1
+53 178 100 11	text=Herzfrequenzvariabilität lines=1 cut=True
 32 200 58 24	text=48 ms lines=1
 243 178 103 14	text=Schritte lines=1
 225 202 49 24	text=8.412 lines=1
@@ -57,58 +57,58 @@
 # germanLargestFont
 0 0 402 874	id=blocks.ready role=other
 16 136 370 30	role=staticText label=Kachelkopf heading=True
-60 190 81 123	role=staticText label=Herzfrequenzvariabilität
-32 321 96 41	role=staticText label=48 ms
-32 370 145 36	role=other label=Sparkline value=6 Werte, steigend von 41 auf 48
+60 190 81 155	role=staticText label=Herzfrequenzvariabilität
+32 353 96 41	role=staticText label=48 ms
+32 401 145 36	role=other label=Sparkline value=6 Werte, steigend von 41 auf 48
 248 190 86 28	role=staticText label=Schritte
 225 226 81 41	role=staticText label=8.412
 225 275 145 36	role=other label=Sparkline value=1 Werte, steigend von 8.412 auf 8.412
-16 439 370 93	id=emptyValues.line role=staticText label=Ohne aktuelle Werte: Körperfett, VO₂max, Knochenmasse, Atemfrequenz und Größe
-16 544 370 44	id=emptyValues.log role=button label=Erfassen actionable=True
-16 612 370 30	role=staticText label=Karte der Startseite heading=True
-32 665 338 35	role=staticText label=Heute zu tun heading=True
-32 712 164 32	role=staticText label=Ramipril 5 mg
-32 746 173 30	role=staticText label=Fällig seit 08:00
-32 780 165 58	id=hl.compactAction.secondary role=button label=Später, Ramipril 5 mg actionable=True
-205 780 165 58	id=hl.compactAction.primary role=button label=Nehmen, Ramipril 5 mg actionable=True
-32 850 116 32	role=staticText label=Blutdruck
-32 884 209 30	role=staticText label=Zuletzt vor 3 Tagen
-205 918 165 58	id=hl.compactAction.primary role=button label=Messen, Blutdruck actionable=True
-16 1015 370 30	role=staticText label=Drei gleiche Aktionen heading=True
-32 1069 338 44	role=button label=+250 ml actionable=True
-32 1121 338 44	role=button label=+500 ml actionable=True
-32 1173 338 44	role=button label=+750 ml actionable=True
-16 1257 370 30	role=staticText label=Sync-Platz neben dem Bild heading=True
-32 1311 44 44	id=sync.indicator role=button label=Aktualisiert actionable=True
-84 1311 44 44	id=sync.attention role=button label=2 Einträge konnten nicht übertragen werden. actionable=True
-136 1311 44 44	id=sync.attention role=button label=Die letzte Aktualisierung hat nicht geklappt. actionable=True
-188 1311 44 44	id=sync.attention role=button label=1 Eintrag wartet auf Verbindung. actionable=True
-240 1311 44 44	id=sync.attention role=button label=Seit mehr als einem Tag kam nichts Neues an. actionable=True
-16 1387 238 29	id=blocks.end role=staticText label=Ende der Bausteinseite
+16 471 370 93	id=emptyValues.line role=staticText label=Ohne aktuelle Werte: Körperfett, VO₂max, Knochenmasse, Atemfrequenz und Größe
+16 576 370 44	id=emptyValues.log role=button label=Erfassen actionable=True
+16 644 370 30	role=staticText label=Karte der Startseite heading=True
+32 697 338 35	role=staticText label=Heute zu tun heading=True
+32 744 164 32	role=staticText label=Ramipril 5 mg
+32 778 173 30	role=staticText label=Fällig seit 08:00
+32 812 165 58	id=hl.compactAction.secondary role=button label=Später, Ramipril 5 mg actionable=True
+205 812 165 58	id=hl.compactAction.primary role=button label=Nehmen, Ramipril 5 mg actionable=True
+32 882 116 32	role=staticText label=Blutdruck
+32 916 209 30	role=staticText label=Zuletzt vor 3 Tagen
+205 950 165 58	id=hl.compactAction.primary role=button label=Messen, Blutdruck actionable=True
+16 1047 370 30	role=staticText label=Drei gleiche Aktionen heading=True
+32 1101 338 44	role=button label=+250 ml actionable=True
+32 1153 338 44	role=button label=+500 ml actionable=True
+32 1205 338 44	role=button label=+750 ml actionable=True
+16 1289 370 30	role=staticText label=Sync-Platz neben dem Bild heading=True
+32 1343 44 44	id=sync.indicator role=button label=Aktualisiert actionable=True
+84 1343 44 44	id=sync.attention role=button label=2 Einträge konnten nicht übertragen werden. actionable=True
+136 1343 44 44	id=sync.attention role=button label=Die letzte Aktualisierung hat nicht geklappt. actionable=True
+188 1343 44 44	id=sync.attention role=button label=1 Eintrag wartet auf Verbindung. actionable=True
+240 1343 44 44	id=sync.attention role=button label=Seit mehr als einem Tag kam nichts Neues an. actionable=True
+16 1419 238 29	id=blocks.end role=staticText label=Ende der Bausteinseite
 101 71 200 27	role=staticText label=Kacheln und Karten heading=True
 16 62 44 44	id=BackButton role=button label=Zurück actionable=True
 16 136 370 30	text=Kachelkopf lines=1
-60 190 81 123	text=Herzfrequenzvariabilität lines=4
-32 321 96 41	text=48 ms lines=1
+60 190 81 155	text=Herzfrequenzvariabilität lines=5
+32 353 96 41	text=48 ms lines=1
 248 190 86 28	text=Schritte lines=1
 225 226 81 41	text=8.412 lines=1
-16 439 370 93	text=Ohne aktuelle Werte: Körperfett, VO₂max, Knochenmasse und 2 weitere lines=3
-16 550 108 32	text=Erfassen lines=1
-16 612 370 30	text=Karte der Startseite lines=1
-32 665 338 35	text=Heute zu tun lines=1
-32 712 164 32	text=Ramipril 5 mg lines=1
-32 746 173 30	text=Fällig seit 08:00 lines=1
-80 795 68 29	text=Später lines=1
-242 795 92 29	text=Nehmen lines=1
-32 850 116 32	text=Blutdruck lines=1
-32 884 209 30	text=Zuletzt vor 3 Tagen lines=1
-245 932 86 29	text=Messen lines=1
-16 1015 370 30	text=Drei gleiche Aktionen lines=1
-153 1075 97 32	text=+250 ml lines=1
-152 1127 99 32	text=+500 ml lines=1
-153 1179 96 32	text=+750 ml lines=1
-16 1257 370 30	text=Sync-Platz neben dem Bild lines=1
-16 1387 238 29	text=Ende der Bausteinseite lines=1
+16 471 370 93	text=Ohne aktuelle Werte: Körperfett, VO₂max, Knochenmasse und 2 weitere lines=3
+16 582 108 32	text=Erfassen lines=1
+16 644 370 30	text=Karte der Startseite lines=1
+32 697 338 35	text=Heute zu tun lines=1
+32 744 164 32	text=Ramipril 5 mg lines=1
+32 778 173 30	text=Fällig seit 08:00 lines=1
+80 827 68 29	text=Später lines=1
+242 827 92 29	text=Nehmen lines=1
+32 882 116 32	text=Blutdruck lines=1
+32 916 209 30	text=Zuletzt vor 3 Tagen lines=1
+245 964 86 29	text=Messen lines=1
+16 1047 370 30	text=Drei gleiche Aktionen lines=1
+153 1107 97 32	text=+250 ml lines=1
+152 1159 99 32	text=+500 ml lines=1
+153 1211 96 32	text=+750 ml lines=1
+16 1289 370 30	text=Sync-Platz neben dem Bild lines=1
+16 1419 238 29	text=Ende der Bausteinseite lines=1
 101 71 200 27	text=Kacheln und Karten lines=1
 # germanLight
 0 0 402 874	id=blocks.ready role=other
@@ -144,7 +144,7 @@
 123 74 156 20	role=staticText label=Kacheln und Karten heading=True
 16 62 44 44	id=BackButton role=button label=Zurück actionable=True
 16 136 370 15	text=Kachelkopf lines=1
-53 178 100 11	text=Herzfrequenzvariabilität lines=1
+53 178 100 11	text=Herzfrequenzvariabilität lines=1 cut=True
 32 200 58 24	text=48 ms lines=1
 243 178 103 14	text=Schritte lines=1
 225 202 49 24	text=8.412 lines=1
@@ -200,7 +200,7 @@
 123 74 156 20	role=staticText label=Kacheln und Karten heading=True
 16 62 44 44	id=BackButton role=button label=뒤로 actionable=True
 16 136 370 15	text=Kachelkopf lines=1
-53 178 100 11	text=Herzfrequenzvariabilität lines=1
+53 178 100 11	text=Herzfrequenzvariabilität lines=1 cut=True
 32 200 58 24	text=48 ms lines=1
 243 178 103 14	text=Schritte lines=1
 225 202 49 24	text=8.412 lines=1

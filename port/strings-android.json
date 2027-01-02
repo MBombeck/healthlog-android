@@ -603,6 +603,48 @@
     }
   },
   "corrected": {
+    "Connect a wearable to see your sleep debt": {
+      "why": "iOS still has the English text here",
+      "ru": {
+        "ios": "Connect a wearable to see your sleep debt",
+        "text": "Подключите носимое устройство, чтобы увидеть дефицит сна"
+      }
+    },
+    "Extracellular water": {
+      "why": "iOS still has the English text here",
+      "ru": {
+        "ios": "Extracellular water",
+        "text": "Внеклеточная вода"
+      }
+    },
+    "Intracellular water": {
+      "why": "iOS still has the English text here",
+      "ru": {
+        "ios": "Intracellular water",
+        "text": "Внутриклеточная вода"
+      }
+    },
+    "Moderate activity": {
+      "why": "iOS still has the English text here",
+      "ru": {
+        "ios": "Moderate activity",
+        "text": "Умеренная активность"
+      }
+    },
+    "Sleep debt": {
+      "why": "iOS still has the English text here",
+      "ru": {
+        "ios": "Sleep debt",
+        "text": "Дефицит сна"
+      }
+    },
+    "Vigorous activity": {
+      "why": "iOS still has the English text here",
+      "ru": {
+        "ios": "Vigorous activity",
+        "text": "Интенсивная активность"
+      }
+    },
     "chart.card.rawCapped %lld": {
       "why": "the noun does not follow the number",
       "ru": {
@@ -625,11 +667,109 @@
         "text": "Veranderd sinds je vorige labpanel"
       }
     },
+    "coach.noAssistant.title": {
+      "why": "iOS still has the English text here",
+      "ru": {
+        "ios": "No assistant set up",
+        "text": "Помощник не настроен"
+      }
+    },
     "documents.trash.truncated": {
       "why": "the noun does not follow the number",
       "ru": {
         "ios": "Показаны %lld последних удалённых документов, более старые не перечислены.",
         "text": "{Показан последний удалённый|Показаны последние удалённые|Показаны последние удалённые} %lld {документ|документа|документов}, более старые не перечислены."
+      }
+    },
+    "med.courses.edit.title": {
+      "why": "iOS still has the English text here",
+      "ru": {
+        "ios": "Edit course",
+        "text": "Изменить курс"
+      }
+    },
+    "med.lifecycle.start": {
+      "why": "iOS still has the English text here",
+      "ru": {
+        "ios": "Start a new course",
+        "text": "Начать новый курс"
+      }
+    },
+    "medications.appleHealth.scheduleHint": {
+      "why": "iOS still has the English text here",
+      "ru": {
+        "ios": "Apple Health doesn't share the schedule. Set it up once in HealthLog to track adherence.",
+        "text": "Apple Health не передаёт расписание. Настройте его один раз в HealthLog, чтобы видеть соблюдение приёма."
+      }
+    },
+    "medications.appleHealth.scheduleHint.setUp": {
+      "why": "iOS still has the English text here",
+      "ru": {
+        "ios": "Set up schedule",
+        "text": "Настроить расписание"
+      }
+    },
+    "medications.archived.open_a11y %@": {
+      "why": "iOS still has the English text here",
+      "ru": {
+        "ios": "Open %@",
+        "text": "Открыть %@"
+      }
+    },
+    "medications.course.changeDose": {
+      "why": "iOS still has the English text here",
+      "ru": {
+        "ios": "Change dose",
+        "text": "Изменить дозу"
+      }
+    },
+    "mentalHealth.card.fill": {
+      "why": "iOS still has the English text here",
+      "ru": {
+        "ios": "Fill in",
+        "text": "Заполнить"
+      }
+    },
+    "mentalHealth.card.history": {
+      "why": "iOS still has the English text here",
+      "ru": {
+        "ios": "History",
+        "text": "История"
+      }
+    },
+    "mentalHealth.card.lastTaken": {
+      "why": "iOS still has the English text here",
+      "ru": {
+        "ios": "Last filled in",
+        "text": "Последнее заполнение"
+      }
+    },
+    "sleep.hypnogram.timelineSource %@": {
+      "why": "iOS still has the English text here",
+      "ru": {
+        "ios": "Timeline from %@",
+        "text": "Данные о ходе сна: %@"
+      }
+    },
+    "symptoms.field.intensityFor %@": {
+      "why": "iOS still has the English text here",
+      "ru": {
+        "ios": "Intensity: %@",
+        "text": "Интенсивность: %@"
+      }
+    },
+    "symptoms.field.severalHint": {
+      "why": "iOS still has the English text here",
+      "ru": {
+        "ios": "Pick several if they came together.",
+        "text": "Выберите несколько, если они появились вместе."
+      }
+    },
+    "symptoms.save.partly %lld %lld": {
+      "why": "iOS still has the English text here",
+      "ru": {
+        "ios": "%1$lld of %2$lld saved, the rest is still picked.",
+        "text": "Сохранено: %1$lld из %2$lld, остальные ещё выбраны."
       }
     }
   },
@@ -687,6 +827,15 @@
       "nl": "Het batterijgebruik van HealthLog is beperkt. Herinneringen kunnen uitblijven.",
       "ru": "Расход батареи для HealthLog ограничен. Напоминания могут не прийти.",
       "zh-Hans": "HealthLog 的电池用量受到限制，提醒可能不会出现。"
+    },
+    "android.reminders.obstacle.criticalSilent": {
+      "en": "Critical medication alarms make no sound on this phone.",
+      "de": "Kritische Medikamentenalarme sind auf diesem Telefon stumm.",
+      "es": "Las alarmas críticas de medicación no suenan en este teléfono.",
+      "ko": "이 휴대폰에서는 중요 복용 알람 소리가 나지 않아요.",
+      "nl": "Kritieke medicatiealarmen maken geen geluid op deze telefoon.",
+      "ru": "Будильники для критически важных лекарств на этом телефоне не звучат.",
+      "zh-Hans": "关键药物闹钟在此手机上不会发出声音。"
     },
     "android.reminders.obstacle.onTime": {
       "en": "Reminders may come late or not at all.",
@@ -1264,6 +1413,123 @@
       "ru": "ДД/ММ/ГГГГ",
       "zh-Hans": "DD/MM/YYYY"
     },
+    "settings.account.managedProfiles": {
+      "en": "Managed profiles",
+      "de": "Betreute Profile",
+      "es": "Perfiles gestionados",
+      "ko": "돌보는 프로필",
+      "nl": "Beheerde profielen",
+      "ru": "Профили подопечных",
+      "zh-Hans": "你照护的资料"
+    },
+    "labs.unit.missing": {
+      "en": "Unit missing",
+      "de": "Einheit fehlt",
+      "es": "Falta la unidad",
+      "ko": "단위 누락",
+      "nl": "Eenheid ontbreekt",
+      "ru": "Нет единицы",
+      "zh-Hans": "缺少单位"
+    },
+    "labs.refusal.unitMoved": {
+      "en": "This marker has another unit by now. Check the value and save again.",
+      "de": "Dieser Marker hat inzwischen eine andere Einheit. Prüf den Wert und speichere noch einmal.",
+      "es": "Este marcador tiene ahora otra unidad. Comprueba el valor y vuelve a guardar.",
+      "ko": "이 지표의 단위가 바뀌었습니다. 값을 확인하고 다시 저장하세요.",
+      "nl": "Deze marker heeft intussen een andere eenheid. Controleer de waarde en sla opnieuw op.",
+      "ru": "У этого показателя теперь другая единица. Проверьте значение и сохраните ещё раз.",
+      "zh-Hans": "该指标的单位已更改。请检查数值后重新保存。"
+    },
+    "sync.unsent.sendAll": {
+      "en": "Send all again",
+      "de": "Alle erneut senden",
+      "es": "Volver a enviar todo",
+      "ko": "모두 다시 보내기",
+      "nl": "Alles opnieuw versturen",
+      "ru": "Отправить все снова",
+      "zh-Hans": "全部重新发送"
+    },
+    "sync.unsent.sendAnyway": {
+      "en": "Send anyway",
+      "de": "Trotzdem senden",
+      "es": "Enviar de todos modos",
+      "ko": "그래도 보내기",
+      "nl": "Toch versturen",
+      "ru": "Всё равно отправить",
+      "zh-Hans": "仍然发送"
+    },
+    "sync.unsent.timeTaken": {
+      "en": "There is already an entry for this time",
+      "de": "Für diesen Zeitpunkt gibt es schon einen Eintrag",
+      "es": "Ya hay una entrada para este momento",
+      "ko": "이 시각의 기록이 이미 있음",
+      "nl": "Er is al een item voor dit tijdstip",
+      "ru": "Для этого времени уже есть запись",
+      "zh-Hans": "该时间已有记录"
+    },
+    "sync.unsent.takenSince": {
+      "en": "Another intake was recorded since",
+      "de": "Seitdem wurde eine Einnahme eingetragen",
+      "es": "Desde entonces se registró otra toma",
+      "ko": "이후 다른 복용이 기록됨",
+      "nl": "Sindsdien is een inname vastgelegd",
+      "ru": "С тех пор записан другой приём",
+      "zh-Hans": "此后已记录过一次服药"
+    },
+    "sync.unsent.intakeChange": {
+      "en": "Correction",
+      "de": "Korrektur",
+      "es": "Corrección",
+      "ko": "수정",
+      "nl": "Correctie",
+      "ru": "Исправление",
+      "zh-Hans": "更正"
+    },
+    "sync.unsent.intakeRemoval": {
+      "en": "Removal",
+      "de": "Rücknahme",
+      "es": "Eliminación",
+      "ko": "취소",
+      "nl": "Verwijdering",
+      "ru": "Отмена",
+      "zh-Hans": "撤销"
+    },
+    "sync.unsent.removal": {
+      "en": "Deletion",
+      "de": "Löschung",
+      "es": "Eliminación",
+      "ko": "삭제",
+      "nl": "Verwijdering",
+      "ru": "Удаление",
+      "zh-Hans": "删除"
+    },
+    "sync.unsent.restored": {
+      "en": "Restored",
+      "de": "Wiederhergestellt",
+      "es": "Restaurado",
+      "ko": "복원",
+      "nl": "Hersteld",
+      "ru": "Восстановлено",
+      "zh-Hans": "已恢复"
+    },
+    "sync.unsent.discarded": {
+      "en": "Entry discarded",
+      "de": "Eintrag verworfen",
+      "es": "Entrada descartada",
+      "ko": "항목을 버렸습니다",
+      "nl": "Invoer verwijderd",
+      "ru": "Запись отклонена",
+      "zh-Hans": "已放弃条目"
+    },
+    "undo.medication.intake.changeDiscarded": {
+      "en": "Change discarded",
+      "de": "Änderung verworfen",
+      "es": "Cambio descartado",
+      "ko": "변경 내용을 버렸어요",
+      "nl": "Wijziging verwijderd",
+      "ru": "Изменение удалено",
+      "zh-Hans": "已放弃更改"
+    },
     "widget.dose.tap_again": {
       "en": "Tap again",
       "de": "Nochmal tippen",
@@ -1275,15 +1541,6 @@
     }
   },
   "leaving": {
-    "HealthLog can't read your Apple Health data. Tap to connect.": {
-      "en": "HealthLog can't read your data in Health Connect. Tap to connect.",
-      "de": "HealthLog kann deine Daten in Health Connect nicht abrufen. Tippe zum Verbinden.",
-      "es": "HealthLog no puede leer tus datos de Health Connect. Toca para conectar.",
-      "ko": "HealthLog가 Health Connect의 데이터를 읽을 수 없어요. 탭해서 연결해 주세요.",
-      "nl": "HealthLog kan je gegevens in Health Connect niet lezen. Tik om te verbinden.",
-      "ru": "HealthLog не может прочитать ваши данные в Health Connect. Коснитесь, чтобы подключить.",
-      "zh-Hans": "HealthLog 无法读取你在 Health Connect 中的数据。轻点以连接。"
-    },
     "Open settings": {
       "de": "Einstellungen öffnen",
       "en": "Open settings",
@@ -1301,15 +1558,6 @@
       "es": "Revocar",
       "ru": "Отозвать",
       "zh-Hans": "撤销"
-    },
-    "You declined Apple Health. Tap to allow it in iPhone Settings.": {
-      "en": "You declined Health Connect. Tap to allow it in Settings.",
-      "de": "Du hast Health Connect abgelehnt. Tippe, um es in den Einstellungen freizugeben.",
-      "es": "Rechazaste Health Connect. Toca para permitirlo en Ajustes.",
-      "ko": "Health Connect 접근을 거부했어요. 탭해서 설정에서 허용하세요.",
-      "nl": "Je hebt Health Connect geweigerd. Tik om het toe te staan in de instellingen.",
-      "ru": "Вы отклонили доступ к Health Connect. Коснитесь, чтобы разрешить его в настройках.",
-      "zh-Hans": "你拒绝了 Health Connect。轻点以在设置中允许。"
     },
     "Required": {
       "en": "Required",

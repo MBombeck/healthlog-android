@@ -23,6 +23,7 @@ import sys
 ACCEPTED = pathlib.Path(__file__).resolve().parent / "accepted"
 # These hold one moment of a movement, or test the capture itself.
 MOVING = re.compile(r"(motion|reduced|keyboard|example|harness|sheet-test|add-medication-test)")
+LOADING = re.compile(r"(^|\.)(loading|skeleton)(\.|$)")
 # A place may round differently on another machine.
 TOLERANCE = 1.5
 FRAME = ("x", "y", "width", "height")
@@ -46,6 +47,36 @@ def read_captures(root):
         screen = json.loads(path.read_text())
         found[path.parent.name][path.stem] = [line(e) for part in ("elements", "texts") for e in screen[part]]
     return found
+
+
+def squeezed(root):
+    """A text in four lines or more that has no room for two letters beside each other: something next to it took the width."""
+    problems = []
+    for path in sorted(pathlib.Path(root).glob("**/captures/*/*.json")):
+        if MOVING.match(path.parent.name):
+            continue
+        screen = json.loads(path.read_text())
+        for text in screen["texts"]:
+            width, lines = text["frame"]["width"], text.get("lines", 1)
+            if lines >= 4 and width < 2 * text.get("size", 0) * screen.get("fontScale", 1):
+                problems.append(f"{path.parent.name}/{path.stem}: '{text['text']}' is squeezed into {lines} lines of {width} dp")
+    return problems
+
+
+def loading(root):
+    """A page that still loads, by the mark or by the word of the English variant. Only a capture whose answer is held back on purpose may show one, and its name ends in "-loading"."""
+    problems = set()
+    for path in sorted(pathlib.Path(root).glob("**/captures/*/*.json")):
+        name = path.parent.name
+        # The gallery of the parts shows every state of a part and asks nobody for an answer.
+        if name.endswith("-loading") or name.startswith("blocks-") or MOVING.match(name):
+            continue
+        for element in json.loads(path.read_text())["elements"]:
+            mark, label = element.get("id") or "", element.get("label") or ""
+            is_spinner = element.get("role") == "progressIndicator" and not element.get("value")
+            if is_spinner or LOADING.search(mark) or path.stem.startswith("english") and label.startswith("Loading"):
+                problems.add(f"{name}: shows a page that still loads ({mark or label or "a spinner"}). Wait for the answer, or end its name in -loading if it is held back on purpose")
+    return sorted(problems)
 
 
 def written(variants):
@@ -83,7 +114,7 @@ def differences(before, now):
 
 
 def check(root, accepted=ACCEPTED, partly=False):
-    captures, problems = read_captures(root), []
+    captures, problems = read_captures(root), squeezed(root) + loading(root)
     files = {path.stem: parsed(path.read_text()) for path in accepted.glob("*.tsv")}
     for name in sorted(files.keys() - captures.keys()) if not partly else ():
         problems.append(f"{name}: accepted, but no longer captured; delete port/accepted/{name}.tsv")
@@ -124,5 +155,5 @@ if __name__ == "__main__":
     else:
         found = check(folder, partly="--partly" in sys.argv)
         print("\n".join(found))
-        print(f"{len(found)} capture(s) differ from the accepted ones. Look at the artifact, then: accepted.py accept DIR" if found else "every capture is as accepted")
+        print(f"{len(found)} capture(s) are not as accepted, squeeze a text or still load. Look at the artifact, then: accepted.py accept DIR" if found else "every capture is as accepted")
         sys.exit(bool(found))

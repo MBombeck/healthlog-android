@@ -24,7 +24,6 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.graphicsLayer
-import androidx.compose.ui.hapticfeedback.HapticFeedbackType
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.input.pointer.util.VelocityTracker
 import androidx.compose.ui.input.pointer.util.addPointerInputChange
@@ -141,7 +140,7 @@ fun HlSwipeActions(leading: HLSwipeAction?, trailing: HLSwipeAction?, isEnabled:
     }
     val isActive by remember { derivedStateOf { pull.isActive } }
     val toRight by remember { derivedStateOf { pull.offset >= 0 } }
-    OnChange(pull.isPastThreshold) { _, past -> if (past) haptics.performHapticFeedback(HapticFeedbackType.GestureThresholdActivate) }
+    OnChange(pull.isPastThreshold) { _, past -> if (past) haptics.performHapticFeedback(HLHaptic.threshold) }
     val spoken = Modifier.semantics {
         customActions = named.map { entry ->
             CustomAccessibilityAction(entry.title) {

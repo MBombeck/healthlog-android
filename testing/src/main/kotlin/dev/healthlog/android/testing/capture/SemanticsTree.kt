@@ -57,6 +57,8 @@ data class CapturedText(
     val text: String,
     val frame: Frame,
     val lines: Int,
+    /** A part of it is not shown: it ends in dots or runs out of its frame. */
+    @EncodeDefault(EncodeDefault.Mode.NEVER) val cut: Boolean = false,
     @EncodeDefault(EncodeDefault.Mode.NEVER) val size: Double? = null,
     @EncodeDefault(EncodeDefault.Mode.NEVER) val weight: Int? = null,
     @EncodeDefault(EncodeDefault.Mode.NEVER) val color: String? = null,
@@ -71,7 +73,7 @@ fun elements(roots: List<SemanticsNode>, density: Float): List<CapturedElement> 
     .filter { it.layoutInfo.isPlaced }
     .filterNot { it[SemanticsProperties.HideFromAccessibility] != null }
     .map { element(it, density) }
-    .filter { it.id != null || it.label != null || it.value != null || it.actionable }
+    .filter { it.id != null || it.label != null || it.value != null || it.actionable || it.role == "progressIndicator" }
 
 /** Texts below unmerged [roots]. A form that was measured and left out, see `ViewThatFits`, stands nowhere. */
 fun texts(roots: List<SemanticsNode>, density: Float): List<CapturedText> = roots.flatMap { it.subtree() }.filter { it.layoutInfo.isPlaced }.mapNotNull { node ->
@@ -81,6 +83,7 @@ fun texts(roots: List<SemanticsNode>, density: Float): List<CapturedText> = root
         val style = layouts.firstOrNull()?.layoutInput?.style
         CapturedText(
             words, node.frame(density), layouts.sumOf { it.lineCount },
+            cut = layouts.any { it.hasVisualOverflow || (0 until it.lineCount).any(it::isLineEllipsized) },
             size = style?.fontSize?.takeIf { it.isSp }?.value?.toDouble(),
             weight = style?.fontWeight?.weight,
             color = style?.color?.takeIf { it.isSpecified }?.let { "%08X".format(it.toArgb()) },

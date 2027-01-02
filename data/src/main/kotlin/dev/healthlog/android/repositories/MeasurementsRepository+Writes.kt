@@ -1,5 +1,8 @@
 package dev.healthlog.android.repositories
 
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableIntStateOf
+import androidx.compose.runtime.setValue
 import dev.healthlog.android.cache.CacheKey
 import dev.healthlog.android.cache.MeasurementRecentLimits
 import dev.healthlog.android.cache.MeasurementSeriesWindows
@@ -164,19 +167,28 @@ suspend fun MeasurementsRepository.deleteByExternalIDs(ids: List<String>) {
     swr?.dropEntries(ids, from = keysOfAllKinds(), idField = "externalUUID")
 }
 
+/** Moves with every reading that was written, changed or deleted here. A page that stays on the screen reads again. */
+object ReadingChanges {
+    var count by mutableIntStateOf(0)
+        internal set
+}
+
 /** Everything that shows a reading of this kind: every list, every window, the start page and whether there are any at all. */
 internal suspend fun MeasurementsRepository.invalidateAfterWrite(kind: MetricKind) {
     swr?.invalidate(commonKeys() + MeasurementSeriesWindows.keys(kind) + MeasurementRecentLimits.kindScopedKeys(`for` = kind))
+    ReadingChanges.count += 1
 }
 
 /** For a write that names only ids. */
 internal suspend fun MeasurementsRepository.invalidateAfterWriteAllKinds() {
     swr?.invalidate(keysOfAllKinds())
+    ReadingChanges.count += 1
 }
 
 /** Out of every stored list and chart. The figures counted from them are old. */
 internal suspend fun MeasurementsRepository.forgetDeleted(ids: List<String>) {
     swr?.dropEntries(ids, from = keysOfAllKinds())
+    ReadingChanges.count += 1
 }
 
 private fun MeasurementsRepository.keysOfAllKinds(): List<CacheKey> =

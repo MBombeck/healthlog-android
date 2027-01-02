@@ -99,6 +99,9 @@ class LocalRemindersTest {
     /** The rule of the medication. "Every third day" is one the app cannot read. */
     @Volatile
     private var rule = "FREQ=DAILY"
+
+    /** A second plan beside it, with a comma in front. */
+    private var beside = ""
     /** Holds the answers about other days. */
     @Volatile
     private var windowGate: CountDownLatch? = null
@@ -197,7 +200,7 @@ class LocalRemindersTest {
             listRefusal
         } else {
             listGate?.await(5, TimeUnit.SECONDS)
-            Answer.data("""[{"id":"med-1","name":"Lisinopril","dose":"10 mg","active":true,"schedules":[{"windowStart":"08:00","windowEnd":"09:00","timesOfDay":["08:00"],"rrule":"$rule"}]}]""")
+            Answer.data("""[{"id":"med-1","name":"Lisinopril","dose":"10 mg","active":true,"schedules":[{"windowStart":"08:00","windowEnd":"09:00","timesOfDay":["08:00"],"rrule":"$rule"}$beside]}]""")
         }
         "/api/medications/intake" -> if (request.method == "POST") {
             Answer.data("""{"id":"intake-1","medicationId":"med-1","scheduledFor":"${iso8601(eight)}","takenAt":"${iso8601(eight)}","status":"taken"}""")
@@ -521,6 +524,15 @@ class LocalRemindersTest {
         container.refreshForReminders()
         assertEquals("a new rule", asked + 1, windows.size)
         assertEquals(phone.last?.medications?.single()?.schedule, phone.last?.named?.single()?.schedule)
+    }
+
+    /** Which plan the last dose was of only the server knows. */
+    @Test
+    fun `it names those of a plan counted from the last dose beside another one`() = onMain {
+        ResolvedSlotsRoute.record(listOf(ResolvedSlotsRoute.featureKey), defaults)
+        beside = """,{"windowStart":"20:00","timesOfDay":["20:00"],"rollingIntervalDays":3}"""
+        container().refreshForReminders()
+        assertEquals(listOf(lastNight), checkNotNull(phone.last).named.single().slots)
     }
 
     @Test

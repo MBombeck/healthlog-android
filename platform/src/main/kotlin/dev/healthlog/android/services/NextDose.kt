@@ -10,6 +10,8 @@ class NextDose internal constructor(
     private val words: NotificationContentPrivacy.Text,
     /** It rang and waits for an answer. Before that there is nothing to take. */
     val isDue: Boolean,
+    /** The server was last heard then, and not since: what it says may have changed. */
+    val asOf: Instant?,
     private val notification: DoseNotification,
 ) {
     val name: String get() = words.title

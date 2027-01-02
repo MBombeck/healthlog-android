@@ -664,7 +664,6 @@
     <string name="t_healthlog_2e40">HealthLog</string>
     <string name="t_healthlog_can_add_findings_and_a_coach_p_c37f">HealthLog는 분석 결과와 코치를 제공할 수 있어요. 방식을 선택해 주세요: 제공업체를 통해 온라인으로, 내 키로, 또는 사용하지 않기. 설정에서 언제든지 바꿀 수 있어요.</string>
     <string name="t_healthlog_can_remind_you_of_your_medicat_3c1e">HealthLog가 약 복용을 알려 드릴 수 있어요. 설정에서 언제든지 바꿀 수 있어요.</string>
-    <string name="t_healthlog_can_t_read_your_apple_health_d_1069">HealthLog가 Health Connect의 데이터를 읽을 수 없어요. 탭해서 연결해 주세요.</string>
     <string name="t_healthlog_reads_values_from_apple_health_8a2e">HealthLog는 Health Connect에서 값을 읽어요. 데이터 유형별로 직접 관리할 수 있어요.</string>
     <string name="t_healthlog_sends_excerpts_of_your_health_8e0a">HealthLog는 개인 인사이트를 만들기 위해 건강 데이터 일부(최근 측정값, 약, 수면, 기분)를 내가 입력한 API 키로 %1$s에 직접 보내요.</string>
     <string name="t_healthlog_sends_excerpts_of_your_health_098f">HealthLog는 개인 인사이트를 만들기 위해 건강 데이터 일부(최근 측정값, 약, 수면, 기분)를 %1$s에 보내요.</string>
@@ -1654,7 +1653,6 @@
     <string name="t_yoga_b49d">요가</string>
     <string name="t_you_can_disable_transmission_at_any_time_f48e">설정 &gt; 어시스턴트에서 언제든 전송을 끌 수 있어요.</string>
     <string name="t_you_can_remove_your_key_at_any_time_in_s_e1a4">설정 &gt; 어시스턴트에서 언제든 키를 삭제할 수 있어요.</string>
-    <string name="t_you_declined_apple_health_tap_to_allow_i_c1d0">Health Connect 접근을 거부했어요. 탭해서 설정에서 허용하세요.</string>
     <string name="t_you_have_no_doses_scheduled_for_today_60e4">오늘 예정된 복용이 없어요.</string>
     <string name="t_you_have_turned_off_these_notifications_cf6c">이 알림을 꺼 두었어요</string>
     <string name="t_you_need_to_be_signed_in_if_you_re_signe_1b3c">로그인되어 있어야 해요. 로그아웃 상태면 Siri가 먼저 HealthLog를 열어 달라고 요청해요.</string>
@@ -1874,6 +1872,7 @@
     <string name="android_reminders_log_shownlocked">첫 잠금 해제 전 알림 표시됨</string>
     <string name="android_reminders_log_title">알림 기록</string>
     <string name="android_reminders_obstacle_battery">HealthLog의 배터리 사용이 제한되어 있어요. 알림이 오지 않을 수 있어요.</string>
+    <string name="android_reminders_obstacle_criticalsilent">이 휴대폰에서는 중요 복용 알람 소리가 나지 않아요.</string>
     <string name="android_reminders_obstacle_doses">시스템 설정에서 복용 알림이 꺼져 있어요.</string>
     <string name="android_reminders_obstacle_notifications">알림이 꺼져 있어요. 복용 알림이 표시되지 않아요.</string>
     <string name="android_reminders_obstacle_ontime">알림이 늦거나 오지 않을 수 있어요.</string>
@@ -4301,6 +4300,7 @@
     <string name="labs_refusal_unit_unknownanalyte">HealthLog는 이 검사 항목을 다른 단위로 변환할 수 없어요. 검사 항목의 단위로 값을 입력해 주세요.</string>
     <string name="labs_refusal_unit_unknownunit">HealthLog가 이 단위를 알지 못해요. 철자를 확인하거나 검사 항목의 단위로 값을 입력해 주세요.</string>
     <string name="labs_refusal_unitlocked">이 지표에는 이미 기록된 값이 있어서 단위를 바꿀 수 없어요. 저장된 값이 변환되지 않은 채 새 단위로 표시되기 때문이에요.</string>
+    <string name="labs_refusal_unitmoved">이 지표의 단위가 바뀌었습니다. 값을 확인하고 다시 저장하세요.</string>
     <string name="labs_refusal_unitunset">이 지표에는 단위 없이 저장된 값이 있어요. 먼저 지표의 단위를 설정한 다음 값을 다시 저장하세요.</string>
     <string name="labs_row_a11y">%1$s, %2$s, %3$s</string>
     <string name="labs_save_failed">저장하지 못했어요. 다시 시도해 주세요.</string>
@@ -4347,6 +4347,7 @@
     <string name="labs_specimen_saliva">타액</string>
     <string name="labs_specimen_stool">대변</string>
     <string name="labs_specimen_urine">소변</string>
+    <string name="labs_unit_missing">단위 누락</string>
     <string name="labs_unit_none">단위 없음</string>
     <string name="labs_unit_nonehint">INR이나 콜레스테롤/HDL 같은 비율 또는 지수에 사용해요.</string>
     <string name="labs_unit_placeholder">예: mg/L</string>
@@ -6523,6 +6524,7 @@
     <string name="settings_about_support_copied">복사했어요. 지원 요청에 붙여 넣으세요.</string>
     <string name="settings_about_support_copy">지원 정보 복사</string>
     <string name="settings_about_support_footer">지원 요청을 위해 앱 및 Android 버전, 서버 버전, 최근 오류의 ID를 복사해요. 이름, 이메일, 서버 주소, 건강 수치는 포함되지 않아요.</string>
+    <string name="settings_account_managedprofiles">돌보는 프로필</string>
     <string name="settings_account_resetdata_rowsubtitle">계정과 로그인은 유지돼요</string>
     <string name="settings_advanced_biometriclock_description">앱을 열거나 다시 돌아올 때마다 지문, 얼굴 또는 휴대전화 암호가 필요해요.</string>
     <string name="settings_ai_reasoning_error">생각 깊이를 변경하지 못했어요. 다시 시도해 주세요.</string>
@@ -7547,6 +7549,15 @@
     <string name="sync_status_syncing">업데이트 중…</string>
     <string name="t_sync_status_syncingcount_caf7">업데이트 중… %1$s개 남음</string>
     <string name="sync_status_transmitted">데이터 전송 완료 ✓</string>
+    <string name="sync_unsent_discarded">항목을 버렸습니다</string>
+    <string name="sync_unsent_intakechange">수정</string>
+    <string name="sync_unsent_intakeremoval">취소</string>
+    <string name="sync_unsent_removal">삭제</string>
+    <string name="sync_unsent_restored">복원</string>
+    <string name="sync_unsent_sendall">모두 다시 보내기</string>
+    <string name="sync_unsent_sendanyway">그래도 보내기</string>
+    <string name="sync_unsent_takensince">이후 다른 복용이 기록됨</string>
+    <string name="sync_unsent_timetaken">이 시각의 기록이 이미 있음</string>
     <string name="targets_edit_resetbody">범위가 기본값으로 돌아가요. 직접 설정한 값은 다른 곳에 저장되지 않아 되돌릴 수 없어요.</string>
     <string name="targets_edit_resetbodybp">수축기와 이완기 범위가 모두 기본값으로 돌아가요. 직접 설정한 값은 다른 곳에 저장되지 않아 되돌릴 수 없어요.</string>
     <string name="targets_edit_resetconfirm">목표 되돌리기</string>
@@ -7722,6 +7733,7 @@
     <string name="undo_action_undo">실행 취소</string>
     <string name="undo_measurement_removed">측정값을 삭제했어요</string>
     <string name="undo_medication_archived">약을 보관했어요</string>
+    <string name="undo_medication_intake_changediscarded">변경 내용을 버렸어요</string>
     <string name="undo_medication_intake_deleted">복용 기록을 삭제했어요</string>
     <string name="undo_medication_skipped">건너뜀</string>
     <string name="undo_medication_taken">복용함으로 표시했어요</string>

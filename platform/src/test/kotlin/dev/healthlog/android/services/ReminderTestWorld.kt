@@ -29,6 +29,7 @@ import java.io.File
 import java.time.Instant
 import java.time.LocalDateTime
 import java.time.ZoneId
+import kotlin.time.Duration.Companion.milliseconds
 import kotlinx.coroutines.runBlocking
 import org.junit.rules.ExternalResource
 import org.junit.rules.TemporaryFolder
@@ -59,6 +60,29 @@ class ReminderTestWorld(private val zone: ZoneId = ZoneId.of("Europe/Berlin")) :
     @Volatile
     var sends = 0
 
+    /** Whether the system plays the sound of an alarm, asked again and again. */
+    var systemRings: () -> Boolean = { true }
+
+    var wantedSilence: CriticalSilence? = null
+
+    /** How often the app had to ring itself. */
+    var ownRings = 0
+    var whileItRings: () -> Unit = {}
+
+    private val sound = object : AlarmSound {
+        override fun wantedSilence() = wantedSilence
+
+        override fun isRinging() = systemRings()
+
+        override suspend fun ring(goesOn: () -> Boolean) {
+            if (!goesOn()) return
+            ownRings += 1
+            whileItRings()
+            stoppedByAnswer = !goesOn()
+        }
+    }
+    var stoppedByAnswer = false
+
     /** A new one each time, as after the end of the process: everything it knows lies in the files. */
     fun process() = DoseReminders(
         context = context,
@@ -75,6 +99,8 @@ class ReminderTestWorld(private val zone: ZoneId = ZoneId.of("Europe/Berlin")) :
                 sends += 1
             }
         },
+        sound = sound,
+        patience = 20.milliseconds,
         isUnlocked = { isUnlocked },
     )
 

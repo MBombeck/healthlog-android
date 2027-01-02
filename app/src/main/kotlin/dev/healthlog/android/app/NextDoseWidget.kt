@@ -16,6 +16,7 @@ import dev.healthlog.android.services.NextDose
 import dev.healthlog.android.util.HLClock
 import dev.healthlog.android.util.UserDefaults
 import dev.healthlog.android.util.localized
+import java.time.Instant
 import java.time.format.TextStyle
 import java.util.UUID
 import kotlin.time.Duration.Companion.seconds
@@ -70,7 +71,7 @@ class NextDoseWidget : AppWidgetProvider() {
         }
 
         internal fun views(context: Context, dose: NextDose?, asked: String? = null) = RemoteViews(context.packageName, R.layout.widget_next_dose).apply {
-            setTextViewText(R.id.widget_title, localized("android.reminders.log.next"))
+            setTextViewText(R.id.widget_title, dose?.asOf?.let { localized("med.doseState.asOf %@", moment(it)) } ?: localized("android.reminders.log.next"))
             setTextViewText(R.id.widget_name, dose?.name ?: localized("med.card.schedule.value.unset"))
             setTextViewText(R.id.widget_when, dose?.let(::line).orEmpty())
             setViewVisibility(R.id.widget_when, if (dose == null) View.GONE else View.VISIBLE)
@@ -78,7 +79,7 @@ class NextDoseWidget : AppWidgetProvider() {
             val isDue = dose?.isDue == true
             setViewVisibility(R.id.widget_take, if (isDue) View.VISIBLE else View.GONE)
             // With a large font the heading makes room: whoever takes a dose here has to see which one.
-            setViewVisibility(R.id.widget_title, if (isDue && context.resources.configuration.fontScale > largeFont) View.GONE else View.VISIBLE)
+            setViewVisibility(R.id.widget_title, if (isDue && dose?.asOf == null && context.resources.configuration.fontScale > largeFont) View.GONE else View.VISIBLE)
             if (dose == null || !isDue) return@apply
             // One touch on a home screen happens by itself, so it takes two to record a dose.
             val isAsked = asked == dose.key
@@ -87,10 +88,12 @@ class NextDoseWidget : AppWidgetProvider() {
         }
 
         /** Always with its day: nothing draws the widget anew at midnight, and "08:00" alone would be another day by then. */
-        private fun line(dose: NextDose): String {
+        private fun line(dose: NextDose): String = listOf(moment(dose.at), dose.dose).filter { it.isNotEmpty() }.joinToString(", ")
+
+        private fun moment(at: Instant): String {
             val format = HLTimeFormat.current(UserDefaults.standard)
-            val day = dose.at.atZone(HLClock.deviceZone()).dayOfWeek.getDisplayName(TextStyle.SHORT, format.formattingLocale)
-            return listOf("$day ${format.formatTime(dose.at, HLClock.deviceZone())}", dose.dose).filter { it.isNotEmpty() }.joinToString(", ")
+            val day = at.atZone(HLClock.deviceZone()).dayOfWeek.getDisplayName(TextStyle.SHORT, format.formattingLocale)
+            return "$day ${format.formatTime(at, HLClock.deviceZone())}"
         }
 
         private fun ask(context: Context, dose: NextDose): PendingIntent = PendingIntent.getBroadcast(

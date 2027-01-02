@@ -105,7 +105,7 @@
 32 560 338 64	text=Ein FHIR-R4-Bündel für die Praxissoftware. lines=2
 32 673 243 32	text=Erzeugen und teilen lines=1
 60 736 283 35	text=FHIR-Daten erzeugen lines=1
-32 789 338 29	text=healthlog-fhir-20261130-104100.fhir.json lines=1
+32 789 338 29	text=healthlog-fhir-20261130-104100.fhir.json lines=1 cut=True
 183 833 77 35	text=Teilen lines=1
 32 920 145 32	text=Aktive Links lines=1
 32 998 338 68	text=Kein medizinisches Hilfsmittel lines=2

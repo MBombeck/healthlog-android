@@ -339,7 +339,7 @@
     <string name="t_connect_a_wearable_to_see_your_recovery_a5c3">Подключите носимое устройство, чтобы увидеть балл восстановления</string>
     <string name="t_connect_a_wearable_to_see_your_resilienc_5d71">Подключите носимое устройство, чтобы увидеть устойчивость</string>
     <string name="t_connect_a_wearable_to_see_your_sleep_con_0324">Подключите носимое устройство, чтобы увидеть постоянство сна</string>
-    <string name="t_connect_a_wearable_to_see_your_sleep_deb_0f3d">Connect a wearable to see your sleep debt</string>
+    <string name="t_connect_a_wearable_to_see_your_sleep_deb_0f3d">Подключите носимое устройство, чтобы увидеть дефицит сна</string>
     <string name="t_connect_a_wearable_to_see_your_sleep_eff_3188">Подключите носимое устройство, чтобы увидеть эффективность сна</string>
     <string name="t_connect_a_wearable_to_see_your_sleep_nee_a174">Подключите носимое устройство, чтобы увидеть потребность во сне</string>
     <string name="t_connect_a_wearable_to_see_your_sleep_per_86ee">Подключите носимое устройство, чтобы увидеть качество сна</string>
@@ -581,7 +581,7 @@
     <string name="t_export_3664">Экспорт</string>
     <string name="t_external_ai_41e4">Внешний ИИ</string>
     <string name="t_external_assistants_can_connect_with_a_v_132d">Внешние ассистенты могут подключаться с действующим ключом доступа.</string>
-    <string name="t_extracellular_water_071b">Extracellular water</string>
+    <string name="t_extracellular_water_071b">Внеклеточная вода</string>
     <string name="t_fev1_d6f4">ОФВ1</string>
     <string name="t_face_id_touch_id_or_device_passcode_are_8ec3">На этом телефоне нет блокировки экрана. Включите её в настройках телефона или выйдите из аккаунта здесь.</string>
     <string name="t_falls_b82f">Падения</string>
@@ -664,7 +664,6 @@
     <string name="t_healthlog_2e40">HealthLog</string>
     <string name="t_healthlog_can_add_findings_and_a_coach_p_c37f">HealthLog может добавить выводы и коуча. Выберите как: онлайн у вашего провайдера с собственным ключом или никак. Это можно изменить в настройках в любое время.</string>
     <string name="t_healthlog_can_remind_you_of_your_medicat_3c1e">HealthLog может напоминать о лекарствах. Это можно изменить в настройках в любое время.</string>
-    <string name="t_healthlog_can_t_read_your_apple_health_d_1069">HealthLog не может прочитать ваши данные в Health Connect. Коснитесь, чтобы подключить.</string>
     <string name="t_healthlog_reads_values_from_apple_health_8a2e">HealthLog читает значения из Health Connect. Вы сами решаете по каждому типу данных.</string>
     <string name="t_healthlog_sends_excerpts_of_your_health_8e0a">HealthLog отправляет фрагменты ваших данных о здоровье (недавние измерения, лекарства, сон и настроение) напрямую в %1$s, используя указанный вами ключ API, чтобы создать персональную аналитику.</string>
     <string name="t_healthlog_sends_excerpts_of_your_health_098f">HealthLog отправляет фрагменты ваших данных о здоровье (недавние измерения, лекарства, сон и настроение) в %1$s, чтобы создать персональную аналитику.</string>
@@ -742,7 +741,7 @@
     <string name="t_insurer_id_ik_a909">Идентификатор страховщика (IK)</string>
     <string name="t_intake_rate_805b" formatted="false">Доля приёмов (%)</string>
     <string name="t_integrations_0905">Интеграции</string>
-    <string name="t_intracellular_water_51ed">Intracellular water</string>
+    <string name="t_intracellular_water_51ed">Внутриклеточная вода</string>
     <string name="t_irregular_rhythm_1d15">Нерегулярный ритм</string>
     <string name="t_irregular_rhythm_notification_7bb9">Уведомление о нерегулярном ритме</string>
     <string name="t_is_there_a_link_between_my_mood_and_my_b_cfc0">Есть ли связь между моим настроением и АД?</string>
@@ -893,7 +892,7 @@
     <string name="t_model_optional_default_de91">Модель (необязательно, по умолчанию %1$s)</string>
     <string name="t_model_is_preparing_095e">Модель готовится</string>
     <string name="t_moderate_5c42">Умеренная</string>
-    <string name="t_moderate_activity_036e">Moderate activity</string>
+    <string name="t_moderate_activity_036e">Умеренная активность</string>
     <string name="t_modules_76c8">Модули</string>
     <string name="t_month_310c">Месяц</string>
     <string name="t_mood_780f">Настроение</string>
@@ -1316,7 +1315,7 @@
     <string name="t_sleep_d466">Сон</string>
     <string name="t_sleep_condition_indicator_7e11">Sleep Condition Indicator (SCI)</string>
     <string name="t_sleep_consistency_b80b">Постоянство сна</string>
-    <string name="t_sleep_debt_519f">Sleep debt</string>
+    <string name="t_sleep_debt_519f">Дефицит сна</string>
     <string name="t_sleep_disturbances_7073">Прерывания сна</string>
     <string name="t_sleep_duration_e504">длительность сна</string>
     <string name="t_sleep_efficiency_9a32">Эффективность сна</string>
@@ -1550,7 +1549,7 @@
     <string name="t_very_bad_6d42">Очень плохое</string>
     <string name="t_very_good_06a2">Очень хорошее</string>
     <string name="t_very_steady_a4f0">Очень устойчиво</string>
-    <string name="t_vigorous_activity_f63b">Vigorous activity</string>
+    <string name="t_vigorous_activity_f63b">Интенсивная активность</string>
     <string name="t_visceral_a348">Висцеральный</string>
     <string name="t_visceral_fat_a330">Висцеральный жир</string>
     <string name="t_vitals_85ff">Показатели</string>
@@ -1654,7 +1653,6 @@
     <string name="t_yoga_b49d">Йога</string>
     <string name="t_you_can_disable_transmission_at_any_time_f48e">Передачу можно отключить в любой момент в Настройках &gt; Ассистент.</string>
     <string name="t_you_can_remove_your_key_at_any_time_in_s_e1a4">Ключ можно удалить в любой момент в Настройках &gt; Ассистент.</string>
-    <string name="t_you_declined_apple_health_tap_to_allow_i_c1d0">Вы отклонили доступ к Health Connect. Коснитесь, чтобы разрешить его в настройках.</string>
     <string name="t_you_have_no_doses_scheduled_for_today_60e4">На сегодня дозы не запланированы.</string>
     <string name="t_you_have_turned_off_these_notifications_cf6c">Вы отключили эти уведомления</string>
     <string name="t_you_need_to_be_signed_in_if_you_re_signe_1b3c">Нужно войти в аккаунт. Если вы вышли, Siri попросит сначала открыть HealthLog.</string>
@@ -1874,6 +1872,7 @@
     <string name="android_reminders_log_shownlocked">Напоминание показано до первой разблокировки</string>
     <string name="android_reminders_log_title">Журнал напоминаний</string>
     <string name="android_reminders_obstacle_battery">Расход батареи для HealthLog ограничен. Напоминания могут не прийти.</string>
+    <string name="android_reminders_obstacle_criticalsilent">Будильники для критически важных лекарств на этом телефоне не звучат.</string>
     <string name="android_reminders_obstacle_doses">Напоминания о лекарствах выключены в настройках системы.</string>
     <string name="android_reminders_obstacle_notifications">Уведомления выключены. Напоминания не появятся.</string>
     <string name="android_reminders_obstacle_ontime">Напоминания могут прийти с опозданием или не прийти вовсе.</string>
@@ -2126,7 +2125,7 @@
     <string name="coach_error_reasoningonly">Модель только рассуждала и так и не написала ответ. Попробуйте ещё раз или выберите другую модель в настройках ИИ.</string>
     <string name="coach_filtered_refusal">Этот ответ не показан, потому что он звучал как медицинский совет, а ассистент их не даёт. Ваш вопрос в порядке. Спросите, что показывают ваши значения, или обсудите это с врачом.</string>
     <string name="coach_guardrail_askexternal">Ask External AI instead</string>
-    <string name="coach_noassistant_title">No assistant set up</string>
+    <string name="coach_noassistant_title">Помощник не настроен</string>
     <string name="coach_onboarding_title">Познакомьтесь с тренером на устройстве</string>
     <string name="coach_proposal_accept">Принять</string>
     <string name="coach_proposal_dismiss">Закрыть</string>
@@ -4301,6 +4300,7 @@
     <string name="labs_refusal_unit_unknownanalyte">HealthLog не может пересчитать этот показатель в другую единицу. Введите значение в единице показателя.</string>
     <string name="labs_refusal_unit_unknownunit">HealthLog не знает эту единицу. Проверьте написание или введите значение в единице показателя.</string>
     <string name="labs_refusal_unitlocked">У этого показателя уже есть результаты, поэтому его единицу изменить нельзя. Сохранённые значения показывались бы в новой единице без пересчёта.</string>
+    <string name="labs_refusal_unitmoved">У этого показателя теперь другая единица. Проверьте значение и сохраните ещё раз.</string>
     <string name="labs_refusal_unitunset">У этого показателя есть значения, сохранённые без единицы. Сначала задайте единицу показателя, затем сохраните значение ещё раз.</string>
     <string name="labs_row_a11y">%1$s, %2$s, %3$s</string>
     <string name="labs_save_failed">Не удалось сохранить. Попробуйте ещё раз.</string>
@@ -4347,6 +4347,7 @@
     <string name="labs_specimen_saliva">слюна</string>
     <string name="labs_specimen_stool">кал</string>
     <string name="labs_specimen_urine">моча</string>
+    <string name="labs_unit_missing">Нет единицы</string>
     <string name="labs_unit_none">Без единицы</string>
     <string name="labs_unit_nonehint">Для коэффициента или индекса, например МНО или холестерин/ЛПВП.</string>
     <string name="labs_unit_placeholder">например, мг/л</string>
@@ -4730,7 +4731,7 @@
     <string name="med_courses_delete_action">Удалить курс</string>
     <string name="med_courses_delete_question">Удалить этот курс лечения? Записанные дозы останутся в истории.</string>
     <string name="med_courses_edit_footer">Дозы, записанные за это время, останутся в истории.</string>
-    <string name="med_courses_edit_title">Edit course</string>
+    <string name="med_courses_edit_title">Изменить курс</string>
     <string name="t_med_courses_endedat_c058">Завершён %1$s в %2$s</string>
     <string name="med_courses_error_currentopen">Завершите текущий курс, прежде чем добавлять следующий.</string>
     <string name="med_courses_error_generic">Не сохранилось. Попробуйте ещё раз.</string>
@@ -4908,7 +4909,7 @@
     <string name="med_lifecycle_paused_label">На паузе с</string>
     <string name="med_lifecycle_reactivate">Возобновить</string>
     <string name="med_lifecycle_section">Лечение</string>
-    <string name="med_lifecycle_start">Start a new course</string>
+    <string name="med_lifecycle_start">Начать новый курс</string>
     <plurals name="med_lowstock_push_body"><item quantity="one">%1$s хватит ещё примерно на %2$s день. Пора пополнить запас.</item><item quantity="few">%1$s хватит ещё примерно на %2$s дня. Пора пополнить запас.</item><item quantity="many">%1$s хватит ещё примерно на %2$s дней. Пора пополнить запас.</item><item quantity="other">%1$s хватит ещё примерно на %2$s дня. Пора пополнить запас.</item></plurals>
     <string name="med_lowstock_push_body_hidden">Запас одного из ваших лекарств подходит к концу. Пора пополнить.</string>
     <string name="med_lowstock_push_title">Запас заканчивается</string>
@@ -5081,9 +5082,9 @@
     <string name="medication_titration_plan_a11y_past">Завершено</string>
     <string name="medication_titration_plan_title">Титрация на данный момент</string>
     <string name="medications_applehealth_provenance">Из Apple Health</string>
-    <string name="medications_applehealth_schedulehint">Apple Health doesn\'t share the schedule. Set it up once in HealthLog to track adherence.</string>
-    <string name="medications_applehealth_schedulehint_setup">Set up schedule</string>
-    <string name="t_medications_archived_open_a11y_b04f">Open %1$s</string>
+    <string name="medications_applehealth_schedulehint">Apple Health не передаёт расписание. Настройте его один раз в HealthLog, чтобы видеть соблюдение приёма.</string>
+    <string name="medications_applehealth_schedulehint_setup">Настроить расписание</string>
+    <string name="t_medications_archived_open_a11y_b04f">Открыть %1$s</string>
     <string name="t_medications_archived_relative_c9bb">В архиве %1$s</string>
     <string name="medications_category_limitreached">У вас уже 20 своих категорий. Выберите одну из них.</string>
     <string name="medications_category_name_label">Название категории</string>
@@ -5150,7 +5151,7 @@
     <string name="medications_composition_loadfailed">Не удалось загрузить состав.</string>
     <string name="medications_composition_perunitnote">На таблетку или капсулу; каждый принятый приём добавляет это к дневным микронутриентам.</string>
     <string name="medications_composition_title">Состав</string>
-    <string name="medications_course_changedose">Change dose</string>
+    <string name="medications_course_changedose">Изменить дозу</string>
     <string name="medications_course_ended_badge">Завершено</string>
     <string name="t_medications_course_upcoming_badge_20cb">Начало %1$s</string>
     <string name="medications_deeplink_notfound_reason">Возможно, оно было архивировано или удалено.</string>
@@ -5234,9 +5235,9 @@
     <string name="mentalhealth_band_sci_belowthreshold">Возможный диапазон бессонницы</string>
     <string name="mentalhealth_band_who5_good">Хорошее благополучие</string>
     <string name="mentalhealth_band_who5_low">Пониженное благополучие</string>
-    <string name="mentalhealth_card_fill">Fill in</string>
-    <string name="mentalhealth_card_history">History</string>
-    <string name="mentalhealth_card_lasttaken">Last filled in</string>
+    <string name="mentalhealth_card_fill">Заполнить</string>
+    <string name="mentalhealth_card_history">История</string>
+    <string name="mentalhealth_card_lasttaken">Последнее заполнение</string>
     <string name="mentalhealth_chooseprompt">Выберите опросник</string>
     <string name="mentalhealth_considerprofessional">Ваш балл находится в диапазоне, где разговор со специалистом может помочь. Это мягкая рекомендация, а не диагноз.</string>
     <string name="mentalhealth_considerwellbeing">Сейчас ваше благополучие в более низком диапазоне. Может помочь разговор с тем, кому вы доверяете, или с врачом. Это мягкая подсказка, а не диагноз.</string>
@@ -6523,6 +6524,7 @@
     <string name="settings_about_support_copied">Скопировано. Вставьте в обращение в поддержку.</string>
     <string name="settings_about_support_copy">Копировать сведения для поддержки</string>
     <string name="settings_about_support_footer">Копирует версии приложения, Android и сервера и ID последних ошибок для обращения в поддержку. Без имени, почты, адреса сервера и показателей здоровья.</string>
+    <string name="settings_account_managedprofiles">Профили подопечных</string>
     <string name="settings_account_resetdata_rowsubtitle">Аккаунт и вход сохраняются</string>
     <string name="settings_advanced_biometriclock_description">Требует отпечаток пальца, лицо или код телефона при каждом открытии приложения и возврате в него.</string>
     <string name="settings_ai_reasoning_error">Не удалось изменить глубину размышлений. Попробуйте ещё раз.</string>
@@ -7268,7 +7270,7 @@
     <string name="sleep_hypnogram_nosegments">Нет подробностей о фазах за эту ночь.</string>
     <string name="sleep_hypnogram_section">Гипнограмма</string>
     <string name="sleep_hypnogram_summaryonly">Этот источник даёт только итоги по фазам, без распределения по времени ночи.</string>
-    <string name="t_sleep_hypnogram_timelinesource_e580">Timeline from %1$s</string>
+    <string name="t_sleep_hypnogram_timelinesource_e580">Данные о ходе сна: %1$s</string>
     <string name="sleep_hypnogram_title">Фазы сна</string>
     <string name="t_sleep_hypnogram_zone_540d">Время местное, %1$s</string>
     <string name="sleep_naps_section">Дневной сон</string>
@@ -7488,10 +7490,10 @@
     <string name="symptoms_field_episode">Во время заболевания</string>
     <string name="symptoms_field_episodenone">Не связано</string>
     <string name="symptoms_field_intensity">Интенсивность</string>
-    <string name="t_symptoms_field_intensityfor_1d31">Intensity: %1$s</string>
+    <string name="t_symptoms_field_intensityfor_1d31">Интенсивность: %1$s</string>
     <string name="symptoms_field_note">Заметка</string>
     <string name="symptoms_field_noteplaceholder">Что-то ещё?</string>
-    <string name="symptoms_field_severalhint">Pick several if they came together.</string>
+    <string name="symptoms_field_severalhint">Выберите несколько, если они появились вместе.</string>
     <string name="symptoms_field_symptom">Симптом</string>
     <string name="symptoms_field_when">Когда</string>
     <string name="symptoms_filter_empty">Нет подходящих симптомов.</string>
@@ -7521,7 +7523,7 @@
     <string name="symptoms_quick_none_message">Когда вы настроите симптомы, отмечать их здесь можно будет в одно касание.</string>
     <string name="symptoms_quick_none_title">Симптомов пока нет</string>
     <string name="t_symptoms_row_a11y_2ca9">%1$s, интенсивность %2$s из 10, %3$s</string>
-    <string name="t_symptoms_save_partly_922e">%1$s of %2$s saved, the rest is still picked.</string>
+    <string name="t_symptoms_save_partly_922e">Сохранено: %1$s из %2$s, остальные ещё выбраны.</string>
     <string name="symptoms_unreadablelabel">Нечитаемый симптом</string>
     <string name="sync_activity_a11y_done">Обновлено</string>
     <string name="sync_activity_a11y_openhint">Показывает время последнего обновления</string>
@@ -7547,6 +7549,15 @@
     <string name="sync_status_syncing">Обновление…</string>
     <string name="t_sync_status_syncingcount_caf7">Обновление… осталось %1$s</string>
     <string name="sync_status_transmitted">Данные переданы ✓</string>
+    <string name="sync_unsent_discarded">Запись отклонена</string>
+    <string name="sync_unsent_intakechange">Исправление</string>
+    <string name="sync_unsent_intakeremoval">Отмена</string>
+    <string name="sync_unsent_removal">Удаление</string>
+    <string name="sync_unsent_restored">Восстановлено</string>
+    <string name="sync_unsent_sendall">Отправить все снова</string>
+    <string name="sync_unsent_sendanyway">Всё равно отправить</string>
+    <string name="sync_unsent_takensince">С тех пор записан другой приём</string>
+    <string name="sync_unsent_timetaken">Для этого времени уже есть запись</string>
     <string name="targets_edit_resetbody">Диапазон вернётся к значению по умолчанию. Заданные вами значения больше нигде не хранятся, и вернуть их нельзя.</string>
     <string name="targets_edit_resetbodybp">И систолический, и диастолический диапазоны вернутся к значениям по умолчанию. Заданные вами значения больше нигде не хранятся, и вернуть их нельзя.</string>
     <string name="targets_edit_resetconfirm">Сбросить цель</string>
@@ -7722,6 +7733,7 @@
     <string name="undo_action_undo">Отменить</string>
     <string name="undo_measurement_removed">Измерение удалено</string>
     <string name="undo_medication_archived">Лекарство в архиве</string>
+    <string name="undo_medication_intake_changediscarded">Изменение удалено</string>
     <string name="undo_medication_intake_deleted">Приём удалён</string>
     <string name="undo_medication_skipped">Пропущено</string>
     <string name="undo_medication_taken">Отмечено как принятое</string>

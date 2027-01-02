@@ -102,6 +102,10 @@ class LocalRemindersTest {
 
     /** A second plan beside it, with a comma in front. */
     private var beside = ""
+
+    /** The rows of its history. */
+    private var planned = ""
+
     /** Holds the answers about other days. */
     @Volatile
     private var windowGate: CountDownLatch? = null
@@ -207,6 +211,7 @@ class LocalRemindersTest {
         } else {
             Answer.data("""[{"id":"intake-1","medicationId":"med-1","scheduledAt":"${iso8601(eight)}","status":"$status"}]""")
         }
+        "/api/medications/med-1/dose-history" -> Answer.data("""{"from":"${iso8601(eight)}","to":"${iso8601(eight)}","rows":[$planned]}""")
         "/api/medications/resolved-slots" -> {
             // What the server knew when it was asked.
             val slots = if (settledLastNight) """{"slotInstant":"${iso8601(lastNight)}","state":"taken"}""" else ""
@@ -531,8 +536,19 @@ class LocalRemindersTest {
     fun `it names those of a plan counted from the last dose beside another one`() = onMain {
         ResolvedSlotsRoute.record(listOf(ResolvedSlotsRoute.featureKey), defaults)
         beside = """,{"windowStart":"20:00","timesOfDay":["20:00"],"rollingIntervalDays":3}"""
+        val ahead = eight.plusSeconds(12 * 3600)
+        planned = """{"kind":"slot","at":"${iso8601(ahead)}","status":"upcoming"},{"kind":"slot","at":"${iso8601(eight)}","status":"taken_on_time","intake":{"id":"intake-1","scheduledFor":"${iso8601(eight)}","skipped":false}}"""
         container().refreshForReminders()
-        assertEquals(listOf(lastNight), checkNotNull(phone.last).named.single().slots)
+        assertEquals("the window has what is settled, the history the open one", listOf(lastNight, ahead), checkNotNull(phone.last).named.single().slots)
+    }
+
+    @Test
+    fun `a history it cannot read names nothing, so what was named before stays`() = onMain {
+        ResolvedSlotsRoute.record(listOf(ResolvedSlotsRoute.featureKey), defaults)
+        beside = """,{"windowStart":"20:00","timesOfDay":["20:00"],"rollingIntervalDays":3}"""
+        planned = "{"
+        container().refreshForReminders()
+        assertEquals(emptyList<Instant>(), checkNotNull(phone.last).named.single().slots)
     }
 
     @Test

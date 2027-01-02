@@ -376,6 +376,16 @@ class UnsentEntriesTests {
         assertEquals(listOf(OutboxHoldReason.TakenSince), entries().map { it.reason })
     }
 
+    /** The form takes the planned time as it stands, a tap never meets it. */
+    @Test
+    fun `a dose entered for its very time is a planned one`() = runBlocking {
+        history = filedAtTen
+        val id = setAside(OutboxKind.takeMedication, take("k-1", at = start, slot = start).stored(), note = unanswered, key = "k-1")
+        replay.resendUnsent(listOf(id))
+        assertEquals("not sent", 0, sentDoses().size)
+        assertEquals(listOf(OutboxHoldReason.TakenSince), entries().map { it.reason })
+    }
+
     @Test
     fun `the dose of another slot is no question while its own is open`() = runBlocking {
         history = slotRow("2026-12-22T08:00:00Z", "null") + "," + filedAtTen

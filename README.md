@@ -14,7 +14,7 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/MBombeck/healthlog-android/releases"><img src="https://img.shields.io/github/v/release/MBombeck/healthlog-android?include_prereleases&sort=semver&color=success&cacheSeconds=60" alt="Latest release" /></a>
+  <a href="https://github.com/MBombeck/healthlog-android/releases/latest"><img src="https://img.shields.io/github/v/release/MBombeck/healthlog-android?sort=semver&color=success&cacheSeconds=60" alt="Latest release" /></a>
   <img src="https://img.shields.io/badge/Android-9%2B-3DDC84?logo=android&logoColor=white" alt="Android 9 or later" />
   <img src="https://img.shields.io/badge/Kotlin-Jetpack%20Compose-7F52FF?logo=kotlin&logoColor=white" alt="Kotlin and Jetpack Compose" />
   <img src="https://img.shields.io/badge/Health%20Connect-35%20types-4285F4" alt="Health Connect sync for 35 data types" />
@@ -22,7 +22,7 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/MBombeck/healthlog-android/releases"><strong>Download the APK</strong></a> |
+  <a href="https://github.com/MBombeck/healthlog-android/releases/latest"><strong>Download the APK</strong></a> |
   <a href="https://healthlog.dev">Website</a> |
   <a href="https://demo.healthlog.dev">Live Demo</a> |
   <a href="https://docs.healthlog.dev">Documentation</a> |
@@ -66,8 +66,8 @@ HealthLog is a personal health record-keeping and wellness tool. It is not a med
 
 This is an early version. It has been tested on emulators with Android 9, 14 and 16, and nobody has reported from a real phone yet. Please do not rely on it as your only medication reminder for now.
 
-- **APK:** every version is on the [releases page](https://github.com/MBombeck/healthlog-android/releases), signed, with its SHA-256 beside it. The newest one is the one to install. [Obtainium](https://github.com/ImranR98/Obtainium) can follow this repository and tell you about new versions. Every version is signed with the certificate `f70d98e4a6ef4b675c560f9a5af18687286bb576725bc24641db1b3a6c28d89d` (SHA-256), so a newer one installs over an older one and keeps account and data.
-- **Google Play:** not yet. It will be linked here once anybody can join.
+- **APK:** the newest version is on the [releases page](https://github.com/MBombeck/healthlog-android/releases/latest), signed, with its SHA-256 beside it. [Obtainium](https://github.com/ImranR98/Obtainium) can follow this repository and install updates. Every version is signed with the certificate `f70d98e4a6ef4b675c560f9a5af18687286bb576725bc24641db1b3a6c28d89d` (SHA-256), so a newer one installs over an older one and keeps account and data.
+- **Google Play:** not yet. It will cost €1.99 there. The source and the APK here stay free.
 - **Build it yourself:** see [Building from source](#building-from-source).
 
 ### How to test
@@ -109,7 +109,7 @@ Known limits of this version:
 The iOS app and the web app can do a few things this app cannot do yet:
 
 - Push messages from your server. Reminders come from the phone itself, so a dose you took on another device is known here only after the next sync.
-- More widgets for the home screen. So far there is one, with the next reminder
+- More widgets for the home screen. So far there is one, with the next dose.
 - A demo without any server
 - Your own AI provider key, set up in the app
 - Reading a medication from a photo of its box

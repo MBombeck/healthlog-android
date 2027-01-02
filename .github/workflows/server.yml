@@ -151,13 +151,19 @@ jobs:
           for z in Europe/Berlin America/Los_Angeles Asia/Tokyo Pacific/Auckland; do
             h=$(TZ=$z date +%-H); if [ $h -ge 5 ] && [ $h -le 15 ]; then echo $z > zone; break; fi
           done
+          # For two plans where it is eleven: 00:30 is over and three hours ahead is still today.
+          if [ ${{ matrix.set }} = mixed ]; then
+            for z in Pacific/Pago_Pago Pacific/Honolulu America/Anchorage America/Los_Angeles America/Denver America/Chicago America/New_York America/Halifax America/Sao_Paulo America/Noronha Atlantic/Azores Europe/London Europe/Berlin Europe/Athens Europe/Istanbul Asia/Dubai Asia/Karachi Asia/Dhaka Asia/Bangkok Asia/Singapore Asia/Tokyo Australia/Brisbane Pacific/Noumea Pacific/Fiji Pacific/Auckland; do
+              if [ $(TZ=$z date +%-H) = 11 ]; then echo $z > zone; break; fi
+            done
+          fi
           export ZONE=$(cat zone); echo "zone $ZONE"
           bash tools/doses/server.sh && bash tools/doses/${{ matrix.set }}.sh
 
       - name: The app against it
         run: |
           status=0
-          ./gradlew :data:testDebugUnitTest --tests "*EarlyWebRealServerProbe*" --info > run.log 2>&1 || status=$?
+          ./gradlew :data:testDebugUnitTest --tests "*${{ matrix.set == 'mixed' && 'MixedPlans' || 'EarlyWeb' }}RealServerProbe*" --info > run.log 2>&1 || status=$?
           grep -E "PROBE|^e: |tests completed|^BUILD|went wrong" run.log | cut -c1-1500
           exit $status
 

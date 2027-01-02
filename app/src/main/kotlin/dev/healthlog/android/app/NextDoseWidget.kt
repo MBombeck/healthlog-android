@@ -79,7 +79,7 @@ class NextDoseWidget : AppWidgetProvider() {
             val isDue = dose?.isDue == true
             setViewVisibility(R.id.widget_take, if (isDue) View.VISIBLE else View.GONE)
             // With a large font the heading makes room: whoever takes a dose here has to see which one.
-            setViewVisibility(R.id.widget_title, if (isDue && dose?.asOf == null && context.resources.configuration.fontScale > largeFont) View.GONE else View.VISIBLE)
+            setViewVisibility(R.id.widget_title, if (isDue && dose.asOf == null && context.resources.configuration.fontScale > largeFont) View.GONE else View.VISIBLE)
             if (dose == null || !isDue) return@apply
             // One touch on a home screen happens by itself, so it takes two to record a dose.
             val isAsked = asked == dose.key

@@ -371,9 +371,9 @@ class DoseServer(
         if (saysMore) {
             val before = earlier.filter { it in from..to && at(it) == null }
                 .joinToString(",") { """{"at":"$it","timeOfDay":"${it.atZone(zone).toLocalTime()}",${missedAfter(it)}}""" }
-            return data("""{"from":"$from","to":"$to","hasExpectedSlots":true,"rows":[$rows],"earlierSlots":[$before]}""")
+            return data("""{"from":"$from","to":"$to","hasExpectedSlots":${(slots + earlier).isNotEmpty()},"rows":[$rows],"earlierSlots":[$before]}""")
         }
-        return data("""{"from":"$from","to":"$to","hasExpectedSlots":true,"rows":[$rows]}""")
+        return data("""{"from":"$from","to":"$to","hasExpectedSlots":${(slots + earlier).isNotEmpty()},"rows":[$rows]}""")
     }
 
     private fun missedAfter(slot: Instant) = "\"missedAfter\":\"${slot + counts}\""

@@ -63,6 +63,9 @@ suspend fun MedicationsStore.logIntakeFree(
         // The lists still show the slot as open.
         if (already != null) readTodayAfterRefusal()
         if (!err.shouldPersistToOutbox) return WriteOutcome.Failed(err)
+        // No answer brings a new list, and the card would go on offering the dose that waits.
+        foldResolvedDoseLedger()
+        onIntakesDidChange?.invoke()
         WriteOutcome.Queued
     }
 }
@@ -71,8 +74,9 @@ suspend fun MedicationsStore.logIntakeFree(
 suspend fun MedicationsStore.daySlots(medicationId: String, day: Instant): List<IntakeSlotAttribution.DaySlot>? {
     val calendar = Calendar(profileTimeZone)
     val (from, to) = IntakeSlotAttribution.window(day, calendar)
-    val ledger = tryOrNull { repo.doseHistory(medicationID = medicationId, from = from, to = to, withEarlierSlots = true) } ?: return null
-    val medication = medications.firstOrNull { it.id == medicationId } ?: return IntakeSlotAttribution.openDaySlots(ledger)
+    val read = tryOrNull { repo.doseHistory(medicationID = medicationId, from = from, to = to, withEarlierSlots = true) } ?: return null
+    val medication = medications.firstOrNull { it.id == medicationId } ?: return IntakeSlotAttribution.openDaySlots(read)
+    val ledger = withWaitingDoses(read, medication)
     val (start, now) = calendar.startOfDay(day) to HLClock.now()
     val slots = IntakeSlotAttribution.openDaySlots(ledger) { row ->
         if (row.at >= start) return@openDaySlots null

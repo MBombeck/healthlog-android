@@ -17,6 +17,7 @@ import dev.healthlog.android.repositories.historyPage
 import dev.healthlog.android.repositories.recordFromReminderReturningReceipt
 import dev.healthlog.android.repositories.remember
 import dev.healthlog.android.repositories.undo
+import dev.healthlog.android.repositories.waitingMark
 import dev.healthlog.android.services.AuthenticatedSessionLease
 import dev.healthlog.android.services.IdempotencyKey
 import dev.healthlog.android.stores.MedicationsStore.IntakeMarkUndo
@@ -260,6 +261,13 @@ suspend fun MedicationsStore.deleteIntake(
     writeKey: String? = null,
 ): WriteOutcome {
     val sessionLease = captureAuthenticatedSessionLease() ?: return canceled
+    if (expected == null && writeKey == null) {
+        // The row on the server is open still. Deleted, it would be made anew by the dose that goes out after it.
+        val waiting = repo.waitingMark(medicationId, slotAt ?: shown.scheduledFor, writeKey = eventId)
+        if (waiting != null && waiting.skipped == shown.skipped && SeenIntake.isSameMoment(waiting.takenAt, shown.takenAt)) {
+            return takeBackWaiting(waiting, sessionLease)
+        }
+    }
     // The slot is read before the row leaves the list.
     val named = IntakeTakenBack(medicationId = medicationId, slotAt = slotAt, eventId = eventId, writeKey = writeKey)
     val takenBack = named.copy(slotAt = MedicationsStore.slot(of = named, `in` = todayIntakes))
@@ -288,6 +296,24 @@ suspend fun MedicationsStore.deleteIntake(
         // It waits in the outbox, and the dose leaves every surface now.
         finishIntakeTakenBack(takenBack, landed = false, sessionLease = sessionLease)
         WriteOutcome.Queued
+    }
+}
+
+/** A dose that waits is withdrawn. On an open page its slot is open again at once, as after an undo of the tap. */
+private suspend fun MedicationsStore.takeBackWaiting(mark: UnansweredIntake, sessionLease: AuthenticatedSessionLease): WriteOutcome {
+    val row = mark.slotAt?.let { slot -> todayIntakes.firstOrNull { it.isSettled && it.isDose(of = mark.medicationId, at = slot) } }
+    if (row != null) {
+        undoOwnMark(mark, MedicationsStore.reopenedRow(row, HLClock.now()), sessionLease)
+        return error?.takeIf { !it.shouldPersistToOutbox }?.let { WriteOutcome.Failed(it) } ?: WriteOutcome.Queued
+    }
+    return try {
+        takingBack { repo.undo(mark) }
+        finishIntakeTakenBack(IntakeTakenBack(mark.medicationId, slotAt = mark.slotAt, writeKey = mark.writeKey), landed = false, sessionLease = sessionLease)
+        WriteOutcome.Queued
+    } catch (cancellation: CancellationException) {
+        throw cancellation
+    } catch (failure: Exception) {
+        WriteOutcome.Failed(failure.asHLError().also { error = it })
     }
 }
 

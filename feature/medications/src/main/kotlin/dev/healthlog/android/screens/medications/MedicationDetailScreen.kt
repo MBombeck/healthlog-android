@@ -74,6 +74,7 @@ import dev.healthlog.android.stores.complianceKPIState
 import dev.healthlog.android.stores.glp1LocalRepo
 import dev.healthlog.android.stores.injectionSitePrefsStore
 import dev.healthlog.android.stores.settledDoses
+import dev.healthlog.android.stores.withWaitingDoses
 import dev.healthlog.android.stores.settlingNextDose
 import dev.healthlog.android.stores.verlaufGlyphs
 import dev.healthlog.android.util.HLClock
@@ -322,7 +323,7 @@ private fun Sections(state: MedicationDetailScreenState, isHistoryExpanded: Bool
         if (store.intakes.isNotEmpty() || !ledger?.rows.isNullOrEmpty()) {
             if (ledger != null) {
                 LedgerHistorySection(
-                    rows = { store.doseHistory?.rows.orEmpty() },
+                    rows = { store.doseHistory?.let { medications.withWaitingDoses(it, store.medication).rows }.orEmpty() },
                     siteFor = { id -> store.intakes.firstOrNull { it.id == id }?.injectionSite },
                     actions = LedgerActions(
                         onMarkTaken = { state.ledgerRetroMark(it, IntakeStatus.taken) },
@@ -335,7 +336,7 @@ private fun Sections(state: MedicationDetailScreenState, isHistoryExpanded: Bool
             } else {
                 IntakeHistorySection(
                     IntakeHistorySource(
-                        intakes = { store.intakes },
+                        intakes = { medications.withWaitingDoses(store.intakes, store.medication) },
                         hasMore = { store.hasMoreIntakes },
                         totalCount = { store.intakesMeta?.total },
                         isLoading = { store.isLoading },

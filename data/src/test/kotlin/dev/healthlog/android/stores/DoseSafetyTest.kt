@@ -13,7 +13,9 @@ import dev.healthlog.android.models.DoseAlarmPlan
 import dev.healthlog.android.models.IntakeFormWrite
 import dev.healthlog.android.models.IntakeSlotAttribution
 import dev.healthlog.android.models.IntakeStatus
+import dev.healthlog.android.models.MedicationDoseHistoryEnvelope
 import dev.healthlog.android.models.MedicationIntake
+import dev.healthlog.android.models.PaginatedIntakeEvent
 import dev.healthlog.android.repositories.IntakeAnsweredSlot
 import dev.healthlog.android.repositories.IntakeUndoPrecondition
 import dev.healthlog.android.repositories.IntakeWriteRefusal
@@ -1880,6 +1882,108 @@ class DoseSafetyTest {
         phone.store.logIntakeFree("med-1", takenAt = now, skipped = false, scheduledFor = morning)
         phone.repo.recordFromReminder("med-1", noon, IntakeStatus.taken, takenAt = noon)
         assertEquals("for the reminders and for every page", listOf(true), noted.distinct())
+    }
+
+    /** The form takes the planned time as it stands, or another one. */
+    @Test
+    fun `a dose entered in the form without a connection is no longer offered`() = onMain {
+        for (takenAt in listOf(morning, morning.plusSeconds(300))) {
+            begin()
+            val phone = Phone().open()
+            assertEquals(morning, phone.store.tapDose(phone.store.medications.single(), now).recorded?.scheduledAt)
+            isDown = true
+            assertEquals(WriteOutcome.Queued, phone.store.logIntakeFree("med-1", takenAt = takenAt, skipped = false, scheduledFor = morning))
+            assertEquals("$takenAt", IntakeStatus.taken, phone.store.derivedTodayIntakes.first { it.scheduledAt == morning }.status)
+            assertNotEquals("$takenAt", morning, phone.store.tapDose(phone.store.medications.single(), now).named?.scheduledAt)
+        }
+    }
+
+    /** A server before 1.51 is told a late dose of such a plan as an extra one. */
+    @Test
+    fun `neither is the dose of a plan counted from the last one`() = onMain {
+        begin(slots = listOf(morning))
+        instead = {
+            if (it.url.encodedPath != "/api/medications") null
+            else Answer.data("""[{"id":"med-1","name":"Lisinopril","dose":"10 mg","active":true,"nextDueAt":"$morning","schedules":[{"windowStart":"08:00","timesOfDay":["08:00"],"rollingIntervalDays":3}]}]""")
+        }
+        val phone = Phone().open()
+        assertEquals(morning, phone.store.tapDose(phone.store.medications.single(), now).recorded?.scheduledAt)
+        isDown = true
+        assertEquals(WriteOutcome.Queued, phone.store.logIntakeFree("med-1", takenAt = now, skipped = false, extraDose = true))
+        assertNotEquals(morning, phone.store.tapDose(phone.store.medications.single(), now).named?.scheduledAt)
+    }
+
+    /** What every page says of the morning: the day, the button, the next dose, the history in both kinds, and what the form would file another dose under. */
+    private suspend fun Phone.offersTheMorning(): List<String> {
+        val medication = store.medications.single()
+        val (isBack, before) = isDown to instead
+        // Asked with a connection, as after a request that failed once: the server still lists the slot as open.
+        isDown = false
+        val form = store.daySlots("med-1", now).orEmpty().any { it.instant == morning }
+        isDown = isBack
+        instead = before
+        return buildList {
+            if (store.derivedTodayIntakes.any { it.scheduledAt == morning && !it.isSettled }) add("the day")
+            if (store.tapDose(medication, now).named?.scheduledAt == morning) add("the button")
+            if (store.settlingNextDose(listOf(medication), now = now).single().nextDueAt == morning) add("the next dose")
+            if ((store.todayState as? MedicationTodayState.Confirmed)?.count?.openMedicationIds?.isNotEmpty() == true) add("the count")
+            if (store.withWaitingDoses(ledgerRead, medication).rows.any { it.at == morning && it.intake?.takenAt == null }) add("the history")
+            if (store.withWaitingDoses(eventsRead, medication).any { it.scheduledFor == morning && it.takenAt == null }) add("the intakes")
+            if (form) add("the form")
+        }
+    }
+
+    private lateinit var ledgerRead: MedicationDoseHistoryEnvelope
+    private lateinit var eventsRead: List<PaginatedIntakeEvent>
+
+    /**
+     * A dose entered in the form without a connection counts as taken on every page, also after a list that could not be
+     * read and a restart. Deleted from the history it is open again everywhere, and never sent.
+     */
+    @Test
+    fun `a dose that waits counts as taken on every page until it is taken back`() = onMain {
+        val daily = """{"id":"med-1","name":"Lisinopril","dose":"10 mg","active":true,"nextDueAt":"$morning","schedules":[{"windowStart":"08:00","timesOfDay":["08:00"]}]}"""
+        val rolling = daily.replace("]}]}", """],"rollingIntervalDays":3}]}""")
+        for ((name, plan, isExtra) in listOf(Triple("daily", daily, false), Triple("counted from the last dose", rolling, false), Triple("the same before 1.51", rolling, true))) {
+            for (takenAt in listOf(morning, morning.plusSeconds(300))) {
+                val what = "$name, $takenAt"
+                begin(slots = listOf(morning))
+                instead = { if (it.url.encodedPath == "/api/medications") Answer.data("[$plan]") else null }
+                val phone = Phone().open()
+                ledgerRead = phone.repo.doseHistory(medicationID = "med-1", now = now)
+                eventsRead = phone.repo.intakeHistory(medicationID = "med-1", limit = 30).events
+                val open = phone.offersTheMorning()
+                assertTrue("$what: open before, or nothing is shown by this: $open", open.containsAll(listOf("the day", "the button", "the next dose", "the history", "the form")))
+
+                isDown = true
+                assertEquals(what, WriteOutcome.Queued, phone.store.logIntakeFree("med-1", takenAt = takenAt, skipped = false, scheduledFor = morning.takeUnless { isExtra }, extraDose = isExtra))
+                assertEquals("$what: entered", emptyList<String>(), phone.offersTheMorning())
+                phone.store.load(force = true)
+                assertEquals("$what: read again in vain", emptyList<String>(), phone.offersTheMorning())
+
+                val ledger = ResolvedDoseLedger(folder.root.resolve("${UUID.randomUUID()}.json"))
+                phone.repository(ledger).let { repo ->
+                    repo.reconcileOwnDoseNotes(owner = "hermetic-user")
+                    val restarted = phone.pages(repo, ledger)
+                    isDown = false
+                    restarted.load(force = true)
+                    isDown = true
+                    val said = restarted.derivedTodayIntakes.filter { it.scheduledAt == morning && !it.isSettled }
+                    assertEquals("$what: after a restart", emptyList<MedicationIntake>(), said)
+                    assertNotEquals("$what: after a restart", morning, restarted.tapDose(restarted.medications.single(), now).named?.scheduledAt)
+                }
+
+                val row = phone.store.withWaitingDoses(ledgerRead, phone.store.medications.single()).rows.single { it.waits }
+                val intake = checkNotNull(row.intake)
+                assertEquals("$what: the time it was entered with", takenAt, intake.takenAt)
+                phone.store.deleteIntake("med-1", checkNotNull(intake.id), SeenIntake.shown(intake), slotAt = intake.scheduledFor)
+                assertEquals("$what: taken back, open as before", open, phone.offersTheMorning())
+                isDown = false
+                repeat(2) { phone.sendWhatWaits() }
+                assertFalse("$what: and never sent", doses.live.any { it.holdsTake })
+                assertEquals(what, emptyList<OutboxKind>(), phone.waiting())
+            }
+        }
     }
 
     /**

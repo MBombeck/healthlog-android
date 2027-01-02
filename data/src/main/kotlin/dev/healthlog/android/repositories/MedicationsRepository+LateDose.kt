@@ -54,15 +54,17 @@ internal suspend fun MedicationsRepository.lookAfterTheWait(
     currentRow(medicationId, around = slot ?: takenAt ?: return null) { it.idempotencyKey == writeKey }?.let { return it }
     // A dose of a plan that counts from the last one may be days late.
     val around = listOfNotNull(slot, takenAt)
-    val rows = doseHistory(medicationId, from = around.min().addingTimeInterval(-2 * halfADay), to = around.max().addingTimeInterval(2 * halfADay)).rows
+    val history = doseHistory(medicationId, from = around.min().addingTimeInterval(-2 * halfADay), to = around.max().addingTimeInterval(2 * halfADay))
+    val rows = history.rows
     val taken = rows.filter { row -> row.intake?.let { it.takenAt != null && !it.skipped && it.autoRecorded != true } == true }
     taken.firstOrNull { slot != null && !it.isAdHoc && abs(it.at.timeIntervalSince(slot)) < 60 }?.let {
         throw MedicationAlreadyTaken(takenAt = it.intake?.takenAt, source = it.intake?.source, slot = IntakeAnsweredSlot.Slot(it.at))
     }
     if (skipped || resent?.isConfirmed == true) return null
     // A card names the moment of the tap where there is no slot. A plan knows whole minutes only: a take entered by hand
-    // for 12:00 may name the slot of 12:00 to the millisecond.
-    val isOnNone = slot == null || (slot == takenAt && slot != slot.truncatedTo(ChronoUnit.MINUTES) && rows.none { !it.isAdHoc && abs(it.at.timeIntervalSince(slot)) < 60 })
+    // for 12:00 may name the slot of 12:00 to the millisecond. Without a plan there is none to name.
+    val mayBePlanned = history.hasExpectedSlots != false && slot == slot?.truncatedTo(ChronoUnit.MINUTES)
+    val isOnNone = slot == null || (slot == takenAt && !mayBePlanned && rows.none { !it.isAdHoc && abs(it.at.timeIntervalSince(slot)) < 60 })
     if (isOnNone && takenAt != null) {
         // The rule of the server, said here for one that does not have it yet: without a slot less than a minute apart is one dose.
         taken.firstNotNullOfOrNull { row -> row.intake?.takeIf { row.isAdHoc && abs(checkNotNull(it.takenAt).timeIntervalSince(takenAt)) < MedicationsStore.repeatedDose } }

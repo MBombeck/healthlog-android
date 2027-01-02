@@ -62,9 +62,13 @@ val MedicationsStore.dueMedications: List<Medication>
 /** The rows of today without those a plan counted from the last dose left behind. One taken back on this device is open again. */
 internal val MedicationsStore.listedIntakes: List<MedicationIntake>
     get() {
+        // A dose that waits to be sent moves the date of the plan, though the server has not said so yet.
+        val rolling = medications.filter(MedicationNextDose::countsFromTheLastDose)
+        if (rolling.isEmpty()) return todayIntakes
+        val doses = settledDoses()
+        val named = rolling.map { MedicationNextDose.settling(it, doses, timeZone = profileTimeZone, now = HLClock.now()) }
         val left = todayIntakes.filter { row ->
-            !row.isSettled && !row.isSynthesizedPlaceholder &&
-                medications.any { it.id == row.medicationId && MedicationNextDose.isLeftBehind(row.slot, it) }
+            !row.isSettled && !row.isSynthesizedPlaceholder && named.any { it.id == row.medicationId && MedicationNextDose.isLeftBehind(row.slot, it) }
         }
         if (left.isEmpty()) return todayIntakes
         val reopened = resolvedDoseLedger.reopenings()

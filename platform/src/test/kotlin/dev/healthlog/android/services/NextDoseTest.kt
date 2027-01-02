@@ -1,10 +1,18 @@
 package dev.healthlog.android.services
 
 import dev.healthlog.android.cache.ReminderLog.Cause
+import dev.healthlog.android.models.Cadence
+import dev.healthlog.android.models.MedicationSchedule
+import dev.healthlog.android.models.NamedDoses
+import dev.healthlog.android.models.ScheduleEntry
+import dev.healthlog.android.models.TimeOfDay
+import dev.healthlog.android.stores.ReminderSnapshot
 import dev.healthlog.android.util.HLClock
 import dev.healthlog.android.util.UserDefaults
 import dev.healthlog.android.widgetshared.MedicationIntakeOutcome
 import dev.healthlog.android.widgetshared.ResolvedDose
+import java.time.ZoneId
+import kotlinx.coroutines.runBlocking
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNull
@@ -115,5 +123,43 @@ class NextDoseTest {
         assertEquals("", dose.dose)
         world.isUnlocked = false
         assertNull(next())
+    }
+
+    /** Daily at 08:00 and every third day at 12:00. The medication names one dose, and the longer list of the server the other. */
+    @Test
+    fun `of two plans it names the dose that is next, whichever plan it is of, also while the answer waits`() {
+        world.now("2026-12-23T07:00")
+        val plan = MedicationSchedule(
+            listOf(
+                ScheduleEntry(cadence = Cadence.Daily, timesOfDay = listOf(TimeOfDay(8, 0)), windowStart = TimeOfDay(8, 0)),
+                ScheduleEntry(cadence = Cadence.Rolling(3), timesOfDay = listOf(TimeOfDay(12, 0)), windowStart = TimeOfDay(12, 0)),
+            ),
+        )
+        val both = world.medication { it.copy(schedule = plan, nextDueAt = world.at("2026-12-23T08:00")) }
+        val named = listOf(NamedDoses("med-1", plan, listOf(world.at("2026-12-23T12:00"))))
+        runBlocking { world.process().update(ReminderSnapshot("user-1", ZoneId.of("Europe/Berlin"), listOf(both), emptyList(), HLClock.now(), named = named)) }
+        fun shows(at: String, isDue: Boolean) = checkNotNull(next()).let { assertEquals("$at, $isDue", world.doseKey(at) to isDue, it.key to it.isDue) }
+        fun waits(slot: String) {
+            world.ledger.record(
+                ResolvedDose("med-1", slotAt = world.at(slot), takenAt = HLClock.now(), origin = ResolvedDose.ownWriteOrigin, writeKey = slot, awaitsUpload = true),
+            )
+            world.process().rearm(Cause.change)
+        }
+        shows("2026-12-23T08:00", isDue = false)
+        world.now("2026-12-23T08:00")
+        world.process().rearm(Cause.alarm)
+        shows("2026-12-23T08:00", isDue = true)
+        world.now("2026-12-23T08:05")
+        waits("2026-12-23T08:00")
+        shows("2026-12-23T12:00", isDue = false)
+        world.now("2026-12-23T12:00")
+        world.process().rearm(Cause.alarm)
+        shows("2026-12-23T12:00", isDue = true)
+        world.now("2026-12-23T12:10")
+        waits("2026-12-23T12:00")
+        shows("2026-12-24T08:00", isDue = false)
+        world.restart()
+        world.process().rearm(Cause.launch)
+        shows("2026-12-24T08:00", isDue = false)
     }
 }

@@ -124,7 +124,7 @@ class MixedPlansRealServerProbe {
                 // What rings: as the app plans it from the list of the server.
                 suspend fun rings(what: String) {
                     val window = repo.resolvedSlots().medications.filter { it.medicationId == id }.flatMap { it.slots }
-                    val planned = repo.plannedDoses(id, Instant.now())
+                    val planned = repo.openSlotsAhead(id, Instant.now())
                     val named = listOf(NamedDoses(id, med().schedule, window.map { it.slotInstant } + planned))
                     println("PROBE $name $what history names $planned")
                     val settled = window.filter { it.isResolved }.map { dev.healthlog.android.services.MedicationReminderCompletion.ResolvedSlot(id, it.slotInstant) }

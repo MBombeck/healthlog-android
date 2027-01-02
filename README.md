@@ -66,7 +66,7 @@ HealthLog is a personal health record-keeping and wellness tool. It is not a med
 
 This is an early version. It has been tested on emulators with Android 9, 14 and 16, and nobody has reported from a real phone yet. Please do not rely on it as your only medication reminder for now.
 
-- **APK:** every version is on the [releases page](https://github.com/MBombeck/healthlog-android/releases), signed, with its SHA-256 beside it. Test versions are marked as pre-releases. [Obtainium](https://github.com/ImranR98/Obtainium) can follow this repository; switch on "Include prereleases" for the test versions. Every version is signed with the certificate `f70d98e4a6ef4b675c560f9a5af18687286bb576725bc24641db1b3a6c28d89d` (SHA-256), so a newer one installs over an older one and keeps account and data.
+- **APK:** every version is on the [releases page](https://github.com/MBombeck/healthlog-android/releases), signed, with its SHA-256 beside it. The newest one is the one to install. [Obtainium](https://github.com/ImranR98/Obtainium) can follow this repository and tell you about new versions. Every version is signed with the certificate `f70d98e4a6ef4b675c560f9a5af18687286bb576725bc24641db1b3a6c28d89d` (SHA-256), so a newer one installs over an older one and keeps account and data.
 - **Google Play:** not yet. It will be linked here once anybody can join.
 - **Build it yourself:** see [Building from source](#building-from-source).
 

@@ -265,6 +265,21 @@ class DoseAlarmPlanTest {
         assertEquals("a take does not move it", named.nextDueAt, MedicationNextDose.settling(named, listOf(take), timeZone = berlin, now = now).nextDueAt)
     }
 
+    /** Every third day from the last dose at eight, and every day at half past twelve at night. The server names the nearer one. */
+    @Test
+    fun `beside a nearer dose of another plan the one counted from the last dose rings all the same, each by its own plan`() {
+        val night = TimeOfDay(0, 30)
+        val counted = ScheduleEntry(cadence = Cadence.Rolling(3), timesOfDay = listOf(morning), windowStart = morning, reminderGraceMinutes = 240)
+        val daily = ScheduleEntry(cadence = Cadence.Daily, timesOfDay = listOf(night), windowStart = night, reminderGraceMinutes = 30)
+        val both = medication("a", times = arrayOf(morning)) { it.copy(schedule = MedicationSchedule(listOf(counted, daily)), nextDueAt = at("2026-12-24T00:30")) }
+        fun rings(vararg slots: String) =
+            DoseAlarmPlan.plan(listOf(both), at("2026-12-23T22:00"), berlin, berlin, named = listOf(NamedDoses("a", both.schedule, slots.map(::at))))
+                .map { clock(it.ringsAt) to Duration.between(it.ringsAt, it.closesAt).toMinutes() }
+        val nights = listOf("2026-12-24T00:30" to 30L, "2026-12-25T00:30" to 30L)
+        assertEquals("nobody has named it", nights, rings())
+        assertEquals(listOf(nights[0], "2026-12-24T08:00" to 240L, nights[1]), rings("2026-12-24T00:30", "2026-12-24T08:00", "2026-12-25T00:30"))
+    }
+
     @Test
     fun `the server's own time is booked as it stands, wherever the phone is`() {
         val next = Instant.parse("2026-12-24T07:00:00Z")

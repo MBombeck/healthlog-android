@@ -8,6 +8,7 @@ import dev.healthlog.android.util.addingTimeInterval
 import dev.healthlog.android.util.timeIntervalSince
 import dev.healthlog.android.widgetshared.ResolvedDose
 import java.time.Instant
+import java.time.temporal.ChronoUnit
 import kotlin.math.abs
 
 /**
@@ -59,8 +60,9 @@ internal suspend fun MedicationsRepository.lookAfterTheWait(
         throw MedicationAlreadyTaken(takenAt = it.intake?.takenAt, source = it.intake?.source, slot = IntakeAnsweredSlot.Slot(it.at))
     }
     if (skipped || resent?.isConfirmed == true) return null
-    // A card names the moment of the tap where there is no slot.
-    val isOnNone = slot == null || (slot == takenAt && rows.none { !it.isAdHoc && abs(it.at.timeIntervalSince(slot)) < 60 })
+    // A card names the moment of the tap where there is no slot. A plan knows whole minutes only: a take entered by hand
+    // for 12:00 may name the slot of 12:00 to the millisecond.
+    val isOnNone = slot == null || (slot == takenAt && slot != slot.truncatedTo(ChronoUnit.MINUTES) && rows.none { !it.isAdHoc && abs(it.at.timeIntervalSince(slot)) < 60 })
     if (isOnNone && takenAt != null) {
         // The rule of the server, said here for one that does not have it yet: without a slot less than a minute apart is one dose.
         taken.firstNotNullOfOrNull { row -> row.intake?.takeIf { row.isAdHoc && abs(checkNotNull(it.takenAt).timeIntervalSince(takenAt)) < MedicationsStore.repeatedDose } }

@@ -1882,6 +1882,35 @@ class DoseSafetyTest {
         assertEquals("for the reminders and for every page", listOf(true), noted.distinct())
     }
 
+    /** The form takes the planned time as it stands, or another one. */
+    @Test
+    fun `a dose entered in the form without a connection is no longer offered`() = onMain {
+        for (takenAt in listOf(morning, morning.plusSeconds(300))) {
+            begin()
+            val phone = Phone().open()
+            assertEquals(morning, phone.store.tapDose(phone.store.medications.single(), now).recorded?.slotAt)
+            isDown = true
+            assertEquals(WriteOutcome.Queued, phone.store.logIntakeFree("med-1", takenAt = takenAt, skipped = false, scheduledFor = morning))
+            assertEquals("$takenAt", IntakeStatus.taken, phone.store.derivedTodayIntakes.first { it.scheduledAt == morning }.status)
+            assertNotEquals("$takenAt", morning, phone.store.tapDose(phone.store.medications.single(), now).named?.slotAt)
+        }
+    }
+
+    /** A server before 1.51 is told a late dose of such a plan as an extra one. */
+    @Test
+    fun `neither is the dose of a plan counted from the last one`() = onMain {
+        begin(slots = listOf(morning))
+        instead = {
+            if (it.url.encodedPath != "/api/medications") null
+            else Answer.data("""[{"id":"med-1","name":"Lisinopril","dose":"10 mg","active":true,"nextDueAt":"$morning","schedules":[{"windowStart":"08:00","timesOfDay":["08:00"],"rollingIntervalDays":3}]}]""")
+        }
+        val phone = Phone().open()
+        assertEquals(morning, phone.store.tapDose(phone.store.medications.single(), now).recorded?.slotAt)
+        isDown = true
+        assertEquals(WriteOutcome.Queued, phone.store.logIntakeFree("med-1", takenAt = now, skipped = false, extraDose = true))
+        assertNotEquals(morning, phone.store.tapDose(phone.store.medications.single(), now).named?.slotAt)
+    }
+
     /**
      * A page keeps what is settled until something it read changes. A dose of tomorrow stands in the ledger alone, and
      * the page went on naming the dose that had just been skipped.

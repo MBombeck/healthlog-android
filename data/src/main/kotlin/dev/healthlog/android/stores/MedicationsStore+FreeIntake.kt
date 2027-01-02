@@ -63,6 +63,9 @@ suspend fun MedicationsStore.logIntakeFree(
         // The lists still show the slot as open.
         if (already != null) readTodayAfterRefusal()
         if (!err.shouldPersistToOutbox) return WriteOutcome.Failed(err)
+        // No answer brings a new list, and the card would go on offering the dose that waits.
+        foldResolvedDoseLedger()
+        onIntakesDidChange?.invoke()
         WriteOutcome.Queued
     }
 }

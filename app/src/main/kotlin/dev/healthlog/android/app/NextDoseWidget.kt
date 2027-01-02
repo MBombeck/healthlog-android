@@ -7,6 +7,7 @@ import android.content.ComponentName
 import android.content.Context
 import android.content.Intent
 import android.net.Uri
+import android.util.TypedValue
 import android.view.View
 import android.widget.RemoteViews
 import dev.healthlog.android.R
@@ -60,6 +61,12 @@ class NextDoseWidget : AppWidgetProvider() {
     companion object {
         private const val askAction = "dev.healthlog.android.WIDGET_ASK"
         private const val largeFont = 1.3f
+
+        /** As in the layout, in dp. */
+        private const val smallestText = 11f
+
+        /** As in the layout, in sp. */
+        private const val titleText = 13f
         internal val questionStands = 5.seconds
         private val widgets = CoroutineScope(SupervisorJob() + Dispatchers.Default)
 
@@ -79,7 +86,11 @@ class NextDoseWidget : AppWidgetProvider() {
             val isDue = dose?.isDue == true
             setViewVisibility(R.id.widget_take, if (isDue) View.VISIBLE else View.GONE)
             // With a large font the heading makes room: whoever takes a dose here has to see which one.
-            setViewVisibility(R.id.widget_title, if (isDue && dose.asOf == null && context.resources.configuration.fontScale > largeFont) View.GONE else View.VISIBLE)
+            val isTight = isDue && context.resources.configuration.fontScale > largeFont
+            setViewVisibility(R.id.widget_title, if (isTight && dose.asOf == null) View.GONE else View.VISIBLE)
+            // Of when it is has to stay readable too, so it only gets small.
+            // Both sizes are set, since the launcher keeps its views.
+            if (isTight) setTextViewTextSize(R.id.widget_title, TypedValue.COMPLEX_UNIT_DIP, smallestText) else setTextViewTextSize(R.id.widget_title, TypedValue.COMPLEX_UNIT_SP, titleText)
             if (dose == null || !isDue) return@apply
             // One touch on a home screen happens by itself, so it takes two to record a dose.
             val isAsked = asked == dose.key

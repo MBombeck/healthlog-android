@@ -161,8 +161,9 @@ class NextDoseWidgetTest {
         view.layout(0, 0, side, side)
         val bitmap = createBitmap(side, side).also { view.draw(Canvas(it)) }
         File("build/reports/widget-$name.png").apply { parentFile!!.mkdirs() }.outputStream().use { bitmap.compress(Bitmap.CompressFormat.PNG, 100, it) }
-        view.findViewById<TextView>(R.id.widget_name).run {
-            assertTrue("$name: the whole name shows", layout.height <= height && (0 until layout.lineCount).all { layout.getEllipsisCount(it) == 0 })
+        for (id in listOf(R.id.widget_title, R.id.widget_name, R.id.widget_when)) {
+            val text = view.findViewById<TextView>(id).takeIf { it.visibility == View.VISIBLE } ?: continue
+            assertTrue("$name: the whole of ${text.text} shows", text.layout.height <= text.height && (0 until text.layout.lineCount).all { text.layout.getEllipsisCount(it) == 0 })
         }
         val button = view.take()
         if (button.visibility == View.VISIBLE) assertTrue("$name: the button stands inside", button.bottom <= side && button.height >= (47 * density).toInt())

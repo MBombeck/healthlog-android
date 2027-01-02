@@ -90,6 +90,18 @@ class SlotDoseTests {
         assertEquals(SlotDoseAnswer.unsaid, after.nextDose)
     }
 
+    /** As a server before 1.51 answers once the daily one of two plans is taken: the other plan at the same moment, open. */
+    @Test
+    fun `a taken slot that is listed again as an open one is not offered`() {
+        val history = hlJson.decodeFromString<MedicationDoseHistoryEnvelope>(
+            """{"from":"2026-12-23T23:00:00Z","to":"2026-12-24T22:59:59Z","rows":[
+                {"kind":"slot","at":"2026-12-24T07:00:00Z","timeOfDay":"08:00","status":"taken_on_time","state":"taken","intake":{"id":"e-1","scheduledFor":"2026-12-24T07:00:00Z","takenAt":"2026-12-24T07:00:00Z","skipped":false}},
+                {"kind":"slot","at":"2026-12-24T07:00:00Z","timeOfDay":"18:00","status":"upcoming","state":"due"},
+                {"kind":"slot","at":"2026-12-24T19:00:00Z","timeOfDay":"20:00","status":"upcoming","state":"upcoming"}]}""",
+        )
+        assertEquals(listOf(Instant.parse("2026-12-24T19:00:00Z")), IntakeSlotAttribution.openDaySlots(history).map { it.instant })
+    }
+
     @Test
     fun `the history says it for its slots and for the earlier ones, and the form fills it in`() {
         val history = hlJson.decodeFromString<MedicationDoseHistoryEnvelope>(

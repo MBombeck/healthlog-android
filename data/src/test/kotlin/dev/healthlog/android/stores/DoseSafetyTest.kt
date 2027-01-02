@@ -14,8 +14,11 @@ import dev.healthlog.android.models.IntakeFormWrite
 import dev.healthlog.android.models.IntakeSlotAttribution
 import dev.healthlog.android.models.IntakeStatus
 import dev.healthlog.android.models.MedicationDoseHistoryEnvelope
+import dev.healthlog.android.models.MedicationDoseText
 import dev.healthlog.android.models.MedicationIntake
 import dev.healthlog.android.models.PaginatedIntakeEvent
+import dev.healthlog.android.models.RecordedNumber
+import dev.healthlog.android.models.entryText
 import dev.healthlog.android.repositories.IntakeAnsweredSlot
 import dev.healthlog.android.repositories.IntakeUndoPrecondition
 import dev.healthlog.android.repositories.IntakeWriteRefusal
@@ -38,6 +41,7 @@ import dev.healthlog.android.repositories.runOnce
 import dev.healthlog.android.repositories.setAlreadyTakenNotifier
 import dev.healthlog.android.repositories.setDosesSettledNotifier
 import dev.healthlog.android.screens.medications.ActiveMedicationsSection
+import dev.healthlog.android.screens.medications.MedicationInventorySection
 import dev.healthlog.android.services.IdempotencyKey
 import dev.healthlog.android.services.MedicationReminderCompletion
 import dev.healthlog.android.services.ReachabilityProviding
@@ -49,6 +53,7 @@ import dev.healthlog.android.util.HLClock
 import dev.healthlog.android.util.HLError
 import dev.healthlog.android.util.InMemoryUserDefaults
 import dev.healthlog.android.util.KnownServerVersion
+import dev.healthlog.android.util.LocaleDecimalParser
 import dev.healthlog.android.util.LocaleFormats
 import dev.healthlog.android.util.ProfileTimeZoneBox
 import dev.healthlog.android.util.hlJson
@@ -60,6 +65,7 @@ import java.io.File
 import java.time.Duration
 import java.time.Instant
 import java.time.ZoneId
+import java.util.Locale
 import java.util.UUID
 import java.util.concurrent.ConcurrentHashMap
 import java.util.concurrent.CountDownLatch
@@ -1944,8 +1950,11 @@ class DoseSafetyTest {
     fun `a dose that waits counts as taken on every page until it is taken back`() = onMain {
         val daily = """{"id":"med-1","name":"Lisinopril","dose":"10 mg","active":true,"nextDueAt":"$morning","schedules":[{"windowStart":"08:00","timesOfDay":["08:00"]}]}"""
         val rolling = daily.replace("]}]}", """],"rollingIntervalDays":3}]}""")
-        for ((name, plan, isExtra) in listOf(Triple("daily", daily, false), Triple("counted from the last dose", rolling, false), Triple("the same before 1.51", rolling, true))) {
-            for (takenAt in listOf(morning, morning.plusSeconds(300))) {
+        val both = rolling.replace("}]}", """},{"windowStart":"20:00","timesOfDay":["20:00"]}]}""")
+        val cases = listOf(Triple("daily", daily, false), Triple("counted from the last dose", rolling, false), Triple("the same before 1.51", rolling, true), Triple("beside a daily one before 1.51", both, true))
+        for ((name, plan, isExtra) in cases) {
+            // On no slot and beside another plan only the planned minute says which dose it was.
+            for (takenAt in listOfNotNull(morning, morning.plusSeconds(300).takeIf { plan != both })) {
                 val what = "$name, $takenAt"
                 begin(slots = listOf(morning))
                 instead = { if (it.url.encodedPath == "/api/medications") Answer.data("[$plan]") else null }
@@ -1983,6 +1992,40 @@ class DoseSafetyTest {
                 assertFalse("$what: and never sent", doses.live.any { it.holdsTake })
                 assertEquals(what, emptyList<OutboxKind>(), phone.waiting())
             }
+        }
+    }
+
+    /** The amount is text all the way, so no language makes another number of it. What is a number goes out with a point. */
+    @Test
+    fun `an amount typed with a comma is the same amount in every language`() = onMain {
+        val before = Locale.getDefault()
+        try {
+            for ((tag, shown) in listOf("de-DE" to "2,5", "tr-TR" to "2,5", "en-US" to "2.5")) {
+                Locale.setDefault(Locale.forLanguageTag(tag))
+                for (waits in listOf(false, true)) {
+                    begin()
+                    val phone = Phone().open()
+                    val write = IntakeFormWrite(IntakeSlotAttribution.Unresolved, morning, skipped = false, dose = "2,5 mg", configuredDose = "10 mg")
+                    isDown = waits
+                    phone.store.logIntakeFree("med-1", takenAt = morning, skipped = false, scheduledFor = morning, doseTaken = write.doseTaken)
+                    isDown = false
+                    if (waits) repeat(2) { phone.sendWhatWaits() }
+                    val sent = server.requests.last { it.method == "POST" && "doseTaken" in it.body?.utf8().orEmpty() }.body!!.utf8()
+                    assertTrue("$tag, waits $waits: $sent", "\"doseTaken\":\"2,5 mg\"" in sent)
+                    assertTrue("$tag, waits $waits: $sent", "2026-12-23T07:00:00" in sent)
+                }
+                for (typed in listOf("2,5", "2.5")) assertEquals("$tag, $typed", 2.5, LocaleDecimalParser.parse(typed))
+                assertEquals(tag, shown, RecordedNumber.entryText(2.5))
+                assertEquals(tag, "2.5", hlJson.encodeToString(LocaleDecimalParser.parse(shown)))
+                assertEquals("$tag, the supply", shown, MedicationInventorySection.doseString(2.5, unitsPerDose = 1.0))
+                // The app has no Turkish texts, so the amount stands beside an English word there.
+                val beside = if (tag == "de-DE") "2,5" else "2.5"
+                for (stored in listOf("2,5 tablets", "2.5 tablets")) assertTrue("$tag, $stored", MedicationDoseText.shown(stored).startsWith("$beside\u00A0"))
+                assertEquals(tag, 2.5, MedicationDetailStore.parseHeadlineDose("2,5 mg"))
+                assertEquals(tag, 2.5, MedicationDetailStore.parseHeadlineDose("2.5 mg"))
+            }
+        } finally {
+            Locale.setDefault(before)
         }
     }
 

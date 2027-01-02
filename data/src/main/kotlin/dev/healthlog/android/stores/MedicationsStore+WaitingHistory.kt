@@ -5,12 +5,10 @@ import dev.healthlog.android.models.MedicationDoseHistoryEnvelope
 import dev.healthlog.android.models.MedicationDoseHistoryRow
 import dev.healthlog.android.models.MedicationDoseHistoryStatus
 import dev.healthlog.android.models.MedicationNextDose
+import dev.healthlog.android.models.MedicationSettledDose
 import dev.healthlog.android.models.PaginatedIntakeEvent
-import dev.healthlog.android.util.timeIntervalSince
 import dev.healthlog.android.widgetshared.ResolvedDose
-import dev.healthlog.android.widgetshared.ResolvedReminderPlan
 import java.time.Instant
-import kotlin.math.abs
 
 // The history of a medication is the server's, read when its page opens. A dose
 // that waits to be sent is not in it, so the page called the dose overdue and
@@ -70,9 +68,7 @@ private fun ResolvedDose.isOn(medicationId: String, slot: Instant): Boolean = !i
 private fun MedicationsStore.waitingDoses(medicationId: String): List<ResolvedDose> =
     resolvedDoseLedger.notes().filter { it.medicationId == medicationId && it.isAwaitingUpload && it.writeKey !in contract.undoingWriteKeys }
 
-/** The open dose of a plan that is counted from the last one, once a dose that waits has moved the plan on. */
-private fun MedicationsStore.isLeftBehind(slot: Instant, medication: Medication): Boolean {
-    val named = medication.nextDueAt ?: return false
-    return abs(named.timeIntervalSince(slot)) <= ResolvedReminderPlan.driftTolerance &&
-        MedicationNextDose.isLeftBehind(slot, settlingNextDose(listOf(medication)).single())
-}
+/** The open dose a plan that is counted from the last one had, once a dose that waits has moved it on. */
+private fun MedicationsStore.isLeftBehind(slot: Instant, medication: Medication): Boolean =
+    MedicationNextDose.isLeftBehind(slot, listed = medication, settled = settlingNextDose(listOf(medication)).single()) ||
+        waitingDoses(medication.id).any { MedicationNextDose.standsBeside(MedicationSettledDose.of(it), slot, medication) }

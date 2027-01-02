@@ -9,6 +9,7 @@ import java.io.File
 import java.time.Duration
 import java.time.Instant
 import java.time.ZoneId
+import java.util.Locale
 import kotlinx.serialization.json.Json
 import kotlinx.serialization.json.JsonArray
 import kotlinx.serialization.json.JsonElement
@@ -72,7 +73,14 @@ internal object CoreVectors {
      */
     fun compare(file: String, group: String, vararg labels: String, answer: (VectorRow) -> Map<String, Any?>) {
         val rows = rows(file, group)
-        val differences = rows.flatMap { row -> differences(row, answer(row)) }
+        // The Swift code answered in English. A number reads "0,5" on a German computer.
+        val language = Locale.getDefault()
+        Locale.setDefault(Locale.US)
+        val differences = try {
+            rows.flatMap { row -> differences(row, answer(row)) }
+        } finally {
+            Locale.setDefault(language)
+        }
         assertEquals("${differences.size} of $file.$group differ", "", differences.take(12).joinToString("\n"))
         assertEquals("$file.$group has answers nothing is compared with", emptySet<String>(), rows.flatMap { it.unused }.toSet() - labels.toSet())
     }
